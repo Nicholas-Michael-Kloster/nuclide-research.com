@@ -1,0 +1,1510 @@
+{
+"platforms":[
+{
+"name":"Ollama",
+"category":"03",
+"tier":"A",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"no auth concept",
+"confirmed":16473
+},
+{
+"name":"vLLM",
+"category":"03",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"data-layer unauth (inference)",
+"confirmed":null
+},
+{
+"name":"NVIDIA Triton",
+"category":"03",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"unauth inference endpoint",
+"confirmed":null
+},
+{
+"name":"NVIDIA NIM",
+"category":"03",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"unauth inference",
+"confirmed":52
+},
+{
+"name":"LM Studio",
+"category":"03",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"local-first, server mode",
+"confirmed":null
+},
+{
+"name":"text-generation-webui",
+"category":"03",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"no auth concept",
+"confirmed":null
+},
+{
+"name":"SGLang",
+"category":"03",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"unauth inference",
+"confirmed":null
+},
+{
+"name":"Devstral",
+"category":"09",
+"tier":"n/a",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"CLI / model, no server",
+"confirmed":null
+},
+{
+"name":"ChromaDB",
+"category":"02",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"data-layer unauth",
+"confirmed":null
+},
+{
+"name":"Qdrant",
+"category":"02",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":84.9,
+"rateSignal":"unauth REST (tier-2 n=781)",
+"confirmed":null
+},
+{
+"name":"Milvus",
+"category":"02",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"unauth gRPC/REST",
+"confirmed":null
+},
+{
+"name":"Weaviate",
+"category":"02",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"unauth GraphQL",
+"confirmed":null
+},
+{
+"name":"pgvector",
+"category":"02",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"needs SQL probe",
+"confirmed":null
+},
+{
+"name":"Redis Stack",
+"category":"02",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"unauth (78/78)",
+"confirmed":78
+},
+{
+"name":"Vespa",
+"category":"02",
+"tier":"A",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"no auth concept",
+"confirmed":null
+},
+{
+"name":"LanceDB",
+"category":"02",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"embedded / auth-on",
+"confirmed":null
+},
+{
+"name":"Typesense",
+"category":"02",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"API-key on by default",
+"confirmed":null
+},
+{
+"name":"Meilisearch",
+"category":"02",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":10,
+"rateSignal":"env-var master key, off by default",
+"confirmed":282
+},
+{
+"name":"Apache Solr",
+"category":"02",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"Velocity-template RCE in scope",
+"confirmed":null
+},
+{
+"name":"vLLM/OpenAI-compat gateway",
+"category":"32",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"burnable unauth gateway",
+"confirmed":null
+},
+{
+"name":"LiteLLM",
+"category":"32",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":0.81,
+"rateSignal":"no master key set",
+"confirmed":1857
+},
+{
+"name":"Envoy",
+"category":"32",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"admin /config_dump exposed",
+"confirmed":87
+},
+{
+"name":"OneAPI",
+"category":"32",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"unauth gateway",
+"confirmed":null
+},
+{
+"name":"NewAPI",
+"category":"32",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"unauth gateway",
+"confirmed":13456
+},
+{
+"name":"Portkey",
+"category":"32",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"gateway",
+"confirmed":null
+},
+{
+"name":"MLflow",
+"category":"04",
+"tier":"A",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"no auth concept",
+"confirmed":11
+},
+{
+"name":"ClearML",
+"category":"04",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"auth-on-default (81/81)",
+"confirmed":81
+},
+{
+"name":"W&B (self-hosted)",
+"category":"04",
+"tier":"C",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"signup-open is the risk",
+"confirmed":null
+},
+{
+"name":"Comet ML",
+"category":"04",
+"tier":"C",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"API-token required",
+"confirmed":null
+},
+{
+"name":"Ray",
+"category":"14",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":15,
+"rateSignal":"unauth Jobs API (CVE-2023-48022)",
+"confirmed":null
+},
+{
+"name":"BentoML",
+"category":"03",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":null,
+"rateSignal":"config / AWS infra leak",
+"confirmed":null
+},
+{
+"name":"Temporal",
+"category":"29",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":null,
+"rateSignal":"web UI 8080 / gRPC 7233",
+"confirmed":null
+},
+{
+"name":"Argo Workflows",
+"category":"29",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":0,
+"rateSignal":"IAP/AzureAD gated (0/33)",
+"confirmed":0
+},
+{
+"name":"Langfuse",
+"category":"05",
+"tier":"C",
+"status":"in progress",
+"unauthRate":88.9,
+"rateSignal":"signup open",
+"confirmed":null
+},
+{
+"name":"Arize Phoenix",
+"category":"05",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":74.5,
+"rateSignal":"projects unauth",
+"confirmed":null
+},
+{
+"name":"Helicone",
+"category":"05",
+"tier":"C",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"observability",
+"confirmed":null
+},
+{
+"name":"Flowise",
+"category":"01",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":68.7,
+"rateSignal":"chatflows open",
+"confirmed":43
+},
+{
+"name":"Langflow",
+"category":"01",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":11,
+"rateSignal":"flows unauth",
+"confirmed":9
+},
+{
+"name":"Dify",
+"category":"01",
+"tier":"B",
+"status":"surveyed",
+"unauthRate":0.9,
+"rateSignal":"signup open (setup-wizard)",
+"confirmed":5
+},
+{
+"name":"Open WebUI",
+"category":"01",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":11.8,
+"rateSignal":"auth-off + signup-open",
+"confirmed":112
+},
+{
+"name":"n8n",
+"category":"01",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"auth-on-default",
+"confirmed":1006
+},
+{
+"name":"SillyTavern",
+"category":"01",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"no auth concept",
+"confirmed":null
+},
+{
+"name":"OpenHands",
+"category":"09",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"unauth (CodeActAgent code-exec)",
+"confirmed":52
+},
+{
+"name":"OpenDevin",
+"category":"09",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"unauth agent control",
+"confirmed":null
+},
+{
+"name":"Tabby",
+"category":"09",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"hardened (0/70)",
+"confirmed":0
+},
+{
+"name":"Sourcegraph Cody",
+"category":"09",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"auth-on-default",
+"confirmed":null
+},
+{
+"name":"Continue.dev",
+"category":"09",
+"tier":"n/a",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"CLI, mostly",
+"confirmed":null
+},
+{
+"name":"RAGFlow",
+"category":"07",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":87.2,
+"rateSignal":"register open",
+"confirmed":null
+},
+{
+"name":"AnythingLLM",
+"category":"07",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"hardened-by-default (no-auth state 0%)",
+"confirmed":null
+},
+{
+"name":"LlamaIndex",
+"category":"07",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"unauth server",
+"confirmed":null
+},
+{
+"name":"Haystack",
+"category":"07",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"unauth server",
+"confirmed":null
+},
+{
+"name":"PrivateGPT",
+"category":"07",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"unauth doc-chat",
+"confirmed":null
+},
+{
+"name":"LightRAG",
+"category":"07",
+"tier":"A",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"no auth concept",
+"confirmed":null
+},
+{
+"name":"GraphRAG",
+"category":"07",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"KG + embedded prompts",
+"confirmed":null
+},
+{
+"name":"LibreChat",
+"category":"07",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"registration open",
+"confirmed":null
+},
+{
+"name":"MCP HTTP/SSE",
+"category":"10",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"unauth tool exposure (28/95)",
+"confirmed":95
+},
+{
+"name":"FastMCP",
+"category":"10",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"unauth MCP",
+"confirmed":null
+},
+{
+"name":"mcp-proxy",
+"category":"10",
+"tier":"A",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"no auth concept",
+"confirmed":null
+},
+{
+"name":"ComfyUI",
+"category":"08",
+"tier":"A",
+"status":"surveyed",
+"unauthRate":78,
+"rateSignal":"no auth concept",
+"confirmed":186
+},
+{
+"name":"Stable Diffusion WebUI (A1111)",
+"category":"08",
+"tier":"A",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"no auth concept",
+"confirmed":null
+},
+{
+"name":"InvokeAI",
+"category":"08",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"no auth concept",
+"confirmed":null
+},
+{
+"name":"Roboflow (self-hosted)",
+"category":"08",
+"tier":"C",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"API key required",
+"confirmed":null
+},
+{
+"name":"Streamlit",
+"category":"19",
+"tier":"A",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"no built-in auth",
+"confirmed":551
+},
+{
+"name":"Gradio",
+"category":"20",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":null,
+"rateSignal":"share-link / no auth",
+"confirmed":null
+},
+{
+"name":"Elasticsearch",
+"category":"25",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":40,
+"rateSignal":"mixed live unauth",
+"confirmed":42
+},
+{
+"name":"OpenSearch",
+"category":"25",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"mixed auth",
+"confirmed":null
+},
+{
+"name":"MinIO",
+"category":"13",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"auth-on-default works (0% anon-list)",
+"confirmed":852
+},
+{
+"name":"Velero / restic / Longhorn",
+"category":"13",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"readable snapshots = exfil primitive",
+"confirmed":null
+},
+{
+"name":"Selenium Grid / CDP / Browserless",
+"category":"21",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"100% at platform endpoint",
+"confirmed":153
+},
+{
+"name":"Skyvern",
+"category":"21",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"browser-AI control + workflow creds",
+"confirmed":null
+},
+{
+"name":"doccano",
+"category":"22",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":1,
+"rateSignal":"auth-on-default (~99% at /v1/projects)",
+"confirmed":348
+},
+{
+"name":"Label Studio",
+"category":"22",
+"tier":"C",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"auth-on-default",
+"confirmed":null
+},
+{
+"name":"Argilla",
+"category":"22",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":null,
+"rateSignal":"dataset unauth",
+"confirmed":null
+},
+{
+"name":"CVAT",
+"category":"22",
+"tier":"C",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"auth-on-default",
+"confirmed":null
+},
+{
+"name":"JupyterHub",
+"category":"18",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"auth enforced (univ scope)",
+"confirmed":18
+},
+{
+"name":"code-server (VS Code Server)",
+"category":"18",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"password optional",
+"confirmed":null
+},
+{
+"name":"Garak / Promptfoo / DeepEval",
+"category":"23",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"0 at population scale (post-FP-tighten)",
+"confirmed":0
+},
+{
+"name":"TEI / Infinity-Embedding",
+"category":"27",
+"tier":"A",
+"status":"in progress",
+"unauthRate":null,
+"rateSignal":"Shodan-dark JSON roots",
+"confirmed":null
+},
+{
+"name":"Whisper.cpp / Coqui TTS",
+"category":"17",
+"tier":"A",
+"status":"in progress",
+"unauthRate":null,
+"rateSignal":"no auth concept",
+"confirmed":null
+},
+{
+"name":"dcm4chee / Orthanc / OHIF",
+"category":"28",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":null,
+"rateSignal":"medical imaging (PACS/DICOM) unauth",
+"confirmed":null
+},
+{
+"name":"OpenMetadata / DataHub / Atlas",
+"category":"28",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":null,
+"rateSignal":"ML governance catalog",
+"confirmed":null
+},
+{
+"name":"Mem0 / Letta / Zep",
+"category":"30",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":null,
+"rateSignal":"agent-memory + embedded creds",
+"confirmed":null
+},
+{
+"name":"Apache Airflow",
+"category":"29",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":22,
+"rateSignal":"/home auth-bypass",
+"confirmed":null
+},
+{
+"name":"Apache Spark",
+"category":"29",
+"tier":"A*",
+"status":"surveyed",
+"unauthRate":71,
+"rateSignal":"unauth master/worker UI",
+"confirmed":null
+},
+{
+"name":"Sluice",
+"category":"33",
+"tier":"C",
+"status":"surveyed",
+"unauthRate":0,
+"rateSignal":"hardened auth-on-default",
+"confirmed":1
+},
+{
+"name":"Salus / Clawvisor",
+"category":"33",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"outbound LLM-mail guardrail",
+"confirmed":null
+},
+{
+"name":"Apache Pinot",
+"category":"20",
+"tier":"A*",
+"status":"queued",
+"unauthRate":null,
+"rateSignal":"real-time OLAP, unauth",
+"confirmed":null
+},
+{
+"name":"ClickHouse / ScyllaDB",
+"category":"20",
+"tier":"A*",
+"status":"in progress",
+"unauthRate":null,
+"rateSignal":"specialty data layer, mixed auth",
+"confirmed":null
+},
+{
+"name":"Agenta",
+"category":"05",
+"status":"surveyed",
+"rateSignal":"6/14 signup-open",
+"confirmed":6
+},
+{
+"name":"Opik",
+"category":"05",
+"status":"surveyed",
+"rateSignal":"observability UI, v1.10.13 observed"
+},
+{
+"name":"Galileo",
+"category":"24",
+"status":"surveyed",
+"rateSignal":"agent-control checks disabled",
+"confirmed":1
+},
+{
+"name":"Bisheng",
+"category":"07",
+"status":"surveyed",
+"rateSignal":"auth-required default (negative result)"
+},
+{
+"name":"Chainlit",
+"category":"07",
+"status":"surveyed",
+"unauthRate":80,
+"rateSignal":"5/19 confirmed, 80% unauth",
+"confirmed":5
+},
+{
+"name":"FastGPT",
+"category":"07",
+"status":"surveyed",
+"rateSignal":"LLM app / RAG platform survey"
+},
+{
+"name":"Khoj",
+"category":"07",
+"status":"surveyed",
+"rateSignal":"personal RAG, port 42110"
+},
+{
+"name":"LobeChat",
+"category":"01",
+"status":"surveyed",
+"rateSignal":"auth-permissive cohort"
+},
+{
+"name":"Marqo",
+"category":"02",
+"status":"surveyed",
+"rateSignal":"4/18 unauth on /indexes",
+"confirmed":4
+},
+{
+"name":"CrewAI",
+"category":"06",
+"status":"surveyed",
+"rateSignal":"full API open on sampled host"
+},
+{
+"name":"GPT Researcher",
+"category":"06",
+"status":"surveyed",
+"rateSignal":"14/21 unauth, no auth concept",
+"confirmed":14
+},
+{
+"name":"Agno (Phidata)",
+"category":"06",
+"status":"surveyed",
+"rateSignal":"/agents /teams /workflows unauth",
+"confirmed":3
+},
+{
+"name":"Metabase",
+"category":"16",
+"status":"surveyed",
+"rateSignal":"98% expose /api/session/properties; 141 setup-incomplete"
+},
+{
+"name":"Grafana",
+"category":"16",
+"status":"surveyed",
+"rateSignal":"403 default admin:admin unchanged",
+"confirmed":403
+},
+{
+"name":"Superset",
+"category":"16",
+"status":"surveyed",
+"rateSignal":"266 default admin creds unchanged",
+"confirmed":266
+},
+{
+"name":"Redash",
+"category":"16",
+"status":"surveyed",
+"unauthRate":3,
+"rateSignal":"API-key model, ~3% open"
+},
+{
+"name":"QuestDB",
+"category":"20",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"293 live, 100% unauth console + SQL exec",
+"confirmed":293
+},
+{
+"name":"PocketBase",
+"category":"20",
+"status":"surveyed",
+"rateSignal":"4/40 open /api/admins",
+"confirmed":4
+},
+{
+"name":"NATS",
+"category":"20",
+"status":"surveyed",
+"unauthRate":100,
+"rateSignal":"72 live, 20/20 sampled fully open",
+"confirmed":72
+},
+{
+"name":"Prometheus",
+"category":"14",
+"status":"surveyed",
+"rateSignal":"475/1429 fully open; 100% expose /status/config",
+"confirmed":475
+},
+{
+"name":"Bifrost",
+"category":"32",
+"status":"surveyed",
+"rateSignal":"gateway, getbifrost.ai dork"
+},
+{
+"name":"TensorZero",
+"category":"32",
+"status":"surveyed",
+"rateSignal":"auth-on tier, key required out of box"
+},
+{
+"name":"Prefect",
+"category":"29",
+"status":"surveyed",
+"rateSignal":"66 live, ~40 likely unauth",
+"confirmed":40
+}
+],
+"categories":[
+{
+"n":"01",
+"name":"LLM Orchestration",
+"platforms":[
+"Flowise",
+"Langflow",
+"Dify",
+"Open WebUI",
+"LiteLLM",
+"Ollama",
+"n8n",
+"SillyTavern",
+"LobeChat"
+],
+"unauthRate":0,
+"confirmed":1170,
+"metric":"auth-on-default (UI tier)",
+"status":"surveyed",
+"note":"Orchestration UIs (n8n/Open WebUI/Flowise/Dify) ship auth; ~0% unauth at scale. Langflow 11% and Open WebUI signup-misconfig are the cohort outliers."
+},
+{
+"n":"02",
+"name":"Vector Databases",
+"platforms":[
+"ChromaDB",
+"Qdrant",
+"Weaviate",
+"Milvus",
+"pgvector",
+"Redis Stack",
+"Vespa",
+"LanceDB",
+"Typesense",
+"Meilisearch",
+"Marqo"
+],
+"unauthRate":100,
+"confirmed":142,
+"metric":"class-A unauth",
+"status":"surveyed",
+"note":"Embedding stores; Milvus held 1.21M face embeddings; Weaviate 13,631 PII objects; Redis Stack 78/78 unauth."
+},
+{
+"n":"03",
+"name":"Model Serving",
+"platforms":[
+"vLLM",
+"Triton",
+"TGI",
+"llama.cpp",
+"LM Studio",
+"NVIDIA NIM",
+"text-generation-webui",
+"SGLang",
+"BentoML"
+],
+"unauthRate":100,
+"confirmed":388,
+"metric":"class-A unauth (inference)",
+"status":"surveyed",
+"note":"Triton/vLLM/Ollama 100% unauth; Ollama population ~16,473. No-auth-concept tier."
+},
+{
+"n":"04",
+"name":"Training & Experiments",
+"platforms":[
+"MLflow",
+"Kubeflow",
+"Ray",
+"ClearML",
+"W&B",
+"Comet ML",
+"Temporal",
+"Argilla"
+],
+"unauthRate":100,
+"confirmed":11,
+"metric":"MLflow unauth",
+"status":"surveyed",
+"note":"MLflow 100% unauth; ClearML 81/81 auth-on (tier-C); Ray drives the ShadowRay 2.0 fleet."
+},
+{
+"n":"05",
+"name":"Gateways & Monitoring",
+"platforms":[
+"LiteLLM Proxy",
+"Portkey",
+"Langfuse",
+"Helicone",
+"Phoenix / Arize",
+"Agenta",
+"Opik"
+],
+"unauthRate":88.9,
+"confirmed":null,
+"metric":"signup / projects open",
+"status":"surveyed",
+"note":"Observability cohort runs hot: Langfuse 88.9% signup-open, Phoenix 74.5% projects-unauth."
+},
+{
+"n":"06",
+"name":"Agent Frameworks",
+"platforms":[
+"SuperAGI",
+"OpenDevin",
+"MetaGPT",
+"AutoGen",
+"AutoGPT",
+"Skyvern",
+"CrewAI",
+"GPT Researcher",
+"Agno (Phidata)"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"agent state + embedded keys",
+"status":"in progress",
+"note":"AutoGen/CrewAI/LangGraph surface inside MCP and RAG surveys; dedicated population survey pending."
+},
+{
+"n":"07",
+"name":"RAG Stacks",
+"platforms":[
+"h2oGPT",
+"Danswer / Onyx",
+"Quivr",
+"Khoj",
+"RAGFlow",
+"LibreChat",
+"AnythingLLM",
+"LlamaIndex",
+"Haystack",
+"PrivateGPT",
+"GraphRAG",
+"LightRAG",
+"Bisheng",
+"Chainlit",
+"FastGPT"
+],
+"unauthRate":87.2,
+"confirmed":null,
+"metric":"register / signup open",
+"status":"surveyed",
+"note":"Wide cohort spread: RAGFlow 87.2% register-open vs AnythingLLM 0% (hardened-by-default). LightRAG is no-auth-concept."
+},
+{
+"n":"08",
+"name":"Image Generation",
+"platforms":[
+"ComfyUI",
+"Stable Diffusion",
+"AUTOMATIC1111",
+"InvokeAI",
+"Fooocus"
+],
+"unauthRate":78,
+"confirmed":186,
+"metric":"no auth concept",
+"status":"surveyed",
+"note":"ComfyUI no-auth-concept; one Changsha box ran an 8x A100 face+voice deepfake pipeline unauthenticated."
+},
+{
+"n":"09",
+"name":"Code Assistants",
+"platforms":[
+"Tabby",
+"Refact",
+"Sourcegraph Cody",
+"OpenHands",
+"Continue.dev",
+"Devstral"
+],
+"unauthRate":null,
+"confirmed":52,
+"metric":"split cohort",
+"status":"surveyed",
+"note":"OpenHands 52+ unauth (CodeActAgent code-exec); Tabby/Sourcegraph 0/70 hardened. Auth posture splits by sub-class."
+},
+{
+"n":"10",
+"name":"MCP Servers",
+"platforms":[
+"MCP over HTTP / SSE",
+"FastMCP",
+"mcp-proxy",
+"Cloudflare Workers MCP"
+],
+"unauthRate":null,
+"confirmed":95,
+"metric":"tool exposure (28/95)",
+"status":"surveyed",
+"note":"95 MCP HTTP/SSE confirmed cross-cloud; 28 expose live tools, including a full Gmail mailbox MCP."
+},
+{
+"n":"11",
+"name":"Credential Leaks",
+"platforms":[
+"OPENAI_API_KEY",
+"ANTHROPIC_API_KEY",
+"GROQ_API_KEY",
+"HF_TOKEN",
+".env files"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"key / .env exposure",
+"status":"in progress",
+"note":"Provider-key and .env exposure class; documented as a detection surface, not a population survey."
+},
+{
+"n":"12",
+"name":"Container Infrastructure",
+"platforms":[
+"Docker daemon",
+"Kubernetes",
+"kubelet",
+"etcd",
+"Consul",
+"Vault"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"control-plane exposure",
+"status":"in progress",
+"note":"Docker daemon / kubelet / etcd / Consul / Vault; documented, tier-2 cross-survey pending."
+},
+{
+"n":"13",
+"name":"Backup + Snapshot",
+"platforms":[
+"Velero",
+"restic REST",
+"Barman",
+"Longhorn",
+"Qdrant /snapshots",
+"MinIO"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"readable snapshot = exfil primitive",
+"status":"surveyed",
+"note":"Readable Qdrant /snapshots are an exfil primitive; MinIO 852 surveyed at 0% anon-list (auth-on-default works)."
+},
+{
+"n":"14",
+"name":"GPU + Compute Dashboards",
+"platforms":[
+"NVIDIA DCGM",
+"Ray Dashboard",
+"RunPod",
+"Vast.ai",
+"GPUStack",
+"Prometheus"
+],
+"unauthRate":15,
+"confirmed":null,
+"metric":"unauth Jobs API",
+"status":"surveyed",
+"note":"Ray Dashboard ~15% unauth; the ShadowRay 2.0 cryptojacking/DDoS fleet rides the unauth Jobs API (463-IP fleet, 5-signal IoC)."
+},
+{
+"n":"15",
+"name":"Fingerprinting Canaries",
+"platforms":[
+"Deception-fleet signatures",
+"Honeypot canary signatures"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"detection logic (not a product)",
+"status":"in progress",
+"note":"Deception-fleet and honeypot canary signatures: detection logic that strips false positives, not a survey target."
+},
+{
+"n":"16",
+"name":"BI + Dashboards",
+"platforms":[
+"Metabase",
+"Grafana",
+"Superset",
+"Redash"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"not surveyed standalone",
+"status":"in progress",
+"note":"Superset/Metabase/Redash/Grafana not surveyed standalone; Streamlit-as-LLM-app surfaced widely in 1H-2026 disclosures."
+},
+{
+"n":"17",
+"name":"Voice + Audio AI",
+"platforms":[
+"Whisper.cpp server",
+"Coqui TTS",
+"AllTalk TTS",
+"LocalAI audio",
+"pyAnnote"
+],
+"unauthRate":null,
+"confirmed":14,
+"metric":"no auth concept",
+"status":"surveyed",
+"note":"Whisper port-9000 surveyed; Coqui/F5/Pipecat extension pending. Public TTS endpoints enable unauth voice cloning."
+},
+{
+"n":"18",
+"name":"Jupyter / JupyterHub",
+"platforms":[
+"JupyterHub",
+"VS Code Server",
+"Jupyter AI"
+],
+"unauthRate":0,
+"confirmed":18,
+"metric":"auth enforced (univ scope)",
+"status":"surveyed",
+"note":"JupyterHub auth-on in the university scope sampled; code-server password-optional is the residual exposure class."
+},
+{
+"n":"19",
+"name":"Streamlit Data Apps",
+"platforms":[
+"Streamlit"
+],
+"unauthRate":100,
+"confirmed":551,
+"metric":"no built-in auth",
+"status":"surveyed",
+"note":"Streamlit has no built-in auth; 551 confirmed, every instance exposed by design unless fronted by a proxy."
+},
+{
+"n":"20",
+"name":"Gradio + Specialty Data Layers",
+"platforms":[
+"Gradio",
+"QuestDB",
+"PocketBase",
+"NATS",
+"CouchDB",
+"SurrealDB",
+"ClickHouse",
+"Apache Pinot"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"mixed default auth",
+"status":"in progress",
+"note":"Gradio share-links plus specialty data layers (ClickHouse, Pinot, Scylla) co-opted into AI workflows; mixed defaults, very high per-host data sensitivity."
+},
+{
+"n":"21",
+"name":"Browser Agents",
+"platforms":[
+"Selenium Grid",
+"raw Chromium CDP",
+"Browserless",
+"Skyvern"
+],
+"unauthRate":100,
+"confirmed":153,
+"metric":"100% at platform endpoint",
+"status":"surveyed",
+"note":"153 confirmed unauth at the platform endpoint; raw CDP and Selenium Grid hand an attacker a remote browser."
+},
+{
+"n":"22",
+"name":"Data Labeling",
+"platforms":[
+"doccano",
+"Argilla",
+"Label Studio",
+"Prodigy",
+"CVAT"
+],
+"unauthRate":1,
+"confirmed":348,
+"metric":"auth-on-default (thesis breaks)",
+"status":"surveyed",
+"note":"348 doccano, ~99% auth-on at /v1/projects: the auth-off-default thesis breaks at the apps-for-end-users tier."
+},
+{
+"n":"23",
+"name":"AI Safety Eval",
+"platforms":[
+"Garak",
+"Promptfoo",
+"DeepEval",
+"AILuminate",
+"Patronus AI"
+],
+"unauthRate":0,
+"confirmed":0,
+"metric":"0 at population scale",
+"status":"surveyed",
+"note":"0 confirmed at population scale on the tier-2 cloud sample after fingerprint tightening. A negative result, codified."
+},
+{
+"n":"24",
+"name":"LLM Safety Guardrail + Observability",
+"platforms":[
+"LlamaGuard",
+"NeMo Guardrails",
+"Lakera Guard",
+"Guardrails AI",
+"Langfuse",
+"Phoenix / Arize",
+"Galileo"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"cross-listed with 05",
+"status":"surveyed",
+"note":"Agent-internal guardrails plus the observability overlap (Langfuse/Phoenix). The line: this tier sits inside the agent."
+},
+{
+"n":"25",
+"name":"Elasticsearch",
+"platforms":[
+"Elasticsearch",
+"OpenSearch"
+],
+"unauthRate":40,
+"confirmed":42,
+"metric":"mixed live unauth",
+"status":"surveyed",
+"note":"Elasticsearch/OpenSearch ~40% live unauth; ELSER/kNN ML plugins put embeddings in the index."
+},
+{
+"n":"26",
+"name":"Exfiltrated Credentials + Agent Memory",
+"platforms":[
+"Leaked credential stores",
+"Agent-memory backends"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"leaked cred + memory stores",
+"status":"in progress",
+"note":"Leaked credential stores and agent-memory backends (Mem0/Letta/Zep); persistence + replayable secrets."
+},
+{
+"n":"27",
+"name":"Embedding Services",
+"platforms":[
+"HuggingFace TEI",
+"infinity-embedding",
+"llama.cpp embedding",
+"SentenceTransformers server"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"no auth concept (Shodan-dark)",
+"status":"in progress",
+"note":"TEI/infinity-embedding Shodan-dark JSON roots on 7997/8080; masscan-seeded pass pending. No-auth-concept tier."
+},
+{
+"n":"28",
+"name":"Medical Edge AI + ML Governance",
+"platforms":[
+"dcm4chee",
+"Orthanc",
+"OHIF",
+"CodeProject.AI",
+"Frigate NVR",
+"OpenMetadata",
+"DataHub",
+"Apache Atlas",
+"Marquez"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"PACS/DICOM + governance catalogs",
+"status":"in progress",
+"note":"Medical edge AI (PACS/DICOM imaging) plus ML governance catalogs; elevated ethics-flag handling, profile-first."
+},
+{
+"n":"29",
+"name":"Workflow Orchestration",
+"platforms":[
+"Apache Airflow",
+"Prefect",
+"Dagster",
+"Argo Workflows",
+"Temporal",
+"Flyte",
+"Mage.ai",
+"ZenML",
+"Kestra"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"orchestration control plane",
+"status":"in progress",
+"note":"Argo 0/33 via SSL dork (all IAP/AzureAD); port 2746 Shodan-dark = unmeasured dark tier. Airflow /home auth-bypass ~22%."
+},
+{
+"n":"30",
+"name":"Agent Memory",
+"platforms":[
+"Mem0",
+"Letta / MemGPT",
+"Zep",
+"hindsight-mcp"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"agent-memory backends",
+"status":"in progress",
+"note":"Mem0/Letta/Zep memory backends carry conversation history and embedded credentials between sessions."
+},
+{
+"n":"31",
+"name":"Classical ML",
+"platforms":[
+"Recommenders",
+"Ranking systems",
+"Spam / abuse classifiers",
+"Fraud-detection models",
+"Personalization engines"
+],
+"unauthRate":null,
+"confirmed":null,
+"metric":"classical-ML services",
+"status":"queued",
+"note":"Recommenders, fraud/abuse classifiers, personalization engines: the pre-LLM ML surface, not yet population-surveyed."
+},
+{
+"n":"32",
+"name":"AI Gateways",
+"platforms":[
+"LiteLLM",
+"OneAPI / NewAPI",
+"Envoy",
+"Portkey",
+"Bifrost",
+"TensorZero"
+],
+"unauthRate":null,
+"confirmed":1857,
+"metric":"burnable unauth gateway",
+"status":"surveyed",
+"note":"1,857 burnable unauth LiteLLM; 87 Envoy admin /config_dump CRITICAL; 13,456 NewAPI. Quota theft + key harvest."
+},
+{
+"n":"33",
+"name":"AI Email Guardrails",
+"platforms":[
+"Sluice",
+"Salus",
+"Clawvisor"
+],
+"unauthRate":0,
+"confirmed":1,
+"metric":"hardened auth-on-default",
+"status":"surveyed",
+"note":"Category founded by NuClide; Sluice single confirmed instance, hardened auth-on-default. Salus/Clawvisor siblings queued."
+}
+]
+}

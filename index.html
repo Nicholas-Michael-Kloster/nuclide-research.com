@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="alternate icon" href="./favicon.ico">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
+<title>NuClide — Exposed AI/LLM Infrastructure Database</title>
+<meta name="description" content="A searchable database of exposed AI/LLM infrastructure. Population-scale surveys of vector databases, model servers, agent stacks and gateways, every platform tagged with the auth posture it ships with. 33 categories · 111 platforms.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NuClide Research">
+<meta property="og:title" content="NuClide — Exposed AI/LLM Infrastructure Database">
+<meta property="og:description" content="A searchable database of exposed AI/LLM infrastructure, every platform tagged with the auth posture it ships with. 33 categories · 111 platforms.">
+<meta property="og:image" content="og-card.png">
+<meta property="og:url" content="https://nuclide-research.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NuClide — Exposed AI/LLM Infrastructure Database">
+<meta name="twitter:description" content="A searchable database of exposed AI/LLM infrastructure. 33 categories · 111 platforms.">
+<meta name="twitter:image" content="og-card.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .mk { cursor: pointer; }
+  .arc { transition: stroke-opacity .12s, stroke-width .12s; }
+  ::placeholder { color:#8a857c; }
+  input:focus { outline:none; }
+  /* Keyboard focus must always be visible (UI kit: never outline:none blanket). */
+  a:focus-visible, button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline:2px solid #9a2762; outline-offset:2px;
+  }
+  input:focus-visible { outline:2px solid #9a2762; outline-offset:2px; }
+  /* Skip-link: visually hidden until focused, then anchored top-left. */
+  .skip-link {
+    position:absolute; left:8px; top:-44px; z-index:200;
+    background:#1a1612; color:#fbfaf6; font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:.06em; padding:9px 14px; text-decoration:none;
+    border:1px solid #1a1612; transition:top .15s ease-in-out;
+  }
+  .skip-link:focus { top:8px; }
+  /* Screen-reader-only utility (visually hidden, still in the a11y tree). */
+  .sr-only {
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  ::-webkit-scrollbar { width:9px; height:9px; }
+  ::-webkit-scrollbar-thumb { background:#c9c3b6; }
+  @media (max-width:860px){
+    header{ flex-wrap:wrap; }
+    header button{ padding:7px 11px !important; letter-spacing:.05em !important; }
+    .maprow{ flex-direction:column !important; }
+    .maprail{ width:100% !important; border-right:none !important; border-bottom:1px solid #1a1612 !important; }
+    .detrow{ flex-direction:column !important; }
+    .detrow > div{ width:100% !important; border-right:none !important; }
+    .vgrid{ grid-template-columns:1fr !important; }
+    .thsig{ display:none !important; }
+  }
+  /* interaction utilities — 120ms, in-palette, no shadow/transform/new hue */
+  .mk, button, a, select { transition: background-color .12s ease, color .12s ease, border-color .12s ease; }
+  /* (a) inactive segmented / filter / nav / sort / tier buttons */
+  .seg:hover { background:#f3f0e9; }
+  .seg:active { background:#1a1612; color:#fbfaf6; }
+  /* (b) clickable cards + card-links */
+  .card-mk:hover { background:#fbfaf6; border-color:#1a1612; }
+  .card-mk:active { background:#f3f0e9; }
+  .card-mk:hover .go { color:#9a2762; }
+  /* (d) inline magenta text links */
+  .lnk:hover { text-decoration:underline; text-underline-offset:2px; }
+  /* dark filled CTA buttons invert one notch toward black */
+  .cta:hover { background:#000; }
+</style>
+</helmet>
+<div style="min-height:100vh; background:#fbfaf6; font-family:'IBM Plex Mono',monospace; color:#1a1612; display:flex; flex-direction:column;">
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== TOPBAR ===================== -->
+  <header style="display:flex; align-items:stretch; border-bottom:1px solid #1a1612; background:#fbfaf6;">
+    <div onClick="{{ goHome }}" style="display:flex; align-items:center; gap:11px; padding:13px 22px; border-right:1px solid #1a1612; cursor:pointer;">
+      <img src="brain.png" alt="NuClide" width="30" height="30" decoding="async" style="display:block;" />
+      <span style="font-weight:700; letter-spacing:.06em;">NUCLIDE RESEARCH</span>
+    </div>
+
+    <nav aria-label="Primary" style="flex:1; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0; padding:0 18px;">
+      <button id="btnCat" class="seg" onClick="{{ goCatalog }}" style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; background:transparent; color:#1a1612; cursor:pointer;">CATALOG</button>
+      <button id="btnFind" class="seg" onClick="{{ goFind }}" style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">FINDINGS</button>
+      <button id="btnWires" class="seg" onClick="{{ goWires }}" style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">WIRES</button>
+    </nav>
+
+    <!-- ghost mirror of the logo box: counterweights the flex row so the nav centers on the viewport, not the post-logo space. visually hidden, wraps harmlessly under the mobile flex-wrap rule. -->
+    <div aria-hidden="true" style="display:flex; align-items:center; gap:11px; padding:13px 22px; visibility:hidden; pointer-events:none; white-space:nowrap;"><img src="brain.png" alt="" width="30" height="30" style="display:block;" /><span style="font-weight:700; letter-spacing:.06em;">NUCLIDE RESEARCH</span></div>
+  </header>
+
+  <main id="main" tabindex="-1" style="flex:1; display:flex; flex-direction:column; outline:none;">
+
+  <!-- ===================== HOME VIEW ===================== -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div style="flex:1; display:flex; flex-direction:column;">
+    <h1 class="sr-only">NuClide Research — exposed AI and LLM infrastructure</h1>
+    <div style="max-width:1000px; margin:0 auto; padding:66px 40px 30px; width:100%;">
+      <h2 class="sr-only">Survey totals at a glance</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:0; border-top:1px solid #1a1612; border-left:1px solid #1a1612;">
+        <div style="flex:1; min-width:148px; padding:16px 20px; border-right:1px solid #1a1612; border-bottom:1px solid #1a1612;"><div style="font-family:'Newsreader', Georgia, serif; font-size:30px; font-weight:700; color:#9a2762; line-height:1; letter-spacing:.02em; font-variant-numeric:tabular-nums; font-feature-settings:'tnum' 1,'lnum' 1; font-optical-sizing:auto;">{{ hCats }}</div><div style="font-size:10px; letter-spacing:.18em; color:#6f6a5f; margin-top:4px;">CATEGORIES</div></div>
+        <div style="flex:1; min-width:148px; padding:16px 20px; border-right:1px solid #1a1612; border-bottom:1px solid #1a1612;"><div style="font-family:'Newsreader', Georgia, serif; font-size:30px; font-weight:700; line-height:1; letter-spacing:.02em; font-variant-numeric:tabular-nums; font-feature-settings:'tnum' 1,'lnum' 1; font-optical-sizing:auto;">{{ hPlatforms }}</div><div style="font-size:10px; letter-spacing:.18em; color:#6f6a5f; margin-top:4px;">PLATFORMS SURVEYED</div></div>
+        <div style="flex:1; min-width:148px; padding:16px 20px; border-right:1px solid #1a1612; border-bottom:1px solid #1a1612;"><div style="font-family:'Newsreader', Georgia, serif; font-size:30px; font-weight:700; line-height:1; letter-spacing:.02em; font-variant-numeric:tabular-nums; font-feature-settings:'tnum' 1,'lnum' 1; font-optical-sizing:auto;">{{ hExposures }}</div><div style="font-size:10px; letter-spacing:.18em; color:#6f6a5f; margin-top:4px;">CONFIRMED EXPOSURES</div></div>
+        <div style="flex:1; min-width:148px; padding:16px 20px; border-right:1px solid #1a1612; border-bottom:1px solid #1a1612;"><div style="font-family:'Newsreader', Georgia, serif; font-size:30px; font-weight:700; line-height:1; letter-spacing:.02em; font-variant-numeric:tabular-nums; font-feature-settings:'tnum' 1,'lnum' 1; font-optical-sizing:auto;">{{ hReports }}</div><div style="font-size:10px; letter-spacing:.18em; color:#6f6a5f; margin-top:4px;">FIELD REPORTS</div></div>
+      </div>
+    </div>
+    <div style="max-width:1000px; margin:0 auto; padding:14px 40px 60px; width:100%;">
+      <h2 style="font-size:11px; font-weight:inherit; letter-spacing:.18em; color:#6f6a5f; margin:0 0 16px;">ENTER THE ATLAS</h2>
+      <div class="vgrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:12px;">
+        <div class="card-mk" onClick="{{ goCatalog }}" style="background:#f3f0e9; border:1px solid #1a1612; padding:16px 20px; cursor:pointer;"><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;"><h3 style="display:inline; margin:0; font-family:'Newsreader', Georgia, serif; font-size:15px; font-weight:600; letter-spacing:.02em;">Catalog</h3><span class="go" style="color:#9a2762;">→</span></div><div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.55; color:#5a554d;">33 platform categories, every platform tagged with the auth posture it ships with.</div></div>
+        <div class="card-mk" onClick="{{ goFind }}" style="background:#f3f0e9; border:1px solid #1a1612; padding:16px 20px; cursor:pointer;"><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;"><h3 style="display:inline; margin:0; font-family:'Newsreader', Georgia, serif; font-size:15px; font-weight:600; letter-spacing:.02em;">Findings</h3><span class="go" style="color:#9a2762;">→</span></div><div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.55; color:#5a554d;">Field reports, defender advisories and methodology insights, searchable by category.</div></div>
+        <div class="card-mk" onClick="{{ goWires }}" style="background:#f3f0e9; border:1px solid #1a1612; padding:16px 20px; cursor:pointer;"><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;"><h3 style="display:inline; margin:0; font-family:'Newsreader', Georgia, serif; font-size:15px; font-weight:600; letter-spacing:.02em;">Wires</h3><span class="go" style="color:#9a2762;">→</span></div><div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.55; color:#5a554d;">Dispatches and technical essays, the reasoning behind the findings, not survey output.</div></div>
+      </div>
+    </div>
+    <div style="max-width:1000px; margin:0 auto; padding:0 40px 64px; width:100%;">
+      <h2 style="font-size:11px; font-weight:inherit; letter-spacing:.18em; color:#6f6a5f; margin:0 0 12px;">THE WIDER ECOSYSTEM</h2>
+      <div style="font-family:'Source Serif 4',Georgia,serif; font-size:13px; line-height:1.6; color:#5a554d; max-width:760px; margin-bottom:16px;">Incident registries and threat frameworks map AI risk in the abstract. NuClide is the ground truth they describe, the exposed infrastructure itself. Complementary views of the same problem.</div>
+      <div class="vgrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:12px;">
+        <a href="https://incidentdatabase.ai/" target="_blank" rel="noopener" class="card-mk" style="text-decoration:none; background:#f3f0e9; border:1px solid #1a1612; padding:16px 18px; display:block;"><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;"><h3 style="display:inline; margin:0; font-family:'Newsreader', Georgia, serif; font-size:15px; font-weight:600; color:#1a1612; letter-spacing:.02em;">AI Incident Database</h3><span class="go" style="color:#9a2762;">↗</span></div><div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.5; color:#5a554d;">Catalogs real-world AI harms and incidents.</div></a>
+        <a href="https://atlas.mitre.org/" target="_blank" rel="noopener" class="card-mk" style="text-decoration:none; background:#f3f0e9; border:1px solid #1a1612; padding:16px 18px; display:block;"><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;"><h3 style="display:inline; margin:0; font-family:'Newsreader', Georgia, serif; font-size:15px; font-weight:600; color:#1a1612; letter-spacing:.02em;">MITRE ATLAS</h3><span class="go" style="color:#9a2762;">↗</span></div><div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.5; color:#5a554d;">Adversary tactics &amp; techniques against AI systems.</div></a>
+        <a href="https://www.cisa.gov/ai" target="_blank" rel="noopener" class="card-mk" style="text-decoration:none; background:#f3f0e9; border:1px solid #1a1612; padding:16px 18px; display:block;"><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;"><h3 style="display:inline; margin:0; font-family:'Newsreader', Georgia, serif; font-size:15px; font-weight:600; color:#1a1612; letter-spacing:.02em;">CISA · AI</h3><span class="go" style="color:#9a2762;">↗</span></div><div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.5; color:#5a554d;">US cyber-defense agency AI security guidance.</div></a>
+        <a href="https://www.dhs.gov/ai" target="_blank" rel="noopener" class="card-mk" style="text-decoration:none; background:#f3f0e9; border:1px solid #1a1612; padding:16px 18px; display:block;"><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;"><h3 style="display:inline; margin:0; font-family:'Newsreader', Georgia, serif; font-size:15px; font-weight:600; color:#1a1612; letter-spacing:.02em;">DHS · AI</h3><span class="go" style="color:#9a2762;">↗</span></div><div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.5; color:#5a554d;">US homeland-security AI policy and programs.</div></a>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== CATALOG VIEW ===================== -->
+  <sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ true }}">
+  <div style="flex:1;">
+    <div style="max-width:1340px; margin:0 auto; padding:32px 40px 56px;">
+      <h1 class="sr-only">Catalog — platform categories by exposure posture</h1>
+      <!-- controls -->
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:8px; border:1px solid #1a1612; background:#f3f0e9; padding:8px 12px; min-width:0; flex:1; max-width:440px;">
+          <span style="color:#6f6a5f; font-size:13px;">⌕</span>
+          <input id="catSearch" onInput="{{ onSearch }}" aria-label="Search categories or platforms" placeholder="search category or platform, qdrant, ollama, mlflow…" style="border:none; background:transparent; font-family:'IBM Plex Mono',monospace; font-size:13px; color:#1a1612; width:100%;" />
+        </div>
+        <div role="group" aria-label="Filter by exposure tier" style="display:flex; gap:0;">
+          <button id="tf_all" onClick="{{ tfAll }}" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; background:#1a1612; color:#fbfaf6; cursor:pointer;">ALL</button>
+          <button id="tf_A" onClick="{{ tfA }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">A</button>
+          <button id="tf_Astar" onClick="{{ tfAstar }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">A*</button>
+          <button id="tf_B" onClick="{{ tfB }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">B</button>
+          <button id="tf_C" onClick="{{ tfC }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">C</button>
+        </div>
+        <span role="status" aria-live="polite" style="margin-left:auto; font-size:11px; color:#5a554d; letter-spacing:.1em;">{{ resultText }}</span>
+      </div>
+      <div style="font-size:10px; color:#6f6a5f; margin-bottom:24px; line-height:1.5;">Tier filter shows categories containing at least one platform of that posture. <strong style="color:#bb377b;">A</strong> open by design · <strong style="color:#cf6f9e;">A*</strong> auth-off default · <strong style="color:#c8862a;">B</strong> setup-gate · <strong style="color:#0c7a5d;">C</strong> hardened.</div>
+
+      <!-- grid -->
+      <div class="vgrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:16px;">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="9">
+          <div style="background:#f3f0e9; border:1px solid #1a1612; display:flex; flex-direction:column;">
+            <div style="display:flex; align-items:flex-start; gap:12px; padding:16px;">
+              <span style="font-family:'Newsreader', Georgia, serif; font-size:20px; font-weight:700; color:#1a1612; line-height:1; letter-spacing:.02em; font-variant-numeric:tabular-nums; font-feature-settings:'tnum' 1,'lnum' 1; font-optical-sizing:auto;">{{ c.n }}</span>
+              <div style="flex:1; min-width:0;">
+                <h2 style="font-family:'Newsreader', Georgia, serif; font-size:15px; font-weight:600; line-height:1.25; margin:0 0 4px;">{{ c.name }}</h2>
+                <div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.5; color:#5a554d;">{{ c.note }}</div>
+              </div>
+              <span style="flex:none; font-size:10px; font-weight:700; letter-spacing:.1em; color:#fff; background:{{ c.badgeColor }}; padding:4px 8px;" title="worst exposure tier present">{{ c.badge }}</span>
+            </div>
+            <div style="padding:0 16px 16px; display:flex; flex-wrap:wrap; gap:8px;">
+              <sc-for list="{{ c.chips }}" as="p" hint-placeholder-count="6">
+                <span style="display:inline-flex; align-items:center; gap:5px; font-size:10px; border:1px solid #d8d4cd; border-left:3px solid {{ p.color }}; background:#f3f0e9; padding:4px 8px; color:#4a443b; white-space:nowrap;">{{ p.name }}<span style="color:{{ p.color }}; font-weight:700; font-size:10px;">{{ p.tier }}</span></span>
+              </sc-for>
+            </div>
+            <div style="margin-top:auto; border-top:1px solid #d8d4cd; padding:12px 16px; display:flex; align-items:center; gap:12px;">
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; justify-content:space-between; font-size:10px; color:#5a554d; margin-bottom:5px;">
+                  <span style="letter-spacing:.1em;">{{ c.metricLabel }}</span>
+                  <span>{{ c.rateText }}</span>
+                </div>
+                <div style="height:5px; background:#e6e0d4;"><div style="height:5px; width:{{ c.barWidth }}%; background:{{ c.barColor }};"></div></div>
+              </div>
+              <span style="flex:none; font-size:10px; letter-spacing:.1em; color:#6f6a5f;">{{ c.statusText }}</span>
+            </div>
+            <sc-if value="{{ c.hasFindings }}" hint-placeholder-val="{{ false }}">
+              <a href="#findings" onClick="{{ c.goFindings }}" class="lnk" style="display:block; border-top:1px solid #d8d4cd; padding:9px 16px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.06em; color:#9a2762; text-decoration:none; background:#f3f0e9;">→ {{ c.findingsText }}</a>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== FINDINGS VIEW ===================== -->
+  <sc-if value="{{ isFindings }}" hint-placeholder-val="{{ true }}">
+  <div style="flex:1;">
+    <div style="max-width:1140px; margin:0 auto; padding:34px 40px 56px;">
+      <h1 class="sr-only">Field reports — findings, advisories and methodology</h1>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:8px; border:1px solid #1a1612; background:#f3f0e9; padding:8px 12px; min-width:0; flex:1; max-width:420px;">
+          <span style="color:#6f6a5f; font-size:13px;">⌕</span>
+          <input id="postSearch" onInput="{{ onPostSearch }}" aria-label="Search findings" placeholder="search findings — platform, sector, CVE, vector-DB, university…" style="border:none; background:transparent; font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.06em; color:#1a1612; width:100%;" />
+        </div>
+        <select id="postCat" onChange="{{ onPostCat }}" aria-label="Filter by category" style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.06em; color:#1a1612; background:#f3f0e9; border:1px solid #1a1612; padding:8px 12px; cursor:pointer; max-width:240px;">
+          <sc-for list="{{ catOptions }}" as="o" hint-placeholder-count="6">
+            <option value="{{ o.v }}">{{ o.label }}</option>
+          </sc-for>
+        </select>
+        <span role="status" aria-live="polite" style="margin-left:auto; font-size:11px; color:#5a554d; letter-spacing:.1em;">{{ postCountText }}</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px; flex-wrap:wrap;">
+        <div role="group" aria-label="Filter by report type" style="display:flex; flex-wrap:wrap; gap:0;">
+          <button id="pt_all" onClick="{{ ptAll }}" class="cta" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; background:#1a1612; color:#fbfaf6; cursor:pointer;">ALL</button>
+          <button id="pt_casestudy" onClick="{{ ptCase }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">CASE STUDIES · {{ ctCase }}</button>
+          <button id="pt_survey" onClick="{{ ptSurvey }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">SURVEYS · {{ ctSurvey }}</button>
+          <button id="pt_insight" onClick="{{ ptInsight }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">INSIGHTS · {{ ctInsight }}</button>
+          <button id="pt_analysis" onClick="{{ ptAnalysis }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">ANALYSIS · {{ ctAnalysis }}</button>
+          <button id="pt_article" onClick="{{ ptArticle }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">ARTICLES · {{ ctArticle }}</button>
+        </div>
+        <div role="group" aria-label="Sort order" style="display:flex; gap:0; margin-left:auto;">
+          <button id="ps_new" onClick="{{ sortNew }}" class="cta" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; background:#1a1612; color:#fbfaf6; cursor:pointer;">NEWEST</button>
+          <button id="ps_old" onClick="{{ sortOld }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">OLDEST</button>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
+        <span style="font-size:10px; letter-spacing:.18em; color:#6f6a5f;">EVIDENCE</span>
+        <div role="group" aria-label="Filter by evidence rung" style="display:flex; flex-wrap:wrap; gap:0;">
+          <button id="ptier_all" onClick="{{ ptierAll }}" class="cta" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; background:#1a1612; color:#fbfaf6; cursor:pointer;">ALL · {{ ctTierAll }}</button>
+          <button id="ptier_A" onClick="{{ ptierA }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">A · {{ ctTierA }}</button>
+          <button id="ptier_Astar" onClick="{{ ptierAstar }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">A* · {{ ctTierAstar }}</button>
+          <button id="ptier_B" onClick="{{ ptierB }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; padding:8px 12px; border:1px solid #1a1612; border-left:none; background:transparent; color:#1a1612; cursor:pointer;">B · {{ ctTierB }}</button>
+        </div>
+      </div>
+      <div style="font-size:10px; color:#6f6a5f; margin-bottom:24px; line-height:1.5;">Evidence rung of a finding. <strong style="color:#bb377b;">A</strong> direct 200-with-data read · <strong style="color:#cf6f9e;">A*</strong> corroborated read · <strong style="color:#c8862a;">B</strong> indirect or single-signal. ALL includes the {{ ctTierUntiered }} reports not yet rung-graded.</div>
+
+      <div class="vgrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:16px;">
+        <sc-for list="{{ postRows }}" as="p" hint-placeholder-count="6">
+          <a href="#findings/{{ p.id }}" onClick="{{ p.open }}" class="card-mk" style="background:#f3f0e9; border:1px solid #1a1612; display:flex; flex-direction:column; cursor:pointer; min-height:172px; text-decoration:none; color:inherit;">
+            <div style="display:flex; align-items:center; gap:9px; padding:13px 16px 0;">
+              <span style="font-size:10px; font-weight:700; letter-spacing:.1em; color:#fff; background:{{ p.typeColor }}; padding:4px 8px;">{{ p.typeLabel }}</span>
+              <span style="font-size:10px; color:#6f6a5f;">{{ p.source }}</span>
+              <span style="margin-left:auto; font-size:10px; color:#6f6a5f;">{{ p.date }}</span>
+            </div>
+            <div style="padding:9px 16px 0;">
+              <h2 style="font-family:'Newsreader', Georgia, serif; font-size:16px; font-weight:600; letter-spacing:.02em; line-height:1.28; margin:0 0 7px;">{{ p.title }}</h2>
+              <div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.55; color:#4a443b;">{{ p.excerpt }}</div>
+            </div>
+            <div style="margin-top:auto; border-top:1px solid #d8d4cd; padding:9px 16px; display:flex; align-items:center; gap:9px;">
+              <span style="width:8px; height:8px; border-radius:50%; background:{{ p.tierColor }}; flex:none;"></span>
+              <span style="font-size:10px; letter-spacing:.06em; color:#5a554d; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ p.catLabel }}</span>
+              <span class="go" style="margin-left:auto; font-size:10px; color:#9a2762; letter-spacing:.1em;">READ →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid #1a1612; background:#f3f0e9; padding:26px 24px; max-width:560px;">
+          <h2 style="font-family:'Newsreader', Georgia, serif; font-size:20px; font-weight:600; letter-spacing:.02em; margin:0 0 8px;">No reports match this filter</h2>
+          <div style="font-family:'Source Serif 4',Georgia,serif; font-size:13px; line-height:1.6; color:#4a443b; margin-bottom:16px;">{{ noResultsText }}</div>
+          <button onClick="{{ clearFilters }}" class="cta" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; background:#1a1612; color:#fbfaf6; border:1px solid #1a1612; padding:8px 12px; cursor:pointer; margin-bottom:18px;">Clear all filters</button>
+          <h3 style="font-size:10px; font-weight:inherit; letter-spacing:.18em; color:#6f6a5f; margin:0 0 8px;">OR JUMP TO A CATEGORY</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <sc-for list="{{ noResultsCats }}" as="qc" hint-placeholder-count="3">
+              <a href="#findings" onClick="{{ qc.go }}" class="lnk" style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.06em; color:#9a2762; text-decoration:none; border:1px solid #d8d4cd; border-left:3px solid #9a2762; background:#f3f0e9; padding:4px 8px;">{{ qc.label }}</a>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== WIRES VIEW ===================== -->
+  <sc-if value="{{ isWires }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;">
+    <div style="max-width:1000px; margin:0 auto; padding:42px 40px 56px;">
+      <div class="vgrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:16px;">
+        <sc-for list="{{ wireRows }}" as="w" hint-placeholder-count="2">
+          <a href="#wires/{{ w.id }}" onClick="{{ w.open }}" class="card-mk" style="background:#f3f0e9; border:1px solid #1a1612; display:flex; flex-direction:column; cursor:pointer; min-height:172px; text-decoration:none; color:inherit;">
+            <div style="display:flex; align-items:center; gap:9px; padding:13px 16px 0;">
+              <span style="font-size:10px; font-weight:700; letter-spacing:.1em; color:#fff; background:#1a1612; padding:4px 8px;">WIRE</span>
+              <span style="font-size:10px; color:#6f6a5f;">{{ w.topic }}</span>
+              <span style="margin-left:auto; font-size:10px; color:#6f6a5f;">{{ w.date }}</span>
+            </div>
+            <div style="padding:9px 16px 0;">
+              <h2 style="font-family:'Newsreader', Georgia, serif; font-size:16px; font-weight:600; letter-spacing:.02em; line-height:1.28; margin:0 0 7px;">{{ w.title }}</h2>
+              <div style="font-family:'Source Serif 4',Georgia,serif; font-size:12px; line-height:1.55; color:#4a443b;">{{ w.excerpt }}</div>
+            </div>
+            <div style="margin-top:auto; border-top:1px solid #d8d4cd; padding:9px 16px; display:flex; align-items:center; gap:9px;">
+              <span style="width:8px; height:8px; border-radius:50%; background:#1a1612; flex:none;"></span>
+              <span style="font-size:10px; letter-spacing:.06em; color:#5a554d;">{{ w.source }}</span>
+              <span class="go" style="margin-left:auto; font-size:10px; color:#9a2762; letter-spacing:.1em;">READ →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+
+  </main>
+
+  <!-- ===================== POST MODAL ===================== -->
+  <sc-if value="{{ postOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closePost }}" style="position:fixed; inset:0; z-index:60; {{ ovStyle }}">
+    <div id="postDialog" role="dialog" aria-modal="true" aria-labelledby="postTitle" tabindex="-1" onClick="{{ stop }}" style="background:#fbfaf6; {{ dlgStyle }}">
+      <div style="display:flex; align-items:center; gap:10px; padding:14px 22px; border-bottom:1px solid #1a1612; position:sticky; top:0; background:#fbfaf6;">
+        <span style="font-size:10px; font-weight:700; letter-spacing:.1em; color:#fff; background:{{ post.typeColor }}; padding:4px 8px;">{{ post.typeLabel }}</span>
+        <span style="font-size:11px; letter-spacing:.06em; color:#6f6a5f;">{{ post.source }}</span>
+        <span style="font-size:11px; letter-spacing:.06em; color:#6f6a5f;">· {{ post.date }}</span>
+        <button id="copyLinkBtn" onClick="{{ copyLink }}" class="seg" style="margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.06em; background:transparent; border:1px solid #1a1612; color:#1a1612; padding:8px 12px; cursor:pointer;">⧉ COPY LINK</button>
+        <button id="postFullBtn" type="button" aria-pressed="{{ fullPressed }}" aria-label="{{ fullLabel }}" title="{{ fullLabel }}" onClick="{{ toggleFull }}" class="seg" style="{{ fullBtnStyle }}">{{ fullWord }}</button>
+        <button id="postCloseBtn" aria-label="Close" onClick="{{ closePost }}" class="seg" style="font-family:'IBM Plex Mono',monospace; font-size:16px; line-height:1; background:transparent; border:1px solid #1a1612; color:#1a1612; width:28px; height:28px; cursor:pointer;">×</button>
+      </div>
+      <div style="{{ bodyStyle }}">
+        <div style="{{ measureStyle }}">
+        <h1 id="postTitle" style="font-family:'Newsreader', Georgia, serif; font-size:24px; font-weight:700; line-height:1.18; letter-spacing:-.01em; margin:0 0 10px;">{{ post.title }}</h1>
+        <div style="font-family:'Source Serif 4',Georgia,serif; font-size:13px; line-height:1.55; color:#5a554d; margin-bottom:18px;">{{ post.dek }}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0; border:1px solid #d8d4cd; border-right:none; margin-bottom:22px;">
+          <sc-for list="{{ post.stats }}" as="st" hint-placeholder-count="3">
+            <div style="flex:1; min-width:120px; padding:11px 14px; border-right:1px solid #d8d4cd;">
+              <div style="font-family:'Newsreader', Georgia, serif; font-size:20px; font-weight:700; color:#9a2762; line-height:1.1; letter-spacing:.02em; font-variant-numeric:tabular-nums; font-feature-settings:'tnum' 1,'lnum' 1; font-optical-sizing:auto;">{{ st.value }}</div>
+              <div style="font-size:10px; letter-spacing:.1em; color:#6f6a5f; margin-top:3px;">{{ st.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ post.hasRepoUrl }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ post.repoUrl }}" target="_blank" rel="noopener" class="cta" style="display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; background:#1a1612; color:#fbfaf6; text-decoration:none; padding:8px 12px; margin-bottom:20px;">Open repository ↗</a>
+        </sc-if>
+        <div id="postBody"></div>
+        <div style="margin-top:24px; border-top:1px solid #d8d4cd; padding-top:14px; font-size:10px; color:#6f6a5f; line-height:1.6;">NuClide Research · published under the restraint discipline. Metadata only. Full corpus at nuclide-research.com.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="border-top:1px solid #1a1612; background:#ece7dc; padding:18px 22px; display:flex; flex-direction:column; gap:12px;">
+    <div style="display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; font-size:11px; letter-spacing:.06em;">
+      <span onClick="{{ goHome }}" style="color:#1a1612; font-weight:700; letter-spacing:.06em; cursor:pointer;">NUCLIDE RESEARCH</span>
+      <span style="color:#c9c3b6;">|</span>
+      <span class="lnk" onClick="{{ goCatalog }}" style="color:#5a554d; cursor:pointer;">Catalog</span>
+      <span class="lnk" onClick="{{ goFind }}" style="color:#5a554d; cursor:pointer;">Findings</span>
+      <span class="lnk" onClick="{{ goWires }}" style="color:#5a554d; cursor:pointer;">Wires</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:900},&quot;defaultView&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;catalog&quot;,&quot;findings&quot;,&quot;wires&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showLinkage&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const dv = props.defaultView;
+    this.state = { view: (["home","catalog","findings","wires"].includes(dv))?dv:"home", search:"", tier:"all", sector:"all", pSearch:"", pType:"all", pCat:"all", pTier:"all", pSort:"new", openPost:null, postFull:false };
+    this.posts = [];
+    this.wires = [];
+
+    this.tierMeta = {
+      "A":  {color:"#bb377b", sev:0},
+      "A*": {color:"#cf6f9e", sev:1},
+      "B":  {color:"#c8862a", sev:2},
+      "C":  {color:"#0c7a5d", sev:3},
+      "n/a":{color:"#8a857c", sev:4}
+    };
+
+    // ---- per-platform exposure tier (auth posture shipped) ----
+    this.platformTier = {
+      "Flowise":"C","Langflow":"A*","Dify":"B","Open WebUI":"C","LiteLLM":"A*","Ollama":"A","n8n":"C","SillyTavern":"A*",
+      "ChromaDB":"A*","Qdrant":"A*","Weaviate":"A*","Milvus":"A*","pgvector":"A*","Redis Stack":"A*","Vespa":"A","LanceDB":"C","Typesense":"C","Meilisearch":"A*",
+      "vLLM":"A*","Triton":"A*","TGI":"A*","llama.cpp":"A","LM Studio":"A*","GPT4All":"A*","NVIDIA NIM":"A*","text-generation-webui":"A","Kobold.cpp":"A","SGLang":"A*",
+      "MLflow":"A","Kubeflow":"A*","Ray":"A*","ClearML":"C","W&B":"C","Comet ML":"C","BentoML":"A*","Temporal":"A*","Argilla":"A*","Feast":"A*",
+      "LiteLLM Proxy":"A*","Portkey":"A*","Langfuse":"C","Helicone":"A*","Phoenix / Arize":"C",
+      "SuperAGI":"A*","OpenDevin":"A*","MetaGPT":"A*","AutoGen":"A*","AutoGPT":"A*","Skyvern":"A*",
+      "h2oGPT":"A*","Danswer / Onyx":"A*","Quivr":"A*","Khoj":"A*","RAGFlow":"A*","LibreChat":"C","AnythingLLM":"A*","LlamaIndex":"A*","Haystack":"A*","PrivateGPT":"A*","GraphRAG":"A*","LightRAG":"A",
+      "ComfyUI":"A","Stable Diffusion":"A","AUTOMATIC1111":"A","InvokeAI":"A*","Fooocus":"A",
+      "Tabby":"C","Refact":"A*","Sourcegraph Cody":"C","OpenHands":"A*","Continue.dev":"A*","Devstral":"A*",
+      "MCP over HTTP / SSE":"A*","FastMCP":"A*","mcp-proxy":"A","Cloudflare Workers MCP":"A*",
+      "OPENAI_API_KEY":"A","ANTHROPIC_API_KEY":"A","GROQ_API_KEY":"A","HF_TOKEN":"A",".env files":"A",
+      "Docker daemon":"A","Kubernetes":"A*","kubelet":"A*","etcd":"A","Consul":"A*","Vault":"A*",
+      "Velero":"A*","restic REST":"A*","Barman":"A*","Longhorn":"A*","Qdrant /snapshots":"A*",
+      "NVIDIA DCGM":"A","Ray Dashboard":"A*","RunPod":"A*","Vast.ai":"A*","GPUStack":"A*",
+      "Deception-fleet signatures":"n/a","Honeypot canaries":"n/a",
+      "Metabase":"A*","Grafana":"A*","Superset":"A*","Redash":"A*",
+      "Whisper.cpp":"A","Coqui TTS":"A","AllTalk TTS":"A","LocalAI audio":"A*","pyAnnote":"A",
+      "JupyterHub":"C","VS Code Server":"A*","Jupyter AI":"A*",
+      "Streamlit":"A",
+      "Gradio":"A","QuestDB":"A*","PocketBase":"A*","NATS":"A*","CouchDB":"A*","SurrealDB":"A*",
+      "Selenium Grid":"A","raw Chromium CDP":"A","Browserless":"A*",
+      "doccano":"C","Label Studio":"C","Prodigy":"C","CVAT":"C",
+      "Garak":"n/a","Promptfoo":"n/a","DeepEval":"n/a","AILuminate":"C","Patronus AI":"C",
+      "LlamaGuard":"A*","NeMo Guardrails":"A*","Lakera Guard":"C","Guardrails AI":"A*",
+      "Elasticsearch":"A","OpenSearch":"A*","ELSER / kNN plugins":"A*",
+      "Leaked credential stores":"A","Agent-memory backends":"A*",
+      "HuggingFace TEI":"A","infinity-embedding":"A","llama.cpp embedding":"A","SentenceTransformers":"A",
+      "dcm4chee":"A*","Orthanc":"A*","OHIF":"A*","CodeProject.AI":"A*","Frigate NVR":"A*","OpenMetadata":"A*","DataHub":"A*","Apache Atlas":"A*","Marquez":"A*",
+      "Apache Airflow":"A*","Prefect":"A*","Dagster":"A*","Argo Workflows":"A*","Flyte":"A*","Mage.ai":"A*","ZenML":"A*","Kestra":"A*",
+      "Mem0":"A*","Letta / MemGPT":"A*","Zep":"A*","hindsight-mcp":"A*",
+      "Recommenders":"n/a","Ranking systems":"n/a","Spam / abuse classifiers":"n/a","Fraud detection":"n/a","Personalization":"n/a",
+      "OneAPI / NewAPI":"A*","Envoy":"A*",
+      "Sluice":"C","Salus":"C","Clawvisor":"C","MinIO":"C","Honeypot canary signatures":"n/a","Whisper.cpp server":"A","ClickHouse":"A*","Apache Pinot":"A*","SentenceTransformers server":"A","Fraud-detection models":"n/a","Personalization engines":"n/a"
+    };
+
+    // ---- 33 categories ----
+    this.allCats = [
+      {n:"01", name:"LLM Orchestration", rate:0, status:"surveyed", metric:"cloud unauth", platforms:["Flowise","Langflow","Dify","Open WebUI","LiteLLM","Ollama","n8n","SillyTavern"], note:"Workflow UIs wiring LLM calls, tools and retrieval into pipelines, the credential nexus."},
+      {n:"02", name:"Vector Databases", rate:100, status:"surveyed", count:142, metric:"class-A unauth", platforms:["ChromaDB","Qdrant","Weaviate","Milvus","pgvector","Redis Stack","Vespa","LanceDB","Typesense","Meilisearch"], note:"Embedding stores. Milvus held 1.21M face embeddings; Weaviate 13,631 PII objects; Redis Stack 78/78 open."},
+      {n:"03", name:"Model Serving", rate:100, status:"surveyed", count:388, metric:"class-A unauth", platforms:["vLLM","Triton","TGI","llama.cpp","LM Studio","GPT4All","NVIDIA NIM","text-generation-webui","Kobold.cpp","SGLang"], note:"Runtimes turning a prompt into a generation. One Triton logged 127M minor-detection inferences."},
+      {n:"04", name:"Training & Experiments", rate:100, status:"surveyed", count:11, metric:"unauth + CVE", platforms:["MLflow","Kubeflow","Ray","ClearML","W&B","Comet ML","BentoML","Temporal","Argilla","Feast"], note:"Trackers and registries. 2 of 11 MLflow hosts were actively exploited via CVE-2023-1177."},
+      {n:"05", name:"Gateways & Monitoring", rate:88.9, status:"surveyed", metric:"signup open", platforms:["LiteLLM Proxy","Portkey","Langfuse","Helicone","Phoenix / Arize"], note:"Proxy and trace platforms logging every prompt and response, often with PII and keys."},
+      {n:"06", name:"Agent Frameworks", rate:0, status:"queued", metric:"survey queued", platforms:["SuperAGI","OpenDevin","MetaGPT","AutoGen","AutoGPT","Skyvern"], note:"Autonomous agents driving tools and memory; definitions embed cloud and database credentials."},
+      {n:"07", name:"RAG Stacks", rate:87.2, status:"surveyed", count:19, metric:"register open", platforms:["h2oGPT","Danswer / Onyx","Quivr","Khoj","RAGFlow","LibreChat","AnythingLLM","LlamaIndex","Haystack","PrivateGPT","GraphRAG","LightRAG"], note:"Retrieval chat apps. AnythingLLM ships hardened (0%), the cohort's instructive exception."},
+      {n:"08", name:"Image Generation", rate:77.5, status:"surveyed", metric:"no auth concept", platforms:["ComfyUI","Stable Diffusion","AUTOMATIC1111","InvokeAI","Fooocus"], note:"GPU diffusion servers. A Changsha ComfyUI rig ran a turnkey deepfake pipeline on 8×A100."},
+      {n:"09", name:"Code Assistants", rate:0, status:"surveyed", count:52, metric:"OpenHands unauth", platforms:["Tabby","Refact","Sourcegraph Cody","OpenHands","Continue.dev","Devstral"], note:"Completion backends. 52 unauth OpenHands; Tabby + Cody confirmed hardened (0/70)."},
+      {n:"10", name:"MCP Servers", rate:0, status:"surveyed", count:95, metric:"confirmed", platforms:["MCP over HTTP / SSE","FastMCP","mcp-proxy","Cloudflare Workers MCP"], note:"Tool surfaces for LLMs. 28 of 95 exposed tools, incl. full send/read/delete Gmail CRUD."},
+      {n:"11", name:"Credential Leaks", rate:0, status:"surveyed", metric:"active", platforms:["OPENAI_API_KEY","ANTHROPIC_API_KEY","GROQ_API_KEY","HF_TOKEN",".env files"], note:"Provider keys and .env files left public, the bridge from recon to access."},
+      {n:"12", name:"Container Infrastructure", rate:0, status:"in progress", metric:"tier-2 survey", platforms:["Docker daemon","Kubernetes","kubelet","etcd","Consul","Vault"], note:"Docker, Kubernetes, etcd, Vault, exposure here is the entire AI deployment."},
+      {n:"13", name:"Backup + Snapshot", rate:0, status:"surveyed", metric:"269GB exposed", platforms:["Velero","restic REST","Barman","Longhorn","Qdrant /snapshots"], note:"Recovery tooling; 269 GB of Qdrant snapshots exposed, model weights plus stale credentials."},
+      {n:"14", name:"GPU + Compute Dashboards", rate:15, status:"surveyed", metric:"Ray unauth", platforms:["NVIDIA DCGM","Ray Dashboard","RunPod","Vast.ai","GPUStack"], note:"Cluster dashboards; Ray's ShadowRay (CVE-2023-48022) is job-submission RCE, 463-IP attacker fleet."},
+      {n:"15", name:"Fingerprinting Canaries", rate:0, status:"surveyed", metric:"detection logic", platforms:["Deception-fleet signatures","Honeypot canaries"], note:"Deception-fleet and honeypot signatures, the 393-host AS63949 fleet, detection logic, not a product."},
+      {n:"16", name:"BI + Dashboards", rate:71, status:"in progress", metric:"Spark UI unauth", platforms:["Metabase","Grafana","Superset","Redash"], note:"Analytics frontends storing backend connection strings; Superset/Metabase have pre-auth CVEs."},
+      {n:"17", name:"Voice + Audio AI", rate:100, status:"surveyed", count:6, metric:"port-9000 unauth", platforms:["Whisper.cpp","Coqui TTS","AllTalk TTS","LocalAI audio","pyAnnote"], note:"TTS, voice cloning and transcription; a deepfake-impersonation primitive at scale."},
+      {n:"18", name:"Jupyter / JupyterHub", rate:0, status:"surveyed", count:18, metric:"univ scope", platforms:["JupyterHub","VS Code Server","Jupyter AI"], note:"Shared notebook compute. A token-disabled lab Cortical Labs CL1 was shell-compromised within a day."},
+      {n:"19", name:"Streamlit Data Apps", rate:100, status:"surveyed", count:551, metric:"no built-in auth", platforms:["Streamlit"], note:"Data-app frontends with no auth concept; trading bots dominant. 551 confirmed, all open."},
+      {n:"20", name:"Gradio + Specialty Data", rate:0, status:"in progress", metric:"port-7860 + OLAP", platforms:["Gradio","QuestDB","PocketBase","NATS","CouchDB","SurrealDB"], note:"Demo UIs plus OLAP/NoSQL substrate co-opted for AI-adjacent workloads."},
+      {n:"21", name:"Browser Agents", rate:100, status:"surveyed", count:153, metric:"confirmed unauth", platforms:["Selenium Grid","raw Chromium CDP","Browserless","Skyvern"], note:"Headless-Chrome endpoints; remote browser control as a service via raw CDP."},
+      {n:"22", name:"Data Labeling", rate:1, status:"surveyed", count:348, metric:"~99% auth-on", platforms:["doccano","Argilla","Label Studio","Prodigy","CVAT"], note:"PII-heavy annotation tools, but the auth-off thesis breaks here: ~99% ship locked."},
+      {n:"23", name:"AI Safety Eval", rate:0, status:"surveyed", metric:"0 at pop-scale", platforms:["Garak","Promptfoo","DeepEval","AILuminate","Patronus AI"], note:"Red-team tooling. Taught Insight #6: single-word matching gave 6 false positives, 0 true."},
+      {n:"24", name:"Safety Guardrail + Obs.", rate:74.5, status:"surveyed", metric:"projects unauth", platforms:["LlamaGuard","NeMo Guardrails","Lakera Guard","Guardrails AI","Langfuse","Phoenix / Arize"], note:"Guardrail and trace layers, ironically often the least-protected tier."},
+      {n:"25", name:"Elasticsearch", rate:40, status:"surveyed", count:42, metric:"~40% live unauth", platforms:["Elasticsearch","OpenSearch","ELSER / kNN plugins"], note:"Corpus layer of enterprise AI. Sanctionscanner: 79M KYB + 6.2M sanctions records, already ransomed."},
+      {n:"26", name:"Exfil Creds + Agent Memory", rate:0, status:"in progress", metric:"live secrets", platforms:["Leaked credential stores","Agent-memory backends"], note:"Leaked credential stores and agent-memory backends carrying live secrets."},
+      {n:"27", name:"Embedding Services", rate:0, status:"queued", metric:"masscan-seeded", platforms:["HuggingFace TEI","infinity-embedding","llama.cpp embedding","SentenceTransformers"], note:"Vectorizers; fingerprinting the embedder pins the RAG framework and vector store."},
+      {n:"28", name:"Medical Edge + Governance", rate:0, status:"queued", metric:"HIPAA-class", platforms:["dcm4chee","Orthanc","OHIF","CodeProject.AI","Frigate NVR","OpenMetadata","DataHub","Apache Atlas","Marquez"], note:"Clinical imaging and data-governance catalogs, HIPAA-class exposure."},
+      {n:"29", name:"Workflow Orchestration", rate:22, status:"surveyed", metric:"Airflow /home", platforms:["Apache Airflow","Prefect","Dagster","Argo Workflows","Temporal","Flyte","Mage.ai","ZenML","Kestra"], note:"Schedulers; 8 Airflow hosts unauth via the /home anonymous-role bypass (Insight #8)."},
+      {n:"30", name:"Agent Memory", rate:0, status:"surveyed", metric:"CRUD exposed", platforms:["Mem0","Letta / MemGPT","Zep","hindsight-mcp"], note:"Memory backends. Mem0 stores held citizen-ID cards, wallet balances and private diaries."},
+      {n:"31", name:"Classical ML", rate:0, status:"queued", metric:"survey queued", platforms:["Recommenders","Ranking systems","Spam / abuse classifiers","Fraud detection","Personalization"], note:"Recommenders, fraud and abuse classifiers, the pre-LLM ML still running everywhere."},
+      {n:"32", name:"AI Gateways", rate:97.8, status:"surveyed", count:1857, metric:"functional unauth", platforms:["LiteLLM","OneAPI / NewAPI","Envoy","Portkey"], note:"Reseller proxies. 1,857 burnable unauth gateways; 2 billed the operator's Anthropic quota."},
+      {n:"33", name:"AI Email Guardrails", rate:0, status:"queued", metric:"emerging", platforms:["Sluice","Salus","Clawvisor"], note:"Email-security AI layers; an emerging category with a population worth tracking."}
+    ];
+  }
+
+  tierOf(p){ return this.platformTier[p] || "n/a"; }
+  tierColor(t){ return (this.tierMeta[t]||this.tierMeta["n/a"]).color; }
+  rateColor(r){ return r>=70 ? "#bb377b" : (r>=30 ? "#cf6f9e" : "#0c7a5d"); }
+
+  buildCat(c){
+    const chips = c.platforms.map(p=>{ const t=this.tierOf(p); return {name:p, tier:t==="n/a"?"":t, color:this.tierColor(t), sev:(this.tierMeta[t]||this.tierMeta["n/a"]).sev}; })
+      .sort((a,b)=>a.sev-b.sev);
+    const tiersPresent = new Set(c.platforms.map(p=>this.tierOf(p)));
+    let worst="n/a"; ["A","A*","B","C"].forEach(t=>{ if(worst==="n/a" && tiersPresent.has(t)) worst=t; });
+    const r = (c.unauthRate!=null?c.unauthRate:(c.rate!=null?c.rate:null));
+    const cf = (c.confirmed!=null?c.confirmed:(c.count!=null?c.count:null));
+    return {
+      n:c.n, name:c.name, note:c.note, chips,
+      tiers:[...tiersPresent],
+      badge:worst, badgeColor:this.tierColor(worst),
+      metricLabel:c.metric,
+      rateText: (r!=null ? r+"% unauth" : (cf!=null ? cf.toLocaleString()+" hosts" : "not measured")),
+      barWidth: (r!=null ? r : (cf!=null ? Math.min(100, Math.round(Math.sqrt(cf)*4)) : 4)),
+      barColor: (r!=null ? (r>=70?"#bb377b":(r>=30?"#cf6f9e":"#0c7a5d")) : "#c9c3b6"),
+      statusText: (c.status||"").toUpperCase()
+    };
+  }
+
+  renderVals(){
+    const s = this.state;
+    const cats0 = (this.data && this.data.categories) ? this.data.categories : this.allCats;
+    const q = (s.search||"").trim().toLowerCase();
+    const filtered = cats0.filter(c=>{
+      const pls = c.platforms||[];
+      if(s.tier!=="all" && !pls.some(p=>this.tierOf(p)===s.tier)) return false;
+      if(!q) return true;
+      return (c.n+" "+c.name+" "+(c.note||"")+" "+pls.join(" ")).toLowerCase().includes(q);
+    });
+
+    const typeMeta = { "case-study":{label:"CASE STUDY",color:"#9a2762"}, analysis:{label:"ANALYSIS",color:"#5a6b86"}, article:{label:"ARTICLE",color:"#1a1612"}, advisory:{label:"ADVISORY",color:"#bb377b"}, insight:{label:"INSIGHT",color:"#0c7a5d"}, survey:{label:"SURVEY",color:"#c8862a"}, wire:{label:"WIRE",color:"#1a1612"} };
+    const catName = n => { const c=(this.data&&this.data.categories||[]).find(x=>x.n===n); return c?c.name:null; };
+    const pq=(s.pSearch||"").trim().toLowerCase();
+    const postsF=(this.posts||[]).filter(p=>{
+      if(p.type==="tool") return false;
+      if(s.pType!=="all" && p.type!==s.pType) return false;
+      if(s.pCat!=="all" && !(p.category===s.pCat || (p.categories||[]).includes(s.pCat))) return false;
+      if(s.pTier!=="all" && p.tier!==s.pTier) return false;
+      if(pq && !((p.title+" "+(p.dek||"")+" "+(p.excerpt||"")+" "+(p.category||"")+" "+(p.sector||"")+" "+((p.categories||[]).join(" "))).toLowerCase().includes(pq))) return false;
+      return true;
+    });
+    postsF.sort((a,b)=> s.pSort==="old" ? (a.date||"").localeCompare(b.date||"") : (b.date||"").localeCompare(a.date||""));
+    const postRows=postsF.map(p=>({
+      id:p.id,
+      title:p.title, excerpt:p.excerpt||p.dek||"", source:p.source||"", date:p.date||"",
+      typeLabel:(typeMeta[p.type]||{}).label||(p.type||"").toUpperCase(), typeColor:(typeMeta[p.type]||{}).color||"#1a1612",
+      catLabel: p.category ? (p.category+(catName(p.category)?" · "+catName(p.category):"")) : (p.type==="tool" ? (((p.stats||[]).find(x=>x.label==="group")||{}).value||"Toolchain") : "Methodology"),
+      tierColor: p.tier ? this.tierColor(p.tier) : ((typeMeta[p.type]||{}).color||"#c9c3b6"),
+      open:()=>this.setState({openPost:p.id, postFull:false})
+    }));
+    // ---- facet counts (context-aware: respect every active filter except the
+    //      one the chip belongs to, so a count == what selecting it would show) ----
+    const nonTool=(this.posts||[]).filter(p=>p.type!=="tool");
+    const matchSearch=p=>!pq||((p.title+" "+(p.dek||"")+" "+(p.excerpt||"")+" "+(p.category||"")+" "+(p.sector||"")+" "+((p.categories||[]).join(" "))).toLowerCase().includes(pq));
+    const matchCat=p=>s.pCat==="all"||p.category===s.pCat||(p.categories||[]).includes(s.pCat);
+    const matchType=p=>s.pType==="all"||p.type===s.pType;
+    const matchTier=p=>s.pTier==="all"||p.tier===s.pTier;
+    // type chip counts: apply cat + tier + search, not type
+    const typeBase=nonTool.filter(p=>matchCat(p)&&matchTier(p)&&matchSearch(p));
+    const typeCount=t=>typeBase.filter(p=>p.type===t).length;
+    // tier chip counts: apply cat + type + search, not tier
+    const tierBase=nonTool.filter(p=>matchCat(p)&&matchType(p)&&matchSearch(p));
+    const tierCount=t=>tierBase.filter(p=>p.tier===t).length;
+    // post count per category (over the full non-tool corpus, for catalog links)
+    const catPostCount=n=>nonTool.filter(p=>p.category===n||(p.categories||[]).includes(n)).length;
+
+    const catOptions=[{v:"all",label:"All categories"}].concat((this.data&&this.data.categories||[]).map(c=>({v:c.n,label:c.n+" · "+c.name})));
+
+    // ---- zero-results quick-jump categories: the most-populated categories ----
+    const topCats=(this.data&&this.data.categories||[]).map(c=>({n:c.n,name:c.name,k:catPostCount(c.n)}))
+      .filter(c=>c.k>0).sort((a,b)=>b.k-a.k).slice(0,3)
+      .map(c=>({ label:c.n+" · "+c.name+" ("+c.k+")", go:()=>this.setState({view:"findings", openPost:null, pCat:c.n, pType:"all", pTier:"all", pSearch:""}) }));
+
+    const openP=this.findItem(s.openPost);
+    const repoUrl=(openP&&(openP.source||"").indexOf("github.com")===0)?"https://"+openP.source:((openP&&/^https?:/.test(openP.source||""))?openP.source:"");
+    const postObj=openP?{ title:openP.title, dek:openP.dek||openP.excerpt||"", date:openP.date||"", source:openP.source||"", typeLabel:(typeMeta[openP.type]||{}).label||(openP.type||"").toUpperCase(), typeColor:(typeMeta[openP.type]||{}).color||"#1a1612", stats:openP.stats||[], isTool:openP.type==="tool", repoUrl:repoUrl, hasRepoUrl:!!repoUrl }:{ title:"", dek:"", date:"", source:"", typeLabel:"", typeColor:"#1a1612", stats:[], isTool:false, repoUrl:"", hasRepoUrl:false };
+
+    // ---- describe the active findings filter for the zero-results message ----
+    const activeBits=[];
+    if(s.pSearch&&s.pSearch.trim()) activeBits.push('search “'+s.pSearch.trim()+'”');
+    if(s.pCat!=="all") activeBits.push('category '+s.pCat+(catName(s.pCat)?" · "+catName(s.pCat):""));
+    if(s.pType!=="all") activeBits.push('type '+((typeMeta[s.pType]||{}).label||s.pType).toLowerCase());
+    if(s.pTier!=="all") activeBits.push('evidence '+s.pTier);
+    const noResultsText = activeBits.length
+      ? "Nothing matches "+activeBits.join(", ")+". Clear the filters or pick a category below."
+      : "No reports are available yet.";
+
+    return {
+      isHome:s.view==="home", isCatalog:s.view==="catalog", isFindings:s.view==="findings", isWires:s.view==="wires",
+      goHome:()=>this.setState({view:"home", openPost:null}), goCatalog:()=>this.setState({view:"catalog", openPost:null}), goFind:()=>this.setState({view:"findings", openPost:null}), goWires:()=>this.setState({view:"wires", openPost:null}),
+      wireRows:(this.wires||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(w=>({ id:w.id, title:w.title, excerpt:w.excerpt||w.dek||"", topic:w.topic||"", date:w.date||"", source:w.source||"NuClide Research", open:()=>this.setState({openPost:w.id, postFull:false}) })),
+      hCats:(cats0.length||33), hPlatforms:((this.data&&this.data.platforms&&this.data.platforms.length)||111), hExposures:(this._allTotal||37436), hReports:((this.posts&&this.posts.filter(p=>p.type!=="tool").length)||503),
+      snapshotDate:((this.posts&&this.posts.length)?this.posts.reduce((m,p)=>p.date>m?p.date:m,""):"2026-06-27"),
+      onSearch:(e)=>this.setState({search:e.target.value}),
+      tfAll:()=>this.setState({tier:"all"}), tfA:()=>this.setState({tier:"A"}), tfAstar:()=>this.setState({tier:"A*"}), tfB:()=>this.setState({tier:"B"}), tfC:()=>this.setState({tier:"C"}),
+      onPostSearch:(e)=>this.setState({pSearch:e.target.value}),
+      ptAll:()=>this.setState({pType:"all"}), ptCase:()=>this.setState({pType:"case-study"}), ptAnalysis:()=>this.setState({pType:"analysis"}), ptArticle:()=>this.setState({pType:"article"}), ptInsight:()=>this.setState({pType:"insight"}), ptSurvey:()=>this.setState({pType:"survey"}),
+      ctCase:typeCount("case-study"), ctSurvey:typeCount("survey"), ctInsight:typeCount("insight"), ctAnalysis:typeCount("analysis"), ctArticle:typeCount("article"),
+      ctTierA:tierCount("A"), ctTierAstar:tierCount("A*"), ctTierB:tierCount("B"), ctTierAll:tierBase.length, ctTierUntiered:tierBase.filter(p=>!p.tier).length,
+      onPostCat:(e)=>this.setState({pCat:e.target.value}),
+      sortNew:()=>this.setState({pSort:"new"}), sortOld:()=>this.setState({pSort:"old"}),
+      copyLink:()=>{ try{ const u=location.origin+location.pathname+"#findings/"+s.openPost; if(navigator.clipboard) navigator.clipboard.writeText(u); const el=document.getElementById("copyLinkBtn"); if(el){ el.textContent="✓ COPIED"; setTimeout(()=>{el.textContent="⧉ COPY LINK";},1400);} }catch(e){} },
+      ptierAll:()=>this.setState({pTier:"all"}), ptierA:()=>this.setState({pTier:"A"}), ptierAstar:()=>this.setState({pTier:"A*"}), ptierB:()=>this.setState({pTier:"B"}), ptierC:()=>this.setState({pTier:"C"}),
+      clearFilters:()=>{ const si=document.getElementById("postSearch"); if(si) si.value=""; this.setState({pSearch:"", pType:"all", pCat:"all", pTier:"all"}); },
+      noResults: postsF.length===0, noResultsText, noResultsCats: topCats,
+      closePost:()=>this.setState({openPost:null, postFull:false}), stop:(e)=>e.stopPropagation(),
+      postFull:!!s.postFull,
+      // read this.state (live) not s.postFull (render snapshot) so rapid double-clicks can't desync
+      toggleFull:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); this.setState({postFull:!this.state.postFull}); },
+      fullPressed: s.postFull ? "true" : "false",
+      fullLabel: s.postFull ? "Exit full screen" : "Expand to full screen",
+      fullWord: s.postFull ? "⤢ EXIT FULL" : "⤢ FULL",
+      // pressed-state invert for parity with the kit's other stateful seg buttons (React owns it, no imperative race)
+      fullBtnStyle: s.postFull
+        ? "font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.06em; background:#1a1612; border:1px solid #1a1612; color:#fbfaf6; padding:8px 12px; cursor:pointer;"
+        : "font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.06em; background:transparent; border:1px solid #1a1612; color:#1a1612; padding:8px 12px; cursor:pointer;",
+      // centered (default) strings are byte-faithful to the current hardcoded markup; fullscreen relocates the scroll container
+      ovStyle: s.postFull
+        ? "display:block; padding:0; overflow:hidden; background:rgba(22,20,15,0);"
+        : "display:flex; justify-content:center; align-items:flex-start; padding:40px 22px; overflow-y:auto; background:rgba(22,20,15,.55);",
+      dlgStyle: s.postFull
+        ? "border:none; max-width:none; width:100%; height:100%; box-shadow:none; display:flex; flex-direction:column; overflow:hidden;"
+        : "border:1px solid #1a1612; max-width:760px; width:100%; box-shadow:0 18px 50px rgba(0,0,0,.3);",
+      bodyStyle: s.postFull
+        ? "flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0;"
+        : "padding:24px 30px 30px;",
+      // fullscreen-only inner reading column cap (760px == centered panel width, so body looks dimensionally identical); empty = layout-neutral no-op
+      measureStyle: s.postFull ? "max-width:760px; margin:0 auto; padding:32px 30px 56px;" : "",
+      cats: filtered.map(c=>{ const built=this.buildCat(c); const k=catPostCount(c.n);
+        return Object.assign(built, { hasFindings:k>0, findingsText:k+(k===1?" finding":" findings"),
+          goFindings:(e)=>{ if(e&&e.preventDefault)e.preventDefault(); this.setState({view:"findings", openPost:null, pCat:c.n, pType:"all", pTier:"all", pSearch:""}); } }); }),
+      postRows, catOptions, post:postObj, postOpen:!!openP, postCountText: postsF.length+" REPORTS",
+      resultText: filtered.length + " OF 33 CATEGORIES"
+    };
+  }
+
+  componentDidMount(){
+    this.boot(); this.applyHash(); window.addEventListener("hashchange", ()=>this.applyHash());
+    // Escape closes the open post overlay (modal a11y).
+    this._onKeyDown=(e)=>{ if((e.key==="Escape"||e.key==="Esc") && this.state.openPost){ e.preventDefault(); this.setState({openPost:null, postFull:false}); } };
+    document.addEventListener("keydown", this._onKeyDown);
+    this.styleControls(); this.syncDocTitle();
+  }
+  componentWillUnmount(){ if(this._onKeyDown) document.removeEventListener("keydown", this._onKeyDown); }
+
+  applyHash(){
+    const h=(location.hash||"").replace(/^#\/?/,"");
+    if(!h) return;
+    const parts=h.split("/"); const v=parts[0]; const pid=parts[1];
+    const views=["home","catalog","findings","wires"]; const st={};
+    if(views.includes(v)) st.view=v;
+    if(pid){ st.view=(v==="wires"?"wires":"findings"); st.openPost=decodeURIComponent(pid); st.postFull=false; }
+    if(Object.keys(st).length) this.setState(st);
+  }
+  writeHash(){
+    let h=this.state.view;
+    if(this.state.openPost) h=(this.isWireId(this.state.openPost)?"wires/":"findings/")+this.state.openPost;
+    if(("#"+h)!==location.hash){ try{ history.replaceState(null,"","#"+h); }catch(e){} }
+  }
+  componentDidUpdate(){
+    this.styleControls();
+    this.writeHash();
+    this.syncDocTitle();
+    this.syncModal();
+    if(this.state.openPost){
+      if(this._renderedPost!==this.state.openPost){
+        const id=this.state.openPost; const el=document.getElementById("postBody");
+        if(el){
+          this._renderedPost=id;
+          this._bodyCache=this._bodyCache||{};
+          if(this._bodyCache[id]!=null){ el.innerHTML=this.renderMD(this._bodyCache[id]); }
+          else {
+            el.innerHTML="<div style='color:#8a857c; font-size:12px;'>Loading…</div>";
+            const dir=this.isWireId(id)?"wires/":"posts/";
+            fetch(dir+encodeURIComponent(id)+".md").then(r=>r.ok?r.text():"").then(md=>{
+              this._bodyCache[id]=md;
+              if(this.state.openPost===id){ const e2=document.getElementById("postBody"); if(e2) e2.innerHTML=this.renderMD(md||"_No content._"); }
+            }).catch(()=>{ const e2=document.getElementById("postBody"); if(e2) e2.innerHTML="<div style='color:#bb377b; font-size:12px;'>Could not load this report.</div>"; });
+          }
+        }
+      }
+    } else { this._renderedPost=null; }
+  }
+
+  // ---- modal focus management + body scroll lock (P0-3) ----
+  syncModal(){
+    // "open" only when the dialog has actually rendered (guards deep links to a
+    // missing/not-yet-loaded post id, which would otherwise lock scroll silently)
+    const open=!!this.state.openPost && !!document.getElementById("postDialog");
+    if(open && !this._modalOpen){
+      // newly opened: remember trigger, lock scroll, move focus into the dialog
+      this._modalOpen=true;
+      this._lastTrigger=(document.activeElement && document.activeElement!==document.body) ? document.activeElement : null;
+      try{ document.body.style.overflow="hidden"; }catch(e){}
+      const focusIn=()=>{ const btn=document.getElementById("postCloseBtn"); const dlg=document.getElementById("postDialog"); const tgt=btn||dlg; if(tgt&&typeof tgt.focus==="function") tgt.focus(); };
+      if(window.requestAnimationFrame) requestAnimationFrame(focusIn); else setTimeout(focusIn,0);
+    } else if(!open && this._modalOpen){
+      // closed: unlock scroll, restore focus to the element that opened it
+      this._modalOpen=false;
+      try{ document.body.style.overflow=""; }catch(e){}
+      const t=this._lastTrigger; this._lastTrigger=null;
+      if(t && document.contains(t) && typeof t.focus==="function"){ try{ t.focus(); }catch(e){} }
+    }
+  }
+
+  // ---- document.title per view / open post (P1-6) ----
+  syncDocTitle(){
+    const SUFFIX=" — NuClide Atlas";
+    let title="NuClide Atlas";
+    if(this.state.openPost){
+      const p=this.findItem(this.state.openPost);
+      title=(p&&p.title? p.title : "Report")+SUFFIX;
+    } else {
+      const names={home:"Home", catalog:"Catalog", findings:"Findings", wires:"Wires"};
+      title=(names[this.state.view]||"Home")+SUFFIX;
+    }
+    if(document.title!==title) document.title=title;
+  }
+
+  styleControls(){
+    const set=(id,active)=>{ const el=document.getElementById(id); if(!el)return; el.style.background=active?"#1a1612":"transparent"; el.style.color=active?"#fbfaf6":"#1a1612"; };
+    // nav buttons also carry aria-current="page" when they are the active view
+    const nav=(id,active)=>{ const el=document.getElementById(id); if(!el)return; set(id,active); if(active) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current"); };
+    nav("btnCat", this.state.view==="catalog"); nav("btnFind", this.state.view==="findings"); nav("btnWires", this.state.view==="wires");
+    set("tf_all", this.state.tier==="all"); set("tf_A", this.state.tier==="A"); set("tf_Astar", this.state.tier==="A*"); set("tf_B", this.state.tier==="B"); set("tf_C", this.state.tier==="C");
+    ["all","commercial","university","government","healthcare","critical"].forEach(id=>set("sec_"+id, (this.state.sector||"all")===id));
+    set("ps_new", this.state.pSort==="new"); set("ps_old", this.state.pSort==="old");
+    set("pt_all", this.state.pType==="all"); set("pt_casestudy", this.state.pType==="case-study"); set("pt_analysis", this.state.pType==="analysis"); set("pt_article", this.state.pType==="article"); set("pt_insight", this.state.pType==="insight"); set("pt_survey", this.state.pType==="survey");
+    set("ptier_all", this.state.pTier==="all"); set("ptier_A", this.state.pTier==="A"); set("ptier_Astar", this.state.pTier==="A*"); set("ptier_B", this.state.pTier==="B");
+  }
+
+  boot(){
+    // cache:"no-cache" -> always revalidate against the ETag. GitHub Pages serves
+    // these with max-age=600, which otherwise serves a stale dataset (e.g. a newly
+    // added wire is invisible for up to 10 min). Revalidation is a cheap 304 when
+    // unchanged, a fresh 200 the moment the file changes.
+    const j = u => fetch(u, {cache:"no-cache"}).then(r=>r.json());
+    j("nuclide-atlas.json").then(d=>{ this.ingest(d); this.forceUpdate(); }).catch(()=>{});
+    j("nuclide-posts.json").then(d=>{ this.posts=d.posts||[]; this.forceUpdate(); }).catch(()=>{});
+    // Wires live in their own dataset (and own body dir) so the build_posts.py
+    // corpus rebuild never touches them. Keyed by id like posts so the modal,
+    // hash routing and renderMD all reuse unchanged.
+    j("nuclide-wires.json").then(d=>{ this.wires=d.wires||[]; this.forceUpdate(); }).catch(()=>{});
+  }
+  // Resolve an open id against findings first, then wires.
+  findItem(id){ return (this.posts||[]).find(p=>p.id===id) || (this.wires||[]).find(w=>w.id===id) || null; }
+  isWireId(id){ return (this.wires||[]).some(w=>w.id===id); }
+
+  ingest(d){
+    this.data = d;
+    // CONFIRMED EXPOSURES = sum of per-platform confirmed-host counts. This is a
+    // real, corpus-derived total (total confirmed exposed hosts across surveyed
+    // platforms), not the old map-heat sum. The map/thesis keys it replaced
+    // (perCountryBySector/findings/cohort) were removed with the map view.
+    this._allTotal=(d.platforms||[]).reduce((a,p)=>{
+      const c=parseInt(p.confirmed,10); return a+(isNaN(c)?0:c);
+    },0);
+  }
+  renderMD(md){
+    const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    const inl=s=>s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`(.+?)`/g,"<code style='background:#e6e0d4; padding:1px 4px; font-size:12px;'>$1</code>");
+    const parts=(md||"").split("```"); let html="";
+    parts.forEach((chunk,i)=>{
+      if(i%2===1){ html+=`<pre style="background:#1a1612; color:#ece7dc; padding:13px 15px; overflow-x:auto; font-size:11.5px; line-height:1.55; margin:14px 0;">${esc(chunk.replace(/^\n+|\n+$/g,""))}</pre>`; return; }
+      chunk.split(/\n\n+/).forEach(block=>{
+        const b=block.trim(); if(!b) return;
+        // Render line-by-line so a heading that leads a block (no blank line
+        // before the following text) still renders as a heading, and tables/
+        // lists/headings can interleave within one block.
+        const lines=b.split("\n"); let buf=[];
+        const flush=()=>{ if(!buf.length) return;
+          const seg=buf.join("\n").trim(); buf=[];
+          if(!seg) return;
+          if(seg.split("\n").every(l=>l.trim().indexOf("- ")===0||l.trim().indexOf("* ")===0)){
+            html+="<ul style='margin:9px 0; padding-left:18px;'>"+seg.split("\n").map(l=>`<li style="font-family:'Source Serif 4',Georgia,serif; font-size:13px; line-height:1.6; color:#3a342c; margin-bottom:5px;">${inl(esc(l.trim().replace(/^[-*]\s+/,"")))}</li>`).join("")+"</ul>";
+          } else if(seg.split("\n").filter(l=>l.trim().indexOf("|")===0||l.includes("|")).length>=2 && /^\s*\|?[\s:|-]+\|/.test(seg.split("\n")[1]||"")){
+            const rows=seg.split("\n").filter(l=>l.trim()); const cells=r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+            const head=cells(rows[0]); const body=rows.slice(2).map(cells);
+            html+="<table style='border-collapse:collapse; margin:12px 0; font-size:12px; width:100%;'><thead><tr>"+head.map(h=>`<th style="text-align:left; border-bottom:2px solid #1a1612; padding:5px 9px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.04em;">${inl(esc(h))}</th>`).join("")+"</tr></thead><tbody>"+body.map(r=>"<tr>"+r.map(c=>`<td style="border-bottom:1px solid #d8d4cd; padding:5px 9px; font-family:'Source Serif 4',Georgia,serif; color:#3a342c;">${inl(esc(c))}</td>`).join("")+"</tr>").join("")+"</tbody></table>";
+          } else {
+            html+=`<p style="font-family:'Source Serif 4',Georgia,serif; font-size:13.5px; line-height:1.72; color:#3a342c; margin:10px 0;">${inl(esc(seg))}</p>`;
+          }
+        };
+        lines.forEach(line=>{
+          const l=line.trim();
+          if(l.indexOf("### ")===0){ flush(); html+=`<h4 style="font-family:'Newsreader', Georgia, serif; font-size:14px; font-weight:600; margin:16px 0 6px;">${inl(esc(l.slice(4)))}</h4>`; }
+          else if(l.indexOf("## ")===0){ flush(); html+=`<h3 style="font-family:'Newsreader', Georgia, serif; font-size:16px; font-weight:600; margin:20px 0 8px;">${inl(esc(l.slice(3)))}</h3>`; }
+          else if(l.indexOf("# ")===0){ flush(); html+=`<h2 style="font-family:'Newsreader', Georgia, serif; font-size:19px; font-weight:700; margin:22px 0 9px;">${inl(esc(l.slice(2)))}</h2>`; }
+          else { buf.push(line); }
+        });
+        flush();
+      });
+    });
+    return html;
+  }
+
+}
+</script>
+</body>
+</html>

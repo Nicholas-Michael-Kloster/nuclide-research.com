@@ -1,0 +1,136 @@
+{
+  "wires": [
+    {
+      "id": "mlflow-unauth-attack-chain",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-29",
+      "topic": "MLOps security",
+      "title": "MLflow Without Auth Is a Persistent Reconnaissance Platform",
+      "dek": "An unauthenticated MLflow server hands attackers 4,000 S3 keys, researcher identities, and cluster topology before a credential is stolen. A poisoned model version converts that recon into RCE inside the training cluster.",
+      "excerpt": "Two attack chains against MLflow's default no-auth posture: chain one extracts the complete artifact path map and researcher directory structure from the REST API as pre-positioning for credential events; chain two registers a poisoned pyfunc model that triggers pickle RCE inside a Kubernetes pod with a service account JWT in scope.",
+      "stats": []
+    },
+    {
+      "id": "slopsquatting-hallucinated-dependencies",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "Supply-chain security",
+      "title": "The AI Is the Distribution Channel",
+      "dek": "LLM package hallucinations are repeatable, so attackers pre-register the fake names. The hallucination is not the vulnerability; the unverified dependency-add is.",
+      "excerpt": "Why repeatable hallucinations make slopsquatting work, how the attack changes shape in Go where the import path is the repo URL, why existence is not safety, and the private-proxy plus new-dependency-gate plus go/analysis pass that makes a hallucinated import fail closed in CI.",
+      "stats": []
+    },
+    {
+      "id": "sleeper-agents-backdoored-weights",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "Supply-chain security",
+      "title": "Safety Training Taught It to Hide",
+      "dek": "A backdoor in opaque weights cannot be proven absent, and safety training can entrench it rather than remove it. A signature proves custody, not safety.",
+      "excerpt": "Why third-party model validation cannot certify the absence of a backdoor, the three results that cap detection (unbounded triggers, sleeper-agent persistence, provably-undetectable constructions), and the four-layer stack (provenance, behavioral, mechanistic, containment) that reduces risk without promising proof.",
+      "stats": []
+    },
+    {
+      "id": "federated-learning-poisoning",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "ML pipeline security",
+      "title": "The Mean Has a Breakdown Point of Zero",
+      "dek": "One malicious update moves an averaged model without bound. Robust aggregation raises the attacker's cost, it does not prove isolation, and Sybil identity is the assumption every bound rests on.",
+      "excerpt": "Why FedAvg model-replacement works in a single round, how Sybil attacks break the bounded-fraction assumption every robust aggregator needs, what Krum and Trimmed Mean actually buy, and the layered identity-norm-aggregation-Sybil-monitor architecture that holds when each piece alone has a published break.",
+      "stats": []
+    },
+    {
+      "id": "rag-multitenancy-isolation-boundary",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "RAG security",
+      "title": "The Boundary Is Not in the Vectors",
+      "dek": "Tenant isolation in RAG is a server-enforced access-control invariant, not a property of embedding geometry. Distance thresholds are not a boundary; the query path is.",
+      "excerpt": "Why proximity is not access, where embedding overlap actually becomes a cross-tenant leak, the pre-filter versus post-filter distinction that decides isolation, and the namespace-per-tenant architecture that makes a cross-tenant query unexpressible.",
+      "stats": []
+    },
+    {
+      "id": "indirect-prompt-injection-browser-agents",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "Agent security",
+      "title": "The Payload CSP Can't See",
+      "dek": "Indirect prompt injection rides in hidden DOM, and CSP is aimed at the wrong layer. The load-bearing controls are network egress allowlisting and action gating.",
+      "excerpt": "Why CSP cannot stop indirect prompt injection in autonomous browsing agents, where the hidden-DOM payload actually lives, and the layered containment (egress isolation, action gating, dual-LLM separation, DOM sanitization) that does the real work.",
+      "stats": []
+    },
+    {
+      "id": "llm-polymorphism-behavioral-detection",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "Detection engineering",
+      "title": "LLM Mutates Syntax for Free",
+      "dek": "Local LLMs make code variants free, so static signatures collapse. Detect the invariant the objective forces the adversary to keep.",
+      "excerpt": "Why local LLMs dissolve signature-based detection, why behavior is the durable layer, and the four SIEM detection classes (lineage, entropy, API co-occurrence, prevalence) plus risk-based alerting that catch polymorphic variants.",
+      "stats": []
+    },
+    {
+      "id": "proxy-header-auth-bypass-llm-gateway",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "Gateway security",
+      "title": "The Header the Edge Forgot to Strip",
+      "dek": "Forwarded headers are attacker-controlled unless a trusted hop overwrites them. How proxy misconfiguration bypasses auth in front of LLM endpoints, and how to audit for it.",
+      "excerpt": "Why X-Forwarded-For and X-Auth-User misconfiguration leads to authentication bypass at the LLM gateway, the seven bypass classes worth testing, and the inverted-contract auditor design that catches them without false positives.",
+      "stats": []
+    },
+    {
+      "id": "pickle-model-serialization-rce",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "Supply-chain security",
+      "title": "Pickle Is Not a Model Format, It Is a Payload",
+      "dek": "Pickle is a serialized program, and load runs it. Why model serialization is RCE by design, and how to migrate a registry to Safetensors and ONNX.",
+      "excerpt": "Why Python pickle makes every model artifact an untrusted executable, why the framework wrappers do not save you, and the ingest-convert-sign-allowlist pipeline that moves a model registry to non-executable Safetensors and ONNX.",
+      "stats": []
+    },
+    {
+      "id": "gpu-operator-k8s-attack-surface",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "Cloud-native security",
+      "title": "Hardening NVIDIA GPU Workloads on Kubernetes",
+      "dek": "The GPU Operator trades container isolation for performance. Where the boundaries leak, and the runtime policies that claw them back.",
+      "excerpt": "Why GPU pods break the container trust model, the four attack surfaces the NVIDIA GPU Operator introduces, and the capability, seccomp, admission, and MIG controls that prevent cross-container VRAM leakage and host breakout.",
+      "stats": []
+    },
+    {
+      "id": "power-side-channels-ai-accelerators",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "Physical-layer security",
+      "title": "Power Side-Channels Against AI Accelerators",
+      "dek": "Power and EM analysis against GPUs and TPUs is an architectural leak, not a patchable bug. A layered defense matched to attacker vantage.",
+      "excerpt": "Why on-premise inference servers leak through the physics of the multiply-accumulate, how the attack taxonomy maps onto SIMT and systolic architectures, and which mitigations actually raise the work factor.",
+      "stats": []
+    },
+    {
+      "id": "watermarks-vs-telemetry",
+      "type": "wire",
+      "source": "NuClide Research",
+      "date": "2026-06-28",
+      "topic": "AI governance",
+      "title": "Why Output Watermarks Fail and Telemetry Wins",
+      "dek": "Token-distribution watermarking is a weak attribution primitive with a known robustness ceiling. Move the trust anchor from the artifact to the logs you control.",
+      "excerpt": "The theoretical limits of token-distribution watermarking, why synonym and paraphrase scrubbing collapses detection to chance, and how to build AI governance on server-side telemetry instead.",
+      "stats": []
+    }
+  ]
+}
