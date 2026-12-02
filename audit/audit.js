@@ -40,8 +40,8 @@
       ],
       primary_label: "Purchase via GitHub Sponsors",
       primary_href: SPONSORS_URL,
-      secondary_label: "Request Lab Kit Access",
-      secondary_href: ISSUE_BASE + "?title=" + encodeURIComponent("[NuClide Lab Kit] Request Solo ($49) or Team/University ($499) Access") + "&body=" + encodeURIComponent("Tier: Applied Cryptanalysis & PQC Lab Kit\nSeats / Cohort Size:\nOrganization / University:\nNotes:")
+      secondary_label: "Request Lab Kit via Sponsors",
+      secondary_href: SPONSORS_URL
     },
     {
       id: "commercial-license",
@@ -59,8 +59,8 @@
       ],
       primary_label: "License via GitHub Sponsors",
       primary_href: SPONSORS_URL,
-      secondary_label: "Open Commercial License Intake",
-      secondary_href: ISSUE_BASE + "?title=" + encodeURIComponent("[NuClide CryptoGate] Commercial Dual-License Inquiry") + "&body=" + encodeURIComponent("Tier: Team ($99/mo) or Air-Gapped Enterprise ($4,500/yr)\nRepo Count / CI Environment:\nCNSA 2.0 Timeline:\nNotes:")
+      secondary_label: "Commercial License via Sponsors",
+      secondary_href: SPONSORS_URL
     },
     {
       id: "readiness-audit",
@@ -76,8 +76,8 @@
         "Executive HTML/MD Scorecard with SHA-256 provenance seal",
         "Prioritized 0-24h / 24-48h / 48-72h CNSA 2.0 remediation plan"
       ],
-      primary_label: "Book 72h Audit Scope Intake",
-      primary_href: ISSUE_BASE + "?title=" + encodeURIComponent("[NuClide 72h Audit] Crypto & CNSA 2.0 Readiness Audit Scope Intake") + "&body=" + encodeURIComponent("Tier: Startup ($2,500) or Mid-Market & Defense CBOM ($9,500)\nTarget Repo Size & Languages:\nAir-Gapped Requirement (Y/N):\nTarget Delivery Window:"),
+      primary_label: "Book 72h Audit via Sponsors",
+      primary_href: SPONSORS_URL,
       secondary_label: "Fund / Retainer via Sponsors",
       secondary_href: SPONSORS_URL
     }
