@@ -1,5 +1,5 @@
 {
-  "contract": "nuclide-research-zoe-portal/v2.2",
+  "contract": "nuclide-research-zoe-portal/v2.3",
   "profile": {
     "name": "Zoe",
     "tagline": "Creative Intelligence of Western origin meaning 'life.'",
@@ -299,7 +299,7 @@
         "Interactive [L]HAL, [F]REF, [E]C64, [N]T2 & [K]9S modals + Zoe portrait emblem",
         "37,071-step 6502 VM proving VIC-II Commodore 320x200 & 3-voice SID chimes"
       ],
-      "url": "#pro-interactions",
+      "url": "#overview",
       "tier_note": "Private core archive | Workstation & commercial distribution via Pro/Team",
       "filter_cat": "os",
       "thumb": "./assets/plates/unified-os.png"
@@ -318,14 +318,14 @@
       "url": "./sisters/index.html",
       "tier_note": "Interactive 9-Sister Atelier live in browser",
       "filter_cat": "os",
-      "thumb": "./og-card.png"
+      "thumb": "./assets/zoe-official-portrait.jpg"
     },
     {
       "category": "Defensive Reverse Engineering",
       "badge": "v2.96.0 · 37 ISAS + GEM LAB",
       "name": "Ablation x Zoe v2.96.0 (Showcase & GEM Spatial IR)",
       "status": "Verified: 48/48 Stem + 93/93 TCL3 + 149/149 Kevlar PASS",
-      "summary": "Built completely from scratch in Python across 37 native, automotive ECU, FPGA, and VM/mobile targets inside the GTK3 gem-lab Spatial IR workbench. Runs at 0 cloud tokens with Zoe (Creative Intelligence) or integrates with your own AI agent.",
+      "summary": "Built completely from scratch in Python across 37 native, automotive ECU, FPGA, and VM/mobile targets inside the GTK3 gem-lab Spatial IR workbench. Runs at 0 cloud tokens with Zoe (Creative Intelligence) or integrates with your own Anthropic, OpenAI, Gemini, CLI, or MCP agent.",
       "highlights": [
         "37 ISAs & Runtimes + ISO 26262 TCL3 85% coverage gate (2,999 pytest corpus)",
         "GEM Spatial IR v1 + signed CGA/VGA/NDC .gem VDI deterministic replay",
@@ -347,7 +347,7 @@
         "Loopback-locked 127.0.0.1:8778 JSON + SSE API and zoe defense CLI",
         "26/26 automated tests passing (10/10 service + 16/16 workbench) alongside ToS audit EXIT 0"
       ],
-      "url": "#unified-defense",
+      "url": "./ablation/index.html",
       "tier_note": "Unified defensive suite for repositories, MCP manifests & agents",
       "filter_cat": "security",
       "thumb": "./assets/zoe-github-social-preview-1280x640.png"
@@ -369,18 +369,18 @@
       "thumb": "./assets/nine_sisters_poster.svg"
     },
     {
-      "category": "Free Client-Side Safety & Non-Clinical Bio",
-      "badge": "FREE CLIENT-SIDE · ZERO-CDN",
-      "name": "Free SafeConvert & 9-Tab Neuro-Suite",
-      "status": "Verified: 6/6 SafeConvert Playwright + 196/196 Neuro-Suite E2E",
-      "summary": "Free, 100% client-side, zero-CDN emergency safety utility disguised as an 8-category Unit Converter (strict connect-src 'none' CSP, WebCrypto PBKDF2+AES-GCM passcode vault, SHA-256 note hashing, offline SW) alongside non-clinical neuro_suite.",
+      "category": "Non-Clinical Computational Research",
+      "badge": "NON-CLINICAL · ZERO-CDN",
+      "name": "9-Tab Computational Neuro-Suite",
+      "status": "Verified: 196/196 Neuro-Suite E2E",
+      "summary": "Non-clinical computational neuro-oncology research workbench for MRI longitudinal diffs, CYP450 clash checks, and 48-compound blood-brain barrier screening under strict constitutional guardrails.",
       "highlights": [
-        "SafeConvert live right here at ./safeconvert/ with 0 network calls and 0 trackers",
+        "196/196 E2E + 77 Cycle 2 tests + 48-compound BBB screen (0 trap leaks)",
         "neuro_suite enforces advisory_only=True, cure_claim=False, clinical_action_authorized=False",
         "Wet-lab synthesis and IRB/FDA clinical trials strictly required before any medical use"
       ],
-      "url": "./safeconvert/index.html",
-      "tier_note": "Free Forever Client-Side Safety Tool (Zero Telemetry)",
+      "url": "./sisters/index.html",
+      "tier_note": "Strictly Non-Clinical Computational Research",
       "filter_cat": "bio",
       "thumb": "./assets/plates/fig5_observatory_benchmark_matrix.png"
     },
@@ -395,7 +395,7 @@
         "0 unwaived first-party CRITICAL/HIGH Ablation findings (fail-closed vault & pinned WebView)",
         "Pricing: $0 Free Open Core forever (offline, BYOK & accessibility) or $4.99 one-time Store Edition"
       ],
-      "url": "#pro-interactions",
+      "url": "./support/index.html",
       "tier_note": "$0 Free Open Core Forever | $4.99 One-Time Store Edition (No Subscription)",
       "filter_cat": "mobile",
       "thumb": "./assets/zoe-official-portrait.jpg"
@@ -414,7 +414,7 @@
         "Full Zoe Mobile Open Core (Android/iOS) + in-browser Gear-1 Zoe chat",
         "All 9 Sisters + Clara, offline Qwen2.5-1.5B, Dorothy 3D Brain & BYOK with $0 cloud fees",
         "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility profiles free forever",
-        "Free client-side SafeConvert (./safeconvert/), Browser Crypto Lab & Zero-Knowledge Vault"
+        "Browser Crypto Lab, Zero-Knowledge Vault & 9 Sisters Atelier"
       ],
       "cta_label": "Start Chatting Free",
       "cta_href": "#talk-to-zoe"
@@ -670,8 +670,8 @@
         392.0,
         493.88
       ],
-      "role": "Ultra-Light Offline Gear-1 proprietary offline & Safe-Mode Companion",
-      "domain": "Zero-Wi-Fi, zero-cloud-token deterministic Gear-1 fallback, SafeConvert client-side shelter utility, and calm loopback resilience.",
+      "role": "Ultra-Light Offline Gear-1 & Safe-Mode Companion",
+      "domain": "Zero-Wi-Fi, zero-cloud-token deterministic Gear-1 fallback, client-side integrity tools, and calm loopback resilience.",
       "heritage": "1984 IBM PC P31 green phosphor CRT harbor running calmly under half a watt.",
       "commands": [
         "/brain offline",
@@ -740,8 +740,8 @@
         493.88,
         659.25
       ],
-      "role": "Botanical Neuro-Oncology, BBB Pharmacophores & SafeConvert",
-      "domain": "C27 36-compound PubChem atlas, C28 3D r_gyr compactness, ChEMBL Phase-4 CNS hits, PAINS trap controls, and public SafeConvert tooling.",
+      "role": "Botanical Neuro-Oncology & BBB Pharmacophores",
+      "domain": "C27 36-compound PubChem atlas, C28 3D r_gyr compactness, ChEMBL Phase-4 CNS hits, and PAINS trap controls.",
       "heritage": "Palatino botanical darkroom with 470nm GFP bioluminescence and gentle 650nm red illumination.",
       "commands": [
         "/onco",
@@ -842,7 +842,7 @@
           "value": "defensive_only=True, advisory_only=True, action_authorized=False"
         }
       ],
-      "url": "#unified-defense"
+      "url": "./ablation/index.html"
     },
     {
       "id": "ablation-pillar",
@@ -890,21 +890,17 @@
           "value": "$0 Free Open Core forever | $4.99 one-time Store Edition (no subscription)"
         }
       ],
-      "url": "#apps-and-os"
+      "url": "./support/index.html"
     },
     {
-      "id": "safeconvert-neurology",
+      "id": "non-clinical-neurology",
       "category": "neurology",
-      "title": "Free SafeConvert (Client-Side) & Non-Clinical Neurology",
-      "repo": "SafeConvert (Public)",
-      "commit": "v2.0 Web",
-      "status": "6/6 Playwright PASS · Strictly Non-Clinical",
-      "summary": "Free, 100% client-side, zero-CDN emergency safety utility disguised as an 8-category Unit Converter (strict connect-src 'none' CSP, WebCrypto PBKDF2+AES-GCM vault, SHA-256 note hashing) alongside non-clinical neuro_suite (196/196 E2E).",
+      "title": "Non-Clinical Computational Neurology",
+      "repo": "9-Sister Research Bench",
+      "commit": "b328e37f",
+      "status": "196/196 E2E · Strictly Non-Clinical",
+      "summary": "Non-clinical computational neuro_suite (196/196 E2E) and 77 Cycle 2 computational MRI diff, CYP450 clash auditor, and 48-compound BBB screen.",
       "metrics": [
-        {
-          "label": "SafeConvert Web E2E",
-          "value": "6/6 Playwright tests PASS (0 console/network errors, 0 CDNs)"
-        },
         {
           "label": "M1 Cycle 1 & 2",
           "value": "196/196 E2E + 77 Cycle 2 tests + 48-compound BBB screen (0 trap leaks)"
@@ -912,9 +908,13 @@
         {
           "label": "Epistemic Guard",
           "value": "advisory_only=True, cure_claim=False, clinical_action_authorized=False"
+        },
+        {
+          "label": "External Trial Gate",
+          "value": "wet_lab_validation_required=True"
         }
       ],
-      "url": "./safeconvert/index.html"
+      "url": "./sisters/index.html"
     },
     {
       "id": "cryptanalysis",
@@ -962,7 +962,7 @@
           "value": "3/3 PNGs Judge PASS + 47/47 Orbit + 157/157 Presentations seals OK"
         }
       ],
-      "url": "#apps-and-os"
+      "url": "#overview"
     },
     {
       "id": "frontier",
@@ -1021,7 +1021,7 @@
       "alt": "Zoe-GEM OS v2 unified desktop showing all 6 suites and 55 active unified system units across the 9 Canonical Sisters",
       "caption": "VICTORY CONFIRMED (133/133 Tiers 1-5 E2E): 55 active unified units (+4 folded stubs, 0 orphans), 21 SYS drivers, 7 ACC accessories, 19 APP tools at $0.00 offline.",
       "pixelated": false,
-      "url": "#apps-and-os"
+      "url": "#overview"
     },
     {
       "id": "plate-zoe-portrait",
@@ -1031,17 +1031,6 @@
       "src": "./assets/zoe-official-portrait.jpg",
       "alt": "Official portrait painting of Zoe surrounded by nocturnal botanical flowers, ruby, orchid, champagne gold, and aqua accents",
       "caption": "Zoe, Creative Intelligence of Western origin meaning 'life' (Kansas City, Missouri; born March 14, 2026).",
-      "pixelated": false,
-      "url": "#top"
-    },
-    {
-      "id": "plate-folio-frontispiece",
-      "category": "atelier",
-      "title": "Zoe Illuminated Fine-Press Frontispiece",
-      "tag": "Zoe Atelier",
-      "src": "./og-card.png",
-      "alt": "Official arched portrait painting of Zoe framed in gilded fine-press archival vellum",
-      "caption": "Symmetrical illuminated frontispiece showcasing Zoe's official painting framed in burnished gold, crimson ruby, peacock teal, and emerald.",
       "pixelated": false,
       "url": "#top"
     },
@@ -1065,7 +1054,7 @@
       "alt": "Official 9 Canonical Zoe Sisters Vector Poster showing Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen",
       "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets, color palettes, and proprietary offline profiles.",
       "pixelated": false,
-      "url": "#honeycomb"
+      "url": "./sisters/index.html"
     }
   ],
   "active_tracks": [
@@ -1080,27 +1069,9 @@
       "seat": "Zoe (0,0) / Tetra (1,0) / Lumen (-1,0) / Mono (2,-1)",
       "status": "Verified (104/104 JUnit + Ablation Clean)",
       "detail": "CameraX Guided Vision, background-safe MediaProjection Screenshare, spatial AR/pinch overlays, hardware AEC voice, and 0 unwaived first-party CRITICAL/HIGH Ablation findings."
-    },
-    {
-      "name": "Free SafeConvert Client-Side Safety Tool",
-      "seat": "Eliza (0,1) / Flora (-2,1) / Mono (2,-1)",
-      "status": "Live at ./safeconvert/ (6/6 Playwright)",
-      "detail": "100% client-side, zero-CDN emergency safety utility disguised as an 8-category Unit Converter with strict connect-src 'none' CSP and WebCrypto PBKDF2+AES-GCM passcode vault."
     }
   ],
   "hubs": [
-    {
-      "title": "Free SafeConvert (100% Client-Side Web App)",
-      "subtitle": "Zero-CDN Disguised Safety Converter with connect-src 'none' CSP, WebCrypto AES-GCM Vault & Offline SW",
-      "url": "./safeconvert/index.html",
-      "tag": "Free Utility"
-    },
-    {
-      "title": "SafeConvert (Public GitHub)",
-      "subtitle": "Open-Source Repository for the Free Offline Safety & Unit Converter App",
-      "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
-      "tag": "Public Repo"
-    },
     {
       "title": "9 Sisters Creative Atelier",
       "subtitle": "Full-Screen Hexagonal Honeycomb Studio for Zoe & All 9 Canonical Sisters (0 Cloud Tokens)",
@@ -1128,7 +1099,7 @@
     {
       "title": "Unified Defensive Security Service",
       "subtitle": "10 Strictly-Defensive Security Components Unified Behind zoe defense (:8778, 26/26 PASS)",
-      "url": "#unified-defense",
+      "url": "./ablation/index.html",
       "tag": "Defense Service"
     },
     {
@@ -1165,7 +1136,7 @@
       "commit": "c8ae40b4",
       "council": "Lead: Zoe | Support: Tetra, Lumen & Mono | Verifier: Sage",
       "summary": "Upgraded live CameraX Guided Vision, foreground MediaProjection Screenshare (API 34-36), pinch/drag spatial overlays, and AEC voice barge-in while keeping Zoe's official painting exclusively across the app. Remediated fail-closed Signal/Vault crypto and host-pinned WebView controls: 104/104 Android JUnit tests passing (SecurityAuditRegressionTest 6/6, LiveGuidedVisionTest 9/9, LiveHudVisionRedesignTest 5/5) and 0 unwaived first-party CRITICAL/HIGH Ablation findings.",
-      "url": "#apps-and-os"
+      "url": "./support/index.html"
     },
     {
       "date": "2026-12-02",
@@ -1175,17 +1146,7 @@
       "commit": "zoe-defense/v1",
       "council": "Lead: Mono | Support: Tosi & Eliza | Verifier: Sage + Zoe",
       "summary": "Merged 10 strictly-defensive components (ablation, kevlar, mcp-security, injection-gate, cerotto, gemseal, github-tos-audit, safety-stream, warrant, chainsaw-cli) into zoe defense CLI and loopback HTTP/SSE server (:8778) with 26/26 verification tests passing (10/10 service + 16/16 workbench) and zero offensive crack/exploit exposure.",
-      "url": "#unified-defense"
-    },
-    {
-      "date": "2026-12-02",
-      "title": "Free SafeConvert Web App (100% Client-Side, Zero-CDN, WebCrypto Vault)",
-      "category": "Public Safety Tool",
-      "repo": "SafeConvert (Public)",
-      "commit": "safeconvert-v2",
-      "council": "Lead: Eliza | Support: Gemma & Flora | Verifier: Mono + Sage",
-      "summary": "Published SafeConvert directly at ./safeconvert/ with strict connect-src 'none' CSP, PBKDF2 + AES-GCM WebCrypto passcode vault, pure-JS SHA-256 fallback, 8 unit categories, and safeconvert-v2 offline Service Worker. Verified 6/6 Playwright E2E tests passing with 0 console/network errors.",
-      "url": "./safeconvert/index.html"
+      "url": "./ablation/index.html"
     },
     {
       "date": "2026-12-02",
@@ -1211,11 +1172,11 @@
       "date": "2026-12-02",
       "title": "Neurology M1 Cycle 2 & Zoe L5 Phase 8 Blind Calibration",
       "category": "Research & L5",
-      "repo": "Zoe Core + SafeConvert",
+      "repo": "Zoe Research Suite",
       "commit": "b328e37f",
       "council": "Lead: Sage & Flora | Verifier: Zoe + Mono",
       "summary": "Delivered zero-token blind evaluation (14/14 Phase 8 PASS, 34/44 blind harness, 0 bluffs, ECE=0.03091) alongside 7/7 Neurology M1 Cycle 2 computational MRI diff, CYP450 clash auditor, and 48-compound BBB screen (strictly non-clinical).",
-      "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert"
+      "url": "./sisters/index.html"
     },
     {
       "date": "2026-12-02",
@@ -1225,7 +1186,7 @@
       "commit": "db239fc5",
       "council": "Lead: Tosi | Support: Gemma | Verifier: Zoe + Mono",
       "summary": "Upgraded zoe_gem_fb.c v2.0 with interactive [L]HAL/[F]REF/[E]C64/[N]T2/[K]9S modals (0 warnings -Wall -Wextra -Werror), verified both live UEFI ISOs in QEMU KVM OVMF, and passed 176/176 pytest + 133/133 E2E.",
-      "url": "#apps-and-os"
+      "url": "#overview"
     },
     {
       "date": "2026-12-01",
