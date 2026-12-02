@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 44" fill="none" role="img" aria-hidden="true">
+  <!-- Symmetrical 19th-century fine-press engraved botanical fleuron & double hairline rule -->
+  <line x1="16" y1="22" x2="246" y2="22" stroke="#B88A2E" stroke-width="1" stroke-opacity="0.65"/>
+  <line x1="56" y1="26" x2="232" y2="26" stroke="#A61C3C" stroke-width="0.7" stroke-opacity="0.38"/>
+  <line x1="394" y1="22" x2="624" y2="22" stroke="#B88A2E" stroke-width="1" stroke-opacity="0.65"/>
+  <line x1="408" y1="26" x2="584" y2="26" stroke="#A61C3C" stroke-width="0.7" stroke-opacity="0.38"/>
+  <!-- Left symmetrical leaf scroll -->
+  <path d="M298 22 C285 11, 268 11, 256 22 C268 33, 285 33, 298 22 Z" fill="#1F5C45" fill-opacity="0.22" stroke="#1F5C45" stroke-width="1.2"/>
+  <path d="M288 22 C279 16, 269 16, 262 22" stroke="#B88A2E" stroke-width="1"/>
+  <path d="M255 22 C248 16, 240 17, 236 22 C240 27, 248 28, 255 22 Z" fill="#A61C3C" fill-opacity="0.30" stroke="#A61C3C" stroke-width="1"/>
+  <circle cx="226" cy="22" r="2.2" fill="#B88A2E"/>
+  <!-- Right symmetrical leaf scroll (exact mirror around x=320) -->
+  <path d="M342 22 C355 11, 372 11, 384 22 C372 33, 355 33, 342 22 Z" fill="#1F5C45" fill-opacity="0.22" stroke="#1F5C45" stroke-width="1.2"/>
+  <path d="M352 22 C361 16, 371 16, 378 22" stroke="#B88A2E" stroke-width="1"/>
+  <path d="M385 22 C392 16, 400 17, 404 22 C400 28, 392 27, 385 22 Z" fill="#A61C3C" fill-opacity="0.30" stroke="#A61C3C" stroke-width="1"/>
+  <circle cx="414" cy="22" r="2.2" fill="#B88A2E"/>
+  <!-- Center faceted ruby rosette diamond -->
+  <polygon points="320,6 334,22 320,38 306,22" fill="#A61C3C" fill-opacity="0.18" stroke="#A61C3C" stroke-width="1.5"/>
+  <polygon points="320,12 328,22 320,32 312,22" fill="#A61C3C" stroke="#B88A2E" stroke-width="1"/>
+  <circle cx="320" cy="22" r="2.4" fill="#F6EFE2"/>
+  <!-- Upper & lower tiny axial gems -->
+  <circle cx="320" cy="3" r="1.6" fill="#B88A2E"/>
+  <circle cx="320" cy="41" r="1.6" fill="#B88A2E"/>
+</svg>

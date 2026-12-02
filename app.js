@@ -1640,7 +1640,7 @@
     var ul = el("ul", { className: "tier-features" });
     (t.features || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
     card.appendChild(ul);
-    var btnClass = t.highlight ? "btn btn-ruby" : "btn btn-teal-glass";
+    var btnClass = t.highlight ? "btn btn-ruby" : "btn btn-teal-folio";
     card.appendChild(el("a", linkAttrs(btnClass, t.cta_href), t.cta_label));
     return card;
   }
@@ -1988,17 +1988,40 @@
   function bindEvents() {
     // Mobile nav toggle
     var navToggle = document.getElementById("navToggle");
-    var primaryNav = document.getElementById("primaryNav");
-    if (navToggle && primaryNav) {
+    var mobileNav = document.getElementById("mobileNav");
+    if (navToggle && mobileNav) {
       navToggle.addEventListener("click", function () {
-        var open = primaryNav.classList.toggle("is-open");
+        var open = mobileNav.classList.toggle("is-open");
         navToggle.setAttribute("aria-expanded", open ? "true" : "false");
       });
-      primaryNav.querySelectorAll("a").forEach(function (a) {
+      mobileNav.querySelectorAll("a").forEach(function (a) {
         a.addEventListener("click", function () {
-          primaryNav.classList.remove("is-open");
+          mobileNav.classList.remove("is-open");
           navToggle.setAttribute("aria-expanded", "false");
         });
+      });
+    }
+
+    // 1-Click Vellum / Nocturnal Velvet Folio Theme Toggle
+    var themeToggle = document.getElementById("themeToggle");
+    var themeLabel = document.getElementById("themeToggleLabel");
+    function applyTheme(t) {
+      document.body.setAttribute("data-theme", t);
+      if (themeLabel) {
+        themeLabel.textContent = t === "nocturnal" ? "Vellum" : "Velvet";
+      }
+      try { window.localStorage.setItem("zoe_folio_theme", t); } catch (_e) {}
+    }
+    try {
+      var savedTheme = window.localStorage.getItem("zoe_folio_theme");
+      if (savedTheme === "nocturnal" || savedTheme === "vellum") {
+        applyTheme(savedTheme);
+      }
+    } catch (_e) {}
+    if (themeToggle) {
+      themeToggle.addEventListener("click", function () {
+        var cur = document.body.getAttribute("data-theme") || "vellum";
+        applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
       });
     }
 
