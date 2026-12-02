@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-02T18:18:52Z",
+  "generated_at": "2026-12-02T18:35:56Z",
   "hash_algorithm": "SHA-384",
   "file_count": 59,
-  "merkle_root_sha384": "72e047a8025c31aedeb4660c7b5675b7ee77fee407580d9572943dc387a54cff643e01db331ed84ab8887eceddf2ed56",
+  "merkle_root_sha384": "57a45372505e83d80cec653775a6b75eee9b7538fd3e486cb029bab4789ab9a8bb04be47223e8e4aa99bfe25b56c224c",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -71,10 +71,10 @@
     },
     {
       "path": "app.js",
-      "size_bytes": 94197,
-      "sha256": "aca596caf0ea3d8920bf9abad3b7ea8183ad859f1733d6a28a9acd682fa17af5",
-      "sha384": "76294586fd1d9778228d0606debf14c33dc1faf9565fffae29206fb7a26b6d772fa3e8bfd2a04a2e53db595bf2302b88",
-      "sri": "sha384-dilFhv0dl3gijQYG3r8Uwz3B+vlWX/+uKSBvt6JrbXcvo+i/0qBKLlPbWVvyMCuI"
+      "size_bytes": 95303,
+      "sha256": "4aa18f5856d883397161777c19e7d3e3e53d15a161f21ca2b525912b9cf85196",
+      "sha384": "25f435934ac1eb930f1156a7edffebe0c5bfd111e622f71e5d554f6f5d2ca08404e0f7b62537529ed84b0c14dd8d2c65",
+      "sri": "sha384-JfQ1k0rB65MPEVan7f/r4MW/0RHmIvceXVVPb10soIQE4Pe2JTdSnthLDBTdjSxl"
     },
     {
       "path": "assets/ablation/ablation-cli-triage.png",
@@ -281,10 +281,10 @@
     },
     {
       "path": "sisters-data.json",
-      "size_bytes": 54145,
-      "sha256": "58aad634199dc87f39deb90d9387f500732ac7215fc8a5d4f7e87c50b65d4078",
-      "sha384": "46812482ca8685aba971e5932e71564bd5ec1fb2bde12677973daf8a0512e6e9daf710ba5910b4dfa3f3c685c691df85",
-      "sri": "sha384-RoEkgsqGhaupceWTLnFWS9XsH7K94SZ3lz2vigUS5una9xC6WRC036PzxoXGkd+F"
+      "size_bytes": 55231,
+      "sha256": "1111662365fd939a1c6989e78b39c48347324269bb89465d781dd8b1485495e5",
+      "sha384": "c204782b5e4d73ad96148482dfa3a551d1a1dcf601bddbcc867e5c507dffb9232b26fc80918e3ece192f00aaba98f7a3",
+      "sri": "sha384-wgR4K15Nc62WFISC36OlUdGh3PYBvdvMhn5cUH3/uSMrJvyAkY4+zhkvAKq6mPej"
     },
     {
       "path": "sisters/emblems/eliza.svg",

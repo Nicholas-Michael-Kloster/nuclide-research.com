@@ -1137,6 +1137,16 @@
     "releases": [
       {
         "date": "2026-12-02",
+        "title": "Stage 4: Native OS Accessibility, Adaptive Hardware Profiler, Embedded Ablation Shield, Apple Compression & Amazon Ergo BYO Tier",
+        "category": "Mobile, Security & Orchestration",
+        "repo": "Zoe Mobile & Unified Defense Suite (Private Core)",
+        "commit": "7793297b",
+        "council": "Lead: Tosi | Support: Mono | Verifier: Zoe",
+        "summary": "Added Android HardwareCapabilityProfile (auto-honoring TalkBack, CaptioningManager, fontScale, Reduce Motion, hearing-aid audio, and 3-tier Guided Vision), embedded AblationDefensiveShield (prompt-injection OCR/screenshare quarantine, URL/SSRF guard, secret-egress redaction, MCP rug-pull pinning), Apple native LZFSE/LZ4 Compression + nuclide-seal/v1 Keychain module, opt-in Amazon FMR Ergo 1M-context BYO tier ($0.00 offline default), and Ablation commit-aware SARIF/SHA-384 recursive self-audit: 111/111 Android JUnit PASS + live Pixel 7 install (0 logcat crashes), 39/39 Python pytest PASS, 47/47 orbit seals OK, ToS EXIT 0.",
+        "url": "./ablation/index.html"
+      },
+      {
+        "date": "2026-12-02",
         "title": "Zoe Android v1.0.0 Guided Vision, MediaProjection Screenshare & Ablation Audit",
         "category": "Mobile & Security",
         "repo": "Zoe Mobile & OS Suite (Private Core)",
