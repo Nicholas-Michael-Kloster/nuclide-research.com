@@ -1,13 +1,14 @@
 (function () {
   "use strict";
 
-  var PATRONAGE_URL = "https://github.com/sponsors/Nicholas-Michael-Kloster";
+  var SPONSORS_URL = "https://github.com/sponsors/Nicholas-Michael-Kloster";
+  var ISSUE_BASE = "https://github.com/sponsors/Nicholas-Michael-Kloster";
 
   var AUDIT_TIERS = [
     {
       id: "free-open-core",
-      badge: "01 · OPEN-CORE · GPL-3.0",
-      name: "Open-Core CLI & Browser Lab",
+      badge: "OPEN-CORE · GPL-3.0",
+      name: "Free Open-Core CLI & Browser Lab",
       price: "$0",
       cadence: "GNU GPL-3.0-or-later · 100% offline",
       highlight: false,
@@ -20,15 +21,15 @@
       ],
       primary_label: "Open Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
-      secondary_label: "Atelier Patronage",
-      secondary_href: PATRONAGE_URL
+      secondary_label: "Sponsor Open Core ($0+)",
+      secondary_href: SPONSORS_URL
     },
     {
       id: "lab-kit",
-      badge: "02 · TRAINING ARCHIVE · 8 LABS",
+      badge: "HANDS-ON TRAINING · 8 LABS",
       name: "Applied Cryptanalysis & PQC Lab Kit",
       price: "$49 / $499",
-      cadence: "$49 Solo Researcher · $499 University / Team Cohort",
+      cadence: "$49 Solo Researcher · $499 Team / University Cohort",
       highlight: false,
       features: [
         "8 structured labs: ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI",
@@ -37,14 +38,14 @@
         "SHA256SUMS.lab sealed workbook & reference solutions",
         "University/Team syllabus license for cohorts up to 30 seats"
       ],
-      primary_label: "Acquire Lab Kit",
-      primary_href: PATRONAGE_URL,
-      secondary_label: "Private Atelier Inquiry",
-      secondary_href: PATRONAGE_URL
+      primary_label: "Purchase via GitHub Sponsors",
+      primary_href: SPONSORS_URL,
+      secondary_label: "Request Lab Kit via Sponsors",
+      secondary_href: SPONSORS_URL
     },
     {
       id: "commercial-license",
-      badge: "03 · COMMERCIAL DUAL-LICENSE*",
+      badge: "COMMERCIAL DUAL-LICENSE*",
       name: "NuClide CryptoGate Commercial License",
       price: "$99/mo / $4,500/yr",
       cadence: "$99/mo Team CI · $4,500/yr Air-Gapped Enterprise",
@@ -54,16 +55,16 @@
         "Unlimited internal repositories, SARIF gates & CBOM exports",
         "Air-gapped offline tarball + reproducible SHA-256 verification",
         "Custom NCG CNSA 2.0 transition policy thresholds",
-        "Direct priority advisory channel via NuClide Research"
+        "Direct priority support channel via NuClide Research"
       ],
-      primary_label: "License Commercial Core",
-      primary_href: PATRONAGE_URL,
-      secondary_label: "Private Inquiry",
-      secondary_href: PATRONAGE_URL
+      primary_label: "License via GitHub Sponsors",
+      primary_href: SPONSORS_URL,
+      secondary_label: "Commercial License via Sponsors",
+      secondary_href: SPONSORS_URL
     },
     {
       id: "readiness-audit",
-      badge: "04 · 72-HOUR COMMISSION · AIR-GAPPED",
+      badge: "72-HOUR TURNAROUND · AIR-GAPPED",
       name: "72-Hour Air-Gapped Crypto & CNSA 2.0 Audit",
       price: "$2,500 / $9,500",
       cadence: "$2,500 Startup · $9,500 Mid-Market & Defense CBOM",
@@ -75,10 +76,10 @@
         "Executive HTML/MD Scorecard with SHA-256 provenance seal",
         "Prioritized 0-24h / 24-48h / 48-72h CNSA 2.0 remediation plan"
       ],
-      primary_label: "Commission 72h Audit",
-      primary_href: PATRONAGE_URL,
-      secondary_label: "Private Intake",
-      secondary_href: PATRONAGE_URL
+      primary_label: "Book 72h Audit via Sponsors",
+      primary_href: SPONSORS_URL,
+      secondary_label: "Fund / Retainer via Sponsors",
+      secondary_href: SPONSORS_URL
     }
   ];
 
@@ -290,7 +291,7 @@
 
     AUDIT_TIERS.forEach(function (t) {
       var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
-      card.appendChild(el("span", { className: "house-code house-code-velvet" }, t.badge));
+      card.appendChild(el("span", { className: "tier-badge" }, t.badge));
       card.appendChild(el("h4", null, t.name));
       card.appendChild(el("div", { className: "tier-price" }, t.price));
       card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
