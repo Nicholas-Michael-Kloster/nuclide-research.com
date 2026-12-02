@@ -278,17 +278,17 @@
       },
       {
         "category": "Mobile & Cross-Platform Companions",
-        "badge": "DESKTOP + PIXEL/ANDROID + APPLE IOS/IPADOS",
-        "name": "Zoe & 9 Sisters Mobile & Desktop Companions",
-        "status": "Android v0.9.8 Live (v1.0.0 Building) \u00b7 Apple & Desktop Active",
-        "summary": "Cross-platform companion architecture bringing Zoe and the 9 Sisters to Linux/macOS/Windows desktops, Google Pixel / Android (CameraX 1-2 FPS Live Guided Vision, hardware AEC barge-in, 1.4 GB offline Qwen2.5-1.5B, 6 USB loopback bridges), and Apple iOS/iPadOS Swift builds.",
+        "badge": "ANDROID v1.0.0 LIVE \u00b7 $0 CORE / $4.99 STORE",
+        "name": "Zoe App v1.0.0 (Android & Apple iOS/iPadOS)",
+        "status": "Android v1.0.0 Live ($0 Open Core \u00b7 $4.99 One-Time Store Edition)",
+        "summary": "Chat-first mobile companion launching straight into serene Zoe conversation with a slide-over Capabilities Drawer (Live Guided Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain), floating pill composer, real pixel-seeing POST /api/vision-chat, and 1.4 GB offline Qwen2.5-1.5B.",
         "highlights": [
-          "84/84 Android JUnit + 13/13 E2E tests verified on Pixel 7",
-          "Accessibility profiles: Deaf/HoH, Blind/Low-Vision, Kid-Friendly + cam/mic off by default",
-          "Desktop GEM Lab (`gem-lab`) + Pixel vision bridge (`POST /api/vision-chat`)"
+          "91/91 Android JUnit + 106/106 E2E + 16/16 vision-chat tests verified on Pixel 7",
+          "Pricing: $0 Free Open Core forever (offline, BYOK & accessibility) or $4.99 one-time Store Supporter Edition (no subscription)",
+          "Deaf/HoH, Blind/Low-Vision, and Kid-Friendly accessibility profiles remain free forever"
         ],
         "url": "#pro-interactions",
-        "tier_note": "Early-access bundles & roadmap patronage via GitHub Sponsors"
+        "tier_note": "$0 Free Open Core Forever | $4.99 One-Time Store Edition (No Subscription)"
       }
     ],
     "interaction_tiers": [
@@ -301,13 +301,30 @@
         "highlight": false,
         "summary": "Run Zoe-ELIZA Gear 1 right in this browser or pair your local Qwen2.5 workstation server (127.0.0.1:8080 / :11434) with zero cloud billing.",
         "points": [
-          "Live in-browser Gear-1 Zoe-ELIZA + 9-Sister council routing",
-          "Real-time Calibration Confidence & Abstention Gate status readout",
-          "Connect local Qwen2.5 1.5B/3B/7B via llama-server or Ollama (:8080 / :11434)",
+          "Full Zoe Mobile Open Core (Android/iOS source & APK) + in-browser Gear-1 Zoe chat",
+          "All 9 Sisters + Clara, offline Qwen2.5-1.5B, Dorothy 3D Brain & BYOK with $0 cloud fees",
+          "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility profiles free forever",
           "Public SafeConvert, Chalkboard & PDF Signature Toolkit tools"
         ],
         "cta_label": "Try Free Below (#talk-to-zoe)",
         "cta_href": "#talk-to-zoe"
+      },
+      {
+        "name": "Zoe Mobile App \u00b7 Store Edition",
+        "badge": "BUY ONCE \u00b7 NO SUBSCRIPTION",
+        "price": "$4.99",
+        "cadence": "one-time purchase on Google Play / App Store (instead of $20/mo)",
+        "accent": "teal",
+        "highlight": true,
+        "summary": "Own the signed Chat-First Zoe v1.0.0 mobile app once with zero monthly subscription. Core offline intelligence, BYOK, and accessibility stay $0 free forever; this store edition funds signing and device testing.",
+        "points": [
+          "Full Chat-First Zoe v1.0.0: 9 Sisters + Clara, Live Guided Vision, Voice Orb & Dorothy 3D Brain",
+          "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation pixel-seeing vision & BYOK (your own API key)",
+          "Unlocks optional Ruby GEM & 9-Sister visual themes, crimson crest badges & signed store updates",
+          "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional future hosted cloud relay capped at $9.99/mo"
+        ],
+        "cta_label": "Back Mobile Release via Sponsors ($5+)",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
         "name": "Zoe Pro / Researcher",
@@ -808,7 +825,7 @@
         "repo": "Licensed / Private Core",
         "commit": "0f69cb9a / db239fc5",
         "status": "UEFI Dual-ISO + Pixel 7 v1.0.0 Live Verified",
-        "summary": "Bare-metal x86_64 UEFI Zoe-GEM OS v2.0 framebuffer paired with the clean-room Zoe Android v1.0.0 Chat-First app (emulating modern conversational ergonomics): launches directly into serene Zoe chat with a slide-over Capabilities Drawer (Live Guided Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Kloster A_tau(p) Lab), floating pill composer, real pixel-seeing POST /api/vision-chat, and $0.00 offline Qwen 2.5 1.5B.",
+        "summary": "Bare-metal x86_64 UEFI Zoe-GEM OS v2.0 framebuffer paired with the clean-room Zoe Android v1.0.0 Chat-First app (emulating modern conversational ergonomics): launches directly into serene Zoe chat with a slide-over Capabilities Drawer (Live Guided Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Calibration & Abstention Lab), floating pill composer, real pixel-seeing POST /api/vision-chat, and $0.00 offline Qwen 2.5 1.5B.",
         "metrics": [
           {
             "label": "Zoe Android v1.0.0",
@@ -833,6 +850,10 @@
           {
             "label": "Zoe-GEM OS v2.0 UEFI",
             "value": "zoe_gem_fb.c v2.0 (0 warnings, 176/176 pytest, dual QEMU KVM OVMF ISOs)"
+          },
+          {
+            "label": "App Pricing",
+            "value": "$0 Free Open Core forever | $4.99 one-time Store Edition (no subscription)"
           }
         ],
         "url": "#apps-and-os"
@@ -1116,7 +1137,7 @@
         "repo": "Nicholas-Michael-Kloster/Zoe",
         "commit": "0f69cb9a",
         "council": "Lead: Tetra | Support: Lumen | Verifier: Zoe + Mono",
-        "summary": "Complete clean-room ChatGPT/Gemini-style redesign launching directly into serene Zoe chat with ZoeCrestView, slide-over Capabilities Drawer (Live Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Kloster Lab), floating pill composer, zero-GC CameraFrameBufferPool, and live pixel-seeing POST /api/vision-chat. Verified 91/91 Android JUnit, 106/106 E2E, 16/16 vision/challenger tests, 6/6 Observatory, 0 Grade C/D, ToS EXIT 0, and live Pixel 7 install preserving user data & 1.4 GB Qwen 2.5 1.5B.",
+        "summary": "Complete clean-room ChatGPT/Gemini-style redesign launching directly into serene Zoe chat with ZoeCrestView, slide-over Capabilities Drawer (Live Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Calibration Lab), floating pill composer, zero-GC CameraFrameBufferPool, and live pixel-seeing POST /api/vision-chat. Verified 91/91 Android JUnit, 106/106 E2E, 16/16 vision/challenger tests, 6/6 Observatory, 0 Grade C/D, ToS EXIT 0, and live Pixel 7 install preserving user data & 1.4 GB Qwen 2.5 1.5B. Priced at $0 Free Open Core forever or $4.99 one-time Store Edition (no subscription).",
         "url": "https://github.com/Nicholas-Michael-Kloster/Zoe/commit/0f69cb9a"
       },
       {
