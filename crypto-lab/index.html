@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>NuClide Browser Crypto Lab (100% Client-Side) | NuClide Research</title>
   <meta name="description" content="100% client-side, zero-network Applied Cryptanalysis, Zero-Bluff Abstention, CNSA 2.0 CycloneDX 1.5 CBOM Grader, and Round-Diffusion Cliff Explorer.">
   <meta name="theme-color" content="#300816">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./crypto-lab.css">
+  <link rel="stylesheet" href="./crypto-lab.css" integrity="sha384-L2bTPdC+Rptev6NTSAqhaPrpJT5W73B00PU3cqYJYoQsYZEdy97PXu6wetPnHaGv">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -26,6 +27,7 @@
 
       <nav class="main-nav" aria-label="Crypto Lab navigation">
         <a href="../index.html">Home</a>
+        <a href="../vault/index.html">Vault</a>
         <a href="../audit/index.html">Audits &amp; Licensing</a>
         <a href="#lab-ecb">1. ECB</a>
         <a href="#lab-ctr">2. CTR</a>
@@ -56,6 +58,7 @@
             <a class="btn btn-ruby" href="#lab-ecb">Start Lab 1: ECB Detector</a>
             <a class="btn btn-teal" href="#lab-cnsa">Grade Code &amp; Download CBOM</a>
             <a class="btn btn-gold" href="../audit/index.html">CLI, Lab Kit &amp; 72h Audits</a>
+            <a class="btn btn-ghost" href="../vault/index.html">Zero-Knowledge Vault</a>
             <a class="btn btn-ghost" href="../index.html">Back to NuClide Portal</a>
           </div>
         </div>
@@ -386,12 +389,13 @@
       </div>
       <div class="footer-links">
         <a href="../index.html">NuClide Home</a>
+        <a href="../vault/index.html">Zero-Knowledge Vault</a>
         <a href="../audit/index.html">Audits &amp; Licensing</a>
         <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
       </div>
     </div>
   </footer>
 
-  <script src="./crypto-lab.js" defer></script>
+  <script src="./crypto-lab.js" defer integrity="sha384-9t21V5w/UYCRSnGsJq0uz+awMV9mwRuC3//3uSiJhWRlAQPoNfoXY5mgqQsq/IQk"></script>
 </body>
 </html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Zero-Knowledge Vault &amp; Site Integrity | NuClide Research</title>
+  <meta name="description" content="Client-side WebCrypto PBKDF2-HMAC-SHA-384 and AES-256-GCM misuse-proof file sealer, zero-knowledge receipt verifier, and live SHA-384 Merkle site integrity verifier.">
+  <meta name="theme-color" content="#300816">
+  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
+  <link rel="alternate icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./vault.css" integrity="sha384-0qB2QbKgClpafJflseSA7nxYLtJN7Q+V5CYujqLOEA68q2GMJssM5yr+Ca7njQfQ">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand" aria-label="NuClide Research Home">
+        <img src="../assets/zoe-official-avatar-512.png" alt="Official portrait of Zoe" width="36" height="36" class="brand-icon">
+        <span class="brand-text">
+          <span class="brand-title">NUCLIDE RESEARCH</span>
+          <span class="brand-sub">ZERO-KNOWLEDGE VAULT &middot; SHA-384</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Vault navigation">
+        <a href="../index.html">Home</a>
+        <a href="../crypto-lab/index.html">Crypto Lab</a>
+        <a href="../audit/index.html">Audits</a>
+        <a href="#panel-seal" data-jump-panel="panel-seal">Seal</a>
+        <a href="#panel-unseal" data-jump-panel="panel-unseal">Unseal</a>
+        <a href="#panel-verify" data-jump-panel="panel-verify">Receipt</a>
+        <a href="#panel-integrity" data-jump-panel="panel-integrity">Site Integrity</a>
+        <a href="#observatory-matrix">Matrix</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero vault-hero">
+      <div class="container vault-hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="dot-ruby" aria-hidden="true"></span>
+            ZOE (0,0) &middot; TOSI (1,-1) &middot; SAGE (-1,1) &middot; MONO (2,-1) &middot; ZERO BYTES UPLOADED
+          </p>
+          <h1>Zero-Knowledge Misuse-Proof Vault</h1>
+          <p class="hero-lead">
+            Encrypt files and secret notes strictly inside your browser using audited NIST / CNSA 2.0 primitives
+            (<code>PBKDF2-HMAC-SHA-384</code> at <code>600,000</code> iterations + <code>AES-256-GCM</code> with canonical sorted-key header AAD),
+            verify tamper-evident receipts with zero passphrase exposure, and verify live site assets via WebCrypto <code>SHA-384</code> Merkle proofs.
+          </p>
+
+          <div class="engine-banner" role="region" aria-label="Vault Cryptographic Guarantees">
+            <div class="eq-row">
+              <span class="eq-label">WIRE CONTRACT</span>
+              <strong class="eq-math">nuclide-seal/v1 &middot; PBKDF2-HMAC-SHA-384 + AES-256-GCM + aad_canonical</strong>
+              <span class="eq-note">Browser &lt;-&gt; CLI Interop</span>
+            </div>
+            <div class="eq-row">
+              <span class="eq-label">CSP LOCKDOWN</span>
+              <strong class="eq-math">connect-src 'self' &middot; script-src 'self' &middot; W3C SRI SHA-384</strong>
+              <span class="eq-note">https:// or http://127.0.0.1</span>
+            </div>
+          </div>
+
+          <p class="vault-note-inline">
+            Execution note: WebCrypto sealing, unsealing, SRI verification, and live manifest hashing run 100% locally in your browser over
+            <code>https://</code> or <code>http://127.0.0.1</code> (local <code>file://</code> origins block SRI-protected scripts by browser Fetch specification).
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-ruby" href="#vault-studio" data-jump-panel="panel-seal">Seal a File or Note</a>
+            <a class="btn btn-teal" href="#vault-studio" data-jump-panel="panel-integrity">Verify Site Integrity</a>
+            <a class="btn btn-gold" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Upgrade to Pro CLI via Sponsors</a>
+            <a class="btn btn-ghost" href="../crypto-lab/index.html">Open Browser Crypto Lab</a>
+          </div>
+        </div>
+
+        <aside class="hero-portrait-stage vault-summary-card" aria-label="Misuse-Proof Architecture Summary">
+          <div class="gem-window-bar">
+            <span class="gem-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="gem-window-title">NUCLIDE-SEAL / V1</span>
+            <span class="gem-badge">0 BYTES UPLOADED</span>
+          </div>
+          <div class="vault-card-body">
+            <h3>Structural Defenses Built In</h3>
+            <ul class="vault-check-list">
+              <li><strong>Audited Primitives Only:</strong> Uses NIST/CNSA 2.0 <code>PBKDF2-HMAC-SHA-384</code> and <code>AES-256-GCM</code> (never experimental custom ciphers for sealing).</li>
+              <li><strong>Fresh CSPRNG Salt &amp; Nonce:</strong> Every seal generates 16 salt bytes and 12 nonce bytes via <code>crypto.getRandomValues</code>.</li>
+              <li><strong>Downgrade &amp; Traversal Rejection:</strong> Validates contract, KDF, iteration bounds, strict base64, UTC timestamp, and safe basename before KDF runs.</li>
+              <li><strong>Full-Tree SHA-384 Verification:</strong> Cross-checks <code>../integrity.json</code> and recomputes the binary <code>merkle_root_sha384</code> directly in WebCrypto.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <div class="boundary-strip" role="note" aria-label="Constitutional Boundary Summary">
+        <div class="container boundary-strip-inner">
+          <span class="bound-pill">advisory_only = True</span>
+          <span class="bound-pill">offline_and_100pct_legal = True</span>
+          <span class="bound-pill">experimental_only = True</span>
+          <span class="bound-pill">production_ready = False</span>
+          <span class="bound-pill">independent_peer_review = False</span>
+          <span class="bound-pill">unbreakable_claim = False</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="vault-studio" class="section section-ivory">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">100% CLIENT-SIDE WEBCRYPTO WORKBENCH</p>
+          <h2>Seal, Unseal, Verify Receipts &amp; Audit Live Site Integrity</h2>
+          <p class="section-intro">
+            Interoperable byte-for-byte with <code>nuclide-cryptogate seal</code>, <code>unseal</code>, <code>verify-seal</code>, and <code>site-verify</code>.
+          </p>
+        </div>
+
+        <div class="vault-shell">
+          <div class="vault-tablist" role="tablist" aria-label="Vault Operations">
+            <button type="button" id="tab-seal" class="vault-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-seal" data-panel="panel-seal">
+              1. Seal Locally (Encrypt)
+            </button>
+            <button type="button" id="tab-unseal" class="vault-tab-btn" role="tab" aria-selected="false" aria-controls="panel-unseal" data-panel="panel-unseal">
+              2. Unseal Locally (Decrypt)
+            </button>
+            <button type="button" id="tab-verify" class="vault-tab-btn" role="tab" aria-selected="false" aria-controls="panel-verify" data-panel="panel-verify">
+              3. Verify Receipt (Zero-Knowledge)
+            </button>
+            <button type="button" id="tab-integrity" class="vault-tab-btn" role="tab" aria-selected="false" aria-controls="panel-integrity" data-panel="panel-integrity">
+              4. Verify Site Integrity (SHA-384)
+            </button>
+          </div>
+
+          <!-- PANEL 1: SEAL LOCALLY -->
+          <div id="panel-seal" class="vault-panel" role="tabpanel" aria-labelledby="tab-seal">
+            <div class="vault-panel-head">
+              <h3>Panel 1: Seal Locally (Encrypt)</h3>
+              <span class="vault-panel-meta">PBKDF2-HMAC-SHA-384 (600,000 iter) + AES-256-GCM + AAD</span>
+            </div>
+
+            <div class="vault-panel-grid">
+              <div class="vault-col">
+                <div class="vault-mode-row" role="group" aria-label="Input payload mode">
+                  <button type="button" id="sealModeNoteBtn" class="seg-btn is-active">Secret Note / Text</button>
+                  <button type="button" id="sealModeFileBtn" class="seg-btn">File Drop / Upload (&lt;= 25 MB)</button>
+                </div>
+
+                <div id="sealNoteBox" class="vault-col">
+                  <div class="vault-field-pair">
+                    <div>
+                      <label class="vault-label" for="sealNoteFilename">Safe Basename</label>
+                      <input id="sealNoteFilename" type="text" class="vault-input" value="secret-note.txt" spellcheck="false">
+                    </div>
+                    <div>
+                      <label class="vault-label" for="sealNoteMime">MIME Type</label>
+                      <input id="sealNoteMime" type="text" class="vault-input" value="text/plain; charset=utf-8" spellcheck="false">
+                    </div>
+                  </div>
+                  <div>
+                    <label class="vault-label" for="sealNoteText">Secret Note / UTF-8 Plaintext (0 bytes leave browser)</label>
+                    <textarea id="sealNoteText" class="vault-textarea" rows="6" placeholder="Type or paste sensitive notes, keys, or JSON to seal locally..."></textarea>
+                  </div>
+                </div>
+
+                <div id="sealFileBox" class="vault-col is-hidden">
+                  <div id="sealDropzone" class="vault-dropzone">
+                    <span class="vault-drop-title">Drop any file here or choose from disk</span>
+                    <span id="sealFileSelectedInfo" class="vault-drop-sub">No file selected (25 MB / 26,214,400 byte browser memory limit).</span>
+                    <input id="sealFileInput" type="file" class="vault-file-input" aria-label="Select file to seal locally">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="vault-label" for="sealPassphraseInput">Passphrase (minimum 12 characters)</label>
+                  <div class="vault-pass-row">
+                    <input id="sealPassphraseInput" type="password" class="vault-input" autocomplete="new-password" placeholder="Enter >= 12 char passphrase or generate one">
+                    <button type="button" id="sealPassToggleBtn" class="btn btn-folio btn-sm" aria-pressed="false">Show</button>
+                    <button type="button" id="sealGenPassBtn" class="btn btn-teal-folio btn-sm">Generate CSPRNG Passphrase</button>
+                  </div>
+                </div>
+
+                <div class="vault-meter-wrap" aria-live="polite">
+                  <div class="vault-meter-track">
+                    <div id="sealMeterFill" class="vault-meter-fill"></div>
+                  </div>
+                  <span id="sealMeterText" class="vault-meter-text">Minimum 12 characters required (0/12 chars).</span>
+                </div>
+
+                <div class="vault-btn-row">
+                  <button type="button" id="sealRunBtn" class="btn btn-ruby">Seal Locally (0 Bytes Uploaded)</button>
+                </div>
+              </div>
+
+              <div class="vault-output-card" aria-live="polite">
+                <div class="vault-status-row">
+                  <h4>Misuse-Proof Receipt Card</h4>
+                  <span id="sealStatusBadge" class="vault-badge">READY</span>
+                </div>
+                <p id="sealAlert" class="vault-alert">Provide a payload and a >= 12-character passphrase to derive an isolated AES-256-GCM seal.</p>
+
+                <div class="vault-receipt-grid">
+                  <div class="vault-kv"><span>Salt Hex (16B CSPRNG)</span><code id="sealSaltHex">-</code></div>
+                  <div class="vault-kv"><span>Nonce Hex (12B CSPRNG)</span><code id="sealNonceHex">-</code></div>
+                  <div class="vault-kv"><span>aad_bound</span><code id="sealAadBound">-</code></div>
+                  <div class="vault-kv"><span>Payload / Network</span><strong id="sealPayloadBytes">-</strong></div>
+                  <div class="vault-kv is-full"><span>envelope_sha256</span><code id="sealEnvelopeSha">-</code></div>
+                  <div class="vault-kv is-full"><span>header_sha256 (aad_canonical)</span><code id="sealHeaderSha">-</code></div>
+                  <div class="vault-kv is-full"><span>ciphertext_sha256</span><code id="sealCipherSha">-</code></div>
+                </div>
+
+                <div class="vault-btn-row">
+                  <a id="sealDownloadBtn" class="btn btn-gold-velvet btn-sm" hidden>Download .nuclide.seal</a>
+                  <a id="sealReceiptDownloadBtn" class="btn btn-teal btn-sm" hidden>Download .receipt.json</a>
+                  <span class="vault-zero-upload-chip">0 bytes uploaded</span>
+                </div>
+
+                <pre id="sealEnvelopePreview" class="vault-pre">Awaiting local sealing...</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: UNSEAL LOCALLY -->
+          <div id="panel-unseal" class="vault-panel" role="tabpanel" aria-labelledby="tab-unseal" hidden>
+            <div class="vault-panel-head">
+              <h3>Panel 2: Unseal Locally (Decrypt)</h3>
+              <span class="vault-panel-meta">Pre-KDF Policy Check + AES-256-GCM Auth + Zero Partial Reveal</span>
+            </div>
+
+            <div class="vault-panel-grid">
+              <div class="vault-col">
+                <div id="unsealDropzone" class="vault-dropzone">
+                  <span class="vault-drop-title">Drop a .nuclide.seal file or select from disk</span>
+                  <span id="unsealFileSelectedInfo" class="vault-drop-sub">No .nuclide.seal file selected.</span>
+                  <input id="unsealFileInput" type="file" accept=".seal,.json,application/json" class="vault-file-input" aria-label="Select .nuclide.seal file to unseal">
+                </div>
+
+                <div>
+                  <label class="vault-label" for="unsealJsonInput">Or Paste .nuclide.seal JSON Envelope</label>
+                  <textarea id="unsealJsonInput" class="vault-textarea" rows="6" spellcheck="false" placeholder='{"header": {"contract": "nuclide-seal/v1", ...}, "ciphertext_b64": "..."}'></textarea>
+                </div>
+
+                <div>
+                  <label class="vault-label" for="unsealPassphraseInput">Passphrase</label>
+                  <div class="vault-pass-row">
+                    <input id="unsealPassphraseInput" type="password" class="vault-input" autocomplete="current-password" placeholder="Enter sealing passphrase">
+                    <button type="button" id="unsealPassToggleBtn" class="btn btn-folio btn-sm" aria-pressed="false">Show</button>
+                  </div>
+                </div>
+
+                <div class="vault-btn-row">
+                  <button type="button" id="unsealRunBtn" class="btn btn-ruby">Unseal Locally (Verify AAD &amp; Decrypt)</button>
+                </div>
+              </div>
+
+              <div class="vault-output-card" aria-live="polite">
+                <div class="vault-status-row">
+                  <h4>Authenticated Plaintext Output</h4>
+                  <span id="unsealStatusBadge" class="vault-badge">READY</span>
+                </div>
+                <p id="unsealAlert" class="vault-alert">Policy invariants and AES-256-GCM authentication run locally before any plaintext is exposed.</p>
+
+                <div class="vault-receipt-grid">
+                  <div class="vault-kv"><span>Validated Basename</span><code id="unsealFilenameOut">-</code></div>
+                  <div class="vault-kv"><span>MIME Type</span><code id="unsealMimeOut">-</code></div>
+                  <div class="vault-kv"><span>Plaintext Size</span><strong id="unsealSizeOut">-</strong></div>
+                  <div class="vault-kv"><span>Sealed At (UTC)</span><code id="unsealSealedAtOut">-</code></div>
+                </div>
+
+                <div class="vault-btn-row">
+                  <a id="unsealDownloadBtn" class="btn btn-gold-velvet btn-sm" hidden>Download Unsealed File</a>
+                </div>
+
+                <pre id="unsealPlainPreview" class="vault-pre">No decrypted output.</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: VERIFY RECEIPT (ZERO-KNOWLEDGE) -->
+          <div id="panel-verify" class="vault-panel" role="tabpanel" aria-labelledby="tab-verify" hidden>
+            <div class="vault-panel-head">
+              <h3>Panel 3: Verify Receipt (Zero-Knowledge, No Passphrase)</h3>
+              <span class="vault-panel-meta">Policy Invariants + Canonical Header SHA-256 + Envelope SHA-256</span>
+            </div>
+
+            <p class="vault-helper-note">
+              <strong>Exact Byte-Source Rule:</strong> Dropped or selected <code>.nuclide.seal</code> files hash the exact raw file
+              <code>ArrayBuffer</code> bytes, whereas pasted JSON hashes the exact UTF-8 encoded text (<code>new TextEncoder().encode(pastedText)</code>),
+              so trailing newline or whitespace changes in pasted text alter <code>envelope_sha256</code>.
+            </p>
+
+            <div class="vault-panel-grid">
+              <div class="vault-col">
+                <div id="verifySealDropzone" class="vault-dropzone">
+                  <span class="vault-drop-title">Drop .nuclide.seal File (Exact ArrayBuffer Bytes)</span>
+                  <span id="verifySealFileInfo" class="vault-drop-sub">No .nuclide.seal file selected.</span>
+                  <input id="verifySealFileInput" type="file" accept=".seal,.json,application/json" class="vault-file-input" aria-label="Select .nuclide.seal file to verify">
+                </div>
+
+                <div>
+                  <label class="vault-label" for="verifySealJsonInput">Or Paste .nuclide.seal JSON (Exact UTF-8 Text Bytes)</label>
+                  <textarea id="verifySealJsonInput" class="vault-textarea" rows="5" spellcheck="false" placeholder="Paste .nuclide.seal JSON if not dropping a raw file..."></textarea>
+                </div>
+
+                <div id="verifyReceiptDropzone" class="vault-dropzone">
+                  <span class="vault-drop-title">Optional: Drop .receipt.json</span>
+                  <span id="verifyReceiptFileInfo" class="vault-drop-sub">Optional: no receipt.json selected.</span>
+                  <input id="verifyReceiptFileInput" type="file" accept=".json,application/json" class="vault-file-input" aria-label="Select optional receipt.json">
+                </div>
+
+                <div>
+                  <label class="vault-label" for="verifyReceiptJsonInput">Or Paste Optional receipt.json</label>
+                  <textarea id="verifyReceiptJsonInput" class="vault-textarea" rows="4" spellcheck="false" placeholder="Optional nuclide-seal-receipt/v1 JSON..."></textarea>
+                </div>
+
+                <div class="vault-btn-row">
+                  <button type="button" id="verifyRunBtn" class="btn btn-ruby">Verify Envelope &amp; Receipt (0 Passphrase)</button>
+                </div>
+              </div>
+
+              <div class="vault-output-card" aria-live="polite">
+                <div class="vault-status-row">
+                  <h4>Zero-Knowledge Audit Verdict</h4>
+                  <span id="verifyStatusBadge" class="vault-badge">READY</span>
+                </div>
+                <p id="verifyByteSourceIndicator" class="vault-zero-upload-chip">Byte source: awaiting input</p>
+                <p id="verifyAlert" class="vault-alert">Checks nuclide-seal/v1 parameters and cross-verifies SHA-256 digests without any passphrase.</p>
+
+                <div class="vault-table-wrap">
+                  <table class="vault-table">
+                    <thead>
+                      <tr>
+                        <th>Check</th>
+                        <th>Result</th>
+                        <th>Observed / Detail</th>
+                      </tr>
+                    </thead>
+                    <tbody id="verifyTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: VERIFY LIVE SITE INTEGRITY (SHA-384) -->
+          <div id="panel-integrity" class="vault-panel" role="tabpanel" aria-labelledby="tab-integrity" hidden>
+            <div class="vault-panel-head">
+              <h3>Panel 4: Verify Site Integrity (SHA-384 Binary Merkle Root)</h3>
+              <span class="vault-panel-meta">connect-src 'self' &middot; no-store &middot; Code-Unit Sorted Merkle Tree</span>
+            </div>
+
+            <div class="vault-output-card" aria-live="polite">
+              <div class="vault-status-row">
+                <div>
+                  <h4>Live Site Cryptographic Audit</h4>
+                  <p class="vault-alert" id="integrityAlert">
+                    Fetches <code>../integrity.json</code> and every listed asset with <code>cache: "no-store"</code>, hashes each file with WebCrypto SHA-384 and SHA-256, and recomputes the binary Merkle root locally.
+                  </p>
+                </div>
+                <span id="integrityStatusBadge" class="vault-badge">READY</span>
+              </div>
+
+              <div class="vault-btn-row">
+                <button type="button" id="integrityRunBtn" class="btn btn-ruby">Verify Live Site Files via WebCrypto SHA-384</button>
+              </div>
+
+              <div class="vault-kpi-strip">
+                <div class="vault-kpi-box"><span>Manifest Files</span><strong id="integrityFileCount">-</strong></div>
+                <div class="vault-kpi-box"><span>Verified Match</span><strong id="integrityMatchedCount">-</strong></div>
+                <div class="vault-kpi-box"><span>Expected Merkle Root</span><strong id="integrityExpectedRoot">-</strong></div>
+                <div class="vault-kpi-box"><span>Computed Merkle Root</span><strong id="integrityComputedRoot">-</strong></div>
+              </div>
+
+              <div class="vault-table-wrap">
+                <table class="vault-table">
+                  <thead>
+                    <tr>
+                      <th>Asset Path</th>
+                      <th>Bytes</th>
+                      <th>Status</th>
+                      <th>Computed SHA-384 (prefix)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="integrityTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY MISUSE-PROOF BEATS CUSTOM CIPHERS: 38-FAMILY OBSERVATORY MATRIX -->
+    <section id="observatory-matrix" class="section section-vellum-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">38-FAMILY OBSERVATORY GROUNDING</p>
+          <h2>Why Misuse-Proof Beats Custom Ciphers</h2>
+          <p class="section-intro">
+            Our 38-family cryptanalysis observatory proves how classical misuse fails in seconds. Every row below maps a real failure class
+            detected by <code>nuclide-cryptogate</code> directly to the structural defense enforced inside <code>/vault/</code>.
+          </p>
+        </div>
+
+        <div class="matrix-card">
+          <div class="vault-table-wrap vault-table-wrap-light">
+            <table class="vault-table vault-table-light">
+              <thead>
+                <tr>
+                  <th>Observed Failure Class (38-Family Observatory)</th>
+                  <th>Broken Primitive / Anti-Pattern</th>
+                  <th>Structural Guarantee in NuClide Vault</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ECB Deterministic Block Leakage</strong></td>
+                  <td><code>AES-ECB</code> exposes identical 16-byte plaintext blocks (<code>DECIDE_SIGNAL</code>).</td>
+                  <td>Hard-locked <code>AES-256-GCM</code> AEAD only; ECB/CBC/CTR/RC4/3DES rejected prior to KDF.</td>
+                </tr>
+                <tr>
+                  <td><strong>CTR / GCM Nonce Reuse</strong></td>
+                  <td>Reusing a nonce recovers keystream / plaintext via <code>CT1 XOR CT2</code>.</td>
+                  <td>Fresh 96-bit CSPRNG nonce generated per seal via <code>crypto.getRandomValues</code> / <code>secrets.token_bytes</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Weak Non-CSPRNG (LCG / Mersenne)</strong></td>
+                  <td>Second-order determinant recovers <code>(m, a, c)</code> from 5+ outputs.</td>
+                  <td>All salts, nonces, and generated 24-char passphrases use OS / WebCrypto CSPRNG with unbiased sampling.</td>
+                </tr>
+                <tr>
+                  <td><strong>Weak KDF / Low Iteration Downgrade</strong></td>
+                  <td>Fast hashes, MD5/SHA-1, static salts, or low PBKDF2 counts enable offline cracking.</td>
+                  <td>Enforces <code>PBKDF2-HMAC-SHA-384</code> with <code>600,000..10,000,000</code> iterations and fresh 128-bit CSPRNG salt.</td>
+                </tr>
+                <tr>
+                  <td><strong>Unauthenticated Headers &amp; Downgrades</strong></td>
+                  <td>Tampered filenames, MIME types, or algorithm headers bypass unauthenticated wrappers.</td>
+                  <td>Sorted-key <code>aad_canonical</code> binds every header field into the 16-byte GCM authentication tag.</td>
+                </tr>
+                <tr>
+                  <td><strong>Path Traversal &amp; Symlink Escapes</strong></td>
+                  <td>Malicious <code>../</code> filenames or symlinked output paths overwrite host files.</td>
+                  <td>Rejects <code>..</code>, path separators, control chars, and symlinked input/output paths while allowing safe names like <code>notes..txt</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cloud Plaintext Uploads &amp; Telemetry</strong></td>
+                  <td>Server-side encryption tools leak passphrases or payloads over external requests.</td>
+                  <td>Strict CSP <code>connect-src 'self'</code> locks the browser engine against outbound exfiltration (<code>0 bytes uploaded</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Experimental Research Ciphers in Prod</strong></td>
+                  <td>Deploying <code>NUCLIDE-ARX-SPN-128</code> (<code>experimental_only=True</code>, <code>production_ready=False</code>).</td>
+                  <td>Research testbeds stay isolated in Crypto Lab; Vault uses audited NIST / CNSA 2.0 primitives exclusively.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLI INTEROP & COMMERCIAL CTA -->
+    <section class="section section-obsidian">
+      <div class="container">
+        <div class="section-head section-head-light">
+          <p class="section-kicker kicker-gold">AIR-GAPPED CLI INTEROPERABILITY</p>
+          <h2>Seal in Browser, Unseal in Terminal (and Vice Versa)</h2>
+          <p class="section-intro intro-light">
+            The offline Python <code>nuclide-cryptogate</code> CLI produces and consumes identical <code>nuclide-seal/v1</code> envelopes and <code>nuclide-seal-receipt/v1</code> receipts.
+          </p>
+        </div>
+
+        <div class="vault-cli-grid">
+          <article class="vault-cli-card">
+            <h3>1. Seal Offline</h3>
+            <p>Encrypt any file with fresh CSPRNG salt/nonce and generate a zero-knowledge receipt.</p>
+            <pre class="vault-pre">nuclide-cryptogate seal report.pdf \
+  --out report.pdf.nuclide.seal \
+  --receipt report.pdf.receipt.json \
+  --passphrase-env NUCLIDE_PASS</pre>
+          </article>
+          <article class="vault-cli-card">
+            <h3>2. Unseal Anywhere</h3>
+            <p>Authenticate canonical AAD and recover exact bytes without touching the cloud.</p>
+            <pre class="vault-pre">nuclide-cryptogate unseal report.pdf.nuclide.seal \
+  --out recovered.pdf \
+  --passphrase-env NUCLIDE_PASS</pre>
+          </article>
+          <article class="vault-cli-card">
+            <h3>3. Verify Zero-Knowledge</h3>
+            <p>Pure Python stdlib receipt and site Merkle root verification with zero passphrase.</p>
+            <pre class="vault-pre">nuclide-cryptogate verify-seal report.pdf.nuclide.seal \
+  --receipt report.pdf.receipt.json --json
+nuclide-cryptogate site-verify . --json</pre>
+          </article>
+        </div>
+
+        <div class="vault-cta-strip">
+          <div>
+            <p class="section-kicker kicker-teal">COMMERCIAL DUAL-LICENSE &amp; 72-HOUR AUDITS</p>
+            <h2>Deploy NuClide CryptoGate &amp; Vault Across Your Team</h2>
+            <p class="section-intro intro-light">
+              Need proprietary CI/CD licensing, custom CNSA 2.0 policy gates, or a 72-hour air-gapped audit? Support open research via GitHub Sponsors.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-ruby" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Upgrade to Pro CLI via Sponsors</a>
+            <a class="btn btn-teal" href="../audit/index.html">View Audits &amp; Licensing</a>
+            <a class="btn btn-gold" href="../crypto-lab/index.html">Open Browser Crypto Lab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>nuclide-research.com/vault</strong> &middot; Zero-Knowledge Misuse-Proof Vault &middot; 9 Sisters Council
+        <div class="footer-note">
+          advisory_only=True &middot; offline_and_100pct_legal=True &middot; experimental_only=True &middot; production_ready=False
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">NuClide Home</a>
+        <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
+        <a href="../audit/index.html">Audits &amp; Licensing</a>
+        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Upgrade to Pro CLI via Sponsors</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./vault.js" defer integrity="sha384-dQEFExvXkR/rFBuzWqkIJKNMDc55RM7xNdYTisSZfiBN6TrDmh3hxPuG6/0F/Lpk"></script>
+</body>
+</html>
