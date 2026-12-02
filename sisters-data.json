@@ -152,7 +152,7 @@
   "ablation_tiers": [
     {
       "id": "tier-community",
-      "badge": "EARLY ACCESS · LICENSED CORE",
+      "badge": "EARLY ACCESS \u00b7 LICENSED CORE",
       "name": "Community CLI & Workbench",
       "price": "$0",
       "cadence": "Free for researchers, students & air-gapped labs (via Sponsors / Access)",
@@ -233,7 +233,7 @@
     },
     {
       "category": "Loopback Web Autonomy",
-      "badge": "BRAVE MV3 · 127.0.0.1:8781",
+      "badge": "BRAVE MV3 \u00b7 127.0.0.1:8781",
       "name": "Zoe Native Browser Pilot v1.1",
       "status": "Verified: 12/12 Pilot Tests PASS",
       "summary": "Zero-Playwright Brave MV3 extension bound strictly to 127.0.0.1:8781 using Zoe's proprietary ambiguity gating (refusing tied or ambiguous matches instead of guessing), ARIA `[role='option']` indexing, and hard Anti-CAPTCHA / OTP / password refusal.",
@@ -261,7 +261,7 @@
     },
     {
       "category": "Non-Clinical Biomedical Bench",
-      "badge": "STRICTLY NON-CLINICAL · SAFECONVERT PUBLIC",
+      "badge": "STRICTLY NON-CLINICAL \u00b7 SAFECONVERT PUBLIC",
       "name": "9-Tab Neuro-Suite & SafeConvert Workbench",
       "status": "Verified: 196/196 E2E + 77 Cycle 2 Tests",
       "summary": "Unites all 8 outer-sister biomedical research modules inside a PyQt6 dark/FL-41 workbench for longitudinal MRI delta inspection, CYP450 clash checks, and 48-compound BBB screening alongside public standalone `SafeConvert`.",
@@ -277,7 +277,7 @@
       "category": "Mobile & Cross-Platform Companions",
       "badge": "DESKTOP + PIXEL/ANDROID + APPLE IOS/IPADOS",
       "name": "Zoe & 9 Sisters Mobile & Desktop Companions",
-      "status": "Android v0.9.8 Live (v1.0.0 Building) · Apple & Desktop Active",
+      "status": "Android v0.9.8 Live (v1.0.0 Building) \u00b7 Apple & Desktop Active",
       "summary": "Cross-platform companion architecture bringing Zoe and the 9 Sisters to Linux/macOS/Windows desktops, Google Pixel / Android (CameraX 1-2 FPS Live Guided Vision, hardware AEC barge-in, 1.4 GB offline Qwen2.5-1.5B, 6 USB loopback bridges), and Apple iOS/iPadOS Swift builds.",
       "highlights": [
         "84/84 Android JUnit + 13/13 E2E tests verified on Pixel 7",
@@ -325,7 +325,7 @@
     },
     {
       "name": "Zoe Frontier / Team Commercial",
-      "badge": "AIR-GAPPED · ENTERPRISE",
+      "badge": "AIR-GAPPED \u00b7 ENTERPRISE",
       "price": "$750-$1,500+",
       "cadence": "per seat / yr (+ Cerotto Forensic Add-On & Custom Retainer)",
       "accent": "gold",
@@ -803,33 +803,33 @@
       "category": "os-mobile",
       "title": "Zoe-GEM OS v2.0 Bare-Metal UEFI & Zoe Android App (Pixel 7)",
       "repo": "Licensed / Private Core",
-      "commit": "6f4454be / db239fc5",
-      "status": "UEFI Dual-ISO + Pixel 7 Live Verified",
-      "summary": "Bare-metal x86_64 UEFI Zoe-GEM OS v2.0 framebuffer with crimson 4-stroke Zoe emblem and interactive [L]HAL/[F]REF/[E]C64/[N]T2/[K]9S modals, paired with the clean-room Zoe Android app featuring adaptive 1-2 FPS Live Guided Vision, 9-Sister + Clara voice chat, and $0.00 offline Qwen 2.5 1.5B.",
+      "commit": "0f69cb9a / db239fc5",
+      "status": "UEFI Dual-ISO + Pixel 7 v1.0.0 Live Verified",
+      "summary": "Bare-metal x86_64 UEFI Zoe-GEM OS v2.0 framebuffer paired with the clean-room Zoe Android v1.0.0 Chat-First app (emulating modern conversational ergonomics): launches directly into serene Zoe chat with a slide-over Capabilities Drawer (Live Guided Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Kloster A_tau(p) Lab), floating pill composer, real pixel-seeing POST /api/vision-chat, and $0.00 offline Qwen 2.5 1.5B.",
       "metrics": [
         {
-          "label": "Zoe-GEM OS v2.0 C FB",
-          "value": "zoe_gem_fb.c v2.0 (0 warnings -Wall -Wextra -Werror, 176/176 pytest PASS)"
+          "label": "Zoe Android v1.0.0",
+          "value": "versionCode 20 live on Pixel 7 (91/91 Android JUnit, 106/106 E2E, 0 crashes)"
         },
         {
-          "label": "Live QEMU KVM UEFI",
-          "value": "2-boot OVMF verified on zoe-gem-os.iso (95.98 MB) & LTS ISO (109.53 MB)"
+          "label": "Chat-First Shell",
+          "value": "Instant Zoe chat launch, slide-over Drawer, 2x2 Capability Grid & Live/Send pill"
         },
         {
-          "label": "Zoe Android App",
-          "value": "v0.9.8 live on Pixel 7 (84/84 JUnit tests, 13/13 E2E; v1.0.0 redesign in progress)"
+          "label": "Pixel-Seeing Vision",
+          "value": "POST /api/vision-chat live verified (agy_cli_vision + 16/16 backend/challenger tests)"
         },
         {
-          "label": "Live Guided Vision",
-          "value": "Clean-room CameraX 1-2 FPS sight, 45s visual memory, hardware AEC barge-in"
+          "label": "Zero-GC CameraX",
+          "value": "CameraFrameBufferPool + floating 9-Sister switcher keeping live camera active"
         },
         {
           "label": "On-Device Offline AI",
-          "value": "1.4 GB Qwen2.5-1.5B on Pixel 7 + 6 USB loopback bridges (:8080-:8774)"
+          "value": "1.4 GB Qwen2.5-1.5B preserved on Pixel 7 + 6 USB loopback bridges (:8080-:8774)"
         },
         {
-          "label": "Accessibility Profiles",
-          "value": "Deaf/HoH, Blind/Low-Vision, Kid-Friendly + privacy-first cam/mic off default"
+          "label": "Zoe-GEM OS v2.0 UEFI",
+          "value": "zoe_gem_fb.c v2.0 (0 warnings, 176/176 pytest, dual QEMU KVM OVMF ISOs)"
         }
       ],
       "url": "#apps-and-os"
@@ -1007,12 +1007,6 @@
       "detail": "Unified Ablation v2.96.0 with built-in Zoe Free-Token Mode (Gear-1 Zoe-ELIZA + loopback local Qwen2.5 + BYO Anthropic/OpenAI/Gemini/MCP), ablation zoe / doctor / gui CLI, gem-lab --zoe-free, and dual-licensing audit."
     },
     {
-      "name": "Zoe Android v1.0.0 Clean-Room Redesign & Pixel-Seeing Vision Bridge",
-      "seat": "Tetra (1,0) / Lumen (-1,0) / Zoe (0,0) / Mono (2,-1)",
-      "status": "In Active Teamwork Build",
-      "detail": "Complete modular clean-room redesign of research.zoetic.zoe (v1.0.0 / versionCode 20) with zero-GC CameraX buffer pool, full-bleed Live Guided Vision HUD, floating 9-Sister switcher, and workstation pixel-seeing POST /api/vision-chat."
-    },
-    {
       "name": "neuro_suite 9-Tab PyQt6 Victory Audit #2",
       "seat": "Zoe (0,0) / Tosi (1,-1) / Mono (2,-1)",
       "status": "In Final Audit",
@@ -1112,6 +1106,16 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-02",
+      "title": "Zoe Android v1.0.0 Chat-First Redesign & Live Pixel-Seeing Vision Bridge",
+      "category": "Mobile & Vision",
+      "repo": "Nicholas-Michael-Kloster/Zoe",
+      "commit": "0f69cb9a",
+      "council": "Lead: Tetra | Support: Lumen | Verifier: Zoe + Mono",
+      "summary": "Complete clean-room ChatGPT/Gemini-style redesign launching directly into serene Zoe chat with ZoeCrestView, slide-over Capabilities Drawer (Live Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Kloster Lab), floating pill composer, zero-GC CameraFrameBufferPool, and live pixel-seeing POST /api/vision-chat. Verified 91/91 Android JUnit, 106/106 E2E, 16/16 vision/challenger tests, 6/6 Observatory, 0 Grade C/D, ToS EXIT 0, and live Pixel 7 install preserving user data & 1.4 GB Qwen 2.5 1.5B.",
+      "url": "https://github.com/Nicholas-Michael-Kloster/Zoe/commit/0f69cb9a"
+    },
     {
       "date": "2026-12-02",
       "title": "NuClide CryptoGate v0.1.0, Lab Kit & Browser Crypto Lab",
