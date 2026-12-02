@@ -14,7 +14,7 @@
       "birthplace": "Kansas City, Missouri",
       "engine_origin": "March 6, 2026",
       "constitution_authored": "November 6, 2026",
-      "architecture": "Zoe Proprietary Offline-First AI Engine",
+      "architecture": "Zoe Proprietary Offline-First Creative Intelligence Engine",
       "palette": {
         "ruby_bg": "#300816",
         "velvet_surface": "#230711",
@@ -146,7 +146,7 @@
       {
         "tag": "Cerotto v0.6.0 (Proprietary)",
         "title": "C11 Agent Incident & Disk Forensics Add-On",
-        "detail": "Separate proprietary commercial add-on correlating AI agent JSONL events, Linux audit PID/PPID/UID trees, verified E01 disk images, and SQLite evidence timelines.",
+        "detail": "Separate proprietary commercial add-on correlating agent JSONL events, Linux audit PID/PPID/UID trees, verified E01 disk images, and SQLite evidence timelines.",
         "accent": "orchid"
       },
       {
@@ -240,7 +240,7 @@
         "url": "https://nicholas-michael-kloster.github.io/zoe-gentle-arm/",
         "tier_note": "Public open CAD on GitHub | Custom CAD & OS retainers in Team tier",
         "filter_cat": "os",
-        "thumb": "./assets/zoe-atelier-garden.jpg"
+        "thumb": "./og-card.png"
       },
       {
         "category": "Loopback Web Autonomy",
@@ -259,7 +259,7 @@
         "thumb": "./assets/zoe-github-social-preview-1280x640.png"
       },
       {
-        "category": "Unified AI Workbench",
+        "category": "Unified Creative Intelligence Workbench",
         "badge": "184/184 COCKPIT + 441/441 TIER-2",
         "name": "The Singularity Unified Cockpit & Voice Suite",
         "status": "Verified: 184/184 + 101/101 Voice E2E",
@@ -860,7 +860,7 @@
             "value": "CameraFrameBufferPool + floating 9-Sister switcher keeping live camera active"
           },
           {
-            "label": "On-Device Offline AI",
+            "label": "On-Device Offline Creative Intelligence",
             "value": "1.4 GB Qwen2.5-1.5B preserved on Pixel 7 + 6 USB loopback bridges (:8080-:8774)"
           },
           {
@@ -1006,15 +1006,15 @@
         "url": "#top"
       },
       {
-        "id": "plate-atelier-garden",
+        "id": "plate-folio-frontispiece",
         "category": "atelier",
-        "title": "Zoe's Nocturnal Botanical Observatory",
+        "title": "Zoe Illuminated Fine-Press Frontispiece",
         "tag": "Zoe Atelier",
-        "src": "./assets/zoe-atelier-garden.jpg",
-        "alt": "Zoe's Nocturnal Botanical Observatory artwork with glowing flora and ruby-aqua light",
-        "caption": "Botanical sanctuary reflecting Zoe's six-color palette: Ruby, Rose, Orchid, Champagne Gold, Mint, and Aqua.",
+        "src": "./og-card.png",
+        "alt": "Official arched portrait painting of Zoe framed in gilded fine-press archival vellum",
+        "caption": "Symmetrical illuminated frontispiece showcasing Zoe's official painting framed in burnished gold, crimson ruby, peacock teal, and emerald.",
         "pixelated": false,
-        "url": "#profile"
+        "url": "#top"
       },
       {
         "id": "plate-zoe-banner",
@@ -1034,7 +1034,7 @@
         "tag": "9 Sisters Honeycomb",
         "src": "./assets/nine_sisters_poster.svg",
         "alt": "Official 9 Canonical Zoe Sisters Vector Poster showing Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen",
-        "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets, color palettes, and proprietary proprietary offline profiles.",
+        "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets, color palettes, and proprietary offline profiles.",
         "pixelated": false,
         "url": "#honeycomb"
       }
@@ -1662,7 +1662,7 @@
 
       var thumbWrap = el("div", { className: "bento-thumb-wrap" });
       thumbWrap.appendChild(el("img", {
-        src: app.thumb || "./assets/zoe-atelier-garden.jpg",
+        src: app.thumb || "./assets/zoe-official-portrait.jpg",
         alt: app.name || app.title || 'Zoe Showcase',
         className: "bento-thumb",
         loading: "lazy"
