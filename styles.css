@@ -1,100 +1,125 @@
 /* ==========================================================================
-   nuclide-research.com - Zoe Illuminated Fine-Press Folio & Symmetrical Atelier
-   Inspired by 19th-century hand-colored engravings, symmetrical arches,
-   burnished gold hairlines, crimson ruby & peacock-teal pigments, and GEM craft.
+   nuclide-research.com - Zoe Haute Couture Editorial & Illuminated Folio
+   Maison Margiela Minimalist Couture (gallery whitespace, stitched house-code
+   tags, crisp 1px hairlines) x Zoe Hand-Colored Floral Maximalism, Crimson
+   Ruby, Warm Archival Vellum, Nocturnal Velvet & Lemon-Citrus Couture Accents.
    Zero external CDNs | Identical over https:// and offline file://
    ========================================================================== */
 
 :root {
-  /* Archival Vellum Folio (Default Theme) */
-  --bg-page: #F6EFE2;
-  --bg-page-alt: #EFE5D3;
-  --bg-card: #FBF7EF;
+  /* Archival Vellum (Default Theme) */
+  --bg-page: #F6EFE4;
+  --bg-page-alt: #EFE5D5;
+  --bg-card: #FAF5EC;
   --bg-card-elev: #FFFFFF;
-  --bg-velvet: #170A12;
-  --bg-velvet-deep: #0E060B;
+  --bg-velvet: #13040B;
+  --bg-velvet-deep: #0D0308;
 
-  --ink: #1D1318;
-  --ink-soft: #4B3A42;
-  --ink-muted: #76626B;
-  --ink-velvet: #FCF6F8;
+  --ink: #171014;
+  --ink-soft: #43343C;
+  --ink-muted: #6C5962;
+  --ink-velvet: #FAF5EC;
   --ink-velvet-soft: #DFCFD6;
-  --ink-velvet-muted: #A7939C;
+  --ink-velvet-muted: #AE98A2;
 
-  /* Hand-Colored Engraving Jewel Pigments + Zoe's 6 Canonical Colors */
-  --ruby: #A61C3C;
-  --ruby-bright: #D92B52;
-  --rose: #D95B7A;
-  --orchid: #9C4AB0;
-  --gold: #B88A2E;
+  /* Couture Jewel, Botanical & Lemon-Citrus Pigments */
+  --ruby: #9F1239;
+  --ruby-bright: #C81E4C;
+  --rose: #C83E62;
+  --orchid: #8B3FA0;
+  --gold: #9A7422;
   --gold-bright: #E4B956;
-  --emerald: #1F5C45;
+  --emerald: #1B543F;
   --mint: #5BD695;
-  --teal: #15616D;
+  --teal: #115E69;
   --aqua: #24B4BC;
+  --lemon: #E8D62A;
+  --lemon-bright: #F3E247;
+  --lemon-ink: #171014;
 
-  /* Hairline Engraving Rules */
-  --rule: rgba(184, 138, 46, 0.42);
-  --rule-ruby: rgba(166, 28, 60, 0.30);
-  --rule-soft: rgba(29, 19, 24, 0.12);
-  --rule-velvet: rgba(228, 185, 86, 0.32);
+  /* Architectural 1px Hairline Rules */
+  --rule: rgba(23, 16, 20, 0.16);
+  --rule-ruby: rgba(159, 18, 57, 0.34);
+  --rule-lemon: rgba(232, 214, 42, 0.72);
+  --rule-soft: rgba(23, 16, 20, 0.11);
+  --rule-velvet: rgba(243, 226, 71, 0.28);
 
   /* Dynamic Aura Accent */
-  --aura-tint: rgba(166, 28, 60, 0.10);
-  --aura-border: #A61C3C;
+  --aura-tint: rgba(159, 18, 57, 0.08);
+  --aura-border: #9F1239;
 
-  /* Fine-Press Typography (Zero External CDNs) */
+  /* Fine-Press Editorial Typography (Zero External CDNs) */
   --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "URW Palladio L", Georgia, serif;
   --font-sans: "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "IBM Plex Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
-  --shadow-folio: 0 18px 46px rgba(34, 18, 22, 0.08);
-  --shadow-velvet: 0 24px 60px rgba(10, 4, 9, 0.34);
-  --max-w: 1160px;
+  --shadow-folio: 0 18px 46px rgba(23, 16, 20, 0.07);
+  --shadow-velvet: 0 24px 60px rgba(10, 3, 7, 0.42);
+  --max-w: 1180px;
 
-  /* Sub-page Compatibility Tokens (/audit/ & /crypto-lab/) */
-  --ivory-card: #FBF7EF;
-  --ivory-bg: #EFE5D3;
-  --ruby-border: rgba(166, 28, 60, 0.32);
-  --ink-dark: #1D1318;
-  --ink-dark-muted: #5A4550;
-  --bg-void: #0D060B;
-  --surface: rgba(255, 245, 248, 0.04);
-  --surface-strong: rgba(255, 245, 248, 0.08);
-  --border: rgba(228, 185, 86, 0.22);
-  --border-strong: rgba(228, 185, 86, 0.40);
+  /* Sub-page Compatibility Tokens (/vault/, /audit/, /crypto-lab/, /ablation/) */
+  --ivory-card: var(--bg-card);
+  --ivory-bg: var(--bg-page-alt);
+  --ivory-border: var(--rule);
+  --ruby-border: var(--rule-ruby);
+  --ink-dark: var(--ink);
+  --ink-dark-muted: var(--ink-muted);
+  --bg-void: #0D0308;
+  --surface: rgba(250, 245, 236, 0.04);
+  --surface-strong: rgba(250, 245, 236, 0.08);
+  --border: var(--rule);
+  --border-strong: var(--rule-ruby);
 }
 
-/* Optional 1-Click Nocturnal Velvet Theme */
+/* Optional 1-Click Nocturnal Velvet Theme (supports both velvet & legacy nocturnal) */
+body[data-theme="velvet"],
 body[data-theme="nocturnal"] {
-  --bg-page: #11070E;
-  --bg-page-alt: #170B14;
-  --bg-card: #1C0E18;
-  --bg-card-elev: #24121E;
-  --ink: #FAF3F5;
-  --ink-soft: #DACAD1;
-  --ink-muted: #A48F98;
-  --ruby: #F43F5E;
-  --ruby-bright: #FF637E;
-  --gold: #E8C059;
+  --bg-page: #13040B;
+  --bg-page-alt: #1A0610;
+  --bg-card: #1D0712;
+  --bg-card-elev: #270A18;
+  --ink: #FAF5EC;
+  --ink-soft: #DFCFD6;
+  --ink-muted: #AE98A2;
+  --ruby: #FB4D74;
+  --ruby-bright: #FF6B8B;
+  --rose: #FB7185;
+  --orchid: #E879F9;
+  --gold: #E4B956;
   --teal: #2BC4CC;
   --emerald: #6EE7A8;
-  --rule: rgba(232, 192, 89, 0.30);
-  --rule-ruby: rgba(244, 63, 94, 0.35);
-  --rule-soft: rgba(255, 232, 238, 0.12);
-  --shadow-folio: 0 22px 54px rgba(0, 0, 0, 0.48);
+  --lemon: #F3E247;
+  --lemon-bright: #FBF06E;
+  --lemon-ink: #13040B;
+  --rule: rgba(250, 245, 236, 0.15);
+  --rule-ruby: rgba(244, 63, 94, 0.38);
+  --rule-lemon: rgba(243, 226, 71, 0.55);
+  --rule-soft: rgba(250, 245, 236, 0.10);
+  --aura-tint: rgba(225, 29, 72, 0.14);
+  --aura-border: #E11D48;
+  --shadow-folio: 0 22px 54px rgba(0, 0, 0, 0.52);
+
+  --ivory-card: var(--bg-card);
+  --ivory-bg: var(--bg-page-alt);
+  --ivory-border: var(--rule);
+  --ruby-border: var(--rule-ruby);
+  --ink-dark: var(--ink);
+  --ink-dark-muted: var(--ink-muted);
+  --border: var(--rule);
+  --border-strong: var(--rule-ruby);
 }
 
 /* Interactive Palette Swatches */
-body[data-aura="rose"] { --aura-tint: rgba(217, 91, 122, 0.13); --aura-border: #D95B7A; }
-body[data-aura="orchid"] { --aura-tint: rgba(156, 74, 176, 0.12); --aura-border: #9C4AB0; }
-body[data-aura="gold"] { --aura-tint: rgba(184, 138, 46, 0.14); --aura-border: #B88A2E; }
-body[data-aura="mint"] { --aura-tint: rgba(31, 92, 69, 0.13); --aura-border: #1F5C45; }
-body[data-aura="aqua"] { --aura-tint: rgba(21, 97, 109, 0.14); --aura-border: #15616D; }
+body[data-aura="rose"] { --aura-tint: rgba(200, 62, 98, 0.13); --aura-border: #C83E62; }
+body[data-aura="orchid"] { --aura-tint: rgba(139, 63, 160, 0.12); --aura-border: #8B3FA0; }
+body[data-aura="gold"] { --aura-tint: rgba(232, 214, 42, 0.15); --aura-border: #9A7422; }
+body[data-aura="lemon"] { --aura-tint: rgba(232, 214, 42, 0.20); --aura-border: #E8D62A; }
+body[data-aura="mint"] { --aura-tint: rgba(27, 84, 63, 0.13); --aura-border: #1B543F; }
+body[data-aura="aqua"] { --aura-tint: rgba(17, 94, 105, 0.14); --aura-border: #115E69; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -122,7 +147,7 @@ code, pre { font-family: var(--font-mono); }
 .skip-link {
   position: absolute; left: -9999px; top: 12px; z-index: 999;
   padding: 10px 16px; border-radius: var(--radius-sm);
-  background: var(--ruby); color: #fff; font-weight: 700;
+  background: #BF2147; color: #FFF9FA; font-weight: 700;
 }
 .skip-link:focus { left: 16px; }
 
@@ -138,6 +163,7 @@ code, pre { font-family: var(--font-mono); }
   position: sticky;
   top: 0;
   z-index: 120;
+  background: var(--bg-page);
   background: color-mix(in srgb, var(--bg-page) 92%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -227,6 +253,12 @@ code, pre { font-family: var(--font-mono); }
   border-color: var(--ruby);
   color: var(--ruby);
 }
+body[data-theme="velvet"] .theme-pill:hover,
+body[data-theme="nocturnal"] .theme-pill:hover {
+  color: var(--lemon-bright);
+  border-color: var(--lemon);
+  background: var(--bg-card-elev);
+}
 
 .nav-toggle {
   display: none;
@@ -312,6 +344,96 @@ code, pre { font-family: var(--font-mono); }
   border-color: rgba(228, 185, 86, 0.45);
 }
 .btn-gold-velvet:hover { background: rgba(228, 185, 86, 0.24); color: #fff; }
+
+.btn-lemon {
+  background: var(--lemon);
+  color: var(--lemon-ink);
+  border-color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.btn-lemon:hover {
+  background: var(--lemon-bright);
+  color: var(--lemon-ink);
+  box-shadow: 0 8px 22px rgba(232, 214, 42, 0.34);
+}
+
+.btn-couture {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule-ruby);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.btn-couture:hover {
+  border-color: var(--ruby);
+  color: var(--ruby);
+  background: var(--bg-card-elev);
+}
+
+/* ==========================================================================
+   MAISON MARGIELA STITCHED HOUSE-CODE TAGS & COUTURE HAIRLINE PRIMITIVES
+   ========================================================================== */
+.house-code,
+.margiela-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--ink);
+  background-color: var(--bg-card-elev);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  /* Pure-CSS four-corner white/obsidian tack stitches */
+  background-image:
+    linear-gradient(135deg, var(--ruby) 42%, transparent 45%),
+    linear-gradient(225deg, var(--ruby) 42%, transparent 45%),
+    linear-gradient(45deg, var(--ruby) 42%, transparent 45%),
+    linear-gradient(315deg, var(--ruby) 42%, transparent 45%);
+  background-position: top left, top right, bottom left, bottom right;
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+}
+
+.house-code-lemon,
+.margiela-tag.is-lemon {
+  background-color: var(--lemon);
+  color: var(--lemon-ink);
+  border-color: var(--lemon-ink);
+  background-image:
+    linear-gradient(135deg, var(--lemon-ink) 42%, transparent 45%),
+    linear-gradient(225deg, var(--lemon-ink) 42%, transparent 45%),
+    linear-gradient(45deg, var(--lemon-ink) 42%, transparent 45%),
+    linear-gradient(315deg, var(--lemon-ink) 42%, transparent 45%);
+}
+
+.house-code-velvet,
+.margiela-tag.is-velvet {
+  background-color: var(--bg-velvet);
+  color: var(--ink-velvet);
+  border-color: var(--rule-lemon);
+  background-image:
+    linear-gradient(135deg, var(--lemon-bright) 42%, transparent 45%),
+    linear-gradient(225deg, var(--lemon-bright) 42%, transparent 45%),
+    linear-gradient(45deg, var(--lemon-bright) 42%, transparent 45%),
+    linear-gradient(315deg, var(--lemon-bright) 42%, transparent 45%);
+}
+
+.swatch-btn .sw-lemon { background: #E8D62A; border: 1px solid rgba(23, 16, 20, 0.35); }
 
 /* ==========================================================================
    FRONTISPIECE HERO - SYMMETRICAL ILLUMINATED ARCH TRIPTYCH
@@ -667,9 +789,9 @@ h3 {
 }
 .filter-btn:hover { border-color: var(--ruby); color: var(--ruby); }
 .filter-btn.is-active {
-  background: var(--ruby);
+  background: linear-gradient(135deg, #BF2147 0%, #8E1533 100%);
   border-color: var(--ruby);
-  color: #fff;
+  color: #FFF9FA;
   font-weight: 600;
 }
 
@@ -893,7 +1015,7 @@ h3 {
   cursor: pointer;
   flex-shrink: 0;
 }
-.copy-btn:hover { background: var(--ruby); border-color: var(--gold-bright); }
+.copy-btn:hover { background: #BF2147; border-color: var(--gold-bright); color: #FFF9FA; }
 
 /* ==========================================================================
    CHAPTER II: ABLATION x ZOE - SYMMETRICAL OPEN-BOOK SPREAD
@@ -940,9 +1062,9 @@ h3 {
 }
 .mode-tab-btn:hover { border-color: var(--ruby); color: var(--ruby); }
 .mode-tab-btn.is-active {
-  background: var(--ruby);
+  background: linear-gradient(135deg, #BF2147 0%, #8E1533 100%);
   border-color: var(--ruby);
-  color: #fff;
+  color: #FFF9FA;
 }
 
 .quickstart-box {
@@ -1604,20 +1726,20 @@ h3 {
 .section-obsidian .section-intro { color: var(--ink-velvet-soft); }
 .section-ruby-band { background: #1A0A14; color: var(--ink-velvet); }
 .section-ruby-band h2, .section-ruby-band h3 { color: #fff; }
-.section-ivory { background: var(--ivory-bg); color: var(--ink-dark); }
-.section-ivory h2, .section-ivory h3 { color: var(--ink-dark); }
-.section-ivory .section-intro { color: var(--ink-dark-muted); }
+.section-ivory { background: var(--bg-page-alt); color: var(--ink); }
+.section-ivory h2, .section-ivory h3 { color: var(--ink); }
+.section-ivory .section-intro { color: var(--ink-muted); }
 .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; color: #7CF5B5; margin: 0 0 12px; }
 .dot-ruby { width: 8px; height: 8px; border-radius: 50%; background: #F43F5E; display: inline-block; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.btn-teal { background: linear-gradient(135deg, #15616D, #0E4750); color: #fff; }
-.btn-gold { background: linear-gradient(135deg, #E4B956, #B88A2E); color: #190C11; }
+.btn-teal { background: linear-gradient(135deg, #115E69, #0B4048); color: #fff; }
+.btn-gold { background: linear-gradient(135deg, #E8D62A, #C5A916); color: #171014; }
 .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #fff; border-color: rgba(255, 255, 255, 0.18); }
-.hero-portrait-stage { border-radius: var(--radius-md); background: rgba(18, 9, 17, 0.94); border: 1px solid rgba(228, 185, 86, 0.36); overflow: hidden; }
+.hero-portrait-stage { border-radius: var(--radius-md); background: rgba(18, 9, 17, 0.94); border: 1px solid rgba(243, 226, 71, 0.36); overflow: hidden; }
 .gem-window-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--rule-velvet); font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-velvet-soft); }
 .gem-dots { display: inline-flex; gap: 6px; }
 .gem-dots span { width: 8px; height: 8px; border-radius: 50%; background: #F43F5E; }
-.gem-dots span:nth-child(2) { background: #E4B956; }
+.gem-dots span:nth-child(2) { background: #E8D62A; }
 .gem-dots span:nth-child(3) { background: #5BD695; }
 .gem-badge { padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(36, 180, 188, 0.16); color: #7CEEF2; font-size: 0.68rem; }
 .engine-banner { margin-top: 18px; padding: 14px 16px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--rule-velvet); display: grid; gap: 10px; }
@@ -1629,8 +1751,8 @@ h3 {
 .boundary-strip-inner { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .bound-pill { font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--rule-velvet); color: var(--ink-velvet-soft); }
 .chip-btn, .seg-btn { padding: 7px 13px; border-radius: var(--radius-pill); border: 1px solid var(--rule-velvet); background: rgba(255, 255, 255, 0.05); color: var(--ink-velvet-soft); font-size: 0.8rem; cursor: pointer; }
-.section-ivory .seg-btn { background: #fff; color: var(--ink-dark); border-color: var(--ruby-border); }
-.chip-btn.is-active, .seg-btn.is-active { background: #A61C3C; border-color: #A61C3C; color: #fff; font-weight: 600; }
+.section-ivory .seg-btn { background: var(--bg-card-elev); color: var(--ink); border-color: var(--rule-ruby); }
+.chip-btn.is-active, .seg-btn.is-active { background: linear-gradient(135deg, #BF2147 0%, #8E1533 100%); border-color: var(--ruby); color: #FFF9FA; font-weight: 600; }
 .constitution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .const-panel { padding: 22px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--rule-velvet); }
 .invariant-list, .gap-list { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.88rem; color: var(--ink-velvet-soft); }
@@ -1754,4 +1876,472 @@ h3 {
   .defense-plate, .overview-card, .colophon-compact { padding: 20px 18px; }
   .defense-comp-grid { grid-template-columns: 1fr; }
   .studio-links-strip { padding: 14px; gap: 8px 10px; }
+}
+
+/* ==========================================================================
+   HAUTE COUTURE EDITORIAL SHOWCASE & IMAGE-FIRST GALLERY SYSTEM
+   (Maison Margiela Restraint x Zoe Floral Maximalism x Consani+ Poise)
+   ========================================================================== */
+.couture-hero {
+  padding: 44px 0 64px;
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 24%, var(--aura-tint), transparent 68%),
+    var(--bg-page);
+}
+
+.couture-folio-plate {
+  position: relative;
+  padding: 40px 44px 48px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-folio);
+}
+
+.couture-folio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 34px;
+}
+
+.couture-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 430px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.couture-portrait-stage {
+  position: relative;
+  margin: 0;
+  padding: 26px;
+  background: var(--bg-page-alt);
+  border: 1px solid var(--rule-ruby);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.couture-floral-frame {
+  position: relative;
+  width: 100%;
+  padding: 18px;
+  background-color: var(--bg-card-elev);
+  border: 1px solid var(--rule);
+}
+
+.couture-floral-overlay {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.couture-portrait-mat {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 3 / 4.25;
+  overflow: hidden;
+  border: 1px solid var(--rule-ruby);
+  background: #13040B;
+}
+
+.couture-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  transition: transform 0.65s ease;
+}
+
+.couture-portrait-stage:hover .couture-portrait-img {
+  transform: scale(1.025);
+}
+
+.couture-portrait-caption {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.couture-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.couture-display-title {
+  margin: 14px 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(3.4rem, 7vw, 5.6rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 0.96;
+  color: var(--ink);
+}
+
+.couture-subtitle {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ruby);
+}
+
+.couture-fleuron {
+  width: min(360px, 100%);
+  height: 28px;
+  margin: 18px 0 16px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.couture-poetic {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.18rem, 2.1vw, 1.48rem);
+  line-height: 1.42;
+  color: var(--ink);
+  max-width: 36ch;
+}
+
+.couture-manifesto {
+  margin: 14px 0 0;
+  max-width: 48ch;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+}
+
+.couture-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.couture-studio-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.couture-studio-nav a {
+  color: var(--ink);
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.couture-studio-nav a:hover {
+  color: var(--ruby);
+  border-bottom-color: var(--lemon);
+}
+
+/* Gallery-Scale Editorial Section Headers */
+.editorial-section {
+  padding: 80px 0;
+}
+
+.editorial-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 36px;
+}
+
+.editorial-head-copy {
+  max-width: 56ch;
+}
+
+.editorial-head-copy h2 {
+  margin-top: 10px;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  letter-spacing: 0.02em;
+}
+
+.editorial-head-copy p {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* Monumental 8-Plate Image-First Gallery */
+.couture-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.couture-gallery-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.plate-folio-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  min-width: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plate-folio-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--rule-ruby);
+  box-shadow: var(--shadow-folio);
+}
+
+.plate-folio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-page-alt);
+}
+
+.plate-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  background: var(--bg-card-elev);
+  cursor: zoom-in;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+}
+
+.plate-frame-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+  background: #13040B;
+  transition: transform 0.45s ease;
+}
+
+.plate-folio-card:hover .plate-frame-img {
+  transform: scale(1.02);
+}
+
+.plate-folio-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.plate-folio-body h3 {
+  font-size: 1.14rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.plate-folio-body p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.plate-folio-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.plate-zoom-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.plate-zoom-link:hover {
+  color: var(--ruby);
+}
+
+/* Quiet Luxury Atelier Cards & Collector Plates */
+.couture-atelier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.quiet-atelier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  min-width: 0;
+  transition: border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.quiet-atelier-card:hover {
+  border-color: var(--ruby);
+  box-shadow: var(--shadow-folio);
+}
+
+.quiet-atelier-card.is-featured {
+  border-color: var(--ruby);
+  box-shadow: inset 0 0 0 1px var(--rule-lemon);
+}
+
+.quiet-price {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.atelier-plate-figure {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--bg-card-elev);
+  padding: 12px;
+}
+
+.atelier-plate-figure img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: var(--bg-page-alt);
+}
+
+/* Concise Stage 4 Release Ledger */
+.release-ledger {
+  display: grid;
+  gap: 12px;
+}
+
+.release-details {
+  margin-top: 8px;
+}
+
+.release-details summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.release-details p {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+/* Compact Constitutional Colophon & Unified Footer */
+.footer-invariants {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 860px;
+}
+
+.footer-invariants code {
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--rule-soft);
+  background: var(--bg-card);
+  font-size: 0.69rem;
+  color: var(--teal);
+}
+
+@media (max-width: 900px) {
+  .couture-folio-plate {
+    padding: 26px 20px 32px;
+  }
+  .couture-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .couture-portrait-stage {
+    max-width: 360px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .couture-gallery,
+  .couture-gallery-3,
+  .couture-atelier-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .couture-hero {
+    padding: 24px 0 42px;
+  }
+  .editorial-section {
+    padding: 52px 0;
+  }
+  .couture-folio-plate {
+    padding: 20px 16px 26px;
+  }
+  .couture-portrait-stage {
+    padding: 16px;
+  }
+  .couture-display-title {
+    font-size: clamp(2.5rem, 13vw, 3.6rem);
+    letter-spacing: 0.16em;
+  }
+  .couture-cta-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .couture-cta-row .btn {
+    width: 100%;
+  }
 }

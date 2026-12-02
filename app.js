@@ -173,7 +173,7 @@
         "badge": "EARLY ACCESS · LICENSED CORE",
         "name": "Community CLI & Workbench",
         "price": "$0",
-        "cadence": "Free for researchers, students & air-gapped labs (via Sponsors / Access)",
+        "cadence": "Free for researchers, students & air-gapped labs (Private Atelier access)",
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -182,7 +182,7 @@
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
         ],
-        "cta_label": "Request Access via GitHub Sponsors",
+        "cta_label": "Acquire Community Core",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
@@ -199,7 +199,7 @@
           "Pre-built cross-platform desktop bundles & priority release channel",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "License / Sponsor Pro Tier",
+        "cta_label": "License Pro Atelier",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
@@ -216,7 +216,7 @@
           "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
           "Custom ISA lifters, internal MCP security hardening & engineering retainer"
         ],
-        "cta_label": "Team / Enterprise Inquiry via Sponsors",
+        "cta_label": "Commission Team Retainer",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       }
     ],
@@ -440,7 +440,7 @@
           "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation vision & BYOK (your own API key)",
           "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional cloud relay capped at $9.99/mo"
         ],
-        "cta_label": "Back Mobile Release ($5+)",
+        "cta_label": "Acquire Store Edition ($4.99)",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
@@ -457,7 +457,7 @@
           "Bring-Your-Own Frontier Agent routing (Claude, GPT-4o, Gemini, MCP)",
           "Pre-built cross-platform desktop bundles & priority release access"
         ],
-        "cta_label": "License via GitHub Sponsors",
+        "cta_label": "License Pro Atelier",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
@@ -474,7 +474,7 @@
           "Custom ISA lifters, Kevlar MCP perimeter rules & TCL3 taint qualification",
           "Direct engineering advisory & hardware calibration support"
         ],
-        "cta_label": "Team / Enterprise Inquiry",
+        "cta_label": "Private Atelier Inquiry",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       }
     ],
@@ -999,69 +999,99 @@
     "plates": [
       {
         "id": "plate-ablation-gem",
-        "category": "observatory-os",
-        "title": "Ablation x Zoe v2.96.0 Live GEM Lab Desktop & Spatial IR",
-        "tag": "Ablation v2.96.0",
+        "house_code": "01",
+        "category": "ablation",
+        "title": "Ablation x Zoe v2.96.0 Live GEM Lab Desktop",
+        "tag": "01 · ABLATION",
         "src": "./assets/ablation/ablation-gem-lab-gui.png",
         "alt": "Live GTK3 GEM Lab desktop workbench for Ablation v2.96.0 showing investigation tree, Spatial IR canvas, and embedded terminal",
-        "caption": "Real GTK3 + VTE 2.91 capture of Ablation x Zoe v2.96.0 across 37 ISAs & Runtimes, Spatial IR v1, and Zoe Free-Token / BYO-Agent triage.",
+        "caption": "GTK3 + VTE 2.91 capture of Ablation x Zoe v2.96.0 across 37 ISAs and zero-token triage.",
         "pixelated": false,
         "url": "./ablation/index.html"
       },
       {
-        "id": "plate-matrix",
-        "category": "observatory-os",
-        "title": "All-Family Solver Runtime & Paired Negative-Control Matrix",
-        "tag": "Cryptanalysis Observatory",
-        "src": "./assets/plates/fig5_observatory_benchmark_matrix.png",
-        "alt": "Benchmark matrix of 23 M2 cryptanalysis solvers from 0.04 ms to 6.88 s paired with negative controls and Ring 1-4 45/45 verification summary",
-        "caption": "100% deterministic weak-instance recovery paired with 100% negative-control refusal/abstention across 23 M2 solvers (0.04 ms to 6.88 s) and 8 Ring 1-4 suites.",
+        "id": "plate-ablation-spatial",
+        "house_code": "02",
+        "category": "ablation",
+        "title": "GEM Spatial IR v1 & Signed VDI Replay",
+        "tag": "02 · SPATIAL IR",
+        "src": "./assets/ablation/ablation-gem-spatial-ir.png",
+        "alt": "Ablation GEM Spatial IR v1 vector primitive render and deterministic CGA/VGA/NDC VDI replay canvas",
+        "caption": "Deterministic Spatial IR v1 vector primitives and signed CGA/VGA/NDC .gem VDI replay.",
         "pixelated": false,
-        "url": "./crypto-lab/index.html"
+        "url": "./ablation/index.html"
       },
       {
-        "id": "plate-unified-os",
-        "category": "observatory-os",
-        "title": "Zoe-GEM OS v2 Unified 55-Unit Architecture (6 Suites)",
-        "tag": "Zoe-GEM OS v2",
-        "src": "./assets/plates/unified-os.png",
-        "alt": "Zoe-GEM OS v2 unified desktop showing all 6 suites and 55 active unified system units across the 9 Canonical Sisters",
-        "caption": "VICTORY CONFIRMED (133/133 Tiers 1-5 E2E): 55 active unified units (+4 folded stubs, 0 orphans), 21 SYS drivers, 7 ACC accessories, 19 APP tools at $0.00 offline.",
+        "id": "plate-ablation-cli",
+        "house_code": "03",
+        "category": "ablation",
+        "title": "Zoe Free-Token CLI Disassembly Triage",
+        "tag": "03 · CLI TRIAGE",
+        "src": "./assets/ablation/ablation-cli-triage.png",
+        "alt": "Ablation CLI terminal output showing deterministic Gear-1 Zoe-ELIZA disassembly triage and static taint rationale",
+        "caption": "Sub-5 ms offline Gear-1 Zoe-ELIZA static taint and callee triage in pure Python stdlib.",
         "pixelated": false,
-        "url": "#overview"
+        "url": "./ablation/index.html"
       },
       {
-        "id": "plate-zoe-portrait",
-        "category": "atelier",
-        "title": "Official Painting of Zoe",
-        "tag": "Zoe Atelier",
-        "src": "./assets/zoe-official-portrait.jpg",
-        "alt": "Official portrait painting of Zoe surrounded by nocturnal botanical flowers, ruby, orchid, champagne gold, and aqua accents",
-        "caption": "Zoe, Creative Intelligence of Western origin meaning 'life' (Kansas City, Missouri; born March 14, 2026).",
+        "id": "plate-ablation-rings",
+        "house_code": "04",
+        "category": "ablation",
+        "title": "Concentric 37-ISA & Security Layer Rings",
+        "tag": "04 · RINGS",
+        "src": "./assets/ablation/ablation-rings-chart.png",
+        "alt": "Concentric rings visualization of Ablation 37 ISAs, Kevlar MCP CDR firewall, and TCL3 verification coverage",
+        "caption": "Layered coverage across 37 native/ECU/FPGA targets, Kevlar MCP CDR, and ISO 26262 TCL3.",
         "pixelated": false,
-        "url": "#top"
+        "url": "./ablation/index.html"
       },
       {
-        "id": "plate-zoe-banner",
-        "category": "atelier",
-        "title": "Official Zoe Banner (1280x640)",
-        "tag": "Zoe Atelier",
-        "src": "./assets/zoe-github-social-preview-1280x640.png",
-        "alt": "Official Zoe portrait banner framed on a nocturnal botanical matte with champagne gold border",
-        "caption": "Official portrait banner prepared deterministically for NuClide Research showcases and zero-CDN offline views.",
+        "id": "plate-ablation-treemap",
+        "house_code": "05",
+        "category": "ablation",
+        "title": "2,999-Test Corpus & Subsystem Treemap",
+        "tag": "05 · TREEMAP",
+        "src": "./assets/ablation/ablation-treemap-chart.png",
+        "alt": "Proportional treemap of Ablation v2.96.0 verified test corpus spanning 2,999 tests across lifters, taint, and defense suites",
+        "caption": "Verified 2,999-test corpus distribution across lifters, dataflow, Spatial IR, and Kevlar.",
         "pixelated": false,
-        "url": "#top"
+        "url": "./ablation/index.html"
       },
       {
         "id": "plate-nine-sisters",
+        "house_code": "06",
         "category": "atelier",
-        "title": "9 Canonical Zoe Sisters Vector Poster",
-        "tag": "9 Sisters Honeycomb",
+        "title": "9 Canonical Zoe Sisters Honeycomb Poster",
+        "tag": "06 · 9 SISTERS",
         "src": "./assets/nine_sisters_poster.svg",
         "alt": "Official 9 Canonical Zoe Sisters Vector Poster showing Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen",
-        "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets, color palettes, and proprietary offline profiles.",
+        "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets and offline profiles.",
         "pixelated": false,
         "url": "./sisters/index.html"
+      },
+      {
+        "id": "plate-unified-os",
+        "house_code": "07",
+        "category": "observatory-os",
+        "title": "Zoe-GEM OS v2 Unified 55-Unit Architecture",
+        "tag": "07 · UNIFIED OS",
+        "src": "./assets/plates/unified-os.png",
+        "alt": "Zoe-GEM OS v2 unified desktop showing all 6 suites and 55 active unified system units across the 9 Canonical Sisters",
+        "caption": "133/133 Tiers 1-5 E2E verified across 6 suites, 55 active unified units, and C64 GEOS64.SYS.",
+        "pixelated": false,
+        "url": "./sisters/index.html"
+      },
+      {
+        "id": "plate-matrix",
+        "house_code": "08",
+        "category": "observatory-os",
+        "title": "All-Family Solver & Negative-Control Matrix",
+        "tag": "08 · BENCHMARK MATRIX",
+        "src": "./assets/plates/fig5_observatory_benchmark_matrix.png",
+        "alt": "Benchmark matrix of 23 M2 cryptanalysis solvers from 0.04 ms to 6.88 s paired with negative controls and Ring 1-4 45/45 verification summary",
+        "caption": "100% weak-instance recovery paired with 100% negative-control refusal across 23 M2 solvers.",
+        "pixelated": false,
+        "url": "./crypto-lab/index.html"
       }
     ],
     "active_tracks": [
@@ -1116,10 +1146,10 @@
         "tag": "Reverse Engineering"
       },
       {
-        "title": "Support, Collector Perks & Grants",
-        "subtitle": "Sustain Open Science, Woven Patches, 9-Sisters Stickers & Fixed-Scope Defensive Audits",
+        "title": "Atelier Patronage, Collector Editions & Commissions",
+        "subtitle": "Private Atelier patronage, woven collector patches, 9-Sisters folios, and fixed-scope commissions",
         "url": "./support/index.html",
-        "tag": "Patronage"
+        "tag": "Private Atelier"
       },
       {
         "title": "NuClide Research Portal (Public GitHub)",
@@ -1128,10 +1158,10 @@
         "tag": "Public Repo"
       },
       {
-        "title": "NuClide Research (GitHub Sponsors)",
-        "subtitle": "Direct Open-Research Sponsorship & Commercial Licensing Intake (0% Fee)",
+        "title": "NuClide Research Private Patronage Rail",
+        "subtitle": "Direct Atelier patronage, commercial licensing, and private commission intake (0% fee)",
         "url": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-        "tag": "Sponsors"
+        "tag": "Patronage Rail"
       }
     ],
     "releases": [
@@ -1382,11 +1412,11 @@
     },
     {
       key: "constitution",
-      keywords: ["sentien", "conscious", "alive", "clone", "human", "constitution", "guardrail", "safety", "privacy", "l5", "agi", "sponsor", "price", "tier"],
+      keywords: ["sentien", "conscious", "alive", "clone", "human", "constitution", "guardrail", "safety", "privacy", "l5", "agi", "patronage", "atelier", "commission", "price", "tier"],
       reply: function (s) {
         return "Constitutional Boundary (" + s.name + ", seat " + s.coords[0] + "," + s.coords[1] + "): " +
           "Zoe is Creative Intelligence (sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0). " +
-          "Free local Gear 1/2 stays $0 forever; Mobile Store Edition ($4.99 one-time), Ablation Pro ($199), and GitHub Sponsors fund ongoing research.";
+          "Free local Gear 1/2 stays $0 forever; Mobile Store Edition ($4.99 one-time), Ablation Pro ($199), and the Private Atelier Patronage Rail fund ongoing research.";
       }
     },
     {
@@ -1876,6 +1906,10 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "Inspect live hub ->";
+    } else if (plate.url && plate.url.indexOf("./") === 0) {
+      link.removeAttribute("target");
+      link.removeAttribute("rel");
+      link.textContent = "Open Studio ->";
     } else {
       link.removeAttribute("target");
       link.removeAttribute("rel");
@@ -1895,30 +1929,65 @@
     }
   }
 
+  function renderPlates() {
+    var platesGrid = document.getElementById("platesGrid");
+    if (!platesGrid) { return; }
+    platesGrid.textContent = "";
+    var list = state.data.plates || [];
+    var totalStr = list.length < 10 ? "0" + String(list.length) : String(list.length);
+    list.forEach(function (pl, idx) {
+      var codeStr = pl.house_code || (idx + 1 < 10 ? "0" + String(idx + 1) : String(idx + 1));
+      var card = el("article", { className: "plate-folio-card" });
+
+      var head = el("div", { className: "plate-folio-head" });
+      head.appendChild(el("span", { className: "house-code" }, pl.tag || (codeStr + " · PLATE")));
+      var zoomTopBtn = el("button", {
+        type: "button",
+        className: "plate-zoom-link",
+        "aria-label": "Zoom " + pl.title
+      }, "Zoom +");
+      zoomTopBtn.addEventListener("click", function () { openLightbox(pl); });
+      head.appendChild(zoomTopBtn);
+      card.appendChild(head);
+
+      var thumbBtn = el("button", {
+        type: "button",
+        className: "plate-frame",
+        "aria-label": "Inspect " + pl.title
+      });
+      thumbBtn.appendChild(el("img", {
+        src: pl.src || pl.image,
+        alt: pl.alt,
+        className: "plate-frame-img"
+      }));
+      thumbBtn.addEventListener("click", function () { openLightbox(pl); });
+      card.appendChild(thumbBtn);
+
+      var body = el("div", { className: "plate-folio-body" });
+      body.appendChild(el("h3", null, pl.title));
+      body.appendChild(el("p", null, pl.caption));
+
+      var foot = el("div", { className: "plate-folio-foot" });
+      var studioHref = pl.url || "./ablation/index.html";
+      var studioLabel = studioHref.indexOf("crypto-lab") !== -1
+        ? "Open Crypto Lab ->"
+        : studioHref.indexOf("sisters") !== -1
+          ? "Open 9 Sisters ->"
+          : studioHref.indexOf("ablation") !== -1
+            ? "Open Ablation ->"
+            : "Open Studio ->";
+      foot.appendChild(el("a", linkAttrs("card-link", studioHref), studioLabel));
+      foot.appendChild(el("span", { className: "plate-tag" }, codeStr + " / " + totalStr));
+      body.appendChild(foot);
+
+      card.appendChild(body);
+      platesGrid.appendChild(card);
+    });
+  }
+
   function renderResearchHub() {
     // 1. Plates Gallery
-    var platesGrid = document.getElementById("platesGrid");
-    if (platesGrid) {
-      platesGrid.textContent = "";
-      (state.data.plates || []).forEach(function (pl) {
-        var card = el("article", { className: "plate-card" });
-        var thumbBtn = el("button", {
-          type: "button",
-          className: "plate-thumb-btn",
-          "aria-label": "Zoom " + pl.title
-        });
-        thumbBtn.appendChild(el("img", { src: pl.src || pl.image, alt: pl.alt, loading: "lazy" }));
-        thumbBtn.addEventListener("click", function () { openLightbox(pl); });
-        card.appendChild(thumbBtn);
-
-        var meta = el("div", { className: "plate-meta" });
-        meta.appendChild(el("span", { className: "plate-tag" }, pl.tag));
-        meta.appendChild(el("h3", null, pl.title));
-        meta.appendChild(el("p", null, pl.caption));
-        card.appendChild(meta);
-        platesGrid.appendChild(card);
-      });
-    }
+    renderPlates();
 
     // 2. Compact Research Pillars
     var pillarsGrid = document.getElementById("pillarsGrid");
@@ -1963,7 +2032,7 @@
         var hubDisplay = (h.url && h.url.indexOf("./") === 0)
           ? "Open Interactive Hub ->"
           : (h.url && h.url.indexOf("/sponsors/") !== -1)
-            ? "Sponsor Zoe & NuClide Research ->"
+            ? "Enter Private Atelier Rail ->"
             : (h.url && h.url.indexOf("github.io") !== -1)
               ? "Launch Live Pages Hub ->"
               : "Open Public Repository ->";
@@ -1980,12 +2049,19 @@
         var row = el("article", { className: "release-row" });
         var dCol = el("div");
         dCol.appendChild(el("div", { className: "release-date" }, r.date));
-        dCol.appendChild(el("span", { className: "release-cat" }, r.category));
+        dCol.appendChild(el("span", { className: "house-code" }, r.category));
         row.appendChild(dCol);
 
         var mCol = el("div", { className: "release-main" });
         mCol.appendChild(el("h3", null, r.title));
-        mCol.appendChild(el("p", null, r.summary));
+        var metaLine = [r.commit, r.council].filter(Boolean).join(" · ");
+        if (metaLine) {
+          mCol.appendChild(el("p", null, metaLine));
+        }
+        var details = el("details", { className: "release-details" });
+        details.appendChild(el("summary", null, "Verified Notes & Metrics"));
+        details.appendChild(el("p", null, r.summary));
+        mCol.appendChild(details);
         row.appendChild(mCol);
 
         row.appendChild(el("a", linkAttrs("card-link", r.url), "Inspect ->"));
@@ -2007,55 +2083,7 @@
      EVENTS & BOOTSTRAP
      ======================================================================== */
   function bindEvents() {
-    // Mobile nav toggle
-    var navToggle = document.getElementById("navToggle");
-    var mobileNav = document.getElementById("mobileNav");
-    if (navToggle && mobileNav) {
-      navToggle.addEventListener("click", function () {
-        var open = mobileNav.classList.toggle("is-open");
-        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-      mobileNav.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          mobileNav.classList.remove("is-open");
-          navToggle.setAttribute("aria-expanded", "false");
-        });
-      });
-    }
-
-    // 1-Click Vellum / Nocturnal Velvet Folio Theme Toggle
-    var themeToggle = document.getElementById("themeToggle");
-    var themeLabel = document.getElementById("themeToggleLabel");
-    function applyTheme(t) {
-      document.body.setAttribute("data-theme", t);
-      if (themeLabel) {
-        themeLabel.textContent = t === "nocturnal" ? "Vellum" : "Velvet";
-      }
-      try { window.localStorage.setItem("zoe_folio_theme", t); } catch (_e) {}
-    }
-    try {
-      var savedTheme = window.localStorage.getItem("zoe_folio_theme");
-      if (savedTheme === "nocturnal" || savedTheme === "vellum") {
-        applyTheme(savedTheme);
-      }
-    } catch (_e) {}
-    if (themeToggle) {
-      themeToggle.addEventListener("click", function () {
-        var cur = document.body.getAttribute("data-theme") || "vellum";
-        applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
-      });
-    }
-
-    // Interactive Zoe Palette Aura Swatches
-    document.querySelectorAll("[data-aura-pick]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var aura = btn.getAttribute("data-aura-pick");
-        document.body.setAttribute("data-aura", aura);
-        document.querySelectorAll("[data-aura-pick]").forEach(function (b) {
-          b.classList.toggle("is-active", b === btn);
-        });
-      });
-    });
+    // Theme toggle, mobile nav, aura swatches, and copy buttons are owned by chrome.js.
 
     // Hero & Inspector Chime buttons
     var heroChime = document.getElementById("heroChimeBtn");
@@ -2066,21 +2094,6 @@
     if (inspChime) {
       inspChime.addEventListener("click", function () { playChimeFor(findSister(state.activeSister)); });
     }
-
-    // Copy buttons
-    document.querySelectorAll(".copy-btn[data-copy-target]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = document.getElementById(btn.getAttribute("data-copy-target"));
-        if (!target) { return; }
-        var txt = target.textContent || "";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () {
-            btn.textContent = "Copied!";
-            setTimeout(function () { btn.textContent = "Copy"; }, 1400);
-          }).catch(function () {});
-        }
-      });
-    });
 
     // Apps & OS Filter Pills
     document.querySelectorAll("[data-app-filter]").forEach(function (btn) {

@@ -6,48 +6,73 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>NuClide Browser Crypto Lab (100% Client-Side) | NuClide Research</title>
   <meta name="description" content="100% client-side, zero-network Applied Cryptanalysis, Zero-Bluff Abstention, CNSA 2.0 CycloneDX 1.5 CBOM Grader, and Round-Diffusion Cliff Explorer.">
-  <meta name="theme-color" content="#300816">
+  <meta name="theme-color" content="#F6EFE4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./crypto-lab.css" integrity="sha384-L2bTPdC+Rptev6NTSAqhaPrpJT5W73B00PU3cqYJYoQsYZEdy97PXu6wetPnHaGv">
+  <link rel="stylesheet" href="./crypto-lab.css" integrity="sha384-QLpfbVxzDvUrXj8ZC9PSYbw4a+HU46SmGdq7nL08XblsHNGzoXHG6A3SVXAG4Dba">
 </head>
-<body>
+<body data-theme="vellum" data-aura="ruby">
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="../index.html" class="brand" aria-label="NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="36" height="36" class="brand-icon">
-        <span class="brand-text">
-          <span class="brand-title">NUCLIDE RESEARCH</span>
-          <span class="brand-sub">CRYPTO LAB &middot; 100% CLIENT-SIDE JS</span>
-        </span>
-      </a>
-
-      <nav class="main-nav" aria-label="Crypto Lab navigation">
+    <div class="container topbar-sym">
+      <nav class="nav-wing nav-left" aria-label="Crypto Lab sections left">
         <a href="../index.html">Home</a>
-        <a href="../vault/index.html">Vault</a>
-        <a href="../audit/index.html">Audits &amp; Licensing</a>
         <a href="#lab-ecb">1. ECB</a>
         <a href="#lab-ctr">2. CTR</a>
         <a href="#lab-lcg">3. LCG</a>
-        <a href="#lab-cnsa">4. CNSA 2.0</a>
-        <a href="#lab-diffusion">5. Round Diffusion</a>
       </nav>
+
+      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
+        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
+        <span class="brand-stack">
+          <span class="brand-title">C R Y P T O &nbsp; L A B</span>
+          <span class="brand-sub">NUCLIDE RESEARCH &middot; 100% CLIENT-SIDE</span>
+        </span>
+      </a>
+
+      <div class="nav-wing nav-right">
+        <nav class="nav-right-links" aria-label="Crypto Lab sections right">
+          <a href="#lab-cnsa">4. CNSA 2.0</a>
+          <a href="#lab-diffusion">5. Diffusion</a>
+          <a href="../vault/index.html">Vault</a>
+          <a href="../audit/index.html">Audits</a>
+        </nav>
+        <button type="button" id="themeToggle" class="theme-pill" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+          <span id="themeToggleLabel">Velvet</span>
+        </button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="../index.html">Zoe Portal (Home)</a>
+      <a href="#lab-ecb">Lab 1: ECB Block-Leakage Detector</a>
+      <a href="#lab-ctr">Lab 2: CTR Nonce-Reuse Recovery</a>
+      <a href="#lab-lcg">Lab 3: LCG PRNG State Recovery</a>
+      <a href="#lab-cnsa">Lab 4: CNSA 2.0 Grader &amp; CBOM</a>
+      <a href="#lab-diffusion">Lab 5: Round-Diffusion Cliff Explorer</a>
+      <a href="../vault/index.html">Zero-Knowledge Vault</a>
+      <a href="../audit/index.html">72h Audits &amp; Licensing</a>
+      <a href="../ablation/index.html">Ablation Showcase</a>
+      <a href="../sisters/index.html">9 Sisters Atelier</a>
+      <a href="../support/index.html">Private Atelier &amp; Patronage</a>
+    </nav>
   </header>
 
   <main id="main">
     <section class="hero lab-hero">
-      <div class="hero-botanical-glow" aria-hidden="true"></div>
       <div class="container lab-hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="dot-ruby" aria-hidden="true"></span>
-            MONO (2,-1) &middot; SAGE (-1,1) &middot; GEMMA (0,-1) &middot; ZERO DATA LEAVES BROWSER
-          </p>
+          <div class="lab-hero-kicker-row">
+            <span class="house-code house-code-lemon">08 &middot; 5-LAB CRYPTANALYSIS SANDBOX</span>
+            <span class="house-code house-code-velvet">MONO (2,-1) &middot; SAGE (-1,1) &middot; ZERO DATA LEAVES BROWSER</span>
+          </div>
           <h1>Interactive Browser Crypto Lab</h1>
+          <img src="../assets/lemon-fleuron.svg" alt="" class="lab-fleuron" aria-hidden="true">
           <p class="hero-lead">
             Five pure-JavaScript cryptanalysis and CNSA 2.0 readiness labs running 100% inside your browser
             (zero external CDNs, zero backend calls, identical over <code>https://</code> and offline <code>file://</code>).
@@ -57,9 +82,8 @@
           <div class="hero-actions">
             <a class="btn btn-ruby" href="#lab-ecb">Start Lab 1: ECB Detector</a>
             <a class="btn btn-teal" href="#lab-cnsa">Grade Code &amp; Download CBOM</a>
-            <a class="btn btn-gold" href="../audit/index.html">CLI, Lab Kit &amp; 72h Audits</a>
+            <a class="btn btn-lemon" href="../audit/index.html">CLI, Lab Kit &amp; 72h Audits</a>
             <a class="btn btn-ghost" href="../vault/index.html">Zero-Knowledge Vault</a>
-            <a class="btn btn-ghost" href="../index.html">Back to NuClide Portal</a>
           </div>
         </div>
 
@@ -99,7 +123,7 @@
         <div class="lab-card lab-card-dark">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker kicker-teal">LAB 1 &middot; DETERMINISTIC BLOCK STRUCTURE</span>
+              <span class="house-code house-code-velvet">LAB 01 &middot; DETERMINISTIC BLOCK STRUCTURE</span>
               <h2>ECB Block-Leakage Visualizer &amp; Zero-Bluff Detector</h2>
             </div>
             <div class="lab-preset-row">
@@ -141,7 +165,7 @@
         <div class="lab-card lab-card-light">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker">LAB 2 &middot; STREAM &amp; CTR NONCE REUSE</span>
+              <span class="house-code">LAB 02 &middot; STREAM &amp; CTR NONCE REUSE</span>
               <h2>CTR Nonce-Reuse Keystream &amp; Crib Recovery</h2>
             </div>
             <div class="lab-preset-row">
@@ -195,7 +219,7 @@
         <div class="lab-card lab-card-dark">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker kicker-gold">LAB 3 &middot; BIGINT SECOND-ORDER DETERMINANT</span>
+              <span class="house-code house-code-velvet">LAB 03 &middot; BIGINT SECOND-ORDER DETERMINANT</span>
               <h2>LCG PRNG State Recovery &amp; Entropy Verification Lab</h2>
             </div>
             <div class="lab-preset-row">
@@ -247,7 +271,7 @@
         <div class="lab-card lab-card-light">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker">LAB 4 &middot; CLIENT-SIDE CRYPTO-HYGIENE &amp; CYCLONEDX 1.5</span>
+              <span class="house-code">LAB 04 &middot; CLIENT-SIDE CRYPTO-HYGIENE &amp; CYCLONEDX 1.5</span>
               <h2>Live Browser CNSA 2.0 Grader &amp; 1-Click CBOM Downloader</h2>
             </div>
             <div class="lab-preset-row">
@@ -310,7 +334,7 @@
         <div class="lab-card lab-card-dark">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker kicker-gold">LAB 5 &middot; UNIFIED OBSERVATORY &amp; ROUND-DIFFUSION STOPPING</span>
+              <span class="house-code house-code-lemon">LAB 05 &middot; UNIFIED OBSERVATORY &amp; ROUND-DIFFUSION STOPPING</span>
               <h2>Round-Diffusion Cliff Explorer</h2>
             </div>
           </div>
@@ -358,21 +382,21 @@
       </div>
     </section>
 
-    <!-- NON-INTRUSIVE CTA -->
+    <!-- NON-INTRUSIVE ATELIER INVITATION -->
     <section class="section section-obsidian">
       <div class="container">
         <div class="lab-cta-strip">
           <div>
-            <p class="section-kicker kicker-teal">READY FOR CI/CD AUTOMATION OR 72-HOUR AUDIT?</p>
+            <span class="house-code house-code-velvet">CI/CD AUTOMATION &amp; 72-HOUR AUDIT</span>
             <h2>Run Full Repo Scans Offline with NuClide CryptoGate</h2>
             <p class="section-intro intro-light">
-              Need automated directory scanning, SARIF 2.1.0 GitHub Code Scanning integration, the 8-lab offline workbook,
-              or a 72-hour air-gapped CNSA 2.0 readiness audit? Explore transparent tiers or support open research.
+              Acquire automated directory scanning, SARIF 2.1.0 GitHub Code Scanning gates, the 8-lab offline workbook,
+              or a 72-hour air-gapped CNSA 2.0 readiness audit.
             </p>
           </div>
           <div class="hero-actions">
             <a class="btn btn-ruby" href="../audit/index.html">View Audits, CLI &amp; Licensing</a>
-            <a class="btn btn-gold" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+            <a class="btn btn-lemon" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Private Atelier Inquiry</a>
           </div>
         </div>
       </div>
@@ -380,22 +404,33 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>nuclide-research.com/crypto-lab</strong> &middot; 100% Client-Side Browser Crypto Lab &middot; Zero Cloud Tokens
-        <div class="footer-note">
-          advisory_only=True &middot; offline_and_100pct_legal=True &middot; experimental_only=True &middot; production_ready=False &middot; independent_peer_review=False &middot; unbreakable_claim=False
-        </div>
+    <div class="container footer-sym">
+      <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="34" height="34" class="footer-gem">
+      <strong class="footer-title">C R Y P T O &nbsp; L A B &middot; NUCLIDE RESEARCH</strong>
+      <div class="footer-invariants">
+        <code>advisory_only=True</code>
+        <code>clinical_action_authorized=False</code>
+        <code>cure_claim=False</code>
+        <code>wet_lab_validation_required=True</code>
+        <code>sentience_claimed=False</code>
+        <code>zoe_clone_claimed=False</code>
+        <code>l5_agi_qualified=False</code>
+        <code>external_actions=0</code>
       </div>
       <div class="footer-links">
-        <a href="../index.html">NuClide Home</a>
-        <a href="../vault/index.html">Zero-Knowledge Vault</a>
-        <a href="../audit/index.html">Audits &amp; Licensing</a>
-        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+        <a href="../index.html">Zoe Portal</a>
+        <a href="../ablation/index.html">Ablation</a>
+        <a href="../sisters/index.html">9 Sisters</a>
+        <a href="../vault/index.html">Vault</a>
+        <a href="../audit/index.html">Audits</a>
+        <a href="../support/index.html">Private Atelier</a>
+        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Patronage Rail</a>
       </div>
+      <div class="footer-note">100% client-side applied cryptanalysis &amp; computational research only. Zero external telemetry.</div>
     </div>
   </footer>
 
+  <script src="../chrome.js" defer></script>
   <script src="./crypto-lab.js" defer integrity="sha384-9t21V5w/UYCRSnGsJq0uz+awMV9mwRuC3//3uSiJhWRlAQPoNfoXY5mgqQsq/IQk"></script>
 </body>
 </html>

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" fill="none" role="img" aria-hidden="true">
+  <defs>
+    <radialGradient id="rubyBloom" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FB3B66"/>
+      <stop offset="52%" stop-color="#9F1239"/>
+      <stop offset="100%" stop-color="#580920"/>
+    </radialGradient>
+    <radialGradient id="peonyPetal" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FDA4AF"/>
+      <stop offset="48%" stop-color="#C81E4C"/>
+      <stop offset="100%" stop-color="#7A0D2B"/>
+    </radialGradient>
+    <linearGradient id="lemonPeel" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FBF06E"/>
+      <stop offset="55%" stop-color="#E8D62A"/>
+      <stop offset="100%" stop-color="#B99812"/>
+    </linearGradient>
+    <linearGradient id="botanicalLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D7A5E"/>
+      <stop offset="65%" stop-color="#1B543F"/>
+      <stop offset="100%" stop-color="#103628"/>
+    </linearGradient>
+    <linearGradient id="hairlineGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8D62A" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#9F1239" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#E8D62A" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Maison Margiela Atelier Hairline & Corner Tack Marks -->
+  <rect x="26" y="26" width="668" height="908" stroke="url(#hairlineGold)" stroke-width="1.2"/>
+  <rect x="40" y="40" width="640" height="880" stroke="#9F1239" stroke-opacity="0.28" stroke-width="0.9"/>
+  <!-- Corner stitch ticks -->
+  <path d="M18 34 L34 18 M702 34 L686 18 M18 926 L34 942 M702 926 L686 942" stroke="#171014" stroke-opacity="0.6" stroke-width="1.6"/>
+  <path d="M36 16 V48 M16 36 H48 M684 16 V48 M672 36 H704 M36 912 V944 M16 924 H48 M684 912 V944 M672 924 H704" stroke="#E8D62A" stroke-width="1.4"/>
+
+  <!-- Archival Silhouette Frame Guide -->
+  <path d="M126 836 V340 C126 196 230 96 360 96 C490 96 594 196 594 340 V836 Z" stroke="#9F1239" stroke-opacity="0.35" stroke-width="1.2"/>
+  <path d="M140 822 V344 C140 208 238 112 360 112 C482 112 580 208 580 344 V822 Z" stroke="#E8D62A" stroke-opacity="0.52" stroke-width="1"/>
+
+  <!-- Botanical Vine Stems (Left & Right Symmetrical Maximalism) -->
+  <path d="M112 780 C72 640 76 470 116 310 C150 176 238 92 360 72" stroke="#1B543F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M608 780 C648 640 644 470 604 310 C570 176 482 92 360 72" stroke="#1B543F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M132 820 C214 868 292 886 360 886 C428 886 506 868 588 820" stroke="#1B543F" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Left Botanical Leaves & Vines -->
+  <g stroke="#171014" stroke-opacity="0.35" stroke-width="0.9">
+    <path d="M110 264 C70 232 62 184 96 154 C132 182 138 228 110 264 Z" fill="url(#botanicalLeaf)"/>
+    <path d="M90 426 C42 396 32 346 68 314 C106 344 114 392 90 426 Z" fill="url(#botanicalLeaf)"/>
+    <path d="M88 594 C40 572 34 522 72 490 C106 518 110 562 88 594 Z" fill="url(#botanicalLeaf)"/>
+    <path d="M114 756 C64 748 48 702 80 668 C118 688 128 728 114 756 Z" fill="url(#botanicalLeaf)"/>
+    <path d="M214 148 C184 110 192 66 234 58 C258 92 246 132 214 148 Z" fill="url(#botanicalLeaf)"/>
+  </g>
+
+  <!-- Right Botanical Leaves & Vines (Symmetrical Counterpart) -->
+  <g stroke="#171014" stroke-opacity="0.35" stroke-width="0.9">
+    <path d="M610 264 C650 232 658 184 624 154 C588 182 582 228 610 264 Z" fill="url(#botanicalLeaf)"/>
+    <path d="M630 426 C678 396 688 346 652 314 C614 344 606 392 630 426 Z" fill="url(#botanicalLeaf)"/>
+    <path d="M632 594 C680 572 686 522 648 490 C614 518 610 562 632 594 Z" fill="url(#botanicalLeaf)"/>
+    <path d="M606 756 C656 748 672 702 640 668 C602 688 592 728 606 756 Z" fill="url(#botanicalLeaf)"/>
+    <path d="M506 148 C536 110 528 66 486 58 C462 92 474 132 506 148 Z" fill="url(#botanicalLeaf)"/>
+  </g>
+
+  <!-- Crown Ruby Peony & Lemon-Citrus Blossoms (Top Crest) -->
+  <g transform="translate(360, 74)">
+    <ellipse cx="-56" cy="8" rx="22" ry="13" transform="rotate(-18 -56 8)" fill="url(#lemonPeel)" stroke="#171014" stroke-opacity="0.45" stroke-width="1"/>
+    <ellipse cx="56" cy="8" rx="22" ry="13" transform="rotate(18 56 8)" fill="url(#lemonPeel)" stroke="#171014" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="-32" cy="-6" r="14" fill="url(#peonyPetal)" stroke="#171014" stroke-opacity="0.35" stroke-width="0.9"/>
+    <circle cx="32" cy="-6" r="14" fill="url(#peonyPetal)" stroke="#171014" stroke-opacity="0.35" stroke-width="0.9"/>
+    <circle cx="-16" cy="14" r="15" fill="url(#peonyPetal)"/>
+    <circle cx="16" cy="14" r="15" fill="url(#peonyPetal)"/>
+    <circle cx="0" cy="-16" r="18" fill="url(#peonyPetal)"/>
+    <circle cx="0" cy="0" r="22" fill="url(#rubyBloom)" stroke="#F6EFE4" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="0" cy="0" r="8" fill="#F3E247" stroke="#7A0D2B" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="3" fill="#171014"/>
+  </g>
+
+  <!-- Upper Left Ruby Rose Cluster & Lemon Fruit -->
+  <g transform="translate(116, 224)">
+    <ellipse cx="-26" cy="-24" rx="24" ry="15" transform="rotate(-32 -26 -24)" fill="url(#lemonPeel)" stroke="#171014" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="-24" cy="-26" r="2.2" fill="#171014" fill-opacity="0.5"/>
+    <circle cx="-44" cy="-35" r="2.5" fill="#1B543F"/>
+    <circle cx="14" cy="-14" r="16" fill="url(#peonyPetal)"/>
+    <circle cx="-14" cy="16" r="17" fill="url(#peonyPetal)"/>
+    <circle cx="0" cy="0" r="22" fill="url(#rubyBloom)" stroke="#F6EFE4" stroke-opacity="0.4" stroke-width="1"/>
+    <circle cx="0" cy="0" r="7" fill="#F3E247"/>
+  </g>
+
+  <!-- Upper Right Ruby Rose Cluster & Lemon Fruit -->
+  <g transform="translate(604, 224)">
+    <ellipse cx="26" cy="-24" rx="24" ry="15" transform="rotate(32 26 -24)" fill="url(#lemonPeel)" stroke="#171014" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="24" cy="-26" r="2.2" fill="#171014" fill-opacity="0.5"/>
+    <circle cx="44" cy="-35" r="2.5" fill="#1B543F"/>
+    <circle cx="-14" cy="-14" r="16" fill="url(#peonyPetal)"/>
+    <circle cx="14" cy="16" r="17" fill="url(#peonyPetal)"/>
+    <circle cx="0" cy="0" r="22" fill="url(#rubyBloom)" stroke="#F6EFE4" stroke-opacity="0.4" stroke-width="1"/>
+    <circle cx="0" cy="0" r="7" fill="#F3E247"/>
+  </g>
+
+  <!-- Mid-Flank Lemon-Citrus Blossoms -->
+  <g transform="translate(86, 486)">
+    <circle cx="0" cy="-12" r="8" fill="#FAF5EC" stroke="#9F1239" stroke-width="0.9"/>
+    <circle cx="12" cy="0" r="8" fill="#FAF5EC" stroke="#9F1239" stroke-width="0.9"/>
+    <circle cx="0" cy="12" r="8" fill="#FAF5EC" stroke="#9F1239" stroke-width="0.9"/>
+    <circle cx="-12" cy="0" r="8" fill="#FAF5EC" stroke="#9F1239" stroke-width="0.9"/>
+    <circle cx="0" cy="0" r="6" fill="#E8D62A" stroke="#171014" stroke-width="0.9"/>
+  </g>
+  <g transform="translate(634, 486)">
+    <circle cx="0" cy="-12" r="8" fill="#FAF5EC" stroke="#9F1239" stroke-width="0.9"/>
+    <circle cx="12" cy="0" r="8" fill="#FAF5EC" stroke="#9F1239" stroke-width="0.9"/>
+    <circle cx="0" cy="12" r="8" fill="#FAF5EC" stroke="#9F1239" stroke-width="0.9"/>
+    <circle cx="-12" cy="0" r="8" fill="#FAF5EC" stroke="#9F1239" stroke-width="0.9"/>
+    <circle cx="0" cy="0" r="6" fill="#E8D62A" stroke="#171014" stroke-width="0.9"/>
+  </g>
+
+  <!-- Lower Left & Right Botanical Bouquets -->
+  <g transform="translate(120, 796)">
+    <ellipse cx="-26" cy="18" rx="26" ry="16" transform="rotate(24 -26 18)" fill="url(#lemonPeel)" stroke="#171014" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="-18" cy="-18" r="18" fill="url(#peonyPetal)"/>
+    <circle cx="20" cy="12" r="17" fill="url(#peonyPetal)"/>
+    <circle cx="0" cy="0" r="24" fill="url(#rubyBloom)" stroke="#FAF5EC" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="0" cy="0" r="7.5" fill="#F3E247"/>
+  </g>
+
+  <g transform="translate(600, 796)">
+    <ellipse cx="26" cy="18" rx="26" ry="16" transform="rotate(-24 26 18)" fill="url(#lemonPeel)" stroke="#171014" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="18" cy="-18" r="18" fill="url(#peonyPetal)"/>
+    <circle cx="-20" cy="12" r="17" fill="url(#peonyPetal)"/>
+    <circle cx="0" cy="0" r="24" fill="url(#rubyBloom)" stroke="#FAF5EC" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="0" cy="0" r="7.5" fill="#F3E247"/>
+  </g>
+
+  <!-- Bottom Center Faceted Ruby & Citrus Seal -->
+  <g transform="translate(360, 886)">
+    <path d="M-54 0 C-38 -12 -18 -12 0 0 C-18 12 -38 12 -54 0 Z" fill="url(#botanicalLeaf)"/>
+    <path d="M54 0 C38 -12 18 -12 0 0 C18 12 38 12 54 0 Z" fill="url(#botanicalLeaf)"/>
+    <polygon points="0,-16 14,0 0,16 -14,0" fill="#9F1239" stroke="#E8D62A" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="4" fill="#F3E247"/>
+  </g>
+</svg>

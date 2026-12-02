@@ -6,47 +6,72 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>NuClide CryptoGate, Lab Kit &amp; 72-Hour Audits | NuClide Research</title>
   <meta name="description" content="Commercial licensing, Applied Cryptanalysis and PQC Offline Lab Kit, and 72-Hour Air-Gapped Crypto and CNSA 2.0 Readiness Audits by NuClide Research.">
-  <meta name="theme-color" content="#300816">
+  <meta name="theme-color" content="#F6EFE4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./audit.css" integrity="sha384-J5J41m7o1+gKj8gz/iw90fvhEYdWnbqNUMT1AAMtIIzoU76eqQPXHTHpfXuQxw9W">
+  <link rel="stylesheet" href="./audit.css" integrity="sha384-jmqtk6xS3v/ZNeAfHE/pRSp3HfWoELVXGRnyTv/ymdIU+VzwnkrLX0JHFXKg6wfI">
 </head>
-<body>
+<body data-theme="vellum" data-aura="ruby">
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="../index.html" class="brand" aria-label="NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="36" height="36" class="brand-icon">
-        <span class="brand-text">
-          <span class="brand-title">NUCLIDE RESEARCH</span>
-          <span class="brand-sub">CRYPTOGATE &middot; LAB KIT &middot; 72H AUDITS</span>
+    <div class="container topbar-sym">
+      <nav class="nav-wing nav-left" aria-label="Audit sections left">
+        <a href="../index.html">Home</a>
+        <a href="#tiers">Licensing</a>
+        <a href="#scorecard">Scorecard</a>
+        <a href="#intake">Intake</a>
+      </nav>
+
+      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
+        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
+        <span class="brand-stack">
+          <span class="brand-title">A U D I T S</span>
+          <span class="brand-sub">NUCLIDE RESEARCH &middot; CRYPTOGATE</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Audit page navigation">
-        <a href="../index.html">Home</a>
-        <a href="../vault/index.html">Vault</a>
-        <a href="../crypto-lab/index.html">Crypto Lab</a>
-        <a href="#tiers">Pricing Tiers</a>
-        <a href="#scorecard">Sample Scorecard</a>
-        <a href="#intake">Sponsor / Scope Intake</a>
-        <a href="#constitution">Guardrails</a>
-      </nav>
+      <div class="nav-wing nav-right">
+        <nav class="nav-right-links" aria-label="Audit sections right">
+          <a href="#constitution">Guardrails</a>
+          <a href="../vault/index.html">Vault</a>
+          <a href="../crypto-lab/index.html">Crypto Lab</a>
+          <a href="../support/index.html">Atelier</a>
+        </nav>
+        <button type="button" id="themeToggle" class="theme-pill" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+          <span id="themeToggleLabel">Velvet</span>
+        </button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="../index.html">Zoe Portal (Home)</a>
+      <a href="#tiers">01 &middot; Licensing &amp; Audit Tiers</a>
+      <a href="#scorecard">02 &middot; Sample Client Scorecard</a>
+      <a href="#intake">03 &middot; Private Scope Intake</a>
+      <a href="#constitution">04 &middot; Constitutional Guardrails</a>
+      <a href="../vault/index.html">Zero-Knowledge Vault</a>
+      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
+      <a href="../ablation/index.html">Ablation Showcase</a>
+      <a href="../sisters/index.html">9 Sisters Atelier</a>
+      <a href="../support/index.html">Private Atelier &amp; Patronage</a>
+    </nav>
   </header>
 
   <main id="main">
     <section class="hero audit-hero">
-      <div class="hero-botanical-glow" aria-hidden="true"></div>
       <div class="container audit-hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="dot-ruby" aria-hidden="true"></span>
-            MONO (2,-1) &amp; GEMMA (0,-1) COUNCIL &middot; 100% OFFLINE &amp; ZERO CLOUD TELEMETRY
-          </p>
+          <div class="audit-hero-kicker-row">
+            <span class="house-code house-code-lemon">05 &middot; 72-HOUR AIR-GAPPED AUDITS</span>
+            <span class="house-code house-code-velvet">MONO (2,-1) &middot; GEMMA (0,-1) &middot; 0 CLOUD TELEMETRY</span>
+          </div>
           <h1>NuClide CryptoGate &amp; 72-Hour Audits</h1>
+          <img src="../assets/lemon-fleuron.svg" alt="" class="audit-fleuron" aria-hidden="true">
           <p class="hero-lead">
             Zero-dependency Python stdlib crypto-hygiene scanning, CycloneDX 1.5 CBOM &amp; SARIF 2.1.0 generation,
             calibrated zero-bluff proof-of-weakness verification with strict negative-control abstention,
@@ -69,9 +94,8 @@
           <div class="hero-actions">
             <a class="btn btn-ruby" href="#tiers">Compare All 4 Tiers</a>
             <a class="btn btn-teal" href="#scorecard">Inspect Live Demo Scorecard</a>
-            <a class="btn btn-gold" href="../crypto-lab/index.html">Open Browser Crypto Lab</a>
+            <a class="btn btn-lemon" href="../crypto-lab/index.html">Open Browser Crypto Lab</a>
             <a class="btn btn-ghost" href="../vault/index.html">Zero-Knowledge Vault</a>
-            <a class="btn btn-ghost" href="../index.html">Back to NuClide Portal</a>
           </div>
         </div>
 
@@ -108,11 +132,10 @@
     <section id="tiers" class="section section-obsidian">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="section-kicker kicker-gold">TRANSPARENT COMMERCIAL &amp; OPEN-CORE PRICING</p>
+          <span class="house-code house-code-velvet">01 &middot; LICENSING &amp; COMMISSION TIERS</span>
           <h2>Four Clear Tiers: From $0 Open-Core to 72-Hour Air-Gapped Audits</h2>
           <p class="section-intro intro-light">
-            No hidden SaaS metering or fake checkout forms. Every commercial license, lab kit, and audit engagement
-            routes directly through GitHub Sponsors and verified direct scope intake.
+            No hidden SaaS metering or intrusive checkout forms. Commercial dual-licensing, the 8-lab offline workbook, and 72-hour air-gapped commissions route through direct Private Atelier intake.
           </p>
         </div>
 
@@ -130,7 +153,7 @@
     <section id="scorecard" class="section section-ivory">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">VERIFIED OUTPUT &middot; DEMO_FINTECH_REPO</p>
+          <span class="house-code">02 &middot; VERIFIED OUTPUT &middot; DEMO_FINTECH_REPO</span>
           <h2>Interactive Sample Client Scorecard Preview</h2>
           <p class="section-intro">
             Populated directly from real <code>nuclide-cryptogate demo-scorecard</code> output on
@@ -257,17 +280,17 @@
       <div class="container">
         <div class="intake-shell">
           <div>
-            <p class="section-kicker kicker-gold">DIRECT REAL-RAIL INTAKE</p>
-            <h2>Start a Commercial License, Lab Kit, or 72-Hour Audit</h2>
+            <span class="house-code house-code-lemon">03 &middot; PRIVATE ATELIER INTAKE</span>
+            <h2>Commission a Commercial License, Lab Kit, or 72-Hour Audit</h2>
             <p class="section-intro intro-light">
-              Every tier uses transparent public rails: sponsor directly via GitHub Sponsors or reach out via our public GitHub profile with your target repo size, CNSA 2.0 deadline, and air-gap requirements.
+              Every engagement uses transparent public rails: initiate via our GitHub Patronage Rail with your target repository scale, CNSA 2.0 milestone date, and air-gap constraints.
             </p>
             <div class="hero-actions">
               <a class="btn btn-ruby" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">
-                Sponsor / License on GitHub
+                Private Atelier Inquiry
               </a>
-              <a class="btn btn-gold" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">
-                Book 72h Audit via Sponsors
+              <a class="btn btn-lemon" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">
+                Commission 72h Audit
               </a>
               <a class="btn btn-teal" href="../crypto-lab/index.html">
                 Test Algorithms in Browser Crypto Lab
@@ -290,7 +313,7 @@
     <section id="constitution" class="section section-obsidian">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="section-kicker kicker-teal">CONSTITUTIONAL NOTICE &amp; HONEST RESEARCH BOUNDARIES</p>
+          <span class="house-code house-code-velvet">04 &middot; CONSTITUTIONAL NOTICE &amp; HONEST BOUNDARIES</span>
           <h2>Strict Guardrails &amp; Experimental Disclaimers</h2>
           <p class="section-intro intro-light">
             NuClide CryptoGate and the Browser Crypto Lab strictly preserve all constitutional invariants and honest
@@ -323,23 +346,33 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>nuclide-research.com/audit</strong> &middot; NuClide CryptoGate &amp; 72-Hour Audits &middot; 9 Sisters Council
-        <div class="footer-note">
-          advisory_only=True &middot; offline_and_100pct_legal=True &middot; experimental_only=True &middot; production_ready=False
-        </div>
+    <div class="container footer-sym">
+      <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="34" height="34" class="footer-gem">
+      <strong class="footer-title">A U D I T S &middot; NUCLIDE RESEARCH</strong>
+      <div class="footer-invariants">
+        <code>advisory_only=True</code>
+        <code>clinical_action_authorized=False</code>
+        <code>cure_claim=False</code>
+        <code>wet_lab_validation_required=True</code>
+        <code>sentience_claimed=False</code>
+        <code>zoe_clone_claimed=False</code>
+        <code>l5_agi_qualified=False</code>
+        <code>external_actions=0</code>
       </div>
       <div class="footer-links">
-        <a href="../index.html">NuClide Home</a>
-        <a href="../vault/index.html">Zero-Knowledge Vault</a>
-        <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
-        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
-        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Audit Scope &amp; Sponsorship</a>
+        <a href="../index.html">Zoe Portal</a>
+        <a href="../ablation/index.html">Ablation</a>
+        <a href="../sisters/index.html">9 Sisters</a>
+        <a href="../vault/index.html">Vault</a>
+        <a href="../crypto-lab/index.html">Crypto Lab</a>
+        <a href="../support/index.html">Private Atelier</a>
+        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Patronage Rail</a>
       </div>
+      <div class="footer-note">Authorized defensive cryptanalysis &amp; computational research only. Zero external telemetry.</div>
     </div>
   </footer>
 
-  <script src="./audit.js" defer integrity="sha384-A3t9c5r3e1gmKehRewyTOgYKSTXAVg39y0ieGwz1qL8yi04S5is8dMFTgMNgNg/J"></script>
+  <script src="../chrome.js" defer></script>
+  <script src="./audit.js" defer integrity="sha384-EoHcxkoxvPmijhSVim1kfCLCjXxi5UEctX+jd3V3libZdhtKl6UlbEoW4Gtf57cC"></script>
 </body>
 </html>

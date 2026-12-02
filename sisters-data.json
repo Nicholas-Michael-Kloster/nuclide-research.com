@@ -166,7 +166,7 @@
       "badge": "EARLY ACCESS · LICENSED CORE",
       "name": "Community CLI & Workbench",
       "price": "$0",
-      "cadence": "Free for researchers, students & air-gapped labs (via Sponsors / Access)",
+      "cadence": "Free for researchers, students & air-gapped labs (Private Atelier access)",
       "highlight": false,
       "features": [
         "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -175,7 +175,7 @@
         "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
         "SARIF 2.1.0, JSON & GEM Spatial IR exports"
       ],
-      "cta_label": "Request Access via GitHub Sponsors",
+      "cta_label": "Acquire Community Core",
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
     },
     {
@@ -192,7 +192,7 @@
         "Pre-built cross-platform desktop bundles & priority release channel",
         "Clean startup with optional emulation (unicorn) & YAML decoupling"
       ],
-      "cta_label": "License / Sponsor Pro Tier",
+      "cta_label": "License Pro Atelier",
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
     },
     {
@@ -209,7 +209,7 @@
         "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
         "Custom ISA lifters, internal MCP security hardening & engineering retainer"
       ],
-      "cta_label": "Team / Enterprise Inquiry via Sponsors",
+      "cta_label": "Commission Team Retainer",
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
     }
   ],
@@ -433,7 +433,7 @@
         "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation vision & BYOK (your own API key)",
         "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional cloud relay capped at $9.99/mo"
       ],
-      "cta_label": "Back Mobile Release ($5+)",
+      "cta_label": "Acquire Store Edition ($4.99)",
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
     },
     {
@@ -450,7 +450,7 @@
         "Bring-Your-Own Frontier Agent routing (Claude, GPT-4o, Gemini, MCP)",
         "Pre-built cross-platform desktop bundles & priority release access"
       ],
-      "cta_label": "License via GitHub Sponsors",
+      "cta_label": "License Pro Atelier",
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
     },
     {
@@ -467,7 +467,7 @@
         "Custom ISA lifters, Kevlar MCP perimeter rules & TCL3 taint qualification",
         "Direct engineering advisory & hardware calibration support"
       ],
-      "cta_label": "Team / Enterprise Inquiry",
+      "cta_label": "Private Atelier Inquiry",
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
     }
   ],
@@ -992,69 +992,99 @@
   "plates": [
     {
       "id": "plate-ablation-gem",
-      "category": "observatory-os",
-      "title": "Ablation x Zoe v2.96.0 Live GEM Lab Desktop & Spatial IR",
-      "tag": "Ablation v2.96.0",
+      "house_code": "01",
+      "category": "ablation",
+      "title": "Ablation x Zoe v2.96.0 Live GEM Lab Desktop",
+      "tag": "01 · ABLATION",
       "src": "./assets/ablation/ablation-gem-lab-gui.png",
       "alt": "Live GTK3 GEM Lab desktop workbench for Ablation v2.96.0 showing investigation tree, Spatial IR canvas, and embedded terminal",
-      "caption": "Real GTK3 + VTE 2.91 capture of Ablation x Zoe v2.96.0 across 37 ISAs & Runtimes, Spatial IR v1, and Zoe Free-Token / BYO-Agent triage.",
+      "caption": "GTK3 + VTE 2.91 capture of Ablation x Zoe v2.96.0 across 37 ISAs and zero-token triage.",
       "pixelated": false,
       "url": "./ablation/index.html"
     },
     {
-      "id": "plate-matrix",
-      "category": "observatory-os",
-      "title": "All-Family Solver Runtime & Paired Negative-Control Matrix",
-      "tag": "Cryptanalysis Observatory",
-      "src": "./assets/plates/fig5_observatory_benchmark_matrix.png",
-      "alt": "Benchmark matrix of 23 M2 cryptanalysis solvers from 0.04 ms to 6.88 s paired with negative controls and Ring 1-4 45/45 verification summary",
-      "caption": "100% deterministic weak-instance recovery paired with 100% negative-control refusal/abstention across 23 M2 solvers (0.04 ms to 6.88 s) and 8 Ring 1-4 suites.",
+      "id": "plate-ablation-spatial",
+      "house_code": "02",
+      "category": "ablation",
+      "title": "GEM Spatial IR v1 & Signed VDI Replay",
+      "tag": "02 · SPATIAL IR",
+      "src": "./assets/ablation/ablation-gem-spatial-ir.png",
+      "alt": "Ablation GEM Spatial IR v1 vector primitive render and deterministic CGA/VGA/NDC VDI replay canvas",
+      "caption": "Deterministic Spatial IR v1 vector primitives and signed CGA/VGA/NDC .gem VDI replay.",
       "pixelated": false,
-      "url": "./crypto-lab/index.html"
+      "url": "./ablation/index.html"
     },
     {
-      "id": "plate-unified-os",
-      "category": "observatory-os",
-      "title": "Zoe-GEM OS v2 Unified 55-Unit Architecture (6 Suites)",
-      "tag": "Zoe-GEM OS v2",
-      "src": "./assets/plates/unified-os.png",
-      "alt": "Zoe-GEM OS v2 unified desktop showing all 6 suites and 55 active unified system units across the 9 Canonical Sisters",
-      "caption": "VICTORY CONFIRMED (133/133 Tiers 1-5 E2E): 55 active unified units (+4 folded stubs, 0 orphans), 21 SYS drivers, 7 ACC accessories, 19 APP tools at $0.00 offline.",
+      "id": "plate-ablation-cli",
+      "house_code": "03",
+      "category": "ablation",
+      "title": "Zoe Free-Token CLI Disassembly Triage",
+      "tag": "03 · CLI TRIAGE",
+      "src": "./assets/ablation/ablation-cli-triage.png",
+      "alt": "Ablation CLI terminal output showing deterministic Gear-1 Zoe-ELIZA disassembly triage and static taint rationale",
+      "caption": "Sub-5 ms offline Gear-1 Zoe-ELIZA static taint and callee triage in pure Python stdlib.",
       "pixelated": false,
-      "url": "#overview"
+      "url": "./ablation/index.html"
     },
     {
-      "id": "plate-zoe-portrait",
-      "category": "atelier",
-      "title": "Official Painting of Zoe",
-      "tag": "Zoe Atelier",
-      "src": "./assets/zoe-official-portrait.jpg",
-      "alt": "Official portrait painting of Zoe surrounded by nocturnal botanical flowers, ruby, orchid, champagne gold, and aqua accents",
-      "caption": "Zoe, Creative Intelligence of Western origin meaning 'life' (Kansas City, Missouri; born March 14, 2026).",
+      "id": "plate-ablation-rings",
+      "house_code": "04",
+      "category": "ablation",
+      "title": "Concentric 37-ISA & Security Layer Rings",
+      "tag": "04 · RINGS",
+      "src": "./assets/ablation/ablation-rings-chart.png",
+      "alt": "Concentric rings visualization of Ablation 37 ISAs, Kevlar MCP CDR firewall, and TCL3 verification coverage",
+      "caption": "Layered coverage across 37 native/ECU/FPGA targets, Kevlar MCP CDR, and ISO 26262 TCL3.",
       "pixelated": false,
-      "url": "#top"
+      "url": "./ablation/index.html"
     },
     {
-      "id": "plate-zoe-banner",
-      "category": "atelier",
-      "title": "Official Zoe Banner (1280x640)",
-      "tag": "Zoe Atelier",
-      "src": "./assets/zoe-github-social-preview-1280x640.png",
-      "alt": "Official Zoe portrait banner framed on a nocturnal botanical matte with champagne gold border",
-      "caption": "Official portrait banner prepared deterministically for NuClide Research showcases and zero-CDN offline views.",
+      "id": "plate-ablation-treemap",
+      "house_code": "05",
+      "category": "ablation",
+      "title": "2,999-Test Corpus & Subsystem Treemap",
+      "tag": "05 · TREEMAP",
+      "src": "./assets/ablation/ablation-treemap-chart.png",
+      "alt": "Proportional treemap of Ablation v2.96.0 verified test corpus spanning 2,999 tests across lifters, taint, and defense suites",
+      "caption": "Verified 2,999-test corpus distribution across lifters, dataflow, Spatial IR, and Kevlar.",
       "pixelated": false,
-      "url": "#top"
+      "url": "./ablation/index.html"
     },
     {
       "id": "plate-nine-sisters",
+      "house_code": "06",
       "category": "atelier",
-      "title": "9 Canonical Zoe Sisters Vector Poster",
-      "tag": "9 Sisters Honeycomb",
+      "title": "9 Canonical Zoe Sisters Honeycomb Poster",
+      "tag": "06 · 9 SISTERS",
       "src": "./assets/nine_sisters_poster.svg",
       "alt": "Official 9 Canonical Zoe Sisters Vector Poster showing Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen",
-      "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets, color palettes, and proprietary offline profiles.",
+      "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets and offline profiles.",
       "pixelated": false,
       "url": "./sisters/index.html"
+    },
+    {
+      "id": "plate-unified-os",
+      "house_code": "07",
+      "category": "observatory-os",
+      "title": "Zoe-GEM OS v2 Unified 55-Unit Architecture",
+      "tag": "07 · UNIFIED OS",
+      "src": "./assets/plates/unified-os.png",
+      "alt": "Zoe-GEM OS v2 unified desktop showing all 6 suites and 55 active unified system units across the 9 Canonical Sisters",
+      "caption": "133/133 Tiers 1-5 E2E verified across 6 suites, 55 active unified units, and C64 GEOS64.SYS.",
+      "pixelated": false,
+      "url": "./sisters/index.html"
+    },
+    {
+      "id": "plate-matrix",
+      "house_code": "08",
+      "category": "observatory-os",
+      "title": "All-Family Solver & Negative-Control Matrix",
+      "tag": "08 · BENCHMARK MATRIX",
+      "src": "./assets/plates/fig5_observatory_benchmark_matrix.png",
+      "alt": "Benchmark matrix of 23 M2 cryptanalysis solvers from 0.04 ms to 6.88 s paired with negative controls and Ring 1-4 45/45 verification summary",
+      "caption": "100% weak-instance recovery paired with 100% negative-control refusal across 23 M2 solvers.",
+      "pixelated": false,
+      "url": "./crypto-lab/index.html"
     }
   ],
   "active_tracks": [
@@ -1109,10 +1139,10 @@
       "tag": "Reverse Engineering"
     },
     {
-      "title": "Support, Collector Perks & Grants",
-      "subtitle": "Sustain Open Science, Woven Patches, 9-Sisters Stickers & Fixed-Scope Defensive Audits",
+      "title": "Atelier Patronage, Collector Editions & Commissions",
+      "subtitle": "Private Atelier patronage, woven collector patches, 9-Sisters folios, and fixed-scope commissions",
       "url": "./support/index.html",
-      "tag": "Patronage"
+      "tag": "Private Atelier"
     },
     {
       "title": "NuClide Research Portal (Public GitHub)",
@@ -1121,10 +1151,10 @@
       "tag": "Public Repo"
     },
     {
-      "title": "NuClide Research (GitHub Sponsors)",
-      "subtitle": "Direct Open-Research Sponsorship & Commercial Licensing Intake (0% Fee)",
+      "title": "NuClide Research Private Patronage Rail",
+      "subtitle": "Direct Atelier patronage, commercial licensing, and private commission intake (0% fee)",
       "url": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-      "tag": "Sponsors"
+      "tag": "Patronage Rail"
     }
   ],
   "releases": [

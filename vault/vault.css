@@ -1,7 +1,24 @@
-/* NuClide Zero-Knowledge Vault Styles (inherits ../styles.css Zoe Fine-Press Folio & Velvet Atelier tokens) */
+/* NuClide Zero-Knowledge Vault Styles (inherits ../styles.css Couture Vellum & Velvet tokens) */
+
+.vault-shell-page {
+  padding-top: 2.2rem;
+}
 
 .vault-hero {
-  padding-top: 2.4rem;
+  padding: 2.6rem 0 0;
+  background:
+    radial-gradient(ellipse 76% 58% at 50% 18%, var(--aura-tint), transparent 68%),
+    var(--bg-velvet);
+  color: var(--ink-velvet);
+}
+
+.vault-hero h1 {
+  margin: 0.65rem 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--ink-velvet);
 }
 
 .vault-hero-grid {
@@ -13,18 +30,26 @@
   padding-bottom: 2.2rem;
 }
 
+.vault-hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.45rem;
+}
+
 .vault-summary-card {
   min-width: 0;
 }
 
 .vault-card-body {
-  padding: 1.15rem 1.25rem;
+  padding: 1.2rem 1.3rem;
 }
 
 .vault-card-body h3 {
   margin: 0 0 0.75rem;
   font-size: 1.06rem;
-  color: #FFFFFF;
+  color: var(--ink-velvet);
 }
 
 .vault-check-list {
@@ -33,7 +58,7 @@
   display: grid;
   gap: 0.58rem;
   font-size: 0.85rem;
-  color: #ECD8DF;
+  color: var(--ink-velvet-soft);
 }
 
 .vault-check-list code {
@@ -50,11 +75,23 @@
   color: #7CEEF2;
 }
 
+.vault-fleuron {
+  width: min(320px, 100%);
+  height: 24px;
+  margin: 0.55rem 0 0.75rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
 /* SECTION HEADERS */
 .section-head {
   text-align: center;
   max-width: 72ch;
   margin: 0 auto 2rem;
+}
+
+.section-head .house-code {
+  margin-bottom: 0.65rem;
 }
 
 .section-kicker {
@@ -78,7 +115,7 @@
 .section-intro {
   margin: 0.55rem auto 0;
   font-size: 0.95rem;
-  color: var(--ink-dark-muted);
+  color: var(--ink-soft);
 }
 
 .intro-light {
@@ -88,10 +125,10 @@
 /* ACCESSIBLE 4-PANEL TAB SHELL */
 .vault-shell {
   background: var(--bg-card);
-  border: 2px solid var(--rule);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-folio), inset 0 0 0 5px var(--bg-card), inset 0 0 0 6px var(--rule-ruby);
-  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-folio), inset 0 0 0 4px var(--bg-card), inset 0 0 0 5px var(--rule-ruby);
+  padding: 1.55rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
@@ -115,7 +152,7 @@
   border-radius: var(--radius-pill);
   border: 1px solid var(--rule);
   background: var(--bg-page);
-  color: var(--ink-dark);
+  color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.79rem;
   font-weight: 700;
@@ -126,11 +163,12 @@
 .vault-tab-btn:hover {
   border-color: var(--ruby);
   color: var(--ruby);
+  background: var(--bg-card-elev);
 }
 
 .vault-tab-btn.is-active {
   background: linear-gradient(135deg, #BF2147 0%, #8E1533 100%);
-  border-color: var(--gold);
+  border-color: var(--lemon);
   color: #FFF9FA;
 }
 
@@ -155,7 +193,7 @@
 
 .vault-panel-head h3 {
   font-size: 1.25rem;
-  color: var(--ink-dark);
+  color: var(--ink);
 }
 
 .vault-panel-meta {
@@ -193,7 +231,7 @@
   margin: 0;
   font-family: var(--font-serif);
   font-size: 1.04rem;
-  color: #FFFFFF;
+  color: #FAF5EC;
 }
 
 /* INPUT CONTROLS & DROPZONE */
@@ -208,7 +246,7 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--ink-dark);
+  color: var(--ink);
   margin-bottom: 0.25rem;
 }
 
@@ -217,13 +255,18 @@
   width: 100%;
   min-width: 0;
   border-radius: 8px;
-  border: 1px solid #CFC3B2;
-  background: #FFFFFF;
-  color: var(--ink-dark);
+  border: 1px solid var(--rule-ruby);
+  background: var(--bg-card-elev);
+  color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.82rem;
   padding: 0.65rem 0.78rem;
   line-height: 1.45;
+}
+
+.vault-input::placeholder,
+.vault-textarea::placeholder {
+  color: var(--ink-muted);
 }
 
 .vault-input:focus,
@@ -247,20 +290,20 @@
 
 .vault-dropzone.is-dragover {
   border-color: var(--ruby);
-  background: rgba(166, 28, 60, 0.08);
+  background: var(--aura-tint);
 }
 
 .vault-drop-title {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 0.96rem;
-  color: var(--ink-dark);
+  color: var(--ink);
 }
 
 .vault-drop-sub {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: var(--ink-dark-muted);
+  color: var(--ink-muted);
   word-break: break-word;
 }
 
@@ -269,7 +312,7 @@
   max-width: 300px;
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: var(--ink-dark);
+  color: var(--ink);
 }
 
 .vault-pass-row {
@@ -292,42 +335,42 @@
   width: 100%;
   height: 8px;
   border-radius: var(--radius-pill);
-  background: #E2D6C3;
+  background: var(--bg-page-alt);
   overflow: hidden;
-  border: 1px solid #CFC3B2;
+  border: 1px solid var(--rule);
 }
 
 .vault-meter-fill {
   height: 100%;
   width: 0%;
-  background: #A61C3C;
+  background: var(--ruby);
   transition: width 0.18s ease, background-color 0.18s ease;
 }
 
 .vault-meter-fill.strength-weak {
   width: 24%;
-  background: #A61C3C;
+  background: var(--ruby);
 }
 
 .vault-meter-fill.strength-short {
   width: 45%;
-  background: #B88A2E;
+  background: var(--gold);
 }
 
 .vault-meter-fill.strength-good {
   width: 74%;
-  background: #15616D;
+  background: var(--teal);
 }
 
 .vault-meter-fill.strength-strong {
   width: 100%;
-  background: #1F5C45;
+  background: var(--emerald);
 }
 
 .vault-meter-text {
   font-family: var(--font-mono);
   font-size: 0.73rem;
-  color: var(--ink-dark-muted);
+  color: var(--ink-muted);
 }
 
 .vault-meter-text.is-valid {
@@ -357,10 +400,10 @@
   margin: 0;
   padding: 0.65rem 0.85rem;
   border-radius: 8px;
-  background: rgba(21, 97, 109, 0.09);
-  border: 1px solid rgba(21, 97, 109, 0.28);
+  background: var(--bg-page-alt);
+  border: 1px solid var(--rule);
   font-size: 0.82rem;
-  color: var(--ink-dark);
+  color: var(--ink-soft);
 }
 
 .vault-helper-note code {
@@ -368,7 +411,7 @@
   font-weight: 700;
 }
 
-/* STATUS PILLS & ALERTS */
+/* STATUS PILLS & ALERTS (INSIDE DARK OUTPUT CARD) */
 .vault-status-row {
   display: flex;
   flex-wrap: wrap;
@@ -471,7 +514,7 @@
   display: block;
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: #FFFFFF;
+  color: #FAF5EC;
   word-break: break-all;
 }
 
@@ -501,7 +544,7 @@
 }
 
 .vault-table-wrap-light {
-  background: #FFFFFF;
+  background: var(--bg-card-elev);
   border-color: var(--rule);
 }
 
@@ -514,7 +557,7 @@
 }
 
 .vault-table-light {
-  color: var(--ink-dark);
+  color: var(--ink);
 }
 
 .vault-table th {
@@ -534,7 +577,12 @@
 }
 
 .vault-table-light td {
-  border-top-color: var(--rule-soft);
+  border-top-color: var(--rule);
+  color: var(--ink-soft);
+}
+
+.vault-table-light td strong {
+  color: var(--ink);
 }
 
 .vault-table code {
@@ -585,7 +633,7 @@
   display: block;
   font-family: var(--font-mono);
   font-size: 1.05rem;
-  color: #FFFFFF;
+  color: #FAF5EC;
   margin-top: 0.15rem;
   word-break: break-all;
 }
@@ -593,8 +641,8 @@
 /* MATRIX & CLI QUICKSTART */
 .matrix-card {
   background: var(--bg-card);
-  border: 2px solid var(--rule);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
   padding: 1.35rem;
   display: grid;
   gap: 1rem;
@@ -619,7 +667,7 @@
 
 .vault-cli-card h3 {
   font-size: 1.02rem;
-  color: #FFFFFF;
+  color: #FAF5EC;
 }
 
 .vault-cli-card p {
@@ -629,9 +677,10 @@
 }
 
 .vault-cta-strip {
+  margin-top: 1.5rem;
   background: #170D15;
-  border: 2px solid var(--rule-velvet);
-  border-radius: 14px;
+  border: 1px solid var(--rule-velvet);
+  border-radius: var(--radius-md);
   padding: 1.5rem;
   display: flex;
   flex-wrap: wrap;
@@ -642,7 +691,7 @@
 
 .vault-cta-strip h2 {
   margin: 0.25rem 0 0.45rem;
-  color: #FFFFFF;
+  color: #FAF5EC;
 }
 
 .is-hidden {
@@ -738,6 +787,6 @@
   }
 
   .vault-table-light td::before {
-    color: var(--ink-dark-muted);
+    color: var(--ink-muted);
   }
 }

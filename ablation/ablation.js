@@ -1,6 +1,7 @@
 /* ==========================================================================
    nuclide-research.com/ablation - Ablation x Zoe v2.96.0 Showcase Client
    100% Vanilla JS | Zero External CDNs | Offline file:// Parity Guaranteed
+   Shared chrome (#themeToggle, #navToggle, .copy-btn) owned by ../chrome.js
    ========================================================================== */
 (function () {
   "use strict";
@@ -102,7 +103,7 @@
         "badge": "EARLY ACCESS · LICENSED CORE",
         "name": "Community CLI & Workbench",
         "price": "$0",
-        "cadence": "Free for researchers, students & air-gapped labs (via Sponsors / Access)",
+        "cadence": "Free for researchers, students & air-gapped labs (Private Atelier access)",
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -111,7 +112,7 @@
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
         ],
-        "cta_label": "Request Access via GitHub Sponsors",
+        "cta_label": "Acquire Community Core",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
@@ -128,7 +129,7 @@
           "Pre-built cross-platform desktop bundles & priority release channel",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "License / Sponsor Pro Tier",
+        "cta_label": "License Pro Atelier",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
@@ -145,7 +146,7 @@
           "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
           "Custom ISA lifters, internal MCP security hardening & engineering retainer"
         ],
-        "cta_label": "Team / Enterprise Inquiry via Sponsors",
+        "cta_label": "Commission Team Retainer",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       }
     ]
@@ -200,6 +201,7 @@
 
   var ABLATION_PLATES = [
     {
+      code: "01 · GEM LAB GUI",
       tag: "GTK3 DESKTOP WORKBENCH · LIVE CAPTURE",
       title: "Live GEM Lab Desktop GUI & Embedded Terminal",
       src: "../assets/ablation/ablation-gem-lab-gui.png",
@@ -207,6 +209,7 @@
       caption: "Captured directly from gem-lab GTK3 + VTE 2.91 on synthetic firmware fixtures: shared append-only events.jsonl tree, chart pane, and isolated agent terminal."
     },
     {
+      code: "02 · SPATIAL IR",
       tag: "SPATIAL IR SCHEMA v1 · DETERMINISTIC REPLAY",
       title: "GEM Spatial IR Geometry & Numeric Assertions",
       src: "../assets/ablation/ablation-gem-spatial-ir.png",
@@ -214,6 +217,7 @@
       caption: "Rendered by gem render from Spatial IR v1 (6 primitives, 7 deterministic assertions) alongside SHA-256 verified CGA/VGA/NDC .gem VDI replay."
     },
     {
+      code: "03 · CLI TRIAGE",
       tag: "CLI TRIAGE · ZOE FREE-TOKEN OFFLINE",
       title: "Real CLI Triage: analyze, zoe --offline & doctor",
       src: "../assets/ablation/ablation-cli-triage.png",
@@ -221,6 +225,7 @@
       caption: "Verbatim CLI output from synthetic ELF64 binary analysis, Gear-1 zoe-eliza offline function triage ($0.00 / 0 cloud tokens), and dependency health diagnostics."
     },
     {
+      code: "04 · RINGS",
       tag: "BAOBAB-ADAPTED VIEW · CONCENTRIC RINGS",
       title: "GEM Lab Concentric Rings Investigation Chart",
       src: "../assets/ablation/ablation-rings-chart.png",
@@ -228,6 +233,7 @@
       caption: "Radial concentric rings hierarchy view showing call-depth and module coverage across analyzed binary subsystems inside gem-lab."
     },
     {
+      code: "05 · TREEMAP",
       tag: "SUBTREE COVERAGE · TREEMAP",
       title: "GEM Lab Subtree Treemap Visualization",
       src: "../assets/ablation/ablation-treemap-chart.png",
@@ -382,11 +388,14 @@
         className: "plate-thumb-btn",
         "aria-label": "Zoom " + pl.title
       });
-      thumbBtn.appendChild(el("img", { src: pl.src, alt: pl.alt, loading: "lazy" }));
+      thumbBtn.appendChild(el("img", { src: pl.src, alt: pl.alt }));
       thumbBtn.addEventListener("click", function () { openLightbox(pl); });
       card.appendChild(thumbBtn);
 
       var meta = el("div", { className: "plate-meta" });
+      var codeRow = el("div", { className: "plate-code-row" });
+      codeRow.appendChild(el("span", { className: "house-code" }, pl.code));
+      meta.appendChild(codeRow);
       meta.appendChild(el("span", { className: "plate-tag" }, pl.tag));
       meta.appendChild(el("h3", null, pl.title));
       meta.appendChild(el("p", null, pl.caption));
@@ -395,16 +404,17 @@
     });
   }
 
-  function buildTierCard(t) {
+  function buildTierCard(t, idx) {
     var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
-    card.appendChild(el("span", { className: "tier-badge" }, t.badge));
+    var code = el("span", { className: "house-code" + (t.highlight ? " house-code-lemon" : "") }, "0" + (idx + 1) + " · " + t.badge);
+    card.appendChild(code);
     card.appendChild(el("h4", null, t.name));
     card.appendChild(el("div", { className: "tier-price" }, t.price));
     card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
     var ul = el("ul", { className: "tier-features" });
     (t.features || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
     card.appendChild(ul);
-    var btnClass = t.highlight ? "btn btn-ruby" : "btn btn-teal-folio";
+    var btnClass = t.highlight ? "btn btn-ruby" : "btn btn-couture";
     card.appendChild(el("a", linkAttrs(btnClass, t.cta_href), t.cta_label));
     return card;
   }
@@ -414,66 +424,12 @@
     if (!grid) { return; }
     grid.textContent = "";
     var tiers = (state.data && state.data.ablation_tiers) || FALLBACK_DATA.ablation_tiers;
-    tiers.forEach(function (t) {
-      grid.appendChild(buildTierCard(t));
+    tiers.forEach(function (t, idx) {
+      grid.appendChild(buildTierCard(t, idx));
     });
   }
 
   function bindEvents() {
-    // Mobile nav drawer toggle
-    var navToggle = document.getElementById("navToggle");
-    var mobileNav = document.getElementById("mobileNav");
-    if (navToggle && mobileNav) {
-      navToggle.addEventListener("click", function () {
-        var open = mobileNav.classList.toggle("is-open");
-        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-      mobileNav.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          mobileNav.classList.remove("is-open");
-          navToggle.setAttribute("aria-expanded", "false");
-        });
-      });
-    }
-
-    // 1-Click Vellum / Nocturnal Velvet Folio Theme Toggle
-    var themeToggle = document.getElementById("themeToggle");
-    var themeLabel = document.getElementById("themeToggleLabel");
-    function applyTheme(t) {
-      document.body.setAttribute("data-theme", t);
-      if (themeLabel) {
-        themeLabel.textContent = t === "nocturnal" ? "Vellum" : "Velvet";
-      }
-      try { window.localStorage.setItem("zoe_folio_theme", t); } catch (_e) {}
-    }
-    try {
-      var savedTheme = window.localStorage.getItem("zoe_folio_theme");
-      if (savedTheme === "nocturnal" || savedTheme === "vellum") {
-        applyTheme(savedTheme);
-      }
-    } catch (_e) {}
-    if (themeToggle) {
-      themeToggle.addEventListener("click", function () {
-        var cur = document.body.getAttribute("data-theme") || "vellum";
-        applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
-      });
-    }
-
-    // Copy buttons
-    document.querySelectorAll(".copy-btn[data-copy-target]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = document.getElementById(btn.getAttribute("data-copy-target"));
-        if (!target) { return; }
-        var txt = target.textContent || "";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () {
-            btn.textContent = "Copied!";
-            setTimeout(function () { btn.textContent = "Copy"; }, 1400);
-          }).catch(function () {});
-        }
-      });
-    });
-
     // ISA Filter Pills
     document.querySelectorAll("[data-isa-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
