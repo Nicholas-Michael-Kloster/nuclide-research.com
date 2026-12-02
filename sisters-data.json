@@ -127,13 +127,13 @@
     {
       "tag": "Gary Kildall GEM Workbench",
       "title": "Spatial IR & Auditable VDI Replay",
-      "detail": "Native gem-lab desktop and CLI (`ablation gui` / `gem lab --zoe-free`) with WCAG accessibility presets, dependency diagnostics (`ablation doctor`), and deterministic Spatial IR replay.",
+      "detail": "Native gem-lab desktop and CLI (ablation gui / gem lab --zoe-free) with WCAG accessibility presets, dependency diagnostics (ablation doctor), and deterministic Spatial IR replay.",
       "accent": "teal"
     },
     {
       "tag": "Kevlar Security Layer",
       "title": "MCP Content Disarm & Reconstruct Firewall",
-      "detail": "Sits cleanly between your LLM and untrusted MCP servers alongside Ablation's `mcp_tool_taint_scanner.py` to block tool poisoning, credential exfiltration, and rogue schema mutations.",
+      "detail": "Sits cleanly between your LLM and untrusted MCP servers alongside Ablation's mcp_tool_taint_scanner.py to block tool poisoning, credential exfiltration, and rogue schema mutations.",
       "accent": "mint"
     },
     {
@@ -145,21 +145,21 @@
     {
       "tag": "PDF Signature Toolkit (Public)",
       "title": "Reproducible PKCS #7 & LaTeX Provenance",
-      "detail": "Public open-source toolkit sealing deliverables with SHA-256 source records, `adbe.pkcs7.detached` signatures, and zero retained private keys for compliance, defense, and audit handoffs.",
+      "detail": "Public open-source toolkit sealing deliverables with SHA-256 source records, adbe.pkcs7.detached signatures, and zero retained private keys for compliance, defense, and audit handoffs.",
       "accent": "gold"
     }
   ],
   "ablation_tiers": [
     {
       "id": "tier-community",
-      "badge": "EARLY ACCESS \u00b7 LICENSED CORE",
+      "badge": "EARLY ACCESS · LICENSED CORE",
       "name": "Community CLI & Workbench",
       "price": "$0",
       "cadence": "Free for researchers, students & air-gapped labs (via Sponsors / Access)",
       "highlight": false,
       "features": [
-        "Core Ablation CLI v2.96.0 + `ablation zoe`, `ablation doctor`, `ablation gui`",
-        "Zoe Free-Token Mode (`gear1_eliza` + loopback `local_qwen`, 0 cloud tokens)",
+        "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
+        "Zoe Free-Token Mode (gear1_eliza + loopback local_qwen, 0 cloud tokens)",
         "BYO-Agent adapters (Anthropic, OpenAI, Gemini, MCP stdio & CLI agents)",
         "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V analyzers",
         "SARIF 2.1.0, JSON & GEM Spatial IR exports"
@@ -175,11 +175,11 @@
       "cadence": "or $199 perpetual + 1 yr updates (no GPL disclosure obligation)",
       "highlight": true,
       "features": [
-        "Everything in Community plus commercial dual-license on NuClide Research's original `ablation` code*",
+        "Everything in Community plus commercial dual-license on NuClide Research's original ablation code*",
         "Full 30+ ISA & esoteric target pack (PA-RISC, SPARC, z/OS S/390, Versal PDI/CDO, TriCore/RH850, BYOVD, DEX-to-JNI)",
         "MCP tool taint auditing & Kevlar firewall policy profiles",
         "Pre-built cross-platform desktop bundles & priority release channel",
-        "Clean startup with optional emulation (`unicorn`) & YAML decoupling"
+        "Clean startup with optional emulation (unicorn) & YAML decoupling"
       ],
       "cta_label": "License / Sponsor Pro Tier",
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
@@ -193,8 +193,8 @@
       "highlight": false,
       "features": [
         "Multi-seat commercial licensing for engineering, DFIR & firmware teams",
-        "Air-gapped offline bundle + reproducible SHA-256 & PKCS #7 `PDF Signature Toolkit` provenance packs",
-        "Optional proprietary `Cerotto` v0.6.0 C11 forensic agent-incident & E01 disk workbench add-on",
+        "Air-gapped offline bundle + reproducible SHA-256 & PKCS #7 PDF Signature Toolkit provenance packs",
+        "Optional proprietary Cerotto v0.6.0 C11 forensic agent-incident & E01 disk workbench add-on",
         "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
         "Custom ISA lifters, internal MCP security hardening & engineering retainer"
       ],
@@ -208,42 +208,48 @@
       "badge": "UEFI DUAL-ISO + C64 .D64",
       "name": "Zoe-GEM OS v2.0 & Commodore 64 GEOS64.SYS",
       "status": "Verified: 133/133 E2E + 176/176 UEFI pytest",
-      "summary": "Bare-metal x86_64 UEFI framebuffer (`zoe_gem_fb.c v2.0`, 0 compiler warnings) honoring Gary Kildall and Dorothy McEwen Kildall, paired with 55 unified system units across 6 Suites and a pure-Python 14-opcode MOS 6502 VM verified GEOS64.SYS .D64 release.",
+      "summary": "Bare-metal x86_64 UEFI framebuffer (zoe_gem_fb.c v2.0, 0 compiler warnings) honoring Gary Kildall and Dorothy McEwen Kildall, paired with 55 unified system units across 6 Suites and a pure-Python 14-opcode MOS 6502 VM verified GEOS64.SYS .D64 release.",
       "highlights": [
         "QEMU KVM OVMF verified on standard (95.98 MB) & LTS (109.53 MB) ISOs",
         "Interactive [L]HAL, [F]REF, [E]C64, [N]T2 & [K]9S modals + crimson Zoe emblem",
-        "37,071-step 6502 VM proving VIC-II Colodore 320x200 & 3-voice SID chimes"
+        "37,071-step 6502 VM proving VIC-II Commodore 320x200 & 3-voice SID chimes"
       ],
       "url": "#pro-interactions",
-      "tier_note": "Private core archive | Workstation & commercial distribution via Pro/Team"
+      "tier_note": "Private core archive | Workstation & commercial distribution via Pro/Team",
+      "filter_cat": "os",
+      "thumb": "./assets/zoe-atelier-garden.jpg"
     },
     {
       "category": "Desktop OS & Hardware CAD",
       "badge": "PURE PYTHON STDLIB + PUBLIC CAD KITS",
       "name": "Zoe Frontier OS & Open-Hardware CAD",
       "status": "Verified: 8 Public CAD & Textile Repos Live",
-      "summary": "Zero-dependency Digital Research GEM desktop environment supporting 6-DOF flight dynamics, PETSc/Teamwork domain routing, and public open-hardware CAD assemblies (`zoe-gentle-arm`, `zoe-gentle-stride`, `zoe-binocular-eye`, `zoe-smart-textiles`).",
+      "summary": "Zero-dependency Digital Research GEM desktop environment supporting 6-DOF flight dynamics, PETSc/Teamwork domain routing, and public open-hardware CAD assemblies (zoe-gentle-arm, zoe-gentle-stride, zoe-binocular-eye, zoe-smart-textiles).",
       "highlights": [
         "100% pure Python stdlib core with zero cloud token lock-in",
         "Public parametric OpenSCAD, DXF & STL blueprints ready for fabrication",
         "Seamless handoff to 9-Sister Teamwork council routing"
       ],
       "url": "https://nicholas-michael-kloster.github.io/zoe-gentle-arm/",
-      "tier_note": "Public open CAD on GitHub | Custom CAD & OS retainers in Team tier"
+      "tier_note": "Public open CAD on GitHub | Custom CAD & OS retainers in Team tier",
+      "filter_cat": "os",
+      "thumb": "./assets/zoe-atelier-garden.jpg"
     },
     {
       "category": "Loopback Web Autonomy",
-      "badge": "BRAVE MV3 \u00b7 127.0.0.1:8781",
+      "badge": "BRAVE MV3 · 127.0.0.1:8781",
       "name": "Zoe Native Browser Pilot v1.1",
       "status": "Verified: 12/12 Pilot Tests PASS",
-      "summary": "Zero-Playwright Brave MV3 extension bound strictly to 127.0.0.1:8781 using Zoe's proprietary ambiguity gating (refusing tied or ambiguous matches instead of guessing), ARIA `[role='option']` indexing, and hard Anti-CAPTCHA / OTP / password refusal.",
+      "summary": "Zero-Playwright Brave MV3 extension bound strictly to 127.0.0.1:8781 using Zoe's proprietary ambiguity gating (refusing tied or ambiguous matches instead of guessing), ARIA [role='option'] indexing, and hard Anti-CAPTCHA / OTP / password refusal.",
       "highlights": [
         "Captures tabs cleanly while restricting script injection to http/https",
         "Abstains automatically on flat ties instead of clicking blindly",
         "Zero external cloud telemetry; pairs with local Qwen2.5 or BYO agent"
       ],
       "url": "#talk-to-zoe",
-      "tier_note": "Private OS archive | Workstation & enterprise deployment via Pro/Team"
+      "tier_note": "Private OS archive | Workstation & enterprise deployment via Pro/Team",
+      "filter_cat": "os",
+      "thumb": "./assets/zoe-atelier-garden.jpg"
     },
     {
       "category": "Unified AI Workbench",
@@ -257,27 +263,31 @@
         "40/40 Tier 5 adversarial safety & firewall tests passing"
       ],
       "url": "https://nicholas-michael-kloster.github.io/zoe-frontier-cinema/",
-      "tier_note": "Narrated previews on public Frontier Cinema | Full cockpit via Pro/Team"
+      "tier_note": "Narrated previews on public Frontier Cinema | Full cockpit via Pro/Team",
+      "filter_cat": "os",
+      "thumb": "./assets/zoe-atelier-garden.jpg"
     },
     {
       "category": "Non-Clinical Biomedical Bench",
-      "badge": "STRICTLY NON-CLINICAL \u00b7 SAFECONVERT PUBLIC",
+      "badge": "STRICTLY NON-CLINICAL · SAFECONVERT PUBLIC",
       "name": "9-Tab Neuro-Suite & SafeConvert Workbench",
       "status": "Verified: 196/196 E2E + 77 Cycle 2 Tests",
-      "summary": "Unites all 8 outer-sister biomedical research modules inside a PyQt6 dark/FL-41 workbench for longitudinal MRI delta inspection, CYP450 clash checks, and 48-compound BBB screening alongside public standalone `SafeConvert`.",
+      "summary": "Unites all 8 outer-sister biomedical research modules inside a PyQt6 dark/FL-41 workbench for longitudinal MRI delta inspection, CYP450 clash checks, and 48-compound BBB screening alongside public standalone SafeConvert.",
       "highlights": [
-        "Enforces `advisory_only=True`, `cure_claim=False`, `clinical_action_authorized=False`",
+        "Enforces advisory_only=True, cure_claim=False, clinical_action_authorized=False",
         "36/36 Dark & FL-41 PNGs visually verified + mypy 0 errors",
         "Wet-lab chemical synthesis and IRB/FDA clinical trials strictly required before any medical use"
       ],
       "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
-      "tier_note": "Open Computational Research Only (Never Clinical Software)"
+      "tier_note": "Open Computational Research Only (Never Clinical Software)",
+      "filter_cat": "os",
+      "thumb": "./assets/zoe-atelier-garden.jpg"
     },
     {
       "category": "Mobile & Cross-Platform Companions",
-      "badge": "ANDROID v1.0.0 LIVE \u00b7 $0 CORE / $4.99 STORE",
+      "badge": "ANDROID v1.0.0 LIVE · $0 CORE / $4.99 STORE",
       "name": "Zoe App v1.0.0 (Android & Apple iOS/iPadOS)",
-      "status": "Android v1.0.0 Live ($0 Open Core \u00b7 $4.99 One-Time Store Edition)",
+      "status": "Android v1.0.0 Live ($0 Open Core · $4.99 One-Time Store Edition)",
       "summary": "Chat-first mobile companion launching straight into serene Zoe conversation with a slide-over Capabilities Drawer (Live Guided Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain), floating pill composer, real pixel-seeing POST /api/vision-chat, and 1.4 GB offline Qwen2.5-1.5B.",
       "highlights": [
         "91/91 Android JUnit + 106/106 E2E + 16/16 vision-chat tests verified on Pixel 7",
@@ -285,12 +295,14 @@
         "Deaf/HoH, Blind/Low-Vision, and Kid-Friendly accessibility profiles remain free forever"
       ],
       "url": "#pro-interactions",
-      "tier_note": "$0 Free Open Core Forever | $4.99 One-Time Store Edition (No Subscription)"
+      "tier_note": "$0 Free Open Core Forever | $4.99 One-Time Store Edition (No Subscription)",
+      "filter_cat": "os",
+      "thumb": "./assets/zoe-atelier-garden.jpg"
     }
   ],
   "interaction_tiers": [
     {
-      "name": "Zoe Free / Local Stem",
+      "name": "Zoe Free / Offline",
       "badge": "$0.00 FOREVER",
       "price": "$0",
       "cadence": "In-Browser Gear 1 + Local Workstation Gear 2",
@@ -303,12 +315,12 @@
         "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility profiles free forever",
         "Public SafeConvert, Chalkboard & PDF Signature Toolkit tools"
       ],
-      "cta_label": "Try Free Below (#talk-to-zoe)",
+      "cta_label": "Start Chatting Free",
       "cta_href": "#talk-to-zoe"
     },
     {
-      "name": "Zoe Mobile App \u00b7 Store Edition",
-      "badge": "BUY ONCE \u00b7 NO SUBSCRIPTION",
+      "name": "Zoe Mobile App · Store Edition",
+      "badge": "BUY ONCE · NO SUBSCRIPTION",
       "price": "$4.99",
       "cadence": "one-time purchase on Google Play / App Store (instead of $20/mo)",
       "accent": "teal",
@@ -342,7 +354,7 @@
     },
     {
       "name": "Zoe Frontier / Team Commercial",
-      "badge": "AIR-GAPPED \u00b7 ENTERPRISE",
+      "badge": "AIR-GAPPED · ENTERPRISE",
       "price": "$750-$1,500+",
       "cadence": "per seat / yr (+ Cerotto Forensic Add-On & Custom Retainer)",
       "accent": "gold",
@@ -557,7 +569,7 @@
         392.0,
         493.88
       ],
-      "role": "Ultra-Light Offline Gear-1 Cognitive Stem & Safe-Mode Companion",
+      "role": "Ultra-Light Offline Gear-1 proprietary offline & Safe-Mode Companion",
       "domain": "Zero-Wi-Fi, zero-cloud-token deterministic Gear-1 fallback, local knowledge caching, and calm loopback resilience.",
       "heritage": "1984 IBM PC P31 green phosphor CRT harbor running calmly under half a watt.",
       "commands": [
@@ -930,7 +942,7 @@
       "repo": "6 Public CAD & Craft Hubs",
       "commit": "Public Live Hubs",
       "status": "Zero-Paywall Open Hardware & Craft",
-      "summary": "Public open-hardware CAD kits (`zoe-gentle-arm`, `zoe-gentle-stride`, `zoe-binocular-eye`, `zoe-jewelry-case`), `zoe-smart-textiles` comfort & SIM sockets, and `zoe-creative-6pack` interactive studio (268/268 E2E).",
+      "summary": "Public open-hardware CAD kits (zoe-gentle-arm, zoe-gentle-stride, zoe-binocular-eye, zoe-jewelry-case), zoe-smart-textiles comfort & SIM sockets, and zoe-creative-6pack interactive studio (268/268 E2E).",
       "metrics": [
         {
           "label": "Creative Frontier 8-Pack",
@@ -1015,7 +1027,7 @@
       "tag": "9 Sisters Honeycomb",
       "src": "./assets/nine_sisters_poster.svg",
       "alt": "Official 9 Canonical Zoe Sisters Vector Poster showing Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen",
-      "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets, color palettes, and proprietary cognitive stem profiles.",
+      "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets, color palettes, and proprietary proprietary offline profiles.",
       "pixelated": false,
       "url": "#honeycomb"
     }
@@ -1154,7 +1166,7 @@
       "repo": "Ablation x Zoe (Licensed Core)",
       "commit": "v2.96.0",
       "council": "Lead: Mono | Support: Eliza | Verifier: Zoe + Sage",
-      "summary": "Fuses Ablation's 30+ ISA reverse-engineering engine and GEM Lab desktop with Zoe's proprietary Free-Token Gear-1/Qwen local execution (`ablation zoe`, `ablation doctor`, `ablation gui`, `gem lab --zoe-free`), BYO Anthropic/OpenAI/Gemini/MCP adapters, and complete commercial dual-license attribution.",
+      "summary": "Fuses Ablation's 30+ ISA reverse-engineering engine and GEM Lab desktop with Zoe's proprietary Free-Token Gear-1/Qwen local execution (ablation zoe, ablation doctor, ablation gui, gem lab --zoe-free), BYO Anthropic/OpenAI/Gemini/MCP adapters, and complete commercial dual-license attribution.",
       "url": "#ablation-product"
     },
     {
