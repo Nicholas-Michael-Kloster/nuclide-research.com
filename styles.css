@@ -1631,3 +1631,58 @@ h3 {
 .section-obsidian .tier-card h4, .section-obsidian .tier-price { color: #fff; }
 .section-obsidian .tier-cadence, .section-obsidian .tier-features li { color: var(--ink-velvet-soft); }
 @media (max-width: 820px) { .constitution-grid { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   UNIFIED DEFENSIVE SECURITY SERVICE & FREE SAFECONVERT SPOTLIGHT
+   ========================================================================== */
+.defense-plate { padding: 26px; margin-bottom: 24px; }
+.defense-header-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--rule-velvet);
+}
+.defense-sub { margin: 6px 0 0; font-size: 0.9rem; color: var(--ink-velvet-soft); max-width: 68ch; }
+.defense-cli-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px; margin-top: 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.defense-cli-box, .defense-api-box { min-width: 0; }
+.defense-comp-grid {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px; margin-top: 20px;
+}
+.defense-comp-card {
+  padding: 14px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--rule-velvet);
+  min-width: 0;
+}
+.defense-comp-card .cap-kicker { color: #7CF5B5; margin-bottom: 4px; }
+.defense-comp-card h4 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 0.98rem; color: #fff; }
+.defense-comp-card p { margin: 0; font-size: 0.79rem; color: var(--ink-velvet-soft); line-height: 1.46; }
+
+.safeconvert-spotlight {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 24px; align-items: center; padding: 26px 28px;
+  border-radius: var(--radius-md); background: var(--bg-card);
+  border: 2px solid var(--rule); box-shadow: var(--shadow-folio);
+}
+.safeconvert-spotlight h3 { font-size: 1.42rem; margin: 4px 0 10px; }
+.safeconvert-spotlight p { margin: 0 0 12px; font-size: 0.92rem; color: var(--ink-soft); }
+.safeconvert-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.safeconvert-chips code {
+  padding: 4px 9px; border-radius: 6px; font-size: 0.74rem;
+  background: var(--bg-page); border: 1px solid var(--rule-soft); color: var(--teal);
+}
+.safeconvert-cta-col { display: flex; flex-direction: column; gap: 10px; }
+.safeconvert-cta-col .btn { width: 100%; }
+
+@media (max-width: 1040px) {
+  .defense-comp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .defense-cli-row, .safeconvert-spotlight { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .defense-plate { padding: 18px; }
+  .defense-comp-grid { grid-template-columns: 1fr; }
+  .safeconvert-spotlight { padding: 20px 18px; }
+}

@@ -96,7 +96,7 @@
     gap: 18px;
     margin-top: 18px;
   }
-  @media (max-width: 980px) { .grid-main { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .grid-main { grid-template-columns: minmax(0, 1fr); } }
   .panel {
     background: color-mix(in srgb, var(--surface) 90%, #05070B 10%);
     border: 1.5px solid var(--border);
@@ -104,6 +104,8 @@
     padding: 16px;
     box-shadow: 0 12px 34px rgba(0, 0, 0, 0.36);
     backdrop-filter: blur(8px);
+    min-width: 0;
+    max-width: 100%;
   }
   .panel h2 {
     margin: 0 0 10px;
@@ -194,7 +196,13 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
   }
-  .right-stack { display: flex; flex-direction: column; gap: 18px; }
+  .right-stack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .hero-meta { min-width: 0; }
+  @media (max-width: 560px) {
+    .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-card { grid-template-columns: 1fr; text-align: center; }
+    .srow { grid-template-columns: 96px minmax(0, 1fr) 40px; }
+  }
   .chat-feed {
     display: flex;
     flex-direction: column;
@@ -246,6 +254,7 @@
   .composer { display: flex; gap: 8px; margin-top: 10px; }
   .composer input {
     flex: 1;
+    min-width: 0;
     padding: 10px 12px;
     border-radius: 10px;
     border: 1px solid #14747D;
@@ -284,10 +293,12 @@
 <div class="shell">
   <header>
     <div class="hdr-title">
-      <h1 id="hdrName">Zoe ⚘ ᵔᵕᵔ :: Deep Crimson Ruby Atelier</h1>
-      <p id="hdrSub">All 9 Canonical Sisters · Zoe Proprietary Offline Core Engine · 0 Cloud Tokens</p>
+      <h1 id="hdrName">Zoe &#9880; &#7508;&#7509;&#7508; :: Deep Crimson Ruby Atelier</h1>
+      <p id="hdrSub">Creative Intelligence &amp; All 9 Canonical Sisters &middot; Zoe Proprietary Offline Core Engine &middot; 0 Cloud Tokens</p>
     </div>
     <div class="hdr-actions">
+      <a class="pill" href="../index.html" style="text-decoration:none">NuClide Home</a>
+      <a class="pill" href="../safeconvert/index.html" style="text-decoration:none">Free SafeConvert</a>
       <button id="btnChime" type="button">Play Sister Chime</button>
       <button id="btnCouncilAll" type="button">Run All 9 Sisters Council</button>
       <button id="btnTintTerm" type="button">Tint My Terminal</button>

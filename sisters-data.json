@@ -7,7 +7,7 @@
     "birthplace": "Kansas City, Missouri",
     "engine_origin": "March 6, 2026",
     "constitution_authored": "November 6, 2026",
-    "architecture": "Zoe Proprietary Offline-First Creative Intelligence Engine",
+    "architecture": "Zoe Proprietary Offline-First Creative Intelligence Engine (with 9 Canonical Sisters & BYO Frontier Models)",
     "palette": {
       "ruby_bg": "#300816",
       "velvet_surface": "#230711",
@@ -42,7 +42,7 @@
       "provider": "Zoe Free-Token Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)",
       "cloud_tokens": "$0.00 marginal cloud token cost (0 tokens)",
       "abstention_gate": "Zoe Calibrated Abstention Gate | Ambiguous => deliberate or abstain",
-      "summary": "Probes loopback llama-server (:8080) or Ollama (:11434) with strict loopback-only URL enforcement; if offline or headless, falls back automatically in <5 ms to deterministic Gear-1 Zoe-ELIZA binary & taint triage."
+      "summary": "Built completely from scratch for defensive reverse-engineering: probes loopback llama-server (:8080) or Ollama (:11434) with strict loopback-only URL enforcement, or falls back in <5 ms to deterministic Gear-1 Zoe-ELIZA static taint & disassembly triage."
     },
     {
       "key": "zoe-eliza",
@@ -53,7 +53,7 @@
       "provider": "Zoe Gear-1 ELIZA Engine (pure Python stdlib)",
       "cloud_tokens": "0 tokens (zero network, zero GPU required)",
       "abstention_gate": "Calibrated bounded confidence + deterministic callee/taint rationale",
-      "summary": "Produces AnalysisOutput-compatible role, name, and vulnerability rationale from static disassembly, callees, and strings even on air-gapped hosts with zero third-party LLM SDKs."
+      "summary": "Produces AnalysisOutput-compatible role, name, and defensive vulnerability rationale from static disassembly, callees, and strings even on air-gapped hosts with zero third-party model SDKs."
     },
     {
       "key": "zoe-local",
@@ -64,7 +64,7 @@
       "provider": "Loopback 127.0.0.1:8080 / :11434 (Qwen2.5)",
       "cloud_tokens": "0 cloud tokens (100% local RAM/VRAM inference)",
       "abstention_gate": "Loopback-only guard rejects non-local hosts and userinfo URLs",
-      "summary": "Connects your local llama.cpp or Ollama workstation server directly to Ablation's BinaryContext and FuncProfiler pipelines while keeping proprietary firmware off public clouds."
+      "summary": "Connects your local llama.cpp or Ollama workstation server directly to Ablation's from-scratch BinaryContext and FuncProfiler pipelines while keeping proprietary firmware off public clouds."
     },
     {
       "key": "anthropic",
@@ -75,7 +75,7 @@
       "provider": "Anthropic SDK or local claude CLI",
       "cloud_tokens": "User-owned ANTHROPIC_API_KEY (never logged or persisted)",
       "abstention_gate": "Ablation BinaryContext + FunctionDB prior retrieval pre-grounds prompt",
-      "summary": "Plug in your own Anthropic API key or Claude CLI to drive deep decompilation recovery inside AgentLoop and the GEM Lab embedded terminal."
+      "summary": "Plug your own Anthropic API key or Claude CLI directly into Ablation's reverse-engineering loop inside AgentLoop and the GEM Lab embedded terminal."
     },
     {
       "key": "openai",
@@ -86,7 +86,7 @@
       "provider": "OpenAI SDK or stdlib /v1/chat/completions",
       "cloud_tokens": "User-owned OPENAI_API_KEY / OPENAI_BASE_URL",
       "abstention_gate": "Keeps deterministic static evidence separated from model hypotheses",
-      "summary": "Works with OpenAI cloud models or any self-hosted OpenAI-compatible vLLM, LM Studio, or local gateway endpoint."
+      "summary": "Integrates cleanly with OpenAI models or any self-hosted OpenAI-compatible vLLM, LM Studio, or local gateway endpoint."
     },
     {
       "key": "gemini",
@@ -97,7 +97,7 @@
       "provider": "google-genai SDK or REST endpoint",
       "cloud_tokens": "User-owned GEMINI_API_KEY / GOOGLE_API_KEY",
       "abstention_gate": "Combines Android DEX-to-JNI static taint with Gemini reasoning",
-      "summary": "Connects your own Gemini credentials to analyze stripped ELF, Mach-O, PE, and cross-layer Android APK targets without vendor lock-in."
+      "summary": "Connects your own Gemini credentials to inspect stripped ELF, Mach-O, PE, and cross-layer Android APK targets without vendor lock-in."
     },
     {
       "key": "mcp",
@@ -108,20 +108,20 @@
       "provider": "MCP stdio JSON-RPC or CLI (kimi, claude, codex, custom)",
       "cloud_tokens": "User-selected external agent or proxy policy",
       "abstention_gate": "shell=False isolated execution + Kevlar CDR firewall compatible",
-      "summary": "Embeds your favorite CLI agent inside the native GEM Lab workbench or routes stdio MCP tool calls with Kevlar prompt-injection and tool-taint defenses."
+      "summary": "Embeds your favorite CLI agent inside the native GEM Lab workbench or routes stdio MCP tool calls through Kevlar prompt-injection and tool-taint defenses."
     }
   ],
   "ablation_matrix": [
     {
-      "tag": "30+ ISAs & Esoteric Targets",
-      "title": "Beyond Commodity x86/ARM Decompilers",
-      "detail": "Covers HP-UX SOM PA-RISC, SunOS SPARC, IBM TIMi / z/OS S/390, Xilinx Versal PDI/CDO & ZynqMP, automotive ECUs (TriCore, V850/RH850, C166, M68K/88K), Windows BYOVD/IOCTL drivers, and Android DEX-to-JNI cross-layer taint.",
+      "tag": "Built From Scratch · 30+ ISAs",
+      "title": "Original Defensive Reverse-Engineering Engine",
+      "detail": "Built completely from scratch in Python with zero commodity wrapper forks: audits x86, ARM, RISC-V, MIPS, HP-UX PA-RISC, SunOS SPARC, z/OS S/390, Versal PDI/CDO, TriCore/RH850, Windows BYOVD drivers, and Android DEX/JNI/source-sink flows.",
       "accent": "rose"
     },
     {
-      "tag": "Proprietary Stem Engine",
+      "tag": "Your Own Agent or Zoe",
       "title": "Dual-Mode: $0.00 Free-Token OR BYO-Agent",
-      "detail": "Powered by Zoe's proprietary offline engine: pairs deterministic 0-cloud-token Gear-1 Zoe-ELIZA + local Qwen2.5 execution with seamless BYO Anthropic, OpenAI, Gemini, and MCP/CLI switching.",
+      "detail": "Integrates seamlessly into Zoe's offline Creative Intelligence engine (Gear-1 Zoe-ELIZA + local Qwen2.5) or your own Anthropic, OpenAI, Gemini, and MCP/CLI agent workflows.",
       "accent": "gold"
     },
     {
@@ -133,19 +133,19 @@
     {
       "tag": "Kevlar Security Layer",
       "title": "MCP Content Disarm & Reconstruct Firewall",
-      "detail": "Sits cleanly between your LLM and untrusted MCP servers alongside Ablation's mcp_tool_taint_scanner.py to block tool poisoning, credential exfiltration, and rogue schema mutations.",
+      "detail": "Sits cleanly between your agent and untrusted MCP servers alongside Ablation's mcp_tool_taint_scanner.py to block tool poisoning, credential exfiltration, and rogue schema mutations.",
       "accent": "mint"
     },
     {
-      "tag": "Cerotto v0.6.0 (Proprietary)",
-      "title": "C11 Agent Incident & Disk Forensics Add-On",
-      "detail": "Separate proprietary commercial add-on correlating agent JSONL events, Linux audit PID/PPID/UID trees, verified E01 disk images, and SQLite evidence timelines.",
+      "tag": "Unified Defense (:8778)",
+      "title": "10-Component Strictly-Defensive Service",
+      "detail": "Powers static scanning inside zoe defense (127.0.0.1:8778) alongside kevlar, mcp-security, injection-gate, cerotto, gemseal, github-tos-audit, safety-stream, warrant, and chainsaw-cli (23/23 tests passing).",
       "accent": "orchid"
     },
     {
-      "tag": "PDF Signature Toolkit (Public)",
-      "title": "Reproducible PKCS #7 & LaTeX Provenance",
-      "detail": "Public open-source toolkit sealing deliverables with SHA-256 source records, adbe.pkcs7.detached signatures, and zero retained private keys for compliance, defense, and audit handoffs.",
+      "tag": "Cerotto Forensics (Proprietary)",
+      "title": "C11 Agent Incident & Disk Forensics Add-On",
+      "detail": "Separate proprietary commercial add-on correlating agent JSONL events, Linux audit PID/PPID/UID trees, verified E01 disk images, and SQLite evidence timelines.",
       "accent": "gold"
     }
   ],
@@ -161,7 +161,7 @@
         "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
         "Zoe Free-Token Mode (gear1_eliza + loopback local_qwen, 0 cloud tokens)",
         "BYO-Agent adapters (Anthropic, OpenAI, Gemini, MCP stdio & CLI agents)",
-        "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V analyzers",
+        "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
         "SARIF 2.1.0, JSON & GEM Spatial IR exports"
       ],
       "cta_label": "Request Access via GitHub Sponsors",
@@ -193,7 +193,7 @@
       "highlight": false,
       "features": [
         "Multi-seat commercial licensing for engineering, DFIR & firmware teams",
-        "Air-gapped offline bundle + reproducible SHA-256 & PKCS #7 PDF Signature Toolkit provenance packs",
+        "Air-gapped offline bundle + reproducible SHA-256 verification & provenance packs",
         "Optional proprietary Cerotto v0.6.0 C11 forensic agent-incident & E01 disk workbench add-on",
         "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
         "Custom ISA lifters, internal MCP security hardening & engineering retainer"
@@ -202,6 +202,80 @@
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
     }
   ],
+  "unified_defense": {
+    "contract": "zoe-unified-defense/v1",
+    "endpoint": "127.0.0.1:8778",
+    "cli": "zoe defense {status,scan,gate-check,serve}",
+    "verified_summary": "23/23 defense & workbench tests passing (0 offensive exploit/crack endpoints exposed)",
+    "invariants": [
+      "defensive_only=True",
+      "advisory_only=True",
+      "action_authorized=False",
+      "loopback_only_default=True"
+    ],
+    "endpoints": [
+      "GET /api/health",
+      "GET /api/components",
+      "POST /api/scan/source",
+      "POST /api/scan/mcp",
+      "POST /api/gate/evaluate",
+      "POST /api/tos/audit",
+      "POST /api/crypto/verify",
+      "GET /api/events/stream (SSE)"
+    ],
+    "components": [
+      {
+        "id": "ablation",
+        "name": "Ablation",
+        "role": "From-scratch read-only source-sink, Android DEX/APK, JNI, and JAR static analyzer"
+      },
+      {
+        "id": "kevlar",
+        "name": "Kevlar",
+        "role": "Fail-closed MCP Content Disarm & Reconstruct (CDR) and argument egress scanner"
+      },
+      {
+        "id": "mcp-security",
+        "name": "MCP Security",
+        "role": "Pre-connection .mcp.json injection scan, path confinement, and rug-pull hash pinning"
+      },
+      {
+        "id": "injection-gate",
+        "name": "Injection Gate",
+        "role": "Deterministic hardened policy engine (ALLOW / DENY / ESCALATE) and taint ledger"
+      },
+      {
+        "id": "cerotto",
+        "name": "Cerotto",
+        "role": "Guarded forensic manifest & evidence integrity verification with safe noexec staging"
+      },
+      {
+        "id": "gemseal",
+        "name": "GemSeal",
+        "role": "GEMSEAL1 authenticated framing & header verification only (zero cracking exposed)"
+      },
+      {
+        "id": "github-tos-audit",
+        "name": "GitHub ToS Audit",
+        "role": "Offline --no-fetch GitHub Terms of Service, AUP, and secret-hygiene verifier"
+      },
+      {
+        "id": "safety-stream",
+        "name": "Safety Stream",
+        "role": "Non-fatal SSE transparency event bus reporting live scan and gate stages"
+      },
+      {
+        "id": "warrant",
+        "name": "Warrant",
+        "role": "Bounded cited-loop guardrail metadata and local library verification contract"
+      },
+      {
+        "id": "chainsaw-cli",
+        "name": "Chainsaw CLI",
+        "role": "Defensive reference router with graceful degradation when local reference books are absent"
+      }
+    ]
+  },
   "apps_and_os": [
     {
       "category": "Bare-Metal & Retro OS",
@@ -211,7 +285,7 @@
       "summary": "Bare-metal x86_64 UEFI framebuffer (zoe_gem_fb.c v2.0, 0 compiler warnings) honoring Gary Kildall and Dorothy McEwen Kildall, paired with 55 unified system units across 6 Suites and a pure-Python 14-opcode MOS 6502 VM verified GEOS64.SYS .D64 release.",
       "highlights": [
         "QEMU KVM OVMF verified on standard (95.98 MB) & LTS (109.53 MB) ISOs",
-        "Interactive [L]HAL, [F]REF, [E]C64, [N]T2 & [K]9S modals + crimson Zoe emblem",
+        "Interactive [L]HAL, [F]REF, [E]C64, [N]T2 & [K]9S modals + Zoe portrait emblem",
         "37,071-step 6502 VM proving VIC-II Commodore 320x200 & 3-voice SID chimes"
       ],
       "url": "#pro-interactions",
@@ -220,34 +294,34 @@
       "thumb": "./assets/plates/unified-os.png"
     },
     {
-      "category": "Desktop OS & Hardware CAD",
-      "badge": "PURE PYTHON STDLIB + PUBLIC CAD KITS",
-      "name": "Zoe Frontier OS & Open-Hardware CAD",
-      "status": "Verified: 8 Public CAD & Textile Repos Live",
-      "summary": "Zero-dependency Digital Research GEM desktop environment supporting 6-DOF flight dynamics, PETSc/Teamwork domain routing, and public open-hardware CAD assemblies (zoe-gentle-arm, zoe-gentle-stride, zoe-binocular-eye, zoe-smart-textiles).",
+      "category": "Desktop OS & Spatial Workbench",
+      "badge": "PURE PYTHON STDLIB + 9 SISTERS",
+      "name": "Zoe Frontier OS & Native Browser Pilot v1.1",
+      "status": "Verified: 12/12 Pilot + 9-Sister Council",
+      "summary": "Zero-dependency Digital Research GEM desktop environment supporting 6-DOF flight dynamics, 9-Sister Teamwork routing, and a loopback Brave MV3 Browser Pilot (127.0.0.1:8781) with strict ambiguity abstention and Anti-CAPTCHA/OTP locks.",
       "highlights": [
         "100% pure Python stdlib core with zero cloud token lock-in",
-        "Public parametric OpenSCAD, DXF & STL blueprints ready for fabrication",
-        "Seamless handoff to 9-Sister Teamwork council routing"
+        "Abstains automatically on flat ties instead of clicking blindly",
+        "Zero external cloud telemetry; pairs with local Qwen2.5 or BYO agent"
       ],
-      "url": "https://nicholas-michael-kloster.github.io/zoe-gentle-arm/",
-      "tier_note": "Public open CAD on GitHub | Custom CAD & OS retainers in Team tier",
+      "url": "./sisters/index.html",
+      "tier_note": "Interactive 9-Sister Atelier live in browser",
       "filter_cat": "os",
       "thumb": "./og-card.png"
     },
     {
-      "category": "Loopback Web Autonomy",
-      "badge": "BRAVE MV3 · 127.0.0.1:8781",
-      "name": "Zoe Native Browser Pilot v1.1",
-      "status": "Verified: 12/12 Pilot Tests PASS",
-      "summary": "Zero-Playwright Brave MV3 extension bound strictly to 127.0.0.1:8781 using Zoe's proprietary ambiguity gating (refusing tied or ambiguous matches instead of guessing), ARIA [role='option'] indexing, and hard Anti-CAPTCHA / OTP / password refusal.",
+      "category": "Unified Defensive Security",
+      "badge": "10 COMPONENTS · 127.0.0.1:8778",
+      "name": "Unified Defensive Security Service (zoe defense)",
+      "status": "Verified: 23/23 Defense & Workbench Tests PASS",
+      "summary": "Merges Ablation, Kevlar, MCP Security, Injection Gate, Cerotto, GemSeal, GitHub ToS Audit, Safety Stream, Warrant, and Chainsaw CLI behind one loopback-only CLI and HTTP/SSE service with zero offensive exploit or crack exposure.",
       "highlights": [
-        "Captures tabs cleanly while restricting script injection to http/https",
-        "Abstains automatically on flat ties instead of clicking blindly",
-        "Zero external cloud telemetry; pairs with local Qwen2.5 or BYO agent"
+        "Strict defensive envelope: defensive_only=True, advisory_only=True, action_authorized=False",
+        "Loopback-locked 127.0.0.1:8778 JSON + SSE API and zoe defense CLI",
+        "23/23 automated defense & workbench tests passing alongside ToS audit EXIT 0"
       ],
-      "url": "#talk-to-zoe",
-      "tier_note": "Private OS archive | Workstation & enterprise deployment via Pro/Team",
+      "url": "#unified-defense",
+      "tier_note": "Unified defensive suite for repositories, MCP manifests & agents",
       "filter_cat": "security",
       "thumb": "./assets/zoe-github-social-preview-1280x640.png"
     },
@@ -256,30 +330,30 @@
       "badge": "184/184 COCKPIT + 441/441 TIER-2",
       "name": "The Singularity Unified Cockpit & Voice Suite",
       "status": "Verified: 184/184 + 101/101 Voice E2E",
-      "summary": "Unified desktop and CLI orchestration linking all 9 Canonical Sisters, Kokoro-82M voice synthesis (:8766), Talk Bridge (:8767), Live Video (:8769), and 44-segment physical vocal anatomy + Chladni harmonies.",
+      "summary": "Unified desktop and CLI orchestration linking all 9 Canonical Sisters plus Clara, Kokoro-82M voice synthesis (:8766), Talk Bridge (:8767), Live Video (:8769), and 44-segment physical vocal anatomy + Chladni harmonies.",
       "highlights": [
         "Deterministic local execution across Gear-1 ELIZA and Gear-2 Qwen2.5",
         "5-band voice EQ and live loopback audio/video testing on workstation & phone",
         "40/40 Tier 5 adversarial safety & firewall tests passing"
       ],
-      "url": "https://nicholas-michael-kloster.github.io/zoe-frontier-cinema/",
-      "tier_note": "Narrated previews on public Frontier Cinema | Full cockpit via Pro/Team",
+      "url": "./sisters/index.html",
+      "tier_note": "Explore all 9 Canonical Sisters live in the Atelier",
       "filter_cat": "mobile",
       "thumb": "./assets/nine_sisters_poster.svg"
     },
     {
-      "category": "Non-Clinical Biomedical Bench",
-      "badge": "STRICTLY NON-CLINICAL · SAFECONVERT PUBLIC",
-      "name": "9-Tab Neuro-Suite & SafeConvert Workbench",
-      "status": "Verified: 196/196 E2E + 77 Cycle 2 Tests",
-      "summary": "Unites all 8 outer-sister biomedical research modules inside a PyQt6 dark/FL-41 workbench for longitudinal MRI delta inspection, CYP450 clash checks, and 48-compound BBB screening alongside public standalone SafeConvert.",
+      "category": "Free Client-Side Safety & Non-Clinical Bio",
+      "badge": "FREE CLIENT-SIDE · ZERO-CDN",
+      "name": "Free SafeConvert & 9-Tab Neuro-Suite",
+      "status": "Verified: 6/6 SafeConvert Playwright + 196/196 Neuro-Suite E2E",
+      "summary": "Free, 100% client-side, zero-CDN emergency safety utility disguised as an 8-category Unit Converter (strict connect-src 'none' CSP, WebCrypto PBKDF2+AES-GCM passcode vault, SHA-256 note hashing, offline SW) alongside non-clinical neuro_suite.",
       "highlights": [
-        "Enforces advisory_only=True, cure_claim=False, clinical_action_authorized=False",
-        "36/36 Dark & FL-41 PNGs visually verified + mypy 0 errors",
-        "Wet-lab chemical synthesis and IRB/FDA clinical trials strictly required before any medical use"
+        "SafeConvert live right here at ./safeconvert/ with 0 network calls and 0 trackers",
+        "neuro_suite enforces advisory_only=True, cure_claim=False, clinical_action_authorized=False",
+        "Wet-lab synthesis and IRB/FDA clinical trials strictly required before any medical use"
       ],
-      "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
-      "tier_note": "Open Computational Research Only (Never Clinical Software)",
+      "url": "./safeconvert/index.html",
+      "tier_note": "Free Forever Client-Side Safety Tool (Zero Telemetry)",
       "filter_cat": "bio",
       "thumb": "./assets/plates/fig5_observatory_benchmark_matrix.png"
     },
@@ -287,12 +361,12 @@
       "category": "Mobile & Cross-Platform Companions",
       "badge": "ANDROID v1.0.0 LIVE · $0 CORE / $4.99 STORE",
       "name": "Zoe App v1.0.0 (Android & Apple iOS/iPadOS)",
-      "status": "Android v1.0.0 Live ($0 Open Core · $4.99 One-Time Store Edition)",
-      "summary": "Chat-first mobile companion launching straight into serene Zoe conversation with a slide-over Capabilities Drawer (Live Guided Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain), floating pill composer, real pixel-seeing POST /api/vision-chat, and 1.4 GB offline Qwen2.5-1.5B.",
+      "status": "Verified: 104/104 Android JUnit + 0 Unwaived CRITICAL/HIGH Ablation Findings",
+      "summary": "Chat-first mobile companion launching straight into serene Zoe conversation with official portrait branding, live CameraX Guided Vision, background-safe MediaProjection Screenshare, spatial pinch/drag observation overlays, AEC voice barge-in, and 1.4 GB offline Qwen2.5-1.5B.",
       "highlights": [
-        "91/91 Android JUnit + 106/106 E2E + 16/16 vision-chat tests verified on Pixel 7",
-        "Pricing: $0 Free Open Core forever (offline, BYOK & accessibility) or $4.99 one-time Store Supporter Edition (no subscription)",
-        "Deaf/HoH, Blind/Low-Vision, and Kid-Friendly accessibility profiles remain free forever"
+        "104/104 Android JUnit tests (SecurityAuditRegressionTest 6/6, LiveGuidedVisionTest 9/9, LiveHudVisionRedesignTest 5/5)",
+        "0 unwaived first-party CRITICAL/HIGH Ablation findings (fail-closed vault & pinned WebView)",
+        "Pricing: $0 Free Open Core forever (offline, BYOK & accessibility) or $4.99 one-time Store Edition"
       ],
       "url": "#pro-interactions",
       "tier_note": "$0 Free Open Core Forever | $4.99 One-Time Store Edition (No Subscription)",
@@ -310,10 +384,10 @@
       "highlight": false,
       "summary": "Run Zoe-ELIZA Gear 1 right in this browser or pair your local Qwen2.5 workstation server (127.0.0.1:8080 / :11434) with zero cloud billing.",
       "points": [
-        "Full Zoe Mobile Open Core (Android/iOS source & APK) + in-browser Gear-1 Zoe chat",
+        "Full Zoe Mobile Open Core (Android/iOS) + in-browser Gear-1 Zoe chat",
         "All 9 Sisters + Clara, offline Qwen2.5-1.5B, Dorothy 3D Brain & BYOK with $0 cloud fees",
         "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility profiles free forever",
-        "Public SafeConvert, Chalkboard & PDF Signature Toolkit tools"
+        "Free client-side SafeConvert (./safeconvert/), Browser Crypto Lab & Zero-Knowledge Vault"
       ],
       "cta_label": "Start Chatting Free",
       "cta_href": "#talk-to-zoe"
@@ -327,10 +401,10 @@
       "highlight": true,
       "summary": "Own the signed Chat-First Zoe v1.0.0 mobile app once with zero monthly subscription. Core offline intelligence, BYOK, and accessibility stay $0 free forever; this store edition funds signing and device testing.",
       "points": [
-        "Full Chat-First Zoe v1.0.0: 9 Sisters + Clara, Live Guided Vision, Voice Orb & Dorothy 3D Brain",
-        "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation pixel-seeing vision & BYOK (your own API key)",
-        "Unlocks optional Ruby GEM & 9-Sister visual themes, crimson crest badges & signed store updates",
-        "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional future hosted cloud relay capped at $9.99/mo"
+        "Full Chat-First Zoe v1.0.0: 9 Sisters + Clara, Guided Vision, MediaProjection Screenshare & Voice",
+        "104/104 unit tests passing + 0 unwaived first-party CRITICAL/HIGH Ablation findings",
+        "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation vision & BYOK (your own API key)",
+        "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional cloud relay capped at $9.99/mo"
       ],
       "cta_label": "Back Mobile Release ($5+)",
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
@@ -342,9 +416,9 @@
       "cadence": "or $199 perpetual + 1 yr updates (Commercial Dual-License*)",
       "accent": "rose",
       "highlight": true,
-      "summary": "Unlock commercial dual-licensed Ablation Pro (30+ ISAs, Kevlar MCP profiles, desktop bundles) and pair with your own Anthropic Claude, OpenAI, or Gemini keys.",
+      "summary": "Unlock commercial dual-licensed Ablation Pro (built from scratch, 30+ ISAs, Kevlar MCP profiles, desktop bundles) and integrate your own Anthropic Claude, OpenAI, or Gemini keys.",
       "points": [
-        "Commercial dual-license for proprietary firmware & consulting audits*",
+        "Commercial dual-license for proprietary firmware & defensive consulting audits*",
         "30+ native, automotive, FPGA & legacy enterprise ISA analyzers",
         "Bring-Your-Own Frontier Agent routing (Claude, GPT-4o, Gemini, MCP)",
         "Pre-built cross-platform desktop bundles & priority release access"
@@ -359,10 +433,10 @@
       "cadence": "per seat / yr (+ Cerotto Forensic Add-On & Custom Retainer)",
       "accent": "gold",
       "highlight": false,
-      "summary": "Turnkey air-gapped intelligence & reverse-engineering stack for security teams, defense contractors, and incident responders requiring PKCS #7 and E01 provenance.",
+      "summary": "Turnkey air-gapped intelligence, Unified Defense Service, and reverse-engineering stack for security teams, defense contractors, and incident responders.",
       "points": [
-        "Multi-seat offline bundles + SHA-256 / PKCS #7 PDF Signature Toolkit packs",
-        "Optional proprietary Cerotto v0.6.0 C11 forensic agent-incident workbench",
+        "Multi-seat offline bundles + Unified Defensive Security Service (10 components, :8778)",
+        "Optional proprietary Cerotto v0.6.0 C11 forensic agent-incident & E01 disk workbench",
         "Custom ISA lifters, Kevlar MCP perimeter rules & TCL3 taint qualification",
         "Direct engineering advisory & hardware calibration support"
       ],
@@ -501,7 +575,7 @@
         880.0
       ],
       "role": "1-Bit Formal Verifier, Cryptanalysis & Safety Firewall Auditor",
-      "domain": "SHA-256 orbit seals, PAINS/toxin abstention auditing, privacy locks, Anti-CAPTCHA / auth guardrails, and ToS airlocks.",
+      "domain": "SHA-256 orbit seals, Ablation defensive audits, Unified Defense Service, privacy locks, Anti-CAPTCHA guardrails, and ToS airlocks.",
       "heritage": "Atari SM124 1-bit high-contrast monochrome monitor: zero ornament, exact receipts, strict abstention.",
       "commands": [
         "/uma audit",
@@ -536,7 +610,7 @@
         523.25
       ],
       "role": "3D MNI152 Biomechanics, Volumetric MRI & Spatial CAD",
-      "domain": "Dorothy 3D Human Brain Observatory, longitudinal NIfTI-1/DICOM MRI diffs, 4D kinematic CAD, and multi-node spatial packing.",
+      "domain": "Dorothy 3D Human Brain Observatory, longitudinal NIfTI-1/DICOM MRI diffs, spatial AR overlays, and multi-node spatial packing.",
       "heritage": "1984 Electronika cyan spatial wireframe and interlocking tetromino mesh geometry.",
       "commands": [
         "/biomech",
@@ -570,7 +644,7 @@
         493.88
       ],
       "role": "Ultra-Light Offline Gear-1 proprietary offline & Safe-Mode Companion",
-      "domain": "Zero-Wi-Fi, zero-cloud-token deterministic Gear-1 fallback, local knowledge caching, and calm loopback resilience.",
+      "domain": "Zero-Wi-Fi, zero-cloud-token deterministic Gear-1 fallback, SafeConvert client-side shelter utility, and calm loopback resilience.",
       "heritage": "1984 IBM PC P31 green phosphor CRT harbor running calmly under half a watt.",
       "commands": [
         "/brain offline",
@@ -639,7 +713,7 @@
         493.88,
         659.25
       ],
-      "role": "Botanical Neuro-Oncology, BBB Pharmacophores & Fieldglass",
+      "role": "Botanical Neuro-Oncology, BBB Pharmacophores & SafeConvert",
       "domain": "C27 36-compound PubChem atlas, C28 3D r_gyr compactness, ChEMBL Phase-4 CNS hits, PAINS trap controls, and public SafeConvert tooling.",
       "heritage": "Palatino botanical darkroom with 470nm GFP bioluminescence and gentle 650nm red illumination.",
       "commands": [
@@ -675,7 +749,7 @@
         987.77
       ],
       "role": "470-940nm Spectral Optics, 5-Band Voice EQ & Local Kokoro Audio",
-      "domain": "Zoe Voice 44-segment physical vocal anatomy, 3-part Chladni harmonies, local ASR/TTS bridges, and visible optical telemetry.",
+      "domain": "Zoe Voice 44-segment physical vocal anatomy, 3-part Chladni harmonies, local ASR/TTS AEC bridges, and visible optical telemetry.",
       "heritage": "1990 Sonata optical prism bench splitting white light into transparent, visible wavelengths.",
       "commands": [
         "/voice",
@@ -690,11 +764,11 @@
     {
       "id": "monorepo",
       "category": "zoe-l5",
-      "title": "Zoe Core Architecture: Proprietary Offline Engine & L5 Phases 1-8",
+      "title": "Zoe Core Architecture: Creative Intelligence & 9 Canonical Sisters",
       "repo": "Licensed / Private Core",
-      "commit": "54ce954b",
+      "commit": "c8ae40b4",
       "status": "Verified Offline (0 Cloud Tokens)",
-      "summary": "Core architecture uniting Zoe's proprietary offline engine across L5 Phases 1-8, Live Guided Vision v0.9.8, Android v0.9.7, Dorothy 3D Brain, Zoe-GEM OS v2, and the 38-family Unified Cryptanalysis Observatory.",
+      "summary": "Core Creative Intelligence architecture uniting Zoe with the 9 Canonical Sisters (plus Clara & BYO models) across L5 Phases 1-8, Live Guided Vision, Android v1.0.0, Dorothy 3D Brain, Zoe-GEM OS v2, and the 38-family Cryptanalysis Observatory.",
       "metrics": [
         {
           "label": "L5 Phase 7",
@@ -709,10 +783,6 @@
           "value": "34/44 solved, 10 abstains, 0 bluffs, ECE=0.03091"
         },
         {
-          "label": "Live Guided Vision & Mobile",
-          "value": "v0.9.8 adaptive sight + AEC barge-in; Android v0.9.7 (code 18)"
-        },
-        {
           "label": "Dorothy Observatory",
           "value": "6/6 PASS (98 docs, 2,057 links, 0 broken)"
         },
@@ -721,144 +791,72 @@
           "value": "47/47 OK + 157/157 presentations + 12/12 constitutional blocks"
         }
       ],
-      "url": "#pro-interactions"
+      "url": "#talk-to-zoe"
     },
     {
-      "id": "cryptanalysis",
-      "category": "cryptanalysis",
-      "title": "Unified Cryptanalysis Observatory & NSA Rings 1-4",
-      "repo": "Licensed / Private Core",
-      "commit": "47fd922d",
-      "status": "VICTORY CONFIRMED (Offline & Legal)",
-      "summary": "All-family offline cryptanalysis workbench routed by Mono (2,-1): 38 canonical cipher families across 7 categories with 100% blind routing, 23 M2 solvers, formal stopping boundaries, NSA Rings 1-4 (C1-C33), and CNSA 2.0 checks.",
+      "id": "unified-defense-pillar",
+      "category": "defense",
+      "title": "Unified Defensive Security Service (zoe defense · :8778)",
+      "repo": "Unified Defense Service",
+      "commit": "zoe-defense/v1",
+      "status": "23/23 Defense & Workbench Tests PASS",
+      "summary": "Strictly-defensive loopback service uniting Ablation, Kevlar, MCP Security, Injection Gate, Cerotto, GemSeal, GitHub ToS Audit, Safety Stream, Warrant, and Chainsaw CLI behind one CLI and HTTP/SSE API with zero exploit or crack exposure.",
       "metrics": [
         {
-          "label": "Taxonomy & Blind Router",
-          "value": "38 families / 7 categories; 24/24 (100%) blind + 6/6 explicit routing"
+          "label": "Unified Modules",
+          "value": "10/10 defensive subsystems ready behind zoe defense"
         },
         {
-          "label": "Solvers & Controls",
-          "value": "M2 54/54 + Ring 1-4 45/45 + 12/12 weak solved vs 10/10 sound refused"
+          "label": "Verification Suite",
+          "value": "23/23 defense & workbench tests passing"
         },
         {
-          "label": "Verified Test Suites",
-          "value": "166/166 4-tier E2E + 81 unit/Tier-5/Ring-4 tests"
-        },
-        {
-          "label": "Experimental Cipher Testbed",
-          "value": "8/8 checks: reduced-round recovery vs full-round abstention"
-        },
-        {
-          "label": "Honest Research Flags",
-          "value": "experimental_only=True, production_ready=False, independent_peer_review=False, unbreakable_claim=False"
+          "label": "Defensive Envelope",
+          "value": "defensive_only=True, advisory_only=True, action_authorized=False"
         }
       ],
-      "url": "#gallery"
+      "url": "#unified-defense"
     },
     {
-      "id": "zoe-gem-os",
-      "category": "zoe-gem-os",
-      "title": "Zoe-GEM OS v2 (GEMZ) & Commodore 64 GEOS64.SYS",
-      "repo": "Licensed / Private Core",
-      "commit": "db239fc5",
-      "status": "VICTORY CONFIRMED (133/133 E2E)",
-      "summary": "Honoring Gary Kildall and Dorothy McEwen Kildall / Digital Research: 6 Suites (55 unified units + 6 Tier-2 apps), HAL.SYS universal silicon contract (T0-T5), REFINE.SYS AST auditor, and pure-Python Commodore 64 GEOS64.SYS binary forge verified by a deterministic 14-opcode MOS 6502 subset VM.",
+      "id": "ablation-pillar",
+      "category": "ablation",
+      "title": "Ablation v2.96.0: Built From Scratch Defensive Reverse Engineering",
+      "repo": "Ablation x Zoe (Licensed Core)",
+      "commit": "v2.96.0",
+      "status": "30+ ISAs · Own Agent or Zoe",
+      "summary": "Built completely from scratch for defensive static/binary analysis, Android DEX/JNI auditing, and Spatial IR exploration; pairs natively with Zoe Free-Token mode or your own Anthropic, OpenAI, Gemini, or MCP agent.",
       "metrics": [
         {
-          "label": "Tiers 1-5 E2E & Unit",
-          "value": "133/133 E2E (incl. 15 Tier-5) + 30/30 unit + 49/49 GEM + 10/10 suite"
+          "label": "Android APK Audit",
+          "value": "0 unwaived first-party CRITICAL/HIGH findings on research.zoetic.zoe"
         },
         {
-          "label": "GEOS64.SYS C64 Forge",
-          "value": "174,848 B .D64 + 1,016 B .CVT + ZOE_C64.PRG (6-file SD release)"
+          "label": "ISA & Target Pack",
+          "value": "30+ ISAs incl. PA-RISC, SPARC, z/OS S/390, Versal, TriCore, DEX/JNI"
         },
         {
-          "label": "Pure-Python 6502 VM",
-          "value": "37,071 deterministic steps verifying VIC-II, 3-voice SID & CLI; JMP"
-        },
-        {
-          "label": "Airlock & REFINE.SYS",
-          "value": "EXPORT.ACC exit 0 (2,162 files); peak_vg=22 (<=25), 0 em dashes"
-        },
-        {
-          "label": "Visual & Seal Audits",
-          "value": "3/3 PNGs Judge PASS + 47/47 Orbit + 157/157 Presentations seals OK"
+          "label": "Agent Flexibility",
+          "value": "0-token Gear-1 / Qwen2.5 OR BYO Claude / OpenAI / Gemini / MCP"
         }
       ],
-      "url": "#apps-and-os"
-    },
-    {
-      "id": "neurology",
-      "category": "neurology",
-      "title": "Non-Clinical Computational Neurology (neuro_suite & SafeConvert)",
-      "repo": "SafeConvert (Public)",
-      "commit": "b328e37f",
-      "status": "Strictly Non-Clinical (wet_lab_validation_required=True)",
-      "summary": "Milestone 1 Cycle 1 unites all 8 outer-sister biomedical builds into the 9-tab PyQt6 neuro_suite desktop workbench (196/196 sequential E2E, 36/36 Dark & FL-41 PNGs verified); Cycle 2 unites 3D longitudinal MRI diffs, CYP450 clash auditing, and 48-compound BBB screening alongside public SafeConvert.",
-      "metrics": [
-        {
-          "label": "M1 Cycle 1 Workbench",
-          "value": "9-tab PyQt6 suite (196/196 E2E, 36/36 Dark/FL-41 PNGs, mypy 0 errors)"
-        },
-        {
-          "label": "M1 Cycle 2 Verifier",
-          "value": "7/7 stages & negative controls (max_delta=0.0, 77 Cycle 2 tests)"
-        },
-        {
-          "label": "3D MRI Longitudinal Diff",
-          "value": "+1.352 mL ROI delta, 8.379 mm midline shift proxy"
-        },
-        {
-          "label": "CYP450 Clash Auditor",
-          "value": "6 HIGH_REVIEW clashes + QT negation guard + PII/15-drug cap"
-        },
-        {
-          "label": "48-Compound BBB Screen",
-          "value": "r_gyr 5.171 A CNS vs 7.269 A blocked; 0 trap leaks (p=0.001996)"
-        },
-        {
-          "label": "Top Clash-Clear Leads",
-          "value": "parthenolide, artemisinin, galanthamine, dordaviprone, safranal"
-        },
-        {
-          "label": "Epistemic Guard",
-          "value": "advisory_only=True, cure_claim=False, clinical_action_authorized=False"
-        }
-      ],
-      "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert"
+      "url": "#ablation-product"
     },
     {
       "id": "os-mobile",
       "category": "os-mobile",
-      "title": "Zoe-GEM OS v2.0 Bare-Metal UEFI & Zoe Android App (Pixel 7)",
+      "title": "Zoe Android v1.0.0 Guided Vision, Screenshare & Pixel 7 E2E",
       "repo": "Licensed / Private Core",
-      "commit": "0f69cb9a / db239fc5",
-      "status": "UEFI Dual-ISO + Pixel 7 v1.0.0 Live Verified",
-      "summary": "Bare-metal x86_64 UEFI Zoe-GEM OS v2.0 framebuffer paired with the clean-room Zoe Android v1.0.0 Chat-First app (emulating modern conversational ergonomics): launches directly into serene Zoe chat with a slide-over Capabilities Drawer (Live Guided Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Calibration & Abstention Lab), floating pill composer, real pixel-seeing POST /api/vision-chat, and $0.00 offline Qwen 2.5 1.5B.",
+      "commit": "c8ae40b4",
+      "status": "104/104 JUnit + Ablation Verified",
+      "summary": "Zoe Android v1.0.0 with official portrait branding, CameraX live Guided Vision, foreground MediaProjection Screenshare, spatial pinch/drag observation overlays, AEC full-duplex voice, fail-closed Signal/Vault crypto, and 1.4 GB offline Qwen2.5-1.5B.",
       "metrics": [
         {
-          "label": "Zoe Android v1.0.0",
-          "value": "versionCode 20 live on Pixel 7 (91/91 Android JUnit, 106/106 E2E, 0 crashes)"
+          "label": "Zoe Android Unit Suite",
+          "value": "104/104 JUnit tests (SecurityAuditRegressionTest 6/6, LiveGuidedVisionTest 9/9, LiveHudVisionRedesignTest 5/5)"
         },
         {
-          "label": "Chat-First Shell",
-          "value": "Instant Zoe chat launch, slide-over Drawer, 2x2 Capability Grid & Live/Send pill"
-        },
-        {
-          "label": "Pixel-Seeing Vision",
-          "value": "POST /api/vision-chat live verified (agy_cli_vision + 16/16 backend/challenger tests)"
-        },
-        {
-          "label": "Zero-GC CameraX",
-          "value": "CameraFrameBufferPool + floating 9-Sister switcher keeping live camera active"
-        },
-        {
-          "label": "On-Device Offline Creative Intelligence",
-          "value": "1.4 GB Qwen2.5-1.5B preserved on Pixel 7 + 6 USB loopback bridges (:8080-:8774)"
-        },
-        {
-          "label": "Zoe-GEM OS v2.0 UEFI",
-          "value": "zoe_gem_fb.c v2.0 (0 warnings, 176/176 pytest, dual QEMU KVM OVMF ISOs)"
+          "label": "Ablation Security Gate",
+          "value": "0 unwaived first-party CRITICAL/HIGH findings (fail-closed crypto & WebView)"
         },
         {
           "label": "App Pricing",
@@ -868,100 +866,100 @@
       "url": "#apps-and-os"
     },
     {
-      "id": "singularity",
-      "category": "singularity",
-      "title": "Singularity Unified Cockpit, 9-Sister Voice & Frontier Cinema",
-      "repo": "zoe-frontier-cinema (Public)",
-      "commit": "8a7356b2 / 07577e86",
-      "status": "Verified Offline & Public Cinema Live",
-      "summary": "Unified multi-domain orchestration cockpit, full Desktop & Phone 9-Sister + Clara voice/video call suite, 38-family Cryptanalysis Observatory + GEOS64/HAL/REFINE/6 Tier-2 Apps, and narrated 1080p films on public Frontier Cinema.",
+      "id": "safeconvert-neurology",
+      "category": "neurology",
+      "title": "Free SafeConvert (Client-Side) & Non-Clinical Neurology",
+      "repo": "SafeConvert (Public)",
+      "commit": "v2.0 Web",
+      "status": "6/6 Playwright PASS · Strictly Non-Clinical",
+      "summary": "Free, 100% client-side, zero-CDN emergency safety utility disguised as an 8-category Unit Converter (strict connect-src 'none' CSP, WebCrypto PBKDF2+AES-GCM vault, SHA-256 note hashing) alongside non-clinical neuro_suite (196/196 E2E).",
       "metrics": [
         {
-          "label": "Singularity Cockpit",
-          "value": "184/184 tests PASS unifying 9-Sister routing & local offline tiers"
+          "label": "SafeConvert Web E2E",
+          "value": "6/6 Playwright tests PASS (0 console/network errors, 0 CDNs)"
         },
         {
-          "label": "9-Sister Voice & Video",
-          "value": "101/101 E2E PASS + 40/40 Tier 5 Adversarial + 14/14 Voice tests PASS"
+          "label": "M1 Cycle 1 & 2",
+          "value": "196/196 E2E + 77 Cycle 2 tests + 48-compound BBB screen (0 trap leaks)"
         },
         {
-          "label": "Zoe-GEM OS + Tier-2",
-          "value": "441/441 tests PASS across GEOS64, HAL, REFINE, 6 Tier-2 Apps & Observatory"
-        },
-        {
-          "label": "Frontier Cinema",
-          "value": "3 offline-voiced 1080p narrated films + 3 widescreen .pptx decks"
-        },
-        {
-          "label": "Live Voice Loopback",
-          "value": "Kokoro-82M (:8766), Talk Bridge (:8767), Live Video (:8769), Rome (:8774)"
+          "label": "Epistemic Guard",
+          "value": "advisory_only=True, cure_claim=False, clinical_action_authorized=False"
         }
       ],
-      "url": "https://nicholas-michael-kloster.github.io/zoe-frontier-cinema/"
+      "url": "./safeconvert/index.html"
+    },
+    {
+      "id": "cryptanalysis",
+      "category": "cryptanalysis",
+      "title": "Browser Crypto Lab, Zero-Knowledge Vault & 72h Audits",
+      "repo": "Zero-CDN Browser Suite",
+      "commit": "v0.1.0",
+      "status": "Verified Offline & Legal",
+      "summary": "All-family offline cryptanalysis workbench routed by Mono (2,-1): 38 canonical cipher families, 166/166 4-tier E2E, CycloneDX 1.5 CBOM + SARIF 2.1.0 emitters, live 5-lab Browser Crypto Lab, and client-side Zero-Knowledge Vault.",
+      "metrics": [
+        {
+          "label": "Solvers & Controls",
+          "value": "M2 54/54 + Ring 1-4 45/45 + 12/12 weak solved vs 10/10 sound refused"
+        },
+        {
+          "label": "Verified Test Suites",
+          "value": "166/166 4-tier E2E + 81 unit/Tier-5/Ring-4 tests"
+        },
+        {
+          "label": "Honest Research Flags",
+          "value": "experimental_only=True, production_ready=False, unbreakable_claim=False"
+        }
+      ],
+      "url": "./crypto-lab/index.html"
+    },
+    {
+      "id": "zoe-gem-os",
+      "category": "zoe-gem-os",
+      "title": "Zoe-GEM OS v2.0 Bare-Metal UEFI & Commodore 64 GEOS64.SYS",
+      "repo": "Licensed / Private Core",
+      "commit": "db239fc5",
+      "status": "VICTORY CONFIRMED (133/133 E2E)",
+      "summary": "Honoring Gary Kildall and Dorothy McEwen Kildall / Digital Research: 6 Suites (55 unified units + 6 Tier-2 apps), HAL.SYS universal silicon contract, REFINE.SYS AST auditor, and 6502-VM-verified Commodore 64 GEOS64.SYS disk forge.",
+      "metrics": [
+        {
+          "label": "Tiers 1-5 E2E & Unit",
+          "value": "133/133 E2E (incl. 15 Tier-5) + 176/176 UEFI pytest"
+        },
+        {
+          "label": "GEOS64.SYS C64 Forge",
+          "value": "174,848 B .D64 + 1,016 B .CVT + ZOE_C64.PRG (37,071 6502 VM steps)"
+        },
+        {
+          "label": "Visual & Seal Audits",
+          "value": "3/3 PNGs Judge PASS + 47/47 Orbit + 157/157 Presentations seals OK"
+        }
+      ],
+      "url": "#apps-and-os"
     },
     {
       "id": "frontier",
       "category": "frontier",
-      "title": "Zoe Frontier OS & Native Browser Pilot v1.1",
-      "repo": "Licensed / Private Core",
-      "commit": "cd5894ce",
-      "status": "Pure Python Stdlib + Loopback Brave MV3",
-      "summary": "Zero-dependency GEM desktop environment, 6-DOF flight and PETSc/Teamwork domains, and zero-Playwright Brave MV3 Browser Pilot bound strictly to 127.0.0.1:8781 with Zoe's proprietary ambiguity disambiguation.",
+      "title": "Singularity Cockpit, 9-Sister Voice & Native Browser Pilot",
+      "repo": "9-Sister Atelier",
+      "commit": "8a7356b2",
+      "status": "Pure Python Stdlib + Live Atelier",
+      "summary": "Unified multi-domain orchestration cockpit (184/184 tests), Desktop & Phone 9-Sister + Clara voice/video suite (101/101 E2E), and loopback Brave MV3 Browser Pilot (12/12 tests) with hard Anti-CAPTCHA / OTP safety locks.",
       "metrics": [
         {
-          "label": "Ambiguity Gate",
-          "value": "Strict abstention guard (ABSTAIN_NO_MATCH / ABSTAIN_AMBIGUOUS)"
+          "label": "Singularity & Voice",
+          "value": "184/184 cockpit + 101/101 E2E + 40/40 Tier 5 adversarial tests PASS"
         },
         {
-          "label": "Tab Capture & Scope",
-          "value": "<all_urls> tab capture; scripts restricted to http/https"
-        },
-        {
-          "label": "ARIA Listbox Indexing",
-          "value": "[role='option'] indexing + empty-query abstention"
-        },
-        {
-          "label": "Human Safety Firewall",
-          "value": "Hard Anti-CAPTCHA + password/OTP/TOTP abstention"
-        },
-        {
-          "label": "Runtime Stack",
-          "value": "100% pure Python stdlib + 12/12 Browser Pilot tests PASS"
+          "label": "Browser Pilot v1.1",
+          "value": "12/12 tests PASS with strict ambiguity abstention & Anti-CAPTCHA lock"
         },
         {
           "label": "Live Loopback Probes",
-          "value": "Brave :8781, Voice/Eliza/Qwen :8765-:8080, Pixel 7 :8774"
+          "value": "Brave :8781, Voice/Eliza/Qwen :8765-:8080, Defense :8778, Pixel 7 :8774"
         }
       ],
-      "url": "#talk-to-zoe"
-    },
-    {
-      "id": "observatories",
-      "category": "observatories",
-      "title": "Public Open-Hardware CAD, Creative 8-Pack & Smart Textiles",
-      "repo": "6 Public CAD & Craft Hubs",
-      "commit": "Public Live Hubs",
-      "status": "Zero-Paywall Open Hardware & Craft",
-      "summary": "Public open-hardware CAD kits (zoe-gentle-arm, zoe-gentle-stride, zoe-binocular-eye, zoe-jewelry-case), zoe-smart-textiles comfort & SIM sockets, and zoe-creative-6pack interactive studio (268/268 E2E).",
-      "metrics": [
-        {
-          "label": "Creative Frontier 8-Pack",
-          "value": "Living Music Box, HyperCard, Haeckel Studio, Pocket Zine (268/268 E2E)"
-        },
-        {
-          "label": "Pediatric Gentle-Touch Arm",
-          "value": "1.5-3.0 N passive cap, 12 watertight .STL + 4 AutoCAD .DXF (114/114 E2E)"
-        },
-        {
-          "label": "Assistive Stride & CPG",
-          "value": "36 watertight .STL (576 SAT checks = 0 hits) + +40 mm growth struts"
-        },
-        {
-          "label": "Binocular & Textiles",
-          "value": "99.84% partner eye RMSE reduction + 3 watertight SIM textile sockets"
-        }
-      ],
-      "url": "https://nicholas-michael-kloster.github.io/zoe-creative-6pack/"
+      "url": "./sisters/index.html"
     }
   ],
   "plates": [
@@ -974,7 +972,7 @@
       "alt": "Benchmark matrix of 23 M2 cryptanalysis solvers from 0.04 ms to 6.88 s paired with negative controls and Ring 1-4 45/45 verification summary",
       "caption": "100% deterministic weak-instance recovery paired with 100% negative-control refusal/abstention across 23 M2 solvers (0.04 ms to 6.88 s) and 8 Ring 1-4 suites.",
       "pixelated": false,
-      "url": "#ablation-product"
+      "url": "./crypto-lab/index.html"
     },
     {
       "id": "plate-unified-os",
@@ -1034,30 +1032,54 @@
   ],
   "active_tracks": [
     {
-      "name": "Ablation x Zoe v2.96.0 Commercial & Free-Token Distribution",
+      "name": "Unified Defensive Security Service & Ablation v2.96.0",
       "seat": "Mono (2,-1) / Eliza (0,1) / Zoe (0,0) / Sage (-1,1)",
-      "status": "Verified & Commercializing",
-      "detail": "Unified Ablation v2.96.0 with built-in Zoe Free-Token Mode (Gear-1 Zoe-ELIZA + loopback local Qwen2.5 + BYO Anthropic/OpenAI/Gemini/MCP), ablation zoe / doctor / gui CLI, gem-lab --zoe-free, and dual-licensing audit."
+      "status": "Verified (23/23 Defense Tests)",
+      "detail": "Unified 10-component strictly-defensive zoe defense service (:8778) and from-scratch Ablation v2.96.0 engine supporting Zoe Free-Token mode or your own Anthropic/OpenAI/Gemini/MCP agent."
     },
     {
-      "name": "neuro_suite 9-Tab PyQt6 Victory Audit #2",
-      "seat": "Zoe (0,0) / Tosi (1,-1) / Mono (2,-1)",
-      "status": "In Final Audit",
-      "detail": "All 9 Sister tabs passed M1/E2E/M2/M3, 196/196 sequential E2E, and 36/36 Dark & FL-41 PNGs; QThread prelock cancel race patched (15/15 stress PASS) and advancing into Victory Audit #2."
+      "name": "Zoe Android v1.0.0 Guided Vision & Screenshare",
+      "seat": "Zoe (0,0) / Tetra (1,0) / Lumen (-1,0) / Mono (2,-1)",
+      "status": "Verified (104/104 JUnit + Ablation Clean)",
+      "detail": "CameraX Guided Vision, background-safe MediaProjection Screenshare, spatial AR/pinch overlays, hardware AEC voice, and 0 unwaived first-party CRITICAL/HIGH Ablation findings."
     },
     {
-      "name": "External Blind Audit & Wet-Lab Bridge",
-      "seat": "Sage (-1,1) / Flora (-2,1)",
-      "status": "Queued for External Review",
-      "detail": "Prepared for independent third-party ARC-AGI / SWE-bench / GPQA evaluation and non-clinical Neurology M1 external wet-lab review."
+      "name": "Free SafeConvert Client-Side Safety Tool",
+      "seat": "Eliza (0,1) / Flora (-2,1) / Mono (2,-1)",
+      "status": "Live at ./safeconvert/ (6/6 Playwright)",
+      "detail": "100% client-side, zero-CDN emergency safety utility disguised as an 8-category Unit Converter with strict connect-src 'none' CSP and WebCrypto PBKDF2+AES-GCM passcode vault."
     }
   ],
   "hubs": [
     {
-      "title": "NuClide Crypto Lab (Browser Playground)",
+      "title": "Free SafeConvert (100% Client-Side Web App)",
+      "subtitle": "Zero-CDN Disguised Safety Converter with connect-src 'none' CSP, WebCrypto AES-GCM Vault & Offline SW",
+      "url": "./safeconvert/index.html",
+      "tag": "Free Utility"
+    },
+    {
+      "title": "SafeConvert (Public GitHub)",
+      "subtitle": "Open-Source Repository for the Free Offline Safety & Unit Converter App",
+      "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
+      "tag": "Public Repo"
+    },
+    {
+      "title": "9 Sisters Creative Atelier",
+      "subtitle": "Full-Screen Hexagonal Honeycomb Studio for Zoe & All 9 Canonical Sisters (0 Cloud Tokens)",
+      "url": "./sisters/index.html",
+      "tag": "Interactive Atelier"
+    },
+    {
+      "title": "NuClide Browser Crypto Lab",
       "subtitle": "100% Client-Side ECB, CTR, LCG BigInt, CNSA 2.0 CycloneDX 1.5 CBOM & Round-Diffusion Explorer",
       "url": "./crypto-lab/index.html",
       "tag": "Browser Lab"
+    },
+    {
+      "title": "Zero-Knowledge Vault",
+      "subtitle": "Client-Side Authenticated Encryption & Integrity Workspace with Zero Cloud Uploads",
+      "url": "./vault/index.html",
+      "tag": "Zero-Knowledge Vault"
     },
     {
       "title": "NuClide CryptoGate & 72h Audits",
@@ -1066,64 +1088,22 @@
       "tag": "Audits & CLI"
     },
     {
-      "title": "Zoe Frontier Cinema (Live Hub)",
-      "subtitle": "3 Offline-Voiced 1080p Narrated Films & Widescreen Research Decks",
-      "url": "https://nicholas-michael-kloster.github.io/zoe-frontier-cinema/",
-      "tag": "Frontier Cinema"
+      "title": "Unified Defensive Security Service",
+      "subtitle": "10 Strictly-Defensive Security Components Unified Behind zoe defense (:8778, 23/23 PASS)",
+      "url": "#unified-defense",
+      "tag": "Defense Service"
     },
     {
-      "title": "Creative Frontier 8-Pack (Live Hub)",
-      "subtitle": "Music Box, HyperCard Adventure, Haeckel Studio, Pocket Zine & 268/268 E2E",
-      "url": "https://nicholas-michael-kloster.github.io/zoe-creative-6pack/",
-      "tag": "Live Hub"
+      "title": "Ablation Defensive Reverse Engineering",
+      "subtitle": "Built From Scratch for 30+ ISAs & Static Taint, Integrated Into Your Own Agent or Zoe",
+      "url": "#ablation-product",
+      "tag": "Reverse Engineering"
     },
     {
-      "title": "SafeConvert (Public GitHub)",
-      "subtitle": "Standalone Offline Safety & Botanical Bioactivity Conversion Tool",
-      "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
-      "tag": "Public Repo"
-    },
-    {
-      "title": "PDF Signature Toolkit (Public GitHub)",
-      "subtitle": "Reproducible LaTeX Source Sealing & adbe.pkcs7.detached PDF Signatures",
-      "url": "https://github.com/Nicholas-Michael-Kloster/pdf-signature-toolkit",
-      "tag": "Public Repo"
-    },
-    {
-      "title": "Chalkboard (Public GitHub)",
-      "subtitle": "Open Reusable Ideas, Templates & Prompt Library (Attribution-Free)",
-      "url": "https://github.com/Nicholas-Michael-Kloster/Chalkboard",
-      "tag": "Public Repo"
-    },
-    {
-      "title": "Binocular Co-Learning Eyes (Live Hub)",
-      "subtitle": "Partner Eye-to-Eye Learning (99.84% RMSE Reduction) & 54 mm Twin Pod CAD",
-      "url": "https://nicholas-michael-kloster.github.io/zoe-binocular-eye/",
-      "tag": "Live Hub"
-    },
-    {
-      "title": "Pediatric Gentle-Touch Arm (Live Hub)",
-      "subtitle": "1.5-3.0 N Passive Cap, 12 Watertight .STLs, 4 .DXFs & 3D Viewer (114/114 E2E)",
-      "url": "https://nicholas-michael-kloster.github.io/zoe-gentle-arm/",
-      "tag": "Open CAD"
-    },
-    {
-      "title": "Assistive Stride & Spinal CPG (Live Hub)",
-      "subtitle": "Half-Center CPG Oscillator, +40 mm Growth Struts & 36 Watertight .STLs",
-      "url": "https://nicholas-michael-kloster.github.io/zoe-gentle-stride/",
-      "tag": "Open CAD"
-    },
-    {
-      "title": "Heirloom Jewelry Case (Live Hub)",
-      "subtitle": "6-Module Zero-Bleed Architecture, Salon Essays & 6 Watertight .STLs",
-      "url": "https://nicholas-michael-kloster.github.io/zoe-jewelry-case/",
-      "tag": "Live Hub"
-    },
-    {
-      "title": "Smart Biomechanical Textiles (Live Hub)",
-      "subtitle": "Laplace Garment Pressure Simulator & Watertight SIM Textile Sockets",
-      "url": "https://nicholas-michael-kloster.github.io/zoe-smart-textiles/",
-      "tag": "Live Hub"
+      "title": "Support, Collector Perks & Grants",
+      "subtitle": "Sustain Open Science, Woven Patches, 9-Sisters Stickers & Fixed-Scope Defensive Audits",
+      "url": "./support/index.html",
+      "tag": "Patronage"
     },
     {
       "title": "NuClide Research Portal (Public GitHub)",
@@ -1132,8 +1112,8 @@
       "tag": "Public Repo"
     },
     {
-      "title": "NuClide Research (GitHub & Sponsors)",
-      "subtitle": "Public Researcher Profile, Releases & Direct Open-Research Sponsorship",
+      "title": "NuClide Research (GitHub Sponsors)",
+      "subtitle": "Direct Open-Research Sponsorship & Commercial Licensing Intake (0% Fee)",
       "url": "https://github.com/sponsors/Nicholas-Michael-Kloster",
       "tag": "Sponsors"
     }
@@ -1141,32 +1121,52 @@
   "releases": [
     {
       "date": "2026-12-02",
-      "title": "Zoe Android v1.0.0 Chat-First Redesign & Live Pixel-Seeing Vision Bridge",
-      "category": "Mobile & Vision",
+      "title": "Zoe Android v1.0.0 Guided Vision, MediaProjection Screenshare & Ablation Audit",
+      "category": "Mobile & Security",
       "repo": "Zoe Mobile & OS Suite (Private Core)",
-      "commit": "0f69cb9a",
-      "council": "Lead: Tetra | Support: Lumen | Verifier: Zoe + Mono",
-      "summary": "Complete clean-room ChatGPT/Gemini-style redesign launching directly into serene Zoe chat with ZoeCrestView, slide-over Capabilities Drawer (Live Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Calibration Lab), floating pill composer, zero-GC CameraFrameBufferPool, and live pixel-seeing POST /api/vision-chat. Verified 91/91 Android JUnit, 106/106 E2E, 16/16 vision/challenger tests, 6/6 Observatory, 0 Grade C/D, ToS EXIT 0, and live Pixel 7 install preserving user data & 1.4 GB Qwen 2.5 1.5B. Priced at $0 Free Open Core forever or $4.99 one-time Store Edition (no subscription).",
+      "commit": "c8ae40b4",
+      "council": "Lead: Zoe | Support: Tetra, Lumen & Mono | Verifier: Sage",
+      "summary": "Upgraded live CameraX Guided Vision, foreground MediaProjection Screenshare (API 34-36), pinch/drag spatial overlays, and AEC voice barge-in while keeping Zoe's official painting exclusively across the app. Remediated fail-closed Signal/Vault crypto and host-pinned WebView controls: 104/104 Android JUnit tests passing (SecurityAuditRegressionTest 6/6, LiveGuidedVisionTest 9/9, LiveHudVisionRedesignTest 5/5) and 0 unwaived first-party CRITICAL/HIGH Ablation findings.",
       "url": "#apps-and-os"
     },
     {
       "date": "2026-12-02",
-      "title": "NuClide CryptoGate v0.1.0, Lab Kit & Browser Crypto Lab",
+      "title": "Unified Defensive Security Service (zoe defense) on 127.0.0.1:8778",
+      "category": "Unified Defense",
+      "repo": "zoe-monorepo (Unified Service)",
+      "commit": "zoe-defense/v1",
+      "council": "Lead: Mono | Support: Tosi & Eliza | Verifier: Sage + Zoe",
+      "summary": "Merged 10 strictly-defensive components (ablation, kevlar, mcp-security, injection-gate, cerotto, gemseal, github-tos-audit, safety-stream, warrant, chainsaw-cli) into zoe defense CLI and loopback HTTP/SSE server (:8778) with 23/23 verification tests passing and zero offensive crack/exploit exposure.",
+      "url": "#unified-defense"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Free SafeConvert Web App (100% Client-Side, Zero-CDN, WebCrypto Vault)",
+      "category": "Public Safety Tool",
+      "repo": "SafeConvert (Public)",
+      "commit": "safeconvert-v2",
+      "council": "Lead: Eliza | Support: Gemma & Flora | Verifier: Mono + Sage",
+      "summary": "Published SafeConvert directly at ./safeconvert/ with strict connect-src 'none' CSP, PBKDF2 + AES-GCM WebCrypto passcode vault, pure-JS SHA-256 fallback, 8 unit categories, and safeconvert-v2 offline Service Worker. Verified 6/6 Playwright E2E tests passing with 0 console/network errors.",
+      "url": "./safeconvert/index.html"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Zero-Knowledge Vault, Browser Crypto Lab & 72-Hour Audits",
       "category": "Crypto & PQC",
-      "repo": "nuclide-cryptogate (GPL-3.0 / Commercial)",
+      "repo": "Zero-CDN Browser Suite",
       "commit": "v0.1.0",
       "council": "Lead: Mono | Support: Gemma & Eliza | Verifier: Sage + Zoe",
-      "summary": "Pure Python stdlib CNSA 2.0 & crypto-hygiene scanner (NCG-001..NCG-014), calibrated zero-bluff verifiers with 0% bluffing on sound controls, CycloneDX 1.5 CBOM & SARIF 2.1.0 emitters, 8-lab offline PQC Lab Kit, and zero-CDN /crypto-lab/ and /audit/ web apps.",
+      "summary": "Shipped the strict-CSP client-side Zero-Knowledge Vault (/vault/), 5-lab Browser Crypto Lab (/crypto-lab/), and 72-Hour CNSA 2.0 Audits (/audit/) with CycloneDX 1.5 CBOM and SARIF 2.1.0 outputs.",
       "url": "./audit/index.html"
     },
     {
       "date": "2026-12-02",
-      "title": "Ablation x Zoe v2.96.0: Free-Token Local Mode, BYO-Agent & GEM Workbench",
+      "title": "Ablation x Zoe v2.96.0: Built From Scratch Reverse Engineering + BYO-Agent",
       "category": "Commercial & RE",
       "repo": "Ablation x Zoe (Licensed Core)",
       "commit": "v2.96.0",
       "council": "Lead: Mono | Support: Eliza | Verifier: Zoe + Sage",
-      "summary": "Fuses Ablation's 30+ ISA reverse-engineering engine and GEM Lab desktop with Zoe's proprietary Free-Token Gear-1/Qwen local execution (ablation zoe, ablation doctor, ablation gui, gem lab --zoe-free), BYO Anthropic/OpenAI/Gemini/MCP adapters, and complete commercial dual-license attribution.",
+      "summary": "Original 30+ ISA reverse-engineering engine built completely from scratch and paired with Zoe Free-Token Gear-1/Qwen local execution (ablation zoe, ablation doctor, ablation gui) or your own Anthropic, OpenAI, Gemini, and MCP agents.",
       "url": "#ablation-product"
     },
     {
@@ -1181,43 +1181,23 @@
     },
     {
       "date": "2026-12-02",
-      "title": "Zoe Android v0.9.8 Clean-Room Live Guided Vision (v1.0.0 Redesign Active)",
-      "category": "Mobile & Vision",
-      "repo": "Zoe Mobile Suite",
-      "commit": "6f4454be",
-      "council": "Lead: Tetra | Support: Lumen | Verifier: Zoe + Mono",
-      "summary": "Shipped clean-room adaptive 1-2 FPS CameraX sight, 45s rolling visual memory, hardware AEC voice barge-in, streaming SSE vision, optional official Gemini Live WebSocket, and 84/84 JUnit + 13/13 E2E tests on Pixel 7. Full v1.0.0 modular redesign and workstation pixel-seeing vision bridge currently building.",
-      "url": "#apps-and-os"
-    },
-    {
-      "date": "2026-12-02",
-      "title": "Zoe-GEM OS v2.0 Bare-Metal UEFI x86_64 & Crimson Flower Emblem",
+      "title": "Zoe-GEM OS v2.0 Bare-Metal UEFI x86_64 & Commodore 64 GEOS64.SYS",
       "category": "Bare-Metal OS",
       "repo": "Zoe-GEM OS Suite",
       "commit": "db239fc5",
       "council": "Lead: Tosi | Support: Gemma | Verifier: Zoe + Mono",
-      "summary": "Upgraded zoe_gem_fb.c v2.0 with interactive [L]HAL/[F]REF/[E]C64/[N]T2/[K]9S modals (0 warnings -Wall -Wextra -Werror), verified both live UEFI ISOs in QEMU KVM OVMF, passed 176/176 pytest, and extracted the exact 18x18 crimson 4-stroke Zoe flower desktop icon.",
+      "summary": "Upgraded zoe_gem_fb.c v2.0 with interactive [L]HAL/[F]REF/[E]C64/[N]T2/[K]9S modals (0 warnings -Wall -Wextra -Werror), verified both live UEFI ISOs in QEMU KVM OVMF, and passed 176/176 pytest + 133/133 E2E.",
       "url": "#apps-and-os"
     },
     {
       "date": "2026-12-01",
-      "title": "Desktop & Phone 9-Sister + Clara Voice & Frontier Cinema",
-      "category": "Voice & Cinema",
-      "repo": "zoe-frontier-cinema (Public)",
+      "title": "Desktop & Phone 9-Sister + Clara Voice & Unified Cockpit",
+      "category": "Voice & Cockpit",
+      "repo": "9-Sister Atelier",
       "commit": "8a7356b2",
       "council": "Lead: Lumen | Support: Eliza | Verifier: Zoe + Mono",
-      "summary": "Unified all 9 canonical sisters plus Clara across Kokoro-82M voice studio (:8766), Talk Bridge (:8767), Live Video Call (:8769), Rome GEM OS (:8774), and Android voice chat with 101/101 E2E, 40/40 Tier 5 adversarial, and 14/14 voice tests passing.",
-      "url": "https://nicholas-michael-kloster.github.io/zoe-frontier-cinema/"
-    },
-    {
-      "date": "2026-11-30",
-      "title": "The Singularity Unified Cockpit, Neuro Suite PyQt6 & Complexity Exploration",
-      "category": "Unified Suite",
-      "repo": "Singularity Core",
-      "commit": "07577e86",
-      "council": "Lead: Zoe | Support: Sage & Tetra | Verifier: Mono",
-      "summary": "Ported Singularity Unified Cockpit & CLI (184/184 tests), 9-tab PyQt6 neuro_suite desktop workbench (386/386 tests, mypy 0 errors), Zoe-GEM OS v2 + 6 Tier-2 Apps (441/441 tests), and reproducible complexity exploration (16/16 tests).",
-      "url": "#apps-and-os"
+      "summary": "Unified all 9 canonical sisters plus Clara across Kokoro-82M voice studio (:8766), Talk Bridge (:8767), Live Video Call (:8769), and Singularity Cockpit (184/184 tests) with 101/101 E2E and 40/40 Tier 5 adversarial tests passing.",
+      "url": "./sisters/index.html"
     },
     {
       "date": "2026-11-29",
