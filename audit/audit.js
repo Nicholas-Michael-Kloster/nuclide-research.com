@@ -83,7 +83,7 @@
     }
   ];
 
-  /* Grounded verbatim from /home/cowboy/nuclide-cryptogate/examples/demo_fintech_repo/generated_scorecard/ */
+  /* Grounded verbatim from nuclide-cryptogate examples/demo_fintech_repo/generated_scorecard/ */
   var SAMPLE_SCORECARD = {
     contract: "nuclide-cryptogate.scorecard.v1",
     project_name: "demo_fintech_repo",

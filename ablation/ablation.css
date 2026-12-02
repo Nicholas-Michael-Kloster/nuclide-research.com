@@ -1,0 +1,460 @@
+/* ==========================================================================
+   nuclide-research.com/ablation - Fine-Press Folio Extensions
+   Zero external CDNs | Zero horizontal overflow at 390px mobile
+   Inherits Archival Vellum & Nocturnal Velvet tokens from ../styles.css
+   ========================================================================== */
+
+/* Frontispiece Triptych Center Stage for GEM Lab Desktop Capture */
+.ablation-triptych {
+  grid-template-columns: minmax(0, 0.88fr) minmax(300px, 460px) minmax(0, 0.88fr);
+  gap: 26px;
+}
+
+.ablation-center-frame {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.ablation-gold-bezel {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gold);
+  background: #140810;
+  box-shadow: var(--shadow-velvet), inset 0 0 0 1px rgba(228, 185, 86, 0.25);
+  overflow: hidden;
+}
+
+.ablation-frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--rule-velvet);
+}
+
+.ablation-frame-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-velvet-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ablation-frame-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(91, 214, 149, 0.14);
+  border: 1px solid rgba(91, 214, 149, 0.38);
+  color: #7CF5B5;
+  flex-shrink: 0;
+}
+
+.ablation-hero-img-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #0E060B;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.ablation-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s ease;
+}
+
+.ablation-hero-img-btn:hover .ablation-hero-img {
+  transform: scale(1.025);
+}
+
+.ablation-hero-caption {
+  margin-top: 12px;
+}
+
+/* Chapter I: 5-Stage Pipeline & Zoe Creative Intelligence Callout */
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.pipeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1.5px solid var(--rule);
+  border-top: 3px solid var(--gold);
+  min-width: 0;
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.pipeline-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-folio);
+  border-top-color: var(--ruby);
+}
+
+.pipe-step {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ruby);
+}
+
+.pipeline-card h3 {
+  font-size: 1.02rem;
+  line-height: 1.28;
+}
+
+.pipeline-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.54;
+}
+
+.pipeline-card code {
+  font-size: 0.78rem;
+  color: var(--teal);
+  word-break: break-word;
+}
+
+.zoe-ci-callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 24px 28px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 2px solid var(--rule);
+  box-shadow: var(--shadow-folio), inset 0 0 0 4px var(--bg-card), inset 0 0 0 5px var(--rule-ruby);
+}
+
+.zoe-ci-avatar-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoe-ci-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(166, 28, 60, 0.24);
+}
+
+.zoe-ci-body {
+  min-width: 0;
+}
+
+.zoe-ci-body h3 {
+  font-size: 1.28rem;
+  margin-bottom: 8px;
+}
+
+.zoe-ci-body p {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.zoe-ci-body code {
+  font-size: 0.82rem;
+  color: var(--teal);
+}
+
+.zoe-ci-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zoe-ci-chips code {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--bg-page);
+  border: 1px solid var(--rule-soft);
+  font-size: 0.74rem;
+  color: var(--teal);
+}
+
+/* Chapter III: 37-ISA Filterable Matrix */
+.isa-status-note {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--teal);
+  margin-bottom: 20px;
+}
+
+.isa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.isa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--teal);
+  min-width: 0;
+  transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.isa-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-folio);
+}
+
+.isa-card[data-cat="native"] { border-left-color: var(--ruby); }
+.isa-card[data-cat="automotive"] { border-left-color: var(--gold); }
+.isa-card[data-cat="fpga"] { border-left-color: var(--emerald); }
+.isa-card[data-cat="vm"] { border-left-color: var(--teal); }
+
+.isa-cat-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ruby);
+}
+
+.isa-card h3 {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.isa-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.48;
+}
+
+.isa-abi {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+/* Chapter IV: 5-Plate Screenshot Gallery */
+.ablation-gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Chapter V: 4-Card Security Grid (2x2 symmetrical) */
+.ablation-security-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ablation-security-grid code {
+  font-size: 0.8rem;
+  color: var(--teal);
+  word-break: break-word;
+}
+
+/* Chapter VI: Verified Test Suites Velvet Ledger Plate */
+.verification-plate {
+  padding: 28px;
+}
+
+.verif-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule-velvet);
+}
+
+.verif-head h3 {
+  margin-top: 8px;
+  font-size: 1.32rem;
+}
+
+.verif-py {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-velvet);
+  color: #F6DF9C;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.verif-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.verif-kpi {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(228, 185, 86, 0.25);
+  min-width: 0;
+}
+
+.verif-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7CEEF2;
+  margin-bottom: 4px;
+}
+
+.verif-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.68rem;
+  font-weight: 700;
+  color: #FFF8FA;
+  line-height: 1.15;
+}
+
+.verif-kpi small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--ink-velvet-soft);
+  line-height: 1.45;
+}
+
+.standards-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.std-card {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--rule-velvet);
+  min-width: 0;
+}
+
+.std-card .cap-kicker {
+  color: #7CF5B5;
+}
+
+.std-card h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  color: #FFF8FA;
+}
+
+.std-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-velvet-soft);
+  line-height: 1.52;
+}
+
+.std-card code {
+  color: #F6DF9C;
+  font-size: 0.78rem;
+}
+
+.ablation-colophon {
+  margin-top: 32px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (ZERO HORIZONTAL OVERFLOW AT 390px)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .pipeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .isa-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ablation-triptych {
+    grid-template-columns: minmax(0, 0.85fr) minmax(260px, 380px) minmax(0, 0.85fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ablation-center-frame {
+    order: 2;
+    max-width: 480px;
+  }
+  .isa-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ablation-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .verif-kpi-grid,
+  .standards-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pipeline-grid,
+  .isa-grid,
+  .ablation-gallery-grid,
+  .ablation-security-grid {
+    grid-template-columns: 1fr;
+  }
+  .zoe-ci-callout {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 20px 18px;
+  }
+  .zoe-ci-chips {
+    justify-content: center;
+  }
+  .verification-plate {
+    padding: 18px;
+  }
+  .roman-title {
+    font-size: clamp(2.2rem, 11vw, 3.1rem);
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+  }
+}

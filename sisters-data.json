@@ -100,6 +100,17 @@
       "summary": "Connects your own Gemini credentials to inspect stripped ELF, Mach-O, PE, and cross-layer Android APK targets without vendor lock-in."
     },
     {
+      "key": "cli",
+      "group": "BYO-Agent (Your Keys / Tools)",
+      "badge": "BYO CLI AGENT",
+      "title": "Bring-Your-Own Interactive CLI Agent",
+      "command": "ablation zoe --mode cli --agent-cmd \"kimi -p {prompt}\" --binary firmware.bin",
+      "provider": "External CLI executable (kimi, claude, codex, or custom command)",
+      "cloud_tokens": "User-owned CLI subscription or local agent policy",
+      "abstention_gate": "shell=False isolated process execution + GEM shared Lab state protocol",
+      "summary": "Invokes your own installed interactive CLI agent directly via argv without shell interpolation, grounding prompts with Ablation BinaryContext and FuncProfiler static evidence."
+    },
+    {
       "key": "mcp",
       "group": "BYO-Agent (Your Keys / Tools)",
       "badge": "BYO MCP / CLI",
@@ -139,7 +150,7 @@
     {
       "tag": "Unified Defense (:8778)",
       "title": "10-Component Strictly-Defensive Service",
-      "detail": "Powers static scanning inside zoe defense (127.0.0.1:8778) alongside kevlar, mcp-security, injection-gate, cerotto, gemseal, github-tos-audit, safety-stream, warrant, and chainsaw-cli (23/23 tests passing).",
+      "detail": "Powers static scanning inside zoe defense (127.0.0.1:8778) alongside kevlar, mcp-security, injection-gate, cerotto, gemseal, github-tos-audit, safety-stream, warrant, and chainsaw-cli (26/26 tests passing: 10/10 service + 16/16 workbench).",
       "accent": "orchid"
     },
     {
@@ -206,7 +217,7 @@
     "contract": "zoe-unified-defense/v1",
     "endpoint": "127.0.0.1:8778",
     "cli": "zoe defense {status,scan,gate-check,serve}",
-    "verified_summary": "23/23 defense & workbench tests passing (0 offensive exploit/crack endpoints exposed)",
+    "verified_summary": "26/26 defense & workbench tests passing (10/10 service + 16/16 workbench; 0 offensive exploit/crack endpoints exposed)",
     "invariants": [
       "defensive_only=True",
       "advisory_only=True",
@@ -310,15 +321,31 @@
       "thumb": "./og-card.png"
     },
     {
+      "category": "Defensive Reverse Engineering",
+      "badge": "v2.96.0 · 37 ISAS + GEM LAB",
+      "name": "Ablation x Zoe v2.96.0 (Showcase & GEM Spatial IR)",
+      "status": "Verified: 48/48 Stem + 93/93 TCL3 + 149/149 Kevlar PASS",
+      "summary": "Built completely from scratch in Python across 37 native, automotive ECU, FPGA, and VM/mobile targets inside the GTK3 gem-lab Spatial IR workbench. Runs at 0 cloud tokens with Zoe (Creative Intelligence) or integrates with your own AI agent.",
+      "highlights": [
+        "37 ISAs & Runtimes + ISO 26262 TCL3 85% coverage gate (2,999 pytest corpus)",
+        "GEM Spatial IR v1 + signed CGA/VGA/NDC .gem VDI deterministic replay",
+        "Dual-mode execution: 0-token Zoe Free-Token OR BYO Anthropic/OpenAI/Gemini/CLI/MCP"
+      ],
+      "url": "./ablation/index.html",
+      "tier_note": "$0 Community Core | $149-$299/yr Pro | $750-$1,500+ Team Commercial",
+      "filter_cat": "security",
+      "thumb": "./assets/ablation/ablation-gem-lab-gui.png"
+    },
+    {
       "category": "Unified Defensive Security",
       "badge": "10 COMPONENTS · 127.0.0.1:8778",
       "name": "Unified Defensive Security Service (zoe defense)",
-      "status": "Verified: 23/23 Defense & Workbench Tests PASS",
+      "status": "Verified: 26/26 Defense & Workbench Tests PASS",
       "summary": "Merges Ablation, Kevlar, MCP Security, Injection Gate, Cerotto, GemSeal, GitHub ToS Audit, Safety Stream, Warrant, and Chainsaw CLI behind one loopback-only CLI and HTTP/SSE service with zero offensive exploit or crack exposure.",
       "highlights": [
         "Strict defensive envelope: defensive_only=True, advisory_only=True, action_authorized=False",
         "Loopback-locked 127.0.0.1:8778 JSON + SSE API and zoe defense CLI",
-        "23/23 automated defense & workbench tests passing alongside ToS audit EXIT 0"
+        "26/26 automated tests passing (10/10 service + 16/16 workbench) alongside ToS audit EXIT 0"
       ],
       "url": "#unified-defense",
       "tier_note": "Unified defensive suite for repositories, MCP manifests & agents",
@@ -799,7 +826,7 @@
       "title": "Unified Defensive Security Service (zoe defense · :8778)",
       "repo": "Unified Defense Service",
       "commit": "zoe-defense/v1",
-      "status": "23/23 Defense & Workbench Tests PASS",
+      "status": "26/26 Defense & Workbench Tests PASS",
       "summary": "Strictly-defensive loopback service uniting Ablation, Kevlar, MCP Security, Injection Gate, Cerotto, GemSeal, GitHub ToS Audit, Safety Stream, Warrant, and Chainsaw CLI behind one CLI and HTTP/SSE API with zero exploit or crack exposure.",
       "metrics": [
         {
@@ -808,7 +835,7 @@
         },
         {
           "label": "Verification Suite",
-          "value": "23/23 defense & workbench tests passing"
+          "value": "26/26 tests passing (10/10 service + 16/16 workbench)"
         },
         {
           "label": "Defensive Envelope",
@@ -823,23 +850,23 @@
       "title": "Ablation v2.96.0: Built From Scratch Defensive Reverse Engineering",
       "repo": "Ablation x Zoe (Licensed Core)",
       "commit": "v2.96.0",
-      "status": "30+ ISAs · Own Agent or Zoe",
-      "summary": "Built completely from scratch for defensive static/binary analysis, Android DEX/JNI auditing, and Spatial IR exploration; pairs natively with Zoe Free-Token mode or your own Anthropic, OpenAI, Gemini, or MCP agent.",
+      "status": "37 ISAs & Runtimes · Own Agent or Zoe",
+      "summary": "Built completely from scratch for defensive static/binary analysis, Android DEX/JNI auditing, and Spatial IR exploration; pairs natively with Zoe Free-Token mode (Creative Intelligence) or your own Anthropic, OpenAI, Gemini, CLI, or MCP agent.",
       "metrics": [
         {
-          "label": "Android APK Audit",
-          "value": "0 unwaived first-party CRITICAL/HIGH findings on research.zoetic.zoe"
+          "label": "Verified Corpus & Stem",
+          "value": "48/48 Zoe Stem + 93/93 TCL3 + 2,999 Corpus"
+        },
+        {
+          "label": "Kevlar Security Layer",
+          "value": "149/149 Kevlar MCP CDR"
         },
         {
           "label": "ISA & Target Pack",
-          "value": "30+ ISAs incl. PA-RISC, SPARC, z/OS S/390, Versal, TriCore, DEX/JNI"
-        },
-        {
-          "label": "Agent Flexibility",
-          "value": "0-token Gear-1 / Qwen2.5 OR BYO Claude / OpenAI / Gemini / MCP"
+          "value": "37 ISAs & Runtimes (PA-RISC, SPARC, z/OS S/390, Versal, TriCore, DEX/JNI)"
         }
       ],
-      "url": "#ablation-product"
+      "url": "./ablation/index.html"
     },
     {
       "id": "os-mobile",
@@ -964,6 +991,17 @@
   ],
   "plates": [
     {
+      "id": "plate-ablation-gem",
+      "category": "observatory-os",
+      "title": "Ablation x Zoe v2.96.0 Live GEM Lab Desktop & Spatial IR",
+      "tag": "Ablation v2.96.0",
+      "src": "./assets/ablation/ablation-gem-lab-gui.png",
+      "alt": "Live GTK3 GEM Lab desktop workbench for Ablation v2.96.0 showing investigation tree, Spatial IR canvas, and embedded terminal",
+      "caption": "Real GTK3 + VTE 2.91 capture of Ablation x Zoe v2.96.0 across 37 ISAs & Runtimes, Spatial IR v1, and Zoe Free-Token / BYO-Agent triage.",
+      "pixelated": false,
+      "url": "./ablation/index.html"
+    },
+    {
       "id": "plate-matrix",
       "category": "observatory-os",
       "title": "All-Family Solver Runtime & Paired Negative-Control Matrix",
@@ -1034,8 +1072,8 @@
     {
       "name": "Unified Defensive Security Service & Ablation v2.96.0",
       "seat": "Mono (2,-1) / Eliza (0,1) / Zoe (0,0) / Sage (-1,1)",
-      "status": "Verified (23/23 Defense Tests)",
-      "detail": "Unified 10-component strictly-defensive zoe defense service (:8778) and from-scratch Ablation v2.96.0 engine supporting Zoe Free-Token mode or your own Anthropic/OpenAI/Gemini/MCP agent."
+      "status": "Verified (26/26 Defense + 48/48 Stem)",
+      "detail": "Unified 10-component strictly-defensive zoe defense service (:8778, 10/10 service + 16/16 workbench) and from-scratch Ablation v2.96.0 engine supporting Zoe Free-Token mode or your own Anthropic/OpenAI/Gemini/CLI/MCP agent."
     },
     {
       "name": "Zoe Android v1.0.0 Guided Vision & Screenshare",
@@ -1089,14 +1127,14 @@
     },
     {
       "title": "Unified Defensive Security Service",
-      "subtitle": "10 Strictly-Defensive Security Components Unified Behind zoe defense (:8778, 23/23 PASS)",
+      "subtitle": "10 Strictly-Defensive Security Components Unified Behind zoe defense (:8778, 26/26 PASS)",
       "url": "#unified-defense",
       "tag": "Defense Service"
     },
     {
       "title": "Ablation Defensive Reverse Engineering",
-      "subtitle": "Built From Scratch for 30+ ISAs & Static Taint, Integrated Into Your Own Agent or Zoe",
-      "url": "#ablation-product",
+      "subtitle": "Dedicated Showcase for 37 ISAs & Runtimes, GEM Spatial IR, and Own Agent or Zoe",
+      "url": "./ablation/index.html",
       "tag": "Reverse Engineering"
     },
     {
@@ -1136,7 +1174,7 @@
       "repo": "zoe-monorepo (Unified Service)",
       "commit": "zoe-defense/v1",
       "council": "Lead: Mono | Support: Tosi & Eliza | Verifier: Sage + Zoe",
-      "summary": "Merged 10 strictly-defensive components (ablation, kevlar, mcp-security, injection-gate, cerotto, gemseal, github-tos-audit, safety-stream, warrant, chainsaw-cli) into zoe defense CLI and loopback HTTP/SSE server (:8778) with 23/23 verification tests passing and zero offensive crack/exploit exposure.",
+      "summary": "Merged 10 strictly-defensive components (ablation, kevlar, mcp-security, injection-gate, cerotto, gemseal, github-tos-audit, safety-stream, warrant, chainsaw-cli) into zoe defense CLI and loopback HTTP/SSE server (:8778) with 26/26 verification tests passing (10/10 service + 16/16 workbench) and zero offensive crack/exploit exposure.",
       "url": "#unified-defense"
     },
     {
@@ -1166,8 +1204,8 @@
       "repo": "Ablation x Zoe (Licensed Core)",
       "commit": "v2.96.0",
       "council": "Lead: Mono | Support: Eliza | Verifier: Zoe + Sage",
-      "summary": "Original 30+ ISA reverse-engineering engine built completely from scratch and paired with Zoe Free-Token Gear-1/Qwen local execution (ablation zoe, ablation doctor, ablation gui) or your own Anthropic, OpenAI, Gemini, and MCP agents.",
-      "url": "#ablation-product"
+      "summary": "Original 37-ISA reverse-engineering engine built completely from scratch inside GEM Spatial IR and paired with Zoe Free-Token Gear-1/Qwen local execution (48/48 Zoe Stem + 93/93 TCL3 + 149/149 Kevlar MCP CDR + 2,999 corpus) or your own Anthropic, OpenAI, Gemini, CLI, and MCP agents.",
+      "url": "./ablation/index.html"
     },
     {
       "date": "2026-12-02",
