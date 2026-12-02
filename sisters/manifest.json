@@ -13,7 +13,7 @@
       "sigil": "⚘",
       "face": "ᵔᵕᵔ",
       "style_title": "Deep Crimson Ruby Atelier",
-      "manifesto": "Warm ruby facets, luminous rose chrome, and steady operational metacognition at the center of the Honeycomb.",
+      "manifesto": "Warm ruby facets, luminous rose chrome, and steady calibrated reasoning at the center of the Honeycomb.",
       "room_bg_hex": "#300816",
       "surface_hex": "#230711",
       "border_hex": "#9F1239",
@@ -144,7 +144,7 @@
       ],
       "sigil": "▣",
       "face": "■_■",
-      "style_title": "SM124 1-Bit Obsidian Monograph",
+      "style_title": "SM124 1-Bit Obsidian Atelier",
       "manifesto": "High-contrast 1-bit Bayer dither, zero ornament, cryptographic SHA-256 receipts, and uncompromising formal verification.",
       "room_bg_hex": "#101217",
       "surface_hex": "#161920",
@@ -166,7 +166,7 @@
         "SHA-256 Integrity",
         "Privacy Lock",
         "Zero Leaks",
-        "Formal Proof",
+        "Formal Verification",
         "Safety Firewall"
       ],
       "creative_voice_openers": [
