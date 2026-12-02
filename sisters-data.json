@@ -388,11 +388,11 @@
       "category": "Mobile & Cross-Platform Companions",
       "badge": "ANDROID v1.0.0 LIVE · $0 CORE / $4.99 STORE",
       "name": "Zoe App v1.0.0 (Android & Apple iOS/iPadOS)",
-      "status": "Verified: 104/104 Android JUnit + 0 Unwaived CRITICAL/HIGH Ablation Findings",
-      "summary": "Chat-first mobile companion launching straight into serene Zoe conversation with official portrait branding, live CameraX Guided Vision, background-safe MediaProjection Screenshare, spatial pinch/drag observation overlays, AEC voice barge-in, and 1.4 GB offline Qwen2.5-1.5B.",
+      "status": "Verified: 151/151 Android JUnit + 11/11 Pixel 7 Espresso",
+      "summary": "Chat-first mobile companion launching straight into serene Zoe conversation with official portrait branding, low-latency CameraX Guided Vision (768px rational scaling, 755-1,007 ms cold-to-live, 0.22% soak jank, 201-205 ms $0.00 offline visual turnaround), background-safe MediaProjection Screenshare, MODE_IN_COMMUNICATION + TYPE_BUILTIN_SPEAKER AEC voice barge-in, and 1.4 GB offline Qwen2.5-1.5B.",
       "highlights": [
-        "104/104 Android JUnit tests (SecurityAuditRegressionTest 6/6, LiveGuidedVisionTest 9/9, LiveHudVisionRedesignTest 5/5)",
-        "0 unwaived first-party CRITICAL/HIGH Ablation findings (fail-closed vault & pinned WebView)",
+        "151/151 Android JUnit tests across 33 suites + 11/11 Pixel 7 Espresso instrumentation (0 crashes/ANRs)",
+        "Pixel 7 live side-by-side vs Gemini: 755-1,007 ms live ready (~3.8x faster), 0.22% soak jank, 237.1-255.7 MB PSS",
         "Pricing: $0 Free Open Core forever (offline, BYOK & accessibility) or $4.99 one-time Store Edition"
       ],
       "url": "./support/index.html",
@@ -871,23 +871,23 @@
     {
       "id": "os-mobile",
       "category": "os-mobile",
-      "title": "Zoe Mobile v1.0.0: 6-DOF Gyroscope, OS Home Shell & Guided Vision",
+      "title": "Zoe Mobile v1.0.0: Guided Vision, Live Voice, 6-DOF Gyroscope & OS Shell",
       "repo": "Licensed / Private Core",
-      "commit": "8b437bb4",
-      "status": "128/128 JUnit · ZOEZ2 SHA-384/512 · 6-DOF IMU",
-      "summary": "Zoe Mobile v1.0.0 with official portrait branding, CameraX live Guided Vision stabilized by a 6-DOF hardware gyroscope and burnished-gold Artificial Horizon HUD, zero-wipe optional Zoe OS Home Shell with Unified Control Deck (4 presets syncing Chat, Vision, and Home), SHA-256 verified ZOEZ1 bit-packed storage compaction, foreground MediaProjection Screenshare, AEC voice, and Apple Swift parity.",
+      "commit": "f01db8b3",
+      "status": "151/151 JUnit · 11/11 Espresso · 755 ms Live",
+      "summary": "Zoe Mobile v1.0.0 with end-to-end optimized CameraX Guided Vision (768px rational 2x2 area scaling, decoupled jpegLock, 850 ms bounded gyro_blur_hold), MODE_IN_COMMUNICATION + TYPE_BUILTIN_SPEAKER AEC voice barge-in, fast Flash thinkingBudget=0 + multi-turn Cloud Vision, bounded 2,747-2,801 ms workstation failover, 201-205 ms $0.00 offline visual turnaround, ZOEZ2 SHA-384/512 codec, and zero-wipe Zoe OS Home Shell.",
       "metrics": [
         {
-          "label": "Zoe Android Unit Suite",
-          "value": "128/128 JUnit tests across 31 suites (StorageOptimizer/ZOEZ2 8/8, Gyroscope 6/6, UnifiedSettings 3/3, SecurityAudit 6/6)"
+          "label": "Zoe Android Test Suites",
+          "value": "151/151 JUnit across 33 suites + 11/11 Pixel 7 Espresso instrumentation (0 failures, 0 crashes/ANRs)"
         },
         {
-          "label": "Hardware IMU & Shell",
-          "value": "Pixel 7 ARM64 live bench: SHA-512 568 MB/s, SHA-384 453 MB/s, SHA-256 979 MB/s + 50 Hz LSM6DSV Gyroscope (0 crashes)"
+          "label": "Pixel 7 Live vs Gemini",
+          "value": "755-1,007 ms live ready (~3.8s+ Gemini), 0.22% soak jank (2.27% Gemini), 237.1-255.7 MB PSS (730.2 MB Gemini), 201-205 ms $0.00 offline"
         },
         {
-          "label": "App Pricing",
-          "value": "$0 Free Open Core forever | $4.99 one-time Store Edition (no subscription)"
+          "label": "Crypto & App Pricing",
+          "value": "Pixel 7 SHA-512 568 MB/s | $0 Free Open Core forever | $4.99 one-time Store Edition"
         }
       ],
       "url": "./support/index.html"
@@ -1076,10 +1076,10 @@
       "detail": "Unified 10-component strictly-defensive zoe defense service (:8778, 10/10 service + 16/16 workbench) and from-scratch Ablation v2.96.0 engine supporting Zoe Free-Token mode or your own Anthropic/OpenAI/Gemini/CLI/MCP agent."
     },
     {
-      "name": "Zoe Mobile v1.0.0: 6-DOF Gyroscope, OS Home Shell & Guided Vision",
-      "seat": "Zoe (0,0) / Tetra (1,0) / Lumen (-1,0) / Mono (2,-1)",
-      "status": "Verified (128/128 JUnit + 260 Frontier OS + Live Pixel 7)",
-      "detail": "Freestanding C11 FIPS 180-4 SHA-512/SHA-384 engine (zero libc, 8/8 NIST CAVP), cross-OS ZOEZ2 SHA-384/SHA-512 codec across Frontier OS (46831c4), Android (8b437bb4), and Apple Swift, 6-DOF Gyroscope & Artificial Horizon HUD, and zero-wipe Zoe OS Home Shell with live Pixel 7 568 MB/s SHA-512 bench."
+      "name": "Zoe Mobile v1.0.0: Guided Vision, Live Voice, 6-DOF Gyroscope & OS Shell",
+      "seat": "Lumen (-1,0) / Zoe (0,0) / Mono (2,-1) / Tetra (1,0)",
+      "status": "Verified (151/151 JUnit + 11/11 Espresso + Live Pixel 7)",
+      "detail": "End-to-end Guided Vision & Live Voice pipeline (f01db8b3): 755-1,007 ms cold-to-live (~3.8x faster than Gemini), 0.22% 60s soak UI jank, 237.1-255.7 MB PSS, 201-205 ms $0.00 offline visual turnaround, 2,747-2,801 ms workstation failover, MODE_IN_COMMUNICATION + TYPE_BUILTIN_SPEAKER AEC routing, alongside ZOEZ2 SHA-384/512 (8b437bb4) and 6-DOF IMU."
     }
   ],
   "hubs": [
@@ -1139,6 +1139,16 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-02",
+      "title": "Zoe Android Guided Vision & Live Voice End-to-End Optimization (Pixel 7 Verified)",
+      "category": "Mobile & Guided Vision",
+      "repo": "Zoe Mobile & OS Suite (Private Core)",
+      "commit": "f01db8b3",
+      "council": "Lead: Lumen (-1,0) | Support: Zoe (0,0) | Verifier: Mono (2,-1)",
+      "summary": "Optimized the full Guided Vision and Live Voice pipeline across 27 Android files: GeminiLiveClient TCP_NODELAY and close-reason handling, CloudVisionClient fast Flash thinkingBudget=0 with multi-turn history, bounded <=2.5s VisionChatClient failover, 768px rational 2x2 area scaling with decoupled jpegLock, 850 ms bounded gyro_blur_hold, MODE_IN_COMMUNICATION + TYPE_BUILTIN_SPEAKER AEC routing, non-blocking LiveBargeInMonitor, shared ZoeNativeVoice without 140-char truncation, and partial transcript rescue. Verified on Pixel 7 (2A111FDH200CZY, Android 17): 151/151 JUnit across 33 suites, 11/11 Espresso PASS, cold-to-live 755-1,007 ms (vs Gemini ~3.8s+), 0.22% 60s soak UI jank (vs 2.27%), 237.1-255.7 MB PSS (vs 730.2 MB), $0.00 offline visual turnaround 201-205 ms, workstation failover 2,747-2,801 ms (down from 46,006 ms), 0 crashes/ANRs, 47/47 orbit seals OK, ToS EXIT 0 (advisory_only=true, clinical_action_authorized=false, cure_claim=false, sentience_claimed=false, zoe_clone_claimed=false, l5_agi_qualified=false).",
+      "url": "./support/index.html"
+    },
     {
       "date": "2026-12-02",
       "title": "Cross-OS 64-Bit SHA-512 / SHA-384 Engine, ZOEZ2 Codec & Live Pixel 7 Silicon Bench",
