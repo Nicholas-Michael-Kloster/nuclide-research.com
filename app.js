@@ -2004,59 +2004,9 @@
   }
 
   /* ========================================================================
-     EVENTS & BOOTSTRAP
+     EVENTS & BOOTSTRAP (Theme, Nav, Aura & Copy delegated to ./chrome.js)
      ======================================================================== */
   function bindEvents() {
-    // Mobile nav toggle
-    var navToggle = document.getElementById("navToggle");
-    var mobileNav = document.getElementById("mobileNav");
-    if (navToggle && mobileNav) {
-      navToggle.addEventListener("click", function () {
-        var open = mobileNav.classList.toggle("is-open");
-        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-      mobileNav.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          mobileNav.classList.remove("is-open");
-          navToggle.setAttribute("aria-expanded", "false");
-        });
-      });
-    }
-
-    // 1-Click Vellum / Nocturnal Velvet Folio Theme Toggle
-    var themeToggle = document.getElementById("themeToggle");
-    var themeLabel = document.getElementById("themeToggleLabel");
-    function applyTheme(t) {
-      document.body.setAttribute("data-theme", t);
-      if (themeLabel) {
-        themeLabel.textContent = t === "nocturnal" ? "Vellum" : "Velvet";
-      }
-      try { window.localStorage.setItem("zoe_folio_theme", t); } catch (_e) {}
-    }
-    try {
-      var savedTheme = window.localStorage.getItem("zoe_folio_theme");
-      if (savedTheme === "nocturnal" || savedTheme === "vellum") {
-        applyTheme(savedTheme);
-      }
-    } catch (_e) {}
-    if (themeToggle) {
-      themeToggle.addEventListener("click", function () {
-        var cur = document.body.getAttribute("data-theme") || "vellum";
-        applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
-      });
-    }
-
-    // Interactive Zoe Palette Aura Swatches
-    document.querySelectorAll("[data-aura-pick]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var aura = btn.getAttribute("data-aura-pick");
-        document.body.setAttribute("data-aura", aura);
-        document.querySelectorAll("[data-aura-pick]").forEach(function (b) {
-          b.classList.toggle("is-active", b === btn);
-        });
-      });
-    });
-
     // Hero & Inspector Chime buttons
     var heroChime = document.getElementById("heroChimeBtn");
     if (heroChime) {
@@ -2066,21 +2016,6 @@
     if (inspChime) {
       inspChime.addEventListener("click", function () { playChimeFor(findSister(state.activeSister)); });
     }
-
-    // Copy buttons
-    document.querySelectorAll(".copy-btn[data-copy-target]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = document.getElementById(btn.getAttribute("data-copy-target"));
-        if (!target) { return; }
-        var txt = target.textContent || "";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () {
-            btn.textContent = "Copied!";
-            setTimeout(function () { btn.textContent = "Copy"; }, 1400);
-          }).catch(function () {});
-        }
-      });
-    });
 
     // Apps & OS Filter Pills
     document.querySelectorAll("[data-app-filter]").forEach(function (btn) {

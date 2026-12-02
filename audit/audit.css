@@ -1,7 +1,7 @@
 /* NuClide CryptoGate & 72-Hour Audits Page Styles (inherits ../styles.css tokens) */
 
 .audit-hero {
-  padding-top: 2.5rem;
+  padding-top: 2.4rem;
 }
 
 .audit-hero-grid {
@@ -10,7 +10,7 @@
   grid-template-columns: 1.15fr 0.85fr;
   gap: 2rem;
   align-items: start;
-  padding-bottom: 2.4rem;
+  padding-bottom: 2.2rem;
 }
 
 .audit-summary-card {
@@ -40,6 +40,57 @@
   color: var(--mint);
 }
 
+/* SECTION HEADERS */
+.section-head {
+  text-align: center;
+  max-width: 72ch;
+  margin: 0 auto 2rem;
+}
+
+.section-kicker {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ruby);
+}
+
+.kicker-gold {
+  color: var(--gold-bright);
+}
+
+.kicker-teal {
+  color: #7CEEF2;
+}
+
+.section-intro {
+  margin: 0.55rem auto 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.section-intro code {
+  color: var(--teal);
+}
+
+.intro-light {
+  color: var(--ink-velvet-soft);
+}
+
+.intro-light code {
+  color: #7CF5B5;
+}
+
+.section-obsidian .license-footnote {
+  color: var(--ink-velvet-soft);
+}
+
+.section-obsidian .license-footnote code {
+  color: #7CF5B5;
+}
+
 .audit-tiers-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -59,8 +110,8 @@
 
 /* SAMPLE SCORECARD SHELL */
 .scorecard-shell {
-  background: var(--ivory-card);
-  border: 2px solid var(--ruby-border);
+  background: var(--bg-card);
+  border: 2px solid var(--rule-ruby);
   border-radius: 14px;
   padding: 1.35rem;
   display: grid;
@@ -68,6 +119,7 @@
   gap: 1.15rem;
   min-width: 0;
   max-width: 100%;
+  box-shadow: var(--shadow-folio);
 }
 
 .scorecard-shell > *,
@@ -92,7 +144,7 @@
   align-items: center;
   gap: 0.75rem;
   padding-bottom: 0.9rem;
-  border-bottom: 1px solid var(--ivory-border);
+  border-bottom: 1px solid var(--rule);
 }
 
 .scorecard-id {
@@ -104,11 +156,11 @@
 .sc-pill {
   font-family: var(--font-mono);
   font-size: 0.73rem;
-  background: #FAF6F0;
-  border: 1px solid var(--ivory-border);
+  background: var(--bg-page);
+  border: 1px solid var(--rule);
   padding: 0.28rem 0.6rem;
   border-radius: 6px;
-  color: var(--ink-dark);
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -123,7 +175,7 @@
 
 .sc-seal-label {
   font-weight: 700;
-  color: #9F1239;
+  color: var(--ruby);
 }
 
 .sc-seal-hash {
@@ -141,8 +193,8 @@
 }
 
 .kpi-box {
-  background: #FAF6F0;
-  border: 1px solid var(--ivory-border);
+  background: var(--bg-page);
+  border: 1px solid var(--rule);
   border-left: 4px solid var(--teal);
   border-radius: 10px;
   padding: 0.85rem 1rem;
@@ -152,8 +204,8 @@
 }
 
 .kpi-grade {
-  border-left-color: #9F1239;
-  background: #FFF1F4;
+  border-left-color: var(--ruby);
+  background: var(--aura-tint);
 }
 
 .kpi-label {
@@ -168,7 +220,7 @@
   font-family: var(--font-mono);
   font-size: 1.55rem;
   line-height: 1.15;
-  color: #300816;
+  color: var(--ink);
 }
 
 .kpi-sub {
@@ -188,19 +240,21 @@
   font-weight: 600;
   padding: 0.52rem 0.92rem;
   border-radius: 7px;
-  border: 1px solid #CFC3B2;
-  background: #FAF6F0;
-  color: var(--ink-dark);
+  border: 1px solid var(--rule);
+  background: var(--bg-page);
+  color: var(--ink);
   cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 
 .sc-tab-btn:hover {
-  border-color: #9F1239;
+  border-color: var(--ruby);
+  color: var(--ruby);
 }
 
 .sc-tab-btn.is-active {
-  background: #300816;
-  border-color: #300816;
+  background: var(--ruby);
+  border-color: var(--ruby);
   color: #FFFFFF;
 }
 
@@ -211,7 +265,12 @@
 .sc-panel h3 {
   margin: 0 0 0.65rem;
   font-size: 1.05rem;
-  color: #300816;
+  color: var(--ink);
+}
+
+.sc-panel h3 code,
+.sc-note code {
+  color: var(--teal);
 }
 
 .sc-note {
@@ -229,8 +288,9 @@
 .sc-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--ivory-border);
+  border: 1px solid var(--rule);
   border-radius: 8px;
+  background: var(--bg-card-elev);
 }
 
 .sc-table {
@@ -238,10 +298,11 @@
   border-collapse: collapse;
   font-size: 0.81rem;
   text-align: left;
+  color: var(--ink);
 }
 
 .sc-table th {
-  background: #300816;
+  background: #2B0815;
   color: #FFF4F6;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -251,8 +312,12 @@
 
 .sc-table td {
   padding: 0.5rem 0.68rem;
-  border-top: 1px solid var(--ivory-border);
+  border-top: 1px solid var(--rule);
   vertical-align: top;
+}
+
+.sc-table td code {
+  color: var(--teal);
 }
 
 .sc-badge {
@@ -294,6 +359,14 @@
   margin-bottom: 0.75rem;
 }
 
+.sc-code-head strong {
+  color: var(--ink);
+}
+
+.sc-code-head code {
+  color: var(--teal);
+}
+
 .sc-code-meta {
   display: block;
   font-family: var(--font-mono);
@@ -322,9 +395,9 @@
 }
 
 .roadmap-card {
-  background: #FAF6F0;
-  border: 1px solid var(--ivory-border);
-  border-top: 4px solid #9F1239;
+  background: var(--bg-page);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ruby);
   border-radius: 10px;
   padding: 1rem;
 }
@@ -333,14 +406,14 @@
   margin: 0 0 0.55rem;
   font-family: var(--font-mono);
   font-size: 0.88rem;
-  color: #300816;
+  color: var(--ink);
 }
 
 .roadmap-card ul {
   margin: 0;
   padding-left: 1.05rem;
   font-size: 0.85rem;
-  color: var(--ink-muted);
+  color: var(--ink-soft);
   display: grid;
   gap: 0.4rem;
 }
@@ -414,7 +487,7 @@
   }
 
   .sc-table tr {
-    border-top: 1px solid var(--ivory-border);
+    border-top: 1px solid var(--rule);
     padding: 0.45rem 0;
   }
 

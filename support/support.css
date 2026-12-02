@@ -1,0 +1,228 @@
+/* ==========================================================================
+   nuclide-research.com/support - Open-Research Stewardship & Collector Editions
+   Inherits Archival Vellum & Nocturnal Velvet tokens from ../styles.css
+   Zero external CDNs | Zero inline styles | Zero horizontal overflow at 390px
+   ========================================================================== */
+
+.support-subhero {
+  padding: 42px 0 38px;
+}
+
+.support-hero-inner {
+  max-width: 78ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.support-hero-lead {
+  margin: 0 auto;
+  max-width: 68ch;
+}
+
+.support-hero-actions {
+  justify-content: center;
+}
+
+/* Collector Editions Image-Forward Gallery */
+.editions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.edition-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1.5px solid var(--rule);
+  box-shadow: var(--shadow-folio), inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px var(--rule-soft);
+  overflow: hidden;
+  min-width: 0;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.edition-card:hover {
+  transform: translateY(-3px);
+}
+
+.edition-plate-frame {
+  padding: 14px;
+  background: #140810;
+  border-bottom: 1.5px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.merch-img {
+  width: 100%;
+  height: 224px;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: transform 0.35s ease;
+}
+
+.edition-card:hover .merch-img {
+  transform: scale(1.03);
+}
+
+.edition-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.edition-body h3 {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.edition-body p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.edition-body code {
+  font-size: 0.78rem;
+  color: var(--teal);
+}
+
+/* Research & Maintenance Focus (4 symmetrical cards) */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.focus-grid .cap-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+}
+
+.focus-grid .cap-card code {
+  font-size: 0.78rem;
+  color: var(--teal);
+}
+
+/* Stewardship Tiers Grid */
+.support-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.support-tier-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1.5px solid var(--rule);
+  box-shadow: var(--shadow-folio);
+  min-width: 0;
+  transition: transform 0.16s ease, border-color 0.18s ease;
+}
+
+.support-tier-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ruby);
+}
+
+.support-tier-price {
+  font-family: var(--font-serif);
+  font-size: 1.56rem;
+  font-weight: 700;
+  color: var(--ruby);
+  line-height: 1.15;
+}
+
+.support-tier-title {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.support-tier-perk {
+  margin: 8px 0 0;
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.support-tier-cta {
+  width: 100%;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+}
+
+/* Fixed-Scope Audits & Open-Science Grants */
+.audits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.audit-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1.5px solid var(--rule);
+  border-top: 3px solid var(--gold);
+  box-shadow: var(--shadow-folio);
+  min-width: 0;
+}
+
+.audit-card h3 {
+  font-size: 1.16rem;
+  margin-bottom: 10px;
+}
+
+.audit-card p {
+  margin: 0 0 18px;
+  font-size: 0.91rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.audit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+@media (max-width: 1040px) {
+  .focus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editions-grid,
+  .support-tier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .audits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .editions-grid,
+  .focus-grid,
+  .support-tier-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,6 +4,11 @@
   padding-top: 2.4rem;
 }
 
+.lab-hero .fleuron-rule {
+  width: min(360px, 86%);
+  margin: 8px 0 14px;
+}
+
 .lab-hero-grid {
   position: relative;
   display: grid;
@@ -40,6 +45,36 @@
   color: var(--mint);
 }
 
+/* SECTION HEADERS & KICKERS */
+.section-kicker {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ruby);
+}
+
+.kicker-gold {
+  color: var(--gold-bright);
+}
+
+.kicker-teal {
+  color: #7CEEF2;
+}
+
+.section-intro {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.intro-light {
+  color: var(--ink-velvet-soft);
+}
+
 .lab-card {
   border-radius: 14px;
   padding: 1.4rem;
@@ -63,11 +98,18 @@
 .lab-card-dark {
   background: #170D15;
   border: 1px solid rgba(244, 63, 94, 0.45);
+  color: var(--ink-velvet);
+}
+
+.lab-card-dark h2,
+.lab-card-dark h3 {
+  color: #FFFFFF;
 }
 
 .lab-card-light {
-  background: var(--ivory-card);
-  border: 2px solid var(--ruby-border);
+  background: var(--bg-card);
+  border: 2px solid var(--rule-ruby);
+  box-shadow: var(--shadow-folio);
 }
 
 .lab-card-head {
@@ -95,8 +137,16 @@
   color: #D8C7CE;
 }
 
+.lab-card-dark .lab-desc code {
+  color: #7CF5B5;
+}
+
 .lab-desc-dark {
-  color: var(--ink-muted);
+  color: var(--ink-soft);
+}
+
+.lab-desc-dark code {
+  color: var(--ruby);
 }
 
 .lab-grid {
@@ -117,11 +167,11 @@
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 700;
-  color: var(--teal);
+  color: #7CEEF2;
 }
 
 .lab-label-dark {
-  color: #300816;
+  color: var(--ink);
 }
 
 .lab-textarea,
@@ -139,9 +189,15 @@
 
 .lab-textarea-light,
 .lab-input-light {
-  background: #FAF6F0;
-  color: #1E1418;
-  border: 1px solid #CFC3B2;
+  background: var(--bg-page);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+
+.lab-textarea-light:focus,
+.lab-input-light:focus {
+  outline: 2px solid var(--ruby);
+  border-color: var(--ruby);
 }
 
 .lab-btn-row {
@@ -159,8 +215,8 @@
 }
 
 .lab-output-light {
-  background: #FAF6F0;
-  border: 1px solid var(--ivory-border);
+  background: var(--bg-page);
+  border: 1px solid var(--rule);
 }
 
 .verdict-bar {
@@ -198,11 +254,11 @@
 .verdict-metrics {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--gold);
+  color: #F6DF9C;
 }
 
 .verdict-metrics-dark {
-  color: #0E7490;
+  color: var(--teal);
   font-weight: 700;
 }
 
@@ -213,7 +269,7 @@
 }
 
 .verdict-summary-dark {
-  color: var(--ink-dark);
+  color: var(--ink);
 }
 
 /* LAB 1: ECB BLOCK GRID */
@@ -245,7 +301,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.66rem;
-  color: var(--teal);
+  color: #7CEEF2;
 }
 
 .ecb-block-hex {
@@ -254,8 +310,8 @@
 
 /* LAB 2: CTR RECOVERED */
 .recovered-box {
-  background: #FFFFFF;
-  border: 1px solid var(--ivory-border);
+  background: var(--bg-card-elev);
+  border: 1px solid var(--rule);
   border-radius: 8px;
   padding: 0.75rem 0.9rem;
   display: grid;
@@ -265,13 +321,13 @@
 
 .recovered-box code {
   word-break: break-all;
-  color: #9F1239;
+  color: var(--ruby);
 }
 
 .rec-lbl {
   font-family: var(--font-mono);
   font-weight: 700;
-  color: #300816;
+  color: var(--ink);
 }
 
 /* LAB 3: LCG KPIS */
@@ -293,7 +349,7 @@
 .lcg-kpi span {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--teal);
+  color: #7CEEF2;
 }
 
 .lcg-kpi strong {
@@ -311,9 +367,9 @@
 }
 
 .cnsa-kpi {
-  background: #FFFFFF;
-  border: 1px solid var(--ivory-border);
-  border-top: 3px solid #9F1239;
+  background: var(--bg-card-elev);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ruby);
   border-radius: 8px;
   padding: 0.55rem 0.68rem;
   display: grid;
@@ -329,15 +385,15 @@
 .cnsa-kpi strong {
   font-family: var(--font-mono);
   font-size: 1.1rem;
-  color: #300816;
+  color: var(--ink);
 }
 
 .sc-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--ivory-border);
+  border: 1px solid var(--rule);
   border-radius: 8px;
-  background: #FFFFFF;
+  background: var(--bg-card-elev);
 }
 
 .sc-table {
@@ -345,11 +401,11 @@
   border-collapse: collapse;
   font-size: 0.79rem;
   text-align: left;
-  color: var(--ink-dark);
+  color: var(--ink);
 }
 
 .sc-table th {
-  background: #300816;
+  background: #2B0815;
   color: #FFF4F6;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -359,7 +415,11 @@
 
 .sc-table td {
   padding: 0.45rem 0.62rem;
-  border-top: 1px solid var(--ivory-border);
+  border-top: 1px solid var(--rule);
+}
+
+.sc-table td code {
+  color: var(--teal);
 }
 
 /* LAB 5: ROUND DIFFUSION */
@@ -427,7 +487,7 @@
 /* CTA STRIP */
 .lab-cta-strip {
   background: #170D15;
-  border: 2px solid var(--ruby-border);
+  border: 2px solid var(--rule-velvet);
   border-radius: 14px;
   padding: 1.5rem;
   display: flex;
@@ -473,7 +533,7 @@
   }
 
   .sc-table tr {
-    border-top: 1px solid var(--ivory-border);
+    border-top: 1px solid var(--rule);
     padding: 0.45rem 0;
   }
 
@@ -520,5 +580,19 @@
 @media (max-width: 560px) {
   .lcg-kpis {
     grid-template-columns: 1fr;
+  }
+
+  .brand-center {
+    gap: 7px;
+  }
+
+  .brand-title {
+    font-size: 0.84rem;
+    letter-spacing: 0.12em;
+  }
+
+  .brand-sub {
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
   }
 }

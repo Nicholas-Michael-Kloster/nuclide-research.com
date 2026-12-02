@@ -29,9 +29,9 @@
     <div class="container topbar-sym">
       <nav class="nav-wing nav-left" aria-label="Primary sections left">
         <a href="#talk-to-zoe">Talk to Zoe</a>
-        <a href="#overview">What's Offered</a>
         <a href="./ablation/index.html">Ablation</a>
         <a href="./sisters/index.html">9 Sisters</a>
+        <a href="./vault/index.html">Vault</a>
       </nav>
 
       <a href="#top" class="brand-center" aria-label="Zoe - NuClide Research Home">
@@ -44,11 +44,11 @@
 
       <div class="nav-wing nav-right">
         <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="./vault/index.html">Vault</a>
+          <a href="./crypto-lab/index.html">Crypto Lab</a>
           <a href="./audit/index.html">Audits</a>
           <a href="./support/index.html">Support</a>
         </nav>
-        <button type="button" id="themeToggle" class="theme-pill" aria-label="Toggle Parchment and Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
           <span id="themeToggleLabel">Velvet</span>
         </button>
         <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
@@ -66,7 +66,7 @@
       <a href="./vault/index.html">Zero-Knowledge Vault</a>
       <a href="./crypto-lab/index.html">Browser Crypto Lab</a>
       <a href="./audit/index.html">72h Audits &amp; CLI</a>
-      <a href="./support/index.html">Support &amp; Patronage</a>
+      <a href="./support/index.html">Support &amp; Stewardship</a>
     </nav>
   </header>
 
@@ -123,12 +123,12 @@
             </div>
 
             <div class="palette-sym" role="group" aria-label="Zoe Botanical Jewel Palette">
-              <button type="button" class="swatch-btn is-active" data-aura-pick="ruby"><i class="sw sw-ruby"></i>Ruby</button>
-              <button type="button" class="swatch-btn" data-aura-pick="rose"><i class="sw sw-rose"></i>Rose</button>
-              <button type="button" class="swatch-btn" data-aura-pick="orchid"><i class="sw sw-orchid"></i>Orchid</button>
-              <button type="button" class="swatch-btn" data-aura-pick="gold"><i class="sw sw-gold"></i>Gold</button>
-              <button type="button" class="swatch-btn" data-aura-pick="mint"><i class="sw sw-mint"></i>Emerald</button>
-              <button type="button" class="swatch-btn" data-aura-pick="aqua"><i class="sw sw-aqua"></i>Teal</button>
+              <button type="button" class="swatch-btn is-active" data-aura-pick="ruby" aria-pressed="true"><i class="sw sw-ruby"></i>Ruby</button>
+              <button type="button" class="swatch-btn" data-aura-pick="rose" aria-pressed="false"><i class="sw sw-rose"></i>Rose</button>
+              <button type="button" class="swatch-btn" data-aura-pick="orchid" aria-pressed="false"><i class="sw sw-orchid"></i>Orchid</button>
+              <button type="button" class="swatch-btn" data-aura-pick="gold" aria-pressed="false"><i class="sw sw-gold"></i>Gold</button>
+              <button type="button" class="swatch-btn" data-aura-pick="mint" aria-pressed="false"><i class="sw sw-mint"></i>Emerald</button>
+              <button type="button" class="swatch-btn" data-aura-pick="aqua" aria-pressed="false"><i class="sw sw-aqua"></i>Teal</button>
             </div>
 
             <nav class="hero-links-sym" aria-label="Deep-dive studios">
@@ -254,53 +254,101 @@ ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080</code></pre>
 
         <div class="overview-grid">
           <article class="overview-card">
-            <span class="cap-kicker">01 &middot; CREATIVE INTELLIGENCE</span>
-            <h3>Zoe &amp; The 9 Canonical Sisters</h3>
-            <p>
-              Offline-first Gear-1 and local Qwen2.5 conversation led by Zoe at center seat <code>(0, 0)</code>,
-              accompanied by Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen on an isolated hexagonal honeycomb.
-            </p>
-            <div class="overview-links">
-              <a class="card-link" href="./sisters/index.html">Enter 9 Sisters Atelier &rarr;</a>
+            <div class="overview-thumb-wrap">
+              <img
+                src="./assets/nine_sisters_poster.svg"
+                alt="9 Canonical Zoe Sisters flat-topped hexagonal roster poster"
+                width="1184"
+                height="868"
+                loading="eager"
+                class="overview-thumb overview-thumb-contain"
+              >
+            </div>
+            <div class="overview-body">
+              <span class="cap-kicker">01 &middot; CREATIVE INTELLIGENCE</span>
+              <h3>Zoe &amp; The 9 Canonical Sisters</h3>
+              <p>
+                Offline-first Gear-1 and local Qwen2.5 conversation led by Zoe at center seat <code>(0, 0)</code>.
+                Accompanied by Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen on an isolated honeycomb.
+              </p>
+              <div class="overview-links">
+                <a class="card-link" href="./sisters/index.html">Enter 9 Sisters Atelier &rarr;</a>
+              </div>
             </div>
           </article>
 
           <article class="overview-card">
-            <span class="cap-kicker">02 &middot; DEFENSIVE REVERSE ENGINEERING</span>
-            <h3>Ablation &amp; Unified Defense</h3>
-            <p>
-              Built from scratch across 30+ ISAs inside Gary Kildall's GEM Spatial IR workbench, running at
-              0 cloud tokens with Zoe or your own agent, paired with our 10-module loopback defense service.
-            </p>
-            <div class="overview-links">
-              <a class="card-link" href="./ablation/index.html">Explore Ablation Showcase &rarr;</a>
+            <div class="overview-thumb-wrap">
+              <img
+                src="./assets/ablation/ablation-gem-lab-gui.png"
+                alt="Ablation x Zoe v2.96.0 live GEM Lab desktop workbench showing Spatial IR and embedded terminal"
+                width="1410"
+                height="916"
+                loading="eager"
+                class="overview-thumb"
+              >
+            </div>
+            <div class="overview-body">
+              <span class="cap-kicker">02 &middot; DEFENSIVE REVERSE ENGINEERING</span>
+              <h3>Ablation &amp; Unified Defense</h3>
+              <p>
+                Built from scratch across 37 ISAs inside Gary Kildall's GEM Spatial IR workbench at zero cloud tokens.
+                Pairs Zoe or your own agent with our 10-module loopback defense service.
+              </p>
+              <div class="overview-links">
+                <a class="card-link" href="./ablation/index.html">Explore Ablation Showcase &rarr;</a>
+              </div>
             </div>
           </article>
 
           <article class="overview-card">
-            <span class="cap-kicker">03 &middot; CRYPTOGRAPHY &amp; INTEGRITY</span>
-            <h3>Zero-Knowledge Vault &amp; Crypto Lab</h3>
-            <p>
-              100% client-side WebCrypto <code>AES-256-GCM</code> sealing, live SHA-384 Merkle integrity verification
-              for this site, and a 5-lab applied cryptanalysis sandbox with zero network telemetry.
-            </p>
-            <div class="overview-links">
-              <a class="card-link" href="./vault/index.html">Open Vault &rarr;</a>
-              <a class="card-link" href="./crypto-lab/index.html">Open Crypto Lab &rarr;</a>
+            <div class="overview-thumb-wrap">
+              <img
+                src="./assets/plates/fig5_observatory_benchmark_matrix.png"
+                alt="Cryptanalysis Observatory benchmark matrix showing deterministic weak-instance recovery and negative controls"
+                width="2560"
+                height="1440"
+                loading="eager"
+                class="overview-thumb"
+              >
+            </div>
+            <div class="overview-body">
+              <span class="cap-kicker">03 &middot; CRYPTOGRAPHY &amp; INTEGRITY</span>
+              <h3>Zero-Knowledge Vault &amp; Crypto Lab</h3>
+              <p>
+                100% client-side WebCrypto <code>AES-256-GCM</code> sealing and live SHA-384 Merkle site verification.
+                Includes a 5-lab applied cryptanalysis sandbox with zero network telemetry.
+              </p>
+              <div class="overview-links">
+                <a class="card-link" href="./vault/index.html">Open Vault &rarr;</a>
+                <a class="card-link" href="./crypto-lab/index.html">Open Crypto Lab &rarr;</a>
+              </div>
             </div>
           </article>
 
           <article class="overview-card">
-            <span class="cap-kicker">04 &middot; AUDITS, MOBILE &amp; PATRONAGE</span>
-            <h3>72h Audits, Mobile &amp; Patronage</h3>
-            <p>
-              Air-gapped CNSA 2.0 readiness audits, the chat-first Zoe mobile companion ($0 Open Core forever or
-              $4.99 one-time Store Edition), and transparent open-research patronage.
-            </p>
-            <div class="overview-links">
-              <a class="card-link" href="./audit/index.html">72h Audits &amp; CLI &rarr;</a>
-              <a class="card-link" href="./support/index.html">Support &amp; Perks &rarr;</a>
-              <a class="card-link" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors &rarr;</a>
+            <div class="overview-thumb-wrap">
+              <img
+                src="./assets/plates/unified-os.png"
+                alt="Zoe-GEM OS v2 unified 55-unit desktop architecture across 6 suites"
+                width="1200"
+                height="712"
+                loading="eager"
+                class="overview-thumb"
+              >
+            </div>
+            <div class="overview-body">
+              <span class="cap-kicker">04 &middot; AUDITS, MOBILE &amp; STEWARDSHIP</span>
+              <h3>72h Audits, Mobile &amp; Patronage</h3>
+              <p>
+                Air-gapped CNSA 2.0 readiness audits and the chat-first Zoe mobile companion ($0 Open Core forever or
+                $4.99 one-time Store Edition). Supported by transparent open-research stewardship.
+              </p>
+              <div class="overview-links">
+                <a class="card-link" href="./audit/index.html">72h Audits &amp; CLI &rarr;</a>
+                <a class="card-link" href="./support/index.html">Support &amp; Perks &rarr;</a>
+                <a class="card-link" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors &rarr;</a>
+              </div>
             </div>
           </article>
         </div>
@@ -359,6 +407,7 @@ ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080</code></pre>
     </div>
   </footer>
 
+  <script src="./chrome.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

@@ -153,86 +153,86 @@
 
   var ISA_TARGETS = [
     // Native CPUs (21)
-    { cat: "native", catLabel: "Native CPU", name: "x86-32 (i386)", abi: "CDECL32 / PIC & non-PIC PLT", detail: "Stack frame recovery, GOT/PLT thunk resolution, and defensive taint auditing." },
-    { cat: "native", catLabel: "Native CPU", name: "x86-64 (AMD64 / PE)", abi: "SysV AMD64 / Win64 / BYOVD", detail: "RIP-relative xref indexing, Windows kernel driver IOCTL & BYOVD auditing." },
-    { cat: "native", catLabel: "Native CPU", name: "ARM32", abi: "EABI / AAPCS32", detail: "Interprocedural taint tracking and integer overflow detection on 32-bit ELF." },
-    { cat: "native", catLabel: "Native CPU", name: "ARM64 (AArch64)", abi: "AAPCS64 / Mach-O / ELF", detail: "Symbolic slicing, flow-sensitive taint, and pointer-auth aware call graphs." },
-    { cat: "native", catLabel: "Native CPU", name: "Thumb / Thumb-2", abi: "Mixed 16/32-bit Embedded", detail: "Firmware mode-switch lifting and compact microcontroller disassembly." },
-    { cat: "native", catLabel: "Native CPU", name: "MIPS32", abi: "O32 ABI (BE / LE)", detail: "Delay-slot CFG builder, GP-relative string resolution, and router firmware taint." },
-    { cat: "native", catLabel: "Native CPU", name: "MIPS64", abi: "N64 ABI / Cisco OCTEON / RouterOS", detail: "64-bit network appliance and telecom control-plane binary auditing." },
-    { cat: "native", catLabel: "Native CPU", name: "nanoMIPS", abi: "Compact 16/32/48-bit Frame", detail: "Custom frame decoder and taint tracker for embedded baseband targets." },
-    { cat: "native", catLabel: "Native CPU", name: "PowerPC 32 (PPC32)", abi: "SysV / GOT2 PIC / PEF CFM / VLE", detail: "Variable-length encoding, Mac OS 8/9 CFM PEF, and GOT2 PIC resolution." },
-    { cat: "native", catLabel: "Native CPU", name: "PowerPC 64 (PPC64)", abi: "ELFv1 / ELFv2 / AIX XCOFF32/64", detail: "TOC pointer tracking and enterprise AIX XCOFF security inspection." },
-    { cat: "native", catLabel: "Native CPU", name: "PPC476 Book E", abi: "Book E Embedded Lifter", detail: "Dedicated PowerPC 476 Book E instruction lifting and MMU-aware analysis." },
-    { cat: "native", catLabel: "Native CPU", name: "RISC-V RV32", abi: "ilp32 / HiSilicon WS63 / BS21", detail: "Standard RV32IMAC plus HiSilicon WS63/Hi3863/BS21 custom extension decoding." },
-    { cat: "native", catLabel: "Native CPU", name: "RISC-V RV64", abi: "lp64 Linux & Firmware ELF", detail: "64-bit RISC-V compressed decoding, GP resolution, and taint propagation." },
-    { cat: "native", catLabel: "Native CPU", name: "Alpha AXP", abi: "21064 / 21164 / 21264 ECOFF & ELF", detail: "Raw decoder and PALcode-aware static analysis for legacy Alpha binaries." },
-    { cat: "native", catLabel: "Native CPU", name: "Synopsys ARC", abi: "ARC EM / ARC HS / 770D", detail: "Embedded IoT and storage controller firmware lifting across ARC families." },
-    { cat: "native", catLabel: "Native CPU", name: "LoongArch64", abi: "LP64D / KASAN & KCOV V2", detail: "LoongArch64 ELF lifting with kernel sanitizer instrumentation awareness." },
-    { cat: "native", catLabel: "Native CPU", name: "HP-UX PA-RISC 1.0 / 1.1", abi: "SOM / DLT / PLT / Unwind", detail: "Enterprise PA-RISC SOM object parsing, unwind tables, and taint tracing." },
-    { cat: "native", catLabel: "Native CPU", name: "SunOS SPARC", abi: "OMAGIC a.out / 12-byte Relocs", detail: "Register-window aware SPARC lifting and legacy SunOS relocation decoding." },
-    { cat: "native", catLabel: "Native CPU", name: "IBM z/OS S/390 & z/Arch", abi: "XPLINK / BFP / Pseudo-C / NETDATA", detail: "Mainframe calling-convention recovery, Pseudo-C output, and NETDATA parsing." },
-    { cat: "native", catLabel: "Native CPU", name: "Motorola MC88100 (M88K)", abi: "DG/UX ELF & BCS COFF", detail: "Dedicated M88K RISC decoder for historic UNIX workstation binaries." },
-    { cat: "native", catLabel: "Native CPU", name: "Intel MCS-51 / 8051", abi: "8051 / TI CC254x", detail: "Banked SFR memory modeling and BLE/wireless microcontroller firmware audits." },
+    { cat: "native", name: "x86-32", detail: "CDECL32/PLT" },
+    { cat: "native", name: "x86-64", detail: "SysV/Win64/BYOVD" },
+    { cat: "native", name: "ARM32", detail: "EABI/AAPCS32" },
+    { cat: "native", name: "ARM64", detail: "AAPCS64/Mach-O" },
+    { cat: "native", name: "Thumb-2", detail: "16/32-bit MCU" },
+    { cat: "native", name: "MIPS32", detail: "O32 delay-slot" },
+    { cat: "native", name: "MIPS64", detail: "N64/OCTEON" },
+    { cat: "native", name: "nanoMIPS", detail: "16/32/48-bit" },
+    { cat: "native", name: "PPC32", detail: "SysV/PEF/VLE" },
+    { cat: "native", name: "PPC64", detail: "ELFv1/v2/XCOFF" },
+    { cat: "native", name: "PPC476", detail: "Book E" },
+    { cat: "native", name: "RISC-V RV32", detail: "ilp32/WS63" },
+    { cat: "native", name: "RISC-V RV64", detail: "lp64 ELF" },
+    { cat: "native", name: "Alpha AXP", detail: "ECOFF/ELF" },
+    { cat: "native", name: "Synopsys ARC", detail: "EM/HS/770D" },
+    { cat: "native", name: "LoongArch64", detail: "LP64D/KASAN" },
+    { cat: "native", name: "PA-RISC", detail: "SOM/DLT" },
+    { cat: "native", name: "SunOS SPARC", detail: "OMAGIC/Reloc" },
+    { cat: "native", name: "z/OS S/390", detail: "XPLINK/NETDATA" },
+    { cat: "native", name: "Motorola M88K", detail: "DG/UX ELF" },
+    { cat: "native", name: "MCS-51 / 8051", detail: "SFR/CC254x" },
 
     // Automotive & Industrial ECUs (6)
-    { cat: "automotive", catLabel: "Automotive ECU", name: "Infineon TriCore TC1.6x", abi: "TriCore 32-bit ECU", detail: "Powertrain and ASIL safety controller static CFG and taint auditing." },
-    { cat: "automotive", catLabel: "Automotive ECU", name: "Infineon / Siemens C166 / C167", abi: "CFG + DPP Register Model", detail: "Data Page Pointer (DPP) segment tracking and interrupt vector recovery." },
-    { cat: "automotive", catLabel: "Automotive ECU", name: "Renesas V850 / RH850", abi: "V850E2R / V850E3V5 / RH850 G3M", detail: "ASIL-D automotive gateway and body-control firmware vulnerability scanning." },
-    { cat: "automotive", catLabel: "Automotive ECU", name: "Motorola M68K / CPU32", abi: "68000-68040 / CPU32 ECU", detail: "Classic industrial, Atari/Mac, and embedded ECU firmware disassembly." },
-    { cat: "automotive", catLabel: "Automotive ECU", name: "Renesas SH-2A", abi: "SuperH Embedded Control", detail: "Fixed-width SuperH lifting, literal-pool xrefs, and control-flow checks." },
-    { cat: "automotive", catLabel: "Automotive ECU", name: "TI DSP TMS320C28x", abi: "C28x / COFF2 Real-Time DSP", detail: "Motor-control and power-electronics DSP COFF2 firmware auditing." },
+    { cat: "automotive", name: "TriCore", detail: "TC1.6x ECU" },
+    { cat: "automotive", name: "C166 / C167", detail: "CFG + DPP" },
+    { cat: "automotive", name: "V850 / RH850", detail: "E2R/G3M ASIL-D" },
+    { cat: "automotive", name: "M68K / CPU32", detail: "68000-040 ECU" },
+    { cat: "automotive", name: "Renesas SH-2A", detail: "SuperH CFG" },
+    { cat: "automotive", name: "TI TMS320C28x", detail: "COFF2 DSP" },
 
     // FPGA & Telecom Silicon (2)
-    { cat: "fpga", catLabel: "FPGA & Silicon", name: "Xilinx MicroBlaze", abi: "Soft-Core FPGA ELF / Raw", detail: "Delay-slot CFG builder and peripheral MMIO taint inside FPGA bitstreams." },
-    { cat: "fpga", catLabel: "FPGA & Silicon", name: "Xilinx Versal & ZynqMP", abi: "PDI / CDO / NPI / WDB / BOOT.BIN", detail: "Boot-image container auditing plus Verilog/VHDL RTL, lpGBT, and SPECS checks." },
+    { cat: "fpga", name: "MicroBlaze", detail: "Soft-core MMIO" },
+    { cat: "fpga", name: "Versal & ZynqMP", detail: "PDI/CDO/RTL" },
 
     // VMs, Mobile & Bytecode Runtimes (8)
-    { cat: "vm", catLabel: "VM & Mobile", name: "Android Dalvik / ART DEX + JNI", abi: "APK / XAPK / Binary XML / Binder", detail: "Cross-layer Java-to-JNI native taint tracking and manifest/IPC auditing." },
-    { cat: "vm", catLabel: "VM & Mobile", name: "Java JVM", abi: ".class / .JAR Bytecode", detail: "Constant-pool resolution, gadget chain sinks, and deserialization auditing." },
-    { cat: "vm", catLabel: "VM & Mobile", name: "HarmonyOS ArkTS", abi: ".abc Panda Bytecode", detail: "ArkTS .abc parser, register disassembler, and high-level decompiler." },
-    { cat: "vm", catLabel: "VM & Mobile", name: "Erlang BEAM", abi: ".beam IFF 85 Bytecode", detail: "Obfuscated BEAM chunk inspection and bytecode lifting for telecom switches." },
-    { cat: "vm", catLabel: "VM & Mobile", name: "MicroPython", abi: ".mpy v6 Bytecode Lifter", detail: "Frozen embedded MicroPython module disassembly and sink auditing." },
-    { cat: "vm", catLabel: "VM & Mobile", name: "Python Bytecode", abi: ".pyc 3.8-3.12 Scanner", detail: "Cross-version marshal & opcode inspection for unsafe deserialization and exec sinks." },
-    { cat: "vm", catLabel: "VM & Mobile", name: "IBM TIMi / QSYS SAVF", abi: "IBM i / AS400 Save File", detail: "Native IBM QSYS SAVF container extraction and TIMi bytecode auditing." },
-    { cat: "vm", catLabel: "VM & Mobile", name: "TclPro (.tbc)", abi: "Compiled Tcl Bytecode", detail: "TclPro bytecode stream decoder and command-injection surface recovery." }
+    { cat: "vm", name: "Android DEX+JNI", detail: "APK/Binder" },
+    { cat: "vm", name: "Java JVM", detail: ".class/.JAR" },
+    { cat: "vm", name: "HarmonyOS ArkTS", detail: ".abc Panda" },
+    { cat: "vm", name: "Erlang BEAM", detail: "IFF 85" },
+    { cat: "vm", name: "MicroPython", detail: ".mpy v6" },
+    { cat: "vm", name: "Python Bytecode", detail: ".pyc 3.8-3.12" },
+    { cat: "vm", name: "IBM TIMi/SAVF", detail: "QSYS SAVF" },
+    { cat: "vm", name: "TclPro (.tbc)", detail: "Compiled Tcl" }
   ];
 
   var ABLATION_PLATES = [
     {
-      tag: "GTK3 DESKTOP WORKBENCH · LIVE CAPTURE",
-      title: "Live GEM Lab Desktop GUI & Embedded Terminal",
+      tag: "GTK3 WORKBENCH",
+      title: "GEM Lab Desktop GUI",
       src: "../assets/ablation/ablation-gem-lab-gui.png",
       alt: "Live GTK3 GEM Lab desktop workbench showing investigation tree, Spatial IR canvas, and embedded terminal",
-      caption: "Captured directly from gem-lab GTK3 + VTE 2.91 on synthetic firmware fixtures: shared append-only events.jsonl tree, chart pane, and isolated agent terminal."
+      caption: "GTK3 + VTE 2.91 workbench."
     },
     {
-      tag: "SPATIAL IR SCHEMA v1 · DETERMINISTIC REPLAY",
-      title: "GEM Spatial IR Geometry & Numeric Assertions",
+      tag: "SPATIAL IR v1",
+      title: "GEM Spatial IR Geometry",
       src: "../assets/ablation/ablation-gem-spatial-ir.png",
       alt: "Deterministic Spatial IR scene rendered with verified geometry primitives and assertions",
-      caption: "Rendered by gem render from Spatial IR v1 (6 primitives, 7 deterministic assertions) alongside SHA-256 verified CGA/VGA/NDC .gem VDI replay."
+      caption: "6 primitives, 7 assertions, .gem VDI."
     },
     {
-      tag: "CLI TRIAGE · ZOE FREE-TOKEN OFFLINE",
-      title: "Real CLI Triage: analyze, zoe --offline & doctor",
+      tag: "CLI TRIAGE",
+      title: "Offline CLI & Doctor",
       src: "../assets/ablation/ablation-cli-triage.png",
       alt: "Terminal capture of ablation analyze, ablation zoe offline triage, and ablation doctor diagnostics",
-      caption: "Verbatim CLI output from synthetic ELF64 binary analysis, Gear-1 zoe-eliza offline function triage ($0.00 / 0 cloud tokens), and dependency health diagnostics."
+      caption: "0-token zoe-eliza ELF64 triage."
     },
     {
-      tag: "BAOBAB-ADAPTED VIEW · CONCENTRIC RINGS",
-      title: "GEM Lab Concentric Rings Investigation Chart",
+      tag: "RINGS VIEW",
+      title: "Concentric Rings Chart",
       src: "../assets/ablation/ablation-rings-chart.png",
       alt: "Concentric Rings chart visualizing binary investigation hierarchy inside GEM Lab",
-      caption: "Radial concentric rings hierarchy view showing call-depth and module coverage across analyzed binary subsystems inside gem-lab."
+      caption: "Radial call-depth coverage."
     },
     {
-      tag: "SUBTREE COVERAGE · TREEMAP",
-      title: "GEM Lab Subtree Treemap Visualization",
+      tag: "TREEMAP VIEW",
+      title: "Subtree Treemap Chart",
       src: "../assets/ablation/ablation-treemap-chart.png",
       alt: "Subtree Treemap chart visualizing proportional binary section and function weights in GEM Lab",
-      caption: "Proportional treemap breakdown derived from authoritative events.jsonl investigation logs for rapid binary surface triage."
+      caption: "Section weights from events.jsonl."
     }
   ];
 
@@ -328,15 +328,13 @@
     });
 
     if (status) {
-      status.textContent = "Showing " + filtered.length + " of " + ISA_TARGETS.length + " verified architectures & runtimes";
+      status.textContent = filtered.length + " / " + ISA_TARGETS.length + " architectures";
     }
 
     filtered.forEach(function (item) {
       var card = el("article", { className: "isa-card", "data-cat": item.cat });
-      card.appendChild(el("span", { className: "isa-cat-tag" }, item.catLabel));
       card.appendChild(el("h3", null, item.name));
       card.appendChild(el("p", null, item.detail));
-      card.appendChild(el("div", { className: "isa-abi" }, item.abi));
       grid.appendChild(card);
     });
   }
@@ -382,7 +380,7 @@
         className: "plate-thumb-btn",
         "aria-label": "Zoom " + pl.title
       });
-      thumbBtn.appendChild(el("img", { src: pl.src, alt: pl.alt, loading: "lazy" }));
+      thumbBtn.appendChild(el("img", { src: pl.src, alt: pl.alt, loading: "eager" }));
       thumbBtn.addEventListener("click", function () { openLightbox(pl); });
       card.appendChild(thumbBtn);
 
@@ -420,60 +418,6 @@
   }
 
   function bindEvents() {
-    // Mobile nav drawer toggle
-    var navToggle = document.getElementById("navToggle");
-    var mobileNav = document.getElementById("mobileNav");
-    if (navToggle && mobileNav) {
-      navToggle.addEventListener("click", function () {
-        var open = mobileNav.classList.toggle("is-open");
-        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-      mobileNav.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          mobileNav.classList.remove("is-open");
-          navToggle.setAttribute("aria-expanded", "false");
-        });
-      });
-    }
-
-    // 1-Click Vellum / Nocturnal Velvet Folio Theme Toggle
-    var themeToggle = document.getElementById("themeToggle");
-    var themeLabel = document.getElementById("themeToggleLabel");
-    function applyTheme(t) {
-      document.body.setAttribute("data-theme", t);
-      if (themeLabel) {
-        themeLabel.textContent = t === "nocturnal" ? "Vellum" : "Velvet";
-      }
-      try { window.localStorage.setItem("zoe_folio_theme", t); } catch (_e) {}
-    }
-    try {
-      var savedTheme = window.localStorage.getItem("zoe_folio_theme");
-      if (savedTheme === "nocturnal" || savedTheme === "vellum") {
-        applyTheme(savedTheme);
-      }
-    } catch (_e) {}
-    if (themeToggle) {
-      themeToggle.addEventListener("click", function () {
-        var cur = document.body.getAttribute("data-theme") || "vellum";
-        applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
-      });
-    }
-
-    // Copy buttons
-    document.querySelectorAll(".copy-btn[data-copy-target]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = document.getElementById(btn.getAttribute("data-copy-target"));
-        if (!target) { return; }
-        var txt = target.textContent || "";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () {
-            btn.textContent = "Copied!";
-            setTimeout(function () { btn.textContent = "Copy"; }, 1400);
-          }).catch(function () {});
-        }
-      });
-    });
-
     // ISA Filter Pills
     document.querySelectorAll("[data-isa-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {

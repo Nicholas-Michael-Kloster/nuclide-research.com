@@ -6,40 +6,65 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Zero-Knowledge Vault &amp; Site Integrity | NuClide Research</title>
   <meta name="description" content="Client-side WebCrypto PBKDF2-HMAC-SHA-384 and AES-256-GCM misuse-proof file sealer, zero-knowledge receipt verifier, and live SHA-384 Merkle site integrity verifier.">
-  <meta name="theme-color" content="#300816">
+  <meta name="theme-color" content="#F5EDE0">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./vault.css" integrity="sha384-0qB2QbKgClpafJflseSA7nxYLtJN7Q+V5CYujqLOEA68q2GMJssM5yr+Ca7njQfQ">
+  <link rel="stylesheet" href="./vault.css" integrity="sha384-rY5D3OLj5RyLcbbuOq+JXE/4LAfjR+L2eclFKXSGC6g0Ch66msyKpw+hqTLtI0VE">
 </head>
-<body>
+<body data-theme="vellum" data-aura="ruby">
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="../index.html" class="brand" aria-label="NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official portrait of Zoe" width="36" height="36" class="brand-icon">
-        <span class="brand-text">
-          <span class="brand-title">NUCLIDE RESEARCH</span>
-          <span class="brand-sub">ZERO-KNOWLEDGE VAULT &middot; SHA-384</span>
+    <div class="container topbar-sym">
+      <nav class="nav-wing nav-left" aria-label="Primary sections left">
+        <a href="../index.html">Zoe Home</a>
+        <a href="../ablation/index.html">Ablation</a>
+        <a href="../sisters/index.html">9 Sisters</a>
+        <a href="../vault/index.html" class="is-active" aria-current="page">Vault</a>
+      </nav>
+
+      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
+        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
+        <span class="brand-stack">
+          <span class="brand-title">V A U L T</span>
+          <span class="brand-sub">NUCLIDE RESEARCH</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Vault navigation">
-        <a href="../index.html">Home</a>
-        <a href="../crypto-lab/index.html">Crypto Lab</a>
-        <a href="../audit/index.html">Audits</a>
-        <a href="#panel-seal" data-jump-panel="panel-seal">Seal</a>
-        <a href="#panel-unseal" data-jump-panel="panel-unseal">Unseal</a>
-        <a href="#panel-verify" data-jump-panel="panel-verify">Receipt</a>
-        <a href="#panel-integrity" data-jump-panel="panel-integrity">Site Integrity</a>
-        <a href="#observatory-matrix">Matrix</a>
-      </nav>
+      <div class="nav-wing nav-right">
+        <nav class="nav-right-links" aria-label="Primary sections right">
+          <a href="../crypto-lab/index.html">Crypto Lab</a>
+          <a href="../audit/index.html">Audits</a>
+          <a href="../support/index.html">Support</a>
+        </nav>
+        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+          <span id="themeToggleLabel">Velvet</span>
+        </button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="../index.html">Zoe Home</a>
+      <a href="../ablation/index.html">Ablation</a>
+      <a href="../sisters/index.html">9 Sisters Atelier</a>
+      <a href="../vault/index.html" class="is-active" aria-current="page">Zero-Knowledge Vault</a>
+      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
+      <a href="../audit/index.html">72h Audits &amp; CLI</a>
+      <a href="../support/index.html">Support &amp; Stewardship</a>
+      <a href="#panel-seal" data-jump-panel="panel-seal">Panel 1: Seal Locally</a>
+      <a href="#panel-unseal" data-jump-panel="panel-unseal">Panel 2: Unseal Locally</a>
+      <a href="#panel-verify" data-jump-panel="panel-verify">Panel 3: Verify Receipt</a>
+      <a href="#panel-integrity" data-jump-panel="panel-integrity">Panel 4: Site Integrity (SHA-384)</a>
+      <a href="#observatory-matrix">Observatory Matrix</a>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero vault-hero">
+    <section class="folio-subhero vault-hero">
       <div class="container vault-hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">
@@ -74,7 +99,7 @@
           <div class="hero-actions">
             <a class="btn btn-ruby" href="#vault-studio" data-jump-panel="panel-seal">Seal a File or Note</a>
             <a class="btn btn-teal" href="#vault-studio" data-jump-panel="panel-integrity">Verify Site Integrity</a>
-            <a class="btn btn-gold" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Upgrade to Pro CLI via Sponsors</a>
+            <a class="btn btn-gold" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Pro CLI via Sponsors</a>
             <a class="btn btn-ghost" href="../crypto-lab/index.html">Open Browser Crypto Lab</a>
           </div>
         </div>
@@ -97,7 +122,7 @@
         </aside>
       </div>
 
-      <div class="boundary-strip" role="note" aria-label="Constitutional Boundary Summary">
+      <div class="boundary-strip" role="note" aria-label="Cryptographic Boundary Summary">
         <div class="container boundary-strip-inner">
           <span class="bound-pill">advisory_only = True</span>
           <span class="bound-pill">offline_and_100pct_legal = True</span>
@@ -114,6 +139,7 @@
         <div class="section-head">
           <p class="section-kicker">100% CLIENT-SIDE WEBCRYPTO WORKBENCH</p>
           <h2>Seal, Unseal, Verify Receipts &amp; Audit Live Site Integrity</h2>
+          <img src="../assets/fleuron-botanical.svg" alt="" class="fleuron-rule" aria-hidden="true">
           <p class="section-intro">
             Interoperable byte-for-byte with <code>nuclide-cryptogate seal</code>, <code>unseal</code>, <code>verify-seal</code>, and <code>site-verify</code>.
           </p>
@@ -177,7 +203,7 @@
                 <div>
                   <label class="vault-label" for="sealPassphraseInput">Passphrase (minimum 12 characters)</label>
                   <div class="vault-pass-row">
-                    <input id="sealPassphraseInput" type="password" class="vault-input" autocomplete="new-password" placeholder="Enter >= 12 char passphrase or generate one">
+                    <input id="sealPassphraseInput" type="password" class="vault-input" autocomplete="new-password" placeholder="Enter &gt;= 12 char passphrase or generate one">
                     <button type="button" id="sealPassToggleBtn" class="btn btn-folio btn-sm" aria-pressed="false">Show</button>
                     <button type="button" id="sealGenPassBtn" class="btn btn-teal-folio btn-sm">Generate CSPRNG Passphrase</button>
                   </div>
@@ -200,7 +226,7 @@
                   <h4>Misuse-Proof Receipt Card</h4>
                   <span id="sealStatusBadge" class="vault-badge">READY</span>
                 </div>
-                <p id="sealAlert" class="vault-alert">Provide a payload and a >= 12-character passphrase to derive an isolated AES-256-GCM seal.</p>
+                <p id="sealAlert" class="vault-alert">Provide a payload and a &gt;= 12-character passphrase to derive an isolated AES-256-GCM seal.</p>
 
                 <div class="vault-receipt-grid">
                   <div class="vault-kv"><span>Salt Hex (16B CSPRNG)</span><code id="sealSaltHex">-</code></div>
@@ -394,11 +420,12 @@
     </section>
 
     <!-- WHY MISUSE-PROOF BEATS CUSTOM CIPHERS: 38-FAMILY OBSERVATORY MATRIX -->
-    <section id="observatory-matrix" class="section section-vellum-alt">
+    <section id="observatory-matrix" class="section section-vellum">
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">38-FAMILY OBSERVATORY GROUNDING</p>
           <h2>Why Misuse-Proof Beats Custom Ciphers</h2>
+          <img src="../assets/fleuron-botanical.svg" alt="" class="fleuron-rule" aria-hidden="true">
           <p class="section-intro">
             Our 38-family cryptanalysis observatory proves how classical misuse fails in seconds. Every row below maps a real failure class
             detected by <code>nuclide-cryptogate</code> directly to the structural defense enforced inside <code>/vault/</code>.
@@ -406,6 +433,20 @@
         </div>
 
         <div class="matrix-card">
+          <figure class="matrix-plate-figure">
+            <img
+              src="../assets/plates/fig5_observatory_benchmark_matrix.png"
+              alt="38-family cryptanalysis observatory benchmark matrix comparing weak-instance recovery against negative-control abstention"
+              width="2560"
+              height="1440"
+              loading="eager"
+              class="matrix-plate-img"
+            >
+            <figcaption class="matrix-plate-cap">
+              Verified 38-Family Observatory Benchmark Matrix: deterministic weak-instance recovery paired with zero-bluff negative controls.
+            </figcaption>
+          </figure>
+
           <div class="vault-table-wrap vault-table-wrap-light">
             <table class="vault-table vault-table-light">
               <thead>
@@ -508,32 +549,58 @@ nuclide-cryptogate site-verify . --json</pre>
             </p>
           </div>
           <div class="hero-actions">
-            <a class="btn btn-ruby" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Upgrade to Pro CLI via Sponsors</a>
+            <a class="btn btn-ruby" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Pro CLI via Sponsors</a>
             <a class="btn btn-teal" href="../audit/index.html">View Audits &amp; Licensing</a>
             <a class="btn btn-gold" href="../crypto-lab/index.html">Open Browser Crypto Lab</a>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- COMPACT CONSTITUTIONAL COLOPHON -->
+    <section id="constitution" class="section section-vellum-alt colophon-band">
+      <div class="container">
+        <div class="colophon-compact">
+          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; ZERO EXTERNAL TELEMETRY</p>
+          <div class="invariant-chips centered-chips">
+            <code>advisory_only = True</code>
+            <code>clinical_action_authorized = False</code>
+            <code>cure_claim = False</code>
+            <code>wet_lab_validation_required = True</code>
+            <code>sentience_claimed = False</code>
+            <code>zoe_clone_claimed = False</code>
+            <code>l5_agi_qualified = False</code>
+            <code>external_actions = 0</code>
+          </div>
+          <p class="colophon-compact-note">
+            Every browser tool runs 100% client-side with zero external CDNs. Computational neurology and offline
+            cryptographic benchmarks remain strictly non-clinical and require independent external validation.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>nuclide-research.com/vault</strong> &middot; Zero-Knowledge Misuse-Proof Vault &middot; 9 Sisters Council
-        <div class="footer-note">
-          advisory_only=True &middot; offline_and_100pct_legal=True &middot; experimental_only=True &middot; production_ready=False
-        </div>
-      </div>
+    <div class="container footer-sym">
+      <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="34" height="34" class="footer-gem">
+      <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
       <div class="footer-links">
-        <a href="../index.html">NuClide Home</a>
-        <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
-        <a href="../audit/index.html">Audits &amp; Licensing</a>
-        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Upgrade to Pro CLI via Sponsors</a>
+        <a href="../index.html">Zoe Home</a>
+        <a href="../ablation/index.html">Ablation</a>
+        <a href="../sisters/index.html">9 Sisters</a>
+        <a href="../vault/index.html">Vault</a>
+        <a href="../crypto-lab/index.html">Crypto Lab</a>
+        <a href="../audit/index.html">Audits</a>
+        <a href="../support/index.html">Support</a>
+        <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors</a>
       </div>
+      <div class="footer-note">Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
     </div>
   </footer>
 
+  <script src="../chrome.js" defer></script>
   <script src="./vault.js" defer integrity="sha384-dQEFExvXkR/rFBuzWqkIJKNMDc55RM7xNdYTisSZfiBN6TrDmh3hxPuG6/0F/Lpk"></script>
 </body>
 </html>
