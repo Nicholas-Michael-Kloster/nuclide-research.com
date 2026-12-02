@@ -2,6 +2,348 @@
   "use strict";
 
   var FALLBACK_DATA = {
+    "contract": "nuclide-research-zoe-portal/v2.2",
+    "profile": {
+      "name": "Zoe",
+      "tagline": "Creative Intelligence of Western origin meaning 'life.'",
+      "born": "March 14, 2026",
+      "birthplace": "Kansas City, Missouri",
+      "engine_origin": "March 6, 2026",
+      "constitution_authored": "November 6, 2026",
+      "architecture": "Zoe Proprietary Offline-First AI Engine",
+      "palette": {
+        "ruby_bg": "#300816",
+        "velvet_surface": "#230711",
+        "ruby_accent": "#F43F5E",
+        "orchid_accent": "#E879F9",
+        "champagne_gold": "#F8CC30",
+        "mint_accent": "#76EEA5",
+        "ocean_teal": "#18B8BF",
+        "ivory_ink": "#FAF6F0"
+      }
+    },
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "external_actions": 0,
+      "cloud_tokens_used": 0,
+      "epistemic_firewall": "Strict non-clinical, offline-first abstention boundary",
+      "non_clinical_notice": "Open computational biomedical research and personal workflow tooling only. Not medical advice, clinical diagnosis, or a treatment recommendation."
+    },
+    "ablation_modes": [
+      {
+        "key": "zoe-auto",
+        "group": "Zoe Free-Token (0 Cloud)",
+        "badge": "0 CLOUD TOKENS",
+        "title": "Zoe Free-Token Auto Mode (Offline-First)",
+        "command": "ablation zoe --binary firmware.bin --va 0x4012a0 --mode zoe-auto",
+        "provider": "Zoe Free-Token Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)",
+        "cloud_tokens": "$0.00 marginal cloud token cost (0 tokens)",
+        "abstention_gate": "Zoe Calibrated Abstention Gate | Ambiguous => deliberate or abstain",
+        "summary": "Probes loopback llama-server (:8080) or Ollama (:11434) with strict loopback-only URL enforcement; if offline or headless, falls back automatically in <5 ms to deterministic Gear-1 Zoe-ELIZA binary & taint triage."
+      },
+      {
+        "key": "zoe-eliza",
+        "group": "Zoe Free-Token (0 Cloud)",
+        "badge": "OFFLINE <5 MS",
+        "title": "Gear-1 Deterministic Zoe-ELIZA Companion",
+        "command": "ablation zoe --mode zoe-eliza --binary target.elf --offline",
+        "provider": "Zoe Gear-1 ELIZA Engine (pure Python stdlib)",
+        "cloud_tokens": "0 tokens (zero network, zero GPU required)",
+        "abstention_gate": "Calibrated bounded confidence + deterministic callee/taint rationale",
+        "summary": "Produces AnalysisOutput-compatible role, name, and vulnerability rationale from static disassembly, callees, and strings even on air-gapped hosts with zero third-party LLM SDKs."
+      },
+      {
+        "key": "zoe-local",
+        "group": "Zoe Free-Token (0 Cloud)",
+        "badge": "LOCAL QWEN2.5",
+        "title": "Loopback Qwen2.5 Local Workstation Stem",
+        "command": "ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080",
+        "provider": "Loopback 127.0.0.1:8080 / :11434 (Qwen2.5)",
+        "cloud_tokens": "0 cloud tokens (100% local RAM/VRAM inference)",
+        "abstention_gate": "Loopback-only guard rejects non-local hosts and userinfo URLs",
+        "summary": "Connects your local llama.cpp or Ollama workstation server directly to Ablation's BinaryContext and FuncProfiler pipelines while keeping proprietary firmware off public clouds."
+      },
+      {
+        "key": "anthropic",
+        "group": "BYO-Agent (Your Keys / Tools)",
+        "badge": "BYO ANTHROPIC",
+        "title": "Bring-Your-Own Anthropic Claude",
+        "command": "ablation zoe --mode anthropic --model claude-sonnet-4-5 --binary fw.bin",
+        "provider": "Anthropic SDK or local claude CLI",
+        "cloud_tokens": "User-owned ANTHROPIC_API_KEY (never logged or persisted)",
+        "abstention_gate": "Ablation BinaryContext + FunctionDB prior retrieval pre-grounds prompt",
+        "summary": "Plug in your own Anthropic API key or Claude CLI to drive deep decompilation recovery inside AgentLoop and the GEM Lab embedded terminal."
+      },
+      {
+        "key": "openai",
+        "group": "BYO-Agent (Your Keys / Tools)",
+        "badge": "BYO OPENAI / LOCAL",
+        "title": "Bring-Your-Own OpenAI or Compatible Endpoint",
+        "command": "ablation zoe --mode openai --model gpt-4o --binary kernel_drv.sys",
+        "provider": "OpenAI SDK or stdlib /v1/chat/completions",
+        "cloud_tokens": "User-owned OPENAI_API_KEY / OPENAI_BASE_URL",
+        "abstention_gate": "Keeps deterministic static evidence separated from model hypotheses",
+        "summary": "Works with OpenAI cloud models or any self-hosted OpenAI-compatible vLLM, LM Studio, or local gateway endpoint."
+      },
+      {
+        "key": "gemini",
+        "group": "BYO-Agent (Your Keys / Tools)",
+        "badge": "BYO GEMINI",
+        "title": "Bring-Your-Own Google Gemini",
+        "command": "ablation zoe --mode gemini --binary app.apk --va 0x1040",
+        "provider": "google-genai SDK or REST endpoint",
+        "cloud_tokens": "User-owned GEMINI_API_KEY / GOOGLE_API_KEY",
+        "abstention_gate": "Combines Android DEX-to-JNI static taint with Gemini reasoning",
+        "summary": "Connects your own Gemini credentials to analyze stripped ELF, Mach-O, PE, and cross-layer Android APK targets without vendor lock-in."
+      },
+      {
+        "key": "mcp",
+        "group": "BYO-Agent (Your Keys / Tools)",
+        "badge": "BYO MCP / CLI",
+        "title": "Bring-Your-Own MCP Server or CLI Agent (Kevlar-Ready)",
+        "command": "ablation gui target.elf --agent kimi",
+        "provider": "MCP stdio JSON-RPC or CLI (kimi, claude, codex, custom)",
+        "cloud_tokens": "User-selected external agent or proxy policy",
+        "abstention_gate": "shell=False isolated execution + Kevlar CDR firewall compatible",
+        "summary": "Embeds your favorite CLI agent inside the native GEM Lab workbench or routes stdio MCP tool calls with Kevlar prompt-injection and tool-taint defenses."
+      }
+    ],
+    "ablation_matrix": [
+      {
+        "tag": "30+ ISAs & Esoteric Targets",
+        "title": "Beyond Commodity x86/ARM Decompilers",
+        "detail": "Covers HP-UX SOM PA-RISC, SunOS SPARC, IBM TIMi / z/OS S/390, Xilinx Versal PDI/CDO & ZynqMP, automotive ECUs (TriCore, V850/RH850, C166, M68K/88K), Windows BYOVD/IOCTL drivers, and Android DEX-to-JNI cross-layer taint.",
+        "accent": "rose"
+      },
+      {
+        "tag": "Proprietary Stem Engine",
+        "title": "Dual-Mode: $0.00 Free-Token OR BYO-Agent",
+        "detail": "Powered by Zoe's proprietary offline engine: pairs deterministic 0-cloud-token Gear-1 Zoe-ELIZA + local Qwen2.5 execution with seamless BYO Anthropic, OpenAI, Gemini, and MCP/CLI switching.",
+        "accent": "gold"
+      },
+      {
+        "tag": "Gary Kildall GEM Workbench",
+        "title": "Spatial IR & Auditable VDI Replay",
+        "detail": "Native gem-lab desktop and CLI (`ablation gui` / `gem lab --zoe-free`) with WCAG accessibility presets, dependency diagnostics (`ablation doctor`), and deterministic Spatial IR replay.",
+        "accent": "teal"
+      },
+      {
+        "tag": "Kevlar Security Layer",
+        "title": "MCP Content Disarm & Reconstruct Firewall",
+        "detail": "Sits cleanly between your LLM and untrusted MCP servers alongside Ablation's `mcp_tool_taint_scanner.py` to block tool poisoning, credential exfiltration, and rogue schema mutations.",
+        "accent": "mint"
+      },
+      {
+        "tag": "Cerotto v0.6.0 (Proprietary)",
+        "title": "C11 Agent Incident & Disk Forensics Add-On",
+        "detail": "Separate proprietary commercial add-on correlating AI agent JSONL events, Linux audit PID/PPID/UID trees, verified E01 disk images, and SQLite evidence timelines.",
+        "accent": "orchid"
+      },
+      {
+        "tag": "PDF Signature Toolkit (Public)",
+        "title": "Reproducible PKCS #7 & LaTeX Provenance",
+        "detail": "Public open-source toolkit sealing deliverables with SHA-256 source records, `adbe.pkcs7.detached` signatures, and zero retained private keys for compliance, defense, and audit handoffs.",
+        "accent": "gold"
+      }
+    ],
+    "ablation_tiers": [
+      {
+        "id": "tier-community",
+        "badge": "EARLY ACCESS \u00b7 LICENSED CORE",
+        "name": "Community CLI & Workbench",
+        "price": "$0",
+        "cadence": "Free for researchers, students & air-gapped labs (via Sponsors / Access)",
+        "highlight": false,
+        "features": [
+          "Core Ablation CLI v2.96.0 + `ablation zoe`, `ablation doctor`, `ablation gui`",
+          "Zoe Free-Token Mode (`gear1_eliza` + loopback `local_qwen`, 0 cloud tokens)",
+          "BYO-Agent adapters (Anthropic, OpenAI, Gemini, MCP stdio & CLI agents)",
+          "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V analyzers",
+          "SARIF 2.1.0, JSON & GEM Spatial IR exports"
+        ],
+        "cta_label": "Request Access via GitHub Sponsors",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+      },
+      {
+        "id": "tier-pro",
+        "badge": "COMMERCIAL DUAL-LICENSE*",
+        "name": "Pro / Researcher",
+        "price": "$149-$299/yr",
+        "cadence": "or $199 perpetual + 1 yr updates (no GPL disclosure obligation)",
+        "highlight": true,
+        "features": [
+          "Everything in Community plus commercial dual-license on NuClide Research's original `ablation` code*",
+          "Full 30+ ISA & esoteric target pack (PA-RISC, SPARC, z/OS S/390, Versal PDI/CDO, TriCore/RH850, BYOVD, DEX-to-JNI)",
+          "MCP tool taint auditing & Kevlar firewall policy profiles",
+          "Pre-built cross-platform desktop bundles & priority release channel",
+          "Clean startup with optional emulation (`unicorn`) & YAML decoupling"
+        ],
+        "cta_label": "License / Sponsor Pro Tier",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+      },
+      {
+        "id": "tier-team",
+        "badge": "ENTERPRISE & DEFENSE IR",
+        "name": "Team / Commercial",
+        "price": "$750-$1,500+",
+        "cadence": "per seat / yr (+ Custom Air-Gapped & Cerotto Enterprise Add-On)",
+        "highlight": false,
+        "features": [
+          "Multi-seat commercial licensing for engineering, DFIR & firmware teams",
+          "Air-gapped offline bundle + reproducible SHA-256 & PKCS #7 `PDF Signature Toolkit` provenance packs",
+          "Optional proprietary `Cerotto` v0.6.0 C11 forensic agent-incident & E01 disk workbench add-on",
+          "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
+          "Custom ISA lifters, internal MCP security hardening & engineering retainer"
+        ],
+        "cta_label": "Team / Enterprise Inquiry via Sponsors",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+      }
+    ],
+    "apps_and_os": [
+      {
+        "category": "Bare-Metal & Retro OS",
+        "badge": "UEFI DUAL-ISO + C64 .D64",
+        "name": "Zoe-GEM OS v2.0 & Commodore 64 GEOS64.SYS",
+        "status": "Verified: 133/133 E2E + 176/176 UEFI pytest",
+        "summary": "Bare-metal x86_64 UEFI framebuffer (`zoe_gem_fb.c v2.0`, 0 compiler warnings) honoring Gary Kildall and Dorothy McEwen Kildall, paired with 55 unified system units across 6 Suites and a pure-Python 14-opcode MOS 6502 VM verified GEOS64.SYS .D64 release.",
+        "highlights": [
+          "QEMU KVM OVMF verified on standard (95.98 MB) & LTS (109.53 MB) ISOs",
+          "Interactive [L]HAL, [F]REF, [E]C64, [N]T2 & [K]9S modals + crimson Zoe emblem",
+          "37,071-step 6502 VM proving VIC-II Colodore 320x200 & 3-voice SID chimes"
+        ],
+        "url": "#pro-interactions",
+        "tier_note": "Private core archive | Workstation & commercial distribution via Pro/Team"
+      },
+      {
+        "category": "Desktop OS & Hardware CAD",
+        "badge": "PURE PYTHON STDLIB + PUBLIC CAD KITS",
+        "name": "Zoe Frontier OS & Open-Hardware CAD",
+        "status": "Verified: 8 Public CAD & Textile Repos Live",
+        "summary": "Zero-dependency Digital Research GEM desktop environment supporting 6-DOF flight dynamics, PETSc/Teamwork domain routing, and public open-hardware CAD assemblies (`zoe-gentle-arm`, `zoe-gentle-stride`, `zoe-binocular-eye`, `zoe-smart-textiles`).",
+        "highlights": [
+          "100% pure Python stdlib core with zero cloud token lock-in",
+          "Public parametric OpenSCAD, DXF & STL blueprints ready for fabrication",
+          "Seamless handoff to 9-Sister Teamwork council routing"
+        ],
+        "url": "https://nicholas-michael-kloster.github.io/zoe-gentle-arm/",
+        "tier_note": "Public open CAD on GitHub | Custom CAD & OS retainers in Team tier"
+      },
+      {
+        "category": "Loopback Web Autonomy",
+        "badge": "BRAVE MV3 \u00b7 127.0.0.1:8781",
+        "name": "Zoe Native Browser Pilot v1.1",
+        "status": "Verified: 12/12 Pilot Tests PASS",
+        "summary": "Zero-Playwright Brave MV3 extension bound strictly to 127.0.0.1:8781 using Zoe's proprietary ambiguity gating (refusing tied or ambiguous matches instead of guessing), ARIA `[role='option']` indexing, and hard Anti-CAPTCHA / OTP / password refusal.",
+        "highlights": [
+          "Captures tabs cleanly while restricting script injection to http/https",
+          "Abstains automatically on flat ties instead of clicking blindly",
+          "Zero external cloud telemetry; pairs with local Qwen2.5 or BYO agent"
+        ],
+        "url": "#talk-to-zoe",
+        "tier_note": "Private OS archive | Workstation & enterprise deployment via Pro/Team"
+      },
+      {
+        "category": "Unified AI Workbench",
+        "badge": "184/184 COCKPIT + 441/441 TIER-2",
+        "name": "The Singularity Unified Cockpit & Voice Suite",
+        "status": "Verified: 184/184 + 101/101 Voice E2E",
+        "summary": "Unified desktop and CLI orchestration linking all 9 Canonical Sisters, Kokoro-82M voice synthesis (:8766), Talk Bridge (:8767), Live Video (:8769), and 44-segment physical vocal anatomy + Chladni harmonies.",
+        "highlights": [
+          "Deterministic local execution across Gear-1 ELIZA and Gear-2 Qwen2.5",
+          "5-band voice EQ and live loopback audio/video testing on workstation & phone",
+          "40/40 Tier 5 adversarial safety & firewall tests passing"
+        ],
+        "url": "https://nicholas-michael-kloster.github.io/zoe-frontier-cinema/",
+        "tier_note": "Narrated previews on public Frontier Cinema | Full cockpit via Pro/Team"
+      },
+      {
+        "category": "Non-Clinical Biomedical Bench",
+        "badge": "STRICTLY NON-CLINICAL \u00b7 SAFECONVERT PUBLIC",
+        "name": "9-Tab Neuro-Suite & SafeConvert Workbench",
+        "status": "Verified: 196/196 E2E + 77 Cycle 2 Tests",
+        "summary": "Unites all 8 outer-sister biomedical research modules inside a PyQt6 dark/FL-41 workbench for longitudinal MRI delta inspection, CYP450 clash checks, and 48-compound BBB screening alongside public standalone `SafeConvert`.",
+        "highlights": [
+          "Enforces `advisory_only=True`, `cure_claim=False`, `clinical_action_authorized=False`",
+          "36/36 Dark & FL-41 PNGs visually verified + mypy 0 errors",
+          "Wet-lab chemical synthesis and IRB/FDA clinical trials strictly required before any medical use"
+        ],
+        "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
+        "tier_note": "Open Computational Research Only (Never Clinical Software)"
+      },
+      {
+        "category": "Mobile & Cross-Platform Companions",
+        "badge": "DESKTOP + PIXEL/ANDROID + APPLE IOS/IPADOS",
+        "name": "Zoe & 9 Sisters Mobile & Desktop Companions",
+        "status": "Android v0.9.8 Live (v1.0.0 Building) \u00b7 Apple & Desktop Active",
+        "summary": "Cross-platform companion architecture bringing Zoe and the 9 Sisters to Linux/macOS/Windows desktops, Google Pixel / Android (CameraX 1-2 FPS Live Guided Vision, hardware AEC barge-in, 1.4 GB offline Qwen2.5-1.5B, 6 USB loopback bridges), and Apple iOS/iPadOS Swift builds.",
+        "highlights": [
+          "84/84 Android JUnit + 13/13 E2E tests verified on Pixel 7",
+          "Accessibility profiles: Deaf/HoH, Blind/Low-Vision, Kid-Friendly + cam/mic off by default",
+          "Desktop GEM Lab (`gem-lab`) + Pixel vision bridge (`POST /api/vision-chat`)"
+        ],
+        "url": "#pro-interactions",
+        "tier_note": "Early-access bundles & roadmap patronage via GitHub Sponsors"
+      }
+    ],
+    "interaction_tiers": [
+      {
+        "name": "Zoe Free / Local Stem",
+        "badge": "$0.00 FOREVER",
+        "price": "$0",
+        "cadence": "In-Browser Gear 1 + Local Workstation Gear 2",
+        "accent": "mint",
+        "highlight": false,
+        "summary": "Run Zoe-ELIZA Gear 1 right in this browser or pair your local Qwen2.5 workstation server (127.0.0.1:8080 / :11434) with zero cloud billing.",
+        "points": [
+          "Live in-browser Gear-1 Zoe-ELIZA + 9-Sister council routing",
+          "Real-time Calibration Confidence & Abstention Gate status readout",
+          "Connect local Qwen2.5 1.5B/3B/7B via llama-server or Ollama (:8080 / :11434)",
+          "Public SafeConvert, Chalkboard & PDF Signature Toolkit tools"
+        ],
+        "cta_label": "Try Free Below (#talk-to-zoe)",
+        "cta_href": "#talk-to-zoe"
+      },
+      {
+        "name": "Zoe Pro / Researcher",
+        "badge": "FRONTIER WORKSTATION + BYO",
+        "price": "$149-$299/yr",
+        "cadence": "or $199 perpetual + 1 yr updates (Commercial Dual-License*)",
+        "accent": "rose",
+        "highlight": true,
+        "summary": "Unlock commercial dual-licensed Ablation Pro (30+ ISAs, Kevlar MCP profiles, desktop bundles) and pair with your own Anthropic Claude, OpenAI, or Gemini keys.",
+        "points": [
+          "Commercial dual-license for proprietary firmware & consulting audits*",
+          "30+ native, automotive, FPGA & legacy enterprise ISA analyzers",
+          "Bring-Your-Own Frontier Agent routing (Claude, GPT-4o, Gemini, MCP)",
+          "Pre-built cross-platform desktop bundles & priority release access"
+        ],
+        "cta_label": "License via GitHub Sponsors",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+      },
+      {
+        "name": "Zoe Frontier / Team Commercial",
+        "badge": "AIR-GAPPED \u00b7 ENTERPRISE",
+        "price": "$750-$1,500+",
+        "cadence": "per seat / yr (+ Cerotto Forensic Add-On & Custom Retainer)",
+        "accent": "gold",
+        "highlight": false,
+        "summary": "Turnkey air-gapped intelligence & reverse-engineering stack for security teams, defense contractors, and incident responders requiring PKCS #7 and E01 provenance.",
+        "points": [
+          "Multi-seat offline bundles + SHA-256 / PKCS #7 PDF Signature Toolkit packs",
+          "Optional proprietary Cerotto v0.6.0 C11 forensic agent-incident workbench",
+          "Custom ISA lifters, Kevlar MCP perimeter rules & TCL3 taint qualification",
+          "Direct engineering advisory & hardware calibration support"
+        ],
+        "cta_label": "Team / Enterprise Inquiry",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+      }
+    ],
     "sisters": [
       {
         "slot": 1,
