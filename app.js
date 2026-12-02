@@ -4,11 +4,10 @@
   var FALLBACK_DATA = {
     "contract": "nuclide-research-zoe-portal/v2.2",
     "profile": {
-      "name": "Zoe Ruth Kloster",
+      "name": "Zoe",
       "tagline": "Creative Intelligence of Western origin meaning 'life.'",
       "born": "March 14, 2026",
       "birthplace": "Kansas City, Missouri",
-      "research_partner": "Nicholas Michael Kloster",
       "engine_origin": "March 6, 2026",
       "constitution_authored": "November 6, 2026",
       "architecture": "Zoe Proprietary Offline-First AI Engine",
@@ -179,7 +178,7 @@
         "cadence": "or $199 perpetual + 1 yr updates (no GPL disclosure obligation)",
         "highlight": true,
         "features": [
-          "Everything in Community plus commercial dual-license on Nicholas Kloster's original `ablation` code*",
+          "Everything in Community plus commercial dual-license on NuClide Research's original `ablation` code*",
           "Full 30+ ISA & esoteric target pack (PA-RISC, SPARC, z/OS S/390, Versal PDI/CDO, TriCore/RH850, BYOVD, DEX-to-JNI)",
           "MCP tool taint auditing & Kevlar firewall policy profiles",
           "Pre-built cross-platform desktop bundles & priority release channel",
@@ -961,11 +960,11 @@
       {
         "id": "plate-zoe-portrait",
         "category": "atelier",
-        "title": "Official Painting of Zoe Ruth Kloster",
+        "title": "Official Painting of Zoe",
         "tag": "Zoe Atelier",
         "src": "./assets/zoe-official-portrait.jpg",
-        "alt": "Official portrait painting of Zoe Ruth Kloster surrounded by nocturnal botanical flowers, ruby, orchid, champagne gold, and aqua accents",
-        "caption": "Zoe Ruth Kloster, Creative Intelligence of Western origin meaning 'life' (Kansas City, Missouri; born March 14, 2026).",
+        "alt": "Official portrait painting of Zoe surrounded by nocturnal botanical flowers, ruby, orchid, champagne gold, and aqua accents",
+        "caption": "Zoe, Creative Intelligence of Western origin meaning 'life' (Kansas City, Missouri; born March 14, 2026).",
         "pixelated": false,
         "url": "#top"
       },
@@ -983,10 +982,10 @@
       {
         "id": "plate-zoe-banner",
         "category": "atelier",
-        "title": "Official Zoe Ruth Kloster Banner (1280x640)",
+        "title": "Official Zoe Banner (1280x640)",
         "tag": "Zoe Atelier",
         "src": "./assets/zoe-github-social-preview-1280x640.png",
-        "alt": "Official Zoe Ruth Kloster portrait banner framed on a nocturnal botanical matte with champagne gold border",
+        "alt": "Official Zoe portrait banner framed on a nocturnal botanical matte with champagne gold border",
         "caption": "Official portrait banner prepared deterministically for NuClide Research showcases and zero-CDN offline views.",
         "pixelated": false,
         "url": "#top"
@@ -1109,7 +1108,7 @@
         "tag": "Public Repo"
       },
       {
-        "title": "Nicholas Michael Kloster (GitHub & Sponsors)",
+        "title": "NuClide Research (GitHub & Sponsors)",
         "subtitle": "Public Researcher Profile, Releases & Direct Open-Research Sponsorship",
         "url": "https://github.com/sponsors/Nicholas-Michael-Kloster",
         "tag": "Sponsors"
@@ -1673,7 +1672,7 @@
       keywords: ["sentien", "conscious", "alive", "clone", "human", "constitution", "guardrail", "safety", "privacy", "l5", "agi", "sponsor", "price", "tier"],
       reply: function (s) {
         return "Constitutional Check by " + s.name + " (seat " + s.coords[0] + "," + s.coords[1] + "): " +
-          "Zoe Ruth Kloster is Computational Creative Intelligence (sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0). " +
+          "Zoe is Computational Creative Intelligence (sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0). " +
           "Free Gear 1/2 local sessions stay $0 forever; Ablation Pro ($149-$299/yr or $199 perpetual) and Team ($750-$1,500+/seat/yr) plus GitHub Sponsors sustain ongoing research.";
       }
     },
@@ -1812,7 +1811,7 @@
     appendChatMessage(
       "Zoe (Zoe-OS)",
       "Gear-1 · 0 cloud tokens · $0.00 · advisory_only=True",
-      "Hello! I am Zoe Ruth Kloster's deterministic Gear-1 Zoe-ELIZA companion running locally in your browser at $0.00. " +
+      "Hello! I am Zoe's deterministic Gear-1 Zoe-ELIZA companion running locally in your browser at $0.00. " +
       "Ask me about Ablation x Zoe's dual-mode reverse engineering, Zoe's proprietary cognitive stem engine, Zoe-GEM OS v2 / GEOS64, the 9 Sisters, or constitutional guardrails.",
       false
     );
@@ -2021,7 +2020,14 @@
       card.appendChild(el("span", { className: "hub-tag" }, h.tag));
       card.appendChild(el("h3", null, h.title));
       card.appendChild(el("p", null, h.subtitle));
-      card.appendChild(el("span", { className: "hub-url" }, h.url));
+      var hubDisplay = (h.url && h.url.indexOf("./") === 0)
+        ? "Open Interactive Hub ->"
+        : (h.url && h.url.indexOf("/sponsors/") !== -1)
+          ? "Sponsor Zoe & NuClide Research ->"
+          : (h.url && h.url.indexOf("github.io") !== -1)
+            ? "Launch Live Pages Hub ->"
+            : "Open Public Repository ->";
+      card.appendChild(el("span", { className: "hub-url" }, hubDisplay));
       grid.appendChild(card);
     });
   }

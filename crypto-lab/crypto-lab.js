@@ -45,8 +45,8 @@
 
   /* Grounded directly in verified offline observatory benchmark runs */
   var DIFFUSION_CURVES = {
-    kloster_arx_spn_128: {
-      label: "KLOSTER-ARX-SPN-128 (Experimental Testbed)",
+    nuclide_arx_spn_128: {
+      label: "NUCLIDE-ARX-SPN-128 (Experimental Testbed)",
       cliffRound: 8,
       experimental: true,
       note: "experimental_only=True | production_ready=False | independent_peer_review=False | unbreakable_claim=False (Research testbed only, never deploy in production).",
@@ -106,10 +106,10 @@
       label: "SPECK (Verified Endpoints Only)",
       cliffRound: 22,
       experimental: false,
-      note: "Verified offline observatory endpoints from kloster-theorem13-report.json (speck_4rd_weak vs speck_22rd_full_ctrl; reports m4_root rather than m2_unbiased). Intermediate rounds are not interpolated or fabricated.",
+      note: "Verified offline observatory endpoints (speck_4rd_weak vs speck_22rd_full_ctrl). Intermediate rounds are not interpolated or fabricated.",
       points: [
-        { rounds: 4, z_score: 9.6849, m2_unbiased: null, m4_root: 0.088085, estimated_s_min: 16, action: "DECIDE_SIGNAL" },
-        { rounds: 22, z_score: 1.5445, m2_unbiased: null, m4_root: 0.017188, estimated_s_min: 4096, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" }
+        { rounds: 4, z_score: 9.6849, m2_unbiased: null, calibrated_score: 0.088085, estimated_s_min: 16, action: "DECIDE_SIGNAL" },
+        { rounds: 22, z_score: 1.5445, m2_unbiased: null, calibrated_score: 0.017188, estimated_s_min: 4096, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" }
       ]
     }
   };
@@ -825,10 +825,10 @@
   }
 
   /* LAB 5: ROUND-DIFFUSION CLIFF EXPLORER */
-  var activeCipherKey = "kloster_arx_spn_128";
+  var activeCipherKey = "nuclide_arx_spn_128";
 
   function renderDiffusionCliff() {
-    var curve = DIFFUSION_CURVES[activeCipherKey] || DIFFUSION_CURVES.kloster_arx_spn_128;
+    var curve = DIFFUSION_CURVES[activeCipherKey] || DIFFUSION_CURVES.nuclide_arx_spn_128;
     document.getElementById("t13ExperimentalFlagBox").textContent = curve.note;
     document.getElementById("t13ChartTitle").textContent = curve.label + " (log10(1 + |Z|) Diffusion Cliff)";
 
@@ -839,7 +839,7 @@
       tr.appendChild(el("td", null, String(pt.rounds)));
       tr.appendChild(el("td", null, pt.z_score.toFixed(4)));
       var statCell = pt.m2_unbiased === null
-        ? ("N/A (m4_root=" + pt.m4_root.toFixed(6) + ")")
+        ? ("N/A (calibrated_score=" + pt.calibrated_score.toFixed(6) + ")")
         : pt.m2_unbiased.toFixed(6);
       tr.appendChild(el("td", null, statCell));
       tr.appendChild(el("td", null, String(pt.estimated_s_min)));

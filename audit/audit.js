@@ -55,7 +55,7 @@
         "Unlimited internal repositories, SARIF gates & CBOM exports",
         "Air-gapped offline tarball + reproducible SHA-256 verification",
         "Custom NCG CNSA 2.0 transition policy thresholds",
-        "Direct priority support channel via Nicholas Michael Kloster"
+        "Direct priority support channel via NuClide Research"
       ],
       primary_label: "License via GitHub Sponsors",
       primary_href: SPONSORS_URL,
@@ -136,7 +136,7 @@
         status: "ABSTAIN_INSUFFICIENT_EVIDENCE",
         z_score: 3.7845,
         m2_unbiased: 0.018116,
-        evidence_summary: "Abstaining: candidate PT2 lacks non-uniform Kloster structure (ascii_ratio=0.375, ascii_z=0.36, z_diff=0.89)."
+        evidence_summary: "Abstaining: candidate PT2 lacks non-uniform plaintext structure (ascii_ratio=0.375, ascii_z=0.36, z_diff=0.89)."
       },
       {
         mode: "lcg",
