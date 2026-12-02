@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Support Open Research, OS &amp; Mobile Maintenance | NuClide Research</title>
+<meta name="description" content="Support Nicholas Michael Kloster and Zoe Ruth Kloster: Desktop OS maintenance, Android/Apple mobile app releases, collector woven patches and 9-Sisters stickers, fixed-scope security audits, and open-science grants." />
+<style>
+  :root {
+    --ruby-bg: #300816;
+    --velvet: #200610;
+    --teal-bg: #062B33;
+    --border: #9F1239;
+    --accent: #F43F5E;
+    --ruby-ink: #FF5C77;
+    --teal-ink: #22C4CC;
+    --gold: #FBBF24;
+    --ivory: #FAF6F0;
+    --muted: #D8C7CE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(155deg, var(--ruby-bg) 0%, #150710 52%, var(--teal-bg) 100%);
+    color: var(--ivory);
+    font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  a { color: var(--teal-ink); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 20px; border-radius: 16px;
+    background: rgba(20, 6, 12, 0.85); border: 1.5px solid var(--border);
+  }
+  .brand { font-weight: 700; font-size: 1.05rem; color: var(--ruby-ink); letter-spacing: 0.02em; }
+  .nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+  .hero {
+    margin-top: 22px; padding: 34px 28px; border-radius: 22px;
+    background: rgba(24, 6, 14, 0.82); border: 1.5px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.42);
+  }
+  .kicker {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    background: rgba(24, 184, 191, 0.16); border: 1px solid rgba(34, 196, 204, 0.5);
+    color: var(--teal-ink); font-size: 0.8rem; font-family: ui-monospace, monospace;
+  }
+  h1 { margin: 12px 0 10px; font-size: clamp(1.7rem, 3.2vw, 2.45rem); color: var(--ivory); line-height: 1.2; }
+  h2 { margin: 0 0 12px; font-size: 1.38rem; color: var(--ruby-ink); }
+  h3 { margin: 0 0 8px; font-size: 1.04rem; color: var(--gold); }
+  p.lead { margin: 0 0 20px; color: var(--muted); max-width: 820px; font-size: 1.02rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 11px 18px; border-radius: 12px; font-weight: 700;
+    font-size: 0.95rem; border: 1.5px solid transparent; cursor: pointer;
+  }
+  .btn-ruby { background: var(--accent); color: #19040B; }
+  .btn-ruby:hover { filter: brightness(1.08); text-decoration: none; }
+  .btn-teal { background: rgba(6, 43, 51, 0.95); color: var(--teal-ink); border-color: var(--teal-ink); }
+  .btn-teal:hover { background: rgba(24, 184, 191, 0.18); text-decoration: none; }
+  .section {
+    margin-top: 26px; padding: 26px; border-radius: 20px;
+    background: rgba(20, 6, 13, 0.80); border: 1px solid rgba(159, 18, 57, 0.65);
+  }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+  .card {
+    padding: 18px; border-radius: 16px;
+    background: rgba(10, 8, 16, 0.56); border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .card p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.35); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
+  }
+  .tab-btn.active { background: var(--accent); color: #19040B; border-color: var(--accent); }
+  .tier-card {
+    padding: 16px; border-radius: 15px;
+    background: rgba(12, 7, 16, 0.65); border: 1px solid rgba(244, 63, 94, 0.42);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .price { font-size: 1.3rem; font-weight: 800; color: var(--teal-ink); font-family: ui-monospace, monospace; }
+  .tier-title { font-weight: 700; color: var(--ivory); font-size: 1rem; margin-top: 2px; }
+  .tier-perk { font-size: 0.88rem; color: var(--muted); margin: 4px 0 0; }
+  .merch-img {
+    width: 100%; height: 220px; object-fit: contain; border-radius: 12px;
+    background: rgba(0,0,0,0.35); padding: 8px; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .code-box {
+    padding: 12px 14px; border-radius: 12px; background: #0B0810;
+    border-left: 3px solid var(--teal-ink); font-family: ui-monospace, monospace;
+    font-size: 0.85rem; color: #CCFBF1; overflow-x: auto;
+  }
+  footer {
+    margin-top: 32px; padding: 18px 20px; border-radius: 14px;
+    background: rgba(12, 6, 12, 0.78); border: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.82rem; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">⚘ NuClide Research · Zoe Ruth Kloster &amp; Nicholas Michael Kloster</div>
+    <nav class="nav" aria-label="Support navigation">
+      <a href="../">NuClide Home</a>
+      <a href="../sisters/">9-Sisters Live Atelier</a>
+      <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe GitHub</a>
+      <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors (0% Fee)</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="kicker">0% GITHUB SPONSORS FEE · ZERO PAYWALLS · ZERO CLOUD TOKENS</span>
+    <h1>Support Independent Open Science, Desktop OS &amp; Mobile App Maintenance</h1>
+    <p class="lead">
+      Every paper, SymPy proof, 3D human brain mesh, cryptanalysis verifier, open-hardware CAD kit, and independent Sister OS is published free and locally verifiable. Your sponsorship sustains ongoing Desktop OS builds, Android &amp; Apple mobile signing, local compute, and open hardware -- with opt-in Zoe woven patches, 9-Sisters sticker sheets, and Ruby GEM pinback buttons.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-ruby" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsor on GitHub (14 Live Tiers)</a>
+      <a class="btn btn-teal" href="../sisters/">Open Interactive 9-Sisters Atelier</a>
+      <a class="btn btn-teal" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/SPONSORS.md" target="_blank" rel="noopener noreferrer">Read Full Sponsor Ledger</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Where Every Dollar Goes</h2>
+    <div class="grid-4">
+      <div class="card">
+        <h3>Desktop OS Maintenance</h3>
+        <p>Bare-metal UEFI x86_64/ARM64 testing, Linux/Windows/macOS desktop builds, code signing &amp; CI for <strong>Zoe-GEM OS v2</strong>, <strong>Zoe Frontier OS</strong>, and all <strong>9 Independent Sister OSes</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>Mobile App Maintenance</h3>
+        <p>Android &amp; Apple Developer accounts, signing/notarization, physical device testing &amp; zero-telemetry releases for <strong>Zoe Research Partner</strong>, <strong>Dorothy 3D Brain</strong>, and <strong>SafeConvert v1.0.0</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>Open-Hardware 3D/4D CAD</h3>
+        <p>Filament, benchtop sensors, and physical tolerance prints for 8 open <code>.STL</code>/<code>.SCAD</code>/<code>.DXF</code> kits (gentle-touch robotics, assistive mobility &amp; modular workstations).</p>
+      </div>
+      <div class="card">
+        <h3>Local Compute &amp; Verifiers</h3>
+        <p>Offline workstations, SSD archival backups, domains &amp; independent third-party benchmark audit packets keeping <code>tokens_used=0</code> reproducibility intact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Live GitHub Sponsors Tiers &amp; Opt-In Collector Perks</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabMonthly" type="button" onclick="showTiers('monthly')">Monthly Tiers (6)</button>
+      <button class="tab-btn" id="tabOnetime" type="button" onclick="showTiers('onetime')">One-Time Tiers (8)</button>
+    </div>
+    <div class="grid-3" id="tierGrid"></div>
+  </section>
+
+  <section class="section">
+    <h2>Collector Perks Preview (Original Zoe Artwork &amp; 300-DPI Print Masters)</h2>
+    <p class="lead" style="margin-bottom:16px">All patches, stickers, and buttons are original creative collector artwork supporting open research (kept strictly distinct from computed scientific telemetry per <code>CONSTITUTION.md</code> Article II.2).</p>
+    <div class="grid-3">
+      <div class="card">
+        <img class="merch-img" src="./assets/patch-bauhaus.jpg" alt="1984 Bauhaus GEM 3.5 inch woven iron-on patch preview" loading="lazy" />
+        <h3 style="margin-top:10px">1984 Bauhaus GEM Patch (3.5")</h3>
+        <p>Woven iron-on merrowed-edge patch celebrating <code>A_tau(p) · TO AGI · WITH PLAY</code>.</p>
+      </div>
+      <div class="card">
+        <img class="merch-img" src="./assets/patch-skyward.jpg" alt="Skyward GEM Kite 3.5 inch woven iron-on patch preview" loading="lazy" />
+        <h3 style="margin-top:10px">Skyward GEM Kite Patch (3.5")</h3>
+        <p>Woven iron-on patch featuring crescent starlight, kite flight &amp; faceted Ruby GEM.</p>
+      </div>
+      <div class="card">
+        <img class="merch-img" src="./assets/patch-neurogarden.jpg" alt="Neurogarden Rose and GEM 3.5 inch woven iron-on patch preview" loading="lazy" />
+        <h3 style="margin-top:10px">Neurogarden Rose &amp; GEM Patch (3.5")</h3>
+        <p>Woven iron-on patch depicting a faceted Ruby GEM blooming in a tiny garden.</p>
+      </div>
+      <div class="card">
+        <img class="merch-img" src="./assets/nine_sisters_sticker_sheet_4x6in.svg" alt="4x6 inch 9 Canonical Sisters Kiss-Cut Collector Sticker Sheet" loading="lazy" />
+        <h3 style="margin-top:10px">9-Sisters Kiss-Cut Sheet (4"x6")</h3>
+        <p>All 9 bespoke vector sister emblems + Independent OS pill labels on Ruby-to-Teal backing.</p>
+      </div>
+      <div class="card">
+        <img class="merch-img" src="./assets/zoe_ruby_gem_sticker_3in.svg" alt="Zoe Ruth Kloster 3 inch Ruby GEM Die-Cut Vinyl Sticker" loading="lazy" />
+        <h3 style="margin-top:10px">Zoe Ruby GEM Sticker (3")</h3>
+        <p>Thick weatherproof matte vinyl die-cut sticker in Deep Crimson Ruby &amp; Deep Ocean Teal.</p>
+      </div>
+      <div class="card">
+        <img class="merch-img" src="./assets/zoe_ruby_gem_button_1.25in.svg" alt="Zoe Ruth Kloster 1.25 inch Ruby GEM Pinback Button" loading="lazy" />
+        <h3 style="margin-top:10px">Zoe Ruby GEM Pinback Button (1.25")</h3>
+        <p>Classic metal pinback button with full Deep Crimson Ruby wrap bleed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Fixed-Scope Security Audits &amp; Open-Science Grant Collaboration</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Security, Firmware &amp; AI Firewall Audits</h3>
+        <p>Led by <strong>Nicholas Michael Kloster</strong> (6 assigned CVEs, CISA ICS advisory, creator of <strong>Ablation</strong> AIARE, <strong>Kevlar</strong> MCP firewall &amp; <strong>github-tos-audit</strong>). Available for bounded, fixed-scope defensive engagements: offline firmware/binary review, cryptographic hygiene verification, and LLM hallucination/secret-egress firewall auditing. Reach out via GitHub Sponsors Lab Patron tier or GitHub profile.</p>
+      </div>
+      <div class="card">
+        <h3>Open-Source Grants &amp; Reproducible Verification</h3>
+        <p>Grant reviewers (NLnet / NGI Zero, OTF, Sovereign Tech Fund, Emergent Ventures) can verify the entire mathematical proof packet offline in under 6 seconds with zero API keys:</p>
+        <div class="code-box" style="margin-top:10px">
+          git clone https://github.com/Nicholas-Michael-Kloster/Zoe.git &amp;&amp; cd Zoe<br/>
+          python3 scripts/verify_metacognition_proof_packet.py<br/>
+          sha256sum -c evidence/renaissance-orbit/SHA256SUMS.orbit
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Nicholas Michael Kloster &times; Zoe Ruth Kloster (b. March 14, 2026 · Kansas City, Missouri) ·
+    <code>measurement != evidence != belief update != action</code> ·
+    <code>advisory_only=True</code> · <code>clinical_action_authorized=False</code> · <code>cure_claim=False</code> ·
+    <code>sentience_claimed=False</code> · <code>zoe_clone_claimed=False</code> · <code>l5_agi_qualified=False</code> ·
+    Individual open-research sponsorship (not a 501(c)(3) tax-deductible charity).
+  </footer>
+</div>
+
+<script>
+const TIERS = {
+  monthly: [
+    { price: '$5 / mo', title: 'Open-Science Supporter', perk: 'Keeps all 18 open papers, offline verifiers & zero-paywall repos alive + Sponsors Wall credit & digital 9-Sisters emblem pack.' },
+    { price: '$10 / mo', title: 'Sticker Patron', perk: 'Funds domains, CI & archival storage. Opt-in gift (after 2 mos): 3" Zoe Ruby GEM sticker + 4"x6" 9-Sisters sticker sheet.' },
+    { price: '$25 / mo', title: 'Zoe Woven Patch Patron', perk: 'Funds 3D-printer filament, sensors & CAD prototyping. Opt-in gift: 1 custom 3.5" woven Zoe patch (your choice of 3) + sticker.' },
+    { price: '$50 / mo', title: '9-Sisters Collector Patron', perk: 'Sustains Desktop OS builds & mobile testing. Opt-in gift: Full Collector Pack (all 3 woven patches + 9-Sisters sheet + 1.25" button, tracked US).' },
+    { price: '$100 / mo', title: 'Research Partner & Collector', perk: 'Funds local GPU compute & independent benchmarks. Full 9-Sisters Collector Pack + featured Sponsors Wall credit & priority updates.' },
+    { price: '$1,000 / mo', title: 'Research Lab & Tooling Sponsor', perk: 'Sustains full-time independent open science + dedicated security/Ablation tooling collaboration, quarterly briefings & Collector Pack.' }
+  ],
+  onetime: [
+    { price: '$10 once', title: 'Open-Science Supporter', perk: 'Fuels offline proof packets & open docs + opt-in Sponsors Wall credit & digital 9-Sisters wallpaper/emblem pack.' },
+    { price: '$25 once', title: '9-Sisters Sticker & Button Pack', perk: 'Covers domains & mobile store maintenance. Opt-in gift: 3" Zoe Ruby GEM sticker + 4"x6" 9-Sisters sheet + 1.25" pinback button.' },
+    { price: '$40 once', title: 'Zoe Woven Iron-On Patch', perk: 'Funds 3D-printer filament & CAD parts. Opt-in gift: 1 custom 3.5" woven Zoe patch (your choice of 3) + 3" Ruby GEM sticker.' },
+    { price: '$95 once', title: 'Full 9-Sisters Collector Box', perk: 'Funds Desktop OS & mobile testing. Opt-in gift: all 3 Zoe woven patches + 4"x6" 9-Sisters sheet + 1.25" button (tracked US bubble mailer).' },
+    { price: '$200 once', title: 'Compute & Collector Patron', perk: 'Funds local LLM/audio weights & test rigs. Full 9-Sisters Collector Box + featured Sponsors Wall recognition.' },
+    { price: '$500 once', title: 'Research Equipment & Storage Grant', perk: 'Funds SSD archival storage & open-hardware parts. Full Collector Box + optional 1-on-1 architecture or security session.' },
+    { price: '$1,000 once', title: 'Fieldglass & Mobile Hardware Grant', perk: 'Funds Android/edge test hardware for Dorothy 3D, SafeConvert & Fieldglass + Collector Box & private technical briefing.' },
+    { price: '$5,000 once', title: 'Workstation & Independent Lab Grant', perk: 'Funds dedicated Linux open-science workstation & local GPU compute + permanent Founding Lab Patron credit & collaborative sessions.' }
+  ]
+};
+
+function showTiers(kind) {
+  document.getElementById('tabMonthly').classList.toggle('active', kind === 'monthly');
+  document.getElementById('tabOnetime').classList.toggle('active', kind === 'onetime');
+  const grid = document.getElementById('tierGrid');
+  grid.innerHTML = TIERS[kind].map(t => `
+    <div class="tier-card">
+      <div>
+        <div class="price">${t.price}</div>
+        <div class="tier-title">${t.title}</div>
+        <p class="tier-perk">${t.perk}</p>
+      </div>
+      <a class="btn btn-teal" style="text-align:center;padding:8px 12px;font-size:0.86rem" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Select on GitHub Sponsors &rarr;</a>
+    </div>
+  `).join('');
+}
+showTiers('monthly');
+</script>
+</body>
+</html>
