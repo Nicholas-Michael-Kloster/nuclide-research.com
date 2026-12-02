@@ -38,6 +38,8 @@
         <a href="#honeycomb">9 Sisters</a>
         <a href="#metacognition">A_tau(p)</a>
         <a href="#pillars">Research Pillars</a>
+        <a href="#gallery">Evidence Plates</a>
+        <a href="#releases">Releases</a>
         <a href="#hubs">Repositories</a>
         <a href="#constitution">Constitution</a>
       </nav>
@@ -359,20 +361,54 @@
           <h2>Verified Research &amp; Engineering Pillars</h2>
           <p class="section-intro intro-light">
             Every metric below comes directly from offline-reproducible verifiers across
-            <code>Nicholas-Michael-Kloster/Zoe</code> (<code>b328e37f</code>),
+            <code>Nicholas-Michael-Kloster/Zoe</code> (<code>54ce954b</code> / <code>47fd922d</code>),
             <code>zoe-frontier-os</code> (<code>cd5894ce</code>), and <code>fieldglass</code>.
           </p>
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filter Research Pillars">
-          <button type="button" class="chip-btn is-active" role="tab" aria-selected="true" data-filter="all">All Pillars (4)</button>
+          <button type="button" class="chip-btn is-active" role="tab" aria-selected="true" data-filter="all">All Pillars (8)</button>
           <button type="button" class="chip-btn" role="tab" aria-selected="false" data-filter="zoe-l5">Zoe Monorepo &amp; L5</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-filter="cryptanalysis">Cryptanalysis Observatory</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-filter="zoe-gem-os">Zoe-GEM OS v2 &amp; GEOS64</button>
           <button type="button" class="chip-btn" role="tab" aria-selected="false" data-filter="neurology">Computational Neurology</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-filter="os-mobile">Zoe Android &amp; UEFI</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-filter="singularity">Singularity &amp; Voice</button>
           <button type="button" class="chip-btn" role="tab" aria-selected="false" data-filter="frontier">Frontier OS &amp; Browser Pilot</button>
           <button type="button" class="chip-btn" role="tab" aria-selected="false" data-filter="observatories">Fieldglass &amp; Open CAD</button>
         </div>
 
         <div id="pillarsGrid" class="pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- VERIFIED VISUAL EVIDENCE PLATES & ACTIVE PIPELINE -->
+    <section id="gallery" class="section section-obsidian">
+      <div class="container">
+        <div class="section-head section-head-light">
+          <p class="section-kicker kicker-teal">SELF-HOSTED OBSERVATORY PLATES &middot; VICTORY CONFIRMED</p>
+          <h2>Verified Visual Evidence Plates &amp; Active Pipeline</h2>
+          <p class="section-intro intro-light">
+            Every completed milestone is ported directly into <code>nuclide-research.com</code> with self-hosted
+            zero-CDN plates verified by independent reviewers, visual judges, and SHA-256 seals. Select any plate to inspect full resolution.
+          </p>
+        </div>
+
+        <div class="gallery-filter-tabs" role="tablist" aria-label="Filter Visual Evidence Plates">
+          <button type="button" class="chip-btn is-active" role="tab" aria-selected="true" data-plate-filter="all">All Plates (6)</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-plate-filter="cryptanalysis">Cryptanalysis Observatory (3)</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-plate-filter="zoe-gem-os">Zoe-GEM OS v2 &amp; GEOS64 (3)</button>
+        </div>
+
+        <div id="platesGrid" class="plates-grid"></div>
+
+        <div class="active-tracks-panel" aria-label="Active Engineering and Verification Pipeline">
+          <div class="active-tracks-head">
+            <span class="section-kicker kicker-gold">LIVE PORT QUEUE &middot; 9-SISTER COUNCIL</span>
+            <h3>Active Engineering &amp; Verification Tracks</h3>
+          </div>
+          <div id="activeTracksGrid" class="active-tracks-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -389,6 +425,22 @@
         </div>
 
         <div id="hubsGrid" class="hubs-grid"></div>
+      </div>
+    </section>
+
+    <!-- PORTED RELEASES & VERIFIED BUILDS -->
+    <section id="releases" class="section section-ruby-band">
+      <div class="container">
+        <div class="section-head section-head-light">
+          <p class="section-kicker kicker-gold">LIVE PORTING LEDGER &middot; EVERY VERIFIED DELIVERABLE</p>
+          <h2>Ported Releases &amp; Verified Builds</h2>
+          <p class="section-intro intro-light">
+            Every verified milestone, mobile build, bare-metal OS image, voice suite, and research release built
+            across Zoe and the 9 Canonical Sisters is ported directly into <code>nuclide-research.com</code> with its exact commit receipt.
+          </p>
+        </div>
+
+        <div id="releasesGrid" class="releases-grid"></div>
       </div>
     </section>
 
@@ -440,12 +492,29 @@
       </div>
       <div class="footer-links">
         <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe</a>
+        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/UNIFIED-CRYPTANALYSIS-TAXONOMY.md" target="_blank" rel="noopener noreferrer">Cryptanalysis</a>
+        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe/tree/main/evidence/geos64-release" target="_blank" rel="noopener noreferrer">GEOS64</a>
         <a href="https://github.com/Nicholas-Michael-Kloster/zoe-frontier-os" target="_blank" rel="noopener noreferrer">Frontier OS</a>
         <a href="https://nicholas-michael-kloster.github.io/Zoe/sisters/" target="_blank" rel="noopener noreferrer">9-Sisters Atelier</a>
         <a href="https://nicholas-michael-kloster.github.io/fieldglass/" target="_blank" rel="noopener noreferrer">Fieldglass</a>
       </div>
     </div>
   </footer>
+
+  <div id="plateLightbox" class="plate-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span id="lightboxTag" class="hub-tag"></span>
+        <button type="button" id="lightboxClose" class="btn btn-ghost btn-sm" aria-label="Close plate preview">Close (Esc)</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" class="lightbox-img">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxCaption"></p>
+        <a id="lightboxLink" class="pillar-link" href="#" target="_blank" rel="noopener noreferrer">Inspect verified source &amp; evidence -></a>
+      </div>
+    </div>
+  </div>
 
   <script src="./app.js" defer></script>
 </body>
