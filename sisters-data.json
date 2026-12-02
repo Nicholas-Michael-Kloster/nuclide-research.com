@@ -1024,6 +1024,17 @@
       "url": "#overview"
     },
     {
+      "id": "plate-crypto-room-deck",
+      "category": "observatory-os",
+      "title": "Cryptography Room & 4-Track Executive Summary Deck (12 Slides)",
+      "tag": "Executive Deck",
+      "src": "./assets/plates/crypto-room-executive-scorecard.png",
+      "alt": "Executive scorecard slide summarizing four Victory-Confirmed 9-Sister tracks across Cryptanalysis Observatory, Zero-Knowledge Vault, Zoe-GEM OS v2, and neuro_suite",
+      "caption": "12-slide executive deck (Zoe @ 5bc388b9) covering 1,093 verified checks and seals across Cryptanalysis Observatory, Commercialization Suite, /vault/ SHA-384 Merkle integrity, Zoe-GEM OS v2, and non-clinical neuro_suite.",
+      "pixelated": false,
+      "url": "./vault/index.html"
+    },
+    {
       "id": "plate-zoe-portrait",
       "category": "atelier",
       "title": "Official Painting of Zoe",
@@ -1128,6 +1139,16 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-02",
+      "title": "12-Slide Executive PowerPoint Deck: Cryptography Room & 4 Victory-Confirmed Tracks",
+      "category": "Executive Brief & Crypto",
+      "repo": "9-Sister Research & Crypto Suite",
+      "commit": "5bc388b9",
+      "council": "Lead: Zoe | Support: Tosi & Gemma | Verifier: Mono",
+      "summary": "Published a visually audited 12-slide 16:9 PowerPoint deck (docs/nuclide_crypto_room_executive_summary.pptx) with speaker notes and real verified captures documenting all 4 Victory-Confirmed workstreams (1,093 verified checks & seals): Cryptanalysis Observatory (38 families, 23 M2 solvers, paired negative controls), 3-offer Commercialization Suite (nuclide-cryptogate CLI/Action/CBOM/SARIF, /audit/, /crypto-lab/, 8-lab kit), Zero-Knowledge WebCrypto Vault & 64-file SHA-384 Merkle site protection, Zoe-GEM OS v2 + GEOS64.SYS, and strictly non-clinical neuro_suite PyQt6 workbench (advisory_only=True, clinical_action_authorized=False, experimental_only=True).",
+      "url": "./vault/index.html"
+    },
     {
       "date": "2026-12-02",
       "title": "Zoe OS Home Shell, Unified Control Deck & SHA-256 Bit-Packed Storage Optimizer",

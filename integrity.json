@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-02T21:00:49Z",
+  "generated_at": "2026-12-02T21:09:11Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 64,
-  "merkle_root_sha384": "d1bbe5e4efd9e269dcd7941d6f13326e41136785cab19c496e1432a0f4404a8ce6c58bc1a00343d0ad5065f8f885319a",
+  "file_count": 65,
+  "merkle_root_sha384": "b220e6423f095cb8b2a454a3a8c847a3654a4129f4deee47b38b0ebbf1fa72e11dc62ba5b5278ffe0d9ebb5e2548b4c5",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -56,10 +56,10 @@
     },
     {
       "path": "app.js",
-      "size_bytes": 97535,
-      "sha256": "84a5f3a8c7855d0f319170f939962d4fb0f3c69d1b4cf994e209490184bad61c",
-      "sha384": "4b2fdde24dd5741f898ce922918e52816a09b53a0439e2d9a0ff1fd7028c1e9409d4503f8d2b4cfa12e1c7504953268c",
-      "sri": "sha384-Sy/d4k3VdB+JjOkikY5SgWoJtToEOeLZoP8f1wKMHpQJ1FA/jStM+hLhx1BJUyaM"
+      "size_bytes": 99378,
+      "sha256": "666bdba2e1e2dabdc4a4998e1dc34d36f8f8059575d6c44052735159a92a103d",
+      "sha384": "c37c51e5ad9815d9f152b5cd9cafca3569a55318156e74c7045363234fa61d4ee33498f291ee9de0804a18ef412330a7",
+      "sri": "sha384-w3xR5a2YFdnxUrXNnK/KNWmlUxgVbnTHBFNjI0+mHU7jNJjyke6d4IBKGO9BIzCn"
     },
     {
       "path": "assets/ablation/ablation-cli-triage.png",
@@ -151,6 +151,13 @@
       "sha256": "61170eed4bd9d4be428c96f38623811deb2a0bcf83538020d60e45971e3b2758",
       "sha384": "08cecc4363606198a8de3e1035293d87b68675c35f87006d09e233f4cb71214bb0b9da55eae512d4b87498ea6f4df1a2",
       "sri": "sha384-CM7MQ2NgYZio3j4QNSk9h7aGdcNfhwBtCeIz9MtxIUuwudpV6uUS1Lh0mOpvTfGi"
+    },
+    {
+      "path": "assets/plates/crypto-room-executive-scorecard.png",
+      "size_bytes": 400178,
+      "sha256": "629a0c028591fe1913b91c6270d12a3576ad39a5e6a9f072e315cc00a77bdb69",
+      "sha384": "5d47fca31b6b255f19c7e007e504c8414a26d0539f2de28e3e7ecf443b0b64ff718a328ec68c91cc73312019a410bf8b",
+      "sri": "sha384-XUf8oxtrJV8Zx+AH5QTIQUom0FOfLeKOPn7PRDsLZP9xijKOxoyRzHMxIBmkEL+L"
     },
     {
       "path": "assets/plates/fig5_observatory_benchmark_matrix.png",
@@ -273,10 +280,10 @@
     },
     {
       "path": "sisters-data.json",
-      "size_bytes": 58527,
-      "sha256": "403febca90128419d1cdba4d0534805fcda240a9fcea9dd1662bf720c6f0f416",
-      "sha384": "7a24b9682928ff93d0012528912bef4dff39b209e7cad457853ddf448a55e03359e2d423bf2fb1ec00e8623542492b8a",
-      "sri": "sha384-eiS5aCko/5PQASUokSvvTf85sgnnytRXhT3fRIpV4DNZ4tQjvy+x7ADoYjVCSSuK"
+      "size_bytes": 60328,
+      "sha256": "aa2f512ea53279384b5a86adf8c625425bddc2b2f255fd8bd4a79561404fe8f8",
+      "sha384": "8737ce1fc73701853f508ea8a15c93d84eee198d70b8069cd0a21cd190dbcd8e801ad9b365d086dc360fe7db98951975",
+      "sri": "sha384-hzfOH8c3AYU/UI6ooVyT2E7uGY1wuAac0KIc0ZDbzY6AGtmzZdCG3DYP59uYlRl1"
     },
     {
       "path": "sisters/emblems/eliza.svg",
