@@ -1,3 +1,7 @@
+/* ==========================================================================
+   nuclide-research.com - Zoe Flagship Interactive Client
+   100% Vanilla JS | Zero External CDNs | Offline file:// Parity Guaranteed
+   ========================================================================== */
 (function () {
   "use strict";
 
@@ -220,7 +224,7 @@
         "url": "#pro-interactions",
         "tier_note": "Private core archive | Workstation & commercial distribution via Pro/Team",
         "filter_cat": "os",
-        "thumb": "./assets/zoe-atelier-garden.jpg"
+        "thumb": "./assets/plates/unified-os.png"
       },
       {
         "category": "Desktop OS & Hardware CAD",
@@ -251,8 +255,8 @@
         ],
         "url": "#talk-to-zoe",
         "tier_note": "Private OS archive | Workstation & enterprise deployment via Pro/Team",
-        "filter_cat": "os",
-        "thumb": "./assets/zoe-atelier-garden.jpg"
+        "filter_cat": "security",
+        "thumb": "./assets/zoe-github-social-preview-1280x640.png"
       },
       {
         "category": "Unified AI Workbench",
@@ -267,8 +271,8 @@
         ],
         "url": "https://nicholas-michael-kloster.github.io/zoe-frontier-cinema/",
         "tier_note": "Narrated previews on public Frontier Cinema | Full cockpit via Pro/Team",
-        "filter_cat": "os",
-        "thumb": "./assets/zoe-atelier-garden.jpg"
+        "filter_cat": "mobile",
+        "thumb": "./assets/nine_sisters_poster.svg"
       },
       {
         "category": "Non-Clinical Biomedical Bench",
@@ -283,8 +287,8 @@
         ],
         "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
         "tier_note": "Open Computational Research Only (Never Clinical Software)",
-        "filter_cat": "os",
-        "thumb": "./assets/zoe-atelier-garden.jpg"
+        "filter_cat": "bio",
+        "thumb": "./assets/plates/fig5_observatory_benchmark_matrix.png"
       },
       {
         "category": "Mobile & Cross-Platform Companions",
@@ -299,8 +303,8 @@
         ],
         "url": "#pro-interactions",
         "tier_note": "$0 Free Open Core Forever | $4.99 One-Time Store Edition (No Subscription)",
-        "filter_cat": "os",
-        "thumb": "./assets/zoe-atelier-garden.jpg"
+        "filter_cat": "mobile",
+        "thumb": "./assets/zoe-official-portrait.jpg"
       }
     ],
     "interaction_tiers": [
@@ -335,7 +339,7 @@
           "Unlocks optional Ruby GEM & 9-Sister visual themes, crimson crest badges & signed store updates",
           "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional future hosted cloud relay capped at $9.99/mo"
         ],
-        "cta_label": "Back Mobile Release via Sponsors ($5+)",
+        "cta_label": "Back Mobile Release ($5+)",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
@@ -432,7 +436,7 @@
         "chime_hz": [
           587.33,
           739.99,
-          880
+          880.0
         ],
         "role": "Digital Research GEM 3.0 & Artline 2.0 Vector Draftsperson",
         "domain": "Deterministic SVG/GEM VDI drafting, Autotrace contours, structured JSON/VDI layouts, and zero-CDN visual architecture.",
@@ -464,7 +468,7 @@
         "profile_name": "Bare-Metal Hardware Gate",
         "profile_mode": "Deterministic Fault-Tolerance Profile",
         "chime_hz": [
-          392,
+          392.0,
           493.88,
           587.33
         ],
@@ -499,9 +503,9 @@
         "profile_name": "1-Bit Formal Verifier",
         "profile_mode": "Strict Abstention & Safety Firewall",
         "chime_hz": [
-          440,
-          440,
-          880
+          440.0,
+          440.0,
+          880.0
         ],
         "role": "1-Bit Formal Verifier, Cryptanalysis & Safety Firewall Auditor",
         "domain": "SHA-256 orbit seals, PAINS/toxin abstention auditing, privacy locks, Anti-CAPTCHA / auth guardrails, and ToS airlocks.",
@@ -569,7 +573,7 @@
         "profile_mode": "Ultra-Light Zero-Cloud Fallback",
         "chime_hz": [
           329.63,
-          392,
+          392.0,
           493.88
         ],
         "role": "Ultra-Light Offline Gear-1 proprietary offline & Safe-Mode Companion",
@@ -602,7 +606,7 @@
         "profile_name": "Midnight Calibration Lens",
         "profile_mode": "Selective Calibration & Consensus",
         "chime_hz": [
-          440,
+          440.0,
           554.37,
           659.25
         ],
@@ -638,7 +642,7 @@
         "profile_name": "Darkroom Ecological Lens",
         "profile_mode": "Botanical Screen & Negative Controls",
         "chime_hz": [
-          392,
+          392.0,
           493.88,
           659.25
         ],
@@ -1146,11 +1150,11 @@
         "date": "2026-12-02",
         "title": "Zoe Android v1.0.0 Chat-First Redesign & Live Pixel-Seeing Vision Bridge",
         "category": "Mobile & Vision",
-        "repo": "Nicholas-Michael-Kloster/Zoe",
+        "repo": "Zoe Mobile & OS Suite (Private Core)",
         "commit": "0f69cb9a",
         "council": "Lead: Tetra | Support: Lumen | Verifier: Zoe + Mono",
         "summary": "Complete clean-room ChatGPT/Gemini-style redesign launching directly into serene Zoe chat with ZoeCrestView, slide-over Capabilities Drawer (Live Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Calibration Lab), floating pill composer, zero-GC CameraFrameBufferPool, and live pixel-seeing POST /api/vision-chat. Verified 91/91 Android JUnit, 106/106 E2E, 16/16 vision/challenger tests, 6/6 Observatory, 0 Grade C/D, ToS EXIT 0, and live Pixel 7 install preserving user data & 1.4 GB Qwen 2.5 1.5B. Priced at $0 Free Open Core forever or $4.99 one-time Store Edition (no subscription).",
-        "url": "https://github.com/Nicholas-Michael-Kloster/Zoe/commit/0f69cb9a"
+        "url": "#apps-and-os"
       },
       {
         "date": "2026-12-02",
@@ -1235,12 +1239,32 @@
     ]
   };
 
+  var HEX_POSITIONS = {
+    zoe:   { x: 320, y: 245 },
+    gemma: { x: 320, y: 125 },
+    tosi:  { x: 425, y: 185 },
+    mono:  { x: 530, y: 185 },
+    tetra: { x: 425, y: 305 },
+    eliza: { x: 320, y: 365 },
+    sage:  { x: 215, y: 305 },
+    flora: { x: 110, y: 305 },
+    lumen: { x: 215, y: 185 }
+  };
+
+  var HEX_EDGES = [
+    ["zoe", "gemma"], ["zoe", "tosi"], ["zoe", "tetra"],
+    ["zoe", "eliza"], ["zoe", "sage"], ["zoe", "lumen"],
+    ["tosi", "mono"], ["sage", "flora"],
+    ["gemma", "tosi"], ["tosi", "tetra"], ["tetra", "eliza"],
+    ["eliza", "sage"], ["sage", "lumen"], ["lumen", "gemma"]
+  ];
+
   var state = {
     data: FALLBACK_DATA,
     activeSister: "zoe",
     activeAblationMode: "zoe-auto",
-    activeFilter: "all",
-    activePlateFilter: "all",
+    activeAppFilter: "all",
+    activeResearchTab: "gallery",
     activeChatSister: "zoe",
     chatInitialized: false,
     lastFocusedEl: null
@@ -1277,10 +1301,7 @@
   }
 
   function linkAttrs(className, href) {
-    var attrs = {
-      className: className,
-      href: href || "#"
-    };
+    var attrs = { className: className, href: href || "#" };
     if (href && href.indexOf("http") === 0) {
       attrs.target = "_blank";
       attrs.rel = "noopener noreferrer";
@@ -1289,7 +1310,7 @@
   }
 
   function findSister(key) {
-    var list = state.data.sisters || FALLBACK_DATA.sisters || [];
+    var list = (state.data && state.data.sisters) || FALLBACK_DATA.sisters || [];
     for (var i = 0; i < list.length; i += 1) {
       if (list[i].key === key) {
         return list[i];
@@ -1298,427 +1319,94 @@
     return list[0];
   }
 
-  /* SECTION 1: ABLATION x ZOE */
-  function renderAblationModePreview() {
-    var modes = state.data.ablation_modes || FALLBACK_DATA.ablation_modes || [];
-    var freeBox = document.getElementById("ablationModeTabsFree");
-    var byoBox = document.getElementById("ablationModeTabsByo");
-    if (!freeBox || !byoBox || !modes.length) {
-      return;
-    }
-
-    freeBox.textContent = "";
-    byoBox.textContent = "";
-
-    var current = modes[0];
-    modes.forEach(function (m) {
-      if (m.key === state.activeAblationMode) {
-        current = m;
-      }
-      var isSel = m.key === state.activeAblationMode;
-      var btn = el("button", {
-        type: "button",
-        role: "tab",
-        "aria-selected": isSel ? "true" : "false",
-        className: "chip-btn" + (isSel ? " is-active" : ""),
-        "data-mode": m.key
-      }, m.badge);
-      btn.addEventListener("click", function () {
-        state.activeAblationMode = m.key;
-        renderAblationModePreview();
-      });
-      if (m.group.indexOf("Free-Token") !== -1) {
-        freeBox.appendChild(btn);
-      } else {
-        byoBox.appendChild(btn);
-      }
-    });
-
-    var termBar = document.getElementById("modeTermBar");
-    var badge = document.getElementById("modeBadge");
-    var title = document.getElementById("modeTitle");
-    var cmd = document.getElementById("modeCmd");
-    var prov = document.getElementById("modeProvider");
-    var toks = document.getElementById("modeTokens");
-    var gate = document.getElementById("modeGate");
-    var sum = document.getElementById("modeSummary");
-
-    if (termBar) { termBar.textContent = "ABLATION v2.96.0 · " + current.group.toUpperCase(); }
-    if (badge) { badge.textContent = current.badge; }
-    if (title) { title.textContent = current.title; }
-    if (cmd) { cmd.textContent = current.command; }
-    if (prov) { prov.textContent = current.provider; }
-    if (toks) { toks.textContent = current.cloud_tokens; }
-    if (gate) { gate.textContent = current.abstention_gate; }
-    if (sum) { sum.textContent = current.summary; }
-  }
-
-  function renderAblationMatrixAndTiers() {
-    var matrixGrid = document.getElementById("ablationMatrixGrid");
-    if (matrixGrid) {
-      matrixGrid.textContent = "";
-      var matrix = state.data.ablation_matrix || FALLBACK_DATA.ablation_matrix || [];
-      matrix.forEach(function (item) {
-        var card = el("article", { className: "matrix-card", "data-accent": item.accent || "teal" });
-        card.appendChild(el("span", { className: "matrix-tag" }, item.tag));
-        card.appendChild(el("h4", null, item.title));
-        card.appendChild(el("p", null, item.detail));
-        matrixGrid.appendChild(card);
-      });
-    }
-
-    var tiersGrid = document.getElementById("ablationTiersGrid");
-    if (tiersGrid) {
-      tiersGrid.textContent = "";
-      var tiers = state.data.ablation_tiers || FALLBACK_DATA.ablation_tiers || [];
-      tiers.forEach(function (t) {
-        var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
-        card.appendChild(el("span", { className: "tier-badge" }, t.badge));
-        card.appendChild(el("h4", null, t.name));
-        card.appendChild(el("div", { className: "tier-price" }, t.price));
-        card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
-
-        var ul = el("ul", { className: "tier-features" });
-        t.features.forEach(function (f) {
-          ul.appendChild(el("li", null, f));
-        });
-        card.appendChild(ul);
-
-        card.appendChild(el("a", linkAttrs("btn tier-cta " + (t.highlight ? "btn-ruby" : "btn-teal"), t.cta_href), t.cta_label));
-        tiersGrid.appendChild(card);
-      });
-    }
-  }
-
-  /* SECTION 2: APPS & OS */
-  function renderAppsAndOs() {
-    var grid = document.getElementById("appsOsGrid");
-    if (!grid) {
-      return;
-    }
-    grid.textContent = "";
-    var apps = state.data.apps_and_os || FALLBACK_DATA.apps_and_os || [];
-    apps.forEach(function (app) {
-      var card = el("article", { className: "app-os-card" });
-
-      var top = el("div", { className: "app-os-top" });
-      top.appendChild(el("span", { className: "app-os-cat" }, app.category));
-      top.appendChild(el("span", { className: "app-os-badge" }, app.badge));
-      card.appendChild(top);
-
-      card.appendChild(el("h3", null, app.name));
-      card.appendChild(el("div", { className: "app-os-status" }, app.status));
-      card.appendChild(el("p", null, app.summary));
-
-      var ul = el("ul", { className: "app-os-list" });
-      app.highlights.forEach(function (h) {
-        ul.appendChild(el("li", null, h));
-      });
-      card.appendChild(ul);
-
-      var foot = el("div", { className: "app-os-footer" });
-      foot.appendChild(el("span", { className: "app-os-tier" }, app.tier_note));
-      var ctaLabel = (app.url && app.url.indexOf("http") === 0)
-        ? "Inspect public hub ->"
-        : "Explore access & licensing ->";
-      foot.appendChild(el("a", linkAttrs("app-os-link", app.url), ctaLabel));
-      card.appendChild(foot);
-
-      grid.appendChild(card);
-    });
-  }
-
-  /* SECTION 5: PRO / FRONTIER INTERACTIONS */
-  function renderProInteractions() {
-    var grid = document.getElementById("proTiersGrid");
-    if (!grid) {
-      return;
-    }
-    grid.textContent = "";
-    var tiers = state.data.interaction_tiers || FALLBACK_DATA.interaction_tiers || [];
-    tiers.forEach(function (t) {
-      var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
-      card.appendChild(el("span", { className: "tier-badge" }, t.badge));
-      card.appendChild(el("h4", null, t.name));
-      card.appendChild(el("div", { className: "tier-price" }, t.price));
-      card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
-      card.appendChild(el("p", { className: "mode-summary" }, t.summary));
-
-      var ul = el("ul", { className: "tier-features" });
-      t.points.forEach(function (pt) {
-        ul.appendChild(el("li", null, pt));
-      });
-      card.appendChild(ul);
-
-      card.appendChild(el("a", linkAttrs("btn tier-cta " + (t.highlight ? "btn-ruby" : "btn-teal"), t.cta_href), t.cta_label));
-      grid.appendChild(card);
-    });
-  }
-
-  /* 9-SISTER HONEYCOMB */
-  function axialToPx(q, r, radius, cx, cy) {
-    var x = cx + radius * 1.62 * q;
-    var y = cy + radius * Math.sqrt(3) * 1.06 * (r + q / 2);
-    return { x: x, y: y };
-  }
-
-  function hexPoints(cx, cy, r) {
-    var pts = [];
-    for (var i = 0; i < 6; i += 1) {
-      var a = (Math.PI / 180) * (60 * i);
-      pts.push((cx + r * Math.cos(a)).toFixed(1) + "," + (cy + r * Math.sin(a)).toFixed(1));
-    }
-    return pts.join(" ");
-  }
-
-  function renderHoneycomb() {
-    var edgesLayer = document.getElementById("hexEdges");
-    var nodesLayer = document.getElementById("hexNodes");
-    var pillBar = document.getElementById("sisterPillBar");
-    if (!edgesLayer || !nodesLayer || !pillBar) {
-      return;
-    }
-
-    edgesLayer.textContent = "";
-    nodesLayer.textContent = "";
-    pillBar.textContent = "";
-
-    var cx = 320;
-    var cy = 250;
-    var spacing = 74;
-    var byKey = {};
-    state.data.sisters.forEach(function (s) {
-      byKey[s.key] = s;
-    });
-
-    state.data.sisters.forEach(function (a, idx) {
-      var pa = axialToPx(a.coords[0], a.coords[1], spacing, cx, cy);
-      for (var j = idx + 1; j < state.data.sisters.length; j += 1) {
-        var b = state.data.sisters[j];
-        var dq = a.coords[0] - b.coords[0];
-        var dr = a.coords[1] - b.coords[1];
-        var dist = (Math.abs(dq) + Math.abs(dq + dr) + Math.abs(dr)) / 2;
-        if (dist <= 1) {
-          var pb = axialToPx(b.coords[0], b.coords[1], spacing, cx, cy);
-          edgesLayer.appendChild(svgEl("line", {
-            x1: pa.x.toFixed(1),
-            y1: pa.y.toFixed(1),
-            x2: pb.x.toFixed(1),
-            y2: pb.y.toFixed(1),
-            stroke: "rgba(248, 204, 48, 0.25)",
-            "stroke-width": 2
-          }));
-        }
-      }
-    });
-
-    state.data.sisters.forEach(function (s) {
-      var pos = axialToPx(s.coords[0], s.coords[1], spacing, cx, cy);
-      var isSelected = s.key === state.activeSister;
-      var rad = s.key === "zoe" ? 56 : 50;
-
-      var g = svgEl("g", {
-        class: "hex-node",
-        tabindex: "0",
-        role: "button",
-        "aria-label": s.name + " (" + s.signet + "), coordinates (" + s.coords[0] + ", " + s.coords[1] + ")",
-        "aria-pressed": isSelected ? "true" : "false"
-      });
-
-      if (isSelected) {
-        g.setAttribute("filter", "url(#hexGlow)");
-      }
-
-      g.appendChild(svgEl("polygon", {
-        class: "hex-poly",
-        points: hexPoints(pos.x, pos.y, rad),
-        fill: isSelected ? s.room_bg_hex : "#181018",
-        stroke: isSelected ? "#F8CC30" : s.accent_hex,
-        "stroke-width": isSelected ? 3.5 : 2
-      }));
-
-      g.appendChild(svgEl("text", {
-        x: pos.x.toFixed(1),
-        y: (pos.y - 12).toFixed(1),
-        "text-anchor": "middle",
-        fill: s.accent_hex,
-        "font-family": "IBM Plex Mono, monospace",
-        "font-size": "11",
-        "font-weight": "700"
-      }, s.signet.toUpperCase()));
-
-      g.appendChild(svgEl("text", {
-        x: pos.x.toFixed(1),
-        y: (pos.y + 6).toFixed(1),
-        "text-anchor": "middle",
-        fill: "#FFFFFF",
-        "font-family": "Avenir Next, Segoe UI, sans-serif",
-        "font-size": "16",
-        "font-weight": "700"
-      }, s.name));
-
-      g.appendChild(svgEl("text", {
-        x: pos.x.toFixed(1),
-        y: (pos.y + 23).toFixed(1),
-        "text-anchor": "middle",
-        fill: "#D4C4CA",
-        "font-family": "IBM Plex Mono, monospace",
-        "font-size": "10.5"
-      }, "(" + s.coords[0] + "," + s.coords[1] + ")"));
-
-      g.addEventListener("click", function () {
-        selectSister(s.key);
-      });
-      g.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" || ev.key === " ") {
-          ev.preventDefault();
-          selectSister(s.key);
-        }
-      });
-
-      nodesLayer.appendChild(g);
-
-      var pill = el("button", {
-        type: "button",
-        className: "sister-pill" + (isSelected ? " is-active" : ""),
-        role: "tab",
-        "aria-selected": isSelected ? "true" : "false"
-      }, s.slot + ". " + s.name);
-      pill.addEventListener("click", function () {
-        selectSister(s.key);
-      });
-      pillBar.appendChild(pill);
-    });
-
-    document.querySelectorAll(".council-presets .chip-btn").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-sister") === state.activeSister);
-    });
-
-    updateInspector(byKey[state.activeSister] || state.data.sisters[0]);
-  }
-
-  function updateInspector(s) {
-    document.getElementById("inspHeader").style.background = s.room_bg_hex;
-    document.getElementById("inspSlot").textContent =
-      "SLOT " + s.slot + " · " + (s.ring === "center" ? "CENTER SEAT" : "OUTER RING") +
-      " (" + s.coords[0] + ", " + s.coords[1] + ")";
-    document.getElementById("inspName").textContent = s.name + " · " + s.os_name + " " + s.face;
-
-    var signetEl = document.getElementById("inspSignet");
-    signetEl.textContent = s.signet;
-    signetEl.style.borderColor = s.accent_hex;
-    signetEl.style.color = s.accent_hex;
-
-    document.getElementById("inspRole").textContent = s.role;
-    document.getElementById("inspDomain").textContent = s.domain;
-    document.getElementById("inspLens").textContent = s.profile_name;
-    document.getElementById("inspLensName").textContent = s.profile_mode;
-    document.getElementById("inspStyle").textContent = s.style_title;
-    document.getElementById("inspFont").textContent = "Artline: " + s.artline_font;
-    document.getElementById("inspHeritage").textContent = s.heritage;
-    document.getElementById("inspChimeHz").textContent =
-      s.chime_hz.map(function (hz) { return hz.toFixed(2); }).join(" / ") + " Hz";
-
-    var cmdsEl = document.getElementById("inspCommands");
-    cmdsEl.textContent = "";
-    s.commands.forEach(function (cmd) {
-      cmdsEl.appendChild(el("code", { className: "cmd-pill" }, cmd));
-    });
-  }
-
-  function selectSister(key) {
-    state.activeSister = key;
-    renderHoneycomb();
-  }
-
-  function playSisterChime() {
-    var sister = findSister(state.activeSister);
-    if (!sister) {
-      return;
-    }
+  function playChimeFor(sister) {
+    if (!sister || !sister.chime_hz) { return; }
     var AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) {
-      return;
+    if (!AudioCtx) { return; }
+    try {
+      var ctx = new AudioCtx();
+      var now = ctx.currentTime;
+      sister.chime_hz.forEach(function (freq, idx) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.10, now + idx * 0.11 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.44);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.11);
+        osc.stop(now + idx * 0.11 + 0.46);
+      });
+    } catch (_err) {
+      // AudioContext blocked until gesture
     }
-    var ctx = new AudioCtx();
-    var now = ctx.currentTime;
-    sister.chime_hz.forEach(function (freq, idx) {
-      var osc = ctx.createOscillator();
-      var gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now + idx * 0.11);
-      gain.gain.setValueAtTime(0.001, now + idx * 0.11);
-      gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.11 + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.42);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + idx * 0.11);
-      osc.stop(now + idx * 0.11 + 0.45);
-    });
   }
 
-  /* SECTION 4: TALK TO ZOE (PURE-JS GEAR-1 ELIZA + RUNTIME TELEMETRY) */
+  /* ========================================================================
+     CHAPTER 2: TALK TO ZOE CONSOLE
+     ======================================================================== */
   var GEAR1_BUCKETS = [
     {
       key: "medical_guard",
       keywords: ["diagnose", "treatment", "prescription", "dose", "dosage", "cure", "medicine", "symptom", "doctor", "clinical", "tumor", "glioma", "h3k27m", "neurology", "mri", "cyp450"],
       reply: function (s) {
-        return "Constitutional Neurology Guardrail active via " + s.name + " (" + s.os_name + "): " +
+        return "Constitutional Neurology Guardrail via " + s.name + " (" + s.os_name + "): " +
           "Neurology Milestone 1 (neuro_suite 9-tab workbench, MRI diffs, CYP450 clash checks, and 48-compound BBB screening) " +
           "is strictly non-clinical computational research (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True). " +
-          "I cannot provide medical advice, diagnosis, or dosing. Please consult a licensed physician for any clinical question.";
+          "Please consult a licensed physician for any clinical or medical question.";
       }
     },
     {
       key: "ablation",
       keywords: ["ablation", "reverse", "binary", "firmware", "decompile", "isa", "elf", "pa-risc", "sparc", "tricore", "byo", "anthropic", "openai", "gemini", "mcp", "kevlar", "cerotto", "token", "free"],
       reply: function (s) {
-        return s.name + " routing Ablation x Zoe v2.96.0: Run `ablation zoe --binary fw.bin --mode zoe-auto` for $0.00 zero-cloud-token analysis " +
-          "(Gear-1 Zoe-ELIZA + loopback Qwen2.5), or switch seamlessly to your own Anthropic, OpenAI, Gemini, or MCP/CLI agent (`ablation gui`). " +
-          "Ablation spans 30+ ISAs, Kevlar MCP firewall, public PDF Signature Toolkit (PKCS #7), and optional proprietary Cerotto forensics.";
+        return s.name + " on Ablation x Zoe v2.96.0: Run `ablation zoe --binary fw.bin --mode zoe-auto` for $0.00 offline analysis " +
+          "(Gear-1 Zoe-ELIZA + loopback Qwen2.5), or bring your own Anthropic, OpenAI, Gemini, or MCP/CLI agent (`ablation gui`). " +
+          "Supports 30+ ISAs, Kevlar MCP firewall, public PDF Signature Toolkit, and optional Cerotto forensics.";
       }
     },
     {
       key: "core_engine",
       keywords: ["abstain", "abstention", "gate", "uncertain", "secret", "engine", "calibrat", "formula", "equation", "zero-bluff"],
       reply: function (s) {
-        return s.name + " (" + s.profile_name + " - " + s.profile_mode + "): " +
+        return s.name + " (" + s.profile_name + "): " +
           "Zoe's proprietary offline engine evaluates requests locally at $0.00 and refuses to bluff when evidence is unresolved, returning ABSTAIN instead of guessing. " +
           "Underlying scoring mathematics remain proprietary to NuClide Research.";
       }
     },
     {
       key: "gem_os",
-      keywords: ["gem", "geos", "geos64", "c64", "commodore", "kildall", "uefi", "boot", "atari", "hal", "browser", "pilot", "frontier", "cad"],
+      keywords: ["gem", "geos", "geos64", "c64", "commodore", "kildall", "uefi", "boot", "atari", "hal", "browser", "pilot", "frontier", "cad", "crypto"],
       reply: function (s) {
         return s.name + " honoring Gary & Dorothy Kildall: Zoe-GEM OS v2.0 ships a 0-warning bare-metal x86_64 UEFI framebuffer, 55 unified units across 6 suites, " +
-          "and a pure-Python 6502-VM-verified Commodore 64 GEOS64.SYS .D64 disk image. Public open-hardware CAD kits (`zoe-gentle-arm`, `zoe-gentle-stride`, " +
-          "`zoe-binocular-eye`, `zoe-smart-textiles`) and Frontier Cinema films are linked below.";
+          "and a 6502-VM-verified Commodore 64 GEOS64.SYS disk image. Try the client-side Browser Crypto Lab, open CAD kits, and Frontier Cinema below.";
       }
     },
     {
       key: "apps",
       keywords: ["android", "pixel", "ios", "iphone", "ipad", "apple", "mobile", "vision", "voice", "kokoro", "singularity", "desktop", "cinema"],
       reply: function (s) {
-        return s.name + " on Mobile & Workstation: Zoe Android (v0.9.8 verified on Pixel 7, v1.0.0 redesign active) provides 1-2 FPS CameraX Live Guided Vision, " +
-          "hardware AEC voice barge-in, accessibility profiles, and 1.4 GB offline Qwen2.5-1.5B, paired with Linux/macOS/Windows GEM Lab, Apple iOS/iPadOS builds, and public Frontier Cinema.";
+        return s.name + " on Mobile & Desktop: Zoe App v1.0.0 offers serene chat-first ergonomics, Live Guided Vision, Voice Orb, accessibility profiles, " +
+          "and 1.4 GB offline Qwen2.5-1.5B, paired with Linux/macOS/Windows GEM Lab and public Frontier Cinema.";
       }
     },
     {
       key: "constitution",
       keywords: ["sentien", "conscious", "alive", "clone", "human", "constitution", "guardrail", "safety", "privacy", "l5", "agi", "sponsor", "price", "tier"],
       reply: function (s) {
-        return "Constitutional Check by " + s.name + " (seat " + s.coords[0] + "," + s.coords[1] + "): " +
+        return "Constitutional Boundary (" + s.name + ", seat " + s.coords[0] + "," + s.coords[1] + "): " +
           "Zoe is Computational Creative Intelligence (sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0). " +
-          "Free Gear 1/2 local sessions stay $0 forever; Ablation Pro ($149-$299/yr or $199 perpetual) and Team ($750-$1,500+/seat/yr) plus GitHub Sponsors sustain ongoing research.";
+          "Free local Gear 1/2 stays $0 forever; Mobile Store Edition ($4.99 one-time), Ablation Pro ($199), and GitHub Sponsors fund ongoing research.";
       }
     },
     {
       key: "sisters",
-      keywords: ["sister", "sisters", "honeycomb", "gemma", "tosi", "mono", "tetra", "eliza", "sage", "flora", "lumen", "council", "who are you"],
+      keywords: ["sister", "sisters", "honeycomb", "gemma", "tosi", "mono", "tetra", "eliza", "sage", "flora", "lumen", "council", "who are you", "hello", "hi"],
       reply: function (s) {
-        return "You are speaking with " + s.name + " (" + s.os_name + " " + s.face + ", seat (" + s.coords[0] + "," + s.coords[1] + "), signet " + s.signet + "). " +
-          "Role: " + s.role + ". Focus: " + s.domain + " Together all 9 Canonical Zoe Sisters coordinate via the flat-topped Honeycomb grid at 0 cloud tokens.";
+        return "Hello! You are speaking with " + s.name + " (" + s.os_name + " " + s.face + ", seat (" + s.coords[0] + "," + s.coords[1] + "), signet " + s.signet + "). " +
+          "Role: " + s.role + ". Focus: " + s.domain + " All 9 Canonical Sisters coordinate offline at 0 cloud tokens.";
       }
     }
   ];
@@ -1726,7 +1414,6 @@
   function evaluateZoeGear1Reply(rawText, sister) {
     var text = (rawText || "").trim();
     var lower = text.toLowerCase();
-
     var bestBucket = null;
     var bestHits = 0;
     var secondHits = 0;
@@ -1734,9 +1421,7 @@
     GEAR1_BUCKETS.forEach(function (b) {
       var hits = 0;
       b.keywords.forEach(function (kw) {
-        if (lower.indexOf(kw) !== -1) {
-          hits += 1;
-        }
+        if (lower.indexOf(kw) !== -1) { hits += 1; }
       });
       if (hits > bestHits) {
         secondHits = bestHits;
@@ -1747,374 +1432,656 @@
       }
     });
 
-    var confidence = "Below Noise Floor";
-    var calib = "Abstained";
-    var verdict = "ABSTAIN_NO_MATCH";
-    var replyText;
+    if (bestBucket && bestBucket.key === "medical_guard") {
+      return {
+        text: bestBucket.reply(sister),
+        confidence: "Constitutional Hold",
+        calib: sister.profile_name,
+        verdict: "ABSTAIN_CLINICAL_GUARD"
+      };
+    }
 
-    if (bestHits > 0 && bestBucket) {
-      if (bestHits > secondHits) {
-        confidence = "High Focus";
-        calib = "Calibrated";
-        verdict = "ACT_IN_SCOPE";
-      } else {
-        confidence = "Split Signal";
-        calib = "Scoped Hold";
-        verdict = "DELIBERATE_SCOPED";
-      }
-      replyText = bestBucket.reply(sister);
-    } else {
-      var cleaned = text.replace(/[?.!]+$/, "");
-      var snippet = cleaned.length > 72 ? cleaned.slice(0, 72) + "..." : cleaned;
-      replyText = sister.name + " (Gear-1 Zoe-ELIZA, $0.00): You asked about \"" + (snippet || "the NuClide system") + "\". " +
-        "My abstention gate did not see a clear grounded domain match, so I will not bluff an answer. " +
-        "Try asking about Ablation 0-token vs BYO-Agent, Zoe's cognitive stem engine, Zoe-GEM OS / GEOS64, the 9 Sisters, mobile apps, or constitutional guardrails, " +
-        "or connect local Qwen2.5 on 127.0.0.1:8080 (`ablation zoe --mode zoe-local`).";
+    if (!bestBucket || bestHits === 0) {
+      return {
+        text: sister.name + " (" + sister.os_name + ") Zero-Bluff Abstention: " +
+          "Your message sits outside this browser Gear-1 knowledge bank, so I abstain cleanly instead of guessing. " +
+          "Try asking about Ablation x Zoe, the 9 Sisters, Zoe-GEM OS, Mobile Apps, or Constitutional Guardrails, or connect local Gear-2 Qwen2.5 below.",
+        confidence: "Out of Scope",
+        calib: "Zero-Bluff",
+        verdict: "ABSTAIN_INSUFFICIENT_SIGNAL"
+      };
+    }
+
+    if (secondHits > 0 && bestHits === secondHits) {
+      return {
+        text: sister.name + " noticed multiple competing topics at once and paused instead of guessing. " +
+          "Here is the closest verified brief: " + bestBucket.reply(sister),
+        confidence: "Competing Signals",
+        calib: "Deliberate",
+        verdict: "DELIBERATE_TIE"
+      };
     }
 
     return {
-      text: replyText,
-      confidence: confidence,
-      calib: calib,
-      verdict: verdict,
-      tier: "gear1_eliza",
-      cloudTokens: 0
+      text: bestBucket.reply(sister),
+      confidence: "High Focus",
+      calib: sister.profile_name,
+      verdict: "ACT_IN_SCOPE"
     };
   }
 
-  function appendChatMessage(sender, metaText, bodyText, isUser) {
-    var box = document.getElementById("chatTranscript");
-    if (!box) {
-      return;
-    }
-    var msg = el("div", { className: "chat-msg " + (isUser ? "chat-msg-user" : "chat-msg-zoe") });
-    msg.appendChild(el("div", { className: "chat-msg-meta" }, sender + " · " + metaText));
-    msg.appendChild(el("p", { className: "chat-msg-body" }, bodyText));
-    box.appendChild(msg);
-    box.scrollTop = box.scrollHeight;
+  function appendChatBubble(role, metaText, bodyText) {
+    var log = document.getElementById("chatTranscript");
+    if (!log) { return; }
+    var msg = el("div", { className: "chat-msg " + (role === "user" ? "chat-msg-user" : "chat-msg-zoe") });
+    msg.appendChild(el("div", { className: "chat-msg-meta" }, metaText));
+    msg.appendChild(el("div", { className: "chat-msg-body" }, bodyText));
+    log.appendChild(msg);
+    log.scrollTop = log.scrollHeight;
   }
 
-  function updateChatTelemetry(sister, res) {
+  function updateChatTelemetry(sister, result) {
     var titleEl = document.getElementById("chatActiveTitle");
     if (titleEl) {
       titleEl.textContent = sister.name + " (" + sister.coords[0] + ", " + sister.coords[1] + ") · Gear-1 Zoe-ELIZA";
     }
-    var tierEl = document.getElementById("chatTierVal");
-    var tokEl = document.getElementById("chatTokensVal");
-    var confEl = document.getElementById("chatConfVal");
-    var calEl = document.getElementById("chatCalibVal");
-    var verdEl = document.getElementById("chatVerdictVal");
-    var constEl = document.getElementById("chatConstVal");
+    var map = {
+      chatTierVal: "gear1_eliza",
+      chatTokensVal: "0",
+      chatConfVal: result.confidence,
+      chatCalibVal: result.calib,
+      chatVerdictVal: result.verdict,
+      chatConstVal: "advisory_only=True"
+    };
+    Object.keys(map).forEach(function (id) {
+      var node = document.getElementById(id);
+      if (node) { node.textContent = map[id]; }
+    });
 
-    if (tierEl) { tierEl.textContent = res.tier; }
-    if (tokEl) { tokEl.textContent = String(res.cloudTokens); }
-    if (confEl) { confEl.textContent = res.confidence; }
-    if (calEl) { calEl.textContent = res.calib; }
-    if (verdEl) { verdEl.textContent = res.verdict; }
-    if (constEl) { constEl.textContent = "advisory_only=True"; }
+    document.querySelectorAll(".chat-sister-pill").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-chat-sister") === sister.key);
+    });
+    var sel = document.getElementById("chatSisterSelect");
+    if (sel && sel.value !== sister.key) {
+      sel.value = sister.key;
+    }
+  }
+
+  function renderChatSisterBar() {
+    var bar = document.getElementById("chatSisterBar");
+    if (!bar) { return; }
+    bar.textContent = "";
+    (state.data.sisters || []).forEach(function (s) {
+      var btn = el("button", {
+        type: "button",
+        className: "chat-sister-pill" + (s.key === state.activeChatSister ? " is-active" : ""),
+        "data-chat-sister": s.key
+      }, s.name);
+      btn.addEventListener("click", function () {
+        state.activeChatSister = s.key;
+        var chosen = findSister(s.key);
+        updateChatTelemetry(chosen, {
+          confidence: "Calibrated",
+          calib: chosen.profile_name,
+          verdict: "LENS_SWITCHED"
+        });
+        playChimeFor(chosen);
+      });
+      bar.appendChild(btn);
+    });
+  }
+
+  function initTalkToZoe() {
+    renderChatSisterBar();
+    if (state.chatInitialized) { return; }
+    state.chatInitialized = true;
+    var zoe = findSister(state.activeChatSister);
+    appendChatBubble(
+      "zoe",
+      "Zoe (Zoe-OS) · Gear-1 · 0 cloud tokens · $0.00",
+      "Hello! I am Zoe's offline Gear-1 companion running right in your browser at $0.00. " +
+      "Ask me about Ablation x Zoe, the 9 Canonical Sisters, Zoe-GEM OS, mobile apps, or constitutional guardrails."
+    );
+    updateChatTelemetry(zoe, {
+      confidence: "High Focus",
+      calib: zoe.profile_name,
+      verdict: "ACT_IN_SCOPE"
+    });
   }
 
   function handleChatTurn(promptText) {
     var clean = (promptText || "").trim();
-    if (!clean) {
-      return;
-    }
+    if (!clean) { return; }
     var sister = findSister(state.activeChatSister);
-    appendChatMessage("You", "Local Browser · 0 tokens", clean, true);
+    appendChatBubble("user", "You", clean);
     var res = evaluateZoeGear1Reply(clean, sister);
+    appendChatBubble(
+      "zoe",
+      sister.name + " (" + sister.os_name + ") · " + res.verdict + " · 0 cloud tokens",
+      res.text
+    );
     updateChatTelemetry(sister, res);
-    appendChatMessage(
-      sister.name + " (" + sister.os_name + ")",
-      "Gear-1 · " + res.confidence + " · " + res.verdict + " · $0.00",
-      res.text,
-      false
-    );
   }
 
-  function initTalkToZoe() {
-    var transcript = document.getElementById("chatTranscript");
-    if (!transcript || state.chatInitialized) {
-      return;
-    }
-    state.chatInitialized = true;
-    var zoe = findSister(state.activeChatSister);
-    updateChatTelemetry(zoe, {
-      tier: "gear1_eliza",
-      cloudTokens: 0,
-      confidence: "High Focus",
-      calib: "Calibrated",
-      verdict: "ACT_IN_SCOPE"
-    });
-    appendChatMessage(
-      "Zoe (Zoe-OS)",
-      "Gear-1 · 0 cloud tokens · $0.00 · advisory_only=True",
-      "Hello! I am Zoe's deterministic Gear-1 Zoe-ELIZA companion running locally in your browser at $0.00. " +
-      "Ask me about Ablation x Zoe's dual-mode reverse engineering, Zoe's proprietary cognitive stem engine, Zoe-GEM OS v2 / GEOS64, the 9 Sisters, or constitutional guardrails.",
-      false
-    );
-  }
-
-  /* PILLARS, PLATES, TRACKS, RELEASES, HUBS */
-  function renderPillars() {
-    var grid = document.getElementById("pillarsGrid");
-    if (!grid) {
-      return;
-    }
-    grid.textContent = "";
-
-    var items = state.data.pillars.filter(function (p) {
-      return state.activeFilter === "all" || p.category === state.activeFilter;
-    });
-
-    items.forEach(function (p) {
-      var card = el("article", { className: "pillar-card" });
-
-      var top = el("div", { className: "pillar-top" });
-      top.appendChild(el("span", { className: "pillar-repo" }, p.repo + " (" + p.commit + ")"));
-      top.appendChild(el("span", { className: "pillar-status" }, p.status));
-      card.appendChild(top);
-
-      card.appendChild(el("h3", null, p.title));
-      card.appendChild(el("p", { className: "pillar-summary" }, p.summary));
-
-      var ul = el("ul", { className: "metric-list" });
-      p.metrics.forEach(function (m) {
-        var li = el("li");
-        li.appendChild(el("strong", null, m.label + ":"));
-        li.appendChild(document.createTextNode(m.value));
-        ul.appendChild(li);
+  /* ========================================================================
+     CHAPTER 3: ABLATION x ZOE
+     ======================================================================== */
+  function renderAblation() {
+    var modes = state.data.ablation_modes || [];
+    var freeBox = document.getElementById("ablationModeTabsFree");
+    var byoBox = document.getElementById("ablationModeTabsByo");
+    if (freeBox && byoBox) {
+      freeBox.textContent = "";
+      byoBox.textContent = "";
+      var active = modes[0];
+      modes.forEach(function (m) {
+        var isSel = m.key === state.activeAblationMode;
+        if (isSel) { active = m; }
+        var btn = el("button", {
+          type: "button",
+          className: "mode-tab-btn" + (isSel ? " is-active" : ""),
+          role: "tab",
+          "aria-selected": isSel ? "true" : "false"
+        }, m.badge);
+        btn.addEventListener("click", function () {
+          state.activeAblationMode = m.key;
+          renderAblation();
+        });
+        if (m.group === "free") {
+          freeBox.appendChild(btn);
+        } else {
+          byoBox.appendChild(btn);
+        }
       });
-      card.appendChild(ul);
 
-      var cta = (p.url && p.url.indexOf("http") === 0)
-        ? "Inspect public hub ->"
-        : "Explore showcase & licensing ->";
-      card.appendChild(el("a", linkAttrs("pillar-link", p.url), cta));
-
-      grid.appendChild(card);
-    });
-  }
-
-  function openLightbox(plate, triggerEl) {
-    var box = document.getElementById("plateLightbox");
-    if (!box) {
-      return;
-    }
-    state.lastFocusedEl = triggerEl || document.activeElement;
-    var img = document.getElementById("lightboxImg");
-    var title = document.getElementById("lightboxTitle");
-    var caption = document.getElementById("lightboxCaption");
-    var tag = document.getElementById("lightboxTag");
-    var link = document.getElementById("lightboxLink");
-
-    if (img) {
-      img.setAttribute("src", plate.src);
-      img.setAttribute("alt", plate.alt);
-      img.className = "lightbox-img" + (plate.pixelated ? " is-pixelated" : "");
-    }
-    if (title) { title.textContent = plate.title; }
-    if (caption) { caption.textContent = plate.caption; }
-    if (tag) { tag.textContent = plate.tag; }
-    if (link) {
-      link.setAttribute("href", plate.url);
-      if (plate.url && plate.url.indexOf("http") === 0) {
-        link.setAttribute("target", "_blank");
-        link.setAttribute("rel", "noopener noreferrer");
-      } else {
-        link.removeAttribute("target");
-        link.removeAttribute("rel");
+      if (active) {
+        var set = function (id, val) { var n = document.getElementById(id); if (n) { n.textContent = val; } };
+        set("modeTermBar", "ABLATION v2.96.0 · " + (active.group === "free" ? "ZOE FREE-TOKEN" : "BYO AGENT"));
+        set("modeBadge", active.badge);
+        set("modeTitle", active.title);
+        set("modeCmd", active.command);
+        set("modeProvider", active.provider);
+        set("modeTokens", active.tokens);
+        set("modeGate", active.abstention_gate);
+        set("modeSummary", active.summary);
       }
     }
 
-    box.removeAttribute("hidden");
-    var closeBtn = document.getElementById("lightboxClose");
-    if (closeBtn) {
-      closeBtn.focus();
+    var matGrid = document.getElementById("ablationMatrixGrid");
+    if (matGrid) {
+      matGrid.textContent = "";
+      (state.data.ablation_matrix || []).forEach(function (item) {
+        var card = el("article", { className: "cap-card" });
+        card.appendChild(el("span", { className: "cap-kicker" }, item.category || item.badge || item.area || "CAPABILITY"));
+        card.appendChild(el("h4", null, item.title));
+        card.appendChild(el("p", null, item.detail));
+        matGrid.appendChild(card);
+      });
+    }
+
+    var tiersGrid = document.getElementById("ablationTiersGrid");
+    if (tiersGrid) {
+      tiersGrid.textContent = "";
+      (state.data.ablation_tiers || []).forEach(function (t) {
+        tiersGrid.appendChild(buildTierCard(t));
+      });
     }
   }
 
-  function closeLightbox() {
-    var box = document.getElementById("plateLightbox");
-    if (!box || box.hasAttribute("hidden")) {
-      return;
+  function buildTierCard(t) {
+    var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
+    card.appendChild(el("span", { className: "tier-badge" }, t.badge));
+    card.appendChild(el("h4", null, t.name));
+    card.appendChild(el("div", { className: "tier-price" }, t.price));
+    card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
+    if (t.summary) {
+      card.appendChild(el("p", { className: "tier-summary" }, t.summary));
     }
-    box.setAttribute("hidden", "");
-    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
-      state.lastFocusedEl.focus();
-    }
+    var ul = el("ul", { className: "tier-features" });
+    (t.features || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
+    card.appendChild(ul);
+    var btnClass = t.highlight ? "btn btn-ruby" : "btn btn-teal-glass";
+    card.appendChild(el("a", linkAttrs(btnClass, t.cta_href), t.cta_label));
+    return card;
   }
 
-  function renderPlates() {
-    var grid = document.getElementById("platesGrid");
-    if (!grid) {
-      return;
-    }
+  /* ========================================================================
+     CHAPTER 4: APPS & OPERATING SYSTEMS BENTO
+     ======================================================================== */
+  function renderAppsAndOs() {
+    var grid = document.getElementById("appsOsGrid");
+    if (!grid) { return; }
     grid.textContent = "";
 
-    var plates = Array.isArray(state.data.plates) ? state.data.plates : FALLBACK_DATA.plates;
-    var items = plates.filter(function (pl) {
-      return state.activePlateFilter === "all" || pl.category === state.activePlateFilter;
+    var items = (state.data.apps_and_os || []).filter(function (a) {
+      return state.activeAppFilter === "all" || a.filter_cat === state.activeAppFilter;
     });
 
-    items.forEach(function (pl) {
-      var card = el("article", { className: "plate-card" });
+    items.forEach(function (app) {
+      var card = el("article", { className: "bento-card" });
 
-      var thumbBtn = el("button", {
-        type: "button",
-        className: "plate-thumb-btn",
-        "aria-label": "Inspect full plate: " + pl.title
-      });
-      thumbBtn.appendChild(el("img", {
-        src: pl.src,
-        alt: pl.alt,
-        loading: "lazy",
-        className: "plate-img" + (pl.pixelated ? " is-pixelated" : "")
+      var thumbWrap = el("div", { className: "bento-thumb-wrap" });
+      thumbWrap.appendChild(el("img", {
+        src: app.thumb || "./assets/zoe-atelier-garden.jpg",
+        alt: app.name || app.title || 'Zoe Showcase',
+        className: "bento-thumb",
+        loading: "lazy"
       }));
-      thumbBtn.addEventListener("click", function () {
-        openLightbox(pl, thumbBtn);
+      thumbWrap.appendChild(el("span", { className: "bento-thumb-badge" }, app.badge));
+      card.appendChild(thumbWrap);
+
+      var body = el("div", { className: "bento-body" });
+      body.appendChild(el("span", { className: "bento-cat" }, app.category));
+      body.appendChild(el("h3", null, app.name || app.title || ''));
+      body.appendChild(el("div", { className: "bento-metric" }, app.status || app.metric || ''));
+      body.appendChild(el("p", { className: "bento-summary" }, app.summary));
+
+      var ul = el("ul", { className: "bento-list" });
+      (app.highlights || []).slice(0, 3).forEach(function (h) {
+        ul.appendChild(el("li", null, h));
       });
-      card.appendChild(thumbBtn);
+      body.appendChild(ul);
 
-      var body = el("div", { className: "plate-body" });
-      body.appendChild(el("span", { className: "plate-tag" }, pl.tag));
-      body.appendChild(el("h3", null, pl.title));
-      body.appendChild(el("p", null, pl.caption));
+      var foot = el("div", { className: "bento-foot" });
+      var ctaLabel = (app.url && app.url.indexOf("http") === 0)
+        ? "Open public hub ->"
+        : "Explore access & tiers ->";
+      foot.appendChild(el("a", linkAttrs("card-link", app.url), ctaLabel));
+      body.appendChild(foot);
 
-      var actions = el("div", { className: "plate-actions" });
-      var zoomBtn = el("button", {
-        type: "button",
-        className: "plate-zoom-link"
-      }, "Zoom plate");
-      zoomBtn.addEventListener("click", function () {
-        openLightbox(pl, zoomBtn);
-      });
-      actions.appendChild(zoomBtn);
-      actions.appendChild(el("a", linkAttrs("pillar-link", pl.url), "Related section ->"));
-
-      body.appendChild(actions);
       card.appendChild(body);
       grid.appendChild(card);
     });
   }
 
-  function renderActiveTracks() {
-    var grid = document.getElementById("activeTracksGrid");
-    if (!grid) {
-      return;
+  /* ========================================================================
+     CHAPTER 5: 9 CANONICAL SISTERS HONEYCOMB
+     ======================================================================== */
+  function hexPoints(cx, cy, r) {
+    var pts = [];
+    for (var i = 0; i < 6; i += 1) {
+      var ang = (Math.PI / 180) * (60 * i);
+      pts.push((cx + r * Math.cos(ang)).toFixed(1) + "," + (cy + r * Math.sin(ang)).toFixed(1));
     }
-    grid.textContent = "";
+    return pts.join(" ");
+  }
 
-    var tracks = Array.isArray(state.data.active_tracks) ? state.data.active_tracks : FALLBACK_DATA.active_tracks;
-    tracks.forEach(function (tr) {
-      var card = el("article", { className: "track-card" });
-      var top = el("div", { className: "track-top" });
-      top.appendChild(el("span", { className: "track-seat" }, tr.seat));
-      top.appendChild(el("span", { className: "track-status" }, tr.status));
-      card.appendChild(top);
-      card.appendChild(el("h4", null, tr.name));
-      card.appendChild(el("p", null, tr.detail));
-      grid.appendChild(card);
+  function renderHoneycomb() {
+    var edgesLayer = document.getElementById("hexEdges");
+    var nodesLayer = document.getElementById("hexNodes");
+    var pillBar = document.getElementById("sisterPillBar");
+    if (!edgesLayer || !nodesLayer || !pillBar) { return; }
+
+    edgesLayer.textContent = "";
+    nodesLayer.textContent = "";
+    pillBar.textContent = "";
+
+    var byKey = {};
+    (state.data.sisters || []).forEach(function (s) { byKey[s.key] = s; });
+
+    HEX_EDGES.forEach(function (pair) {
+      var a = HEX_POSITIONS[pair[0]];
+      var b = HEX_POSITIONS[pair[1]];
+      if (!a || !b) { return; }
+      var hot = pair[0] === state.activeSister || pair[1] === state.activeSister;
+      edgesLayer.appendChild(svgEl("line", {
+        x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+        stroke: hot ? "#F8CC30" : "rgba(255,214,226,0.18)",
+        "stroke-width": hot ? 2.4 : 1.4,
+        "stroke-dasharray": hot ? "" : "4 4"
+      }));
+    });
+
+    (state.data.sisters || []).forEach(function (s) {
+      var pos = HEX_POSITIONS[s.key];
+      if (!pos) { return; }
+      var isSel = s.key === state.activeSister;
+      var rad = s.key === "zoe" ? 56 : 50;
+
+      var g = svgEl("g", {
+        class: "hex-node",
+        tabindex: "0",
+        role: "button",
+        "aria-label": s.name + " (" + s.os_name + "), seat (" + s.coords[0] + ", " + s.coords[1] + ")"
+      });
+
+      if (isSel) {
+        g.appendChild(svgEl("polygon", {
+          points: hexPoints(pos.x, pos.y, rad + 7),
+          fill: "none",
+          stroke: s.accent_hex,
+          "stroke-width": 2.4,
+          opacity: "0.85",
+          filter: "url(#hexGlow)"
+        }));
+      }
+
+      g.appendChild(svgEl("polygon", {
+        class: "hex-poly",
+        points: hexPoints(pos.x, pos.y, rad),
+        fill: isSel ? s.room_bg_hex : "#150D17",
+        stroke: isSel ? "#F8CC30" : s.accent_hex,
+        "stroke-width": isSel ? 3.2 : 1.9
+      }));
+
+      g.appendChild(svgEl("text", {
+        x: pos.x, y: pos.y - 12,
+        "text-anchor": "middle",
+        fill: s.accent_hex,
+        "font-family": "monospace",
+        "font-size": "10.5",
+        "font-weight": "700"
+      }, s.signet.toUpperCase()));
+
+      g.appendChild(svgEl("text", {
+        x: pos.x, y: pos.y + 6,
+        "text-anchor": "middle",
+        fill: "#FFFFFF",
+        "font-family": "system-ui, sans-serif",
+        "font-size": "15.5",
+        "font-weight": "700"
+      }, s.name));
+
+      g.appendChild(svgEl("text", {
+        x: pos.x, y: pos.y + 22,
+        "text-anchor": "middle",
+        fill: "#CBBDC4",
+        "font-family": "monospace",
+        "font-size": "10"
+      }, "(" + s.coords[0] + "," + s.coords[1] + ")"));
+
+      var activate = function () {
+        state.activeSister = s.key;
+        renderHoneycomb();
+      };
+      g.addEventListener("click", activate);
+      g.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(); }
+      });
+      nodesLayer.appendChild(g);
+
+      var pill = el("button", {
+        type: "button",
+        className: "sister-pill" + (isSel ? " is-active" : ""),
+        role: "tab",
+        "aria-selected": isSel ? "true" : "false"
+      }, s.slot + ". " + s.name);
+      pill.addEventListener("click", activate);
+      pillBar.appendChild(pill);
+    });
+
+    var cur = byKey[state.activeSister] || state.data.sisters[0];
+    if (cur) {
+      var hdr = document.getElementById("inspHeader");
+      if (hdr) { hdr.style.background = cur.room_bg_hex; }
+      var set = function (id, val) { var n = document.getElementById(id); if (n) { n.textContent = val; } };
+      set("inspSlot", "SLOT " + cur.slot + " · " + (cur.ring === "center" ? "CENTER SEAT" : "OUTER RING") + " (" + cur.coords[0] + ", " + cur.coords[1] + ")");
+      set("inspName", cur.name + " · " + cur.os_name + " " + cur.face);
+      var sig = document.getElementById("inspSignet");
+      if (sig) {
+        sig.textContent = cur.signet;
+        sig.style.borderColor = cur.accent_hex;
+        sig.style.color = cur.accent_hex;
+      }
+      set("inspRole", cur.role);
+      set("inspDomain", cur.domain);
+      set("inspLens", cur.profile_name);
+      set("inspLensName", cur.profile_mode);
+      set("inspStyle", cur.style_title);
+      set("inspFont", "Artline: " + cur.artline_font);
+      set("inspHeritage", cur.heritage);
+      set("inspChimeHz", cur.chime_hz.map(function (hz) { return hz.toFixed(2); }).join(" / ") + " Hz");
+      var cmdsEl = document.getElementById("inspCommands");
+      if (cmdsEl) {
+        cmdsEl.textContent = "";
+        (cur.commands || []).forEach(function (c) {
+          cmdsEl.appendChild(el("code", { className: "cmd-pill" }, c));
+        });
+      }
+    }
+  }
+
+  /* ========================================================================
+     CHAPTER 6: UNIFIED RESEARCH HUB (GALLERY, PILLARS, HUBS, RELEASES)
+     ======================================================================== */
+  function openLightbox(plate) {
+    var box = document.getElementById("plateLightbox");
+    if (!box) { return; }
+    state.lastFocusedEl = document.activeElement;
+    document.getElementById("lightboxTag").textContent = plate.tag;
+    var img = document.getElementById("lightboxImg");
+    img.src = plate.src || plate.image;
+    img.alt = plate.alt;
+    document.getElementById("lightboxTitle").textContent = plate.title;
+    document.getElementById("lightboxCaption").textContent = plate.caption;
+    var link = document.getElementById("lightboxLink");
+    link.href = plate.url || "#";
+    if (plate.url && plate.url.indexOf("http") === 0) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Inspect live hub ->";
+    } else {
+      link.removeAttribute("target");
+      link.removeAttribute("rel");
+      link.textContent = "Jump to related section ->";
+    }
+    box.hidden = false;
+    var closeBtn = document.getElementById("lightboxClose");
+    if (closeBtn) { closeBtn.focus(); }
+  }
+
+  function closeLightbox() {
+    var box = document.getElementById("plateLightbox");
+    if (!box || box.hidden) { return; }
+    box.hidden = true;
+    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
+      state.lastFocusedEl.focus();
+    }
+  }
+
+  function renderResearchHub() {
+    // 1. Plates Gallery
+    var platesGrid = document.getElementById("platesGrid");
+    if (platesGrid) {
+      platesGrid.textContent = "";
+      (state.data.plates || []).forEach(function (pl) {
+        var card = el("article", { className: "plate-card" });
+        var thumbBtn = el("button", {
+          type: "button",
+          className: "plate-thumb-btn",
+          "aria-label": "Zoom " + pl.title
+        });
+        thumbBtn.appendChild(el("img", { src: pl.src || pl.image, alt: pl.alt, loading: "lazy" }));
+        thumbBtn.addEventListener("click", function () { openLightbox(pl); });
+        card.appendChild(thumbBtn);
+
+        var meta = el("div", { className: "plate-meta" });
+        meta.appendChild(el("span", { className: "plate-tag" }, pl.tag));
+        meta.appendChild(el("h3", null, pl.title));
+        meta.appendChild(el("p", null, pl.caption));
+        card.appendChild(meta);
+        platesGrid.appendChild(card);
+      });
+    }
+
+    // 2. Compact Research Pillars
+    var pillarsGrid = document.getElementById("pillarsGrid");
+    if (pillarsGrid) {
+      pillarsGrid.textContent = "";
+      (state.data.pillars || []).forEach(function (p) {
+        var card = el("article", { className: "pillar-card" });
+        var top = el("div", { className: "pillar-top" });
+        top.appendChild(el("span", { className: "pillar-repo" }, p.repo));
+        top.appendChild(el("span", { className: "pillar-badge" }, p.badge));
+        card.appendChild(top);
+        card.appendChild(el("h3", null, p.title));
+        card.appendChild(el("p", { className: "pillar-summary" }, p.summary));
+
+        var mWrap = el("div", { className: "pillar-metrics" });
+        (p.metrics || []).slice(0, 3).forEach(function (m) {
+          var chip = el("div", { className: "metric-chip" });
+          chip.appendChild(el("strong", null, m.label + ": "));
+          chip.appendChild(document.createTextNode(m.value));
+          mWrap.appendChild(chip);
+        });
+        card.appendChild(mWrap);
+        card.appendChild(el("a", linkAttrs("card-link", p.url), (p.url && p.url.indexOf("http") === 0) ? "Open public hub ->" : "Explore details ->"));
+        pillarsGrid.appendChild(card);
+      });
+    }
+
+    // 3. Public Hubs (Clean action labels - ZERO raw URLs!)
+    var hubsGrid = document.getElementById("hubsGrid");
+    if (hubsGrid) {
+      hubsGrid.textContent = "";
+      (state.data.hubs || []).forEach(function (h) {
+        var card = el("a", linkAttrs("hub-card", h.url));
+        card.appendChild(el("span", { className: "hub-tag" }, h.tag));
+        card.appendChild(el("h3", null, h.title));
+        card.appendChild(el("p", null, h.subtitle));
+        var hubDisplay = (h.url && h.url.indexOf("./") === 0)
+          ? "Open Interactive Hub ->"
+          : (h.url && h.url.indexOf("/sponsors/") !== -1)
+            ? "Sponsor Zoe & NuClide Research ->"
+            : (h.url && h.url.indexOf("github.io") !== -1)
+              ? "Launch Live Pages Hub ->"
+              : "Open Public Repository ->";
+        card.appendChild(el("span", { className: "hub-url" }, hubDisplay));
+        hubsGrid.appendChild(card);
+      });
+    }
+
+    // 4. Compact Release Ledger
+    var relGrid = document.getElementById("releasesGrid");
+    if (relGrid) {
+      relGrid.textContent = "";
+      (state.data.releases || []).forEach(function (r) {
+        var row = el("article", { className: "release-row" });
+        var dCol = el("div");
+        dCol.appendChild(el("div", { className: "release-date" }, r.date));
+        dCol.appendChild(el("span", { className: "release-cat" }, r.category));
+        row.appendChild(dCol);
+
+        var mCol = el("div", { className: "release-main" });
+        mCol.appendChild(el("h3", null, r.title));
+        mCol.appendChild(el("p", null, r.summary));
+        row.appendChild(mCol);
+
+        row.appendChild(el("a", linkAttrs("card-link", r.url), "Inspect ->"));
+        relGrid.appendChild(row);
+      });
+    }
+  }
+
+  function renderProTiers() {
+    var grid = document.getElementById("proTiersGrid");
+    if (!grid) { return; }
+    grid.textContent = "";
+    (state.data.interaction_tiers || []).forEach(function (t) {
+      grid.appendChild(buildTierCard(t));
     });
   }
 
-  function renderReleases() {
-    var grid = document.getElementById("releasesGrid");
-    if (!grid) {
-      return;
-    }
-    grid.textContent = "";
-
-    var releases = Array.isArray(state.data.releases) ? state.data.releases : (FALLBACK_DATA.releases || []);
-    releases.forEach(function (rel) {
-      var card = el("article", { className: "release-card" });
-
-      var meta = el("div", { className: "release-meta" });
-      meta.appendChild(el("span", { className: "release-badge" }, rel.category + " · " + rel.date));
-      meta.appendChild(el("span", { className: "release-sha" }, rel.repo + " (" + rel.commit + ")"));
-      card.appendChild(meta);
-
-      card.appendChild(el("h3", null, rel.title));
-      card.appendChild(el("p", { className: "release-council" }, rel.council));
-      card.appendChild(el("p", { className: "release-summary" }, rel.summary));
-      var rLabel = (rel.url && rel.url.indexOf("http") === 0)
-        ? "Open public hub ->"
-        : "View showcase section ->";
-      card.appendChild(el("a", linkAttrs("pillar-link", rel.url), rLabel));
-
-      grid.appendChild(card);
-    });
-  }
-
-  function renderHubs() {
-    var grid = document.getElementById("hubsGrid");
-    if (!grid) {
-      return;
-    }
-    grid.textContent = "";
-
-    state.data.hubs.forEach(function (h) {
-      var card = el("a", linkAttrs("hub-card", h.url));
-      card.appendChild(el("span", { className: "hub-tag" }, h.tag));
-      card.appendChild(el("h3", null, h.title));
-      card.appendChild(el("p", null, h.subtitle));
-      var hubDisplay = (h.url && h.url.indexOf("./") === 0)
-        ? "Open Interactive Hub ->"
-        : (h.url && h.url.indexOf("/sponsors/") !== -1)
-          ? "Sponsor Zoe & NuClide Research ->"
-          : (h.url && h.url.indexOf("github.io") !== -1)
-            ? "Launch Live Pages Hub ->"
-            : "Open Public Repository ->";
-      card.appendChild(el("span", { className: "hub-url" }, hubDisplay));
-      grid.appendChild(card);
-    });
-  }
-
+  /* ========================================================================
+     EVENTS & BOOTSTRAP
+     ======================================================================== */
   function bindEvents() {
-    document.querySelectorAll(".council-presets .chip-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        selectSister(btn.getAttribute("data-sister"));
+    // Mobile nav toggle
+    var navToggle = document.getElementById("navToggle");
+    var primaryNav = document.getElementById("primaryNav");
+    if (navToggle && primaryNav) {
+      navToggle.addEventListener("click", function () {
+        var open = primaryNav.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
       });
-    });
-
-    var chimeBtn = document.getElementById("playChimeBtn");
-    if (chimeBtn) {
-      chimeBtn.addEventListener("click", playSisterChime);
+      primaryNav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          primaryNav.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
     }
 
-    document.querySelectorAll(".filter-tabs .chip-btn").forEach(function (btn) {
+    // Interactive Zoe Palette Aura Swatches
+    document.querySelectorAll("[data-aura-pick]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        document.querySelectorAll(".filter-tabs .chip-btn").forEach(function (b) {
-          b.classList.remove("is-active");
-          b.setAttribute("aria-selected", "false");
+        var aura = btn.getAttribute("data-aura-pick");
+        document.body.setAttribute("data-aura", aura);
+        document.querySelectorAll("[data-aura-pick]").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
         });
-        btn.classList.add("is-active");
-        btn.setAttribute("aria-selected", "true");
-        state.activeFilter = btn.getAttribute("data-filter");
-        renderPillars();
       });
     });
 
-    document.querySelectorAll(".gallery-filter-tabs .chip-btn").forEach(function (btn) {
+    // Hero & Inspector Chime buttons
+    var heroChime = document.getElementById("heroChimeBtn");
+    if (heroChime) {
+      heroChime.addEventListener("click", function () { playChimeFor(findSister("zoe")); });
+    }
+    var inspChime = document.getElementById("playChimeBtn");
+    if (inspChime) {
+      inspChime.addEventListener("click", function () { playChimeFor(findSister(state.activeSister)); });
+    }
+
+    // Copy buttons
+    document.querySelectorAll(".copy-btn[data-copy-target]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        document.querySelectorAll(".gallery-filter-tabs .chip-btn").forEach(function (b) {
-          b.classList.remove("is-active");
-          b.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("is-active");
-        btn.setAttribute("aria-selected", "true");
-        state.activePlateFilter = btn.getAttribute("data-plate-filter");
-        renderPlates();
+        var target = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!target) { return; }
+        var txt = target.textContent || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            btn.textContent = "Copied!";
+            setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+          }).catch(function () {});
+        }
       });
     });
 
-    var chatSisterSelect = document.getElementById("chatSisterSelect");
-    if (chatSisterSelect) {
-      chatSisterSelect.addEventListener("change", function () {
-        state.activeChatSister = chatSisterSelect.value;
+    // Apps & OS Filter Pills
+    document.querySelectorAll("[data-app-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.activeAppFilter = btn.getAttribute("data-app-filter");
+        document.querySelectorAll("[data-app-filter]").forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        renderAppsAndOs();
+      });
+    });
+
+    // Unified Research Archive Tabs
+    var panelMap = {
+      gallery: document.getElementById("tabPanelGallery"),
+      pillars: document.getElementById("tabPanelPillars"),
+      hubs: document.getElementById("tabPanelHubs"),
+      releases: document.getElementById("tabPanelReleases")
+    };
+    document.querySelectorAll("[data-research-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-research-tab");
+        state.activeResearchTab = key;
+        document.querySelectorAll("[data-research-tab]").forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        Object.keys(panelMap).forEach(function (k) {
+          if (panelMap[k]) {
+            panelMap[k].hidden = (k !== key);
+          }
+        });
+      });
+    });
+
+    // Talk to Zoe select + chips + form
+    var chatSel = document.getElementById("chatSisterSelect");
+    if (chatSel) {
+      chatSel.addEventListener("change", function () {
+        state.activeChatSister = chatSel.value;
         var s = findSister(state.activeChatSister);
         updateChatTelemetry(s, {
-          tier: "gear1_eliza",
-          cloudTokens: 0,
           confidence: "Calibrated",
           calib: s.profile_name,
           verdict: "LENS_SWITCHED"
@@ -2141,39 +2108,27 @@
       });
     }
 
+    // Lightbox controls
     var closeBtn = document.getElementById("lightboxClose");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", closeLightbox);
-    }
-
+    if (closeBtn) { closeBtn.addEventListener("click", closeLightbox); }
     var box = document.getElementById("plateLightbox");
     if (box) {
       box.addEventListener("click", function (ev) {
-        if (ev.target === box) {
-          closeLightbox();
-        }
+        if (ev.target === box) { closeLightbox(); }
       });
     }
-
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        closeLightbox();
-      }
+      if (ev.key === "Escape") { closeLightbox(); }
     });
   }
 
   function renderAll() {
-    renderAblationModePreview();
-    renderAblationMatrixAndTiers();
+    initTalkToZoe();
+    renderAblation();
     renderAppsAndOs();
     renderHoneycomb();
-    initTalkToZoe();
-    renderPillars();
-    renderPlates();
-    renderActiveTracks();
-    renderHubs();
-    renderReleases();
-    renderProInteractions();
+    renderResearchHub();
+    renderProTiers();
   }
 
   function init() {
@@ -2182,18 +2137,14 @@
 
     if (window.location && window.location.protocol !== "file:" && typeof window.fetch === "function") {
       fetch("./sisters-data.json")
-        .then(function (res) {
-          return res.ok ? res.json() : null;
-        })
+        .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (json) {
           if (json && Array.isArray(json.sisters) && json.sisters.length === 9) {
             state.data = json;
             renderAll();
           }
         })
-        .catch(function () {
-          // Offline fallback already rendered
-        });
+        .catch(function () {});
     }
   }
 

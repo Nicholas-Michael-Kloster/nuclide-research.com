@@ -217,7 +217,7 @@
       "url": "#pro-interactions",
       "tier_note": "Private core archive | Workstation & commercial distribution via Pro/Team",
       "filter_cat": "os",
-      "thumb": "./assets/zoe-atelier-garden.jpg"
+      "thumb": "./assets/plates/unified-os.png"
     },
     {
       "category": "Desktop OS & Hardware CAD",
@@ -248,8 +248,8 @@
       ],
       "url": "#talk-to-zoe",
       "tier_note": "Private OS archive | Workstation & enterprise deployment via Pro/Team",
-      "filter_cat": "os",
-      "thumb": "./assets/zoe-atelier-garden.jpg"
+      "filter_cat": "security",
+      "thumb": "./assets/zoe-github-social-preview-1280x640.png"
     },
     {
       "category": "Unified AI Workbench",
@@ -264,8 +264,8 @@
       ],
       "url": "https://nicholas-michael-kloster.github.io/zoe-frontier-cinema/",
       "tier_note": "Narrated previews on public Frontier Cinema | Full cockpit via Pro/Team",
-      "filter_cat": "os",
-      "thumb": "./assets/zoe-atelier-garden.jpg"
+      "filter_cat": "mobile",
+      "thumb": "./assets/nine_sisters_poster.svg"
     },
     {
       "category": "Non-Clinical Biomedical Bench",
@@ -280,8 +280,8 @@
       ],
       "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
       "tier_note": "Open Computational Research Only (Never Clinical Software)",
-      "filter_cat": "os",
-      "thumb": "./assets/zoe-atelier-garden.jpg"
+      "filter_cat": "bio",
+      "thumb": "./assets/plates/fig5_observatory_benchmark_matrix.png"
     },
     {
       "category": "Mobile & Cross-Platform Companions",
@@ -296,8 +296,8 @@
       ],
       "url": "#pro-interactions",
       "tier_note": "$0 Free Open Core Forever | $4.99 One-Time Store Edition (No Subscription)",
-      "filter_cat": "os",
-      "thumb": "./assets/zoe-atelier-garden.jpg"
+      "filter_cat": "mobile",
+      "thumb": "./assets/zoe-official-portrait.jpg"
     }
   ],
   "interaction_tiers": [
@@ -332,7 +332,7 @@
         "Unlocks optional Ruby GEM & 9-Sister visual themes, crimson crest badges & signed store updates",
         "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional future hosted cloud relay capped at $9.99/mo"
       ],
-      "cta_label": "Back Mobile Release via Sponsors ($5+)",
+      "cta_label": "Back Mobile Release ($5+)",
       "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
     },
     {
@@ -1143,11 +1143,11 @@
       "date": "2026-12-02",
       "title": "Zoe Android v1.0.0 Chat-First Redesign & Live Pixel-Seeing Vision Bridge",
       "category": "Mobile & Vision",
-      "repo": "Nicholas-Michael-Kloster/Zoe",
+      "repo": "Zoe Mobile & OS Suite (Private Core)",
       "commit": "0f69cb9a",
       "council": "Lead: Tetra | Support: Lumen | Verifier: Zoe + Mono",
       "summary": "Complete clean-room ChatGPT/Gemini-style redesign launching directly into serene Zoe chat with ZoeCrestView, slide-over Capabilities Drawer (Live Vision, Voice Orb, 9 Sisters Council, Dorothy 3D Brain, Calibration Lab), floating pill composer, zero-GC CameraFrameBufferPool, and live pixel-seeing POST /api/vision-chat. Verified 91/91 Android JUnit, 106/106 E2E, 16/16 vision/challenger tests, 6/6 Observatory, 0 Grade C/D, ToS EXIT 0, and live Pixel 7 install preserving user data & 1.4 GB Qwen 2.5 1.5B. Priced at $0 Free Open Core forever or $4.99 one-time Store Edition (no subscription).",
-      "url": "https://github.com/Nicholas-Michael-Kloster/Zoe/commit/0f69cb9a"
+      "url": "#apps-and-os"
     },
     {
       "date": "2026-12-02",

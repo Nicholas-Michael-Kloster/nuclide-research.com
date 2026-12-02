@@ -2,7 +2,7 @@
   "use strict";
 
   var SPONSORS_URL = "https://github.com/sponsors/Nicholas-Michael-Kloster";
-  var ISSUE_BASE = "https://github.com/Nicholas-Michael-Kloster/Zoe/issues/new";
+  var ISSUE_BASE = "https://github.com/sponsors/Nicholas-Michael-Kloster";
 
   var AUDIT_TIERS = [
     {
