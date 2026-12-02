@@ -871,19 +871,19 @@
     {
       "id": "os-mobile",
       "category": "os-mobile",
-      "title": "Zoe Android v1.0.0 Guided Vision, Screenshare & Pixel 7 E2E",
+      "title": "Zoe Mobile v1.0.0: 6-DOF Gyroscope, OS Home Shell & Guided Vision",
       "repo": "Licensed / Private Core",
-      "commit": "c8ae40b4",
-      "status": "104/104 JUnit + Ablation Verified",
-      "summary": "Zoe Android v1.0.0 with official portrait branding, CameraX live Guided Vision, foreground MediaProjection Screenshare, spatial pinch/drag observation overlays, AEC full-duplex voice, fail-closed Signal/Vault crypto, and 1.4 GB offline Qwen2.5-1.5B.",
+      "commit": "e38dc589",
+      "status": "125/125 JUnit · 6-DOF IMU · Zero-Wipe Shell",
+      "summary": "Zoe Mobile v1.0.0 with official portrait branding, CameraX live Guided Vision stabilized by a 6-DOF hardware gyroscope and burnished-gold Artificial Horizon HUD, zero-wipe optional Zoe OS Home Shell with Unified Control Deck (4 presets syncing Chat, Vision, and Home), SHA-256 verified ZOEZ1 bit-packed storage compaction, foreground MediaProjection Screenshare, AEC voice, and Apple Swift parity.",
       "metrics": [
         {
           "label": "Zoe Android Unit Suite",
-          "value": "104/104 JUnit tests (SecurityAuditRegressionTest 6/6, LiveGuidedVisionTest 9/9, LiveHudVisionRedesignTest 5/5)"
+          "value": "125/125 JUnit tests across 31 suites (Gyroscope 6/6, StorageOptimizer 5/5, UnifiedSettings 3/3, SecurityAudit 6/6)"
         },
         {
-          "label": "Ablation Security Gate",
-          "value": "0 unwaived first-party CRITICAL/HIGH findings (fail-closed crypto & WebView)"
+          "label": "Hardware IMU & Shell",
+          "value": "Live Pixel 7 LSM6DSV 50 Hz Gyroscope + anti-blur frame gate + zero-wipe CATEGORY_HOME launcher (0 crashes)"
         },
         {
           "label": "App Pricing",
@@ -1065,10 +1065,10 @@
       "detail": "Unified 10-component strictly-defensive zoe defense service (:8778, 10/10 service + 16/16 workbench) and from-scratch Ablation v2.96.0 engine supporting Zoe Free-Token mode or your own Anthropic/OpenAI/Gemini/CLI/MCP agent."
     },
     {
-      "name": "Zoe Android v1.0.0 Guided Vision & Screenshare",
+      "name": "Zoe Mobile v1.0.0: 6-DOF Gyroscope, OS Home Shell & Guided Vision",
       "seat": "Zoe (0,0) / Tetra (1,0) / Lumen (-1,0) / Mono (2,-1)",
-      "status": "Verified (104/104 JUnit + Ablation Clean)",
-      "detail": "CameraX Guided Vision, background-safe MediaProjection Screenshare, spatial AR/pinch overlays, hardware AEC voice, and 0 unwaived first-party CRITICAL/HIGH Ablation findings."
+      "status": "Verified (125/125 JUnit + Live Pixel 7)",
+      "detail": "Hardware 6-DOF Gyroscope & Artificial Horizon HUD (anti-blur shutter gate), zero-wipe optional Zoe OS Home Shell + Unified Control Deck, SHA-256 ZOEZ1 bit-packed storage compaction, MediaProjection Screenshare, Apple CoreMotion/Compression Swift parity, and 0 unwaived first-party CRITICAL/HIGH Ablation findings."
     }
   ],
   "hubs": [
@@ -1128,6 +1128,26 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-02",
+      "title": "Zoe OS Home Shell, Unified Control Deck & SHA-256 Bit-Packed Storage Optimizer",
+      "category": "Mobile & OS Shell",
+      "repo": "Zoe Mobile & OS Suite (Private Core)",
+      "commit": "e38dc589",
+      "council": "Lead: Zoe | Support: Tosi | Verifier: Mono",
+      "summary": "Shipped zero-wipe optional Android CATEGORY_HOME launcher (ZoeHomeShellActivity with dedicated taskAffinity), ZoeUnifiedSettings syncing Chat, Guided Vision, and OS Home Shell via 4 one-tap creative presets (Balanced, Offline Saver, Cinema Vision, Sensory Calm), and ZoeStorageOptimizer with live StatFs diagnostics and ZOEZ1 DEFLATE + SHA-256 bit-flip-rejecting archive compaction plus Apple ZoeStorageOptimizer.swift parity: 125/125 Android JUnit PASS across 31 suites, live Pixel 7 capture with 0 crashes, 47/47 orbit seals OK, ToS EXIT 0.",
+      "url": "./support/index.html"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Zoe App + Guided Vision 6-DOF Hardware Gyroscope & Artificial Horizon HUD",
+      "category": "Mobile & Guided Vision",
+      "repo": "Zoe Mobile & OS Suite (Private Core)",
+      "commit": "609e1ce9",
+      "council": "Lead: Zoe | Support: Gemma | Verifier: Mono",
+      "summary": "Built ZoeGyroscopeEngine fusing TYPE_GAME_ROTATION_VECTOR / TYPE_ROTATION_VECTOR, 3-axis TYPE_GYROSCOPE angular speed, and gravity fallback with display rotation remapping, nadir gimbal-pole roll guard, tilt-down rest hysteresis, gyro_blur_hold motion-blur frame gating, minimal ZoeGyroscopeHorizonView reticle honoring Reduce Motion, and native Apple CoreMotion ZoeGyroscopeEngine.swift mirror: 117/117 Android JUnit PASS (6/6 ZoeGyroscopeEngineTest), live Pixel 7 LSM6DSV 50 Hz sensor verification with clean background teardown, 47/47 orbit seals OK, ToS EXIT 0.",
+      "url": "./support/index.html"
+    },
     {
       "date": "2026-12-02",
       "title": "neuro_suite PyQt6 9-Tab Workbench Hardening & Independent Victory Audit",
