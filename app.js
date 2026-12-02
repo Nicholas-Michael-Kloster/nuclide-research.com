@@ -1395,6 +1395,15 @@
       }
     },
     {
+      key: "mobile_gyro_shell",
+      keywords: ["mobile", "android", "pixel", "phone", "ios", "apple", "gyro", "gyroscope", "horizon", "shell", "launcher", "storage", "zoez1"],
+      reply: function (s) {
+        return s.name + " Mobile v1.0.0 ships 6-DOF hardware gyroscope Guided Vision with an anti-blur Artificial Horizon HUD, " +
+          "a zero-wipe optional Zoe OS Home Shell and Unified Control Deck (4 creative presets synced across Chat, Vision, and Home), " +
+          "SHA-256 verified ZOEZ1 bit-packed storage compaction, MediaProjection screenshare, and Apple Swift parity (125/125 Android unit tests across 31 suites; $0 Open Core forever or $4.99 one-time Store Edition).";
+      }
+    },
+    {
       key: "sha384",
       keywords: ["sha-384", "sha384", "384", "merkle", "cnsa", "sri", "pbkdf2", "integrity"],
       reply: function (s) {
