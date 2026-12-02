@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-02T20:50:46Z",
+  "generated_at": "2026-12-02T20:58:06Z",
   "hash_algorithm": "SHA-384",
   "file_count": 64,
-  "merkle_root_sha384": "61188b4bfa3af52679e1bcefbbeca88da133995e012b54b4696b092e3627cd46b441644c0df9713010ef14077777db84",
+  "merkle_root_sha384": "57c8aeabd14b38566811d3e7a1e02aff293d8ee8faacb104f7cebb43b25096b8bd7e0d795ef56a65237a675969d8e8ab",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -56,10 +56,10 @@
     },
     {
       "path": "app.js",
-      "size_bytes": 96060,
-      "sha256": "067ffa57c1bffc483d77f0570c37146850ee3ffaaa12da172868b8a68cd11ab0",
-      "sha384": "3d032971225fec0b5ac40e58bd032bdbd6c65d6802a478f70ad5ba3454be4770d1271b514a1e0f342a113de010e661ea",
-      "sri": "sha384-PQMpcSJf7AtaxA5YvQMr29bGXWgCpHj3CtW6NFS+R3DRJxtRSh4PNCoRPeAQ5mHq"
+      "size_bytes": 96819,
+      "sha256": "961da85d5bfa65a300d017606461cb9929d8b68cf7c21f00c26f554e1c3828d6",
+      "sha384": "ed75f35b0e338b9c30460174c3b44ba3eb79cfa632f51e234be01a683c9bdb5c1b2d6248f1f353a01dc0313327a6ab96",
+      "sri": "sha384-7XXzWw4zi5wwRgF0w7RLo+t5z6Yy9R4jS+AaaDyb21wbLWJI8fNToB3AMTMnpquW"
     },
     {
       "path": "assets/ablation/ablation-cli-triage.png",
@@ -266,17 +266,17 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 21900,
-      "sha256": "708d3dcc00ab5c27c8ec0fc16b92aa887f99b3daa03439295a0ca3ca7963f10c",
-      "sha384": "559338d986e71eca5c7d2dd0ab9e7e8c1c85cccbc505f3d84cbc4fa173890eb877e3660322b318379cfc8f6ec8f6bbb3",
-      "sri": "sha384-VZM42YbnHspcfS3Qq55+jByFzMvFBfPYTLxPoXOJDrh342YDIrMYN5z8j27I9ruz"
+      "size_bytes": 22760,
+      "sha256": "70c8602de0daf3f798090929fc5159f1523331a284050bf3f754fb28a3ddad47",
+      "sha384": "04737a24bd4c310252124736ac13d83d46eea3d7ade7c38240584cd5bbdb570bebd3ba02d88643f5b04973c2878eaa65",
+      "sri": "sha384-BHN6JL1MMQJSEkc2rBPYPUbuo9et58OCQFhM1bvbVwvr07oC2IZD9bBJc8KHjqpl"
     },
     {
       "path": "sisters-data.json",
-      "size_bytes": 58472,
-      "sha256": "a13d1f5020b48cdec97f4b9c6c46f6b87bf96871025109704bb1c1cf55f661ae",
-      "sha384": "5f80751ac7f87e89648de8c52f9056863d8913cca3650d707bf2599919c588586b4b49e6cb0a039d19ae6e4e17f4e678",
-      "sri": "sha384-X4B1Gsf4folkjejFL5BWhj2JE8yjZQ1we/JZmRnFiFhrS0nmywoDnRmubk4X9OZ4"
+      "size_bytes": 58527,
+      "sha256": "403febca90128419d1cdba4d0534805fcda240a9fcea9dd1662bf720c6f0f416",
+      "sha384": "7a24b9682928ff93d0012528912bef4dff39b209e7cad457853ddf448a55e03359e2d423bf2fb1ec00e8623542492b8a",
+      "sri": "sha384-eiS5aCko/5PQASUokSvvTf85sgnnytRXhT3fRIpV4DNZ4tQjvy+x7ADoYjVCSSuK"
     },
     {
       "path": "sisters/emblems/eliza.svg",

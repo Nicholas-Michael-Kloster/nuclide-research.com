@@ -926,11 +926,11 @@
       {
         "id": "cryptanalysis",
         "category": "cryptanalysis",
-        "title": "Browser Crypto Lab, Zero-Knowledge Vault & 72h Audits",
+        "title": "CNSA 2.0 SHA-384 Vault, Browser Crypto Lab & 72h Audits",
         "repo": "Zero-CDN Browser Suite",
         "commit": "v0.1.0",
-        "status": "Verified Offline & Legal",
-        "summary": "All-family offline cryptanalysis workbench routed by Mono (2,-1): 38 canonical cipher families, 166/166 4-tier E2E, CycloneDX 1.5 CBOM + SARIF 2.1.0 emitters, live 5-lab Browser Crypto Lab, and client-side Zero-Knowledge Vault.",
+        "status": "CNSA 2.0 SHA-384 Sealed · Offline",
+        "summary": "CNSA 2.0 SHA-384 site sealing (64-file binary SHA-384 Merkle root + W3C SRI sha384 pins + PBKDF2-HMAC-SHA-384 & AES-256-GCM Zero-Knowledge Vault) paired with Mono (2,-1)'s 38-family offline cryptanalysis workbench (166/166 4-tier E2E) and 5-lab Browser Crypto Lab.",
         "metrics": [
           {
             "label": "Solvers & Controls",
@@ -1093,9 +1093,9 @@
       },
       {
         "title": "Zero-Knowledge Vault",
-        "subtitle": "Client-Side Authenticated Encryption & Integrity Workspace with Zero Cloud Uploads",
+        "subtitle": "Client-Side PBKDF2-HMAC-SHA-384 + AES-256-GCM Vault & Live 64-File SHA-384 Merkle Site Verifier",
         "url": "./vault/index.html",
-        "tag": "Zero-Knowledge Vault"
+        "tag": "SHA-384 Vault"
       },
       {
         "title": "NuClide CryptoGate & 72h Audits",
@@ -1392,6 +1392,16 @@
         return s.name + " (" + s.profile_name + "): " +
           "Zoe's proprietary offline engine evaluates requests locally at $0.00 and refuses to bluff when evidence is unresolved, returning ABSTAIN instead of guessing. " +
           "Underlying scoring mathematics remain proprietary to NuClide Research.";
+      }
+    },
+    {
+      key: "sha384",
+      keywords: ["sha-384", "sha384", "384", "merkle", "cnsa", "sri", "pbkdf2", "integrity"],
+      reply: function (s) {
+        return s.name + " on CNSA 2.0 SHA-384: NuClide seals all 64 live site files under a binary SHA-384 Merkle root " +
+          "(verifiable in-browser via WebCrypto in Vault Panel 4), pins Vault, Audit, and Crypto Lab scripts with W3C SRI sha384 hashes, " +
+          "and derives Zero-Knowledge Vault keys using PBKDF2-HMAC-SHA-384 (600,000 iterations) paired with AES-256-GCM. " +
+          "SHA-384 provides 192-bit classical collision resistance, 384-bit preimage resistance, length-extension immunity, and native 64-bit speed.";
       }
     },
     {

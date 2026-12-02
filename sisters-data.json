@@ -919,11 +919,11 @@
     {
       "id": "cryptanalysis",
       "category": "cryptanalysis",
-      "title": "Browser Crypto Lab, Zero-Knowledge Vault & 72h Audits",
+      "title": "CNSA 2.0 SHA-384 Vault, Browser Crypto Lab & 72h Audits",
       "repo": "Zero-CDN Browser Suite",
       "commit": "v0.1.0",
-      "status": "Verified Offline & Legal",
-      "summary": "All-family offline cryptanalysis workbench routed by Mono (2,-1): 38 canonical cipher families, 166/166 4-tier E2E, CycloneDX 1.5 CBOM + SARIF 2.1.0 emitters, live 5-lab Browser Crypto Lab, and client-side Zero-Knowledge Vault.",
+      "status": "CNSA 2.0 SHA-384 Sealed · Offline",
+      "summary": "CNSA 2.0 SHA-384 site sealing (64-file binary SHA-384 Merkle root + W3C SRI sha384 pins + PBKDF2-HMAC-SHA-384 & AES-256-GCM Zero-Knowledge Vault) paired with Mono (2,-1)'s 38-family offline cryptanalysis workbench (166/166 4-tier E2E) and 5-lab Browser Crypto Lab.",
       "metrics": [
         {
           "label": "Solvers & Controls",
@@ -1086,9 +1086,9 @@
     },
     {
       "title": "Zero-Knowledge Vault",
-      "subtitle": "Client-Side Authenticated Encryption & Integrity Workspace with Zero Cloud Uploads",
+      "subtitle": "Client-Side PBKDF2-HMAC-SHA-384 + AES-256-GCM Vault & Live 64-File SHA-384 Merkle Site Verifier",
       "url": "./vault/index.html",
-      "tag": "Zero-Knowledge Vault"
+      "tag": "SHA-384 Vault"
     },
     {
       "title": "NuClide CryptoGate & 72h Audits",

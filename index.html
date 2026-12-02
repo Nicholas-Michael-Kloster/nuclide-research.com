@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Zoe | Creative Intelligence | NuClide Research</title>
-  <meta name="description" content="Zoe: Creative Intelligence of Western origin meaning life. Calm offline-first conversation, the 9 Canonical Sisters, Ablation defensive reverse engineering, Zero-Knowledge Vault, Browser Crypto Lab, and 72-hour audits.">
+  <meta name="description" content="Zoe: Creative Intelligence of Western origin meaning life. Calm offline-first conversation, the 9 Canonical Sisters, Ablation defensive reverse engineering, CNSA 2.0 SHA-384 Zero-Knowledge Vault, Browser Crypto Lab, and 72-hour audits.">
   <meta name="theme-color" content="#F5EDE0">
   <link rel="icon" type="image/png" href="./assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="./favicon.ico">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NuClide Research">
   <meta property="og:title" content="Zoe | Creative Intelligence | NuClide Research">
-  <meta property="og:description" content="Meet Zoe: Creative Intelligence of Western origin meaning life. Serene offline-first conversation, Ablation defensive reverse engineering, Zero-Knowledge Vault, and the 9 Canonical Sisters.">
+  <meta property="og:description" content="Meet Zoe: Creative Intelligence of Western origin meaning life. Serene offline-first conversation, Ablation defensive reverse engineering, CNSA 2.0 SHA-384 Zero-Knowledge Vault, and the 9 Canonical Sisters.">
   <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
   <meta property="og:url" content="https://nuclide-research.com/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zoe | Creative Intelligence | NuClide Research">
-  <meta name="twitter:description" content="Meet Zoe: Creative Intelligence of Western origin meaning life. Serene offline-first conversation, Ablation defensive reverse engineering, Zero-Knowledge Vault, and the 9 Canonical Sisters.">
+  <meta name="twitter:description" content="Meet Zoe: Creative Intelligence of Western origin meaning life. Serene offline-first conversation, Ablation defensive reverse engineering, CNSA 2.0 SHA-384 Zero-Knowledge Vault, and the 9 Canonical Sisters.">
   <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -142,6 +142,8 @@
               <span aria-hidden="true">&middot;</span>
               <a href="./crypto-lab/index.html">Crypto Lab</a>
               <span aria-hidden="true">&middot;</span>
+              <a href="./vault/index.html#panel-integrity">SHA-384 Sealed</a>
+              <span aria-hidden="true">&middot;</span>
               <a href="./support/index.html">Support</a>
             </nav>
           </div>
@@ -197,6 +199,7 @@
             <button type="button" class="starter-pill chat-chip" data-prompt="How does Ablation x Zoe work at 0 cloud tokens?">Ablation 0-token mode</button>
             <button type="button" class="starter-pill chat-chip" data-prompt="Tell me about the 9 Canonical Sisters and Honeycomb">The 9 Canonical Sisters</button>
             <button type="button" class="starter-pill chat-chip" data-prompt="How does Zoe's proprietary abstention and safety gate work?">Zero-bluff safety gate</button>
+            <button type="button" class="starter-pill chat-chip" data-prompt="Why does NuClide use SHA-384 across this site and Vault?">Why SHA-384?</button>
             <button type="button" class="starter-pill chat-chip" data-prompt="What are the constitutional boundaries on neurology and sentience?">Constitutional guardrails</button>
           </div>
 
@@ -313,14 +316,16 @@ ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080</code></pre>
               >
             </div>
             <div class="overview-body">
-              <span class="cap-kicker">03 &middot; CRYPTOGRAPHY &amp; INTEGRITY</span>
+              <span class="cap-kicker">03 &middot; CNSA 2.0 SHA-384 &amp; INTEGRITY</span>
               <h3>Zero-Knowledge Vault &amp; Crypto Lab</h3>
               <p>
-                100% client-side WebCrypto <code>AES-256-GCM</code> sealing and live SHA-384 Merkle site verification.
-                Includes a 5-lab applied cryptanalysis sandbox with zero network telemetry.
+                Built on CNSA 2.0 <code>SHA-384</code>: 64-file live binary SHA-384 Merkle site sealing, W3C SRI
+                <code>sha384</code> pins, and 100% client-side <code>PBKDF2-HMAC-SHA-384</code> + <code>AES-256-GCM</code>
+                sealing alongside a 5-lab cryptanalysis sandbox.
               </p>
               <div class="overview-links">
                 <a class="card-link" href="./vault/index.html">Open Vault &rarr;</a>
+                <a class="card-link" href="./vault/index.html#panel-integrity">Verify SHA-384 Root &rarr;</a>
                 <a class="card-link" href="./crypto-lab/index.html">Open Crypto Lab &rarr;</a>
               </div>
             </div>
@@ -369,7 +374,7 @@ ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080</code></pre>
     <section id="constitution" class="section section-vellum-alt colophon-band">
       <div class="container">
         <div class="colophon-compact">
-          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; ZERO EXTERNAL TELEMETRY</p>
+          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; CNSA 2.0 SHA-384 SEALED &middot; ZERO EXTERNAL TELEMETRY</p>
           <div class="invariant-chips centered-chips">
             <code>advisory_only = True</code>
             <code>clinical_action_authorized = False</code>
@@ -381,8 +386,10 @@ ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080</code></pre>
             <code>external_actions = 0</code>
           </div>
           <p class="colophon-compact-note">
-            Every browser tool runs 100% client-side with zero external CDNs. Computational neurology and offline
-            benchmarks remain strictly non-clinical and require independent external validation.
+            Every page and browser tool runs 100% client-side with zero external CDNs, sealed with a live 64-file
+            <strong>SHA-384</strong> binary Merkle root (<a href="./vault/index.html#panel-integrity">verify in Vault</a>)
+            and W3C SRI <code>sha384</code> hashes. Computational neurology and offline benchmarks remain strictly
+            non-clinical and require independent external validation.
           </p>
         </div>
       </div>
@@ -403,7 +410,7 @@ ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080</code></pre>
         <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors</a>
       </div>
-      <div class="footer-note">Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
+      <div class="footer-note">Verified live via 64-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
     </div>
   </footer>
 
