@@ -797,13 +797,13 @@
 
     res.findings.forEach(function (f) {
       var tr = el("tr");
-      tr.appendChild(el("td", null, String(f.line)));
-      var tdRule = el("td");
+      tr.appendChild(el("td", { "data-label": "Line" }, String(f.line)));
+      var tdRule = el("td", { "data-label": "Rule" });
       tdRule.appendChild(el("code", null, f.rule_id));
       tr.appendChild(tdRule);
-      tr.appendChild(el("td", null, f.severity));
-      tr.appendChild(el("td", null, f.algorithm));
-      tr.appendChild(el("td", null, f.cnsa2_status));
+      tr.appendChild(el("td", { "data-label": "Severity" }, f.severity));
+      tr.appendChild(el("td", { "data-label": "Algorithm" }, f.algorithm));
+      tr.appendChild(el("td", { "data-label": "Status" }, f.cnsa2_status));
       tbody.appendChild(tr);
     });
   }
@@ -836,14 +836,14 @@
     tbody.textContent = "";
     curve.points.forEach(function (pt) {
       var tr = el("tr");
-      tr.appendChild(el("td", null, String(pt.rounds)));
-      tr.appendChild(el("td", null, pt.z_score.toFixed(4)));
+      tr.appendChild(el("td", { "data-label": "Rounds" }, String(pt.rounds)));
+      tr.appendChild(el("td", { "data-label": "Distinguisher Z" }, pt.z_score.toFixed(4)));
       var statCell = pt.m2_unbiased === null
         ? ("N/A (calibrated_score=" + pt.calibrated_score.toFixed(6) + ")")
         : pt.m2_unbiased.toFixed(6);
-      tr.appendChild(el("td", null, statCell));
-      tr.appendChild(el("td", null, String(pt.estimated_s_min)));
-      tr.appendChild(el("td", null, pt.action));
+      tr.appendChild(el("td", { "data-label": "Coincidence M2" }, statCell));
+      tr.appendChild(el("td", { "data-label": "Est. S_min" }, String(pt.estimated_s_min)));
+      tr.appendChild(el("td", { "data-label": "Gate Verdict" }, pt.action));
       tbody.appendChild(tr);
     });
 

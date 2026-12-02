@@ -2,7 +2,7 @@
   "use strict";
 
   var SPONSORS_URL = "https://github.com/sponsors/Nicholas-Michael-Kloster";
-  var ISSUE_BASE = "https://github.com/sponsors/Nicholas-Michael-Kloster";
+  var ISSUE_BASE = "https://github.com/Nicholas-Michael-Kloster/Zoe/issues/new";
 
   var AUDIT_TIERS = [
     {
@@ -41,7 +41,7 @@
       primary_label: "Purchase via GitHub Sponsors",
       primary_href: SPONSORS_URL,
       secondary_label: "Request Lab Kit Access",
-      secondary_href: ISSUE_BASE
+      secondary_href: ISSUE_BASE + "?title=" + encodeURIComponent("[NuClide Lab Kit] Request Solo ($49) or Team/University ($499) Access") + "&body=" + encodeURIComponent("Tier: Applied Cryptanalysis & PQC Lab Kit\nSeats / Cohort Size:\nOrganization / University:\nNotes:")
     },
     {
       id: "commercial-license",
@@ -60,7 +60,7 @@
       primary_label: "License via GitHub Sponsors",
       primary_href: SPONSORS_URL,
       secondary_label: "Open Commercial License Intake",
-      secondary_href: ISSUE_BASE
+      secondary_href: ISSUE_BASE + "?title=" + encodeURIComponent("[NuClide CryptoGate] Commercial Dual-License Inquiry") + "&body=" + encodeURIComponent("Tier: Team ($99/mo) or Air-Gapped Enterprise ($4,500/yr)\nRepo Count / CI Environment:\nCNSA 2.0 Timeline:\nNotes:")
     },
     {
       id: "readiness-audit",
@@ -77,7 +77,7 @@
         "Prioritized 0-24h / 24-48h / 48-72h CNSA 2.0 remediation plan"
       ],
       primary_label: "Book 72h Audit Scope Intake",
-      primary_href: ISSUE_BASE,
+      primary_href: ISSUE_BASE + "?title=" + encodeURIComponent("[NuClide 72h Audit] Crypto & CNSA 2.0 Readiness Audit Scope Intake") + "&body=" + encodeURIComponent("Tier: Startup ($2,500) or Mid-Market & Defense CBOM ($9,500)\nTarget Repo Size & Languages:\nAir-Gapped Requirement (Y/N):\nTarget Delivery Window:"),
       secondary_label: "Fund / Retainer via Sponsors",
       secondary_href: SPONSORS_URL
     }
@@ -342,20 +342,20 @@
       verifBody.textContent = "";
       sc.verifications.forEach(function (v) {
         var tr = el("tr");
-        var tdMode = el("td");
+        var tdMode = el("td", { "data-label": "Mode" });
         tdMode.appendChild(el("code", null, v.mode));
         tr.appendChild(tdMode);
 
-        var tdStat = el("td");
+        var tdStat = el("td", { "data-label": "Status" });
         var isSignal = v.status === "DECIDE_SIGNAL";
         tdStat.appendChild(el("span", {
           className: "sc-badge " + (isSignal ? "sc-badge-signal" : "sc-badge-abstain")
         }, v.status));
         tr.appendChild(tdStat);
 
-        tr.appendChild(el("td", null, v.z_score.toFixed(4)));
-        tr.appendChild(el("td", null, v.m2_unbiased.toFixed(6)));
-        tr.appendChild(el("td", null, v.evidence_summary));
+        tr.appendChild(el("td", { "data-label": "Z-Score" }, v.z_score.toFixed(4)));
+        tr.appendChild(el("td", { "data-label": "M2" }, v.m2_unbiased.toFixed(6)));
+        tr.appendChild(el("td", { "data-label": "Evidence Summary" }, v.evidence_summary));
         verifBody.appendChild(tr);
       });
     }
@@ -365,19 +365,19 @@
       findBody.textContent = "";
       sc.primary_source_findings.forEach(function (f) {
         var tr = el("tr");
-        var tdRule = el("td");
+        var tdRule = el("td", { "data-label": "Rule" });
         tdRule.appendChild(el("code", null, f.rule_id));
         tr.appendChild(tdRule);
 
-        var tdSev = el("td");
+        var tdSev = el("td", { "data-label": "Severity" });
         tdSev.appendChild(el("span", {
           className: "sc-badge " + (f.severity === "CRITICAL" ? "sc-badge-crit" : "sc-badge-high")
         }, f.severity));
         tr.appendChild(tdSev);
 
-        tr.appendChild(el("td", null, f.algorithm + " (" + f.cwe + ")"));
+        tr.appendChild(el("td", { "data-label": "Algorithm" }, f.algorithm + " (" + f.cwe + ")"));
 
-        var tdLoc = el("td");
+        var tdLoc = el("td", { "data-label": "Location" });
         tdLoc.appendChild(el("code", null, f.file + ":" + f.line));
         tr.appendChild(tdLoc);
 
