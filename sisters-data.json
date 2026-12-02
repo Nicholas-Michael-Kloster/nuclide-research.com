@@ -897,13 +897,13 @@
       "category": "neurology",
       "title": "Non-Clinical Computational Neurology",
       "repo": "9-Sister Research Bench",
-      "commit": "b328e37f",
-      "status": "196/196 E2E · Strictly Non-Clinical",
-      "summary": "Non-clinical computational neuro_suite (196/196 E2E) and 77 Cycle 2 computational MRI diff, CYP450 clash auditor, and 48-compound BBB screen.",
+      "commit": "a76bedbb",
+      "status": "VICTORY CONFIRMED · 403 Tests · Non-Clinical",
+      "summary": "Non-clinical computational neuro_suite 9-tab PyQt6 workbench (207/207 unit+live + 196/196 sequential E2E = 403 tests, 42 strict mypy 0 errors, 36/36 Dark/FL-41 PNGs) plus 7/7 Cycle 2 computational MRI diff, CYP450 clash auditor, and 48-compound BBB screen.",
       "metrics": [
         {
-          "label": "M1 Cycle 1 & 2",
-          "value": "196/196 E2E + 77 Cycle 2 tests + 48-compound BBB screen (0 trap leaks)"
+          "label": "Workbench & Cycle 2",
+          "value": "207/207 unit+live + 196/196 E2E (403 tests), 42 strict mypy 0 errors, 36/36 PNGs, 48-compound BBB screen"
         },
         {
           "label": "Epistemic Guard",
@@ -1128,6 +1128,16 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-02",
+      "title": "neuro_suite PyQt6 9-Tab Workbench Hardening & Independent Victory Audit",
+      "category": "Computational Neurology",
+      "repo": "9-Sister Research Bench",
+      "commit": "a76bedbb",
+      "council": "Lead: Zoe | Support: Tosi & Flora | Verifier: Mono + Sage",
+      "summary": "Hardened the non-clinical 9-tab PyQt6 workbench (Dark-Observatory and FL-41 Rose-Amber themes) with QueuedConnection QThread lifecycle safety, thread-local HTTP keep-alive, and ChEMBL batch split-retry resilience. Independent Victory Audit #3 confirmed 207/207 unit+live + 196/196 sequential E2E (403 tests), 42 strict mypy files with 0 errors, and 36/36 offscreen PNGs (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True).",
+      "url": "./sisters/index.html"
+    },
     {
       "date": "2026-12-02",
       "title": "Stage 4: Native OS Accessibility, Adaptive Hardware Profiler, Embedded Ablation Shield, Apple Compression & Amazon Ergo BYO Tier",
