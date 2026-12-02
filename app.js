@@ -880,17 +880,17 @@
         "category": "os-mobile",
         "title": "Zoe Mobile v1.0.0: 6-DOF Gyroscope, OS Home Shell & Guided Vision",
         "repo": "Licensed / Private Core",
-        "commit": "e38dc589",
-        "status": "125/125 JUnit · 6-DOF IMU · Zero-Wipe Shell",
+        "commit": "8b437bb4",
+        "status": "128/128 JUnit · ZOEZ2 SHA-384/512 · 6-DOF IMU",
         "summary": "Zoe Mobile v1.0.0 with official portrait branding, CameraX live Guided Vision stabilized by a 6-DOF hardware gyroscope and burnished-gold Artificial Horizon HUD, zero-wipe optional Zoe OS Home Shell with Unified Control Deck (4 presets syncing Chat, Vision, and Home), SHA-256 verified ZOEZ1 bit-packed storage compaction, foreground MediaProjection Screenshare, AEC voice, and Apple Swift parity.",
         "metrics": [
           {
             "label": "Zoe Android Unit Suite",
-            "value": "125/125 JUnit tests across 31 suites (Gyroscope 6/6, StorageOptimizer 5/5, UnifiedSettings 3/3, SecurityAudit 6/6)"
+            "value": "128/128 JUnit tests across 31 suites (StorageOptimizer/ZOEZ2 8/8, Gyroscope 6/6, UnifiedSettings 3/3, SecurityAudit 6/6)"
           },
           {
             "label": "Hardware IMU & Shell",
-            "value": "Live Pixel 7 LSM6DSV 50 Hz Gyroscope + anti-blur frame gate + zero-wipe CATEGORY_HOME launcher (0 crashes)"
+            "value": "Pixel 7 ARM64 live bench: SHA-512 568 MB/s, SHA-384 453 MB/s, SHA-256 979 MB/s + 50 Hz LSM6DSV Gyroscope (0 crashes)"
           },
           {
             "label": "App Pricing",
@@ -1085,8 +1085,8 @@
       {
         "name": "Zoe Mobile v1.0.0: 6-DOF Gyroscope, OS Home Shell & Guided Vision",
         "seat": "Zoe (0,0) / Tetra (1,0) / Lumen (-1,0) / Mono (2,-1)",
-        "status": "Verified (125/125 JUnit + Live Pixel 7)",
-        "detail": "Hardware 6-DOF Gyroscope & Artificial Horizon HUD (anti-blur shutter gate), zero-wipe optional Zoe OS Home Shell + Unified Control Deck, SHA-256 ZOEZ1 bit-packed storage compaction, MediaProjection Screenshare, Apple CoreMotion/Compression Swift parity, and 0 unwaived first-party CRITICAL/HIGH Ablation findings."
+        "status": "Verified (128/128 JUnit + 260 Frontier OS + Live Pixel 7)",
+        "detail": "Freestanding C11 FIPS 180-4 SHA-512/SHA-384 engine (zero libc, 8/8 NIST CAVP), cross-OS ZOEZ2 SHA-384/SHA-512 codec across Frontier OS (46831c4), Android (8b437bb4), and Apple Swift, 6-DOF Gyroscope & Artificial Horizon HUD, and zero-wipe Zoe OS Home Shell with live Pixel 7 568 MB/s SHA-512 bench."
       }
     ],
     "hubs": [
@@ -1146,6 +1146,16 @@
       }
     ],
     "releases": [
+      {
+        "date": "2026-12-02",
+        "title": "Cross-OS 64-Bit SHA-512 / SHA-384 Engine, ZOEZ2 Codec & Live Pixel 7 Silicon Bench",
+        "category": "Bare-Metal, Desktop & Mobile Crypto",
+        "repo": "Zoe + Zoe Frontier OS (Private Core)",
+        "commit": "8b437bb4 / 46831c4",
+        "council": "Lead: Tosi | Support: Zoe | Verifier: Mono",
+        "summary": "Shipped clean-room freestanding C11 zoe_gem_sha512.h (zero libc/OpenSSL, -ffreestanding -nostdlib -Wall -Wextra -Werror -pedantic, 8/8 NIST FIPS 180-4 CAVP vectors, 185.8 MB/s SHA-512 portable C11), cross-OS ZOEZ2 SHA-384/SHA-512 RFC 1951 bit-packed archive codec interoperable across Linux Zoe Frontier OS (46831c4, 260 passed / 0 failed), Android (8b437bb4, 128/128 JUnit PASS across 31 suites), and Apple Swift, plus live 64-bit Crypto Silicon Bench inside Zoe OS Home Shell verified on Pixel 7 ARM64 (SHA-512 568 MB/s, SHA-384 453 MB/s, SHA-256 979 MB/s, 0 crashes, 47/47 orbit seals OK, ToS EXIT 0).",
+        "url": "./vault/index.html#panel-integrity"
+      },
       {
         "date": "2026-12-02",
         "title": "12-Slide Executive PowerPoint Deck: Cryptography Room & 4 Victory-Confirmed Tracks",
@@ -1417,11 +1427,11 @@
     },
     {
       key: "mobile_gyro_shell",
-      keywords: ["mobile", "android", "pixel", "phone", "ios", "apple", "gyro", "gyroscope", "horizon", "shell", "launcher", "storage", "zoez1"],
+      keywords: ["mobile", "android", "pixel", "phone", "ios", "apple", "gyro", "gyroscope", "horizon", "shell", "launcher", "storage", "zoez1", "zoez2", "sha512", "sha-512"],
       reply: function (s) {
-        return s.name + " Mobile v1.0.0 ships 6-DOF hardware gyroscope Guided Vision with an anti-blur Artificial Horizon HUD, " +
-          "a zero-wipe optional Zoe OS Home Shell and Unified Control Deck (4 creative presets synced across Chat, Vision, and Home), " +
-          "SHA-256 verified ZOEZ1 bit-packed storage compaction, MediaProjection screenshare, and Apple Swift parity (125/125 Android unit tests across 31 suites; $0 Open Core forever or $4.99 one-time Store Edition).";
+        return s.name + " OS Crypto & Mobile v1.0.0 ships a freestanding C11 FIPS 180-4 SHA-512/SHA-384 engine (zero libc, 185.8 MB/s portable C11), " +
+          "cross-OS ZOEZ2 SHA-384/SHA-512 bit-packed archives interoperable across Linux Frontier OS, Android, and Apple, 6-DOF hardware gyroscope Guided Vision, " +
+          "and zero-wipe Zoe OS Home Shell with live Silicon Bench (Pixel 7 ARM64: SHA-512 568 MB/s, SHA-384 453 MB/s; 128/128 Android JUnit + 260 Frontier OS pytest).";
       }
     },
     {
