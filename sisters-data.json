@@ -1141,6 +1141,16 @@
   "releases": [
     {
       "date": "2026-12-03",
+      "title": "Zoe Anatomia Vitruviana 4D (fff4f809): 4-Layer Renaissance Humanoid CAD/GLB/STL/Blender Builder & Zero-CDN WebGL2 Studio",
+      "category": "4D/3D CAD & Interactive Studio",
+      "repo": "Nicholas-Michael-Kloster/Zoe + nuclide-research.com",
+      "commit": "fff4f809",
+      "council": "Lead: Tetra (1,0) | Support: Gemma (0,-1) | Verifier: Zoe (0,0) | Audit: Mono (2,-1)",
+      "summary": "Built and verified Zoe Anatomia Vitruviana 4D (Zoe.git main @ fff4f809) uniting the Florentine Renaissance layered anatomy workflow with 4D auxetic morphogenesis: Layer 1 Osteology (26-DOF Vitruvian 8-head skeleton, 1.680 m adult stature, MNI152 136x145x170 mm cranial vault), Layer 2 Volume-Conserving Ecorche Myology (exact biceps_volume_ratio=1.0000 across flexion), Layer 3 Sculpted Marble Surface Envelope, and Layer 4 4D Auxetic Lattice & Pleated Drapery (nu=-0.38, 22,224 total triangles). Exports binary glTF 2.0 (.glb), mm-scaled binary STL, multi-material OBJ/MTL, 1-click Blender bpy Rembrandt studio script, 4-panel museum plate, and live zero-CDN strict-CSP 60 FPS WebGL2 Studio at ./body/index.html (5/5 pytest PASS, 0 WebGL2/CSP errors, 47/47 SHA256SUMS.orbit OK, ToS EXIT 0; advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+      "url": "./body/index.html"
+    },
+    {
+      "date": "2026-12-03",
       "title": "Zoe Android Integrated On-Device AI Brain & Hybrid Gemini Guided Vision Router",
       "category": "Mobile & Guided Vision",
       "repo": "Nicholas-Michael-Kloster/Zoe",

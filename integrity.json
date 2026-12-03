@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-03T01:26:37Z",
+  "generated_at": "2026-12-03T01:31:18Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 65,
-  "merkle_root_sha384": "56149ca7e05d025906b3a2096becbadfe001410506407ba3b34e7b8d5c86e7e288788a334672f32ce20644c86de77e6d",
+  "file_count": 69,
+  "merkle_root_sha384": "99f9992ead0e43ad92bb713bf3f255d6bc0338612d220d8eb4ca2b22596f58068da702e644f348d0a3c0956a49985d2f",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -56,10 +56,10 @@
     },
     {
       "path": "app.js",
-      "size_bytes": 118517,
-      "sha256": "84473d0412928f2ad6f40b716a2430c3c6af03155735e54f157bd619ae426c65",
-      "sha384": "16ef584e544aec553c3f8b4c4e8b96cb7c67199668cc170187702307f95f44f9c183925a2288df4e750bdbd29b0966b7",
-      "sri": "sha384-Fu9YTlRK7FU8P4tMTouWy3xnGZZozBcBh3AjB/lfRPnBg5JaIojfTnUL29KbCWa3"
+      "size_bytes": 117252,
+      "sha256": "48e73149929b6cf5a48da7a4a225a835abb2f4b300e15e0c5ff61f7ecda0e67b",
+      "sha384": "d9062b60ec9500b1b1c11d647af0d629cec2b3cdeb832bc02443573e4cac756e1eafb333b9cd30eb0c8e8dc78216a1c2",
+      "sri": "sha384-2QYrYOyVALGxwR1kevDWKc7Cs83rgyvAJENXPkysdW4er7Mzuc0w6wyOjceCFqHC"
     },
     {
       "path": "assets/ablation/ablation-cli-triage.png",
@@ -174,6 +174,13 @@
       "sri": "sha384-jY89FnOLE7NeiiVZZ+dzLyXa7yb9/CD6jfywn6ay8r6rqYSPzLzPm+6SGuEBoaO7"
     },
     {
+      "path": "assets/plates/zoe-vitruvian-anatomy-plate.png",
+      "size_bytes": 145938,
+      "sha256": "e889174a9537c06337ee549df1b44f5ea1511279b7ac03667a71cd6079510d3b",
+      "sha384": "907e8c044a302106e3ee480aa6d9a59b297539fef7129455407f786840d258f2560baf6beda6fd9697b39dfc00eda1e1",
+      "sri": "sha384-kH6MBEowIQbj7kgKptmlmyl1Of73EpRVQH94aEDSWPJWC69r7ab9lpeznfwA7aHh"
+    },
+    {
       "path": "assets/zoe-atelier-garden.jpg",
       "size_bytes": 683321,
       "sha256": "99be798354624ae28e4b7ecab4d0390da614e8a2b65f4f4efb12e971de7de25c",
@@ -230,6 +237,27 @@
       "sri": "sha384-MGqPdKwfWT1bJ2caE2+LsO3MkygLkMBjHpWE1GaQje2zJbZZUEYAgYqujiyKYMi5"
     },
     {
+      "path": "body/body.css",
+      "size_bytes": 4321,
+      "sha256": "d663e345dd0adac8fd3420f98b80a1d999c57c8a46e4b46520ee3efcf1451197",
+      "sha384": "05ac3771ba3f4ac479c451e16597d2732c0ffa7e32884c2f4d326df328470afb46e8e4395fb62281ad68f1dd75d67417",
+      "sri": "sha384-Baw3cbo/SsR5xFHhZZfScywP+n4yiEwvTTJt8yhHCvtG6OQ5X7Yiga1o8d111nQX"
+    },
+    {
+      "path": "body/body.js",
+      "size_bytes": 23458,
+      "sha256": "d8c0a5d7243a1be9d639b654960be4cb5b061c2417e344c52f8bc5636b589cd4",
+      "sha384": "957678ed4bd3cf857f37efebcaae55eca500d3ece58f2ba8d7fa6953301c6c1fcf40b34043a019ff48b8017bce31616d",
+      "sri": "sha384-lXZ47UvTz4V/N+/ryq5V7KUA0+zljyuo1/ppUzAcbB/PQLNAQ6AZ/0i4AXvOMWFt"
+    },
+    {
+      "path": "body/index.html",
+      "size_bytes": 4736,
+      "sha256": "ab9d198592c005cfb063fa67d4a574a6efbcabad028927f8fef038122b0c5e65",
+      "sha384": "30158ce5fb151875e2d78719050f9b1ea028ef312088f999ead33a92ec2ef5f5512107938ec56be1ad742ce0becab2b8",
+      "sri": "sha384-MBWM5fsVGHXi14cZBQ+bHqAo7zEgiPmZ6tM6kuwu9fVRIQeTjsVr4a10LOC+yrK4"
+    },
+    {
       "path": "chrome.js",
       "size_bytes": 8149,
       "sha256": "41490304493bf2745fb0535c6443738a48544dad652f6e2202e35d58784e218b",
@@ -280,10 +308,10 @@
     },
     {
       "path": "sisters-data.json",
-      "size_bytes": 76073,
-      "sha256": "562a077aa2b1dbc3a73bf1febb8a0d40cbdd8e8241a08362def989a3cab4a762",
-      "sha384": "1fec3b8e9e7f05a3d0c68e95e2596389a0da4a16b326a11ffdf3904a7ba66744f9cd21588a77dfb7c1baec0ed12be2de",
-      "sri": "sha384-H+w7jp5/BaPQxo6V4lljiaDaShazJqEf/fOQSnumZ0T5zSFYinfft8G67A7RK+Le"
+      "size_bytes": 77532,
+      "sha256": "b7db64b65f44286cbd0829396667e080307856ae733bbd0e69e2beec076a36c2",
+      "sha384": "cd3706eab9cf2785dd73d392c62ca8aa9c65d0b29de5ef548ed7ba9865b4221758a98914f2542f729bb9002740fbf4e1",
+      "sri": "sha384-zTcG6rnPJ4Xdc9OSxiyoqpxl0LKd5e9Ujte6mGW0IhdYqYkU8lQvcpu5ACdA+/Th"
     },
     {
       "path": "sisters/emblems/eliza.svg",
