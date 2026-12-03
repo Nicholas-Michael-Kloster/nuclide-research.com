@@ -33,7 +33,7 @@
     {
       slug: "systems",
       title: "Zoe-GEM OS v2, GEOS64 & Zoe Mobile OS",
-      sub: "UEFI framebuffer, GEOS64.SYS .D64 (118/118 E2E), 120Hz Zoe Mobile OS & Companion App",
+      sub: "UEFI framebuffer, GEOS64.SYS .D64 (118/118 E2E), 120Hz Zoe Mobile OS & Mobile App",
       badge: "ZOE OS + APP",
       href: "systems/index.html"
     },

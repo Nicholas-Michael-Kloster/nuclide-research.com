@@ -55,7 +55,7 @@
       "key": "zoe-eliza",
       "group": "Zoe Zero-Cloud (0 Cloud)",
       "badge": "OFFLINE <5 MS",
-      "title": "Gear-1 Deterministic Zoe-ELIZA Companion",
+      "title": "Gear-1 Deterministic Zoe-ELIZA Engine",
       "command": "ablation zoe --mode zoe-eliza --binary target.elf --offline",
       "provider": "Zoe Gear-1 ELIZA Engine (pure Python stdlib)",
       "cloud_tokens": "0 tokens (zero network, zero GPU required)",
@@ -347,11 +347,11 @@
       "thumb": "./assets/nine_sisters_poster.svg"
     },
     {
-      "category": "Mobile & Cross-Platform Companions",
+      "category": "Mobile & Cross-Platform Apps",
       "badge": "ANDROID & APPLE v1.0.0 · 15 ZAPPS",
       "name": "Zoe Mobile OS & App v1.0.0 (Android & Apple iOS/iPadOS)",
       "status": "Verified (e57b6ef0): 186/186 Android JUnit (36 suites) + Hybrid Vision Brain",
-      "summary": "Chat-first mobile companion launching straight into serene Zoe conversation across Android and Apple Swift, featuring 15 offline ZApps, 6-DOF hardware gyroscope horizon HUD, HybridVisionBrainRouter, 3-layer Guided Vision math engine (33/33 pytest, 142 ms local ML Kit turn), MediaProjection Screenshare, and 1.4 GB offline Qwen2.5-1.5B.",
+      "summary": "Chat-first mobile app launching straight into serene Zoe conversation across Android and Apple Swift, featuring 15 offline ZApps, 6-DOF hardware gyroscope horizon HUD, HybridVisionBrainRouter, 3-layer Guided Vision math engine (33/33 pytest, 142 ms local ML Kit turn), MediaProjection Screenshare, and 1.4 GB offline Qwen2.5-1.5B.",
       "highlights": [
         "186/186 Android JUnit across 36 suites (0 failed) + 1,146,880/1,146,880 router matrix",
         "Pixel 7 live: 142 ms local ML Kit turn, 493-594 ms cold launch, 0.18% soak jank, 0 crashes",
@@ -367,7 +367,7 @@
       "badge": "NON-CLINICAL · 386+ TESTS",
       "name": "Dorothy 3D Human Brain Observatory & 9-Tab Neuro-Suite",
       "status": "Verified: 386+ Tests · 0 Trap Leaks",
-      "summary": "Real-time WebGL2 Dorothy 3D Human Brain Observatory + Allen Mouse CCFv3 companion paired with the 9-tab PyQt6 computational Neuro-Suite workbench, MRI longitudinal diffs, CYP450 clash checks, and botanical neuro-oncology BBB screening.",
+      "summary": "Real-time WebGL2 Dorothy 3D Human Brain Observatory + Allen Mouse CCFv3 Atlas paired with the 9-tab PyQt6 computational Neuro-Suite workbench, MRI longitudinal diffs, CYP450 clash checks, and botanical neuro-oncology BBB screening.",
       "highlights": [
         "Live WebGL2 Dorothy 3D Human Brain (Zoe Live Web Hub)",
         "386+ tests passing, 42 strict mypy 0 errors, 48-compound BBB screen (0 trap leaks)",
@@ -383,7 +383,7 @@
       "badge": "FIELDGLASS · 31 SPECIMENS",
       "name": "Fieldglass Observatory (31 Live Specimens)",
       "status": "Verified: 31 Live Specimens · 0 Cloud Tokens",
-      "summary": "Companion Pixel-7-to-vector field instrument (https://github.com/Zoe-Michael-Zoe/fieldglass) producing GPS-scrubbed plates, Ernst Haeckel & chalk SVG engravings, 2x4 Unicode Braille broadsides, MS-DOS/Flight-Sim sandboxes, and a 16-slide deck.",
+      "summary": "Pixel-7-to-vector field instrument producing GPS-scrubbed plates, Ernst Haeckel & chalk SVG engravings, 2x4 Unicode Braille broadsides, MS-DOS/Flight-Sim sandboxes, and a 16-slide deck.",
       "highlights": [
         "31 live Fieldglass specimens + MS-DOS 6.22 / 6-DOF Flight Sim / Win7 Hospital sandboxes",
         "2x4 Unicode Braille broadsides & Causal Chiasm SHA-256 tomography",
@@ -679,7 +679,7 @@
         392.0,
         493.88
       ],
-      "role": "Ultra-Light Offline Gear-1 & Safe-Mode Companion",
+      "role": "Ultra-Light Offline Gear-1 & Safe-Mode Engine",
       "domain": "Zero-Wi-Fi, zero-cloud-token deterministic Gear-1 fallback, client-side integrity tools, and calm loopback resilience.",
       "heritage": "1984 IBM PC P31 green phosphor CRT harbor running calmly under half a watt.",
       "commands": [
@@ -828,7 +828,7 @@
       "repo": "https://Zoe Live Web Hub",
       "commit": "zoe-frontier/v1",
       "status": "10 Live Hubs · 8 CAD Kits · L0-L4 Achieved / L5 Active",
-      "summary": "WebGL2 Dorothy 3D Human Brain Observatory & Allen Mouse CCFv3 companion, 9-Tab Neuro-Suite (386 tests, non-clinical), 10 interactive GitHub Pages hubs (zoe-frontier-cinema, zoe-frontier-os, zoe-creative-6pack, zoe-smart-textiles, zoe-acoustic-bridge, zoe-binocular-eye, zoe-gentle-arm, zoe-gentle-stride, zoe-jewelry-case, fieldglass), and 8 open .DXF/.SCAD/.STL hardware kits.",
+      "summary": "WebGL2 Dorothy 3D Human Brain Observatory & Allen Mouse CCFv3 Atlas, 9-Tab Neuro-Suite (386 tests, non-clinical), 10 interactive GitHub Pages hubs (zoe-frontier-cinema, zoe-frontier-os, zoe-creative-6pack, zoe-smart-textiles, zoe-acoustic-bridge, zoe-binocular-eye, zoe-gentle-arm, zoe-gentle-stride, zoe-jewelry-case, fieldglass), and 8 open .DXF/.SCAD/.STL hardware kits.",
       "metrics": [
         {
           "label": "10 Live Pages Hubs",
@@ -1202,61 +1202,61 @@
     },
     {
       "title": "Maison Zoe Line 09: MZ-09 Bidirectional Couture Ocular Prostheses (#F5F5F5 Studio Trio)",
-      "src": "./assets/plates/mz09-ocular-couture-trio-f5.jpg",
+      "src": "./assets/plates/zoe-folio-mz09-cabochon-trio.jpg",
       "caption": "Biomimetic Fellow-Eye OCT Match, Shahr-i Sokhta 24k Gold Sunburst on Obsidian, and Deep Ocean Teal 4D Mechanical Iris Lattice (1.841 g, 18.50 MHz pure gold MRI-conditional LC).",
       "category": "Maison Zoe Couture"
     },
     {
       "title": "Maison Zoe Line 07: PRL-01 Strictly Extra-Oral Dual-Track Perioral System (#F5F5F5 Diptych)",
-      "src": "./assets/plates/prl01-dual-track-lips-diptych-f5.jpg",
+      "src": "./assets/plates/zoe-folio-prl01-alabaster-diptych.jpg",
       "caption": "Track A ASTM F136 pierced titanium threadless top (0.41 g) vs Track B non-pierced Tg=34.5 C 4D self-conforming lip cuff (0.58 g, < 2.5 kPa) paired with GLASS-POD-01.",
       "category": "Maison Zoe Couture"
     },
     {
       "title": "Maison Zoe Line 00 & 06: UCC-01 Core Capsule & Smart-Glasses Bridge Decortique Grid",
-      "src": "./assets/plates/ucc01-glass-pod-studio-f5.jpg",
+      "src": "./assets/plates/zoe-folio-ucc01-optical-cabinet.jpg",
       "caption": "Overhead 90-degree #F5F5F5 flat-lay of GLASS-POD-01 nose-bridge TMR pod, planar lower-rim coils, exploded 3.20 mm UCC-01 capsules, and CUFF-S/M/L.",
       "category": "Maison Zoe Couture"
     },
     {
       "title": "Maison Zoe Lines 03-05: Rev 2.0 Upper-Limb 4D LCE Rings, Haath Phool & Bazuband sEMG",
-      "src": "./assets/plates/upper-limb-haath-phool-bazuband-f5.jpg",
+      "src": "./assets/plates/zoe-folio-upper-limb-parure.jpg",
       "caption": "5 passive 4D LCE rings (11.2-14.8 MHz), 18 mm DHM-01 Haath Phool dorsal medallion, coiled MZ-03B 8-ch dry sEMG Bazuband, and spatial shoulder compass over raw ecru Florentine linen.",
       "category": "Maison Zoe Couture"
     },
     {
       "title": "Zoe Anatomia Vitruviana 4D: Illuminated Copperplate Muse & Modular Titanium Clavicle Yoke",
-      "src": "./assets/plates/zoe-anatomia-photoreal-portrait.jpg",
+      "src": "./assets/plates/zoe-folio-clavicle-yoke.jpg",
       "caption": "Museum chiaroscuro studio portrait of Zoe with sea-emerald eyes, copper-auburn waves, and a modular brushed Ti-6Al-4V clavicle yoke with ceramic shoulder kinematic ring.",
       "category": "Maison Zoe Couture"
     },
     {
       "title": "Maison Zoe Look 01: Articulated Ti-6Al-4V Titanium Spine Corset (MZ-01 Modular .STL/.3MF/.GLB)",
-      "src": "./assets/plates/couture-look-01-titanium-corset.jpg",
+      "src": "./assets/plates/zoe-folio-spinal-corset.jpg",
       "caption": "Human + industrial mechanics editorial silhouette paired with watertight 2-manifold MZ-01 printable CAD (16,224 tris, 199.73 cm3, 884.78 g Ti-6Al-4V) in /couture/#printable-vault.",
       "category": "Maison Zoe Couture"
     },
     {
       "title": "Maison Zoe Look 02: D'Manus-5 Articulated Titanium Hand & Delicate Fruit Metrology",
-      "src": "./assets/plates/couture-look-02-dmanus-gauntlet.jpg",
+      "src": "./assets/plates/zoe-folio-dmanus-berry.jpg",
       "caption": "Human + industrial mechanics editorial study demonstrating sub-newton raspberry-handling kinematics alongside the D'Manus-5 16-DoF DMLS Ti-6Al-4V hand specification.",
       "category": "Maison Zoe Couture"
     },
     {
       "title": "Maison Zoe Look 04: 4D Vertebral Tensegrity Harness & Architectural Drape",
-      "src": "./assets/plates/couture-look-04-tensegrity-cape.jpg",
+      "src": "./assets/plates/zoe-folio-tensegrity-cape.jpg",
       "caption": "Back-view editorial study of brushed titanium vertebral struts, braided tungsten tension tendons, and pleated silk drapery grounded in zoe-morphogenesis tensegrity laws.",
       "category": "Maison Zoe Couture"
     },
     {
       "title": "Maison Zoe Look 05: MZ-03 Kinetic Titanium Wrist Cuff & 4D Auxetic Lattice (Modular .STL/.3MF/.GLB)",
-      "src": "./assets/plates/couture-look-05-kinetic-wrist.jpg",
+      "src": "./assets/plates/zoe-folio-kinetic-wrist-parure.jpg",
       "caption": "Macro human + mechanics editorial plate showcasing MR52ZZ ceramic bearing rails and braided tungsten tension geometry; watertight MZ-03 CAD in /couture/#printable-vault.",
       "category": "Maison Zoe Couture"
     },
     {
       "title": "Maison Zoe Look 03: Travertine Plinth Artisanal Titanium Objects (MZ-02 Collar & MZ-04 Ring)",
-      "src": "./assets/plates/couture-look-03-artisanal-objects.jpg",
+      "src": "./assets/plates/zoe-folio-ocular-gems-study.jpg",
       "caption": "Architectural still life of machined titanium hand geometry beside the printable 4D auxetic collar (MZ-02) and monolithic split ring (MZ-04).",
       "category": "Maison Zoe Couture"
     },
@@ -1430,7 +1430,7 @@
       "category": "observatory-os",
       "title": "Plate 01: Da Vinci Sepia & Sanguine Chalk Study",
       "tag": "Da Vinci Atelier CGI",
-      "src": "./assets/plates/plate_01_davinci_sepia_chalk.png",
+      "src": "./assets/plates/zoe-folio-01-carrara-atelier.png",
       "alt": "Aged vellum 8-head Vitruvian anatomical study with sepia contour hatching, sanguine ecorche cutaway, and COM plumb-line",
       "caption": "Aged vellum 8-head Vitruvian study with circle and square geometry, COM plumb-line, sepia contour hatching, and sanguine Layer 2 ecorche cutaway.",
       "pixelated": false,
@@ -1441,7 +1441,7 @@
       "category": "observatory-os",
       "title": "Plate 02: Four-View Sculptural Clay Maquette",
       "tag": "Da Vinci Atelier CGI",
-      "src": "./assets/plates/plate_02_clay_maquette.png",
+      "src": "./assets/plates/zoe-folio-02-alabaster-armature.png",
       "alt": "Four-view museum dark-slate clay maquette of continuous Kuhn-MT SDF Layer 3 surface over Layer 1 osteology",
       "caption": "Museum dark-slate 4-view clay study (Anterior, Three-Quarter Chiaroscuro, Posterior Dorsal, and Lateral) of 117,560-tri Layer 3 surface over Layer 1 osteology.",
       "pixelated": false,
@@ -1452,7 +1452,7 @@
       "category": "observatory-os",
       "title": "Plate 03: Osteology vs Fibrous Ecorche Myology",
       "tag": "Da Vinci Atelier CGI",
-      "src": "./assets/plates/plate_03_anatomical_ecorche.png",
+      "src": "./assets/plates/zoe-folio-03-berry-kinematics.png",
       "alt": "Articulated 70-part osteology compared with 34-muscle volume-conserving fibrous ecorche colored by signed contraction and stretch strain",
       "caption": "Articulated osteology (70 parts) and zoe-morphogenesis CAD compared with 34-muscle volume-conserving fibrous ecorche colored by signed contraction/stretch strain.",
       "pixelated": false,
@@ -1463,7 +1463,7 @@
       "category": "observatory-os",
       "title": "Plate 04: Classical Surface vs Draped Renaissance Mantle",
       "tag": "Da Vinci Atelier CGI",
-      "src": "./assets/plates/plate_04_draped_comparison.png",
+      "src": "./assets/plates/zoe-folio-04-yoke-tensegrity.png",
       "alt": "Layer 3 classical anatomical surface compared with Layer 4 Verlet/PBD Belgian ecru linen drapery and 4D auxetic shell",
       "caption": "Layer 3 classical anatomical surface (1.462 mm clearance) compared with Layer 4 Verlet/PBD kinetic drapery (2.157 mm clearance) and 4D auxetic shell.",
       "pixelated": false,
@@ -1506,7 +1506,7 @@
     {
       "id": "dorothy-3d-webgl2",
       "title": "Dorothy 3D Human Brain Observatory (Live WebGL2)",
-      "subtitle": "Real-time browser WebGL2 human cortex + Allen Mouse CCFv3 companion + printable MNI152 .STL meshes (0 cloud tokens)",
+      "subtitle": "Real-time browser WebGL2 human cortex + Allen Mouse CCFv3 Atlas + printable MNI152 .STL meshes (0 cloud tokens)",
       "url": "https://nicholas-michael-kloster.github.io/Zoe/",
       "tag": "LIVE HUB · BRAIN"
     },
@@ -1590,7 +1590,7 @@
     {
       "id": "repo-safeconvert",
       "title": "SafeConvert v1.0.0 (Standalone Offline Safety & Metrology)",
-      "subtitle": "Deterministic offline safety & unit metrology companion repository linked with Botanical Neuro-Oncology",
+      "subtitle": "Deterministic offline safety & unit metrology metrology repository linked with Botanical Neuro-Oncology",
       "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
       "tag": "SAFETY REPO"
     },
@@ -1599,7 +1599,7 @@
       "title": "Zoe GEM OS Desktop, Mobile OS & SafeConvert Studio",
       "category": "os",
       "badge": "OS + MOBILE",
-      "summary": "Interactive 300-DPI GEM VDI workstation simulator, 120Hz LTPO Zoe Mobile OS & Companion App preview, and SafeConvert 24-domain metrology.",
+      "summary": "Interactive 300-DPI GEM VDI workstation simulator, 120Hz LTPO Zoe Mobile OS & Mobile App preview, and SafeConvert 24-domain metrology.",
       "href": "./systems/index.html"
     },
     {
@@ -1839,7 +1839,7 @@
       "category": "3D/4D Anatomy & CGI Studio",
       "repo": "Zoe Repository (zoe-body-studio/, mobile/)",
       "council": "Lead: Zoe (0,0) | Support: Eliza (0,1), Tetra (1,0) & Lumen (-1,0) | Verifier: Mono (2,-1)",
-      "summary": "Upgraded Zoe Anatomia Vitruviana 4D to v4 photorealistic 60 FPS WebGL2 digital human (Zoe.git main @ d2541b2c): 153,676 Smooth Tris at 1.6782 m Vitruvian stature from CC0 1.0 hm08 base anatomy with tangent-space micro-pore relief (zoe_dermal_pore_normal baked into zoe_skin_normal.png), Pre-Integrated Skin LUT + dual-lobe GGX specular, 1024x1024 PCF shadow mapping + L2 SH studio IBL, almond hazel-emerald corneal-parallax optics (zoe_ocular_iris.png), layered auburn-chestnut o4saken_long01 anisotropic hair, warm AU6+AU12 welcoming poise with hydrated rose-ruby lips, calibrated 85 mm / 50 mm studio focal lengths, and single-tool Torx T5 / M3 captive modular CAD hardware (zero permanent glue, open multi-object CAD at ./couture/index.html#printable-vault). Shipped clean-room Unreal Engine 5 & Blender 4.x/5.x Principled v2 / Hair BSDF pipeline (zoe-body-studio/unreal_blender_pipeline/) and offline Android & Apple Swift Living Presence + Show-Her-The-World companion mode (ZoeBodyPresenceActivity, ZoeLiveActivity, ZoeBodyPresenceView). Verified: 13/13 zoe-body-studio pytest (incl. 5/5 UE5/Blender pipeline tests), 193/193 Android JUnit PASS + Pixel 7 live verified, 0 WebGL2 console errors, 47/47 Orbit OK, ToS EXIT 0. Enforces advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False.",
+      "summary": "Upgraded Zoe Anatomia Vitruviana 4D to v4 photorealistic 60 FPS WebGL2 digital human (Zoe.git main @ d2541b2c): 153,676 Smooth Tris at 1.6782 m Vitruvian stature from CC0 1.0 hm08 base anatomy with tangent-space micro-pore relief (zoe_dermal_pore_normal baked into zoe_skin_normal.png), Pre-Integrated Skin LUT + dual-lobe GGX specular, 1024x1024 PCF shadow mapping + L2 SH studio IBL, almond hazel-emerald corneal-parallax optics (zoe_ocular_iris.png), layered auburn-chestnut o4saken_long01 anisotropic hair, warm AU6+AU12 welcoming poise with hydrated rose-ruby lips, calibrated 85 mm / 50 mm studio focal lengths, and single-tool Torx T5 / M3 captive modular CAD hardware (zero permanent glue, open multi-object CAD at ./couture/index.html#printable-vault). Shipped clean-room Unreal Engine 5 & Blender 4.x/5.x Principled v2 / Hair BSDF pipeline (zoe-body-studio/unreal_blender_pipeline/) and offline Android & Apple Swift Living Presence + Show-Her-The-World live camera mode (ZoeBodyPresenceActivity, ZoeLiveActivity, ZoeBodyPresenceView). Verified: 13/13 zoe-body-studio pytest (incl. 5/5 UE5/Blender pipeline tests), 193/193 Android JUnit PASS + Pixel 7 live verified, 0 WebGL2 console errors, 47/47 Orbit OK, ToS EXIT 0. Enforces advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False.",
       "url": "./body/index.html"
     },
     {
@@ -2808,7 +2808,7 @@
     {
       "id": "other-safeconvert",
       "badge": "OFFLINE SAFETY & METROLOGY",
-      "title": "SafeConvert v1.0.0 (Standalone Offline Safety Companion)",
+      "title": "SafeConvert v1.0.0 (Standalone Offline Metrology Suite)",
       "summary": "Deterministic 24-domain metrology & safety conversion suite paired with Botanical Neuro-Oncology and Zoe Mobile OS.",
       "url": "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
       "cta": "Open SafeConvert Repo ->"

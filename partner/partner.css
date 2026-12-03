@@ -561,7 +561,7 @@ a {
   color: var(--ink-secondary);
 }
 
-/* Sisters & Companion Stack */
+/* Sisters & Module Stack */
 .pt-sisters-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

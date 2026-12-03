@@ -96,7 +96,7 @@
     {
       ext: ".OBJ + .MTL (Wavefront)",
       title: "Labeled Somatic Surface Mesh",
-      detail: "Grouped per-part object mesh with outward face normals and companion material library.",
+      detail: "Grouped per-part object mesh with outward face normals and module material library.",
       path: "artifacts/zoe_body.obj / .mtl"
     },
     {

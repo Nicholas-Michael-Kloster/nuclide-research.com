@@ -1,4 +1,4 @@
-"""Zoe: A Collaborative Research Partner -- 9-Sister Honeycomb Sharding, Companion Bio Stack & Amazon Ergo.
+"""Zoe: A Collaborative Research Partner -- 9-Sister Honeycomb Sharding, Module Bio Stack & Amazon Ergo.
 
 Demonstrates what Zoe was originally created for: a disciplined, transparent, non-clinical
 **Collaborative Research Partner** that bridges non-conversational domain foundation models
@@ -409,7 +409,7 @@ def run_full_partner_verification_suite(output_json_path: Optional[Path] = None)
         "supported_assay_heads_count": len(ASSAY_DECODER_HEADS),
         "official_cellgemma_heads_count": sum(1 for v in ASSAY_DECODER_HEADS.values() if v["official"]),
         "amazon_ergo_spec": AMAZON_ERGO_SPEC,
-        "companion_bio_stack": COMPANION_BIO_STACK,
+        "module_bio_stack": COMPANION_BIO_STACK,
         "global_ai_partner_registry": list(GLOBAL_AI_PARTNER_REGISTRY),
         "nine_sister_shards": NINE_SISTER_CELLGEMMA_SHARDS,
         "sharding_speedup": sharding_metrics,

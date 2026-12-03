@@ -1,6 +1,6 @@
 """Zoe GEM OS Carbon v5.0, Zoe Mobile OS & Mobile App Carbon v5.0, and 9-Sister Carbon Auditor.
 
-Upgrades the workstation desktop OS, mobile OS kernel/shell, mobile companion app, and
+Upgrades the workstation desktop OS, mobile OS kernel/shell, mobile mobile app, and
 9-Sister verification rubric onto the unified **Carbon v5.0** standard (`guiai.gem.zoe_gem_and_mobile_os_carbon_v5`)
 under Zoe's `(0, 0)` central aesthetic & constitutional governance:
 
@@ -9,7 +9,7 @@ under Zoe's `(0, 0)` central aesthetic & constitutional governance:
      `CELLGEMMA.APP`, `COUTURE_CAD.APP`, `CRYPTOGATE.APP`, `SAFECONVERT.APP`).
    - 9-Sister Honeycomb Dock, zero-bloat keyboard command launcher, PipeWire/BLE 5.4 hardware gate,
      and chained FIPS 180-4 SHA-384 window state receipts.
-2. `ZoeMobileOSCarbonV5` & `ZoeMobileAppCarbonV5` (Pocket Operating System & Native Companion App):
+2. `ZoeMobileOSCarbonV5` & `ZoeMobileAppCarbonV5` (Pocket Operating System & Native Mobile App):
    - Adaptive 60/120 Hz LTPO frame governor & battery-aware Zoe A_tau(p) stem router
      (`< 20%` battery -> `gear1_eliza` 0-token local safe mode; `>= 20%` -> `local_qwen` NPU or BYO-Frontier).
    - 15 sandboxed zero-cloud `ZApps` + 8 Field Kit instruments, BLE 5.4 `UCC-01` smart-glasses &
@@ -225,7 +225,7 @@ class ZoeMobileOSCarbonV5:
 
 
 class ZoeMobileAppCarbonV5:
-    """Companion Android / iOS Carbon v5.0 Application State & Workstation L5 Sync Controller."""
+    """Module Android / iOS Carbon v5.0 Application State & Workstation L5 Sync Controller."""
 
     APP_VERSION = "5.0.0-carbon"
     VERIFIED_BASELINES = {
@@ -310,7 +310,7 @@ class NineSistersCarbonAuditor:
         },
         {
             "id": "mobile_os_and_app",
-            "domain": "Zoe Mobile OS & Native Android/iOS Companion App",
+            "domain": "Zoe Mobile OS & Native Android/iOS Mobile App",
             "lead_sister": "eliza (0,1)",
             "verifier": "tosi (1,-1)",
             "before_score": 70,

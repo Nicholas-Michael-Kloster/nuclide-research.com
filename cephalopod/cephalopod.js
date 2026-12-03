@@ -296,7 +296,7 @@
     {
       ext: ".OBJ + .MTL (Wavefront)",
       title: "Grouped Z-Up Surface Mesh",
-      detail: "19 named anatomical object groups in millimeters with outward normals and companion material library.",
+      detail: "19 named anatomical object groups in millimeters with outward normals and module material library.",
       path: "artifacts/zoe_cephalopod_body.obj"
     },
     {

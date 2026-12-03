@@ -11,7 +11,7 @@
     "role_in_zoe_partner": "Ingests 100+ full biomedical/biomechanical papers, complete CellGemma + MechGemma residual perturbation tables, and Zoe A_tau(p) / Phi_4(p) uncertainty spectra in a single 1M-token pass to cross-examine pathway contradictions, propose wet-lab falsification experiments, and audit echo-chamber risk via Theorem 15.",
     "zoe_coupling": "Ergo reasoning branches are scored externally via Zoe Multi-Horizon Continuation A_tau^(h)(S) (Theorem 2), Cross-Vocabulary Spectral Distance D_K(p_CellGemma, p_Ergo) (Theorem 7), and Theorem 15 Exact Brier Disagreement so shared training-corpus bias is never mistaken for independent wet-lab replication."
   },
-  "companion_bio_stack": [
+  "module_bio_stack": [
     {
       "stage": "1. Baseline Single-Cell Interpretation",
       "model": "C2S-Scale (2B - 27B, Yale & Google Research)",

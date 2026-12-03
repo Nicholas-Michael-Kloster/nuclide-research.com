@@ -22,7 +22,7 @@
         "key": "zoe-eliza",
         "group": "Zoe Zero-Cloud (0 Cloud)",
         "badge": "OFFLINE <5 MS",
-        "title": "Gear-1 Deterministic Zoe-ELIZA Companion",
+        "title": "Gear-1 Deterministic Zoe-ELIZA Engine",
         "command": "ablation zoe --mode zoe-eliza --binary target.elf --offline",
         "provider": "Zoe Gear-1 ELIZA Engine (pure Python stdlib)",
         "cloud_tokens": "0 tokens (zero network, zero GPU required)",

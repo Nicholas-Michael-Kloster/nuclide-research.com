@@ -87,7 +87,7 @@ function stripPrivacyAllowlist(text, ext) {
 }
 
 test("all 4 seamless cinema video reels (MP4 + WebM + JPG posters) exist for sub-pages and are non-empty", () => {
-  const slugs = ["partner-lab", "oris-glasses", "dmanus-couture", "mobile-gemos"];
+  const slugs = ["folio-scriptorium", "folio-pergola-optics", "folio-vitruvian-berry", "folio-pergola-astrolabe"];
   for (const s of slugs) {
     const mp4 = path.join(REPO_ROOT, "assets", "video", `cinema-${s}.mp4`);
     const webm = path.join(REPO_ROOT, "assets", "video", `cinema-${s}.webm`);
@@ -98,7 +98,7 @@ test("all 4 seamless cinema video reels (MP4 + WebM + JPG posters) exist for sub
   }
 });
 
-test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster files stay removed and Zoe equation/floral assets exist", () => {
+test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster and cached uncanny files stay removed and Zoe equation/floral assets exist", () => {
   const mustBeAbsent = [
     "portfolio",
     "portfolio/index.html",
@@ -112,6 +112,14 @@ test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster files sta
     "assets/plates/portfolio-kc-research-bench.jpg",
     "assets/plates/nine-sisters-carbon-audit-scorecard.png",
     "assets/plates/kloster-nmk-master-equation-plate.png",
+    "assets/plates/partner-lab-researchers.jpg",
+    "assets/plates/systems-mobile-gemos-field.jpg",
+    "assets/plates/couture-glasses-courtyard-live.jpg",
+    "assets/plates/zoe-anatomia-photoreal-portrait.jpg",
+    "assets/plates/couture-look-02-dmanus-gauntlet.jpg",
+    "assets/plates/atelier-real-fitting-01.jpg",
+    "assets/plates/atelier-real-sculpture-02.jpg",
+    "assets/ari-fleuron-divider.svg",
     "partner/downloads/NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf",
     "partner/downloads/NICHOLAS_MICHAEL_KLOSTER_EQUATION.tex",
     "partner/downloads/KLOSTER-INFORMATION-GEOMETRY-AND-PHASE-TRANSITIONS.pdf",
@@ -128,7 +136,8 @@ test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster files sta
     "assets/floral-corner.svg",
     "assets/floral-arch-frame.svg",
     "assets/fleuron-botanical.svg",
-    "assets/ari-fleuron-divider.svg",
+    "assets/zoe-fleuron-divider.svg",
+    "assets/plates/zoe-folio-scriptorium.jpg",
     "partner/downloads/ZOE_MASTER_EQUATION.pdf",
     "assets/plates/zoe-master-equation-plate.png"
   ];
@@ -374,4 +383,19 @@ test("zero shop/index.html, PRICING_DESK.APP, dollar prices, or promotional 'fre
   }
 
   assert.equal(hits.length, 0, `Update #7 pricing/shop/free violations found:\n${hits.join("\n")}`);
+});
+
+test("zero 'companion' wording across HTML, CSS, JS, JSON, SVG, and XML files", () => {
+  const webExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml"]);
+  const files = walkRepoSourceFiles(REPO_ROOT).filter((f) => webExts.has(path.extname(f).toLowerCase()));
+  const hits = [];
+  for (const filePath of files) {
+    const rel = path.relative(REPO_ROOT, filePath);
+    const raw = fs.readFileSync(filePath, "utf8");
+    const m = raw.match(/\bcompanions?\b/i);
+    if (m) {
+      hits.push(`${rel}: matched ${JSON.stringify(m[0])}`);
+    }
+  }
+  assert.equal(hits.length, 0, `Forbidden 'companion' wording found:\n${hits.join("\n")}`);
 });

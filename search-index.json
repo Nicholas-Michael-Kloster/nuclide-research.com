@@ -39,7 +39,7 @@
     {
       "wing": "right",
       "title": "Dorothy 3D Human Brain Observatory & 9-Tab Neuro-Suite",
-      "sub": "Live WebGL2 human cortex + Allen Mouse CCFv3 companion + 9-tab PyQt6 workbench (386+ tests, strictly non-clinical)",
+      "sub": "Live WebGL2 human cortex + Allen Mouse CCFv3 Atlas + 9-tab PyQt6 workbench (386+ tests, strictly non-clinical)",
       "badge": "BRAIN + NEURO",
       "href": "https://nicholas-michael-kloster.github.io/Zoe/",
       "keywords": "dorothy 3d brain neuro-suite neurology ccfv3 mni152 botanical neuro-oncology"
@@ -654,7 +654,7 @@
     },
     {
       "wing": "left",
-      "title": "Eliza (None) -- Ultra-Light Offline Gear-1 & Safe-Mode Companion",
+      "title": "Eliza (None) -- Ultra-Light Offline Gear-1 & Safe-Mode Engine",
       "sub": "Zero-Wi-Fi, zero-cloud-token deterministic Gear-1 fallback, client-side integrity tools, and calm loopback resilience.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
