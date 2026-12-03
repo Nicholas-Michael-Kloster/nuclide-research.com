@@ -1131,6 +1131,48 @@ body[data-theme="nocturnal"] .hx-filter-bar {
   overflow-wrap: anywhere;
 }
 
+.hero-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.hero-lockup-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(179, 18, 55, 0.24));
+}
+
+.zoe-tech-details {
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--bg-card);
+  padding: 6px 12px;
+}
+
+.zoe-tech-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--teal);
+  cursor: pointer;
+}
+
+.zoe-tech-body {
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
 .hero-emblem-badge {
   display: inline-flex;
   align-items: center;
@@ -1314,10 +1356,14 @@ body[data-theme="nocturnal"] .ari-topo-plate-wrap {
 
 .zc-section-sub,
 .hx-cap-card p,
-.hx-tier-card p,
 .ari-folio-verse {
   max-width: 62ch;
   margin-inline: auto;
+}
+
+.hx-tier-card p {
+  max-width: 62ch;
+  margin-inline: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

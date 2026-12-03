@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/split-system.js
-   Zoe Single-Tier Symmetrical Global Navigation, Theme Sync & Directory Search
+   Hex-Rays Desktop & Mobile Navigation, Slide-Down Mobile Menu, Theme Sync & Directory
    Artistic & Aesthetic Direction: Zoe (0, 0) | 100% Vanilla JS | Strict CSP 'self'
    ========================================================================== */
 (function () {
@@ -11,7 +11,7 @@
   var NOCTURNAL_THEME_COLOR = "#0E1014";
 
   function detectRootPrefix() {
-    var script = document.currentScript || document.querySelector('script[src$="split-system.js"]');
+    var script = document.currentScript || document.querySelector('script[src*="split-system.js"]');
     var src = script ? (script.getAttribute("src") || "") : "";
     if (src.indexOf("../") === 0) {
       return "../";
@@ -21,14 +21,21 @@
 
   var ROOT = detectRootPrefix();
 
-  var PRIMARY_NAV_START = [
-    { slug: "capabilities", label: "Capabilities", href: "index.html#capabilities" },
-    { slug: "zoe-frontier", label: "Zoe Safety", href: "index.html#zoe-frontier" }
+  var DESKTOP_NAV_ITEMS = [
+    { slug: "capabilities", label: "What It Does", href: "index.html#capabilities" },
+    { slug: "zoe-frontier", label: "Zoe Safety", href: "index.html#zoe-frontier" },
+    { slug: "editions", label: "Pricing", href: "index.html#editions" },
+    { slug: "ablation", label: "Engine Specs", href: "ablation/index.html" },
+    { slug: "papers", label: "Papers", href: "index.html#papers" }
   ];
 
-  var PRIMARY_NAV_END = [
-    { slug: "editions", label: "Pricing", href: "index.html#editions" },
-    { slug: "buy", label: "Buy $500", href: "index.html#buy", isOther: true }
+  var MOBILE_NAV_ITEMS = [
+    { slug: "capabilities", label: "1. Here Is Everything Ablation Does", sub: "37+ ISAs, live module builder, any LLM & accessibility", href: "index.html#capabilities" },
+    { slug: "zoe-frontier", label: "2. Zoe Stability & Security Safety Net", sub: "Safety background, telemetry & constitutional bounds", href: "index.html#zoe-frontier" },
+    { slug: "editions", label: "3. Flat $500 One-Time Price", sub: "Keep forever, individuals & teams, updates included", href: "index.html#editions" },
+    { slug: "buy", label: "4. How to Buy Ablation ($500)", sub: "Static order workflow & offline verification", href: "index.html#buy" },
+    { slug: "ablation", label: "5. Full Engine Specs & 37+ ISAs", sub: "Interactive ISA matrix, module builder & headless CLI", href: "ablation/index.html" },
+    { slug: "papers", label: "6. Formal Papers & Equations", sub: "Autonomy A(S) (Mar 2026) & 21 formal theorems", href: "index.html#papers" }
   ];
 
   var DOWNLOADS_AND_HARDWARE_ITEMS = [
@@ -273,7 +280,7 @@
     return normalized;
   }
 
-  function mountCenteredNavigation() {
+  function mountHexRaysNavigation() {
     if (document.getElementById("nuclideSplitBar") || !document.body) {
       return;
     }
@@ -292,57 +299,48 @@
 
     var inner = makeEl("div", "ns-bar-inner");
 
-    // Primary Start Navigation: Downloads, GEM OS & Mobile, Maison Zoe CAD
-    var leftGroup = makeEl("div", "ns-wing ns-wing-left");
-    PRIMARY_NAV_START.forEach(function (item) {
+    // 1. Far-Left Brand Identity (Hex-Rays Brand Anchor)
+    var brandWrap = makeEl("div", "ns-brand-wrap");
+    var homeLink = makeEl("a", "ns-home-pill");
+    homeLink.href = ROOT + "index.html";
+    var emblemImg = makeEl("img", "ns-brand-emblem");
+    emblemImg.src = ROOT + "assets/zoe-gem.svg";
+    emblemImg.alt = "";
+    emblemImg.width = 24;
+    emblemImg.height = 24;
+    emblemImg.setAttribute("aria-hidden", "true");
+    homeLink.appendChild(emblemImg);
+    homeLink.appendChild(makeEl("span", "ns-brand-text", "ABLATION \u00B7 ZOE"));
+    if (activeSlug === "home") {
+      homeLink.classList.add("is-current");
+      homeLink.setAttribute("aria-current", "page");
+    }
+    brandWrap.appendChild(homeLink);
+
+    // 2. Center Horizontal Desktop Navigation Links + Directory Trigger
+    var desktopNav = makeEl("div", "ns-desktop-nav");
+    DESKTOP_NAV_ITEMS.forEach(function (item) {
       var a = makeEl("a", "ns-link", item.label);
       a.href = ROOT + item.href;
       if (item.slug === activeSlug) {
         a.classList.add("is-current");
         a.setAttribute("aria-current", "page");
       }
-      leftGroup.appendChild(a);
+      desktopNav.appendChild(a);
     });
 
-    // Centered Ablation + Zoe Hub + Directory Trigger
-    var centerHub = makeEl("div", "ns-center-hub");
-    var homeLink = makeEl("a", "ns-home-pill");
-    homeLink.href = ROOT + "index.html";
-    var emblemImg = makeEl("img", "ns-brand-emblem");
-    emblemImg.src = ROOT + "assets/zoe-gem.svg";
-    emblemImg.alt = "";
-    emblemImg.width = 22;
-    emblemImg.height = 22;
-    emblemImg.setAttribute("aria-hidden", "true");
-    homeLink.appendChild(emblemImg);
-    homeLink.appendChild(makeEl("span", "", "ABLATION \u00B7 ZOE"));
-    if (activeSlug === "home") {
-      homeLink.classList.add("is-current");
-      homeLink.setAttribute("aria-current", "page");
-    }
-    var mapBtn = makeEl("button", "ns-map-btn", "Menu");
+    var mapBtn = makeEl("button", "ns-map-btn", "Directory");
     mapBtn.type = "button";
     mapBtn.id = "nsOpenMapBtn";
     mapBtn.setAttribute("aria-expanded", "false");
     mapBtn.setAttribute("aria-controls", "nuclideSplitDrawer");
-    mapBtn.setAttribute("aria-label", "Open site navigation directory");
+    mapBtn.setAttribute("aria-label", "Open searchable directory of all pages");
+    desktopNav.appendChild(mapBtn);
 
-    centerHub.appendChild(homeLink);
-    centerHub.appendChild(mapBtn);
+    // 3. Right Actions: Theme Toggle + Buy $500 CTA + Mobile Hamburger Button
+    var actionsWrap = makeEl("div", "ns-actions-wrap");
 
-    // Primary End Navigation: Research, Other Stuff + Theme Toggle
-    var rightGroup = makeEl("div", "ns-wing ns-wing-right");
-    PRIMARY_NAV_END.forEach(function (item) {
-      var a = makeEl("a", item.isOther ? "ns-link ns-other-link" : "ns-link", item.label);
-      a.href = ROOT + item.href;
-      if (item.slug === activeSlug) {
-        a.classList.add("is-current");
-        a.setAttribute("aria-current", "page");
-      }
-      rightGroup.appendChild(a);
-    });
-
-    var barThemeBtn = makeEl("button", "ns-theme-toggle", currentTheme === "nocturnal" ? "Vellum" : "Velvet");
+    var barThemeBtn = makeEl("button", "ns-theme-toggle ns-desktop-only", currentTheme === "nocturnal" ? "Vellum" : "Velvet");
     barThemeBtn.type = "button";
     barThemeBtn.setAttribute("data-theme-toggle", "true");
     barThemeBtn.setAttribute("data-theme-bound", "1");
@@ -355,14 +353,78 @@
       var cur = document.body ? document.body.getAttribute("data-theme") : "vellum";
       setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
     });
-    rightGroup.appendChild(barThemeBtn);
 
-    inner.appendChild(leftGroup);
-    inner.appendChild(centerHub);
-    inner.appendChild(rightGroup);
+    var buyCta = makeEl("a", "ns-buy-cta", "Buy $500");
+    buyCta.href = ROOT + "index.html#buy";
+
+    var mobileMenuBtn = makeEl("button", "ns-hamburger-btn");
+    mobileMenuBtn.type = "button";
+    mobileMenuBtn.id = "nsMobileMenuBtn";
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+    mobileMenuBtn.setAttribute("aria-controls", "nsMobileMenuPanel");
+    mobileMenuBtn.setAttribute("aria-label", "Open navigation menu");
+    var bars = makeEl("span", "ns-hamburger-bars");
+    bars.setAttribute("aria-hidden", "true");
+    bars.appendChild(makeEl("span", ""));
+    bars.appendChild(makeEl("span", ""));
+    bars.appendChild(makeEl("span", ""));
+    var menuLabel = makeEl("span", "ns-hamburger-label", "Menu");
+    mobileMenuBtn.appendChild(bars);
+    mobileMenuBtn.appendChild(menuLabel);
+
+    actionsWrap.appendChild(barThemeBtn);
+    actionsWrap.appendChild(buyCta);
+    actionsWrap.appendChild(mobileMenuBtn);
+
+    inner.appendChild(brandWrap);
+    inner.appendChild(desktopNav);
+    inner.appendChild(actionsWrap);
     navBar.appendChild(inner);
 
-    // Global Directory & Search Modal
+    // 4. Hex-Rays Slide-Down Mobile Navigation Sheet
+    var mobilePanel = makeEl("div", "ns-mobile-panel");
+    mobilePanel.id = "nsMobileMenuPanel";
+    mobilePanel.hidden = true;
+    mobilePanel.setAttribute("aria-label", "Mobile navigation menu");
+
+    var mobileList = makeEl("div", "ns-mobile-list");
+    MOBILE_NAV_ITEMS.forEach(function (item) {
+      var mLink = makeEl("a", "ns-mobile-item");
+      mLink.href = ROOT + item.href;
+      if (item.slug === activeSlug) {
+        mLink.classList.add("is-current");
+      }
+      mLink.appendChild(makeEl("strong", "", item.label));
+      mLink.appendChild(makeEl("span", "", item.sub));
+      mLink.addEventListener("click", closeMobileMenu);
+      mobileList.appendChild(mLink);
+    });
+    mobilePanel.appendChild(mobileList);
+
+    var mobileUtils = makeEl("div", "ns-mobile-utils");
+    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "All 17 Pages & Search");
+    mobileDirBtn.type = "button";
+    mobileDirBtn.addEventListener("click", function () {
+      closeMobileMenu();
+      openDrawer();
+    });
+
+    var mobileThemeBtn = makeEl("button", "ns-mobile-util-btn", currentTheme === "nocturnal" ? "Vellum" : "Velvet");
+    mobileThemeBtn.type = "button";
+    mobileThemeBtn.setAttribute("data-theme-toggle", "true");
+    mobileThemeBtn.setAttribute("data-theme-bound", "1");
+    mobileThemeBtn.setAttribute("aria-pressed", currentTheme === "nocturnal" ? "true" : "false");
+    mobileThemeBtn.addEventListener("click", function () {
+      var cur = document.body ? document.body.getAttribute("data-theme") : "vellum";
+      setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
+    });
+
+    mobileUtils.appendChild(mobileDirBtn);
+    mobileUtils.appendChild(mobileThemeBtn);
+    mobilePanel.appendChild(mobileUtils);
+    navBar.appendChild(mobilePanel);
+
+    // 5. Global Searchable Directory Modal
     var backdrop = makeEl("div", "ns-drawer-backdrop");
     backdrop.id = "nuclideSplitDrawer";
     backdrop.hidden = true;
@@ -380,7 +442,7 @@
     var searchIn = makeEl("input", "ns-drawer-search");
     searchIn.type = "search";
     searchIn.id = "nsDrawerSearch";
-    searchIn.placeholder = "Search Ablation, $500 perpetual license, Zoe safety, custom modules, or papers...";
+    searchIn.placeholder = "Search Ablation, $500 license, Zoe safety, custom modules, or papers...";
     searchIn.setAttribute("aria-label", "Search Ablation and Zoe Safety pages");
 
     var closeBtn = makeEl("button", "ns-drawer-close", "Close [Esc]");
@@ -401,7 +463,7 @@
     var colR = makeEl("div", "ns-col");
     colR.appendChild(makeEl("p", "ns-col-kicker", "Formal Papers & Research Archive"));
     colR.appendChild(makeEl("h3", "ns-col-heading", "Kloster Equations, Proofs & Archives"));
-    colR.appendChild(makeEl("p", "ns-col-lead", "Autonomy A(S) March 2026 paper, 21 Theorems, 17 Proofs, and historical archives."));
+    colR.appendChild(makeEl("p", "ns-col-lead", "Autonomy A(S) March 2026 paper, 21 Theorems, 17 Proofs, and open research archives."));
     var listR = makeEl("div", "ns-card-list");
     colR.appendChild(listR);
 
@@ -412,8 +474,7 @@
     backdrop.appendChild(dialog);
 
     function isDownloadsEntry(href) {
-      return /^(systems|couture|dmanus5|body|atelier|morphogenesis|cephalopod)\//.test(href || "") ||
-        /zoe-frontier-os|zoe-gentle-arm|zoe-gentle-stride|zoe-jewelry-case|zoe-smart-textiles|zoe-creative-6pack/i.test(href || "");
+      return /^(ablation|systems|couture|dmanus5|body|atelier|morphogenesis|cephalopod)\//.test(href || "");
     }
 
     function renderDirectory(filterText) {
@@ -463,7 +524,26 @@
       }
     }
 
+    function openMobileMenu() {
+      closeDrawer();
+      mobilePanel.hidden = false;
+      mobileMenuBtn.classList.add("is-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "true");
+      mobileMenuBtn.setAttribute("aria-label", "Close navigation menu");
+      menuLabel.textContent = "Close";
+    }
+
+    function closeMobileMenu() {
+      if (mobilePanel.hidden) return;
+      mobilePanel.hidden = true;
+      mobileMenuBtn.classList.remove("is-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      mobileMenuBtn.setAttribute("aria-label", "Open navigation menu");
+      menuLabel.textContent = "Menu";
+    }
+
     function openDrawer() {
+      closeMobileMenu();
       loadSearchIndex();
       renderDirectory(searchIn.value);
       backdrop.hidden = false;
@@ -476,6 +556,10 @@
       mapBtn.setAttribute("aria-expanded", "false");
     }
 
+    mobileMenuBtn.addEventListener("click", function () {
+      if (mobilePanel.hidden) openMobileMenu(); else closeMobileMenu();
+    });
+    buyCta.addEventListener("click", closeMobileMenu);
     mapBtn.addEventListener("click", function () {
       if (backdrop.hidden) openDrawer(); else closeDrawer();
     });
@@ -487,7 +571,15 @@
       renderDirectory(searchIn.value);
     });
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && !backdrop.hidden) closeDrawer();
+      if (ev.key === "Escape") {
+        if (!mobilePanel.hidden) closeMobileMenu();
+        if (!backdrop.hidden) closeDrawer();
+      }
+    });
+    document.addEventListener("click", function (ev) {
+      if (!mobilePanel.hidden && !navBar.contains(ev.target)) {
+        closeMobileMenu();
+      }
     });
 
     window.addEventListener("zoe-theme-change", function (ev) {
@@ -516,8 +608,8 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountCenteredNavigation);
+    document.addEventListener("DOMContentLoaded", mountHexRaysNavigation);
   } else {
-    mountCenteredNavigation();
+    mountHexRaysNavigation();
   }
 })();
