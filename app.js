@@ -906,6 +906,30 @@
         "url": "./morphogenesis/index.html"
       },
       {
+        "id": "atelier-cgi",
+        "category": "atelier-cgi",
+        "title": "Da Vinci 4-Layer Ecorche-to-Drapery CGI Studio",
+        "repo": "Nicholas-Michael-Kloster/Zoe (zoe-atelier-cgi/)",
+        "commit": "7515f433",
+        "status": "76/76 Pytest PASS · 4-Layer Watertight & Collision Verified",
+        "summary": "Procedural Renaissance anatomical-to-garment CGI sculpting studio anchored 1:1 in millimeters to zoe-morphogenesis/v1 and Dorothy MNI152 bounds: Layer 1 osteology (70 watertight parts), Layer 2 fibrous volume-conserving myology (34 muscles, max_vol_err 0.00678), Layer 3 continuous Kuhn-MT SDF classical envelope (117,560 tris, 1.462 mm min clearance), and Layer 4 Verlet/PBD Belgian ecru linen drapery (2,464 verts, 2.157 mm min clearance) with glTF 2.0, GLB, OpenUSD USDA, OBJ/MTL, STL, and Blender 4.x Python exports.",
+        "metrics": [
+          {
+            "label": "4-Layer Geometry & Clearance",
+            "value": "70 L1 parts, 34 L2 muscles (max_vol_err 0.00678), 117,560-tri L3 (1.462 mm), 2,464-vert L4 drape (2.157 mm)"
+          },
+          {
+            "label": "Multi-Format & WebGL2",
+            "value": "glTF 2.0 / GLB / OpenUSD USDA / OBJ / STL / Blender 4.x .py + Zero-CDN WebGL2 showroom (HTTP & file://)"
+          },
+          {
+            "label": "Verification & CNSA 2.0",
+            "value": "76/76 pytest PASS (incl. 30/30 Gate 2 challenger & Playwright E2E), 47/47 Orbit OK, ToS exit 0, SHA-384 8d562082..."
+          }
+        ],
+        "url": "./atelier/index.html"
+      },
+      {
         "id": "unified-defense-pillar",
         "category": "defense",
         "title": "Unified Defensive Security Service (zoe defense · :8778)",
@@ -1275,6 +1299,61 @@
         "caption": "Canonical 9-Sister flat-topped hexagonal roster with bespoke signets, color palettes, and proprietary offline profiles.",
         "pixelated": false,
         "url": "./sisters/index.html"
+      },
+      {
+        "id": "plate-atelier-01",
+        "category": "observatory-os",
+        "title": "Plate 01: Da Vinci Sepia & Sanguine Chalk Study",
+        "tag": "Da Vinci Atelier CGI",
+        "src": "./assets/plates/plate_01_davinci_sepia_chalk.png",
+        "alt": "Aged vellum 8-head Vitruvian anatomical study with sepia contour hatching, sanguine ecorche cutaway, and COM plumb-line",
+        "caption": "Aged vellum 8-head Vitruvian study with circle and square geometry, COM plumb-line, sepia contour hatching, and sanguine Layer 2 ecorche cutaway.",
+        "pixelated": false,
+        "url": "./atelier/index.html"
+      },
+      {
+        "id": "plate-atelier-02",
+        "category": "observatory-os",
+        "title": "Plate 02: Four-View Sculptural Clay Maquette",
+        "tag": "Da Vinci Atelier CGI",
+        "src": "./assets/plates/plate_02_clay_maquette.png",
+        "alt": "Four-view museum dark-slate clay maquette of continuous Kuhn-MT SDF Layer 3 surface over Layer 1 osteology",
+        "caption": "Museum dark-slate 4-view clay study (Anterior, Three-Quarter Chiaroscuro, Posterior Dorsal, and Lateral) of 117,560-tri Layer 3 surface over Layer 1 osteology.",
+        "pixelated": false,
+        "url": "./atelier/index.html"
+      },
+      {
+        "id": "plate-atelier-03",
+        "category": "observatory-os",
+        "title": "Plate 03: Osteology vs Fibrous Ecorche Myology",
+        "tag": "Da Vinci Atelier CGI",
+        "src": "./assets/plates/plate_03_anatomical_ecorche.png",
+        "alt": "Articulated 70-part osteology compared with 34-muscle volume-conserving fibrous ecorche colored by signed contraction and stretch strain",
+        "caption": "Articulated osteology (70 parts) and zoe-morphogenesis CAD compared with 34-muscle volume-conserving fibrous ecorche colored by signed contraction/stretch strain.",
+        "pixelated": false,
+        "url": "./atelier/index.html"
+      },
+      {
+        "id": "plate-atelier-04",
+        "category": "observatory-os",
+        "title": "Plate 04: Classical Surface vs Draped Renaissance Mantle",
+        "tag": "Da Vinci Atelier CGI",
+        "src": "./assets/plates/plate_04_draped_comparison.png",
+        "alt": "Layer 3 classical anatomical surface compared with Layer 4 Verlet/PBD Belgian ecru linen drapery and 4D auxetic shell",
+        "caption": "Layer 3 classical anatomical surface (1.462 mm clearance) compared with Layer 4 Verlet/PBD kinetic drapery (2.157 mm clearance) and 4D auxetic shell.",
+        "pixelated": false,
+        "url": "./atelier/index.html"
+      },
+      {
+        "id": "plate-atelier-overview",
+        "category": "atelier",
+        "title": "Plate 05: Gemma (0, -1) 4-Layer Architecture Overview",
+        "tag": "Da Vinci Atelier CGI",
+        "src": "./assets/plates/zoe_atelier_overview.svg",
+        "alt": "Vector architecture schematic mapping zoe-morphogenesis CAD through Layers 1 to 4, 9-Sister Council roles, and constitutional invariants",
+        "caption": "Vector architecture diagram mapping zoe-morphogenesis CAD through Layers 1..4, 9-Sister Honeycomb Council roles, and constitutional invariants.",
+        "pixelated": false,
+        "url": "./atelier/index.html"
       }
     ],
     "active_tracks": [
@@ -1300,6 +1379,15 @@
         "description": "High-fashion avant-garde 3D/4D editorial lookbook uniting industrial Ti-6Al-4V metalwork, D'Manus-5 kinetic gauntlet, Zoe Anatomia 4D, and Medical/Biomechanical Research Contributions.",
         "desc": "Maison Zoe Collection 01 ($1,450 - $48,000): 9 watertight modular titanium human-anatomy & haute-couture editions with Single-Tool Torx T5/M3 repairability, live 3D showroom configurator, and licensed DMLS CAD.",
         "badge": "MAISON ZOE · $1,450 - $48,000"
+      },
+      {
+        "name": "Da Vinci 4-Layer Ecorche-to-Drapery Showroom",
+        "title": "Da Vinci 4-Layer Ecorche-to-Drapery Showroom",
+        "subtitle": "Interactive Zero-CDN WebGL2 4-Layer Studio (70 Osteology Parts, 34 Muscles, 117,560-Tri Kuhn-MT Surface, Verlet/PBD Linen Drapery) with Licensed CAD via Shop",
+        "url": "./atelier/index.html",
+        "category": "3D/4D Anatomical CGI",
+        "tag": "Interactive WebGL2 Showroom",
+        "badge": "WEBGL2 4-LAYER SHOWROOM"
       },
       {
         "title": "Glass-Box Storefront & On-Site Cart",
@@ -1382,6 +1470,16 @@
       }
     ],
     "releases": [
+      {
+        "date": "2026-12-03",
+        "commit": "7515f433",
+        "title": "Da Vinci 4-Layer Ecorche-to-Drapery CGI Studio & Zero-CDN WebGL2 Showroom",
+        "category": "3D/4D CGI & Anatomy",
+        "repo": "Zoe.git (zoe-atelier-cgi)",
+        "council": "Lead: Tetra (1,0) | Support: Zoe (0,0) & Gemma (0,-1) | Verifier: Mono (2,-1)",
+        "summary": "Shipped the 4-layer Da Vinci Ecorche-to-Drapery CGI Studio (Zoe.git main @ 7515f433) anchored 1:1 in mm to zoe-morphogenesis CAD and Dorothy MNI152 bounds: 70 watertight Layer 1 osteology parts (14,532 tris, 7,466 verts), 34 Layer 2 fibrous volume-conserving muscles (max_vol_err: 0.00678, directional load lag 183.36 mm L2), 117,560-tri continuous Kuhn-MT SDF Layer 3 classical surface envelope (1.462 mm min clearance), and 2,464-vert Verlet/PBD Belgian ecru linen Layer 4 drapery (2.157 mm min clearance). Exports glTF 2.0, GLB, OpenUSD USDA, OBJ/MTL, binary STL, and Blender 4.x Python scripts; live WebGL2 showroom hosted at ./atelier/index.html with licensed CAD acquisition via ./shop/index.html#checkout. Verified: 76/76 pytest PASS (incl. 30/30 Gate 2 empirical challenger & Playwright HTTP/file:// E2E), 47/47 Orbit SHA-256 OK, ToS EXIT 0, CNSA 2.0 SHA-384 8d562082... (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+        "url": "./atelier/index.html"
+      },
       {
         "date": "2026-12-03",
         "category": "Maison Zoe & Sovereign Commerce",
