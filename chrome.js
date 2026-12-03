@@ -34,9 +34,9 @@
     );
     var labelEl = btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
     if (labelEl) {
-      labelEl.textContent = isNocturnal ? "Daylight" : "Ruby Night";
+      labelEl.textContent = isNocturnal ? "Light" : "Dark";
     } else if (btn.hasAttribute("data-theme-toggle")) {
-      btn.textContent = isNocturnal ? "Daylight" : "Ruby Night";
+      btn.textContent = isNocturnal ? "Light" : "Dark";
     }
   }
 
@@ -47,7 +47,7 @@
     }
     var label = document.getElementById("themeToggleLabel");
     if (label) {
-      label.textContent = normalized === "nocturnal" ? "Daylight" : "Ruby Night";
+      label.textContent = normalized === "nocturnal" ? "Light" : "Dark";
     }
     var allToggles = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < allToggles.length; i += 1) {

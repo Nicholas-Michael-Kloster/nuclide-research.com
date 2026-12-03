@@ -6,109 +6,110 @@
    ========================================================================== */
 
 :root {
-  /* Rich Living Color: Illuminated Botanical Vellum & Copperplate Palette (Default Light) */
-  --bg-page: #FDF6E4;
-  --bg-page-alt: #F7EBD0;
-  --bg-card: #FFFDF6;
-  --bg-card-elev: #FFFDF9;
+  /* Daylight Gallery Paper (Clean Swiss Architectural Light Theme) */
+  --bg-page: #F7F6F3;
+  --bg-page-alt: #EFECE6;
+  --bg-card: #FFFFFF;
+  --bg-card-elev: #F4F2ED;
   --bg-floral-emerald: #0F5C43;
-  --bg-velvet: #160912;
-  --bg-velvet-deep: #0D050A;
+  --bg-velvet: #111116;
+  --bg-velvet-deep: #0B0B0F;
 
-  --ink: #1B1016;
-  --ink-soft: #2A1922;
-  --ink-muted: #4A313D;
-  --ink-velvet: #FAF3F5;
-  --ink-velvet-soft: #EFE1E6;
-  --ink-velvet-muted: #E2CED6;
+  --ink: #141318;
+  --ink-soft: #45424F;
+  --ink-muted: #686374;
+  --ink-velvet: #F3F2F6;
+  --ink-velvet-soft: #B6B2C0;
+  --ink-velvet-muted: #888395;
 
-  /* Hand-Colored Copperplate, Botanical & Jewel Pigments (WCAG AAA >= 7:1 text) */
-  --ruby: #9E0E2F;
-  --ruby-bright: #D1232A;
-  --vermilion: #D1232A;
-  --rose: #9E194B;
-  --orchid: #6D2294;
-  --gold: #B57C14;
-  --gold-bright: #E5A92A;
-  --emerald: #105C3D;
-  --mint: #105C3D;
-  --teal: #0C5061;
-  --aqua: #0C5061;
-  --accent: #9E0E2F;
+  /* Restrained Functional Jewel Accents (WCAG AA/AAA) */
+  --ruby: #BE123C;
+  --ruby-bright: #E11D48;
+  --vermilion: #BE123C;
+  --rose: #9F1239;
+  --orchid: #7E22CE;
+  --gold: #B45309;
+  --gold-bright: #D97706;
+  --emerald: #0F766E;
+  --mint: #0F766E;
+  --teal: #0F766E;
+  --aqua: #0F766E;
+  --accent: #BE123C;
 
-  /* Symmetrical Double-Rule Hairlines (Vermilion + Burnished Gold) */
-  --rule: rgba(181, 124, 20, 0.36);
-  --rule-ruby: rgba(209, 35, 42, 0.42);
-  --rule-soft: rgba(181, 124, 20, 0.20);
-  --rule-velvet: rgba(229, 169, 42, 0.32);
+  /* Whisper-Quiet 1px Architectural Hairlines (Zero Double-Frame Clutter) */
+  --rule: rgba(20, 19, 26, 0.10);
+  --rule-ruby: rgba(190, 18, 60, 0.24);
+  --rule-soft: rgba(20, 19, 26, 0.06);
+  --rule-velvet: rgba(255, 255, 255, 0.09);
 
   /* Dynamic Aura Accent */
-  --aura-tint: rgba(179, 18, 55, 0.12);
-  --aura-border: #B31237;
+  --aura-tint: rgba(225, 29, 72, 0.08);
+  --aura-border: rgba(225, 29, 72, 0.32);
 
-  /* Fine-Press Typography (Zero External CDNs) */
-  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "URW Palladio L", Georgia, serif;
-  --font-sans: "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "IBM Plex Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Swiss / IBM Carbon Typography Stack (Zero External CDNs) */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
 
+  /* Architectural Radius Scale (Zero 999px Bubble-Gum Pills) */
   --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-pill: 999px;
-  --shadow-folio: 0 18px 44px rgba(27, 16, 22, 0.10);
-  --shadow-velvet: 0 24px 60px rgba(13, 5, 10, 0.38);
-  --max-w: 1180px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 6px;
+  --shadow-folio: 0 1px 3px rgba(15, 14, 20, 0.06), 0 8px 24px rgba(15, 14, 20, 0.04);
+  --shadow-velvet: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.32);
+  --max-w: 1240px;
 
-  /* Sub-page Compatibility Tokens (Illuminated Vellum Default) */
+  /* Sub-page Compatibility Tokens */
   --ivory-border: var(--rule);
   --ivory-card: var(--bg-card);
   --ivory-bg: var(--bg-page-alt);
   --ruby-border: var(--rule-ruby);
   --ink-dark: var(--ink);
   --ink-dark-muted: var(--ink-muted);
-  --bg-void: #0D050A;
-  --surface: rgba(27, 16, 22, 0.04);
-  --surface-strong: rgba(27, 16, 22, 0.08);
+  --bg-void: #0B0B0F;
+  --surface: rgba(20, 19, 26, 0.03);
+  --surface-strong: rgba(20, 19, 26, 0.06);
   --border: var(--rule);
-  --border-strong: rgba(181, 124, 20, 0.62);
+  --border-strong: rgba(20, 19, 26, 0.18);
 }
 
-/* Optional 1-Click Nocturnal Velvet Theme */
+/* Default Nocturnal Theme: IBM Carbon Gray-100 Warm Obsidian + Restrained Ruby/Teal */
 body[data-theme="nocturnal"] {
-  --bg-page: #140810;
-  --bg-page-alt: #1E0E18;
-  --bg-card: #1E0E18;
-  --bg-card-elev: #271320;
-  --ink: #FAF3F5;
-  --ink-soft: #EFE1E6;
-  --ink-muted: #E2CED6;
-  --ruby: #FF6B84;
-  --ruby-bright: #FF8599;
-  --vermilion: #EA3B42;
-  --rose: #F9A8D4;
+  --bg-page: #0B0B0F;
+  --bg-page-alt: #111117;
+  --bg-card: #15151D;
+  --bg-card-elev: #1C1C26;
+  --ink: #F3F2F6;
+  --ink-soft: #B5B1BF;
+  --ink-muted: #868193;
+  --ruby: #FB7185;
+  --ruby-bright: #F43F5E;
+  --vermilion: #E11D48;
+  --rose: #FDA4AF;
   --orchid: #D8B4FE;
-  --gold: #F2BE46;
-  --gold-bright: #F8CC30;
-  --teal: #5CE1E6;
-  --emerald: #7CF5B5;
-  --accent: #F8CC30;
-  --rule: rgba(229, 169, 42, 0.34);
-  --rule-ruby: rgba(244, 63, 94, 0.42);
-  --rule-soft: rgba(253, 246, 228, 0.12);
-  --shadow-folio: 0 22px 54px rgba(0, 0, 0, 0.52);
+  --gold: #FBBF24;
+  --gold-bright: #FCD34D;
+  --teal: #2DD4BF;
+  --emerald: #34D399;
+  --accent: #F43F5E;
+  --rule: rgba(255, 255, 255, 0.08);
+  --rule-ruby: rgba(244, 63, 94, 0.28);
+  --rule-soft: rgba(255, 255, 255, 0.05);
+  --shadow-folio: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 32px rgba(0, 0, 0, 0.28);
 
-  /* Sub-page Compatibility Tokens (Nocturnal Velvet Overrides) */
+  /* Sub-page Compatibility Tokens (Nocturnal Carbon Overrides) */
   --ivory-border: var(--rule);
   --ivory-card: var(--bg-card);
   --ivory-bg: var(--bg-page-alt);
   --ruby-border: var(--rule-ruby);
   --ink-dark: var(--ink);
   --ink-dark-muted: var(--ink-muted);
-  --bg-void: #0D050A;
-  --surface: rgba(253, 246, 228, 0.04);
-  --surface-strong: rgba(253, 246, 228, 0.08);
+  --bg-void: #08080B;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-strong: rgba(255, 255, 255, 0.06);
   --border: var(--rule);
-  --border-strong: rgba(229, 169, 42, 0.48);
+  --border-strong: rgba(255, 255, 255, 0.16);
 }
 
 /* Interactive Palette Swatches */
@@ -391,58 +392,51 @@ body[data-theme="nocturnal"] [tabindex]:focus-visible,
 .btn-pill { padding: 10px 22px; }
 
 .btn-ruby {
-  background: linear-gradient(135deg, #BF2147 0%, #8E1533 100%);
-  color: #FFF9FA;
-  border-color: rgba(228, 185, 86, 0.45);
-  box-shadow: 0 8px 24px rgba(166, 28, 60, 0.26);
+  background: #E11D48;
+  color: #FFFFFF;
+  border-color: #E11D48;
+  box-shadow: none;
 }
-.btn-ruby:hover { box-shadow: 0 12px 30px rgba(166, 28, 60, 0.38); filter: brightness(1.06); }
+.btn-ruby:hover { background: #BE123C; border-color: #BE123C; color: #FFFFFF; }
 
 .btn-folio {
-  background: var(--bg-card);
+  background: var(--surface);
   color: var(--ink);
-  border-color: var(--rule);
+  border-color: var(--border-strong);
 }
-.btn-folio:hover { border-color: var(--ruby); color: var(--ruby); background: var(--bg-card-elev); }
+.btn-folio:hover { border-color: var(--ink-muted); color: var(--ink); background: var(--surface-strong); }
 
 .btn-teal-folio {
-  background: color-mix(in srgb, var(--teal) 12%, transparent);
+  background: rgba(20, 184, 166, 0.10);
   color: var(--teal);
-  border-color: color-mix(in srgb, var(--teal) 38%, transparent);
+  border-color: rgba(45, 212, 191, 0.28);
 }
-.btn-teal-folio:hover { background: var(--teal); color: #fff; }
-body[data-theme="nocturnal"] .btn-teal-folio:hover { color: #0B1417; }
+.btn-teal-folio:hover { background: rgba(20, 184, 166, 0.18); color: var(--ink); }
+body[data-theme="nocturnal"] .btn-teal-folio:hover { color: #FFFFFF; }
 
 .btn-gold-velvet {
-  background: rgba(228, 185, 86, 0.14);
-  color: #F8DE94;
-  border-color: rgba(228, 185, 86, 0.45);
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
 }
-.btn-gold-velvet:hover { background: rgba(228, 185, 86, 0.24); color: #fff; }
+.btn-gold-velvet:hover { background: var(--surface-strong); color: var(--ink); }
 
 /* ==========================================================================
-   FRONTISPIECE HERO - SYMMETRICAL ILLUMINATED ARCH TRIPTYCH & FLORAL MAXIMALISM
+   ARCHITECTURAL HERO & PANEL SURFACES (SWISS / IBM CARBON GRID)
    ========================================================================== */
 .folio-hero {
-  padding: 32px 0 46px;
-  background:
-    radial-gradient(ellipse 84% 62% at 50% 26%, var(--aura-tint), transparent 68%),
-    radial-gradient(circle at 12% 18%, rgba(20, 107, 72, 0.08), transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(201, 54, 103, 0.08), transparent 42%),
-    var(--bg-page);
+  padding: 40px 0 48px;
+  background: var(--bg-page);
 }
 
 .folio-plate,
 .folio-floral-frame {
   position: relative;
-  padding: 36px 40px 40px;
-  border-radius: var(--radius-md);
+  padding: 36px 40px;
+  border-radius: var(--radius-lg);
   background: var(--bg-card);
-  border: 2px solid var(--vermilion);
-  box-shadow:
-    inset 0 0 0 5px var(--bg-card),
-    inset 0 0 0 6.5px var(--gold),
-    var(--shadow-folio);
+  border: 1px solid var(--rule);
+  box-shadow: none;
 }
 .folio-plate-serene {
   padding: 32px 38px 38px;

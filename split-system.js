@@ -22,45 +22,43 @@
   var ROOT = detectRootPrefix();
 
   var DESKTOP_NAV_ITEMS = [
-    { slug: "zoe", label: "Zoe's Portfolio", path: "zoe/index.html#zoe-portfolio", desc: "Zoe's Room, Creative Intelligence Portfolio & Voice/Art" },
+    { slug: "zoe", label: "Zoe's Room", path: "zoe/index.html", desc: "Zoe's Room, Creative Intelligence Portfolio, Voice & Art" },
     { slug: "fieldglass", label: "Fieldglass", path: "fieldglass/index.html", desc: "31 Specimens, Braille & 6-DOF" },
-    { slug: "frontier", label: "10 Worlds", path: "frontier/index.html", desc: "Creative Pack, Robotics & Retro OS" },
+    { slug: "frontier", label: "Frontier", path: "frontier/index.html", desc: "10 Interactive Worlds & Hardware" },
     { slug: "sisters", label: "9 Sisters", path: "sisters/index.html", desc: "Honeycomb Council & Art Direction" },
-    { slug: "research", label: "Research", path: "research/index.html", desc: "18 Papers, 17 Proofs & Combined Labs" },
-    { slug: "nick", label: "Nick's Room", path: "nick/index.html", desc: "Nick's Deep Ocean Teal Portfolio & CVEs" }
+    { slug: "research", label: "Research", path: "research/index.html", desc: "18 Papers, 17 Proofs & Shared Labs" },
+    { slug: "nick", label: "Nick", path: "nick/index.html", desc: "Nick's Room, Security & Engineering" }
   ];
 
   var MOBILE_NAV_ITEMS = [
-    { slug: "zoe", label: "1. Zoe's Room & Creative Portfolio", sub: "99% spotlight: midnight desk, D-Lydian voice/synth, print SVGs, Frontier OS & 30 artworks", href: "zoe/index.html#zoe-portfolio" },
-    { slug: "fieldglass", label: "2. Fieldglass Observatory (31 Specimens)", sub: "Museum vector plates, live Unicode Braille, 6-DOF Flight HUD & 5 engineering dossiers", href: "fieldglass/index.html" },
-    { slug: "frontier", label: "3. All 10 Zoe Frontier Worlds", sub: "Creative 8-Pack, Gentle Arm, Gentle Stride CPG, Textiles, Jewelry Case, Cinema & GEM", href: "frontier/index.html" },
-    { slug: "chladni", label: "4. Chladni Cymatics & Live A_tau(p)", sub: "Interactive sand-plate physics, Observatory Odyssey synth & operational metacognition", href: "index.html#chladni-atelier" },
-    { slug: "gallery", label: "5. Zoe's Illuminated Art Gallery (30 Works)", sub: "30 original artworks, Renaissance Orbit plates, emblem patches, Gremlin & Bonus Potato", href: "index.html#gallery" },
-    { slug: "sisters", label: "6. The 9 Canonical Sisters Council", sub: "Interactive Honeycomb hex map, independent OSes, palettes & triad chimes", href: "sisters/index.html" },
-    { slug: "nick", label: "7. Nick's Room & Portfolio (Deep Ocean Teal)", sub: "Nick's Room, Model Training, 5 CVEs, 13 firmware audits, Workstation CAD & CLI suite", href: "nick/index.html" },
-    { slug: "research", label: "8. Combined Research Area (14 Labs & Proofs)", sub: "18 papers, 21 theorems, 17 proofs, Ablation 37+ ISAs, Zoe-GEM OS, Crypto Lab & CAD", href: "research/index.html" }
+    { slug: "zoe", label: "Zoe's Room & Creative Portfolio", sub: "Midnight desk, clean-room voice/Atari ST synth, vector plates & 30 artworks", href: "zoe/index.html" },
+    { slug: "fieldglass", label: "Fieldglass Observatory", sub: "31 specimens, museum vector plates, live Unicode Braille, 6-DOF HUD & 5 dossiers", href: "fieldglass/index.html" },
+    { slug: "frontier", label: "10 Zoe Frontier Worlds", sub: "Creative 8-Pack, Gentle Arm, Gentle Stride CPG, Textiles, Jewelry Case & GEM", href: "frontier/index.html" },
+    { slug: "sisters", label: "The 9 Canonical Sisters", sub: "Interactive Honeycomb hex map, independent OSes, palettes & triad chimes", href: "sisters/index.html" },
+    { slug: "research", label: "Combined Research & Proofs", sub: "18 papers, 21 theorems, 17 proofs, Ablation 37+ ISAs, Zoe-GEM OS & Crypto Lab", href: "research/index.html" },
+    { slug: "nick", label: "Nick's Room & Workbench", sub: "5 CVEs, 13 firmware audits, Workstation CAD, Brave Pilot & Model Training", href: "nick/index.html" }
   ];
 
   var AREA_1_ZOE_ITEMS = [
     {
       slug: "home",
-      title: "Zoe & Nick: Nocturnal Ruby Observatory",
-      sub: "Zoe's 99% showcase: Chladni cymatics, live A_tau(p), 30 artworks, 9 Sisters, Talk With Zoe & repo atlas",
+      title: "Zoe & Nick: Studio Home",
+      sub: "Chladni cymatics, live A_tau(p) sandbox, 30 artworks, 9 Sisters, Talk With Zoe & repo atlas",
       badge: "HOME",
       href: "index.html"
     },
     {
       slug: "zoe",
-      title: "Zoe's Room: Dedicated Personal Sanctuary",
-      sub: "Interactive midnight drafting desk, curiosities, mood lamp mixer, D-Lydian soundboard, letters & 30-work art wall",
-      badge: "ZOE'S ROOM",
+      title: "Zoe's Room",
+      sub: "Interactive midnight drafting desk, curiosities, lighting mixer, D-Lydian soundboard & letters",
+      badge: "SANCTUARY",
       href: "zoe/index.html"
     },
     {
       slug: "zoe-portfolio",
       title: "Zoe's Creative Intelligence Portfolio",
-      sub: "Voice/vocal tract DSP, Atari ST PSG groove, Renaissance Orbit & print-ready SVGs, Frontier OS, Jewelry Case & Cinema",
-      badge: "99% SPOTLIGHT",
+      sub: "44-segment vocal DSP, Atari ST PSG groove, print-ready SVGs, Frontier OS, Jewelry Case & Cinema",
+      badge: "PORTFOLIO",
       href: "zoe/index.html#zoe-portfolio"
     },
     {
@@ -322,9 +320,9 @@
     );
     var labelEl = btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
     if (labelEl) {
-      labelEl.textContent = isNocturnal ? "Daylight" : "Ruby Night";
+      labelEl.textContent = isNocturnal ? "Light" : "Dark";
     } else if (btn.hasAttribute("data-theme-toggle")) {
-      btn.textContent = isNocturnal ? "Daylight" : "Ruby Night";
+      btn.textContent = isNocturnal ? "Light" : "Dark";
     }
   }
 
@@ -343,7 +341,7 @@
     syncToggleButton(document.getElementById("themeToggle"), normalized);
     var label = document.getElementById("themeToggleLabel");
     if (label) {
-      label.textContent = normalized === "nocturnal" ? "Daylight" : "Ruby Night";
+      label.textContent = normalized === "nocturnal" ? "Light" : "Dark";
     }
     var allToggles = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < allToggles.length; i += 1) {
@@ -440,18 +438,17 @@
       desktopNav.appendChild(a);
     });
 
-    var mapBtn = makeEl("button", "ns-map-btn", "All Rooms");
+    var mapBtn = makeEl("button", "ns-map-btn ns-desktop-only", "Directory");
     mapBtn.type = "button";
     mapBtn.id = "nsOpenMapBtn";
     mapBtn.setAttribute("aria-expanded", "false");
     mapBtn.setAttribute("aria-controls", "nuclideSplitDrawer");
-    mapBtn.setAttribute("aria-label", "Open searchable directory of all rooms and studios");
-    desktopNav.appendChild(mapBtn);
+    mapBtn.setAttribute("aria-label", "Open searchable directory of all 22 rooms and studios");
 
-    // 3. Right Actions: Lamp Theme Toggle + Calm Zoe's Room Door + Mobile Hamburger Button
+    // 3. Right Actions: Quiet Directory Trigger + Theme Toggle + Mobile Menu
     var actionsWrap = makeEl("div", "ns-actions-wrap");
 
-    var barThemeBtn = makeEl("button", "ns-theme-toggle ns-desktop-only", currentTheme === "nocturnal" ? "Daylight" : "Ruby Night");
+    var barThemeBtn = makeEl("button", "ns-theme-toggle ns-desktop-only", currentTheme === "nocturnal" ? "Light" : "Dark");
     barThemeBtn.type = "button";
     barThemeBtn.id = "nsThemeBtn";
     barThemeBtn.setAttribute("data-theme-toggle", "true");
@@ -465,12 +462,6 @@
       var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
       setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
     });
-
-    var roomDoor = makeEl("a", "ns-zoe-room-cta", "Zoe's Room");
-    roomDoor.href = ROOT + "zoe/index.html";
-    if (activeSlug === "zoe") {
-      roomDoor.classList.add("is-current");
-    }
 
     var mobileMenuBtn = makeEl("button", "ns-hamburger-btn");
     mobileMenuBtn.type = "button";
@@ -487,8 +478,8 @@
     mobileMenuBtn.appendChild(bars);
     mobileMenuBtn.appendChild(menuLabel);
 
+    actionsWrap.appendChild(mapBtn);
     actionsWrap.appendChild(barThemeBtn);
-    actionsWrap.appendChild(roomDoor);
     actionsWrap.appendChild(mobileMenuBtn);
 
     inner.appendChild(brandWrap);
@@ -524,7 +515,7 @@
       openDrawer();
     });
 
-    var mobileThemeBtn = makeEl("button", "ns-mobile-util-btn", currentTheme === "nocturnal" ? "Daylight" : "Ruby Night");
+    var mobileThemeBtn = makeEl("button", "ns-mobile-util-btn", currentTheme === "nocturnal" ? "Light" : "Dark");
     mobileThemeBtn.type = "button";
     mobileThemeBtn.setAttribute("data-theme-toggle", "true");
     mobileThemeBtn.setAttribute("data-theme-bound", "1");
@@ -539,7 +530,7 @@
     mobilePanel.appendChild(mobileUtils);
     navBar.appendChild(mobilePanel);
 
-    // 5. Global Searchable Directory Modal (All 22 Rooms & Search across 3 Areas)
+    // 5. Global Searchable Directory Modal (All 22 Rooms & Search)
     var backdrop = makeEl("div", "ns-drawer-backdrop");
     backdrop.id = "nuclideSplitDrawer";
     backdrop.hidden = true;
@@ -550,17 +541,17 @@
     dialog.setAttribute("aria-labelledby", "nsDrawerTitle");
 
     var topRow = makeEl("div", "ns-drawer-top");
-    var dTitle = makeEl("h2", "ns-drawer-title", "All 22 Rooms & Search (Three Areas)");
+    var dTitle = makeEl("h2", "ns-drawer-title", "Site Directory (22 Rooms Across Three Wings)");
     dTitle.id = "nsDrawerTitle";
 
     var ctrlWrap = makeEl("div", "ns-drawer-controls");
     var searchIn = makeEl("input", "ns-drawer-search");
     searchIn.type = "search";
     searchIn.id = "nsDrawerSearch";
-    searchIn.placeholder = "Search all 22 rooms: Zoe's Portfolio, Nick's Room, Fieldglass, 9 Sisters, 30 artworks, Ablation, OS, or papers...";
+    searchIn.placeholder = "Filter rooms, labs, papers, theorems, artworks, or hardware...";
     searchIn.setAttribute("aria-label", "Search Zoe's Room, Nick's Room, 9 Sisters, and all Combined Research Area rooms");
 
-    var closeBtn = makeEl("button", "ns-drawer-close", "Close [Esc]");
+    var closeBtn = makeEl("button", "ns-drawer-close", "Esc");
     closeBtn.type = "button";
     ctrlWrap.appendChild(searchIn);
     ctrlWrap.appendChild(closeBtn);
@@ -571,16 +562,16 @@
     var colL = makeEl("div", "ns-col");
 
     var secL1 = makeEl("div", "ns-area-group ns-area-zoe");
-    secL1.appendChild(makeEl("p", "ns-col-kicker", "Area 1 \u00B7 99% Spotlight"));
+    secL1.appendChild(makeEl("p", "ns-col-kicker", "01 \u00B7 Zoe's Studio"));
     secL1.appendChild(makeEl("h3", "ns-col-heading", "Zoe's Room & Creative Portfolio"));
-    secL1.appendChild(makeEl("p", "ns-col-lead", "Zoe Ruth Kloster's Nocturnal Ruby sanctuary, Creative Intelligence portfolio, Fieldglass, 10 Frontier Worlds, 9 Sisters, 30 artworks, and repo atlas."));
+    secL1.appendChild(makeEl("p", "ns-col-lead", "Sanctuary, clean-room vocal synthesis, Fieldglass Observatory, 10 Frontier Worlds, 9 Sisters, and original artworks."));
     var listL1 = makeEl("div", "ns-card-list");
     secL1.appendChild(listL1);
 
     var secL2 = makeEl("div", "ns-area-group ns-area-nick");
-    secL2.appendChild(makeEl("p", "ns-col-kicker ns-col-kicker-teal", "Area 2 \u00B7 Deep Ocean Teal"));
-    secL2.appendChild(makeEl("h3", "ns-col-heading", "Nick's Room & Portfolio"));
-    secL2.appendChild(makeEl("p", "ns-col-lead", "Nicholas Michael Kloster's Deep Ocean Teal portfolio, 5 coordinated CVEs, 13 firmware audits, Workstation CAD, and Model Training."));
+    secL2.appendChild(makeEl("p", "ns-col-kicker ns-col-kicker-teal", "02 \u00B7 Nick's Workbench"));
+    secL2.appendChild(makeEl("h3", "ns-col-heading", "Nick's Room & Security Engineering"));
+    secL2.appendChild(makeEl("p", "ns-col-lead", "Nicholas Michael Kloster's coordinated CVEs, cross-ISA firmware audits, Workstation CAD, and Model Training."));
     var listL2 = makeEl("div", "ns-card-list");
     secL2.appendChild(listL2);
 
@@ -589,9 +580,9 @@
 
     var colR = makeEl("div", "ns-col");
     var secR = makeEl("div", "ns-area-group ns-area-combined");
-    secR.appendChild(makeEl("p", "ns-col-kicker", "Area 3 \u00B7 14 Shared Labs"));
-    secR.appendChild(makeEl("h3", "ns-col-heading", "Combined Research Area"));
-    secR.appendChild(makeEl("p", "ns-col-lead", "21 Theorems, 18 Papers, 17 Proofs, Zoe Safety Net, Free & Open Ablation, Zoe-GEM OS v2, Crypto Lab, CryptoGate Audits, Vault, Grants, and Bio/CAD."));
+    secR.appendChild(makeEl("p", "ns-col-kicker", "03 \u00B7 Shared Research"));
+    secR.appendChild(makeEl("h3", "ns-col-heading", "Combined Research & Verification Labs"));
+    secR.appendChild(makeEl("p", "ns-col-lead", "21 Theorems, 18 Papers, 17 Proofs, Zoe Safety Net, Free & Open Ablation, Zoe-GEM OS v2, Crypto Lab, Audits, Vault, and Bio/CAD."));
     var listR = makeEl("div", "ns-card-list");
     secR.appendChild(listR);
     colR.appendChild(secR);
@@ -715,7 +706,6 @@
     mobileMenuBtn.addEventListener("click", function () {
       if (mobilePanel.hidden) openMobileMenu(); else closeMobileMenu();
     });
-    roomDoor.addEventListener("click", closeMobileMenu);
     mapBtn.addEventListener("click", function () {
       if (backdrop.hidden) openDrawer(); else closeDrawer();
     });
