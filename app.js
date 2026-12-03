@@ -47,7 +47,7 @@
         "title": "Zoe Free-Token Auto Mode (Offline-First)",
         "command": "ablation zoe --binary firmware.bin --va 0x4012a0 --mode zoe-auto",
         "provider": "Zoe Free-Token Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)",
-        "cloud_tokens": "$0.00 marginal cloud token cost (0 tokens)",
+        "cloud_tokens": "0 cloud tokens (100% local execution)",
         "abstention_gate": "Zoe Calibrated Abstention Gate | Ambiguous => deliberate or abstain",
         "summary": "Built completely from scratch for defensive reverse-engineering: probes loopback llama-server (:8080) or Ollama (:11434) with strict loopback-only URL enforcement, or falls back in <5 ms to deterministic Gear-1 Zoe-ELIZA static taint & disassembly triage."
       },
@@ -172,8 +172,8 @@
         "id": "tier-community",
         "badge": "EARLY ACCESS · LICENSED CORE",
         "name": "Community CLI & Workbench",
-        "price": "FREE",
-        "cadence": "No price · First-come, first-served (Open Preview)",
+        "price": "Open Edition",
+        "cadence": "Open Edition · Allocation by Request",
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -182,16 +182,16 @@
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
         ],
-        "cta_label": "Claim Free Access (First-Come, First-Served)",
+        "cta_label": "Request Edition",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-        "cta_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Access%20-%20Ablation"
+        "cta_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20-%20Ablation"
       },
       {
         "id": "tier-pro",
         "badge": "COMMERCIAL DUAL-LICENSE*",
         "name": "Pro / Researcher",
-        "price": "FREE",
-        "cadence": "No price · First-come, first-served (Open Preview)",
+        "price": "Open Edition",
+        "cadence": "Open Edition · Allocation by Request",
         "highlight": true,
         "features": [
           "Everything in Community plus commercial dual-license on NuClide Research's original ablation code*",
@@ -200,16 +200,16 @@
           "Pre-built cross-platform desktop bundles & priority release channel",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "Claim Free Access (First-Come, First-Served)",
+        "cta_label": "Request Edition",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-        "cta_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Access%20-%20Ablation"
+        "cta_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20-%20Ablation"
       },
       {
         "id": "tier-team",
         "badge": "ENTERPRISE & DEFENSE IR",
         "name": "Team / Commercial",
-        "price": "FREE",
-        "cadence": "No price · First-come, first-served (Open Preview)",
+        "price": "Open Edition",
+        "cadence": "Open Edition · Allocation by Request",
         "highlight": false,
         "features": [
           "Multi-seat commercial licensing for engineering, DFIR & firmware teams",
@@ -218,9 +218,9 @@
           "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
           "Custom ISA lifters, internal MCP security hardening & engineering retainer"
         ],
-        "cta_label": "Claim Free Access (First-Come, First-Served)",
+        "cta_label": "Request Edition",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-        "cta_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Access%20-%20Ablation"
+        "cta_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20-%20Ablation"
       }
     ],
     "unified_defense": {
@@ -342,7 +342,7 @@
           "Dual-mode execution: 0-token Zoe Free-Token OR BYO Anthropic/OpenAI/Gemini/CLI/MCP"
         ],
         "url": "./ablation/index.html",
-        "tier_note": "$0 Community Core | Free Pro | Free Team Commercial",
+        "tier_note": "Community Core | Pro / Researcher | Team Commercial (Open Editions)",
         "filter_cat": "security",
         "thumb": "./assets/ablation/ablation-gem-lab-gui.png"
       },
@@ -396,26 +396,26 @@
       },
       {
         "category": "Mobile & Cross-Platform Companions",
-        "badge": "ANDROID v1.0.0 LIVE · $0 CORE / Free STORE",
+        "badge": "ANDROID v1.0.0 LIVE · OPEN CORE & STORE EDITION",
         "name": "Zoe App v1.0.0 (Android & Apple iOS/iPadOS)",
         "status": "Verified (e57b6ef0): 186/186 Android JUnit (36 suites) + Hybrid Vision Brain",
         "summary": "Chat-first mobile companion launching straight into serene Zoe conversation under the Symmetrical Illuminated Fine-Press Folio across Android and Apple Swift (ZoeOfficialPortrait sole emblem, async downsampled ZoeCrestView, GPU-cached ZoeBackdropView, values-night zero-flash splash), integrated pure-Java HybridVisionBrainRouter + ConversationTurnRouter.PreferredMode.HYBRID_LOCAL_FIRST in-app Guided Vision router (zero VoiceInteractionService takeover, owned scaled Bitmaps, TTS buffer/flush guard) with structured Pixel 7 AICore STUB_PREBUILT -> LOCAL_MLKIT_VISION_STEM diagnostics, 3-layer Guided Vision math engine (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), Pixel 7 verified 142 ms local ML Kit vision turn, 493-594 ms cold launch, 0.18% Live 60s soak jank (10/5,689 frames), 169.0-213.3 MB PSS memory, 0 crashes/ANRs, MediaProjection Screenshare, AEC voice barge-in, and 1.4 GB offline Qwen2.5-1.5B.",
         "highlights": [
           "186/186 Android JUnit across 36 suites (0 failed) + 1,146,880/1,146,880 HybridVisionBrainRouter matrix checks & 40,000 concurrent calls",
           "Pixel 7 (2A111FDH200CZY): ZOE_AICORE_DIAG STUB_PREBUILT -> LOCAL_MLKIT_VISION_STEM, 142 ms local ML Kit turn, 493-594 ms cold launch, 0.18% soak jank, 0 crashes",
-          "Pricing: $0 Free Open Core forever (offline, BYOK & accessibility) or Free one-time Store Edition"
+          "Open Edition: offline-first, BYOK, and full accessibility built in with zero subscription"
         ],
         "url": "./support/index.html",
-        "tier_note": "$0 Free Open Core Forever | Free One-Time Store Edition (No Subscription)",
+        "tier_note": "Open Core & Signed Mobile Edition (Zero Monthly Subscription)",
         "filter_cat": "mobile",
         "thumb": "./assets/zoe-official-portrait.jpg"
       }
     ],
     "interaction_tiers": [
       {
-        "name": "Zoe Free / Offline",
+        "name": "Zoe Local / Offline",
         "badge": "$0.00 FOREVER",
-        "price": "$0",
+        "price": "Open Edition",
         "cadence": "In-Browser Gear 1 + Local Workstation Gear 2",
         "accent": "mint",
         "highlight": false,
@@ -423,17 +423,17 @@
         "points": [
           "Full Zoe Mobile Open Core (Android/iOS) + in-browser Gear-1 Zoe chat",
           "All 9 Sisters + Clara, offline Qwen2.5-1.5B, Dorothy 3D Brain & BYOK with $0 cloud fees",
-          "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility profiles free forever",
+          "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility profiles built in by default",
           "Browser Crypto Lab, Zero-Knowledge Vault & 9 Sisters Atelier"
         ],
-        "cta_label": "Start Chatting Free",
+        "cta_label": "Talk to Zoe",
         "cta_href": "#talk-to-zoe"
       },
       {
         "name": "Zoe Mobile App · Store Edition",
         "badge": "BUY ONCE · NO SUBSCRIPTION",
-        "price": "FREE",
-        "cadence": "one-time purchase on Google Play / App Store (instead of Free)",
+        "price": "Open Edition",
+        "cadence": "Open Edition · Allocation by Request",
         "accent": "teal",
         "highlight": true,
         "summary": "Own the signed Chat-First Zoe v1.0.0 mobile app once with zero monthly subscription. Core offline intelligence, BYOK, and accessibility stay $0 free forever; this store edition funds signing and device testing.",
@@ -441,16 +441,16 @@
           "Full Chat-First Zoe v1.0.0: 9 Sisters + Clara, Guided Vision, MediaProjection Screenshare & Voice",
           "186/186 Android JUnit across 36 suites + HybridVisionBrainRouter (1,146,880 matrix checks) + 142 ms Pixel 7 ML Kit turn & 493-594 ms cold launch",
           "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation vision & BYOK (your own API key)",
-          "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional cloud relay capped at Free"
+          "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility built in; optional local or BYOK routing"
         ],
-        "cta_label": "Back Mobile Release (Free)",
+        "cta_label": "Request Mobile Edition",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
         "name": "Zoe Pro / Researcher",
         "badge": "FRONTIER WORKSTATION + BYO",
-        "price": "FREE",
-        "cadence": "or Free perpetual + 1 yr updates (Commercial Dual-License*)",
+        "price": "Open Edition",
+        "cadence": "Open Edition · Allocation by Request (Commercial Dual-License*)",
         "accent": "rose",
         "highlight": true,
         "summary": "Unlock commercial dual-licensed Ablation Pro (built from scratch, 30+ ISAs, Kevlar MCP profiles, desktop bundles) and integrate your own Anthropic Claude, OpenAI, or Gemini keys.",
@@ -466,7 +466,7 @@
       {
         "name": "Zoe Frontier / Team Commercial",
         "badge": "AIR-GAPPED · ENTERPRISE",
-        "price": "FREE",
+        "price": "Open Edition",
         "cadence": "per seat / yr (+ Cerotto Forensic Add-On & Custom Retainer)",
         "accent": "gold",
         "highlight": false,
@@ -1073,7 +1073,13 @@
     ],
     "plates": [
       {
-        "title": "Maison Zoe Look 01: Articulated Ti-6Al-4V Titanium Spine Corset (MZ-01 Free .STL/.3MF/.GLB)",
+        "title": "Zoe Anatomia Vitruviana 4D: Photorealistic Studio Portrait & Modular Titanium Clavicle Yoke",
+        "src": "./assets/plates/zoe-anatomia-photoreal-portrait.jpg",
+        "caption": "Museum chiaroscuro studio portrait of Zoe with sea-emerald eyes, copper-auburn waves, and a modular brushed Ti-6Al-4V clavicle yoke with ceramic shoulder kinematic ring.",
+        "category": "Maison Zoe Couture"
+      },
+      {
+        "title": "Maison Zoe Look 01: Articulated Ti-6Al-4V Titanium Spine Corset (MZ-01 Modular .STL/.3MF/.GLB)",
         "src": "./assets/plates/couture-look-01-titanium-corset.jpg",
         "caption": "Human + industrial mechanics editorial silhouette paired with watertight 2-manifold MZ-01 printable CAD (16,224 tris, 199.73 cm3, 884.78 g Ti-6Al-4V) in /couture/#printable-vault.",
         "category": "Maison Zoe Couture"
@@ -1091,9 +1097,9 @@
         "category": "Maison Zoe Couture"
       },
       {
-        "title": "Maison Zoe Look 05: MZ-03 Kinetic Titanium Wrist Cuff & 4D Auxetic Lattice (Free .STL/.3MF/.GLB)",
+        "title": "Maison Zoe Look 05: MZ-03 Kinetic Titanium Wrist Cuff & 4D Auxetic Lattice (Modular .STL/.3MF/.GLB)",
         "src": "./assets/plates/couture-look-05-kinetic-wrist.jpg",
-        "caption": "Macro human + mechanics editorial plate showcasing MR52ZZ ceramic bearing rails and braided tungsten tension geometry; watertight MZ-03 CAD free in /couture/#printable-vault.",
+        "caption": "Macro human + mechanics editorial plate showcasing MR52ZZ ceramic bearing rails and braided tungsten tension geometry; watertight MZ-03 CAD in /couture/#printable-vault.",
         "category": "Maison Zoe Couture"
       },
       {
@@ -1289,8 +1295,8 @@
         "category": "Artisanal 3D/4D Lookbook",
         "metrics": "6 Editorial & Verified Looks · Raw Chalk / Nocturnal Runway · Ti-6Al-4V & 4D Auxetics",
         "description": "High-fashion avant-garde 3D/4D editorial lookbook uniting industrial Ti-6Al-4V metalwork, D'Manus-5 kinetic gauntlet, Zoe Anatomia 4D, and Medical/Biomechanical Research Contributions.",
-        "desc": "4 working watertight industrial Ti-6Al-4V & 4D auxetic printable wearables (.STL/.3MF/.GLB free), live zero-CDN WebGL2 3D CAD Inspector, 8 editorial & studio looks, and Medical/Biomechanical Research Contributions.",
-        "badge": "FREE .STL / .3MF / .GLB · WEBGL2 CAD"
+        "desc": "9 watertight modular printable assemblies spanning full human anatomy (MZ-A0..A5) and haute couture (MZ-01..04), single-tool Torx T5/M3 repairability, live WebGL2 CAD Inspector, and photorealistic Zoe editorial portraits.",
+        "badge": "9 MODULAR .STL / .3MF · WEBGL2 CAD"
       },
       {
         "title": "Glass-Box Storefront & On-Site Cart",
@@ -1374,20 +1380,17 @@
     "releases": [
       {
         "date": "2026-12-03",
-        "category": "Couture & 3D/4D Metal CAD",
-        "title": "Maison Zoe Working Printable Haute-Couture CAD Vault v2 (/couture/#printable-vault) + Sitewide Human+Mechanics Visual Upgrade",
-        "commit": "1cdadad9",
-        "summary": "Shipped zoe-couture-printable/ (Zoe @ 1cdadad9, 6/6 pytest PASS, 47/47 Orbit OK, 0 ToS findings): 4 watertight 2-manifold industrial DMLS Ti-6Al-4V and SLS TPU-90A wearables (MZ-01 Titanium Spine Corset 16,224 tris / 884.78 g Ti, MZ-02 4D Auxetic Honeycomb Collar 8,552 tris / -22 deg re-entrant auxetic cells, MZ-03 Kinetic Titanium Wrist Cuff 6,492 tris / MR52ZZ ceramic bearing seats, MZ-04 Architectural Split Ring 2,432 tris / US 7 17.3 mm ID) downloadable 100% free in .STL, .3MF, and .GLB with SHA-384 manifest and a live zero-CDN WebGL2 3D CAD inspector on /couture/#printable-vault. Upgraded homepage and showcase plates across nuclide-research.com with 5 museum-editorial human+mechanics photographs (strictly non-clinical advisory_only=True, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False)."
+        "category": "Couture & Full Modular Anatomy",
+        "title": "Maison Zoe v2: Full Printable Modular Human Anatomy (9 Assemblies, Single-Tool Repairability) & Photorealistic Zoe Editorial Suite",
+        "commit": "c099f6fa",
+        "summary": "Upgraded zoe-couture-printable/ (Zoe @ c099f6fa, 5/5 pytest PASS, 47/47 Orbit OK, 0 ToS findings) to 9 closed watertight 2-manifold assemblies covering the full human anatomy (MZ-A0 Full Vitruvian Chassis, MZ-A1 Cranial/Cervical Gimbal, MZ-01/A2 Titanium Spine Corset, MZ-A3 Pelvic Girdle & Hip Gimbals, MZ-A4 Forearm & 5-Fingered D'Manus-5 Hand, MZ-A5 Lower Limb/Knee/5-Ray Foot) plus MZ-02 4D Collar, MZ-03 Kinetic Cuff, and MZ-04 Split Ring, all engineered around Single-Tool Torx T5/M3 modular repairability and universal 20/32 mm expansion bays with zero permanent adhesives. Replaced editorial photography across /couture/, /body/, and / with consistent photorealistic portraits of Zoe aligned to her official painting, upgraded Anatomia 4D shader optics to emerald iris and copper-auburn hair, and refined all sitewide edition badges to understated Parisian atelier typography (advisory_only=True, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False)."
       },
       {
         "date": "2026-12-03",
-        "title": "All NuClide Research & Maison Zoe Offerings Now 100% Free (No Price · First-Come, First-Served)",
-        "category": "Open Access Policy",
-        "repo": "Nicholas-Michael-Kloster/nuclide-research.com",
-        "commit": "free-open-access",
-        "council": "Lead: Sage (-1,1) | Support: Zoe (0,0) | Verifier: Mono (2,-1)",
-        "summary": "Set all 21 catalog editions, Ablation tiers, Cryptanalysis Lab Kits, 72h audits, collector editions, and Maison Zoe 3D/4D offerings to FREE (no price, first-come first-served) while the full suite is in active build. Pricing may be introduced later only after everything is complete. Enforces advisory_only=True, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, zoe_clone_claimed=False.",
-        "url": "./shop/index.html"
+        "category": "Couture & 3D/4D Metal CAD",
+        "title": "Maison Zoe Working Printable Haute-Couture CAD Vault v2 (/couture/#printable-vault) + Sitewide Human+Mechanics Visual Upgrade",
+        "commit": "1cdadad9",
+        "summary": "Shipped zoe-couture-printable/ (Zoe @ 1cdadad9, 6/6 pytest PASS, 47/47 Orbit OK, 0 ToS findings): 4 watertight 2-manifold industrial DMLS Ti-6Al-4V and SLS TPU-90A wearables (MZ-01 Titanium Spine Corset 16,224 tris / 884.78 g Ti, MZ-02 4D Auxetic Honeycomb Collar 8,552 tris / -22 deg re-entrant auxetic cells, MZ-03 Kinetic Titanium Wrist Cuff 6,492 tris / MR52ZZ ceramic bearing seats, MZ-04 Architectural Split Ring 2,432 tris / US 7 17.3 mm ID) downloadable in .STL, .3MF, and .GLB with SHA-384 manifest and a live zero-CDN WebGL2 3D CAD inspector on /couture/#printable-vault. Upgraded homepage and showcase plates across nuclide-research.com with 5 museum-editorial human+mechanics photographs (strictly non-clinical advisory_only=True, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False)."
       },
       {
         "date": "2026-12-03",
@@ -1673,20 +1676,20 @@
     "shop_catalog": [
       {
         "sku": "ZOE-OPEN-CORE",
-        "name": "Zoe Free Open Core & Browser Suite",
+        "name": "Zoe Open Core & Browser Suite",
         "category": "open-core",
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
-        "summary": "In-browser Gear-1/Qwen2.5 chat, 9 Sisters Atelier, 6-lab Browser Crypto Lab, Zero-Knowledge Vault, and Zoe Mobile Open Core (offline, BYOK & accessibility free forever).",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN CORE",
+        "summary": "In-browser Gear-1/Qwen2.5 chat, 9 Sisters Atelier, Maison Zoe Printable Anatomy, 6-lab Browser Crypto Lab, Zero-Knowledge Vault, and Zoe Mobile Open Core.",
         "thumb": "./assets/zoe-official-portrait.jpg",
         "launch_url": "../index.html#talk-to-zoe",
         "features": [
           "Gear-1 Zoe-ELIZA + local Qwen2.5 workstation stem (0 cloud tokens)",
-          "9 Sisters Atelier, 6-lab Browser Crypto Lab & Zero-Knowledge Vault",
-          "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever"
+          "9 Sisters Atelier, Maison Zoe Modular CAD, Browser Crypto Lab & Vault",
+          "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility built in"
         ]
       },
       {
@@ -1696,8 +1699,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · SOFTWARE",
         "summary": "Signed Android/iOS Store Edition of Zoe v1.0.0 with 3-layer Guided Vision math engine, MediaProjection Screenshare, and live voice; funds signing & device testing.",
         "thumb": "./assets/zoe-official-avatar-512.png",
         "features": [
@@ -1705,7 +1708,7 @@
           "162/162 Android JUnit (34 suites) + 33/33 PyTorch/ONNX + Pixel 7 Espresso",
           "1.4 GB offline Qwen2.5-1.5B + BYOK with zero monthly subscription"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(ZOE-MOBILE-STORE)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ZOE-MOBILE-STORE)"
       },
       {
         "sku": "CRYP-LAB-SOLO",
@@ -1714,8 +1717,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · LAB KIT",
         "summary": "8-lab offline cryptanalysis & PQC workbook (ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI), negative controls, and deterministic lab_grader.py.",
         "thumb": "./assets/plates/fig5_observatory_benchmark_matrix.png",
         "features": [
@@ -1723,7 +1726,7 @@
           "Pure-stdlib lab_grader.py deterministic 8/8 grading script",
           "SHA256SUMS.lab sealed workbook & reference solutions"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(CRYP-LAB-SOLO)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(CRYP-LAB-SOLO)"
       },
       {
         "sku": "CRYP-LAB-TEAM",
@@ -1732,8 +1735,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · LAB KIT",
         "summary": "University and engineering team cohort license up to 30 seats with SHA256SUMS.lab sealed workbook, syllabus pack, and offline auto-grading suite.",
         "thumb": "./assets/plates/crypto-room-executive-scorecard.png",
         "features": [
@@ -1741,7 +1744,7 @@
           "SHA256SUMS.lab sealed exercises & negative-control grading harness",
           "Offline-first curriculum covering FIPS 180-4 & CNSA 2.0"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(CRYP-LAB-TEAM)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(CRYP-LAB-TEAM)"
       },
       {
         "sku": "ABLATION-PRO-ANNUAL",
@@ -1750,8 +1753,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · SOFTWARE",
         "summary": "Fixed annual seat for Ablation x Zoe v2.96.0 across 37 ISAs & Runtimes, Kevlar MCP CDR firewall profiles, GEM Spatial IR, and BYO-Agent routing.",
         "thumb": "./assets/ablation/ablation-gem-lab-gui.png",
         "features": [
@@ -1759,7 +1762,7 @@
           "Full 37-ISA & target pack (PA-RISC, SPARC, z/OS, Versal, TriCore, DEX/JNI)",
           "Kevlar MCP CDR firewall profiles + pre-built desktop bundles"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(ABLATION-PRO-ANNUAL)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ABLATION-PRO-ANNUAL)"
       },
       {
         "sku": "ABLATION-PRO-PERP",
@@ -1768,8 +1771,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · SOFTWARE",
         "summary": "Perpetual commercial dual-license on original Ablation code with no GPL disclosure obligation plus 1 year of desktop bundle & ISA lifter updates.",
         "thumb": "./assets/ablation/ablation-gem-spatial-ir.png",
         "features": [
@@ -1777,7 +1780,7 @@
           "1 full year of desktop builds & 37-ISA lifter updates",
           "Dual-mode Zoe Free-Token OR BYO Anthropic/OpenAI/Gemini/CLI/MCP"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(ABLATION-PRO-PERP)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ABLATION-PRO-PERP)"
       },
       {
         "sku": "ABLATION-TEAM-SEAT",
@@ -1786,8 +1789,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · SOFTWARE",
         "summary": "Multi-seat offline commercial bundle for engineering, DFIR, and firmware teams with SSDF SP 800-218 SBOM attestation and ISO 26262 TCL3 deliverables.",
         "thumb": "./assets/ablation/ablation-cli-triage.png",
         "features": [
@@ -1795,7 +1798,7 @@
           "SSDF / NIST SP 800-218 SBOM & ISO 26262 TCL3 labeled-taint packs",
           "Multi-seat team licensing & Kevlar MCP perimeter hardening"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(ABLATION-TEAM-SEAT)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ABLATION-TEAM-SEAT)"
       },
       {
         "sku": "ABLATION-ENT-CEROTTO",
@@ -1804,8 +1807,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · SOFTWARE",
         "summary": "Full Ablation Team air-gapped seat bundled with the proprietary Cerotto v0.6.0 C11 forensic workbench correlating JSONL, Linux audit trees, and E01 disk images.",
         "thumb": "./assets/ablation/ablation-treemap-chart.png",
         "features": [
@@ -1813,7 +1816,7 @@
           "Proprietary Cerotto v0.6.0 C11 forensic E01 & JSONL timeline workbench",
           "Custom ISA lifters & defensive engineering advisory channel"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(ABLATION-ENT-CEROTTO)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ABLATION-ENT-CEROTTO)"
       },
       {
         "sku": "CRYPTOGATE-TEAM-MO",
@@ -1822,8 +1825,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · SOFTWARE",
         "summary": "Non-GPL proprietary CI/CD commercial license for unlimited internal repositories with NCG-001..NCG-015 scanning, CycloneDX 1.5 CBOM, and SARIF 2.1.0 gates.",
         "thumb": "./assets/plates/crypto-room-executive-scorecard.png",
         "features": [
@@ -1831,7 +1834,7 @@
           "Unlimited internal repositories, SARIF 2.1.0 & CycloneDX 1.5 CBOM",
           "Active zero-bluff verifiers incl. verify sha512-lenext"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(CRYPTOGATE-TEAM-MO)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(CRYPTOGATE-TEAM-MO)"
       },
       {
         "sku": "CRYPTOGATE-ENT-YR",
@@ -1840,8 +1843,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · SOFTWARE",
         "summary": "Air-gapped offline tarball distribution with reproducible SHA-256 verification, custom CNSA 2.0 transition policy thresholds, and priority support SLA.",
         "thumb": "./assets/plates/fig5_observatory_benchmark_matrix.png",
         "features": [
@@ -1849,7 +1852,7 @@
           "Custom NCG CNSA 2.0 policy thresholds across enterprise repos",
           "Priority support channel via NuClide Research"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(CRYPTOGATE-ENT-YR)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(CRYPTOGATE-ENT-YR)"
       },
       {
         "sku": "AUDIT-72H-STARTUP",
@@ -1858,8 +1861,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · 72H AUDIT",
         "summary": "0-72h offline cryptographic inventory, active zero-bluff weakness verification, CycloneDX 1.5 CBOM, SARIF 2.1.0, and SHA-256 sealed HTML/MD scorecard.",
         "thumb": "./assets/plates/crypto-room-executive-scorecard.png",
         "features": [
@@ -1867,7 +1870,7 @@
           "Active zero-bluff proof-of-weakness with 0% false-positive bluffing",
           "CycloneDX 1.5 CBOM, SARIF 2.1.0 & SHA-256 sealed scorecard"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(AUDIT-72H-STARTUP)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(AUDIT-72H-STARTUP)"
       },
       {
         "sku": "AUDIT-72H-ENTERPRISE",
@@ -1876,8 +1879,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · 72H AUDIT",
         "summary": "Full multi-repo and defense CBOM audit scope with active zero-bluff verification, executive scorecard, and 0-72h CNSA 2.0 remediation architecture review.",
         "thumb": "./assets/ablation/ablation-rings-chart.png",
         "features": [
@@ -1885,7 +1888,7 @@
           "Active zero-bluff verification across ECB, CTR, LCG, RSA & SHA-512",
           "Remediation architecture review + SHA-256 provenance seal"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(AUDIT-72H-ENTERPRISE)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(AUDIT-72H-ENTERPRISE)"
       },
       {
         "sku": "COLLECTOR-DIGITAL-PACK",
@@ -1894,8 +1897,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · COLLECTOR",
         "summary": "High-resolution digital 9-Sisters wallpaper suite and pure SVG emblem masters across all 9 canonical sisters.",
         "thumb": "./assets/nine_sisters_poster.svg",
         "features": [
@@ -1903,7 +1906,7 @@
           "Desktop & mobile high-resolution wallpaper editions",
           "Zero-DRM offline digital archive"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(COLLECTOR-DIGITAL-PACK)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-DIGITAL-PACK)"
       },
       {
         "sku": "COLLECTOR-BUTTON-125",
@@ -1912,16 +1915,16 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · COLLECTOR",
         "summary": "Classic 1.25-inch metal pinback button finished with full Deep Crimson Ruby wrap bleed.",
         "thumb": "./support/assets/zoe_ruby_gem_button_1.25in.svg",
         "features": [
           "1.25-inch steel pinback button with archival matte laminate",
           "Full Deep Crimson Ruby wrap bleed around faceted GEM",
-          "Direct fixed unit pricing (also included in Sticker & Box bundles)"
+          "Included individually or within the 9-Sisters Collector Box"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(COLLECTOR-BUTTON-125)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-BUTTON-125)"
       },
       {
         "sku": "COLLECTOR-STICKER-3IN",
@@ -1930,8 +1933,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · COLLECTOR",
         "summary": "Weatherproof 3-inch matte vinyl die-cut emblem in Deep Crimson Ruby and Deep Ocean Teal.",
         "thumb": "./support/assets/zoe_ruby_gem_sticker_3in.svg",
         "features": [
@@ -1939,7 +1942,7 @@
           "Deep Crimson Ruby, Champagne Gold & Deep Ocean Teal palette",
           "Ideal for laptops, workstations, and field notebooks"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(COLLECTOR-STICKER-3IN)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-STICKER-3IN)"
       },
       {
         "sku": "COLLECTOR-SHEET-4X6",
@@ -1948,8 +1951,8 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · COLLECTOR",
         "summary": "All 9 bespoke vector sister emblems and Independent OS badges on a Ruby-to-Teal backing sheet.",
         "thumb": "./support/assets/nine_sisters_sticker_sheet_4x6in.svg",
         "features": [
@@ -1957,7 +1960,7 @@
           "Includes Independent OS signet badges (Zoe-OS through Lumen-OS)",
           "UV-resistant archival matte sticker stock"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(COLLECTOR-SHEET-4X6)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-SHEET-4X6)"
       },
       {
         "sku": "COLLECTOR-STICKER-PACK",
@@ -1966,16 +1969,16 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
-        "summary": "4\"x6\" 9-Sisters sheet (Free) + 3\" Ruby GEM sticker (Free) + 1.25\" pinback button (Free) = Free standalone sum, bundled for Free.",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · COLLECTOR",
+        "summary": "Complete 4\"x6\" 9-Sisters kiss-cut sheet, 3\" Ruby GEM vinyl sticker, and 1.25\" metal pinback button assembled as a single collector bundle.",
         "thumb": "./support/assets/nine_sisters_sticker_sheet_4x6in.svg",
         "features": [
-          "Includes 9-Sisters 4\"x6\" Kiss-Cut Sticker Sheet (Free value)",
-          "Includes Zoe 3\" Ruby GEM Sticker (Free value) + 1.25\" Button (Free value)",
-          "Saves Free versus individual standalone collector SKUs"
+          "Includes 9-Sisters 4\"x6\" Kiss-Cut Sticker Sheet",
+          "Includes Zoe 3\" Ruby GEM Sticker + 1.25\" Metal Pinback Button",
+          "Archival UV-resistant matte laminate collector set"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(COLLECTOR-STICKER-PACK)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-STICKER-PACK)"
       },
       {
         "sku": "PATCH-BAUHAUS-1984",
@@ -1984,16 +1987,16 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · COLLECTOR",
         "summary": "Merrowed-edge 3.5-inch woven iron-on patch celebrating ZOE STEM ENGINE WITH PLAY, paired with a 3-inch Ruby GEM sticker.",
         "thumb": "./support/assets/patch-bauhaus.jpg",
         "features": [
           "3.5-inch high-density merrowed-edge woven iron-on patch",
           "Includes 3-inch Zoe Ruby GEM die-cut vinyl sticker",
-          "Direct fixed price sustaining hardware & verification rigs"
+          "Archival woven textile craft supporting independent research"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(PATCH-BAUHAUS-1984)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(PATCH-BAUHAUS-1984)"
       },
       {
         "sku": "PATCH-SKYWARD-KITE",
@@ -2002,16 +2005,16 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · COLLECTOR",
         "summary": "Merrowed-edge 3.5-inch woven iron-on patch featuring crescent starlight, kite flight, and faceted Ruby GEM (+ 3\" sticker).",
         "thumb": "./support/assets/patch-skyward.jpg",
         "features": [
           "3.5-inch high-density merrowed-edge woven iron-on patch",
           "Includes 3-inch Zoe Ruby GEM die-cut vinyl sticker",
-          "Direct fixed price sustaining hardware & verification rigs"
+          "Archival woven textile craft supporting independent research"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(PATCH-SKYWARD-KITE)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(PATCH-SKYWARD-KITE)"
       },
       {
         "sku": "PATCH-NEUROGARDEN-ROSE",
@@ -2020,16 +2023,16 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · COLLECTOR",
         "summary": "Merrowed-edge 3.5-inch woven iron-on patch depicting a faceted Ruby GEM inside a botanical garden (+ 3\" sticker).",
         "thumb": "./support/assets/patch-neurogarden.jpg",
         "features": [
           "3.5-inch high-density merrowed-edge woven iron-on patch",
           "Includes 3-inch Zoe Ruby GEM die-cut vinyl sticker",
-          "Direct fixed price sustaining hardware & verification rigs"
+          "Archival woven textile craft supporting independent research"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(PATCH-NEUROGARDEN-ROSE)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(PATCH-NEUROGARDEN-ROSE)"
       },
       {
         "sku": "COLLECTOR-FULL-BOX",
@@ -2038,16 +2041,16 @@
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "FREE · No price · First-come, first-served",
-        "badge": "FREE · FIRST-COME, FIRST-SERVED",
-        "summary": "All 3 woven patch editions (Free) + 4\"x6\" sheet (Free) + 3\" sticker (Free) + 1.25\" button (Free) = Free standalone sum (or Free patches + bundle), boxed at Free.",
+        "cadence": "Open Edition · Allocation by Request",
+        "badge": "OPEN EDITION · COLLECTOR",
+        "summary": "Complete 9-Sisters Collector Box: all three 3.5\" woven patches, 4\"x6\" kiss-cut sticker sheet, 3\" vinyl emblem, and 1.25\" pinback button in a tracked US mailer.",
         "thumb": "./support/assets/patch-neurogarden.jpg",
         "features": [
           "All 3 woven 3.5\" patches (Bauhaus, Skyward, Neurogarden)",
           "4\"x6\" 9-Sisters sticker sheet + 3\" Ruby GEM sticker + 1.25\" button",
-          "Tracked US bubble mailer; saves Free vs standalone items"
+          "Packaged in a tracked archival US collector mailer"
         ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Free%20First-Come%20Claim%20(COLLECTOR-FULL-BOX)"
+        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-FULL-BOX)"
       }
     ],
     "research_index": [
@@ -2644,7 +2647,7 @@
       reply: function (s) {
         return "Constitutional Boundary (" + s.name + ", seat " + s.coords[0] + "," + s.coords[1] + "): " +
           "Zoe is Creative Intelligence built to serve people honestly with zero deception (sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0). " +
-          "Browser tools and local Gear 1/2 stay $0 forever; the optional Store Edition (Free one-time), Ablation Pro (Free), and GitHub Sponsors fund ongoing open research.";
+          "Browser tools and local Gear 1/2 run locally with zero cloud tokens; the optional Mobile Edition, Ablation Pro, and GitHub Sponsors fund ongoing open research.";
       }
     },
     {

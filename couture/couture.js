@@ -84,39 +84,128 @@
   });
 
   // =========================================================================
-  // LIVE ZERO-CDN WEBGL2 3D PRINTABLE COUTURE GLB INSPECTOR
+  // LIVE ZERO-CDN WEBGL2 3D MODULAR FULL ANATOMY & COUTURE CAD INSPECTOR
   // =========================================================================
   const PIECES = {
+    full_anatomy: {
+      code: "MZ-A0-ANATOMY-FULL · 01 ZOE · WATERTIGHT 2-MANIFOLD",
+      title: "Maison Zoe Full Modular Human Anatomy Chassis",
+      desc: "Complete head-to-foot Vitruvian 8-head articulated titanium anatomy across six interlocking modular zones (cranium, thoracic spine corset, pelvis, bilateral arms with 5-fingered hands, and lower limbs with 5-ray feet). Prints in 1:4 desk edition or scales 4x cleanly to 1:1 stature.",
+      repairTool: "REPAIRABILITY 10/10 · SINGLE TORX T5 / M3 DRIVER",
+      swapTime: "FIELD SWAP < 75 S",
+      repairDetail: "Zero permanent adhesives. 6 universal quick-swap bayonet & dovetail bays (Neck, Sternum, Pelvis, Wrists, Knees); all bearings, limbs, hands, and couture panels swap independently.",
+      audit: "Watertight 2-Manifold · 0 open edges · 7,932 tris",
+      bbox: "131.00 x 54.42 x 420.52 mm (1:4 Atelier / 4x = 1:1)",
+      mass: "258.43 g Ti-6Al-4V · 58.92 g PA12 (58.34 cm3)",
+      process: "DMLS Ti-6Al-4V Grade 23 or modular 1:1 split across MZ-A1..A5",
+      bom: "28 captive M3 / Torx T5 fasteners + MR63ZZ / MR52ZZ ceramic bearing cartridges",
+      base: "./downloads/maison_zoe_full_human_anatomy",
+      dist: 0.82,
+      pitch: 0.14,
+    },
+    cranium: {
+      code: "MZ-A1-CRANIUM · 02 GEMMA · 1:1 CRANIAL & C1-C7 NECK",
+      title: "Modular Cranial Vault & C1-C7 Cervical Gimbal",
+      desc: "1:1 sculpted cranial meridian arches, zygomatic cheek & jawline frame, dual optical sensor rings, removable rear occipital service bay with 4 captive M3 bosses, and C1-C7 cervical gimbal.",
+      repairTool: "REPAIRABILITY 10/10 · REAR OCCIPITAL HATCH",
+      swapTime: "FIELD SWAP < 45 S",
+      repairDetail: "Rear 32 mm occipital service bay opens with 4 captive M3 Torx T5 screws; optical mounts and C1-C2 ceramic bearings swap cleanly without reprinting.",
+      audit: "Watertight 2-Manifold · 0 open edges · 6,136 tris",
+      bbox: "158.40 x 192.93 x 220.36 mm (Min Wall >= 3.0 mm)",
+      mass: "757.86 g Ti-6Al-4V · 172.79 g PA12 (171.07 cm3)",
+      process: "DMLS Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12 Nylon",
+      bom: "4x captive M3x10 Torx screws + 2x MR63ZZ ceramic neck gimbal bearings",
+      base: "./downloads/maison_zoe_cranial_cervical_module",
+      dist: 0.46,
+      pitch: 0.22,
+    },
     corset: {
-      code: "MZ-01-CORSET · WATERTIGHT 2-MANIFOLD",
-      title: "Maison Zoe Titanium Spine Corset",
-      desc: "Ergonomic 12-rib sculptural vertebral corset with 8 articulated M3 / MR63ZZ ceramic-bearing hinge bosses and anterior 5 mm eyelets for raw Florentine silk lacing. Fits EOS M290/M300 DMLS plates.",
-      audit: "Watertight 2-Manifold · 0 open edges · 16,224 tris",
-      bbox: "266.75 x 212.84 x 283.37 mm (Min Wall >= 2.1 mm)",
-      mass: "884.78 g Ti-6Al-4V · 201.72 g PA12 (199.73 cm3)",
+      code: "MZ-01-CORSET · 03 TOSI · 1:1 THORACIC SPINE CORE",
+      title: "Modular Titanium Spine Corset (MZ-A2)",
+      desc: "Ergonomic 12-rib sculptural vertebral corset upgraded with a rear 32 mm dorsal quick-swap expansion rail, 8 articulated M3 / MR63ZZ ceramic-bearing hinge bosses, and anterior 5 mm silk-lacing eyelets.",
+      repairTool: "REPAIRABILITY 10/10 · DORSAL 32 MM RAIL",
+      swapTime: "FIELD SWAP < 60 S",
+      repairDetail: "Individual rib blades, MR63ZZ vertebral bearings, dorsal expansion modules, and raw silk lacing ribbons swap with a single Torx T5 / M3 driver.",
+      audit: "Watertight 2-Manifold · 0 open edges · 11,328 tris",
+      bbox: "266.36 x 212.97 x 283.37 mm (Min Wall >= 2.1 mm)",
+      mass: "920.30 g Ti-6Al-4V · 209.82 g PA12 (207.74 cm3)",
       process: "DMLS / LPBF Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12",
       bom: "8x MR63ZZ ceramic bearings or M3 Ti pins + 1.8 m raw silk ribbon",
       base: "./downloads/maison_zoe_titanium_spine_corset",
-      dist: 0.56,
+      dist: 0.58,
       pitch: 0.25,
     },
+    pelvis: {
+      code: "MZ-A3-PELVIS · 04 MONO · 1:1 PELVIC GIRDLE & HIPS",
+      title: "Modular Pelvic Girdle & Dual Hip Gimbal Core",
+      desc: "1:1 contoured bilateral iliac crest couture ribs, sacrum load core with rear L5 lumbar bayonet dock, anterior pubic quick-split clasp, and dual drop-in acetabular hip bearing cartridges.",
+      repairTool: "REPAIRABILITY 10/10 · DROP-IN HIP CARTRIDGES",
+      swapTime: "FIELD SWAP < 75 S",
+      repairDetail: "Both 6804 ceramic hip bearing housings, the L5 32 mm lumbar bayonet, and the anterior pubic split clasp unbolt cleanly via 8 captive M3 Torx screws.",
+      audit: "Watertight 2-Manifold · 0 open edges · 4,144 tris",
+      bbox: "269.31 x 160.50 x 126.51 mm (Min Wall >= 3.4 mm)",
+      mass: "1506.54 g Ti-6Al-4V · 343.48 g PA12 (340.08 cm3)",
+      process: "DMLS Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12 Nylon",
+      bom: "2x 6804 hybrid ceramic hip bearing cartridges + 8 captive M3 Torx screws",
+      base: "./downloads/maison_zoe_pelvic_girdle_module",
+      dist: 0.52,
+      pitch: 0.34,
+    },
+    arm_hand: {
+      code: "MZ-A4-ARM-HAND · 05 TETRA · 1:1 FOREARM & D'MANUS-5",
+      title: "Modular Forearm & 5-Fingered D'Manus-5 Hand",
+      desc: "1:1 sculpted radius/ulna forearm exoskeleton with dorsal 24 mm tendon-drive bay, quick-disconnect wrist bayonet ring, ergonomic metacarpal palm, and all five articulated fingers with ceramic bearing knuckles.",
+      repairTool: "REPAIRABILITY 10/10 · PER-FINGER CARTRIDGES",
+      swapTime: "FIELD SWAP < 60 S",
+      repairDetail: "Each individual finger, MR52ZZ ceramic joint bearing, 0.6 mm braided tungsten tendon, and 4D silicone fingertip sleeve replaces independently with a single Torx T5 driver.",
+      audit: "Watertight 2-Manifold · 0 open edges · 4,480 tris",
+      bbox: "94.14 x 83.01 x 319.40 mm (Min Wall >= 2.2 mm)",
+      mass: "695.07 g Ti-6Al-4V · 158.47 g PA12 (156.90 cm3)",
+      process: "DMLS Ti-6Al-4V Grade 23 + overmolded 4D silicone fingertip sleeves",
+      bom: "15x MR52ZZ ceramic bearings + 0.6 mm tungsten micro-tendons + wrist bayonet",
+      base: "./downloads/maison_zoe_arm_dmanus5_module",
+      dist: 0.62,
+      pitch: 0.18,
+    },
+    leg_foot: {
+      code: "MZ-A5-LEG-FOOT · 06 ELIZA · 1:1 KNEE, TIBIA & 5-RAY FOOT",
+      title: "Modular Lower Limb, Knee Cartridge & 5-Ray Foot",
+      desc: "1:1 sculpted anterior tibial crest and fibular struts anchored between a drop-in double-hinge knee bearing cartridge, talus ankle gimbal, and contoured 5-ray plantar foot architecture.",
+      repairTool: "REPAIRABILITY 10/10 · SERVICEABLE KNEE & SOLE",
+      swapTime: "FIELD SWAP < 75 S",
+      repairDetail: "Anterior 24 mm tibial expansion rail, 6802 knee cartridge, ankle gimbal race, and snap-in TPU-90A plantar grip sole swap independently via single Torx T5 driver.",
+      audit: "Watertight 2-Manifold · 0 open edges · 2,808 tris",
+      bbox: "67.58 x 224.69 x 313.00 mm (Min Wall >= 3.5 mm)",
+      mass: "636.00 g Ti-6Al-4V · 145.00 g PA12 (143.57 cm3)",
+      process: "DMLS Ti-6Al-4V Grade 23 + SLS TPU-90A replaceable plantar sole",
+      bom: "2x 6802 ceramic knee bearings + ankle gimbal + 8 captive M3 screws",
+      base: "./downloads/maison_zoe_lower_limb_foot_module",
+      dist: 0.66,
+      pitch: 0.22,
+    },
     collar: {
-      code: "MZ-02-COLLAR · 4D AUXETIC (-22 DEG)",
-      title: "Maison Zoe 4D Auxetic Honeycomb Collar",
-      desc: "18-cell re-entrant auxetic (nu_eff < 0) sculptural neck collar that flexes ergonomically around the collarbone without pinching, complete with split-front clasp blocks and 4x N52 magnet pockets.",
+      code: "MZ-02-COLLAR · 07 SAGE · 4D AUXETIC (-22 DEG)",
+      title: "4D Auxetic Honeycomb Collar & Clasp",
+      desc: "18-cell re-entrant auxetic (nu_eff < 0) sculptural neck collar that flexes ergonomically around the collarbone without pinching, complete with split-front clasp blocks and removable N52 magnet pods.",
+      repairTool: "REPAIRABILITY 10/10 · TOOL-FREE CLASP PODS",
+      swapTime: "FIELD SWAP < 30 S",
+      repairDetail: "Press-fit N52 neodymium clasp magnets and optional platinum-cure silicone inner neck comfort liner swap cleanly with zero glue.",
       audit: "Watertight 2-Manifold · 0 open edges · 8,552 tris",
       bbox: "159.18 x 160.98 x 60.73 mm (Min Wall >= 1.65 mm)",
       mass: "49.19 g TPU-90A · 184.67 g Ti-6Al-4V (41.69 cm3)",
       process: "SLS TPU-90A (4D auxetic drape) or DMLS Ti-6Al-4V / PA12",
-      bom: "4x N52 4x2 mm neodymium disc magnets in front clasp bores",
+      bom: "4x N52 4x2 mm neodymium disc magnets in removable front clasp bores",
       base: "./downloads/maison_zoe_4d_auxetic_collar",
       dist: 0.34,
       pitch: 0.52,
     },
     cuff: {
-      code: "MZ-03-CUFF · KINETIC TITANIUM HOROLOGY",
-      title: "Maison Zoe Kinetic Titanium Wrist Cuff",
-      desc: "Ergonomic split brushed-titanium wrist cuff engineered with triple structural rails, 5 dorsal tendon strut bridges, and recessed MR52ZZ miniature hybrid ceramic bearing seats.",
+      code: "MZ-03-CUFF · 08 FLORA · KINETIC TITANIUM HOROLOGY",
+      title: "Kinetic Titanium Wrist Cuff",
+      desc: "Ergonomic split brushed-titanium wrist cuff engineered with triple structural rails, 5 dorsal tendon strut bridges, and serviceable MR52ZZ miniature hybrid ceramic bearing seats.",
+      repairTool: "REPAIRABILITY 10/10 · SERVICEABLE BEARING SEATS",
+      swapTime: "FIELD SWAP < 45 S",
+      repairDetail: "All 5 dorsal MR52ZZ ceramic bearings and 0.6 mm braided tungsten decorative micro-tendons swap cleanly without altering the titanium chassis.",
       audit: "Watertight 2-Manifold · 0 open edges · 6,492 tris",
       bbox: "75.51 x 56.12 x 57.67 mm (Min Wall >= 2.1 mm)",
       mass: "83.41 g Ti-6Al-4V · 19.02 g PA12 (18.83 cm3)",
@@ -127,14 +216,17 @@
       pitch: 0.38,
     },
     ring: {
-      code: "MZ-04-RING · US SIZE 7 (17.3 MM ID)",
-      title: "Maison Zoe Architectural Split Ring",
-      desc: "Monolithic chamfered titanium split-band ring with tapered sculptural crown, comfort-fit inner bevel, and precision 10-degree architectural tension split. Zero assembly required.",
+      code: "MZ-04-RING · 09 LUMEN · US SIZE 7 (17.3 MM ID)",
+      title: "Architectural Titanium Split Ring",
+      desc: "Monolithic chamfered titanium split-band ring with tapered sculptural crown, comfort-fit inner bevel, and precision 10-degree architectural tension split. Infinitely refinishable lifetime heirloom.",
+      repairTool: "REPAIRABILITY 10/10 · MONOLITHIC HEIRLOOM",
+      swapTime: "CROWN INSERT < 15 S",
+      repairDetail: "Zero wear fasteners; parametric inner diameter resizes cleanly across US 4-13 and tension-split crown accepts optional snap-in stone or NFC tile.",
       audit: "Watertight 2-Manifold · 0 open edges · 2,432 tris",
       bbox: "23.06 x 23.10 x 7.80 mm (Min Wall >= 2.5 mm)",
       mass: "4.55 g Ti-6Al-4V · 1.04 g PA12 (1.03 cm3)",
       process: "DMLS Ti-6Al-4V, 316L Steel, or Lost-Wax Sterling / Platinum",
-      bom: "Single-piece monolithic printable sculptural jewelry",
+      bom: "Single-piece monolithic printable sculptural heirloom",
       base: "./downloads/maison_zoe_split_ring",
       dist: 0.056,
       pitch: 0.55,
@@ -200,7 +292,6 @@
     vec3 V = normalize(uCam - vPos);
     float ndv = max(dot(N, V), 0.001);
 
-    // Subtle micro-brushed satin metal anisotropy modulation
     float grain = 0.94 + 0.06 * sin(vPos.y * 420.0 + vPos.x * 160.0);
     vec3 albedo = uBase * grain;
 
@@ -224,7 +315,6 @@
       vec3 diff = (vec3(1.0) - F) * (1.0 - uMetal) * albedo * ndl * Cs[i] * 0.65;
       col += diff + spec;
     }
-    // Studio softbox reflection fill so brushed titanium gleams luxuriously
     vec3 R = reflect(-V, N);
     float envTop = smoothstep(-0.2, 0.85, R.y);
     vec3 env = mix(vec3(0.10, 0.09, 0.12), vec3(0.72, 0.70, 0.68), envTop);
@@ -279,7 +369,6 @@
     }
     return o;
   }
-  // Rotate Z-up CAD solid to Y-up studio viewer (-90 deg around X)
   const ZUP_TO_YUP = new Float32Array([1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1]);
 
   function parseGlb(buf) {
@@ -306,7 +395,7 @@
   }
 
   const meshCache = {};
-  const st = { key: "corset", finish: "titanium", yaw: 0.42, pitch: 0.25, dist: 0.56, dragging: false, lx: 0, ly: 0 };
+  const st = { key: "full_anatomy", finish: "titanium", yaw: 0.36, pitch: 0.14, dist: 0.82, dragging: false, lx: 0, ly: 0 };
 
   async function selectPiece(key) {
     const p = PIECES[key];
@@ -322,6 +411,9 @@
     document.getElementById("pCode").textContent = p.code;
     document.getElementById("pTitle").textContent = p.title;
     document.getElementById("pDesc").textContent = p.desc;
+    document.getElementById("pRepairTool").textContent = p.repairTool;
+    document.getElementById("pSwapTime").textContent = p.swapTime;
+    document.getElementById("pRepairDetail").textContent = p.repairDetail;
     document.getElementById("pAudit").textContent = p.audit;
     document.getElementById("pBbox").textContent = p.bbox;
     document.getElementById("pMass").textContent = p.mass;
@@ -372,7 +464,7 @@
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (!st.dragging) st.yaw += dt * 0.32;
+    if (!st.dragging) st.yaw += dt * 0.30;
 
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.max(2, Math.floor(canvas.clientWidth * dpr));
@@ -407,8 +499,8 @@
     requestAnimationFrame(frame);
   }
 
-  selectPiece("corset").catch(err => {
-    if (statusEl) statusEl.textContent = "3D preview error - direct STL/3MF downloads ready";
+  selectPiece("full_anatomy").catch(err => {
+    if (statusEl) statusEl.textContent = "3D preview unavailable - direct STL/3MF downloads active";
     console.error(err);
   });
   requestAnimationFrame(frame);

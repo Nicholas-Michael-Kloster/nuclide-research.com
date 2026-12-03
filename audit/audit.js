@@ -8,9 +8,9 @@
     {
       id: "free-open-core",
       badge: "OPEN-CORE · GPL-3.0",
-      name: "Free Open-Core CLI & Browser Lab",
-      price: "FREE",
-      cadence: "No price · First-come, first-served (Open Preview)",
+      name: "Open-Core CLI & Browser Lab",
+      price: "Open Edition",
+      cadence: "Open Edition · Allocation by Request",
       highlight: false,
       features: [
         "Pure Python 3.10+ stdlib nuclide-cryptogate CLI & GitHub Action (140/140 pytest, 0 strict mypy issues)",
@@ -21,15 +21,15 @@
       ],
       primary_label: "Open Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
-      secondary_label: "Sponsor Open Core ($0+)",
+      secondary_label: "Sponsor Open Research",
       secondary_href: SPONSORS_URL
     },
     {
       id: "lab-kit",
       badge: "HANDS-ON TRAINING · 8 LABS",
       name: "Applied Cryptanalysis & PQC Lab Kit",
-      price: "FREE",
-      cadence: "No price · First-come, first-served (Open Preview)",
+      price: "Open Edition",
+      cadence: "Open Edition · Allocation by Request",
       highlight: false,
       features: [
         "8 structured labs: ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI",
@@ -38,7 +38,7 @@
         "SHA256SUMS.lab sealed workbook & reference solutions",
         "University/Team syllabus license for cohorts up to 30 seats"
       ],
-      primary_label: "Purchase via GitHub Sponsors",
+      primary_label: "Request Lab Kit",
       primary_href: SPONSORS_URL,
       secondary_label: "Request Lab Kit via Sponsors",
       secondary_href: SPONSORS_URL
@@ -47,8 +47,8 @@
       id: "commercial-license",
       badge: "COMMERCIAL DUAL-LICENSE*",
       name: "NuClide CryptoGate Commercial License",
-      price: "FREE",
-      cadence: "No price · First-come, first-served (Open Preview)",
+      price: "Open Edition",
+      cadence: "Open Edition · Allocation by Request",
       highlight: true,
       features: [
         "Removes GPL-3.0 disclosure obligation for proprietary CI/CD",
@@ -66,8 +66,8 @@
       id: "readiness-audit",
       badge: "72-HOUR TURNAROUND · AIR-GAPPED",
       name: "72-Hour Air-Gapped Crypto & CNSA 2.0 Audit",
-      price: "FREE",
-      cadence: "No price · First-come, first-served (Open Preview)",
+      price: "Open Edition",
+      cadence: "Open Edition · Allocation by Request",
       highlight: false,
       features: [
         "72-hour offline cryptographic inventory & weak-primitive triage",

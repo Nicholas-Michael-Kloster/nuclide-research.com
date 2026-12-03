@@ -320,19 +320,17 @@
         F0 = vec3(0.76, 0.52, 0.24);
         metalness = 0.78;
       } else {
-        // LIVING PHOTOREALISTIC SKIN (natural warm velvet-matte PBR + real hemoglobin SSS)
+        // LIVING PHOTOREALISTIC ZOE SKIN (luminous warm porcelain + dermal specular micro-sheen + hemoglobin SSS)
         vec3 texCol = pow(texture(uTexAlbedo, vUv).rgb, vec3(2.2));
         float sssMap = texture(uTexSSS, vUv).r;
-        albedo = texCol * vec3(0.84, 0.80, 0.78);
-        rough = mix(0.56, 0.44, sssMap * 0.45);
-        F0 = vec3(0.022);
-        sssAmt = 0.24 + 0.30 * sssMap;
-        sssTint = vec3(0.80, 0.17, 0.09);
+        albedo = texCol * vec3(0.92, 0.87, 0.84);
+        rough = mix(0.46, 0.36, sssMap * 0.45);
+        F0 = vec3(0.026);
+        sssAmt = 0.28 + 0.32 * sssMap;
+        sssTint = vec3(0.82, 0.16, 0.10);
       }
     } else if (uPart == 1) {
-      // DUAL-SHELL ANATOMICAL HIGH-POLY EYES:
-      // Pass 0: Opaque inner sclera + golden-hazel iris + crisp black pupil (discard transparent outer cornea!)
-      // Pass 1: Crystal-clear wet corneal glass shell with razor-sharp dual studio catchlights!
+      // DUAL-SHELL ANATOMICAL HIGH-POLY EYES (Zoe Luminous Sea-Emerald Iris + Wet Cornea Catchlights)
       vec4 eyeTex = texture(uTexAlbedo, vUv);
       if (uMode == 1 || uMode == 5) {
         if (uPass == 1 || eyeTex.a < 0.25) discard;
@@ -341,10 +339,14 @@
         metalness = (uMode == 5) ? 0.75 : 0.0;
       } else if (uPass == 0) {
         if (eyeTex.a < 0.25) discard;
-        // Inner eyeball: luminous crisp white sclera + natural warm golden-hazel iris (zero red SSS!)
-        albedo = pow(eyeTex.rgb, vec3(2.2)) * 1.18;
-        rough = 0.20;
-        F0 = vec3(0.032);
+        vec3 eyeLin = pow(eyeTex.rgb, vec3(2.2)) * 1.18;
+        float eMax = max(eyeLin.r, max(eyeLin.g, eyeLin.b));
+        float eMin = min(eyeLin.r, min(eyeLin.g, eyeLin.b));
+        float irisMask = smoothstep(0.03, 0.14, eMax - eMin) * (1.0 - smoothstep(0.32, 0.58, eMax));
+        vec3 emeraldIris = vec3(0.07, 0.34, 0.22) * (0.65 + 1.45 * eMax);
+        albedo = mix(eyeLin, emeraldIris, irisMask * 0.92);
+        rough = 0.18;
+        F0 = vec3(0.034);
         sssAmt = 0.0;
       } else {
         // Outer refractive wet cornea shell (alpha < 0.25 in brown_eye.png)
@@ -391,9 +393,10 @@
         F0 = vec3(0.68, 0.46, 0.20);
         metalness = 0.72;
       } else {
-        albedo = pow(t.rgb, vec3(2.2)) * mix(0.45, 0.76, rootFade);
-        rough = 0.42;
-        F0 = vec3(0.032 * rootFade);
+        // Zoe Lustrous Venetian Copper-Auburn Renaissance Hair
+        albedo = pow(t.rgb, vec3(2.2)) * vec3(1.16, 0.62, 0.34) * mix(0.50, 0.86, rootFade);
+        rough = 0.38;
+        F0 = vec3(0.038 * rootFade);
         hairSheen = rootFade;
       }
     } else if (uPart == 5) {

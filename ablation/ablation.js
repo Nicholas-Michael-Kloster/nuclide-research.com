@@ -14,7 +14,7 @@
         "title": "Zoe Free-Token Auto Mode (Offline-First)",
         "command": "ablation zoe --binary firmware.bin --va 0x4012a0 --mode zoe-auto",
         "provider": "Zoe Free-Token Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)",
-        "cloud_tokens": "$0.00 marginal cloud token cost (0 tokens)",
+        "cloud_tokens": "0 cloud tokens (100% local execution)",
         "abstention_gate": "Zoe Calibrated Abstention Gate | Ambiguous => deliberate or abstain",
         "summary": "Built completely from scratch for defensive reverse-engineering: probes loopback llama-server (:8080) or Ollama (:11434) with strict loopback-only URL enforcement, or falls back in <5 ms to deterministic Gear-1 Zoe-ELIZA static taint & disassembly triage."
       },
@@ -101,8 +101,8 @@
         "id": "tier-community",
         "badge": "EARLY ACCESS · LICENSED CORE",
         "name": "Community CLI & Workbench",
-        "price": "FREE",
-        "cadence": "No price · First-come, first-served (Open Preview)",
+        "price": "Open Edition",
+        "cadence": "Open Edition · Allocation by Request",
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -111,15 +111,15 @@
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
         ],
-        "cta_label": "Claim Free Access (First-Come, First-Served)",
+        "cta_label": "Request Edition",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
         "id": "tier-pro",
         "badge": "COMMERCIAL DUAL-LICENSE*",
         "name": "Pro / Researcher",
-        "price": "FREE",
-        "cadence": "No price · First-come, first-served (Open Preview)",
+        "price": "Open Edition",
+        "cadence": "Open Edition · Allocation by Request",
         "highlight": true,
         "features": [
           "Everything in Community plus commercial dual-license on NuClide Research's original ablation code*",
@@ -128,15 +128,15 @@
           "Pre-built cross-platform desktop bundles & priority release channel",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "Claim Free Access (First-Come, First-Served)",
+        "cta_label": "Request Edition",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
         "id": "tier-team",
         "badge": "ENTERPRISE & DEFENSE IR",
         "name": "Team / Commercial",
-        "price": "FREE",
-        "cadence": "No price · First-come, first-served (Open Preview)",
+        "price": "Open Edition",
+        "cadence": "Open Edition · Allocation by Request",
         "highlight": false,
         "features": [
           "Multi-seat commercial licensing for engineering, DFIR & firmware teams",
@@ -145,7 +145,7 @@
           "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
           "Custom ISA lifters, internal MCP security hardening & engineering retainer"
         ],
-        "cta_label": "Claim Free Access (First-Come, First-Served)",
+        "cta_label": "Request Edition",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       }
     ]

@@ -282,22 +282,23 @@ a { color: inherit; }
 
 .piece-tabs {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 18px;
 }
 
 .piece-tab {
-  padding: 10px 12px;
+  padding: 9px 10px;
   border: 1px solid var(--rule);
   background: transparent;
   color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
   text-align: left;
+  line-height: 1.35;
 }
 
 .piece-tab.is-active,
@@ -305,6 +306,59 @@ a { color: inherit; }
   border-color: var(--ink);
   background: var(--ink);
   color: var(--bg);
+}
+
+.repair-strip {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  background: var(--surface);
+}
+.repair-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.repair-strip p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.modular-section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.modular-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+.modular-card {
+  padding: 22px 20px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.modular-card h3 {
+  margin: 8px 0 10px;
+  font-size: 1.18rem;
+  font-weight: 500;
+}
+.modular-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 .cad-inspector-panel h3 {
@@ -330,7 +384,8 @@ a { color: inherit; }
 }
 
 @media (max-width: 920px) {
-  .cad-stage-grid { grid-template-columns: 1fr; gap: 24px; }
+  .cad-stage-grid, .modular-pillars { grid-template-columns: 1fr; gap: 20px; }
+  .piece-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #cadCanvas { height: 320px; }
   .finish-bar { grid-template-columns: repeat(2, 1fr); }
   .finish-btn { border-bottom: 1px solid rgba(244, 238, 228, 0.14); }
