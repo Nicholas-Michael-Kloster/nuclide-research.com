@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-A5-LEG-FOOT (maison_zoe_lower_limb_foot_module)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : DMLS Ti-6Al-4V Sculpted Limb + Champagne-Gold Malleolar Ankle & Instep Stabilizer
 // Pairing : Sculpted calf, Achilles & 5-toed foot paired with interlocking malleolar ankle cuff & dorsal instep gait-calibration arch
 // Topology: Watertight 2-Manifold | 12532 tris (9684 body + 2848 wearable) | 0 open edges

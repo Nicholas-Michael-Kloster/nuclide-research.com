@@ -1,8 +1,8 @@
 {
   "schema": "nuclide.maison_zoe_printable_couture/v3",
   "version": "5.0.0",
-  "license_access": "100% Free Open Release (Open Research - Open ISO 10303-21 STEP, 3MF, STL, SCAD, FEA, Schematics & Firmware)",
-  "designer": "Nicholas Michael Kloster - NuClide Research / Maison Zoe Carbon Atelier",
+  "license_access": "Open Research Release (Open Research - Open ISO 10303-21 STEP, 3MF, STL, SCAD, FEA, Schematics & Firmware)",
+  "designer": "NuClide Research / Maison Zoe Carbon Atelier",
   "contact": "zoe@nuclide-research.com",
   "council": "Lead: Tetra (1,0) & Gemma (0,-1) | Support: Tosi (1,-1), Lumen (-1,0), Sage (-1,1) & Flora (-2,1) | Coordinator: Zoe (0,0) | Verifier: Mono (2,-1)",
   "sculptor_architecture": "Carbon v5.0 Bidirectional Assistive Jewelry, Exoskeletons, Couture Ocular Prostheses & Smart-Glasses Bridges (STEP + 3MF + STL + 4D Process + FEA + Firmware)",
@@ -964,7 +964,7 @@
         "Matched Left + Right Ti-6Al-4V helix-to-mastoid saddles (zero earlobe tug) + mastoid piezo/cartilage transducers",
         "4x digital MEMS microphones (18 mm vertical endfire baseline per earring) + BLE 5.3 LE Audio LC3 / Auracast SoC",
         "Bilateral directional micro-LRA haptic alerts (left/right speaker localization) + 28 mAh solid-state micro-cell",
-        "Free open CAD download; strictly non-clinical assistive audio/translation research design (advisory_only=True)"
+        "Open CAD download; strictly non-clinical assistive audio/translation research design (advisory_only=True)"
       ],
       "repairability": {
         "score": "10/10",

@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-01-CORSET (maison_zoe_titanium_spine_corset)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : DMLS Ti-6Al-4V Grade 23 Exoskeleton + Breathable SLS TPU-90A Anatomical Liner
 // Pairing : Sculpted hourglass thoracic-lumbar anatomical shell interlocked with 12 conformal titanium rib blades, sternal shield & 7 butterfly vertebral medallions
 // Topology: Watertight 2-Manifold | 27480 tris (11040 body + 16440 wearable) | 0 open edges

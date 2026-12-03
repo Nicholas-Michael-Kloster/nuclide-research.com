@@ -163,7 +163,7 @@
   }
 
   // =========================================================================
-  // DIRECT FREE OPEN CAD ACCESS
+  // DIRECT OPEN CAD ACCESS
   // =========================================================================
   document.querySelectorAll(".open-dmanus5-cad-btn").forEach(btn => {
     btn.addEventListener("click", () => {

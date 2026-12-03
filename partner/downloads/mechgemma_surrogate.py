@@ -13,7 +13,7 @@ Implements both unified halves connecting solid/textile/skin biomechanics to `go
     keratocytes, and RPE) screening with strict non-clinical & epigenetic wet-lab boundaries.
   - Half B (`MechGemmaSurrogate`): Tokenizes Ch. 15 EDDBMS 5-tuples (`Name, Symbol, Type, Value, Unit`),
     conditions on closed-form Laplace + Hayes analytical priors (`mean_delta_global`), ranks nonlinear
-    3D mechanical residual tokens calibrated by Kloster `Phi_4(p)`, and decodes continuous contact
+    3D mechanical residual tokens calibrated by Zoe `Phi_4(p)`, and decodes continuous contact
     pressure, tangential shear, and unilateral gap via an ELU Fischer-Burmeister complementarity
     `MechanicsDecoder` (`g_N >= 0`, `p_N >= 0`, `g_N * p_N = 0`) in `< 5 ms`.
 """
@@ -27,11 +27,11 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from .kloster_cellgemma_bridge import (
+from .zoe_cellgemma_bridge import (
     CANONICAL_HGNC_PANEL,
     CONSTITUTIONAL_FLAGS,
     CellGemmaPromptSpec,
-    KlosterCellGemmaCalibrator,
+    ZoeCellGemmaCalibrator,
     compile_cellgemma_prompt,
     normalize_hgnc_cell_sentence,
 )
@@ -453,7 +453,7 @@ class MechanoMimeticTransducer:
                 base_logits[gene_idx["GFAP"]] += 3.8
 
         trajectories = base_logits[None, :] + rng.normal(0.0, 0.18, size=(k_rollouts, 2 * g_count))
-        calibrated = KlosterCellGemmaCalibrator.calibrate_signed_gene_trajectories(
+        calibrated = ZoeCellGemmaCalibrator.calibrate_signed_gene_trajectories(
             genes, trajectories, baseline, temperature=0.7
         )
 
@@ -477,7 +477,7 @@ class MechanoMimeticTransducer:
             },
             "mechano_transduction": transduced,
             "compiled_cellgemma_prompt": compiled,
-            "kloster_calibrated_output": calibrated,
+            "zoe_calibrated_output": calibrated,
             "ocular_epigenetic_boundaries": ocular_boundaries,
             "constitutional": dict(CONSTITUTIONAL_FLAGS),
         }
@@ -548,7 +548,7 @@ class MechGemmaSurrogate:
         shear = LiDaiBiomechanicsPhysics.asymmetric_coulomb_shear(p_n, mu_in, mu_out)
         prickle = LiDaiBiomechanicsPhysics.euler_fiber_prickle_buckling(e_fiber_gpa, d_fiber_um, l_protrude_mm)
 
-        # Stage 1: Signed residual mechanical token distribution (`+TOKEN` / `-TOKEN`) + Kloster Phi_4
+        # Stage 1: Signed residual mechanical token distribution (`+TOKEN` / `-TOKEN`) + Zoe Phi_4
         m_count = len(MECHGEMMA_RESIDUAL_TOKENS)
         logits = np.full(2 * m_count, -2.0, dtype=np.float64)
         # Index 0..m_count-1 = +TOKEN; m_count..2*m_count-1 = -TOKEN
@@ -574,7 +574,7 @@ class MechGemmaSurrogate:
 
         probs = np.exp(logits - np.max(logits))
         probs = probs / np.sum(probs)
-        kernels = KlosterCellGemmaCalibrator.master_generating_kernels(probs)
+        kernels = ZoeCellGemmaCalibrator.master_generating_kernels(probs)
 
         ranked_tokens: List[str] = []
         for idx, tok in enumerate(MECHGEMMA_RESIDUAL_TOKENS):
@@ -608,7 +608,7 @@ class MechGemmaSurrogate:
                 "fischer_burmeister_residual": projected["fischer_burmeister_residual"],
             },
             "top_residual_tokens": [tok for _, tok in ranked_tokens[:5]],
-            "kloster_phi4_confidence": round(kernels["Phi4_root"], 5),
+            "zoe_phi4_confidence": round(kernels["Phi4_root"], 5),
             "capillary_perfusion_safe": p_n < CAPILLARY_PERFUSION_CEILING_PA,
             "prickle_safe": prickle["prickle_safe"],
             "passes_all_safety_gates": passes_all_gates,

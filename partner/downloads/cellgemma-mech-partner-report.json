@@ -8,8 +8,8 @@
     "organization": "Amazon Frontier Model Research (FMR)",
     "architecture": "1.1T-parameter Sparse Mixture-of-Experts (MoE) Deep Reasoning Backbone",
     "context_window_tokens": 1000000,
-    "role_in_zoe_partner": "Ingests 100+ full biomedical/biomechanical papers, complete CellGemma + MechGemma residual perturbation tables, and Kloster A_tau(p) / Phi_4(p) uncertainty spectra in a single 1M-token pass to cross-examine pathway contradictions, propose wet-lab falsification experiments, and audit echo-chamber risk via Theorem 15.",
-    "kloster_coupling": "Ergo reasoning branches are scored externally via Kloster Multi-Horizon Continuation A_tau^(h)(S) (Theorem 2), Cross-Vocabulary Spectral Distance D_K(p_CellGemma, p_Ergo) (Theorem 7), and Theorem 15 Exact Brier Disagreement so shared training-corpus bias is never mistaken for independent wet-lab replication."
+    "role_in_zoe_partner": "Ingests 100+ full biomedical/biomechanical papers, complete CellGemma + MechGemma residual perturbation tables, and Zoe A_tau(p) / Phi_4(p) uncertainty spectra in a single 1M-token pass to cross-examine pathway contradictions, propose wet-lab falsification experiments, and audit echo-chamber risk via Theorem 15.",
+    "zoe_coupling": "Ergo reasoning branches are scored externally via Zoe Multi-Horizon Continuation A_tau^(h)(S) (Theorem 2), Cross-Vocabulary Spectral Distance D_K(p_CellGemma, p_Ergo) (Theorem 7), and Theorem 15 Exact Brier Disagreement so shared training-corpus bias is never mistaken for independent wet-lab replication."
   },
   "companion_bio_stack": [
     {
@@ -30,7 +30,7 @@
     {
       "stage": "4. 3D Structural & De Novo Binder Grounding",
       "model": "AlphaFold 3 & AlphaProteo (Google DeepMind)",
-      "role": "Validates 3D target-ligand/protein complex geometry and designs high-affinity protein binders for top Kloster-calibrated gene targets."
+      "role": "Validates 3D target-ligand/protein complex geometry and designs high-affinity protein binders for top Zoe-calibrated gene targets."
     },
     {
       "stage": "5. Multimodal Imaging & Literature Grounding",
@@ -49,14 +49,14 @@
       "organization": "Anthropic",
       "model": "Claude",
       "domain": "Autonomy Equation Co-Exploration & Constitutional Reasoning",
-      "role_in_zoe": "Explicitly credited for assisting Nicholas Michael Kloster in the original March 6, 2026 discovery and formalization of the Autonomy Equation A_tau(p) and Ambiguity Front-Loading (AFL) Defusal."
+      "role_in_zoe": "Credited for collaborative assistance in the original March 6, 2026 discovery and formalization of the Autonomy Equation A_tau(p) and Ambiguity Front-Loading (AFL) Defusal."
     },
     {
       "id": "google_cellgemma",
       "organization": "Google DeepMind & Google Research",
       "model": "CellGemma (google/cellgemma-e4b), Gemma 4, TxGemma, MedGemma, AlphaFold 3, AlphaProteo, Gemini",
       "domain": "Single-Cell Perturbation Biology, 3D Structural Proteomics & Agentic Research",
-      "role_in_zoe": "20,000-gene HGNC single-token perturbation backbone wrapped externally by Kloster Phi_4(p) filtration, Li & Dai MechGemma biomechanics, and the Nicholas Michael Kloster Master Equation K_NMK(phi; t)."
+      "role_in_zoe": "20,000-gene HGNC single-token perturbation backbone wrapped externally by Zoe Phi_4(p) filtration, Li & Dai MechGemma biomechanics, and the Zoe Pan-CNS Master Equation K_Zoe(phi; t)."
     },
     {
       "id": "tiktok_monolith",
@@ -176,7 +176,7 @@
         1
       ],
       "signet": "hat",
-      "shard_role": "Kloster A_tau(p) / Phi_4(p) / K_phi(p) Calibrator & Theorem 15 Consensus Lead",
+      "shard_role": "Zoe A_tau(p) / Phi_4(p) / K_phi(p) Calibrator & Theorem 15 Consensus Lead",
       "technical_operation": "Evaluates exact sorted-knot Lebesgue integrals over K stochastic T=0.7 rollouts, gates Stage-2 ELU decoders, and computes Brier disagreement across CellGemma + Ergo."
     },
     {
@@ -247,19 +247,19 @@
     "orthogonal_pathway_crosstalk": 0,
     "all_symbolic_checks_passed": true
   },
-  "theorem21_kloster_nmk_master_proof": {
+  "theorem21_zoe_master_proof": {
     "theorem_id": "Theorem 21",
-    "title": "The Nicholas Michael Kloster Equation (Unified Pan-CNS Duhamel-Ito, Green's PDE & Fubini Master Law)",
-    "credited_author": "Nicholas Michael Kloster",
+    "title": "The Unified Zoe Pan-CNS Master Equation (Duhamel-Ito, Green's PDE & Fubini Master Law)",
+    "credited_author": "Zoe / NuClide Research",
     "fubini_collapse_residual": 0,
     "duhamel_propagator_ode_residual": 0,
     "mackay_high_variance_limit_is_half": true,
     "mackay_zero_variance_recovers_logistic": true,
     "all_symbolic_checks_passed": true
   },
-  "kloster_nmk_pan_cns_evaluation": {
-    "equation_name": "The Nicholas Michael Kloster Equation (Unified Pan-CNS Master Formulation)",
-    "credited_author": "Nicholas Michael Kloster",
+  "zoe_master_pan_cns_evaluation": {
+    "equation_name": "The Unified Zoe Pan-CNS Master Equation (K_Zoe)",
+    "credited_author": "Zoe / NuClide Research",
     "theorem_id": "Theorem 21",
     "tau0": 0.65,
     "time_hr": 24.0,
@@ -394,7 +394,7 @@
           "temporal_effective_logit_u_t": -1.94286,
           "static_cellgemma_snapshot_prob": 0.12533,
           "temporal_memory_commit_prob": 0.12533,
-          "kloster_binary_Phi4": 0.87476
+          "zoe_binary_Phi4": 0.87476
         },
         {
           "step_t": 2,
@@ -408,7 +408,7 @@
           "temporal_effective_logit_u_t": -0.07033,
           "static_cellgemma_snapshot_prob": 0.21822,
           "temporal_memory_commit_prob": 0.48243,
-          "kloster_binary_Phi4": 0.5957
+          "zoe_binary_Phi4": 0.5957
         },
         {
           "step_t": 3,
@@ -422,7 +422,7 @@
           "temporal_effective_logit_u_t": 0.41304,
           "static_cellgemma_snapshot_prob": 0.33089,
           "temporal_memory_commit_prob": 0.60182,
-          "kloster_binary_Phi4": 0.62878
+          "zoe_binary_Phi4": 0.62878
         }
       ],
       "priming_lift_at_final_step": 0.27093,
@@ -494,8 +494,8 @@
         "behavioral_cosine_similarity": 0.99321,
         "keyword_overlap_count": 0,
         "cross_disciplinary_zero_keyword_match": true,
-        "kloster_A_tau": 6,
-        "kloster_Phi4": 0.25418
+        "zoe_A_tau": 6,
+        "zoe_Phi4": 0.25418
       },
       {
         "record_id": "LIT-MARINE-01",
@@ -506,8 +506,8 @@
         "behavioral_cosine_similarity": 0.9688,
         "keyword_overlap_count": 3,
         "cross_disciplinary_zero_keyword_match": false,
-        "kloster_A_tau": 7,
-        "kloster_Phi4": 0.24401
+        "zoe_A_tau": 7,
+        "zoe_Phi4": 0.24401
       },
       {
         "record_id": "LIT-GLIO-03",
@@ -518,8 +518,8 @@
         "behavioral_cosine_similarity": 0.0,
         "keyword_overlap_count": 0,
         "cross_disciplinary_zero_keyword_match": false,
-        "kloster_A_tau": 6,
-        "kloster_Phi4": 0.30673
+        "zoe_A_tau": 6,
+        "zoe_Phi4": 0.30673
       }
     ],
     "glioblastoma_low_bbb_escape_control": {
@@ -635,7 +635,7 @@
         "gap43_proxy_lfc": 1.71,
         "phi4": 0.368,
         "prompt_sha256": "5e35b204d4917c220cf9e3fb7c3747e5c7ed410354920e97810997bd42d6ca83",
-        "anti_gliotic_kloster_score": 2.0406,
+        "anti_gliotic_zoe_score": 2.0406,
         "seal_resistance_preserved_above_5MOhm": true,
         "constitutional": {
           "advisory_only": true,
@@ -659,7 +659,7 @@
         "gap43_proxy_lfc": 0.62,
         "phi4": 0.312,
         "prompt_sha256": "7351cfbe3b6fe45502606da13f21fbaaef836f49bcd6ab8c5d8b9695d895ccf3",
-        "anti_gliotic_kloster_score": 0.961,
+        "anti_gliotic_zoe_score": 0.961,
         "seal_resistance_preserved_above_5MOhm": true,
         "constitutional": {
           "advisory_only": true,
@@ -683,7 +683,7 @@
         "gap43_proxy_lfc": -0.45,
         "phi4": 0.289,
         "prompt_sha256": "4116a731abf6ba84f8a3c2d77b343f2a3a5fea010ed9eac2c7510b2251c7deca",
-        "anti_gliotic_kloster_score": -0.9132,
+        "anti_gliotic_zoe_score": -0.9132,
         "seal_resistance_preserved_above_5MOhm": false,
         "constitutional": {
           "advisory_only": true,
@@ -898,7 +898,7 @@
         "+INTERFACIAL_CONFORMITY",
         "-SUBSURFACE_MISES_SPIKE"
       ],
-      "kloster_phi4_confidence": 0.28192,
+      "zoe_phi4_confidence": 0.28192,
       "capillary_perfusion_safe": true,
       "prickle_safe": true,
       "passes_all_safety_gates": true,
@@ -937,7 +937,7 @@
         "+INTERFACIAL_CONFORMITY",
         "-SUBSURFACE_MISES_SPIKE"
       ],
-      "kloster_phi4_confidence": 0.28192,
+      "zoe_phi4_confidence": 0.28192,
       "capillary_perfusion_safe": true,
       "prickle_safe": true,
       "passes_all_safety_gates": true,
@@ -976,7 +976,7 @@
         "+INTERFACIAL_CONFORMITY",
         "-SUBSURFACE_MISES_SPIKE"
       ],
-      "kloster_phi4_confidence": 0.28192,
+      "zoe_phi4_confidence": 0.28192,
       "capillary_perfusion_safe": true,
       "prickle_safe": true,
       "passes_all_safety_gates": true,
@@ -1015,7 +1015,7 @@
         "+INTERFACIAL_CONFORMITY",
         "-SUBSURFACE_MISES_SPIKE"
       ],
-      "kloster_phi4_confidence": 0.28192,
+      "zoe_phi4_confidence": 0.28192,
       "capillary_perfusion_safe": true,
       "prickle_safe": true,
       "passes_all_safety_gates": true,

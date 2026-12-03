@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - UCC-01-DUAL-TRACK-KIT (maison_zoe_ucc01_and_4d_cuffs)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : u-LPBF Ti-6Al-4V ELI (15 um layers, 720 C vacuum anneal, Ra < 0.2 um) + Multi-Material 4D Micro-DLP (Tg = 34.5 C)
 // Pairing : Complete Phase 1 perioral manufacturing plate: shared 3.20x1.65 mm UCC-01 cartridge, Track A 4.20 mm pierced threadless tops w/ 0.45 mm bent pins, and Track B CUFF-S/M/L non-pierced 4D cuffs in both 22 C as-printed and 35 C recovered states
 // Topology: Watertight 2-Manifold | 10128 tris (384 body + 9744 wearable) | 0 open edges

@@ -21,9 +21,9 @@ How Combining Ablation + CellGemma Upgrades BOTH Simultaneously:
        (a) subword hex fragmentation -> solved via **Whole-Primitive Binary Sentences**;
        (b) 85% libc/CRT/RTOS boilerplate -> solved via **Stage-0 Runtime Mean-Shift Subtraction**
            (`mean_delta_runtime`), emitting ONLY signed residual security tokens (`+UNAUTH_MMIO_SINK`,
-           `-HMAC_TAG_CHECK`, `-NONCE_REPLAY_GUARD`) calibrated by Kloster `Phi_4(p)`;
+           `-HMAC_TAG_CHECK`, `-NONCE_REPLAY_GUARD`) calibrated by Zoe `Phi_4(p)`;
        (c) static instructions vs causal impact -> solved via **In-Silico Branch Knock-Out Sweeps**
-           (auditing the `NCL-SPEC-CBSI-MZ01` spinal bridge firmware gates via Kloster `D_K`!).
+           (auditing the `NCL-SPEC-CBSI-MZ01` spinal bridge firmware gates via Zoe `D_K`!).
 """
 
 from __future__ import annotations
@@ -39,9 +39,9 @@ from .cbsi_mz01_wetware_bridge import (
     MedallionCryptoLink,
     WetwareCMOSBridge,
 )
-from .kloster_cellgemma_bridge import (
+from .zoe_cellgemma_bridge import (
     CONSTITUTIONAL_FLAGS,
-    KlosterCellGemmaCalibrator,
+    ZoeCellGemmaCalibrator,
 )
 
 
@@ -222,7 +222,7 @@ class ResidualBinarySentenceAnalyzer:
         observed_primitive_counts: Mapping[str, float],
         runtime_baseline_counts: Mapping[str, float],
     ) -> Dict[str, Any]:
-        """Subtract compiler/RTOS housekeeping baseline (`mean_delta_runtime`) so Kloster `Phi_4` concentrates
+        """Subtract compiler/RTOS housekeeping baseline (`mean_delta_runtime`) so Zoe `Phi_4` concentrates
         purely on true security/behavioral anomalies rather than 85% libc/CRT boilerplate!
         """
         raw_vec = np.array([max(0.0, float(observed_primitive_counts.get(p, 0.0))) for p in cls.CANONICAL_BINARY_PRIMITIVES])
@@ -237,8 +237,8 @@ class ResidualBinarySentenceAnalyzer:
         signed_mass = np.concatenate([pos_part, neg_part]) + 1e-6
         p_residual = signed_mass / np.sum(signed_mass)
 
-        k_raw = KlosterCellGemmaCalibrator.master_generating_kernels(p_raw)
-        k_res = KlosterCellGemmaCalibrator.master_generating_kernels(p_residual)
+        k_raw = ZoeCellGemmaCalibrator.master_generating_kernels(p_raw)
+        k_res = ZoeCellGemmaCalibrator.master_generating_kernels(p_residual)
 
         m = len(cls.CANONICAL_BINARY_PRIMITIVES)
         ranked_tokens: List[Dict[str, Any]] = []
@@ -320,7 +320,7 @@ def prove_theorem18_bio_binary_duality_sympy() -> Dict[str, Any]:
        escape flux c_2 > 0, whereas knocking out the min-cut {1, 2} reduces flux to exact 0.
     2. Boilerplate Subtraction Concentration Law: Given K boilerplate/housekeeping primitives each of
        heavy equal weight B > 0 and 1 true anomaly/DEG signal of weight S > 0, subtracting the known
-       population baseline B strictly raises Kloster collision/quartic concentration from
+       population baseline B strictly raises Zoe collision/quartic concentration from
        Phi_4(p_raw) < 1 to exact Phi_4(p_residual) == 1!
     """
     c1, c2, B, S = sp.symbols("c1 c2 B S", positive=True)

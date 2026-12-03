@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - PRL-01-PERIORAL-SUITE (maison_zoe_oris_lip_piercing_suite)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : u-LPBF ASTM F3001 / F136 Ti-6Al-4V ELI (Ra < 0.2 um) + 4D Micro-DLP SMP/LCE (Tg = 34.5 C) + DIW 4D MAE
 // Pairing : Strictly extra-oral (zero tooth/gingival contact) bidirectional 400 Hz electromagnetic articulography + 150 Hz 4D magneto-active vermilion pacing bridged to Snap Specs & Meta Glasses via shared 3.20 mm UCC-01 Universal Core Capsules
 // Topology: Watertight 2-Manifold | 26120 tris (20688 body + 5432 wearable) | 0 open edges

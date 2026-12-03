@@ -56,10 +56,10 @@
     "non_clinical_guardrails": false,
     "verified_claims": [
       "10 primitives benchmarked with explicit backends: SHA-384 444.24 MB/s, SHA-512 276.924 MB/s, SHAKE256 281.088 MB/s, KMAC256 214.132 MB/s, SHA3-512 157.119 MB/s.",
-      "BLAKE3 0.834 MB/s pure-Python reference + 6/6 official vectors; ML-KEM-1024 41.79 op/s lab model; ML-DSA-87 0.27 op/s lab model; LMS/XMSS 206.35 op/s; KLOSTER-SPONGE-TREE-512 0.317 MB/s ref."
+      "BLAKE3 0.834 MB/s pure-Python reference + 6/6 official vectors; ML-KEM-1024 41.79 op/s lab model; ML-DSA-87 0.27 op/s lab model; LMS/XMSS 206.35 op/s; ZOE-SPONGE-TREE-512 0.317 MB/s ref."
     ],
     "negative_controls": [
-      "KLOSTER-SPONGE-TREE-512 diffusion cliff at r=4 (z=29,649.23 at r=1 -> z=0.406 ABSTAIN_INSUFFICIENT_EVIDENCE at r=4..12)."
+      "ZOE-SPONGE-TREE-512 diffusion cliff at r=4 (z=29,649.23 at r=1 -> z=0.406 ABSTAIN_INSUFFICIENT_EVIDENCE at r=4..12)."
     ],
     "boundaries": {
       "experimental_only": true,

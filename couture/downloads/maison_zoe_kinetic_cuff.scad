@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-03-CUFF (maison_zoe_kinetic_cuff)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : DMLS Ti-6Al-4V Saddle Frame + Champagne-Gold PVD 5-Bearing Horological Bridge
 // Pairing : Worn standalone on human wrist or docked onto MZ-A4 printed forearm to bridge wrist IMU/strain telemetry with phalanx stabilizer rings
 // Topology: Watertight 2-Manifold | 13608 tris (8640 body + 4968 wearable) | 0 open edges

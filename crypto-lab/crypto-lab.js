@@ -45,7 +45,7 @@
       'digest = hashlib.sha384(payload).hexdigest()'
     ].join("\n"),
     sha512DemoSecret: "nuclide-demo-key",
-    sha512OrigMsg: "role=user&tier=free",
+    sha512OrigMsg: "role=user&mode=open",
     sha512KeyLen: "16",
     sha512Append: "&role=admin&verified=1"
   };
@@ -71,8 +71,8 @@
         { rounds: 80, z_score: 1.3507, m2_unbiased: 0.003935, estimated_s_min: 1991, sac_mean: 0.499634, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" }
       ]
     },
-    kloster_sponge_tree_512: {
-      label: "KLOSTER-SPONGE-TREE-512 (Experimental 1..12 Rounds)",
+    zoe_sponge_tree_512: {
+      label: "ZOE-SPONGE-TREE-512 (Experimental 1..12 Rounds)",
       cliffRound: 4,
       experimental: true,
       note: "experimental_only=True | production_ready=False | independent_peer_review=False | unbreakable_claim=False (Experimental 1024-bit ARX+Chi sponge + 4-ary Merkle tree from nextgen-crypto-bench-report.json; NOT for production use).",
@@ -255,7 +255,7 @@
       flagsNote: "SP 800-208 H=20 sizes (56B LMS pk / 68B XMSS pk)"
     },
     {
-      primitive: "KLOSTER-SPONGE-TREE-512",
+      primitive: "ZOE-SPONGE-TREE-512",
       backend: "pure_python_reference",
       sizeBytes: "64",
       lenExtProof: "Yes (4-ary 0x04 root tag)",
@@ -1134,7 +1134,7 @@
 
     svg.appendChild(svgEl("rect", { x: 0, y: 0, width: w, height: h, fill: "#10060B", rx: 8 }));
 
-    var maxLog = (activeCipherKey === "sha512_rounds" || activeCipherKey === "kloster_sponge_tree_512") ? 5.0 : 4.2;
+    var maxLog = (activeCipherKey === "sha512_rounds" || activeCipherKey === "zoe_sponge_tree_512") ? 5.0 : 4.2;
     var maxTick = Math.floor(maxLog);
     for (var tick = 0; tick <= maxTick; tick += 1) {
       var yTick = padT + plotH - (tick / maxLog) * plotH;

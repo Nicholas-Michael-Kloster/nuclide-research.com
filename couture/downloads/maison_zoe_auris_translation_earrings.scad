@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-08-AURIS-EARRINGS (maison_zoe_auris_translation_earrings)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : DMLS Ti-6Al-4V Mastoid Conduction Saddles + 18k Champagne-Gold PVD Acoustic Chandeliers
 // Pairing : Featherweight (4.6 g) behind-the-ear mastoid bone-conduction & open-concha ear-cuff earrings with 18 mm endfire dual-MEMS beamforming louvers synced via BLE LE Audio (LC3) to Meta Glasses / Snap SPECS for hard-of-hearing clarity & < 25 ms live translation
 // Topology: Watertight 2-Manifold | 9536 tris (2112 body + 7424 wearable) | 0 open edges

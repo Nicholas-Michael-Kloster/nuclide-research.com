@@ -9,7 +9,7 @@
     verify: [
       {
         tag: "SYMPY + PYTEST (10/10)",
-        title: "Verify Theorems 1-21 & Kloster Master Equation",
+        title: "Verify Theorems 1-21 & Zoe Master Equation",
         desc: "Run pytest on zoe-cellgemma-mech/tests/test_cellgemma_mech_partner.py to symbolically verify Fubini collapse, Duhamel-Ito propagators, MacKay probit limits, BCE conservation, and 98.8M x min-cuts.",
         href: "https://github.com/Nicholas-Michael-Kloster/Zoe",
         cta: "Inspect Zoe Monorepo"
@@ -39,31 +39,24 @@
     cite: [
       {
         tag: "MASTER FORMULATION (2026)",
-        title: "Citing The Nicholas Michael Kloster Equation (Theorem 21)",
-        desc: "Kloster, N. M. (2026). The Nicholas Michael Kloster Equation: Unified Pan-CNS Master Formulation (Theorem 21). NuClide Research.",
-        href: "../partner/downloads/NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf",
+        title: "Citing The Zoe Pan-CNS Master Equation (Theorem 21)",
+        desc: "NuClide Research (2026). The Zoe Pan-CNS Master Equation K_Zoe(phi; t): Unified Formulation (Theorem 21).",
+        href: "../partner/downloads/ZOE_MASTER_EQUATION.pdf",
         cta: "Download Treatise (.PDF)"
       },
       {
         tag: "AUTONOMY EQUATION (MARCH 2026)",
         title: "Citing Operational Metacognition & Anthropic Claude Co-Exploration",
-        desc: "Kloster, N. M. (2026). Operational Metacognition, Accessible Volume A_tau(p), and Spectral Filtration (originated March 6, 2026 with assistance from Anthropic Claude). NuClide Research.",
+        desc: "NuClide Research (2026). Operational Metacognition, Accessible Volume A_tau(p), and Spectral Filtration (originated March 6, 2026 with assistance from Anthropic Claude).",
         href: "../partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf",
         cta: "Download Compendium (.PDF)"
       },
       {
         tag: "CELLGEMMA + TEMPORAL SSM",
         title: "Citing CellGemma, TikTok/YouTube Sequence Isomorphism & MechGemma",
-        desc: "Kloster, N. M. (2026). Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics for CellGemma (Theorems 19-20), grounded in Google DeepMind CellGemma & Li and Dai (2006).",
+        desc: "NuClide Research (2026). Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics for CellGemma (Theorems 19-20), grounded in Google DeepMind CellGemma & Li and Dai (2006).",
         href: "../partner/downloads/TEMPORAL_RECEPTOR_ENGAGEMENT_CELLGEMMA.pdf",
         cta: "Download Paper (.PDF)"
-      },
-      {
-        tag: "GLOBAL ECOSYSTEM CREDITS",
-        title: "Acknowledging Partner Models & Open Science",
-        desc: "Credits Anthropic Claude, Google DeepMind, YouTube AI, TikTok Monolith, O'Reilly Media AI, Cisco AI, Fortinet AI, Amazon Ergo, Yale C2S-Scale, CMU Robotics, and 10 leading universities.",
-        href: "../partner/index.html#acknowledgments",
-        cta: "View Full Acknowledgments"
       }
     ]
   };

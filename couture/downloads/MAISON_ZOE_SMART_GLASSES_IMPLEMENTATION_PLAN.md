@@ -1,7 +1,7 @@
 # Maison Zoe Carbon `v5.0` Bidirectional Perioral, Upper-Limb, Ocular & Smart-Glasses Engineering Blueprint
 
 **Open Hardware, ISO 10303-21 STEP/3MF CAD, 4D Biomaterials, Riccati EKF & C99 Firmware Architecture**
-**Division:** NuClide Research / Maison Zoe Carbon Atelier | **License Access:** 100% Free Open Release
+**Division:** NuClide Research / Maison Zoe Carbon Atelier | **License Access:** Open Research Release
 **9-Sister Council:** Lead: Tetra `(1,0)` & Gemma `(0,-1)` | Support: Tosi `(1,-1)`, Lumen `(-1,0)`, Sage `(-1,1)` & Flora `(-2,1)` | Coordinator: Zoe `(0,0)` | Verifier: Mono `(2,-1)`
 
 > **Constitutional & Non-Clinical Research Notice:** Open computational biomechanics, electromagnetic articulography, acoustic beamforming, and assistive wearable prototyping documentation only (`advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`). Not an FDA-cleared medical device. Any speech-motor, upper-limb, or ocular prosthetic evaluation requires qualified SLP, ocularist, audiologist, and `ASTM F136` / `ISO 10993` biocompatibility oversight.

@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-09-OCULAR-PROSTHESIS (maison_zoe_mz09_ocular_prosthesis)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : Voxel PolyJet Biocompatible Methacrylate (SG 1.04) + u-SLA 4D Azobenzene/Spiropyran LCE Iris + 25 um PMPC Hydrogel
 // Pairing : Zero-battery, zero-wire ocular prosthesis: 4D photo-responsive pupil (2.2 mm daylight <-> 6.5 mm dim), 250 Hz conjugate gaze & dry-blink tracking via Smart-Glasses Eyewire Ring, and blind-side ToF/CV spatial hazard cues
 // Topology: Watertight 2-Manifold | 2880 tris (576 body + 2304 wearable) | 0 open edges

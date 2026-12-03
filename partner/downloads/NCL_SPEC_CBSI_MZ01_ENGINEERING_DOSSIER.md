@@ -6,7 +6,7 @@
 
 ## 1. System Topology & Partitioning
 1. **Exoskeletal Carrier (`MZ-01 Titanium Spine Corset`):** Structural `Ti-6Al-4V` rib blades and sternal shield mounted over a `2.2 mm` dual-zone silicone (`mu=0.61` stick-ring) + PTFE (`mu=0.04` relief glide) liner shell. Houses dorsal MEMS/FOG inertial stabilization telemetry and `UCC-01` optical-inductive transceiver capsules gimbaled inside `MR63ZZ` (`3x6x2.5 mm`) butterfly vertebral medallions over `T11-L1`.
-2. **Sub-Dural Wetware-CMOS Bridge (`CBSI-01`):** Battery-free, `HfO2`-passivated CMOS die bonded to a `150-500 um` porous coralline hydroxyapatite interposer seeded with *JelOp* cnidarian pacemaker half-centers, silica-alginate encapsulated photosynthetic symbionts, `Aequorin-GFP` dorsal-root Ca2+ reporters, `RGD`-peptide hydrogel clefts (pre-screened via `CellGemma` + Kloster `Phi_4(p)` for `-GFAP`, `-CSPG4`, `-COL1A1`, `+GAP43`), and `PEDOT:PSS` Methylene Blue redox electrodes.
+2. **Sub-Dural Wetware-CMOS Bridge (`CBSI-01`):** Battery-free, `HfO2`-passivated CMOS die bonded to a `150-500 um` porous coralline hydroxyapatite interposer seeded with *JelOp* cnidarian pacemaker half-centers, silica-alginate encapsulated photosynthetic symbionts, `Aequorin-GFP` dorsal-root Ca2+ reporters, `RGD`-peptide hydrogel clefts (pre-screened via `CellGemma` + Zoe `Phi_4(p)` for `-GFAP`, `-CSPG4`, `-COL1A1`, `+GAP43`), and `PEDOT:PSS` Methylene Blue redox electrodes.
 
 ## 2. Verified Mechanical, Optical, Redox & Cryptographic Specifications
 - **Orthotropic Laplace Contact Pressure:** `2,596.8 Pa` (`19.48 mmHg`), strictly below the `32 mmHg` (`4,230 Pa`) capillary occlusion ceiling (`ischemia_safe = True`).

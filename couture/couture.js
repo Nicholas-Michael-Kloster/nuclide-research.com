@@ -6,7 +6,7 @@
   const KIT_KEY = "mz_free_cad_kit_v5";
 
   // =========================================================================
-  // 1. ALL 19 CARBON v5.0 SPECIMENS (100% VERIFIED METRICS & FREE DOWNLOADS)
+  // 1. ALL 19 CARBON v5.0 SPECIMENS (VERIFIED METRICS & OPEN CAD DOWNLOADS)
   // =========================================================================
   const SPECIMENS = [
     {
@@ -547,7 +547,7 @@
   SPECIMENS.forEach(s => { SPECIMEN_MAP[s.key] = s; });
 
   const LINE_CAPTIONS = {
-    all: "ARCHIVE LINES 00-09 // ALL 19 CARBON ASSEMBLIES FREE TO DOWNLOAD",
+    all: "ARCHIVE LINES 00-09 // ALL 19 CARBON ASSEMBLIES OPEN RESEARCH DOWNLOAD",
     "00": "LINE (00) // UNIVERSAL UCC-01 CORE CAPSULE, 4D CUFF PLATES & BENCH FIXTURES",
     "01": "LINE (01) // SPINAL RECOVERY CORSET (MZ-01) & DORSAL TENSEGRITY EXOSKELETON (MZ-05)",
     "02": "LINE (02) // D'MANUS-5 HAND (MZ-A4) & SCULPTED VITRUVIAN ANATOMY MODULES",
@@ -672,7 +672,7 @@
     });
 
     if (countEl) {
-      countEl.textContent = "SHOWING " + visible.length + " OF " + SPECIMENS.length + " FREE SPECIMENS";
+      countEl.textContent = "SHOWING " + visible.length + " OF " + SPECIMENS.length + " SPECIMENS";
     }
 
     visible.forEach(s => {
@@ -706,11 +706,11 @@
       const tag = document.createElement("span");
       tag.className = "mz-card-tag";
       tag.textContent = "LINE " + s.line;
-      const freeBadge = document.createElement("span");
-      freeBadge.className = "mz-card-free";
-      freeBadge.textContent = "FREE CAD";
+      const openBadge = document.createElement("span");
+      openBadge.className = "mz-card-open";
+      openBadge.textContent = "OPEN CAD";
       topBar.appendChild(tag);
-      topBar.appendChild(freeBadge);
+      topBar.appendChild(openBadge);
 
       const scrub = document.createElement("div");
       scrub.className = "mz-card-scrub";
@@ -961,7 +961,7 @@
   });
 
   // =========================================================================
-  // 5. SAVED FREE CAD KIT DRAWER & LIGHTBOX
+  // 5. SAVED CAD KIT DRAWER & LIGHTBOX
   // =========================================================================
   let savedKit = [];
   try {
@@ -984,7 +984,7 @@
     if (savedKit.length === 0) {
       const empty = document.createElement("p");
       empty.className = "mz-card-spec";
-      empty.textContent = "Your Free CAD Kit is empty. Save any of the 19 specimens to collect direct .STEP, .3MF, and .STL download links (Free Open Release - Open Access).";
+      empty.textContent = "Your CAD Kit is empty. Save any of the 19 specimens to collect direct .STEP, .3MF, and .STL download links (Open Research Release - Open Access).";
       kitList.appendChild(empty);
       return;
     }
@@ -1002,7 +1002,7 @@
         const a = document.createElement("a");
         a.href = s.base + ext;
         a.setAttribute("download", "");
-        a.textContent = "FREE " + ext.toUpperCase();
+        a.textContent = ext.slice(1).toUpperCase();
         row.appendChild(a);
       });
       const rm = document.createElement("button");
@@ -1149,7 +1149,7 @@
       }
       telCtx.stroke();
       telCtx.fillStyle = sub;
-      telCtx.fillText("SINGLE-TOOL TORX T5 MODULARITY  |  0 BOUNDARY EDGES  |  100% FREE ISO 10303-21 .STEP + .3MF", 14, h - 12);
+      telCtx.fillText("SINGLE-TOOL TORX T5 MODULARITY  |  0 BOUNDARY EDGES  |  OPEN ISO 10303-21 .STEP + .3MF", 14, h - 12);
     } else {
       const zOff = currentTrack === "A" ? "-0.85 mm (1.00x PWM)" : "-1.45 mm (+12% PWM)";
       telCtx.fillText("400 HZ 24-STATE RICCATI EKF (RMS 0.28/0.36 MM <= 0.40 MM) + 150 HZ 4D MAE PACING | GATT 0x04: " + zOff, 14, 22);
@@ -1476,7 +1476,7 @@
     if (d3mf) d3mf.href = p.base + ".3mf";
 
     if (!gl) {
-      if (statusEl) statusEl.textContent = "WEBGL2 UNAVAILABLE // FREE DIRECT CAD DOWNLOADS ACTIVE";
+      if (statusEl) statusEl.textContent = "WEBGL2 UNAVAILABLE // OPEN DIRECT CAD DOWNLOADS ACTIVE";
       return;
     }
 
@@ -1497,7 +1497,7 @@
       meshCache[key] = { vao, iCount: parsed.iCount, iType: parsed.iType };
     }
     const tris = Math.round(meshCache[key].iCount / 3).toLocaleString();
-    if (statusEl) statusEl.textContent = p.code + " // FREE OPEN CAD";
+    if (statusEl) statusEl.textContent = p.code + " // OPEN CAD";
     if (triHudEl) triHudEl.textContent = tris + " WATERTIGHT TRIS // 0 OPEN EDGES";
     window.__coutureCadReady = (window.__coutureCadReady || 0) + 1;
   }

@@ -156,7 +156,7 @@
       coord: [-1, 1],
       ganglion_id: 6,
       role: "Peripheral Ganglion 6: Predictive Cerebellum & Metacognition",
-      loop: "Forward dynamics error prediction, Kloster A_tau(p) (tau=0.58), Theorem 13 & Theorem 15",
+      loop: "Forward dynamics error prediction, Zoe A_tau(p) (tau=0.58), Theorem 13 & Theorem 15",
       status: "METACOG_CALIBRATED",
       confidence: "p = 0.960",
       reflex: "2.0 ms",
@@ -1183,7 +1183,7 @@
       set("ergoReasonOut", reason);
       set("ergoKevlarOut", "false (clean local envelope)");
       set("ergoCostOut", "0 calls · 0-token");
-      set("ergoSummaryOut", "Completed locally at 0-token via Eliza (0, 1) + Sage (-1, 1) with Kloster A_tau(p) calibration and SHA-384 provenance receipt.");
+      set("ergoSummaryOut", "Completed locally at 0-token via Eliza (0, 1) + Sage (-1, 1) with Zoe A_tau(p) calibration and SHA-384 provenance receipt.");
     }
   }
 

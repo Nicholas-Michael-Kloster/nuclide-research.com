@@ -74,7 +74,25 @@ test("chrome.js NuClideKit normalizeKitList does not pollute Object.prototype on
   assert.equal(afterItems.length, 4, "Pinned artifact should increment null-prototype map cleanly");
 });
 
-test("legacy payment worker and checkout adapter modules remain absent in pure open-research build", () => {
+test("legacy payment worker, shop, checkout adapter, and raw book reference directories remain absent", () => {
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "workers")), false, "workers/ directory must not exist");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "shop")), false, "shop/ directory must not exist");
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "shop", "checkout-adapter.js")), false, "shop/checkout-adapter.js must not exist");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "phone_ideas")), false, "phone_ideas/ must never enter repository");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "phone_books")), false, "phone_books/ must never enter repository");
+});
+
+test("search-index.json and sitemap.xml are well-formed and exclude /portfolio/ and /shop/", () => {
+  const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
+  assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
+  const searchJson = JSON.parse(searchRaw);
+  assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
+  assert.equal(searchJson.html_page_count, 17, "search-index.json html_page_count must be 17");
+  assert.equal(/\/portfolio\//i.test(searchRaw), false, "search-index.json must not reference /portfolio/");
+  assert.equal(/\/shop\//i.test(searchRaw), false, "search-index.json must not reference /shop/");
+
+  const sitemapRaw = fs.readFileSync(path.join(REPO_ROOT, "sitemap.xml"), "utf8");
+  assert.equal(sitemapRaw.includes("\u2014"), false, "sitemap.xml must contain zero U+2014");
+  assert.equal(/\/portfolio\//i.test(sitemapRaw), false, "sitemap.xml must not contain /portfolio/");
+  assert.equal(/\/shop\//i.test(sitemapRaw), false, "sitemap.xml must not contain /shop/");
 });

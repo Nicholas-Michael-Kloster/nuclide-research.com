@@ -302,7 +302,7 @@ button, select, input {
 }
 
 /* ==========================================================================
-   2. NUMERICAL ARCHIVE BAR (00 - 09 ROVING TABINDEX) & FREE POLICY RIBBON
+   2. NUMERICAL ARCHIVE BAR (00 - 09 ROVING TABINDEX) & OPEN ACCESS RIBBON
    ========================================================================== */
 .mz-index-bar {
   display: flex;
@@ -608,7 +608,7 @@ button, select, input {
   color: var(--mz-ink);
 }
 
-.mz-card-free {
+.mz-card-open {
   background: var(--mz-accent-bg);
   color: var(--mz-accent-fg);
   padding: 3px 7px;
@@ -890,7 +890,7 @@ button, select, input {
   margin: 8px 0 10px 0;
 }
 
-.mz-free-banner {
+.mz-open-banner {
   display: inline-block;
   padding: 5px 10px;
   border: 1px solid var(--mz-ink);

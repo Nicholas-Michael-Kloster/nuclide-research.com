@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-A3-PELVIS (maison_zoe_pelvic_girdle_module)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : DMLS Ti-6Al-4V Grade 23 + Champagne-Gold Iliac Couture Stabilizer Bands
 // Pairing : Sculpted anatomical pelvic-hip chassis paired with dual conformal iliac crest bands & bilateral hip-axis gait calibration rings
 // Topology: Watertight 2-Manifold | 9792 tris (5008 body + 4784 wearable) | 0 open edges

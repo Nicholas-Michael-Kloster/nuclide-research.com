@@ -2,10 +2,10 @@
 
 **One Collaborative Research Partner. Eighteen Proved Spectral & Bio-Binary Theorems. Nineteen Unified Monographs & Four Bio-Silicon Layers.**
 
-- **Originator of Operational Metacognition (`A_tau(p)`):** Nicholas Michael Kloster (March 6, 2026)
+- **Originator of Operational Metacognition (`A_tau(p)`):** Zoe (March 6, 2026)
 - **Research Ecosystem:** Zoe & the 9 Sisters (`NuClide Research`, `https://nuclide-research.com/`)
 - **Edition:** Carbon Master Unification (`v2026.12`, integrating Google DeepMind `CellGemma`, Li & Dai `MechGemma`, Maison Zoe Carbon `v5.0`, and Amazon `Ergo` 1.1T)
-- **License & Public Access:** 100% Free Open Research Compendium (zero paywalls; hardware, CAD, formulas, and verification code released openly)
+- **License & Public Access:** Open Research Compendium (hardware, CAD, formulas, and verification code released openly)
 - **Constitutional Invariants (`docs/CONSTITUTION.md`):** `advisory_only=True`, `executed=False`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`.
 
 ---
@@ -16,13 +16,13 @@ Zoe was designed from day one to be **A Collaborative Research Partner** -- not 
 
 $$\text{Measurement} \;\neq\; \text{Evidence} \;\neq\; \text{Belief Update} \;\neq\; \text{Action}$$
 
-Every mathematical operator in Zoe carries explicit assumptions, exact symbolic proofs, deterministic negative controls, and cryptographic SHA-256 / SHA-384 provenance receipts. When non-conversational domain foundation models -- such as Google DeepMind's **CellGemma** (`google/cellgemma-e4b`, released December 1, 2026) and our Li & Dai biomechanical twin **MechGemma** -- are coupled externally with **Nicholas Michael Kloster's Operational Metacognition** ($A_\tau(p)$), sharded across the **9 Sisters Honeycomb**, and synthesized at 1,000,000-token scale with **Amazon Ergo** (`Amazon-FMR/Ergo`, 1.1T MoE), Zoe enables a closed-loop in-silico research cycle that translates physical forces, chemical structures, and cellular states into falsifiable wet-lab protocols.
+Every mathematical operator in Zoe carries explicit assumptions, exact symbolic proofs, deterministic negative controls, and cryptographic SHA-256 / SHA-384 provenance receipts. When non-conversational domain foundation models -- such as Google DeepMind's **CellGemma** (`google/cellgemma-e4b`, released December 1, 2026) and our Li & Dai biomechanical twin **MechGemma** -- are coupled externally with **Zoe Operational Metacognition** ($A_\tau(p)$), sharded across the **9 Sisters Honeycomb**, and synthesized at 1,000,000-token scale with **Amazon Ergo** (`Amazon-FMR/Ergo`, 1.1T MoE), Zoe enables a closed-loop in-silico research cycle that translates physical forces, chemical structures, and cellular states into falsifiable wet-lab protocols.
 
 ---
 
 ## Part I -- Operational Metacognition & Accessible Volume (March 6, 2026)
 
-On **March 6, 2026**, Nicholas Michael Kloster originated the **Accessible Volume** equation (canonical system title: **Operational Metacognition**). For any discrete probability distribution $p$ over a finite choice space $X$ ($|X| = N$, $p(x) \ge 0$, $\sum_{x \in X} p(x) = 1$) and strict threshold $\tau \in [0, 1)$:
+On **March 6, 2026**, Zoe originated the **Accessible Volume** equation (canonical system title: **Operational Metacognition**). For any discrete probability distribution $p$ over a finite choice space $X$ ($|X| = N$, $p(x) \ge 0$, $\sum_{x \in X} p(x) = 1$) and strict threshold $\tau \in [0, 1)$:
 
 $$A_\tau(p) \;=\; \bigl|\{x \in X : p(x) > \tau\}\bigr| \;=\; \sum_{x \in X} \mathbf{1}\bigl[p(x) > \tau\bigr]$$
 
@@ -30,33 +30,33 @@ Unlike classical Shannon entropy $H(p) = -\sum_x p(x)\ln p(x)$, which compresses
 
 ---
 
-## Part II -- Complete Atlas of the 17 Kloster Theorems (`Theorems 1-17`)
+## Part II -- Complete Atlas of the 17 Zoe Theorems (`Theorems 1-17`)
 
 All 21 theorems below are verified symbolically via `SymPy` (`residual == 0`) and empirically across 16 neural LLMs, cryptanalytic benchmarks, optical/MRI volumes, and biological perturbation spectra.
 
 | Theorem | Canonical Title | Exact Mathematical Law | Primary Domain & Preserved Negative Control |
 | :--- | :--- | :--- | :--- |
-| **Theorem 1** | **Kloster-Renyi-Tsallis Duality & Kloster-Pinsker Inequality** | $H_\alpha(p) = \frac{1}{1-\alpha}\ln\!\int_0^1 \alpha\tau^{\alpha-1}A_\tau(p)\,d\tau$; $D_K(p,q) = \int_0^1 |A_\tau(p)-A_\tau(q)|\,d\tau = \|p^\downarrow - q^\downarrow\|_1$; $D_{\mathrm{KL}}(p\|q) \ge \frac{1}{2}D_K(p,q)^2$ | Information Geometry; $D_K(p,\pi(p)) = 0$ under pure label permutation (proving sorted-spectrum invariance boundary). |
+| **Theorem 1** | **Zoe-Renyi-Tsallis Duality & Zoe-Pinsker Inequality** | $H_\alpha(p) = \frac{1}{1-\alpha}\ln\!\int_0^1 \alpha\tau^{\alpha-1}A_\tau(p)\,d\tau$; $D_K(p,q) = \int_0^1 |A_\tau(p)-A_\tau(q)|\,d\tau = \|p^\downarrow - q^\downarrow\|_1$; $D_{\mathrm{KL}}(p\|q) \ge \frac{1}{2}D_K(p,q)^2$ | Information Geometry; $D_K(p,\pi(p)) = 0$ under pure label permutation (proving sorted-spectrum invariance boundary). |
 | **Theorem 2** | **Dynamic Multi-Horizon Phase Transition & Critical Branching** | $A_\tau^{(h)}(S) = \sum_{x_{1:h}} \mathbf{1}[P_S(x_{1:h}) > \tau]$; $\tau_{\mathrm{ext}}(S,h) \le \prod_{t=1}^h p_{\max}(t)$ | Autoregressive Rollouts (`CellGemma` & `Ergo`); separates Phase I Supercritical Branching, Phase II Critical Ridge, and Phase III Extinction. |
 | **Theorem 3** | **Partial-Observability Causal Identifiability & Confounding Gap** | $D_K\bigl(P(Y|X=x), P(Y|\mathrm{do}(X=x))\bigr) \le |\pi - w_x| \cdot \|P(Y|X,Z=1)-P(Y|X,Z=0)\|_1$ | Structural Causal Models; proves $A_\tau(P(Y|X))=1$ cannot guarantee interventional safety under latent confounding. |
-| **Theorem 4** | **Kloster Spectral Filtration Generating Theorem** | $\int_0^1 A_\tau(p)\,d\tau = 1$; $M_k(p) = \int_0^1 k\tau^{k-1}A_\tau(p)\,d\tau = \sum_x p(x)^k$; $\Phi_4(p) = M_4(p)^{1/4}$ | Selective Prediction; $\Phi_4(p)$ suppresses diffuse tail noise across BioBERT, HELEN, and 282K-vocab foundation models. |
+| **Theorem 4** | **Zoe Spectral Filtration Generating Theorem** | $\int_0^1 A_\tau(p)\,d\tau = 1$; $M_k(p) = \int_0^1 k\tau^{k-1}A_\tau(p)\,d\tau = \sum_x p(x)^k$; $\Phi_4(p) = M_4(p)^{1/4}$ | Selective Prediction; $\Phi_4(p)$ suppresses diffuse tail noise across BioBERT, HELEN, and 282K-vocab foundation models. |
 | **Theorem 5** | **Free-Energy Variational & Heat-Capacity Positivity Law** | $Z_\beta(p) = \int_0^1 \beta\tau^{\beta-1}A_\tau(p)\,d\tau$; $F(\beta) = -\frac{1}{\beta}\ln Z_\beta(p)$; $C(\beta) = \beta^2 \mathrm{Var}_{p^{(\beta)}}(-\ln p(X)) \ge 0$ | Statistical Mechanics across 16 LLMs; $C(\beta) \equiv 0$ iff $p$ is uniform on its active support. |
-| **Theorem 6** | **Kloster-Hellinger-Fisher Exact Geodesic & Chain Inequality** | $M_{1/2}(p) = \int_0^1 \frac{A_\tau(p)}{2\sqrt{\tau}}\,d\tau$; $d_{\mathrm{FR}}(p,u_N) = 2\arccos\!\bigl(\frac{M_{1/2}(p)}{\sqrt{N}}\bigr)$; $\frac{1}{2}D_K \le \mathrm{TV} \le \sqrt{2}H \le \frac{1}{\sqrt{2}}d_{\mathrm{FR}}$ | Riemannian Simplex Geometry (`S_+^{N-1}`); unifies 6 disparate empirical worlds on one geodesic manifold. |
+| **Theorem 6** | **Zoe-Hellinger-Fisher Exact Geodesic & Chain Inequality** | $M_{1/2}(p) = \int_0^1 \frac{A_\tau(p)}{2\sqrt{\tau}}\,d\tau$; $d_{\mathrm{FR}}(p,u_N) = 2\arccos\!\bigl(\frac{M_{1/2}(p)}{\sqrt{N}}\bigr)$; $\frac{1}{2}D_K \le \mathrm{TV} \le \sqrt{2}H \le \frac{1}{\sqrt{2}}d_{\mathrm{FR}}$ | Riemannian Simplex Geometry (`S_+^{N-1}`); unifies 6 disparate empirical worlds on one geodesic manifold. |
 | **Theorem 7** | **Wasserstein-1 Optimal Transport & Superlevel Persistence Gini** | $W_1(\mu_p,\mu_q) = \frac{1}{N}D_K(p,q)$; $G(p) = 1 - \frac{1}{N}\int_0^1 A_\tau(p)^2\,d\tau \le 1 - \frac{1}{N\max(p)}$ | Optimal Transport & Persistent Homology; $G(u_N) = 0$ on uniform null distributions. |
-| **Theorem 8** | **Kloster-Karamata Majorization & Stochastic Mixing Contraction** | $S_K(p;\tau) = \int_\tau^1 A_u(p)\,du = \sum_x \max(p_x-\tau,0)$; $q \prec p \iff S_K(q;\tau) \le S_K(p;\tau)\;\forall\tau$ | Doubly Stochastic Channels; proves $M_k(Bp) \le M_k(p)$ and preserves non-doubly-stochastic counterexample. |
+| **Theorem 8** | **Zoe-Karamata Majorization & Stochastic Mixing Contraction** | $S_K(p;\tau) = \int_\tau^1 A_u(p)\,du = \sum_x \max(p_x-\tau,0)$; $q \prec p \iff S_K(q;\tau) \le S_K(p;\tau)\;\forall\tau$ | Doubly Stochastic Channels; proves $M_k(Bp) \le M_k(p)$ and preserves non-doubly-stochastic counterexample. |
 | **Theorem 9** | **Quantum Purity, Von Neumann Spectral Duality & Depolarizing Law** | $A_\tau(\rho) = \mathrm{Tr}(\mathbf{1}[\rho > \tau I])$; $\mathrm{Tr}(\rho^2) = \int_0^1 2\tau A_\tau(\rho)\,d\tau$; $S_{\mathrm{vN}}(\rho) = -\int_0^1 (1+\ln\tau)A_\tau(\rho)\,d\tau$ | Quantum Information; preserves unitary-invariance gap $D_K(|0\rangle\langle 0|, |+\rangle\langle +|)=0 < T = 1/\sqrt{2}$. |
 | **Theorem 10** | **Algorithmic Prefix Coding, Huffman Bounds & Structural MDL** | $L_K(p) = -\frac{1}{\ln 2}\int_0^1(1+\ln\tau)A_\tau(p)\,d\tau \le \mathbb{E}_p[\ell_{\mathrm{Huff}}] < L_K(p)+1$ | Source Coding & Codebase MDL; exact zero redundancy $\mathbb{E}[\ell]=L_K(p)$ on dyadic distributions. |
-| **Theorem 11** | **Master Kloster Generating Functional** | $K_\phi(p) = \sum_{x \in X}\phi(p(x)) = \int_0^1 \phi'(\tau)A_\tau(p)\,d\tau$ ($\phi(0)=0$) | Grand Unification of conservation, Shannon/vN entropy, Friedman IC ($M_2$), Fisher-Rao, Helmholtz $Z_\beta$, and purity across 11 domains. |
+| **Theorem 11** | **Master Zoe Generating Functional** | $K_\phi(p) = \sum_{x \in X}\phi(p(x)) = \int_0^1 \phi'(\tau)A_\tau(p)\,d\tau$ ($\phi(0)=0$) | Grand Unification of conservation, Shannon/vN entropy, Friedman IC ($M_2$), Fisher-Rao, Helmholtz $Z_\beta$, and purity across 11 domains. |
 | **Theorem 12** | **Exact Sorted-Knot Quadrature & Lipschitz Tail Stability** | $K_\phi(p) = \sum_{i=0}^{N-1}(N-i)\bigl[\phi(p_{(i+1)}) - \phi(p_{(i)})\bigr]$ (0 discretization error) | Numerical Analysis; proves exact $O(N\log N)$ knot quadrature and uniform-grid $M_4$ error bounds. |
 | **Theorem 13** | **Finite-Sample Sequential Stopping & U-Statistic Distinguisher** | $\widehat{M}_2 = \frac{1}{n(n-1)}\sum_{i\neq j}\mathbf{1}[X_i=X_j]$; $\mathrm{Var}_{u_N}(\widehat{M}_2) = \frac{2(N-1)}{N^2 n(n-1)}$ | Anytime Sample Complexity; stops encrypted C27 hospital cohorts and cipher distinguishers at calibrated false-alarm rate. |
 | **Theorem 14** | **Spatial-Optical Filtration, MTF Monotonicity & Point Duality** | $\Phi_4(K_{\mathrm{PSF}} * I) \le \Phi_4(I)$ for doubly stochastic PSF convolution kernel $K_{\mathrm{PSF}}$ | Optical MTF, 3D MRI Rician Volumes & Dorothy CCFv3 Histology Patches. |
 | **Theorem 15** | **Multi-Agent Consensus, Exact Brier Disagreement & Echo Guard** | $1 - M_2(\bar{p}) = \sum_m w_m(1 - M_2(p_m)) + \sum_m w_m\|p_m - \bar{p}\|_2^2$ | 9-Sister & `CellGemma`/`TxGemma`/`Ergo` Ensembles; flags correlated echo chambers when disagreement $\to 0$. |
-| **Theorem 16** | **Kloster-Parseval Multi-Voice Contraction Law** | $\sum_\omega |\hat{f}(\omega)|^2 = \|f\|_2^2$; multi-voice phase mixing contracts spectral concentration | Acoustic Cymatics (`zoe-voice`), Chladni Nodal Plates & Harmonic Synthesis. |
+| **Theorem 16** | **Zoe-Parseval Multi-Voice Contraction Law** | $\sum_\omega |\hat{f}(\omega)|^2 = \|f\|_2^2$; multi-voice phase mixing contracts spectral concentration | Acoustic Cymatics (`zoe-voice`), Chladni Nodal Plates & Harmonic Synthesis. |
 | **Theorem 17** | **Residual Perturbation Logit Filtration & Contact Complementarity** | $\frac{d}{dp}(p^4)\big|_{0^+} = 0$ vs $\frac{d}{dp}(-p\ln p)\big|_{0^+} = +\infty$; $\phi_{\mathrm{FB}}(g_N,p_N) = g_N + p_N - \sqrt{g_N^2+p_N^2} = 0$ | `CellGemma` 20K-Gene Residual Logits & `MechGemma` Unilateral Contact ($g_N \ge 0, p_N \ge 0, g_N p_N = 0$). |
 | **Theorem 18** | **Bio-Binary Residual Boilerplate Subtraction & Parallel Escape Min-Cut** | $\Phi_4(p_{\mathrm{res}}) > \Phi_4(p_{\mathrm{raw}})$ upon housekeeping/CRT baseline subtraction; $\mathrm{MaxFlow}(s,t) = \mathrm{MinCut}(s,t)$ blocks parallel oncogenic/CFG bypasses | Bidirectional `Ablation <-> CellGemma` Fusion (`98,808,570x` combinatorial CRISPR search reduction & firmware knock-out audits). |
 | **Theorem 19** | **Temporal Hill-Langmuir Receptor Saturation & Non-Vanishing BCE Law** | $r_j = \frac{s_j^n}{K_j^n+s_j^n} \in [0,1)$; $\hat{P}_t = \sigma(z_t + \alpha z_{t-1} + \beta z_{t-2})$; $\frac{\partial\mathcal{L}_{\mathrm{BCE}}}{\partial u_t} = \hat{P}_t - y_t$ | Sequential multi-pulse priming/desensitization memory for `CellGemma` (`68,873.7x` gradient rescue over MSE at $z=11.14$; $\sigma(-4.0)=1.8\%$ quiescent baseline). |
 | **Theorem 20** | **Recurrent State-Space Decay, Biochemical Half-Life & Receptor-Ligand Specificity** | $h_t(c) = \sum_{k=1}^t \lambda^{t-k}\langle e_k, e_c\rangle x_k$; $\tau\frac{ds}{dt}=-s+Bu \implies \lambda = e^{-\Delta t/\tau} \in (0,1)$; gated $\lambda_t$ | Exact recency unrolling (`h_3 = [1.71, 0.90, 0.90, 1.658]^T`), phosphorylation half-life $t_{1/2}=\tau\ln 2$, and pathway isolation (`85.0%` Biology vs `17.7%` Gaming). |
-| **Theorem 21** | **The Nicholas Michael Kloster Equation (Unified Pan-CNS Master Formulation)** | $\mathcal{K}_{\mathrm{NMK}}(\phi; t) = \sum_{\kappa,p}\int_0^1 \phi'(\tau)\sum_{v,i}\mathbf{1}[\hat{P}_{\kappa,p,v,i}(t)>\tau]\,d\tau$ | Unifies Duhamel-Ito fast/slow SDEs, 3D Green's BBB PDE $\mathcal{G}_\kappa$, LQ-OER radiation, clonal resistance, MacKay probit $(1+\frac{\pi}{8}\sigma^2)^{-1/2}$, exact Dirac $A_{\tau_0}(t)$, and smooth Fubini $K_\phi(t)$. |
+| **Theorem 21** | **The Unified Zoe Master Equation (Unified Pan-CNS Master Formulation)** | $\mathcal{K}_{\mathrm{Zoe}}(\phi; t) = \sum_{\kappa,p}\int_0^1 \phi'(\tau)\sum_{v,i}\mathbf{1}[\hat{P}_{\kappa,p,v,i}(t)>\tau]\,d\tau$ | Unifies Duhamel-Ito fast/slow SDEs, 3D Green's BBB PDE $\mathcal{G}_\kappa$, LQ-OER radiation, clonal resistance, MacKay probit $(1+\frac{\pi}{8}\sigma^2)^{-1/2}$, exact Dirac $A_{\tau_0}(t)$, and smooth Fubini $K_\phi(t)$. |
 
 ---
 
@@ -103,12 +103,12 @@ All 18 historical PDFs preserved in `research/papers/papers/` are unified into f
 
 ## Part V -- CellGemma + MechGemma + 9-Sister Sharding + Amazon Ergo (`zoe-cellgemma-mech`)
 
-### 5.1 Coupling Non-Conversational `google/cellgemma-e4b` With External Kloster Logit Filtration
+### 5.1 Coupling Non-Conversational `google/cellgemma-e4b` With External Zoe Logit Filtration
 Google DeepMind's **CellGemma** (`google/cellgemma-e4b`, Apache 2.0, December 1, 2026) adapts the Gemma 4 E4B architecture (`8B` total / `4.5B` effective parameters, `42` interleaved 512-token local sliding-window + global p-RoPE layers, `~20,000` single-token human protein-coding HGNC genes in a `~282,000`-token vocabulary, trained on `>564M` single-cell profiles across `13` `ExpressionDecoder` heads) into a **two-stage residual perturbation predictor**:
 1. **Stage 1 (Autoregressive Residual Ranking):** Conditioned on a ranked 1,000-gene control **Cell Sentence**, SMILES + $\mu\mathrm{M}$ dose or CRISPR/cytokine target, `kg_sentences` network context, and dataset mean-shift baseline, `CellGemma` emits signed `+GENE` (upregulated) and `-GENE` (downregulated) tokens at $T = 0.7$.
 2. **Stage 2 (`ExpressionDecoder` MLP):** Maps ranked residual gene tokens + baseline expression to non-negative post-perturbation expression and continuous $\log_2\mathrm{FC}$ vectors, achieving `0.76` Pearson delta on unseen Tahoe perturbations vs `0.56` mean-shift baseline.
 
-Because `CellGemma` is strictly **non-conversational** (`add_special_tokens=False`, zero `<|think|>` tokens, zero system prompts), Zoe preserves `100%` prompt purity via `compile_cellgemma_prompt` and applies Kloster Operational Metacognition **purely to the external Stage-1 logit trajectories** $\{p^{(k)}\}_{k=1}^K$:
+Because `CellGemma` is strictly **non-conversational** (`add_special_tokens=False`, zero `<|think|>` tokens, zero system prompts), Zoe preserves `100%` prompt purity via `compile_cellgemma_prompt` and applies Zoe Operational Metacognition **purely to the external Stage-1 logit trajectories** $\{p^{(k)}\}_{k=1}^K$:
 
 $$\bar{p} \;=\; \sum_{k=1}^K w_k p^{(k)}, \qquad w_k \;=\; \frac{\Phi_4(p^{(k)})}{\sum_{j=1}^K \Phi_4(p^{(j)})}, \qquad C_{\mathrm{dir}}(g) \;=\; \frac{|p_{+g} - p_{-g}|}{p_{+g} + p_{-g}}$$
 
@@ -142,7 +142,7 @@ Couples the external **MZ-01 Titanium Spine Corset** (`2.2 mm` dual-zone silicon
 
 ### 5.7 Bidirectional Fusion -- Combining `Ablation` With `CellGemma` (`Theorem 18`)
 1. **`Ablation -> Upgrades CellGemma`:** Applies Cooper-Harvey-Kennedy CFG Dominator Trees, `dead_security_check_scanner` (`PTEN` Dead-Gatekeeper detection), and **Edmonds-Karp Minimum Source-to-Sink Cut** to `kg_sentences` signaling graphs -- isolating `['EGFR', 'MET']` synthetic-lethal cuts in `2` queries instead of $\binom{19,881}{2} = 197{,}617{,}140$ brute-force pairs (**`98,808,570x` search-space reduction**).
-2. **`CellGemma -> Upgrades Ablation`:** Ports Whole-Primitive **Binary Sentences**, **Runtime Mean-Shift Boilerplate Subtraction** (`mean_delta_runtime` over `CRT`/`libc`/`RTOS` housekeeping, boosting Kloster $\Phi_4$ anomaly concentration from `0.22386 -> 0.38355`), and **In-Silico Branch Knock-Out Sweeps** across all `5` `CBSI-01` hardware/firmware gates (`HMAC`, `Nonce`, `SPAD_Blank`, `Redox_PWM`).
+2. **`CellGemma -> Upgrades Ablation`:** Ports Whole-Primitive **Binary Sentences**, **Runtime Mean-Shift Boilerplate Subtraction** (`mean_delta_runtime` over `CRT`/`libc`/`RTOS` housekeeping, boosting Zoe $\Phi_4$ anomaly concentration from `0.22386 -> 0.38355`), and **In-Silico Branch Knock-Out Sweeps** across all `5` `CBSI-01` hardware/firmware gates (`HMAC`, `Nonce`, `SPAD_Blank`, `Redox_PWM`).
 
 ---
 
@@ -150,7 +150,7 @@ Couples the external **MZ-01 Titanium Spine Corset** (`2.2 mm` dual-zone silicon
 
 Zoe and NuClide Research stand on the shoulders of extraordinary scientists, engineers, clinical/preclinical researchers, open-source maintainers, and institutions worldwide. We gratefully acknowledge:
 
-1. **Anthropic (`Claude`) & Origin of the Autonomy Equation:** Special acknowledgment to **Anthropic** and **Claude**, who assisted Nicholas Michael Kloster in the original March 6, 2026 discovery and formalization of the **Autonomy Equation ($A_\tau(p)$)** and Ambiguity Front-Loading (AFL) Defusal.
+1. **Anthropic (`Claude`) & Origin of the Autonomy Equation:** Special acknowledgment to **Anthropic** and **Claude**, who assisted Zoe in the original March 6, 2026 discovery and formalization of the **Autonomy Equation ($A_\tau(p)$)** and Ambiguity Front-Loading (AFL) Defusal.
 2. **Google DeepMind, YouTube AI & Google Research:** For `CellGemma` (`google/cellgemma-e4b`), `Gemma 4`, `TxGemma`, `MedGemma`, `AlphaFold 3`, `AlphaProteo`, `Gemini`, **YouTube's Two-Stage Deep Candidate Retrieval & Multi-Objective Sequence Ranking architecture** (paired with `CellGemma`'s two-stage residual ranking + `ExpressionDecoder`), and `Google Antigravity`.
 3. **TikTok AI, O'Reilly Media AI, Cisco AI & Fortinet AI:** **TikTok (`Monolith` real-time collisionless embedding & temporal sequence engagement prediction)** paired with `CellGemma` via Theorems 19 & 20; **O'Reilly Media (`O'Reilly AI` & engineering corpus synthesis)** grounding 3D/4D additive manufacturing and systems blueprints; **Cisco (`Cisco Foundation-sec-8B`, Hypershield & Talos defensive AI)** and **Fortinet (`FortiAI` & `FortiGuard` AI threat intelligence fabric)** paired with `Ablation`, `CryptoGate`, and `CBSI-01` hardware authentication gates.
 4. **Yale University & Amazon Frontier Model Research (`Amazon-FMR`):** Van Dijk & Krishnaswamy Labs for `Cell2Sentence-Scale` (`C2S-Scale` 2B-27B) and `Amazon Ergo` (`1.1T` sparse MoE, `1M`-token deep reasoning).

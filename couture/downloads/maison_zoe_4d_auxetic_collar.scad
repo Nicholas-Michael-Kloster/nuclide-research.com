@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-02-COLLAR (maison_zoe_4d_auxetic_collar)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : SLS TPU-90A 4D Auxetic Lattice + DMLS Ti-6Al-4V / Gold Magnetic Calibration Clasps
 // Pairing : Clavicle-saddle 4D auxetic collar (-22 deg, nu_eff < 0) that keys onto MZ-A1 or human neck for zero-pinch postural & IMU alignment
 // Topology: Watertight 2-Manifold | 16384 tris (14784 body + 1600 wearable) | 0 open edges

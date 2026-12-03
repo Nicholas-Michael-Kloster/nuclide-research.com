@@ -1,5 +1,5 @@
 # MAISON ZOE CARBON v5.0 - ELECTRONICS, BOM & FIRMWARE ARCHITECTURE
-**Files Included Free in This Directory:**
+**Files Included in This Directory:**
 - `ELECTRONICS_BOM_AND_SCHEMATICS.csv` (14-line complete off-the-shelf DigiKey/Mouser BOM)
 - `glass_pod_01.kicad_sch` (KiCad 8.0 S-expression schematic)
 - `electronics_flex_pcb_schematic.svg` (Visual pinout & bus architecture sheet)

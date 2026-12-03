@@ -4,7 +4,7 @@ Merges Google DeepMind CellGemma (`google/cellgemma-e4b`) and all Zoe partner va
 into Zoe's core `guiai.gem` intelligence package so Zoe operates natively as **A Collaborative
 Research Partner** across the 9 Canonical Sisters:
 
-  1. `KlosterCellGemmaCalibrator` (Theorems 1-17: external `A_tau(p)`, `Phi_4(p)`, `K_phi(p)`, `D_K`)
+  1. `ZoeCellGemmaCalibrator` (Theorems 1-17: external `A_tau(p)`, `Phi_4(p)`, `K_phi(p)`, `D_K`)
   2. `MechGemmaSurrogate` & `MechanoMimeticTransducer` (Li & Dai 2006 biomechanics <-> `PIEZO1`)
   3. `BehavioralLiteratureIndex` & `SequentialThresholdedSINDy` (Coral orthologs & GBM `GPNMB` PDEs)
   4. `WetwareCMOSBridge` (`NCL-SPEC-CBSI-MZ01` 4-channel optical-redox loop & hydrogel pre-screener)
@@ -44,13 +44,13 @@ class ZoePartnerCore:
             "ergo_backbone": _zcm.AMAZON_ERGO_SPEC["model_id"],
             "nine_sister_shards": [s["sister"] for s in _zcm.NINE_SISTER_CELLGEMMA_SHARDS],
             "merged_engines": [
-                "KlosterCellGemmaCalibrator (Theorems 1-17)",
+                "ZoeCellGemmaCalibrator (Theorems 1-17)",
                 "MechanoMimeticTransducer & MechGemmaSurrogate (Li & Dai 2006)",
                 "BehavioralLiteratureIndex & SequentialThresholdedSINDy (GBM & Coral Orthologs)",
                 "WetwareCMOSBridge & RGD-Hydrogel Pre-Screener (NCL-SPEC-CBSI-MZ01)",
                 "RegulatoryDominatorMinCutEngine & ResidualBinarySentenceAnalyzer (Ablation x CellGemma, Theorem 18)",
                 "TemporalReceptorCellGemmaEngine & AuditedEngagementSignalingModel (Hill-Langmuir + BCE + Recurrent Topic SSM, Theorems 19-20)",
-                "KlosterPanCNSMasterEquation K_NMK(phi; t) (Duhamel-Ito + Green's PDE + LQ-OER + Fubini Duality, Theorem 21)",
+                "ZoePanCNSMasterEquation K_Zoe(phi; t) (Duhamel-Ito + Green's PDE + LQ-OER + Fubini Duality, Theorem 21)",
                 "ZoeCarbonModel, ZoeCarbonOS & ZoeCarbonDesktopApp (55-Unit Carbon OS + Talk to Zoe Desktop Studio)",
             ],
             "constitutional": dict(cls.CONSTITUTIONAL),
@@ -62,10 +62,10 @@ class ZoePartnerCore:
         thm18 = _zcm.prove_theorem18_bio_binary_duality_sympy()
         thm19 = _zcm.prove_theorem19_bce_hill_cascade_sympy()
         thm20 = _zcm.prove_theorem20_recurrent_topic_specificity_sympy()
-        thm21 = _zcm.prove_theorem21_nmk_master_equation_sympy()
+        thm21 = _zcm.prove_theorem21_zoe_master_equation_sympy()
         sec5 = _zcm.AuditedEngagementSignalingModel.verify_section5_worked_example()
         rec_topic = _zcm.AuditedEngagementSignalingModel.verify_recurrent_topic_worked_example()
-        nmk = _zcm.KlosterPanCNSMasterEquation.evaluate_pan_cns_cohort()
+        zoe_master = _zcm.ZoePanCNSMasterEquation.evaluate_pan_cns_cohort()
         sharding = _zcm.ZoeCollaborativeResearchPartner.compute_kv_prefix_sharding_speedup()
         return {
             "mission": cls.MISSION,
@@ -78,7 +78,7 @@ class ZoePartnerCore:
             ),
             "audited_engagement_example": sec5,
             "audited_recurrent_topic_example": rec_topic,
-            "kloster_nmk_exceedance_fraction": nmk["pan_cns_exceedance_fraction"],
+            "zoe_master_exceedance_fraction": zoe_master["pan_cns_exceedance_fraction"],
             "kv_sharding_wall_speedup_x": sharding["end_to_end_wall_speedup_x"],
             "constitutional": dict(cls.CONSTITUTIONAL),
         }

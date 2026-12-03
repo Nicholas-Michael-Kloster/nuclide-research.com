@@ -39,8 +39,8 @@
       ],
       primary_label: "Launch Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
-      secondary_label: "Open Artifact Archive",
-      secondary_href: "../shop/index.html"
+      secondary_label: "Zoe Downloads",
+      secondary_href: "../index.html#downloads"
     },
     {
       id: "cicd-cbom",
@@ -56,8 +56,8 @@
         "Configurable NCG CNSA 2.0 transition policy thresholds",
         "Cross-referenced with Cisco Foundation-sec & Fortinet defensive taxonomies"
       ],
-      primary_label: "Open Artifact Archive",
-      primary_href: "../shop/index.html",
+      primary_label: "Zoe Downloads",
+      primary_href: "../index.html#downloads",
       secondary_label: "Reproducibility Guide",
       secondary_href: "../support/index.html"
     },

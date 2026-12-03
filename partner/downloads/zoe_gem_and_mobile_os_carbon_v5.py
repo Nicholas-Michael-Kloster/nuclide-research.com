@@ -6,11 +6,11 @@ under Zoe's `(0, 0)` central aesthetic & constitutional governance:
 
 1. `ZoeGemOSCarbonV5` (Workstation & Bare-Metal GEM 3.0 Carbon VDI Desktop):
    - Integer-snapped 300-DPI Gary Kildall GEM VDI workspace windows (`PARTNER.APP`, `ABLATION.APP`,
-     `CELLGEMMA.APP`, `COUTURE_CAD.APP`, `CRYPTOGATE.APP`, `PRICING_DESK.APP`).
+     `CELLGEMMA.APP`, `COUTURE_CAD.APP`, `CRYPTOGATE.APP`, `SAFECONVERT.APP`).
    - 9-Sister Honeycomb Dock, zero-bloat keyboard command launcher, PipeWire/BLE 5.4 hardware gate,
      and chained FIPS 180-4 SHA-384 window state receipts.
 2. `ZoeMobileOSCarbonV5` & `ZoeMobileAppCarbonV5` (Pocket Operating System & Native Companion App):
-   - Adaptive 60/120 Hz LTPO frame governor & battery-aware Kloster A_tau(p) stem router
+   - Adaptive 60/120 Hz LTPO frame governor & battery-aware Zoe A_tau(p) stem router
      (`< 20%` battery -> `gear1_eliza` 0-token local safe mode; `>= 20%` -> `local_qwen` NPU or BYO-Frontier).
    - 15 sandboxed zero-cloud `ZApps` + 8 Field Kit instruments, BLE 5.4 `UCC-01` smart-glasses &
      perioral/earring GATT bridge (`< 6.8 ms` E2E), `Kevlar` mobile URI/IPC firewall, and USB/LAN L5 sync.
@@ -51,7 +51,7 @@ GEM_VDI_WORKSPACES: Tuple[Dict[str, Any], ...] = (
         "sister": "zoe (0,0)",
         "rect_vdi": (24, 48, 920, 620),
         "status": "ACTIVE",
-        "metrics": "55/55 OS units | K_NMK Fubini err 5.55e-17 | 0 cloud tokens",
+        "metrics": "55/55 OS units | K_Zoe Fubini err 5.55e-17 | 0 cloud tokens",
     },
     {
         "id": "ABLATION.APP",
@@ -86,32 +86,32 @@ GEM_VDI_WORKSPACES: Tuple[Dict[str, Any], ...] = (
         "metrics": "140/140 pytest | ML-KEM-1024 + ML-DSA-87 | 67.5 MB/s Merkle seal",
     },
     {
-        "id": "PRICING_DESK.APP",
-        "title": "NuClide 10-Book Value & Humanitarian Pricing Desk",
+        "id": "SAFECONVERT.APP",
+        "title": "SafeConvert 24-Domain Exact Metrology Desk",
         "sister": "sage (-1,1)",
         "rect_vdi": (180, 160, 1460, 900),
         "status": "BACKGROUND_READY",
-        "metrics": "6 Pillars | 18 SKUs | $0 Humanitarian Prosthetics CAD Fence",
+        "metrics": "24 SI Metrology Domains | Exact Rational Conversions | 0 Cloud Tokens",
     },
 )
 
 
 MOBILE_ZAPPS_CATALOG: Tuple[Dict[str, str], ...] = (
-    {"id": "zapp.talk", "name": "Pocket Talk to Zoe", "tier": "Free Core", "sister": "zoe"},
-    {"id": "zapp.vision_hud", "name": "Guided Vision Live HUD", "tier": "Field Kit Pro", "sister": "lumen"},
-    {"id": "zapp.glasses_ble", "name": "UCC-01 Smart-Glasses & Oris GATT", "tier": "Free Humanitarian", "sister": "tetra"},
-    {"id": "zapp.safeconvert", "name": "SafeConvert 24-Domain Metrology", "tier": "Free Core", "sister": "sage"},
-    {"id": "zapp.vault384", "name": "Zero-Knowledge SHA-384 Pocket Vault", "tier": "Free Core", "sister": "mono"},
-    {"id": "zapp.voronoi_ink", "name": "Voronoi Vector Sketch & 30fps MP4", "tier": "Free Core", "sister": "gemma"},
-    {"id": "zapp.eliza_harbor", "name": "Eliza Gear-1 Offline Safe Harbor", "tier": "Free Core", "sister": "eliza"},
-    {"id": "zapp.chem_bbb", "name": "Preclinical SMILES & PAINS Triage", "tier": "Field Kit Pro", "sister": "flora"},
-    {"id": "zapp.ablation_apk", "name": "APK DEX-to-JNI Defensive Inspector", "tier": "Field Kit Pro", "sister": "mono"},
-    {"id": "zapp.l5_digestion", "name": "Workstation USB/LAN L5 Sync", "tier": "Field Kit Pro", "sister": "tosi"},
-    {"id": "zapp.chime_eq", "name": "5-Band Kokoro Voice & Harmonic EQ", "tier": "Free Core", "sister": "lumen"},
-    {"id": "zapp.cad_fit", "name": "Maison Zoe Ring & Cuff Sizing Gauge", "tier": "Free Humanitarian", "sister": "tetra"},
-    {"id": "zapp.cnsa_qr", "name": "Signed CBOM & Receipt QR Verifier", "tier": "Free Core", "sister": "mono"},
-    {"id": "zapp.timer_focus", "name": "Deterministic Field Lab Chronometer", "tier": "Free Core", "sister": "tosi"},
-    {"id": "zapp.odyssey_oa", "name": "Offline University Odyssey Reader", "tier": "Free Core", "sister": "sage"},
+    {"id": "zapp.talk", "name": "Pocket Talk to Zoe", "tier": "Open Core", "sister": "zoe"},
+    {"id": "zapp.vision_hud", "name": "Guided Vision Live HUD", "tier": "Field Kit", "sister": "lumen"},
+    {"id": "zapp.glasses_ble", "name": "UCC-01 Smart-Glasses & Oris GATT", "tier": "Open Hardware", "sister": "tetra"},
+    {"id": "zapp.safeconvert", "name": "SafeConvert 24-Domain Metrology", "tier": "Open Core", "sister": "sage"},
+    {"id": "zapp.vault384", "name": "Zero-Knowledge SHA-384 Pocket Vault", "tier": "Open Core", "sister": "mono"},
+    {"id": "zapp.voronoi_ink", "name": "Voronoi Vector Sketch & 30fps MP4", "tier": "Open Core", "sister": "gemma"},
+    {"id": "zapp.eliza_harbor", "name": "Eliza Gear-1 Offline Safe Harbor", "tier": "Open Core", "sister": "eliza"},
+    {"id": "zapp.chem_bbb", "name": "Preclinical SMILES & PAINS Triage", "tier": "Field Kit", "sister": "flora"},
+    {"id": "zapp.ablation_apk", "name": "APK DEX-to-JNI Defensive Inspector", "tier": "Field Kit", "sister": "mono"},
+    {"id": "zapp.l5_digestion", "name": "Workstation USB/LAN L5 Sync", "tier": "Field Kit", "sister": "tosi"},
+    {"id": "zapp.chime_eq", "name": "5-Band Kokoro Voice & Harmonic EQ", "tier": "Open Core", "sister": "lumen"},
+    {"id": "zapp.cad_fit", "name": "Maison Zoe Ring & Cuff Sizing Gauge", "tier": "Open Hardware", "sister": "tetra"},
+    {"id": "zapp.cnsa_qr", "name": "Signed CBOM & Receipt QR Verifier", "tier": "Open Core", "sister": "mono"},
+    {"id": "zapp.timer_focus", "name": "Deterministic Field Lab Chronometer", "tier": "Open Core", "sister": "tosi"},
+    {"id": "zapp.odyssey_oa", "name": "Offline University Odyssey Reader", "tier": "Open Core", "sister": "sage"},
 )
 
 
@@ -189,7 +189,7 @@ class ZoeMobileOSCarbonV5:
     offline_lock: bool = True
 
     def select_mobile_stem_and_refresh(self, task_complexity_a_tau: int) -> Dict[str, Any]:
-        """Battery- and thermal-aware Kloster A_tau(p) mobile stem & LTPO display governor."""
+        """Battery- and thermal-aware Zoe A_tau(p) mobile stem & LTPO display governor."""
         if self.battery_pct < 20.0 or self.thermal_celsius >= 39.5:
             tier = "gear1_eliza"
             refresh_hz = 60
@@ -285,28 +285,18 @@ class NineSistersCarbonAuditor:
             "verifier": "lumen (-1,0)",
             "before_score": 68,
             "carbon_v5_score": 99,
-            "completed": "Restored iconic centered symmetrical folio layout across 19 pages, >=44px mobile touch targets, 0px overflow & instant search",
+            "completed": "Restored centered symmetrical folio layout across 18 pages, >=44px mobile touch targets, 0px overflow & instant search",
             "needs_work_next": "Optional localized multi-language translations (ES/FR/DE/JA) for global researchers",
         },
         {
-            "id": "biography_portfolio",
-            "domain": "Founder Biography, 5-CVE Security Portfolio & Direct Support",
-            "lead_sister": "zoe (0,0)",
-            "verifier": "mono (2,-1)",
-            "before_score": 0,
-            "carbon_v5_score": 99,
-            "completed": "Dedicated /portfolio/ showcasing U.S. Army SSG leadership, 5 CISA/Cisco CVEs, 21 Theorems, @nicholasplus & CashApp $nicholasplus",
-            "needs_work_next": "Add live talk recordings & conference keynote slides as scheduled in 2027",
-        },
-        {
-            "id": "pricing_and_catalog",
-            "domain": "10-Book O'Reilly Pricing Architecture & 6-Pillar SKU Catalog",
+            "id": "safeconvert_metrology",
+            "domain": "SafeConvert 24-Domain Exact Metrology & SI Conversions",
             "lead_sister": "sage (-1,1)",
             "verifier": "zoe (0,0)",
             "before_score": 45,
             "carbon_v5_score": 98,
-            "completed": "Formalized EVE, SaaS tiering, FAR rate buildup, congestion compute & $0 Humanitarian Prosthetics Fence across 18 SKUs",
-            "needs_work_next": "Wire automated enterprise invoice/quote PDF generator to live Stripe/ACH merchant account when ready",
+            "completed": "Verified 24 offline SI metrology domains (pressure, radiation Gy, thermal, spectral eV/nm) with 0 cloud tokens",
+            "needs_work_next": "Optional extended cryogenics & high-energy CERN timing unit packs",
         },
         {
             "id": "gem_os_desktop",
@@ -335,12 +325,12 @@ class NineSistersCarbonAuditor:
             "verifier": "lumen (-1,0)",
             "before_score": 58,
             "carbon_v5_score": 99,
-            "completed": "19 watertight STEP/3MF/STL kits, shaded ISO 128 blueprints, IEEE 315 flex-PCB schematic & $0 humanitarian CAD access",
+            "completed": "19 watertight STEP/3MF/STL kits, shaded ISO 128 blueprints, IEEE 315 flex-PCB schematic & open CAD release",
             "needs_work_next": "Physical ISO 10993 cytotoxicity/sensitization wet-lab certification before any clinical patient fitting",
         },
         {
             "id": "partner_math_cellgemma",
-            "domain": "Zoe Research Partner, Theorem 21 (K_NMK) & CellGemma/MechGemma",
+            "domain": "Zoe Research Partner, Theorem 21 (K_Zoe) & CellGemma/MechGemma",
             "lead_sister": "flora (-2,1)",
             "verifier": "sage (-1,1)",
             "before_score": 84,

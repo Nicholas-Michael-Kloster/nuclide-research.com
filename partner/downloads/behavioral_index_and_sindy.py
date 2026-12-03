@@ -10,7 +10,7 @@ Routes cleanly around the three hard architectural boundaries of `google/cellgem
      (*Symbiodiniaceae*) Photosystem II quantum efficiency `Fv/Fm` and `ROS` outside CellGemma as
      explicit dynamical ODE state variables.
   3. Single-Cell vs. Whole-Ecosystem Physics -> Sequential Thresholded Least-Squares (`STLSQ` / SINDy
-     & PySR-style sparse symbolic regression) over Kloster `A_tau(p)` and `K_phi(p)` sweeps to distill:
+     & PySR-style sparse symbolic regression) over Zoe `A_tau(p)` and `K_phi(p)` sweeps to distill:
        (a) Glioblastoma Proneural-Mesenchymal Plasticity & CAR T `GPNMB` Antigen-Escape + BBB PDEs, and
        (b) Coupled Coral Host-Symbiont Thermal Bleaching Tipping-Point Bifurcation ODEs.
 
@@ -28,9 +28,9 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from .kloster_cellgemma_bridge import (
+from .zoe_cellgemma_bridge import (
     CONSTITUTIONAL_FLAGS,
-    KlosterCellGemmaCalibrator,
+    ZoeCellGemmaCalibrator,
 )
 
 
@@ -85,8 +85,8 @@ class BehavioralLiteratureIndex:
                 keywords_json TEXT NOT NULL,
                 vector_json TEXT NOT NULL,
                 norm_l2 REAL NOT NULL,
-                kloster_a_tau INTEGER NOT NULL,
-                kloster_phi4 REAL NOT NULL
+                zoe_a_tau INTEGER NOT NULL,
+                zoe_phi4 REAL NOT NULL
             )
             """
         )
@@ -109,13 +109,13 @@ class BehavioralLiteratureIndex:
             raise ValueError(f"Record {rec.record_id} has zero behavioral vector norm")
         abs_mass = np.abs(vec) + 1e-4
         probs = abs_mass / np.sum(abs_mass)
-        a_tau = KlosterCellGemmaCalibrator.accessible_volume(probs, tau=0.06)
-        phi4 = KlosterCellGemmaCalibrator.master_generating_kernels(probs)["Phi4_root"]
+        a_tau = ZoeCellGemmaCalibrator.accessible_volume(probs, tau=0.06)
+        phi4 = ZoeCellGemmaCalibrator.master_generating_kernels(probs)["Phi4_root"]
 
         self.conn.execute(
             """
             INSERT OR REPLACE INTO behavioral_literature
-            (record_id, discipline, source_citation, intervention, smiles_or_target, keywords_json, vector_json, norm_l2, kloster_a_tau, kloster_phi4)
+            (record_id, discipline, source_citation, intervention, smiles_or_target, keywords_json, vector_json, norm_l2, zoe_a_tau, zoe_phi4)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
@@ -148,7 +148,7 @@ class BehavioralLiteratureIndex:
         q_kw = {k.lower() for k in query_keywords}
 
         rows = self.conn.execute(
-            "SELECT record_id, discipline, source_citation, intervention, smiles_or_target, keywords_json, vector_json, norm_l2, kloster_a_tau, kloster_phi4 FROM behavioral_literature"
+            "SELECT record_id, discipline, source_citation, intervention, smiles_or_target, keywords_json, vector_json, norm_l2, zoe_a_tau, zoe_phi4 FROM behavioral_literature"
         ).fetchall()
         scored: List[Dict[str, Any]] = []
         for r_id, disc, cite, interv, smi, kw_j, vec_j, norm_l2, a_tau, phi4 in rows:
@@ -166,8 +166,8 @@ class BehavioralLiteratureIndex:
                     "behavioral_cosine_similarity": round(cos_sim, 5),
                     "keyword_overlap_count": kw_overlap,
                     "cross_disciplinary_zero_keyword_match": (kw_overlap == 0 and cos_sim > 0.80),
-                    "kloster_A_tau": int(a_tau),
-                    "kloster_Phi4": round(float(phi4), 5),
+                    "zoe_A_tau": int(a_tau),
+                    "zoe_Phi4": round(float(phi4), 5),
                 }
             )
         scored.sort(key=lambda x: (-x["behavioral_cosine_similarity"], x["record_id"]))
@@ -232,7 +232,7 @@ class SequentialThresholdedSINDy:
     """Pure-NumPy Sequential Thresholded Least-Squares (`STLSQ` / SINDy & PySR-lite) Symbolic Regression.
 
     Discovers sparse, closed-form differential equations `dx/dt = sum_j xi_j * Theta_j(x)` directly from
-    CellGemma + Kloster `K_phi(p)` perturbation sweeps without dense overfitting.
+    CellGemma + Zoe `K_phi(p)` perturbation sweeps without dense overfitting.
     """
 
     @staticmethod
@@ -294,7 +294,7 @@ class SequentialThresholdedSINDy:
 
 
 class GlioblastomaPlasticityAndCoralEngines:
-    """Applies CellGemma + Kloster `K_phi(p)` + Symbolic Regression to Glioblastoma PDEs & Coral Bleaching ODEs."""
+    """Applies CellGemma + Zoe `K_phi(p)` + Symbolic Regression to Glioblastoma PDEs & Coral Bleaching ODEs."""
 
     @staticmethod
     def simulate_glioblastoma_gpnmb_bbb_pde(
@@ -318,7 +318,7 @@ class GlioblastomaPlasticityAndCoralEngines:
 
         c_plasma = 1.0
         c_bbb = float(max(0.0, min(1.0, drug_bbb_permeability_ratio))) * c_plasma
-        # Kloster K_phi(p) concentration-modulated plasticity attenuation & GPNMB surface presentation
+        # Zoe K_phi(p) concentration-modulated plasticity attenuation & GPNMB surface presentation
         theta_gpnmb = (c_bbb * gpnmb_surface_boost_fold) / (1.0 + c_bbb * gpnmb_surface_boost_fold)
         k_pm = 0.22 * (1.0 - 0.65 * c_bbb)
         k_mp = 0.06 + 0.10 * c_bbb

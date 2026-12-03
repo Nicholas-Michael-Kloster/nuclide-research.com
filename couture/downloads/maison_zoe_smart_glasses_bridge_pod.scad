@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - GLASS-POD-01 (maison_zoe_smart_glasses_bridge_pod)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : SLS Carbon-PA12 / Anodized u-LPBF Ti-6Al-4V Snap Clip (< 7.4 g) + 4-Layer Polyimide Flex-PCB
 // Pairing : Universal snap-on bridge for Meta Ray-Ban Wayfarer & Snap Specs: 4x 400 Hz nose-bridge TMR sensors + upper geomag reference + Class-D planar rim coils + clip-on 250 Hz MZ-09 orbital reader ring
 // Topology: Watertight 2-Manifold | 5184 tris (2000 body + 3184 wearable) | 0 open edges

@@ -1,9 +1,9 @@
-"""Kloster Operational Metacognition + Google DeepMind CellGemma Logit Calibration Bridge.
+"""Zoe Operational Metacognition + Google DeepMind CellGemma Logit Calibration Bridge.
 
 Connects Google DeepMind's non-conversational biological foundation model `google/cellgemma-e4b`
 (Apache 2.0, released December 1, 2026; Gemma 4 E4B backbone, 8B total / 4.5B effective parameters,
 42 hybrid 512-token sliding-window + global p-RoPE layers, ~20,000 single-token HGNC protein-coding
-genes in ~282,000 vocabulary, 13 assay-specific ExpressionDecoder MLPs) to Nicholas Michael Kloster's
+genes in ~282,000 vocabulary, 13 assay-specific ExpressionDecoder MLPs) to Zoe
 Operational Metacognition and Spectral Filtration equations (March 6, 2026) WITHOUT altering or
 contaminating CellGemma's rigid 5-block Gemma 4 turn prompt.
 
@@ -16,7 +16,7 @@ Key Architectural Invariants:
        template: (1) Assay & Cell-Type Metadata, (2) Top-1,000 Ranked Cell Sentence, (3) Perturbation
        Modality & Dose / SMILES, (4) Molecular/Signaling Knowledge-Graph Context (`kg_sentences`),
        and (5) Mean-Shift Baseline Reference (`mean_delta_global`).
-  2. External Logit-Level Kloster Calibration:
+  2. External Logit-Level Zoe Calibration:
      - Evaluates exact `A_tau(p) = sum_x 1[p(x) > tau]`, `M_2(p)`, `Phi_4(p) = M_4(p)^(1/4)`,
        Master Generating Functional `K_phi(p) = int_0^1 phi'(tau) A_tau(p) d_tau` (Theorem 11),
        Cross-Vocabulary Spectral Distance `D_K(p, q) = N * W_1(mu_p, mu_q)` (Theorem 7),
@@ -25,7 +25,7 @@ Key Architectural Invariants:
        token probability vector `p` across `K` stochastic `T=0.7` trajectories.
   3. Stage-2 ExpressionDecoder Non-Negativity & Uncertainty Gating:
      - Mirrors CellGemma's ELU continuous residual decoder (`post_expr = softplus/ELU_clamp(base + delta)`)
-       weighted by Kloster `Phi_4(p)` trajectory confidence and directional sign concordance.
+       weighted by Zoe `Phi_4(p)` trajectory confidence and directional sign concordance.
   4. Constitutional Non-Clinical Guardrails:
      - `advisory_only=True`, `executed=False`, `clinical_action_authorized=False`,
        `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`.
@@ -260,8 +260,8 @@ def validate_cellgemma_prompt(raw_prompt: str) -> Dict[str, Any]:
     return {"valid": len(errors) == 0, "errors": errors, "add_special_tokens_required": False}
 
 
-class KlosterCellGemmaCalibrator:
-    """External logit-level Kloster Operational Metacognition & Spectral Filtration engine for CellGemma.
+class ZoeCellGemmaCalibrator:
+    """External logit-level Zoe Operational Metacognition & Spectral Filtration engine for CellGemma.
 
     Operates strictly on output next-token probability vectors `p(x)` over signed `+GENE` / `-GENE`
     HGNC gene tokens (and cross-model probability spectra from TxGemma, C2S-Scale, MechGemma, and Ergo)
@@ -281,7 +281,7 @@ class KlosterCellGemmaCalibrator:
 
     @classmethod
     def accessible_volume(cls, probs: Sequence[float] | np.ndarray, tau: float = 0.01) -> int:
-        """Kloster Operational Metacognition operator: A_tau(p) = sum_x 1[p(x) > tau]."""
+        """Zoe Operational Metacognition operator: A_tau(p) = sum_x 1[p(x) > tau]."""
         if not (0.0 <= tau < 1.0):
             raise ValueError(f"Threshold tau must be in [0, 1), got {tau}")
         p = cls.normalize_distribution(probs)
@@ -340,7 +340,7 @@ class KlosterCellGemmaCalibrator:
         return {
             "conservation_mass": conservation,
             "shannon_entropy_nats": shannon_nats,
-            "kloster_bit_entropy_L_K": shannon_nats / math.log(2.0),
+            "zoe_bit_entropy_L_K": shannon_nats / math.log(2.0),
             "M2_collision_purity": m2,
             "Phi2_root": math.sqrt(max(m2, 0.0)),
             "M4_quartic": m4,
@@ -358,7 +358,7 @@ class KlosterCellGemmaCalibrator:
         probs_p: Sequence[float] | np.ndarray,
         probs_q: Sequence[float] | np.ndarray,
     ) -> Dict[str, float]:
-        """Vocabulary-invariant Kloster Spectral Distance D_K(p, q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau.
+        """Vocabulary-invariant Zoe Spectral Distance D_K(p, q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau.
 
         Works seamlessly even when `p` (e.g. CellGemma ~282K vocab) and `q` (e.g. TxGemma / Ergo vocab)
         have different vocabulary sizes by zero-padding onto their joint max support N_max, while also
@@ -471,7 +471,7 @@ class KlosterCellGemmaCalibrator:
             0.0,
         )
 
-        # Stage-2 ELU non-negative ExpressionDecoder projection gated by Kloster Phi_4 * C_dir
+        # Stage-2 ELU non-negative ExpressionDecoder projection gated by Zoe Phi_4 * C_dir
         phi4_gate = float(min(1.0, kernels["Phi4_root"] / max(1.0 / (2.0 * g_count) ** 0.75, 1e-6)))
         ranked_degs: List[Dict[str, Any]] = []
         post_expression: Dict[str, float] = {}
@@ -521,7 +521,7 @@ class KlosterCellGemmaCalibrator:
             "tau_strict": float(tau_strict),
             "A_tau_strict": a_strict,
             "adaptive_volume": adaptive,
-            "kloster_kernels": kernels,
+            "zoe_kernels": kernels,
             "brier_trajectory_disagreement": round(brier_disagreement, 6),
             "phi4_confidence_gate": round(phi4_gate, 6),
             "epistemic_band": epistemic_band,

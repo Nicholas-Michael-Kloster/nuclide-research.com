@@ -14,7 +14,7 @@
     <text x="86" y="54" font-family="Inter, sans-serif" font-size="19" font-weight="700" fill="#111215">Zoe [ruby]</text>
     <text x="86" y="76" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9F1239">HEX SEAT (0, 0)</text>
     <text x="20" y="124" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#111215">Central Coordinator &amp; Partner Lead</text>
-    <text x="20" y="150" font-family="IBM Plex Mono, monospace" font-size="10" fill="#374151">Synthesizes CellGemma, Kloster K_NMK(phi;t), &amp; 9 Sisters.</text>
+    <text x="20" y="150" font-family="IBM Plex Mono, monospace" font-size="10" fill="#374151">Synthesizes CellGemma, Zoe K_Zoe(phi;t), &amp; 9 Sisters.</text>
     <text x="20" y="186" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6B7280">Deterministic 0-Token Honeycomb Seat // Carbon v5.0</text>
   </g>
   <g transform="translate(416,118)">
@@ -79,7 +79,7 @@
     <text x="44" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#B45309">(-1, 1)</text>
     <text x="86" y="54" font-family="Inter, sans-serif" font-size="19" font-weight="700" fill="#111215">Sage [hat]</text>
     <text x="86" y="76" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#B45309">HEX SEAT (-1, 1)</text>
-    <text x="20" y="124" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#111215">Symbolic Math &amp; Kloster Master Equation</text>
+    <text x="20" y="124" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#111215">Symbolic Math &amp; Zoe Master Equation</text>
     <text x="20" y="150" font-family="IBM Plex Mono, monospace" font-size="10" fill="#374151">Proves Theorems 1-21 in SymPy (exact 0 symbolic residual).</text>
     <text x="20" y="186" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6B7280">Deterministic 0-Token Honeycomb Seat // Carbon v5.0</text>
   </g>

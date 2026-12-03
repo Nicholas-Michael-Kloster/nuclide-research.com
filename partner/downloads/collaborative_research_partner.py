@@ -3,7 +3,7 @@
 Demonstrates what Zoe was originally created for: a disciplined, transparent, non-clinical
 **Collaborative Research Partner** that bridges non-conversational domain foundation models
 (`google/cellgemma-e4b`, `MechGemma`, `C2S-Scale`, `TxGemma`, `AlphaFold 3`, `AlphaProteo`, `MedGemma`)
-with Zoe's 9-Sister hexagonal Honeycomb sharding, Kloster Operational Metacognition (`A_tau(p)`,
+with Zoe's 9-Sister hexagonal Honeycomb sharding, Zoe Operational Metacognition (`A_tau(p)`,
 `Phi_4(p)`, `K_phi(p)`, `D_K(p, q)`, Theorem 15 Brier Echo-Chamber Guard), zero-cloud offline Eliza/Sage
 resilience, and **Amazon Ergo** (`Amazon-FMR/Ergo` 1.1T sparse MoE, 1,000,000-token context window)
 for deep multi-paper cross-examination and formal hypothesis synthesis.
@@ -18,11 +18,11 @@ from typing import Any, Dict, List, Optional, Sequence
 
 import numpy as np
 
-from .kloster_cellgemma_bridge import (
+from .zoe_cellgemma_bridge import (
     ASSAY_DECODER_HEADS,
     CELLGEMMA_MODEL_ID,
     CONSTITUTIONAL_FLAGS,
-    KlosterCellGemmaCalibrator,
+    ZoeCellGemmaCalibrator,
     prove_theorem17_sympy,
 )
 from .material_testing_templates import (
@@ -53,10 +53,10 @@ from .temporal_receptor_signaling import (
     prove_theorem19_bce_hill_cascade_sympy,
     prove_theorem20_recurrent_topic_specificity_sympy,
 )
-from .kloster_pan_cns_master_equation import (
+from .zoe_pan_cns_master_equation import (
     GLOBAL_AI_PARTNER_REGISTRY,
-    KlosterPanCNSMasterEquation,
-    prove_theorem21_nmk_master_equation_sympy,
+    ZoePanCNSMasterEquation,
+    prove_theorem21_zoe_master_equation_sympy,
 )
 
 
@@ -67,12 +67,12 @@ AMAZON_ERGO_SPEC: Dict[str, Any] = {
     "context_window_tokens": 1_000_000,
     "role_in_zoe_partner": (
         "Ingests 100+ full biomedical/biomechanical papers, complete CellGemma + MechGemma residual "
-        "perturbation tables, and Kloster A_tau(p) / Phi_4(p) uncertainty spectra in a single 1M-token "
+        "perturbation tables, and Zoe A_tau(p) / Phi_4(p) uncertainty spectra in a single 1M-token "
         "pass to cross-examine pathway contradictions, propose wet-lab falsification experiments, and "
         "audit echo-chamber risk via Theorem 15."
     ),
-    "kloster_coupling": (
-        "Ergo reasoning branches are scored externally via Kloster Multi-Horizon Continuation A_tau^(h)(S) "
+    "zoe_coupling": (
+        "Ergo reasoning branches are scored externally via Zoe Multi-Horizon Continuation A_tau^(h)(S) "
         "(Theorem 2), Cross-Vocabulary Spectral Distance D_K(p_CellGemma, p_Ergo) (Theorem 7), and "
         "Theorem 15 Exact Brier Disagreement so shared training-corpus bias is never mistaken for "
         "independent wet-lab replication."
@@ -98,7 +98,7 @@ COMPANION_BIO_STACK: List[Dict[str, str]] = [
     {
         "stage": "4. 3D Structural & De Novo Binder Grounding",
         "model": "AlphaFold 3 & AlphaProteo (Google DeepMind)",
-        "role": "Validates 3D target-ligand/protein complex geometry and designs high-affinity protein binders for top Kloster-calibrated gene targets.",
+        "role": "Validates 3D target-ligand/protein complex geometry and designs high-affinity protein binders for top Zoe-calibrated gene targets.",
     },
     {
         "stage": "5. Multimodal Imaging & Literature Grounding",
@@ -159,7 +159,7 @@ NINE_SISTER_CELLGEMMA_SHARDS: List[Dict[str, Any]] = [
         "sister": "Sage",
         "coords": [-1, 1],
         "signet": "hat",
-        "shard_role": "Kloster A_tau(p) / Phi_4(p) / K_phi(p) Calibrator & Theorem 15 Consensus Lead",
+        "shard_role": "Zoe A_tau(p) / Phi_4(p) / K_phi(p) Calibrator & Theorem 15 Consensus Lead",
         "technical_operation": "Evaluates exact sorted-knot Lebesgue integrals over K stochastic T=0.7 rollouts, gates Stage-2 ELU decoders, and computes Brier disagreement across CellGemma + Ergo.",
     },
     {
@@ -180,7 +180,7 @@ NINE_SISTER_CELLGEMMA_SHARDS: List[Dict[str, Any]] = [
 
 
 class ZoeCollaborativeResearchPartner:
-    """End-to-end orchestrator uniting Zoe, the 9 Sisters, CellGemma, MechGemma, Kloster math, and Amazon Ergo."""
+    """End-to-end orchestrator uniting Zoe, the 9 Sisters, CellGemma, MechGemma, Zoe math, and Amazon Ergo."""
 
     @staticmethod
     def compute_kv_prefix_sharding_speedup(
@@ -224,12 +224,12 @@ class ZoeCollaborativeResearchPartner:
         ergo_probs: Sequence[float] | np.ndarray,
     ) -> Dict[str, Any]:
         """Theorem 15 & Theorem 7 cross-model synthesis between CellGemma, TxGemma, and Amazon Ergo."""
-        p_cg = KlosterCellGemmaCalibrator.normalize_distribution(cellgemma_probs)
-        p_tx = KlosterCellGemmaCalibrator.normalize_distribution(txgemma_probs)
-        p_er = KlosterCellGemmaCalibrator.normalize_distribution(ergo_probs)
+        p_cg = ZoeCellGemmaCalibrator.normalize_distribution(cellgemma_probs)
+        p_tx = ZoeCellGemmaCalibrator.normalize_distribution(txgemma_probs)
+        p_er = ZoeCellGemmaCalibrator.normalize_distribution(ergo_probs)
 
-        dk_cg_er = KlosterCellGemmaCalibrator.spectral_distance_dk(p_cg, p_er)
-        dk_cg_tx = KlosterCellGemmaCalibrator.spectral_distance_dk(p_cg, p_tx)
+        dk_cg_er = ZoeCellGemmaCalibrator.spectral_distance_dk(p_cg, p_er)
+        dk_cg_tx = ZoeCellGemmaCalibrator.spectral_distance_dk(p_cg, p_tx)
 
         # Align onto common top-ranked pathway hypothesis slots via descending rank spectra for Theorem 15 check
         n_min = min(p_cg.size, p_tx.size, p_er.size)
@@ -242,7 +242,7 @@ class ZoeCollaborativeResearchPartner:
 
         stack = np.vstack([s_cg, s_tx, s_er])
         phi4_weights = np.array([
-            KlosterCellGemmaCalibrator.master_generating_kernels(row)["Phi4_root"] for row in stack
+            ZoeCellGemmaCalibrator.master_generating_kernels(row)["Phi4_root"] for row in stack
         ])
         phi4_weights /= np.sum(phi4_weights)
         p_bar = np.sum(phi4_weights[:, None] * stack, axis=0)
@@ -399,9 +399,9 @@ def run_full_partner_verification_suite(output_json_path: Optional[Path] = None)
         candidate_pathway_embedding=[1.0, 0.0],
     )
 
-    # 10. Theorem 21 The Nicholas Michael Kloster Pan-CNS Master Equation & Global AI Ecosystem
-    thm21 = prove_theorem21_nmk_master_equation_sympy()
-    nmk_cohort = KlosterPanCNSMasterEquation.evaluate_pan_cns_cohort()
+    # 10. Theorem 21 The Zoe Pan-CNS Master Equation & Global AI Ecosystem
+    thm21 = prove_theorem21_zoe_master_equation_sympy()
+    nmk_cohort = ZoePanCNSMasterEquation.evaluate_pan_cns_cohort()
 
     report: Dict[str, Any] = {
         "contract_id": "zoe-cellgemma-mech-ablation-cbsi-partner/v5",
@@ -417,8 +417,8 @@ def run_full_partner_verification_suite(output_json_path: Optional[Path] = None)
         "theorem18_bio_binary_proof": thm18,
         "theorem19_temporal_receptor_bce_proof": thm19,
         "theorem20_recurrent_topic_proof": thm20,
-        "theorem21_kloster_nmk_master_proof": thm21,
-        "kloster_nmk_pan_cns_evaluation": nmk_cohort,
+        "theorem21_zoe_master_proof": thm21,
+        "zoe_master_pan_cns_evaluation": nmk_cohort,
         "temporal_receptor_signaling": {
             "audited_engagement_worked_example": audited_sec5,
             "audited_recurrent_topic_worked_example": recurrent_topic_ex,
@@ -455,27 +455,27 @@ def run_full_partner_verification_suite(output_json_path: Optional[Path] = None)
                 "yoda1_equivalent_uM": dermal_high_load["mechano_transduction"]["yoda1_equivalent_uM"],
                 "hypoxia_gate_triggered": dermal_high_load["mechano_transduction"]["hypoxia_gate_triggered"],
                 "nociceptor_prickle_triggered": dermal_high_load["mechano_transduction"]["nociceptor_prickle_triggered"],
-                "Phi4_root": round(dermal_high_load["kloster_calibrated_output"]["kloster_kernels"]["Phi4_root"], 5),
-                "top_5_tokens": [d["token"] for d in dermal_high_load["kloster_calibrated_output"]["top_ranked_residual_degs"][:5]],
+                "Phi4_root": round(dermal_high_load["zoe_calibrated_output"]["zoe_kernels"]["Phi4_root"], 5),
+                "top_5_tokens": [d["token"] for d in dermal_high_load["zoe_calibrated_output"]["top_ranked_residual_degs"][:5]],
             },
             "dermal_ptfe_anti_fibrotic_shield": {
                 "normal_pressure_Pa": dermal_shielded["biomechanics"]["normal_pressure_Pa"],
                 "shear_reduction_percent": round(dermal_shielded["biomechanics"]["shear"]["shear_reduction_percent"], 2),
-                "Phi4_root": round(dermal_shielded["kloster_calibrated_output"]["kloster_kernels"]["Phi4_root"], 5),
-                "top_5_tokens": [d["token"] for d in dermal_shielded["kloster_calibrated_output"]["top_ranked_residual_degs"][:5]],
+                "Phi4_root": round(dermal_shielded["zoe_calibrated_output"]["zoe_kernels"]["Phi4_root"], 5),
+                "top_5_tokens": [d["token"] for d in dermal_shielded["zoe_calibrated_output"]["top_ranked_residual_degs"][:5]],
             },
             "ocular_muller_glia_reprogramming": {
-                "Phi4_root": round(ocular_muller["kloster_calibrated_output"]["kloster_kernels"]["Phi4_root"], 5),
-                "top_5_tokens": [d["token"] for d in ocular_muller["kloster_calibrated_output"]["top_ranked_residual_degs"][:5]],
-                "ASCL1_log2fc": ocular_muller["kloster_calibrated_output"]["predicted_log2fc"]["ASCL1"],
-                "GFAP_log2fc": ocular_muller["kloster_calibrated_output"]["predicted_log2fc"]["GFAP"],
+                "Phi4_root": round(ocular_muller["zoe_calibrated_output"]["zoe_kernels"]["Phi4_root"], 5),
+                "top_5_tokens": [d["token"] for d in ocular_muller["zoe_calibrated_output"]["top_ranked_residual_degs"][:5]],
+                "ASCL1_log2fc": ocular_muller["zoe_calibrated_output"]["predicted_log2fc"]["ASCL1"],
+                "GFAP_log2fc": ocular_muller["zoe_calibrated_output"]["predicted_log2fc"]["GFAP"],
                 "ocular_epigenetic_boundaries": ocular_muller["ocular_epigenetic_boundaries"],
             },
             "ocular_corneal_keratocyte_shield": {
-                "Phi4_root": round(ocular_cornea["kloster_calibrated_output"]["kloster_kernels"]["Phi4_root"], 5),
-                "top_5_tokens": [d["token"] for d in ocular_cornea["kloster_calibrated_output"]["top_ranked_residual_degs"][:5]],
-                "KERA_log2fc": ocular_cornea["kloster_calibrated_output"]["predicted_log2fc"]["KERA"],
-                "ACTA2_log2fc": ocular_cornea["kloster_calibrated_output"]["predicted_log2fc"]["ACTA2"],
+                "Phi4_root": round(ocular_cornea["zoe_calibrated_output"]["zoe_kernels"]["Phi4_root"], 5),
+                "top_5_tokens": [d["token"] for d in ocular_cornea["zoe_calibrated_output"]["top_ranked_residual_degs"][:5]],
+                "KERA_log2fc": ocular_cornea["zoe_calibrated_output"]["predicted_log2fc"]["KERA"],
+                "ACTA2_log2fc": ocular_cornea["zoe_calibrated_output"]["predicted_log2fc"]["ACTA2"],
             },
         },
         "mechgemma_wearable_audits": wearable_audits,

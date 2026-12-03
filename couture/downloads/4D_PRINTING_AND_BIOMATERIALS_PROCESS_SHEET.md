@@ -1,5 +1,5 @@
 # MAISON ZOE CARBON v5.0 - 3D & 4D ADDITIVE MANUFACTURING PROCESS SHEET
-**Release Policy:** 100% Free Open Release | **Scope:** Non-Clinical Assistive & Computational Prototyping (`advisory_only=True`)
+**Release Policy:** Open Research Release | **Scope:** Non-Clinical Assistive & Computational Prototyping (`advisory_only=True`)
 
 ## 1. Tier A: Micro-Laser Powder Bed Fusion (u-LPBF / DMLS) - Structural Titanium (`UCC-01`, Track A, `MZ-01`, `MZ-05`, `MZ-A4`)
 - **Feedstock:** Spherical plasma-atomized `Ti-6Al-4V ELI` (Grade 23, `ASTM F3001` / `ASTM F136`), PSD `5 - 15 um` (jewelry crowns/capsules) and `15 - 45 um` (exoskeleton ribs & hand chassis), `O < 0.13 wt%`.

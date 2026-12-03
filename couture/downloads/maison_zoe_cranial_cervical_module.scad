@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-A1-CRANIUM (maison_zoe_cranial_cervical_module)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : DMLS Ti-6Al-4V Grade 23 Bust + Champagne-Gold PVD Cervical-Temporal Calibration Wearables
 // Pairing : Sculpted 1:1 cranial-clavicular bust paired with surface-conformal cervical posture collar & temporal IMU alignment arcs
 // Topology: Watertight 2-Manifold | 13288 tris (10080 body + 3208 wearable) | 0 open edges

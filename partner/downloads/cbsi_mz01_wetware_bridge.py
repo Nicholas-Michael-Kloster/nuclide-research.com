@@ -5,7 +5,7 @@ Unites the external `MZ-01` Titanium Spine Corset (`Ti-6Al-4V` rib blades, `2.2 
 `UCC-01`, `13.56 MHz` inductive power, `850/940 nm` NIR optical link, and hardware `HMAC-SHA-512` gate)
 with the conceptual 4-channel sub-dural Wetware-CMOS CPG simulator (`420 nm` JelOp motor write + `3 ms`
 SPAD blanking, `509 nm` zero-laser Aequorin-GFP BRET return, `660 nm` AlGaInP symbiont feed, and `+20 mV`
-non-Faradaic `PEDOT:PSS` Methylene Blue redox throttle) PLUS a `CellGemma` + Kloster `Phi_4(p)` pre-screener
+non-Faradaic `PEDOT:PSS` Methylene Blue redox throttle) PLUS a `CellGemma` + Zoe `Phi_4(p)` pre-screener
 ranking anti-gliotic RGD-hydrogel cleft molecules (`-GFAP`, `-CSPG4`, `-COL1A1`, `+GAP43`, `+BDNF`).
 
 Strict Preclinical / Conceptual Research Framing (docs/CONSTITUTION.md):
@@ -24,11 +24,11 @@ from typing import Any, Dict, List, Tuple
 
 import numpy as np
 
-from .kloster_cellgemma_bridge import (
+from .zoe_cellgemma_bridge import (
     CANONICAL_HGNC_PANEL,
     CONSTITUTIONAL_FLAGS,
     CellGemmaPromptSpec,
-    KlosterCellGemmaCalibrator,
+    ZoeCellGemmaCalibrator,
     compile_cellgemma_prompt,
     normalize_hgnc_cell_sentence,
 )
@@ -264,7 +264,7 @@ def run_cbsi_mz01_closed_loop(duration_ms: int = 2000) -> Dict[str, Any]:
 
 
 def screen_anti_gliotic_cleft_hydrogels() -> List[Dict[str, Any]]:
-    """Wire `google/cellgemma-e4b` + Kloster `Phi_4(p)` onto `CBSI-01` RGD-hydrogel cleft design to rank
+    """Wire `google/cellgemma-e4b` + Zoe `Phi_4(p)` onto `CBSI-01` RGD-hydrogel cleft design to rank
     candidate small-molecule elutants suppressing reactive gliosis (`-GFAP`, `-COL1A1`) while supporting
     regenerative neurite coupling (`+NEUROD1` / axonal growth proxies).
     """
@@ -327,10 +327,10 @@ def screen_anti_gliotic_cleft_hydrogels() -> List[Dict[str, Any]]:
             {
                 **c,
                 "prompt_sha256": compiled["prompt_sha256"],
-                "anti_gliotic_kloster_score": round(composite_score, 4),
+                "anti_gliotic_zoe_score": round(composite_score, 4),
                 "seal_resistance_preserved_above_5MOhm": composite_score > 0.5,
                 "constitutional": dict(CONSTITUTIONAL_FLAGS),
             }
         )
-    ranked.sort(key=lambda r: -r["anti_gliotic_kloster_score"])
+    ranked.sort(key=lambda r: -r["anti_gliotic_zoe_score"])
     return ranked

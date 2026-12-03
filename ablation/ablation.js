@@ -99,10 +99,10 @@
     "ablation_tiers": [
       {
         "id": "tier-community",
-        "badge": "EARLY ACCESS · LICENSED CORE",
+        "badge": "OPEN CORE · LOCAL EXECUTION",
         "name": "Community CLI & Workbench",
-        "price": "Evaluation",
-        "cadence": "100% free open release · 0 cloud tokens",
+        "access": "Open Core",
+        "cadence": "open research release · 0 cloud tokens",
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -111,31 +111,31 @@
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
         ],
-        "cta_label": "Explore Open Vault",
-        "cta_href": "../shop/index.html#catalog"
+        "cta_label": "Explore Zoe Downloads",
+        "cta_href": "../index.html#downloads"
       },
       {
         "id": "tier-pro",
         "badge": "OPEN RESEARCH SUITE · 37 ISAS",
         "name": "37-ISA Researcher Suite",
-        "price": "Open Source",
+        "access": "Open Source",
         "cadence": "deterministic offline static analysis · zero telemetry",
         "highlight": true,
         "features": [
-          "Everything in Community across all 37 ISAs & runtimes at zero cost",
+          "Everything in Community across all 37 ISAs & runtimes",
           "Full 30+ ISA & esoteric target pack (PA-RISC, SPARC, z/OS S/390, Versal PDI/CDO, TriCore/RH850, BYOVD, DEX-to-JNI)",
           "MCP tool taint auditing & Kevlar firewall policy profiles",
           "Cross-platform desktop workbench & signed GEM VDI replay",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "Open Artifact Archive",
-        "cta_href": "../shop/index.html"
+        "cta_label": "Open CryptoGate Audits",
+        "cta_href": "../audit/index.html"
       },
       {
         "id": "tier-team",
-        "badge": "FREE AIR-GAPPED DEFENSE",
+        "badge": "AIR-GAPPED DEFENSE",
         "name": "Unified Defense & Forensics",
-        "price": "Open Source",
+        "access": "Open Source",
         "cadence": "air-gapped DFIR & firmware verification",
         "highlight": false,
         "features": [
@@ -292,8 +292,8 @@
         state.activeMode = m.key;
         renderDualMode();
       });
-      var isFree = m.group === "free" || (m.group && (m.group.indexOf("Zero-Cloud") !== -1 || m.group.indexOf("0 Cloud") !== -1 || m.group.indexOf("Free") !== -1));
-      if (isFree) {
+      var isZeroCloud = m.group === "zero_cloud" || (m.group && (m.group.indexOf("Zero-Cloud") !== -1 || m.group.indexOf("0 Cloud") !== -1));
+      if (isZeroCloud) {
         freeBox.appendChild(btn);
       } else {
         byoBox.appendChild(btn);
@@ -301,12 +301,12 @@
     });
 
     if (active) {
-      var activeIsFree = active.group === "free" || (active.group && (active.group.indexOf("Zero-Cloud") !== -1 || active.group.indexOf("0 Cloud") !== -1 || active.group.indexOf("Free") !== -1));
+      var activeIsZeroCloud = active.group === "zero_cloud" || (active.group && (active.group.indexOf("Zero-Cloud") !== -1 || active.group.indexOf("0 Cloud") !== -1));
       var set = function (id, val) {
         var n = document.getElementById(id);
         if (n) { n.textContent = val; }
       };
-      set("modeTermBar", "ABLATION v2.96.0 · " + (activeIsFree ? "ZOE ZERO-CLOUD" : "BYO AGENT"));
+      set("modeTermBar", "ABLATION v2.96.0 · " + (activeIsZeroCloud ? "ZOE ZERO-CLOUD" : "BYO AGENT"));
       set("modeBadge", active.badge);
       set("modeTitle", active.title);
       set("modeCmd", active.command);
@@ -401,7 +401,7 @@
     var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
     card.appendChild(el("span", { className: "tier-badge" }, t.badge));
     card.appendChild(el("h4", null, t.name));
-    card.appendChild(el("div", { className: "tier-price" }, t.price));
+    card.appendChild(el("div", { className: "tier-price" }, t.access || t.price || "Open Access"));
     card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
     var ul = el("ul", { className: "tier-features" });
     (t.features || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });

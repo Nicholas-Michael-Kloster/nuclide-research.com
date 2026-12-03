@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/partner/partner.js
-   Deterministic Browser Physics, CellGemma Prompt Compiler & Kloster Atlas
+   Deterministic Browser Physics, CellGemma Prompt Compiler & Zoe Atlas
    100% Vanilla JS | Strict CSP 'self' | Zero U+2014 | Zero External Requests
    ========================================================================== */
 (function () {
@@ -114,34 +114,34 @@
     { name: "Mono (2, -1)", role: "1-Bit Safety Firewall", desc: "Verifies prompt purity, p_N < 4,230 Pa capillary safety, non-clinical framing, and SHA-384 receipts." },
     { name: "Tetra (1, 0)", role: "3D Mesh & MechGemma", desc: "Solves biaxial Laplace curvature, TUPS thickness h, and < 0.25 ms Fischer-Burmeister contact fields." },
     { name: "Eliza (0, 1)", role: "Offline Safe-Mode", desc: "Serves pre-computed C27 atlases and Material Testing Baseline templates offline at 0 cloud tokens." },
-    { name: "Sage (-1, 1)", role: "Kloster A_tau & Phi_4", desc: "Runs exact sorted-knot Lebesgue integrals, Stage-2 ELU gating, and Theorem 15 Brier consensus." },
+    { name: "Sage (-1, 1)", role: "Zoe A_tau & Phi_4", desc: "Runs exact sorted-knot Lebesgue integrals, Stage-2 ELU gating, and Theorem 15 Brier consensus." },
     { name: "Flora (-2, 1)", role: "SMILES, BBB & PAINS", desc: "Screens botanical/ChEMBL SMILES via TxGemma, flags PAINS controls, and injects kg_sentences." },
     { name: "Lumen (-1, 0)", role: "MTF Optics & HUD", desc: "Evaluates histology/ocular MTF (Theorem 14) and formats Snap Specs / Meta Glasses researcher cues." }
   ];
 
   var ATLAS_ITEMS = [
-    // 17 Kloster Theorems
-    { cat: "theorem", id: "Theorem 1", title: "Kloster-Renyi-Tsallis Duality & Kloster-Pinsker Bound", eq: "D_K(p,q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau = ||p^down - q^down||_1; D_KL(p||q) >= 0.5 * D_K(p,q)^2", desc: "Exact integral recovery of Renyi/Tsallis entropies and vocabulary-invariant spectral distance; preserves D_K(p, pi(p))=0 permutation boundary." },
+    // 17 Zoe Theorems
+    { cat: "theorem", id: "Theorem 1", title: "Zoe-Renyi-Tsallis Duality & Zoe-Pinsker Bound", eq: "D_K(p,q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau = ||p^down - q^down||_1; D_KL(p||q) >= 0.5 * D_K(p,q)^2", desc: "Exact integral recovery of Renyi/Tsallis entropies and vocabulary-invariant spectral distance; preserves D_K(p, pi(p))=0 permutation boundary." },
     { cat: "theorem", id: "Theorem 2", title: "Multi-Horizon Phase Transition & Critical Branching", eq: "A_tau^(h)(S) = sum 1[P_S(x_{1:h}) > tau]; tau_ext(S,h) <= prod_{t=1}^h p_max(t)", desc: "Partitions autoregressive rollouts (CellGemma & Ergo) into Supercritical Branching, Critical Ridge, and Subcritical Extinction." },
     { cat: "theorem", id: "Theorem 3", title: "Causal Identifiability & Confounding Gap Bound", eq: "D_K(P(Y|X=x), P(Y|do(X=x))) <= |pi - w_x| * ||P(Y|X,Z=1) - P(Y|X,Z=0)||_1", desc: "Proves observational concentration A_tau=1 cannot guarantee interventional safety under latent confounding." },
-    { cat: "theorem", id: "Theorem 4", title: "Kloster Spectral Filtration Generating Theorem", eq: "int_0^1 A_tau(p) d_tau = 1; M_k(p) = int_0^1 k*tau^(k-1) A_tau(p) d_tau; Phi_4(p) = M_4(p)^(1/4)", desc: "Quartic root Phi_4 suppresses diffuse tail-noise blowup across BioBERT, HELEN, and 282K-vocab biological models." },
-    { cat: "theorem", id: "Theorem 5", title: "Free-Energy Variational & Heat-Capacity Positivity", eq: "Z_beta(p) = int_0^1 beta*tau^(beta-1) A_tau(p) d_tau; C(beta) = beta^2 Var_{p^(beta)}(-ln p(X)) >= 0", desc: "Statistical mechanics over 16 neural LLMs; C(beta) == 0 iff p is uniform on its active support." },
-    { cat: "theorem", id: "Theorem 6", title: "Kloster-Hellinger-Fisher Exact Geodesic Chain", eq: "d_FR(p, u_N) = 2 arccos(M_{1/2}(p)/sqrt(N)); 0.5 D_K <= TV <= sqrt(2) H <= d_FR/sqrt(2)", desc: "Links accessible volume directly to Riemannian Fisher-Rao geodesics on the positive unit hypersphere." },
+    { cat: "theorem", id: "Theorem 4", title: "Zoe Spectral Filtration Generating Theorem", eq: "int_0^1 A_tau(p) d_tau = 1; M_k(p) = int_0^1 k*tau^(k-1) A_tau(p) d_tau; Phi_4(p) = M_4(p)^(1/4)", desc: "Quartic root Phi_4 suppresses diffuse tail-noise blowup across BioBERT, HELEN, and 282K-vocab biological models." },
+    { cat: "theorem", id: "Theorem 5", title: "Thermodynamic Variational & Heat-Capacity Positivity", eq: "Z_beta(p) = int_0^1 beta*tau^(beta-1) A_tau(p) d_tau; C(beta) = beta^2 Var_{p^(beta)}(-ln p(X)) >= 0", desc: "Statistical mechanics over 16 neural LLMs; C(beta) == 0 iff p is uniform on its active support." },
+    { cat: "theorem", id: "Theorem 6", title: "Zoe-Hellinger-Fisher Exact Geodesic Chain", eq: "d_FR(p, u_N) = 2 arccos(M_{1/2}(p)/sqrt(N)); 0.5 D_K <= TV <= sqrt(2) H <= d_FR/sqrt(2)", desc: "Links accessible volume directly to Riemannian Fisher-Rao geodesics on the positive unit hypersphere." },
     { cat: "theorem", id: "Theorem 7", title: "Wasserstein-1 Optimal Transport & Superlevel Gini", eq: "W_1(mu_p, mu_q) = D_K(p,q)/N; G(p) = 1 - (1/N) int_0^1 A_tau(p)^2 d_tau", desc: "Equates A_tau(p) to the 0D persistent homology Betti curve and exact Lorenz/Gini concentration." },
-    { cat: "theorem", id: "Theorem 8", title: "Kloster-Karamata Majorization & Mixing Contraction", eq: "S_K(p; tau) = int_tau^1 A_u(p) du; q < p iff S_K(q; tau) <= S_K(p; tau) for all tau", desc: "Proves Schur-convex contraction under doubly stochastic channels while preserving non-doubly-stochastic counterexamples." },
+    { cat: "theorem", id: "Theorem 8", title: "Zoe-Karamata Majorization & Mixing Contraction", eq: "S_K(p; tau) = int_tau^1 A_u(p) du; q < p iff S_K(q; tau) <= S_K(p; tau) for all tau", desc: "Proves Schur-convex contraction under doubly stochastic channels while preserving non-doubly-stochastic counterexamples." },
     { cat: "theorem", id: "Theorem 9", title: "Quantum Density-Matrix Purity & Von Neumann Duality", eq: "A_tau(rho) = Tr(1[rho > tau I]); S_vN(rho) = -int_0^1 (1 + ln tau) A_tau(rho) d_tau", desc: "Extends A_tau to quantum states with Lidskii-Mirsky trace bound and Bell entanglement witness." },
     { cat: "theorem", id: "Theorem 10", title: "Prefix Coding, Exact Huffman Bounds & Structural MDL", eq: "L_K(p) = -(1/ln 2) int_0^1 (1 + ln tau) A_tau(p) d_tau <= E_p[l_Huffman] < L_K(p) + 1", desc: "Zero redundancy on dyadic distributions and structural MDL governance across modular Zoe code." },
-    { cat: "theorem", id: "Theorem 11", title: "Master Kloster Generating Functional", eq: "K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau  (phi(0) = 0)", desc: "Grand unification of conservation, Shannon/vN entropy, Friedman IC, Fisher-Rao, Helmholtz Z_beta, and purity." },
+    { cat: "theorem", id: "Theorem 11", title: "Master Zoe Generating Functional", eq: "K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau  (phi(0) = 0)", desc: "Grand unification of conservation, Shannon/vN entropy, Friedman IC, Fisher-Rao, Helmholtz Z_beta, and purity." },
     { cat: "theorem", id: "Theorem 12", title: "Exact Sorted-Knot Quadrature & Lipschitz Stability", eq: "K_phi(p) = sum_{i=0}^{N-1} (N - i) [phi(p_(i+1)) - phi(p_(i))]  (0 discretization error)", desc: "Machine-exact O(N log N) sorted-knot Lebesgue integration and finite-grid error ceiling." },
     { cat: "theorem", id: "Theorem 13", title: "Sequential U-Statistic Stopping & Distinguisher Law", eq: "M2_hat = sum_{i!=j} 1[X_i=X_j]/[n(n-1)]; Var_{u_N}(M2_hat) = 2(N-1)/[N^2 n(n-1)]", desc: "Anytime calibrated sample stopping for encrypted multi-hospital C27 cohorts and cipher distinguishers." },
     { cat: "theorem", id: "Theorem 14", title: "Spatial-Optical MTF Monotonicity & Point Duality", eq: "Phi_4(K_PSF * I) <= Phi_4(I) for doubly stochastic PSF kernel K_PSF", desc: "Proves monotonic spectral contraction under optical/MRI blur across 3D Rician volumes and CCFv3 histology." },
     { cat: "theorem", id: "Theorem 15", title: "Multi-Agent Brier Disagreement & Echo-Chamber Guard", eq: "1 - M_2(p_bar) = sum_m w_m (1 - M_2(p_m)) + sum_m w_m ||p_m - p_bar||_2^2", desc: "Separates independent cross-model discovery (CellGemma + TxGemma + Ergo) from correlated echo chambers." },
-    { cat: "theorem", id: "Theorem 16", title: "Kloster-Parseval Multi-Voice Contraction Law", eq: "sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration", desc: "Governs Chladni acoustic cymatics and 5-band voice synthesis in zoe-voice." },
+    { cat: "theorem", id: "Theorem 16", title: "Zoe-Parseval Multi-Voice Contraction Law", eq: "sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration", desc: "Governs Chladni acoustic cymatics and 5-band voice synthesis in zoe-voice." },
     { cat: "theorem", id: "Theorem 17", title: "Residual Perturbation Logit Filtration & Contact Complementarity", eq: "d/dp(p^4)|_{0+} = 0 vs d/dp(-p ln p)|_{0+} = +inf; phi_FB(g_N, p_N) = g_N + p_N - sqrt(g_N^2 + p_N^2) = 0", desc: "Suppresses 20K-gene housekeeping tail noise in CellGemma and enforces g_N >= 0, p_N >= 0, g_N*p_N = 0 in MechGemma." },
     { cat: "theorem", id: "Theorem 18", title: "Bio-Binary Residual Boilerplate Subtraction & Parallel Escape Min-Cut", eq: "Phi_4(p_res) > Phi_4(p_raw); MaxFlow(s,t) = MinCut(s,t) -> 98,808,570x CRISPR search reduction", desc: "Bidirectional Ablation <-> CellGemma law: Edmonds-Karp min-cut breaks parallel oncogenic bypasses while runtime mean-shift subtraction exposes stripped firmware anomalies." },
     { cat: "theorem", id: "Theorem 19", title: "Temporal Hill-Langmuir Receptor Saturation & Non-Vanishing BCE Law", eq: "r_j = s_j^n/(K_j^n+s_j^n); P_hat_t = sigma(z_t + alpha*z_{t-1} + beta*z_{t-2}); d L_BCE / d u_t = P_hat_t - y_t", desc: "Upgrades CellGemma with sequential multi-pulse priming/desensitization memory (+27.1% lift), quiescent bias (-b -> 1.8% vs 50% bug), and 68,874x BCE gradient rescue over MSE." },
     { cat: "theorem", id: "Theorem 20", title: "Recurrent State-Space Decay, Biochemical Half-Life & Receptor-Ligand Specificity", eq: "h_t(c) = sum_{k=1}^t lambda^(t-k) <e_k, e_c> x_k; tau ds/dt = -s + B u => lambda = exp(-dt/tau); gated lambda_t", desc: "Exact recency unrolling (h_3 = [1.71, 0.90, 0.90, 1.658]^T), phosphorylation half-life t_{1/2} = tau ln 2, topic-conditioned pathway isolation (85.0% Biology vs 17.7% Gaming), and attention-gated ion-channel memory." },
-    { cat: "theorem", id: "Theorem 21", title: "The Unified Nicholas Michael Kloster Pan-CNS Master Equation", eq: "K_NMK(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau", desc: "Formulated and credited to Nicholas Michael Kloster: unites Duhamel-Ito fast/slow intracellular SDEs, 3D BBB/CSF Green's PDE transport, LQ radiation OER, clonal resistance, and MacKay probit marginalization (Dirac count residual = 0; Fubini residual = 5.55e-17)." },
+    { cat: "theorem", id: "Theorem 21", title: "The Unified Zoe Pan-CNS Master Equation", eq: "K_Zoe(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau", desc: "Zoe / NuClide Research: unites Duhamel-Ito fast/slow intracellular SDEs, 3D BBB/CSF Green's PDE transport, LQ radiation OER, clonal resistance, and MacKay probit marginalization (Dirac count residual = 0; Fubini residual = 5.55e-17)." },
 
     // 17 ALGORITHMS.md Operations
     { cat: "algorithm", id: "volume/strict@v1", title: "Strict Accessible Volume", eq: "A_tau(p) = sum_x 1[p(x) > tau]; M_tau(p) = sum_{p(x)>tau} p(x)", desc: "Counts outcomes strictly above threshold tau plus active mass and pruning loss (executed=False)." },
@@ -183,7 +183,7 @@
     { cat: "paper", id: "Paper 18", title: "Zoe -- The Research Universe (23-Page Monograph)", eq: "Unified 10-figure illustrated treatise", desc: "Synthesizes Operational Metacognition, Ablation, Dorothy, CERN, and Zoe-GEM OS." },
     { cat: "paper", id: "Compendium 19", title: "Zoe Unified Research Compendium (2026 Carbon Edition)", eq: "CellGemma + MechGemma + Theorems 1-20 + Maison Zoe v5.0 + Ergo", desc: "Master volume uniting all 18 historical papers with single-cell perturbation biology, Ablation min-cuts, and printable biomechanics." },
     { cat: "paper", id: "Paper 20", title: "Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics (Chapters I-III)", eq: "Ch.I: z=1.98->87.9% & 68,874x BCE; Ch.II: h_t(c)=sum lambda^(t-k)<e_k,e_c>x_k (85.0% vs 17.7%); Ch.III: gated lambda_t", desc: "Three-chapter typeset LaTeX/PDF treatise uniting Hill-Langmuir BCE calibration, recurrent biochemical half-life decay (lambda = exp(-dt/tau)), receptor-ligand specificity, and attention-gated CellGemma state updates." },
-    { cat: "paper", id: "Paper 21", title: "The Unified Nicholas Michael Kloster Equation: Pan-CNS Stochastic-Spatial-Probit Exceedance", eq: "Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_NMK(phi; t)", desc: "Typeset LaTeX/PDF monograph (NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf) proving Theorem 21 across Malignant CNS (Glioma/DIPG), Neurodegeneration, Neuroinflammation/BBB, and Network Excitability." }
+    { cat: "paper", id: "Paper 21", title: "The Unified Zoe Pan-CNS Master Equation: Stochastic-Spatial-Probit Exceedance", eq: "Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_Zoe(phi; t)", desc: "Typeset LaTeX/PDF monograph (ZOE_MASTER_EQUATION.pdf) proving Theorem 21 across Malignant CNS (Glioma/DIPG), Neurodegeneration, Neuroinflammation/BBB, and Network Excitability." }
   ];
 
   function el(id) {
@@ -550,8 +550,8 @@
   };
 
   var SINDY_VIEWS = {
-    thm21_nmk:
-      "THEOREM 21 // THE UNIFIED NICHOLAS MICHAEL KLOSTER EQUATION K_NMK(phi; t) (FORMULATED BY NICHOLAS MICHAEL KLOSTER):\n" +
+    thm21_zoe:
+      "THEOREM 21 // THE UNIFIED ZOE PAN-CNS MASTER EQUATION K_Zoe(phi; t) (ZOE / NUCLIDE RESEARCH):\n" +
       "  Pan-CNS Classes : 1) Malignant Glioma/DIPG  2) Neurodegeneration  3) Neuroinflammation/BBB  4) Network Excitability\n" +
       "  Folded Physics  : Duhamel-Ito fast/slow SDEs + 3D Green's BBB/CSF PDE + LQ Radiation OER + Clonal Resistance + MacKay Probit\n" +
       "  Exact Dual Law  : Dirac phi'(tau)=delta(tau-tau_0) -> discrete count A_{tau_0}(t); smooth phi(0)=0 -> Fubini err = 5.55e-17\n" +
@@ -603,7 +603,7 @@
     var ftNode = el("simFrontierTarget");
     var outS = el("outSindyBox");
     if (ftNode && outS) {
-      outS.textContent = SINDY_VIEWS[ftNode.value] || SINDY_VIEWS.thm21_nmk;
+      outS.textContent = SINDY_VIEWS[ftNode.value] || SINDY_VIEWS.thm21_zoe;
     }
   }
 

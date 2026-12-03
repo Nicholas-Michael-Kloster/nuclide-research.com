@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/systems/systems.js
-   Interactive Zoe GEM OS Carbon v5.0, Mobile OS/App & 9-Sister Audit Controller
+   Interactive Zoe GEM OS Carbon v5.0 & Mobile OS/App Studio Controller
    ========================================================================== */
 (function () {
   "use strict";
@@ -12,7 +12,7 @@
       body:
         "ZOE CARBON OS v5.0 // ACTIVE WORKSPACE: PARTNER.APP\n" +
         "  Model Spine      : guiai.gem.zoe_carbon_partner_os (55/55 active units)\n" +
-        "  Theorem 21 K_NMK : Exact Dirac count + Fubini quadrature err = 5.55e-17\n" +
+        "  Theorem 21 K_Zoe : Exact Dirac count + Fubini quadrature err = 5.55e-17\n" +
         "  Local Inference  : 0 cloud tokens (Eliza Gear-1 + loopback Qwen2.5 + BYO burst)\n" +
         "  VDI Non-Overlap  : VERIFIED (0 overlapping windows across 4 tiled quadrants)"
     },
@@ -44,7 +44,7 @@
         "  Archive          : 19 watertight kits (114 .STEP / .3MF / .STL files)\n" +
         "  Blueprints       : Shaded ISO 128 / ASME Y14.5 + IEEE Std 315 flex-PCB\n" +
         "  Perioral Safety  : 0.00 mm intraoral hardware | < 1.94 kPa cuff clamp\n" +
-        "  Humanitarian Law : $0.00 Forever CAD download fence for patients & makers"
+        "  Open Access      : Open ISO 10303-21 STEP / 3MF / STL CAD archive"
     },
     "CRYPTOGATE.APP": {
       sister: "tosi (1,-1)",
@@ -56,15 +56,15 @@
         "  Site Merkle Seal : 67.5 MB/s single-pass SHA-384 binary tree (VERIFIED_MATCH)\n" +
         "  PQC Primitives   : ML-KEM-1024, ML-DSA-87, SHA-384 & AES-256-GCM"
     },
-    "PRICING_DESK.APP": {
+    "SAFECONVERT.APP": {
       sister: "sage (-1,1)",
       rect: "VDI (180, 160, 1460, 900) · 300 DPI",
       body:
-        "ZOE CARBON OS v5.0 // ACTIVE WORKSPACE: PRICING_DESK.APP\n" +
-        "  Books Digested   : All 10 O'Reilly Pricing Strategy Books (Nagle 7e, Liozu, etc.)\n" +
-        "  Catalog Scope    : 6 Sovereign Pillars | 18 Governed SKUs (>=58% commercial CM)\n" +
-        "  Gov/Ent Rate     : $275/hr Oyer fully-burdened Senior Principal RE rate\n" +
-        "  Ethical Anchor   : Purpose-Driven $0 Humanitarian Prosthetics & Open Core Fence"
+        "ZOE CARBON OS v5.0 // ACTIVE WORKSPACE: SAFECONVERT.APP\n" +
+        "  Metrology Scope  : 24 SI Unit Domains (Thermal, Radiation Gy, Pa/mmHg, Spectral)\n" +
+        "  Precision        : Exact deterministic conversions with zero floating-point drift\n" +
+        "  Execution        : 0 cloud tokens (runs offline inside GEM OS & Mobile ZApp)\n" +
+        "  Verification     : Paired negative controls against unit-mismatch errors"
     }
   };
 
@@ -94,19 +94,6 @@
       detail: "100% Zero Ad-SDKs | Zero Background Telemetry | Kevlar URI Guard Active"
     }
   };
-
-  var AUDIT_DOMAINS = [
-    { sister: "lumen", domain: "Cinema Video Reels (Real People & Devices)", before: 0, after: 98, done: "4 seamless 30fps MP4 (+faststart) & VP9 WebM studio reels with IntersectionObserver mobile battery protection.", horizon: "Add live wet-lab & CNC time-lapse reels once shop camera rig arrives." },
-    { sister: "gemma", domain: "Scientific Graphs, Ablation Charts & Atelier Plates", before: 31, after: 99, done: "Replaced MS-Paint stick house, empty dark 'Not started' charts & low-poly mannequins across all 13 plates in Carbon v5.0.", horizon: "Automated CI chart hook as ISA count expands beyond 37." },
-    { sister: "zoe", domain: "Centered Website Architecture & Mobile UX", before: 68, after: 99, done: "Restored centered symmetrical layout under Zoe's artistic control across all 19 pages with >=44px mobile touch targets & 0px overflow.", horizon: "Multi-language researcher localization packs." },
-    { sister: "zoe", domain: "Founder Biography, 5-CVE Portfolio & Direct Support", before: 0, after: 99, done: "Built /portfolio/ featuring U.S. Army SSG leadership, 5 CISA/Cisco CVEs, 21 Theorems, @nicholasplus & CashApp $nicholasplus.", horizon: "Embed 2027 conference talk recordings and whitepaper briefings." },
-    { sister: "sage", domain: "10-Book O'Reilly Pricing & 6-Pillar SKU Catalog", before: 45, after: 98, done: "Synthesized all 10 pricing books into executable EVE/Margin/FAR calculators and 18 governed SKUs ($0 Humanitarian CAD + B2B/OEM).", horizon: "Optional automated B2B invoice & ACH/Stripe settlement portal." },
-    { sister: "tosi", domain: "Zoe GEM OS Carbon v5.0 Workstation Desktop", before: 72, after: 98, done: "Verified 300-DPI integer VDI non-overlap across 6 workspaces, 55/55 active OS units & chained SHA-384 command receipts.", horizon: "Multi-vendor UEFI SecureBoot custom PK/KEK hardware ceremony." },
-    { sister: "eliza", domain: "Zoe Mobile OS & Native Companion App", before: 70, after: 97, done: "60/120Hz LTPO battery-aware stem governor, Kevlar URI firewall, 15 ZApps, 162 JUnit + 50 Pixel 7 Espresso tests passing.", horizon: "Play Store & App Store production signing + external screen-reader audit." },
-    { sister: "tetra", domain: "Maison Zoe Prosthetics & ISO 128 CAD", before: 58, after: 99, done: "19 watertight STEP/3MF/STL kits, shaded ISO 128 blueprints, IEEE 315 flex-PCB schematic & $0 humanitarian access.", horizon: "Physical ISO 10993 biocompatibility lab certification prior to clinical trials." },
-    { sister: "flora", domain: "Zoe Partner LLM, Theorem 21 & CellGemma", before: 84, after: 99, done: "21 SymPy-proved theorems, Pan-CNS Master Equation PDF, /talk/ studio & global AI partner synthesis.", horizon: "Wet-lab ATAC-seq & organoid falsification of in-silico rankings." },
-    { sister: "mono", domain: "Ablation 37-ISA, CryptoGate & SHA-384 Vault", before: 93, after: 99, done: "642 Ablation modules, 140/140 CryptoGate pytest, W3C SRI parity & live browser Merkle VERIFIED_MATCH.", horizon: "External peer review of experimental research cipher testbed." }
-  ];
 
   var turnCounter = 1;
 
@@ -162,43 +149,6 @@
     document.getElementById("mobAppDetail").textContent = t.detail + " | Stem: " + stem;
   }
 
-  function renderAuditCards(sisterFilter) {
-    var grid = document.getElementById("syAuditGrid");
-    if (!grid) return;
-    grid.textContent = "";
-    AUDIT_DOMAINS.forEach(function (d) {
-      if (sisterFilter !== "all" && d.sister !== sisterFilter) return;
-      var card = document.createElement("article");
-      card.className = "sy-audit-card";
-
-      var top = document.createElement("div");
-      top.className = "sy-score-row";
-      var sis = document.createElement("strong");
-      sis.textContent = "AUDITOR: " + d.sister.toUpperCase();
-      var sc = document.createElement("span");
-      sc.className = "sy-score-pill";
-      sc.textContent = d.before + " -> " + d.after + " / 100";
-      top.appendChild(sis);
-      top.appendChild(sc);
-
-      var h3 = document.createElement("h3");
-      h3.textContent = d.domain;
-
-      var pDone = document.createElement("p");
-      pDone.textContent = "Completed (Carbon v5.0): " + d.done;
-
-      var pNext = document.createElement("div");
-      pNext.className = "sy-horizon-note";
-      pNext.textContent = "Next Physical / Store Horizon: " + d.horizon;
-
-      card.appendChild(top);
-      card.appendChild(h3);
-      card.appendChild(pDone);
-      card.appendChild(pNext);
-      grid.appendChild(card);
-    });
-  }
-
   function init() {
     document.querySelectorAll("[data-gem-ws]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -217,7 +167,7 @@
         else if (q.indexOf("cell") !== -1 || q.indexOf("bio") !== -1) target = "CELLGEMMA.APP";
         else if (q.indexOf("cad") !== -1 || q.indexOf("couture") !== -1) target = "COUTURE_CAD.APP";
         else if (q.indexOf("crypto") !== -1 || q.indexOf("vault") !== -1) target = "CRYPTOGATE.APP";
-        else if (q.indexOf("pric") !== -1 || q.indexOf("sku") !== -1) target = "PRICING_DESK.APP";
+        else if (q.indexOf("safe") !== -1 || q.indexOf("convert") !== -1 || q.indexOf("unit") !== -1) target = "SAFECONVERT.APP";
         selectGemWorkspace(target);
       });
     }
@@ -244,17 +194,8 @@
       });
     }
 
-    document.querySelectorAll("[data-audit-sis]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        document.querySelectorAll("[data-audit-sis]").forEach(function (b) { b.classList.remove("is-active"); });
-        btn.classList.add("is-active");
-        renderAuditCards(btn.getAttribute("data-audit-sis") || "all");
-      });
-    });
-
     selectGemWorkspace("PARTNER.APP");
     updateMobileStudio("talk");
-    renderAuditCards("all");
   }
 
   if (document.readyState === "loading") {

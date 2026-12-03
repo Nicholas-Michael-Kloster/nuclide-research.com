@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - DHM-01-HAATH-PHOOL (maison_zoe_dhm01_haath_phool_hub)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : u-LPBF Ti-6Al-4V ELI + 18k Gold PVD + 4D Micro-DLP LCE Ring Sleeves (Tg = 33 C) + 4-Sector 4D MAE
 // Pairing : Reconstructs 21-DoF finger kinematics & ASL fingerspelling at 200 Hz with zero finger batteries via 5 orthogonal N52 + LC-resonant rings (11.2 - 14.8 MHz) read by the 18 mm DHM-01 dorsal medallion
 // Topology: Watertight 2-Manifold | 5316 tris (600 body + 4716 wearable) | 0 open edges

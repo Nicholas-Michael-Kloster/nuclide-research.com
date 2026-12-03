@@ -119,4 +119,4 @@
 ## Downstream Pipeline Integration
 1. Save populated values to JSON (`build_material_testing_baseline_json`) and ingest via `MechGemmaSurrogate.from_eddbms_records(...)`.
 2. Verify unilateral contact pressure `p_N < 4,230 Pa`, asymmetric shear `MIU_in < MIU_out`, and fiber prickle `P_E < 0.75 mN`.
-3. Pass decoded `(p_N, tau_T, P_E)` into `MechanoMimeticTransducer` to generate rigid 5-block `google/cellgemma-e4b` perturbation prompts with external Kloster `Phi_4(p)` calibration.
+3. Pass decoded `(p_N, tau_T, P_E)` into `MechanoMimeticTransducer` to generate rigid 5-block `google/cellgemma-e4b` perturbation prompts with external Zoe `Phi_4(p)` calibration.

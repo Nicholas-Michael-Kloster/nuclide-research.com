@@ -1,6 +1,6 @@
 {
   "schema": "nuclide.maison_zoe_fea_engineering/v5",
-  "license_access": "100% Free Open Release",
+  "license_access": "Open Research Release",
   "constitutional": {
     "advisory_only": true,
     "clinical_action_authorized": false,
@@ -71,7 +71,7 @@
     "smp_95pct_recovery_sec": 13.2,
     "cuff_sizing_fea": [
       {
-        "sku": "CUFF-S",
+        "part_id": "CUFF-S",
         "wrap_depth_mm": 7.5,
         "spine_thickness_mm": 1.32,
         "clamp_force_mn": 33.23,
@@ -81,7 +81,7 @@
         "shear_pass_gt_0p9n": true
       },
       {
-        "sku": "CUFF-M",
+        "part_id": "CUFF-M",
         "wrap_depth_mm": 10.0,
         "spine_thickness_mm": 1.74,
         "clamp_force_mn": 32.11,
@@ -91,7 +91,7 @@
         "shear_pass_gt_0p9n": true
       },
       {
-        "sku": "CUFF-L",
+        "part_id": "CUFF-L",
         "wrap_depth_mm": 12.5,
         "spine_thickness_mm": 2.16,
         "clamp_force_mn": 31.45,

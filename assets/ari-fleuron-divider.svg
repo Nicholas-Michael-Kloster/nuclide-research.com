@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 56" width="640" height="56" role="img" aria-label="Symmetrical botanical and minicomputer network tailpiece fleuron">
+  <defs>
+    <style>
+      .ink { stroke: #1D181E; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .gold { stroke: #9A7228; fill: none; stroke-linecap: round; }
+      .ruby-fill { fill: #C81E2B; stroke: #1D181E; stroke-width: 1.4; }
+      .node-fill { fill: #1D181E; }
+      .term-box { fill: #FAF4E8; stroke: #1D181E; stroke-width: 1.8; }
+    </style>
+  </defs>
+  <!-- Outer DEC-style Terminal Squares [ ] ... O ... Scrollwork -->
+  <rect class="term-box" x="26" y="22" width="12" height="12"/>
+  <rect class="term-box" x="602" y="22" width="12" height="12"/>
+  <line class="ink" stroke-width="1.6" x1="38" y1="28" x2="148" y2="28"/>
+  <line class="ink" stroke-width="1.6" x1="492" y1="28" x2="602" y2="28"/>
+  <!-- Radial mini-spokes -->
+  <line class="ink" stroke-width="1.2" x1="92" y1="28" x2="72" y2="13"/>
+  <line class="ink" stroke-width="1.2" x1="92" y1="28" x2="72" y2="43"/>
+  <circle fill="#FAF4E8" stroke="#1D181E" stroke-width="1.5" cx="69" cy="11" r="3.5"/>
+  <circle fill="#FAF4E8" stroke="#1D181E" stroke-width="1.5" cx="69" cy="45" r="3.5"/>
+  <circle class="node-fill" cx="92" cy="28" r="4.5"/>
+
+  <line class="ink" stroke-width="1.2" x1="548" y1="28" x2="568" y2="13"/>
+  <line class="ink" stroke-width="1.2" x1="548" y1="28" x2="568" y2="43"/>
+  <circle fill="#FAF4E8" stroke="#1D181E" stroke-width="1.5" cx="571" cy="11" r="3.5"/>
+  <circle fill="#FAF4E8" stroke="#1D181E" stroke-width="1.5" cx="571" cy="45" r="3.5"/>
+  <circle class="node-fill" cx="548" cy="28" r="4.5"/>
+
+  <!-- Moore's Symmetrical Botanical S-Scrolls & Acanthus Leaves (Mirrored Left & Right) -->
+  <path class="ink" stroke-width="1.7" d="M148,28 C178,28 192,10 222,12 C246,14 256,28 282,28"/>
+  <path class="ink" stroke-width="1.7" d="M148,28 C178,28 192,46 222,44 C246,42 256,28 282,28"/>
+  <path class="gold" stroke-width="1.2" d="M198,18 C210,6 232,6 244,18"/>
+  <path class="gold" stroke-width="1.2" d="M198,38 C210,50 232,50 244,38"/>
+  <circle class="node-fill" cx="148" cy="28" r="3.2"/>
+  <circle fill="#9A7228" cx="222" cy="28" r="3.5"/>
+
+  <path class="ink" stroke-width="1.7" d="M492,28 C462,28 448,10 418,12 C394,14 384,28 358,28"/>
+  <path class="ink" stroke-width="1.7" d="M492,28 C462,28 448,46 418,44 C394,42 384,28 358,28"/>
+  <path class="gold" stroke-width="1.2" d="M442,18 C430,6 408,6 396,18"/>
+  <path class="gold" stroke-width="1.2" d="M442,38 C430,50 408,50 396,38"/>
+  <circle class="node-fill" cx="492" cy="28" r="3.2"/>
+  <circle fill="#9A7228" cx="418" cy="28" r="3.5"/>
+
+  <!-- Central Zoe (0,0) Faceted Ruby & Lyre Rosette -->
+  <circle fill="#FAF4E8" stroke="#9A7228" stroke-width="1.5" cx="320" cy="28" r="19"/>
+  <polygon class="ruby-fill" points="320,13 333,28 320,43 307,28"/>
+  <circle fill="#FAF4E8" cx="320" cy="28" r="3.2"/>
+</svg>

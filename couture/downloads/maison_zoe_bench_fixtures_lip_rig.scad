@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - JIG-MAG-RIG-LIP-01 (maison_zoe_bench_fixtures_lip_rig)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : SLA Non-Magnetic Tough Resin + Ecoflex 00-30 Cast Vermilion + 8x N52 Halbach Slugs
 // Pairing : Bench validation fixtures: JIG-MAG-01 aligns 5 um NdFeB microparticles under a uniform 180 mT Halbach field during UV DIW curing; RIG-LIP-01 runs 10,000-cycle 0-8 Hz speech kinematics at 35.5 C and 65.0 mm nose-bridge standoff
 // Topology: Watertight 2-Manifold | 4008 tris (456 body + 3552 wearable) | 0 open edges

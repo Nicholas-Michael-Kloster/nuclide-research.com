@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-04-RING (maison_zoe_split_ring)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : DMLS Ti-6Al-4V Comfort Cradle + Burnished 18k/Champagne-Gold PVD X-Stabilizer Crown
 // Pairing : Fits both human fingers (US 4-13 parametric) and MZ-A4 / D'Manus-5 printed phalanx grooves to stabilize PIP joints and calibrate Hall-flux sensors faster
 // Topology: Watertight 2-Manifold | 5776 tris (3584 body + 2192 wearable) | 0 open edges

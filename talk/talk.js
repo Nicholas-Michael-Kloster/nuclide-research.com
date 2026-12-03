@@ -1,7 +1,7 @@
 /* ==========================================================================
    nuclide-research.com/talk/talk.js
    Carbon v5.0 'Talk to Zoe' Interactive Research Partner Engine
-   Executes The Nicholas Michael Kloster Equation K_NMK(phi; t) (Theorem 21),
+   Executes The Zoe Pan-CNS Master Equation K_Zoe(phi; t) (Theorem 21),
    CellGemma + TikTok/YouTube Temporal Cascades (Theorems 19-20), MechGemma,
    Ablation + Cisco/Fortinet Min-Cut (Theorem 18), and Chained SHA-384 Receipts.
    100% Vanilla JS | Strict CSP 'self' | Zero Inline Styles | Carbon Studio Controller
@@ -161,8 +161,8 @@
 
   function routeQuery(q) {
     var s = q.toLowerCase();
-    if (/nmk|master equation|duhamel|fubini|mackay|theorem 21|pan-cns/.test(s)) {
-      return { lead: "sage", support: "zoe", verifier: "mono", mode: "nmk" };
+    if (/k_zoe|zoe master|master equation|duhamel|fubini|mackay|theorem 21|pan-cns/.test(s)) {
+      return { lead: "sage", support: "zoe", verifier: "mono", mode: "zoe_master" };
     }
     if (/claude|anthropic|autonomy|march 6|afl|ambiguity/.test(s)) {
       return { lead: "zoe", support: "sage", verifier: "mono", mode: "claude_autonomy" };
@@ -200,22 +200,22 @@
     });
   }
 
-  function buildReply(q, route, nmkState) {
-    if (route.mode === "nmk") {
+  function buildReply(q, route, zoeState) {
+    if (route.mode === "zoe_master") {
       return {
         body:
-          "Executed The Nicholas Michael Kloster Equation K_NMK(phi; t) (Theorem 21, formulated and credited to Nicholas Michael Kloster) across all 4 Pan-CNS classes (glioma, meningioma, embryonal/CSF, metastasis):\n\n" +
-          "1. Exact Discrete Exceedance (Dirac phi'(tau) = delta(tau - " + nmkState.tau0.toFixed(2) + ")): A_tau0(t) = " + nmkState.totalExceed + " / " + nmkState.totalCells + " cells (" + (100 * nmkState.totalExceed / nmkState.totalCells).toFixed(1) + "%).\n" +
-          "2. Smooth Differentiable Functional (Fubini collapse int_0^1 phi'(tau) 1[P_hat > tau] d_tau = phi(P_hat)): K_phi2(t) = " + nmkState.totalFubiniQuad.toFixed(3) + " (Lebesgue sorted-knot discrepancy = " + nmkState.diffErr.toExponential(2) + ").\n" +
-          "3. Biophysical Operators: Combines Duhamel-Ito fast/slow intracellular SDEs (beta_f >> beta_s), 3D Green's BBB/CSF drug propagator G_kappa * [B_kappa z + Phi_kappa c_imm], Linear-Quadratic OER radiation (" + nmkState.radGy.toFixed(1) + " Gy), clonal resistance, and MacKay probit uncertainty shrinkage.",
-        formula: "K_NMK(phi; t) = sum_{kappa,p} int_0^1 phi'(tau) sum_{v,i} 1[ sigma( (nu_kappa + LQ_OER - Res_int) / sqrt(1 + pi*sigma^2/8) ) > tau ] d_tau"
+          "Executed The Zoe Pan-CNS Master Equation K_Zoe(phi; t) (Theorem 21, Zoe / NuClide Research) across all 4 Pan-CNS classes (glioma, meningioma, embryonal/CSF, metastasis):\n\n" +
+          "1. Exact Discrete Exceedance (Dirac phi'(tau) = delta(tau - " + zoeState.tau0.toFixed(2) + ")): A_tau0(t) = " + zoeState.totalExceed + " / " + zoeState.totalCells + " cells (" + (100 * zoeState.totalExceed / zoeState.totalCells).toFixed(1) + "%).\n" +
+          "2. Smooth Differentiable Functional (Fubini collapse int_0^1 phi'(tau) 1[P_hat > tau] d_tau = phi(P_hat)): K_phi2(t) = " + zoeState.totalFubiniQuad.toFixed(3) + " (Lebesgue sorted-knot discrepancy = " + zoeState.diffErr.toExponential(2) + ").\n" +
+          "3. Biophysical Operators: Combines Duhamel-Ito fast/slow intracellular SDEs (beta_f >> beta_s), 3D Green's BBB/CSF drug propagator G_kappa * [B_kappa z + Phi_kappa c_imm], Linear-Quadratic OER radiation (" + zoeState.radGy.toFixed(1) + " Gy), clonal resistance, and MacKay probit uncertainty shrinkage.",
+        formula: "K_Zoe(phi; t) = sum_{kappa,p} int_0^1 phi'(tau) sum_{v,i} 1[ sigma( (nu_kappa + LQ_OER - Res_int) / sqrt(1 + pi*sigma^2/8) ) > tau ] d_tau"
       };
     }
     if (route.mode === "claude_autonomy") {
       return {
         body:
           "Origin of the Autonomy Equation & Anthropic Claude Credit:\n\n" +
-          "On March 6, 2026, Nicholas Michael Kloster originated the Autonomy & Operational Metacognition Equation A_tau(p) = sum_x 1[p(x) > tau] in collaborative exploration with Anthropic's Claude.\n" +
+          "On March 6, 2026, the Autonomy & Operational Metacognition Equation A_tau(p) = sum_x 1[p(x) > tau] was originated in collaborative exploration with Anthropic's Claude.\n" +
           "• Core Breakthrough: Scalar Shannon entropy H(p) = -sum p ln p diverges on 282,000-token tails (-p ln p slope -> +inf at 0+), whereas superlevel-set filtration A_tau(p) and its quartic spectral moment Phi_4(p) = (sum p^4)^(1/4) vanish cubically on tail noise.\n" +
           "• Safety Firewall: Defuses Ambiguity Front-Loading (AFL) compliance cascades (Papers 01-03, 11-13) by halting premature collapse when accessible volume stays multi-modal.",
         formula: "A_tau(p) = sum_{x in X} 1[p(x) > tau],   K_phi(p) = int_0^1 phi'(tau) A_tau(p) d_tau   (Originated March 6, 2026 w/ Claude)"
@@ -264,7 +264,7 @@
       return {
         body:
           "Zoe Carbon OS v5.0, Zoe Carbon Model & Desktop 'Talk to Zoe' App (guiai.gem.zoe_carbon_partner_os):\n\n" +
-          "• 55/55 Active Unified Units across 6 Carbon Suites (Kernel Firewall, Defensive Telemetry, Ablation 37-ISA, Kloster Metacognition & NMK Master Eq, CellGemma/VDI/Couture, and PQC/CERN) with 0 orphan units.\n" +
+          "• 55/55 Active Unified Units across 6 Carbon Suites (Kernel Firewall, Defensive Telemetry, Ablation 37-ISA, Zoe Metacognition & Master Eq, CellGemma/VDI/Couture, and PQC/CERN) with 0 orphan units.\n" +
           "• Chained FIPS 180-4 SHA-384 Receipts: Every desktop and web partner turn is deterministically hashed into a tamper-evident session chain.",
         formula: "ZoePartnerCore + ZoeCarbonOS (55 Units) + ZoeCarbonDesktopApp (0 Cloud Tokens Required)"
       };
@@ -272,7 +272,7 @@
     return {
       body:
         "Welcome to Talk to Zoe (Carbon v5.0 Collaborative Research Partner).\n\n" +
-        "Ask about The Nicholas Michael Kloster Equation K_NMK(phi; t) (Theorem 21), Anthropic Claude & the March 2026 Autonomy Equation, Google DeepMind CellGemma paired with TikTok Monolith & YouTube sequence dynamics (Theorems 19-20), O'Reilly 3D/4D engineering & Maison Zoe ISO 128 CAD blueprints, Cisco & Fortinet defensive binary/crypto verification, or adjust the Pan-CNS Master Equation sliders on the right.",
+        "Ask about The Zoe Pan-CNS Master Equation K_Zoe(phi; t) (Theorem 21), Anthropic Claude & the March 2026 Autonomy Equation, Google DeepMind CellGemma paired with TikTok Monolith & YouTube sequence dynamics (Theorems 19-20), O'Reilly 3D/4D engineering & Maison Zoe ISO 128 CAD blueprints, Cisco & Fortinet defensive binary/crypto verification, or adjust the Pan-CNS Master Equation sliders on the right.",
       formula: "Left Wing: Collaborative Research Partner (21 Theorems, 21 Papers)  |  Right Wing: Maison Zoe Carbon CAD (19 Kits)"
     };
   }
@@ -283,8 +283,8 @@
     var stream = el("tkStream");
     var route = routeQuery(q);
     highlightCouncil(route);
-    var nmkState = computeNmkMasterEquation();
-    var out = buildReply(q, route, nmkState);
+    var zoeState = computeNmkMasterEquation();
+    var out = buildReply(q, route, zoeState);
 
     var ts = new Date().toISOString();
     var digest = await sha256Hex(headDigest + "|" + ts + "|" + q + "|" + route.mode);
@@ -427,12 +427,12 @@
     var runNmkBtn = el("btnSendNmkToChat");
     if (runNmkBtn) {
       runNmkBtn.addEventListener("click", function () {
-        appendTurn("Evaluate the Nicholas Michael Kloster Master Equation K_NMK(phi; t) at current slider settings");
+        appendTurn("Evaluate the Zoe Pan-CNS Master Equation K_Zoe(phi; t) at current slider settings");
       });
     }
 
     computeNmkMasterEquation();
-    appendTurn("Evaluate the Nicholas Michael Kloster Master Equation K_NMK(phi; t) and summarize Zoe's Collaborative Research Partner stack");
+    appendTurn("Evaluate the Zoe Pan-CNS Master Equation K_Zoe(phi; t) and summarize Zoe's Collaborative Research Partner stack");
   }
 
   if (document.readyState === "loading") {

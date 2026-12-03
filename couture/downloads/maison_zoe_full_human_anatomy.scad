@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-A0-ANATOMY-FULL (maison_zoe_full_human_anatomy)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : DMLS Ti-6Al-4V Grade 23 + Burnished Champagne-Gold PVD Couture Wearables
 // Pairing : Full sculpted Vitruvian anatomy paired with conformal clavicle yoke, 8-rib spine corset, iliac belt, kinetic wrist cuffs & phalanx stabilizer rings
 // Topology: Watertight 2-Manifold | 32660 tris (27404 body + 5256 wearable) | 0 open edges

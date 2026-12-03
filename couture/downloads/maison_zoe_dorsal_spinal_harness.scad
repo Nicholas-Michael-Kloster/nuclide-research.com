@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-05-SPINAL-HARNESS (maison_zoe_dorsal_spinal_harness)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : DMLS Ti-6Al-4V Butterfly Vertebral Column + Champagne-Gold Scapular Saddles
 // Pairing : 11 anatomical butterfly vertebral shells molded to C7-L1 kyphosis interlocked with over-shoulder scapular couture saddles & 8 tensegrity cables
 // Topology: Watertight 2-Manifold | 18888 tris (7816 body + 11072 wearable) | 0 open edges

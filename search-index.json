@@ -1,56 +1,88 @@
 {
   "contract": "nuclide.search_index.v6",
   "generated_at": "2026-12-03T12:25:00Z",
-  "html_page_count": 19,
-  "entry_count": 103,
+  "html_page_count": 17,
+  "entry_count": 107,
   "entries": [
     {
       "wing": "right",
-      "title": "Nicholas Michael Kloster (@nicholasplus) -- Biography & 5-CVE Portfolio",
-      "sub": "U.S. Army SSG veteran, 5 CISA/Cisco CVEs, 21 Theorems, creator of Zoe & Ablation, CashApp $nicholasplus",
-      "badge": "FOUNDER",
-      "href": "portfolio/index.html",
-      "keywords": "nicholas michael kloster nicholasplus cashapp $nicholasplus biography portfolio army cve"
+      "title": "Zoe Flagship Repository (Zoe Flagship Repository)",
+      "sub": "Centerpiece: 9 Sisters (Zoe-OS..Lumen-OS), Dual-Peer Zoe & Clara, Operational Metacognition (A_tau, K_phi, K_Zoe), Zoe-GEM OS v2, Neuro-Suite, Dorothy 3D & 21 Theorems",
+      "badge": "FLAGSHIP",
+      "href": "https://github.com/Nicholas-Michael-Kloster/Zoe",
+      "keywords": "zoe flagship github clara voice fieldglass dorothy gem os frontier os metacognition"
     },
     {
       "wing": "right",
-      "title": "Cash App Direct Support: $nicholasplus",
-      "sub": "Voluntary support for a new research workstation & frontier compute tokens",
-      "badge": "FOUNDER",
-      "href": "portfolio/index.html#supportHeading",
-      "keywords": "cashapp cash app $nicholasplus donate computer tokens"
+      "title": "Dual-Peer Zoe & Clara (zoe clara --serve)",
+      "sub": "Equal L1-L5 peers computing A_tau(p) and Theorem 15 coherence (C_K, D_K) with coercion & bluff guards (8/8 PASS)",
+      "badge": "DUAL PEER",
+      "href": "talk/index.html",
+      "keywords": "clara dual peer zoe clara theorem 15 coherence"
+    },
+    {
+      "wing": "right",
+      "title": "Zoe Voice Engine (zoe-voice) & Acoustic Sign Bridge (zoe-acoustic-bridge)",
+      "sub": "44-segment physical vocal anatomy, 3-part Chladni harmonies, MIDI 5-mood synth, Kokoro TTS & 24-band tonotopic ASL studio",
+      "badge": "VOICE + ASL",
+      "href": "https://github.com/Nicholas-Michael-Kloster/zoe-voice",
+      "keywords": "zoe-voice zoe-acoustic-bridge chladni kokoro tts vocal anatomy asl sign bridge"
+    },
+    {
+      "wing": "right",
+      "title": "Fieldglass Observatory (31 Live Specimens)",
+      "sub": "4K-to-SVG museum plates, Ernst Haeckel & chalk SVG engravings, 2x4 Unicode Braille broadsides, MS-DOS/Flight-Sim sandboxes & 16-slide deck",
+      "badge": "31 SPECIMENS",
+      "href": "https://nicholas-michael-kloster.github.io/fieldglass/",
+      "keywords": "fieldglass observatory specimens braille haeckel pixel 7 flight sim"
+    },
+    {
+      "wing": "right",
+      "title": "Dorothy 3D Human Brain Observatory & 9-Tab Neuro-Suite",
+      "sub": "Live WebGL2 human cortex + Allen Mouse CCFv3 companion + 9-tab PyQt6 workbench (386+ tests, strictly non-clinical)",
+      "badge": "BRAIN + NEURO",
+      "href": "https://nicholas-michael-kloster.github.io/Zoe/",
+      "keywords": "dorothy 3d brain neuro-suite neurology ccfv3 mni152 botanical neuro-oncology"
     },
     {
       "wing": "left",
-      "title": "Zoe GEM OS Carbon v5.0 & Zoe Mobile OS / App Studio",
-      "sub": "300-DPI GEM VDI workstation desktop, 120Hz LTPO Mobile OS simulator & 9-Sister Audit Scorecard (98.4/100)",
+      "title": "Zoe-GEM OS v2, GEOS64 (ZOE_GEOS_GEM.D64) & Zoe Frontier OS / Singularity Cockpit",
+      "sub": "107 GEM layers, 55 unified units, 118/118 E2E, MOS 6502 VM GEOS64, 244 host tests & 184-test Singularity Cockpit",
+      "badge": "ZOE OS",
+      "href": "systems/index.html",
+      "keywords": "gem os geos64 d64 frontier os singularity cockpit zoe-frontier-os 184"
+    },
+    {
+      "wing": "right",
+      "title": "10 Live Interactive GitHub Pages Hubs & 8 Open-Hardware CAD Kits",
+      "sub": "zoe-frontier-cinema, zoe-frontier-os, zoe-creative-6pack, zoe-smart-textiles, zoe-acoustic-bridge, zoe-binocular-eye, zoe-gentle-arm, zoe-gentle-stride, zoe-jewelry-case, fieldglass",
+      "badge": "10 LIVE HUBS",
+      "href": "https://nicholas-michael-kloster.github.io/Zoe/sisters/",
+      "keywords": "10 hubs gentle-arm gentle-stride jewelry-case smart-textiles binocular-eye creative-6pack frontier-cinema"
+    },
+    {
+      "wing": "right",
+      "title": "Zoe Honest L0-L7 Benchmarks & External Blind Harness",
+      "sub": "L0-L4 achieved, L5 active (Phase 7 18/18, Phase 8 14/14, 34/44 solved, ECE=0.03091, 0 bluffs, l5_agi_qualified=False)",
+      "badge": "BENCHMARKS",
+      "href": "research/index.html",
+      "keywords": "l0 l4 l5 l7 benchmarks phase 7 phase 8 ece arc-agi gpqa"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe GEM OS Carbon v5.0 & Zoe Mobile OS / SafeConvert Studio",
+      "sub": "300-DPI GEM VDI workstation desktop, 120Hz LTPO Mobile OS simulator & SafeConvert 24-domain metrology",
       "badge": "OS + MOBILE",
       "href": "systems/index.html",
-      "keywords": "gem os mobile os android app zapps ltpo kevlar 9 sisters scorecard"
-    },
-    {
-      "wing": "right",
-      "title": "6-Pillar Pricing, Enterprise Licensing & 10 O'Reilly Pricing Books",
-      "sub": "18 governed SKUs ($0 Humanitarian Prosthetics CAD + Ablation Pro, Partner Pro, GEM OS, Mobile Field Kit & Audits)",
-      "badge": "PRICING",
-      "href": "shop/index.html",
-      "keywords": "pricing price services nagle eve liozu falzani oyer jensen sen reinhardt purpose-driven"
+      "keywords": "gem os mobile os android app zapps ltpo kevlar safeconvert metrology"
     },
     {
       "wing": "left",
-      "title": "Cinema Reel 01-04: Real-Life Human & Device Studio Films",
-      "sub": "30fps H.264 (+faststart) & VP9 WebM cinema reels across Partner Lab, Smart Glasses, D'Manus-5 & Mobile OS",
-      "badge": "CINEMA REEL",
-      "href": "index.html",
-      "keywords": "video cinema reel mp4 webm glasses raspberry mobile lab"
-    },
-    {
-      "wing": "left",
-      "title": "Theorem 1: Kloster-Renyi-Tsallis Duality & Kloster-Pinsker Bound",
+      "title": "Theorem 1: Zoe-Renyi-Tsallis Duality & Zoe-Pinsker Bound",
       "sub": "D_K(p,q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau = ||p^down - q^down||_1; D_KL(p||q) >= 0.5 * D_K(p,q)^2 -- Exact integral recovery of Renyi/Tsallis entropies and vocabulary-invariant spectral distance; preserves D_K(p, pi(p))=0 permutation boundary.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 1 theorem Kloster-Renyi-Tsallis Duality & Kloster-Pinsker Bound D_K(p,q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau = ||p^down - q^down||_1; D_KL(p||q) >= 0.5 * D_K(p,q)^2"
+      "keywords": "Theorem 1 theorem Zoe-Renyi-Tsallis Duality & Zoe-Pinsker Bound D_K(p,q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau = ||p^down - q^down||_1; D_KL(p||q) >= 0.5 * D_K(p,q)^2"
     },
     {
       "wing": "left",
@@ -70,11 +102,11 @@
     },
     {
       "wing": "left",
-      "title": "Theorem 4: Kloster Spectral Filtration Generating Theorem",
+      "title": "Theorem 4: Zoe Spectral Filtration Generating Theorem",
       "sub": "int_0^1 A_tau(p) d_tau = 1; M_k(p) = int_0^1 k*tau^(k-1) A_tau(p) d_tau; Phi_4(p) = M_4(p)^(1/4) -- Quartic root Phi_4 suppresses diffuse tail-noise blowup across BioBERT, HELEN, and 282K-vocab biological models.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 4 theorem Kloster Spectral Filtration Generating Theorem int_0^1 A_tau(p) d_tau = 1; M_k(p) = int_0^1 k*tau^(k-1) A_tau(p) d_tau; Phi_4(p) = M_4(p)^(1/4)"
+      "keywords": "Theorem 4 theorem Zoe Spectral Filtration Generating Theorem int_0^1 A_tau(p) d_tau = 1; M_k(p) = int_0^1 k*tau^(k-1) A_tau(p) d_tau; Phi_4(p) = M_4(p)^(1/4)"
     },
     {
       "wing": "left",
@@ -86,11 +118,11 @@
     },
     {
       "wing": "left",
-      "title": "Theorem 6: Kloster-Hellinger-Fisher Exact Geodesic Chain",
+      "title": "Theorem 6: Zoe-Hellinger-Fisher Exact Geodesic Chain",
       "sub": "d_FR(p, u_N) = 2 arccos(M_{1/2}(p)/sqrt(N)); 0.5 D_K <= TV <= sqrt(2) H <= d_FR/sqrt(2) -- Links accessible volume directly to Riemannian Fisher-Rao geodesics on the positive unit hypersphere.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 6 theorem Kloster-Hellinger-Fisher Exact Geodesic Chain d_FR(p, u_N) = 2 arccos(M_{1/2}(p)/sqrt(N)); 0.5 D_K <= TV <= sqrt(2) H <= d_FR/sqrt(2)"
+      "keywords": "Theorem 6 theorem Zoe-Hellinger-Fisher Exact Geodesic Chain d_FR(p, u_N) = 2 arccos(M_{1/2}(p)/sqrt(N)); 0.5 D_K <= TV <= sqrt(2) H <= d_FR/sqrt(2)"
     },
     {
       "wing": "left",
@@ -102,11 +134,11 @@
     },
     {
       "wing": "left",
-      "title": "Theorem 8: Kloster-Karamata Majorization & Mixing Contraction",
+      "title": "Theorem 8: Zoe-Karamata Majorization & Mixing Contraction",
       "sub": "S_K(p; tau) = int_tau^1 A_u(p) du; q < p iff S_K(q; tau) <= S_K(p; tau) for all tau -- Proves Schur-convex contraction under doubly stochastic channels while preserving non-doubly-stochastic counterexamples.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 8 theorem Kloster-Karamata Majorization & Mixing Contraction S_K(p; tau) = int_tau^1 A_u(p) du; q < p iff S_K(q; tau) <= S_K(p; tau) for all tau"
+      "keywords": "Theorem 8 theorem Zoe-Karamata Majorization & Mixing Contraction S_K(p; tau) = int_tau^1 A_u(p) du; q < p iff S_K(q; tau) <= S_K(p; tau) for all tau"
     },
     {
       "wing": "left",
@@ -126,11 +158,11 @@
     },
     {
       "wing": "left",
-      "title": "Theorem 11: Master Kloster Generating Functional",
+      "title": "Theorem 11: Master Zoe Generating Functional",
       "sub": "K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau  (phi(0) = 0) -- Grand unification of conservation, Shannon/vN entropy, Friedman IC, Fisher-Rao, Helmholtz Z_beta, and purity.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 11 theorem Master Kloster Generating Functional K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau  (phi(0) = 0)"
+      "keywords": "Theorem 11 theorem Master Zoe Generating Functional K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau  (phi(0) = 0)"
     },
     {
       "wing": "left",
@@ -166,11 +198,11 @@
     },
     {
       "wing": "left",
-      "title": "Theorem 16: Kloster-Parseval Multi-Voice Contraction Law",
+      "title": "Theorem 16: Zoe-Parseval Multi-Voice Contraction Law",
       "sub": "sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration -- Governs Chladni acoustic cymatics and 5-band voice synthesis in zoe-voice.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 16 theorem Kloster-Parseval Multi-Voice Contraction Law sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration"
+      "keywords": "Theorem 16 theorem Zoe-Parseval Multi-Voice Contraction Law sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration"
     },
     {
       "wing": "left",
@@ -206,11 +238,11 @@
     },
     {
       "wing": "left",
-      "title": "Theorem 21: The Unified Nicholas Michael Kloster Pan-CNS Master Equation",
-      "sub": "K_NMK(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau -- Formulated and credited to Nicholas Michael Kloster: unites Duhamel-Ito fast/slow intracellular SDEs, 3D BBB/CSF Green's PDE transport, LQ radiation OER, clonal resistance, and MacKay probit marginalization (Dirac count residual = 0; Fubini residual = 5.55e-17).",
+      "title": "Theorem 21: The Unified Zoe Master Equation",
+      "sub": "K_Zoe(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau -- Unites Duhamel-Ito fast/slow intracellular SDEs, 3D BBB/CSF Green's PDE transport, LQ radiation OER, clonal resistance, and MacKay probit marginalization (Dirac count residual = 0; Fubini residual = 5.55e-17).",
       "badge": "THEOREM",
       "href": "talk/index.html",
-      "keywords": "Theorem 21 theorem The Unified Nicholas Michael Kloster Pan-CNS Master Equation K_NMK(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau"
+      "keywords": "Theorem 21 theorem The Unified Zoe Master Equation K_Zoe(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau"
     },
     {
       "wing": "left",
@@ -399,7 +431,7 @@
     {
       "wing": "left",
       "title": "Paper 07: Zoe for Everyone (Offline Accessibility)",
-      "sub": "Gear-1 0-token local resilience + WCAG AAA ergonomics -- Guarantees open access for users without cloud GPUs or paid subscriptions.",
+      "sub": "Gear-1 0-token local resilience + WCAG AAA ergonomics -- Guarantees open access for users without cloud GPUs.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
       "keywords": "Paper 07 paper Zoe for Everyone (Offline Accessibility) Gear-1 0-token local resilience + WCAG AAA ergonomics"
@@ -510,16 +542,16 @@
     },
     {
       "wing": "left",
-      "title": "Paper 21: The Unified Nicholas Michael Kloster Equation: Pan-CNS Stochastic-Spatial-Probit Exceedance",
-      "sub": "Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_NMK(phi; t) -- Typeset LaTeX/PDF monograph (NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf) proving Theorem 21 across Malignant CNS (Glioma/DIPG), Neurodegeneration, Neuroinflammation/BBB, and Network Excitability.",
+      "title": "Paper 21: The Unified Zoe Master Equation: Stochastic-Spatial-Probit Exceedance",
+      "sub": "Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_Zoe(phi; t) -- Typeset LaTeX/PDF monograph (ZOE_MASTER_EQUATION.pdf) proving Theorem 21 across Malignant CNS (Glioma/DIPG), Neurodegeneration, Neuroinflammation/BBB, and Network Excitability.",
       "badge": "PAPER",
-      "href": "partner/downloads/NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf",
-      "keywords": "Paper 21 paper The Unified Nicholas Michael Kloster Equation: Pan-CNS Stochastic-Spatial-Probit Exceedance Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_NMK(phi; t)"
+      "href": "partner/downloads/ZOE_MASTER_EQUATION.pdf",
+      "keywords": "Paper 21 paper The Unified Zoe Master Equation: Stochastic-Spatial-Probit Exceedance Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_Zoe(phi; t)"
     },
     {
       "wing": "left",
       "title": "Anthropic Claude x Autonomy Equation A_tau(p)",
-      "sub": "Assisted Nicholas Michael Kloster during the March 6, 2026 origination of Operational Metacognition A_tau(p)",
+      "sub": "March 6, 2026 origination of Operational Metacognition A_tau(p)",
       "badge": "AI PARTNER",
       "href": "talk/index.html",
       "keywords": "claude anthropic march 6 autonomy a_tau"
@@ -527,7 +559,7 @@
     {
       "wing": "left",
       "title": "Google DeepMind CellGemma + Gemma 4 + TxGemma + AlphaFold 3",
-      "sub": "564M+ single-cell profiles paired with Kloster Phi_4 calibration & 9-Sister KV sharding",
+      "sub": "564M+ single-cell profiles paired with Zoe Phi_4 calibration & 9-Sister KV sharding",
       "badge": "AI PARTNER",
       "href": "partner/index.html#mechano-bench",
       "keywords": "google deepmind cellgemma txgemma medgemma alphafold"

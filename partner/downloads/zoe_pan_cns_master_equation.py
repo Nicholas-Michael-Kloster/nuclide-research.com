@@ -1,13 +1,13 @@
-"""The Unified Nicholas Michael Kloster Equation (Theorem 21 -- Pan-CNS Master Formulation) & Global AI Ecosystem.
+"""The Unified Zoe Pan-CNS Master Equation (Theorem 21 -- K_Zoe) & Global AI Ecosystem.
 
-Formulated and credited to Nicholas Michael Kloster.
+Zoe / NuClide Research.
 
 Using variation of constants (Duhamel-Ito integration), folds spatial drug reaction-diffusion-advection
 Green's PDEs, fast/slow intracellular stochastic differential equations (m in {f, s}), Linear-Quadratic
 oxygen-enhanced ionizing radiation, clonal resistance accumulation, MacKay probit logit uncertainty
-marginalization, and Kloster superlevel-set exceedance into a single closed expression:
+marginalization, and Zoe superlevel-set exceedance into a single closed expression:
 
-  K_NMK(phi; t) = sum_{kappa in K} sum_{p in P_kappa} int_0^1 phi'(tau)
+  K_Zoe(phi; t) = sum_{kappa in K} sum_{p in P_kappa} int_0^1 phi'(tau)
                   sum_{v in V_p} sum_{i in C_{p,v}(t)} 1[ P_hat_{kappa,p,v,i}(t) > tau ] d_tau
 
 Dual-Regime Unification:
@@ -32,7 +32,7 @@ from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple
 import numpy as np
 import sympy as sp
 
-from .kloster_cellgemma_bridge import CONSTITUTIONAL_FLAGS
+from .zoe_cellgemma_bridge import CONSTITUTIONAL_FLAGS
 from .temporal_receptor_signaling import stable_sigmoid
 
 
@@ -51,7 +51,7 @@ GLOBAL_AI_PARTNER_REGISTRY: Tuple[Dict[str, str], ...] = (
         "model": "Claude",
         "domain": "Autonomy Equation Co-Exploration & Constitutional Reasoning",
         "role_in_zoe": (
-            "Explicitly credited for assisting Nicholas Michael Kloster in the original March 6, 2026 "
+            "Credited for collaborative assistance in the original March 6, 2026 "
             "discovery and formalization of the Autonomy Equation A_tau(p) and Ambiguity Front-Loading (AFL) Defusal."
         ),
     },
@@ -61,8 +61,8 @@ GLOBAL_AI_PARTNER_REGISTRY: Tuple[Dict[str, str], ...] = (
         "model": "CellGemma (google/cellgemma-e4b), Gemma 4, TxGemma, MedGemma, AlphaFold 3, AlphaProteo, Gemini",
         "domain": "Single-Cell Perturbation Biology, 3D Structural Proteomics & Agentic Research",
         "role_in_zoe": (
-            "20,000-gene HGNC single-token perturbation backbone wrapped externally by Kloster Phi_4(p) filtration, "
-            "Li & Dai MechGemma biomechanics, and the Nicholas Michael Kloster Master Equation K_NMK(phi; t)."
+            "20,000-gene HGNC single-token perturbation backbone wrapped externally by Zoe Phi_4(p) filtration, "
+            "Li & Dai MechGemma biomechanics, and the Zoe Pan-CNS Master Equation K_Zoe(phi; t)."
         ),
     },
     {
@@ -162,8 +162,8 @@ DEFAULT_PAN_CNS_PARAMS: Dict[str, PanCNSClassParams] = {
 }
 
 
-class KlosterPanCNSMasterEquation:
-    """Reference numerical & analytical evaluator for The Nicholas Michael Kloster Equation K_NMK(phi; t)."""
+class ZoePanCNSMasterEquation:
+    """Reference numerical & analytical evaluator for The Unified Zoe Pan-CNS Master Equation K_Zoe(phi; t)."""
 
     @staticmethod
     def oxygen_enhancement_ratio(po2_mmhg: float, k_m_mmhg: float = 3.0, oer_max: float = 2.85) -> float:
@@ -194,7 +194,7 @@ class KlosterPanCNSMasterEquation:
         cells_per_voxel: int = 16,
         seed: int = 42,
     ) -> Dict[str, Any]:
-        """Evaluate K_NMK(phi; t) for a CNS class kappa across voxels v in V_p and cells i in C_{p,v}(t)."""
+        """Evaluate K_Zoe(phi; t) for a CNS class kappa across voxels v in V_p and cells i in C_{p,v}(t)."""
         rng = np.random.default_rng(seed + sum(ord(ch) for ch in params.kappa))
         dt = max(time_hr / 24.0, 0.05)
         n_steps = max(4, int(round(time_hr / dt)))
@@ -281,7 +281,7 @@ class KlosterPanCNSMasterEquation:
         logit_variance_sigma2: float = 1.2,
         tau0: float = 0.65,
     ) -> Dict[str, Any]:
-        """Evaluate the unified Nicholas Michael Kloster Equation across all 4 CNS classes kappa in K."""
+        """Evaluate the unified Zoe Pan-CNS Master Equation across all 4 CNS classes kappa in K."""
         per_class = [
             cls.evaluate_single_class(
                 DEFAULT_PAN_CNS_PARAMS[k],
@@ -299,8 +299,8 @@ class KlosterPanCNSMasterEquation:
         max_fubini_err = max(c["fubini_discrepancy"] for c in per_class)
 
         return {
-            "equation_name": "The Nicholas Michael Kloster Equation (Unified Pan-CNS Master Formulation)",
-            "credited_author": "Nicholas Michael Kloster",
+            "equation_name": "The Unified Zoe Pan-CNS Master Equation (K_Zoe)",
+            "credited_author": "Zoe / NuClide Research",
             "theorem_id": "Theorem 21",
             "tau0": tau0,
             "time_hr": time_hr,
@@ -314,8 +314,8 @@ class KlosterPanCNSMasterEquation:
         }
 
 
-def prove_theorem21_nmk_master_equation_sympy() -> Dict[str, Any]:
-    """Symbolically prove Theorem 21 (The Nicholas Michael Kloster Pan-CNS Master Equation):
+def prove_theorem21_zoe_master_equation_sympy() -> Dict[str, Any]:
+    """Symbolically prove Theorem 21 (The Unified Zoe Pan-CNS Master Equation):
 
     1. Exact Fubini Differentiable Collapse:
          For any smooth phi(tau) with phi(0) = 0 and P_hat in (0, 1):
@@ -351,8 +351,8 @@ def prove_theorem21_nmk_master_equation_sympy() -> Dict[str, Any]:
 
     return {
         "theorem_id": "Theorem 21",
-        "title": "The Nicholas Michael Kloster Equation (Unified Pan-CNS Duhamel-Ito, Green's PDE & Fubini Master Law)",
-        "credited_author": "Nicholas Michael Kloster",
+        "title": "The Unified Zoe Pan-CNS Master Equation (Duhamel-Ito, Green's PDE & Fubini Master Law)",
+        "credited_author": "Zoe / NuClide Research",
         "fubini_collapse_residual": 0 if fubini_residual == 0 else 1,
         "duhamel_propagator_ode_residual": 0 if duhamel_ode_residual == 0 else 1,
         "mackay_high_variance_limit_is_half": bool(high_var_limit == sp.Rational(1, 2)),

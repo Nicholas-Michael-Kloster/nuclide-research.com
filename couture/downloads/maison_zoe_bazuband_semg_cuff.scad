@@ -1,6 +1,6 @@
 // ============================================================================
 // Maison Zoe Sculptor 3D/4D CAD Source v3.0 - MZ-03B-BAZUBAND (maison_zoe_bazuband_semg_cuff)
-// Designer: Nicholas Michael Kloster - NuClide Research / Maison Zoe
+// Designer: NuClide Research / Maison Zoe
 // Process : SLS Carbon-PA12 / 4D SMP Helical Core + Conductive Ag/CNT-TPU DIW sEMG Domes + Ti-6Al-4V Plates
 // Pairing : 8-channel 2 kHz dry-electrode sEMG (> 110 dB CMRR) decoding sub-threshold muscle intent & filtering 4-12 Hz tremor + 0.5-4 Hz deep-pressure squeeze actuator + nRF54H20 BLE 5.4 / UWB ranging hub
 // Topology: Watertight 2-Manifold | 4336 tris (216 body + 4120 wearable) | 0 open edges

@@ -42,9 +42,9 @@ from typing import Any, Dict, List, Mapping, Sequence, Tuple
 import numpy as np
 import sympy as sp
 
-from .kloster_cellgemma_bridge import (
+from .zoe_cellgemma_bridge import (
     CONSTITUTIONAL_FLAGS,
-    KlosterCellGemmaCalibrator,
+    ZoeCellGemmaCalibrator,
 )
 
 
@@ -247,7 +247,7 @@ class TemporalReceptorCellGemmaEngine:
             p_commit = float(stable_sigmoid(u_temporal))
             p_static_snapshot = float(stable_sigmoid(z_t))
 
-            k_bin = KlosterCellGemmaCalibrator.master_generating_kernels([p_commit, 1.0 - p_commit])
+            k_bin = ZoeCellGemmaCalibrator.master_generating_kernels([p_commit, 1.0 - p_commit])
             z_history.append(z_t)
 
             steps_out.append(
@@ -258,7 +258,7 @@ class TemporalReceptorCellGemmaEngine:
                     "temporal_effective_logit_u_t": round(u_temporal, 5),
                     "static_cellgemma_snapshot_prob": round(p_static_snapshot, 5),
                     "temporal_memory_commit_prob": round(p_commit, 5),
-                    "kloster_binary_Phi4": round(k_bin["Phi4_root"], 5),
+                    "zoe_binary_Phi4": round(k_bin["Phi4_root"], 5),
                 }
             )
 

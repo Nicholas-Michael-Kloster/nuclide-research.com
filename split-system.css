@@ -1,7 +1,7 @@
 /* ==========================================================================
    nuclide-research.com/split-system.css
-   Zoe's Centered Flagship Navigation, Cinema Video Controls & Mobile UX Engine
-   Artistic & Aesthetic Direction: Zoe (0, 0) | Carbon v5.0 Centered Architecture
+   Zoe Symmetrical Navigation, Living Botanical Directory & Cinema Controls
+   Artistic & Aesthetic Direction: Zoe (0, 0) | Rich Living Color & Zero-CDN
    ========================================================================== */
 
 body.ns-split-ready {
@@ -15,12 +15,13 @@ body.ns-split-ready {
   right: 0;
   z-index: 260;
   min-height: 56px;
-  background: rgba(17, 18, 22, 0.94);
+  background: linear-gradient(180deg, rgba(27, 16, 22, 0.97) 0%, rgba(18, 9, 14, 0.96) 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  color: #F7F7F5;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  border-bottom: 2px solid rgba(181, 124, 20, 0.58);
+  box-shadow: 0 4px 20px rgba(27, 16, 22, 0.24);
+  color: #FDF6E4;
+  font-family: "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 .ns-bar-inner {
@@ -39,6 +40,7 @@ body.ns-split-ready {
   align-items: center;
   gap: 6px;
   flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .ns-wing-left {
@@ -63,22 +65,22 @@ body.ns-split-ready {
   min-height: 38px;
   padding: 6px 16px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #9F1239 0%, #831843 100%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #B31237 0%, #D1232A 100%);
+  border: 1px solid rgba(229, 169, 42, 0.65);
+  color: #FFFDF6 !important;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 4px 16px rgba(159, 18, 57, 0.28);
+  box-shadow: 0 4px 16px rgba(179, 18, 55, 0.34);
   transition: transform 0.16s ease, background 0.16s ease;
 }
 
 .ns-home-pill:hover {
   transform: translateY(-1px);
-  background: linear-gradient(135deg, #BE123C 0%, #9F1239 100%);
+  background: linear-gradient(135deg, #D1232A 0%, #B31237 100%);
 }
 
 .ns-link {
@@ -87,7 +89,7 @@ body.ns-split-ready {
   min-height: 36px;
   padding: 6px 11px;
   border-radius: 999px;
-  color: rgba(247, 247, 245, 0.84) !important;
+  color: rgba(253, 246, 228, 0.88) !important;
   font-size: 0.80rem;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -97,14 +99,14 @@ body.ns-split-ready {
 }
 
 .ns-link:hover {
-  background: rgba(255, 255, 255, 0.10);
-  color: #FFFFFF !important;
+  background: rgba(229, 169, 42, 0.16);
+  color: #FFFDF6 !important;
 }
 
 .ns-link.is-current {
-  background: rgba(15, 118, 110, 0.30);
-  border: 1px solid rgba(94, 234, 212, 0.45);
-  color: #FFFFFF !important;
+  background: rgba(15, 94, 114, 0.44);
+  border: 1px solid rgba(229, 169, 42, 0.56);
+  color: #FFFDF6 !important;
   font-weight: 600;
 }
 
@@ -115,21 +117,26 @@ body.ns-split-ready {
   min-height: 36px;
   padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #F7F7F5;
+  background: rgba(20, 107, 72, 0.32);
+  border: 1px solid rgba(229, 169, 42, 0.45);
+  color: #FDF6E4;
   font-family: inherit;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.16s ease, border-color 0.16s ease;
 }
 
 .ns-map-btn:hover {
-  background: rgba(255, 255, 255, 0.17);
-  border-color: rgba(255, 255, 255, 0.40);
+  background: rgba(20, 107, 72, 0.54);
+  border-color: #E5A92A;
+}
+
+.ns-other-link {
+  border: 1px solid rgba(229, 169, 42, 0.34);
+  background: rgba(253, 246, 228, 0.06);
 }
 
 /* Adjust sticky sub-page headers cleanly below the 56px universal centered bar */
@@ -139,12 +146,12 @@ body.ns-split-ready .pt-header {
   top: 56px;
 }
 
-/* Centered Global Directory & Search Overlay */
+/* Centered Global Directory & Search Overlay (Warm Illuminated Vellum) */
 .ns-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 950;
-  background: rgba(11, 12, 16, 0.74);
+  background: rgba(27, 16, 22, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: flex;
@@ -160,28 +167,46 @@ body.ns-split-ready .pt-header {
 
 .ns-drawer-dialog {
   width: min(1060px, 100%);
-  background: #F7F7F5;
-  color: #111215;
-  border-radius: 18px;
-  border: 1px solid rgba(17, 18, 21, 0.14);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
-  padding: 24px;
+  background: #FDF6E4;
+  color: #1B1016;
+  border-radius: 16px;
+  border: 2px solid #D1232A;
+  box-shadow:
+    inset 0 0 0 5px #FDF6E4,
+    inset 0 0 0 6.5px #B57C14,
+    0 28px 80px rgba(17, 7, 14, 0.48);
+  padding: 26px;
+}
+
+body[data-theme="nocturnal"] .ns-drawer-dialog {
+  background: #1C0E18;
+  color: #FAF3F5;
+  border-color: #E5A92A;
+  box-shadow:
+    inset 0 0 0 5px #1C0E18,
+    inset 0 0 0 6.5px rgba(209, 35, 42, 0.65),
+    0 28px 80px rgba(0, 0, 0, 0.65);
 }
 
 .ns-drawer-top {
   text-align: center;
-  border-bottom: 1px solid rgba(17, 18, 21, 0.10);
+  border-bottom: 1px solid rgba(181, 124, 20, 0.34);
   padding-bottom: 18px;
   margin-bottom: 20px;
 }
 
 .ns-drawer-title {
   margin: 0 0 12px;
-  font-size: 1.05rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #111215;
+  color: #B31237;
+}
+
+body[data-theme="nocturnal"] .ns-drawer-title {
+  color: #E5A92A;
 }
 
 .ns-drawer-controls {
@@ -198,23 +223,34 @@ body.ns-split-ready .pt-header {
   min-height: 44px;
   padding: 10px 16px;
   border-radius: 999px;
-  border: 1px solid #C8CCD4;
-  background: #FFFFFF;
-  color: #111215;
+  border: 1.5px solid #B57C14;
+  background: #FFFDF6;
+  color: #1B1016;
   font-size: 0.94rem;
+}
+
+body[data-theme="nocturnal"] .ns-drawer-search {
+  background: #140810;
+  color: #FAF3F5;
+  border-color: rgba(229, 169, 42, 0.55);
 }
 
 .ns-drawer-close {
   min-height: 44px;
   padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid #111215;
-  background: #111215;
-  color: #FFFFFF;
+  border: 1.5px solid #B31237;
+  background: #B31237;
+  color: #FFFDF6;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   cursor: pointer;
+}
+
+.ns-drawer-close:hover {
+  background: #D1232A;
+  border-color: #D1232A;
 }
 
 .ns-drawer-columns {
@@ -224,10 +260,15 @@ body.ns-split-ready .pt-header {
 }
 
 .ns-col {
-  background: #FFFFFF;
-  border: 1px solid #E2E5EC;
+  background: #FFFDF6;
+  border: 1.5px solid rgba(181, 124, 20, 0.42);
   border-radius: 14px;
   padding: 18px;
+}
+
+body[data-theme="nocturnal"] .ns-col {
+  background: #140810;
+  border-color: rgba(229, 169, 42, 0.36);
 }
 
 .ns-col-kicker {
@@ -235,20 +276,33 @@ body.ns-split-ready .pt-header {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #0F766E;
+  color: #146B48;
   text-transform: uppercase;
+}
+
+body[data-theme="nocturnal"] .ns-col-kicker {
+  color: #76EEA5;
 }
 
 .ns-col-heading {
   margin: 0 0 6px;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   font-size: 1.08rem;
-  color: #111215;
+  color: #1B1016;
+}
+
+body[data-theme="nocturnal"] .ns-col-heading {
+  color: #FAF3F5;
 }
 
 .ns-col-lead {
   margin: 0 0 14px;
   font-size: 0.85rem;
-  color: #4B5563;
+  color: #3B2832;
+}
+
+body[data-theme="nocturnal"] .ns-col-lead {
+  color: #DACAD1;
 }
 
 .ns-card-list {
@@ -265,30 +319,46 @@ body.ns-split-ready .pt-header {
   padding: 11px 14px;
   min-height: 48px;
   border-radius: 10px;
-  background: #F8F9FB;
-  border: 1px solid #E5E7EB;
+  background: #FDF6E4;
+  border: 1px solid rgba(181, 124, 20, 0.34);
   text-decoration: none;
-  color: #111215;
+  color: #1B1016;
   transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+body[data-theme="nocturnal"] .ns-dir-item {
+  background: #1D0F19;
+  border-color: rgba(229, 169, 42, 0.28);
+  color: #FAF3F5;
 }
 
 .ns-dir-item:hover,
 .ns-dir-item.is-current {
-  background: #F0FDFA;
-  border-color: #0F766E;
+  background: #F7EBD0;
+  border-color: #B31237;
+}
+
+body[data-theme="nocturnal"] .ns-dir-item:hover,
+body[data-theme="nocturnal"] .ns-dir-item.is-current {
+  background: rgba(179, 18, 55, 0.24);
+  border-color: #E5A92A;
 }
 
 .ns-dir-item strong {
   display: block;
   font-size: 0.88rem;
-  color: #111215;
+  color: inherit;
 }
 
 .ns-dir-sub {
   display: block;
   font-size: 0.78rem;
-  color: #4B5563;
+  color: #3B2832;
   margin-top: 2px;
+}
+
+body[data-theme="nocturnal"] .ns-dir-sub {
+  color: #DACAD1;
 }
 
 .ns-dir-badge {
@@ -298,8 +368,8 @@ body.ns-split-ready .pt-header {
   letter-spacing: 0.06em;
   padding: 4px 8px;
   border-radius: 999px;
-  background: #111215;
-  color: #FFFFFF;
+  background: #0F5E72;
+  color: #FFFDF6;
 }
 
 /* ==========================================================================
@@ -309,9 +379,9 @@ body.ns-split-ready .pt-header {
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  background: #0D0E12;
-  border: 1px solid rgba(17, 18, 21, 0.16);
-  box-shadow: 0 22px 54px rgba(12, 14, 20, 0.16);
+  background: #140810;
+  border: 2px solid #B57C14;
+  box-shadow: 0 22px 54px rgba(27, 16, 22, 0.22);
   aspect-ratio: 16 / 9;
 }
 
@@ -333,11 +403,11 @@ body.ns-split-ready .pt-header {
   gap: 10px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(15, 16, 20, 0.76);
+  background: rgba(27, 16, 22, 0.84);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #F7F7F5;
+  border: 1px solid rgba(229, 169, 42, 0.44);
+  color: #FDF6E4;
   font-size: 0.78rem;
 }
 
@@ -353,24 +423,24 @@ body.ns-split-ready .pt-header {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.24);
+  background: #146B48;
+  box-shadow: 0 0 0 4px rgba(20, 107, 72, 0.34);
 }
 
 .zoe-cinema-toggle {
   min-height: 34px;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
+  border: 1px solid rgba(229, 169, 42, 0.56);
+  background: rgba(179, 18, 55, 0.65);
+  color: #FFFDF6;
   font-family: inherit;
   font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-/* Responsive & Mobile-First Ergonomics (< 980px and < 640px) */
+/* Responsive & Mobile-First Ergonomics (< 1060px and < 768px) */
 @media (max-width: 1060px) {
   .ns-bar-inner {
     display: flex;
@@ -391,10 +461,19 @@ body.ns-split-ready .pt-header {
   body.ns-split-ready {
     padding-top: 56px;
   }
+  .ns-bar-inner {
+    padding: 4px 8px;
+  }
+  .ns-center-hub {
+    gap: 5px;
+  }
   .ns-home-pill,
-  .ns-map-btn {
+  .ns-map-btn,
+  .ns-other-link {
     min-height: 44px;
-    padding: 8px 14px;
+    padding: 6px 9px;
+    font-size: 0.69rem;
+    letter-spacing: 0.04em;
   }
   .ns-drawer-backdrop {
     padding: 60px 10px 18px;

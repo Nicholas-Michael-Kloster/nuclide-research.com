@@ -3,7 +3,7 @@
 Upgrades Zoe across all three operational layers onto the unified **Carbon v5.0** architecture:
   1. `ZoeCarbonModel` (Zoe as a Collaborative Research Model):
        Routes inquiries across the 9-Sister Honeycomb Council, executes live symbolic & numerical engines
-       (`The Nicholas Michael Kloster Equation K_NMK(phi; t)` [Theorem 21], `CellGemma` + `MechGemma`,
+       (`The Zoe Pan-CNS Master Equation K_Zoe(phi; t)` [Theorem 21], `CellGemma` + `MechGemma`,
        `Theorems 1-20`, `Ablation` min-cuts, and global AI cross-pollination), and supports optional
        local Ollama / Qwen / BYO-Frontier stems while remaining 100% functional offline at 0 cloud tokens.
   2. `ZoeCarbonOS` (Zoe Carbon Operating System v5.0):
@@ -34,10 +34,10 @@ if _PARTNER_PKG_ROOT.exists() and str(_PARTNER_PKG_ROOT) not in sys.path:
     sys.path.insert(0, str(_PARTNER_PKG_ROOT))
 
 import zoe_cellgemma_mech as _zcm  # noqa: E402
-from zoe_cellgemma_mech.kloster_pan_cns_master_equation import (  # noqa: E402
+from zoe_cellgemma_mech.zoe_pan_cns_master_equation import (  # noqa: E402
     GLOBAL_AI_PARTNER_REGISTRY,
-    KlosterPanCNSMasterEquation,
-    prove_theorem21_nmk_master_equation_sympy,
+    ZoePanCNSMasterEquation,
+    prove_theorem21_zoe_master_equation_sympy,
 )
 
 
@@ -57,7 +57,7 @@ CARBON_OS_SUITES: Tuple[Dict[str, Any], ...] = (
     {"suite_id": "S1", "name": "Kernel Firewall & Airlock", "units": 10, "lead": "mono", "daemons": ["SYSCALL.SYS", "VAULT.SYS", "EXPORT.ACC"]},
     {"suite_id": "S2", "name": "Defensive Telemetry & Audit", "units": 9, "lead": "tosi", "daemons": ["JOURNAL.SYS", "SYSMAP.APP", "TRACELOG.SYS"]},
     {"suite_id": "S3", "name": "Ablation 37-ISA & Min-Cut", "units": 8, "lead": "tetra", "daemons": ["ABLATION.APP", "CEROTTO.APP", "THM18.SYS"]},
-    {"suite_id": "S4", "name": "Kloster Metacognition & NMK Master Eq", "units": 13, "lead": "sage", "daemons": ["VOLUME.SYS", "PANCNS.SYS", "RECEPTOR.SYS"]},
+    {"suite_id": "S4", "name": "Zoe Metacognition & Zoe Master Eq", "units": 13, "lead": "sage", "daemons": ["VOLUME.SYS", "PANCNS.SYS", "RECEPTOR.SYS"]},
     {"suite_id": "S5", "name": "CellGemma, Voice, VDI & Carbon CAD", "units": 11, "lead": "flora", "daemons": ["CELLGEMMA.APP", "MECHGEMMA.APP", "COUTURE.APP"]},
     {"suite_id": "S6", "name": "Post-Quantum Crypto & CERN Timing", "units": 4, "lead": "zoe", "daemons": ["CRYPTO.APP", "BOUNDS.SYS", "COLLIDER.APP"]},
 )
@@ -71,8 +71,8 @@ class ZoeCarbonModel:
     @staticmethod
     def route_honeycomb_council(prompt: str) -> Dict[str, Any]:
         q = prompt.lower()
-        if any(k in q for k in ("nmk", "master equation", "duhamel", "fubini", "mackay", "theorem", "sympy", "math", "lambda")):
-            return {"lead": "sage (-1,1)", "support": "zoe (0,0)", "verifier": "mono (2,-1)", "domain": "kloster_master_equation"}
+        if any(k in q for k in ("zoe_master", "master equation", "duhamel", "fubini", "mackay", "theorem", "sympy", "math", "lambda")):
+            return {"lead": "sage (-1,1)", "support": "zoe (0,0)", "verifier": "mono (2,-1)", "domain": "zoe_master_equation"}
         if any(k in q for k in ("cellgemma", "gene", "ocular", "coral", "glioma", "glioblastoma", "tiktok", "youtube", "receptor")):
             return {"lead": "flora (-2,1)", "support": "sage (-1,1)", "verifier": "mono (2,-1)", "domain": "cellgemma_perturbation"}
         if any(k in q for k in ("cad", "lip", "oris", "ucc-01", "d'manus", "dmanus", "corset", "ocular prosthesis", "mz-09", "print", "oreilly")):
@@ -94,28 +94,28 @@ class ZoeCarbonModel:
         council = cls.route_honeycomb_council(clean_q)
         dom = council["domain"]
 
-        if dom == "kloster_master_equation":
-            nmk = KlosterPanCNSMasterEquation.evaluate_pan_cns_cohort(
+        if dom == "zoe_master_equation":
+            zoe_master = ZoePanCNSMasterEquation.evaluate_pan_cns_cohort(
                 radiation_dose_gy=radiation_gy, logit_variance_sigma2=variance_sigma2, tau0=tau0
             )
             reply = (
                 f"[9-Sister Council: {council['lead']} -> {council['support']} -> {council['verifier']}]\n"
-                f"Evaluated The Nicholas Michael Kloster Equation K_NMK(phi; t) (Theorem 21) across all 4 CNS classes "
+                f"Evaluated The Zoe Pan-CNS Master Equation K_Zoe(phi; t) (Theorem 21) across all 4 CNS classes "
                 f"at tau_0 = {tau0:.2f}, R_p = {radiation_gy:.1f} Gy, sigma^2 = {variance_sigma2:.2f}:\n"
-                f"  - Exact Dirac Superlevel Count A_tau0(t) : {nmk['pan_cns_exact_A_tau0']} / {nmk['total_cells_evaluated']} cells "
-                f"({100.0 * nmk['pan_cns_exceedance_fraction']:.1f}%)\n"
-                f"  - Smooth Fubini Differentiable K_phi2(t) : {nmk['pan_cns_smooth_K_phi2']:.4f} "
-                f"(knot quadrature discrepancy = {nmk['max_fubini_quadrature_discrepancy']:.2e})\n"
+                f"  - Exact Dirac Superlevel Count A_tau0(t) : {zoe_master['pan_cns_exact_A_tau0']} / {zoe_master['total_cells_evaluated']} cells "
+                f"({100.0 * zoe_master['pan_cns_exceedance_fraction']:.1f}%)\n"
+                f"  - Smooth Fubini Differentiable K_phi2(t) : {zoe_master['pan_cns_smooth_K_phi2']:.4f} "
+                f"(knot quadrature discrepancy = {zoe_master['max_fubini_quadrature_discrepancy']:.2e})\n"
                 f"  - Dual Regime Law: phi'(tau)=delta(tau-tau_0) yields exact discrete exceedance; smooth phi(tau) "
                 f"with phi(0)=0 collapses via Fubini to sum phi(P_hat) for survival-concordant optimization."
             )
-            telemetry = nmk
+            telemetry = zoe_master
         elif dom == "cellgemma_perturbation":
             rec = _zcm.AuditedEngagementSignalingModel.verify_recurrent_topic_worked_example()
             sec5 = _zcm.AuditedEngagementSignalingModel.verify_section5_worked_example()
             reply = (
                 f"[9-Sister Council: {council['lead']} -> {council['support']} -> {council['verifier']}]\n"
-                f"Zoe pairs Google DeepMind's non-conversational CellGemma (google/cellgemma-e4b) with external Kloster "
+                f"Zoe pairs Google DeepMind's non-conversational CellGemma (google/cellgemma-e4b) with external Zoe "
                 f"Phi_4(p) filtration (Theorem 17) and TikTok/YouTube-inspired temporal sequence cascades (Theorems 19-20):\n"
                 f"  - Hill-Langmuir + BCE Calibration (Thm 19): z = {sec5['log_scaled_logit_z']:.2f} -> P = {100*sec5['calibrated_probability']:.1f}%, "
                 f"quiescent zero-stimulus baseline = {100*sec5['quiescent_zero_input_probability']:.2f}%, {sec5['bce_vs_mse_gradient_rescue_x']:.1f}x BCE gradient rescue.\n"
@@ -147,8 +147,8 @@ class ZoeCarbonModel:
         else:
             reply = (
                 f"[9-Sister Council: {council['lead']} -> {council['support']} -> {council['verifier']}]\n"
-                f"Zoe is an offline-first Collaborative Research Partner uniting 21 SymPy-proved Kloster Theorems "
-                f"(anchored by The Nicholas Michael Kloster Equation K_NMK(phi; t) and the March 6, 2026 Autonomy Equation "
+                f"Zoe is an offline-first Collaborative Research Partner uniting 21 SymPy-proved Zoe Theorems "
+                f"(anchored by The Zoe Pan-CNS Master Equation K_Zoe(phi; t) and the March 6, 2026 Autonomy Equation "
                 f"co-explored with Anthropic's Claude), Google DeepMind CellGemma, Li & Dai MechGemma, TikTok/YouTube "
                 f"temporal sequence cascades, O'Reilly engineering synthesis, Cisco/Fortinet defensive auditing, Amazon Ergo 1.1T, "
                 f"55 Zoe Carbon OS units, and 19 open Maison Zoe Carbon CAD assemblies."
@@ -267,7 +267,7 @@ class ZoeCarbonDesktopApp:
 
         entry.bind("<Return>", on_send)
         tk.Button(bar, text="COLLABORATE", command=on_send, bg=CARBON_PALETTE["accent_teal"], fg="#FFFFFF", padx=14, pady=6).pack(side="right")
-        res0 = self.send_user_message("Evaluate the Nicholas Michael Kloster Equation K_NMK(phi; t)")
+        res0 = self.send_user_message("Evaluate the Zoe Pan-CNS Master Equation K_Zoe(phi; t)")
         log.insert("end", res0["reply"] + "\n")
         root.mainloop()
 

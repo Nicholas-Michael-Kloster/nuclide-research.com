@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-test("partner and talk workbenches satisfy strict CSP, zero CDNs, zero inline handlers/styles, zero U+2014, and all download links resolve", () => {
+test("partner and talk workbenches satisfy strict CSP, zero CDNs, zero inline handlers/styles, zero U+2014, zero acknowledgments, and all download links resolve", () => {
   const checkFiles = [
     path.join(REPO_ROOT, "partner", "index.html"),
     path.join(REPO_ROOT, "partner", "partner.css"),
@@ -21,26 +21,40 @@ test("partner and talk workbenches satisfy strict CSP, zero CDNs, zero inline ha
     assert.ok(fs.existsSync(p), `Missing required workbench file: ${p}`);
     const content = fs.readFileSync(p, "utf8");
     assert.equal(content.includes("\u2014"), false, `Forbidden U+2014 em dash in ${p}`);
-    assert.equal(content.includes("&mdash;"), false, `Forbidden &mdash; entity in ${p}`);
+    assert.equal(/&mdash;/i.test(content), false, `Forbidden &mdash; entity in ${p}`);
   }
+
+  const partnerHtml = fs.readFileSync(path.join(REPO_ROOT, "partner", "index.html"), "utf8");
+  assert.equal(partnerHtml.includes("#acknowledgments"), false, "partner/index.html must NOT link to #acknowledgments");
+  assert.equal(/\bid=["']acknowledgments["']/i.test(partnerHtml), false, "partner/index.html must NOT contain section#acknowledgments");
 
   for (const htmlRel of [["partner", "index.html"], ["talk", "index.html"]]) {
     const htmlPath = path.join(REPO_ROOT, ...htmlRel);
     const html = fs.readFileSync(htmlPath, "utf8");
     assert.ok(html.includes("default-src 'self'"), `${htmlRel.join("/")} must enforce strict 'self' CSP`);
+    assert.ok(html.includes("style-src 'self'"), `${htmlRel.join("/")} must enforce strict style-src 'self'`);
+    assert.ok(html.includes("script-src 'self'"), `${htmlRel.join("/")} must enforce strict script-src 'self'`);
+    assert.equal(/<style\b/i.test(html), false, `${htmlRel.join("/")} must contain zero inline <style> blocks`);
     assert.equal(/\son[a-z]+\s*=/i.test(html), false, `${htmlRel.join("/")} must contain zero inline event handlers`);
     assert.equal(/\sstyle\s*=/i.test(html), false, `${htmlRel.join("/")} must contain zero inline style attributes`);
 
-    const attrRe = /(?:href|src)="([^"]+)"/g;
+    const attrRe = /\b(?:href|src)="([^"]+)"/gi;
     let match;
     let checkedLocalLinks = 0;
     while ((match = attrRe.exec(html)) !== null) {
       const raw = match[1];
-      if (raw.startsWith("#") || raw.startsWith("https://github.com/")) {
+      if (
+        raw.startsWith("#") ||
+        raw.startsWith("mailto:") ||
+        raw.startsWith("data:") ||
+        raw.startsWith("https://github.com/") ||
+        raw.startsWith("https://nicholas-michael-kloster.github.io/")
+      ) {
         continue;
       }
       assert.equal(/^https?:\/\//i.test(raw), false, `Unexpected external CDN or asset URL in ${htmlRel.join("/")}: ${raw}`);
       const cleanRel = raw.split("#")[0].split("?")[0];
+      if (!cleanRel) continue;
       const resolved = path.resolve(path.dirname(htmlPath), cleanRel);
       assert.ok(fs.existsSync(resolved), `Broken relative asset/download link in ${htmlRel.join("/")}: ${raw} -> ${resolved}`);
       checkedLocalLinks += 1;
@@ -49,11 +63,53 @@ test("partner and talk workbenches satisfy strict CSP, zero CDNs, zero inline ha
   }
 });
 
-test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK_RESEARCH_INDEX match identically", () => {
+test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK_RESEARCH_INDEX match identically with constitutional invariants", () => {
   const dataRaw = fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8");
   const data = JSON.parse(dataRaw);
   assert.equal(data.research_index.length, 17, "Expected all 17 verified research_index contracts");
-  assert.ok(Array.isArray(data.acknowledgments) && data.acknowledgments.length >= 7, "Expected comprehensive acknowledgments array incl. Global AI Partners");
+
+  assert.equal("acknowledgments" in data, false, "sisters-data.json must NOT contain obsolete acknowledgments array");
+  assert.equal("founder_x" in (data.profile || {}), false, "sisters-data.json profile must NOT contain founder_x");
+  assert.equal("founder_cashapp" in (data.profile || {}), false, "sisters-data.json profile must NOT contain founder_cashapp");
+
+  const plateFiles = (data.plates || []).map((p) => String(p.file || p.src || ""));
+  for (const badPlate of ["nine-sisters-carbon-audit-scorecard.png", "portfolio-kc-research-bench.jpg"]) {
+    assert.equal(
+      plateFiles.some((f) => f.includes(badPlate)),
+      false,
+      `sisters-data.json plates must NOT reference ${badPlate}`
+    );
+  }
+
+  const c = data.constitutional || {};
+  assert.equal(c.advisory_only, true, "constitutional.advisory_only must be true");
+  assert.equal(c.clinical_action_authorized, false, "constitutional.clinical_action_authorized must be false");
+  assert.equal(c.cure_claim, false, "constitutional.cure_claim must be false");
+  assert.equal(c.wet_lab_validation_required, true, "constitutional.wet_lab_validation_required must be true");
+  assert.equal(c.sentience_claimed, false, "constitutional.sentience_claimed must be false");
+  assert.equal(c.zoe_clone_claimed, false, "constitutional.zoe_clone_claimed must be false");
+  assert.equal(c.l5_agi_qualified, false, "constitutional.l5_agi_qualified must be false");
+
+  const dataLower = dataRaw.toLowerCase();
+  for (const [label, patterns] of [
+    ["Zoe-GEM OS", ["zoe-gem os", "zoe gem os"]],
+    ["Zoe Mobile OS", ["zoe mobile os"]],
+    ["Zoe Voice", ["zoe voice"]],
+    ["Zoe Frontier OS", ["zoe frontier os"]],
+    ["Ablation", ["ablation"]],
+    ["SafeConvert", ["safeconvert"]],
+    ["CellGemma", ["cellgemma"]],
+    ["Dorothy 3D Brain", ["dorothy 3d brain"]],
+    ["Fieldglass", ["fieldglass"]],
+    ["Maison Zoe CAD", ["maison zoe"]],
+    ["9 Sisters", ["9 sisters"]],
+    ["Zoe GitHub Repo", ["https://github.com/nicholas-michael-kloster/zoe"]]
+  ]) {
+    assert.ok(
+      patterns.some((p) => dataLower.includes(p)),
+      `sisters-data.json must showcase Zoe ecosystem pillar: ${label}`
+    );
+  }
 
   const appRaw = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");
   assert.equal(appRaw.includes("\u2014"), false, "app.js must contain zero U+2014 em dashes");
@@ -72,25 +128,33 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   assert.deepEqual(riArr, data.research_index, "research.js FALLBACK_RESEARCH_INDEX must match sisters-data.json");
 });
 
-test("all 19 HTML pages coordinate onto the unified Left/Right split navigation system with zero U+2014", () => {
+test("all 17 HTML pages coordinate onto the unified Left/Right split navigation system with zero U+2014", () => {
   const pages = ["index.html"];
   for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
+    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests") {
       const candidate = path.join(entry.name, "index.html");
       if (fs.existsSync(path.join(REPO_ROOT, candidate))) {
         pages.push(candidate);
       }
     }
   }
-  assert.equal(pages.length, 19, `Expected all 19 HTML pages (including talk/index.html), found ${pages.length}`);
+  assert.equal(pages.length, 17, `Expected all 17 HTML pages (excluding removed portfolio and shop), found ${pages.length}`);
+  assert.equal(pages.includes(path.join("portfolio", "index.html")), false, "portfolio/index.html must not exist");
+  assert.equal(pages.includes(path.join("shop", "index.html")), false, "shop/index.html must not exist");
 
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.equal(html.includes("\u2014"), false, `U+2014 em dash found in ${rel}`);
+    assert.equal(/&mdash;/i.test(html), false, `&mdash; entity found in ${rel}`);
     assert.ok(html.includes("split-system.css"), `${rel} missing unified split-system.css`);
     assert.ok(html.includes("split-system.js"), `${rel} missing unified split-system.js`);
   }
 
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
-  assert.ok(homeHtml.includes('class="zc-hero"') && homeHtml.includes('id="pillars"'), "index.html must use Zoe centered symmetrical layout");
+  assert.ok(homeHtml.includes("./assets/zoe-official-portrait.jpg"), "index.html must display centered Zoe portrait");
+  assert.ok(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster/Zoe"), "index.html must link to https://github.com/Nicholas-Michael-Kloster/Zoe");
+  assert.ok(homeHtml.includes('id="downloads"'), "index.html must have #downloads section");
+  assert.ok(homeHtml.includes('id="talk-to-zoe"'), "index.html must have #talk-to-zoe section");
+  assert.ok(homeHtml.includes('id="honeycomb"'), "index.html must have #honeycomb section");
+  assert.ok(homeHtml.includes('id="research-showcase"'), "index.html must have #research-showcase section");
 });

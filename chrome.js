@@ -10,7 +10,7 @@
   var THEME_STORAGE_KEY = "zoe_folio_theme";
   var AURA_STORAGE_KEY = "zoe_folio_aura";
   var KIT_STORAGE_KEY = "nuclide_research_kit_v5";
-  var VELLUM_THEME_COLOR = "#F7F7F5";
+  var VELLUM_THEME_COLOR = "#FDF6E4";
   var NOCTURNAL_THEME_COLOR = "#0E1014";
   var VALID_AURAS = Object.create(null);
   VALID_AURAS.ruby = true;
@@ -60,10 +60,31 @@
     }
   }
 
+  function syncAuraControls(normalized) {
+    var swatches = document.querySelectorAll("[data-aura-pick]");
+    for (var i = 0; i < swatches.length; i += 1) {
+      var btn = swatches[i];
+      var match = btn.getAttribute("data-aura-pick") === normalized;
+      btn.classList.toggle("is-active", match);
+      btn.setAttribute("aria-pressed", match ? "true" : "false");
+    }
+  }
+
   function applyAuraVisuals(aura) {
     var normalized = isValidAura(aura) ? aura : "ruby";
     if (document.body) {
       document.body.setAttribute("data-aura", normalized);
+    }
+    syncAuraControls(normalized);
+    return normalized;
+  }
+
+  function applyAura(aura) {
+    var normalized = applyAuraVisuals(aura);
+    try {
+      window.localStorage.setItem(AURA_STORAGE_KEY, normalized);
+    } catch (_err) {
+      // Storage unavailable
     }
     return normalized;
   }
@@ -80,9 +101,7 @@
     if (savedTheme === "nocturnal" || savedTheme === "vellum") {
       applyThemeVisuals(savedTheme);
     }
-    if (isValidAura(savedAura)) {
-      applyAuraVisuals(savedAura);
-    }
+    applyAuraVisuals(isValidAura(savedAura) ? savedAura : "ruby");
   }
 
   applyStoredThemeImmediately();
@@ -171,6 +190,18 @@
         var open = mobileNav.classList.toggle("is-open");
         navBtn.setAttribute("aria-expanded", open ? "true" : "false");
       });
+    }
+
+    var auraSwatches = document.querySelectorAll("[data-aura-pick]");
+    for (var i = 0; i < auraSwatches.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var picked = btn.getAttribute("data-aura-pick");
+          if (isValidAura(picked)) {
+            applyAura(picked);
+          }
+        });
+      })(auraSwatches[i]);
     }
   }
 
