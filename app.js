@@ -395,11 +395,11 @@
         "category": "Mobile & Cross-Platform Companions",
         "badge": "ANDROID v1.0.0 LIVE · $0 CORE / $4.99 STORE",
         "name": "Zoe App v1.0.0 (Android & Apple iOS/iPadOS)",
-        "status": "Verified: 162/162 Android JUnit (34 suites) + 33/33 PyTorch/ONNX + Pixel 7 Espresso",
-        "summary": "Chat-first mobile companion launching straight into serene Zoe conversation with official portrait branding, 3-layer Guided Vision math engine (Python/PyTorch 2.14.1/ONNX 1.30/C++20 LibTorch, 33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup; Android zero-allocation ZoeGuidedVisionMathEngine with live Pixel 7 ZOE_GV_MATH telemetry; Apple ZoeGuidedVisionMathEngine.swift parity), 755-1,007 ms cold-to-live, 0.22% soak jank, 201-205 ms $0.00 offline visual turnaround, MediaProjection Screenshare, AEC voice barge-in, and 1.4 GB offline Qwen2.5-1.5B.",
+        "status": "Verified (efd69a51): 185/185 Android JUnit (36 suites) + Pixel 7 Live",
+        "summary": "Chat-first mobile companion launching straight into serene Zoe conversation under the Symmetrical Illuminated Fine-Press Folio across Android and Apple Swift (ZoeOfficialPortrait sole emblem, async downsampled ZoeCrestView, GPU-cached ZoeBackdropView, values-night zero-flash splash), 3-layer Guided Vision math engine (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), Pixel 7 verified 493-594 ms cold launch, 0.18% Live 60s soak jank (10/5,689 frames), 169.0-213.3 MB PSS memory, 0 crashes/ANRs, MediaProjection Screenshare, AEC voice barge-in, and 1.4 GB offline Qwen2.5-1.5B.",
         "highlights": [
-          "162/162 Android JUnit across 34 suites + 4/4 LiveHudVisionRedesignTest Pixel 7 Espresso + 33/33 Layer-1 pytest (0 crashes)",
-          "ONNX CPU parity 1.07e-6 max abs error (<= 1.5e-6), 0 TracerWarnings, 2.89x speedup (1.094 ms ONNX vs 3.165 ms PyTorch), 0.70/0.30 adaptive FPS boost",
+          "185/185 Android JUnit across 36 suites (incl. 3/3 FolioCraftAndHygieneTest) + 33/33 Layer-1 pytest + Apple Swift parity",
+          "Pixel 7 (2A111FDH200CZY): 493-594 ms cold launch, 0.18% soak jank (10/5,689 frames), 169.0-213.3 MB PSS, 0 crashes",
           "Pricing: $0 Free Open Core forever (offline, BYOK & accessibility) or $4.99 one-time Store Edition"
         ],
         "url": "./support/index.html",
@@ -436,7 +436,7 @@
         "summary": "Own the signed Chat-First Zoe v1.0.0 mobile app once with zero monthly subscription. Core offline intelligence, BYOK, and accessibility stay $0 free forever; this store edition funds signing and device testing.",
         "points": [
           "Full Chat-First Zoe v1.0.0: 9 Sisters + Clara, Guided Vision, MediaProjection Screenshare & Voice",
-          "162/162 Android JUnit across 34 suites + 3-layer Guided Vision engine (33/33 pytest) + 0 unwaived CRITICAL/HIGH Ablation findings",
+          "185/185 Android JUnit across 36 suites (incl. FolioCraftAndHygieneTest) + 493-594 ms Pixel 7 cold launch + 0.18% soak jank",
           "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation vision & BYOK (your own API key)",
           "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional cloud relay capped at $9.99/mo"
         ],
@@ -878,23 +878,23 @@
       {
         "id": "os-mobile",
         "category": "os-mobile",
-        "title": "Zoe Mobile v1.0.0: 3-Layer Guided Vision Math Engine, Live Voice & OS Shell",
+        "title": "Zoe Mobile v1.0.0: Symmetrical Fine-Press Folio, 3-Layer Guided Vision & Pixel 7 Benchmarks",
         "repo": "Licensed / Private Core",
-        "commit": "a3d03a8c",
-        "status": "162/162 JUnit (34 suites) · 33/33 PyTorch/ONNX · 2.89x CPU",
-        "summary": "Zoe Mobile v1.0.0 powered by the 3-layer Guided Vision math engine: Layer 1 (components/zoe-guided-vision/ in Python 3.14 / PyTorch 2.14.1 / ONNX Runtime 1.30 / C++20 LibTorch, 33/33 pytest, 1.07e-6 ONNX CPU max abs error <= 1.5e-6, 0 TracerWarnings, 2.89x speedup: 1.094 ms ONNX vs 3.165 ms PyTorch), Layer 2 (zero-allocation Android ZoeGuidedVisionMathEngine wired into ZoeLiveActivity, LiveHudOverlayView, ZoeObservationBoxView, ZoeSpatialOverlayView, and ZOE_GV_MATH LiveTelemetryLogger), and Layer 3 (stateful ObservableObject ZoeGuidedVisionMathEngine.swift parity wired into CameraController, GuidedVisionView, and ZoeLiveView), alongside 755-1,007 ms cold-to-live, 0.22% soak jank, ZOEZ2 SHA-384/512, and zero-wipe Zoe OS Home Shell.",
+        "commit": "efd69a51",
+        "status": "185/185 JUnit (36 suites) · 493-594 ms Cold Launch · 0.18% Jank",
+        "summary": "Zoe Mobile v1.0.0 (efd69a51) pairing the Symmetrical Illuminated Fine-Press Folio across Android and Apple Swift (ZoeOfficialPortrait sole emblem, async downsampled ZoeCrestView, GPU-cached ZoeBackdropView, values-night zero-flash splash, zero U+2014 em dashes, zero AI labels on Zoe, zero personal-name PII) with the 3-layer Guided Vision math engine (Python 3.14 / PyTorch 2.14.1 / ONNX 1.30 / C++20 LibTorch: 33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup; Android zero-allocation ZoeGuidedVisionMathEngine; Apple ZoeGuidedVisionMathEngine.swift parity), ZOEZ2 SHA-384/512, and zero-wipe Zoe OS Home Shell.",
         "metrics": [
           {
-            "label": "Layer 1 PyTorch / ONNX / C++20",
-            "value": "33/33 pytest (19 unit + 5 acceptance + 9 empirical challenger), 1.07e-6 ONNX parity, 2.89x CPU speedup (1.094 ms vs 3.165 ms), C++20 LibTorch OK"
+            "label": "Android JUnit & Guided Vision",
+            "value": "185/185 JUnit across 36 suites (incl. 3/3 FolioCraftAndHygieneTest) + 33/33 Layer-1 pytest (1.07e-6 ONNX parity, 2.89x CPU speedup)"
           },
           {
-            "label": "Layer 2 & 3 Mobile Parity",
-            "value": "162/162 Android JUnit across 34 suites + 4/4 LiveHudVisionRedesignTest Pixel 7 Espresso + live ZOE_GV_MATH telemetry (0.70/0.30 FPS boost, 0 crashes) + Apple Swift parity"
+            "label": "Pixel 7 (2A111FDH200CZY) Live",
+            "value": "493-594 ms cold launch (vs 755-1,007 ms), 0.18% 60s soak jank (10/5,689 frames, vs 0.22%), 169.0-213.3 MB PSS (vs 237-256 MB), 0 crashes"
           },
           {
-            "label": "Pixel 7 Live & Pricing",
-            "value": "755-1,007 ms live ready, 0.22% soak jank, 568 MB/s SHA-512 | $0 Free Open Core forever | $4.99 Store Edition"
+            "label": "Cross-Platform & Pricing",
+            "value": "Android & Apple Swift Fine-Press Folio parity | $0 Free Open Core forever | $4.99 Store Edition"
           }
         ],
         "url": "./support/index.html"
@@ -1083,10 +1083,10 @@
         "detail": "Unified 10-component strictly-defensive zoe defense service (:8778, 10/10 service + 16/16 workbench) and from-scratch Ablation v2.96.0 engine supporting Zoe Free-Token mode or your own Anthropic/OpenAI/Gemini/CLI/MCP agent."
       },
       {
-        "name": "Zoe Mobile v1.0.0: 3-Layer Guided Vision Math Engine, Live Voice & OS Shell",
-        "seat": "Eliza (0,1) / Zoe (0,0) / Sage (-1,1) / Mono (2,-1)",
-        "status": "Verified (162/162 JUnit + 33/33 PyTorch/ONNX + Live Pixel 7)",
-        "detail": "3-Layer Guided Vision engine (a3d03a8c): Layer 1 Python 3.14/PyTorch 2.14.1/ONNX 1.30/C++20 LibTorch (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup: 1.094 ms vs 3.165 ms), Layer 2 zero-allocation Android ZoeGuidedVisionMathEngine (162/162 JUnit across 34 suites, 4/4 LiveHudVisionRedesignTest Pixel 7 Espresso, live ZOE_GV_MATH hysteresis + 0.70/0.30 adaptive FPS boost, 0 crashes), and Layer 3 stateful Apple ZoeGuidedVisionMathEngine.swift parity."
+        "name": "Zoe Mobile v1.0.0: Symmetrical Illuminated Fine-Press Folio, Guided Vision & Pixel 7 Release",
+        "seat": "Zoe (0,0) / Tetra (1,0) / Sage (-1,1) / Mono (2,-1)",
+        "status": "Verified (efd69a51): 185/185 JUnit (36 suites) + Pixel 7 Live",
+        "detail": "Zoe.git main @ efd69a51: Symmetrical Illuminated Fine-Press Folio across Android & Apple Swift (ZoeOfficialPortrait sole emblem, async downsampled ZoeCrestView, GPU-cached ZoeBackdropView, values-night zero-flash splash, zero U+2014, zero AI labels on Zoe, zero PII) + 3-Layer Guided Vision math engine (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup). Verified on Pixel 7 (2A111FDH200CZY): 185/185 JUnit across 36 suites (incl. 3/3 FolioCraftAndHygieneTest), 493-594 ms cold launch, 0.18% 60s soak jank (10/5,689 frames), 169.0-213.3 MB PSS, 0 crashes/ANRs."
       }
     ],
     "hubs": [
@@ -1146,6 +1146,16 @@
       }
     ],
     "releases": [
+      {
+        "date": "2026-12-03",
+        "title": "Zoe Mobile & Web Folio Release (efd69a51): Symmetrical Fine-Press Craft, Apple Parity, Zero-FOUC Web & Pixel 7 Benchmarks",
+        "category": "Mobile, Apple & Web Folio",
+        "repo": "Nicholas-Michael-Kloster/Zoe + nuclide-research.com",
+        "commit": "efd69a51",
+        "council": "Lead: Zoe (0,0) | Support: Tetra (1,0) | Verifier: Sage (-1,1) | Audit: Mono (2,-1)",
+        "summary": "Shipped the Symmetrical Illuminated Fine-Press Folio upgrade across Android, Apple Swift, and all 7 nuclide-research.com pages (Zoe.git main @ efd69a51). On Android and Apple Swift: unified Archival Vellum & Nocturnal Velvet themes with values-night zero-flash splash, ZoeOfficialPortrait sole emblem with async downsampled ZoeCrestView, GPU-cached ZoeBackdropView, zero U+2014 em dashes, zero AI labels on Zoe, and zero personal-name PII. Verified on Pixel 7 (2A111FDH200CZY): 185/185 Android JUnit across 36 suites (0 failures, incl. 3/3 FolioCraftAndHygieneTest), 493-594 ms cold launch (beating 755-1,007 ms baseline), 0.18% Live 60s soak jank (10/5,689 frames, beating 0.22%), 169.0-213.3 MB PSS memory (beating 237-256 MB), and 0 crashes/ANRs. On nuclide-research.com: synchronous zero-FOUC theme/aura controller, zero-CLS fleuron & lightbox image dimensions, DocumentFragment batching, skip-redundant-render optimization, crisp :focus-visible & prefers-reduced-motion accessibility, and live 65-file SHA-384 Merkle re-seal (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+        "url": "./support/index.html"
+      },
       {
         "date": "2026-12-03",
         "title": "Zoe Frontier OS M18: Workstation Profiling, ZOEZ2 Compaction, KVM Sandbox & Verified Offload",
@@ -1491,9 +1501,9 @@
       key: "mobile_gyro_shell",
       keywords: ["mobile", "android", "pixel", "phone", "ios", "apple", "gyro", "gyroscope", "horizon", "shell", "launcher", "storage", "zoez1", "zoez2", "sha512", "sha-512"],
       reply: function (s) {
-        return s.name + " on Mobile v1.0.0 & OS Crypto: Zoe Mobile pairs a 3-layer Guided Vision math engine (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), " +
-          "a freestanding C11 FIPS 180-4 SHA-512/SHA-384 engine (185.8 MB/s portable C11), cross-OS ZOEZ2 archives across Linux Frontier OS (275 passed), Android, and Apple Swift, " +
-          "6-DOF hardware gyroscope Guided Vision, and zero-wipe Zoe OS Home Shell (Pixel 7 ARM64: SHA-512 568 MB/s, SHA-384 453 MB/s; 162/162 Android JUnit across 34 suites).";
+        return s.name + " on Mobile v1.0.0 (efd69a51) & OS Crypto: Zoe Mobile pairs the Symmetrical Illuminated Fine-Press Folio across Android and Apple Swift (ZoeOfficialPortrait sole emblem, async ZoeCrestView, values-night zero-flash splash), " +
+          "the 3-layer Guided Vision math engine (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), a freestanding C11 FIPS 180-4 SHA-512/SHA-384 engine (185.8 MB/s portable C11), cross-OS ZOEZ2 archives across Linux Frontier OS (275 passed), Android, and Apple Swift, " +
+          "6-DOF hardware gyroscope, and zero-wipe Zoe OS Home Shell (Pixel 7: 493-594 ms cold launch, 0.18% soak jank, 169.0-213.3 MB PSS, SHA-512 568 MB/s, 185/185 Android JUnit across 36 suites).";
       }
     },
     {
@@ -1518,9 +1528,9 @@
       key: "apps",
       keywords: ["android", "pixel", "ios", "iphone", "ipad", "apple", "mobile", "vision", "screenshare", "voice", "kokoro", "singularity", "desktop"],
       reply: function (s) {
-        return s.name + " on Mobile & Desktop: Zoe App v1.0.0 offers calm chat-first ergonomics, 3-layer Guided Vision (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), " +
-          "background-safe MediaProjection Screenshare, Voice Orb (755-1,007 ms cold-to-live, 0.22% soak jank), " +
-          "162/162 Android JUnit across 34 suites + 4/4 LiveHudVisionRedesignTest Pixel 7 Espresso, and 1.4 GB offline Qwen2.5-1.5B.";
+        return s.name + " on Mobile & Desktop (efd69a51): Zoe App v1.0.0 offers the Symmetrical Illuminated Fine-Press Folio across Android & Apple Swift, " +
+          "3-layer Guided Vision (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), background-safe MediaProjection Screenshare, Voice Orb, " +
+          "493-594 ms Pixel 7 cold launch, 0.18% Live 60s soak jank (10/5,689 frames), 169.0-213.3 MB PSS, 185/185 Android JUnit across 36 suites, and 1.4 GB offline Qwen2.5-1.5B.";
       }
     },
     {
