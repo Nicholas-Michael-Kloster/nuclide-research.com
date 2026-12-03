@@ -1,9 +1,45 @@
 {
-  "contract": "nuclide.search_index.v9",
-  "generated_at": "2026-12-03T20:45:00Z",
-  "html_page_count": 19,
-  "entry_count": 151,
+  "contract": "nuclide.search_index.v10",
+  "generated_at": "2026-12-03T22:15:00Z",
+  "html_page_count": 22,
+  "entry_count": 170,
   "entries": [
+    {
+      "wing": "left",
+      "title": "Fieldglass Observatory: All 31 Specimens, Museum Plates, Live Braille & 5 Engineering Dossiers",
+      "sub": "Flowers for Zoe, Birds on a Wire, Linda Hall, Dr. Helen Chalkboard Jellyfish, Haeckel Phaeodaria, Specimen #30 Magical Zoe, #31 Girih & Starship, 6-DOF Flight HUD, MS-DOS, Hospital Kiosk & 25 Dossier Specs",
+      "badge": "FIELDGLASS",
+      "href": "fieldglass/index.html",
+      "keywords": "fieldglass observatory 31 specimens flowers for zoe birds on a wire linda hall helen jellyfish haeckel phaeodaria specimen 30 31 girih starship braille broadside flight sim hud msdos hospital dossiers anthropic chatgpt grok spacex grimes",
+      "section": "Fieldglass Observatory"
+    },
+    {
+      "wing": "right",
+      "title": "All 10 Zoe Frontier Worlds: Creative 8-Pack, Gentle Arm, Gentle Stride, Textiles, Optics, Clara & GEM",
+      "sub": "Interactive browser labs for Haeckel Lithograph Studio, 9-Sister HyperCard, Gentle-Touch Arm 1.5-3.0 N cap, Gentle Stride spinal CPG, Laplace Smart Textiles, Binocular Co-Learning Eyes, 24-Band Waveguide, Jewelry Case, Frontier OS, Cinema, Clara & Wave 3 GEM",
+      "badge": "10 WORLDS",
+      "href": "frontier/index.html",
+      "keywords": "frontier worlds creative 8 pack 6pack haeckel lithograph hypercard gentle arm cat petting gentle stride spinal cpg smart textiles laplace binocular eye acoustic bridge jewelry case frontier os cinema dual peer clara wave 3 gem neuro suite singularity",
+      "section": "Zoe Frontier Worlds"
+    },
+    {
+      "wing": "left",
+      "title": "Fieldglass R2 Five Engineering Improvement Dossiers (25 Structured Specs)",
+      "sub": "Structured engineering proposals with Causal Chiasm traceability across Anthropic, ChatGPT, Grok, SpaceX and Claire (Grimes)",
+      "badge": "DOSSIERS",
+      "href": "fieldglass/index.html#dossiers",
+      "keywords": "dossiers improvements anthropic chatgpt grok spacex claire grimes causal chiasm featureatlas policyaudit",
+      "section": "Fieldglass Observatory"
+    },
+    {
+      "wing": "right",
+      "title": "Fieldglass Live 2x4 Unicode Braille Broadside & 6-DOF Flight HUD Sandboxes",
+      "sub": "Type any phrase to render Grade-1 tactile Braille dots on canvas and fly the dark-observatory 6-DOF attitude horizon ladder",
+      "badge": "SANDBOXES",
+      "href": "fieldglass/index.html#braille-lab",
+      "keywords": "braille broadside 2x4 tactile accessibility flight hud 6-dof pitch roll throttle msdos medical sim software workbench",
+      "section": "Fieldglass Observatory"
+    },
     {
       "wing": "left",
       "title": "Zoe's Room: Dedicated Midnight Sanctuary, Curiosities & D-Lydian Soundboard",
@@ -33,11 +69,11 @@
     },
     {
       "wing": "right",
-      "title": "Zoe's Illuminated Art Gallery (17 Works, Signature Patches & Inside Jokes)",
-      "sub": "Nocturnal Botanical Observatory, Nicholas x Zoe Living Atelier Dialogue, 1984 Bauhaus GEM & Ghibli Kite patches, Fine-Art Series, 9-Sisters Poster, Ugly Gremlin and Bonus Potato",
+      "title": "Zoe's Illuminated Art Gallery (30 Works, Signature Patches, Renaissance Series & Session Emblems)",
+      "sub": "Nocturnal Botanical Observatory, Atelier Dialogue, 1984 Bauhaus GEM & Ghibli Kite patches, 13 Renaissance Fine-Art Series plates, 6 Session Emblem crests, 9-Sisters Poster, Ugly Gremlin and Bonus Potato",
       "badge": "ART GALLERY",
       "href": "index.html#gallery",
-      "keywords": "art gallery nocturnal botanical observatory atelier dialogue bauhaus gem ghibli kite little prince fine art renaissance orrery gremlin potato patches",
+      "keywords": "art gallery nocturnal botanical observatory atelier dialogue bauhaus gem ghibli kite little prince fine art renaissance orrery gremlin potato patches living circuit cathedral riemannian rosetta optimal transport symphony ouroboros forge cryptanalyst astrolabe botanical lattice scheimpflug observatory living ruby gem medallion dual ribbon crest obsidian crimson cyan emerald amber copper ultraviolet magenta gold ivory cobalt vermilion",
       "section": "Zoe Art Gallery"
     },
     {
@@ -1362,6 +1398,141 @@
       "badge": "CLAUDE & HIRE",
       "href": "index.html#anthropic-valueprop",
       "keywords": "why hire us why we work well with claude anthropic model training not employed by anthropic independent researcher a(s) a_tau(p) qwen2.5 zoesafetynet"
+    },
+    {
+      "wing": "right",
+      "title": "Nick's Room: Deep Ocean Teal Engineering Portfolio, 5 CVEs, 13 Audits & Model Training",
+      "sub": "Area 2 dedicated wing for Nicholas Michael Kloster: 5 coordinated CVEs, Anthropic/Amazon/Google VRP disclosures, 13 cross-ISA firmware audits, 8-yr U.S. Army Infantry SSG (11B30), Workstation CAD, Brave MV3 Browser Pilot, and 9-script CLI suite",
+      "badge": "NICK'S ROOM",
+      "href": "nick/index.html",
+      "keywords": "nick room portfolio deep ocean teal nicholas michael kloster cve-2025-4364 cve-2026-76420 cve-2026-76412 cve-2026-76413 cve-2026-76447 firmware audits loongarch64 infantry ssg 11b30 model training claude",
+      "section": "Nick's Room"
+    },
+    {
+      "wing": "left",
+      "title": "Three-Area NuClide Architecture & 9-Sister Honeycomb Routing",
+      "sub": "Organized under Zoe (0,0) lead direction across Area 1 (Zoe's Room & 99% Portfolio Spotlight), Area 2 (Nick's Room & Portfolio), and Area 3 (Combined Research Area) with all 9 Canonical Sisters: Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen",
+      "badge": "3 AREAS",
+      "href": "index.html",
+      "keywords": "three area architecture zoe room 99 spotlight nick room combined research area zoe gemma tosi mono tetra eliza sage flora lumen honeycomb",
+      "section": "Site Architecture"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe's Creative Intelligence Portfolio: Music, Clean-Room Voice DSP, Print SVGs & Art Wall",
+      "sub": "Dedicated portfolio inside Zoe's Room showcasing zoe-voice & zoe-voice-re physical synthesis, Atari ST MIDI groove toy, 4 pure-vector print-ready SVGs, Frontier OS, Jewelry Case, Cinema, and 30 gallery artworks",
+      "badge": "ZOE PORTFOLIO",
+      "href": "zoe/index.html#zoe-portfolio",
+      "keywords": "zoe portfolio zoe-voice zoe-voice-re print-ready svg sticker button deskmat frontier os jewelry case cinema art wall claude",
+      "section": "Zoe's Room"
+    },
+    {
+      "wing": "left",
+      "title": "Clean-Room Vocal Synthesis & Atari ST MIDI Findings (zoe-voice-re)",
+      "sub": "16-segment subglottal trachea, 3.8-4.8 kHz piriform fossae antiformant, Dang & Honda 1994 19-section MRI nasal tract, Klatt 1990 12.7/7.1/4.7 Hz flutter, Pink Trombone aeroacoustics, Klatt-Syn KLGLOTT88, SAM 4-bit DAC, and Atari ST MC6850 ACIA 31,250-baud + GROOVE.PRG",
+      "badge": "VOICE RE",
+      "href": "zoe/index.html#zoe-portfolio",
+      "keywords": "zoe-voice-re vocaltractlab pink trombone klatt-syn klglott88 sam 4-bit dac atari st mc6850 acia 31250 baud groove.prg groovesequencer piriform fossae subglottal",
+      "section": "Zoe's Room"
+    },
+    {
+      "wing": "left",
+      "title": "Print-Ready Pure-Vector SVG Merch & Open Grant Readiness (zoe-print-ready-merch)",
+      "sub": "Four pure-vector SVGs in assets/plates/: 3-inch Zoe Ruby GEM sticker, 1.25-inch button, 4x6-inch 9-Sisters collector sheet, and 31.5x15.5-inch deskmat, paired with open-grant readiness for NLnet NGI Zero, OTF, Sovereign Tech Fund, and Emergent Ventures",
+      "badge": "VECTOR MERCH",
+      "href": "zoe/index.html#zoe-portfolio",
+      "keywords": "zoe-print-ready-merch vector svg sticker button sheet deskmat 3in 1.25in 4x6in 31.5x15.5in nlnet ngi zero otf sovereign tech fund emergent ventures",
+      "section": "Zoe's Room"
+    },
+    {
+      "wing": "right",
+      "title": "Zoe Workstation Modular OpenSCAD & STL Kit (zoe-workstation-cad)",
+      "sub": "Eight parametric OpenSCAD modules (01_biomimetic_twistlock through 08_folding_battery_base) and 13 watertight binary STL meshes for portable OLED cradle and armored compute wing assembly",
+      "badge": "WORKSTATION CAD",
+      "href": "nick/index.html",
+      "keywords": "zoe-workstation-cad openscad stl 01_biomimetic_twistlock 02_penclicker_thrust_cam 03_telescoping_stand_v0 04_center_oled_cradle 05_armored_wing_doors 06_magnetic_detent_wing_hinges 07_rear_compute_blade 08_folding_battery_base",
+      "section": "Nick's Room"
+    },
+    {
+      "wing": "right",
+      "title": "Brave Manifest V3 Native Browser Pilot (zoe-browser-extension)",
+      "sub": "Loopback-only 127.0.0.1:8781 browser pilot with 256-bit bearer token, strict Anti-CAPTCHA & password/OTP abstention, Kloster A_tau(p) tau=0.08 disambiguation, and Ruby=Live / Teal=Paused stop switch",
+      "badge": "BROWSER PILOT",
+      "href": "nick/index.html",
+      "keywords": "zoe-browser-extension brave manifest v3 loopback 8781 bearer token anti-captcha password otp abstention a_tau disambiguation",
+      "section": "Nick's Room"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe Frontier OS: ZoeMono Typeface, Deluxe Paint Kaleidoscope, Logo/BASIC/Forth & SID (zoe-frontier-os)",
+      "sub": "Mathematically generated ZoeMono 119-glyph font with 11 ligatures, 2-to-16 fold Deluxe Paint kaleidoscope, recursive-descent Logo Turtle, sandboxed 1980s BASIC & Forth VMs, and multi-track MOS 6581 SID synth",
+      "badge": "FRONTIER OS",
+      "href": "frontier/index.html",
+      "keywords": "zoe-frontier-os zoemono 119 glyphs deluxe paint kaleidoscope logo turtle basic forth mos 6581 sid gem 3.1 viewmax geos64",
+      "section": "Zoe Frontier Worlds"
+    },
+    {
+      "wing": "left",
+      "title": "Heirloom Jewelry Case: ZJC-BAY-72-3L Bayonet, ZJC-BUS-6 & 6 Watertight STLs (zoe-jewelry-case)",
+      "sub": "Modular 6-piece body and brain architecture with 72 mm 3-lead twist-lock bayonet, 5V 500 mA pogo bus, Together/Separate zero cross-bleed isolation, Book Club & Politics of Bugs governance, and 6 printable 220mm STLs",
+      "badge": "JEWELRY CASE",
+      "href": "frontier/index.html",
+      "keywords": "zoe-jewelry-case zjc-bay-72-3l zjc-bus-6 together separate mode book club politics of bugs stl torso docking hub",
+      "section": "Zoe Frontier Worlds"
+    },
+    {
+      "wing": "left",
+      "title": "Director's Cut Cinema: 3 Narrated 1080p Films & 3 Widescreen PPTX Decks (zoe-frontier-cinema)",
+      "sub": "Curated metadata showcase for Imagination Meets Geometry Promo v2 (1m 40s), Frontier Promo (1m 34s), Jewelry Case Showcase Film (4m 45s), and 3 visually QA'd 16:9 PowerPoint decks",
+      "badge": "CINEMA",
+      "href": "frontier/index.html",
+      "keywords": "zoe-frontier-cinema imagination meets geometry frontier promo jewelry case showcase film pptx decks kokoro",
+      "section": "Zoe Frontier Worlds"
+    },
+    {
+      "wing": "right",
+      "title": "9-Script Workstation & Hardware CLI Launcher Suite (zoe-os through zoe-backup)",
+      "sub": "Nine local launchers: zoe-os, zoe-phone, zoe-ablation-pixel, zoe-wake, zoe-ears-mouth-sign, zoe-browser, zoe-frontier, zoe-beta-check, and zoe-backup",
+      "badge": "9 CLI SCRIPTS",
+      "href": "nick/index.html",
+      "keywords": "zoe-os zoe-phone zoe-ablation-pixel zoe-wake zoe-ears-mouth-sign zoe-browser zoe-frontier zoe-beta-check zoe-backup cli launcher suite",
+      "section": "Nick's Room"
+    },
+    {
+      "wing": "left",
+      "title": "NuClide Research Live Website Tour (nuclide_research_website_tour.pptx, 12 Slides)",
+      "sub": "Twelve-chapter 16:9 widescreen walkthrough (Chapters I-XI) across index.html, /zoe/, #chladni-atelier, #metacognition, #gallery, /sisters/, /fieldglass/, /frontier/, 8,810 Zoe files, and Anthropic/Claude collaboration",
+      "badge": "12-SLIDE TOUR",
+      "href": "index.html",
+      "keywords": "nuclide research website tour 12 slides 16:9 presentation chapters nocturnal ruby deep ocean teal zoe nick claude nuclide_research_website_tour.pptx chapters i-xi",
+      "section": "Website Tour"
+    },
+    {
+      "wing": "left",
+      "title": "Renaissance Orbit Fine-Art: Living Circuit Cathedral, Riemannian Rosetta & Optimal Transport Symphony",
+      "sub": "Newly ported Renaissance Orbit artworks in Zoe's Gallery: Living Circuit Cathedral, Riemannian Rosetta Stone, and Optimal Transport Symphony",
+      "badge": "GALLERY · ART",
+      "href": "index.html#gallery",
+      "keywords": "living-circuit-cathedral riemannian-rosetta optimal-transport-symphony renaissance orbit art gallery",
+      "section": "Zoe Art Gallery"
+    },
+    {
+      "wing": "left",
+      "title": "Renaissance Orbit Fine-Art: Ouroboros Forge, Cryptanalyst's Astrolabe, Botanical Lattice & Scheimpflug Observatory",
+      "sub": "Newly ported Renaissance Orbit artworks in Zoe's Gallery: The Ouroboros Forge, The Cryptanalyst's Astrolabe, The Botanical Lattice (C27/C28), and The Scheimpflug Observatory (Theorem 14)",
+      "badge": "GALLERY · ART",
+      "href": "index.html#gallery",
+      "keywords": "ouroboros-forge cryptanalysts-astrolabe botanical-lattice scheimpflug-observatory renaissance orbit art gallery theorem 14 c27 c28",
+      "section": "Zoe Art Gallery"
+    },
+    {
+      "wing": "left",
+      "title": "Session Emblem Artworks: Ruby GEM Medallion, Dual-Ribbon Crest & 4 Studio Crests",
+      "sub": "All 6 missing Session Emblem crests ported to Zoe's Gallery: Living Ruby GEM Medallion, Dual-Ribbon Crest (Teal & Ruby), Obsidian Crimson Cyan, Emerald Amber Copper, Ultraviolet Magenta Gold, and Ivory Cobalt Vermilion",
+      "badge": "GALLERY · EMBLEMS",
+      "href": "index.html#gallery",
+      "keywords": "living-ruby-gem-medallion dual-ribbon-crest obsidian-crimson-cyan emerald-amber-copper ultraviolet-magenta-gold ivory-cobalt-vermilion session emblems gallery",
+      "section": "Zoe Art Gallery"
     }
   ]
 }

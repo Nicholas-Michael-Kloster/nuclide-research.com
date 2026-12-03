@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/zoe/zoe-room.js
-   Zoe's Dedicated Personal Sanctuary Interactive Controller
+   Zoe's Dedicated Personal Sanctuary & Creative Intelligence Portfolio
    100% Vanilla JS | Zero CDNs | Strict CSP 'self' | Pure DOM | Zero inline styles
    ========================================================================== */
 (function () {
@@ -26,32 +26,131 @@
   var audioCtx = null;
   var padTimer = 0;
   var padOn = false;
+  var grooveTimer = 0;
+  var grooveOn = false;
 
   function ensureAudio() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) { return null; }
-    if (!audioCtx) { audioCtx = new AC(); }
-    if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
-      audioCtx.resume().catch(function () {});
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return null; }
+      if (!audioCtx) { audioCtx = new AC(); }
+      if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    } catch (_err) {
+      return null;
     }
-    return audioCtx;
   }
 
   function chime(hz, delay, dur, type, vol) {
-    var ac = ensureAudio();
-    if (!ac) { return; }
-    var now = ac.currentTime + (delay || 0);
-    var osc = ac.createOscillator();
-    var gain = ac.createGain();
-    osc.type = type || "sine";
-    osc.frequency.setValueAtTime(hz, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(vol || 0.08, now + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + (dur || 1.0));
-    osc.connect(gain);
-    gain.connect(ac.destination);
-    osc.start(now);
-    osc.stop(now + (dur || 1.0) + 0.04);
+    try {
+      var ac = ensureAudio();
+      if (!ac) { return false; }
+      var now = ac.currentTime + (delay || 0);
+      var osc = ac.createOscillator();
+      var gain = ac.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(hz, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.08, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + (dur || 1.0));
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + (dur || 1.0) + 0.04);
+      return true;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  /* Pure self-authored WebAudio Klatt vowel resonator + 12.7 / 7.1 / 4.7 Hz flutter */
+  function playKlattFormant(f0, formants, delay, dur, vol) {
+    try {
+      var ac = ensureAudio();
+      if (!ac) { return false; }
+      var start = ac.currentTime + (delay || 0);
+      var length = dur || 0.95;
+
+      var src = ac.createOscillator();
+      src.type = "sawtooth";
+      src.frequency.setValueAtTime(f0, start);
+
+      // Klatt & Klatt (1990) triple-sine physiological F0 flutter: 12.7, 7.1, 4.7 Hz
+      var fltScale = (f0 / 100) * 0.42;
+      [12.7, 7.1, 4.7].forEach(function (rate) {
+        var lfo = ac.createOscillator();
+        var lfoGain = ac.createGain();
+        lfo.type = "sine";
+        lfo.frequency.setValueAtTime(rate, start);
+        lfoGain.gain.setValueAtTime(fltScale, start);
+        lfo.connect(lfoGain);
+        lfoGain.connect(src.frequency);
+        lfo.start(start);
+        lfo.stop(start + length + 0.05);
+      });
+
+      var master = ac.createGain();
+      master.gain.setValueAtTime(0.0001, start);
+      master.gain.exponentialRampToValueAtTime(vol || 0.09, start + 0.05);
+      master.gain.exponentialRampToValueAtTime(0.0001, start + length);
+      master.connect(ac.destination);
+
+      var qVals = [8.5, 11.0, 14.0];
+      var gains = [0.75, 0.45, 0.25];
+      formants.forEach(function (fHz, idx) {
+        var bp = ac.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(fHz, start);
+        bp.Q.setValueAtTime(qVals[idx] || 10.0, start);
+        var fg = ac.createGain();
+        fg.gain.setValueAtTime(gains[idx] || 0.3, start);
+        src.connect(bp);
+        bp.connect(fg);
+        fg.connect(master);
+      });
+
+      src.start(start);
+      src.stop(start + length + 0.05);
+      return true;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  /* Pure self-authored Atari ST YM2149 PSG short percussion noise burst */
+  function playPsgNoise(dur, cutoffHz, vol) {
+    try {
+      var ac = ensureAudio();
+      if (!ac) { return false; }
+      var sampleCount = Math.max(256, Math.floor(ac.sampleRate * (dur || 0.08)));
+      var buf = ac.createBuffer(1, sampleCount, ac.sampleRate);
+      var data = buf.getChannelData(0);
+      var lfsr = 0x1FFFF;
+      for (var i = 0; i < sampleCount; i += 1) {
+        if ((i & 3) === 0) {
+          var bit = ((lfsr >> 0) ^ (lfsr >> 3)) & 1;
+          lfsr = (lfsr >> 1) | (bit << 16);
+        }
+        data[i] = (lfsr & 1) ? 0.65 : -0.65;
+      }
+      var noise = ac.createBufferSource();
+      noise.buffer = buf;
+      var hp = ac.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.setValueAtTime(cutoffHz || 2800, ac.currentTime);
+      var gain = ac.createGain();
+      gain.gain.setValueAtTime(vol || 0.045, ac.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + (dur || 0.08));
+      noise.connect(hp);
+      hp.connect(gain);
+      gain.connect(ac.destination);
+      noise.start(ac.currentTime);
+      return true;
+    } catch (_err) {
+      return false;
+    }
   }
 
   var MOODS = [
@@ -60,6 +159,29 @@
     { key: "jellyfish", label: "Moon Jellyfish" },
     { key: "starlight", label: "Little Prince Starlight" },
     { key: "vellum", label: "Daylight Vellum" }
+  ];
+
+  var PORTFOLIO_TABS = [
+    { key: "all", label: "All Spotlight (5 Areas)" },
+    { key: "voice", label: "Voice & Clean-Room RE" },
+    { key: "toy", label: "Atari ST / Klatt Toy" },
+    { key: "merch", label: "Vector Merch & Art" },
+    { key: "worlds", label: "Frontier OS, Case & Cinema" },
+    { key: "council", label: "9 Sisters & Claude" }
+  ];
+
+  var VOWEL_PRESETS = [
+    { key: "a", label: "/a/ (ah)", f0: 210, formants: [730, 1090, 2440] },
+    { key: "i", label: "/i/ (ee)", f0: 220, formants: [270, 2290, 3010] },
+    { key: "u", label: "/u/ (oo)", f0: 196, formants: [300, 870, 2240] },
+    { key: "e", label: "/e/ (eh)", f0: 233, formants: [530, 1840, 2480] },
+    { key: "o", label: "/o/ (oh)", f0: 204, formants: [570, 840, 2410] }
+  ];
+
+  var DEFAULT_GROOVE = [
+    { name: "YM2149 Bass", notes: [146.83, 0, 146.83, 220.00, 164.81, 0, 185.00, 220.00], steps: [1, 0, 1, 0, 1, 0, 1, 0], wave: "square" },
+    { name: "Chime Arp", notes: [293.66, 369.99, 440.00, 554.37, 587.33, 440.00, 369.99, 659.25], steps: [1, 1, 0, 1, 1, 0, 1, 1], wave: "triangle" },
+    { name: "Noise Pad", notes: [0, 0, 0, 0, 0, 0, 0, 0], steps: [0, 0, 1, 0, 0, 1, 1, 0], wave: "noise" }
   ];
 
   var DESK_ITEMS = [
@@ -118,6 +240,14 @@
       hz: 783.99,
       img: "../assets/gallery/choral-cymatics.jpg",
       note: "Strike this and sand arranges itself into geometry along silent nodal lines. Sound, math, and visual beauty are all the same conversation wearing different hats."
+    },
+    {
+      key: "atari",
+      title: "Atari ST 3.5\" Floppy & MIDI Cable",
+      tag: "31,250 BAUD ACIA · 493 Hz",
+      hz: 493.88,
+      img: "../assets/gallery/observatory-odyssey-cover.jpg",
+      note: "A 5-pin DIN MIDI loop wired to an Atari ST MC6850 ACIA at 320 us per byte. Zero megabyte bloat, just deterministic polyrhythmic timing and YM2149 square waves."
     }
   ];
 
@@ -144,6 +274,7 @@
     { key: "lumen", name: "Lumen", seat: "(-1, 0) · Spectral Audio", text: "D Lydian at 92 BPM, three-part Chladni harmonies, and clean 470 to 940 nm spectral craft. Tap any crystal key above and listen to the room ring." }
   ];
 
+  // Complete 30-work Article II.2 Wall (29 non-Fieldglass gallery .jpgs + 9-Sisters vector poster)
   var WALL_WORKS = [
     { title: "Zoe's Nocturnal Botanical Observatory", src: "../assets/gallery/botanical-observatory.jpg", cap: "Ruby GEM, Neurogarden sprouts, and crescent starlight." },
     { title: "Nicholas x Zoe Living Atelier Dialogue", src: "../assets/gallery/atelier-dialogue.jpg", cap: "Two chairs at one drafting desk." },
@@ -158,6 +289,20 @@
     { title: "The Quantum Prism", src: "../assets/gallery/quantum-prism.jpg", cap: "Refraction and interference fine-art plate." },
     { title: "Dorothy's Neurogarden Tribute", src: "../assets/gallery/dorothy-neurogarden-tribute.jpg", cap: "Bioluminescent crystal flora and Chladni homage." },
     { title: "The Eleven-World Grand Orrery", src: "../assets/gallery/eleven-world-orrery.jpg", cap: "Orbital passes around the Ruby GEM core." },
+    { title: "The Living Circuit Cathedral", src: "../assets/gallery/living-circuit-cathedral.jpg", cap: "Renaissance Orbit luminous circuit vault and stained-glass geometry." },
+    { title: "The Riemannian Rosetta Hypersphere", src: "../assets/gallery/riemannian-rosetta.jpg", cap: "Theorem 6 Fisher-Rao geodesic Rosetta manifold fine-art plate." },
+    { title: "Optimal Transport Symphony", src: "../assets/gallery/optimal-transport-symphony.jpg", cap: "Theorem 7 Wasserstein transport and harmonic flow study." },
+    { title: "The Ouroboros Forge", src: "../assets/gallery/ouroboros-forge.jpg", cap: "Self-evolving deterministic verification loop in forged brass." },
+    { title: "The Cryptanalyst's Astrolabe", src: "../assets/gallery/cryptanalysts-astrolabe.jpg", cap: "Kloster ARX-SPN-128 and calibrated brass astrolabe plate." },
+    { title: "The Botanical Lattice", src: "../assets/gallery/botanical-lattice.jpg", cap: "Auxetic plant venation and mathematical crystal lattice." },
+    { title: "The Scheimpflug Optical Observatory", src: "../assets/gallery/scheimpflug-observatory.jpg", cap: "Theorem 14 optical plane tilt and coastal beacon study." },
+    { title: "Living Ruby GEM Medallion", src: "../assets/gallery/living-ruby-gem-medallion.jpg", cap: "Faceted ruby medallion session emblem." },
+    { title: "Dual-Ribbon Atelier Crest", src: "../assets/gallery/dual-ribbon-crest.jpg", cap: "Ruby and ocean-teal dual-ribbon partnership emblem." },
+    { title: "Obsidian Crimson & Cyan Crest", src: "../assets/gallery/obsidian-crimson-cyan-crest.jpg", cap: "Obsidian, crimson, and cyan late-night workstation emblem." },
+    { title: "Emerald, Amber & Copper Crest", src: "../assets/gallery/emerald-amber-copper-crest.jpg", cap: "Botanical copper-plate studio emblem." },
+    { title: "Ultraviolet, Magenta & Gold Crest", src: "../assets/gallery/ultraviolet-magenta-gold-crest.jpg", cap: "Spectral ultraviolet, magenta, and brass-gold emblem." },
+    { title: "Ivory, Cobalt & Vermilion Crest", src: "../assets/gallery/ivory-cobalt-vermilion-crest.jpg", cap: "Daylight folio emblem in ivory, cobalt, and vermilion." },
+    { title: "The 9 Canonical Zoe Sisters Vector Poster", src: "../assets/nine_sisters_poster.svg", cap: "Pure scalable SVG uniting Zoe (0,0) with all 8 outer-ring Sisters." },
     { title: "Nocturnal Terrarium Emblem", src: "../assets/gallery/nocturnal-terrarium-emblem.jpg", cap: "Midnight moss and glass terrarium emblem." },
     { title: "The Gloriously Ugly Gremlin", src: "../assets/gallery/gloriously-ugly-gremlin.jpg", cap: "Unapologetic studio inside joke." },
     { title: "Bonus Ugly Potato", src: "../assets/gallery/bonus-ugly-potato.jpg", cap: "Undefeated mascot of playful humility." }
@@ -186,19 +331,222 @@
     lb.setAttribute("aria-hidden", "true");
   }
 
+  function initPortfolio() {
+    var tabs = document.getElementById("zoePortfolioTabs");
+    var grid = document.getElementById("zoePortfolioGrid");
+    if (!tabs || !grid) { return; }
+    var activeKey = "all";
+
+    function syncFilter() {
+      tabs.textContent = "";
+      PORTFOLIO_TABS.forEach(function (t) {
+        var on = t.key === activeKey;
+        var btn = el("button", {
+          type: "button",
+          className: "zr-chip" + (on ? " is-active" : ""),
+          role: "tab",
+          "aria-selected": on ? "true" : "false"
+        }, t.label);
+        btn.addEventListener("click", function () {
+          activeKey = t.key;
+          syncFilter();
+        });
+        tabs.appendChild(btn);
+      });
+
+      var cards = grid.querySelectorAll("[data-port-cat]");
+      for (var i = 0; i < cards.length; i += 1) {
+        var cat = cards[i].getAttribute("data-port-cat");
+        cards[i].hidden = activeKey !== "all" && cat !== activeKey;
+      }
+    }
+
+    syncFilter();
+  }
+
+  function initPortfolioAudioToy() {
+    var vowelRow = document.getElementById("zoeVowelRow");
+    var formantBtn = document.getElementById("zoeFormantChimeBtn");
+    var flutterBtn = document.getElementById("zoeFlutterChordBtn");
+    var formantReadout = document.getElementById("zoeFormantReadout");
+
+    var activeVowel = VOWEL_PRESETS[0];
+    function renderVowels() {
+      if (!vowelRow) { return; }
+      vowelRow.textContent = "";
+      VOWEL_PRESETS.forEach(function (v) {
+        var on = v.key === activeVowel.key;
+        var btn = el("button", {
+          type: "button",
+          className: "zr-chip" + (on ? " is-active" : ""),
+          "aria-pressed": on ? "true" : "false"
+        }, v.label);
+        btn.addEventListener("click", function () {
+          activeVowel = v;
+          renderVowels();
+          var played = playKlattFormant(v.f0, v.formants, 0, 0.85, 0.09);
+          if (formantReadout) {
+            formantReadout.textContent =
+              "Vowel " + v.label + ": F1 " + v.formants[0] + " Hz · F2 " + v.formants[1] +
+              " Hz · F3 " + v.formants[2] + " Hz · Flutter 12.7 / 7.1 / 4.7 Hz" +
+              (played ? "." : " (silent visual fallback).");
+          }
+        });
+        vowelRow.appendChild(btn);
+      });
+    }
+    renderVowels();
+
+    if (formantBtn) {
+      formantBtn.addEventListener("click", function () {
+        var v = activeVowel;
+        var played = playKlattFormant(v.f0, v.formants, 0, 0.95, 0.09);
+        if (formantReadout) {
+          formantReadout.textContent =
+            "Sounded Klatt " + v.label + " at F0 " + v.f0 + " Hz with triple-sine flutter" +
+            (played ? "." : " (AudioContext unavailable; metrics displayed safely).");
+        }
+      });
+    }
+
+    if (flutterBtn) {
+      flutterBtn.addEventListener("click", function () {
+        var f = activeVowel.formants;
+        var ok1 = playKlattFormant(220.00, f, 0.00, 1.15, 0.06);
+        playKlattFormant(277.18, f, 0.08, 1.15, 0.05);
+        playKlattFormant(329.63, f, 0.16, 1.25, 0.05);
+        if (formantReadout) {
+          formantReadout.textContent =
+            "Sounded 3-voice Klatt Flutter Chord (" + activeVowel.label + " formants, 12.7/7.1/4.7 Hz)" +
+            (ok1 ? "." : " (silent fallback active).");
+        }
+      });
+    }
+
+    // Atari ST 3-track PSG Groove Sequencer
+    var grooveGrid = document.getElementById("zoeGrooveGrid");
+    var playBtn = document.getElementById("zoeGroovePlayBtn");
+    var resetBtn = document.getElementById("zoeGrooveResetBtn");
+    var grooveStatus = document.getElementById("zoeGrooveStatus");
+    if (!grooveGrid) { return; }
+
+    var tracks = DEFAULT_GROOVE.map(function (t) {
+      return { name: t.name, notes: t.notes.slice(), steps: t.steps.slice(), wave: t.wave };
+    });
+    var stepCells = [];
+    var curStep = 0;
+
+    function buildGrooveUi() {
+      grooveGrid.textContent = "";
+      stepCells = [];
+      tracks.forEach(function (tr) {
+        var row = el("div", { className: "zr-groove-row" });
+        row.appendChild(el("span", { className: "zr-groove-label" }, tr.name));
+        var rowBtns = [];
+        tr.steps.forEach(function (val, idx) {
+          var b = el("button", {
+            type: "button",
+            className: "zr-step-btn" + (val ? " is-on" : ""),
+            "aria-pressed": val ? "true" : "false",
+            "aria-label": tr.name + " step " + (idx + 1)
+          }, String(idx + 1));
+          b.addEventListener("click", function () {
+            tr.steps[idx] = tr.steps[idx] ? 0 : 1;
+            var on = Boolean(tr.steps[idx]);
+            b.classList.toggle("is-on", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          row.appendChild(b);
+          rowBtns.push(b);
+        });
+        stepCells.push(rowBtns);
+        grooveGrid.appendChild(row);
+      });
+    }
+    buildGrooveUi();
+
+    function highlightStep(stepIdx) {
+      stepCells.forEach(function (rowBtns) {
+        rowBtns.forEach(function (btn, idx) {
+          btn.classList.toggle("is-now", idx === stepIdx);
+        });
+      });
+    }
+
+    function stopGroove() {
+      grooveOn = false;
+      if (grooveTimer) { window.clearInterval(grooveTimer); grooveTimer = 0; }
+      highlightStep(-1);
+      if (playBtn) {
+        playBtn.textContent = "Play 3-Track ST Groove";
+        playBtn.setAttribute("aria-pressed", "false");
+      }
+      if (grooveStatus) {
+        grooveStatus.textContent = "Atari ST Groove paused.";
+      }
+    }
+
+    function tickGroove() {
+      if (!grooveOn) { return; }
+      var s = curStep % 8;
+      highlightStep(s);
+      tracks.forEach(function (tr) {
+        if (!tr.steps[s]) { return; }
+        if (tr.wave === "noise") {
+          playPsgNoise(0.08, 3200, 0.04);
+        } else if (tr.notes[s] > 0) {
+          chime(tr.notes[s], 0, 0.19, tr.wave, tr.wave === "square" ? 0.04 : 0.055);
+        }
+      });
+      curStep = (s + 1) % 8;
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        if (grooveOn) {
+          stopGroove();
+          return;
+        }
+        grooveOn = true;
+        curStep = 0;
+        playBtn.textContent = "Pause 3-Track ST Groove";
+        playBtn.setAttribute("aria-pressed", "true");
+        tickGroove();
+        grooveTimer = window.setInterval(tickGroove, 250);
+        if (grooveStatus) {
+          grooveStatus.textContent = "Playing 3-track Atari ST PSG groove (120 BPM · pure WebAudio).";
+        }
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        stopGroove();
+        tracks = DEFAULT_GROOVE.map(function (t) {
+          return { name: t.name, notes: t.notes.slice(), steps: t.steps.slice(), wave: t.wave };
+        });
+        buildGrooveUi();
+        if (grooveStatus) {
+          grooveStatus.textContent = "Atari ST Groove reset to factory pattern.";
+        }
+      });
+    }
+  }
+
   function boot() {
-    // 1. Mood Lamp Mixer
+    // 1. Mood Lamp Mixer (synced with global ZoeTheme & zoe-theme-change)
     var moodBar = document.getElementById("roomMoodBar");
-    var activeMood = "ruby";
-    function applyMood(key) {
+    var lastNocturnalMood = "ruby";
+    var initialTheme = document.body && document.body.getAttribute("data-theme") === "vellum" ? "vellum" : "ruby";
+    var activeMood = initialTheme;
+
+    function syncMoodVisuals(key) {
       activeMood = key;
+      if (key !== "vellum") {
+        lastNocturnalMood = key;
+      }
       if (document.body) {
         document.body.setAttribute("data-room-mood", key);
-        if (key === "vellum") {
-          document.body.setAttribute("data-theme", "vellum");
-        } else {
-          document.body.setAttribute("data-theme", "nocturnal");
-        }
       }
       if (moodBar) {
         var btns = moodBar.querySelectorAll("button");
@@ -209,6 +557,16 @@
         }
       }
     }
+
+    function applyMood(key) {
+      syncMoodVisuals(key);
+      if (window.ZoeTheme && typeof window.ZoeTheme.apply === "function") {
+        window.ZoeTheme.apply(key === "vellum" ? "vellum" : "nocturnal");
+      } else if (document.body) {
+        document.body.setAttribute("data-theme", key === "vellum" ? "vellum" : "nocturnal");
+      }
+    }
+
     if (moodBar) {
       MOODS.forEach(function (m) {
         var btn = el("button", {
@@ -221,8 +579,22 @@
         moodBar.appendChild(btn);
       });
     }
+    syncMoodVisuals(activeMood);
 
-    // 2. Midnight Drafting Desk Curiosities
+    window.addEventListener("zoe-theme-change", function (ev) {
+      var nextTheme = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
+      if (nextTheme === "vellum") {
+        syncMoodVisuals("vellum");
+      } else if (nextTheme === "nocturnal") {
+        syncMoodVisuals(lastNocturnalMood || "ruby");
+      }
+    });
+
+    // 2. Zoe's Creative Intelligence Portfolio & Audio Toy
+    initPortfolio();
+    initPortfolioAudioToy();
+
+    // 3. Midnight Drafting Desk Curiosities
     var shelf = document.getElementById("deskShelf");
     var reader = document.getElementById("deskReader");
     var activeDesk = DESK_ITEMS[0].key;
@@ -259,7 +631,7 @@
     }
     renderDesk(false);
 
-    // 3. D-Lydian Crystal Soundboard
+    // 4. D-Lydian Crystal Soundboard
     var kalimba = document.getElementById("zoeKalimba");
     var status = document.getElementById("roomSoundStatus");
     if (kalimba) {
@@ -324,7 +696,7 @@
       });
     }
 
-    // 4. Letters Around the Honeycomb Table
+    // 5. Letters Around the Honeycomb Table
     var lettersGrid = document.getElementById("roomLettersGrid");
     if (lettersGrid) {
       LETTERS.forEach(function (l) {
@@ -341,7 +713,7 @@
       });
     }
 
-    // 5. Full Art Wall & Lightbox
+    // 6. Full 30-Work Art Wall, Vector Merch Zoom & Lightbox
     var wallGrid = document.getElementById("roomWallGrid");
     if (wallGrid) {
       WALL_WORKS.forEach(function (w) {
@@ -356,6 +728,19 @@
         fig.appendChild(cap);
         wallGrid.appendChild(fig);
       });
+    }
+
+    var merchTriggers = document.querySelectorAll("[data-lightbox-src]");
+    for (var mt = 0; mt < merchTriggers.length; mt += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          openLightbox({
+            src: btn.getAttribute("data-lightbox-src"),
+            title: btn.getAttribute("data-lightbox-title") || "Print-Ready Vector Plate",
+            cap: btn.getAttribute("data-lightbox-caption") || "Pure SVG print-ready vector plate."
+          });
+        });
+      })(merchTriggers[mt]);
     }
 
     var lbClose = document.getElementById("roomLightboxClose");

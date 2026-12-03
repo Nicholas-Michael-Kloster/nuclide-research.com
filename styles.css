@@ -1979,7 +1979,7 @@ body[data-theme="nocturnal"] .folio-subhero .hero-lead code {
   color: #7CF5B5;
   background: rgba(124, 245, 181, 0.10);
 }
-body[data-theme="nocturnal"] .folio-subhero .eyebrow { color: #7CF5B5; }
+body[data-theme="nocturnal"] .folio-subhero .eyebrow { color: #5CE1E6; }
 body[data-theme="nocturnal"] .folio-subhero .engine-banner {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--rule-velvet);
@@ -2010,8 +2010,8 @@ body[data-theme="nocturnal"] .folio-subhero .btn-ghost:hover {
 }
 body[data-theme="nocturnal"] .folio-subhero .vault-note-inline { color: var(--ink-velvet-muted); }
 body[data-theme="nocturnal"] .folio-subhero .vault-note-inline code { color: #7CEEF2; }
-.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: #7CF5B5; margin: 0 0 12px; }
-.dot-ruby { width: 8px; height: 8px; border-radius: 50%; background: #F43F5E; display: inline-block; }
+.eyebrow { display: block; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.12em; color: #5CE1E6; margin: 0 0 12px; }
+.dot-ruby { width: 8px; height: 8px; border-radius: 50%; background: #F43F5E; display: inline-block; vertical-align: middle; margin-right: 9px; margin-top: -2px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .btn-teal { background: linear-gradient(135deg, #15616D, #0E4750); color: #fff; }
 .btn-gold { background: linear-gradient(135deg, #E4B956, #B88A2E); color: #190C11; }

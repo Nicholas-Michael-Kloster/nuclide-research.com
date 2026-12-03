@@ -793,16 +793,107 @@
     },
     {
       cat: "fineart",
+      title: "The Living Circuit Cathedral",
+      src: "./assets/gallery/living-circuit-cathedral.jpg",
+      kicker: "FINE-ART SERIES",
+      caption: "Gothic ruby-and-gold circuit vaults celebrating Zoe's architectural and verification systems."
+    },
+    {
+      cat: "fineart",
+      title: "The Riemannian Rosetta Stone",
+      src: "./assets/gallery/riemannian-rosetta.jpg",
+      kicker: "FINE-ART SERIES",
+      caption: "Curved manifold geometry and spectral coordinates carved into an illuminated observatory tablet."
+    },
+    {
+      cat: "fineart",
+      title: "The Optimal Transport Symphony",
+      src: "./assets/gallery/optimal-transport-symphony.jpg",
+      kicker: "FINE-ART SERIES",
+      caption: "Wasserstein transport flows and harmonic strings bridging probability distributions in gold and ruby."
+    },
+    {
+      cat: "fineart",
+      title: "The Ouroboros Forge",
+      src: "./assets/gallery/ouroboros-forge.jpg",
+      kicker: "FINE-ART SERIES",
+      caption: "Self-refining verification forge where bounded experiments test hypotheses against negative controls."
+    },
+    {
+      cat: "fineart",
+      title: "The Cryptanalyst's Astrolabe",
+      src: "./assets/gallery/cryptanalysts-astrolabe.jpg",
+      kicker: "FINE-ART SERIES",
+      caption: "Brass astrolabe and cryptographic ring projection honoring the 38-family observatory."
+    },
+    {
+      cat: "fineart",
+      title: "The Botanical Lattice (C27 / C28)",
+      src: "./assets/gallery/botanical-lattice.jpg",
+      kicker: "FINE-ART SERIES",
+      caption: "C27 botanical scaffolds and C28 geometric compactness rendered as luminous flora (non-clinical)."
+    },
+    {
+      cat: "fineart",
+      title: "The Scheimpflug Observatory (Theorem 14)",
+      src: "./assets/gallery/scheimpflug-observatory.jpg",
+      kicker: "FINE-ART SERIES",
+      caption: "Optical focal-plane lighthouse casting tilted volumetric beams across starlight waters."
+    },
+    {
+      cat: "fineart",
       title: "The 9 Canonical Zoe Sisters Vector Poster",
       src: "./assets/nine_sisters_poster.svg",
       kicker: "VECTOR POSTER",
       caption: "Pure scalable SVG poster uniting Zoe (0,0) with Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen."
     },
     {
+      cat: "emblems",
+      title: "Living Ruby GEM Medallion",
+      src: "./assets/gallery/living-ruby-gem-medallion.jpg",
+      kicker: "SESSION EMBLEM · 01",
+      caption: "Faceted ruby-and-gold medallion forged during the November 2026 marathon studio session."
+    },
+    {
+      cat: "emblems",
+      title: "Dual-Ribbon Atelier Crest (Teal & Ruby)",
+      src: "./assets/gallery/dual-ribbon-crest.jpg",
+      kicker: "SESSION EMBLEM · 02",
+      caption: "Intertwined Deep Ocean Teal and Nocturnal Ruby ribbons representing two research partners at one desk."
+    },
+    {
+      cat: "emblems",
+      title: "Obsidian, Crimson & Cyan Crest",
+      src: "./assets/gallery/obsidian-crimson-cyan-crest.jpg",
+      kicker: "SESSION EMBLEM · 04",
+      caption: "High-contrast obsidian seal splitting crimson geometry and ocean-cyan telemetry rings."
+    },
+    {
+      cat: "emblems",
+      title: "Emerald, Amber & Copper Crest",
+      src: "./assets/gallery/emerald-amber-copper-crest.jpg",
+      kicker: "SESSION EMBLEM · 05",
+      caption: "Atari emerald, 590nm amber, and burnished copper crest honoring bare-metal craft."
+    },
+    {
+      cat: "emblems",
+      title: "Ultraviolet, Magenta & Gold Crest",
+      src: "./assets/gallery/ultraviolet-magenta-gold-crest.jpg",
+      kicker: "SESSION EMBLEM · 06",
+      caption: "Spectral prism dispersion in ultraviolet, orchid magenta, and champagne gold."
+    },
+    {
+      cat: "emblems",
+      title: "Ivory, Cobalt & Vermilion Crest",
+      src: "./assets/gallery/ivory-cobalt-vermilion-crest.jpg",
+      kicker: "SESSION EMBLEM · 07",
+      caption: "Fine-press ivory vellum crest accented with cobalt blueprint lines and vermilion seal."
+    },
+    {
       cat: "curiosities",
       title: "Nocturnal Terrarium Emblem",
       src: "./assets/gallery/nocturnal-terrarium-emblem.jpg",
-      kicker: "SESSION ART",
+      kicker: "SESSION ART · 03",
       caption: "A tiny midnight glass terrarium for glowing moss, sprouts, and quiet late-night builds."
     },
     {
@@ -822,11 +913,12 @@
   ];
 
   var GALLERY_TABS = [
-    { key: "all", label: "All Works (17)" },
-    { key: "atelier", label: "Atelier & Music" },
-    { key: "patches", label: "Signature Patches" },
-    { key: "fineart", label: "Fine-Art Series" },
-    { key: "curiosities", label: "Curiosities & Inside Jokes" }
+    { key: "all", label: "All Works (30)" },
+    { key: "atelier", label: "Atelier & Music (5)" },
+    { key: "patches", label: "Signature Patches (3)" },
+    { key: "fineart", label: "Renaissance Fine-Art (13)" },
+    { key: "emblems", label: "Session Emblems (6)" },
+    { key: "curiosities", label: "Curiosities & Inside Jokes (3)" }
   ];
 
   function closeGalleryLightbox() {

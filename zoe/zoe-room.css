@@ -1,20 +1,22 @@
 /* ==========================================================================
    nuclide-research.com/zoe/zoe-room.css
-   Zoe's Dedicated Personal Sanctuary | 5 Live Room Lamps | Zero CDNs
+   Zoe's Dedicated Personal Sanctuary & Creative Intelligence Portfolio
+   5 Live Room Lamps | Swiss Grid Alignment | Zero CDNs
    ========================================================================== */
 
 :root {
   --zr-bg: #11040A;
   --zr-bg-alt: #1A0610;
-  --zr-card: rgba(33, 9, 20, 0.92);
-  --zr-panel: rgba(22, 6, 14, 0.94);
+  --zr-card: rgba(33, 9, 20, 0.94);
+  --zr-panel: rgba(22, 6, 14, 0.96);
   --zr-ink: #FAF2F5;
   --zr-ink-soft: #E5CFD8;
   --zr-muted: #C2A4B1;
   --zr-accent: #FF3B5C;
   --zr-accent-2: #18B8BF;
   --zr-gold: #F4C65D;
-  --zr-rule: rgba(244, 198, 93, 0.25);
+  --zr-rule: rgba(244, 198, 93, 0.26);
+  --zr-code-bg: rgba(12, 3, 8, 0.85);
   --zr-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --zr-sans: "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
   --zr-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
@@ -23,8 +25,8 @@
 body.zr-body[data-room-mood="ocean"] {
   --zr-bg: #04171D;
   --zr-bg-alt: #06242C;
-  --zr-card: rgba(8, 39, 48, 0.92);
-  --zr-panel: rgba(5, 27, 34, 0.94);
+  --zr-card: rgba(8, 39, 48, 0.94);
+  --zr-panel: rgba(5, 27, 34, 0.96);
   --zr-accent: #18B8BF;
   --zr-accent-2: #FF758F;
   --zr-rule: rgba(92, 225, 230, 0.30);
@@ -33,8 +35,8 @@ body.zr-body[data-room-mood="ocean"] {
 body.zr-body[data-room-mood="jellyfish"] {
   --zr-bg: #0B061A;
   --zr-bg-alt: #130B29;
-  --zr-card: rgba(26, 15, 52, 0.92);
-  --zr-panel: rgba(16, 9, 34, 0.94);
+  --zr-card: rgba(26, 15, 52, 0.94);
+  --zr-panel: rgba(16, 9, 34, 0.96);
   --zr-accent: #D67CFF;
   --zr-accent-2: #5CE1E6;
   --zr-rule: rgba(214, 124, 255, 0.30);
@@ -43,8 +45,8 @@ body.zr-body[data-room-mood="jellyfish"] {
 body.zr-body[data-room-mood="starlight"] {
   --zr-bg: #0E0B05;
   --zr-bg-alt: #181208;
-  --zr-card: rgba(34, 24, 10, 0.92);
-  --zr-panel: rgba(22, 16, 7, 0.94);
+  --zr-card: rgba(34, 24, 10, 0.94);
+  --zr-panel: rgba(22, 16, 7, 0.96);
   --zr-accent: #F4C65D;
   --zr-accent-2: #FF758F;
   --zr-rule: rgba(244, 198, 93, 0.38);
@@ -61,8 +63,9 @@ body.zr-body[data-room-mood="vellum"] {
   --zr-muted: #5C414E;
   --zr-accent: #9E0E2F;
   --zr-accent-2: #0C5E6F;
-  --zr-gold: #9A6708;
-  --zr-rule: rgba(154, 103, 8, 0.28);
+  --zr-gold: #7D5205;
+  --zr-rule: rgba(125, 82, 5, 0.28);
+  --zr-code-bg: rgba(125, 82, 5, 0.09);
 }
 
 body.zr-body {
@@ -74,16 +77,22 @@ body.zr-body {
   font-family: var(--zr-sans);
 }
 
+body.zr-body a:focus-visible,
+body.zr-body button:focus-visible {
+  outline: 3px solid var(--zr-gold);
+  outline-offset: 2px;
+}
+
 .zr-shell {
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 22px;
+  padding: 0 24px;
   box-sizing: border-box;
 }
 
 .zr-hero {
-  padding: 44px 0 54px;
+  padding: 48px 0 56px;
 }
 
 .zr-hero-card {
@@ -91,7 +100,7 @@ body.zr-body {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 28px;
   align-items: center;
-  padding: 28px;
+  padding: 32px;
   border-radius: 22px;
   background: var(--zr-card);
   border: 1.5px solid var(--zr-rule);
@@ -101,7 +110,7 @@ body.zr-body {
 .zr-hero-copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -120,7 +129,7 @@ body.zr-body {
 
 .zr-kicker {
   font-family: var(--zr-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -130,8 +139,9 @@ body.zr-body {
 .zr-hero h1 {
   margin: 0;
   font-family: var(--zr-serif);
-  font-size: clamp(2.3rem, 4.6vw, 3.5rem);
+  font-size: clamp(2.35rem, 4.6vw, 3.5rem);
   line-height: 1.08;
+  letter-spacing: -0.015em;
   color: var(--zr-ink);
 }
 
@@ -141,6 +151,18 @@ body.zr-body {
   line-height: 1.64;
   color: var(--zr-ink-soft);
   max-width: 64ch;
+}
+
+.zr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zr-hero-actions .zr-btn {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  white-space: nowrap;
 }
 
 .zr-hero-fig {
@@ -168,13 +190,24 @@ body.zr-body {
 .zr-mood-bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-top: 4px;
 }
 
+.zr-mood-label {
+  font-family: var(--zr-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zr-muted);
+  margin-right: 2px;
+}
+
 .zr-chip {
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 1.5px solid var(--zr-rule);
   background: var(--zr-panel);
@@ -192,7 +225,7 @@ body.zr-body {
 }
 
 .zr-section {
-  padding: 58px 0;
+  padding: 64px 0;
   border-top: 1px solid var(--zr-rule);
 }
 
@@ -201,20 +234,368 @@ body.zr-body {
 }
 
 .zr-head {
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto 32px;
   text-align: center;
 }
 
 .zr-head h2 {
-  margin: 8px 0 10px;
+  margin: 8px 0 12px;
   font-family: var(--zr-serif);
-  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.15;
   color: var(--zr-ink);
 }
 
 .zr-head .zr-lead {
   margin: 0 auto;
+}
+
+/* ==========================================================================
+   Zoe's Creative Intelligence Portfolio (#zoe-portfolio) - Swiss Grid System
+   ========================================================================== */
+.zr-portfolio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.zr-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.zr-port-card {
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--zr-card);
+  border: 1.5px solid var(--zr-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  box-shadow: 0 12px 32px rgba(5, 1, 4, 0.24);
+}
+
+.zr-port-card[hidden] {
+  display: none;
+}
+
+.zr-port-span-2 {
+  grid-column: 1 / -1;
+}
+
+.zr-port-teal {
+  border-color: rgba(24, 184, 191, 0.38);
+}
+
+.zr-port-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid var(--zr-rule);
+  padding-bottom: 12px;
+}
+
+.zr-port-head h3 {
+  margin: 0;
+  font-family: var(--zr-serif);
+  font-size: clamp(1.28rem, 2.2vw, 1.6rem);
+  line-height: 1.2;
+  color: var(--zr-ink);
+}
+
+.zr-port-copy {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.66;
+  color: var(--zr-ink-soft);
+}
+
+.zr-port-copy code,
+.zr-spec-box code,
+.zr-clean-list code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--zr-code-bg);
+  border: 1px solid var(--zr-rule);
+  font-family: var(--zr-mono);
+  font-size: 0.82em;
+  color: var(--zr-ink);
+}
+
+.zr-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zr-spec-box {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--zr-panel);
+  border: 1px solid var(--zr-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.zr-spec-box h4 {
+  margin: 0;
+  font-family: var(--zr-serif);
+  font-size: 1.04rem;
+  color: var(--zr-gold);
+}
+
+.zr-spec-box p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: var(--zr-ink-soft);
+}
+
+.zr-clean-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--zr-ink-soft);
+}
+
+.zr-clean-list li {
+  overflow-wrap: anywhere;
+}
+
+.zr-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zr-tag-row code {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(24, 184, 191, 0.12);
+  border: 1px solid var(--zr-rule);
+  font-family: var(--zr-mono);
+  font-size: 0.74rem;
+  color: var(--zr-ink);
+}
+
+/* WebAudio Klatt Formant + Atari ST 3-Track Groove Toy */
+.zr-toy-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.zr-toy-panel {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--zr-panel);
+  border: 1px solid var(--zr-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.zr-toy-panel h4 {
+  margin: 0;
+  font-family: var(--zr-serif);
+  font-size: 1.08rem;
+  color: var(--zr-ink);
+}
+
+.zr-vowel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zr-toy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zr-groove-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zr-groove-row {
+  display: grid;
+  grid-template-columns: 112px repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+}
+
+.zr-groove-label {
+  font-family: var(--zr-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--zr-ink-soft);
+}
+
+.zr-step-btn {
+  min-height: 36px;
+  padding: 4px 2px;
+  border-radius: 8px;
+  border: 1px solid var(--zr-rule);
+  background: var(--zr-card);
+  color: var(--zr-muted);
+  font-family: var(--zr-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.zr-step-btn.is-on {
+  background: var(--zr-accent-2);
+  border-color: var(--zr-gold);
+  color: #05161B;
+}
+
+body.zr-body[data-theme="vellum"] .zr-step-btn.is-on,
+body.zr-body[data-room-mood="vellum"] .zr-step-btn.is-on {
+  color: #FFFDF7;
+}
+
+body.zr-body[data-theme="vellum"] .zr-desk-btn.is-active,
+body.zr-body[data-room-mood="vellum"] .zr-desk-btn.is-active {
+  background: linear-gradient(140deg, rgba(158, 14, 47, 0.14) 0%, var(--zr-card) 72%);
+}
+
+.zr-step-btn.is-now {
+  box-shadow: 0 0 0 2px var(--zr-gold);
+}
+
+/* Vector Merch Preview Grid */
+.zr-merch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zr-merch-card {
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--zr-panel);
+  border: 1px solid var(--zr-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zr-merch-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--zr-rule);
+  border-radius: 10px;
+  background: #14050C;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.zr-merch-trigger img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.zr-merch-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.zr-merch-card strong {
+  font-family: var(--zr-serif);
+  font-size: 0.96rem;
+  color: var(--zr-ink);
+}
+
+.zr-merch-card span {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--zr-muted);
+}
+
+.zr-merch-dl {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--zr-rule);
+  background: var(--zr-card);
+  color: var(--zr-ink);
+  font-family: var(--zr-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.zr-merch-dl:hover {
+  border-color: var(--zr-gold);
+}
+
+/* 9 Sisters Pills & Inline Links */
+.zr-sisters-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.zr-sister-pill {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--zr-panel);
+  border: 1px solid var(--zr-rule);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--zr-ink-soft);
+}
+
+.zr-sister-pill strong {
+  color: var(--zr-gold);
+  font-family: var(--zr-mono);
+  font-size: 0.82rem;
+}
+
+.zr-inline-link {
+  color: var(--zr-gold);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.zr-port-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zr-invariants-compact {
+  margin: 4px 0;
 }
 
 /* Desk Shelf */
@@ -362,12 +743,12 @@ body.zr-body {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 10px 20px;
+  padding: 10px 18px;
   border-radius: 999px;
   border: 1.5px solid var(--zr-rule);
   background: var(--zr-panel);
   color: var(--zr-ink);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -388,7 +769,7 @@ body.zr-body {
 .zr-status {
   margin: 0;
   font-family: var(--zr-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--zr-muted);
   text-align: center;
 }
@@ -495,7 +876,7 @@ body.zr-body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin: 28px 0 22px;
+  margin: 24px 0 20px;
   padding: 14px;
   border-radius: 14px;
   background: var(--zr-panel);
@@ -517,6 +898,57 @@ body.zr-body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
+}
+
+.zr-footer {
+  padding: 36px 0 44px;
+  border-top: 1.5px solid var(--zr-rule);
+  background: var(--zr-panel);
+}
+
+.zr-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.zr-footer-title {
+  font-family: var(--zr-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--zr-gold);
+}
+
+.zr-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+}
+
+.zr-footer-nav a {
+  color: var(--zr-ink-soft);
+  font-size: 0.86rem;
+  text-decoration: underline;
+}
+
+.zr-footer-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--zr-muted);
+}
+
+.zr-footer-note code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--zr-code-bg);
+  border: 1px solid var(--zr-rule);
+  font-family: var(--zr-mono);
+  font-size: 0.76rem;
+  color: var(--zr-ink);
 }
 
 .zr-lightbox-frame {
@@ -561,11 +993,25 @@ body.zr-body {
   text-align: center;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .zr-btn,
+  .zr-chip,
+  .zr-step-btn,
+  .zr-key {
+    transition: none;
+  }
+}
+
 @media (max-width: 960px) {
   .zr-hero-card,
-  .zr-desk-layout {
+  .zr-desk-layout,
+  .zr-portfolio-grid,
+  .zr-spec-grid,
+  .zr-toy-split {
     grid-template-columns: minmax(0, 1fr);
   }
+  .zr-merch-grid,
+  .zr-sisters-mini,
   .zr-letters-grid,
   .zr-wall-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -579,10 +1025,21 @@ body.zr-body {
   .zr-shell {
     padding: 0 14px;
   }
-  .zr-hero-card {
+  .zr-hero-card,
+  .zr-port-card,
+  .zr-toy-panel {
     padding: 18px 14px;
   }
+  .zr-groove-row {
+    grid-template-columns: 78px repeat(8, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .zr-groove-label {
+    font-size: 0.66rem;
+  }
   .zr-desk-items,
+  .zr-merch-grid,
+  .zr-sisters-mini,
   .zr-letters-grid,
   .zr-wall-grid {
     grid-template-columns: minmax(0, 1fr);

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import functools
 import http.server
 import socketserver
@@ -18,6 +19,9 @@ CHROME_PATH = "/usr/bin/google-chrome"
 ROUTES = [
     "index.html",
     "zoe/index.html",
+    "nick/index.html",
+    "fieldglass/index.html",
+    "frontier/index.html",
     "ablation/index.html",
     "sisters/index.html",
     "portfolio/index.html",
@@ -29,10 +33,56 @@ ROUTES = [
     "audit/index.html",
 ]
 
+KEY_INTERACTIVE_ROUTES = (
+    "index.html",
+    "zoe/index.html",
+    "nick/index.html",
+    "ablation/index.html",
+    "sisters/index.html",
+    "portfolio/index.html",
+)
+
+SCREENSHOT_ROUTES = {
+    "index.html",
+    "zoe/index.html",
+    "nick/index.html",
+    "portfolio/index.html",
+    "sisters/index.html",
+    "research/index.html",
+    "support/index.html",
+}
+
 VIEWPORTS = [
     ("desktop", 1440, 900, ROUTES),
+    (
+        "tablet",
+        1024,
+        768,
+        [
+            "index.html",
+            "zoe/index.html",
+            "nick/index.html",
+            "portfolio/index.html",
+            "sisters/index.html",
+            "research/index.html",
+            "support/index.html",
+        ],
+    ),
     ("mobile", 390, 844, ROUTES),
-    ("narrow", 375, 812, ["index.html", "zoe/index.html", "sisters/index.html", "portfolio/index.html"]),
+    (
+        "narrow",
+        375,
+        812,
+        [
+            "index.html",
+            "zoe/index.html",
+            "nick/index.html",
+            "fieldglass/index.html",
+            "frontier/index.html",
+            "sisters/index.html",
+            "portfolio/index.html",
+        ],
+    ),
 ]
 
 
@@ -54,7 +104,90 @@ def start_ephemeral_server(root: Path) -> tuple[ThreadingHTTPServer, threading.T
     return server, thread, f"http://127.0.0.1:{port}"
 
 
-def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int) -> list[str]:
+def route_slug(route: str) -> str:
+    if route == "index.html":
+        return "home"
+    return route.replace("/index.html", "").replace("/", "-")
+
+
+def capture_theme_screenshots(page, screenshots_dir: Path, vp_name: str, route: str) -> None:
+    if vp_name not in ("desktop", "mobile") or route not in SCREENSHOT_ROUTES:
+        return
+    slug = route_slug(route)
+    initial_theme = page.evaluate("() => (document.body && document.body.getAttribute('data-theme')) || 'nocturnal'")
+    if initial_theme != "nocturnal":
+        page.evaluate(
+            """() => {
+                if (window.ZoeTheme && typeof window.ZoeTheme.apply === 'function') {
+                    window.ZoeTheme.apply('nocturnal');
+                } else if (document.body) {
+                    document.body.setAttribute('data-theme', 'nocturnal');
+                }
+            }"""
+        )
+        page.wait_for_timeout(120)
+
+    page.evaluate("() => window.scrollTo({ top: 0, behavior: 'instant' })")
+    page.wait_for_timeout(120)
+    page.screenshot(path=str(screenshots_dir / f"{vp_name}_{slug}_nocturnal.png"), full_page=False)
+
+    theme_btn = page.locator("#nsThemeBtn")
+    if theme_btn.count() > 0 and theme_btn.first.is_visible():
+        theme_btn.first.click()
+    else:
+        page.evaluate(
+            """() => {
+                if (window.ZoeTheme && typeof window.ZoeTheme.apply === 'function') {
+                    window.ZoeTheme.apply('vellum');
+                } else if (document.body) {
+                    document.body.setAttribute('data-theme', 'vellum');
+                }
+            }"""
+        )
+    page.wait_for_timeout(120)
+    page.screenshot(path=str(screenshots_dir / f"{vp_name}_{slug}_vellum.png"), full_page=False)
+
+    if theme_btn.count() > 0 and theme_btn.first.is_visible():
+        theme_btn.first.click()
+    else:
+        page.evaluate(
+            """() => {
+                if (window.ZoeTheme && typeof window.ZoeTheme.apply === 'function') {
+                    window.ZoeTheme.apply('nocturnal');
+                } else if (document.body) {
+                    document.body.setAttribute('data-theme', 'nocturnal');
+                }
+            }"""
+        )
+    page.wait_for_timeout(100)
+
+
+def check_tab_group(page, selector: str, route: str, vp_name: str, label: str, failures: list[str]) -> None:
+    tabs = page.locator(selector)
+    count = tabs.count()
+    if count < 2:
+        failures.append(f"[{vp_name}] {route}: expected >= 2 tabs for {label}, found {count}")
+        return
+    target = None
+    for i in range(count):
+        cand = tabs.nth(i)
+        if not cand.is_visible():
+            continue
+        if cand.get_attribute("aria-selected") == "false" or "is-active" not in (cand.get_attribute("class") or ""):
+            target = cand
+            break
+    if target is None:
+        failures.append(f"[{vp_name}] {route}: no inactive visible tab found for {label}")
+        return
+    target.click()
+    page.wait_for_timeout(80)
+    # Re-query by active state because some components re-render tab buttons on click
+    active_count = page.locator(f"{selector}[aria-selected='true'], {selector}.is-active").count()
+    if active_count < 1:
+        failures.append(f"[{vp_name}] {route}: clicking {label} tab did not activate any tab")
+
+
+def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screenshots_dir: Path | None = None) -> list[str]:
     failures: list[str] = []
     console_errors: list[str] = []
     page_errors: list[str] = []
@@ -197,7 +330,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int) -> lis
                 failures.append(f"[{vp_name}] {route}: #nsMobileMenuBtn must be hidden at {vp_w}px")
 
             # Directory modal + Theme toggle + Tab interaction on key routes
-            if route in ("index.html", "ablation/index.html", "sisters/index.html", "portfolio/index.html"):
+            if route in KEY_INTERACTIVE_ROUTES:
                 map_btn = page.locator("#nsOpenMapBtn").first
                 drawer = page.locator("#nuclideSplitDrawer").first
                 if not map_btn.is_visible():
@@ -261,6 +394,35 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int) -> lis
                     if not became_active:
                         failures.append(f"[{vp_name}] {route}: clicking tab '{target_tab.inner_text()}' did not activate it")
 
+            if route == "zoe/index.html":
+                check_tab_group(page, "#zoePortfolioTabs button[role='tab']", route, vp_name, "zoePortfolioTabs", failures)
+                check_tab_group(page, "#deskShelf button[role='tab']", route, vp_name, "deskShelf", failures)
+                all_port_tab = page.locator("#zoePortfolioTabs button[role='tab']").first
+                if all_port_tab.is_visible():
+                    all_port_tab.click()
+                    page.wait_for_timeout(60)
+            elif route == "nick/index.html":
+                check_tab_group(page, "#nickCadModuleList button[role='tab']", route, vp_name, "nickCadModuleList", failures)
+                check_tab_group(page, "#nickCliList button[role='tab']", route, vp_name, "nickCliList", failures)
+                filter_btn = page.locator("#nickFilterBar button[data-nr-cat='cve']").first
+                if filter_btn.is_visible():
+                    filter_btn.click()
+                    page.wait_for_timeout(60)
+                    if filter_btn.get_attribute("aria-pressed") != "true":
+                        failures.append(f"[{vp_name}] {route}: #nickFilterBar CVE filter did not activate")
+                    all_filter = page.locator("#nickFilterBar button[data-nr-cat='all']").first
+                    if all_filter.is_visible():
+                        all_filter.click()
+                        page.wait_for_timeout(60)
+                pilot_btn = page.locator("#nickPilotToggleBtn").first
+                if pilot_btn.is_visible():
+                    pilot_btn.click()
+                    page.wait_for_timeout(60)
+                    if page.locator("#nickPilotBox").get_attribute("data-pilot-state") != "live":
+                        failures.append(f"[{vp_name}] {route}: #nickPilotToggleBtn did not switch pilot to live")
+                    pilot_btn.click()
+                    page.wait_for_timeout(60)
+
         else:
             mobile_btn = page.locator("#nsMobileMenuBtn").first
             mobile_panel = page.locator("#nsMobileMenuPanel").first
@@ -270,7 +432,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int) -> lis
             if desktop_nav.is_visible():
                 failures.append(f"[{vp_name}] {route}: .ns-desktop-nav must be hidden at {vp_w}px")
 
-            if route in ("index.html", "ablation/index.html", "sisters/index.html", "portfolio/index.html") and mobile_btn.is_visible():
+            if route in KEY_INTERACTIVE_ROUTES and mobile_btn.is_visible():
                 mobile_btn.click()
                 page.wait_for_timeout(80)
                 if not mobile_panel.is_visible() or mobile_btn.get_attribute("aria-expanded") != "true":
@@ -284,6 +446,9 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int) -> lis
                 page.wait_for_timeout(80)
                 if mobile_panel.is_visible() or mobile_btn.get_attribute("aria-expanded") != "false":
                     failures.append(f"[{vp_name}] {route}: #nsMobileMenuPanel failed to close on mobile")
+
+        if screenshots_dir is not None:
+            capture_theme_screenshots(page, screenshots_dir, vp_name, route)
 
         if console_errors:
             failures.append(f"[{vp_name}] {route}: console errors: {console_errors}")
@@ -300,7 +465,31 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int) -> lis
     return failures
 
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Playwright audit for nuclide-research.com")
+    parser.add_argument(
+        "--screenshots-dir",
+        type=Path,
+        default=None,
+        help="Optional directory outside the repository to write Nocturnal & Daylight Vellum visual audit screenshots.",
+    )
+    return parser.parse_args(argv)
+
+
 def main() -> int:
+    args = parse_args()
+    screenshots_dir: Path | None = None
+    if args.screenshots_dir is not None:
+        screenshots_dir = args.screenshots_dir.expanduser().resolve()
+        repo_resolved = REPO_ROOT.resolve()
+        if screenshots_dir == repo_resolved or repo_resolved in screenshots_dir.parents:
+            print(
+                f"ERROR: --screenshots-dir ({screenshots_dir}) must NOT be inside repository {repo_resolved}",
+                file=sys.stderr,
+            )
+            return 2
+        screenshots_dir.mkdir(parents=True, exist_ok=True)
+
     if not Path(CHROME_PATH).exists():
         print(f"ERROR: Chrome executable not found at {CHROME_PATH}", file=sys.stderr)
         return 2
@@ -333,7 +522,7 @@ def main() -> int:
                     page = context.new_page()
                     for route in vp_routes:
                         total_checks += 1
-                        route_failures = audit_route(page, base_url, route, vp_name, vp_w)
+                        route_failures = audit_route(page, base_url, route, vp_name, vp_w, screenshots_dir=screenshots_dir)
                         status = "FAIL" if route_failures else "PASS"
                         print(f"[{status}] {vp_name:7s} ({vp_w}x{vp_h}) /{route}")
                         all_failures.extend(route_failures)

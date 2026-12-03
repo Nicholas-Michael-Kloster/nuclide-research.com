@@ -248,6 +248,19 @@ body[data-theme="vellum"] .zs-eyebrow-pill {
   margin-top: 4px;
 }
 
+.zs-hero-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.zs-hero-actions-grid .zs-btn {
+  width: 100%;
+  text-align: center;
+}
+
 .zs-btn {
   display: inline-flex;
   align-items: center;
@@ -367,6 +380,148 @@ body[data-theme="vellum"] .zs-eyebrow-pill {
 .zs-aura-dot.is-active {
   border-color: var(--zs-gold);
   background: rgba(255, 59, 92, 0.24);
+}
+
+/* ==========================================================================
+   THREE AREAS OF NUCLIDE RESEARCH PORTAL STRIP
+   ========================================================================== */
+.zs-areas-section {
+  padding: 42px 0;
+  background:
+    radial-gradient(ellipse 75% 60% at 15% 20%, rgba(255, 59, 92, 0.12), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 80%, rgba(24, 184, 191, 0.12), transparent 62%),
+    var(--zs-bg);
+}
+
+.zs-areas-head {
+  max-width: 780px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.zs-areas-head h2 {
+  margin: 0 0 8px;
+  font-family: var(--zs-serif);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--zs-ink);
+}
+
+.zs-areas-head .zs-lead {
+  font-size: 0.96rem;
+}
+
+.zs-areas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.zs-area-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--zs-bg-card);
+  border: 1.5px solid var(--zs-rule);
+  box-shadow: var(--zs-shadow);
+  min-width: 0;
+}
+
+.zs-area-card-zoe {
+  border-color: var(--zs-gold);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(255, 59, 92, 0.18), transparent 64%),
+    var(--zs-bg-card);
+}
+
+.zs-area-card-nick {
+  border-color: var(--zs-rule-teal);
+  background:
+    linear-gradient(155deg, var(--zs-bg-ocean) 0%, var(--zs-bg-card) 68%);
+}
+
+.zs-area-card-combined {
+  border-color: rgba(244, 198, 93, 0.36);
+  background:
+    linear-gradient(155deg, rgba(163, 17, 53, 0.12) 0%, rgba(7, 43, 52, 0.24) 100%),
+    var(--zs-bg-card);
+}
+
+body[data-theme="vellum"] .zs-area-card-combined {
+  background:
+    linear-gradient(155deg, rgba(158, 14, 47, 0.05) 0%, rgba(12, 94, 111, 0.06) 100%),
+    var(--zs-bg-card);
+}
+
+.zs-area-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--zs-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border: 1px solid var(--zs-rule-strong);
+  background: rgba(255, 59, 92, 0.14);
+  color: var(--zs-ruby-soft);
+}
+
+.zs-area-card-nick .zs-area-badge {
+  border-color: var(--zs-rule-teal);
+  background: rgba(24, 184, 191, 0.16);
+  color: var(--zs-teal-bright);
+}
+
+.zs-area-card-combined .zs-area-badge {
+  border-color: var(--zs-rule);
+  background: rgba(244, 198, 93, 0.16);
+  color: var(--zs-gold);
+}
+
+body[data-theme="vellum"] .zs-area-badge {
+  color: var(--zs-ruby);
+}
+
+body[data-theme="vellum"] .zs-area-card-nick .zs-area-badge {
+  color: var(--zs-teal);
+}
+
+body[data-theme="vellum"] .zs-area-card-combined .zs-area-badge {
+  color: var(--zs-gold);
+}
+
+.zs-area-card h3 {
+  margin: 0;
+  font-family: var(--zs-serif);
+  font-size: 1.18rem;
+  line-height: 1.25;
+  color: var(--zs-ink);
+}
+
+.zs-area-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.54;
+  color: var(--zs-ink-soft);
+}
+
+.zs-area-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.zs-area-links .zs-link-pill {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.76rem;
 }
 
 /* ==========================================================================
@@ -752,6 +907,56 @@ body[data-theme="vellum"] .zs-regime-badge.is-abstain { color: #9E0E2F; }
   margin-bottom: 30px;
 }
 
+.zs-ws-crest-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--zs-rule-strong);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 59, 92, 0.16), transparent 72%),
+    var(--zs-bg-panel);
+  min-height: 158px;
+}
+
+.zs-ws-crest-stage-teal {
+  border-color: var(--zs-rule-teal);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(24, 184, 191, 0.16), transparent 72%),
+    var(--zs-bg-panel);
+}
+
+.zs-ws-crest-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.zs-ws-crest-pair img {
+  display: block;
+  height: 76px;
+  width: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+}
+
+.zs-ws-crest-label {
+  font-family: var(--zs-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--zs-gold);
+  text-align: center;
+}
+
+body[data-theme="vellum"] .zs-ws-crest-label {
+  color: var(--zs-teal);
+}
+
 .zs-ws-links {
   display: flex;
   flex-wrap: wrap;
@@ -934,6 +1139,7 @@ body.zs-home-body[data-theme="nocturnal"] .hx-valueprop-card {
    ========================================================================== */
 @media (max-width: 980px) {
   .zs-hero-grid,
+  .zs-areas-grid,
   .zs-two-col,
   .zs-lab-grid,
   .zs-workstream-grid {
@@ -965,6 +1171,10 @@ body.zs-home-body[data-theme="nocturnal"] .hx-valueprop-card {
   }
   .zs-hero-actions .zs-btn {
     width: 100%;
+  }
+  .zs-hero-actions-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
   }
 }
 

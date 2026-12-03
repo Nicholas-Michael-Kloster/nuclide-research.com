@@ -1730,8 +1730,42 @@
     drawAmbient();
   }
 
+  function initPosterLightbox() {
+    var openBtn = document.getElementById("sistersPosterOpenBtn");
+    var closeBtn = document.getElementById("sistersPosterCloseBtn");
+    var lightbox = document.getElementById("sistersPosterLightbox");
+    if (!openBtn || !closeBtn || !lightbox) { return; }
+
+    function openLightbox() {
+      lightbox.hidden = false;
+      lightbox.setAttribute("aria-hidden", "false");
+      closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      if (lightbox.hidden) { return; }
+      lightbox.hidden = true;
+      lightbox.setAttribute("aria-hidden", "true");
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener("click", openLightbox);
+    closeBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (ev) {
+      if (ev.target === lightbox) {
+        closeLightbox();
+      }
+    });
+    window.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !lightbox.hidden) {
+        closeLightbox();
+      }
+    });
+  }
+
   function init() {
     bindEvents();
+    initPosterLightbox();
     selectSister(0, false);
     appendBubble("sister", "* Zoe ^_^ (Center Seat (0,0))", "Welcome to the 9-Sisters Creative Atelier! Click any hex on the left (or press keys 1-9) to step into any sister studio, explore her Proprietary Zoe Core Engine lens, or run the full 9-Sister Council.", "Deep Crimson Ruby Atelier · Offline", {
       accent: "#F43F5E", label: "#FF3B5C", text: "#FF758F"

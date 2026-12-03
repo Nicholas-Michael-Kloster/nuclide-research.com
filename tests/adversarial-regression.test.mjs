@@ -111,8 +111,9 @@ test("search-index.json and sitemap.xml are well-formed, include /portfolio/, ex
   assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 19, "search-index.json html_page_count must be 19");
+  assert.equal(searchJson.html_page_count, 22, "search-index.json html_page_count must be 22");
   assert.equal(/portfolio\/index\.html/i.test(searchRaw), true, "search-index.json must reference portfolio/index.html");
+  assert.equal(/nick\/index\.html/i.test(searchRaw), true, "search-index.json must reference nick/index.html");
   assert.equal(/couture\/index\.html/i.test(searchRaw), true, "search-index.json must reference couture/index.html");
   assert.equal(/\bqemu\b/i.test(searchRaw), true, "search-index.json must contain 'qemu'");
   const expectedPages = ["index.html"];
@@ -144,13 +145,13 @@ test("search-index.json and sitemap.xml are well-formed, include /portfolio/, ex
   assert.equal(/\/shop\//i.test(sitemapRaw), false, "sitemap.xml must not contain /shop/");
 });
 
-test("integrity.json and SHA256SUMS.site match live site files and SHA-384 binary Merkle root with all 19 CSP pages", () => {
+test("integrity.json and SHA256SUMS.site match live site files and SHA-384 binary Merkle root with all 22 CSP pages", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(manifest.contract, "nuclide-site-integrity/v1");
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 19);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 22);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
 
   const sorted = [...manifest.files].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));

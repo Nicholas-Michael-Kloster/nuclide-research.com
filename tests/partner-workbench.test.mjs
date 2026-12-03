@@ -161,7 +161,7 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   assert.notEqual(data.ablation_tiers[0].cta_href, "#buy", "ablation_tiers[0].cta_href must NOT point to #buy");
 });
 
-test("all 19 HTML pages coordinate onto the unified navigation system with zero U+2014", () => {
+test("all 22 HTML pages coordinate onto the unified navigation system with zero U+2014", () => {
   const pages = ["index.html"];
   for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
     if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
@@ -171,8 +171,11 @@ test("all 19 HTML pages coordinate onto the unified navigation system with zero 
       }
     }
   }
-  assert.equal(pages.length, 19, `Expected all 19 HTML pages (including zoe/index.html and portfolio/index.html, excluding removed shop), found ${pages.length}`);
+  assert.equal(pages.length, 22, `Expected all 22 HTML pages (including zoe/, nick/, fieldglass/, frontier/, portfolio/, excluding removed shop), found ${pages.length}`);
   assert.equal(pages.includes(path.join("zoe", "index.html")), true, "zoe/index.html must exist");
+  assert.equal(pages.includes(path.join("nick", "index.html")), true, "nick/index.html must exist");
+  assert.equal(pages.includes(path.join("fieldglass", "index.html")), true, "fieldglass/index.html must exist");
+  assert.equal(pages.includes(path.join("frontier", "index.html")), true, "frontier/index.html must exist");
   assert.equal(pages.includes(path.join("portfolio", "index.html")), true, "portfolio/index.html must exist");
   assert.equal(pages.includes(path.join("shop", "index.html")), false, "shop/index.html must not exist");
 

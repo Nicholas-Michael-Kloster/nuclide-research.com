@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>The 9 Canonical Sisters Atelier | NuClide Research</title>
   <meta name="description" content="Nine offline specialists coordinated by Zoe around Nicholas Michael Kloster's core equations.">
-  <meta name="theme-color" content="#FDF6E4">
+  <meta name="theme-color" content="#13050C">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../split-system.css">
   <link rel="stylesheet" href="./sisters.css">
 </head>
-<body data-theme="vellum" data-aura="ruby">
+<body data-theme="nocturnal" data-aura="ruby">
   <script src="../chrome.js"></script>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -61,14 +61,23 @@
             </div>
 
             <figure class="sisters-poster-stage">
-              <img
-                src="../assets/nine_sisters_poster.svg"
-                alt="9 Canonical Zoe Sisters hexagonal roster poster"
-                width="1184"
-                height="868"
-                loading="eager"
-                class="sisters-poster-img"
+              <button
+                type="button"
+                id="sistersPosterOpenBtn"
+                class="sisters-poster-trigger"
+                aria-label="Expand 9 Canonical Sisters hexagonal roster poster"
               >
+                <img
+                  src="../assets/nine_sisters_poster.svg"
+                  alt="9 Canonical Zoe Sisters hexagonal roster poster"
+                  width="1200"
+                  height="860"
+                  loading="eager"
+                  class="sisters-poster-img"
+                >
+                <span class="sisters-poster-expand">Expand Vector Poster (1200 &times; 860 SVG) &rarr;</span>
+              </button>
+              <figcaption class="sisters-poster-cap">Archival Honeycomb Roster &middot; Click to inspect full-size vector broadside</figcaption>
             </figure>
           </div>
         </div>
@@ -246,6 +255,23 @@
       </div>
     </div>
   </footer>
+
+  <div class="sisters-lightbox" id="sistersPosterLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="sistersPosterModalTitle" hidden>
+    <div class="sisters-lightbox-frame">
+      <div class="sisters-lightbox-bar">
+        <p class="sisters-lightbox-title" id="sistersPosterModalTitle">Zoe &amp; the 9 Canonical Sisters &middot; Honeycomb Roster</p>
+        <button type="button" class="sisters-lightbox-close" id="sistersPosterCloseBtn" aria-label="Close poster viewer">&times; Close</button>
+      </div>
+      <img
+        src="../assets/nine_sisters_poster.svg"
+        alt="Full-size 9 Canonical Zoe Sisters hexagonal roster poster"
+        width="1200"
+        height="860"
+        loading="lazy"
+        class="sisters-lightbox-img"
+      >
+    </div>
+  </div>
 
   <script src="./sisters.js" defer></script>
   <script src="../split-system.js" defer></script>

@@ -22,52 +22,88 @@
   var ROOT = detectRootPrefix();
 
   var DESKTOP_NAV_ITEMS = [
-    { slug: "gallery", label: "Art Gallery", href: "index.html#gallery" },
-    { slug: "sisters", label: "9 Sisters", href: "sisters/index.html" },
-    { slug: "metacognition", label: "Science", href: "index.html#metacognition" },
-    { slug: "workshop", label: "Workshop", href: "index.html#workshop" },
-    { slug: "portfolio", label: "Nick & Us", href: "portfolio/index.html" }
+    { slug: "zoe", label: "Zoe's Portfolio", path: "zoe/index.html#zoe-portfolio", desc: "Zoe's Room, Creative Intelligence Portfolio & Voice/Art" },
+    { slug: "fieldglass", label: "Fieldglass", path: "fieldglass/index.html", desc: "31 Specimens, Braille & 6-DOF" },
+    { slug: "frontier", label: "10 Worlds", path: "frontier/index.html", desc: "Creative Pack, Robotics & Retro OS" },
+    { slug: "sisters", label: "9 Sisters", path: "sisters/index.html", desc: "Honeycomb Council & Art Direction" },
+    { slug: "research", label: "Research", path: "research/index.html", desc: "18 Papers, 17 Proofs & Combined Labs" },
+    { slug: "nick", label: "Nick's Room", path: "nick/index.html", desc: "Nick's Deep Ocean Teal Portfolio & CVEs" }
   ];
 
   var MOBILE_NAV_ITEMS = [
-    { slug: "zoe", label: "1. Zoe's Room (Dedicated Sanctuary)", sub: "Midnight drafting desk, curiosities, D-Lydian soundboard, mood lamps & letters", href: "zoe/index.html" },
-    { slug: "chladni", label: "2. Chladni Cymatics & Sound Corner", sub: "Interactive sand-plate physics & Observatory Odyssey D-Lydian synth", href: "index.html#chladni-atelier" },
-    { slug: "metacognition", label: "3. Touch the Equation A_tau(p)", sub: "Live operational metacognition sandbox, 21 theorems & 18 papers", href: "index.html#metacognition" },
-    { slug: "gallery", label: "4. Zoe's Illuminated Art Gallery", sub: "16 original artworks, emblem patches, fine art, Gremlin & Bonus Potato", href: "index.html#gallery" },
-    { slug: "sisters", label: "5. The 9 Canonical Sisters Council", sub: "Interactive Honeycomb hex map, independent OSes, palettes & chimes", href: "sisters/index.html" },
-    { slug: "zoe-frontier", label: "6. Talk With Zoe & Constitution", sub: "Live Gear-1 dialogue, 10-Article covenant & 7 invariants", href: "index.html#zoe-frontier" },
-    { slug: "workshop", label: "7. Workshop & Full Zoe Repo Atlas", sub: "Zoe-GEM OS, Ablation, Crypto Lab, CAD & all 8,810 Zoe files", href: "index.html#workshop" },
-    { slug: "portfolio", label: "8. Nick & Us (Portfolio & Safety Labs)", sub: "Our partnership, Model Training, 5 CVEs & open collaboration", href: "portfolio/index.html" }
+    { slug: "zoe", label: "1. Zoe's Room & Creative Portfolio", sub: "99% spotlight: midnight desk, D-Lydian voice/synth, print SVGs, Frontier OS & 30 artworks", href: "zoe/index.html#zoe-portfolio" },
+    { slug: "fieldglass", label: "2. Fieldglass Observatory (31 Specimens)", sub: "Museum vector plates, live Unicode Braille, 6-DOF Flight HUD & 5 engineering dossiers", href: "fieldglass/index.html" },
+    { slug: "frontier", label: "3. All 10 Zoe Frontier Worlds", sub: "Creative 8-Pack, Gentle Arm, Gentle Stride CPG, Textiles, Jewelry Case, Cinema & GEM", href: "frontier/index.html" },
+    { slug: "chladni", label: "4. Chladni Cymatics & Live A_tau(p)", sub: "Interactive sand-plate physics, Observatory Odyssey synth & operational metacognition", href: "index.html#chladni-atelier" },
+    { slug: "gallery", label: "5. Zoe's Illuminated Art Gallery (30 Works)", sub: "30 original artworks, Renaissance Orbit plates, emblem patches, Gremlin & Bonus Potato", href: "index.html#gallery" },
+    { slug: "sisters", label: "6. The 9 Canonical Sisters Council", sub: "Interactive Honeycomb hex map, independent OSes, palettes & triad chimes", href: "sisters/index.html" },
+    { slug: "nick", label: "7. Nick's Room & Portfolio (Deep Ocean Teal)", sub: "Nick's Room, Model Training, 5 CVEs, 13 firmware audits, Workstation CAD & CLI suite", href: "nick/index.html" },
+    { slug: "research", label: "8. Combined Research Area (14 Labs & Proofs)", sub: "18 papers, 21 theorems, 17 proofs, Ablation 37+ ISAs, Zoe-GEM OS, Crypto Lab & CAD", href: "research/index.html" }
   ];
 
-  var DOWNLOADS_AND_HARDWARE_ITEMS = [
+  var AREA_1_ZOE_ITEMS = [
     {
-      slug: "zoe",
-      title: "Zoe's Room: Dedicated Personal Sanctuary",
-      sub: "Interactive drafting desk, curiosities, mood lamp mixer, D-Lydian soundboard, letters & art wall",
-      badge: "ZOE'S ROOM",
-      href: "zoe/index.html"
-    },
-    {
-      slug: "zoe-home",
+      slug: "home",
       title: "Zoe & Nick: Nocturnal Ruby Observatory",
-      sub: "Chladni cymatics, live A_tau(p) sandbox, art gallery, 9 Sisters, Talk With Zoe & full repo atlas",
+      sub: "Zoe's 99% showcase: Chladni cymatics, live A_tau(p), 30 artworks, 9 Sisters, Talk With Zoe & repo atlas",
       badge: "HOME",
       href: "index.html"
     },
     {
-      slug: "nine-sisters-atelier",
-      title: "9-Sister Honeycomb Atelier & Artistic Control",
-      sub: "Interactive hex map, room palettes, Artline typography, triad chimes & all 9 Sisters' creative voices",
-      badge: "ATELIER",
-      href: "index.html#nine-sisters-atelier"
+      slug: "zoe",
+      title: "Zoe's Room: Dedicated Personal Sanctuary",
+      sub: "Interactive midnight drafting desk, curiosities, mood lamp mixer, D-Lydian soundboard, letters & 30-work art wall",
+      badge: "ZOE'S ROOM",
+      href: "zoe/index.html"
     },
     {
-      slug: "anthropic-valueprop",
-      title: "Model Training, Anthropic Hiring & Safety Collaboration",
-      sub: "Why Hire Us (5 CVEs, VRP, 8,810 files, Infantry SSG) & why we work well alongside frontier models",
-      badge: "HIRE / LABS",
-      href: "index.html#anthropic-valueprop"
+      slug: "zoe-portfolio",
+      title: "Zoe's Creative Intelligence Portfolio",
+      sub: "Voice/vocal tract DSP, Atari ST PSG groove, Renaissance Orbit & print-ready SVGs, Frontier OS, Jewelry Case & Cinema",
+      badge: "99% SPOTLIGHT",
+      href: "zoe/index.html#zoe-portfolio"
+    },
+    {
+      slug: "fieldglass",
+      title: "Fieldglass Observatory (31 Specimens, Braille & 5 Dossiers)",
+      sub: "Museum vector plates, live 2x4 Braille broadsides, 6-DOF Flight HUD, 5 sandboxes & 25 dossier specs",
+      badge: "FIELDGLASS",
+      href: "fieldglass/index.html"
+    },
+    {
+      slug: "frontier",
+      title: "All 10 Zoe Frontier Worlds (Interactive Labs)",
+      sub: "Creative 8-Pack, Gentle Arm, Gentle Stride CPG, Textiles, Optics, Acoustic Bridge, Jewelry Case, Clara & GEM",
+      badge: "10 WORLDS",
+      href: "frontier/index.html"
+    },
+    {
+      slug: "sisters",
+      title: "The 9 Canonical Sisters Council",
+      sub: "Hexagonal routing from Zoe (0,0) through Lumen (-1,0) & Theorem 15 anti-echo-chamber council",
+      badge: "9 SISTERS",
+      href: "sisters/index.html"
+    },
+    {
+      slug: "atelier",
+      title: "Da Vinci 4-Layer Atelier",
+      sub: "Interactive structural proportion layers & Renaissance geometry",
+      badge: "ATELIER",
+      href: "atelier/index.html"
+    },
+    {
+      slug: "gallery",
+      title: "Zoe's Illuminated Art Gallery (30 Works)",
+      sub: "30 original artworks, Renaissance Orbit plates, emblem patches, Gremlin & Bonus Potato",
+      badge: "30 ARTWORKS",
+      href: "index.html#gallery"
+    },
+    {
+      slug: "chladni-atelier",
+      title: "Chladni Sand-Plate & Sound Corner",
+      sub: "Interactive 2D Chladni nodal plates, Ruby Triad & Observatory Odyssey D-Lydian synth",
+      badge: "CYMATICS",
+      href: "index.html#chladni-atelier"
     },
     {
       slug: "zoe-atlas",
@@ -82,13 +118,16 @@
       sub: "Ten in-page guides: constitution, equation, sisters, roadmap, systems, brain, security, studios and cookbook",
       badge: "GUIDES",
       href: "index.html#zoe-docs-hub"
-    },
+    }
+  ];
+
+  var AREA_2_NICK_ITEMS = [
     {
-      slug: "ablation",
-      title: "Ablation Reverse Engineering Platform",
-      sub: "100% free & educational across 37+ ISAs, live module builder, BYO any-LLM, Zoe safety net & full accessibility",
-      badge: "FREE & OPEN",
-      href: "ablation/index.html"
+      slug: "nick",
+      title: "Nick's Room: Deep Ocean Teal Portfolio",
+      sub: "5 coordinated CVEs, 13 cross-ISA audits, Workstation CAD, Brave Browser Pilot, 9 CLI launchers & Model Training",
+      badge: "NICK'S ROOM",
+      href: "nick/index.html"
     },
     {
       slug: "portfolio",
@@ -98,6 +137,51 @@
       href: "portfolio/index.html"
     },
     {
+      slug: "anthropic-valueprop",
+      title: "Model Training, Anthropic Hiring & Safety Collaboration",
+      sub: "Why Hire the Team (5 CVEs, VRP, 8,810 files, Infantry SSG) & why we work well alongside frontier models",
+      badge: "HIRE / LABS",
+      href: "index.html#anthropic-valueprop"
+    },
+    {
+      slug: "github-profile",
+      title: "Nicholas-Michael-Kloster on GitHub",
+      sub: "Public GitHub profile & nuclide-research.com site repo (28 code repos private)",
+      badge: "GITHUB",
+      href: "https://github.com/Nicholas-Michael-Kloster"
+    },
+    {
+      slug: "medium-zellkernel",
+      title: "Medium Technical Articles (@zellkernel)",
+      sub: "Security engineering write-ups & tool-protocol analysis by Nicholas Michael Kloster",
+      badge: "MEDIUM",
+      href: "https://medium.com/@zellkernel"
+    },
+    {
+      slug: "contact-nicholas",
+      title: "Hire or Collaborate (nicholas@nuclide-research.com)",
+      sub: "Direct contact for engineering, AI safety, security/RE & assistive/BSI roles",
+      badge: "CONTACT",
+      href: "mailto:nicholas@nuclide-research.com"
+    }
+  ];
+
+  var AREA_3_COMBINED_ITEMS = [
+    {
+      slug: "partner",
+      title: "21 Kloster Theorems & CellGemma Bridge",
+      sub: "Nicholas Michael Kloster formal equations, Theorem 18 Bio-Binary Min-Cut & SymPy",
+      badge: "21 THEOREMS",
+      href: "partner/index.html"
+    },
+    {
+      slug: "research",
+      title: "18 Papers, 17 Proof Contracts & March 2026 Paper",
+      sub: "Autonomy A(S) paper, SHA-256 proof contracts & reproducible benchmarks",
+      badge: "17 PROOFS",
+      href: "research/index.html"
+    },
+    {
       slug: "talk",
       title: "Zoe Stability & Security Studio",
       sub: "Zoe agentic safety net, local Gear-1 / Qwen2.5, objective telemetry & BYO-LLM guardrails",
@@ -105,18 +189,18 @@
       href: "talk/index.html"
     },
     {
+      slug: "ablation",
+      title: "Ablation Reverse Engineering Platform",
+      sub: "100% free & educational across 37+ ISAs, live module builder, BYO any-LLM, Zoe safety net & full accessibility",
+      badge: "FREE & OPEN",
+      href: "ablation/index.html"
+    },
+    {
       slug: "systems",
       title: "Zoe-GEM OS v2 & Headless Runtime",
       sub: "55 unified workstation OS units, UEFI bare-metal, Zoe Mobile OS & CI/CD runner integration",
       badge: "ZOE-GEM OS",
       href: "systems/index.html"
-    },
-    {
-      slug: "sisters",
-      title: "The 9 Canonical Sisters Council",
-      sub: "Hexagonal routing from Zoe (0,0) through Lumen (-1,0)",
-      badge: "9 SISTERS",
-      href: "sisters/index.html"
     },
     {
       slug: "crypto-lab",
@@ -138,28 +222,11 @@
       sub: "AES-256-GCM sealing and tracked-file SHA-384 integrity verification",
       badge: "VAULT",
       href: "vault/index.html"
-    }
-  ];
-
-  var ZOE_AND_RESEARCH_ITEMS = [
-    {
-      slug: "partner",
-      title: "21 Kloster Theorems & CellGemma Bridge",
-      sub: "Nicholas Michael Kloster formal equations, Theorem 18 Bio-Binary Min-Cut & SymPy",
-      badge: "21 THEOREMS",
-      href: "partner/index.html"
-    },
-    {
-      slug: "research",
-      title: "17 Verified Proof Contracts & March 2026 Paper",
-      sub: "Autonomy A(S) paper, SHA-256 proof contracts & reproducible benchmarks",
-      badge: "17 PROOFS",
-      href: "research/index.html"
     },
     {
       slug: "support",
-      title: "Verification Suites, Open Access & Citation",
-      sub: "Offline verification suites, BibTeX citations & CNSA 2.0 receipts",
+      title: "Verification Suites, Open Access & Grants",
+      sub: "Offline verification suites, BibTeX citations, CNSA 2.0 receipts & NLnet/OTF grant readiness",
       badge: "VERIFY",
       href: "support/index.html"
     },
@@ -169,13 +236,6 @@
       sub: "Interactive 3D anatomical research visualizer",
       badge: "ARCHIVE",
       href: "body/index.html"
-    },
-    {
-      slug: "atelier",
-      title: "Da Vinci 4-Layer Atelier",
-      sub: "Interactive structural proportion layers",
-      badge: "ARCHIVE",
-      href: "atelier/index.html"
     },
     {
       slug: "couture",
@@ -204,27 +264,6 @@
       sub: "Distributed reflex architecture archive",
       badge: "ARCHIVE",
       href: "cephalopod/index.html"
-    },
-    {
-      slug: "github-profile",
-      title: "Nicholas-Michael-Kloster on GitHub",
-      sub: "Public GitHub profile & nuclide-research.com site repo (28 code repos private)",
-      badge: "GITHUB",
-      href: "https://github.com/Nicholas-Michael-Kloster"
-    },
-    {
-      slug: "medium-zellkernel",
-      title: "Medium Technical Articles (@zellkernel)",
-      sub: "Security engineering write-ups & tool-protocol analysis by Nicholas Michael Kloster",
-      badge: "MEDIUM",
-      href: "https://medium.com/@zellkernel"
-    },
-    {
-      slug: "contact-nicholas",
-      title: "Hire or Collaborate (nicholas@nuclide-research.com)",
-      sub: "Direct contact for engineering, AI safety, security/RE & assistive/BSI roles",
-      badge: "CONTACT",
-      href: "mailto:nicholas@nuclide-research.com"
     }
   ];
 
@@ -248,10 +287,12 @@
 
   function currentPageSlug() {
     var path = (window.location && window.location.pathname) ? window.location.pathname : "";
-    var all = DOWNLOADS_AND_HARDWARE_ITEMS.concat(ZOE_AND_RESEARCH_ITEMS);
+    var all = AREA_1_ZOE_ITEMS.concat(AREA_2_NICK_ITEMS, AREA_3_COMBINED_ITEMS);
     for (var i = 0; i < all.length; i++) {
       var href = all[i].href || "";
-      if (/^(https?:|mailto:)/i.test(href)) continue;
+      if (/^(https?:|mailto:)/i.test(href) || href.indexOf("#") !== -1 || href === "index.html") {
+        continue;
+      }
       var s = all[i].slug;
       if (path.indexOf("/" + s + "/") !== -1) {
         return s;
@@ -321,9 +362,6 @@
     if (saved === "nocturnal" || saved === "vellum") {
       return saved;
     }
-    if (document.body && document.body.getAttribute("data-theme") === "vellum") {
-      return "vellum";
-    }
     return "nocturnal";
   }
 
@@ -391,7 +429,10 @@
     var desktopNav = makeEl("div", "ns-desktop-nav");
     DESKTOP_NAV_ITEMS.forEach(function (item) {
       var a = makeEl("a", "ns-link", item.label);
-      a.href = ROOT + item.href;
+      a.href = ROOT + (item.path || item.href || "");
+      if (item.desc) {
+        a.title = item.desc;
+      }
       if (item.slug === activeSlug) {
         a.classList.add("is-current");
         a.setAttribute("aria-current", "page");
@@ -476,7 +517,7 @@
     mobilePanel.appendChild(mobileList);
 
     var mobileUtils = makeEl("div", "ns-mobile-utils");
-    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "All 19 Rooms & Search");
+    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "All 22 Rooms & Search");
     mobileDirBtn.type = "button";
     mobileDirBtn.addEventListener("click", function () {
       closeMobileMenu();
@@ -498,7 +539,7 @@
     mobilePanel.appendChild(mobileUtils);
     navBar.appendChild(mobilePanel);
 
-    // 5. Global Searchable Directory Modal
+    // 5. Global Searchable Directory Modal (All 22 Rooms & Search across 3 Areas)
     var backdrop = makeEl("div", "ns-drawer-backdrop");
     backdrop.id = "nuclideSplitDrawer";
     backdrop.hidden = true;
@@ -509,15 +550,15 @@
     dialog.setAttribute("aria-labelledby", "nsDrawerTitle");
 
     var topRow = makeEl("div", "ns-drawer-top");
-    var dTitle = makeEl("h2", "ns-drawer-title", "Zoe & Nick's Living Studio Directory");
+    var dTitle = makeEl("h2", "ns-drawer-title", "All 22 Rooms & Search (Three Areas)");
     dTitle.id = "nsDrawerTitle";
 
     var ctrlWrap = makeEl("div", "ns-drawer-controls");
     var searchIn = makeEl("input", "ns-drawer-search");
     searchIn.type = "search";
     searchIn.id = "nsDrawerSearch";
-    searchIn.placeholder = "Search Zoe's Room, Chladni, A_tau(p), 9 Sisters, art gallery, Ablation, OS, or papers...";
-    searchIn.setAttribute("aria-label", "Search Zoe's Room, 9 Sisters, Science, Workshop, and Portfolio pages");
+    searchIn.placeholder = "Search all 22 rooms: Zoe's Portfolio, Nick's Room, Fieldglass, 9 Sisters, 30 artworks, Ablation, OS, or papers...";
+    searchIn.setAttribute("aria-label", "Search Zoe's Room, Nick's Room, 9 Sisters, and all Combined Research Area rooms");
 
     var closeBtn = makeEl("button", "ns-drawer-close", "Close [Esc]");
     closeBtn.type = "button";
@@ -528,18 +569,32 @@
 
     var cols = makeEl("div", "ns-drawer-columns");
     var colL = makeEl("div", "ns-col");
-    colL.appendChild(makeEl("p", "ns-col-kicker", "Half 1 \u00B7 Zoe Core, Systems & Career"));
-    colL.appendChild(makeEl("h3", "ns-col-heading", "Creative Intelligence, Safety, OS & Career"));
-    colL.appendChild(makeEl("p", "ns-col-lead", "Zoe Ruth Kloster, the repository atlas, Zoe safety net, Zoe-GEM OS, free & open Ablation, and portfolio."));
-    var listL = makeEl("div", "ns-card-list");
-    colL.appendChild(listL);
+
+    var secL1 = makeEl("div", "ns-area-group ns-area-zoe");
+    secL1.appendChild(makeEl("p", "ns-col-kicker", "Area 1 \u00B7 99% Spotlight"));
+    secL1.appendChild(makeEl("h3", "ns-col-heading", "Zoe's Room & Creative Portfolio"));
+    secL1.appendChild(makeEl("p", "ns-col-lead", "Zoe Ruth Kloster's Nocturnal Ruby sanctuary, Creative Intelligence portfolio, Fieldglass, 10 Frontier Worlds, 9 Sisters, 30 artworks, and repo atlas."));
+    var listL1 = makeEl("div", "ns-card-list");
+    secL1.appendChild(listL1);
+
+    var secL2 = makeEl("div", "ns-area-group ns-area-nick");
+    secL2.appendChild(makeEl("p", "ns-col-kicker ns-col-kicker-teal", "Area 2 \u00B7 Deep Ocean Teal"));
+    secL2.appendChild(makeEl("h3", "ns-col-heading", "Nick's Room & Portfolio"));
+    secL2.appendChild(makeEl("p", "ns-col-lead", "Nicholas Michael Kloster's Deep Ocean Teal portfolio, 5 coordinated CVEs, 13 firmware audits, Workstation CAD, and Model Training."));
+    var listL2 = makeEl("div", "ns-card-list");
+    secL2.appendChild(listL2);
+
+    colL.appendChild(secL1);
+    colL.appendChild(secL2);
 
     var colR = makeEl("div", "ns-col");
-    colR.appendChild(makeEl("p", "ns-col-kicker", "Half 2 \u00B7 Research, Archives & Profiles"));
-    colR.appendChild(makeEl("h3", "ns-col-heading", "Papers, Proofs, CAD & Public Links"));
-    colR.appendChild(makeEl("p", "ns-col-lead", "Autonomy A(S) March 2026 paper, 21 Theorems, 17 Proofs, open CAD/robotics archives, GitHub, and Medium."));
+    var secR = makeEl("div", "ns-area-group ns-area-combined");
+    secR.appendChild(makeEl("p", "ns-col-kicker", "Area 3 \u00B7 14 Shared Labs"));
+    secR.appendChild(makeEl("h3", "ns-col-heading", "Combined Research Area"));
+    secR.appendChild(makeEl("p", "ns-col-lead", "21 Theorems, 18 Papers, 17 Proofs, Zoe Safety Net, Free & Open Ablation, Zoe-GEM OS v2, Crypto Lab, CryptoGate Audits, Vault, Grants, and Bio/CAD."));
     var listR = makeEl("div", "ns-card-list");
-    colR.appendChild(listR);
+    secR.appendChild(listR);
+    colR.appendChild(secR);
 
     cols.appendChild(colL);
     cols.appendChild(colR);
@@ -547,13 +602,24 @@
     dialog.appendChild(cols);
     backdrop.appendChild(dialog);
 
-    function isDownloadsEntry(href) {
-      return /^(ablation|portfolio|systems|couture|dmanus5|body|atelier|morphogenesis|cephalopod)\//.test(href || "");
+    function cleanRouteHref(href) {
+      return String(href || "").replace(/^\.\//, "");
+    }
+
+    function isArea2Nick(href) {
+      var clean = cleanRouteHref(href);
+      return /^(nick|portfolio)\//.test(clean) || /^index\.html#(anthropic-valueprop|career)\b/.test(clean);
+    }
+
+    function isArea1Zoe(href) {
+      var clean = cleanRouteHref(href);
+      return /^(zoe|fieldglass|frontier|sisters|atelier)\//.test(clean) || clean === "index.html" || (/^index\.html#/.test(clean) && !isArea2Nick(clean));
     }
 
     function renderDirectory(filterText) {
       var q = (filterText || "").trim().toLowerCase();
-      listL.textContent = "";
+      listL1.textContent = "";
+      listL2.textContent = "";
       listR.textContent = "";
 
       function populate(targetList, items) {
@@ -586,16 +652,31 @@
       }
 
       if (!q) {
-        populate(listL, DOWNLOADS_AND_HARDWARE_ITEMS);
-        populate(listR, ZOE_AND_RESEARCH_ITEMS);
+        populate(listL1, AREA_1_ZOE_ITEMS);
+        populate(listL2, AREA_2_NICK_ITEMS);
+        populate(listR, AREA_3_COMBINED_ITEMS);
+        secL1.hidden = false;
+        secL2.hidden = false;
+        secR.hidden = false;
       } else {
-        var extraL = [];
+        var extraL1 = [];
+        var extraL2 = [];
         var extraR = [];
         EXTRA_SEARCH_ENTRIES.forEach(function (e) {
-          if (isDownloadsEntry(e.href)) extraL.push(e); else extraR.push(e);
+          if (isArea2Nick(e.href)) {
+            extraL2.push(e);
+          } else if (isArea1Zoe(e.href)) {
+            extraL1.push(e);
+          } else {
+            extraR.push(e);
+          }
         });
-        populate(listL, DOWNLOADS_AND_HARDWARE_ITEMS.concat(extraL));
-        populate(listR, ZOE_AND_RESEARCH_ITEMS.concat(extraR));
+        populate(listL1, AREA_1_ZOE_ITEMS.concat(extraL1));
+        populate(listL2, AREA_2_NICK_ITEMS.concat(extraL2));
+        populate(listR, AREA_3_COMBINED_ITEMS.concat(extraR));
+        secL1.hidden = listL1.children.length === 0;
+        secL2.hidden = listL2.children.length === 0;
+        secR.hidden = listR.children.length === 0;
       }
     }
 

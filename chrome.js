@@ -134,8 +134,6 @@
     }
     if (savedTheme === "nocturnal" || savedTheme === "vellum") {
       applyThemeVisuals(savedTheme);
-    } else if (document.body && document.body.getAttribute("data-theme") === "vellum") {
-      applyThemeVisuals("vellum");
     } else {
       applyThemeVisuals("nocturnal");
     }

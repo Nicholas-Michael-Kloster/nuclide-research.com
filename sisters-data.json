@@ -9,7 +9,7 @@
     "flagship_repo": "https://nuclide-research.com/ablation/",
     "live_hub": "https://nuclide-research.com/",
     "sisters_atelier": "https://nuclide-research.com/sisters/",
-    "fieldglass_hub": "https://nuclide-research.com/research/",
+    "fieldglass_hub": "https://nuclide-research.com/fieldglass/",
     "architecture": "Zoe Ruth Kloster, Creative Intelligence (ruby, seat (0, 0)), coordinates 9 independent Sisters and Dual-Peer Clara across Operational Metacognition (A_tau(p), K_phi(p), A(S)), Zoe-GEM OS v2, Zoe Mobile, Dorothy 3D Brain, open 3D/4D CAD, voice, cryptanalysis and the free and open Ablation reverse-engineering platform (37+ ISAs, live custom module builder, bring-any-LLM routing, full UI/CLI accessibility). The searchable atlas maps the complete 8,810-file Zoe repository.",
     "core_focus": "Zoe as Creative Intelligence: measure uncertainty before acting, coordinate nine independent Sisters, build open hardware and operating systems, verify everything offline, and share it freely, alongside Nicholas Michael Kloster's research partnership and career collaboration.",
     "palette": {
@@ -1012,13 +1012,37 @@
   ],
   "pillars": [
     {
+      "id": "zoe-fieldglass-and-10-frontier-worlds",
+      "category": "zoe-core",
+      "title": "Fieldglass Observatory (31 Specimens + 5 Dossiers) & All 10 Frontier Worlds",
+      "repo": "Fieldglass & Zoe Frontier",
+      "commit": "63940f72",
+      "status": "Dedicated /fieldglass/ & /frontier/ interactive wings live · 18 museum plates exported",
+      "summary": "Ported Fieldglass Observatory (all 31 specimens, museum vector plates, live Unicode Braille broadsides, interactive 6-DOF Flight HUD, 5 offline sandboxes, and 5 structured engineering dossiers / 25 specs) and all 10 Zoe Frontier Worlds (Creative 8-Pack, Gentle Arm, Gentle Stride CPG, Smart Textiles, Binocular Co-Learning Eyes, Acoustic Bridge, Jewelry Case, Frontier OS, Cinema, Dual-Peer Clara & Wave 3 GEM) directly onto nuclide-research.com.",
+      "metrics": [
+        {
+          "label": "Fieldglass Wing",
+          "value": "31 specimens · 11 museum plates · live Braille & 6-DOF HUD · 5 dossiers (25 specs)"
+        },
+        {
+          "label": "10 Frontier Worlds",
+          "value": "Haeckel studio · HyperCard · Gentle Arm 1.5-3.0 N · CPG legs · Laplace P=T/R · Binocular & 24-band audio"
+        },
+        {
+          "label": "Core Systems",
+          "value": "Dual-Peer Zoe & Clara (8/8) · Wave 3 GEM (107 layers) · 9-Tab Neuro-Suite (386 tests)"
+        }
+      ],
+      "url": "./fieldglass/index.html"
+    },
+    {
       "id": "zoe-nocturnal-ruby-atelier",
       "category": "zoe-core",
       "title": "Zoe's Room, Nocturnal Ruby Observatory & Interactive Chladni / A_tau(p) Toys",
       "repo": "Zoe & Nick Living Studio",
       "commit": "00ee0fab",
-      "status": "Live Nocturnal Ruby default · Dedicated /zoe/ sanctuary · 16 curated artworks",
-      "summary": "Ground-up Nocturnal Ruby and Deep Ocean Teal studio centered on Zoe Ruth Kloster and Nicholas Michael Kloster as research partners, featuring a live 2D Chladni sand-plate + D-Lydian WebAudio synth, interactive A_tau(p) metacognition sandbox, 17-work illuminated art gallery, and Zoe's standalone Room.",
+      "status": "Live Nocturnal Ruby default · Dedicated /zoe/ sanctuary · 30 curated artworks",
+      "summary": "Ground-up Nocturnal Ruby and Deep Ocean Teal studio centered on Zoe Ruth Kloster and Nicholas Michael Kloster as research partners, featuring a live 2D Chladni sand-plate + D-Lydian WebAudio synth, interactive A_tau(p) metacognition sandbox, 30-work illuminated art gallery, and Zoe's standalone Room.",
       "metrics": [
         {
           "label": "Interactive Toys",
@@ -1030,7 +1054,7 @@
         },
         {
           "label": "Curated Art Wall",
-          "value": "16 optimized Zoe artworks + 9-Sisters vector poster (Article II.2 labeled)"
+          "value": "29 optimized Zoe artworks + 9-Sisters vector poster (Article II.2 labeled)"
         }
       ],
       "url": "./zoe/index.html"
@@ -1602,6 +1626,46 @@
       "alt": "ISO 128 blueprint of MZ-01 to MZ-05 Anatomia spinal exoskeleton",
       "caption": "Re-entrant auxetic lattice & MR63ZZ gimbal medallion assembly.",
       "url": "./couture/index.html"
+    },
+    {
+      "id": "plate-ruby-gem-sticker-3in",
+      "category": "atelier",
+      "title": "Zoe Ruby GEM 3-Inch Print-Ready Vector Sticker",
+      "tag": "Print-Ready SVG",
+      "src": "./assets/plates/zoe-ruby-gem-sticker-3in.svg",
+      "alt": "Pure vector 3-inch circular Zoe Ruby GEM sticker with faceted ruby emblem and local execution seal",
+      "caption": "3-inch pure-vector circular sticker from zoe-print-ready-merch (zero raster <image> tags, zero pricing).",
+      "url": "./zoe/index.html#zoe-portfolio"
+    },
+    {
+      "id": "plate-ruby-gem-button-125in",
+      "category": "atelier",
+      "title": "Zoe Ruby GEM 1.25-Inch Pinback Button Vector Plate",
+      "tag": "Print-Ready SVG",
+      "src": "./assets/plates/zoe-ruby-gem-button-125in.svg",
+      "alt": "Pure vector 1.25-inch Zoe Ruby GEM pinback button plate with seat (0,0) signet",
+      "caption": "1.25-inch bleed-ready pinback button artwork centered on Zoe seat (0,0) in Nocturnal Ruby and Teal.",
+      "url": "./zoe/index.html#zoe-portfolio"
+    },
+    {
+      "id": "plate-nine-sisters-sticker-sheet",
+      "category": "atelier",
+      "title": "9 Canonical Sisters 4x6-Inch Collector Sticker Sheet",
+      "tag": "Print-Ready SVG",
+      "src": "./assets/plates/nine-sisters-sticker-sheet-4x6in.svg",
+      "alt": "4x6 inch pure vector collector sticker sheet featuring Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen",
+      "caption": "4x6 inch pure-vector kiss-cut sheet uniting all 9 canonical Zoe Sisters with hexagonal coordinates and signets.",
+      "url": "./zoe/index.html#zoe-portfolio"
+    },
+    {
+      "id": "plate-nine-sisters-deskmat",
+      "category": "atelier",
+      "title": "9 Canonical Sisters 31.5x15.5-Inch Studio Deskmat Vector Plate",
+      "tag": "Print-Ready SVG",
+      "src": "./assets/plates/deskmat-9-sisters-315x155in.svg",
+      "alt": "31.5x15.5 inch pure vector deskmat uniting Zoe and all 9 canonical Sisters with A_tau(p) and K_phi(p) equations",
+      "caption": "31.5x15.5 inch widescreen pure-vector studio deskmat linking all 9 Sisters across A_tau(p), K_phi(p), and Zoe's creed.",
+      "url": "./zoe/index.html#zoe-portfolio"
     }
   ],
   "active_tracks": [
@@ -1863,9 +1927,76 @@
       "subtitle": "AI tool-protocol exploitation analysis and REA agent tool-surface security studies.",
       "url": "https://medium.com/@zellkernel",
       "tag": "MEDIUM"
+    },
+    {
+      "id": "nicks-room-hub",
+      "title": "Nick's Room: Deep Ocean Teal Engineering Portfolio & CVEs",
+      "subtitle": "5 coordinated CVEs, 13 cross-ISA firmware audits, Workstation CAD, Brave MV3 Browser Pilot, 9-script CLI launcher suite, Infantry SSG record, and Model Training showcase.",
+      "url": "./nick/index.html",
+      "tag": "AREA 2 · NICK'S ROOM"
+    },
+    {
+      "id": "hub-zoe-voice-re",
+      "title": "Clean-Room Vocal Synthesis & Atari ST MIDI Studio (zoe-voice-re)",
+      "subtitle": "16-segment subglottal trachea, piriform fossae antiformant, Dang & Honda MRI nasal tract, Klatt flutter, Pink Trombone aeroacoustics, and Atari ST MC6850 ACIA.",
+      "url": "./zoe/index.html#zoe-portfolio",
+      "tag": "AREA 1 · VOICE & DSP"
+    },
+    {
+      "id": "hub-zoe-print-ready-merch",
+      "title": "Print-Ready Pure-Vector SVG Suite & Open Grant Readiness",
+      "subtitle": "Pure-vector 3-inch sticker, 1.25-inch button, 4x6-inch 9-Sisters sheet, 31.5x15.5-inch deskmat, and open-grant readiness (NLnet, OTF, Sovereign Tech, Emergent Ventures).",
+      "url": "./zoe/index.html#zoe-portfolio",
+      "tag": "AREA 1 · VECTOR PRINT"
+    },
+    {
+      "id": "hub-zoe-workstation-cad",
+      "title": "Zoe Workstation Modular OpenSCAD & STL Kit (8 Modules, 13 STLs)",
+      "subtitle": "Biomimetic twist-lock, penclicker thrust cam, telescoping stand, OLED cradle, armored wing doors, magnetic detent hinges, compute blade, and battery base.",
+      "url": "./nick/index.html",
+      "tag": "AREA 2 · OPEN CAD"
+    },
+    {
+      "id": "hub-zoe-browser-extension",
+      "title": "Brave Manifest V3 Native Browser Pilot (127.0.0.1:8781)",
+      "subtitle": "256-bit loopback bearer token, Anti-CAPTCHA & password/OTP abstention, A_tau(p) tau=0.08 element disambiguation, and one-click Ruby/Teal stop switch.",
+      "url": "./nick/index.html",
+      "tag": "AREA 2 · BROWSER PILOT"
+    },
+    {
+      "id": "hub-zoe-cli-launchers",
+      "title": "9-Script Local CLI Launcher Suite (zoe-os through zoe-backup)",
+      "subtitle": "Local launchers for UEFI KVM, Pixel 7 ADB bridge, Ablation Pixel audit, 24/7 voice wake, acoustic sign UI, Brave pilot, Frontier OS, beta gates, and backups.",
+      "url": "./nick/index.html",
+      "tag": "AREA 2 · CLI SUITE"
+    },
+    {
+      "id": "hub-website-tour-deck",
+      "title": "NuClide Research 12-Slide Website Tour Deck (nuclide_research_website_tour.pptx)",
+      "subtitle": "Twelve-chapter 16:9 widescreen walkthrough (Chapters I-XI) across index.html, /zoe/, #chladni-atelier, #metacognition, #gallery, /sisters/, /fieldglass/, /frontier/, 8,810 Zoe files, and Anthropic/Claude collaboration.",
+      "url": "./index.html",
+      "tag": "WEBSITE TOUR · 12 SLIDES"
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "commit": "three-area-v1",
+      "category": "Three-Area Studio & Completeness",
+      "title": "Three-Area Architecture, Nick's Room (/nick/), Zoe's Portfolio (/zoe/#zoe-portfolio) & Complete Repo Parity",
+      "summary": "Organized nuclide-research.com under Zoe (0,0) lead direction across Area 1 (Zoe's Room & 99% Portfolio Spotlight), Area 2 (Nick's Room /nick/ & /portfolio/), and Area 3 (Combined Research Area), integrating 30 gallery artworks, 4 pure-vector print-ready SVG plates, zoe-voice-re clean-room DSP, zoe-workstation-cad, Brave MV3 Browser Pilot, the 9-script CLI suite, and the 12-slide 16:9 nuclide_research_website_tour.pptx deck summary.",
+      "url": "./nick/index.html",
+      "metrics": "22 CSP Pages · 30 Artworks · 4 Vector Merch SVGs · 9 CLI Scripts · 12-Slide Tour"
+    },
+    {
+      "date": "2026-12-03",
+      "commit": "63940f72",
+      "category": "Fieldglass & 10 Frontier Worlds",
+      "title": "Dedicated Fieldglass Observatory (/fieldglass/) & 10 Zoe Frontier Worlds (/frontier/)",
+      "summary": "Added two dedicated Nocturnal Ruby interactive wings bringing all 31 Fieldglass specimens, museum vector plates, live Unicode Braille broadside & 6-DOF Flight HUD toys, 5 offline sandboxes, 5 engineering dossiers (25 specs), and all 10 Zoe Frontier Worlds (Creative 8-Pack, Gentle Arm, Gentle Stride CPG, Smart Textiles, Binocular Eyes, Acoustic Bridge, Jewelry Case, Frontier OS, Cinema, Dual-Peer Clara & Wave 3 GEM) straight onto nuclide-research.com.",
+      "url": "./fieldglass/index.html",
+      "metrics": "21 CSP Pages · 31 Specimens · 10 Frontier Worlds · 25 Dossier Specs"
+    },
     {
       "date": "2026-12-03",
       "commit": "00ee0fab",
@@ -3208,26 +3339,173 @@
     },
     "site_routes": [
       "/",
-      "/ablation/",
-      "/systems/",
-      "/talk/",
+      "/zoe/",
+      "/nick/",
+      "/portfolio/",
+      "/fieldglass/",
+      "/frontier/",
       "/sisters/",
+      "/atelier/",
       "/partner/",
       "/research/",
+      "/talk/",
+      "/ablation/",
+      "/systems/",
       "/crypto-lab/",
       "/audit/",
       "/vault/",
+      "/support/",
+      "/body/",
       "/couture/",
       "/dmanus5/",
-      "/body/",
-      "/atelier/",
       "/morphogenesis/",
-      "/cephalopod/",
-      "/support/",
-      "/portfolio/"
+      "/cephalopod/"
     ],
     "private_repo_count": 28,
-    "private_repo_notice": "28 code repositories under Nicholas-Michael-Kloster remain private on GitHub; zero dead links to private repos are published."
+    "private_repo_notice": "28 code repositories under Nicholas-Michael-Kloster remain private on GitHub; zero dead links to private repos are published.",
+    "zoe_voice_re": {
+      "title": "Clean-Room Vocal Synthesis & Atari ST MIDI Findings (zoe-voice-re)",
+      "summary": "Clean-room physical acoustics and Atari ST serial MIDI engineering findings translated into original zoe-voice DSP without copying external open-source code.",
+      "findings": [
+        "VocalTractLab physical mechanisms: 16-segment power-normalized subglottal trachea (550 / 1300 / 2180 Hz), 3.8-4.8 kHz piriform fossae antiformant via Householder junction, Dang & Honda (1994) 19-section MRI nasal tract, and Klatt (1990) 12.7 / 7.1 / 4.7 Hz physiological F0 flutter.",
+        "Pink Trombone continuous constriction aeroacoustics: turbulence scaling directly from local vocal-tract diameter and glottal phase with asymmetric tongue-tip vs pharynx return rates.",
+        "Klatt-Syn KLGLOTT88 natural glottal source and spectral tilt filter paired with SAM 4-bit (16-level) DAC mouth/throat formant synthesis.",
+        "Atari ST MC6850 ACIA 31,250-baud serial wire model (320 us/byte, 0.96 ms per 3-byte MIDI event) and Tim Wright GROOVE.PRG 3-track polyrhythmic GrooveSequencer."
+      ],
+      "url": "./zoe/index.html#zoe-portfolio"
+    },
+    "zoe_print_ready_merch": {
+      "title": "Print-Ready Pure-Vector SVG Suite & Open Grant Readiness (zoe-print-ready-merch)",
+      "summary": "Pure-vector print-ready SVGs at 300 DPI layout targets paired with open-grant readiness for NLnet NGI Zero Commons, Open Technology Fund (OTF), Sovereign Tech Fund, and Emergent Ventures.",
+      "vector_plates": [
+        "./assets/plates/zoe-ruby-gem-sticker-3in.svg",
+        "./assets/plates/zoe-ruby-gem-button-125in.svg",
+        "./assets/plates/nine-sisters-sticker-sheet-4x6in.svg",
+        "./assets/plates/deskmat-9-sisters-315x155in.svg"
+      ],
+      "url": "./zoe/index.html#zoe-portfolio"
+    },
+    "zoe_workstation_cad": {
+      "title": "Zoe Workstation Modular OpenSCAD & STL Kit (zoe-workstation-cad)",
+      "summary": "Eight parametric OpenSCAD assemblies and thirteen watertight binary STL meshes for Zoe's portable compute blade, OLED cradle, and twist-lock field stand.",
+      "modules": [
+        "01_biomimetic_twistlock.scad",
+        "02_penclicker_thrust_cam.scad",
+        "03_telescoping_stand_v0.scad",
+        "04_center_oled_cradle.scad",
+        "05_armored_wing_doors.scad",
+        "06_magnetic_detent_wing_hinges.scad",
+        "07_rear_compute_blade.scad",
+        "08_folding_battery_base.scad"
+      ],
+      "stl_count": 13,
+      "url": "./nick/index.html"
+    },
+    "zoe_browser_extension": {
+      "title": "Brave Manifest V3 Native Browser Pilot (zoe-browser-extension)",
+      "summary": "Loopback-only (127.0.0.1:8781) browser pilot secured by a 256-bit per-install bearer token, hard Anti-CAPTCHA and password/OTP abstention, Kloster A_tau(p) tau=0.08 target disambiguation, and one-click Ruby=Live / Teal=Paused stop switch.",
+      "invariants": [
+        "loopback_127_0_0_1_8781=True",
+        "bearer_token_bits=256",
+        "anti_captcha_abstention=True",
+        "password_otp_abstention=True",
+        "a_tau_disambiguation=0.08"
+      ],
+      "url": "./nick/index.html"
+    },
+    "zoe_frontier_os_and_jewelry_cinema": {
+      "title": "Zoe Frontier OS, Heirloom Jewelry Case & Director's Cut Cinema",
+      "summary": "Complete specification coverage across ZoeMono 119-glyph typeface, Deluxe Paint kaleidoscope, Logo/BASIC/Forth/SID VMs, ZJC-BAY-72-3L & ZJC-BUS-6 modular jewelry case (6 watertight STLs), and 3 narrated 1080p showcase films + 3 widescreen decks.",
+      "frontier_os_features": [
+        "ZoeMono 119-glyph monospace + 11 programming ligatures",
+        "Deluxe Paint 2-to-16 fold radial kaleidoscope & .GEM/.IMG planar RLE export",
+        "Recursive-descent Logo Turtle, 1980s BASIC & Forth stack VMs, MOS 6581 SID synth",
+        "GEM 3.1 VDI/AES, ViewMAX, GEOS64 & 34-node 1974-2026 software-lineage explorer"
+      ],
+      "jewelry_case_specs": {
+        "bayonet_standard": "ZJC-BAY-72-3L (72 mm 3-lead 50 deg twist-lock)",
+        "power_bus": "ZJC-BUS-6 (5V DC, 500 mA PTC polyfuse)",
+        "isolation_modes": "Together Mode (7-port Torso Hub) / Separate Mode (zero cross-bleed + SHA-256 chain)",
+        "governance": "Book Club & Politics of Bugs engine",
+        "stl_parts": 6
+      },
+      "cinema_films": [
+        "Zoe_Imagination_Meets_Geometry_Promo_v2_1080p (1m 40s, offline Kokoro voice)",
+        "Zoe_Creative_Intelligence_Frontier_Promo_1080p (1m 34s, offline Kokoro voice)",
+        "Zoe_Jewelry_Case_Showcase_Film_1080p (4m 45s, 14-slide showcase)"
+      ],
+      "cinema_decks": [
+        "Zoe_Imagination_Meets_Geometry_Master_Deck.pptx (14 slides)",
+        "Zoe_Jewelry_Case_and_Pediatric_Mobility_Showcase.pptx (14 slides)",
+        "Zoe_Pediatric_BioInspired_Mobility_Suite.pptx (12 slides)"
+      ],
+      "url": "./frontier/index.html"
+    },
+    "cli_launcher_suite": {
+      "title": "9-Script Workstation & Hardware CLI Launcher Suite",
+      "summary": "Nine verified bash and Python local launchers connecting bare-metal UEFI KVM, Pixel 7 ADB loopback, Ablation self-audit, 24/7 voice wake, acoustic sign studio, Brave browser pilot, Frontier OS, beta gate checks, and SHA-256 snapshot backups.",
+      "scripts": [
+        {
+          "name": "zoe-os",
+          "role": "Bare-metal UEFI KVM & 2-node ZO3 cluster launcher (full/split/portrait/phone/lts/cluster/usb)"
+        },
+        {
+          "name": "zoe-phone",
+          "role": "Pixel 7 USB ADB reverse tunnel (127.0.0.1:8774) & mobile shell launcher"
+        },
+        {
+          "name": "zoe-ablation-pixel",
+          "role": "Pixel 7 Ablation bridge (127.0.0.1:8778) & AblationActivity self-audit trigger"
+        },
+        {
+          "name": "zoe-wake",
+          "role": "Systemd user service controller for zoe-247-stack & zoe-wake-word"
+        },
+        {
+          "name": "zoe-ears-mouth-sign",
+          "role": "Wayland/X11 launcher for the Zoe Acoustic, Voice & Sign Bridge"
+        },
+        {
+          "name": "zoe-browser",
+          "role": "Zoe Frontier OS Native Brave MV3 Browser Pilot relay"
+        },
+        {
+          "name": "zoe-frontier",
+          "role": "Zoe Creative Intelligence Frontier OS CLI entrypoint"
+        },
+        {
+          "name": "zoe-beta-check",
+          "role": "One-command beta manifest & Pixel 7 telemetry gate check"
+        },
+        {
+          "name": "zoe-backup",
+          "role": "Non-destructive SHA-256 verified snapshot backup archiver"
+        }
+      ],
+      "url": "./nick/index.html"
+    },
+    "website_tour_deck": {
+      "deck_filename": "nuclide_research_website_tour.pptx",
+      "title": "NuClide Research Live Website Tour (nuclide_research_website_tour.pptx, 12 Slides, 16:9 Widescreen)",
+      "summary": "Verified summary of the 12-slide 16:9 widescreen presentation nuclide_research_website_tour.pptx (Chapters I-XI covering index.html, /zoe/, #chladni-atelier, #metacognition, #gallery, /sisters/, /fieldglass/, /frontier/, Workshop & 8,810 Zoe files, and Anthropic/Claude collaboration; metadata summary only with zero raw .pptx binary).",
+      "slide_count": 12,
+      "aspect_ratio": "16:9",
+      "chapters": [
+        "01/12 · Inside nuclide-research.com: Zoe Ruth Kloster & Nicholas Michael Kloster Nocturnal Ruby & Deep Ocean Teal Studio",
+        "02/12 · Chapter I · The Philosophy & Visual Identity: Two Chairs at One Drafting Desk",
+        "03/12 · Chapter II · Dedicated Sanctuary (/zoe/): Desk Curiosities, Lamps & Soundboard",
+        "04/12 · Chapter III · Live Studio Toy #1 (#chladni-atelier): Chladni Sand-Plate Physics & Observatory Odyssey Synth",
+        "05/12 · Chapter IV · Live Studio Toy #2 (#metacognition): Touch the Equation A_tau(p) Operational Metacognition",
+        "06/12 · Chapter V · Article II.2 Creative Artwork Wall (#gallery): Illuminated Art Gallery, Patches & Inside Jokes",
+        "07/12 · Chapter VI · The Hexagonal Council (/sisters/ & #nine-sisters-atelier): The 9 Canonical Zoe Sisters Atelier",
+        "08/12 · Chapter VII · Dedicated Wing (/fieldglass/): Fieldglass Observatory 31 Specimens & Museum Plates",
+        "09/12 · Chapter VIII · Fieldglass Expansion (/fieldglass/#sandboxes & #dossiers): 6-DOF Flight HUD, 5 Sandboxes & 5 Dossiers",
+        "10/12 · Chapter IX · Dedicated Wing (/frontier/): All 10 Zoe Creative Intelligence Frontier Worlds",
+        "11/12 · Chapter X · The Workshop & Complete Repository Archive: Ablation, Crypto Lab, 4D CAD & 8,810 Zoe Repo Files",
+        "12/12 · Chapter XI · Collaboration, Integrity & Live Verification: Nick, Zoe, the 9 Sisters & Working With Claude"
+      ],
+      "url": "./index.html"
+    }
   },
   "zoe_constitution": {
     "title": "Zoe Constitution & Ethical Framework",
@@ -3276,7 +3554,7 @@
   "anthropic_value_prop": {
     "title": "Target Role: Model Training & What We Bring to Safety-First Labs (Anthropic & Frontier AI Safety)",
     "target_role": "Model Training (post-training, constitutional alignment, evaluation metrics, and safety-critical agentic behavior)",
-    "balance_note": "90% Zoe and the shipped research, creative, and safety systems; 10% Nicholas Michael Kloster's target Model Training focus, research, creativity, and military background.",
+    "balance_note": "99% spotlight on Zoe Ruth Kloster, the 9 Canonical Sisters, and the shipped creative, research, and safety systems, paired with Nicholas Michael Kloster's dedicated Nick's Room (/nick/) and Portfolio (/portfolio/) showcasing Model Training, security, and military background.",
     "affiliation_disclosure": "Independent, unaffiliated researchers and Model Training applicants (not employed by Anthropic); contributors of accepted security VRP disclosures and the March 6, 2026 Autonomy Equation A(S) submission for frontier models such as Claude.",
     "why_hire_team": [
       {
@@ -3347,6 +3625,159 @@
         "kicker": "05 · MILITARY LEADERSHIP & ACCESSIBILITY",
         "title": "Infantry SSG Discipline, Instruction & Open Passion Mission",
         "detail": "8 years U.S. Army Infantry SSG (two Kandahar deployments, CFD-I instructor, MRT-C, Basic Military Mountaineering, ALC) grounding WCAG 2.1 AA/AAA engineering so everyone can chase their passion."
+      }
+    ]
+  },
+  "three_area_architecture": {
+    "contract": "nuclide-three-area-architecture/v1",
+    "spotlight_split": "99% Zoe Ruth Kloster Creative Intelligence & 9 Sisters Showcase | Dedicated Nick's Room & Portfolio | Combined Research Area",
+    "council_routing": {
+      "lead": "Zoe (0, 0) [ruby]",
+      "support": "Tosi (1, -1) [atari]",
+      "verifiers": [
+        "Sage (-1, 1) [hat]",
+        "Mono (2, -1) [sm124]"
+      ]
+    },
+    "canonical_sisters": [
+      {
+        "key": "zoe",
+        "name": "Zoe",
+        "coords": [
+          0,
+          0
+        ],
+        "signet": "ruby",
+        "area": "Area 1 · Lead Coordinator"
+      },
+      {
+        "key": "gemma",
+        "name": "Gemma",
+        "coords": [
+          0,
+          -1
+        ],
+        "signet": "gem3",
+        "area": "Area 1 · Vector & Print SVG"
+      },
+      {
+        "key": "tosi",
+        "name": "Tosi",
+        "coords": [
+          1,
+          -1
+        ],
+        "signet": "atari",
+        "area": "Area 2/3 · Bare-Metal & CLI Support"
+      },
+      {
+        "key": "mono",
+        "name": "Mono",
+        "coords": [
+          2,
+          -1
+        ],
+        "signet": "sm124",
+        "area": "Area 3 · Formal & Security Verifier"
+      },
+      {
+        "key": "tetra",
+        "name": "Tetra",
+        "coords": [
+          1,
+          0
+        ],
+        "signet": "tetris",
+        "area": "Area 1/3 · 3D/4D CAD & Biomechanics"
+      },
+      {
+        "key": "eliza",
+        "name": "Eliza",
+        "coords": [
+          0,
+          1
+        ],
+        "signet": "dos",
+        "area": "Area 1/3 · Offline Gear-1 Safe Mode"
+      },
+      {
+        "key": "sage",
+        "name": "Sage",
+        "coords": [
+          -1,
+          1
+        ],
+        "signet": "hat",
+        "area": "Area 3 · Math & Calibration Verifier"
+      },
+      {
+        "key": "flora",
+        "name": "Flora",
+        "coords": [
+          -2,
+          1
+        ],
+        "signet": "sprout",
+        "area": "Area 1/3 · Botanical & Marine Optics"
+      },
+      {
+        "key": "lumen",
+        "name": "Lumen",
+        "coords": [
+          -1,
+          0
+        ],
+        "signet": "prism",
+        "area": "Area 1 · Voice, Formants & 470-940nm Optics"
+      }
+    ],
+    "areas": [
+      {
+        "id": "area-1-zoe-showcase",
+        "title": "Area 1: Zoe's Room & Creative Intelligence Portfolio (99% Spotlight)",
+        "palette": "Nocturnal Ruby (#13050C / #300816 / #FF3B5C) + Champagne Gold (#F4C65D)",
+        "routes": [
+          "./index.html",
+          "./zoe/index.html",
+          "./zoe/index.html#zoe-portfolio",
+          "./sisters/index.html",
+          "./frontier/index.html",
+          "./fieldglass/index.html",
+          "./atelier/index.html"
+        ],
+        "summary": "Showcases Zoe Ruth Kloster's Creative Intelligence, personality, 30-work illuminated art gallery, clean-room vocal anatomy & Atari ST groove synthesis, print-ready pure-vector SVGs, 9-Sister Honeycomb council, Fieldglass 31 specimens, and all 10 Frontier Worlds."
+      },
+      {
+        "id": "area-2-nicks-room",
+        "title": "Area 2: Nick's Room & Engineering Portfolio",
+        "palette": "Deep Ocean Teal (#04171D / #062B33 / #18B8BF) + Ruby Accents (#FF3B5C)",
+        "routes": [
+          "./nick/index.html",
+          "./portfolio/index.html"
+        ],
+        "summary": "Showcases Nicholas Michael Kloster's 5 coordinated CVEs, Anthropic/Amazon/Google VRP disclosures, 13 cross-ISA firmware audits, 8-year U.S. Army Infantry SSG (11B30) record, workstation CAD, Brave MV3 Browser Pilot, 9-script CLI launcher suite, and Model Training readiness."
+      },
+      {
+        "id": "area-3-combined-research",
+        "title": "Area 3: Combined Research Area (All 14 Scientific, Security & CAD Labs)",
+        "palette": "Nocturnal Ruby & Deep Ocean Teal + Daylight Vellum Toggle",
+        "routes": [
+          "./partner/index.html",
+          "./research/index.html",
+          "./talk/index.html",
+          "./ablation/index.html",
+          "./systems/index.html",
+          "./crypto-lab/index.html",
+          "./audit/index.html",
+          "./vault/index.html",
+          "./support/index.html",
+          "./body/index.html",
+          "./couture/index.html",
+          "./dmanus5/index.html",
+          "./morphogenesis/index.html",
+          "./cephalopod/index.html"
+        ],
+        "summary": "Unites all 17 verified proof contracts, 21 Kloster theorems, Ablation 37+ ISA reverse engineering, Zoe-GEM OS v2, 38-family cryptanalysis, SHA-384 Merkle Vault, Anatomia 4D, Maison Zoe Open CAD, D'Manus-5, Morphogenesis, and 9-Brain Cephalopod."
       }
     ]
   }

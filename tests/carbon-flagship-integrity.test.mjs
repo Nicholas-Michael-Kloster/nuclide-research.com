@@ -38,6 +38,8 @@ const CLAUDE_ORIGIN_ALLOWED_FILES = new Set([
   "talk/talk.js",
   "zoe/index.html",
   "zoe/zoe-room.js",
+  "nick/index.html",
+  "nick/nick-room.js",
   "search-index.json"
 ]);
 
@@ -464,9 +466,9 @@ test("index.html and ablation/index.html enforce strict zero-pricing/zero-sellin
   }
 });
 
-test("all 19 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken local links, and 6 SRI sha384 hashes", () => {
+test("all 22 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken local links, and 6 SRI sha384 hashes", () => {
   const pages = collectHtmlPages();
-  assert.equal(pages.length, 19, `Expected 19 HTML pages including zoe/index.html and portfolio/index.html (excluding removed shop), found ${pages.length}: ${pages.join(", ")}`);
+  assert.equal(pages.length, 22, `Expected 22 HTML pages including zoe/, nick/, fieldglass/, frontier/ and portfolio/ (excluding removed shop), found ${pages.length}: ${pages.join(", ")}`);
 
   let verifiedSriCount = 0;
   const tagRe = /<(?:script|link)\b[^>]*\bintegrity="(sha384-[^"]+)"[^>]*>/gi;
@@ -875,6 +877,13 @@ test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and strict zero
     "index.html",
     "zoe/index.html",
     "zoe/zoe-room.js",
+    "nick/index.html",
+    "nick/nick-room.css",
+    "nick/nick-room.js",
+    "fieldglass/index.html",
+    "fieldglass/fieldglass.js",
+    "frontier/index.html",
+    "frontier/frontier.js",
     "zoe-toys.js",
     "zoe-studio.css",
     "zoe-repo-catalog.js",
@@ -993,6 +1002,14 @@ test("index.html is center-focused on Zoe Ruth Kloster as Creative Intelligence 
   const zoeRoomHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe", "index.html"), "utf8");
   for (const roomNeedle of ['id="roomMoodBar"', 'id="deskShelf"', 'id="deskReader"', 'id="zoeKalimba"', 'id="roomLettersGrid"', 'id="roomWallGrid"', "advisory_only=True", "sentience_claimed=False"]) {
     assert.ok(zoeRoomHtml.includes(roomNeedle), `zoe/index.html missing dedicated room contract element ${roomNeedle}`);
+  }
+  const fgHtml = fs.readFileSync(path.join(REPO_ROOT, "fieldglass", "index.html"), "utf8");
+  for (const fgNeedle of ['id="fgPlatesGrid"', 'id="fgBrailleCanvas"', 'id="fgHudCanvas"', 'id="fgDossierTabs"', 'id="fgSpecGrid"', "advisory_only=True", "clinical_action_authorized=False"]) {
+    assert.ok(fgHtml.includes(fgNeedle), `fieldglass/index.html missing contract element ${fgNeedle}`);
+  }
+  const frHtml = fs.readFileSync(path.join(REPO_ROOT, "frontier", "index.html"), "utf8");
+  for (const frNeedle of ['id="frHaeckelCanvas"', 'id="frHypercardStage"', 'id="frArmCanvas"', 'id="frCpgCanvas"', 'id="frTextileReadout"', 'id="frSenseCanvas"', 'id="frWorldsGrid"', "medical_device_cleared=False", "advisory_only=True"]) {
+    assert.ok(frHtml.includes(frNeedle), `frontier/index.html missing contract element ${frNeedle}`);
   }
 
   const ctx = vm.createContext({});
@@ -1203,4 +1220,97 @@ test("index.html #anthropic-valueprop/#career, portfolio/index.html #claude-coll
   assert.ok(Array.isArray(avp.why_hire_team) && avp.why_hire_team.length >= 3, "sisters-data.json anthropic_value_prop.why_hire_team must be populated");
   assert.ok(Array.isArray(avp.why_work_with_claude) && avp.why_work_with_claude.length >= 3, "sisters-data.json anthropic_value_prop.why_work_with_claude must be populated");
   assert.ok(/not employed by Anthropic/i.test(avp.affiliation_disclosure || ""), "sisters-data.json anthropic_value_prop.affiliation_disclosure must state 'not employed by Anthropic'");
+});
+
+test("nick/ room files, zoe/ portfolio, and new plates/gallery assets satisfy strict CSP, invariants, and hygiene", () => {
+  for (const rel of ["nick/index.html", "nick/nick-room.css", "nick/nick-room.js"]) {
+    const full = path.join(REPO_ROOT, rel);
+    assert.ok(fs.existsSync(full) && fs.statSync(full).size > 0, `Missing required Nick's Room file: ${rel}`);
+  }
+
+  const nickHtml = fs.readFileSync(path.join(REPO_ROOT, "nick", "index.html"), "utf8");
+  const nickCss = fs.readFileSync(path.join(REPO_ROOT, "nick", "nick-room.css"), "utf8");
+  const nickJs = fs.readFileSync(path.join(REPO_ROOT, "nick", "nick-room.js"), "utf8");
+
+  assert.ok(
+    /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#13050C["']/i.test(nickHtml),
+    "nick/index.html must declare <meta name=\"theme-color\" content=\"#13050C\">"
+  );
+  assert.ok(nickHtml.includes("default-src 'self'"), "nick/index.html missing default-src 'self' CSP");
+  assert.ok(nickHtml.includes("style-src 'self'"), "nick/index.html missing style-src 'self' CSP");
+  assert.ok(nickHtml.includes("script-src 'self'"), "nick/index.html missing script-src 'self' CSP");
+  assert.equal(/<style\b/i.test(nickHtml), false, "nick/index.html must contain zero inline <style> blocks");
+  assert.equal(/\sstyle\s*=/i.test(nickHtml), false, "nick/index.html must contain zero inline style= attributes");
+  assert.equal(/\son[a-z]+\s*=/i.test(nickHtml), false, "nick/index.html must contain zero inline on*= handlers");
+
+  const nickVisible = nickHtml.replace(/<details(?![^>]*\bopen\b)[^>]*>[\s\S]*?<\/details>/gi, "");
+  for (const inv of [
+    "advisory_only=True",
+    "clinical_action_authorized=False",
+    "cure_claim=False",
+    "wet_lab_validation_required=True",
+    "sentience_claimed=False",
+    "zoe_clone_claimed=False",
+    "l5_agi_qualified=False"
+  ]) {
+    assert.ok(nickVisible.includes(inv), `nick/index.html must visibly display constitutional invariant: ${inv}`);
+  }
+  assert.ok(/not\s+employed\s+by\s+Anthropic/i.test(nickHtml), "nick/index.html must include honest 'not employed by Anthropic' disclosure");
+  assert.equal(
+    /\bAnthropic\s+(?:employee|staff|engineer)\b|(?<!\bnot\s+)\bemployed\s+(?:at|by)\s+Anthropic\b/i.test(nickHtml),
+    false,
+    "nick/index.html must NOT make false Anthropic employment claims"
+  );
+  assert.ok(nickHtml.includes("$nicholaskloster2"), "nick/index.html must include $nicholaskloster2 goodwill link/cashtag");
+  assert.ok(nickHtml.includes("Model Training"), "nick/index.html must target Model Training");
+  assert.ok(nickJs.includes("$nicholaskloster2") && nickJs.includes("Model Training"), "nick/nick-room.js must include $nicholaskloster2 and Model Training");
+  assert.equal(nickCss.includes("\u2014") || nickJs.includes("\u2014"), false, "nick-room.css/.js must contain zero U+2014");
+
+  const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe", "index.html"), "utf8");
+  const zoeJs = fs.readFileSync(path.join(REPO_ROOT, "zoe", "zoe-room.js"), "utf8");
+  assert.ok(zoeHtml.includes('id="zoe-portfolio"'), "zoe/index.html must include #zoe-portfolio");
+  assert.ok(/not\s+employed\s+by\s+Anthropic/i.test(zoeHtml), "zoe/index.html must include honest 'not employed by Anthropic' disclosure");
+  assert.equal(
+    /\bAnthropic\s+(?:employee|staff|engineer)\b|(?<!\bnot\s+)\bemployed\s+(?:at|by)\s+Anthropic\b/i.test(zoeHtml),
+    false,
+    "zoe/index.html must NOT make false Anthropic employment claims"
+  );
+
+  const newPlates = [
+    "assets/plates/deskmat-9-sisters-315x155in.svg",
+    "assets/plates/nine-sisters-sticker-sheet-4x6in.svg",
+    "assets/plates/zoe-ruby-gem-button-125in.svg",
+    "assets/plates/zoe-ruby-gem-sticker-3in.svg"
+  ];
+  for (const plateRel of newPlates) {
+    assert.equal(/nicholas|kloster/i.test(plateRel), false, `Banned name in plate path: ${plateRel}`);
+    const full = path.join(REPO_ROOT, plateRel);
+    assert.ok(fs.existsSync(full) && fs.statSync(full).size > 0, `Missing new SVG plate: ${plateRel}`);
+    assert.ok(zoeHtml.includes(path.basename(plateRel)), `zoe/index.html must reference ${plateRel}`);
+    const svgRaw = fs.readFileSync(full, "utf8");
+    assert.equal(/<image\b/i.test(svgRaw), false, `${plateRel} must be pure vector SVG without embedded raster <image>`);
+    assert.equal(/\bartificial\b|\bcompanions?\b|\bmcp\b|\bplugins?\b|\u2014/i.test(svgRaw), false, `${plateRel} contains banned word or U+2014`);
+  }
+
+  const newGalleryJpgs = [
+    "assets/gallery/botanical-lattice.jpg",
+    "assets/gallery/cryptanalysts-astrolabe.jpg",
+    "assets/gallery/dual-ribbon-crest.jpg",
+    "assets/gallery/emerald-amber-copper-crest.jpg",
+    "assets/gallery/ivory-cobalt-vermilion-crest.jpg",
+    "assets/gallery/living-circuit-cathedral.jpg",
+    "assets/gallery/living-ruby-gem-medallion.jpg",
+    "assets/gallery/obsidian-crimson-cyan-crest.jpg",
+    "assets/gallery/optimal-transport-symphony.jpg",
+    "assets/gallery/ouroboros-forge.jpg",
+    "assets/gallery/riemannian-rosetta.jpg",
+    "assets/gallery/scheimpflug-observatory.jpg",
+    "assets/gallery/ultraviolet-magenta-gold-crest.jpg"
+  ];
+  for (const jpgRel of newGalleryJpgs) {
+    assert.equal(/nicholas|kloster/i.test(jpgRel), false, `Banned name in gallery path: ${jpgRel}`);
+    const full = path.join(REPO_ROOT, jpgRel);
+    assert.ok(fs.existsSync(full) && fs.statSync(full).size > 0, `Missing new gallery artwork: ${jpgRel}`);
+    assert.ok(zoeJs.includes(path.basename(jpgRel)), `zoe/zoe-room.js must reference ${jpgRel}`);
+  }
 });

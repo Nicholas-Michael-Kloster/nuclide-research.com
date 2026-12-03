@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/portfolio/portfolio.js
-   90% Zoe & Shipped Research/Creative Craft + 10% Nicholas Michael Kloster
+   99% Zoe & Creative Intelligence Spotlight + Supported by Nicholas Michael Kloster
    100% Vanilla JS | Strict CSP 'self' | Identical on https:// & file://
    ========================================================================== */
 (function () {
