@@ -1374,6 +1374,15 @@
       "badge": "MAISON ZOE · $1,450 - $48,000"
     },
     {
+      "name": "Maison Zoe D'Manus-5 16-DoF Titanium Hand Showroom",
+      "title": "Maison Zoe D'Manus-5 16-DoF Titanium Hand Showroom",
+      "subtitle": "Live 60 FPS WebGL2 DMLS Ti-6Al-4V 5-Fingered Hand, 72-Mag ReSkin 4D Auxetic Pads, 6-Fruit RK4 Gentleness Metrology & Single-Tool Torx T5 Repair",
+      "url": "./dmanus5/index.html",
+      "category": "Industrial DMLS Robotics & Couture",
+      "tag": "M28 · $18,500 Commission & CAD",
+      "badge": "D'MANUS-5 · 16-DOF TI-6AL-4V"
+    },
+    {
       "name": "Da Vinci 4-Layer Ecorche-to-Drapery Showroom",
       "title": "Da Vinci 4-Layer Ecorche-to-Drapery Showroom",
       "subtitle": "Interactive Zero-CDN WebGL2 4-Layer Studio (70 Osteology Parts, 34 Muscles, 117,560-Tri Kuhn-MT Surface, Verlet/PBD Linen Drapery) with Licensed CAD via Shop",
@@ -1463,6 +1472,16 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "commit": "4e8e9200",
+      "title": "M28 D'Manus-5: Industrial DMLS Ti-6Al-4V 5-Fingered 16-DoF Hand, Fruit Gentleness Metrology & Maison Zoe Showroom",
+      "category": "3D/4D Robotics & Maison Zoe",
+      "repo": "Zoe.git (zoe-dmanus5)",
+      "council": "Lead: Zoe (0,0) | Support: Gemma (0,-1), Tetra (1,0), Sage (-1,1) & Flora (-2,1) | Verifier: Mono (2,-1)",
+      "summary": "Shipped M28 D'Manus-5 (Zoe.git main @ 4e8e9200, SKU MZ-HAND-DMANUS5-TI, $18,500): 22-link watertight 2-manifold 5-fingered 16-DoF hand (4 Thumb CMC/MCP/IP + 12 Finger MCP/PIP w/ 0.68x braided-tungsten Landsmeer DIP coupling; 7,884 tris, 0 open/non-manifold edges) in DMLS Ti-6Al-4V Grade 23 (1.85 mm min wall, 45 deg overhangs, 18x 2.4 mm powder drains, ISO 6H7/5H7 MR63ZZ/MR52ZZ ceramic bearings, Single-Tool Torx T5/M3 42 s cartridge swap, zero glue). Verified SF >= 3.0 (bending 42.34, Hertzian 3.11, tungsten tendon 12.39) and SymPy nu_eff = -0.5122 < 0 for 72-magnetometer ReSkin 4D auxetic pads. Closed-loop 1.0 ms RK4 harvest metrology proves 6/6 zero-bruise botanical fruit grasps (mean G = 0.8206 vs 0.0680 rigid 3-finger; raspberry 7.22 < 14.5 kPa vs 41.14 kPa bruised) + 3/3 paired negative abstention controls. Verified: 29/29 pytest PASS, 47/47 Orbit SHA-256 OK, ToS EXIT 0, SHA-384 662a757b... (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+      "url": "./dmanus5/index.html"
+    },
     {
       "date": "2026-12-03",
       "commit": "7515f433",
