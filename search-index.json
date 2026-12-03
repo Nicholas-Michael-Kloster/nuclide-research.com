@@ -1,9 +1,49 @@
 {
-  "contract": "nuclide.search_index.v5",
-  "generated_at": "2026-12-03T11:38:00Z",
-  "html_page_count": 17,
-  "entry_count": 98,
+  "contract": "nuclide.search_index.v6",
+  "generated_at": "2026-12-03T12:25:00Z",
+  "html_page_count": 19,
+  "entry_count": 103,
   "entries": [
+    {
+      "wing": "right",
+      "title": "Nicholas Michael Kloster (@nicholasplus) -- Biography & 5-CVE Portfolio",
+      "sub": "U.S. Army SSG veteran, 5 CISA/Cisco CVEs, 21 Theorems, creator of Zoe & Ablation, CashApp $nicholasplus",
+      "badge": "FOUNDER",
+      "href": "portfolio/index.html",
+      "keywords": "nicholas michael kloster nicholasplus cashapp $nicholasplus biography portfolio army cve"
+    },
+    {
+      "wing": "right",
+      "title": "Cash App Direct Support: $nicholasplus",
+      "sub": "Voluntary support for a new research workstation & frontier compute tokens",
+      "badge": "FOUNDER",
+      "href": "portfolio/index.html#supportHeading",
+      "keywords": "cashapp cash app $nicholasplus donate computer tokens"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe GEM OS Carbon v5.0 & Zoe Mobile OS / App Studio",
+      "sub": "300-DPI GEM VDI workstation desktop, 120Hz LTPO Mobile OS simulator & 9-Sister Audit Scorecard (98.4/100)",
+      "badge": "OS + MOBILE",
+      "href": "systems/index.html",
+      "keywords": "gem os mobile os android app zapps ltpo kevlar 9 sisters scorecard"
+    },
+    {
+      "wing": "right",
+      "title": "6-Pillar Pricing, Enterprise Licensing & 10 O'Reilly Pricing Books",
+      "sub": "18 governed SKUs ($0 Humanitarian Prosthetics CAD + Ablation Pro, Partner Pro, GEM OS, Mobile Field Kit & Audits)",
+      "badge": "PRICING",
+      "href": "shop/index.html",
+      "keywords": "pricing price services nagle eve liozu falzani oyer jensen sen reinhardt purpose-driven"
+    },
+    {
+      "wing": "left",
+      "title": "Cinema Reel 01-04: Real-Life Human & Device Studio Films",
+      "sub": "30fps H.264 (+faststart) & VP9 WebM cinema reels across Partner Lab, Smart Glasses, D'Manus-5 & Mobile OS",
+      "badge": "CINEMA REEL",
+      "href": "index.html",
+      "keywords": "video cinema reel mp4 webm glasses raspberry mobile lab"
+    },
     {
       "wing": "left",
       "title": "Theorem 1: Kloster-Renyi-Tsallis Duality & Kloster-Pinsker Bound",

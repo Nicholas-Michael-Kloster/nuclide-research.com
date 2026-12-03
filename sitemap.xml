@@ -4,7 +4,7 @@
     <loc>https://nuclide-research.com/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <priority>1.00</priority>
   </url>
   <url>
     <loc>https://nuclide-research.com/talk/</loc>
@@ -13,10 +13,28 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://nuclide-research.com/systems/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/shop/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/portfolio/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
+  </url>
+  <url>
     <loc>https://nuclide-research.com/partner/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nuclide-research.com/couture/</loc>
@@ -25,13 +43,13 @@
     <priority>0.96</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/sisters/</loc>
+    <loc>https://nuclide-research.com/ablation/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <priority>0.94</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/ablation/</loc>
+    <loc>https://nuclide-research.com/sisters/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
@@ -58,7 +76,7 @@
     <loc>https://nuclide-research.com/audit/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://nuclide-research.com/dmanus5/</loc>
@@ -91,16 +109,10 @@
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/shop/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://nuclide-research.com/support/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.88</priority>
   </url>
   <url>
     <loc>https://nuclide-research.com/partner/downloads/NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf</loc>
@@ -119,17 +131,5 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/partner/downloads/18-zoe-research-universe.pdf</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/partner/downloads/KLOSTER-INFORMATION-GEOMETRY-AND-PHASE-TRANSITIONS.pdf</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
   </url>
 </urlset>

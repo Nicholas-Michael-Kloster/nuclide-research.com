@@ -1,227 +1,263 @@
 /* ==========================================================================
-   nuclide-research.com/shop - Open Artifact & CAD Archive Stylesheet
-   Inherits Archival Vellum & Nocturnal Velvet tokens from ../styles.css
-   Zero external CDNs | Zero horizontal overflow at 390px
+   nuclide-research.com/shop/shop.css
+   Centered Carbon v5.0 6-Pillar Pricing, Services & 10-Book Strategy Workbench
    ========================================================================== */
 
-.shop-subhero {
-  padding: 42px 0 36px;
+.pr-shell {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 42px 20px 72px;
 }
 
-.shop-hero-inner {
-  max-width: 80ch;
-  margin-inline: auto;
+.pr-hero {
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto 38px;
+}
+
+.pr-title {
+  margin: 12px 0 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.05rem, 4.1vw, 3.25rem);
+  line-height: 1.13;
+}
+
+.pr-lead {
+  margin: 0 auto 24px;
+  font-size: 1.04rem;
+  color: var(--ink-soft);
+}
+
+.pr-ethics-banner {
+  max-width: 960px;
+  margin: 0 auto 36px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: #111215;
+  color: #F7F7F5;
   text-align: center;
 }
 
-.shop-hero-lead {
-  margin: 0 auto;
-  max-width: 70ch;
+.pr-ethics-banner strong {
+  color: #5EEAD4;
 }
 
-.shop-hero-actions {
-  justify-content: center;
-}
-
-.shop-clarity-strip {
+.pr-filter-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-top: 20px;
+  margin-bottom: 26px;
 }
 
-.shop-toolbar-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
+.pr-tab-btn {
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg-card);
+  color: var(--ink-soft);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.shop-grid {
+.pr-tab-btn.is-active {
+  background: #9F1239;
+  border-color: #9F1239;
+  color: #FFFFFF;
+}
+
+.pr-sku-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
-.shop-card {
+.pr-sku-card {
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  border: 1.5px solid var(--rule);
-  box-shadow: var(--shadow-folio);
-  overflow: hidden;
-  min-width: 0;
-  transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.2s ease;
-}
-
-.shop-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--ruby);
-}
-
-.shop-card.is-in-cart {
-  border-color: var(--teal);
-  box-shadow: var(--shadow-folio), inset 0 0 0 1px var(--teal);
-}
-
-.shop-thumb-wrap {
-  position: relative;
-  height: 176px;
-  background: #140810;
-  border-bottom: 1.5px solid var(--rule);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.shop-thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 16%;
-  transition: transform 0.35s ease;
-}
-
-.shop-card:hover .shop-thumb {
-  transform: scale(1.03);
-}
-
-.shop-thumb-badge {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(18, 7, 13, 0.88);
-  border: 1px solid rgba(228, 185, 86, 0.5);
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.06em;
-  color: #F6DF9C;
-  max-width: calc(100% - 20px);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.shop-body {
-  padding: 18px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  min-width: 0;
-}
-
-.shop-sku-row {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 10px 26px rgba(18, 19, 23, 0.04);
 }
 
-.shop-sku {
+.pr-sku-card.is-free {
+  border-color: rgba(15, 118, 110, 0.38);
+}
+
+.pr-sku-pillar {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.69rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--teal);
-  overflow-wrap: anywhere;
+  margin-bottom: 6px;
 }
 
-.shop-in-cart-pill {
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: rgba(21, 97, 109, 0.14);
-  border: 1px solid var(--teal);
-  color: var(--teal);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.shop-body h3 {
-  font-size: 1.08rem;
-  line-height: 1.28;
-}
-
-.shop-price-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-  margin-top: 2px;
-}
-
-.shop-price {
+.pr-sku-card h3 {
+  margin: 0 0 8px;
   font-family: var(--font-serif);
-  font-size: 1.62rem;
-  font-weight: 700;
-  color: var(--ruby);
-  line-height: 1.1;
+  font-size: 1.2rem;
 }
 
-.shop-cadence {
+.pr-sku-price {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 4px 0;
+}
+
+.pr-sku-billing {
   font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ruby);
+  margin-bottom: 12px;
+}
+
+.pr-sku-fence {
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+
+.pr-sku-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+/* Interactive EVE, Margin & Oyer Rate Calculators */
+.pr-section {
+  margin-top: 56px;
+  padding-top: 46px;
+  border-top: 1px solid var(--rule);
+}
+
+.pr-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pr-calc-box {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.pr-calc-box h3 {
+  margin: 6px 0 12px;
+  font-family: var(--font-serif);
+}
+
+.pr-field {
+  margin-bottom: 14px;
+}
+
+.pr-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.pr-field input[type="range"] {
+  width: 100%;
+}
+
+.pr-out-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pr-out-cell {
+  background: var(--bg-page);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.pr-out-cell small {
+  display: block;
   font-size: 0.72rem;
   color: var(--ink-muted);
 }
 
-.shop-summary {
-  margin: 4px 0 0;
-  font-size: 0.86rem;
-  color: var(--ink-soft);
-  line-height: 1.54;
+.pr-out-cell strong {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  color: var(--ink);
 }
 
-.shop-features {
-  margin: 6px 0 12px;
-  padding: 0;
-  list-style: none;
+/* 10-Book O'Reilly Pricing Library Digest */
+.pr-books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pr-book-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.pr-book-card.is-starter {
+  border-color: var(--ruby);
+  background: linear-gradient(180deg, rgba(159, 18, 57, 0.03) 0%, var(--bg-card) 100%);
+}
+
+.pr-book-head {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-
-.shop-features li {
-  position: relative;
-  padding-left: 16px;
-  font-size: 0.81rem;
-  color: var(--ink-soft);
-  line-height: 1.44;
-}
-
-.shop-features li::before {
-  content: "\2726";
-  position: absolute;
-  left: 0;
-  color: var(--gold);
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
 }
 
-.shop-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule-soft);
+.pr-book-law {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-page);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--teal);
 }
 
-.shop-card-actions .btn {
-  flex: 1 1 auto;
+@media (max-width: 960px) {
+  .pr-sku-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pr-calc-grid,
+  .pr-books-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.shop-empty-notice {
-  margin: 20px 0 0;
-  padding: 18px;
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  border: 1px dashed var(--rule);
-  text-align: center;
-  color: var(--ink-soft);
+@media (max-width: 640px) {
+  .pr-sku-grid,
+  .pr-out-grid {
+    grid-template-columns: 1fr;
+  }
 }
-

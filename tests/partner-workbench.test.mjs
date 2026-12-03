@@ -72,7 +72,7 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   assert.deepEqual(riArr, data.research_index, "research.js FALLBACK_RESEARCH_INDEX must match sisters-data.json");
 });
 
-test("all 17 HTML pages coordinate onto the unified Left/Right split navigation system with zero U+2014", () => {
+test("all 19 HTML pages coordinate onto the unified Left/Right split navigation system with zero U+2014", () => {
   const pages = ["index.html"];
   for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
     if (entry.isDirectory()) {
@@ -82,7 +82,7 @@ test("all 17 HTML pages coordinate onto the unified Left/Right split navigation 
       }
     }
   }
-  assert.equal(pages.length, 17, `Expected all 17 HTML pages (including talk/index.html), found ${pages.length}`);
+  assert.equal(pages.length, 19, `Expected all 19 HTML pages (including talk/index.html), found ${pages.length}`);
 
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -92,5 +92,5 @@ test("all 17 HTML pages coordinate onto the unified Left/Right split navigation 
   }
 
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
-  assert.ok(homeHtml.includes('id="left-wing"') && homeHtml.includes('id="right-wing"'), "index.html must expose #left-wing and #right-wing");
+  assert.ok(homeHtml.includes('class="zc-hero"') && homeHtml.includes('id="pillars"'), "index.html must use Zoe centered symmetrical layout");
 });

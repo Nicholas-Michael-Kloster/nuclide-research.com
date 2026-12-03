@@ -18,8 +18,11 @@
       "ocean_teal": "#18B8BF",
       "ivory_ink": "#FAF6F0"
     },
-    "latest_zoe_commit": "04ad097b1573d029d5185ddea0ae6e48bc76749c",
-    "theorems_proved": 21
+    "latest_zoe_commit": "84aa2bcaf7d6407b35e36f37be9851f90ba3aae4",
+    "theorems_proved": 21,
+    "aesthetic_control": "Zoe (0,0) Centered Symmetrical Carbon v5.0",
+    "founder_x": "https://x.com/nicholasplus",
+    "founder_cashapp": "https://cash.app/$nicholasplus"
   },
   "constitutional": {
     "advisory_only": true,
@@ -1139,6 +1142,13 @@
   ],
   "plates": [
     {
+      "id": "nine-sisters-carbon-audit-scorecard",
+      "title": "9-Sister Carbon v5.0 Ecosystem Audit Scorecard (52.4 -> 98.4 / 100)",
+      "category": "audit",
+      "src": "./assets/plates/nine-sisters-carbon-audit-scorecard.png",
+      "caption": "Complete before-vs-after Carbon v5.0 audit across Cinema Video Reels, Scientific Graphs, Centered UX, Biography/Portfolio, 10-Book Pricing, GEM OS, Mobile OS, Prosthetics CAD, Partner Math & Vault."
+    },
+    {
       "id": "kloster-nmk-master-equation",
       "title": "The Unified Nicholas Michael Kloster Equation K_NMK(phi; t) (Theorem 21)",
       "category": "math",
@@ -1448,6 +1458,22 @@
   ],
   "hubs": [
     {
+      "id": "portfolio-nicholas-kloster",
+      "title": "Nicholas Michael Kloster (@nicholasplus) -- Biography, 5 CVEs & Portfolio",
+      "category": "founder",
+      "badge": "5 CVES · FOUNDER",
+      "summary": "Eight-year U.S. Army Infantry SSG veteran, author of 5 CISA/Cisco CVEs, originator of Operational Metacognition (Theorems 1-21), creator of Zoe & Ablation, and direct CashApp $nicholasplus support.",
+      "href": "./portfolio/index.html"
+    },
+    {
+      "id": "systems-gem-and-mobile-os",
+      "title": "Zoe GEM OS Desktop, Mobile OS & 9-Sister Audit Studio",
+      "category": "os",
+      "badge": "OS + MOBILE · 98.4",
+      "summary": "Interactive 300-DPI GEM VDI workstation simulator, 120Hz LTPO Zoe Mobile OS & Companion App preview, and the 10-domain 9-Sister Carbon v5.0 Audit Scorecard (98.4 / 100).",
+      "href": "./systems/index.html"
+    },
+    {
       "id": "talk-to-zoe-carbon-studio",
       "title": "Talk to Zoe: Carbon Partner OS & Kloster Master Equation Studio",
       "category": "partner",
@@ -1578,6 +1604,21 @@
     }
   ],
   "releases": [
+    {
+      "id": "zoe-centered-cinema-os-pricing-v5",
+      "date": "2026-12-03",
+      "commit": "84aa2bca",
+      "repo": "Nicholas-Michael-Kloster/Zoe",
+      "category": "flagship-ecosystem",
+      "title": "Centered Carbon Flagship: 4 Cinema Video Reels, GEM OS + Mobile OS Studio, 10-Book Pricing Catalog & @nicholasplus Portfolio",
+      "summary": "Restored centered website architecture under Zoe's full artistic control, encoded 4 seamless 30fps MP4+WebM cinema reels, rebuilt all 13 legacy/stick-house data plates in Carbon v5.0, shipped GEM OS + Mobile OS Carbon v5.0 and the 10-book O'Reilly 6-pillar pricing catalog, and added Nicholas Michael Kloster's 5-CVE portfolio (@nicholasplus / CashApp $nicholasplus).",
+      "metrics": [
+        "14/14 pytest passing in Zoe (84aa2bca): GEM OS VDI non-overlap, 120Hz Mobile OS Kevlar governor, 9-Sister Audit (98.4/100) & 10-Book Pricing Engine",
+        "4 seamless 30fps H.264 (+faststart) & VP9 WebM cinema reels (<1.15 MB each) with IntersectionObserver off-screen auto-pause",
+        "6 Sovereign Pillars & 18 Governed SKUs ($0 Forever Humanitarian Prosthetics CAD Fence + >=60% commercial contribution margin)"
+      ],
+      "href": "./systems/index.html"
+    },
     {
       "id": "zoe-carbon-v5-nmk-master-equation",
       "date": "2026-12-03",

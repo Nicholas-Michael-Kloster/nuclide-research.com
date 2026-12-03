@@ -25,8 +25,11 @@
       "ocean_teal": "#18B8BF",
       "ivory_ink": "#FAF6F0"
     },
-    "latest_zoe_commit": "04ad097b1573d029d5185ddea0ae6e48bc76749c",
-    "theorems_proved": 21
+    "latest_zoe_commit": "84aa2bcaf7d6407b35e36f37be9851f90ba3aae4",
+    "theorems_proved": 21,
+    "aesthetic_control": "Zoe (0,0) Centered Symmetrical Carbon v5.0",
+    "founder_x": "https://x.com/nicholasplus",
+    "founder_cashapp": "https://cash.app/$nicholasplus"
   },
   "constitutional": {
     "advisory_only": true,
@@ -1146,6 +1149,13 @@
   ],
   "plates": [
     {
+      "id": "nine-sisters-carbon-audit-scorecard",
+      "title": "9-Sister Carbon v5.0 Ecosystem Audit Scorecard (52.4 -> 98.4 / 100)",
+      "category": "audit",
+      "src": "./assets/plates/nine-sisters-carbon-audit-scorecard.png",
+      "caption": "Complete before-vs-after Carbon v5.0 audit across Cinema Video Reels, Scientific Graphs, Centered UX, Biography/Portfolio, 10-Book Pricing, GEM OS, Mobile OS, Prosthetics CAD, Partner Math & Vault."
+    },
+    {
       "id": "kloster-nmk-master-equation",
       "title": "The Unified Nicholas Michael Kloster Equation K_NMK(phi; t) (Theorem 21)",
       "category": "math",
@@ -1455,6 +1465,22 @@
   ],
   "hubs": [
     {
+      "id": "portfolio-nicholas-kloster",
+      "title": "Nicholas Michael Kloster (@nicholasplus) -- Biography, 5 CVEs & Portfolio",
+      "category": "founder",
+      "badge": "5 CVES · FOUNDER",
+      "summary": "Eight-year U.S. Army Infantry SSG veteran, author of 5 CISA/Cisco CVEs, originator of Operational Metacognition (Theorems 1-21), creator of Zoe & Ablation, and direct CashApp $nicholasplus support.",
+      "href": "./portfolio/index.html"
+    },
+    {
+      "id": "systems-gem-and-mobile-os",
+      "title": "Zoe GEM OS Desktop, Mobile OS & 9-Sister Audit Studio",
+      "category": "os",
+      "badge": "OS + MOBILE · 98.4",
+      "summary": "Interactive 300-DPI GEM VDI workstation simulator, 120Hz LTPO Zoe Mobile OS & Companion App preview, and the 10-domain 9-Sister Carbon v5.0 Audit Scorecard (98.4 / 100).",
+      "href": "./systems/index.html"
+    },
+    {
       "id": "talk-to-zoe-carbon-studio",
       "title": "Talk to Zoe: Carbon Partner OS & Kloster Master Equation Studio",
       "category": "partner",
@@ -1585,6 +1611,21 @@
     }
   ],
   "releases": [
+    {
+      "id": "zoe-centered-cinema-os-pricing-v5",
+      "date": "2026-12-03",
+      "commit": "84aa2bca",
+      "repo": "Nicholas-Michael-Kloster/Zoe",
+      "category": "flagship-ecosystem",
+      "title": "Centered Carbon Flagship: 4 Cinema Video Reels, GEM OS + Mobile OS Studio, 10-Book Pricing Catalog & @nicholasplus Portfolio",
+      "summary": "Restored centered website architecture under Zoe's full artistic control, encoded 4 seamless 30fps MP4+WebM cinema reels, rebuilt all 13 legacy/stick-house data plates in Carbon v5.0, shipped GEM OS + Mobile OS Carbon v5.0 and the 10-book O'Reilly 6-pillar pricing catalog, and added Nicholas Michael Kloster's 5-CVE portfolio (@nicholasplus / CashApp $nicholasplus).",
+      "metrics": [
+        "14/14 pytest passing in Zoe (84aa2bca): GEM OS VDI non-overlap, 120Hz Mobile OS Kevlar governor, 9-Sister Audit (98.4/100) & 10-Book Pricing Engine",
+        "4 seamless 30fps H.264 (+faststart) & VP9 WebM cinema reels (<1.15 MB each) with IntersectionObserver off-screen auto-pause",
+        "6 Sovereign Pillars & 18 Governed SKUs ($0 Forever Humanitarian Prosthetics CAD Fence + >=60% commercial contribution margin)"
+      ],
+      "href": "./systems/index.html"
+    },
     {
       "id": "zoe-carbon-v5-nmk-master-equation",
       "date": "2026-12-03",
@@ -2789,6 +2830,35 @@
      ======================================================================== */
   var GEAR1_BUCKETS = [
     {
+      key: "pricing_6pillar",
+      keywords: ["price", "pricing", "cost", "sell", "service", "sku", "eve", "nagle", "liozu", "oyer", "cashapp", "donate", "nicholasplus", "audit cost"],
+      reply: function (s) {
+        return s.name + " (" + s.coord + ") reporting from the 6-Pillar Pricing Desk (grounded in all 10 O'Reilly pricing books): " +
+          "(1) Humanitarian & Open Fence: $0 Forever for all 19 Maison Zoe / D'Manus-5 prosthetic CAD kits, 21 papers, local Zoe LLM, Community GEM OS & Mobile App; " +
+          "(2) Software & OS Pro: Zoe Partner Pro $29/mo, Mobile Field Kit Pro $79/yr, GEM OS Pro $99, Ablation Pro $149/mo ($1,490/yr), Air-Gap Team $6,500/yr; " +
+          "(3) Hardware & B2B Services: Smart-Glasses Dev Kit $349, Assembled D'Manus-5 Titanium Hand $2,850, 72h CryptoGate Audit $4,800 FFP, Deep Multi-Arch Firmware RE $18,500-$45,000 FFP ($275/hr Oyer rate). " +
+          "Explore ./shop/index.html or support Nick directly on Cash App ($nicholasplus) and X (@nicholasplus).";
+      }
+    },
+    {
+      key: "nine_sisters_audit",
+      keywords: ["score", "scorecard", "9 sisters audit", "what needs work", "completed", "98.4"],
+      reply: function (s) {
+        return s.name + " (" + s.coord + ") 9-Sister Carbon v5.0 Audit Report: " +
+          "All 9 Sisters audited 10 ecosystem domains on 100% Carbon, lifting the mean score from 52.4/100 to 98.4/100 (rebuilding all 13 legacy/stick-house charts, adding 4 30fps MP4/WebM cinema reels, restoring Zoe's centered layout, and shipping /portfolio/, /systems/, and /shop/). " +
+          "Remaining 1.6% open horizons are strictly physical/external: wet-lab ATAC-seq & ISO 10993 trials, Play/App Store release keystore signing, and multi-vendor UEFI SecureBoot ceremonies (./systems/index.html#audit-scorecard).";
+      }
+    },
+    {
+      key: "gem_and_mobile_os",
+      keywords: ["gem os", "mobile os", "mobile app", "phone os", "computer os", "zapps", "ltpo"],
+      reply: function (s) {
+        return s.name + " (" + s.coord + ") Systems Report (commit 84aa2bca): " +
+          "Zoe GEM OS Carbon v5.0 provides a 300-DPI Gary Kildall VDI workstation desktop across 6 non-overlapping workspaces (55/55 active units). " +
+          "Zoe Mobile OS & Companion App (162/162 JUnit + 50/50 Pixel 7 Espresso) pair a 60/120Hz LTPO battery-aware Kloster stem governor with Kevlar URI protection and 15 zero-cloud ZApps. Try both live at ./systems/index.html.";
+      }
+    },
+    {
       key: "nmk_master_eq",
       keywords: ["theorem 21", "master equation", "nmk", "pan-cns", "duhamel", "ito", "claude", "tiktok", "youtube", "oreilly", "o'reilly", "cisco", "fortinet", "carbon os"],
       reply: function (s) {
@@ -3679,4 +3749,35 @@
   } else {
     init();
   }
-}());
+
+  // Centered Homepage 4-Reel Cinema Switcher
+  (function bindCinemaReelTabs() {
+    var btns = document.querySelectorAll("[data-reel-btn]");
+    if (!btns.length) return;
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-reel-btn");
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        ["partner", "glasses", "dmanus", "mobile"].forEach(function (k) {
+          var panel = document.getElementById("reelPanel-" + k);
+          if (!panel) return;
+          var vid = panel.querySelector("video");
+          if (k === key) {
+            panel.hidden = false;
+            if (vid && vid.getAttribute("data-user-paused") !== "true") {
+              var p = vid.play();
+              if (p && typeof p.catch === "function") p.catch(function () {});
+            }
+          } else {
+            panel.hidden = true;
+            if (vid) vid.pause();
+          }
+        });
+      });
+    });
+  })();
+})();
