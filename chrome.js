@@ -11,7 +11,7 @@
   var AURA_STORAGE_KEY = "zoe_folio_aura";
   var KIT_STORAGE_KEY = "nuclide_research_kit_v5";
   var VELLUM_THEME_COLOR = "#FDF6E4";
-  var NOCTURNAL_THEME_COLOR = "#0E1014";
+  var NOCTURNAL_THEME_COLOR = "#13050C";
   var VALID_AURAS = Object.create(null);
   VALID_AURAS.ruby = true;
   VALID_AURAS.rose = true;
@@ -30,13 +30,13 @@
     btn.setAttribute("aria-pressed", isNocturnal ? "true" : "false");
     btn.setAttribute(
       "aria-label",
-      isNocturnal ? "Switch to Archival Vellum theme" : "Switch to Nocturnal Velvet theme"
+      isNocturnal ? "Switch to Daylight Vellum theme" : "Switch to Nocturnal Ruby theme"
     );
     var labelEl = btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
     if (labelEl) {
-      labelEl.textContent = isNocturnal ? "Vellum" : "Velvet";
+      labelEl.textContent = isNocturnal ? "Daylight" : "Ruby Night";
     } else if (btn.hasAttribute("data-theme-toggle")) {
-      btn.textContent = isNocturnal ? "Vellum" : "Velvet";
+      btn.textContent = isNocturnal ? "Daylight" : "Ruby Night";
     }
   }
 
@@ -47,7 +47,7 @@
     }
     var label = document.getElementById("themeToggleLabel");
     if (label) {
-      label.textContent = normalized === "nocturnal" ? "Vellum" : "Velvet";
+      label.textContent = normalized === "nocturnal" ? "Daylight" : "Ruby Night";
     }
     var allToggles = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < allToggles.length; i += 1) {
@@ -134,8 +134,10 @@
     }
     if (savedTheme === "nocturnal" || savedTheme === "vellum") {
       applyThemeVisuals(savedTheme);
-    } else if (document.body && !document.body.getAttribute("data-theme")) {
+    } else if (document.body && document.body.getAttribute("data-theme") === "vellum") {
       applyThemeVisuals("vellum");
+    } else {
+      applyThemeVisuals("nocturnal");
     }
     applyAuraVisuals(isValidAura(savedAura) ? savedAura : "ruby");
   }
@@ -144,7 +146,7 @@
     if (!btn || btn.getAttribute("data-theme-bound") === "1") return;
     btn.setAttribute("data-theme-bound", "1");
     btn.addEventListener("click", function () {
-      var cur = document.body ? document.body.getAttribute("data-theme") : "vellum";
+      var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
       applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
     });
   }

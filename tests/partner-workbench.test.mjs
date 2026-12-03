@@ -161,7 +161,7 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   assert.notEqual(data.ablation_tiers[0].cta_href, "#buy", "ablation_tiers[0].cta_href must NOT point to #buy");
 });
 
-test("all 18 HTML pages coordinate onto the unified Left/Right split navigation system with zero U+2014", () => {
+test("all 19 HTML pages coordinate onto the unified navigation system with zero U+2014", () => {
   const pages = ["index.html"];
   for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
     if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
@@ -171,7 +171,8 @@ test("all 18 HTML pages coordinate onto the unified Left/Right split navigation 
       }
     }
   }
-  assert.equal(pages.length, 18, `Expected all 18 HTML pages (including portfolio/index.html, excluding removed shop), found ${pages.length}`);
+  assert.equal(pages.length, 19, `Expected all 19 HTML pages (including zoe/index.html and portfolio/index.html, excluding removed shop), found ${pages.length}`);
+  assert.equal(pages.includes(path.join("zoe", "index.html")), true, "zoe/index.html must exist");
   assert.equal(pages.includes(path.join("portfolio", "index.html")), true, "portfolio/index.html must exist");
   assert.equal(pages.includes(path.join("shop", "index.html")), false, "shop/index.html must not exist");
 

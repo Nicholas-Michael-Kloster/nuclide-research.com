@@ -17,6 +17,7 @@ CHROME_PATH = "/usr/bin/google-chrome"
 
 ROUTES = [
     "index.html",
+    "zoe/index.html",
     "ablation/index.html",
     "sisters/index.html",
     "portfolio/index.html",
@@ -31,7 +32,7 @@ ROUTES = [
 VIEWPORTS = [
     ("desktop", 1440, 900, ROUTES),
     ("mobile", 390, 844, ROUTES),
-    ("narrow", 375, 812, ["index.html", "sisters/index.html", "portfolio/index.html"]),
+    ("narrow", 375, 812, ["index.html", "zoe/index.html", "sisters/index.html", "portfolio/index.html"]),
 ]
 
 

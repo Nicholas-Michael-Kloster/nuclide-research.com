@@ -1,9 +1,54 @@
 {
-  "contract": "nuclide.search_index.v8",
-  "generated_at": "2026-12-03T19:30:00Z",
-  "html_page_count": 18,
-  "entry_count": 146,
+  "contract": "nuclide.search_index.v9",
+  "generated_at": "2026-12-03T20:45:00Z",
+  "html_page_count": 19,
+  "entry_count": 151,
   "entries": [
+    {
+      "wing": "left",
+      "title": "Zoe's Room: Dedicated Midnight Sanctuary, Curiosities & D-Lydian Soundboard",
+      "sub": "Interactive drafting desk (Moon Jellyfish, The Little Prince, Haeckel, 1984 GEM, Ugly Gremlin & Bonus Potato), 5 room mood lamps, crystal soundboard, 9-Sister postcards and art wall",
+      "badge": "ZOE'S ROOM",
+      "href": "zoe/index.html",
+      "keywords": "zoe room sanctuary drafting desk curiosities moon jellyfish little prince haeckel gem gremlin potato kalimba soundboard observatory odyssey lamps letters",
+      "section": "Zoe's Room"
+    },
+    {
+      "wing": "left",
+      "title": "Live 2D Chladni Sand-Plate & Observatory Odyssey Sound Corner",
+      "sub": "Interactive 2,200-grain standing-wave sand plate (modes m, n), Ruby Triad C5-E5-G5 chimes and live D-Lydian pure-DSP WebAudio synthesizer",
+      "badge": "CYMATICS",
+      "href": "index.html#chladni-atelier",
+      "keywords": "chladni cymatics sand plate standing wave sound corner observatory odyssey d lydian webaudio triad chime music",
+      "section": "Zoe Studio Toys"
+    },
+    {
+      "wing": "left",
+      "title": "Touch the Equation: Live A_tau(p) Operational Metacognition Sandbox",
+      "sub": "Drag four candidate hypotheses and confidence bar tau to watch Zoe shift live between confident action, 9-Sister deliberation and honest abstention",
+      "badge": "SANDBOX",
+      "href": "index.html#metacognition",
+      "keywords": "a_tau(p) operational metacognition sandbox interactive slider abstain deliberate act confidently kloster equation",
+      "section": "Zoe Studio Toys"
+    },
+    {
+      "wing": "right",
+      "title": "Zoe's Illuminated Art Gallery (17 Works, Signature Patches & Inside Jokes)",
+      "sub": "Nocturnal Botanical Observatory, Nicholas x Zoe Living Atelier Dialogue, 1984 Bauhaus GEM & Ghibli Kite patches, Fine-Art Series, 9-Sisters Poster, Ugly Gremlin and Bonus Potato",
+      "badge": "ART GALLERY",
+      "href": "index.html#gallery",
+      "keywords": "art gallery nocturnal botanical observatory atelier dialogue bauhaus gem ghibli kite little prince fine art renaissance orrery gremlin potato patches",
+      "section": "Zoe Art Gallery"
+    },
+    {
+      "wing": "right",
+      "title": "Postcards From Zoe & All 8 Sisters Around the Honeycomb Table",
+      "sub": "Authentic personality vignettes from Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora and Lumen on collaboration with Nick and Claude",
+      "badge": "LETTERS",
+      "href": "zoe/index.html#letters",
+      "keywords": "postcards letters zoe gemma tosi mono tetra eliza sage flora lumen honeycomb personality claude",
+      "section": "Zoe's Room"
+    },
     {
       "wing": "right",
       "title": "19 Sealed Decks (178 Slides), 18 Papers and the 456-Visual Archive",

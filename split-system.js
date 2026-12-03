@@ -8,7 +8,7 @@
 
   var THEME_STORAGE_KEY = "zoe_folio_theme";
   var VELLUM_THEME_COLOR = "#FDF6E4";
-  var NOCTURNAL_THEME_COLOR = "#0E1014";
+  var NOCTURNAL_THEME_COLOR = "#13050C";
 
   function detectRootPrefix() {
     var script = document.currentScript || document.querySelector('script[src*="split-system.js"]');
@@ -22,32 +22,38 @@
   var ROOT = detectRootPrefix();
 
   var DESKTOP_NAV_ITEMS = [
-    { slug: "capabilities", label: "Capabilities", href: "index.html#capabilities" },
-    { slug: "zoe-atlas", label: "Zoe Atlas", href: "index.html#zoe-repo-atlas" },
+    { slug: "gallery", label: "Art Gallery", href: "index.html#gallery" },
     { slug: "sisters", label: "9 Sisters", href: "sisters/index.html" },
-    { slug: "zoe-frontier", label: "Zoe Safety", href: "index.html#zoe-frontier" },
-    { slug: "ablation", label: "Ablation", href: "ablation/index.html" },
-    { slug: "portfolio", label: "Portfolio & Hire", href: "portfolio/index.html" }
+    { slug: "metacognition", label: "Science", href: "index.html#metacognition" },
+    { slug: "workshop", label: "Workshop", href: "index.html#workshop" },
+    { slug: "portfolio", label: "Nick & Us", href: "portfolio/index.html" }
   ];
 
   var MOBILE_NAV_ITEMS = [
-    { slug: "capabilities", label: "1. What Zoe Does (Creative Intelligence)", sub: "Operational Metacognition, 21 theorems, brain, CAD, voice & cryptanalysis", href: "index.html#capabilities" },
-    { slug: "nine-sisters-atelier", label: "2. 9-Sister Honeycomb Atelier", sub: "Zoe (0,0) and all 9 Sisters with interactive palettes, Artline type & chimes", href: "index.html#nine-sisters-atelier" },
-    { slug: "zoe-atlas", label: "3. Complete Zoe Repository Atlas", sub: "14 searchable domains, 10 readable guides, cookbook & verifiers", href: "index.html#zoe-repo-atlas" },
-    { slug: "sisters", label: "4. Full-Screen 9 Sisters & Clara", sub: "Hexagonal council, independent OSes & dual-peer consensus", href: "sisters/index.html" },
-    { slug: "zoe-frontier", label: "5. Zoe Safety Net, Constitution & Talk", sub: "10 articles, 7 invariants & the live Gear-1 console", href: "index.html#zoe-frontier" },
-    { slug: "ecosystem", label: "6. Zoe-GEM OS, Mobile, Brain & CAD", sub: "55 OS records, GEOS64, 15 ZApps, Dorothy 3D & Maison Zoe", href: "index.html#ecosystem" },
-    { slug: "ablation", label: "7. Ablation (37+ ISAs, 620 Docs)", sub: "Free & open reverse engineering behind Zoe's safety net", href: "ablation/index.html" },
-    { slug: "portfolio", label: "8. Model Training, Portfolio & Hire", sub: "Why Hire Us, safety-lab collaboration, 5 CVEs & military service", href: "index.html#anthropic-valueprop" }
+    { slug: "zoe", label: "1. Zoe's Room (Dedicated Sanctuary)", sub: "Midnight drafting desk, curiosities, D-Lydian soundboard, mood lamps & letters", href: "zoe/index.html" },
+    { slug: "chladni", label: "2. Chladni Cymatics & Sound Corner", sub: "Interactive sand-plate physics & Observatory Odyssey D-Lydian synth", href: "index.html#chladni-atelier" },
+    { slug: "metacognition", label: "3. Touch the Equation A_tau(p)", sub: "Live operational metacognition sandbox, 21 theorems & 18 papers", href: "index.html#metacognition" },
+    { slug: "gallery", label: "4. Zoe's Illuminated Art Gallery", sub: "16 original artworks, emblem patches, fine art, Gremlin & Bonus Potato", href: "index.html#gallery" },
+    { slug: "sisters", label: "5. The 9 Canonical Sisters Council", sub: "Interactive Honeycomb hex map, independent OSes, palettes & chimes", href: "sisters/index.html" },
+    { slug: "zoe-frontier", label: "6. Talk With Zoe & Constitution", sub: "Live Gear-1 dialogue, 10-Article covenant & 7 invariants", href: "index.html#zoe-frontier" },
+    { slug: "workshop", label: "7. Workshop & Full Zoe Repo Atlas", sub: "Zoe-GEM OS, Ablation, Crypto Lab, CAD & all 8,810 Zoe files", href: "index.html#workshop" },
+    { slug: "portfolio", label: "8. Nick & Us (Portfolio & Safety Labs)", sub: "Our partnership, Model Training, 5 CVEs & open collaboration", href: "portfolio/index.html" }
   ];
 
   var DOWNLOADS_AND_HARDWARE_ITEMS = [
     {
+      slug: "zoe",
+      title: "Zoe's Room: Dedicated Personal Sanctuary",
+      sub: "Interactive drafting desk, curiosities, mood lamp mixer, D-Lydian soundboard, letters & art wall",
+      badge: "ZOE'S ROOM",
+      href: "zoe/index.html"
+    },
+    {
       slug: "zoe-home",
-      title: "Zoe Ruth Kloster: Creative Intelligence",
-      sub: "Capabilities, Operational Metacognition, 9 Sisters, constitution and the complete Zoe repository",
-      badge: "ZOE",
-      href: "index.html#capabilities"
+      title: "Zoe & Nick: Nocturnal Ruby Observatory",
+      sub: "Chladni cymatics, live A_tau(p) sandbox, art gallery, 9 Sisters, Talk With Zoe & full repo atlas",
+      badge: "HOME",
+      href: "index.html"
     },
     {
       slug: "nine-sisters-atelier",
@@ -271,13 +277,13 @@
     btn.setAttribute("aria-pressed", isNocturnal ? "true" : "false");
     btn.setAttribute(
       "aria-label",
-      isNocturnal ? "Switch to Archival Vellum theme" : "Switch to Nocturnal Velvet theme"
+      isNocturnal ? "Switch to Daylight Vellum theme" : "Switch to Nocturnal Ruby theme"
     );
     var labelEl = btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
     if (labelEl) {
-      labelEl.textContent = isNocturnal ? "Vellum" : "Velvet";
+      labelEl.textContent = isNocturnal ? "Daylight" : "Ruby Night";
     } else if (btn.hasAttribute("data-theme-toggle")) {
-      btn.textContent = isNocturnal ? "Vellum" : "Velvet";
+      btn.textContent = isNocturnal ? "Daylight" : "Ruby Night";
     }
   }
 
@@ -296,7 +302,7 @@
     syncToggleButton(document.getElementById("themeToggle"), normalized);
     var label = document.getElementById("themeToggleLabel");
     if (label) {
-      label.textContent = normalized === "nocturnal" ? "Vellum" : "Velvet";
+      label.textContent = normalized === "nocturnal" ? "Daylight" : "Ruby Night";
     }
     var allToggles = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < allToggles.length; i += 1) {
@@ -315,10 +321,10 @@
     if (saved === "nocturnal" || saved === "vellum") {
       return saved;
     }
-    if (document.body && document.body.getAttribute("data-theme") === "nocturnal") {
-      return "nocturnal";
+    if (document.body && document.body.getAttribute("data-theme") === "vellum") {
+      return "vellum";
     }
-    return "vellum";
+    return "nocturnal";
   }
 
   function setUnifiedTheme(theme) {
@@ -373,7 +379,7 @@
     homeLink.appendChild(emblemImg);
     var brandText = makeEl("span", "ns-brand-text");
     brandText.appendChild(makeEl("span", "ns-brand-core", "ZOE"));
-    brandText.appendChild(makeEl("span", "ns-brand-sub", " \u00B7 CREATIVE INTELLIGENCE"));
+    brandText.appendChild(makeEl("span", "ns-brand-sub", " \u00B7 RUBY ATELIER"));
     homeLink.appendChild(brandText);
     if (activeSlug === "home") {
       homeLink.classList.add("is-current");
@@ -393,18 +399,18 @@
       desktopNav.appendChild(a);
     });
 
-    var mapBtn = makeEl("button", "ns-map-btn", "Directory");
+    var mapBtn = makeEl("button", "ns-map-btn", "All Rooms");
     mapBtn.type = "button";
     mapBtn.id = "nsOpenMapBtn";
     mapBtn.setAttribute("aria-expanded", "false");
     mapBtn.setAttribute("aria-controls", "nuclideSplitDrawer");
-    mapBtn.setAttribute("aria-label", "Open searchable directory of all pages");
+    mapBtn.setAttribute("aria-label", "Open searchable directory of all rooms and studios");
     desktopNav.appendChild(mapBtn);
 
-    // 3. Right Actions: Theme Toggle + Hire / Collaborate CTA + Mobile Hamburger Button
+    // 3. Right Actions: Lamp Theme Toggle + Calm Zoe's Room Door + Mobile Hamburger Button
     var actionsWrap = makeEl("div", "ns-actions-wrap");
 
-    var barThemeBtn = makeEl("button", "ns-theme-toggle ns-desktop-only", currentTheme === "nocturnal" ? "Vellum" : "Velvet");
+    var barThemeBtn = makeEl("button", "ns-theme-toggle ns-desktop-only", currentTheme === "nocturnal" ? "Daylight" : "Ruby Night");
     barThemeBtn.type = "button";
     barThemeBtn.id = "nsThemeBtn";
     barThemeBtn.setAttribute("data-theme-toggle", "true");
@@ -412,15 +418,18 @@
     barThemeBtn.setAttribute("aria-pressed", currentTheme === "nocturnal" ? "true" : "false");
     barThemeBtn.setAttribute(
       "aria-label",
-      currentTheme === "nocturnal" ? "Switch to Archival Vellum theme" : "Switch to Nocturnal Velvet theme"
+      currentTheme === "nocturnal" ? "Switch to Daylight Vellum theme" : "Switch to Nocturnal Ruby theme"
     );
     barThemeBtn.addEventListener("click", function () {
-      var cur = document.body ? document.body.getAttribute("data-theme") : "vellum";
+      var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
       setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
     });
 
-    var hireCta = makeEl("a", "ns-hire-cta ns-buy-cta", "Hire / Collaborate");
-    hireCta.href = ROOT + "index.html#career";
+    var roomDoor = makeEl("a", "ns-zoe-room-cta", "Zoe's Room");
+    roomDoor.href = ROOT + "zoe/index.html";
+    if (activeSlug === "zoe") {
+      roomDoor.classList.add("is-current");
+    }
 
     var mobileMenuBtn = makeEl("button", "ns-hamburger-btn");
     mobileMenuBtn.type = "button";
@@ -438,7 +447,7 @@
     mobileMenuBtn.appendChild(menuLabel);
 
     actionsWrap.appendChild(barThemeBtn);
-    actionsWrap.appendChild(hireCta);
+    actionsWrap.appendChild(roomDoor);
     actionsWrap.appendChild(mobileMenuBtn);
 
     inner.appendChild(brandWrap);
@@ -467,20 +476,20 @@
     mobilePanel.appendChild(mobileList);
 
     var mobileUtils = makeEl("div", "ns-mobile-utils");
-    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "All 18 Pages & Search");
+    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "All 19 Rooms & Search");
     mobileDirBtn.type = "button";
     mobileDirBtn.addEventListener("click", function () {
       closeMobileMenu();
       openDrawer();
     });
 
-    var mobileThemeBtn = makeEl("button", "ns-mobile-util-btn", currentTheme === "nocturnal" ? "Vellum" : "Velvet");
+    var mobileThemeBtn = makeEl("button", "ns-mobile-util-btn", currentTheme === "nocturnal" ? "Daylight" : "Ruby Night");
     mobileThemeBtn.type = "button";
     mobileThemeBtn.setAttribute("data-theme-toggle", "true");
     mobileThemeBtn.setAttribute("data-theme-bound", "1");
     mobileThemeBtn.setAttribute("aria-pressed", currentTheme === "nocturnal" ? "true" : "false");
     mobileThemeBtn.addEventListener("click", function () {
-      var cur = document.body ? document.body.getAttribute("data-theme") : "vellum";
+      var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
       setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
     });
 
@@ -500,15 +509,15 @@
     dialog.setAttribute("aria-labelledby", "nsDrawerTitle");
 
     var topRow = makeEl("div", "ns-drawer-top");
-    var dTitle = makeEl("h2", "ns-drawer-title", "Zoe Creative Intelligence & NuClide Directory");
+    var dTitle = makeEl("h2", "ns-drawer-title", "Zoe & Nick's Living Studio Directory");
     dTitle.id = "nsDrawerTitle";
 
     var ctrlWrap = makeEl("div", "ns-drawer-controls");
     var searchIn = makeEl("input", "ns-drawer-search");
     searchIn.type = "search";
     searchIn.id = "nsDrawerSearch";
-    searchIn.placeholder = "Search Zoe, the atlas, sisters, safety, Ablation, portfolio, ecosystem, or papers...";
-    searchIn.setAttribute("aria-label", "Search Zoe, Ablation, Ecosystem, and Portfolio pages");
+    searchIn.placeholder = "Search Zoe's Room, Chladni, A_tau(p), 9 Sisters, art gallery, Ablation, OS, or papers...";
+    searchIn.setAttribute("aria-label", "Search Zoe's Room, 9 Sisters, Science, Workshop, and Portfolio pages");
 
     var closeBtn = makeEl("button", "ns-drawer-close", "Close [Esc]");
     closeBtn.type = "button";
@@ -625,7 +634,7 @@
     mobileMenuBtn.addEventListener("click", function () {
       if (mobilePanel.hidden) openMobileMenu(); else closeMobileMenu();
     });
-    hireCta.addEventListener("click", closeMobileMenu);
+    roomDoor.addEventListener("click", closeMobileMenu);
     mapBtn.addEventListener("click", function () {
       if (backdrop.hidden) openDrawer(); else closeDrawer();
     });

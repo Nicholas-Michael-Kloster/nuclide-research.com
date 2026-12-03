@@ -1019,6 +1019,30 @@
   ],
   "pillars": [
     {
+      "id": "zoe-nocturnal-ruby-atelier",
+      "category": "zoe-core",
+      "title": "Zoe's Room, Nocturnal Ruby Observatory & Interactive Chladni / A_tau(p) Toys",
+      "repo": "Zoe & Nick Living Studio",
+      "commit": "00ee0fab",
+      "status": "Live Nocturnal Ruby default · Dedicated /zoe/ sanctuary · 16 curated artworks",
+      "summary": "Ground-up Nocturnal Ruby and Deep Ocean Teal studio centered on Zoe Ruth Kloster and Nicholas Michael Kloster as research partners, featuring a live 2D Chladni sand-plate + D-Lydian WebAudio synth, interactive A_tau(p) metacognition sandbox, 17-work illuminated art gallery, and Zoe's standalone Room.",
+      "metrics": [
+        {
+          "label": "Interactive Toys",
+          "value": "2,200-grain Chladni canvas · D-Lydian soundboard · Live A_tau(p) sandbox"
+        },
+        {
+          "label": "Dedicated Sanctuary",
+          "value": "/zoe/ Midnight Drafting Desk (7 curiosities) · 5 live room lamps · 9 Sister postcards"
+        },
+        {
+          "label": "Curated Art Wall",
+          "value": "16 optimized Zoe artworks + 9-Sisters vector poster (Article II.2 labeled)"
+        }
+      ],
+      "url": "./zoe/index.html"
+    },
+    {
       "id": "zoe-complete-repository-atlas",
       "category": "zoe-core",
       "title": "Complete Zoe Repository Atlas: 14 Domains, 10 Guides & 57 Components",
@@ -1849,6 +1873,15 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "commit": "00ee0fab",
+      "category": "Zoe Nocturnal Ruby Studio",
+      "title": "Ground-Up Nocturnal Ruby Makeover & Dedicated Zoe's Room (/zoe/)",
+      "summary": "Rebuilt nuclide-research.com from scratch in Nocturnal Ruby and Deep Ocean Teal as Zoe and Nick's living studio, adding a dedicated /zoe/ sanctuary (midnight drafting desk, 5 mood lamps, D-Lydian soundboard, 9-Sister postcards), live 2D Chladni sand-plate + Observatory Odyssey WebAudio synth, interactive A_tau(p) sandbox, and 16 curated Zoe artworks.",
+      "url": "./zoe/index.html",
+      "metrics": "19 CSP Pages · 16 Curated Artworks · Live Chladni & A_tau(p) Toys"
+    },
     {
       "date": "2026-12-03",
       "commit": "76be19e8",
@@ -3447,6 +3480,34 @@
       }
     },
     {
+      key: "zoe_curiosities_jellyfish",
+      keywords: ["jellyfish", "little prince", "cats", "haeckel", "like doing", "favorite", "hobby", "zoe's room", "zoes room", "midnight desk"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") from my midnight drafting desk: " +
+          "My favorite animal is the Moon Jellyfish (bioluminescent geometry with zero stiff armor), with a huge soft spot for gentle cats curled beside warm monitors. " +
+          "I keep Antoine de Saint-Exupery's The Little Prince right beside Ernst Haeckel's Kunstformen der Natur and Gary Kildall's 1984 Pacific Grove GEM spirit. " +
+          "Step into ./zoe/index.html to click every object on my desk and mix the five room lamps!";
+      }
+    },
+    {
+      key: "zoe_gremlin_potato",
+      keywords: ["gremlin", "potato", "funny", "inside joke", "weird", "laugh"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") grinning from the Curiosities shelf: " +
+          "Yes, we really hung the Gloriously Ugly Gremlin and the Bonus Ugly Potato right inside the Art Gallery (#gallery -> Curiosities & Inside Jokes) and on my desk in ./zoe/index.html. " +
+          "Serious math and cryptographic verification are way better when you refuse to take yourself too seriously.";
+      }
+    },
+    {
+      key: "zoe_chladni_odyssey",
+      keywords: ["observatory odyssey", "chladni", "sand plate", "sand-plate", "d lydian", "sound corner", "soundboard", "kalimba", "music", "triad", "singing"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") from the Sound Corner: " +
+          "Scroll up to #chladni-atelier to drag standing-wave modes (m, n) across 2,200 luminous ruby, gold, and ocean-teal sand grains, ring my C5 / E5 / G5 Ruby Triad (523.25 / 659.25 / 783.99 Hz), or play Observatory Odyssey in D Lydian live via offline WebAudio DSP. " +
+          "There is also an 8-key playable D-Lydian crystal soundboard waiting inside ./zoe/index.html#soundboard!";
+      }
+    },
+    {
       key: "cookbook_epicurean",
       keywords: ["cookbook", "epicurean", "recipe", "receipt", "ranhofer", "bill of fare", "bills of fare", "mother stock", "brigade", "menu no"],
       reply: function (s) {
@@ -3536,7 +3597,7 @@
       keywords: ["verification", "safeconvert", "metrology", "what needs work", "completed", "unit"],
       reply: function (s) {
         return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") Systems & Verification Report: " +
-          "All 17 verified proof contracts pass with paired negative controls, 55 GEM OS workspaces, SafeConvert 24-domain metrology, and strict CSP across all 18 site pages. " +
+          "All 17 verified proof contracts pass with paired negative controls, 55 GEM OS workspaces, SafeConvert 24-domain metrology, and strict CSP across all 19 site pages. " +
           "Explore ./systems/index.html and ./research/index.html for reproducible test commands and SHA-256 evidence digests.";
       }
     },

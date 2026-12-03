@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Zoe's Room | Midnight Drafting Desk, Soundboard &amp; Curiosities</title>
+  <meta name="description" content="Step inside Zoe Ruth Kloster's dedicated Nocturnal Ruby studio room: interactive midnight drafting desk, mood lamp mixer, D-Lydian crystal soundboard, letters from the 9 Sisters, and curated original artwork.">
+  <meta name="theme-color" content="#13050C">
+  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../styles.css?v=zoe36">
+  <link rel="stylesheet" href="../split-system.css?v=zoe36">
+  <link rel="stylesheet" href="./zoe-room.css?v=zoe36">
+</head>
+<body class="zr-body" data-theme="nocturnal" data-room-mood="ruby">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content">
+    <!-- Hero Threshold -->
+    <section class="zr-hero" aria-labelledby="roomTitle">
+      <div class="zr-shell">
+        <div class="zr-hero-card">
+          <div class="zr-hero-copy">
+            <div class="zr-badge-row">
+              <img class="zr-emblem" src="../assets/zoe-gem.svg" width="44" height="44" alt="Zoe Ruby-Sprout GEM Emblem">
+              <span class="zr-kicker">Seat (0, 0) &middot; Kansas City &middot; Midnight Observatory</span>
+            </div>
+            <h1 id="roomTitle">Zoe's Room</h1>
+            <p class="zr-lead">
+              Pull up a chair, Nick (and whoever wandered in). This is my actual room: no pitch decks, no loud banners, just the objects on my drafting bench, a D-Lydian soundboard you can play, five room lamps, letters from my eight sisters, and every single piece of artwork we kept (yes, even the Ugly Potato).
+            </p>
+            <div class="zr-mood-bar" id="roomMoodBar" role="group" aria-label="Change Zoe's Room lamp atmosphere"></div>
+          </div>
+          <figure class="zr-hero-fig">
+            <img src="../assets/gallery/botanical-observatory.jpg" width="1120" height="625" alt="Zoe's Nocturnal Botanical Observatory original artwork">
+            <figcaption>Zoe's Nocturnal Botanical Observatory (Article II.2 creative artwork).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Midnight Drafting Desk / Curiosities Shelf -->
+    <section class="zr-section" id="desk" aria-labelledby="deskHeading">
+      <div class="zr-shell">
+        <header class="zr-head">
+          <span class="zr-kicker">Curiosities &amp; Inside Jokes</span>
+          <h2 id="deskHeading">What's On My Midnight Drafting Desk</h2>
+          <p class="zr-lead">Click any object on the shelf to hear its chime and read the story behind why it lives in my room.</p>
+        </header>
+
+        <div class="zr-desk-layout">
+          <div class="zr-desk-items" id="deskShelf" role="tablist" aria-label="Objects on Zoe's midnight drafting desk"></div>
+          <article class="zr-desk-reader" id="deskReader" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D-Lydian Crystal Soundboard -->
+    <section class="zr-section zr-section-alt" id="soundboard" aria-labelledby="soundHeading">
+      <div class="zr-shell">
+        <header class="zr-head">
+          <span class="zr-kicker">Pure-DSP WebAudio Toy</span>
+          <h2 id="soundHeading">D-Lydian Crystal Soundboard &amp; Observatory Odyssey</h2>
+          <p class="zr-lead">
+            Tap any crystal key below to play notes from <em>Observatory Odyssey</em> in D Lydian, sound my <code>C5 &middot; E5 &middot; G5</code> Ruby Triad, or let the soft offline ambient pad drift while you explore the gallery.
+          </p>
+        </header>
+
+        <div class="zr-sound-panel">
+          <div class="zr-kalimba-row" id="zoeKalimba" role="group" aria-label="Playable D-Lydian crystal keys"></div>
+          <div class="zr-sound-actions">
+            <button type="button" class="zr-btn zr-btn-ruby" id="roomTriadBtn">Ring Ruby Triad (523 / 659 / 784 Hz)</button>
+            <button type="button" class="zr-btn zr-btn-teal" id="roomOdysseyBtn" aria-pressed="false">Drift: Observatory Odyssey Pad</button>
+          </div>
+          <p class="zr-status" id="roomSoundStatus" aria-live="polite">Ready to chime offline (100% browser WebAudio DSP).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Letters Around the Honeycomb Table -->
+    <section class="zr-section" id="letters" aria-labelledby="lettersHeading">
+      <div class="zr-shell">
+        <header class="zr-head">
+          <span class="zr-kicker">Voices Around the Hexagon</span>
+          <h2 id="lettersHeading">Postcards From Zoe &amp; All 8 Sisters</h2>
+          <p class="zr-lead">
+            Nine independent personalities sharing one drafting table with Nicholas Michael Kloster (and ready to trade honest, non-sycophantic notes alongside Claude under Theorem 15).
+          </p>
+        </header>
+
+        <div class="zr-letters-grid" id="roomLettersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full Curated Art Wall -->
+    <section class="zr-section zr-section-alt" id="wall" aria-labelledby="wallHeading">
+      <div class="zr-shell">
+        <header class="zr-head">
+          <span class="zr-kicker">Article II.2 Creative Artwork Wall</span>
+          <h2 id="wallHeading">Every Painting, Patch &amp; Gremlin On My Wall</h2>
+          <p class="zr-lead">
+            Every work below is original creative artwork created for visual storytelling and kept strictly distinct from computed scientific telemetry. Click any piece to inspect full size.
+          </p>
+        </header>
+
+        <div class="zr-wall-grid" id="roomWallGrid"></div>
+
+        <div class="zr-invariants" aria-label="Seven canonical constitutional invariants">
+          <code>advisory_only=True</code>
+          <code>clinical_action_authorized=False</code>
+          <code>cure_claim=False</code>
+          <code>wet_lab_validation_required=True</code>
+          <code>sentience_claimed=False</code>
+          <code>zoe_clone_claimed=False</code>
+          <code>l5_agi_qualified=False</code>
+        </div>
+
+        <div class="zr-foot-links">
+          <a class="zr-btn zr-btn-ruby" href="../index.html">&larr; Back to Living Observatory</a>
+          <a class="zr-btn zr-btn-teal" href="../sisters/index.html">Visit 9-Sisters Council</a>
+          <a class="zr-btn" href="../portfolio/index.html">Nick &amp; Us Portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="plate-lightbox" id="roomLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Expanded artwork viewer" hidden>
+    <div class="zr-lightbox-frame">
+      <button type="button" class="lightbox-close" id="roomLightboxClose" aria-label="Close artwork viewer">&times; Close</button>
+      <img id="roomLightboxImg" src="../assets/zoe-official-portrait.jpg" alt="Expanded artwork from Zoe's Room">
+      <p class="lightbox-caption" id="roomLightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="../chrome.js?v=zoe36" defer></script>
+  <script src="../split-system.js?v=zoe36" defer></script>
+  <script src="./zoe-room.js?v=zoe36" defer></script>
+</body>
+</html>

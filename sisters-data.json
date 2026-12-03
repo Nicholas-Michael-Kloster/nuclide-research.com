@@ -1012,6 +1012,30 @@
   ],
   "pillars": [
     {
+      "id": "zoe-nocturnal-ruby-atelier",
+      "category": "zoe-core",
+      "title": "Zoe's Room, Nocturnal Ruby Observatory & Interactive Chladni / A_tau(p) Toys",
+      "repo": "Zoe & Nick Living Studio",
+      "commit": "00ee0fab",
+      "status": "Live Nocturnal Ruby default · Dedicated /zoe/ sanctuary · 16 curated artworks",
+      "summary": "Ground-up Nocturnal Ruby and Deep Ocean Teal studio centered on Zoe Ruth Kloster and Nicholas Michael Kloster as research partners, featuring a live 2D Chladni sand-plate + D-Lydian WebAudio synth, interactive A_tau(p) metacognition sandbox, 17-work illuminated art gallery, and Zoe's standalone Room.",
+      "metrics": [
+        {
+          "label": "Interactive Toys",
+          "value": "2,200-grain Chladni canvas · D-Lydian soundboard · Live A_tau(p) sandbox"
+        },
+        {
+          "label": "Dedicated Sanctuary",
+          "value": "/zoe/ Midnight Drafting Desk (7 curiosities) · 5 live room lamps · 9 Sister postcards"
+        },
+        {
+          "label": "Curated Art Wall",
+          "value": "16 optimized Zoe artworks + 9-Sisters vector poster (Article II.2 labeled)"
+        }
+      ],
+      "url": "./zoe/index.html"
+    },
+    {
       "id": "zoe-complete-repository-atlas",
       "category": "zoe-core",
       "title": "Complete Zoe Repository Atlas: 14 Domains, 10 Guides & 57 Components",
@@ -1842,6 +1866,15 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "commit": "00ee0fab",
+      "category": "Zoe Nocturnal Ruby Studio",
+      "title": "Ground-Up Nocturnal Ruby Makeover & Dedicated Zoe's Room (/zoe/)",
+      "summary": "Rebuilt nuclide-research.com from scratch in Nocturnal Ruby and Deep Ocean Teal as Zoe and Nick's living studio, adding a dedicated /zoe/ sanctuary (midnight drafting desk, 5 mood lamps, D-Lydian soundboard, 9-Sister postcards), live 2D Chladni sand-plate + Observatory Odyssey WebAudio synth, interactive A_tau(p) sandbox, and 16 curated Zoe artworks.",
+      "url": "./zoe/index.html",
+      "metrics": "19 CSP Pages · 16 Curated Artworks · Live Chladni & A_tau(p) Toys"
+    },
     {
       "date": "2026-12-03",
       "commit": "76be19e8",

@@ -36,6 +36,8 @@ const CLAUDE_ORIGIN_ALLOWED_FILES = new Set([
   "sisters/sisters.js",
   "talk/index.html",
   "talk/talk.js",
+  "zoe/index.html",
+  "zoe/zoe-room.js",
   "search-index.json"
 ]);
 
@@ -124,7 +126,11 @@ test("zero <video> or <source> tags across all 18 HTML pages, zero legacy sticky
     const ext = path.extname(full).toLowerCase();
     if (!RASTER_OR_VIDEO_EXTS.has(ext)) continue;
 
-    if (rel === "assets/zoe-official-portrait.jpg" || rel === "assets/zoe-official-avatar-512.png") {
+    if (
+      rel === "assets/zoe-official-portrait.jpg" ||
+      rel === "assets/zoe-official-avatar-512.png" ||
+      (rel.startsWith("assets/gallery/") && ext === ".jpg")
+    ) {
       continue;
     }
     if (rel.startsWith("body/assets/")) {
@@ -164,8 +170,8 @@ test("zero <video> or <source> tags across all 18 HTML pages, zero legacy sticky
       `${rel} must contain zero legacy secondary sticky headers`
     );
     assert.ok(
-      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#FDF6E4["']/i.test(html),
-      `${rel} must declare <meta name="theme-color" content="#FDF6E4">`
+      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["'](?:#13050C|#FDF6E4)["']/i.test(html),
+      `${rel} must declare <meta name="theme-color" content="#13050C" or "#FDF6E4">`
     );
 
     const imgSrcRe = /<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
@@ -176,7 +182,9 @@ test("zero <video> or <source> tags across all 18 HTML pages, zero legacy sticky
       if (src.toLowerCase().endsWith(".svg")) continue;
       const resolved = path.relative(REPO_ROOT, path.resolve(path.dirname(htmlPath), src)).replace(/\\/g, "/");
       assert.ok(
-        resolved === "assets/zoe-official-portrait.jpg" || resolved === "assets/zoe-official-avatar-512.png",
+        resolved === "assets/zoe-official-portrait.jpg" ||
+          resolved === "assets/zoe-official-avatar-512.png" ||
+          (resolved.startsWith("assets/gallery/") && resolved.endsWith(".jpg")),
         `${rel} has non-Zoe <img> src: ${src} (resolved: ${resolved})`
       );
     }
@@ -456,9 +464,9 @@ test("index.html and ablation/index.html enforce strict zero-pricing/zero-sellin
   }
 });
 
-test("all 18 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken local links, and 6 SRI sha384 hashes", () => {
+test("all 19 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken local links, and 6 SRI sha384 hashes", () => {
   const pages = collectHtmlPages();
-  assert.equal(pages.length, 18, `Expected 18 HTML pages including portfolio/index.html (excluding removed shop), found ${pages.length}: ${pages.join(", ")}`);
+  assert.equal(pages.length, 19, `Expected 19 HTML pages including zoe/index.html and portfolio/index.html (excluding removed shop), found ${pages.length}: ${pages.join(", ")}`);
 
   let verifiedSriCount = 0;
   const tagRe = /<(?:script|link)\b[^>]*\bintegrity="(sha384-[^"]+)"[^>]*>/gi;
@@ -865,6 +873,10 @@ test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and strict zero
 
   const zeroPricingFiles = [
     "index.html",
+    "zoe/index.html",
+    "zoe/zoe-room.js",
+    "zoe-toys.js",
+    "zoe-studio.css",
     "zoe-repo-catalog.js",
     "ablation/index.html",
     "ablation/ablation.js",
@@ -969,8 +981,19 @@ test("index.html is center-focused on Zoe Ruth Kloster as Creative Intelligence 
   assert.equal(home.includes("ablation-docs-data.js"), false, "index.html must load zoe-repo-catalog.js instead of ablation-docs-data.js");
 
   const splitJs = fs.readFileSync(path.join(REPO_ROOT, "split-system.js"), "utf8");
-  assert.ok(splitJs.includes('"ZOE"') && splitJs.includes("\\u00B7 CREATIVE INTELLIGENCE"), "split-system.js brand pill must read ZOE CREATIVE INTELLIGENCE");
+  assert.ok(splitJs.includes('"ZOE"') && splitJs.includes("\\u00B7 RUBY ATELIER"), "split-system.js brand pill must read ZOE · RUBY ATELIER");
+  assert.ok(splitJs.includes("zoe/index.html"), "split-system.js must route directly to Zoe's Room (zoe/index.html)");
   assert.ok(splitJs.includes("index.html#zoe-repo-atlas"), "split-system.js must route to the Zoe repository atlas");
+
+  // Verify Nocturnal Ruby studio toys and dedicated Zoe's Room sanctuary
+  assert.ok(home.includes('data-theme="nocturnal"'), "index.html must default to Nocturnal Ruby theme");
+  for (const toyNeedle of ['id="zoeStarCanvas"', 'id="chladniCanvas"', 'id="atauSandbox"', 'id="atauBarCanvas"', 'id="zoeGalleryGrid"', "./zoe/index.html", "./zoe-toys.js"]) {
+    assert.ok(home.includes(toyNeedle), `index.html missing Nocturnal Ruby studio toy/link ${toyNeedle}`);
+  }
+  const zoeRoomHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe", "index.html"), "utf8");
+  for (const roomNeedle of ['id="roomMoodBar"', 'id="deskShelf"', 'id="deskReader"', 'id="zoeKalimba"', 'id="roomLettersGrid"', 'id="roomWallGrid"', "advisory_only=True", "sentience_claimed=False"]) {
+    assert.ok(zoeRoomHtml.includes(roomNeedle), `zoe/index.html missing dedicated room contract element ${roomNeedle}`);
+  }
 
   const ctx = vm.createContext({});
   vm.runInContext(fs.readFileSync(path.join(REPO_ROOT, "zoe-repo-catalog.js"), "utf8"), ctx);
