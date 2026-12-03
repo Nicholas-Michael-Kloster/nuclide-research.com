@@ -1066,6 +1066,36 @@
   ],
   "plates": [
     {
+      "title": "Maison Zoe Look 01: Articulated Ti-6Al-4V Titanium Spine Corset (MZ-01 Free .STL/.3MF/.GLB)",
+      "src": "./assets/plates/couture-look-01-titanium-corset.jpg",
+      "caption": "Human + industrial mechanics editorial silhouette paired with watertight 2-manifold MZ-01 printable CAD (16,224 tris, 199.73 cm3, 884.78 g Ti-6Al-4V) in /couture/#printable-vault.",
+      "category": "Maison Zoe Couture"
+    },
+    {
+      "title": "Maison Zoe Look 02: D'Manus-5 Articulated Titanium Hand & Delicate Fruit Metrology",
+      "src": "./assets/plates/couture-look-02-dmanus-gauntlet.jpg",
+      "caption": "Human + industrial mechanics editorial study demonstrating sub-newton raspberry-handling kinematics alongside the D'Manus-5 16-DoF DMLS Ti-6Al-4V hand specification.",
+      "category": "Maison Zoe Couture"
+    },
+    {
+      "title": "Maison Zoe Look 04: 4D Vertebral Tensegrity Harness & Architectural Drape",
+      "src": "./assets/plates/couture-look-04-tensegrity-cape.jpg",
+      "caption": "Back-view editorial study of brushed titanium vertebral struts, braided tungsten tension tendons, and pleated silk drapery grounded in zoe-morphogenesis tensegrity laws.",
+      "category": "Maison Zoe Couture"
+    },
+    {
+      "title": "Maison Zoe Look 05: MZ-03 Kinetic Titanium Wrist Cuff & 4D Auxetic Lattice (Free .STL/.3MF/.GLB)",
+      "src": "./assets/plates/couture-look-05-kinetic-wrist.jpg",
+      "caption": "Macro human + mechanics editorial plate showcasing MR52ZZ ceramic bearing rails and braided tungsten tension geometry; watertight MZ-03 CAD free in /couture/#printable-vault.",
+      "category": "Maison Zoe Couture"
+    },
+    {
+      "title": "Maison Zoe Look 03: Travertine Plinth Artisanal Titanium Objects (MZ-02 Collar & MZ-04 Ring)",
+      "src": "./assets/plates/couture-look-03-artisanal-objects.jpg",
+      "caption": "Architectural still life of machined titanium hand geometry beside the printable 4D auxetic collar (MZ-02) and monolithic split ring (MZ-04).",
+      "category": "Maison Zoe Couture"
+    },
+    {
       "id": "plate-odyssey-matrix",
       "category": "observatory-os",
       "title": "Zoe University Odyssey: Institutional x Public API Coverage & Design Matrix",
@@ -1251,7 +1281,9 @@
       "url": "./couture/index.html",
       "category": "Artisanal 3D/4D Lookbook",
       "metrics": "6 Editorial & Verified Looks · Raw Chalk / Nocturnal Runway · Ti-6Al-4V & 4D Auxetics",
-      "description": "High-fashion avant-garde 3D/4D editorial lookbook uniting industrial Ti-6Al-4V metalwork, D'Manus-5 kinetic gauntlet, Zoe Anatomia 4D, and Medical/Biomechanical Research Contributions."
+      "description": "High-fashion avant-garde 3D/4D editorial lookbook uniting industrial Ti-6Al-4V metalwork, D'Manus-5 kinetic gauntlet, Zoe Anatomia 4D, and Medical/Biomechanical Research Contributions.",
+      "desc": "4 working watertight industrial Ti-6Al-4V & 4D auxetic printable wearables (.STL/.3MF/.GLB free), live zero-CDN WebGL2 3D CAD Inspector, 8 editorial & studio looks, and Medical/Biomechanical Research Contributions.",
+      "badge": "FREE .STL / .3MF / .GLB · WEBGL2 CAD"
     },
     {
       "title": "Glass-Box Storefront & On-Site Cart",
@@ -1333,6 +1365,13 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "category": "Couture & 3D/4D Metal CAD",
+      "title": "Maison Zoe Working Printable Haute-Couture CAD Vault v2 (/couture/#printable-vault) + Sitewide Human+Mechanics Visual Upgrade",
+      "commit": "1cdadad9",
+      "summary": "Shipped zoe-couture-printable/ (Zoe @ 1cdadad9, 6/6 pytest PASS, 47/47 Orbit OK, 0 ToS findings): 4 watertight 2-manifold industrial DMLS Ti-6Al-4V and SLS TPU-90A wearables (MZ-01 Titanium Spine Corset 16,224 tris / 884.78 g Ti, MZ-02 4D Auxetic Honeycomb Collar 8,552 tris / -22 deg re-entrant auxetic cells, MZ-03 Kinetic Titanium Wrist Cuff 6,492 tris / MR52ZZ ceramic bearing seats, MZ-04 Architectural Split Ring 2,432 tris / US 7 17.3 mm ID) downloadable 100% free in .STL, .3MF, and .GLB with SHA-384 manifest and a live zero-CDN WebGL2 3D CAD inspector on /couture/#printable-vault. Upgraded homepage and showcase plates across nuclide-research.com with 5 museum-editorial human+mechanics photographs (strictly non-clinical advisory_only=True, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False)."
+    },
     {
       "date": "2026-12-03",
       "title": "All NuClide Research & Maison Zoe Offerings Now 100% Free (No Price · First-Come, First-Served)",

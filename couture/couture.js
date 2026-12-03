@@ -78,10 +78,338 @@
   });
 
   if (lbClose) lbClose.addEventListener("click", closeLightbox);
-  if (lb) {
-    lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
-  }
+  if (lb) lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && lb && !lb.hidden) closeLightbox();
   });
+
+  // =========================================================================
+  // LIVE ZERO-CDN WEBGL2 3D PRINTABLE COUTURE GLB INSPECTOR
+  // =========================================================================
+  const PIECES = {
+    corset: {
+      code: "MZ-01-CORSET · WATERTIGHT 2-MANIFOLD",
+      title: "Maison Zoe Titanium Spine Corset",
+      desc: "Ergonomic 12-rib sculptural vertebral corset with 8 articulated M3 / MR63ZZ ceramic-bearing hinge bosses and anterior 5 mm eyelets for raw Florentine silk lacing. Fits EOS M290/M300 DMLS plates.",
+      audit: "Watertight 2-Manifold · 0 open edges · 16,224 tris",
+      bbox: "266.75 x 212.84 x 283.37 mm (Min Wall >= 2.1 mm)",
+      mass: "884.78 g Ti-6Al-4V · 201.72 g PA12 (199.73 cm3)",
+      process: "DMLS / LPBF Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12",
+      bom: "8x MR63ZZ ceramic bearings or M3 Ti pins + 1.8 m raw silk ribbon",
+      base: "./downloads/maison_zoe_titanium_spine_corset",
+      dist: 0.56,
+      pitch: 0.25,
+    },
+    collar: {
+      code: "MZ-02-COLLAR · 4D AUXETIC (-22 DEG)",
+      title: "Maison Zoe 4D Auxetic Honeycomb Collar",
+      desc: "18-cell re-entrant auxetic (nu_eff < 0) sculptural neck collar that flexes ergonomically around the collarbone without pinching, complete with split-front clasp blocks and 4x N52 magnet pockets.",
+      audit: "Watertight 2-Manifold · 0 open edges · 8,552 tris",
+      bbox: "159.18 x 160.98 x 60.73 mm (Min Wall >= 1.65 mm)",
+      mass: "49.19 g TPU-90A · 184.67 g Ti-6Al-4V (41.69 cm3)",
+      process: "SLS TPU-90A (4D auxetic drape) or DMLS Ti-6Al-4V / PA12",
+      bom: "4x N52 4x2 mm neodymium disc magnets in front clasp bores",
+      base: "./downloads/maison_zoe_4d_auxetic_collar",
+      dist: 0.34,
+      pitch: 0.52,
+    },
+    cuff: {
+      code: "MZ-03-CUFF · KINETIC TITANIUM HOROLOGY",
+      title: "Maison Zoe Kinetic Titanium Wrist Cuff",
+      desc: "Ergonomic split brushed-titanium wrist cuff engineered with triple structural rails, 5 dorsal tendon strut bridges, and recessed MR52ZZ miniature hybrid ceramic bearing seats.",
+      audit: "Watertight 2-Manifold · 0 open edges · 6,492 tris",
+      bbox: "75.51 x 56.12 x 57.67 mm (Min Wall >= 2.1 mm)",
+      mass: "83.41 g Ti-6Al-4V · 19.02 g PA12 (18.83 cm3)",
+      process: "DMLS Ti-6Al-4V Grade 23 or 316L Stainless Steel",
+      bom: "5x MR52ZZ ceramic bearings (2x5x2.5 mm) + 0.6 mm tungsten cable",
+      base: "./downloads/maison_zoe_kinetic_cuff",
+      dist: 0.17,
+      pitch: 0.38,
+    },
+    ring: {
+      code: "MZ-04-RING · US SIZE 7 (17.3 MM ID)",
+      title: "Maison Zoe Architectural Split Ring",
+      desc: "Monolithic chamfered titanium split-band ring with tapered sculptural crown, comfort-fit inner bevel, and precision 10-degree architectural tension split. Zero assembly required.",
+      audit: "Watertight 2-Manifold · 0 open edges · 2,432 tris",
+      bbox: "23.06 x 23.10 x 7.80 mm (Min Wall >= 2.5 mm)",
+      mass: "4.55 g Ti-6Al-4V · 1.04 g PA12 (1.03 cm3)",
+      process: "DMLS Ti-6Al-4V, 316L Steel, or Lost-Wax Sterling / Platinum",
+      bom: "Single-piece monolithic printable sculptural jewelry",
+      base: "./downloads/maison_zoe_split_ring",
+      dist: 0.056,
+      pitch: 0.55,
+    },
+  };
+
+  const FINISHES = {
+    titanium: { base: [0.68, 0.70, 0.74], f0: [0.78, 0.80, 0.84], rough: 0.28, metal: 0.88 },
+    obsidian: { base: [0.10, 0.10, 0.12], f0: [0.36, 0.36, 0.42], rough: 0.22, metal: 0.82 },
+    alabaster: { base: [0.84, 0.81, 0.75], f0: [0.05, 0.05, 0.05], rough: 0.48, metal: 0.05 },
+    champagne: { base: [0.82, 0.66, 0.36], f0: [0.95, 0.78, 0.44], rough: 0.24, metal: 0.92 },
+  };
+
+  const canvas = document.getElementById("cadCanvas");
+  const statusEl = document.getElementById("cadStatus");
+  if (!canvas) return;
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, depth: true, preserveDrawingBuffer: true });
+  if (!gl) {
+    if (statusEl) statusEl.textContent = "WebGL2 unavailable - direct STL/3MF downloads active";
+    return;
+  }
+
+  const VS = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 aPos;
+  layout(location=1) in vec3 aNorm;
+  uniform mat4 uVP;
+  uniform mat4 uModel;
+  out vec3 vPos;
+  out vec3 vNorm;
+  void main() {
+    vec4 wp = uModel * vec4(aPos, 1.0);
+    vPos = wp.xyz;
+    vNorm = normalize(mat3(uModel) * aNorm);
+    gl_Position = uVP * wp;
+  }`;
+
+  const FS = `#version 300 es
+  precision highp float;
+  in vec3 vPos;
+  in vec3 vNorm;
+  out vec4 fragColor;
+  uniform vec3 uCam;
+  uniform vec3 uBase;
+  uniform vec3 uF0;
+  uniform float uRough;
+  uniform float uMetal;
+
+  float D_GGX(float ndh, float r) {
+    float a = r * r, a2 = a * a;
+    float d = ndh * ndh * (a2 - 1.0) + 1.0;
+    return a2 / (3.14159265 * d * d + 1e-5);
+  }
+  vec3 F_Schlick(float ct, vec3 f0) {
+    return f0 + (1.0 - f0) * pow(clamp(1.0 - ct, 0.0, 1.0), 5.0);
+  }
+  vec3 aces(vec3 x) {
+    return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+  }
+  void main() {
+    vec3 N = normalize(vNorm);
+    if (!gl_FrontFacing) N = -N;
+    vec3 V = normalize(uCam - vPos);
+    float ndv = max(dot(N, V), 0.001);
+
+    // Subtle micro-brushed satin metal anisotropy modulation
+    float grain = 0.94 + 0.06 * sin(vPos.y * 420.0 + vPos.x * 160.0);
+    vec3 albedo = uBase * grain;
+
+    vec3 L1 = normalize(vec3(1.4, 1.8, 1.6));
+    vec3 L2 = normalize(vec3(-1.5, 0.6, 1.2));
+    vec3 L3 = normalize(vec3(-0.6, 1.2, -1.8));
+    vec3 C1 = vec3(1.65, 1.58, 1.48);
+    vec3 C2 = vec3(0.55, 0.64, 0.78);
+    vec3 C3 = vec3(1.05, 0.82, 0.62);
+
+    vec3 col = vec3(0.0);
+    vec3 Ls[3] = vec3[3](L1, L2, L3);
+    vec3 Cs[3] = vec3[3](C1, C2, C3);
+    for (int i = 0; i < 3; i++) {
+      vec3 L = Ls[i];
+      vec3 H = normalize(L + V);
+      float ndl = max(dot(N, L), 0.0);
+      vec3 F = F_Schlick(max(dot(H, V), 0.0), uF0);
+      float D = D_GGX(max(dot(N, H), 0.0), uRough);
+      vec3 spec = (D * F) * 0.28 * ndl * Cs[i];
+      vec3 diff = (vec3(1.0) - F) * (1.0 - uMetal) * albedo * ndl * Cs[i] * 0.65;
+      col += diff + spec;
+    }
+    // Studio softbox reflection fill so brushed titanium gleams luxuriously
+    vec3 R = reflect(-V, N);
+    float envTop = smoothstep(-0.2, 0.85, R.y);
+    vec3 env = mix(vec3(0.10, 0.09, 0.12), vec3(0.72, 0.70, 0.68), envTop);
+    float fres = pow(1.0 - ndv, 3.6);
+    col += albedo * env * (0.28 + 0.62 * uMetal) + uF0 * fres * 0.42;
+
+    col = pow(aces(col), vec3(1.0 / 2.2));
+    fragColor = vec4(col, 1.0);
+  }`;
+
+  function sh(t, s) {
+    const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
+    return o;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+
+  const U = {
+    vp: gl.getUniformLocation(prog, "uVP"),
+    model: gl.getUniformLocation(prog, "uModel"),
+    cam: gl.getUniformLocation(prog, "uCam"),
+    base: gl.getUniformLocation(prog, "uBase"),
+    f0: gl.getUniformLocation(prog, "uF0"),
+    rough: gl.getUniformLocation(prog, "uRough"),
+    metal: gl.getUniformLocation(prog, "uMetal"),
+  };
+
+  function persp(fovy, asp, n, f) {
+    const t = 1 / Math.tan(fovy * 0.5), nf = 1 / (n - f);
+    return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) * nf, -1, 0, 0, 2 * f * n * nf, 0]);
+  }
+  function lookAt(e, c, u) {
+    let zx = e[0] - c[0], zy = e[1] - c[1], zz = e[2] - c[2];
+    let zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    let xx = u[1] * zz - u[2] * zy, xy = u[2] * zx - u[0] * zz, xz = u[0] * zy - u[1] * zx;
+    let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0,
+      -(xx * e[0] + xy * e[1] + xz * e[2]),
+      -(yx * e[0] + yy * e[1] + yz * e[2]),
+      -(zx * e[0] + zy * e[1] + zz * e[2]), 1,
+    ]);
+  }
+  function mul4(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+      o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+    }
+    return o;
+  }
+  // Rotate Z-up CAD solid to Y-up studio viewer (-90 deg around X)
+  const ZUP_TO_YUP = new Float32Array([1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1]);
+
+  function parseGlb(buf) {
+    const dv = new DataView(buf);
+    if (dv.getUint32(0, true) !== 0x46546C67) throw new Error("Invalid GLB magic");
+    const jLen = dv.getUint32(12, true);
+    const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jLen)));
+    const binOff = 20 + jLen + 8;
+    const prim = json.meshes[0].primitives[0];
+    const getView = accIdx => {
+      const acc = json.accessors[accIdx];
+      const bv = json.bufferViews[acc.bufferView];
+      return { off: binOff + (bv.byteOffset || 0) + (acc.byteOffset || 0), len: bv.byteLength, count: acc.count };
+    };
+    const pv = getView(prim.attributes.POSITION);
+    const nv = getView(prim.attributes.NORMAL);
+    const iv = getView(prim.indices);
+    return {
+      pos: new Uint8Array(buf, pv.off, pv.len),
+      norm: new Uint8Array(buf, nv.off, nv.len),
+      idx: new Uint8Array(buf, iv.off, iv.len),
+      iCount: iv.count,
+    };
+  }
+
+  const meshCache = {};
+  const st = { key: "corset", finish: "titanium", yaw: 0.42, pitch: 0.25, dist: 0.56, dragging: false, lx: 0, ly: 0 };
+
+  async function selectPiece(key) {
+    const p = PIECES[key];
+    if (!p) return;
+    st.key = key;
+    st.dist = p.dist;
+    st.pitch = p.pitch;
+    document.querySelectorAll(".piece-tab").forEach(b => {
+      const a = b.getAttribute("data-piece") === key;
+      b.classList.toggle("is-active", a);
+      b.setAttribute("aria-selected", a ? "true" : "false");
+    });
+    document.getElementById("pCode").textContent = p.code;
+    document.getElementById("pTitle").textContent = p.title;
+    document.getElementById("pDesc").textContent = p.desc;
+    document.getElementById("pAudit").textContent = p.audit;
+    document.getElementById("pBbox").textContent = p.bbox;
+    document.getElementById("pMass").textContent = p.mass;
+    document.getElementById("pProcess").textContent = p.process;
+    document.getElementById("pBom").textContent = p.bom;
+    document.getElementById("dlStl").href = p.base + ".stl";
+    document.getElementById("dl3mf").href = p.base + ".3mf";
+    document.getElementById("dlGlb").href = p.base + ".glb";
+
+    if (!meshCache[key]) {
+      if (statusEl) statusEl.textContent = "Loading " + p.title + "...";
+      const res = await fetch(p.base + ".glb");
+      const parsed = parseGlb(await res.arrayBuffer());
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const vbP = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbP); gl.bufferData(gl.ARRAY_BUFFER, parsed.pos, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+      const vbN = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbN); gl.bufferData(gl.ARRAY_BUFFER, parsed.norm, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+      const eb = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, parsed.idx, gl.STATIC_DRAW);
+      gl.bindVertexArray(null);
+      meshCache[key] = { vao, iCount: parsed.iCount };
+    }
+    if (statusEl) statusEl.textContent = p.code + " · LIVE WEBGL2";
+    window.__coutureCadReady = (window.__coutureCadReady || 0) + 1;
+  }
+
+  document.querySelectorAll(".piece-tab").forEach(b => b.addEventListener("click", () => selectPiece(b.getAttribute("data-piece"))));
+  document.querySelectorAll(".finish-btn").forEach(b => b.addEventListener("click", () => {
+    st.finish = b.getAttribute("data-finish") || "titanium";
+    document.querySelectorAll(".finish-btn").forEach(x => x.classList.toggle("is-active", x === b));
+  }));
+
+  canvas.addEventListener("pointerdown", e => { st.dragging = true; st.lx = e.clientX; st.ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointerup", () => { st.dragging = false; });
+  canvas.addEventListener("pointermove", e => {
+    if (!st.dragging) return;
+    st.yaw += (e.clientX - st.lx) * 0.01;
+    st.pitch = Math.max(-1.1, Math.min(1.1, st.pitch + (e.clientY - st.ly) * 0.008));
+    st.lx = e.clientX; st.ly = e.clientY;
+  });
+  canvas.addEventListener("wheel", e => {
+    const p = PIECES[st.key];
+    st.dist = Math.max(p.dist * 0.45, Math.min(p.dist * 2.2, st.dist * (1 + e.deltaY * 0.001)));
+  }, { passive: true });
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!st.dragging) st.yaw += dt * 0.32;
+
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(2, Math.floor(canvas.clientWidth * dpr));
+    const h = Math.max(2, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0.055, 0.048, 0.068, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+
+    const m = meshCache[st.key];
+    if (m) {
+      const cam = [
+        st.dist * Math.sin(st.yaw) * Math.cos(st.pitch),
+        st.dist * Math.sin(st.pitch),
+        st.dist * Math.cos(st.yaw) * Math.cos(st.pitch),
+      ];
+      const vp = mul4(persp(34 * Math.PI / 180, w / h, 0.005, 10.0), lookAt(cam, [0, 0, 0], [0, 1, 0]));
+      const f = FINISHES[st.finish] || FINISHES.titanium;
+      gl.useProgram(prog);
+      gl.uniformMatrix4fv(U.vp, false, vp);
+      gl.uniformMatrix4fv(U.model, false, ZUP_TO_YUP);
+      gl.uniform3fv(U.cam, cam);
+      gl.uniform3fv(U.base, f.base);
+      gl.uniform3fv(U.f0, f.f0);
+      gl.uniform1f(U.rough, f.rough);
+      gl.uniform1f(U.metal, f.metal);
+      gl.bindVertexArray(m.vao);
+      gl.drawElements(gl.TRIANGLES, m.iCount, gl.UNSIGNED_INT, 0);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  selectPiece("corset").catch(err => {
+    if (statusEl) statusEl.textContent = "3D preview error - direct STL/3MF downloads ready";
+    console.error(err);
+  });
+  requestAnimationFrame(frame);
 })();

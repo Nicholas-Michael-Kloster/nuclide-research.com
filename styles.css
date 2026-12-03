@@ -1974,6 +1974,79 @@ body[data-theme="nocturnal"] .folio-subhero .vault-note-inline code { color: #7C
   border-top: 1px solid var(--rule-soft);
 }
 
+/* Museum-Editorial Human + Industrial Mechanics Showcase Triptych */
+.editorial-showcase-band {
+  margin-top: 34px;
+  padding: 28px 26px 26px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1.5px solid var(--rule);
+  border-top: 3px solid var(--ruby);
+  box-shadow: var(--shadow-folio);
+}
+.editorial-showcase-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.editorial-showcase-head h3 {
+  font-size: 1.38rem;
+  margin: 4px 0 0;
+  letter-spacing: 0.01em;
+}
+.editorial-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.editorial-plate-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-page);
+  border: 1px solid var(--rule-soft);
+  min-width: 0;
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+.editorial-plate-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-folio);
+}
+.editorial-plate-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #140810;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.editorial-plate-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.45s ease;
+}
+.editorial-plate-card:hover .editorial-plate-frame img { transform: scale(1.03); }
+.editorial-plate-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 16px 16px;
+  flex: 1;
+}
+.editorial-plate-card figcaption strong {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.editorial-plate-card figcaption .card-link {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
 .studio-links-strip {
   display: flex;
   flex-wrap: wrap;
@@ -2025,7 +2098,7 @@ body[data-theme="nocturnal"] .folio-subhero .vault-note-inline code { color: #7C
   .defense-comp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .defense-cli-row, .overview-grid { grid-template-columns: 1fr; }
+  .defense-cli-row, .overview-grid, .editorial-triptych { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .defense-plate, .colophon-compact { padding: 20px 18px; }

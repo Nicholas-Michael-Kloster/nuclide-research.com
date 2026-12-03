@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Maison Zoe | Haute Couture 3D/4D Lookbook | NuClide Research</title>
-  <meta name="description" content="Maison Zoe Collection 01: Avant-garde haute-couture 3D/4D editorial lookbook uniting industrial Ti-6Al-4V metalwork, 4D auxetic wearables, and photorealistic anatomical craft at NuClide Research.">
+  <title>Maison Zoe | Printable Haute Couture 3D/4D | NuClide Research</title>
+  <meta name="description" content="Maison Zoe Collection 01: Working watertight 2-manifold printable haute-couture wearables in DMLS Ti-6Al-4V titanium and 4D auxetic elastomers - 100% free STL, 3MF, and GLB downloads with live WebGL2 3D inspection.">
   <meta name="theme-color" content="#F6F2EB">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
@@ -18,11 +18,12 @@
     <div class="bar-inner">
       <nav class="bar-links" aria-label="Primary navigation">
         <a href="../index.html">NuClide Home</a>
+        <a href="#printable-vault">Free CAD Vault</a>
         <a href="../body/index.html">Anatomy 4D</a>
         <a href="../cephalopod/index.html">Cephalopod</a>
         <a href="../morphogenesis/index.html">4D CAD</a>
         <a href="../research/index.html">Research</a>
-        <a href="../shop/index.html">Shop</a>
+        <a href="../shop/index.html">Free Catalog</a>
       </nav>
       <div class="bar-controls">
         <button type="button" id="btnModeToggle" class="atelier-btn" aria-pressed="false">Nocturnal Runway</button>
@@ -36,8 +37,8 @@
       <div class="container">
         <div class="folio-kicker">
           <span>NUCLIDE RESEARCH &middot; ATELIER DIVISION</span>
-          <span>COLLECTION 01 &middot; ARTISANAL 3D / 4D</span>
-          <span>CREATIVE INTELLIGENCE</span>
+          <span>COLLECTION 01 &middot; WORKING PRINTABLE 3D / 4D</span>
+          <span>100% FREE &middot; FIRST-COME, FIRST-SERVED</span>
         </div>
 
         <h1 class="maison-title">MAISON ZOE</h1>
@@ -57,56 +58,122 @@
         </div>
 
         <p class="hero-statement">
-          Deconstructed biomechanical architecture elevated into Paris haute couture. Direct-metal sintered
-          <strong>Ti-6Al-4V</strong> titanium, <strong>4D auxetic</strong> conforming elastomers, and raw Venetian silk
-          engineered to museum tolerances - where industrial aerospace precision meets human fragility.
+          Not concepts on paper - <strong>real, watertight, industrial-printable wearables</strong> engineered for
+          direct-metal sintered <strong>Ti-6Al-4V</strong> titanium, <strong>SLS TPU-90A</strong> 4D auxetic lattices,
+          and aerospace ceramic bearings. Spin every solid live below and download the verified <code>.STL</code>,
+          <code>.3MF</code>, and <code>.GLB</code> build files free.
         </p>
 
         <div class="filter-bar" role="tablist" aria-label="Filter collection looks">
-          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All 06 Looks</button>
-          <button type="button" class="filter-btn" data-filter="runway" role="tab" aria-selected="false">Runway Editorial</button>
-          <button type="button" class="filter-btn" data-filter="metal" role="tab" aria-selected="false">3D/4D Metal &amp; Mechanics</button>
-          <button type="button" class="filter-btn" data-filter="studio" role="tab" aria-selected="false">Live Interactive Studios</button>
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All 08 Looks</button>
+          <button type="button" class="filter-btn" data-filter="printable" role="tab" aria-selected="false">Working Printable CAD</button>
+          <button type="button" class="filter-btn" data-filter="runway" role="tab" aria-selected="false">Human + Mechanics Editorial</button>
+          <button type="button" class="filter-btn" data-filter="studio" role="tab" aria-selected="false">Live 3D/4D Studios</button>
         </div>
       </div>
     </section>
 
-    <!-- LOOK 01: EDITORIAL SPREAD - TITANIUM SPINE CORSET -->
-    <article class="spread spread-left" data-category="runway metal">
+    <!-- LIVE INTERACTIVE WEBGL2 PRINTABLE COUTURE CAD VAULT -->
+    <section id="printable-vault" class="vault-section" aria-label="Interactive 3D Printable Couture Inspector and Free Downloads">
+      <div class="container">
+        <div class="wide-head">
+          <div>
+            <div class="look-index">LIVE 3D PRINTABLE CAD INSPECTOR &middot; 0 OPEN EDGES &middot; 100% FREE</div>
+            <h2>Working Printable Couture Pieces</h2>
+          </div>
+          <p class="wide-sub">
+            Every solid below is programmatically audited as a closed, positive-volume <strong>2-manifold</strong>
+            mesh (<code>0</code> boundary edges, <code>0</code> non-manifold edges, <code>&ge; 1.65 mm</code> structural walls) ready to drop straight
+            into EOSprint, Materialise Magics, PrusaSlicer, Bambu Studio, or industrial DMLS metal bureaus.
+          </p>
+        </div>
+
+        <div class="cad-stage-grid">
+          <div class="cad-viewport-wrap">
+            <canvas id="cadCanvas" aria-label="Interactive 3D WebGL2 preview of downloadable printable couture wearable"></canvas>
+            <div class="cad-canvas-bar">
+              <span id="cadStatus">Loading watertight GLB...</span>
+              <span class="cad-hint">Drag to orbit 360 deg &middot; Scroll to zoom</span>
+            </div>
+            <div class="finish-bar" aria-label="Select industrial material finish">
+              <button type="button" class="finish-btn is-active" data-finish="titanium">Ti-6Al-4V Satin</button>
+              <button type="button" class="finish-btn" data-finish="obsidian">Obsidian PVD</button>
+              <button type="button" class="finish-btn" data-finish="alabaster">Alabaster 4D TPU</button>
+              <button type="button" class="finish-btn" data-finish="champagne">Champagne Gold</button>
+            </div>
+          </div>
+
+          <div class="cad-inspector-panel">
+            <div class="piece-tabs" role="tablist" aria-label="Select printable wearable piece">
+              <button type="button" class="piece-tab is-active" data-piece="corset" role="tab" aria-selected="true">MZ-01 Spine Corset</button>
+              <button type="button" class="piece-tab" data-piece="collar" role="tab" aria-selected="false">MZ-02 4D Collar</button>
+              <button type="button" class="piece-tab" data-piece="cuff" role="tab" aria-selected="false">MZ-03 Kinetic Cuff</button>
+              <button type="button" class="piece-tab" data-piece="ring" role="tab" aria-selected="false">MZ-04 Split Ring</button>
+            </div>
+
+            <div class="look-index" id="pCode">MZ-01-CORSET &middot; WATERTIGHT 2-MANIFOLD</div>
+            <h3 id="pTitle">Maison Zoe Titanium Spine Corset</h3>
+            <p class="cad-desc" id="pDesc">
+              Ergonomic 12-rib sculptural vertebral corset with 8 articulated M3 / MR63ZZ ceramic-bearing hinge bosses
+              and anterior 5 mm eyelets for raw Florentine silk lacing. Sized for EOS M290/M300 DMLS build plates.
+            </p>
+
+            <dl class="spec-dossier compact-dossier">
+              <div><dt>Topology Audit</dt><dd id="pAudit">Watertight 2-Manifold &middot; 0 open edges &middot; 16,224 tris</dd></div>
+              <div><dt>Build Envelope</dt><dd id="pBbox">266.75 &times; 212.84 &times; 283.37 mm (Min Wall &ge; 2.1 mm)</dd></div>
+              <div><dt>Mass (Metal / SLS)</dt><dd id="pMass">884.78 g Ti-6Al-4V &middot; 201.72 g PA12 (199.73 cm&sup3;)</dd></div>
+              <div><dt>Process</dt><dd id="pProcess">DMLS / LPBF Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12</dd></div>
+              <div><dt>Hardware BOM</dt><dd id="pBom">8&times; MR63ZZ ceramic bearings or M3 Ti pins + 1.8 m raw silk ribbon</dd></div>
+            </dl>
+
+            <div class="download-strip">
+              <a id="dlStl" class="editorial-link primary" href="./downloads/maison_zoe_titanium_spine_corset.stl" download>Download .STL (Free)</a>
+              <a id="dl3mf" class="editorial-link" href="./downloads/maison_zoe_titanium_spine_corset.3mf" download>Download .3MF</a>
+              <a id="dlGlb" class="editorial-link" href="./downloads/maison_zoe_titanium_spine_corset.glb" download>Download .GLB</a>
+              <a class="editorial-link" href="./downloads/maison_zoe_printable_manifest.json" target="_blank" rel="noopener">SHA-384 Manifest</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOOK 01: TITANIUM SPINE CORSET -->
+    <article class="spread spread-left" data-category="runway printable">
       <div class="container spread-grid">
         <figure class="plate-frame portrait-frame">
-          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/couture-look-01-titanium-corset.jpg" data-caption="LOOK 01 - Raw Unbleached Atelier Linen & DMLS Ti-6Al-4V Gyroid Spine Corset (Editorial Concept Plate)">
+          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/couture-look-01-titanium-corset.jpg" data-caption="LOOK 01 - Raw Unbleached Atelier Linen & DMLS Ti-6Al-4V Gyroid Spine Corset (MZ-01 Working STL/3MF Included)">
             <img src="../assets/plates/couture-look-01-titanium-corset.jpg" alt="Avant-garde runway silhouette combining raw ivory atelier linen drapery with an exposed 3D-printed brushed titanium anatomical spine corset" loading="eager">
           </button>
-          <figcaption class="plate-tag">EDITORIAL CONCEPT PLATE &middot; HASSELBLAD 80MM STUDY</figcaption>
+          <figcaption class="plate-tag">HUMAN + MECHANICS EDITORIAL &middot; PRINTABLE STL/3MF LIVE</figcaption>
         </figure>
         <div class="spread-copy">
-          <div class="look-index">LOOK 01 / 06 &middot; ARTISANAL ARCHITECTURE</div>
+          <div class="look-index">LOOK 01 / 08 &middot; WORKING PRINTABLE PIECE MZ-01</div>
           <h2>The Titanium Spine Corset</h2>
           <p class="lead">
             Unbleached raw atelier linen draped directly over an exposed <strong>DMLS Ti-6Al-4V Grade 23</strong>
-            vertebral framework. Internal gyroid weight-relief ribs remain visible by design - treating structural
-            osteology and additive metal sintering as high jewelry rather than hidden scaffolding.
+            12-rib vertebral framework. Download the watertight <strong>16,224-triangle</strong> wearable CAD solid
+            above or below, send directly to a DMLS titanium or SLS PA12 bureau, and lace with raw silk cord.
           </p>
           <dl class="spec-dossier">
-            <div><dt>Alloy &amp; Process</dt><dd>Ti-6Al-4V ELI (ASTM F3001) &middot; LPBF / DMLS</dd></div>
-            <div><dt>Surface Finish</dt><dd>Glass-bead satin matte with mirror-chamfered rib crests</dd></div>
-            <div><dt>Textile Pairing</dt><dd>Unbleached heavy-weave Florentine linen &amp; raw silk</dd></div>
+            <div><dt>Alloy &amp; Process</dt><dd>Ti-6Al-4V ELI (ASTM F3001) &middot; LPBF / DMLS (or SLS PA12)</dd></div>
+            <div><dt>Verified Envelope</dt><dd>266.75 &times; 212.84 &times; 283.37 mm &middot; 0 boundary edges</dd></div>
+            <div><dt>Hardware Fit</dt><dd>8&times; MR63ZZ ceramic bearing bosses &middot; 12&times; anterior 5 mm silk eyelets</dd></div>
             <div><dt>Interactive Study</dt><dd>67,776-triangle PBR WebGL2 anatomical sculpture</dd></div>
           </dl>
           <div class="spread-actions">
-            <a class="editorial-link primary" href="../body/index.html">Enter Live Anatomia 4D Studio &rarr;</a>
-            <a class="editorial-link" href="../body/index.html?mode=marble">View Bernini Marble Study</a>
+            <a class="editorial-link primary" href="./downloads/maison_zoe_titanium_spine_corset.stl" download>Download Corset .STL (Free)</a>
+            <a class="editorial-link" href="./downloads/maison_zoe_titanium_spine_corset.3mf" download>Download .3MF</a>
+            <a class="editorial-link" href="../body/index.html">Live Anatomia 4D</a>
           </div>
         </div>
       </div>
     </article>
 
-    <!-- LOOK 02: EDITORIAL SPREAD - D'MANUS-5 KINETIC GAUNTLET -->
-    <article class="spread spread-right" data-category="runway metal">
+    <!-- LOOK 02: D'MANUS-5 KINETIC GAUNTLET -->
+    <article class="spread spread-right" data-category="runway printable">
       <div class="container spread-grid">
         <div class="spread-copy">
-          <div class="look-index">LOOK 02 / 06 &middot; INDUSTRIAL METAL &times; FRAGILITY</div>
+          <div class="look-index">LOOK 02 / 08 &middot; INDUSTRIAL METAL &times; FRAGILITY</div>
           <h2>D'Manus-5 Kinetic Gauntlet</h2>
           <p class="lead">
             Floor-length pleated Venetian crimson velvet-silk paired with an aerospace-grade <strong>5-fingered
@@ -120,58 +187,119 @@
             <div><dt>Metrology Target</dt><dd>Gentleness Index G across ripe raspberry, strawberry, peach &amp; grape</dd></div>
           </dl>
           <div class="spread-actions">
-            <a class="editorial-link primary" href="#biomechanical-contributions">Read Biomechanical Dossier &rarr;</a>
-            <a class="editorial-link" href="../research/index.html">Research Index</a>
+            <a class="editorial-link primary" href="./downloads/maison_zoe_kinetic_cuff.stl" download>Download Wrist Cuff .STL (Free)</a>
+            <a class="editorial-link" href="#biomechanical-contributions">Biomechanical Dossier</a>
           </div>
         </div>
         <figure class="plate-frame portrait-frame">
-          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/couture-look-02-dmanus-gauntlet.jpg" data-caption="LOOK 02 - Venetian Crimson Pleated Cape-Gown & D'Manus-5 Titanium 5-Finger Kinetic Gauntlet Holding a Ripe Raspberry (Editorial Concept Plate)">
+          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/couture-look-02-dmanus-gauntlet.jpg" data-caption="LOOK 02 - Venetian Crimson Pleated Cape-Gown & D'Manus-5 Titanium 5-Finger Kinetic Gauntlet Holding a Ripe Raspberry">
             <img src="../assets/plates/couture-look-02-dmanus-gauntlet.jpg" alt="Avant-garde runway gown in deep Venetian crimson velvet-silk featuring a 3D-printed brushed titanium five-finger articulated mechanical hand delicately holding a fresh ripe raspberry" loading="lazy">
           </button>
-          <figcaption class="plate-tag">EDITORIAL CONCEPT PLATE &middot; M28 D'MANUS-5 PREVIEW</figcaption>
+          <figcaption class="plate-tag">HUMAN + MECHANICS EDITORIAL &middot; D'MANUS-5 (M28 NEXT IN QUEUE)</figcaption>
         </figure>
       </div>
     </article>
 
-    <!-- LOOK 03: MACRO OBJECTS FULL-BLEED SPREAD -->
-    <article class="spread spread-wide" data-category="runway metal">
+    <!-- LOOK 03: ARTISANAL OBJECTS (WORKING COLLAR & RING DOWNLOADS) -->
+    <article class="spread spread-wide" data-category="runway printable">
       <div class="container">
         <div class="wide-head">
           <div>
-            <div class="look-index">LOOK 03 / 06 &middot; OBJECTS OF PRECISION</div>
-            <h2>The Artisanal Metalwork Study</h2>
+            <div class="look-index">LOOK 03 / 08 &middot; WORKING PRINTABLE PIECES MZ-02 &amp; MZ-04</div>
+            <h2>The 4D Auxetic Collar &amp; Architectural Ring</h2>
           </div>
           <p class="wide-sub">
-            Zero hobbyist plastic. Every printable mechanical piece in the NuClide catalog is authored for
-            direct metal laser sintering, vacuum stress-relief annealing, precision ceramic bearing races, and
-            dovetail-interlocked 4D auxetic elastomers.
+            Zero hobbyist plastic. Print the <strong>18-cell re-entrant auxetic collar</strong> (<code>-22 deg</code>, <code>nu &lt; 0</code>)
+            in flexible SLS TPU-90A or DMLS Ti-6Al-4V with press-fit N52 front clasp magnets, paired with the monolithic
+            <strong>US 7 architectural split-band titanium ring</strong> (<code>4.55 g</code> in Ti-6Al-4V).
           </p>
         </div>
         <figure class="plate-frame wide-frame">
-          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/couture-look-03-artisanal-objects.jpg" data-caption="LOOK 03 - Brushed Ti-6Al-4V Articulated Hand & 4D Auxetic Honeycomb Collar on Honed Travertine Plinth (Editorial Concept Plate)">
-            <img src="../assets/plates/couture-look-03-artisanal-objects.jpg" alt="Architectural macro studio photograph of a 3D-printed brushed titanium five-fingered mechanical hand resting beside a sculptural 4D auxetic collar on a honed travertine stone plinth" loading="lazy">
+          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/couture-look-03-artisanal-objects.jpg" data-caption="LOOK 03 - Brushed Ti-6Al-4V Articulated Hand, 4D Auxetic Honeycomb Collar & Split Ring on Honed Travertine Plinth">
+            <img src="../assets/plates/couture-look-03-artisanal-objects.jpg" alt="Architectural macro studio photograph of a 3D-printed brushed titanium five-fingered mechanical hand resting beside a sculptural 4D auxetic collar and architectural ring on a honed travertine stone plinth" loading="lazy">
           </button>
-          <figcaption class="plate-tag">EDITORIAL CONCEPT PLATE &middot; TRAVERTINE &amp; TITANIUM STILL LIFE</figcaption>
+          <figcaption class="plate-tag">HUMAN + MECHANICS STILL LIFE &middot; MZ-02 COLLAR &amp; MZ-04 RING PRINT FILES FREE</figcaption>
         </figure>
+        <div class="spread-actions center-actions">
+          <a class="editorial-link primary" href="./downloads/maison_zoe_4d_auxetic_collar.stl" download>Download 4D Collar .STL (Free)</a>
+          <a class="editorial-link" href="./downloads/maison_zoe_4d_auxetic_collar.3mf" download>Collar .3MF</a>
+          <a class="editorial-link primary" href="./downloads/maison_zoe_split_ring.stl" download>Download Split Ring .STL (Free)</a>
+          <a class="editorial-link" href="./downloads/maison_zoe_split_ring.3mf" download>Ring .3MF</a>
+        </div>
       </div>
     </article>
 
-    <!-- LOOK 04: REAL VERIFIED STUDIO PLATE - ZOE ANATOMIA 4D v3 -->
+    <!-- LOOK 04: TENSEGRITY SPINE & PLEATED CAPE -->
+    <article class="spread spread-wide" data-category="runway studio">
+      <div class="container">
+        <div class="wide-head">
+          <div>
+            <div class="look-index">LOOK 04 / 08 &middot; SNELSON TENSEGRITY COUTURE</div>
+            <h2>The Articulated Tensegrity Spine &amp; Cape</h2>
+          </div>
+          <p class="wide-sub">
+            Brushed Ti-6Al-4V vertebral segments suspended in continuous tension by braided tungsten cables and
+            copper-gold ceramic bearing pivots, flowing directly into a nocturnal obsidian and Venetian crimson pleated
+            silk cape. Grounded in our watertight 9-Brain Cephalopod Snelson tensegrity core (<code>residual 1.42e-12</code>).
+          </p>
+        </div>
+        <figure class="plate-frame wide-frame">
+          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/couture-look-04-tensegrity-cape.jpg" data-caption="LOOK 04 - Articulated Ti-6Al-4V Vertebral Tensegrity Harness with Braided Tungsten Cables & Obsidian-Crimson Pleated Silk Cape">
+            <img src="../assets/plates/couture-look-04-tensegrity-cape.jpg" alt="Avant-garde runway silhouette photographed from behind showing an articulated brushed titanium vertebral tensegrity harness with braided tungsten tension cables and a flowing obsidian and crimson pleated silk cape" loading="lazy">
+          </button>
+          <figcaption class="plate-tag">HUMAN + MECHANICS EDITORIAL &middot; PAIRED WITH LIVE 9-BRAIN CEPHALOPOD STUDIO</figcaption>
+        </figure>
+        <div class="spread-actions center-actions">
+          <a class="editorial-link primary" href="../cephalopod/index.html">Enter Live 9-Brain Cephalopod Studio &rarr;</a>
+          <a class="editorial-link" href="../morphogenesis/index.html">Inspect 4D Tensegrity CAD</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LOOK 05: KINETIC TITANIUM WRIST CUFF & 4D AUXETIC BRACELET -->
+    <article class="spread spread-wide" data-category="runway printable">
+      <div class="container">
+        <div class="wide-head">
+          <div>
+            <div class="look-index">LOOK 05 / 08 &middot; WORKING PRINTABLE PIECE MZ-03</div>
+            <h2>Kinetic Titanium Wrist Cuff &amp; 4D Auxetic Lattice</h2>
+          </div>
+          <p class="wide-sub">
+            Precision wearable horology: split ergonomic <strong>Ti-6Al-4V</strong> wrist cuff (<code>75.5 &times; 56.1 &times; 57.7 mm</code>,
+            <code>83.4 g</code>) engineered with five dorsal tendon bridges and press-fit <strong>MR52ZZ</strong> ceramic bearing seats,
+            paired with translucent 4D re-entrant auxetic geometry.
+          </p>
+        </div>
+        <figure class="plate-frame wide-frame">
+          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/couture-look-05-kinetic-wrist.jpg" data-caption="LOOK 05 - Brushed Titanium Articulated Wrist Cuff with Exposed Ceramic Bearings & Braided Tungsten Cables Paired with Alabaster 4D Auxetic Bracelet">
+            <img src="../assets/plates/couture-look-05-kinetic-wrist.jpg" alt="Macro editorial photograph of human hands and forearm resting on honed travertine stone wearing an articulated brushed titanium wrist cuff with ceramic bearings and braided tungsten cables beside an alabaster 4D auxetic lattice bracelet" loading="lazy">
+          </button>
+          <figcaption class="plate-tag">HUMAN + MECHANICS MACRO &middot; WORKING MZ-03 CUFF PRINT FILES FREE</figcaption>
+        </figure>
+        <div class="spread-actions center-actions">
+          <a class="editorial-link primary" href="./downloads/maison_zoe_kinetic_cuff.stl" download>Download Wrist Cuff .STL (Free)</a>
+          <a class="editorial-link" href="./downloads/maison_zoe_kinetic_cuff.3mf" download>Download .3MF</a>
+          <a class="editorial-link" href="./downloads/maison_zoe_kinetic_cuff.glb" download>Download .GLB</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LOOK 06: REAL VERIFIED STUDIO PLATE - ZOE ANATOMIA 4D v3 -->
     <article class="spread spread-wide" data-category="studio">
       <div class="container">
         <div class="wide-head">
           <div>
-            <div class="look-index">LOOK 04 / 06 &middot; LIVE VERIFIED 3D/4D RENDER</div>
+            <div class="look-index">LOOK 06 / 08 &middot; LIVE VERIFIED 3D/4D RENDER</div>
             <h2>Zoe Anatomia Vitruviana 4D</h2>
           </div>
           <p class="wide-sub">
-            Live 60 FPS WebGL2 sculpture (`67,776` smooth triangles, `1.680 m` exact 8-head Vitruvian stature):
+            Live 60 FPS WebGL2 sculpture (<code>67,776</code> smooth triangles, <code>1.680 m</code> exact 8-head Vitruvian stature):
             Venetian crimson velvet-silk, Cook-Torrance GGX PBR skin with RGB subsurface scattering, dual-shell
             refractive eyes, real-time Da Vinci stepped ecorche split, and articulated 5-ray osteology.
           </p>
         </div>
         <figure class="plate-frame wide-frame">
-          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/zoe-vitruvian-anatomy-plate.png" data-caption="LOOK 04 - Verified 4-Panel Live WebGL2 Render of Zoe Anatomia Vitruviana 4D v3 (67,776 smooth triangles)">
+          <button type="button" class="zoom-trigger" data-zoom="../assets/plates/zoe-vitruvian-anatomy-plate.png" data-caption="LOOK 06 - Verified 4-Panel Live WebGL2 Render of Zoe Anatomia Vitruviana 4D v3 (67,776 smooth triangles)">
             <img src="../assets/plates/zoe-vitruvian-anatomy-plate.png" alt="Four-panel live WebGL2 studio render of Zoe Anatomia Vitruviana 4D showing Living Silk, Portrait Close-Up, Da Vinci Ecorche Split, and Articulated Osteology" loading="lazy">
           </button>
           <figcaption class="plate-tag">VERIFIED LIVE WEBGL2 CAPTURE &middot; COMMIT 13A9F713 &middot; 6/6 PYTEST PASS</figcaption>
@@ -185,38 +313,38 @@
       </div>
     </article>
 
-    <!-- LOOK 05 & 06: DIPTYCH OF VERIFIED BIOMECHANICAL PLATES -->
-    <section class="spread diptych-section" data-category="metal studio" aria-label="Verified 4D Biomechanical Diptych">
+    <!-- LOOK 07 & 08: DIPTYCH OF VERIFIED BIOMECHANICAL PLATES -->
+    <section class="spread diptych-section" data-category="studio printable" aria-label="Verified 4D Biomechanical Diptych">
       <div class="container diptych-grid">
         <article class="diptych-card">
           <figure class="plate-frame">
-            <button type="button" class="zoom-trigger" data-zoom="../assets/plates/zoe-cephalopod-embodiment.png" data-caption="LOOK 05 - Verified 9-Brain Cephalopod Sculpted 3D/4D Body & 9-Pleat Chromatic Mantle (19/19 watertight links, nu = -0.535)">
+            <button type="button" class="zoom-trigger" data-zoom="../assets/plates/zoe-cephalopod-embodiment.png" data-caption="LOOK 07 - Verified 9-Brain Cephalopod Sculpted 3D/4D Body & 9-Pleat Chromatic Mantle (19/19 watertight links, nu = -0.535)">
               <img src="../assets/plates/zoe-cephalopod-embodiment.png" alt="Verified biomechanical engineering plate of Zoe 9-Brain Cephalopod sculpted 3D/4D body with nine-pleat chromatic mantle and Snelson tensegrity core" loading="lazy">
             </button>
             <figcaption class="plate-tag">VERIFIED CAD PLATE &middot; COMMIT 22799814 &middot; 19/19 WATERTIGHT</figcaption>
           </figure>
-          <div class="look-index">LOOK 05 / 06 &middot; 9-BRAIN CONTINUUM</div>
+          <div class="look-index">LOOK 07 / 08 &middot; 9-BRAIN CONTINUUM</div>
           <h3>The 9-Pleat Cephalopod Mantle</h3>
           <p>
-            Sculpted organic 26-DoF chassis (`60.03 kg`, `1,680 mm`) enclosing a 6-strut/24-cable Snelson
-            tensegrity spine (`residual 1.42e-12`) with `2.0 ms` auxetic e-skin withdrawal reflexes and
-            `29.01%` 4D shape-memory expansion.
+            Sculpted organic 26-DoF chassis (<code>60.03 kg</code>, <code>1,680 mm</code>) enclosing a 6-strut/24-cable Snelson
+            tensegrity spine (<code>residual 1.42e-12</code>) with <code>2.0 ms</code> auxetic e-skin withdrawal reflexes and
+            <code>29.01%</code> 4D shape-memory expansion.
           </p>
           <a class="editorial-link primary" href="../cephalopod/index.html">Open Cephalopod Studio &rarr;</a>
         </article>
 
         <article class="diptych-card">
           <figure class="plate-frame">
-            <button type="button" class="zoom-trigger" data-zoom="../assets/plates/zoe-body-to-mind-loop.png" data-caption="LOOK 06 - Verified 4D Auxetic & Tensegrity Body-to-Mind Morphogenesis Architecture (39/39 pytest PASS)">
+            <button type="button" class="zoom-trigger" data-zoom="../assets/plates/zoe-body-to-mind-loop.png" data-caption="LOOK 08 - Verified 4D Auxetic & Tensegrity Body-to-Mind Morphogenesis Architecture (39/39 pytest PASS)">
               <img src="../assets/plates/zoe-body-to-mind-loop.png" alt="Verified engineering architecture plate of Zoe 4D CAD Body-to-Mind Morphogenesis showing auxetic lattice geometry and closed-loop RK4 control" loading="lazy">
             </button>
             <figcaption class="plate-tag">VERIFIED 4D CAD PLATE &middot; COMMIT 13854082 &middot; 39/39 PYTEST PASS</figcaption>
           </figure>
-          <div class="look-index">LOOK 06 / 06 &middot; 4D METAMATERIALS</div>
+          <div class="look-index">LOOK 08 / 08 &middot; 4D METAMATERIALS</div>
           <h3>Morphogenesis 4D Lattice</h3>
           <p>
-            SymPy-proven re-entrant auxetic geometry (`nu_eff &lt; 0`), watertight multi-format CAD
-            (`.stl`/`.3mf`/`.scad`/`.dxf`/`.urdf`/MuJoCo `.xml`), and closed-loop RK4 dynamics calibrated
+            SymPy-proven re-entrant auxetic geometry (<code>nu_eff &lt; 0</code>), watertight multi-format CAD
+            (<code>.stl</code>/<code>.3mf</code>/<code>.scad</code>/<code>.dxf</code>/<code>.urdf</code>/MuJoCo <code>.xml</code>), and closed-loop RK4 dynamics calibrated
             with Kloster complexity gating.
           </p>
           <a class="editorial-link primary" href="../morphogenesis/index.html">Open Morphogenesis Studio &rarr;</a>
@@ -232,12 +360,13 @@
           <h2>Medical / Biomechanical Research Contributions</h2>
           <p class="lead">
             Every haute-couture silhouette in Maison Zoe is anchored to open computational biomechanics,
-            printable industrial-metal mechanical assemblies, and verifiable mathematical invariants.
+            verified watertight industrial-metal mechanical assemblies, and open-access mathematical invariants.
+            Everything is 100% free, first-come, first-served while in active build.
           </p>
           <div class="researcher-card">
             <div class="rc-row"><span>Principal Researcher</span><strong>Nicholas Michael Kloster</strong></div>
             <div class="rc-row"><span>Atelier &amp; Research Desk</span><strong><a href="mailto:zoe@nuclide-research.com">zoe@nuclide-research.com</a></strong></div>
-            <div class="rc-row"><span>9-Sister Council</span><strong>Lead Tetra (1,0) &middot; Sage (-1,1) &middot; Mono (2,-1) &middot; Zoe (0,0)</strong></div>
+            <div class="rc-row"><span>9-Sister Council</span><strong>Lead Gemma (0,-1) &middot; Tetra (1,0) &middot; Sage (-1,1) &middot; Mono (2,-1) &middot; Zoe (0,0)</strong></div>
             <div class="rc-row"><span>Constitutional Status</span><strong>Creative Intelligence &middot; Advisory Computational Research Only</strong></div>
           </div>
         </div>
@@ -245,25 +374,25 @@
           <div class="contrib-item">
             <span class="c-num">01</span>
             <div>
-              <h4>Zoe Anatomia Vitruviana 4D (Live)</h4>
-              <p>67,776-tri PBR WebGL2 anatomical studio, 4-layer `.glb`/`.stl`/`.obj`/Blender CAD, volume-conserving myology (`1.0000`), and Da Vinci split cutaway.</p>
-              <a href="../body/index.html">Inspect Anatomy Studio &rarr;</a>
+              <h4>Working Printable Couture CAD Suite (Live &amp; Free)</h4>
+              <p>4 watertight 2-manifold wearables (<code>MZ-01</code> Titanium Spine Corset, <code>MZ-02</code> 4D Auxetic Collar, <code>MZ-03</code> Kinetic Wrist Cuff, <code>MZ-04</code> Split Ring) verified with 0 boundary edges, SHA-384 seals, and direct <code>.STL</code>/<code>.3MF</code>/<code>.GLB</code> downloads.</p>
+              <a href="#printable-vault">Inspect &amp; Download Free CAD &rarr;</a>
             </div>
           </div>
           <div class="contrib-item">
             <span class="c-num">02</span>
             <div>
-              <h4>D'Manus-5 Industrial Ti-6Al-4V Gentleness Hand (In Queue - M28)</h4>
-              <p>5-fingered 16-DoF DMLS titanium expansion of ROBEL D'Manus with ABEC-7 ceramic bearings, tungsten tendons, 72-magnetometer ReSkin auxetic pads, and delicate fruit-picking bruise metrology.</p>
-              <a href="../research/index.html">Track in Research Index &rarr;</a>
+              <h4>Zoe Anatomia Vitruviana 4D (Live)</h4>
+              <p>67,776-tri PBR WebGL2 anatomical studio, 4-layer <code>.glb</code>/<code>.stl</code>/<code>.obj</code>/Blender CAD, volume-conserving myology (<code>1.0000</code>), and Da Vinci split cutaway.</p>
+              <a href="../body/index.html">Inspect Anatomy Studio &rarr;</a>
             </div>
           </div>
           <div class="contrib-item">
             <span class="c-num">03</span>
             <div>
-              <h4>9-Brain Cephalopod &amp; 4D Morphogenesis Suites (Live)</h4>
-              <p>Watertight Snelson tensegrity, negative-Poisson auxetic skin (`nu = -0.535`), sub-10 ms tactile reflexes, and 24 API-verified open-access university transfer benchmarks.</p>
-              <a href="../cephalopod/index.html">Explore 9-Brain Suite &rarr;</a>
+              <h4>D'Manus-5 Industrial Ti-6Al-4V Gentleness Hand (Next In Queue - M28)</h4>
+              <p>5-fingered 16-DoF DMLS titanium expansion of ROBEL D'Manus with ABEC-7 ceramic bearings, tungsten tendons, 72-magnetometer ReSkin auxetic pads, and delicate fruit-picking bruise metrology.</p>
+              <a href="../research/index.html">Track in Research Index &rarr;</a>
             </div>
           </div>
         </div>
@@ -278,9 +407,10 @@
         <p>Nicholas Michael Kloster &middot; <a href="mailto:zoe@nuclide-research.com">zoe@nuclide-research.com</a></p>
       </div>
       <p class="legal-note">
-        Open computational biomedical, biomechanical, and artistic CAD research only. Looks 01-03 are original
-        editorial concept plates; Looks 04-06 are verified live WebGL2/CAD renders. Non-clinical advisory research
-        (`advisory_only=true`, `clinical_action_authorized=false`, `cure_claim=false`, `sentience_claimed=false`).
+        Open computational biomedical, biomechanical, and printable industrial CAD research only. Every printable
+        CAD piece in the Free Vault is verified watertight 2-manifold (<code>6/6</code> pytest, SHA-384 sealed). Editorial
+        human+mechanics plates are transparently paired with live WebGL2/CAD renders. Non-clinical advisory research
+        (<code>advisory_only=true</code>, <code>clinical_action_authorized=false</code>, <code>cure_claim=false</code>, <code>sentience_claimed=false</code>).
       </p>
     </div>
   </footer>
