@@ -58,9 +58,9 @@
   --sister-text: #FF758F;
   --sister-secondary: #FDE2E7;
   --sister-font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --nick-label: #18B8BF;
-  --nick-text: #22C4CC;
-  --nick-bg: #07232A;
+  --visitor-label: #18B8BF;
+  --visitor-text: #22C4CC;
+  --visitor-bg: #07232A;
 
   position: relative;
   border-radius: var(--radius-lg);
@@ -393,15 +393,15 @@ svg#stemChart {
   border: 1px solid var(--sister-border);
 }
 
-.bubble.nick {
+.bubble.visitor {
   align-self: flex-end;
-  background: var(--nick-bg);
+  background: var(--visitor-bg);
   border-color: #14747D;
-  color: var(--nick-text);
+  color: var(--visitor-text);
 }
 
-.bubble.nick .bhead {
-  color: var(--nick-label);
+.bubble.visitor .bhead {
+  color: var(--visitor-label);
 }
 
 .bubble.sister {
@@ -440,9 +440,9 @@ svg#stemChart {
   padding: 10px 12px;
   border-radius: 10px;
   border: 1px solid #14747D;
-  background: var(--nick-bg);
-  color: var(--nick-text);
-  caret-color: var(--nick-label);
+  background: var(--visitor-bg);
+  color: var(--visitor-text);
+  caret-color: var(--visitor-label);
   font-size: 0.92rem;
 }
 

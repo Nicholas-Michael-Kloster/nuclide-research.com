@@ -303,6 +303,7 @@
     }
     grid.textContent = "";
 
+    var frag = document.createDocumentFragment();
     AUDIT_TIERS.forEach(function (t) {
       var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
       card.appendChild(el("span", { className: "tier-badge" }, t.badge));
@@ -321,8 +322,9 @@
       ctaBox.appendChild(el("a", linkAttrs("btn btn-ghost btn-sm", t.secondary_href), t.secondary_label));
       card.appendChild(ctaBox);
 
-      grid.appendChild(card);
+      frag.appendChild(card);
     });
+    grid.appendChild(frag);
   }
 
   function renderScorecard() {
@@ -354,6 +356,7 @@
     var verifBody = document.getElementById("scVerifBody");
     if (verifBody) {
       verifBody.textContent = "";
+      var vFrag = document.createDocumentFragment();
       sc.verifications.forEach(function (v) {
         var tr = el("tr");
         var tdMode = el("td", { "data-label": "Mode" });
@@ -370,13 +373,15 @@
         tr.appendChild(el("td", { "data-label": "Z-Score" }, v.z_score.toFixed(4)));
         tr.appendChild(el("td", { "data-label": "M2" }, v.m2_unbiased.toFixed(6)));
         tr.appendChild(el("td", { "data-label": "Evidence Summary" }, v.evidence_summary));
-        verifBody.appendChild(tr);
+        vFrag.appendChild(tr);
       });
+      verifBody.appendChild(vFrag);
     }
 
     var findBody = document.getElementById("scFindingsBody");
     if (findBody) {
       findBody.textContent = "";
+      var fFrag = document.createDocumentFragment();
       sc.primary_source_findings.forEach(function (f) {
         var tr = el("tr");
         var tdRule = el("td", { "data-label": "Rule" });
@@ -395,8 +400,9 @@
         tdLoc.appendChild(el("code", null, f.file + ":" + f.line));
         tr.appendChild(tdLoc);
 
-        findBody.appendChild(tr);
+        fFrag.appendChild(tr);
       });
+      findBody.appendChild(fFrag);
     }
 
     var cbomPre = document.getElementById("scCbomPre");
@@ -412,6 +418,7 @@
     var roadmapGrid = document.getElementById("scRoadmapGrid");
     if (roadmapGrid) {
       roadmapGrid.textContent = "";
+      var rFrag = document.createDocumentFragment();
       sc.roadmap_72h.forEach(function (phase) {
         var card = el("article", { className: "roadmap-card" });
         card.appendChild(el("h4", null, phase.window));
@@ -420,8 +427,9 @@
           ul.appendChild(el("li", null, act));
         });
         card.appendChild(ul);
-        roadmapGrid.appendChild(card);
+        rFrag.appendChild(card);
       });
+      roadmapGrid.appendChild(rFrag);
     }
   }
 

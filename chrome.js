@@ -8,15 +8,12 @@
   "use strict";
 
   var THEME_STORAGE_KEY = "zoe_folio_theme";
+  var AURA_STORAGE_KEY = "zoe_folio_aura";
   var VELLUM_THEME_COLOR = "#F5EDE0";
   var NOCTURNAL_THEME_COLOR = "#11070E";
+  var VALID_AURAS = { ruby: true, rose: true, orchid: true, gold: true, mint: true, aqua: true };
 
-  function applyTheme(theme) {
-    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
-    if (document.body) {
-      document.body.setAttribute("data-theme", normalized);
-    }
-
+  function syncThemeControls(normalized) {
     var toggle = document.getElementById("themeToggle");
     if (toggle) {
       toggle.setAttribute("aria-pressed", normalized === "nocturnal" ? "true" : "false");
@@ -25,6 +22,13 @@
     var label = document.getElementById("themeToggleLabel");
     if (label) {
       label.textContent = normalized === "nocturnal" ? "Vellum" : "Velvet";
+    }
+  }
+
+  function applyThemeVisuals(theme) {
+    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
+    if (document.body) {
+      document.body.setAttribute("data-theme", normalized);
     }
 
     var metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -35,12 +39,47 @@
       );
     }
 
+    syncThemeControls(normalized);
+    return normalized;
+  }
+
+  function applyTheme(theme) {
+    var normalized = applyThemeVisuals(theme);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
     } catch (_err) {
       // Storage unavailable (private browsing / restricted file:// context)
     }
   }
+
+  function applyAuraVisuals(aura) {
+    var normalized = VALID_AURAS[aura] ? aura : "ruby";
+    if (document.body) {
+      document.body.setAttribute("data-aura", normalized);
+    }
+    return normalized;
+  }
+
+  function applyStoredThemeImmediately() {
+    var savedTheme = null;
+    var savedAura = null;
+    try {
+      savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      savedAura = window.localStorage.getItem(AURA_STORAGE_KEY);
+    } catch (_err) {
+      // Storage unavailable
+    }
+
+    var fallbackTheme = (document.body && document.body.getAttribute("data-theme")) || "vellum";
+    applyThemeVisuals(savedTheme === "nocturnal" || savedTheme === "vellum" ? savedTheme : fallbackTheme);
+
+    if (savedAura && VALID_AURAS[savedAura]) {
+      applyAuraVisuals(savedAura);
+    }
+  }
+
+  // Execute synchronously at parse time right after <body> opens to guarantee zero FOUC
+  applyStoredThemeImmediately();
 
   function bindThemeToggle() {
     var toggle = document.getElementById("themeToggle");
@@ -55,7 +94,7 @@
       // Ignore storage read errors
     }
 
-    applyTheme(initial);
+    applyThemeVisuals(initial);
 
     if (!toggle || toggle.getAttribute("data-chrome-bound") === "1") {
       return;
@@ -132,7 +171,7 @@
       });
     }
 
-    syncSwatches(currentAura);
+    syncSwatches(applyAuraVisuals(currentAura));
 
     buttons.forEach(function (btn) {
       if (btn.getAttribute("data-chrome-bound") === "1") {
@@ -140,9 +179,11 @@
       }
       btn.setAttribute("data-chrome-bound", "1");
       btn.addEventListener("click", function () {
-        var aura = btn.getAttribute("data-aura-pick") || "ruby";
-        if (document.body) {
-          document.body.setAttribute("data-aura", aura);
+        var aura = applyAuraVisuals(btn.getAttribute("data-aura-pick") || "ruby");
+        try {
+          window.localStorage.setItem(AURA_STORAGE_KEY, aura);
+        } catch (_err) {
+          // Ignore storage write errors
         }
         syncSwatches(aura);
       });

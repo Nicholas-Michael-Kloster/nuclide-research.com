@@ -891,6 +891,7 @@
   function renderVerifyTable(rows) {
     var tbody = document.getElementById("verifyTableBody");
     tbody.textContent = "";
+    var frag = document.createDocumentFragment();
     rows.forEach(function (r) {
       var tr = el("tr");
       tr.appendChild(el("td", { "data-label": "Check" }, r.name));
@@ -900,8 +901,9 @@
       var tdVal = el("td", { "data-label": "Observed / Detail" });
       tdVal.appendChild(el("code", null, r.detail));
       tr.appendChild(tdVal);
-      tbody.appendChild(tr);
+      frag.appendChild(tr);
     });
+    tbody.appendChild(frag);
   }
 
   async function runVerifyReceipt() {
@@ -1129,6 +1131,7 @@
   function renderIntegrityTable(items) {
     var tbody = document.getElementById("integrityTableBody");
     tbody.textContent = "";
+    var frag = document.createDocumentFragment();
     items.forEach(function (item) {
       var tr = el("tr");
       var tdPath = el("td", { "data-label": "Asset Path" });
@@ -1145,8 +1148,9 @@
       tdHash.appendChild(el("code", null, item.actualSha384 ? item.actualSha384.slice(0, 32) + "..." : item.detail));
       tr.appendChild(tdHash);
 
-      tbody.appendChild(tr);
+      frag.appendChild(tr);
     });
+    tbody.appendChild(frag);
   }
 
   async function runSiteIntegrityVerification() {

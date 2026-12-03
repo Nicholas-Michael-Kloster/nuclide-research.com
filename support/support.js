@@ -134,9 +134,11 @@
     var grid = document.getElementById("tierGrid");
     if (!grid) { return; }
     grid.textContent = "";
+    var frag = document.createDocumentFragment();
     (TIERS[kind] || TIERS.monthly).forEach(function (t) {
-      grid.appendChild(buildTierCard(t));
+      frag.appendChild(buildTierCard(t));
     });
+    grid.appendChild(frag);
   }
 
   function init() {

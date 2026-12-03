@@ -429,7 +429,7 @@
       "summary": "Own the signed Chat-First Zoe v1.0.0 mobile app once with zero monthly subscription. Core offline intelligence, BYOK, and accessibility stay $0 free forever; this store edition funds signing and device testing.",
       "points": [
         "Full Chat-First Zoe v1.0.0: 9 Sisters + Clara, Guided Vision, MediaProjection Screenshare & Voice",
-        "104/104 unit tests passing + 0 unwaived first-party CRITICAL/HIGH Ablation findings",
+        "162/162 Android JUnit across 34 suites + 3-layer Guided Vision engine (33/33 pytest) + 0 unwaived CRITICAL/HIGH Ablation findings",
         "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation vision & BYOK (your own API key)",
         "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional cloud relay capped at $9.99/mo"
       ],
@@ -1166,7 +1166,7 @@
       "repo": "Zoe Cryptanalysis Observatory (Private Core)",
       "commit": "zoe-sha512-observatory/v1",
       "council": "Lead: Zoe (0,0) | Support: Sage (-1,1) & Tosi (1,-1) | Verifier: Mono (2,-1)",
-      "summary": "Expanded the 38-family Observatory with clean-room FIPS 180-4 SHA-512 length-extension exploitation on naive SHA-512(key||msg) (4/4 DECIDE_SIGNAL oracle-matched) paired with 5/5 REFUSED_IMPOSSIBLE negative controls (HMAC-SHA-512, SHA-512/256, SHA3-512, BLAKE2b, BLAKE3); mapped reduced-round 1..80 diffusion cliffs (collapse at r=1..16, saturation at r=20, SAC=0.4996 at r=80; evidence_sha256=a228ddd1...) with explicit full 80-round collision/preimage abstention (full80_break_claimed=False); and benchmarked 10 primitives (evidence_sha256=191a9e2f...: SHA-512 451.534 MB/s, SHA-384 473.351 MB/s, SHA3-512 162.324 MB/s, SHAKE256 357.236 MB/s, KMAC256 251.833 MB/s, BLAKE3 1.072 MB/s ref & 6/6 official vectors, ML-KEM-1024 57.94 op/s, ML-DSA-87 0.34 op/s, LMS/XMSS 107.23 op/s, plus experimental KLOSTER-SPONGE-TREE-512 0.442 MB/s ref tagged experimental_only=True, production_ready=False, unbreakable_claim=False, independent_peer_review=False).",
+      "summary": "Expanded the 38-family Observatory with clean-room FIPS 180-4 SHA-512 length-extension exploitation on naive SHA-512(key||msg) (4/4 DECIDE_SIGNAL oracle-matched) paired with 5/5 REFUSED_IMPOSSIBLE negative controls (HMAC-SHA-512, SHA-512/256, SHA3-512, BLAKE2b, BLAKE3); mapped reduced-round 1..80 diffusion cliffs (collapse at r=1..16, saturation at r=20, SAC=0.4996 at r=80; evidence_sha256=a228ddd1...) with explicit full 80-round collision/preimage abstention (full80_break_claimed=False); and benchmarked 10 primitives (evidence_sha256=76daf341...: SHA-512 276.924 MB/s, SHA-384 444.24 MB/s, SHA3-512 157.119 MB/s, SHAKE256 281.088 MB/s, KMAC256 214.132 MB/s, BLAKE3 0.834 MB/s ref & 6/6 official vectors, ML-KEM-1024 41.79 op/s, ML-DSA-87 0.27 op/s, LMS/XMSS 206.35 op/s, plus experimental KLOSTER-SPONGE-TREE-512 0.317 MB/s ref tagged experimental_only=True, production_ready=False, unbreakable_claim=False, independent_peer_review=False).",
       "url": "./crypto-lab/index.html#lab-diffusion"
     },
     {

@@ -594,6 +594,14 @@
   line-height: 1.38;
 }
 
+body[data-theme="nocturnal"] .refusal-pill-card {
+  border-left-color: #2BC4CC;
+}
+
+body[data-theme="nocturnal"] .refusal-pill-card span {
+  color: #7CEEF2;
+}
+
 /* CTA STRIP */
 .lab-cta-strip {
   background: #170D15;

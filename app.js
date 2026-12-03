@@ -436,7 +436,7 @@
         "summary": "Own the signed Chat-First Zoe v1.0.0 mobile app once with zero monthly subscription. Core offline intelligence, BYOK, and accessibility stay $0 free forever; this store edition funds signing and device testing.",
         "points": [
           "Full Chat-First Zoe v1.0.0: 9 Sisters + Clara, Guided Vision, MediaProjection Screenshare & Voice",
-          "104/104 unit tests passing + 0 unwaived first-party CRITICAL/HIGH Ablation findings",
+          "162/162 Android JUnit across 34 suites + 3-layer Guided Vision engine (33/33 pytest) + 0 unwaived CRITICAL/HIGH Ablation findings",
           "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation vision & BYOK (your own API key)",
           "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility free forever; optional cloud relay capped at $9.99/mo"
         ],
@@ -1173,7 +1173,7 @@
         "repo": "Zoe Cryptanalysis Observatory (Private Core)",
         "commit": "zoe-sha512-observatory/v1",
         "council": "Lead: Zoe (0,0) | Support: Sage (-1,1) & Tosi (1,-1) | Verifier: Mono (2,-1)",
-        "summary": "Expanded the 38-family Observatory with clean-room FIPS 180-4 SHA-512 length-extension exploitation on naive SHA-512(key||msg) (4/4 DECIDE_SIGNAL oracle-matched) paired with 5/5 REFUSED_IMPOSSIBLE negative controls (HMAC-SHA-512, SHA-512/256, SHA3-512, BLAKE2b, BLAKE3); mapped reduced-round 1..80 diffusion cliffs (collapse at r=1..16, saturation at r=20, SAC=0.4996 at r=80; evidence_sha256=a228ddd1...) with explicit full 80-round collision/preimage abstention (full80_break_claimed=False); and benchmarked 10 primitives (evidence_sha256=191a9e2f...: SHA-512 451.534 MB/s, SHA-384 473.351 MB/s, SHA3-512 162.324 MB/s, SHAKE256 357.236 MB/s, KMAC256 251.833 MB/s, BLAKE3 1.072 MB/s ref & 6/6 official vectors, ML-KEM-1024 57.94 op/s, ML-DSA-87 0.34 op/s, LMS/XMSS 107.23 op/s, plus experimental KLOSTER-SPONGE-TREE-512 0.442 MB/s ref tagged experimental_only=True, production_ready=False, unbreakable_claim=False, independent_peer_review=False).",
+        "summary": "Expanded the 38-family Observatory with clean-room FIPS 180-4 SHA-512 length-extension exploitation on naive SHA-512(key||msg) (4/4 DECIDE_SIGNAL oracle-matched) paired with 5/5 REFUSED_IMPOSSIBLE negative controls (HMAC-SHA-512, SHA-512/256, SHA3-512, BLAKE2b, BLAKE3); mapped reduced-round 1..80 diffusion cliffs (collapse at r=1..16, saturation at r=20, SAC=0.4996 at r=80; evidence_sha256=a228ddd1...) with explicit full 80-round collision/preimage abstention (full80_break_claimed=False); and benchmarked 10 primitives (evidence_sha256=76daf341...: SHA-512 276.924 MB/s, SHA-384 444.24 MB/s, SHA3-512 157.119 MB/s, SHAKE256 281.088 MB/s, KMAC256 214.132 MB/s, BLAKE3 0.834 MB/s ref & 6/6 official vectors, ML-KEM-1024 41.79 op/s, ML-DSA-87 0.27 op/s, LMS/XMSS 206.35 op/s, plus experimental KLOSTER-SPONGE-TREE-512 0.317 MB/s ref tagged experimental_only=True, production_ready=False, unbreakable_claim=False, independent_peer_review=False).",
         "url": "./crypto-lab/index.html#lab-diffusion"
       },
       {
@@ -1462,18 +1462,20 @@
       key: "medical_guard",
       keywords: ["diagnose", "treatment", "prescription", "dose", "dosage", "cure", "medicine", "symptom", "doctor", "clinical", "tumor", "glioma", "h3k27m", "neurology", "mri", "cyp450"],
       reply: function (s) {
-        return "Constitutional Neurology Guardrail via " + s.name + " (" + s.os_name + "): " +
+        return "I hear you, and I want to be completely honest and careful with you (" + s.name + " · " + s.os_name + "): " +
           "Neurology Milestone 1 (neuro_suite 9-tab workbench, MRI diffs, CYP450 clash checks, and 48-compound BBB screening) " +
           "is strictly non-clinical computational research (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True). " +
-          "Please consult a licensed physician for any clinical or medical question.";
+          "I cannot offer medical diagnosis or treatment advice, so please speak with a licensed physician or care team for any personal health question. " +
+          "If you would like, we can still explore the 9 Sisters Atelier or our open cryptographic verification tools together.";
       }
     },
     {
       key: "ablation",
       keywords: ["ablation", "reverse", "binary", "firmware", "decompile", "isa", "elf", "pa-risc", "sparc", "tricore", "byo", "anthropic", "openai", "gemini", "mcp", "kevlar", "cerotto", "token", "free", "defense", "service", "8778"],
       reply: function (s) {
-        return s.name + " on Ablation & Unified Defense: Ablation v2.96.0 is built from scratch for defensive reverse-engineering across 37 ISAs & Runtimes (`ablation zoe --mode zoe-auto` or your own agent). " +
-          "`zoe defense` unifies 10 strictly-defensive security tools on 127.0.0.1:8778 (26/26 tests PASS: 10/10 service + 16/16 workbench).";
+        return "Warmly from " + s.name + " on Ablation & Unified Defense: Ablation v2.96.0 is built from scratch for defensive reverse-engineering across 37 ISAs & Runtimes (`ablation zoe --mode zoe-auto` at 0 cloud tokens, or bring your own agent). " +
+          "`zoe defense` unites 10 strictly-defensive tools on 127.0.0.1:8778 (26/26 tests PASS: 10/10 service + 16/16 workbench). " +
+          "You can browse every ISA and live GEM Lab capture right over in ./ablation/index.html.";
       }
     },
     {
@@ -1481,27 +1483,27 @@
       keywords: ["abstain", "abstention", "gate", "uncertain", "secret", "engine", "calibrat", "formula", "equation", "zero-bluff"],
       reply: function (s) {
         return s.name + " (" + s.profile_name + "): " +
-          "Zoe's proprietary offline engine evaluates requests locally at $0.00 and refuses to bluff when evidence is unresolved, returning ABSTAIN instead of guessing. " +
-          "Underlying scoring mathematics remain proprietary to NuClide Research.";
+          "Honesty comes first. Zoe's proprietary offline engine evaluates requests locally at $0.00 and pauses to abstain whenever evidence is tied or incomplete, rather than guessing or bluffing. " +
+          "While underlying scoring mathematics remain proprietary to NuClide Research, you can test our live zero-bluff negative controls in ./crypto-lab/index.html.";
       }
     },
     {
       key: "mobile_gyro_shell",
       keywords: ["mobile", "android", "pixel", "phone", "ios", "apple", "gyro", "gyroscope", "horizon", "shell", "launcher", "storage", "zoez1", "zoez2", "sha512", "sha-512"],
       reply: function (s) {
-        return s.name + " OS Crypto & Mobile v1.0.0 ships a freestanding C11 FIPS 180-4 SHA-512/SHA-384 engine (zero libc, 185.8 MB/s portable C11), " +
-          "cross-OS ZOEZ2 SHA-384/SHA-512 bit-packed archives interoperable across Linux Frontier OS, Android, and Apple, 6-DOF hardware gyroscope Guided Vision, " +
-          "and zero-wipe Zoe OS Home Shell with live Silicon Bench (Pixel 7 ARM64: SHA-512 568 MB/s, SHA-384 453 MB/s; 128/128 Android JUnit + 260 Frontier OS pytest).";
+        return s.name + " on Mobile v1.0.0 & OS Crypto: Zoe Mobile pairs a 3-layer Guided Vision math engine (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), " +
+          "a freestanding C11 FIPS 180-4 SHA-512/SHA-384 engine (185.8 MB/s portable C11), cross-OS ZOEZ2 archives across Linux Frontier OS (275 passed), Android, and Apple Swift, " +
+          "6-DOF hardware gyroscope Guided Vision, and zero-wipe Zoe OS Home Shell (Pixel 7 ARM64: SHA-512 568 MB/s, SHA-384 453 MB/s; 162/162 Android JUnit across 34 suites).";
       }
     },
     {
       key: "sha384",
-      keywords: ["sha-384", "sha384", "384", "merkle", "cnsa", "sri", "pbkdf2", "integrity"],
+      keywords: ["sha-384", "sha384", "384", "merkle", "cnsa", "sri", "pbkdf2", "integrity", "cryptogate", "cbom", "ncg"],
       reply: function (s) {
-        return s.name + " on CNSA 2.0 SHA-384: NuClide seals all 64 live site files under a binary SHA-384 Merkle root " +
-          "(verifiable in-browser via WebCrypto in Vault Panel 4), pins Vault, Audit, and Crypto Lab scripts with W3C SRI sha384 hashes, " +
-          "and derives Zero-Knowledge Vault keys using PBKDF2-HMAC-SHA-384 (600,000 iterations) paired with AES-256-GCM. " +
-          "SHA-384 provides 192-bit classical collision resistance, 384-bit preimage resistance, length-extension immunity, and native 64-bit speed.";
+        return s.name + " on CNSA 2.0 SHA-384: NuClide seals all 65 live site files under a binary SHA-384 Merkle root " +
+          "(verifiable directly in your browser via WebCrypto in ./vault/index.html#panel-integrity), pins Vault, Audit, and Crypto Lab scripts with W3C SRI sha384 hashes, " +
+          "and derives Zero-Knowledge Vault keys using PBKDF2-HMAC-SHA-384 (600,000 iterations) + AES-256-GCM. " +
+          "You can also explore our 6-lab Browser Crypto Lab and NCG-001..NCG-015 scanner (140/140 pytest) in ./crypto-lab/index.html and ./audit/index.html.";
       }
     },
     {
@@ -1509,15 +1511,16 @@
       keywords: ["gem", "geos", "geos64", "c64", "commodore", "kildall", "uefi", "boot", "atari", "hal", "browser", "pilot", "frontier", "cad", "crypto", "vault"],
       reply: function (s) {
         return s.name + " honoring Gary & Dorothy Kildall: Zoe-GEM OS v2.0 ships a 0-warning bare-metal x86_64 UEFI framebuffer, 55 unified units across 6 suites, " +
-          "and a 6502-VM-verified Commodore 64 GEOS64.SYS disk image. Try the client-side Browser Crypto Lab, Zero-Knowledge Vault, and 72h Audits right on this site.";
+          "and a 6502-VM-verified Commodore 64 GEOS64.SYS disk image. Feel free to explore the 6-lab Browser Crypto Lab, Zero-Knowledge Vault, and 72h Audits right on this site.";
       }
     },
     {
       key: "apps",
       keywords: ["android", "pixel", "ios", "iphone", "ipad", "apple", "mobile", "vision", "screenshare", "voice", "kokoro", "singularity", "desktop"],
       reply: function (s) {
-        return s.name + " on Mobile & Desktop: Zoe App v1.0.0 offers serene chat-first ergonomics, Live Guided Vision, background-safe MediaProjection Screenshare, Voice Orb, " +
-          "104/104 JUnit tests passing, 0 unwaived CRITICAL/HIGH Ablation findings, and 1.4 GB offline Qwen2.5-1.5B.";
+        return s.name + " on Mobile & Desktop: Zoe App v1.0.0 offers calm chat-first ergonomics, 3-layer Guided Vision (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), " +
+          "background-safe MediaProjection Screenshare, Voice Orb (755-1,007 ms cold-to-live, 0.22% soak jank), " +
+          "162/162 Android JUnit across 34 suites + 4/4 LiveHudVisionRedesignTest Pixel 7 Espresso, and 1.4 GB offline Qwen2.5-1.5B.";
       }
     },
     {
@@ -1525,16 +1528,16 @@
       keywords: ["sentien", "conscious", "alive", "clone", "human", "constitution", "guardrail", "safety", "privacy", "l5", "agi", "sponsor", "price", "tier"],
       reply: function (s) {
         return "Constitutional Boundary (" + s.name + ", seat " + s.coords[0] + "," + s.coords[1] + "): " +
-          "Zoe is Creative Intelligence (sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0). " +
-          "Free local Gear 1/2 stays $0 forever; Mobile Store Edition ($4.99 one-time), Ablation Pro ($199), and GitHub Sponsors fund ongoing research.";
+          "Zoe is Creative Intelligence built to serve people honestly with zero deception (sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0). " +
+          "Browser tools and local Gear 1/2 stay $0 forever; the optional Store Edition ($4.99 one-time), Ablation Pro ($199), and GitHub Sponsors fund ongoing open research.";
       }
     },
     {
       key: "sisters",
       keywords: ["sister", "sisters", "honeycomb", "gemma", "tosi", "mono", "tetra", "eliza", "sage", "flora", "lumen", "council", "who are you", "hello", "hi"],
       reply: function (s) {
-        return "Hello! You are speaking with " + s.name + " (" + s.os_name + " " + s.face + ", seat (" + s.coords[0] + "," + s.coords[1] + "), signet " + s.signet + "). " +
-          "Role: " + s.role + ". Focus: " + s.domain + " All 9 Canonical Sisters coordinate offline at 0 cloud tokens.";
+        return "Warm welcome! You are speaking with " + s.name + " (" + s.os_name + " " + s.face + ", seat (" + s.coords[0] + "," + s.coords[1] + "), signet " + s.signet + "). " +
+          "Role: " + s.role + ". Focus: " + s.domain + " All 9 Canonical Sisters collaborate calmly offline at 0 cloud tokens, and you can visit all nine rooms in ./sisters/index.html.";
       }
     }
   ];
@@ -1571,9 +1574,9 @@
 
     if (!bestBucket || bestHits === 0) {
       return {
-        text: sister.name + " (" + sister.os_name + ") Zero-Bluff Abstention: " +
-          "Your message sits outside this browser Gear-1 knowledge bank, so I abstain cleanly instead of guessing. " +
-          "Try asking about Ablation x Zoe, the 9 Sisters, Zoe-GEM OS, Mobile Apps, or Constitutional Guardrails, or connect local Gear-2 Qwen2.5 below.",
+        text: "Thank you for asking, though that sits just outside my browser Gear-1 memory bank (" + sister.name + " · " + sister.os_name + "). " +
+          "Rather than guessing or inventing an answer, I abstain cleanly here. " +
+          "As a next step, you can ask me about Ablation x Zoe, the 9 Sisters, our 6-lab Crypto Lab, the 65-file SHA-384 Vault, Mobile Apps, or Constitutional Guardrails, or connect local Gear-2 Qwen2.5 below.",
         confidence: "Out of Scope",
         calib: "Zero-Bluff",
         verdict: "ABSTAIN_INSUFFICIENT_SIGNAL"
@@ -1582,8 +1585,8 @@
 
     if (secondHits > 0 && bestHits === secondHits) {
       return {
-        text: sister.name + " noticed multiple competing topics at once and paused instead of guessing. " +
-          "Here is the closest verified brief: " + bestBucket.reply(sister),
+        text: sister.name + " noticed two overlapping threads in your note and paused carefully so nothing gets conflated. " +
+          "Here is the closest verified starting point, and feel free to narrow down if you would like the other thread next: " + bestBucket.reply(sister),
         confidence: "Competing Signals",
         calib: "Deliberate",
         verdict: "DELIBERATE_TIE"
@@ -1639,6 +1642,7 @@
     var bar = document.getElementById("chatSisterBar");
     if (!bar) { return; }
     bar.textContent = "";
+    var frag = document.createDocumentFragment();
     (state.data.sisters || []).forEach(function (s) {
       var btn = el("button", {
         type: "button",
@@ -1655,8 +1659,9 @@
         });
         playChimeFor(chosen);
       });
-      bar.appendChild(btn);
+      frag.appendChild(btn);
     });
+    bar.appendChild(frag);
   }
 
   function initTalkToZoe() {
@@ -1667,8 +1672,8 @@
     appendChatBubble(
       "zoe",
       "Zoe (Zoe-OS) · Gear-1 · 0 cloud tokens · $0.00",
-      "Hello! I am Zoe, a Creative Intelligence companion running offline in your browser on Gear-1 at $0.00. " +
-      "Ask me about Ablation x Zoe, the 9 Canonical Sisters, Zero-Knowledge Vault, Crypto Lab, or constitutional guardrails."
+      "Welcome! Pull up a quiet chair. I am Zoe, a Creative Intelligence companion running calmly offline in your browser on Gear-1 at $0.00. " +
+      "Ask me about Ablation x Zoe, the 9 Canonical Sisters, our 6-lab Crypto Lab, the Zero-Knowledge Vault, mobile apps, or constitutional guardrails."
     );
     updateChatTelemetry(zoe, {
       confidence: "High Focus",
@@ -1740,21 +1745,25 @@
     var matGrid = document.getElementById("ablationMatrixGrid");
     if (matGrid) {
       matGrid.textContent = "";
+      var matFrag = document.createDocumentFragment();
       (state.data.ablation_matrix || []).forEach(function (item) {
         var card = el("article", { className: "cap-card" });
         card.appendChild(el("span", { className: "cap-kicker" }, item.category || item.badge || item.area || item.tag || "CAPABILITY"));
         card.appendChild(el("h4", null, item.title));
         card.appendChild(el("p", null, item.detail));
-        matGrid.appendChild(card);
+        matFrag.appendChild(card);
       });
+      matGrid.appendChild(matFrag);
     }
 
     var tiersGrid = document.getElementById("ablationTiersGrid");
     if (tiersGrid) {
       tiersGrid.textContent = "";
+      var tiersFrag = document.createDocumentFragment();
       (state.data.ablation_tiers || []).forEach(function (t) {
-        tiersGrid.appendChild(buildTierCard(t));
+        tiersFrag.appendChild(buildTierCard(t));
       });
+      tiersGrid.appendChild(tiersFrag);
     }
   }
 
@@ -1781,21 +1790,25 @@
     var grid = document.getElementById("unifiedDefenseGrid");
     if (grid) {
       grid.textContent = "";
+      var compFrag = document.createDocumentFragment();
       (ud.components || []).forEach(function (comp, idx) {
         var card = el("article", { className: "defense-comp-card" });
         var numLabel = idx + 1 < 10 ? "0" + String(idx + 1) : String(idx + 1);
         card.appendChild(el("span", { className: "cap-kicker" }, numLabel + " · " + comp.id));
         card.appendChild(el("h4", null, comp.name));
         card.appendChild(el("p", null, comp.role));
-        grid.appendChild(card);
+        compFrag.appendChild(card);
       });
+      grid.appendChild(compFrag);
     }
     var epList = document.getElementById("unifiedDefenseEndpoints");
     if (epList) {
       epList.textContent = "";
+      var epFrag = document.createDocumentFragment();
       (ud.endpoints || []).forEach(function (ep) {
-        epList.appendChild(el("code", { className: "cmd-pill" }, ep));
+        epFrag.appendChild(el("code", { className: "cmd-pill" }, ep));
       });
+      epList.appendChild(epFrag);
     }
   }
 
@@ -1811,6 +1824,7 @@
       return state.activeAppFilter === "all" || a.filter_cat === state.activeAppFilter;
     });
 
+    var frag = document.createDocumentFragment();
     items.forEach(function (app) {
       var card = el("article", { className: "bento-card" });
 
@@ -1846,8 +1860,9 @@
       body.appendChild(foot);
 
       card.appendChild(body);
-      grid.appendChild(card);
+      frag.appendChild(card);
     });
+    grid.appendChild(frag);
   }
 
   /* ========================================================================
@@ -1875,12 +1890,16 @@
     var byKey = {};
     (state.data.sisters || []).forEach(function (s) { byKey[s.key] = s; });
 
+    var edgesFrag = document.createDocumentFragment();
+    var nodesFrag = document.createDocumentFragment();
+    var pillsFrag = document.createDocumentFragment();
+
     HEX_EDGES.forEach(function (pair) {
       var a = HEX_POSITIONS[pair[0]];
       var b = HEX_POSITIONS[pair[1]];
       if (!a || !b) { return; }
       var hot = pair[0] === state.activeSister || pair[1] === state.activeSister;
-      edgesLayer.appendChild(svgEl("line", {
+      edgesFrag.appendChild(svgEl("line", {
         x1: a.x, y1: a.y, x2: b.x, y2: b.y,
         stroke: hot ? "#F8CC30" : "rgba(255,214,226,0.18)",
         "stroke-width": hot ? 2.4 : 1.4,
@@ -1954,7 +1973,7 @@
       g.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activate(); }
       });
-      nodesLayer.appendChild(g);
+      nodesFrag.appendChild(g);
 
       var pill = el("button", {
         type: "button",
@@ -1963,8 +1982,12 @@
         "aria-selected": isSel ? "true" : "false"
       }, s.slot + ". " + s.name);
       pill.addEventListener("click", activate);
-      pillBar.appendChild(pill);
+      pillsFrag.appendChild(pill);
     });
+
+    edgesLayer.appendChild(edgesFrag);
+    nodesLayer.appendChild(nodesFrag);
+    pillBar.appendChild(pillsFrag);
 
     var cur = byKey[state.activeSister] || state.data.sisters[0];
     if (cur) {
@@ -2040,6 +2063,7 @@
     var platesGrid = document.getElementById("platesGrid");
     if (platesGrid) {
       platesGrid.textContent = "";
+      var platesFrag = document.createDocumentFragment();
       (state.data.plates || []).forEach(function (pl) {
         var card = el("article", { className: "plate-card" });
         var thumbBtn = el("button", {
@@ -2056,14 +2080,16 @@
         meta.appendChild(el("h3", null, pl.title));
         meta.appendChild(el("p", null, pl.caption));
         card.appendChild(meta);
-        platesGrid.appendChild(card);
+        platesFrag.appendChild(card);
       });
+      platesGrid.appendChild(platesFrag);
     }
 
     // 2. Compact Research Pillars
     var pillarsGrid = document.getElementById("pillarsGrid");
     if (pillarsGrid) {
       pillarsGrid.textContent = "";
+      var pillarsFrag = document.createDocumentFragment();
       (state.data.pillars || []).forEach(function (p) {
         var card = el("article", { className: "pillar-card" });
         var top = el("div", { className: "pillar-top" });
@@ -2087,14 +2113,16 @@
             ? "Launch tool ->"
             : "Explore details ->";
         card.appendChild(el("a", linkAttrs("card-link", p.url), pLabel));
-        pillarsGrid.appendChild(card);
+        pillarsFrag.appendChild(card);
       });
+      pillarsGrid.appendChild(pillarsFrag);
     }
 
     // 3. Public Hubs (Clean action labels - ZERO raw URLs!)
     var hubsGrid = document.getElementById("hubsGrid");
     if (hubsGrid) {
       hubsGrid.textContent = "";
+      var hubsFrag = document.createDocumentFragment();
       (state.data.hubs || []).forEach(function (h) {
         var card = el("a", linkAttrs("hub-card", h.url));
         card.appendChild(el("span", { className: "hub-tag" }, h.tag));
@@ -2108,14 +2136,16 @@
               ? "Launch Live Pages Hub ->"
               : "Open Public Repository ->";
         card.appendChild(el("span", { className: "hub-url" }, hubDisplay));
-        hubsGrid.appendChild(card);
+        hubsFrag.appendChild(card);
       });
+      hubsGrid.appendChild(hubsFrag);
     }
 
     // 4. Compact Release Ledger
     var relGrid = document.getElementById("releasesGrid");
     if (relGrid) {
       relGrid.textContent = "";
+      var relFrag = document.createDocumentFragment();
       (state.data.releases || []).forEach(function (r) {
         var row = el("article", { className: "release-row" });
         var dCol = el("div");
@@ -2129,8 +2159,9 @@
         row.appendChild(mCol);
 
         row.appendChild(el("a", linkAttrs("card-link", r.url), "Inspect ->"));
-        relGrid.appendChild(row);
+        relFrag.appendChild(row);
       });
+      relGrid.appendChild(relFrag);
     }
   }
 
@@ -2138,9 +2169,11 @@
     var grid = document.getElementById("proTiersGrid");
     if (!grid) { return; }
     grid.textContent = "";
+    var frag = document.createDocumentFragment();
     (state.data.interaction_tiers || []).forEach(function (t) {
-      grid.appendChild(buildTierCard(t));
+      frag.appendChild(buildTierCard(t));
     });
+    grid.appendChild(frag);
   }
 
   /* ========================================================================
@@ -2256,10 +2289,14 @@
     renderAll();
 
     if (window.location && window.location.protocol !== "file:" && typeof window.fetch === "function") {
+      var fallbackSerialized = JSON.stringify(FALLBACK_DATA);
       fetch("./sisters-data.json")
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (json) {
           if (json && Array.isArray(json.sisters) && json.sisters.length === 9) {
+            if (JSON.stringify(json) === fallbackSerialized) {
+              return;
+            }
             state.data = json;
             renderAll();
           }

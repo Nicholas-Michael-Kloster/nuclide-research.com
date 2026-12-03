@@ -162,7 +162,7 @@
       lenExtProof: "No (raw H(K||M) vulnerable)",
       cnsa2Status: "LEGACY_OR_PAIR_WITH_HMAC",
       quantumSec: "170.7b BHT / 256b Grover",
-      perfMetric: "451.534 MB/s @ 64K (138.417 us) | 1,550,748.24 op/s @ 64B (0.645 us) | 6.335 us @ 4K",
+      perfMetric: "276.924 MB/s @ 64K (225.694 us) | 665,852.11 op/s @ 64B (1.502 us) | 14.727 us @ 4K",
       experimental: false,
       flagsNote: "production_ready=True; pair with HMAC or migrate to SHA-384"
     },
@@ -173,7 +173,7 @@
       lenExtProof: "Yes (128-bit truncation)",
       cnsa2Status: "APPROVED_CNSA2_STANDARD",
       quantumSec: "128.0b BHT / 192b Grover",
-      perfMetric: "473.351 MB/s @ 64K (132.037 us) | 1,126,544.77 op/s @ 64B (0.888 us) | 8.358 us @ 4K",
+      perfMetric: "444.24 MB/s @ 64K (140.69 us) | 461,869.23 op/s @ 64B (2.165 us) | 16.213 us @ 4K",
       experimental: false,
       flagsNote: "production_ready=True; mandatory CNSA 2.0 classical hash"
     },
@@ -184,7 +184,7 @@
       lenExtProof: "Yes (Keccak c=1024 sponge)",
       cnsa2Status: "APPROVED_NIST_FIPS202",
       quantumSec: "170.7b BHT / 256b Grover",
-      perfMetric: "162.324 MB/s @ 64K (385.033 us) | 995,758.07 op/s @ 64B (1.004 us) | 26.080 us @ 4K",
+      perfMetric: "157.119 MB/s @ 64K (397.787 us) | 925,103.61 op/s @ 64B (1.081 us) | 29.362 us @ 4K",
       experimental: false,
       flagsNote: "production_ready=True; natively immune to length extension"
     },
@@ -195,7 +195,7 @@
       lenExtProof: "Yes (Keccak sponge XOF)",
       cnsa2Status: "APPROVED_NIST_FIPS202_CNSA2_PQC_HASH",
       quantumSec: "170.7b BHT / 256b Grover",
-      perfMetric: "357.236 MB/s @ 64K (174.954 us) | 1,019,321.23 op/s @ 64B (0.981 us) | 16.133 us @ 4K",
+      perfMetric: "281.088 MB/s @ 64K (222.35 us) | 941,655.05 op/s @ 64B (1.062 us) | 16.34 us @ 4K",
       experimental: false,
       flagsNote: "production_ready=True; core XOF inside ML-KEM & ML-DSA"
     },
@@ -206,7 +206,7 @@
       lenExtProof: "Yes (SP 800-185 cSHAKE256)",
       cnsa2Status: "APPROVED_NIST_SP800_185",
       quantumSec: "128b Grover key/forgery",
-      perfMetric: "251.833 MB/s @ 64K (248.180 us) | 68,383.39 op/s @ 64B (14.623 us) | 25.215 us @ 4K",
+      perfMetric: "214.132 MB/s @ 64K (291.876 us) | 55,042.32 op/s @ 64B (18.168 us) | 33.072 us @ 4K",
       experimental: false,
       flagsNote: "production_ready=True; keyed PRF/MAC immune to length extension"
     },
@@ -217,7 +217,7 @@
       lenExtProof: "Yes (Merkle ROOT domain tag)",
       cnsa2Status: "MODERN_HIGH_SPEED_NON_CNSA2",
       quantumSec: "85.3b BHT / 128b Grover",
-      perfMetric: "1.072 MB/s @ 64K (58,277.320 us) | 22,736.05 op/s @ 64B (43.983 us) | 3,589.147 us @ 4K",
+      perfMetric: "0.834 MB/s @ 64K (74,968.147 us) | 16,185.33 op/s @ 64B (61.784 us) | 4,141.555 us @ 4K",
       experimental: false,
       flagsNote: "6/6 official vectors OK (C/SIMD native reaches multi-GB/s)"
     },
@@ -228,7 +228,7 @@
       lenExtProof: "N/A (FIPS 203 KEM)",
       cnsa2Status: "APPROVED_CNSA2_REQUIRED_2030",
       quantumSec: "271.62b BKZ PQ (Cat 5)",
-      perfMetric: "57.94 op/s (17,258.77 us lab_model_run)",
+      perfMetric: "41.79 op/s (23,931.39 us lab_model_run)",
       experimental: false,
       flagsNote: "FIPS 203 Cat 5 BKZ bounds (offline n=16 lab model, not liboqs)"
     },
@@ -239,7 +239,7 @@
       lenExtProof: "N/A (FIPS 204 Signature)",
       cnsa2Status: "APPROVED_CNSA2_REQUIRED_2030",
       quantumSec: "391.14b BKZ PQ (Cat 5)",
-      perfMetric: "0.34 op/s (2,937,584.88 us lab_model_run)",
+      perfMetric: "0.27 op/s (3,690,178.17 us lab_model_run)",
       experimental: false,
       flagsNote: "FIPS 204 Cat 5 BKZ bounds (offline n=16 lab model, not liboqs)"
     },
@@ -250,7 +250,7 @@
       lenExtProof: "Yes (SP 800-208 stateful tree)",
       cnsa2Status: "APPROVED_CNSA2_SOFTWARE_FIRMWARE",
       quantumSec: "85.3b BHT / 128b 2nd-preimage",
-      perfMetric: "107.23 op/s (9,325.45 us lab_model_run)",
+      perfMetric: "206.35 op/s (4,846.18 us lab_model_run)",
       experimental: false,
       flagsNote: "SP 800-208 H=20 sizes (56B LMS pk / 68B XMSS pk)"
     },
@@ -261,7 +261,7 @@
       lenExtProof: "Yes (4-ary 0x04 root tag)",
       cnsa2Status: "EXPERIMENTAL_NOT_FOR_PRODUCTION",
       quantumSec: "unverified_experimental",
-      perfMetric: "0.442 MB/s @ 64K (141,397.652 us) | 2,035.39 op/s @ 64B (491.307 us) | 9,245.178 us @ 4K",
+      perfMetric: "0.317 MB/s @ 64K (197,434.691 us) | 1,443.42 op/s @ 64B (692.798 us) | 12,777.66 us @ 4K",
       experimental: true,
       flagsNote: "experimental_only=True, production_ready=False, unbreakable_claim=False, independent_peer_review=False"
     }
@@ -453,6 +453,7 @@
     var palette = ["#F43F5E", "#F8CC30", "#18B8BF", "#E879F9", "#76EEA5"];
     var colorMap = {};
     var colorIdx = 0;
+    var frag = document.createDocumentFragment();
     blocks.forEach(function (blkHex, idx) {
       var cnt = counts[blkHex];
       var cell = el("div", { className: "ecb-block-cell" + (cnt > 1 ? " is-repeated" : "") });
@@ -468,8 +469,9 @@
       top.appendChild(el("span", null, cnt > 1 ? ("COLLISION x" + cnt) : "UNIQUE"));
       cell.appendChild(top);
       cell.appendChild(el("div", { className: "ecb-block-hex" }, blkHex));
-      grid.appendChild(cell);
+      frag.appendChild(cell);
     });
+    grid.appendChild(frag);
 
     if (collisionPairs >= 1) {
       setVerdictBadge(badge, "DECIDE_SIGNAL");
@@ -1062,6 +1064,7 @@
       return;
     }
 
+    var frag = document.createDocumentFragment();
     res.findings.forEach(function (f) {
       var tr = el("tr");
       tr.appendChild(el("td", { "data-label": "Line" }, String(f.line)));
@@ -1071,8 +1074,9 @@
       tr.appendChild(el("td", { "data-label": "Severity" }, f.severity));
       tr.appendChild(el("td", { "data-label": "Algorithm" }, f.algorithm));
       tr.appendChild(el("td", { "data-label": "Status" }, f.cnsa2_status));
-      tbody.appendChild(tr);
+      frag.appendChild(tr);
     });
+    tbody.appendChild(frag);
   }
 
   function downloadCbom() {
@@ -1101,6 +1105,7 @@
 
     var tbody = document.getElementById("t13TableBody");
     tbody.textContent = "";
+    var tbodyFrag = document.createDocumentFragment();
     curve.points.forEach(function (pt) {
       var tr = el("tr");
       tr.appendChild(el("td", { "data-label": "Rounds" }, String(pt.rounds)));
@@ -1111,8 +1116,9 @@
       tr.appendChild(el("td", { "data-label": "Coincidence M2" }, statCell));
       tr.appendChild(el("td", { "data-label": "Est. S_min" }, String(pt.estimated_s_min)));
       tr.appendChild(el("td", { "data-label": "Gate Verdict" }, pt.action));
-      tbody.appendChild(tr);
+      tbodyFrag.appendChild(tr);
     });
+    tbody.appendChild(tbodyFrag);
 
     var svg = document.getElementById("t13SvgChart");
     svg.textContent = "";
@@ -1204,6 +1210,7 @@
       return;
     }
     tbody.textContent = "";
+    var frag = document.createDocumentFragment();
     NEXTGEN_BENCH_ROWS.forEach(function (row) {
       var tr = el("tr");
       var tdPrim = el("td", { "data-label": "Primitive" });
@@ -1226,8 +1233,9 @@
       }, row.experimental ? "experimental_only=True" : "production_ready=True"));
       tdFlags.appendChild(document.createTextNode(" " + row.flagsNote));
       tr.appendChild(tdFlags);
-      tbody.appendChild(tr);
+      frag.appendChild(tr);
     });
+    tbody.appendChild(frag);
   }
 
   /* LAB 6: PURE-JS BIGINT 64-BIT FIPS 180-4 SHA-512 LENGTH EXTENSION VS REFUSALS */
@@ -1441,14 +1449,16 @@
     }
     box.textContent = "";
     var immuneKeys = ["hmac_sha512", "sha512_256", "sha3_512", "blake2b", "blake3"];
+    var frag = document.createDocumentFragment();
     immuneKeys.forEach(function (scheme) {
       var res = forgeSha512LengthExtension(origDigestHex, origBytes, keyLen, appendBytes, scheme);
       var card = el("div", { className: "refusal-pill-card" });
       card.appendChild(el("strong", null, scheme));
       card.appendChild(el("span", null, res.status + " (recovered=" + String(res.recovered) + ")"));
       card.appendChild(el("small", null, SHA512_IMMUNE_REASONS[scheme]));
-      box.appendChild(card);
+      frag.appendChild(card);
     });
+    box.appendChild(frag);
   }
 
   function runSha512Lab() {

@@ -128,6 +128,48 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 code, pre { font-family: var(--font-mono); }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ruby);
+  outline-offset: 3px;
+}
+
+.composer-input:focus-visible {
+  outline: none;
+}
+
+body[data-theme="nocturnal"] a:focus-visible,
+body[data-theme="nocturnal"] button:focus-visible,
+body[data-theme="nocturnal"] input:focus-visible,
+body[data-theme="nocturnal"] textarea:focus-visible,
+body[data-theme="nocturnal"] select:focus-visible,
+body[data-theme="nocturnal"] summary:focus-visible,
+body[data-theme="nocturnal"] [tabindex]:focus-visible,
+.velvet-plate :focus-visible,
+.velvet-terminal :focus-visible,
+.section-obsidian :focus-visible,
+.section-ruby-band :focus-visible,
+.sisters-atelier-shell :focus-visible,
+.lab-card-dark :focus-visible,
+.vault-output-card :focus-visible,
+.plate-lightbox :focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.hex-node:focus-visible {
+  outline: none;
+}
+.hex-node:focus-visible .hex-poly {
+  stroke: #F8CC30;
+  stroke-width: 3.4;
+}
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
@@ -338,6 +380,7 @@ code, pre { font-family: var(--font-mono); }
   border-color: color-mix(in srgb, var(--teal) 38%, transparent);
 }
 .btn-teal-folio:hover { background: var(--teal); color: #fff; }
+body[data-theme="nocturnal"] .btn-teal-folio:hover { color: #0B1417; }
 
 .btn-gold-velvet {
   background: rgba(228, 185, 86, 0.14);
@@ -1552,7 +1595,7 @@ h3 {
   padding: 14px 20px; border-bottom: 1px solid var(--rule);
 }
 .lightbox-body { padding: 20px; }
-.lightbox-img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 8px; background: #140810; margin-bottom: 16px; }
+.lightbox-img { width: 100%; height: auto; max-height: 62vh; object-fit: contain; border-radius: 8px; background: #140810; margin-bottom: 16px; }
 .lightbox-body p { color: var(--ink-soft); font-size: 0.92rem; margin: 8px 0 14px; }
 
 /* ==========================================================================
@@ -1574,7 +1617,26 @@ h3 {
   .topbar-sym { grid-template-columns: auto 1fr auto; }
   .nav-left, .nav-right-links { display: none; }
   .brand-center { justify-self: start; padding: 0; }
-  .nav-toggle { display: flex; }
+  .nav-toggle { display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+
+  .theme-pill,
+  .filter-btn,
+  .mode-tab-btn,
+  .starter-pill,
+  .chat-sister-pill,
+  .sister-pill,
+  .swatch-btn,
+  .vault-tab-btn,
+  .sc-tab-btn,
+  .chip-btn,
+  .seg-btn,
+  .atelier-btn,
+  .chime-chip {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   .folio-plate {
     display: flex;
@@ -1930,4 +1992,37 @@ body[data-theme="nocturnal"] .folio-subhero .vault-note-inline code { color: #7C
   .studio-links-strip { padding: 14px; gap: 8px 10px; }
   .invariant-chips code { max-width: 100%; overflow-wrap: anywhere; }
   .chime-chip { white-space: normal; }
+}
+
+body[data-theme="nocturnal"] .filter-btn.is-active,
+body[data-theme="nocturnal"] .mode-tab-btn.is-active,
+body[data-theme="nocturnal"] .sc-tab-btn.is-active,
+body[data-theme="nocturnal"] .chip-btn.is-active,
+body[data-theme="nocturnal"] .seg-btn.is-active {
+  background: #B91C40;
+  border-color: var(--gold);
+  color: #FFF9FA;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover,
+  .cap-card:hover,
+  .tier-card:hover,
+  .bento-card:hover,
+  .bento-card:hover .bento-thumb,
+  .plate-card:hover,
+  .plate-card:hover .plate-thumb-btn img,
+  .hub-card:hover,
+  .overview-card:hover,
+  .overview-card:hover .overview-thumb,
+  .arch-medallion:hover .arch-portrait-img {
+    transform: none !important;
+  }
 }

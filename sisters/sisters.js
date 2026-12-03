@@ -6,7 +6,7 @@
   "use strict";
 
   var DATA = {
-    nick_colors: { label: "#18B8BF", text: "#22C4CC", bg: "#062B33" },
+    visitor_colors: { label: "#18B8BF", text: "#22C4CC", bg: "#062B33" },
     sisters: [
       {
         spec: {
@@ -866,6 +866,7 @@
     if (!svg) { return; }
     svg.textContent = "";
     var size = 38;
+    var frag = document.createDocumentFragment();
 
     SISTERS.forEach(function (item, idx) {
       var a = item.aesthetic;
@@ -924,8 +925,9 @@
         }
       });
 
-      svg.appendChild(g);
+      frag.appendChild(g);
     });
+    svg.appendChild(frag);
   }
 
   function syncSliderReadouts() {
@@ -942,6 +944,7 @@
     box.textContent = "";
     var a = activeItem().aesthetic;
     var probs = normSimplex(rawWeights);
+    var frag = document.createDocumentFragment();
 
     a.domain_lenses.forEach(function (lbl, i) {
       var row = document.createElement("div");
@@ -972,8 +975,9 @@
       row.appendChild(labelEl);
       row.appendChild(range);
       row.appendChild(pct);
-      box.appendChild(row);
+      frag.appendChild(row);
     });
+    box.appendChild(frag);
   }
 
   function applyPreset(name) {
@@ -1090,6 +1094,7 @@
     var grid = document.getElementById("councilGrid");
     if (!grid) { return; }
     grid.textContent = "";
+    var gridFrag = document.createDocumentFragment();
 
     SISTERS.forEach(function (item, idx) {
       var a = item.aesthetic;
@@ -1111,8 +1116,9 @@
       btn.addEventListener("click", function () {
         selectSister(idx, true);
       });
-      grid.appendChild(btn);
+      gridFrag.appendChild(btn);
     });
+    grid.appendChild(gridFrag);
   }
 
   function appendBubble(who, label, body, meta, styleObj) {
@@ -1208,7 +1214,7 @@
     if (!clean) { return; }
     var item = activeItem();
     var a = item.aesthetic;
-    appendBubble("nick", "You (Deep Ocean Teal)", clean, "Human Steward", null);
+    appendBubble("visitor", "You (Deep Ocean Teal)", clean, "Human Steward", null);
 
     var deliver = function (reply, meta) {
       appendBubble("sister", a.sigil + " " + a.name + " " + a.face + " (" + a.style_title + ")", reply, meta, {
@@ -1419,7 +1425,7 @@
       btnCouncilAll.addEventListener("click", function () {
         var inp = document.getElementById("chatInput");
         var prompt = (inp && inp.value.trim()) || "Evaluate our active mission through all 9 Sister cognitive lenses";
-        appendBubble("nick", "You -> All 9 Sisters Council", prompt, "Multi-Sister Council", null);
+        appendBubble("visitor", "You -> All 9 Sisters Council", prompt, "Multi-Sister Council", null);
         SISTERS.forEach(function (item) {
           var a = item.aesthetic;
           var loc = localSisterReply(item, prompt);
@@ -1577,7 +1583,9 @@
         }
       }
       ctx.globalAlpha = 1;
-      window.requestAnimationFrame(drawAmbient);
+      if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        window.requestAnimationFrame(drawAmbient);
+      }
     }
 
     drawAmbient();

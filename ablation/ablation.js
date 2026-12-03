@@ -331,12 +331,14 @@
       status.textContent = filtered.length + " / " + ISA_TARGETS.length + " architectures";
     }
 
+    var frag = document.createDocumentFragment();
     filtered.forEach(function (item) {
       var card = el("article", { className: "isa-card", "data-cat": item.cat });
       card.appendChild(el("h3", null, item.name));
       card.appendChild(el("p", null, item.detail));
-      grid.appendChild(card);
+      frag.appendChild(card);
     });
+    grid.appendChild(frag);
   }
 
   function openLightbox(plate) {
@@ -373,6 +375,7 @@
     if (!grid) { return; }
     grid.textContent = "";
 
+    var frag = document.createDocumentFragment();
     ABLATION_PLATES.forEach(function (pl) {
       var card = el("article", { className: "plate-card" });
       var thumbBtn = el("button", {
@@ -389,8 +392,9 @@
       meta.appendChild(el("h3", null, pl.title));
       meta.appendChild(el("p", null, pl.caption));
       card.appendChild(meta);
-      grid.appendChild(card);
+      frag.appendChild(card);
     });
+    grid.appendChild(frag);
   }
 
   function buildTierCard(t) {
@@ -468,14 +472,20 @@
     renderAll();
 
     if (window.location && window.location.protocol !== "file:" && typeof window.fetch === "function") {
+      var baselineModes = JSON.stringify(FALLBACK_DATA.ablation_modes);
+      var baselineTiers = JSON.stringify(FALLBACK_DATA.ablation_tiers);
       fetch("../sisters-data.json")
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (json) {
           if (json && Array.isArray(json.ablation_modes) && json.ablation_modes.length >= 8 &&
               Array.isArray(json.ablation_tiers) && json.ablation_tiers.length === 3) {
             state.data = json;
-            renderDualMode();
-            renderTiers();
+            if (JSON.stringify(json.ablation_modes) !== baselineModes) {
+              renderDualMode();
+            }
+            if (JSON.stringify(json.ablation_tiers) !== baselineTiers) {
+              renderTiers();
+            }
           }
         })
         .catch(function () {});
