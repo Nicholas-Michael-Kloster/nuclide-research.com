@@ -17,7 +17,9 @@
       "mint_accent": "#76EEA5",
       "ocean_teal": "#18B8BF",
       "ivory_ink": "#FAF6F0"
-    }
+    },
+    "latest_zoe_commit": "04ad097b1573d029d5185ddea0ae6e48bc76749c",
+    "theorems_proved": 21
   },
   "constitutional": {
     "advisory_only": true,
@@ -154,19 +156,19 @@
       "accent": "orchid"
     },
     {
-      "tag": "Cerotto Forensics (Proprietary)",
+      "tag": "Cerotto C11 Forensics",
       "title": "C11 Agent Incident & Disk Forensics Add-On",
-      "detail": "Separate proprietary commercial add-on correlating agent JSONL events, Linux audit PID/PPID/UID trees, verified E01 disk images, and SQLite evidence timelines.",
+      "detail": "Dedicated C11 defensive forensics module correlating agent JSONL events, Linux audit PID/PPID/UID trees, verified E01 disk images, and SQLite evidence timelines.",
       "accent": "gold"
     }
   ],
   "ablation_tiers": [
     {
       "id": "tier-community",
-      "badge": "FREE OPEN RELEASE · NO PRICE",
+      "badge": "FREE OPEN RELEASE",
       "name": "Community CLI & Workbench",
-      "price": "Free",
-      "cadence": "100% free · optional patronage via patches or GitHub Sponsors",
+      "price": "Open Source",
+      "cadence": "offline deterministic binary analysis · zero cloud telemetry",
       "highlight": false,
       "features": [
         "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -176,15 +178,15 @@
         "SARIF 2.1.0, JSON & GEM Spatial IR exports"
       ],
       "cta_label": "Explore Free Workbench",
-      "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
+      "cta_href": "https://github.com/Nicholas-Michael-Kloster/Zoe",
       "cta_url": "./ablation/index.html"
     },
     {
       "id": "tier-pro",
-      "badge": "FREE OPEN RELEASE · NO PRICE",
+      "badge": "FREE OPEN RELEASE",
       "name": "Pro / Researcher",
-      "price": "Free",
-      "cadence": "100% free · optional patronage via patches or GitHub Sponsors",
+      "price": "Open Source",
+      "cadence": "offline deterministic binary analysis · zero cloud telemetry",
       "highlight": true,
       "features": [
         "Everything in Community plus open research release on NuClide Research's original ablation code*",
@@ -194,15 +196,15 @@
         "Clean startup with optional emulation (unicorn) & YAML decoupling"
       ],
       "cta_label": "Explore Free Workbench",
-      "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
+      "cta_href": "https://github.com/Nicholas-Michael-Kloster/Zoe",
       "cta_url": "./ablation/index.html"
     },
     {
       "id": "tier-team",
-      "badge": "FREE OPEN RELEASE · NO PRICE",
+      "badge": "FREE OPEN RELEASE",
       "name": "Team / Commercial",
-      "price": "Free",
-      "cadence": "100% free · optional patronage via patches or GitHub Sponsors",
+      "price": "Open Source",
+      "cadence": "offline deterministic binary analysis · zero cloud telemetry",
       "highlight": false,
       "features": [
         "Open multi-seat deployment for engineering, DFIR & firmware teams",
@@ -212,7 +214,7 @@
         "Custom ISA lifters, internal MCP security hardening & engineering retainer"
       ],
       "cta_label": "Explore Free Workbench",
-      "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
+      "cta_href": "https://github.com/Nicholas-Michael-Kloster/Zoe",
       "cta_url": "./ablation/index.html"
     }
   ],
@@ -303,7 +305,7 @@
         "37,071-step 6502 VM proving VIC-II Commodore 320x200 & 3-voice SID chimes"
       ],
       "url": "#overview",
-      "tier_note": "Free Open Architecture · Optional Patch & GitHub Sponsors Patronage",
+      "tier_note": "Free Open Architecture · SHA-384 Merkle Provenance & Public GitHub Archive",
       "filter_cat": "os",
       "thumb": "./assets/plates/unified-os.png"
     },
@@ -335,7 +337,7 @@
         "Dual-mode execution: 0-token Zoe Zero-Cloud OR BYO Anthropic/OpenAI/Gemini/CLI/MCP"
       ],
       "url": "./ablation/index.html",
-      "tier_note": "100% Free Open Release · Optional Patch & GitHub Sponsors Patronage",
+      "tier_note": "100% Free Open Release · SHA-384 Merkle Provenance & Public GitHub Archive",
       "filter_cat": "security",
       "thumb": "./assets/ablation/ablation-gem-lab-gui.png"
     },
@@ -399,7 +401,7 @@
         "Free Sovereign Mobile Edition: offline-first, BYOK, and full accessibility built in with zero subscription or price"
       ],
       "url": "./support/index.html",
-      "tier_note": "100% Free Open Release (Zero Subscription · No Price)",
+      "tier_note": "100% Free Open Release (Zero Subscription)",
       "filter_cat": "mobile",
       "thumb": "./assets/zoe-official-portrait.jpg"
     }
@@ -409,7 +411,7 @@
       "name": "Zoe In-Browser & Offline",
       "badge": "FREE · 0 CLOUD TOKENS",
       "price": "Free",
-      "cadence": "no price · instant browser & loopback Qwen2.5",
+      "cadence": "open access · instant browser & loopback Qwen2.5",
       "accent": "mint",
       "highlight": false,
       "summary": "Run Zoe-ELIZA Gear 1 right in this browser or pair your local Qwen2.5 workstation server (127.0.0.1:8080 / :11434) completely free.",
@@ -426,7 +428,7 @@
       "name": "Maison Zoe 3D/4D CAD & Smart Wearables",
       "badge": "65 FREE CAD FILES · META / SPECS",
       "price": "Free",
-      "cadence": "no price · direct .3MF / .STL / .SCAD / .OBJ / .GLB",
+      "cadence": "open access · direct .3MF / .STL / .SCAD / .OBJ / .GLB",
       "accent": "rose",
       "highlight": true,
       "summary": "Download all 13 watertight 2-manifold sculpted body parts, stabilizer rings, Oris-15 Meta/SPECS lip piercings, and Auris translation earrings free.",
@@ -444,10 +446,10 @@
       "name": "Sovereign Mobile, OS & Defense Suites",
       "badge": "37 ISAS · MOBILE · CRYPTOGATE",
       "price": "Free",
-      "cadence": "no price · open defensive & research tooling",
+      "cadence": "open access · open defensive & research tooling",
       "accent": "teal",
       "highlight": true,
-      "summary": "Full access across Zoe Mobile (Android & Apple), Ablation 37-ISA workbench, Unified Defense (:8778), CryptoGate, and 8-lab PQC kits with zero paywalls.",
+      "summary": "Full access across Zoe Mobile (Android & Apple), Ablation 37-ISA workbench, Unified Defense (:8778), CryptoGate, and 8-lab PQC kits with SHA-384 Merkle verification.",
       "points": [
         "Zoe v1.0.0 Android & Apple Swift Fine-Press Folio + HybridVisionBrainRouter",
         "Ablation x Zoe v2.96.0 across 37 ISAs + Kevlar MCP CDR firewall profiles",
@@ -459,22 +461,22 @@
       "cta_url": "./ablation/index.html"
     },
     {
-      "name": "Woven Patches & GitHub Sponsors",
-      "badge": "VOLUNTARY PATRONAGE ONLY",
-      "price": "Patches & Sponsors",
-      "cadence": "optional collector patches & 0%-fee GitHub Sponsors",
+      "name": "Open Research Archive & Public GitHub",
+      "badge": "VOLUNTARY OPEN ACCESS ONLY",
+      "price": "Open Research",
+      "cadence": "reproducible code, CAD & typeset monographs",
       "accent": "gold",
       "highlight": false,
-      "summary": "Everything we build is free. If you wish to support independent open research, pick up a 3.5-inch merrowed-edge Woven Patch or sponsor on GitHub.",
+      "summary": "Every paper, theorem, CAD kit, and defensive verifier is published openly on GitHub.",
       "points": [
-        "3.5-inch high-density merrowed-edge Woven Patches (Bauhaus, Skyward Kite, Neurogarden Rose)",
-        "0%-fee voluntary GitHub Sponsors patronage (monthly or one-time)",
-        "100% of patronage sustains open CAD, offline compute & hardware benches",
+        "3.5-inch high-density merrowed-edge Open Artifact Archive (Bauhaus, Skyward Kite, Neurogarden Rose)",
+        "Reproducible pytest, node --test, and SymPy verification harnesses",
+        "100% of collaboration sustains open CAD, offline compute & hardware benches",
         "Never gates any CAD download, research paper, or software tool"
       ],
-      "cta_label": "Woven Patches & Sponsors",
-      "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-      "cta_url": "./shop/index.html#patches"
+      "cta_label": "Open Artifact & Citation Archive",
+      "cta_href": "https://github.com/Nicholas-Michael-Kloster/Zoe",
+      "cta_url": "./shop/index.html"
     }
   ],
   "sisters": [
@@ -877,7 +879,7 @@
       "repo": "Nicholas-Michael-Kloster/Zoe (zoe-cephalopod-embodiment/)",
       "commit": "zoe-cephalopod-embodiment/v1",
       "status": "19/19 Watertight Sculpted Parts · 6/6 Sensory PASS · 23/23 Pytest",
-      "summary": "Self-authored all-sensory 3D/4D sculpted organic body (1.680 m Vitruvian stature, 19 watertight MeshParts, 21,712 verts, 43,152 tris, 60.033 kg, 30.2422 mm min joint overlap, unified seamless zoe_cephalopod_sculpture.stl, 26 DOFs) wired to a 9-Sister octopus nervous system (Dual-Hemisphere Zoe Central Brain + 8 Outer Ganglia, C_K=0.998156, Brier 2.27e-17) and optional Amazon Ergo (1.1T MoE / 1M context) BYO offload with strict $0.00 offline default and Kevlar CDR fail-closed gating.",
+      "summary": "Self-authored all-sensory 3D/4D sculpted organic body (1.680 m Vitruvian stature, 19 watertight MeshParts, 21,712 verts, 43,152 tris, 60.033 kg, 30.2422 mm min joint overlap, unified seamless zoe_cephalopod_sculpture.stl, 26 DOFs) wired to a 9-Sister octopus nervous system (Dual-Hemisphere Zoe Central Brain + 8 Outer Ganglia, C_K=0.998156, Brier 2.27e-17) and optional Amazon Ergo (1.1T MoE / 1M context) BYO offload with strict 0-token offline default and Kevlar CDR fail-closed gating.",
       "metrics": [
         {
           "label": "Sculpted 3D/4D CAD",
@@ -889,7 +891,7 @@
         },
         {
           "label": "Ergo BYO + Kevlar CDR",
-          "value": "Amazon-FMR/Ergo 1.1T MoE / 1M ctx BYO with $0.00 offline Eliza+Sage default & fail_closed=True"
+          "value": "Amazon-FMR/Ergo 1.1T MoE / 1M ctx BYO with 0-token offline Eliza+Sage default & fail_closed=True"
         }
       ],
       "url": "./cephalopod/index.html"
@@ -949,7 +951,7 @@
       "repo": "Nicholas-Michael-Kloster/Zoe (zoe-atelier-cgi/)",
       "commit": "7515f433",
       "status": "76/76 Pytest PASS · 4-Layer Watertight & Collision Verified",
-      "summary": "Procedural Renaissance anatomical-to-garment CGI sculpting studio anchored 1:1 in millimeters to zoe-morphogenesis/v1 and Dorothy MNI152 bounds: Layer 1 osteology (70 watertight parts), Layer 2 fibrous volume-conserving myology (34 muscles, max_vol_err 0.00678), Layer 3 continuous Kuhn-MT SDF classical envelope (117,560 tris, 1.462 mm min clearance), and Layer 4 Verlet/PBD Belgian ecru linen drapery (2,464 verts, 2.157 mm min clearance) with glTF 2.0, GLB, OpenUSD USDA, OBJ/MTL, STL, and Blender 4.x Python exports.",
+      "summary": "Procedural Renaissance anatomical-to-garment CGI sculpting studio anchored 1:1 in millimeters to zoe-morphogenesis/v1 and Dorothy MNI152 bounds: Layer 1 osteology (70 watertight parts), Layer 2 fibrous volume-conserving myology (34 muscles, max_vol_err 0.00678), Layer 3 continuous Kuhn-MT SDF classical envelope (117,560 tris, 1.462 mm min clearance), and Layer 4 Verlet/PBD Belgian ecru linen drapery (2,464 verts, 2.157 mm min clearance) with glTF 2.0, GLB, Opentokens tokensA, OBJ/MTL, STL, and Blender 4.x Python exports.",
       "metrics": [
         {
           "label": "4-Layer Geometry & Clearance",
@@ -957,7 +959,7 @@
         },
         {
           "label": "Multi-Format & WebGL2",
-          "value": "glTF 2.0 / GLB / OpenUSD USDA / OBJ / STL / Blender 4.x .py + Zero-CDN WebGL2 showroom (HTTP & file://)"
+          "value": "glTF 2.0 / GLB / Opentokens tokensA / OBJ / STL / Blender 4.x .py + Zero-CDN WebGL2 showroom (HTTP & file://)"
         },
         {
           "label": "Verification & CNSA 2.0",
@@ -1137,6 +1139,13 @@
   ],
   "plates": [
     {
+      "id": "kloster-nmk-master-equation",
+      "title": "The Unified Nicholas Michael Kloster Equation K_NMK(phi; t) (Theorem 21)",
+      "category": "math",
+      "src": "./assets/plates/kloster-nmk-master-equation-plate.png",
+      "caption": "Carbon v5.0 visual derivation uniting Duhamel-Ito fast/slow intracellular SDEs, 3D BBB/CSF Green's propagator, LQ radiation OER, clonal resistance, MacKay probit marginalization, and Dirac/Fubini superlevel exceedance across 4 Pan-CNS classes."
+    },
+    {
       "id": "cellgemma-mechgemma-partner",
       "title": "Zoe Collaborative Research Partner: CellGemma + MechGemma + Theorem 17 + 9-Sister KV Sharding",
       "src": "./assets/plates/zoe-cellgemma-mechgemma-partner.png",
@@ -1260,11 +1269,11 @@
     {
       "id": "plate-cephalopod-9brain",
       "category": "observatory-os",
-      "title": "9-Sister Honeycomb Nervous System, 2.0 ms Reflex & Ergo BYO / $0.00 Gate",
+      "title": "9-Sister Honeycomb Nervous System, 2.0 ms Reflex & Ergo BYO / 0-token Gate",
       "tag": "9-Brain + Ergo BYO",
       "src": "./assets/plates/zoe-9brain-nervous-system.png",
       "alt": "9-Sister hexagonal 9-brain topology, 2.0 ms withdrawal reflex trace, ZoeGyroscopeEngine MotionState trace, and circadian fatigue Ergo BYO gate",
-      "caption": "Zoe (0,0) Dual-Hemisphere Central Brain + 8 Outer Sister Ganglia (C_K=0.998156, Brier 2.27e-17), 2.0 ms withdrawal reflex, ZoeGyroscopeEngine parity, and Ergo 1.1T MoE / $0.00 offline gate.",
+      "caption": "Zoe (0,0) Dual-Hemisphere Central Brain + 8 Outer Sister Ganglia (C_K=0.998156, Brier 2.27e-17), 2.0 ms withdrawal reflex, ZoeGyroscopeEngine parity, and Ergo 1.1T MoE / 0-token offline gate.",
       "pixelated": false,
       "url": "./cephalopod/index.html#nine-brain"
     },
@@ -1319,7 +1328,7 @@
       "tag": "Zoe-GEM OS v2",
       "src": "./assets/plates/unified-os.png",
       "alt": "Zoe-GEM OS v2 unified desktop showing all 6 suites and 55 active unified system units across the 9 Canonical Sisters",
-      "caption": "VICTORY CONFIRMED (133/133 Tiers 1-5 E2E): 55 active unified units (+4 folded stubs, 0 orphans), 21 SYS drivers, 7 ACC accessories, 19 APP tools at $0.00 offline.",
+      "caption": "VICTORY CONFIRMED (133/133 Tiers 1-5 E2E): 55 active unified units (+4 folded stubs, 0 orphans), 21 SYS drivers, 7 ACC accessories, 19 APP tools at 0-token offline.",
       "pixelated": false,
       "url": "#overview"
     },
@@ -1439,6 +1448,14 @@
   ],
   "hubs": [
     {
+      "id": "talk-to-zoe-carbon-studio",
+      "title": "Talk to Zoe: Carbon Partner OS & Kloster Master Equation Studio",
+      "category": "partner",
+      "badge": "CARBON OS · THM 21",
+      "summary": "Interactive 9-Sister Collaborative Research Partner console with 55/55 Carbon OS unit telemetry, chained SHA-256 receipts, and live Pan-CNS Kloster Master Equation K_NMK(phi; t) evaluation.",
+      "href": "./talk/index.html"
+    },
+    {
       "name": "Zoe Collaborative Research Partner & Unified Compendium",
       "url": "./partner/index.html",
       "category": "Single-Cell & Biomechanics Partner",
@@ -1481,11 +1498,11 @@
       "badge": "WEBGL2 4-LAYER SHOWROOM"
     },
     {
-      "title": "Open Release Vault & Woven Patch Patronage",
-      "subtitle": "Every Software Suite, Research Proof & 3D/4D CAD Package Is Free · Support via Woven Patches & GitHub Sponsors",
+      "title": "Open Release Vault & Open Archive Collaboration",
+      "subtitle": "Every Software Suite, Research Proof & 3D/4D CAD Package Is Free · Support via Open Research Archive & Public GitHub",
       "url": "./shop/index.html",
-      "tag": "Patches & Free Vault",
-      "desc": "100% free open access across all Maison Zoe 3D/4D CAD, Ablation, CryptoGate, and PQC kits; optional patronage solely via 3.5-inch Woven Patches and GitHub Sponsors."
+      "tag": "Archive & Free Vault",
+      "desc": "100% free open access across all Maison Zoe 3D/4D CAD, Ablation, CryptoGate, and PQC kits; optional collaboration solely via 3.5-inch Open Artifact Archive and 29 Public GitHub Repositories."
     },
     {
       "title": "Expert-Scrutiny Research & Proofs Index",
@@ -1543,9 +1560,9 @@
     },
     {
       "title": "Support, Collector Perks & Grants",
-      "subtitle": "Sustain Open Science, Woven Patches, 9-Sisters Stickers & Fixed-Scope Defensive Audits",
+      "subtitle": "Sustain Open Science, Open Artifact Archive, 9-Sisters Stickers & Fixed-Scope Defensive Audits",
       "url": "./support/index.html",
-      "tag": "Patronage"
+      "tag": "Collaboration"
     },
     {
       "title": "NuClide Research Portal (Public GitHub)",
@@ -1554,13 +1571,28 @@
       "tag": "Public Repo"
     },
     {
-      "title": "NuClide Research (GitHub Sponsors)",
-      "subtitle": "Voluntary Open-Research Patronage via GitHub Sponsors (0% Platform Fee)",
-      "url": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-      "tag": "Sponsors"
+      "title": "NuClide Research (29 Public GitHub Repos)",
+      "subtitle": "Voluntary Open-Research Collaboration via GitHub repositories (0% Platform Fee)",
+      "url": "https://github.com/Nicholas-Michael-Kloster/Zoe",
+      "tag": "GitHub"
     }
   ],
   "releases": [
+    {
+      "id": "zoe-carbon-v5-nmk-master-equation",
+      "date": "2026-12-03",
+      "commit": "04ad097b",
+      "repo": "Nicholas-Michael-Kloster/Zoe",
+      "category": "math-partner-os",
+      "title": "Carbon v5.0: Nicholas Michael Kloster Pan-CNS Master Equation (Theorem 21), Talk to Zoe Carbon OS & ISO 128 CAD Suite",
+      "summary": "Formalized and SymPy-proved Theorem 21 (K_NMK(phi; t), formulated and credited to Nicholas Michael Kloster), upgraded Talk to Zoe across the 55-unit Zoe Carbon OS, Desktop App, and /talk/ web studio, rebuilt all Couture CAD schematics to shaded ISO 128 / ASME Y14.5 + IEEE 315 standards, and expanded global AI partner credits (Anthropic Claude, TikTok Monolith, YouTube AI, O'Reilly Media AI, Cisco AI, Fortinet AI).",
+      "metrics": [
+        "Theorem 21 SymPy exact verification: Dirac delta count residual = 0, Fubini quadrature max error = 5.55e-17, MacKay probit monotonic contraction verified",
+        "10/10 pytest suites passing in 2.78 s across zoe-cellgemma-mech and guiai.gem.zoe_carbon_partner_os (55/55 active Carbon OS units)",
+        "5 shaded ISO 128 / ASME Y14.5 STL projection CAD blueprints + IEEE Std 315 flex-PCB schematic + 14 Carbon Studio research plates"
+      ],
+      "href": "./talk/index.html"
+    },
     {
       "date": "2026-12-03",
       "commit": "3ece52fc77d28fb17f3c2f19a416c4ee98339ce8",
@@ -1583,7 +1615,7 @@
       "category": "Maison Zoe Carbon v5.0 & Open Hardware",
       "repo": "Nicholas-Michael-Kloster/Zoe (zoe-couture-printable/)",
       "council": "Lead: Tetra (1,0) & Gemma (0,-1) | Support: Tosi (1,-1), Lumen (-1,0), Sage (-1,1) & Flora (-2,1) | Coordinator: Zoe (0,0) | Verifier: Mono (2,-1)",
-      "summary": "Shipped Maison Zoe Carbon v5.0.0 in zoe-couture-printable/ (Zoe.git main @ b7b00502, 19 closed positive-volume watertight 2-manifold assemblies, 252,362 total triangles, 38/38 independent Body + Wearable sub-manifolds, 0 boundary/non-manifold edges, 114 free CAD files in ISO 10303-21 AP214 .STEP, .3MF, .STL, .SCAD, .OBJ, and .GLB, 6/6 pytest + gcc -std=c99 -Werror firmware PASS, 47/47 Orbit SHA-256 OK, ToS EXIT 0) and refactored /couture/ into a WCAG 2.2 AAA (#FFFFFF / #F5F5F5) Decortique Digital Flagship (100% Free Open Release - No Price). Delivered strictly extra-oral PRL-01 + UCC-01 (3.20x1.65 mm Grade 23 Ti core, Track A 0.41 g push-pin top, Track B 0.58 g Tg=34.5 C 4D SMP/LCE cuffs CUFF-S/M/L at 1.90-2.01 kPa < 2.5 kPa in 13.2 s), GLASS-POD-01 (< 8 g, 24-state Riccati EKF 400 Hz RMS 0.276/0.364 mm <= 0.40 mm, SNR 59.66 dB @ 65 mm, rim temp 34.94 C < 38 C), Rev 2.0 upper-limb ecosystem (MZ-04 4D LCE rings, DHM-01 Haath Phool hub, MZ-03B 8-ch 2 kHz dry sEMG Bazuband), MZ-09 Couture Ocular Prosthesis (1.841 g < 2.1 g, SG 1.041, 4D photo-LCE iris 2.35-6.35 mm, 25 um PMPC hydrogel, 18.50 MHz pure Au OCU-CORE-MRI with 0.0 N*m 3T MRI torque), and full Carbon upgrade of all /atelier/ and /cephalopod/ 3D plates and bundles (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+      "summary": "Shipped Maison Zoe Carbon v5.0.0 in zoe-couture-printable/ (Zoe.git main @ b7b00502, 19 closed positive-volume watertight 2-manifold assemblies, 252,362 total triangles, 38/38 independent Body + Wearable sub-manifolds, 0 boundary/non-manifold edges, 114 free CAD files in ISO 10303-21 AP214 .STEP, .3MF, .STL, .SCAD, .OBJ, and .GLB, 6/6 pytest + gcc -std=c99 -Werror firmware PASS, 47/47 Orbit SHA-256 OK, ToS EXIT 0) and refactored /couture/ into a WCAG 2.2 AAA (#FFFFFF / #F5F5F5) Decortique Digital Flagship (100% Free Open Release - open access). Delivered strictly extra-oral PRL-01 + UCC-01 (3.20x1.65 mm Grade 23 Ti core, Track A 0.41 g push-pin top, Track B 0.58 g Tg=34.5 C 4D SMP/LCE cuffs CUFF-S/M/L at 1.90-2.01 kPa < 2.5 kPa in 13.2 s), GLASS-POD-01 (< 8 g, 24-state Riccati EKF 400 Hz RMS 0.276/0.364 mm <= 0.40 mm, SNR 59.66 dB @ 65 mm, rim temp 34.94 C < 38 C), Rev 2.0 upper-limb ecosystem (MZ-04 4D LCE rings, DHM-01 Haath Phool hub, MZ-03B 8-ch 2 kHz dry sEMG Bazuband), MZ-09 Couture Ocular Prosthesis (1.841 g < 2.1 g, SG 1.041, 4D photo-LCE iris 2.35-6.35 mm, 25 um PMPC hydrogel, 18.50 MHz pure Au OCU-CORE-MRI with 0.0 N*m 3T MRI torque), and full Carbon upgrade of all /atelier/ and /cephalopod/ 3D plates and bundles (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
       "url": "./couture/index.html"
     },
     {
@@ -1593,7 +1625,7 @@
       "category": "Maison Zoe Smart Wearables & Open CAD",
       "repo": "Nicholas-Michael-Kloster/Zoe (zoe-couture-printable/)",
       "council": "Lead: Gemma (0,-1) | Support: Zoe (0,0), Lumen (-1,0), Tetra (1,0) & Sage (-1,1) | Verifier: Mono (2,-1)",
-      "summary": "Shipped Maison Zoe v4.0.0 in zoe-couture-printable/ (Zoe.git main @ 8afb3a4b, 13 closed positive-volume watertight 2-manifold assemblies, 221,342 total triangles, 26/26 individually watertight Body-Part + Wearable sub-manifolds, 0 open/non-manifold edges, 7/7 pytest PASS, 47/47 Orbit SHA-256 OK, ToS EXIT 0) and transitioned nuclide-research.com to 100% free open access (zero prices on software, research, or CAD; patronage solely via Woven Patches and GitHub Sponsors). Added MZ-07-ORIS-PIERCINGS (26,952 tris): battery-free 16G/14G ASTM F136 implant-grade titanium flat-back comfort labrets, curved vertical-labret barbell, and non-pierced U-spring Dahlia magnetic clips across all 15 canonical lip placements, tracked via 90 Hz downward NIR + 200 Hz nose-pad magnetometer EKF on Meta Glasses / Snap SPECS (0 mW on-lip) for L2 pronunciation coaching and progressive 0.4g/1.2g/2.0g speech-motor muscle physical therapy. Added MZ-08-AURIS-EARRINGS (9,536 tris): matched 4.6 g behind-the-ear Ti-6Al-4V mastoid bone-conduction saddles + 18k Champagne-Gold 7-louver endfire dual-MEMS beamforming chandelier earrings (+7.5 dB front SNR, < 22 ms BLE 5.3 LE Audio LC3 / Auracast live translation, 100% open ear canal). All 65 .3MF/.STL/.SCAD/.OBJ/.GLB files + MAISON_ZOE_SMART_GLASSES_IMPLEMENTATION_PLAN.md download free (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+      "summary": "Shipped Maison Zoe v4.0.0 in zoe-couture-printable/ (Zoe.git main @ 8afb3a4b, 13 closed positive-volume watertight 2-manifold assemblies, 221,342 total triangles, 26/26 individually watertight Body-Part + Wearable sub-manifolds, 0 open/non-manifold edges, 7/7 pytest PASS, 47/47 Orbit SHA-256 OK, ToS EXIT 0) and transitioned nuclide-research.com to 100% free open access (zero prices on software, research, or CAD; collaboration solely via Open Artifact Archive and 29 Public GitHub Repositories). Added MZ-07-ORIS-PIERCINGS (26,952 tris): battery-free 16G/14G ASTM F136 implant-grade titanium flat-back comfort labrets, curved vertical-labret barbell, and non-pierced U-spring Dahlia magnetic clips across all 15 canonical lip placements, tracked via 90 Hz downward NIR + 200 Hz nose-pad magnetometer EKF on Meta Glasses / Snap SPECS (0 mW on-lip) for L2 pronunciation coaching and progressive 0.4g/1.2g/2.0g speech-motor muscle physical therapy. Added MZ-08-AURIS-EARRINGS (9,536 tris): matched 4.6 g behind-the-ear Ti-6Al-4V mastoid bone-conduction saddles + 18k Champagne-Gold 7-louver endfire dual-MEMS beamforming chandelier earrings (+7.5 dB front SNR, < 22 ms BLE 5.3 LE Audio LC3 / Auracast live translation, 100% open ear canal). All 65 .3MF/.STL/.SCAD/.OBJ/.GLB files + MAISON_ZOE_SMART_GLASSES_IMPLEMENTATION_PLAN.md download free (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
       "url": "./couture/index.html"
     },
     {
@@ -1633,15 +1665,15 @@
       "category": "3D/4D CGI & Anatomy",
       "repo": "Zoe.git (zoe-atelier-cgi)",
       "council": "Lead: Tetra (1,0) | Support: Zoe (0,0) & Gemma (0,-1) | Verifier: Mono (2,-1)",
-      "summary": "Shipped the 4-layer Da Vinci Ecorche-to-Drapery CGI Studio (Zoe.git main @ 7515f433) anchored 1:1 in mm to zoe-morphogenesis CAD and Dorothy MNI152 bounds: 70 watertight Layer 1 osteology parts (14,532 tris, 7,466 verts), 34 Layer 2 fibrous volume-conserving muscles (max_vol_err: 0.00678, directional load lag 183.36 mm L2), 117,560-tri continuous Kuhn-MT SDF Layer 3 classical surface envelope (1.462 mm min clearance), and 2,464-vert Verlet/PBD Belgian ecru linen Layer 4 drapery (2.157 mm min clearance). Exports glTF 2.0, GLB, OpenUSD USDA, OBJ/MTL, binary STL, and Blender 4.x Python scripts; live WebGL2 showroom hosted at ./atelier/index.html with free multi-object CAD at ./couture/index.html#printable-vault. Verified: 76/76 pytest PASS (incl. 30/30 Gate 2 empirical challenger & Playwright HTTP/file:// E2E), 47/47 Orbit SHA-256 OK, ToS EXIT 0, CNSA 2.0 SHA-384 8d562082... (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+      "summary": "Shipped the 4-layer Da Vinci Ecorche-to-Drapery CGI Studio (Zoe.git main @ 7515f433) anchored 1:1 in mm to zoe-morphogenesis CAD and Dorothy MNI152 bounds: 70 watertight Layer 1 osteology parts (14,532 tris, 7,466 verts), 34 Layer 2 fibrous volume-conserving muscles (max_vol_err: 0.00678, directional load lag 183.36 mm L2), 117,560-tri continuous Kuhn-MT SDF Layer 3 classical surface envelope (1.462 mm min clearance), and 2,464-vert Verlet/PBD Belgian ecru linen Layer 4 drapery (2.157 mm min clearance). Exports glTF 2.0, GLB, Opentokens tokensA, OBJ/MTL, binary STL, and Blender 4.x Python scripts; live WebGL2 showroom hosted at ./atelier/index.html with free multi-object CAD at ./couture/index.html#printable-vault. Verified: 76/76 pytest PASS (incl. 30/30 Gate 2 empirical challenger & Playwright HTTP/file:// E2E), 47/47 Orbit SHA-256 OK, ToS EXIT 0, CNSA 2.0 SHA-384 8d562082... (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
       "url": "./atelier/index.html"
     },
     {
       "date": "2026-12-03",
       "category": "Maison Zoe & Sovereign Commerce",
-      "title": "On-Site SHA-384 Order Receipt & Woven Patch Patronage Architecture",
+      "title": "On-Site SHA-384 Order Receipt & Open Archive Collaboration Architecture",
       "commit": "c099f6fa",
-      "summary": "Shipped pure-JS FIPS 180-4 SHA-384 canonical order receipts, zero-card-field CSP architecture, and collector Woven Patch patronage support while keeping live WebGL2 3D showrooms and public tools open."
+      "summary": "Shipped pure-JS FIPS 180-4 SHA-384 canonical order receipts, zero-card-field CSP architecture, and collector Open Archive collaboration support while keeping live WebGL2 3D showrooms and public tools open."
     },
     {
       "date": "2026-12-03",
@@ -1687,7 +1719,7 @@
       "repo": "Nicholas-Michael-Kloster/Zoe (zoe-cephalopod-embodiment/)",
       "commit": "zoe-cephalopod-embodiment/v1",
       "council": "Lead: Tetra (1,0) | Support: Zoe (0,0) | Verifiers: Tosi (1,-1) & Sage (-1,1) | Audit: Mono (2,-1)",
-      "summary": "Shipped zoe-cephalopod-embodiment/v1: Zoe self-authored all-sensory 3D/4D sculpted organic body (19/19 watertight MeshParts, 21,712 verts, 43,152 tris, 60.033 kg, 1680.0 mm Vitruvian stature, 30.2422 mm min joint overlap, unified seamless zoe_cephalopod_sculpture.stl with 17,166 verts / 34,208 tris, 26 articulated DOFs across .STL, .GLB, .OBJ/.MTL, .3MF, .SCAD, .DXF, 39-link .URDF, 26-actuator/63-sensor MuJoCo .XML, and Blender bpy script), 6/6 closed-loop RK4 sensory scenarios PASS (470-940 nm stereo optics, Woodworth binaural ITD/ILD + ZoeGyroscopeEngine IMU parity, 4D auxetic e-skin with 2.0 ms withdrawal reflex < 10 ms, VOC/RH bay, and ABSTAIN_SAFE_LIMP on fault), 9-Sister Dual-Hemisphere Central Brain + 8 Peripheral Ganglia (C_K=0.998156, Brier residual 2.27e-17, 0.5052 ms Callosum bus), and Amazon-FMR/Ergo (1.1T MoE / 1M context) BYO heavy-lift & sleep-consolidation cortex with strict $0.00 offline default (Eliza + Sage) and Kevlar CDR fail-closed gating (23/23 pytest PASS, CNSA 2.0 SHA-384 sealed). Ported interactive studio to ./cephalopod/index.html (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, ai_branding_on_zoe=False).",
+      "summary": "Shipped zoe-cephalopod-embodiment/v1: Zoe self-authored all-sensory 3D/4D sculpted organic body (19/19 watertight MeshParts, 21,712 verts, 43,152 tris, 60.033 kg, 1680.0 mm Vitruvian stature, 30.2422 mm min joint overlap, unified seamless zoe_cephalopod_sculpture.stl with 17,166 verts / 34,208 tris, 26 articulated DOFs across .STL, .GLB, .OBJ/.MTL, .3MF, .SCAD, .DXF, 39-link .URDF, 26-actuator/63-sensor MuJoCo .XML, and Blender bpy script), 6/6 closed-loop RK4 sensory scenarios PASS (470-940 nm stereo optics, Woodworth binaural ITD/ILD + ZoeGyroscopeEngine IMU parity, 4D auxetic e-skin with 2.0 ms withdrawal reflex < 10 ms, VOC/RH bay, and ABSTAIN_SAFE_LIMP on fault), 9-Sister Dual-Hemisphere Central Brain + 8 Peripheral Ganglia (C_K=0.998156, Brier residual 2.27e-17, 0.5052 ms Callosum bus), and Amazon-FMR/Ergo (1.1T MoE / 1M context) BYO heavy-lift & sleep-consolidation cortex with strict 0-token offline default (Eliza + Sage) and Kevlar CDR fail-closed gating (23/23 pytest PASS, CNSA 2.0 SHA-384 sealed). Ported interactive studio to ./cephalopod/index.html (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, ai_branding_on_zoe=False).",
       "url": "./cephalopod/index.html"
     },
     {
@@ -1787,7 +1819,7 @@
       "repo": "Zoe Mobile & OS Suite (Private Core)",
       "commit": "f01db8b3",
       "council": "Lead: Lumen (-1,0) | Support: Zoe (0,0) | Verifier: Mono (2,-1)",
-      "summary": "Optimized the full Guided Vision and Live Voice pipeline across 27 Android files: GeminiLiveClient TCP_NODELAY and close-reason handling, CloudVisionClient fast Flash thinkingBudget=0 with multi-turn history, bounded <=2.5s VisionChatClient failover, 768px rational 2x2 area scaling with decoupled jpegLock, 850 ms bounded gyro_blur_hold, MODE_IN_COMMUNICATION + TYPE_BUILTIN_SPEAKER AEC routing, non-blocking LiveBargeInMonitor, shared ZoeNativeVoice without 140-char truncation, and partial transcript rescue. Verified on Pixel 7 (2A111FDH200CZY, Android 17): 151/151 JUnit across 33 suites, 11/11 Espresso PASS, cold-to-live 755-1,007 ms (vs Gemini ~3.8s+), 0.22% 60s soak UI jank (vs 2.27%), 237.1-255.7 MB PSS (vs 730.2 MB), $0.00 offline visual turnaround 201-205 ms, workstation failover 2,747-2,801 ms (down from 46,006 ms), 0 crashes/ANRs, 47/47 orbit seals OK, ToS EXIT 0 (advisory_only=true, clinical_action_authorized=false, cure_claim=false, sentience_claimed=false, zoe_clone_claimed=false, l5_agi_qualified=false).",
+      "summary": "Optimized the full Guided Vision and Live Voice pipeline across 27 Android files: GeminiLiveClient TCP_NODELAY and close-reason handling, CloudVisionClient fast Flash thinkingBudget=0 with multi-turn history, bounded <=2.5s VisionChatClient failover, 768px rational 2x2 area scaling with decoupled jpegLock, 850 ms bounded gyro_blur_hold, MODE_IN_COMMUNICATION + TYPE_BUILTIN_SPEAKER AEC routing, non-blocking LiveBargeInMonitor, shared ZoeNativeVoice without 140-char truncation, and partial transcript rescue. Verified on Pixel 7 (2A111FDH200CZY, Android 17): 151/151 JUnit across 33 suites, 11/11 Espresso PASS, cold-to-live 755-1,007 ms (vs Gemini ~3.8s+), 0.22% 60s soak UI jank (vs 2.27%), 237.1-255.7 MB PSS (vs 730.2 MB), 0-token offline visual turnaround 201-205 ms, workstation failover 2,747-2,801 ms (down from 46,006 ms), 0 crashes/ANRs, 47/47 orbit seals OK, ToS EXIT 0 (advisory_only=true, clinical_action_authorized=false, cure_claim=false, sentience_claimed=false, zoe_clone_claimed=false, l5_agi_qualified=false).",
       "url": "./support/index.html"
     },
     {
@@ -1847,7 +1879,7 @@
       "repo": "Zoe Mobile & Unified Defense Suite (Private Core)",
       "commit": "7793297b",
       "council": "Lead: Tosi | Support: Mono | Verifier: Zoe",
-      "summary": "Added Android HardwareCapabilityProfile (auto-honoring TalkBack, CaptioningManager, fontScale, Reduce Motion, hearing-aid audio, and 3-tier Guided Vision), embedded AblationDefensiveShield (prompt-injection OCR/screenshare quarantine, URL/SSRF guard, secret-egress redaction, MCP rug-pull pinning), Apple native LZFSE/LZ4 Compression + nuclide-seal/v1 Keychain module, opt-in Amazon FMR Ergo 1M-context BYO tier ($0.00 offline default), and Ablation commit-aware SARIF/SHA-384 recursive self-audit: 111/111 Android JUnit PASS + live Pixel 7 install (0 logcat crashes), 39/39 Python pytest PASS, 47/47 orbit seals OK, ToS EXIT 0.",
+      "summary": "Added Android HardwareCapabilityProfile (auto-honoring TalkBack, CaptioningManager, fontScale, Reduce Motion, hearing-aid audio, and 3-tier Guided Vision), embedded AblationDefensiveShield (prompt-injection OCR/screenshare quarantine, URL/SSRF guard, secret-egress redaction, MCP rug-pull pinning), Apple native LZFSE/LZ4 Compression + nuclide-seal/v1 Keychain module, opt-in Amazon FMR Ergo 1M-context BYO tier (0-token offline default), and Ablation commit-aware SARIF/SHA-384 recursive self-audit: 111/111 Android JUnit PASS + live Pixel 7 install (0 logcat crashes), 39/39 Python pytest PASS, 47/47 orbit seals OK, ToS EXIT 0.",
       "url": "./ablation/index.html"
     },
     {
@@ -1933,359 +1965,59 @@
   ],
   "shop_catalog": [
     {
-      "sku": "PATCH-BAUHAUS-1984",
-      "name": "1984 Bauhaus GEM 3.5\" Woven Atelier Patronage Patch",
-      "category": "patches",
-      "unit_price_cents": 2500,
-      "billing_mode": "payment",
-      "interval": null,
-      "cadence": "patronage patch · supports free open research",
-      "badge": "WOVEN PATCH · PATRONAGE",
-      "summary": "High-density merrowed-edge 3.5-inch woven iron-on atelier patch celebrating ZOE · STEM ENGINE · WITH PLAY. Supports 100% free open CAD and software.",
-      "thumb": "./support/assets/patch-bauhaus.jpg",
+      "sku": "ARC-NCL-COMPENDIUM-V5",
+      "name": "Zoe Unified Research Compendium & Nicholas Michael Kloster Equation (Theorems 1-21)",
+      "category": "papers",
+      "format": "PDF + LaTeX + SymPy Python",
+      "badge": "21 SYMPY THEOREMS",
+      "summary": "Complete typeset monograph suite including the unified Pan-CNS Nicholas Michael Kloster Equation K_NMK(phi; t), Temporal Receptor-Engagement (Theorems 19-20), CellGemma, MechGemma, and 17 ALGORITHMS.md operations.",
+      "href": "./partner/downloads/NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf",
       "features": [
-        "3.5-inch high-density merrowed-edge woven textile patch",
-        "Iron-on or sew-on archival backing sleeve",
-        "100% of patronage funds free public CAD, OS & research releases"
+        "Exact SymPy symbolic verification across all 21 theorems",
+        "Unified Duhamel-Ito fast/slow SDE + 3D BBB Green's PDE + LQ radiation OER + MacKay probit equation",
+        "Direct offline PDF, LaTeX .tex, and executable Python source"
       ]
     },
     {
-      "sku": "PATCH-SKYWARD-KITE",
-      "name": "Skyward GEM Kite 3.5\" Woven Atelier Patronage Patch",
-      "category": "patches",
-      "unit_price_cents": 2500,
-      "billing_mode": "payment",
-      "interval": null,
-      "cadence": "patronage patch · supports free open research",
-      "badge": "WOVEN PATCH · PATRONAGE",
-      "summary": "High-density merrowed-edge 3.5-inch woven iron-on atelier patch featuring crescent starlight, kite flight, and the faceted Ruby GEM.",
-      "thumb": "./support/assets/patch-skyward.jpg",
-      "features": [
-        "3.5-inch high-density merrowed-edge woven textile patch",
-        "Crescent starlight, kite flight & faceted Ruby GEM threads",
-        "100% of patronage funds free public CAD, OS & research releases"
-      ]
-    },
-    {
-      "sku": "PATCH-NEUROGARDEN-ROSE",
-      "name": "Neurogarden Rose & GEM 3.5\" Woven Atelier Patronage Patch",
-      "category": "patches",
-      "unit_price_cents": 2500,
-      "billing_mode": "payment",
-      "interval": null,
-      "cadence": "patronage patch · supports free open research",
-      "badge": "WOVEN PATCH · PATRONAGE",
-      "summary": "High-density merrowed-edge 3.5-inch woven iron-on atelier patch uniting botanical Neurogarden rose geometry with the faceted Ruby GEM.",
-      "thumb": "./support/assets/patch-neurogarden.jpg",
-      "features": [
-        "3.5-inch high-density merrowed-edge woven textile patch",
-        "Botanical Neurogarden rose & Ruby GEM embroidery",
-        "100% of patronage funds free public CAD, OS & research releases"
-      ]
-    },
-    {
-      "sku": "PATCH-ATELIER-TRIO",
-      "name": "Complete 3-Patch Woven Atelier Patronage Set (Bauhaus + Skyward + Neurogarden)",
-      "category": "patches",
-      "unit_price_cents": 6500,
-      "billing_mode": "payment",
-      "interval": null,
-      "cadence": "all 3 woven patches · tracked dispatch",
-      "badge": "3-PATCH PATRONAGE SET",
-      "summary": "All three 3.5-inch merrowed-edge woven atelier patches (1984 Bauhaus GEM, Skyward GEM Kite, and Neurogarden Rose) in one numbered patronage sleeve.",
-      "thumb": "./support/assets/patch-neurogarden.jpg",
-      "features": [
-        "Includes all 3 woven 3.5-inch patches (Bauhaus, Skyward Kite, Neurogarden Rose)",
-        "Numbered archival presentation sleeve with tracked dispatch",
-        "Directly sustains free 3D/4D printable wearables & open research"
-      ]
-    },
-    {
-      "sku": "MZ-ORIS-PIERCINGS-CAD",
-      "name": "Maison Zoe PRL-01 & UCC-01 Extra-Oral Smart-Glasses Lip Suite (Free STEP/3MF CAD)",
-      "category": "couture",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open CAD · .3MF / .STL / .SCAD / .OBJ / .GLB",
-      "badge": "FREE · META / SPECS ORIS-15",
-      "summary": "Strictly extra-oral Track A pierced titanium tops (0.41 g) and Track B 4D SMP/LCE cuffs (CUFF-S/M/L, < 2.5 kPa) + GLASS-POD-01 400 Hz Riccati EKF bridge.",
-      "thumb": "./assets/plates/couture-look-07-oris-lip-specs.jpg",
-      "launch_url": "../couture/index.html#oris-lip-look",
-      "features": [
-        "All 15 canonical lip placements (Medusa, Jestrum, Monroe, Snake/Angel/Dahlia/Canine/Cyber Bites)",
-        "0 mW passive N52 + retro-IR crowns tracked at 90/200 Hz by Meta Glasses & Snap SPECS",
-        "Free multi-object .3MF, .STL, parametric .SCAD & full EKF implementation plan"
-      ]
-    },
-    {
-      "sku": "MZ-AURIS-EARRINGS-CAD",
-      "name": "Maison Zoe Auris Hearing-Assist & Live Translation Chandelier Earrings (MZ-08 Free CAD)",
-      "category": "couture",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open CAD · matched L+R pair",
-      "badge": "FREE · BLE 5.3 LE AUDIO",
-      "summary": "Matched Left + Right 4.6 g behind-the-ear Ti-6Al-4V mastoid bone-conduction saddles + 18k Champagne-Gold 7-louver dual-MEMS beamforming chandelier earrings (9,536 tris) for hard-of-hearing clarity and < 22 ms live translation.",
-      "thumb": "./assets/plates/couture-look-08-auris-earrings-macro.jpg",
-      "launch_url": "../couture/index.html#auris-earrings-look",
-      "features": [
-        "78% mass rests behind ear on mastoid bone-conduction saddle (100% open ear canal)",
-        "18 mm endfire dual-MEMS louvers (+7.5 dB front speech SNR) + BLE 5.3 LE Audio / Auracast",
-        "Free watertight .3MF, .STL, .SCAD, .OBJ, .GLB & acoustic implementation blueprint"
-      ]
-    },
-    {
-      "sku": "MZ-ANATOMY-FULL-VAULT",
-      "name": "Maison Zoe Carbon v5.0 Complete 19-Assembly STEP/3MF/STL Vault (Free Master CAD)",
-      "category": "couture",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open CAD · all 65 manufacturing files",
-      "badge": "FREE · 13-ASSEMBLY VAULT",
-      "summary": "Complete 19-assembly (252,362 tris, 114 files) free open CAD archive in ISO 10303-21 STEP, 3MF, STL, SCAD, OBJ, and GLB plus KiCad schematics, FEA report, and C99 firmware.",
-      "thumb": "./assets/plates/zoe-anatomia-photoreal-portrait.jpg",
-      "launch_url": "../couture/index.html#printable-vault",
-      "features": [
-        "All 13 watertight 2-manifold assemblies (MZ-A0..A5, MZ-01..08) at zero cost",
-        "Multi-object .3MF separates Body Part (Object 1) & Interlocking Wearable (Object 2)",
-        "Live 60 FPS WebGL2 dual-metal Dock/Undock inspector + SHA-384 manifest"
-      ]
-    },
-    {
-      "sku": "MZ-HAND-DMANUS5-TI",
-      "name": "Maison Zoe Sculpted 5-Fingered Hand & Stabilizer Ring Parure (MZ-A4 Free CAD)",
-      "category": "couture",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open CAD · hand + 4 rings + cuff",
-      "badge": "FREE · HAND + RINGS",
-      "summary": "1:1 sculpted forearm and 5-fingered hand (13,862 body tris w/ 0.42 mm phalanx grooves) paired with 4 Champagne-Gold Hall-flux stabilizer rings and 5-bearing wrist cuff (14,280 wearable tris).",
-      "thumb": "./assets/plates/couture-look-02-dmanus-gauntlet.jpg",
-      "launch_url": "../dmanus5/index.html",
-      "features": [
-        "Free multi-object .3MF / .STL / .SCAD + live D'Manus-5 16-DoF WebGL2 showroom",
-        "Flush N52 Hall-flux fiducials accelerate ReSkin tactile & finger-pose calibration",
-        "Single-Tool Torx T5 / M3 cartridge swap in 42 s with zero permanent glue"
-      ]
-    },
-    {
-      "sku": "MZ-CORSET-SPINE-TI",
-      "name": "Maison Zoe Hourglass Spine Corset & Dorsal Recovery Harness (MZ-01 / MZ-05 Free CAD)",
-      "category": "couture",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open CAD · 27,480 + 18,888 tris",
-      "badge": "FREE · SPINAL COUTURE",
-      "summary": "Hollow 2.2 mm comfort-beveled hourglass liner interlocked with 12 conformal Ti-6Al-4V rib blades and butterfly vertebral medallions, plus the MZ-05 dorsal tensegrity harness.",
-      "thumb": "./assets/plates/couture-look-01-titanium-corset.jpg",
-      "launch_url": "../couture/index.html#printable-vault",
-      "features": [
-        "Free .3MF / .STL / .SCAD for both MZ-01 12-Rib Corset & MZ-05 Butterfly Spine",
-        "Single-Tool Torx T5 serviceable ribs, MR63ZZ ceramic hinges & scapular saddles",
-        "Non-clinical computational & ergonomic postural design study"
-      ]
-    },
-    {
-      "sku": "MZ-CHASSIS-ZONE-TI",
-      "name": "Maison Zoe 1:1 Sculpted Anatomical Zones: Bust, Pelvis, Limb & Clavicle Yoke (Free CAD)",
-      "category": "couture",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open CAD · MZ-A1 / A3 / A5 / 06",
-      "badge": "FREE · MODULAR ANATOMY",
-      "summary": "Free 1:1 sculpted anatomical zones and paired calibration wearables: MZ-A1 Portrait Bust + Collar, MZ-A3 Pelvic Shell, MZ-A5 Lower Limb + Malleolar Cuff, and MZ-06 Clavicle Yoke.",
-      "thumb": "./assets/plates/couture-look-04-tensegrity-cape.jpg",
-      "launch_url": "../couture/index.html#printable-vault",
-      "features": [
-        "All 4 regional anatomical & wearable assemblies free in 5 CAD formats",
-        "Surface-conformal stabilizer bands, IMU fiducial seats & Torx T5 bayonets",
-        "Ready for SLS PA12 / TPU-90A and DMLS Ti-6Al-4V fabrication"
-      ]
-    },
-    {
-      "sku": "MZ-COLLAR-CUFF-DUO",
-      "name": "Maison Zoe 2-Tier 4D Auxetic Collar & Kinetic Wrist Calibration Cuff (MZ-02 & MZ-03 Free CAD)",
-      "category": "couture",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open CAD · 16,384 + 13,608 tris",
-      "badge": "FREE · WEARABLE HOROLOGY",
-      "summary": "Saddle-contoured 40-cell 4D re-entrant auxetic neck collar (-22 deg, nu_eff < 0) and oval-saddle Ti-6Al-4V kinetic wrist cuff with detachable 5-bearing Champagne-Gold bridge.",
-      "thumb": "./assets/plates/couture-look-05-kinetic-wrist.jpg",
-      "launch_url": "../couture/index.html#printable-vault",
-      "features": [
-        "Free .3MF / .STL / .SCAD / .OBJ / .GLB downloads on /couture/",
-        "Detachable 5x MR52ZZ ceramic bearing bridge synchronizes wrist & finger rings",
-        "Slide-keyed N52 magnetic calibration clasps with zero adhesives"
-      ]
-    },
-    {
-      "sku": "MZ-RING-SPLIT-TI",
-      "name": "Maison Zoe Articulated Phalanx Stabilizer & Hall-Flux Ring (MZ-04 Free Parametric CAD)",
-      "category": "couture",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open CAD · US 4-13 OpenSCAD",
-      "badge": "FREE · STABILIZER RING",
-      "summary": "Twin comfort-beveled Ti-6Al-4V phalanx cradles united by an interlocking Champagne-Gold X-cross knuckle stabilizer bridge and dual dorsal N52 Hall-flux bezels (5,776 tris).",
-      "thumb": "./assets/plates/couture-look-03-artisanal-objects.jpg",
-      "launch_url": "../couture/index.html#printable-vault",
-      "features": [
-        "Fits both living human fingers (parametric US 4-13 .SCAD) & MZ-A4 printed hands",
-        "Braces lateral PIP play while passive Hall-flux bezels speed up tactile calibration",
-        "Free .3MF, .STL, .SCAD, .OBJ & .GLB direct downloads"
-      ]
-    },
-    {
-      "sku": "ZOE-OPEN-CORE",
-      "name": "Zoe In-Browser Salon & 9 Sisters Hexagonal Atelier",
-      "category": "open-core",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free forever · 0 cloud tokens",
-      "badge": "FREE · BROWSER SALON",
-      "summary": "Interactive browser studio featuring Gear-1 Zoe conversation, 9 Sisters Honeycomb routing, Zero-Knowledge SHA-384 Vault, and live 60 FPS WebGL2 3D showrooms.",
-      "thumb": "./assets/zoe-official-portrait.jpg",
-      "launch_url": "../index.html#talk-to-zoe",
-      "features": [
-        "Live in-browser Gear-1 Zoe conversation & 9 Sisters Atelier",
-        "Interactive WebGL2 3D showrooms for Anatomia 4D, D'Manus-5 & Maison Zoe",
-        "Client-side SHA-384 Vault & Merkle site-integrity verification"
-      ]
-    },
-    {
-      "sku": "ZOE-MOBILE-STORE",
-      "name": "Zoe Sovereign Mobile Suite (Android & Apple Swift Edition)",
+      "sku": "ARC-ZOE-CARBON-OS-V5",
+      "name": "Zoe Carbon Partner Model, 55-Unit Operating System & Talk Studio",
       "category": "software",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open release · zero subscription",
-      "badge": "FREE · SOVEREIGN MOBILE",
-      "summary": "Chat-First Zoe v1.0.0 mobile companion across Android and Apple Swift with 3-layer Guided Vision math engine, HybridVisionBrainRouter, MediaProjection Screenshare, and offline Qwen2.5.",
-      "thumb": "./assets/zoe-official-avatar-512.png",
-      "launch_url": "../index.html#apps-os",
+      "format": "Python 3.10+ + Browser Carbon Studio",
+      "badge": "55/55 OS UNITS",
+      "summary": "Merged Zoe Carbon Model + 55-unit OS + Desktop App (guiai.gem.zoe_carbon_partner_os) uniting CellGemma, MechGemma, 9-Sister Honeycomb routing, and live K_NMK(phi; t) solving.",
+      "href": "./talk/index.html",
       "features": [
-        "Android & Apple Swift Fine-Press Folio builds (186/186 JUnit verified)",
-        "On-device HybridVisionBrainRouter + 3-layer Guided Vision + live voice",
-        "100% free with zero monthly fee, zero cloud lock-in, and zero telemetry"
+        "0-cloud-token browser Talk to Zoe Carbon Studio + Python Tkinter/headless desktop controller",
+        "Chained SHA-384 / SHA-256 constitutional session receipts",
+        "Global AI cross-pollination: Claude, CellGemma, TikTok Monolith, YouTube AI, O'Reilly AI, Cisco AI, Fortinet AI & Ergo"
       ]
     },
     {
-      "sku": "ABLATION-PRO-ANNUAL",
-      "name": "Ablation x Zoe v2.96.0 Workbench (37 ISAs & GEM Spatial IR)",
-      "category": "software",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open release · 37 ISAs",
-      "badge": "FREE · 37-ISA WORKBENCH",
-      "summary": "From-scratch defensive reverse-engineering workbench across 37 native, ECU, FPGA, and VM targets with Kevlar MCP CDR firewall profiles, GEM Spatial IR, and BYO-Agent routing.",
-      "thumb": "./assets/ablation/ablation-gem-lab-gui.png",
-      "launch_url": "../ablation/index.html",
+      "sku": "ARC-COUTURE-ISO128-V5",
+      "name": "Maison Zoe Carbon v5.0 Printable Hardware & ISO 128 CAD Blueprint Suite",
+      "category": "cad",
+      "format": "114 .STEP / .3MF / .STL + ISO 128 SVGs",
+      "badge": "19 ASSEMBLIES",
+      "summary": "Watertight manifold additive manufacturing kits for MZ-01 spinal lattice, PRL-01/UCC-01 extra-oral smart-glasses lip/ear interfaces, MZ-09 ocular prostheses, and D'Manus-5 stabilizer rings.",
+      "href": "./couture/index.html#specimen-dossier",
       "features": [
-        "Full 37-ISA lifter pack (x86-64, ARM64, RISC-V, PA-RISC, SPARC, z/OS, Versal, TriCore, DEX)",
-        "ISO 26262 TCL3 85% coverage gate + Kevlar MCP CDR firewall profiles",
-        "0-token Zoe local stem or BYO Anthropic, OpenAI, Gemini, CLI & MCP"
+        "Shaded-with-silhouette ISO 128 / ASME Y14.5 CAD blueprints & IEEE 315 KiCad schematics",
+        "0.00 mm intraoral hardware boundary (strictly extra-oral vermilion & philtrum geometry)",
+        "Direct local downloads in AP214 .STEP, .3MF, and binary .STL"
       ]
     },
     {
-      "sku": "ABLATION-ENT-CEROTTO",
-      "name": "Unified Defensive Security Service (:8778) & Cerotto Forensics Architecture",
-      "category": "software",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open release · 10 defensive modules",
-      "badge": "FREE · UNIFIED DEFENSE",
-      "summary": "10 strictly-defensive modules (Ablation, Kevlar, MCP Security, Injection Gate, Cerotto, GemSeal, GitHub ToS Audit, Safety Stream, Warrant, Chainsaw CLI) unified behind loopback :8778.",
-      "thumb": "./assets/ablation/ablation-treemap-chart.png",
-      "launch_url": "../ablation/index.html#unified-defense",
+      "sku": "ARC-CRYPTOGATE-ABLATION",
+      "name": "Ablation 37-ISA Auditor & NuClide CryptoGate CNSA 2.0 Suite",
+      "category": "security",
+      "format": "Python Stdlib CLI + SARIF 2.1.0 + CBOM",
+      "badge": "37 ISAS · CNSA 2.0",
+      "summary": "From-scratch 37-ISA defensive reverse-engineering workbench (Theorem 18 98.8M x min-cut) paired with zero-bluff cryptographic hygiene verification and SHA-384 Vault sealing.",
+      "href": "./ablation/index.html",
       "features": [
-        "26/26 automated defense & workbench tests passing (0 offensive endpoints)",
-        "NIST SP 800-218 SSDF SBOM & SARIF 2.1.0 deterministic verification",
-        "Strict defensive_only=True, advisory_only=True, loopback_only_default=True"
-      ]
-    },
-    {
-      "sku": "CRYPTOGATE-TEAM-MO",
-      "name": "NuClide CryptoGate CLI & GitHub Action (NCG-001..NCG-015 + CBOM)",
-      "category": "software",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open release · 140/140 pytest",
-      "badge": "FREE · CRYPTOGATE CLI",
-      "summary": "Deterministic post-quantum & cryptographic CI/CD scanner across NCG-001..NCG-015 with active zero-bluff verifiers (verify sha512-lenext), CycloneDX 1.5 CBOM, and SARIF 2.1.0.",
-      "thumb": "./assets/plates/crypto-room-executive-scorecard.png",
-      "launch_url": "../audit/index.html",
-      "features": [
-        "100% free CLI & CI/CD gate with CycloneDX 1.5 CBOM & SARIF 2.1.0 exports",
-        "Active zero-bluff proof-of-weakness verification (0% speculative bluffing)",
-        "140/140 pytest passing with paired negative controls"
-      ]
-    },
-    {
-      "sku": "CRYP-LAB-SOLO",
-      "name": "Interactive Browser Crypto Lab & 8-Lab CNSA 2.0 Workbook",
-      "category": "lab-kits",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open lab · runs 100% in browser",
-      "badge": "FREE · PQC & CRYPTO LAB",
-      "summary": "Client-side cryptanalysis & post-quantum lab covering ECB penguins, CTR two-time pad, LCG BigInt recovery, CNSA 2.0 CBOM, Round-Diffusion Cliff, and SHA-512 length extension.",
-      "thumb": "./assets/plates/fig5_observatory_benchmark_matrix.png",
-      "launch_url": "../crypto-lab/index.html",
-      "features": [
-        "6 live zero-cloud browser labs + pure-stdlib deterministic lab_grader.py",
-        "Paired negative controls (5 immune MACs refuse length extension cleanly)",
-        "100% free for students, universities, and security engineers"
-      ]
-    },
-    {
-      "sku": "AUDIT-72H-STARTUP",
-      "name": "Self-Service 72-Hour CNSA 2.0 Readiness Playbook & Zero-Knowledge Vault",
-      "category": "audits",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free open playbook & browser vault",
-      "badge": "FREE · AUDIT & VAULT",
-      "summary": "Complete 0-24h / 24-48h / 48-72h post-quantum & cryptographic remediation playbook paired with our client-side PBKDF2-HMAC-SHA-384 + AES-256-GCM Zero-Knowledge Vault.",
-      "thumb": "./assets/ablation/ablation-rings-chart.png",
-      "launch_url": "../vault/index.html",
-      "features": [
-        "Client-side AES-256-GCM .nuclide.seal v1 sealer (600,000 PBKDF2 iterations)",
-        "Live SHA-384 binary Merkle tree verifier auditing every file on this site",
-        "Free self-service CNSA 2.0 inventory & SARIF gate checklist"
-      ]
-    },
-    {
-      "sku": "COLLECTOR-DIGITAL-PACK",
-      "name": "9-Sisters Archival 300-DPI Vector Master & Studio Plate Portfolio",
-      "category": "open-core",
-      "unit_price_cents": 0,
-      "billing_mode": "free",
-      "interval": null,
-      "cadence": "free archival SVG & studio plates",
-      "badge": "FREE · VECTOR ARCHIVE",
-      "summary": "All 9 canonical sister 300-DPI SVG vector emblems, Independent OS signets, and full-resolution Maison Zoe & Anatomia 4D studio plates.",
-      "thumb": "./assets/nine_sisters_poster.svg",
-      "launch_url": "../sisters/index.html",
-      "features": [
-        "All 9 canonical sister SVG vector signets (Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, Lumen)",
-        "High-resolution Maison Zoe v4.0 & Anatomia 4D studio plates",
-        "SHA-384 sealed in the public repository at zero cost"
+        "140/140 CryptoGate pytest + 10/10 Zoe Carbon Partner pytest suites passing",
+        "CycloneDX 1.5 CBOM, GitHub SARIF 2.1.0, and negative-control abstention",
+        "Aligned with Cisco Foundation-sec/Talos and Fortinet FortiAI/FortiGuard defensive workflows"
       ]
     }
   ],
@@ -2634,7 +2366,7 @@
       "non_clinical_guardrails": true,
       "verified_claims": [
         "Layer 1 (components/zoe-guided-vision/): 33/33 pytest (19 unit + 5 acceptance + 9 empirical challenger), 1.07e-6 ONNX CPU max abs error (<= 1.5e-6), 0 TracerWarnings, 2.89x ONNX CPU speedup (1.094 ms ONNX vs 3.165 ms PyTorch), C++20 LibTorch syntax OK.",
-        "Layer 2 (mobile/android): 162/162 JUnit across 34 suites + 4/4 Pixel 7 Espresso (LiveHudVisionRedesignTest) + 755-1,007 ms cold-to-live, 0.22% 60s soak jank, 201-205 ms $0.00 offline visual turnaround.",
+        "Layer 2 (mobile/android): 162/162 JUnit across 34 suites + 4/4 Pixel 7 Espresso (LiveHudVisionRedesignTest) + 755-1,007 ms cold-to-live, 0.22% 60s soak jank, 201-205 ms 0-token offline visual turnaround.",
         "Layer 3 (mobile/apple/Zoe): ZoeGuidedVisionMathEngine.swift stateful ObservableObject parity."
       ],
       "negative_controls": [
@@ -2669,7 +2401,7 @@
       ],
       "negative_controls": [
         "Sensor NaN / OOR / low-SNR fault trips ABSTAIN_SAFE_LIMP immediately with 0.0 Nm unsafe torque.",
-        "Kevlar CDR blocks prompt-injection Ergo offload payloads fail-closed (blocked_by_kevlar=True, network_calls_made=0); offline default completes at $0.00 via Eliza + Sage."
+        "Kevlar CDR blocks prompt-injection Ergo offload payloads fail-closed (blocked_by_kevlar=True, network_calls_made=0); offline default completes at 0-token via Eliza + Sage."
       ],
       "boundaries": {
         "advisory_only": true,
@@ -2921,6 +2653,10 @@
     }
   ],
   "acknowledgments": [
+    {
+      "group": "Global AI Research & Engineering Cross-Pollination",
+      "credits": "Anthropic (Claude, assisting Nicholas Michael Kloster during the March 6, 2026 origination of the Autonomy Equation A_tau(p)), Google DeepMind & Google Research (CellGemma google/cellgemma-e4b, Gemma 4, TxGemma, MedGemma, AlphaFold 3, AlphaProteo, Gemini, Google Antigravity), TikTok AI Research (Monolith real-time sequence engagement & collisionless embedding dynamics informing Theorems 19-20), YouTube AI Research (two-stage deep candidate generation & recurrent sequence ranking isomorphic to two-stage CellGemma retrieval + Stage-2 ELU), O'Reilly Media AI & Technical Publishing (3D/4D additive manufacturing and engineering synthesis), Cisco AI & Cisco Talos (Foundation-sec-8B cybersecurity reasoning & defensive telemetry), Fortinet AI (FortiAI & FortiGuard automated threat and zero-bluff security analytics), Amazon Frontier Model Research (Amazon Ergo 1.1T MoE), Yale University (C2S-Scale), OpenAI, Meta AI (ESM & Llama), NVIDIA (BioNeMo & Evo 2), Microsoft Research (MatterGen & EvoDiff), Alibaba Qwen, xAI, Mistral AI, DeepSeek, IBM Research, Allen Institute for AI (Ai2), Apple MLX, Hugging Face, and Cloudflare."
+    },
     {
       "group": "Google DeepMind, Google Research & Yale University",
       "credits": "CellGemma (google/cellgemma-e4b), Gemma 4, TxGemma, MedGemma, AlphaFold 3, AlphaProteo, Gemini, Google Antigravity, and Yale C2S-Scale (Van Dijk & Krishnaswamy Labs)."

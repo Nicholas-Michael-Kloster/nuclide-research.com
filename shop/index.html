@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.workers.dev http://127.0.0.1:* http://localhost:*; frame-src 'self' https://*.workers.dev http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Open Release Vault &amp; Woven Patch Patronage | NuClide Research</title>
-  <meta name="description" content="Everything on NuClide Research is 100% Free (No Price): download all 13 Maison Zoe 3D/4D printable body parts, smart-glasses lip piercings, hearing/translation earrings, and defensive software suites free. Optional patronage solely via collector Woven Patches and GitHub Sponsors.">
-  <meta name="theme-color" content="#F5EDE0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Open Artifact, Monograph &amp; CAD Archive | NuClide Research</title>
+  <meta name="description" content="Complete open scientific archive of NuClide Research: download all 19 Maison Zoe Carbon v5.0 3D/4D CAD kits, unified research monographs, CellGemma/MechGemma engines, Ablation 37-ISA workbench, and CryptoGate verifiers.">
+  <meta name="theme-color" content="#F7F7F5">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
-  <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./shop.css">
   <link rel="stylesheet" href="../split-system.css">
@@ -17,419 +16,81 @@
   <script src="../chrome.js"></script>
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- SYMMETRICAL BILATERAL RUNNING FOLIO HEADER -->
   <header class="topbar">
     <div class="container topbar-sym">
-      <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="../couture/index.html">Couture</a>
-        <a href="../shop/index.html" class="is-active" aria-current="page">Patches &amp; Vault</a>
-        <a href="../research/index.html">Research</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-      </nav>
-
       <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
+        <img src="../assets/zoe-official-avatar-512.png" alt="Zoe portrait" width="36" height="36" class="brand-icon">
         <span class="brand-stack">
           <span class="brand-title">Z O E</span>
-          <span class="brand-sub">NUCLIDE VAULT</span>
+          <span class="brand-sub">OPEN ARTIFACT ARCHIVE</span>
         </span>
       </a>
-
       <div class="nav-wing nav-right">
-        <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="../vault/index.html">Vault</a>
-          <a href="../crypto-lab/index.html">Crypto Lab</a>
-          <a href="../audit/index.html">Audits</a>
-          <a href="../support/index.html">Sponsors</a>
-        </nav>
-        <button type="button" id="cartDrawerToggle" class="cart-pill" aria-expanded="false" aria-controls="cartDrawer" aria-label="Open patch patronage cart">Patches <span id="cartBadgeCount" class="cart-badge">0</span></button>
-        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle light and dark Carbon studio theme">
           <span id="themeToggleLabel">Velvet</span>
-        </button>
-        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Symmetrical Drawer -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="../index.html">Zoe Home</a>
-      <a href="../couture/index.html">Maison Zoe Free CAD</a>
-      <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-      <a href="../atelier/index.html">Da Vinci Atelier</a>
-      <a href="../body/index.html">Anatomia 4D</a>
-      <a href="../shop/index.html" class="is-active" aria-current="page">Open Vault &amp; Patches</a>
-      <a href="../research/index.html">Research &amp; Proofs</a>
-      <a href="../ablation/index.html">Ablation</a>
-      <a href="../morphogenesis/index.html">4D CAD Morphogenesis</a>
-      <a href="../cephalopod/index.html">9-Brain Cephalopod</a>
-      <a href="../sisters/index.html">9 Sisters Atelier</a>
-      <a href="../vault/index.html">Zero-Knowledge Vault</a>
-      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
-      <a href="../audit/index.html">Audits &amp; CLI</a>
-      <a href="../support/index.html">GitHub Sponsors</a>
-      <a href="#patches">Jump: Woven Patches</a>
-      <a href="#catalog">Jump: Free Open Vault</a>
-      <a href="#checkout">Jump: Patch Checkout</a>
-    </nav>
   </header>
 
   <main id="main">
-    <!-- HERO: EVERYTHING IS FREE · ONLY PATCHES & GITHUB SPONSORS FOR PATRONAGE -->
     <section class="folio-subhero shop-subhero">
       <div class="container">
         <div class="shop-hero-inner">
-          <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>100% FREE OPEN RELEASE &middot; NO PRICE ON SOFTWARE OR CAD &middot; PATRONAGE VIA WOVEN PATCHES &amp; GITHUB SPONSORS</p>
-          <h1>Everything Here Is Free. Support via Woven Patches &amp; Sponsors.</h1>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+          <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>OPEN SCIENTIFIC &amp; HARDWARE ARCHIVE &middot; SHA-384 MERKLE VERIFIED &middot; ZERO REGISTRATION</p>
+          <h1>Open Research, Monograph &amp; 3D/4D CAD Archive</h1>
           <p class="hero-lead shop-hero-lead">
-            Every Maison Zoe 3D/4D printable body part, stabilizer ring, <strong>Oris-15</strong> smart-glasses lip piercing kit,
-            <strong>Auris</strong> hearing/translation earring suite, <strong>Ablation</strong> 37-ISA workbench,
-            <strong>CryptoGate</strong> scanner, and <strong>Zoe Mobile</strong> app is <strong>100% free with no price</strong>.
-            The only things people can buy or donate toward are our <strong>3.5&Prime; Woven Atelier Patches</strong> and
-            <strong>GitHub Sponsors</strong>.
+            Unified artifact repository for <strong>Zoe: A Collaborative Research Partner</strong> and <strong>Maison Zoe Carbon v5.0</strong>.
+            Access all 21 SymPy-proved mathematical theorems, <strong>The Nicholas Michael Kloster Equation</strong>,
+            <strong>CellGemma + MechGemma</strong> Python modules, <strong>19 watertight 2-manifold CAD assemblies</strong>
+            (<code>.STEP</code>, <code>.3MF</code>, <code>.STL</code>, <code>.SCAD</code>, <code>.GLB</code>),
+            <strong>Ablation</strong> 37-ISA defensive tooling, and <strong>CryptoGate</strong> CNSA 2.0 verifiers.
           </p>
           <div class="hero-actions shop-hero-actions">
-            <a class="btn btn-ruby" href="../couture/index.html#printable-vault">Download Free 3D/4D CAD</a>
-            <a class="btn btn-teal-folio" href="#patches">Woven Patch Patronage</a>
-            <a class="btn btn-folio" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors (0% Fee)</a>
-            <a class="btn btn-folio" href="../research/index.html">Research &amp; Proofs Index</a>
+            <a class="btn btn-ruby" href="../partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf" download>Unified Compendium (PDF)</a>
+            <a class="btn btn-teal-folio" href="../partner/downloads/NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf" download>Kloster Master Eq (PDF)</a>
+            <a class="btn btn-folio" href="../couture/index.html">Maison Zoe 19-Piece CAD</a>
+            <a class="btn btn-folio" href="../talk/index.html">Talk to Zoe Studio</a>
           </div>
-          <div class="shop-clarity-strip" aria-label="Open release guarantees">
-            <span class="bound-pill">Software, Research &amp; 65 CAD Files = Free</span>
-            <span class="bound-pill">Only Woven Patches &amp; GitHub Sponsors for Patronage</span>
-            <span class="bound-pill">Zero Client Card Fields</span>
-            <span class="bound-pill">SHA-384 Verified Receipts</span>
+          <div class="shop-clarity-strip" aria-label="Archive integrity guarantees">
+            <span class="bound-pill">29 Public GitHub Repositories</span>
+            <span class="bound-pill">114 Watertight CAD &amp; Mesh Files</span>
+            <span class="bound-pill">21 Proved Theorems &amp; 21 Papers</span>
+            <span class="bound-pill">SHA-384 Merkle Root Sealed</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CATALOG & WOVEN PATCHES SECTION -->
-    <section id="catalog" class="section section-vellum-alt">
-      <div class="container">
-        <header id="patches" class="chapter-head">
-          <p class="chapter-num">VOLUNTARY PATRONAGE &amp; 100% FREE OPEN ARCHIVE</p>
-          <h2>Woven Atelier Patches &amp; Free Open Releases</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            All research tools, mobile/OS suites, and 3D/4D manufacturing CAD open and download directly for free.
-            Add a merrowed-edge 3.5&Prime; Woven Patch below or visit GitHub Sponsors if you would like to support our studio.
-          </p>
-        </header>
-
-        <div class="flagship-acquisitions-strip" aria-label="Woven Patch Patronage and GitHub Sponsors">
-          <article class="flagship-acq-card">
-            <div class="flagship-acq-top">
-              <span class="flagship-acq-kicker">WOVEN PATCH PATRONAGE &middot; ALL 3 CRESTS</span>
-              <h3>Complete 3-Patch Woven Atelier Set</h3>
-              <p>All three 3.5-inch high-density merrowed-edge woven iron-on patches (<code>1984 Bauhaus GEM</code>, <code>Skyward GEM Kite</code>, and <code>Neurogarden Rose</code>) in one numbered sleeve.</p>
-            </div>
-            <div class="flagship-acq-foot">
-              <span class="flagship-acq-price">3 Woven Patches</span>
-              <button type="button" class="btn btn-ruby btn-sm" data-quick-sku="PATCH-ATELIER-TRIO">Support w/ 3-Patch Set &rarr;</button>
-            </div>
-          </article>
-
-          <article class="flagship-acq-card">
-            <div class="flagship-acq-top">
-              <span class="flagship-acq-kicker">SINGLE 3.5&Prime; WOVEN CREST</span>
-              <h3>Individual Woven Atelier Patch</h3>
-              <p>Choose the <code>1984 Bauhaus GEM</code>, <code>Skyward GEM Kite</code>, or <code>Neurogarden Rose &amp; GEM</code> 3.5-inch merrowed-edge woven patch to support free open CAD and software.</p>
-            </div>
-            <div class="flagship-acq-foot">
-              <span class="flagship-acq-price">1 Woven Patch</span>
-              <button type="button" class="btn btn-ruby btn-sm" data-quick-sku="PATCH-NEUROGARDEN-ROSE">Add Woven Patch &rarr;</button>
-            </div>
-          </article>
-
-          <article class="flagship-acq-card">
-            <div class="flagship-acq-top">
-              <span class="flagship-acq-kicker">DIRECT DONATION &middot; 0% PLATFORM FEE</span>
-              <h3>GitHub Sponsors Open-Science Patronage</h3>
-              <p>Prefer to donate any custom monthly or one-time amount with 0% platform fees? Sponsor open wearable CAD, offline models, and verification benches directly on GitHub.</p>
-            </div>
-            <div class="flagship-acq-foot">
-              <span class="flagship-acq-price">Open Donation</span>
-              <a class="btn btn-teal-folio btn-sm" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors &nearr;</a>
-            </div>
-          </article>
-        </div>
-
-        <div id="shopFilterBar" class="centered-pills" role="tablist" aria-label="Filter open archive and woven patches">
-          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-shop-cat="all">All (20)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="patches">Woven Patches (4)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="couture">Free Maison Zoe CAD (8)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="software">Free Software &amp; OS (4)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="lab-kits">Free Crypto Lab</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="audits">Free Audit &amp; Vault</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="open-core">Free Salon &amp; Vectors</button>
-        </div>
-
-        <div class="folio-toolbar">
-          <div class="folio-search-wrap">
-            <label for="shopSearch" class="sr-only">Search open releases and woven patches</label>
-            <input type="search" id="shopSearch" class="folio-search-input" placeholder="Search free CAD (Oris-15, Auris, D'Manus-5), software, or woven patches...">
-          </div>
-          <div class="shop-toolbar-meta">
-            <span id="shopCountBadge" class="folio-count-badge" aria-live="polite">20 of 20 Editions</span>
-            <button type="button" id="shopOpenCartBtn" class="btn btn-teal-folio btn-sm">Open Patch Cart</button>
-          </div>
-        </div>
-
-        <div id="shopCatalogGrid" class="shop-grid"></div>
-        <p id="shopEmptyNotice" class="shop-empty-notice" hidden>No editions matched that filter. Clear search or switch back to All (20).</p>
-      </div>
-    </section>
-
-    <!-- TRANSPARENT OPEN-ACCESS LEDGER -->
-    <section id="comparison" class="section section-vellum">
+    <section id="catalog" class="section">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">OPEN-RELEASE POLICY LEDGER &middot; ZERO PAYWALLS</p>
-          <h2>What Is Free vs. Voluntary Patronage</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            Clear, human-centered open access: every engineering, 3D/4D CAD, and security deliverable is free to everyone.
-          </p>
+          <p class="chapter-num">CARBON ARCHIVE INDEX &middot; INSTANT DIRECT ACCESS</p>
+          <h2>Filter Open Software, Monographs &amp; Printable Hardware</h2>
         </header>
 
-        <div class="folio-table-wrap">
-          <table class="folio-table">
-            <thead>
-              <tr>
-                <th>Collection / Suite</th>
-                <th>Editions</th>
-                <th>Access</th>
-                <th>Formats &amp; Scope</th>
-                <th>Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Maison Zoe Smart-Glasses Piercings &amp; Translation Earrings</strong></td>
-                <td><code>MZ-07</code> &amp; <code>MZ-08</code></td>
-                <td><strong>Free (No Price)</strong></td>
-                <td><code>.3MF</code> / <code>.STL</code> / <code>.SCAD</code> / <code>.OBJ</code> / <code>.GLB</code> + Plan</td>
-                <td>All 15 canonical lip placements (<code>ASTM F136</code> comfort labrets, curved barbells, magnetic U-clips) + <code>4.6 g</code> <code>Auris</code> mastoid-conduction &amp; <code>BLE 5.3 LE Audio</code> translation chandelier earrings.</td>
-              </tr>
-              <tr>
-                <td><strong>Maison Zoe Printable Body Parts &amp; Stabilizer Wearables</strong></td>
-                <td><code>MZ-A0..A5</code> &amp; <code>MZ-01..06</code></td>
-                <td><strong>Free (No Price)</strong></td>
-                <td>65 Watertight Multi-Object CAD Files</td>
-                <td>Full Vitruvian figure, <code>D'Manus-5</code> sculpted hand + 4 Hall-flux stabilizer rings, 12-rib spine corset, dorsal recovery harness, 4D auxetic collar, kinetic cuff, and clavicle yoke.</td>
-              </tr>
-              <tr>
-                <td><strong>Zoe Mobile, Frontier OS, Ablation (37 ISAs) &amp; Unified Defense</strong></td>
-                <td><code>ZOE-*</code> / <code>ABLATION-*</code></td>
-                <td><strong>Free (No Price)</strong></td>
-                <td>Open Software &amp; Browser Studios</td>
-                <td>Chat-First Android &amp; Apple Swift architecture, 37-ISA defensive reverse-engineering workbench, Kevlar MCP CDR firewall, and loopback <code>:8778</code> defense service.</td>
-              </tr>
-              <tr>
-                <td><strong>NuClide CryptoGate, Browser Crypto Lab &amp; Zero-Knowledge Vault</strong></td>
-                <td><code>CRYPTOGATE</code> / <code>CRYP-LAB</code></td>
-                <td><strong>Free (No Price)</strong></td>
-                <td>100% Client-Side &amp; Pure-Stdlib CLI</td>
-                <td>6 interactive browser cryptanalysis labs, <code>NCG-001..NCG-015</code> CycloneDX 1.5 CBOM scanner, 72h readiness playbook, and <code>AES-256-GCM</code> + <code>SHA-384</code> Merkle vault.</td>
-              </tr>
-              <tr>
-                <td><strong>Woven Atelier Patches &amp; GitHub Sponsors</strong></td>
-                <td><code>PATCH-*</code> &amp; Sponsors</td>
-                <td><strong>Voluntary Patronage</strong></td>
-                <td>3.5&Prime; Woven Patches &amp; 0%-Fee Donations</td>
-                <td>The only items available for purchase or donation: merrowed-edge 3.5-inch woven patches (<code>Bauhaus</code>, <code>Skyward Kite</code>, <code>Neurogarden Rose</code>) and voluntary GitHub Sponsors support.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="shop-filter-bar" role="toolbar" aria-label="Filter open archive">
+          <button type="button" class="filter-chip is-active" data-cat="all">All Artifacts (20)</button>
+          <button type="button" class="filter-chip" data-cat="partner">Research Partner &amp; Math</button>
+          <button type="button" class="filter-chip" data-cat="couture">Maison Zoe 3D/4D CAD</button>
+          <button type="button" class="filter-chip" data-cat="security">Defense, OS &amp; Crypto</button>
         </div>
-      </div>
-    </section>
 
-    <!-- ON-SITE PCI-COMPLIANT WOVEN PATCH CHECKOUT ADAPTER -->
-    <section id="checkout" class="section section-vellum-alt" tabindex="-1">
-      <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">WOVEN PATCH PATRONAGE CHECKOUT &middot; ZERO CLIENT CARD FIELDS</p>
-          <h2>Woven Patch Order &amp; SHA-384 Receipt Seal</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            Software and CAD require zero checkout and open directly above. When supporting via Woven Patches, cart items
-            are verified by SKU with zero raw credit-card fields in static HTML or JS.
-          </p>
-        </header>
-
-        <div class="checkout-shell">
-          <!-- Left: Re-grounded Cart & Non-PCI Buyer Metadata -->
-          <div class="checkout-panel">
-            <div class="checkout-panel-head">
-              <span class="cap-kicker">STEP 1 &middot; WOVEN PATCH CART SUMMARY</span>
-              <h3>Selected Patches &amp; Shipping Notes</h3>
-            </div>
-
-            <div id="checkoutCartStatus" class="checkout-alert" role="status" aria-live="polite"></div>
-            <div id="checkoutCartSummary" class="checkout-summary-list"></div>
-
-            <div class="checkout-subtotal-bar">
-              <span>Patch Patronage Total</span>
-              <strong id="checkoutSubtotalReadout">$0.00</strong>
-            </div>
-
-            <div class="checkout-meta-fields">
-              <div class="folio-field">
-                <label for="buyerEmail">Confirmation Email (Optional)</label>
-                <input type="email" id="buyerEmail" class="folio-input" autocomplete="email" placeholder="supporter@example.org">
-              </div>
-              <div class="folio-field">
-                <label for="deliveryNotes">Patch Dispatch Notes (Optional, Non-PCI)</label>
-                <textarea id="deliveryNotes" class="folio-input checkout-textarea" rows="3" placeholder="Mailing notes or Sponsors Wall credit preference (never enter card numbers)."></textarea>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: 3-Mode Pluggable Checkout Adapter -->
-          <div class="checkout-panel velvet-plate checkout-velvet-panel">
-            <div class="checkout-panel-head">
-              <span class="cap-kicker checkout-kicker-gold">STEP 2 &middot; PATCH PATRONAGE ADAPTER</span>
-              <h3>Select Patronage Mode</h3>
-            </div>
-
-            <div id="adapterModeTabs" class="adapter-tabs" role="tablist" aria-label="Checkout adapter mode">
-              <button type="button" class="mode-tab-btn is-active" role="tab" aria-selected="true" data-adapter-mode="offline_receipt">1. SHA-384 Patch Receipt (Active)</button>
-              <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-adapter-mode="stripe_embedded">2. Stripe Edge Worker</button>
-              <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-adapter-mode="mor_overlay">3. MoR Overlay</button>
-            </div>
-
-            <!-- Mode 1 Panel -->
-            <div id="panelOfflineReceipt" class="adapter-panel">
-              <p class="adapter-desc">
-                Works offline over <code>file://</code> and live over <code>https://</code>.
-                Produces a deterministic canonical sorted-key <code>nuclide-order/v1</code> JSON envelope sealed with a
-                tamper-evident <strong>SHA-384</strong> digest.
-              </p>
-            </div>
-
-            <!-- Mode 2 Panel -->
-            <div id="panelStripeEmbedded" class="adapter-panel" hidden>
-              <p class="adapter-desc">
-                Posts only <code>{ sku, qty }</code> for Woven Patch SKUs to <code>workers/stripe-checkout-worker.js</code>
-                (free open-release SKUs are never charged).
-              </p>
-              <div class="folio-field">
-                <label for="stripeWorkerUrl">Edge Worker URL (<code>https://</code> or <code>http://127.0.0.1</code>)</label>
-                <input type="url" id="stripeWorkerUrl" class="folio-input" placeholder="https://checkout-worker.example.workers.dev">
-              </div>
-              <div class="folio-field">
-                <label for="stripeUiMode">Stripe UI Mode</label>
-                <select id="stripeUiMode" class="folio-select">
-                  <option value="embedded">Embedded Checkout (return_url)</option>
-                  <option value="hosted">Hosted Checkout (success_url + cancel_url)</option>
-                </select>
-              </div>
-              <div id="checkoutMount" class="checkout-mount-box" aria-live="polite">
-                Enter your deployed Cloudflare Worker URL and click Create Stripe Edge Checkout Session to mount PCI-DSS Stripe Embedded Checkout with zero external script tags on <code>nuclide-research.com</code>.
-              </div>
-            </div>
-
-            <!-- Mode 3 Panel -->
-            <div id="panelMorOverlay" class="adapter-panel" hidden>
-              <p class="adapter-desc">
-                Normalizes Woven Patch SKUs for Merchant-of-Record overlay checkout (Paddle or Lemon Squeezy) with zero external script tags in the static build.
-              </p>
-              <div class="folio-field">
-                <label for="morProvider">MoR Provider</label>
-                <select id="morProvider" class="folio-select">
-                  <option value="paddle">Paddle Overlay</option>
-                  <option value="lemonsqueezy">Lemon Squeezy Overlay</option>
-                </select>
-              </div>
-              <div class="folio-field">
-                <label for="morVendorId">Vendor / Store ID (Optional)</label>
-                <input type="text" id="morVendorId" class="folio-input" placeholder="vendor_12345">
-              </div>
-              <div class="folio-field">
-                <label for="morCheckoutUrl">Overlay Checkout URL (Optional, <code>https://</code>)</label>
-                <input type="url" id="morCheckoutUrl" class="folio-input" placeholder="https://store.example.com/checkout/...">
-              </div>
-            </div>
-
-            <div class="checkout-submit-row">
-              <button type="button" id="runCheckoutBtn" class="btn btn-ruby btn-lg">Generate Verified SHA-384 Order Receipt</button>
-              <a class="btn btn-gold-velvet btn-sm" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Donate on GitHub Sponsors &nearr;</a>
-            </div>
-
-            <div id="checkoutStatusBox" class="checkout-status-box" role="status" aria-live="polite"></div>
-
-            <div id="checkoutReceiptOut" class="checkout-receipt-out" hidden>
-              <div class="receipt-out-head">
-                <span class="pill-emerald" id="receiptVerifyPill">SHA-384 VERIFIED</span>
-                <div class="receipt-out-actions">
-                  <button type="button" id="copyReceiptBtn" class="copy-btn" data-copy-target="receiptJsonPre">Copy JSON</button>
-                  <a id="downloadReceiptBtn" class="btn btn-gold-velvet btn-sm" download="order.nuclide-order.json" href="#checkout">Download .nuclide-order.json</a>
-                  <a class="btn btn-folio btn-sm" href="../vault/index.html#panel-seal">Seal in Vault</a>
-                </div>
-              </div>
-              <p id="receiptDigestNote" class="receipt-digest-note"></p>
-              <pre id="receiptJsonPre" class="receipt-json-pre"></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPACT CONSTITUTIONAL COLOPHON -->
-    <section id="constitution" class="section section-vellum colophon-band">
-      <div class="container">
-        <div class="colophon-compact">
-          <p class="chapter-num">OPEN-RELEASE &amp; CONSTITUTIONAL BOUNDARIES</p>
-          <div class="invariant-chips centered-chips">
-            <code>advisory_only = True</code>
-            <code>clinical_action_authorized = False</code>
-            <code>cure_claim = False</code>
-            <code>wet_lab_validation_required = True</code>
-            <code>raw_card_fields_in_static_js = False</code>
-            <code>all_software_and_cad_free = True</code>
-          </div>
-          <p class="colophon-compact-note">
-            Every software suite, research proof, and 3D/4D CAD package is free (<code>No price</code>). Voluntary patronage is accepted solely via Woven Patches and <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer" class="card-link">GitHub Sponsors</a>.
-          </p>
-        </div>
+        <div id="archiveGrid" class="shop-grid" aria-live="polite"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-sym">
-      <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="34" height="34" class="footer-gem">
-      <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
-      <div class="footer-links">
-        <a href="../index.html">Zoe Home</a>
-        <a href="../couture/index.html">Maison Zoe Couture</a>
-        <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-        <a href="../atelier/index.html">Da Vinci Atelier</a>
-        <a href="../body/index.html">Anatomia 4D v4</a>
-        <a href="../shop/index.html">Patches &amp; Open Vault</a>
-        <a href="../research/index.html">Research Index</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../morphogenesis/index.html">4D CAD</a>
-        <a href="../cephalopod/index.html">9-Brain Body</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-        <a href="../vault/index.html">Vault</a>
-        <a href="../crypto-lab/index.html">Crypto Lab</a>
-        <a href="../audit/index.html">Audits</a>
-        <a href="../support/index.html">Sponsors</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
-      </div>
-      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
+    <div class="container footer-inner">
+      <p>
+        <strong>NuClide Research &middot; Open Collaborative Science Archive</strong> &middot;
+        <code>advisory_only=True</code> &middot; <code>executed=False</code> &middot; <code>clinical_action_authorized=False</code>
+      </p>
     </div>
   </footer>
 
-  <script src="./checkout-adapter.js" defer></script>
-  <script src="./shop.js" defer></script>
-  <script src="../split-system.js" defer></script>
+  <script src="../split-system.js"></script>
+  <script src="./shop.js"></script>
 </body>
 </html>

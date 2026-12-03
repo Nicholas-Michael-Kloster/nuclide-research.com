@@ -547,7 +547,7 @@
   SPECIMENS.forEach(s => { SPECIMEN_MAP[s.key] = s; });
 
   const LINE_CAPTIONS = {
-    all: "ARCHIVE LINES 00-09 // ALL 19 CARBON ASSEMBLIES FREE TO DOWNLOAD (NO PRICE)",
+    all: "ARCHIVE LINES 00-09 // ALL 19 CARBON ASSEMBLIES FREE TO DOWNLOAD",
     "00": "LINE (00) // UNIVERSAL UCC-01 CORE CAPSULE, 4D CUFF PLATES & BENCH FIXTURES",
     "01": "LINE (01) // SPINAL RECOVERY CORSET (MZ-01) & DORSAL TENSEGRITY EXOSKELETON (MZ-05)",
     "02": "LINE (02) // D'MANUS-5 HAND (MZ-A4) & SCULPTED VITRUVIAN ANATOMY MODULES",
@@ -984,7 +984,7 @@
     if (savedKit.length === 0) {
       const empty = document.createElement("p");
       empty.className = "mz-card-spec";
-      empty.textContent = "Your Free CAD Kit is empty. Save any of the 19 specimens to collect direct .STEP, .3MF, and .STL download links (Free Open Release - No Price).";
+      empty.textContent = "Your Free CAD Kit is empty. Save any of the 19 specimens to collect direct .STEP, .3MF, and .STL download links (Free Open Release - Open Access).";
       kitList.appendChild(empty);
       return;
     }

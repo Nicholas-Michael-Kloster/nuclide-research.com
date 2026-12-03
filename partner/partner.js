@@ -141,6 +141,7 @@
     { cat: "theorem", id: "Theorem 18", title: "Bio-Binary Residual Boilerplate Subtraction & Parallel Escape Min-Cut", eq: "Phi_4(p_res) > Phi_4(p_raw); MaxFlow(s,t) = MinCut(s,t) -> 98,808,570x CRISPR search reduction", desc: "Bidirectional Ablation <-> CellGemma law: Edmonds-Karp min-cut breaks parallel oncogenic bypasses while runtime mean-shift subtraction exposes stripped firmware anomalies." },
     { cat: "theorem", id: "Theorem 19", title: "Temporal Hill-Langmuir Receptor Saturation & Non-Vanishing BCE Law", eq: "r_j = s_j^n/(K_j^n+s_j^n); P_hat_t = sigma(z_t + alpha*z_{t-1} + beta*z_{t-2}); d L_BCE / d u_t = P_hat_t - y_t", desc: "Upgrades CellGemma with sequential multi-pulse priming/desensitization memory (+27.1% lift), quiescent bias (-b -> 1.8% vs 50% bug), and 68,874x BCE gradient rescue over MSE." },
     { cat: "theorem", id: "Theorem 20", title: "Recurrent State-Space Decay, Biochemical Half-Life & Receptor-Ligand Specificity", eq: "h_t(c) = sum_{k=1}^t lambda^(t-k) <e_k, e_c> x_k; tau ds/dt = -s + B u => lambda = exp(-dt/tau); gated lambda_t", desc: "Exact recency unrolling (h_3 = [1.71, 0.90, 0.90, 1.658]^T), phosphorylation half-life t_{1/2} = tau ln 2, topic-conditioned pathway isolation (85.0% Biology vs 17.7% Gaming), and attention-gated ion-channel memory." },
+    { cat: "theorem", id: "Theorem 21", title: "The Unified Nicholas Michael Kloster Pan-CNS Master Equation", eq: "K_NMK(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau", desc: "Formulated and credited to Nicholas Michael Kloster: unites Duhamel-Ito fast/slow intracellular SDEs, 3D BBB/CSF Green's PDE transport, LQ radiation OER, clonal resistance, and MacKay probit marginalization (Dirac count residual = 0; Fubini residual = 5.55e-17)." },
 
     // 17 ALGORITHMS.md Operations
     { cat: "algorithm", id: "volume/strict@v1", title: "Strict Accessible Volume", eq: "A_tau(p) = sum_x 1[p(x) > tau]; M_tau(p) = sum_{p(x)>tau} p(x)", desc: "Counts outcomes strictly above threshold tau plus active mass and pruning loss (executed=False)." },
@@ -181,7 +182,8 @@
     { cat: "paper", id: "Paper 17", title: "Zoe Capability Prospectus", eq: "Capability Atlas & honest acceptance-gate boundaries", desc: "Transparent inventory separating verified capabilities from open frontiers." },
     { cat: "paper", id: "Paper 18", title: "Zoe -- The Research Universe (23-Page Monograph)", eq: "Unified 10-figure illustrated treatise", desc: "Synthesizes Operational Metacognition, Ablation, Dorothy, CERN, and Zoe-GEM OS." },
     { cat: "paper", id: "Compendium 19", title: "Zoe Unified Research Compendium (2026 Carbon Edition)", eq: "CellGemma + MechGemma + Theorems 1-20 + Maison Zoe v5.0 + Ergo", desc: "Master volume uniting all 18 historical papers with single-cell perturbation biology, Ablation min-cuts, and printable biomechanics." },
-    { cat: "paper", id: "Paper 20", title: "Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics (Chapters I-III)", eq: "Ch.I: z=1.98->87.9% & 68,874x BCE; Ch.II: h_t(c)=sum lambda^(t-k)<e_k,e_c>x_k (85.0% vs 17.7%); Ch.III: gated lambda_t", desc: "Three-chapter typeset LaTeX/PDF treatise uniting Hill-Langmuir BCE calibration, recurrent biochemical half-life decay (lambda = exp(-dt/tau)), receptor-ligand specificity, and attention-gated CellGemma state updates." }
+    { cat: "paper", id: "Paper 20", title: "Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics (Chapters I-III)", eq: "Ch.I: z=1.98->87.9% & 68,874x BCE; Ch.II: h_t(c)=sum lambda^(t-k)<e_k,e_c>x_k (85.0% vs 17.7%); Ch.III: gated lambda_t", desc: "Three-chapter typeset LaTeX/PDF treatise uniting Hill-Langmuir BCE calibration, recurrent biochemical half-life decay (lambda = exp(-dt/tau)), receptor-ligand specificity, and attention-gated CellGemma state updates." },
+    { cat: "paper", id: "Paper 21", title: "The Unified Nicholas Michael Kloster Equation: Pan-CNS Stochastic-Spatial-Probit Exceedance", eq: "Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_NMK(phi; t)", desc: "Typeset LaTeX/PDF monograph (NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf) proving Theorem 21 across Malignant CNS (Glioma/DIPG), Neurodegeneration, Neuroinflammation/BBB, and Network Excitability." }
   ];
 
   function el(id) {
@@ -548,6 +550,12 @@
   };
 
   var SINDY_VIEWS = {
+    thm21_nmk:
+      "THEOREM 21 // THE UNIFIED NICHOLAS MICHAEL KLOSTER EQUATION K_NMK(phi; t) (FORMULATED BY NICHOLAS MICHAEL KLOSTER):\n" +
+      "  Pan-CNS Classes : 1) Malignant Glioma/DIPG  2) Neurodegeneration  3) Neuroinflammation/BBB  4) Network Excitability\n" +
+      "  Folded Physics  : Duhamel-Ito fast/slow SDEs + 3D Green's BBB/CSF PDE + LQ Radiation OER + Clonal Resistance + MacKay Probit\n" +
+      "  Exact Dual Law  : Dirac phi'(tau)=delta(tau-tau_0) -> discrete count A_{tau_0}(t); smooth phi(0)=0 -> Fubini err = 5.55e-17\n" +
+      "  AI Cross-Bridge : Claude (Mar 6 A_tau origin) + CellGemma + TikTok Monolith + YouTube 2-Stage + O'Reilly 4D + Cisco/Fortinet + Ergo",
     thm20_ssm:
       "THEOREM 20 // RECURRENT STATE-SPACE DECAY (lambda = exp(-dt/tau)), TOPIC SPECIFICITY & ATTENTION-GATED SSM:\n" +
       "  Recency Law     : h_t = sum_{k=1}^t lambda^(t-k) x_k (fixes primacy bug lambda^k; h_3 = [1.71, 0.90, 0.90, 1.658]^T)\n" +
@@ -580,7 +588,7 @@
     odyssey_repos:
       "ZOE UNIVERSITY ODYSSEY (d6302cf3) & ALL 29 PUBLIC GITHUB REPOSITORIES (100% OPEN):\n" +
       "  University OA   : MIT (CSAIL/Media/Self-Assembly), Stanford (OpenSim/BDML/Wu Tsai), Harvard (Wyss), Caltech, ETH, CMU, Berkeley, Oxford, Cambridge\n" +
-      "  Core Repos (29) : Zoe (3ece52fc, 57 components + guiai.gem.zoe_collaborative_partner), nuclide-research.com, ablation, Ablation-Tool,\n" +
+      "  Core Repos (29) : Zoe (04ad097b, 55/55 Carbon OS units + guiai.gem.zoe_collaborative_partner), nuclide-research.com, ablation, Ablation-Tool,\n" +
       "                    next-token-predictability, research-papers, nuclide-cryptogate, zoe-frontier-os, Zoe-Autonomy, kevlar, cerotto, fieldglass,\n" +
       "                    graphics-environment-manager, SafeConvert, zoe-voice, zoe-acoustic-bridge, zoe-jewelry-case, zoe-gentle-stride, zoe-gentle-arm,\n" +
       "                    zoe-creative-6pack, zoe-frontier-cinema, zoe-smart-textiles, zoe-binocular-eye, gem-helen, brain-gem, zoe-visual-archive, Chalkboard, pdf-signature-toolkit"
@@ -595,7 +603,7 @@
     var ftNode = el("simFrontierTarget");
     var outS = el("outSindyBox");
     if (ftNode && outS) {
-      outS.textContent = SINDY_VIEWS[ftNode.value] || SINDY_VIEWS.thm19_bce;
+      outS.textContent = SINDY_VIEWS[ftNode.value] || SINDY_VIEWS.thm21_nmk;
     }
   }
 

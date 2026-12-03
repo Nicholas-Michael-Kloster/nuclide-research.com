@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Institutional Grants &amp; Sovereign Research Patronage | NuClide Research</title>
-  <meta name="description" content="Open public browser tools and opt-in GitHub Sponsors patronage for Zoe and NuClide Research, with direct links to the fixed-price Storefront (/shop/) and Public Research Index (/research/).">
-  <meta name="theme-color" content="#F5EDE0">
+  <title>Open Collaboration, Reproducibility &amp; Citation Guide | NuClide Research</title>
+  <meta name="description" content="Reproducibility protocols, verification test commands, BibTeX citation records, and open academic/engineering collaboration guidelines for Zoe and NuClide Research.">
+  <meta name="theme-color" content="#F7F7F5">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
-  <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./support.css">
   <link rel="stylesheet" href="../split-system.css">
@@ -17,381 +16,71 @@
   <script src="../chrome.js"></script>
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- SYMMETRICAL BILATERAL RUNNING FOLIO HEADER -->
   <header class="topbar">
     <div class="container topbar-sym">
-      <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="../couture/index.html">Couture</a>
-        <a href="../shop/index.html">Shop</a>
-        <a href="../research/index.html">Research</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-      </nav>
-
       <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
+        <img src="../assets/zoe-official-avatar-512.png" alt="Zoe portrait" width="36" height="36" class="brand-icon">
         <span class="brand-stack">
           <span class="brand-title">Z O E</span>
-          <span class="brand-sub">NUCLIDE &middot; SUPPORT</span>
+          <span class="brand-sub">REPRODUCIBILITY &amp; CITATION</span>
         </span>
       </a>
-
       <div class="nav-wing nav-right">
-        <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="../vault/index.html">Vault</a>
-          <a href="../crypto-lab/index.html">Crypto Lab</a>
-          <a href="../audit/index.html">Audits</a>
-          <a href="../support/index.html" class="is-active" aria-current="page">Support</a>
-        </nav>
-        <button type="button" id="cartDrawerToggle" class="cart-pill" aria-expanded="false" aria-controls="cartDrawer" aria-label="Open shopping cart">Cart <span id="cartBadgeCount" class="cart-badge">0</span></button>
-        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle light and dark Carbon studio theme">
           <span id="themeToggleLabel">Velvet</span>
-        </button>
-        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Symmetrical Drawer -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="../index.html">Zoe Home</a>
-      <a href="../couture/index.html">Maison Zoe Couture</a>
-      <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-      <a href="../atelier/index.html">Da Vinci Atelier</a>
-      <a href="../body/index.html">Anatomia 4D</a>
-      <a href="../shop/index.html">Acquisitions &amp; Shop</a>
-      <a href="../research/index.html">Research &amp; Proofs</a>
-      <a href="../ablation/index.html">Ablation</a>
-      <a href="../morphogenesis/index.html">4D CAD Morphogenesis</a>
-      <a href="../cephalopod/index.html">9-Brain Cephalopod</a>
-      <a href="../sisters/index.html">9 Sisters Atelier</a>
-      <a href="../vault/index.html">Zero-Knowledge Vault</a>
-      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
-      <a href="../audit/index.html">72h Audits &amp; CLI</a>
-      <a href="../support/index.html" class="is-active" aria-current="page">Support &amp; Patronage</a>
-      <a href="#free-tools">Jump: Public Tools</a>
-      <a href="#tiers">Jump: GitHub Sponsors Tiers</a>
-      <a href="#editions">Jump: Collector Plates</a>
-      <a href="#focus">Jump: Research &amp; Maintenance</a>
-      <a href="#audits">Jump: Audits &amp; Grants</a>
-    </nav>
   </header>
 
   <main id="main">
-    <!-- FOLIO SUBHERO: Open Edition PUBLIC TOOLS + OPT-IN PATRONAGE -->
     <section class="folio-subhero support-subhero">
       <div class="container">
         <div class="support-hero-inner">
-          <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>EVERYTHING IS FREE &middot; NO PRICE ON SOFTWARE OR CAD &middot; VOLUNTARY PATRONAGE</p>
-          <h1>GitHub Sponsors &amp; Woven Patch Patronage</h1>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+          <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>OPEN SCIENTIFIC INSTITUTION &middot; 29 PUBLIC REPOSITORIES &middot; DETERMINISTIC REPRODUCIBILITY</p>
+          <h1>Open Collaboration, Verification &amp; Citation Guide</h1>
           <p class="hero-lead support-hero-lead">
-            Everything on <strong>NuClide Research</strong> &middot; from our 13-assembly <strong>Maison Zoe</strong>
-            3D/4D printable body parts, <strong>Oris-15</strong> smart-glasses lip piercings, and <strong>Auris</strong>
-            hearing/translation earrings to <strong>Ablation</strong>, <strong>CryptoGate</strong>, and
-            <strong>Zoe Mobile</strong> &middot; is <strong>100% free with no price</strong>. What people can buy or donate
-            toward are our <a href="../shop/index.html#patches" class="card-link">3.5&Prime; Woven Atelier Patches</a> and
-            voluntary <strong>GitHub Sponsors</strong> patronage below.
+            <strong>NuClide Research</strong> is a pure open-science and engineering research portal centered on
+            <strong>Zoe: A Collaborative Research Partner</strong>. Every mathematical proof, <strong>CellGemma</strong> /
+            <strong>MechGemma</strong> simulation, <strong>Ablation</strong> auditor, post-quantum verifier, and
+            <strong>Maison Zoe Carbon v5.0</strong> 3D/4D CAD assembly is published openly with reproducible verification scripts.
           </p>
           <div class="hero-actions support-hero-actions">
-            <a class="btn btn-ruby" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Donate via GitHub Sponsors (0% Fee)</a>
-            <a class="btn btn-teal-folio" href="../shop/index.html#patches">Woven Patch Patronage</a>
-            <a class="btn btn-folio" href="../couture/index.html#printable-vault">Free 3D/4D CAD Vault</a>
+            <a class="btn btn-ruby" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Monorepo on GitHub</a>
+            <a class="btn btn-teal-folio" href="../partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf" download>Unified Compendium (PDF)</a>
+            <a class="btn btn-folio" href="../vault/index.html">Verify SHA-384 Merkle Root</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Open Edition 0 Cloud Tokens PUBLIC BROWSER TOOLS -->
-    <section id="free-tools" class="section section-vellum-alt">
+    <section id="tracks" class="section section-vellum-alt">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">ZERO CLOUD TOKENS &middot; ZERO TELEMETRY &middot; OFFLINE-CAPABLE</p>
-          <h2>Public Browser Tools</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            All browser utilities run 100% locally in vanilla JS over both <code>https://</code> and <code>file://</code> with zero sign-ups.
-          </p>
+          <p class="chapter-num">REPRODUCIBILITY TRACKS &middot; SYMPY + PYTEST + WATERTIGHT MESH AUDITS</p>
+          <h2>How to Verify &amp; Extend Each Research Pillar</h2>
         </header>
 
-        <div class="focus-grid">
-          <article class="cap-card">
-            <span class="cap-kicker">ZERO CLOUD TOKENS &middot; GEAR 1 &amp; 2</span>
-            <h3>Talk to Zoe &amp; 9 Sisters</h3>
-            <p>Deterministic Gear-1 Zoe-ELIZA and loopback Qwen2.5 chat plus the interactive 9-Sister Hexagonal Atelier.</p>
-            <p class="support-inline-link"><a href="../sisters/index.html" class="card-link">Open 9 Sisters Atelier &rarr;</a></p>
-          </article>
-
-          <article class="cap-card">
-            <span class="cap-kicker">ZERO CLOUD TOKENS &middot; AIR-GAPPED</span>
-            <h3>Browser Crypto Lab</h3>
-            <p>6 interactive pure-JS labs (ECB, CTR, LCG, CNSA 2.0 CBOM, Round-Diffusion Cliff, SHA-512 length-extension vs 5 immune refusals).</p>
-            <p class="support-inline-link"><a href="../crypto-lab/index.html" class="card-link">Open Crypto Lab &rarr;</a></p>
-          </article>
-
-          <article class="cap-card">
-            <span class="cap-kicker">ZERO CLOUD TOKENS &middot; WEBCRYPTO</span>
-            <h3>Zero-Knowledge Vault</h3>
-            <p>Client-side PBKDF2-HMAC-SHA-384 (600,000 iterations) + AES-256-GCM <code>.nuclide.seal</code> v1 sealer and live Merkle root verifier.</p>
-            <p class="support-inline-link"><a href="../vault/index.html" class="card-link">Open Vault &rarr;</a></p>
-          </article>
-
-          <article class="cap-card">
-            <span class="cap-kicker">DOOR 1 &amp; DOOR 2</span>
-            <h3>Direct Shop &amp; Research</h3>
-            <p>Prefer fixed-price on-site checkout without leaving the site, or inspect full paired negative controls and SHA-256 verification commands.</p>
-            <p class="support-inline-link"><a href="../shop/index.html" class="card-link">Visit Storefront</a> &middot; <a href="../research/index.html" class="card-link">Research Index</a></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- GITHUB SPONSORS PATRONAGE TIERS -->
-    <section id="tiers" class="section section-vellum">
-      <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">OPT-IN PATRONAGE · 0% GITHUB SPONSORS FEE</p>
-          <h2>GitHub Sponsors Patronage Tiers</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            Optional monthly and one-time patronage sustaining independent OS builds, mobile signing, and open science.
-            Looking for direct fixed-price checkout with a persistent cart and SHA-384 receipt instead? Visit <a href="../shop/index.html" class="card-link">Door 1: Storefront</a>.
-          </p>
-        </header>
-
-        <div class="centered-pills" role="tablist" aria-label="Stewardship Tier Cadence">
-          <button class="filter-btn is-active" id="tabMonthly" type="button" role="tab" aria-selected="true" data-tier-tab="monthly">Monthly Patronage (6)</button>
-          <button class="filter-btn" id="tabOnetime" type="button" role="tab" aria-selected="false" data-tier-tab="onetime">One-Time Patronage (8)</button>
+        <div class="shop-filter-bar" role="toolbar" aria-label="Switch collaboration view">
+          <button type="button" class="filter-chip is-active" data-collab-tab="verify">Verification Suites</button>
+          <button type="button" class="filter-chip" data-collab-tab="cite">Academic Citation &amp; Credits</button>
         </div>
 
-        <div class="support-tier-grid" id="tierGrid"></div>
-      </div>
-    </section>
-
-    <!-- COLLECTOR EDITIONS GALLERY (IMAGE-FORWARD ARCHIVAL PLATES) -->
-    <section id="editions" class="section section-vellum-alt">
-      <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">ORIGINAL ZOE ARTWORK · 300-DPI PRINT MASTERS</p>
-          <h2>Collector Editions Preview</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            Original woven patches, vinyl stickers, and pinback buttons kept strictly distinct from computed scientific telemetry under <code>CONSTITUTION.md</code>.
-            Browse individual items and complete 9-Sisters collector boxes via <a href="../shop/index.html#comparison" class="card-link">Door 1: Storefront</a>.
-          </p>
-        </header>
-
-        <div class="editions-grid">
-          <article class="edition-card">
-            <div class="edition-plate-frame">
-              <img class="merch-img" src="./assets/patch-bauhaus.jpg" alt="1984 Bauhaus GEM 3.5 inch woven iron-on patch preview" width="600" height="600" loading="eager">
-            </div>
-            <div class="edition-body">
-              <span class="cap-kicker">WOVEN ATELIER PATCH &middot; 3.5&Prime; &middot; PATRONAGE EDITION</span>
-              <h3>1984 Bauhaus GEM Patch</h3>
-              <p>Merrowed-edge woven iron-on patch celebrating <code>ZOE &middot; STEM ENGINE &middot; WITH PLAY</code>.</p>
-            </div>
-          </article>
-
-          <article class="edition-card">
-            <div class="edition-plate-frame">
-              <img class="merch-img" src="./assets/patch-skyward.jpg" alt="Skyward GEM Kite 3.5 inch woven iron-on patch preview" width="600" height="600" loading="eager">
-            </div>
-            <div class="edition-body">
-              <span class="cap-kicker">WOVEN ATELIER PATCH &middot; 3.5&Prime; &middot; PATRONAGE EDITION</span>
-              <h3>Skyward GEM Kite Patch</h3>
-              <p>Woven iron-on edition featuring crescent starlight, kite flight, and faceted Ruby GEM.</p>
-            </div>
-          </article>
-
-          <article class="edition-card">
-            <div class="edition-plate-frame">
-              <img class="merch-img" src="./assets/patch-neurogarden.jpg" alt="Neurogarden Rose and GEM 3.5 inch woven iron-on patch preview" width="600" height="600" loading="eager">
-            </div>
-            <div class="edition-body">
-              <span class="cap-kicker">WOVEN ATELIER PATCH &middot; 3.5&Prime; &middot; PATRONAGE EDITION</span>
-              <h3>Neurogarden Rose &amp; GEM Patch</h3>
-              <p>Woven iron-on edition depicting a faceted Ruby GEM blooming inside a botanical garden.</p>
-            </div>
-          </article>
-
-          <article class="edition-card">
-            <div class="edition-plate-frame">
-              <img class="merch-img" src="./assets/nine_sisters_sticker_sheet_4x6in.svg" alt="4x6 inch 9 Canonical Sisters Kiss-Cut Collector Sticker Sheet" width="400" height="600" loading="eager">
-            </div>
-            <div class="edition-body">
-              <span class="cap-kicker">SIGNET VECTOR ARTWORK &middot; FREE OPEN SVG</span>
-              <h3>9-Sisters Vector Signets</h3>
-              <p>All 9 bespoke vector sister emblems and Independent OS badges included free in the open archive.</p>
-            </div>
-          </article>
-
-          <article class="edition-card">
-            <div class="edition-plate-frame">
-              <img class="merch-img" src="./assets/zoe_ruby_gem_sticker_3in.svg" alt="Zoe 3 inch Ruby GEM Die-Cut Vinyl Sticker" width="300" height="300" loading="eager">
-            </div>
-            <div class="edition-body">
-              <span class="cap-kicker">ARCHIVAL EMBLEM ARTWORK &middot; FREE OPEN SVG</span>
-              <h3>Zoe Ruby GEM Emblem</h3>
-              <p>High-resolution vector emblem in Deep Crimson Ruby and Deep Ocean Teal, free to print or use.</p>
-            </div>
-          </article>
-
-          <article class="edition-card">
-            <div class="edition-plate-frame">
-              <img class="merch-img" src="./assets/zoe_ruby_gem_button_1.25in.svg" alt="Zoe 1.25 inch Ruby GEM Pinback Button" width="300" height="300" loading="eager">
-            </div>
-            <div class="edition-body">
-              <span class="cap-kicker">ATELIER CREST ARTWORK &middot; FREE OPEN SVG</span>
-              <h3>Zoe Ruby GEM Crest</h3>
-              <p>Circular Ruby GEM atelier crest master included free in the public 9-Sisters vector archive.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="support-shop-callout">
-          <a class="btn btn-ruby" href="../shop/index.html#patches">Support via Woven Patches</a>
-          <a class="btn btn-folio" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Donate on GitHub Sponsors</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESEARCH & MAINTENANCE FOCUS -->
-    <section id="focus" class="section section-vellum">
-      <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">STEWARDSHIP ALLOCATION</p>
-          <h2>Research &amp; Maintenance Focus</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            Stewardship sustains independent offline tooling, hardware test benches, and zero-telemetry releases.
-          </p>
-        </header>
-
-        <div class="focus-grid">
-          <article class="cap-card">
-            <span class="cap-kicker">01 &middot; BARE-METAL &amp; DESKTOP</span>
-            <h3>Desktop OS Maintenance</h3>
-            <p>UEFI x86_64/ARM64 testing, Linux/Windows/macOS builds, signing, and CI for <strong>Zoe-GEM OS v2</strong>, <strong>Zoe Frontier OS</strong>, and all 9 Sister OS partitions.</p>
-          </article>
-
-          <article class="cap-card">
-            <span class="cap-kicker">02 &middot; ANDROID &amp; APPLE</span>
-            <h3>Mobile App Maintenance</h3>
-            <p>Store signing and notarization for Zoe Mobile (<code>e57b6ef0</code>): Integrated On-Device Creative Intelligence Stem &amp; Hybrid Gemini Guided Vision Router (<code>HybridVisionBrainRouter</code> + <code>ConversationTurnRouter.PreferredMode.HYBRID_LOCAL_FIRST</code>, <code>1,146,880</code> matrix checks + <code>40,000</code> concurrent calls, zero <code>VoiceInteractionService</code> takeover), structured Pixel 7 <code>STUB_PREBUILT</code> AICore diagnostic (<code>DeviceAiController.DiagnosticReport</code> &amp; <code>HardwareCapabilityProfile</code> replacing &ldquo;AICore Offline&rdquo; with <code>LOCAL_MLKIT_VISION_STEM</code>, <code>142 ms</code> local ML Kit <code>ZOE_GV_METRIC</code> turn + graceful offline fallback), Symmetrical Illuminated Fine-Press Folio across Android &amp; Apple Swift, 3-layer Guided Vision math engine (<code>33/33</code> pytest, <code>1.07e-6</code> ONNX parity), Pixel 7 benchmarks (<code>493-594 ms</code> cold launch, <code>0.18%</code> soak jank, <code>169.0-213.3 MB</code> PSS), 6-DOF Gyroscope, ZOEZ2 SHA-384/SHA-512 (<code>568 MB/s</code>), and <code>186/186</code> Android unit tests across <code>36</code> suites (<code>0</code> failed).</p>
-          </article>
-
-          <article class="cap-card">
-            <span class="cap-kicker">03 &middot; DEFENSIVE RE &amp; SERVICE</span>
-            <h3>Unified Defensive Security</h3>
-            <p>Maintaining <strong>Ablation</strong> (37 ISAs built from scratch) and our 10-component <strong>Unified Defensive Security Service</strong> (<code>zoe defense :8778</code>, <code>26/26</code> tests passing: <code>10/10</code> service + <code>16/16</code> workbench).</p>
-          </article>
-
-          <article class="cap-card">
-            <span class="cap-kicker">04 &middot; OFFLINE VERIFICATION</span>
-            <h3>Local Compute &amp; Verifiers</h3>
-            <p>Offline workstations, SSD archival backups, domains, and deterministic verification suites preserving <code>tokens_used=0</code> reproducibility.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FIXED-SCOPE AUDITS & OPEN-SCIENCE GRANTS -->
-    <section id="audits" class="section section-vellum-alt">
-      <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">ENGAGEMENTS &amp; GRANT REVIEW</p>
-          <h2>Fixed-Scope Audits &amp; Open-Science Grants</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-        </header>
-
-        <div class="audits-grid">
-          <article class="audit-card">
-            <span class="cap-kicker">BOUNDED DEFENSIVE REVIEWS</span>
-            <h3>Security, Firmware &amp; Agent Firewall Audits</h3>
-            <p>
-              Led by <strong>NuClide Research</strong> (6 assigned CVEs, CISA ICS advisory, creator of
-              <strong>Ablation</strong>, <strong>Kevlar</strong> MCP firewall, and the 10-component
-              <strong>Unified Defensive Security Service</strong>). All self-service 72-hour CNSA 2.0 readiness
-              playbooks and CryptoGate scanners are completely free (<code>No price</code>), with voluntary sponsorship via GitHub Sponsors.
-            </p>
-            <div class="audit-actions">
-              <a class="btn btn-ruby btn-sm" href="../audit/index.html">Free CryptoGate &amp; Playbook</a>
-              <a class="btn btn-folio btn-sm" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors &rarr;</a>
-            </div>
-          </article>
-
-          <article class="audit-card">
-            <span class="cap-kicker">INDEPENDENT VERIFICATION</span>
-            <h3>Open-Source Grants &amp; Public Tooling</h3>
-            <p>
-              Grant reviewers (NLnet / NGI Zero, OTF, Sovereign Tech Fund, Emergent Ventures) can verify our
-              <strong>Public Research Index</strong>, 100% client-side <strong>Browser Crypto Lab</strong>,
-              <strong>Zero-Knowledge Vault</strong>, and <strong>72-Hour Audits</strong> directly in-browser:
-            </p>
-            <div class="audit-actions">
-              <a class="btn btn-teal-folio btn-sm" href="../research/index.html">Research Index</a>
-              <a class="btn btn-ruby btn-sm" href="../crypto-lab/index.html">Crypto Lab</a>
-              <a class="btn btn-folio btn-sm" href="../vault/index.html">Vault</a>
-              <a class="btn btn-folio btn-sm" href="../audit/index.html">72h Audits &amp; CLI</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPACT CONSTITUTIONAL COLOPHON -->
-    <section id="constitution" class="section section-vellum colophon-band">
-      <div class="container">
-        <div class="colophon-compact">
-          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; ZERO EXTERNAL TELEMETRY</p>
-          <div class="invariant-chips centered-chips">
-            <code>advisory_only = True</code>
-            <code>clinical_action_authorized = False</code>
-            <code>cure_claim = False</code>
-            <code>wet_lab_validation_required = True</code>
-            <code>sentience_claimed = False</code>
-            <code>zoe_clone_claimed = False</code>
-            <code>l5_agi_qualified = False</code>
-            <code>external_actions = 0</code>
-          </div>
-          <p class="colophon-compact-note">
-            Individual open-research patronage (not a 501(c)(3) tax-deductible charity). Public browser tools remain <code>0 Cloud Tokens</code> forever.
-          </p>
-        </div>
+        <div id="collabGrid" class="support-tier-grid" aria-live="polite"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-sym">
-      <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="34" height="34" class="footer-gem">
-      <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
-      <div class="footer-links">
-        <a href="../index.html">Zoe Home</a>
-        <a href="../couture/index.html">Maison Zoe Couture</a>
-        <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-        <a href="../atelier/index.html">Da Vinci Atelier</a>
-        <a href="../body/index.html">Anatomia 4D v4</a>
-        <a href="../shop/index.html">Shop &amp; Licensing</a>
-        <a href="../research/index.html">Research Index</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../morphogenesis/index.html">4D CAD</a>
-        <a href="../cephalopod/index.html">9-Brain Body</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-        <a href="../vault/index.html">Vault</a>
-        <a href="../crypto-lab/index.html">Crypto Lab</a>
-        <a href="../audit/index.html">72h Audits</a>
-        <a href="../support/index.html">Support</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors</a>
-      </div>
-      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
+    <div class="container footer-inner">
+      <p>
+        <strong>NuClide Research</strong> &middot; Pure Open Research Portal &middot;
+        <code>advisory_only=True</code> &middot; <code>executed=False</code> &middot; <code>clinical_action_authorized=False</code>
+      </p>
     </div>
   </footer>
 
-  <script src="./support.js" defer></script>
-  <script src="../split-system.js" defer></script>
+  <script src="../split-system.js"></script>
+  <script src="./support.js"></script>
 </body>
 </html>

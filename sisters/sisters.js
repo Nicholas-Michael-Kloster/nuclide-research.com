@@ -656,7 +656,7 @@
       zoe_clone_claimed: false,
       wet_lab_validation_required: true,
       tokens_used: 0,
-      cloud_cost_usd: 0.0
+      external_cloud_calls: 0.0
     }
   };
 

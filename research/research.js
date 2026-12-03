@@ -350,7 +350,7 @@
     "non_clinical_guardrails": true,
     "verified_claims": [
       "Layer 1 (components/zoe-guided-vision/): 33/33 pytest (19 unit + 5 acceptance + 9 empirical challenger), 1.07e-6 ONNX CPU max abs error (<= 1.5e-6), 0 TracerWarnings, 2.89x ONNX CPU speedup (1.094 ms ONNX vs 3.165 ms PyTorch), C++20 LibTorch syntax OK.",
-      "Layer 2 (mobile/android): 162/162 JUnit across 34 suites + 4/4 Pixel 7 Espresso (LiveHudVisionRedesignTest) + 755-1,007 ms cold-to-live, 0.22% 60s soak jank, 201-205 ms $0.00 offline visual turnaround.",
+      "Layer 2 (mobile/android): 162/162 JUnit across 34 suites + 4/4 Pixel 7 Espresso (LiveHudVisionRedesignTest) + 755-1,007 ms cold-to-live, 0.22% 60s soak jank, 201-205 ms 0-token offline visual turnaround.",
       "Layer 3 (mobile/apple/Zoe): ZoeGuidedVisionMathEngine.swift stateful ObservableObject parity."
     ],
     "negative_controls": [
@@ -385,7 +385,7 @@
     ],
     "negative_controls": [
       "Sensor NaN / OOR / low-SNR fault trips ABSTAIN_SAFE_LIMP immediately with 0.0 Nm unsafe torque.",
-      "Kevlar CDR blocks prompt-injection Ergo offload payloads fail-closed (blocked_by_kevlar=True, network_calls_made=0); offline default completes at $0.00 via Eliza + Sage."
+      "Kevlar CDR blocks prompt-injection Ergo offload payloads fail-closed (blocked_by_kevlar=True, network_calls_made=0); offline default completes at 0-token via Eliza + Sage."
     ],
     "boundaries": {
       "advisory_only": true,

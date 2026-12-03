@@ -2,7 +2,7 @@
    MAISON ZOE CARBON v5.0 - DECORTIQUE ARCHITECTURAL FLAGSHIP (couture.css)
    Canvas: #FFFFFF | Studio Well: #F5F5F5 (RGB 245,245,245) | Grid: 1px #E5E5E5
    Zero Border Radius | Zero Drop Shadows | WCAG 2.2 AAA (>= 7.15:1)
-   100% Free Open Release (No Price) | Strict Zero-CDN Self-Hosted Stack
+   Carbon v5.0 Open Research Archive | Strict Zero-CDN Self-Hosted Stack
    ========================================================================== */
 
 :root {
@@ -1228,7 +1228,7 @@ button, select, input {
   font-weight: 500;
 }
 
-.mz-patronage-band {
+.mz-archive-band {
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-bottom: 1px solid var(--mz-grid);
@@ -1355,7 +1355,7 @@ button, select, input {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .mz-split-grid,
-  .mz-patronage-band,
+  .mz-archive-band,
   .mz-dossier-layout {
     grid-template-columns: 1fr;
   }
@@ -1389,7 +1389,7 @@ button, select, input {
   .mz-product-grid,
   .mz-hero-metrics,
   .mz-split-grid,
-  .mz-patronage-band,
+  .mz-archive-band,
   .mz-dossier-layout {
     grid-template-columns: minmax(0, 1fr);
   }

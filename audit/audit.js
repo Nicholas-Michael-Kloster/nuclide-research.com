@@ -1,16 +1,15 @@
 (function () {
   "use strict";
 
-  var SPONSORS_URL = "https://github.com/sponsors/Nicholas-Michael-Kloster";
-  var ISSUE_BASE = "https://github.com/sponsors/Nicholas-Michael-Kloster";
+  var REPO_URL = "https://github.com/Nicholas-Michael-Kloster/nuclide-cryptogate";
 
   var AUDIT_TIERS = [
     {
-      id: "free-open-core",
-      badge: "FREE OPEN RELEASE · NO PRICE",
+      id: "open-core-cli",
+      badge: "OPEN RESEARCH · STDLIB CLI",
       name: "Browser Crypto Lab & CryptoGate CLI",
-      price: "Free",
-      cadence: "100% free · zero cloud telemetry",
+      scope: "Open Stdlib",
+      cadence: "zero-dependency Python 3.10+ · zero cloud telemetry",
       highlight: true,
       features: [
         "Pure Python 3.10+ stdlib nuclide-cryptogate CLI & GitHub Action (140/140 pytest, 0 strict mypy issues)",
@@ -21,53 +20,53 @@
       ],
       primary_label: "Open Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
-      secondary_label: "GitHub Sponsors",
-      secondary_href: SPONSORS_URL
+      secondary_label: "Public GitHub Repository",
+      secondary_href: REPO_URL
     },
     {
       id: "lab-kit",
-      badge: "FREE EDUCATION · 8 LABS",
+      badge: "ACADEMIC WORKBOOK · 8 LABS",
       name: "Applied Cryptanalysis & CNSA 2.0 Lab Kit",
-      price: "Free",
-      cadence: "free for students, universities & security teams",
+      scope: "8 Offline Labs",
+      cadence: "open curriculum for classrooms, labs & security researchers",
       highlight: false,
       features: [
         "8 structured labs: ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI",
         "Paired negative controls preventing false-positive bluffing",
         "Deterministic pure-stdlib lab_grader.py (8/8 offline check)",
-        "SHA256SUMS.lab sealed workbook & reference solutions",
-        "Zero seat fees or paywalls; optional patronage via Woven Patches"
+        "SHA256SUMS.lab sealed workbook & reproducible reference solutions",
+        "Self-contained offline verification with zero network calls"
       ],
-      primary_label: "Launch Free Crypto Lab",
+      primary_label: "Launch Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
-      secondary_label: "Woven Patch Patronage",
-      secondary_href: "../shop/index.html#patches"
+      secondary_label: "Open Artifact Archive",
+      secondary_href: "../shop/index.html"
     },
     {
-      id: "commercial-license",
-      badge: "FREE CI/CD AUTOMATION",
+      id: "cicd-cbom",
+      badge: "CI/CD AUTOMATION · CBOM",
       name: "NuClide CryptoGate CI/CD & CBOM",
-      price: "Free",
-      cadence: "unlimited repositories · SARIF 2.1.0 & CBOM",
+      scope: "SARIF + CBOM",
+      cadence: "reproducible static gates · SARIF 2.1.0 & CycloneDX 1.5",
       highlight: false,
       features: [
-        "100% free pure-stdlib CLI & GitHub Action with zero SaaS metering",
-        "Unlimited repositories, SARIF 2.1.0 gates & CycloneDX 1.5 CBOM exports",
+        "Pure-stdlib CLI & GitHub Action running entirely inside local runners",
+        "Deterministic SARIF 2.1.0 code-scanning gates & CycloneDX 1.5 CBOM exports",
         "Air-gapped offline execution + reproducible SHA-256 verification",
         "Configurable NCG CNSA 2.0 transition policy thresholds",
-        "Support independent development via Woven Patches or GitHub Sponsors"
+        "Cross-referenced with Cisco Foundation-sec & Fortinet defensive taxonomies"
       ],
-      primary_label: "Explore Open Vault",
-      primary_href: "../shop/index.html#catalog",
-      secondary_label: "GitHub Sponsors",
-      secondary_href: SPONSORS_URL
+      primary_label: "Open Artifact Archive",
+      primary_href: "../shop/index.html",
+      secondary_label: "Reproducibility Guide",
+      secondary_href: "../support/index.html"
     },
     {
       id: "readiness-audit",
-      badge: "FREE SELF-SERVICE PLAYBOOK",
+      badge: "SELF-SERVICE PROTOCOL",
       name: "72-Hour Air-Gapped CNSA 2.0 Playbook",
-      price: "Free",
-      cadence: "complete 0-24h / 24-48h / 48-72h guide",
+      scope: "72h Protocol",
+      cadence: "complete 0-24h / 24-48h / 48-72h engineering guide",
       highlight: false,
       features: [
         "Step-by-step 72-hour offline cryptographic inventory & weak-primitive triage",
@@ -78,8 +77,8 @@
       ],
       primary_label: "Inspect Sample Scorecard",
       primary_href: "#scorecard",
-      secondary_label: "Support via GitHub Sponsors",
-      secondary_href: SPONSORS_URL
+      secondary_label: "Verify Site Merkle Root",
+      secondary_href: "../vault/index.html#panel-integrity"
     }
   ];
 
@@ -308,7 +307,7 @@
       var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
       card.appendChild(el("span", { className: "tier-badge" }, t.badge));
       card.appendChild(el("h4", null, t.name));
-      card.appendChild(el("div", { className: "tier-price" }, t.price));
+      card.appendChild(el("div", { className: "tier-price" }, t.scope));
       card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
 
       var ul = el("ul", { className: "tier-features" });

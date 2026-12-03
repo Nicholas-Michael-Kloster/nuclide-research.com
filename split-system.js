@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/split-system.js
-   Universal Left-Side vs Right-Side Navigation & 2-Wing Directory Controller
+   Universal Left-Side vs Right-Side Navigation, 2-Wing Directory & Deep Search
    LEFT SIDE (Part I - Primary Focus): Zoe Collaborative Research Partner, Math & Defense
    RIGHT SIDE (Part II): Maison Zoe Sculpted Body, Couture & Printable Hardware
    100% Vanilla JS | Strict CSP 'self' | Zero External Requests | Offline Safe
@@ -22,20 +22,20 @@
   // LEFT SIDE (PRIMARY FOCUS): ZOE COLLABORATIVE RESEARCH PARTNER, INTELLIGENCE, MATH & DEFENSE
   var LEFT_WING_ITEMS = [
     {
+      slug: "talk",
+      shortLabel: "Talk to Zoe",
+      title: "Talk to Zoe: Carbon Partner OS & Kloster Master Equation Studio",
+      sub: "55/55 Carbon OS units + 9-Sister Honeycomb router + live Pan-CNS K_NMK(phi; t) Theorem 21 solver",
+      badge: "CARBON OS",
+      href: "talk/index.html"
+    },
+    {
       slug: "partner",
       shortLabel: "Research Partner",
       title: "Zoe Collaborative Research Partner & Master Compendium",
-      sub: "CellGemma + Temporal Receptor SSM (Thm 19-20) + MechGemma + Ablation (Thm 18) + Ergo 1.1T + 29 Repos",
-      badge: "20 THEOREMS",
+      sub: "Theorem 21 Kloster Master Eq + CellGemma + Temporal SSM (Thm 19-20) + MechGemma + Ergo 1.1T",
+      badge: "21 THEOREMS",
       href: "partner/index.html"
-    },
-    {
-      slug: "talk",
-      shortLabel: null,
-      title: "Talk to Zoe (Merged Partner Brain · 0 Cloud Tokens)",
-      sub: "Instant offline conversation merged with CellGemma, MechGemma, Theorems 19-20 & University Odyssey",
-      badge: "0 TOKENS",
-      href: "index.html#talk-to-zoe"
     },
     {
       slug: "sisters",
@@ -80,8 +80,8 @@
     {
       slug: "audit",
       shortLabel: null,
-      title: "NuClide CryptoGate CLI & 72h Audits",
-      sub: "Free CNSA 2.0 CBOM/SARIF scanner (140/140 pytest) & readiness playbooks",
+      title: "NuClide CryptoGate CLI & 72hCNSA 2.0 Playbook",
+      sub: "Open-stdlib CNSA 2.0 CBOM/SARIF scanner (140/140 pytest) & air-gapped readiness protocol",
       badge: "CNSA 2.0",
       href: "audit/index.html"
     }
@@ -92,9 +92,9 @@
     {
       slug: "couture",
       shortLabel: "Couture CAD",
-      title: "Maison Zoe Carbon v5.0 Flagship",
-      sub: "19 free STEP/3MF/STL kits: spinal corset, smart-glasses lip/ear jewelry, MZ-09 ocular & CBSI-MZ01",
-      badge: "114 FREE FILES",
+      title: "Maison Zoe Carbon v5.0 & ISO 128 CAD Flagship",
+      sub: "19 STEP/3MF/STL kits + shaded ISO 128 / ASME Y14.5 blueprints & IEEE 315 flex-PCB schematics",
+      badge: "114 CAD FILES",
       href: "couture/index.html"
     },
     {
@@ -139,20 +139,40 @@
     },
     {
       slug: "shop",
-      shortLabel: "Patches",
-      title: "Woven Patches & Free Hardware Vault",
-      sub: "All CAD & software 100% free (no price); optional patronage via 4 embroidered patches & Sponsors",
-      badge: "PATRONAGE",
+      shortLabel: "Archive",
+      title: "Open Artifact & CAD Archive",
+      sub: "Unified repository index for all 21 SymPy theorems, PDFs, 114 CAD files, and 29 public GitHub repos",
+      badge: "OPEN ARCHIVE",
       href: "shop/index.html"
     }
   ];
+
+  var EXTRA_SEARCH_ENTRIES = [];
+  var searchIndexLoaded = false;
+
+  function loadSearchIndex() {
+    if (searchIndexLoaded || typeof window.fetch !== "function") {
+      return;
+    }
+    searchIndexLoaded = true;
+    window.fetch(ROOT + "search-index.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (payload) {
+        if (payload && Array.isArray(payload.entries)) {
+          EXTRA_SEARCH_ENTRIES = payload.entries;
+        }
+      })
+      .catch(function () {
+        // Offline file:// safe fallback: built-in LEFT_WING_ITEMS + RIGHT_WING_ITEMS remain active
+      });
+  }
 
   function currentPageSlug() {
     var path = (window.location && window.location.pathname) ? window.location.pathname : "";
     var all = LEFT_WING_ITEMS.concat(RIGHT_WING_ITEMS).concat([{ slug: "support", href: "support/index.html" }]);
     for (var i = 0; i < all.length; i++) {
       var s = all[i].slug;
-      if (s !== "talk" && path.indexOf("/" + s + "/") !== -1) {
+      if (path.indexOf("/" + s + "/") !== -1) {
         return s;
       }
     }
@@ -212,7 +232,7 @@
     if (activeSlug === "home") {
       homeLink.setAttribute("aria-current", "page");
     }
-    var mapBtn = makeEl("button", "ns-map-btn", "[ ALL PAGES / MAP ]");
+    var mapBtn = makeEl("button", "ns-map-btn", "[ ALL PAGES / SEARCH ]");
     mapBtn.type = "button";
     mapBtn.id = "nsOpenMapBtn";
     mapBtn.setAttribute("aria-expanded", "false");
@@ -244,7 +264,7 @@
     inner.appendChild(rightWing);
     navBar.appendChild(inner);
 
-    // Two-Side Directory Modal
+    // Two-Side Directory & Deep Search Modal
     var backdrop = makeEl("div", "ns-drawer-backdrop");
     backdrop.id = "nuclideSplitDrawer";
     backdrop.hidden = true;
@@ -262,8 +282,8 @@
     var searchIn = makeEl("input", "ns-drawer-search");
     searchIn.type = "search";
     searchIn.id = "nsDrawerSearch";
-    searchIn.placeholder = "Jump to CellGemma, Compendium, Couture CAD, Vault...";
-    searchIn.setAttribute("aria-label", "Filter Left and Right wing pages");
+    searchIn.placeholder = "Search 17 pages, Theorem 21, Claude, TikTok, CellGemma, ISO 128 CAD...";
+    searchIn.setAttribute("aria-label", "Search all pages, theorems, AI partners, and CAD assemblies");
 
     var closeBtn = makeEl("button", "ns-drawer-close", "CLOSE [ESC]");
     closeBtn.type = "button";
@@ -276,14 +296,14 @@
     var colL = makeEl("div", "ns-col ns-col-left");
     colL.appendChild(makeEl("p", "ns-col-kicker", "LEFT SIDE // PART I (PRIMARY FOCUS)"));
     colL.appendChild(makeEl("h3", "ns-col-heading", "Zoe: A Collaborative Research Partner"));
-    colL.appendChild(makeEl("p", "ns-col-lead", "CellGemma + Temporal Receptor-Engagement (Thm 19) + MechGemma + Ergo 1.1T, 19 Kloster Theorems, 37-ISA Ablation, and SHA-384 Vault."));
+    colL.appendChild(makeEl("p", "ns-col-lead", "Talk to Zoe Carbon OS, Theorem 21 Kloster Pan-CNS Master Equation, CellGemma, Temporal SSM (Thm 19-20), 37-ISA Ablation & SHA-384 Vault."));
     var listL = makeEl("div", "ns-card-list");
     colL.appendChild(listL);
 
     var colR = makeEl("div", "ns-col ns-col-right");
     colR.appendChild(makeEl("p", "ns-col-kicker", "RIGHT SIDE // PART II"));
-    colR.appendChild(makeEl("h3", "ns-col-heading", "Maison Zoe: Body, Couture & Printable Hardware"));
-    colR.appendChild(makeEl("p", "ns-col-lead", "100% free 3D/4D printable anatomy, exoskeletons, smart-glasses jewelry, ocular prostheses, and gentle robotics."));
+    colR.appendChild(makeEl("h3", "ns-col-heading", "Maison Zoe: Body, Couture & ISO 128 CAD"));
+    colR.appendChild(makeEl("p", "ns-col-lead", "Open 3D/4D printable anatomy, shaded ISO 128 / ASME Y14.5 blueprints, extra-oral smart-glasses jewelry, ocular prostheses & gentle robotics."));
     var listR = makeEl("div", "ns-card-list");
     colR.appendChild(listR);
 
@@ -300,19 +320,19 @@
 
       function populate(targetList, items) {
         items.forEach(function (it) {
-          var hay = (it.title + " " + it.sub + " " + it.badge).toLowerCase();
+          var hay = (it.title + " " + it.sub + " " + it.badge + " " + (it.keywords || "")).toLowerCase();
           if (q && hay.indexOf(q) === -1) {
             return;
           }
           var card = makeEl("a", "ns-dir-item");
           card.href = ROOT + it.href;
-          if (it.slug === activeSlug) {
+          if (it.slug && it.slug === activeSlug) {
             card.classList.add("is-current");
           }
           var copyDiv = makeEl("div", "");
           copyDiv.appendChild(makeEl("strong", "", it.title));
           copyDiv.appendChild(makeEl("span", "ns-dir-sub", it.sub));
-          var badgeSpan = makeEl("span", "ns-dir-badge", it.slug === activeSlug ? "HERE" : it.badge);
+          var badgeSpan = makeEl("span", "ns-dir-badge", (it.slug && it.slug === activeSlug) ? "HERE" : it.badge);
           card.appendChild(copyDiv);
           card.appendChild(badgeSpan);
           card.addEventListener("click", function () {
@@ -322,19 +342,36 @@
         });
       }
 
-      populate(listL, LEFT_WING_ITEMS);
-      populate(listR, RIGHT_WING_ITEMS.concat([
+      var baseRight = RIGHT_WING_ITEMS.concat([
         {
           slug: "support",
-          title: "GitHub Sponsors & Open Patronage",
-          sub: "Optional support keeping every research paper, model bridge, and CAD file 100% free",
-          badge: "SUPPORT",
+          title: "Open Collaboration, Reproducibility & Citation",
+          sub: "Verification commands, BibTeX citation, constitutional boundaries, and 29 public GitHub repos",
+          badge: "CITATION",
           href: "support/index.html"
         }
-      ]));
+      ]);
+
+      if (!q) {
+        populate(listL, LEFT_WING_ITEMS);
+        populate(listR, baseRight);
+      } else {
+        var extraLeft = [];
+        var extraRight = [];
+        EXTRA_SEARCH_ENTRIES.forEach(function (entry) {
+          if (entry.wing === "right") {
+            extraRight.push(entry);
+          } else {
+            extraLeft.push(entry);
+          }
+        });
+        populate(listL, LEFT_WING_ITEMS.concat(extraLeft));
+        populate(listR, baseRight.concat(extraRight));
+      }
     }
 
     function openDrawer() {
+      loadSearchIndex();
       renderDirectory(searchIn.value);
       backdrop.hidden = false;
       mapBtn.setAttribute("aria-expanded", "true");
@@ -353,29 +390,27 @@
         closeDrawer();
       }
     });
+
     closeBtn.addEventListener("click", closeDrawer);
+
     backdrop.addEventListener("click", function (ev) {
       if (ev.target === backdrop) {
         closeDrawer();
       }
     });
+
     searchIn.addEventListener("input", function () {
       renderDirectory(searchIn.value);
     });
+
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && !backdrop.hidden) {
         closeDrawer();
       }
     });
 
-    var skipLink = document.querySelector(".skip-link");
-    if (skipLink && skipLink.parentNode === document.body) {
-      skipLink.insertAdjacentElement("afterend", backdrop);
-      skipLink.insertAdjacentElement("afterend", navBar);
-    } else {
-      document.body.insertBefore(backdrop, document.body.firstChild);
-      document.body.insertBefore(navBar, document.body.firstChild);
-    }
+    document.body.insertBefore(navBar, document.body.firstChild);
+    document.body.appendChild(backdrop);
   }
 
   if (document.readyState === "loading") {

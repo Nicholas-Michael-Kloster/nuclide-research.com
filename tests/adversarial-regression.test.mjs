@@ -3,59 +3,19 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
-const WORKER_PATH = path.join(REPO_ROOT, "workers", "stripe-checkout-worker.js");
 const CHROME_PATH = path.join(REPO_ROOT, "chrome.js");
 
-test("Worker POST /api/checkout/session rejects Object.prototype key SKUs with HTTP 400 without calling Stripe", async () => {
-  const mod = await import(pathToFileURL(WORKER_PATH).href);
-  const worker = mod.default || mod;
-  const origFetch = globalThis.fetch;
-  let upstreamCalls = 0;
-  globalThis.fetch = async () => {
-    upstreamCalls += 1;
-    return new Response(JSON.stringify({ id: "cs_unexpected" }), { status: 200 });
-  };
-  try {
-    const env = {
-      ALLOWED_ORIGIN: "https://nuclide-research.com",
-      STRIPE_SECRET_KEY: ["mock", "gateway", "key", "reg", "01"].join("_"),
-      STRIPE_PUBLISHABLE_KEY: ["pk", "test", "reg", "01"].join("_")
-    };
-    for (const weirdSku of ["__proto__", "constructor", "toString", "valueOf", "hasOwnProperty"]) {
-      const res = await worker.fetch(
-        new Request("https://worker.nuclide-research.com/api/checkout/session", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Origin: "https://nuclide-research.com"
-          },
-          body: JSON.stringify({
-            items: [{ sku: weirdSku, qty: 1 }],
-            return_url: "https://nuclide-research.com/shop/#checkout"
-          })
-        }),
-        env
-      );
-      assert.equal(res.status, 400, `Prototype key SKU "${weirdSku}" must return HTTP 400, got ${res.status}`);
-      const body = await res.json();
-      assert.equal(body.ok, false);
-    }
-    assert.equal(upstreamCalls, 0, "Stripe upstream must never be called for prototype-key SKUs");
-  } finally {
-    globalThis.fetch = origFetch;
-  }
-});
-
-test("chrome.js NuClideCart normalizeCartList does not pollute Object.prototype on __proto__/toString SKUs", () => {
+test("chrome.js NuClideKit normalizeKitList does not pollute Object.prototype on __proto__/constructor/toString codes", () => {
   const chromeCode = fs.readFileSync(CHROME_PATH, "utf8");
   const store = {
-    nuclide_shop_cart_v1: JSON.stringify([
-      { sku: "__proto__", name: "Proto", unit_price_cents: 100, qty: 1 },
-      { sku: "toString", name: "ToStr", unit_price_cents: 100, qty: 2 }
+    nuclide_research_kit_v5: JSON.stringify([
+      { code: "__proto__", title: "Proto", qty: 1 },
+      { code: "constructor", title: "Ctor", qty: 2 },
+      { code: "toString", title: "ToStr", qty: 3 }
     ])
   };
   const fakeDoc = {
@@ -90,7 +50,8 @@ test("chrome.js NuClideCart normalizeCartList does not pollute Object.prototype 
     location: { pathname: "/index.html", protocol: "file:" },
     localStorage: {
       getItem: (k) => (Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null),
-      setItem: (k, v) => { store[k] = String(v); }
+      setItem: (k, v) => { store[k] = String(v); },
+      removeItem: (k) => { delete store[k]; }
     },
     dispatchEvent: () => {},
     addEventListener: () => {},
@@ -103,8 +64,17 @@ test("chrome.js NuClideCart normalizeCartList does not pollute Object.prototype 
   const ctx = vm.createContext(fakeWin);
   vm.runInContext(chromeCode, ctx);
 
-  const items = ctx.NuClideCart.getItems();
-  const polluted = vm.runInContext("({}).qty !== undefined", ctx);
-  assert.equal(polluted, false, "Object.prototype.qty must never be polluted by __proto__ SKU in localStorage");
-  assert.equal(items.length, 2, "Prototype-named SKUs should be stored safely in null-prototype map");
+  const items = ctx.NuClideKit.getItems();
+  ctx.NuClideKit.pinArtifact({ code: "hasOwnProperty", title: "HOP", qty: 1 });
+  const afterItems = ctx.NuClideKit.getItems();
+
+  const polluted = vm.runInContext("({}).qty !== undefined || ({}).title !== undefined", ctx);
+  assert.equal(polluted, false, "Object.prototype must never be polluted by prototype-named artifact codes");
+  assert.equal(items.length, 3, "Initial prototype-named codes should be stored safely in null-prototype map");
+  assert.equal(afterItems.length, 4, "Pinned artifact should increment null-prototype map cleanly");
+});
+
+test("legacy payment worker and checkout adapter modules remain absent in pure open-research build", () => {
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "workers")), false, "workers/ directory must not exist");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "shop", "checkout-adapter.js")), false, "shop/checkout-adapter.js must not exist");
 });

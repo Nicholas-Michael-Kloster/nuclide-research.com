@@ -116,10 +116,10 @@
       },
       {
         "id": "tier-pro",
-        "badge": "FREE OPEN RELEASE · NO PRICE",
+        "badge": "OPEN RESEARCH SUITE · 37 ISAS",
         "name": "37-ISA Researcher Suite",
-        "price": "Free",
-        "cadence": "no price · optional patronage via woven patches",
+        "price": "Open Source",
+        "cadence": "deterministic offline static analysis · zero telemetry",
         "highlight": true,
         "features": [
           "Everything in Community across all 37 ISAs & runtimes at zero cost",
@@ -128,25 +128,25 @@
           "Cross-platform desktop workbench & signed GEM VDI replay",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "Support via Woven Patches",
-        "cta_href": "../shop/index.html#patches"
+        "cta_label": "Open Artifact Archive",
+        "cta_href": "../shop/index.html"
       },
       {
         "id": "tier-team",
         "badge": "FREE AIR-GAPPED DEFENSE",
         "name": "Unified Defense & Forensics",
-        "price": "Free",
-        "cadence": "no price · optional GitHub Sponsors patronage",
+        "price": "Open Source",
+        "cadence": "air-gapped DFIR & firmware verification",
         "highlight": false,
         "features": [
           "Open air-gapped deployment for engineering, DFIR & firmware teams",
           "Reproducible SHA-256 / SHA-384 verification & provenance packs",
           "10-module Unified Defensive Security Service (:8778) & Cerotto timeline",
           "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
-          "Voluntary patronage solely via Woven Patches & GitHub Sponsors"
+          "Chained SHA-256 / SHA-384 receipts & Cisco/Fortinet rule parity"
         ],
-        "cta_label": "GitHub Sponsors",
-        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+        "cta_label": "Reproducibility Guide",
+        "cta_href": "../support/index.html"
       }
     ]
   };

@@ -142,8 +142,8 @@
       sister: "Eliza",
       coord: [0, 1],
       ganglion_id: 5,
-      role: "Peripheral Ganglion 5: $0.00 Offline Brainstem Reflex & Rest/Sleep",
-      loop: "$0.00 deterministic brainstem reflex arc & REST_THROTTLED / SLEEP_CONSOLIDATION fallback",
+      role: "Peripheral Ganglion 5: 0-token Offline Brainstem Reflex & Rest/Sleep",
+      loop: "0-token deterministic brainstem reflex arc & REST_THROTTLED / SLEEP_CONSOLIDATION fallback",
       status: "OFFLINE_ZERO_USD_REFLEX_READY",
       confidence: "p = 0.910",
       reflex: "2.0 ms",
@@ -348,10 +348,10 @@
     },
     {
       tag: "9-Brain Nervous System & Ergo",
-      title: "9-Sister Honeycomb Nervous System, 2.0 ms Reflex & Ergo BYO / $0.00 Gate",
+      title: "9-Sister Honeycomb Nervous System, 2.0 ms Reflex & Ergo BYO / 0-token Gate",
       src: "../assets/plates/zoe-9brain-nervous-system.png",
       alt: "9-Sister hexagonal 9-brain topology, 2.0 ms withdrawal reflex trace, ZoeGyroscopeEngine MotionState trace, and circadian fatigue Ergo BYO gate",
-      caption: "Zoe (0,0) Dual-Hemisphere Central Brain + 8 Outer Sister Ganglia (C_K=0.998156, Brier 2.27e-17), 2.0 ms withdrawal reflex (< 10 ms), ZoeGyroscopeEngine parity, and Ergo 1.1T MoE / $0.00 offline arbitration."
+      caption: "Zoe (0,0) Dual-Hemisphere Central Brain + 8 Outer Sister Ganglia (C_K=0.998156, Brier 2.27e-17), 2.0 ms withdrawal reflex (< 10 ms), ZoeGyroscopeEngine parity, and Ergo 1.1T MoE / 0-token offline arbitration."
     }
   ];
 
@@ -1109,7 +1109,7 @@
     var cState = f >= 0.85 ? "SLEEP_CONSOLIDATION" : (f >= 0.70 ? "REST_THROTTLED" : "AWAKE_ACTIVE");
     var bw = cState === "SLEEP_CONSOLIDATION" ? "15% (0.15x Safe Posture)" : (cState === "REST_THROTTLED" ? "55% (0.55x Throttled)" : "100% (1.00x)");
     var mood = cState === "SLEEP_CONSOLIDATION" ? "SLEEP_MINT (#76EEA5)" : (cState === "REST_THROTTLED" ? "REST_TEAL (#18B8BF)" : "HIGH_COHERENCE_GOLD (#F8CC30)");
-    var elizaRoute = (cState !== "AWAKE_ACTIVE") ? "true (Eliza 0,1 + Sage -1,1 $0.00)" : "false (Full 9-Brain Active)";
+    var elizaRoute = (cState !== "AWAKE_ACTIVE") ? "true (Eliza 0,1 + Sage -1,1 0-token)" : "false (Full 9-Brain Active)";
 
     var set = function (id, val) { var n = document.getElementById(id); if (n) { n.textContent = val; } };
     set("simFatigueVal", f.toFixed(2));
@@ -1170,7 +1170,7 @@
       set("ergoTierOut", "ergo_byo_blocked");
       set("ergoReasonOut", reason);
       set("ergoKevlarOut", "TRUE (fail_closed=True)");
-      set("ergoCostOut", "0 calls · $0.00");
+      set("ergoCostOut", "0 calls · 0-token");
       set("ergoSummaryOut", "Blocked fail-closed by Kevlar CDR before any outbound request or token expenditure; SHA-384 refusal receipt sealed.");
     } else if (byo && sleep) {
       set("ergoTierOut", "ergo_byo (Amazon-FMR/Ergo 1.1T MoE)");
@@ -1182,8 +1182,8 @@
       set("ergoTierOut", "offline_default");
       set("ergoReasonOut", reason);
       set("ergoKevlarOut", "false (clean local envelope)");
-      set("ergoCostOut", "0 calls · $0.00");
-      set("ergoSummaryOut", "Completed locally at $0.00 via Eliza (0, 1) + Sage (-1, 1) with Kloster A_tau(p) calibration and SHA-384 provenance receipt.");
+      set("ergoCostOut", "0 calls · 0-token");
+      set("ergoSummaryOut", "Completed locally at 0-token via Eliza (0, 1) + Sage (-1, 1) with Kloster A_tau(p) calibration and SHA-384 provenance receipt.");
     }
   }
 

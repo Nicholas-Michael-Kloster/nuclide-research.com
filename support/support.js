@@ -1,153 +1,124 @@
 /* ==========================================================================
-   nuclide-research.com/support - Voluntary GitHub Sponsors & Patch Patronage
-   100% Vanilla JS | Strict CSP 'self' (Zero inline styles/handlers, No fixed prices)
+   nuclide-research.com/support/support.js
+   Open Collaboration, Reproducibility & Citation Controller (Pure Open Research)
    ========================================================================== */
 (function () {
   "use strict";
 
-  var TIERS = {
-    monthly: [
+  var COLLAB_CARDS = {
+    verify: [
       {
-        price: "Open Monthly",
-        title: "Open-Science Supporter",
-        perk: "Choose any voluntary monthly contribution on GitHub Sponsors (0% fee) to sustain Browser Crypto Lab, Zero-Knowledge Vault & 9-Sisters Atelier."
+        tag: "SYMPY + PYTEST (10/10)",
+        title: "Verify Theorems 1-21 & Kloster Master Equation",
+        desc: "Run pytest on zoe-cellgemma-mech/tests/test_cellgemma_mech_partner.py to symbolically verify Fubini collapse, Duhamel-Ito propagators, MacKay probit limits, BCE conservation, and 98.8M x min-cuts.",
+        href: "https://github.com/Nicholas-Michael-Kloster/Zoe",
+        cta: "Inspect Zoe Monorepo"
       },
       {
-        price: "Wearable CAD Patron",
-        title: "Maison Zoe Open CAD Patron",
-        perk: "Sustains free multi-object .3MF/.STL/.SCAD releases across sculpted body parts, stabilizer rings, Oris-15 lip piercings & Auris earrings."
+        tag: "ISO 10303-21 + 2-MANIFOLD",
+        title: "Reproduce Maison Zoe Carbon v5.0 3D/4D CAD",
+        desc: "Every .STL, .3MF, .STEP, .SCAD, and .GLB assembly across all 19 wearable specimens passes Euler-Poincare watertight 2-manifold verification with 0 boundary edges.",
+        href: "../couture/index.html",
+        cta: "Open 19-Piece CAD Studio"
       },
       {
-        price: "Woven Patch Patron",
-        title: "Zoe Woven Patch Supporter",
-        perk: "Funds open-hardware prototyping & speech/hearing assistive testing. Pairs with our merrowed-edge 3.5\" Woven Atelier Patches."
+        tag: "SHA-384 BINARY MERKLE",
+        title: "Verify Website & Vault Cryptographic Provenance",
+        desc: "Execute the in-browser SHA-384 Binary Merkle Root verifier on /vault/ to confirm every HTML, JS, CSS, PDF, and CAD asset matches integrity.json bit-for-bit.",
+        href: "../vault/index.html",
+        cta: "Run Merkle Integrity Check"
       },
       {
-        price: "OS & Mobile Patron",
-        title: "Sovereign OS & Mobile Supporter",
-        perk: "Sustains Desktop UEFI OS builds, Android/Apple Fine-Press Folio releases, and local on-device Qwen2.5 / ML Kit verification."
-      },
-      {
-        price: "Defense & PQC Patron",
-        title: "Ablation & CryptoGate Supporter",
-        perk: "Sustains 37-ISA defensive reverse engineering, Kevlar MCP CDR firewall rules, and pure-stdlib CNSA 2.0 CBOM verifiers."
-      },
-      {
-        price: "Lab Stewardship",
-        title: "Open Research Lab Sponsor",
-        perk: "Sustains full-time independent open science so every CAD package, research paper, and software tool stays 100% free for everyone."
+        tag: "CNSA 2.0 + ZERO-BLUFF",
+        title: "Run NuClide CryptoGate & Paired Negative Controls",
+        desc: "Audit repositories offline with pure-Python stdlib nuclide-cryptogate (140/140 pytest) to emit CycloneDX 1.5 CBOM and SARIF 2.1.0 reports.",
+        href: "../audit/index.html",
+        cta: "Open CryptoGate Lab"
       }
     ],
-    onetime: [
+    cite: [
       {
-        price: "Custom Donation",
-        title: "Any One-Time Contribution",
-        perk: "Donate any custom one-time amount on GitHub Sponsors with 0% platform fees to fuel open verification suites & public research tools."
+        tag: "MASTER FORMULATION (2026)",
+        title: "Citing The Nicholas Michael Kloster Equation (Theorem 21)",
+        desc: "Kloster, N. M. (2026). The Nicholas Michael Kloster Equation: Unified Pan-CNS Master Formulation (Theorem 21). NuClide Research.",
+        href: "../partner/downloads/NICHOLAS_MICHAEL_KLOSTER_EQUATION.pdf",
+        cta: "Download Treatise (.PDF)"
       },
       {
-        price: "1 Woven Patch",
-        title: "Single 3.5\" Woven Atelier Patch",
-        perk: "Support open science by picking up the 1984 Bauhaus GEM, Skyward GEM Kite, or Neurogarden Rose 3.5-inch merrowed-edge woven patch."
+        tag: "AUTONOMY EQUATION (MARCH 2026)",
+        title: "Citing Operational Metacognition & Anthropic Claude Co-Exploration",
+        desc: "Kloster, N. M. (2026). Operational Metacognition, Accessible Volume A_tau(p), and Spectral Filtration (originated March 6, 2026 with assistance from Anthropic Claude). NuClide Research.",
+        href: "../partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf",
+        cta: "Download Compendium (.PDF)"
       },
       {
-        price: "3-Patch Set",
-        title: "Complete 3-Patch Woven Atelier Set",
-        perk: "All three 3.5-inch woven atelier patches (Bauhaus, Skyward Kite & Neurogarden Rose) directly funding free CAD & software."
+        tag: "CELLGEMMA + TEMPORAL SSM",
+        title: "Citing CellGemma, TikTok/YouTube Sequence Isomorphism & MechGemma",
+        desc: "Kloster, N. M. (2026). Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics for CellGemma (Theorems 19-20), grounded in Google DeepMind CellGemma & Li and Dai (2006).",
+        href: "../partner/downloads/TEMPORAL_RECEPTOR_ENGAGEMENT_CELLGEMMA.pdf",
+        cta: "Download Paper (.PDF)"
       },
       {
-        price: "CAD & Bench Gift",
-        title: " biocompatible Ti-6Al-4V Test Stock",
-        perk: "Helps fund ASTM F136 titanium labret/earring test coupons, acoustic couplers, and smart-glasses magnetometer calibration rigs."
-      },
-      {
-        price: "Compute Gift",
-        title: "Local Open-Weight & Audio Bench",
-        perk: "Supports offline open-weight speech/translation models and BLE 5.3 LE Audio latency benches for hard-of-hearing accessibility."
-      },
-      {
-        price: "Archival Gift",
-        title: "Zero-CDN Hosting & Provenance Storage",
-        perk: "Covers domain stewardship, offline SSD archival mirrors, and SHA-384 Merkle provenance infrastructure."
-      },
-      {
-        price: "Accessibility Gift",
-        title: "Speech-Motor & Hearing-Assist Research",
-        perk: "Supports open non-clinical L2 pronunciation coaching and orbicularis-oris myofunctional physical-therapy prototyping."
-      },
-      {
-        price: "Open-Science Grant",
-        title: "Institutional & Foundation Grant",
-        perk: "Supports public-good defensive security, post-quantum readiness, and 100% free open-hardware biomechanics."
+        tag: "GLOBAL ECOSYSTEM CREDITS",
+        title: "Acknowledging Partner Models & Open Science",
+        desc: "Credits Anthropic Claude, Google DeepMind, YouTube AI, TikTok Monolith, O'Reilly Media AI, Cisco AI, Fortinet AI, Amazon Ergo, Yale C2S-Scale, CMU Robotics, and 10 leading universities.",
+        href: "../partner/index.html#acknowledgments",
+        cta: "View Full Acknowledgments"
       }
     ]
   };
 
-  var SPONSORS_URL = "https://github.com/sponsors/Nicholas-Michael-Kloster";
-
-  function buildTierCard(t) {
-    var card = document.createElement("article");
-    card.className = "support-tier-card";
-
-    var top = document.createElement("div");
-    var priceEl = document.createElement("div");
-    priceEl.className = "support-tier-price";
-    priceEl.textContent = t.price;
-
-    var titleEl = document.createElement("div");
-    titleEl.className = "support-tier-title";
-    titleEl.textContent = t.title.trim();
-
-    var perkEl = document.createElement("p");
-    perkEl.className = "support-tier-perk";
-    perkEl.textContent = t.perk;
-
-    top.appendChild(priceEl);
-    top.appendChild(titleEl);
-    top.appendChild(perkEl);
-
-    var cta = document.createElement("a");
-    cta.className = "btn btn-teal-folio support-tier-cta";
-    cta.href = SPONSORS_URL;
-    cta.target = "_blank";
-    cta.rel = "noopener noreferrer";
-    cta.textContent = "Sponsor on GitHub \u2192";
-
-    card.appendChild(top);
-    card.appendChild(cta);
-    return card;
-  }
-
-  function showTiers(kind) {
-    var monthlyBtn = document.getElementById("tabMonthly");
-    var onetimeBtn = document.getElementById("tabOnetime");
-    if (monthlyBtn) {
-      var mActive = kind === "monthly";
-      monthlyBtn.classList.toggle("is-active", mActive);
-      monthlyBtn.setAttribute("aria-selected", mActive ? "true" : "false");
-    }
-    if (onetimeBtn) {
-      var oActive = kind === "onetime";
-      onetimeBtn.classList.toggle("is-active", oActive);
-      onetimeBtn.setAttribute("aria-selected", oActive ? "true" : "false");
-    }
-
-    var grid = document.getElementById("tierGrid");
-    if (!grid) { return; }
+  function renderCards(tab) {
+    var grid = document.getElementById("collabGrid");
+    if (!grid) return;
     grid.textContent = "";
-    var frag = document.createDocumentFragment();
-    (TIERS[kind] || TIERS.monthly).forEach(function (t) {
-      frag.appendChild(buildTierCard(t));
+    var list = COLLAB_CARDS[tab] || COLLAB_CARDS.verify;
+    list.forEach(function (c) {
+      var card = document.createElement("article");
+      card.className = "support-tier-card";
+      var top = document.createElement("div");
+
+      var tagEl = document.createElement("div");
+      tagEl.className = "support-tier-price";
+      tagEl.textContent = c.tag;
+
+      var titleEl = document.createElement("div");
+      titleEl.className = "support-tier-title";
+      titleEl.textContent = c.title;
+
+      var descEl = document.createElement("p");
+      descEl.className = "support-tier-perk";
+      descEl.textContent = c.desc;
+
+      top.appendChild(tagEl);
+      top.appendChild(titleEl);
+      top.appendChild(descEl);
+
+      var a = document.createElement("a");
+      a.className = "btn btn-teal-folio support-tier-cta";
+      a.href = c.href;
+      if (c.href.indexOf("https://") === 0) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      a.textContent = c.cta + " \u2192";
+
+      card.appendChild(top);
+      card.appendChild(a);
+      grid.appendChild(card);
     });
-    grid.appendChild(frag);
   }
 
   function init() {
-    document.querySelectorAll("[data-tier-tab]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        showTiers(btn.getAttribute("data-tier-tab"));
+    var btns = document.querySelectorAll("[data-collab-tab]");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.classList.remove("is-active"); });
+        b.classList.add("is-active");
+        renderCards(b.getAttribute("data-collab-tab") || "verify");
       });
     });
-    showTiers("monthly");
+    renderCards("verify");
   }
 
   if (document.readyState === "loading") {
@@ -155,4 +126,4 @@
   } else {
     init();
   }
-}());
+})();

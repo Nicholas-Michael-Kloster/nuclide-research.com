@@ -1499,9 +1499,9 @@ h3 {
 .release-main p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
 
 /* ==========================================================================
-   CHAPTER VI: PATRONAGE FOLIO & CONSTITUTIONAL COLOPHON
+   CHAPTER VI: COLLABORATION FOLIO & CONSTITUTIONAL COLOPHON
    ========================================================================== */
-.patronage-folio {
+.collabfolio-folio {
   position: relative;
   text-align: center;
   padding: 40px 36px;
@@ -1511,33 +1511,33 @@ h3 {
   box-shadow: var(--shadow-folio), inset 0 0 0 6px var(--bg-card), inset 0 0 0 7px var(--rule-ruby);
   margin-bottom: 28px;
 }
-.patronage-lead {
+.collabfolio-lead {
   max-width: 66ch;
   margin: 4px auto 0;
   font-size: 0.96rem;
   color: var(--ink-soft);
 }
-.patronage-pillars {
+.collabfolio-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin: 26px 0 8px;
   text-align: center;
 }
-.patronage-pillars > div {
+.collabfolio-pillars > div {
   padding: 16px;
   border-radius: 10px;
   background: var(--bg-page);
   border: 1px solid var(--rule-soft);
 }
-.patronage-pillars strong {
+.collabfolio-pillars strong {
   display: block;
   font-family: var(--font-serif);
   font-size: 1rem;
   color: var(--ruby);
   margin-bottom: 5px;
 }
-.patronage-pillars span { font-size: 0.84rem; color: var(--ink-soft); }
+.collabfolio-pillars span { font-size: 0.84rem; color: var(--ink-soft); }
 
 .colophon-card {
   text-align: center;
@@ -1710,7 +1710,7 @@ h3 {
   .book-spread { grid-template-columns: 1fr; padding: 18px; }
   .spread-gutter { display: none; }
   .honeycomb-plate { padding: 16px; }
-  .honeycomb-shell, .pillars-compact-grid, .tiers-3, .patronage-pillars, .colophon-notes { grid-template-columns: 1fr; }
+  .honeycomb-shell, .pillars-compact-grid, .tiers-3, .collabfolio-pillars, .colophon-notes { grid-template-columns: 1fr; }
   .release-row { grid-template-columns: 1fr; gap: 8px; }
 }
 
@@ -1719,7 +1719,7 @@ h3 {
   .bento-grid, .gallery-grid, .hubs-grid, .capability-grid, .tiers-4, .insp-grid { grid-template-columns: 1fr; }
   .hero-cta-sym { flex-direction: column; }
   .hero-cta-sym .btn { width: 100%; }
-  .patronage-folio { padding: 28px 18px; }
+  .collabfolio-folio { padding: 28px 18px; }
   .chat-msg { max-width: 94%; }
   .chat-composer { margin: 6px 14px 14px; }
 }
@@ -2125,7 +2125,7 @@ body[data-theme="nocturnal"] .seg-btn.is-active {
    PERSISTENT SLIDE-OUT CART DRAWER
    ========================================================================== */
 .cart-drawer-backdrop,
-#cartDrawerBackdrop {
+#kitDrawerUnused {
   position: fixed;
   inset: 0;
   z-index: 260;
@@ -2136,11 +2136,11 @@ body[data-theme="nocturnal"] .seg-btn.is-active {
   transition: opacity 0.2s ease;
 }
 .cart-drawer-backdrop.is-open,
-#cartDrawerBackdrop.is-open {
+#kitDrawerUnused.is-open {
   opacity: 1;
 }
 .cart-drawer-backdrop[hidden],
-#cartDrawerBackdrop[hidden] {
+#kitDrawerUnused[hidden] {
   display: none;
 }
 
@@ -2375,12 +2375,12 @@ body[data-theme="nocturnal"] .seg-btn.is-active {
   flex-direction: column;
   gap: 8px;
 }
-.cart-checkout-btn,
+.kit-action-btn,
 .cart-clear-btn {
   width: 100%;
 }
 .cart-clear-btn:disabled,
-.cart-checkout-btn:disabled {
+.kit-action-btn:disabled {
   opacity: 0.48;
   cursor: not-allowed;
   transform: none;

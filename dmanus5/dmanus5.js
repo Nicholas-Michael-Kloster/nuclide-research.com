@@ -165,7 +165,7 @@
   // =========================================================================
   // DIRECT FREE OPEN CAD ACCESS
   // =========================================================================
-  document.querySelectorAll(".buy-dmanus5-btn").forEach(btn => {
+  document.querySelectorAll(".open-dmanus5-cad-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       window.location.href = "../couture/index.html#printable-vault";
     });
