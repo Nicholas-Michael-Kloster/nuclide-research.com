@@ -821,6 +821,30 @@
       "url": "#talk-to-zoe"
     },
     {
+      "id": "morphogenesis",
+      "category": "morphogenesis",
+      "title": "Zoe 4D CAD Morphogenesis & Body-to-Mind Creative Intelligence",
+      "repo": "Nicholas-Michael-Kloster/Zoe (zoe-morphogenesis/)",
+      "commit": "13854082",
+      "status": "7/7 Watertight Parts · 6/6 Closed-Loop PASS",
+      "summary": "Self-developing 3D/4D programmable auxetic-tensegrity somatic CAD anchored read-only to Dorothy MNI152 stereotaxic bounds (120,320 total / 81,924 cortex vertices) and paired with an RK4 Body-to-Mind sensorimotor governor (Kloster A_tau(p), Theorem 13 stopping, Theorem 15 3-chair consensus) across 8 open CAD/robotics formats (.STL, .3MF, .OBJ, .SCAD, .DXF, .URDF, MuJoCo .XML, optional CadQuery .STEP recipe).",
+      "metrics": [
+        {
+          "label": "4D Watertight CAD & SymPy",
+          "value": "7/7 parts (7,364 tris, 3,758 verts, 0.595349 kg Stage 3) + Q*P=0 (q_s/q_c=-1.5) & nu_yx(theta) in [-0.7652, -0.4410]"
+        },
+        {
+          "label": "Body-to-Mind Sensorimotor",
+          "value": "6/6 PASS (gentle touch 1.605 N, 16.36% impact atten, 0.0 N safe limp vs 103.54 N stiff overshoot, 0 null alarms)"
+        },
+        {
+          "label": "Open Literature & CNSA 2.0",
+          "value": "12/12 public refs (arXiv/PubMed/MuJoCo/OpenSCAD/Linda Hall/O'Reilly) + SHA-384 / SHA3-384 sealed"
+        }
+      ],
+      "url": "./morphogenesis/index.html"
+    },
+    {
       "id": "unified-defense-pillar",
       "category": "defense",
       "title": "Unified Defensive Security Service (zoe defense · :8778)",
@@ -991,6 +1015,28 @@
   ],
   "plates": [
     {
+      "id": "plate-morphogenesis-4d",
+      "category": "observatory-os",
+      "title": "Zoe 4D Somatic Morphogenesis & Auxetic Lattice (Stages 0..3)",
+      "tag": "4D CAD Morphogenesis",
+      "src": "./assets/plates/zoe-morphogenesis-4d-lattice.png",
+      "alt": "4D morphogenesis progression across stages 0 to 3, 6-strut tensegrity equilibrium, auxetic negative Poisson curve, and 7-part watertight assembly",
+      "caption": "Stages 0..3 growth (20,143.5 to 531,168.8 mm^3), 6-strut tensegrity Q*P=0 (q_s/q_c=-1.5), and programmable auxetic Poisson ratio nu_yx(theta) in [-0.7652, -0.4410].",
+      "pixelated": false,
+      "url": "./morphogenesis/index.html"
+    },
+    {
+      "id": "plate-body-to-mind",
+      "category": "observatory-os",
+      "title": "Body-to-Mind Sensorimotor Regulation & Negative Controls",
+      "tag": "Body-to-Mind Loop",
+      "src": "./assets/plates/zoe-body-to-mind-loop.png",
+      "alt": "Closed-loop sensorimotor gentle-touch tracking, tensegrity impact attenuation, Theorem 15 coherence abstention under sensor fault, and SymPy scorecard",
+      "caption": "6/6 RK4 closed-loop scenarios (dt=2 ms, 1,000 steps): gentle-touch steady 1.605 N, 16.36% impact attenuation, 0.0 N safe limp vs 103.54 N stiff overshoot, and 0 null false alarms.",
+      "pixelated": false,
+      "url": "./morphogenesis/index.html#sensorimotor"
+    },
+    {
       "id": "plate-ablation-gem",
       "category": "observatory-os",
       "title": "Ablation x Zoe v2.96.0 Live GEM Lab Desktop & Spatial IR",
@@ -1090,6 +1136,12 @@
       "tag": "Interactive Atelier"
     },
     {
+      "title": "4D CAD Morphogenesis & Body-to-Mind Studio",
+      "subtitle": "Interactive Auxetic-Tensegrity 4D Inspector, 8 Open CAD/URDF/MuJoCo Formats, Dorothy MNI152 Anchor & 6/6 Closed-Loop Scenarios",
+      "url": "./morphogenesis/index.html",
+      "tag": "4D CAD Studio"
+    },
+    {
       "title": "NuClide Browser Crypto Lab",
       "subtitle": "6-Lab Client-Side ECB, CTR, LCG BigInt, NCG-001..NCG-015 CBOM, SHA-512 Length Extension & 10-Primitive Bench",
       "url": "./crypto-lab/index.html",
@@ -1097,7 +1149,7 @@
     },
     {
       "title": "Zero-Knowledge Vault",
-      "subtitle": "Client-Side PBKDF2-HMAC-SHA-384 + AES-256-GCM Vault, Dual SHA-384 Receipts & Live 65-File SHA-384 Merkle Verifier",
+      "subtitle": "Client-Side PBKDF2-HMAC-SHA-384 + AES-256-GCM Vault, Dual SHA-384 Receipts & Live 74-File SHA-384 Merkle Verifier",
       "url": "./vault/index.html",
       "tag": "SHA-384 Vault"
     },
@@ -1139,6 +1191,16 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "title": "Zoe 3D/4D CAD Morphogenesis & Body-to-Mind Creative Intelligence (zoe-morphogenesis/v1)",
+      "category": "4D CAD & Biomechanics",
+      "repo": "Nicholas-Michael-Kloster/Zoe (zoe-morphogenesis/)",
+      "commit": "13854082",
+      "council": "Lead: Tetra (1,0) | Support: Zoe (0,0) | Verifier: Mono (2,-1) | Calibration: Sage (-1,1)",
+      "summary": "Shipped zoe-morphogenesis/v1 (Zoe.git main @ 13854082): 7/7 watertight manifold CAD parts (7,364 triangles, 3,758 vertices, Stage 3 volume 531,168.7683 mm^3, surface area 165,016.5119 mm^2, mass 0.595349 kg), SymPy symbolic proofs (6-strut tensegrity Q*P=0 at q_s/q_c=-1.5, auxetic nu_yx(theta) in [-0.765206, -0.441027], FD max err 1.5458e-11 < 1e-10), Dorothy MNI152 read-only cranial anchor (120,320 total / 81,924 cortex vertices, span [137.006, 174.335, 128.433] mm), 8 open CAD/robotics exports (.STL, .3MF, .OBJ/.MTL, .SCAD, .DXF, 7-link .URDF, 5-actuator/5-sensor MuJoCo .XML, optional CadQuery .STEP recipe), 6/6 RK4 closed-loop Body-to-Mind scenarios (gentle-touch steady 1.60525 N, developmental growth RMSE 0.039241 rad, 16.3611% tensegrity impact attenuation, 0.0 N safe limp abstention vs 103.536425 N stiff baseline overshoot, workspace limit abstention without collision, 0 null false alarms, Theorem 15 Brier residual < 3.5e-16), and 12/12 validated public literature references (arXiv, PubMed/PMC, DeepMind MuJoCo, OpenSCAD/CadQuery, Linda Hall Library, O'Reilly catalog) sealed with CNSA 2.0 SHA-384 (3d80ab68...) and SHA3-384 (34804705...). Ported interactive studio to /morphogenesis/ (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0, cloud_tokens_used=0).",
+      "url": "./morphogenesis/index.html"
+    },
     {
       "date": "2026-12-03",
       "title": "Zoe Anatomia Vitruviana 4D (fff4f809): 4-Layer Renaissance Humanoid CAD/GLB/STL/Blender Builder & Zero-CDN WebGL2 Studio",
