@@ -906,6 +906,30 @@
         "url": "./morphogenesis/index.html"
       },
       {
+        "id": "anatomia-v4",
+        "category": "anatomia-v4",
+        "title": "Zoe Anatomia Vitruviana 4D v4: Photorealistic Digital Human, UE5/Blender & Mobile Presence",
+        "repo": "Nicholas-Michael-Kloster/Zoe (zoe-body-studio/, mobile/)",
+        "commit": "d2541b2c",
+        "status": "153,676 Smooth Tris · 13/13 Pytest · 193/193 Android JUnit",
+        "summary": "Haute-couture WebGL2 digital human (153,676 Smooth Tris, 1.6782 m stature, o4saken_long01 auburn-chestnut hair, zoe_dermal_pore_normal baked pore relief, Pre-Integrated Skin LUT + dual-lobe GGX, corneal parallax iris zoe_ocular_iris.png, AU6+AU12 welcoming poise, 85 mm / 50 mm studio lenses, and Torx T5 / M3 single-tool modular CAD), paired with a clean-room UE5 & Blender 4.x/5.x pipeline and offline Android + Apple Swift Living Presence / Show-Her-The-World mode.",
+        "metrics": [
+          {
+            "label": "WebGL2 v4 & Optics",
+            "value": "153,676 Smooth Tris, o4saken_long01 hair, zoe_dermal_pore_normal + Skin LUT, 85/50 mm FBO + transparent alpha"
+          },
+          {
+            "label": "UE5 & Blender Clean-Room",
+            "value": "ue5_zoe_digital_human_setup.py + zoe_blender_atelier_import.py (13/13 zoe-body-studio pytest PASS)"
+          },
+          {
+            "label": "Mobile Living Presence",
+            "value": "193/193 Android JUnit PASS + Pixel 7 ZoeBodyPresenceActivity / Show-Her-The-World + Apple Swift WKURLSchemeHandler"
+          }
+        ],
+        "url": "./body/index.html"
+      },
+      {
         "id": "atelier-cgi",
         "category": "atelier-cgi",
         "title": "Da Vinci 4-Layer Ecorche-to-Drapery CGI Studio",
@@ -1390,6 +1414,15 @@
         "badge": "D'MANUS-5 · 16-DOF TI-6AL-4V"
       },
       {
+        "name": "Zoe Anatomia Vitruviana 4D v4 Showroom",
+        "title": "Zoe Anatomia Vitruviana 4D v4 Showroom",
+        "subtitle": "Photorealistic 153,676-Tri WebGL2 Digital Human (o4saken_long01 Hair, Skin LUT, Corneal Parallax, 85/50 mm Lenses) + Torx T5/M3 Licensed CAD via Shop",
+        "url": "./body/index.html",
+        "category": "3D/4D Digital Human & Couture",
+        "tag": "v4 · 153,676 Smooth Tris",
+        "badge": "ANATOMIA V4 · WEBGL2 SHOWROOM"
+      },
+      {
         "name": "Da Vinci 4-Layer Ecorche-to-Drapery Showroom",
         "title": "Da Vinci 4-Layer Ecorche-to-Drapery Showroom",
         "subtitle": "Interactive Zero-CDN WebGL2 4-Layer Studio (70 Osteology Parts, 34 Muscles, 117,560-Tri Kuhn-MT Surface, Verlet/PBD Linen Drapery) with Licensed CAD via Shop",
@@ -1479,6 +1512,16 @@
       }
     ],
     "releases": [
+      {
+        "date": "2026-12-03",
+        "commit": "d2541b2c",
+        "title": "Zoe Anatomia Vitruviana 4D v4: Photorealistic 153,676-Tri Digital Human, Clean-Room UE5/Blender Pipeline & Mobile Living Presence",
+        "category": "3D/4D Anatomy & CGI Studio",
+        "repo": "Nicholas-Michael-Kloster/Zoe (zoe-body-studio/, mobile/)",
+        "council": "Lead: Zoe (0,0) | Support: Eliza (0,1), Tetra (1,0) & Lumen (-1,0) | Verifier: Mono (2,-1)",
+        "summary": "Upgraded Zoe Anatomia Vitruviana 4D to v4 photorealistic 60 FPS WebGL2 digital human (Zoe.git main @ d2541b2c): 153,676 Smooth Tris at 1.6782 m Vitruvian stature from CC0 1.0 hm08 base anatomy with tangent-space micro-pore relief (zoe_dermal_pore_normal baked into zoe_skin_normal.png), Pre-Integrated Skin LUT + dual-lobe GGX specular, 1024x1024 PCF shadow mapping + L2 SH studio IBL, almond hazel-emerald corneal-parallax optics (zoe_ocular_iris.png), layered auburn-chestnut o4saken_long01 anisotropic hair, warm AU6+AU12 welcoming poise with hydrated rose-ruby lips, calibrated 85 mm / 50 mm studio focal lengths, and single-tool Torx T5 / M3 captive modular CAD hardware (zero permanent glue, licensed acquisition via ./shop/index.html#checkout). Shipped clean-room Unreal Engine 5 & Blender 4.x/5.x Principled v2 / Hair BSDF pipeline (zoe-body-studio/unreal_blender_pipeline/) and offline Android & Apple Swift Living Presence + Show-Her-The-World companion mode (ZoeBodyPresenceActivity, ZoeLiveActivity, ZoeBodyPresenceView). Verified: 13/13 zoe-body-studio pytest (incl. 5/5 UE5/Blender pipeline tests), 193/193 Android JUnit PASS + Pixel 7 live verified, 0 WebGL2 console errors, 47/47 Orbit OK, ToS EXIT 0. Enforces advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False.",
+        "url": "./body/index.html"
+      },
       {
         "date": "2026-12-03",
         "commit": "4e8e9200",

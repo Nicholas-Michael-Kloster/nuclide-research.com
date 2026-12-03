@@ -3,9 +3,9 @@
   "policy": "Auditable provenance allowlist for nuclide-research.com static portal. Zero real secrets, zero active exploit payloads, zero third-party DMCA binaries.",
   "allowlist": [
     {
-      "path": "body/assets/zoe_anatomia_v3.bin",
+      "path": "body/assets/zoe_anatomia_v4.bin",
       "category": "binaries",
-      "reason": "Self-authored 67,776-tri WebGL2 3D geometry buffer for Zoe Anatomia Vitruviana 4D v3 with SHA-384 Merkle provenance in integrity.json (not a third-party DMCA binary)."
+      "reason": "Self-authored 153,676-tri WebGL2 3D geometry buffer for Zoe Anatomia Vitruviana 4D v4 with SHA-384 Merkle provenance in integrity.json (not a third-party DMCA binary)."
     }
   ]
 }
