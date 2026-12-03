@@ -12,7 +12,7 @@
       id: "Zoe Constitution & Safety Net",
       badge: "7 CONSTITUTIONAL FLAGS",
       title: "Zoe Stability, Ethics & BYO-Agent Containment",
-      desc: "Personification of stability and security: NFKD homoglyph firewall, untrusted binary fencing, outbound DLP redaction, loopback SSRF guards, SHA-384 Merkle receipt chains, explicit BYO-agent own-risk notice, and all 7 non-clinical constitutional invariants.",
+      desc: "Personification of stability and security across 8,810 tracked files and 89 verification scripts: NFKD homoglyph firewall, untrusted binary fencing, outbound DLP redaction, loopback SSRF guards, SHA-384 Merkle receipt chains, BYO-agent own-risk notice, and all 7 constitutional invariants.",
       href: "../index.html#zoe-frontier",
       cta: "Inspect Zoe Safety Net"
     },
@@ -55,18 +55,18 @@
     {
       cat: "zoe",
       id: "CellGemma, Dorothy 3D & Fieldglass",
-      badge: "NON-CLINICAL",
+      badge: "NON-CLINICAL · 386/386 NEURO",
       title: "Bio-Computational & Neurological Research Observatories",
-      desc: "Advisory-only computational research benches: 9-tab neuro_suite (403 tests), Dorothy 3D Human Brain Observatory (47/47 seals), CellGemma / MechGemma receptor signaling, and Fieldglass 31-specimen catalog.",
+      desc: "Advisory-only computational research benches: 386/386 neuro checks across 9-tab neuro_suite (403 tests), Dorothy 3D Human Brain Observatory (47/47 seals), CellGemma / MechGemma receptor signaling, 149/149 Kevlar CDR, and Fieldglass 31-specimen catalog.",
       href: "../research/index.html",
       cta: "Inspect 17 Proof Contracts"
     },
     {
       cat: "math",
-      id: "Autonomy A(S) & 21 Theorems",
+      id: "Autonomy A(S), A_tau(p) & 21 Theorems",
       badge: "MODEL TRAINING METRICS",
-      title: "Kloster Autonomy Equation A(S), A_tau(p) & K_NMK(phi; t)",
-      desc: "Originated March 6, 2026 (submitted to Anthropic) and formalized with 21 SymPy-proved theorems for Model Training evaluation: differentiable constraint-margin measurement, drift detection, trajectory monitoring, Theorem 15 abstention arbitration, and 17 SHA-256 contracts.",
+      title: "Kloster Autonomy Equation A(S), A_tau(p) & Theorem 15 Council",
+      desc: "Originated March 6, 2026 in exploration with Anthropic Claude and formalized across 21 SymPy-proved theorems (98.7% A(S) seal): A_tau(p) cuts live Qwen2.5-0.5B error from 56.7% to 30.0% at 50% coverage (0/200 null false alarms), paired with 9-Sister Theorem 15 Brier diversity and 17 SHA-256 contracts.",
       href: "../partner/index.html",
       cta: "Open 21 Theorems & Papers"
     },

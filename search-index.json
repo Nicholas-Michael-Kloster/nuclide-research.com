@@ -1,9 +1,153 @@
 {
   "contract": "nuclide.search_index.v8",
-  "generated_at": "2026-12-03T18:30:00Z",
+  "generated_at": "2026-12-03T19:30:00Z",
   "html_page_count": 18,
-  "entry_count": 128,
+  "entry_count": 146,
   "entries": [
+    {
+      "wing": "right",
+      "title": "19 Sealed Decks (178 Slides), 18 Papers and the 456-Visual Archive",
+      "sub": "Anthology Volumes I to VI, Decks 01 to 13, 18 original PDFs, 18 research monographs and 3 arXiv packages",
+      "badge": "LIBRARY",
+      "href": "index.html#zoe-repo-atlas",
+      "keywords": "decks slides anthology papers monograph arxiv visual archive chronicle library zoe repository",
+      "section": "Zoe Library"
+    },
+    {
+      "wing": "left",
+      "title": "The Zoe and Ablation Epicurean: 22 Receipts, 5 Mother Stocks and 5 Bills of Fare",
+      "sub": "A creative cookbook in the spirit of an 1894 kitchen classic covering proofs, reverse engineering, voice, brain, retro desktops and cryptanalysis",
+      "badge": "COOKBOOK",
+      "href": "index.html#zoe-docs-hub",
+      "keywords": "cookbook epicurean receipts mother stocks bills of fare brigade ranhofer zoe ablation recipes",
+      "section": "Zoe Cookbook"
+    },
+    {
+      "wing": "right",
+      "title": "Fieldglass Observatory (31 Specimens) and 10 Frontier Hubs",
+      "sub": "Phone-to-telemetry field instrument with archival SVG plates, Braille broadsides and ten frontier interactive hubs",
+      "badge": "FIELDGLASS",
+      "href": "research/index.html",
+      "keywords": "fieldglass specimens frontier hubs cinema creative 6pack textiles acoustic binocular gentle arm stride jewelry",
+      "section": "Zoe Fieldglass"
+    },
+    {
+      "wing": "right",
+      "title": "Zoe Voice, Chladni Cymatics, Artline Studios and Observatory Odyssey",
+      "sub": "44-segment vocal anatomy, three-part sand-plate harmonies, 3:06 pure-DSP score, Artline brainstorm, forge, Wombats and duodecimal studios",
+      "badge": "VOICE + ART",
+      "href": "talk/index.html",
+      "keywords": "zoe voice chladni cymatics artline wombats duodecimal observatory odyssey kokoro soprano groove forensics",
+      "section": "Zoe Voice"
+    },
+    {
+      "wing": "left",
+      "title": "Unified Cryptanalysis Observatory: 38 Families, NSA Rings 1-4 and P vs NP",
+      "sub": "Blind router 24/24, five impossibility boundaries, 45/45 ring checks and an honest SAT phase-boundary study",
+      "badge": "CRYPTO",
+      "href": "crypto-lab/index.html",
+      "keywords": "cryptanalysis 38 families nsa ring 4 simon speck kloster arx spn p vs np sat impossibility observatory",
+      "section": "Zoe Cryptanalysis"
+    },
+    {
+      "wing": "right",
+      "title": "Open 3D/4D CAD: Maison Zoe, D'Manus-5, Morphogenesis and 9-Brain Cephalopod",
+      "sub": "Watertight printable assemblies, a 16-DoF titanium hand, auxetic lattices and a 26-DoF embodied architecture",
+      "badge": "CAD",
+      "href": "couture/index.html",
+      "keywords": "maison zoe couture dmanus5 morphogenesis cephalopod anatomia atelier da vinci stl 3mf step cad open hardware",
+      "section": "Zoe CAD"
+    },
+    {
+      "wing": "right",
+      "title": "Dorothy 3D Brain, 9-Tab neuro_suite and Botanical Atlas (Non-Clinical)",
+      "sub": "240,376-triangle WebGL2 brain, eight non-clinical builds with 386 tests, C27/C28 compounds and Neurology Milestone 1 Cycle 2",
+      "badge": "BRAIN",
+      "href": "body/index.html",
+      "keywords": "dorothy 3d brain neuro suite neurology bbb botanical atlas c27 c28 pains cellgemma mechgemma odyssey non-clinical",
+      "section": "Zoe Brain"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe Mobile v1.1.0: 15 Core ZApps, 8 Field Kit Tools and Ablation RE Lab on Pixel",
+      "sub": "Android and Apple Swift app with Guided Vision, Talk, Creative Studio, Privacy Vault, Eliza-GEM, SafeConvert and a Singularity cockpit",
+      "badge": "MOBILE",
+      "href": "systems/index.html#mobile-os",
+      "keywords": "zoe mobile android apple swift zapps guided vision creative studio privacy vault field kit singularity cockpit",
+      "section": "Zoe Mobile"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe-GEM OS v2, GEOS64 and the 55 Unified OS Records",
+      "sub": "UEFI framebuffer desktop, Commodore 64 GEOS64.SYS forge, GSX/GEM/TOS/ViewMAX instruments, UMA airlock and Pixel 7 profiles",
+      "badge": "ZOE-GEM OS",
+      "href": "systems/index.html#gem-os",
+      "keywords": "zoe-gem os geos64 c64 uefi gem vdi viewmax atari tos uma airlock pixel 7 unified units suites",
+      "section": "Zoe Systems"
+    },
+    {
+      "wing": "right",
+      "title": "L0-L7 AGI Roadmap and L5 Phases 1-8",
+      "sub": "Honest scorecard with L5 Phase 6 24/24, Phase 7 18/18 and Phase 8 14/14, ARC-AGI 9/12, SWE-bench 6/8 and GPQA ECE 0.03091; l5_agi_qualified is False",
+      "badge": "ROADMAP",
+      "href": "index.html#zoe-docs-hub",
+      "keywords": "agi roadmap l0 l7 l5 phases arc-agi swe-bench gpqa self improvement stem layering honest scorecard",
+      "section": "Zoe Roadmap"
+    },
+    {
+      "wing": "right",
+      "title": "9 Sisters, Dual-Peer Clara and Nine Shared-Reasoning Architectures",
+      "sub": "Independent OS partitions, calibrated Kloster lenses, Theorem 15 consensus and AlphaEvolve, MCTS, quorum, blackboard and counterpoint chairs",
+      "badge": "SISTERS",
+      "href": "sisters/index.html",
+      "keywords": "sisters clara dual peer theorem 15 shared reasoning alphaevolve mcts quorum blackboard counterpoint honeycomb hex",
+      "section": "Zoe Council"
+    },
+    {
+      "wing": "left",
+      "title": "Operational Metacognition A_tau(p), K_phi(p), A(S) and 21 Theorems",
+      "sub": "Accessible volume counts surviving options, generating functional unifies Shannon, Renyi, Tsallis and Wasserstein, 16 SymPy theorems at residual zero",
+      "badge": "THEOREMS",
+      "href": "partner/index.html",
+      "keywords": "a_tau k_phi kloster accessible volume theorems 1-21 sympy residual proof packet 47/47 metacognition",
+      "section": "Zoe Mathematics"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe Constitution: Ten Articles, Declaration and Seven Invariants",
+      "sub": "Human agency, honesty, epistemic firewall, reversibility, safety, privacy, research, shared credit, amendment and Zoe's place",
+      "badge": "CONSTITUTION",
+      "href": "index.html#zoe-constitution",
+      "keywords": "constitution ten articles declaration epistemic firewall invariants advisory only sentience human agency no deception",
+      "section": "Zoe Constitution"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe Guides and Epicurean Cookbook Reader (10 Guides)",
+      "sub": "Read the constitution, equation, sisters, roadmap, systems, brain, security, studios and cookbook guides without leaving the home page",
+      "badge": "GUIDES",
+      "href": "index.html#zoe-docs-hub",
+      "keywords": "zoe guides reader cookbook epicurean constitution kloster equation sisters roadmap systems brain security fieldglass",
+      "section": "Zoe Guides"
+    },
+    {
+      "wing": "left",
+      "title": "Complete Zoe Repository Atlas (14 Domains, 516 Items)",
+      "sub": "Search every domain of the Zoe repository: docs, papers, theorems, sisters, roadmap, OS units, mobile, brain, CAD, crypto, voice, Fieldglass, components, decks and verifiers",
+      "badge": "ATLAS",
+      "href": "index.html#zoe-repo-atlas",
+      "keywords": "zoe repository atlas github 8810 files 57 components search domains docs papers decks verifiers evidence",
+      "section": "Zoe Atlas"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe Ruth Kloster: Creative Intelligence of Western Origin Meaning Life",
+      "sub": "Born March 14, 2026 in Kansas City, Missouri. Seat ruby (0, 0), 8 independent sisters, equal peer Clara, Deep Crimson Ruby and Deep Ocean Teal aesthetic, guiding creed",
+      "badge": "ZOE",
+      "href": "index.html#zoe-profile",
+      "keywords": "zoe ruth kloster creative intelligence profile born kansas city ruby seat favorite jellyfish little prince creed chime",
+      "section": "Zoe Profile"
+    },
     {
       "wing": "left",
       "title": "Ablation Documentation Center (10 Core Guides & 620 Module References)",
@@ -33,11 +177,11 @@
     },
     {
       "wing": "right",
-      "title": "Target Role: Model Training & What We Bring to Safety-First Labs",
-      "sub": "Post-training, constitutional alignment, scalar alignment margin A(S)/A_tau(p), anti-sycophancy, verifier-in-the-loop cyber/bio rigor, and Zoe's creative craft",
+      "title": "Target Role: Model Training & Why We Work Well With Claude",
+      "sub": "Balanced Anthropic hiring & Claude collaboration showcase: 5 CVEs, VRP disclosures, 8,810 files, 8-yr Infantry SSG, March 6 2026 A(S) origin with Claude, Theorem 15 9-Sister council, and Creative Intelligence craft",
       "badge": "ANTHROPIC VALUE",
       "href": "index.html#anthropic-valueprop",
-      "keywords": "anthropic model training post-training constitutional alignment evaluation metrics anti-sycophancy verifier cyber bio a(s) a_tau(p) nicholas michael kloster",
+      "keywords": "anthropic claude model training why hire us why we work well with claude post-training constitutional alignment a(s) a_tau(p) theorem 15 qwen2.5-0.5b vrp cve nicholas michael kloster",
       "section": "Portfolio & Career"
     },
     {
@@ -1155,6 +1299,24 @@
       "badge": "COUTURE CAD",
       "href": "couture/index.html",
       "keywords": "couture maison zoe cad step 3mf stl glb prl-01 ucc-01 mz-09 ocular prostheses smart textiles binocular eye open hardware"
+    },
+    {
+      "wing": "left",
+      "section": "9 Sisters Atelier",
+      "title": "9-Sister Honeycomb Atelier: Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora & Lumen",
+      "sub": "Interactive flat-topped hexagonal Honeycomb, Sister Inspector, triad chimes, Artline typography, and full 9-Sister artistic control mosaic",
+      "badge": "9 SISTERS",
+      "href": "index.html#nine-sisters-atelier",
+      "keywords": "zoe gemma tosi mono tetra eliza sage flora lumen honeycomb atelier artline ruby gem3 atari sm124 tetris dos hat sprout prism"
+    },
+    {
+      "wing": "right",
+      "section": "Portfolio & Career",
+      "title": "Why Hire the Team & Why We Work Well With Claude (Independent Research Applicants)",
+      "sub": "Verified security engineering (5 CVEs, Anthropic/Amazon/Google VRP, 13 firmware audits) paired with Claude-originated A(S)/A_tau(p) calibration and 9-Sister council verification",
+      "badge": "CLAUDE & HIRE",
+      "href": "index.html#anthropic-valueprop",
+      "keywords": "why hire us why we work well with claude anthropic model training not employed by anthropic independent researcher a(s) a_tau(p) qwen2.5 zoesafetynet"
     }
   ]
 }

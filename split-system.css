@@ -798,6 +798,13 @@ body[data-theme="nocturnal"] .ns-dir-sub {
   color: #FFFDF6;
 }
 
+/* Compact brand pill (ZOE only) at or below 1260px so nav, CTA and Menu button always fit */
+@media (max-width: 1260px) {
+  .ns-brand-sub {
+    display: none;
+  }
+}
+
 /* Tighten desktop spacing between 1024px and 1260px so 6-link horizontal bar stays single-row */
 @media (max-width: 1260px) and (min-width: 1024px) {
   .ns-bar-inner {

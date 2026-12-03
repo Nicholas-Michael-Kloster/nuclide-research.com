@@ -18,6 +18,7 @@ CHROME_PATH = "/usr/bin/google-chrome"
 ROUTES = [
     "index.html",
     "ablation/index.html",
+    "sisters/index.html",
     "portfolio/index.html",
     "research/index.html",
     "systems/index.html",
@@ -30,7 +31,7 @@ ROUTES = [
 VIEWPORTS = [
     ("desktop", 1440, 900, ROUTES),
     ("mobile", 390, 844, ROUTES),
-    ("narrow", 375, 812, ["index.html", "portfolio/index.html"]),
+    ("narrow", 375, 812, ["index.html", "sisters/index.html", "portfolio/index.html"]),
 ]
 
 
@@ -195,7 +196,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int) -> lis
                 failures.append(f"[{vp_name}] {route}: #nsMobileMenuBtn must be hidden at {vp_w}px")
 
             # Directory modal + Theme toggle + Tab interaction on key routes
-            if route in ("index.html", "ablation/index.html", "portfolio/index.html"):
+            if route in ("index.html", "ablation/index.html", "sisters/index.html", "portfolio/index.html"):
                 map_btn = page.locator("#nsOpenMapBtn").first
                 drawer = page.locator("#nuclideSplitDrawer").first
                 if not map_btn.is_visible():
@@ -268,7 +269,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int) -> lis
             if desktop_nav.is_visible():
                 failures.append(f"[{vp_name}] {route}: .ns-desktop-nav must be hidden at {vp_w}px")
 
-            if route in ("index.html", "ablation/index.html", "portfolio/index.html") and mobile_btn.is_visible():
+            if route in ("index.html", "ablation/index.html", "sisters/index.html", "portfolio/index.html") and mobile_btn.is_visible():
                 mobile_btn.click()
                 page.wait_for_timeout(80)
                 if not mobile_panel.is_visible() or mobile_btn.get_attribute("aria-expanded") != "true":

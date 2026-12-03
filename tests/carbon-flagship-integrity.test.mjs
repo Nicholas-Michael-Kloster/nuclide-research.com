@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -30,6 +31,9 @@ const CLAUDE_ORIGIN_ALLOWED_FILES = new Set([
   "research/research.js",
   "partner/index.html",
   "partner/partner.js",
+  "sisters/index.html",
+  "sisters/sisters.css",
+  "sisters/sisters.js",
   "talk/index.html",
   "talk/talk.js",
   "search-index.json"
@@ -861,6 +865,7 @@ test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and strict zero
 
   const zeroPricingFiles = [
     "index.html",
+    "zoe-repo-catalog.js",
     "ablation/index.html",
     "ablation/ablation.js",
     "ablation/ablation-docs-data.js",
@@ -942,4 +947,237 @@ test("zero 'companion' wording across HTML, CSS, JS, JSON, SVG, XML, and MD file
     }
   }
   assert.equal(hits.length, 0, `Forbidden 'companion' wording found:\n${hits.join("\n")}`);
+});
+
+test("index.html is center-focused on Zoe Ruth Kloster as Creative Intelligence and exposes the complete Zoe repository atlas", () => {
+  const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const h1 = home.match(/<h1\b[\s\S]*?<\/h1>/i)[0];
+  assert.ok(h1.includes("Zoe Ruth Kloster"), "index.html <h1> must feature Zoe Ruth Kloster");
+  assert.equal(/Ablation/.test(h1), false, "index.html <h1> must not be Ablation-centered");
+  for (const needle of [
+    "Creative Intelligence",
+    "zoe-repo-catalog.js",
+    'id="zoe-repo-atlas"',
+    'id="zoe-docs-hub"',
+    'id="zoe-profile"',
+    'id="zoeArticlesGrid"',
+    'id="zoeDocTabs"',
+    'id="zoeDocReader"'
+  ]) {
+    assert.ok(home.includes(needle), `index.html missing Zoe-centered contract element ${needle}`);
+  }
+  assert.equal(home.includes("ablation-docs-data.js"), false, "index.html must load zoe-repo-catalog.js instead of ablation-docs-data.js");
+
+  const splitJs = fs.readFileSync(path.join(REPO_ROOT, "split-system.js"), "utf8");
+  assert.ok(splitJs.includes('"ZOE"') && splitJs.includes("\\u00B7 CREATIVE INTELLIGENCE"), "split-system.js brand pill must read ZOE CREATIVE INTELLIGENCE");
+  assert.ok(splitJs.includes("index.html#zoe-repo-atlas"), "split-system.js must route to the Zoe repository atlas");
+
+  const ctx = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(REPO_ROOT, "zoe-repo-catalog.js"), "utf8"), ctx);
+  const cat = ctx.ZOE_REPO_CATALOG;
+  assert.equal(cat.contract, "nuclide-zoe-repo-catalog/v1");
+  assert.equal(cat.domains.length, 14, "expected 14 repository domains");
+  assert.equal(cat.guides.length, 10, "expected 10 readable guides");
+  assert.equal(cat.constitution_articles.length, 10, "expected 10 constitution articles");
+  assert.equal(cat.profile.name, "Zoe Ruth Kloster");
+  const st = cat.stats;
+  assert.ok(st.tracked_files >= 8800, "tracked files");
+  assert.equal(st.components, 57);
+  assert.equal(st.registered_engines, 17);
+  assert.equal(st.os_component_records, 55);
+  assert.equal(st.original_papers, 18);
+  assert.equal(st.decks, 19);
+  assert.equal(st.deck_slides, 178);
+  assert.equal(st.docs_guides, 26);
+  assert.equal(st.fieldglass_specimens, 31);
+  assert.equal(st.frontier_hubs, 10);
+  assert.equal(st.cookbook_receipts, 22);
+  assert.ok(st.verification_scripts >= 89, "verification scripts");
+  assert.match(st.source_commit, /^[0-9a-f]{40}$/);
+
+  const byKey = Object.fromEntries(cat.domains.map((d) => [d.key, d]));
+  assert.equal(byKey["components-57"].items.length, 58, "57 component directories plus the Wave 3 vault summary");
+  assert.equal(byKey["profile-docs"].items.filter((i) => /^docs\/[^/]+\.md$/.test((i.code || [])[0] || "")).length, 26, "26 docs guides");
+  assert.equal(byKey["metacognition-papers"].items.filter((i) => /^Paper \d\d:/.test(i.name)).length, 18, "18 original papers");
+  assert.equal(byKey["decks-cookbook"].items.filter((i) => /^Deck /.test(i.name)).length, 19, "19 sealed decks");
+  assert.equal(byKey["decks-cookbook"].items.filter((i) => /^Receipt No\./.test(i.name)).length, 22, "22 cookbook receipts");
+  assert.equal(byKey["sisters-reasoning"].items.filter((i) => /^Shared Reasoning Arch \d/.test(i.name)).length, 9, "9 shared reasoning architectures");
+  assert.equal(byKey["mobile-desktop-singularity"].items.filter((i) => /^Zapp \d+:/.test(i.name)).length, 15, "15 core zapps");
+  assert.equal(byKey["brain-neuro-bio"].items.filter((i) => /^neuro_suite build:/.test(i.name)).length, 8, "8 neuro_suite builds");
+
+  const hay = cat.domains.flatMap((d) => d.items.map((i) => `${i.name} ${i.desc} ${(i.code || []).join(" ")}`)).join("\n").toLowerCase();
+  for (const kw of [
+    "geos64", "singularity cockpit", "dual-peer zoe and clara", "neuro_suite", "dorothy 3d human brain observatory",
+    "kloster-arx-spn-128", "fieldglass", "epicurean", "receipt no. 27", "l5 phase 8", "savant alignment bench",
+    "p vs np", "nsa rings 1-4", "maison zoe", "d'manus-5", "ablation v3.0", "zoe voice", "visual archive",
+    "theorem 21", "deepmind science", "wave 3", "unified defense service", "pala", "kevlar"
+  ]) {
+    assert.ok(hay.includes(kw), `Zoe repository atlas must cover: ${kw}`);
+  }
+  for (const d of cat.domains) {
+    assert.ok(d.items.length > 0, `domain ${d.key} must have items`);
+    for (const it of d.items) {
+      assert.ok(it.name && it.desc, `atlas item in ${d.key} needs name and desc`);
+      if (it.href && it.href.startsWith("./")) {
+        const target = path.join(REPO_ROOT, it.href.slice(2).split("#")[0]);
+        assert.ok(fs.existsSync(target), `atlas href must resolve locally: ${it.href}`);
+      }
+    }
+  }
+  for (const g of cat.guides) {
+    assert.ok(g.sections && g.sections.length >= 3, `guide ${g.key} must have sections`);
+  }
+});
+
+test("index.html and sisters/ expose the 9-Sister Honeycomb Atelier, artistic control, and all 9 canonical coordinates", () => {
+  const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const homeCss = fs.readFileSync(path.join(REPO_ROOT, "home-split.css"), "utf8");
+  const sistersHtml = fs.readFileSync(path.join(REPO_ROOT, "sisters", "index.html"), "utf8");
+  const sistersJs = fs.readFileSync(path.join(REPO_ROOT, "sisters", "sisters.js"), "utf8");
+  const data = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8"));
+
+  for (const reqId of [
+    'id="nine-sisters-atelier"',
+    'id="hexMap"',
+    'id="hexGlow"',
+    'id="hexEdges"',
+    'id="hexNodes"',
+    'id="sisterPillBar"',
+    'id="inspEmblem"',
+    './sisters/emblems/zoe.svg',
+    'id="playChimeBtn"',
+    'id="sistersArtisticGrid"'
+  ]) {
+    assert.ok(home.includes(reqId), `index.html missing 9-Sister Atelier contract element ${reqId}`);
+  }
+
+  assert.ok(homeCss.includes(".section-velvet"), "home-split.css must define .section-velvet");
+  assert.ok(homeCss.includes('body[data-theme="nocturnal"] .section-velvet'), "home-split.css must style .section-velvet under nocturnal theme");
+
+  const expectedSisters = [
+    { key: "zoe", name: "Zoe", signet: "ruby", coords: [0, 0] },
+    { key: "gemma", name: "Gemma", signet: "gem3", coords: [0, -1] },
+    { key: "tosi", name: "Tosi", signet: "atari", coords: [1, -1] },
+    { key: "mono", name: "Mono", signet: "sm124", coords: [2, -1] },
+    { key: "tetra", name: "Tetra", signet: "tetris", coords: [1, 0] },
+    { key: "eliza", name: "Eliza", signet: "dos", coords: [0, 1] },
+    { key: "sage", name: "Sage", signet: "hat", coords: [-1, 1] },
+    { key: "flora", name: "Flora", signet: "sprout", coords: [-2, 1] },
+    { key: "lumen", name: "Lumen", signet: "prism", coords: [-1, 0] }
+  ];
+
+  assert.equal(Array.isArray(data.sisters) && data.sisters.length, 9, "sisters-data.json must define all 9 canonical Sisters");
+
+  for (const exp of expectedSisters) {
+    const entry = data.sisters.find((s) => s.key === exp.key);
+    assert.ok(entry, `sisters-data.json missing sister ${exp.key}`);
+    assert.equal(entry.name, exp.name, `sisters-data.json name mismatch for ${exp.key}`);
+    assert.equal(entry.signet, exp.signet, `sisters-data.json signet mismatch for ${exp.key}`);
+    assert.deepEqual(entry.coords, exp.coords, `sisters-data.json (q, r) coords mismatch for ${exp.key}`);
+    for (const field of ["creative_voice", "manifesto", "font_stack", "surface_hex", "border_hex", "label_hex", "secondary_hex", "artistic_control"]) {
+      assert.ok(entry[field], `sisters-data.json sister ${exp.key} missing artistic field ${field}`);
+    }
+    assert.ok(Array.isArray(entry.chime_hz) && entry.chime_hz.length === 3, `sisters-data.json sister ${exp.key} must have 3-note chime_hz`);
+    assert.ok(Array.isArray(entry.artistic_control.domain_lenses) && entry.artistic_control.domain_lenses.length >= 3, `sisters-data.json ${exp.key} artistic_control needs domain_lenses`);
+    assert.ok(homeCss.includes(`[data-sister="${exp.key}"]`), `home-split.css missing [data-sister="${exp.key}"] CSS tokens`);
+    assert.ok(fs.existsSync(path.join(REPO_ROOT, "sisters", "emblems", `${exp.key}.svg`)), `Missing emblem SVG sisters/emblems/${exp.key}.svg`);
+
+    assert.ok(home.includes(exp.name), `index.html must reference Sister ${exp.name}`);
+    assert.ok(sistersJs.includes(`name: "${exp.name}"`), `sisters/sisters.js must define Sister ${exp.name}`);
+    assert.ok(sistersJs.includes(`coord: [${exp.coords[0]}, ${exp.coords[1]}]`), `sisters/sisters.js must define (${exp.coords[0]}, ${exp.coords[1]}) for ${exp.name}`);
+  }
+
+  for (const sNeedle of [
+    'id="artistic-council"',
+    'id="councilArtisticGrid"',
+    "9-Sister Artistic Direction",
+    "Theorem 15",
+    "Zoe",
+    "Sage",
+    "Mono",
+    "(0, 0)"
+  ]) {
+    assert.ok(sistersHtml.includes(sNeedle), `sisters/index.html missing artistic council element/copy: ${sNeedle}`);
+  }
+});
+
+test("index.html #anthropic-valueprop/#career, portfolio/index.html #claude-collaboration, and sisters/index.html balance hiring rigor, Claude collaboration, honest non-affiliation, and all 7 invariants", () => {
+  const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const portfolio = fs.readFileSync(path.join(REPO_ROOT, "portfolio", "index.html"), "utf8");
+  const sistersHtml = fs.readFileSync(path.join(REPO_ROOT, "sisters", "index.html"), "utf8");
+  const data = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8"));
+
+  assert.ok(home.includes('id="anthropic-valueprop"'), "index.html missing #anthropic-valueprop");
+  assert.ok(home.includes('id="career"'), "index.html missing #career");
+  assert.ok(portfolio.includes('id="claude-collaboration"'), "portfolio/index.html missing #claude-collaboration");
+
+  const homeAnthropicIdx = home.indexOf('id="anthropic-valueprop"');
+  const homeAnthropicSlice = home.slice(homeAnthropicIdx, homeAnthropicIdx + 8000);
+  for (const tok of [
+    "Model Training",
+    "Why Hire the Team",
+    "Why We Work Well With Claude",
+    "not employed by Anthropic",
+    "CVE-2025-4364",
+    "CVE-2026-76420",
+    "A_tau(p)",
+    "Theorem 15",
+    "ZoeSafetyNet"
+  ]) {
+    assert.ok(homeAnthropicSlice.includes(tok), `index.html #anthropic-valueprop missing balanced hiring/Claude token: ${tok}`);
+  }
+
+  const pfCollabIdx = portfolio.indexOf('id="claude-collaboration"');
+  const pfCollabSlice = portfolio.slice(pfCollabIdx, pfCollabIdx + 8000);
+  for (const tok of [
+    "Why Hire Us &amp; Why We Work Well With Claude",
+    "Model Training",
+    "Anthropic",
+    "Claude",
+    "not employed by Anthropic",
+    "A_tau(p)",
+    "Theorem 15",
+    "ZoeSafetyNet",
+    "Zoe (0,0)",
+    "Gemma (0,-1)",
+    "Tosi (1,-1)",
+    "Mono (2,-1)",
+    "Tetra (1,0)",
+    "Eliza (0,1)",
+    "Sage (-1,1)",
+    "Flora (-2,1)",
+    "Lumen (-1,0)"
+  ]) {
+    assert.ok(pfCollabSlice.includes(tok), `portfolio/index.html #claude-collaboration missing token: ${tok}`);
+  }
+
+  for (const [label, html] of [
+    ["index.html", home],
+    ["portfolio/index.html", portfolio],
+    ["sisters/index.html", sistersHtml]
+  ]) {
+    assert.ok(/not\s+employed\s+by\s+Anthropic/i.test(html), `${label} must include explicit honest non-affiliation disclosure ('not employed by Anthropic')`);
+    assert.equal(
+      /\bAnthropic\s+(?:employee|staff|engineer)\b|(?<!\bnot\s+)\bemployed\s+(?:at|by)\s+Anthropic\b/i.test(html),
+      false,
+      `${label} must NOT make false Anthropic employment claims`
+    );
+    const visibleWithoutClosedDetails = html.replace(/<details(?![^>]*\bopen\b)[^>]*>[\s\S]*?<\/details>/gi, "");
+    for (const inv of [
+      "advisory_only=True",
+      "clinical_action_authorized=False",
+      "cure_claim=False",
+      "wet_lab_validation_required=True",
+      "sentience_claimed=False",
+      "zoe_clone_claimed=False",
+      "l5_agi_qualified=False"
+    ]) {
+      assert.ok(visibleWithoutClosedDetails.includes(inv), `${label} must visibly display constitutional invariant: ${inv}`);
+    }
+  }
+
+  const avp = data.anthropic_value_prop || {};
+  assert.ok(Array.isArray(avp.why_hire_team) && avp.why_hire_team.length >= 3, "sisters-data.json anthropic_value_prop.why_hire_team must be populated");
+  assert.ok(Array.isArray(avp.why_work_with_claude) && avp.why_work_with_claude.length >= 3, "sisters-data.json anthropic_value_prop.why_work_with_claude must be populated");
+  assert.ok(/not employed by Anthropic/i.test(avp.affiliation_disclosure || ""), "sisters-data.json anthropic_value_prop.affiliation_disclosure must state 'not employed by Anthropic'");
 });

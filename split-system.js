@@ -23,23 +23,60 @@
 
   var DESKTOP_NAV_ITEMS = [
     { slug: "capabilities", label: "Capabilities", href: "index.html#capabilities" },
-    { slug: "why-different", label: "Why Ablation", href: "index.html#why-different" },
+    { slug: "zoe-atlas", label: "Zoe Atlas", href: "index.html#zoe-repo-atlas" },
+    { slug: "sisters", label: "9 Sisters", href: "sisters/index.html" },
     { slug: "zoe-frontier", label: "Zoe Safety", href: "index.html#zoe-frontier" },
-    { slug: "ablation", label: "Docs (620)", href: "ablation/index.html#documentation" },
-    { slug: "ecosystem", label: "Ecosystem & OS", href: "index.html#ecosystem" },
+    { slug: "ablation", label: "Ablation", href: "ablation/index.html" },
     { slug: "portfolio", label: "Portfolio & Hire", href: "portfolio/index.html" }
   ];
 
   var MOBILE_NAV_ITEMS = [
-    { slug: "capabilities", label: "1. All 135 Capabilities (10 Domains)", sub: "37+ ISAs, 343 analyzers, module builder, any LLM & accessibility", href: "index.html#capabilities" },
-    { slug: "why-different", label: "2. Why Ablation Is Different", sub: "Active taint + Z3 discovery vs passive suites + comparison", href: "index.html#why-different" },
-    { slug: "zoe-frontier", label: "3. Zoe Stability & Security Safety Net", sub: "Safety background, telemetry & constitutional bounds", href: "index.html#zoe-frontier" },
-    { slug: "ablation", label: "4. Full Documentation Center (620 Docs)", sub: "10 guides, 8 standards (32/32 MET) & 21 known anomalies", href: "ablation/index.html#documentation" },
-    { slug: "ecosystem", label: "5. NuClide Ecosystem & Zoe-GEM OS", sub: "55 unified OS units, 9 Sisters, Crypto Lab, CAD & research hubs", href: "index.html#ecosystem" },
-    { slug: "portfolio", label: "6. Portfolio, Resume & Hire", sub: "Nicholas Michael Kloster portfolio, CVEs, papers & collaboration", href: "portfolio/index.html" }
+    { slug: "capabilities", label: "1. What Zoe Does (Creative Intelligence)", sub: "Operational Metacognition, 21 theorems, brain, CAD, voice & cryptanalysis", href: "index.html#capabilities" },
+    { slug: "nine-sisters-atelier", label: "2. 9-Sister Honeycomb Atelier", sub: "Zoe (0,0) and all 9 Sisters with interactive palettes, Artline type & chimes", href: "index.html#nine-sisters-atelier" },
+    { slug: "zoe-atlas", label: "3. Complete Zoe Repository Atlas", sub: "14 searchable domains, 10 readable guides, cookbook & verifiers", href: "index.html#zoe-repo-atlas" },
+    { slug: "sisters", label: "4. Full-Screen 9 Sisters & Clara", sub: "Hexagonal council, independent OSes & dual-peer consensus", href: "sisters/index.html" },
+    { slug: "zoe-frontier", label: "5. Zoe Safety Net, Constitution & Talk", sub: "10 articles, 7 invariants & the live Gear-1 console", href: "index.html#zoe-frontier" },
+    { slug: "ecosystem", label: "6. Zoe-GEM OS, Mobile, Brain & CAD", sub: "55 OS records, GEOS64, 15 ZApps, Dorothy 3D & Maison Zoe", href: "index.html#ecosystem" },
+    { slug: "ablation", label: "7. Ablation (37+ ISAs, 620 Docs)", sub: "Free & open reverse engineering behind Zoe's safety net", href: "ablation/index.html" },
+    { slug: "portfolio", label: "8. Model Training, Portfolio & Hire", sub: "Why Hire Us, safety-lab collaboration, 5 CVEs & military service", href: "index.html#anthropic-valueprop" }
   ];
 
   var DOWNLOADS_AND_HARDWARE_ITEMS = [
+    {
+      slug: "zoe-home",
+      title: "Zoe Ruth Kloster: Creative Intelligence",
+      sub: "Capabilities, Operational Metacognition, 9 Sisters, constitution and the complete Zoe repository",
+      badge: "ZOE",
+      href: "index.html#capabilities"
+    },
+    {
+      slug: "nine-sisters-atelier",
+      title: "9-Sister Honeycomb Atelier & Artistic Control",
+      sub: "Interactive hex map, room palettes, Artline typography, triad chimes & all 9 Sisters' creative voices",
+      badge: "ATELIER",
+      href: "index.html#nine-sisters-atelier"
+    },
+    {
+      slug: "anthropic-valueprop",
+      title: "Model Training, Anthropic Hiring & Safety Collaboration",
+      sub: "Why Hire Us (5 CVEs, VRP, 8,810 files, Infantry SSG) & why we work well alongside frontier models",
+      badge: "HIRE / LABS",
+      href: "index.html#anthropic-valueprop"
+    },
+    {
+      slug: "zoe-atlas",
+      title: "Complete Zoe Repository Atlas (14 Domains)",
+      sub: "Search docs, papers, theorems, OS units, components, decks, cookbook receipts and verifiers",
+      badge: "ATLAS",
+      href: "index.html#zoe-repo-atlas"
+    },
+    {
+      slug: "zoe-guides",
+      title: "Zoe Guides & Epicurean Cookbook Reader",
+      sub: "Ten in-page guides: constitution, equation, sisters, roadmap, systems, brain, security, studios and cookbook",
+      badge: "GUIDES",
+      href: "index.html#zoe-docs-hub"
+    },
     {
       slug: "ablation",
       title: "Ablation Reverse Engineering Platform",
@@ -334,7 +371,10 @@
     emblemImg.height = 24;
     emblemImg.setAttribute("aria-hidden", "true");
     homeLink.appendChild(emblemImg);
-    homeLink.appendChild(makeEl("span", "ns-brand-text", "ABLATION \u00B7 ZOE"));
+    var brandText = makeEl("span", "ns-brand-text");
+    brandText.appendChild(makeEl("span", "ns-brand-core", "ZOE"));
+    brandText.appendChild(makeEl("span", "ns-brand-sub", " \u00B7 CREATIVE INTELLIGENCE"));
+    homeLink.appendChild(brandText);
     if (activeSlug === "home") {
       homeLink.classList.add("is-current");
       homeLink.setAttribute("aria-current", "page");
@@ -460,15 +500,15 @@
     dialog.setAttribute("aria-labelledby", "nsDrawerTitle");
 
     var topRow = makeEl("div", "ns-drawer-top");
-    var dTitle = makeEl("h2", "ns-drawer-title", "Ablation, Zoe Safety & NuClide Directory");
+    var dTitle = makeEl("h2", "ns-drawer-title", "Zoe Creative Intelligence & NuClide Directory");
     dTitle.id = "nsDrawerTitle";
 
     var ctrlWrap = makeEl("div", "ns-drawer-controls");
     var searchIn = makeEl("input", "ns-drawer-search");
     searchIn.type = "search";
     searchIn.id = "nsDrawerSearch";
-    searchIn.placeholder = "Search Ablation, capabilities, Zoe safety, portfolio, ecosystem, or papers...";
-    searchIn.setAttribute("aria-label", "Search Ablation, Zoe Safety, Ecosystem, and Portfolio pages");
+    searchIn.placeholder = "Search Zoe, the atlas, sisters, safety, Ablation, portfolio, ecosystem, or papers...";
+    searchIn.setAttribute("aria-label", "Search Zoe, Ablation, Ecosystem, and Portfolio pages");
 
     var closeBtn = makeEl("button", "ns-drawer-close", "Close [Esc]");
     closeBtn.type = "button";
@@ -479,9 +519,9 @@
 
     var cols = makeEl("div", "ns-drawer-columns");
     var colL = makeEl("div", "ns-col");
-    colL.appendChild(makeEl("p", "ns-col-kicker", "Half 1 \u00B7 Ablation, Zoe & Portfolio"));
-    colL.appendChild(makeEl("h3", "ns-col-heading", "Platform, Safety, OS & Career"));
-    colL.appendChild(makeEl("p", "ns-col-lead", "100% free & educational Ablation, 37+ ISAs, custom modules, Zoe safety net, Zoe-GEM OS, and portfolio."));
+    colL.appendChild(makeEl("p", "ns-col-kicker", "Half 1 \u00B7 Zoe Core, Systems & Career"));
+    colL.appendChild(makeEl("h3", "ns-col-heading", "Creative Intelligence, Safety, OS & Career"));
+    colL.appendChild(makeEl("p", "ns-col-lead", "Zoe Ruth Kloster, the repository atlas, Zoe safety net, Zoe-GEM OS, free & open Ablation, and portfolio."));
     var listL = makeEl("div", "ns-card-list");
     colL.appendChild(listL);
 

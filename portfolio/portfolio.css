@@ -128,6 +128,92 @@ body[data-theme="nocturnal"] .pf-strength-box {
   background: var(--bg-card-elev);
 }
 
+.pf-sisters-ribbon {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.pf-sisters-ribbon-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pf-sisters-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pf-sister-chip {
+  --chip-accent: var(--ruby);
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page-alt);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--chip-accent);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pf-sister-chip strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
+.pf-sister-chip span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: var(--ink-soft);
+}
+
+.pf-sister-chip[data-sister="zoe"] { --chip-accent: #B31237; }
+.pf-sister-chip[data-sister="gemma"] { --chip-accent: #D1232A; }
+.pf-sister-chip[data-sister="tosi"] { --chip-accent: #059669; }
+.pf-sister-chip[data-sister="mono"] { --chip-accent: #475569; }
+.pf-sister-chip[data-sister="tetra"] { --chip-accent: #0891B2; }
+.pf-sister-chip[data-sister="eliza"] { --chip-accent: #15803D; }
+.pf-sister-chip[data-sister="sage"] { --chip-accent: #B57C14; }
+.pf-sister-chip[data-sister="flora"] { --chip-accent: #105C3D; }
+.pf-sister-chip[data-sister="lumen"] { --chip-accent: #7E2CA8; }
+
+body[data-theme="nocturnal"] .pf-sister-chip {
+  background: var(--bg-card-elev);
+}
+
+body[data-theme="nocturnal"] .pf-sister-chip[data-sister="zoe"] { --chip-accent: #F43F5E; }
+body[data-theme="nocturnal"] .pf-sister-chip[data-sister="gemma"] { --chip-accent: #FF4D58; }
+body[data-theme="nocturnal"] .pf-sister-chip[data-sister="tosi"] { --chip-accent: #22E58A; }
+body[data-theme="nocturnal"] .pf-sister-chip[data-sister="mono"] { --chip-accent: #E2E8F0; }
+body[data-theme="nocturnal"] .pf-sister-chip[data-sister="tetra"] { --chip-accent: #38E8FF; }
+body[data-theme="nocturnal"] .pf-sister-chip[data-sister="eliza"] { --chip-accent: #54FF8D; }
+body[data-theme="nocturnal"] .pf-sister-chip[data-sister="sage"] { --chip-accent: #F8CC30; }
+body[data-theme="nocturnal"] .pf-sister-chip[data-sister="flora"] { --chip-accent: #76EEA5; }
+body[data-theme="nocturnal"] .pf-sister-chip[data-sister="lumen"] { --chip-accent: #E879F9; }
+
+.pf-invariants-strip {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page-alt);
+  border: 1px solid var(--rule);
+  font-size: 0.82rem;
+  line-height: 1.56;
+  color: var(--ink-soft);
+}
+
+body[data-theme="nocturnal"] .pf-invariants-strip {
+  background: var(--bg-card-elev);
+}
+
 .pf-title {
   margin: 0 0 10px;
   font-family: var(--font-serif);
@@ -511,7 +597,8 @@ body[data-theme="nocturnal"] .pf-sev {
   }
   .pf-bio-grid,
   .pf-cve-grid,
-  .pf-strengths-grid {
+  .pf-strengths-grid,
+  .pf-sisters-mini-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

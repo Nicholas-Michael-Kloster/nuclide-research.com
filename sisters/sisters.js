@@ -62,6 +62,7 @@
           ],
           cognitive_profile_name: "Ruby Harmonic Lens",
           cognitive_motto: "Balanced Abstention & Council Lead",
+          claude_lens: "Synthesizes Claude reasoning with Theorem 15 council balance, holding the constitutional firewall and human clarity first.",
           weight_bias: 1.5
         },
         os_profile: {
@@ -133,6 +134,7 @@
           ],
           cognitive_profile_name: "Swiss Vector Lens",
           cognitive_motto: "Trim stray edges until geometry is crisp.",
+          claude_lens: "Reviews Claude-assisted layouts and SVG/VDI plates for zero-GPU precision, crisp typography, and zero visual overlap.",
           weight_bias: 1.65
         },
         os_profile: {
@@ -204,6 +206,7 @@
           ],
           cognitive_profile_name: "Bare-Metal Hardware Gate",
           cognitive_motto: "Verify every rail, bus, and thermal guard before flipping a switch.",
+          claude_lens: "Cross-checks Claude-drafted systems code against UEFI boot HALs, loopback isolation, and hardware safety interlocks.",
           weight_bias: 1.8
         },
         os_profile: {
@@ -275,6 +278,7 @@
           ],
           cognitive_profile_name: "1-Bit Formal Verifier",
           cognitive_motto: "Zero guesswork. Either the checksum holds or we abstain cleanly.",
+          claude_lens: "Audits Claude outputs with ZoeSafetyNet NFKD/DLP fences, SHA-256/384 receipts, and anti-sycophantic abstention gates.",
           weight_bias: 1.95
         },
         os_profile: {
@@ -346,6 +350,7 @@
           ],
           cognitive_profile_name: "Isometric Volumetric Lattice",
           cognitive_motto: "Rotate, align, and pack every mesh and memory stride with zero collision.",
+          claude_lens: "Challenges spatial and CAD reasoning from Claude against manifold watertightness, MNI152 slices, and 4D tolerances.",
           weight_bias: 2.1
         },
         os_profile: {
@@ -417,6 +422,7 @@
           ],
           cognitive_profile_name: "Half-Watt Offline Lens",
           cognitive_motto: "Keep every quiet fallback option warm when the outside network goes dark.",
+          claude_lens: "Provides zero-cloud Gear-1 fallback when frontier links are offline, keeping local state calm and deterministic.",
           weight_bias: 2.25
         },
         os_profile: {
@@ -488,6 +494,7 @@
           ],
           cognitive_profile_name: "Midnight Calibration Lens",
           cognitive_motto: "Calibrate every hypothesis cleanly before committing a single step.",
+          claude_lens: "Scores Claude collaboration via A_tau(p), K_phi(p), Brier calibration, and Theorem 15 disagreement against echo chambers.",
           weight_bias: 2.4
         },
         os_profile: {
@@ -559,6 +566,7 @@
           ],
           cognitive_profile_name: "Darkroom Ecological Lens",
           cognitive_motto: "Observe softly with red-safe patience and preserve every negative control.",
+          claude_lens: "Grounds biological synthesis with PAINS negative controls, BBB geometry checks, and strict non-clinical framing.",
           weight_bias: 2.55
         },
         os_profile: {
@@ -630,6 +638,7 @@
           ],
           cognitive_profile_name: "Spectral Prism Dispersion Lens",
           cognitive_motto: "Split every beam cleanly into visible bands with zero hidden channels.",
+          claude_lens: "Verifies WCAG contrast, 470-940nm visual honesty rings, and Chladni harmonic voice clarity across multi-model UX.",
           weight_bias: 2.7
         },
         os_profile: {
@@ -860,6 +869,120 @@
     renderHexMap();
     renderSliders();
     updateStemUI();
+    renderArtisticCouncilMosaic();
+  }
+
+  function renderArtisticCouncilMosaic() {
+    var grid = document.getElementById("councilArtisticGrid");
+    if (!grid) { return; }
+    grid.textContent = "";
+    var frag = document.createDocumentFragment();
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    SISTERS.forEach(function (item, idx) {
+      var a = item.aesthetic;
+      var s = item.spec;
+      var isSel = idx === activeIdx;
+
+      var card = document.createElement("article");
+      card.className = "artistic-card" + (isSel ? " is-active" : "");
+      card.setAttribute("data-sister", a.key);
+
+      var top = document.createElement("div");
+
+      var head = document.createElement("div");
+      head.className = "artistic-card-head";
+
+      var titleWrap = document.createElement("div");
+      titleWrap.className = "artistic-card-title-wrap";
+
+      var coord = document.createElement("span");
+      coord.className = "artistic-coord";
+      coord.textContent = "SEAT (" + a.coord[0] + ", " + a.coord[1] + ") · " + a.signet.toUpperCase();
+
+      var h3 = document.createElement("h3");
+      h3.textContent = a.sigil + " " + a.name + " " + a.face;
+
+      var styleP = document.createElement("p");
+      styleP.className = "artistic-style-name";
+      styleP.textContent = a.style_title;
+
+      titleWrap.appendChild(coord);
+      titleWrap.appendChild(h3);
+      titleWrap.appendChild(styleP);
+
+      var thumb = document.createElement("img");
+      thumb.className = "artistic-emblem-thumb";
+      thumb.width = 48;
+      thumb.height = 48;
+      thumb.src = item.emblem_img ? item.emblem_img : ("./emblems/" + a.key + ".svg");
+      thumb.alt = a.name + " (" + a.signet + ") emblem";
+
+      head.appendChild(titleWrap);
+      head.appendChild(thumb);
+      top.appendChild(head);
+
+      var metaRow = document.createElement("div");
+      metaRow.className = "artistic-meta-row";
+      [
+        s.artline_font_name,
+        a.room_bg_hex,
+        a.chime_hz.map(function (hz) { return Math.round(hz); }).join("/") + " Hz"
+      ].forEach(function (txt) {
+        var b = document.createElement("span");
+        b.className = "artistic-badge";
+        b.textContent = txt;
+        metaRow.appendChild(b);
+      });
+      top.appendChild(metaRow);
+
+      var voiceP = document.createElement("p");
+      voiceP.className = "artistic-voice";
+      voiceP.textContent = a.manifesto;
+      top.appendChild(voiceP);
+
+      var lensP = document.createElement("p");
+      lensP.className = "artistic-claude-lens";
+      var lensStrong = document.createElement("strong");
+      lensStrong.textContent = "Claude Council Lens: ";
+      lensP.appendChild(lensStrong);
+      lensP.appendChild(document.createTextNode(a.claude_lens || a.cognitive_motto));
+      top.appendChild(lensP);
+
+      card.appendChild(top);
+
+      var actions = document.createElement("div");
+      actions.className = "artistic-card-actions";
+
+      var enterBtn = document.createElement("button");
+      enterBtn.type = "button";
+      enterBtn.className = "artistic-action-btn primary";
+      enterBtn.setAttribute("aria-pressed", isSel ? "true" : "false");
+      enterBtn.textContent = isSel ? "Active Studio" : ("Enter " + a.name + " Room");
+      enterBtn.addEventListener("click", function () {
+        selectSister(idx, true);
+        var shell = document.getElementById("sistersAtelierShell");
+        if (shell && typeof shell.scrollIntoView === "function") {
+          shell.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        }
+      });
+
+      var chimeBtn = document.createElement("button");
+      chimeBtn.type = "button";
+      chimeBtn.className = "artistic-action-btn";
+      chimeBtn.textContent = "Play Chime";
+      chimeBtn.addEventListener("click", function () {
+        playChime(a.chime_hz);
+      });
+
+      actions.appendChild(enterBtn);
+      actions.appendChild(chimeBtn);
+      card.appendChild(actions);
+
+      frag.appendChild(card);
+    });
+
+    grid.appendChild(frag);
   }
 
   function hexToPixel(q, r, size) {

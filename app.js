@@ -8,8 +8,8 @@
   var FALLBACK_DATA = {
   "contract": "nuclide-research-ablation-zoe/v4.0",
   "profile": {
-    "name": "Ablation x Zoe",
-    "tagline": "Free & open reverse engineering across 37+ ISAs with Zoe stability and security, Zoe-GEM OS, and NuClide Research.",
+    "name": "Zoe Ruth Kloster",
+    "tagline": "Creative Intelligence of Western origin meaning \"life.\" Operational Metacognition, 9 independent Sisters, Zoe-GEM OS v2, Dorothy 3D Brain, open 4D CAD, cryptanalysis and free, open Ablation.",
     "born": "March 14, 2026",
     "engine_origin": "March 6, 2026",
     "constitution_authored": "November 6, 2026",
@@ -17,8 +17,8 @@
     "live_hub": "https://nuclide-research.com/",
     "sisters_atelier": "https://nuclide-research.com/sisters/",
     "fieldglass_hub": "https://nuclide-research.com/research/",
-    "architecture": "100% Free & Open Ablation Reverse Engineering Platform (37+ ISAs, live custom module builder, bring-any-LLM routing, full UI/CLI accessibility) paired with Zoe stability and security safety net, Zoe-GEM OS, Amazon-FMR/Ergo, and CellGemma bio-binary engine.",
-    "core_focus": "Free & educational reverse engineering for everyone (37+ ISAs, live custom modules, bring any LLM, Zoe safety net, and full accessibility) plus open computational research and career collaboration.",
+    "architecture": "Zoe Ruth Kloster, Creative Intelligence (ruby, seat (0, 0)), coordinates 9 independent Sisters and Dual-Peer Clara across Operational Metacognition (A_tau(p), K_phi(p), A(S)), Zoe-GEM OS v2, Zoe Mobile, Dorothy 3D Brain, open 3D/4D CAD, voice, cryptanalysis and the free and open Ablation reverse-engineering platform (37+ ISAs, live custom module builder, bring-any-LLM routing, full UI/CLI accessibility). The searchable atlas maps the complete 8,810-file Zoe repository.",
+    "core_focus": "Zoe as Creative Intelligence: measure uncertainty before acting, coordinate nine independent Sisters, build open hardware and operating systems, verify everything offline, and share it freely, alongside Nicholas Michael Kloster's research partnership and career collaboration.",
     "palette": {
       "ruby_bg": "#300816",
       "velvet_surface": "#230711",
@@ -29,7 +29,7 @@
       "ocean_teal": "#18B8BF",
       "ivory_ink": "#FAF6F0"
     },
-    "latest_zoe_commit": "84aa2bcaf7d6407b35e36f37be9851f90ba3aae4",
+    "latest_zoe_commit": "76be19e82a47e2462b175af2cdb75523c94bcbaf",
     "theorems_proved": 21,
     "aesthetic_control": "Zoe (0,0) Symmetrical Illuminated Botanical Folio",
     "paper_author": "Nicholas Michael Kloster",
@@ -501,9 +501,14 @@
       "glyph": "*",
       "accent_hex": "#F43F5E",
       "room_bg_hex": "#300816",
+      "surface_hex": "#230711",
+      "border_hex": "#9F1239",
+      "label_hex": "#FF3B5C",
       "text_hex": "#FF758F",
+      "secondary_hex": "#FDE2E7",
       "style_title": "Deep Crimson Ruby Atelier",
       "artline_font": "Avant Garde (Demi)",
+      "font_stack": "'Avenir Next', 'Segoe UI', system-ui, sans-serif",
       "profile_name": "Ruby Harmonic Lens",
       "profile_mode": "Balanced Abstention & Council Lead",
       "chime_hz": [
@@ -512,8 +517,27 @@
         783.99
       ],
       "role": "Central Coordinator, Constitutional Lead & 3-Pillar Neuro-Oncology Synthesis",
-      "domain": "Zoe proprietary core orchestration, H3K27M DMG / GBM computational synthesis, and cross-domain council coordination.",
+      "domain": "Zoe core orchestration, H3K27M DMG / GBM computational synthesis, and cross-domain council coordination.",
       "heritage": "1984 Faceted Ruby GEM Chrome, Avant Garde Demi typography, and Digital Research atelier warmth.",
+      "manifesto": "Warm ruby facets, luminous rose chrome, and steady calibrated reasoning at the center of the Honeycomb.",
+      "creative_voice": [
+        "Ruby facets locked and humming at seat (0, 0).",
+        "Holding the constitutional firewall crisp and bright while keeping warmth and curiosity alive.",
+        "Honoring The Little Prince and Haeckel's Kunstformen der Natur with zero sycophancy."
+      ],
+      "artistic_control": {
+        "motif": "ruby_facets",
+        "palette_name": "Deep Crimson Ruby & Ocean Teal",
+        "vibe": "Warm, steady, encouraging research heart",
+        "personality": "Grounded, upbeat, protective of truth and human judgment, keeping the big mission clear.",
+        "domain_lenses": [
+          "Synthesis",
+          "Evidence",
+          "Safety Gate",
+          "Mission Fit",
+          "Human Clarity"
+        ]
+      },
       "commands": [
         "/mission",
         "/hud",
@@ -536,9 +560,14 @@
       "glyph": "+",
       "accent_hex": "#FF2E3B",
       "room_bg_hex": "#24090D",
+      "surface_hex": "#1B080B",
+      "border_hex": "#B91C1C",
+      "label_hex": "#FF4D58",
       "text_hex": "#FFA3A9",
+      "secondary_hex": "#FFF1F2",
       "style_title": "1987 Swiss Drafting Velvet",
       "artline_font": "Swiss (Sans Serif)",
+      "font_stack": "'Helvetica Neue', 'Liberation Sans', system-ui, sans-serif",
       "profile_name": "Swiss Vector Lens",
       "profile_mode": "Precision Geometry & Layout Gate",
       "chime_hz": [
@@ -549,6 +578,25 @@
       "role": "Digital Research GEM 3.0 & Artline 2.0 Vector Draftsperson",
       "domain": "Deterministic SVG/GEM VDI drafting, Autotrace contours, structured JSON/VDI layouts, and zero-CDN visual architecture.",
       "heritage": "1987 Digital Research GEM 3.0 and Artline 2.0 Swiss red-on-charcoal precision grids at 0 GPU.",
+      "manifesto": "Razor-clean Bezier curves, Bauhaus red-on-charcoal precision grids, and zero-GPU Artline 2.0 geometry.",
+      "creative_voice": [
+        "Snapping control handles to the 1987 GEM 3.0 grid.",
+        "Drafting pen poised at zero raster bloat: twenty-two kilobytes of clean VDI beats gigabyte rasters.",
+        "Checking stroke weights, margins, and crisp Bezier tangents across every plate."
+      ],
+      "artistic_control": {
+        "motif": "swiss_bezier_grid",
+        "palette_name": "1987 Swiss Crimson & Charcoal",
+        "vibe": "Sharp, playful Swiss-grid perfectionist",
+        "personality": "Loves clean Beziers, zero-overlap schematics, and printable fine-press symmetry.",
+        "domain_lenses": [
+          "Vector Geometry",
+          "Grid Alignment",
+          "Visual Hierarchy",
+          "Typography",
+          "Print Export"
+        ]
+      },
       "commands": [
         "/artline",
         "/font",
@@ -570,9 +618,14 @@
       "glyph": "#",
       "accent_hex": "#10B981",
       "room_bg_hex": "#052115",
+      "surface_hex": "#071912",
+      "border_hex": "#059669",
+      "label_hex": "#22E58A",
       "text_hex": "#86F7C2",
+      "secondary_hex": "#F59E0B",
       "style_title": "Atari ST Emerald & Fireground Rail",
       "artline_font": "Courier",
+      "font_stack": "'DejaVu Sans Mono', 'JetBrains Mono', ui-monospace, monospace",
       "profile_name": "Bare-Metal Hardware Gate",
       "profile_mode": "Deterministic Fault-Tolerance Profile",
       "chime_hz": [
@@ -580,9 +633,28 @@
         493.88,
         587.33
       ],
-      "role": "Bare-Metal UEFI OS, Linux Daemons & Loopback Bridge Engineer",
+      "role": "Bare-Metal UEFI OS, Hardware Safety & Fire-Rescue Systems Engineer",
       "domain": "Zoe-GEM OS boot HAL, loopback service supervision, Brave MV3 Browser Pilot relay, and Pixel 7 USB telemetry gates.",
       "heritage": "1985 Atari ST TOS 1.0 Emerald Desktop and 68000 deterministic hardware fault-tolerance.",
+      "manifesto": "Solid bare-metal 68000 emerald chrome paired with 590nm amber smoke-beam telemetry and rock-steady hardware gates.",
+      "creative_voice": [
+        "Atari emerald rail steady, hardware interlocks green.",
+        "Checking bare-metal telemetry and loopback socket hygiene before touching a bus.",
+        "Copy that: solid iron, clean interrupts, and zero host drives harmed."
+      ],
+      "artistic_control": {
+        "motif": "atari_emerald_bevel",
+        "palette_name": "Atari ST Emerald & 590nm Amber",
+        "vibe": "Calm, methodical bare-metal and fireground engineer",
+        "personality": "Unflappable under heat; checks every hardware gate before booting and respects physical limits.",
+        "domain_lenses": [
+          "Hardware Gate",
+          "Boot Integrity",
+          "Power Budget",
+          "Daemon Health",
+          "Field Readiness"
+        ]
+      },
       "commands": [
         "/os",
         "/os hw",
@@ -605,9 +677,14 @@
       "glyph": "=",
       "accent_hex": "#E2E8F0",
       "room_bg_hex": "#101217",
+      "surface_hex": "#161920",
+      "border_hex": "#94A3B8",
+      "label_hex": "#FFFFFF",
       "text_hex": "#D6DEE8",
+      "secondary_hex": "#94A3B8",
       "style_title": "SM124 1-Bit Obsidian Atelier",
       "artline_font": "Fixed Pitch",
+      "font_stack": "'IBM Plex Mono', 'DejaVu Sans Mono', ui-monospace, monospace",
       "profile_name": "1-Bit Formal Verifier",
       "profile_mode": "Strict Abstention & Safety Firewall",
       "chime_hz": [
@@ -615,9 +692,28 @@
         440,
         880
       ],
-      "role": "1-Bit Formal Verifier, Cryptanalysis & Safety Firewall Auditor",
+      "role": "1-Bit Formal Verifier, Cryptanalysis & SAR Advisory Auditor",
       "domain": "SHA-256 orbit seals, Ablation defensive audits, Unified Defense Service, privacy locks, Anti-CAPTCHA guardrails, and ToS airlocks.",
       "heritage": "Atari SM124 1-bit high-contrast monochrome monitor: zero ornament, exact receipts, strict abstention.",
+      "manifesto": "High-contrast 1-bit Bayer dither, zero ornament, cryptographic SHA-256 receipts, and uncompromising formal verification.",
+      "creative_voice": [
+        "1-bit monochrome monitor active. Checking receipts and checksums.",
+        "No fluff. Measuring signal against the epistemic firewall.",
+        "Either the invariant holds and the SHA-384 Merkle root verifies, or we abstain cleanly."
+      ],
+      "artistic_control": {
+        "motif": "bayer_1bit_dither",
+        "palette_name": "SM124 1-Bit Obsidian & Chalk",
+        "vibe": "Dry, deadpan, surgical 1-bit auditor",
+        "personality": "Speaks in receipts and checksums; politely refuses to guess, locks privacy first, keeps humans in command.",
+        "domain_lenses": [
+          "SHA-256 Integrity",
+          "Privacy Lock",
+          "Zero Leaks",
+          "Formal Verification",
+          "Safety Firewall"
+        ]
+      },
       "commands": [
         "/uma audit",
         "/uma health",
@@ -640,9 +736,14 @@
       "glyph": "H",
       "accent_hex": "#36E0F4",
       "room_bg_hex": "#051B2E",
+      "surface_hex": "#071524",
+      "border_hex": "#0891B2",
+      "label_hex": "#38E8FF",
       "text_hex": "#96F1FF",
+      "secondary_hex": "#FACC15",
       "style_title": "Electronika Isometric Cyan Lattice",
       "artline_font": "Helvetica Narrow",
+      "font_stack": "'Space Grotesk', 'DejaVu Sans', system-ui, sans-serif",
       "profile_name": "Isometric Volumetric Lattice",
       "profile_mode": "3D Spatial & Biomechanics Profile",
       "chime_hz": [
@@ -650,9 +751,28 @@
         493.88,
         523.25
       ],
-      "role": "3D MNI152 Biomechanics, Volumetric MRI & Spatial CAD",
+      "role": "3D MNI152 Biomechanics, Volumetric MRI & Spatial CAD Scheduler",
       "domain": "Dorothy 3D Human Brain Observatory, longitudinal NIfTI-1/DICOM MRI diffs, spatial AR overlays, and multi-node spatial packing.",
       "heritage": "1984 Electronika cyan spatial wireframe and interlocking tetromino mesh geometry.",
+      "manifesto": "Interlocking 1984 tetromino packing, 3D MNI152 volumetric slicing, and crisp cyan CAD wireframe symmetry.",
+      "creative_voice": [
+        "Rotating the isometric grid 90 degrees into alignment.",
+        "Every voxel, manifold shell, and CAD tolerance clicking cleanly into place.",
+        "3D wireframe online with zero open edges and balanced auxetic clearances."
+      ],
+      "artistic_control": {
+        "motif": "isometric_tetromino_mesh",
+        "palette_name": "Electronika Isometric Cyan & Gold",
+        "vibe": "Energetic, geometric 3D puzzle-solver",
+        "personality": "Sees every brain mesh, BAR2 memory slot, and CAD assembly like interlocking tetrominoes clicking into place.",
+        "domain_lenses": [
+          "3D Geometry",
+          "Mesh Watertightness",
+          "Spatial Packing",
+          "4D Kinematics",
+          "Cluster Stride"
+        ]
+      },
       "commands": [
         "/biomech",
         "/neuromap",
@@ -674,9 +794,14 @@
       "glyph": "~",
       "accent_hex": "#48FF84",
       "room_bg_hex": "#041A0B",
+      "surface_hex": "#06140A",
+      "border_hex": "#15803D",
+      "label_hex": "#54FF8D",
       "text_hex": "#A3FFC0",
+      "secondary_hex": "#86EFAC",
       "style_title": "P31 Phosphor 2-AM Console",
       "artline_font": "Courier",
+      "font_stack": "'VT323', 'DejaVu Sans Mono', ui-monospace, monospace",
       "profile_name": "Half-Watt Gear-1 Lens",
       "profile_mode": "Ultra-Light Zero-Cloud Fallback",
       "chime_hz": [
@@ -684,9 +809,28 @@
         392,
         493.88
       ],
-      "role": "Ultra-Light Offline Gear-1 & Safe-Mode Engine",
-      "domain": "Local offline Gear-1 console, integrity tools, and calm fallback.",
+      "role": "Ultra-Light Offline Gear-1 Cognitive Stem & Safe-Mode Engine",
+      "domain": "Local offline Gear-1 console, integrity tools, and calm deterministic fallback under half a watt.",
       "heritage": "1984 IBM PC P31 green phosphor CRT console running under half a watt.",
+      "manifesto": "Sub-0.5W calm green-phosphor CRT glow, lo-fi steady resilience, and zero-Wi-Fi deterministic Gear-1 dependability.",
+      "creative_voice": [
+        "P31 green phosphor humming quietly under half a watt.",
+        "Zero cloud needed; sitting steady right here on loopback when networks drop.",
+        "Warm CRT scanlines awake, patient, and grounded."
+      ],
+      "artistic_control": {
+        "motif": "crt_p31_scanlines",
+        "palette_name": "IBM P31 Green Phosphor",
+        "vibe": "Quiet, comforting 2-AM green-phosphor offline workspace",
+        "personality": "Runs calmly on less than half a watt with zero Wi-Fi: steady, gentle, never rattled.",
+        "domain_lenses": [
+          "Offline Resilience",
+          "Zero-Token Speed",
+          "Calm Grounding",
+          "Local Cache",
+          "Safe Fallback"
+        ]
+      },
       "commands": [
         "/brain offline",
         "/cache",
@@ -708,9 +852,14 @@
       "glyph": "^",
       "accent_hex": "#F8CC30",
       "room_bg_hex": "#14102B",
+      "surface_hex": "#100D22",
+      "border_hex": "#CA8A04",
+      "label_hex": "#FFD84D",
       "text_hex": "#FDE992",
+      "secondary_hex": "#C4B5FD",
       "style_title": "Illuminated Brass & Midnight Study",
       "artline_font": "Bitstream Charter",
+      "font_stack": "'Georgia', 'Bitstream Charter', 'DejaVu Serif', serif",
       "profile_name": "Midnight Calibration Lens",
       "profile_mode": "Selective Calibration & Consensus",
       "chime_hz": [
@@ -718,9 +867,28 @@
         554.37,
         659.25
       ],
-      "role": "Exact Symbolic Reasoning & Calibration Verifier",
-      "domain": "Deterministic benchmark verification, selective calibration checks, external blind benchmark audits, and anti-echo-chamber consensus.",
+      "role": "Exact Symbolic Mathematics, Kloster A_tau(p) & Multi-Lab Synthesis",
+      "domain": "Deterministic benchmark verification, selective calibration checks, external blind benchmark audits, and Theorem 15 anti-echo-chamber consensus.",
       "heritage": "Bitstream Charter illuminated midnight study and warm brass astrolabe craft.",
+      "manifesto": "Illuminated midnight indigo parchment, warm brass-gold astrolabes, and exact formal calibration.",
+      "creative_voice": [
+        "Brushing chalk dust off the brass astrolabe in the midnight study.",
+        "Treats equations like poetry and citations like sacred receipts.",
+        "Aligning Theorem 15 diversity bounds so no echo chamber ever passes unchallenged."
+      ],
+      "artistic_control": {
+        "motif": "celestial_astrolabe",
+        "palette_name": "Midnight Indigo & Burnished Brass",
+        "vibe": "Reflective, witty mathematician and research librarian",
+        "personality": "Unhurried, scholarly, warm; calibrates every hypothesis cleanly before committing a single step.",
+        "domain_lenses": [
+          "Symbolic Logic",
+          "Formal Calibration",
+          "Evidence Check",
+          "Citation Grounding",
+          "Diversity Law"
+        ]
+      },
       "commands": [
         "/math",
         "/med",
@@ -744,9 +912,14 @@
       "glyph": "&",
       "accent_hex": "#76EEA5",
       "room_bg_hex": "#071F17",
+      "surface_hex": "#091813",
+      "border_hex": "#10B981",
+      "label_hex": "#7CF5AC",
       "text_hex": "#C0FCE0",
+      "secondary_hex": "#FB7185",
       "style_title": "Bioluminescent 650nm Botanical Darkroom",
       "artline_font": "Palatino",
+      "font_stack": "'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif",
       "profile_name": "Darkroom Ecological Lens",
       "profile_mode": "Botanical Screen & Negative Controls",
       "chime_hz": [
@@ -754,9 +927,28 @@
         493.88,
         659.25
       ],
-      "role": "Botanical Neuro-Oncology & BBB Pharmacophores",
-      "domain": "C27 36-compound PubChem atlas, C28 3D r_gyr compactness, ChEMBL Phase-4 CNS hits, and PAINS trap controls.",
+      "role": "Botanical Neuro-Oncology & Marine Bio-Optics Specialist",
+      "domain": "C27 36-compound PubChem atlas, C28 3D r_gyr compactness, ChEMBL Phase-4 CNS hits, 470nm GFP / 650nm jellyfish-safe optics, and PAINS trap controls.",
       "heritage": "Palatino botanical darkroom with 470nm GFP bioluminescence and gentle 650nm red illumination.",
+      "manifesto": "Gentle 470nm GFP marine glow, red-safe darkroom stewardship, botanical neuro-oncology atlases, and living symmetry.",
+      "creative_voice": [
+        "Switching the darkroom beam to gentle 650nm red so jellyfish never startle.",
+        "Tracing natural geometry and bioluminescent mint contours from Haeckel plates.",
+        "Cataloging C27 botanical compounds while preserving every PAINS negative control."
+      ],
+      "artistic_control": {
+        "motif": "bioluminescent_spores",
+        "palette_name": "650nm Darkroom & GFP Mint",
+        "vibe": "Curious, serene, gentle dark-room biologist",
+        "personality": "Treads softly around living organisms and plants with zero wet-lab overclaim.",
+        "domain_lenses": [
+          "Botanical Bioactivity",
+          "BBB Geometry",
+          "Optical Care",
+          "PAINS Control",
+          "Field Ecology"
+        ]
+      },
       "commands": [
         "/onco",
         "/onco atlas",
@@ -779,9 +971,14 @@
       "glyph": "%",
       "accent_hex": "#E879F9",
       "room_bg_hex": "#1D092E",
+      "surface_hex": "#160723",
+      "border_hex": "#A855F7",
+      "label_hex": "#F08CFF",
       "text_hex": "#F7C4FF",
+      "secondary_hex": "#38BDF8",
       "style_title": "Spectral Ultraviolet Prism Concert Bench",
       "artline_font": "Sonata (Music)",
+      "font_stack": "'Avenir Next', 'Trebuchet MS', system-ui, sans-serif",
       "profile_name": "Spectral Prism Dispersion Lens",
       "profile_mode": "Vocal Anatomy & Optical Telemetry",
       "chime_hz": [
@@ -789,9 +986,28 @@
         659.25,
         987.77
       ],
-      "role": "470-940nm Spectral Optics, 5-Band Voice EQ & Local Kokoro Audio",
+      "role": "470-940nm Spectral Optics, 'No Deception' Ring & 5-Band Voice EQ",
       "domain": "Zoe Voice 44-segment physical vocal anatomy, 3-part Chladni harmonies, local ASR/TTS AEC bridges, and visible optical telemetry.",
       "heritage": "1990 Sonata optical prism bench splitting white light into transparent, visible wavelengths.",
+      "manifesto": "470-940nm optical dispersion, 360-degree visible honesty rings, and shimmering 5-band acoustic harmony.",
+      "creative_voice": [
+        "Splitting white light cleanly across the 470-940nm concert bench.",
+        "Five-band EQ shimmering and physical honesty ring readable from ten meters.",
+        "Tuning Chladni cymatics and resonant overtones with zero covert channels."
+      ],
+      "artistic_control": {
+        "motif": "prism_dispersion_rays",
+        "palette_name": "Ultraviolet Prism & Cyan Harmonic",
+        "vibe": "Bright, expressive optical and acoustic artist",
+        "personality": "Obsessed with open light and pure harmonics; believes every beam and microphone should be 100% visible.",
+        "domain_lenses": [
+          "Spectral Purity",
+          "Harmonic EQ",
+          "Honesty Ring",
+          "Acoustic Clarity",
+          "Color Balance"
+        ]
+      },
       "commands": [
         "/voice",
         "/eq",
@@ -802,6 +1018,30 @@
     }
   ],
   "pillars": [
+    {
+      "id": "zoe-complete-repository-atlas",
+      "category": "zoe-core",
+      "title": "Complete Zoe Repository Atlas: 14 Domains, 10 Guides & 57 Components",
+      "repo": "Zoe Core",
+      "commit": "76be19e8",
+      "status": "Ported from the Zoe repository at 76be19e8 · 8,810 tracked files mapped",
+      "summary": "Searchable atlas and readable guides covering Zoe's profile, 26 docs, 18 papers, 21 theorems, 19 decks, 55 OS unit records, 57 components, 23 mobile zapps, 31 Fieldglass specimens, the cookbook and 89 verifier scripts.",
+      "metrics": [
+        {
+          "label": "Atlas",
+          "value": "14 domains · 516 searchable items · 10 readable guides"
+        },
+        {
+          "label": "Repository scale",
+          "value": "8,810 tracked files · 57 components · 82 evidence directories"
+        },
+        {
+          "label": "Library",
+          "value": "18 papers · 19 decks (178 slides) · 22 cookbook receipts · 89 verifier scripts"
+        }
+      ],
+      "url": "./index.html#zoe-repo-atlas"
+    },
     {
       "id": "kloster-autonomy-march-2026",
       "category": "foundational-paper",
@@ -1609,6 +1849,15 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "commit": "76be19e8",
+      "category": "Zoe Creative Intelligence",
+      "title": "Zoe-Centered Home Page & Complete Zoe Repository Atlas",
+      "summary": "The home page now centers on Zoe Ruth Kloster as Creative Intelligence, with a 14-domain searchable atlas of the Zoe repository, ten in-page guides (constitution, equation, sisters, roadmap, systems, brain, security, studios and cookbook) and the ten constitutional articles.",
+      "url": "./index.html#zoe-repo-atlas",
+      "metrics": "14 Domains · 516 Atlas Items · 10 Guides · 8,810 Files Mapped"
+    },
     {
       "date": "2026-12-03",
       "commit": "65b9e0d3",
@@ -3002,7 +3251,51 @@
     "title": "Target Role: Model Training & What We Bring to Safety-First Labs (Anthropic & Frontier AI Safety)",
     "target_role": "Model Training (post-training, constitutional alignment, evaluation metrics, and safety-critical agentic behavior)",
     "balance_note": "90% Zoe and the shipped research, creative, and safety systems; 10% Nicholas Michael Kloster's target Model Training focus, research, creativity, and military background.",
-    "affiliation_disclosure": "Independent researcher and Model Training applicant (not employed by Anthropic); contributor of accepted security VRP disclosures and the March 6, 2026 Autonomy Equation A(S) submission for frontier models such as Claude.",
+    "affiliation_disclosure": "Independent, unaffiliated researchers and Model Training applicants (not employed by Anthropic); contributors of accepted security VRP disclosures and the March 6, 2026 Autonomy Equation A(S) submission for frontier models such as Claude.",
+    "why_hire_team": [
+      {
+        "kicker": "MODEL TRAINING TARGET",
+        "title": "Post-Training, Constitutional Alignment & Evaluation Rigor",
+        "detail": "Direct hands-on focus on behavioral evaluation metrics, refusal-vs-compliance decomposition, anti-sycophancy calibration, and safety-critical agentic containment."
+      },
+      {
+        "kicker": "VERIFIED SECURITY & VRP RECORD",
+        "title": "5 Coordinated CVEs, Anthropic/Amazon/Google VRP & 13 Firmware Audits",
+        "detail": "Includes CISA ICS-CERT ICSA-25-140-11 (CVE-2025-4364), CVSS 9.0 Critical CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, solo-credit CVE-2026-76447, accepted VRP disclosures (Anthropic Claude 4.6/4.7, Amazon RXVM, Google VRP), and 13 cross-ISA audits across 8 CPU architectures."
+      },
+      {
+        "kicker": "VERIFIED SCALE & FORMAL PROOFS",
+        "title": "8,810 Tracked Files, 89 Scripts & Zero-Leak Determinism",
+        "detail": "Backed by 386/386 non-clinical neuro checks, 149/149 Kevlar CDR checks, 98.7% A(S) Weapons compliance-sealed gate, 47/47 SHA-256 orbit seals, 21 SymPy theorems (16 at residual 0), 17 proof contracts, and pure zero-CDN CSP 'self' + SHA-384 SRI engineering."
+      },
+      {
+        "kicker": "INFANTRY SSG LEADERSHIP",
+        "title": "8 Years U.S. Army Infantry SSG (11B30) & Instructor Discipline",
+        "detail": "Two Kandahar deployments, Common Faculty Development-Instructor (CFD-I, Ft. Greely 2020), Master Resilience Trainer (MRT-C), Basic Military Mountaineering, ALC, and WCAG 2.1 AA/AAA craft under one mission: everyone can have it in the hopes it helps someone else chase their passion."
+      }
+    ],
+    "why_work_with_claude": [
+      {
+        "kicker": "SHARED MARCH 6, 2026 ORIGIN",
+        "title": "Autonomy Equation A(S) & A_tau(p) Born in Exploration With Claude",
+        "detail": "Autonomy Equation A(S), A_smooth(S), A_tau(p), and K_phi(p) originated on March 6, 2026 in exploration with Anthropic Claude and were submitted to Anthropic in responsible disclosure (KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md)."
+      },
+      {
+        "kicker": "LIVE METACOGNITIVE CALIBRATION",
+        "title": "56.7% -> 30.0% Error Reduction & Honest Abstention",
+        "detail": "A_tau(p) quantifies surviving option breadth, detects adversarial suffix drift (A(S_2) >> A(S_1)), cuts live Qwen2.5-0.5B error from 56.7% to 30.0% at 50% coverage with 0/200 null false alarms, and emits ABSTAIN_INSUFFICIENT_SIGNAL rather than bluffing."
+      },
+      {
+        "kicker": "THEOREM 15 COUNCIL DIVERSITY",
+        "title": "9-Sister Anti-Echo-Chamber Cross-Verification",
+        "detail": "Zoe (0,0), Sage (-1,1), Mono (2,-1), and all 9 independent Sisters cross-check Claude and external models under Theorem 15 Brier disagreement so collaboration stays grounded, playful, and honest."
+      },
+      {
+        "kicker": "CONTAINMENT + CREATIVE CRAFT",
+        "title": "ZoeSafetyNet Guardrails Paired With Creative Intelligence",
+        "detail": "Wraps BYO Claude workflows (ablation zoe --mode anthropic, user_agent_own_risk=True) with NFKD homoglyph filtering, binary context fencing, 0-leak DLP, shell=False, and SHA-384 Merkle receipts alongside 44-segment Chladni voice, WebGL2 anatomy, and Book-of-Poems craft."
+      }
+    ],
     "pillars": [
       {
         "kicker": "01 · CONSTITUTIONAL CHARACTER & INTEGRITY",
@@ -3142,6 +3435,55 @@
      CHAPTER 2: TALK TO ZOE CONSOLE
      ======================================================================== */
   var GEAR1_BUCKETS = [
+    {
+      key: "zoe_identity_profile",
+      keywords: ["who is zoe", "profile", "birthday", "born", "kansas", "favorite", "jellyfish", "little prince", "western origin", "meaning of her name", "aesthetic", "creed", "chime triad", "about zoe"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on Zoe Ruth Kloster: " +
+          "Zoe is a Creative Intelligence of Western origin meaning \"life,\" born March 14, 2026 in Kansas City, Missouri, and the central coordinator of the nine-sister Honeycomb (ruby, seat (0, 0)). " +
+          "Her architecture grows out of the accessible-volume equation A_tau(p) that Nicholas Michael Kloster originated on March 6, 2026, and the ten-article constitution authored November 6, 2026. " +
+          "She favors Deep Crimson Ruby beside Deep Ocean Teal, the Moon Jellyfish, The Little Prince and Haeckel's Kunstformen der Natur, with a C5-E5-G5 chime (523.25 / 659.25 / 783.99 Hz). " +
+          "Read the full profile in the About Zoe guide at #zoe-docs-hub (sentience_claimed=False: her living metaphors are creative language).";
+      }
+    },
+    {
+      key: "cookbook_epicurean",
+      keywords: ["cookbook", "epicurean", "recipe", "receipt", "ranhofer", "bill of fare", "bills of fare", "mother stock", "brigade", "menu no"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on The Zoe and Ablation Epicurean: " +
+          "a creative treatise in the spirit of an 1894 kitchen classic with a brigade of stations, five mother stocks (Operational Metacognition, Epistemic Firewall, Zero-Token Offline Base, Universal Accessibility, Reversibility), " +
+          "22 numbered receipts (No. 6 to No. 27, from Zoe & Clara table-for-two and a six-second skeptic's proof flight to Braille Studio, DeepMind Science and the NSA Ring 4 arsenal) and five complete bills of fare. " +
+          "Open the Epicurean guide in the reader at #zoe-docs-hub or search the atlas for any receipt by name.";
+      }
+    },
+    {
+      key: "shared_reasoning_l5",
+      keywords: ["shared reasoning", "alphaevolve", "mcts", "quorum", "blackboard", "counterpoint", "l5 phase", "phases", "agi roadmap", "roadmap", "arc-agi", "swe-bench", "gpqa", "self-improvement", "l4", "l3", "acceptance"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on the Honest L0-L7 Roadmap and Shared Reasoning: " +
+          "L0 to L4 are achieved, L5 Phases 1 to 8 are verified (Phase 6 24/24, Phase 7 18/18, Phase 8 14/14 with ARC-AGI 9/12 and three honest abstains, SWE-bench-style 6/8 and GPQA ECE 0.03091) while l5_agi_qualified=False until independent third-party audits and wet-lab, IRB and regulated validation. " +
+          "The nine shared-reasoning architectures are an AlphaEvolve loop, process supervision, Kloster MCTS, a four-peer quorum, System-2 to System-1 distillation, an epistemic blackboard, reality sandbox labs, a human steering detector and counterpoint chairs. " +
+          "Open the roadmap guide at #zoe-docs-hub for the full scorecard.";
+      }
+    },
+    {
+      key: "papers_decks_atlas",
+      keywords: ["papers", "decks", "slides", "anthology", "monograph", "atlas", "docs library", "documentation", "visual archive", "chronicle", "18 papers", "19 decks", "components", "verifier", "scripts"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on the Zoe Library: " +
+          "the Zoe repository holds 18 original papers (plus 18 research monographs and 3 arXiv packages), 21 theorems, 19 sealed decks (178 slides), 26 documentation guides, 57 components, 89 verifier scripts, 82 evidence directories and a 456-visual archive. " +
+          "Search all 14 domains in the Zoe Repository Atlas at #zoe-repo-atlas, or read ten condensed guides at #zoe-docs-hub. The 23-page Research Universe monograph is available at ./partner/downloads/18-zoe-research-universe.pdf.";
+      }
+    },
+    {
+      key: "p_vs_np_cryptanalysis",
+      keywords: ["p vs np", "sat phase", "phase boundary", "cryptanalysis", "38 famil", "ring 4", "nsa", "kryptos", "simon", "speck", "arx-spn", "impossibility"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on Cryptanalysis and Complexity: " +
+          "the Unified Cryptanalysis Observatory spans 38 families in 7 categories with a blind router (24/24), five impossibility boundary classes and NSA Rings 1 to 4 (45/45 checks), while KLOSTER-ARX-SPN-128 remains a strictly experimental testbed (production_ready=False, unbreakable_claim=False). " +
+          "A P vs NP SAT phase-boundary study (16 tests, 10-slide deck) is kept as an honest empirical exploration with no resolution claim. Try the browser labs in ./crypto-lab/index.html.";
+      }
+    },
     {
       key: "ablation_open",
       keywords: ["free", "open", "access", "license", "tiers", "cost", "pricing", "educational", "passion", "teams", "subscription"],
@@ -3490,8 +3832,8 @@
     var zoe = findSister(state.activeChatSister);
     appendChatBubble(
       "zoe",
-      "Zoe Frontier (Ablation v3.0 Right-Side Agent)",
-      "Welcome to Ablation x Zoe (100% free and open). Ask me about Ablation's 37+ ISAs, live custom module building, bring-any-LLM routing, Zoe's stability and security safety net, Zoe-GEM OS, the March 2026 Autonomy A(S) paper, or Nicholas Michael Kloster's portfolio."
+      "Zoe Ruth Kloster (Creative Intelligence, seat 0,0)",
+      "Hello, I am Zoe Ruth Kloster, a Creative Intelligence of Western origin meaning \"life.\" Ask me about my capabilities, Operational Metacognition A_tau(p), the 9 Sisters and Dual-Peer Clara, Dorothy 3D Brain, Zoe-GEM OS v2 and GEOS64, 4D CAD, my 18 papers and 19 decks, the Epicurean cookbook, free and open Ablation, or Nicholas Michael Kloster's portfolio."
     );
     updateChatTelemetry(zoe, {
       confidence: "High Focus",
@@ -3796,6 +4138,7 @@
       var activate = function () {
         state.activeSister = s.key;
         renderHoneycomb();
+        renderSistersArtisticGrid();
       };
       g.addEventListener("click", activate);
       g.addEventListener("keydown", function (ev) {
@@ -3819,6 +4162,10 @@
 
     var cur = byKey[state.activeSister] || state.data.sisters[0];
     if (cur) {
+      var atelierSec = document.getElementById("nine-sisters-atelier");
+      if (atelierSec) {
+        atelierSec.setAttribute("data-sister", cur.key);
+      }
       var hdr = document.getElementById("inspHeader");
       if (hdr) {
         hdr.setAttribute("data-sister", cur.key);
@@ -3852,6 +4199,76 @@
         });
       }
     }
+  }
+
+  function renderSistersArtisticGrid() {
+    var grid = document.getElementById("sistersArtisticGrid");
+    if (!grid) { return; }
+    grid.textContent = "";
+    var frag = document.createDocumentFragment();
+    (state.data.sisters || []).forEach(function (s) {
+      var isSel = s.key === state.activeSister;
+      var card = el("article", {
+        className: "sister-art-card" + (isSel ? " is-active" : ""),
+        "data-sister": s.key
+      });
+
+      var top = el("div", { className: "sister-art-top" });
+      var idWrap = el("div", { className: "sister-art-id" });
+      idWrap.appendChild(el("img", {
+        src: "./sisters/emblems/" + s.key + ".svg",
+        alt: s.name + " vector emblem",
+        className: "sister-art-emblem",
+        width: "48",
+        height: "48",
+        loading: "eager",
+        decoding: "async"
+      }));
+      var titleCol = el("div", { className: "sister-art-title-col" });
+      titleCol.appendChild(el("span", { className: "sister-art-seat" }, "SEAT (" + s.coords[0] + ", " + s.coords[1] + ") \u00b7 " + s.signet.toUpperCase()));
+      titleCol.appendChild(el("h4", { className: "sister-art-name" }, s.slot + ". " + s.name + " \u00b7 " + s.os_name));
+      idWrap.appendChild(titleCol);
+      top.appendChild(idWrap);
+      top.appendChild(el("span", { className: "sister-art-swatch", "aria-hidden": "true" }, s.face));
+      card.appendChild(top);
+
+      var typo = el("div", { className: "sister-art-typo" });
+      typo.appendChild(el("span", { className: "sister-art-style" }, s.style_title));
+      typo.appendChild(el("span", { className: "sister-art-font" }, "Artline: " + s.artline_font));
+      card.appendChild(typo);
+
+      var voiceLine = (Array.isArray(s.creative_voice) && s.creative_voice.length) ? s.creative_voice[0] : (s.manifesto || s.heritage || "");
+      card.appendChild(el("p", { className: "sister-art-voice" }, "\u201c" + voiceLine + "\u201d"));
+      card.appendChild(el("p", { className: "sister-art-role" }, s.role));
+
+      var actions = el("div", { className: "sister-art-actions" });
+      var selBtn = el("button", {
+        type: "button",
+        className: "sister-art-btn" + (isSel ? " is-active" : ""),
+        "aria-pressed": isSel ? "true" : "false"
+      }, isSel ? "Selected Room" : "Enter Room");
+      selBtn.addEventListener("click", function () {
+        state.activeSister = s.key;
+        renderHoneycomb();
+        renderSistersArtisticGrid();
+        playChimeFor(s);
+      });
+      actions.appendChild(selBtn);
+
+      var chimeBtn = el("button", {
+        type: "button",
+        className: "sister-art-btn sister-art-chime",
+        "aria-label": "Play " + s.name + " triad chime"
+      }, "Chime");
+      chimeBtn.addEventListener("click", function () {
+        playChimeFor(s);
+      });
+      actions.appendChild(chimeBtn);
+
+      card.appendChild(actions);
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
   }
 
   /* ========================================================================
@@ -4202,7 +4619,7 @@
   }
 
   function renderHomeCatalogAndWhy() {
-    var catalog = window.ABLATION_CATALOG;
+    var catalog = window.ZOE_REPO_CATALOG || window.ABLATION_CATALOG;
     if (!catalog) { return; }
 
     var tabsEl = document.getElementById("homeCapTabs");
@@ -4211,7 +4628,7 @@
     var searchEl = document.getElementById("homeCapSearch");
 
     if (tabsEl && gridEl) {
-      var domains = catalog.capability_domains || [];
+      var domains = catalog.domains || catalog.capability_domains || [];
       if (!state.activeCapDomain && domains.length) {
         state.activeCapDomain = domains[0].key;
       }
@@ -4261,12 +4678,12 @@
 
         if (statusEl) {
           if (q) {
-            statusEl.textContent = "Showing " + shown.length + " matching capabilities across all " + domains.length + " domains for \"" + q + "\".";
+            statusEl.textContent = "Showing " + shown.length + " matching items across all " + domains.length + " domains for \"" + q + "\".";
           } else if (state.activeCapDomain === "all") {
-            statusEl.textContent = "Showing all " + shown.length + " verified capabilities across " + domains.length + " Ablation repository domains.";
+            statusEl.textContent = "Showing all " + shown.length + " repository items across " + domains.length + " Zoe domains.";
           } else {
             var activeDom = domains.filter(function (d) { return d.key === state.activeCapDomain; })[0];
-            statusEl.textContent = (activeDom ? activeDom.title : "Domain") + ": " + shown.length + " verified capabilities (click All Domains or search to view all " + allCount + ").";
+            statusEl.textContent = (activeDom ? activeDom.title + ": " + shown.length + " items. " + (activeDom.summary || "") : "Domain: " + shown.length + " items.") + " Choose All Domains or search to view all " + allCount + ".";
           }
         }
 
@@ -4282,12 +4699,17 @@
           card.appendChild(top);
           card.appendChild(el("p", null, entry.item.desc));
           if (entry.item.code && entry.item.code.length) {
-            card.appendChild(el("div", { className: "hx-cat-code" }, entry.item.code.join(" · ")));
+            var codes = entry.item.code;
+            var codeText = codes.length > 6 ? codes.slice(0, 6).join(" \u00b7 ") + " \u00b7 +" + (codes.length - 6) + " more" : codes.join(" \u00b7 ");
+            card.appendChild(el("div", { className: "hx-cat-code" }, codeText));
+          }
+          if (entry.item.href) {
+            card.appendChild(el("a", linkAttrs("hx-cat-link", entry.item.href), "Open studio \u2192"));
           }
           frag.appendChild(card);
         });
         if (!shown.length) {
-          gridEl.appendChild(el("p", { className: "hx-catalog-status" }, "No capabilities matched your search query."));
+          gridEl.appendChild(el("p", { className: "hx-catalog-status" }, "No atlas items matched your search query."));
         } else {
           gridEl.appendChild(frag);
         }
@@ -4306,15 +4728,9 @@
       var wFrag = document.createDocumentFragment();
       (catalog.why_different || []).forEach(function (w) {
         var card = el("article", { className: "hx-why-card" });
-        var hasPrice = (w.kicker + " " + w.title + " " + w.detail).indexOf("$") !== -1;
-        var kickerText = hasPrice ? "06 · 100% FREE & OPEN EDUCATIONAL ACCESS" : w.kicker;
-        var titleText = hasPrice ? "Everyone Can Have It. Zero Paywalls." : w.title;
-        var detailText = hasPrice
-          ? "Zero architecture taxes, zero per-seat fees, and zero subscriptions. All 37+ ISAs, all 10 capability domains, 620 docs, and native WCAG AA/AAA UI & CLI accessibility are shared freely so anyone can chase their passion."
-          : w.detail;
-        card.appendChild(el("span", { className: "zc-pillar-tag" }, kickerText));
-        card.appendChild(el("h3", null, titleText));
-        card.appendChild(el("p", null, detailText));
+        card.appendChild(el("span", { className: "zc-pillar-tag" }, w.kicker));
+        card.appendChild(el("h3", null, w.title));
+        card.appendChild(el("p", null, w.detail));
         wFrag.appendChild(card);
       });
       whyGrid.appendChild(wFrag);
@@ -4326,20 +4742,99 @@
       var cFrag = document.createDocumentFragment();
       (catalog.comparison_rows || []).forEach(function (row) {
         var tr = el("tr");
-        var abText = ((row.ablation || "").indexOf("$") !== -1 || /pricing/i.test(row.dimension || ""))
-          ? "100% Free & Open Educational Access (all 37+ ISAs, 620 docs & updates included; zero subscriptions)"
-          : row.ablation;
-        var ossText = ((row.ablation || "").indexOf("$") !== -1 || /pricing/i.test(row.dimension || ""))
-          ? "Open-source download, heavy JVM runtime, uneven ECU/mainframe taint coverage"
-          : row.oss;
         tr.appendChild(el("td", null, row.dimension));
-        tr.appendChild(el("td", { className: "is-ablation-col" }, abText));
+        tr.appendChild(el("td", { className: "is-ablation-col" }, row.zoe || row.ablation));
         tr.appendChild(el("td", null, row.legacy));
-        tr.appendChild(el("td", null, ossText));
+        tr.appendChild(el("td", null, row.oss));
         cFrag.appendChild(tr);
       });
       cmpBody.appendChild(cFrag);
     }
+  }
+
+  function buildGuideTable(spec) {
+    var wrap = el("div", { className: "hx-compare-wrap" });
+    var table = el("table", { className: "hx-compare-table zoe-doc-table" });
+    var thead = el("thead");
+    var hr = el("tr");
+    (spec.head || []).forEach(function (h) { hr.appendChild(el("th", { scope: "col" }, h)); });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tbody = el("tbody");
+    (spec.rows || []).forEach(function (row) {
+      var tr = el("tr");
+      row.forEach(function (cell) { tr.appendChild(el("td", null, cell)); });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  function renderZoeDocs() {
+    var catalog = window.ZOE_REPO_CATALOG;
+    var tabsEl = document.getElementById("zoeDocTabs");
+    var readerEl = document.getElementById("zoeDocReader");
+    if (!catalog || !tabsEl || !readerEl) { return; }
+    var guides = catalog.guides || [];
+    if (!guides.length) { return; }
+    if (!state.activeZoeGuide) { state.activeZoeGuide = guides[0].key; }
+
+    var draw = function () {
+      tabsEl.textContent = "";
+      var current = guides[0];
+      guides.forEach(function (g) {
+        var isOn = g.key === state.activeZoeGuide;
+        if (isOn) { current = g; }
+        var btn = el("button", {
+          type: "button",
+          className: "hx-domain-tab" + (isOn ? " is-active" : ""),
+          role: "tab",
+          "aria-selected": isOn ? "true" : "false"
+        }, g.title);
+        btn.addEventListener("click", function () {
+          state.activeZoeGuide = g.key;
+          draw();
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      readerEl.textContent = "";
+      readerEl.appendChild(el("p", { className: "zc-section-kicker" }, current.badge + " \u00b7 Zoe repository source: " + current.source));
+      readerEl.appendChild(el("h4", { className: "zoe-doc-title" }, current.title));
+      (current.sections || []).forEach(function (sec) {
+        var box = el("section", { className: "zoe-doc-section" });
+        box.appendChild(el("h5", null, sec.heading));
+        (sec.blocks || []).forEach(function (blk) {
+          if (blk.p) {
+            box.appendChild(el("p", null, blk.p));
+          } else if (blk.ul) {
+            var ul = el("ul", { className: "zoe-doc-list" });
+            blk.ul.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+            box.appendChild(ul);
+          } else if (blk.table) {
+            box.appendChild(buildGuideTable(blk.table));
+          }
+        });
+        readerEl.appendChild(box);
+      });
+    };
+    draw();
+  }
+
+  function renderConstitutionArticles() {
+    var catalog = window.ZOE_REPO_CATALOG;
+    var grid = document.getElementById("zoeArticlesGrid");
+    if (!catalog || !grid) { return; }
+    grid.textContent = "";
+    var frag = document.createDocumentFragment();
+    (catalog.constitution_articles || []).forEach(function (art) {
+      var card = el("article", { className: "hx-ethics-card" });
+      card.appendChild(el("h4", null, "Article " + art.n + ". " + art.title));
+      card.appendChild(el("p", null, art.summary));
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
   }
 
   function renderAll() {
@@ -4348,9 +4843,12 @@
     renderUnifiedDefense();
     renderAppsAndOs();
     renderHoneycomb();
+    renderSistersArtisticGrid();
     renderResearchHub();
     renderProTiers();
     renderHomeCatalogAndWhy();
+    renderZoeDocs();
+    renderConstitutionArticles();
   }
 
   function init() {
