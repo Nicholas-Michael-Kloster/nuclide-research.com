@@ -50,7 +50,7 @@ test("partner and talk workbenches satisfy strict CSP, zero CDNs, zero inline ha
         raw.startsWith("https://github.com/") ||
         raw.startsWith("https://nuclide-research.com/") ||
         raw.startsWith("https://medium.com/") ||
-        raw === "https://cash.app/$nicholasplus" ||
+        raw === "https://cash.app/$nicholaskloster2" ||
         raw.startsWith("https://nicholas-michael-kloster.github.io/")
       ) {
         continue;

@@ -3061,8 +3061,8 @@
     ],
     "optional_support": {
       "label": "Optional Voluntary Support (Cash App)",
-      "handle": "$nicholasplus",
-      "url": "https://cash.app/$nicholasplus",
+      "handle": "$nicholaskloster2",
+      "url": "https://cash.app/$nicholaskloster2",
       "note": "Strictly optional, non-commercial goodwill support for compute and workstation research with zero prices, zero paywalls, and zero gated deliverables."
     },
     "cves": [
@@ -3111,7 +3111,7 @@
     "portfolio_url": "./portfolio/index.html",
     "github_profile": "https://github.com/Nicholas-Michael-Kloster",
     "medium_profile": "https://medium.com/@zellkernel",
-    "optional_support_url": "https://cash.app/$nicholasplus"
+    "optional_support_url": "https://cash.app/$nicholaskloster2"
   },
   "ecosystem_showcase": {
     "ablation_and_zoe_hub": {

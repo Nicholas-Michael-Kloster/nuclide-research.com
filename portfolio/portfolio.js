@@ -166,15 +166,15 @@
     var statusEl = document.getElementById("cashtagCopyStatus");
     if (copyBtn && statusEl) {
       copyBtn.addEventListener("click", function () {
-        var tag = "$nicholasplus";
+        var tag = "$nicholaskloster2";
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(tag).then(function () {
-            statusEl.textContent = "Copied $nicholasplus to clipboard (strictly optional voluntary support).";
+            statusEl.textContent = "Copied $nicholaskloster2 to clipboard (strictly optional voluntary support).";
           }).catch(function () {
-            statusEl.textContent = "Optional Cash App Cashtag: $nicholasplus (https://cash.app/$nicholasplus)";
+            statusEl.textContent = "Optional Cash App Cashtag: $nicholaskloster2 (https://cash.app/$nicholaskloster2)";
           });
         } else {
-          statusEl.textContent = "Optional Cash App Cashtag: $nicholasplus (https://cash.app/$nicholasplus)";
+          statusEl.textContent = "Optional Cash App Cashtag: $nicholaskloster2 (https://cash.app/$nicholaskloster2)";
         }
       });
     }

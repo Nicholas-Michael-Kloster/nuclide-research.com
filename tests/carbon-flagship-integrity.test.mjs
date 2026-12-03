@@ -507,7 +507,7 @@ test("all 18 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
         raw.startsWith("https://nicholas-michael-kloster.github.io/") ||
         raw.startsWith("https://nuclide-research.com/") ||
         raw.startsWith("https://medium.com/") ||
-        raw === "https://cash.app/$nicholasplus"
+        raw === "https://cash.app/$nicholaskloster2"
       ) {
         continue;
       }
