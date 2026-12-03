@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide_m5_wt",
-  "generated_at": "2026-12-03T05:04:40Z",
+  "generated_at": "2026-12-03T05:09:12Z",
   "hash_algorithm": "SHA-384",
   "file_count": 145,
-  "merkle_root_sha384": "b28380bed958f7939a451fc9b1db3d37e3b35e24cb45d9a7e657747f4f8307c42a98e69c2d5b236b9bc76022a2750437",
+  "merkle_root_sha384": "b675e49da98048c69e90e8c9f2e1ace53c3b9258ea115c688348534a6599957cc89a64f774d0c6489e4fe35130c4b06e",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -161,17 +161,17 @@
     },
     {
       "path": "assets/plates/couture-look-01-titanium-corset.jpg",
-      "size_bytes": 130738,
-      "sha256": "9b315d499a22c231d432be635be9c2085fbc73c04c4d16263555669a128919e2",
-      "sha384": "b1875370e0675ad4c591d9ea9de326088edd59c76526f1027082282d81366e175003da02e08b0bed56638a023ef9ea13",
-      "sri": "sha384-sYdTcOBnWtTFkdnqneMmCI7dWcdlJvECcIIoLYE2bhdQA9oC4IsL7VZjigI++eoT"
+      "size_bytes": 164218,
+      "sha256": "73d54f382437a22da889458528f93aa01dca79f4a3d1c9026245a6c90ec9f81e",
+      "sha384": "39935e88ee9d18e9245c49b9d1578e243ceeaa7d76caab2c94273d6623e30fcc6a498bd1e82cb71c276c0c7f84f17f5c",
+      "sri": "sha384-OZNeiO6dGOkkXEm50VeOJDzuqn12yqsslCc9ZiPjD8xqSYvR6Cy3HCdsDH+E8X9c"
     },
     {
       "path": "assets/plates/couture-look-02-dmanus-gauntlet.jpg",
-      "size_bytes": 139916,
-      "sha256": "39f90f834ecad90e7c3cd5d52a9294f27871f1540d26778948c01939ca614394",
-      "sha384": "efb8118d1b5f79daf1ed9603135e906c721d443c3fe67e67b71a0cd05ca9309ca65c78bea65ad079be0f04ee345974a4",
-      "sri": "sha384-77gRjRtfedrx7ZYDE16QbHIdRDw/5n5ntxoM0FypMJymXHi+plrQeb4PBO40WXSk"
+      "size_bytes": 187519,
+      "sha256": "0ee4721bf10e178965f8eaaa092e3eea60809a2fc72d4fe78535828d3725db40",
+      "sha384": "1e60e8ff24f60bc450fce722880b235b7c35ae480d4da88e8b347c91acae1c08c5f0d9914510b9adf4eb8a91319efc83",
+      "sri": "sha384-HmDo/yT2C8RQ/OciiAsjW3w1rkgNTaiOizR8kayuHAjF8NmRRRC5rfTripExnvyD"
     },
     {
       "path": "assets/plates/couture-look-03-artisanal-objects.jpg",
@@ -182,10 +182,10 @@
     },
     {
       "path": "assets/plates/couture-look-04-tensegrity-cape.jpg",
-      "size_bytes": 153792,
-      "sha256": "40ce8f95a338e0cb4a4f64950d66d7f684fc4b6668a9a403b918e39e197c7139",
-      "sha384": "28e63bf925b8c8afe5b8dcc74c9da2b760491cddd343a0caed8cdcb2b27dfeafa882e95ccd3ffe8bc28b3b0ee80bd020",
-      "sri": "sha384-KOY7+SW4yK/luNzHTJ2it2BJHN3TQ6DK7YzcsrJ9/q+ogulczT/+i8KLOw7oC9Ag"
+      "size_bytes": 193688,
+      "sha256": "21d73b6c025c6bbed1ca3a8d4eafb053b1ef8d6765b633ae0bdcdb7d11cd38da",
+      "sha384": "68e28a867d315b42af6df8f49255f11af7fccf9b1e69b19393d20a4c872e80f0e5e1e55ce4e73aca53e9faef4867be82",
+      "sri": "sha384-aOKKhn0xW0Kvbfj0klXxGvf8z5seabGTk9IKTIcugPDl4eVc5Oc6ylPp+u9IZ76C"
     },
     {
       "path": "assets/plates/couture-look-05-kinetic-wrist.jpg",
@@ -252,10 +252,10 @@
     },
     {
       "path": "assets/plates/zoe-anatomia-photoreal-portrait.jpg",
-      "size_bytes": 105736,
-      "sha256": "0d792b3e38bece74b4532ebfe28cc0698860a6b04e9eae77b8d8422877b451a6",
-      "sha384": "d3be5eb9dc70c94bf31edef3113df0561ef1943187160c26b318c7bbf9f367eab0e5ac0501b2c409e7b6e5ed58239012",
-      "sri": "sha384-075eudxwyUvzHt7zET3wVh7xlDGHFgwmsxjHu/nzZ+qw5awFAbLECee25e1YI5AS"
+      "size_bytes": 167007,
+      "sha256": "c3923dc55d0826410fd9f8fd241614378d95224edeea58bde9ac6b95743b1be9",
+      "sha384": "718728a6495a3f3ddffa117359c688a95ed69c4489acf0a79755bfd6bea8ae82ff325a84b97300f64a31847f17955a3b",
+      "sri": "sha384-cYcopklaPz3f+hFzWcaIqV7WnESJrPCnl1W/1r6oroL/MlqEuXMA9koxhH8XlVo7"
     },
     {
       "path": "assets/plates/zoe-body-to-mind-loop.png",
@@ -644,10 +644,10 @@
     },
     {
       "path": "couture/index.html",
-      "size_bytes": 37914,
-      "sha256": "106eab62dfe02499ccc8d0da30e97935f36e1a3802efdc881babaec0435a58e9",
-      "sha384": "9a3fc52583f63171a2f11e6757d08f001696b6e8f47db2f1ee3bd059605a535e851d84da3b665ae2623ea82b94d9e589",
-      "sri": "sha384-mj/FJYP2MXGi8R5nV9CPABaWtuj0fbLx7jvQWWBaU16FHYTaO2Za4mI+qCuU2eWJ"
+      "size_bytes": 38135,
+      "sha256": "b3587c1cb88c0d429f77a5bc7c927649f310407bf526836d1c6cb69e09ec3ec1",
+      "sha384": "82757d5f33de9cb9cbc7e3056dcdcf2fb179111f93a2369975782499e1c5db4a56d06a31740975b69b2b728ed4debeb3",
+      "sri": "sha384-gnV9XzPenLnLx+MFbc3PL7F5ER+TojaZdXgkmeHF20pW0GoxdAl1tpsrco7U3r6z"
     },
     {
       "path": "crypto-lab/crypto-lab.css",
