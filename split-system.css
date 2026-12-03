@@ -222,26 +222,28 @@ body[data-theme="nocturnal"] [tabindex]:focus-visible {
   border-color: #F8CC30;
 }
 
+.ns-hire-cta,
 .ns-buy-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  padding: 6px 16px;
+  padding: 6px 15px;
   border-radius: 999px;
   background: linear-gradient(135deg, #B31237 0%, #D1232A 100%);
   border: 1.5px solid #F2BE46;
   color: #FFFDF6 !important;
   font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-decoration: none;
   white-space: nowrap;
   box-shadow: 0 4px 14px rgba(209, 35, 42, 0.36);
   transition: transform 0.16s ease, filter 0.16s ease;
 }
 
+.ns-hire-cta:hover,
 .ns-buy-cta:hover {
   transform: translateY(-1px);
   filter: brightness(1.08);
@@ -796,36 +798,40 @@ body[data-theme="nocturnal"] .ns-dir-sub {
   color: #FFFDF6;
 }
 
-/* Tighten desktop spacing between 961px and 1160px so horizontal bar stays single-row */
-@media (max-width: 1160px) and (min-width: 961px) {
+/* Tighten desktop spacing between 1024px and 1260px so 6-link horizontal bar stays single-row */
+@media (max-width: 1260px) and (min-width: 1024px) {
   .ns-bar-inner {
     gap: 6px;
     padding: 6px 12px;
   }
+  .ns-desktop-nav {
+    gap: 2px;
+  }
   .ns-link {
-    padding: 6px 8px;
+    padding: 6px 7px;
     font-size: 0.8125rem;
   }
   .ns-home-pill {
-    padding: 6px 11px;
-    font-size: 0.8125rem;
+    padding: 6px 10px;
+    font-size: 0.78rem;
     letter-spacing: 0.04em;
   }
   .ns-map-btn,
   .ns-theme-toggle,
+  .ns-hire-cta,
   .ns-buy-cta {
     padding: 6px 10px;
     font-size: 0.8125rem;
   }
 }
 
-/* Hex-Rays Mobile & Tablet Hamburger Navigation (<= 960px) */
-@media (max-width: 960px) {
+/* Hex-Rays Mobile & Tablet Hamburger Navigation (< 1024px, covering 992px / 767px / 420px / 390px) */
+@media (max-width: 1023px) {
   body.ns-split-ready {
     padding-top: 64px;
   }
   .ns-bar-inner {
-    padding: 5px 10px;
+    padding: 5px 12px;
     gap: 8px;
   }
   .ns-desktop-nav,
@@ -836,14 +842,18 @@ body[data-theme="nocturnal"] .ns-dir-sub {
     display: inline-flex;
   }
   .ns-home-pill,
+  .ns-hire-cta,
   .ns-buy-cta,
   .ns-hamburger-btn {
     min-height: 44px;
     min-width: 44px;
     padding: 6px 12px;
     font-size: 0.8125rem;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
   }
+}
+
+@media (max-width: 767px) {
   .folio-subhead {
     padding: 20px 16px;
   }
@@ -873,20 +883,31 @@ body[data-theme="nocturnal"] .ns-dir-sub {
   }
 }
 
-@media (max-width: 350px) {
+@media (max-width: 420px) {
   .ns-bar-inner {
     padding: 5px 8px;
-    gap: 6px;
+    gap: 5px;
+  }
+  .ns-actions-wrap {
+    gap: 5px;
+  }
+  .ns-brand-emblem {
+    width: 20px;
+    height: 20px;
   }
   .ns-brand-text {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     letter-spacing: 0.02em;
   }
-  .ns-home-pill,
+  .ns-home-pill {
+    gap: 5px;
+    padding: 6px 9px;
+  }
+  .ns-hire-cta,
   .ns-buy-cta,
   .ns-hamburger-btn {
     padding: 6px 9px;
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
   }
   .ns-mobile-utils {
     grid-template-columns: 1fr;
@@ -898,10 +919,14 @@ body[data-theme="nocturnal"] .ns-dir-sub {
   .ns-link,
   .ns-map-btn,
   .ns-theme-toggle,
+  .ns-hire-cta,
+  .ns-buy-cta,
   .ns-dir-item {
     transition: none !important;
   }
-  .ns-home-pill:hover {
+  .ns-home-pill:hover,
+  .ns-hire-cta:hover,
+  .ns-buy-cta:hover {
     transform: none !important;
   }
 }

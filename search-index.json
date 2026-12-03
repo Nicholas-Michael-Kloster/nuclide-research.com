@@ -1,17 +1,98 @@
 {
-  "contract": "nuclide.search_index.v7",
-  "generated_at": "2026-12-03T14:35:00Z",
-  "html_page_count": 17,
-  "entry_count": 119,
+  "contract": "nuclide.search_index.v8",
+  "generated_at": "2026-12-03T18:30:00Z",
+  "html_page_count": 18,
+  "entry_count": 128,
   "entries": [
     {
       "wing": "left",
-      "title": "Ablation Reverse Engineering ($500 One-Time Perpetual)",
-      "sub": "37+ ISAs, live custom module builder, bring any LLM or agent at your own risk, Zoe stability & security safety net, and full UI/CLI accessibility (teams & updates included, zero subscriptions)",
-      "badge": "ABLATION v3.0",
-      "href": "ablation/index.html",
-      "keywords": "ablation 500 perpetual license teams updates custom module builder any llm accessibility zoe safety net 37 isas headless",
+      "title": "Ablation Documentation Center (10 Core Guides & 620 Module References)",
+      "sub": "Getting Started, Architecture, CLI User Guide, Decompiler vs IR Lifter, Module Builder, ISO 26262 TCL3 Safety Manual, 8 Standards Matrix, 21 Known Anomalies, 9 Workflows & FAQ",
+      "badge": "DOCS (620)",
+      "href": "ablation/index.html#documentation",
+      "keywords": "documentation docs getting started architecture user guide iso 26262 tcl3 safety manual standards compliance anomalies workflows faq 620 modules",
+      "section": "Ablation Documentation"
+    },
+    {
+      "wing": "left",
+      "title": "All 135 Ablation Capabilities Across 10 Domains",
+      "sub": "GEM Workbench, 37+ ISAs, Core Static Engine, ReAct Reasoning, Security Research, Firmware, Platforms, Protocols, Live Ecosystems & DocIN",
+      "badge": "135 CAPS",
+      "href": "ablation/index.html#all-capabilities",
+      "keywords": "capabilities 135 domains 343 analyzers gem core react security firmware platforms protocols ecosystems docin forge z3 dtw stomp",
+      "section": "Ablation Platform"
+    },
+    {
+      "wing": "other",
+      "title": "Standalone NuClide Tools: aimap, BARE, det, ftools, wupper, felix-tdaq-drivers & github-tos-audit",
+      "sub": "Verified security, behavioral reverse-engineering, low-level kernel driver, and offline ToS compliance tools across local NuClide repositories",
+      "badge": "TOOLS",
+      "href": "index.html#repo-deliverables",
+      "keywords": "aimap bare det ftools wupper felix-tdaq-drivers github-tos-audit nuclide-cryptogate safeconvert zoe-voice",
+      "section": "Other Stuff"
+    },
+    {
+      "wing": "right",
+      "title": "Target Role: Model Training & What We Bring to Safety-First Labs",
+      "sub": "Post-training, constitutional alignment, scalar alignment margin A(S)/A_tau(p), anti-sycophancy, verifier-in-the-loop cyber/bio rigor, and Zoe's creative craft",
+      "badge": "ANTHROPIC VALUE",
+      "href": "index.html#anthropic-valueprop",
+      "keywords": "anthropic model training post-training constitutional alignment evaluation metrics anti-sycophancy verifier cyber bio a(s) a_tau(p) nicholas michael kloster",
+      "section": "Portfolio & Career"
+    },
+    {
+      "wing": "right",
+      "title": "Zoe Constitution & Ethical Framework (7 Invariants + 98.7% / 386/386 Telemetry)",
+      "sub": "Always-visible 7 constitutional flags, anti-sycophancy & Theorem 15 abstention, Cognitive Stem-Layering identity, NFKD/DLP firewall, SHA-384 Merkle receipts, and A(S) margin",
+      "badge": "CONSTITUTION",
+      "href": "index.html#zoe-constitution",
+      "keywords": "zoe constitution ethics invariants advisory_only sentience_claimed merkle dlp theorem 15 98.7 386",
+      "section": "Zoe Safety"
+    },
+    {
+      "wing": "right",
+      "title": "Hire or Collaborate with Nicholas Michael Kloster",
+      "sub": "Open engineering, AI safety, security & reverse engineering, and assistive/BSI collaboration via nicholas@nuclide-research.com, GitHub & Medium (@zellkernel)",
+      "badge": "HIRE & COLLAB",
+      "href": "index.html#career",
+      "keywords": "hire collaborate nicholas@nuclide-research.com zoe@nuclide-research.com ablation@nuclide-research.com career mission",
+      "section": "Portfolio & Career"
+    },
+    {
+      "wing": "right",
+      "title": "Half 2: NuClide & Zoe Full Research Ecosystem Showcase",
+      "sub": "Zoe-GEM OS v2, Zoe Mobile OS, Zoe Frontier OS, CellGemma, Dorothy 3D Brain, Fieldglass, Maison Zoe Open CAD, D'Manus-5, and all 18 public modules",
+      "badge": "ECOSYSTEM",
+      "href": "index.html#ecosystem",
+      "keywords": "ecosystem showcase zoe-monorepo zoe-voice safeconvert nuclide-cryptogate aimap bare det ftools wupper felix-tdaq-drivers github-tos-audit",
+      "section": "Ecosystem"
+    },
+    {
+      "wing": "right",
+      "title": "Nicholas Michael Kloster: Portfolio, Resume, CVEs & Career Hub",
+      "sub": "5 coordinated CVEs, 13 cross-ISA firmware audits across 8 CPU architectures, Anthropic/Amazon/Google VRP disclosures, 21 theorems, U.S. Army SSG & collaboration CTAs",
+      "badge": "PORTFOLIO",
+      "href": "portfolio/index.html",
+      "keywords": "nicholas michael kloster portfolio resume cv hire collaboration cve-2025-4364 cve-2026-76420 firmware audits github medium zellkernel cash app nicholasplus",
+      "section": "Portfolio & Career"
+    },
+    {
+      "wing": "left",
+      "title": "ablation/zoe/ 9-Component Orbital Hub & GEM Lab",
+      "sub": "Embedded ZOE hub locking guiai-lab, graphics-environment-manager, gem-helen, brain-gem, cerotto, next-token-predictability, kevlar, pdf-signature-toolkit & Chalkboard",
+      "badge": "ZOE/ HUB",
+      "href": "ablation/index.html#zoe-hub",
+      "keywords": "ablation zoe orbital hub guiai-lab graphics-environment-manager gem-helen brain-gem cerotto next-token-predictability kevlar pdf-signature-toolkit chalkboard gem-lab",
       "section": "Ablation v3.0"
+    },
+    {
+      "wing": "left",
+      "title": "Why Ablation Is Radically Different (100% Free & Open)",
+      "sub": "Active taint-first discovery, live AST-validated module authoring, ISO 26262 TCL3 transparency, and 100% free educational access",
+      "badge": "WHY ABLATION",
+      "href": "index.html#why-different",
+      "keywords": "why ablation different comparison free open educational access taint z3 dtw stomp",
+      "section": "Ablation Platform"
     },
     {
       "wing": "left",
@@ -30,15 +111,6 @@
       "href": "ablation/index.html#module-builder",
       "keywords": "custom module builder scanner parser taint ast sha256 ablation module",
       "section": "Ablation"
-    },
-    {
-      "wing": "left",
-      "title": "Buy Ablation ($500 One-Time Perpetual)",
-      "sub": "Flat $500 purchase for everyone including teams. Keep forever, updates included, zero free tier, zero monthly subscriptions.",
-      "badge": "BUY $500",
-      "href": "index.html#buy",
-      "keywords": "buy ablation 500 perpetual order license teams forever updates zero subscriptions",
-      "section": "Purchase"
     },
     {
       "wing": "left",
@@ -106,10 +178,10 @@
     {
       "wing": "left",
       "title": "Zoe-GEM OS v2, GEOS64 (ZOE_GEOS_GEM.D64) & Zoe Frontier OS / Singularity Cockpit",
-      "sub": "107 GEM layers, 55 unified units, 118/118 E2E, MOS 6502 VM GEOS64, 244 host tests & 184-test Singularity Cockpit",
+      "sub": "107 GEM layers, 55 unified units, 118/118 E2E, MOS 6502 VM GEOS64, 244 host tests & 184-test Singularity Cockpit (QEMU KVM OVMF verified)",
       "badge": "ZOE OS",
       "href": "systems/index.html",
-      "keywords": "gem os geos64 d64 frontier os singularity cockpit zoe-frontier-os 184",
+      "keywords": "gem os geos64 d64 frontier os singularity cockpit zoe-frontier-os 184 qemu kvm ovmf uefi elf",
       "section": "Zoe Core"
     },
     {
@@ -133,10 +205,10 @@
     {
       "wing": "left",
       "title": "Zoe GEM OS Carbon v5.0 & Zoe Mobile OS / SafeConvert Studio",
-      "sub": "300-DPI GEM VDI workstation desktop, 120Hz LTPO Mobile OS simulator & SafeConvert 24-domain metrology",
+      "sub": "300-DPI GEM VDI workstation desktop, 120Hz LTPO Mobile OS simulator & SafeConvert 24-domain metrology (QEMU KVM OVMF verified)",
       "badge": "OS + MOBILE",
       "href": "systems/index.html",
-      "keywords": "gem os mobile os android app zapps ltpo kevlar safeconvert metrology",
+      "keywords": "gem os mobile os android app zapps ltpo kevlar safeconvert metrology qemu kvm ovmf uefi elf",
       "section": "Other Stuff"
     },
     {
@@ -1055,16 +1127,16 @@
       "sub": "642 modules across 37 ISAs & Runtimes in GEM Spatial IR plus 10-component zoe defense (:8778)",
       "badge": "OTHER STUFF",
       "href": "ablation/index.html",
-      "keywords": "other stuff ablation 37 isa spatial ir zoe defense kevlar"
+      "keywords": "other stuff ablation 37 isa spatial ir zoe defense kevlar qemu elf firmware"
     },
     {
       "wing": "other",
       "section": "Other Stuff",
       "title": "SafeConvert v1.0.0 (24-Domain Offline Metrology)",
-      "sub": "Deterministic cross-domain unit conversion and safe metrology paired with Zoe Mobile OS",
+      "sub": "Deterministic cross-domain unit conversion and safe metrology paired with Zoe Mobile OS (QEMU KVM OVMF verified)",
       "badge": "OTHER STUFF",
       "href": "systems/index.html",
-      "keywords": "other stuff safeconvert metrology offline conversion"
+      "keywords": "other stuff safeconvert metrology offline conversion qemu kvm ovmf uefi elf"
     },
     {
       "wing": "other",
@@ -1074,6 +1146,15 @@
       "badge": "OTHER STUFF",
       "href": "support/index.html",
       "keywords": "other stuff support bibtex reproducibility verification citation"
+    },
+    {
+      "wing": "right",
+      "section": "Zoe Core",
+      "title": "Maison Zoe Carbon v5.0: Printable Couture & Wearable CAD",
+      "sub": "19 watertight assemblies in ISO 10303-21 STEP, 3MF, STL & GLB, extra-oral PRL-01/UCC-01 lip interfaces, MZ-09 ocular prostheses, smart textiles & binocular eye CAD",
+      "badge": "COUTURE CAD",
+      "href": "couture/index.html",
+      "keywords": "couture maison zoe cad step 3mf stl glb prl-01 ucc-01 mz-09 ocular prostheses smart textiles binocular eye open hardware"
     }
   ]
 }

@@ -48,6 +48,9 @@ test("partner and talk workbenches satisfy strict CSP, zero CDNs, zero inline ha
         raw.startsWith("mailto:") ||
         raw.startsWith("data:") ||
         raw.startsWith("https://github.com/") ||
+        raw.startsWith("https://nuclide-research.com/") ||
+        raw.startsWith("https://medium.com/") ||
+        raw === "https://cash.app/$nicholasplus" ||
         raw.startsWith("https://nicholas-michael-kloster.github.io/")
       ) {
         continue;
@@ -70,7 +73,6 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
 
   assert.equal("acknowledgments" in data, false, "sisters-data.json must NOT contain obsolete acknowledgments array");
   assert.equal("founder_x" in (data.profile || {}), false, "sisters-data.json profile must NOT contain founder_x");
-  assert.equal("founder_cashapp" in (data.profile || {}), false, "sisters-data.json profile must NOT contain founder_cashapp");
 
   const plateFiles = (data.plates || []).map((p) => String(p.file || p.src || ""));
   for (const plateFile of plateFiles) {
@@ -152,9 +154,14 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   const abObj = JSON.parse(abRaw.slice(abStart + "var FALLBACK_DATA = ".length, abEnd));
   assert.deepEqual(abObj.ablation_modes, data.ablation_modes, "ablation.js FALLBACK_DATA.ablation_modes must match sisters-data.json");
   assert.deepEqual(abObj.ablation_tiers, data.ablation_tiers, "ablation.js FALLBACK_DATA.ablation_tiers must match sisters-data.json");
+  assert.equal(data.ablation_tiers.length, 1, "Expected single Free & Open ablation_tiers entry");
+  assert.equal(data.interaction_tiers.length, 1, "Expected single Free & Open interaction_tiers entry");
+  assert.equal(data.ablation_tiers[0].price, "Free & Open", "ablation_tiers[0].price must be 'Free & Open'");
+  assert.equal(data.interaction_tiers[0].price, "Free & Open", "interaction_tiers[0].price must be 'Free & Open'");
+  assert.notEqual(data.ablation_tiers[0].cta_href, "#buy", "ablation_tiers[0].cta_href must NOT point to #buy");
 });
 
-test("all 17 HTML pages coordinate onto the unified Left/Right split navigation system with zero U+2014", () => {
+test("all 18 HTML pages coordinate onto the unified Left/Right split navigation system with zero U+2014", () => {
   const pages = ["index.html"];
   for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
     if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
@@ -164,8 +171,8 @@ test("all 17 HTML pages coordinate onto the unified Left/Right split navigation 
       }
     }
   }
-  assert.equal(pages.length, 17, `Expected all 17 HTML pages (excluding removed portfolio and shop), found ${pages.length}`);
-  assert.equal(pages.includes(path.join("portfolio", "index.html")), false, "portfolio/index.html must not exist");
+  assert.equal(pages.length, 18, `Expected all 18 HTML pages (including portfolio/index.html, excluding removed shop), found ${pages.length}`);
+  assert.equal(pages.includes(path.join("portfolio", "index.html")), true, "portfolio/index.html must exist");
   assert.equal(pages.includes(path.join("shop", "index.html")), false, "shop/index.html must not exist");
 
   for (const rel of pages) {
@@ -180,13 +187,47 @@ test("all 17 HTML pages coordinate onto the unified Left/Right split navigation 
   assert.ok(homeHtml.includes("./assets/zoe-official-portrait.jpg"), "index.html must display centered Zoe portrait");
   assert.ok(homeHtml.includes("./assets/zoe-gem.svg"), "index.html must display ruby-sprout emblem");
   assert.equal(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster/ablation"), false, "index.html must NOT link to private ablation repo");
-  assert.ok(homeHtml.includes('id="editions"'), "index.html must have #editions section");
-  assert.ok(homeHtml.includes('id="proTiersGrid"'), "index.html must have #proTiersGrid container");
-  assert.ok(homeHtml.includes('id="buy"'), "index.html must have #buy static purchase section");
-  assert.ok(homeHtml.includes('id="zoe-frontier"'), "index.html must have #zoe-frontier section");
   assert.ok(homeHtml.includes('id="capabilities"'), "index.html must have #capabilities section");
+  assert.ok(homeHtml.includes('id="why-different"'), "index.html must have #why-different section");
+  assert.ok(homeHtml.includes('id="zoe-frontier"'), "index.html must have #zoe-frontier section");
+  assert.ok(homeHtml.includes('id="ecosystem"'), "index.html must have #ecosystem section");
+  assert.ok(homeHtml.includes('id="career"'), "index.html must have #career section");
   assert.ok(homeHtml.includes('id="papers"'), "index.html must have #papers section");
-  assert.ok(homeHtml.includes("$500") && homeHtml.includes("Keep forever"), "index.html must present flat $500 perpetual pricing");
+  assert.ok(homeHtml.includes("portfolio/index.html"), "index.html must link to portfolio/index.html");
+  assert.ok(/Free\s*(?:&amp;|&)\s*Open/i.test(homeHtml), "index.html must present Free & Open framing");
+  assert.ok(homeHtml.includes("nicholas@nuclide-research.com"), "index.html must display nicholas@nuclide-research.com");
+  assert.ok(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster"), "index.html must link to public GitHub profile");
+  assert.ok(homeHtml.includes("https://medium.com/@zellkernel"), "index.html must link to Medium profile");
+  assert.ok(homeHtml.includes("Anthropic"), "index.html #career must include Anthropic-ready VRP / A(S) attribution");
+  assert.ok(homeHtml.includes("Model Training"), "index.html #career must name target role 'Model Training'");
+  assert.ok(
+    fs.readFileSync(path.join(REPO_ROOT, "portfolio", "index.html"), "utf8").includes("Model Training"),
+    "portfolio/index.html must name target role 'Model Training'"
+  );
+  assert.ok(
+    /What\s+(?:We|I|Nicholas\s+Michael\s+Kloster)\s+Brings?\s+to\s+(?:Safety-First\s+Labs|the\s+Table)/i.test(homeHtml),
+    "index.html #career must include 'What We Bring to Safety-First Labs' or 'What I/Nicholas Michael Kloster Bring(s) to the Table'"
+  );
+  assert.equal(
+    /\bAnthropic\s+(?:employee|staff|engineer)\b|(?<!\bnot\s+)\bemployed\s+(?:at|by)\s+Anthropic\b/i.test(homeHtml),
+    false,
+    "index.html must NOT make false Anthropic employment claims"
+  );
+  const homeVisible = homeHtml.replace(/<details(?![^>]*\bopen\b)[^>]*>[\s\S]*?<\/details>/gi, "");
+  for (const inv of [
+    "advisory_only=True",
+    "clinical_action_authorized=False",
+    "cure_claim=False",
+    "wet_lab_validation_required=True",
+    "sentience_claimed=False",
+    "zoe_clone_claimed=False",
+    "l5_agi_qualified=False"
+  ]) {
+    assert.ok(homeVisible.includes(inv), `index.html must visibly display constitutional invariant: ${inv}`);
+  }
+  for (const banned of ["$500", "$1,099", "$8,599", "orders@", "Keep forever", 'id="buy"', "Price-Match", "Stripe", "Lemon Squeezy"]) {
+    assert.equal(homeHtml.includes(banned), false, `index.html must NOT contain pricing/selling token: ${banned}`);
+  }
 
   const abJs = fs.readFileSync(path.join(REPO_ROOT, "ablation", "ablation.js"), "utf8");
   const appJs = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");

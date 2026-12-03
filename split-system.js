@@ -22,55 +22,56 @@
   var ROOT = detectRootPrefix();
 
   var DESKTOP_NAV_ITEMS = [
-    { slug: "capabilities", label: "What It Does", href: "index.html#capabilities" },
+    { slug: "capabilities", label: "Capabilities", href: "index.html#capabilities" },
+    { slug: "why-different", label: "Why Ablation", href: "index.html#why-different" },
     { slug: "zoe-frontier", label: "Zoe Safety", href: "index.html#zoe-frontier" },
-    { slug: "editions", label: "Pricing", href: "index.html#editions" },
-    { slug: "ablation", label: "Engine Specs", href: "ablation/index.html" },
-    { slug: "papers", label: "Papers", href: "index.html#papers" }
+    { slug: "ablation", label: "Docs (620)", href: "ablation/index.html#documentation" },
+    { slug: "ecosystem", label: "Ecosystem & OS", href: "index.html#ecosystem" },
+    { slug: "portfolio", label: "Portfolio & Hire", href: "portfolio/index.html" }
   ];
 
   var MOBILE_NAV_ITEMS = [
-    { slug: "capabilities", label: "1. Here Is Everything Ablation Does", sub: "37+ ISAs, live module builder, any LLM & accessibility", href: "index.html#capabilities" },
-    { slug: "zoe-frontier", label: "2. Zoe Stability & Security Safety Net", sub: "Safety background, telemetry & constitutional bounds", href: "index.html#zoe-frontier" },
-    { slug: "editions", label: "3. Flat $500 One-Time Price", sub: "Keep forever, individuals & teams, updates included", href: "index.html#editions" },
-    { slug: "buy", label: "4. How to Buy Ablation ($500)", sub: "Static order workflow & offline verification", href: "index.html#buy" },
-    { slug: "ablation", label: "5. Full Engine Specs & 37+ ISAs", sub: "Interactive ISA matrix, module builder & headless CLI", href: "ablation/index.html" },
-    { slug: "papers", label: "6. Formal Papers & Equations", sub: "Autonomy A(S) (Mar 2026) & 21 formal theorems", href: "index.html#papers" }
+    { slug: "capabilities", label: "1. All 135 Capabilities (10 Domains)", sub: "37+ ISAs, 343 analyzers, module builder, any LLM & accessibility", href: "index.html#capabilities" },
+    { slug: "why-different", label: "2. Why Ablation Is Different", sub: "Active taint + Z3 discovery vs passive suites + comparison", href: "index.html#why-different" },
+    { slug: "zoe-frontier", label: "3. Zoe Stability & Security Safety Net", sub: "Safety background, telemetry & constitutional bounds", href: "index.html#zoe-frontier" },
+    { slug: "ablation", label: "4. Full Documentation Center (620 Docs)", sub: "10 guides, 8 standards (32/32 MET) & 21 known anomalies", href: "ablation/index.html#documentation" },
+    { slug: "ecosystem", label: "5. NuClide Ecosystem & Zoe-GEM OS", sub: "55 unified OS units, 9 Sisters, Crypto Lab, CAD & research hubs", href: "index.html#ecosystem" },
+    { slug: "portfolio", label: "6. Portfolio, Resume & Hire", sub: "Nicholas Michael Kloster portfolio, CVEs, papers & collaboration", href: "portfolio/index.html" }
   ];
 
   var DOWNLOADS_AND_HARDWARE_ITEMS = [
     {
       slug: "ablation",
       title: "Ablation Reverse Engineering Platform",
-      sub: "$500 perpetual license, 37+ ISAs, live custom module builder, BYO any-LLM, Zoe safety net & full accessibility",
-      badge: "ABLATION",
+      sub: "100% free & educational across 37+ ISAs, live module builder, BYO any-LLM, Zoe safety net & full accessibility",
+      badge: "FREE & OPEN",
       href: "ablation/index.html"
     },
     {
-      slug: "buy-ablation",
-      title: "Buy Ablation ($500 One-Time Perpetual)",
-      sub: "Everyone including teams, keep forever, updates included, zero free tier, zero monthly subscriptions",
-      badge: "BUY $500",
-      href: "index.html#buy"
+      slug: "portfolio",
+      title: "Nicholas Michael Kloster Portfolio & Resume",
+      sub: "Open career overview, 5 coordinated CVEs, 13 firmware audits, formal papers & hiring collaboration",
+      badge: "PORTFOLIO",
+      href: "portfolio/index.html"
     },
     {
       slug: "talk",
       title: "Zoe Stability & Security Studio",
-      sub: "Zoe agentic safety net, local Gear-1 / Qwen2.5, Amazon-FMR/Ergo & BYO-LLM guardrails",
+      sub: "Zoe agentic safety net, local Gear-1 / Qwen2.5, objective telemetry & BYO-LLM guardrails",
       badge: "ZOE SAFETY",
       href: "talk/index.html"
     },
     {
       slug: "systems",
       title: "Zoe-GEM OS v2 & Headless Runtime",
-      sub: "55 unified workstation OS units, UEFI bare-metal & CI/CD runner integration",
+      sub: "55 unified workstation OS units, UEFI bare-metal, Zoe Mobile OS & CI/CD runner integration",
       badge: "ZOE-GEM OS",
       href: "systems/index.html"
     },
     {
       slug: "sisters",
       title: "The 9 Canonical Sisters Council",
-      sub: "Hexagonal routing from Zoe-OS (0,0) through Lumen-OS (-1,0)",
+      sub: "Hexagonal routing from Zoe (0,0) through Lumen (-1,0)",
       badge: "9 SISTERS",
       href: "sisters/index.html"
     },
@@ -114,7 +115,7 @@
     },
     {
       slug: "support",
-      title: "Verification Suites, Licensing & Citation",
+      title: "Verification Suites, Open Access & Citation",
       sub: "Offline verification suites, BibTeX citations & CNSA 2.0 receipts",
       badge: "VERIFY",
       href: "support/index.html"
@@ -160,6 +161,27 @@
       sub: "Distributed reflex architecture archive",
       badge: "ARCHIVE",
       href: "cephalopod/index.html"
+    },
+    {
+      slug: "github-profile",
+      title: "Nicholas-Michael-Kloster on GitHub",
+      sub: "Public GitHub profile & nuclide-research.com site repo (28 code repos private)",
+      badge: "GITHUB",
+      href: "https://github.com/Nicholas-Michael-Kloster"
+    },
+    {
+      slug: "medium-zellkernel",
+      title: "Medium Technical Articles (@zellkernel)",
+      sub: "Security engineering write-ups & tool-protocol analysis by Nicholas Michael Kloster",
+      badge: "MEDIUM",
+      href: "https://medium.com/@zellkernel"
+    },
+    {
+      slug: "contact-nicholas",
+      title: "Hire or Collaborate (nicholas@nuclide-research.com)",
+      sub: "Direct contact for engineering, AI safety, security/RE & assistive/BSI roles",
+      badge: "CONTACT",
+      href: "mailto:nicholas@nuclide-research.com"
     }
   ];
 
@@ -185,6 +207,8 @@
     var path = (window.location && window.location.pathname) ? window.location.pathname : "";
     var all = DOWNLOADS_AND_HARDWARE_ITEMS.concat(ZOE_AND_RESEARCH_ITEMS);
     for (var i = 0; i < all.length; i++) {
+      var href = all[i].href || "";
+      if (/^(https?:|mailto:)/i.test(href)) continue;
       var s = all[i].slug;
       if (path.indexOf("/" + s + "/") !== -1) {
         return s;
@@ -337,11 +361,12 @@
     mapBtn.setAttribute("aria-label", "Open searchable directory of all pages");
     desktopNav.appendChild(mapBtn);
 
-    // 3. Right Actions: Theme Toggle + Buy $500 CTA + Mobile Hamburger Button
+    // 3. Right Actions: Theme Toggle + Hire / Collaborate CTA + Mobile Hamburger Button
     var actionsWrap = makeEl("div", "ns-actions-wrap");
 
     var barThemeBtn = makeEl("button", "ns-theme-toggle ns-desktop-only", currentTheme === "nocturnal" ? "Vellum" : "Velvet");
     barThemeBtn.type = "button";
+    barThemeBtn.id = "nsThemeBtn";
     barThemeBtn.setAttribute("data-theme-toggle", "true");
     barThemeBtn.setAttribute("data-theme-bound", "1");
     barThemeBtn.setAttribute("aria-pressed", currentTheme === "nocturnal" ? "true" : "false");
@@ -354,8 +379,8 @@
       setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
     });
 
-    var buyCta = makeEl("a", "ns-buy-cta", "Buy $500");
-    buyCta.href = ROOT + "index.html#buy";
+    var hireCta = makeEl("a", "ns-hire-cta ns-buy-cta", "Hire / Collaborate");
+    hireCta.href = ROOT + "index.html#career";
 
     var mobileMenuBtn = makeEl("button", "ns-hamburger-btn");
     mobileMenuBtn.type = "button";
@@ -373,7 +398,7 @@
     mobileMenuBtn.appendChild(menuLabel);
 
     actionsWrap.appendChild(barThemeBtn);
-    actionsWrap.appendChild(buyCta);
+    actionsWrap.appendChild(hireCta);
     actionsWrap.appendChild(mobileMenuBtn);
 
     inner.appendChild(brandWrap);
@@ -402,7 +427,7 @@
     mobilePanel.appendChild(mobileList);
 
     var mobileUtils = makeEl("div", "ns-mobile-utils");
-    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "All 17 Pages & Search");
+    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "All 18 Pages & Search");
     mobileDirBtn.type = "button";
     mobileDirBtn.addEventListener("click", function () {
       closeMobileMenu();
@@ -435,15 +460,15 @@
     dialog.setAttribute("aria-labelledby", "nsDrawerTitle");
 
     var topRow = makeEl("div", "ns-drawer-top");
-    var dTitle = makeEl("h2", "ns-drawer-title", "Ablation & Zoe Safety Directory");
+    var dTitle = makeEl("h2", "ns-drawer-title", "Ablation, Zoe Safety & NuClide Directory");
     dTitle.id = "nsDrawerTitle";
 
     var ctrlWrap = makeEl("div", "ns-drawer-controls");
     var searchIn = makeEl("input", "ns-drawer-search");
     searchIn.type = "search";
     searchIn.id = "nsDrawerSearch";
-    searchIn.placeholder = "Search Ablation, $500 license, Zoe safety, custom modules, or papers...";
-    searchIn.setAttribute("aria-label", "Search Ablation and Zoe Safety pages");
+    searchIn.placeholder = "Search Ablation, capabilities, Zoe safety, portfolio, ecosystem, or papers...";
+    searchIn.setAttribute("aria-label", "Search Ablation, Zoe Safety, Ecosystem, and Portfolio pages");
 
     var closeBtn = makeEl("button", "ns-drawer-close", "Close [Esc]");
     closeBtn.type = "button";
@@ -454,16 +479,16 @@
 
     var cols = makeEl("div", "ns-drawer-columns");
     var colL = makeEl("div", "ns-col");
-    colL.appendChild(makeEl("p", "ns-col-kicker", "Ablation & Zoe Safety Net"));
-    colL.appendChild(makeEl("h3", "ns-col-heading", "Platform, Purchase, Safety & OS"));
-    colL.appendChild(makeEl("p", "ns-col-lead", "Ablation $500 perpetual license, 37+ ISAs, custom module builder, Zoe safety net, and Zoe-GEM OS."));
+    colL.appendChild(makeEl("p", "ns-col-kicker", "Half 1 \u00B7 Ablation, Zoe & Portfolio"));
+    colL.appendChild(makeEl("h3", "ns-col-heading", "Platform, Safety, OS & Career"));
+    colL.appendChild(makeEl("p", "ns-col-lead", "100% free & educational Ablation, 37+ ISAs, custom modules, Zoe safety net, Zoe-GEM OS, and portfolio."));
     var listL = makeEl("div", "ns-card-list");
     colL.appendChild(listL);
 
     var colR = makeEl("div", "ns-col");
-    colR.appendChild(makeEl("p", "ns-col-kicker", "Formal Papers & Research Archive"));
-    colR.appendChild(makeEl("h3", "ns-col-heading", "Kloster Equations, Proofs & Archives"));
-    colR.appendChild(makeEl("p", "ns-col-lead", "Autonomy A(S) March 2026 paper, 21 Theorems, 17 Proofs, and open research archives."));
+    colR.appendChild(makeEl("p", "ns-col-kicker", "Half 2 \u00B7 Research, Archives & Profiles"));
+    colR.appendChild(makeEl("h3", "ns-col-heading", "Papers, Proofs, CAD & Public Links"));
+    colR.appendChild(makeEl("p", "ns-col-lead", "Autonomy A(S) March 2026 paper, 21 Theorems, 17 Proofs, open CAD/robotics archives, GitHub, and Medium."));
     var listR = makeEl("div", "ns-card-list");
     colR.appendChild(listR);
 
@@ -474,7 +499,7 @@
     backdrop.appendChild(dialog);
 
     function isDownloadsEntry(href) {
-      return /^(ablation|systems|couture|dmanus5|body|atelier|morphogenesis|cephalopod)\//.test(href || "");
+      return /^(ablation|portfolio|systems|couture|dmanus5|body|atelier|morphogenesis|cephalopod)\//.test(href || "");
     }
 
     function renderDirectory(filterText) {
@@ -489,9 +514,10 @@
             return;
           }
           var card = makeEl("a", "ns-dir-item");
-          var isExternal = /^https?:\/\//i.test(it.href || "");
-          card.href = isExternal ? it.href : (ROOT + it.href);
-          if (isExternal) {
+          var isHttp = /^https?:\/\//i.test(it.href || "");
+          var isMail = /^mailto:/i.test(it.href || "");
+          card.href = (isHttp || isMail) ? it.href : (ROOT + it.href);
+          if (isHttp) {
             card.target = "_blank";
             card.rel = "noopener noreferrer";
           }
@@ -559,7 +585,7 @@
     mobileMenuBtn.addEventListener("click", function () {
       if (mobilePanel.hidden) openMobileMenu(); else closeMobileMenu();
     });
-    buyCta.addEventListener("click", closeMobileMenu);
+    hireCta.addEventListener("click", closeMobileMenu);
     mapBtn.addEventListener("click", function () {
       if (backdrop.hidden) openDrawer(); else closeDrawer();
     });

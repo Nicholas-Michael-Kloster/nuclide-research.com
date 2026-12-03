@@ -335,7 +335,7 @@ body[data-theme="nocturnal"] :focus-visible,
   gap: 20px;
 }
 
-.ablation-buy-plate {
+.ablation-access-plate {
   margin-top: 26px;
   padding: 24px 26px;
   border-radius: var(--radius-md);
@@ -345,14 +345,14 @@ body[data-theme="nocturnal"] :focus-visible,
   text-align: center;
 }
 
-.ablation-buy-plate h3 {
+.ablation-access-plate h3 {
   margin: 0 0 8px;
   font-family: var(--font-serif);
   font-size: 1.32rem;
   color: var(--ink);
 }
 
-.ablation-buy-steps {
+.ablation-access-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
@@ -360,7 +360,7 @@ body[data-theme="nocturnal"] :focus-visible,
   text-align: left;
 }
 
-.ablation-buy-step {
+.ablation-access-step {
   padding: 14px 16px;
   border-radius: var(--radius-sm);
   background: var(--bg-page);
@@ -368,20 +368,20 @@ body[data-theme="nocturnal"] :focus-visible,
   min-width: 0;
 }
 
-.ablation-buy-step strong {
+.ablation-access-step strong {
   display: block;
   margin-bottom: 4px;
   color: var(--ink);
 }
 
-.ablation-buy-step p {
+.ablation-access-step p {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--ink-soft);
 }
 
-.ablation-buy-actions {
+.ablation-access-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -668,7 +668,7 @@ body[data-theme="nocturnal"] .license-footnote {
     order: 2;
     max-width: 480px;
   }
-  .ablation-buy-steps {
+  .ablation-access-steps {
     grid-template-columns: 1fr;
   }
   .isa-grid {
@@ -712,4 +712,385 @@ body[data-theme="nocturnal"] .license-footnote {
   min-height: 44px;
   min-width: 44px;
   padding: 8px 12px;
+}
+
+/* Complete 10-Domain Capabilities, Why Different, Comparison & Documentation Hub */
+.ab-catalog-box,
+.ab-docs-shell {
+  padding: 24px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 2px solid var(--vermilion);
+  box-shadow: inset 0 0 0 4px var(--bg-card), inset 0 0 0 5.5px var(--gold), var(--shadow-folio);
+}
+
+.ab-catalog-controls {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.ab-search-input {
+  width: 100%;
+  max-width: 560px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--gold);
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+
+.ab-tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ab-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--rule);
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ab-tab-btn:hover {
+  border-color: var(--ruby);
+  color: var(--ruby);
+}
+
+.ab-tab-btn.is-active {
+  background: var(--ruby);
+  border-color: var(--gold);
+  color: #FFFDF6;
+}
+
+.ab-cap-grid,
+.ab-why-grid,
+.ab-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ab-cap-card,
+.ab-why-card,
+.ab-ref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ruby);
+  min-width: 0;
+}
+
+.ab-why-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--gold);
+  border-top: 3px solid var(--ruby);
+  border-left-width: 1.5px;
+  box-shadow: var(--shadow-folio);
+}
+
+.ab-cap-card h3,
+.ab-cap-card h4,
+.ab-why-card h3,
+.ab-ref-card h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.ab-cap-card p,
+.ab-why-card p,
+.ab-ref-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.54;
+  color: var(--ink-soft);
+}
+
+.ab-code-path {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+
+.ab-compare-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 24px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--vermilion);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-folio);
+}
+
+.ab-compare-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.ab-compare-table th,
+.ab-compare-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+
+.ab-compare-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg-page);
+  color: var(--ink);
+  border-bottom: 2px solid var(--gold);
+}
+
+.ab-compare-table th.is-ablation-col,
+.ab-compare-table td.is-ablation-col {
+  background: rgba(179, 18, 55, 0.08);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+body[data-theme="nocturnal"] .ab-compare-table th.is-ablation-col,
+body[data-theme="nocturnal"] .ab-compare-table td.is-ablation-col {
+  background: rgba(209, 35, 42, 0.16);
+}
+
+.ab-compare-table td:first-child {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ab-doc-reader {
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1.5px solid var(--gold);
+}
+
+.ab-doc-title {
+  margin: 4px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  color: var(--ink);
+}
+
+.ab-doc-summary {
+  margin: 0 0 18px;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  max-width: 72ch;
+}
+
+.ab-doc-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.ab-doc-section h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--ruby);
+}
+
+.ab-doc-section p {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+  max-width: 78ch;
+}
+
+.ab-doc-pre {
+  margin: 8px 0 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #1B1016;
+  color: #FAF3F5;
+  border: 1px solid var(--gold);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.52;
+}
+
+.ab-doc-subgrid {
+  margin-top: 16px;
+}
+
+.ab-std-table-wrap {
+  margin-top: 14px;
+}
+
+.ab-ref-explorer {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 2px solid var(--rule);
+}
+
+.ab-ref-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ab-ref-head h3 {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  color: var(--ink);
+}
+
+.ab-ref-search-wrap {
+  flex: 1;
+  min-width: 240px;
+  max-width: 460px;
+}
+
+.ab-ref-more-wrap {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.ab-open-access-banner {
+  max-width: 820px;
+  margin: 22px auto 0;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 2px solid var(--gold);
+  border-left: 6px solid var(--emerald);
+  box-shadow: var(--shadow-folio);
+}
+
+.ab-open-access-banner h3 {
+  margin: 4px 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: var(--ink);
+}
+
+.ab-open-access-banner p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+/* Hex-Rays KPI Metrics Strip & ZOE Hub Grid */
+.ab-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ab-kpi-cell {
+  padding: 14px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1.5px solid var(--gold);
+  text-align: center;
+  min-width: 0;
+  box-shadow: var(--shadow-folio);
+}
+
+.ab-kpi-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--ruby);
+  line-height: 1.2;
+}
+
+.ab-kpi-label {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+.ab-zoe-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.ab-audit-note {
+  margin: 0 auto 18px;
+  max-width: 78ch;
+  text-align: center;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .ab-cap-grid,
+  .ab-why-grid,
+  .ab-ref-grid,
+  .ab-zoe-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ab-cap-grid,
+  .ab-why-grid,
+  .ab-ref-grid,
+  .ab-zoe-hub-grid {
+    grid-template-columns: 1fr;
+  }
+  .ab-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab-catalog-box,
+  .ab-docs-shell,
+  .ab-doc-reader,
+  .ablation-access-plate {
+    padding: 16px 14px;
+  }
 }

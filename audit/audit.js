@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var REPO_URL = "../ablation/index.html#buy";
+  var REPO_URL = "../ablation/index.html";
 
   var AUDIT_TIERS = [
     {
@@ -20,7 +20,7 @@
       ],
       primary_label: "Open Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
-      secondary_label: "Ablation ($500 Perpetual)",
+      secondary_label: "Ablation (Free & Open)",
       secondary_href: REPO_URL
     },
     {
@@ -39,7 +39,7 @@
       primary_label: "Launch Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
       secondary_label: "Zoe Downloads",
-      secondary_href: "../index.html#editions"
+      secondary_href: "../ablation/index.html#editions"
     },
     {
       id: "cicd-cbom",
@@ -55,7 +55,7 @@
         "Cross-referenced with NIST SP 800-218 and NSA CNSA 2.0"
       ],
       primary_label: "Zoe Downloads",
-      primary_href: "../index.html#editions",
+      primary_href: "../ablation/index.html#editions",
       secondary_label: "Reproducibility Guide",
       secondary_href: "../support/index.html"
     },

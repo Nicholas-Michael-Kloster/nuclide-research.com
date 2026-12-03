@@ -106,14 +106,30 @@ test("legacy payment worker, shop, checkout adapter, and raw book/phone referenc
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "page_breaks")), false, "page_breaks/ raw phone folder must never enter repository");
 });
 
-test("search-index.json and sitemap.xml are well-formed and exclude /portfolio/ and /shop/", () => {
+test("search-index.json and sitemap.xml are well-formed, include /portfolio/, exclude /shop/ and pricing", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 17, "search-index.json html_page_count must be 17");
-  assert.equal(/\/portfolio\//i.test(searchRaw), false, "search-index.json must not reference /portfolio/");
+  assert.equal(searchJson.html_page_count, 18, "search-index.json html_page_count must be 18");
+  assert.equal(/portfolio\/index\.html/i.test(searchRaw), true, "search-index.json must reference portfolio/index.html");
+  assert.equal(/couture\/index\.html/i.test(searchRaw), true, "search-index.json must reference couture/index.html");
+  assert.equal(/\bqemu\b/i.test(searchRaw), true, "search-index.json must contain 'qemu'");
+  const expectedPages = ["index.html"];
+  for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
+    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
+      const candidate = path.join(entry.name, "index.html");
+      if (fs.existsSync(path.join(REPO_ROOT, candidate))) {
+        expectedPages.push(candidate);
+      }
+    }
+  }
+  const indexedHrefs = new Set(searchJson.entries.map((e) => String(e.href || e.url || "").split("#")[0].replace(/^\.\//, "")));
+  for (const p of expectedPages) {
+    assert.ok(indexedHrefs.has(p), `search-index.json must index HTML page: ${p}`);
+  }
   assert.equal(/\/shop\//i.test(searchRaw), false, "search-index.json must not reference /shop/");
+  assert.equal(/#buy|\$500|\$1,099|\$8,599|orders@/i.test(searchRaw), false, "search-index.json must not contain pricing, orders@, or #buy");
   for (const entry of searchJson.entries) {
     for (const field of ["title", "summary", "description", "subtitle"]) {
       if (typeof entry[field] === "string") {
@@ -124,17 +140,17 @@ test("search-index.json and sitemap.xml are well-formed and exclude /portfolio/ 
 
   const sitemapRaw = fs.readFileSync(path.join(REPO_ROOT, "sitemap.xml"), "utf8");
   assert.equal(sitemapRaw.includes("\u2014"), false, "sitemap.xml must contain zero U+2014");
-  assert.equal(/\/portfolio\//i.test(sitemapRaw), false, "sitemap.xml must not contain /portfolio/");
+  assert.equal(/\/portfolio\//i.test(sitemapRaw), true, "sitemap.xml must include /portfolio/");
   assert.equal(/\/shop\//i.test(sitemapRaw), false, "sitemap.xml must not contain /shop/");
 });
 
-test("integrity.json and SHA256SUMS.site match live site files and SHA-384 binary Merkle root with all 17 CSP pages", () => {
+test("integrity.json and SHA256SUMS.site match live site files and SHA-384 binary Merkle root with all 18 CSP pages", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(manifest.contract, "nuclide-site-integrity/v1");
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 17);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 18);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
 
   const sorted = [...manifest.files].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));

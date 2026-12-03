@@ -97,6 +97,12 @@
     <priority>0.88</priority>
   </url>
   <url>
+    <loc>https://nuclide-research.com/portfolio/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
+  </url>
+  <url>
     <loc>https://nuclide-research.com/support/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>

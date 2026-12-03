@@ -109,26 +109,28 @@
   ],
   "ablation_tiers": [
     {
-      "id": "tier-perpetual",
-      "badge": "ONE-TIME PERPETUAL",
-      "name": "Ablation",
-      "price": "$500",
-      "unit": "one-time",
-      "access": "$500",
-      "cadence": "Everyone including teams \u00b7 Keep forever \u00b7 Updates included \u00b7 Zero subscriptions",
+      "id": "tier-open-access",
+      "badge": "100% FREE & OPEN EDUCATIONAL ACCESS",
+      "name": "Ablation Open Edition",
+      "price": "Free & Open",
+      "unit": "for everyone",
+      "access": "100% Free & Open",
+      "cadence": "Free & educational for individuals, students, researchers, and teams · Zero paywalls · Zero subscriptions",
       "highlight": true,
-      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net.",
+      "mission_quote": "Everyone can have it in the hopes it helps someone else chase their passion.",
+      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net, shared openly for everyone.",
       "features": [
-        "All 37+ ISA disassemblers, decompilers & taint engines",
-        "Live custom module builder during reverse engineering (ablation module)",
-        "Bring any LLM model or external CLI agent at your own risk",
-        "Zoe stability & security safety net with SHA-384 Merkle receipts",
-        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0",
-        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA)",
-        "Everyone including teams \u00b7 Keep forever \u00b7 Updates included when released"
+        "All 37+ ISA disassemblers, decompilers & 16-ISA interprocedural taint engines",
+        "Live custom module builder during reverse engineering (ablation module / Alt+M + FORGE gate)",
+        "Bring any LLM model or external CLI agent at your own risk behind Zoe's safety net",
+        "Zoe stability & security safety net with NFKD firewall, DLP redaction & SHA-384 Merkle receipts",
+        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0 automation",
+        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA, colorblind palettes)",
+        "Complete offline documentation (620 module docs, 21 known anomalies, 9 workflows, ISO 26262 TCL3)",
+        "Everyone can have it in the hopes it helps someone else chase their passion"
       ],
-      "cta_label": "Buy Ablation ($500)",
-      "cta_href": "#buy"
+      "cta_label": "Explore Full Docs",
+      "cta_href": "ablation/index.html#documentation"
     }
   ]
 };
@@ -383,17 +385,23 @@
     var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
     card.appendChild(el("span", { className: "tier-badge" }, t.badge));
     card.appendChild(el("h3", null, t.name));
-    card.appendChild(el("div", { className: "tier-price" }, t.access || t.price || "Open Access"));
+    card.appendChild(el("div", { className: "tier-price" }, t.access || t.price || "Free & Open"));
     card.appendChild(el("p", { className: "tier-cadence" }, t.cadence));
     if (t.summary) { card.appendChild(el("p", { className: "tier-cadence" }, t.summary)); }
     var details = el("details", { className: "tier-details", open: "" });
-    details.appendChild(el("summary", null, "Included capabilities"));
+    details.appendChild(el("summary", null, "Included open-access capabilities"));
     var ul = el("ul", { className: "tier-features" });
     (t.features || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
     details.appendChild(ul);
     card.appendChild(details);
+    var href = t.cta_href || "#documentation";
+    if (href.indexOf("ablation/index.html") === 0) {
+      href = "./" + href.slice("ablation/".length);
+    } else if (href.indexOf("index.html") === 0) {
+      href = "../" + href;
+    }
     var btnClass = t.highlight ? "btn btn-ruby" : "btn btn-teal-folio";
-    card.appendChild(el("a", linkAttrs(btnClass, t.cta_href), t.cta_label));
+    card.appendChild(el("a", linkAttrs(btnClass, href), t.cta_label));
     return card;
   }
 
@@ -446,11 +454,302 @@
     });
   }
 
+  function renderCapabilitiesAndDocs() {
+    var catalog = window.ABLATION_CATALOG;
+    if (!catalog) { return; }
+
+    // 1. All 10 Capability Domains + Live Search
+    var capTabs = document.getElementById("abCapTabs");
+    var capGrid = document.getElementById("abCapGrid");
+    var capStatus = document.getElementById("abCapStatus");
+    var capSearch = document.getElementById("abCapSearch");
+    if (capTabs && capGrid) {
+      var domains = catalog.capability_domains || [];
+      if (!state.activeCapDomain && domains.length) {
+        state.activeCapDomain = domains[0].key;
+      }
+
+      var drawCaps = function () {
+        var q = capSearch ? (capSearch.value || "").trim().toLowerCase() : "";
+        capTabs.textContent = "";
+        var totalAll = 0;
+        domains.forEach(function (d) { totalAll += (d.items || []).length; });
+
+        var addTab = function (key, label, count) {
+          var active = !q && state.activeCapDomain === key;
+          var btn = el("button", {
+            type: "button",
+            className: "ab-tab-btn" + (active ? " is-active" : ""),
+            role: "tab",
+            "aria-selected": active ? "true" : "false"
+          }, label + " (" + count + ")");
+          btn.addEventListener("click", function () {
+            if (capSearch) { capSearch.value = ""; }
+            state.activeCapDomain = key;
+            drawCaps();
+          });
+          capTabs.appendChild(btn);
+        };
+
+        addTab("all", "All Domains", totalAll);
+        domains.forEach(function (d) {
+          addTab(d.key, d.title, (d.items || []).length);
+        });
+
+        var matches = [];
+        domains.forEach(function (d) {
+          if (!q && state.activeCapDomain !== "all" && d.key !== state.activeCapDomain) { return; }
+          (d.items || []).forEach(function (it) {
+            if (q) {
+              var hay = (d.title + " " + it.name + " " + it.desc + " " + (it.code || []).join(" ")).toLowerCase();
+              if (hay.indexOf(q) === -1) { return; }
+            }
+            matches.push({ domain: d.title, item: it });
+          });
+        });
+
+        if (capStatus) {
+          if (q) {
+            capStatus.textContent = "Showing " + matches.length + " matching capabilities across all " + domains.length + " domains for \"" + q + "\".";
+          } else if (state.activeCapDomain === "all") {
+            capStatus.textContent = "Showing all " + matches.length + " verified capabilities across " + domains.length + " domains.";
+          } else {
+            var curD = domains.filter(function (d) { return d.key === state.activeCapDomain; })[0];
+            capStatus.textContent = (curD ? curD.title : "Domain") + ": " + matches.length + " capabilities (click All Domains or search to explore all " + totalAll + ").";
+          }
+        }
+
+        capGrid.textContent = "";
+        var frag = document.createDocumentFragment();
+        matches.forEach(function (entry) {
+          var card = el("article", { className: "ab-cap-card" });
+          if (q || state.activeCapDomain === "all") {
+            card.appendChild(el("span", { className: "cap-kicker" }, entry.domain));
+          }
+          card.appendChild(el("h3", null, entry.item.name));
+          card.appendChild(el("p", null, entry.item.desc));
+          if (entry.item.code && entry.item.code.length) {
+            card.appendChild(el("code", { className: "ab-code-path" }, entry.item.code.join(" · ")));
+          }
+          frag.appendChild(card);
+        });
+        if (!matches.length) {
+          capGrid.appendChild(el("p", { className: "isa-status-note" }, "No capabilities matched that search term."));
+        } else {
+          capGrid.appendChild(frag);
+        }
+      };
+
+      if (capSearch && capSearch.getAttribute("data-bound") !== "1") {
+        capSearch.setAttribute("data-bound", "1");
+        capSearch.addEventListener("input", drawCaps);
+      }
+      drawCaps();
+    }
+
+    // 2. Why Ablation Is Different + Comparison Table
+    var whyGrid = document.getElementById("abWhyGrid");
+    if (whyGrid) {
+      whyGrid.textContent = "";
+      var wFrag = document.createDocumentFragment();
+      (catalog.why_different || []).forEach(function (w) {
+        var card = el("article", { className: "ab-why-card" });
+        card.appendChild(el("span", { className: "cap-kicker" }, w.kicker));
+        card.appendChild(el("h3", null, w.title));
+        card.appendChild(el("p", null, w.detail));
+        wFrag.appendChild(card);
+      });
+      whyGrid.appendChild(wFrag);
+    }
+
+    var cmpBody = document.getElementById("abCompareBody");
+    if (cmpBody) {
+      cmpBody.textContent = "";
+      var cFrag = document.createDocumentFragment();
+      (catalog.comparison_rows || []).forEach(function (row) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, row.dimension));
+        tr.appendChild(el("td", { className: "is-ablation-col" }, row.ablation));
+        tr.appendChild(el("td", null, row.legacy));
+        tr.appendChild(el("td", null, row.oss));
+        cFrag.appendChild(tr);
+      });
+      cmpBody.appendChild(cFrag);
+    }
+
+    // 3. Complete Documentation Reader (10 Guides)
+    var docTabs = document.getElementById("abDocTabs");
+    var docReader = document.getElementById("abDocReader");
+    if (docTabs && docReader) {
+      var guides = catalog.doc_guides || [];
+      if (!state.activeDocKey && guides.length) {
+        state.activeDocKey = guides[0].key;
+      }
+
+      var drawDoc = function () {
+        docTabs.textContent = "";
+        var activeGuide = guides[0];
+        guides.forEach(function (g) {
+          var isOn = g.key === state.activeDocKey;
+          if (isOn) { activeGuide = g; }
+          var btn = el("button", {
+            type: "button",
+            className: "ab-tab-btn" + (isOn ? " is-active" : ""),
+            role: "tab",
+            "aria-selected": isOn ? "true" : "false"
+          }, g.title);
+          btn.addEventListener("click", function () {
+            state.activeDocKey = g.key;
+            drawDoc();
+          });
+          docTabs.appendChild(btn);
+        });
+
+        docReader.textContent = "";
+        if (!activeGuide) { return; }
+
+        docReader.appendChild(el("span", { className: "cap-kicker" }, activeGuide.badge));
+        docReader.appendChild(el("h3", { className: "ab-doc-title" }, activeGuide.title));
+        docReader.appendChild(el("p", { className: "ab-doc-summary" }, activeGuide.summary));
+
+        (activeGuide.sections || []).forEach(function (sec) {
+          var box = el("section", { className: "ab-doc-section" });
+          box.appendChild(el("h4", null, sec.heading));
+          box.appendChild(el("p", null, sec.body));
+          if (sec.code) {
+            var pre = el("pre", { className: "ab-doc-pre" });
+            pre.appendChild(el("code", null, sec.code));
+            box.appendChild(pre);
+          }
+          docReader.appendChild(box);
+        });
+
+        if (activeGuide.standards_rows && activeGuide.standards_rows.length) {
+          var wrap = el("div", { className: "ab-compare-wrap ab-std-table-wrap" });
+          var tbl = el("table", { className: "ab-compare-table" });
+          var thead = el("thead");
+          var htr = el("tr");
+          ["ID", "Requirement", "Framework", "Ablation Implementation", "Status"].forEach(function (h) {
+            htr.appendChild(el("th", { scope: "col" }, h));
+          });
+          thead.appendChild(htr);
+          tbl.appendChild(thead);
+          var tbody = el("tbody");
+          activeGuide.standards_rows.forEach(function (r) {
+            var tr = el("tr");
+            tr.appendChild(el("td", null, r.id));
+            tr.appendChild(el("td", null, r.requirement));
+            tr.appendChild(el("td", null, r.source));
+            tr.appendChild(el("td", null, r.practice));
+            tr.appendChild(el("td", { className: "is-ablation-col" }, r.status));
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          wrap.appendChild(tbl);
+          docReader.appendChild(wrap);
+        }
+
+        if (activeGuide.anomalies_rows && activeGuide.anomalies_rows.length) {
+          var aGrid = el("div", { className: "ab-cap-grid ab-doc-subgrid" });
+          activeGuide.anomalies_rows.forEach(function (a) {
+            var card = el("article", { className: "ab-cap-card" });
+            card.appendChild(el("span", { className: "cap-kicker" }, (a.ids && a.ids.length) ? a.ids.join(" · ") : "KNOWN ANOMALY"));
+            card.appendChild(el("h4", null, a.title));
+            card.appendChild(el("p", null, a.summary));
+            aGrid.appendChild(card);
+          });
+          docReader.appendChild(aGrid);
+        }
+
+        if (activeGuide.workflows_rows && activeGuide.workflows_rows.length) {
+          var wfGrid = el("div", { className: "ab-cap-grid ab-doc-subgrid" });
+          activeGuide.workflows_rows.forEach(function (wf) {
+            var card = el("article", { className: "ab-cap-card" });
+            card.appendChild(el("span", { className: "cap-kicker" }, "WORKFLOW · " + wf.slug));
+            card.appendChild(el("h4", null, wf.title));
+            card.appendChild(el("p", null, wf.summary));
+            wfGrid.appendChild(card);
+          });
+          docReader.appendChild(wfGrid);
+        }
+      };
+
+      drawDoc();
+    }
+
+    // 4. Searchable 620-Module Reference Catalog
+    var refSearch = document.getElementById("abRefSearch");
+    var refStatus = document.getElementById("abRefStatus");
+    var refGrid = document.getElementById("abRefGrid");
+    var refMoreBtn = document.getElementById("abRefMoreBtn");
+    if (refGrid) {
+      var allRefs = catalog.reference_modules || [];
+      if (!state.refLimit) { state.refLimit = 24; }
+
+      var drawRefs = function () {
+        var q = refSearch ? (refSearch.value || "").trim().toLowerCase() : "";
+        var filtered = allRefs.filter(function (m) {
+          if (!q) { return true; }
+          return (m.title + " " + m.slug + " " + m.summary).toLowerCase().indexOf(q) !== -1;
+        });
+
+        var cap = Math.min(filtered.length, state.refLimit);
+        if (refStatus) {
+          refStatus.textContent = q
+            ? ("Showing " + cap + " of " + filtered.length + " matching module reference docs (out of " + allRefs.length + " total).")
+            : ("Showing " + cap + " of " + allRefs.length + " module reference docs. Search above to filter instantaneously.");
+        }
+
+        refGrid.textContent = "";
+        var rFrag = document.createDocumentFragment();
+        for (var i = 0; i < cap; i += 1) {
+          var m = filtered[i];
+          var card = el("article", { className: "ab-ref-card" });
+          card.appendChild(el("code", { className: "ab-code-path" }, m.slug + ".md"));
+          card.appendChild(el("h4", null, m.title));
+          card.appendChild(el("p", null, m.summary));
+          rFrag.appendChild(card);
+        }
+        if (!filtered.length) {
+          refGrid.appendChild(el("p", { className: "isa-status-note" }, "No module reference docs matched your query."));
+        } else {
+          refGrid.appendChild(rFrag);
+        }
+
+        if (refMoreBtn) {
+          if (cap < filtered.length) {
+            refMoreBtn.hidden = false;
+            refMoreBtn.textContent = "Show More Module Docs (" + (filtered.length - cap) + " remaining)";
+          } else {
+            refMoreBtn.hidden = true;
+          }
+        }
+      };
+
+      if (refSearch && refSearch.getAttribute("data-bound") !== "1") {
+        refSearch.setAttribute("data-bound", "1");
+        refSearch.addEventListener("input", function () {
+          state.refLimit = 24;
+          drawRefs();
+        });
+      }
+      if (refMoreBtn && refMoreBtn.getAttribute("data-bound") !== "1") {
+        refMoreBtn.setAttribute("data-bound", "1");
+        refMoreBtn.addEventListener("click", function () {
+          state.refLimit += 36;
+          drawRefs();
+        });
+      }
+      drawRefs();
+    }
+  }
+
   function renderAll() {
     renderDualMode();
     renderIsaMatrix();
     renderGallery();
     renderTiers();
+    renderCapabilitiesAndDocs();
   }
 
   function init() {

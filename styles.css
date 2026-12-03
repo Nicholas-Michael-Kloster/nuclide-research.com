@@ -1878,6 +1878,17 @@ h3 {
   .nav-toggle { min-width: 44px; min-height: 44px; padding: 7px; }
 }
 
+@media (max-width: 420px) {
+  .container { width: min(var(--max-w), calc(100% - 24px)); }
+  .folio-plate,
+  .folio-floral-frame { padding: 20px 12px 22px; }
+  .running-folio-top { padding: 0 24px; }
+  .hero-brand-lockup { flex-wrap: wrap; gap: 8px; }
+  .code-copy-block { flex-wrap: wrap; }
+  .zoe-talk-console-leaf .chat-composer { flex-wrap: wrap; border-radius: 16px; padding: 8px 10px; }
+  .zoe-talk-console-leaf .composer-input { min-width: 140px; }
+}
+
 /* ==========================================================================
    SUB-PAGE COMPATIBILITY LAYER (/audit/ & /crypto-lab/)
    ========================================================================== */

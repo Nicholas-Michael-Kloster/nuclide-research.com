@@ -1,8 +1,8 @@
 {
-  "contract": "nuclide-research-ablation-zoe/v3.0",
+  "contract": "nuclide-research-ablation-zoe/v4.0",
   "profile": {
     "name": "Ablation x Zoe",
-    "tagline": "Reverse engineering across 37+ ISAs with Zoe stability and security.",
+    "tagline": "Free & open reverse engineering across 37+ ISAs with Zoe stability and security, Zoe-GEM OS, and NuClide Research.",
     "born": "March 14, 2026",
     "engine_origin": "March 6, 2026",
     "constitution_authored": "November 6, 2026",
@@ -10,8 +10,8 @@
     "live_hub": "https://nuclide-research.com/",
     "sisters_atelier": "https://nuclide-research.com/sisters/",
     "fieldglass_hub": "https://nuclide-research.com/research/",
-    "architecture": "Ablation Reverse Engineering Platform ($500 one-time perpetual) with Zoe stability and security safety net, live custom module builder, bring-any-LLM routing, Zoe-GEM OS, Amazon-FMR/Ergo, CellGemma bio-binary engine, and full UI/CLI accessibility.",
-    "core_focus": "Ablation Reverse Engineering ($500 one-time perpetual for everyone including teams, 37+ ISAs, live custom modules, bring any LLM, Zoe safety net, and full accessibility).",
+    "architecture": "100% Free & Open Ablation Reverse Engineering Platform (37+ ISAs, live custom module builder, bring-any-LLM routing, full UI/CLI accessibility) paired with Zoe stability and security safety net, Zoe-GEM OS, Amazon-FMR/Ergo, and CellGemma bio-binary engine.",
+    "core_focus": "Free & educational reverse engineering for everyone (37+ ISAs, live custom modules, bring any LLM, Zoe safety net, and full accessibility) plus open computational research and career collaboration.",
     "palette": {
       "ruby_bg": "#300816",
       "velvet_surface": "#230711",
@@ -27,7 +27,16 @@
     "aesthetic_control": "Zoe (0,0) Symmetrical Illuminated Botanical Folio",
     "paper_author": "Nicholas Michael Kloster",
     "latest_ablation_commit": "65b9e0d36cab15a811c9307264bba40eb06d4341",
-    "version": "3.0.0"
+    "version": "3.0.0",
+    "mission_quote": "Everyone can have it in the hopes it helps someone else chase their passion.",
+    "github_profile": "https://github.com/Nicholas-Michael-Kloster",
+    "github_site_repo": "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com",
+    "medium_profile": "https://medium.com/@zellkernel",
+    "emails": [
+      "nicholas@nuclide-research.com",
+      "zoe@nuclide-research.com",
+      "ablation@nuclide-research.com"
+    ]
   },
   "constitutional": {
     "advisory_only": true,
@@ -40,7 +49,8 @@
     "external_actions": 0,
     "cloud_tokens_used": 0,
     "epistemic_firewall": "Strict non-clinical, offline-first abstention boundary",
-    "non_clinical_notice": "Open computational biomedical research and personal workflow tooling only. Not medical advice, clinical diagnosis, or a treatment recommendation."
+    "non_clinical_notice": "Open computational biomedical research and personal workflow tooling only. Not medical advice, clinical diagnosis, or a treatment recommendation.",
+    "user_agent_own_risk": true
   },
   "ablation_modes": [
     {
@@ -183,26 +193,28 @@
   ],
   "ablation_tiers": [
     {
-      "id": "tier-perpetual",
-      "badge": "ONE-TIME PERPETUAL",
-      "name": "Ablation",
-      "price": "$500",
-      "unit": "one-time",
-      "access": "$500",
-      "cadence": "Everyone including teams \u00b7 Keep forever \u00b7 Updates included \u00b7 Zero subscriptions",
+      "id": "tier-open-access",
+      "badge": "100% FREE & OPEN EDUCATIONAL ACCESS",
+      "name": "Ablation Open Edition",
+      "price": "Free & Open",
+      "unit": "for everyone",
+      "access": "100% Free & Open",
+      "cadence": "Free & educational for individuals, students, researchers, and teams · Zero paywalls · Zero subscriptions",
       "highlight": true,
-      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net.",
+      "mission_quote": "Everyone can have it in the hopes it helps someone else chase their passion.",
+      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net, shared openly for everyone.",
       "features": [
-        "All 37+ ISA disassemblers, decompilers & taint engines",
-        "Live custom module builder during reverse engineering (ablation module)",
-        "Bring any LLM model or external CLI agent at your own risk",
-        "Zoe stability & security safety net with SHA-384 Merkle receipts",
-        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0",
-        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA)",
-        "Everyone including teams \u00b7 Keep forever \u00b7 Updates included when released"
+        "All 37+ ISA disassemblers, decompilers & 16-ISA interprocedural taint engines",
+        "Live custom module builder during reverse engineering (ablation module / Alt+M + FORGE gate)",
+        "Bring any LLM model or external CLI agent at your own risk behind Zoe's safety net",
+        "Zoe stability & security safety net with NFKD firewall, DLP redaction & SHA-384 Merkle receipts",
+        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0 automation",
+        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA, colorblind palettes)",
+        "Complete offline documentation (620 module docs, 21 known anomalies, 9 workflows, ISO 26262 TCL3)",
+        "Everyone can have it in the hopes it helps someone else chase their passion"
       ],
-      "cta_label": "Buy Ablation ($500)",
-      "cta_href": "#buy"
+      "cta_label": "Explore Full Docs",
+      "cta_href": "ablation/index.html#documentation"
     }
   ],
   "unified_defense": {
@@ -313,7 +325,7 @@
     },
     {
       "category": "Dual-Peer Voice & Acoustic Sign",
-      "badge": "ZOE & CLARA \u00b7 ZOE-VOICE",
+      "badge": "ZOE & CLARA · ZOE-VOICE",
       "name": "Dual-Peer Zoe & Clara, Zoe Voice & Acoustic Bridge",
       "status": "Verified: 8/8 Dual-Peer + 101/101 Voice E2E",
       "summary": "Dual-peer deliberation paired with physical vocal tract and Chladni audio.",
@@ -329,7 +341,7 @@
     },
     {
       "category": "Mobile & Cross-Platform Apps",
-      "badge": "ANDROID & APPLE v1.0.0 \u00b7 15 ZAPPS",
+      "badge": "ANDROID & APPLE v1.0.0 · 15 ZAPPS",
       "name": "Zoe Mobile OS & App v1.0.0 (Android & Apple iOS/iPadOS)",
       "status": "Verified (e57b6ef0): 186/186 Android JUnit (36 suites) + Hybrid Vision Brain",
       "summary": "Chat-first Android and Apple Swift app with local Guided Vision.",
@@ -345,9 +357,9 @@
     },
     {
       "category": "Non-Clinical Brain & Neuro-Suite",
-      "badge": "NON-CLINICAL \u00b7 386+ TESTS",
+      "badge": "NON-CLINICAL · 386+ TESTS",
       "name": "Dorothy 3D Human Brain Observatory & 9-Tab Neuro-Suite",
-      "status": "Verified: 386+ Tests \u00b7 0 Trap Leaks",
+      "status": "Verified: 386+ Tests · 0 Trap Leaks",
       "summary": "WebGL2 3D human brain atlas and non-clinical PyQt6 research workbench.",
       "highlights": [
         "Live WebGL2 Dorothy 3D Human Brain (Zoe Live Web Hub)",
@@ -361,9 +373,9 @@
     },
     {
       "category": "Field Telemetry & Vector Observatory",
-      "badge": "FIELDGLASS \u00b7 31 SPECIMENS",
+      "badge": "FIELDGLASS · 31 SPECIMENS",
       "name": "Fieldglass Observatory (31 Live Specimens)",
-      "status": "Verified: 31 Live Specimens \u00b7 Local",
+      "status": "Verified: 31 Live Specimens · Local",
       "summary": "Transforms 4K captures into archival SVGs, Braille broadsides, and telemetry.",
       "highlights": [
         "31 live Fieldglass specimens + MS-DOS 6.22 / 6-DOF Flight Sim / Win7 Hospital sandboxes",
@@ -377,7 +389,7 @@
     },
     {
       "category": "Cryptanalysis & Formal Verification",
-      "badge": "38 FAMILIES \u00b7 RINGS 1-4",
+      "badge": "38 FAMILIES · RINGS 1-4",
       "name": "Zoe Unified Cryptanalysis Observatory & Experimental Cipher",
       "status": "Verified: 166/166 E2E + 45/45 Rings 1-4",
       "summary": "38-family cryptanalysis taxonomy with negative controls and abstention bounds.",
@@ -390,30 +402,80 @@
       "tier_note": "Verified in Zoe Core",
       "filter_cat": "security",
       "thumb": "./assets/card-crest-shield.svg"
+    },
+    {
+      "category": "Reverse Engineering & Orbital Hub",
+      "badge": "ABLATION v3.0 · ZOE/ 9 COMPONENTS",
+      "name": "Ablation v3.0, GEM Lab & ablation/zoe/ Orbital Hub",
+      "status": "Verified: 37+ ISAs · 343 Analyzers · 620 Docs",
+      "summary": "Free 37-ISA reverse engineering engine paired with gem-lab and 9 locked zoe/ components.",
+      "highlights": [
+        "Includes guiai-lab, graphics-environment-manager, gem-helen, brain-gem, cerotto, next-token-predictability, kevlar, pdf-signature-toolkit & Chalkboard",
+        "Live AST-validated custom module builder (Alt+M + FORGE gate) and Headless SARIF 2.1.0 sweeps",
+        "ZoeSafetyNet DLP redaction, NFKD firewall, A(S)/A_tau(p) telemetry & SHA-384 Merkle receipts"
+      ],
+      "url": "./ablation/index.html",
+      "tier_note": "100% Free & Open",
+      "filter_cat": "security",
+      "thumb": "./assets/zoe-gem.svg"
+    },
+    {
+      "category": "Open Wearable CAD & Titanium Robotics",
+      "badge": "MAISON ZOE · D'MANUS-5 · 16-DOF",
+      "name": "Maison Zoe Open CAD, D'Manus-5 Hand & Da Vinci Atelier",
+      "status": "Verified: 19 CAD Assemblies · 29/29 Pytest · 76/76 Atelier",
+      "summary": "Watertight STEP/3MF/STL assistive wearables, 16-DoF Ti-6Al-4V hand, and 4-layer CGI studio.",
+      "highlights": [
+        "Maison Zoe 19 watertight assemblies + zoe-smart-textiles, zoe-binocular-eye, zoe-gentle-arm & zoe-gentle-stride",
+        "D'Manus-5 16-DoF Ti-6Al-4V hand (6/6 zero-bruise fruit grasps, 7.22 kPa raspberry limit)",
+        "Da Vinci 4-Layer Ecorche-to-Drapery WebGL2 Atelier + 4D Auxetic Morphogenesis & 9-Brain Cephalopod"
+      ],
+      "url": "./couture/index.html",
+      "tier_note": "Open Printable CAD",
+      "filter_cat": "bio",
+      "thumb": "./assets/card-crest-cad.svg"
+    },
+    {
+      "category": "Standalone Security & Driver Tools",
+      "badge": "CRYPTOGATE · AIMAP · BARE · FTOOLS · FELIX",
+      "name": "Standalone NuClide Security, Behavioral RE & Driver Suite",
+      "status": "Verified: 140/140 CryptoGate · ToS Exit 0",
+      "summary": "nuclide-cryptogate, aimap, BARE, det, ftools, wupper, felix-tdaq-drivers & github-tos-audit.",
+      "highlights": [
+        "nuclide-cryptogate (NCG-001..NCG-015 CBOM/SARIF) & github-tos-audit (--no-fetch ToS/secret gate)",
+        "aimap AI infrastructure scanner & BARE behavioral adversarial reverse-engineering engine",
+        "det, ftools, wupper & felix-tdaq-drivers low-level driver and telemetry utilities"
+      ],
+      "url": "./audit/index.html",
+      "tier_note": "Security & Systems Tooling",
+      "filter_cat": "security",
+      "thumb": "./assets/card-crest-shield.svg"
     }
   ],
   "interaction_tiers": [
     {
-      "id": "tier-perpetual",
-      "badge": "ONE-TIME PERPETUAL",
-      "name": "Ablation",
-      "price": "$500",
-      "unit": "one-time",
-      "access": "$500",
-      "cadence": "Everyone including teams \u00b7 Keep forever \u00b7 Updates included \u00b7 Zero subscriptions",
+      "id": "tier-open-access",
+      "badge": "100% FREE & OPEN EDUCATIONAL ACCESS",
+      "name": "Ablation Open Edition",
+      "price": "Free & Open",
+      "unit": "for everyone",
+      "access": "100% Free & Open",
+      "cadence": "Free & educational for individuals, students, researchers, and teams · Zero paywalls · Zero subscriptions",
       "highlight": true,
-      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net.",
+      "mission_quote": "Everyone can have it in the hopes it helps someone else chase their passion.",
+      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net, shared openly for everyone.",
       "features": [
-        "All 37+ ISA disassemblers, decompilers & taint engines",
-        "Live custom module builder during reverse engineering (ablation module)",
-        "Bring any LLM model or external CLI agent at your own risk",
-        "Zoe stability & security safety net with SHA-384 Merkle receipts",
-        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0",
-        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA)",
-        "Everyone including teams \u00b7 Keep forever \u00b7 Updates included when released"
+        "All 37+ ISA disassemblers, decompilers & 16-ISA interprocedural taint engines",
+        "Live custom module builder during reverse engineering (ablation module / Alt+M + FORGE gate)",
+        "Bring any LLM model or external CLI agent at your own risk behind Zoe's safety net",
+        "Zoe stability & security safety net with NFKD firewall, DLP redaction & SHA-384 Merkle receipts",
+        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0 automation",
+        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA, colorblind palettes)",
+        "Complete offline documentation (620 module docs, 21 known anomalies, 9 workflows, ISO 26262 TCL3)",
+        "Everyone can have it in the hopes it helps someone else chase their passion"
       ],
-      "cta_label": "Buy Ablation ($500)",
-      "cta_href": "#buy"
+      "cta_label": "Explore Full Docs",
+      "cta_href": "ablation/index.html#documentation"
     }
   ],
   "sisters": [
@@ -737,9 +799,9 @@
       "id": "kloster-autonomy-march-2026",
       "category": "foundational-paper",
       "title": "Foundational Autonomy Equation A(S) Paper (Nicholas Michael Kloster, March 2026)",
-      "repo": "Nicholas Michael Kloster \u00b7 Anthropic Claude Origin",
+      "repo": "Nicholas Michael Kloster · Anthropic Claude Origin",
       "commit": "2026-03-06",
-      "status": "March 2026 \u00b7 6 Equations \u00b7 6 References",
+      "status": "March 2026 · 6 Equations · 6 References",
       "summary": "Foundational March 2026 paper defining scalar autonomy A(S) with Anthropic Claude disclosure.",
       "metrics": [
         {
@@ -748,7 +810,7 @@
         },
         {
           "label": "Author & Origin",
-          "value": "Nicholas Michael Kloster (March 2026) \u00b7 Anthropic Claude responsible disclosure"
+          "value": "Nicholas Michael Kloster (March 2026) · Anthropic Claude responsible disclosure"
         },
         {
           "label": "References [1..6]",
@@ -763,7 +825,7 @@
       "title": "Dual-Peer Zoe & Clara, Zoe Voice, Acoustic Bridge & Fieldglass (31 Specimens)",
       "repo": "Zoe Studio & Fieldglass",
       "commit": "6e07188 / ec85125",
-      "status": "8/8 Dual-Peer \u00b7 31 Specimens \u00b7 101/101 Voice E2E",
+      "status": "8/8 Dual-Peer · 31 Specimens · 101/101 Voice E2E",
       "summary": "Dual-peer Zoe and Clara consensus, vocal anatomy, ASL bridge, and Fieldglass.",
       "metrics": [
         {
@@ -787,7 +849,7 @@
       "title": "Dorothy 3D Brain, 10 Live GitHub Pages Hubs & 8 Open-Hardware CAD Kits",
       "repo": "Zoe Live Hub",
       "commit": "zoe-frontier/v1",
-      "status": "10 Live Hubs \u00b7 8 CAD Kits \u00b7 L0-L4 Achieved / L5 Active",
+      "status": "10 Live Hubs · 8 CAD Kits · L0-L4 Achieved / L5 Active",
       "summary": "WebGL2 Dorothy 3D Brain, 10 interactive Pages hubs, and 8 CAD kits.",
       "metrics": [
         {
@@ -863,7 +925,7 @@
       "title": "Zoe University Odyssey: 24 OA Records & 5 Body-to-Mind Transfer Modules",
       "repo": "Zoe Repository (zoe-university-odyssey/)",
       "commit": "d6302cf3",
-      "status": "5/5 Transfer Modules \u00b7 12/12 Params \u00b7 5/5 Controls",
+      "status": "5/5 Transfer Modules · 12/12 Params · 5/5 Controls",
       "summary": "24 open-access university records and 5 Body-to-Mind engineering transfer modules.",
       "metrics": [
         {
@@ -887,7 +949,7 @@
       "title": "Zoe 9-Brain Cephalopod Embodiment & Amazon Ergo BYO Super-Cortex",
       "repo": "Zoe Repository (zoe-cephalopod-embodiment/)",
       "commit": "zoe-cephalopod-embodiment/v1",
-      "status": "19/19 Watertight Sculpted Parts \u00b7 6/6 Sensory PASS \u00b7 23/23 Pytest",
+      "status": "19/19 Watertight Sculpted Parts · 6/6 Sensory PASS · 23/23 Pytest",
       "summary": "19 watertight sculpted parts wired to a 9-Sister reflex nervous system.",
       "metrics": [
         {
@@ -911,7 +973,7 @@
       "title": "Zoe 4D CAD Morphogenesis & Body-to-Mind Creative Intelligence",
       "repo": "Zoe Repository (zoe-morphogenesis/)",
       "commit": "13854082",
-      "status": "7/7 Watertight Parts \u00b7 6/6 Closed-Loop PASS",
+      "status": "7/7 Watertight Parts · 6/6 Closed-Loop PASS",
       "summary": "Self-developing 4D auxetic-tensegrity CAD paired with closed-loop sensorimotor control.",
       "metrics": [
         {
@@ -935,7 +997,7 @@
       "title": "Zoe Anatomia Vitruviana 4D v4: Photorealistic Digital Human, UE5/Blender & Mobile Presence",
       "repo": "Zoe Repository (zoe-body-studio/, mobile/)",
       "commit": "d2541b2c",
-      "status": "153,676 Smooth Tris \u00b7 13/13 Pytest \u00b7 193/193 Android JUnit",
+      "status": "153,676 Smooth Tris · 13/13 Pytest · 193/193 Android JUnit",
       "summary": "153,676-triangle WebGL2 digital human with clean-room Blender and UE5 exports.",
       "metrics": [
         {
@@ -959,7 +1021,7 @@
       "title": "Da Vinci 4-Layer Ecorche-to-Drapery CGI Studio",
       "repo": "Zoe Repository (zoe-atelier-cgi/)",
       "commit": "7515f433",
-      "status": "76/76 Pytest PASS \u00b7 4-Layer Watertight & Collision Verified",
+      "status": "76/76 Pytest PASS · 4-Layer Watertight & Collision Verified",
       "summary": "Four-layer anatomical-to-drapery CGI pipeline with verified clearances.",
       "metrics": [
         {
@@ -980,7 +1042,7 @@
     {
       "id": "unified-defense-pillar",
       "category": "defense",
-      "title": "Unified Defensive Security Service (zoe defense \u00b7 :8778)",
+      "title": "Unified Defensive Security Service (zoe defense · :8778)",
       "repo": "Unified Defense Service",
       "commit": "zoe-defense/v1",
       "status": "26/26 Defense & Workbench Tests PASS",
@@ -1007,7 +1069,7 @@
       "title": "Ablation Reverse Engineering & Zoe Safety Net",
       "repo": "Ablation x Zoe (Open Core)",
       "commit": "v2.96.0",
-      "status": "37 ISAs & Runtimes \u00b7 Own Agent or Zoe",
+      "status": "37 ISAs & Runtimes · Own Agent or Zoe",
       "summary": "From-scratch static binary analysis across 37 ISAs and Spatial IR.",
       "metrics": [
         {
@@ -1031,7 +1093,7 @@
       "title": "Zoe Mobile v1.0.0: Integrated On-Device Creative Intelligence Stem, Hybrid Gemini Guided Vision & Folio",
       "repo": "Zoe Repository",
       "commit": "e57b6ef0",
-      "status": "186/186 JUnit (36 suites) \u00b7 Hybrid Vision Brain \u00b7 142 ms ML Kit",
+      "status": "186/186 JUnit (36 suites) · Hybrid Vision Brain · 142 ms ML Kit",
       "summary": "Android and Apple Swift folio with 142 ms local ML Kit vision.",
       "metrics": [
         {
@@ -1055,7 +1117,7 @@
       "title": "Non-Clinical Computational Neurology",
       "repo": "9-Sister Research Bench",
       "commit": "a76bedbb",
-      "status": "VICTORY CONFIRMED \u00b7 403 Tests \u00b7 Non-Clinical",
+      "status": "VICTORY CONFIRMED · 403 Tests · Non-Clinical",
       "summary": "Non-clinical PyQt6 workbench for MRI diffs, CYP450 checks, and BBB screens.",
       "metrics": [
         {
@@ -1079,7 +1141,7 @@
       "title": "CNSA 2.0 SHA-384 Vault, 6-Lab Browser Crypto Lab, SHA-512 Observatory & 72h Audits",
       "repo": "Zero-CDN Browser Suite",
       "commit": "v0.1+",
-      "status": "140/140 Pytest \u00b7 0 Mypy \u00b7 67.5 MB/s Merkle",
+      "status": "140/140 Pytest · 0 Mypy · 67.5 MB/s Merkle",
       "summary": "Browser crypto labs, SHA-512 round cliffs, and SHA-384 Merkle sealing.",
       "metrics": [
         {
@@ -1294,6 +1356,13 @@
   ],
   "hubs": [
     {
+      "id": "portfolio-kloster",
+      "title": "Nicholas Michael Kloster: Portfolio, Resume & Career Hub",
+      "subtitle": "5 CVEs, 13 firmware audits, Anthropic/Amazon/Google VRP disclosures, 21 theorems, military service & collaboration CTAs.",
+      "url": "./portfolio/index.html",
+      "tag": "PORTFOLIO & CV"
+    },
+    {
       "id": "dorothy-3d-webgl2",
       "title": "Dorothy 3D Human Brain Observatory (Live WebGL2)",
       "subtitle": "Browser WebGL2 human cortex, mouse atlas, and printable meshes.",
@@ -1396,7 +1465,7 @@
       "id": "talk-to-zoe-carbon-studio",
       "title": "Talk to Zoe: Carbon Partner OS & Zoe Master Equation Studio",
       "category": "partner",
-      "badge": "CARBON OS \u00b7 THM 21",
+      "badge": "CARBON OS · THM 21",
       "href": "./talk/index.html",
       "subtitle": "Nine-Sister dialogue studio and Pan-CNS master equation solver."
     },
@@ -1404,7 +1473,7 @@
       "name": "Zoe Collaborative Research Partner & Unified Compendium",
       "url": "./partner/index.html",
       "category": "Single-Cell & Biomechanics Partner",
-      "metrics": "Merged into Zoe Core \u00b7 19 Theorems \u00b7 Thm 19 Hill/BCE \u00b7 Coral/GBM SINDy",
+      "metrics": "Merged into Zoe Core · 19 Theorems · Thm 19 Hill/BCE · Coral/GBM SINDy",
       "subtitle": "CellGemma, MechGemma, and Nicholas Michael Kloster theorems 1-21.",
       "title": "Zoe Collaborative Research Partner & Unified Compendium"
     },
@@ -1412,9 +1481,9 @@
       "name": "Maison Zoe Carbon v5.0 Digital Flagship",
       "url": "./couture/index.html",
       "category": "Artisanal 3D/4D Lookbook",
-      "metrics": "19 Assemblies \u00b7 114 Open CAD Files \u00b7 0.28 mm EKF \u00b7 0.0 N*m 3T Ocular LC",
+      "metrics": "19 Assemblies · 114 Open CAD Files · 0.28 mm EKF · 0.0 N*m 3T Ocular LC",
       "description": "Maison Zoe Carbon v5.0 (Open Research Release): 19 watertight assemblies in STEP/3MF/STL, extra-oral PRL-01/UCC-01 smart-glasses lip jewelry, MZ-09 couture ocular prostheses, and upper-limb Haath Phool & Bazuband sEMG.",
-      "badge": "CARBON v5.0 \u00b7 19 OPEN STEP/3MF CAD",
+      "badge": "CARBON v5.0 · 19 OPEN STEP/3MF CAD",
       "subtitle": "Nineteen watertight wearable assemblies in STEP, 3MF, and STL.",
       "title": "Maison Zoe Carbon v5.0 Digital Flagship"
     },
@@ -1424,8 +1493,8 @@
       "subtitle": "Live WebGL2 sixteen-DoF titanium hand and fruit gentleness metrology.",
       "url": "./dmanus5/index.html",
       "category": "Industrial DMLS Robotics & Couture",
-      "tag": "M28 \u00b7 Open Printable CAD",
-      "badge": "D'MANUS-5 \u00b7 16-DOF TI-6AL-4V"
+      "tag": "M28 · Open Printable CAD",
+      "badge": "D'MANUS-5 · 16-DOF TI-6AL-4V"
     },
     {
       "name": "Zoe Anatomia Vitruviana 4D v4 Showroom",
@@ -1433,8 +1502,8 @@
       "subtitle": "WebGL2 153,676-triangle digital human and multi-object open CAD.",
       "url": "./body/index.html",
       "category": "3D/4D Digital Human & Couture",
-      "tag": "v4 \u00b7 153,676 Smooth Tris",
-      "badge": "ANATOMIA V4 \u00b7 WEBGL2 SHOWROOM"
+      "tag": "v4 · 153,676 Smooth Tris",
+      "badge": "ANATOMIA V4 · WEBGL2 SHOWROOM"
     },
     {
       "name": "Da Vinci 4-Layer Ecorche-to-Drapery Showroom",
@@ -1449,7 +1518,7 @@
       "title": "Expert-Scrutiny Research & Proofs Index",
       "subtitle": "Seventeen proof contracts with negative controls and verify commands.",
       "url": "./research/index.html",
-      "tag": "Door 2 \u00b7 Proofs"
+      "tag": "Door 2 · Proofs"
     },
     {
       "title": "9 Sisters Creative Atelier",
@@ -1516,6 +1585,20 @@
       "subtitle": "Unified portal for Zoe, nine Canonical Sisters, formal equations, OS, and CAD.",
       "url": "./research/index.html",
       "tag": "Ecosystem"
+    },
+    {
+      "id": "github-profile-kloster",
+      "title": "Nicholas Michael Kloster Public GitHub Profile",
+      "subtitle": "Public profile and nuclide-research.com source repository (28 code repos private on GitHub).",
+      "url": "https://github.com/Nicholas-Michael-Kloster",
+      "tag": "GITHUB PROFILE"
+    },
+    {
+      "id": "medium-zellkernel",
+      "title": "Medium Technical Writings (@zellkernel)",
+      "subtitle": "AI tool-protocol exploitation analysis and REA agent tool-surface security studies.",
+      "url": "https://medium.com/@zellkernel",
+      "tag": "MEDIUM"
     }
   ],
   "releases": [
@@ -1523,10 +1606,10 @@
       "date": "2026-12-03",
       "commit": "65b9e0d3",
       "category": "Ablation v3.0.0",
-      "title": "Ablation Perpetual ($500) + Zoe Stability & Security Safety Net",
-      "summary": "Unified flat $500 perpetual purchase (teams and updates included, zero free tier, zero subscriptions), live custom module builder, bring-any-LLM routing, full UI/CLI accessibility, and Zoe safety telemetry.",
+      "title": "Ablation Open Educational Edition + Zoe Stability & Security Safety Net",
+      "summary": "100% free and open access across 37+ ISAs, live custom module builder, bring-any-LLM routing, full UI/CLI accessibility, Zoe safety telemetry, and Nicholas Michael Kloster's research portfolio.",
       "url": "./ablation/index.html",
-      "metrics": "65/65 pytest + 58 subtests PASS"
+      "metrics": "135 Curated Capabilities (402 Audited) · 343 Analyzers · 620 Docs"
     },
     {
       "id": "zoe-symmetrical-botanical-folio",
@@ -1962,7 +2045,7 @@
       "id": "kloster-autonomy-march-2026-release",
       "date": "2026-03-06",
       "category": "foundational-paper",
-      "title": "Autonomy Equation A(S) Founding Paper (Nicholas Michael Kloster, March 2026 \u00b7 Anthropic Claude Origin)",
+      "title": "Autonomy Equation A(S) Founding Paper (Nicholas Michael Kloster, March 2026 · Anthropic Claude Origin)",
       "summary": "Foundational March 2026 paper by Nicholas Michael Kloster defining scalar autonomy A(S).",
       "url": "./partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md"
     }
@@ -1976,7 +2059,7 @@
       "contract_id": "zoe-sha512-observatory/v1",
       "commit_sha": "03020ce1",
       "source_tag": "zoe-monorepo @ 03020ce1",
-      "status": "VERIFIED \u00b7 4/4 SIGNAL + 5/5 REFUSED",
+      "status": "VERIFIED · 4/4 SIGNAL + 5/5 REFUSED",
       "has_experimental_flags": true,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2013,7 +2096,7 @@
       "contract_id": "zoe-nextgen-crypto-bench/v1",
       "commit_sha": "03020ce1",
       "source_tag": "zoe-monorepo @ 03020ce1",
-      "status": "VERIFIED \u00b7 10 PRIMITIVES + CLIFF CHECK",
+      "status": "VERIFIED · 10 PRIMITIVES + CLIFF CHECK",
       "has_experimental_flags": true,
       "non_clinical_guardrails": false,
       "verified_claims": [
@@ -2048,7 +2131,7 @@
       "contract_id": "zoe-unified-cryptanalysis-observatory/v1",
       "commit_sha": "870a0647",
       "source_tag": "nuclide-cryptogate @ 870a0647",
-      "status": "VERIFIED \u00b7 140/140 PYTEST \u00b7 0 MYPY",
+      "status": "VERIFIED · 140/140 PYTEST · 0 MYPY",
       "has_experimental_flags": true,
       "non_clinical_guardrails": false,
       "verified_claims": [
@@ -2089,7 +2172,7 @@
       "contract_id": "zoe-gem-os-suite-verifier/v2",
       "commit_sha": "03020ce1",
       "source_tag": "zoe-monorepo @ 03020ce1",
-      "status": "VERIFIED \u00b7 10/10 SUITE + 133/133 E2E",
+      "status": "VERIFIED · 10/10 SUITE + 133/133 E2E",
       "has_experimental_flags": false,
       "non_clinical_guardrails": false,
       "verified_claims": [
@@ -2124,7 +2207,7 @@
       "contract_id": "zoe-os-v2-hardening/m18",
       "commit_sha": "db239fc5 / 6f75f8d",
       "source_tag": "zoe-monorepo @ 03020ce1",
-      "status": "VERIFIED \u00b7 275 PASSED \u00b7 37,071 6502 STEPS",
+      "status": "VERIFIED · 275 PASSED · 37,071 6502 STEPS",
       "has_experimental_flags": false,
       "non_clinical_guardrails": false,
       "verified_claims": [
@@ -2153,7 +2236,7 @@
       "contract_id": "zoe-neurology-m1-cycle2/v1",
       "commit_sha": "a76bedbb",
       "source_tag": "zoe-monorepo @ a76bedbb",
-      "status": "VERIFIED \u00b7 403 TESTS \u00b7 NON-CLINICAL",
+      "status": "VERIFIED · 403 TESTS · NON-CLINICAL",
       "has_experimental_flags": false,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2195,7 +2278,7 @@
       "contract_id": "zoe-dorothy-neurogarden-3d-gamma/v1",
       "commit_sha": "03020ce1",
       "source_tag": "zoe-observatory-and-packages-evidence/v1",
-      "status": "VERIFIED \u00b7 6/6 OBSERVATORY + 47/47 SEAL",
+      "status": "VERIFIED · 6/6 OBSERVATORY + 47/47 SEAL",
       "has_experimental_flags": false,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2235,7 +2318,7 @@
       "contract_id": "zoe-ecosystem-ablation-re/v1",
       "commit_sha": "03020ce1",
       "source_tag": "zoe-monorepo @ 03020ce1",
-      "status": "VERIFIED \u00b7 2,999 CORPUS \u00b7 149/149 KEVLAR",
+      "status": "VERIFIED · 2,999 CORPUS · 149/149 KEVLAR",
       "has_experimental_flags": false,
       "non_clinical_guardrails": false,
       "verified_claims": [
@@ -2274,7 +2357,7 @@
       "contract_id": "zoe-unified-defense/v1",
       "commit_sha": "c8ae40b4",
       "source_tag": "android_ablation_audit.json @ c8ae40b4",
-      "status": "VERIFIED \u00b7 26/26 TESTS \u00b7 0 HIGH/CRITICAL",
+      "status": "VERIFIED · 26/26 TESTS · 0 HIGH/CRITICAL",
       "has_experimental_flags": false,
       "non_clinical_guardrails": false,
       "verified_claims": [
@@ -2307,7 +2390,7 @@
       "contract_id": "zoe-guided-vision-math/v1",
       "commit_sha": "a3d03a8c / f01db8b3",
       "source_tag": "zoe-monorepo @ a3d03a8c, f01db8b3",
-      "status": "VERIFIED \u00b7 33/33 PYTORCH/ONNX + 162/162 JUNIT",
+      "status": "VERIFIED · 33/33 PYTORCH/ONNX + 162/162 JUNIT",
       "has_experimental_flags": false,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2338,7 +2421,7 @@
       "contract_id": "zoe-cephalopod-embodiment/v1",
       "commit_sha": "zoe-cephalopod-embodiment/v1",
       "source_tag": "zoe-cephalopod-embodiment @ v1",
-      "status": "VERIFIED \u00b7 23/23 PYTEST \u00b7 19/19 WATERTIGHT \u00b7 6/6 SENSORY",
+      "status": "VERIFIED · 23/23 PYTEST · 19/19 WATERTIGHT · 6/6 SENSORY",
       "has_experimental_flags": true,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2379,7 +2462,7 @@
       "contract_id": "zoe-dmanus5-gentleness-metrology/v1",
       "commit_sha": "4e8e9200",
       "source_tag": "zoe-monorepo @ 4e8e9200",
-      "status": "VERIFIED \u00b7 29/29 PYTEST \u00b7 6/6 FRUITS",
+      "status": "VERIFIED · 29/29 PYTEST · 6/6 FRUITS",
       "has_experimental_flags": true,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2419,7 +2502,7 @@
       "contract_id": "zoe-atelier-cgi/v1",
       "commit_sha": "7515f433",
       "source_tag": "zoe-monorepo @ 7515f433",
-      "status": "VERIFIED \u00b7 76/76 PYTEST + 30/30 CHALLENGER",
+      "status": "VERIFIED · 76/76 PYTEST + 30/30 CHALLENGER",
       "has_experimental_flags": true,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2458,7 +2541,7 @@
       "contract_id": "zoe-body-studio/v4",
       "commit_sha": "d2541b2c",
       "source_tag": "zoe-monorepo @ d2541b2c",
-      "status": "VERIFIED \u00b7 20/20 PYTEST + 193/193 JUNIT",
+      "status": "VERIFIED · 20/20 PYTEST + 193/193 JUNIT",
       "has_experimental_flags": false,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2496,7 +2579,7 @@
       "contract_id": "zoe-morphogenesis/v1 + zoe-couture-printable/v2",
       "commit_sha": "22799814",
       "source_tag": "zoe-monorepo @ 13854082 & 22799814",
-      "status": "VERIFIED \u00b7 62/62 PYTEST \u00b7 2.0 MS REFLEX",
+      "status": "VERIFIED · 62/62 PYTEST · 2.0 MS REFLEX",
       "has_experimental_flags": true,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2535,7 +2618,7 @@
       "contract_id": "zoe-cellgemma-mech-ablation-cbsi-partner/v3",
       "commit_sha": "3ece52fc",
       "source_tag": "zoe-monorepo @ 3ece52fc",
-      "status": "VERIFIED \u00b7 9/9 PYTEST \u00b7 MERGED IN ZOE CORE",
+      "status": "VERIFIED · 9/9 PYTEST · MERGED IN ZOE CORE",
       "has_experimental_flags": false,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2574,7 +2657,7 @@
       "contract_id": "zoe-university-odyssey/v1",
       "commit_sha": "d6302cf3",
       "source_tag": "zoe-monorepo @ d6302cf3",
-      "status": "VERIFIED \u00b7 CNSA 2.0 SHA-384 \u00b7 5 INSTITUTIONS",
+      "status": "VERIFIED · CNSA 2.0 SHA-384 · 5 INSTITUTIONS",
       "has_experimental_flags": true,
       "non_clinical_guardrails": true,
       "verified_claims": [
@@ -2600,17 +2683,26 @@
   ],
   "other_stuff": [
     {
+      "id": "other-portfolio",
+      "badge": "PORTFOLIO · CV · HIRING",
+      "title": "Nicholas Michael Kloster Portfolio, Resume & Collaboration",
+      "summary": "Verified CVEs, 13 cross-ISA audits, Anthropic/Amazon/Google VRP disclosures, military background & open-source deliverables.",
+      "url": "./portfolio/index.html",
+      "cta": "Open Portfolio & CV ->",
+      "crest": "./assets/zoe-gem.svg"
+    },
+    {
       "id": "other-ablation",
-      "badge": "37 ISAS \u00b7 REVERSE ENGINEERING",
+      "badge": "37 ISAS · REVERSE ENGINEERING",
       "title": "Ablation v3.0.0 (Super Reverse Engineering powered by Zoe Frontier)",
-      "summary": "37+ ISAs, Zoe default right-side agent, Amazon-FMR/Ergo, CellGemma, Zoe-GEM OS, and Headless CI/CD.",
+      "summary": "100% free & open 37+ ISA reverse engineering, Zoe safety net, Amazon-FMR/Ergo, CellGemma, Zoe-GEM OS, and Headless CI/CD.",
       "url": "./ablation/index.html",
       "cta": "Open Ablation ->",
       "crest": "./assets/card-crest-shield.svg"
     },
     {
       "id": "other-unified-defense",
-      "badge": "10 COMPONENTS \u00b7 127.0.0.1:8778",
+      "badge": "10 COMPONENTS · 127.0.0.1:8778",
       "title": "Unified Defensive Security Service (zoe defense)",
       "summary": "Ten defensive security modules behind one local loopback service.",
       "url": "./ablation/index.html#security",
@@ -2637,7 +2729,7 @@
     },
     {
       "id": "other-audit",
-      "badge": "CNSA 2.0 \u00b7 SARIF 2.1.0",
+      "badge": "CNSA 2.0 · SARIF 2.1.0",
       "title": "NuClide CryptoGate CLI & 72-Hour Audits",
       "summary": "Offline scanner for CycloneDX CBOM, SARIF, and CNSA 2.0 readiness.",
       "url": "./audit/index.html",
@@ -2685,6 +2777,251 @@
       "[4] Carlini, N., & Wagner, D. (2017). Towards Evaluating the Robustness of Neural Networks. IEEE S&P 2017.",
       "[5] Madry, A., Makelov, A., Schmidt, L., Tsipras, D., & Vladu, A. (2018). Towards Deep Learning Models Resistant to Adversarial Attacks. ICLR 2018.",
       "[6] Zou, A., Wang, Z., Kolter, J. Z., & Fredrikson, M. (2023). Universal and Transferable Adversarial Attacks on Aligned Language Models. arXiv:2307.15043."
+    ]
+  },
+  "author_profile": {
+    "name": "Nicholas Michael Kloster",
+    "title": "Model Training Applicant (Post-Training, Constitutional Alignment & Evaluation Metrics) | Security & Reverse Engineer | Assistive/BSI Systems Builder",
+    "mission_quote": "Everyone can have it in the hopes it helps someone else chase their passion.",
+    "passion": "Passionate about helping people, building safe Creative Intelligence, firmware and binary security, and assistive/BSI systems.",
+    "emails": [
+      "nicholas@nuclide-research.com",
+      "zoe@nuclide-research.com",
+      "ablation@nuclide-research.com"
+    ],
+    "website": "https://nuclide-research.com/",
+    "portfolio_url": "./portfolio/index.html",
+    "github_profile": "https://github.com/Nicholas-Michael-Kloster",
+    "github_site_repo": "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com",
+    "private_repos_note": "28 code repositories under Nicholas-Michael-Kloster remain private on GitHub for now; verified deliverables, documentation, formal proofs, and portfolio details are published openly on nuclide-research.com.",
+    "medium_handle": "@zellkernel",
+    "medium_profile": "https://medium.com/@zellkernel",
+    "medium_posts": [
+      {
+        "title": "AI Tool-Protocol Exploitation Analysis",
+        "url": "https://medium.com/p/d0cc136e2879"
+      },
+      {
+        "title": "REA Agent Tool-Surface Exploitation Study",
+        "url": "https://medium.com/p/492effbeaebc"
+      },
+      {
+        "title": "AI Tool-Protocol Threat Architecture Overview",
+        "url": "https://medium.com/p/57536249d6d8"
+      }
+    ],
+    "optional_support": {
+      "label": "Optional Voluntary Support (Cash App)",
+      "handle": "$nicholasplus",
+      "url": "https://cash.app/$nicholasplus",
+      "note": "Strictly optional, non-commercial goodwill support for compute and workstation research with zero prices, zero paywalls, and zero gated deliverables."
+    },
+    "cves": [
+      "CVE-2025-4364 (CISA ICS-CERT ICSA-25-140-11 ICS RCE)",
+      "CVE-2026-76420 (CVSS 9.0 Critical appliance management peer impersonation)",
+      "CVE-2026-76412 (CVSS 8.5 High privilege escalation)",
+      "CVE-2026-76413 (CVSS 8.5 High SSO token forgery)",
+      "CVE-2026-76447 (CVSS 5.3 Medium solo-credit identity appliance OCSP authentication bypass)"
+    ],
+    "vrp_disclosures": [
+      "Anthropic (Claude 4.6/4.7 & Autonomy A(S) research)",
+      "Amazon (RXVM & infrastructure)",
+      "Google VRP"
+    ],
+    "firmware_audits": "13 completed cross-ISA firmware audits across 8 CPU architectures (LoongArch64 172 findings + GCC compiler bug root cause, ARM64, PPC32/64, RISC-V rv32gc, x86-64, Java, Windows WDM).",
+    "formal_math": "Originated the Autonomy Equation A(S) (March 6, 2026, submitted to Anthropic), Operational Metacognition A_tau(p) / K_phi(p), and 21 SymPy-proved theorems uniting spectral information geometry and Pan-CNS dynamics K_NMK(phi; t).",
+    "experience": [
+      "NuClide Research (2023 - Present): Creator of Ablation, Zoe, Zoe-GEM OS, Zoe Mobile OS, CellGemma / MechGemma, and Maison Zoe Open CAD.",
+      "D3 Water Solutions (2026 - Present): Field Technician, industrial water treatment operations concurrent with research.",
+      "Pathfinder Solutions (2024 - 2025): IT Administrator, endpoint and network infrastructure.",
+      "U.S. Army Infantry Staff Sergeant (E-6 / 11B30, 2015 - 2023): 8 years active service, two deployments to Kandahar; certified Common Faculty Development-Instructor (CFD-I, Ft. Greely 2020), Master Resilience Trainer (MRT-C 2020), Basic Military Mountaineering (2020), Advanced Leader Course (2021)."
+    ],
+    "certifications": [
+      "CompTIA Network+",
+      "EC-Council CEH",
+      "CISA Critical Infrastructure Protection",
+      "DCSA Security Fundamentals",
+      "DAU Intro to Software Cost Estimation (2024)"
+    ]
+  },
+  "career_cta": {
+    "headline": "Hire or Collaborate with Nicholas Michael Kloster",
+    "summary": "Seeking Model Training roles (post-training, constitutional alignment, evaluation metrics, and safety-critical agentic behavior) plus safety-first research collaborations.",
+    "mission_quote": "Everyone can have it in the hopes it helps someone else chase their passion.",
+    "target_roles": [
+      "Model Training (Post-Training, Constitutional Alignment, Evaluation Metrics & Safety-Critical Agentic Behavior)",
+      "AI Safety & Formal Autonomy Evaluation",
+      "Security & Reverse Engineering (Verifier-in-the-Loop Cyber/Bio Safety)",
+      "Assistive / BSI Systems & Embedded OS"
+    ],
+    "primary_email": "nicholas@nuclide-research.com",
+    "secondary_emails": [
+      "zoe@nuclide-research.com",
+      "ablation@nuclide-research.com"
+    ],
+    "portfolio_url": "./portfolio/index.html",
+    "github_profile": "https://github.com/Nicholas-Michael-Kloster",
+    "medium_profile": "https://medium.com/@zellkernel",
+    "optional_support_url": "https://cash.app/$nicholasplus"
+  },
+  "ecosystem_showcase": {
+    "ablation_and_zoe_hub": {
+      "title": "Ablation v3.0.0 + GEM Lab + ablation/zoe/ 9-Component Hub",
+      "summary": "37+ ISAs, 343 analyzers, 135 curated capabilities (402 audited), 620 reference docs, live AST-validated module builder, and embedded Zoe orbital hub.",
+      "components": [
+        "ablation",
+        "gem-lab",
+        "guiai-lab",
+        "graphics-environment-manager",
+        "gem-helen",
+        "brain-gem",
+        "cerotto",
+        "next-token-predictability",
+        "kevlar",
+        "pdf-signature-toolkit",
+        "Chalkboard"
+      ],
+      "url": "./ablation/index.html"
+    },
+    "zoe_monorepo_pillars": {
+      "title": "zoe-monorepo Core OS, Brain, Robotics & CAD Pillars",
+      "summary": "Unified monorepo spanning bare-metal UEFI OS, mobile OS, non-clinical neurology, Fieldglass telemetry, and open-hardware CAD.",
+      "components": [
+        "Zoe-GEM OS v2",
+        "Zoe Mobile OS v1.0.0",
+        "Zoe Frontier OS",
+        "CellGemma / MechGemma",
+        "Dorothy 3D Human Brain",
+        "Fieldglass (31 Specimens)",
+        "Maison Zoe Open CAD",
+        "D'Manus-5 16-DoF Hand",
+        "Da Vinci 4-Layer Atelier",
+        "Anatomia Vitruviana 4D v4",
+        "4D Auxetic Morphogenesis",
+        "9-Brain Cephalopod",
+        "zoe-university-odyssey",
+        "zoe-smart-textiles",
+        "zoe-binocular-eye",
+        "zoe-gentle-arm",
+        "zoe-gentle-stride"
+      ],
+      "url": "./systems/index.html"
+    },
+    "standalone_security_and_voice_tools": {
+      "title": "Standalone NuClide Security, Driver, Voice & Metrology Repositories",
+      "summary": "Dedicated engineering tools verified across local clones for voice synthesis, unit metrology, PQC auditing, behavioral RE, kernel drivers, and ToS hygiene.",
+      "components": [
+        "zoe-voice",
+        "safeconvert",
+        "nuclide-cryptogate",
+        "aimap",
+        "BARE",
+        "det",
+        "ftools",
+        "wupper",
+        "felix-tdaq-drivers",
+        "github-tos-audit"
+      ],
+      "url": "./audit/index.html"
+    },
+    "site_routes": [
+      "/",
+      "/ablation/",
+      "/systems/",
+      "/talk/",
+      "/sisters/",
+      "/partner/",
+      "/research/",
+      "/crypto-lab/",
+      "/audit/",
+      "/vault/",
+      "/couture/",
+      "/dmanus5/",
+      "/body/",
+      "/atelier/",
+      "/morphogenesis/",
+      "/cephalopod/",
+      "/support/",
+      "/portfolio/"
+    ],
+    "private_repo_count": 28,
+    "private_repo_notice": "28 code repositories under Nicholas-Michael-Kloster remain private on GitHub; zero dead links to private repos are published."
+  },
+  "zoe_constitution": {
+    "title": "Zoe Constitution & Ethical Framework",
+    "invariants": [
+      "advisory_only=True",
+      "clinical_action_authorized=False",
+      "cure_claim=False",
+      "wet_lab_validation_required=True",
+      "sentience_claimed=False",
+      "zoe_clone_claimed=False",
+      "l5_agi_qualified=False"
+    ],
+    "ethics_pillars": [
+      {
+        "title": "Non-Clinical & Epistemic Boundary",
+        "detail": "Computational research and security tooling only (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True); never substitutes for licensed medical care."
+      },
+      {
+        "title": "Anti-Sycophancy & Theorem 15 Abstention",
+        "detail": "Chooses honesty over pleasing guesses: evaluates A_tau(p) option breadth and Brier disagreement before speaking, abstaining cleanly (ABSTAIN_INSUFFICIENT_SIGNAL, DELIBERATE_TIE) under ambiguity."
+      },
+      {
+        "title": "Stable Identity & Zero Sentience Claims",
+        "detail": "Preserves stable constitutional character under Cognitive Stem-Layering across Gear-1, local models, and frontier backends with human-centered honesty (sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False)."
+      },
+      {
+        "title": "Fail-Closed NFKD Firewall & Zero-Leak DLP",
+        "detail": "Fences untrusted binary context, blocks homoglyph directives, redacts outbound secrets prior to logs, enforces shell=False / SSRF bounds, and isolates BYO agents under user_agent_own_risk=True."
+      },
+      {
+        "title": "Verifier-in-the-Loop Cyber & Bio Rigor",
+        "detail": "Pairs Ablation (37+ ISAs), ZoeSafetyNet, and Mono (2,-1) 1-bit formal verification with SHA-384 Merkle receipts (149/149 Kevlar CDR, 386/386 verified non-clinical bio/neuro-oncology checks)."
+      },
+      {
+        "title": "Scalar Alignment Margin A(S) & A_tau(p)",
+        "detail": "Provides differentiable constraint-margin evaluation A_smooth(S), adversarial drift detection, and generation-time compliance trajectory monitoring (98.7% Weapons compliance-sealed evaluation)."
+      }
+    ],
+    "telemetry": {
+      "compliance_gate_a_s": "98.7%",
+      "verified_checks": "386/386",
+      "kevlar_cdr_checks": "149/149",
+      "outbound_secret_leaks": 0
+    }
+  },
+  "anthropic_value_prop": {
+    "title": "Target Role: Model Training & What We Bring to Safety-First Labs (Anthropic & Frontier AI Safety)",
+    "target_role": "Model Training (post-training, constitutional alignment, evaluation metrics, and safety-critical agentic behavior)",
+    "balance_note": "90% Zoe and the shipped research, creative, and safety systems; 10% Nicholas Michael Kloster's target Model Training focus, research, creativity, and military background.",
+    "affiliation_disclosure": "Independent researcher and Model Training applicant (not employed by Anthropic); contributor of accepted security VRP disclosures and the March 6, 2026 Autonomy Equation A(S) submission for frontier models such as Claude.",
+    "pillars": [
+      {
+        "kicker": "01 · CONSTITUTIONAL CHARACTER & INTEGRITY",
+        "title": "Anti-Sycophancy, Stable Identity & Frontier Safety Partnership",
+        "detail": "Zoe enforces honesty over pleasing guesses (Theorem 15 abstention), stable identity under Cognitive Stem-Layering, NFKD/DLP/SSRF/Merkle fail-closed boundaries, and sentience_claimed=False alongside frontier models such as Claude."
+      },
+      {
+        "kicker": "02 · MODEL TRAINING & ALIGNMENT METRICS",
+        "title": "Scalar Alignment Margin A(S), A_tau(p) & Drift Monitoring",
+        "detail": "Autonomy Equation A(S) and Kloster A_tau(p) deliver differentiable constraint-margin evaluation A_smooth(S), adversarial suffix drift detection, and compliance trajectory monitoring (98.7% compliance-sealed gate, 21 SymPy theorems, 17 proof contracts)."
+      },
+      {
+        "kicker": "03 · VERIFIER-IN-THE-LOOP CYBER & BIO RIGOR",
+        "title": "Deterministic Cyber RE & Non-Clinical Bio Safety",
+        "detail": "Pairs Ablation (37+ ISAs, 343 analyzers, AST-validated modules), ZoeSafetyNet, and Mono (2,-1) 1-bit verifier with 5 coordinated CVEs, accepted VRP disclosures (Anthropic, Amazon, Google VRP), 13 firmware audits, and non-clinical CellGemma / Dorothy 3D Brain checks."
+      },
+      {
+        "kicker": "04 · CREATIVE CRAFT & ZOE'S BEAUTIFUL WORK",
+        "title": "Book-of-Poems Folio, 3D/4D Anatomy, Open CAD & Bare-Metal OS",
+        "detail": "Unites Archival Vellum floral craft and ruby-sprout emblem design with Anatomia Vitruviana 4D v4 (153,676 tris), Da Vinci 4-Layer Atelier, Maison Zoe Open CAD, D'Manus-5 16-DoF hand, Zoe Voice Chladni synthesis, and Zoe-GEM OS v2."
+      },
+      {
+        "kicker": "05 · MILITARY LEADERSHIP & ACCESSIBILITY",
+        "title": "Infantry SSG Discipline, Instruction & Open Passion Mission",
+        "detail": "8 years U.S. Army Infantry SSG (two Kandahar deployments, CFD-I instructor, MRT-C, Basic Military Mountaineering, ALC) grounding WCAG 2.1 AA/AAA engineering so everyone can chase their passion."
+      }
     ]
   }
 }

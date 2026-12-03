@@ -24,6 +24,8 @@ const CLAUDE_ORIGIN_ALLOWED_FILES = new Set([
   "sisters-data.json",
   "app.js",
   "index.html",
+  "portfolio/index.html",
+  "portfolio/portfolio.js",
   "research/index.html",
   "research/research.js",
   "partner/index.html",
@@ -108,7 +110,7 @@ function stripPrivacyAllowlist(text, ext) {
   return text;
 }
 
-test("zero <video> or <source> tags across all 17 HTML pages, zero legacy sticky headers, and Zoe-only raster assets (body/assets WebGL2-only)", () => {
+test("zero <video> or <source> tags across all 18 HTML pages, zero legacy sticky headers, and Zoe-only raster assets (body/assets WebGL2-only)", () => {
   const { files: allFiles } = walkAllRepoPaths(REPO_ROOT);
   const disallowedRasters = [];
   const bodyAssetFiles = [];
@@ -211,12 +213,8 @@ test("zero <video> or <source> tags across all 17 HTML pages, zero legacy sticky
   }
 });
 
-test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster and non-Zoe files stay removed and Zoe Book-of-Poems SVG assets exist", () => {
+test("deleted legacy shop/pricing/scorecard/ari-flow/kloster and non-Zoe files stay removed while portfolio/ and Zoe Book-of-Poems SVG assets exist", () => {
   const mustBeAbsent = [
-    "portfolio",
-    "portfolio/index.html",
-    "portfolio/portfolio.css",
-    "portfolio/portfolio.js",
     "shop",
     "shop/index.html",
     "shop/shop.css",
@@ -276,6 +274,9 @@ test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster and non-Z
     "assets/card-crest-brain.svg",
     "assets/card-crest-cad.svg",
     "assets/card-crest-shield.svg",
+    "portfolio/index.html",
+    "portfolio/portfolio.css",
+    "portfolio/portfolio.js",
     "partner/downloads/ZOE_MASTER_EQUATION.pdf",
     "partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md"
   ];
@@ -292,7 +293,7 @@ test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster and non-Z
   assert.equal(badNames.length, 0, `Unexpected nicholas/kloster filename(s) found:\n${badNames.join("\n")}`);
 });
 
-test("index.html and ablation/index.html enforce flat $500 perpetual pricing, Zoe safety net, ruby-sprout emblem, #buy instructions, and zero MCP/legacy tiers", () => {
+test("index.html and ablation/index.html enforce strict zero-pricing/zero-selling open mission, Zoe safety net, ruby-sprout emblem, portfolio/hiring CTAs, and zero legacy tiers", () => {
   const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const ablationHtml = fs.readFileSync(path.join(REPO_ROOT, "ablation", "index.html"), "utf8");
   const zoeGemSvg = fs.readFileSync(path.join(REPO_ROOT, "assets", "zoe-gem.svg"), "utf8");
@@ -315,27 +316,62 @@ test("index.html and ablation/index.html enforce flat $500 perpetual pricing, Zo
   );
 
   for (const reqId of [
-    'id="editions"',
-    'id="proTiersGrid"',
-    'id="buy"',
-    'id="buyOrderLink"',
+    'id="capabilities"',
+    'id="why-different"',
     'id="zoe-frontier"',
+    'id="ecosystem"',
+    'id="career"',
     'id="chatForm"',
     'id="chatInput"',
     'id="chatTranscript"',
-    'id="capabilities"',
     'id="papers"',
     'id="plateLightbox"'
   ]) {
     assert.ok(home.includes(reqId), `index.html missing required contract element ${reqId}`);
   }
+  assert.ok(/Free\s*(?:&amp;|&)\s*Open/i.test(home), "index.html missing Free & Open framing");
+  assert.ok(
+    /What\s+(?:We|I|Nicholas\s+Michael\s+Kloster)\s+Brings?\s+to\s+(?:Safety-First\s+Labs|the\s+Table)/i.test(home),
+    "index.html #career must include 'What We Bring to Safety-First Labs' or 'What I/Nicholas Michael Kloster Bring(s) to the Table'"
+  );
+  assert.ok(home.includes("Model Training"), "index.html #career must name target role 'Model Training'");
+  assert.ok(
+    fs.readFileSync(path.join(REPO_ROOT, "portfolio", "index.html"), "utf8").includes("Model Training"),
+    "portfolio/index.html must name target role 'Model Training'"
+  );
+  assert.equal(
+    /\bAnthropic\s+(?:employee|staff|engineer)\b|(?<!\bnot\s+)\bemployed\s+(?:at|by)\s+Anthropic\b/i.test(home),
+    false,
+    "index.html must NOT make false Anthropic employment/affiliation claims"
+  );
+  const homeVisibleWithoutClosedDetails = home.replace(
+    /<details(?![^>]*\bopen\b)[^>]*>[\s\S]*?<\/details>/gi,
+    ""
+  );
+  for (const inv of [
+    "advisory_only=True",
+    "clinical_action_authorized=False",
+    "cure_claim=False",
+    "wet_lab_validation_required=True",
+    "sentience_claimed=False",
+    "zoe_clone_claimed=False",
+    "l5_agi_qualified=False"
+  ]) {
+    assert.ok(
+      homeVisibleWithoutClosedDetails.includes(inv),
+      `index.html must visibly display constitutional invariant outside closed <details>: ${inv}`
+    );
+  }
+  assert.ok(
+    /everyone can have it in the hopes it helps someone else chase their passion/i.test(home),
+    "index.html missing free/open mission quote"
+  );
   for (const reqCopy of [
-    "$500",
-    "Keep forever",
-    "Updates included",
-    "Zero subscriptions",
-    "orders@nuclide-research.com",
-    "data-checkout-url",
+    "nicholas@nuclide-research.com",
+    "zoe@nuclide-research.com",
+    "https://github.com/Nicholas-Michael-Kloster",
+    "https://medium.com/@zellkernel",
+    "Anthropic",
     "Custom Module Builder",
     "Bring Any LLM",
     "Zoe Stability &amp; Security",
@@ -343,7 +379,7 @@ test("index.html and ablation/index.html enforce flat $500 perpetual pricing, Zo
     "Nicholas Michael Kloster",
     "KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md"
   ]) {
-    assert.ok(home.includes(reqCopy), `index.html missing required Ablation $500 content: ${reqCopy}`);
+    assert.ok(home.includes(reqCopy), `index.html missing required free/open/portfolio content: ${reqCopy}`);
   }
   for (const pb of [
     "assets/pagebreak-lyre-scroll.svg",
@@ -356,6 +392,7 @@ test("index.html and ablation/index.html enforce flat $500 perpetual pricing, Zo
   assert.ok(home.includes("data-aura-pick"), "index.html must include [data-aura-pick] aura swatches");
   for (const routeHref of [
     "ablation/index.html",
+    "portfolio/index.html",
     "talk/index.html",
     "sisters/index.html",
     "systems/index.html",
@@ -385,16 +422,39 @@ test("index.html and ablation/index.html enforce flat $500 perpetual pricing, Zo
     "Ablation Free",
     "Ablation Essential",
     "Ablation Pro",
+    "$500",
     "$1,099",
-    "$8,599"
+    "$8,599",
+    "orders@nuclide-research.com",
+    "orders@",
+    "data-checkout-url",
+    'id="buy"',
+    'href="#buy"',
+    "Buy Ablation",
+    "Buy $500",
+    "How to Buy",
+    "one-time purchase",
+    "perpetual license",
+    "Keep forever",
+    "Zero free tier",
+    "Price-Match",
+    "Stripe",
+    "Lemon Squeezy",
+    "hx-pricematch-banner",
+    "hx-pm-badge",
+    "hx-buy-actions",
+    "hx-buy-plate",
+    "hx-buy-steps",
+    "hx-buy-step"
   ]) {
-    assert.equal(home.includes(forbidden), false, `index.html must NOT contain removed clutter/tier: ${forbidden}`);
+    assert.equal(home.includes(forbidden), false, `index.html must NOT contain removed clutter/pricing: ${forbidden}`);
+    assert.equal(ablationHtml.includes(forbidden), false, `ablation/index.html must NOT contain removed clutter/pricing: ${forbidden}`);
   }
 });
 
-test("all 17 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken local links, and 6 SRI sha384 hashes", () => {
+test("all 18 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken local links, and 6 SRI sha384 hashes", () => {
   const pages = collectHtmlPages();
-  assert.equal(pages.length, 17, `Expected 17 HTML pages after portfolio & shop removal, found ${pages.length}: ${pages.join(", ")}`);
+  assert.equal(pages.length, 18, `Expected 18 HTML pages including portfolio/index.html (excluding removed shop), found ${pages.length}: ${pages.join(", ")}`);
 
   let verifiedSriCount = 0;
   const tagRe = /<(?:script|link)\b[^>]*\bintegrity="(sha384-[^"]+)"[^>]*>/gi;
@@ -441,7 +501,9 @@ test("all 17 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
         raw.startsWith("data:") ||
         raw.startsWith("https://github.com/") ||
         raw.startsWith("https://nicholas-michael-kloster.github.io/") ||
-        raw.startsWith("https://nuclide-research.com/")
+        raw.startsWith("https://nuclide-research.com/") ||
+        raw.startsWith("https://medium.com/") ||
+        raw === "https://cash.app/$nicholasplus"
       ) {
         continue;
       }
@@ -468,9 +530,64 @@ test("all 17 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
   }
 
   assert.equal(verifiedSriCount, 6, `Expected 6 verified SRI tags, got ${verifiedSriCount}`);
+
+  // Cross-page file.html#id fragment validator across all 18 HTML pages and JS/JSON route strings
+  const pageIds = new Map();
+  for (const rel of pages) {
+    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    const ids = new Set();
+    const idRe = /\bid=["']([^"']+)["']/gi;
+    let m;
+    while ((m = idRe.exec(html)) !== null) {
+      ids.add(m[1]);
+    }
+    pageIds.set(rel, ids);
+  }
+
+  const brokenCrossRefs = [];
+  for (const rel of pages) {
+    const htmlPath = path.join(REPO_ROOT, rel);
+    const html = fs.readFileSync(htmlPath, "utf8");
+    const hrefRe = /<a\b[^>]*\bhref=["']([^"']+)["']/gi;
+    let m;
+    while ((m = hrefRe.exec(html)) !== null) {
+      const raw = m[1];
+      if (!raw.includes("#") || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("data:") || /^https?:\/\//i.test(raw)) {
+        continue;
+      }
+      const [filePart, frag] = raw.split("#");
+      if (!filePart || !frag) continue;
+      const targetRel = path.relative(REPO_ROOT, path.resolve(path.dirname(htmlPath), filePart)).replace(/\\/g, "/");
+      if (pageIds.has(targetRel) && !pageIds.get(targetRel).has(frag)) {
+        brokenCrossRefs.push(`${rel}: href="${raw}" -> missing #${frag} in ${targetRel}`);
+      }
+    }
+  }
+
+  const jsJsonRouteFiles = walkRepoSourceFiles(REPO_ROOT).filter((f) => {
+    const ext = path.extname(f).toLowerCase();
+    const rel = path.relative(REPO_ROOT, f).replace(/\\/g, "/");
+    return (ext === ".js" || ext === ".json") && rel !== "integrity.json";
+  });
+  const jsRouteFragRe = /["']((?:\.\.?\/)?(?:[a-z0-9-]+\/)*index\.html)#([A-Za-z0-9_-]+)["']/gi;
+  for (const filePath of jsJsonRouteFiles) {
+    const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+    const raw = fs.readFileSync(filePath, "utf8");
+    let m;
+    jsRouteFragRe.lastIndex = 0;
+    while ((m = jsRouteFragRe.exec(raw)) !== null) {
+      const filePart = m[1];
+      const frag = m[2];
+      const targetRel = path.relative(REPO_ROOT, path.resolve(path.dirname(filePath), filePart)).replace(/\\/g, "/");
+      if (pageIds.has(targetRel) && !pageIds.get(targetRel).has(frag)) {
+        brokenCrossRefs.push(`${rel}: "${m[1]}#${frag}" -> missing #${frag} in ${targetRel}`);
+      }
+    }
+  }
+  assert.equal(brokenCrossRefs.length, 0, `Broken cross-page file.html#id fragment(s) found:\n${brokenCrossRefs.join("\n")}`);
 });
 
-test("zero jargon/filler strings and full WCAG 2.1 AA/AAA HTML+CSS baseline across all 17 pages, sisters-data.json, and app.js", () => {
+test("zero jargon/filler strings and full WCAG 2.1 AA/AAA HTML+CSS baseline across all 18 pages, sisters-data.json, and app.js", () => {
   const jargonPatterns = [
     { name: "Offline-First Harbor", re: /offline-first\s+harbor/i },
     { name: "Safe Harbor", re: /safe\s+harbor/i },
@@ -625,13 +742,7 @@ test("all source files and PDFs pass personal-bio, unrelated corporate name, ack
   assert.ok(files.length >= 50, `Expected >= 50 source files to scan, got ${files.length}`);
 
   const forbiddenPatterns = [
-    { name: "@nicholasplus", re: /@nicholasplus/i },
-    { name: "$nicholasplus", re: /\$nicholasplus/i },
-    { name: "nicholasplus", re: /nicholasplus/i },
     { name: "x.com/nicholasplus", re: /x\.com\/nicholasplus/i },
-    { name: "cash.app", re: /cash\.app/i },
-    { name: "portfolio/", re: /(?:\.\.?\/)?portfolio\//i },
-    { name: "portfolio/index.html", re: /portfolio\/index\.html/i },
     { name: "portfolio-kc-research-bench", re: /portfolio-kc-research-bench/i },
     { name: 'id="founder"', re: /\bid=["']founder["']/i },
     { name: "zc-founder-card", re: /zc-founder-card/i },
@@ -641,12 +752,8 @@ test("all source files and PDFs pass personal-bio, unrelated corporate name, ack
     { name: "nine-sisters-carbon-audit-scorecard", re: /nine-sisters-carbon-audit-scorecard/i },
     { name: "ariBeadCanvas", re: /ariBeadCanvas/ },
     { name: "zc-utility", re: /zc-utility/ },
-    { name: "U.S. Army", re: /U\.S\.\s*Army/i },
-    { name: "Staff Sergeant", re: /Staff\s+Sergeant/i },
-    { name: "Kandahar", re: /\bKandahar\b/i },
-    { name: "Kansas City personal bio", re: /\bKansas\s+City\b/i },
-    { name: "Founder & Principal", re: /Founder\s*(?:&amp;|&)\s*Principal/i },
-    { name: "Principal Researcher", re: /Principal\s+Researcher/i },
+    { name: "Kloster-Cubed.docx", re: /Kloster-Cubed\.docx/i },
+    { name: "poetry-archive path", re: /\/home\/cowboy\/poetry-archive/i },
     { name: "Independent Security Research", re: /Independent\s+Security\s+Research/i },
     { name: "Offline-First Harbor", re: /offline-first\s+harbor/i },
     { name: "Safe Harbor", re: /safe\s+harbor/i },
@@ -690,7 +797,7 @@ test("all source files and PDFs pass personal-bio, unrelated corporate name, ack
   const pdfFiles = allFiles.filter((f) => path.extname(f).toLowerCase() === ".pdf");
   assert.ok(pdfFiles.length >= 1, "Expected at least 1 PDF file to inspect via pdftotext");
   const allowFreeCompounds = /\b(?:battery|tool|fragrance|chattering)-free\b|\bfree-energy\b|\bfreestanding\b|--zoe-free\b/gi;
-  const pdfForbiddenRe = /artificial|U\.S\.\s*Army|Staff\s+Sergeant|Kandahar|Kansas\s+City|nicholasplus|cash\.app|Founder\s*(?:&amp;|&)\s*Principal|Principal\s+Researcher|Independent\s+Security\s+Research|offline-first\s+harbor|safe\s+harbor|\b0\s+cloud\s+tokens?\b|55\/55\s+units|\bclaude\b|\btiktok\b|\byoutube\b|o['\u2019]?reilly|\bcisco\b|\bfortinet\b|\bfortiai\b|\bfortiguard\b|\backnowledg[a-z]*|\bcompanions?\b|\$\s*[0-9]+|\bfree\b|\u2014/i;
+  const pdfForbiddenRe = /artificial|Independent\s+Security\s+Research|offline-first\s+harbor|safe\s+harbor|\b0\s+cloud\s+tokens?\b|55\/55\s+units|\bclaude\b|\btiktok\b|\byoutube\b|o['\u2019]?reilly|\bcisco\b|\bfortinet\b|\bfortiai\b|\bfortiguard\b|\backnowledg[a-z]*|\bcompanions?\b|\$\s*[0-9]+|\bfree\b|\u2014/i;
 
   for (const pdfPath of pdfFiles) {
     const rel = path.relative(REPO_ROOT, pdfPath).replace(/\\/g, "/");
@@ -723,13 +830,15 @@ test("zero occurrences of 'Artificial' across HTML, CSS, JS, JSON, SVG, XML, MD,
   assert.equal(hits.length, 0, `Forbidden 'Artificial' wording found (use Creative Intelligence):\n${hits.join("\n")}`);
 });
 
-test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and verified flat $500 perpetual Ablation pricing contract", () => {
+test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and strict zero-pricing/zero-selling Free & Open contract", () => {
   const scanExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml", ".py", ".md", ".csv", ".scad", ".step", ".h", ".c", ".kicad_sch"]);
+  const mcpWebExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml", ".md"]);
   const files = walkRepoSourceFiles(REPO_ROOT).filter((f) => scanExts.has(path.extname(f).toLowerCase()));
   const hits = [];
 
   for (const filePath of files) {
     const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+    const ext = path.extname(filePath).toLowerCase();
     const raw = fs.readFileSync(filePath, "utf8");
 
     if (/shop\/index\.html/i.test(raw)) {
@@ -738,42 +847,62 @@ test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and verified fl
     if (/PRICING_DESK\.APP/i.test(raw)) {
       hits.push(`${rel}: matched PRICING_DESK.APP`);
     }
+    if (mcpWebExts.has(ext) && rel !== "integrity.json") {
+      const scrubbedMcp = rel === "couture/downloads/maison_zoe_printable_manifest.json"
+        ? raw.replace(/\bthumb\s+MCP\b/g, "thumb metacarpophalangeal joint")
+        : raw;
+      const mcpMatch = scrubbedMcp.match(/\bmcp\b|\bplugins?\b/i);
+      if (mcpMatch) {
+        hits.push(`${rel}: matched forbidden MCP/plugin term ${JSON.stringify(mcpMatch[0])}`);
+      }
+    }
   }
-  assert.equal(hits.length, 0, `Legacy shop/pricing violations found:\n${hits.join("\n")}`);
+  assert.equal(hits.length, 0, `Legacy shop/pricing/MCP/plugin violations found:\n${hits.join("\n")}`);
 
-  const m3Files = [
+  const zeroPricingFiles = [
     "index.html",
     "ablation/index.html",
     "ablation/ablation.js",
+    "ablation/ablation-docs-data.js",
     "app.js",
     "sisters-data.json",
     "split-system.js",
+    "split-system.css",
+    "home-split.css",
+    "styles.css",
     "search-index.json",
-    "research/research.js"
+    "sitemap.xml",
+    "research/research.js",
+    "portfolio/index.html",
+    "portfolio/portfolio.js",
+    "support/index.html",
+    "support/support.js",
+    "vault/index.html",
+    "audit/index.html",
+    "crypto-lab/index.html",
+    "cephalopod/index.html",
+    "morphogenesis/index.html"
   ];
-  const m3Hits = [];
-  for (const rel of m3Files) {
+  const zeroPricingHits = [];
+  const forbiddenPricingRe = /\$500\b|\$1,099|\$8,599|\$0\b|orders@|data-checkout-url|#buy\b|Buy Ablation|Buy \$500|How to Buy|Price-Match|one-time purchase|perpetual license|Keep forever|Zero free tier|\bStripe\b|Lemon Squeezy|\bAblation Free\b(?!\s*(?:&amp;|&|\band\b)\s*Open)|\bAblation Essential\b|\bAblation Pro\b/i;
+  for (const rel of zeroPricingFiles) {
     const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
-    const m = raw.match(/\bmcp\b|\bplugins?\b|\$0\b|\$1,099|\$8,599|Ablation Free|Ablation Essential|Ablation Pro/i);
+    const m = raw.match(forbiddenPricingRe);
     if (m) {
-      m3Hits.push(`${rel}: matched forbidden M3 term ${JSON.stringify(m[0])}`);
+      zeroPricingHits.push(`${rel}: matched forbidden pricing/selling term ${JSON.stringify(m[0])}`);
     }
   }
-  assert.equal(m3Hits.length, 0, `Forbidden legacy tier or MCP/plugin terms found:\n${m3Hits.join("\n")}`);
+  assert.equal(zeroPricingHits.length, 0, `Forbidden pricing/selling/legacy-tier terms found:\n${zeroPricingHits.join("\n")}`);
 
   const data = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8"));
-  assert.equal(data.ablation_tiers.length, 1, "Expected single flat $500 perpetual ablation_tiers entry");
-  assert.equal(data.interaction_tiers.length, 1, "Expected single flat $500 perpetual interaction_tiers entry");
-  assert.equal(data.ablation_tiers[0].name, "Ablation");
-  assert.equal(data.ablation_tiers[0].price, "$500");
-  assert.equal(data.interaction_tiers[0].name, "Ablation");
-  assert.equal(data.interaction_tiers[0].price, "$500");
+  assert.equal(data.ablation_tiers.length, 1, "Expected single Free & Open ablation_tiers entry");
+  assert.equal(data.interaction_tiers.length, 1, "Expected single Free & Open interaction_tiers entry");
+  assert.equal(data.ablation_tiers[0].name, "Ablation Open Edition");
+  assert.equal(data.ablation_tiers[0].price, "Free & Open");
+  assert.equal(data.interaction_tiers[0].name, "Ablation Open Edition");
+  assert.equal(data.interaction_tiers[0].price, "Free & Open");
+  assert.notEqual(data.ablation_tiers[0].cta_href, "#buy", "ablation_tiers[0].cta_href must NOT be #buy");
   assert.equal(data.ablation_modes.some((m) => m.key === "mcp"), false, "ablation_modes must NOT contain mcp");
-
-  const dmanusHtml = fs.readFileSync(path.join(REPO_ROOT, "dmanus5", "index.html"), "utf8");
-  assert.equal(/Nicholas\s+Michael\s+Kloster/i.test(dmanusHtml), false, "dmanus5/index.html must NOT attribute non-paper CAD work to Nicholas Michael Kloster");
-  assert.equal(/Nicholas\s+Michael\s+Kloster/i.test(data.profile.architecture || ""), false, "profile.architecture must NOT contain Nicholas Michael Kloster");
-  assert.equal(/Nicholas\s+Michael\s+Kloster/i.test(data.profile.core_focus || ""), false, "profile.core_focus must NOT contain Nicholas Michael Kloster");
 
   const ablationHtml = fs.readFileSync(path.join(REPO_ROOT, "ablation", "index.html"), "utf8");
   assert.ok(ablationHtml.includes('id="security"'), "ablation/index.html must expose #security anchor");
