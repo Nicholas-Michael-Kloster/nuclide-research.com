@@ -84,16 +84,16 @@
   });
 
   // =========================================================================
-  // LIVE ZERO-CDN WEBGL2 3D MODULAR FULL ANATOMY & COUTURE CAD INSPECTOR
+  // LIVE ZERO-CDN WEBGL2 SCULPTOR ANATOMY & INTERLOCKING WEARABLE INSPECTOR
   // =========================================================================
-  
+
   const COUTURE_SKUS = {
-    "MZ-ANATOMY-FULL-VAULT": { sku: "MZ-ANATOMY-FULL-VAULT", name: "Maison Zoe Complete 9-Assembly Modular Human Anatomy & Couture Vault (DMLS + Master CAD)", category: "couture", unit_price_cents: 4800000, cadence: "bespoke commission + commercial CAD license", thumb: "./assets/plates/zoe-anatomia-photoreal-portrait.jpg" },
-    "MZ-HAND-DMANUS5-TI":    { sku: "MZ-HAND-DMANUS5-TI", name: "Maison Zoe Modular Forearm & 5-Fingered D'Manus-5 Titanium Hand (MZ-A4)", category: "couture", unit_price_cents: 1850000, cadence: "numbered titanium commission + licensed CAD", thumb: "./assets/plates/couture-look-02-dmanus-gauntlet.jpg" },
-    "MZ-CORSET-SPINE-TI":    { sku: "MZ-CORSET-SPINE-TI", name: "Maison Zoe Modular 12-Rib Ti-6Al-4V Vertebral Spine Corset (MZ-01 / MZ-A2)", category: "couture", unit_price_cents: 1450000, cadence: "numbered haute-couture piece + licensed CAD", thumb: "./assets/plates/couture-look-01-titanium-corset.jpg" },
-    "MZ-CHASSIS-ZONE-TI":    { sku: "MZ-CHASSIS-ZONE-TI", name: "Maison Zoe 1:1 Modular Anatomical Zone (MZ-A1 Cranium, MZ-A3 Pelvis, or MZ-A5 Limb)", category: "couture", unit_price_cents: 1250000, cadence: "per 1:1 modular titanium zone + licensed CAD", thumb: "./assets/plates/couture-look-04-tensegrity-cape.jpg" },
-    "MZ-COLLAR-CUFF-DUO":    { sku: "MZ-COLLAR-CUFF-DUO", name: "Maison Zoe 4D Auxetic Honeycomb Collar & Kinetic Titanium Wrist Cuff (MZ-02 & MZ-03)", category: "couture", unit_price_cents: 480000, cadence: "paired wearable edition + licensed CAD", thumb: "./assets/plates/couture-look-05-kinetic-wrist.jpg" },
-    "MZ-RING-SPLIT-TI":      { sku: "MZ-RING-SPLIT-TI", name: "Maison Zoe Architectural Titanium Split Ring (MZ-04 · US 4-13 Parametric)", category: "couture", unit_price_cents: 145000, cadence: "numbered titanium jewelry + licensed CAD", thumb: "./assets/plates/couture-look-03-artisanal-objects.jpg" }
+    "MZ-ANATOMY-FULL-VAULT": { sku: "MZ-ANATOMY-FULL-VAULT", name: "Maison Zoe Complete 11-Assembly Sculpted Human Anatomy & Interlocking Couture Vault (DMLS + Master CAD)", category: "couture", unit_price_cents: 4800000, cadence: "bespoke commission + commercial CAD license", thumb: "./assets/plates/zoe-anatomia-photoreal-portrait.jpg" },
+    "MZ-HAND-DMANUS5-TI":    { sku: "MZ-HAND-DMANUS5-TI", name: "Maison Zoe Sculpted 5-Fingered Hand & Interlocking Stabilizer Ring Parure (MZ-A4)", category: "couture", unit_price_cents: 1850000, cadence: "numbered titanium commission + licensed CAD", thumb: "./assets/plates/couture-look-03-artisanal-objects.jpg" },
+    "MZ-CORSET-SPINE-TI":    { sku: "MZ-CORSET-SPINE-TI", name: "Maison Zoe Sculpted Hourglass Core & Interlocking 12-Rib Spine Corset (MZ-01 / MZ-05)", category: "couture", unit_price_cents: 1450000, cadence: "numbered haute-couture piece + licensed CAD", thumb: "./assets/plates/couture-look-01-titanium-corset.jpg" },
+    "MZ-CHASSIS-ZONE-TI":    { sku: "MZ-CHASSIS-ZONE-TI", name: "Maison Zoe 1:1 Sculpted Anatomical Zone + Interlocking Wearable (MZ-A1, MZ-A3, MZ-A5, MZ-06)", category: "couture", unit_price_cents: 1250000, cadence: "per 1:1 sculpted titanium zone + licensed CAD", thumb: "./assets/plates/couture-look-04-tensegrity-cape.jpg" },
+    "MZ-COLLAR-CUFF-DUO":    { sku: "MZ-COLLAR-CUFF-DUO", name: "Maison Zoe 2-Tier 4D Auxetic Collar & Sculpted Kinetic Calibration Cuff (MZ-02 & MZ-03)", category: "couture", unit_price_cents: 480000, cadence: "paired wearable edition + licensed CAD", thumb: "./assets/plates/couture-look-05-kinetic-wrist.jpg" },
+    "MZ-RING-SPLIT-TI":      { sku: "MZ-RING-SPLIT-TI", name: "Maison Zoe Articulated Phalanx Stabilizer & Hall-Flux Calibration Ring (MZ-04 · US 4-13)", category: "couture", unit_price_cents: 145000, cadence: "numbered titanium/gold jewelry + licensed CAD", thumb: "./assets/plates/couture-look-03-artisanal-objects.jpg" }
   };
 
   function acquireCoutureSku(skuCode) {
@@ -117,188 +117,212 @@
 
   const PIECES = {
     full_anatomy: {
-      code: "MZ-A0-ANATOMY-FULL · 01 ZOE · WATERTIGHT 2-MANIFOLD",
-      title: "Maison Zoe Full Modular Human Anatomy Chassis",
-      desc: "Complete head-to-foot Vitruvian 8-head articulated titanium anatomy across six interlocking modular zones (cranium, thoracic spine corset, pelvis, bilateral arms with 5-fingered hands, and lower limbs with 5-ray feet). Prints in 1:4 desk edition or scales 4x cleanly to 1:1 stature.",
-      repairTool: "REPAIRABILITY 10/10 · SINGLE TORX T5 / M3 DRIVER",
-      swapTime: "FIELD SWAP < 75 S",
-      repairDetail: "Zero permanent adhesives. 6 universal quick-swap bayonet & dovetail bays (Neck, Sternum, Pelvis, Wrists, Knees); all bearings, limbs, hands, and couture panels swap independently.",
-      audit: "Watertight 2-Manifold · 0 open edges · 7,932 tris",
-      bbox: "131.00 x 54.42 x 420.52 mm (1:4 Atelier / 4x = 1:1)",
-      mass: "258.43 g Ti-6Al-4V · 58.92 g PA12 (58.34 cm3)",
-      process: "DMLS Ti-6Al-4V Grade 23 or modular 1:1 split across MZ-A1..A5",
-      bom: "28 captive M3 / Torx T5 fasteners + MR63ZZ / MR52ZZ ceramic bearing cartridges",
-      price: "$48,000", terms: "Complete 9-Assembly Vault + Master .STL/.3MF License", sku: "MZ-ANATOMY-FULL-VAULT", base: "./downloads/maison_zoe_full_human_anatomy",
-      dist: 0.82,
-      pitch: 0.14,
-    },
-    cranium: {
-      code: "MZ-A1-CRANIUM · 02 GEMMA · 1:1 CRANIAL & C1-C7 NECK",
-      title: "Modular Cranial Vault & C1-C7 Cervical Gimbal",
-      desc: "1:1 sculpted cranial meridian arches, zygomatic cheek & jawline frame, dual optical sensor rings, removable rear occipital service bay with 4 captive M3 bosses, and C1-C7 cervical gimbal.",
-      repairTool: "REPAIRABILITY 10/10 · REAR OCCIPITAL HATCH",
-      swapTime: "FIELD SWAP < 45 S",
-      repairDetail: "Rear 32 mm occipital service bay opens with 4 captive M3 Torx T5 screws; optical mounts and C1-C2 ceramic bearings swap cleanly without reprinting.",
-      audit: "Watertight 2-Manifold · 0 open edges · 6,136 tris",
-      bbox: "158.40 x 192.93 x 220.36 mm (Min Wall >= 3.0 mm)",
-      mass: "757.86 g Ti-6Al-4V · 172.79 g PA12 (171.07 cm3)",
-      process: "DMLS Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12 Nylon",
-      bom: "4x captive M3x10 Torx screws + 2x MR63ZZ ceramic neck gimbal bearings",
-      price: "$12,500", terms: "1:1 Cranial/Cervical Zone + Licensed .STL/.3MF (or $48k Full Vault)", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_cranial_cervical_module",
-      dist: 0.46,
-      pitch: 0.22,
-    },
-    corset: {
-      code: "MZ-01-CORSET · 03 TOSI · 1:1 THORACIC SPINE CORE",
-      title: "Modular Titanium Spine Corset (MZ-A2)",
-      desc: "Ergonomic 12-rib sculptural vertebral corset upgraded with a rear 32 mm dorsal quick-swap expansion rail, 8 articulated M3 / MR63ZZ ceramic-bearing hinge bosses, and anterior 5 mm silk-lacing eyelets.",
-      repairTool: "REPAIRABILITY 10/10 · DORSAL 32 MM RAIL",
-      swapTime: "FIELD SWAP < 60 S",
-      repairDetail: "Individual rib blades, MR63ZZ vertebral bearings, dorsal expansion modules, and raw silk lacing ribbons swap with a single Torx T5 / M3 driver.",
-      audit: "Watertight 2-Manifold · 0 open edges · 11,328 tris",
-      bbox: "266.36 x 212.97 x 283.37 mm (Min Wall >= 2.1 mm)",
-      mass: "920.30 g Ti-6Al-4V · 209.82 g PA12 (207.74 cm3)",
-      process: "DMLS / LPBF Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12",
-      bom: "8x MR63ZZ ceramic bearings or M3 Ti pins + 1.8 m raw silk ribbon",
-      price: "$14,500", terms: "Numbered DMLS Ti-6Al-4V Corset + Licensed .STL/.3MF", sku: "MZ-CORSET-SPINE-TI", base: "./downloads/maison_zoe_titanium_spine_corset",
-      dist: 0.58,
-      pitch: 0.25,
-    },
-    pelvis: {
-      code: "MZ-A3-PELVIS · 04 MONO · 1:1 PELVIC GIRDLE & HIPS",
-      title: "Modular Pelvic Girdle & Dual Hip Gimbal Core",
-      desc: "1:1 contoured bilateral iliac crest couture ribs, sacrum load core with rear L5 lumbar bayonet dock, anterior pubic quick-split clasp, and dual drop-in acetabular hip bearing cartridges.",
-      repairTool: "REPAIRABILITY 10/10 · DROP-IN HIP CARTRIDGES",
-      swapTime: "FIELD SWAP < 75 S",
-      repairDetail: "Both 6804 ceramic hip bearing housings, the L5 32 mm lumbar bayonet, and the anterior pubic split clasp unbolt cleanly via 8 captive M3 Torx screws.",
-      audit: "Watertight 2-Manifold · 0 open edges · 4,144 tris",
-      bbox: "269.31 x 160.50 x 126.51 mm (Min Wall >= 3.4 mm)",
-      mass: "1506.54 g Ti-6Al-4V · 343.48 g PA12 (340.08 cm3)",
-      process: "DMLS Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12 Nylon",
-      bom: "2x 6804 hybrid ceramic hip bearing cartridges + 8 captive M3 Torx screws",
-      price: "$12,500", terms: "1:1 Pelvic & Hip Gimbal Zone + Licensed .STL/.3MF", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_pelvic_girdle_module",
-      dist: 0.52,
-      pitch: 0.34,
+      code: "MZ-A0-ANATOMY-FULL · 01 ZOE · SCULPTED BODY + FULL PARURE",
+      title: "Sculpted Vitruvian Figure & Interlocking Couture Parure",
+      desc: "Museum-grade sculpted Vitruvian female anatomy (27,404 body tris) paired with surface-conformal interlocking haute-couture wearables (5,256 wearable tris): clavicle yoke, 8-rib corset, iliac girdle, kinetic wrist cuffs, and phalanx stabilizer rings. Click 'Undock Wearables' to inspect every mechanical docking vector.",
+      repairTool: "PAIRED BODY + WEARABLE · SINGLE TORX T5 / M3",
+      swapTime: "WEARABLE DOCK < 30 S",
+      repairDetail: "Multi-object .3MF separates sculpted anatomy (Object 1) and interlocking couture jewelry (Object 2) for independent or dual-metal DMLS printing.",
+      audit: "Watertight 2-Manifold · 0 open edges · 32,660 tris (27,404B + 5,256W)",
+      bbox: "167.02 x 139.97 x 423.20 mm (1:4 Atelier / 4x = 1.68 m 1:1)",
+      mass: "3,810.49 g Ti-6Al-4V · 868.76 g PA12 (860.16 cm3)",
+      process: "DMLS Ti-6Al-4V Grade 23 + Champagne-Gold PVD Interlocking Parure",
+      bom: "Captive M3 / Torx T5 bayonets + N52 Hall-flux & IMU calibration fiducials",
+      price: "$48,000", terms: "Complete 11-Assembly Sculptor Vault + Master .STL/.3MF/.SCAD License", sku: "MZ-ANATOMY-FULL-VAULT", base: "./downloads/maison_zoe_full_human_anatomy",
+      dist: 0.78,
+      pitch: 0.10,
+      yaw: 0.24,
     },
     arm_hand: {
-      code: "MZ-A4-ARM-HAND · 05 TETRA · 1:1 FOREARM & D'MANUS-5",
-      title: "Modular Forearm & 5-Fingered D'Manus-5 Hand",
-      desc: "1:1 sculpted radius/ulna forearm exoskeleton with dorsal 24 mm tendon-drive bay, quick-disconnect wrist bayonet ring, ergonomic metacarpal palm, and all five articulated fingers with ceramic bearing knuckles.",
-      repairTool: "REPAIRABILITY 10/10 · PER-FINGER CARTRIDGES",
+      code: "MZ-A4-ARM-HAND · 05 TETRA & GEMMA · PRINTABLE HAND + STABILIZER RINGS",
+      title: "Sculpted 5-Fingered Hand & Phalanx Stabilizer Ring Parure",
+      desc: "Hero paired system: print the sculpted 1:1 forearm and 5-fingered hand (13,862 tris, machined with 0.42 mm annular phalanx grooves), then slide on 4 sculptural Champagne-Gold stabilizer rings (X-bridge PIP, double-hinge, chevron, and thumb MCP) plus the 5-bearing wrist cuff to stabilize joints and calibrate Hall-flux sensors faster.",
+      repairTool: "SLIDE-KEYED PHALANX RINGS · TORX T5 BAYONET",
+      swapTime: "RING CALIBRATION < 15 S",
+      repairDetail: "Click 'Undock Wearables' to watch all 4 stabilizer rings slide off the fingertips along their exact phalanx axes; embedded N52 fiducials give ReSkin magnetometers instant drift-free calibration.",
+      audit: "Watertight 2-Manifold · 0 open edges · 28,142 tris (13,862B + 14,280W)",
+      bbox: "129.41 x 83.65 x 258.51 mm (Min Wall >= 2.2 mm)",
+      mass: "1,842.33 g Ti-6Al-4V · 420.04 g PA12 (415.88 cm3)",
+      process: "DMLS Ti-6Al-4V Hand + Burnished Champagne-Gold PVD Stabilizer Rings",
+      bom: "4x Interlocking Hall-flux calibration rings + 5-bearing kinetic wrist cuff + 37.5 mm bayonet plinth",
+      price: "$18,500", terms: "1:1 Sculpted Hand + 4 Stabilizer Rings + Multi-Object .3MF/.STL", sku: "MZ-HAND-DMANUS5-TI", base: "./downloads/maison_zoe_arm_dmanus5_module",
+      dist: 0.50,
+      pitch: 0.14,
+      yaw: 0.22,
+    },
+    corset: {
+      code: "MZ-01-CORSET · 03 TOSI · WEARABLE HOURGLASS SHELL + 12 RIBS",
+      title: "Sculpted Hourglass Core & Interlocking 12-Rib Spine Corset",
+      desc: "True hollow 2.2 mm comfort-beveled wearable hourglass torso shell (11,040 tris) interlocked with 12 surface-conformal titanium rib blades, sculpted sternal shield, and 7 dorsal butterfly-vertebra medallions (16,440 wearable tris) for dignified postural support and rapid strain-sensor calibration.",
+      repairTool: "HOLLOW 2.2 MM SHELL · SINGLE TORX T5 / M3",
+      swapTime: "RIB / LINER SWAP < 60 S",
+      repairDetail: "Anterior sternal shield, 12 contoured rib blades, 7 MR63ZZ butterfly vertebral hinges, and breathable inner torso liner separate cleanly without glue.",
+      audit: "Watertight 2-Manifold · 0 open edges · 27,480 tris (11,040B + 16,440W)",
+      bbox: "310.08 x 224.98 x 271.16 mm (Min Wall >= 2.2 mm)",
+      mass: "542.40 g SLS PA12 Liner + Exoskeleton · 2,379.06 g Full Ti (537.03 cm3)",
+      process: "DMLS Ti-6Al-4V Exoskeleton + Breathable SLS TPU-90A / PA12 Liner Shell",
+      bom: "12x M3 Torx T5 sternal rib screws + 7x MR63ZZ ceramic butterfly spine hinges",
+      price: "$14,500", terms: "Numbered DMLS Ti-6Al-4V Corset + Multi-Object .3MF/.STL/.SCAD", sku: "MZ-CORSET-SPINE-TI", base: "./downloads/maison_zoe_titanium_spine_corset",
+      dist: 0.58,
+      pitch: 0.16,
+      yaw: 0.28,
+    },
+    cranium: {
+      code: "MZ-A1-CRANIUM · 02 GEMMA · PORTRAIT BUST + CERVICAL COLLAR",
+      title: "Sculpted Portrait Bust & Cervical Calibration Collar",
+      desc: "Gallery portrait bust with sculpted corneal globes, neck, clavicles, and machined Torx T5 pedestal (10,080 tris), paired with an interlocking conformal cervical collar, clavicle drape wings, and crown IMU calibration tiara arc (3,208 wearable tris).",
+      repairTool: "KEYED CERVICAL DOCK · TORX T5 PEDESTAL",
+      swapTime: "COLLAR SWAP < 30 S",
+      repairDetail: "Conformal cervical stabilizer collar, clavicle wings, and crown tiara arc lift cleanly off keyed channels for rapid vestibular and gaze calibration.",
+      audit: "Watertight 2-Manifold · 0 open edges · 13,288 tris (10,080B + 3,208W)",
+      bbox: "186.00 x 182.28 x 251.62 mm (Min Wall >= 3.0 mm)",
+      mass: "2,311.48 g SLS PA12 · 10,138.46 g Solid Ti-6Al-4V (2,288.59 cm3)",
+      process: "DMLS Ti-6Al-4V / Gyroid-Infill SLS + Champagne-Gold Calibration Collar",
+      bom: "Bayonet pedestal + cervical collar + clavicle wings + crown IMU tiara",
+      price: "$12,500", terms: "1:1 Portrait Bust & Cervical Collar + Licensed .STL/.3MF", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_cranial_cervical_module",
+      dist: 0.54,
+      pitch: 0.12,
+      yaw: 0.22,
+    },
+    pelvis: {
+      code: "MZ-A3-PELVIS · 04 MONO · WEARABLE PELVIC SHELL + ILIAC GIRDLE",
+      title: "Sculpted Pelvic Shell & Interlocking Iliac Stabilizer",
+      desc: "Hollow 2.4 mm comfort-beveled wearable pelvic-hip shell (5,008 tris) paired with dual surface-molded iliac crest couture arches, anterior medallion, sacral butterfly docks, and bilateral 6804 hip-axis gait calibration rings (4,784 wearable tris).",
+      repairTool: "HOLLOW 2.4 MM SHELL · DUAL HIP CALIBRATION RINGS",
       swapTime: "FIELD SWAP < 60 S",
-      repairDetail: "Each individual finger, MR52ZZ ceramic joint bearing, 0.6 mm braided tungsten tendon, and 4D silicone fingertip sleeve replaces independently with a single Torx T5 driver.",
-      audit: "Watertight 2-Manifold · 0 open edges · 4,480 tris",
-      bbox: "94.14 x 83.01 x 319.40 mm (Min Wall >= 2.2 mm)",
-      mass: "695.07 g Ti-6Al-4V · 158.47 g PA12 (156.90 cm3)",
-      process: "DMLS Ti-6Al-4V Grade 23 + overmolded 4D silicone fingertip sleeves",
-      bom: "15x MR52ZZ ceramic bearings + 0.6 mm tungsten micro-tendons + wrist bayonet",
-      price: "$18,500", terms: "1:1 Forearm & D'Manus-5 Hand + Licensed .STL/.3MF", sku: "MZ-HAND-DMANUS5-TI", base: "./downloads/maison_zoe_arm_dmanus5_module",
-      dist: 0.62,
-      pitch: 0.18,
+      repairDetail: "Iliac couture bands and bilateral hip-axis IMU/bearing rings unbolt cleanly via 8 captive M3 Torx T5 fasteners to calibrate pelvic gait symmetry.",
+      audit: "Watertight 2-Manifold · 0 open edges · 9,792 tris (5,008B + 4,784W)",
+      bbox: "341.58 x 237.29 x 158.82 mm (Min Wall >= 3.2 mm)",
+      mass: "421.70 g SLS PA12 · 1,849.65 g Ti-6Al-4V (417.53 cm3)",
+      process: "DMLS Ti-6Al-4V Grade 23 + Champagne-Gold Iliac Couture Arches",
+      bom: "2x 6804 hybrid ceramic hip-axis rings + 8 captive M3 Torx screws",
+      price: "$12,500", terms: "1:1 Wearable Pelvic Girdle + Licensed Multi-Object .3MF/.STL", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_pelvic_girdle_module",
+      dist: 0.56,
+      pitch: 0.20,
+      yaw: 0.28,
     },
     leg_foot: {
-      code: "MZ-A5-LEG-FOOT · 06 ELIZA · 1:1 KNEE, TIBIA & 5-RAY FOOT",
-      title: "Modular Lower Limb, Knee Cartridge & 5-Ray Foot",
-      desc: "1:1 sculpted anterior tibial crest and fibular struts anchored between a drop-in double-hinge knee bearing cartridge, talus ankle gimbal, and contoured 5-ray plantar foot architecture.",
-      repairTool: "REPAIRABILITY 10/10 · SERVICEABLE KNEE & SOLE",
-      swapTime: "FIELD SWAP < 75 S",
-      repairDetail: "Anterior 24 mm tibial expansion rail, 6802 knee cartridge, ankle gimbal race, and snap-in TPU-90A plantar grip sole swap independently via single Torx T5 driver.",
-      audit: "Watertight 2-Manifold · 0 open edges · 2,808 tris",
-      bbox: "67.58 x 224.69 x 313.00 mm (Min Wall >= 3.5 mm)",
-      mass: "636.00 g Ti-6Al-4V · 145.00 g PA12 (143.57 cm3)",
-      process: "DMLS Ti-6Al-4V Grade 23 + SLS TPU-90A replaceable plantar sole",
-      bom: "2x 6802 ceramic knee bearings + ankle gimbal + 8 captive M3 screws",
-      price: "$12,500", terms: "1:1 Lower Limb & 5-Ray Foot Zone + Licensed .STL/.3MF", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_lower_limb_foot_module",
-      dist: 0.66,
-      pitch: 0.22,
+      code: "MZ-A5-LEG-FOOT · 06 ELIZA · SCULPTED LIMB + MALLEOLAR CUFF",
+      title: "Sculpted Lower Limb, 5-Toed Foot & Malleolar Stabilizer",
+      desc: "1:1 Loop-subdivided sculpted calf, Achilles contour, ankle, and 5-toed plantar foot (9,684 tris) capped with a tibial Torx T5 flange, paired with a conformal malleolar ankle horology cuff and dorsal instep arch stabilizer (2,848 wearable tris).",
+      repairTool: "MALLEOLAR GAIT DOCK · TIBIAL TORX T5 FLANGE",
+      swapTime: "CUFF SWAP < 45 S",
+      repairDetail: "Conformal ankle cuff, bilateral malleolar IMU medallions, and dorsal instep stirrup dock onto the sculpted ankle for lateral stabilization and plantar phase timing.",
+      audit: "Watertight 2-Manifold · 0 open edges · 12,532 tris (9,684B + 2,848W)",
+      bbox: "118.28 x 227.09 x 326.20 mm (Min Wall >= 3.2 mm)",
+      mass: "1,636.79 g SLS PA12 · 7,179.17 g Solid Ti-6Al-4V (1,620.58 cm3)",
+      process: "DMLS Ti-6Al-4V / Gyroid SLS + Champagne-Gold Malleolar Stabilizer",
+      bom: "Tibial bayonet flange + malleolar ankle cuff + 2 gait IMU medallions",
+      price: "$12,500", terms: "1:1 Sculpted Limb & Ankle Stabilizer + Licensed .STL/.3MF", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_lower_limb_foot_module",
+      dist: 0.62,
+      pitch: 0.16,
+      yaw: 0.42,
     },
     collar: {
-      code: "MZ-02-COLLAR · 07 SAGE · 4D AUXETIC (-22 DEG)",
-      title: "4D Auxetic Honeycomb Collar & Clasp",
-      desc: "18-cell re-entrant auxetic (nu_eff < 0) sculptural neck collar that flexes ergonomically around the collarbone without pinching, complete with split-front clasp blocks and removable N52 magnet pods.",
-      repairTool: "REPAIRABILITY 10/10 · TOOL-FREE CLASP PODS",
-      swapTime: "FIELD SWAP < 30 S",
-      repairDetail: "Press-fit N52 neodymium clasp magnets and optional platinum-cure silicone inner neck comfort liner swap cleanly with zero glue.",
-      audit: "Watertight 2-Manifold · 0 open edges · 8,552 tris",
-      bbox: "159.18 x 160.98 x 60.73 mm (Min Wall >= 1.65 mm)",
-      mass: "49.19 g TPU-90A · 184.67 g Ti-6Al-4V (41.69 cm3)",
-      process: "SLS TPU-90A (4D auxetic drape) or DMLS Ti-6Al-4V / PA12",
-      bom: "4x N52 4x2 mm neodymium disc magnets in removable front clasp bores",
+      code: "MZ-02-COLLAR · 07 SAGE · 2-TIER SADDLE 4D AUXETIC (-22 DEG)",
+      title: "Saddle-Contoured 4D Auxetic Collar & Calibration Clasp",
+      desc: "2-tier 40-cell re-entrant auxetic honeycomb collar (-22 deg, nu_eff < 0) contoured to the human trapezius and clavicle saddle so it expands smoothly without pinching, finished with interlocking Champagne-Gold magnetic calibration clasps.",
+      repairTool: "SLIDE-KEYED MAGNETIC CLASPS · ZERO GLUE",
+      swapTime: "CLASP SWAP < 25 S",
+      repairDetail: "Sculpted anterior clasp pods house 4 press-fit N52 neodymium magnets and Hall-flux fiducials that mate directly with MZ-A1 and MZ-06.",
+      audit: "Watertight 2-Manifold · 0 open edges · 16,384 tris (14,784B + 1,600W)",
+      bbox: "162.98 x 152.64 x 62.88 mm (Min Wall >= 1.65 mm)",
+      mass: "53.12 g SLS TPU-90A · 199.41 g Ti-6Al-4V (45.01 cm3)",
+      process: "SLS TPU-90A 4D Auxetic Lattice + DMLS Ti/Gold Calibration Clasps",
+      bom: "4x N52 4x2 mm neodymium clasp & fiducial magnets in removable pods",
       price: "$4,800", terms: "Paired MZ-02 Collar & MZ-03 Cuff Duo + Licensed CAD", sku: "MZ-COLLAR-CUFF-DUO", base: "./downloads/maison_zoe_4d_auxetic_collar",
       dist: 0.34,
-      pitch: 0.52,
+      pitch: 0.42,
+      yaw: 0.25,
     },
     cuff: {
-      code: "MZ-03-CUFF · 08 FLORA · KINETIC TITANIUM HOROLOGY",
-      title: "Kinetic Titanium Wrist Cuff",
-      desc: "Ergonomic split brushed-titanium wrist cuff engineered with triple structural rails, 5 dorsal tendon strut bridges, and serviceable MR52ZZ miniature hybrid ceramic bearing seats.",
-      repairTool: "REPAIRABILITY 10/10 · SERVICEABLE BEARING SEATS",
-      swapTime: "FIELD SWAP < 45 S",
-      repairDetail: "All 5 dorsal MR52ZZ ceramic bearings and 0.6 mm braided tungsten decorative micro-tendons swap cleanly without altering the titanium chassis.",
-      audit: "Watertight 2-Manifold · 0 open edges · 6,492 tris",
-      bbox: "75.51 x 56.12 x 57.67 mm (Min Wall >= 2.1 mm)",
-      mass: "83.41 g Ti-6Al-4V · 19.02 g PA12 (18.83 cm3)",
-      process: "DMLS Ti-6Al-4V Grade 23 or 316L Stainless Steel",
-      bom: "5x MR52ZZ ceramic bearings (2x5x2.5 mm) + 0.6 mm tungsten cable",
+      code: "MZ-03-CUFF · 08 FLORA · WRIST SADDLE + 5-BEARING BRIDGE",
+      title: "Sculpted Kinetic Wrist Cuff & Calibration Bridge",
+      desc: "Anatomical oval-saddle brushed-titanium wrist frame (8,640 tris) interlocked with a detachable Champagne-Gold dorsal horological bridge housing 5 miniature MR52ZZ ceramic bearings (4,968 wearable tris) to link forearm IMU telemetry with finger rings.",
+      repairTool: "DETACHABLE 5-BEARING HOROLOGY BRIDGE",
+      swapTime: "BRIDGE SWAP < 35 S",
+      repairDetail: "Wears standalone as kinetic haute horology or docks onto the MZ-A4 printed forearm to synchronize wrist posture with phalanx stabilizer rings.",
+      audit: "Watertight 2-Manifold · 0 open edges · 13,608 tris (8,640B + 4,968W)",
+      bbox: "73.95 x 57.96 x 60.95 mm (Min Wall >= 2.1 mm)",
+      mass: "92.33 g Ti-6Al-4V · 21.05 g PA12 (20.84 cm3)",
+      process: "DMLS Ti-6Al-4V Saddle Frame + Champagne-Gold PVD Horology Bridge",
+      bom: "5x MR52ZZ hybrid ceramic bearings (2x5x2.5 mm) + 0.6 mm tungsten cables",
       price: "$4,800", terms: "Paired MZ-03 Cuff & MZ-02 Collar Duo + Licensed CAD", sku: "MZ-COLLAR-CUFF-DUO", base: "./downloads/maison_zoe_kinetic_cuff",
       dist: 0.17,
-      pitch: 0.38,
+      pitch: 0.34,
+      yaw: 0.22,
     },
     ring: {
-      code: "MZ-04-RING · 09 LUMEN · US SIZE 7 (17.3 MM ID)",
-      title: "Architectural Titanium Split Ring",
-      desc: "Monolithic chamfered titanium split-band ring with tapered sculptural crown, comfort-fit inner bevel, and precision 10-degree architectural tension split. Infinitely refinishable lifetime heirloom.",
-      repairTool: "REPAIRABILITY 10/10 · MONOLITHIC HEIRLOOM",
-      swapTime: "CROWN INSERT < 15 S",
-      repairDetail: "Zero wear fasteners; parametric inner diameter resizes cleanly across US 4-13 and tension-split crown accepts optional snap-in stone or NFC tile.",
-      audit: "Watertight 2-Manifold · 0 open edges · 2,432 tris",
-      bbox: "23.06 x 23.10 x 7.80 mm (Min Wall >= 2.5 mm)",
-      mass: "4.55 g Ti-6Al-4V · 1.04 g PA12 (1.03 cm3)",
-      process: "DMLS Ti-6Al-4V, 316L Steel, or Lost-Wax Sterling / Platinum",
-      bom: "Single-piece monolithic printable sculptural heirloom",
-      price: "$1,450", terms: "Numbered Ti-6Al-4V Ring + Parametric US 4-13 CAD", sku: "MZ-RING-SPLIT-TI", base: "./downloads/maison_zoe_split_ring",
-      dist: 0.056,
-      pitch: 0.55,
+      code: "MZ-04-RING · 09 LUMEN · PHALANX STABILIZER & HALL-FLUX RING",
+      title: "Articulated Phalanx Stabilizer & Calibration Ring",
+      desc: "Twin comfort-beveled Ti-6Al-4V phalanx cradles (3,584 tris) united by an interlocking Champagne-Gold X-cross knuckle stabilizer bridge and dual dorsal N52 Hall-flux calibration bezels (2,192 wearable tris). Fits both human fingers and MZ-A4 printed hands.",
+      repairTool: "HUMAN + PRINTED HAND FIT · US 4-13 PARAMETRIC",
+      swapTime: "CROWN SWAP < 15 S",
+      repairDetail: "Stabilizes lateral PIP joint play while passive Hall-flux fiducials accelerate tactile/pose adaptation; OpenSCAD source resizes cleanly across US 4-13.",
+      audit: "Watertight 2-Manifold · 0 open edges · 5,776 tris (3,584B + 2,192W)",
+      bbox: "24.87 x 23.33 x 17.90 mm (US 7 / 17.30 mm ID · Min Wall >= 2.3 mm)",
+      mass: "6.31 g Ti-6Al-4V/Gold · 1.44 g PA12 (1.42 cm3)",
+      process: "DMLS Ti-6Al-4V Cradle + 18k Champagne-Gold PVD or Cast Platinum Crown",
+      bom: "Twin comfort phalanx bands + X-stabilizer bridge + 2x N52 Hall-flux bezels",
+      price: "$1,450", terms: "Numbered Ti/Gold Stabilizer Ring + Parametric US 4-13 CAD", sku: "MZ-RING-SPLIT-TI", base: "./downloads/maison_zoe_split_ring",
+      dist: 0.062,
+      pitch: 0.36,
+      yaw: 0.26,
     },
     spinal_harness: {
-      code: "MZ-05-SPINAL-HARNESS · 10 TETRA & ZOE · DORSAL SPINAL RECOVERY",
-      title: "Dorsal Spinal Recovery Tensegrity Harness",
-      desc: "Eleven interlocking bead-blasted Ti-6Al-4V thoracic vertebral segments following natural kyphosis, bilateral contoured scapular yokes, ten MR63ZZ hinge barrels and eight braided-tungsten tensegrity cables with swaged ferrules. Non-clinical ergonomic design study.",
-      repairTool: "REPAIRABILITY 10/10 · SINGLE TORX T5 / M3 DRIVER",
+      code: "MZ-05-SPINAL-HARNESS · 10 TETRA & ZOE · BUTTERFLY SPINE + SCAPULAR SADDLES",
+      title: "Sculpted Dorsal Spinal Recovery Tensegrity Exoskeleton",
+      desc: "Eleven sculpted butterfly-vertebra medallions molded directly to natural C7-L1 kyphosis (7,816 tris), interlocked with surface-conformal over-shoulder scapular couture saddles and eight braided-tungsten tensegrity cables with swaged ferrules (11,072 wearable tris). Non-clinical ergonomic study.",
+      repairTool: "SCAPULAR SADDLES · SINGLE TORX T5 / M3",
       swapTime: "FIELD SWAP < 60 S",
-      repairDetail: "Every vertebral block, MR63ZZ bearing, tension cable and silicone liner swaps independently with one Torx T5 driver; zero permanent adhesives.",
-      audit: "Watertight 2-Manifold · 0 open edges · 8,224 tris",
-      bbox: "285.18 x 80.49 x 289.00 mm (Min Wall >= 2.1 mm)",
-      mass: "653.81 g Ti-6Al-4V · 149.06 g PA12 (147.59 cm3)",
-      process: "DMLS Ti-6Al-4V Grade 23 + SLS TPU-90A breathable liners",
-      bom: "10x MR63ZZ ceramic bearings + 8x 1.2 mm tungsten cables + 6 captive M3 Torx T5 yoke bosses",
-      price: "$14,500", terms: "Numbered DMLS Harness + Licensed .STL/.3MF/.SCAD/.OBJ", sku: "MZ-CORSET-SPINE-TI", base: "./downloads/maison_zoe_dorsal_spinal_harness",
+      repairDetail: "Every sculpted butterfly vertebra, MR63ZZ ceramic hinge, over-shoulder scapular saddle, and tension cable replaces independently with zero adhesives.",
+      audit: "Watertight 2-Manifold · 0 open edges · 18,888 tris (7,816B + 11,072W)",
+      bbox: "307.24 x 140.61 x 305.49 mm (Min Wall >= 2.1 mm)",
+      mass: "619.65 g Ti-6Al-4V · 141.27 g PA12 (139.88 cm3)",
+      process: "DMLS Ti-6Al-4V Butterfly Spine + Champagne-Gold Scapular Saddles",
+      bom: "11x MR63ZZ ceramic bearings + 8x tungsten cables + 6 Torx T5 cape bosses",
+      price: "$14,500", terms: "Numbered DMLS Exoskeleton + Multi-Object .3MF/.STL/.SCAD", sku: "MZ-CORSET-SPINE-TI", base: "./downloads/maison_zoe_dorsal_spinal_harness",
       dist: 0.62,
-      pitch: 0.20,
+      pitch: 0.16,
+      yaw: 2.75,
     },
     cervical_yoke: {
-      code: "MZ-06-CERVICAL-YOKE · 11 GEMMA & ZOE · CERVICAL-CLAVICLE SUPPORT",
-      title: "Modular Cervical-Clavicle Support Yoke",
-      desc: "Open-front sculpted C6-T1 titanium collar sweeping into bilateral clavicle wings and symmetric acromial anchor rings, with recessed Torx T5 anterior clasp bosses and snap-in breathable silicone liners. Non-clinical ergonomic design study.",
-      repairTool: "REPAIRABILITY 10/10 · RECESSED ANTERIOR CLASPS",
+      code: "MZ-06-CERVICAL-YOKE · 11 GEMMA & ZOE · CONFORMAL CLAVICLE YOKE",
+      title: "Sculpted Cervical-Clavicle Couture Yoke",
+      desc: "Surface-molded C6-T1 cervical saddle collar (1,232 tris) sweeping into interlocking bifurcated S-curved clavicle couture wings, sculpted acromial shoulder drape rings, and recessed Torx T5 sternal clasps (5,072 wearable tris). Mates directly with MZ-A1 and MZ-05.",
+      repairTool: "RECESSED STERNAL CLASPS · ACROMIAL RINGS",
       swapTime: "FIELD SWAP < 35 S",
-      repairDetail: "Four recessed M3 Torx T5 clasp fasteners and snap-in silicone cervical liners replace without tools beyond one T5 driver; acromial rings dock to the MZ-05 harness.",
-      audit: "Watertight 2-Manifold · 0 open edges · 5,456 tris",
-      bbox: "337.56 x 135.21 x 48.77 mm (Min Wall >= 2.4 mm)",
-      mass: "398.23 g Ti-6Al-4V · 90.79 g PA12 (89.90 cm3)",
-      process: "DMLS Ti-6Al-4V Grade 23 + overmolded 4D silicone comfort liner",
-      bom: "4x recessed M3 Torx T5 fasteners + 2x platinum-cure silicone cervical liners",
-      price: "$12,500", terms: "1:1 Cervical-Clavicle Zone + Licensed .STL/.3MF/.SCAD/.OBJ", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_cervical_clavicle_yoke",
+      repairDetail: "Four recessed M3 Torx T5 sternal-clavicle fasteners and acromial drape rings service cleanly with one T5 driver; non-clinical ergonomic design study.",
+      audit: "Watertight 2-Manifold · 0 open edges · 6,304 tris (1,232B + 5,072W)",
+      bbox: "391.82 x 150.16 x 80.90 mm (Min Wall >= 2.4 mm)",
+      mass: "394.01 g Ti-6Al-4V · 89.83 g PA12 (88.94 cm3)",
+      process: "DMLS Ti-6Al-4V Neck Saddle + Champagne-Gold Clavicle Wings",
+      bom: "4x recessed M3 Torx T5 sternal clasps + bilateral acromial drape rings",
+      price: "$12,500", terms: "1:1 Sculpted Clavicle Yoke + Licensed .STL/.3MF/.SCAD/.OBJ", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_cervical_clavicle_yoke",
       dist: 0.58,
-      pitch: 0.30,
+      pitch: 0.28,
+      yaw: 0.20,
     },
   };
 
+  // Dual-material pairings: [Body Chassis, Interlocking Couture Wearable]
   const FINISHES = {
-    titanium: { base: [0.68, 0.70, 0.74], f0: [0.78, 0.80, 0.84], rough: 0.28, metal: 0.88 },
-    obsidian: { base: [0.10, 0.10, 0.12], f0: [0.36, 0.36, 0.42], rough: 0.22, metal: 0.82 },
-    alabaster: { base: [0.84, 0.81, 0.75], f0: [0.05, 0.05, 0.05], rough: 0.48, metal: 0.05 },
-    champagne: { base: [0.82, 0.66, 0.36], f0: [0.95, 0.78, 0.44], rough: 0.24, metal: 0.92 },
+    titanium: {
+      base: [0.68, 0.70, 0.74], f0: [0.78, 0.80, 0.85], rough: 0.29, metal: 0.88,
+      wBase: [0.84, 0.68, 0.38], wF0: [0.96, 0.80, 0.46], wRough: 0.21, wMetal: 0.94,
+    },
+    obsidian: {
+      base: [0.11, 0.11, 0.14], f0: [0.38, 0.38, 0.44], rough: 0.24, metal: 0.82,
+      wBase: [0.85, 0.69, 0.39], wF0: [0.96, 0.81, 0.48], wRough: 0.20, wMetal: 0.94,
+    },
+    alabaster: {
+      base: [0.86, 0.83, 0.77], f0: [0.05, 0.05, 0.05], rough: 0.44, metal: 0.06,
+      wBase: [0.78, 0.64, 0.44], wF0: [0.90, 0.76, 0.56], wRough: 0.23, wMetal: 0.90,
+    },
+    champagne: {
+      base: [0.82, 0.66, 0.36], f0: [0.95, 0.78, 0.44], rough: 0.24, metal: 0.92,
+      wBase: [0.74, 0.76, 0.80], wF0: [0.86, 0.88, 0.92], wRough: 0.22, wMetal: 0.92,
+    },
   };
 
   const canvas = document.getElementById("cadCanvas");
@@ -314,26 +338,33 @@
   precision highp float;
   layout(location=0) in vec3 aPos;
   layout(location=1) in vec3 aNorm;
+  layout(location=2) in vec4 aDockRole;
   uniform mat4 uVP;
   uniform mat4 uModel;
   uniform float uExplode;
+  uniform float uUndock;
   out vec3 vPos;
   out vec3 vLocal;
   out vec3 vNorm;
+  out float vRole;
   void main() {
     vec3 p = aPos;
+    if (uUndock > 0.0005 && aDockRole.w > 0.20) {
+      p += aDockRole.xyz * uUndock;
+    }
     if (uExplode > 0.001) {
       vec3 rad = vec3(p.x, p.y, 0.0);
       float rl = length(rad);
       vec3 dir = rl > 1e-4 ? rad / rl : vec3(sign(p.x + 1e-5), 0.0, 0.0);
-      float band = sign(sin(p.z * 52.0));
-      p.xy += dir.xy * (0.014 * uExplode * (0.65 + 0.35 * band));
-      p.z += 0.008 * uExplode * sign(p.z);
+      float wBoost = aDockRole.w > 0.20 ? 1.55 : 0.75;
+      p.xy += dir.xy * (0.014 * uExplode * wBoost);
+      p.z += 0.007 * uExplode * sign(p.z);
     }
     vec4 wp = uModel * vec4(p, 1.0);
     vPos = wp.xyz;
     vLocal = aPos;
     vNorm = normalize(mat3(uModel) * aNorm);
+    vRole = aDockRole.w;
     gl_Position = uVP * wp;
   }`;
 
@@ -342,12 +373,17 @@
   in vec3 vPos;
   in vec3 vLocal;
   in vec3 vNorm;
+  in float vRole;
   out vec4 fragColor;
   uniform vec3 uCam;
   uniform vec3 uBase;
   uniform vec3 uF0;
   uniform float uRough;
   uniform float uMetal;
+  uniform vec3 uWBase;
+  uniform vec3 uWF0;
+  uniform float uWRough;
+  uniform float uWMetal;
   uniform float uSpot;
   uniform float uWire;
 
@@ -368,15 +404,26 @@
     vec3 V = normalize(uCam - vPos);
     float ndv = max(dot(N, V), 0.001);
 
-    float grain = 0.94 + 0.06 * sin(vPos.y * 420.0 + vPos.x * 160.0);
-    vec3 albedo = uBase * grain;
+    // Blend Body Part (0.0), Hardware Fiducial/Plinth (0.5), and Couture Wearable (1.0)
+    float isWear = smoothstep(0.62, 0.88, vRole);
+    float isHard = smoothstep(0.22, 0.42, vRole) * (1.0 - isWear);
 
-    vec3 L1 = normalize(mix(vec3(1.4, 1.8, 1.6), vec3(0.85, 2.25, 0.95), uSpot));
-    vec3 L2 = normalize(vec3(-1.5, 0.6, 1.2));
-    vec3 L3 = normalize(vec3(-0.6, 1.2, -1.8));
-    vec3 C1 = mix(vec3(1.65, 1.58, 1.48), vec3(2.35, 2.08, 1.72), uSpot);
-    vec3 C2 = mix(vec3(0.55, 0.64, 0.78), vec3(0.14, 0.18, 0.26), uSpot);
-    vec3 C3 = mix(vec3(1.05, 0.82, 0.62), vec3(1.65, 1.12, 0.48), uSpot);
+    vec3 hBase = mix(uBase * 0.72, uWBase * 0.92, 0.45);
+    vec3 hF0   = mix(uF0, uWF0, 0.55);
+    vec3 mBase = mix(mix(uBase, hBase, isHard), uWBase, isWear);
+    vec3 mF0   = mix(mix(uF0,   hF0,   isHard), uWF0,   isWear);
+    float mRough = mix(mix(uRough, 0.20, isHard), uWRough, isWear);
+    float mMetal = mix(mix(uMetal, 0.92, isHard), uWMetal, isWear);
+
+    float grain = 0.955 + 0.045 * sin(vLocal.z * 520.0 + vLocal.x * 180.0);
+    vec3 albedo = mBase * grain;
+
+    vec3 L1 = normalize(mix(vec3(1.25, 1.75, 1.85), vec3(0.85, 2.25, 1.10), uSpot));
+    vec3 L2 = normalize(vec3(-1.55, 0.55, 1.15));
+    vec3 L3 = normalize(vec3(-0.45, 1.25, -1.75));
+    vec3 C1 = mix(vec3(1.68, 1.60, 1.50), vec3(2.38, 2.10, 1.74), uSpot);
+    vec3 C2 = mix(vec3(0.58, 0.66, 0.80), vec3(0.16, 0.20, 0.28), uSpot);
+    vec3 C3 = mix(vec3(1.10, 0.86, 0.64), vec3(1.72, 1.18, 0.52), uSpot);
 
     vec3 col = vec3(0.0);
     vec3 Ls[3] = vec3[3](L1, L2, L3);
@@ -385,17 +432,17 @@
       vec3 L = Ls[i];
       vec3 H = normalize(L + V);
       float ndl = max(dot(N, L), 0.0);
-      vec3 F = F_Schlick(max(dot(H, V), 0.0), uF0);
-      float D = D_GGX(max(dot(N, H), 0.0), max(0.14, uRough - 0.05 * uSpot));
+      vec3 F = F_Schlick(max(dot(H, V), 0.0), mF0);
+      float D = D_GGX(max(dot(N, H), 0.0), max(0.13, mRough - 0.04 * uSpot));
       vec3 spec = (D * F) * 0.28 * ndl * Cs[i];
-      vec3 diff = (vec3(1.0) - F) * (1.0 - uMetal) * albedo * ndl * Cs[i] * 0.65;
+      vec3 diff = (vec3(1.0) - F) * (1.0 - mMetal) * albedo * ndl * Cs[i] * 0.68;
       col += diff + spec;
     }
     vec3 R = reflect(-V, N);
-    float envTop = smoothstep(-0.2, 0.85, R.y);
-    vec3 env = mix(vec3(0.10, 0.09, 0.12), vec3(0.72, 0.70, 0.68), envTop) * mix(1.0, 0.42, uSpot);
-    float fres = pow(1.0 - ndv, 3.6);
-    col += albedo * env * (0.28 + 0.62 * uMetal) + uF0 * fres * mix(0.42, 0.72, uSpot);
+    float envTop = smoothstep(-0.25, 0.85, R.y);
+    vec3 env = mix(vec3(0.11, 0.10, 0.13), vec3(0.76, 0.73, 0.69), envTop) * mix(1.0, 0.45, uSpot);
+    float fres = pow(1.0 - ndv, 3.5);
+    col += albedo * env * (0.30 + 0.62 * mMetal) + mF0 * fres * mix(0.40, 0.70, uSpot);
 
     if (uWire > 0.001) {
       float edge = clamp(length(fwidth(vNorm)) * 2.4 + length(fwidth(sin(vLocal * 260.0))) * 0.18, 0.0, 1.0);
@@ -424,7 +471,12 @@
     f0: gl.getUniformLocation(prog, "uF0"),
     rough: gl.getUniformLocation(prog, "uRough"),
     metal: gl.getUniformLocation(prog, "uMetal"),
+    wBase: gl.getUniformLocation(prog, "uWBase"),
+    wF0: gl.getUniformLocation(prog, "uWF0"),
+    wRough: gl.getUniformLocation(prog, "uWRough"),
+    wMetal: gl.getUniformLocation(prog, "uWMetal"),
     explode: gl.getUniformLocation(prog, "uExplode"),
+    undock: gl.getUniformLocation(prog, "uUndock"),
     spot: gl.getUniformLocation(prog, "uSpot"),
     wire: gl.getUniformLocation(prog, "uWire"),
   };
@@ -465,21 +517,33 @@
     const getView = accIdx => {
       const acc = json.accessors[accIdx];
       const bv = json.bufferViews[acc.bufferView];
-      return { off: binOff + (bv.byteOffset || 0) + (acc.byteOffset || 0), len: bv.byteLength, count: acc.count };
+      return {
+        off: binOff + (bv.byteOffset || 0) + (acc.byteOffset || 0),
+        len: bv.byteLength,
+        count: acc.count,
+        componentType: acc.componentType,
+      };
     };
     const pv = getView(prim.attributes.POSITION);
     const nv = getView(prim.attributes.NORMAL);
+    const cv = prim.attributes.COLOR_0 !== undefined ? getView(prim.attributes.COLOR_0) : null;
     const iv = getView(prim.indices);
     return {
       pos: new Uint8Array(buf, pv.off, pv.len),
       norm: new Uint8Array(buf, nv.off, nv.len),
+      col: cv ? new Uint8Array(buf, cv.off, cv.len) : new Float32Array(pv.count * 4),
       idx: new Uint8Array(buf, iv.off, iv.len),
       iCount: iv.count,
+      iType: iv.componentType === 5123 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT,
     };
   }
 
   const meshCache = {};
-  const st = { key: "full_anatomy", finish: "titanium", spot: 0, explode: 0, wire: 0, goalExplode: 0, yaw: 0.36, pitch: 0.14, dist: 0.82, dragging: false, lx: 0, ly: 0 };
+  const st = {
+    key: "full_anatomy", finish: "titanium",
+    spot: 0, explode: 0, goalExplode: 0, undock: 0, goalUndock: 0, wire: 0,
+    autoSpin: true, yaw: 0.24, pitch: 0.10, dist: 0.78, dragging: false, lx: 0, ly: 0,
+  };
 
   async function selectPiece(key) {
     const p = PIECES[key];
@@ -487,6 +551,7 @@
     st.key = key;
     st.dist = p.dist;
     st.pitch = p.pitch;
+    if (typeof p.yaw === "number") st.yaw = p.yaw;
     document.querySelectorAll(".piece-tab").forEach(b => {
       const a = b.getAttribute("data-piece") === key;
       b.classList.toggle("is-active", a);
@@ -521,13 +586,27 @@
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
       const vbN = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbN); gl.bufferData(gl.ARRAY_BUFFER, parsed.norm, gl.STATIC_DRAW);
       gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+      const vbC = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbC); gl.bufferData(gl.ARRAY_BUFFER, parsed.col, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 0, 0);
       const eb = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, parsed.idx, gl.STATIC_DRAW);
       gl.bindVertexArray(null);
-      meshCache[key] = { vao, iCount: parsed.iCount };
+      meshCache[key] = { vao, iCount: parsed.iCount, iType: parsed.iType };
     }
-    if (statusEl) statusEl.textContent = p.code + " · LIVE WEBGL2";
+    if (statusEl) statusEl.textContent = p.code + " · DUAL-METAL WEBGL2";
     window.__coutureCadReady = (window.__coutureCadReady || 0) + 1;
   }
+
+  window.__selectCouturePiece = selectPiece;
+  window.__setCoutureView = opts => {
+    if (!opts) return;
+    if (typeof opts.autoSpin === "boolean") st.autoSpin = opts.autoSpin;
+    if (typeof opts.yaw === "number") st.yaw = opts.yaw;
+    if (typeof opts.pitch === "number") st.pitch = opts.pitch;
+    if (typeof opts.dist === "number") st.dist = opts.dist;
+    if (typeof opts.undock === "number") { st.undock = opts.undock; st.goalUndock = opts.undock; }
+    if (typeof opts.spot === "number") st.spot = opts.spot;
+    if (typeof opts.finish === "string") st.finish = opts.finish;
+  };
 
   document.querySelectorAll(".piece-tab").forEach(b => b.addEventListener("click", () => selectPiece(b.getAttribute("data-piece"))));
   const mainBuyBtn = document.getElementById("btnAcquirePiece");
@@ -536,19 +615,21 @@
     st.finish = b.getAttribute("data-finish") || "titanium";
     document.querySelectorAll(".finish-btn").forEach(x => x.classList.toggle("is-active", x === b));
   }));
-  const bindHorology = (id, prop) => {
+
+  const bindHorology = (id, prop, activeLabel, idleLabel) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("click", () => {
       st[prop] = st[prop] ? 0 : 1;
       el.classList.toggle("is-active", Boolean(st[prop]));
       el.setAttribute("aria-pressed", st[prop] ? "true" : "false");
+      if (activeLabel && idleLabel) el.textContent = st[prop] ? activeLabel : idleLabel;
     });
   };
+  bindHorology("btnCoutureDock", "goalUndock", "\u2726 Dock Wearables", "\u2726 Undock Wearables");
   bindHorology("btnCoutureSpot", "spot");
   bindHorology("btnCoutureExplode", "goalExplode");
   bindHorology("btnCoutureWire", "wire");
-
 
   canvas.addEventListener("pointerdown", e => { st.dragging = true; st.lx = e.clientX; st.ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener("pointerup", () => { st.dragging = false; });
@@ -567,8 +648,9 @@
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (!st.dragging) st.yaw += dt * 0.30;
+    if (!st.dragging && st.autoSpin) st.yaw += dt * 0.26;
     st.explode += (st.goalExplode - st.explode) * Math.min(1, dt * 7.5);
+    st.undock += (st.goalUndock - st.undock) * Math.min(1, dt * 6.5);
 
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.max(2, Math.floor(canvas.clientWidth * dpr));
@@ -597,11 +679,16 @@
       gl.uniform3fv(U.f0, f.f0);
       gl.uniform1f(U.rough, f.rough);
       gl.uniform1f(U.metal, f.metal);
+      gl.uniform3fv(U.wBase, f.wBase);
+      gl.uniform3fv(U.wF0, f.wF0);
+      gl.uniform1f(U.wRough, f.wRough);
+      gl.uniform1f(U.wMetal, f.wMetal);
       gl.uniform1f(U.explode, st.explode);
+      gl.uniform1f(U.undock, st.undock);
       gl.uniform1f(U.spot, st.spot);
       gl.uniform1f(U.wire, st.wire);
       gl.bindVertexArray(m.vao);
-      gl.drawElements(gl.TRIANGLES, m.iCount, gl.UNSIGNED_INT, 0);
+      gl.drawElements(gl.TRIANGLES, m.iCount, m.iType, 0);
     }
     requestAnimationFrame(frame);
   }

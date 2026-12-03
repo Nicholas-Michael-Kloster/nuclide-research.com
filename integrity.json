@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide_m5_wt",
-  "generated_at": "2026-12-03T05:15:37Z",
+  "generated_at": "2026-12-03T05:58:25Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 147,
-  "merkle_root_sha384": "d366c50d81eda9cfce08154983799bdac00c506447501a2a161ea4587dda8b193f6ae06ec8d1d89b64510ba2379aa299",
+  "file_count": 149,
+  "merkle_root_sha384": "a0d6337dd9ae9f1a5af517b4e524cf423e5bc353be283177ae2b37212d3c28bf3ef1a33cdef58a59faaccefe9e037354",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -63,10 +63,10 @@
     },
     {
       "path": "app.js",
-      "size_bytes": 212888,
-      "sha256": "91b59af39a4002236450df06182fdfa77cdf1907f98fb75a2c99a0e214a7d8d6",
-      "sha384": "38f69cc8112c7486b2f472fcfe77ae9ab7bda350b89f06373216293f089e5ad3b6cef539cf371d7a9f09ac565f03c6f0",
-      "sri": "sha384-OPacyBEsdIay9HL8/neumre9o1C4nwY3MhYpPwieWtO2zvU5zzcdep8JrFZfA8bw"
+      "size_bytes": 214929,
+      "sha256": "b79e471894475318152b961f3801e6aa969a0b94a4416c742c7773f90d65ebf9",
+      "sha384": "a853cd3d1479abe6d5a3663eb5a403d23326ed7877e159390e3b44b68fe85bc6c671b00ecb0bfe9a10c1564e7820d433",
+      "sri": "sha384-qFPNPRR5q+bVo2Y+taQD0jMm7Xh34Vk5DjtEto/oW8bGcbAOywv+mhDBVk54INQz"
     },
     {
       "path": "assets/ablation/ablation-cli-triage.png",
@@ -175,10 +175,10 @@
     },
     {
       "path": "assets/plates/couture-look-03-artisanal-objects.jpg",
-      "size_bytes": 148160,
-      "sha256": "2b32dc12e956fa291215afc884e117b67b84b225250785a81e867ddc071b9ce1",
-      "sha384": "03dc012b87b984610dd5c0768bc4d328a41da5d4fcd83cc9041633630fa309d05534e31d07d46a0db2ebc675d9c054f6",
-      "sri": "sha384-A9wBK4e5hGEN1cB2i8TTKKQdpdT82DzJBBYzYw+jCdBVNOMdB9RqDbLrxnXZwFT2"
+      "size_bytes": 177394,
+      "sha256": "c109f1f552d8e910c778bbe3109d2b9d73c9469a436cb11f399d754c9ada6752",
+      "sha384": "65473f95891274a8782c4fe5bf8cd27454793e23c9b8aee8e6130980417701985388de4a7c63d54c9f84a467c87335e7",
+      "sri": "sha384-ZUc/lYkSdKh4LE/lv4zSdFR5PiPJuK7o5hMJgEF3AZhTiN5KfGPVTJ+EpGfIczXn"
     },
     {
       "path": "assets/plates/couture-look-04-tensegrity-cape.jpg",
@@ -189,10 +189,24 @@
     },
     {
       "path": "assets/plates/couture-look-05-kinetic-wrist.jpg",
-      "size_bytes": 147736,
-      "sha256": "908066e489cc567a9a8492eb664c1077b84e47ee6a15b5df690d2be321d38b50",
-      "sha384": "53e1294aee01db81f6dce84e9e3f9c5f626df783184e971eac89c1e5508ea3d0257db05df436e323ffa78fd74ca96f8d",
-      "sri": "sha384-U+EpSu4B24H23OhOnj+cX2Jt94MYTpcerInB5VCOo9AlfbBd9DbjI/+nj9dMqW+N"
+      "size_bytes": 227827,
+      "sha256": "7411057217a39c7ccbf6735a736e1ee1d8ad93ed7771a3ad9ac76cc6f4e8b2a5",
+      "sha384": "3a098f900fda1b8c0622931664b76f9859b281ca78a8650492e4f2bd42b2a8196222ae994311b56e2f245a08c4e3ce3b",
+      "sri": "sha384-OgmPkA/aG4wGIpMWZLdvmFmygcp4qGUEkuTyvUKyqBliIq6ZQxG1bi8kWgjE4847"
+    },
+    {
+      "path": "assets/plates/couture-sculptor-hand-docking-study.png",
+      "size_bytes": 345199,
+      "sha256": "15e9a9c6b75b4b070631ad7c8e8023a1080941a76899213e82877fc888aee7c3",
+      "sha384": "52a74d2d44027ea33df2d6f0b474a52701d762fb9db4f950f621ca899c070647d9d25aaa19a062d5c471b4f1408c43db",
+      "sri": "sha384-UqdNLUQCfqM98tbwtHSlJwHXYvudtPlQ9iHKiZwHBkfZ0lqqGaBi1cRxtPFAjEPb"
+    },
+    {
+      "path": "assets/plates/couture-sculptor-parure-triptych.png",
+      "size_bytes": 515395,
+      "sha256": "7565d26b0c163cc85d8ef99efe3c4f8e94443386308369c4b38e65b6ac7f4a62",
+      "sha384": "1a73743d1e5e5b7600b20c260002fe891329d0fe14d9ec14c27499d6d143fd8088f75bebfc14c8bd929406b4c4b38016",
+      "sri": "sha384-GnN0PR5eW3YAsgwmAAL+iRMp0P4U2ewUwnSZ1tFD/YCI91vr/BTIvZKUBrTEs4AW"
     },
     {
       "path": "assets/plates/crypto-room-executive-scorecard.png",
@@ -560,108 +574,108 @@
     },
     {
       "path": "couture/couture.css",
-      "size_bytes": 16161,
-      "sha256": "4a001772a9e82b172515389c58c72db9c10022b7c6f81e0c3be015f62ddef513",
-      "sha384": "db7dd4e5c1998589b15642613c9f4945775f886ee9a31b99845ab948a326878e771326ec4e93e7fcd030055c6833bace",
-      "sri": "sha384-233U5cGZhYmxVkJhPJ9JRXdfiG7poxuZhFq5SKMmh453EybsTpPn/NAwBVxoM7rO"
+      "size_bytes": 16540,
+      "sha256": "27e71b74b6b8f88f7b8eb7d319f1aff9ba63f649f95c997f12da377a0e8bc86e",
+      "sha384": "487404d6c44f2a41963dec2e1afecdf27d4985c1d40435cb66b579ee8f3d85123117bea11a1aa985021913960a107d45",
+      "sri": "sha384-SHQE1sRPKkGWPewuGv7N8n1JhcHUBDXLZrV57o89hRIxF76hGhqphQIZE5YKEH1F"
     },
     {
       "path": "couture/couture.js",
-      "size_bytes": 32626,
-      "sha256": "853e3d386942a2d137bb73d7ca91d88f77606fb180f42c2cc7f9fc631a9ece4a",
-      "sha384": "44ca502e1dc2f1553ce7bf2240c848bd74f0954e0c3faae82c9634db2e308daba9f700e9c6d3743121772703fee8d0c7",
-      "sri": "sha384-RMpQLh3C8VU8578iQMhIvXTwlU4MP6roLJY02y4wjaup9wDpxtN0MSF3JwP+6NDH"
+      "size_bytes": 37650,
+      "sha256": "84fc2126c7e20de85c7a3ca03639f059bcb05865f2f4cb1b7797a43710e7052a",
+      "sha384": "d35e363ecf76955bec2a3cc2b3789d87e93457c84e7fd5bbf0cc5bbe092c55081979e25286e03be16441e2d07208709f",
+      "sri": "sha384-0142Ps92lVvsKjzCs3idh+k0V8hOf9W78MxbvgksVQgZeeJShuA74WRB4tByCHCf"
     },
     {
       "path": "couture/downloads/maison_zoe_4d_auxetic_collar.glb",
-      "size_bytes": 209128,
-      "sha256": "13d424090251805de9ea1a48da074b783c131bb709ff5256c53399b76742f878",
-      "sha384": "2b605909c128ffccfe426fe594ede8928dfb74f410700a15d3fa12e173dde3e94bf7f6f8d3f0c0b6c9a21b880eae022f",
-      "sri": "sha384-K2BZCcEo/8z+Qm/llO3oko37dPQQcAoV0/oS4XPd4+lL9/b40/DAtsmiG4gOrgIv"
+      "size_bytes": 434200,
+      "sha256": "77dbb1825093e538eb672d4cdaaa06999408aa05e64d98ee77899d614e938159",
+      "sha384": "a0b9a6e037e1a86a497f929b8a3e12ca1b3bdf199cd7404adf66eac19521c7c3956723ea62d71c434220da27f87548ce",
+      "sri": "sha384-oLmm4DfhqGpJf5Kbij4Syhs73xmc10BK32bqwZUhx8OVZyPqYtccQ0Ig2if4dUjO"
     },
     {
       "path": "couture/downloads/maison_zoe_arm_dmanus5_module.glb",
-      "size_bytes": 109772,
-      "sha256": "da3cdafb8564abe8d29b427d727a2f707d925949f168428a57f0e10066e88ec4",
-      "sha384": "b24363f3026265da528a116c05d8443f3e826166475733c7bd13c5dff7907331333c13d70f28af56cf93a27fb0c508a8",
-      "sri": "sha384-skNj8wJiZdpSihFsBdhEPz6CYWZHVzPHvRPF3/eQczEzPBPXDyivVs+Ton+wxQio"
+      "size_bytes": 734392,
+      "sha256": "ba964169664f0e095dd0913a646d858388f1fa0b29c53f15cc3ed723e3838e2e",
+      "sha384": "afe17998512edd986fcdac9f9d6ea5e524dd0d4856b27f6e594d9beb166c42f0762fd0d7bd1af7f8f1d6dd585dcfb113",
+      "sri": "sha384-r+F5mFEu3ZhvzayfnW6l5STdDUhWsn9uWU2b6xZsQvB2L9DXvRr3+PHW3Vhdz7ET"
     },
     {
       "path": "couture/downloads/maison_zoe_cervical_clavicle_yoke.glb",
-      "size_bytes": 132384,
-      "sha256": "eb7475973811f56e1222fb998c64125f6aaed50e0770ecbb6e292a62dcabbcef",
-      "sha384": "623c2d87047f35f673aa0c1e0a1065c30f714b9f2f5a50bc51086d6912d3d7582801d16b6a3645cb239ec6fe9e03bc3c",
-      "sri": "sha384-YjwthwR/NfZzqgweChBlww9xS58vWlC8UQhtaRLT11goAdFrajZFyyOexv6eA7w8"
+      "size_bytes": 165564,
+      "sha256": "6df75ff5cdaa729b5dcc6418da70e01c8d2f64189710419efeef2ba106a74cbb",
+      "sha384": "5a2a0fc9596c27f208682a72a405ca5ef3b17973ccfe647c0e359ef9cca20895679280265b29f45b5710349700f6fe67",
+      "sri": "sha384-WioPyVlsJ/IIaCpypAXKXvOxeXPM/mR8DjWe+cyiCJVnkoAmWyn0W1cQNJcA9v5n"
     },
     {
       "path": "couture/downloads/maison_zoe_cranial_cervical_module.glb",
-      "size_bytes": 148804,
-      "sha256": "dc3bbbebc41fc432b1b638ac2c9499e7a4d6ae9f1f0941ea6114bc05c1346885",
-      "sha384": "3249c11e92ae97bb1a1af4dca0dab3ddd1c49d8f1cdae915a93a11985fdae4ef97fcdf9aa83d23dd2e373d570a2c6ac3",
-      "sri": "sha384-MknBHpKul7saGvTcoNqz3dHEnY8c2ukVqToRmF/a5O+X/N+aqD0j3S43PVcKLGrD"
+      "size_bytes": 347392,
+      "sha256": "9ee44aae693938132f678f6d7254db218a7cee844b4e2c07c9c6c740aee005ae",
+      "sha384": "41451d741f190ab8d0b224a1374eaa9118b5dcff777a74c7ffae8d0ee75744b76de3d374bf8c4741362cfe84c4f6bc49",
+      "sri": "sha384-QUUddB8ZCrjQsiShN06qkRi13P93enTH/66NDudXRLdt49N0v4xHQTYs/oTE9rxJ"
     },
     {
       "path": "couture/downloads/maison_zoe_dorsal_spinal_harness.glb",
-      "size_bytes": 200012,
-      "sha256": "5d3794ab98bf83064ff715e69ebab453aac481dfe53ea3055a210089072b4a52",
-      "sha384": "2eed844763ced93a900bff9ac0cd7e6dfd96b62659f6cbb343e79f7f1b9e4525f7b1e71e35b3ed9a1ee7f5211dc424f9",
-      "sri": "sha384-Lu2ER2PO2TqQC/+awM1+bf2WtiZZ9suzQ+effxueRSX3seceNbPtmh7n9SEdxCT5"
+      "size_bytes": 495068,
+      "sha256": "3c8a66f7bff7d1c0a100747b672a162d7b4aba4487de42b1e4b3e58a8e189a64",
+      "sha384": "ec437b4707e3bcbdecf82e6a8aaff6a2cc3ae6e55c84fbc64cf752a074457ae86b8cd8834719c168d870f15b44447ce7",
+      "sri": "sha384-7EN7RwfjvL3s+C5qiq/2osw65uVchPvGTPdSoHRFeuhrjNiDRxnBaNhw8VtERHzn"
     },
     {
       "path": "couture/downloads/maison_zoe_full_human_anatomy.glb",
-      "size_bytes": 194588,
-      "sha256": "1e161ac01ac0af0522868952673f3a0e63477a8791b144094d3820c9488cb78d",
-      "sha384": "e6e2f346f799f0557cf7c9732cfc23efef9fd8213272ccfded91f442ad1458082085c24760835bb994d57ee3e72dc11c",
-      "sri": "sha384-5uLzRveZ8FV898lzLPwj7++f2CEycsz97ZH0Qq0UWAgghcJHYINbuZTVfuPnLcEc"
+      "size_bytes": 851780,
+      "sha256": "260ee88b37e4883de1f1bb99519b90d213b582fad5c83b7f8a2f23ec50467e99",
+      "sha384": "580f713480a52ac2bfbf9f692bcbcd54ca48145d26a67bcc01ceffb00f8a49b71c83afa5137003a8f7285d0ecf91f3ec",
+      "sri": "sha384-WA9xNIClKsK/v59pK8vNVMpIFF0mpnvMAc7/sA+KSbccg6+lE3ADqPcoXQ7PkfPs"
     },
     {
       "path": "couture/downloads/maison_zoe_kinetic_cuff.glb",
-      "size_bytes": 157376,
-      "sha256": "924db411e12267fcd7e89be8af57aad668190352b12cf17b2ff7bd51ec63ce83",
-      "sha384": "78191379bf0d871b58773c7e57ab2b2776654a79c3a091bf02d811ce38e66e422c19bd9788260b421e190aa9b7cd52ed",
-      "sri": "sha384-eBkTeb8NhxtYdzx+V6srJ3ZlSnnDoJG/AtgRzjjmbkIsGb2XiCYLQh4ZCqm3zVLt"
+      "size_bytes": 356092,
+      "sha256": "b2693e1e84831f8eb2ed080f2ffdaeb428671280955b9347169ba9a339a03982",
+      "sha384": "4c7bd8ee5a0618fcd3587f62090c6d90c47da9471f6db42de5c44cba2d1e5e83ce0058f5ed4d48f7e3508841ab3e690d",
+      "sri": "sha384-THvY7loGGPzTWH9iCQxtkMR9qUcfbbQt5cRMui0eXoPOAFj17U1I9+NQiEGrPmkN"
     },
     {
       "path": "couture/downloads/maison_zoe_lower_limb_foot_module.glb",
-      "size_bytes": 69120,
-      "sha256": "2d886dafb657b69a413f7ee3845c9408d1dcfa46bc484759da613000f655a78b",
-      "sha384": "6f10e48bfb69ae5046218a691d84fd9ac2fb9fd762c9e48b1dae266384a8218a2e8b8bcd68553321ee3609876f88e6ce",
-      "sri": "sha384-bxDki/tprlBGIYppHYT9msL7n9diyeSLHa4mY4SoIYoui4vNaFUzIe42CYdviObO"
+      "size_bytes": 327496,
+      "sha256": "5e29045057cd15eb7d061a21c52123167215546fce4176c9334f1f9ef44f6edc",
+      "sha384": "438a6e7f3fc493455eec638d91d479a92bba02ca672dd190e953fd56df57c0328702db6abda8be795541242d1a860bbf",
+      "sri": "sha384-Q4pufz/Ek0Ve7GONkdR5qSu6AspnLdGQ6VP9Vt9XwDKHAttqvai+eVVBJC0ahgu/"
     },
     {
       "path": "couture/downloads/maison_zoe_pelvic_girdle_module.glb",
-      "size_bytes": 101180,
-      "sha256": "ebb9e08999880b92850c09ee5147fbf6ee869f1df336ea0f2b1a7af7555c454c",
-      "sha384": "193fd49ad29ab42e2f347ab33a935d5561736797569b37878f4e5f0a141ee55018937c95490e43fa6eacd6e744ca4431",
-      "sri": "sha384-GT/UmtKatC4vNHqzOpNdVWFzZ5dWmzeHj05fChQe5VAYk3yVSQ5D+m6s1udEykQx"
+      "size_bytes": 256568,
+      "sha256": "e97e8ede2af03009356c3a8cf7b0188a5b13a6b5ae2b6e60134cec1d8f6332b3",
+      "sha384": "2b14c1b413cdd62ec6e9827eb555a12106228a1bb2dfcb89100ddc27c458ab40a8ec332ed2a8fd5a709ff46f3b5e48bc",
+      "sri": "sha384-KxTBtBPN1i7G6YJ+tVWhIQYiihuy38uJEA3cJ8RYq0Co7DMu0qj9WnCf9G87Xki8"
     },
     {
       "path": "couture/downloads/maison_zoe_printable_manifest.json",
-      "size_bytes": 31007,
-      "sha256": "00cf574f9af26e21b89ced9c5652c0206f32c47a65a2a9a921f845536ddf65f4",
-      "sha384": "29037ce0f1e6c2b026bb9316455dfba94fcce4c11bac19d98bd1a496edbc6780e41a20c42a87d152199d2dd3a00432b2",
-      "sri": "sha384-KQN84PHmwrAmu5MWRV37qU/M5MEbrBnZi9Gklu28Z4DkGiDEKofRUhmdLdOgBDKy"
+      "size_bytes": 34234,
+      "sha256": "c205065e70f755845099cea641be3b7d2a504f882603ac5a893fcd9bca36cc1f",
+      "sha384": "475ab2d256b053ff68cee74ac535fa27253d341f18936532eeb76fc94f2d42c970bc9cfebc8fc0aa8e2599b09bc07428",
+      "sri": "sha384-R1qy0lawU/9ozudKxTX6JyU9NB8Yk2Uy7rdvyU8tQslwvJz+vI/Aqo4lmbCbwHQo"
     },
     {
       "path": "couture/downloads/maison_zoe_split_ring.glb",
-      "size_bytes": 59596,
-      "sha256": "3a224ac97bdd28eb4a42ae8483b11cdd4d356dcb2d17b7ac9380cf361887397e",
-      "sha384": "839b615913f7e3e00f0f08053728ea9cc837288719bbb341f094950f1bf13d9a40631d665b11ef3a499c87732be6b153",
-      "sri": "sha384-g5thWRP34+APDwgFNyjqnMg3KIcZu7NB8JSVDxvxPZpAYx1mWxHvOkmch3Mr5rFT"
+      "size_bytes": 151896,
+      "sha256": "f6b6763d74630f7334d953c0ffde954a78746153f2955605420ae8db7d8562ea",
+      "sha384": "c6a7dbc67559ce5257ddabea61f22e7578fad69e8156c4ef092fd8df9cb0a987773e9a5d88ded5dee6df6a9ca923aabd",
+      "sri": "sha384-xqfbxnVZzlJX3avqYfIudXj61p6BVsTvCS/Y35ywqYd3PppdiN7V3ubfapypI6q9"
     },
     {
       "path": "couture/downloads/maison_zoe_titanium_spine_corset.glb",
-      "size_bytes": 274272,
-      "sha256": "f806c3888b728d79abd369405f4345139c4ca150a9ecc39db86871251e6104c1",
-      "sha384": "285ff98287fcd6e13abd896dbba5b960c1fbc55ee1a099e7f0fa8012d1f3ec9afe71f961b2e481701c66e4a99cea9bed",
-      "sri": "sha384-KF/5gof81uE6vYltu6W5YMH7xV7hoJnn8PqAEtHz7Jr+cflhsuSBcBxm5Kmc6pvt"
+      "size_bytes": 718064,
+      "sha256": "f60b37ec1447c4a1e0a312e18b30d3d94347e998b380ca1691ab35bcfa0a3794",
+      "sha384": "797d1451fb8e1da32016283367cbcdffa7625bb4766c7efc6913338f76c16107ba993b6913ce7f459344e2f8a3ccaa6e",
+      "sri": "sha384-eX0UUfuOHaMgFigzZ8vN/6diW7R2bH78aRMzj3bBYQe6mTtpE85/RZNE4vijzKpu"
     },
     {
       "path": "couture/index.html",
-      "size_bytes": 38718,
-      "sha256": "a0f76eaceb997019919aed992c43f4212456541a036b74199beedb90e51cd413",
-      "sha384": "e9cd0a4f26d0f76d3968ac9e9e21d28b50e579aa99606f9d53a343c236f82cdaa98899571b4642f1bc2443714b4c58ef",
-      "sri": "sha384-6c0KTybQ9205aKyeniHSi1DleaqZYG+dU6NDwjb4LNqpiJlXG0ZC8bwkQ3FLTFjv"
+      "size_bytes": 41083,
+      "sha256": "5a6e55cf3a5e2e25cf7ea25fb58df4624da43dd153b5492fbf82d76815d93547",
+      "sha384": "dc055475b920eff155dc152138ba49d470b4d445a1218ac331e7179682d96fac9ff5f5bc6f549b0e5494baa321c61f84",
+      "sri": "sha384-3AVUdbkg7/FV3BUhOLpJ1HC01EWhIYrDMecXloLZb6yf9fW8b1SbDlSUuqMhxh+E"
     },
     {
       "path": "crypto-lab/crypto-lab.css",
@@ -805,17 +819,17 @@
     },
     {
       "path": "shop/shop.js",
-      "size_bytes": 48585,
-      "sha256": "6351626bb73770023e6085d9318f568cd9940284583e926e6c474083dcc8ab41",
-      "sha384": "d4befee7dbe63fd091a14f0a19aee7fbd4888e3cd3b63bf5bfbdaf7aff2ce2667198564e8ae289ed1ffd1575d881af13",
-      "sri": "sha384-1L7+59vmP9CRoU8KGa7n+9SIjjzTtjv1v72vev8s4mZxmFZOiuKJ7R/9FXXYga8T"
+      "size_bytes": 48946,
+      "sha256": "e763ec0f366cd282a403fee171918fd6917abbf7e9fca02b95d5307141955d4d",
+      "sha384": "c3ee3c9c8d087a26da8405972238dd5f469ee2d09697a2b517fb156ef069325b2eae16e14555b3fb2424aa7ce03e7b87",
+      "sri": "sha384-w+48nI0IeibahAWXIjjdX0ae4tCWl6K1F/sVbvBpMlsurhbhRVWz+yQkqnzgPnuH"
     },
     {
       "path": "sisters-data.json",
-      "size_bytes": 165490,
-      "sha256": "0de03229f606c9e10ed20f2219d5d280a7c9d15d99ca2c9468019728738eae2a",
-      "sha384": "32ca918a3b50312ba954e119e6b7ed3ac361b2071a0aea156d1b34877d10270cddb84a80d12ba7c352e8c546bae9c1b2",
-      "sri": "sha384-MsqRijtQMSupVOEZ5rftOsNhsgcaCuoVbRs0h30QJwzduEqA0Sunw1LoxUa66cGy"
+      "size_bytes": 167511,
+      "sha256": "b28f7e0c4464935e3f1db14ff0390d4f48880359ec32c4266fb4ed0967a8fb05",
+      "sha384": "3db39ca8f4edaeff8a96e804f2325f3555859e130f324b7ada7bbcff488b550939d70cb6e1c36ccb050a763a78f2d152",
+      "sri": "sha384-PbOcqPTtrv+KlugE8jJfNVWFnhMPMkt62nu8/0iLVQk51wy24cNsywUKdjp48tFS"
     },
     {
       "path": "sisters/emblems/eliza.svg",

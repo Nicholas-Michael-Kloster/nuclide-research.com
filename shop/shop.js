@@ -8,104 +8,104 @@
   var FALLBACK_SHOP_CATALOG = [
   {
     "sku": "MZ-ANATOMY-FULL-VAULT",
-    "name": "Maison Zoe Complete 9-Assembly Modular Human Anatomy & Couture Vault (DMLS + Master CAD)",
+    "name": "Maison Zoe Complete 11-Assembly Sculpted Anatomy & Interlocking Couture Vault (DMLS + Master CAD)",
     "category": "couture",
     "unit_price_cents": 4800000,
     "billing_mode": "payment",
     "interval": null,
     "cadence": "bespoke commission + commercial CAD license",
     "badge": "MAISON ZOE · FLAGSHIP VAULT",
-    "summary": "Complete 9-assembly modular printable human anatomy (MZ-A0..A5) and haute-couture suite (MZ-01..04) with Single-Tool Torx T5/M3 repairability, sealed .STL/.3MF/.STEP master files, and bespoke Ti-6Al-4V bureau dossier.",
+    "summary": "Complete 11-assembly sculptor-grade printable organic human anatomy (MZ-A0..A5) and interlocking stabilizing/calibration haute-couture wearables (MZ-01..06, 184,854 total tris) with multi-object .3MF/.STL/.SCAD/.OBJ master files.",
     "thumb": "./assets/plates/zoe-anatomia-photoreal-portrait.jpg",
     "features": [
-      "All 9 watertight 2-manifold assemblies (Cranium, Spine Corset, Pelvis, D'Manus-5 Hand, Lower Limb, Collar, Cuff, Ring)",
-      "Single-Tool Torx T5 / M3 modular repair architecture + universal 20/32 mm expansion bays",
-      "SHA-384 sealed .STL / .3MF manufacturing vault + numbered Maison Zoe provenance certificate"
+      "All 11 watertight 2-manifold assemblies (22/22 independent Body-Part & Wearable sub-manifolds)",
+      "Slide-keyed phalanx/wrist/cervical calibration docks + Single-Tool Torx T5 / M3 fasteners",
+      "SHA-384 sealed multi-object .3MF / .STL / .SCAD / .OBJ vault + numbered provenance certificate"
     ]
   },
   {
     "sku": "MZ-HAND-DMANUS5-TI",
-    "name": "Maison Zoe Modular Forearm & 5-Fingered D'Manus-5 Titanium Hand (MZ-A4)",
+    "name": "Maison Zoe Sculpted 5-Fingered Hand & Interlocking Stabilizer Ring Parure (MZ-A4)",
     "category": "couture",
     "unit_price_cents": 1850000,
     "billing_mode": "payment",
     "interval": null,
     "cadence": "numbered titanium commission + licensed CAD",
     "badge": "MAISON ZOE · BIOMECHANICS",
-    "summary": "1:1 DMLS Ti-6Al-4V Grade 23 articulated forearm exoskeleton and 5-fingered D'Manus-5 mechanical hand with ABEC-7 MR52ZZ ceramic bearings, braided tungsten tendons, and licensed manufacturing CAD.",
+    "summary": "1:1 DMLS Ti-6Al-4V sculpted forearm and 5-fingered hand (13,862 body tris w/ 0.42 mm phalanx grooves) paired with 4 Champagne-Gold phalanx stabilizer & Hall-flux calibration rings and 5-bearing wrist cuff (14,280 wearable tris).",
     "thumb": "./assets/plates/couture-look-02-dmanus-gauntlet.jpg",
     "features": [
-      "1:1 Ti-6Al-4V Grade 23 DMLS build specification + sealed .STL / .3MF CAD package",
-      "Per-finger replaceable cartridges, 15x MR52ZZ ceramic bearings & wrist quick-swap bayonet",
-      "Overmolded 4D auxetic silicone tactile fingertip molds & delicate contact calibration"
+      "Multi-object .3MF/.STL separates sculpted hand (Object 1) & 4 stabilizer rings + cuff (Object 2)",
+      "Flush N52 Hall-flux fiducials accelerate ReSkin tactile & finger-flexion calibration",
+      "Includes D'Manus-5 16-DoF ceramic-bearing cartridge specification & 37.5 mm bayonet plinth"
     ]
   },
   {
     "sku": "MZ-CORSET-SPINE-TI",
-    "name": "Maison Zoe Modular 12-Rib Ti-6Al-4V Vertebral Spine Corset (MZ-01 / MZ-A2)",
+    "name": "Maison Zoe Sculpted Hourglass Core & Interlocking 12-Rib Spine Corset (MZ-01 / MZ-05)",
     "category": "couture",
     "unit_price_cents": 1450000,
     "billing_mode": "payment",
     "interval": null,
     "cadence": "numbered haute-couture piece + licensed CAD",
     "badge": "MAISON ZOE · HAUTE COUTURE",
-    "summary": "Sculptural 12-rib DMLS Ti-6Al-4V titanium vertebral spine corset with 8 ceramic-bearing hinge knuckles, dorsal 32 mm modular expansion rail, Florentine raw silk lacing, and licensed CAD.",
+    "summary": "Hollow 2.2 mm comfort-beveled wearable hourglass torso shell (11,040 tris) interlocked with 12 conformal Ti-6Al-4V rib blades, sternal shield, and butterfly vertebral medallions (27,480 tris; includes MZ-05 dorsal harness CAD).",
     "thumb": "./assets/plates/couture-look-01-titanium-corset.jpg",
     "features": [
-      "11,328-tri watertight 2-manifold DMLS Ti-6Al-4V build pack (920.3 g satin titanium)",
-      "Single-Tool Torx T5 / M3 serviceable ribs, 8x MR63ZZ ceramic hinges & dorsal 32 mm rail",
-      "Includes raw unbleached Florentine silk lacing & numbered atelier edition stamp"
+      "27,480-tri MZ-01 12-rib hourglass corset + 18,888-tri MZ-05 butterfly spinal recovery harness",
+      "Single-Tool Torx T5 / M3 serviceable ribs, MR63ZZ ceramic hinges & breathable liner shell",
+      "Includes raw unbleached Florentine linen/silk drapery guide & numbered atelier stamp"
     ]
   },
   {
     "sku": "MZ-CHASSIS-ZONE-TI",
-    "name": "Maison Zoe 1:1 Modular Anatomical Zone (MZ-A1 Cranium, MZ-A3 Pelvis, or MZ-A5 Limb)",
+    "name": "Maison Zoe 1:1 Sculpted Anatomical Zone & Interlocking Wearable (MZ-A1, MZ-A3, MZ-A5, MZ-06)",
     "category": "couture",
     "unit_price_cents": 1250000,
     "billing_mode": "payment",
     "interval": null,
     "cadence": "per 1:1 modular titanium zone + licensed CAD",
     "badge": "MAISON ZOE · MODULAR ANATOMY",
-    "summary": "Individual 1:1 DMLS Ti-6Al-4V anatomical zone license & fabrication dossier (select Cranial/Cervical Gimbal MZ-A1, Pelvic Girdle & Hip Gimbals MZ-A3, or Lower Limb & 5-Ray Foot MZ-A5).",
+    "summary": "Individual 1:1 sculpted anatomical zone + paired interlocking calibration wearable (select MZ-A1 Portrait Bust + Collar, MZ-A3 Wearable Pelvic Shell, MZ-A5 Sculpted Limb + Ankle Cuff, or MZ-06 Clavicle Yoke).",
     "thumb": "./assets/plates/couture-look-04-tensegrity-cape.jpg",
     "features": [
-      "Choice of MZ-A1 Cranium/Neck, MZ-A3 Pelvis/Hips, or MZ-A5 Knee/Tibia/5-Ray Foot",
-      "Standardized interlocking bayonet & dovetail docks + captive M3 Torx fasteners",
-      "Sealed .STL / .3MF DMLS bureau package + full ceramic bearing BOM"
+      "Choice of MZ-A1 Bust+Collar, MZ-A3 Pelvic Girdle, MZ-A5 Limb+Foot, or MZ-06 Clavicle Yoke",
+      "Surface-conformal wearable stabilizer bands, IMU fiducial seats & captive M3 Torx bayonets",
+      "Sealed multi-object .3MF / .STL / .SCAD / .OBJ DMLS & SLS bureau fabrication package"
     ]
   },
   {
     "sku": "MZ-COLLAR-CUFF-DUO",
-    "name": "Maison Zoe 4D Auxetic Honeycomb Collar & Kinetic Titanium Wrist Cuff (MZ-02 & MZ-03)",
+    "name": "Maison Zoe 2-Tier 4D Auxetic Collar & Sculpted Kinetic Calibration Cuff (MZ-02 & MZ-03)",
     "category": "couture",
     "unit_price_cents": 480000,
     "billing_mode": "payment",
     "interval": null,
     "cadence": "paired wearable edition + licensed CAD",
     "badge": "MAISON ZOE · WEARABLE HOROLOGY",
-    "summary": "Paired wearable architectural duo: 18-cell re-entrant 4D auxetic neck collar (-22 deg, removable N52 clasp pods) and brushed Ti-6Al-4V kinetic wrist cuff with 5x MR52ZZ ceramic bearings.",
+    "summary": "Paired wearable horology duo: 2-tier 40-cell saddle-contoured 4D re-entrant auxetic neck collar (-22 deg, N52 calibration clasps) and oval-saddle Ti-6Al-4V kinetic wrist cuff with detachable 5-bearing Champagne-Gold bridge.",
     "thumb": "./assets/plates/couture-look-05-kinetic-wrist.jpg",
     "features": [
-      "MZ-02 4D Auxetic Collar + MZ-03 Kinetic Titanium Wrist Cuff sealed .STL / .3MF files",
-      "Serviceable MR52ZZ ceramic bearing seats, braided tungsten cable & press-fit N52 clasp pods",
-      "Sized for industrial DMLS Ti-6Al-4V and flexible SLS TPU-90A fabrication"
+      "MZ-02 2-tier 4D Auxetic Collar (16,384 tris) + MZ-03 Kinetic Wrist Cuff (13,608 tris)",
+      "Detachable 5x MR52ZZ ceramic bearing dorsal bridge synchronizes forearm & finger rings",
+      "Multi-object .3MF / .STL / .SCAD files for SLS TPU-90A and DMLS Ti-6Al-4V / Gold"
     ]
   },
   {
     "sku": "MZ-RING-SPLIT-TI",
-    "name": "Maison Zoe Architectural Titanium Split Ring (MZ-04 · US 4-13 Parametric)",
+    "name": "Maison Zoe Articulated Phalanx Stabilizer & Calibration Ring (MZ-04 · US 4-13 Parametric)",
     "category": "couture",
     "unit_price_cents": 145000,
     "billing_mode": "payment",
     "interval": null,
     "cadence": "numbered titanium jewelry + licensed CAD",
     "badge": "MAISON ZOE · FINE OBJECT",
-    "summary": "Monolithic chamfered Ti-6Al-4V Grade 23 split-band architectural ring with comfort-fit inner bevel, 10-degree tension crown, and parametric sizing across US 4 through US 13.",
+    "summary": "Twin comfort-beveled Ti-6Al-4V phalanx cradles united by an interlocking Champagne-Gold X-cross knuckle stabilizer bridge and dual dorsal N52 Hall-flux calibration bezels (5,776 tris; fits human & MZ-A4 printed hands).",
     "thumb": "./assets/plates/couture-look-03-artisanal-objects.jpg",
     "features": [
-      "Satin-brushed DMLS Ti-6Al-4V or lost-wax platinum/sterling build pack",
-      "Monolithic lifetime heirloom with tension-split crown insert geometry",
-      "Sealed .STL / .3MF files sized to buyer ring specification"
+      "Fits both human fingers (US 4-13 parametric .SCAD) and MZ-A4 printed phalanx grooves",
+      "Braces PIP joint play while passive N52 Hall-flux bezels speed up sensor adaptation",
+      "Multi-object .3MF / .STL / .OBJ for DMLS Ti-6Al-4V + 18k Gold PVD or cast platinum"
     ]
   },
   {
