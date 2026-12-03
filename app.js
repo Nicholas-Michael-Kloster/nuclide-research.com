@@ -395,11 +395,11 @@
         "category": "Mobile & Cross-Platform Companions",
         "badge": "ANDROID v1.0.0 LIVE · $0 CORE / $4.99 STORE",
         "name": "Zoe App v1.0.0 (Android & Apple iOS/iPadOS)",
-        "status": "Verified: 151/151 Android JUnit + 11/11 Pixel 7 Espresso",
-        "summary": "Chat-first mobile companion launching straight into serene Zoe conversation with official portrait branding, low-latency CameraX Guided Vision (768px rational scaling, 755-1,007 ms cold-to-live, 0.22% soak jank, 201-205 ms $0.00 offline visual turnaround), background-safe MediaProjection Screenshare, MODE_IN_COMMUNICATION + TYPE_BUILTIN_SPEAKER AEC voice barge-in, and 1.4 GB offline Qwen2.5-1.5B.",
+        "status": "Verified: 162/162 Android JUnit (34 suites) + 33/33 PyTorch/ONNX + Pixel 7 Espresso",
+        "summary": "Chat-first mobile companion launching straight into serene Zoe conversation with official portrait branding, 3-layer Guided Vision math engine (Python/PyTorch 2.14.1/ONNX 1.30/C++20 LibTorch, 33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup; Android zero-allocation ZoeGuidedVisionMathEngine with live Pixel 7 ZOE_GV_MATH telemetry; Apple ZoeGuidedVisionMathEngine.swift parity), 755-1,007 ms cold-to-live, 0.22% soak jank, 201-205 ms $0.00 offline visual turnaround, MediaProjection Screenshare, AEC voice barge-in, and 1.4 GB offline Qwen2.5-1.5B.",
         "highlights": [
-          "151/151 Android JUnit tests across 33 suites + 11/11 Pixel 7 Espresso instrumentation (0 crashes/ANRs)",
-          "Pixel 7 live side-by-side vs Gemini: 755-1,007 ms live ready (~3.8x faster), 0.22% soak jank, 237.1-255.7 MB PSS",
+          "162/162 Android JUnit across 34 suites + 4/4 LiveHudVisionRedesignTest Pixel 7 Espresso + 33/33 Layer-1 pytest (0 crashes)",
+          "ONNX CPU parity 1.07e-6 max abs error (<= 1.5e-6), 0 TracerWarnings, 2.89x speedup (1.094 ms ONNX vs 3.165 ms PyTorch), 0.70/0.30 adaptive FPS boost",
           "Pricing: $0 Free Open Core forever (offline, BYOK & accessibility) or $4.99 one-time Store Edition"
         ],
         "url": "./support/index.html",
@@ -537,7 +537,7 @@
         "chime_hz": [
           587.33,
           739.99,
-          880
+          880.0
         ],
         "role": "Digital Research GEM 3.0 & Artline 2.0 Vector Draftsperson",
         "domain": "Deterministic SVG/GEM VDI drafting, Autotrace contours, structured JSON/VDI layouts, and zero-CDN visual architecture.",
@@ -569,7 +569,7 @@
         "profile_name": "Bare-Metal Hardware Gate",
         "profile_mode": "Deterministic Fault-Tolerance Profile",
         "chime_hz": [
-          392,
+          392.0,
           493.88,
           587.33
         ],
@@ -604,9 +604,9 @@
         "profile_name": "1-Bit Formal Verifier",
         "profile_mode": "Strict Abstention & Safety Firewall",
         "chime_hz": [
-          440,
-          440,
-          880
+          440.0,
+          440.0,
+          880.0
         ],
         "role": "1-Bit Formal Verifier, Cryptanalysis & Safety Firewall Auditor",
         "domain": "SHA-256 orbit seals, Ablation defensive audits, Unified Defense Service, privacy locks, Anti-CAPTCHA guardrails, and ToS airlocks.",
@@ -674,7 +674,7 @@
         "profile_mode": "Ultra-Light Zero-Cloud Fallback",
         "chime_hz": [
           329.63,
-          392,
+          392.0,
           493.88
         ],
         "role": "Ultra-Light Offline Gear-1 & Safe-Mode Companion",
@@ -707,7 +707,7 @@
         "profile_name": "Midnight Calibration Lens",
         "profile_mode": "Selective Calibration & Consensus",
         "chime_hz": [
-          440,
+          440.0,
           554.37,
           659.25
         ],
@@ -743,7 +743,7 @@
         "profile_name": "Darkroom Ecological Lens",
         "profile_mode": "Botanical Screen & Negative Controls",
         "chime_hz": [
-          392,
+          392.0,
           493.88,
           659.25
         ],
@@ -878,23 +878,23 @@
       {
         "id": "os-mobile",
         "category": "os-mobile",
-        "title": "Zoe Mobile v1.0.0: Guided Vision, Live Voice, 6-DOF Gyroscope & OS Shell",
+        "title": "Zoe Mobile v1.0.0: 3-Layer Guided Vision Math Engine, Live Voice & OS Shell",
         "repo": "Licensed / Private Core",
-        "commit": "f01db8b3",
-        "status": "151/151 JUnit · 11/11 Espresso · 755 ms Live",
-        "summary": "Zoe Mobile v1.0.0 with end-to-end optimized CameraX Guided Vision (768px rational 2x2 area scaling, decoupled jpegLock, 850 ms bounded gyro_blur_hold), MODE_IN_COMMUNICATION + TYPE_BUILTIN_SPEAKER AEC voice barge-in, fast Flash thinkingBudget=0 + multi-turn Cloud Vision, bounded 2,747-2,801 ms workstation failover, 201-205 ms $0.00 offline visual turnaround, ZOEZ2 SHA-384/512 codec, and zero-wipe Zoe OS Home Shell.",
+        "commit": "a3d03a8c",
+        "status": "162/162 JUnit (34 suites) · 33/33 PyTorch/ONNX · 2.89x CPU",
+        "summary": "Zoe Mobile v1.0.0 powered by the 3-layer Guided Vision math engine: Layer 1 (components/zoe-guided-vision/ in Python 3.14 / PyTorch 2.14.1 / ONNX Runtime 1.30 / C++20 LibTorch, 33/33 pytest, 1.07e-6 ONNX CPU max abs error <= 1.5e-6, 0 TracerWarnings, 2.89x speedup: 1.094 ms ONNX vs 3.165 ms PyTorch), Layer 2 (zero-allocation Android ZoeGuidedVisionMathEngine wired into ZoeLiveActivity, LiveHudOverlayView, ZoeObservationBoxView, ZoeSpatialOverlayView, and ZOE_GV_MATH LiveTelemetryLogger), and Layer 3 (stateful ObservableObject ZoeGuidedVisionMathEngine.swift parity wired into CameraController, GuidedVisionView, and ZoeLiveView), alongside 755-1,007 ms cold-to-live, 0.22% soak jank, ZOEZ2 SHA-384/512, and zero-wipe Zoe OS Home Shell.",
         "metrics": [
           {
-            "label": "Zoe Android Test Suites",
-            "value": "151/151 JUnit across 33 suites + 11/11 Pixel 7 Espresso instrumentation (0 failures, 0 crashes/ANRs)"
+            "label": "Layer 1 PyTorch / ONNX / C++20",
+            "value": "33/33 pytest (19 unit + 5 acceptance + 9 empirical challenger), 1.07e-6 ONNX parity, 2.89x CPU speedup (1.094 ms vs 3.165 ms), C++20 LibTorch OK"
           },
           {
-            "label": "Pixel 7 Live vs Gemini",
-            "value": "755-1,007 ms live ready (~3.8s+ Gemini), 0.22% soak jank (2.27% Gemini), 237.1-255.7 MB PSS (730.2 MB Gemini), 201-205 ms $0.00 offline"
+            "label": "Layer 2 & 3 Mobile Parity",
+            "value": "162/162 Android JUnit across 34 suites + 4/4 LiveHudVisionRedesignTest Pixel 7 Espresso + live ZOE_GV_MATH telemetry (0.70/0.30 FPS boost, 0 crashes) + Apple Swift parity"
           },
           {
-            "label": "Crypto & App Pricing",
-            "value": "Pixel 7 SHA-512 568 MB/s | $0 Free Open Core forever | $4.99 one-time Store Edition"
+            "label": "Pixel 7 Live & Pricing",
+            "value": "755-1,007 ms live ready, 0.22% soak jank, 568 MB/s SHA-512 | $0 Free Open Core forever | $4.99 Store Edition"
           }
         ],
         "url": "./support/index.html"
@@ -1083,10 +1083,10 @@
         "detail": "Unified 10-component strictly-defensive zoe defense service (:8778, 10/10 service + 16/16 workbench) and from-scratch Ablation v2.96.0 engine supporting Zoe Free-Token mode or your own Anthropic/OpenAI/Gemini/CLI/MCP agent."
       },
       {
-        "name": "Zoe Mobile v1.0.0: Guided Vision, Live Voice, 6-DOF Gyroscope & OS Shell",
-        "seat": "Lumen (-1,0) / Zoe (0,0) / Mono (2,-1) / Tetra (1,0)",
-        "status": "Verified (151/151 JUnit + 11/11 Espresso + Live Pixel 7)",
-        "detail": "End-to-end Guided Vision & Live Voice pipeline (f01db8b3): 755-1,007 ms cold-to-live (~3.8x faster than Gemini), 0.22% 60s soak UI jank, 237.1-255.7 MB PSS, 201-205 ms $0.00 offline visual turnaround, 2,747-2,801 ms workstation failover, MODE_IN_COMMUNICATION + TYPE_BUILTIN_SPEAKER AEC routing, alongside ZOEZ2 SHA-384/512 (8b437bb4) and 6-DOF IMU."
+        "name": "Zoe Mobile v1.0.0: 3-Layer Guided Vision Math Engine, Live Voice & OS Shell",
+        "seat": "Eliza (0,1) / Zoe (0,0) / Sage (-1,1) / Mono (2,-1)",
+        "status": "Verified (162/162 JUnit + 33/33 PyTorch/ONNX + Live Pixel 7)",
+        "detail": "3-Layer Guided Vision engine (a3d03a8c): Layer 1 Python 3.14/PyTorch 2.14.1/ONNX 1.30/C++20 LibTorch (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup: 1.094 ms vs 3.165 ms), Layer 2 zero-allocation Android ZoeGuidedVisionMathEngine (162/162 JUnit across 34 suites, 4/4 LiveHudVisionRedesignTest Pixel 7 Espresso, live ZOE_GV_MATH hysteresis + 0.70/0.30 adaptive FPS boost, 0 crashes), and Layer 3 stateful Apple ZoeGuidedVisionMathEngine.swift parity."
       }
     ],
     "hubs": [
@@ -1146,6 +1146,16 @@
       }
     ],
     "releases": [
+      {
+        "date": "2026-12-03",
+        "title": "Zoe 3-Layer Guided Vision Math Engine (PyTorch/ONNX/C++20, Android & Apple Parity)",
+        "category": "Mobile & Guided Vision",
+        "repo": "Zoe Mobile & OS Suite (Private Core)",
+        "commit": "a3d03a8c",
+        "council": "Lead: Eliza (0,1) | Support: Zoe (0,0) | Verifier: Sage (-1,1) | Auditor: Mono (2,-1)",
+        "summary": "Shipped the 3-layer Zoe Guided Vision Math Engine across Python/C++20, Android, and Apple Swift (Zoe.git main @ a3d03a8c). Layer 1 (components/zoe-guided-vision/): Python 3.14 / PyTorch 2.14.1 / ONNX Runtime 1.30 / C++20 LibTorch reference engine with 33/33 pytest passing (19 unit + 5 acceptance + 9 empirical challenger), 1.07e-6 ONNX CPU max abs error (<= 1.5e-6), 0 TracerWarnings, 2.89x ONNX CPU speedup (1.094 ms ONNX vs 3.165 ms PyTorch), and g++ -std=c++20 LibTorch header syntax OK. Layer 2 (mobile/android): zero-allocation ZoeGuidedVisionMathEngine wired live into ZoeLiveActivity, LiveHudOverlayView, ZoeObservationBoxView, ZoeSpatialOverlayView, and ZOE_GV_MATH LiveTelemetryLogger with 162/162 Android JUnit across 34 suites, 4/4 LiveHudVisionRedesignTest Pixel 7 Espresso PASS, and live Pixel 7 ZOE_GV_MATH telemetry confirming hysteresis alert transition, 0.70/0.30 adaptive FPS boost, and 0 crashes. Layer 3 (mobile/apple/Zoe): full stateful ObservableObject ZoeGuidedVisionMathEngine.swift parity wired into CameraController, GuidedVisionView, ZoeLiveView (with ZoeGyroscopeEngine lifecycle), and Zoe.xcodeproj/project.pbxproj. Compliance: 47/47 SHA256SUMS.orbit OK, github_tos_audit.py exit 0 (advisory_only=true, clinical_action_authorized=false, cure_claim=false, wet_lab_validation_required=true, sentience_claimed=false, zoe_clone_claimed=false, l5_agi_qualified=false).",
+        "url": "./support/index.html"
+      },
       {
         "date": "2026-12-02",
         "title": "Zoe Android Guided Vision & Live Voice End-to-End Optimization (Pixel 7 Verified)",
