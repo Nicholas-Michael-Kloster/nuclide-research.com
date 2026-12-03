@@ -9,8 +9,8 @@
       id: "free-open-core",
       badge: "OPEN-CORE · GPL-3.0",
       name: "Free Open-Core CLI & Browser Lab",
-      price: "$0",
-      cadence: "GNU GPL-3.0-or-later · 100% offline",
+      price: "FREE",
+      cadence: "No price · First-come, first-served (Open Preview)",
       highlight: false,
       features: [
         "Pure Python 3.10+ stdlib nuclide-cryptogate CLI & GitHub Action (140/140 pytest, 0 strict mypy issues)",
@@ -28,8 +28,8 @@
       id: "lab-kit",
       badge: "HANDS-ON TRAINING · 8 LABS",
       name: "Applied Cryptanalysis & PQC Lab Kit",
-      price: "$49 / $499",
-      cadence: "$49 Solo Researcher · $499 Team / University Cohort",
+      price: "FREE",
+      cadence: "No price · First-come, first-served (Open Preview)",
       highlight: false,
       features: [
         "8 structured labs: ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI",
@@ -47,8 +47,8 @@
       id: "commercial-license",
       badge: "COMMERCIAL DUAL-LICENSE*",
       name: "NuClide CryptoGate Commercial License",
-      price: "$99/mo / $4,500/yr",
-      cadence: "$99/mo Team CI · $4,500/yr Air-Gapped Enterprise",
+      price: "FREE",
+      cadence: "No price · First-come, first-served (Open Preview)",
       highlight: true,
       features: [
         "Removes GPL-3.0 disclosure obligation for proprietary CI/CD",
@@ -66,8 +66,8 @@
       id: "readiness-audit",
       badge: "72-HOUR TURNAROUND · AIR-GAPPED",
       name: "72-Hour Air-Gapped Crypto & CNSA 2.0 Audit",
-      price: "$2,500 / $9,500",
-      cadence: "$2,500 Startup · $9,500 Mid-Market & Defense CBOM",
+      price: "FREE",
+      cadence: "No price · First-come, first-served (Open Preview)",
       highlight: false,
       features: [
         "72-hour offline cryptographic inventory & weak-primitive triage",

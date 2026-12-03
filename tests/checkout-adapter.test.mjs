@@ -58,20 +58,12 @@ test("shop_catalog and research_index satisfy pricing, schema, zero U+2014, and 
     seenSkus.add(item.sku);
 
     assert.equal(
-      Number.isInteger(item.unit_price_cents) && item.unit_price_cents >= 0,
-      true,
-      `Invalid unit_price_cents on ${item.sku}: ${item.unit_price_cents}`
+      item.unit_price_cents,
+      0,
+      `All live SKUs must be FREE (0 cents) during open preview; found ${item.unit_price_cents} on ${item.sku}`
     );
-    assert.ok(validModes.has(item.billing_mode), `Invalid billing_mode on ${item.sku}: ${item.billing_mode}`);
-
-    if (item.billing_mode === "subscription") {
-      assert.ok(
-        item.interval === "month" || item.interval === "year",
-        `Subscription SKU ${item.sku} must have interval 'month' or 'year'`
-      );
-    } else {
-      assert.equal(item.interval, null, `Non-subscription SKU ${item.sku} must have interval === null`);
-    }
+    assert.equal(item.billing_mode, "free", `Live SKU ${item.sku} must have billing_mode === 'free'`);
+    assert.equal(item.interval, null, `Free SKU ${item.sku} must have interval === null`);
 
     const serializedItem = JSON.stringify(item).toLowerCase();
     assert.equal(serializedItem.includes("nicholas"), false, `Personal first-name leakage in ${item.sku}`);
@@ -150,9 +142,17 @@ test("pure-JS FIPS 180-4 SHA-384 matches WebCrypto and node:crypto bit-for-bit",
   }
 });
 
+// Dormant future paid fixture catalog verifying checkout-adapter security invariants when pricing is enabled later
+const DORMANT_PAID_FIXTURE_CATALOG = [
+  { sku: "ZOE-OPEN-CORE", name: "Zoe Open Core", unit_price_cents: 0, billing_mode: "free", interval: null },
+  { sku: "ZOE-MOBILE-STORE", name: "Zoe Mobile Fixture", unit_price_cents: 499, billing_mode: "payment", interval: null },
+  { sku: "CRYP-LAB-SOLO", name: "Lab Kit Fixture", unit_price_cents: 4900, billing_mode: "payment", interval: null },
+  { sku: "ABLATION-PRO-ANNUAL", name: "Pro Annual Fixture", unit_price_cents: 14900, billing_mode: "subscription", interval: "year" },
+  { sku: "CRYPTOGATE-TEAM-MO", name: "Team Monthly Fixture", unit_price_cents: 9900, billing_mode: "subscription", interval: "month" }
+];
+
 test("buildOfflineReceipt re-grounds tampered cart prices and verifyOfflineReceipt detects tampering", async () => {
   const checkout = loadCheckoutAdapter();
-  const data = loadSiteData();
 
   const tamperedCart = [
     {
@@ -172,7 +172,7 @@ test("buildOfflineReceipt re-grounds tampered cart prices and verifyOfflineRecei
   const receiptResult = await checkout.buildOfflineReceipt(
     tamperedCart,
     { buyer_email: "verifier@example.com", delivery_notes: "Parity check" },
-    data.shop_catalog
+    DORMANT_PAID_FIXTURE_CATALOG
   );
   assert.notEqual(receiptResult?.ok, false, `Unexpected receipt failure: ${receiptResult?.error}`);
   const receipt = receiptResult?.receipt || receiptResult;
@@ -225,18 +225,17 @@ test("buildOfflineReceipt re-grounds tampered cart prices and verifyOfflineRecei
 
 test("cart normalization and offline checkout reject empty carts, unknown SKUs, $0 open core, and mixed cadences", async () => {
   const checkout = loadCheckoutAdapter();
-  const data = loadSiteData();
 
   await assertRejectedOrErrorResult(
-    () => checkout.buildOfflineReceipt([], {}, data.shop_catalog),
+    () => checkout.buildOfflineReceipt([], {}, DORMANT_PAID_FIXTURE_CATALOG),
     "empty cart"
   );
   await assertRejectedOrErrorResult(
-    () => checkout.buildOfflineReceipt([{ sku: "UNKNOWN-SKU-999", qty: 1 }], {}, data.shop_catalog),
+    () => checkout.buildOfflineReceipt([{ sku: "UNKNOWN-SKU-999", qty: 1 }], {}, DORMANT_PAID_FIXTURE_CATALOG),
     "unknown SKU"
   );
   await assertRejectedOrErrorResult(
-    () => checkout.buildOfflineReceipt([{ sku: "ZOE-OPEN-CORE", qty: 1 }], {}, data.shop_catalog),
+    () => checkout.buildOfflineReceipt([{ sku: "ZOE-OPEN-CORE", qty: 1 }], {}, DORMANT_PAID_FIXTURE_CATALOG),
     "$0 ZOE-OPEN-CORE in paid checkout"
   );
   await assertRejectedOrErrorResult(
@@ -246,7 +245,7 @@ test("cart normalization and offline checkout reject empty carts, unknown SKUs, 
         { sku: "ABLATION-PRO-ANNUAL", qty: 1 }
       ],
       {},
-      data.shop_catalog
+      DORMANT_PAID_FIXTURE_CATALOG
     ),
     "mixed payment and subscription"
   );
@@ -257,7 +256,7 @@ test("cart normalization and offline checkout reject empty carts, unknown SKUs, 
         { sku: "ABLATION-PRO-ANNUAL", qty: 1 }
       ],
       {},
-      data.shop_catalog
+      DORMANT_PAID_FIXTURE_CATALOG
     ),
     "mixed month and year subscription cadences"
   );

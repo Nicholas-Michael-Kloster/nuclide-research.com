@@ -101,8 +101,8 @@
         "id": "tier-community",
         "badge": "EARLY ACCESS · LICENSED CORE",
         "name": "Community CLI & Workbench",
-        "price": "$0",
-        "cadence": "Free for researchers, students & air-gapped labs (via Sponsors / Access)",
+        "price": "FREE",
+        "cadence": "No price · First-come, first-served (Open Preview)",
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -111,15 +111,15 @@
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
         ],
-        "cta_label": "Request Access via GitHub Sponsors",
+        "cta_label": "Claim Free Access (First-Come, First-Served)",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
         "id": "tier-pro",
         "badge": "COMMERCIAL DUAL-LICENSE*",
         "name": "Pro / Researcher",
-        "price": "$149-$299/yr",
-        "cadence": "or $199 perpetual + 1 yr updates (no GPL disclosure obligation)",
+        "price": "FREE",
+        "cadence": "No price · First-come, first-served (Open Preview)",
         "highlight": true,
         "features": [
           "Everything in Community plus commercial dual-license on NuClide Research's original ablation code*",
@@ -128,15 +128,15 @@
           "Pre-built cross-platform desktop bundles & priority release channel",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "License / Sponsor Pro Tier",
+        "cta_label": "Claim Free Access (First-Come, First-Served)",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       },
       {
         "id": "tier-team",
         "badge": "ENTERPRISE & DEFENSE IR",
         "name": "Team / Commercial",
-        "price": "$750-$1,500+",
-        "cadence": "per seat / yr (+ Custom Air-Gapped & Cerotto Enterprise Add-On)",
+        "price": "FREE",
+        "cadence": "No price · First-come, first-served (Open Preview)",
         "highlight": false,
         "features": [
           "Multi-seat commercial licensing for engineering, DFIR & firmware teams",
@@ -145,7 +145,7 @@
           "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
           "Custom ISA lifters, internal MCP security hardening & engineering retainer"
         ],
-        "cta_label": "Team / Enterprise Inquiry via Sponsors",
+        "cta_label": "Claim Free Access (First-Come, First-Served)",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       }
     ]
