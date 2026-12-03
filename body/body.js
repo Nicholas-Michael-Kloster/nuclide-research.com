@@ -28,6 +28,7 @@
   in vec2 vUv;
   out vec4 fragColor;
   uniform float uVellum;
+  uniform float uWarmth;
   void main() {
     vec2 p = vUv - vec2(0.5, 0.48);
     float r2 = dot(p, p);
@@ -58,6 +59,8 @@
   uniform vec3 uShoulderL;
   uniform vec3 uShoulderR;
   uniform float uInset;       // slight normal inset for underlying ecorche stratum
+  uniform float uWarmth;      // 0..1 FACS AU6+AU12 warm welcoming smile & cheek lift
+  uniform float uBlink;       // 0..1 physiological asymmetric eyelid blink
   uniform int uPart;          // 0=body,1=eyes,2=brow,3=lash,4=hair,5=gown,6=skeleton,7=plinth
 
   out vec3 vWorldPos;
@@ -112,6 +115,45 @@
       p += n * bulge;
     }
 
+    // FACS AU6 + AU12 Warm Welcoming Smile & Physiological Eyelid Blink
+    if (uPart == 0 || uPart == 2 || uPart == 3) {
+      float scF = mix(0.66, 1.0, g);
+      if (uWarmth > 0.001) {
+        vec3 symP = vec3(abs(p.x), p.y, p.z);
+        // AU12 lip-corner lift & subtle outward widening
+        vec3 cornerC = vec3(0.0215, 1.5075, 0.140) * scF;
+        vec3 dCorner = (symP - cornerC) / (vec3(0.0135, 0.0105, 0.022) * scF);
+        float wCorner = exp(-dot(dCorner, dCorner));
+        p.y += 0.0030 * uWarmth * wCorner;
+        p.x += sign(p.x) * 0.0016 * uWarmth * wCorner;
+        p.z -= 0.0007 * uWarmth * wCorner;
+
+        // Subtle central vermilion fullness
+        vec3 lipMid = vec3(0.0, 1.5075, 0.146) * scF;
+        vec3 dLip = (p - lipMid) / (vec3(0.018, 0.0085, 0.016) * scF);
+        p.z += 0.0011 * uWarmth * exp(-dot(dLip, dLip));
+
+        // AU6 Duchenne cheek lift + serene inner-brow softening (removes stern brow furrow)
+        vec3 cheekC = vec3(0.039, 1.538, 0.129) * scF;
+        vec3 dCheek = (symP - cheekC) / (vec3(0.023, 0.020, 0.026) * scF);
+        float wCheek = exp(-dot(dCheek, dCheek));
+        p.y += 0.0016 * uWarmth * wCheek;
+        p.z += 0.0011 * uWarmth * wCheek;
+
+        vec3 browIn = vec3(0.016, 1.582, 0.138) * scF;
+        vec3 dBrow = (symP - browIn) / (vec3(0.022, 0.014, 0.024) * scF);
+        p.y += 0.0028 * uWarmth * exp(-dot(dBrow, dBrow));
+      }
+      if (uBlink > 0.001 && (uPart == 0 || uPart == 3)) {
+        vec3 symE = vec3(abs(p.x), p.y, p.z);
+        vec3 lidC = vec3(0.034, 1.5715, 0.125) * scF;
+        vec3 dLid = (symE - lidC) / (vec3(0.017, 0.0085, 0.018) * scF);
+        float wLid = exp(-dot(dLid, dLid)) * smoothstep(1.564 * scF, 1.571 * scF, p.y);
+        p.y -= 0.0076 * uBlink * wLid;
+        p.z += 0.0018 * uBlink * wLid;
+      }
+    }
+
     if (uInset != 0.0) {
       p += n * uInset;
     }
@@ -143,6 +185,7 @@
   uniform float uPeel;      // 0..1 Da Vinci cutaway plane
   uniform float uDrapery;   // 0..1 silk gown opacity
   uniform float uVellum;
+  uniform float uWarmth;
 
   float hash31(vec3 p) {
     p = fract(p * 0.1031);
@@ -217,9 +260,9 @@
     vec3 L2 = normalize(vec3(-1.45, 0.70, 1.25));  // Soft cool gallery bounce fill
     vec3 L3 = normalize(vec3(-0.95, 1.15, -1.85)); // Warm amber-gold sculptor rim
 
-    vec3 C1 = vec3(1.22, 1.13, 1.04);
-    vec3 C2 = vec3(0.38, 0.45, 0.56);
-    vec3 C3 = vec3(0.88, 0.66, 0.48);
+    vec3 C1 = vec3(1.30, 1.17, 1.03);
+    vec3 C2 = vec3(0.42, 0.46, 0.54);
+    vec3 C3 = vec3(1.02, 0.72, 0.46);
 
     vec3 H1 = normalize(L1 + V);
     vec3 H2 = normalize(L2 + V);
@@ -320,14 +363,32 @@
         F0 = vec3(0.76, 0.52, 0.24);
         metalness = 0.78;
       } else {
-        // LIVING PHOTOREALISTIC ZOE SKIN (luminous warm porcelain + dermal specular micro-sheen + hemoglobin SSS)
+        // LIVING PHOTOREALISTIC ZOE SKIN + SOFT ROSY CHEEK RADIANCE + HYDRATED ROSE-RUBY LIPS
         vec3 texCol = pow(texture(uTexAlbedo, vUv).rgb, vec3(2.2));
         float sssMap = texture(uTexSSS, vUv).r;
-        albedo = texCol * vec3(0.92, 0.87, 0.84);
-        rough = mix(0.46, 0.36, sssMap * 0.45);
+        albedo = texCol * vec3(0.94, 0.87, 0.83);
+        rough = mix(0.45, 0.35, sssMap * 0.45);
         F0 = vec3(0.026);
-        sssAmt = 0.28 + 0.32 * sssMap;
-        sssTint = vec3(0.82, 0.16, 0.10);
+        sssAmt = 0.30 + 0.32 * sssMap;
+        sssTint = vec3(0.84, 0.18, 0.11);
+
+        // Soft natural peach-rose cheekbone warmth
+        vec3 symA = vec3(abs(vAnatPos.x), vAnatPos.y, vAnatPos.z);
+        vec3 dBlush = (symA - vec3(0.042, 1.536, 0.128)) / vec3(0.026, 0.022, 0.028);
+        float blush = exp(-dot(dBlush, dBlush)) * (0.35 + 0.65 * uWarmth);
+        albedo = mix(albedo, albedo * vec3(1.04, 0.78, 0.76), blush * 0.52);
+
+        // Balanced upper + lower hydrated soft-gloss rose-ruby vermilion lips
+        float lx = vAnatPos.x / 0.0240;
+        float taper = max(0.18, 1.0 - 0.78 * lx * lx);
+        float yTop = (1.5056 + 0.0058 * taper) - 0.0012 * exp(-lx * lx * 18.0);
+        float yBot = 1.5052 - 0.0076 * taper;
+        float lipBand = smoothstep(yBot - 0.0018, yBot + 0.0018, vAnatPos.y) * (1.0 - smoothstep(yTop - 0.0016, yTop + 0.0016, vAnatPos.y));
+        float lipMask = lipBand * (1.0 - smoothstep(0.86, 1.05, abs(lx))) * smoothstep(0.134, 0.142, vAnatPos.z);
+        vec3 roseRubyLip = mix(texCol * vec3(0.76, 0.36, 0.38), vec3(0.40, 0.088, 0.112), 0.56 + 0.20 * uWarmth);
+        albedo = mix(albedo, roseRubyLip, lipMask * 0.82);
+        rough = mix(rough, 0.20, lipMask * (0.60 + 0.40 * uWarmth));
+        F0 = mix(F0, vec3(0.042), lipMask * 0.85);
       }
     } else if (uPart == 1) {
       // DUAL-SHELL ANATOMICAL HIGH-POLY EYES (Zoe Luminous Sea-Emerald Iris + Wet Cornea Catchlights)
@@ -537,6 +598,8 @@
     peel: gl.getUniformLocation(prog, "uPeel"),
     drapery: gl.getUniformLocation(prog, "uDrapery"),
     vellum: gl.getUniformLocation(prog, "uVellum"),
+    warmth: gl.getUniformLocation(prog, "uWarmth"),
+    blink: gl.getUniformLocation(prog, "uBlink"),
   };
 
   // --- Minimal Zero-Dependency Matrix Math ---
@@ -615,7 +678,7 @@
   const state = {
     yaw: 0.22, pitch: 0.04, dist: 3.16, target: [0.0, 0.84, 0.02],
     goalYaw: 0.22, goalPitch: 0.04, goalDist: 3.16, goalTarget: [0.0, 0.84, 0.02],
-    growth: 1.0, flexDeg: 0, peel: 0.0, drapery: 1.0, mode: 0,
+    growth: 1.0, flexDeg: 0, peel: 0.0, drapery: 1.0, warmth: 0.85, lifeT: 0.0, mode: 0,
     playing: true, vellum: false, t: 0,
     ready: false,
   };
@@ -815,10 +878,11 @@
   function render(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    state.lifeT += dt;
+    dirty = true;
     if (state.playing) {
       state.t += dt;
       state.goalYaw += dt * 0.25;
-      dirty = true;
     }
 
     const k = Math.min(1.0, dt * 8.0);
@@ -867,7 +931,11 @@
       gl.depthFunc(gl.LEQUAL);
       gl.useProgram(prog);
       gl.uniformMatrix4fv(U.viewProj, false, vp);
-      gl.uniform1f(U.time, state.t);
+      gl.uniform1f(U.time, state.lifeT);
+      gl.uniform1f(U.warmth, state.warmth);
+      const bCyc = state.lifeT % 3.8;
+      const blinkVal = bCyc < 0.09 ? Math.sin((bCyc / 0.09) * Math.PI * 0.5) : (bCyc < 0.26 ? Math.cos(((bCyc - 0.09) / 0.17) * Math.PI * 0.5) : 0.0);
+      gl.uniform1f(U.blink, blinkVal);
       gl.uniform1f(U.growth, state.growth);
       gl.uniform1f(U.flex, state.flexDeg * Math.PI / 180);
       gl.uniform3fv(U.elbowL, meta.elbow_L);

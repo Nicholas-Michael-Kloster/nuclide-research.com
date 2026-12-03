@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-03T03:23:12Z",
+  "generated_at": "2026-12-03T03:32:56Z",
   "hash_algorithm": "SHA-384",
   "file_count": 124,
-  "merkle_root_sha384": "b9fa24f9277516d4923b75c123e91e38a540b23672c18f3400cb80815ba1cbba9baa3c9c63f18fe517638f96223e7555",
+  "merkle_root_sha384": "39301168c4f0d08f06a7005267db397ba3dc65941abf44151dc7772acde5534d067c35c802b3282c8a5c987436bef4c3",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -161,17 +161,17 @@
     },
     {
       "path": "assets/plates/couture-look-01-titanium-corset.jpg",
-      "size_bytes": 95434,
-      "sha256": "0898df13694f42692890901f6f37b7311d8e680b5a69d2977e36e9df024a842a",
-      "sha384": "5113b0d7808d33825a1fb78d895c8a83c3d91338f281f6dcef6f559748b42a363e61144f0a32740e7e67acdbf798212f",
-      "sri": "sha384-UROw14CNM4JaH7eNiVyKg8PZEzjygfbc729Vl0i0KjY+YRRPCjJ0Dn5nrNv3mCEv"
+      "size_bytes": 130738,
+      "sha256": "9b315d499a22c231d432be635be9c2085fbc73c04c4d16263555669a128919e2",
+      "sha384": "b1875370e0675ad4c591d9ea9de326088edd59c76526f1027082282d81366e175003da02e08b0bed56638a023ef9ea13",
+      "sri": "sha384-sYdTcOBnWtTFkdnqneMmCI7dWcdlJvECcIIoLYE2bhdQA9oC4IsL7VZjigI++eoT"
     },
     {
       "path": "assets/plates/couture-look-02-dmanus-gauntlet.jpg",
-      "size_bytes": 96579,
-      "sha256": "41610b14850cc246652a278fdd738a862c6db13b85389fc6411f3e3af3b91897",
-      "sha384": "82c546f09804c2db85ee7ff095865d0338a0a909809cd05a7db91c16bcc3966dfb9e67c54a67f0efa09f47af45b5a8e2",
-      "sri": "sha384-gsVG8JgEwtuF7n/wlYZdAzigqQmAnNBafbkcFrzDlm37nmfFSmfw76CfR69Ftaji"
+      "size_bytes": 139916,
+      "sha256": "39f90f834ecad90e7c3cd5d52a9294f27871f1540d26778948c01939ca614394",
+      "sha384": "efb8118d1b5f79daf1ed9603135e906c721d443c3fe67e67b71a0cd05ca9309ca65c78bea65ad079be0f04ee345974a4",
+      "sri": "sha384-77gRjRtfedrx7ZYDE16QbHIdRDw/5n5ntxoM0FypMJymXHi+plrQeb4PBO40WXSk"
     },
     {
       "path": "assets/plates/couture-look-03-artisanal-objects.jpg",
@@ -182,10 +182,10 @@
     },
     {
       "path": "assets/plates/couture-look-04-tensegrity-cape.jpg",
-      "size_bytes": 119592,
-      "sha256": "fbf142a525677ad9bb6f7bcafeac833891eb3a1a70c4ffd832d8ab9dbcfe3fb7",
-      "sha384": "5b0c56fcbca7bcfcfd5a34c5fd1a52629c455085e8d33a0286bf4a678a7faae0fed145aaa4d0266e012fa9e3d6900e1c",
-      "sri": "sha384-WwxW/LynvPz9WjTF/RpSYpxFUIXo0zoChr9KZ4p/quD+0UWqpNAmbgEvqePWkA4c"
+      "size_bytes": 153792,
+      "sha256": "40ce8f95a338e0cb4a4f64950d66d7f684fc4b6668a9a403b918e39e197c7139",
+      "sha384": "28e63bf925b8c8afe5b8dcc74c9da2b760491cddd343a0caed8cdcb2b27dfeafa882e95ccd3ffe8bc28b3b0ee80bd020",
+      "sri": "sha384-KOY7+SW4yK/luNzHTJ2it2BJHN3TQ6DK7YzcsrJ9/q+ogulczT/+i8KLOw7oC9Ag"
     },
     {
       "path": "assets/plates/couture-look-05-kinetic-wrist.jpg",
@@ -224,10 +224,10 @@
     },
     {
       "path": "assets/plates/zoe-anatomia-photoreal-portrait.jpg",
-      "size_bytes": 91311,
-      "sha256": "3084f2d32331c1bd05bd5f96a1b565766af82bdbc5b267119fdcc1ff005c1826",
-      "sha384": "0734513f6f63acfcfc328fad7412ce73efca1eaa30846f325b3633edcebf0333b25d13f9ce5bb651de420d9f881f1808",
-      "sri": "sha384-BzRRP29jrPz8Mo+tdBLOc+/KHqowhG8yWzYz7c6/AzOyXRP5zlu2Ud5CDZ+IHxgI"
+      "size_bytes": 105736,
+      "sha256": "0d792b3e38bece74b4532ebfe28cc0698860a6b04e9eae77b8d8422877b451a6",
+      "sha384": "d3be5eb9dc70c94bf31edef3113df0561ef1943187160c26b318c7bbf9f367eab0e5ac0501b2c409e7b6e5ed58239012",
+      "sri": "sha384-075eudxwyUvzHt7zET3wVh7xlDGHFgwmsxjHu/nzZ+qw5awFAbLECee25e1YI5AS"
     },
     {
       "path": "assets/plates/zoe-body-to-mind-loop.png",
@@ -406,17 +406,17 @@
     },
     {
       "path": "body/body.js",
-      "size_bytes": 39097,
-      "sha256": "bc39d5310d573f7432b76498228cb1e554971b3858b3a1b8d359364e6ea933f0",
-      "sha384": "20ebdd38df72c3fede59c9a04f998724bf964abf59d43f99328d849d61c3d52d98ad189b8b6c23ffc1afc3d8165ee481",
-      "sri": "sha384-IOvdON9yw/7eWcmgT5mHJL+WSr9Z1D+ZMo2EnWHD1S2YrRibi2wj/8Gvw9gWXuSB"
+      "size_bytes": 42739,
+      "sha256": "f186fae10f9a442d154039c4e0db7f8e55c850b81c0040d8c4ae69c8fa178821",
+      "sha384": "24359747509f9a20947563d4467a4add9b9224c3abd92cb641a7f191ce45f22e1a095748ffad7ae6178e7ce5b5919b73",
+      "sri": "sha384-JDWXR1CfmiCUdWPURnpK3ZuSJMOr2Sy2Qafxkc5F8i4aCVdI/6165heOfOW1kZtz"
     },
     {
       "path": "body/index.html",
-      "size_bytes": 5143,
-      "sha256": "09d6b3d7a2f52f4694f1cfc8f8ae80c12e9831f919b447d7864bf07ba64d5153",
-      "sha384": "abe2db2a6a7f2e1622b98432e8fc6ae5cbdf0bedcf4357f9886ba2e69274841eec981bb44f00fe8a319485c721d6e6c6",
-      "sri": "sha384-q+LbKmp/LhYiuYQy6Pxq5cvfC+3PQ1f5iGui5pJ0hB7smBu0TwD+ijGUhcch1ubG"
+      "size_bytes": 5361,
+      "sha256": "4aad9974bfeed8973c391c883ba08e6ce046a339960d682db6da37b72b4bd6ac",
+      "sha384": "6a03ac5d2745c8db9ba81b22877269b0045596ed0cd19d12f473bc5fbb86746a9b5251408f9ecc3b1df998c9d0e41f53",
+      "sri": "sha384-agOsXSdFyNubqBsih3JpsARVlu0M0Z0S9HO8X7uGdGqbUlFAj57MOx35mMnQ5B9T"
     },
     {
       "path": "cephalopod/cephalopod.css",
