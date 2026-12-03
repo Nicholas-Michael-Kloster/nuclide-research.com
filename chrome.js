@@ -517,7 +517,7 @@
       foot.appendChild(makeEl(
         "p",
         { className: "cart-foot-note" },
-        "Transparent fixed unit pricing. Authoritative prices are verified on-site at checkout."
+        "All software, research & 3D/4D CAD are 100% free. Cart is solely for optional Woven Patch patronage."
       ));
 
       var actions = makeEl("div", { className: "cart-foot-actions" });
@@ -606,17 +606,17 @@
 
     if (!summary.items.length) {
       var empty = makeEl("div", { className: "cart-empty-state" });
-      empty.appendChild(makeEl("p", { className: "cart-empty-title" }, "Your cart is currently empty."));
+      empty.appendChild(makeEl("p", { className: "cart-empty-title" }, "Your Woven Patch patronage cart is empty."));
       empty.appendChild(makeEl(
         "p",
         { className: "cart-empty-copy" },
-        "Browse transparent fixed-price licenses, lab kits, 72h audits, and collector editions in the storefront."
+        "Everything on NuClide Research (software, proofs & 65 CAD files) is 100% free. Optional patronage is via collector Woven Patches or GitHub Sponsors."
       ));
       if (!isOnShopPage()) {
         empty.appendChild(makeEl("a", {
           className: "btn btn-teal-folio btn-sm",
-          href: ROOT_PREFIX + "shop/index.html"
-        }, "Browse Storefront"));
+          href: ROOT_PREFIX + "shop/index.html#patches"
+        }, "View Woven Patches & Free Vault"));
       }
       body.appendChild(empty);
 

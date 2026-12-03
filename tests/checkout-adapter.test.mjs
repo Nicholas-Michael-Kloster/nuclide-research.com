@@ -40,16 +40,17 @@ async function assertRejectedOrErrorResult(fn, label) {
   assert.fail(`Expected rejection or error result for: ${label}`);
 }
 
-test("shop_catalog and research_index satisfy pricing, schema, zero U+2014, and privacy invariants", () => {
+test("shop_catalog and research_index satisfy open-release free policy (only PATCH-* purchasable), schema, zero U+2014, and privacy invariants", () => {
   const rawJson = fs.readFileSync(DATA_PATH, "utf8");
   assert.equal(rawJson.includes("\u2014"), false, "sisters-data.json must contain zero U+2014 em dashes");
 
   const data = JSON.parse(rawJson);
   assert.ok(Array.isArray(data.shop_catalog), "shop_catalog must be an array");
-  assert.equal(data.shop_catalog.length, 27, "shop_catalog must define all 27 authoritative SKUs");
+  assert.equal(data.shop_catalog.length, 20, "shop_catalog must define all 20 SKUs (4 woven patches + 16 free open releases)");
 
   const seenSkus = new Set();
-  const validModes = new Set(["free", "payment", "subscription"]);
+  const validModes = new Set(["free", "payment"]);
+  let patchCount = 0;
 
   for (const item of data.shop_catalog) {
     assert.equal(typeof item.sku, "string");
@@ -63,20 +64,24 @@ test("shop_catalog and research_index satisfy pricing, schema, zero U+2014, and 
       `Invalid unit_price_cents on ${item.sku}: ${item.unit_price_cents}`
     );
     assert.ok(validModes.has(item.billing_mode), `Invalid billing_mode on ${item.sku}: ${item.billing_mode}`);
-    if (item.sku !== "ZOE-OPEN-CORE") {
-      assert.ok(item.unit_price_cents >= 8500, `Commercial SKU ${item.sku} must carry authoritative commercial pricing (>= $85)`);
-      assert.notEqual(item.billing_mode, "free", `Commercial SKU ${item.sku} must not be marked free`);
-    }
-    if (item.billing_mode === "subscription") {
-      assert.ok(item.interval === "month" || item.interval === "year", `Invalid subscription interval on ${item.sku}`);
+    assert.equal(item.interval, null, `SKU ${item.sku} must have interval === null`);
+
+    if (item.sku.startsWith("PATCH-")) {
+      patchCount += 1;
+      assert.equal(item.category, "patches", `Patch SKU ${item.sku} must be in patches category`);
+      assert.ok(item.unit_price_cents > 0, `Patch patronage SKU ${item.sku} must have positive unit_price_cents`);
+      assert.equal(item.billing_mode, "payment");
     } else {
-      assert.equal(item.interval, null, `Non-subscription SKU ${item.sku} must have interval === null`);
+      assert.equal(item.unit_price_cents, 0, `Non-patch SKU ${item.sku} must be 100% free (unit_price_cents === 0)`);
+      assert.equal(item.billing_mode, "free", `Non-patch SKU ${item.sku} must have billing_mode === "free"`);
+      assert.equal(JSON.stringify(item).includes("$"), false, `Free open-release SKU ${item.sku} must contain zero dollar price tags`);
     }
 
     const serializedItem = JSON.stringify(item).toLowerCase();
     assert.equal(serializedItem.includes("nicholas"), false, `Personal first-name leakage in ${item.sku}`);
     assert.equal(serializedItem.includes("kloster"), false, `Personal surname leakage in ${item.sku}`);
   }
+  assert.equal(patchCount, 4, "Exactly 4 Woven Patch patronage SKUs expected");
 
   const openCore = data.shop_catalog.find((item) => item.sku === "ZOE-OPEN-CORE");
   assert.ok(openCore, "ZOE-OPEN-CORE must exist in shop_catalog");

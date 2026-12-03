@@ -102,7 +102,7 @@
         "badge": "EARLY ACCESS · LICENSED CORE",
         "name": "Community CLI & Workbench",
         "price": "Evaluation",
-        "cadence": "local evaluation · commercial dual-license required for production",
+        "cadence": "100% free open release · 0 cloud tokens",
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -111,42 +111,42 @@
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
         ],
-        "cta_label": "Acquire Commercial License",
+        "cta_label": "Explore Open Vault",
         "cta_href": "../shop/index.html#catalog"
       },
       {
         "id": "tier-pro",
-        "badge": "COMMERCIAL DUAL-LICENSE*",
-        "name": "Pro / Researcher",
-        "price": "$2,400 / yr",
-        "cadence": "or $4,900 perpetual commercial dual-license (+ 1 yr updates)",
+        "badge": "FREE OPEN RELEASE · NO PRICE",
+        "name": "37-ISA Researcher Suite",
+        "price": "Free",
+        "cadence": "no price · optional patronage via woven patches",
         "highlight": true,
         "features": [
-          "Everything in Community plus commercial dual-license on NuClide Research's original ablation code*",
+          "Everything in Community across all 37 ISAs & runtimes at zero cost",
           "Full 30+ ISA & esoteric target pack (PA-RISC, SPARC, z/OS S/390, Versal PDI/CDO, TriCore/RH850, BYOVD, DEX-to-JNI)",
           "MCP tool taint auditing & Kevlar firewall policy profiles",
-          "Pre-built cross-platform desktop bundles & priority release channel",
+          "Cross-platform desktop workbench & signed GEM VDI replay",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "Acquire Commercial License",
-        "cta_href": "../shop/index.html#catalog"
+        "cta_label": "Support via Woven Patches",
+        "cta_href": "../shop/index.html#patches"
       },
       {
         "id": "tier-team",
-        "badge": "ENTERPRISE & DEFENSE IR",
-        "name": "Team / Commercial",
-        "price": "$12,500 / yr",
-        "cadence": "per air-gapped seat · $28,000 / yr w/ Cerotto C11 Forensics",
+        "badge": "FREE AIR-GAPPED DEFENSE",
+        "name": "Unified Defense & Forensics",
+        "price": "Free",
+        "cadence": "no price · optional GitHub Sponsors patronage",
         "highlight": false,
         "features": [
-          "Multi-seat commercial licensing for engineering, DFIR & firmware teams",
-          "Air-gapped offline bundle + reproducible SHA-256 verification & provenance packs",
-          "Optional proprietary Cerotto v0.6.0 C11 forensic agent-incident & E01 disk workbench add-on",
+          "Open air-gapped deployment for engineering, DFIR & firmware teams",
+          "Reproducible SHA-256 / SHA-384 verification & provenance packs",
+          "10-module Unified Defensive Security Service (:8778) & Cerotto timeline",
           "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
-          "Custom ISA lifters, internal MCP security hardening & engineering retainer"
+          "Voluntary patronage solely via Woven Patches & GitHub Sponsors"
         ],
-        "cta_label": "Acquire Commercial License",
-        "cta_href": "../shop/index.html#catalog"
+        "cta_label": "GitHub Sponsors",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
       }
     ]
   };

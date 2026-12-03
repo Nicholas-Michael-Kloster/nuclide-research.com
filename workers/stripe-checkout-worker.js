@@ -1,31 +1,11 @@
-/* NuClide Research - Edge Checkout Worker (Cloudflare Worker ES Module) */
+/* NuClide Research - Edge Checkout Worker (Cloudflare Worker ES Module)
+ * Open Release Policy: Every software suite, research proof, and 3D/4D CAD package is 100% Free ($0).
+ * ONLY collector Woven Patches are purchasable patronage items via checkout. */
 const CATALOG = Object.freeze(Object.assign(Object.create(null), {
-  "MZ-ANATOMY-FULL-VAULT": { unit_amount_cents: 4800000, billing_mode: "payment", interval: null, name: "Maison Zoe Complete 9-Assembly Modular Human Anatomy & Couture Vault (DMLS + Master CAD)" },
-  "MZ-HAND-DMANUS5-TI": { unit_amount_cents: 1850000, billing_mode: "payment", interval: null, name: "Maison Zoe Modular Forearm & 5-Fingered D'Manus-5 Titanium Hand (MZ-A4)" },
-  "MZ-CORSET-SPINE-TI": { unit_amount_cents: 1450000, billing_mode: "payment", interval: null, name: "Maison Zoe Modular 12-Rib Ti-6Al-4V Vertebral Spine Corset (MZ-01 / MZ-A2)" },
-  "MZ-CHASSIS-ZONE-TI": { unit_amount_cents: 1250000, billing_mode: "payment", interval: null, name: "Maison Zoe 1:1 Modular Anatomical Zone (MZ-A1 Cranium, MZ-A3 Pelvis, or MZ-A5 Limb)" },
-  "MZ-COLLAR-CUFF-DUO": { unit_amount_cents: 480000, billing_mode: "payment", interval: null, name: "Maison Zoe 4D Auxetic Honeycomb Collar & Kinetic Titanium Wrist Cuff (MZ-02 & MZ-03)" },
-  "MZ-RING-SPLIT-TI": { unit_amount_cents: 145000, billing_mode: "payment", interval: null, name: "Maison Zoe Architectural Titanium Split Ring (MZ-04 \u00b7 US 4-13 Parametric)" },
-  "ZOE-MOBILE-STORE": { unit_amount_cents: 29500, billing_mode: "payment", interval: null, name: "Zoe Sovereign Mobile Suite (Android & Apple Signed Enterprise Edition)" },
-  "CRYP-LAB-SOLO": { unit_amount_cents: 125000, billing_mode: "payment", interval: null, name: "Applied Cryptanalysis & CNSA 2.0 Lab Kit (Principal Researcher Seat)" },
-  "CRYP-LAB-TEAM": { unit_amount_cents: 950000, billing_mode: "payment", interval: null, name: "Applied Cryptanalysis & CNSA 2.0 Lab Kit (Enterprise / University Cohort, 30 Seats)" },
-  "ABLATION-PRO-ANNUAL": { unit_amount_cents: 240000, billing_mode: "subscription", interval: "year", name: "Ablation x Zoe Pro / Principal Reverse Engineer (Annual)" },
-  "ABLATION-PRO-PERP": { unit_amount_cents: 490000, billing_mode: "payment", interval: null, name: "Ablation x Zoe Pro Perpetual Commercial Dual-License (+ 1 Yr Updates)" },
-  "ABLATION-TEAM-SEAT": { unit_amount_cents: 1250000, billing_mode: "subscription", interval: "year", name: "Ablation x Zoe Air-Gapped Defense & Firmware Team Seat (Annual)" },
-  "ABLATION-ENT-CEROTTO": { unit_amount_cents: 2800000, billing_mode: "subscription", interval: "year", name: "Ablation Enterprise + Cerotto v0.6.0 C11 Forensics Suite (Annual)" },
-  "CRYPTOGATE-TEAM-MO": { unit_amount_cents: 150000, billing_mode: "subscription", interval: "month", name: "NuClide CryptoGate Commercial CI/CD License (Unlimited Internal Repos)" },
-  "CRYPTOGATE-ENT-YR": { unit_amount_cents: 2400000, billing_mode: "subscription", interval: "year", name: "NuClide CryptoGate Sovereign Air-Gapped Enterprise License (Annual)" },
-  "AUDIT-72H-STARTUP": { unit_amount_cents: 1500000, billing_mode: "payment", interval: null, name: "72-Hour Air-Gapped Crypto & CNSA 2.0 Readiness Audit (Single Codebase)" },
-  "AUDIT-72H-ENTERPRISE": { unit_amount_cents: 4500000, billing_mode: "payment", interval: null, name: "72-Hour Air-Gapped Multi-Repo & Defense CBOM Cryptographic Audit" },
-  "COLLECTOR-DIGITAL-PACK": { unit_amount_cents: 19500, billing_mode: "payment", interval: null, name: "9-Sisters Archival 300-DPI Vector Master & Studio Plate Portfolio" },
-  "COLLECTOR-BUTTON-125": { unit_amount_cents: 8500, billing_mode: "payment", interval: null, name: "Numbered Zoe 1.25\" Ruby GEM Atelier Pin" },
-  "COLLECTOR-STICKER-3IN": { unit_amount_cents: 9500, billing_mode: "payment", interval: null, name: "Zoe 3\" Ruby GEM Archival Matte Emblem" },
-  "COLLECTOR-SHEET-4X6": { unit_amount_cents: 16500, billing_mode: "payment", interval: null, name: "9-Sisters 4\"x6\" Complete Signet Folio Sheet" },
-  "COLLECTOR-STICKER-PACK": { unit_amount_cents: 29500, billing_mode: "payment", interval: null, name: "9-Sisters Signet & Pin Collector Set" },
-  "PATCH-BAUHAUS-1984": { unit_amount_cents: 24000, billing_mode: "payment", interval: null, name: "1984 Bauhaus GEM 3.5\" Numbered Woven Atelier Crest" },
-  "PATCH-SKYWARD-KITE": { unit_amount_cents: 24000, billing_mode: "payment", interval: null, name: "Skyward GEM Kite 3.5\" Numbered Woven Atelier Crest" },
-  "PATCH-NEUROGARDEN-ROSE": { unit_amount_cents: 24000, billing_mode: "payment", interval: null, name: "Neurogarden Rose & GEM 3.5\" Numbered Woven Atelier Crest" },
-  "COLLECTOR-FULL-BOX": { unit_amount_cents: 89000, billing_mode: "payment", interval: null, name: "The 9-Sisters Numbered Presentation Coffret (Complete Collector Box)" }
+  "PATCH-BAUHAUS-1984": { unit_amount_cents: 2500, billing_mode: "payment", interval: null, name: "1984 Bauhaus GEM 3.5\" Woven Atelier Patronage Patch" },
+  "PATCH-SKYWARD-KITE": { unit_amount_cents: 2500, billing_mode: "payment", interval: null, name: "Skyward GEM Kite 3.5\" Woven Atelier Patronage Patch" },
+  "PATCH-NEUROGARDEN-ROSE": { unit_amount_cents: 2500, billing_mode: "payment", interval: null, name: "Neurogarden Rose & GEM 3.5\" Woven Atelier Patronage Patch" },
+  "PATCH-ATELIER-TRIO": { unit_amount_cents: 6500, billing_mode: "payment", interval: null, name: "Complete 3-Patch Woven Atelier Patronage Set (Bauhaus + Skyward + Neurogarden)" }
 }));
 
 function getAllowedOrigin(env) {

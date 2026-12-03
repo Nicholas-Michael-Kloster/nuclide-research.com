@@ -86,7 +86,7 @@ test("OPTIONS preflight returns CORS headers scoped to ALLOWED_ORIGIN", async ()
   );
 });
 
-test("GET /api/health returns 200 with catalog SKU count", async () => {
+test("GET /api/health returns 200 with 4 Woven Patch patronage SKUs", async () => {
   const worker = await loadWorker();
   const res = await worker.fetch(
     new Request("https://worker.nuclide-research.com/api/health", {
@@ -98,10 +98,10 @@ test("GET /api/health returns 200 with catalog SKU count", async () => {
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.ok, true);
-  assert.ok(Number.isInteger(body.skus) && body.skus >= 20, `Expected >=20 paid SKUs, got ${body.skus}`);
+  assert.equal(body.skus, 4, `Expected exactly 4 Woven Patch patronage SKUs, got ${body.skus}`);
 });
 
-test("POST /api/checkout/session rejects invalid SKUs, quantities, $0 open core, mixed cadences, untrusted URLs, and missing key", async () => {
+test("POST /api/checkout/session rejects invalid SKUs, quantities, free software/CAD SKUs, untrusted URLs, and missing key", async () => {
   const worker = await loadWorker();
   const baseHeaders = {
     "Content-Type": "application/json",
@@ -125,56 +125,44 @@ test("POST /api/checkout/session rejects invalid SKUs, quantities, $0 open core,
     {
       name: "zero quantity",
       env: makeMockEnv(),
-      payload: { items: [{ sku: "ZOE-MOBILE-STORE", qty: 0 }], return_url: validReturn },
+      payload: { items: [{ sku: "PATCH-BAUHAUS-1984", qty: 0 }], return_url: validReturn },
       expectedStatus: 400
     },
     {
       name: "negative quantity",
       env: makeMockEnv(),
-      payload: { items: [{ sku: "ZOE-MOBILE-STORE", qty: -1 }], return_url: validReturn },
+      payload: { items: [{ sku: "PATCH-BAUHAUS-1984", qty: -1 }], return_url: validReturn },
       expectedStatus: 400
     },
     {
       name: "excessive quantity (>99)",
       env: makeMockEnv(),
-      payload: { items: [{ sku: "ZOE-MOBILE-STORE", qty: 100 }], return_url: validReturn },
+      payload: { items: [{ sku: "PATCH-BAUHAUS-1984", qty: 100 }], return_url: validReturn },
       expectedStatus: 400
     },
     {
-      name: "$0 ZOE-OPEN-CORE SKU",
+      name: "free ZOE-OPEN-CORE SKU",
       env: makeMockEnv(),
       payload: { items: [{ sku: "ZOE-OPEN-CORE", qty: 1 }], return_url: validReturn },
       expectedStatus: 400
     },
     {
-      name: "mixed payment and subscription",
+      name: "free ZOE-MOBILE-STORE software SKU must never be charged",
       env: makeMockEnv(),
-      payload: {
-        items: [
-          { sku: "ZOE-MOBILE-STORE", qty: 1 },
-          { sku: "ABLATION-PRO-ANNUAL", qty: 1 }
-        ],
-        return_url: validReturn
-      },
+      payload: { items: [{ sku: "ZOE-MOBILE-STORE", qty: 1 }], return_url: validReturn },
       expectedStatus: 400
     },
     {
-      name: "mixed month and year subscription cadence",
+      name: "free MZ-ANATOMY-FULL-VAULT CAD SKU must never be charged",
       env: makeMockEnv(),
-      payload: {
-        items: [
-          { sku: "CRYPTOGATE-TEAM-MO", qty: 1 },
-          { sku: "ABLATION-PRO-ANNUAL", qty: 1 }
-        ],
-        return_url: validReturn
-      },
+      payload: { items: [{ sku: "MZ-ANATOMY-FULL-VAULT", qty: 1 }], return_url: validReturn },
       expectedStatus: 400
     },
     {
       name: "untrusted return_url origin",
       env: makeMockEnv(),
       payload: {
-        items: [{ sku: "ZOE-MOBILE-STORE", qty: 1 }],
+        items: [{ sku: "PATCH-BAUHAUS-1984", qty: 1 }],
         return_url: "https://evil.example.com/phish"
       },
       expectedStatus: 400
@@ -183,7 +171,7 @@ test("POST /api/checkout/session rejects invalid SKUs, quantities, $0 open core,
       name: "missing STRIPE_SECRET_KEY",
       env: makeMockEnv({ STRIPE_SECRET_KEY: "" }),
       payload: {
-        items: [{ sku: "ZOE-MOBILE-STORE", qty: 1 }],
+        items: [{ sku: "PATCH-BAUHAUS-1984", qty: 1 }],
         return_url: validReturn
       },
       expectedStatus: 503
@@ -212,10 +200,10 @@ test("POST /api/checkout/session rejects invalid SKUs, quantities, $0 open core,
   );
 });
 
-test("POST /api/checkout/session supports embedded mode, hosted mode, subscriptions, and ignores client price tampering", async () => {
+test("POST /api/checkout/session supports embedded mode, hosted mode, multi-patch carts, and ignores client price tampering", async () => {
   const worker = await loadWorker();
 
-  // 1. Embedded mode + client price tampering check
+  // 1. Embedded mode + client price tampering check on Woven Patch SKU
   let capturedForm = null;
   let capturedAuth = null;
   await withMockedFetch(
@@ -245,7 +233,7 @@ test("POST /api/checkout/session supports embedded mode, hosted mode, subscripti
             return_url: `${ALLOWED_ORIGIN}/shop/#checkout-return`,
             items: [
               {
-                sku: "CRYP-LAB-SOLO",
+                sku: "PATCH-BAUHAUS-1984",
                 qty: 2,
                 unit_price_cents: 1,
                 unit_amount: 1,
@@ -271,10 +259,10 @@ test("POST /api/checkout/session supports embedded mode, hosted mode, subscripti
   assert.equal(capturedForm.get("return_url"), `${ALLOWED_ORIGIN}/shop/#checkout-return`);
   assert.equal(capturedForm.has("success_url"), false);
   assert.equal(capturedForm.has("cancel_url"), false);
-  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "125000");
+  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "2500");
   assert.equal(capturedForm.get("line_items[0][quantity]"), "2");
 
-  // 2. Hosted mode
+  // 2. Hosted mode on 3-Patch Woven Atelier Set
   capturedForm = null;
   await withMockedFetch(
     async (_url, init) => {
@@ -299,7 +287,7 @@ test("POST /api/checkout/session supports embedded mode, hosted mode, subscripti
             ui_mode: "hosted",
             success_url: `${ALLOWED_ORIGIN}/shop/#success`,
             cancel_url: `${ALLOWED_ORIGIN}/shop/#cancel`,
-            items: [{ sku: "ZOE-MOBILE-STORE", qty: 1 }]
+            items: [{ sku: "PATCH-ATELIER-TRIO", qty: 1 }]
           })
         }),
         makeMockEnv()
@@ -316,44 +304,7 @@ test("POST /api/checkout/session supports embedded mode, hosted mode, subscripti
   assert.equal(capturedForm.get("success_url"), `${ALLOWED_ORIGIN}/shop/#success`);
   assert.equal(capturedForm.get("cancel_url"), `${ALLOWED_ORIGIN}/shop/#cancel`);
   assert.equal(capturedForm.has("return_url"), false);
-  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "29500");
-
-  // 3. Subscription SKU
-  capturedForm = null;
-  await withMockedFetch(
-    async (_url, init) => {
-      capturedForm = new URLSearchParams(init.body);
-      return new Response(
-        JSON.stringify({
-          id: "cs_test_sub_003",
-          client_secret: "cs_test_sub_client_003"
-        }),
-        { status: 200, headers: { "Content-Type": "application/json" } }
-      );
-    },
-    async () => {
-      const res = await worker.fetch(
-        new Request("https://worker.nuclide-research.com/api/checkout/session", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Origin: ALLOWED_ORIGIN
-          },
-          body: JSON.stringify({
-            ui_mode: "embedded",
-            return_url: `${ALLOWED_ORIGIN}/shop/#checkout-return`,
-            items: [{ sku: "CRYPTOGATE-TEAM-MO", qty: 1 }]
-          })
-        }),
-        makeMockEnv()
-      );
-      assert.equal(res.status, 200);
-    }
-  );
-
-  assert.equal(capturedForm.get("mode"), "subscription");
-  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "150000");
-  assert.equal(capturedForm.get("line_items[0][price_data][recurring][interval]"), "month");
+  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "6500");
 });
 
 test("POST /api/webhooks/stripe validates HMAC-SHA-256 without Origin, handles multi-v1=, and rejects tampering/stale/missing sigs", async () => {

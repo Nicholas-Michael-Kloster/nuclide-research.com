@@ -52,6 +52,24 @@
     });
   });
 
+  // Oris-15 canonical placement interactive filter
+  const orisBtns = Array.from(document.querySelectorAll(".oris-filter-btn"));
+  const orisCards = Array.from(document.querySelectorAll(".oris-site-card[data-oris-cat]"));
+  orisBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cat = btn.getAttribute("data-oris-filter") || "all";
+      orisBtns.forEach(b => {
+        const a = b === btn;
+        b.classList.toggle("is-active", a);
+        b.setAttribute("aria-selected", a ? "true" : "false");
+      });
+      orisCards.forEach(card => {
+        const tags = (card.getAttribute("data-oris-cat") || "").split(/\s+/);
+        card.classList.toggle("is-hidden", !(cat === "all" || tags.includes(cat)));
+      });
+    });
+  });
+
   // Stark museum zoom lightbox
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
@@ -83,38 +101,19 @@
     if (e.key === "Escape" && lb && !lb.hidden) closeLightbox();
   });
 
-  // =========================================================================
-  // LIVE ZERO-CDN WEBGL2 SCULPTOR ANATOMY & INTERLOCKING WEARABLE INSPECTOR
-  // =========================================================================
-
-  const COUTURE_SKUS = {
-    "MZ-ANATOMY-FULL-VAULT": { sku: "MZ-ANATOMY-FULL-VAULT", name: "Maison Zoe Complete 11-Assembly Sculpted Human Anatomy & Interlocking Couture Vault (DMLS + Master CAD)", category: "couture", unit_price_cents: 4800000, cadence: "bespoke commission + commercial CAD license", thumb: "./assets/plates/zoe-anatomia-photoreal-portrait.jpg" },
-    "MZ-HAND-DMANUS5-TI":    { sku: "MZ-HAND-DMANUS5-TI", name: "Maison Zoe Sculpted 5-Fingered Hand & Interlocking Stabilizer Ring Parure (MZ-A4)", category: "couture", unit_price_cents: 1850000, cadence: "numbered titanium commission + licensed CAD", thumb: "./assets/plates/couture-look-03-artisanal-objects.jpg" },
-    "MZ-CORSET-SPINE-TI":    { sku: "MZ-CORSET-SPINE-TI", name: "Maison Zoe Sculpted Hourglass Core & Interlocking 12-Rib Spine Corset (MZ-01 / MZ-05)", category: "couture", unit_price_cents: 1450000, cadence: "numbered haute-couture piece + licensed CAD", thumb: "./assets/plates/couture-look-01-titanium-corset.jpg" },
-    "MZ-CHASSIS-ZONE-TI":    { sku: "MZ-CHASSIS-ZONE-TI", name: "Maison Zoe 1:1 Sculpted Anatomical Zone + Interlocking Wearable (MZ-A1, MZ-A3, MZ-A5, MZ-06)", category: "couture", unit_price_cents: 1250000, cadence: "per 1:1 sculpted titanium zone + licensed CAD", thumb: "./assets/plates/couture-look-04-tensegrity-cape.jpg" },
-    "MZ-COLLAR-CUFF-DUO":    { sku: "MZ-COLLAR-CUFF-DUO", name: "Maison Zoe 2-Tier 4D Auxetic Collar & Sculpted Kinetic Calibration Cuff (MZ-02 & MZ-03)", category: "couture", unit_price_cents: 480000, cadence: "paired wearable edition + licensed CAD", thumb: "./assets/plates/couture-look-05-kinetic-wrist.jpg" },
-    "MZ-RING-SPLIT-TI":      { sku: "MZ-RING-SPLIT-TI", name: "Maison Zoe Articulated Phalanx Stabilizer & Hall-Flux Calibration Ring (MZ-04 · US 4-13)", category: "couture", unit_price_cents: 145000, cadence: "numbered titanium/gold jewelry + licensed CAD", thumb: "./assets/plates/couture-look-03-artisanal-objects.jpg" }
-  };
-
-  function acquireCoutureSku(skuCode) {
-    const meta = COUTURE_SKUS[skuCode];
-    if (!meta) { window.location.href = "../shop/index.html#catalog"; return; }
-    try {
-      const raw = localStorage.getItem("nuclide_shop_cart_v1");
-      const parsed = raw ? JSON.parse(raw) : [];
-      const list = Array.isArray(parsed) ? parsed : [];
-      const found = list.find(x => x && x.sku === skuCode);
-      if (found) { found.qty = Math.min(99, (Number(found.qty) || 1) + 1); }
-      else { list.push({ ...meta, qty: 1 }); }
-      localStorage.setItem("nuclide_shop_cart_v1", JSON.stringify(list));
-    } catch (_) {}
-    window.location.href = "../shop/index.html#checkout";
-  }
-
-  document.querySelectorAll(".couture-buy-btn").forEach(btn => {
-    btn.addEventListener("click", () => acquireCoutureSku(btn.getAttribute("data-buy-sku")));
+  // Jump-to-piece triggers on editorial spreads
+  document.querySelectorAll("[data-inspect-piece]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-inspect-piece");
+      if (key) selectPiece(key);
+      const vault = document.getElementById("printable-vault");
+      if (vault) vault.scrollIntoView({ behavior: "smooth" });
+    });
   });
 
+  // =========================================================================
+  // LIVE ZERO-CDN WEBGL2 SCULPTOR ANATOMY & SMART-GLASSES WEARABLE INSPECTOR
+  // =========================================================================
   const PIECES = {
     full_anatomy: {
       code: "MZ-A0-ANATOMY-FULL · 01 ZOE · SCULPTED BODY + FULL PARURE",
@@ -128,10 +127,38 @@
       mass: "3,810.49 g Ti-6Al-4V · 868.76 g PA12 (860.16 cm3)",
       process: "DMLS Ti-6Al-4V Grade 23 + Champagne-Gold PVD Interlocking Parure",
       bom: "Captive M3 / Torx T5 bayonets + N52 Hall-flux & IMU calibration fiducials",
-      price: "$48,000", terms: "Complete 11-Assembly Sculptor Vault + Master .STL/.3MF/.SCAD License", sku: "MZ-ANATOMY-FULL-VAULT", base: "./downloads/maison_zoe_full_human_anatomy",
-      dist: 0.78,
-      pitch: 0.10,
-      yaw: 0.24,
+      base: "./downloads/maison_zoe_full_human_anatomy",
+      dist: 0.78, pitch: 0.10, yaw: 0.24,
+    },
+    oris_piercings: {
+      code: "MZ-07-ORIS-PIERCINGS · 12 LUMEN & SAGE · META / SPECS SMART-GLASSES SUITE",
+      title: "Oris-15 Smart-Glasses Lip Piercing & Speech-Motor Suite",
+      desc: "Battery-free 16G/14G ASTM F136 implant-grade titanium flat-back comfort labrets, curved vertical-labret barbell, and non-pierced U-spring Dahlia magnetic clips mounted on Zoe's sculpted lower face beneath a Meta/SPECS sensor-bridge reference frame. Supports all 15 canonical perioral placements for L2 language pronunciation coaching and speech-motor symmetry biofeedback.",
+      repairTool: "0 MW ON-LIP · 90 HZ OPTICAL + 200 HZ MAGNETOMETER",
+      swapTime: "BEZEL SWAP < 10 S",
+      repairDetail: "Click 'Undock Wearables' to float every labret post, comfort disc, curved barbell, and magnetic commissure clip along its exact labial normal; includes swap-in 0.4g / 1.2g / 2.0g progressive myofunctional tops.",
+      audit: "Watertight 2-Manifold · 0 open edges · 26,952 tris (20,464B + 6,488W)",
+      bbox: "116.00 x 80.76 x 115.90 mm (16G 1.2 mm & 14G 1.6 mm ISO posts)",
+      mass: "240.96 g PA12 Stand · 0.38 - 1.20 g Per ASTM F136 Ti/Gold Stud",
+      process: "CNC / DMLS ASTM F136 Ti-6Al-4V ELI (Ra <= 0.15 um) + 18k Gold PVD Crowns",
+      bom: "Hermetically laser-welded 2.0x1.0 mm N52 micro-dipoles + 6-facet retro-IR bezels + 2 magnetic clips",
+      base: "./downloads/maison_zoe_oris_lip_piercing_suite",
+      dist: 0.23, pitch: 0.08, yaw: 0.16,
+    },
+    auris_earrings: {
+      code: "MZ-08-AURIS-EARRINGS · 13 LUMEN & ELIZA · HEARING & LIVE TRANSLATION",
+      title: "Auris Couture Hearing-Assist & Translation Earrings (Pair)",
+      desc: "Matched Left + Right pair of featherweight (4.6 g) behind-the-ear Ti-6Al-4V helix-to-mastoid bone-conduction saddles and open-concha waveguides paired with 18k Champagne-Gold 7-louver endfire dual-MEMS beamforming chandeliers. Syncs via BLE 5.3 LE Audio (LC3 / Auracast) with Meta Glasses and Snap SPECS for hard-of-hearing clarity and < 22 ms whispered translation.",
+      repairTool: "ZERO EARLOBE TUG · BLE 5.3 LE AUDIO / AURACAST",
+      swapTime: "CHANDELIER SWAP < 30 S",
+      repairDetail: "78% of mass rests gently behind the ear on the mastoid conduction saddle while keeping the ear canal 100% open; bilateral micro-haptics tap left or right to indicate speaker direction.",
+      audit: "Watertight 2-Manifold · 0 open edges · 9,536 tris (2,112B + 7,424W)",
+      bbox: "73.60 x 36.78 x 66.93 mm (Matched Left + Right Pair · 4.6 g / ear)",
+      mass: "38.47 g Full Solid Ti Pair · 4.60 g Hollowed Wearable Shell / Ear",
+      process: "DMLS Ti-6Al-4V Mastoid Saddles + 18k Champagne-Gold PVD Acoustic Louvers",
+      bom: "4x digital PDM MEMS mics (18 mm endfire) + mastoid transducers + BLE LE Audio LC3 SoC",
+      base: "./downloads/maison_zoe_auris_translation_earrings",
+      dist: 0.145, pitch: 0.16, yaw: 0.52,
     },
     arm_hand: {
       code: "MZ-A4-ARM-HAND · 05 TETRA & GEMMA · PRINTABLE HAND + STABILIZER RINGS",
@@ -145,10 +172,8 @@
       mass: "1,842.33 g Ti-6Al-4V · 420.04 g PA12 (415.88 cm3)",
       process: "DMLS Ti-6Al-4V Hand + Burnished Champagne-Gold PVD Stabilizer Rings",
       bom: "4x Interlocking Hall-flux calibration rings + 5-bearing kinetic wrist cuff + 37.5 mm bayonet plinth",
-      price: "$18,500", terms: "1:1 Sculpted Hand + 4 Stabilizer Rings + Multi-Object .3MF/.STL", sku: "MZ-HAND-DMANUS5-TI", base: "./downloads/maison_zoe_arm_dmanus5_module",
-      dist: 0.50,
-      pitch: 0.14,
-      yaw: 0.22,
+      base: "./downloads/maison_zoe_arm_dmanus5_module",
+      dist: 0.50, pitch: 0.14, yaw: 0.22,
     },
     corset: {
       code: "MZ-01-CORSET · 03 TOSI · WEARABLE HOURGLASS SHELL + 12 RIBS",
@@ -162,10 +187,8 @@
       mass: "542.40 g SLS PA12 Liner + Exoskeleton · 2,379.06 g Full Ti (537.03 cm3)",
       process: "DMLS Ti-6Al-4V Exoskeleton + Breathable SLS TPU-90A / PA12 Liner Shell",
       bom: "12x M3 Torx T5 sternal rib screws + 7x MR63ZZ ceramic butterfly spine hinges",
-      price: "$14,500", terms: "Numbered DMLS Ti-6Al-4V Corset + Multi-Object .3MF/.STL/.SCAD", sku: "MZ-CORSET-SPINE-TI", base: "./downloads/maison_zoe_titanium_spine_corset",
-      dist: 0.58,
-      pitch: 0.16,
-      yaw: 0.28,
+      base: "./downloads/maison_zoe_titanium_spine_corset",
+      dist: 0.58, pitch: 0.16, yaw: 0.28,
     },
     cranium: {
       code: "MZ-A1-CRANIUM · 02 GEMMA · PORTRAIT BUST + CERVICAL COLLAR",
@@ -179,10 +202,8 @@
       mass: "2,311.48 g SLS PA12 · 10,138.46 g Solid Ti-6Al-4V (2,288.59 cm3)",
       process: "DMLS Ti-6Al-4V / Gyroid-Infill SLS + Champagne-Gold Calibration Collar",
       bom: "Bayonet pedestal + cervical collar + clavicle wings + crown IMU tiara",
-      price: "$12,500", terms: "1:1 Portrait Bust & Cervical Collar + Licensed .STL/.3MF", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_cranial_cervical_module",
-      dist: 0.54,
-      pitch: 0.12,
-      yaw: 0.22,
+      base: "./downloads/maison_zoe_cranial_cervical_module",
+      dist: 0.54, pitch: 0.12, yaw: 0.22,
     },
     pelvis: {
       code: "MZ-A3-PELVIS · 04 MONO · WEARABLE PELVIC SHELL + ILIAC GIRDLE",
@@ -196,10 +217,8 @@
       mass: "421.70 g SLS PA12 · 1,849.65 g Ti-6Al-4V (417.53 cm3)",
       process: "DMLS Ti-6Al-4V Grade 23 + Champagne-Gold Iliac Couture Arches",
       bom: "2x 6804 hybrid ceramic hip-axis rings + 8 captive M3 Torx screws",
-      price: "$12,500", terms: "1:1 Wearable Pelvic Girdle + Licensed Multi-Object .3MF/.STL", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_pelvic_girdle_module",
-      dist: 0.56,
-      pitch: 0.20,
-      yaw: 0.28,
+      base: "./downloads/maison_zoe_pelvic_girdle_module",
+      dist: 0.56, pitch: 0.20, yaw: 0.28,
     },
     leg_foot: {
       code: "MZ-A5-LEG-FOOT · 06 ELIZA · SCULPTED LIMB + MALLEOLAR CUFF",
@@ -213,10 +232,8 @@
       mass: "1,636.79 g SLS PA12 · 7,179.17 g Solid Ti-6Al-4V (1,620.58 cm3)",
       process: "DMLS Ti-6Al-4V / Gyroid SLS + Champagne-Gold Malleolar Stabilizer",
       bom: "Tibial bayonet flange + malleolar ankle cuff + 2 gait IMU medallions",
-      price: "$12,500", terms: "1:1 Sculpted Limb & Ankle Stabilizer + Licensed .STL/.3MF", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_lower_limb_foot_module",
-      dist: 0.62,
-      pitch: 0.16,
-      yaw: 0.42,
+      base: "./downloads/maison_zoe_lower_limb_foot_module",
+      dist: 0.62, pitch: 0.16, yaw: 0.42,
     },
     collar: {
       code: "MZ-02-COLLAR · 07 SAGE · 2-TIER SADDLE 4D AUXETIC (-22 DEG)",
@@ -230,10 +247,8 @@
       mass: "53.12 g SLS TPU-90A · 199.41 g Ti-6Al-4V (45.01 cm3)",
       process: "SLS TPU-90A 4D Auxetic Lattice + DMLS Ti/Gold Calibration Clasps",
       bom: "4x N52 4x2 mm neodymium clasp & fiducial magnets in removable pods",
-      price: "$4,800", terms: "Paired MZ-02 Collar & MZ-03 Cuff Duo + Licensed CAD", sku: "MZ-COLLAR-CUFF-DUO", base: "./downloads/maison_zoe_4d_auxetic_collar",
-      dist: 0.34,
-      pitch: 0.42,
-      yaw: 0.25,
+      base: "./downloads/maison_zoe_4d_auxetic_collar",
+      dist: 0.34, pitch: 0.42, yaw: 0.25,
     },
     cuff: {
       code: "MZ-03-CUFF · 08 FLORA · WRIST SADDLE + 5-BEARING BRIDGE",
@@ -247,10 +262,8 @@
       mass: "92.33 g Ti-6Al-4V · 21.05 g PA12 (20.84 cm3)",
       process: "DMLS Ti-6Al-4V Saddle Frame + Champagne-Gold PVD Horology Bridge",
       bom: "5x MR52ZZ hybrid ceramic bearings (2x5x2.5 mm) + 0.6 mm tungsten cables",
-      price: "$4,800", terms: "Paired MZ-03 Cuff & MZ-02 Collar Duo + Licensed CAD", sku: "MZ-COLLAR-CUFF-DUO", base: "./downloads/maison_zoe_kinetic_cuff",
-      dist: 0.17,
-      pitch: 0.34,
-      yaw: 0.22,
+      base: "./downloads/maison_zoe_kinetic_cuff",
+      dist: 0.17, pitch: 0.34, yaw: 0.22,
     },
     ring: {
       code: "MZ-04-RING · 09 LUMEN · PHALANX STABILIZER & HALL-FLUX RING",
@@ -264,10 +277,8 @@
       mass: "6.31 g Ti-6Al-4V/Gold · 1.44 g PA12 (1.42 cm3)",
       process: "DMLS Ti-6Al-4V Cradle + 18k Champagne-Gold PVD or Cast Platinum Crown",
       bom: "Twin comfort phalanx bands + X-stabilizer bridge + 2x N52 Hall-flux bezels",
-      price: "$1,450", terms: "Numbered Ti/Gold Stabilizer Ring + Parametric US 4-13 CAD", sku: "MZ-RING-SPLIT-TI", base: "./downloads/maison_zoe_split_ring",
-      dist: 0.062,
-      pitch: 0.36,
-      yaw: 0.26,
+      base: "./downloads/maison_zoe_split_ring",
+      dist: 0.062, pitch: 0.36, yaw: 0.26,
     },
     spinal_harness: {
       code: "MZ-05-SPINAL-HARNESS · 10 TETRA & ZOE · BUTTERFLY SPINE + SCAPULAR SADDLES",
@@ -281,10 +292,8 @@
       mass: "619.65 g Ti-6Al-4V · 141.27 g PA12 (139.88 cm3)",
       process: "DMLS Ti-6Al-4V Butterfly Spine + Champagne-Gold Scapular Saddles",
       bom: "11x MR63ZZ ceramic bearings + 8x tungsten cables + 6 Torx T5 cape bosses",
-      price: "$14,500", terms: "Numbered DMLS Exoskeleton + Multi-Object .3MF/.STL/.SCAD", sku: "MZ-CORSET-SPINE-TI", base: "./downloads/maison_zoe_dorsal_spinal_harness",
-      dist: 0.62,
-      pitch: 0.16,
-      yaw: 2.75,
+      base: "./downloads/maison_zoe_dorsal_spinal_harness",
+      dist: 0.62, pitch: 0.16, yaw: 2.75,
     },
     cervical_yoke: {
       code: "MZ-06-CERVICAL-YOKE · 11 GEMMA & ZOE · CONFORMAL CLAVICLE YOKE",
@@ -298,14 +307,11 @@
       mass: "394.01 g Ti-6Al-4V · 89.83 g PA12 (88.94 cm3)",
       process: "DMLS Ti-6Al-4V Neck Saddle + Champagne-Gold Clavicle Wings",
       bom: "4x recessed M3 Torx T5 sternal clasps + bilateral acromial drape rings",
-      price: "$12,500", terms: "1:1 Sculpted Clavicle Yoke + Licensed .STL/.3MF/.SCAD/.OBJ", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_cervical_clavicle_yoke",
-      dist: 0.58,
-      pitch: 0.28,
-      yaw: 0.20,
+      base: "./downloads/maison_zoe_cervical_clavicle_yoke",
+      dist: 0.58, pitch: 0.28, yaw: 0.20,
     },
   };
 
-  // Dual-material pairings: [Body Chassis, Interlocking Couture Wearable]
   const FINISHES = {
     titanium: {
       base: [0.68, 0.70, 0.74], f0: [0.78, 0.80, 0.85], rough: 0.29, metal: 0.88,
@@ -330,7 +336,7 @@
   if (!canvas) return;
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, depth: true, preserveDrawingBuffer: true });
   if (!gl) {
-    if (statusEl) statusEl.textContent = "WebGL2 unavailable - licensed STL/3MF acquisition active";
+    if (statusEl) statusEl.textContent = "WebGL2 unavailable - free direct CAD downloads active below";
     return;
   }
 
@@ -404,7 +410,6 @@
     vec3 V = normalize(uCam - vPos);
     float ndv = max(dot(N, V), 0.001);
 
-    // Blend Body Part (0.0), Hardware Fiducial/Plinth (0.5), and Couture Wearable (1.0)
     float isWear = smoothstep(0.62, 0.88, vRole);
     float isHard = smoothstep(0.22, 0.42, vRole) * (1.0 - isWear);
 
@@ -540,10 +545,28 @@
 
   const meshCache = {};
   const st = {
-    key: "full_anatomy", finish: "titanium",
+    key: "oris_piercings", finish: "titanium",
     spot: 0, explode: 0, goalExplode: 0, undock: 0, goalUndock: 0, wire: 0,
-    autoSpin: true, yaw: 0.24, pitch: 0.10, dist: 0.78, dragging: false, lx: 0, ly: 0,
+    autoSpin: true, yaw: 0.16, pitch: 0.08, dist: 0.23, dragging: false, lx: 0, ly: 0,
   };
+
+  function updateDownloadLinks(base) {
+    const stem = base.split("/").pop();
+    const map = [
+      ["dl3mf", ".3mf"],
+      ["dlStl", ".stl"],
+      ["dlScad", ".scad"],
+      ["dlObj", ".obj"],
+      ["dlGlb", ".glb"],
+    ];
+    map.forEach(([id, ext]) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.href = base + ext;
+        el.setAttribute("download", stem + ext);
+      }
+    });
+  }
 
   async function selectPiece(key) {
     const p = PIECES[key];
@@ -568,13 +591,7 @@
     document.getElementById("pMass").textContent = p.mass;
     document.getElementById("pProcess").textContent = p.process;
     document.getElementById("pBom").textContent = p.bom;
-    document.getElementById("pPrice").textContent = p.price;
-    document.getElementById("pTerms").textContent = p.terms;
-    const acqBtn = document.getElementById("btnAcquirePiece");
-    if (acqBtn) {
-      acqBtn.setAttribute("data-buy-sku", p.sku);
-      acqBtn.textContent = "Acquire Edition (" + p.price + ") \u2192";
-    }
+    updateDownloadLinks(p.base);
 
     if (!meshCache[key]) {
       if (statusEl) statusEl.textContent = "Loading " + p.title + "...";
@@ -592,7 +609,7 @@
       gl.bindVertexArray(null);
       meshCache[key] = { vao, iCount: parsed.iCount, iType: parsed.iType };
     }
-    if (statusEl) statusEl.textContent = p.code + " · DUAL-METAL WEBGL2";
+    if (statusEl) statusEl.textContent = p.code + " · FREE OPEN CAD";
     window.__coutureCadReady = (window.__coutureCadReady || 0) + 1;
   }
 
@@ -609,8 +626,6 @@
   };
 
   document.querySelectorAll(".piece-tab").forEach(b => b.addEventListener("click", () => selectPiece(b.getAttribute("data-piece"))));
-  const mainBuyBtn = document.getElementById("btnAcquirePiece");
-  if (mainBuyBtn) mainBuyBtn.addEventListener("click", () => acquireCoutureSku(mainBuyBtn.getAttribute("data-buy-sku")));
   document.querySelectorAll(".finish-btn").forEach(b => b.addEventListener("click", () => {
     st.finish = b.getAttribute("data-finish") || "titanium";
     document.querySelectorAll(".finish-btn").forEach(x => x.classList.toggle("is-active", x === b));
@@ -648,7 +663,7 @@
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (!st.dragging && st.autoSpin) st.yaw += dt * 0.26;
+    if (!st.dragging && st.autoSpin) st.yaw += dt * 0.24;
     st.explode += (st.goalExplode - st.explode) * Math.min(1, dt * 7.5);
     st.undock += (st.goalUndock - st.undock) * Math.min(1, dt * 6.5);
 
@@ -694,7 +709,7 @@
   }
 
   selectPiece("full_anatomy").catch(err => {
-    if (statusEl) statusEl.textContent = "3D preview unavailable - licensed STL/3MF acquisition active";
+    if (statusEl) statusEl.textContent = "3D preview unavailable - direct free CAD downloads active";
     console.error(err);
   });
   requestAnimationFrame(frame);

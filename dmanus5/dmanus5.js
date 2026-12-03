@@ -2,16 +2,6 @@
   "use strict";
 
   const STORAGE_THEME_KEY = "maison_zoe_dmanus5_edition";
-  const CART_KEY = "nuclide_shop_cart_v1";
-
-  const DMANUS5_CART_ITEM = {
-    sku: "MZ-HAND-DMANUS5-TI",
-    name: "Maison Zoe Modular Forearm & 5-Fingered D'Manus-5 Titanium Hand (MZ-A4)",
-    category: "couture",
-    unit_price_cents: 1850000,
-    cadence: "numbered titanium commission + licensed CAD",
-    thumb: "./assets/plates/couture-look-02-dmanus-gauntlet.jpg"
-  };
 
   // Grounded RK4 (dt = 1.0 ms) Telemetry & 16-DoF Cradle Presets from dmanus5-report.json
   const FRUITS = {
@@ -173,26 +163,12 @@
   }
 
   // =========================================================================
-  // 1-CLICK COMMERCIAL ACQUISITION -> ../shop/index.html#checkout
+  // DIRECT FREE OPEN CAD ACCESS
   // =========================================================================
-  function acquireDmanus5Edition() {
-    try {
-      const raw = localStorage.getItem(CART_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      const list = Array.isArray(parsed) ? parsed : [];
-      const existing = list.find(item => item && item.sku === DMANUS5_CART_ITEM.sku);
-      if (existing) {
-        existing.qty = Math.min(99, (Number(existing.qty) || 1) + 1);
-      } else {
-        list.push({ ...DMANUS5_CART_ITEM, qty: 1 });
-      }
-      localStorage.setItem(CART_KEY, JSON.stringify(list));
-    } catch (_) {}
-    window.location.href = "../shop/index.html#checkout";
-  }
-
   document.querySelectorAll(".buy-dmanus5-btn").forEach(btn => {
-    btn.addEventListener("click", acquireDmanus5Edition);
+    btn.addEventListener("click", () => {
+      window.location.href = "../couture/index.html#printable-vault";
+    });
   });
 
   // =========================================================================

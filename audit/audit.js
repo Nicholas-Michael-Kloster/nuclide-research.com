@@ -7,11 +7,11 @@
   var AUDIT_TIERS = [
     {
       id: "free-open-core",
-      badge: "EVALUATION SANDBOX · GPL-3.0",
-      name: "Browser Crypto Lab & Evaluation Sandbox",
-      price: "Sandbox",
-      cadence: "interactive browser evaluation",
-      highlight: false,
+      badge: "FREE OPEN RELEASE · NO PRICE",
+      name: "Browser Crypto Lab & CryptoGate CLI",
+      price: "Free",
+      cadence: "100% free · zero cloud telemetry",
+      highlight: true,
       features: [
         "Pure Python 3.10+ stdlib nuclide-cryptogate CLI & GitHub Action (140/140 pytest, 0 strict mypy issues)",
         "NCG-001..NCG-015 scanner (incl. Secret-Prefix Hash MAC + SHA3-384/512, SHAKE256, KMAC256, BLAKE3, LMS, XMSS)",
@@ -21,64 +21,64 @@
       ],
       primary_label: "Open Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
-      secondary_label: "Sponsor Open Research",
+      secondary_label: "GitHub Sponsors",
       secondary_href: SPONSORS_URL
     },
     {
       id: "lab-kit",
-      badge: "HANDS-ON TRAINING · 8 LABS",
+      badge: "FREE EDUCATION · 8 LABS",
       name: "Applied Cryptanalysis & CNSA 2.0 Lab Kit",
-      price: "$1,250",
-      cadence: "single principal seat · $9,500 institutional cohort (30 seats)",
+      price: "Free",
+      cadence: "free for students, universities & security teams",
       highlight: false,
       features: [
         "8 structured labs: ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI",
         "Paired negative controls preventing false-positive bluffing",
         "Deterministic pure-stdlib lab_grader.py (8/8 offline check)",
         "SHA256SUMS.lab sealed workbook & reference solutions",
-        "University/Team syllabus license for cohorts up to 30 seats"
+        "Zero seat fees or paywalls; optional patronage via Woven Patches"
       ],
-      primary_label: "Acquire Lab Kit ($1,250)",
-      primary_href: "../shop/index.html#catalog",
-      secondary_label: "Request Lab Kit via Sponsors",
-      secondary_href: SPONSORS_URL
+      primary_label: "Launch Free Crypto Lab",
+      primary_href: "../crypto-lab/index.html",
+      secondary_label: "Woven Patch Patronage",
+      secondary_href: "../shop/index.html#patches"
     },
     {
       id: "commercial-license",
-      badge: "COMMERCIAL DUAL-LICENSE*",
-      name: "NuClide CryptoGate Commercial License",
-      price: "$1,500 / mo",
-      cadence: "unlimited internal CI/CD · $24,000 / yr air-gapped enterprise",
-      highlight: true,
+      badge: "FREE CI/CD AUTOMATION",
+      name: "NuClide CryptoGate CI/CD & CBOM",
+      price: "Free",
+      cadence: "unlimited repositories · SARIF 2.1.0 & CBOM",
+      highlight: false,
       features: [
-        "Removes GPL-3.0 disclosure obligation for proprietary CI/CD",
-        "Unlimited internal repositories, SARIF gates & CBOM exports",
-        "Air-gapped offline tarball + reproducible SHA-256 verification",
-        "Custom NCG CNSA 2.0 transition policy thresholds",
-        "Direct priority support channel via NuClide Research"
+        "100% free pure-stdlib CLI & GitHub Action with zero SaaS metering",
+        "Unlimited repositories, SARIF 2.1.0 gates & CycloneDX 1.5 CBOM exports",
+        "Air-gapped offline execution + reproducible SHA-256 verification",
+        "Configurable NCG CNSA 2.0 transition policy thresholds",
+        "Support independent development via Woven Patches or GitHub Sponsors"
       ],
-      primary_label: "Acquire Commercial License",
+      primary_label: "Explore Open Vault",
       primary_href: "../shop/index.html#catalog",
-      secondary_label: "Commercial License via Sponsors",
+      secondary_label: "GitHub Sponsors",
       secondary_href: SPONSORS_URL
     },
     {
       id: "readiness-audit",
-      badge: "72-HOUR TURNAROUND · AIR-GAPPED",
-      name: "72-Hour Air-Gapped Crypto & CNSA 2.0 Audit",
-      price: "$15,000",
-      cadence: "single codebase · $45,000 multi-repo & defense CBOM",
+      badge: "FREE SELF-SERVICE PLAYBOOK",
+      name: "72-Hour Air-Gapped CNSA 2.0 Playbook",
+      price: "Free",
+      cadence: "complete 0-24h / 24-48h / 48-72h guide",
       highlight: false,
       features: [
-        "72-hour offline cryptographic inventory & weak-primitive triage",
-        "Active zero-bluff proof-of-weakness with 0% bluffing",
-        "Full CycloneDX 1.5 CBOM + GitHub SARIF 2.1.0 artifact pack",
-        "Executive HTML/MD Scorecard with SHA-256 provenance seal",
-        "Prioritized 0-24h / 24-48h / 48-72h CNSA 2.0 remediation plan"
+        "Step-by-step 72-hour offline cryptographic inventory & weak-primitive triage",
+        "Active zero-bluff proof-of-weakness methodology with 0% bluffing",
+        "Full CycloneDX 1.5 CBOM + GitHub SARIF 2.1.0 artifact verification",
+        "Sample Executive Scorecard with SHA-256 provenance seal below",
+        "Prioritized 0-24h / 24-48h / 48-72h CNSA 2.0 remediation roadmap"
       ],
-      primary_label: "Commission 72h Audit ($15k-$45k)",
-      primary_href: "../shop/index.html#catalog",
-      secondary_label: "Fund / Retainer via Sponsors",
+      primary_label: "Inspect Sample Scorecard",
+      primary_href: "#scorecard",
+      secondary_label: "Support via GitHub Sponsors",
       secondary_href: SPONSORS_URL
     }
   ];

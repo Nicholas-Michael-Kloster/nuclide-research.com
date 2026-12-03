@@ -2691,3 +2691,80 @@ body[data-theme="nocturnal"] .folio-select {
   color: var(--ruby);
   background: var(--aura-tint);
 }
+
+/* ==========================================================================
+   APPLE + GOOGLE + IBM + HIGH-END FASHION ERGONOMIC REFINEMENT PASS
+   ========================================================================== */
+.topbar {
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+.open-manifesto-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 920px;
+  margin: 18px auto 22px;
+  text-align: left;
+}
+
+.open-manifesto-ribbon > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 13px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--bg-card-elev);
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 14px rgba(29, 19, 24, 0.04);
+}
+
+.open-manifesto-ribbon > span strong {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ruby);
+}
+
+.overview-card,
+.editorial-plate-card,
+.cap-card,
+.shop-card,
+.flagship-acq-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease;
+}
+
+.overview-card:hover,
+.editorial-plate-card:hover,
+.shop-card:hover,
+.flagship-acq-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgba(29, 19, 24, 0.11);
+}
+
+body[data-theme="nocturnal"] .overview-card:hover,
+body[data-theme="nocturnal"] .editorial-plate-card:hover,
+body[data-theme="nocturnal"] .shop-card:hover,
+body[data-theme="nocturnal"] .flagship-acq-card:hover {
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.56);
+}
+
+@media (max-width: 900px) {
+  .open-manifesto-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .open-manifesto-ribbon {
+    grid-template-columns: 1fr;
+  }
+}

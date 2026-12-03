@@ -1,6 +1,6 @@
 /* ==========================================================================
-   nuclide-research.com/support - Opt-In GitHub Sponsors Patronage Tiers
-   100% Vanilla JS | Strict CSP 'self' (Zero inline styles/handlers)
+   nuclide-research.com/support - Voluntary GitHub Sponsors & Patch Patronage
+   100% Vanilla JS | Strict CSP 'self' (Zero inline styles/handlers, No fixed prices)
    ========================================================================== */
 (function () {
   "use strict";
@@ -8,76 +8,76 @@
   var TIERS = {
     monthly: [
       {
-        price: "$250 / mo",
+        price: "Open Monthly",
         title: "Open-Science Supporter",
-        perk: "Supports Browser Crypto Lab, Zero-Knowledge Vault & 9-Sisters Atelier + Sponsors Wall credit & digital 9-Sisters emblem pack."
+        perk: "Choose any voluntary monthly contribution on GitHub Sponsors (0% fee) to sustain Browser Crypto Lab, Zero-Knowledge Vault & 9-Sisters Atelier."
       },
       {
-        price: "$500 / mo",
-        title: "Sticker Patron",
-        perk: "Funds domains, CI & archival storage. Opt-in gift (after 2 mos): 3\" Zoe Ruby GEM sticker + 4\"x6\" 9-Sisters sticker sheet."
+        price: "Wearable CAD Patron",
+        title: "Maison Zoe Open CAD Patron",
+        perk: "Sustains free multi-object .3MF/.STL/.SCAD releases across sculpted body parts, stabilizer rings, Oris-15 lip piercings & Auris earrings."
       },
       {
-        price: "$1,200 / mo",
-        title: "Zoe Woven Patch Patron",
-        perk: "Funds defensive verification suites & open-hardware prototyping. Opt-in gift: 1 custom 3.5\" woven Zoe patch (your choice of 3) + sticker."
+        price: "Woven Patch Patron",
+        title: "Zoe Woven Patch Supporter",
+        perk: "Funds open-hardware prototyping & speech/hearing assistive testing. Pairs with our merrowed-edge 3.5\" Woven Atelier Patches."
       },
       {
-        price: "$2,500 / mo",
-        title: "9-Sisters Collector Patron",
-        perk: "Sustains Desktop OS builds & mobile testing. Opt-in gift: Full Collector Pack (all 3 woven patches + 9-Sisters sheet + 1.25\" button, tracked US)."
+        price: "OS & Mobile Patron",
+        title: "Sovereign OS & Mobile Supporter",
+        perk: "Sustains Desktop UEFI OS builds, Android/Apple Fine-Press Folio releases, and local on-device Qwen2.5 / ML Kit verification."
       },
       {
-        price: "$5,000 / mo",
-        title: "Research Partner & Collector",
-        perk: "Funds local GPU compute & independent benchmarks. Full 9-Sisters Collector Pack + featured Sponsors Wall credit & priority updates."
+        price: "Defense & PQC Patron",
+        title: "Ablation & CryptoGate Supporter",
+        perk: "Sustains 37-ISA defensive reverse engineering, Kevlar MCP CDR firewall rules, and pure-stdlib CNSA 2.0 CBOM verifiers."
       },
       {
-        price: "$12,500 / mo",
-        title: "Research Lab & Tooling Sponsor",
-        perk: "Sustains full-time independent open science + dedicated security/Ablation tooling collaboration, quarterly briefings & Collector Pack."
+        price: "Lab Stewardship",
+        title: "Open Research Lab Sponsor",
+        perk: "Sustains full-time independent open science so every CAD package, research paper, and software tool stays 100% free for everyone."
       }
     ],
     onetime: [
       {
-        price: "$500",
-        title: "Open-Science Supporter",
-        perk: "Fuels offline verification suites & open research tools + opt-in Sponsors Wall credit & digital 9-Sisters wallpaper/emblem pack."
+        price: "Custom Donation",
+        title: "Any One-Time Contribution",
+        perk: "Donate any custom one-time amount on GitHub Sponsors with 0% platform fees to fuel open verification suites & public research tools."
       },
       {
-        price: "$1,500",
-        title: "9-Sisters Sticker & Button Pack",
-        perk: "Covers domains & mobile store maintenance. Opt-in gift: 3\" Zoe Ruby GEM sticker + 4\"x6\" 9-Sisters sheet + 1.25\" pinback button."
+        price: "1 Woven Patch",
+        title: "Single 3.5\" Woven Atelier Patch",
+        perk: "Support open science by picking up the 1984 Bauhaus GEM, Skyward GEM Kite, or Neurogarden Rose 3.5-inch merrowed-edge woven patch."
       },
       {
-        price: "$3,500",
-        title: "Zoe Woven Iron-On Patch",
-        perk: "Funds hardware test rigs & CAD parts. Opt-in gift: 1 custom 3.5\" woven Zoe patch (your choice of 3) + 3\" Ruby GEM sticker."
+        price: "3-Patch Set",
+        title: "Complete 3-Patch Woven Atelier Set",
+        perk: "All three 3.5-inch woven atelier patches (Bauhaus, Skyward Kite & Neurogarden Rose) directly funding free CAD & software."
       },
       {
-        price: "$7,500",
-        title: "Full 9-Sisters Collector Box",
-        perk: "Funds Desktop OS & mobile testing. Opt-in gift: all 3 Zoe woven patches + 4\"x6\" 9-Sisters sheet + 1.25\" button (tracked US bubble mailer)."
+        price: "CAD & Bench Gift",
+        title: " biocompatible Ti-6Al-4V Test Stock",
+        perk: "Helps fund ASTM F136 titanium labret/earring test coupons, acoustic couplers, and smart-glasses magnetometer calibration rigs."
       },
       {
-        price: "$15,000",
-        title: "Compute & Collector Patron",
-        perk: "Funds local open-weight models, audio weights & test rigs. Full 9-Sisters Collector Box + featured Sponsors Wall recognition."
+        price: "Compute Gift",
+        title: "Local Open-Weight & Audio Bench",
+        perk: "Supports offline open-weight speech/translation models and BLE 5.3 LE Audio latency benches for hard-of-hearing accessibility."
       },
       {
-        price: "$25,000",
-        title: "Research Equipment & Storage Grant",
-        perk: "Funds SSD archival storage & verification hardware. Full Collector Box + optional 1-on-1 architecture or security session."
+        price: "Archival Gift",
+        title: "Zero-CDN Hosting & Provenance Storage",
+        perk: "Covers domain stewardship, offline SSD archival mirrors, and SHA-384 Merkle provenance infrastructure."
       },
       {
-        price: "$50,000",
-        title: "Mobile Vision & Hardware Grant",
-        perk: "Funds Android/edge test hardware for mobile Guided Vision & Screenshare testing + Collector Box & private technical briefing."
+        price: "Accessibility Gift",
+        title: "Speech-Motor & Hearing-Assist Research",
+        perk: "Supports open non-clinical L2 pronunciation coaching and orbicularis-oris myofunctional physical-therapy prototyping."
       },
       {
-        price: "$100,000",
-        title: "Workstation & Independent Lab Grant",
-        perk: "Funds dedicated Linux open-science workstation & local GPU compute + permanent Founding Lab Patron credit & collaborative sessions."
+        price: "Open-Science Grant",
+        title: "Institutional & Foundation Grant",
+        perk: "Supports public-good defensive security, post-quantum readiness, and 100% free open-hardware biomechanics."
       }
     ]
   };
@@ -95,7 +95,7 @@
 
     var titleEl = document.createElement("div");
     titleEl.className = "support-tier-title";
-    titleEl.textContent = t.title;
+    titleEl.textContent = t.title.trim();
 
     var perkEl = document.createElement("p");
     perkEl.className = "support-tier-perk";
@@ -110,7 +110,7 @@
     cta.href = SPONSORS_URL;
     cta.target = "_blank";
     cta.rel = "noopener noreferrer";
-    cta.textContent = "Fund Grant / Retainer \u2192";
+    cta.textContent = "Sponsor on GitHub \u2192";
 
     card.appendChild(top);
     card.appendChild(cta);
