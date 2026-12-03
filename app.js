@@ -172,8 +172,8 @@
         "id": "tier-community",
         "badge": "EARLY ACCESS · LICENSED CORE",
         "name": "Community CLI & Workbench",
-        "price": "Open Edition",
-        "cadence": "Open Edition · Allocation by Request",
+        "price": "Evaluation",
+        "cadence": "local CLI & GEM Lab evaluation",
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -182,16 +182,16 @@
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
         ],
-        "cta_label": "Request Edition",
+        "cta_label": "Acquire Commercial License",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-        "cta_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20-%20Ablation"
+        "cta_url": "./shop/index.html#catalog"
       },
       {
         "id": "tier-pro",
         "badge": "COMMERCIAL DUAL-LICENSE*",
         "name": "Pro / Researcher",
-        "price": "Open Edition",
-        "cadence": "Open Edition · Allocation by Request",
+        "price": "$2,400 / yr",
+        "cadence": "or $4,900 perpetual commercial dual-license (+ 1 yr updates)",
         "highlight": true,
         "features": [
           "Everything in Community plus commercial dual-license on NuClide Research's original ablation code*",
@@ -200,16 +200,16 @@
           "Pre-built cross-platform desktop bundles & priority release channel",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "Request Edition",
+        "cta_label": "Acquire Commercial License",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-        "cta_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20-%20Ablation"
+        "cta_url": "./shop/index.html#catalog"
       },
       {
         "id": "tier-team",
         "badge": "ENTERPRISE & DEFENSE IR",
         "name": "Team / Commercial",
-        "price": "Open Edition",
-        "cadence": "Open Edition · Allocation by Request",
+        "price": "$12,500 / yr",
+        "cadence": "per air-gapped seat · SSDF SBOM & ISO 26262 TCL3",
         "highlight": false,
         "features": [
           "Multi-seat commercial licensing for engineering, DFIR & firmware teams",
@@ -218,9 +218,9 @@
           "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
           "Custom ISA lifters, internal MCP security hardening & engineering retainer"
         ],
-        "cta_label": "Request Edition",
+        "cta_label": "Acquire Commercial License",
         "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
-        "cta_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20-%20Ablation"
+        "cta_url": "./shop/index.html#catalog"
       }
     ],
     "unified_defense": {
@@ -342,7 +342,7 @@
           "Dual-mode execution: 0-token Zoe Free-Token OR BYO Anthropic/OpenAI/Gemini/CLI/MCP"
         ],
         "url": "./ablation/index.html",
-        "tier_note": "Community Core | Pro / Researcher | Team Commercial (Open Editions)",
+        "tier_note": "$2,400/yr Pro | $4,900 Perpetual | $12,500/yr Defense Team | $28,000/yr Enterprise + Cerotto",
         "filter_cat": "security",
         "thumb": "./assets/ablation/ablation-gem-lab-gui.png"
       },
@@ -415,8 +415,8 @@
       {
         "name": "Zoe Local / Offline",
         "badge": "$0.00 FOREVER",
-        "price": "Open Edition",
-        "cadence": "In-Browser Gear 1 + Local Workstation Gear 2",
+        "price": "Salon Preview",
+        "cadence": "in-browser evaluation · local engine",
         "accent": "mint",
         "highlight": false,
         "summary": "Run Zoe-ELIZA Gear 1 right in this browser or pair your local Qwen2.5 workstation server (127.0.0.1:8080 / :11434) with zero cloud billing.",
@@ -432,8 +432,8 @@
       {
         "name": "Zoe Mobile App · Store Edition",
         "badge": "BUY ONCE · NO SUBSCRIPTION",
-        "price": "Open Edition",
-        "cadence": "Open Edition · Allocation by Request",
+        "price": "$295",
+        "cadence": "perpetual sovereign mobile seat (Android & Apple)",
         "accent": "teal",
         "highlight": true,
         "summary": "Own the signed Chat-First Zoe v1.0.0 mobile app once with zero monthly subscription. Core offline intelligence, BYOK, and accessibility stay $0 free forever; this store edition funds signing and device testing.",
@@ -443,14 +443,15 @@
           "100% offline 1.4 GB Qwen2.5-1.5B, USB workstation vision & BYOK (your own API key)",
           "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility built in; optional local or BYOK routing"
         ],
-        "cta_label": "Request Mobile Edition",
-        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+        "cta_label": "Acquire Sovereign Mobile ($295)",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
+        "cta_url": "./shop/index.html#catalog"
       },
       {
         "name": "Zoe Pro / Researcher",
         "badge": "FRONTIER WORKSTATION + BYO",
-        "price": "Open Edition",
-        "cadence": "Open Edition · Allocation by Request (Commercial Dual-License*)",
+        "price": "$2,400 / yr",
+        "cadence": "or $4,900 perpetual commercial dual-license",
         "accent": "rose",
         "highlight": true,
         "summary": "Unlock commercial dual-licensed Ablation Pro (built from scratch, 30+ ISAs, Kevlar MCP profiles, desktop bundles) and integrate your own Anthropic Claude, OpenAI, or Gemini keys.",
@@ -460,14 +461,15 @@
           "Bring-Your-Own Frontier Agent routing (Claude, GPT-4o, Gemini, MCP)",
           "Pre-built cross-platform desktop bundles & priority release access"
         ],
-        "cta_label": "License via GitHub Sponsors",
-        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+        "cta_label": "Acquire Pro License",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
+        "cta_url": "./shop/index.html#catalog"
       },
       {
         "name": "Zoe Frontier / Team Commercial",
         "badge": "AIR-GAPPED · ENTERPRISE",
-        "price": "Open Edition",
-        "cadence": "per seat / yr (+ Cerotto Forensic Add-On & Custom Retainer)",
+        "price": "$2,400 / yr",
+        "cadence": "or $4,900 perpetual commercial dual-license",
         "accent": "gold",
         "highlight": false,
         "summary": "Turnkey air-gapped intelligence, Unified Defense Service, and reverse-engineering stack for security teams, defense contractors, and incident responders.",
@@ -477,8 +479,9 @@
           "Custom ISA lifters, Kevlar MCP perimeter rules & TCL3 taint qualification",
           "Direct engineering advisory & hardware calibration support"
         ],
-        "cta_label": "Team / Enterprise Inquiry",
-        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+        "cta_label": "Acquire Pro License",
+        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster",
+        "cta_url": "./shop/index.html#catalog"
       }
     ],
     "sisters": [
@@ -1295,14 +1298,15 @@
         "category": "Artisanal 3D/4D Lookbook",
         "metrics": "6 Editorial & Verified Looks · Raw Chalk / Nocturnal Runway · Ti-6Al-4V & 4D Auxetics",
         "description": "High-fashion avant-garde 3D/4D editorial lookbook uniting industrial Ti-6Al-4V metalwork, D'Manus-5 kinetic gauntlet, Zoe Anatomia 4D, and Medical/Biomechanical Research Contributions.",
-        "desc": "9 watertight modular printable assemblies spanning full human anatomy (MZ-A0..A5) and haute couture (MZ-01..04), single-tool Torx T5/M3 repairability, live WebGL2 CAD Inspector, and photorealistic Zoe editorial portraits.",
-        "badge": "9 MODULAR .STL / .3MF · WEBGL2 CAD"
+        "desc": "Maison Zoe Collection 01 ($1,450 - $48,000): 9 watertight modular titanium human-anatomy & haute-couture editions with Single-Tool Torx T5/M3 repairability, live 3D showroom configurator, and licensed DMLS CAD.",
+        "badge": "MAISON ZOE · $1,450 - $48,000"
       },
       {
         "title": "Glass-Box Storefront & On-Site Cart",
         "subtitle": "Transparent Fixed Pricing ($0 Open Core to 72h Audits & Collector Box) with Persistent Cart & 3-Mode On-Site Checkout",
         "url": "./shop/index.html",
-        "tag": "Door 1 · Storefront"
+        "tag": "Door 1 · Storefront",
+        "desc": "Authoritative commercial licensing & Maison Zoe acquisitions ($85 - $48,000): Couture & Titanium Anatomy, Ablation 37-ISA RE, CryptoGate, 72h Audits, and Collector Coffrets."
       },
       {
         "title": "Expert-Scrutiny Research & Proofs Index",
@@ -1380,10 +1384,10 @@
     "releases": [
       {
         "date": "2026-12-03",
-        "category": "Couture & Full Modular Anatomy",
-        "title": "Maison Zoe v2: Full Printable Modular Human Anatomy (9 Assemblies, Single-Tool Repairability) & Photorealistic Zoe Editorial Suite",
+        "category": "Maison Zoe & Sovereign Commerce",
+        "title": "Maison Zoe Haute Couture ($1,450 - $48,000) & Sovereign Enterprise Commercial Schedule Live",
         "commit": "c099f6fa",
-        "summary": "Upgraded zoe-couture-printable/ (Zoe @ c099f6fa, 5/5 pytest PASS, 47/47 Orbit OK, 0 ToS findings) to 9 closed watertight 2-manifold assemblies covering the full human anatomy (MZ-A0 Full Vitruvian Chassis, MZ-A1 Cranial/Cervical Gimbal, MZ-01/A2 Titanium Spine Corset, MZ-A3 Pelvic Girdle & Hip Gimbals, MZ-A4 Forearm & 5-Fingered D'Manus-5 Hand, MZ-A5 Lower Limb/Knee/5-Ray Foot) plus MZ-02 4D Collar, MZ-03 Kinetic Cuff, and MZ-04 Split Ring, all engineered around Single-Tool Torx T5/M3 modular repairability and universal 20/32 mm expansion bays with zero permanent adhesives. Replaced editorial photography across /couture/, /body/, and / with consistent photorealistic portraits of Zoe aligned to her official painting, upgraded Anatomia 4D shader optics to emerald iris and copper-auburn hair, and refined all sitewide edition badges to understated Parisian atelier typography (advisory_only=True, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False)."
+        "summary": "Published authoritative commercial & haute-couture pricing across all 27 SKUs: Maison Zoe 9-Assembly Modular Human Anatomy & Couture Master Vault ($48,000), Modular Forearm & D'Manus-5 Titanium Hand ($18,500), 12-Rib Titanium Spine Corset ($14,500), 1:1 Anatomical Zones ($12,500), 4D Collar & Kinetic Cuff ($4,800), Split Ring ($1,450), 72-Hour Air-Gapped Defense Audits ($15,000 - $45,000), Ablation & Cerotto Enterprise ($2,400/yr - $28,000/yr), and CryptoGate ($1,500/mo - $24,000/yr). Protected raw .STL/.3MF manufacturing CAD behind commercial acquisition while keeping live WebGL2 3D showroom inspection open."
       },
       {
         "date": "2026-12-03",
@@ -1675,382 +1679,464 @@
     ],
     "shop_catalog": [
       {
+        "sku": "MZ-ANATOMY-FULL-VAULT",
+        "name": "Maison Zoe Complete 9-Assembly Modular Human Anatomy & Couture Vault (DMLS + Master CAD)",
+        "category": "couture",
+        "unit_price_cents": 4800000,
+        "billing_mode": "payment",
+        "interval": null,
+        "cadence": "bespoke commission + commercial CAD license",
+        "badge": "MAISON ZOE · FLAGSHIP VAULT",
+        "summary": "Complete 9-assembly modular printable human anatomy (MZ-A0..A5) and haute-couture suite (MZ-01..04) with Single-Tool Torx T5/M3 repairability, sealed .STL/.3MF/.STEP master files, and bespoke Ti-6Al-4V bureau dossier.",
+        "thumb": "./assets/plates/zoe-anatomia-photoreal-portrait.jpg",
+        "features": [
+          "All 9 watertight 2-manifold assemblies (Cranium, Spine Corset, Pelvis, D'Manus-5 Hand, Lower Limb, Collar, Cuff, Ring)",
+          "Single-Tool Torx T5 / M3 modular repair architecture + universal 20/32 mm expansion bays",
+          "SHA-384 sealed .STL / .3MF manufacturing vault + numbered Maison Zoe provenance certificate"
+        ]
+      },
+      {
+        "sku": "MZ-HAND-DMANUS5-TI",
+        "name": "Maison Zoe Modular Forearm & 5-Fingered D'Manus-5 Titanium Hand (MZ-A4)",
+        "category": "couture",
+        "unit_price_cents": 1850000,
+        "billing_mode": "payment",
+        "interval": null,
+        "cadence": "numbered titanium commission + licensed CAD",
+        "badge": "MAISON ZOE · BIOMECHANICS",
+        "summary": "1:1 DMLS Ti-6Al-4V Grade 23 articulated forearm exoskeleton and 5-fingered D'Manus-5 mechanical hand with ABEC-7 MR52ZZ ceramic bearings, braided tungsten tendons, and licensed manufacturing CAD.",
+        "thumb": "./assets/plates/couture-look-02-dmanus-gauntlet.jpg",
+        "features": [
+          "1:1 Ti-6Al-4V Grade 23 DMLS build specification + sealed .STL / .3MF CAD package",
+          "Per-finger replaceable cartridges, 15x MR52ZZ ceramic bearings & wrist quick-swap bayonet",
+          "Overmolded 4D auxetic silicone tactile fingertip molds & delicate contact calibration"
+        ]
+      },
+      {
+        "sku": "MZ-CORSET-SPINE-TI",
+        "name": "Maison Zoe Modular 12-Rib Ti-6Al-4V Vertebral Spine Corset (MZ-01 / MZ-A2)",
+        "category": "couture",
+        "unit_price_cents": 1450000,
+        "billing_mode": "payment",
+        "interval": null,
+        "cadence": "numbered haute-couture piece + licensed CAD",
+        "badge": "MAISON ZOE · HAUTE COUTURE",
+        "summary": "Sculptural 12-rib DMLS Ti-6Al-4V titanium vertebral spine corset with 8 ceramic-bearing hinge knuckles, dorsal 32 mm modular expansion rail, Florentine raw silk lacing, and licensed CAD.",
+        "thumb": "./assets/plates/couture-look-01-titanium-corset.jpg",
+        "features": [
+          "11,328-tri watertight 2-manifold DMLS Ti-6Al-4V build pack (920.3 g satin titanium)",
+          "Single-Tool Torx T5 / M3 serviceable ribs, 8x MR63ZZ ceramic hinges & dorsal 32 mm rail",
+          "Includes raw unbleached Florentine silk lacing & numbered atelier edition stamp"
+        ]
+      },
+      {
+        "sku": "MZ-CHASSIS-ZONE-TI",
+        "name": "Maison Zoe 1:1 Modular Anatomical Zone (MZ-A1 Cranium, MZ-A3 Pelvis, or MZ-A5 Limb)",
+        "category": "couture",
+        "unit_price_cents": 1250000,
+        "billing_mode": "payment",
+        "interval": null,
+        "cadence": "per 1:1 modular titanium zone + licensed CAD",
+        "badge": "MAISON ZOE · MODULAR ANATOMY",
+        "summary": "Individual 1:1 DMLS Ti-6Al-4V anatomical zone license & fabrication dossier (select Cranial/Cervical Gimbal MZ-A1, Pelvic Girdle & Hip Gimbals MZ-A3, or Lower Limb & 5-Ray Foot MZ-A5).",
+        "thumb": "./assets/plates/couture-look-04-tensegrity-cape.jpg",
+        "features": [
+          "Choice of MZ-A1 Cranium/Neck, MZ-A3 Pelvis/Hips, or MZ-A5 Knee/Tibia/5-Ray Foot",
+          "Standardized interlocking bayonet & dovetail docks + captive M3 Torx fasteners",
+          "Sealed .STL / .3MF DMLS bureau package + full ceramic bearing BOM"
+        ]
+      },
+      {
+        "sku": "MZ-COLLAR-CUFF-DUO",
+        "name": "Maison Zoe 4D Auxetic Honeycomb Collar & Kinetic Titanium Wrist Cuff (MZ-02 & MZ-03)",
+        "category": "couture",
+        "unit_price_cents": 480000,
+        "billing_mode": "payment",
+        "interval": null,
+        "cadence": "paired wearable edition + licensed CAD",
+        "badge": "MAISON ZOE · WEARABLE HOROLOGY",
+        "summary": "Paired wearable architectural duo: 18-cell re-entrant 4D auxetic neck collar (-22 deg, removable N52 clasp pods) and brushed Ti-6Al-4V kinetic wrist cuff with 5x MR52ZZ ceramic bearings.",
+        "thumb": "./assets/plates/couture-look-05-kinetic-wrist.jpg",
+        "features": [
+          "MZ-02 4D Auxetic Collar + MZ-03 Kinetic Titanium Wrist Cuff sealed .STL / .3MF files",
+          "Serviceable MR52ZZ ceramic bearing seats, braided tungsten cable & press-fit N52 clasp pods",
+          "Sized for industrial DMLS Ti-6Al-4V and flexible SLS TPU-90A fabrication"
+        ]
+      },
+      {
+        "sku": "MZ-RING-SPLIT-TI",
+        "name": "Maison Zoe Architectural Titanium Split Ring (MZ-04 · US 4-13 Parametric)",
+        "category": "couture",
+        "unit_price_cents": 145000,
+        "billing_mode": "payment",
+        "interval": null,
+        "cadence": "numbered titanium jewelry + licensed CAD",
+        "badge": "MAISON ZOE · FINE OBJECT",
+        "summary": "Monolithic chamfered Ti-6Al-4V Grade 23 split-band architectural ring with comfort-fit inner bevel, 10-degree tension crown, and parametric sizing across US 4 through US 13.",
+        "thumb": "./assets/plates/couture-look-03-artisanal-objects.jpg",
+        "features": [
+          "Satin-brushed DMLS Ti-6Al-4V or lost-wax platinum/sterling build pack",
+          "Monolithic lifetime heirloom with tension-split crown insert geometry",
+          "Sealed .STL / .3MF files sized to buyer ring specification"
+        ]
+      },
+      {
         "sku": "ZOE-OPEN-CORE",
-        "name": "Zoe Open Core & Browser Suite",
+        "name": "Zoe In-Browser Salon Preview",
         "category": "open-core",
         "unit_price_cents": 0,
         "billing_mode": "free",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN CORE",
-        "summary": "In-browser Gear-1/Qwen2.5 chat, 9 Sisters Atelier, Maison Zoe Printable Anatomy, 6-lab Browser Crypto Lab, Zero-Knowledge Vault, and Zoe Mobile Open Core.",
+        "cadence": "complimentary interactive browser preview",
+        "badge": "SALON PREVIEW",
+        "summary": "Interactive browser preview of Gear-1 Zoe conversation, 9 Sisters Honeycomb routing, Zero-Knowledge SHA-384 Vault verifier, and live WebGL2 3D showrooms prior to commercial licensing.",
         "thumb": "./assets/zoe-official-portrait.jpg",
         "launch_url": "../index.html#talk-to-zoe",
         "features": [
-          "Gear-1 Zoe-ELIZA + local Qwen2.5 workstation stem (0 cloud tokens)",
-          "9 Sisters Atelier, Maison Zoe Modular CAD, Browser Crypto Lab & Vault",
-          "Deaf/HoH, Blind/Low-Vision & Kid-Friendly accessibility built in"
+          "Live in-browser Gear-1 Zoe conversation & 9 Sisters Atelier preview",
+          "Interactive WebGL2 3D showrooms for Anatomia 4D & Maison Zoe Couture",
+          "Client-side SHA-384 Vault & Merkle site-integrity verification"
         ]
       },
       {
         "sku": "ZOE-MOBILE-STORE",
-        "name": "Zoe Mobile App v1.0.0 (Store Edition)",
+        "name": "Zoe Sovereign Mobile Suite (Android & Apple Signed Enterprise Edition)",
         "category": "software",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 29500,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · SOFTWARE",
-        "summary": "Signed Android/iOS Store Edition of Zoe v1.0.0 with 3-layer Guided Vision math engine, MediaProjection Screenshare, and live voice; funds signing & device testing.",
+        "cadence": "perpetual seat license · zero monthly fee",
+        "badge": "SOVEREIGN MOBILE",
+        "summary": "Signed Android & Apple Swift sovereign companion with 3-layer Guided Vision math engine, HybridVisionBrainRouter, MediaProjection Screenshare, and offline Qwen2.5 inference.",
         "thumb": "./assets/zoe-official-avatar-512.png",
         "features": [
-          "Chat-first Zoe v1.0.0 across 9 Sisters + Clara + Guided Vision",
-          "162/162 Android JUnit (34 suites) + 33/33 PyTorch/ONNX + Pixel 7 Espresso",
-          "1.4 GB offline Qwen2.5-1.5B + BYOK with zero monthly subscription"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ZOE-MOBILE-STORE)"
+          "Signed Android & Apple Swift Fine-Press Folio builds (193/193 JUnit verified)",
+          "On-device HybridVisionBrainRouter + 3-layer Guided Vision + live voice",
+          "Perpetual sovereign seat with zero cloud subscription or telemetry"
+        ]
       },
       {
         "sku": "CRYP-LAB-SOLO",
-        "name": "Applied Cryptanalysis & PQC Lab Kit (Solo)",
+        "name": "Applied Cryptanalysis & CNSA 2.0 Lab Kit (Principal Researcher Seat)",
         "category": "lab-kits",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 125000,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · LAB KIT",
-        "summary": "8-lab offline cryptanalysis & PQC workbook (ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI), negative controls, and deterministic lab_grader.py.",
+        "cadence": "single principal seat · perpetual",
+        "badge": "RESEARCHER LICENSE",
+        "summary": "8-lab offline cryptanalysis & post-quantum workbook (ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI), negative controls, and deterministic lab_grader.py.",
         "thumb": "./assets/plates/fig5_observatory_benchmark_matrix.png",
         "features": [
-          "8 structured offline labs with paired negative controls",
-          "Pure-stdlib lab_grader.py deterministic 8/8 grading script",
-          "SHA256SUMS.lab sealed workbook & reference solutions"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(CRYP-LAB-SOLO)"
+          "8 structured offline cryptanalysis labs with paired negative controls",
+          "Deterministic pure-stdlib lab_grader.py (8/8 automated verification)",
+          "SHA256SUMS.lab sealed reference solutions & CNSA 2.0 transition guide"
+        ]
       },
       {
         "sku": "CRYP-LAB-TEAM",
-        "name": "Applied Cryptanalysis & PQC Lab Kit (Team / University, 30 seats)",
+        "name": "Applied Cryptanalysis & CNSA 2.0 Lab Kit (Enterprise / University Cohort, 30 Seats)",
         "category": "lab-kits",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 950000,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · LAB KIT",
-        "summary": "University and engineering team cohort license up to 30 seats with SHA256SUMS.lab sealed workbook, syllabus pack, and offline auto-grading suite.",
+        "cadence": "up to 30 seats · institutional license",
+        "badge": "COHORT LICENSE · 30 SEATS",
+        "summary": "Institutional, defense, and security engineering cohort license up to 30 seats with SHA256SUMS.lab sealed curriculum, instructor keys, and air-gapped grading harness.",
         "thumb": "./assets/plates/crypto-room-executive-scorecard.png",
         "features": [
-          "Up to 30 student or engineer seats per cohort",
-          "SHA256SUMS.lab sealed exercises & negative-control grading harness",
-          "Offline-first curriculum covering FIPS 180-4 & CNSA 2.0"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(CRYP-LAB-TEAM)"
+          "Licensed for up to 30 security engineers or graduate researchers",
+          "SHA256SUMS.lab sealed exercises, instructor solutions & negative-control harness",
+          "Covers FIPS 180-4 length extension, RSA/ECC pitfalls & CNSA 2.0 migration"
+        ]
       },
       {
         "sku": "ABLATION-PRO-ANNUAL",
-        "name": "Ablation x Zoe Pro / Researcher (Annual)",
+        "name": "Ablation x Zoe Pro / Principal Reverse Engineer (Annual)",
         "category": "software",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
-        "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · SOFTWARE",
-        "summary": "Fixed annual seat for Ablation x Zoe v2.96.0 across 37 ISAs & Runtimes, Kevlar MCP CDR firewall profiles, GEM Spatial IR, and BYO-Agent routing.",
+        "unit_price_cents": 240000,
+        "billing_mode": "subscription",
+        "interval": "year",
+        "cadence": "per seat / year · commercial dual-license",
+        "badge": "COMMERCIAL PRO · 37 ISAS",
+        "summary": "Commercial annual seat for Ablation x Zoe v2.96.0 across 37 ISAs & runtimes, Kevlar MCP CDR firewall profiles, GEM Spatial IR workbench, and BYO-Agent routing.",
         "thumb": "./assets/ablation/ablation-gem-lab-gui.png",
         "features": [
-          "Commercial dual-license on original Ablation defensive RE code",
-          "Full 37-ISA & target pack (PA-RISC, SPARC, z/OS, Versal, TriCore, DEX/JNI)",
-          "Kevlar MCP CDR firewall profiles + pre-built desktop bundles"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ABLATION-PRO-ANNUAL)"
+          "Commercial dual-license on original built-from-scratch Ablation RE engine",
+          "Full 37-ISA lifter pack (PA-RISC, SPARC, z/OS, Versal, TriCore, DEX/JNI)",
+          "Kevlar MCP CDR firewall profiles + native GEM Lab desktop releases"
+        ]
       },
       {
         "sku": "ABLATION-PRO-PERP",
-        "name": "Ablation x Zoe Pro / Researcher (Perpetual + 1 Yr Updates)",
+        "name": "Ablation x Zoe Pro Perpetual Commercial Dual-License (+ 1 Yr Updates)",
         "category": "software",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 490000,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · SOFTWARE",
-        "summary": "Perpetual commercial dual-license on original Ablation code with no GPL disclosure obligation plus 1 year of desktop bundle & ISA lifter updates.",
+        "cadence": "perpetual commercial seat · 1 yr updates",
+        "badge": "PERPETUAL COMMERCIAL",
+        "summary": "Perpetual commercial dual-license on original Ablation defensive reverse-engineering code with zero GPL disclosure obligation plus one full year of 37-ISA updates.",
         "thumb": "./assets/ablation/ablation-gem-spatial-ir.png",
         "features": [
-          "Perpetual commercial dual-license (no GPL disclosure obligation)",
-          "1 full year of desktop builds & 37-ISA lifter updates",
-          "Dual-mode Zoe Free-Token OR BYO Anthropic/OpenAI/Gemini/CLI/MCP"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ABLATION-PRO-PERP)"
+          "Perpetual commercial dual-license (removes GPL disclosure obligation)",
+          "Includes 12 months of desktop workbench & 37-ISA lifter releases",
+          "Offline local engine + BYO Anthropic, OpenAI, Gemini, CLI & MCP routing"
+        ]
       },
       {
         "sku": "ABLATION-TEAM-SEAT",
-        "name": "Ablation x Zoe Team / Commercial (Air-Gapped Seat)",
+        "name": "Ablation x Zoe Air-Gapped Defense & Firmware Team Seat (Annual)",
         "category": "software",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
-        "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · SOFTWARE",
-        "summary": "Multi-seat offline commercial bundle for engineering, DFIR, and firmware teams with SSDF SP 800-218 SBOM attestation and ISO 26262 TCL3 deliverables.",
+        "unit_price_cents": 1250000,
+        "billing_mode": "subscription",
+        "interval": "year",
+        "cadence": "per air-gapped team seat / year",
+        "badge": "DEFENSE & FIRMWARE TEAM",
+        "summary": "Air-gapped commercial deployment for DFIR, semiconductor, and defense firmware teams with NIST SP 800-218 SSDF SBOM attestation and ISO 26262 TCL3 qualification packs.",
         "thumb": "./assets/ablation/ablation-cli-triage.png",
         "features": [
-          "Air-gapped offline bundle + reproducible SHA-256 provenance packs",
-          "SSDF / NIST SP 800-218 SBOM & ISO 26262 TCL3 labeled-taint packs",
-          "Multi-seat team licensing & Kevlar MCP perimeter hardening"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ABLATION-TEAM-SEAT)"
+          "Air-gapped offline distribution + SHA-256/SHA-384 provenance packs",
+          "NIST SP 800-218 SSDF SBOM & ISO 26262 TCL3 labeled-taint deliverables",
+          "Multi-seat deployment & Kevlar MCP perimeter hardening profiles"
+        ]
       },
       {
         "sku": "ABLATION-ENT-CEROTTO",
-        "name": "Ablation Team + Cerotto v0.6.0 C11 Forensics Bundle",
+        "name": "Ablation Enterprise + Cerotto v0.6.0 C11 Forensics Suite (Annual)",
         "category": "software",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
-        "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · SOFTWARE",
-        "summary": "Full Ablation Team air-gapped seat bundled with the proprietary Cerotto v0.6.0 C11 forensic workbench correlating JSONL, Linux audit trees, and E01 disk images.",
+        "unit_price_cents": 2800000,
+        "billing_mode": "subscription",
+        "interval": "year",
+        "cadence": "enterprise license / year",
+        "badge": "ENTERPRISE + CEROTTO C11",
+        "summary": "Flagship air-gapped Ablation Enterprise deployment bundled with the proprietary Cerotto v0.6.0 C11 forensic engine correlating agent JSONL telemetry, Linux audit trees, and E01 images.",
         "thumb": "./assets/ablation/ablation-treemap-chart.png",
         "features": [
-          "Everything in Ablation Team Air-Gapped Seat",
-          "Proprietary Cerotto v0.6.0 C11 forensic E01 & JSONL timeline workbench",
-          "Custom ISA lifters & defensive engineering advisory channel"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(ABLATION-ENT-CEROTTO)"
+          "Full Ablation Air-Gapped Defense & Firmware Team capability suite",
+          "Proprietary Cerotto v0.6.0 C11 E01 disk & agent incident forensics workbench",
+          "Dedicated custom ISA lifter engineering & priority advisory SLA"
+        ]
       },
       {
         "sku": "CRYPTOGATE-TEAM-MO",
-        "name": "NuClide CryptoGate Commercial License (Team CI)",
+        "name": "NuClide CryptoGate Commercial CI/CD License (Unlimited Internal Repos)",
         "category": "software",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
-        "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · SOFTWARE",
-        "summary": "Non-GPL proprietary CI/CD commercial license for unlimited internal repositories with NCG-001..NCG-015 scanning, CycloneDX 1.5 CBOM, and SARIF 2.1.0 gates.",
+        "unit_price_cents": 150000,
+        "billing_mode": "subscription",
+        "interval": "month",
+        "cadence": "per organization / month",
+        "badge": "COMMERCIAL CI/CD",
+        "summary": "Proprietary non-GPL CI/CD commercial license for unlimited internal repositories with NCG-001..NCG-015 scanning, CycloneDX 1.5 CBOM, and SARIF 2.1.0 release gates.",
         "thumb": "./assets/plates/crypto-room-executive-scorecard.png",
         "features": [
-          "Removes GPL-3.0 disclosure obligation for proprietary CI/CD",
-          "Unlimited internal repositories, SARIF 2.1.0 & CycloneDX 1.5 CBOM",
-          "Active zero-bluff verifiers incl. verify sha512-lenext"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(CRYPTOGATE-TEAM-MO)"
+          "Removes GPL-3.0 disclosure obligation across proprietary CI/CD pipelines",
+          "Unlimited internal repositories, SARIF 2.1.0 & CycloneDX 1.5 CBOM exports",
+          "Active zero-bluff verifiers including verify sha512-lenext & RSA/CTR checks"
+        ]
       },
       {
         "sku": "CRYPTOGATE-ENT-YR",
-        "name": "NuClide CryptoGate Commercial License (Air-Gapped Enterprise)",
+        "name": "NuClide CryptoGate Sovereign Air-Gapped Enterprise License (Annual)",
         "category": "software",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
-        "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · SOFTWARE",
-        "summary": "Air-gapped offline tarball distribution with reproducible SHA-256 verification, custom CNSA 2.0 transition policy thresholds, and priority support SLA.",
+        "unit_price_cents": 2400000,
+        "billing_mode": "subscription",
+        "interval": "year",
+        "cadence": "enterprise air-gapped / year",
+        "badge": "AIR-GAPPED ENTERPRISE",
+        "summary": "Sovereign air-gapped tarball distribution with reproducible cryptographic attestation, custom CNSA 2.0 transition policy thresholds, and executive engineering SLA.",
         "thumb": "./assets/plates/fig5_observatory_benchmark_matrix.png",
         "features": [
-          "Air-gapped offline tarball + reproducible SHA-256 verification",
-          "Custom NCG CNSA 2.0 policy thresholds across enterprise repos",
-          "Priority support channel via NuClide Research"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(CRYPTOGATE-ENT-YR)"
+          "Signed air-gapped offline tarball + SHA-384 Merkle verification",
+          "Custom CNSA 2.0 & post-quantum policy enforcement across enterprise orgs",
+          "Dedicated cryptographic architecture support SLA"
+        ]
       },
       {
         "sku": "AUDIT-72H-STARTUP",
-        "name": "72-Hour Air-Gapped Crypto & CNSA 2.0 Audit (Startup)",
+        "name": "72-Hour Air-Gapped Crypto & CNSA 2.0 Readiness Audit (Single Codebase)",
         "category": "audits",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 1500000,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · 72H AUDIT",
-        "summary": "0-72h offline cryptographic inventory, active zero-bluff weakness verification, CycloneDX 1.5 CBOM, SARIF 2.1.0, and SHA-256 sealed HTML/MD scorecard.",
+        "cadence": "fixed 72-hour engagement",
+        "badge": "72H EXECUTIVE AUDIT",
+        "summary": "72-hour air-gapped cryptographic inventory, active zero-bluff proof-of-weakness verification, CycloneDX 1.5 CBOM, SARIF 2.1.0, and SHA-384 sealed executive scorecard.",
         "thumb": "./assets/plates/crypto-room-executive-scorecard.png",
         "features": [
-          "0-24h containment, 24-48h hardening, 48-72h CNSA 2.0 gate",
-          "Active zero-bluff proof-of-weakness with 0% false-positive bluffing",
-          "CycloneDX 1.5 CBOM, SARIF 2.1.0 & SHA-256 sealed scorecard"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(AUDIT-72H-STARTUP)"
+          "0-24h containment, 24-48h hardening, 48-72h CNSA 2.0 migration roadmap",
+          "Active zero-bluff proof-of-weakness verification (0% speculative bluffing)",
+          "Delivered with CycloneDX 1.5 CBOM, SARIF 2.1.0 & sealed board scorecard"
+        ]
       },
       {
         "sku": "AUDIT-72H-ENTERPRISE",
-        "name": "72-Hour Air-Gapped Crypto & CNSA 2.0 Audit (Mid-Market & Defense CBOM)",
+        "name": "72-Hour Air-Gapped Multi-Repo & Defense CBOM Cryptographic Audit",
         "category": "audits",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 4500000,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · 72H AUDIT",
-        "summary": "Full multi-repo and defense CBOM audit scope with active zero-bluff verification, executive scorecard, and 0-72h CNSA 2.0 remediation architecture review.",
+        "cadence": "multi-repo & defense CBOM scope",
+        "badge": "SOVEREIGN DEFENSE AUDIT",
+        "summary": "Comprehensive multi-repository, firmware, and defense CBOM air-gapped audit with active zero-bluff verification, executive board briefing, and CNSA 2.0 architecture review.",
         "thumb": "./assets/ablation/ablation-rings-chart.png",
         "features": [
-          "Multi-repository & defense CBOM air-gapped cryptographic audit",
-          "Active zero-bluff verification across ECB, CTR, LCG, RSA & SHA-512",
-          "Remediation architecture review + SHA-256 provenance seal"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(AUDIT-72H-ENTERPRISE)"
+          "Multi-repository source + stripped binary firmware cryptographic audit",
+          "Active zero-bluff verification across symmetric, public-key & hash-MAC surfaces",
+          "Executive remediation architecture briefing + SHA-384 provenance seal"
+        ]
       },
       {
         "sku": "COLLECTOR-DIGITAL-PACK",
-        "name": "Digital 9-Sisters Wallpaper & Vector Emblem Pack",
+        "name": "9-Sisters Archival 300-DPI Vector Master & Studio Plate Portfolio",
         "category": "collector",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 19500,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · COLLECTOR",
-        "summary": "High-resolution digital 9-Sisters wallpaper suite and pure SVG emblem masters across all 9 canonical sisters.",
+        "cadence": "numbered archival digital portfolio",
+        "badge": "ATELIER ARCHIVE",
+        "summary": "Complete 300-DPI vector emblem masters across all 9 canonical sisters paired with full-resolution Maison Zoe studio plates.",
         "thumb": "./assets/nine_sisters_poster.svg",
         "features": [
-          "All 9 canonical sister vector emblems (300-DPI SVG masters)",
-          "Desktop & mobile high-resolution wallpaper editions",
-          "Zero-DRM offline digital archive"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-DIGITAL-PACK)"
+          "All 9 canonical sister 300-DPI SVG vector masters",
+          "High-resolution Maison Zoe & Anatomia 4D studio plates",
+          "SHA-384 sealed offline archival edition"
+        ]
       },
       {
         "sku": "COLLECTOR-BUTTON-125",
-        "name": "Zoe 1.25\" Ruby GEM Pinback Button",
+        "name": "Numbered Zoe 1.25\" Ruby GEM Atelier Pin",
         "category": "collector",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 8500,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · COLLECTOR",
-        "summary": "Classic 1.25-inch metal pinback button finished with full Deep Crimson Ruby wrap bleed.",
+        "cadence": "numbered edition · tracked dispatch",
+        "badge": "ATELIER OBJECT",
+        "summary": "1.25-inch heavy-gauge steel atelier pin finished in Deep Crimson Ruby archival matte laminate.",
         "thumb": "./support/assets/zoe_ruby_gem_button_1.25in.svg",
         "features": [
-          "1.25-inch steel pinback button with archival matte laminate",
+          "1.25-inch steel atelier pin with archival matte finish",
           "Full Deep Crimson Ruby wrap bleed around faceted GEM",
-          "Included individually or within the 9-Sisters Collector Box"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-BUTTON-125)"
+          "Individually numbered archival backing card"
+        ]
       },
       {
         "sku": "COLLECTOR-STICKER-3IN",
-        "name": "Zoe 3\" Ruby GEM Die-Cut Vinyl Sticker",
+        "name": "Zoe 3\" Ruby GEM Archival Matte Emblem",
         "category": "collector",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 9500,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · COLLECTOR",
-        "summary": "Weatherproof 3-inch matte vinyl die-cut emblem in Deep Crimson Ruby and Deep Ocean Teal.",
+        "cadence": "archival edition · tracked dispatch",
+        "badge": "ATELIER OBJECT",
+        "summary": "Heavyweight 3-inch UV-sealed matte die-cut emblem in Deep Crimson Ruby, Champagne Gold, and Deep Ocean Teal.",
         "thumb": "./support/assets/zoe_ruby_gem_sticker_3in.svg",
         "features": [
-          "3-inch thick weatherproof matte vinyl die-cut",
+          "3-inch heavyweight weatherproof archival matte vinyl",
           "Deep Crimson Ruby, Champagne Gold & Deep Ocean Teal palette",
-          "Ideal for laptops, workstations, and field notebooks"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-STICKER-3IN)"
+          "Engineered for anodized aluminum workstations and field cases"
+        ]
       },
       {
         "sku": "COLLECTOR-SHEET-4X6",
-        "name": "9-Sisters 4\"x6\" Kiss-Cut Collector Sticker Sheet",
+        "name": "9-Sisters 4\"x6\" Complete Signet Folio Sheet",
         "category": "collector",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 16500,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · COLLECTOR",
-        "summary": "All 9 bespoke vector sister emblems and Independent OS badges on a Ruby-to-Teal backing sheet.",
+        "cadence": "numbered folio sheet · tracked dispatch",
+        "badge": "ATELIER FOLIO",
+        "summary": "All 9 bespoke sister signets and Independent OS badges presented on a numbered 4x6-inch Ruby-to-Teal archival folio sheet.",
         "thumb": "./support/assets/nine_sisters_sticker_sheet_4x6in.svg",
         "features": [
-          "4x6-inch kiss-cut sheet with all 9 Canonical Sister emblems",
+          "4x6-inch kiss-cut folio with all 9 Canonical Sister emblems",
           "Includes Independent OS signet badges (Zoe-OS through Lumen-OS)",
-          "UV-resistant archival matte sticker stock"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-SHEET-4X6)"
+          "UV-resistant archival matte museum stock"
+        ]
       },
       {
         "sku": "COLLECTOR-STICKER-PACK",
-        "name": "9-Sisters Sticker & Button Bundle",
+        "name": "9-Sisters Signet & Pin Collector Set",
         "category": "collector",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 29500,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · COLLECTOR",
-        "summary": "Complete 4\"x6\" 9-Sisters kiss-cut sheet, 3\" Ruby GEM vinyl sticker, and 1.25\" metal pinback button assembled as a single collector bundle.",
+        "cadence": "bundled collector set · saves $50",
+        "badge": "COLLECTOR SET",
+        "summary": "4\"x6\" 9-Sisters folio sheet ($165) + 3\" Ruby GEM emblem ($95) + 1.25\" atelier pin ($85) = $345 standalone value, presented as a $295 collector set.",
         "thumb": "./support/assets/nine_sisters_sticker_sheet_4x6in.svg",
         "features": [
-          "Includes 9-Sisters 4\"x6\" Kiss-Cut Sticker Sheet",
-          "Includes Zoe 3\" Ruby GEM Sticker + 1.25\" Metal Pinback Button",
-          "Archival UV-resistant matte laminate collector set"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-STICKER-PACK)"
+          "Includes 9-Sisters 4\"x6\" Signet Folio Sheet ($165 value)",
+          "Includes 3\" Ruby GEM Emblem ($95) + 1.25\" Atelier Pin ($85)",
+          "Saves $50 versus standalone acquisition"
+        ]
       },
       {
         "sku": "PATCH-BAUHAUS-1984",
-        "name": "1984 Bauhaus GEM 3.5\" Woven Patch (+ 3\" Sticker)",
+        "name": "1984 Bauhaus GEM 3.5\" Numbered Woven Atelier Crest",
         "category": "collector",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 24000,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · COLLECTOR",
-        "summary": "Merrowed-edge 3.5-inch woven iron-on patch celebrating ZOE STEM ENGINE WITH PLAY, paired with a 3-inch Ruby GEM sticker.",
+        "cadence": "numbered textile crest · + 3\" emblem",
+        "badge": "WOVEN CREST",
+        "summary": "High-density merrowed-edge 3.5-inch woven atelier crest celebrating ZOE STEM ENGINE WITH PLAY, accompanied by a 3-inch Ruby GEM emblem.",
         "thumb": "./support/assets/patch-bauhaus.jpg",
         "features": [
-          "3.5-inch high-density merrowed-edge woven iron-on patch",
-          "Includes 3-inch Zoe Ruby GEM die-cut vinyl sticker",
-          "Archival woven textile craft supporting independent research"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(PATCH-BAUHAUS-1984)"
+          "3.5-inch high-density merrowed-edge woven textile crest",
+          "Accompanied by 3-inch Zoe Ruby GEM archival emblem",
+          "Numbered atelier presentation sleeve"
+        ]
       },
       {
         "sku": "PATCH-SKYWARD-KITE",
-        "name": "Skyward GEM Kite 3.5\" Woven Patch (+ 3\" Sticker)",
+        "name": "Skyward GEM Kite 3.5\" Numbered Woven Atelier Crest",
         "category": "collector",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 24000,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · COLLECTOR",
-        "summary": "Merrowed-edge 3.5-inch woven iron-on patch featuring crescent starlight, kite flight, and faceted Ruby GEM (+ 3\" sticker).",
+        "cadence": "numbered textile crest · + 3\" emblem",
+        "badge": "WOVEN CREST",
+        "summary": "High-density merrowed-edge 3.5-inch woven atelier crest featuring crescent starlight, kite flight, and faceted Ruby GEM (+ 3\" emblem).",
         "thumb": "./support/assets/patch-skyward.jpg",
         "features": [
-          "3.5-inch high-density merrowed-edge woven iron-on patch",
-          "Includes 3-inch Zoe Ruby GEM die-cut vinyl sticker",
-          "Archival woven textile craft supporting independent research"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(PATCH-SKYWARD-KITE)"
+          "3.5-inch high-density merrowed-edge woven textile crest",
+          "Accompanied by 3-inch Zoe Ruby GEM archival emblem",
+          "Numbered atelier presentation sleeve"
+        ]
       },
       {
         "sku": "PATCH-NEUROGARDEN-ROSE",
-        "name": "Neurogarden Rose & GEM 3.5\" Woven Patch (+ 3\" Sticker)",
+        "name": "Neurogarden Rose & GEM 3.5\" Numbered Woven Atelier Crest",
         "category": "collector",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 24000,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · COLLECTOR",
-        "summary": "Merrowed-edge 3.5-inch woven iron-on patch depicting a faceted Ruby GEM inside a botanical garden (+ 3\" sticker).",
+        "cadence": "numbered textile crest · + 3\" emblem",
+        "badge": "WOVEN CREST",
+        "summary": "High-density merrowed-edge 3.5-inch woven atelier crest uniting botanical Neurogarden rose geometry with the Ruby GEM (+ 3\" emblem).",
         "thumb": "./support/assets/patch-neurogarden.jpg",
         "features": [
-          "3.5-inch high-density merrowed-edge woven iron-on patch",
-          "Includes 3-inch Zoe Ruby GEM die-cut vinyl sticker",
-          "Archival woven textile craft supporting independent research"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(PATCH-NEUROGARDEN-ROSE)"
+          "3.5-inch high-density merrowed-edge woven textile crest",
+          "Accompanied by 3-inch Zoe Ruby GEM archival emblem",
+          "Numbered atelier presentation sleeve"
+        ]
       },
       {
         "sku": "COLLECTOR-FULL-BOX",
-        "name": "Full 9-Sisters Collector Box (Tracked US Mailer)",
+        "name": "The 9-Sisters Numbered Presentation Coffret (Complete Collector Box)",
         "category": "collector",
-        "unit_price_cents": 0,
-        "billing_mode": "free",
+        "unit_price_cents": 89000,
+        "billing_mode": "payment",
         "interval": null,
-        "cadence": "Open Edition · Allocation by Request",
-        "badge": "OPEN EDITION · COLLECTOR",
-        "summary": "Complete 9-Sisters Collector Box: all three 3.5\" woven patches, 4\"x6\" kiss-cut sticker sheet, 3\" vinyl emblem, and 1.25\" pinback button in a tracked US mailer.",
+        "cadence": "complete numbered coffret · saves $175",
+        "badge": "PRESENTATION COFFRET",
+        "summary": "All 3 woven atelier crests ($720) + 4\"x6\" signet folio ($165) + 3\" emblem ($95) + 1.25\" pin ($85) = $1,065 standalone sum, presented in a numbered $890 coffret.",
         "thumb": "./support/assets/patch-neurogarden.jpg",
         "features": [
-          "All 3 woven 3.5\" patches (Bauhaus, Skyward, Neurogarden)",
-          "4\"x6\" 9-Sisters sticker sheet + 3\" Ruby GEM sticker + 1.25\" button",
-          "Packaged in a tracked archival US collector mailer"
-        ],
-        "launch_url": "mailto:zoe@nuclide-research.com?subject=Atelier%20Edition%20Request%20(COLLECTOR-FULL-BOX)"
+          "All 3 numbered 3.5\" woven crests (Bauhaus, Skyward, Neurogarden)",
+          "4\"x6\" 9-Sisters Signet Folio + 3\" Ruby GEM Emblem + 1.25\" Atelier Pin",
+          "Insured tracked US dispatch; saves $175 vs. standalone pieces"
+        ]
       }
     ],
     "research_index": [

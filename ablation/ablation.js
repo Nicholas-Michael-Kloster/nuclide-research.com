@@ -101,8 +101,8 @@
         "id": "tier-community",
         "badge": "EARLY ACCESS · LICENSED CORE",
         "name": "Community CLI & Workbench",
-        "price": "Open Edition",
-        "cadence": "Open Edition · Allocation by Request",
+        "price": "Evaluation",
+        "cadence": "local evaluation · commercial dual-license required for production",
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
@@ -111,15 +111,15 @@
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
         ],
-        "cta_label": "Request Edition",
-        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+        "cta_label": "Acquire Commercial License",
+        "cta_href": "../shop/index.html#catalog"
       },
       {
         "id": "tier-pro",
         "badge": "COMMERCIAL DUAL-LICENSE*",
         "name": "Pro / Researcher",
-        "price": "Open Edition",
-        "cadence": "Open Edition · Allocation by Request",
+        "price": "$2,400 / yr",
+        "cadence": "or $4,900 perpetual commercial dual-license (+ 1 yr updates)",
         "highlight": true,
         "features": [
           "Everything in Community plus commercial dual-license on NuClide Research's original ablation code*",
@@ -128,15 +128,15 @@
           "Pre-built cross-platform desktop bundles & priority release channel",
           "Clean startup with optional emulation (unicorn) & YAML decoupling"
         ],
-        "cta_label": "Request Edition",
-        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+        "cta_label": "Acquire Commercial License",
+        "cta_href": "../shop/index.html#catalog"
       },
       {
         "id": "tier-team",
         "badge": "ENTERPRISE & DEFENSE IR",
         "name": "Team / Commercial",
-        "price": "Open Edition",
-        "cadence": "Open Edition · Allocation by Request",
+        "price": "$12,500 / yr",
+        "cadence": "per air-gapped seat · $28,000 / yr w/ Cerotto C11 Forensics",
         "highlight": false,
         "features": [
           "Multi-seat commercial licensing for engineering, DFIR & firmware teams",
@@ -145,8 +145,8 @@
           "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
           "Custom ISA lifters, internal MCP security hardening & engineering retainer"
         ],
-        "cta_label": "Request Edition",
-        "cta_href": "https://github.com/sponsors/Nicholas-Michael-Kloster"
+        "cta_label": "Acquire Commercial License",
+        "cta_href": "../shop/index.html#catalog"
       }
     ]
   };

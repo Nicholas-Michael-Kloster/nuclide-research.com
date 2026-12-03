@@ -8,9 +8,9 @@
     {
       id: "free-open-core",
       badge: "OPEN-CORE · GPL-3.0",
-      name: "Open-Core CLI & Browser Lab",
-      price: "Open Edition",
-      cadence: "Open Edition · Allocation by Request",
+      name: "Browser Crypto Lab & Evaluation Sandbox",
+      price: "Sandbox",
+      cadence: "interactive browser evaluation",
       highlight: false,
       features: [
         "Pure Python 3.10+ stdlib nuclide-cryptogate CLI & GitHub Action (140/140 pytest, 0 strict mypy issues)",
@@ -27,9 +27,9 @@
     {
       id: "lab-kit",
       badge: "HANDS-ON TRAINING · 8 LABS",
-      name: "Applied Cryptanalysis & PQC Lab Kit",
-      price: "Open Edition",
-      cadence: "Open Edition · Allocation by Request",
+      name: "Applied Cryptanalysis & CNSA 2.0 Lab Kit",
+      price: "$1,250",
+      cadence: "single principal seat · $9,500 institutional cohort (30 seats)",
       highlight: false,
       features: [
         "8 structured labs: ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI",
@@ -38,8 +38,8 @@
         "SHA256SUMS.lab sealed workbook & reference solutions",
         "University/Team syllabus license for cohorts up to 30 seats"
       ],
-      primary_label: "Request Lab Kit",
-      primary_href: SPONSORS_URL,
+      primary_label: "Acquire Lab Kit ($1,250)",
+      primary_href: "../shop/index.html#catalog",
       secondary_label: "Request Lab Kit via Sponsors",
       secondary_href: SPONSORS_URL
     },
@@ -47,8 +47,8 @@
       id: "commercial-license",
       badge: "COMMERCIAL DUAL-LICENSE*",
       name: "NuClide CryptoGate Commercial License",
-      price: "Open Edition",
-      cadence: "Open Edition · Allocation by Request",
+      price: "$1,500 / mo",
+      cadence: "unlimited internal CI/CD · $24,000 / yr air-gapped enterprise",
       highlight: true,
       features: [
         "Removes GPL-3.0 disclosure obligation for proprietary CI/CD",
@@ -57,8 +57,8 @@
         "Custom NCG CNSA 2.0 transition policy thresholds",
         "Direct priority support channel via NuClide Research"
       ],
-      primary_label: "License via GitHub Sponsors",
-      primary_href: SPONSORS_URL,
+      primary_label: "Acquire Commercial License",
+      primary_href: "../shop/index.html#catalog",
       secondary_label: "Commercial License via Sponsors",
       secondary_href: SPONSORS_URL
     },
@@ -66,8 +66,8 @@
       id: "readiness-audit",
       badge: "72-HOUR TURNAROUND · AIR-GAPPED",
       name: "72-Hour Air-Gapped Crypto & CNSA 2.0 Audit",
-      price: "Open Edition",
-      cadence: "Open Edition · Allocation by Request",
+      price: "$15,000",
+      cadence: "single codebase · $45,000 multi-repo & defense CBOM",
       highlight: false,
       features: [
         "72-hour offline cryptographic inventory & weak-primitive triage",
@@ -76,8 +76,8 @@
         "Executive HTML/MD Scorecard with SHA-256 provenance seal",
         "Prioritized 0-24h / 24-48h / 48-72h CNSA 2.0 remediation plan"
       ],
-      primary_label: "Book 72h Audit via Sponsors",
-      primary_href: SPONSORS_URL,
+      primary_label: "Commission 72h Audit ($15k-$45k)",
+      primary_href: "../shop/index.html#catalog",
       secondary_label: "Fund / Retainer via Sponsors",
       secondary_href: SPONSORS_URL
     }

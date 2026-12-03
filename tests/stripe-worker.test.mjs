@@ -271,7 +271,7 @@ test("POST /api/checkout/session supports embedded mode, hosted mode, subscripti
   assert.equal(capturedForm.get("return_url"), `${ALLOWED_ORIGIN}/shop/#checkout-return`);
   assert.equal(capturedForm.has("success_url"), false);
   assert.equal(capturedForm.has("cancel_url"), false);
-  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "4900");
+  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "125000");
   assert.equal(capturedForm.get("line_items[0][quantity]"), "2");
 
   // 2. Hosted mode
@@ -316,7 +316,7 @@ test("POST /api/checkout/session supports embedded mode, hosted mode, subscripti
   assert.equal(capturedForm.get("success_url"), `${ALLOWED_ORIGIN}/shop/#success`);
   assert.equal(capturedForm.get("cancel_url"), `${ALLOWED_ORIGIN}/shop/#cancel`);
   assert.equal(capturedForm.has("return_url"), false);
-  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "499");
+  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "29500");
 
   // 3. Subscription SKU
   capturedForm = null;
@@ -352,7 +352,7 @@ test("POST /api/checkout/session supports embedded mode, hosted mode, subscripti
   );
 
   assert.equal(capturedForm.get("mode"), "subscription");
-  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "9900");
+  assert.equal(capturedForm.get("line_items[0][price_data][unit_amount]"), "150000");
   assert.equal(capturedForm.get("line_items[0][price_data][recurring][interval]"), "month");
 });
 

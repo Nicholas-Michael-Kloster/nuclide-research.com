@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.workers.dev http://127.0.0.1:* http://localhost:*; frame-src 'self' https://*.workers.dev http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Open Editions &amp; Atelier Archive | NuClide Research</title>
+  <title>Maison Zoe &amp; Commercial Acquisitions | NuClide Research</title>
   <meta name="description" content="Door 1 Storefront for NuClide Research: Open-edition research archive and transparent catalog across software licenses, cryptanalysis lab kits, 72-hour audits, and woven collector editions with instant on-site cart and checkout.">
   <meta name="theme-color" content="#F5EDE0">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
@@ -73,18 +73,18 @@
     <section class="folio-subhero shop-subhero">
       <div class="container">
         <div class="shop-hero-inner">
-          <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>NUCLIDE RESEARCH &middot; OPEN ARCHIVE &middot; ALLOCATION BY REQUEST</p>
-          <h1>Open Editions &amp; Atelier Archive</h1>
+          <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>NUCLIDE RESEARCH &amp; MAISON ZOE &middot; AUTHORITATIVE COMMERCIAL STOREFRONT</p>
+          <h1>Commercial Licenses &amp; Maison Zoe Acquisitions</h1>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="hero-lead shop-hero-lead">All 21 software editions, cryptanalysis lab kits, 72-hour audits, modular 3D/4D anatomy builds, and collector artifacts are currently offered as open editions by request while the complete ecosystem is finalized.</p>
+          <p class="hero-lead shop-hero-lead">Direct commercial licensing and numbered bespoke acquisitions across Maison Zoe Titanium Couture &amp; Modular Human Anatomy ($1,450&ndash;$48,000), Ablation &amp; Cerotto Defense Suites ($2,400&ndash;$28,000/yr), CryptoGate ($1,500/mo&ndash;$24,000/yr), and 72-Hour Air-Gapped CNSA 2.0 Audits ($15,000&ndash;$45,000).</p>
           <div class="hero-actions shop-hero-actions">
-            <a class="btn btn-ruby" href="#catalog">Browse All 21 SKUs</a>
+            <a class="btn btn-ruby" href="#catalog">Browse All 27 Acquisitions</a>
             <a class="btn btn-folio" href="#comparison">Compare Value</a>
             <a class="btn btn-teal-folio" href="#checkout">On-Site Checkout</a>
             <a class="btn btn-folio" href="../research/index.html">Door 2: Research Index</a>
           </div>
           <div class="shop-clarity-strip" aria-label="Storefront guarantees">
-            <span class="bound-pill">21 Open Editions &middot; Allocation by Request</span>
+            <span class="bound-pill">27 Authoritative SKUs ($85 &ndash; $48,000)</span>
             <span class="bound-pill">Zero Client Card Fields</span>
             <span class="bound-pill">Canonical SHA-384 Receipts Offline</span>
             <span class="bound-pill">Stripe Edge Worker + MoR Ready</span>
@@ -101,12 +101,13 @@
           <h2>Browse All Storefront Editions</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
           <p class="chapter-intro">
-            Every edition below is currently available by direct allocation request via <code>zoe@nuclide-research.com</code>.
+            Select any software license, 72-hour air-gapped audit, or Maison Zoe titanium couture commission to generate a SHA-384 sealed order or proceed through Stripe checkout.
           </p>
         </header>
 
         <div id="shopFilterBar" class="centered-pills" role="tablist" aria-label="Filter storefront categories">
-          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-shop-cat="all">All (21)</button>
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-shop-cat="all">All (27)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="couture">Maison Zoe Couture</button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="software">Software &amp; Licenses</button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="lab-kits">Lab Kits</button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="audits">72h Audits</button>
@@ -120,13 +121,13 @@
             <input type="search" id="shopSearch" class="folio-search-input" placeholder="Filter by SKU, tool, ISA, audit scope, or collector item...">
           </div>
           <div class="shop-toolbar-meta">
-            <span id="shopCountBadge" class="folio-count-badge" aria-live="polite">21 of 21 SKUs</span>
+            <span id="shopCountBadge" class="folio-count-badge" aria-live="polite">27 of 27 SKUs</span>
             <button type="button" id="shopOpenCartBtn" class="btn btn-teal-folio btn-sm">Open Cart Drawer</button>
           </div>
         </div>
 
         <div id="shopCatalogGrid" class="shop-grid"></div>
-        <p id="shopEmptyNotice" class="shop-empty-notice" hidden>No storefront SKUs matched that filter. Clear search or switch back to All (21).</p>
+        <p id="shopEmptyNotice" class="shop-empty-notice" hidden>No storefront SKUs matched that filter. Clear search or switch back to All (27).</p>
       </div>
     </section>
 
@@ -155,39 +156,46 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Zoe Open Core &amp; Browser Suite</strong></td>
-                <td><code>ZOE-OPEN-CORE</code></td>
-                <td><strong>Open Edition</strong></td>
-                <td>Open forever</td>
-                <td>In-browser Gear-1/Qwen2.5 chat, 9 Sisters Atelier, Browser Crypto Lab, Zero-Knowledge Vault, Anatomia 4D, and Maison Zoe Couture.</td>
+                <td><strong>Maison Zoe Complete 9-Assembly Anatomy &amp; Couture Vault</strong></td>
+                <td><code>MZ-ANATOMY-FULL-VAULT</code></td>
+                <td><strong>$48,000</strong></td>
+                <td>Bespoke + Master CAD License</td>
+                <td>All 9 watertight 2-manifold titanium anatomy &amp; couture assemblies (<code>MZ-A0..A5</code>, <code>MZ-01..04</code>), Single-Tool Torx T5/M3 repair architecture, and sealed <code>.STL/.3MF</code> manufacturing vault.</td>
               </tr>
               <tr>
-                <td><strong>Zoe Mobile App (Android &amp; Apple)</strong></td>
-                <td><code>ZOE-MOBILE-STORE</code></td>
-                <td><strong>Open Edition</strong></td>
-                <td>Allocation by request</td>
-                <td>Chat-first Zoe across 9 Sisters + Guided Vision + offline local models with offline local models and open-edition allocation.</td>
+                <td><strong>Maison Zoe Wearables: Corset, D&rsquo;Manus-5 Hand, Zones, Cuff &amp; Ring</strong></td>
+                <td><code>MZ-CORSET</code> / <code>HAND</code> / <code>RING</code></td>
+                <td><strong>$1,450 &ndash; $18,500</strong></td>
+                <td>Numbered Commission + CAD</td>
+                <td>Individual numbered commissions &amp; licensed DMLS Ti-6Al-4V build packs: Split Ring ($1,450), Collar &amp; Cuff Duo ($4,800), 1:1 Anatomy Zone ($12,500), 12-Rib Spine Corset ($14,500), D&rsquo;Manus-5 Hand ($18,500).</td>
               </tr>
               <tr>
-                <td><strong>Applied Cryptanalysis &amp; PQC Lab Kit</strong></td>
-                <td><code>CRYP-LAB-SOLO</code> / <code>CRYP-LAB-TEAM</code></td>
-                <td><strong>Open Edition</strong></td>
-                <td>Allocation by request</td>
-                <td>8-lab offline workbook with <code>SHA256SUMS.lab</code> and deterministic <code>lab_grader.py</code> for solo researchers and university cohorts.</td>
+                <td><strong>72-Hour Air-Gapped Crypto &amp; CNSA 2.0 Readiness Audits</strong></td>
+                <td><code>AUDIT-72H-STARTUP</code> / <code>ENT</code></td>
+                <td><strong>$15,000 &ndash; $45,000</strong></td>
+                <td>Fixed 72h Engagement</td>
+                <td>Offline cryptographic inventory, active zero-bluff proof-of-weakness verification, CycloneDX 1.5 CBOM, SARIF 2.1.0, and SHA-384 sealed board scorecard.</td>
               </tr>
               <tr>
-                <td><strong>Ablation x Zoe v2.96.0 &amp; Cerotto Forensics</strong></td>
-                <td><code>ABLATION-PRO</code> / <code>TEAM</code> / <code>CEROTTO</code></td>
-                <td><strong>Open Edition</strong></td>
-                <td>Allocation by request</td>
-                <td>37-ISA defensive reverse engineering, Kevlar MCP CDR firewall profiles, SSDF/TCL3 bundles, and Cerotto C11 forensic workbench.</td>
+                <td><strong>Ablation x Zoe v2.96.0 (37 ISAs) &amp; Cerotto C11 Forensics</strong></td>
+                <td><code>ABLATION-PRO</code> / <code>TEAM</code> / <code>ENT</code></td>
+                <td><strong>$2,400/yr &ndash; $28,000/yr</strong></td>
+                <td>Commercial Dual-License</td>
+                <td>Pro Annual ($2,400/yr), Pro Perpetual ($4,900), Air-Gapped Defense Team ($12,500/yr), and Enterprise + Cerotto C11 Forensics ($28,000/yr).</td>
               </tr>
               <tr>
-                <td><strong>9-Sisters Collector Editions &amp; Woven Patches</strong></td>
-                <td><code>COLLECTOR-*</code></td>
-                <td><strong>Open Edition</strong></td>
-                <td>Limited atelier allocation</td>
-                <td>Woven 3.5&quot; patches, kiss-cut sticker sheets, vinyl emblem, and collector box allocated by request while atelier stock lasts.</td>
+                <td><strong>NuClide CryptoGate CI/CD &amp; PQC Lab Kits</strong></td>
+                <td><code>CRYPTOGATE-*</code> / <code>CRYP-LAB-*</code></td>
+                <td><strong>$1,250 &ndash; $24,000/yr</strong></td>
+                <td>Commercial &amp; Cohort</td>
+                <td>Solo PQC Lab Kit ($1,250), 30-Seat Cohort ($9,500), CryptoGate Team CI ($1,500/mo), and Sovereign Air-Gapped Enterprise ($24,000/yr).</td>
+              </tr>
+              <tr>
+                <td><strong>Zoe Sovereign Mobile &amp; Numbered 9-Sisters Coffrets</strong></td>
+                <td><code>ZOE-MOBILE</code> / <code>COLLECTOR-*</code></td>
+                <td><strong>$85 &ndash; $890</strong></td>
+                <td>Perpetual &amp; Numbered</td>
+                <td>Signed Android &amp; Apple Sovereign Mobile Suite ($295 perpetual) and numbered woven crests, signet folios, and the $890 Presentation Coffret.</td>
               </tr>
             </tbody>
           </table>
@@ -221,7 +229,7 @@
 
             <div class="checkout-subtotal-bar">
               <span>Authoritative Subtotal (USD)</span>
-              <strong id="checkoutSubtotalReadout">Open Edition</strong>
+              <strong id="checkoutSubtotalReadout">$0.00</strong>
             </div>
 
             <div class="checkout-meta-fields">

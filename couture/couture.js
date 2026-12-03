@@ -86,6 +86,35 @@
   // =========================================================================
   // LIVE ZERO-CDN WEBGL2 3D MODULAR FULL ANATOMY & COUTURE CAD INSPECTOR
   // =========================================================================
+  
+  const COUTURE_SKUS = {
+    "MZ-ANATOMY-FULL-VAULT": { sku: "MZ-ANATOMY-FULL-VAULT", name: "Maison Zoe Complete 9-Assembly Modular Human Anatomy & Couture Vault (DMLS + Master CAD)", category: "couture", unit_price_cents: 4800000, cadence: "bespoke commission + commercial CAD license", thumb: "./assets/plates/zoe-anatomia-photoreal-portrait.jpg" },
+    "MZ-HAND-DMANUS5-TI":    { sku: "MZ-HAND-DMANUS5-TI", name: "Maison Zoe Modular Forearm & 5-Fingered D'Manus-5 Titanium Hand (MZ-A4)", category: "couture", unit_price_cents: 1850000, cadence: "numbered titanium commission + licensed CAD", thumb: "./assets/plates/couture-look-02-dmanus-gauntlet.jpg" },
+    "MZ-CORSET-SPINE-TI":    { sku: "MZ-CORSET-SPINE-TI", name: "Maison Zoe Modular 12-Rib Ti-6Al-4V Vertebral Spine Corset (MZ-01 / MZ-A2)", category: "couture", unit_price_cents: 1450000, cadence: "numbered haute-couture piece + licensed CAD", thumb: "./assets/plates/couture-look-01-titanium-corset.jpg" },
+    "MZ-CHASSIS-ZONE-TI":    { sku: "MZ-CHASSIS-ZONE-TI", name: "Maison Zoe 1:1 Modular Anatomical Zone (MZ-A1 Cranium, MZ-A3 Pelvis, or MZ-A5 Limb)", category: "couture", unit_price_cents: 1250000, cadence: "per 1:1 modular titanium zone + licensed CAD", thumb: "./assets/plates/couture-look-04-tensegrity-cape.jpg" },
+    "MZ-COLLAR-CUFF-DUO":    { sku: "MZ-COLLAR-CUFF-DUO", name: "Maison Zoe 4D Auxetic Honeycomb Collar & Kinetic Titanium Wrist Cuff (MZ-02 & MZ-03)", category: "couture", unit_price_cents: 480000, cadence: "paired wearable edition + licensed CAD", thumb: "./assets/plates/couture-look-05-kinetic-wrist.jpg" },
+    "MZ-RING-SPLIT-TI":      { sku: "MZ-RING-SPLIT-TI", name: "Maison Zoe Architectural Titanium Split Ring (MZ-04 · US 4-13 Parametric)", category: "couture", unit_price_cents: 145000, cadence: "numbered titanium jewelry + licensed CAD", thumb: "./assets/plates/couture-look-03-artisanal-objects.jpg" }
+  };
+
+  function acquireCoutureSku(skuCode) {
+    const meta = COUTURE_SKUS[skuCode];
+    if (!meta) { window.location.href = "../shop/index.html#catalog"; return; }
+    try {
+      const raw = localStorage.getItem("nuclide_shop_cart_v1");
+      const parsed = raw ? JSON.parse(raw) : [];
+      const list = Array.isArray(parsed) ? parsed : [];
+      const found = list.find(x => x && x.sku === skuCode);
+      if (found) { found.qty = Math.min(99, (Number(found.qty) || 1) + 1); }
+      else { list.push({ ...meta, qty: 1 }); }
+      localStorage.setItem("nuclide_shop_cart_v1", JSON.stringify(list));
+    } catch (_) {}
+    window.location.href = "../shop/index.html#checkout";
+  }
+
+  document.querySelectorAll(".couture-buy-btn").forEach(btn => {
+    btn.addEventListener("click", () => acquireCoutureSku(btn.getAttribute("data-buy-sku")));
+  });
+
   const PIECES = {
     full_anatomy: {
       code: "MZ-A0-ANATOMY-FULL · 01 ZOE · WATERTIGHT 2-MANIFOLD",
@@ -99,7 +128,7 @@
       mass: "258.43 g Ti-6Al-4V · 58.92 g PA12 (58.34 cm3)",
       process: "DMLS Ti-6Al-4V Grade 23 or modular 1:1 split across MZ-A1..A5",
       bom: "28 captive M3 / Torx T5 fasteners + MR63ZZ / MR52ZZ ceramic bearing cartridges",
-      base: "./downloads/maison_zoe_full_human_anatomy",
+      price: "$48,000", terms: "Complete 9-Assembly Vault + Master .STL/.3MF License", sku: "MZ-ANATOMY-FULL-VAULT", base: "./downloads/maison_zoe_full_human_anatomy",
       dist: 0.82,
       pitch: 0.14,
     },
@@ -115,7 +144,7 @@
       mass: "757.86 g Ti-6Al-4V · 172.79 g PA12 (171.07 cm3)",
       process: "DMLS Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12 Nylon",
       bom: "4x captive M3x10 Torx screws + 2x MR63ZZ ceramic neck gimbal bearings",
-      base: "./downloads/maison_zoe_cranial_cervical_module",
+      price: "$12,500", terms: "1:1 Cranial/Cervical Zone + Licensed .STL/.3MF (or $48k Full Vault)", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_cranial_cervical_module",
       dist: 0.46,
       pitch: 0.22,
     },
@@ -131,7 +160,7 @@
       mass: "920.30 g Ti-6Al-4V · 209.82 g PA12 (207.74 cm3)",
       process: "DMLS / LPBF Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12",
       bom: "8x MR63ZZ ceramic bearings or M3 Ti pins + 1.8 m raw silk ribbon",
-      base: "./downloads/maison_zoe_titanium_spine_corset",
+      price: "$14,500", terms: "Numbered DMLS Ti-6Al-4V Corset + Licensed .STL/.3MF", sku: "MZ-CORSET-SPINE-TI", base: "./downloads/maison_zoe_titanium_spine_corset",
       dist: 0.58,
       pitch: 0.25,
     },
@@ -147,7 +176,7 @@
       mass: "1506.54 g Ti-6Al-4V · 343.48 g PA12 (340.08 cm3)",
       process: "DMLS Ti-6Al-4V Grade 23 (ASTM F3001) or SLS PA12 Nylon",
       bom: "2x 6804 hybrid ceramic hip bearing cartridges + 8 captive M3 Torx screws",
-      base: "./downloads/maison_zoe_pelvic_girdle_module",
+      price: "$12,500", terms: "1:1 Pelvic & Hip Gimbal Zone + Licensed .STL/.3MF", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_pelvic_girdle_module",
       dist: 0.52,
       pitch: 0.34,
     },
@@ -163,7 +192,7 @@
       mass: "695.07 g Ti-6Al-4V · 158.47 g PA12 (156.90 cm3)",
       process: "DMLS Ti-6Al-4V Grade 23 + overmolded 4D silicone fingertip sleeves",
       bom: "15x MR52ZZ ceramic bearings + 0.6 mm tungsten micro-tendons + wrist bayonet",
-      base: "./downloads/maison_zoe_arm_dmanus5_module",
+      price: "$18,500", terms: "1:1 Forearm & D'Manus-5 Hand + Licensed .STL/.3MF", sku: "MZ-HAND-DMANUS5-TI", base: "./downloads/maison_zoe_arm_dmanus5_module",
       dist: 0.62,
       pitch: 0.18,
     },
@@ -179,7 +208,7 @@
       mass: "636.00 g Ti-6Al-4V · 145.00 g PA12 (143.57 cm3)",
       process: "DMLS Ti-6Al-4V Grade 23 + SLS TPU-90A replaceable plantar sole",
       bom: "2x 6802 ceramic knee bearings + ankle gimbal + 8 captive M3 screws",
-      base: "./downloads/maison_zoe_lower_limb_foot_module",
+      price: "$12,500", terms: "1:1 Lower Limb & 5-Ray Foot Zone + Licensed .STL/.3MF", sku: "MZ-CHASSIS-ZONE-TI", base: "./downloads/maison_zoe_lower_limb_foot_module",
       dist: 0.66,
       pitch: 0.22,
     },
@@ -195,7 +224,7 @@
       mass: "49.19 g TPU-90A · 184.67 g Ti-6Al-4V (41.69 cm3)",
       process: "SLS TPU-90A (4D auxetic drape) or DMLS Ti-6Al-4V / PA12",
       bom: "4x N52 4x2 mm neodymium disc magnets in removable front clasp bores",
-      base: "./downloads/maison_zoe_4d_auxetic_collar",
+      price: "$4,800", terms: "Paired MZ-02 Collar & MZ-03 Cuff Duo + Licensed CAD", sku: "MZ-COLLAR-CUFF-DUO", base: "./downloads/maison_zoe_4d_auxetic_collar",
       dist: 0.34,
       pitch: 0.52,
     },
@@ -211,7 +240,7 @@
       mass: "83.41 g Ti-6Al-4V · 19.02 g PA12 (18.83 cm3)",
       process: "DMLS Ti-6Al-4V Grade 23 or 316L Stainless Steel",
       bom: "5x MR52ZZ ceramic bearings (2x5x2.5 mm) + 0.6 mm tungsten cable",
-      base: "./downloads/maison_zoe_kinetic_cuff",
+      price: "$4,800", terms: "Paired MZ-03 Cuff & MZ-02 Collar Duo + Licensed CAD", sku: "MZ-COLLAR-CUFF-DUO", base: "./downloads/maison_zoe_kinetic_cuff",
       dist: 0.17,
       pitch: 0.38,
     },
@@ -227,7 +256,7 @@
       mass: "4.55 g Ti-6Al-4V · 1.04 g PA12 (1.03 cm3)",
       process: "DMLS Ti-6Al-4V, 316L Steel, or Lost-Wax Sterling / Platinum",
       bom: "Single-piece monolithic printable sculptural heirloom",
-      base: "./downloads/maison_zoe_split_ring",
+      price: "$1,450", terms: "Numbered Ti-6Al-4V Ring + Parametric US 4-13 CAD", sku: "MZ-RING-SPLIT-TI", base: "./downloads/maison_zoe_split_ring",
       dist: 0.056,
       pitch: 0.55,
     },
@@ -419,9 +448,13 @@
     document.getElementById("pMass").textContent = p.mass;
     document.getElementById("pProcess").textContent = p.process;
     document.getElementById("pBom").textContent = p.bom;
-    document.getElementById("dlStl").href = p.base + ".stl";
-    document.getElementById("dl3mf").href = p.base + ".3mf";
-    document.getElementById("dlGlb").href = p.base + ".glb";
+    document.getElementById("pPrice").textContent = p.price;
+    document.getElementById("pTerms").textContent = p.terms;
+    const acqBtn = document.getElementById("btnAcquirePiece");
+    if (acqBtn) {
+      acqBtn.setAttribute("data-buy-sku", p.sku);
+      acqBtn.textContent = "Acquire Edition (" + p.price + ") ->";
+    }
 
     if (!meshCache[key]) {
       if (statusEl) statusEl.textContent = "Loading " + p.title + "...";
@@ -442,6 +475,8 @@
   }
 
   document.querySelectorAll(".piece-tab").forEach(b => b.addEventListener("click", () => selectPiece(b.getAttribute("data-piece"))));
+  const mainBuyBtn = document.getElementById("btnAcquirePiece");
+  if (mainBuyBtn) mainBuyBtn.addEventListener("click", () => acquireCoutureSku(mainBuyBtn.getAttribute("data-buy-sku")));
   document.querySelectorAll(".finish-btn").forEach(b => b.addEventListener("click", () => {
     st.finish = b.getAttribute("data-finish") || "titanium";
     document.querySelectorAll(".finish-btn").forEach(x => x.classList.toggle("is-active", x === b));

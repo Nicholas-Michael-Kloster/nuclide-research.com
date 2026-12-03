@@ -46,7 +46,7 @@ test("shop_catalog and research_index satisfy pricing, schema, zero U+2014, and 
 
   const data = JSON.parse(rawJson);
   assert.ok(Array.isArray(data.shop_catalog), "shop_catalog must be an array");
-  assert.equal(data.shop_catalog.length, 21, "shop_catalog must define exactly 21 SKUs");
+  assert.equal(data.shop_catalog.length, 27, "shop_catalog must define all 27 authoritative SKUs");
 
   const seenSkus = new Set();
   const validModes = new Set(["free", "payment", "subscription"]);
@@ -58,12 +58,20 @@ test("shop_catalog and research_index satisfy pricing, schema, zero U+2014, and 
     seenSkus.add(item.sku);
 
     assert.equal(
-      item.unit_price_cents,
-      0,
-      `All live SKUs must be FREE (0 cents) during open preview; found ${item.unit_price_cents} on ${item.sku}`
+      Number.isInteger(item.unit_price_cents) && item.unit_price_cents >= 0,
+      true,
+      `Invalid unit_price_cents on ${item.sku}: ${item.unit_price_cents}`
     );
-    assert.equal(item.billing_mode, "free", `Live SKU ${item.sku} must have billing_mode === 'free'`);
-    assert.equal(item.interval, null, `Free SKU ${item.sku} must have interval === null`);
+    assert.ok(validModes.has(item.billing_mode), `Invalid billing_mode on ${item.sku}: ${item.billing_mode}`);
+    if (item.sku !== "ZOE-OPEN-CORE") {
+      assert.ok(item.unit_price_cents >= 8500, `Commercial SKU ${item.sku} must carry authoritative commercial pricing (>= $85)`);
+      assert.notEqual(item.billing_mode, "free", `Commercial SKU ${item.sku} must not be marked free`);
+    }
+    if (item.billing_mode === "subscription") {
+      assert.ok(item.interval === "month" || item.interval === "year", `Invalid subscription interval on ${item.sku}`);
+    } else {
+      assert.equal(item.interval, null, `Non-subscription SKU ${item.sku} must have interval === null`);
+    }
 
     const serializedItem = JSON.stringify(item).toLowerCase();
     assert.equal(serializedItem.includes("nicholas"), false, `Personal first-name leakage in ${item.sku}`);
