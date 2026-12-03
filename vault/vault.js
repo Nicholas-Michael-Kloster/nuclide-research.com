@@ -481,6 +481,8 @@
     document.getElementById("sealAadBound").textContent = "-";
     document.getElementById("sealPayloadBytes").textContent = "-";
     document.getElementById("sealEnvelopeSha").textContent = "-";
+    var sha384El = document.getElementById("sealEnvelopeSha384");
+    if (sha384El) { sha384El.textContent = "-"; }
     document.getElementById("sealHeaderSha").textContent = "-";
     document.getElementById("sealCipherSha").textContent = "-";
     document.getElementById("sealEnvelopePreview").textContent = "Awaiting local sealing...";
@@ -608,12 +610,18 @@
       var envelopeShaHex = bytesToHex(await sha256Bytes(envelopeBytes));
       var headerShaHex = bytesToHex(await sha256Bytes(aadBytes));
       var cipherShaHex = bytesToHex(await sha256Bytes(ctBytes));
+      var envelopeSha384Hex = bytesToHex(await sha384Bytes(envelopeBytes));
+      var headerSha384Hex = bytesToHex(await sha384Bytes(aadBytes));
+      var cipherSha384Hex = bytesToHex(await sha384Bytes(ctBytes));
 
       var receipt = {
         contract: "nuclide-seal-receipt/v1",
         envelope_sha256: envelopeShaHex,
         header_sha256: headerShaHex,
         ciphertext_sha256: cipherShaHex,
+        envelope_sha384: envelopeSha384Hex,
+        header_sha384: headerSha384Hex,
+        ciphertext_sha384: cipherSha384Hex,
         filename: filename,
         payload_bytes: plainBytes.length,
         kdf: "PBKDF2-HMAC-SHA-384",
@@ -627,9 +635,11 @@
 
       document.getElementById("sealSaltHex").textContent = bytesToHex(salt);
       document.getElementById("sealNonceHex").textContent = bytesToHex(nonce);
-      document.getElementById("sealAadBound").textContent = "true (canonical header SHA-256 bound)";
+      document.getElementById("sealAadBound").textContent = "true (canonical header SHA-256 + SHA-384 bound)";
       document.getElementById("sealPayloadBytes").textContent = String(plainBytes.length) + " bytes";
       document.getElementById("sealEnvelopeSha").textContent = envelopeShaHex;
+      var sha384OutEl = document.getElementById("sealEnvelopeSha384");
+      if (sha384OutEl) { sha384OutEl.textContent = envelopeSha384Hex; }
       document.getElementById("sealHeaderSha").textContent = headerShaHex;
       document.getElementById("sealCipherSha").textContent = cipherShaHex;
 
@@ -954,8 +964,12 @@
     var actualEnvelopeSha = bytesToHex(await sha256Bytes(sealBytes));
     var actualHeaderSha = bytesToHex(await sha256Bytes(policy.aadBytes));
     var actualCipherSha = bytesToHex(await sha256Bytes(policy.ctBytes));
+    var actualEnvelopeSha384 = bytesToHex(await sha384Bytes(sealBytes));
+    var actualHeaderSha384 = bytesToHex(await sha384Bytes(policy.aadBytes));
+    var actualCipherSha384 = bytesToHex(await sha384Bytes(policy.ctBytes));
 
     rows.push({ name: "envelope_sha256", ok: true, detail: actualEnvelopeSha });
+    rows.push({ name: "envelope_sha384", ok: true, detail: actualEnvelopeSha384 });
     rows.push({ name: "header_sha256 (aad_canonical)", ok: true, detail: actualHeaderSha });
     rows.push({ name: "ciphertext_sha256", ok: true, detail: actualCipherSha });
 
@@ -1002,6 +1016,41 @@
         { name: "receipt.cipher", ok: receipt.cipher === policy.header.cipher, detail: String(receipt.cipher) },
         { name: "receipt.sealed_at", ok: receipt.sealed_at === policy.header.sealed_at, detail: String(receipt.sealed_at) }
       ];
+
+      var sha384Pairs = [
+        { key: "envelope_sha384", actual: actualEnvelopeSha384 },
+        { key: "header_sha384", actual: actualHeaderSha384 },
+        { key: "ciphertext_sha384", actual: actualCipherSha384 }
+      ];
+      var presentSha384 = sha384Pairs.filter(function (p) {
+        return Object.prototype.hasOwnProperty.call(receipt, p.key);
+      });
+      if (presentSha384.length > 0) {
+        if (presentSha384.length !== sha384Pairs.length) {
+          checks.push({
+            name: "receipt.sha384_all_or_nothing",
+            ok: false,
+            detail: "Partial *_sha384 fields present (" + presentSha384.length + "/3); all three are required."
+          });
+        } else {
+          sha384Pairs.forEach(function (p) {
+            var val = receipt[p.key];
+            var validHex = typeof val === "string" && /^[0-9a-f]{96}$/.test(val);
+            checks.push({
+              name: "receipt." + p.key,
+              ok: validHex && val === p.actual,
+              detail: String(val)
+            });
+          });
+        }
+      } else {
+        checks.push({
+          name: "receipt.sha384_mode",
+          ok: true,
+          detail: "Legacy SHA-256-only receipt verified cleanly (no *_sha384 keys present)."
+        });
+      }
+
       checks.forEach(function (c) {
         if (!c.ok) { allOk = false; }
         rows.push(c);
@@ -1016,8 +1065,8 @@
         "VERIFIED_INTACT",
         "ok",
         receiptText
-          ? "VERIFIED_INTACT: Policy invariants and all receipt.json SHA-256 digests match cleanly with zero passphrase exposure."
-          : "VERIFIED_INTACT: Envelope satisfies all nuclide-seal/v1 policy invariants. Supply receipt.json to cross-check SHA-256 digests.",
+          ? "VERIFIED_INTACT: Policy invariants and all receipt.json SHA-256 / SHA-384 digests match cleanly with zero passphrase exposure."
+          : "VERIFIED_INTACT: Envelope satisfies all nuclide-seal/v1 policy invariants. Supply receipt.json to cross-check SHA-256 / SHA-384 digests.",
         "ok"
       );
     } else {
@@ -1026,7 +1075,7 @@
         alertBox,
         "TAMPER_DETECTED",
         "error",
-        "TAMPER_DETECTED: One or more receipt fields or SHA-256 digests do not match the .nuclide.seal envelope.",
+        "TAMPER_DETECTED: One or more receipt fields or SHA-256 / SHA-384 digests do not match the .nuclide.seal envelope.",
         "error"
       );
     }

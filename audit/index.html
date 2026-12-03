@@ -102,16 +102,16 @@
         <aside class="hero-portrait-stage audit-summary-card" aria-label="Package & Deliverable Summary">
           <div class="gem-window-bar">
             <span class="gem-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="gem-window-title">NUCLIDE-CRYPTOGATE v0.1.0</span>
+            <span class="gem-window-title">NUCLIDE-CRYPTOGATE v0.1+</span>
             <span class="gem-badge">GPL-3.0 / COMMERCIAL</span>
           </div>
           <div class="audit-card-body">
             <h3>Included Across the Suite</h3>
             <ul class="audit-check-list">
-              <li><strong>NCG-001..NCG-014 Static &amp; CNSA 2.0 Scanner:</strong> Detects MD5, SHA-1, 3DES/DES, RC4, Blowfish, AES-ECB, weak RSA (&lt;2048), TLSv1.0/1.1, static IVs, hardcoded key literals, non-CSPRNG, and classical ECC/RSA/SHA-256 transitions.</li>
-              <li><strong>Active Zero-Bluff Verifiers:</strong> ECB block collisions, CTR nonce-reuse crib recovery, LCG PRNG parameter recovery, and bounded RSA Fermat factoring with honest abstention on sound controls.</li>
-              <li><strong>8-Lab Offline Workbook &amp; Grader:</strong> Hands-on cryptanalysis and CNSA 2.0 triage kit with SHA-256 sealed challenges and <code>lab_grader.py</code>.</li>
-              <li><strong>Compliance Exports:</strong> Valid CycloneDX 1.5 CBOM, GitHub Code Scanning SARIF 2.1.0, and SHA-256 sealed HTML/Markdown executive scorecards.</li>
+              <li><strong>NCG-001..NCG-015 Static &amp; CNSA 2.0 Scanner:</strong> Detects MD5, SHA-1, 3DES/DES, RC4, Blowfish, AES-ECB, weak RSA (&lt;2048), TLSv1.0/1.1, static IVs, hardcoded keys, non-CSPRNG, classical ECC/RSA/SHA-256 transitions, and <code>NCG-015 Secret-Prefix Hash MAC</code> while recognizing <code>SHA3-384/512</code>, <code>SHAKE256</code>, <code>KMAC256</code>, <code>BLAKE3</code>, <code>LMS</code>, and <code>XMSS</code>.</li>
+              <li><strong>Active Zero-Bluff Verifiers:</strong> ECB block collisions, CTR nonce-reuse crib recovery, LCG PRNG parameter recovery, bounded RSA Fermat factoring, and <code>nuclide-cryptogate verify sha512-lenext</code> (<code>DECIDE_SIGNAL</code> vs 5 immune refusals <code>REFUSED_IMPOSSIBLE</code>).</li>
+              <li><strong>Verified Release &amp; Performance:</strong> <code>140/140</code> pytest passing, <code>0</code> strict <code>mypy</code> issues across 9 source files, and warm-cache interleaved <code>benchmark_site_integrity</code> on this 65-file site: <code>80.19 ms</code> mean (<code>67.5 MB/s</code> single-pass bounded-chunk Merkle seal, <code>1.02x</code> vs warm single-worker <code>81.80 ms</code>, <code>warmup_completed=True</code>, <code>interleaved=True</code>, <code>equivalence_verified=True</code>).</li>
+              <li><strong>8-Lab Offline Workbook &amp; Compliance Exports:</strong> SHA-256 sealed challenges with <code>lab_grader.py</code>, CycloneDX 1.5 CBOM, SARIF 2.1.0, and dual SHA-256/SHA-384 Vault receipts.</li>
             </ul>
           </div>
         </aside>
@@ -168,11 +168,11 @@
             <div class="scorecard-id">
               <span class="sc-pill">PROJECT: <strong id="scProject">demo_fintech_repo</strong></span>
               <span class="sc-pill">CONTRACT: <code id="scContract">nuclide-cryptogate.scorecard.v1</code></span>
-              <span class="sc-pill">GENERATED: <code id="scGenerated">2026-12-02T14:46:57Z</code></span>
+              <span class="sc-pill">GENERATED: <code id="scGenerated">2026-12-02T23:53:38Z</code></span>
             </div>
             <div class="sc-seal-wrap">
               <span class="sc-seal-label">SHA-256 SEAL:</span>
-              <code id="scSeal" class="sc-seal-hash">ab7173991fb5d8a740b4b6b8df7491dcc0ab86b7c0df279d7366c0cb2c9c54cf</code>
+              <code id="scSeal" class="sc-seal-hash">df443ab7f6b91c0e4658fbe01af7efb7b5d386ae3f083cd30cbaebfcce9690da</code>
             </div>
           </div>
 
@@ -385,11 +385,11 @@
         <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors</a>
       </div>
-      <div class="footer-note">Verified live via 64-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
+      <div class="footer-note">Verified live via 65-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
     </div>
   </footer>
 
   <script src="../chrome.js" defer></script>
-  <script src="./audit.js" defer integrity="sha384-A3t9c5r3e1gmKehRewyTOgYKSTXAVg39y0ieGwz1qL8yi04S5is8dMFTgMNgNg/J"></script>
+  <script src="./audit.js" defer integrity="sha384-Mf0FoRWvPmc+sjBIFDEfV1LQpSTpayCwQQaHcgi9MkCyl25u2aKPhWF3p4wLUmP5"></script>
 </body>
 </html>

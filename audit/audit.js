@@ -13,11 +13,11 @@
       cadence: "GNU GPL-3.0-or-later · 100% offline",
       highlight: false,
       features: [
-        "Pure Python 3.10+ stdlib nuclide-cryptogate CLI & GitHub Action",
-        "NCG-001..NCG-014 crypto-hygiene & CNSA 2.0 static scanner",
-        "Active zero-bluff ECB, CTR, LCG & RSA Fermat verifiers",
-        "CycloneDX 1.5 CBOM, SARIF 2.1.0 & SHA-256 scorecard generator",
-        "Full 5-lab zero-install Browser Crypto Lab playground"
+        "Pure Python 3.10+ stdlib nuclide-cryptogate CLI & GitHub Action (140/140 pytest, 0 strict mypy issues)",
+        "NCG-001..NCG-015 scanner (incl. Secret-Prefix Hash MAC + SHA3-384/512, SHAKE256, KMAC256, BLAKE3, LMS, XMSS)",
+        "Active zero-bluff ECB, CTR, LCG, RSA Fermat & verify sha512-lenext verifiers",
+        "CycloneDX 1.5 CBOM, SARIF 2.1.0, dual SHA-384 Vault & single-pass 67.5 MB/s (80.19 ms mean) Merkle site-integrity seal",
+        "Full 6-lab zero-install Browser Crypto Lab playground"
       ],
       primary_label: "Open Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
@@ -87,13 +87,13 @@
   var SAMPLE_SCORECARD = {
     contract: "nuclide-cryptogate.scorecard.v1",
     project_name: "demo_fintech_repo",
-    generated_at: "2026-12-02T14:46:57Z",
+    generated_at: "2026-12-02T23:53:38Z",
     grade: "F",
     cnsa2_readiness_pct: 0.0,
     files_scanned: 3,
     severity_counts: { CRITICAL: 5, HIGH: 8, MEDIUM: 0, LOW: 0 },
     cwe_breakdown: { "CWE-326": 1, "CWE-327": 4, "CWE-328": 4, "CWE-329": 1, "CWE-338": 2, "CWE-798": 1 },
-    report_sha256: "ab7173991fb5d8a740b4b6b8df7491dcc0ab86b7c0df279d7366c0cb2c9c54cf",
+    report_sha256: "df443ab7f6b91c0e4658fbe01af7efb7b5d386ae3f083cd30cbaebfcce9690da",
     primary_source_findings: [
       { file: "legacy_payments.py", line: 7, rule_id: "NCG-010", cwe: "CWE-798", severity: "CRITICAL", algorithm: "Hardcoded Key" },
       { file: "legacy_payments.py", line: 8, rule_id: "NCG-009", cwe: "CWE-329", severity: "CRITICAL", algorithm: "Static IV" },
@@ -158,6 +158,20 @@
         z_score: 0.0,
         m2_unbiased: 0.0,
         evidence_summary: "Abstaining: Fermat search exhausted max_steps=100 without factoring n."
+      },
+      {
+        mode: "sha512-lenext",
+        status: "DECIDE_SIGNAL",
+        z_score: 64.0,
+        m2_unbiased: 1.0,
+        evidence_summary: "FIPS 180-4 SHA-512 length extension succeeded on sha512_prefix_mac (guessed_key_len=16, glue_pad_bytes=103)."
+      },
+      {
+        mode: "sha512-lenext",
+        status: "REFUSED_IMPOSSIBLE",
+        z_score: 0.0,
+        m2_unbiased: 0.0,
+        evidence_summary: "Refused (hmac_sha512): HMAC-SHA-512 wraps the inner hash inside an outer keyed compression H((K^opad) || inner), preventing Merkle-Damgard state continuation."
       }
     ],
     roadmap_72h: [

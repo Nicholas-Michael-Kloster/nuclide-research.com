@@ -37,14 +37,54 @@
       'SIG_SUITE = "ML-DSA-87"',
       'CIPHER_SUITE = "AES-256-GCM"',
       'DIGEST_SUITE = "SHA-384"',
-      'BACKUP_DIGEST = "SHA-512"',
+      'SPONGE_DIGEST = "SHA3-512"',
+      'XOF_SUITE = "SHAKE256"',
+      'MAC_SUITE = "KMAC256"',
+      'TREE_HASH = "BLAKE3"',
       'nonce = secrets.token_bytes(12)',
       'digest = hashlib.sha384(payload).hexdigest()'
-    ].join("\n")
+    ].join("\n"),
+    sha512DemoSecret: "nuclide-demo-key",
+    sha512OrigMsg: "role=user&tier=free",
+    sha512KeyLen: "16",
+    sha512Append: "&role=admin&verified=1"
   };
 
   /* Grounded directly in verified offline observatory benchmark runs */
   var DIFFUSION_CURVES = {
+    sha512_rounds: {
+      label: "SHA-512 (1..80 Rounds FIPS 180-4 Observatory)",
+      cliffRound: 20,
+      experimental: false,
+      note: "Grounded in sha512-observatory-report.json (seed=20260512, 64 trials/round). Reduced-round collapse at r=1..16 crosses into ABSTAIN_INSUFFICIENT_EVIDENCE at r=20; full 80-round SHA-512 has zero known practical collision/preimage breaks (full80_break_claimed=False).",
+      points: [
+        { rounds: 1, z_score: 46063.5199, m2_unbiased: 0.996097, estimated_s_min: 2, sac_mean: 0.00061, action: "DECIDE_SIGNAL" },
+        { rounds: 2, z_score: 45028.7463, m2_unbiased: 0.973809, estimated_s_min: 2, sac_mean: 0.003357, action: "DECIDE_SIGNAL" },
+        { rounds: 4, z_score: 38985.0098, m2_unbiased: 0.843629, estimated_s_min: 2, sac_mean: 0.029846, action: "DECIDE_SIGNAL" },
+        { rounds: 8, z_score: 21534.1629, m2_unbiased: 0.467744, estimated_s_min: 2, sac_mean: 0.142822, action: "DECIDE_SIGNAL" },
+        { rounds: 12, z_score: 8558.2266, m2_unbiased: 0.188247, estimated_s_min: 4, sac_mean: 0.273346, action: "DECIDE_SIGNAL" },
+        { rounds: 16, z_score: 1524.7998, m2_unbiased: 0.03675, estimated_s_min: 16, sac_mean: 0.39566, action: "DECIDE_SIGNAL" },
+        { rounds: 20, z_score: 2.6793, m2_unbiased: 0.003964, estimated_s_min: 1801, sac_mean: 0.495178, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" },
+        { rounds: 24, z_score: -0.7805, m2_unbiased: 0.003889, estimated_s_min: 2394, sac_mean: 0.499847, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" },
+        { rounds: 40, z_score: 0.7972, m2_unbiased: 0.003923, estimated_s_min: 2082, sac_mean: 0.50296, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" },
+        { rounds: 60, z_score: -0.2214, m2_unbiased: 0.003901, estimated_s_min: 2273, sac_mean: 0.499512, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" },
+        { rounds: 80, z_score: 1.3507, m2_unbiased: 0.003935, estimated_s_min: 1991, sac_mean: 0.499634, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" }
+      ]
+    },
+    kloster_sponge_tree_512: {
+      label: "KLOSTER-SPONGE-TREE-512 (Experimental 1..12 Rounds)",
+      cliffRound: 4,
+      experimental: true,
+      note: "experimental_only=True | production_ready=False | independent_peer_review=False | unbreakable_claim=False (Experimental 1024-bit ARX+Chi sponge + 4-ary Merkle tree from nextgen-crypto-bench-report.json; NOT for production use).",
+      points: [
+        { rounds: 1, z_score: 29649.2346, m2_unbiased: 0.855452, estimated_s_min: 2, sac_mean: 0.019043, action: "DECIDE_SIGNAL" },
+        { rounds: 2, z_score: 9997.688, m2_unbiased: 0.291047, estimated_s_min: 3, sac_mean: 0.13562, action: "DECIDE_SIGNAL" },
+        { rounds: 3, z_score: 39.8075, m2_unbiased: 0.00505, estimated_s_min: 335, sac_mean: 0.44279, action: "DECIDE_SIGNAL" },
+        { rounds: 4, z_score: 0.406, m2_unbiased: 0.003918, estimated_s_min: 1583, sac_mean: 0.501261, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" },
+        { rounds: 8, z_score: 1.8675, m2_unbiased: 0.00396, estimated_s_min: 1407, sac_mean: 0.497803, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" },
+        { rounds: 12, z_score: -0.7381, m2_unbiased: 0.003885, estimated_s_min: 1754, sac_mean: 0.499959, action: "ABSTAIN_INSUFFICIENT_EVIDENCE" }
+      ]
+    },
     nuclide_arx_spn_128: {
       label: "NUCLIDE-ARX-SPN-128 (Experimental Testbed)",
       cliffRound: 8,
@@ -113,6 +153,119 @@
       ]
     }
   };
+
+  var NEXTGEN_BENCH_ROWS = [
+    {
+      primitive: "SHA-512",
+      backend: "stdlib_openssl_c",
+      sizeBytes: "64",
+      lenExtProof: "No (raw H(K||M) vulnerable)",
+      cnsa2Status: "LEGACY_OR_PAIR_WITH_HMAC",
+      quantumSec: "170.7b BHT / 256b Grover",
+      perfMetric: "451.534 MB/s @ 64K (138.417 us) | 1,550,748.24 op/s @ 64B (0.645 us) | 6.335 us @ 4K",
+      experimental: false,
+      flagsNote: "production_ready=True; pair with HMAC or migrate to SHA-384"
+    },
+    {
+      primitive: "SHA-384",
+      backend: "stdlib_openssl_c",
+      sizeBytes: "48",
+      lenExtProof: "Yes (128-bit truncation)",
+      cnsa2Status: "APPROVED_CNSA2_STANDARD",
+      quantumSec: "128.0b BHT / 192b Grover",
+      perfMetric: "473.351 MB/s @ 64K (132.037 us) | 1,126,544.77 op/s @ 64B (0.888 us) | 8.358 us @ 4K",
+      experimental: false,
+      flagsNote: "production_ready=True; mandatory CNSA 2.0 classical hash"
+    },
+    {
+      primitive: "SHA3-512",
+      backend: "stdlib_openssl_c",
+      sizeBytes: "64",
+      lenExtProof: "Yes (Keccak c=1024 sponge)",
+      cnsa2Status: "APPROVED_NIST_FIPS202",
+      quantumSec: "170.7b BHT / 256b Grover",
+      perfMetric: "162.324 MB/s @ 64K (385.033 us) | 995,758.07 op/s @ 64B (1.004 us) | 26.080 us @ 4K",
+      experimental: false,
+      flagsNote: "production_ready=True; natively immune to length extension"
+    },
+    {
+      primitive: "SHAKE256",
+      backend: "stdlib_openssl_c",
+      sizeBytes: "64 (XOF)",
+      lenExtProof: "Yes (Keccak sponge XOF)",
+      cnsa2Status: "APPROVED_NIST_FIPS202_CNSA2_PQC_HASH",
+      quantumSec: "170.7b BHT / 256b Grover",
+      perfMetric: "357.236 MB/s @ 64K (174.954 us) | 1,019,321.23 op/s @ 64B (0.981 us) | 16.133 us @ 4K",
+      experimental: false,
+      flagsNote: "production_ready=True; core XOF inside ML-KEM & ML-DSA"
+    },
+    {
+      primitive: "KMAC256",
+      backend: "pycryptodome_c",
+      sizeBytes: "32 (tag)",
+      lenExtProof: "Yes (SP 800-185 cSHAKE256)",
+      cnsa2Status: "APPROVED_NIST_SP800_185",
+      quantumSec: "128b Grover key/forgery",
+      perfMetric: "251.833 MB/s @ 64K (248.180 us) | 68,383.39 op/s @ 64B (14.623 us) | 25.215 us @ 4K",
+      experimental: false,
+      flagsNote: "production_ready=True; keyed PRF/MAC immune to length extension"
+    },
+    {
+      primitive: "BLAKE3",
+      backend: "pure_python_reference",
+      sizeBytes: "32",
+      lenExtProof: "Yes (Merkle ROOT domain tag)",
+      cnsa2Status: "MODERN_HIGH_SPEED_NON_CNSA2",
+      quantumSec: "85.3b BHT / 128b Grover",
+      perfMetric: "1.072 MB/s @ 64K (58,277.320 us) | 22,736.05 op/s @ 64B (43.983 us) | 3,589.147 us @ 4K",
+      experimental: false,
+      flagsNote: "6/6 official vectors OK (C/SIMD native reaches multi-GB/s)"
+    },
+    {
+      primitive: "ML-KEM-1024",
+      backend: "repo_pqc_lab_model",
+      sizeBytes: "1568 ct / 1568 pk",
+      lenExtProof: "N/A (FIPS 203 KEM)",
+      cnsa2Status: "APPROVED_CNSA2_REQUIRED_2030",
+      quantumSec: "271.62b BKZ PQ (Cat 5)",
+      perfMetric: "57.94 op/s (17,258.77 us lab_model_run)",
+      experimental: false,
+      flagsNote: "FIPS 203 Cat 5 BKZ bounds (offline n=16 lab model, not liboqs)"
+    },
+    {
+      primitive: "ML-DSA-87",
+      backend: "repo_pqc_lab_model",
+      sizeBytes: "4627 sig / 2592 pk",
+      lenExtProof: "N/A (FIPS 204 Signature)",
+      cnsa2Status: "APPROVED_CNSA2_REQUIRED_2030",
+      quantumSec: "391.14b BKZ PQ (Cat 5)",
+      perfMetric: "0.34 op/s (2,937,584.88 us lab_model_run)",
+      experimental: false,
+      flagsNote: "FIPS 204 Cat 5 BKZ bounds (offline n=16 lab model, not liboqs)"
+    },
+    {
+      primitive: "LMS/XMSS",
+      backend: "repo_pqc_lab_model",
+      sizeBytes: "1772 LMS / 2820 XMSS",
+      lenExtProof: "Yes (SP 800-208 stateful tree)",
+      cnsa2Status: "APPROVED_CNSA2_SOFTWARE_FIRMWARE",
+      quantumSec: "85.3b BHT / 128b 2nd-preimage",
+      perfMetric: "107.23 op/s (9,325.45 us lab_model_run)",
+      experimental: false,
+      flagsNote: "SP 800-208 H=20 sizes (56B LMS pk / 68B XMSS pk)"
+    },
+    {
+      primitive: "KLOSTER-SPONGE-TREE-512",
+      backend: "pure_python_reference",
+      sizeBytes: "64",
+      lenExtProof: "Yes (4-ary 0x04 root tag)",
+      cnsa2Status: "EXPERIMENTAL_NOT_FOR_PRODUCTION",
+      quantumSec: "unverified_experimental",
+      perfMetric: "0.442 MB/s @ 64K (141,397.652 us) | 2,035.39 op/s @ 64B (491.307 us) | 9,245.178 us @ 4K",
+      experimental: true,
+      flagsNote: "experimental_only=True, production_ready=False, unbreakable_claim=False, independent_peer_review=False"
+    }
+  ];
 
   function el(tag, attrs, text) {
     var node = document.createElement(tag);
@@ -638,12 +791,24 @@
     { id: "NCG-014", cwe: "CWE-326", sev: "LOW", alg: "SHA-256", status: "TRANSITION_REQUIRED", prim: "hash", re: /(?:\bSHA[-_]?256\b|hashlib\.sha256\b)/i }
   ];
 
+  var HASHLIB_MD_CALL_RE = /\bhashlib\.(?:md5|sha1|sha256|sha512)\s*\(/gi;
+  var SECRET_KEY_IDENT_RE = /\b(?:[a-z0-9_]*secret[a-z0-9_]*|[a-z0-9_]*_key[a-z0-9_]*|key(?:[0-9_][a-z0-9_]*)?)\b/i;
+  var LITERAL_PREFIX_CONCAT_RE = /b?["'][^"']*["']\s*\+/i;
+  var SUPPRESSED_BY_NCG015 = { "NCG-001": true, "NCG-002": true, "NCG-014": true };
+
   var COMPLIANT_RULES = [
     { alg: "ML-KEM-1024", prim: "kem", re: /\bML[-_]?KEM[-_]?1024\b/i },
     { alg: "ML-DSA-87", prim: "signature", re: /\bML[-_]?DSA[-_]?87\b/i },
     { alg: "AES-256-GCM", prim: "block-cipher", re: /\bAES[-_]?256[-_]?GCM\b/i },
     { alg: "SHA-384", prim: "hash", re: /(?:\bSHA[-_]?384\b|hashlib\.sha384\b)/i },
-    { alg: "SHA-512", prim: "hash", re: /(?:\bSHA[-_]?512\b|hashlib\.sha512\b)/i }
+    { alg: "SHA-512", prim: "hash", re: /(?:\bSHA[-_]?512(?!\s*\/\s*(?:224|256))\b|hashlib\.sha512\b)/i },
+    { alg: "SHA3-384", prim: "hash", re: /(?:\bSHA3[-_]?384\b|hashlib\.sha3_384\b)/i },
+    { alg: "SHA3-512", prim: "hash", re: /(?:\bSHA3[-_]?512\b|hashlib\.sha3_512\b)/i },
+    { alg: "SHAKE256", prim: "xof", re: /(?:\bSHAKE[-_]?256\b|hashlib\.shake_256\b)/i },
+    { alg: "KMAC256", prim: "mac", re: /\bKMAC[-_]?256\b/i },
+    { alg: "BLAKE3", prim: "hash", re: /\bBLAKE3\b/i },
+    { alg: "LMS", prim: "signature", re: /\bLMS\b/i },
+    { alg: "XMSS", prim: "signature", re: /\bXMSS\b/i }
   ];
 
   var WEAK_RSA_RE = /(?:\bRSA[-_/:\s"']*(?:512|768|1024|1536)\b|\b(?:rsa[-_]?bits|rsa[-_]?key[-_]?size|key_size|modulus_bits|RSA_KEY_SIZE)["']?\s*[:=]\s*(?:512|768|1024|1536)\b)/i;
@@ -653,8 +818,98 @@
 
   var lastGeneratedCbom = null;
 
+  function findLineNumber(lineStarts, charIdx) {
+    var lo = 0;
+    var hi = lineStarts.length;
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if (lineStarts[mid] <= charIdx) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    return lo;
+  }
+
+  function findNcg015CallSpans(text, lineStarts) {
+    var startLines = [];
+    var suppressedLines = {};
+    if (!lineStarts.length) {
+      return { startLines: startLines, suppressedLines: suppressedLines };
+    }
+    HASHLIB_MD_CALL_RE.lastIndex = 0;
+    var match;
+    while ((match = HASHLIB_MD_CALL_RE.exec(text)) !== null) {
+      var openIdx = match.index + match[0].length - 1;
+      var limit = Math.min(text.length, openIdx + 4096);
+      var depth = 1;
+      var quote = null;
+      var escaped = false;
+      var closeIdx = -1;
+      for (var idx = openIdx + 1; idx < limit; idx += 1) {
+        var ch = text.charAt(idx);
+        if (quote !== null) {
+          if (escaped) {
+            escaped = false;
+          } else if (ch === "\\") {
+            escaped = true;
+          } else if (ch === quote) {
+            quote = null;
+          }
+        } else {
+          if (ch === "'" || ch === "\"") {
+            quote = ch;
+          } else if (ch === "(") {
+            depth += 1;
+          } else if (ch === ")") {
+            depth -= 1;
+            if (depth === 0) {
+              closeIdx = idx;
+              break;
+            }
+          }
+        }
+      }
+      if (closeIdx === -1) {
+        HASHLIB_MD_CALL_RE.lastIndex = openIdx + 1;
+        continue;
+      }
+      var argText = text.slice(openIdx + 1, closeIdx);
+      if (argText.indexOf("+") !== -1 && (SECRET_KEY_IDENT_RE.test(argText) || LITERAL_PREFIX_CONCAT_RE.test(argText))) {
+        var startLine = findLineNumber(lineStarts, match.index);
+        var endLine = findLineNumber(lineStarts, closeIdx);
+        startLines.push(startLine);
+        for (var ln = startLine; ln <= endLine; ln += 1) {
+          suppressedLines[ln] = true;
+        }
+        HASHLIB_MD_CALL_RE.lastIndex = closeIdx + 1;
+      } else {
+        HASHLIB_MD_CALL_RE.lastIndex = openIdx + 1;
+      }
+    }
+    return { startLines: startLines, suppressedLines: suppressedLines };
+  }
+
   function scanSnippet(text, projectName) {
-    var lines = (text || "").split(/\r?\n/);
+    var srcText = text || "";
+    var lines = srcText.split(/\r?\n/);
+    var lineStarts = [];
+    var offset = 0;
+    var rawSegments = srcText.match(/[^\r\n]*(?:\r?\n|$)/g) || [];
+    for (var sIdx = 0; sIdx < rawSegments.length; sIdx += 1) {
+      if (rawSegments[sIdx].length === 0) {
+        continue;
+      }
+      lineStarts.push(offset);
+      offset += rawSegments[sIdx].length;
+    }
+    var ncg015Info = findNcg015CallSpans(srcText, lineStarts);
+    var ncg015StartsByLine = {};
+    ncg015Info.startLines.forEach(function (sl) {
+      ncg015StartsByLine[sl] = (ncg015StartsByLine[sl] || 0) + 1;
+    });
+
     var findings = [];
     var invMap = {};
     var sevCounts = { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 };
@@ -691,7 +946,17 @@
         addInv("DES", "NON_COMPLIANT", "block-cipher");
       }
 
+      var ncg015Hit = !!ncg015Info.suppressedLines[lineNo];
+      var ncg015Count = ncg015StartsByLine[lineNo] || 0;
+      for (var nIdx = 0; nIdx < ncg015Count; nIdx += 1) {
+        findings.push({ line: lineNo, rule_id: "NCG-015", severity: "HIGH", algorithm: "Secret-Prefix Hash MAC", cnsa2_status: "NON_COMPLIANT" });
+        sevCounts.HIGH += 1;
+        addInv("Secret-Prefix Hash MAC", "NON_COMPLIANT", "mac");
+      }
       SCAN_RULES.forEach(function (r) {
+        if (ncg015Hit && SUPPRESSED_BY_NCG015[r.id]) {
+          return;
+        }
         if (r.re.test(rawLine)) {
           findings.push({ line: lineNo, rule_id: r.id, severity: r.sev, algorithm: r.alg, cnsa2_status: r.status });
           sevCounts[r.sev] += 1;
@@ -699,11 +964,13 @@
         }
       });
 
-      COMPLIANT_RULES.forEach(function (c) {
-        if (c.re.test(rawLine)) {
-          addInv(c.alg, "COMPLIANT", c.prim);
-        }
-      });
+      if (!ncg015Hit) {
+        COMPLIANT_RULES.forEach(function (c) {
+          if (c.re.test(rawLine)) {
+            addInv(c.alg, "COMPLIANT", c.prim);
+          }
+        });
+      }
     });
 
     var inventory = Object.keys(invMap).sort().map(function (k) { return invMap[k]; });
@@ -825,10 +1092,10 @@
   }
 
   /* LAB 5: ROUND-DIFFUSION CLIFF EXPLORER */
-  var activeCipherKey = "nuclide_arx_spn_128";
+  var activeCipherKey = "sha512_rounds";
 
   function renderDiffusionCliff() {
-    var curve = DIFFUSION_CURVES[activeCipherKey] || DIFFUSION_CURVES.nuclide_arx_spn_128;
+    var curve = DIFFUSION_CURVES[activeCipherKey] || DIFFUSION_CURVES.sha512_rounds;
     document.getElementById("t13ExperimentalFlagBox").textContent = curve.note;
     document.getElementById("t13ChartTitle").textContent = curve.label + " (log10(1 + |Z|) Diffusion Cliff)";
 
@@ -840,7 +1107,7 @@
       tr.appendChild(el("td", { "data-label": "Distinguisher Z" }, pt.z_score.toFixed(4)));
       var statCell = pt.m2_unbiased === null
         ? ("N/A (calibrated_score=" + pt.calibrated_score.toFixed(6) + ")")
-        : pt.m2_unbiased.toFixed(6);
+        : (pt.m2_unbiased.toFixed(6) + (pt.sac_mean !== undefined ? (" (SAC=" + pt.sac_mean.toFixed(4) + ")") : ""));
       tr.appendChild(el("td", { "data-label": "Coincidence M2" }, statCell));
       tr.appendChild(el("td", { "data-label": "Est. S_min" }, String(pt.estimated_s_min)));
       tr.appendChild(el("td", { "data-label": "Gate Verdict" }, pt.action));
@@ -861,8 +1128,9 @@
 
     svg.appendChild(svgEl("rect", { x: 0, y: 0, width: w, height: h, fill: "#10060B", rx: 8 }));
 
-    var maxLog = 4.2;
-    for (var tick = 0; tick <= 4; tick += 1) {
+    var maxLog = (activeCipherKey === "sha512_rounds" || activeCipherKey === "kloster_sponge_tree_512") ? 5.0 : 4.2;
+    var maxTick = Math.floor(maxLog);
+    for (var tick = 0; tick <= maxTick; tick += 1) {
       var yTick = padT + plotH - (tick / maxLog) * plotH;
       svg.appendChild(svgEl("line", {
         x1: padL, y1: yTick.toFixed(1), x2: w - padR, y2: yTick.toFixed(1),
@@ -928,6 +1196,326 @@
         "font-family": "IBM Plex Mono, monospace", "font-size": 9.5
       }, pt.z_score >= 100 ? pt.z_score.toFixed(0) : pt.z_score.toFixed(2)));
     });
+  }
+
+  function renderNextgenBenchmark() {
+    var tbody = document.getElementById("nextgenBenchBody");
+    if (!tbody) {
+      return;
+    }
+    tbody.textContent = "";
+    NEXTGEN_BENCH_ROWS.forEach(function (row) {
+      var tr = el("tr");
+      var tdPrim = el("td", { "data-label": "Primitive" });
+      tdPrim.appendChild(el("strong", null, row.primitive));
+      tr.appendChild(tdPrim);
+
+      var tdBackend = el("td", { "data-label": "Backend" });
+      tdBackend.appendChild(el("code", null, row.backend));
+      tr.appendChild(tdBackend);
+
+      tr.appendChild(el("td", { "data-label": "Size (B)" }, row.sizeBytes));
+      tr.appendChild(el("td", { "data-label": "Len-Ext Proof" }, row.lenExtProof));
+      tr.appendChild(el("td", { "data-label": "CNSA 2.0 Status" }, row.cnsa2Status));
+      tr.appendChild(el("td", { "data-label": "Quantum Sec" }, row.quantumSec));
+      tr.appendChild(el("td", { "data-label": "64 KiB / Ops" }, row.perfMetric));
+
+      var tdFlags = el("td", { "data-label": "Flags & Notes" });
+      tdFlags.appendChild(el("span", {
+        className: row.experimental ? "bench-flag-exp" : "bench-flag-ok"
+      }, row.experimental ? "experimental_only=True" : "production_ready=True"));
+      tdFlags.appendChild(document.createTextNode(" " + row.flagsNote));
+      tr.appendChild(tdFlags);
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* LAB 6: PURE-JS BIGINT 64-BIT FIPS 180-4 SHA-512 LENGTH EXTENSION VS REFUSALS */
+  var SHA512_MASK64 = 0xffffffffffffffffn;
+  var SHA512_IV = [
+    0x6a09e667f3bcc908n,
+    0xbb67ae8584caa73bn,
+    0x3c6ef372fe94f82bn,
+    0xa54ff53a5f1d36f1n,
+    0x510e527fade682d1n,
+    0x9b05688c2b3e6c1fn,
+    0x1f83d9abfb41bd6bn,
+    0x5be0cd19137e2179n
+  ];
+  var SHA512_K = [
+    0x428a2f98d728ae22n, 0x7137449123ef65cdn, 0xb5c0fbcfec4d3b2fn, 0xe9b5dba58189dbbcn,
+    0x3956c25bf348b538n, 0x59f111f1b605d019n, 0x923f82a4af194f9bn, 0xab1c5ed5da6d8118n,
+    0xd807aa98a3030242n, 0x12835b0145706fben, 0x243185be4ee4b28cn, 0x550c7dc3d5ffb4e2n,
+    0x72be5d74f27b896fn, 0x80deb1fe3b1696b1n, 0x9bdc06a725c71235n, 0xc19bf174cf692694n,
+    0xe49b69c19ef14ad2n, 0xefbe4786384f25e3n, 0x0fc19dc68b8cd5b5n, 0x240ca1cc77ac9c65n,
+    0x2de92c6f592b0275n, 0x4a7484aa6ea6e483n, 0x5cb0a9dcbd41fbd4n, 0x76f988da831153b5n,
+    0x983e5152ee66dfabn, 0xa831c66d2db43210n, 0xb00327c898fb213fn, 0xbf597fc7beef0ee4n,
+    0xc6e00bf33da88fc2n, 0xd5a79147930aa725n, 0x06ca6351e003826fn, 0x142929670a0e6e70n,
+    0x27b70a8546d22ffcn, 0x2e1b21385c26c926n, 0x4d2c6dfc5ac42aedn, 0x53380d139d95b3dfn,
+    0x650a73548baf63den, 0x766a0abb3c77b2a8n, 0x81c2c92e47edaee6n, 0x92722c851482353bn,
+    0xa2bfe8a14cf10364n, 0xa81a664bbc423001n, 0xc24b8b70d0f89791n, 0xc76c51a30654be30n,
+    0xd192e819d6ef5218n, 0xd69906245565a910n, 0xf40e35855771202an, 0x106aa07032bbd1b8n,
+    0x19a4c116b8d2d0c8n, 0x1e376c085141ab53n, 0x2748774cdf8eeb99n, 0x34b0bcb5e19b48a8n,
+    0x391c0cb3c5c95a63n, 0x4ed8aa4ae3418acbn, 0x5b9cca4f7763e373n, 0x682e6ff3d6b2b8a3n,
+    0x748f82ee5defb2fcn, 0x78a5636f43172f60n, 0x84c87814a1f0ab72n, 0x8cc702081a6439ecn,
+    0x90befffa23631e28n, 0xa4506cebde82bde9n, 0xbef9a3f7b2c67915n, 0xc67178f2e372532bn,
+    0xca273eceea26619cn, 0xd186b8c721c0c207n, 0xeada7dd6cde0eb1en, 0xf57d4f7fee6ed178n,
+    0x06f067aa72176fban, 0x0a637dc5a2c898a6n, 0x113f9804bef90daen, 0x1b710b35131c471bn,
+    0x28db77f523047d84n, 0x32caab7b40c72493n, 0x3c9ebe0a15c9bebcn, 0x431d67c49c100d4cn,
+    0x4cc5d4becb3e42b6n, 0x597f299cfc657e2an, 0x5fcb6fab3ad6faecn, 0x6c44198c4a475817n
+  ];
+
+  var SHA512_IMMUNE_REASONS = {
+    hmac_sha512: "HMAC-SHA-512 wraps the inner digest inside an outer keyed compression H((K^opad) || inner), blocking state continuation.",
+    sha512_256: "FIPS 180-4 SHA-512/256 truncates half of the 512-bit internal chaining state (h4..h7), making state recovery impossible.",
+    sha3_512: "FIPS 202 SHA3-512 uses a Keccak-f[1600] sponge with c=1024 hidden capacity; natively immune to length extension.",
+    blake2b: "RFC 7693 BLAKE2b sets finalization flag f0 = 0xFFFFFFFFFFFFFFFF and parameter domain separation, blocking extension.",
+    blake3: "BLAKE3 binds CHUNK_START/CHUNK_END/PARENT and ROOT domain-separation flags inside a Merkle tree, blocking extension."
+  };
+
+  function rotr64(x, n) {
+    var s = BigInt(n);
+    return ((x >> s) | (x << (64n - s))) & SHA512_MASK64;
+  }
+
+  function sha512PaddingForLength(totalLenBytes) {
+    var rem = (totalLenBytes + 1) % 128;
+    var zeroCount = (112 - rem + 128) % 128;
+    var out = [0x80];
+    for (var i = 0; i < zeroCount; i += 1) {
+      out.push(0);
+    }
+    var bitLen = BigInt(totalLenBytes) * 8n;
+    for (var shift = 120n; shift >= 0n; shift -= 8n) {
+      out.push(Number((bitLen >> shift) & 0xffn));
+    }
+    return out;
+  }
+
+  function sha512CompressBlock(stateWords, blockBytes, offset) {
+    var w = new Array(80);
+    var t;
+    for (t = 0; t < 16; t += 1) {
+      var word = 0n;
+      var base = offset + t * 8;
+      for (var b = 0; b < 8; b += 1) {
+        word = (word << 8n) | BigInt(blockBytes[base + b]);
+      }
+      w[t] = word;
+    }
+    for (t = 16; t < 80; t += 1) {
+      var s0 = rotr64(w[t - 15], 1) ^ rotr64(w[t - 15], 8) ^ (w[t - 15] >> 7n);
+      var s1 = rotr64(w[t - 2], 19) ^ rotr64(w[t - 2], 61) ^ (w[t - 2] >> 6n);
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) & SHA512_MASK64;
+    }
+
+    var a = stateWords[0];
+    var b0 = stateWords[1];
+    var c = stateWords[2];
+    var d = stateWords[3];
+    var e = stateWords[4];
+    var f = stateWords[5];
+    var g = stateWords[6];
+    var h = stateWords[7];
+
+    for (t = 0; t < 80; t += 1) {
+      var bigS1 = rotr64(e, 14) ^ rotr64(e, 18) ^ rotr64(e, 41);
+      var ch = (e & f) ^ ((e ^ SHA512_MASK64) & g);
+      var t1 = (h + bigS1 + ch + SHA512_K[t] + w[t]) & SHA512_MASK64;
+      var bigS0 = rotr64(a, 28) ^ rotr64(a, 34) ^ rotr64(a, 39);
+      var maj = (a & b0) ^ (a & c) ^ (b0 & c);
+      var t2 = (bigS0 + maj) & SHA512_MASK64;
+      h = g;
+      g = f;
+      f = e;
+      e = (d + t1) & SHA512_MASK64;
+      d = c;
+      c = b0;
+      b0 = a;
+      a = (t1 + t2) & SHA512_MASK64;
+    }
+
+    return [
+      (stateWords[0] + a) & SHA512_MASK64,
+      (stateWords[1] + b0) & SHA512_MASK64,
+      (stateWords[2] + c) & SHA512_MASK64,
+      (stateWords[3] + d) & SHA512_MASK64,
+      (stateWords[4] + e) & SHA512_MASK64,
+      (stateWords[5] + f) & SHA512_MASK64,
+      (stateWords[6] + g) & SHA512_MASK64,
+      (stateWords[7] + h) & SHA512_MASK64
+    ];
+  }
+
+  function sha512WordsToHex(words) {
+    return words.map(function (w) {
+      var hex = w.toString(16);
+      while (hex.length < 16) {
+        hex = "0" + hex;
+      }
+      return hex;
+    }).join("");
+  }
+
+  function sha512DigestHex(msgBytes) {
+    var pad = sha512PaddingForLength(msgBytes.length);
+    var full = msgBytes.concat(pad);
+    var st = SHA512_IV.slice();
+    for (var off = 0; off < full.length; off += 128) {
+      st = sha512CompressBlock(st, full, off);
+    }
+    return sha512WordsToHex(st);
+  }
+
+  function forgeSha512LengthExtension(origDigestHex, origMsgBytes, guessedKeyLen, appendBytes, scheme) {
+    if (SHA512_IMMUNE_REASONS[scheme]) {
+      return {
+        status: "REFUSED_IMPOSSIBLE",
+        scheme: scheme,
+        recovered: null,
+        summary: "Refused (" + scheme + "): " + SHA512_IMMUNE_REASONS[scheme]
+      };
+    }
+    if (scheme !== "sha512_prefix_mac") {
+      return {
+        status: "REFUSED_IMPOSSIBLE",
+        scheme: scheme,
+        recovered: null,
+        summary: "Refused: unrecognized scheme " + scheme + "."
+      };
+    }
+    if (!Number.isInteger(guessedKeyLen) || guessedKeyLen < 0 || guessedKeyLen > 4096) {
+      return {
+        status: "REFUSED_IMPOSSIBLE",
+        scheme: scheme,
+        recovered: null,
+        summary: "Refused: guessed_key_len must be an integer in [0, 4096]."
+      };
+    }
+    var digestBytes = parseHexToBytes(origDigestHex);
+    if (!digestBytes || digestBytes.length !== 64) {
+      return {
+        status: "REFUSED_IMPOSSIBLE",
+        scheme: scheme,
+        recovered: null,
+        summary: "Refused: SHA-512 digest must decode to exactly 64 bytes (128 hex chars)."
+      };
+    }
+
+    var prefixLen = guessedKeyLen + origMsgBytes.length;
+    var gluePad = sha512PaddingForLength(prefixLen);
+    var forgedSuffix = origMsgBytes.concat(gluePad, appendBytes);
+    var forgedTotalLen = guessedKeyLen + forgedSuffix.length;
+    var finalPad = sha512PaddingForLength(forgedTotalLen);
+    var continuation = appendBytes.concat(finalPad);
+
+    var state = [];
+    for (var i = 0; i < 8; i += 1) {
+      var word = 0n;
+      for (var j = 0; j < 8; j += 1) {
+        word = (word << 8n) | BigInt(digestBytes[i * 8 + j]);
+      }
+      state.push(word);
+    }
+    for (var off = 0; off < continuation.length; off += 128) {
+      state = sha512CompressBlock(state, continuation, off);
+    }
+
+    return {
+      status: "DECIDE_SIGNAL",
+      scheme: scheme,
+      recovered: {
+        glue_padding_hex: bytesToHex(gluePad),
+        forged_msg_suffix_hex: bytesToHex(forgedSuffix),
+        forged_digest_hex: sha512WordsToHex(state)
+      },
+      forgedSuffixBytes: forgedSuffix,
+      summary: "FIPS 180-4 SHA-512 length extension succeeded on sha512_prefix_mac (guessed_key_len=" + guessedKeyLen + ", glue_pad=" + gluePad.length + "B)."
+    };
+  }
+
+  function renderSha512RefusalMatrix(origDigestHex, origBytes, keyLen, appendBytes) {
+    var box = document.getElementById("sha512RefusalMatrix");
+    if (!box) {
+      return;
+    }
+    box.textContent = "";
+    var immuneKeys = ["hmac_sha512", "sha512_256", "sha3_512", "blake2b", "blake3"];
+    immuneKeys.forEach(function (scheme) {
+      var res = forgeSha512LengthExtension(origDigestHex, origBytes, keyLen, appendBytes, scheme);
+      var card = el("div", { className: "refusal-pill-card" });
+      card.appendChild(el("strong", null, scheme));
+      card.appendChild(el("span", null, res.status + " (recovered=" + String(res.recovered) + ")"));
+      card.appendChild(el("small", null, SHA512_IMMUNE_REASONS[scheme]));
+      box.appendChild(card);
+    });
+  }
+
+  function runSha512Lab() {
+    var schemeEl = document.getElementById("sha512SchemeSelect");
+    var digestEl = document.getElementById("sha512DigestInput");
+    var origEl = document.getElementById("sha512OrigMsgInput");
+    var keyLenEl = document.getElementById("sha512KeyLenInput");
+    var appendEl = document.getElementById("sha512AppendInput");
+    if (!schemeEl || !digestEl) {
+      return;
+    }
+
+    var scheme = schemeEl.value;
+    var origDigestHex = digestEl.value.trim();
+    var origBytes = utf8ToBytes(origEl.value || "");
+    var keyLenRaw = Number(keyLenEl.value);
+    var keyLen = Number.isInteger(keyLenRaw) ? keyLenRaw : -1;
+    var appendBytes = utf8ToBytes(appendEl.value || "");
+
+    var res = forgeSha512LengthExtension(origDigestHex, origBytes, keyLen, appendBytes, scheme);
+    var badge = document.getElementById("sha512StatusBadge");
+    var metrics = document.getElementById("sha512Metrics");
+    var summary = document.getElementById("sha512Summary");
+    var outGlue = document.getElementById("sha512GluePadHex");
+    var outSuffix = document.getElementById("sha512ForgedSuffixHex");
+    var outDigest = document.getElementById("sha512ForgedDigestHex");
+    var outOracle = document.getElementById("sha512OracleCheck");
+
+    setVerdictBadge(badge, res.status);
+    summary.textContent = res.summary;
+
+    if (res.status === "DECIDE_SIGNAL" && res.recovered) {
+      var demoSecretBytes = utf8ToBytes(PRESETS.sha512DemoSecret);
+      var demoExpectedOrig = sha512DigestHex(demoSecretBytes.concat(origBytes));
+      var oracleNote = "Custom digest (no secret key provided; forged digest computed solely from 64B state + padding)";
+      if (origDigestHex.toLowerCase() === demoExpectedOrig && keyLen === demoSecretBytes.length) {
+        var oracleDigest = sha512DigestHex(demoSecretBytes.concat(res.forgedSuffixBytes));
+        oracleNote = oracleDigest === res.recovered.forged_digest_hex
+          ? "BIT-EXACT MATCH against SHA-512(demo_secret || forged_suffix)!"
+          : "Oracle mismatch";
+      }
+      metrics.textContent = "scheme=" + scheme + " | key_len=" + keyLen + " | glue=" + (res.recovered.glue_padding_hex.length / 2) + "B";
+      outGlue.textContent = res.recovered.glue_padding_hex;
+      outSuffix.textContent = res.recovered.forged_msg_suffix_hex;
+      outDigest.textContent = res.recovered.forged_digest_hex;
+      outOracle.textContent = oracleNote;
+    } else {
+      metrics.textContent = "scheme=" + scheme + " | recovered = null";
+      outGlue.textContent = "null (refused)";
+      outSuffix.textContent = "null (refused)";
+      outDigest.textContent = "null (refused)";
+      outOracle.textContent = "100% sound refusal (recovered = null)";
+    }
+
+    renderSha512RefusalMatrix(origDigestHex, origBytes, keyLen, appendBytes);
+  }
+
+  function loadSha512Preset(scheme) {
+    var secretBytes = utf8ToBytes(PRESETS.sha512DemoSecret);
+    var origBytes = utf8ToBytes(PRESETS.sha512OrigMsg);
+    var demoDigest = sha512DigestHex(secretBytes.concat(origBytes));
+    document.getElementById("sha512SchemeSelect").value = scheme;
+    document.getElementById("sha512DigestInput").value = demoDigest;
+    document.getElementById("sha512OrigMsgInput").value = PRESETS.sha512OrigMsg;
+    document.getElementById("sha512KeyLenInput").value = PRESETS.sha512KeyLen;
+    document.getElementById("sha512AppendInput").value = PRESETS.sha512Append;
+    runSha512Lab();
   }
 
   function setPresetButtonGroup(activeBtn, otherBtn) {
@@ -1013,6 +1601,40 @@
         renderDiffusionCliff();
       });
     });
+
+    var sha512PresetBtns = [
+      { id: "sha512PresetPos", scheme: "sha512_prefix_mac" },
+      { id: "sha512PresetHmac", scheme: "hmac_sha512" },
+      { id: "sha512PresetTrunc", scheme: "sha512_256" },
+      { id: "sha512PresetSha3", scheme: "sha3_512" },
+      { id: "sha512PresetBlake2b", scheme: "blake2b" },
+      { id: "sha512PresetBlake3", scheme: "blake3" }
+    ];
+    sha512PresetBtns.forEach(function (item) {
+      var btnEl = document.getElementById(item.id);
+      if (!btnEl) {
+        return;
+      }
+      btnEl.addEventListener("click", function () {
+        sha512PresetBtns.forEach(function (other) {
+          var ob = document.getElementById(other.id);
+          if (ob) {
+            ob.classList.toggle("is-active", other.id === item.id);
+          }
+        });
+        loadSha512Preset(item.scheme);
+      });
+    });
+    var sha512Run = document.getElementById("sha512RunBtn");
+    if (sha512Run) {
+      sha512Run.addEventListener("click", runSha512Lab);
+    }
+    var sha512AllRef = document.getElementById("sha512RunAllRefusalsBtn");
+    if (sha512AllRef) {
+      sha512AllRef.addEventListener("click", function () {
+        loadSha512Preset("hmac_sha512");
+      });
+    }
   }
 
   function init() {
@@ -1031,6 +1653,8 @@
     runLcgLab();
     runCnsaLab();
     renderDiffusionCliff();
+    renderNextgenBenchmark();
+    loadSha512Preset("sha512_prefix_mac");
   }
 
   if (document.readyState === "loading") {

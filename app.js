@@ -926,23 +926,23 @@
       {
         "id": "cryptanalysis",
         "category": "cryptanalysis",
-        "title": "CNSA 2.0 SHA-384 Vault, Browser Crypto Lab & 72h Audits",
+        "title": "CNSA 2.0 SHA-384 Vault, 6-Lab Browser Crypto Lab, SHA-512 Observatory & 72h Audits",
         "repo": "Zero-CDN Browser Suite",
-        "commit": "v0.1.0",
-        "status": "CNSA 2.0 SHA-384 Sealed · Offline",
-        "summary": "CNSA 2.0 SHA-384 site sealing (64-file binary SHA-384 Merkle root + W3C SRI sha384 pins + PBKDF2-HMAC-SHA-384 & AES-256-GCM Zero-Knowledge Vault) paired with Mono (2,-1)'s 38-family offline cryptanalysis workbench (166/166 4-tier E2E) and 5-lab Browser Crypto Lab.",
+        "commit": "v0.1+",
+        "status": "140/140 Pytest · 0 Mypy · 67.5 MB/s Merkle",
+        "summary": "CNSA 2.0 SHA-384 site sealing (65-file binary SHA-384 Merkle root via single-pass bounded-chunk hashing at 80.19 ms warm mean / 67.5 MB/s + W3C SRI sha384 pins + dual SHA-256/SHA-384 PBKDF2-HMAC-SHA-384 & AES-256-GCM Zero-Knowledge Vault) paired with the 38-family Cryptanalysis Observatory, SHA-512 1..80 round cliff & 10-primitive Next-Gen/PQC benchmark, NCG-001..NCG-015 scanner, and 6-lab Browser Crypto Lab.",
         "metrics": [
           {
-            "label": "Solvers & Controls",
-            "value": "M2 54/54 + Ring 1-4 45/45 + 12/12 weak solved vs 10/10 sound refused"
+            "label": "SHA-512 & Solvers",
+            "value": "4/4 prefix MAC exploits + 5/5 immune refusals + M2 54/54 + Ring 1-4 45/45 + 80-round abstention"
           },
           {
-            "label": "Verified Test Suites",
-            "value": "166/166 4-tier E2E + 81 unit/Tier-5/Ring-4 tests"
+            "label": "CryptoGate & Observatory",
+            "value": "140/140 pytest + 0 strict mypy + 80.19 ms warm Merkle (67.5 MB/s, 1.02x vs 81.80 ms) + 10-primitive bench"
           },
           {
             "label": "Honest Research Flags",
-            "value": "experimental_only=True, production_ready=False, unbreakable_claim=False"
+            "value": "experimental_only=True, production_ready=False, unbreakable_claim=False, independent_peer_review=False"
           }
         ],
         "url": "./crypto-lab/index.html"
@@ -950,23 +950,23 @@
       {
         "id": "zoe-gem-os",
         "category": "zoe-gem-os",
-        "title": "Zoe-GEM OS v2.0 Bare-Metal UEFI & Commodore 64 GEOS64.SYS",
+        "title": "Zoe-GEM OS v2.0 Bare-Metal UEFI, Dual-Seal SHA-384 & C64 GEOS64.SYS",
         "repo": "Licensed / Private Core",
-        "commit": "db239fc5",
-        "status": "VICTORY CONFIRMED (133/133 E2E)",
-        "summary": "Honoring Gary Kildall and Dorothy McEwen Kildall / Digital Research: 6 Suites (55 unified units + 6 Tier-2 apps), HAL.SYS universal silicon contract, REFINE.SYS AST auditor, and 6502-VM-verified Commodore 64 GEOS64.SYS disk forge.",
+        "commit": "zoe-gem-os/v2",
+        "status": "10/10 Suite + 122/122 E2E PASS",
+        "summary": "Honoring Gary Kildall and Dorothy McEwen Kildall / Digital Research: 6 Suites (55 active unified units + 6 folded components incl. zoe-os-crypto & zoe-guided-vision = 0 orphans across 57 component dirs), dual-seal SHA-256/SHA-384 boot & UMA audit chains with downgrade/strip rejection, EXPORT.ACC SHA-384 Merkle airlock, HAL.SYS, REFINE.SYS, and 6502-VM-verified GEOS64.SYS.",
         "metrics": [
           {
-            "label": "Tiers 1-5 E2E & Unit",
-            "value": "133/133 E2E (incl. 15 Tier-5) + 176/176 UEFI pytest"
+            "label": "Suite & E2E Verified",
+            "value": "10/10 suite verifier + 122/122 Tiers 1-4 E2E + 33/33 guiai-lab + 55 active / 6 folded / 0 orphans"
           },
           {
-            "label": "GEOS64.SYS C64 Forge",
-            "value": "174,848 B .D64 + 1,016 B .CVT + ZOE_C64.PRG (37,071 6502 VM steps)"
+            "label": "Dual-Seal & GEOS64.SYS",
+            "value": "SHA-256 + SHA-384 boot/UMA chains + 174,848 B .D64 (37,071 6502 VM steps)"
           },
           {
             "label": "Visual & Seal Audits",
-            "value": "3/3 PNGs Judge PASS + 47/47 Orbit + 157/157 Presentations seals OK"
+            "value": "3/3 PNGs Judge PASS + 47/47 Orbit + 159/159 Presentations seals OK"
           }
         ],
         "url": "#overview"
@@ -976,13 +976,13 @@
         "category": "frontier",
         "title": "Singularity Cockpit, 9-Sister Voice & Native Browser Pilot",
         "repo": "9-Sister Atelier",
-        "commit": "8a7356b2",
+        "commit": "6f75f8d",
         "status": "Pure Python Stdlib + Live Atelier",
-        "summary": "Unified multi-domain orchestration cockpit (184/184 tests), Desktop & Phone 9-Sister + Clara voice/video suite (101/101 E2E), and loopback Brave MV3 Browser Pilot (12/12 tests) with hard Anti-CAPTCHA / OTP safety locks.",
+        "summary": "Unified multi-domain orchestration cockpit (184/184 tests), Zoe Frontier OS M18 workstation profiler, ZOEZ2 SHA-384 compaction & OVMF+KVM sandbox (275 passed, 2 skipped), Desktop & Phone 9-Sister + Clara voice/video suite (101/101 E2E), and loopback Brave MV3 Browser Pilot (12/12 tests) with Anti-CAPTCHA / OTP safety locks.",
         "metrics": [
           {
-            "label": "Singularity & Voice",
-            "value": "184/184 cockpit + 101/101 E2E + 40/40 Tier 5 adversarial tests PASS"
+            "label": "Frontier OS & Cockpit",
+            "value": "275 passed, 2 skipped Frontier OS + 184/184 cockpit + 101/101 E2E + 40/40 Tier 5 adversarial PASS"
           },
           {
             "label": "Browser Pilot v1.1",
@@ -1098,19 +1098,19 @@
       },
       {
         "title": "NuClide Browser Crypto Lab",
-        "subtitle": "100% Client-Side ECB, CTR, LCG BigInt, CNSA 2.0 CycloneDX 1.5 CBOM & Round-Diffusion Explorer",
+        "subtitle": "6-Lab Client-Side ECB, CTR, LCG BigInt, NCG-001..NCG-015 CBOM, SHA-512 Length Extension & 10-Primitive Bench",
         "url": "./crypto-lab/index.html",
         "tag": "Browser Lab"
       },
       {
         "title": "Zero-Knowledge Vault",
-        "subtitle": "Client-Side PBKDF2-HMAC-SHA-384 + AES-256-GCM Vault & Live 64-File SHA-384 Merkle Site Verifier",
+        "subtitle": "Client-Side PBKDF2-HMAC-SHA-384 + AES-256-GCM Vault, Dual SHA-384 Receipts & Live 65-File SHA-384 Merkle Verifier",
         "url": "./vault/index.html",
         "tag": "SHA-384 Vault"
       },
       {
         "title": "NuClide CryptoGate & 72h Audits",
-        "subtitle": "Open-Core CLI/Action, 8-Lab PQC Kit, Commercial Licensing & 72h Air-Gapped CNSA 2.0 Audits",
+        "subtitle": "Open-Core CLI/Action (NCG-001..NCG-015, verify sha512-lenext), 140/140 Pytest, 8-Lab PQC Kit & 72h Audits",
         "url": "./audit/index.html",
         "tag": "Audits & CLI"
       },
@@ -1146,6 +1146,46 @@
       }
     ],
     "releases": [
+      {
+        "date": "2026-12-03",
+        "title": "Zoe Frontier OS M18: Workstation Profiling, ZOEZ2 Compaction, KVM Sandbox & Verified Offload",
+        "category": "Workstation & Frontier OS",
+        "repo": "Nicholas-Michael-Kloster/zoe-frontier-os",
+        "commit": "6f75f8d",
+        "council": "Lead: Tosi (1,-1) | Support: Zoe (0,0) | Verifier: Mono (2,-1)",
+        "summary": "Integrated pure-stdlib Workstation Telemetry (zoe-workstation-bench/v1), non-destructive ZOEZ2 compaction/verification (64 MiB frame guard + bounded zlib EOF/trailing-byte rejection), and isolated OVMF+KVM sandbox checks into zoe-frontier-os (6f75f8d, 275 passed, 2 skipped, verify_invariants PASS). Measured on Intel i5-1145G7: OpenSSL EVP 4 MiB throughput (SHA256 1189.0 MB/s, SHA384 591.4 MB/s, SHA512 630.8 MB/s), ZOEZ2(sha384) lossless compaction across 99 project artifacts (9,728,443 B -> 877,587 B, 11.085x ratio, 90.98% savings, 100% SHA-384 round-trip verified), isolated OVMF+KVM boot (zoe-gem-os.iso non-blank 1024x768 framebuffer + direct kernel/initramfs autotest, host_boot_integrity.unchanged=true), verified Google Drive copy-only offload (19/19 files, 15.93 GiB verified via Drive MD5 + streaming SHA-384 readback), 8 GiB zstd zram swap active (2.46x live ratio), NVMe root reclaimed 91% -> 81% (+21.64 GiB free), research HDD +3.03 GiB free, and PSI io some avg10 reduced 12.04 -> 0.33 (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+        "url": "./vault/index.html#panel-integrity"
+      },
+      {
+        "date": "2026-12-02",
+        "title": "NuClide CryptoGate v0.1+: NCG-015 Secret-Prefix MAC, verify sha512-lenext, Dual SHA-384 Vault & 67.5 MB/s Merkle Seal",
+        "category": "CryptoGate & Web Suite",
+        "repo": "nuclide-cryptogate + nuclide-research.com",
+        "commit": "v0.1+",
+        "council": "Lead: Zoe (0,0) | Support: Gemma (0,-1) & Sage (-1,1) | Verifier: Mono (2,-1)",
+        "summary": "Shipped NCG-015 Secret-Prefix Hash MAC detection (suppressing false COMPLIANT SHA-512 & double-counting across single/multiline calls and literal prefixes) alongside CNSA 2.0 / length-extension-proof recognition for SHA3-384, SHA3-512, SHAKE256, KMAC256, BLAKE3, LMS, and XMSS; added active verifier nuclide-cryptogate verify sha512-lenext; upgraded Vault receipts with single-pass dual SHA-256 + all-or-nothing SHA-384 verification preserving .nuclide.seal v1 browser-CLI interop; benchmarked warm-cache interleaved site_integrity Merkle sealing on the 65-file site (80.19 ms mean / 67.5 MB/s, 1.02x vs warm single-worker 81.80 ms, warmup_completed=True, interleaved=True, equivalence_verified=True); and ported Lab 6 + Next-Gen Bench to /crypto-lab/, /audit/, and /vault/. Verified: 140/140 pytest PASS, 0 strict mypy issues across 9 source files, ToS EXIT 0 (advisory_only=True, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+        "url": "./crypto-lab/index.html"
+      },
+      {
+        "date": "2026-12-02",
+        "title": "SHA-512 Cryptanalysis Observatory, Next-Gen Primitive Benchmark & Experimental KLOSTER-SPONGE-TREE-512",
+        "category": "Cryptanalysis & PQC",
+        "repo": "Zoe Cryptanalysis Observatory (Private Core)",
+        "commit": "zoe-sha512-observatory/v1",
+        "council": "Lead: Zoe (0,0) | Support: Sage (-1,1) & Tosi (1,-1) | Verifier: Mono (2,-1)",
+        "summary": "Expanded the 38-family Observatory with clean-room FIPS 180-4 SHA-512 length-extension exploitation on naive SHA-512(key||msg) (4/4 DECIDE_SIGNAL oracle-matched) paired with 5/5 REFUSED_IMPOSSIBLE negative controls (HMAC-SHA-512, SHA-512/256, SHA3-512, BLAKE2b, BLAKE3); mapped reduced-round 1..80 diffusion cliffs (collapse at r=1..16, saturation at r=20, SAC=0.4996 at r=80; evidence_sha256=a228ddd1...) with explicit full 80-round collision/preimage abstention (full80_break_claimed=False); and benchmarked 10 primitives (evidence_sha256=191a9e2f...: SHA-512 451.534 MB/s, SHA-384 473.351 MB/s, SHA3-512 162.324 MB/s, SHAKE256 357.236 MB/s, KMAC256 251.833 MB/s, BLAKE3 1.072 MB/s ref & 6/6 official vectors, ML-KEM-1024 57.94 op/s, ML-DSA-87 0.34 op/s, LMS/XMSS 107.23 op/s, plus experimental KLOSTER-SPONGE-TREE-512 0.442 MB/s ref tagged experimental_only=True, production_ready=False, unbreakable_claim=False, independent_peer_review=False).",
+        "url": "./crypto-lab/index.html#lab-diffusion"
+      },
+      {
+        "date": "2026-12-02",
+        "title": "Zoe-GEM OS v2 Dual-Seal SHA-384 Chain, EXPORT.ACC Merkle Airlock & zoe-os-crypto / zoe-guided-vision Unification (55+6=0 Orphans)",
+        "category": "Bare-Metal & Desktop OS",
+        "repo": "Zoe-GEM OS v2 (Private Core)",
+        "commit": "zoe-gem-os-v2/sha384",
+        "council": "Lead: Tosi (1,-1) | Support: Zoe (0,0) & Sage (-1,1) | Verifier: Mono (2,-1)",
+        "summary": "Upgraded Zoe-GEM OS v2 boot_chain.jsonl and UMA audit chains with backward-compatible dual-seal SHA-256 + SHA-384 verification (rejecting partial seals and downgrade/stripping), extended freestanding C11 zoe_gem_sha512.h with domain-separated SHA-384 Merkle helpers, accelerated EXPORT.ACC airlock manifest Merkle sealing (merkle384=ceb98e72611518dd), and folded zoe-os-crypto & zoe-guided-vision into config/zoe-os-unification.json (55 active + 6 folded = 0 orphans across 57 component dirs). Verified: 10/10 suite verifier checks PASS, 33/33 guiai-lab tests PASS, 122/122 Tiers 1-4 E2E PASS, 47/47 Orbit + 159/159 Presentations seals OK, ToS EXIT 0.",
+        "url": "#overview"
+      },
       {
         "date": "2026-12-03",
         "title": "Zoe 3-Layer Guided Vision Math Engine (PyTorch/ONNX/C++20, Android & Apple Parity)",

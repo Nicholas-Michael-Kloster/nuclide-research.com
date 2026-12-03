@@ -484,6 +484,116 @@
   border-top-color: rgba(255, 255, 255, 0.12);
 }
 
+.t13-honesty-banner {
+  background: rgba(127, 29, 29, 0.28);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  border-radius: 8px;
+  padding: 0.72rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #FEE2E2;
+  line-height: 1.5;
+}
+
+.t13-honesty-banner code {
+  color: #FDE992;
+}
+
+.bench-section {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.bench-section h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #FFFFFF;
+}
+
+.bench-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #D8C7CE;
+}
+
+.bench-sub code {
+  color: #7CF5B5;
+}
+
+.bench-flag-exp {
+  display: inline-block;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  background: rgba(248, 204, 48, 0.16);
+  border: 1px solid rgba(248, 204, 48, 0.5);
+  color: #FDE992;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.bench-flag-ok {
+  display: inline-block;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.48);
+  color: #A7F3D0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+/* LAB 6: SHA-512 LENGTH EXTENSION & REFUSAL MATRIX */
+.lab-select {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.62rem 0.78rem;
+}
+
+.lab-select:focus {
+  outline: 2px solid var(--ruby);
+  border-color: var(--ruby);
+}
+
+.refusal-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.5rem;
+}
+
+.refusal-pill-card {
+  background: var(--bg-card-elev);
+  border: 1px solid var(--rule);
+  border-left: 3px solid #0284C7;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  display: grid;
+  gap: 0.22rem;
+  font-size: 0.75rem;
+}
+
+.refusal-pill-card strong {
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+.refusal-pill-card span {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: #0369A1;
+  font-weight: 700;
+}
+
+.refusal-pill-card small {
+  color: var(--ink-soft);
+  line-height: 1.38;
+}
+
 /* CTA STRIP */
 .lab-cta-strip {
   background: #170D15;
