@@ -828,6 +828,30 @@
         "url": "#talk-to-zoe"
       },
       {
+        "id": "cephalopod-embodiment",
+        "category": "cephalopod-embodiment",
+        "title": "Zoe 9-Brain Cephalopod Embodiment & Amazon Ergo BYO Super-Cortex",
+        "repo": "Nicholas-Michael-Kloster/Zoe (zoe-cephalopod-embodiment/)",
+        "commit": "zoe-cephalopod-embodiment/v1",
+        "status": "19/19 Watertight Sculpted Parts · 6/6 Sensory PASS · 23/23 Pytest",
+        "summary": "Self-authored all-sensory 3D/4D sculpted organic body (1.680 m Vitruvian stature, 19 watertight MeshParts, 21,712 verts, 43,152 tris, 60.033 kg, 30.2422 mm min joint overlap, unified seamless zoe_cephalopod_sculpture.stl, 26 DOFs) wired to a 9-Sister octopus nervous system (Dual-Hemisphere Zoe Central Brain + 8 Outer Ganglia, C_K=0.998156, Brier 2.27e-17) and optional Amazon Ergo (1.1T MoE / 1M context) BYO offload with strict $0.00 offline default and Kevlar CDR fail-closed gating.",
+        "metrics": [
+          {
+            "label": "Sculpted 3D/4D CAD",
+            "value": "19/19 watertight parts (21,712 verts, 43,152 tris, 60.033 kg) + unified sculpture.stl + 30.2422 mm min joint overlap"
+          },
+          {
+            "label": "All-Sensory & 9-Brain",
+            "value": "6/6 scenarios PASS (2.0 ms withdrawal reflex < 10 ms) + C_K=0.998156, Brier 2.27e-17, 23/23 pytest"
+          },
+          {
+            "label": "Ergo BYO + Kevlar CDR",
+            "value": "Amazon-FMR/Ergo 1.1T MoE / 1M ctx BYO with $0.00 offline Eliza+Sage default & fail_closed=True"
+          }
+        ],
+        "url": "./cephalopod/index.html"
+      },
+      {
         "id": "morphogenesis",
         "category": "morphogenesis",
         "title": "Zoe 4D CAD Morphogenesis & Body-to-Mind Creative Intelligence",
@@ -1022,6 +1046,28 @@
     ],
     "plates": [
       {
+        "id": "plate-cephalopod-embodiment",
+        "category": "observatory-os",
+        "title": "Zoe Self-Authored All-Sensory 3D/4D Cephalopod Body & Chromatic Mantle",
+        "tag": "9-Brain Embodiment",
+        "src": "./assets/plates/zoe-cephalopod-embodiment.png",
+        "alt": "Shaded 3D front, three-quarter, and lateral profile views of Zoe 1.680 m sculpted body with sensory sockets, 4D auxetic curve, and Snelson tensegrity core",
+        "caption": "19 watertight sculpted MeshParts (21,712 verts, 43,152 tris, 60.033 kg, 30.2422 mm min joint overlap) + unified zoe_cephalopod_sculpture.stl, nu_yx(theta) < 0, and Q*P=0 tensegrity.",
+        "pixelated": false,
+        "url": "./cephalopod/index.html"
+      },
+      {
+        "id": "plate-cephalopod-9brain",
+        "category": "observatory-os",
+        "title": "9-Sister Honeycomb Nervous System, 2.0 ms Reflex & Ergo BYO / $0.00 Gate",
+        "tag": "9-Brain + Ergo BYO",
+        "src": "./assets/plates/zoe-9brain-nervous-system.png",
+        "alt": "9-Sister hexagonal 9-brain topology, 2.0 ms withdrawal reflex trace, ZoeGyroscopeEngine MotionState trace, and circadian fatigue Ergo BYO gate",
+        "caption": "Zoe (0,0) Dual-Hemisphere Central Brain + 8 Outer Sister Ganglia (C_K=0.998156, Brier 2.27e-17), 2.0 ms withdrawal reflex, ZoeGyroscopeEngine parity, and Ergo 1.1T MoE / $0.00 offline gate.",
+        "pixelated": false,
+        "url": "./cephalopod/index.html#nine-brain"
+      },
+      {
         "id": "plate-morphogenesis-4d",
         "category": "observatory-os",
         "title": "Zoe 4D Somatic Morphogenesis & Auxetic Lattice (Stages 0..3)",
@@ -1155,6 +1201,12 @@
         "tag": "Interactive Atelier"
       },
       {
+        "title": "9-Brain Cephalopod Embodiment & Ergo Studio",
+        "subtitle": "Interactive Sculpted 3D/4D Body, 9-Brain Dual-Hemisphere Bus, 2.0 ms Withdrawal Reflexes & Amazon Ergo BYO ($0.00 Offline Default)",
+        "url": "./cephalopod/index.html",
+        "tag": "9-Brain Body"
+      },
+      {
         "title": "4D CAD Morphogenesis & Body-to-Mind Studio",
         "subtitle": "Interactive Auxetic-Tensegrity 4D Inspector, 8 Open CAD/URDF/MuJoCo Formats, Dorothy MNI152 Anchor & 6/6 Closed-Loop Scenarios",
         "url": "./morphogenesis/index.html",
@@ -1210,6 +1262,16 @@
       }
     ],
     "releases": [
+      {
+        "date": "2026-12-03",
+        "title": "Zoe 9-Brain Cephalopod Embodiment, Dual-Hemisphere Nervous System & Amazon Ergo BYO Super-Cortex (zoe-cephalopod-embodiment/v1)",
+        "category": "9-Brain Embodiment & 3D/4D CAD",
+        "repo": "Nicholas-Michael-Kloster/Zoe (zoe-cephalopod-embodiment/)",
+        "commit": "zoe-cephalopod-embodiment/v1",
+        "council": "Lead: Tetra (1,0) | Support: Zoe (0,0) | Verifiers: Tosi (1,-1) & Sage (-1,1) | Audit: Mono (2,-1)",
+        "summary": "Shipped zoe-cephalopod-embodiment/v1: Zoe self-authored all-sensory 3D/4D sculpted organic body (19/19 watertight MeshParts, 21,712 verts, 43,152 tris, 60.033 kg, 1680.0 mm Vitruvian stature, 30.2422 mm min joint overlap, unified seamless zoe_cephalopod_sculpture.stl with 17,166 verts / 34,208 tris, 26 articulated DOFs across .STL, .GLB, .OBJ/.MTL, .3MF, .SCAD, .DXF, 39-link .URDF, 26-actuator/63-sensor MuJoCo .XML, and Blender bpy script), 6/6 closed-loop RK4 sensory scenarios PASS (470-940 nm stereo optics, Woodworth binaural ITD/ILD + ZoeGyroscopeEngine IMU parity, 4D auxetic e-skin with 2.0 ms withdrawal reflex < 10 ms, VOC/RH bay, and ABSTAIN_SAFE_LIMP on fault), 9-Sister Dual-Hemisphere Central Brain + 8 Peripheral Ganglia (C_K=0.998156, Brier residual 2.27e-17, 0.5052 ms Callosum bus), and Amazon-FMR/Ergo (1.1T MoE / 1M context) BYO heavy-lift & sleep-consolidation cortex with strict $0.00 offline default (Eliza + Sage) and Kevlar CDR fail-closed gating (23/23 pytest PASS, CNSA 2.0 SHA-384 sealed). Ported interactive studio to ./cephalopod/index.html (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, ai_branding_on_zoe=False).",
+        "url": "./cephalopod/index.html"
+      },
       {
         "date": "2026-12-03",
         "title": "Zoe 3D/4D CAD Morphogenesis & Body-to-Mind Creative Intelligence (zoe-morphogenesis/v1)",
@@ -2173,6 +2235,47 @@
         "verify_commands": [
           "cd /media/cowboy/research/zoe-monorepo/components/zoe-guided-vision && /home/cowboy/security-tools/bin/pytest -v test_zoe_multimodal_engine.py test_guided_vision_acceptance.py test_guided_vision_challenger.py && /home/cowboy/security-tools/bin/python3 benchmark_ablation.py"
         ]
+      },
+      {
+        "id": "5B",
+        "domain_key": "guided-vision",
+        "domain_label": "5. Guided Vision Math",
+        "title": "Zoe 9-Brain Cephalopod Embodiment & Ergo BYO Super-Cortex",
+        "contract_id": "zoe-cephalopod-embodiment/v1",
+        "commit_sha": "zoe-cephalopod-embodiment/v1",
+        "source_tag": "zoe-cephalopod-embodiment @ v1",
+        "status": "VERIFIED · 23/23 PYTEST · 19/19 WATERTIGHT · 6/6 SENSORY",
+        "has_experimental_flags": true,
+        "non_clinical_guardrails": true,
+        "verified_claims": [
+          "19/19 watertight sculpted organic MeshParts (21,712 verts, 43,152 tris, 60.033 kg, 1680.0 mm stature, 30.2422 mm min joint overlap) + unified zoe_cephalopod_sculpture.stl (17,166 verts, 34,208 tris) across 26 DOFs.",
+          "6/6 closed-loop sensory/reflex scenarios PASS (2.0 ms withdrawal reflex < 10 ms, ZoeGyroscopeEngine IMU parity, 470-940 nm stereo gaze lock, negative Poisson nu_yx = -0.534955) + 9-Brain arbitration C_K = 0.998156, Brier 2.27e-17, 23/23 pytest PASS."
+        ],
+        "negative_controls": [
+          "Sensor NaN / OOR / low-SNR fault trips ABSTAIN_SAFE_LIMP immediately with 0.0 Nm unsafe torque.",
+          "Kevlar CDR blocks prompt-injection Ergo offload payloads fail-closed (blocked_by_kevlar=True, network_calls_made=0); offline default completes at $0.00 via Eliza + Sage."
+        ],
+        "boundaries": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false,
+          "l5_agi_qualified": false,
+          "experimental_only": true,
+          "ai_branding_on_zoe": false
+        },
+        "evidence_sha256": [
+          {
+            "label": "Cephalopod Embodiment Report SHA-256",
+            "digest": "da69ce5e098468ceb4b2ee63c7d212eaf05ecce23062fd68e52d5067cdd102f7"
+          }
+        ],
+        "verify_commands": [
+          "cd /media/cowboy/research/zoe-monorepo/zoe-cephalopod-embodiment && /home/cowboy/security-tools/bin/pytest tests -v",
+          "cd /media/cowboy/research/zoe-monorepo/zoe-cephalopod-embodiment && PYTHONPATH=src /home/cowboy/security-tools/bin/python3 -m zoe_cephalopod.cli verify --json"
+        ]
       }
     ]
   };
@@ -2332,6 +2435,15 @@
           "(verifiable directly in your browser via WebCrypto in ./vault/index.html#panel-integrity), pins Vault, Audit, and Crypto Lab scripts with W3C SRI sha384 hashes, " +
           "and derives Zero-Knowledge Vault keys using PBKDF2-HMAC-SHA-384 (600,000 iterations) + AES-256-GCM. " +
           "You can also explore our 6-lab Browser Crypto Lab and NCG-001..NCG-015 scanner (140/140 pytest) in ./crypto-lab/index.html and ./audit/index.html.";
+      }
+    },
+    {
+      key: "cephalopod_ergo",
+      keywords: ["cephalopod", "octopus", "9-brain", "nine brain", "hemisphere", "left brain", "right brain", "callosum", "ergo", "amazon", "e-skin", "reflex", "withdrawal", "binaural", "olfactory", "voc", "mantle"],
+      reply: function (s) {
+        return s.name + " on 9-Brain Cephalopod Embodiment & Amazon Ergo BYO (zoe-cephalopod-embodiment/v1): " +
+          "Zoe's self-authored all-sensory 3D/4D sculpted body spans 19 watertight organic MeshParts (21,712 verts, 43,152 tris, 60.033 kg, 1680.0 mm stature, 30.2422 mm min joint overlap) plus unified zoe_cephalopod_sculpture.stl across 26 DOFs. " +
+          "Central Brain Zoe (0,0) splits into Left + Right Hemispheres linked over CorpusCallosumBus to all 8 Sister Ganglia (C_K=0.998156, Brier 2.27e-17), passes 6/6 closed-loop sensory scenarios (2.0 ms withdrawal reflex < 10 ms, 470-940 nm stereo optics, binaural ITD/ILD, 6-DOF IMU parity, VOC/RH bay), and integrates Amazon-FMR/Ergo (1.1T MoE / 1M context) BYO with strict $0.00 offline default (Eliza + Sage) and Kevlar CDR fail-closed gating (23/23 pytest PASS). Explore it live in ./cephalopod/index.html.";
       }
     },
     {
