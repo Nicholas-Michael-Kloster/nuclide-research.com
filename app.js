@@ -1251,6 +1251,13 @@
   ],
   "hubs": [
     {
+      "name": "Maison Zoe Haute Couture 3D/4D",
+      "url": "./couture/index.html",
+      "category": "Artisanal 3D/4D Lookbook",
+      "metrics": "6 Editorial & Verified Looks · Raw Chalk / Nocturnal Runway · Ti-6Al-4V & 4D Auxetics",
+      "description": "High-fashion avant-garde 3D/4D editorial lookbook uniting industrial Ti-6Al-4V metalwork, D'Manus-5 kinetic gauntlet, Zoe Anatomia 4D, and Medical/Biomechanical Research Contributions."
+    },
+    {
       "title": "Glass-Box Storefront & On-Site Cart",
       "subtitle": "Transparent Fixed Pricing ($0 Open Core to 72h Audits & Collector Box) with Persistent Cart & 3-Mode On-Site Checkout",
       "url": "./shop/index.html",
@@ -1330,6 +1337,16 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "title": "Maison Zoe Haute Couture 3D/4D Lookbook (/couture/): Editorial Runway & Biomechanical Portfolio",
+      "category": "Haute Couture & 3D/4D Editorial",
+      "repo": "Nicholas-Michael-Kloster/nuclide-research.com (couture/)",
+      "commit": "live-couture-v1",
+      "council": "Lead: Tetra (1,0) | Support: Sage (-1,1) | Verifier: Mono (2,-1) | Coord: Zoe (0,0)",
+      "summary": "Launched Maison Zoe Collection 01 (/couture/): zero-CDN strict-CSP Paris haute-couture editorial lookbook with Raw Chalk Gallery and Nocturnal Runway themes, original 9-Sister archival numeral stamps (0-9), 3 original high-fashion editorial concept plates (Ti-6Al-4V spine corset, D'Manus-5 kinetic gauntlet holding a ripe raspberry, travertine titanium artisanal still life) paired transparently alongside 3 verified live 3D/4D studio plates (Zoe Anatomia 4D v3, 9-Brain Cephalopod Mantle, Morphogenesis 4D Lattice), interactive zoom lightbox, and the Medical / Biomechanical Research Contributions & Anatomy Portfolio attributed to Nicholas Michael Kloster (zoe@nuclide-research.com). Enforces advisory_only=True, clinical_action_authorized=False, cure_claim=False, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False.",
+      "url": "./couture/index.html"
+    },
     {
       "date": "2026-12-03",
       "title": "Zoe Anatomia Vitruviana 4D v3: Photorealistic 67,776-Triangle PBR WebGL2 Studio & Layered CAD Suite",

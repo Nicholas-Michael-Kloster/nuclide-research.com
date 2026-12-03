@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-03T02:14:37Z",
+  "generated_at": "2026-12-03T02:31:56Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 105,
-  "merkle_root_sha384": "0c1fbeb1d6f1607e59c9a5eb4e9fb8e892afdd4ae0406011a98a8a259198c887a13a5bf88b422ef60d025ab9ed9f05ed",
+  "file_count": 111,
+  "merkle_root_sha384": "d9946b8ddbeabdf29e6b1e77d2bbe5951038c41dc543fbad34e38534c29eaefcb99fa7566bccdad4981f0b67e4385286",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -63,10 +63,10 @@
     },
     {
       "path": "app.js",
-      "size_bytes": 173583,
-      "sha256": "a3cc754b74a04a6a6e5d9b6dc260f1c1ac00e32dc94a12919a8ba1120990795d",
-      "sha384": "7a0fd43707d9d292933dac2e1adb1d2e73ec11c6e8851acfa5994593d97244d9a6d9ba04edb671de770d84f9acff461c",
-      "sri": "sha384-eg/UNwfZ0pKTPawuGtsdLnPsEcbohRrPpZlFk9lyRNmm2boE7bZx3ncNhPms/0Yc"
+      "size_bytes": 175362,
+      "sha256": "58e53fdee197cc99532f58b61505d911043cfa4758ff98a2213f3daf60748ff0",
+      "sha384": "b549e345f88ee6e9d9f05362f98f3f4366d4528633ae2fa7ce314c6b0a42558ee8785372f42eef5027123614ca4055b9",
+      "sri": "sha384-tUnjRfiO5unZ8FNi+Y8/Q2bUUoYzri+nzjFMawpCVY7oeFNy9C7vUCcSNhTKQFW5"
     },
     {
       "path": "assets/ablation/ablation-cli-triage.png",
@@ -158,6 +158,27 @@
       "sha256": "61170eed4bd9d4be428c96f38623811deb2a0bcf83538020d60e45971e3b2758",
       "sha384": "08cecc4363606198a8de3e1035293d87b68675c35f87006d09e233f4cb71214bb0b9da55eae512d4b87498ea6f4df1a2",
       "sri": "sha384-CM7MQ2NgYZio3j4QNSk9h7aGdcNfhwBtCeIz9MtxIUuwudpV6uUS1Lh0mOpvTfGi"
+    },
+    {
+      "path": "assets/plates/couture-look-01-titanium-corset.jpg",
+      "size_bytes": 183420,
+      "sha256": "f5b1109da3ec257ae692aff874ba3d320c0f5938d2f73f206a060c7eb1774f05",
+      "sha384": "ebaf2b432a5b3316a955ffeedd0b5e512c29ecd91176604920eb6b0fc127aa07f4dc226e71309e769f2d9519e0588964",
+      "sri": "sha384-668rQypbMxapVf/u3QteUSwp7NkRdmBJIOtrD8Enqgf03CJucTCedp8tlRngWIlk"
+    },
+    {
+      "path": "assets/plates/couture-look-02-dmanus-gauntlet.jpg",
+      "size_bytes": 120030,
+      "sha256": "8bc02bb6ec0e8a6adb86f877fec9f467c1e0091b5e4eec7aed2297ad37c573c8",
+      "sha384": "fdda5b351f8d4bcf05edffdb2ee5c76f3b4df8644b1fd168dfbab7e79e30d0e07d85135d20ff67b314249befa763d3cc",
+      "sri": "sha384-/dpbNR+NS88F7f/bLuXHbztN+GRLH9Fo37q3554w0OB9hRNdIP9nsxQkm++nY9PM"
+    },
+    {
+      "path": "assets/plates/couture-look-03-artisanal-objects.jpg",
+      "size_bytes": 148160,
+      "sha256": "2b32dc12e956fa291215afc884e117b67b84b225250785a81e867ddc071b9ce1",
+      "sha384": "03dc012b87b984610dd5c0768bc4d328a41da5d4fcd83cc9041633630fa309d05534e31d07d46a0db2ebc675d9c054f6",
+      "sri": "sha384-A9wBK4e5hGEN1cB2i8TTKKQdpdT82DzJBBYzYw+jCdBVNOMdB9RqDbLrxnXZwFT2"
     },
     {
       "path": "assets/plates/crypto-room-executive-scorecard.png",
@@ -405,6 +426,27 @@
       "sri": "sha384-jWz6dKFTy8XZZFvpjEvt9g4pwcUoYx6zEUz7SP1GE9cbbPqMIjRW1aL5G/rnF4nU"
     },
     {
+      "path": "couture/couture.css",
+      "size_bytes": 10735,
+      "sha256": "57d27a27c2b56a75f929e168871c4b7cd61dd454a55985619fd196820f47ed85",
+      "sha384": "4c817c6ab75991b6c14d6fed9806f01a81d619717abd348effe597441f93a7245c221ba100c0dccee157f03f7032e985",
+      "sri": "sha384-TIF8ardZkbbBTW/tmAbwGoHWGXF6vTSO/+WXRB+TpyRcIhuhAMDczuFX8D9wMumF"
+    },
+    {
+      "path": "couture/couture.js",
+      "size_bytes": 2918,
+      "sha256": "e5c525e1a941487dbe60b8db17e7f65d62eec1d32b5b17262b9722e040418f17",
+      "sha384": "3ac07e68f11a2591b99ddcb2ee57f381f0d4311842f7a7bc2cd15e07aa4989f1126a1d8e60ebe781eccf15d32c92f988",
+      "sri": "sha384-OsB+aPEaJZG5ndyy7lfzgfDUMRhC96e8LNFeB6pJifESah2OYOvngezPFdMskvmI"
+    },
+    {
+      "path": "couture/index.html",
+      "size_bytes": 18799,
+      "sha256": "93d92ac10cf73f12425c3fd64da33219c4685a4742ca4197795407e613465346",
+      "sha384": "b25166e9e6abb948189d517d4b9883c794d57be7e07e9650482dbfa5131c2746e3aa00ea3ff0624ba9a181820f7cb3d4",
+      "sri": "sha384-slFm6earuUgYnVF9S5iDx5TVe+fgfpZQSC2/pRMcJ0bjqgDqP/BiS6mhgYIPfLPU"
+    },
+    {
       "path": "crypto-lab/crypto-lab.css",
       "size_bytes": 12014,
       "sha256": "5fd06871a8a4f1aca6435d7c6e402e6ce4128167a264aa729fbf8c04127e940d",
@@ -441,10 +483,10 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 25310,
-      "sha256": "bc070c1abc500aedefd033bd0ca97c43e01f40a9a883d7db6a915e5a131310e1",
-      "sha384": "3a1e56be4721b416f04cc4712d9f8f7a6e11e792e0412334e49a5d6cd5d3655298488cab40d12e075738c357abea8397",
-      "sri": "sha384-Oh5WvkchtBbwTMRxLZ+Pem4R55LgQSM05JpdbNXTZVKYSIyrQNEuB1c4w1er6oOX"
+      "size_bytes": 25421,
+      "sha256": "ab415806fcc034f5e95a4456d32714f510a13c75f7daa019464e2f9d913f9528",
+      "sha384": "35128160c6cf5a43961e995dd91f0e7c7129df45b244ba3b6c3c51b056572839aff92f18a156ca1e73ad73c2fd6b3465",
+      "sri": "sha384-NRKBYMbPWkOWHpld2R8OfHEp30WyRLo7bDxRsFZXKDmv+S8YoVbKHnOtc8L9azRl"
     },
     {
       "path": "morphogenesis/index.html",
@@ -518,10 +560,10 @@
     },
     {
       "path": "sisters-data.json",
-      "size_bytes": 131583,
-      "sha256": "888dcb2e485c5ac573608a9395e79176de27ce7e317ea0015ea92162b4ad36f5",
-      "sha384": "b85f1e42b75c9b41c8b62cafe73e27ab7bc9d9fb2190465a5f785d188f6e79355bc340cfaa88d7fed0b9ebf1551f6718",
-      "sri": "sha384-uF8eQrdcm0HItiyv5z4nq3vJ2fshkEZaX3hdGI9ueTVbw0DPqojX/tC56/FVH2cY"
+      "size_bytes": 133362,
+      "sha256": "4e5c6893ca73615264e66de339fff01cc475be296e67e38d96421f7557eb795f",
+      "sha384": "d77040a6079db168026ee40cf6f7a28ed0acf2978604bb0a04612d1de7c9f21a7ac19992c204614ff559aa7a9010b876",
+      "sri": "sha384-13BApgedsWgCbuQM9veijtCs8peGBLsKBGEtHefJ8hp6wZmSwgRhT/VZqnqQELh2"
     },
     {
       "path": "sisters/emblems/eliza.svg",
