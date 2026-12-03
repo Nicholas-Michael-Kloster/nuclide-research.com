@@ -61,6 +61,7 @@
   uniform float uInset;       // slight normal inset for underlying ecorche stratum
   uniform float uWarmth;      // 0..1 FACS AU6+AU12 warm welcoming smile & cheek lift
   uniform float uBlink;       // 0..1 physiological asymmetric eyelid blink
+  uniform float uFem;         // 0..1 craniofacial feminization sculpt
   uniform int uPart;          // 0=body,1=eyes,2=brow,3=lash,4=hair,5=gown,6=skeleton,7=plinth
 
   out vec3 vWorldPos;
@@ -117,6 +118,38 @@
 
     // FACS AU6 + AU12 Warm Welcoming Smile & Physiological Eyelid Blink
     if (uPart == 0 || uPart == 2 || uPart == 3) {
+      float scG = mix(0.66, 1.0, g);
+      if (uFem > 0.001) {
+        vec3 sP = vec3(abs(p.x), p.y, p.z);
+        vec3 d;
+        d = (sP - vec3(0.056, 1.488, 0.072) * scG) / (vec3(0.030, 0.032, 0.048) * scG);
+        float wJaw = exp(-dot(d, d));
+        p.x -= sign(p.x) * 0.0062 * uFem * wJaw * scG; p.y += 0.0018 * uFem * wJaw * scG;
+        d = (p - vec3(0.0, 1.462, 0.130) * scG) / (vec3(0.022, 0.016, 0.022) * scG);
+        float wChin = exp(-dot(d, d));
+        p.x *= 1.0 - 0.12 * uFem * wChin; p.z -= 0.0014 * uFem * wChin * scG; p.y += 0.0012 * uFem * wChin * scG;
+        d = (sP - vec3(0.028, 1.584, 0.136) * scG) / (vec3(0.028, 0.014, 0.022) * scG);
+        float wArch = exp(-dot(d, d));
+        p.y += 0.0030 * uFem * wArch * scG;
+        d = (p - vec3(0.0, 1.582, 0.144) * scG) / (vec3(0.020, 0.012, 0.018) * scG);
+        float wBoss = exp(-dot(d, d));
+        p.z -= 0.0022 * uFem * wBoss * scG;
+        d = (sP - vec3(0.041, 1.542, 0.128) * scG) / (vec3(0.024, 0.020, 0.026) * scG);
+        float wMalar = exp(-dot(d, d));
+        p.z += 0.0032 * uFem * wMalar * scG; p.y += 0.0022 * uFem * wMalar * scG; p.x += sign(p.x) * 0.0014 * uFem * wMalar * scG;
+        d = (p - vec3(0.0, 1.552, 0.156) * scG) / (vec3(0.014, 0.018, 0.016) * scG);
+        float wNose = exp(-dot(d, d));
+        p.x *= 1.0 - 0.10 * uFem * wNose; p.z -= 0.0018 * uFem * wNose * scG;
+        d = (p - vec3(0.0, 1.537, 0.165) * scG) / (vec3(0.012, 0.010, 0.014) * scG);
+        float wTip = exp(-dot(d, d));
+        p.y += 0.0012 * uFem * wTip * scG;
+        d = (p - vec3(0.0, 1.519, 0.147) * scG) / (vec3(0.016, 0.009, 0.014) * scG);
+        float wPhil = exp(-dot(d, d));
+        p.y -= 0.0016 * uFem * wPhil * scG; p.z += 0.0008 * uFem * wPhil * scG;
+        d = (p - vec3(0.0, 1.505, 0.147) * scG) / (vec3(0.020, 0.010, 0.016) * scG);
+        float wLip = exp(-dot(d, d));
+        p.z += 0.0022 * uFem * wLip * scG;
+      }
       float scF = mix(0.66, 1.0, g);
       if (uWarmth > 0.001) {
         vec3 symP = vec3(abs(p.x), p.y, p.z);
@@ -179,6 +212,7 @@
   uniform vec3 uCamPos;
   uniform sampler2D uTexAlbedo;
   uniform sampler2D uTexSSS;
+  uniform sampler2D uTexPore;
   uniform int uPart;        // 0=body,1=eyes,2=brow,3=lash,4=hair,5=gown,6=skeleton,7=plinth
   uniform int uMode;        // 0=living,1=marble,2=split,3=ecorche,4=skeleton,5=bronze
   uniform int uPass;        // 0=opaque/alpha-cutout, 1=soft-alpha feather, 2=ecorche-underlayer
@@ -272,12 +306,21 @@
     float ndl2 = dot(N, L2);
     float ndl3 = dot(N, L3);
 
-    // Subtle micro-normal perturbation for tactile realism (fine skin pores)
+    // Real first-party dermal pore relief (triplanar tangent normal + cavity)
+    float poreCavity = 0.5;
     if (uPart == 0 && uMode == 0 && uPass != 2) {
-      float p1 = noise3(vAnatPos * 460.0);
-      float p2 = noise3(vAnatPos * 460.0 + vec3(0.17, 0.0, 0.0));
-      float p3 = noise3(vAnatPos * 460.0 + vec3(0.0, 0.17, 0.0));
-      N = normalize(N + vec3(p2 - p1, p3 - p1, 0.0) * 0.055);
+      vec3 tw = pow(abs(N), vec3(4.0));
+      tw /= (tw.x + tw.y + tw.z + 1e-5);
+      float pf = 34.0;
+      vec4 sx = texture(uTexPore, vAnatPos.zy * pf);
+      vec4 sy = texture(uTexPore, vAnatPos.xz * pf);
+      vec4 sz = texture(uTexPore, vAnatPos.xy * pf);
+      vec3 tx = sx.rgb * 2.0 - 1.0, ty = sy.rgb * 2.0 - 1.0, tz = sz.rgb * 2.0 - 1.0;
+      vec3 dN = vec3(0.0, tx.y, tx.x) * tw.x + vec3(ty.x, 0.0, ty.y) * tw.y + vec3(tz.x, tz.y, 0.0) * tw.z;
+      poreCavity = dot(vec3(sx.a, sy.a, sz.a), tw);
+      float lipSmooth = step(abs(vAnatPos.x), 0.026) * step(1.495, vAnatPos.y) * step(vAnatPos.y, 1.518) * step(0.132, vAnatPos.z);
+      float poreAmp = mix(0.15, 0.025, lipSmooth);
+      N = normalize(N + dN * poreAmp);
       ndv = max(dot(N, V), 0.001);
       ndl1 = dot(N, L1);
       ndl2 = dot(N, L2);
@@ -367,7 +410,8 @@
         vec3 texCol = pow(texture(uTexAlbedo, vUv).rgb, vec3(2.2));
         float sssMap = texture(uTexSSS, vUv).r;
         albedo = texCol * vec3(0.94, 0.87, 0.83);
-        rough = mix(0.45, 0.35, sssMap * 0.45);
+        rough = mix(0.45, 0.35, sssMap * 0.45) + (0.5 - poreCavity) * 0.07;
+        ao *= (0.94 + 0.06 * poreCavity);
         F0 = vec3(0.026);
         sssAmt = 0.30 + 0.32 * sssMap;
         sssTint = vec3(0.84, 0.18, 0.11);
@@ -600,6 +644,8 @@
     vellum: gl.getUniformLocation(prog, "uVellum"),
     warmth: gl.getUniformLocation(prog, "uWarmth"),
     blink: gl.getUniformLocation(prog, "uBlink"),
+    fem: gl.getUniformLocation(prog, "uFem"),
+    texPore: gl.getUniformLocation(prog, "uTexPore"),
   };
 
   // --- Minimal Zero-Dependency Matrix Math ---
@@ -654,7 +700,7 @@
     return tex;
   }
 
-  function loadTexture(url) {
+  function loadTexture(url, repeat) {
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => {
@@ -665,8 +711,9 @@
         gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        const wrapMode = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrapMode);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrapMode);
         resolve(tex);
       };
       img.onerror = () => reject(new Error("Failed to load texture: " + url));
@@ -678,7 +725,7 @@
   const state = {
     yaw: 0.22, pitch: 0.04, dist: 3.16, target: [0.0, 0.84, 0.02],
     goalYaw: 0.22, goalPitch: 0.04, goalDist: 3.16, goalTarget: [0.0, 0.84, 0.02],
-    growth: 1.0, flexDeg: 0, peel: 0.0, drapery: 1.0, warmth: 0.85, lifeT: 0.0, mode: 0,
+    growth: 1.0, fem: 1.0, flexDeg: 0, peel: 0.0, drapery: 1.0, warmth: 0.85, lifeT: 0.0, mode: 0,
     playing: true, vellum: false, t: 0,
     ready: false,
   };
@@ -784,6 +831,8 @@
     const el = document.getElementById(id), out = document.getElementById(vid);
     el.addEventListener("input", () => { const v = Number(el.value); out.textContent = fmt(v); fn(v); markDirty(); });
   };
+  bind("slWarmth", "vWarmth", v => v + "%", v => { state.warmth = v / 100; });
+  bind("slFem", "vFem", v => v + "%", v => { state.fem = v / 100; });
   bind("slPeel", "vPeel", v => v + "%", v => { state.peel = v / 100; });
   bind("slDrapery", "vDrapery", v => v + "%", v => { state.drapery = v / 100; });
   bind("slGrowth", "vGrowth", v => v + "%", v => {
@@ -803,7 +852,7 @@
   let meta = null;
 
   async function initAssets() {
-    const [mRes, bRes, tSkin, tSSS, tEye, tHair, tBrow, tLash] = await Promise.all([
+    const [mRes, bRes, tSkin, tSSS, tEye, tHair, tBrow, tLash, tPore] = await Promise.all([
       fetch("./assets/zoe_anatomia_v3.json").then(r => r.json()),
       fetch("./assets/zoe_anatomia_v3.bin").then(r => r.arrayBuffer()),
       loadTexture("./assets/zoe_skin_albedo.jpg"),
@@ -812,6 +861,7 @@
       loadTexture("./assets/zoe_hair.png"),
       loadTexture("./assets/zoe_eyebrow.png"),
       loadTexture("./assets/zoe_eyelash.png"),
+      loadTexture("./assets/zoe_dermal_pore_normal.png", true),
     ]);
     meta = mRes;
     textures.skin = tSkin;
@@ -820,6 +870,7 @@
     textures.hair = tHair;
     textures.brow = tBrow;
     textures.lash = tLash;
+    textures.pore = tPore;
 
     const stride = meta.stride_floats * 4; // 52 bytes
     for (const [name, info] of Object.entries(meta.meshes)) {
@@ -869,6 +920,10 @@
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, texSSS || textures.white);
     gl.uniform1i(U.texSSS, 1);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, textures.pore || textures.white);
+    gl.uniform1i(U.texPore, 2);
+    gl.activeTexture(gl.TEXTURE0);
 
     gl.bindVertexArray(m.vao);
     gl.drawElements(gl.TRIANGLES, m.iCount, gl.UNSIGNED_INT, 0);
@@ -933,6 +988,7 @@
       gl.uniformMatrix4fv(U.viewProj, false, vp);
       gl.uniform1f(U.time, state.lifeT);
       gl.uniform1f(U.warmth, state.warmth);
+      gl.uniform1f(U.fem, state.fem);
       const bCyc = state.lifeT % 3.8;
       const blinkVal = bCyc < 0.09 ? Math.sin((bCyc / 0.09) * Math.PI * 0.5) : (bCyc < 0.26 ? Math.cos(((bCyc - 0.09) / 0.17) * Math.PI * 0.5) : 0.0);
       gl.uniform1f(U.blink, blinkVal);

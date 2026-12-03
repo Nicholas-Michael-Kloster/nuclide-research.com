@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-03T03:35:03Z",
+  "generated_at": "2026-12-03T04:15:15Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 135,
-  "merkle_root_sha384": "7f44cd6950837abec1ba4281317a36bc4412bdae75a54c5c47fda54c9b9c2c71cf86a47d696bab219a73994c2b90727d",
+  "file_count": 136,
+  "merkle_root_sha384": "6569dfae47c1cec9c2412587d9651f7afa51f1627e557eb7501fc5b92010b8965a43c5393d63051720cb9d7a9c30423c",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -433,6 +433,13 @@
       "sri": "sha384-VqKmVEWGNNfFWG0NkOv5na/NrVA4KLYmcvgY98VnIuSmaGBQj3esRjZiT25EMUh3"
     },
     {
+      "path": "body/assets/zoe_dermal_pore_normal.png",
+      "size_bytes": 572781,
+      "sha256": "4c15b409b7aa19c13bee910d6c49cf603194943af84cdd2e8a5823f59b7dccd6",
+      "sha384": "05dfe636edeceaa119c38d08acf0027032d9705a6d0ba65e72cea739f0434ad0c794502d0c06cd562e79fcd73660254b",
+      "sri": "sha384-Bd/mNu3s6qEZw40IrPACcDLZcFptC6Zecs6nOfBDStDHlFAtDAbNVi55/Nc2YCVL"
+    },
+    {
       "path": "body/assets/zoe_eye_iris.png",
       "size_bytes": 216686,
       "sha256": "d6400148988bc083d799de5d52791349ba1f96dcaa30bd95e13270e9d815f46a",
@@ -483,17 +490,17 @@
     },
     {
       "path": "body/body.js",
-      "size_bytes": 42739,
-      "sha256": "f186fae10f9a442d154039c4e0db7f8e55c850b81c0040d8c4ae69c8fa178821",
-      "sha384": "24359747509f9a20947563d4467a4add9b9224c3abd92cb641a7f191ce45f22e1a095748ffad7ae6178e7ce5b5919b73",
-      "sri": "sha384-JDWXR1CfmiCUdWPURnpK3ZuSJMOr2Sy2Qafxkc5F8i4aCVdI/6165heOfOW1kZtz"
+      "size_bytes": 45975,
+      "sha256": "d226114580b84b2474ce5d75768fa6fb4407157bded3ffb41646d96774bbb8d4",
+      "sha384": "9f2435ac832ef62549b9a2129c69bba4a7b2f7a5ceeb2835f27f4aa7498c5fbec980ae5679576805a63a26fb1aa967b9",
+      "sri": "sha384-nyQ1rIMu9iVJuaISnGm7pKey96XO6yg18n9Kp0mMX77JgK5WeVdoBaY6JvsaqWe5"
     },
     {
       "path": "body/index.html",
-      "size_bytes": 5361,
-      "sha256": "4aad9974bfeed8973c391c883ba08e6ce046a339960d682db6da37b72b4bd6ac",
-      "sha384": "6a03ac5d2745c8db9ba81b22877269b0045596ed0cd19d12f473bc5fbb86746a9b5251408f9ecc3b1df998c9d0e41f53",
-      "sri": "sha384-agOsXSdFyNubqBsih3JpsARVlu0M0Z0S9HO8X7uGdGqbUlFAj57MOx35mMnQ5B9T"
+      "size_bytes": 5582,
+      "sha256": "fe295b242112b2694022f1764f04401f91b36f9b5688af2d26476fe652974896",
+      "sha384": "3fd6c53639e3b3a3ba638ebbf2f523a93f38b358e6d1aeb9bf2379d94117e7b340b23dc0b3cd6713d95977ea31bb0c42",
+      "sri": "sha384-P9bFNjnjs6O6Y4678vUjqT84s1jm0a65vyN52UEX57NAsj3As81nE9lZd+oxuwxC"
     },
     {
       "path": "cephalopod/cephalopod.css",
