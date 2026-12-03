@@ -139,6 +139,8 @@
     { cat: "theorem", id: "Theorem 16", title: "Kloster-Parseval Multi-Voice Contraction Law", eq: "sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration", desc: "Governs Chladni acoustic cymatics and 5-band voice synthesis in zoe-voice." },
     { cat: "theorem", id: "Theorem 17", title: "Residual Perturbation Logit Filtration & Contact Complementarity", eq: "d/dp(p^4)|_{0+} = 0 vs d/dp(-p ln p)|_{0+} = +inf; phi_FB(g_N, p_N) = g_N + p_N - sqrt(g_N^2 + p_N^2) = 0", desc: "Suppresses 20K-gene housekeeping tail noise in CellGemma and enforces g_N >= 0, p_N >= 0, g_N*p_N = 0 in MechGemma." },
     { cat: "theorem", id: "Theorem 18", title: "Bio-Binary Residual Boilerplate Subtraction & Parallel Escape Min-Cut", eq: "Phi_4(p_res) > Phi_4(p_raw); MaxFlow(s,t) = MinCut(s,t) -> 98,808,570x CRISPR search reduction", desc: "Bidirectional Ablation <-> CellGemma law: Edmonds-Karp min-cut breaks parallel oncogenic bypasses while runtime mean-shift subtraction exposes stripped firmware anomalies." },
+    { cat: "theorem", id: "Theorem 19", title: "Temporal Hill-Langmuir Receptor Saturation & Non-Vanishing BCE Law", eq: "r_j = s_j^n/(K_j^n+s_j^n); P_hat_t = sigma(z_t + alpha*z_{t-1} + beta*z_{t-2}); d L_BCE / d u_t = P_hat_t - y_t", desc: "Upgrades CellGemma with sequential multi-pulse priming/desensitization memory (+27.1% lift), quiescent bias (-b -> 1.8% vs 50% bug), and 68,874x BCE gradient rescue over MSE." },
+    { cat: "theorem", id: "Theorem 20", title: "Recurrent State-Space Decay, Biochemical Half-Life & Receptor-Ligand Specificity", eq: "h_t(c) = sum_{k=1}^t lambda^(t-k) <e_k, e_c> x_k; tau ds/dt = -s + B u => lambda = exp(-dt/tau); gated lambda_t", desc: "Exact recency unrolling (h_3 = [1.71, 0.90, 0.90, 1.658]^T), phosphorylation half-life t_{1/2} = tau ln 2, topic-conditioned pathway isolation (85.0% Biology vs 17.7% Gaming), and attention-gated ion-channel memory." },
 
     // 17 ALGORITHMS.md Operations
     { cat: "algorithm", id: "volume/strict@v1", title: "Strict Accessible Volume", eq: "A_tau(p) = sum_x 1[p(x) > tau]; M_tau(p) = sum_{p(x)>tau} p(x)", desc: "Counts outcomes strictly above threshold tau plus active mass and pruning loss (executed=False)." },
@@ -178,7 +180,8 @@
     { cat: "paper", id: "Paper 16", title: "Zoe Practice Navigator", eq: "Applied workflows across reverse engineering, math & biology", desc: "Operational handbook for researchers and citizen builders." },
     { cat: "paper", id: "Paper 17", title: "Zoe Capability Prospectus", eq: "Capability Atlas & honest acceptance-gate boundaries", desc: "Transparent inventory separating verified capabilities from open frontiers." },
     { cat: "paper", id: "Paper 18", title: "Zoe -- The Research Universe (23-Page Monograph)", eq: "Unified 10-figure illustrated treatise", desc: "Synthesizes Operational Metacognition, Ablation, Dorothy, CERN, and Zoe-GEM OS." },
-    { cat: "paper", id: "Compendium 19", title: "Zoe Unified Research Compendium (2026 Carbon Edition)", eq: "CellGemma + MechGemma + Theorems 1-17 + Maison Zoe v5.0 + Ergo", desc: "This master volume uniting all 18 papers with single-cell perturbation biology and printable biomechanics." }
+    { cat: "paper", id: "Compendium 19", title: "Zoe Unified Research Compendium (2026 Carbon Edition)", eq: "CellGemma + MechGemma + Theorems 1-20 + Maison Zoe v5.0 + Ergo", desc: "Master volume uniting all 18 historical papers with single-cell perturbation biology, Ablation min-cuts, and printable biomechanics." },
+    { cat: "paper", id: "Paper 20", title: "Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics (Chapters I-III)", eq: "Ch.I: z=1.98->87.9% & 68,874x BCE; Ch.II: h_t(c)=sum lambda^(t-k)<e_k,e_c>x_k (85.0% vs 17.7%); Ch.III: gated lambda_t", desc: "Three-chapter typeset LaTeX/PDF treatise uniting Hill-Langmuir BCE calibration, recurrent biochemical half-life decay (lambda = exp(-dt/tau)), receptor-ligand specificity, and attention-gated CellGemma state updates." }
   ];
 
   function el(id) {
@@ -545,6 +548,18 @@
   };
 
   var SINDY_VIEWS = {
+    thm20_ssm:
+      "THEOREM 20 // RECURRENT STATE-SPACE DECAY (lambda = exp(-dt/tau)), TOPIC SPECIFICITY & ATTENTION-GATED SSM:\n" +
+      "  Recency Law     : h_t = sum_{k=1}^t lambda^(t-k) x_k (fixes primacy bug lambda^k; h_3 = [1.71, 0.90, 0.90, 1.658]^T)\n" +
+      "  Bio Half-Life   : tau ds/dt = -s + B u => lambda = exp(-dt/tau) in (0, 1); t_{1/2} = tau ln 2 = 65.79 min (dt=10m, lambda=0.9)\n" +
+      "  Topic Isolation : h_t(c) = sum lambda^(t-k) <e_k, e_c> x_k -> Biology P = 85.0% (logit 1.735) vs Gaming P = 17.7% (logit -1.54)\n" +
+      "  Gated Channel   : Selective lambda_t = sigma(logit(lambda_0) + w_open r_t - w_wash s_t) locks HDAC1 priming & clears washout",
+    thm19_bce:
+      "THEOREM 19 // TEMPORAL HILL-LANGMUIR RECEPTOR MEMORY & BCE GRADIENT RESCUE (MERGED INTO ZOE CORE):\n" +
+      "  Audited Math    : Unscaled sum = 5 + 2 + 1.5 + 0.64 + 2 + 0 = 11.14 (fixes 9.14 slip; P = 0.9999855)\n" +
+      "  Quiescent Bias  : Log-scaled logit z = 1.977 (~1.98) with b = 4.0 -> P_hat = 87.84%; zero input = 1.80% (fixes 50% bug!)\n" +
+      "  BCE Rescue      : d L_BCE / d u = P_hat - y cancels P_hat(1-P_hat) -> 68,873.7x stronger gradient than MSE at z = 11.14!\n" +
+      "  CellGemma Lift  : 3-pulse HDAC1 -> PIEZO1 sequential priming lifts commitment +27.09% over static single-snapshot CellGemma",
     coral_sindy:
       "CORAL REEF BLEACHING // 1:1 METAZOAN HGNC ORTHOLOGS + STLSQ SINDY BIFURCATION ODE:\n" +
       "  Ortholog Bridge : Sp_Hsp70->HSPA1A, Ap_MnSOD->SOD2, Sp_Catalase->CAT, Sp_CHOP->DDIT3, Ap_Bcl2->BCL2, Sp_Casp3->CASP3\n" +
@@ -561,7 +576,14 @@
       "  Query           : Coral Osmolyte Stress Rescue (+HSPA1A +SOD2 +CAT +BCL2 -DDIT3 -CASP3)\n" +
       "  Match #1        : LIT-MARINE-01 (Marine Coral Taurine/Betaine Atlas) | cosine = 0.999 | shared_keywords = 3\n" +
       "  Match #2        : LIT-NEURO-02  (Human Mitochondrial TUDCA Ch. 9)    | cosine = 0.968 | shared_keywords = 0!\n" +
-      "  Discovery       : Links marine reef photobiology to human astrocyte ER-chaperone pharmacology with ZERO shared words!"
+      "  Discovery       : Links marine reef photobiology to human astrocyte ER-chaperone pharmacology with ZERO shared words!",
+    odyssey_repos:
+      "ZOE UNIVERSITY ODYSSEY (d6302cf3) & ALL 29 PUBLIC GITHUB REPOSITORIES (100% OPEN):\n" +
+      "  University OA   : MIT (CSAIL/Media/Self-Assembly), Stanford (OpenSim/BDML/Wu Tsai), Harvard (Wyss), Caltech, ETH, CMU, Berkeley, Oxford, Cambridge\n" +
+      "  Core Repos (29) : Zoe (3ece52fc, 57 components + guiai.gem.zoe_collaborative_partner), nuclide-research.com, ablation, Ablation-Tool,\n" +
+      "                    next-token-predictability, research-papers, nuclide-cryptogate, zoe-frontier-os, Zoe-Autonomy, kevlar, cerotto, fieldglass,\n" +
+      "                    graphics-environment-manager, SafeConvert, zoe-voice, zoe-acoustic-bridge, zoe-jewelry-case, zoe-gentle-stride, zoe-gentle-arm,\n" +
+      "                    zoe-creative-6pack, zoe-frontier-cinema, zoe-smart-textiles, zoe-binocular-eye, gem-helen, brain-gem, zoe-visual-archive, Chalkboard, pdf-signature-toolkit"
   };
 
   function updateBioBinAndSindy() {
@@ -573,7 +595,7 @@
     var ftNode = el("simFrontierTarget");
     var outS = el("outSindyBox");
     if (ftNode && outS) {
-      outS.textContent = SINDY_VIEWS[ftNode.value] || SINDY_VIEWS.coral_sindy;
+      outS.textContent = SINDY_VIEWS[ftNode.value] || SINDY_VIEWS.thm19_bce;
     }
   }
 

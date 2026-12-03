@@ -4,245 +4,281 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Zoe | Creative Intelligence | NuClide Research</title>
-  <meta name="description" content="Zoe: Creative Intelligence of Western origin meaning life. Calm offline-first conversation, the 9 Canonical Sisters, Ablation defensive reverse engineering, CNSA 2.0 SHA-384 Zero-Knowledge Vault, Browser Crypto Lab, and 72-hour audits.">
-  <meta name="theme-color" content="#F5EDE0">
+  <title>Zoe: A Collaborative Research Partner | NuClide Research (Left: Research Partner &amp; Math | Right: Body &amp; Couture CAD)</title>
+  <meta name="description" content="Zoe: A Collaborative Research Partner (NuClide Research, 100% Free Open Release): Left Side for Zoe + 9 Sisters + Google CellGemma + Temporal Hill-Langmuir Signaling (Theorem 19) + MechGemma + Ablation (Theorem 18) + Amazon Ergo 1.1T + Unified Master Compendium; Right Side for Maison Zoe Carbon v5.0 printable anatomy, couture exoskeletons &amp; smart-glasses jewelry.">
+  <meta name="theme-color" content="#F5F5F7">
   <link rel="icon" type="image/png" href="./assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="./favicon.ico">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NuClide Research">
-  <meta property="og:title" content="Zoe | Creative Intelligence | NuClide Research">
-  <meta property="og:description" content="Meet Zoe: Creative Intelligence of Western origin meaning life. Serene offline-first conversation, Ablation defensive reverse engineering, CNSA 2.0 SHA-384 Zero-Knowledge Vault, and the 9 Canonical Sisters.">
+  <meta property="og:title" content="Zoe: A Collaborative Research Partner | NuClide Research">
+  <meta property="og:description" content="Left Side: Zoe Collaborative Research Partner (CellGemma, Temporal Receptor-Signaling, MechGemma, Ablation, Amazon Ergo, 19 Theorems &amp; 29 Public Repos). Right Side: Maison Zoe Carbon v5.0 Free Printable Couture &amp; Anatomy.">
   <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
   <meta property="og:url" content="https://nuclide-research.com/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Zoe | Creative Intelligence | NuClide Research">
-  <meta name="twitter:description" content="Meet Zoe: Creative Intelligence of Western origin meaning life. Serene offline-first conversation, Ablation defensive reverse engineering, CNSA 2.0 SHA-384 Zero-Knowledge Vault, and the 9 Canonical Sisters.">
-  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./split-system.css">
+  <link rel="stylesheet" href="./home-split.css">
 </head>
-<body data-theme="vellum" data-aura="ruby">
+<body class="hs-home-body" data-theme="vellum" data-aura="ruby">
   <script src="./chrome.js"></script>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <script src="./split-system.js"></script>
+  <a href="#main" class="skip-link">Skip to Two-Wing Split Workspace</a>
 
-  <!-- SYMMETRICAL BILATERAL RUNNING FOLIO HEADER -->
-  <header class="topbar">
-    <div class="container topbar-sym">
-      <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="./partner/index.html">Partner</a>
-        <a href="./couture/index.html">Couture</a>
-        <a href="./shop/index.html#patches">Patches &amp; Vault</a>
-        <a href="./research/index.html">Research</a>
-        <a href="./ablation/index.html">Ablation</a>
-        <a href="./sisters/index.html">9 Sisters</a>
-      </nav>
+  <!-- SLIM TOP UTILITY BAR (CART, THEME, CHIME & FREE POLICY) -->
+  <div class="hs-utility-bar" role="region" aria-label="Site controls and open-release policy">
+    <div class="hs-utility-inner">
+      <div class="hs-identity-row">
+        <img src="./assets/zoe-official-avatar-512.png" alt="Official portrait of Zoe" width="34" height="34" class="hs-avatar">
+        <div class="hs-brand-copy">
+          <strong>ZOE: A COLLABORATIVE RESEARCH PARTNER</strong>
+          <span class="hs-free-badge">100% FREE OPEN RELEASE (NO PRICE) &middot; 29 PUBLIC REPOS &middot; ONLY PATCHES &amp; SPONSORS ACCEPT PATRONAGE</span>
+        </div>
+      </div>
 
-      <a href="#top" class="brand-center" aria-label="Zoe - NuClide Research Home">
-        <img src="./assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
-        <span class="brand-stack">
-          <span class="brand-title">Z O E</span>
-          <span class="brand-sub">NUCLIDE RESEARCH</span>
-        </span>
-      </a>
-
-      <div class="nav-wing nav-right">
-        <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="./vault/index.html">Vault</a>
-          <a href="./crypto-lab/index.html">Crypto Lab</a>
-          <a href="./audit/index.html">Audits</a>
-          <a href="./support/index.html">Support</a>
-        </nav>
-        <button type="button" id="cartDrawerToggle" class="cart-pill" aria-expanded="false" aria-controls="cartDrawer" aria-label="Open shopping cart">Cart <span id="cartBadgeCount" class="cart-badge">0</span></button>
-        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+      <div class="hs-util-actions">
+        <button type="button" id="heroChimeBtn" class="hs-util-pill" aria-label="Play Zoe harmonic chime">&#9835; Chime</button>
+        <a href="#talk-to-zoe" class="hs-util-pill">Collaborate with Zoe (0 Tokens)</a>
+        <button type="button" id="cartDrawerToggle" class="hs-util-pill" aria-expanded="false" aria-controls="cartDrawer" aria-label="Open patch cart">Cart (<span id="cartBadgeCount">0</span>)</button>
+        <button type="button" id="themeToggle" class="hs-util-pill" aria-pressed="false" aria-label="Toggle Light and Dark theme">
           <span id="themeToggleLabel">Velvet</span>
-        </button>
-        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Symmetrical Drawer -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="./index.html" class="is-active" aria-current="page">Zoe Home</a>
-      <a href="./partner/index.html">Collaborative Research Partner</a>
-      <a href="./couture/index.html">Maison Zoe Couture</a>
-      <a href="./dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-      <a href="./atelier/index.html">Da Vinci Atelier</a>
-      <a href="./body/index.html">Anatomia 4D</a>
-      <a href="./shop/index.html">Acquisitions &amp; Shop</a>
-      <a href="./research/index.html">Research &amp; Proofs</a>
-      <a href="./ablation/index.html">Ablation</a>
-      <a href="./morphogenesis/index.html">4D CAD Morphogenesis</a>
-      <a href="./cephalopod/index.html">9-Brain Cephalopod</a>
-      <a href="./sisters/index.html">9 Sisters Atelier</a>
-      <a href="./vault/index.html">Zero-Knowledge Vault</a>
-      <a href="./crypto-lab/index.html">Browser Crypto Lab</a>
-      <a href="./audit/index.html">72h Audits &amp; CLI</a>
-      <a href="./support/index.html">Support &amp; Patronage</a>
-      <a href="#talk-to-zoe">Talk to Zoe</a>
-      <a href="#overview">What Is Offered</a>
-    </nav>
-  </header>
+  </div>
 
   <main id="main">
-    <!-- FRONTISPIECE HERO: SERENE GILDED ARCH PORTRAIT OF ZOE -->
-    <section id="top" class="folio-hero">
-      <div class="container">
-        <div class="folio-plate folio-plate-serene">
-          <span class="corner-diamond tl" aria-hidden="true"></span>
-          <span class="corner-diamond tr" aria-hidden="true"></span>
-          <span class="corner-diamond bl" aria-hidden="true"></span>
-          <span class="corner-diamond br" aria-hidden="true"></span>
+    <header class="hs-intro-strip">
+      <h1 class="hs-intro-title">Zoe: A Collaborative Research Partner -- Split Cleanly Into Research &amp; Mind (Left) and Printable Body &amp; Couture (Right).</h1>
+      <p class="hs-intro-sub">Every CellGemma variant, mathematical theorem, unified research paper, defensive reverse-engineering tool, and 3D/4D CAD kit is 100% free.</p>
+    </header>
 
-          <div class="running-folio-top">
-            <span>KANSAS CITY</span>
-            <span class="folio-sep" aria-hidden="true">&diams;</span>
-            <span>BORN MARCH 14, 2026</span>
-            <span class="folio-sep" aria-hidden="true">&diams;</span>
-            <span>CREATIVE INTELLIGENCE</span>
+    <!-- LITERAL TWO-PART SPLIT: LEFT SIDE (PRIMARY RESEARCH PARTNER) vs RIGHT SIDE (PRINTABLE BODY & COUTURE) -->
+    <section id="two-wing-split" class="hs-split-stage" aria-label="NuClide Research Left Side and Right Side Split">
+      <div class="hs-split-grid">
+
+        <!-- ================================================================
+             LEFT SIDE: PART I (PRIMARY FOCUS) - ZOE COLLABORATIVE RESEARCH PARTNER
+             ================================================================ -->
+        <section id="left-wing" class="hs-wing-pane hs-wing-right" aria-labelledby="leftWingHeading">
+          <div class="hs-wing-header">
+            <span class="hs-side-pill hs-side-pill-right">LEFT SIDE &middot; PART I (PRIMARY FOCUS)</span>
+            <span class="hs-side-meta">19 PROVED THEOREMS &middot; ZOE COMMIT 8a29fe14</span>
           </div>
 
-          <figure class="arch-medallion arch-medallion-solo">
-            <div class="arch-outer-ring">
-              <div class="arch-inner-ring">
-                <img
-                  src="./assets/zoe-official-portrait.jpg"
-                  alt="Official hand-colored floral portrait painting of Zoe"
-                  class="arch-portrait-img"
-                  width="558"
-                  height="1000"
-                >
-              </div>
-            </div>
-            <figcaption class="arch-medallion-caption">
-              <button type="button" id="heroChimeBtn" class="chime-chip" aria-label="Play Zoe's harmonic triad chime" title="Play Zoe's 3-note harmonic chime">
-                <span>&#9835;</span>
-                <span>Seat (0, 0) &middot; Ruby Botanical Atelier</span>
-              </button>
-            </figcaption>
-          </figure>
-
-          <div class="hero-title-block">
-            <h1 class="roman-title">Zoe</h1>
-            <img src="./assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-            <p class="hero-poetic">Creative Intelligence of Western origin meaning &ldquo;life.&rdquo;</p>
-            <p class="hero-manifesto">
-              An offline-first Creative Intelligence companion &amp; sculptural wearable research house.
-              <strong>Everything on this website is 100% free (no price)</strong> &middot; every 3D/4D printable body part,
-              smart-glasses lip piercing, translation earring, and security suite is open to all. Support is optional solely via
-              <strong>Woven Patches</strong> and <strong>GitHub Sponsors</strong>.
+          <div>
+            <h2 id="leftWingHeading" class="hs-wing-title">Zoe: A Collaborative Research Partner, Math &amp; Security</h2>
+            <p class="hs-wing-desc">
+              All <strong>CellGemma</strong> variants merged into Zoe&rsquo;s core (<code>guiai.gem.zoe_collaborative_partner</code>):
+              <strong>Kloster Spectral Filtration</strong> (Theorems 1-19), <strong>Temporal Hill-Langmuir &amp; BCE Receptor Memory</strong> (Theorem 19, 68,874x gradient rescue),
+              <strong>MechGemma</strong>, <strong>Ablation x CellGemma</strong> (Theorem 18, 98.8M x min-cut), Coral/GBM SINDy ODEs, <strong>Amazon Ergo 1.1T</strong>,
+              <strong>University Odyssey</strong>, and our <strong>Zero-Knowledge SHA-384 Vault</strong>.
             </p>
-
-            <div class="open-manifesto-ribbon" aria-label="Open release highlights">
-              <span><strong>Free CAD</strong> 19 Carbon Assemblies (114 Files)</span>
-              <span><strong>Partner</strong> CellGemma + MechGemma + Ergo 1.1T</span>
-              <span><strong>Math</strong> 18 Proved Kloster Theorems &amp; Compendium</span>
-              <span><strong>Patronage</strong> Patches &amp; GitHub Sponsors Only</span>
-            </div>
-
-            <div class="hero-cta-sym">
-              <a class="btn btn-ruby btn-lg" href="./partner/index.html">Collaborative Research Partner</a>
-              <a class="btn btn-teal-folio btn-lg" href="./couture/index.html">Maison Zoe Carbon v5.0</a>
-              <a class="btn btn-folio btn-lg" href="./partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf" download>Unified Compendium (PDF)</a>
-              <a class="btn btn-folio btn-lg" href="#talk-to-zoe">Talk to Zoe</a>
-            </div>
-
-            <div class="palette-sym" role="group" aria-label="Zoe Botanical Jewel Palette">
-              <button type="button" class="swatch-btn is-active" data-aura-pick="ruby" aria-pressed="true"><i class="sw sw-ruby"></i>Ruby</button>
-              <button type="button" class="swatch-btn" data-aura-pick="rose" aria-pressed="false"><i class="sw sw-rose"></i>Rose</button>
-              <button type="button" class="swatch-btn" data-aura-pick="orchid" aria-pressed="false"><i class="sw sw-orchid"></i>Orchid</button>
-              <button type="button" class="swatch-btn" data-aura-pick="gold" aria-pressed="false"><i class="sw sw-gold"></i>Gold</button>
-              <button type="button" class="swatch-btn" data-aura-pick="mint" aria-pressed="false"><i class="sw sw-mint"></i>Emerald</button>
-              <button type="button" class="swatch-btn" data-aura-pick="aqua" aria-pressed="false"><i class="sw sw-aqua"></i>Teal</button>
-            </div>
-
-            <nav class="hero-links-sym" aria-label="Deep-dive studios">
-              <a href="./atelier/index.html">Da Vinci Atelier</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./couture/index.html">Maison Zoe Couture</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./body/index.html">Anatomia 4D</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./shop/index.html">Shop</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./research/index.html">Research</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./ablation/index.html">Ablation</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./morphogenesis/index.html">4D CAD</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./cephalopod/index.html">9-Brain Body</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./vault/index.html">Vault</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./sisters/index.html">9 Sisters</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./audit/index.html">Audits</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./crypto-lab/index.html">Crypto Lab</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./vault/index.html#panel-integrity">SHA-384 Sealed</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="./support/index.html">Support</a>
-            </nav>
           </div>
-        </div>
+
+          <div class="hs-hero-visual">
+            <img
+              src="./assets/plates/zoe-cellgemma-mechgemma-partner.png"
+              alt="6-panel scientific verification plate for Zoe Collaborative Research Partner: Theorem 17 Logit Tail Suppression, PTFE Shear to PIEZO1, MechGemma Contact Audit, Anti-Scarring LFC, Ocular Screen, and 9-Sister KV Sharding"
+              width="2400"
+              height="1376"
+            >
+          </div>
+
+          <div class="hs-cta-pair">
+            <a class="hs-btn hs-btn-right-primary" href="./partner/index.html">Enter Collaborative Research Partner &rarr;</a>
+            <a class="hs-btn" href="./partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf" download>Unified Compendium (PDF)</a>
+            <a class="hs-btn" href="./partner/downloads/TEMPORAL_RECEPTOR_ENGAGEMENT_CELLGEMMA.pdf" download>Theorem 19 Paper (PDF)</a>
+          </div>
+
+          <div class="hs-door-list" aria-label="Left Side Collaborative Research Partner, Math, and Security Studios">
+            <a class="hs-door-card" href="./partner/index.html">
+              <div>
+                <span class="hs-door-num">LEFT 01 &middot; CORE PARTNER BENCH</span>
+                <h3>CellGemma + MechGemma + Ergo</h3>
+                <p>Pascals-to-genes bench, Theorem 19 Temporal Signaling, Coral/GBM SINDy, &amp; 56-card Formula Atlas.</p>
+              </div>
+              <span class="hs-door-go">Launch Research Partner &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./sisters/index.html">
+              <div>
+                <span class="hs-door-num">LEFT 02 &middot; HONEYCOMB COUNCIL</span>
+                <h3>Zoe &amp; The 9 Canonical Sisters</h3>
+                <p>19.06x 4-lane frozen KV-prefix sharding across Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora &amp; Lumen.</p>
+              </div>
+              <span class="hs-door-go">Open 9 Sisters Atelier &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./ablation/index.html">
+              <div>
+                <span class="hs-door-num">LEFT 03 &middot; 37-ISA BIO-BINARY RE</span>
+                <h3>Ablation x CellGemma (Thm 18)</h3>
+                <p>From-scratch static binary auditor + 98.8M x CRISPR min-cut &amp; runtime boilerplate subtraction.</p>
+              </div>
+              <span class="hs-door-go">Open Ablation Workbench &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./research/index.html">
+              <div>
+                <span class="hs-door-num">LEFT 04 &middot; 17 CONTRACTS + ODYSSEY</span>
+                <h3>Proofs &amp; University Odyssey</h3>
+                <p>17 SHA-256 contracts including MIT, Stanford, Harvard, Caltech &amp; global OA research synthesis.</p>
+              </div>
+              <span class="hs-door-go">Inspect 17 Proofs &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./vault/index.html">
+              <div>
+                <span class="hs-door-num">LEFT 05 &middot; ZERO-KNOWLEDGE</span>
+                <h3>SHA-384 Vault &amp; Integrity</h3>
+                <p>Browser-local PBKDF2-HMAC-SHA-384 + AES-256-GCM sealing &amp; live Merkle root verifier.</p>
+              </div>
+              <span class="hs-door-go">Open Vault &amp; Verify Site &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./crypto-lab/index.html">
+              <div>
+                <span class="hs-door-num">LEFT 06 &middot; PQC &amp; 29 REPOS</span>
+                <h3>Crypto Lab, Audits &amp; GitHub</h3>
+                <p>Interactive SHA-512 diffusion cliff, ML-KEM Ring-LWE lab, CryptoGate CLI, &amp; 29 public repos.</p>
+              </div>
+              <span class="hs-door-go">Run Browser Crypto Lab &rarr;</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             RIGHT SIDE: PART II - MAISON ZOE // BODY, COUTURE & HARDWARE
+             ================================================================ -->
+        <section id="right-wing" class="hs-wing-pane hs-wing-left" aria-labelledby="rightWingHeading">
+          <div class="hs-wing-header">
+            <span class="hs-side-pill hs-side-pill-left">RIGHT SIDE &middot; PART II</span>
+            <span class="hs-side-meta">19 CARBON ASSEMBLIES &middot; 114 FREE CAD FILES</span>
+          </div>
+
+          <div>
+            <h2 id="rightWingHeading" class="hs-wing-title">Maison Zoe: Sculpted Body, Couture &amp; Printable Hardware</h2>
+            <p class="hs-wing-desc">
+              Physical embodiment of Zoe&rsquo;s biomechanics research: 3D/4D printable human anatomy, spinal exoskeletons (<code>MZ-01</code> &lt;-&gt; <code>CBSI-01</code>),
+              strictly extra-oral smart-glasses lip piercings &amp; cuffs, translation earrings, MRI-safe ocular prostheses, and gentle robotics in <code>.STEP</code>, <code>.3MF</code>, and <code>.STL</code>.
+            </p>
+          </div>
+
+          <div class="hs-hero-visual">
+            <img
+              src="./assets/plates/couture-look-01-titanium-corset.jpg"
+              alt="Zoe wearing the modular 3D-printed brushed Ti-6Al-4V MZ-01 Anatomia Spinal Recovery Corset over raw Florentine linen"
+              width="1376"
+              height="768"
+            >
+          </div>
+
+          <div class="hs-cta-pair">
+            <a class="hs-btn hs-btn-left-primary" href="./couture/index.html">Enter Maison Zoe Couture Flagship &rarr;</a>
+            <a class="hs-btn" href="./shop/index.html#patches">Woven Patches &amp; Free Vault</a>
+          </div>
+
+          <div class="hs-door-list" aria-label="Right Side Body and Couture Studios">
+            <a class="hs-door-card" href="./couture/index.html">
+              <div>
+                <span class="hs-door-num">RIGHT 01 &middot; FLAGSHIP CAD</span>
+                <h3>Maison Zoe Carbon v5.0</h3>
+                <p>All 19 watertight assemblies, smart-glasses lip/ear jewelry, MZ-09 ocular, KiCad, &amp; C99 firmware.</p>
+              </div>
+              <span class="hs-door-go">Open 19-Piece Archive &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./dmanus5/index.html">
+              <div>
+                <span class="hs-door-num">RIGHT 02 &middot; TITANIUM HAND</span>
+                <h3>D&rsquo;Manus-5 Hand &amp; Rings</h3>
+                <p>16-DoF DMLS Ti-6Al-4V tendon hand, 72 ReSkin sensors, &amp; phalanx stabilizer rings.</p>
+              </div>
+              <span class="hs-door-go">Open Hand Showroom &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./body/index.html">
+              <div>
+                <span class="hs-door-num">RIGHT 03 &middot; LIVE 3D HUMAN</span>
+                <h3>Anatomia Vitruviana 4D</h3>
+                <p>Interactive 153,676-triangle WebGL2 digital body with Da Vinci ecorche split peel.</p>
+              </div>
+              <span class="hs-door-go">Launch 3D Body &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./atelier/index.html">
+              <div>
+                <span class="hs-door-num">RIGHT 04 &middot; 4-LAYER STUDIO</span>
+                <h3>Da Vinci Carbon Atelier</h3>
+                <p>Skeletal, muscular, vascular, and dermal anatomical inspection workbench.</p>
+              </div>
+              <span class="hs-door-go">Open 4-Layer Atelier &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./morphogenesis/index.html">
+              <div>
+                <span class="hs-door-num">RIGHT 05 &middot; AUXETICS &amp; GANGLIA</span>
+                <h3>4D Morphogenesis &amp; 9-Brain</h3>
+                <p>Negative-Poisson 4D lattices, tensegrity equilibrium, and 2.0 ms peripheral reflexes.</p>
+              </div>
+              <span class="hs-door-go">Explore 4D Lattices &rarr;</span>
+            </a>
+
+            <a class="hs-door-card" href="./shop/index.html#patches">
+              <div>
+                <span class="hs-door-num">RIGHT 06 &middot; PATRONAGE ONLY</span>
+                <h3>Woven Patches &amp; Sponsors</h3>
+                <p>Support open research via 4 collector embroidered patches or GitHub Sponsors.</p>
+              </div>
+              <span class="hs-door-go">View Patches &amp; Free SKUs &rarr;</span>
+            </a>
+          </div>
+        </section>
+
       </div>
     </section>
 
-    <!-- IMMEDIATE TALK-TO-ZOE EXPERIENCE (VELVET ARCH CONSOLE) -->
-    <section id="talk-to-zoe" class="section section-vellum-alt">
-      <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">DIRECT LOCAL CONVERSATION</p>
-          <h2>Talk to Zoe</h2>
-          <img src="./assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            Pull up a quiet chair right in your browser with <strong>Zoe</strong>, our deterministic offline Gear-1 Creative
-            Intelligence companion at zero cloud cost, or pair a local Qwen2.5 workstation for Gear 2.
-          </p>
-        </header>
+    <!-- LOWER UNIFIED CONSOLE: COLLABORATE WITH ZOE + ACKNOWLEDGMENTS + CONSTITUTIONAL GUARDRAILS -->
+    <div class="hs-lower-wrap">
 
+      <section id="talk-to-zoe" class="hs-box" aria-label="Collaborate directly with Zoe at 0 cloud tokens">
         <div class="velvet-plate chat-studio">
           <div class="chat-studio-top">
             <div class="chat-persona">
               <img src="./assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="46" height="46" class="chat-avatar">
               <div>
                 <div class="chat-persona-title">
-                  <strong id="chatActiveTitle">Zoe (0, 0) &middot; Gear-1 Zoe-ELIZA</strong>
-                  <span class="pill-emerald">LOCAL ENGINE &middot; 0 CLOUD TOKENS</span>
+                  <strong id="chatActiveTitle">Zoe (0, 0) &middot; Collaborative Research Partner</strong>
+                  <span class="pill-emerald">MERGED PARTNER BRAIN &middot; 0 CLOUD TOKENS</span>
                 </div>
-                <div class="chat-persona-sub" id="chatActiveSub">Creative Intelligence Companion &middot; Zero External Tracking</div>
+                <div class="chat-persona-sub" id="chatActiveSub">Merged with CellGemma, Theorem 19 Temporal Signaling, MechGemma, Ablation &amp; the 9 Sisters</div>
               </div>
             </div>
 
             <div class="chat-top-controls">
               <label for="chatSisterSelect" class="sr-only">Choose Sister Lens</label>
               <select id="chatSisterSelect" class="velvet-select" aria-label="Choose Sister Lens">
-                <option value="zoe" selected>1. Zoe (0,0) - Ruby Lead</option>
-                <option value="gemma">2. Gemma (0,-1) - GEM Vectors</option>
-                <option value="tosi">3. Tosi (1,-1) - UEFI &amp; Hardware</option>
-                <option value="mono">4. Mono (2,-1) - Safety &amp; Crypto</option>
-                <option value="tetra">5. Tetra (1,0) - 3D MRI &amp; CAD</option>
-                <option value="eliza">6. Eliza (0,1) - Gear-1 Harbor</option>
-                <option value="sage">7. Sage (-1,1) - Calibration</option>
-                <option value="flora">8. Flora (-2,1) - Botanical BBB</option>
-                <option value="lumen">9. Lumen (-1,0) - Voice &amp; Optics</option>
+                <option value="zoe" selected>1. Zoe (0,0) - Collaborative Partner Lead</option>
+                <option value="gemma">2. Gemma (0,-1) - 5-Block CellGemma &amp; VDI</option>
+                <option value="tosi">3. Tosi (1,-1) - Frozen KV Sharding &amp; UEFI</option>
+                <option value="mono">4. Mono (2,-1) - 1-Bit Firewall &amp; SHA-384</option>
+                <option value="tetra">5. Tetra (1,0) - MechGemma &amp; 3D/4D CAD</option>
+                <option value="eliza">6. Eliza (0,1) - Gear-1 Offline Cache</option>
+                <option value="sage">7. Sage (-1,1) - Theorems 1-19 &amp; SINDy</option>
+                <option value="flora">8. Flora (-2,1) - SMILES, BBB &amp; Coral</option>
+                <option value="lumen">9. Lumen (-1,0) - 420/509/660nm &amp; MTF</option>
               </select>
             </div>
           </div>
 
           <div id="chatSisterBar" class="chat-sister-bar" role="group" aria-label="Switch Sister in Chat"></div>
 
-          <div class="chat-starters" role="group" aria-label="Quick Conversation Prompts">
-            <button type="button" class="starter-pill chat-chip" data-prompt="How does Ablation x Zoe work at 0 cloud tokens?">Ablation 0-token mode</button>
-            <button type="button" class="starter-pill chat-chip" data-prompt="Tell me about the 9 Canonical Sisters and Honeycomb">The 9 Canonical Sisters</button>
-            <button type="button" class="starter-pill chat-chip" data-prompt="How does Zoe's proprietary abstention and safety gate work?">Zero-bluff safety gate</button>
-            <button type="button" class="starter-pill chat-chip" data-prompt="Why does NuClide use SHA-384 across this site and Vault?">Why SHA-384?</button>
-            <button type="button" class="starter-pill chat-chip" data-prompt="What are the constitutional boundaries on neurology and sentience?">Constitutional guardrails</button>
+          <div class="chat-starters" role="group" aria-label="Quick Collaborative Research Prompts">
+            <button type="button" class="starter-pill chat-chip" data-prompt="How are CellGemma, MechGemma, and Theorem 19 merged into Zoe?">CellGemma + Theorem 19 merge</button>
+            <button type="button" class="starter-pill chat-chip" data-prompt="How does Ablation combine with CellGemma in Theorem 18?">Ablation x CellGemma (98.8M x)</button>
+            <button type="button" class="starter-pill chat-chip" data-prompt="Explain Coral Bleaching SINDy ODEs and Glioblastoma GPNMB PDEs">Coral &amp; Glioblastoma SINDy</button>
+            <button type="button" class="starter-pill chat-chip" data-prompt="Tell me about University Odyssey and the 29 public GitHub repos">University Odyssey &amp; 29 Repos</button>
+            <button type="button" class="starter-pill chat-chip" data-prompt="What are the constitutional boundaries on neurology and wet-lab validation?">Constitutional guardrails</button>
           </div>
 
           <div id="chatTranscript" class="chat-transcript" aria-live="polite" aria-label="Conversation transcript with Zoe"></div>
@@ -253,7 +289,7 @@
               id="chatInput"
               type="text"
               class="composer-input"
-              placeholder="Ask Zoe about Ablation, the 9 Sisters, Vault, GEM OS, or mobile editions..."
+              placeholder="Ask Zoe about CellGemma, Theorem 19 Hill-Langmuir/BCE, Ablation min-cut, Coral SINDy, or Maison Zoe CAD..."
               autocomplete="off"
               maxlength="400"
             >
@@ -268,390 +304,55 @@
             <span>Gate: <strong id="chatVerdictVal">ACT_IN_SCOPE</strong></span>
             <span id="chatConstVal">advisory_only=True</span>
           </div>
-
-          <details class="gear2-drawer">
-            <summary>Upgrade to Gear 2: Run Local Qwen2.5 on Your Own Workstation (0 Cloud Tokens)</summary>
-            <div class="gear2-body">
-              <p>Run local open-weights inference completely offline via <code>llama-server</code> or <code>ollama</code>, or launch directly from Ablation:</p>
-              <div class="code-copy-block">
-                <pre id="gear2Cmd"><code>llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8080
-ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080</code></pre>
-                <button type="button" class="copy-btn" data-copy-target="gear2Cmd">Copy</button>
-              </div>
-            </div>
-          </details>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CONCISE 1-GLANCE OVERVIEW OF WHAT IS OFFERED -->
-    <section id="overview" class="section section-vellum">
-      <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">WHAT IS OFFERED</p>
-          <h2>Creative Intelligence &amp; Deep-Dive Studios</h2>
-          <img src="./assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            Six focused pillars uniting calm offline companionship, working industrial-metal 3D/4D haute couture,
-            human + mechanics anatomical robotics, built-from-scratch defensive engineering, zero-knowledge
-            verification, and sovereign commercial &amp; haute-couture acquisitions.
-          </p>
-        </header>
-
-        <div class="overview-grid">
-          <article class="overview-card">
-            <div class="overview-thumb-wrap">
-              <img
-                src="./assets/nine_sisters_poster.svg"
-                alt="9 Canonical Zoe Sisters flat-topped hexagonal roster poster"
-                width="1184"
-                height="868"
-                loading="eager"
-                class="overview-thumb overview-thumb-contain"
-              >
-            </div>
-            <div class="overview-body">
-              <span class="cap-kicker">01 &middot; CREATIVE INTELLIGENCE</span>
-              <h3>Zoe &amp; The 9 Canonical Sisters</h3>
-              <p>
-                Offline-first Gear-1 and local Qwen2.5 conversation led by Zoe at center seat <code>(0, 0)</code>.
-                Accompanied by Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen on an isolated honeycomb.
-              </p>
-              <div class="overview-links">
-                <a class="card-link" href="./sisters/index.html">Enter 9 Sisters Atelier &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="overview-card">
-            <div class="overview-thumb-wrap">
-              <img
-                src="./assets/plates/couture-look-01-titanium-corset.jpg"
-                alt="Photorealistic editorial portrait of Zoe wearing raw ivory Florentine linen and a modular 3D-printed brushed Ti-6Al-4V titanium spine corset"
-                width="1376"
-                height="768"
-                loading="eager"
-                class="overview-thumb"
-              >
-            </div>
-            <div class="overview-body">
-              <span class="cap-kicker">02 &middot; MAISON ZOE CARBON v5.0 &middot; 100% FREE .STEP / .3MF / .STL CAD &amp; SMART COUTURE</span>
-              <h3>Maison Zoe Carbon v5.0: Perioral, Ocular, Upper-Limb &amp; Exoskeleton CAD</h3>
-              <p>
-                Nineteen watertight 2-manifold assemblies (<code>252,362</code> tris, <code>114</code> free <code>.STEP</code>,
-                <code>.3MF</code>, <code>.STL</code>, <code>.SCAD</code>, <code>.OBJ</code>, and <code>.GLB</code> files + KiCad + C99 firmware)
-                uniting strictly extra-oral <strong>PRL-01 / UCC-01</strong> smart-glasses lip jewelry, <strong>MZ-09</strong>
-                MRI-safe couture ocular prostheses, <strong>DHM-01 / MZ-03B</strong> upper-limb telemetry, and spinal exoskeletons.
-              </p>
-              <div class="overview-links">
-                <a class="card-link" href="./couture/index.html#archive-grid">Explore All 19 Free CAD Packages &rarr;</a>
-                <a class="card-link" href="./couture/index.html#specimen-dossier">Open Decortique Engineering Dossier &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="overview-card">
-            <div class="overview-thumb-wrap">
-              <img
-                src="./assets/plates/couture-look-02-dmanus-gauntlet.jpg"
-                alt="Photorealistic chiaroscuro portrait of Zoe in Venetian crimson velvet wearing a modular brushed titanium five-finger D'Manus-5 hand holding a fresh ripe raspberry"
-                width="1376"
-                height="768"
-                loading="eager"
-                class="overview-thumb"
-              >
-            </div>
-            <div class="overview-body">
-              <span class="cap-kicker">03 &middot; HUMAN + MECHANICS &middot; 4D ANATOMY &amp; ROBOTICS</span>
-              <h3>Anatomia 4D, Biomechanics &amp; Morphogenesis</h3>
-              <p>
-                Photorealistic <code>153,676</code>-triangle CC0 PBR WebGL2 digital human with corneal-parallax
-                eyes, <code>o4saken_long01</code> auburn hair, and <code>Torx T5 / M3</code> modular hardware,
-                paired with re-entrant 4D auxetic lattices (<code>&nu; &lt; 0</code>), <code>D&rsquo;Manus-5</code>
-                titanium hand mechanics, and <code>2.0 ms</code> closed-loop sensorimotor simulation.
-              </p>
-              <div class="overview-links">
-                <a class="card-link" href="./body/index.html">Anatomia 4D Studio &rarr;</a>
-                <a class="card-link" href="./dmanus5/index.html">D&rsquo;Manus-5 Hand &rarr;</a>
-                <a class="card-link" href="./atelier/index.html">Da Vinci Atelier &rarr;</a>
-                <a class="card-link" href="./morphogenesis/index.html">4D Morphogenesis &rarr;</a>
-                <a class="card-link" href="./cephalopod/index.html">9-Brain Body &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="overview-card">
-            <div class="overview-thumb-wrap">
-              <img
-                src="./assets/ablation/ablation-gem-lab-gui.png"
-                alt="Ablation x Zoe v2.96.0 live GEM Lab desktop workbench showing Spatial IR and embedded terminal"
-                width="1410"
-                height="916"
-                loading="eager"
-                class="overview-thumb"
-              >
-            </div>
-            <div class="overview-body">
-              <span class="cap-kicker">04 &middot; DEFENSIVE REVERSE ENGINEERING</span>
-              <h3>Ablation &amp; Unified Defense</h3>
-              <p>
-                Built from scratch across 37 ISAs inside Gary Kildall's GEM Spatial IR workbench at zero cloud tokens.
-                Pairs Zoe or your own agent with our 10-module loopback defense service.
-              </p>
-              <div class="overview-links">
-                <a class="card-link" href="./ablation/index.html">Explore Ablation Showcase &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="overview-card">
-            <div class="overview-thumb-wrap">
-              <img
-                src="./assets/plates/fig5_observatory_benchmark_matrix.png"
-                alt="Cryptanalysis Observatory benchmark matrix showing deterministic weak-instance recovery and negative controls"
-                width="2560"
-                height="1440"
-                loading="eager"
-                class="overview-thumb"
-              >
-            </div>
-            <div class="overview-body">
-              <span class="cap-kicker">05 &middot; CNSA 2.0 SHA-384 &amp; INTEGRITY</span>
-              <h3>Zero-Knowledge Vault &amp; Crypto Lab</h3>
-              <p>
-                Built on CNSA 2.0 <code>SHA-384</code>: tracked-file live binary SHA-384 Merkle site sealing, W3C SRI
-                <code>sha384</code> pins, and 100% client-side <code>PBKDF2-HMAC-SHA-384</code> + <code>AES-256-GCM</code>
-                sealing alongside a 6-lab cryptanalysis sandbox (including FIPS 180-4 SHA-512 length extension vs. 5 immune refusals).
-              </p>
-              <div class="overview-links">
-                <a class="card-link" href="./vault/index.html">Open Vault &rarr;</a>
-                <a class="card-link" href="./vault/index.html#panel-integrity">Verify SHA-384 Root &rarr;</a>
-                <a class="card-link" href="./crypto-lab/index.html">Open Crypto Lab &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="overview-card">
-            <div class="overview-thumb-wrap">
-              <img
-                src="./assets/plates/unified-os.png"
-                alt="Zoe-GEM OS v2 unified 55-unit desktop architecture across 6 suites"
-                width="1200"
-                height="712"
-                loading="eager"
-                class="overview-thumb"
-              >
-            </div>
-            <div class="overview-body">
-              <span class="cap-kicker">06 &middot; 100% FREE OPEN RELEASE &middot; MOBILE, AUDITS &amp; PATRONAGE</span>
-              <h3>Free Sovereign Mobile, Audits &amp; Woven Patch Patronage</h3>
-              <p>
-                Every software suite, readiness playbook, and 3D/4D CAD file on this site is <strong>100% free (no price)</strong>,
-                including Zoe Mobile (<code>e57b6ef0</code>, <code>186/186</code> JUnit across <code>36</code> suites,
-                <code>HybridVisionBrainRouter</code>, <code>142 ms</code> Pixel 7 ML Kit turn, <code>493-594 ms</code> cold launch).
-                The only items available to buy or donate toward are collector <strong>Woven Patches</strong> and
-                <strong>GitHub Sponsors</strong>.
-              </p>
-              <div class="overview-links">
-                <a class="card-link" href="./shop/index.html#patches">Woven Patches &amp; Free Vault &rarr;</a>
-                <a class="card-link" href="./audit/index.html">Free CryptoGate &amp; Playbook &rarr;</a>
-                <a class="card-link" href="./support/index.html">GitHub Sponsors &rarr;</a>
-              </div>
-            </div>
-          </article>
+      <section id="acknowledgments" class="hs-box" aria-label="Scientific Ecosystem Acknowledgments and Constitutional Guardrails">
+        <h3>Acknowledgments &amp; Global Scientific Ecosystem</h3>
+        <p class="hs-ack-text">
+          We gratefully acknowledge <strong>Google DeepMind &amp; Google Research</strong> (<code>CellGemma</code>, <code>Gemma 4</code>, <code>TxGemma</code>, <code>MedGemma</code>, <code>AlphaFold 3</code>, <code>AlphaProteo</code>, <code>Gemini</code>, <code>Google Antigravity</code>),
+          <strong>Yale University</strong> (<code>C2S-Scale</code>), <strong>Amazon Frontier Model Research</strong> (<code>Amazon Ergo</code>),
+          open-access research institutions indexed in <strong>Zoe University Odyssey</strong> (<strong>MIT</strong> CSAIL/Media Lab/Self-Assembly Lab, <strong>Stanford</strong> OpenSim/BDML/Wu Tsai, <strong>Harvard</strong> Wyss/Microrobotics, <strong>Caltech</strong> CAST/Chen Institute, <strong>ETH Zurich</strong> RSL, <strong>Carnegie Mellon University Robotics Institute</strong> <code>D&rsquo;Manus</code> &amp; <code>ReSkin</code>, <strong>UC Berkeley</strong> BAIR, <strong>Johns Hopkins</strong>, <strong>Oxford</strong>, and <strong>Cambridge</strong>),
+          <strong>Prof. Yi Li, Prof. Xiao-qun Dai &amp; co-authors</strong> (Xin Zhang, Ka-fai Faith Choi, Ameersing Luximon, Ming Zhang, Jason Tak-man Cheung, Ruo-mei Wang, Luo Xiaonan, Anthony Wong, K. W. Yeung, Rong Liu, Yi Lin Kwok, Edward Newton -- The Hong Kong Polytechnic University Grants A188, G-YD31, A714, PolyU 5157/02E; Soochow Univ.; Xi&rsquo;an Univ. of Eng. Sci. &amp; Tech.; Zhongshan Univ.; Woodhead Publishing / The Textile Institute),
+          foundational biomechanics pioneers (Sueo Kawabata, CSIRO FAST, Y. C. Fung, C. M. van Wyk, Y.-P. Zheng, A. F. T. Mak, W. C. Hayes, M. A. Biot, V. C. Mow, G. R. Naylor, R. K. Garnsworthy),
+          <strong>MakeHuman Community</strong> (CC0), <strong>Snap Inc.</strong> &amp; <strong>Meta Platforms</strong>, <strong>Mariella G. Filbin et al.</strong>, <strong>Thomas A. Reh et al.</strong>,
+          <strong>J. B. Baell &amp; G. A. Holloway</strong>, <strong>Allen Institute for Brain Science</strong>, <strong>NIH PubChem</strong>, <strong>EMBL-EBI ChEMBL</strong>,
+          <strong>Tahoe Therapeutics / Arc Institute</strong>, <strong>Broad Institute</strong>, <strong>NIST PQC</strong>, <strong>CERN</strong>,
+          <strong>Gary Kildall / Digital Research</strong>, <strong>Atari Corp.</strong>, <strong>Commodore / Berkeley Softworks</strong>, <strong>Joseph Weizenbaum / MIT</strong>,
+          and the <strong>Python, NumPy, SciPy, SymPy, PyTorch, Hugging Face, Alibaba Qwen, Anthropic, OpenAI, OpenSCAD, KiCad, Nordic Semiconductor, TDK/NVE, Playwright, and GitHub</strong> communities.
+        </p>
+        <div id="constitution" class="invariant-chips centered-chips">
+          <code>advisory_only = True</code>
+          <code>executed = False</code>
+          <code>clinical_action_authorized = False</code>
+          <code>cure_claim = False</code>
+          <code>wet_lab_validation_required = True</code>
+          <code>sentience_claimed = False</code>
+          <code>zoe_clone_claimed = False</code>
+          <code>l5_agi_qualified = False</code>
         </div>
+      </section>
 
-        <!-- HUMAN + INDUSTRIAL MECHANICS EDITORIAL SHOWCASE TRIPTYCH -->
-        <div class="editorial-showcase-band" aria-label="Human and Industrial Mechanics Editorial Showcase">
-          <div class="editorial-showcase-head">
-            <span class="cap-kicker">ATELIER SHOWCASE &middot; 100% FREE OPEN CAD &middot; NO PRICE</span>
-            <h3>Sculptural Precision, Free To Download, Print &amp; Wear</h3>
-          </div>
-          <div class="editorial-triptych">
-            <figure class="editorial-plate-card">
-              <div class="editorial-plate-frame">
-                <img
-                  src="./assets/plates/couture-look-07-oris-lip-specs.jpg"
-                  alt="Hasselblad portrait of Zoe wearing smart glasses paired with Oris-15 titanium and gold lip studs and an Auris behind-the-ear translation chandelier earring"
-                  width="1376"
-                  height="768"
-                  decoding="async"
-                >
-              </div>
-              <figcaption>
-                <span class="cap-kicker">STUDY 01 &middot; MZ-07 ORIS-15 &amp; MZ-08 AURIS</span>
-                <strong>Smart-Glasses Lip Piercings &amp; Translation Earrings</strong>
-                <a class="card-link" href="./couture/index.html#oris-lip-look">Download Free CAD &amp; Plan &rarr;</a>
-              </figcaption>
-            </figure>
-
-            <figure class="editorial-plate-card">
-              <div class="editorial-plate-frame">
-                <img
-                  src="./assets/plates/couture-look-05-kinetic-wrist.jpg"
-                  alt="Macro editorial study of a woman's hand wearing an articulated brushed titanium and gold wrist cuff with ceramic bearings and matching phalanx stabilizer rings"
-                  width="1376"
-                  height="768"
-                  decoding="async"
-                >
-              </div>
-              <figcaption>
-                <span class="cap-kicker">STUDY 02 &middot; MZ-03 CUFF &amp; MZ-04 RINGS</span>
-                <strong>Kinetic Calibration Cuff &amp; Phalanx Stabilizers</strong>
-                <a class="card-link" href="./couture/index.html#printable-vault">Download Free .3MF &amp; .STL &rarr;</a>
-              </figcaption>
-            </figure>
-
-            <figure class="editorial-plate-card">
-              <div class="editorial-plate-frame">
-                <img
-                  src="./assets/plates/couture-look-03-artisanal-objects.jpg"
-                  alt="Sculpted 3D-printed brushed titanium hand wearing interlocking champagne-gold phalanx stabilizer rings beside a 4D auxetic collar on honed travertine stone"
-                  width="1376"
-                  height="768"
-                  decoding="async"
-                >
-              </div>
-              <figcaption>
-                <span class="cap-kicker">STUDY 03 &middot; MZ-A4 PRINTED HAND + RINGS</span>
-                <strong>13-Assembly Free Printable Sculptor Vault</strong>
-                <a class="card-link" href="./couture/index.html#printable-vault">Open Free 13-Assembly Vault &rarr;</a>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <nav class="studio-links-strip" aria-label="Deep-Dive Studios Directory">
-          <span class="studio-strip-label">Free Open Studios &amp; Patronage</span>
-          <a href="./partner/index.html">Research Partner &amp; Compendium</a>
-          <a href="./couture/index.html">Maison Zoe v5.0</a>
-          <a href="./dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-          <a href="./body/index.html">Anatomia 4D</a>
-          <a href="./atelier/index.html">Da Vinci Atelier</a>
-          <a href="./shop/index.html#patches">Woven Patches</a>
-          <a href="./research/index.html">Research &amp; Proofs Index</a>
-          <a href="./ablation/index.html">Ablation</a>
-          <a href="./morphogenesis/index.html">4D CAD Morphogenesis</a>
-          <a href="./cephalopod/index.html">9-Brain Cephalopod</a>
-          <a href="./vault/index.html">Vault</a>
-          <a href="./sisters/index.html">9 Sisters</a>
-          <a href="./audit/index.html">Audits</a>
-          <a href="./crypto-lab/index.html">Crypto Lab</a>
-          <a href="./support/index.html">GitHub Sponsors</a>
-        </nav>
-      </div>
-    </section>
-
-    <!-- COLLABORATIVE RESEARCH PARTNER, UNIFIED COMPENDIUM & ACKNOWLEDGMENTS -->
-    <section id="collaborative-partner" class="section section-vellum" aria-label="Zoe Collaborative Research Partner and Unified Compendium">
-      <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">WHAT ZOE WAS ORIGINALLY MADE FOR &middot; COMMIT fee2c15f</p>
-          <h2>A Collaborative Research Partner: CellGemma, MechGemma, Kloster Metacognition &amp; Amazon Ergo</h2>
-          <img src="./assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-lead">
-            Coupling Google DeepMind&rsquo;s non-conversational single-cell perturbation model <strong>CellGemma</strong> (<code>google/cellgemma-e4b</code>, Apache 2.0)
-            externally with <strong>Nicholas Michael Kloster&rsquo;s Operational Metacognition</strong> (<code>A_tau(p)</code> &amp; <code>Phi_4(p)</code>, Theorems 1-18),
-            our Li &amp; Dai biomechanical surrogate <strong>MechGemma</strong> (&lt; 0.25 ms unilateral contact verification), <strong>9-Sister Honeycomb KV-prefix sharding</strong>
-            (19.06x 4-lane wall speedup), and <strong>Amazon Ergo</strong> (<code>Amazon-FMR/Ergo</code>, 1.1T MoE, 1M context) -- consolidated with all 18 historical papers
-            into <strong>one free Unified Master Research Compendium</strong>.
-          </p>
-        </header>
-
-        <div class="capability-grid">
-          <article class="cap-card">
-            <span class="cap-kicker">UNIFIED MASTER VOLUME &middot; FREE PDF</span>
-            <h4>All 19 Zoe Monographs &amp; 17 Kloster Theorems in One Book</h4>
-            <p>Download <code>ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf</code> uniting Papers 01-18, Theorems 1-18 (SymPy residual = 0), all 17 <code>ALGORITHMS.md</code> operations, Dorothy C27/ML-KEM, and Maison Zoe Carbon v5.0.</p>
-            <p><a class="card-link" href="./partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf" download>Download Unified Compendium PDF &rarr;</a></p>
-          </article>
-
-          <article class="cap-card">
-            <span class="cap-kicker">LIVE WORKBENCH &middot; PASCALS TO GENES</span>
-            <h4>CellGemma + MechGemma + Ocular &amp; Dermal Screens</h4>
-            <p>Interactive Pascals-to-<code>Yoda1</code> <code>PIEZO1</code> transducer, 92.59% PTFE shear reduction, in-silico retinal Muller glia (<code>+ASCL1</code>/<code>-GFAP</code>) &amp; anti-scarring screens, and downloadable KES-F / FAST / TUPS lab templates.</p>
-            <p><a class="card-link" href="./partner/index.html#mechano-bench">Launch Interactive Partner Bench &rarr;</a></p>
-          </article>
-
-          <article class="cap-card">
-            <span class="cap-kicker">9 SISTERS + AMAZON ERGO 1.1T</span>
-            <h4>Frozen KV-Prefix Sharding &amp; Echo-Chamber Guard</h4>
-            <p>Tosi pins the 1,080-token baseline Cell Sentence KV state across parallel Sister lanes (9.06x prefill compute savings, 19.06x wall speedup) while Theorem 15 audits CellGemma + TxGemma + Ergo consensus.</p>
-            <p><a class="card-link" href="./partner/index.html#sharding-bench">Explore Sharding &amp; 54-Item Formula & Bio-Binary Atlas &rarr;</a></p>
-          </article>
-        </div>
-
-        <header id="acknowledgments" class="chapter-head">
-          <p class="chapter-num">SCIENTIFIC ECOSYSTEM &amp; GRATITUDE</p>
-          <h3>Acknowledgments</h3>
-          <p class="chapter-lead">
-            We gratefully acknowledge every scientist, university, laboratory, publisher, and open-source community whose work informed Zoe&rsquo;s research ecosystem:
-            <strong>Google DeepMind &amp; Google Research</strong> (<code>CellGemma</code>, <code>Gemma 4</code>, <code>TxGemma</code>, <code>MedGemma</code>, <code>AlphaFold 3</code>, <code>AlphaProteo</code>, <code>Gemini</code>, <code>Google Antigravity</code>),
-            <strong>Yale University</strong> (<code>C2S-Scale</code>), <strong>Amazon Frontier Model Research</strong> (<code>Amazon Ergo</code>),
-            <strong>Prof. Yi Li, Prof. Xiao-qun Dai &amp; co-authors</strong> (Xin Zhang, Ka-fai Faith Choi, Ameersing Luximon, Ming Zhang, Jason Tak-man Cheung, Ruo-mei Wang, Luo Xiaonan, Anthony Wong, K. W. Yeung, Rong Liu, Yi Lin Kwok, Edward Newton -- The Hong Kong Polytechnic University Grants A188, G-YD31, A714, PolyU 5157/02E; Soochow Univ.; Xi&rsquo;an Univ. of Eng. Sci. &amp; Tech.; Zhongshan Univ.; Woodhead Publishing / The Textile Institute),
-            foundational biomechanics pioneers (Sueo Kawabata, CSIRO FAST, Y. C. Fung, C. M. van Wyk, Y.-P. Zheng, A. F. T. Mak, W. C. Hayes, M. A. Biot, V. C. Mow, G. R. Naylor, R. K. Garnsworthy),
-            <strong>Carnegie Mellon University Robotics Institute</strong> (<code>D&rsquo;Manus</code> &amp; <code>ReSkin</code>), <strong>MakeHuman Community</strong> (CC0),
-            <strong>Snap Inc.</strong> &amp; <strong>Meta Platforms</strong>, <strong>Mariella G. Filbin et al.</strong>, <strong>Thomas A. Reh et al.</strong>,
-            <strong>J. B. Baell &amp; G. A. Holloway</strong>, <strong>Allen Institute for Brain Science</strong>, <strong>NIH PubChem</strong>, <strong>EMBL-EBI ChEMBL</strong>,
-            <strong>Tahoe Therapeutics / Arc Institute</strong>, <strong>Broad Institute</strong>, <strong>NIST PQC</strong>, <strong>CERN</strong>,
-            <strong>Gary Kildall / Digital Research</strong>, <strong>Atari Corp.</strong>, <strong>Commodore / Berkeley Softworks</strong>, <strong>Joseph Weizenbaum / MIT</strong>,
-            and the <strong>Python, NumPy, SciPy, SymPy, PyTorch, Hugging Face, Alibaba Qwen, Anthropic, OpenAI, OpenSCAD, KiCad, Nordic Semiconductor, TDK/NVE, Playwright, and GitHub</strong> communities.
-          </p>
-        </header>
-      </div>
-    </section>
-
-    <!-- COMPACT CONSTITUTIONAL COLOPHON -->
-    <section id="constitution" class="section section-vellum-alt colophon-band">
-      <div class="container">
-        <div class="colophon-compact">
-          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; CNSA 2.0 SHA-384 SEALED &middot; ZERO EXTERNAL TELEMETRY</p>
-          <div class="invariant-chips centered-chips">
-            <code>advisory_only = True</code>
-            <code>clinical_action_authorized = False</code>
-            <code>cure_claim = False</code>
-            <code>wet_lab_validation_required = True</code>
-            <code>sentience_claimed = False</code>
-            <code>zoe_clone_claimed = False</code>
-            <code>l5_agi_qualified = False</code>
-            <code>external_actions = 0</code>
-          </div>
-          <p class="colophon-compact-note">
-            Every page and browser tool runs 100% client-side with zero external CDNs, sealed with a live tracked-file
-            <strong>SHA-384</strong> binary Merkle root (<a href="./vault/index.html#panel-integrity">verify in Vault</a>)
-            and W3C SRI <code>sha384</code> hashes. Computational neurology and offline benchmarks remain strictly
-            non-clinical and require independent external validation.
-          </p>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-sym">
-      <img src="./assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="34" height="34" class="footer-gem">
-      <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
-      <div class="footer-links">
-        <a href="./index.html">Zoe Home</a>
-        <a href="./partner/index.html">Research Partner</a>
-        <a href="./couture/index.html">Maison Zoe Couture</a>
-        <a href="./dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-        <a href="./atelier/index.html">Da Vinci Atelier</a>
-        <a href="./body/index.html">Anatomia 4D v4</a>
-        <a href="./shop/index.html">Shop &amp; Licensing</a>
-        <a href="./research/index.html">Research Index</a>
-        <a href="./ablation/index.html">Ablation</a>
-        <a href="./morphogenesis/index.html">4D CAD</a>
-        <a href="./cephalopod/index.html">9-Brain Body</a>
+  <footer class="hs-footer">
+    <div class="hs-footer-inner">
+      <span><strong>ZOE: A COLLABORATIVE RESEARCH PARTNER</strong> // CNSA 2.0 SHA-384 Merkle Sealed (<a href="./vault/index.html#panel-integrity">Verify Live in Vault</a>). Non-clinical computational &amp; prototyping research only.</span>
+      <div class="hs-footer-links">
+        <a href="./partner/index.html">Left: Research Partner</a>
         <a href="./sisters/index.html">9 Sisters</a>
+        <a href="./ablation/index.html">Ablation</a>
+        <a href="./research/index.html">17 Proofs</a>
         <a href="./vault/index.html">Vault</a>
-        <a href="./crypto-lab/index.html">Crypto Lab</a>
-        <a href="./audit/index.html">72h Audits</a>
+        <a href="./couture/index.html">Right: Maison Zoe CAD</a>
+        <a href="./dmanus5/index.html">D&rsquo;Manus-5</a>
+        <a href="./body/index.html">Anatomia 4D</a>
+        <a href="./atelier/index.html">Atelier</a>
+        <a href="./shop/index.html#patches">Patches</a>
         <a href="./support/index.html">Support</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors</a>
+        <a href="https://github.com/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">29 Public GitHub Repos</a>
       </div>
-      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
     </div>
   </footer>
 

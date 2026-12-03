@@ -45,7 +45,7 @@ test("partner workbench satisfies strict CSP, zero CDNs, zero inline handlers/st
 test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK_RESEARCH_INDEX match identically", () => {
   const dataRaw = fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8");
   const data = JSON.parse(dataRaw);
-  assert.equal(data.research_index.length, 16, "Expected all 16 verified research_index contracts");
+  assert.equal(data.research_index.length, 17, "Expected all 17 verified research_index contracts");
   assert.ok(Array.isArray(data.acknowledgments) && data.acknowledgments.length >= 6, "Expected comprehensive acknowledgments array");
 
   const appRaw = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");
@@ -63,4 +63,27 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   assert.ok(riStart > 0 && riEnd > riStart, "Could not locate FALLBACK_RESEARCH_INDEX block in research.js");
   const riArr = JSON.parse(resRaw.slice(riStart + "var FALLBACK_RESEARCH_INDEX = ".length, riEnd));
   assert.deepEqual(riArr, data.research_index, "research.js FALLBACK_RESEARCH_INDEX must match sisters-data.json");
+});
+
+test("all 16 HTML pages coordinate onto the unified Left/Right split navigation system with zero U+2014", () => {
+  const pages = ["index.html"];
+  for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      const candidate = path.join(entry.name, "index.html");
+      if (fs.existsSync(path.join(REPO_ROOT, candidate))) {
+        pages.push(candidate);
+      }
+    }
+  }
+  assert.equal(pages.length, 16, `Expected all 16 HTML pages, found ${pages.length}`);
+
+  for (const rel of pages) {
+    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.equal(html.includes("\u2014"), false, `U+2014 em dash found in ${rel}`);
+    assert.ok(html.includes("split-system.css"), `${rel} missing unified split-system.css`);
+    assert.ok(html.includes("split-system.js"), `${rel} missing unified split-system.js`);
+  }
+
+  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  assert.ok(homeHtml.includes('id="left-wing"') && homeHtml.includes('id="right-wing"'), "index.html must expose #left-wing and #right-wing");
 });

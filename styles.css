@@ -6,38 +6,38 @@
    ========================================================================== */
 
 :root {
-  /* Archival Vellum Folio (Default Theme) */
-  --bg-page: #F6EFE2;
-  --bg-page-alt: #EFE5D3;
-  --bg-card: #FBF7EF;
+  /* Coordinated Carbon / Alabaster Studio Theme (Default Light) */
+  --bg-page: #F6F6F8;
+  --bg-page-alt: #EEEEF2;
+  --bg-card: #FFFFFF;
   --bg-card-elev: #FFFFFF;
-  --bg-velvet: #170A12;
-  --bg-velvet-deep: #0E060B;
+  --bg-velvet: #121318;
+  --bg-velvet-deep: #0B0C10;
 
-  --ink: #1D1318;
-  --ink-soft: #4B3A42;
-  --ink-muted: #76626B;
-  --ink-velvet: #FCF6F8;
-  --ink-velvet-soft: #DFCFD6;
-  --ink-velvet-muted: #A7939C;
+  --ink: #121317;
+  --ink-soft: #3E434C;
+  --ink-muted: #666D7A;
+  --ink-velvet: #F8F9FB;
+  --ink-velvet-soft: #D5D9E0;
+  --ink-velvet-muted: #9AA1AE;
 
-  /* Hand-Colored Engraving Jewel Pigments + Zoe's 6 Canonical Colors */
-  --ruby: #A61C3C;
-  --ruby-bright: #D92B52;
-  --rose: #D95B7A;
-  --orchid: #9C4AB0;
-  --gold: #B88A2E;
-  --gold-bright: #E4B956;
-  --emerald: #1F5C45;
-  --mint: #5BD695;
-  --teal: #15616D;
-  --aqua: #24B4BC;
+  /* Refined Architectural Pigments */
+  --ruby: #9F1239;
+  --ruby-bright: #E11D48;
+  --rose: #BE185D;
+  --orchid: #7E22CE;
+  --gold: #8A6A2F;
+  --gold-bright: #CA8A04;
+  --emerald: #0F766E;
+  --mint: #10B981;
+  --teal: #0F766E;
+  --aqua: #0891B2;
 
-  /* Hairline Engraving Rules */
-  --rule: rgba(184, 138, 46, 0.42);
-  --rule-ruby: rgba(166, 28, 60, 0.30);
-  --rule-soft: rgba(29, 19, 24, 0.12);
-  --rule-velvet: rgba(228, 185, 86, 0.32);
+  /* Crisp Architectural Hairlines */
+  --rule: rgba(18, 19, 23, 0.14);
+  --rule-ruby: rgba(159, 18, 57, 0.28);
+  --rule-soft: rgba(18, 19, 23, 0.09);
+  --rule-velvet: rgba(255, 255, 255, 0.18);
 
   /* Dynamic Aura Accent */
   --aura-tint: rgba(166, 28, 60, 0.10);

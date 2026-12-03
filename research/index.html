@@ -11,6 +11,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./research.css">
+  <link rel="stylesheet" href="../split-system.css">
 </head>
 <body data-theme="vellum" data-aura="ruby">
   <script src="../chrome.js"></script>
@@ -91,7 +92,7 @@
           </p>
           <div class="hero-actions research-hero-actions">
             <a class="btn btn-ruby" href="../partner/index.html">Open Collaborative Research Partner &amp; Compendium</a>
-            <a class="btn btn-teal-folio" href="#index">Inspect All 16 Evidence Records</a>
+            <a class="btn btn-teal-folio" href="#index">Inspect All 17 Evidence Records</a>
             <a class="btn btn-folio" href="../crypto-lab/index.html">Run Live Browser Crypto Lab</a>
             <a class="btn btn-folio" href="../vault/index.html#panel-integrity">Verify Site Merkle Root</a>
           </div>
@@ -109,13 +110,13 @@
     <section id="index" class="section section-vellum-alt">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">GLASS-BOX EVIDENCE LEDGER · 6 DOMAINS &middot; 16 CONTRACTS</p>
+          <p class="chapter-num">GLASS-BOX EVIDENCE LEDGER · 6 DOMAINS &middot; 17 CONTRACTS</p>
           <h2>Filter by Domain, Boundary Flag, or Contract Hash</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
         </header>
 
         <div id="researchDomainTabs" class="centered-pills" role="tablist" aria-label="Filter research domains">
-          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-domain="all">All Domains (16)</button>
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-domain="all">All Domains (17)</button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-domain="cryptography">1. Cryptography &amp; PQC</button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-domain="os">2. Zoe-GEM OS &amp; C64</button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-domain="neurology">3. Non-Clinical Neurology</button>
@@ -136,11 +137,11 @@
             <button type="button" class="chip-btn" data-boundary="non-clinical" aria-pressed="false">Non-Clinical Guardrails</button>
           </div>
 
-          <span id="researchCountBadge" class="folio-count-badge" aria-live="polite">16 of 16 evidence entries</span>
+          <span id="researchCountBadge" class="folio-count-badge" aria-live="polite">17 of 17 evidence entries</span>
         </div>
 
         <div id="researchGrid" class="research-grid"></div>
-        <p id="researchEmptyNotice" class="research-empty-notice" hidden>No evidence contracts matched those filters. Reset search or select All Domains (16).</p>
+        <p id="researchEmptyNotice" class="research-empty-notice" hidden>No evidence contracts matched those filters. Reset search or select All Domains (17).</p>
       </div>
     </section>
 
@@ -241,5 +242,6 @@
   </footer>
 
   <script src="./research.js" defer></script>
+  <script src="../split-system.js" defer></script>
 </body>
 </html>
