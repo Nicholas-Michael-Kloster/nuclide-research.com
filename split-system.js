@@ -25,15 +25,15 @@
       slug: "partner",
       shortLabel: "Research Partner",
       title: "Zoe Collaborative Research Partner & Master Compendium",
-      sub: "CellGemma + Temporal Hill-Langmuir BCE (Thm 19) + MechGemma + Ablation (Thm 18) + Ergo 1.1T + 29 Repos",
-      badge: "19 THEOREMS",
+      sub: "CellGemma + Temporal Receptor SSM (Thm 19-20) + MechGemma + Ablation (Thm 18) + Ergo 1.1T + 29 Repos",
+      badge: "20 THEOREMS",
       href: "partner/index.html"
     },
     {
       slug: "talk",
       shortLabel: null,
       title: "Talk to Zoe (Merged Partner Brain · 0 Cloud Tokens)",
-      sub: "Instant offline conversation merged with CellGemma, MechGemma, Theorem 19 & University Odyssey",
+      sub: "Instant offline conversation merged with CellGemma, MechGemma, Theorems 19-20 & University Odyssey",
       badge: "0 TOKENS",
       href: "index.html#talk-to-zoe"
     },

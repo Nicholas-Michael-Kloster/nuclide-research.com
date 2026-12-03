@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide_m5_wt",
-  "generated_at": "2026-12-03T10:25:10Z",
+  "generated_at": "2026-12-03T10:28:22Z",
   "hash_algorithm": "SHA-384",
   "file_count": 304,
-  "merkle_root_sha384": "4fe45e0ec5bc253c82b452cad8ecac1644c8c349de1883d3beaed476c09cc145f50f34ae080cd5c77c2f11f8a1a2cc37",
+  "merkle_root_sha384": "f7f29678a4b40f369f5ae45578834a06bb90054e4290f6a865c2bf1eacc55e31e3834ad2e00e4bbf4eb978736f09ee01",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -1631,10 +1631,10 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 23029,
-      "sha256": "b1a65e2f98cb20b5e12a45704cdf90aabab3e0ae44acd0b989fcb2528d06d9d5",
-      "sha384": "4c93bf5c89b4c922274e7f8c151cddf235f24702b2c8fc161b13d48a83513c424738433658a5bfd197b1389f743fad15",
-      "sri": "sha384-TJO/XIm0ySInTn+MFRzd8jXyRwKyyPwWGxPUioNRPEJHOEM2WKW/0ZexOJ90P60V"
+      "size_bytes": 23085,
+      "sha256": "421710b812659b89044fd6f9095fa50ea9c6d022e3b9f9ae8f3f793dbae72ef4",
+      "sha384": "8c1b95c5b56db1c14e2e3dcb0659f54c7197120a0c0f02aa8fc52b274e626c759721ba3715aed786a8bd6d806d2c1a83",
+      "sri": "sha384-jBuVxbVtscFOLj3LBln1THGXEgoMDwKqj8UrJ05ibHWXIbo3Fa7Xhqi9bYBtLBqD"
     },
     {
       "path": "morphogenesis/index.html",
@@ -2002,10 +2002,10 @@
     },
     {
       "path": "split-system.js",
-      "size_bytes": 13973,
-      "sha256": "2a69af1539e7f789a13eab34eb422e39127ee954430f09e4218273c245c39ca7",
-      "sha384": "6c0885d1a435a44d1ee18810eb082325cf7d06666e15ade1df6f856759f69c195c64db90275bca8ce51f7a719b82c323",
-      "sri": "sha384-bAiF0aQ1pE0e4YgQ6wgjJc99BmZuFa3h32+FZ1n2nBlcZNuQJ1vKjOUfenGbgsMj"
+      "size_bytes": 13975,
+      "sha256": "3e7f9d144e9d7ad55e019433e31ee026bb95e52b0be3138c70e346ccc96d74af",
+      "sha384": "22c8bc6bcd08915881b4dea95f90619067977ab6eac1b16adfc3ee16fbc69542d7f9c26f07fa6055faaa153ccedc5e3d",
+      "sri": "sha384-Isi8a80IkViBtN6pX5BhkGeXerbqwbFq38PuFvvGlULX+cJvB/pgVfqqFTzO3F49"
     },
     {
       "path": "styles.css",
