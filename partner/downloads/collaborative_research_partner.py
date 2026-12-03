@@ -79,7 +79,7 @@ AMAZON_ERGO_SPEC: Dict[str, Any] = {
     ),
 }
 
-COMPANION_BIO_STACK: List[Dict[str, str]] = [
+MODULAR_BIO_STACK: List[Dict[str, str]] = [
     {
         "stage": "1. Baseline Single-Cell Interpretation",
         "model": "C2S-Scale (2B - 27B, Yale & Google Research)",
@@ -153,7 +153,7 @@ NINE_SISTER_CELLGEMMA_SHARDS: List[Dict[str, Any]] = [
         "coords": [0, 1],
         "signet": "dos",
         "shard_role": "zero-cloud Offline Gear-1 Safe-Mode & Zero-Cloud Lookup Cache",
-        "technical_operation": "Serves pre-computed perturbation atlases, 36-compound C27 tables, and Material Testing Baseline intake sheets completely offline at 0 cloud tokens.",
+        "technical_operation": "Serves pre-computed perturbation atlases, 36-compound C27 tables, and Material Testing Baseline intake sheets completely offline at local offline execution.",
     },
     {
         "sister": "Sage",
@@ -409,7 +409,7 @@ def run_full_partner_verification_suite(output_json_path: Optional[Path] = None)
         "supported_assay_heads_count": len(ASSAY_DECODER_HEADS),
         "official_cellgemma_heads_count": sum(1 for v in ASSAY_DECODER_HEADS.values() if v["official"]),
         "amazon_ergo_spec": AMAZON_ERGO_SPEC,
-        "module_bio_stack": COMPANION_BIO_STACK,
+        "module_bio_stack": MODULAR_BIO_STACK,
         "global_ai_partner_registry": list(GLOBAL_AI_PARTNER_REGISTRY),
         "nine_sister_shards": NINE_SISTER_CELLGEMMA_SHARDS,
         "sharding_speedup": sharding_metrics,

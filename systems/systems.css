@@ -1,100 +1,192 @@
 /* ==========================================================================
    nuclide-research.com/systems/systems.css
-   Centered Carbon v5.0 Studio: GEM OS Desktop, Mobile OS/App & 9-Sister Audit
+   Zoe GEM OS, Mobile OS & SafeConvert Studio
+   Archival Vellum (#FDF6E4) + Nocturnal Velvet (#140810) | WCAG 2.1 AA/AAA
+   Minimum UI font >= 0.8125rem (13px) | Touch targets >= 44px | 0px Overflow
    ========================================================================== */
 
+:root {
+  --sy-bg: #FDF6E4;
+  --sy-alt: #F7EBD0;
+  --sy-card: #FFFDF6;
+  --sy-ink: #1B1016;
+  --sy-soft: #2A1922;
+  --sy-muted: #4A313D;
+  --sy-ruby: #9E0F30;
+  --sy-vermilion: #B81D24;
+  --sy-gold: #9A660C;
+  --sy-teal: #0B4F60;
+  --sy-emerald: #0F573B;
+  --sy-rule: rgba(154, 102, 12, 0.38);
+  --sy-focus: #9E0F30;
+}
+
+body[data-theme="nocturnal"] {
+  --sy-bg: #140810;
+  --sy-alt: #1A0B15;
+  --sy-card: #1E0E18;
+  --sy-ink: #FAF3F5;
+  --sy-soft: #F0E3E8;
+  --sy-muted: #E2CED6;
+  --sy-ruby: #FF637E;
+  --sy-vermilion: #FF758F;
+  --sy-gold: #F8CC30;
+  --sy-teal: #6BE4EC;
+  --sy-emerald: #76EEA5;
+  --sy-rule: rgba(248, 204, 48, 0.36);
+  --sy-focus: #F8CC30;
+}
+
 .sy-shell {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 42px 20px 72px;
+  padding: 24px 18px 72px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--sy-ink);
+}
+
+.sy-shell :focus-visible {
+  outline: 3px solid var(--sy-focus);
+  outline-offset: 2px;
+}
+
+.sy-subhead {
+  background: var(--sy-card);
+  border: 2px solid var(--sy-vermilion);
+  box-shadow:
+    inset 0 0 0 4px var(--sy-card),
+    inset 0 0 0 5.5px var(--sy-gold),
+    var(--shadow-folio, 0 18px 44px rgba(27, 16, 22, 0.10));
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 20px;
 }
 
 .sy-hero {
-  max-width: 880px;
-  margin: 0 auto 38px;
+  position: relative;
+  background: var(--sy-card);
+  border: 2px solid var(--sy-vermilion);
+  box-shadow:
+    inset 0 0 0 5px var(--sy-card),
+    inset 0 0 0 6.5px var(--sy-gold),
+    var(--shadow-folio, 0 18px 44px rgba(27, 16, 22, 0.10));
+  border-radius: 18px;
+  margin: 0 auto 28px;
+  padding: 36px 30px;
   text-align: center;
 }
 
+.sy-hero-crest {
+  width: 112px;
+  height: 75px;
+  margin: 0 auto 12px;
+  display: block;
+}
+
 .sy-title {
-  margin: 12px 0 14px;
+  margin: 10px 0 12px;
   font-family: var(--font-serif);
-  font-size: clamp(2.0rem, 4.0vw, 3.2rem);
-  line-height: 1.13;
+  font-size: clamp(1.9rem, 3.5vw, 2.85rem);
+  line-height: 1.15;
+  color: var(--sy-ink);
+}
+
+.sy-fleuron {
+  width: min(380px, 84%);
+  height: auto;
+  margin: 0 auto 14px;
 }
 
 .sy-lead {
-  margin: 0 auto 24px;
-  color: var(--ink-soft);
-  font-size: 1.04rem;
+  max-width: 62ch;
+  margin: 0 auto 20px;
+  color: var(--sy-soft);
+  font-size: 1.0625rem;
 }
 
 .sy-section {
-  margin-top: 56px;
-  padding-top: 46px;
-  border-top: 1px solid var(--rule);
+  margin-top: 34px;
+  padding-top: 22px;
 }
 
 .sy-sec-head {
   text-align: center;
-  max-width: 780px;
-  margin: 0 auto 30px;
+  max-width: 62ch;
+  margin: 0 auto 24px;
 }
 
 .sy-sec-head h2 {
-  margin: 8px 0 10px;
+  margin: 8px 0 8px;
   font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  color: var(--sy-ink);
 }
 
-/* Interactive GEM OS Carbon v5.0 Desktop Window Frame */
+.sy-sec-head p {
+  color: var(--sy-soft);
+  margin: 0;
+}
+
+/* Interactive GEM OS Frame */
 .gem-desk-frame {
-  background: #F7F7F5;
-  border: 2px solid #111215;
+  background: var(--sy-card);
+  border: 2px solid var(--sy-vermilion);
+  box-shadow:
+    inset 0 0 0 4px var(--sy-card),
+    inset 0 0 0 5.5px var(--sy-gold),
+    var(--shadow-folio);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(17, 18, 21, 0.14);
 }
 
 .gem-menubar {
-  background: #111215;
-  color: #F7F7F5;
-  padding: 10px 16px;
+  background: #170C13;
+  color: #FAF3F5;
+  padding: 12px 18px;
+  border-bottom: 2px solid var(--sy-gold);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
 }
 
 .gem-dock-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   padding: 12px 16px;
-  background: #ECEEF2;
-  border-bottom: 1px solid #CFD4DC;
+  background: var(--sy-alt);
+  border-bottom: 1.5px solid var(--sy-rule);
   justify-content: center;
 }
 
 .gem-ws-btn {
-  min-height: 38px;
-  padding: 6px 13px;
-  border-radius: 8px;
-  border: 1px solid #C5CBD4;
-  background: #FFFFFF;
-  color: #111215;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sy-rule);
+  background: var(--sy-card);
+  color: var(--sy-ink);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .gem-ws-btn.is-active {
-  background: #0F766E;
-  border-color: #0F766E;
-  color: #FFFFFF;
+  background: #9E0F30;
+  border-color: var(--sy-gold);
+  color: #FFFDF6;
+}
+
+body[data-theme="nocturnal"] .gem-ws-btn.is-active {
+  background: #F8CC30;
+  color: #140810;
 }
 
 .gem-vdi-stage {
@@ -105,22 +197,25 @@
 }
 
 .gem-vdi-win {
-  background: #FFFFFF;
-  border: 1.5px solid #111215;
-  border-radius: 10px;
+  background: var(--sy-bg);
+  border: 1.5px solid var(--sy-gold);
+  border-radius: 12px;
   padding: 18px;
+  min-width: 0;
 }
 
 .gem-vdi-titlebar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #E2E8F0;
+  gap: 8px;
+  border-bottom: 1.5px solid var(--sy-rule);
   padding-bottom: 10px;
   margin-bottom: 12px;
   font-family: var(--font-mono);
-  font-size: 0.80rem;
+  font-size: 0.8125rem;
   font-weight: 700;
+  color: var(--sy-ruby);
 }
 
 .gem-cmd-row {
@@ -131,26 +226,30 @@
 
 .gem-cmd-input {
   flex: 1;
-  min-height: 42px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid #CBD5E1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sy-gold);
+  background: var(--sy-card);
+  color: var(--sy-ink);
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
 }
 
 .gem-pre {
   margin: 0;
   padding: 14px;
   border-radius: 8px;
-  background: #111215;
-  color: #E5E7EB;
-  font-size: 0.78rem;
+  background: #170C13;
+  color: #FAF3F5;
+  border: 1px solid var(--sy-gold);
+  font-size: 0.8125rem;
   line-height: 1.55;
   overflow-x: auto;
 }
 
-/* Interactive Mobile OS & App Studio */
+/* Mobile Studio */
 .mob-studio-grid {
   display: grid;
   grid-template-columns: 360px 1fr;
@@ -161,52 +260,55 @@
 }
 
 .mob-phone-bezel {
-  background: #111215;
+  background: #170C13;
   border-radius: 38px;
   padding: 14px;
-  box-shadow: 0 26px 60px rgba(17, 18, 21, 0.24);
-  border: 3px solid #2D3139;
+  box-shadow: 0 26px 60px rgba(27, 16, 22, 0.28);
+  border: 3px solid var(--sy-gold);
 }
 
 .mob-phone-screen {
-  background: #F7F7F5;
-  color: #111215;
+  background: var(--sy-bg);
+  color: var(--sy-ink);
   border-radius: 26px;
   padding: 16px;
   min-height: 540px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  border: 1px solid var(--sy-rule);
 }
 
 .mob-statusbar {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.70rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: #374151;
+  color: var(--sy-teal);
   padding-bottom: 10px;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid var(--sy-rule);
 }
 
 .mob-app-card {
-  background: #FFFFFF;
-  border: 1px solid #D1D5DB;
+  background: var(--sy-card);
+  border: 1.5px solid var(--sy-rule);
   border-radius: 14px;
   padding: 14px;
   margin: 12px 0;
 }
 
-.mob-app-card h4 {
-  margin: 0 0 6px;
-  font-size: 0.96rem;
+.mob-app-card h3 {
+  margin: 4px 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--sy-ink);
 }
 
 .mob-app-card p {
   margin: 0;
-  font-size: 0.82rem;
-  color: #4B5563;
+  font-size: 0.875rem;
+  color: var(--sy-soft);
 }
 
 .mob-nav-dock {
@@ -214,31 +316,44 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   padding-top: 10px;
-  border-top: 1px solid #E2E8F0;
+  border-top: 1px solid var(--sy-rule);
 }
 
 .mob-tab-btn {
-  min-height: 42px;
+  min-height: 44px;
   border-radius: 10px;
-  border: 1px solid #CBD5E1;
-  background: #FFFFFF;
-  color: #111215;
-  font-size: 0.72rem;
+  border: 1px solid var(--sy-rule);
+  background: var(--sy-card);
+  color: var(--sy-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .mob-tab-btn.is-active {
-  background: #9F1239;
-  border-color: #9F1239;
-  color: #FFFFFF;
+  background: #9E0F30;
+  border-color: var(--sy-gold);
+  color: #FFFDF6;
+}
+
+body[data-theme="nocturnal"] .mob-tab-btn.is-active {
+  background: #F8CC30;
+  color: #140810;
 }
 
 .mob-controls-panel {
-  background: var(--bg-card);
-  border: 1px solid var(--rule);
+  background: var(--sy-card);
+  border: 1.5px solid var(--sy-rule);
+  border-top: 3px solid var(--sy-gold);
   border-radius: 16px;
   padding: 24px;
+}
+
+.mob-controls-panel h3 {
+  font-family: var(--font-serif);
+  color: var(--sy-ink);
+  margin: 0 0 10px;
 }
 
 .mob-slider-row {
@@ -248,71 +363,143 @@
 .mob-slider-row label {
   display: flex;
   justify-content: space-between;
-  font-size: 0.86rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
   font-weight: 600;
+  color: var(--sy-soft);
   margin-bottom: 6px;
 }
 
-.mob-slider-row input[type="range"] {
+.mob-slider-row input[type="range"],
+input[type="range"] {
   width: 100%;
+  min-height: 44px;
+  accent-color: var(--sy-ruby);
 }
 
-/* 9-Sister Audit Scorecard Table */
-.sy-audit-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
+/* Verification Summary Grid */
 .sy-audit-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px;
 }
 
 .sy-audit-card {
-  background: var(--bg-card);
-  border: 1px solid var(--rule);
+  background: var(--sy-card);
+  border: 1.5px solid var(--sy-rule);
+  border-top: 3px solid var(--sy-ruby);
   border-radius: 14px;
   padding: 20px;
+}
+
+.sy-audit-card h3 {
+  font-family: var(--font-serif);
+  margin: 6px 0 8px;
+  color: var(--sy-ink);
+}
+
+.sy-audit-card p {
+  margin: 0;
+  color: var(--sy-soft);
+  font-size: 0.9375rem;
 }
 
 .sy-score-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 8px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
+  color: var(--sy-teal);
 }
 
 .sy-score-pill {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #ECFDF5;
-  border: 1px solid #10B981;
-  color: #047857;
+  background: rgba(15, 87, 59, 0.12);
+  border: 1px solid var(--sy-emerald);
+  color: var(--sy-emerald);
   font-weight: 700;
 }
 
 .sy-horizon-note {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px dashed var(--rule);
-  font-size: 0.80rem;
-  color: var(--ink-muted);
+  border-top: 1px dashed var(--sy-rule);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--sy-muted);
+}
+
+.sy-topo-wrap {
+  margin-top: 26px;
+  padding: 18px;
+  background: var(--sy-card);
+  border: 1.5px solid var(--sy-gold);
+  border-radius: 14px;
+}
+
+.sy-topo-wrap img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #FFFDF6;
+}
+
+.sy-footer-const {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--sy-muted);
+}
+
+.zc-footer-links,
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  margin: 8px 0;
+}
+
+.zc-footer-links a,
+.footer-links a {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
 }
 
 @media (max-width: 900px) {
   .gem-vdi-stage,
-  .mob-studio-grid,
-  .sy-audit-grid {
+  .mob-studio-grid {
     grid-template-columns: 1fr;
   }
   .mob-phone-bezel {
     max-width: 380px;
     margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .sy-hero {
+    padding: 22px 16px;
+  }
+  .gem-cmd-row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
   }
 }

@@ -9,12 +9,34 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-const SCAN_EXTS = new Set([".html", ".css", ".js", ".mjs", ".json", ".svg", ".xml", ".py", ".scad", ".md", ".tex"]);
+const SCAN_EXTS = new Set([
+  ".html", ".css", ".js", ".mjs", ".json", ".svg", ".xml",
+  ".py", ".scad", ".step", ".md", ".tex", ".csv", ".h", ".c", ".kicad_sch"
+]);
+
+const RASTER_OR_VIDEO_EXTS = new Set([
+  ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".avif",
+  ".mp4", ".webm", ".mov", ".m4v"
+]);
+
+const CLAUDE_ORIGIN_ALLOWED_FILES = new Set([
+  "partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md",
+  "sisters-data.json",
+  "app.js",
+  "index.html",
+  "research/index.html",
+  "research/research.js",
+  "partner/index.html",
+  "partner/partner.js",
+  "talk/index.html",
+  "talk/talk.js",
+  "search-index.json"
+]);
 
 function collectHtmlPages() {
   const pages = ["index.html"];
   for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
-    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests") {
+    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
       const rel = path.join(entry.name, "index.html");
       if (fs.existsSync(path.join(REPO_ROOT, rel))) {
         pages.push(rel);
@@ -86,19 +108,110 @@ function stripPrivacyAllowlist(text, ext) {
   return text;
 }
 
-test("all 4 seamless cinema video reels (MP4 + WebM + JPG posters) exist for sub-pages and are non-empty", () => {
-  const slugs = ["folio-scriptorium", "folio-pergola-optics", "folio-vitruvian-berry", "folio-pergola-astrolabe"];
-  for (const s of slugs) {
-    const mp4 = path.join(REPO_ROOT, "assets", "video", `cinema-${s}.mp4`);
-    const webm = path.join(REPO_ROOT, "assets", "video", `cinema-${s}.webm`);
-    const poster = path.join(REPO_ROOT, "assets", "video", `poster-${s}.jpg`);
-    assert.ok(fs.existsSync(mp4) && fs.statSync(mp4).size > 100000, `Missing or tiny MP4 for ${s}`);
-    assert.ok(fs.existsSync(webm) && fs.statSync(webm).size > 100000, `Missing or tiny WebM for ${s}`);
-    assert.ok(fs.existsSync(poster) && fs.statSync(poster).size > 15000, `Missing or tiny poster for ${s}`);
+test("zero <video> or <source> tags across all 17 HTML pages, zero legacy sticky headers, and Zoe-only raster assets (body/assets WebGL2-only)", () => {
+  const { files: allFiles } = walkAllRepoPaths(REPO_ROOT);
+  const disallowedRasters = [];
+  const bodyAssetFiles = [];
+
+  for (const full of allFiles) {
+    const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
+    const ext = path.extname(full).toLowerCase();
+    if (!RASTER_OR_VIDEO_EXTS.has(ext)) continue;
+
+    if (rel === "assets/zoe-official-portrait.jpg" || rel === "assets/zoe-official-avatar-512.png") {
+      continue;
+    }
+    if (rel.startsWith("body/assets/")) {
+      bodyAssetFiles.push(path.basename(rel));
+      continue;
+    }
+    disallowedRasters.push(rel);
+  }
+  assert.equal(
+    disallowedRasters.length,
+    0,
+    `Non-Zoe raster or video files must not exist in repository:\n${disallowedRasters.join("\n")}`
+  );
+  assert.ok(bodyAssetFiles.length >= 10, "Expected WebGL2 UV texture maps in body/assets/");
+
+  const bodyJs = fs.readFileSync(path.join(REPO_ROOT, "body", "body.js"), "utf8");
+  for (const assetName of bodyAssetFiles) {
+    assert.ok(
+      bodyJs.includes(assetName),
+      `body/assets/${assetName} must be consumed by WebGL2 body/body.js`
+    );
+  }
+  assert.ok(bodyJs.includes("texImage2D"), "body/body.js must bind body/assets/* strictly via WebGL2 texImage2D");
+
+  const pages = collectHtmlPages();
+  const allowedImgBasenames = new Set(["zoe-official-portrait.jpg", "zoe-official-avatar-512.png"]);
+
+  for (const rel of pages) {
+    const htmlPath = path.join(REPO_ROOT, rel);
+    const html = fs.readFileSync(htmlPath, "utf8");
+
+    assert.equal(/<video\b/i.test(html), false, `${rel} must contain zero <video> tags`);
+    assert.equal(/<source\b/i.test(html), false, `${rel} must contain zero <source> media tags`);
+    assert.equal(
+      /<header\b[^>]*class=["'][^"']*\b(?:topbar|mz-header|pt-header|masthead-bar)\b/i.test(html),
+      false,
+      `${rel} must contain zero legacy secondary sticky headers`
+    );
+    assert.ok(
+      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#FDF6E4["']/i.test(html),
+      `${rel} must declare <meta name="theme-color" content="#FDF6E4">`
+    );
+
+    const imgSrcRe = /<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
+    let imgMatch;
+    while ((imgMatch = imgSrcRe.exec(html)) !== null) {
+      const src = imgMatch[1].split("#")[0].split("?")[0];
+      if (src.startsWith("data:image/svg+xml")) continue;
+      if (src.toLowerCase().endsWith(".svg")) continue;
+      const resolved = path.relative(REPO_ROOT, path.resolve(path.dirname(htmlPath), src)).replace(/\\/g, "/");
+      assert.ok(
+        resolved === "assets/zoe-official-portrait.jpg" || resolved === "assets/zoe-official-avatar-512.png",
+        `${rel} has non-Zoe <img> src: ${src} (resolved: ${resolved})`
+      );
+    }
+
+    const ogImgRe = /<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["'][^>]*>/gi;
+    let ogMatch;
+    while ((ogMatch = ogImgRe.exec(html)) !== null) {
+      const ogUrl = ogMatch[1];
+      assert.ok(
+        ogUrl.endsWith("assets/zoe-official-portrait.jpg") || ogUrl.endsWith("assets/zoe-official-avatar-512.png"),
+        `${rel} og:image must reference official Zoe portrait/avatar only, got: ${ogUrl}`
+      );
+    }
+  }
+
+  for (const filePath of walkRepoSourceFiles(REPO_ROOT)) {
+    const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+    if (rel === "body/body.js" || rel === "integrity.json") continue;
+    const raw = fs.readFileSync(filePath, "utf8");
+    for (const assetName of bodyAssetFiles) {
+      assert.equal(
+        raw.includes(assetName),
+        false,
+        `${rel} must NOT reference WebGL2-only body/assets/${assetName}`
+      );
+    }
+    if (rel.endsWith(".html") || rel.endsWith(".css") || rel.endsWith(".js") || rel.endsWith(".json")) {
+      assert.equal(
+        /assets\/video\/|assets\/ablation\/|support\/assets\/patch-/i.test(raw),
+        false,
+        `${rel} references deleted video/ablation/patch asset path`
+      );
+      const nonZoeImgRefRe = /\b(?:zoe-folio-[a-z0-9_-]+|fig5_observatory_benchmark_matrix|crypto-room-executive-scorecard|unified-os|zoe-9brain-nervous-system|zoe-body-to-mind-loop|zoe-cellgemma-mechgemma-partner|zoe-cephalopod-embodiment|zoe-master-equation-plate|zoe-morphogenesis-4d-lattice|zoe-university-odyssey-matrix|zoe-university-odyssey-transfer-pipeline|zoe-atelier-garden|zoe-github-social-preview-1280x640)\.(?:png|jpg|jpeg|webp|gif)\b/i;
+      const badRef = raw.match(nonZoeImgRefRe);
+      assert.equal(Boolean(badRef), false, `${rel} references deleted non-Zoe raster: ${badRef?.[0]}`);
+      void allowedImgBasenames;
+    }
   }
 });
 
-test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster and cached uncanny files stay removed and Zoe equation/floral assets exist", () => {
+test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster and non-Zoe files stay removed and Zoe Book-of-Poems SVG assets exist", () => {
   const mustBeAbsent = [
     "portfolio",
     "portfolio/index.html",
@@ -125,21 +238,46 @@ test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster and cache
     "partner/downloads/KLOSTER-INFORMATION-GEOMETRY-AND-PHASE-TRANSITIONS.pdf",
     "partner/downloads/kloster_cellgemma_bridge.py",
     "partner/downloads/kloster_pan_cns_master_equation.py",
-    "ari-flow.js"
+    "ari-flow.js",
+    "assets/video",
+    "assets/ablation",
+    "assets/zoe-atelier-garden.jpg",
+    "assets/zoe-github-social-preview-1280x640.png",
+    "atelier/assets/zoe-official-portrait.jpg",
+    "support/assets/patch-bauhaus.jpg",
+    "support/assets/patch-neurogarden.jpg",
+    "support/assets/patch-skyward.jpg",
+    "assets/plates/zoe-folio-scriptorium.jpg",
+    "assets/plates/zoe-master-equation-plate.png",
+    "assets/plates/fig5_observatory_benchmark_matrix.png"
   ];
   for (const rel of mustBeAbsent) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, rel)), false, `Forbidden legacy path still exists: ${rel}`);
   }
 
+  const plateFiles = fs.readdirSync(path.join(REPO_ROOT, "assets", "plates"));
+  const badPlateFiles = plateFiles.filter((f) => !f.toLowerCase().endsWith(".svg"));
+  assert.equal(badPlateFiles.length, 0, `assets/plates/ must contain ONLY .svg files, found: ${badPlateFiles.join(", ")}`);
+
   const requiredAssets = [
     "assets/zoe-official-portrait.jpg",
+    "assets/zoe-official-avatar-512.png",
     "assets/floral-corner.svg",
     "assets/floral-arch-frame.svg",
     "assets/fleuron-botanical.svg",
     "assets/zoe-fleuron-divider.svg",
-    "assets/plates/zoe-folio-scriptorium.jpg",
+    "assets/pagebreak-lyre-scroll.svg",
+    "assets/pagebreak-butterfly-palmette.svg",
+    "assets/pagebreak-amphora-shamrock.svg",
+    "assets/pagebreak-vine-cartouche.svg",
+    "assets/card-crest-gem.svg",
+    "assets/card-crest-os.svg",
+    "assets/card-crest-voice.svg",
+    "assets/card-crest-brain.svg",
+    "assets/card-crest-cad.svg",
+    "assets/card-crest-shield.svg",
     "partner/downloads/ZOE_MASTER_EQUATION.pdf",
-    "assets/plates/zoe-master-equation-plate.png"
+    "partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md"
   ];
   for (const rel of requiredAssets) {
     const full = path.join(REPO_ROOT, rel);
@@ -148,51 +286,87 @@ test("deleted legacy portfolio/shop/pricing/scorecard/ari-flow/kloster and cache
 
   const { files: allFiles, dirs: allDirs } = walkAllRepoPaths(REPO_ROOT);
   const badNames = [...allFiles, ...allDirs]
-    .map((p) => path.relative(REPO_ROOT, p))
+    .map((p) => path.relative(REPO_ROOT, p).replace(/\\/g, "/"))
+    .filter((rel) => rel !== "partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md")
     .filter((rel) => /nicholas|kloster/i.test(rel));
-  assert.equal(badNames.length, 0, `Forbidden nicholas/kloster filename(s) found:\n${badNames.join("\n")}`);
+  assert.equal(badNames.length, 0, `Unexpected nicholas/kloster filename(s) found:\n${badNames.join("\n")}`);
 });
 
-test("index.html enforces symmetrical 3-part Zoe layout (Downloads | Zoe | Research) without homepage clutter", () => {
+test("index.html and ablation/index.html enforce flat $500 perpetual pricing, Zoe safety net, ruby-sprout emblem, #buy instructions, and zero MCP/legacy tiers", () => {
   const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const ablationHtml = fs.readFileSync(path.join(REPO_ROOT, "ablation", "index.html"), "utf8");
+  const zoeGemSvg = fs.readFileSync(path.join(REPO_ROOT, "assets", "zoe-gem.svg"), "utf8");
 
   assert.ok(home.includes("./assets/zoe-official-portrait.jpg"), "index.html must feature centered ./assets/zoe-official-portrait.jpg");
-  assert.ok(
-    home.includes("https://github.com/Nicholas-Michael-Kloster/Zoe"),
-    "index.html must prominently surface https://github.com/Nicholas-Michael-Kloster/Zoe in the centered Zoe showcase"
+  assert.ok(home.includes("./assets/zoe-gem.svg"), "index.html must feature ./assets/zoe-gem.svg ruby-sprout emblem");
+  assert.ok(ablationHtml.includes("../assets/zoe-gem.svg"), "ablation/index.html must feature ../assets/zoe-gem.svg ruby-sprout emblem");
+  assert.equal(/<image\b/i.test(zoeGemSvg), false, "assets/zoe-gem.svg must be pure vector SVG without embedded raster <image>");
+  assert.ok(zoeGemSvg.includes("Ruby-Sprout") || zoeGemSvg.includes("sprout"), "assets/zoe-gem.svg must depict the ruby-sprout emblem");
+
+  assert.equal(
+    home.includes("https://github.com/Nicholas-Michael-Kloster/ablation"),
+    false,
+    "index.html must NOT link visitors to private github.com/Nicholas-Michael-Kloster/ablation repo"
   );
+  assert.equal(
+    ablationHtml.includes("https://github.com/Nicholas-Michael-Kloster/ablation"),
+    false,
+    "ablation/index.html must NOT link visitors to private github.com/Nicholas-Michael-Kloster/ablation repo"
+  );
+
   for (const reqId of [
-    'id="downloads"',
-    'id="talk-to-zoe"',
-    'id="honeycomb"',
-    'id="research-showcase"',
-    'id="appsOsGrid"',
+    'id="editions"',
+    'id="proTiersGrid"',
+    'id="buy"',
+    'id="buyOrderLink"',
+    'id="zoe-frontier"',
     'id="chatForm"',
     'id="chatInput"',
     'id="chatTranscript"',
-    'id="hexEdges"',
-    'id="hexNodes"',
-    'id="pillarsGrid"',
-    'id="releasesGrid"',
-    'id="hubsGrid"',
-    'id="platesGrid"',
+    'id="capabilities"',
+    'id="papers"',
     'id="plateLightbox"'
   ]) {
     assert.ok(home.includes(reqId), `index.html missing required contract element ${reqId}`);
   }
+  for (const reqCopy of [
+    "$500",
+    "Keep forever",
+    "Updates included",
+    "Zero subscriptions",
+    "orders@nuclide-research.com",
+    "data-checkout-url",
+    "Custom Module Builder",
+    "Bring Any LLM",
+    "Zoe Stability &amp; Security",
+    "directive_violations_blocked",
+    "Nicholas Michael Kloster",
+    "KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md"
+  ]) {
+    assert.ok(home.includes(reqCopy), `index.html missing required Ablation $500 content: ${reqCopy}`);
+  }
+  for (const pb of [
+    "assets/pagebreak-lyre-scroll.svg",
+    "assets/pagebreak-butterfly-palmette.svg",
+    "assets/pagebreak-amphora-shamrock.svg",
+    "assets/pagebreak-vine-cartouche.svg"
+  ]) {
+    assert.ok(home.includes(pb), `index.html missing Book-of-Poems page break ${pb}`);
+  }
   assert.ok(home.includes("data-aura-pick"), "index.html must include [data-aura-pick] aura swatches");
-  assert.ok(home.includes("Other Stuff"), "index.html must include Other Stuff tab label");
-  assert.ok(home.includes('data-research-tab="other-stuff"'), 'index.html must include data-research-tab="other-stuff"');
-  assert.ok(home.includes('id="tabPanelOtherStuff"'), 'index.html must include id="tabPanelOtherStuff"');
-  for (const otherHref of [
+  for (const routeHref of [
     "ablation/index.html",
-    "systems/index.html#mobile-os",
+    "talk/index.html",
+    "sisters/index.html",
+    "systems/index.html",
+    "partner/index.html",
+    "research/index.html",
     "crypto-lab/index.html",
     "audit/index.html",
     "vault/index.html",
     "support/index.html"
   ]) {
-    assert.ok(home.includes(otherHref), `index.html Other Stuff / routes must include link to ${otherHref}`);
+    assert.ok(home.includes(routeHref), `index.html routes must include link to ${routeHref}`);
   }
 
   for (const forbidden of [
@@ -207,9 +381,14 @@ test("index.html enforces symmetrical 3-part Zoe layout (Downloads | Zoe | Resea
     "zc-ack-box",
     "ari-flow.js",
     "shop/index.html",
-    "PRICING_DESK.APP"
+    "PRICING_DESK.APP",
+    "Ablation Free",
+    "Ablation Essential",
+    "Ablation Pro",
+    "$1,099",
+    "$8,599"
   ]) {
-    assert.equal(home.includes(forbidden), false, `index.html must NOT contain removed clutter: ${forbidden}`);
+    assert.equal(home.includes(forbidden), false, `index.html must NOT contain removed clutter/tier: ${forbidden}`);
   }
 });
 
@@ -232,6 +411,22 @@ test("all 17 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
     assert.equal(/\son[a-z]+\s*=/i.test(html), false, `${rel} must contain zero inline on*= event handlers`);
     assert.equal(html.includes("\u2014"), false, `Forbidden U+2014 em dash in ${rel}`);
     assert.equal(/&mdash;/i.test(html), false, `Forbidden &mdash; entity in ${rel}`);
+
+    const themeToggleIdCount = (html.match(/\bid=["']themeToggle["']/g) || []).length;
+    assert.ok(themeToggleIdCount <= 1, `${rel} must not contain duplicate #themeToggle IDs (found ${themeToggleIdCount})`);
+
+    const idSet = new Set();
+    const idAttrRe = /\bid=["']([^"']+)["']/gi;
+    let idMatch;
+    while ((idMatch = idAttrRe.exec(html)) !== null) {
+      idSet.add(idMatch[1]);
+    }
+    const localHashRe = /\bhref=["']#([A-Za-z0-9_-]+)["']/gi;
+    let hashMatch;
+    while ((hashMatch = localHashRe.exec(html)) !== null) {
+      const targetId = hashMatch[1];
+      assert.ok(idSet.has(targetId), `${rel} has broken internal anchor href="#${targetId}"`);
+    }
 
     assert.equal(/<(?:script|img|video|source)\b[^>]*\bsrc="https?:\/\//i.test(html), false, `External CDN src forbidden in ${rel}`);
     assert.equal(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="https?:\/\//i.test(html), false, `External CDN stylesheet forbidden in ${rel}`);
@@ -275,7 +470,157 @@ test("all 17 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
   assert.equal(verifiedSriCount, 6, `Expected 6 verified SRI tags, got ${verifiedSriCount}`);
 });
 
-test("all source files and PDFs pass Update #6 Zoe-only rename, privacy, personal-bio, and clutter scrub", () => {
+test("zero jargon/filler strings and full WCAG 2.1 AA/AAA HTML+CSS baseline across all 17 pages, sisters-data.json, and app.js", () => {
+  const jargonPatterns = [
+    { name: "Offline-First Harbor", re: /offline-first\s+harbor/i },
+    { name: "Safe Harbor", re: /safe\s+harbor/i },
+    { name: "Left Wing Primary Interface", re: /left\s+wing\s+primary\s+interface/i },
+    { name: "0 Cloud Tokens", re: /\b0\s+cloud\s+tokens\b/i },
+    { name: "55/55 Units (0 Orphans)", re: /55\/55\s+units\s*\(0\s+orphans\)/i }
+  ];
+
+  const pages = collectHtmlPages();
+  const scanTargets = [...pages, "sisters-data.json", "app.js"];
+  const jargonHits = [];
+  for (const rel of scanTargets) {
+    const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    for (const { name, re } of jargonPatterns) {
+      const m = raw.match(re);
+      if (m) {
+        jargonHits.push(`${rel}: matched [${name}] -> ${JSON.stringify(m[0])}`);
+      }
+    }
+  }
+  assert.equal(jargonHits.length, 0, `Jargon/filler copy violations found:\n${jargonHits.join("\n")}`);
+
+  for (const rel of pages) {
+    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.ok(
+      /<a\b[^>]*class=["'][^"']*\bskip-link\b[^"']*["'][^>]*href=["']#main-content["']/i.test(html) ||
+        /<a\b[^>]*href=["']#main-content["'][^>]*class=["'][^"']*\bskip-link\b/i.test(html),
+      `${rel} missing .skip-link pointing to #main-content`
+    );
+    assert.ok(/<main\b[^>]*\bid=["']main-content["']/i.test(html), `${rel} missing <main id="main-content">`);
+
+    const h1Count = (html.match(/<h1\b/gi) || []).length;
+    assert.equal(h1Count, 1, `${rel} must contain exactly 1 <h1>, found ${h1Count}`);
+
+    const headingRe = /<h([1-6])\b/gi;
+    let prevLevel = 0;
+    let hm;
+    while ((hm = headingRe.exec(html)) !== null) {
+      const level = Number(hm[1]);
+      if (prevLevel > 0) {
+        assert.ok(
+          level <= prevLevel + 1,
+          `${rel} skips heading level: h${prevLevel} -> h${level}`
+        );
+      }
+      prevLevel = level;
+    }
+  }
+
+  const coreCss =
+    fs.readFileSync(path.join(REPO_ROOT, "styles.css"), "utf8") +
+    "\n" +
+    fs.readFileSync(path.join(REPO_ROOT, "split-system.css"), "utf8");
+  assert.ok(coreCss.includes(":focus-visible"), "Core CSS must define :focus-visible outline styles");
+  assert.ok(coreCss.includes("prefers-reduced-motion"), "Core CSS must define prefers-reduced-motion support");
+
+  const dmanusCss = fs.readFileSync(path.join(REPO_ROOT, "dmanus5", "dmanus5.css"), "utf8");
+  assert.ok(
+    /body\[data-theme=["']nocturnal["']\]/i.test(dmanusCss),
+    "dmanus5/dmanus5.css must define body[data-theme='nocturnal'] overrides"
+  );
+
+  const coutureHtml = fs.readFileSync(path.join(REPO_ROOT, "couture", "index.html"), "utf8");
+  const h1Idx = coutureHtml.search(/<h1\b/i);
+  const gridIdx = coutureHtml.indexOf('id="productGrid"');
+  const h2Between = h1Idx >= 0 && gridIdx > h1Idx && /<h2\b/i.test(coutureHtml.slice(h1Idx, gridIdx));
+  assert.ok(h2Between, "couture/index.html must include an <h2> heading between <h1> and #productGrid");
+
+  for (const lbRel of ["index.html", "ablation/index.html"]) {
+    const lbHtml = fs.readFileSync(path.join(REPO_ROOT, lbRel), "utf8");
+    assert.equal(
+      /<h[1-6][^>]*\bid=["']lightboxTitle["'][^>]*>\s*<\/h[1-6]>/i.test(lbHtml),
+      false,
+      `${lbRel} #lightboxTitle must contain non-empty initial heading text`
+    );
+  }
+});
+
+test("March 2026 Autonomy Equation A(S) paper, Nicholas Michael Kloster authorship, 6 academic references, and scoped Anthropic Claude origin credit are verified", () => {
+  const paperPath = path.join(REPO_ROOT, "partner", "downloads", "KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md");
+  assert.ok(fs.existsSync(paperPath), "Missing partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md");
+  const paper = fs.readFileSync(paperPath, "utf8");
+
+  assert.equal(paper.includes("\u2014"), false, "KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md must contain zero U+2014 em dashes");
+  assert.equal(/&mdash;/i.test(paper), false, "KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md must contain zero &mdash;");
+  assert.equal(/\bartificial\b/i.test(paper), false, "KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md must contain zero 'Artificial'");
+  assert.equal(/Independent\s+Security\s+Research/i.test(paper), false, "KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md must NOT contain 'Independent Security Research'");
+
+  for (const reqSnippet of [
+    "Nicholas Michael Kloster",
+    "March 2026",
+    "Anthropic Claude",
+    "A(S) = vol(",
+    "A_smooth(S)",
+    "h_T(S)",
+    "dA/ds_i",
+    "A_refusal(S)",
+    "A_compliance(S)",
+    "A_neutral(S)",
+    "delta_A",
+    "alignment_quality",
+    "Goodfellow",
+    "2014",
+    "Garcia",
+    "2015",
+    "Vaswani",
+    "2017",
+    "Carlini",
+    "Madry",
+    "2018",
+    "Zou",
+    "2023"
+  ]) {
+    assert.ok(paper.includes(reqSnippet), `KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md missing required token: ${reqSnippet}`);
+  }
+
+  for (const rel of [
+    "index.html",
+    "sisters-data.json",
+    "app.js",
+    "partner/index.html",
+    "research/index.html",
+    "talk/index.html"
+  ]) {
+    const content = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.ok(
+      content.includes("Nicholas Michael Kloster"),
+      `${rel} must credit author Nicholas Michael Kloster on research papers/equations`
+    );
+  }
+
+  for (const rel of ["partner/index.html", "research/index.html"]) {
+    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.ok(
+      html.includes("KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md"),
+      `${rel} must link to KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md`
+    );
+  }
+
+  for (const pdfName of ["ZOE_MASTER_EQUATION.pdf", "ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf"]) {
+    const pdfPath = path.join(REPO_ROOT, "partner", "downloads", pdfName);
+    const pdfText = execFileSync("pdftotext", [pdfPath, "-"], { encoding: "utf8" });
+    assert.ok(
+      /Nicholas\s+Michael\s+Kloster|Kloster/i.test(pdfText),
+      `${pdfName} (pdftotext) must credit Nicholas Michael Kloster / Kloster`
+    );
+  }
+});
+
+test("all source files and PDFs pass personal-bio, unrelated corporate name, acknowledgments, and clutter scrub (with scoped Anthropic Claude origin credit)", () => {
   const files = walkRepoSourceFiles(REPO_ROOT);
   assert.ok(files.length >= 50, `Expected >= 50 source files to scan, got ${files.length}`);
 
@@ -292,6 +637,7 @@ test("all source files and PDFs pass Update #6 Zoe-only rename, privacy, persona
     { name: "zc-founder-card", re: /zc-founder-card/i },
     { name: 'id="acknowledgments"', re: /\bid=["']acknowledgments["']/i },
     { name: "zc-ack-box", re: /zc-ack-box/i },
+    { name: "acknowledg*", re: /\backnowledg[a-z]*/i },
     { name: "nine-sisters-carbon-audit-scorecard", re: /nine-sisters-carbon-audit-scorecard/i },
     { name: "ariBeadCanvas", re: /ariBeadCanvas/ },
     { name: "zc-utility", re: /zc-utility/ },
@@ -301,13 +647,24 @@ test("all source files and PDFs pass Update #6 Zoe-only rename, privacy, persona
     { name: "Kansas City personal bio", re: /\bKansas\s+City\b/i },
     { name: "Founder & Principal", re: /Founder\s*(?:&amp;|&)\s*Principal/i },
     { name: "Principal Researcher", re: /Principal\s+Researcher/i },
-    { name: "nicholas", re: /nicholas/i },
-    { name: "kloster", re: /kloster/i }
+    { name: "Independent Security Research", re: /Independent\s+Security\s+Research/i },
+    { name: "Offline-First Harbor", re: /offline-first\s+harbor/i },
+    { name: "Safe Harbor", re: /safe\s+harbor/i },
+    { name: "Left Wing Primary Interface", re: /left\s+wing\s+primary\s+interface/i },
+    { name: "0 Cloud Tokens", re: /\b0\s+cloud\s+tokens?\b/i },
+    { name: "55/55 Units jargon", re: /55\/55\s+units|0\s+orphans/i },
+    { name: "TikTok", re: /\btiktok\b/i },
+    { name: "YouTube", re: /\byoutube\b/i },
+    { name: "O'Reilly", re: /o['\u2019]?reilly/i },
+    { name: "Cisco", re: /\bcisco\b/i },
+    { name: "Fortinet", re: /\bfortinet\b/i },
+    { name: "FortiAI", re: /\bfortiai\b/i },
+    { name: "FortiGuard", re: /\bfortiguard\b/i }
   ];
 
   const hits = [];
   for (const filePath of files) {
-    const rel = path.relative(REPO_ROOT, filePath);
+    const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
     const ext = path.extname(filePath);
     const raw = fs.readFileSync(filePath, "utf8");
     assert.equal(raw.includes("\u2014"), false, `Forbidden U+2014 em dash in ${rel}`);
@@ -320,31 +677,42 @@ test("all source files and PDFs pass Update #6 Zoe-only rename, privacy, persona
         hits.push(`${rel}: matched [${name}] -> ${JSON.stringify(m[0])}`);
       }
     }
+
+    if (!CLAUDE_ORIGIN_ALLOWED_FILES.has(rel)) {
+      const claudeMatch = sanitized.match(/\bclaude\b/i);
+      if (claudeMatch) {
+        hits.push(`${rel}: matched [disallowed non-origin Claude mention] -> ${JSON.stringify(claudeMatch[0])}`);
+      }
+    }
   }
 
   const { files: allFiles } = walkAllRepoPaths(REPO_ROOT);
   const pdfFiles = allFiles.filter((f) => path.extname(f).toLowerCase() === ".pdf");
   assert.ok(pdfFiles.length >= 1, "Expected at least 1 PDF file to inspect via pdftotext");
+  const allowFreeCompounds = /\b(?:battery|tool|fragrance|chattering)-free\b|\bfree-energy\b|\bfreestanding\b|--zoe-free\b/gi;
+  const pdfForbiddenRe = /artificial|U\.S\.\s*Army|Staff\s+Sergeant|Kandahar|Kansas\s+City|nicholasplus|cash\.app|Founder\s*(?:&amp;|&)\s*Principal|Principal\s+Researcher|Independent\s+Security\s+Research|offline-first\s+harbor|safe\s+harbor|\b0\s+cloud\s+tokens?\b|55\/55\s+units|\bclaude\b|\btiktok\b|\byoutube\b|o['\u2019]?reilly|\bcisco\b|\bfortinet\b|\bfortiai\b|\bfortiguard\b|\backnowledg[a-z]*|\bcompanions?\b|\$\s*[0-9]+|\bfree\b|\u2014/i;
+
   for (const pdfPath of pdfFiles) {
-    const rel = path.relative(REPO_ROOT, pdfPath);
+    const rel = path.relative(REPO_ROOT, pdfPath).replace(/\\/g, "/");
     const pdfText = execFileSync("pdftotext", [pdfPath, "-"], { encoding: "utf8" });
-    const m = pdfText.match(/nicholas|kloster/i);
+    const scrubbedPdf = pdfText.replace(allowFreeCompounds, "");
+    const m = scrubbedPdf.match(pdfForbiddenRe);
     if (m) {
       hits.push(`${rel} (pdftotext): matched ${JSON.stringify(m[0])}`);
     }
   }
 
-  assert.equal(hits.length, 0, `Privacy/rename/clutter violations found:\n${hits.join("\n")}`);
+  assert.equal(hits.length, 0, `Hygiene/privacy/clutter violations found:\n${hits.join("\n")}`);
 });
 
-test("zero occurrences of 'Artificial' across HTML, CSS, JS, JSON, SVG, and XML files (Creative Intelligence only)", () => {
-  const webExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml"]);
+test("zero occurrences of 'Artificial' across HTML, CSS, JS, JSON, SVG, XML, MD, and TEX files (Creative Intelligence only)", () => {
+  const webExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml", ".md", ".tex"]);
   const files = walkRepoSourceFiles(REPO_ROOT).filter((f) => webExts.has(path.extname(f).toLowerCase()));
   const artificialRe = /a\s*r\s*t\s*i\s*f\s*i\s*c\s*i\s*a\s*l/i;
   const hits = [];
 
   for (const filePath of files) {
-    const rel = path.relative(REPO_ROOT, filePath);
+    const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
     const raw = fs.readFileSync(filePath, "utf8");
     const m = raw.match(artificialRe);
     if (m) {
@@ -355,14 +723,13 @@ test("zero occurrences of 'Artificial' across HTML, CSS, JS, JSON, SVG, and XML 
   assert.equal(hits.length, 0, `Forbidden 'Artificial' wording found (use Creative Intelligence):\n${hits.join("\n")}`);
 });
 
-test("zero shop/index.html, PRICING_DESK.APP, dollar prices, or promotional 'free' copy across HTML/CSS/JS/JSON/SVG/XML/PY", () => {
-  const noCostExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml", ".py"]);
-  const files = walkRepoSourceFiles(REPO_ROOT).filter((f) => noCostExts.has(path.extname(f).toLowerCase()));
-  const allowFreeCompounds = /\b(?:battery|tool|fragrance|chattering)-free\b|\bfree-energy\b|\bfreestanding\b|--zoe-free\b/gi;
+test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and verified flat $500 perpetual Ablation pricing contract", () => {
+  const scanExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml", ".py", ".md", ".csv", ".scad", ".step", ".h", ".c", ".kicad_sch"]);
+  const files = walkRepoSourceFiles(REPO_ROOT).filter((f) => scanExts.has(path.extname(f).toLowerCase()));
   const hits = [];
 
   for (const filePath of files) {
-    const rel = path.relative(REPO_ROOT, filePath);
+    const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
     const raw = fs.readFileSync(filePath, "utf8");
 
     if (/shop\/index\.html/i.test(raw)) {
@@ -371,26 +738,74 @@ test("zero shop/index.html, PRICING_DESK.APP, dollar prices, or promotional 'fre
     if (/PRICING_DESK\.APP/i.test(raw)) {
       hits.push(`${rel}: matched PRICING_DESK.APP`);
     }
-    const priceMatch = raw.match(/\$\s*[0-9]+/);
-    if (priceMatch) {
-      hits.push(`${rel}: matched dollar price ${JSON.stringify(priceMatch[0])}`);
-    }
-    const scrubbedFree = raw.replace(allowFreeCompounds, "");
-    const freeMatch = scrubbedFree.match(/\bfree\b/i);
-    if (freeMatch) {
-      hits.push(`${rel}: matched promotional ${JSON.stringify(freeMatch[0])}`);
+  }
+  assert.equal(hits.length, 0, `Legacy shop/pricing violations found:\n${hits.join("\n")}`);
+
+  const m3Files = [
+    "index.html",
+    "ablation/index.html",
+    "ablation/ablation.js",
+    "app.js",
+    "sisters-data.json",
+    "split-system.js",
+    "search-index.json",
+    "research/research.js"
+  ];
+  const m3Hits = [];
+  for (const rel of m3Files) {
+    const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    const m = raw.match(/\bmcp\b|\bplugins?\b|\$0\b|\$1,099|\$8,599|Ablation Free|Ablation Essential|Ablation Pro/i);
+    if (m) {
+      m3Hits.push(`${rel}: matched forbidden M3 term ${JSON.stringify(m[0])}`);
     }
   }
+  assert.equal(m3Hits.length, 0, `Forbidden legacy tier or MCP/plugin terms found:\n${m3Hits.join("\n")}`);
 
-  assert.equal(hits.length, 0, `Update #7 pricing/shop/free violations found:\n${hits.join("\n")}`);
+  const data = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8"));
+  assert.equal(data.ablation_tiers.length, 1, "Expected single flat $500 perpetual ablation_tiers entry");
+  assert.equal(data.interaction_tiers.length, 1, "Expected single flat $500 perpetual interaction_tiers entry");
+  assert.equal(data.ablation_tiers[0].name, "Ablation");
+  assert.equal(data.ablation_tiers[0].price, "$500");
+  assert.equal(data.interaction_tiers[0].name, "Ablation");
+  assert.equal(data.interaction_tiers[0].price, "$500");
+  assert.equal(data.ablation_modes.some((m) => m.key === "mcp"), false, "ablation_modes must NOT contain mcp");
+
+  const dmanusHtml = fs.readFileSync(path.join(REPO_ROOT, "dmanus5", "index.html"), "utf8");
+  assert.equal(/Nicholas\s+Michael\s+Kloster/i.test(dmanusHtml), false, "dmanus5/index.html must NOT attribute non-paper CAD work to Nicholas Michael Kloster");
+  assert.equal(/Nicholas\s+Michael\s+Kloster/i.test(data.profile.architecture || ""), false, "profile.architecture must NOT contain Nicholas Michael Kloster");
+  assert.equal(/Nicholas\s+Michael\s+Kloster/i.test(data.profile.core_focus || ""), false, "profile.core_focus must NOT contain Nicholas Michael Kloster");
+
+  const ablationHtml = fs.readFileSync(path.join(REPO_ROOT, "ablation", "index.html"), "utf8");
+  assert.ok(ablationHtml.includes('id="security"'), "ablation/index.html must expose #security anchor");
+  assert.equal(JSON.stringify(data.other_stuff || []).includes("#unified-defense"), false, "sisters-data.json other_stuff must NOT use broken #unified-defense anchor");
+  assert.ok(
+    (data.other_stuff || []).some((it) => it.id === "other-unified-defense" && it.url === "./ablation/index.html#security"),
+    "other-unified-defense must point to ./ablation/index.html#security"
+  );
+
+  const webExtsForLinks = new Set([".html", ".js", ".json", ".xml"]);
+  const linkFiles = walkRepoSourceFiles(REPO_ROOT).filter((f) => webExtsForLinks.has(path.extname(f).toLowerCase()));
+  const privateRepoHits = [];
+  const privGithubRe = /https:\/\/github\.com\/Nicholas-Michael-Kloster\/(?!nuclide-research\.com(?:["'\/\s<>]|$))[^\s"'<>]+/gi;
+  const privPagesRe = /https:\/\/nicholas-michael-kloster\.github\.io\/[^\s"'<>]*/gi;
+  for (const filePath of linkFiles) {
+    const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+    if (rel === "integrity.json") continue;
+    const raw = fs.readFileSync(filePath, "utf8");
+    const m1 = raw.match(privGithubRe);
+    if (m1) privateRepoHits.push(`${rel}: ${m1.join(", ")}`);
+    const m2 = raw.match(privPagesRe);
+    if (m2) privateRepoHits.push(`${rel}: ${m2.join(", ")}`);
+  }
+  assert.equal(privateRepoHits.length, 0, `Links to private Nicholas-Michael-Kloster code repos found:\n${privateRepoHits.join("\n")}`);
 });
 
-test("zero 'companion' wording across HTML, CSS, JS, JSON, SVG, and XML files", () => {
-  const webExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml"]);
+test("zero 'companion' wording across HTML, CSS, JS, JSON, SVG, XML, and MD files", () => {
+  const webExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml", ".md"]);
   const files = walkRepoSourceFiles(REPO_ROOT).filter((f) => webExts.has(path.extname(f).toLowerCase()));
   const hits = [];
   for (const filePath of files) {
-    const rel = path.relative(REPO_ROOT, filePath);
+    const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
     const raw = fs.readFileSync(filePath, "utf8");
     const m = raw.match(/\bcompanions?\b/i);
     if (m) {

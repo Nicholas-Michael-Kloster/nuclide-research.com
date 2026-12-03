@@ -1216,10 +1216,10 @@
     camKey: "full",
     focalLengthMm: 50,
     focalExplicit: false,
-    backdropMode: "studio",
+    backdropMode: "vellum",
     presenceMode: false,
     growth: 1.0, fem: 1.0, flexDeg: 0, peel: 0.0, drapery: 1.0, mode: 0,
-    playing: true, autoAnimate: true, vellum: false, t: 0, breathPhase: 0,
+    playing: true, autoAnimate: true, vellum: true, t: 0, breathPhase: 0,
     frameCount: 0,
     ready: false,
     pointerGazeX: 0.0, pointerGazeY: 0.0, pointerActive: false,
@@ -1235,24 +1235,32 @@
       roi: { cx: 0.5, cy: 0.5, w: 0.35, h: 0.35 },
       hazardAlertActive: false, activeSisterKey: "zoe",
       horizonLevel: true, stabilityScore: 1.0,
-      backdropMode: "studio", focalLengthMm: 50, presenceMode: false,
+      backdropMode: "vellum", focalLengthMm: 50, presenceMode: false,
     },
   };
 
   let dirty = true;
   const markDirty = () => { dirty = true; };
 
-  function setBackdropMode(mode) {
+  function setBackdropMode(mode, opts = {}) {
     const m = (mode === "vellum" || mode === "transparent") ? mode : "studio";
     state.backdropMode = m;
     state.presence.backdropMode = m;
     state.vellum = (m === "vellum");
+    const themeName = state.vellum ? "vellum" : "nocturnal";
     document.body.classList.toggle("vellum", state.vellum);
+    document.body.setAttribute("data-theme", themeName);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.vellum ? "#FDF6E4" : "#12070E");
     const isTrans = (m === "transparent");
     document.documentElement.classList.toggle("transparent", isTrans);
     document.body.classList.toggle("transparent", isTrans);
     const btnTheme = document.getElementById("btnTheme");
     if (btnTheme) btnTheme.textContent = state.vellum ? "Nocturnal Velvet" : "Archival Vellum";
+    if (opts.broadcast && !isTrans) {
+      try { window.localStorage.setItem("zoe_folio_theme", themeName); } catch {}
+      window.dispatchEvent(new CustomEvent("zoe-theme-change", { detail: { theme: themeName, source: "body" } }));
+    }
     markDirty();
   }
 
@@ -1408,10 +1416,16 @@
 
   // --- Parse Boot URL Query Parameters ---
   const params = new URLSearchParams(window.location.search);
+  let savedTheme = null;
+  try { savedTheme = window.localStorage.getItem("zoe_folio_theme"); } catch {}
   if (params.get("transparent") === "1") {
-    setBackdropMode("transparent");
+    setBackdropMode("transparent", { broadcast: false });
   } else if (params.get("backdrop")) {
-    setBackdropMode(params.get("backdrop"));
+    setBackdropMode(params.get("backdrop"), { broadcast: false });
+  } else if (savedTheme === "nocturnal") {
+    setBackdropMode("studio", { broadcast: false });
+  } else {
+    setBackdropMode("vellum", { broadcast: false });
   }
   if (params.get("presence") === "1") {
     state.presenceMode = true;
@@ -1428,7 +1442,7 @@
   }
   if (params.get("mode")) setMode(params.get("mode"));
   if (params.get("clean") === "1") {
-    document.querySelectorAll(".panel, .hint").forEach(el => { el.style.display = "none"; });
+    document.querySelectorAll(".panel, .hint").forEach(el => { el.classList.add("is-clean-hidden"); });
   }
   if (params.get("play") === "0") {
     state.playing = false;
@@ -1494,9 +1508,14 @@
   const btnTheme = document.getElementById("btnTheme");
   if (btnTheme) {
     btnTheme.addEventListener("click", () => {
-      setBackdropMode(state.vellum ? "studio" : "vellum");
+      setBackdropMode(state.vellum ? "studio" : "vellum", { broadcast: true });
     });
   }
+  window.addEventListener("zoe-theme-change", (ev) => {
+    const detail = ev && ev.detail;
+    if (!detail || detail.source === "body" || state.backdropMode === "transparent") return;
+    setBackdropMode(detail.theme === "nocturnal" ? "studio" : "vellum", { broadcast: false });
+  });
 
   const bind = (id, vid, fmt, fn) => {
     const el = document.getElementById(id), out = document.getElementById(vid);

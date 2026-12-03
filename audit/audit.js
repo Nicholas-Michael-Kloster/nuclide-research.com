@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var REPO_URL = "https://github.com/Nicholas-Michael-Kloster/nuclide-cryptogate";
+  var REPO_URL = "../ablation/index.html#buy";
 
   var AUDIT_TIERS = [
     {
@@ -9,71 +9,68 @@
       badge: "OPEN RESEARCH · STDLIB CLI",
       name: "Browser Crypto Lab & CryptoGate CLI",
       scope: "Open Stdlib",
-      cadence: "zero-dependency Python 3.10+ · zero cloud telemetry",
+      cadence: "Zero-dependency Python scanner and browser labs.",
       highlight: true,
       features: [
-        "Pure Python 3.10+ stdlib nuclide-cryptogate CLI & GitHub Action (140/140 pytest, 0 strict mypy issues)",
-        "NCG-001..NCG-015 scanner (incl. Secret-Prefix Hash MAC + SHA3-384/512, SHAKE256, KMAC256, BLAKE3, LMS, XMSS)",
-        "Active zero-bluff ECB, CTR, LCG, RSA Fermat & verify sha512-lenext verifiers",
-        "CycloneDX 1.5 CBOM, SARIF 2.1.0, dual SHA-384 Vault & single-pass 67.5 MB/s (80.19 ms mean) Merkle site-integrity seal",
-        "Full 6-lab zero-install Browser Crypto Lab playground"
+        "Pure Python 3.10+ stdlib nuclide-cryptogate CLI (140/140 pytest)",
+        "NCG-001..NCG-015 scanner including Secret-Prefix Hash MAC",
+        "Active zero-bluff ECB, CTR, LCG, RSA, and SHA-512 verifiers",
+        "CycloneDX 1.5 CBOM, SARIF 2.1.0, and SHA-384 site seal",
+        "Full 6-lab offline Browser Crypto Lab playground"
       ],
       primary_label: "Open Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
-      secondary_label: "Public GitHub Repository",
+      secondary_label: "Ablation ($500 Perpetual)",
       secondary_href: REPO_URL
     },
     {
       id: "lab-kit",
       badge: "ACADEMIC WORKBOOK · 8 LABS",
-      name: "Applied Cryptanalysis & CNSA 2.0 Lab Kit",
+      name: "Applied Cryptanalysis Lab Kit",
       scope: "8 Offline Labs",
-      cadence: "open curriculum for classrooms, labs & security researchers",
+      cadence: "Self-contained classroom and research lab exercises.",
       highlight: false,
       features: [
-        "8 structured labs: ECB, CTR crib, LCG, RSA Fermat, CBC-MAC, CNSA 2.0, Round-Diffusion, Zero-Bluff CI",
+        "8 labs: ECB, CTR, LCG, RSA, CBC-MAC, CNSA 2.0, Diffusion, CI",
         "Paired negative controls preventing false-positive bluffing",
         "Deterministic pure-stdlib lab_grader.py (8/8 offline check)",
-        "SHA256SUMS.lab sealed workbook & reproducible reference solutions",
-        "Self-contained offline verification with zero network calls"
+        "SHA256SUMS.lab sealed workbook and reference solutions"
       ],
       primary_label: "Launch Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
       secondary_label: "Zoe Downloads",
-      secondary_href: "../index.html#downloads"
+      secondary_href: "../index.html#editions"
     },
     {
       id: "cicd-cbom",
       badge: "CI/CD AUTOMATION · CBOM",
       name: "NuClide CryptoGate CI/CD & CBOM",
       scope: "SARIF + CBOM",
-      cadence: "reproducible static gates · SARIF 2.1.0 & CycloneDX 1.5",
+      cadence: "Deterministic SARIF 2.1.0 and CycloneDX 1.5 gates.",
       highlight: false,
       features: [
-        "Pure-stdlib CLI & GitHub Action running entirely inside local runners",
-        "Deterministic SARIF 2.1.0 code-scanning gates & CycloneDX 1.5 CBOM exports",
-        "Air-gapped offline execution + reproducible SHA-256 verification",
-        "Configurable NCG CNSA 2.0 transition policy thresholds",
-        "Cross-referenced with Cisco Foundation-sec & Fortinet defensive taxonomies"
+        "Pure-stdlib CLI and GitHub Action running inside local runners",
+        "Deterministic SARIF 2.1.0 and CycloneDX 1.5 CBOM exports",
+        "Air-gapped execution with reproducible SHA-256 verification",
+        "Cross-referenced with NIST SP 800-218 and NSA CNSA 2.0"
       ],
       primary_label: "Zoe Downloads",
-      primary_href: "../index.html#downloads",
+      primary_href: "../index.html#editions",
       secondary_label: "Reproducibility Guide",
       secondary_href: "../support/index.html"
     },
     {
       id: "readiness-audit",
       badge: "SELF-SERVICE PROTOCOL",
-      name: "72-Hour Air-Gapped CNSA 2.0 Playbook",
+      name: "72-Hour CNSA 2.0 Playbook",
       scope: "72h Protocol",
-      cadence: "complete 0-24h / 24-48h / 48-72h engineering guide",
+      cadence: "Step-by-step offline inventory and remediation guide.",
       highlight: false,
       features: [
-        "Step-by-step 72-hour offline cryptographic inventory & weak-primitive triage",
-        "Active zero-bluff proof-of-weakness methodology with 0% bluffing",
-        "Full CycloneDX 1.5 CBOM + GitHub SARIF 2.1.0 artifact verification",
-        "Sample Executive Scorecard with SHA-256 provenance seal below",
-        "Prioritized 0-24h / 24-48h / 48-72h CNSA 2.0 remediation roadmap"
+        "Offline cryptographic inventory and weak-primitive triage",
+        "Active zero-bluff verification with zero false positives",
+        "CycloneDX 1.5 CBOM and SARIF 2.1.0 artifact verification",
+        "Sample scorecard below with SHA-256 provenance seal"
       ],
       primary_label: "Inspect Sample Scorecard",
       primary_href: "#scorecard",
@@ -306,15 +303,18 @@
     AUDIT_TIERS.forEach(function (t) {
       var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
       card.appendChild(el("span", { className: "tier-badge" }, t.badge));
-      card.appendChild(el("h4", null, t.name));
+      card.appendChild(el("h3", null, t.name));
       card.appendChild(el("div", { className: "tier-price" }, t.scope));
-      card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
+      card.appendChild(el("p", { className: "tier-cadence" }, t.cadence));
 
+      var details = el("details", { className: "tier-details" });
+      details.appendChild(el("summary", null, "Included capabilities"));
       var ul = el("ul", { className: "tier-features" });
       t.features.forEach(function (f) {
         ul.appendChild(el("li", null, f));
       });
-      card.appendChild(ul);
+      details.appendChild(ul);
+      card.appendChild(details);
 
       var ctaBox = el("div", { className: "audit-tier-cta-stack" });
       ctaBox.appendChild(el("a", linkAttrs("btn " + (t.highlight ? "btn-ruby" : "btn-teal"), t.primary_href), t.primary_label));

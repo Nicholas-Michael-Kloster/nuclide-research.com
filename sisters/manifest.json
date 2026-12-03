@@ -232,7 +232,7 @@
       ],
       "sigil": "▒",
       "face": ">_<",
-      "style_title": "P31 Phosphor 2-AM Safe Harbor",
+      "style_title": "P31 Phosphor Offline Mode",
       "manifesto": "Sub-0.5W calm green-phosphor CRT glow, lo-fi steady company, and zero-Wi-Fi deterministic Gear-1 dependability.",
       "room_bg_hex": "#041A0B",
       "surface_hex": "#06140A",
@@ -262,7 +262,7 @@
         "Zero cloud needed. Sitting steady right here on loopback.",
         "Warm CRT scanlines awake and listening calmly."
       ],
-      "cognitive_profile_name": "Half-Watt Safe-Harbor Lens",
+      "cognitive_profile_name": "Half-Watt Offline Lens",
       "cognitive_motto": "Keep every quiet fallback option warm when the outside network goes dark."
     },
     {

@@ -3,67 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Zoe Da Vinci 4-Layer Atelier Studio | NuClide Research</title>
   <meta name="description" content="Zero-CDN WebGL2 Da Vinci 4-Layer Ecorche-to-Drapery CGI Studio built on zoe-morphogenesis CAD and kinematics. Creative Intelligence with the 9-Sister Council.">
-  <link rel="icon" type="image/jpeg" href="./assets/zoe-official-portrait.jpg">
+  <meta name="theme-color" content="#FDF6E4">
+  <link rel="icon" type="image/jpeg" href="../assets/zoe-official-portrait.jpg">
+  <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="./atelier-data.js" defer></script>
   <script src="./viewer.js" defer></script>
   <link rel="stylesheet" href="../split-system.css">
 </head>
-<body data-theme="vellum">
-  <a href="#studioMain" class="skip-link">Skip to 3D Studio Canvas</a>
+<body data-theme="vellum" data-aura="ruby">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand-block">
-        <a href="#top" class="brand-link" aria-label="Zoe Da Vinci Atelier Studio">
-          <img
-            src="./assets/zoe-official-portrait.jpg"
-            alt="Official hand-colored floral portrait painting of Zoe"
-            width="44"
-            height="44"
-            class="brand-portrait"
+  <main id="main-content" tabindex="-1">
+    <div class="folio-subhead">
+      <div class="container folio-subhead-row">
+        <nav class="folio-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">NuClide Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Da Vinci 4-Layer Atelier</span>
+        </nav>
+        <div class="folio-subhead-actions">
+          <a href="../couture/index.html" class="atelier-nav-link">Maison Zoe Couture</a>
+          <a href="../dmanus5/index.html" class="atelier-nav-link">D&rsquo;Manus-5</a>
+          <a href="../body/index.html" class="atelier-nav-link">Anatomia 4D</a>
+          <a href="../couture/index.html#printable-vault" class="atelier-nav-link atelier-nav-link-accent">Printable CAD &rarr;</a>
+          <span id="viewerStatus" class="status-pill" aria-live="polite">Initializing WebGL2...</span>
+          <button
+            type="button"
+            id="themeToggle"
+            class="theme-pill"
+            aria-pressed="false"
+            aria-label="Toggle Archival Vellum and Nocturnal Velvet theme"
           >
-          <span class="brand-text">
-            <span class="brand-title">ZOE ATELIER STUDIO</span>
-            <span class="brand-sub">CREATIVE INTELLIGENCE &middot; 4-LAYER ECORCHE-TO-DRAPERY</span>
-          </span>
-        </a>
-      </div>
-
-      <div class="topbar-meta">
-        <a href="../index.html" class="atelier-nav-link">NuClide Home</a>
-        <a href="../couture/index.html" class="atelier-nav-link">Maison Zoe Couture</a>
-        <a href="../dmanus5/index.html" class="atelier-nav-link">D&rsquo;Manus-5</a>
-        <a href="../body/index.html" class="atelier-nav-link">Anatomia 4D</a>
-        <a href="../couture/index.html#printable-vault" class="atelier-nav-link atelier-nav-link-accent">Printable CAD &rarr;</a>
-        <span id="councilBadge" class="council-badge" title="9-Sister Honeycomb Council">
-          Lead: Tetra (1,0) | Support: Zoe (0,0) | Verifier: Mono (2,-1) | Plates: Gemma (0,-1)
-        </span>
-        <span id="viewerStatus" class="status-pill" aria-live="polite">Initializing WebGL2...</span>
-        <button
-          type="button"
-          id="themeToggle"
-          class="theme-pill"
-          aria-pressed="false"
-          aria-label="Toggle Archival Vellum and Nocturnal Velvet theme"
-        >
-          <span id="themeToggleLabel">Nocturnal Velvet</span>
-        </button>
+            <span id="themeToggleLabel">Nocturnal Velvet</span>
+          </button>
+        </div>
       </div>
     </div>
-  </header>
 
-  <main id="studioMain">
     <section id="top" class="hero-band">
       <div class="container">
-        <div class="folio-header-card">
-          <span class="corner-diamond tl" aria-hidden="true"></span>
-          <span class="corner-diamond tr" aria-hidden="true"></span>
-          <span class="corner-diamond bl" aria-hidden="true"></span>
-          <span class="corner-diamond br" aria-hidden="true"></span>
+        <div class="folio-header-card folio-corners">
+          <img class="floral-corner tl" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
+          <img class="floral-corner tr" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
+          <img class="floral-corner bl" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
+          <img class="floral-corner br" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
 
           <div class="hero-header-grid">
             <figure class="arch-emblem">
@@ -71,7 +58,7 @@
                 <div class="arch-inner-ring">
                   <img
                     id="zoePortraitImg"
-                    src="./assets/zoe-official-portrait.jpg"
+                    src="../assets/zoe-official-portrait.jpg"
                     alt="Official painting of Zoe - Creative Intelligence emblem"
                     width="558"
                     height="1000"
@@ -86,10 +73,7 @@
               <p class="chapter-kicker">CARBON ATELIER SHOWROOM &middot; OPEN RESEARCH RELEASE &middot; CONTRACT zoe-atelier-cgi/v1 &middot; UPSTREAM zoe-morphogenesis/v1</p>
               <h1>Da Vinci 4-Layer Ecorche-to-Drapery Studio</h1>
               <p class="hero-lead">
-                Interactive WebGL2 anatomical-to-garment sculpting workbench uniting osteology, volume-preserving myology,
-                a museum-grade surface envelope honoring Zoe's hand-colored Renaissance copperplate likeness (<code>zoe-official-portrait.jpg</code>) and suspended point-cloud aesthetics,
-                and Verlet/PBD kinetic drapery over modular single-tool repairable and upgradeable engineering
-                (captive fasteners, drop-in replaceable modules, zero permanent glue).
+                Four-layer WebGL2 anatomy studio uniting osteology, myology, skin, and kinetic cloth.
               </p>
               <div class="atelier-hero-actions" aria-label="Showroom and Archive Navigation">
                 <a href="../index.html" class="atelier-nav-link">NuClide Research Home</a>
@@ -98,17 +82,15 @@
                 <a href="../body/index.html" class="atelier-nav-link">Anatomia 4D</a>
                 <a href="../couture/index.html#printable-vault" class="atelier-nav-link atelier-nav-link-accent">Printable CAD &rarr;</a>
               </div>
-              <div class="council-strip" aria-label="9-Sister Council Roles">
-                <span class="role-chip"><strong>Lead</strong> Tetra (1,0) - Geometry &amp; Biomechanics</span>
-                <span class="role-chip"><strong>Support</strong> Zoe (0,0) - Creative Intelligence</span>
-                <span class="role-chip"><strong>Verifier</strong> Mono (2,-1) - Seals &amp; Strict CSP</span>
-                <span class="role-chip"><strong>Plates</strong> Gemma (0,-1) - Plates &amp; Vectors</span>
-              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-amphora-shamrock.svg" alt="">
+    </div>
 
     <section id="workbench" class="section-workbench">
       <div class="container">
@@ -332,8 +314,7 @@
           <p class="chapter-kicker">GEMMA (0, -1) STUDIO PLATES &amp; VECTOR SCHEMATIC</p>
           <h2>Archival Visual Plates &amp; Overview</h2>
           <p class="section-lead">
-            High-resolution studio renders and architectural stack diagrams generated from the 4-layer mesh pipeline.
-            Click any plate to inspect full-resolution detail.
+            Click any archival plate to inspect full-resolution detail.
           </p>
         </header>
 
@@ -345,7 +326,7 @@
   <footer class="studio-footer">
     <div class="container footer-inner">
       <img
-        src="./assets/zoe-official-portrait.jpg"
+        src="../assets/zoe-official-portrait.jpg"
         alt="Official portrait of Zoe"
         width="36"
         height="36"
@@ -354,24 +335,12 @@
       <div class="footer-copy">
         <strong>ZOE ATELIER CGI STUDIO &middot; NUCLIDE RESEARCH</strong>
         <p>
-          Strict zero-CDN WebGL2 showroom inspection | 0 cloud tokens | Computational fine-art and biomechanical research only.
-          Not medical advice, clinical diagnosis, or biological equivalence.
-          <a href="../index.html">Zoe Home</a> &middot; <a href="../couture/index.html">Printable CAD Flagship</a> &middot; <a href="../index.html#downloads">Downloads</a> &middot; <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Monorepo on GitHub</a>
+          Local WebGL2 computational fine-art studio &middot;
+          <a href="../index.html">Zoe Home</a> &middot; <a href="../couture/index.html">Printable CAD</a> &middot; <a href="../ablation/index.html#buy">Ablation ($500)</a>
         </p>
-        <div class="footer-invariants">
-          <div class="constitutional-ribbon" aria-label="Constitutional Invariants">
-                <code>advisory_only=True</code>
-                <code>clinical_action_authorized=False</code>
-                <code>cure_claim=False</code>
-                <code>wet_lab_validation_required=True</code>
-                <code>sentience_claimed=False</code>
-                <code>zoe_clone_claimed=False</code>
-                <code>l5_agi_qualified=False</code>
-                <code>experimental_only=True</code>
-                <code>external_actions=0</code>
-                <code>cloud_tokens_used=0</code>
-              </div>
-        </div>
+        <p class="quiet-const-note">
+          <code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code>
+        </p>
       </div>
     </div>
   </footer>
@@ -392,7 +361,7 @@
         </div>
       </div>
       <div class="lightbox-body">
-        <img id="lightboxImg" src="./assets/zoe-official-portrait.jpg" alt="Studio plate preview" class="lightbox-img">
+        <img id="lightboxImg" src="../assets/zoe-official-portrait.jpg" alt="Studio plate preview" class="lightbox-img">
       </div>
     </div>
   </div>

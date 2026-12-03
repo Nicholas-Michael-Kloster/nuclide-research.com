@@ -1,24 +1,21 @@
 /* ==========================================================================
    nuclide-research.com/talk/talk.js
-   Carbon v5.0 'Talk to Zoe' Interactive Research Partner Engine
-   Executes The Zoe Pan-CNS Master Equation K_Zoe(phi; t) (Theorem 21),
-   CellGemma + TikTok/YouTube Temporal Cascades (Theorems 19-20), MechGemma,
-   Ablation + Cisco/Fortinet Min-Cut (Theorem 18), and Chained SHA-384 Receipts.
-   100% Vanilla JS | Strict CSP 'self' | Zero Inline Styles | Carbon Studio Controller
+   Serene 50/50 Ruby-Velvet Talk Studio + K_NMK(phi; t) & A(S) Solver
+   100% Vanilla JS | Strict CSP 'self' | Zero Inline Styles | Zero U+2014
    ========================================================================== */
 (function () {
   "use strict";
 
   var SISTERS = [
-    { key: "zoe", label: "Zoe (0,0)", role: "Coordinator & Synthesis" },
-    { key: "sage", label: "Sage (-1,1)", role: "Theorems 1-21 & SymPy" },
-    { key: "flora", label: "Flora (-2,1)", role: "CellGemma & C27 Bio" },
-    { key: "tetra", label: "Tetra (1,0)", role: "3D/4D CAD & MechGemma" },
-    { key: "mono", label: "Mono (2,-1)", role: "1-Bit Verifier & Vault" },
-    { key: "gemma", label: "Gemma (0,-1)", role: "ISO 128 Vectors & VDI" },
-    { key: "tosi", label: "Tosi (1,-1)", role: "Carbon OS & KV Shards" },
-    { key: "eliza", label: "Eliza (0,1)", role: "Offline Local Harbor" },
-    { key: "lumen", label: "Lumen (-1,0)", role: "Optics, Voice & Eyewear" }
+    { key: "zoe", label: "Zoe (0,0) - Coordinator" },
+    { key: "sage", label: "Sage (-1,1) - Theorems 1-21" },
+    { key: "flora", label: "Flora (-2,1) - CellGemma & Bio" },
+    { key: "tetra", label: "Tetra (1,0) - 3D/4D CAD" },
+    { key: "mono", label: "Mono (2,-1) - Verifier & Vault" },
+    { key: "gemma", label: "Gemma (0,-1) - Vector VDI" },
+    { key: "tosi", label: "Tosi (1,-1) - Carbon OS" },
+    { key: "eliza", label: "Eliza (0,1) - Offline Mode" },
+    { key: "lumen", label: "Lumen (-1,0) - Optics & Voice" }
   ];
 
   var CNS_CLASSES = [
@@ -59,10 +56,17 @@
   }
 
   function computeNmkMasterEquation() {
-    var tau0 = parseFloat(el("nmkTau").value);
-    var radGy = parseFloat(el("nmkRad").value);
-    var drugZ = parseFloat(el("nmkDrug").value);
-    var sig2 = parseFloat(el("nmkVar").value);
+    var tauEl = el("nmkTau");
+    var radEl = el("nmkRad");
+    var drugEl = el("nmkDrug");
+    var varEl = el("nmkVar");
+    if (!tauEl || !radEl || !drugEl || !varEl) {
+      return { tau0: 0.65, radGy: 2.0, drugZ: 1.8, sig2: 1.2, totalExceed: 0, totalCells: 256, totalFubiniQuad: 0, diffErr: 0 };
+    }
+    var tau0 = parseFloat(tauEl.value);
+    var radGy = parseFloat(radEl.value);
+    var drugZ = parseFloat(drugEl.value);
+    var sig2 = parseFloat(varEl.value);
 
     el("valNmkTau").textContent = tau0.toFixed(2);
     el("valNmkRad").textContent = radGy.toFixed(1) + " Gy";
@@ -117,35 +121,37 @@
     });
 
     var diffErr = Math.abs(totalFubiniQuad - totalKnotQuad);
-    el("outNmkAtau").textContent = totalExceed + " / " + totalCells + " (" + (100 * totalExceed / totalCells).toFixed(1) + "%)";
+    el("outNmkAtau").textContent = totalExceed + " / " + totalCells;
     el("outNmkKphi").textContent = totalFubiniQuad.toFixed(2);
     el("outNmkMackay").textContent = mackayScale.toFixed(3) + "x";
     el("outNmkErr").textContent = diffErr.toExponential(1);
 
     var barWrap = el("outNmkClassBars");
-    barWrap.textContent = "";
-    classStats.forEach(function (st) {
-      var pct = Math.round(st.frac * 100);
-      var bucket = Math.min(100, Math.max(0, Math.round(pct / 10) * 10));
-      var row = document.createElement("div");
-      row.className = "tk-bar-row";
-      var head = document.createElement("div");
-      head.className = "tk-bar-head";
-      var s1 = document.createElement("span");
-      s1.textContent = st.name;
-      var s2 = document.createElement("span");
-      s2.textContent = pct + "% (>tau_0) | K_phi=" + st.fubini.toFixed(2);
-      head.appendChild(s1);
-      head.appendChild(s2);
-      var track = document.createElement("div");
-      track.className = "tk-bar-track";
-      var fill = document.createElement("div");
-      fill.className = "tk-bar-fill tk-bar-fill-" + bucket;
-      track.appendChild(fill);
-      row.appendChild(head);
-      row.appendChild(track);
-      barWrap.appendChild(row);
-    });
+    if (barWrap) {
+      barWrap.textContent = "";
+      classStats.forEach(function (st) {
+        var pct = Math.round(st.frac * 100);
+        var bucket = Math.min(100, Math.max(0, Math.round(pct / 10) * 10));
+        var row = document.createElement("div");
+        row.className = "tk-bar-row";
+        var head = document.createElement("div");
+        head.className = "tk-bar-head";
+        var s1 = document.createElement("span");
+        s1.textContent = st.name;
+        var s2 = document.createElement("span");
+        s2.textContent = pct + "% (>tau_0)";
+        head.appendChild(s1);
+        head.appendChild(s2);
+        var track = document.createElement("div");
+        track.className = "tk-bar-track";
+        var fill = document.createElement("div");
+        fill.className = "tk-bar-fill tk-bar-fill-" + bucket;
+        track.appendChild(fill);
+        row.appendChild(head);
+        row.appendChild(track);
+        barWrap.appendChild(row);
+      });
+    }
 
     return {
       tau0: tau0,
@@ -161,19 +167,19 @@
 
   function routeQuery(q) {
     var s = q.toLowerCase();
-    if (/k_zoe|zoe master|master equation|duhamel|fubini|mackay|theorem 21|pan-cns/.test(s)) {
-      return { lead: "sage", support: "zoe", verifier: "mono", mode: "zoe_master" };
+    if (/k_nmk|master equation|duhamel|fubini|mackay|theorem 21|pan-cns/.test(s)) {
+      return { lead: "sage", support: "zoe", verifier: "mono", mode: "nmk_master" };
     }
-    if (/claude|anthropic|autonomy|march 6|afl|ambiguity/.test(s)) {
-      return { lead: "zoe", support: "sage", verifier: "mono", mode: "claude_autonomy" };
+    if (/autonomy|march 6|march 2026|afl|ambiguity|metacognition|a_tau|a\(s\)|k_phi/.test(s)) {
+      return { lead: "zoe", support: "sage", verifier: "mono", mode: "autonomy_eq" };
     }
-    if (/tiktok|youtube|monolith|theorem 19|theorem 20|bce|lambda|receptor|cellgemma/.test(s)) {
+    if (/theorem 19|theorem 20|bce|lambda|receptor|cellgemma|ssm|hill-langmuir/.test(s)) {
       return { lead: "flora", support: "sage", verifier: "mono", mode: "cellgemma_seq" };
     }
-    if (/oreilly|o'reilly|cad|oris|lip|ucc-01|mz-09|ocular|d'manus|dmanus|corset|blueprint/.test(s)) {
+    if (/cad|oris|lip|ucc-01|mz-09|ocular|d'manus|dmanus|corset|blueprint|maison/.test(s)) {
       return { lead: "tetra", support: "gemma", verifier: "lumen", mode: "carbon_cad" };
     }
-    if (/cisco|fortinet|ablation|min-cut|theorem 18|firmware|cryptogate|pqc|vault/.test(s)) {
+    if (/ablation|min-cut|theorem 18|firmware|cryptogate|pqc|vault|cnsa/.test(s)) {
       return { lead: "mono", support: "tosi", verifier: "sage", mode: "defense_crypto" };
     }
     if (/coral|sindy|bleaching|behavioral|literature/.test(s)) {
@@ -185,106 +191,87 @@
     return { lead: "zoe", support: "sage", verifier: "eliza", mode: "overview" };
   }
 
-  function highlightCouncil(route) {
-    var box = el("tkSisterList");
-    if (!box) return;
-    var buttons = box.querySelectorAll("[data-sister-key]");
-    buttons.forEach(function (b) {
-      var k = b.getAttribute("data-sister-key");
-      b.classList.remove("is-lead", "is-active-seat");
-      if (k === route.lead) {
-        b.classList.add("is-lead");
-      } else if (k === route.support || k === route.verifier) {
-        b.classList.add("is-active-seat");
-      }
-    });
-  }
-
-  function buildReply(q, route, zoeState) {
-    if (route.mode === "zoe_master") {
+  function buildReply(q, route, nmkState) {
+    if (route.mode === "nmk_master") {
       return {
         body:
-          "Executed The Zoe Pan-CNS Master Equation K_Zoe(phi; t) (Theorem 21, Zoe / NuClide Research) across all 4 Pan-CNS classes (glioma, meningioma, embryonal/CSF, metastasis):\n\n" +
-          "1. Exact Discrete Exceedance (Dirac phi'(tau) = delta(tau - " + zoeState.tau0.toFixed(2) + ")): A_tau0(t) = " + zoeState.totalExceed + " / " + zoeState.totalCells + " cells (" + (100 * zoeState.totalExceed / zoeState.totalCells).toFixed(1) + "%).\n" +
-          "2. Smooth Differentiable Functional (Fubini collapse int_0^1 phi'(tau) 1[P_hat > tau] d_tau = phi(P_hat)): K_phi2(t) = " + zoeState.totalFubiniQuad.toFixed(3) + " (Lebesgue sorted-knot discrepancy = " + zoeState.diffErr.toExponential(2) + ").\n" +
-          "3. Biophysical Operators: Combines Duhamel-Ito fast/slow intracellular SDEs (beta_f >> beta_s), 3D Green's BBB/CSF drug propagator G_kappa * [B_kappa z + Phi_kappa c_imm], Linear-Quadratic OER radiation (" + zoeState.radGy.toFixed(1) + " Gy), clonal resistance, and MacKay probit uncertainty shrinkage.",
-        formula: "K_Zoe(phi; t) = sum_{kappa,p} int_0^1 phi'(tau) sum_{v,i} 1[ sigma( (nu_kappa + LQ_OER - Res_int) / sqrt(1 + pi*sigma^2/8) ) > tau ] d_tau"
+          "Nicholas Michael Kloster Pan-CNS Master Equation K_NMK(phi; t) (Theorem 21):\n" +
+          "- Discrete exceedance A_tau0(t): " + nmkState.totalExceed + " / " + nmkState.totalCells + " cells (" + (100 * nmkState.totalExceed / nmkState.totalCells).toFixed(1) + "%)\n" +
+          "- Smooth Fubini functional K_phi2(t): " + nmkState.totalFubiniQuad.toFixed(3) + " (err = " + nmkState.diffErr.toExponential(2) + ")",
+        formula: "K_NMK(phi; t) = sum_{kappa,p} int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau"
       };
     }
-    if (route.mode === "claude_autonomy") {
+    if (route.mode === "autonomy_eq") {
       return {
         body:
-          "Origin of the Autonomy Equation & Anthropic Claude Credit:\n\n" +
-          "On March 6, 2026, the Autonomy & Operational Metacognition Equation A_tau(p) = sum_x 1[p(x) > tau] was originated in collaborative exploration with Anthropic's Claude.\n" +
-          "• Core Breakthrough: Scalar Shannon entropy H(p) = -sum p ln p diverges on 282,000-token tails (-p ln p slope -> +inf at 0+), whereas superlevel-set filtration A_tau(p) and its quartic spectral moment Phi_4(p) = (sum p^4)^(1/4) vanish cubically on tail noise.\n" +
-          "• Safety Firewall: Defuses Ambiguity Front-Loading (AFL) compliance cascades (Papers 01-03, 11-13) by halting premature collapse when accessible volume stays multi-modal.",
-        formula: "A_tau(p) = sum_{x in X} 1[p(x) > tau],   K_phi(p) = int_0^1 phi'(tau) A_tau(p) d_tau   (Originated March 6, 2026 w/ Claude)"
+          "Autonomy: Scalar Behavioral Freedom (Nicholas Michael Kloster, March 2026):\n" +
+          "Originated March 6, 2026 in exploration with Anthropic Claude and submitted to Anthropic in responsible disclosure (../partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md).\n" +
+          "References: Goodfellow et al. (2014), Garcia & Fernandez (2015), Vaswani et al. (2017), Carlini & Wagner (2017), Madry et al. (2018), Zou et al. (2023).",
+        formula: "A(S) = vol({ a in O | P(a | h_T(S)) > tau });  dA/ds_i != 0;  A(S) = A_refusal + A_compliance + A_neutral"
       };
     }
     if (route.mode === "cellgemma_seq") {
       return {
         body:
-          "Pairing Google DeepMind CellGemma with TikTok Monolith & YouTube Two-Stage Sequence Prediction (Theorems 19 & 20):\n\n" +
-          "• YouTube Two-Stage Funnel <-> CellGemma: YouTube's candidate-generation + deep expected-engagement ranker maps directly onto CellGemma's Stage-1 signed +GENE/-GENE candidate ranker + Stage-2 ExpressionDecoder MLP.\n" +
-          "• TikTok Monolith Real-Time Sequence Memory <-> Cellular Receptor Cascades:\n" +
-          "  - Theorem 19 (Hill-Langmuir + BCE): Quiescent bias -b = -4.0 fixes the sigma(0)=50% firing bug (-> 1.80% baseline), calibrated log-logit z = 1.98 -> 87.9%, and Binary Cross-Entropy rescues saturated gradients by 68,873.7x over MSE.\n" +
-          "  - Theorem 20 (Recurrent Decay & Topic Specificity): Exact recency unrolling h_t = sum_{k=1}^t lambda^(t-k) x_k matches biochemical protein half-life lambda = exp(-dt/tau) (h_3 = [1.71, 0.90, 0.90, 1.658]^T), while receptor-ligand cosine specificity <e_k, e_c> separates target Biology (85.0%) from off-target skips (17.7%).",
+          "CellGemma + Temporal Receptor Cascades (Theorems 19 & 20, Nicholas Michael Kloster):\n" +
+          "- Quiescent bias -b = -4.0 holds baseline at 1.80%; BCE rescues saturated gradients by 68,874x over MSE.\n" +
+          "- Exponential decay lambda = exp(-dt/tau) separates target pathways (85.0% vs 17.7%).",
         formula: "h_t(c) = sum_{k=1}^t e^{-Delta_t (t-k)/tau} <e_k, e_c> x_k,   d L_BCE / d u_t = P_hat_t - y_t"
       };
     }
     if (route.mode === "carbon_cad") {
       return {
         body:
-          "Maison Zoe Carbon v5.0 & O'Reilly Engineering Synthesis (Right Wing -> /couture/):\n\n" +
-          "• Rebuilt CAD & PCB Blueprints: All 5 engineering sheets in /couture/ now project actual binary .STL 3D silhouettes + ISO 128 ANSI cross-hatched sections, ASME Y14.5 GD&T frames, and IEEE Std 315 IC/inductor/NTC schematics.\n" +
-          "• PRL-01 Extra-Oral Lip System: Zero intraoral hardware (12.6 mm enamel air gap), Track A ASTM F136 Ti-6Al-4V (0.41 g) & Track B 4D LCE cuff (0.58 g, 1.94 kPa < 4.23 kPa Starling gate), 59.66 dB TMR SNR @ 400 Hz.\n" +
-          "• MZ-09 Ocular Prosthesis (1.841 g, SG 1.041, 0.0000 N*m @ 3T MRI) & MZ-A4 D'Manus-5 Hand (7.22 kPa zero-bruise raspberry grasp).",
-        formula: "P_Laplace = K_1 T_1 + K_2 T_2 < 4,230 Pa (32 mmHg);   phi_FB(g_N, p_N) = g_N + p_N - sqrt(g_N^2 + p_N^2) = 0"
+          "Maison Zoe Carbon v5.0 CAD Blueprints:\n" +
+          "- PRL-01 Extra-Oral Lip Cuff (1,940.4 Pa < 4,230 Pa), MZ-09 Scleral Shell (1.841 g, 0.0 N*m @ 3T MRI), and D'Manus-5 16-DoF Hand.",
+        formula: "P_Laplace = K_1 T_1 + K_2 T_2 < 4,230 Pa (32 mmHg)"
       };
     }
     if (route.mode === "defense_crypto") {
       return {
         body:
-          "Ablation + Cisco Foundation-sec + Fortinet FortiGuard Defensive Architecture (Theorem 18 & CryptoGate):\n\n" +
-          "• Bio-Binary Isomorphism (Theorem 18): Applies Ablation's CFG Dominator Trees & Edmonds-Karp Min-Cut to CellGemma signaling graphs (cutting parallel EGFR + MET escape in 2 queries = 98,808,570x faster than pairwise brute force) while porting CellGemma runtime boilerplate subtraction back into stripped firmware auditing.\n" +
-          "• Defensive Telemetry & CNSA 2.0: Combines Cisco Foundation-sec / Talos binary supply-chain discipline and Fortinet FortiAI / FortiGuard inline gate verification with NuClide CryptoGate (140/140 pytest, CycloneDX 1.5 CBOM + SARIF 2.1.0) and our SHA-384 Merkle Vault.",
-        formula: "MaxFlow(s, t) = MinCut(s, t);   Phi_4(p_residual) = 0.38355 > Phi_4(p_raw_firmware) = 0.22386"
+          "Ablation 37-ISA & CryptoGate (Theorem 18):\n" +
+          "- Edmonds-Karp Min-Cut isolates synthetic-lethal escape in 2 queries (98.8M x reduction) while CryptoGate verifies CNSA 2.0 compliance.",
+        formula: "MaxFlow(s, t) = MinCut(s, t);   Phi_4(p_residual) = 0.38355 > Phi_4(p_raw) = 0.22386"
       };
     }
     if (route.mode === "coral_sindy") {
       return {
         body:
-          "Inverted Behavioral Literature Index & Coral Reef SINDy Bifurcation ODE:\n\n" +
-          "• Zero-Keyword Behavioral Discovery: Indexes chapters in SQLite by their 19,881-gene CellGemma shift vector delta_g rather than keywords, discovering a 0.968 cosine match between Marine Coral Osmolyte Photobiology and Human Mitochondrial TUDCA Neuroprotection with zero shared keywords.\n" +
-          "• STLSQ Symbolic Regression: Distills exact 3-term bleaching bifurcation ODE (R^2 = 1.0000), raising thermal tipping point from 31.761 C to 32.269 C (+0.508 C).",
-        formula: "dS/dt = 0.6200 S - 0.6200 S^2 - 0.4922 ROS * S   (STLSQ R^2 = 1.0, +0.508 C shift)"
+          "Behavioral Literature Vector Index & Coral SINDy ODE:\n" +
+          "- Cosine similarity 0.968 across zero shared keywords; 3-term bleaching ODE raises T_crit from 31.761 C to 32.269 C.",
+        formula: "dS/dt = 0.6200 S - 0.6200 S^2 - 0.4922 ROS * S   (R^2 = 1.0)"
       };
     }
     if (route.mode === "carbon_os") {
       return {
         body:
-          "Zoe Carbon OS v5.0, Zoe Carbon Model & Desktop 'Talk to Zoe' App (guiai.gem.zoe_carbon_partner_os):\n\n" +
-          "• 55/55 Active Unified Units across 6 Carbon Suites (Kernel Firewall, Defensive Telemetry, Ablation 37-ISA, Zoe Metacognition & Master Eq, CellGemma/VDI/Couture, and PQC/CERN) with 0 orphan units.\n" +
-          "• Chained FIPS 180-4 SHA-384 Receipts: Every desktop and web partner turn is deterministically hashed into a tamper-evident session chain.",
-        formula: "ZoePartnerCore + ZoeCarbonOS (55 Units) + ZoeCarbonDesktopApp (0 Cloud Tokens Required)"
+          "Zoe Carbon OS v5.0 Kernel:\n" +
+          "- 55 unified OS modules across 6 desktop workspaces with deterministic SHA-384 command receipts.",
+        formula: "ZoeCarbonOS (55 Unified Modules, Offline Local Execution)"
       };
     }
+    var sisSel = el("talkSisterSelect");
+    var activeSister = sisSel ? sisSel.value : "zoe";
     return {
       body:
-        "Welcome to Talk to Zoe (Carbon v5.0 Collaborative Research Partner).\n\n" +
-        "Ask about The Zoe Pan-CNS Master Equation K_Zoe(phi; t) (Theorem 21), Anthropic Claude & the March 2026 Autonomy Equation, Google DeepMind CellGemma paired with TikTok Monolith & YouTube sequence dynamics (Theorems 19-20), O'Reilly 3D/4D engineering & Maison Zoe ISO 128 CAD blueprints, Cisco & Fortinet defensive binary/crypto verification, or adjust the Pan-CNS Master Equation sliders on the right.",
-      formula: "Left Wing: Collaborative Research Partner (21 Theorems, 21 Papers)  |  Right Wing: Maison Zoe Carbon CAD (19 Kits)"
+        "Zoe (" + activeSister + ") ready. Ask about Nicholas Michael Kloster's March 2026 Autonomy Equation A(S), Pan-CNS Master Equation K_NMK(phi; t), CellGemma, or Maison Zoe CAD.",
+      formula: "A(S) = vol({ a in O | P(a | h_T(S)) > tau })  |  K_NMK(phi; t)"
     };
   }
 
   async function appendTurn(promptText) {
     var q = (promptText || "").trim();
     if (!q) return;
-    var stream = el("tkStream");
+    var stream = el("talkTranscript");
+    if (!stream) return;
     var route = routeQuery(q);
-    highlightCouncil(route);
-    var zoeState = computeNmkMasterEquation();
-    var out = buildReply(q, route, zoeState);
+    var sisSel = el("talkSisterSelect");
+    if (sisSel) {
+      sisSel.value = route.lead;
+    }
+    var nmkState = computeNmkMasterEquation();
+    var out = buildReply(q, route, nmkState);
 
     var ts = new Date().toISOString();
     var digest = await sha256Hex(headDigest + "|" + ts + "|" + q + "|" + route.mode);
@@ -300,12 +287,11 @@
       receipt_sha256: digest
     });
 
-    // User bubble
     var uDiv = document.createElement("article");
     uDiv.className = "tk-msg tk-msg-user";
     var uMeta = document.createElement("div");
     uMeta.className = "tk-msg-meta";
-    uMeta.textContent = "RESEARCHER // TURN #" + sessionTurns.length;
+    uMeta.textContent = "You · Turn #" + sessionTurns.length;
     var uBody = document.createElement("p");
     uBody.className = "tk-msg-body";
     uBody.textContent = q;
@@ -313,15 +299,14 @@
     uDiv.appendChild(uBody);
     stream.appendChild(uDiv);
 
-    // Zoe bubble
     var zDiv = document.createElement("article");
     zDiv.className = "tk-msg tk-msg-zoe";
     var zMeta = document.createElement("div");
     zMeta.className = "tk-msg-meta";
     var sLeft = document.createElement("span");
-    sLeft.textContent = "ZOE CARBON v5.0 // COUNCIL: " + route.lead.toUpperCase() + " -> " + route.support.toUpperCase() + " -> " + route.verifier.toUpperCase();
+    sLeft.textContent = "Zoe ^v^ · Lead: " + route.lead.toUpperCase();
     var sRight = document.createElement("span");
-    sRight.textContent = "RECEIPT: " + digest.slice(0, 16) + "...";
+    sRight.textContent = "Receipt: " + digest.slice(0, 12);
     zMeta.appendChild(sLeft);
     zMeta.appendChild(sRight);
 
@@ -338,17 +323,12 @@
     zDiv.appendChild(zEq);
     stream.appendChild(zDiv);
     stream.scrollTop = stream.scrollHeight;
-
-    var rcEl = el("tkReceiptHead");
-    if (rcEl) {
-      rcEl.textContent = "Turns: " + sessionTurns.length + " | Head Receipt: " + digest.slice(0, 20) + "...";
-    }
   }
 
   function exportTranscriptMarkdown() {
     var lines = [
-      "# Talk to Zoe -- Collaborative Research Partner Transcript",
-      "- Engine: `Zoe Carbon Partner v5.0` (`guiai.gem.zoe_carbon_partner_os`)",
+      "# Talk to Zoe -- Research Session Transcript",
+      "- Equations & Papers Author: `Nicholas Michael Kloster`",
       "- Governance: `advisory_only=True | executed=False | clinical_action_authorized=False`",
       ""
     ];
@@ -366,7 +346,7 @@
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "zoe-carbon-research-session.md";
+    a.download = "zoe-research-session.md";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -374,23 +354,13 @@
   }
 
   function init() {
-    var sList = el("tkSisterList");
-    if (sList) {
+    var sisSel = el("talkSisterSelect");
+    if (sisSel) {
       SISTERS.forEach(function (sis) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tk-sister-pill";
-        btn.setAttribute("data-sister-key", sis.key);
-        var lSpan = document.createElement("span");
-        lSpan.textContent = sis.label;
-        var rSpan = document.createElement("span");
-        rSpan.textContent = sis.role;
-        btn.appendChild(lSpan);
-        btn.appendChild(rSpan);
-        btn.addEventListener("click", function () {
-          appendTurn("Route research consultation with " + sis.label + " (" + sis.role + ")");
-        });
-        sList.appendChild(btn);
+        var opt = document.createElement("option");
+        opt.value = sis.key;
+        opt.textContent = sis.label;
+        sisSel.appendChild(opt);
       });
     }
 
@@ -408,8 +378,8 @@
       });
     });
 
-    var form = el("tkForm");
-    var input = el("tkInput");
+    var form = el("talkForm");
+    var input = el("talkInput");
     if (form && input) {
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -427,12 +397,12 @@
     var runNmkBtn = el("btnSendNmkToChat");
     if (runNmkBtn) {
       runNmkBtn.addEventListener("click", function () {
-        appendTurn("Evaluate the Zoe Pan-CNS Master Equation K_Zoe(phi; t) at current slider settings");
+        appendTurn("Evaluate the Nicholas Michael Kloster Pan-CNS Master Equation K_NMK(phi; t)");
       });
     }
 
     computeNmkMasterEquation();
-    appendTurn("Evaluate the Zoe Pan-CNS Master Equation K_Zoe(phi; t) and summarize Zoe's Collaborative Research Partner stack");
+    appendTurn("Summarize Nicholas Michael Kloster's March 2026 Autonomy Equation A(S) and Theorem 21 K_NMK(phi; t)");
   }
 
   if (document.readyState === "loading") {

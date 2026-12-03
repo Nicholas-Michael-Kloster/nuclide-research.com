@@ -120,4 +120,28 @@
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
+  <url>
+    <loc>https://nuclide-research.com/partner/downloads/18-zoe-research-universe.pdf</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.91</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/partner/downloads/05-accessible-volume-beyond-next-token.pdf</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/partner/downloads/ZOE-INFORMATION-GEOMETRY-AND-PHASE-TRANSITIONS.pdf</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.91</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
 </urlset>

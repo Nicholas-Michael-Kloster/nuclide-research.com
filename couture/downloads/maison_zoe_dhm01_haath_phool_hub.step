@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
-FILE_DESCRIPTION(('Maison Zoe Carbon v5.0 Printable & Assistive CAD - Maison Zoe DHM-01 Dorsal Hand Hub (Haath Phool / 14G Dermal) & 5-Freq 4D Self-Sizing Rings','100% Free Open Release (advisory_only=True, non-clinical)'),'2;1');
-FILE_NAME('maison_zoe_dhm01_haath_phool_hub.step','2026-12-03T07:43:15',('Nicholas Michael Kloster'),('NuClide Research / Maison Zoe'),'Maison Zoe Carbon CAD Engine v5.0','ISO 10303-21 AP214','Open Free Release');
+FILE_DESCRIPTION(('Maison Zoe Carbon v5.0 Printable & Assistive CAD - Maison Zoe DHM-01 Dorsal Hand Hub (Haath Phool / 14G Dermal) & 5-Freq 4D Self-Sizing Rings','Open Research Release (advisory_only=True, non-clinical)'),'2;1');
+FILE_NAME('maison_zoe_dhm01_haath_phool_hub.step','2026-12-03T07:43:15',('Zoe / NuClide Research'),('NuClide Research / Maison Zoe'),'Maison Zoe Carbon CAD Engine v5.0','ISO 10303-21 AP214','Open Research Release');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;
@@ -10,7 +10,7 @@ DATA;
 #3=PRODUCT_CONTEXT('',#1,'mechanical');
 #4=PRODUCT('DHM-01-HAATH-PHOOL','Maison Zoe DHM-01 Dorsal Hand Hub (Haath Phool / 14G Dermal) & 5-Freq 4D Self-Sizing Rings','u-LPBF Ti-6Al-4V ELI + 18k Gold PVD + 4D Micro-DLP LCE Ring Sleeves (Tg = 33 C) + 4-Sector 4D MAE',(#3));
 #5=PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
-#6=PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE('Rev_5.0','100% Free Open CAD',#4,.MADE.);
+#6=PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE('Rev_5.0','Open Research CAD',#4,.MADE.);
 #7=PRODUCT_DEFINITION('design','u-LPBF Ti-6Al-4V ELI + 18k Gold PVD + 4D Micro-DLP LCE Ring Sleeves (Tg = 33 C) + 4-Sector 4D MAE',#6,#5);
 #8=PRODUCT_DEFINITION_SHAPE('','Maison Zoe DHM-01 Dorsal Hand Hub (Haath Phool / 14G Dermal) & 5-Freq 4D Self-Sizing Rings',#7);
 #9=(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));

@@ -192,7 +192,7 @@
   <rect x="904" y="474" width="356" height="356" fill="#FAF8F6" stroke="#111215" stroke-width="0.9"/>
   <text x="918" y="498" class="f-sec">CELLGEMMA OCULAR REGENERATIVE BRIDGE</text>
   <line x1="918" y1="506" x2="1244" y2="506" stroke="#D1D5DB"/>
-  <text x="918" y="530" class="f-note">Paired on Left Wing (/partner/) with in-silico</text>
+  <text x="918" y="530" class="f-note">Paired with Partner Workbench (/partner/)</text>
   <text x="918" y="550" class="f-note">retinal Muller glia (+ASCL1 +OTX2 +CRX -GFAP)</text>
   <text x="918" y="570" class="f-note">and corneal keratocyte (+KERA +LUM -ACTA2)</text>
   <text x="918" y="590" class="f-note">low-shear PTFE mechanotransduction screens.</text>

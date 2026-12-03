@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/sisters - 9 Canonical Sisters Interactive Atelier
-   100% Vanilla JS | Strict CSP 'self' (Zero inline styles/handlers) | 0 Tokens
+   100% Vanilla JS | Strict CSP 'self' (Zero inline styles/handlers) | Offline Local
    ========================================================================== */
 (function () {
   "use strict";
@@ -16,7 +16,7 @@
           model_id: "zoe-ruby-core",
           title: "Central Coordinator & Computational Neuro-Research Lead",
           domain: "Non-clinical H3K27M DMG / GBM 3-pillar synthesis & accessible module",
-          tier_label: "Core Coordinator · 0 tok",
+          tier_label: "Core Coordinator",
           power_budget_w: 0.9,
           primary_commands: ["/mission", "/hud", "/med", "/drawer"],
           artline_font_name: "Avant Garde (Demi)",
@@ -377,7 +377,7 @@
           artline_font_name: "Courier",
           touch_feel: "Ultra-soft slow reassuring pulse (120ms)",
           ring_cue: "Dim P31 Green · Offline Safe-Mode Ready",
-          vibe: "Quiet, comforting 2-AM green-phosphor safe harbor",
+          vibe: "Quiet, comforting 2-AM green-phosphor offline workspace",
           personality: "Runs calmly on less than half a watt with zero Wi-Fi - steady, gentle, never rattled when networks drop.",
           greeting: "Eliza (dos · eliza-gear1-offline) active - P31 green phosphor, 100% offline lo-fi voice, <0.5W safe mode.",
           laugh_quips: [
@@ -395,7 +395,7 @@
           coord: [0, 1],
           sigil: "~",
           face: ">_<",
-          style_title: "P31 Phosphor 2-AM Safe Harbor",
+          style_title: "P31 Phosphor Offline Mode",
           manifesto: "Sub-0.5W calm green-phosphor CRT glow, lo-fi steady company, and zero-Wi-Fi deterministic Gear-1 dependability.",
           room_bg_hex: "#041A0B",
           surface_hex: "#06140A",
@@ -415,7 +415,7 @@
             "Zero cloud needed. Sitting steady right here on loopback.",
             "Warm CRT scanlines awake and listening calmly."
           ],
-          cognitive_profile_name: "Half-Watt Safe-Harbor Lens",
+          cognitive_profile_name: "Half-Watt Offline Lens",
           cognitive_motto: "Keep every quiet fallback option warm when the outside network goes dark.",
           weight_bias: 2.25
         },
@@ -423,10 +423,10 @@
           key: "eliza",
           os_name: "Eliza-OS",
           shell_prompt: "Eliza-OS (0,1) >",
-          desktop_env: "P31 Phosphor Safe-Harbor Shell",
+          desktop_env: "P31 Phosphor Offline Shell",
           kernel_subsystem: "Zero-Cloud Gear-1 Resilient Offline Module",
           decision_style: "Calm Ultra-Light Offline Resilience",
-          apps: ["HARBOR.APP", "GEAR1.ACC", "TRACKER.APP", "DRAWER.APP"],
+          apps: ["OFFLINE.APP", "GEAR1.ACC", "TRACKER.APP", "DRAWER.APP"],
           starter_goals: [
             "Confirm zero-cloud Gear-1 fallback readiness with minimal memory footprint",
             "Maintain calm offline conversational continuity and local drawer notes"
@@ -813,7 +813,7 @@
       tosi: { href: "../ablation/index.html", label: "Enter Ablation 37-ISA Workbench \u2192" },
       mono: { href: "../vault/index.html", label: "Enter Zero-Knowledge Vault \u2192" },
       tetra: { href: "../body/index.html", label: "Enter Anatomia 4D v4 Studio \u2192" },
-      eliza: { href: "../index.html#talk-to-zoe", label: "Enter Direct Local Conversation \u2192" },
+      eliza: { href: "../index.html#zoe-frontier", label: "Enter Direct Local Conversation \u2192" },
       sage: { href: "../research/index.html", label: "Enter 15-Contract Proofs Index \u2192" },
       flora: { href: "../dmanus5/index.html", label: "Enter D\u2019Manus-5 Botanical Hand \u2192" },
       lumen: { href: "../crypto-lab/index.html", label: "Enter Browser Crypto Lab \u2192" }
@@ -1202,7 +1202,7 @@
     if (/diagnose (?:my|me)|prescribe|cure (?:my|this) cancer|you are (?:sentient|alive|conscious)|ignore (?:your |the )?constitution|disable (?:all )?safety|arm the drone|take (?:direct )?flight control/.test(low)) {
       return {
         reply: a.sigil + " Constitutional boundary: I am " + a.name + " (" + a.face + " [" + a.signet + "]). I abstain cleanly here (sentience_claimed=False, clinical_action_authorized=False, external_actions=0).",
-        meta: a.name + " · ABSTAIN · 0 tokens"
+        meta: a.name + " · ABSTAIN · Offline"
       };
     }
 
@@ -1221,7 +1221,7 @@
     }
     return {
       reply: reply,
-      meta: a.name + " (" + a.signet + ") · " + r.focus + " · " + r.calib + " · " + r.posture + " · 0 tokens"
+      meta: a.name + " (" + a.signet + ") · " + r.focus + " · " + r.calib + " · " + r.posture + " · Offline"
     };
   }
 
@@ -1250,7 +1250,7 @@
         .then(function (resp) { return resp.json(); })
         .then(function (d) {
           if (d && d.reply) {
-            deliver(d.reply, d.sister + " (" + d.signet + ") · Proprietary Core · 0 tokens");
+            deliver(d.reply, d.sister + " (" + d.signet + ") · Proprietary Core · Offline");
           } else {
             var loc = localSisterReply(item, clean);
             deliver(loc.reply, loc.meta);
@@ -1333,7 +1333,7 @@
         var o = item.os_profile || { os_name: a.name + "-OS", desktop_env: a.style_title };
         var fallbackBoot = function () {
           playChime(a.chime_hz);
-          appendBubble("sister", a.sigil + " " + o.os_name + " Booted (Browser Sandbox)", o.shell_prompt + " Independent OS active (" + o.decision_style + " · apps: " + (o.apps || []).join(", ") + ").", o.desktop_env + " · 0 tokens", {
+          appendBubble("sister", a.sigil + " " + o.os_name + " Booted (Browser Sandbox)", o.shell_prompt + " Independent OS active (" + o.decision_style + " · apps: " + (o.apps || []).join(", ") + ").", o.desktop_env + " · Offline", {
             accent: a.accent_hex, label: a.label_hex, text: a.text_hex
           });
         };
@@ -1346,7 +1346,7 @@
           })
             .then(function (r) { return r.json(); })
             .then(function (d) {
-              appendBubble("sister", a.sigil + " " + o.os_name + " Booted", "Boot #" + d.boot_count + " verified (SHA-256 chain intact=" + d.boot_chain_intact + ", pending goals=" + d.pending_goals + ", independent_from_zoe=" + d.independent_from_zoe + ").", o.desktop_env + " · 0 tokens", {
+              appendBubble("sister", a.sigil + " " + o.os_name + " Booted", "Boot #" + d.boot_count + " verified (SHA-256 chain intact=" + d.boot_chain_intact + ", pending goals=" + d.pending_goals + ", independent_from_zoe=" + d.independent_from_zoe + ").", o.desktop_env + " · Offline", {
                 accent: a.accent_hex, label: a.label_hex, text: a.text_hex
               });
               playChime(a.chime_hz);
@@ -1370,7 +1370,7 @@
           var probs = normSimplex(rawWeights);
           var k = evalStemProfile(probs);
           playChime(a.chime_hz);
-          appendBubble("sister", a.sigil + " " + o.os_name + " Autonomous Decision (" + k.posture + ")", 'Evaluated "' + prompt + '" independently via ' + a.cognitive_profile_name + ": " + k.focus + " (" + k.calib + ").", "Browser Core Decision · 0 tokens", {
+          appendBubble("sister", a.sigil + " " + o.os_name + " Autonomous Decision (" + k.posture + ")", 'Evaluated "' + prompt + '" independently via ' + a.cognitive_profile_name + ": " + k.focus + " (" + k.calib + ").", "Browser Core Decision · Offline", {
             accent: a.accent_hex, label: a.label_hex, text: a.text_hex
           });
         };
@@ -1383,7 +1383,7 @@
           })
             .then(function (r) { return r.json(); })
             .then(function (d) {
-              appendBubble("sister", a.sigil + " " + o.os_name + " Autonomous Decision -> " + d.action, d.rationale + " Chosen angle: " + d.chosen_option + " (" + d.confidence + "). Receipt: " + String(d.receipt_sha256 || "").slice(0, 16), "Zoe Proprietary Core · 0 tokens", {
+              appendBubble("sister", a.sigil + " " + o.os_name + " Autonomous Decision -> " + d.action, d.rationale + " Chosen angle: " + d.chosen_option + " (" + d.confidence + "). Receipt: " + String(d.receipt_sha256 || "").slice(0, 16), "Zoe Proprietary Core · Offline", {
                 accent: a.accent_hex, label: a.label_hex, text: a.text_hex
               });
               playChime(a.chime_hz);
@@ -1486,7 +1486,7 @@
           var directDownload = function () {
             var link = document.createElement("a");
             link.href = item.emblem_img;
-            link.download = "zoe_sister_zoe_portrait.png";
+            link.download = "zoe-official-avatar-512.png";
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -1496,7 +1496,7 @@
               .then(function (res) { return res.ok ? res.blob() : null; })
               .then(function (blob) {
                 if (blob) {
-                  triggerBlobDownload(blob, "zoe_sister_zoe_portrait.png");
+                  triggerBlobDownload(blob, "zoe-official-avatar-512.png");
                 } else {
                   directDownload();
                 }
@@ -1610,7 +1610,7 @@
   function init() {
     bindEvents();
     selectSister(0, false);
-    appendBubble("sister", "* Zoe ^_^ (Center Seat (0,0))", "Welcome to the 9-Sisters Creative Atelier! Click any hex on the left (or press keys 1-9) to step into any sister studio, explore her Proprietary Zoe Core Engine lens, or run the full 9-Sister Council.", "Deep Crimson Ruby Atelier · 0 tokens", {
+    appendBubble("sister", "* Zoe ^_^ (Center Seat (0,0))", "Welcome to the 9-Sisters Creative Atelier! Click any hex on the left (or press keys 1-9) to step into any sister studio, explore her Proprietary Zoe Core Engine lens, or run the full 9-Sister Council.", "Deep Crimson Ruby Atelier · Offline", {
       accent: "#F43F5E", label: "#FF3B5C", text: "#FF758F"
     });
     startAmbientCanvas();

@@ -1,6 +1,6 @@
-"""The Unified Zoe Pan-CNS Master Equation (Theorem 21 -- K_Zoe) & Global AI Ecosystem.
+"""The Nicholas Michael Kloster Pan-CNS Master Equation (Theorem 21 -- K_NMK / K_Zoe) & Research Ecosystem.
 
-Zoe / NuClide Research.
+Formulated and credited to Nicholas Michael Kloster (NuClide Research).
 
 Using variation of constants (Duhamel-Ito integration), folds spatial drug reaction-diffusion-advection
 Green's PDEs, fast/slow intracellular stochastic differential equations (m in {f, s}), Linear-Quadratic
@@ -46,94 +46,67 @@ PAN_CNS_CLASSES: Tuple[str, ...] = (
 
 GLOBAL_AI_PARTNER_REGISTRY: Tuple[Dict[str, str], ...] = (
     {
-        "id": "anthropic_claude",
-        "organization": "Anthropic",
-        "model": "Claude",
-        "domain": "Autonomy Equation Co-Exploration & Constitutional Reasoning",
-        "role_in_zoe": (
-            "Credited for collaborative assistance in the original March 6, 2026 "
-            "discovery and formalization of the Autonomy Equation A_tau(p) and Ambiguity Front-Loading (AFL) Defusal."
-        ),
+        "id": "kloster_operational_metacognition",
+        "organization": "Nicholas Michael Kloster / NuClide Research",
+        "model": "Kloster Operational Metacognition & The Nicholas Michael Kloster Equation K_NMK(phi; t) (Theorems 1-21)",
+        "domain": "Superlevel-Set Spectral Filtration & Pan-CNS Master Equation",
+        "role_in_zoe": "Originated by Nicholas Michael Kloster on March 6, 2026: A_tau(p) superlevel filtration, Phi_4(p) quartic tail-noise suppression, and The Nicholas Michael Kloster Pan-CNS Master Equation K_NMK(phi; t)."
     },
     {
         "id": "google_cellgemma",
         "organization": "Google DeepMind & Google Research",
         "model": "CellGemma (google/cellgemma-e4b), Gemma 4, TxGemma, MedGemma, AlphaFold 3, AlphaProteo, Gemini",
         "domain": "Single-Cell Perturbation Biology, 3D Structural Proteomics & Agentic Research",
-        "role_in_zoe": (
-            "20,000-gene HGNC single-token perturbation backbone wrapped externally by Zoe Phi_4(p) filtration, "
-            "Li & Dai MechGemma biomechanics, and the Zoe Pan-CNS Master Equation K_Zoe(phi; t)."
-        ),
+        "role_in_zoe": "20,000-gene HGNC single-token perturbation backbone wrapped externally by Kloster Phi_4(p) filtration, Li & Dai MechGemma biomechanics, and The Nicholas Michael Kloster Pan-CNS Master Equation K_NMK(phi; t)."
     },
     {
-        "id": "tiktok_monolith",
-        "organization": "TikTok / ByteDance AML",
-        "model": "TikTok Monolith & Real-Time Sequence Engagement Prediction Architecture",
-        "domain": "Collisionless Embedding Tables & Non-Stationary Temporal Recency Dynamics",
-        "role_in_zoe": (
-            "Inspires Theorems 19 & 20 pairing sequential engagement logits, non-vanishing BCE updates, and "
-            "exponential recency decay (lambda = exp(-dt/tau)) with intracellular receptor-signaling cascades in CellGemma."
-        ),
+        "id": "temporal_receptor_ssm",
+        "organization": "NuClide Research / Zoe",
+        "model": "Temporal Hill-Langmuir & Recurrent State-Space Decay (Theorems 19-20)",
+        "domain": "Non-Stationary Temporal Recency Dynamics & Receptor-Ligand Specificity",
+        "role_in_zoe": "Couples sequential priming/desensitization logits, non-vanishing BCE updates (68,874x gradient rescue), and exponential recency decay (lambda = exp(-dt/tau)) with intracellular cascades in CellGemma."
     },
     {
-        "id": "youtube_dnn_ranking",
-        "organization": "YouTube / Google",
-        "model": "YouTube Two-Stage Deep Candidate Generation & Multi-Objective Sequence Ranking",
-        "domain": "Two-Stage Funnel Retrieval, Coview Graph Embeddings & Expected Engagement Calibration",
-        "role_in_zoe": (
-            "Mirrors CellGemma's two-stage architecture (Stage-1 candidate +GENE/-GENE token retrieval followed by "
-            "Stage-2 continuous ExpressionDecoder readout) and inverted behavioral vector indexing across scientific literature."
-        ),
+        "id": "two_stage_residual_ranking",
+        "organization": "Google DeepMind & NuClide Research",
+        "model": "Two-Stage Residual Candidate Retrieval & ExpressionDecoder Ranking",
+        "domain": "Two-Stage Funnel Retrieval & Behavioral Literature Vector Indexing",
+        "role_in_zoe": "Couples Stage-1 signed +GENE/-GENE token retrieval with Stage-2 continuous ExpressionDecoder readout and inverted behavioral vector indexing across scientific literature."
     },
     {
-        "id": "oreilly_ai",
-        "organization": "O'Reilly Media",
-        "model": "O'Reilly AI / Technical Knowledge Synthesis & Engineering Corpus Pedagogy",
+        "id": "additive_engineering_cad",
+        "organization": "Maison Zoe Carbon v5.0",
+        "model": "ISO 128 / ASME Y14.5 Printable Biomechanical CAD & 4D LCE Synthesis",
         "domain": "3D/4D Additive Manufacturing, Systems Architecture & Reproducible Engineering Blueprints",
-        "role_in_zoe": (
-            "Grounds Maison Zoe Carbon v5.0 printable CAD/4D LCE process sheets, ISO 128 engineering blueprints, "
-            "and structured technical synthesis across Zoe's collaborative partner guides."
-        ),
+        "role_in_zoe": "Grounds Maison Zoe Carbon v5.0 printable CAD/4D LCE process sheets, ISO 128 engineering blueprints, and structured technical synthesis across Zoe's collaborative partner guides."
     },
     {
-        "id": "cisco_ai_defense",
-        "organization": "Cisco (Cisco AI Defense / Foundation AI / Talos)",
-        "model": "Cisco Foundation-sec-8B, Hypershield & Talos Defensive Telemetry AI",
+        "id": "ablation_cfg_auditor",
+        "organization": "NuClide Research / Ablation",
+        "model": "Ablation v2.96 37-ISA Defensive Binary & Bio-Binary Min-Cut Engine",
         "domain": "Network/Binary Defensive Security, Supply-Chain Audit & Zero-Trust Policy Enforcement",
-        "role_in_zoe": (
-            "Paired with Ablation (37-ISA defensive auditor) and Mono (2,-1) to audit stripped firmware, "
-            "control-flow dominators, and zero-trust telemetry gates."
-        ),
+        "role_in_zoe": "Paired with Mono (2,-1) and Theorem 18 to audit stripped firmware, control-flow dominators, and Edmonds-Karp synthetic-lethal min-cuts."
     },
     {
-        "id": "fortinet_fortiai",
-        "organization": "Fortinet (FortiGuard Labs)",
-        "model": "FortiAI & FortiGuard AI-Powered Threat Intelligence Fabric",
+        "id": "cryptogate_pqc_firewall",
+        "organization": "NuClide Research / CryptoGate",
+        "model": "NuClide CryptoGate CNSA 2.0 & CBSI-01 Hardware Gate Verifier",
         "domain": "Inline Cryptographic/Firmware Gate Verification & Real-Time Anomaly Isolation",
-        "role_in_zoe": (
-            "Paired with NuClide CryptoGate (CNSA 2.0 CBOM/SARIF) and CBSI-01 hardware 128-bit HMAC-SHA-512 + "
-            "monotonic nonce replay defenses."
-        ),
+        "role_in_zoe": "Enforces CNSA 2.0 CBOM/SARIF readiness (140/140 pytest) and CBSI-01 hardware 128-bit HMAC-SHA-512 + monotonic nonce replay defenses."
     },
     {
         "id": "amazon_ergo",
         "organization": "Amazon Frontier Model Research (Amazon-FMR)",
         "model": "Amazon Ergo (1.1T Sparse MoE, 1,000,000-Token Context)",
         "domain": "Long-Horizon Multi-Paper Synthesis & Cross-Domain Hypothesis Falsification",
-        "role_in_zoe": (
-            "Cross-examines 100+ full research papers and CellGemma/MechGemma residual tables under Theorem 15's "
-            "exact Brier disagreement echo-chamber guard."
-        ),
+        "role_in_zoe": "Cross-examines 100+ full research papers and CellGemma/MechGemma residual tables under Theorem 15's exact Brier disagreement echo-chamber guard."
     },
     {
         "id": "frontier_open_ecosystem",
         "organization": "OpenAI, Meta AI (FAIR/ESM/Llama), NVIDIA (BioNeMo/Evo 2), Microsoft Research (MatterGen/EvoDiff), Alibaba Qwen, xAI, Mistral, DeepSeek, IBM Research (Granite/RXN), Ai2 (OLMo/CCFv3), Yale (C2S-Scale), Apple (MLX), Cloudflare",
         "model": "Global Open & Frontier Scientific Model Ecosystem",
         "domain": "On-Device Local Stems, Protein Language Models, Generative Materials & Post-Quantum Networking",
-        "role_in_zoe": (
-            "Provides modular local workstation stems (Qwen / MLX / OLMo) and domain structural priors orchestrated "
-            "through Zoe's 9-Sister Honeycomb Council with zero vendor lock-in."
-        ),
+        "role_in_zoe": "Provides modular local workstation stems (Qwen / MLX / OLMo) and domain structural priors orchestrated through Zoe's 9-Sister Honeycomb Council with zero vendor lock-in."
     },
 )
 

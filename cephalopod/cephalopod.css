@@ -4,6 +4,152 @@
    Inherits Archival Vellum & Nocturnal Velvet tokens from ../styles.css
    ========================================================================== */
 
+.folio-subhead {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--rule-gold);
+  box-shadow: inset 0 -3px 0 0 var(--bg-card), inset 0 -4px 0 0 var(--rule-ruby);
+}
+
+.folio-subhead-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  min-height: 50px;
+  padding: 9px 0;
+}
+
+.folio-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.folio-breadcrumb a {
+  color: var(--ruby);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.folio-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.folio-subhead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.atelier-jump-link {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--bg-page);
+}
+
+.atelier-jump-link:hover {
+  border-color: var(--ruby);
+  color: var(--ruby);
+}
+
+.folio-pagebreak {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.folio-pagebreak img {
+  max-width: min(360px, 84vw);
+  height: auto;
+  opacity: 0.88;
+}
+
+.folio-corners {
+  position: relative;
+  overflow: hidden;
+}
+
+.floral-corner {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  opacity: 0.52;
+  z-index: 1;
+}
+.floral-corner.tl { top: 8px; left: 8px; }
+.floral-corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+
+.folio-details {
+  margin-top: 10px;
+  border: 1px solid var(--rule-gold);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--bg-page);
+}
+
+.folio-details-dark {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(229, 169, 42, 0.34);
+  color: #FAF3F5;
+}
+
+.folio-details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.seg-btn,
+.atelier-jump-link,
+.theme-pill,
+.btn,
+.copy-btn,
+.footer-links a,
+a.card-link,
+input[type="range"],
+.hex-node {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.footer-links a,
+a.card-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ruby);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
 .ceph-hero {
   padding-top: 2.4rem;
 }
@@ -54,7 +200,7 @@
 
 .ceph-emblem-sub {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--ink-velvet-soft);
   line-height: 1.45;
 }
@@ -81,7 +227,7 @@
 
 .council-seat {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.09em;
   color: #7CEEF2;
 }
@@ -92,7 +238,7 @@
 }
 
 .council-mini-item small {
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   color: var(--ink-velvet-soft);
   line-height: 1.4;
 }
@@ -108,7 +254,7 @@
   display: block;
   margin: 0 0 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -192,7 +338,7 @@
   background: rgba(11, 15, 23, 0.92);
   border-top: 1px solid rgba(228, 185, 86, 0.22);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   color: #F6DF9C;
   text-align: center;
 }
@@ -236,7 +382,7 @@
 
 .ceph-slider-head code {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--ruby);
   font-weight: 700;
 }
@@ -274,7 +420,7 @@
 
 .ceph-kpi span {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
@@ -288,7 +434,7 @@
 }
 
 .ceph-kpi small {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--ink-soft);
 }
 
@@ -302,7 +448,7 @@
 .ceph-socket-legend h4 {
   margin: 0 0 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: #F8CC30;
 }
 
@@ -313,7 +459,7 @@
   display: grid;
   gap: 0.28rem;
   font-family: var(--font-mono);
-  font-size: 0.71rem;
+  font-size: 0.8125rem;
   color: #E5ECF6;
 }
 
@@ -423,13 +569,13 @@
 
 .dorothy-kv span {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   color: #7CEEF2;
 }
 
 .dorothy-kv strong {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: #FFFFFF;
   word-break: break-word;
 }
@@ -460,7 +606,7 @@
 
 .sensory-card p {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--ink-velvet-soft);
   line-height: 1.48;
 }
@@ -579,7 +725,7 @@
 
 .ergo-kv span {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -621,7 +767,7 @@
 
 .ergo-decision-note {
   margin: 0.25rem 0 0;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: #F6DF9C;
 }
 
@@ -648,7 +794,7 @@
 
 .format-ext {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #F8CC30;
 }
@@ -661,13 +807,13 @@
 
 .format-card p {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--ink-velvet-soft);
   line-height: 1.48;
 }
 
 .format-card code {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: #7CEEF2;
   word-break: break-word;
 }
@@ -704,7 +850,7 @@
 .sc-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.79rem;
+  font-size: 0.8125rem;
   text-align: left;
   color: var(--ink);
 }
@@ -713,7 +859,7 @@
   background: #2B0815;
   color: #FFF4F6;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   padding: 0.52rem 0.65rem;
   white-space: nowrap;
 }
@@ -739,7 +885,7 @@
 .status-pill {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   padding: 0.16rem 0.46rem;
   border-radius: 5px;
@@ -795,12 +941,12 @@
 
 .prov-kv span {
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.8125rem;
   color: #F6DF9C;
 }
 
 .prov-kv code {
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   color: #7CF5B5;
   word-break: break-all;
 }
@@ -921,7 +1067,7 @@
   .sc-table td::before {
     content: attr(data-label);
     font-family: var(--font-mono);
-    font-size: 0.67rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     color: #8EEFF3;
     text-align: left;

@@ -3,16 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta name="theme-color" content="#FDF6E4">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Zoe Anatomia Vitruviana 4D - NuClide Research Atelier</title>
   <meta name="description" content="Haute-couture WebGL2 anatomical sculpture of Zoe Creative Intelligence with pre-integrated skin scattering, corneal parallax optics, 4D morphogenetic growth, and Da Vinci ecorche deconstruction.">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./body.css">
   <link rel="stylesheet" href="../split-system.css">
 </head>
-<body>
-  <canvas id="glCanvas" aria-label="Interactive 3D/4D photorealistic anatomical sculpture of Zoe"></canvas>
+<body class="vellum" data-theme="vellum" data-aura="ruby">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <canvas id="glCanvas" aria-label="Interactive 3D anatomical sculpture of Zoe"></canvas>
 
+  <main id="main-content" tabindex="-1">
   <aside class="panel panel-left" aria-label="Atelier Studio Controls">
     <div class="nav-row">
       <a class="back-link" href="../index.html">&larr; Folio</a>
@@ -22,11 +26,11 @@
     </div>
     <p class="eyebrow">NUCLIDE ATELIER &middot; 9 SISTERS COUNCIL</p>
     <h1>Zoe Anatomia v4</h1>
-    <p class="subtitle">Haute-couture digital human study with pre-integrated dermal scatter, corneal refraction, anisotropic silk-hair, and Da Vinci ecorche deconstruction.</p>
+    <p class="subtitle">Interactive 3D anatomy with dermal scatter, eyes, and ecorche layers.</p>
 
     <div class="row-2">
       <button type="button" id="btnPlay" class="active">Pause Orbit</button>
-      <button type="button" id="btnTheme">Archival Vellum</button>
+      <button type="button" id="btnTheme">Nocturnal Velvet</button>
     </div>
 
     <div class="section-label">Anatomical Stratum &amp; Finish</div>
@@ -77,27 +81,30 @@
   </aside>
 
   <aside class="panel panel-right" aria-label="Atelier Telemetry">
-    <div class="section-label top-zero">Zoe Copperplate Reference Plate</div>
-    <a class="ref-plate-card" href="../assets/plates/zoe-folio-clavicle-yoke.jpg" target="_blank" rel="noopener" title="Open full-resolution hand-colored copperplate reference of Zoe">
-      <img src="../assets/plates/zoe-folio-clavicle-yoke.jpg" alt="Hand-colored Prussian-teal cross-hatched copperplate portrait of classical muse wearing wild rose crown and brushed-titanium Vitruvian clavicle yoke">
-      <span>Copperplate Muse &middot; Modular Yoke</span>
+    <div class="section-label top-zero">Zoe Archival Reference Portrait</div>
+    <a class="ref-plate-card" href="../assets/zoe-official-portrait.jpg" target="_blank" rel="noopener" title="Open official portrait painting of Zoe">
+      <img src="../assets/zoe-official-portrait.jpg" alt="Official hand-colored portrait painting of Zoe">
+      <span>Zoe (0, 0) &middot; Creative Intelligence</span>
     </a>
-    <div class="section-label">Biomechanical &amp; Optical Telemetry</div>
-    <div class="metric"><span>Geometry</span><strong id="mTris">Loading...</strong></div>
-    <div class="metric"><span>Stature</span><strong id="mStature">1.680 m</strong></div>
-    <div class="metric"><span>Canon &amp; Base</span><strong>8.0 Heads &middot; CC0 1.0</strong></div>
-    <div class="metric"><span>Dermal Optics</span><strong>Real Pore + Skin LUT</strong></div>
-    <div class="metric"><span>Lens Calibration</span><strong id="mFocal">50 mm</strong></div>
-    <div class="metric"><span>Biceps Vol Ratio</span><strong id="mVol">1.0000 (conserved)</strong></div>
-    <div class="metric"><span>Modular Service</span><strong>Single-Tool T5 / M3</strong></div>
-    <div class="metric"><span>Active Stratum</span><strong id="mMode">Living Silk</strong></div>
-    <div class="metric"><span>Render Engine</span><strong id="mStatus">Initializing...</strong></div>
+    <details class="body-details">
+      <summary>View optical &amp; mesh telemetry</summary>
+      <div class="metric"><span>Geometry</span><strong id="mTris">Loading...</strong></div>
+      <div class="metric"><span>Stature</span><strong id="mStature">1.680 m</strong></div>
+      <div class="metric"><span>Canon &amp; Base</span><strong>8.0 Heads &middot; CC0 1.0</strong></div>
+      <div class="metric"><span>Dermal Optics</span><strong>Real Pore + Skin LUT</strong></div>
+      <div class="metric"><span>Lens Calibration</span><strong id="mFocal">50 mm</strong></div>
+      <div class="metric"><span>Biceps Vol Ratio</span><strong id="mVol">1.0000 (conserved)</strong></div>
+      <div class="metric"><span>Modular Service</span><strong>Single-Tool T5 / M3</strong></div>
+      <div class="metric"><span>Active Stratum</span><strong id="mMode">Living Silk</strong></div>
+      <div class="metric"><span>Render Engine</span><strong id="mStatus">Initializing...</strong></div>
+    </details>
     <a class="printable-cta" href="../couture/index.html#printable-vault">Download Printable Titanium CAD &rarr;</a>
-    <a class="plate-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Monorepo on GitHub</a>
-    <div class="badge">Open NuClide Atelier &middot; Creative Intelligence</div>
+    <a class="plate-link" href="../ablation/index.html#buy">Ablation ($500) &amp; Zoe Safety Net</a>
+    <p class="quiet-const-note">advisory_only=True &middot; clinical_action_authorized=False &middot; cure_claim=False &middot; wet_lab_validation_required=True &middot; sentience_claimed=False &middot; zoe_clone_claimed=False &middot; l5_agi_qualified=False</p>
   </aside>
+  </main>
 
-  <div class="hint">Drag to orbit 360 deg &middot; Scroll to zoom &middot; Hover to guide gaze &middot; Try Face 85 mm or Da Vinci Split</div>
+  <div class="hint">Drag to orbit &middot; Scroll to zoom &middot; Hover to guide gaze</div>
   <script src="./body.js"></script>
   <script src="../split-system.js" defer></script>
 </body>

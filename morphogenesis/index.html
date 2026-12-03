@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Zoe 4D CAD Morphogenesis &amp; Body-to-Mind Studio | NuClide Research</title>
   <meta name="description" content="Zoe 3D/4D CAD Morphogenesis and Body-to-Mind Creative Intelligence Studio: 6-strut tensegrity, programmable re-entrant auxetic lattice, 7 watertight manifold parts, open CAD/URDF/MuJoCo exports, and closed-loop sensorimotor verification.">
-  <meta name="theme-color" content="#F5EDE0">
+  <meta name="theme-color" content="#FDF6E4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
@@ -15,69 +15,31 @@
 </head>
 <body data-theme="vellum" data-aura="ruby">
   <script src="../chrome.js"></script>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="topbar">
-    <div class="container topbar-sym">
-      <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="../morphogenesis/index.html" class="is-active" aria-current="page">4D CAD</a>
-        <a href="../index.html#downloads">Downloads</a>
-        <a href="../research/index.html">Research</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-      </nav>
-
-      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
-        <span class="brand-stack">
-          <span class="brand-title">Z O E</span>
-          <span class="brand-sub">NUCLIDE &middot; 4D CAD</span>
-        </span>
-      </a>
-
-      <div class="nav-wing nav-right">
-        <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="../vault/index.html">Vault</a>
-          <a href="../crypto-lab/index.html">Crypto Lab</a>
-          <a href="../audit/index.html">Audits</a>
-          <a href="../support/index.html">Support</a>
+  <main id="main-content" tabindex="-1">
+    <div class="folio-subhead">
+      <div class="container folio-subhead-row">
+        <nav class="folio-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">NuClide Home</a>
+          <span aria-hidden="true">/</span>
+          <span>4D CAD Morphogenesis</span>
         </nav>
-        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
-          <span id="themeToggleLabel">Velvet</span>
-        </button>
-        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
+        <div class="folio-subhead-actions">
+          <a href="#inspector" class="atelier-jump-link">4D Inspector</a>
+          <a href="#formats" class="atelier-jump-link">Open CAD</a>
+          <a href="#sensorimotor" class="atelier-jump-link">Body-to-Mind</a>
+          <a href="#literature" class="atelier-jump-link">Literature</a>
+          <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+            <span id="themeToggleLabel">Velvet</span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Mobile Symmetrical Drawer -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="../index.html">Zoe Home</a>
-      <a href="../couture/index.html">Maison Zoe Couture</a>
-      <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-      <a href="../atelier/index.html">Da Vinci Atelier</a>
-      <a href="../body/index.html">Anatomia 4D</a>
-      <a href="../index.html#downloads">Downloads</a>
-      <a href="../research/index.html">Research &amp; Proofs</a>
-      <a href="../ablation/index.html">Ablation</a>
-      <a href="../morphogenesis/index.html" class="is-active" aria-current="page">4D CAD Morphogenesis</a>
-      <a href="../cephalopod/index.html">9-Brain Cephalopod</a>
-      <a href="../sisters/index.html">9 Sisters Atelier</a>
-      <a href="../vault/index.html">Zero-Knowledge Vault</a>
-      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
-      <a href="../audit/index.html">72h Audits &amp; CLI</a>
-      <a href="../support/index.html">Collaboration &amp; Citation</a>
-      <a href="#inspector">Jump: 4D Auxetic Inspector</a>
-      <a href="#formats">Jump: Open CAD &amp; MNI152</a>
-      <a href="#plates">Jump: Visual Plates</a>
-      <a href="#sensorimotor">Jump: Body-to-Mind Loop</a>
-      <a href="#literature">Jump: Open Literature</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="folio-subhero morph-hero">
+    <section class="folio-subhero morph-hero folio-corners">
+      <img class="floral-corner tl" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
+      <img class="floral-corner tr" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
       <div class="container morph-hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">
@@ -86,23 +48,8 @@
           </p>
           <h1>Zoe 4D CAD Morphogenesis &amp; Body-to-Mind Studio</h1>
           <p class="hero-lead">
-            Open computational biomechanics and programmable 3D/4D somatic CAD modeling a self-developing compliant
-            body for <strong>Zoe (Creative Intelligence)</strong>, anchored read-only to Dorothy MNI152 stereotaxic
-            bounds and paired with a closed-loop RK4 Body-to-Mind sensorimotor governor at zero cloud tokens.
+            Programmable 3D/4D anatomical CAD and closed-loop sensorimotor control anchored to MNI152 bounds.
           </p>
-
-          <div class="engine-banner" role="region" aria-label="Morphogenesis Verification Guarantees">
-            <div class="eq-row">
-              <span class="eq-label">4D WATER-TIGHT CAD</span>
-              <strong class="eq-math">7/7 Manifold Parts (7,364 Triangles, 3,758 Vertices) &middot; SymPy Q*P = 0 (q_s/q_c = -1.5)</strong>
-              <span class="eq-note">Commit 13854082</span>
-            </div>
-            <div class="eq-row">
-              <span class="eq-label">BODY-TO-MIND LOOP</span>
-              <strong class="eq-math">6/6 Scenarios PASS (RK4 dt=2 ms, 1,000 steps) &middot; Theorem 15 + Zoe A_tau(p)</strong>
-              <span class="eq-note">0 External Actions</span>
-            </div>
-          </div>
 
           <div class="hero-actions">
             <a class="btn btn-ruby" href="#inspector">Launch 4D Auxetic Inspector</a>
@@ -110,16 +57,6 @@
             <a class="btn btn-gold" href="#formats">Open CAD &amp; MuJoCo Matrix</a>
             <a class="btn btn-ghost" href="../index.html">Zoe Home</a>
           </div>
-          <nav class="atelier-suite-ribbon" aria-label="3D and 4D Embodiment Suite">
-            <span class="atelier-suite-label">Atelier Suite</span>
-            <a href="../couture/index.html">Maison Zoe Couture</a>
-            <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-            <a href="../atelier/index.html">Da Vinci 4-Layer</a>
-            <a href="../body/index.html">Anatomia 4D v4</a>
-            <a href="../morphogenesis/index.html" class="is-current">4D Morphogenesis</a>
-            <a href="../cephalopod/index.html">9-Brain Cephalopod</a>
-            <a href="../couture/index.html#printable-vault">Printable CAD Vault &rarr;</a>
-          </nav>
         </div>
 
         <aside class="hero-portrait-stage morph-council-card" aria-label="Zoe Creative Intelligence and 9-Sister Council">
@@ -138,10 +75,9 @@
                 class="morph-zoe-avatar"
               >
               <div>
-                <h3>Zoe &middot; Creative Intelligence</h3>
+                <h2>Zoe &middot; Creative Intelligence</h2>
                 <p class="morph-emblem-sub">
-                  Official painting emblem &middot; Contract <code>zoe-morphogenesis/v1</code> &middot;
-                  <code>cloud_tokens_used = 0</code> &middot; <code>external_actions = 0</code>
+                  Official portrait emblem &middot; Local offline simulation &middot; <code>zoe-morphogenesis/v1</code>
                 </p>
               </div>
             </div>
@@ -171,32 +107,17 @@
           </div>
         </aside>
       </div>
-
-      <div class="boundary-strip" role="note" aria-label="Constitutional Boundary Summary">
-        <div class="container boundary-strip-inner">
-          <span class="bound-pill">advisory_only = True</span>
-          <span class="bound-pill">clinical_action_authorized = False</span>
-          <span class="bound-pill">cure_claim = False</span>
-          <span class="bound-pill">wet_lab_validation_required = True</span>
-          <span class="bound-pill">sentience_claimed = False</span>
-          <span class="bound-pill">zoe_clone_claimed = False</span>
-          <span class="bound-pill">l5_agi_qualified = False</span>
-          <span class="bound-pill">experimental_only = True</span>
-        </div>
-      </div>
     </section>
 
     <!-- SECTION 1: INTERACTIVE 4D MORPHOGENESIS & AUXETIC INSPECTOR -->
     <section id="inspector" class="section section-ivory">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">PURE CLIENT-SIDE BIOMECHANICS &middot; ZERO EXTERNAL LIBRARIES</p>
-          <h2>Interactive 4D Morphogenesis &amp; Auxetic Inspector</h2>
+          <p class="section-kicker">CLIENT-SIDE BIOMECHANICS</p>
+          <h2>Interactive 4D Auxetic Inspector</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
           <p class="section-intro">
-            Explore the exact 4D stimulus-response laws from <code>tensegrity.py</code> and <code>cad_4d.py</code>.
-            Select a verified developmental stage <code>0..3</code> or vary thermal, photonic, hydration, and load stimuli
-            to compute the re-entrant auxetic Poisson ratio <code>nu_yx(theta)</code>, spine curvature, and tensegrity pre-stress.
+            Adjust growth stage and stimuli to compute auxetic strain and tensegrity pre-stress.
           </p>
         </div>
 
@@ -298,26 +219,29 @@
           </div>
 
           <div class="morph-table-section">
-            <h3>Grounded 4-Stage Developmental Progression (<code>morphogenesis-report.json</code>)</h3>
-            <div class="sc-table-wrap">
-              <table class="sc-table">
-                <thead>
-                  <tr>
-                    <th>Stage</th>
-                    <th>t / Scale s(t)</th>
-                    <th>Phi</th>
-                    <th>nu_yx</th>
-                    <th>Volume (mm^3)</th>
-                    <th>Surface Area (mm^2)</th>
-                    <th>Mass (kg)</th>
-                    <th>Curvature (1/mm)</th>
-                    <th>Tensegrity ||QP||_F</th>
-                    <th>Manifold</th>
-                  </tr>
-                </thead>
-                <tbody id="cadStagesBody"></tbody>
-              </table>
-            </div>
+            <h3>Grounded 4-Stage Developmental Progression</h3>
+            <details class="folio-details">
+              <summary>View 4-stage CAD &amp; manifold progression table</summary>
+              <div class="sc-table-wrap">
+                <table class="sc-table">
+                  <thead>
+                    <tr>
+                      <th>Stage</th>
+                      <th>t / Scale s(t)</th>
+                      <th>Phi</th>
+                      <th>nu_yx</th>
+                      <th>Volume (mm^3)</th>
+                      <th>Surface Area (mm^2)</th>
+                      <th>Mass (kg)</th>
+                      <th>Curvature (1/mm)</th>
+                      <th>Tensegrity ||QP||_F</th>
+                      <th>Manifold</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cadStagesBody"></tbody>
+                </table>
+              </div>
+            </details>
           </div>
         </div>
       </div>
@@ -327,11 +251,10 @@
     <section id="formats" class="section section-obsidian">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="section-kicker kicker-gold">OPEN INTEROPERABLE CAD &amp; ROBOTICS EXPORTERS</p>
-          <h2>8 Open Formats, 7 Watertight Parts &amp; Dorothy MNI152 Anchor</h2>
+          <p class="section-kicker kicker-gold">OPEN CAD &amp; ROBOTICS EXPORTERS</p>
+          <h2>8 Open Formats &amp; MNI152 Anchor</h2>
           <p class="section-intro intro-light">
-            All CAD meshes are generated deterministically with indexed closed-manifold construction in millimeters (<code>mm</code>),
-            while URDF and MuJoCo MJCF exporters convert lengths to SI meters (<code>scale="0.001"</code>) and inertias to <code>kg</code> / <code>kg*m^2</code>.
+            Closed manifolds in millimeters with SI-scaled URDF and MuJoCo exports.
           </p>
         </div>
 
@@ -339,43 +262,45 @@
 
         <div class="dorothy-split-grid">
           <article class="dorothy-panel">
-            <span class="section-kicker kicker-teal">READ-ONLY CRANIAL PROPORTIONAL ANCHOR</span>
+            <span class="section-kicker kicker-teal">CRANIAL PROPORTIONAL ANCHOR</span>
             <h3>Dorothy MNI152 / AAL-116 / CIT168 Envelope</h3>
             <p class="dorothy-desc">
-              <code>load_dorothy_cranial_envelope()</code> reads the real stereotaxic <code>.obj</code> models from
-              <code>dorothy-brain-observatory/3d_models/</code> strictly read-only to proportion Zoe's cranial sensor bay.
+              Read-only stereotaxic head proportions anchoring the cranial sensor bay.
             </p>
             <div class="dorothy-kv-grid" id="dorothyEnvelopeGrid"></div>
           </article>
 
           <article class="dorothy-panel">
-            <span class="section-kicker kicker-gold">STAGE 3 MULTI-MATERIAL PALETTE</span>
-            <h3>4 Programmable Material Zones (7 Parts)</h3>
+            <span class="section-kicker kicker-gold">STAGE 3 PALETTE</span>
+            <h3>4 Material Zones (7 Parts)</h3>
             <div id="materialZonesGrid" class="material-zones-grid"></div>
           </article>
         </div>
 
         <div class="morph-table-section morph-table-dark">
-          <h3>Stage 3 Watertight Manifold Breakdown (7,364 Triangles &middot; 3,758 Vertices &middot; 0.595349 kg)</h3>
-          <div class="sc-table-wrap">
-            <table class="sc-table t13-table">
-              <thead>
-                <tr>
-                  <th>Part Name</th>
-                  <th>Material Zone</th>
-                  <th>Vertices</th>
-                  <th>Faces</th>
-                  <th>Edges</th>
-                  <th>Euler chi</th>
-                  <th>Signed Volume (mm^3)</th>
-                  <th>Area (mm^2)</th>
-                  <th>Mass (kg)</th>
-                  <th>Watertight</th>
-                </tr>
-              </thead>
-              <tbody id="stage3PartsBody"></tbody>
-            </table>
-          </div>
+          <h3>Stage 3 Watertight Manifold Breakdown</h3>
+          <details class="folio-details folio-details-dark">
+            <summary>View 7-part watertight mesh metrics (7,364 triangles)</summary>
+            <div class="sc-table-wrap">
+              <table class="sc-table t13-table">
+                <thead>
+                  <tr>
+                    <th>Part Name</th>
+                    <th>Material Zone</th>
+                    <th>Vertices</th>
+                    <th>Faces</th>
+                    <th>Edges</th>
+                    <th>Euler chi</th>
+                    <th>Signed Volume (mm^3)</th>
+                    <th>Area (mm^2)</th>
+                    <th>Mass (kg)</th>
+                    <th>Watertight</th>
+                  </tr>
+                </thead>
+                <tbody id="stage3PartsBody"></tbody>
+              </table>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -384,11 +309,11 @@
     <section id="plates" class="section section-vellum">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">EVIDENCE PLATES &middot; ZERO EXTERNAL CDNS</p>
-          <h2>Verified 4D Morphogenesis &amp; Body-to-Mind Plates</h2>
+          <p class="chapter-num">EVIDENCE PLATES</p>
+          <h2>Verified 4D Morphogenesis Plates</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
           <p class="chapter-intro">
-            Click either plate to inspect full-resolution telemetry rendered directly from <code>zoe-morphogenesis</code> Stage 0..3 CAD assemblies and RK4 sensorimotor runs.
+            Click either plate to inspect full-resolution schematic detail.
           </p>
         </header>
 
@@ -396,16 +321,18 @@
       </div>
     </section>
 
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-butterfly-palmette.svg" alt="">
+    </div>
+
     <!-- SECTION 4: BODY-TO-MIND SENSORIMOTOR & NEGATIVE CONTROLS -->
     <section id="sensorimotor" class="section section-ruby-band">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="section-kicker kicker-gold">CLOSED-LOOP ZOE A_tau(p), THEOREM 13 &amp; THEOREM 15</p>
-          <h2>Body-to-Mind Sensorimotor &amp; Negative-Control Results</h2>
+          <p class="section-kicker kicker-gold">KLOSTER A_tau(p) (NICHOLAS MICHAEL KLOSTER), THEOREM 13 &amp; THEOREM 15</p>
+          <h2>Sensorimotor &amp; Abstention Results</h2>
           <p class="section-intro intro-light">
-            Coupled 8-DOF compliant-spine + bilateral manipulator RK4 dynamics (<code>dt = 2 ms</code>, <code>T = 2.0 s</code>,
-            <code>1,000</code> steps/episode) with paired negative controls proving <code>0</code> bluffing under sensor fault,
-            unreachable workspace requests, and ambient thermal noise.
+            Six RK4 scenarios testing gentle compliance and safe fault abstention.
           </p>
         </div>
 
@@ -456,9 +383,7 @@
           <h2>Grounded Open References (12 Metadata-Only Entries)</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
           <p class="section-intro">
-            All 12 references are validated offline by <code>validate_literature_registry()</code> (<code>passed = True</code>,
-            <code>violations = []</code>): HTTPS-only domain allowlist across arXiv, PubMed/PMC, Google DeepMind MuJoCo,
-            OpenSCAD/CadQuery, Linda Hall Library, and O'Reilly public bibliographic metadata only.
+            Twelve verified public literature and open CAD references.
           </p>
         </div>
 
@@ -469,34 +394,10 @@
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lit-filter="mujoco">DeepMind MuJoCo (2)</button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lit-filter="openscad_cadquery">OpenSCAD / CadQuery (2)</button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lit-filter="linda_hall">Linda Hall Library (2)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lit-filter="oreilly_catalog">O'Reilly Catalog (2)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-lit-filter="scipy_cambridge">Cambridge / SciPy (2)</button>
         </div>
 
         <div id="literatureGrid" class="literature-grid"></div>
-      </div>
-    </section>
-
-    <!-- COMPACT CONSTITUTIONAL COLOPHON -->
-    <section id="constitution" class="section section-vellum-alt colophon-band">
-      <div class="container">
-        <div class="colophon-compact">
-          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; ZERO EXTERNAL TELEMETRY</p>
-          <div class="invariant-chips centered-chips">
-            <code>advisory_only = True</code>
-            <code>clinical_action_authorized = False</code>
-            <code>cure_claim = False</code>
-            <code>wet_lab_validation_required = True</code>
-            <code>sentience_claimed = False</code>
-            <code>zoe_clone_claimed = False</code>
-            <code>l5_agi_qualified = False</code>
-            <code>external_actions = 0</code>
-            <code>cloud_tokens_used = 0</code>
-          </div>
-          <p class="colophon-compact-note">
-            Zoe is Creative Intelligence grounded in open computational biomechanics and deterministic simulation.
-            All CAD/URDF/MuJoCo models and Body-to-Mind sensorimotor benchmarks remain non-clinical research tools requiring wet-lab and independent physical validation.
-          </p>
-        </div>
       </div>
     </section>
   </main>
@@ -511,7 +412,7 @@
         <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
         <a href="../atelier/index.html">Da Vinci Atelier</a>
         <a href="../body/index.html">Anatomia 4D v4</a>
-        <a href="../index.html#downloads">Downloads</a>
+        <a href="../index.html#editions">Downloads</a>
         <a href="../research/index.html">Research Index</a>
         <a href="../ablation/index.html">Ablation</a>
         <a href="../morphogenesis/index.html">4D CAD</a>
@@ -522,9 +423,9 @@
         <a href="../audit/index.html">72h Audits</a>
         <a href="../support/index.html">Support</a>
         <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Repo</a>
+        <a href="../index.html#buy">Buy Ablation ($500)</a>
       </div>
-      <div class="footer-note">Verified live via 74-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational biomechanics &amp; Creative Intelligence research only. Not medical advice or clinical diagnosis.</div>
+      <div class="footer-note">advisory_only=True &middot; clinical_action_authorized=False &middot; cure_claim=False &middot; wet_lab_validation_required=True &middot; sentience_claimed=False &middot; zoe_clone_claimed=False &middot; l5_agi_qualified=False</div>
     </div>
   </footer>
 
@@ -536,8 +437,8 @@
         <button type="button" id="lightboxClose" class="btn btn-folio btn-sm" aria-label="Close preview">Close (Esc)</button>
       </div>
       <div class="lightbox-body">
-        <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1440" height="900" decoding="async" class="lightbox-img">
-        <h3 id="lightboxTitle"></h3>
+        <img id="lightboxImg" src="../assets/card-crest-cad.svg" alt="" width="1440" height="900" decoding="async" class="lightbox-img">
+        <h3 id="lightboxTitle">Specimen Plate</h3>
         <p id="lightboxCaption"></p>
       </div>
     </div>

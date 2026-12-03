@@ -3,43 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Maison Zoe Carbon v5.0 | Printable Assistive Couture, Perioral Jewelry, Ocular Prostheses &amp; Smart-Glasses CAD | NuClide Research</title>
   <meta name="description" content="Maison Zoe Carbon v5.0 Digital Flagship (Open Research Release - OPEN ACCESS): 19 watertight 3D/4D printable assemblies in ISO 10303-21 STEP, 3MF, STL, SCAD, OBJ, and GLB, strictly extra-oral smart-glasses lip jewelry (PRL-01 / UCC-01), upper-limb Haath Phool &amp; Bazuband sEMG couture, MZ-09 MRI-conditional couture ocular prostheses, FEA reports, KiCad schematics, and C99 firmware.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FDF6E4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./couture.css">
   <link rel="stylesheet" href="../split-system.css">
 </head>
-<body data-contrast="standard">
-  <a href="#flagshipMain" class="skip-link">Skip to Maison Zoe Flagship Archive</a>
+<body data-theme="vellum" data-aura="ruby" data-contrast="standard">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- 1. STICKY 56PX DECORTIQUE HEADER -->
-  <header class="mz-header">
-    <div class="mz-header-inner">
-      <div class="mz-nav-left">
-        <button type="button" id="btnMegaMenu" class="mz-util-btn" aria-expanded="false" aria-controls="megaMenu">= MENU</button>
-        <button type="button" id="btnSearchToggle" class="mz-util-btn" aria-expanded="false" aria-controls="searchStrip">SEARCH</button>
-        <a href="../index.html" class="mz-util-link mz-hide-tablet">NUCLIDE HOME</a>
-        <a href="#specimen-dossier" class="mz-util-link mz-hide-tablet">DOSSIER</a>
+  <main id="main-content" tabindex="-1">
+    <!-- 1. NON-STICKY ARCHIVAL SUBHEAD & INTEGRATED CONTROLS -->
+    <div class="folio-subhead">
+      <div class="mz-subhead-row">
+        <div class="mz-nav-left">
+          <nav class="folio-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">NuClide Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Maison Zoe Couture CAD</span>
+          </nav>
+          <button type="button" id="btnMegaMenu" class="mz-util-btn" aria-expanded="false" aria-controls="megaMenu">= MENU</button>
+          <button type="button" id="btnSearchToggle" class="mz-util-btn" aria-expanded="false" aria-controls="searchStrip">SEARCH</button>
+          <a href="#specimen-dossier" class="mz-util-link mz-hide-tablet">DOSSIER</a>
+        </div>
+
+        <a href="#top" class="mz-wordmark" aria-label="Maison Zoe Carbon v5.0 Digital Flagship">
+          <span class="mz-wordmark-main">MAISON ZOE</span>
+          <span class="mz-wordmark-sub">CARBON v5.0 // OPEN RESEARCH RELEASE</span>
+        </a>
+
+        <div class="mz-nav-right">
+          <button type="button" id="btnMotionToggle" class="mz-util-btn mz-hide-mobile" aria-pressed="false" title="Pause or resume animations and 3D orbit">[ PAUSE MOTION ]</button>
+          <button type="button" id="btnContrastToggle" class="mz-util-btn" aria-pressed="false" title="Toggle WCAG 2.2 AAA High-Contrast Invert">[ INVERT AAA ]</button>
+          <a href="../talk/index.html" class="mz-util-link mz-hide-tablet">TALK STUDIO</a>
+          <button type="button" id="btnKitToggle" class="mz-util-btn" aria-expanded="false" aria-controls="kitDrawer">CAD KIT (<span id="kitCount">0</span>)</button>
+        </div>
       </div>
 
-      <a href="#top" class="mz-wordmark" aria-label="Maison Zoe Carbon v5.0 Digital Flagship">
-        <span class="mz-wordmark-main">MAISON ZOE</span>
-        <span class="mz-wordmark-sub">CARBON v5.0 // OPEN RESEARCH RELEASE</span>
-      </a>
-
-      <div class="mz-nav-right">
-        <button type="button" id="btnMotionToggle" class="mz-util-btn mz-hide-mobile" aria-pressed="false" title="Pause or resume animations and 3D orbit">[ PAUSE MOTION ]</button>
-        <button type="button" id="btnContrastToggle" class="mz-util-btn" aria-pressed="false" title="Toggle WCAG 2.2 AAA High-Contrast Invert (#000000 / #FFFFFF)">[ INVERT AAA ]</button>
-        <a href="../talk/index.html" class="mz-util-link mz-hide-tablet">TALK STUDIO</a>
-        <button type="button" id="btnKitToggle" class="mz-util-btn" aria-expanded="false" aria-controls="kitDrawer">CAD KIT (<span id="kitCount">0</span>)</button>
-      </div>
-    </div>
-
-    <!-- EDGE-TO-EDGE DECORTIQUE MEGA MENU -->
-    <nav id="megaMenu" class="mz-megamenu" aria-label="Maison Zoe Archive Mega Menu" hidden>
+      <!-- EDGE-TO-EDGE DECORTIQUE MEGA MENU -->
+      <nav id="megaMenu" class="mz-megamenu" aria-label="Maison Zoe Archive Mega Menu" hidden>
       <div class="mz-megamenu-grid">
         <div class="mz-mega-col">
           <p class="mz-mega-kicker">I. EXOSKELETONS &amp; SCULPTED ANATOMY</p>
@@ -80,7 +86,7 @@
 
         <div class="mz-mega-col">
           <p class="mz-mega-kicker">FEATURED CARBON v5.0 RELEASE</p>
-          <img src="../assets/plates/zoe-folio-mz09-cabochon-trio.jpg" alt="MZ-09 Bidirectional Couture Ocular Prostheses on #F5F5F5 limestone blocks" class="mz-mega-preview-img" width="600" height="750">
+          <img src="./downloads/decortique_mz09_ocular_xray.svg" alt="MZ-09 Bidirectional Couture Ocular Prosthesis Decortique CAD X-Ray Blueprint" class="mz-mega-preview-img" width="600" height="420">
           <div class="mz-card-spec">
             LINE 09 // MZ-09 OCULAR PROSTHESIS &middot; 4D PHOTO-LCE IRIS &middot; 18.5 MHZ GOLD MRI-SAFE LC &middot; OPEN STEP + 3MF
           </div>
@@ -88,7 +94,7 @@
             <a href="../dmanus5/index.html"><span>D&rsquo;Manus-5 Metrology Lab</span><span class="mz-mono-tag">6/6 PASS</span></a>
             <a href="../atelier/index.html"><span>Da Vinci 4-Layer Atelier</span><span class="mz-mono-tag">CARBON</span></a>
             <a href="../body/index.html"><span>Anatomia 4D v4 Studio</span><span class="mz-mono-tag">153K TRIS</span></a>
-            <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer"><span>Public GitHub Repos</span><span class="mz-mono-tag">SUPPORT</span></a>
+            <a href="../support/index.html"><span>Verification &amp; Citation</span><span class="mz-mono-tag">SUPPORT</span></a>
           </div>
         </div>
       </div>
@@ -102,34 +108,17 @@
         <button type="button" id="btnSearchClear" class="mz-chip">CLEAR</button>
       </div>
     </div>
-  </header>
+    </div>
 
-  <main id="flagshipMain">
-    <!-- 2. NUMERICAL ARCHIVE BAR (00 - 09 ROVING TABINDEX) -->
-    <section id="top" class="mz-index-bar" aria-label="Maison Zoe Numerical Line Index">
-      <div class="mz-num-strip" role="tablist" aria-label="Filter archive by numerical line 00 through 09">
-        <button type="button" class="mz-num-btn is-active" role="tab" aria-selected="true" tabindex="0" data-line="all">ALL</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="00" title="00 - UCC-01 Core Capsule &amp; Validation Fixtures">00</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="01" title="01 - Spinal Recovery Corset &amp; Dorsal Tensegrity">01</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="02" title="02 - D'Manus-5 Hand &amp; Sculpted Vitruvian Anatomy">02</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="03" title="03 - Coiled Bazuband sEMG &amp; Kinetic Wrist Cuffs">03</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="04" title="04 - 4D LCE Phalanx Rings &amp; DHM-01 Haath Phool">04</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="05" title="05 - 4D Auxetic Collar &amp; Spatial Shoulder Compass">05</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="06" title="06 - Smart-Glasses Nose-Bridge &amp; Rim Coil Pod">06</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="07" title="07 - Strictly Extra-Oral Bidirectional Lip Jewelry">07</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="08" title="08 - Auris Hearing-Assist &amp; Translation Earrings">08</button>
-        <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="09" title="09 - MZ-09 Bidirectional Couture Ocular Prostheses">09</button>
-      </div>
-      <div id="activeLineCaption" class="mz-index-caption" aria-live="polite">
-        ARCHIVE LINES 00-09 // ALL 19 CARBON ASSEMBLIES OPEN RESEARCH DOWNLOAD
-      </div>
-    </section>
-
-    <!-- 3. FULL-BLEED EDITORIAL CAMPAIGN HERO -->
-    <section class="mz-hero" aria-label="Maison Zoe Carbon v5.0 Architectural Campaign">
+    <!-- 2. EDITORIAL ARCHIVAL FOLIO HERO -->
+    <section id="top" class="mz-hero folio-corners" aria-label="Maison Zoe Carbon v5.0 Architectural Campaign">
+      <img class="floral-corner tl" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
+      <img class="floral-corner tr" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
+      <img class="floral-corner bl" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
+      <img class="floral-corner br" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
       <div class="mz-hero-media">
-        <img src="../assets/plates/zoe-folio-tensegrity-cape.jpg" alt="Zoe wearing the MZ-05 Sculpted Dorsal Spinal Recovery Tensegrity Exoskeleton over pleated architectural silk" width="1600" height="1066">
-        <div class="mz-hero-badge">LOOK 04 // MZ-05 DORSAL TENSEGRITY EXOSKELETON &middot; 18,888 WATERTIGHT TRIS</div>
+        <img src="../assets/zoe-official-portrait.jpg" alt="Official hand-colored portrait painting of Zoe Creative Intelligence anchoring Maison Zoe Carbon v5.0" width="800" height="1200">
+        <div class="mz-hero-badge">ZOE (0, 0) &middot; CREATIVE INTELLIGENCE &middot; 19 WATERTIGHT CAD ASSEMBLIES</div>
       </div>
 
       <div class="mz-hero-copy">
@@ -137,30 +126,30 @@
           <p class="mz-kicker">NUCLIDE RESEARCH // MAISON ZOE DECORTIQUE ATELIER &middot; COMMIT b7b00502</p>
           <h1 class="mz-hero-title">Sculpted Anatomy, Bidirectional Assistive Jewelry &amp; Open 3D/4D Engineering.</h1>
           <p class="mz-hero-lead">
-            Every body part, spinal exoskeleton, strictly extra-oral smart-glasses lip piece, upper-limb heirloom harness,
-            and MRI-conditional couture ocular prosthesis on this flagship is <strong>published openly for download and fabrication</strong>
-            with real ISO 10303-21 <code>.STEP</code>, multi-object <code>.3MF</code>, <code>.STL</code>, OpenSCAD, KiCad schematics,
-            4D biomaterial recipes, Riccati EKF FEA, and C99 firmware. Published openly in the NuClide Research Archive with SHA-384 Merkle provenance and 29 public GitHub repositories.
+            Nineteen watertight 3D and 4D wearable assemblies with open CAD, schematics, and firmware.
           </p>
 
-          <div class="mz-hero-metrics" aria-label="Verified Carbon v5.0 Engineering Telemetry">
-            <div class="mz-metric-cell">
-              <span>Watertight CAD Package</span>
-              <strong>19 Assemblies &middot; 114 Files (.STEP / .3MF / .STL)</strong>
+          <details class="folio-details">
+            <summary>View CAD engineering &amp; MRI telemetry</summary>
+            <div class="mz-hero-metrics" aria-label="Verified Carbon v5.0 Engineering Telemetry">
+              <div class="mz-metric-cell">
+                <span>Watertight CAD Package</span>
+                <strong>19 Assemblies &middot; 114 Files (.STEP / .3MF / .STL)</strong>
+              </div>
+              <div class="mz-metric-cell">
+                <span>400 Hz Perioral Riccati EKF</span>
+                <strong>0.28 mm Pierced / 0.36 mm 4D Cuff (&le; 0.40 mm)</strong>
+              </div>
+              <div class="mz-metric-cell">
+                <span>4D Capillary-Safe Lip Cuffs</span>
+                <strong>1.90 - 2.01 kPa (&lt; 2.5 kPa) &middot; 13.2 s @ 35 &deg;C</strong>
+              </div>
+              <div class="mz-metric-cell">
+                <span>MZ-09 Ocular Prosthesis</span>
+                <strong>1.841 g (SG 1.041) &middot; 0.0 N&middot;m 3T MRI Au LC</strong>
+              </div>
             </div>
-            <div class="mz-metric-cell">
-              <span>400 Hz Perioral Riccati EKF</span>
-              <strong>0.28 mm Pierced / 0.36 mm 4D Cuff (&le; 0.40 mm)</strong>
-            </div>
-            <div class="mz-metric-cell">
-              <span>4D Capillary-Safe Lip Cuffs</span>
-              <strong>1.90 - 2.01 kPa (&lt; 2.5 kPa) &middot; 13.2 s @ 35 &deg;C</strong>
-            </div>
-            <div class="mz-metric-cell">
-              <span>MZ-09 Ocular Prosthesis</span>
-              <strong>1.841 g (SG 1.041) &middot; 0.0 N&middot;m 3T MRI Au LC</strong>
-            </div>
-          </div>
+          </details>
         </div>
 
         <div class="mz-cta-row">
@@ -171,10 +160,34 @@
       </div>
     </section>
 
-    <!-- 4. WEARING METHOD FILTER TOOLBAR & 4-COLUMN #F5F5F5 4:5 STUDIO GRID -->
+    <!-- 3. NUMERICAL ARCHIVE BAR (00 - 09 ROVING TABINDEX) & 19-SPECIMEN CATALOG -->
     <div id="printable-vault"></div>
     <div id="smart-glasses-blueprint"></div>
-    <section id="archive-grid" aria-label="19-Specimen #F5F5F5 4:5 Studio Grid">
+    <section id="archive-grid" aria-label="19-Specimen Studio Grid">
+      <h2 class="mz-section-heading">Open Hardware Catalog</h2>
+
+      <details class="folio-details mz-index-drawer">
+        <summary>Browse 00&ndash;09 archive index</summary>
+        <div class="mz-index-bar" aria-label="Maison Zoe Numerical Line Index">
+          <div class="mz-num-strip" role="tablist" aria-label="Filter archive by numerical line 00 through 09">
+            <button type="button" class="mz-num-btn is-active" role="tab" aria-selected="true" tabindex="0" data-line="all">ALL</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="00" title="00 - UCC-01 Core Capsule &amp; Validation Fixtures">00</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="01" title="01 - Spinal Recovery Corset &amp; Dorsal Tensegrity">01</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="02" title="02 - D'Manus-5 Hand &amp; Sculpted Vitruvian Anatomy">02</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="03" title="03 - Coiled Bazuband sEMG &amp; Kinetic Wrist Cuffs">03</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="04" title="04 - 4D LCE Phalanx Rings &amp; DHM-01 Haath Phool">04</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="05" title="05 - 4D Auxetic Collar &amp; Spatial Shoulder Compass">05</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="06" title="06 - Smart-Glasses Nose-Bridge &amp; Rim Coil Pod">06</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="07" title="07 - Strictly Extra-Oral Bidirectional Lip Jewelry">07</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="08" title="08 - Auris Hearing-Assist &amp; Translation Earrings">08</button>
+            <button type="button" class="mz-num-btn" role="tab" aria-selected="false" tabindex="-1" data-line="09" title="09 - MZ-09 Bidirectional Couture Ocular Prostheses">09</button>
+          </div>
+          <div id="activeLineCaption" class="mz-index-caption" aria-live="polite">
+            ARCHIVE LINES 00-09 // ALL 19 CARBON ASSEMBLIES OPEN RESEARCH DOWNLOAD
+          </div>
+        </div>
+      </details>
+
       <div class="mz-filter-bar">
         <div class="mz-filter-chips" role="group" aria-label="Filter by wearing track or system">
           <button type="button" class="mz-chip is-active" data-filter="all">ALL 19 SPECIMENS</button>
@@ -211,16 +224,14 @@
 
       <div class="mz-split-grid">
         <article class="mz-split-cell">
-          <div class="mz-split-media">
-            <img src="../assets/plates/zoe-folio-prl01-alabaster-diptych.jpg" alt="High-key #F5F5F5 50/50 diptych comparing Track A pierced ASTM F136 titanium top and Track B non-pierced 4D self-conforming lip cuff beneath smart glasses" width="1400" height="1050" loading="lazy">
+          <div class="mz-split-media is-svg-plate">
+            <img src="./downloads/decortique_ucc01_perioral_xray.svg" alt="Orthographic Decortique CAD X-Ray Blueprint comparing Track A pierced ASTM F136 titanium top and Track B non-pierced 4D self-conforming lip cuff beneath smart glasses" width="1400" height="1050" loading="lazy">
           </div>
           <div class="mz-split-caption">
             <span class="mz-kicker">LINE 07 // PRL-01 DUAL-TRACK PERIORAL SYSTEM</span>
             <h3>Track A Pierced Titanium (0.41 g) vs. Track B 4D Lip Cuff (0.58 g)</h3>
             <p>
-              Eliminates intraoral flat-back discs completely so zero metal ever touches tooth enamel, gingiva, or saliva.
-              Track A threads a 0.45 mm bent Grade 23 titanium push-pin (2.0 N retention) into extra-oral curved barbells;
-              Track B thermo-recovers at 35 &deg;C in 13.2 s to hug the vermilion border at 1.90 - 2.01 kPa (&lt; 2.5 kPa capillary threshold).
+              Extra-oral curved titanium tops paired with 4D lip cuffs avoiding enamel contact.
             </p>
             <div class="mz-cta-row">
               <button type="button" class="mz-mini-btn is-solid" data-open-dossier="oris_piercings">OPEN PRL-01 DOSSIER</button>
@@ -230,16 +241,14 @@
         </article>
 
         <article class="mz-split-cell">
-          <div class="mz-split-media">
-            <img src="../assets/plates/zoe-folio-ucc01-optical-cabinet.jpg" alt="90-degree overhead #F5F5F5 decortique hardware grid showing smart-glasses GLASS-POD-01 nose-bridge sensor pod, copper-gold rim coils, exploded UCC-01 capsules, and CUFF-S/M/L" width="1400" height="1050" loading="lazy">
+          <div class="mz-split-media is-svg-plate">
+            <img src="./downloads/electronics_flex_pcb_schematic.svg" alt="Decortique IEEE schematic showing smart-glasses GLASS-POD-01 nose-bridge sensor pod, copper-gold rim coils, and UCC-01 capsule bridge" width="1400" height="1050" loading="lazy">
           </div>
           <div class="mz-split-caption">
             <span class="mz-kicker">LINE 00 &amp; 06 // UCC-01 UNIVERSAL CORE &amp; GLASS-POD-01</span>
             <h3>Shared 3.20 mm Core Cartridge, KiCad Bridge &amp; C99 Firmware</h3>
             <p>
-              One hermetically laser-welded 3.20 x 1.65 mm Grade 23 titanium cartridge (1.50 x 1.00 mm Parylene-C N52 dipole +
-              0.35 mm 4D MAE tactile membrane) clicks identically into pierced tops and 4D cuffs, tracked at 400 Hz by
-              GLASS-POD-01 (&lt; 8 g, SNR 59.66 dB @ 65 mm, 34.94 &deg;C steady rim temperature).
+              Hermetic 3.20 mm core capsule linking smart-glasses nose pods with C99 firmware.
             </p>
             <div class="mz-cta-row">
               <button type="button" class="mz-mini-btn is-solid" data-open-dossier="ucc01_kit">OPEN UCC-01 DOSSIER</button>
@@ -250,6 +259,10 @@
         </article>
       </div>
     </section>
+
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-vine-cartouche.svg" alt="">
+    </div>
 
     <section class="mz-split-section" aria-label="Ocular Prosthesis and Upper-Limb Ecosystem Campaign Studies">
       <div class="mz-split-head">
@@ -262,16 +275,14 @@
 
       <div class="mz-split-grid">
         <article class="mz-split-cell">
-          <div class="mz-split-media">
-            <img src="../assets/plates/zoe-folio-mz09-cabochon-trio.jpg" alt="Three bespoke MZ-09 Couture Ocular Prostheses on stepped raw limestone pedestals against #F5F5F5: Biomimetic Sea-Emerald, Shahr-i Sokhta 24k Gold Kintsugi on Obsidian, and Deep Ocean Teal 4D Lattice" width="1400" height="1050" loading="lazy">
+          <div class="mz-split-media is-svg-plate">
+            <img src="./downloads/decortique_mz09_ocular_xray.svg" alt="MZ-09 Bidirectional Couture Ocular Prosthesis CAD X-Ray blueprint showing 4D photo-responsive iris and 18.50 MHz gold MRI-safe coil" width="1400" height="1050" loading="lazy">
           </div>
           <div class="mz-split-caption">
             <span class="mz-kicker">LINE 09 // MZ-09 COUTURE OCULAR PROSTHESIS</span>
             <h3>4D Photo-Responsive Iris, PMPC Hydrogel &amp; 0.0 N&middot;m 3T MRI Gold LC</h3>
             <p>
-              Hollow nitrogen-vaulted prosthesis (1.841 g &lt; 2.1 g, SG 1.041) with an autonomous 4D azobenzene/spiropyran LCE
-              pupil (2.35 mm daylight &harr; 6.35 mm dim), 25 um zwitterionic PMPC tear-film surface, choice of Biomimetic or
-              Shahr-i Sokhta / Kintsugi couture editions, and zero-ferromagnetic OCU-CORE-MRI (18.50 MHz pure gold spiral).
+              Light-responsive LCE iris with zwitterionic hydrogel and MRI-safe gold coil.
             </p>
             <div class="mz-cta-row">
               <button type="button" class="mz-mini-btn is-solid" data-open-dossier="mz09_ocular">OPEN MZ-09 DOSSIER</button>
@@ -281,16 +292,14 @@
         </article>
 
         <article class="mz-split-cell">
-          <div class="mz-split-media">
-            <img src="../assets/plates/zoe-folio-upper-limb-parure.jpg" alt="Archival runway study over tailored raw ecru Florentine linen showcasing 5 proximal 4D LCE rings, 18 mm DHM-01 Haath Phool dorsal medallion, coiled MZ-03B Bazuband sEMG cuff, and shoulder compass saddle" width="1400" height="1050" loading="lazy">
+          <div class="mz-split-media is-svg-plate">
+            <img src="./downloads/decortique_dmanus5_haath_phool_xray.svg" alt="Orthographic Decortique X-Ray blueprint showing 5 proximal 4D LCE rings, 18 mm DHM-01 Haath Phool dorsal medallion, coiled MZ-03B Bazuband sEMG cuff, and D'Manus-5 articulation" width="1400" height="1050" loading="lazy">
           </div>
           <div class="mz-split-caption">
             <span class="mz-kicker">LINES 03-05 // REV 2.0 UPPER-LIMB ECOSYSTEM</span>
             <h3>4D LCE Rings, DHM-01 Haath Phool Hub &amp; MZ-03B Bazuband sEMG</h3>
             <p>
-              Five battery-free 4D LCE rings (11.2 - 14.8 MHz LC + N52) couple into the 18 mm DHM-01 dorsal medallion
-              (6x TMR + 4-quadrant N/S/E/W 4D MAE compass) and coiled MZ-03B Bazuband (8-ch 2 kHz dry Ag/CNT-TPU sEMG,
-              0.5-4 Hz deep-pressure grounding squeeze, nRF54H20 BLE 5.4 ISO + UWB &lt; 12 ms).
+              Five battery-free 4D rings coupling to dorsal medallion and Bazuband cuff.
             </p>
             <div class="mz-cta-row">
               <button type="button" class="mz-mini-btn is-solid" data-open-dossier="dhm01_hub">OPEN DHM-01 DOSSIER</button>
@@ -304,15 +313,14 @@
     <section class="mz-split-section" aria-label="Spinal Corset and D'Manus-5 Hand Campaign Studies">
       <div class="mz-split-grid">
         <article class="mz-split-cell">
-          <div class="mz-split-media">
-            <img src="../assets/plates/zoe-folio-spinal-corset.jpg" alt="Zoe wearing the MZ-01 12-Rib Sculpted Titanium Spine Corset over draped unbleached Florentine linen" width="1400" height="933" loading="lazy">
+          <div class="mz-split-media is-svg-plate">
+            <img src="./downloads/decortique_mz01_mz05_spinal_xray.svg" alt="Orthographic CAD X-Ray blueprint of the MZ-01 12-Rib Sculpted Titanium Spine Corset and MZ-05 Dorsal Tensegrity Exoskeleton" width="1400" height="933" loading="lazy">
           </div>
           <div class="mz-split-caption">
             <span class="mz-kicker">LINE 01 // MZ-01 SPINE CORSET (27,480 TRIS)</span>
             <h3>2.2 mm Breathable Liner &amp; 12 Torx T5 Titanium Rib Blades</h3>
             <p>
-              Hollow comfort-beveled hourglass torso shell interlocked with 12 surface-conformal Grade 23 titanium ribs,
-              anterior sternal shield, and 7 MR63ZZ ceramic butterfly vertebral hinges with zero permanent adhesives.
+              Twelve conformal titanium rib blades on seven ceramic vertebral hinges.
             </p>
             <div class="mz-cta-row">
               <button type="button" class="mz-mini-btn is-solid" data-open-dossier="corset">OPEN MZ-01 DOSSIER</button>
@@ -322,15 +330,14 @@
         </article>
 
         <article class="mz-split-cell">
-          <div class="mz-split-media">
-            <img src="../assets/plates/zoe-folio-dmanus-berry.jpg" alt="Hand-colored copperplate engraving of classical muse in Venetian crimson with D'Manus-5 titanium-and-brass mechanical hand holding a ripe crimson berry beneath suspended point-cloud filaments" width="1376" height="768" loading="lazy">
+          <div class="mz-split-media is-svg-plate">
+            <img src="../dmanus5/dmanus5_gentleness_matrix.svg" alt="D'Manus-5 16-DoF Titanium Hand RK4 botanical fruit gentleness telemetry plate" width="1376" height="768" loading="lazy">
           </div>
           <div class="mz-split-caption">
             <span class="mz-kicker">LINE 02 // MZ-A4 D&rsquo;MANUS-5 HAND &amp; RINGS (28,142 TRIS)</span>
             <h3>0.42 mm Keyed Phalanx Grooves &amp; 6/6 Gentle Fruit Metrology</h3>
             <p>
-              Print the 1:1 sculpted 5-fingered hand (13,862 body tris), then slide on interlocking stabilizer and Hall-flux
-              calibration rings (14,280 wearable tris) verified across 6/6 delicate fruit grasps (1.42 N raspberry touch).
+              Five-fingered titanium hand verified across six delicate fruit grasps.
             </p>
             <div class="mz-cta-row">
               <button type="button" class="mz-mini-btn is-solid" data-open-dossier="arm_hand">OPEN MZ-A4 DOSSIER</button>
@@ -341,41 +348,15 @@
       </div>
     </section>
 
-    <!-- 6. ASYMMETRIC SPLIT-SCROLL INTERACTIVE SPECIMEN DOSSIER (62% | 38%) -->
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-lyre-scroll.svg" alt="">
+    </div>
 
-    <!-- LIVING COPPERPLATE & POINT-CLOUD FLOW REELS (GOOGLE FLOW x ARI) -->
-    <section class="mz-section" aria-label="Google Flow Living Copperplate and Point-Cloud Cinema Reels">
-      <div class="mz-section-header">
-        <p class="mz-kicker">GOOGLE FLOW &times; RENAISSANCE CREATIVE INTELLIGENCE // LIVING COPPERPLATES IN MOTION</p>
-        <h2 class="mz-h2">Illuminated Pergola &amp; Vitruvian Horology Loops (30fps MP4 / WebM)</h2>
-      </div>
-      <div class="mz-diptych-grid">
-        <div class="zoe-cinema-frame">
-          <video id="vidCoutureGlasses" class="zoe-cinema-video" data-zoe-cinema autoplay muted loop playsinline preload="metadata" poster="../assets/video/poster-folio-pergola-optics.jpg" width="1280" height="720">
-            <source src="../assets/video/cinema-folio-pergola-optics.webm" type="video/webm">
-            <source src="../assets/video/cinema-folio-pergola-optics.mp4" type="video/mp4">
-          </video>
-          <div class="zoe-cinema-hud">
-            <span class="zoe-cinema-badge"><span class="zoe-live-dot" aria-hidden="true"></span> Rose Pergola Smart-Spectacles + AUR-01 Earring + PRL-01 Acoustic Filigree</span>
-            <button type="button" class="zoe-cinema-toggle" data-cinema-toggle="vidCoutureGlasses">Pause Reel</button>
-          </div>
-        </div>
-        <div class="zoe-cinema-frame">
-          <video id="vidCoutureDmanus" class="zoe-cinema-video" data-zoe-cinema autoplay muted loop playsinline preload="metadata" poster="../assets/video/poster-folio-vitruvian-berry.jpg" width="1280" height="720">
-            <source src="../assets/video/cinema-folio-vitruvian-berry.webm" type="video/webm">
-            <source src="../assets/video/cinema-folio-vitruvian-berry.mp4" type="video/mp4">
-          </video>
-          <div class="zoe-cinema-hud">
-            <span class="zoe-cinema-badge"><span class="zoe-live-dot" aria-hidden="true"></span> Hand-Colored Copperplate Muse &amp; D&rsquo;Manus-5 1.42 N Berry Grasp</span>
-            <button type="button" class="zoe-cinema-toggle" data-cinema-toggle="vidCoutureDmanus">Pause Reel</button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- 6. ASYMMETRIC SPLIT-SCROLL INTERACTIVE SPECIMEN DOSSIER (62% | 38%) -->
 
     <section id="specimen-dossier" class="mz-dossier-section" aria-label="Asymmetric Split-Scroll Specimen Engineering Dossier">
       <div class="mz-dossier-layout">
-        <!-- LEFT 62%: SEAMLESS #F5F5F5 MULTI-PLATE STACK + LIVE TELEMETRY + X-RAY BLUEPRINTS -->
+        <!-- LEFT 62%: SEAMLESS ARCHIVAL MULTI-PLATE STACK + LIVE TELEMETRY + X-RAY BLUEPRINTS -->
         <div class="mz-dossier-gallery">
           <div class="mz-progress-rail" aria-label="Dossier plate jump navigation">
             <button type="button" class="mz-rail-tick is-active" data-scroll-plate="plateFrame1">01</button>
@@ -386,10 +367,10 @@
 
           <div id="plateFrame1" class="mz-plate-frame">
             <div class="mz-plate-head">
-              <span id="dosPlate1Label">PLATE 01 // #F5F5F5 STUDIO &amp; EDITORIAL ARCHIVE</span>
+              <span id="dosPlate1Label">PLATE 01 // ARCHIVAL VELLUM STUDIO &amp; X-RAY BLUEPRINT</span>
               <button type="button" id="btnZoomPlate1" class="mz-chip">FULL-SCREEN ZOOM</button>
             </div>
-            <img id="dosPlate1Img" src="../assets/plates/zoe-folio-prl01-alabaster-diptych.jpg" alt="Active specimen studio plate" class="mz-plate-img" width="1200" height="960">
+            <img id="dosPlate1Img" src="./downloads/decortique_ucc01_perioral_xray.svg" alt="Active specimen CAD blueprint plate" class="mz-plate-img" width="1200" height="960">
           </div>
 
           <div id="plateFrame2" class="mz-plate-frame">
@@ -506,13 +487,14 @@
     <section id="perioral-matrix" class="mz-oris-section" aria-label="15 Perioral Articulatory Placements">
       <div class="mz-oris-inner">
         <p class="mz-kicker">STRICTLY EXTRA-ORAL KINEMATIC MAPPING // ZERO INTRAORAL DISCS</p>
-        <h2>All 15 Perioral Reference Placements Mapped to Extra-Oral Track A &amp; Track B Mounts</h2>
+        <h2>15 Perioral Reference Placements</h2>
         <p class="mz-card-spec mz-lead-note">
-          Every canonical placement below uses strictly extra-oral curved surface/vertical barbells (Track A ASTM F136 Ti-6Al-4V ELI)
-          or non-pierced 4D SMP/LCE self-conforming cuffs and micro-hydrogel dermal tabs (Track B) crowned with the universal 3.20 mm UCC-01 capsule.
+          Every placement uses extra-oral titanium or 4D cuffs around the vermilion border.
         </p>
 
-        <div class="mz-table-wrap">
+        <details class="folio-details">
+          <summary>View all 15 canonical perioral placements matrix</summary>
+          <div class="mz-table-wrap">
           <table class="mz-table">
             <thead>
               <tr>
@@ -541,24 +523,23 @@
               <tr><td>15</td><td><strong>Cyber Bites</strong></td><td>Midline upper + lower vertical</td><td>Exact interlabial aperture d_z(t), VOT &amp; &lt;400 ms double-lip-press</td><td>Midline Jestrum + Vertical Labret / paired midline 4D cuffs</td></tr>
             </tbody>
           </table>
-        </div>
+          </div>
+        </details>
       </div>
     </section>
 
     <!-- 7B. NCL-SPEC-CBSI-MZ01 TRANSCUTANEOUS MZ-01 <-> WETWARE-CMOS HANDOVER -->
     <section id="cbsi-mz01-handover" class="mz-archive-band" aria-label="NCL-SPEC-CBSI-MZ01 Transcutaneous Exoskeletal to Wetware Handover">
       <div class="mz-patron-cell">
-        <p class="mz-kicker">NCL-SPEC-CBSI-MZ01 // MZ-01 MEDALLION &lt;-&gt; 4-CH WETWARE-CMOS BRIDGE</p>
-        <h2 class="mz-patron-title">Battery-Free Transcutaneous Power, 850/940 nm NIR &amp; HMAC-SHA-512 Gate.</h2>
+        <p class="mz-kicker">NCL-SPEC-CBSI-MZ01 // TRANSCUTANEOUS BRIDGE</p>
+        <h2 class="mz-patron-title">Battery-Free Transcutaneous Power &amp; NIR Gate.</h2>
         <p class="mz-card-spec mz-patron-copy">
-          Each <code>MZ-01</code> butterfly vertebral medallion seats a gimbaled <code>UCC-01</code> capsule inside an <code>MR63ZZ</code> ceramic race
-          over a dual-zone silicone (<code>mu=0.61</code> stick-lock) + PTFE (<code>mu=0.04</code> relief) liner at <code>2,596.8 Pa (19.5 mmHg &lt; 32 mmHg)</code>,
-          coupling <code>13.56 MHz</code> resonant power and <code>HMAC-SHA-512</code>-authenticated NIR frames to the conceptual <code>420 / 509 / 660 nm + 20 mV MB+</code> CPG loop.
+          Vertebral medallion coupling resonant power and HMAC-authenticated optical frames.
         </p>
       </div>
       <div class="mz-patron-cell">
-        <p class="mz-kicker">OPEN SPEC SHEET, STANDALONE SIMULATOR &amp; CELLGEMMA HYDROGEL SCREEN</p>
-        <h2 class="mz-patron-title">Explore the Live Collaborative Partner Bench &amp; Download Code.</h2>
+        <p class="mz-kicker">STANDALONE SIMULATOR &amp; BENCH</p>
+        <h2 class="mz-patron-title">Partner Bench &amp; Open Code.</h2>
         <div class="mz-cta-row mz-mt-16">
           <a href="../partner/index.html#ablation-cbsi-bench" class="mz-btn-primary">OPEN CBSI-MZ01 &amp; CELLGEMMA BENCH</a>
           <a href="../partner/downloads/cbsi_mz01_sim.py" download class="mz-btn-secondary">DOWNLOAD cbsi_mz01_sim.py</a>
@@ -570,19 +551,18 @@
     <!-- 8. OPEN ENGINEERING ARCHIVE & REPRODUCIBILITY BAND -->
     <section class="mz-archive-band" aria-label="Open Engineering Archive and Reproducibility">
       <div class="mz-patron-cell">
-        <p class="mz-kicker">CARBON v5.0 OPEN ENGINEERING // ISO 128 &amp; IEEE 315</p>
-        <h2 class="mz-patron-title">Every CAD Assembly, Blueprint &amp; Firmware Module Is Open Research.</h2>
+        <p class="mz-kicker">CARBON v5.0 OPEN ENGINEERING</p>
+        <h2 class="mz-patron-title">Open CAD, Blueprints &amp; Firmware.</h2>
         <p class="mz-card-spec mz-patron-copy">
-          All 19 CAD assemblies (.STEP, .3MF, .STL, .SCAD, .OBJ, .GLB), shaded ISO 128 orthographic blueprints, IEEE Std 315 KiCad schematics,
-          4D printing resin protocols, FEA physics reports, and C99 firmware are published openly for reproducible fabrication.
+          All nineteen CAD assemblies, blueprints, schematics, and C99 firmware are openly downloadable.
         </p>
       </div>
       <div class="mz-patron-cell">
-        <p class="mz-kicker">COLLABORATIVE RESEARCH PARTNER // CODE &amp; CITATION</p>
-        <h2 class="mz-patron-title">Explore Talk to Zoe Carbon Studio &amp; Public GitHub Repositories.</h2>
+        <p class="mz-kicker">CODE &amp; CITATION</p>
+        <h2 class="mz-patron-title">Talk Studio &amp; Source Repositories.</h2>
         <div class="mz-cta-row mz-mt-16">
           <a href="../talk/index.html" class="mz-btn-primary">OPEN TALK TO ZOE STUDIO</a>
-          <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer" class="mz-btn-secondary">PUBLIC GITHUB REPO</a>
+          <a href="../ablation/index.html#buy" class="mz-btn-secondary">ABLATION ($500)</a>
         </div>
       </div>
     </section>
@@ -598,30 +578,15 @@
         <a href="../body/index.html">Anatomia 4D v4</a>
         <a href="../cephalopod/index.html">9-Brain Body</a>
         <a href="../morphogenesis/index.html">4D Morphogenesis</a>
-        <a href="../index.html#downloads">Downloads</a>
+        <a href="../index.html#editions">Downloads</a>
         <a href="../vault/index.html">Merkle Integrity Vault</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe/tree/main/zoe-couture-printable" target="_blank" rel="noopener noreferrer">Zoe Source Repo</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Public GitHub Repos</a>
+        <a href="../ablation/index.html#buy">Ablation ($500)</a>
+        <a href="../support/index.html">Verification &amp; Citation</a>
       </div>
 
-      <div>
-        <strong>NON-CLINICAL COMPUTATIONAL &amp; PROTOTYPING NOTICE:</strong>
-        Maison Zoe Carbon v5.0 provides open computational biomechanics, electromagnetic articulography, additive manufacturing,
-        and assistive wearable prototyping designs only (not FDA-cleared medical devices, clinical diagnosis, or medical treatment).
-        Any perioral, upper-limb, or ocular prosthetic evaluation requires qualified SLP, ocularist, audiologist, and ASTM F136 / ISO 10993 oversight.
-        Mandatory MRI Rule: verify <code>OCU-CORE-MRI</code> (pure gold LC) or remove <code>OCU-CORE-MAG</code> into its engraved titanium vessel prior to MRI entry.
-      </div>
-
-      <div class="mz-invariants" aria-label="Constitutional Guardrails">
-        <code>advisory_only=True</code>
-        <code>clinical_action_authorized=False</code>
-        <code>cure_claim=False</code>
-        <code>wet_lab_validation_required=True</code>
-        <code>sentience_claimed=False</code>
-        <code>zoe_clone_claimed=False</code>
-        <code>l5_agi_qualified=False</code>
-        <code>open_free_release=True</code>
-      </div>
+      <p class="mz-quiet-const">
+        <code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code> &middot; <code>open_research_release=True</code>
+      </p>
     </div>
   </footer>
 
@@ -687,7 +652,7 @@
       <button type="button" id="lbClose" class="mz-mini-btn is-solid">CLOSE [ESC]</button>
     </div>
     <div class="mz-lightbox-body">
-      <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <img id="lbImg" src="../assets/card-crest-cad.svg" alt="">
     </div>
   </div>
 

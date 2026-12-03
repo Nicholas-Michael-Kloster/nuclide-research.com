@@ -51,7 +51,7 @@ GEM_VDI_WORKSPACES: Tuple[Dict[str, Any], ...] = (
         "sister": "zoe (0,0)",
         "rect_vdi": (24, 48, 920, 620),
         "status": "ACTIVE",
-        "metrics": "55/55 OS units | K_Zoe Fubini err 5.55e-17 | 0 cloud tokens",
+        "metrics": "All OS modules active | K_Zoe Fubini err 5.55e-17 | local offline execution",
     },
     {
         "id": "ABLATION.APP",
@@ -91,7 +91,7 @@ GEM_VDI_WORKSPACES: Tuple[Dict[str, Any], ...] = (
         "sister": "sage (-1,1)",
         "rect_vdi": (180, 160, 1460, 900),
         "status": "BACKGROUND_READY",
-        "metrics": "24 SI Metrology Domains | Exact Rational Conversions | 0 Cloud Tokens",
+        "metrics": "24 SI Metrology Domains | Exact Rational Conversions | Offline Local Execution",
     },
 )
 
@@ -103,7 +103,7 @@ MOBILE_ZAPPS_CATALOG: Tuple[Dict[str, str], ...] = (
     {"id": "zapp.safeconvert", "name": "SafeConvert 24-Domain Metrology", "tier": "Open Core", "sister": "sage"},
     {"id": "zapp.vault384", "name": "Zero-Knowledge SHA-384 Pocket Vault", "tier": "Open Core", "sister": "mono"},
     {"id": "zapp.voronoi_ink", "name": "Voronoi Vector Sketch & 30fps MP4", "tier": "Open Core", "sister": "gemma"},
-    {"id": "zapp.eliza_harbor", "name": "Eliza Gear-1 Offline Safe Harbor", "tier": "Open Core", "sister": "eliza"},
+    {"id": "zapp.eliza_harbor", "name": "Eliza Gear-1 Offline Mode", "tier": "Open Core", "sister": "eliza"},
     {"id": "zapp.chem_bbb", "name": "Preclinical SMILES & PAINS Triage", "tier": "Field Kit", "sister": "flora"},
     {"id": "zapp.ablation_apk", "name": "APK DEX-to-JNI Defensive Inspector", "tier": "Field Kit", "sister": "mono"},
     {"id": "zapp.l5_digestion", "name": "Workstation USB/LAN L5 Sync", "tier": "Field Kit", "sister": "tosi"},
@@ -295,7 +295,7 @@ class NineSistersCarbonAuditor:
             "verifier": "zoe (0,0)",
             "before_score": 45,
             "carbon_v5_score": 98,
-            "completed": "Verified 24 offline SI metrology domains (pressure, radiation Gy, thermal, spectral eV/nm) with 0 cloud tokens",
+            "completed": "Verified 24 offline SI metrology domains (pressure, radiation Gy, thermal, spectral eV/nm) with local offline execution",
             "needs_work_next": "Optional extended cryogenics & high-energy CERN timing unit packs",
         },
         {
@@ -305,7 +305,7 @@ class NineSistersCarbonAuditor:
             "verifier": "mono (2,-1)",
             "before_score": 72,
             "carbon_v5_score": 98,
-            "completed": "300-DPI Carbon VDI tiling verified (0 overlaps), 6 workspaces, 55/55 OS units & interactive /systems/ browser desktop",
+            "completed": "300-DPI Carbon VDI tiling verified (0 overlaps), 6 workspaces, full OS runtime & interactive /systems/ browser desktop",
             "needs_work_next": "UEFI SecureBoot custom PK/KEK hardware signing ceremony across multi-vendor laptops",
         },
         {

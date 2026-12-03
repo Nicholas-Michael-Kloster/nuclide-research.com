@@ -1,7 +1,7 @@
 /* ==========================================================================
  * Maison Zoe Carbon v5.0 - Smart-Glasses & Perioral/Upper-Limb Bridge Firmware
  * Target MCU : Nordic nRF5340-QKAA / nRF54H20 (ARM Cortex-M33 DSP + FPU)
- * License    : 100% Free Open Release (Non-Clinical Computational Research)
+ * License    : Open Research Release (Non-Clinical Computational Research)
  * Invariants : advisory_only=1, clinical_action_authorized=0, cure_claim=0
  * ========================================================================== */
 #ifndef MAISON_ZOE_BRIDGE_FW_H

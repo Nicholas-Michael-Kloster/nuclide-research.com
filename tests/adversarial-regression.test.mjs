@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -8,6 +9,27 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const CHROME_PATH = path.join(REPO_ROOT, "chrome.js");
+
+function computeMerkleRootSha384(leaves) {
+  if (leaves.length === 0) {
+    return crypto.createHash("sha384").update(Buffer.from("nuclide-site-empty/v1", "utf8")).digest("hex");
+  }
+  let level = leaves.map((leaf) =>
+    crypto.createHash("sha384").update(Buffer.from(`nuclide-site-leaf/v1\n${leaf.path}\n${leaf.sha384}`, "utf8")).digest()
+  );
+  const prefix = Buffer.from("nuclide-site-node/v1:", "utf8");
+  while (level.length > 1) {
+    if (level.length % 2 === 1) {
+      level.push(level[level.length - 1]);
+    }
+    const next = [];
+    for (let i = 0; i < level.length; i += 2) {
+      next.push(crypto.createHash("sha384").update(Buffer.concat([prefix, level[i], level[i + 1]])).digest());
+    }
+    level = next;
+  }
+  return level[0].toString("hex");
+}
 
 test("chrome.js NuClideKit normalizeKitList does not pollute Object.prototype on __proto__/constructor/toString codes", () => {
   const chromeCode = fs.readFileSync(CHROME_PATH, "utf8");
@@ -74,12 +96,14 @@ test("chrome.js NuClideKit normalizeKitList does not pollute Object.prototype on
   assert.equal(afterItems.length, 4, "Pinned artifact should increment null-prototype map cleanly");
 });
 
-test("legacy payment worker, shop, checkout adapter, and raw book reference directories remain absent", () => {
+test("legacy payment worker, shop, checkout adapter, and raw book/phone reference directories remain absent", () => {
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "workers")), false, "workers/ directory must not exist");
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "shop")), false, "shop/ directory must not exist");
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "shop", "checkout-adapter.js")), false, "shop/checkout-adapter.js must not exist");
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "phone_ideas")), false, "phone_ideas/ must never enter repository");
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "phone_books")), false, "phone_books/ must never enter repository");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "phone_9sisters")), false, "phone_9sisters/ must never enter repository");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "page_breaks")), false, "page_breaks/ raw phone folder must never enter repository");
 });
 
 test("search-index.json and sitemap.xml are well-formed and exclude /portfolio/ and /shop/", () => {
@@ -90,9 +114,58 @@ test("search-index.json and sitemap.xml are well-formed and exclude /portfolio/ 
   assert.equal(searchJson.html_page_count, 17, "search-index.json html_page_count must be 17");
   assert.equal(/\/portfolio\//i.test(searchRaw), false, "search-index.json must not reference /portfolio/");
   assert.equal(/\/shop\//i.test(searchRaw), false, "search-index.json must not reference /shop/");
+  for (const entry of searchJson.entries) {
+    for (const field of ["title", "summary", "description", "subtitle"]) {
+      if (typeof entry[field] === "string") {
+        assert.equal(/\.\.\.\s*$/.test(entry[field].trim()), false, `search-index.json entry ${entry.url || entry.title} has truncated '...' in ${field}`);
+      }
+    }
+  }
 
   const sitemapRaw = fs.readFileSync(path.join(REPO_ROOT, "sitemap.xml"), "utf8");
   assert.equal(sitemapRaw.includes("\u2014"), false, "sitemap.xml must contain zero U+2014");
   assert.equal(/\/portfolio\//i.test(sitemapRaw), false, "sitemap.xml must not contain /portfolio/");
   assert.equal(/\/shop\//i.test(sitemapRaw), false, "sitemap.xml must not contain /shop/");
+});
+
+test("integrity.json and SHA256SUMS.site match live site files and SHA-384 binary Merkle root with all 17 CSP pages", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
+  assert.equal(manifest.contract, "nuclide-site-integrity/v1");
+  assert.equal(manifest.hash_algorithm, "SHA-384");
+  assert.equal(manifest.file_count, manifest.files.length);
+  assert.equal(manifest.security_audit.passed, true);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 17);
+  assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
+
+  const sorted = [...manifest.files].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  const computedRoot = computeMerkleRootSha384(sorted);
+  assert.equal(computedRoot, manifest.merkle_root_sha384, "integrity.json merkle_root_sha384 mismatch");
+
+  const sumsLines = fs
+    .readFileSync(path.join(REPO_ROOT, "SHA256SUMS.site"), "utf8")
+    .trim()
+    .split(/\r?\n/)
+    .filter(Boolean);
+  assert.equal(sumsLines.length, manifest.files.length, "SHA256SUMS.site entry count must match integrity.json");
+
+  const sumsMap = new Map();
+  for (const line of sumsLines) {
+    const m = /^([0-9a-f]{64})\s\s(.+)$/.exec(line);
+    assert.ok(m, `Malformed SHA256SUMS.site line: ${line}`);
+    sumsMap.set(m[2], m[1]);
+  }
+
+  for (const entry of manifest.files) {
+    const full = path.join(REPO_ROOT, entry.path);
+    assert.ok(fs.existsSync(full), `integrity.json references missing file: ${entry.path}`);
+    const raw = fs.readFileSync(full);
+    const sha256 = crypto.createHash("sha256").update(raw).digest("hex");
+    const sha384 = crypto.createHash("sha384").update(raw).digest("hex");
+    const sri = "sha384-" + crypto.createHash("sha384").update(raw).digest("base64");
+    assert.equal(raw.length, entry.size_bytes, `Size mismatch for ${entry.path}`);
+    assert.equal(sha256, entry.sha256, `SHA-256 mismatch for ${entry.path}`);
+    assert.equal(sha384, entry.sha384, `SHA-384 mismatch for ${entry.path}`);
+    assert.equal(sri, entry.sri, `SRI mismatch for ${entry.path}`);
+    assert.equal(sumsMap.get(entry.path), sha256, `SHA256SUMS.site mismatch for ${entry.path}`);
+  }
 });

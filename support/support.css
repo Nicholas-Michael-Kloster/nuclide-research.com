@@ -1,136 +1,92 @@
 /* ==========================================================================
-   nuclide-research.com/support - Open-Research Stewardship & Collector Editions
-   Inherits Archival Vellum & Nocturnal Velvet tokens from ../styles.css
-   Zero external CDNs | Zero inline styles | Zero horizontal overflow at 390px
+   nuclide-research.com/support - Open Collaboration, Verification & Citation
+   Warm Archival Vellum (#FDF6E4) + Nocturnal Velvet + WCAG 2.1 AAA
+   Zero external CDNs | Zero inline styles | Zero overflow at 375px / 390px / 1440px
    ========================================================================== */
 
+body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ruby);
+  outline-offset: 2px;
+}
+
+body[data-theme="nocturnal"] :focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
 .support-subhero {
-  padding: 42px 0 38px;
+  padding: 32px 0 38px;
 }
 
 .support-hero-inner {
-  max-width: 78ch;
+  max-width: 62ch;
   margin-inline: auto;
   text-align: center;
 }
 
 .support-hero-lead {
   margin: 0 auto;
-  max-width: 68ch;
+  max-width: 62ch;
+  font-size: 1.04rem;
+  line-height: 1.65;
 }
 
 .support-hero-actions {
   justify-content: center;
 }
 
-/* Collector Editions Image-Forward Gallery */
-.editions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.edition-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  border: 1.5px solid var(--rule);
-  box-shadow: var(--shadow-folio), inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px var(--rule-soft);
-  overflow: hidden;
-  min-width: 0;
-  transition: transform 0.18s ease, box-shadow 0.2s ease;
-}
-
-.edition-card:hover {
-  transform: translateY(-3px);
-}
-
-.edition-plate-frame {
-  padding: 14px;
-  background: #140810;
-  border-bottom: 1.5px solid var(--rule);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.merch-img {
-  width: 100%;
-  height: 224px;
-  object-fit: contain;
-  border-radius: 8px;
-  transition: transform 0.35s ease;
-}
-
-.edition-card:hover .merch-img {
-  transform: scale(1.03);
-}
-
-.edition-body {
-  padding: 18px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.edition-body h3 {
-  font-size: 1.08rem;
-  margin-bottom: 6px;
-}
-
-.edition-body p {
-  margin: 0;
-  font-size: 0.87rem;
-  color: var(--ink-soft);
-  line-height: 1.55;
-}
-
-.edition-body code {
-  font-size: 0.78rem;
-  color: var(--teal);
-}
-
-/* Research & Maintenance Focus (4 symmetrical cards) */
-.focus-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.focus-grid .cap-card h3 {
-  font-size: 1.08rem;
-  margin-bottom: 8px;
-}
-
-.focus-grid .cap-card code {
-  font-size: 0.78rem;
-  color: var(--teal);
-}
-
-.focus-grid .cap-card code,
-main code {
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-
-.support-inline-link {
-  margin-top: 10px !important;
-}
-
-.support-shop-callout {
+/* Collaboration & Verification Filter Toolbar */
+.collab-filter-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin-top: 26px;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
-/* Stewardship Tiers Grid */
+.filter-chip {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--rule);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--ruby);
+  color: var(--ruby);
+}
+
+.filter-chip.is-active {
+  background: var(--ruby);
+  border-color: var(--gold);
+  color: #FFFDF6;
+  box-shadow: 0 6px 18px rgba(179, 18, 55, 0.22);
+}
+
+body[data-theme="nocturnal"] .filter-chip.is-active {
+  background: #B91C40;
+  border-color: var(--gold-bright);
+  color: #FFFDF6;
+}
+
+/* Verification & Citation Cards Grid */
 .support-tier-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .support-tier-card {
@@ -138,109 +94,191 @@ main code {
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  padding: 22px 20px;
+  padding: 24px 22px;
   border-radius: var(--radius-md);
   background: var(--bg-card);
-  border: 1.5px solid var(--rule);
-  box-shadow: var(--shadow-folio);
+  border: 2px solid var(--vermilion);
+  box-shadow: inset 0 0 0 4px var(--bg-card), inset 0 0 0 5.5px var(--gold), var(--shadow-folio);
   min-width: 0;
-  transition: transform 0.16s ease, border-color 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
 }
 
 .support-tier-card:hover {
   transform: translateY(-2px);
-  border-color: var(--ruby);
 }
 
 .support-tier-price {
-  font-family: var(--font-serif);
-  font-size: 1.56rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--ruby);
-  line-height: 1.15;
+  line-height: 1.35;
 }
 
 .support-tier-title {
   font-family: var(--font-serif);
-  font-size: 1.04rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--ink);
-  margin-top: 4px;
+  margin: 6px 0 0;
 }
 
 .support-tier-perk {
   margin: 8px 0 0;
-  font-size: 0.87rem;
+  font-size: 0.96rem;
   color: var(--ink-soft);
-  line-height: 1.55;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.folio-details {
+  margin-top: 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  padding: 6px 12px;
+}
+
+.folio-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ruby);
+  cursor: pointer;
+}
+
+.support-detail-text {
+  margin: 6px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .support-tier-cta {
   width: 100%;
-  padding: 9px 14px;
-  font-size: 0.85rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
 }
 
-/* Fixed-Scope Audits & Open-Science Grants */
-.audits-grid {
+/* Vector Crest & Printable SVG Emblems Showcase */
+.support-emblem-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
-.audit-card {
+.support-emblem-card {
   display: flex;
   flex-direction: column;
-  padding: 24px;
   border-radius: var(--radius-md);
   background: var(--bg-card);
-  border: 1.5px solid var(--rule);
-  border-top: 3px solid var(--gold);
-  box-shadow: var(--shadow-folio);
+  border: 2px solid var(--vermilion);
+  box-shadow: inset 0 0 0 4px var(--bg-card), inset 0 0 0 5.5px var(--gold), var(--shadow-folio);
+  overflow: hidden;
   min-width: 0;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
 }
 
-.audit-card h3 {
-  font-size: 1.16rem;
-  margin-bottom: 10px;
+.support-emblem-card:hover {
+  transform: translateY(-2px);
 }
 
-.audit-card p {
-  margin: 0 0 18px;
-  font-size: 0.91rem;
-  color: var(--ink-soft);
-  line-height: 1.6;
+.support-emblem-frame {
+  padding: 18px;
+  background: #FDF6E4;
+  border-bottom: 1.5px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 210px;
+}
+
+.support-emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.support-emblem-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   flex: 1;
 }
 
-.audit-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule-soft);
+.support-emblem-body .cap-kicker {
+  font-size: 0.8125rem;
 }
 
-@media (max-width: 1040px) {
-  .focus-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.support-emblem-body h3 {
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.support-emblem-body p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 62ch;
+  flex: 1;
+}
+
+.support-emblem-body .btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.chapter-num,
+.eyebrow {
+  font-size: 0.8125rem;
+}
+
+main code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  .editions-grid,
-  .support-tier-grid {
+  .support-tier-card:hover,
+  .support-emblem-card:hover {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 980px) {
+  .support-emblem-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 720px) {
-  .audits-grid {
+  .support-tier-grid,
+  .support-emblem-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 640px) {
-  .editions-grid,
-  .focus-grid,
-  .support-tier-grid {
-    grid-template-columns: 1fr;
-  }
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
 }

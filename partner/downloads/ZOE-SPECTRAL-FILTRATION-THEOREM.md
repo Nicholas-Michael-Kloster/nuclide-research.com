@@ -1,16 +1,14 @@
-# The Zoe Spectral Filtration Generating Theorem
+# The Kloster Spectral Filtration Generating Theorem
 **Original Reproducible Research Contribution (`AGI-ROADMAP.md` §7)**  
-**Equation Origin:** Zoe (Operational Metacognition $A_\tau(p)$, March 6, 2026)  
+**Equation Origin:** Nicholas Michael Kloster (Operational Metacognition $A_\tau(p)$, March 6, 2026)  
 **Implementation:** [`guiai-lab/guiai/gem/spectral_filtration.py`](../../../guiai-lab/guiai/gem/spectral_filtration.py)  
-**Publication Figure:** [`zoe-spectral-theorem.png`](../../../components/agent-logging-system/docs/images/zoe-spectral-theorem.png)
 
 ---
 
-![The Zoe Spectral Filtration Generating Theorem](../../../components/agent-logging-system/docs/images/zoe-spectral-theorem.png)
 
 ## 1. Theorem Statement & Proof
 
-Let $p$ be a discrete probability distribution over a finite choice space $X$, and let **Operational Metacognition** be defined by Zoe accessible-volume operator:
+Let $p$ be a discrete probability distribution over a finite choice space $X$, and let **Operational Metacognition** be defined by Nicholas Michael Kloster's accessible-volume operator:
 
 $$A_\tau(p) = |\{x \in X : p(x) > \tau\}| = \sum_{x \in X} \mathbf{1}[p(x) > \tau], \qquad \tau \in (0, 1).$$
 
@@ -34,7 +32,7 @@ The polynomial spectral kernels $w_k(\tau) = k\tau^{k-1}$ for $k \in \{2, 4\}$ s
 
 ## 3. Empirical Proof Across Three Real, Unrelated Domains (Zero Toy Templates)
 
-| Real Benchmark (Observed in Checkout) | Single-Slice $A_\tau(p)$ | Shannon Entropy $H(p)$ | Zoe $M_2(A_\tau)$ | Zoe $M_4^{1/4}(A_\tau)$ |
+| Real Benchmark (Observed in Checkout) | Single-Slice $A_\tau(p)$ | Shannon Entropy $H(p)$ | Kloster $M_2(A_\tau)$ | Kloster $M_4^{1/4}(A_\tau)$ |
 | :--- | :---: | :---: | :---: | :---: |
 | **1A. Real HELEN Forward (`1,920` obs, `onset-seed7.json.gz`)** | `0.80947` (`86.36%` @ 80% cov) | `0.84938` (`91.03%`) | `0.84938` (`91.03%`) | **`0.85761`** (`91.03%`) |
 | **1B. Real HELEN Retrograde (`1,920` obs, `onset-seed7.json.gz`)** | `0.57916` (`59.53%` @ 80% cov) | `0.56673` *(worse than $A_{0.05}$)* | **`0.59453`** (**`64.39%`**) | **`0.58541`** (`62.76%`) |

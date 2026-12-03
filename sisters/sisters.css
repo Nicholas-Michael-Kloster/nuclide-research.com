@@ -6,7 +6,31 @@
    ========================================================================== */
 
 .sisters-subhero {
-  padding: 36px 0 34px;
+  padding: 28px 0 34px;
+}
+
+.sisters-subhead {
+  margin-top: 22px;
+  background: var(--bg-card);
+  border: 2px solid var(--vermilion);
+  box-shadow:
+    inset 0 0 0 4px var(--bg-card),
+    inset 0 0 0 5.5px var(--gold),
+    var(--shadow-folio);
+  border-radius: var(--radius-md);
+  padding: 18px 24px;
+}
+
+.sisters-hero-frame {
+  position: relative;
+  background: var(--bg-card);
+  border: 2px solid var(--vermilion);
+  box-shadow:
+    inset 0 0 0 5px var(--bg-card),
+    inset 0 0 0 6.5px var(--gold),
+    var(--shadow-folio);
+  border-radius: var(--radius-lg);
+  padding: 32px;
 }
 
 .sisters-hero-grid {
@@ -122,7 +146,7 @@ canvas#motifBg {
 
 .atelier-seat-badge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   padding: 5px 12px;
@@ -248,7 +272,7 @@ svg#hexMap {
 
 .chip,
 .pill {
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-family: var(--font-mono);
   padding: 4px 9px;
   border-radius: 999px;
@@ -260,13 +284,25 @@ svg#hexMap {
 .voice-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.voice-pill input[type="checkbox"],
+#chkSpeak {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--sister-accent);
   cursor: pointer;
 }
 
 .atelier-btn {
   font-family: inherit;
-  font-size: 0.81rem;
+  font-size: 0.875rem;
   padding: 7px 12px;
   border-radius: 10px;
   border: 1px solid var(--sister-border);
@@ -325,7 +361,7 @@ svg#hexMap {
 
 .metric small {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   color: #B4C3D8;
 }
 
@@ -347,13 +383,15 @@ svg#hexMap {
   grid-template-columns: 122px minmax(0, 1fr) 44px;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--sister-text);
 }
 
-.srow input[type="range"] {
+.srow input[type="range"],
+input[type="range"] {
   accent-color: var(--sister-accent);
   width: 100%;
+  min-height: 44px;
 }
 
 svg#stemChart {
@@ -415,7 +453,7 @@ svg#stemChart {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   margin-bottom: 4px;
   color: var(--b-label, var(--sister-label));
@@ -423,7 +461,7 @@ svg#stemChart {
 
 .bmeta {
   margin-top: 5px;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-family: var(--font-mono);
   color: #B4C3D8;
 }
@@ -466,7 +504,7 @@ svg#stemChart {
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(0, 0, 0, 0.34);
   color: #E2E8F0;
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   cursor: pointer;
   transition: transform 0.14s ease, border-color 0.2s ease;
 }
@@ -489,7 +527,7 @@ svg#stemChart {
 }
 
 .mini-sister code {
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   color: #CBD5E1;
 }
 
@@ -532,3 +570,40 @@ svg#stemChart {
 }
 
 .sister-portal-wrap { margin-top: 10px; }
+
+.sisters-subhero .hero-lead {
+  max-width: 62ch;
+}
+
+.atelier-btn,
+.mini-sister,
+.voice-pill,
+.composer button,
+.composer input,
+.footer-links a {
+  min-height: 44px;
+}
+
+.footer-links a {
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+.sisters-atelier-shell :focus-visible,
+.sisters-subhero :focus-visible,
+.sisters-subhead :focus-visible {
+  outline: 3px solid var(--gold-bright, #F8CC30);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

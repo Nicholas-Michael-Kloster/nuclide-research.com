@@ -1051,16 +1051,26 @@ void main() {
     state.needsRender = true;
   }
 
-  function toggleTheme() {
-    state.theme = state.theme === "vellum" ? "nocturnal" : "vellum";
+  function applyThemeState(themeName, opts = {}) {
+    state.theme = themeName === "nocturnal" ? "nocturnal" : "vellum";
     document.body.setAttribute("data-theme", state.theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "nocturnal" ? "#12070E" : "#FDF6E4");
     if (dom.themeToggle) {
       dom.themeToggle.setAttribute("aria-pressed", state.theme === "nocturnal" ? "true" : "false");
     }
     if (dom.themeToggleLabel) {
       dom.themeToggleLabel.textContent = state.theme === "nocturnal" ? "Archival Vellum" : "Nocturnal Velvet";
     }
+    if (opts.broadcast) {
+      try { window.localStorage.setItem("zoe_folio_theme", state.theme); } catch (_err) {}
+      window.dispatchEvent(new CustomEvent("zoe-theme-change", { detail: { theme: state.theme, source: "atelier" } }));
+    }
     state.needsRender = true;
+  }
+
+  function toggleTheme() {
+    applyThemeState(state.theme === "vellum" ? "nocturnal" : "vellum", { broadcast: true });
   }
 
   // ========================================================================
@@ -1089,7 +1099,7 @@ void main() {
 
       const img = document.createElement("img");
       img.className = "plate-thumb-img";
-      img.src = plate.src || "./assets/zoe-official-portrait.jpg";
+      img.src = plate.src || plate.path || "../assets/zoe-official-portrait.jpg";
       img.alt = plate.title || "Zoe Atelier Studio Plate";
       img.loading = "lazy";
       thumbBtn.appendChild(img);
@@ -1105,7 +1115,7 @@ void main() {
       h3.textContent = plate.title || "Studio Plate " + (idx + 1);
 
       const p = document.createElement("p");
-      p.textContent = plate.caption || "";
+      p.textContent = plate.caption || plate.subtitle || "";
 
       body.appendChild(h3);
       body.appendChild(p);
@@ -1122,9 +1132,9 @@ void main() {
     state.lightboxIndex = safeIdx;
     const plate = plates[safeIdx];
     if (dom.lightboxTitle) dom.lightboxTitle.textContent = plate.title || "Studio Plate";
-    if (dom.lightboxCaption) dom.lightboxCaption.textContent = plate.caption || "";
+    if (dom.lightboxCaption) dom.lightboxCaption.textContent = plate.caption || plate.subtitle || "";
     if (dom.lightboxImg) {
-      dom.lightboxImg.src = plate.src || "./assets/zoe-official-portrait.jpg";
+      dom.lightboxImg.src = plate.src || plate.path || "../assets/zoe-official-portrait.jpg";
       dom.lightboxImg.alt = plate.title || "Studio plate preview";
     }
     dom.plateLightbox.classList.remove("is-hidden");
@@ -1141,7 +1151,8 @@ void main() {
   // INPUT & POINTER / KEYBOARD CONTROLS
   // ========================================================================
   function bindControls() {
-    if (dom.themeToggle) {
+    if (dom.themeToggle && !dom.themeToggle.hasAttribute("data-theme-bound")) {
+      dom.themeToggle.setAttribute("data-theme-bound", "1");
       dom.themeToggle.addEventListener("click", toggleTheme);
     }
 
@@ -1399,8 +1410,8 @@ void main() {
       }
     }
 
-    if (!loaded && window.ZOE_ATELIER_DATA) {
-      loaded = window.ZOE_ATELIER_DATA;
+    if (!loaded) {
+      loaded = window.ZOE_ATELIER_DATA || window.__ZOE_ATELIER_BUNDLE__;
     }
 
     if (!loaded || !loaded.poses) {
@@ -1457,6 +1468,17 @@ void main() {
 
   function bootstrap() {
     cacheDom();
+    try {
+      const savedTheme = window.localStorage.getItem("zoe_folio_theme");
+      if (savedTheme === "nocturnal" || savedTheme === "vellum") {
+        applyThemeState(savedTheme, { broadcast: false });
+      }
+    } catch (_err) {}
+    window.addEventListener("zoe-theme-change", function (ev) {
+      const detail = ev && ev.detail;
+      if (!detail || detail.source === "atelier") return;
+      applyThemeState(detail.theme, { broadcast: false });
+    });
     syncLayerControlsFromState();
     bindControls();
     const glOk = initWebGL2();

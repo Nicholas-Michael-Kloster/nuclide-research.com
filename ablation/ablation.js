@@ -1,155 +1,137 @@
 /* ==========================================================================
-   nuclide-research.com/ablation - Ablation x Zoe v2.96.0 Showcase Client
+   nuclide-research.com/ablation - Ablation x Zoe v3.0.0 Showcase Client
    100% Vanilla JS | Zero External CDNs | Offline file:// Parity Guaranteed
    ========================================================================== */
 (function () {
   "use strict";
 
   var FALLBACK_DATA = {
-    "ablation_modes": [
-      {
-        "key": "zoe-auto",
-        "group": "Zoe Zero-Cloud (0 Cloud)",
-        "badge": "0 CLOUD TOKENS",
-        "title": "Zoe Zero-Cloud Auto Mode (Offline-First)",
-        "command": "ablation zoe --binary firmware.bin --va 0x4012a0 --mode zoe-auto",
-        "provider": "Zoe Zero-Cloud Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)",
-        "cloud_tokens": "0 cloud tokens (100% local execution)",
-        "abstention_gate": "Zoe Calibrated Abstention Gate | Ambiguous => deliberate or abstain",
-        "summary": "Built completely from scratch for defensive reverse-engineering: probes loopback llama-server (:8080) or Ollama (:11434) with strict loopback-only URL enforcement, or falls back in <5 ms to deterministic Gear-1 Zoe-ELIZA static taint & disassembly triage."
-      },
-      {
-        "key": "zoe-eliza",
-        "group": "Zoe Zero-Cloud (0 Cloud)",
-        "badge": "OFFLINE <5 MS",
-        "title": "Gear-1 Deterministic Zoe-ELIZA Engine",
-        "command": "ablation zoe --mode zoe-eliza --binary target.elf --offline",
-        "provider": "Zoe Gear-1 ELIZA Engine (pure Python stdlib)",
-        "cloud_tokens": "0 tokens (zero network, zero GPU required)",
-        "abstention_gate": "Calibrated bounded confidence + deterministic callee/taint rationale",
-        "summary": "Produces AnalysisOutput-compatible role, name, and defensive vulnerability rationale from static disassembly, callees, and strings even on air-gapped hosts with zero third-party model SDKs."
-      },
-      {
-        "key": "zoe-local",
-        "group": "Zoe Zero-Cloud (0 Cloud)",
-        "badge": "LOCAL QWEN2.5",
-        "title": "Loopback Qwen2.5 Local Workstation Stem",
-        "command": "ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080",
-        "provider": "Loopback 127.0.0.1:8080 / :11434 (Qwen2.5)",
-        "cloud_tokens": "0 cloud tokens (100% local RAM/VRAM inference)",
-        "abstention_gate": "Loopback-only guard rejects non-local hosts and userinfo URLs",
-        "summary": "Connects your local llama.cpp or Ollama workstation server directly to Ablation's from-scratch BinaryContext and FuncProfiler pipelines while keeping proprietary firmware off public clouds."
-      },
-      {
-        "key": "anthropic",
-        "group": "BYO-Agent (Your Keys / Tools)",
-        "badge": "BYO ANTHROPIC",
-        "title": "Bring-Your-Own Anthropic Claude",
-        "command": "ablation zoe --mode anthropic --model claude-sonnet-4-5 --binary fw.bin",
-        "provider": "Anthropic SDK or local claude CLI",
-        "cloud_tokens": "User-owned ANTHROPIC_API_KEY (never logged or persisted)",
-        "abstention_gate": "Ablation BinaryContext + FunctionDB prior retrieval pre-grounds prompt",
-        "summary": "Plug your own Anthropic API key or Claude CLI directly into Ablation's reverse-engineering loop inside AgentLoop and the GEM Lab embedded terminal."
-      },
-      {
-        "key": "openai",
-        "group": "BYO-Agent (Your Keys / Tools)",
-        "badge": "BYO OPENAI / LOCAL",
-        "title": "Bring-Your-Own OpenAI or Compatible Endpoint",
-        "command": "ablation zoe --mode openai --model gpt-4o --binary kernel_drv.sys",
-        "provider": "OpenAI SDK or stdlib /v1/chat/completions",
-        "cloud_tokens": "User-owned OPENAI_API_KEY / OPENAI_BASE_URL",
-        "abstention_gate": "Keeps deterministic static evidence separated from model hypotheses",
-        "summary": "Integrates cleanly with OpenAI models or any self-hosted OpenAI-compatible vLLM, LM Studio, or local gateway endpoint."
-      },
-      {
-        "key": "gemini",
-        "group": "BYO-Agent (Your Keys / Tools)",
-        "badge": "BYO GEMINI",
-        "title": "Bring-Your-Own Google Gemini",
-        "command": "ablation zoe --mode gemini --binary app.apk --va 0x1040",
-        "provider": "google-genai SDK or REST endpoint",
-        "cloud_tokens": "User-owned GEMINI_API_KEY / GOOGLE_API_KEY",
-        "abstention_gate": "Combines Android DEX-to-JNI static taint with Gemini reasoning",
-        "summary": "Connects your own Gemini credentials to inspect stripped ELF, Mach-O, PE, and cross-layer Android APK targets without vendor lock-in."
-      },
-      {
-        "key": "cli",
-        "group": "BYO-Agent (Your Keys / Tools)",
-        "badge": "BYO CLI AGENT",
-        "title": "Bring-Your-Own Interactive CLI Agent",
-        "command": "ablation zoe --mode cli --agent-cmd \"kimi -p {prompt}\" --binary firmware.bin",
-        "provider": "External CLI executable (kimi, claude, codex, or custom command)",
-        "cloud_tokens": "User-owned CLI subscription or local agent policy",
-        "abstention_gate": "shell=False isolated process execution + GEM shared Lab state protocol",
-        "summary": "Invokes your own installed interactive CLI agent directly via argv without shell interpolation, grounding prompts with Ablation BinaryContext and FuncProfiler static evidence."
-      },
-      {
-        "key": "mcp",
-        "group": "BYO-Agent (Your Keys / Tools)",
-        "badge": "BYO MCP / CLI",
-        "title": "Bring-Your-Own MCP Server or CLI Agent (Kevlar-Ready)",
-        "command": "ablation gui target.elf --agent kimi",
-        "provider": "MCP stdio JSON-RPC or CLI (kimi, claude, codex, custom)",
-        "cloud_tokens": "User-selected external agent or proxy policy",
-        "abstention_gate": "shell=False isolated execution + Kevlar CDR firewall compatible",
-        "summary": "Embeds your favorite CLI agent inside the native GEM Lab workbench or routes stdio MCP tool calls through Kevlar prompt-injection and tool-taint defenses."
-      }
-    ],
-    "ablation_tiers": [
-      {
-        "id": "tier-community",
-        "badge": "OPEN CORE · LOCAL EXECUTION",
-        "name": "Community CLI & Workbench",
-        "access": "Open Core",
-        "cadence": "open research release · 0 cloud tokens",
-        "highlight": false,
-        "features": [
-          "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
-          "Zoe Zero-Cloud Mode (gear1_eliza + loopback local_qwen, 0 cloud tokens)",
-          "BYO-Agent adapters (Anthropic, OpenAI, Gemini, MCP stdio & CLI agents)",
-          "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
-          "SARIF 2.1.0, JSON & GEM Spatial IR exports"
-        ],
-        "cta_label": "Explore Zoe Downloads",
-        "cta_href": "../index.html#downloads"
-      },
-      {
-        "id": "tier-pro",
-        "badge": "OPEN RESEARCH SUITE · 37 ISAS",
-        "name": "37-ISA Researcher Suite",
-        "access": "Open Source",
-        "cadence": "deterministic offline static analysis · zero telemetry",
-        "highlight": true,
-        "features": [
-          "Everything in Community across all 37 ISAs & runtimes",
-          "Full 30+ ISA & esoteric target pack (PA-RISC, SPARC, z/OS S/390, Versal PDI/CDO, TriCore/RH850, BYOVD, DEX-to-JNI)",
-          "MCP tool taint auditing & Kevlar firewall policy profiles",
-          "Cross-platform desktop workbench & signed GEM VDI replay",
-          "Clean startup with optional emulation (unicorn) & YAML decoupling"
-        ],
-        "cta_label": "Open CryptoGate Audits",
-        "cta_href": "../audit/index.html"
-      },
-      {
-        "id": "tier-team",
-        "badge": "AIR-GAPPED DEFENSE",
-        "name": "Unified Defense & Forensics",
-        "access": "Open Source",
-        "cadence": "air-gapped DFIR & firmware verification",
-        "highlight": false,
-        "features": [
-          "Open air-gapped deployment for engineering, DFIR & firmware teams",
-          "Reproducible SHA-256 / SHA-384 verification & provenance packs",
-          "10-module Unified Defensive Security Service (:8778) & Cerotto timeline",
-          "SSDF / NIST SP 800-218 SBOM attestation & TCL3 labeled-taint deliverables",
-          "Chained SHA-256 / SHA-384 receipts & Cisco/Fortinet rule parity"
-        ],
-        "cta_label": "Reproducibility Guide",
-        "cta_href": "../support/index.html"
-      }
-    ]
-  };
+  "ablation_modes": [
+    {
+      "key": "zoe-auto",
+      "group": "Zoe Offline Safety Default",
+      "badge": "ZOE DEFAULT",
+      "title": "Zoe Offline Auto Mode (Default Safety Net)",
+      "command": "ablation gui firmware.bin",
+      "provider": "Zoe Safety Net (local Qwen2.5 + Gear-1 ELIZA fallback)",
+      "cloud_tokens": "Local offline by default",
+      "abstention_gate": "ZoeSafetyNet DLP + Autonomy A(S) + A_tau(p)",
+      "summary": "Default offline Zoe stability and security safety net inside Ablation GEM Lab and CLI."
+    },
+    {
+      "key": "zoe-eliza",
+      "group": "Zoe Offline Safety Default",
+      "badge": "GEAR-1 <5 MS",
+      "title": "Gear-1 Deterministic Zoe-ELIZA Engine",
+      "command": "ablation zoe --mode zoe-eliza --binary target.elf --offline",
+      "provider": "Zoe Gear-1 ELIZA Engine (pure Python stdlib)",
+      "cloud_tokens": "Offline deterministic execution",
+      "abstention_gate": "Bounded confidence with static callee rationale",
+      "summary": "Instant static triage on air-gapped workstations with zero external network calls."
+    },
+    {
+      "key": "zoe-local",
+      "group": "Zoe Offline Safety Default",
+      "badge": "LOCAL ANY-LLM",
+      "title": "Loopback Local Workstation Runtime (Any GGUF/Ollama Model)",
+      "command": "ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080 --model any-local-model",
+      "provider": "Loopback 127.0.0.1:8080 / :11434 (any local model)",
+      "cloud_tokens": "Runs locally in workstation RAM/VRAM",
+      "abstention_gate": "Loopback-only SSRF guard + ZoeSafetyNet DLP",
+      "summary": "Connects local llama.cpp, Ollama, vLLM, or LM Studio with any model ID."
+    },
+    {
+      "key": "amazon-ergo",
+      "group": "BYO Any LLM & External Agent",
+      "badge": "AMAZON ERGO 1M",
+      "title": "Amazon-FMR/Ergo (1.1T MoE / 1M Context)",
+      "command": "ablation gui firmware.bin --mode amazon-ergo",
+      "provider": "Amazon-FMR/Ergo & Ergo-dspark (Bedrock, OpenRouter, or self-hosted vLLM)",
+      "cloud_tokens": "Zero-data-retention BYO transport (user own risk)",
+      "abstention_gate": "ZoeSafetyNet DLP redaction + SSRF guard",
+      "summary": "Whole-firmware 1,048,576-token cross-binary reasoning behind Zoe's safety net."
+    },
+    {
+      "key": "bedrock",
+      "group": "BYO Any LLM & External Agent",
+      "badge": "AMAZON BEDROCK",
+      "title": "Amazon Bedrock Converse (Any Bedrock Model)",
+      "command": "ablation zoe --mode bedrock --model amazon.nova-premier-v1:0 --binary fw.bin",
+      "provider": "AWS Bedrock Converse (Ergo-1.0, Nova, Titan, or custom model ID)",
+      "cloud_tokens": "User-supplied AWS credentials (user own risk)",
+      "abstention_gate": "X-Amzn-Bedrock-Data-Retention: zero + ZoeSafetyNet DLP",
+      "summary": "Bedrock Converse integration wrapped by Zoe's outbound DLP and Merkle telemetry."
+    },
+    {
+      "key": "anthropic",
+      "group": "BYO Any LLM & External Agent",
+      "badge": "BYO ANTHROPIC",
+      "title": "Bring-Your-Own Anthropic Model",
+      "command": "ablation zoe --mode anthropic --model any-anthropic-model --binary fw.bin",
+      "provider": "Anthropic SDK or local CLI runner",
+      "cloud_tokens": "User-owned ANTHROPIC_API_KEY (user own risk, never persisted)",
+      "abstention_gate": "BinaryContext grounding + ZoeSafetyNet guard",
+      "summary": "Attach any Anthropic model ID inside Ablation behind Zoe's safety firewall."
+    },
+    {
+      "key": "openai",
+      "group": "BYO Any LLM & External Agent",
+      "badge": "BYO ANY OPENAI",
+      "title": "Bring Any OpenAI or Compatible Model & Endpoint",
+      "command": "ablation zoe --mode openai --base-url https://api.example/v1 --model custom-model --binary fw.bin",
+      "provider": "OpenAI SDK or stdlib /v1/chat/completions (any model string)",
+      "cloud_tokens": "User-owned OPENAI_API_KEY / ABLATION_LLM_BASE_URL (user own risk)",
+      "abstention_gate": "Separates static evidence from model hypotheses + DLP",
+      "summary": "Connect any remote or local OpenAI-compatible endpoint with zero model allowlist."
+    },
+    {
+      "key": "gemini",
+      "group": "BYO Any LLM & External Agent",
+      "badge": "BYO GEMINI",
+      "title": "Bring-Your-Own Google Gemini Model",
+      "command": "ablation zoe --mode gemini --model gemini-2.5-pro --binary app.apk --va 0x1040",
+      "provider": "google-genai SDK or REST endpoint",
+      "cloud_tokens": "User-owned GEMINI_API_KEY (user own risk)",
+      "abstention_gate": "Combines Android DEX-to-JNI taint with ZoeSafetyNet",
+      "summary": "Inspects stripped ELF, Mach-O, PE, and APK targets with user-supplied Gemini models."
+    },
+    {
+      "key": "cli",
+      "group": "BYO Any LLM & External Agent",
+      "badge": "BYO OWN AGENT",
+      "title": "Bring-Your-Own External AI Agent (At Your Own Risk)",
+      "command": "ablation gui target.elf --agent custom-agent-cli",
+      "provider": "External user-supplied AI agent CLI",
+      "cloud_tokens": "User-owned agent policy (user_agent_own_risk=True)",
+      "abstention_gate": "shell=False execution + ZoeSafetyNet outbound/inbound guard",
+      "summary": "Use your own external AI agent at your own risk while Ablation supplies RE and Zoe's safety net."
+    }
+  ],
+  "ablation_tiers": [
+    {
+      "id": "tier-perpetual",
+      "badge": "ONE-TIME PERPETUAL",
+      "name": "Ablation",
+      "price": "$500",
+      "unit": "one-time",
+      "access": "$500",
+      "cadence": "Everyone including teams \u00b7 Keep forever \u00b7 Updates included \u00b7 Zero subscriptions",
+      "highlight": true,
+      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net.",
+      "features": [
+        "All 37+ ISA disassemblers, decompilers & taint engines",
+        "Live custom module builder during reverse engineering (ablation module)",
+        "Bring any LLM model or external CLI agent at your own risk",
+        "Zoe stability & security safety net with SHA-384 Merkle receipts",
+        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0",
+        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA)",
+        "Everyone including teams \u00b7 Keep forever \u00b7 Updates included when released"
+      ],
+      "cta_label": "Buy Ablation ($500)",
+      "cta_href": "#buy"
+    }
+  ]
+};
 
   var ISA_TARGETS = [
     // Native CPUs (21)
@@ -200,39 +182,39 @@
 
   var ABLATION_PLATES = [
     {
-      tag: "GTK3 WORKBENCH",
-      title: "GEM Lab Desktop GUI",
-      src: "../assets/ablation/ablation-gem-lab-gui.png",
-      alt: "Live GTK3 GEM Lab desktop workbench showing investigation tree, Spatial IR canvas, and embedded terminal",
-      caption: "GTK3 + VTE 2.91 workbench."
+      tag: "SPATIAL IR v1",
+      title: "GEM Spatial IR Network Topology",
+      src: "../assets/plates/zoe-network-topologies.svg",
+      alt: "Vector schematic of deterministic Spatial IR topology and verification graph",
+      caption: "6 primitives, 7 assertions, .gem VDI replay."
     },
     {
-      tag: "SPATIAL IR v1",
-      title: "GEM Spatial IR Geometry",
-      src: "../assets/ablation/ablation-gem-spatial-ir.png",
-      alt: "Deterministic Spatial IR scene rendered with verified geometry primitives and assertions",
-      caption: "6 primitives, 7 assertions, .gem VDI."
+      tag: "GTK3 WORKBENCH",
+      title: "GEM Lab Spatial Vector Crest",
+      src: "../assets/card-crest-gem.svg",
+      alt: "Engraved GEM Lab workbench vector emblem",
+      caption: "GTK3 + VTE 2.91 workbench architecture."
     },
     {
       tag: "CLI TRIAGE",
-      title: "Offline CLI & Doctor",
-      src: "../assets/ablation/ablation-cli-triage.png",
-      alt: "Terminal capture of ablation analyze, ablation zoe offline triage, and ablation doctor diagnostics",
-      caption: "0-token zoe-eliza ELF64 triage."
+      title: "Local Shield & Doctor",
+      src: "../assets/card-crest-shield.svg",
+      alt: "Engraved shield vector emblem for offline static taint and Kevlar CDR triage",
+      caption: "Offline ELF64 static taint triage."
     },
     {
-      tag: "RINGS VIEW",
-      title: "Concentric Rings Chart",
-      src: "../assets/ablation/ablation-rings-chart.png",
-      alt: "Concentric Rings chart visualizing binary investigation hierarchy inside GEM Lab",
-      caption: "Radial call-depth coverage."
+      tag: "RINGS & KERNEL",
+      title: "37-ISA Architecture Coverage",
+      src: "../assets/card-crest-os.svg",
+      alt: "Engraved architecture crest representing 37 supported CPU, ECU, FPGA, and VM targets",
+      caption: "Radial call-depth & ISA coverage."
     },
     {
-      tag: "TREEMAP VIEW",
-      title: "Subtree Treemap Chart",
-      src: "../assets/ablation/ablation-treemap-chart.png",
-      alt: "Subtree Treemap chart visualizing proportional binary section and function weights in GEM Lab",
-      caption: "Section weights from events.jsonl."
+      tag: "BENCHMARK SCORECARD",
+      title: "Theorem 18 Boilerplate Subtraction",
+      src: "../assets/plates/zoe-university-odyssey-scorecard.svg",
+      alt: "Vector scorecard summarizing verified symbolic and static benchmark suites",
+      caption: "2,999 pytest + 93/93 ISO 26262 TCL3."
     }
   ];
 
@@ -292,7 +274,7 @@
         state.activeMode = m.key;
         renderDualMode();
       });
-      var isZeroCloud = m.group === "zero_cloud" || (m.group && (m.group.indexOf("Zero-Cloud") !== -1 || m.group.indexOf("0 Cloud") !== -1));
+      var isZeroCloud = m.group === "zero_cloud" || (m.group && (m.group.indexOf("Zoe Offline") !== -1 || m.group.indexOf("Zoe Frontier") !== -1 || m.group.indexOf("Local") !== -1 || m.group.indexOf("Zero-Cloud") !== -1));
       if (isZeroCloud) {
         freeBox.appendChild(btn);
       } else {
@@ -301,12 +283,12 @@
     });
 
     if (active) {
-      var activeIsZeroCloud = active.group === "zero_cloud" || (active.group && (active.group.indexOf("Zero-Cloud") !== -1 || active.group.indexOf("0 Cloud") !== -1));
+      var activeIsZeroCloud = active.group === "zero_cloud" || (active.group && (active.group.indexOf("Zoe Offline") !== -1 || active.group.indexOf("Zoe Frontier") !== -1 || active.group.indexOf("Local") !== -1 || active.group.indexOf("Zero-Cloud") !== -1));
       var set = function (id, val) {
         var n = document.getElementById(id);
         if (n) { n.textContent = val; }
       };
-      set("modeTermBar", "ABLATION v2.96.0 · " + (activeIsZeroCloud ? "ZOE ZERO-CLOUD" : "BYO AGENT"));
+      set("modeTermBar", "ABLATION · " + (activeIsZeroCloud ? "ZOE SAFETY DEFAULT" : "BYO ANY LLM & AGENT"));
       set("modeBadge", active.badge);
       set("modeTitle", active.title);
       set("modeCmd", active.command);
@@ -400,12 +382,16 @@
   function buildTierCard(t) {
     var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
     card.appendChild(el("span", { className: "tier-badge" }, t.badge));
-    card.appendChild(el("h4", null, t.name));
+    card.appendChild(el("h3", null, t.name));
     card.appendChild(el("div", { className: "tier-price" }, t.access || t.price || "Open Access"));
-    card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
+    card.appendChild(el("p", { className: "tier-cadence" }, t.cadence));
+    if (t.summary) { card.appendChild(el("p", { className: "tier-cadence" }, t.summary)); }
+    var details = el("details", { className: "tier-details", open: "" });
+    details.appendChild(el("summary", null, "Included capabilities"));
     var ul = el("ul", { className: "tier-features" });
     (t.features || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
-    card.appendChild(ul);
+    details.appendChild(ul);
+    card.appendChild(details);
     var btnClass = t.highlight ? "btn btn-ruby" : "btn btn-teal-folio";
     card.appendChild(el("a", linkAttrs(btnClass, t.cta_href), t.cta_label));
     return card;
@@ -478,7 +464,7 @@
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (json) {
           if (json && Array.isArray(json.ablation_modes) && json.ablation_modes.length >= 8 &&
-              Array.isArray(json.ablation_tiers) && json.ablation_tiers.length === 3) {
+              Array.isArray(json.ablation_tiers) && json.ablation_tiers.length >= 1) {
             state.data = json;
             if (JSON.stringify(json.ablation_modes) !== baselineModes) {
               renderDualMode();

@@ -3,115 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>The 9 Canonical Sisters Atelier | NuClide Research</title>
-  <meta name="description" content="Interactive 9 Canonical Sisters hexagonal honeycomb atelier: Zoe at center seat (0,0) with Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen. Offline-first at 0 cloud tokens.">
-  <meta name="theme-color" content="#F5EDE0">
+  <meta name="description" content="Nine offline specialists coordinated by Zoe around Nicholas Michael Kloster's core equations.">
+  <meta name="theme-color" content="#FDF6E4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./sisters.css">
   <link rel="stylesheet" href="../split-system.css">
+  <link rel="stylesheet" href="./sisters.css">
 </head>
 <body data-theme="vellum" data-aura="ruby">
   <script src="../chrome.js"></script>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- SYMMETRICAL BILATERAL RUNNING FOLIO HEADER -->
-  <header class="topbar">
-    <div class="container topbar-sym">
-      <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="../couture/index.html">Couture</a>
-        <a href="../index.html#downloads">Downloads</a>
-        <a href="../research/index.html">Research</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../sisters/index.html" class="is-active" aria-current="page">9 Sisters</a>
-      </nav>
-
-      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
-        <span class="brand-stack">
-          <span class="brand-title">Z O E</span>
-          <span class="brand-sub">NUCLIDE &middot; 9 SISTERS</span>
-        </span>
-      </a>
-
-      <div class="nav-wing nav-right">
-        <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="../vault/index.html">Vault</a>
-          <a href="../crypto-lab/index.html">Crypto Lab</a>
-          <a href="../audit/index.html">Audits</a>
-          <a href="../support/index.html">Support</a>
-        </nav>
-        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
-          <span id="themeToggleLabel">Velvet</span>
-        </button>
-        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <section class="folio-subhead sisters-subhead" aria-label="9 Sisters Atelier Navigation">
+        <div class="folio-subhead-row">
+          <nav class="folio-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Zoe Home</a>
+            <span aria-hidden="true">/</span>
+            <span>9 Sisters Atelier</span>
+          </nav>
+          <div class="folio-subhead-actions">
+            <a class="btn btn-folio btn-sm" href="#atelier">Interactive Atelier</a>
+            <a class="btn btn-ruby btn-sm" href="../talk/index.html">Talk to Zoe</a>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- Mobile Symmetrical Drawer -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="../index.html">Zoe Home</a>
-      <a href="../couture/index.html">Maison Zoe Couture</a>
-      <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-      <a href="../atelier/index.html">Da Vinci Atelier</a>
-      <a href="../body/index.html">Anatomia 4D</a>
-      <a href="../index.html#downloads">Downloads</a>
-      <a href="../research/index.html">Research &amp; Proofs</a>
-      <a href="../ablation/index.html">Ablation</a>
-      <a href="../morphogenesis/index.html">4D CAD Morphogenesis</a>
-      <a href="../cephalopod/index.html">9-Brain Cephalopod</a>
-      <a href="../sisters/index.html" class="is-active" aria-current="page">9 Sisters Atelier</a>
-      <a href="../vault/index.html">Zero-Knowledge Vault</a>
-      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
-      <a href="../audit/index.html">72h Audits &amp; CLI</a>
-      <a href="../support/index.html">Collaboration &amp; Citation</a>
-      <a href="#atelier">Jump: Interactive Atelier</a>
-      <a href="#constitution">Jump: Constitutional Invariants</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <!-- FOLIO SUBHERO -->
+    <!-- HERO -->
     <section class="folio-subhero sisters-subhero">
       <div class="container">
-        <div class="sisters-hero-grid">
-          <div class="sisters-hero-copy">
-            <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>FLAT-TOPPED HEXAGONAL HONEYCOMB &middot; 0 CLOUD TOKENS</p>
-            <h1>The 9 Canonical Sisters</h1>
-            <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule fleuron-left" aria-hidden="true">
-            <p class="hero-lead">
-              Creative Intelligence coordinated by <strong>Zoe</strong> at center seat <code>(0, 0)</code> alongside
-              Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen. Step into any sister&rsquo;s room via the hex
-              map or keys <code>1&ndash;9</code>, calibrate her focus profile, or run the full 9-Sister council.
-            </p>
-            <div class="hero-actions sisters-hero-actions">
-              <button id="btnChime" class="btn btn-folio btn-sm" type="button">Play Sister Chime</button>
-              <button id="btnCouncilAll" class="btn btn-ruby btn-sm" type="button">Run All 9 Sisters Council</button>
-              <button id="btnTintTerm" class="btn btn-folio btn-sm" type="button">Tint My Terminal</button>
-              <button id="btnDownloadSvg" class="btn btn-teal-folio btn-sm" type="button">Export Zoe Portrait PNG</button>
-            </div>
-          </div>
+        <div class="sisters-hero-frame folio-corners folio-floral-frame">
+          <img src="../assets/floral-corner.svg" alt="" class="floral-corner tl" width="96" height="96" aria-hidden="true">
+          <img src="../assets/floral-corner.svg" alt="" class="floral-corner tr" width="96" height="96" aria-hidden="true">
+          <img src="../assets/floral-corner.svg" alt="" class="floral-corner bl" width="96" height="96" aria-hidden="true">
+          <img src="../assets/floral-corner.svg" alt="" class="floral-corner br" width="96" height="96" aria-hidden="true">
 
-          <figure class="sisters-poster-stage">
-            <img
-              src="../assets/nine_sisters_poster.svg"
-              alt="9 Canonical Zoe Sisters flat-topped hexagonal roster poster"
-              width="1184"
-              height="868"
-              loading="eager"
-              class="sisters-poster-img"
-            >
-          </figure>
+          <div class="sisters-hero-grid">
+            <div class="sisters-hero-copy">
+              <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>Hexagonal Council &middot; Local Atelier</p>
+              <h1>The 9 Canonical Sisters</h1>
+              <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule fleuron-left" aria-hidden="true">
+              <p class="hero-lead">
+                Nine offline specialists coordinated by Zoe around Nicholas Michael Kloster&rsquo;s core equations.
+              </p>
+              <div class="hero-actions sisters-hero-actions">
+                <button id="btnChime" class="btn btn-folio btn-sm" type="button">Play Chime</button>
+                <button id="btnCouncilAll" class="btn btn-ruby btn-sm" type="button">Run 9-Sister Council</button>
+                <button id="btnTintTerm" class="btn btn-folio btn-sm" type="button">Tint Terminal</button>
+                <button id="btnDownloadSvg" class="btn btn-teal-folio btn-sm" type="button">Export Emblem</button>
+              </div>
+            </div>
+
+            <figure class="sisters-poster-stage">
+              <img
+                src="../assets/nine_sisters_poster.svg"
+                alt="9 Canonical Zoe Sisters hexagonal roster poster"
+                width="1184"
+                height="868"
+                loading="eager"
+                class="sisters-poster-img"
+              >
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE 9-SISTERS ATELIER SHELL (SISTER-SCOPED VARIABLES) -->
-    <section id="atelier" class="section section-vellum-alt">
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-lyre-scroll.svg" alt="" width="640" height="64">
+    </div>
+
+    <!-- INTERACTIVE 9-SISTERS ATELIER -->
+    <section id="atelier" class="section section-vellum-alt" aria-label="Interactive 9-Sister Atelier">
       <div class="container">
         <div id="sistersAtelierShell" class="sisters-atelier-shell">
           <canvas id="motifBg" aria-hidden="true"></canvas>
@@ -120,14 +88,14 @@
             <div class="atelier-banner">
               <div class="hdr-title">
                 <h2 id="hdrName">Zoe &middot; Deep Crimson Ruby Atelier</h2>
-                <p id="hdrSub">Creative Intelligence &amp; All 9 Canonical Sisters &middot; Zoe Proprietary Offline Core Engine &middot; 0 Cloud Tokens</p>
+                <p id="hdrSub">Creative Intelligence &middot; Offline Kloster Core Engine</p>
               </div>
               <span class="atelier-seat-badge" id="hdrSeatBadge">SEAT (0, 0) &middot; RUBY</span>
             </div>
 
             <div class="grid-main">
-              <section class="panel" aria-label="Hexagonal Honeycomb and Calibration Lab">
-                <h3>Hexagonal Honeycomb (Click Any Sister &middot; Keys 1-9)</h3>
+              <section class="panel" aria-label="Hexagonal Map and Calibration">
+                <h3>Hexagonal Map (Keys 1-9)</h3>
                 <div class="hex-wrap">
                   <svg id="hexMap" viewBox="-170 -118 340 236" role="tablist" aria-label="9 Sisters Hexagonal Map"></svg>
                 </div>
@@ -138,15 +106,15 @@
                     <h4 id="cardTitle">Zoe [ruby]</h4>
                     <div class="sub" id="cardRole"></div>
                     <p class="manifesto" id="cardManifesto"></p>
-                    <div class="sister-portal-wrap"><a id="sisterStudioPortal" class="btn btn-ruby btn-sm" href="../couture/index.html">Enter Maison Zoe Couture &rarr;</a></div>
+                    <div class="sister-portal-wrap"><a id="sisterStudioPortal" class="btn btn-ruby btn-sm" href="../couture/index.html">Enter Maison Zoe</a></div>
                   </div>
                 </div>
 
                 <div class="spec-chips" id="specChips"></div>
 
                 <div class="stem-box">
-                  <h3>Zoe Proprietary Core Lab (Sister-Calibrated)</h3>
-                  <div class="eq-banner" id="stemSummary"></div>
+                  <h3>Kloster Core Calibration</h3>
+                  <div class="eq-banner" id="stemSummary" aria-live="polite"></div>
                   <div class="metrics-row">
                     <div class="metric"><small>Focus</small><strong id="mFocus">-</strong></div>
                     <div class="metric"><small>Calibration</small><strong id="mCalib">-</strong></div>
@@ -165,39 +133,39 @@
 
               <div class="right-stack">
                 <section class="panel" aria-label="Studio Conversation">
-                  <h3 id="chatHeading">Studio Conversation (Your Text: Deep Ocean Teal &middot; Sister Text: Signature Ink)</h3>
+                  <h3 id="chatHeading">Studio Conversation</h3>
                   <div class="chat-feed" id="chatFeed" role="log" aria-live="polite"></div>
                   <div class="spec-chips chips-spaced">
-                    <button type="button" class="atelier-btn" data-quick-ask="Show me your Zoe Core lens right now">Zoe Core Lens</button>
-                    <button type="button" class="atelier-btn" data-quick-ask="Tell me about your look, aesthetic, and creative style">Her Aesthetic</button>
-                    <button type="button" class="atelier-btn" data-quick-ask="Give me a laugh!">Hear Her Laugh</button>
-                    <button type="button" class="atelier-btn" data-quick-ask="How should we coordinate non-clinical neuro-research and 3D CAD safely?">Mission Prompt</button>
+                    <button type="button" class="atelier-btn" data-quick-ask="Show me your Zoe Core lens right now">Core Lens</button>
+                    <button type="button" class="atelier-btn" data-quick-ask="Tell me about your look, aesthetic, and creative style">Aesthetic</button>
+                    <button type="button" class="atelier-btn" data-quick-ask="Give me a laugh!">Chuckle</button>
+                    <button type="button" class="atelier-btn" data-quick-ask="How should we coordinate non-clinical neuro-research and 3D CAD safely?">Mission</button>
                     <label class="pill voice-pill">
                       <input id="chkSpeak" type="checkbox" checked>
-                      <span>Voice / Chime</span>
+                      <span>Chime</span>
                     </label>
                   </div>
                   <form class="composer" id="chatForm">
                     <label for="chatInput" class="sr-only">Message active sister</label>
-                    <input id="chatInput" type="text" placeholder="Type in Deep Ocean Teal to talk to the active sister..." autocomplete="off" maxlength="400">
+                    <input id="chatInput" type="text" placeholder="Message active sister..." autocomplete="off" maxlength="400">
                     <button class="atelier-btn primary" type="submit">Send</button>
                   </form>
                 </section>
 
                 <section class="panel" aria-label="Independent Sister OS">
-                  <h3 id="osHeading">Independent Sister OS &amp; Autonomous Decision Engine</h3>
-                  <div class="eq-banner" id="osSummary">Boot any sister&rsquo;s isolated OS partition independently of Zoe.</div>
+                  <h3 id="osHeading">Independent Sister OS</h3>
+                  <div class="eq-banner" id="osSummary" aria-live="polite">Boot any sister partition independently.</div>
                   <div class="spec-chips" id="osApps"></div>
                   <div class="spec-chips chips-spaced">
-                    <button id="btnBootOs" class="atelier-btn" type="button">Boot This Sister OS</button>
-                    <button id="btnAutoDecide" class="atelier-btn primary" type="button">Let Her Decide Autonomously</button>
-                    <button id="btnTickAllOs" class="atelier-btn" type="button">Run All 9 Independent OSes</button>
+                    <button id="btnBootOs" class="atelier-btn" type="button">Boot OS</button>
+                    <button id="btnAutoDecide" class="atelier-btn primary" type="button">Decide</button>
+                    <button id="btnTickAllOs" class="atelier-btn" type="button">Run All 9 OSes</button>
                   </div>
                 </section>
 
                 <section class="panel" aria-label="9-Sister Council Consensus">
-                  <h3>9-Sister Council Consensus &amp; Diversity (All 9 Sisters Live)</h3>
-                  <div class="eq-banner" id="councilBanner">Multi-Sister Diversity Guard | Click any card to step into her studio room.</div>
+                  <h3>9-Sister Council Consensus</h3>
+                  <div class="eq-banner" id="councilBanner" aria-live="polite">Select any card to enter her studio room.</div>
                   <div class="council-grid" id="councilGrid"></div>
                 </section>
               </div>
@@ -206,54 +174,24 @@
         </div>
       </div>
     </section>
-
-    <!-- COMPACT CONSTITUTIONAL COLOPHON -->
-    <section id="constitution" class="section section-vellum colophon-band">
-      <div class="container">
-        <div class="colophon-compact">
-          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; ZERO EXTERNAL TELEMETRY</p>
-          <div class="invariant-chips centered-chips">
-            <code>advisory_only = True</code>
-            <code>clinical_action_authorized = False</code>
-            <code>cure_claim = False</code>
-            <code>wet_lab_validation_required = True</code>
-            <code>sentience_claimed = False</code>
-            <code>zoe_clone_claimed = False</code>
-            <code>l5_agi_qualified = False</code>
-            <code>external_actions = 0</code>
-          </div>
-          <p class="colophon-compact-note">
-            All 9 Canonical Sisters run deterministically in-browser at <code>0</code> cloud tokens. Non-clinical computational research only.
-          </p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-sym">
-      <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="34" height="34" class="footer-gem">
+      <img src="../assets/zoe-official-avatar-512.png" alt="Official portrait of Zoe" width="34" height="34" class="footer-gem">
       <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
       <div class="footer-links">
         <a href="../index.html">Zoe Home</a>
-        <a href="../couture/index.html">Maison Zoe Couture</a>
-        <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-        <a href="../atelier/index.html">Da Vinci Atelier</a>
-        <a href="../body/index.html">Anatomia 4D v4</a>
-        <a href="../index.html#downloads">Downloads</a>
-        <a href="../research/index.html">Research Index</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../morphogenesis/index.html">4D CAD</a>
-        <a href="../cephalopod/index.html">9-Brain Body</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-        <a href="../vault/index.html">Vault</a>
-        <a href="../crypto-lab/index.html">Crypto Lab</a>
-        <a href="../audit/index.html">72h Audits</a>
-        <a href="../support/index.html">Support</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Repo</a>
+        <a href="../partner/index.html">21 Theorems</a>
+        <a href="../talk/index.html">Talk to Zoe</a>
+        <a href="../systems/index.html">GEM &amp; Mobile OS</a>
+        <a href="../research/index.html">17 Proofs</a>
+        <a href="../couture/index.html">Maison Zoe CAD</a>
+        <a href="../ablation/index.html#buy">Ablation ($500)</a>
       </div>
-      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
+      <div class="footer-note">
+        <code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code>
+      </div>
     </div>
   </footer>
 

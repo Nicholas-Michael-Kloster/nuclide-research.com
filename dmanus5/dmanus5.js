@@ -135,32 +135,49 @@
   const body = document.body;
   const editionBtn = document.getElementById("btnEditionToggle");
 
-  function setEdition(ed) {
-    const velvet = ed === "velvet";
+  function setEdition(ed, opts = {}) {
+    const velvet = ed === "velvet" || ed === "nocturnal";
+    const themeName = velvet ? "nocturnal" : "vellum";
     body.setAttribute("data-edition", velvet ? "velvet" : "vellum");
+    body.setAttribute("data-theme", themeName);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", velvet ? "#12070E" : "#FDF6E4");
     if (editionBtn) {
       editionBtn.setAttribute("aria-pressed", velvet ? "true" : "false");
       editionBtn.textContent = velvet ? "Archival Vellum" : "Nocturnal Velvet";
     }
-    try {
-      localStorage.setItem(STORAGE_THEME_KEY, velvet ? "velvet" : "vellum");
-    } catch (_) {}
+    if (opts.broadcast) {
+      try {
+        localStorage.setItem(STORAGE_THEME_KEY, velvet ? "velvet" : "vellum");
+        localStorage.setItem("zoe_folio_theme", themeName);
+      } catch (_) {}
+      window.dispatchEvent(new CustomEvent("zoe-theme-change", { detail: { theme: themeName, source: "dmanus5" } }));
+    }
     drawRk4Waveform();
   }
 
   try {
+    const globalTheme = localStorage.getItem("zoe_folio_theme");
     const savedEd = localStorage.getItem(STORAGE_THEME_KEY);
-    if (savedEd === "velvet" || savedEd === "vellum") {
-      setEdition(savedEd);
+    if (globalTheme === "nocturnal" || globalTheme === "vellum") {
+      setEdition(globalTheme === "nocturnal" ? "velvet" : "vellum", { broadcast: false });
+    } else if (savedEd === "velvet" || savedEd === "vellum") {
+      setEdition(savedEd, { broadcast: false });
     }
   } catch (_) {}
 
   if (editionBtn) {
     editionBtn.addEventListener("click", () => {
       const next = body.getAttribute("data-edition") === "velvet" ? "vellum" : "velvet";
-      setEdition(next);
+      setEdition(next, { broadcast: true });
     });
   }
+
+  window.addEventListener("zoe-theme-change", (ev) => {
+    const detail = ev && ev.detail;
+    if (!detail || detail.source === "dmanus5") return;
+    setEdition(detail.theme === "nocturnal" ? "velvet" : "vellum", { broadcast: false });
+  });
 
   // =========================================================================
   // DIRECT OPEN CAD ACCESS
@@ -235,7 +252,7 @@
     const h = cvs.height;
 
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = velvet ? "#100d14" : "#fbf8f1";
+    ctx.fillStyle = velvet ? "#12070E" : "#FFFDF6";
     ctx.fillRect(0, 0, w, h);
 
     const padL = 44;

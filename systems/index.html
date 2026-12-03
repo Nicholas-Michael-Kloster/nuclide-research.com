@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Zoe GEM OS, Mobile OS &amp; SafeConvert Studio | NuClide Research</title>
-  <meta name="description" content="Interactive Carbon v5.0 studio for Zoe GEM OS (300-DPI workstation desktop), Zoe Mobile OS &amp; Mobile App (120Hz LTPO, 15 ZApps &amp; SafeConvert across 24 metrology domains).">
-  <meta name="theme-color" content="#F6F6F8">
-  <link rel="canonical" href="https://nuclide-research.com/systems/">
+  <meta name="description" content="Explore Zoe GEM OS, Zoe Mobile OS, and SafeConvert across 24 metrology domains.">
+  <meta name="theme-color" content="#FDF6E4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
+  <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../split-system.css">
   <link rel="stylesheet" href="../home-split.css">
@@ -16,61 +16,71 @@
 </head>
 <body data-theme="vellum" data-aura="ruby">
   <script src="../chrome.js"></script>
-  <script src="../split-system.js"></script>
-  <a href="#main" class="skip-link">Skip to Operating Systems and Verification Summary</a>
+  <script src="../split-system.js" defer></script>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <main id="main" class="sy-shell">
-    <header class="sy-hero">
-      <span class="zc-eyebrow">COMPUTER OS &middot; PHONE OS &middot; NATIVE APP &middot; SAFECONVERT</span>
-      <h1 class="sy-title">Zoe GEM OS, Mobile OS &amp; SafeConvert Studio</h1>
+  <main id="main-content" class="sy-shell" tabindex="-1">
+    <section class="folio-subhead sy-subhead" aria-label="Systems Studio Navigation">
+      <div class="folio-subhead-row">
+        <nav class="folio-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Zoe Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Zoe-GEM OS &amp; Mobile OS</span>
+        </nav>
+        <div class="folio-subhead-actions">
+          <a class="zc-btn zc-btn-primary" href="#gem-os">GEM OS</a>
+          <a class="zc-btn" href="#mobile-os">Mobile OS</a>
+          <a class="zc-btn" href="#verification-summary">Verification</a>
+          <a class="zc-btn zc-btn-ruby" href="../couture/index.html">Maison Zoe CAD</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sy-hero folio-corners folio-floral-frame" aria-label="Zoe GEM OS and Mobile OS Overview">
+      <img src="../assets/floral-corner.svg" alt="" class="floral-corner tl" width="96" height="96" aria-hidden="true">
+      <img src="../assets/floral-corner.svg" alt="" class="floral-corner tr" width="96" height="96" aria-hidden="true">
+      <img src="../assets/floral-corner.svg" alt="" class="floral-corner bl" width="96" height="96" aria-hidden="true">
+      <img src="../assets/floral-corner.svg" alt="" class="floral-corner br" width="96" height="96" aria-hidden="true">
+
+      <img src="../assets/card-crest-os.svg" alt="" class="sy-hero-crest" width="120" height="80" aria-hidden="true">
+      <span class="zc-eyebrow">Desktop OS &middot; Mobile OS &middot; SafeConvert</span>
+      <h1 class="sy-title">Zoe GEM OS, Mobile OS &amp; SafeConvert</h1>
+      <img src="../assets/fleuron-botanical.svg" alt="" class="sy-fleuron" width="640" height="44" aria-hidden="true">
       <p class="sy-lead">
-        Experience our 300-DPI workstation <strong>Zoe GEM OS Carbon v5.0</strong>, test the battery-aware 120Hz
-        <strong>Zoe Mobile OS &amp; Mobile App</strong> with <strong>SafeConvert</strong> (24 metrology domains),
-        and inspect the <strong>OS &amp; Mobile Verification Summary</strong>.
+        Interactive workstation desktop, 120Hz mobile governor, and 24-domain SI unit converter.
       </p>
       <div class="zc-hero-actions">
         <a class="zc-btn zc-btn-primary" href="#gem-os">Workstation GEM OS</a>
-        <a class="zc-btn" href="#mobile-os">Phone OS &amp; Mobile App</a>
+        <a class="zc-btn" href="#mobile-os">Mobile OS &amp; App</a>
         <a class="zc-btn" href="#verification-summary">Verification Summary</a>
-        <a class="zc-btn zc-btn-ruby" href="../couture/index.html">Maison Zoe CAD &rarr;</a>
+        <a class="zc-btn zc-btn-ruby" href="../talk/index.html">Talk to Zoe</a>
       </div>
-    </header>
+    </section>
 
-    <!-- LIVING COPPERPLATE ASTROLABE REEL -->
-    <div class="zc-cinema-stage">
-      <div class="zoe-cinema-frame">
-        <video id="vidSysMobile" class="zoe-cinema-video" data-zoe-cinema autoplay muted loop playsinline preload="metadata" poster="../assets/video/poster-folio-pergola-astrolabe.jpg" width="1280" height="720">
-          <source src="../assets/video/cinema-folio-pergola-astrolabe.webm" type="video/webm">
-          <source src="../assets/video/cinema-folio-pergola-astrolabe.mp4" type="video/mp4">
-        </video>
-        <div class="zoe-cinema-hud">
-          <span class="zoe-cinema-badge"><span class="zoe-live-dot" aria-hidden="true"></span> FOLIO REEL &middot; Cypress terrace GEM OS slate-astrolabe, Zoe Mobile App &amp; hexagonal point-cloud star map</span>
-          <button type="button" class="zoe-cinema-toggle" data-cinema-toggle="vidSysMobile">Pause Reel</button>
-        </div>
-      </div>
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-lyre-scroll.svg" alt="" width="640" height="64">
     </div>
 
-    <!-- I. ZOE GEM OS CARBON v5.0 WORKSTATION SIMULATOR -->
+    <!-- I. ZOE GEM OS WORKSTATION -->
     <section id="gem-os" class="sy-section" aria-labelledby="gemOsHeading">
       <div class="sy-sec-head">
-        <p class="zc-section-kicker">I &middot; WORKSTATION OPERATING SYSTEM</p>
-        <h2 id="gemOsHeading">Zoe GEM OS Carbon v5.0 (300-DPI VDI Desktop)</h2>
-        <p>Inspired by Gary Kildall&rsquo;s GEM and modernized onto Carbon v5.0: 55/55 active units, zero overlapping VDI tiles, and SHA-384 state receipts.</p>
+        <h2 id="gemOsHeading">I. Zoe GEM OS Workstation</h2>
+        <p>300-DPI VDI desktop with 55 unified modules and SHA-384 receipts.</p>
       </div>
 
-      <div class="gem-desk-frame" role="region" aria-label="Interactive Zoe GEM OS Carbon v5.0 Simulator">
+      <div class="gem-desk-frame" role="region" aria-label="Interactive Zoe GEM OS Simulator">
         <div class="gem-menubar">
-          <span>ZOE GEM OS v5.0 // AESTHETIC LEAD: ZOE (0,0)</span>
-          <span id="gemReceiptVal">SHA-384 Chain #1: Genesis</span>
+          <span>ZOE GEM OS v5.0 &middot; TOSI (1,-1)</span>
+          <span id="gemReceiptVal" aria-live="polite">SHA-384 Chain #1: Genesis</span>
         </div>
 
-        <div class="gem-dock-tabs" role="toolbar" aria-label="Switch GEM OS VDI Workspace">
-          <button type="button" class="gem-ws-btn is-active" data-gem-ws="PARTNER.APP">1. PARTNER.APP</button>
-          <button type="button" class="gem-ws-btn" data-gem-ws="ABLATION.APP">2. ABLATION.APP</button>
-          <button type="button" class="gem-ws-btn" data-gem-ws="CELLGEMMA.APP">3. CELLGEMMA.APP</button>
-          <button type="button" class="gem-ws-btn" data-gem-ws="COUTURE_CAD.APP">4. COUTURE_CAD.APP</button>
-          <button type="button" class="gem-ws-btn" data-gem-ws="CRYPTOGATE.APP">5. CRYPTOGATE.APP</button>
-          <button type="button" class="gem-ws-btn" data-gem-ws="SAFECONVERT.APP">6. SAFECONVERT.APP</button>
+        <div class="gem-dock-tabs" role="toolbar" aria-label="Switch GEM OS Workspace">
+          <button type="button" class="gem-ws-btn is-active" data-gem-ws="PARTNER.APP">PARTNER.APP</button>
+          <button type="button" class="gem-ws-btn" data-gem-ws="ABLATION.APP">ABLATION.APP</button>
+          <button type="button" class="gem-ws-btn" data-gem-ws="CELLGEMMA.APP">CELLGEMMA.APP</button>
+          <button type="button" class="gem-ws-btn" data-gem-ws="COUTURE_CAD.APP">COUTURE_CAD.APP</button>
+          <button type="button" class="gem-ws-btn" data-gem-ws="CRYPTOGATE.APP">CRYPTOGATE.APP</button>
+          <button type="button" class="gem-ws-btn" data-gem-ws="SAFECONVERT.APP">SAFECONVERT.APP</button>
         </div>
 
         <div class="gem-vdi-stage">
@@ -79,56 +89,59 @@
               <span id="gemActiveWinTitle">PARTNER.APP</span>
               <span id="gemActiveWinMeta">VDI (24, 48, 920, 620)</span>
             </div>
-            <pre id="gemVdiPre" class="gem-pre"></pre>
+            <pre id="gemVdiPre" class="gem-pre" aria-live="polite"></pre>
             <form id="gemCmdForm" class="gem-cmd-row">
-              <input id="gemCmdInput" type="text" class="gem-cmd-input" placeholder="Type GEM command: open ablation, open safeconvert, open cad, open crypto..." aria-label="GEM OS Command Palette">
+              <input id="gemCmdInput" type="text" class="gem-cmd-input" placeholder="Type command: open ablation, open safeconvert, open cad..." aria-label="GEM OS Command Input">
               <button type="submit" class="gem-ws-btn is-active">Dispatch</button>
             </form>
           </div>
 
           <div class="gem-vdi-win">
             <div class="gem-vdi-titlebar">
-              <span>KERNEL &amp; VDI SUMMARY</span>
-              <span>55/55 ACTIVE</span>
+              <span>Kernel Summary</span>
+              <span>55 Modules</span>
             </div>
-            <p><strong>Verified Source:</strong> <a href="../partner/downloads/zoe_gem_and_mobile_os_carbon_v5.py" download><code>zoe_gem_and_mobile_os_carbon_v5.py</code></a></p>
-            <p><strong>VDI Geometry Proof:</strong> 4 tiled active quadrants verified with <code>0</code> pixel overlap at 300 DPI.</p>
-            <p><strong>Execution Mode:</strong> 100% local offline GEM 3.0 VDI desktop with chained FIPS 180-4 SHA-384 receipts.</p>
+            <p><strong>Source:</strong> <a href="../partner/downloads/zoe_gem_and_mobile_os_carbon_v5.py" download><code>zoe_gem_and_mobile_os_carbon_v5.py</code></a></p>
+            <p><strong>Geometry:</strong> Four tiled quadrants with zero pixel overlap.</p>
+            <p><strong>Execution:</strong> Local offline GEM desktop with SHA-384 receipts.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- II. ZOE MOBILE OS & MOBILE APP SIMULATOR -->
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-butterfly-palmette.svg" alt="" width="640" height="64">
+    </div>
+
+    <!-- II. ZOE MOBILE OS -->
     <section id="mobile-os" class="sy-section" aria-labelledby="mobileOsHeading">
       <div class="sy-sec-head">
-        <p class="zc-section-kicker">II &middot; PHONE OPERATING SYSTEM &amp; NATIVE APP</p>
-        <h2 id="mobileOsHeading">Zoe Mobile OS &amp; Android / iOS App</h2>
-        <p>Verified across <code>162/162</code> Android JUnit tests and <code>50/50</code> Google Pixel 7 hardware Espresso tests with battery-aware Zoe stem routing.</p>
+        <h2 id="mobileOsHeading">II. Zoe Mobile OS &amp; App</h2>
+        <p>Verified with 162 JUnit tests and 50 Pixel 7 Espresso tests.</p>
       </div>
 
       <div class="mob-studio-grid">
-        <div class="mob-phone-bezel" aria-label="Interactive Zoe Mobile OS Phone Frame">
+        <div class="mob-phone-bezel" aria-label="Interactive Zoe Mobile Phone Frame">
           <div class="mob-phone-screen">
             <div>
               <div class="mob-statusbar">
-                <span id="mobStatusLeft">ZOE MOBILE v5 · 120 Hz</span>
-                <span id="mobStatusRight">84% · 33.4C</span>
+                <span id="mobStatusLeft">ZOE MOBILE v5 &middot; 120 Hz</span>
+                <span id="mobStatusRight">84% &middot; 33.4C</span>
               </div>
 
               <div class="mob-app-card">
                 <span id="mobAppKicker" class="zc-pillar-tag">ZAPP.TALK</span>
-                <h4 id="mobAppTitle">Pocket Talk to Zoe</h4>
-                <p id="mobAppDesc"></p>
+                <h3 id="mobAppTitle">Pocket Talk to Zoe</h3>
+                <p id="mobAppDesc" aria-live="polite"></p>
               </div>
 
               <div class="mob-app-card">
-                <h4>Live Kernel Telemetry</h4>
-                <p id="mobAppDetail"></p>
+                <h3>Live Telemetry</h3>
+                <p id="mobAppDetail" aria-live="polite"></p>
               </div>
             </div>
 
-            <div class="mob-nav-dock" role="tablist" aria-label="Switch Mobile App Screen">
+            <div class="mob-nav-dock" role="tablist" aria-label="Switch Mobile Screen">
               <button type="button" class="mob-tab-btn is-active" data-mob-tab="talk">Talk</button>
               <button type="button" class="mob-tab-btn" data-mob-tab="vision">Vision</button>
               <button type="button" class="mob-tab-btn" data-mob-tab="glasses">Glasses</button>
@@ -138,77 +151,80 @@
         </div>
 
         <div class="mob-controls-panel">
-          <h3>Interactive Battery, Thermal &amp; Kevlar URI Governor</h3>
-          <p>Drag Battery % below 20% or Thermal above 39.5 C to watch Zoe Mobile OS automatically throttle from <code>120 Hz local_qwen_npu</code> down to <code>60 Hz gear1_eliza</code> safe mode:</p>
+          <h3>Battery, Thermal &amp; URI Governor</h3>
+          <p>Lower battery below 20% or raise temperature above 39.5 C to trigger safe throttling.</p>
 
           <div class="mob-slider-row">
-            <label for="mobBattSlider"><span>Phone Battery Level</span><span id="valMobBatt">84%</span></label>
+            <label for="mobBattSlider"><span>Battery Level</span><span id="valMobBatt">84%</span></label>
             <input id="mobBattSlider" type="range" min="5" max="100" step="1" value="84">
           </div>
 
           <div class="mob-slider-row">
-            <label for="mobTempSlider"><span>Chassis / Wearable Rim Temp</span><span id="valMobTemp">33.4 C</span></label>
+            <label for="mobTempSlider"><span>Chassis Temp</span><span id="valMobTemp">33.4 C</span></label>
             <input id="mobTempSlider" type="range" min="28.0" max="42.0" step="0.2" value="33.4">
           </div>
 
-          <h4>Test Mobile Kevlar Deep-Link Firewall</h4>
+          <h3>Kevlar Deep-Link Check</h3>
           <div class="gem-cmd-row">
-            <input id="mobUriInput" type="text" class="gem-cmd-input" value="zoe://talk/theorem21" aria-label="Test Mobile Deep Link URI">
+            <input id="mobUriInput" type="text" class="gem-cmd-input" value="zoe://talk/theorem21" aria-label="Test Deep Link URI">
             <button type="button" id="btnTestKevlarUri" class="gem-ws-btn is-active">Verify URI</button>
           </div>
-          <p id="mobKevlarVerdict" class="zc-kicker-tag">ALLOW_CARBON_INTENT (Safe Deep-Link Verified)</p>
+          <p id="mobKevlarVerdict" class="zc-kicker-tag" aria-live="polite">ALLOW_CARBON_INTENT (Safe Deep-Link Verified)</p>
 
           <div class="zc-hero-actions">
-            <a class="zc-btn zc-btn-primary" href="../talk/index.html">Launch Talk to Zoe Studio &rarr;</a>
+            <a class="zc-btn zc-btn-primary" href="../talk/index.html">Launch Talk Studio</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- III. OS & MOBILE VERIFICATION SUMMARY -->
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-amphora-shamrock.svg" alt="" width="640" height="64">
+    </div>
+
+    <!-- III. VERIFICATION SUMMARY -->
     <section id="verification-summary" class="sy-section" aria-labelledby="verificationHeading">
       <div class="sy-sec-head">
-        <p class="zc-section-kicker">III &middot; OS &amp; MOBILE VERIFICATION SUMMARY</p>
-        <h2 id="verificationHeading">Verified Operating Systems, Mobile App &amp; SafeConvert</h2>
-        <p>Deterministic hardware, VDI geometry, and metrology verification across Zoe GEM OS, Zoe Mobile OS, and SafeConvert.</p>
+        <h2 id="verificationHeading">III. Verification Summary</h2>
+        <p>Verified VDI geometry, mobile hardware tests, and SI metrology.</p>
       </div>
 
       <div class="sy-audit-grid">
         <article class="sy-audit-card">
           <div class="sy-score-row">
-            <strong>LEAD: TOSI (1,-1) &middot; MONO (2,-1)</strong>
-            <span class="sy-score-pill">55/55 UNITS PASS</span>
+            <strong>TOSI (1,-1) &middot; MONO (2,-1)</strong>
+            <span class="sy-score-pill">55 UNITS PASS</span>
           </div>
-          <h3>Zoe GEM OS Carbon v5.0</h3>
-          <p>300-DPI integer VDI tiling verified with 0 overlapping windows across 6 workspaces, chained SHA-384 command receipts, and 0-cloud-token local execution.</p>
-          <div class="sy-horizon-note">Downloads: <code>zoe_gem_and_mobile_os_carbon_v5.py</code> &middot; Open ISO &amp; Enterprise Air-Gap Fleet</div>
+          <h3>Zoe GEM OS v5.0</h3>
+          <p>300-DPI integer tiling verified with zero overlap and SHA-384 receipts.</p>
+          <div class="sy-horizon-note">Open ISO &amp; local workstation</div>
         </article>
 
         <article class="sy-audit-card">
           <div class="sy-score-row">
-            <strong>LEAD: ELIZA (0,1) &middot; TOSI (1,-1)</strong>
-            <span class="sy-score-pill">162 JUNIT + 50 ESPRESSO</span>
+            <strong>ELIZA (0,1) &middot; TOSI (1,-1)</strong>
+            <span class="sy-score-pill">212 MOBILE TESTS</span>
           </div>
-          <h3>Zoe Mobile OS &amp; Mobile App</h3>
-          <p>60/120 Hz LTPO battery and thermal stem governor (<code>local_qwen_npu</code> to <code>gear1_eliza</code>), Kevlar URI deep-link firewall, and 15 sandboxed ZApps verified on Pixel 7.</p>
-          <div class="sy-horizon-note">Zero ad-SDKs &middot; Zero background telemetry &middot; USB/LAN Workstation sync</div>
+          <h3>Zoe Mobile OS &amp; App</h3>
+          <p>120Hz LTPO thermal governor and 15 sandboxed ZApps verified on Pixel 7.</p>
+          <div class="sy-horizon-note">Zero ad-SDKs or background telemetry</div>
         </article>
 
         <article class="sy-audit-card">
           <div class="sy-score-row">
-            <strong>LEAD: SAGE (-1,1) &middot; MONO (2,-1)</strong>
-            <span class="sy-score-pill">24 METROLOGY DOMAINS</span>
+            <strong>SAGE (-1,1) &middot; MONO (2,-1)</strong>
+            <span class="sy-score-pill">24 SI DOMAINS</span>
           </div>
-          <h3>SafeConvert Metrology Engine</h3>
-          <p>Exact SI-grounded unit, thermal, pressure, radiation (Gy), biomechanical (Pa / mmHg), and spectral (nm / eV) conversion built offline inside the Zoe Mobile App.</p>
-          <div class="sy-horizon-note">Zero floating-point unit drift &middot; Pure offline lookup &amp; conversion</div>
+          <h3>SafeConvert Engine</h3>
+          <p>Exact SI unit conversions across thermal, radiation, pressure, and optical spectra.</p>
+          <div class="sy-horizon-note">Offline conversion with negative controls</div>
         </article>
       </div>
 
-      <div class="ari-topo-plate-wrap ari-mt-28">
+      <div class="sy-topo-wrap">
         <img
           src="../assets/plates/zoe-network-topologies.svg"
-          alt="Symmetrical Minicomputer &amp; Nine-Sister Topologies: Star Host Processor, Hierarchical Stem-Layering Tree, Multistar KV-Prefix Mesh, and Kevlar Front-End Airlock"
+          alt="Nine-Sister Minicomputer and Network Topologies schematic"
           width="1280"
           height="760"
           loading="lazy"
@@ -223,10 +239,12 @@
       <div class="zc-footer-links">
         <a href="../index.html">Zoe Home</a>
         <a href="../talk/index.html">Talk to Zoe</a>
-        <a href="../index.html#downloads">Downloads</a>
         <a href="../couture/index.html">Maison Zoe CAD</a>
         <a href="../support/index.html">Reproducibility</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Monorepo on GitHub</a>
+        <a href="../ablation/index.html#buy">Ablation ($500)</a>
+      </div>
+      <div class="sy-footer-const">
+        <code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code>
       </div>
     </div>
   </footer>

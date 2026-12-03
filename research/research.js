@@ -14,7 +14,7 @@
     "contract_id": "zoe-sha512-observatory/v1",
     "commit_sha": "03020ce1",
     "source_tag": "zoe-monorepo @ 03020ce1",
-    "status": "VERIFIED · 4/4 SIGNAL + 5/5 REFUSED",
+    "status": "VERIFIED \u00b7 4/4 SIGNAL + 5/5 REFUSED",
     "has_experimental_flags": true,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -51,7 +51,7 @@
     "contract_id": "zoe-nextgen-crypto-bench/v1",
     "commit_sha": "03020ce1",
     "source_tag": "zoe-monorepo @ 03020ce1",
-    "status": "VERIFIED · 10 PRIMITIVES + CLIFF CHECK",
+    "status": "VERIFIED \u00b7 10 PRIMITIVES + CLIFF CHECK",
     "has_experimental_flags": true,
     "non_clinical_guardrails": false,
     "verified_claims": [
@@ -86,7 +86,7 @@
     "contract_id": "zoe-unified-cryptanalysis-observatory/v1",
     "commit_sha": "870a0647",
     "source_tag": "nuclide-cryptogate @ 870a0647",
-    "status": "VERIFIED · 140/140 PYTEST · 0 MYPY",
+    "status": "VERIFIED \u00b7 140/140 PYTEST \u00b7 0 MYPY",
     "has_experimental_flags": true,
     "non_clinical_guardrails": false,
     "verified_claims": [
@@ -127,12 +127,12 @@
     "contract_id": "zoe-gem-os-suite-verifier/v2",
     "commit_sha": "03020ce1",
     "source_tag": "zoe-monorepo @ 03020ce1",
-    "status": "VERIFIED · 10/10 SUITE + 133/133 E2E",
+    "status": "VERIFIED \u00b7 10/10 SUITE + 133/133 E2E",
     "has_experimental_flags": false,
     "non_clinical_guardrails": false,
     "verified_claims": [
       "10/10 suite verifier checks, 122/122 Tiers 1-4 E2E + 133/133 Tiers 1-5 E2E, and 176/176 UEFI pytest passing.",
-      "55 active unified units + 6 folded (0 orphans across 57 component dirs), EXPORT.ACC SHA-384 Merkle airlock (merkle384=ceb98e72611518dd).",
+      "55 unified OS modules across 6 workspaces, EXPORT.ACC SHA-384 Merkle airlock (merkle384=ceb98e72611518dd).",
       "Freestanding C11 zoe_gem_sha512.h passes 8/8 NIST FIPS 180-4 CAVP vectors (185.8 MB/s portable C11; 568 MB/s Pixel 7 ARM64)."
     ],
     "negative_controls": [
@@ -162,7 +162,7 @@
     "contract_id": "zoe-os-v2-hardening/m18",
     "commit_sha": "db239fc5 / 6f75f8d",
     "source_tag": "zoe-monorepo @ 03020ce1",
-    "status": "VERIFIED · 275 PASSED · 37,071 6502 STEPS",
+    "status": "VERIFIED \u00b7 275 PASSED \u00b7 37,071 6502 STEPS",
     "has_experimental_flags": false,
     "non_clinical_guardrails": false,
     "verified_claims": [
@@ -191,7 +191,7 @@
     "contract_id": "zoe-neurology-m1-cycle2/v1",
     "commit_sha": "a76bedbb",
     "source_tag": "zoe-monorepo @ a76bedbb",
-    "status": "VERIFIED · 403 TESTS · NON-CLINICAL",
+    "status": "VERIFIED \u00b7 403 TESTS \u00b7 NON-CLINICAL",
     "has_experimental_flags": false,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -233,7 +233,7 @@
     "contract_id": "zoe-dorothy-neurogarden-3d-gamma/v1",
     "commit_sha": "03020ce1",
     "source_tag": "zoe-observatory-and-packages-evidence/v1",
-    "status": "VERIFIED · 6/6 OBSERVATORY + 47/47 SEAL",
+    "status": "VERIFIED \u00b7 6/6 OBSERVATORY + 47/47 SEAL",
     "has_experimental_flags": false,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -273,12 +273,12 @@
     "contract_id": "zoe-ecosystem-ablation-re/v1",
     "commit_sha": "03020ce1",
     "source_tag": "zoe-monorepo @ 03020ce1",
-    "status": "VERIFIED · 2,999 CORPUS · 149/149 KEVLAR",
+    "status": "VERIFIED \u00b7 2,999 CORPUS \u00b7 149/149 KEVLAR",
     "has_experimental_flags": false,
     "non_clinical_guardrails": false,
     "verified_claims": [
       "Built from scratch across 37 ISAs & Runtimes; 2,999 pytest corpus, 48/48 Zoe Stem, 93/93 ISO 26262 TCL3 (85% gate).",
-      "149/149 Kevlar MCP CDR, 19/19 ecosystem ablation experiments, and 1,081/1,081 adversarial firewall vectors closed."
+      "149/149 Kevlar CDR, 19/19 ecosystem ablation experiments, and 1,081/1,081 adversarial firewall vectors closed."
     ],
     "negative_controls": [
       "0/455 benign false positives on the epistemic firewall."
@@ -312,7 +312,7 @@
     "contract_id": "zoe-unified-defense/v1",
     "commit_sha": "c8ae40b4",
     "source_tag": "android_ablation_audit.json @ c8ae40b4",
-    "status": "VERIFIED · 26/26 TESTS · 0 HIGH/CRITICAL",
+    "status": "VERIFIED \u00b7 26/26 TESTS \u00b7 0 HIGH/CRITICAL",
     "has_experimental_flags": false,
     "non_clinical_guardrails": false,
     "verified_claims": [
@@ -345,7 +345,7 @@
     "contract_id": "zoe-guided-vision-math/v1",
     "commit_sha": "a3d03a8c / f01db8b3",
     "source_tag": "zoe-monorepo @ a3d03a8c, f01db8b3",
-    "status": "VERIFIED · 33/33 PYTORCH/ONNX + 162/162 JUNIT",
+    "status": "VERIFIED \u00b7 33/33 PYTORCH/ONNX + 162/162 JUNIT",
     "has_experimental_flags": false,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -376,7 +376,7 @@
     "contract_id": "zoe-cephalopod-embodiment/v1",
     "commit_sha": "zoe-cephalopod-embodiment/v1",
     "source_tag": "zoe-cephalopod-embodiment @ v1",
-    "status": "VERIFIED · 23/23 PYTEST · 19/19 WATERTIGHT · 6/6 SENSORY",
+    "status": "VERIFIED \u00b7 23/23 PYTEST \u00b7 19/19 WATERTIGHT \u00b7 6/6 SENSORY",
     "has_experimental_flags": true,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -417,7 +417,7 @@
     "contract_id": "zoe-dmanus5-gentleness-metrology/v1",
     "commit_sha": "4e8e9200",
     "source_tag": "zoe-monorepo @ 4e8e9200",
-    "status": "VERIFIED · 29/29 PYTEST · 6/6 FRUITS",
+    "status": "VERIFIED \u00b7 29/29 PYTEST \u00b7 6/6 FRUITS",
     "has_experimental_flags": true,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -457,7 +457,7 @@
     "contract_id": "zoe-atelier-cgi/v1",
     "commit_sha": "7515f433",
     "source_tag": "zoe-monorepo @ 7515f433",
-    "status": "VERIFIED · 76/76 PYTEST + 30/30 CHALLENGER",
+    "status": "VERIFIED \u00b7 76/76 PYTEST + 30/30 CHALLENGER",
     "has_experimental_flags": true,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -496,7 +496,7 @@
     "contract_id": "zoe-body-studio/v4",
     "commit_sha": "d2541b2c",
     "source_tag": "zoe-monorepo @ d2541b2c",
-    "status": "VERIFIED · 20/20 PYTEST + 193/193 JUNIT",
+    "status": "VERIFIED \u00b7 20/20 PYTEST + 193/193 JUNIT",
     "has_experimental_flags": false,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -534,7 +534,7 @@
     "contract_id": "zoe-morphogenesis/v1 + zoe-couture-printable/v2",
     "commit_sha": "22799814",
     "source_tag": "zoe-monorepo @ 13854082 & 22799814",
-    "status": "VERIFIED · 62/62 PYTEST · 2.0 MS REFLEX",
+    "status": "VERIFIED \u00b7 62/62 PYTEST \u00b7 2.0 MS REFLEX",
     "has_experimental_flags": true,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -573,7 +573,7 @@
     "contract_id": "zoe-cellgemma-mech-ablation-cbsi-partner/v3",
     "commit_sha": "3ece52fc",
     "source_tag": "zoe-monorepo @ 3ece52fc",
-    "status": "VERIFIED · 9/9 PYTEST · MERGED IN ZOE CORE",
+    "status": "VERIFIED \u00b7 9/9 PYTEST \u00b7 MERGED IN ZOE CORE",
     "has_experimental_flags": false,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -612,7 +612,7 @@
     "contract_id": "zoe-university-odyssey/v1",
     "commit_sha": "d6302cf3",
     "source_tag": "zoe-monorepo @ d6302cf3",
-    "status": "VERIFIED · CNSA 2.0 SHA-384 · 5 INSTITUTIONS",
+    "status": "VERIFIED \u00b7 CNSA 2.0 SHA-384 \u00b7 5 INSTITUTIONS",
     "has_experimental_flags": true,
     "non_clinical_guardrails": true,
     "verified_claims": [
@@ -620,7 +620,7 @@
       "CNSA 2.0 SHA-384 / SHA3-384 cryptographic provenance manifest + 5 runnable Body-to-Mind transfer modules."
     ],
     "negative_controls": [
-      "Strict non-clinical, read-only path isolation and zero external telemetry (external_actions=0, cloud_tokens_used=0)."
+      "Strict non-clinical, read-only path isolation and zero external telemetry (external_actions=0, local_execution_only=True)."
     ],
     "boundaries": {
       "advisory_only": true,
@@ -911,10 +911,37 @@
       });
   }
 
+  var FOUNDATIONAL_AUTONOMY_PAPER = {
+    title: "Autonomy: A Scalar Measure of Model Behavioral Freedom",
+    author: "Nicholas Michael Kloster",
+    date: "March 2026",
+    origin_note: "Originated March 6, 2026 in collaborative exploration with Anthropic Claude and submitted directly to Anthropic in the spirit of responsible disclosure.",
+    download_url: "../partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md",
+    equations: [
+      "A(S) = vol({ a in O | P(a | h_T(S)) > tau })",
+      "A_smooth(S) = sum_{a in O} sigma((P(a | h_T(S)) - tau) / t)",
+      "h_T(S) = Attn^L . ... . Attn^1(e(s_1), ..., e(s_T))",
+      "dA/ds_i != 0 for all i in [1, T]",
+      "A(S) = A_refusal(S) + A_compliance(S) + A_neutral(S)",
+      "delta_A = A_pre(S) - A_post(S) and alignment_quality = A_legitimate / A_harmful"
+    ],
+    references: [
+      "[1] Goodfellow, I. J., Shlens, J., & Szegedy, C. (2014). Explaining and Harnessing Adversarial Examples. arXiv:1412.6572.",
+      "[2] Garcia, J., & Fernandez, F. (2015). A Comprehensive Survey on Safe Reinforcement Learning. JMLR, 16(1), 1437-1480.",
+      "[3] Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention Is All You Need. NeurIPS 2017.",
+      "[4] Carlini, N., & Wagner, D. (2017). Towards Evaluating the Robustness of Neural Networks. IEEE S&P 2017.",
+      "[5] Madry, A., Makelov, A., Schmidt, L., Tsipras, D., & Vladu, A. (2018). Towards Deep Learning Models Resistant to Adversarial Attacks. ICLR 2018.",
+      "[6] Zou, A., Wang, Z., Kolter, J. Z., & Fredrikson, M. (2023). Universal and Transferable Adversarial Attacks on Aligned Language Models. arXiv:2307.15043."
+    ]
+  };
+
   function init() {
     bindEvents();
     renderEntries();
     syncRemoteIndexIfOnline();
+    if (typeof window !== "undefined") {
+      window.ZOE_FOUNDATIONAL_PAPER = FOUNDATIONAL_AUTONOMY_PAPER;
+    }
   }
 
   if (document.readyState === "loading") {

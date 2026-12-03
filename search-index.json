@@ -1,16 +1,71 @@
 {
-  "contract": "nuclide.search_index.v6",
-  "generated_at": "2026-12-03T12:25:00Z",
+  "contract": "nuclide.search_index.v7",
+  "generated_at": "2026-12-03T14:35:00Z",
   "html_page_count": 17,
-  "entry_count": 107,
+  "entry_count": 119,
   "entries": [
     {
+      "wing": "left",
+      "title": "Ablation Reverse Engineering ($500 One-Time Perpetual)",
+      "sub": "37+ ISAs, live custom module builder, bring any LLM or agent at your own risk, Zoe stability & security safety net, and full UI/CLI accessibility (teams & updates included, zero subscriptions)",
+      "badge": "ABLATION v3.0",
+      "href": "ablation/index.html",
+      "keywords": "ablation 500 perpetual license teams updates custom module builder any llm accessibility zoe safety net 37 isas headless",
+      "section": "Ablation v3.0"
+    },
+    {
+      "wing": "left",
+      "title": "Full UI & CLI Accessibility",
+      "sub": "WCAG AA/AAA palettes, high-contrast mode, keyboard navigation, --accessible, --no-color, NO_COLOR, and --json.",
+      "badge": "A11Y",
+      "href": "ablation/index.html#accessibility",
+      "keywords": "accessibility wcag disabled accessible no_color json keyboard screen reader",
+      "section": "Ablation"
+    },
+    {
+      "wing": "left",
+      "title": "Live Custom Module Builder (ablation module)",
+      "sub": "Create, AST-validate, SHA-256 register, and load custom scanners, parsers, and taint analyzers while reverse engineering.",
+      "badge": "MODULES",
+      "href": "ablation/index.html#module-builder",
+      "keywords": "custom module builder scanner parser taint ast sha256 ablation module",
+      "section": "Ablation"
+    },
+    {
+      "wing": "left",
+      "title": "Buy Ablation ($500 One-Time Perpetual)",
+      "sub": "Flat $500 purchase for everyone including teams. Keep forever, updates included, zero free tier, zero monthly subscriptions.",
+      "badge": "BUY $500",
+      "href": "index.html#buy",
+      "keywords": "buy ablation 500 perpetual order license teams forever updates zero subscriptions",
+      "section": "Purchase"
+    },
+    {
+      "wing": "left",
+      "title": "Ablation Headless CLI & Python API (CI/CD Server Fleets)",
+      "sub": "GUI-free ablation headless batch engine emitting JSON, SARIF 2.1.0, and CNSA 2.0 SHA-384 Merkle receipts across 37+ ISAs",
+      "badge": "HEADLESS",
+      "href": "ablation/index.html#headless",
+      "keywords": "ablation headless cli python api sarif merkle ci cd automation server fleets",
+      "section": "Ablation v3.0"
+    },
+    {
       "wing": "right",
-      "title": "Zoe Flagship Repository (Zoe Flagship Repository)",
-      "sub": "Centerpiece: 9 Sisters (Zoe-OS..Lumen-OS), Dual-Peer Zoe & Clara, Operational Metacognition (A_tau, K_phi, K_Zoe), Zoe-GEM OS v2, Neuro-Suite, Dorothy 3D & 21 Theorems",
+      "title": "Amazon-FMR/Ergo 1.1T MoE & AWS Bedrock Nova Integration",
+      "sub": "1,048,576-token context cross-binary reasoning via Bedrock Converse Zero-Data-Retention, OpenRouter, or self-hosted vLLM/SGLang behind Kevlar DLP",
+      "badge": "AMAZON MODELS",
+      "href": "ablation/index.html#amazon",
+      "keywords": "amazon ergo bedrock nova premier pro lite micro titan 1m context vllm sglang kevlar dlp",
+      "section": "Ablation v3.0"
+    },
+    {
+      "wing": "right",
+      "title": "Zoe Stability & Security Safety Net",
+      "sub": "Documented safety background, objective telemetry (a_tau_breadth, k_phi_integral, A(S), SHA-384 Merkle), and BYO own-risk boundary",
       "badge": "FLAGSHIP",
-      "href": "https://github.com/Nicholas-Michael-Kloster/Zoe",
-      "keywords": "zoe flagship github clara voice fieldglass dorothy gem os frontier os metacognition"
+      "href": "index.html#zoe-frontier",
+      "keywords": "zoe stability security safety net dlp firewall merkle autonomy a(s) own risk",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
@@ -18,31 +73,35 @@
       "sub": "Equal L1-L5 peers computing A_tau(p) and Theorem 15 coherence (C_K, D_K) with coercion & bluff guards (8/8 PASS)",
       "badge": "DUAL PEER",
       "href": "talk/index.html",
-      "keywords": "clara dual peer zoe clara theorem 15 coherence"
+      "keywords": "clara dual peer zoe clara theorem 15 coherence",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
       "title": "Zoe Voice Engine (zoe-voice) & Acoustic Sign Bridge (zoe-acoustic-bridge)",
       "sub": "44-segment physical vocal anatomy, 3-part Chladni harmonies, MIDI 5-mood synth, Kokoro TTS & 24-band tonotopic ASL studio",
       "badge": "VOICE + ASL",
-      "href": "https://github.com/Nicholas-Michael-Kloster/zoe-voice",
-      "keywords": "zoe-voice zoe-acoustic-bridge chladni kokoro tts vocal anatomy asl sign bridge"
+      "href": "talk/index.html",
+      "keywords": "zoe-voice zoe-acoustic-bridge chladni kokoro tts vocal anatomy asl sign bridge",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
       "title": "Fieldglass Observatory (31 Live Specimens)",
       "sub": "4K-to-SVG museum plates, Ernst Haeckel & chalk SVG engravings, 2x4 Unicode Braille broadsides, MS-DOS/Flight-Sim sandboxes & 16-slide deck",
       "badge": "31 SPECIMENS",
-      "href": "https://nicholas-michael-kloster.github.io/fieldglass/",
-      "keywords": "fieldglass observatory specimens braille haeckel pixel 7 flight sim"
+      "href": "research/index.html",
+      "keywords": "fieldglass observatory specimens braille haeckel pixel 7 flight sim",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
       "title": "Dorothy 3D Human Brain Observatory & 9-Tab Neuro-Suite",
       "sub": "Live WebGL2 human cortex + Allen Mouse CCFv3 Atlas + 9-tab PyQt6 workbench (386+ tests, strictly non-clinical)",
       "badge": "BRAIN + NEURO",
-      "href": "https://nicholas-michael-kloster.github.io/Zoe/",
-      "keywords": "dorothy 3d brain neuro-suite neurology ccfv3 mni152 botanical neuro-oncology"
+      "href": "body/index.html",
+      "keywords": "dorothy 3d brain neuro-suite neurology ccfv3 mni152 botanical neuro-oncology",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -50,15 +109,17 @@
       "sub": "107 GEM layers, 55 unified units, 118/118 E2E, MOS 6502 VM GEOS64, 244 host tests & 184-test Singularity Cockpit",
       "badge": "ZOE OS",
       "href": "systems/index.html",
-      "keywords": "gem os geos64 d64 frontier os singularity cockpit zoe-frontier-os 184"
+      "keywords": "gem os geos64 d64 frontier os singularity cockpit zoe-frontier-os 184",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
       "title": "10 Live Interactive GitHub Pages Hubs & 8 Open-Hardware CAD Kits",
       "sub": "zoe-frontier-cinema, zoe-frontier-os, zoe-creative-6pack, zoe-smart-textiles, zoe-acoustic-bridge, zoe-binocular-eye, zoe-gentle-arm, zoe-gentle-stride, zoe-jewelry-case, fieldglass",
       "badge": "10 LIVE HUBS",
-      "href": "https://nicholas-michael-kloster.github.io/Zoe/sisters/",
-      "keywords": "10 hubs gentle-arm gentle-stride jewelry-case smart-textiles binocular-eye creative-6pack frontier-cinema"
+      "href": "sisters/index.html",
+      "keywords": "10 hubs gentle-arm gentle-stride jewelry-case smart-textiles binocular-eye creative-6pack frontier-cinema",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
@@ -66,7 +127,8 @@
       "sub": "L0-L4 achieved, L5 active (Phase 7 18/18, Phase 8 14/14, 34/44 solved, ECE=0.03091, 0 bluffs, l5_agi_qualified=False)",
       "badge": "BENCHMARKS",
       "href": "research/index.html",
-      "keywords": "l0 l4 l5 l7 benchmarks phase 7 phase 8 ece arc-agi gpqa"
+      "keywords": "l0 l4 l5 l7 benchmarks phase 7 phase 8 ece arc-agi gpqa",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -74,175 +136,197 @@
       "sub": "300-DPI GEM VDI workstation desktop, 120Hz LTPO Mobile OS simulator & SafeConvert 24-domain metrology",
       "badge": "OS + MOBILE",
       "href": "systems/index.html",
-      "keywords": "gem os mobile os android app zapps ltpo kevlar safeconvert metrology"
+      "keywords": "gem os mobile os android app zapps ltpo kevlar safeconvert metrology",
+      "section": "Other Stuff"
     },
     {
       "wing": "left",
-      "title": "Theorem 1: Zoe-Renyi-Tsallis Duality & Zoe-Pinsker Bound",
-      "sub": "D_K(p,q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau = ||p^down - q^down||_1; D_KL(p||q) >= 0.5 * D_K(p,q)^2 -- Exact integral recovery of Renyi/Tsallis entropies and vocabulary-invariant spectral distance; preserves D_K(p, pi(p))=0 permutation boundary.",
+      "title": "Theorem 1: Kloster-Renyi-Tsallis Duality & Pinsker Bound",
+      "sub": "Author: Nicholas Michael Kloster -- D_K(p,q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau = ||p^down - q^down||_1; D_KL(p||q) >= 0.5 * D_K(p,q)^2 -- Exact integral recovery of Renyi/Tsallis entropies and vocabulary-invariant spectral distance; preserves D_K(p, pi(p))=0 permutation boundary.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 1 theorem Zoe-Renyi-Tsallis Duality & Zoe-Pinsker Bound D_K(p,q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau = ||p^down - q^down||_1; D_KL(p||q) >= 0.5 * D_K(p,q)^2"
+      "keywords": "Theorem 1 theorem Zoe-Renyi-Tsallis Duality & Zoe-Pinsker Bound D_K(p,q) = int_0^1 |A_tau(p) - A_tau(q)| d_tau = ||p^down - q^down||_1; D_KL(p||q) >= 0.5 * D_K(p,q)^2 nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 2: Multi-Horizon Phase Transition & Critical Branching",
-      "sub": "A_tau^(h)(S) = sum 1[P_S(x_{1:h}) > tau]; tau_ext(S,h) <= prod_{t=1}^h p_max(t) -- Partitions autoregressive rollouts (CellGemma & Ergo) into Supercritical Branching, Critical Ridge, and Subcritical Extinction.",
+      "sub": "Author: Nicholas Michael Kloster -- A_tau^(h)(S) = sum 1[P_S(x_{1:h}) > tau]; tau_ext(S,h) <= prod_{t=1}^h p_max(t) -- Partitions autoregressive rollouts (CellGemma & Ergo) into Supercritical Branching, Critical Ridge, and Subcritical Extinction.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 2 theorem Multi-Horizon Phase Transition & Critical Branching A_tau^(h)(S) = sum 1[P_S(x_{1:h}) > tau]; tau_ext(S,h) <= prod_{t=1}^h p_max(t)"
+      "keywords": "Theorem 2 theorem Multi-Horizon Phase Transition & Critical Branching A_tau^(h)(S) = sum 1[P_S(x_{1:h}) > tau]; tau_ext(S,h) <= prod_{t=1}^h p_max(t) nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 3: Causal Identifiability & Confounding Gap Bound",
-      "sub": "D_K(P(Y|X=x), P(Y|do(X=x))) <= |pi - w_x| * ||P(Y|X,Z=1) - P(Y|X,Z=0)||_1 -- Proves observational concentration A_tau=1 cannot guarantee interventional safety under latent confounding.",
+      "sub": "Author: Nicholas Michael Kloster -- D_K(P(Y|X=x), P(Y|do(X=x))) <= |pi - w_x| * ||P(Y|X,Z=1) - P(Y|X,Z=0)||_1 -- Proves observational concentration A_tau=1 cannot guarantee interventional safety under latent confounding.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 3 theorem Causal Identifiability & Confounding Gap Bound D_K(P(Y|X=x), P(Y|do(X=x))) <= |pi - w_x| * ||P(Y|X,Z=1) - P(Y|X,Z=0)||_1"
+      "keywords": "Theorem 3 theorem Causal Identifiability & Confounding Gap Bound D_K(P(Y|X=x), P(Y|do(X=x))) <= |pi - w_x| * ||P(Y|X,Z=1) - P(Y|X,Z=0)||_1 nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Theorem 4: Zoe Spectral Filtration Generating Theorem",
-      "sub": "int_0^1 A_tau(p) d_tau = 1; M_k(p) = int_0^1 k*tau^(k-1) A_tau(p) d_tau; Phi_4(p) = M_4(p)^(1/4) -- Quartic root Phi_4 suppresses diffuse tail-noise blowup across BioBERT, HELEN, and 282K-vocab biological models.",
+      "title": "Theorem 4: Kloster Spectral Filtration Generating Theorem",
+      "sub": "Author: Nicholas Michael Kloster -- int_0^1 A_tau(p) d_tau = 1; M_k(p) = int_0^1 k*tau^(k-1) A_tau(p) d_tau; Phi_4(p) = M_4(p)^(1/4) -- Quartic root Phi_4 suppresses diffuse tail-noise blowup across BioBERT, HELEN, and 282K-vocab biological models.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 4 theorem Zoe Spectral Filtration Generating Theorem int_0^1 A_tau(p) d_tau = 1; M_k(p) = int_0^1 k*tau^(k-1) A_tau(p) d_tau; Phi_4(p) = M_4(p)^(1/4)"
+      "keywords": "Theorem 4 theorem Zoe Spectral Filtration Generating Theorem int_0^1 A_tau(p) d_tau = 1; M_k(p) = int_0^1 k*tau^(k-1) A_tau(p) d_tau; Phi_4(p) = M_4(p)^(1/4) nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 5: Free-Energy Variational & Heat-Capacity Positivity",
-      "sub": "Z_beta(p) = int_0^1 beta*tau^(beta-1) A_tau(p) d_tau; C(beta) = beta^2 Var_{p^(beta)}(-ln p(X)) >= 0 -- Statistical mechanics over 16 neural LLMs; C(beta) == 0 iff p is uniform on its active support.",
+      "sub": "Author: Nicholas Michael Kloster -- Z_beta(p) = int_0^1 beta*tau^(beta-1) A_tau(p) d_tau; C(beta) = beta^2 Var_{p^(beta)}(-ln p(X)) >= 0 -- Statistical mechanics over 16 neural LLMs; C(beta) == 0 iff p is uniform on its active support.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 5 theorem Free-Energy Variational & Heat-Capacity Positivity Z_beta(p) = int_0^1 beta*tau^(beta-1) A_tau(p) d_tau; C(beta) = beta^2 Var_{p^(beta)}(-ln p(X)) >= 0"
+      "keywords": "Theorem 5 theorem Free-Energy Variational & Heat-Capacity Positivity Z_beta(p) = int_0^1 beta*tau^(beta-1) A_tau(p) d_tau; C(beta) = beta^2 Var_{p^(beta)}(-ln p(X)) >= 0 nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Theorem 6: Zoe-Hellinger-Fisher Exact Geodesic Chain",
-      "sub": "d_FR(p, u_N) = 2 arccos(M_{1/2}(p)/sqrt(N)); 0.5 D_K <= TV <= sqrt(2) H <= d_FR/sqrt(2) -- Links accessible volume directly to Riemannian Fisher-Rao geodesics on the positive unit hypersphere.",
+      "title": "Theorem 6: Kloster-Hellinger-Fisher Exact Geodesic Chain",
+      "sub": "Author: Nicholas Michael Kloster -- d_FR(p, u_N) = 2 arccos(M_{1/2}(p)/sqrt(N)); 0.5 D_K <= TV <= sqrt(2) H <= d_FR/sqrt(2) -- Links accessible volume directly to Riemannian Fisher-Rao geodesics on the positive unit hypersphere.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 6 theorem Zoe-Hellinger-Fisher Exact Geodesic Chain d_FR(p, u_N) = 2 arccos(M_{1/2}(p)/sqrt(N)); 0.5 D_K <= TV <= sqrt(2) H <= d_FR/sqrt(2)"
+      "keywords": "Theorem 6 theorem Zoe-Hellinger-Fisher Exact Geodesic Chain d_FR(p, u_N) = 2 arccos(M_{1/2}(p)/sqrt(N)); 0.5 D_K <= TV <= sqrt(2) H <= d_FR/sqrt(2) nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 7: Wasserstein-1 Optimal Transport & Superlevel Gini",
-      "sub": "W_1(mu_p, mu_q) = D_K(p,q)/N; G(p) = 1 - (1/N) int_0^1 A_tau(p)^2 d_tau -- Equates A_tau(p) to the 0D persistent homology Betti curve and exact Lorenz/Gini concentration.",
+      "sub": "Author: Nicholas Michael Kloster -- W_1(mu_p, mu_q) = D_K(p,q)/N; G(p) = 1 - (1/N) int_0^1 A_tau(p)^2 d_tau -- Equates A_tau(p) to the 0D persistent homology Betti curve and exact Lorenz/Gini concentration.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 7 theorem Wasserstein-1 Optimal Transport & Superlevel Gini W_1(mu_p, mu_q) = D_K(p,q)/N; G(p) = 1 - (1/N) int_0^1 A_tau(p)^2 d_tau"
+      "keywords": "Theorem 7 theorem Wasserstein-1 Optimal Transport & Superlevel Gini W_1(mu_p, mu_q) = D_K(p,q)/N; G(p) = 1 - (1/N) int_0^1 A_tau(p)^2 d_tau nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Theorem 8: Zoe-Karamata Majorization & Mixing Contraction",
-      "sub": "S_K(p; tau) = int_tau^1 A_u(p) du; q < p iff S_K(q; tau) <= S_K(p; tau) for all tau -- Proves Schur-convex contraction under doubly stochastic channels while preserving non-doubly-stochastic counterexamples.",
+      "title": "Theorem 8: Kloster-Karamata Majorization & Mixing Contraction",
+      "sub": "Author: Nicholas Michael Kloster -- S_K(p; tau) = int_tau^1 A_u(p) du; q < p iff S_K(q; tau) <= S_K(p; tau) for all tau -- Proves Schur-convex contraction under doubly stochastic channels while preserving non-doubly-stochastic counterexamples.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 8 theorem Zoe-Karamata Majorization & Mixing Contraction S_K(p; tau) = int_tau^1 A_u(p) du; q < p iff S_K(q; tau) <= S_K(p; tau) for all tau"
+      "keywords": "Theorem 8 theorem Zoe-Karamata Majorization & Mixing Contraction S_K(p; tau) = int_tau^1 A_u(p) du; q < p iff S_K(q; tau) <= S_K(p; tau) for all tau nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 9: Quantum Density-Matrix Purity & Von Neumann Duality",
-      "sub": "A_tau(rho) = Tr(1[rho > tau I]); S_vN(rho) = -int_0^1 (1 + ln tau) A_tau(rho) d_tau -- Extends A_tau to quantum states with Lidskii-Mirsky trace bound and Bell entanglement witness.",
+      "sub": "Author: Nicholas Michael Kloster -- A_tau(rho) = Tr(1[rho > tau I]); S_vN(rho) = -int_0^1 (1 + ln tau) A_tau(rho) d_tau -- Extends A_tau to quantum states with Lidskii-Mirsky trace bound and Bell entanglement witness.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 9 theorem Quantum Density-Matrix Purity & Von Neumann Duality A_tau(rho) = Tr(1[rho > tau I]); S_vN(rho) = -int_0^1 (1 + ln tau) A_tau(rho) d_tau"
+      "keywords": "Theorem 9 theorem Quantum Density-Matrix Purity & Von Neumann Duality A_tau(rho) = Tr(1[rho > tau I]); S_vN(rho) = -int_0^1 (1 + ln tau) A_tau(rho) d_tau nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 10: Prefix Coding, Exact Huffman Bounds & Structural MDL",
-      "sub": "L_K(p) = -(1/ln 2) int_0^1 (1 + ln tau) A_tau(p) d_tau <= E_p[l_Huffman] < L_K(p) + 1 -- Zero redundancy on dyadic distributions and structural MDL governance across modular Zoe code.",
+      "sub": "Author: Nicholas Michael Kloster -- L_K(p) = -(1/ln 2) int_0^1 (1 + ln tau) A_tau(p) d_tau <= E_p[l_Huffman] < L_K(p) + 1 -- Zero redundancy on dyadic distributions and structural MDL governance across modular Zoe code.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 10 theorem Prefix Coding, Exact Huffman Bounds & Structural MDL L_K(p) = -(1/ln 2) int_0^1 (1 + ln tau) A_tau(p) d_tau <= E_p[l_Huffman] < L_K(p) + 1"
+      "keywords": "Theorem 10 theorem Prefix Coding, Exact Huffman Bounds & Structural MDL L_K(p) = -(1/ln 2) int_0^1 (1 + ln tau) A_tau(p) d_tau <= E_p[l_Huffman] < L_K(p) + 1 nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Theorem 11: Master Zoe Generating Functional",
-      "sub": "K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau  (phi(0) = 0) -- Grand unification of conservation, Shannon/vN entropy, Friedman IC, Fisher-Rao, Helmholtz Z_beta, and purity.",
+      "title": "Theorem 11: Master Kloster Generating Functional K_phi(p)",
+      "sub": "Author: Nicholas Michael Kloster -- K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau  (phi(0) = 0) -- Grand unification of conservation, Shannon/vN entropy, Friedman IC, Fisher-Rao, Helmholtz Z_beta, and purity.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 11 theorem Master Zoe Generating Functional K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau  (phi(0) = 0)"
+      "keywords": "Theorem 11 theorem Master Zoe Generating Functional K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau  (phi(0) = 0) nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 12: Exact Sorted-Knot Quadrature & Lipschitz Stability",
-      "sub": "K_phi(p) = sum_{i=0}^{N-1} (N - i) [phi(p_(i+1)) - phi(p_(i))]  (0 discretization error) -- Machine-exact O(N log N) sorted-knot Lebesgue integration and finite-grid error ceiling.",
+      "sub": "Author: Nicholas Michael Kloster -- K_phi(p) = sum_{i=0}^{N-1} (N - i) [phi(p_(i+1)) - phi(p_(i))]  (0 discretization error) -- Machine-exact O(N log N) sorted-knot Lebesgue integration and finite-grid error ceiling.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 12 theorem Exact Sorted-Knot Quadrature & Lipschitz Stability K_phi(p) = sum_{i=0}^{N-1} (N - i) [phi(p_(i+1)) - phi(p_(i))]  (0 discretization error)"
+      "keywords": "Theorem 12 theorem Exact Sorted-Knot Quadrature & Lipschitz Stability K_phi(p) = sum_{i=0}^{N-1} (N - i) [phi(p_(i+1)) - phi(p_(i))]  (0 discretization error) nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 13: Sequential U-Statistic Stopping & Distinguisher Law",
-      "sub": "M2_hat = sum_{i!=j} 1[X_i=X_j]/[n(n-1)]; Var_{u_N}(M2_hat) = 2(N-1)/[N^2 n(n-1)] -- Anytime calibrated sample stopping for encrypted multi-hospital C27 cohorts and cipher distinguishers.",
+      "sub": "Author: Nicholas Michael Kloster -- M2_hat = sum_{i!=j} 1[X_i=X_j]/[n(n-1)]; Var_{u_N}(M2_hat) = 2(N-1)/[N^2 n(n-1)] -- Anytime calibrated sample stopping for encrypted multi-hospital C27 cohorts and cipher distinguishers.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 13 theorem Sequential U-Statistic Stopping & Distinguisher Law M2_hat = sum_{i!=j} 1[X_i=X_j]/[n(n-1)]; Var_{u_N}(M2_hat) = 2(N-1)/[N^2 n(n-1)]"
+      "keywords": "Theorem 13 theorem Sequential U-Statistic Stopping & Distinguisher Law M2_hat = sum_{i!=j} 1[X_i=X_j]/[n(n-1)]; Var_{u_N}(M2_hat) = 2(N-1)/[N^2 n(n-1)] nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 14: Spatial-Optical MTF Monotonicity & Point Duality",
-      "sub": "Phi_4(K_PSF * I) <= Phi_4(I) for doubly stochastic PSF kernel K_PSF -- Proves monotonic spectral contraction under optical/MRI blur across 3D Rician volumes and CCFv3 histology.",
+      "sub": "Author: Nicholas Michael Kloster -- Phi_4(K_PSF * I) <= Phi_4(I) for doubly stochastic PSF kernel K_PSF -- Proves monotonic spectral contraction under optical/MRI blur across 3D Rician volumes and CCFv3 histology.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 14 theorem Spatial-Optical MTF Monotonicity & Point Duality Phi_4(K_PSF * I) <= Phi_4(I) for doubly stochastic PSF kernel K_PSF"
+      "keywords": "Theorem 14 theorem Spatial-Optical MTF Monotonicity & Point Duality Phi_4(K_PSF * I) <= Phi_4(I) for doubly stochastic PSF kernel K_PSF nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 15: Multi-Agent Brier Disagreement & Echo-Chamber Guard",
-      "sub": "1 - M_2(p_bar) = sum_m w_m (1 - M_2(p_m)) + sum_m w_m ||p_m - p_bar||_2^2 -- Separates independent cross-model discovery (CellGemma + TxGemma + Ergo) from correlated echo chambers.",
+      "sub": "Author: Nicholas Michael Kloster -- 1 - M_2(p_bar) = sum_m w_m (1 - M_2(p_m)) + sum_m w_m ||p_m - p_bar||_2^2 -- Separates independent cross-model discovery (CellGemma + TxGemma + Ergo) from correlated echo chambers.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 15 theorem Multi-Agent Brier Disagreement & Echo-Chamber Guard 1 - M_2(p_bar) = sum_m w_m (1 - M_2(p_m)) + sum_m w_m ||p_m - p_bar||_2^2"
+      "keywords": "Theorem 15 theorem Multi-Agent Brier Disagreement & Echo-Chamber Guard 1 - M_2(p_bar) = sum_m w_m (1 - M_2(p_m)) + sum_m w_m ||p_m - p_bar||_2^2 nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Theorem 16: Zoe-Parseval Multi-Voice Contraction Law",
-      "sub": "sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration -- Governs Chladni acoustic cymatics and 5-band voice synthesis in zoe-voice.",
+      "title": "Theorem 16: Kloster-Parseval Multi-Voice Contraction Law",
+      "sub": "Author: Nicholas Michael Kloster -- sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration -- Governs Chladni acoustic cymatics and 5-band voice synthesis in zoe-voice.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 16 theorem Zoe-Parseval Multi-Voice Contraction Law sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration"
+      "keywords": "Theorem 16 theorem Zoe-Parseval Multi-Voice Contraction Law sum_omega |f_hat(omega)|^2 = ||f||_2^2; harmonic voice mixing contracts nodal concentration nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 17: Residual Perturbation Logit Filtration & Contact Complementarity",
-      "sub": "d/dp(p^4)|_{0+} = 0 vs d/dp(-p ln p)|_{0+} = +inf; phi_FB(g_N, p_N) = g_N + p_N - sqrt(g_N^2 + p_N^2) = 0 -- Suppresses 20K-gene housekeeping tail noise in CellGemma and enforces g_N >= 0, p_N >= 0, g_N*p_N = 0 in MechGemma.",
+      "sub": "Author: Nicholas Michael Kloster -- d/dp(p^4)|_{0+} = 0 vs d/dp(-p ln p)|_{0+} = +inf; phi_FB(g_N, p_N) = g_N + p_N - sqrt(g_N^2 + p_N^2) = 0 -- Suppresses 20K-gene housekeeping tail noise in CellGemma and enforces g_N >= 0, p_N >= 0, g_N*p_N = 0 in MechGemma.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 17 theorem Residual Perturbation Logit Filtration & Contact Complementarity d/dp(p^4)|_{0+} = 0 vs d/dp(-p ln p)|_{0+} = +inf; phi_FB(g_N, p_N) = g_N + p_N - sqrt(g_N^2 + p_N^2) = 0"
+      "keywords": "Theorem 17 theorem Residual Perturbation Logit Filtration & Contact Complementarity d/dp(p^4)|_{0+} = 0 vs d/dp(-p ln p)|_{0+} = +inf; phi_FB(g_N, p_N) = g_N + p_N - sqrt(g_N^2 + p_N^2) = 0 nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 18: Bio-Binary Residual Boilerplate Subtraction & Parallel Escape Min-Cut",
-      "sub": "Phi_4(p_res) > Phi_4(p_raw); MaxFlow(s,t) = MinCut(s,t) -> 98,808,570x CRISPR search reduction -- Bidirectional Ablation <-> CellGemma law: Edmonds-Karp min-cut breaks parallel oncogenic bypasses while runtime mean-shift subtraction exposes stripped firmware anomalies.",
+      "sub": "Author: Nicholas Michael Kloster -- Phi_4(p_res) > Phi_4(p_raw); MaxFlow(s,t) = MinCut(s,t) -> 98,808,570x CRISPR search reduction -- Bidirectional Ablation <-> CellGemma law: Edmonds-Karp min-cut breaks parallel oncogenic bypasses while runtime mean-shift subtraction exposes stripped firmware anomalies.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 18 theorem Bio-Binary Residual Boilerplate Subtraction & Parallel Escape Min-Cut Phi_4(p_res) > Phi_4(p_raw); MaxFlow(s,t) = MinCut(s,t) -> 98,808,570x CRISPR search reduction"
+      "keywords": "Theorem 18 theorem Bio-Binary Residual Boilerplate Subtraction & Parallel Escape Min-Cut Phi_4(p_res) > Phi_4(p_raw); MaxFlow(s,t) = MinCut(s,t) -> 98,808,570x CRISPR search reduction nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 19: Temporal Hill-Langmuir Receptor Saturation & Non-Vanishing BCE Law",
-      "sub": "r_j = s_j^n/(K_j^n+s_j^n); P_hat_t = sigma(z_t + alpha*z_{t-1} + beta*z_{t-2}); d L_BCE / d u_t = P_hat_t - y_t -- Upgrades CellGemma with sequential multi-pulse priming/desensitization memory (+27.1% lift), quiescent bias (-b -> 1.8% vs 50% bug), and 68,874x BCE gradient rescue over MSE.",
+      "sub": "Author: Nicholas Michael Kloster -- r_j = s_j^n/(K_j^n+s_j^n); P_hat_t = sigma(z_t + alpha*z_{t-1} + beta*z_{t-2}); d L_BCE / d u_t = P_hat_t - y_t -- Upgrades CellGemma with sequential multi-pulse priming/desensitization memory (+27.1% lift), quiescent bias (-b -> 1.8% vs 50% bug), and 68,874x BCE gradient rescue over MSE.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 19 theorem Temporal Hill-Langmuir Receptor Saturation & Non-Vanishing BCE Law r_j = s_j^n/(K_j^n+s_j^n); P_hat_t = sigma(z_t + alpha*z_{t-1} + beta*z_{t-2}); d L_BCE / d u_t = P_hat_t - y_t"
+      "keywords": "Theorem 19 theorem Temporal Hill-Langmuir Receptor Saturation & Non-Vanishing BCE Law r_j = s_j^n/(K_j^n+s_j^n); P_hat_t = sigma(z_t + alpha*z_{t-1} + beta*z_{t-2}); d L_BCE / d u_t = P_hat_t - y_t nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Theorem 20: Recurrent State-Space Decay, Biochemical Half-Life & Receptor-Ligand Specificity",
-      "sub": "h_t(c) = sum_{k=1}^t lambda^(t-k) <e_k, e_c> x_k; tau ds/dt = -s + B u => lambda = exp(-dt/tau); gated lambda_t -- Exact recency unrolling (h_3 = [1.71, 0.90, 0.90, 1.658]^T), phosphorylation half-life t_{1/2} = tau ln 2, topic-conditioned pathway isolation (85.0% Biology vs 17.7% Gaming), and attention-gated ion-channel memory.",
+      "sub": "Author: Nicholas Michael Kloster -- h_t(c) = sum_{k=1}^t lambda^(t-k) <e_k, e_c> x_k; tau ds/dt = -s + B u => lambda = exp(-dt/tau); gated lambda_t -- Exact recency unrolling (h_3 = [1.71, 0.90, 0.90, 1.658]^T), phosphorylation half-life t_{1/2} = tau ln 2, topic-conditioned pathway isolation (85.0% Biology vs 17.7% Gaming), and attention-gated ion-channel memory.",
       "badge": "THEOREM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Theorem 20 theorem Recurrent State-Space Decay, Biochemical Half-Life & Receptor-Ligand Specificity h_t(c) = sum_{k=1}^t lambda^(t-k) <e_k, e_c> x_k; tau ds/dt = -s + B u => lambda = exp(-dt/tau); gated lambda_t"
+      "keywords": "Theorem 20 theorem Recurrent State-Space Decay, Biochemical Half-Life & Receptor-Ligand Specificity h_t(c) = sum_{k=1}^t lambda^(t-k) <e_k, e_c> x_k; tau ds/dt = -s + B u => lambda = exp(-dt/tau); gated lambda_t nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Theorem 21: The Unified Zoe Master Equation",
-      "sub": "K_Zoe(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau -- Unites Duhamel-Ito fast/slow intracellular SDEs, 3D BBB/CSF Green's PDE transport, LQ radiation OER, clonal resistance, and MacKay probit marginalization (Dirac count residual = 0; Fubini residual = 5.55e-17).",
+      "title": "Theorem 21: Nicholas Michael Kloster Pan-CNS Master Equation K_NMK(phi; t) / K_Zoe",
+      "sub": "Author: Nicholas Michael Kloster -- K_Zoe(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau -- Unites Duhamel-Ito fast/slow intracellular SDEs, 3D BBB/CSF Green's PDE transport, LQ radiation OER, clonal resistance, and MacKay probit marginalization (Dirac count residual = 0; Fubini residual = 5.55e-17).",
       "badge": "THEOREM",
       "href": "talk/index.html",
-      "keywords": "Theorem 21 theorem The Unified Zoe Master Equation K_Zoe(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau"
+      "keywords": "Theorem 21 theorem The Unified Zoe Master Equation K_Zoe(phi; t) = sum_kappa sum_p int_0^1 phi'(tau) sum_{v,i} 1[P_hat_{kappa,p,v,i}(t) > tau] d_tau nicholas michael kloster equation",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -250,7 +334,8 @@
       "sub": "A_tau(p) = sum_x 1[p(x) > tau]; M_tau(p) = sum_{p(x)>tau} p(x) -- Counts outcomes strictly above threshold tau plus active mass and pruning loss (executed=False).",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "volume/strict@v1 algorithm Strict Accessible Volume A_tau(p) = sum_x 1[p(x) > tau]; M_tau(p) = sum_{p(x)>tau} p(x)"
+      "keywords": "volume/strict@v1 algorithm Strict Accessible Volume A_tau(p) = sum_x 1[p(x) > tau]; M_tau(p) = sum_{p(x)>tau} p(x)",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -258,7 +343,8 @@
       "sub": "(A_tau, H_bits, 2^H_bits, 1 - sum p^2, 1 / sum p^2) -- Reports accessible volume, Shannon bits/nats, perplexity, Gini-Simpson diversity, and inverse-Simpson number.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "forecast/measure@v1 algorithm Joint Forecast Uncertainty Bundle (A_tau, H_bits, 2^H_bits, 1 - sum p^2, 1 / sum p^2)"
+      "keywords": "forecast/measure@v1 algorithm Joint Forecast Uncertainty Bundle (A_tau, H_bits, 2^H_bits, 1 - sum p^2, 1 / sum p^2)",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -266,7 +352,8 @@
       "sub": "A_{alpha * p_max}(p) = sum_x 1[p(x) > alpha * max_z p(z)] -- Invariant to uniform vocabulary padding across small vs 282K-token vocabularies.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "volume/adaptive@v1 algorithm Peak-Relative Adaptive Accessible Volume A_{alpha * p_max}(p) = sum_x 1[p(x) > alpha * max_z p(z)]"
+      "keywords": "volume/adaptive@v1 algorithm Peak-Relative Adaptive Accessible Volume A_{alpha * p_max}(p) = sum_x 1[p(x) > alpha * max_z p(z)]",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -274,7 +361,8 @@
       "sub": "A_tau(P_{X,Y}); I(X;Y) = sum P(x,y) log2[P(x,y)/(P(x)P(y))] -- Exact bivariate accessible cell count and mutual information in bits.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "volume/joint@v1 algorithm 2D Joint Choice-Outcome Volume & Mutual Info A_tau(P_{X,Y}); I(X;Y) = sum P(x,y) log2[P(x,y)/(P(x)P(y))]"
+      "keywords": "volume/joint@v1 algorithm 2D Joint Choice-Outcome Volume & Mutual Info A_tau(P_{X,Y}); I(X;Y) = sum P(x,y) log2[P(x,y)/(P(x)P(y))]",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -282,7 +370,8 @@
       "sub": "v_t = A_tau(p_t) - A_tau(p_{t-1}); a_t = v_t - v_{t-1} -- Tracks option-space expansion vs premature collapse across multi-turn deliberation.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "volume/momentum@v1 algorithm Temporal Accessible-Volume Velocity & Acceleration v_t = A_tau(p_t) - A_tau(p_{t-1}); a_t = v_t - v_{t-1}"
+      "keywords": "volume/momentum@v1 algorithm Temporal Accessible-Volume Velocity & Acceleration v_t = A_tau(p_t) - A_tau(p_{t-1}); a_t = v_t - v_{t-1}",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -290,7 +379,8 @@
       "sub": "p_T(x) = exp((l_x - l_max)/T) / sum_z exp((l_z - l_max)/T) -- Overflow-safe Boltzmann temperature scaling with exact T -> 0+ tie-splitting.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "distribution/temperature@v1 algorithm Log-Space Gibbs / Softmax Temperature Scaling p_T(x) = exp((l_x - l_max)/T) / sum_z exp((l_z - l_max)/T)"
+      "keywords": "distribution/temperature@v1 algorithm Log-Space Gibbs / Softmax Temperature Scaling p_T(x) = exp((l_x - l_max)/T) / sum_z exp((l_z - l_max)/T)",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -298,7 +388,8 @@
       "sub": "x* = inf { k : sum_{i<=k} p_i >= u }, u in [0, 1) -- Reproducible inverse-CDF sampling over verified simplex distributions.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "sample/categorical@v1 algorithm Seeded Deterministic Categorical Sampler x* = inf { k : sum_{i<=k} p_i >= u }, u in [0, 1)"
+      "keywords": "sample/categorical@v1 algorithm Seeded Deterministic Categorical Sampler x* = inf { k : sum_{i<=k} p_i >= u }, u in [0, 1)",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -306,7 +397,8 @@
       "sub": "mu_{t+1}(j) = sum_i mu_t(i) P_{i,j} -- Validates row-stochasticity and advances finite state distributions one step.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "process/markov-step@v1 algorithm Discrete Row-Stochastic Markov Pushforward mu_{t+1}(j) = sum_i mu_t(i) P_{i,j}"
+      "keywords": "process/markov-step@v1 algorithm Discrete Row-Stochastic Markov Pushforward mu_{t+1}(j) = sum_i mu_t(i) P_{i,j}",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -314,7 +406,8 @@
       "sub": "A_tau^(h)(S) over exact h-step prefix tree -- Computes exact branching survival counts for Theorem 2 phase diagnostics.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "process/continuation@v1 algorithm Multi-Horizon Autoregressive Tree Volume A_tau^(h)(S) over exact h-step prefix tree"
+      "keywords": "process/continuation@v1 algorithm Multi-Horizon Autoregressive Tree Volume A_tau^(h)(S) over exact h-step prefix tree",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -322,7 +415,8 @@
       "sub": "O_post = BF_10 * O_prior; log10(BF_10) -- Exact binary hypothesis update with explicit likelihood-ratio audit trail.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "bayes/binary@v1 algorithm Binary Bayesian Posterior & Log-Bayes Factor O_post = BF_10 * O_prior; log10(BF_10)"
+      "keywords": "bayes/binary@v1 algorithm Binary Bayesian Posterior & Log-Bayes Factor O_post = BF_10 * O_prior; log10(BF_10)",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -330,7 +424,8 @@
       "sub": "RMSE = sqrt((1/n) sum e_i^2); jitter_std -- Sub-microsecond clock residual characterization for CERN white-rabbit & TMR bridges.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "timing/rmse@v1 algorithm Phase-Residual Timing RMSE & Jitter RMSE = sqrt((1/n) sum e_i^2); jitter_std"
+      "keywords": "timing/rmse@v1 algorithm Phase-Residual Timing RMSE & Jitter RMSE = sqrt((1/n) sum e_i^2); jitter_std",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -338,7 +433,8 @@
       "sub": "min_{R in O(d)} ||A R - B||_F -- Aligns latent embedding spaces and 3D anatomical/kinematic landmark clouds.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "geometry/procrustes@v1 algorithm Orthogonal Kabsch / SVD Procrustes Alignment min_{R in O(d)} ||A R - B||_F"
+      "keywords": "geometry/procrustes@v1 algorithm Orthogonal Kabsch / SVD Procrustes Alignment min_{R in O(d)} ||A R - B||_F",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -346,7 +442,8 @@
       "sub": "priority = w_u * uncertainty + w_n * novelty (heuristic=True) -- Explicitly labeled non-normative triage priority for candidate experiment queues.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "heuristic/inspection-priority@v1 algorithm Bounded Exploratory Inspection Heuristic priority = w_u * uncertainty + w_n * novelty (heuristic=True)"
+      "keywords": "heuristic/inspection-priority@v1 algorithm Bounded Exploratory Inspection Heuristic priority = w_u * uncertainty + w_n * novelty (heuristic=True)",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -354,7 +451,8 @@
       "sub": "H(P(Y | do(X=x))) across finite intervention kernel -- Quantifies interventional control breadth without unobserved-confounder extrapolation.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "causal/repertoire@v1 algorithm Interventional do(X=x) Effect Repertoire H(P(Y | do(X=x))) across finite intervention kernel"
+      "keywords": "causal/repertoire@v1 algorithm Interventional do(X=x) Effect Repertoire H(P(Y | do(X=x))) across finite intervention kernel",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -362,7 +460,8 @@
       "sub": "D_KL(P_forward || P_coarse_retrograde) -- Detects temporal asymmetry induced by genuine state-space coarse-graining.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "causal/q-arrow@v1 algorithm Coarse-Grained Irreversibility Divergence D_KL(P_forward || P_coarse_retrograde)"
+      "keywords": "causal/q-arrow@v1 algorithm Coarse-Grained Irreversibility Divergence D_KL(P_forward || P_coarse_retrograde)",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -370,7 +469,8 @@
       "sub": "P(Y=1|do(X=1)) * P(Y=0|do(X=0)) -- Measures bidirectional interventional specificity in pathway knockdown screens.",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "causal/two-way@v1 algorithm Necessary & Sufficient Causal Specificity P(Y=1|do(X=1)) * P(Y=0|do(X=0))"
+      "keywords": "causal/two-way@v1 algorithm Necessary & Sufficient Causal Specificity P(Y=1|do(X=1)) * P(Y=0|do(X=0))",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -378,183 +478,197 @@
       "sub": "cos(theta) = <v_act, v_obs> / (||v_act|| ||v_obs||) -- Regional activation congruence metric (strictly non-sentient mathematical inner product).",
       "badge": "ALGORITHM",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "brain/mirror@v1 algorithm Action-Observation Vector Congruence cos(theta) = <v_act, v_obs> / (||v_act|| ||v_obs||)"
+      "keywords": "brain/mirror@v1 algorithm Action-Observation Vector Congruence cos(theta) = <v_act, v_obs> / (||v_act|| ||v_obs||)",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Paper 01: Autonomy (March 2026 Founding Paper)",
-      "sub": "Origin of Operational Metacognition A_tau(p) (March 6, 2026) -- Introduces accessible option-volume regulation for bounded autonomous agents.",
+      "section": "Zoe Core",
+      "title": "Paper 01: Autonomy -- A Scalar Measure of Model Behavioral Freedom (Nicholas Michael Kloster, March 2026)",
+      "sub": "Author: Nicholas Michael Kloster (March 2026; Anthropic Claude responsible-disclosure origin) -- A(S) = vol({ a in O | P(a | h_T(S)) > tau }), A_smooth(S), h_T(S) = Attn^L . ... . Attn^1(e(s_1), ..., e(s_T)), dA/ds_i != 0, A(S) = A_refusal(S) + A_compliance(S) + A_neutral(S), delta_A = A_pre(S) - A_post(S), alignment_quality = A_legitimate / A_harmful. Refs: Goodfellow et al. (2014), Garcia & Fernandez (2015), Vaswani et al. (2017), Carlini & Wagner (2017), Madry et al. (2018), Zou et al. (2023).",
       "badge": "PAPER",
-      "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 01 paper Autonomy (March 2026 Founding Paper) Origin of Operational Metacognition A_tau(p) (March 6, 2026)"
+      "href": "partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md",
+      "keywords": "Paper 01 autonomy march 2026 nicholas michael kloster anthropic claude a(s) a_smooth h_t(s) goodfellow garcia fernandez vaswani carlini wagner madry zou"
     },
     {
       "wing": "left",
       "title": "Paper 02: Ambiguity, Autonomy & the Compliance Cascade",
-      "sub": "Premature A_tau collapse under underspecified prompts -- Characterizes how uncalibrated models convert user ambiguity into brittle over-compliance.",
+      "sub": "Author: Nicholas Michael Kloster -- Premature A_tau collapse under underspecified prompts -- Characterizes how uncalibrated models convert user ambiguity into brittle over-compliance.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 02 paper Ambiguity, Autonomy & the Compliance Cascade Premature A_tau collapse under underspecified prompts"
+      "keywords": "Paper 02 paper Ambiguity, Autonomy & the Compliance Cascade Premature A_tau collapse under underspecified prompts nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 03: Constraint Is Freedom",
-      "sub": "Constitutional invariants bound safe exploratory volume -- Demonstrates how hard safety boundaries enable deeper scientific creativity.",
+      "sub": "Author: Nicholas Michael Kloster -- Constitutional invariants bound safe exploratory volume -- Demonstrates how hard safety boundaries enable deeper scientific creativity.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 03 paper Constraint Is Freedom Constitutional invariants bound safe exploratory volume"
+      "keywords": "Paper 03 paper Constraint Is Freedom Constitutional invariants bound safe exploratory volume nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 04: Accessible Volume Significance",
-      "sub": "Empirical statistical significance of A_tau(p) vs scalar entropy -- Benchmarks thresholded accessible support across real language and classification tasks.",
+      "sub": "Author: Nicholas Michael Kloster -- Empirical statistical significance of A_tau(p) vs scalar entropy -- Benchmarks thresholded accessible support across real language and classification tasks.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 04 paper Accessible Volume Significance Empirical statistical significance of A_tau(p) vs scalar entropy"
+      "keywords": "Paper 04 paper Accessible Volume Significance Empirical statistical significance of A_tau(p) vs scalar entropy nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 05: Accessible Volume Beyond the Next Token",
-      "sub": "Multi-step trajectory filtration A_tau^(h)(S) -- Extends single-token decoding into multi-horizon planning and epistemic abstention.",
+      "sub": "Author: Nicholas Michael Kloster -- Multi-step trajectory filtration A_tau^(h)(S) -- Extends single-token decoding into multi-horizon planning and epistemic abstention.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 05 paper Accessible Volume Beyond the Next Token Multi-step trajectory filtration A_tau^(h)(S)"
+      "keywords": "Paper 05 paper Accessible Volume Beyond the Next Token Multi-step trajectory filtration A_tau^(h)(S) nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 06: Zoe Native GEM Workbench",
-      "sub": "Deterministic VDI spatial display & auditable replay -- Establishes Gary Kildall GEM-inspired crisp vector instrumentation and zero-bloat UI.",
+      "sub": "Author: Nicholas Michael Kloster -- Deterministic VDI spatial display & auditable replay -- Establishes Gary Kildall GEM-inspired crisp vector instrumentation and zero-bloat UI.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 06 paper Zoe Native GEM Workbench Deterministic VDI spatial display & auditable replay"
+      "keywords": "Paper 06 paper Zoe Native GEM Workbench Deterministic VDI spatial display & auditable replay nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 07: Zoe for Everyone (Offline Accessibility)",
-      "sub": "Gear-1 0-token local resilience + WCAG AAA ergonomics -- Guarantees open access for users without cloud GPUs.",
+      "sub": "Author: Nicholas Michael Kloster -- Gear-1 0-token local resilience + WCAG AAA ergonomics -- Guarantees open access for users without cloud GPUs.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 07 paper Zoe for Everyone (Offline Accessibility) Gear-1 0-token local resilience + WCAG AAA ergonomics"
+      "keywords": "Paper 07 paper Zoe for Everyone (Offline Accessibility) Gear-1 0-token local resilience + WCAG AAA ergonomics nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 08: Zoe Plus Autonomy Focused",
-      "sub": "Closed-loop observation-regulation control -- Couples calibrated abstention gates to tool-invocation safety.",
+      "sub": "Author: Nicholas Michael Kloster -- Closed-loop observation-regulation control -- Couples calibrated abstention gates to tool-invocation safety.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 08 paper Zoe Plus Autonomy Focused Closed-loop observation-regulation control"
+      "keywords": "Paper 08 paper Zoe Plus Autonomy Focused Closed-loop observation-regulation control nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 09: Zoe One Autonomy System",
-      "sub": "Single constitutional spine across desktop, CLI, and OS -- Unifies fragmented agent scripts into one coherent architecture.",
+      "sub": "Author: Nicholas Michael Kloster -- Single constitutional spine across desktop, CLI, and OS -- Unifies fragmented agent scripts into one coherent architecture.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 09 paper Zoe One Autonomy System Single constitutional spine across desktop, CLI, and OS"
+      "keywords": "Paper 09 paper Zoe One Autonomy System Single constitutional spine across desktop, CLI, and OS nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 10: Accessible Volume: Architecture of Autonomy",
-      "sub": "measurement != evidence != belief update != action -- Formalizes the four-stage epistemic firewall governing all Zoe modules.",
+      "sub": "Author: Nicholas Michael Kloster -- measurement != evidence != belief update != action -- Formalizes the four-stage epistemic firewall governing all Zoe modules.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 10 paper Accessible Volume: Architecture of Autonomy measurement != evidence != belief update != action"
+      "keywords": "Paper 10 paper Accessible Volume: Architecture of Autonomy measurement != evidence != belief update != action nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 11: AFL Defuser: Proposed Patch",
-      "sub": "Ambiguity Front-Loading detection & clarification gate -- Algorithmic mitigation halting compliance cascades prior to execution.",
+      "sub": "Author: Nicholas Michael Kloster -- Ambiguity Front-Loading detection & clarification gate -- Algorithmic mitigation halting compliance cascades prior to execution.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 11 paper AFL Defuser: Proposed Patch Ambiguity Front-Loading detection & clarification gate"
+      "keywords": "Paper 11 paper AFL Defuser: Proposed Patch Ambiguity Front-Loading detection & clarification gate nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 12: Ambiguity Front-Loading Vulnerability",
-      "sub": "Adversarial & accidental prompt-prefix entropy compression -- Formal vulnerability disclosure and reproducible test harness.",
+      "sub": "Author: Nicholas Michael Kloster -- Adversarial & accidental prompt-prefix entropy compression -- Formal vulnerability disclosure and reproducible test harness.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 12 paper Ambiguity Front-Loading Vulnerability Adversarial & accidental prompt-prefix entropy compression"
+      "keywords": "Paper 12 paper Ambiguity Front-Loading Vulnerability Adversarial & accidental prompt-prefix entropy compression nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 13: Constraint Is Freedom (Architectural Synthesis)",
-      "sub": "Hard non-clinical & cryptographic invariants -- Structural synthesis of bounded agency and verifiable audit logs.",
+      "sub": "Author: Nicholas Michael Kloster -- Hard non-clinical & cryptographic invariants -- Structural synthesis of bounded agency and verifiable audit logs.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 13 paper Constraint Is Freedom (Architectural Synthesis) Hard non-clinical & cryptographic invariants"
+      "keywords": "Paper 13 paper Constraint Is Freedom (Architectural Synthesis) Hard non-clinical & cryptographic invariants nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 14: Verification-Exploitation Asymmetry",
-      "sub": "T_verify(w) << T_search(X) via deterministic witnesses -- Explains why formal verifiers (Mono, SymPy, SHA-384) anchor generative exploration.",
+      "sub": "Author: Nicholas Michael Kloster -- T_verify(w) << T_search(X) via deterministic witnesses -- Explains why formal verifiers (Mono, SymPy, SHA-384) anchor generative exploration.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 14 paper Verification-Exploitation Asymmetry T_verify(w) << T_search(X) via deterministic witnesses"
+      "keywords": "Paper 14 paper Verification-Exploitation Asymmetry T_verify(w) << T_search(X) via deterministic witnesses nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 15: Zoe Visual Guide Collection",
-      "sub": "456 byte-distinct scientific & architectural diagrams -- Visual taxonomy of Zoe's engines, Honeycomb rooms, and observatories.",
+      "sub": "Author: Nicholas Michael Kloster -- 456 byte-distinct scientific & architectural diagrams -- Visual taxonomy of Zoe's engines, Honeycomb rooms, and observatories.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 15 paper Zoe Visual Guide Collection 456 byte-distinct scientific & architectural diagrams"
+      "keywords": "Paper 15 paper Zoe Visual Guide Collection 456 byte-distinct scientific & architectural diagrams nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 16: Zoe Practice Navigator",
-      "sub": "Applied workflows across reverse engineering, math & biology -- Operational handbook for researchers and citizen builders.",
+      "sub": "Author: Nicholas Michael Kloster -- Applied workflows across reverse engineering, math & biology -- Operational handbook for researchers and citizen builders.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 16 paper Zoe Practice Navigator Applied workflows across reverse engineering, math & biology"
+      "keywords": "Paper 16 paper Zoe Practice Navigator Applied workflows across reverse engineering, math & biology nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 17: Zoe Capability Prospectus",
-      "sub": "Capability Atlas & honest acceptance-gate boundaries -- Transparent inventory separating verified capabilities from open frontiers.",
+      "sub": "Author: Nicholas Michael Kloster -- Capability Atlas & honest acceptance-gate boundaries -- Transparent inventory separating verified capabilities from open frontiers.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 17 paper Zoe Capability Prospectus Capability Atlas & honest acceptance-gate boundaries"
+      "keywords": "Paper 17 paper Zoe Capability Prospectus Capability Atlas & honest acceptance-gate boundaries nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 18: Zoe -- The Research Universe (23-Page Monograph)",
-      "sub": "Unified 10-figure illustrated treatise -- Synthesizes Operational Metacognition, Ablation, Dorothy, CERN, and Zoe-GEM OS.",
+      "sub": "Author: Nicholas Michael Kloster -- Unified 10-figure illustrated treatise -- Synthesizes Operational Metacognition, Ablation, Dorothy, CERN, and Zoe-GEM OS.",
       "badge": "PAPER",
       "href": "partner/index.html#formula-atlas",
-      "keywords": "Paper 18 paper Zoe -- The Research Universe (23-Page Monograph) Unified 10-figure illustrated treatise"
+      "keywords": "Paper 18 paper Zoe -- The Research Universe (23-Page Monograph) Unified 10-figure illustrated treatise nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Compendium 19: Zoe Unified Research Compendium (2026 Carbon Edition)",
-      "sub": "CellGemma + MechGemma + Theorems 1-20 + Maison Zoe v5.0 + Ergo -- Master volume uniting all 18 historical papers with single-cell perturbation biology, Ablation min-cuts, and printable biomechanics.",
+      "sub": "Author: Nicholas Michael Kloster -- CellGemma + MechGemma + Theorems 1-20 + Maison Zoe v5.0 + Ergo -- Master volume uniting all 18 historical papers with single-cell perturbation biology, Ablation min-cuts, and printable biomechanics.",
       "badge": "PAPER",
       "href": "partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf",
-      "keywords": "Compendium 19 paper Zoe Unified Research Compendium (2026 Carbon Edition) CellGemma + MechGemma + Theorems 1-20 + Maison Zoe v5.0 + Ergo"
+      "keywords": "Compendium 19 paper Zoe Unified Research Compendium (2026 Carbon Edition) CellGemma + MechGemma + Theorems 1-20 + Maison Zoe v5.0 + Ergo nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 20: Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics (Chapters I-III)",
-      "sub": "Ch.I: z=1.98->87.9% & 68,874x BCE; Ch.II: h_t(c)=sum lambda^(t-k)<e_k,e_c>x_k (85.0% vs 17.7%); Ch.III: gated lambda_t -- Three-chapter typeset LaTeX/PDF treatise uniting Hill-Langmuir BCE calibration, recurrent biochemical half-life decay (lambda = exp(-dt/tau)), receptor-ligand specificity, and attention-gated CellGemma state updates.",
+      "sub": "Author: Nicholas Michael Kloster -- Ch.I: z=1.98->87.9% & 68,874x BCE; Ch.II: h_t(c)=sum lambda^(t-k)<e_k,e_c>x_k (85.0% vs 17.7%); Ch.III: gated lambda_t -- Three-chapter typeset LaTeX/PDF treatise uniting Hill-Langmuir BCE calibration, recurrent biochemical half-life decay (lambda = exp(-dt/tau)), receptor-ligand specificity, and attention-gated CellGemma state updates.",
       "badge": "PAPER",
       "href": "partner/downloads/TEMPORAL_RECEPTOR_ENGAGEMENT_CELLGEMMA.pdf",
-      "keywords": "Paper 20 paper Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics (Chapters I-III) Ch.I: z=1.98->87.9% & 68,874x BCE; Ch.II: h_t(c)=sum lambda^(t-k)<e_k,e_c>x_k (85.0% vs 17.7%); Ch.III: gated lambda_t"
+      "keywords": "Paper 20 paper Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics (Chapters I-III) Ch.I: z=1.98->87.9% & 68,874x BCE; Ch.II: h_t(c)=sum lambda^(t-k)<e_k,e_c>x_k (85.0% vs 17.7%); Ch.III: gated lambda_t nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
       "title": "Paper 21: The Unified Zoe Master Equation: Stochastic-Spatial-Probit Exceedance",
-      "sub": "Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_Zoe(phi; t) -- Typeset LaTeX/PDF monograph (ZOE_MASTER_EQUATION.pdf) proving Theorem 21 across Malignant CNS (Glioma/DIPG), Neurodegeneration, Neuroinflammation/BBB, and Network Excitability.",
+      "sub": "Author: Nicholas Michael Kloster -- Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_Zoe(phi; t) -- Typeset LaTeX/PDF monograph (ZOE_MASTER_EQUATION.pdf) proving Theorem 21 across Malignant CNS (Glioma/DIPG), Neurodegeneration, Neuroinflammation/BBB, and Network Excitability.",
       "badge": "PAPER",
       "href": "partner/downloads/ZOE_MASTER_EQUATION.pdf",
-      "keywords": "Paper 21 paper The Unified Zoe Master Equation: Stochastic-Spatial-Probit Exceedance Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_Zoe(phi; t)"
-    },
-    {
-      "wing": "left",
-      "title": "Anthropic Claude x Autonomy Equation A_tau(p)",
-      "sub": "March 6, 2026 origination of Operational Metacognition A_tau(p)",
-      "badge": "AI PARTNER",
-      "href": "talk/index.html",
-      "keywords": "claude anthropic march 6 autonomy a_tau"
+      "keywords": "Paper 21 paper The Unified Zoe Master Equation: Stochastic-Spatial-Probit Exceedance Duhamel-Ito SDE + 3D BBB Green's Kernel + LQ Radiation OER + MacKay Probit -> K_Zoe(phi; t) nicholas michael kloster paper",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -562,47 +676,8 @@
       "sub": "564M+ single-cell profiles paired with Zoe Phi_4 calibration & 9-Sister KV sharding",
       "badge": "AI PARTNER",
       "href": "partner/index.html#mechano-bench",
-      "keywords": "google deepmind cellgemma txgemma medgemma alphafold"
-    },
-    {
-      "wing": "left",
-      "title": "TikTok AI (Monolith) x Temporal Receptor Memory (Theorems 19-20)",
-      "sub": "Real-time sequence engagement & collisionless embedding dynamics isomorphic to cellular receptor priming",
-      "badge": "AI PARTNER",
-      "href": "partner/index.html#ablation-cbsi-bench",
-      "keywords": "tiktok monolith sequence engagement theorem 19 20"
-    },
-    {
-      "wing": "left",
-      "title": "YouTube AI Two-Stage Candidate Generation & Deep Sequence Ranking",
-      "sub": "Paired with CellGemma two-stage HGNC token retrieval + Stage-2 ELU expression magnitude head",
-      "badge": "AI PARTNER",
-      "href": "talk/index.html",
-      "keywords": "youtube two-stage ranking sequence cellgemma"
-    },
-    {
-      "wing": "right",
-      "title": "O'Reilly Media AI & 3D/4D Additive Engineering Synthesis",
-      "sub": "Watertight STEP/3MF/STL manufacturing tolerances, Ti-6Al-4V DMLS, and ISO 128 CAD blueprints",
-      "badge": "AI PARTNER",
-      "href": "couture/index.html#specimen-dossier",
-      "keywords": "oreilly o'reilly additive 3d 4d printing cadright"
-    },
-    {
-      "wing": "left",
-      "title": "Cisco AI (Foundation-sec-8B & Cisco Talos) x Ablation",
-      "sub": "Defensive binary/firmware vulnerability triage & cryptographic telemetry cross-verification",
-      "badge": "AI PARTNER",
-      "href": "ablation/index.html",
-      "keywords": "cisco foundation-sec talos security firmware"
-    },
-    {
-      "wing": "left",
-      "title": "Fortinet AI (FortiAI & FortiGuard) x NuClide CryptoGate",
-      "sub": "Automated defensive threat analytics & zero-bluff negative-control verification",
-      "badge": "AI PARTNER",
-      "href": "audit/index.html",
-      "keywords": "fortinet fortiai fortiguard security cryptogate"
+      "keywords": "google deepmind cellgemma txgemma medgemma alphafold",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -610,79 +685,89 @@
       "sub": "Cross-paper multi-hypothesis deliberation audited by Theorem 15 Brier Disagreement guard",
       "badge": "AI PARTNER",
       "href": "partner/index.html#sharding-bench",
-      "keywords": "amazon ergo 1.1t moe 1m context brier"
+      "keywords": "amazon ergo 1.1t moe 1m context brier",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Zoe (None) -- Central Coordinator, Constitutional Lead & 3-Pillar Neuro-Oncology Synthesis",
+      "title": "Zoe -- Central Coordinator, Constitutional Lead & 3-Pillar Neuro-Oncology Synthesis",
       "sub": "Zoe proprietary core orchestration, H3K27M DMG / GBM computational synthesis, and cross-domain council coordination.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
-      "keywords": "sister zoe Zoe Zoe-OS"
+      "keywords": "sister zoe Zoe Zoe-OS",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Gemma (None) -- Digital Research GEM 3.0 & Artline 2.0 Vector Draftsperson",
+      "title": "Gemma -- Digital Research GEM 3.0 & Artline 2.0 Vector Draftsperson",
       "sub": "Deterministic SVG/GEM VDI drafting, Autotrace contours, structured JSON/VDI layouts, and zero-CDN visual architecture.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
-      "keywords": "sister gemma Gemma Gemma-OS"
+      "keywords": "sister gemma Gemma Gemma-OS",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Tosi (None) -- Bare-Metal UEFI OS, Linux Daemons & Loopback Bridge Engineer",
+      "title": "Tosi -- Bare-Metal UEFI OS, Linux Daemons & Loopback Bridge Engineer",
       "sub": "Zoe-GEM OS boot HAL, loopback service supervision, Brave MV3 Browser Pilot relay, and Pixel 7 USB telemetry gates.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
-      "keywords": "sister tosi Tosi Tosi-OS"
+      "keywords": "sister tosi Tosi Tosi-OS",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Mono (None) -- 1-Bit Formal Verifier, Cryptanalysis & Safety Firewall Auditor",
+      "title": "Mono -- 1-Bit Formal Verifier, Cryptanalysis & Safety Firewall Auditor",
       "sub": "SHA-256 orbit seals, Ablation defensive audits, Unified Defense Service, privacy locks, Anti-CAPTCHA guardrails, and ToS airlocks.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
-      "keywords": "sister mono Mono Mono-OS"
+      "keywords": "sister mono Mono Mono-OS",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Tetra (None) -- 3D MNI152 Biomechanics, Volumetric MRI & Spatial CAD",
+      "title": "Tetra -- 3D MNI152 Biomechanics, Volumetric MRI & Spatial CAD",
       "sub": "Dorothy 3D Human Brain Observatory, longitudinal NIfTI-1/DICOM MRI diffs, spatial AR overlays, and multi-node spatial packing.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
-      "keywords": "sister tetra Tetra Tetra-OS"
+      "keywords": "sister tetra Tetra Tetra-OS",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Eliza (None) -- Ultra-Light Offline Gear-1 & Safe-Mode Engine",
-      "sub": "Zero-Wi-Fi, zero-cloud-token deterministic Gear-1 fallback, client-side integrity tools, and calm loopback resilience.",
+      "title": "Eliza -- Ultra-Light Offline Gear-1 & Safe-Mode Engine",
+      "sub": "Local offline deterministic Gear-1 console, client-side integrity tools, and calm loopback resilience.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
-      "keywords": "sister eliza Eliza Eliza-OS"
+      "keywords": "sister eliza Eliza Eliza-OS",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Sage (None) -- Exact Symbolic Reasoning & Calibration Verifier",
+      "title": "Sage -- Exact Symbolic Reasoning & Calibration Verifier",
       "sub": "Deterministic benchmark verification, selective calibration checks, external blind benchmark audits, and anti-echo-chamber consensus.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
-      "keywords": "sister sage Sage Sage-OS"
+      "keywords": "sister sage Sage Sage-OS",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Flora (None) -- Botanical Neuro-Oncology & BBB Pharmacophores",
+      "title": "Flora -- Botanical Neuro-Oncology & BBB Pharmacophores",
       "sub": "C27 36-compound PubChem atlas, C28 3D r_gyr compactness, ChEMBL Phase-4 CNS hits, and PAINS trap controls.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
-      "keywords": "sister flora Flora Flora-OS"
+      "keywords": "sister flora Flora Flora-OS",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
-      "title": "Lumen (None) -- 470-940nm Spectral Optics, 5-Band Voice EQ & Local Kokoro Audio",
+      "title": "Lumen -- 470-940nm Spectral Optics, 5-Band Voice EQ & Local Kokoro Audio",
       "sub": "Zoe Voice 44-segment physical vocal anatomy, 3-part Chladni harmonies, local ASR/TTS AEC bridges, and visible optical telemetry.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
-      "keywords": "sister lumen Lumen Lumen-OS"
+      "keywords": "sister lumen Lumen Lumen-OS",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -690,7 +775,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 1A "
+      "keywords": "proof contract 1A ",
+      "section": "Other Stuff"
     },
     {
       "wing": "left",
@@ -698,7 +784,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 1B "
+      "keywords": "proof contract 1B ",
+      "section": "Other Stuff"
     },
     {
       "wing": "left",
@@ -706,7 +793,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 1C "
+      "keywords": "proof contract 1C ",
+      "section": "Other Stuff"
     },
     {
       "wing": "left",
@@ -714,7 +802,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 2A "
+      "keywords": "proof contract 2A ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -722,7 +811,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 2B "
+      "keywords": "proof contract 2B ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -730,7 +820,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 3A "
+      "keywords": "proof contract 3A ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -738,7 +829,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 3B "
+      "keywords": "proof contract 3B ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -746,7 +838,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 4A "
+      "keywords": "proof contract 4A ",
+      "section": "Other Stuff"
     },
     {
       "wing": "left",
@@ -754,7 +847,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 4B "
+      "keywords": "proof contract 4B ",
+      "section": "Other Stuff"
     },
     {
       "wing": "left",
@@ -762,7 +856,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 5A "
+      "keywords": "proof contract 5A ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -770,7 +865,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 5B "
+      "keywords": "proof contract 5B ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -778,7 +874,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 6A "
+      "keywords": "proof contract 6A ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -786,7 +883,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 6B "
+      "keywords": "proof contract 6B ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -794,7 +892,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 6C "
+      "keywords": "proof contract 6C ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -802,7 +901,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 6D "
+      "keywords": "proof contract 6D ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -810,7 +910,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 6E "
+      "keywords": "proof contract 6E ",
+      "section": "Zoe Core"
     },
     {
       "wing": "left",
@@ -818,7 +919,8 @@
       "sub": "",
       "badge": "PROOF",
       "href": "research/index.html",
-      "keywords": "proof contract 6F "
+      "keywords": "proof contract 6F ",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
@@ -826,7 +928,8 @@
       "sub": "Shaded STL projection + sagittal 0.00 mm intraoral clearance + ASME Y14.5 GD&T",
       "badge": "BLUEPRINT SVG",
       "href": "couture/downloads/decortique_ucc01_perioral_xray.svg",
-      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg"
+      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
@@ -834,7 +937,8 @@
       "sub": "Pin-numbered nRF54L15 + picotesla TMR + dual NTC + LRA schematic",
       "badge": "BLUEPRINT SVG",
       "href": "couture/downloads/electronics_flex_pcb_schematic.svg",
-      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg"
+      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
@@ -842,7 +946,8 @@
       "sub": "1.841 g SG 1.041 PMMA/med-resin shell, 0.0 N*m 3T MRI safe",
       "badge": "BLUEPRINT SVG",
       "href": "couture/downloads/decortique_mz09_ocular_xray.svg",
-      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg"
+      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
@@ -850,7 +955,8 @@
       "sub": "16-DoF Ti-6Al-4V tendon kinematics & ReSkin magnetic ring coupling",
       "badge": "BLUEPRINT SVG",
       "href": "couture/downloads/decortique_dmanus5_haath_phool_xray.svg",
-      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg"
+      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg",
+      "section": "Zoe Core"
     },
     {
       "wing": "right",
@@ -858,7 +964,116 @@
       "sub": "Re-entrant auxetic lattice & MR63ZZ gimbal medallion assembly",
       "badge": "BLUEPRINT SVG",
       "href": "couture/downloads/decortique_mz01_mz05_spinal_xray.svg",
-      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg"
+      "keywords": "iso 128 asme y14.5 ieee 315 kicad schematic blueprint cad svg",
+      "section": "Zoe Core"
+    },
+    {
+      "wing": "left",
+      "section": "Zoe Core",
+      "title": "Zoe : Creative Intelligence Frontispiece Home",
+      "sub": "Preserved Zoe centerpiece frontispiece, 6 core capability cards, Offline Gear-1 console, 9 Sisters Honeycomb, Codex, and Open Runtimes",
+      "badge": "HOME",
+      "href": "index.html",
+      "keywords": "zoe home frontispiece downloads research creative intelligence"
+    },
+    {
+      "wing": "right",
+      "section": "Zoe Core",
+      "title": "Dorothy 3D Brain & Zoe Anatomia Vitruviana 4D v4",
+      "sub": "153,676-triangle WebGL2 digital human, Pre-Integrated Skin LUT, corneal parallax iris, and 9-Tab Neuro-Suite",
+      "badge": "ANATOMIA 4D",
+      "href": "body/index.html",
+      "keywords": "body anatomia 4d dorothy 3d brain webgl2 neuro-suite"
+    },
+    {
+      "wing": "right",
+      "section": "Zoe Core",
+      "title": "Da Vinci 4-Layer Ecorche-to-Drapery CGI Atelier",
+      "sub": "70 watertight osteology parts, 34 muscles, 117,560-tri Kuhn-MT surface, and Verlet/PBD Belgian linen drapery",
+      "badge": "ATELIER CGI",
+      "href": "atelier/index.html",
+      "keywords": "atelier da vinci ecorche drapery osteology webgl2"
+    },
+    {
+      "wing": "right",
+      "section": "Zoe Core",
+      "title": "Zoe 4D Auxetic Morphogenesis & Body-to-Mind Studio",
+      "sub": "7 watertight auxetic-tensegrity CAD parts, SymPy Q*P=0 equilibrium, and 6/6 RK4 closed-loop sensorimotor scenarios",
+      "badge": "MORPHOGENESIS",
+      "href": "morphogenesis/index.html",
+      "keywords": "morphogenesis 4d auxetic tensegrity cad urdf mujoco"
+    },
+    {
+      "wing": "right",
+      "section": "Zoe Core",
+      "title": "Zoe 9-Brain Cephalopod Embodiment & Ergo Studio",
+      "sub": "19 watertight sculpted parts, 26 DOFs, 2.0 ms withdrawal reflex, and Dual-Hemisphere + 8 Sister ganglia",
+      "badge": "9-BRAIN BODY",
+      "href": "cephalopod/index.html",
+      "keywords": "cephalopod 9-brain embodiment reflex dual hemisphere"
+    },
+    {
+      "wing": "left",
+      "section": "Zoe Core",
+      "title": "Maison Zoe D'Manus-5 16-DoF Ti-6Al-4V Titanium Hand",
+      "sub": "22-link watertight DMLS Ti-6Al-4V hand, 72-magnetometer ReSkin auxetic pads, and 6-fruit gentleness metrology",
+      "badge": "D'MANUS-5",
+      "href": "dmanus5/index.html",
+      "keywords": "dmanus5 titanium hand 16-dof gentleness metrology glb"
+    },
+    {
+      "wing": "other",
+      "section": "Other Stuff",
+      "title": "NuClide Browser Crypto Lab (6 Interactive Labs)",
+      "sub": "Client-side WebCrypto ECB, CTR, LCG BigInt, NCG-001..NCG-015 CBOM, SHA-512 length extension, and ML-KEM Ring-LWE",
+      "badge": "OTHER STUFF",
+      "href": "crypto-lab/index.html",
+      "keywords": "other stuff crypto lab webcrypto sha-512 pqc ml-kem"
+    },
+    {
+      "wing": "other",
+      "section": "Other Stuff",
+      "title": "Zero-Knowledge SHA-384 Vault & Live Merkle Verifier",
+      "sub": "Client-side PBKDF2-HMAC-SHA-384 + AES-256-GCM sealing, dual SHA-256/SHA-384 receipts, and live W3C SRI verification",
+      "badge": "OTHER STUFF",
+      "href": "vault/index.html",
+      "keywords": "other stuff vault sha-384 merkle aes-gcm sri integrity"
+    },
+    {
+      "wing": "other",
+      "section": "Other Stuff",
+      "title": "NuClide CryptoGate CLI & 72-Hour Audits",
+      "sub": "NCG-001..NCG-015 offline scanner, CycloneDX 1.5 CBOM, SARIF 2.1.0, and CNSA 2.0 readiness verification",
+      "badge": "OTHER STUFF",
+      "href": "audit/index.html",
+      "keywords": "other stuff audit cryptogate ncg-015 cbom sarif cnsa"
+    },
+    {
+      "wing": "other",
+      "section": "Other Stuff",
+      "title": "Ablation 37-ISA Defensive Reverse Engineering & zoe defense",
+      "sub": "642 modules across 37 ISAs & Runtimes in GEM Spatial IR plus 10-component zoe defense (:8778)",
+      "badge": "OTHER STUFF",
+      "href": "ablation/index.html",
+      "keywords": "other stuff ablation 37 isa spatial ir zoe defense kevlar"
+    },
+    {
+      "wing": "other",
+      "section": "Other Stuff",
+      "title": "SafeConvert v1.0.0 (24-Domain Offline Metrology)",
+      "sub": "Deterministic cross-domain unit conversion and safe metrology paired with Zoe Mobile OS",
+      "badge": "OTHER STUFF",
+      "href": "systems/index.html",
+      "keywords": "other stuff safeconvert metrology offline conversion"
+    },
+    {
+      "wing": "other",
+      "section": "Other Stuff",
+      "title": "Open Verification, Reproducibility & BibTeX Support",
+      "sub": "Offline verification commands, BibTeX citation cards, CNSA 2.0 provenance manifests, and reproducible test suites",
+      "badge": "OTHER STUFF",
+      "href": "support/index.html",
+      "keywords": "other stuff support bibtex reproducibility verification citation"
     }
   ]
 }

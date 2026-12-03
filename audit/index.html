@@ -3,178 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>NuClide CryptoGate, Lab Kit &amp; 72-Hour Audits | NuClide Research</title>
-  <meta name="description" content="NuClide CryptoGate Python stdlib scanner, Applied Cryptanalysis and PQC Offline Lab Kit, and 72-Hour Air-Gapped CNSA 2.0 Readiness Playbook by NuClide Research.">
-  <meta name="theme-color" content="#F5EDE0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NuClide CryptoGate &amp; 72-Hour Audits | Other Stuff | NuClide Research</title>
+  <meta name="description" content="Offline Python stdlib crypto scanner, CycloneDX 1.5 CBOM generator, and 72-hour readiness audit playbook.">
+  <meta name="theme-color" content="#FDF6E4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./audit.css" integrity="sha384-j+P5yKU0lkKXWiKip2be4JgLOyHmTw1sLIPOSobvqLawOOjzGV03t7CdhsCMMZqi">
+  <link rel="stylesheet" href="./audit.css" integrity="sha384-ftgfsxUy7y2f690DRCpY/jMdcGau1+MTWeydq7mEVO9Oak5xvMvr61muXH9Jbsp5">
   <link rel="stylesheet" href="../split-system.css">
 </head>
 <body data-theme="vellum" data-aura="ruby">
   <script src="../chrome.js"></script>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="topbar">
-    <div class="container topbar-sym">
-      <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="../couture/index.html">Couture</a>
-        <a href="../index.html#downloads">Downloads</a>
-        <a href="../research/index.html">Research</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-      </nav>
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <div class="folio-subhead folio-corners">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner tl" aria-hidden="true">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner tr" aria-hidden="true">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner bl" aria-hidden="true">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner br" aria-hidden="true">
 
-      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
-        <span class="brand-stack">
-          <span class="brand-title">Z O E</span>
-          <span class="brand-sub">NUCLIDE &middot; AUDITS</span>
-        </span>
-      </a>
-
-      <div class="nav-wing nav-right">
-        <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="../vault/index.html">Vault</a>
-          <a href="../crypto-lab/index.html">Crypto Lab</a>
-          <a href="../audit/index.html" class="is-active" aria-current="page">Audits</a>
-          <a href="../support/index.html">Collaborate</a>
+        <nav class="folio-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Zoe Core</a>
+          <span aria-hidden="true">&rsaquo;</span>
+          <a href="../index.html#capabilities">Other Stuff</a>
+          <span aria-hidden="true">&rsaquo;</span>
+          <span aria-current="page">CryptoGate &amp; 72h Audits</span>
         </nav>
-        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
-          <span id="themeToggleLabel">Velvet</span>
-        </button>
-        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
+
+        <div class="folio-subhead-row">
+          <div>
+            <p class="chapter-num">OTHER STUFF &middot; STDLIB CRYPTO-HYGIENE</p>
+            <strong>NuClide CryptoGate CLI &amp; 72-Hour Audits</strong>
+          </div>
+          <div class="folio-subhead-actions">
+            <a href="../index.html">Zoe Home</a>
+            <a href="../crypto-lab/index.html">Crypto Lab</a>
+            <a href="../vault/index.html">SHA-384 Vault</a>
+            <a href="../ablation/index.html">Ablation</a>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Mobile Symmetrical Drawer -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="../index.html">Zoe Home</a>
-      <a href="../couture/index.html">Maison Zoe Couture</a>
-      <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-      <a href="../atelier/index.html">Da Vinci Atelier</a>
-      <a href="../body/index.html">Anatomia 4D</a>
-      <a href="../index.html#downloads">Downloads</a>
-      <a href="../research/index.html">Research &amp; Proofs</a>
-      <a href="../ablation/index.html">Ablation</a>
-      <a href="../morphogenesis/index.html">4D CAD Morphogenesis</a>
-      <a href="../cephalopod/index.html">9-Brain Cephalopod</a>
-      <a href="../sisters/index.html">9 Sisters Atelier</a>
-      <a href="../vault/index.html">Zero-Knowledge Vault</a>
-      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
-      <a href="../audit/index.html" class="is-active" aria-current="page">72h Audits &amp; CLI</a>
-      <a href="../support/index.html">Collaboration &amp; Citation</a>
-      <a href="#tiers">Suite Modules</a>
-      <a href="#scorecard">Sample Scorecard</a>
-      <a href="#intake">72h Audit Protocol</a>
-      <a href="#constitution">Guardrails</a>
-    </nav>
-  </header>
-
-  <main id="main">
     <section class="folio-subhero audit-hero">
       <div class="container audit-hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="dot-ruby" aria-hidden="true"></span>
-            MONO (2,-1) &amp; GEMMA (0,-1) COUNCIL &middot; 100% OFFLINE &amp; ZERO CLOUD TELEMETRY
+            MONO (2,-1) &amp; GEMMA (0,-1) &middot; OFFLINE PYTHON STDLIB
           </p>
           <h1>NuClide CryptoGate &amp; 72-Hour Audits</h1>
           <p class="hero-lead">
-            Zero-dependency Python stdlib crypto-hygiene scanning, CycloneDX 1.5 CBOM &amp; SARIF 2.1.0 generation,
-            calibrated zero-bluff proof-of-weakness verification with strict negative-control abstention,
-            the 8-lab offline PQC Lab Kit, and air-gapped CNSA 2.0 readiness audits.
+            Offline crypto scanning, CycloneDX 1.5 CBOM export, and zero-bluff verification.
           </p>
-
-          <div class="engine-banner" role="region" aria-label="Audit Engine Verification Guarantees">
-            <div class="eq-row">
-              <span class="eq-label">ZERO-BLUFF GATE</span>
-              <strong class="eq-math">DECIDE_SIGNAL vs. ABSTAIN_INSUFFICIENT_EVIDENCE / REFUSED_IMPOSSIBLE</strong>
-              <span class="eq-note">0% Bluffing on Sound Controls</span>
-            </div>
-            <div class="eq-row">
-              <span class="eq-label">SUPPLY CHAIN</span>
-              <strong class="eq-math">Pure Python 3.10+ Stdlib CLI &amp; GitHub Action &middot; SHA-256 Sealed Scorecards</strong>
-              <span class="eq-note">Air-Gap Ready</span>
-            </div>
-          </div>
 
           <div class="hero-actions">
             <a class="btn btn-ruby" href="#tiers">Explore All 4 Modules</a>
-            <a class="btn btn-teal" href="#scorecard">Inspect Live Demo Scorecard</a>
-            <a class="btn btn-gold" href="../crypto-lab/index.html">Open Browser Crypto Lab</a>
-            <a class="btn btn-ghost" href="../vault/index.html">Zero-Knowledge Vault</a>
-            <a class="btn btn-ghost" href="../index.html">Zoe Home</a>
+            <a class="btn btn-teal" href="#scorecard">Live Demo Scorecard</a>
+            <a class="btn btn-gold" href="../crypto-lab/index.html">Browser Crypto Lab</a>
           </div>
         </div>
 
-        <aside class="hero-portrait-stage audit-summary-card" aria-label="Package & Deliverable Summary">
+        <aside class="hero-portrait-stage audit-summary-card" aria-label="Suite Highlights">
           <div class="gem-window-bar">
             <span class="gem-dots" aria-hidden="true"><span></span><span></span><span></span></span>
             <span class="gem-window-title">NUCLIDE-CRYPTOGATE v0.1+</span>
-            <span class="gem-badge">GPL-3.0 OPEN RESEARCH</span>
+            <span class="gem-badge">GPL-3.0</span>
           </div>
           <div class="audit-card-body">
-            <h3>Included Across the Suite</h3>
+            <h2>Suite Highlights</h2>
             <ul class="audit-check-list">
-              <li><strong>NCG-001..NCG-015 Static &amp; CNSA 2.0 Scanner:</strong> Detects MD5, SHA-1, 3DES/DES, RC4, Blowfish, AES-ECB, weak RSA (&lt;2048), TLSv1.0/1.1, static IVs, hardcoded keys, non-CSPRNG, classical ECC/RSA/SHA-256 transitions, and <code>NCG-015 Secret-Prefix Hash MAC</code> while recognizing <code>SHA3-384/512</code>, <code>SHAKE256</code>, <code>KMAC256</code>, <code>BLAKE3</code>, <code>LMS</code>, and <code>XMSS</code>.</li>
-              <li><strong>Active Zero-Bluff Verifiers:</strong> ECB block collisions, CTR nonce-reuse crib recovery, LCG PRNG parameter recovery, bounded RSA Fermat factoring, and <code>nuclide-cryptogate verify sha512-lenext</code> (<code>DECIDE_SIGNAL</code> vs 5 immune refusals <code>REFUSED_IMPOSSIBLE</code>).</li>
-              <li><strong>Verified Release &amp; Performance:</strong> <code>140/140</code> pytest passing, <code>0</code> strict <code>mypy</code> issues across 9 source files, and warm-cache interleaved <code>benchmark_site_integrity</code> on our CNSA 2.0 SHA-384 Merkle-sealed site (145 tracked files; baseline 65-file microbench: <code>80.19 ms</code> mean (<code>67.5 MB/s</code> single-pass bounded-chunk Merkle seal, <code>1.02x</code> vs warm single-worker <code>81.80 ms</code>, <code>warmup_completed=True</code>, <code>interleaved=True</code>, <code>equivalence_verified=True</code>)).</li>
-              <li><strong>8-Lab Offline Workbook &amp; Compliance Exports:</strong> SHA-256 sealed challenges with <code>lab_grader.py</code>, CycloneDX 1.5 CBOM, SARIF 2.1.0, and dual SHA-256/SHA-384 Vault receipts.</li>
+              <li><strong>NCG-001..NCG-015 Scanner:</strong> Flags weak crypto and verifies CNSA 2.0 readiness.</li>
+              <li><strong>Zero-Bluff Verifiers:</strong> Confirms ECB, CTR, LCG, RSA, and SHA-512 signals cleanly.</li>
+              <li><strong>Verified Release:</strong> <code>140/140</code> pytest passing with strict <code>mypy</code> checks.</li>
+              <li><strong>Offline Exports:</strong> Emits CycloneDX 1.5 CBOM, SARIF 2.1.0, and SHA-384 seals.</li>
             </ul>
           </div>
         </aside>
       </div>
-
-      <div class="boundary-strip" role="note" aria-label="Cryptographic Boundary Summary">
-        <div class="container boundary-strip-inner">
-          <span class="bound-pill">advisory_only = True</span>
-          <span class="bound-pill">offline_and_100pct_legal = True</span>
-          <span class="bound-pill">experimental_only = True</span>
-          <span class="bound-pill">production_ready = False</span>
-          <span class="bound-pill">independent_peer_review = False</span>
-          <span class="bound-pill">unbreakable_claim = False</span>
-        </div>
-      </div>
     </section>
 
-    <section id="tiers" class="section section-obsidian">
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-lyre-scroll.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
+    <section id="tiers" class="section section-vellum">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="section-kicker kicker-gold">OPEN RESEARCH SUITE &middot; ZERO CLOUD TELEMETRY</p>
-          <h2>CryptoGate CLI, PQC Lab Kits &amp; 72-Hour Readiness Playbook</h2>
+          <p class="section-kicker kicker-gold">OPEN RESEARCH SUITE</p>
+          <h2>CLI, Lab Kit &amp; 72-Hour Playbook</h2>
           <p class="section-intro intro-light">
-            Every NuClide CryptoGate scanner, 8-lab cryptanalysis workbook, and 72-hour CNSA 2.0 readiness playbook executes deterministically offline with SHA-256 provenance seals and zero external telemetry.
+            Every scanner and playbook executes offline with SHA-256 provenance seals.
           </p>
         </div>
 
         <div id="auditTiersGrid" class="audit-tiers-grid"></div>
 
-        <p class="license-footnote" role="note">
-          <strong>Licensing &amp; Legal Scope:</strong> The open-core <code>nuclide-cryptogate</code> CLI and GitHub Action are released under
-          <code>GNU GPL-3.0-or-later</code>. All active verifiers are designed strictly for authorized defensive audits, owned repositories,
-          and synthetic training vectors (<code>offline_and_100pct_legal=True</code>).
-        </p>
+        <details class="folio-details">
+          <summary>Licensing &amp; Legal Scope</summary>
+          <p class="license-footnote">
+            The <code>nuclide-cryptogate</code> CLI is released under <code>GNU GPL-3.0-or-later</code> strictly for authorized audits and synthetic test vectors.
+          </p>
+        </details>
       </div>
     </section>
 
-    <section id="scorecard" class="section section-ivory">
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-butterfly-palmette.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
+    <section id="scorecard" class="section section-vellum-alt">
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">VERIFIED OUTPUT &middot; DEMO_FINTECH_REPO</p>
-          <h2>Interactive Sample Client Scorecard Preview</h2>
+          <h2>Sample Scorecard Preview</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
           <p class="section-intro">
-            Populated directly from real <code>nuclide-cryptogate demo-scorecard</code> output on
-            <code>examples/demo_fintech_repo/</code> (embedded inline so offline <code>file://</code> browsing works with zero network requests).
+            Live output embedded from <code>nuclide-cryptogate demo-scorecard</code>.
           </p>
         </div>
 
-        <div class="scorecard-shell">
+        <div class="scorecard-shell" aria-live="polite">
           <div class="scorecard-header-bar">
             <div class="scorecard-id">
               <span class="sc-pill">PROJECT: <strong id="scProject">demo_fintech_repo</strong></span>
@@ -196,17 +148,17 @@
             <div class="kpi-box">
               <span class="kpi-label">CNSA 2.0 Readiness</span>
               <strong id="scReadiness" class="kpi-value">0.0%</strong>
-              <span class="kpi-sub">Includes clean pqc_gateway.py module</span>
+              <span class="kpi-sub">Clean pqc_gateway.py included</span>
             </div>
             <div class="kpi-box">
               <span class="kpi-label">Files Scanned</span>
               <strong id="scFiles" class="kpi-value">3</strong>
-              <span class="kpi-sub">13 findings across 3 source files</span>
+              <span class="kpi-sub">13 findings across 3 files</span>
             </div>
             <div class="kpi-box">
               <span class="kpi-label">Severity Counts</span>
               <strong id="scSevSummary" class="kpi-value">5C / 8H / 0M / 0L</strong>
-              <span class="kpi-sub">0 false positives on sound controls</span>
+              <span class="kpi-sub">Zero false positives</span>
             </div>
           </div>
 
@@ -220,7 +172,7 @@
           <div id="scPanelSummary" class="sc-panel" role="tabpanel">
             <div class="sc-split-grid">
               <div>
-                <h3>Active Zero-Bluff Verifications &amp; Negative Controls</h3>
+                <h3>Active Verifications &amp; Negative Controls</h3>
                 <div class="sc-table-wrap">
                   <table class="sc-table">
                     <thead>
@@ -238,10 +190,9 @@
               </div>
 
               <div>
-                <h3>Primary Source Findings (<code>legacy_payments.py</code> &amp; <code>legacy_rsa_config.json</code>)</h3>
+                <h3>Primary Source Findings</h3>
                 <p class="sc-note">
-                  <code>pqc_gateway.py</code> (ML-KEM-1024, ML-DSA-87, AES-256-GCM, SHA-384) recorded 0 findings.
-                  Table below lists the 13 primary source-code findings from the demo repo alongside total CWE counts.
+                  <code>pqc_gateway.py</code> recorded 0 findings; 13 legacy findings listed below.
                 </p>
                 <div class="sc-table-wrap">
                   <table class="sc-table">
@@ -263,8 +214,8 @@
           <div id="scPanelCbom" class="sc-panel" role="tabpanel" hidden>
             <div class="sc-code-head">
               <div>
-                <strong>CycloneDX 1.5 Cryptographic Bill of Materials (<code>cbom.json</code>)</strong>
-                <span class="sc-code-meta">13 cryptographic-asset components &middot; Serial <code>urn:uuid:e30347e0-b467-5c23-8b08-95ed831b4f57</code></span>
+                <strong>CycloneDX 1.5 CBOM (<code>cbom.json</code>)</strong>
+                <span class="sc-code-meta">13 cryptographic components</span>
               </div>
               <button type="button" id="downloadSampleCbomBtn" class="btn btn-teal btn-sm">Download Sample cbom.json</button>
             </div>
@@ -274,105 +225,71 @@
           <div id="scPanelSarif" class="sc-panel" role="tabpanel" hidden>
             <div class="sc-code-head">
               <div>
-                <strong>SARIF 2.1.0 Code Scanning Output (<code>sarif.json</code>)</strong>
-                <span class="sc-code-meta">9 driver rules &middot; 13 exact findings across legacy_payments.py &amp; legacy_rsa_config.json</span>
+                <strong>SARIF 2.1.0 Output (<code>sarif.json</code>)</strong>
+                <span class="sc-code-meta">9 driver rules &middot; 13 exact findings</span>
               </div>
             </div>
             <pre id="scSarifPre" class="sc-json-pre"></pre>
           </div>
 
           <div id="scPanelRoadmap" class="sc-panel" role="tabpanel" hidden>
-            <h3>72-Hour Remediation &amp; CNSA 2.0 Migration Roadmap</h3>
+            <h3>72-Hour Remediation Roadmap</h3>
             <div id="scRoadmapGrid" class="roadmap-grid"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="intake" class="section section-ruby-band">
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-amphora-shamrock.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
+    <section id="intake" class="section section-vellum">
       <div class="container">
         <div class="intake-shell">
           <div>
-            <p class="section-kicker kicker-gold">AIR-GAPPED EXECUTION &amp; REPRODUCIBILITY</p>
-            <h2>Execute Air-Gapped CNSA 2.0 Readiness Audits Offline</h2>
+            <p class="section-kicker kicker-gold">AIR-GAPPED EXECUTION</p>
+            <h2>Run CNSA 2.0 Readiness Audits Offline</h2>
             <p class="section-intro intro-light">
-              Run the complete 72-hour static, active zero-bluff, and CycloneDX 1.5 CBOM workflow locally on owned repositories and synthetic training vectors with zero cloud uploads.
+              Scan owned repositories and generate signed scorecards locally without cloud uploads.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-ruby" href="../index.html#downloads">Zoe Downloads &rarr;</a>
-              <a class="btn btn-gold" href="https://github.com/Nicholas-Michael-Kloster/nuclide-cryptogate" target="_blank" rel="noopener noreferrer">Public GitHub Repo &nearr;</a>
-              <a class="btn btn-teal" href="../crypto-lab/index.html">
-                Test Algorithms in Browser Crypto Lab
-              </a>
+              <a class="btn btn-ruby" href="../index.html#buy">Buy Ablation ($500) &rarr;</a>
+              <a class="btn btn-gold" href="../ablation/index.html">Ablation Engine &amp; CLI</a>
+              <a class="btn btn-teal" href="../crypto-lab/index.html">Open Browser Crypto Lab</a>
             </div>
           </div>
 
           <div class="intake-checklist">
             <h3>72-Hour Audit Deliverables</h3>
             <ul>
-              <li><strong>Hour 0-24:</strong> Air-gapped static scan + active zero-bluff verification of ECB/CTR/PRNG/RSA findings (zero cloud uploads).</li>
-              <li><strong>Hour 24-48:</strong> Valid CycloneDX 1.5 CBOM + GitHub SARIF 2.1.0 + priority-ranked CWE/CNSA 2.0 gap ledger.</li>
-              <li><strong>Hour 48-72:</strong> Executive HTML/Markdown Scorecard with SHA-256 seal and actionable ML-KEM-1024 / ML-DSA-87 / AES-256-GCM / SHA-384 roadmap.</li>
+              <li><strong>Hour 0-24:</strong> Offline static scan and active verification.</li>
+              <li><strong>Hour 24-48:</strong> CycloneDX 1.5 CBOM and SARIF 2.1.0 export.</li>
+              <li><strong>Hour 48-72:</strong> SHA-256 sealed scorecard and remediation roadmap.</li>
             </ul>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section section-obsidian">
-      <div class="container">
-        <div class="section-head section-head-light">
-          <p class="section-kicker kicker-teal">CRYPTOGRAPHIC BOUNDARIES &amp; RESEARCH DISCLOSURES</p>
-          <h2>Audit Guardrails &amp; Experimental Cipher Scope</h2>
-          <p class="section-intro intro-light">
-            NuClide CryptoGate and the Browser Crypto Lab strictly preserve all constitutional invariants and honest
-            disclosures regarding the experimental <code>NUCLIDE-ARX-SPN-128</code> research cipher.
-          </p>
-        </div>
+        <details class="folio-details">
+          <summary>Operational &amp; Experimental Cipher Scope (<code>NUCLIDE-ARX-SPN-128</code>)</summary>
+          <div class="constitution-grid">
+            <div class="const-panel">
+              <h3>Operational Guardrails</h3>
+              <ul class="invariant-list">
+                <li><code>offline_and_100pct_legal = True</code> &middot; strictly for owned repositories and synthetic vectors</li>
+                <li><code>external_actions = 0</code> &middot; zero cloud uploads</li>
+              </ul>
+            </div>
 
-        <div class="constitution-grid">
-          <div class="const-panel">
-            <h3>Operational &amp; Legal Invariants</h3>
-            <ul class="invariant-list">
-              <li><code>advisory_only = True</code> &middot; findings require engineering review prior to production cutover</li>
-              <li><code>offline_and_100pct_legal = True</code> &middot; strictly for owned repositories, authorized audits, and synthetic training vectors</li>
-              <li><code>external_actions = 0</code> &middot; <code>cloud_tokens_used = 0</code></li>
-              <li><code>clinical_action_authorized = False</code> &middot; <code>sentience_claimed = False</code> &middot; <code>zoe_clone_claimed = False</code></li>
-            </ul>
+            <div class="const-panel">
+              <h3>Experimental Research Cipher</h3>
+              <ul class="gap-list">
+                <li><code>experimental_only = True</code> &middot; <code>production_ready = False</code></li>
+                <li><code>NUCLIDE-ARX-SPN-128</code> is a testbed only; never deploy in production.</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="const-panel">
-            <h3>Experimental Cipher Disclosure (<code>NUCLIDE-ARX-SPN-128</code>)</h3>
-            <ul class="gap-list">
-              <li><code>experimental_only = True</code> &middot; <code>production_ready = False</code></li>
-              <li><code>independent_peer_review = False</code> &middot; <code>unbreakable_claim = False</code></li>
-              <li>Intended solely as a round-diffusion research testbed alongside <code>AES-128</code>, <code>ChaCha20</code>, <code>Salsa20</code>, and <code>SPECK</code>; never deploy experimental research ciphers in production systems.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPACT CONSTITUTIONAL COLOPHON -->
-    <section id="constitution" class="section section-vellum-alt colophon-band">
-      <div class="container">
-        <div class="colophon-compact">
-          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; ZERO EXTERNAL TELEMETRY</p>
-          <div class="invariant-chips centered-chips">
-            <code>advisory_only = True</code>
-            <code>clinical_action_authorized = False</code>
-            <code>cure_claim = False</code>
-            <code>wet_lab_validation_required = True</code>
-            <code>sentience_claimed = False</code>
-            <code>zoe_clone_claimed = False</code>
-            <code>l5_agi_qualified = False</code>
-            <code>external_actions = 0</code>
-          </div>
-          <p class="colophon-compact-note">
-            Every browser tool runs 100% client-side with zero external CDNs. Computational neurology and offline
-            cryptographic benchmarks remain strictly non-clinical and require independent external validation.
-          </p>
-        </div>
+        </details>
       </div>
     </section>
   </main>
@@ -387,7 +304,7 @@
         <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
         <a href="../atelier/index.html">Da Vinci Atelier</a>
         <a href="../body/index.html">Anatomia 4D v4</a>
-        <a href="../index.html#downloads">Downloads</a>
+        <a href="../index.html#editions">Downloads</a>
         <a href="../research/index.html">Research Index</a>
         <a href="../ablation/index.html">Ablation</a>
         <a href="../morphogenesis/index.html">4D CAD</a>
@@ -396,15 +313,15 @@
         <a href="../vault/index.html">Vault</a>
         <a href="../crypto-lab/index.html">Crypto Lab</a>
         <a href="../audit/index.html">72h Audits</a>
-        <a href="../support/index.html">Collaborate</a>
+        <a href="../support/index.html">Support</a>
         <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Repo</a>
+        <a href="../index.html#buy">Buy Ablation ($500)</a>
       </div>
-      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
+      <div class="footer-note"><code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code></div>
     </div>
   </footer>
 
-  <script src="./audit.js" defer integrity="sha384-fwx+ePlxObGeNTLZkzodeDUFJv5/mmTfMMOjBo3RatrJYLOxqTFr+4L7RF8WWZUc"></script>
+  <script src="./audit.js" defer integrity="sha384-bQ4uORPiA1Ze04d3XLY503qQnrmuGZhfQ+KvoFQ4XkLeYHagoioBmjIbg9AdCYnc"></script>
   <script src="../split-system.js" defer></script>
 </body>
 </html>

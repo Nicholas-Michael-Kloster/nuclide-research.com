@@ -3,7 +3,7 @@
 
   const body = document.body;
   const CONTRAST_KEY = "mz_carbon_contrast";
-  const KIT_KEY = "mz_free_cad_kit_v5";
+  const KIT_KEY = "mz_open_cad_kit_v5";
 
   // =========================================================================
   // 1. ALL 19 CARBON v5.0 SPECIMENS (VERIFIED METRICS & OPEN CAD DOWNLOADS)
@@ -18,7 +18,7 @@
       title: "PRL-01 Bidirectional Extra-Oral Lip Jewelry & Glasses Suite",
       specSummary: "u-LPBF ASTM F136 Ti-6Al-4V ELI + 4D SMP/LCE (Tg 34.5 C) · 26,120 Tris",
       desc: "Strictly extra-oral (zero intraoral discs, zero tooth/gingival contact) bidirectional 400 Hz electromagnetic articulography and 150 Hz 4D magneto-active vermilion pacing bridged to Snap Specs and Meta Glasses via shared 3.20 mm UCC-01 capsules.",
-      img1: "../assets/plates/zoe-folio-prl01-alabaster-diptych.jpg",
+      img1: "./downloads/decortique_ucc01_perioral_xray.svg",
       img2: "./downloads/decortique_ucc01_perioral_xray.svg",
       xraySvg: "./downloads/decortique_ucc01_perioral_xray.svg",
       telemetryMode: "perioral",
@@ -46,7 +46,7 @@
       title: "UCC-01 Universal Core Capsule, Push-Pin Tops & CUFF-S/M/L Plate",
       specSummary: "3.20 x 1.65 mm Grade 23 Ti Core + 22C/35C 4D Cuffs · 10,128 Tris",
       desc: "Complete Phase 1 perioral manufacturing build plate containing the shared 3.20 x 1.65 mm UCC-01 cartridge, Track A 4.20 mm threadless push-pin cabochons, and Track B CUFF-S/M/L non-pierced 4D lip cuffs in both 22 C open print state and 35 C recovered verification meshes.",
-      img1: "../assets/plates/zoe-folio-ucc01-optical-cabinet.jpg",
+      img1: "./downloads/decortique_ucc01_perioral_xray.svg",
       img2: "./downloads/decortique_ucc01_perioral_xray.svg",
       xraySvg: "./downloads/decortique_ucc01_perioral_xray.svg",
       telemetryMode: "perioral",
@@ -74,7 +74,7 @@
       title: "MZ-09 Bidirectional 3D/4D Couture Ocular Prosthesis & Orbital Suite",
       specSummary: "4D Photo-LCE Iris + 25 um PMPC Hydrogel + 18.5 MHz Au LC · 2,880 Tris",
       desc: "Zero-battery, zero-wire ocular prosthesis (< 2.1 g nitrogen-vaulted SG 1.041) uniting an autonomous 4D photo-responsive pupil (2.35 mm daylight <-> 6.35 mm dim), 250 Hz conjugate gaze & dry-blink sensing via smart-glasses eyewire ring, and MRI-conditional pure gold LC core.",
-      img1: "../assets/plates/zoe-folio-mz09-cabochon-trio.jpg",
+      img1: "./downloads/decortique_mz09_ocular_xray.svg",
       img2: "./downloads/decortique_mz09_ocular_xray.svg",
       xraySvg: "./downloads/decortique_mz09_ocular_xray.svg",
       telemetryMode: "ocular",
@@ -102,7 +102,7 @@
       title: "DHM-01 Dorsal Hand Medallion & Haath Phool 5-Finger Telemetry Hub",
       specSummary: "18.0 x 4.2 mm Grade 23 Ti + 6x TMR + N/S/E/W 4D MAE · 5,316 Tris",
       desc: "Ultra-low-profile 18.0 mm dorsal metacarpal medallion reading all 5 battery-free 4D LCE finger rings (11.2 - 14.8 MHz LC + N52) while delivering silent 4-quadrant (North/South/East/West) 4D MAE spatial navigation cues to the back of the hand.",
-      img1: "../assets/plates/zoe-folio-upper-limb-parure.jpg",
+      img1: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       img2: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       xraySvg: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       telemetryMode: "upperlimb",
@@ -130,7 +130,7 @@
       title: "MZ-03B Coiled 4D Bazuband 8-Ch Dry sEMG & Deep-Pressure Arm Cuff",
       specSummary: "8-Ch 2 kHz ADS1298 sEMG + nRF54H20 + Qorvo UWB · 4,336 Tris",
       desc: "Classical coiled upper-arm/forearm Bazuband pairing a self-conforming 4D SMP/LCE band (200 - 340 mm circumference, < 3.0 kPa) with 8 dry Ag/CNT-TPU sEMG electrodes, a silent 0.5-4 Hz parasympathetic deep-pressure squeeze actuator, and UWB spatial ranging.",
-      img1: "../assets/plates/zoe-folio-upper-limb-parure.jpg",
+      img1: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       img2: "./downloads/electronics_flex_pcb_schematic.svg",
       xraySvg: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       telemetryMode: "upperlimb",
@@ -158,7 +158,7 @@
       title: "GLASS-POD-01 Smart-Glasses Nose-Bridge TMR & Rim-Coil Bridge",
       specSummary: "< 7.6 g Snap-On for Meta Wayfarer & Snap Specs · 5,184 Tris",
       desc: "Featherweight (< 8 g) snap-on nose-bridge and lower-eyewire module adapting Meta Ray-Ban Wayfarer and Snap Specs frames with 5x non-coplanar 400 Hz 3-axis TMR sensors, 6-axis IMU, nRF5340 Riccati EKF, and planar Class-D lower-rim 4D MAE drive coils.",
-      img1: "../assets/plates/zoe-folio-ucc01-optical-cabinet.jpg",
+      img1: "./downloads/decortique_ucc01_perioral_xray.svg",
       img2: "./downloads/electronics_flex_pcb_schematic.svg",
       xraySvg: "./downloads/electronics_flex_pcb_schematic.svg",
       telemetryMode: "perioral",
@@ -186,7 +186,7 @@
       title: "JIG-MAG-01 Halbach DIW Curing Jig & RIG-LIP-01 Heated Lip Phantom",
       specSummary: "180 mT Halbach UV Jig + 35.5 C Ecoflex 00-30 Servo Rig · 4,008 Tris",
       desc: "Open benchtop fabrication and verification fixtures: JIG-MAG-01 orients 5 um NdFeB microparticles at 45 deg under a 180 mT Halbach array during UV DIW curing, and RIG-LIP-01 validates 400 Hz tracking and < 2.5 kPa clamping at 65 mm nose-to-lip distance.",
-      img1: "../assets/plates/zoe-folio-ucc01-optical-cabinet.jpg",
+      img1: "./downloads/decortique_ucc01_perioral_xray.svg",
       img2: "./downloads/decortique_ucc01_perioral_xray.svg",
       xraySvg: "./downloads/decortique_ucc01_perioral_xray.svg",
       telemetryMode: "perioral",
@@ -214,7 +214,7 @@
       title: "MZ-01 Sculpted Hourglass Liner & 12-Rib Titanium Spine Corset",
       specSummary: "2.2 mm Breathable Shell + 12 Torx T5 Ti Ribs · 27,480 Tris",
       desc: "True hollow 2.2 mm comfort-beveled wearable hourglass torso shell (11,040 body tris) interlocked with 12 surface-conformal Grade 23 titanium rib blades, sculpted sternal shield, and 7 MR63ZZ ceramic butterfly vertebral hinges (16,440 wearable tris).",
-      img1: "../assets/plates/zoe-folio-spinal-corset.jpg",
+      img1: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       img2: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       xraySvg: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       telemetryMode: "exoskeleton",
@@ -242,7 +242,7 @@
       title: "MZ-05 Sculpted Dorsal Spinal Recovery Tensegrity Exoskeleton",
       specSummary: "11 Butterfly Vertebrae + 8 Tungsten Tensegrity Cables · 18,888 Tris",
       desc: "Eleven sculpted butterfly-vertebra medallions molded to natural C7-L1 curvature (7,816 tris) interlocked with over-shoulder scapular couture saddles and eight braided-tungsten tensegrity cables (||QP||_F = 1.42e-12, 11,072 wearable tris).",
-      img1: "../assets/plates/zoe-folio-tensegrity-cape.jpg",
+      img1: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       img2: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       xraySvg: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       telemetryMode: "exoskeleton",
@@ -270,7 +270,7 @@
       title: "MZ-A4 Sculpted D'Manus-5 Hand & Phalanx Stabilizer Ring Parure",
       specSummary: "0.42 mm Phalanx Grooves + 6/6 Fruit Gentleness · 28,142 Tris",
       desc: "Flagship paired hand-and-jewelry system: print the sculpted 1:1 forearm and 5-fingered hand (13,862 body tris with 0.42 mm annular docking grooves), then slide on 4 interlocking stabilizer rings and the 5-bearing wrist cuff (14,280 wearable tris).",
-      img1: "../assets/plates/zoe-folio-dmanus-berry.jpg",
+      img1: "../dmanus5/dmanus5_gentleness_matrix.svg",
       img2: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       xraySvg: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       telemetryMode: "upperlimb",
@@ -298,7 +298,7 @@
       title: "MZ-08 Auris Hearing-Assist & Live Translation Chandelier Earrings",
       specSummary: "4.6 g Zero-Tug Mastoid Saddle + BLE 5.3 Auracast · 9,536 Tris",
       desc: "Matched Left + Right pair of featherweight (4.6 g) behind-the-ear Ti-6Al-4V helix-to-mastoid bone-conduction saddles and open-concha waveguides paired with 18k Champagne-Gold 7-louver endfire dual-MEMS beamforming chandeliers (< 22 ms whispered translation).",
-      img1: "../assets/plates/zoe-folio-auris-cabinet.jpg",
+      img1: "./downloads/decortique_ucc01_perioral_xray.svg",
       img2: "./downloads/electronics_flex_pcb_schematic.svg",
       xraySvg: "./downloads/electronics_flex_pcb_schematic.svg",
       telemetryMode: "perioral",
@@ -326,7 +326,7 @@
       title: "MZ-04 Battery-Free 4D LCE Self-Sizing Phalanx Stabilizer Ring",
       specSummary: "Tg 33 C 4D LCE Liner + 11.2-14.8 MHz LC + N52 · 5,776 Tris",
       desc: "Twin comfort-beveled Ti-6Al-4V phalanx cradles united by a Champagne-Gold X-cross PIP stabilizer bridge, compliant Tg = 33 C 4D LCE self-sizing inner sleeve (+/- 1.5 US ring sizes for diurnal edema), and unique per-finger resonant LC + N52 fiducials.",
-      img1: "../assets/plates/zoe-folio-ocular-gems-study.jpg",
+      img1: "./downloads/decortique_mz09_ocular_xray.svg",
       img2: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       xraySvg: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       telemetryMode: "upperlimb",
@@ -354,7 +354,7 @@
       title: "MZ-03 Sculpted Kinetic Wrist Cuff & 5-Bearing Horology Bridge",
       specSummary: "Oval-Saddle Ti-6Al-4V + 5x MR52ZZ Ceramic Bearings · 13,608 Tris",
       desc: "Anatomical oval-saddle brushed-titanium wrist frame (8,640 tris) interlocked with a detachable Champagne-Gold dorsal horological bridge housing 5 miniature MR52ZZ hybrid ceramic bearings (4,968 wearable tris).",
-      img1: "../assets/plates/zoe-folio-kinetic-wrist-parure.jpg",
+      img1: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       img2: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       xraySvg: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       telemetryMode: "upperlimb",
@@ -382,7 +382,7 @@
       title: "MZ-02 Saddle-Contoured 4D Auxetic Collar (-22 deg Re-Entrant)",
       specSummary: "40-Cell Auxetic Lattice (nu_eff < 0) + N52 Clasps · 16,384 Tris",
       desc: "2-tier 40-cell re-entrant auxetic honeycomb collar (-22 deg, nu_yx = -0.535 < 0) contoured to the human trapezius and clavicle saddle so it expands synclastically during breathing and neck rotation without pinching.",
-      img1: "../assets/plates/zoe-folio-ocular-gems-study.jpg",
+      img1: "./downloads/decortique_mz09_ocular_xray.svg",
       img2: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       xraySvg: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       telemetryMode: "exoskeleton",
@@ -410,7 +410,7 @@
       title: "MZ-06 Spatial Compass Shoulder Epaulette & Clavicle Couture Yoke",
       specSummary: "6-Zone 360 deg Wideband LRA Compass + Clavicle Wings · 6,304 Tris",
       desc: "Surface-molded C6-T1 cervical-acromial couture yoke sweeping across the clavicles and deltoid ridge, integrating a 6-zone 360 deg wideband LRA spatial radar (80-250 Hz) paired with smart-glasses ToF/CV blind-spot detection.",
-      img1: "../assets/plates/zoe-folio-upper-limb-parure.jpg",
+      img1: "./downloads/decortique_dmanus5_haath_phool_xray.svg",
       img2: "./downloads/electronics_flex_pcb_schematic.svg",
       xraySvg: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       telemetryMode: "upperlimb",
@@ -438,7 +438,7 @@
       title: "MZ-A0 Sculpted Vitruvian Figure & Complete Interlocking Couture Parure",
       specSummary: "27,404 Body Tris + 5,256 Couture Wearable Tris · 32,660 Tris",
       desc: "Master reference sculpture uniting CC0 1.0 Vitruvian female anatomy (27,404 body tris) with surface-conformal interlocking haute-couture wearables (5,256 wearable tris): clavicle yoke, 8-rib corset, iliac girdle, wrist cuffs, and phalanx rings.",
-      img1: "../assets/plates/zoe-folio-04-yoke-tensegrity.png",
+      img1: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       img2: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       xraySvg: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       telemetryMode: "exoskeleton",
@@ -466,7 +466,7 @@
       title: "MZ-A1 Sculpted Portrait Bust, Corneal Globes & Cervical Collar",
       specSummary: "10,080 Bust Tris + 3,208 Collar & Tiara Tris · 13,288 Tris",
       desc: "Gallery portrait bust with sculpted corneal globes, neck, clavicles, and machined Torx T5 pedestal paired with an interlocking cervical stabilizer collar, clavicle wings, and crown IMU calibration arc.",
-      img1: "../assets/plates/zoe-folio-clavicle-yoke.jpg",
+      img1: "../assets/zoe-official-portrait.jpg",
       img2: "./downloads/decortique_mz09_ocular_xray.svg",
       xraySvg: "./downloads/decortique_mz09_ocular_xray.svg",
       telemetryMode: "ocular",
@@ -494,7 +494,7 @@
       title: "MZ-A3 Wearable Pelvic Shell & Bilateral 6804 Hip-Axis Stabilizer",
       specSummary: "2.4 mm Hollow Shell + Iliac Couture Arches · 9,792 Tris",
       desc: "Hollow 2.4 mm comfort-beveled pelvic-hip shell (5,008 tris) interlocked with dual surface-molded iliac crest couture arches, sacral butterfly docks, and bilateral 6804 ceramic hip-axis gait calibration rings (4,784 wearable tris).",
-      img1: "../assets/plates/zoe-folio-02-alabaster-armature.png",
+      img1: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       img2: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       xraySvg: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       telemetryMode: "exoskeleton",
@@ -522,7 +522,7 @@
       title: "MZ-A5 Sculpted Lower Limb, 5-Toed Foot & Malleolar Ankle Cuff",
       specSummary: "9,684 Limb Tris + 2,848 Malleolar Cuff Tris · 12,532 Tris",
       desc: "1:1 Loop-subdivided sculpted calf, Achilles contour, ankle, and 5-toed plantar foot capped with a tibial Torx T5 flange, paired with a conformal malleolar ankle horology cuff and dorsal instep arch stirrup.",
-      img1: "../assets/plates/zoe-folio-03-berry-kinematics.png",
+      img1: "../dmanus5/dmanus5_gentleness_matrix.svg",
       img2: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       xraySvg: "./downloads/decortique_mz01_mz05_spinal_xray.svg",
       telemetryMode: "exoskeleton",
@@ -582,7 +582,20 @@
 
   try {
     if (localStorage.getItem(CONTRAST_KEY) === "invert") setContrast("invert");
+    const savedTheme = localStorage.getItem("zoe_folio_theme");
+    if (savedTheme === "nocturnal" || savedTheme === "vellum") {
+      body.setAttribute("data-theme", savedTheme);
+      const mt = document.querySelector('meta[name="theme-color"]');
+      if (mt) mt.setAttribute("content", savedTheme === "nocturnal" ? "#12070E" : "#FDF6E4");
+    }
   } catch (_) {}
+
+  window.addEventListener("zoe-theme-change", (ev) => {
+    const theme = ev && ev.detail && ev.detail.theme === "nocturnal" ? "nocturnal" : "vellum";
+    body.setAttribute("data-theme", theme);
+    const mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute("content", theme === "nocturnal" ? "#12070E" : "#FDF6E4");
+  });
 
   if (btnContrast) {
     btnContrast.addEventListener("click", () => {
@@ -684,7 +697,7 @@
       well.className = "mz-card-well";
 
       const img = document.createElement("img");
-      img.className = "mz-card-img";
+      img.className = s.img1.endsWith(".svg") ? "mz-card-img is-blueprint" : "mz-card-img";
       img.src = s.img1;
       img.alt = s.title;
       img.loading = "lazy";
@@ -694,8 +707,9 @@
 
       const setSlide = useAlt => {
         showingAlt = useAlt;
-        img.src = showingAlt ? s.img2 : s.img1;
-        img.classList.toggle("is-blueprint", showingAlt && s.img2.endsWith(".svg"));
+        const nextSrc = showingAlt ? s.img2 : s.img1;
+        img.src = nextSrc;
+        img.classList.toggle("is-blueprint", nextSrc.endsWith(".svg"));
       };
 
       well.addEventListener("mouseenter", () => setSlide(true));
@@ -1081,17 +1095,19 @@
     const w = telCanvas.width;
     const h = telCanvas.height;
     const inv = body.getAttribute("data-contrast") === "invert";
-    telCtx.fillStyle = inv ? "#0A0A0A" : "#FFFFFF";
+    const noc = body.getAttribute("data-theme") === "nocturnal";
+    const dark = inv || noc;
+    telCtx.fillStyle = inv ? "#0A0A0A" : (noc ? "#160B12" : "#FFFDF6");
     telCtx.fillRect(0, 0, w, h);
 
-    telCtx.strokeStyle = inv ? "#2A2A2A" : "#E5E5E5";
+    telCtx.strokeStyle = inv ? "#2A2A2A" : (noc ? "rgba(229,169,42,0.16)" : "rgba(181,124,20,0.18)");
     telCtx.lineWidth = 1;
     for (let x = 0; x < w; x += 60) { telCtx.beginPath(); telCtx.moveTo(x, 0); telCtx.lineTo(x, h); telCtx.stroke(); }
     for (let y = 0; y < h; y += 46) { telCtx.beginPath(); telCtx.moveTo(0, y); telCtx.lineTo(w, y); telCtx.stroke(); }
 
     const s = SPECIMEN_MAP[currentDossierKey] || SPECIMENS[0];
-    const ink = inv ? "#FFFFFF" : "#0D0D0D";
-    const sub = inv ? "#BDBDBD" : "#525252";
+    const ink = inv ? "#FFFFFF" : (noc ? "#F9EFE6" : "#B31237");
+    const sub = dark ? "#CBB0B9" : "#5C434B";
     telCtx.font = '11px "JetBrains Mono", monospace';
     telCtx.fillStyle = ink;
 
@@ -1599,11 +1615,12 @@
 
       gl.viewport(0, 0, w, h);
       const inv = body.getAttribute("data-contrast") === "invert";
-      if (st.spot || inv) {
-        gl.clearColor(0.04, 0.04, 0.05, 1.0);
+      const noc = body.getAttribute("data-theme") === "nocturnal";
+      if (st.spot || inv || noc) {
+        gl.clearColor(0.071, 0.027, 0.055, 1.0);
       } else {
-        // Exact #F5F5F5 (245/255 = 0.9608) Maison Margiela Studio Well!
-        gl.clearColor(0.9608, 0.9608, 0.9608, 1.0);
+        // Warm Archival Vellum (#FDF6E4) studio stage
+        gl.clearColor(0.992, 0.965, 0.894, 1.0);
       }
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);

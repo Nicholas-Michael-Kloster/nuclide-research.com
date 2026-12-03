@@ -9,54 +9,69 @@
     verify: [
       {
         tag: "SYMPY + PYTEST (10/10)",
-        title: "Verify Theorems 1-21 & Zoe Master Equation",
-        desc: "Run pytest on zoe-cellgemma-mech/tests/test_cellgemma_mech_partner.py to symbolically verify Fubini collapse, Duhamel-Ito propagators, MacKay probit limits, BCE conservation, and 98.8M x min-cuts.",
-        href: "https://github.com/Nicholas-Michael-Kloster/Zoe",
-        cta: "Inspect Zoe Monorepo"
+        title: "Verify Theorems 1-21",
+        desc: "Run pytest to verify SymPy proofs and Fubini collapse.",
+        detail: "Command: pytest zoe-cellgemma-mech/tests/test_cellgemma_mech_partner.py",
+        href: "../partner/index.html",
+        cta: "Open 21 Theorems"
       },
       {
         tag: "ISO 10303-21 + 2-MANIFOLD",
-        title: "Reproduce Maison Zoe Carbon v5.0 3D/4D CAD",
-        desc: "Every .STL, .3MF, .STEP, .SCAD, and .GLB assembly across all 19 wearable specimens passes Euler-Poincare watertight 2-manifold verification with 0 boundary edges.",
+        title: "Reproduce Maison Zoe CAD",
+        desc: "Verify all 19 wearable STL, STEP, and 3MF assemblies.",
+        detail: "Every specimen passes Euler-Poincare watertight 2-manifold checks with zero boundary edges.",
         href: "../couture/index.html",
         cta: "Open 19-Piece CAD Studio"
       },
       {
         tag: "SHA-384 BINARY MERKLE",
-        title: "Verify Website & Vault Cryptographic Provenance",
-        desc: "Execute the in-browser SHA-384 Binary Merkle Root verifier on /vault/ to confirm every HTML, JS, CSS, PDF, and CAD asset matches integrity.json bit-for-bit.",
-        href: "../vault/index.html",
-        cta: "Run Merkle Integrity Check"
+        title: "Verify Site Merkle Root",
+        desc: "Confirm every site asset matches integrity.json bit-for-bit.",
+        detail: "Run the client-side WebCrypto SHA-384 verifier inside the Vault studio.",
+        href: "../vault/index.html#panel-integrity",
+        cta: "Run Merkle Check"
       },
       {
         tag: "CNSA 2.0 + ZERO-BLUFF",
-        title: "Run NuClide CryptoGate & Paired Negative Controls",
-        desc: "Audit repositories offline with pure-Python stdlib nuclide-cryptogate (140/140 pytest) to emit CycloneDX 1.5 CBOM and SARIF 2.1.0 reports.",
+        title: "Run NuClide CryptoGate",
+        desc: "Scan local repositories for weak crypto and emit CBOM.",
+        detail: "Pure Python stdlib nuclide-cryptogate (140/140 pytest) outputs CycloneDX 1.5 and SARIF 2.1.0.",
         href: "../audit/index.html",
         cta: "Open CryptoGate Lab"
       }
     ],
     cite: [
       {
-        tag: "MASTER FORMULATION (2026)",
-        title: "Citing The Zoe Pan-CNS Master Equation (Theorem 21)",
-        desc: "NuClide Research (2026). The Zoe Pan-CNS Master Equation K_Zoe(phi; t): Unified Formulation (Theorem 21).",
+        tag: "THEOREM 21 (2026)",
+        title: "Pan-CNS Master Equation",
+        desc: "Authored by Nicholas Michael Kloster (2026).",
+        detail: "Nicholas Michael Kloster (2026). The Pan-CNS Master Equation K_NMK(phi; t) / K_Zoe(phi; t): Unified Formulation (Theorem 21).",
         href: "../partner/downloads/ZOE_MASTER_EQUATION.pdf",
         cta: "Download Treatise (.PDF)"
       },
       {
-        tag: "AUTONOMY EQUATION (MARCH 2026)",
-        title: "Citing Operational Metacognition & Anthropic Claude Co-Exploration",
-        desc: "NuClide Research (2026). Operational Metacognition, Accessible Volume A_tau(p), and Spectral Filtration (originated March 6, 2026 with assistance from Anthropic Claude).",
+        tag: "AUTONOMY EQUATION (2026)",
+        title: "Operational Metacognition A_tau(p)",
+        desc: "Authored by Nicholas Michael Kloster (2026).",
+        detail: "Nicholas Michael Kloster (2026). Operational Metacognition, Kloster Autonomy Equation A_tau(p), K_phi(p), and Spectral Filtration.",
         href: "../partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf",
         cta: "Download Compendium (.PDF)"
       },
       {
-        tag: "CELLGEMMA + TEMPORAL SSM",
-        title: "Citing CellGemma, TikTok/YouTube Sequence Isomorphism & MechGemma",
-        desc: "NuClide Research (2026). Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics for CellGemma (Theorems 19-20), grounded in Google DeepMind CellGemma & Li and Dai (2006).",
+        tag: "CELLGEMMA + MECHGEMMA",
+        title: "Temporal Receptor Signaling (Thm 19-20)",
+        desc: "Authored by Nicholas Michael Kloster (2026).",
+        detail: "Nicholas Michael Kloster (2026). Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics for CellGemma (Theorems 19-20).",
         href: "../partner/downloads/TEMPORAL_RECEPTOR_ENGAGEMENT_CELLGEMMA.pdf",
         cta: "Download Paper (.PDF)"
+      },
+      {
+        tag: "BIBTEX RECORD",
+        title: "BibTeX Citation (2026)",
+        desc: "Copy-ready BibTeX record for Nicholas Michael Kloster.",
+        detail: "@misc{kloster2026zoe, author = {Nicholas Michael Kloster}, title = {Zoe: Operational Metacognition A_tau(p) and the Pan-CNS Master Equation K_NMK(phi; t)}, year = {2026}, publisher = {NuClide Research}, url = {https://nuclide-research.com/partner/}}",
+        href: "../partner/index.html",
+        cta: "View Theorems & Papers"
       }
     ]
   };
@@ -75,7 +90,7 @@
       tagEl.className = "support-tier-price";
       tagEl.textContent = c.tag;
 
-      var titleEl = document.createElement("div");
+      var titleEl = document.createElement("h3");
       titleEl.className = "support-tier-title";
       titleEl.textContent = c.title;
 
@@ -86,6 +101,19 @@
       top.appendChild(tagEl);
       top.appendChild(titleEl);
       top.appendChild(descEl);
+
+      if (c.detail) {
+        var det = document.createElement("details");
+        det.className = "folio-details";
+        var sum = document.createElement("summary");
+        sum.textContent = tab === "cite" ? "Full citation / BibTeX" : "Verification details";
+        var p = document.createElement("p");
+        p.className = "support-detail-text";
+        p.textContent = c.detail;
+        det.appendChild(sum);
+        det.appendChild(p);
+        top.appendChild(det);
+      }
 
       var a = document.createElement("a");
       a.className = "btn btn-teal-folio support-tier-cta";
@@ -106,8 +134,11 @@
     var btns = document.querySelectorAll("[data-collab-tab]");
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
-        btns.forEach(function (x) { x.classList.remove("is-active"); });
-        b.classList.add("is-active");
+        btns.forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle("is-active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
         renderCards(b.getAttribute("data-collab-tab") || "verify");
       });
     });

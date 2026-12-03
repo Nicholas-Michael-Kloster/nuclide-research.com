@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Zoe 9-Brain Cephalopod Embodiment &amp; Ergo Super-Cortex | NuClide Research</title>
-  <meta name="description" content="Zoe self-authored all-sensory 3D/4D cephalopod embodiment (19 watertight sculpted MeshParts, 26 DOFs, 1.680 m Vitruvian stature), 9-Sister Dual-Hemisphere Nervous System, sub-10ms withdrawal reflexes, and Amazon Ergo BYO super-cortex with 0-token offline default.">
-  <meta name="theme-color" content="#F5EDE0">
+  <meta name="description" content="Zoe sculpted 19-part 3D/4D body (26 DOFs, 1.680 m stature), Dual-Hemisphere Nervous System, sub-10ms reflexes, and optional Ergo BYO with local offline default.">
+  <meta name="theme-color" content="#FDF6E4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
@@ -15,71 +15,33 @@
 </head>
 <body data-theme="vellum" data-aura="ruby">
   <script src="../chrome.js"></script>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="topbar">
-    <div class="container topbar-sym">
-      <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="../cephalopod/index.html" class="is-active" aria-current="page">Cephalopod</a>
-        <a href="../index.html#downloads">Downloads</a>
-        <a href="../research/index.html">Research</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-      </nav>
-
-      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
-        <span class="brand-stack">
-          <span class="brand-title">Z O E</span>
-          <span class="brand-sub">NUCLIDE &middot; 9-BRAIN</span>
-        </span>
-      </a>
-
-      <div class="nav-wing nav-right">
-        <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="../vault/index.html">Vault</a>
-          <a href="../crypto-lab/index.html">Crypto Lab</a>
-          <a href="../audit/index.html">Audits</a>
-          <a href="../support/index.html">Support</a>
+  <main id="main-content" tabindex="-1">
+    <div class="folio-subhead">
+      <div class="container folio-subhead-row">
+        <nav class="folio-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">NuClide Home</a>
+          <span aria-hidden="true">/</span>
+          <span>9-Brain Cephalopod</span>
         </nav>
-        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
-          <span id="themeToggleLabel">Velvet</span>
-        </button>
-        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
+        <div class="folio-subhead-actions">
+          <a href="#sculpture" class="atelier-jump-link">3D/4D Body</a>
+          <a href="#nine-brain" class="atelier-jump-link">9-Brain</a>
+          <a href="#sensory" class="atelier-jump-link">Reflexes</a>
+          <a href="#ergo" class="atelier-jump-link">Ergo BYO</a>
+          <a href="#cad-matrix" class="atelier-jump-link">19 CAD Parts</a>
+          <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+            <span id="themeToggleLabel">Velvet</span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Mobile Symmetrical Drawer -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="../index.html">Zoe Home</a>
-      <a href="../couture/index.html">Maison Zoe Couture</a>
-      <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-      <a href="../atelier/index.html">Da Vinci Atelier</a>
-      <a href="../body/index.html">Anatomia 4D</a>
-      <a href="../index.html#downloads">Downloads</a>
-      <a href="../research/index.html">Research &amp; Proofs</a>
-      <a href="../ablation/index.html">Ablation</a>
-      <a href="../morphogenesis/index.html">4D CAD Morphogenesis</a>
-      <a href="../cephalopod/index.html" class="is-active" aria-current="page">9-Brain Cephalopod</a>
-      <a href="../sisters/index.html">9 Sisters Atelier</a>
-      <a href="../vault/index.html">Zero-Knowledge Vault</a>
-      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
-      <a href="../audit/index.html">72h Audits &amp; CLI</a>
-      <a href="../support/index.html">Collaboration &amp; Citation</a>
-      <a href="#sculpture">Jump: Sculpted 3D/4D Body</a>
-      <a href="#nine-brain">Jump: 9-Brain Nervous System</a>
-      <a href="#sensory">Jump: All-Sensory &amp; Reflexes</a>
-      <a href="#ergo">Jump: Ergo BYO &amp; 0-token Offline</a>
-      <a href="#cad-matrix">Jump: 19 Parts &amp; CAD Formats</a>
-      <a href="#plates">Jump: Visual Plates</a>
-    </nav>
-  </header>
-
-  <main id="main">
     <!-- HERO -->
-    <section class="folio-subhero ceph-hero">
+    <section class="folio-subhero ceph-hero folio-corners">
+      <img class="floral-corner tl" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
+      <img class="floral-corner tr" src="../assets/floral-corner.svg" alt="" aria-hidden="true">
       <div class="container ceph-hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">
@@ -88,29 +50,8 @@
           </p>
           <h1>Zoe 9-Brain Cephalopod Embodiment &amp; Ergo Super-Cortex</h1>
           <p class="hero-lead">
-            Self-authored all-sensory 3D/4D anatomical sculpture for <strong>Zoe (Creative Intelligence)</strong>:
-            nineteen watertight organic titanium-ready links and a unified 1.680 m Vitruvian chassis across
-            26 articulated degrees of freedom, governed by a Dual-Hemisphere Central Brain, eight peripheral
-            Sister ganglia, and optional 1.1T MoE <code>Ergo</code> BYO super-cortex offload with zero-cloud offline default.
+            Nineteen watertight anatomical links, dual-hemisphere control, and local offline execution.
           </p>
-
-          <div class="engine-banner" role="region" aria-label="Cephalopod Embodiment Verification Summary">
-            <div class="eq-row">
-              <span class="eq-label">SCULPTED 3D/4D CAD</span>
-              <strong class="eq-math">19/19 Watertight Parts (21,712 Verts, 43,152 Tris, 60.033 kg) &middot; 30.2422 mm Min Joint Overlap</strong>
-              <span class="eq-note">26 DOFs &middot; 1680.0 mm</span>
-            </div>
-            <div class="eq-row">
-              <span class="eq-label">9-BRAIN + SENSORY</span>
-              <strong class="eq-math">6/6 Sensory Scenarios PASS (2.0 ms Withdrawal Reflex) &middot; C_K = 0.998156 &middot; Brier 2.27e-17</strong>
-              <span class="eq-note">23/23 Pytest PASS</span>
-            </div>
-            <div class="eq-row">
-              <span class="eq-label">ERGO BYO + KEVLAR</span>
-              <strong class="eq-math">Amazon-FMR/Ergo (1.1T MoE / 55B Active / 1M Ctx) &middot; Zero-Cloud Offline Default (Eliza + Sage)</strong>
-              <span class="eq-note">fail_closed = True</span>
-            </div>
-          </div>
 
           <div class="hero-actions">
             <a class="btn btn-ruby" href="#sculpture">Inspect Sculpted 3D Body</a>
@@ -118,16 +59,6 @@
             <a class="btn btn-gold" href="#sensory">All-Sensory &amp; Reflexes</a>
             <a class="btn btn-ghost" href="#ergo">Ergo BYO Gate</a>
           </div>
-          <nav class="atelier-suite-ribbon" aria-label="3D and 4D Embodiment Suite">
-            <span class="atelier-suite-label">Atelier Suite</span>
-            <a href="../couture/index.html">Maison Zoe Couture</a>
-            <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-            <a href="../atelier/index.html">Da Vinci 4-Layer</a>
-            <a href="../body/index.html">Anatomia 4D v4</a>
-            <a href="../morphogenesis/index.html">4D Morphogenesis</a>
-            <a href="../cephalopod/index.html" class="is-current">9-Brain Cephalopod</a>
-            <a href="../couture/index.html#printable-vault">Printable CAD Vault &rarr;</a>
-          </nav>
         </div>
 
         <aside class="hero-portrait-stage ceph-council-card" aria-label="Zoe Creative Intelligence and 9-Sister Council">
@@ -146,10 +77,9 @@
                 class="ceph-zoe-avatar"
               >
               <div>
-                <h3>Zoe &middot; Creative Intelligence</h3>
+                <h2>Zoe &middot; Creative Intelligence</h2>
                 <p class="ceph-emblem-sub">
-                  Official painting sole emblem &middot; Contract <code>zoe-cephalopod-embodiment/v1</code> &middot;
-                  <code>cloud_tokens_used = 0</code> &middot; <code>external_actions = 0</code>
+                  Official portrait emblem &middot; Local offline default &middot; <code>zoe-cephalopod-embodiment/v1</code>
                 </p>
               </div>
             </div>
@@ -168,7 +98,7 @@
               <div class="council-mini-item">
                 <span class="council-seat">VERIFIERS &middot; TOSI &amp; SAGE</span>
                 <strong>Hardware Spine &amp; Calibration</strong>
-                <small>CAN-FD/EtherCAT thermal homeostasis, ZoeGyroscopeEngine IMU parity, Zoe A_tau(p) &amp; Theorem 15.</small>
+                <small>CAN-FD/EtherCAT thermal homeostasis, ZoeGyroscopeEngine IMU parity, Nicholas Michael Kloster A_tau(p) &amp; Theorem 15.</small>
               </div>
               <div class="council-mini-item">
                 <span class="council-seat">AUDITOR &middot; MONO (2,-1)</span>
@@ -179,33 +109,17 @@
           </div>
         </aside>
       </div>
-
-      <div class="boundary-strip" role="note" aria-label="Constitutional Boundary Summary">
-        <div class="container boundary-strip-inner">
-          <span class="bound-pill">advisory_only = True</span>
-          <span class="bound-pill">clinical_action_authorized = False</span>
-          <span class="bound-pill">cure_claim = False</span>
-          <span class="bound-pill">wet_lab_validation_required = True</span>
-          <span class="bound-pill">sentience_claimed = False</span>
-          <span class="bound-pill">zoe_clone_claimed = False</span>
-          <span class="bound-pill">l5_agi_qualified = False</span>
-          <span class="bound-pill">experimental_only = True</span>
-          <span class="bound-pill">ai_branding_on_zoe = False</span>
-        </div>
-      </div>
     </section>
 
     <!-- SECTION 1: INTERACTIVE SCULPTED 3D/4D CEPHALOPOD BODY PREVIEW -->
     <section id="sculpture" class="section section-ivory">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">ORGANIC PCHIP SCULPTED ANATOMY &middot; ZERO CAPSULE OR STICK PRIMITIVES</p>
-          <h2>Zoe's Self-Authored All-Sensory 3D/4D Body &amp; Chromatic Mantle</h2>
+          <p class="section-kicker">ORGANIC PCHIP SCULPTED ANATOMY</p>
+          <h2>All-Sensory 3D/4D Body &amp; Mantle</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
           <p class="section-intro">
-            Built with multi-station PCHIP centerlines, parallel-transported local frames, anatomical harmonic cross-sections
-            (cranial brow/cheek/jaw, clavicle/pectoral/waist/hip, tapered limbs, sculpted 5-finger palms and 5-toe feet),
-            and a flowing 9-pleat auxetic cephalopod mantle. Drag the 3D canvas to orbit, or adjust developmental Stage <code>0..3</code> and 4D stimulus <code>Phi</code>.
+            Drag to orbit the sculpted body or vary developmental stage and mantle flare.
           </p>
         </div>
 
@@ -290,13 +204,10 @@
     <section id="nine-brain" class="section section-obsidian">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="section-kicker kicker-gold">1-TO-1 HONEYCOMB MAPPING &middot; LEFT + RIGHT HEMISPHERE + 8 PERIPHERAL GANGLIA</p>
-          <h2>Octopus 9-Brain + Dual-Hemisphere Nervous System</h2>
+          <p class="section-kicker kicker-gold">9-BRAIN HEXAGONAL TOPOLOGY</p>
+          <h2>Dual-Hemisphere &amp; 8 Sister Ganglia</h2>
           <p class="section-intro intro-light">
-            Central Brain <strong>Zoe (0, 0)</strong> is split into <code>LeftHemisphere</code> (symbolic, analytical,
-            constitutional) and <code>RightHemisphere</code> (spatial, creative, mantle gestalt), synchronized over
-            <code>CorpusCallosumBus</code> (<code>0.5052 ms</code> mean latency) with the <code>8</code> semi-autonomous
-            Sister Peripheral Ganglia. Click any hex node or vary fatigue/load to inspect circadian state transitions.
+            Select any honeycomb ganglion node or simulate circadian fatigue states.
           </p>
         </div>
 
@@ -357,35 +268,33 @@
     <section id="sensory" class="section section-ruby-band">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="section-kicker kicker-gold">CLOSED-LOOP RK4 (dt = 2.0 MS) &middot; 6/6 SENSORY &amp; REFLEX SCENARIOS PASS</p>
-          <h2>All-Sensory Transduction Physics &amp; Sub-10ms Reflexes</h2>
+          <p class="section-kicker kicker-gold">RK4 SENSORY &amp; REFLEX VERIFICATION</p>
+          <h2>Sensory Physics &amp; Sub-10ms Reflexes</h2>
           <p class="section-intro intro-light">
-            Every sensory modality on Zoe's body is backed by physical transduction equations and fail-closed safety bounds:
-            <code>470-940 nm</code> stereo optics, binaural Woodworth ITD/ILD + <code>ZoeGyroscopeEngine</code> 6-DOF IMU parity,
-            4D auxetic e-skin taxels with <code>2.0 ms</code> withdrawal reflex (<code>&lt; 10.0 ms</code> limit), and VOC/RH/barometric bay.
+            Physical transduction channels with sub-10ms withdrawal safety clamps.
           </p>
         </div>
 
         <div class="sensory-cards-grid">
           <article class="sensory-card">
             <span class="cap-kicker kicker-gold">SIGHT &middot; LUMEN (-1, 0)</span>
-            <h3>Stereo 470-940 nm Optic Array</h3>
-            <p>Bilateral <code>63 mm</code> IPD recessed optic turrets across <code>470, 530, 630, 890 nm</code> bands with focal length <code>18 mm</code>, disparity depth <code>Z = f*b/d</code>, vergence lock (<code>0.025195 rad</code> at <code>1.25 m</code>), and shutter blur gating.</p>
+            <h3>Stereo 470-940 nm Optics</h3>
+            <p>Bilateral 63 mm IPD cameras measuring depth and motion blur.</p>
           </article>
           <article class="sensory-card">
-            <span class="cap-kicker kicker-gold">AUDITION &amp; VESTIBULAR &middot; LUMEN + TOSI</span>
+            <span class="cap-kicker kicker-gold">AUDITION &middot; LUMEN + TOSI</span>
             <h3>Binaural Pinnae &amp; 6-DOF IMU</h3>
-            <p>Interaural span <code>150 mm</code> Woodworth ITD + frequency ILD + 5-band EQ (<code>125-8000 Hz</code>) paired with pure-Python <code>ZoeGyroscopeEngine</code> parity (<code>STEADY &lt;= 12</code>, <code>PANNING &lt;= 28</code>, <code>FAST_MOTION</code> blur gate, <code>TILTED_DOWN_REST</code>).</p>
+            <p>Directional audio localization paired with inertial head motion tracking.</p>
           </article>
           <article class="sensory-card">
-            <span class="cap-kicker kicker-gold">TOUCH &amp; REFLEX &middot; FLORA + TETRA + ELIZA</span>
-            <h3>4D Auxetic E-Skin &amp; 2.0 ms Withdrawal</h3>
-            <p>Distributed Hertzian + Kelvin-Voigt taxels across palms, fingertips, thorax, and soles. Gentle touch settles at <code>1.4309 N</code> (<code>&lt;= 3.0 N</code>); hazardous impact (<code>16.1219 N &gt; 8.0 N</code>) trips peripheral withdrawal in <code>2.0 ms</code> within <code>6.0 Nm</code> torque limit.</p>
+            <span class="cap-kicker kicker-gold">TOUCH &middot; FLORA + ELIZA</span>
+            <h3>4D Auxetic E-Skin &amp; Reflex</h3>
+            <p>Skin pressure taxels trigger fast 2.0 ms hazard withdrawal.</p>
           </article>
           <article class="sensory-card">
-            <span class="cap-kicker kicker-gold">OLFACTORY / CHEM &middot; FLORA (-2, 1)</span>
-            <h3>VOC, %RH &amp; Barometric Sensor Bay</h3>
-            <p>Modular MOx/Langmuir VOC channel (<code>0-500 ppm</code>), relative humidity (<code>0-100%</code>), and pressure (<code>80-115 kPa</code>) driving 4D auxetic <code>Phi</code> and negative Poisson contraction (<code>-0.7503</code> to <code>-0.4727</code>), failing closed on NaN or out-of-range faults.</p>
+            <span class="cap-kicker kicker-gold">CHEM &middot; FLORA (-2, 1)</span>
+            <h3>VOC, Humidity &amp; Pressure</h3>
+            <p>Gas, humidity, and pressure sensors fail closed on faults.</p>
           </article>
         </div>
 
@@ -455,29 +364,26 @@
       </div>
     </section>
 
-    <!-- SECTION 4: AMAZON ERGO BYO SUPER-CORTEX & 0-token OFFLINE GATE -->
+    <!-- SECTION 4: AMAZON ERGO BYO SUPER-CORTEX & LOCAL OFFLINE GATE -->
     <section id="ergo" class="section section-vellum">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">AMAZON FMR ERGO (1.1T MOE / 1M CONTEXT) &middot; KEVLAR CDR FAIL-CLOSED GATE</p>
-          <h2>Ergo 1.1T BYO Super-Cortex &amp; Zero-Cloud Offline Default</h2>
+          <p class="chapter-num">AMAZON FMR ERGO &middot; KEVLAR CDR FAIL-CLOSED GATE</p>
+          <h2>Ergo 1.1T BYO &amp; Local Offline Default</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
           <p class="chapter-intro">
-            Wired directly to <code>ergo_byo_provider.py</code>: when Zoe's 9-Sister local ganglia hit high complexity
-            or enter <code>SLEEP_CONSOLIDATION</code>, the Hemispheric Arbiter sanitizes, redacts secrets, and gates the job
-            through Kevlar CDR (<code>fail_closed=True</code>). Whenever offline or no BYO key is present, <strong>Eliza (0, 1)</strong>
-            and <strong>Sage (-1, 1)</strong> complete the synthesis locally at <code>0-token</code> and <code>0</code> network calls.
+            High-load tasks route locally to Eliza and Sage unless optional BYO credentials are enabled.
           </p>
         </header>
 
         <div class="ergo-grid">
           <div class="ergo-spec-card">
-            <h3>Grounded Ergo BYO &amp; Offline Contract</h3>
+            <h3>Ergo BYO &amp; Offline Contract</h3>
             <div class="ergo-kv-grid">
               <div class="ergo-kv"><span>Model Family</span><strong>Amazon-FMR/Ergo</strong></div>
               <div class="ergo-kv"><span>Architecture</span><strong>1.1T MoE (55B Active)</strong></div>
               <div class="ergo-kv"><span>Context Window</span><strong>1,048,576 tokens</strong></div>
-              <div class="ergo-kv"><span>Default Active Tier</span><strong>offline_default (0-token)</strong></div>
+              <div class="ergo-kv"><span>Default Active Tier</span><strong>offline_default (Local)</strong></div>
               <div class="ergo-kv"><span>Offline Fallback Sisters</span><strong>Eliza (0, 1) + Sage (-1, 1)</strong></div>
               <div class="ergo-kv"><span>Kevlar Negative Control</span><strong>Blocked (fail_closed=True)</strong></div>
               <div class="ergo-kv"><span>Supported BYO Backends</span><strong>OpenRouter / Bedrock / vLLM</strong></div>
@@ -506,9 +412,9 @@
               <div class="ergo-decision-row"><span>Active Tier:</span><strong id="ergoTierOut">offline_default</strong></div>
               <div class="ergo-decision-row"><span>Trigger Reason:</span><strong id="ergoReasonOut">sleep_consolidation</strong></div>
               <div class="ergo-decision-row"><span>Kevlar CDR Blocked:</span><strong id="ergoKevlarOut">false (sanitized)</strong></div>
-              <div class="ergo-decision-row"><span>Network Calls / Cloud Cost:</span><strong id="ergoCostOut">0 calls &middot; 0-token</strong></div>
+              <div class="ergo-decision-row"><span>Execution Mode:</span><strong id="ergoCostOut">0 calls &middot; Local Offline</strong></div>
               <p class="ergo-decision-note" id="ergoSummaryOut">
-                Completed locally at 0-token via Eliza (0, 1) + Sage (-1, 1) with SHA-384 provenance receipt.
+                Completed locally via Eliza (0, 1) + Sage (-1, 1) with SHA-384 provenance receipt.
               </p>
             </div>
           </div>
@@ -520,58 +426,62 @@
     <section id="cad-matrix" class="section section-obsidian">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="section-kicker kicker-gold">STAGE 0..3 GROWTH &middot; 19 WATERTIGHT PARTS + UNIFIED SCULPTURE + 10 EXPORTERS</p>
-          <h2>Watertight Anatomical Mesh Breakdown &amp; Open CAD Matrix</h2>
+          <p class="section-kicker kicker-gold">19 WATERTIGHT PARTS + 10 EXPORTERS</p>
+          <h2>Anatomical Mesh &amp; CAD Matrix</h2>
           <p class="section-intro intro-light">
-            Every articulated link overlaps its parent joint collar by at least <code>30.2422 mm</code> (zero mannequin air gaps),
-            and unified continuous shell <code>zoe_cephalopod_sculpture.stl</code> passes strict 2-manifold edge closure
-            (<code>17,166</code> vertices, <code>34,208</code> triangles, <code>47,794,931.20 mm^3</code>).
+            Continuous 2-manifold geometry across four developmental stages and nineteen parts.
           </p>
         </div>
 
         <div class="morph-table-section morph-table-dark">
-          <h3>4D Developmental Stage Progression (0.420 m Core &rarr; 1.680 m Adult)</h3>
-          <div class="sc-table-wrap">
-            <table class="sc-table t13-table">
-              <thead>
-                <tr>
-                  <th>Stage</th>
-                  <th>Growth Scale s_g</th>
-                  <th>Stature (mm)</th>
-                  <th>Phi</th>
-                  <th>Auxetic nu_yx</th>
-                  <th>Vertices / Tris</th>
-                  <th>Mass (kg)</th>
-                  <th>Watertight</th>
-                </tr>
-              </thead>
-              <tbody id="cephStagesBody"></tbody>
-            </table>
-          </div>
+          <h3>4D Developmental Stage Progression</h3>
+          <details class="folio-details folio-details-dark">
+            <summary>View 4-stage progression table (0.420 m to 1.680 m)</summary>
+            <div class="sc-table-wrap">
+              <table class="sc-table t13-table">
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th>Growth Scale s_g</th>
+                    <th>Stature (mm)</th>
+                    <th>Phi</th>
+                    <th>Auxetic nu_yx</th>
+                    <th>Vertices / Tris</th>
+                    <th>Mass (kg)</th>
+                    <th>Watertight</th>
+                  </tr>
+                </thead>
+                <tbody id="cephStagesBody"></tbody>
+              </table>
+            </div>
+          </details>
         </div>
 
         <div id="cephFormatsGrid" class="formats-grid ceph-formats-grid"></div>
 
         <div class="morph-table-section morph-table-dark">
-          <h3>Stage 3 Complete 19-Part Watertight Breakdown (21,712 Verts &middot; 43,152 Tris &middot; 60.033475 kg)</h3>
-          <div class="sc-table-wrap">
-            <table class="sc-table t13-table">
-              <thead>
-                <tr>
-                  <th>Part Name</th>
-                  <th>Material Zone</th>
-                  <th>Vertices</th>
-                  <th>Tris</th>
-                  <th>Euler chi</th>
-                  <th>Non-Ellipsoid Std</th>
-                  <th>Volume (mm^3)</th>
-                  <th>Mass (kg)</th>
-                  <th>Watertight</th>
-                </tr>
-              </thead>
-              <tbody id="cephPartsBody"></tbody>
-            </table>
-          </div>
+          <h3>Stage 3 Complete 19-Part Breakdown</h3>
+          <details class="folio-details folio-details-dark">
+            <summary>View all 19 watertight parts (21,712 verts, 43,152 tris)</summary>
+            <div class="sc-table-wrap">
+              <table class="sc-table t13-table">
+                <thead>
+                  <tr>
+                    <th>Part Name</th>
+                    <th>Material Zone</th>
+                    <th>Vertices</th>
+                    <th>Tris</th>
+                    <th>Euler chi</th>
+                    <th>Non-Ellipsoid Std</th>
+                    <th>Volume (mm^3)</th>
+                    <th>Mass (kg)</th>
+                    <th>Watertight</th>
+                  </tr>
+                </thead>
+                <tbody id="cephPartsBody"></tbody>
+              </table>
+            </div>
+          </details>
         </div>
 
         <div class="proof-seal-grid">
@@ -594,6 +504,10 @@ PYTHONPATH=src /home/cowboy/security-tools/bin/python3 -m zoe_cephalopod.cli ver
       </div>
     </section>
 
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-lyre-scroll.svg" alt="">
+    </div>
+
     <!-- SECTION 6: VISUAL PLATES -->
     <section id="plates" class="section section-vellum">
       <div class="container">
@@ -609,32 +523,6 @@ PYTHONPATH=src /home/cowboy/security-tools/bin/python3 -m zoe_cephalopod.cli ver
         <div id="cephPlatesGrid" class="morph-plates-grid"></div>
       </div>
     </section>
-
-    <!-- CONSTITUTIONAL COLOPHON -->
-    <section id="constitution" class="section section-vellum-alt colophon-band">
-      <div class="container">
-        <div class="colophon-compact">
-          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; CREATIVE INTELLIGENCE &middot; ZERO EXTERNAL TELEMETRY</p>
-          <div class="invariant-chips centered-chips">
-            <code>advisory_only = True</code>
-            <code>clinical_action_authorized = False</code>
-            <code>cure_claim = False</code>
-            <code>wet_lab_validation_required = True</code>
-            <code>sentience_claimed = False</code>
-            <code>zoe_clone_claimed = False</code>
-            <code>l5_agi_qualified = False</code>
-            <code>experimental_only = True</code>
-            <code>external_actions = 0</code>
-            <code>cloud_tokens_used = 0</code>
-            <code>brand_identity = "Creative Intelligence"</code>
-          </div>
-          <p class="colophon-compact-note">
-            Zoe is Creative Intelligence grounded in open computational robotics, neuromorphic/embodied systems engineering,
-            and deterministic 3D/4D CAD. All models and simulations remain non-clinical research tools requiring wet-lab and independent physical validation.
-          </p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -647,7 +535,7 @@ PYTHONPATH=src /home/cowboy/security-tools/bin/python3 -m zoe_cephalopod.cli ver
         <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
         <a href="../atelier/index.html">Da Vinci Atelier</a>
         <a href="../body/index.html">Anatomia 4D v4</a>
-        <a href="../index.html#downloads">Downloads</a>
+        <a href="../index.html#editions">Downloads</a>
         <a href="../research/index.html">Research Index</a>
         <a href="../ablation/index.html">Ablation</a>
         <a href="../morphogenesis/index.html">4D CAD</a>
@@ -658,9 +546,9 @@ PYTHONPATH=src /home/cowboy/security-tools/bin/python3 -m zoe_cephalopod.cli ver
         <a href="../audit/index.html">72h Audits</a>
         <a href="../support/index.html">Support</a>
         <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Repo</a>
+        <a href="../index.html#buy">Buy Ablation ($500)</a>
       </div>
-      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational robotics &amp; Creative Intelligence research only. Not medical advice or clinical diagnosis.</div>
+      <div class="footer-note">advisory_only=True &middot; clinical_action_authorized=False &middot; cure_claim=False &middot; wet_lab_validation_required=True &middot; sentience_claimed=False &middot; zoe_clone_claimed=False &middot; l5_agi_qualified=False</div>
     </div>
   </footer>
 
@@ -672,8 +560,8 @@ PYTHONPATH=src /home/cowboy/security-tools/bin/python3 -m zoe_cephalopod.cli ver
         <button type="button" id="lightboxClose" class="btn btn-folio btn-sm" aria-label="Close preview">Close (Esc)</button>
       </div>
       <div class="lightbox-body">
-        <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1440" height="900" decoding="async" class="lightbox-img">
-        <h3 id="lightboxTitle"></h3>
+        <img id="lightboxImg" src="../assets/card-crest-cad.svg" alt="" width="1440" height="900" decoding="async" class="lightbox-img">
+        <h3 id="lightboxTitle">Specimen Plate</h3>
         <p id="lightboxCaption"></p>
       </div>
     </div>

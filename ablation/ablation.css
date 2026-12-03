@@ -1,10 +1,28 @@
 /* ==========================================================================
-   nuclide-research.com/ablation - Fine-Press Folio Extensions
-   Zero external CDNs | Zero horizontal overflow at 390px mobile
+   nuclide-research.com/ablation - Fine-Press Folio & WCAG 2.1 AAA Extensions
+   Zero external CDNs | Zero horizontal overflow at 375px / 390px / 1440px
    Inherits Archival Vellum & Nocturnal Velvet tokens from ../styles.css
    ========================================================================== */
 
-/* Frontispiece Triptych Center Stage for GEM Lab Desktop Capture */
+body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ruby);
+  outline-offset: 2px;
+}
+
+body[data-theme="nocturnal"] :focus-visible,
+.velvet-plate :focus-visible,
+.velvet-terminal :focus-visible,
+.ablation-gold-bezel :focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* Frontispiece Triptych Center Stage for GEM Spatial IR Plate */
 .ablation-triptych {
   grid-template-columns: minmax(0, 0.88fr) minmax(300px, 460px) minmax(0, 0.88fr);
   gap: 26px;
@@ -40,9 +58,9 @@
 
 .ablation-frame-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-velvet-soft);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: #FAF3F5;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -50,21 +68,23 @@
 
 .ablation-frame-tag {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  padding: 2px 8px;
+  font-size: 0.8125rem;
+  padding: 2px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(91, 214, 149, 0.14);
-  border: 1px solid rgba(91, 214, 149, 0.38);
-  color: #7CF5B5;
+  background: rgba(91, 214, 149, 0.16);
+  border: 1px solid rgba(91, 214, 149, 0.48);
+  color: #9BF8C7;
   flex-shrink: 0;
 }
 
 .ablation-hero-img-btn {
   display: block;
   width: 100%;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0;
   border: 0;
-  background: #0E060B;
+  background: #FDF6E4;
   cursor: zoom-in;
   overflow: hidden;
 }
@@ -72,9 +92,30 @@
 .ablation-hero-img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center;
+  padding: 12px;
+  background: #FDF6E4;
   transition: transform 0.4s ease;
+}
+
+.ablation-gallery-grid .plate-thumb-btn {
+  background: #FDF6E4;
+  min-height: 44px;
+  min-width: 44px;
+  height: 210px;
+}
+
+.ablation-gallery-grid .plate-thumb-btn img {
+  object-fit: contain;
+  object-position: center;
+  padding: 14px;
+  background: #FDF6E4;
+}
+
+.plate-lightbox .lightbox-img {
+  background: #FDF6E4;
+  padding: 16px;
 }
 
 .ablation-hero-img-btn:hover .ablation-hero-img {
@@ -83,6 +124,12 @@
 
 .ablation-hero-caption {
   margin-top: 12px;
+}
+
+.chime-chip {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 0.8125rem;
 }
 
 /* Chapter I: 5-Stage Pipeline & Zoe Creative Intelligence Callout */
@@ -100,40 +147,41 @@
   padding: 20px 18px;
   border-radius: var(--radius-md);
   background: var(--bg-card);
-  border: 1.5px solid var(--rule);
-  border-top: 3px solid var(--gold);
+  border: 1.5px solid var(--vermilion);
+  box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px var(--gold);
   min-width: 0;
   transition: transform 0.16s ease, box-shadow 0.2s ease;
 }
 
 .pipeline-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-folio);
-  border-top-color: var(--ruby);
+  box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px var(--ruby), var(--shadow-folio);
 }
 
 .pipe-step {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--ruby);
 }
 
 .pipeline-card h3 {
-  font-size: 1.02rem;
-  line-height: 1.28;
+  font-size: 1.06rem;
+  line-height: 1.3;
+  color: var(--ink);
 }
 
 .pipeline-card p {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.94rem;
   color: var(--ink-soft);
-  line-height: 1.54;
+  line-height: 1.6;
+  max-width: 62ch;
 }
 
 .pipeline-card code {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--teal);
   word-break: break-word;
 }
@@ -146,8 +194,8 @@
   padding: 24px 28px;
   border-radius: var(--radius-md);
   background: var(--bg-card);
-  border: 2px solid var(--rule);
-  box-shadow: var(--shadow-folio), inset 0 0 0 4px var(--bg-card), inset 0 0 0 5px var(--rule-ruby);
+  border: 2px solid var(--vermilion);
+  box-shadow: var(--shadow-folio), inset 0 0 0 4px var(--bg-card), inset 0 0 0 5px var(--gold);
 }
 
 .zoe-ci-avatar-wrap {
@@ -171,42 +219,153 @@
 }
 
 .zoe-ci-body h3 {
-  font-size: 1.28rem;
-  margin-bottom: 8px;
+  font-size: 1.24rem;
+  margin-bottom: 6px;
+  color: var(--ink);
 }
 
 .zoe-ci-body p {
-  margin: 0 0 12px;
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.zoe-ci-body code {
+  font-size: 0.84rem;
+  color: var(--teal);
+}
+
+/* Collapsible technical disclosure (WCAG AAA touch & contrast) */
+.folio-details,
+.tier-details {
+  margin-top: 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  padding: 8px 14px;
+}
+
+.folio-details summary,
+.tier-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-serif);
   font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ruby);
+  cursor: pointer;
+}
+
+.folio-details > div,
+.tier-details .tier-features {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.tier-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.tier-badge {
+  font-size: 0.8125rem;
+}
+
+.tier-cadence {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.tier-features li {
+  font-size: 0.9rem;
   color: var(--ink-soft);
   line-height: 1.6;
 }
 
-.zoe-ci-body code {
-  font-size: 0.82rem;
-  color: var(--teal);
+.tiers-4,
+.tiers-single {
+  display: grid;
+  grid-template-columns: minmax(0, 680px);
+  justify-content: center;
+  gap: 20px;
 }
 
-.zoe-ci-chips {
+.ablation-buy-plate {
+  margin-top: 26px;
+  padding: 24px 26px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 2px solid var(--vermilion);
+  box-shadow: var(--shadow-folio), inset 0 0 0 4px var(--bg-card), inset 0 0 0 5.5px var(--gold);
+  text-align: center;
+}
+
+.ablation-buy-plate h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  color: var(--ink);
+}
+
+.ablation-buy-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 18px;
+  text-align: left;
+}
+
+.ablation-buy-step {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.ablation-buy-step strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.ablation-buy-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.ablation-buy-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 0 10px;
 }
 
-.zoe-ci-chips code {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: var(--bg-page);
-  border: 1px solid var(--rule-soft);
-  font-size: 0.74rem;
-  color: var(--teal);
+.tier-card.is-featured {
+  border-color: var(--ruby);
+  box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4.5px var(--gold), var(--shadow-folio);
+}
+
+#amazon {
+  margin-top: 28px;
 }
 
 /* Chapter III: 37-ISA Filterable Matrix */
 .isa-status-note {
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--teal);
   margin-bottom: 20px;
 }
@@ -240,47 +399,43 @@
 .isa-card[data-cat="fpga"] { border-left-color: var(--emerald); }
 .isa-card[data-cat="vm"] { border-left-color: var(--teal); }
 
-.isa-cat-tag {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ruby);
-}
-
 .isa-card h3 {
-  font-size: 1rem;
-  line-height: 1.25;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: var(--ink);
 }
 
 .isa-card p {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: var(--ink-soft);
-  line-height: 1.48;
+  line-height: 1.56;
 }
 
-.isa-abi {
-  margin-top: auto;
-  padding-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  color: var(--ink-muted);
-  word-break: break-word;
-}
-
-/* Chapter IV: 5-Plate Screenshot Gallery */
+/* Chapter IV & V */
 .ablation-gallery-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* Chapter V: 4-Card Security Grid (2x2 symmetrical) */
 .ablation-security-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.ablation-security-grid .cap-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.ablation-security-grid .cap-card p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
 .ablation-security-grid code {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--teal);
   word-break: break-word;
 }
@@ -303,11 +458,12 @@
 .verif-head h3 {
   margin-top: 8px;
   font-size: 1.32rem;
+  color: #FAF3F5;
 }
 
 .verif-py {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--rule-velvet);
@@ -326,35 +482,35 @@
   padding: 16px 18px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(228, 185, 86, 0.25);
+  border: 1px solid rgba(228, 185, 86, 0.28);
   min-width: 0;
 }
 
 .verif-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #7CEEF2;
+  color: #96F1F5;
   margin-bottom: 4px;
 }
 
 .verif-num {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.68rem;
+  font-size: 1.62rem;
   font-weight: 700;
-  color: #FFF8FA;
-  line-height: 1.15;
+  color: #FAF3F5;
+  line-height: 1.2;
 }
 
 .verif-kpi small {
   display: block;
   margin-top: 6px;
-  font-size: 0.8rem;
-  color: var(--ink-velvet-soft);
-  line-height: 1.45;
+  font-size: 0.86rem;
+  color: #E2CED6;
+  line-height: 1.5;
 }
 
 .standards-strip {
@@ -363,7 +519,7 @@
   gap: 14px;
   margin-top: 20px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .std-card {
@@ -375,36 +531,86 @@
 }
 
 .std-card .cap-kicker {
-  color: #7CF5B5;
+  font-size: 0.8125rem;
+  color: #9BF8C7;
 }
 
-.std-card h4 {
+.std-card h3 {
   margin: 0 0 6px;
   font-family: var(--font-serif);
   font-size: 1.06rem;
-  color: #FFF8FA;
+  color: #FAF3F5;
 }
 
 .std-card p {
   margin: 0;
-  font-size: 0.82rem;
-  color: var(--ink-velvet-soft);
-  line-height: 1.52;
+  font-size: 0.88rem;
+  color: #E2CED6;
+  line-height: 1.55;
 }
 
 .std-card code {
   color: #F6DF9C;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
 }
 
-.ablation-colophon {
-  margin-top: 32px;
+/* Interactive Touch Targets & AAA Min Font Floors */
+.filter-btn,
+.mode-tab-btn,
+.copy-btn,
+.btn,
+.card-link {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS (ZERO HORIZONTAL OVERFLOW AT 390px)
-   ========================================================================== */
+.wing-kicker,
+.cap-kicker,
+.plate-tag,
+.chapter-num,
+.mode-group-label,
+.term-title,
+.term-badge,
+.spec-row span {
+  font-size: 0.8125rem;
+}
+
+.wing-item small,
+.plate-meta p,
+.license-footnote {
+  font-size: 0.9rem;
+  color: #4A313D;
+  line-height: 1.6;
+}
+
+body[data-theme="nocturnal"] .wing-item small,
+body[data-theme="nocturnal"] .plate-meta p,
+body[data-theme="nocturnal"] .license-footnote {
+  color: #E2CED6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pipeline-card:hover,
+  .isa-card:hover,
+  .ablation-hero-img-btn:hover .ablation-hero-img {
+    transform: none !important;
+  }
+}
+
 @media (max-width: 1080px) {
+  .tiers-4,
+  .tiers-single {
+    grid-template-columns: minmax(0, 680px);
+  }
   .pipeline-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -418,9 +624,15 @@
 }
 
 @media (max-width: 940px) {
+  .ablation-triptych {
+    grid-template-columns: 1fr;
+  }
   .ablation-center-frame {
     order: 2;
     max-width: 480px;
+  }
+  .ablation-buy-steps {
+    grid-template-columns: 1fr;
   }
   .isa-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -435,6 +647,8 @@
 }
 
 @media (max-width: 640px) {
+  .tiers-4,
+  .tiers-single,
   .pipeline-grid,
   .isa-grid,
   .ablation-gallery-grid,
@@ -446,15 +660,19 @@
     text-align: center;
     padding: 20px 18px;
   }
-  .zoe-ci-chips {
-    justify-content: center;
-  }
   .verification-plate {
     padding: 18px;
   }
   .roman-title {
-    font-size: clamp(2.2rem, 11vw, 3.1rem);
-    letter-spacing: 0.16em;
-    text-indent: 0.16em;
+    font-size: clamp(2.1rem, 10vw, 3rem);
+    letter-spacing: 0.12em;
   }
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
 }

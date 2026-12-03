@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="120" height="80" fill="none" role="img" aria-hidden="true">
+  <!-- Fine-Press Card Crest: Maison Zoe CAD, Calipers & Auxetic Lattice -->
+  <rect x="2" y="2" width="116" height="76" rx="10" fill="#FDF6E4" stroke="#D1232A" stroke-width="1.4"/>
+  <rect x="6" y="6" width="108" height="68" rx="7" fill="#FFFDF6" stroke="#B57C14" stroke-width="1"/>
+  <!-- Architectural Drafting Grid -->
+  <line x1="20" y1="24" x2="100" y2="24" stroke="#B57C14" stroke-width="0.6" stroke-opacity="0.45"/>
+  <line x1="20" y1="56" x2="100" y2="56" stroke="#B57C14" stroke-width="0.6" stroke-opacity="0.45"/>
+  <line x1="32" y1="14" x2="32" y2="66" stroke="#0F5E72" stroke-width="0.6" stroke-opacity="0.35"/>
+  <line x1="88" y1="14" x2="88" y2="66" stroke="#0F5E72" stroke-width="0.6" stroke-opacity="0.35"/>
+  <!-- Outer Engraved Ring / Phalanx Stabilizer -->
+  <circle cx="60" cy="41" r="21" stroke="#0F5E72" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <circle cx="60" cy="41" r="16" stroke="#B57C14" stroke-width="1.15"/>
+  <!-- Drafting Caliper / Compass -->
+  <circle cx="60" cy="19" r="3.6" fill="#B57C14" stroke="#1B1016" stroke-width="1"/>
+  <path d="M 58 22 L 43 60" stroke="#1B1016" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 62 22 L 77 60" stroke="#1B1016" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 47 45 C 55 49, 65 49, 73 45" stroke="#D1232A" stroke-width="1.35" stroke-linecap="round"/>
+  <!-- Center faceted ruby cabochon -->
+  <polygon points="60,33 66,40 60,47 54,40" fill="#B31237" stroke="#1B1016" stroke-width="1"/>
+  <circle cx="60" cy="40" r="1.6" fill="#FDF6E4"/>
+</svg>

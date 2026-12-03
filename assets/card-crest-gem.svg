@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="120" height="80" fill="none" role="img" aria-hidden="true">
+  <!-- Fine-Press Card Crest: Faceted Ruby GEM & Hexagonal Crown -->
+  <rect x="2" y="2" width="116" height="76" rx="10" fill="#FDF6E4" stroke="#D1232A" stroke-width="1.4"/>
+  <rect x="6" y="6" width="108" height="68" rx="7" fill="#FFFDF6" stroke="#B57C14" stroke-width="1"/>
+  <!-- Corner botanical ticks -->
+  <circle cx="11" cy="11" r="1.6" fill="#B31237"/>
+  <circle cx="109" cy="11" r="1.6" fill="#B31237"/>
+  <circle cx="11" cy="69" r="1.6" fill="#B31237"/>
+  <circle cx="109" cy="69" r="1.6" fill="#B31237"/>
+  <!-- Flanking emerald leaves -->
+  <path d="M 33 40 C 24 30, 14 32, 12 40 C 16 47, 25 48, 33 40 Z" fill="#146B48" fill-opacity="0.85" stroke="#1B1016" stroke-width="0.9"/>
+  <path d="M 87 40 C 96 30, 106 32, 108 40 C 104 47, 95 48, 87 40 Z" fill="#146B48" fill-opacity="0.85" stroke="#1B1016" stroke-width="0.9"/>
+  <path d="M 16 40 L 29 40" stroke="#FDF6E4" stroke-width="0.7" stroke-linecap="round"/>
+  <path d="M 104 40 L 91 40" stroke="#FDF6E4" stroke-width="0.7" stroke-linecap="round"/>
+  <!-- Hexagonal honeycomb ring -->
+  <polygon points="60,12 85,26 85,54 60,68 35,54 35,26" fill="#FDF6E4" stroke="#0F5E72" stroke-width="1.35"/>
+  <!-- Faceted Ruby Gem -->
+  <polygon points="46,28 74,28 81,38 60,60 39,38" fill="#B31237" stroke="#1B1016" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="46,28 74,28 68,38 52,38" fill="#C93667"/>
+  <polygon points="52,38 68,38 60,60" fill="#D1232A"/>
+  <polygon points="46,28 52,38 39,38" fill="#FDF6E4" fill-opacity="0.45"/>
+  <polygon points="74,28 81,38 68,38" fill="#7E2CA8" fill-opacity="0.55"/>
+  <circle cx="53" cy="33" r="1.7" fill="#FDF6E4"/>
+</svg>

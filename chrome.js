@@ -1,7 +1,7 @@
 /* ==========================================================================
-   nuclide-research.com - Shared Carbon Folio Chrome Controller
+   nuclide-research.com - Shared Folio Chrome Controller
    Handles Vellum/Velvet theme toggle, mobile navigation drawer, Zoe aura
-   swatches, clipboard copy controls, and prototype-safe NuClideKit pinboard.
+   swatches, [data-copy-target] clipboard controls, and NuClideKit pinboard.
    100% Vanilla JS | Strict CSP 'self' | Pure Open Research Runtime | Pure DOM
    ========================================================================== */
 (function () {
@@ -24,14 +24,34 @@
     return typeof aura === "string" && Object.prototype.hasOwnProperty.call(VALID_AURAS, aura);
   }
 
+  function syncButtonState(btn, normalized) {
+    if (!btn) return;
+    var isNocturnal = normalized === "nocturnal";
+    btn.setAttribute("aria-pressed", isNocturnal ? "true" : "false");
+    btn.setAttribute(
+      "aria-label",
+      isNocturnal ? "Switch to Archival Vellum theme" : "Switch to Nocturnal Velvet theme"
+    );
+    var labelEl = btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
+    if (labelEl) {
+      labelEl.textContent = isNocturnal ? "Vellum" : "Velvet";
+    } else if (btn.hasAttribute("data-theme-toggle")) {
+      btn.textContent = isNocturnal ? "Vellum" : "Velvet";
+    }
+  }
+
   function syncThemeControls(normalized) {
     var toggle = document.getElementById("themeToggle");
     if (toggle) {
-      toggle.setAttribute("aria-pressed", normalized === "nocturnal" ? "true" : "false");
+      syncButtonState(toggle, normalized);
     }
     var label = document.getElementById("themeToggleLabel");
     if (label) {
       label.textContent = normalized === "nocturnal" ? "Vellum" : "Velvet";
+    }
+    var allToggles = document.querySelectorAll("[data-theme-toggle]");
+    for (var i = 0; i < allToggles.length; i += 1) {
+      syncButtonState(allToggles[i], normalized);
     }
   }
 
@@ -51,13 +71,27 @@
     return normalized;
   }
 
-  function applyTheme(theme) {
+  function dispatchThemeChange(normalized) {
+    try {
+      if (typeof window.CustomEvent === "function") {
+        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: normalized } }));
+      }
+    } catch (_err) {
+      // CustomEvent unavailable in constrained VM
+    }
+  }
+
+  function applyTheme(theme, silentEvent) {
     var normalized = applyThemeVisuals(theme);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
     } catch (_err) {
       // Storage unavailable
     }
+    if (!silentEvent) {
+      dispatchThemeChange(normalized);
+    }
+    return normalized;
   }
 
   function syncAuraControls(normalized) {
@@ -100,9 +134,103 @@
     }
     if (savedTheme === "nocturnal" || savedTheme === "vellum") {
       applyThemeVisuals(savedTheme);
+    } else if (document.body && !document.body.getAttribute("data-theme")) {
+      applyThemeVisuals("vellum");
     }
     applyAuraVisuals(isValidAura(savedAura) ? savedAura : "ruby");
   }
+
+  function bindThemeButton(btn) {
+    if (!btn || btn.getAttribute("data-theme-bound") === "1") return;
+    btn.setAttribute("data-theme-bound", "1");
+    btn.addEventListener("click", function () {
+      var cur = document.body ? document.body.getAttribute("data-theme") : "vellum";
+      applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
+    });
+  }
+
+  function fallbackCopyText(text) {
+    if (!document || !document.createElement || !document.body) {
+      return false;
+    }
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.className = "sr-only";
+      document.body.appendChild(ta);
+      if (typeof ta.select === "function") {
+        ta.select();
+      }
+      var ok = typeof document.execCommand === "function" ? document.execCommand("copy") : false;
+      if (typeof document.body.removeChild === "function") {
+        document.body.removeChild(ta);
+      }
+      return Boolean(ok);
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function confirmCopied(btn) {
+    if (!btn) return;
+    if (!btn.getAttribute("data-copy-default")) {
+      btn.setAttribute("data-copy-default", btn.textContent || "Copy");
+    }
+    btn.setAttribute("aria-live", "polite");
+    btn.textContent = "Copied";
+    btn.classList.add("is-copied");
+    var prevTimer = btn._zoeCopyTimer;
+    if (prevTimer) {
+      window.clearTimeout(prevTimer);
+    }
+    btn._zoeCopyTimer = window.setTimeout(function () {
+      btn.textContent = btn.getAttribute("data-copy-default") || "Copy";
+      btn.classList.remove("is-copied");
+      btn._zoeCopyTimer = null;
+    }, 1800);
+  }
+
+  function handleCopyTargetClick(btn) {
+    if (!btn) return;
+    var targetId = btn.getAttribute("data-copy-target");
+    if (!targetId) return;
+    var targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    var rawText = (targetEl.tagName === "INPUT" || targetEl.tagName === "TEXTAREA")
+      ? (targetEl.value || "")
+      : (targetEl.textContent || "");
+    var text = rawText.trim();
+    if (!text) return;
+
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(
+        function () { confirmCopied(btn); },
+        function () {
+          if (fallbackCopyText(text)) {
+            confirmCopied(btn);
+          }
+        }
+      );
+    } else if (fallbackCopyText(text)) {
+      confirmCopied(btn);
+    }
+  }
+
+  window.ZoeTheme = {
+    get: function () {
+      return document.body && document.body.getAttribute("data-theme") === "nocturnal"
+        ? "nocturnal"
+        : "vellum";
+    },
+    apply: function (theme, silentEvent) {
+      return applyTheme(theme, silentEvent);
+    },
+    sync: function (theme) {
+      return applyThemeVisuals(theme);
+    },
+    bind: bindThemeButton
+  };
 
   applyStoredThemeImmediately();
 
@@ -175,12 +303,10 @@
   function initInteractiveChrome() {
     applyStoredThemeImmediately();
 
-    var toggle = document.getElementById("themeToggle");
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        var cur = document.body ? document.body.getAttribute("data-theme") : "vellum";
-        applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
-      });
+    bindThemeButton(document.getElementById("themeToggle"));
+    var dataToggles = document.querySelectorAll("[data-theme-toggle]");
+    for (var t = 0; t < dataToggles.length; t += 1) {
+      bindThemeButton(dataToggles[t]);
     }
 
     var navBtn = document.getElementById("navToggle");
@@ -203,6 +329,29 @@
         });
       })(auraSwatches[i]);
     }
+
+    if (document.getAttribute && document.getAttribute("data-copy-delegated") !== "1") {
+      // No-op guard for plain DOM documents
+    }
+    if (!window.__zoeCopyDelegated) {
+      window.__zoeCopyDelegated = true;
+      document.addEventListener("click", function (ev) {
+        var target = ev && ev.target;
+        var btn = target && typeof target.closest === "function"
+          ? target.closest("[data-copy-target]")
+          : null;
+        if (btn) {
+          handleCopyTargetClick(btn);
+        }
+      });
+    }
+
+    window.addEventListener("zoe-theme-change", function (ev) {
+      var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
+      if (next === "nocturnal" || next === "vellum") {
+        applyThemeVisuals(next);
+      }
+    });
   }
 
   if (document.readyState === "loading") {

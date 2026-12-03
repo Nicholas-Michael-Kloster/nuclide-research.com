@@ -11,9 +11,9 @@
       rect: "VDI (24, 48, 920, 620) · 300 DPI",
       body:
         "ZOE CARBON OS v5.0 // ACTIVE WORKSPACE: PARTNER.APP\n" +
-        "  Model Spine      : guiai.gem.zoe_carbon_partner_os (55/55 active units)\n" +
-        "  Theorem 21 K_Zoe : Exact Dirac count + Fubini quadrature err = 5.55e-17\n" +
-        "  Local Inference  : 0 cloud tokens (Eliza Gear-1 + loopback Qwen2.5 + BYO burst)\n" +
+        "  Model Spine      : guiai.gem.zoe_carbon_partner_os (55 unified OS units)\n" +
+        "  Theorem 21 K_NMK : Nicholas Michael Kloster Pan-CNS Eq (Fubini err = 5.55e-17)\n" +
+        "  Local Inference  : Local offline execution (Eliza Gear-1 + local Qwen2.5)\n" +
         "  VDI Non-Overlap  : VERIFIED (0 overlapping windows across 4 tiled quadrants)"
     },
     "ABLATION.APP": {
@@ -63,35 +63,35 @@
         "ZOE CARBON OS v5.0 // ACTIVE WORKSPACE: SAFECONVERT.APP\n" +
         "  Metrology Scope  : 24 SI Unit Domains (Thermal, Radiation Gy, Pa/mmHg, Spectral)\n" +
         "  Precision        : Exact deterministic conversions with zero floating-point drift\n" +
-        "  Execution        : 0 cloud tokens (runs offline inside GEM OS & Mobile ZApp)\n" +
+        "  Execution        : Runs locally offline inside GEM OS & Mobile ZApp\n" +
         "  Verification     : Paired negative controls against unit-mismatch errors"
     }
   };
 
   var MOBILE_TABS = {
     talk: {
-      title: "Pocket Talk to Zoe (0 Cloud Tokens)",
-      kicker: "ZAPP.TALK · HONEYCOMB POCKET ROUTER",
-      desc: "Instant on-device mathematical, reverse-engineering, and biomechanical reasoning with chained SHA-384 session receipts.",
-      detail: "Active Sister: Zoe (0,0) -> Sage (-1,1) | Latency: 14 ms local | Network calls: 0"
+      title: "Pocket Talk to Zoe",
+      kicker: "ZAPP.TALK · HONEYCOMB ROUTER",
+      desc: "On-device mathematical, reverse-engineering, and biomechanical reasoning with chained SHA-384 receipts.",
+      detail: "Active Sister: Zoe (0,0) -> Sage (-1,1) | Latency: 14 ms local"
     },
     vision: {
       title: "Guided Vision Live Camera HUD",
       kicker: "ZAPP.VISION_HUD · PIXEL 7 ESPRESSO VERIFIED",
-      desc: "Real-time non-clinical hardware/circuit inspection overlay with 20/20 rotation-resilient Android Activities and 30fps MP4 capture.",
+      desc: "Real-time hardware inspection overlay with 20 rotation-resilient Android Activities.",
       detail: "Verified: 162/162 JUnit + 50/50 Pixel 7 Espresso | 0 Lint errors"
     },
     glasses: {
       title: "UCC-01 Smart-Glasses & Oris BLE 5.4",
       kicker: "ZAPP.GLASSES_BLE · < 6.8 MS E2E",
-      desc: "Pairs Snap Specs & Meta AI Glasses with extra-oral PRL-01 lip cuffs and AUR-01 translation earrings for speech/hearing assistance.",
+      desc: "Pairs Snap Specs & Meta Glasses with extra-oral PRL-01 cuffs for speech assistance.",
       detail: "GATT 0x04 Auto-Scale | Rim Temp: 33.4 C (< 38 C IEC 60601 PASS)"
     },
     zapps: {
-      title: "15 Zero-Cloud ZApps + 8 Field Instruments",
+      title: "15 Local ZApps + 8 Field Instruments",
       kicker: "SANDBOXED MOBILE LAUNCHER",
-      desc: "Includes SafeConvert (24 metrology domains), SHA-384 Pocket Vault, Voronoi Vector Ink, APK DEX-to-JNI Triage, and USB/LAN L5 Sync.",
-      detail: "100% Zero Ad-SDKs | Zero Background Telemetry | Kevlar URI Guard Active"
+      desc: "Includes SafeConvert (24 metrology domains), SHA-384 Pocket Vault, and USB/LAN sync.",
+      detail: "Zero Ad-SDKs | Zero Background Telemetry | Kevlar URI Guard Active"
     }
   };
 
@@ -139,7 +139,7 @@
 
     var lowPower = batt < 20 || temp >= 39.5;
     var hz = lowPower ? "60 Hz Safe" : "120 Hz LTPO";
-    var stem = lowPower ? "gear1_eliza (0 tok)" : "local_qwen_npu (0 tok)";
+    var stem = lowPower ? "gear1_eliza (offline)" : "local_qwen_npu (offline)";
 
     document.getElementById("mobStatusLeft").textContent = "ZOE MOBILE v5 · " + hz;
     document.getElementById("mobStatusRight").textContent = batt.toFixed(0) + "% · " + temp.toFixed(1) + "C";

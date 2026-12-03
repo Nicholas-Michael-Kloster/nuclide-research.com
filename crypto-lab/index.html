@@ -3,143 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>NuClide Browser Crypto Lab (100% Client-Side) | NuClide Research</title>
-  <meta name="description" content="100% client-side, zero-network Applied Cryptanalysis, Zero-Bluff Abstention, CNSA 2.0 CycloneDX 1.5 CBOM Grader, and Round-Diffusion Cliff Explorer.">
-  <meta name="theme-color" content="#F5EDE0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NuClide Browser Crypto Lab (100% Client-Side) | Other Stuff | NuClide Research</title>
+  <meta name="description" content="Six offline client-side cryptanalysis and CNSA 2.0 readiness labs with zero network calls.">
+  <meta name="theme-color" content="#FDF6E4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./crypto-lab.css" integrity="sha384-NZ6wzNaepX7MERgS1pv7GiWpLRWyrvkWFTwaFFcRm1LUhJyEzc54sOnKaWqkXMoM">
+  <link rel="stylesheet" href="./crypto-lab.css" integrity="sha384-YQ2WMf2Ckt40DJU+V2ADg6m4vSZu7diGOdR52SOadBbWG0QT2+nRwps7ku9FGMm+">
   <link rel="stylesheet" href="../split-system.css">
 </head>
 <body data-theme="vellum" data-aura="ruby">
   <script src="../chrome.js"></script>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="topbar">
-    <div class="container topbar-sym">
-      <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="../couture/index.html">Couture</a>
-        <a href="../index.html#downloads">Downloads</a>
-        <a href="../research/index.html">Research</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-      </nav>
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <div class="folio-subhead folio-corners">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner tl" aria-hidden="true">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner tr" aria-hidden="true">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner bl" aria-hidden="true">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner br" aria-hidden="true">
 
-      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
-        <span class="brand-stack">
-          <span class="brand-title">Z O E</span>
-          <span class="brand-sub">NUCLIDE &middot; CRYPTO LAB</span>
-        </span>
-      </a>
-
-      <div class="nav-wing nav-right">
-        <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="../vault/index.html">Vault</a>
-          <a href="../crypto-lab/index.html" class="is-active" aria-current="page">Crypto Lab</a>
-          <a href="../audit/index.html">Audits</a>
-          <a href="../support/index.html">Support</a>
+        <nav class="folio-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Zoe Core</a>
+          <span aria-hidden="true">&rsaquo;</span>
+          <a href="../index.html#capabilities">Other Stuff</a>
+          <span aria-hidden="true">&rsaquo;</span>
+          <span aria-current="page">Browser Crypto Lab</span>
         </nav>
-        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
-          <span id="themeToggleLabel">Velvet</span>
-        </button>
-        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
+
+        <div class="folio-subhead-row">
+          <div>
+            <p class="chapter-num">OTHER STUFF &middot; CLIENT-SIDE CRYPTANALYSIS</p>
+            <strong>Interactive Browser Crypto Lab &middot; 6 Labs</strong>
+          </div>
+          <div class="folio-subhead-actions">
+            <a href="../index.html">Zoe Home</a>
+            <a href="../audit/index.html">72h Audits</a>
+            <a href="../vault/index.html">SHA-384 Vault</a>
+            <a href="../ablation/index.html">Ablation</a>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Mobile Symmetrical Drawer -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="../index.html">Zoe Home</a>
-      <a href="../couture/index.html">Maison Zoe Couture</a>
-      <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-      <a href="../atelier/index.html">Da Vinci Atelier</a>
-      <a href="../body/index.html">Anatomia 4D</a>
-      <a href="../index.html#downloads">Downloads</a>
-      <a href="../research/index.html">Research &amp; Proofs</a>
-      <a href="../ablation/index.html">Ablation</a>
-      <a href="../morphogenesis/index.html">4D CAD Morphogenesis</a>
-      <a href="../cephalopod/index.html">9-Brain Cephalopod</a>
-      <a href="../sisters/index.html">9 Sisters Atelier</a>
-      <a href="../vault/index.html">Zero-Knowledge Vault</a>
-      <a href="../crypto-lab/index.html" class="is-active" aria-current="page">Browser Crypto Lab</a>
-      <a href="../audit/index.html">72h Audits &amp; CLI</a>
-      <a href="../support/index.html">Collaboration &amp; Citation</a>
-      <a href="#lab-ecb">Lab 1: ECB Detector</a>
-      <a href="#lab-ctr">Lab 2: CTR Crib Recovery</a>
-      <a href="#lab-lcg">Lab 3: BigInt LCG Recovery</a>
-      <a href="#lab-cnsa">Lab 4: CNSA 2.0 &amp; CBOM</a>
-      <a href="#lab-diffusion">Lab 5: Round Diffusion &amp; Bench</a>
-      <a href="#lab-sha512">Lab 6: SHA-512 Len-Ext</a>
-    </nav>
-  </header>
-
-  <main id="main">
     <section class="folio-subhero lab-hero">
       <div class="container lab-hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="dot-ruby" aria-hidden="true"></span>
-            MONO (2,-1) &middot; SAGE (-1,1) &middot; GEMMA (0,-1) &middot; ZERO DATA LEAVES BROWSER
+            MONO (2,-1) &middot; SAGE (-1,1) &middot; GEMMA (0,-1) &middot; ZERO NETWORK CALLS
           </p>
           <h1>Interactive Browser Crypto Lab</h1>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" loading="eager" aria-hidden="true">
           <p class="hero-lead">
-            Six pure-JavaScript cryptanalysis and CNSA 2.0 readiness labs running 100% inside your browser
-            (zero external CDNs, zero backend calls, identical over <code>https://</code> and offline <code>file://</code>).
-            Every verifier pairs real weakness detection (<code>DECIDE_SIGNAL</code>) with strict negative-control
-            abstention (<code>ABSTAIN_INSUFFICIENT_EVIDENCE</code> / <code>REFUSED_IMPOSSIBLE</code>).
+            Six pure-JavaScript cryptanalysis and CNSA 2.0 readiness labs running locally inside your browser.
           </p>
           <div class="hero-actions">
             <a class="btn btn-ruby" href="#lab-ecb">Start Lab 1: ECB Detector</a>
             <a class="btn btn-teal" href="#lab-sha512">Lab 6: SHA-512 Len-Ext</a>
-            <a class="btn btn-gold" href="../audit/index.html">CLI, Lab Kit &amp; 72h Audits</a>
-            <a class="btn btn-ghost" href="../vault/index.html">Zero-Knowledge Vault</a>
-            <a class="btn btn-ghost" href="../index.html">Zoe Home</a>
+            <a class="btn btn-gold" href="../audit/index.html">CLI &amp; 72h Audits</a>
           </div>
         </div>
 
-        <aside class="hero-portrait-stage lab-status-panel" aria-label="Local Execution Guarantee">
+        <aside class="hero-portrait-stage lab-status-panel" aria-label="Local Execution Rules">
           <div class="gem-window-bar">
             <span class="gem-dots" aria-hidden="true"><span></span><span></span><span></span></span>
             <span class="gem-window-title">LOCAL BROWSER SANDBOX</span>
-            <span class="gem-badge">0 NETWORK CALLS</span>
+            <span class="gem-badge">OFFLINE ONLY</span>
           </div>
           <div class="lab-panel-body">
-            <h3>Zero-Bluff Verification &amp; Diffusion Rules</h3>
+            <h2>Verification Rules</h2>
             <ul class="audit-check-list">
-              <li><strong>Zero Bluffing Invariant:</strong> When status is <code>ABSTAIN_INSUFFICIENT_EVIDENCE</code> or <code>REFUSED_IMPOSSIBLE</code>, <code>recovered</code> is strictly <code>null</code>.</li>
-              <li><strong>Pure BigInt 64-Bit Math:</strong> Lab 3 uses exact <code>BigInt</code> modular inverses, and Lab 6 runs bit-exact 64-bit FIPS 180-4 SHA-512 compression in pure JS against 5 immune refusals.</li>
-              <li><strong>Offline CBOM Export:</strong> Lab 4 scans <code>NCG-001..NCG-015</code> (incl. secret-prefix MACs) and builds CycloneDX 1.5 JSON locally via <code>Blob</code>.</li>
-              <li><strong>Honest Experimental Flags:</strong> Lab 5 displays verified <code>1..80</code> SHA-512 &amp; cipher diffusion cliffs plus 10-primitive PQC benchmarks (<code>experimental_only=True</code>, <code>production_ready=False</code>, full 80-round SHA-512 abstention).</li>
+              <li><strong>Zero-Bluff Gate:</strong> Ambiguous or immune inputs return <code>recovered = null</code>.</li>
+              <li><strong>Pure BigInt Math:</strong> Exact modular inverses and 64-bit SHA-512 compression.</li>
+              <li><strong>Offline CBOM:</strong> Exports CycloneDX 1.5 JSON locally via <code>Blob</code>.</li>
+              <li><strong>Honest Flags:</strong> Experimental testbeds marked <code>production_ready=False</code>.</li>
             </ul>
           </div>
         </aside>
       </div>
-
-      <div class="boundary-strip" role="note" aria-label="Cryptographic Boundary Summary">
-        <div class="container boundary-strip-inner">
-          <span class="bound-pill">advisory_only = True</span>
-          <span class="bound-pill">offline_and_100pct_legal = True</span>
-          <span class="bound-pill">experimental_only = True</span>
-          <span class="bound-pill">production_ready = False</span>
-          <span class="bound-pill">independent_peer_review = False</span>
-          <span class="bound-pill">unbreakable_claim = False</span>
-        </div>
-      </div>
     </section>
 
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-lyre-scroll.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
     <!-- LAB 1: ECB BLOCK-LEAKAGE VISUALIZER -->
-    <section id="lab-ecb" class="section section-obsidian">
+    <section id="lab-ecb" class="section section-vellum">
       <div class="container">
         <div class="lab-card lab-card-dark">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker kicker-teal">LAB 1 &middot; DETERMINISTIC BLOCK STRUCTURE</span>
-              <h2>ECB Block-Leakage Visualizer &amp; Zero-Bluff Detector</h2>
+              <span class="section-kicker kicker-teal">LAB 1 &middot; BLOCK STRUCTURE</span>
+              <h2>ECB Block-Leakage Detector</h2>
             </div>
             <div class="lab-preset-row">
               <button type="button" id="ecbPresetPos" class="chip-btn is-active">Preset: ECB Repeated Blocks</button>
@@ -148,8 +106,7 @@
           </div>
 
           <p class="lab-desc">
-            Paste hex-encoded ciphertext (16-byte / 32-hex-char aligned). Identical ciphertext blocks prove deterministic ECB leakage
-            (<code>DECIDE_SIGNAL</code>); unique pseudo-random / CBC / GCM blocks trigger honest abstention (<code>ABSTAIN_INSUFFICIENT_EVIDENCE</code>).
+            Detects repeated 16-byte ciphertext blocks and abstains on unique uniform blocks.
           </p>
 
           <div class="lab-grid">
@@ -175,24 +132,22 @@
     </section>
 
     <!-- LAB 2: CTR NONCE-REUSE CRIB RECOVERY -->
-    <section id="lab-ctr" class="section section-ivory">
+    <section id="lab-ctr" class="section section-vellum-alt">
       <div class="container">
         <div class="lab-card lab-card-light">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker">LAB 2 &middot; STREAM &amp; CTR NONCE REUSE</span>
-              <h2>CTR Nonce-Reuse Keystream &amp; Crib Recovery</h2>
+              <span class="section-kicker">LAB 2 &middot; CTR NONCE REUSE</span>
+              <h2>CTR Crib &amp; Keystream Recovery</h2>
             </div>
             <div class="lab-preset-row">
-              <button type="button" id="ctrPresetPos" class="seg-btn is-active">Preset: Reused Nonce (Recovery)</button>
+              <button type="button" id="ctrPresetPos" class="seg-btn is-active">Preset: Reused Nonce</button>
               <button type="button" id="ctrPresetNeg" class="seg-btn">Negative Control: Independent Nonces</button>
             </div>
           </div>
 
           <p class="lab-desc lab-desc-dark">
-            Under CTR nonce reuse, <code>CT1 XOR CT2 = PT1 XOR PT2</code>. Using the 2-bin ASCII concentration gate and
-            256-bin coincidence Z-score (matching offline <code>verifier.py</code>), clear plaintext structure recovers <code>PT2</code> and the keystream prefix,
-            while independent uniform CTR streams abstain cleanly with <code>recovered = null</code>.
+            Recovers plaintext under reused CTR nonces and abstains on independent streams.
           </p>
 
           <div class="lab-grid">
@@ -228,14 +183,18 @@
       </div>
     </section>
 
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-butterfly-palmette.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
     <!-- LAB 3: LCG PRNG STATE RECOVERY -->
-    <section id="lab-lcg" class="section section-obsidian">
+    <section id="lab-lcg" class="section section-vellum">
       <div class="container">
         <div class="lab-card lab-card-dark">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker kicker-gold">LAB 3 &middot; BIGINT SECOND-ORDER DETERMINANT</span>
-              <h2>LCG PRNG State Recovery &amp; Entropy Verification Lab</h2>
+              <span class="section-kicker kicker-gold">LAB 3 &middot; BIGINT DETERMINANT</span>
+              <h2>LCG PRNG State Recovery</h2>
             </div>
             <div class="lab-preset-row">
               <button type="button" id="lcgPresetPos" class="chip-btn is-active">Preset: LCG (m=2^31)</button>
@@ -244,9 +203,7 @@
           </div>
 
           <p class="lab-desc">
-            Given 5+ consecutive outputs of a linear congruential generator <code>X_{n+1} = (a*X_n + c) mod m</code>,
-            exact <code>BigInt</code> second-order determinants recover <code>(m, a, c)</code> and predict the next output.
-            Uniform CSPRNG streams fail the exact recurrence check and abstain with <code>recovered = null</code>.
+            Recovers linear congruential parameters via exact BigInt math and rejects CSPRNG streams.
           </p>
 
           <div class="lab-grid">
@@ -281,26 +238,22 @@
     </section>
 
     <!-- LAB 4: LIVE CNSA 2.0 GRADER + CYCLONEDX 1.5 CBOM DOWNLOADER -->
-    <section id="lab-cnsa" class="section section-ivory">
+    <section id="lab-cnsa" class="section section-vellum-alt">
       <div class="container">
         <div class="lab-card lab-card-light">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker">LAB 4 &middot; CLIENT-SIDE CRYPTO-HYGIENE &amp; CYCLONEDX 1.5</span>
-              <h2>Live Browser CNSA 2.0 Grader &amp; 1-Click CBOM Downloader</h2>
+              <span class="section-kicker">LAB 4 &middot; CYCLONEDX 1.5</span>
+              <h2>CNSA 2.0 Grader &amp; CBOM Export</h2>
             </div>
             <div class="lab-preset-row">
-              <button type="button" id="cnsaPresetLegacy" class="seg-btn is-active">Preset: Legacy Payment Module</button>
-              <button type="button" id="cnsaPresetClean" class="seg-btn">Preset: Clean CNSA 2.0 Gateway</button>
+              <button type="button" id="cnsaPresetLegacy" class="seg-btn is-active">Preset: Legacy Module</button>
+              <button type="button" id="cnsaPresetClean" class="seg-btn">Preset: Clean CNSA 2.0</button>
             </div>
           </div>
 
           <p class="lab-desc lab-desc-dark">
-            Paste source code or configuration text below. Scans locally in browser memory against rules <code>NCG-001..NCG-015</code>
-            (including <code>NCG-015 Secret-Prefix Hash MAC</code>) and CNSA 2.0 / length-extension-proof suites
-            (<code>ML-KEM-1024</code>, <code>ML-DSA-87</code>, <code>AES-256-GCM</code>, <code>SHA-384</code>, <code>SHA-512</code>,
-            <code>SHA3-384</code>, <code>SHA3-512</code>, <code>SHAKE256</code>, <code>KMAC256</code>, <code>BLAKE3</code>, <code>LMS</code>, <code>XMSS</code>),
-            then exports a valid CycloneDX 1.5 <code>.json</code> CBOM with one click.
+            Scans code snippets locally against rules <code>NCG-001..NCG-015</code> and exports CycloneDX 1.5 JSON.
           </p>
 
           <div class="lab-grid">
@@ -345,41 +298,45 @@
       </div>
     </section>
 
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-amphora-shamrock.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
     <!-- LAB 5: ROUND-DIFFUSION CLIFF EXPLORER -->
-    <section id="lab-diffusion" class="section section-ruby-band">
+    <section id="lab-diffusion" class="section section-vellum">
       <div class="container">
         <div class="lab-card lab-card-dark">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker kicker-gold">LAB 5 &middot; UNIFIED OBSERVATORY &amp; ROUND-DIFFUSION STOPPING</span>
+              <span class="section-kicker kicker-gold">LAB 5 &middot; ROUND DIFFUSION</span>
               <h2>Round-Diffusion Cliff Explorer</h2>
             </div>
           </div>
 
           <p class="lab-desc">
-            Grounded directly in verified offline observatory runs. Inspect how reduced-round distinguishers drop sharply across the
-            round-diffusion cliff into <code>ABSTAIN_INSUFFICIENT_EVIDENCE</code>.
-            For <code>SPECK</code>, only the verified endpoints (round 4 weak vs. round 22 full control) are shown without fabricating intermediate rounds.
+            Inspect verified round-diffusion cliffs and PQC primitive benchmarks without interpolation.
           </p>
 
           <div class="cipher-tabs" role="tablist" aria-label="Select Cipher Diffusion Curve">
-            <button type="button" class="chip-btn is-active" role="tab" aria-selected="true" data-cipher="sha512_rounds">SHA-512 (1..80 Rounds, Cliff: 20)</button>
-            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="zoe_sponge_tree_512">ZOE-SPONGE-TREE-512 (Cliff: 4)</button>
-            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="nuclide_arx_spn_128">NUCLIDE-ARX-SPN-128 (Cliff: 8)</button>
-            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="aes128_square">AES-128 Square (Cliff: 5)</button>
-            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="chacha20_arx">ChaCha20 ARX (Cliff: 3)</button>
-            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="salsa20_arx">Salsa20 ARX (Cliff: 4)</button>
-            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="speck_endpoints">SPECK (Verified Endpoints)</button>
+            <button type="button" class="chip-btn is-active" role="tab" aria-selected="true" data-cipher="sha512_rounds">SHA-512 (Cliff: 20)</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="zoe_sponge_tree_512">ZOE-SPONGE-TREE-512</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="nuclide_arx_spn_128">NUCLIDE-ARX-SPN-128</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="aes128_square">AES-128 Square</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="chacha20_arx">ChaCha20 ARX</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="salsa20_arx">Salsa20 ARX</button>
+            <button type="button" class="chip-btn" role="tab" aria-selected="false" data-cipher="speck_endpoints">SPECK Endpoints</button>
           </div>
 
-          <div id="t13ExperimentalFlagBox" class="t13-flag-banner"></div>
+          <div id="t13ExperimentalFlagBox" class="t13-flag-banner" aria-live="polite"></div>
 
-          <div id="sha512Full80Notice" class="t13-honesty-banner">
-            <strong>Full 80-Round SHA-512 Abstention (<code>REFUSED_IMPOSSIBLE</code>, <code>full80_break_claimed=False</code>):</strong>
-            Full 80-round SHA-512 (FIPS 180-4 / NSA CNSA 2.0) has zero known practical collision or preimage breaks. Generic bounds remain
-            <code>~2^256</code> classical / <code>~2^170.7</code> quantum BHT (collision) and <code>~2^512</code> classical / <code>~2^256</code> quantum Grover (preimage).
-            Reduced-round collapse at <code>r=1..16</code> saturates into <code>ABSTAIN_INSUFFICIENT_EVIDENCE</code> by <code>r=20</code> (<code>SAC=0.4952..0.4996</code> at <code>r=80</code>).
-          </div>
+          <details class="folio-details">
+            <summary>Full 80-Round SHA-512 Abstention Notice</summary>
+            <div id="sha512Full80Notice" class="t13-honesty-banner">
+              <strong>Full 80-Round SHA-512 Abstention (<code>REFUSED_IMPOSSIBLE</code>, <code>full80_break_claimed=False</code>):</strong>
+              Full 80-round SHA-512 (FIPS 180-4 / NSA CNSA 2.0) has zero known practical collision or preimage breaks. Generic bounds remain
+              <code>~2^256</code> classical / <code>~2^170.7</code> quantum BHT (collision) and <code>~2^512</code> classical / <code>~2^256</code> quantum Grover (preimage).
+            </div>
+          </details>
 
           <div class="t13-layout">
             <div class="t13-chart-box">
@@ -405,50 +362,49 @@
             </div>
           </div>
 
-          <div class="bench-section">
-            <h3>Next-Gen Primitive &amp; CNSA 2.0 PQC Head-to-Head Benchmark (10 Primitives)</h3>
-            <p class="bench-sub">
-              Grounded verbatim in <code>evidence/zoe-cryptanalysis-expansion/nextgen-crypto-bench-report.json</code>
-              (<code>contract=zoe-nextgen-crypto-bench/v1</code>). Implementation backends are labeled explicitly (<code>stdlib_openssl_c</code>,
-              <code>pycryptodome_c</code>, <code>pure_python_reference</code>, <code>repo_pqc_lab_model</code>) alongside official BLAKE3 vector checks
-              and explicit experimental flags on <code>ZOE-SPONGE-TREE-512</code> (<code>experimental_only=True</code>,
-              <code>production_ready=False</code>, <code>unbreakable_claim=False</code>, <code>independent_peer_review=False</code>).
-            </p>
-            <div class="t13-table-box">
-              <div class="sc-table-wrap">
-                <table class="sc-table t13-table">
-                  <thead>
-                    <tr>
-                      <th>Primitive</th>
-                      <th>Backend</th>
-                      <th>Size (B)</th>
-                      <th>Len-Ext Proof</th>
-                      <th>CNSA 2.0 Status</th>
-                      <th>Quantum Sec</th>
-                      <th>64 KiB / Ops</th>
-                      <th>Flags &amp; Notes</th>
-                    </tr>
-                  </thead>
-                  <tbody id="nextgenBenchBody"></tbody>
-                </table>
+          <details class="folio-details">
+            <summary>Inspect 10-Primitive CNSA 2.0 Benchmark Table</summary>
+            <div class="bench-section">
+              <h3>10-Primitive CNSA 2.0 Benchmark</h3>
+              <p class="bench-sub">
+                Measured offline against <code>nextgen-crypto-bench-report.json</code> with explicit experimental flags.
+              </p>
+              <div class="t13-table-box">
+                <div class="sc-table-wrap">
+                  <table class="sc-table t13-table">
+                    <thead>
+                      <tr>
+                        <th>Primitive</th>
+                        <th>Backend</th>
+                        <th>Size (B)</th>
+                        <th>Len-Ext Proof</th>
+                        <th>CNSA 2.0 Status</th>
+                        <th>Quantum Sec</th>
+                        <th>64 KiB / Ops</th>
+                        <th>Flags &amp; Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody id="nextgenBenchBody"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- LAB 6: SHA-512 LENGTH-EXTENSION VS REFUSAL LAB -->
-    <section id="lab-sha512" class="section section-ivory">
+    <section id="lab-sha512" class="section section-vellum-alt">
       <div class="container">
         <div class="lab-card lab-card-light">
           <div class="lab-card-head">
             <div>
-              <span class="section-kicker">LAB 6 &middot; PURE-JS 64-BIT FIPS 180-4 SHA-512 LENGTH EXTENSION</span>
-              <h2>SHA-512 Length-Extension vs. Immune Refusal Lab</h2>
+              <span class="section-kicker">LAB 6 &middot; 64-BIT FIPS 180-4 SHA-512</span>
+              <h2>SHA-512 Length-Extension vs. Immune Refusal</h2>
             </div>
             <div class="lab-preset-row">
-              <button type="button" id="sha512PresetPos" class="seg-btn is-active">Preset: Naive SHA-512(key||msg)</button>
+              <button type="button" id="sha512PresetPos" class="seg-btn is-active">Preset: Naive Prefix MAC</button>
               <button type="button" id="sha512PresetHmac" class="seg-btn">Control: HMAC-SHA-512</button>
               <button type="button" id="sha512PresetTrunc" class="seg-btn">Control: SHA-512/256</button>
               <button type="button" id="sha512PresetSha3" class="seg-btn">Control: SHA3-512</button>
@@ -458,10 +414,7 @@
           </div>
 
           <p class="lab-desc lab-desc-dark">
-            Naive <code>SHA-512(secret_key || msg)</code> leaks the internal 8x64-bit chaining state directly in its 512-bit digest,
-            allowing deterministic Merkle-Damgard padding continuation (<code>DECIDE_SIGNAL</code>) without knowing <code>secret_key</code>.
-            Length-extension-proof constructions (<code>HMAC-SHA-512</code>, <code>SHA-512/256</code>, <code>SHA3-512</code>,
-            <code>BLAKE2b</code>, <code>BLAKE3</code>) trigger 100% <code>REFUSED_IMPOSSIBLE</code> with <code>recovered = null</code>.
+            Demonstrates naive prefix-MAC continuation alongside five immune constructions returning <code>REFUSED_IMPOSSIBLE</code>.
           </p>
 
           <div class="lab-grid">
@@ -489,8 +442,8 @@
               <input id="sha512AppendInput" type="text" class="lab-input lab-input-light" spellcheck="false">
 
               <div class="lab-btn-row">
-                <button type="button" id="sha512RunBtn" class="btn btn-ruby btn-sm">Run SHA-512 Length-Extension Verifier</button>
-                <button type="button" id="sha512RunAllRefusalsBtn" class="btn btn-teal btn-sm">Verify All 5 Immune Refusals</button>
+                <button type="button" id="sha512RunBtn" class="btn btn-ruby btn-sm">Run SHA-512 Verifier</button>
+                <button type="button" id="sha512RunAllRefusalsBtn" class="btn btn-teal btn-sm">Verify All 5 Refusals</button>
               </div>
             </div>
 
@@ -515,45 +468,24 @@
       </div>
     </section>
 
-    <!-- NON-INTRUSIVE CTA -->
-    <section class="section section-obsidian">
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-vine-cartouche.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
+    <section class="section section-vellum">
       <div class="container">
         <div class="lab-cta-strip">
           <div>
-            <p class="section-kicker kicker-teal">OPEN CI/CD AUTOMATION &amp; READINESS PLAYBOOK</p>
-            <h2>Run Full Repo Scans Offline with NuClide CryptoGate</h2>
+            <p class="section-kicker kicker-teal">OPEN CI/CD AUTOMATION</p>
+            <h2>Run Repository Scans Offline</h2>
             <p class="section-intro intro-light">
-              Automated directory scanning, SARIF 2.1.0 GitHub Code Scanning integration, the 8-lab offline workbook,
-              and the 72-hour CNSA 2.0 readiness playbook are published under open research access (<code>OPEN ACCESS</code>).
+              Run SARIF 2.1.0 gates and the 8-lab workbook locally with NuClide CryptoGate.
             </p>
           </div>
           <div class="hero-actions">
             <a class="btn btn-ruby" href="../audit/index.html">CryptoGate &amp; Playbook &rarr;</a>
-            <a class="btn btn-gold" href="../index.html#downloads">Zoe Downloads &rarr;</a>
+            <a class="btn btn-gold" href="../index.html#editions">Zoe Downloads &rarr;</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPACT CONSTITUTIONAL COLOPHON -->
-    <section id="constitution" class="section section-vellum-alt colophon-band">
-      <div class="container">
-        <div class="colophon-compact">
-          <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; ZERO EXTERNAL TELEMETRY</p>
-          <div class="invariant-chips centered-chips">
-            <code>advisory_only = True</code>
-            <code>clinical_action_authorized = False</code>
-            <code>cure_claim = False</code>
-            <code>wet_lab_validation_required = True</code>
-            <code>sentience_claimed = False</code>
-            <code>zoe_clone_claimed = False</code>
-            <code>l5_agi_qualified = False</code>
-            <code>external_actions = 0</code>
-          </div>
-          <p class="colophon-compact-note">
-            Every browser tool runs 100% client-side with zero external CDNs. Computational neurology and offline
-            cryptographic benchmarks remain strictly non-clinical and require independent external validation.
-          </p>
         </div>
       </div>
     </section>
@@ -569,7 +501,7 @@
         <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
         <a href="../atelier/index.html">Da Vinci Atelier</a>
         <a href="../body/index.html">Anatomia 4D v4</a>
-        <a href="../index.html#downloads">Downloads</a>
+        <a href="../index.html#editions">Downloads</a>
         <a href="../research/index.html">Research Index</a>
         <a href="../ablation/index.html">Ablation</a>
         <a href="../morphogenesis/index.html">4D CAD</a>
@@ -580,9 +512,9 @@
         <a href="../audit/index.html">72h Audits</a>
         <a href="../support/index.html">Support</a>
         <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Repo</a>
+        <a href="../index.html#buy">Buy Ablation ($500)</a>
       </div>
-      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
+      <div class="footer-note"><code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code></div>
     </div>
   </footer>
 

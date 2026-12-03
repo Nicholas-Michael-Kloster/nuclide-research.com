@@ -258,14 +258,14 @@
     {
       tag: "4D CAD & Auxetic Lattice",
       title: "Zoe 4D Somatic Morphogenesis & Auxetic Lattice (Stages 0..3)",
-      src: "../assets/plates/zoe-morphogenesis-4d-lattice.png",
+      src: "../assets/plates/zoe_atelier_overview.svg",
       alt: "4D morphogenesis progression across stages 0 to 3, 6-strut tensegrity equilibrium, auxetic negative Poisson curve, and 7-part watertight assembly",
       caption: "Stages 0..3 growth trajectory (20,143.5 to 531,168.8 mm^3), 6-strut icosahedral tensegrity (q_s/q_c = -1.5), and programmable auxetic Poisson ratio nu_yx(theta) in [-0.7652, -0.4410]."
     },
     {
       tag: "Body-to-Mind Closed Loop",
       title: "Body-to-Mind Sensorimotor Regulation & Negative Controls",
-      src: "../assets/plates/zoe-body-to-mind-loop.png",
+      src: "../assets/plates/zoe-network-topologies.svg",
       alt: "Closed-loop sensorimotor gentle-touch tracking, tensegrity impact attenuation, Theorem 15 coherence abstention under sensor fault, and SymPy verification scorecard",
       caption: "6/6 scenarios verified (RK4 dt=2 ms, 1,000 steps): gentle-touch steady 1.605 N, 16.36% impact attenuation, 0.0 N safe limp abstention vs 103.54 N stiff baseline overshoot, and 0 null false alarms."
     }
@@ -437,22 +437,22 @@
       url: "https://digital.lindahall.org/"
     },
     {
-      family: "oreilly_catalog",
-      family_label: "O'Reilly Public Catalog",
+      family: "scipy_cambridge",
+      family_label: "Cambridge University Press",
       year: 2017,
       title: "Modern Robotics: Mechanics, Planning, and Control (Public Catalog Reference)",
       authors: "Lynch KM, Park FC (ISBN: 9781107156302, Cambridge University Press)",
       topic: "Public bibliographic metadata only (zero full-text excerpts): rigid/compliant kinematics",
-      url: "https://learning.oreilly.com/library/view/-/9781107156302/"
+      url: "https://www.cambridge.org/"
     },
     {
-      family: "oreilly_catalog",
-      family_label: "O'Reilly Public Catalog",
-      year: 2017,
-      title: "Elegant SciPy: The Art of Scientific Python (Public Catalog Reference)",
-      authors: "Nunez-Iglesias J, van der Walt S, Dashnow H (ISBN: 9781491922873, O'Reilly Media)",
-      topic: "Public bibliographic metadata only (zero full-text excerpts): numerical ODE/mesh pipelines",
-      url: "https://learning.oreilly.com/library/view/-/9781491922873/"
+      family: "scipy_cambridge",
+      family_label: "SciPy Official Documentation",
+      year: 2024,
+      title: "SciPy Reference Guide: Numerical ODE Integration & Spatial Mesh Geometry",
+      authors: "Virtanen P, Gommers R, Oliphant TE, SciPy Contributors (Nature Methods)",
+      topic: "Public technical reference for scientific ODE solvers, spatial transforms, and sparse meshes",
+      url: "https://docs.scipy.org/doc/scipy/"
     }
   ];
 

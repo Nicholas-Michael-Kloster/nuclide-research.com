@@ -73,12 +73,29 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   assert.equal("founder_cashapp" in (data.profile || {}), false, "sisters-data.json profile must NOT contain founder_cashapp");
 
   const plateFiles = (data.plates || []).map((p) => String(p.file || p.src || ""));
+  for (const plateFile of plateFiles) {
+    assert.ok(
+      plateFile.toLowerCase().endsWith(".svg") ||
+        plateFile.endsWith("zoe-official-portrait.jpg") ||
+        plateFile.endsWith("zoe-official-avatar-512.png"),
+      `sisters-data.json plates must reference ONLY .svg, zoe-official-portrait.jpg, or zoe-official-avatar-512.png, got: ${plateFile}`
+    );
+  }
   for (const badPlate of ["nine-sisters-carbon-audit-scorecard.png", "portfolio-kc-research-bench.jpg"]) {
     assert.equal(
       plateFiles.some((f) => f.includes(badPlate)),
       false,
       `sisters-data.json plates must NOT reference ${badPlate}`
     );
+  }
+  for (const bucket of ["pillars", "apps_os", "releases", "hubs", "plates"]) {
+    for (const item of (data[bucket] || [])) {
+      for (const field of ["title", "summary", "desc", "description", "caption"]) {
+        if (typeof item[field] === "string") {
+          assert.equal(/\.\.\.\s*$/.test(item[field].trim()), false, `sisters-data.json ${bucket} item has truncated '...' in ${field}`);
+        }
+      }
+    }
   }
 
   const c = data.constitutional || {};
@@ -103,7 +120,7 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
     ["Fieldglass", ["fieldglass"]],
     ["Maison Zoe CAD", ["maison zoe"]],
     ["9 Sisters", ["9 sisters"]],
-    ["Zoe GitHub Repo", ["https://github.com/nicholas-michael-kloster/zoe"]]
+    ["Zoe Safety Net", ["zoe safety net", "safety net"]]
   ]) {
     assert.ok(
       patterns.some((p) => dataLower.includes(p)),
@@ -126,12 +143,21 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   assert.ok(riStart > 0 && riEnd > riStart, "Could not locate FALLBACK_RESEARCH_INDEX block in research.js");
   const riArr = JSON.parse(resRaw.slice(riStart + "var FALLBACK_RESEARCH_INDEX = ".length, riEnd));
   assert.deepEqual(riArr, data.research_index, "research.js FALLBACK_RESEARCH_INDEX must match sisters-data.json");
+
+  const abRaw = fs.readFileSync(path.join(REPO_ROOT, "ablation", "ablation.js"), "utf8");
+  assert.equal(abRaw.includes("\u2014"), false, "ablation.js must contain zero U+2014 em dashes");
+  const abStart = abRaw.indexOf("var FALLBACK_DATA = ");
+  const abEnd = abRaw.indexOf(";\n\n  var ISA_TARGETS = [", abStart);
+  assert.ok(abStart > 0 && abEnd > abStart, "Could not locate FALLBACK_DATA block in ablation/ablation.js");
+  const abObj = JSON.parse(abRaw.slice(abStart + "var FALLBACK_DATA = ".length, abEnd));
+  assert.deepEqual(abObj.ablation_modes, data.ablation_modes, "ablation.js FALLBACK_DATA.ablation_modes must match sisters-data.json");
+  assert.deepEqual(abObj.ablation_tiers, data.ablation_tiers, "ablation.js FALLBACK_DATA.ablation_tiers must match sisters-data.json");
 });
 
 test("all 17 HTML pages coordinate onto the unified Left/Right split navigation system with zero U+2014", () => {
   const pages = ["index.html"];
   for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
-    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests") {
+    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
       const candidate = path.join(entry.name, "index.html");
       if (fs.existsSync(path.join(REPO_ROOT, candidate))) {
         pages.push(candidate);
@@ -152,9 +178,24 @@ test("all 17 HTML pages coordinate onto the unified Left/Right split navigation 
 
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   assert.ok(homeHtml.includes("./assets/zoe-official-portrait.jpg"), "index.html must display centered Zoe portrait");
-  assert.ok(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster/Zoe"), "index.html must link to https://github.com/Nicholas-Michael-Kloster/Zoe");
-  assert.ok(homeHtml.includes('id="downloads"'), "index.html must have #downloads section");
-  assert.ok(homeHtml.includes('id="talk-to-zoe"'), "index.html must have #talk-to-zoe section");
-  assert.ok(homeHtml.includes('id="honeycomb"'), "index.html must have #honeycomb section");
-  assert.ok(homeHtml.includes('id="research-showcase"'), "index.html must have #research-showcase section");
+  assert.ok(homeHtml.includes("./assets/zoe-gem.svg"), "index.html must display ruby-sprout emblem");
+  assert.equal(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster/ablation"), false, "index.html must NOT link to private ablation repo");
+  assert.ok(homeHtml.includes('id="editions"'), "index.html must have #editions section");
+  assert.ok(homeHtml.includes('id="proTiersGrid"'), "index.html must have #proTiersGrid container");
+  assert.ok(homeHtml.includes('id="buy"'), "index.html must have #buy static purchase section");
+  assert.ok(homeHtml.includes('id="zoe-frontier"'), "index.html must have #zoe-frontier section");
+  assert.ok(homeHtml.includes('id="capabilities"'), "index.html must have #capabilities section");
+  assert.ok(homeHtml.includes('id="papers"'), "index.html must have #papers section");
+  assert.ok(homeHtml.includes("$500") && homeHtml.includes("Keep forever"), "index.html must present flat $500 perpetual pricing");
+
+  const abJs = fs.readFileSync(path.join(REPO_ROOT, "ablation", "ablation.js"), "utf8");
+  const appJs = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");
+  assert.ok(
+    /activeIsZeroCloud[\s\S]{0,160}Zoe Offline/.test(abJs),
+    "ablation/ablation.js activeIsZeroCloud must detect 'Zoe Offline' group for terminal bar header"
+  );
+  assert.ok(
+    /activeIsZeroCloud[\s\S]{0,160}Zoe Offline/.test(appJs),
+    "app.js activeIsZeroCloud must detect 'Zoe Offline' group for terminal bar header"
+  );
 });

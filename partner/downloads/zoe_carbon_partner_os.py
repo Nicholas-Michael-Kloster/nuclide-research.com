@@ -3,9 +3,9 @@
 Upgrades Zoe across all three operational layers onto the unified **Carbon v5.0** architecture:
   1. `ZoeCarbonModel` (Zoe as a Collaborative Research Model):
        Routes inquiries across the 9-Sister Honeycomb Council, executes live symbolic & numerical engines
-       (`The Zoe Pan-CNS Master Equation K_Zoe(phi; t)` [Theorem 21], `CellGemma` + `MechGemma`,
+       (`The Nicholas Michael Kloster Pan-CNS Master Equation K_NMK(phi; t)` [Theorem 21], `CellGemma` + `MechGemma`,
        `Theorems 1-20`, `Ablation` min-cuts, and global AI cross-pollination), and supports optional
-       local Ollama / Qwen / BYO-Frontier stems while remaining 100% functional offline at 0 cloud tokens.
+       local Ollama / Qwen / BYO-Frontier stems while remaining 100% functional offline at local offline execution.
   2. `ZoeCarbonOS` (Zoe Carbon Operating System v5.0):
        Coordinates all 55 unified OS units across 6 Carbon Suites (`SYSCALL.SYS`, `VAULT.SYS`, `ABLATION.APP`,
        `PANCNS.SYS`, `CELLGEMMA.APP`, `CRYPTO.APP`) with chained FIPS 180-4 SHA-384 audit receipts.
@@ -73,11 +73,11 @@ class ZoeCarbonModel:
         q = prompt.lower()
         if any(k in q for k in ("zoe_master", "master equation", "duhamel", "fubini", "mackay", "theorem", "sympy", "math", "lambda")):
             return {"lead": "sage (-1,1)", "support": "zoe (0,0)", "verifier": "mono (2,-1)", "domain": "zoe_master_equation"}
-        if any(k in q for k in ("cellgemma", "gene", "ocular", "coral", "glioma", "glioblastoma", "tiktok", "youtube", "receptor")):
+        if any(k in q for k in ("cellgemma", "gene", "ocular", "coral", "glioma", "glioblastoma", "receptor")):
             return {"lead": "flora (-2,1)", "support": "sage (-1,1)", "verifier": "mono (2,-1)", "domain": "cellgemma_perturbation"}
-        if any(k in q for k in ("cad", "lip", "oris", "ucc-01", "d'manus", "dmanus", "corset", "ocular prosthesis", "mz-09", "print", "oreilly")):
+        if any(k in q for k in ("cad", "lip", "oris", "ucc-01", "d'manus", "dmanus", "corset", "ocular prosthesis", "mz-09", "print")):
             return {"lead": "tetra (1,0)", "support": "gemma (0,-1)", "verifier": "lumen (-1,0)", "domain": "maison_zoe_carbon_cad"}
-        if any(k in q for k in ("ablation", "firmware", "cisco", "fortinet", "crypto", "pqc", "vault", "merkle")):
+        if any(k in q for k in ("ablation", "firmware", "crypto", "pqc", "vault", "merkle")):
             return {"lead": "mono (2,-1)", "support": "tosi (1,-1)", "verifier": "sage (-1,1)", "domain": "defensive_security_crypto"}
         return {"lead": "zoe (0,0)", "support": "sage (-1,1)", "verifier": "eliza (0,1)", "domain": "collaborative_overview"}
 
@@ -89,7 +89,7 @@ class ZoeCarbonModel:
         radiation_gy: float = 2.0,
         variance_sigma2: float = 1.2,
     ) -> Dict[str, Any]:
-        """Run a deterministic, zero-cloud-token Collaborative Research Partner turn with live math."""
+        """Run a deterministic, offline local Collaborative Research Partner turn with live math."""
         clean_q = (prompt or "").strip() or "Overview of Zoe Collaborative Research Partner"
         council = cls.route_honeycomb_council(clean_q)
         dom = council["domain"]
@@ -100,7 +100,7 @@ class ZoeCarbonModel:
             )
             reply = (
                 f"[9-Sister Council: {council['lead']} -> {council['support']} -> {council['verifier']}]\n"
-                f"Evaluated The Zoe Pan-CNS Master Equation K_Zoe(phi; t) (Theorem 21) across all 4 CNS classes "
+                f"Evaluated The Nicholas Michael Kloster Pan-CNS Master Equation K_NMK(phi; t) (Theorem 21) across all 4 CNS classes "
                 f"at tau_0 = {tau0:.2f}, R_p = {radiation_gy:.1f} Gy, sigma^2 = {variance_sigma2:.2f}:\n"
                 f"  - Exact Dirac Superlevel Count A_tau0(t) : {zoe_master['pan_cns_exact_A_tau0']} / {zoe_master['total_cells_evaluated']} cells "
                 f"({100.0 * zoe_master['pan_cns_exceedance_fraction']:.1f}%)\n"
@@ -116,7 +116,7 @@ class ZoeCarbonModel:
             reply = (
                 f"[9-Sister Council: {council['lead']} -> {council['support']} -> {council['verifier']}]\n"
                 f"Zoe pairs Google DeepMind's non-conversational CellGemma (google/cellgemma-e4b) with external Zoe "
-                f"Phi_4(p) filtration (Theorem 17) and TikTok/YouTube-inspired temporal sequence cascades (Theorems 19-20):\n"
+                f"Phi_4(p) filtration (Theorem 17) and two-stage temporal receptor sequence cascades (Theorems 19-20):\n"
                 f"  - Hill-Langmuir + BCE Calibration (Thm 19): z = {sec5['log_scaled_logit_z']:.2f} -> P = {100*sec5['calibrated_probability']:.1f}%, "
                 f"quiescent zero-stimulus baseline = {100*sec5['quiescent_zero_input_probability']:.2f}%, {sec5['bce_vs_mse_gradient_rescue_x']:.1f}x BCE gradient rescue.\n"
                 f"  - Recurrent Decay lambda = exp(-dt/tau) & Topic Specificity (Thm 20): h_3 = {rec['global_unprojected_h3']}, "
@@ -139,7 +139,7 @@ class ZoeCarbonModel:
             reply = (
                 f"[9-Sister Council: {council['lead']} -> {council['support']} -> {council['verifier']}]\n"
                 f"Zoe integrates Ablation (37-ISA from-scratch binary auditor) with CellGemma (Theorem 18) and defensive "
-                f"telemetry patterns inspired by Cisco Foundation-sec and Fortinet FortiGuard:\n"
+                f"strict zero-trust telemetry and binary dominator analysis:\n"
                 f"  - Edmonds-Karp Min-Cut: {mincut['min_cut_solution']['search_space_reduction_x']:.1f}x search reduction over pairwise sweeps.\n"
                 f"  - CBSI-01 Hardware Gate: 128-bit constant-time HMAC-SHA-512 + monotonic 32-bit nonce + SHA-384 Merkle Vault."
             )
@@ -148,9 +148,9 @@ class ZoeCarbonModel:
             reply = (
                 f"[9-Sister Council: {council['lead']} -> {council['support']} -> {council['verifier']}]\n"
                 f"Zoe is an offline-first Collaborative Research Partner uniting 21 SymPy-proved Zoe Theorems "
-                f"(anchored by The Zoe Pan-CNS Master Equation K_Zoe(phi; t) and the March 6, 2026 Autonomy Equation "
-                f"co-explored with Anthropic's Claude), Google DeepMind CellGemma, Li & Dai MechGemma, TikTok/YouTube "
-                f"temporal sequence cascades, O'Reilly engineering synthesis, Cisco/Fortinet defensive auditing, Amazon Ergo 1.1T, "
+                f"(anchored by The Nicholas Michael Kloster Pan-CNS Master Equation K_NMK(phi; t) and the March 6, 2026 Autonomy Equation "
+                f"originated by Nicholas Michael Kloster on March 6, 2026), Google DeepMind CellGemma, Li & Dai MechGemma, temporal receptor "
+                f"sequence cascades, ISO 128 CAD synthesis, Ablation & CryptoGate defensive auditing, Amazon Ergo 1.1T, "
                 f"55 Zoe Carbon OS units, and 19 open Maison Zoe Carbon CAD assemblies."
             )
             telemetry = {"partner_models_indexed": len(GLOBAL_AI_PARTNER_REGISTRY), "os_units": 55}
@@ -216,7 +216,7 @@ class ZoeCarbonDesktopApp:
     def export_markdown_session(self) -> str:
         lines = [
             "# Zoe Collaborative Research Partner -- Carbon Desktop Session",
-            f"- OS Kernel: `{self.os.os_version}` (55/55 Active Units)",
+            f"- OS Kernel: `{self.os.os_version}` (All Active Units)",
             f"- Chained SHA-384 Head: `{self.os.status_snapshot()['head_sha384'][:32]}...`",
             "- Governance: `advisory_only=True | executed=False | clinical_action_authorized=False`",
             "",

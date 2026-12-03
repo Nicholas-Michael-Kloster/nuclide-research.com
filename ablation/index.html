@@ -3,190 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Ablation x Zoe v2.96.0 | Defensive Reverse Engineering &amp; Spatial IR | NuClide Research</title>
-  <meta name="description" content="Ablation x Zoe v2.96.0: Built-from-scratch defensive reverse-engineering engine across 37 ISAs and runtimes, GEM Spatial IR workbench, Kevlar MCP CDR firewall, and Zoe Zero-Cloud or BYO-Agent execution.">
-  <meta name="theme-color" content="#F5EDE0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Ablation | 37+ ISA Reverse Engineering, Module Builder &amp; Zoe Safety Net | NuClide Research</title>
+  <meta name="description" content="Ablation: $500 one-time perpetual reverse engineering across 37+ ISAs with live custom module builder, bring-any-LLM routing, Zoe stability and security safety net, and full accessibility.">
+  <meta name="theme-color" content="#FDF6E4">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./ablation.css">
-  <link rel="stylesheet" href="../split-system.css">
+  <link rel="stylesheet" href="../styles.css?v=ab31">
+  <link rel="stylesheet" href="./ablation.css?v=ab31">
+  <link rel="stylesheet" href="../split-system.css?v=ab31">
 </head>
 <body data-theme="vellum" data-aura="ruby">
-  <script src="../chrome.js"></script>
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <script src="../chrome.js?v=ab31"></script>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- SYMMETRICAL BILATERAL RUNNING FOLIO HEADER -->
-  <header class="topbar">
-    <div class="container topbar-sym">
-      <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="../couture/index.html">Couture</a>
-        <a href="../index.html#downloads">Downloads</a>
-        <a href="../research/index.html">Research</a>
-        <a href="../ablation/index.html" class="is-active" aria-current="page">Ablation</a>
-        <a href="../sisters/index.html">9 Sisters</a>
-      </nav>
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <div class="folio-subhead folio-corners">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner tl" aria-hidden="true">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner tr" aria-hidden="true">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner bl" aria-hidden="true">
+        <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner br" aria-hidden="true">
 
-      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
-        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
-        <span class="brand-stack">
-          <span class="brand-title">Z O E</span>
-          <span class="brand-sub">NUCLIDE &middot; ABLATION</span>
-        </span>
-      </a>
-
-      <div class="nav-wing nav-right">
-        <nav class="nav-right-links" aria-label="Primary sections right">
-          <a href="../vault/index.html">Vault</a>
-          <a href="../crypto-lab/index.html">Crypto Lab</a>
-          <a href="../audit/index.html">Audits</a>
-          <a href="../support/index.html">Support</a>
+        <nav class="folio-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Ablation Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Ablation Reverse Engineering</span>
         </nav>
-        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
-          <span id="themeToggleLabel">Velvet</span>
-        </button>
-        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
+
+        <div class="folio-subhead-row">
+          <div>
+            <p class="chapter-num">REVERSE ENGINEERING &middot; ZOE STABILITY &amp; SECURITY</p>
+            <strong>Ablation Perpetual ($500)</strong>
+          </div>
+          <div class="folio-subhead-actions">
+            <a href="#editions">$500 Pricing</a>
+            <a href="#buy">How to Buy</a>
+            <a href="#module-builder">Module Builder</a>
+            <a href="#dual-mode">Any LLM</a>
+            <a href="#accessibility">Accessibility</a>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Mobile Symmetrical Drawer -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="../index.html">Zoe Home</a>
-      <a href="../couture/index.html">Maison Zoe Couture</a>
-      <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-      <a href="../atelier/index.html">Da Vinci Atelier</a>
-      <a href="../body/index.html">Anatomia 4D</a>
-      <a href="../index.html#downloads">Downloads</a>
-      <a href="../research/index.html">Research &amp; Proofs</a>
-      <a href="../ablation/index.html" class="is-active" aria-current="page">Ablation</a>
-      <a href="../morphogenesis/index.html">4D CAD Morphogenesis</a>
-      <a href="../cephalopod/index.html">9-Brain Cephalopod</a>
-      <a href="../sisters/index.html">9 Sisters Atelier</a>
-      <a href="../vault/index.html">Zero-Knowledge Vault</a>
-      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
-      <a href="../audit/index.html">72h Audits &amp; CLI</a>
-      <a href="../support/index.html">Collaboration &amp; Citation</a>
-      <a href="#dual-mode">Jump: Dual-Mode Explorer</a>
-      <a href="#isas">Jump: 37-ISA Matrix</a>
-      <a href="#screenshots">Jump: Live Captures</a>
-      <a href="#licensing">Jump: Open Suite</a>
-    </nav>
-  </header>
-
-  <main id="main">
-    <!-- FRONTISPIECE HERO: SYMMETRICAL ILLUMINATED ARCH SHOWCASE -->
     <section id="top" class="folio-hero">
       <div class="container">
-        <div class="folio-plate">
-          <span class="corner-diamond tl" aria-hidden="true"></span>
-          <span class="corner-diamond tr" aria-hidden="true"></span>
-          <span class="corner-diamond bl" aria-hidden="true"></span>
-          <span class="corner-diamond br" aria-hidden="true"></span>
+        <div class="folio-plate folio-corners">
+          <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner tl" aria-hidden="true">
+          <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner tr" aria-hidden="true">
+          <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner bl" aria-hidden="true">
+          <img src="../assets/floral-corner.svg" alt="" width="54" height="54" class="floral-corner br" aria-hidden="true">
 
           <div class="running-folio-top">
-            <span>BUILT FROM SCRATCH</span>
+            <span>REVERSE ENGINEERING</span>
             <span class="folio-sep" aria-hidden="true">&diams;</span>
-            <span>ABLATION x ZOE v2.96.0</span>
+            <span>ZOE SAFETY NET</span>
             <span class="folio-sep" aria-hidden="true">&diams;</span>
-            <span>37 ISAS</span>
+            <span>$500 PERPETUAL</span>
           </div>
 
-          <!-- 3-COLUMN SYMMETRICAL TRIPTYCH AROUND LIVE GEM LAB GUI STAGE -->
           <div class="hero-triptych ablation-triptych">
-            <aside class="triptych-wing wing-left" aria-label="Core Engine, Dual-Mode, and Standards Highlights">
+            <aside class="triptych-wing wing-left" aria-label="Engine Highlights">
               <div class="engraving-lines" aria-hidden="true"></div>
               <div class="wing-item">
                 <span class="wing-kicker">ENGINE</span>
-                <strong>37 ISAs &amp; Runtimes</strong>
-                <small>Pure Python 3.10+</small>
+                <strong>37+ ISAs &amp; Runtimes</strong>
+                <small>CPUs, ECUs, DEX &amp; BEAM</small>
               </div>
               <div class="wing-rule" aria-hidden="true"></div>
               <div class="wing-item">
-                <span class="wing-kicker">DUAL-MODE</span>
-                <strong>Your Own Agent or Zoe</strong>
-                <small>0-Token or BYO CLI / MCP</small>
+                <span class="wing-kicker">AUTHORING</span>
+                <strong>Live Module Builder</strong>
+                <small>Create &amp; Validate During RE</small>
               </div>
               <div class="wing-rule" aria-hidden="true"></div>
               <div class="wing-item">
-                <span class="wing-kicker">STANDARDS</span>
-                <strong>ISO 26262 TCL3</strong>
-                <small>85% Gate &middot; 21 Specs</small>
+                <span class="wing-kicker">ZOE SAFETY NET</span>
+                <strong>Stability &amp; Security</strong>
+                <small>DLP, Firewall &amp; SHA-384</small>
               </div>
             </aside>
 
-            <!-- CENTERPIECE: ILLUMINATED GEM LAB DESKTOP SCREENSHOT FRAME -->
             <figure class="ablation-center-frame">
               <div class="ablation-gold-bezel">
                 <div class="ablation-frame-bar">
                   <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="ablation-frame-label">GEM-LAB GTK3 WORKBENCH</span>
-                  <span class="ablation-frame-tag">v2.96.0</span>
+                  <span class="ablation-frame-label">GEM SPATIAL IR &amp; ZOE SAFETY NET</span>
+                  <span class="ablation-frame-tag">$500</span>
                 </div>
-                <button type="button" id="heroPreviewBtn" class="ablation-hero-img-btn" aria-label="Inspect full-resolution GEM Lab Desktop GUI screenshot">
+                <button type="button" id="heroPreviewBtn" class="ablation-hero-img-btn" aria-label="Inspect full-resolution GEM Spatial IR topology plate">
                   <img
-                    src="../assets/ablation/ablation-gem-lab-gui.png"
-                    alt="Live GTK3 GEM Lab desktop workbench showing investigation tree, Spatial IR canvas, and embedded terminal"
+                    src="../assets/plates/zoe-network-topologies.svg"
+                    alt="Engraved vector topology plate depicting GEM Spatial IR, Zoe safety boundary, and SHA-384 pipeline"
                     class="ablation-hero-img"
-                    width="1440"
-                    height="900"
+                    width="1280"
+                    height="760"
                     loading="eager"
                   >
                 </button>
               </div>
               <figcaption class="ablation-hero-caption">
-                <button type="button" id="heroZoomChip" class="chime-chip" aria-label="Open full-resolution screenshot lightbox">
-                  <span>&#128269;</span>
-                  <span>Inspect Live GEM Lab (1440&times;900)</span>
+                <button type="button" id="heroZoomChip" class="chime-chip" aria-label="Open full-resolution vector plate lightbox">
+                  <span>Inspect Topology Plate</span>
                 </button>
               </figcaption>
             </figure>
 
-            <aside class="triptych-wing wing-right" aria-label="GEM Workbench, Kevlar Firewall, and Verified Corpus Highlights">
+            <aside class="triptych-wing wing-right" aria-label="Model &amp; Accessibility Highlights">
               <div class="engraving-lines" aria-hidden="true"></div>
               <div class="wing-item">
-                <span class="wing-kicker">WORKBENCH</span>
-                <strong>Spatial IR &amp; VDI</strong>
-                <small>GTK3 / VTE + Tk</small>
+                <span class="wing-kicker">ANY MODEL</span>
+                <strong>BYO LLM &amp; Own-Risk Agent</strong>
+                <small>Local, Cloud or CLI Agent</small>
               </div>
               <div class="wing-rule" aria-hidden="true"></div>
               <div class="wing-item">
-                <span class="wing-kicker">SECURITY</span>
-                <strong>Kevlar MCP CDR</strong>
-                <small>149/149 &middot; 26/26 PASS</small>
+                <span class="wing-kicker">AUTOMATION</span>
+                <strong>Ablation Headless</strong>
+                <small>CI/CD &amp; SARIF 2.1.0</small>
               </div>
               <div class="wing-rule" aria-hidden="true"></div>
               <div class="wing-item">
-                <span class="wing-kicker">CORPUS</span>
-                <strong>2,999 Pytest Tests</strong>
-                <small>48/48 Integ &middot; 93/93 TCL3</small>
+                <span class="wing-kicker">ACCESSIBILITY</span>
+                <strong>Full UI &amp; CLI Support</strong>
+                <small>WCAG AA/AAA &amp; --accessible</small>
               </div>
             </aside>
           </div>
 
-          <!-- CENTERED FINE-PRESS TITLE BLOCK -->
           <div class="hero-title-block">
+            <div class="hero-emblem-badge">
+              <img src="../assets/zoe-gem.svg" alt="Ablation ruby diamond with mint sprout emblem" width="28" height="28">
+              <span>ABLATION x ZOE</span>
+            </div>
             <h1 class="roman-title">Ablation</h1>
             <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-            <p class="hero-poetic">Defensive Reverse Engineering &amp; Spatial IR</p>
+            <p class="hero-poetic">Reverse Engineering with Zoe Stability &amp; Security</p>
             <p class="hero-manifesto">
-              From-scratch Python auditing across 37 targets. Run offline with <strong>Zoe (Creative Intelligence, 0 tokens)</strong> or <strong>your own frontier agent</strong>.
+              One flat $500 perpetual purchase for everyone including teams: 37+ ISAs, live custom module builder, bring any LLM, full UI/CLI accessibility, and Zoe's safety net.
             </p>
 
             <div class="hero-cta-sym">
-              <a class="btn btn-ruby btn-lg" href="../partner/index.html#ablation-cbsi-bench">Ablation x CellGemma (Theorem 18)</a>
-              <a class="btn btn-folio btn-lg" href="#dual-mode">Dual-Mode</a>
-              <a class="btn btn-folio btn-lg" href="#screenshots">Captures</a>
-              <a class="btn btn-teal-folio btn-lg" href="../index.html">Zoe Home</a>
+              <a class="btn btn-ruby btn-lg" href="#buy">Buy Ablation ($500)</a>
+              <a class="btn btn-folio btn-lg" href="#dual-mode">9 Execution Modes</a>
+              <a class="btn btn-teal-folio btn-lg" href="#module-builder">Module Builder</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER I: ARCHITECTURE, SPATIAL IR & ZOE CREATIVE INTELLIGENCE -->
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-lyre-scroll.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
     <section id="overview" class="section section-vellum-alt">
       <div class="container">
         <header class="chapter-head">
@@ -199,36 +170,35 @@
           <article class="pipeline-card">
             <span class="pipe-step">01</span>
             <h3>BinaryContext</h3>
-            <p>SHA-256 summary, <code>CFGBuilder</code>, <code>SSA</code>.</p>
+            <p>SHA-256 summary, CFG, and SSA lifting.</p>
           </article>
 
           <article class="pipeline-card">
             <span class="pipe-step">02</span>
-            <h3>Taint</h3>
-            <p>CFG taint, crypto, <code>FuncIDDB</code>.</p>
+            <h3>Taint &amp; Modules</h3>
+            <p>CFG taint, crypto scan, and custom modules.</p>
           </article>
 
           <article class="pipeline-card">
             <span class="pipe-step">03</span>
-            <h3>Zoe / BYO</h3>
-            <p>0-token <code>zoe-eliza</code> or BYO.</p>
+            <h3>Zoe Safety Net</h3>
+            <p>Local triage or BYO LLM at your own risk.</p>
           </article>
 
           <article class="pipeline-card">
             <span class="pipe-step">04</span>
             <h3>GEM IR</h3>
-            <p>GTK3 + VTE, <code>.gem</code> VDI.</p>
+            <p>Accessible GTK3/Tk UI and VDI replay.</p>
           </article>
 
           <article class="pipeline-card">
             <span class="pipe-step">05</span>
-            <h3>SARIF</h3>
-            <p><code>SARIF 2.1.0</code>, YARA, FORGE.</p>
+            <h3>SARIF &amp; Merkle</h3>
+            <p>SARIF 2.1.0, YARA, and SHA-384 receipts.</p>
           </article>
         </div>
 
-        <!-- Dedicated Zoe Creative Intelligence Integration Callout -->
-        <aside class="zoe-ci-callout" aria-label="Zoe Creative Intelligence Integration">
+        <aside class="zoe-ci-callout" aria-label="Zoe Safety Net and Own-Agent Boundary">
           <div class="zoe-ci-avatar-wrap">
             <img
               src="../assets/zoe-official-avatar-512.png"
@@ -240,40 +210,43 @@
             >
           </div>
           <div class="zoe-ci-body">
-            <span class="cap-kicker">CREATIVE INTELLIGENCE</span>
-            <h3>Your Own Frontier Agent or Zoe</h3>
+            <span class="cap-kicker">ZOE STABILITY &amp; SECURITY SAFETY NET</span>
+            <h3>Bring Any LLM or Use Your Own Agent at Your Own Risk</h3>
             <p>
-              <strong>Zoe</strong> triages offline (<code>zoe-auto</code>, <code>zoe-eliza</code>, <code>zoe-local</code>)
-              and abstains honestly, or attach <strong>your own frontier agent</strong> via keys, CLI, or MCP.
+              Run local Zoe offline triage, attach any LLM model (<code>--model</code> and <code>--base-url</code>), or wire an external CLI agent at your own risk while Ablation supplies the reverse-engineering engine and Zoe's agentic safety net.
             </p>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- CHAPTER II: INTERACTIVE DUAL-MODE EXPLORER -->
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-butterfly-palmette.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
     <section id="dual-mode" class="section section-vellum">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">CHAPTER II &middot; DUAL-MODE</p>
-          <h2>8 Execution Modes</h2>
+          <p class="chapter-num">CHAPTER II &middot; MODEL &amp; AGENT ROUTING</p>
+          <h2>9 Execution Modes (Bring Any LLM)</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
         </header>
 
         <div class="book-spread">
           <div class="spread-page spread-left">
-            <div class="mode-group-label">Zoe Zero-Cloud (0 Cloud)</div>
-            <div id="ablationModeTabsFree" class="mode-tab-list" role="tablist" aria-label="Zoe Zero-Cloud Execution Modes"></div>
+            <div class="mode-group-label">Zoe Offline Safety Default</div>
+            <div id="ablationModeTabsFree" class="mode-tab-list" role="tablist" aria-label="Zoe Offline Safety Execution Modes"></div>
 
-            <div class="mode-group-label">Bring Your Own Agent</div>
-            <div id="ablationModeTabsByo" class="mode-tab-list" role="tablist" aria-label="Bring-Your-Own-Agent Execution Modes"></div>
+            <div class="mode-group-label">BYO Any LLM &amp; External Agent</div>
+            <div id="ablationModeTabsByo" class="mode-tab-list" role="tablist" aria-label="BYO LLM and Agent Execution Modes"></div>
 
             <div class="quickstart-box">
               <div class="qs-head">CLI Entrypoints</div>
               <div class="qs-pills">
-                <code>ablation zoe --binary fw.bin --mode zoe-auto</code>
-                <code>ablation doctor --json</code>
-                <code>ablation gui target.elf</code>
+                <code>ablation gui firmware.bin</code>
+                <code>ablation module create my_scan --binary fw.bin</code>
+                <code>ablation safety --json</code>
+                <code>ablation tiers</code>
               </div>
             </div>
           </div>
@@ -284,28 +257,28 @@
             <div class="velvet-terminal">
               <div class="term-chrome">
                 <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                <span class="term-title" id="modeTermBar">ABLATION v2.96.0 &middot; ZOE ZERO-CLOUD</span>
-                <span class="term-badge" id="modeBadge">0 CLOUD TOKENS</span>
+                <span class="term-title" id="modeTermBar">ABLATION &middot; ZOE SAFETY DEFAULT</span>
+                <span class="term-badge" id="modeBadge">ZOE DEFAULT</span>
               </div>
               <div class="term-content">
-                <h3 id="modeTitle">Zoe Zero-Cloud Auto Mode (Offline-First)</h3>
+                <h3 id="modeTitle">Zoe Offline Auto Mode (Default Safety Net)</h3>
                 <div class="code-copy-block term-cmd-wrap">
-                  <pre><span class="term-prompt">$ </span><code id="modeCmd">ablation zoe --binary firmware.bin --va 0x4012a0 --mode zoe-auto</code></pre>
+                  <pre><span class="term-prompt">$ </span><code id="modeCmd">ablation gui firmware.bin</code></pre>
                   <button type="button" class="copy-btn" data-copy-target="modeCmd">Copy</button>
                 </div>
 
                 <div class="term-specs">
                   <div class="spec-row">
                     <span>Provider</span>
-                    <strong id="modeProvider">Zoe Zero-Cloud Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)</strong>
+                    <strong id="modeProvider">Zoe Safety Net (local Qwen2.5 + Gear-1 ELIZA fallback)</strong>
                   </div>
                   <div class="spec-row">
-                    <span>Billing</span>
-                    <strong id="modeTokens">0 cloud tokens (100% local execution)</strong>
+                    <span>Execution</span>
+                    <strong id="modeTokens">Local offline by default</strong>
                   </div>
                   <div class="spec-row">
                     <span>Safety Gate</span>
-                    <strong id="modeGate">Zoe Calibrated Abstention Gate | Ambiguous =&gt; deliberate or abstain</strong>
+                    <strong id="modeGate">ZoeSafetyNet DLP + Autonomy A(S) + A_tau(p)</strong>
                   </div>
                 </div>
 
@@ -317,34 +290,45 @@
       </div>
     </section>
 
-    <!-- CHAPTER III: 37-ISA & TARGET MATRIX -->
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-amphora-shamrock.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
     <section id="isas" class="section section-vellum-alt">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">CHAPTER III &middot; 37 ISAS</p>
+          <p class="chapter-num">CHAPTER III &middot; 37 TARGETS</p>
           <h2>CPUs, ECUs, Silicon &amp; VMs</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
         </header>
 
-        <div id="isaFilterBar" class="filter-pills centered-pills" role="tablist" aria-label="Filter ISA and Target Categories">
-          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-isa-filter="all">All (37)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="native">CPUs (21)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="automotive">ECUs (6)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="fpga">FPGA (2)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="vm">VMs (8)</button>
-        </div>
+        <details class="folio-details" open>
+          <summary>Browse All 37 Supported CPUs, ECUs, FPGAs &amp; VMs</summary>
+          <div>
+            <div id="isaFilterBar" class="filter-pills centered-pills" role="tablist" aria-label="Filter ISA and Target Categories">
+              <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-isa-filter="all">All (37)</button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="native">CPUs (21)</button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="automotive">ECUs (6)</button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="fpga">FPGA (2)</button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="vm">VMs (8)</button>
+            </div>
 
-        <div id="isaCountStatus" class="isa-status-note" aria-live="polite">37 of 37 targets</div>
-        <div id="isaMatrixGrid" class="isa-grid"></div>
+            <div id="isaCountStatus" class="isa-status-note" aria-live="polite">37 of 37 targets</div>
+            <div id="isaMatrixGrid" class="isa-grid"></div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- CHAPTER IV: REAL GEM LAB, SPATIAL IR & CLI SCREENSHOTS -->
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-vine-cartouche.svg" alt="" width="640" height="64" decoding="async">
+    </div>
+
     <section id="screenshots" class="section section-vellum">
       <div class="container">
         <header class="chapter-head">
           <p class="chapter-num">CHAPTER IV &middot; WORKBENCH PLATES</p>
-          <h2>Live GEM Lab &amp; CLI Captures</h2>
+          <h2>Spatial IR &amp; Crest Vector Plates</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
         </header>
 
@@ -352,44 +336,42 @@
       </div>
     </section>
 
-    <!-- CHAPTER V: SECURITY, FORENSICS & UNIFIED DEFENSE -->
     <section id="security" class="section section-vellum-alt">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">CHAPTER V &middot; SECURITY</p>
-          <h2>Kevlar, Defense (:8778) &amp; Forensics</h2>
+          <p class="chapter-num">CHAPTER V &middot; SAFETY, MODULES &amp; ACCESSIBILITY</p>
+          <h2>Zoe Safety Net, Custom Modules &amp; Accessibility</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
         </header>
 
         <div class="capability-grid ablation-security-grid">
           <article class="cap-card">
-            <span class="cap-kicker">MIT &middot; 149/149 PASS</span>
-            <h4>Kevlar MCP Firewall</h4>
-            <p>Fail-closed CDR proxy: allowlists, SHA-256 pinning, DLP, JSONL.</p>
+            <span class="cap-kicker">ZOE SAFETY NET &middot; ABLATION SAFETY</span>
+            <h3>Zoe Stability &amp; Security Firewall</h3>
+            <p>Computes <code>a_tau_breadth</code>, <code>k_phi_integral</code>, and <code>a_s_autonomy</code>, runs DLP secret redaction before NFKD prompt-injection gating, enforces <code>external_actions=0</code>, and emits 96-hex SHA-384 Merkle receipts.</p>
+          </article>
+
+          <article id="module-builder" class="cap-card">
+            <span class="cap-kicker">LIVE CUSTOM MODULE BUILDER</span>
+            <h3>Build Modules While Reverse Engineering</h3>
+            <p>Scaffold scanners, parsers, and taint analyzers via <code>ablation module create</code> or GEM Lab UI, backed by fail-closed AST static validation and SHA-256 registry pinning.</p>
           </article>
 
           <article class="cap-card">
-            <span class="cap-kicker">127.0.0.1:8778 &middot; 26/26 PASS</span>
-            <h4>Unified Defense</h4>
-            <p>10 modules (<code>10/10</code> service, <code>16/16</code> workbench), <code>defensive_only=True</code>.</p>
+            <span class="cap-kicker">127.0.0.1:8778 &middot; LOOPBACK DEFENSE</span>
+            <h3>Unified Defense &amp; Cerotto Forensics</h3>
+            <p>Strictly defensive local loopback scanner, SARIF 2.1.0 telemetry, C11 forensic timelines, and <code>shell=False</code> execution boundaries.</p>
           </article>
 
-          <article class="cap-card">
-            <span class="cap-kicker">STATIC AUDITORS</span>
-            <h4>MCP &amp; Extension Scanners</h4>
-            <p>Tool taint, authority escalation, observability, extension audits.</p>
-          </article>
-
-          <article class="cap-card">
-            <span class="cap-kicker">PROPRIETARY ADD-ON</span>
-            <h4>Cerotto v0.6.0</h4>
-            <p>C11 + SQLite + Sleuth Kit / E01 case workbench.</p>
+          <article id="accessibility" class="cap-card">
+            <span class="cap-kicker">WCAG AA/AAA &middot; CLI &amp; UI</span>
+            <h3>Full Accessibility for Disabilities</h3>
+            <p>Supports <code>--accessible</code>, <code>--no-color</code>, <code>NO_COLOR</code>, <code>--json</code>, screen-reader labels, high-contrast palettes, font scaling, reduced motion, and full keyboard navigation.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER VI: VERIFIED TEST SUITES & STANDARDS COMPLIANCE -->
     <section id="verification" class="section section-vellum">
       <div class="container">
         <header class="chapter-head">
@@ -398,133 +380,171 @@
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
         </header>
 
-        <div class="velvet-plate verification-plate">
-          <div class="verif-head">
-            <div>
-              <span class="pill-emerald">DIRECTLY EXECUTED</span>
-              <h3>Verification Matrix (v2.96.0)</h3>
+        <details class="folio-details">
+          <summary>Inspect Verification Matrix &amp; Standards (2,999 Pytest &middot; TCL3)</summary>
+          <div class="velvet-plate verification-plate">
+            <div class="verif-head">
+              <div>
+                <span class="pill-emerald">DIRECTLY EXECUTED</span>
+                <h3>Verification Matrix</h3>
+              </div>
+              <span class="verif-py">Python 3.10+ &middot; 3.14.4</span>
             </div>
-            <span class="verif-py">Python 3.10+ &middot; 3.14.4</span>
-          </div>
 
-          <div class="verif-kpi-grid">
-            <div class="verif-kpi">
-              <span class="verif-label">Pytest Corpus</span>
-              <strong class="verif-num">2,999</strong>
-              <small>Static &amp; taint suites</small>
+            <div class="verif-kpi-grid">
+              <div class="verif-kpi">
+                <span class="verif-label">Pytest Corpus</span>
+                <strong class="verif-num">2,999</strong>
+                <small>Static &amp; taint suites</small>
+              </div>
+              <div class="verif-kpi">
+                <span class="verif-label">Super-RE &amp; Stem</span>
+                <strong class="verif-num">65 / 65</strong>
+                <small>58 subtests + Amazon &amp; CellGemma</small>
+              </div>
+              <div class="verif-kpi">
+                <span class="verif-label">ISO 26262 TCL3</span>
+                <strong class="verif-num">93 / 93</strong>
+                <small>6 engines &middot; 85% gate</small>
+              </div>
+              <div class="verif-kpi">
+                <span class="verif-label">Conformance &amp; APK</span>
+                <strong class="verif-num">120 PASS</strong>
+                <small>ABI &amp; DEX/JNI (2 skip)</small>
+              </div>
+              <div class="verif-kpi">
+                <span class="verif-label">GEM &amp; Spatial IR</span>
+                <strong class="verif-num">13/13 + 35/35</strong>
+                <small>58 subtests + Xephyr</small>
+              </div>
+              <div class="verif-kpi">
+                <span class="verif-label">Zoe Safety &amp; Defense</span>
+                <strong class="verif-num">26/26 PASS</strong>
+                <small>DLP, Merkle &amp; service gates</small>
+              </div>
             </div>
-            <div class="verif-kpi">
-              <span class="verif-label">Stem &amp; Integration</span>
-              <strong class="verif-num">48 / 48</strong>
-              <small>29+8+2+9 suite pass</small>
-            </div>
-            <div class="verif-kpi">
-              <span class="verif-label">ISO 26262 TCL3</span>
-              <strong class="verif-num">93 / 93</strong>
-              <small>6 engines &middot; 85% gate</small>
-            </div>
-            <div class="verif-kpi">
-              <span class="verif-label">Conformance &amp; APK</span>
-              <strong class="verif-num">120 PASS</strong>
-              <small>MCP &amp; DEX/JNI (2 skip)</small>
-            </div>
-            <div class="verif-kpi">
-              <span class="verif-label">GEM &amp; Spatial IR</span>
-              <strong class="verif-num">13/13 + 35/35</strong>
-              <small>58 subtests + 1/1 Xephyr</small>
-            </div>
-            <div class="verif-kpi">
-              <span class="verif-label">Kevlar &amp; Defense</span>
-              <strong class="verif-num">149/149 + 26/26</strong>
-              <small>CDR + 10/10 + 16/16</small>
-            </div>
-          </div>
 
-          <div class="standards-strip" aria-label="Standards and Compliance Frameworks">
-            <article class="std-card">
-              <span class="cap-kicker">AUTOMOTIVE</span>
-              <h4>ISO 26262 TCL3</h4>
-              <p>85% gate + <code>21</code> specs (<code>16</code> taint, <code>5</code> analyzer).</p>
-            </article>
-            <article class="std-card">
-              <span class="cap-kicker">SUPPLY CHAIN</span>
-              <h4>NIST SP 800-218</h4>
-              <p>SHA-256 cache, SARIF 2.1.0, isolated GPL.</p>
-            </article>
-            <article class="std-card">
-              <span class="cap-kicker">DEFENSE</span>
-              <h4>CISA &amp; MIL-HDBK-115C</h4>
-              <p>Loopback URLs, <code>shell=False</code>, VDI replay.</p>
-            </article>
+            <div class="standards-strip" aria-label="Standards and Compliance Frameworks">
+              <article class="std-card">
+                <span class="cap-kicker">AUTOMOTIVE</span>
+                <h3>ISO 26262 TCL3</h3>
+                <p>85% gate with 21 formal specs.</p>
+              </article>
+              <article class="std-card">
+                <span class="cap-kicker">SUPPLY CHAIN</span>
+                <h3>NIST SP 800-218</h3>
+                <p>SHA-256 cache and SARIF 2.1.0 output.</p>
+              </article>
+              <article class="std-card">
+                <span class="cap-kicker">DEFENSE</span>
+                <h3>CISA &amp; MIL-HDBK-115C</h3>
+                <p>Loopback URLs and <code>shell=False</code> execution.</p>
+              </article>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
-    <!-- CHAPTER VII: OPEN RESEARCH SUITE & CONSTITUTIONAL COLOPHON -->
-    <section id="licensing" class="section section-vellum-alt">
+    <section id="editions" class="section section-vellum-alt">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">CHAPTER VII &middot; OPEN RESEARCH RELEASE</p>
-          <h2>Open Research Access &amp; Voluntary Collaboration</h2>
+          <p class="chapter-num">CHAPTER VII &middot; FLAT PERPETUAL PRICING</p>
+          <h2>$500 One-Time Purchase. Keep Forever.</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
         </header>
 
-        <div id="ablationTiersGrid" class="tiers-grid tiers-3"></div>
+        <div id="ablationTiersGrid" class="tiers-grid tiers-single"></div>
 
-        <p class="license-footnote" role="note">
-          <strong>*Scope:</strong> Covers original <code>ablation</code> code; upstream <code>gem-lab</code> and <code>unicorn</code> remain separate; <code>Cerotto</code> is proprietary.
-        </p>
+        <div id="buy" class="ablation-buy-plate" aria-labelledby="ablationBuyHeading">
+          <p class="chapter-num">STATIC PURCHASE INSTRUCTIONS</p>
+          <h3 id="ablationBuyHeading">How to Buy Ablation ($500)</h3>
+          <p class="tier-cadence">Everyone including teams &middot; Keep forever &middot; Updates included when released &middot; Zero free tier &middot; Zero monthly subscriptions.</p>
 
-        <!-- Compact 8-Invariant Constitutional Colophon -->
-        <div id="constitution" class="colophon-compact ablation-colophon">
-          <p class="chapter-num">CONSTITUTIONAL INVARIANTS</p>
-          <div class="invariant-chips centered-chips">
-            <code>advisory_only = True</code>
-            <code>clinical_action_authorized = False</code>
-            <code>cure_claim = False</code>
-            <code>wet_lab_validation_required = True</code>
-            <code>sentience_claimed = False</code>
-            <code>zoe_clone_claimed = False</code>
-            <code>l5_agi_qualified = False</code>
-            <code>external_actions = 0</code>
+          <div class="ablation-buy-steps">
+            <div class="ablation-buy-step">
+              <strong>1. Place Order Request</strong>
+              <p>Use the direct order email link below with your individual or team license details for the flat <code>$500</code> perpetual purchase.</p>
+            </div>
+            <div class="ablation-buy-step">
+              <strong>2. Receive Offline Release</strong>
+              <p>Receive the complete Ablation distribution, perpetual license receipt, and SHA-256 / SHA-384 verification manifest.</p>
+            </div>
+            <div class="ablation-buy-step">
+              <strong>3. Verify Locally</strong>
+              <p>Execute <code>ablation tiers &amp;&amp; ablation safety --json</code> locally to verify license metadata and Zoe safety telemetry.</p>
+            </div>
           </div>
-          <p class="colophon-compact-note">
-            Authorized defensive auditing only. Strict CSP, zero CDNs.
-          </p>
+
+          <div class="ablation-buy-actions">
+            <a
+              id="buyOrderLink"
+              class="btn btn-ruby btn-lg"
+              href="mailto:orders@nuclide-research.com?subject=Ablation%20%24500%20License%20Order"
+              data-checkout-url="https://nuclide-research.com/#buy"
+            >Order Ablation ($500)</a>
+            <a class="btn btn-folio btn-lg" href="../index.html#zoe-frontier">Inspect Zoe Safety Net</a>
+          </div>
         </div>
+
+        <div id="amazon" class="capability-grid ablation-security-grid">
+          <article class="cap-card">
+            <span class="cap-kicker">1.1T MOE &middot; 1M CONTEXT</span>
+            <h3>Amazon-FMR/Ergo &amp; Any LLM</h3>
+            <p>Use Bedrock Zero-Data-Retention, air-gapped vLLM/SGLang, or any arbitrary <code>--model</code> and <code>--base-url</code> behind Zoe DLP redaction.</p>
+          </article>
+          <article class="cap-card">
+            <span class="cap-kicker">AWS BEDROCK CONVERSE</span>
+            <h3>Amazon Nova &amp; Titan</h3>
+            <p>Nova Premier, Pro, Lite, Micro &amp; Titan Text Premier routed through Zoe's outbound secret-egress firewall.</p>
+          </article>
+          <article id="headless" class="cap-card">
+            <span class="cap-kicker">CI/CD &amp; FLEETS</span>
+            <h3>Ablation Headless CLI</h3>
+            <p><code>ablation headless *.elf --sarif batch.sarif</code> + <code>HeadlessEngine</code> Python API included in the $500 perpetual license.</p>
+          </article>
+          <article class="cap-card">
+            <span class="cap-kicker">THEOREM 18 ENGINE</span>
+            <h3>CellGemma Super-RE</h3>
+            <p><code>ablation super-re fw.bin</code> for boilerplate subtraction, CFG dominators &amp; Edmonds-Karp min-cut.</p>
+          </article>
+        </div>
+
+        <details class="folio-details">
+          <summary>Licensing Guarantee &amp; Formal Paper Citation Note</summary>
+          <div>
+            <p class="license-footnote">
+              Single flat $500 one-time perpetual purchase for everyone including teams. Keep forever with updates included when released. Zero free tier and zero monthly subscriptions. Formal equations cited in this platform (Autonomy Equation A(S) and Theorem 18) are authored by Nicholas Michael Kloster.
+            </p>
+          </div>
+        </details>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-sym">
-      <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="34" height="34" class="footer-gem">
-      <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
+      <img src="../assets/zoe-gem.svg" alt="Ablation ruby diamond with mint sprout emblem" width="34" height="34" class="footer-gem">
+      <strong class="footer-title">ABLATION &middot; ZOE STABILITY &amp; SECURITY &middot; NUCLIDE RESEARCH</strong>
       <div class="footer-links">
-        <a href="../index.html">Zoe Home</a>
-        <a href="../couture/index.html">Maison Zoe Couture</a>
-        <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
-        <a href="../atelier/index.html">Da Vinci Atelier</a>
-        <a href="../body/index.html">Anatomia 4D v4</a>
-        <a href="../index.html#downloads">Downloads</a>
-        <a href="../research/index.html">Research Index</a>
-        <a href="../ablation/index.html">Ablation</a>
-        <a href="../morphogenesis/index.html">4D CAD</a>
-        <a href="../cephalopod/index.html">9-Brain Body</a>
+        <a href="../index.html">Ablation Home</a>
+        <a href="#editions">$500 Perpetual License</a>
+        <a href="#buy">How to Buy</a>
+        <a href="../index.html#zoe-frontier">Zoe Safety Net</a>
+        <a href="../talk/index.html">Zoe Studio</a>
+        <a href="../systems/index.html">Zoe-GEM OS</a>
         <a href="../sisters/index.html">9 Sisters</a>
-        <a href="../vault/index.html">Vault</a>
+        <a href="../partner/index.html">21 Theorems</a>
+        <a href="../research/index.html">17 Proof Contracts</a>
         <a href="../crypto-lab/index.html">Crypto Lab</a>
         <a href="../audit/index.html">72h Audits</a>
+        <a href="../vault/index.html">Vault</a>
         <a href="../support/index.html">Support</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Repo</a>
       </div>
-      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Defensive security &amp; computational research only.</div>
+      <div class="footer-note"><code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code></div>
     </div>
   </footer>
 
-  <!-- Full-Resolution Screenshot Lightbox -->
   <div id="plateLightbox" class="plate-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
     <div class="lightbox-dialog">
       <div class="lightbox-bar">
@@ -532,15 +552,15 @@
         <button type="button" id="lightboxClose" class="btn btn-folio btn-sm" aria-label="Close preview">Close (Esc)</button>
       </div>
       <div class="lightbox-body">
-        <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1440" height="900" decoding="async" class="lightbox-img">
-        <h3 id="lightboxTitle"></h3>
+        <img id="lightboxImg" src="../assets/plates/zoe-network-topologies.svg" alt="Spatial IR vector plate preview" width="1280" height="760" decoding="async" class="lightbox-img">
+        <h3 id="lightboxTitle">Spatial IR Vector Plate</h3>
         <p id="lightboxCaption"></p>
-        <a id="lightboxLink" class="card-link" href="#screenshots">Back to Gallery &rarr;</a>
+        <a id="lightboxLink" class="card-link" href="#screenshots">Back to Vector Plates &rarr;</a>
       </div>
     </div>
   </div>
 
-  <script src="./ablation.js" defer></script>
-  <script src="../split-system.js" defer></script>
+  <script src="./ablation.js?v=ab31" defer></script>
+  <script src="../split-system.js?v=ab31" defer></script>
 </body>
 </html>
