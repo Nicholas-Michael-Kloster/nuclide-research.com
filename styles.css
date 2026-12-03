@@ -2529,3 +2529,165 @@ body[data-theme="nocturnal"] .folio-select {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   CARBON FLAGSHIP CRAFT LAYER: TABULAR NUMERALS, MICRO-ELEVATION & SUITE BAR
+   ========================================================================== */
+.verif-num,
+.kpi-value,
+.tier-price,
+.shop-price,
+.couture-price-val,
+.cart-badge,
+.folio-count-badge,
+.folio-table td,
+.sc-table td,
+.telemetry-ribbon strong,
+.eq-math {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-lead code,
+.chapter-intro code,
+.section-intro code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.86em;
+  background: color-mix(in srgb, var(--bg-card) 72%, transparent);
+  border: 1px solid var(--rule);
+  color: var(--teal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overview-card,
+  .cap-card,
+  .shop-card,
+  .edition-card,
+  .audit-card,
+  .research-card,
+  .tier-card,
+  .vault-cli-card {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.22s ease,
+                box-shadow 0.22s ease;
+  }
+  .overview-card:hover,
+  .cap-card:hover,
+  .shop-card:hover,
+  .edition-card:hover,
+  .audit-card:hover,
+  .research-card:hover,
+  .tier-card:hover,
+  .vault-cli-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--gold) 62%, var(--rule));
+    box-shadow: 0 14px 34px rgba(17, 7, 14, 0.10);
+  }
+  body[data-theme="nocturnal"] .overview-card:hover,
+  body[data-theme="nocturnal"] .cap-card:hover,
+  body[data-theme="nocturnal"] .shop-card:hover,
+  body[data-theme="nocturnal"] .edition-card:hover,
+  body[data-theme="nocturnal"] .audit-card:hover,
+  body[data-theme="nocturnal"] .research-card:hover,
+  body[data-theme="nocturnal"] .tier-card:hover,
+  body[data-theme="nocturnal"] .vault-cli-card:hover {
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44);
+  }
+}
+
+/* Flagship Storefront Featured Triptych */
+.flagship-acquisitions-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.flagship-acq-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 22px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--gold) 48%, var(--rule));
+  background: linear-gradient(165deg, color-mix(in srgb, var(--bg-card) 94%, var(--gold) 6%), var(--bg-card));
+  box-shadow: 0 10px 28px rgba(17, 7, 14, 0.06);
+}
+.flagship-acq-top { margin-bottom: 14px; }
+.flagship-acq-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ruby);
+  margin-bottom: 6px;
+}
+.flagship-acq-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.28;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.flagship-acq-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.flagship-acq-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.flagship-acq-price {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 960px) {
+  .flagship-acquisitions-strip { grid-template-columns: 1fr; }
+}
+
+/* 6-Room Embodiment & Couture Suite Switcher */
+.atelier-suite-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--bg-card) 84%, transparent);
+}
+.atelier-suite-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-right: 6px;
+}
+.atelier-suite-ribbon a {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: all 0.16s ease;
+}
+.atelier-suite-ribbon a:hover,
+.atelier-suite-ribbon a.is-current {
+  border-color: var(--ruby);
+  color: var(--ruby);
+  background: var(--aura-tint);
+}

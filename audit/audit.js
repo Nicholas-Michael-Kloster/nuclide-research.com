@@ -7,7 +7,7 @@
   var AUDIT_TIERS = [
     {
       id: "free-open-core",
-      badge: "OPEN-CORE · GPL-3.0",
+      badge: "EVALUATION SANDBOX · GPL-3.0",
       name: "Browser Crypto Lab & Evaluation Sandbox",
       price: "Sandbox",
       cadence: "interactive browser evaluation",

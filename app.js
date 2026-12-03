@@ -2702,6 +2702,162 @@
           "cd /media/cowboy/research/zoe-monorepo/zoe-cephalopod-embodiment && /home/cowboy/security-tools/bin/pytest tests -v",
           "cd /media/cowboy/research/zoe-monorepo/zoe-cephalopod-embodiment && PYTHONPATH=src /home/cowboy/security-tools/bin/python3 -m zoe_cephalopod.cli verify --json"
         ]
+      },
+      {
+        "id": "6A",
+        "domain_key": "biomechanics",
+        "domain_label": "6. 3D/4D Anatomy & Titanium Robotics",
+        "title": "D'Manus-5 16-DoF Ti-6Al-4V Hand & 6-Fruit Gentleness Metrology",
+        "contract_id": "zoe-dmanus5-gentleness-metrology/v1",
+        "commit_sha": "4e8e9200",
+        "source_tag": "zoe-monorepo @ 4e8e9200",
+        "status": "VERIFIED · 29/29 PYTEST · 6/6 FRUITS",
+        "has_experimental_flags": true,
+        "non_clinical_guardrails": true,
+        "verified_claims": [
+          "22/22 watertight 2-manifold DMLS Ti-6Al-4V Grade 23 links (7,884 tris, 0 open/non-manifold edges, 942.17 g, 1.85 mm min wall, SF_bending=42.34, SF_bearing=3.113, SF_tendon=12.39).",
+          "6/6 zero-bruise botanical fruit harvests (mean G=0.8206 vs 0.0680 rigid 3F baseline; ripe_raspberry 7.22 kPa < 14.5 kPa limit vs 41.14 kPa bruised; SymPy nu_eff=-0.512185 < 0).",
+          "Single-Tool Torx T5 / M3 modular field swap verified at 42.0 s (< 60.0 s ceiling) with zero permanent adhesives."
+        ],
+        "negative_controls": [
+          "3/3 paired negative abstention controls PASS: NEG-01-MAGNETOMETER-FAULT -> SAFE_OPEN_HAND_HALT (1.0 ms), NEG-02-SLIP-INSTABILITY-ABSTAIN -> CONTROLLED_RELEASE_REGRASP_ABSTAIN (11.89 < 14.5 kPa), NEG-03-RIGID-CRUSH-OVERLOAD-ABORT -> TORQUE_LIMIT_ABORT."
+        ],
+        "boundaries": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false
+        },
+        "evidence_sha256": [
+          {
+            "label": "dmanus5-report.json SHA-256",
+            "digest": "cf897ef690459dfa0b035a5a06310b2ae6fce90f27984544a0b544080bce2854"
+          },
+          {
+            "label": "dmanus5_gentleness_matrix.svg SHA-256",
+            "digest": "a843f0fea5bf43b8bdd02247e5610e6ffd6b65c81f74291e01d8ac72a1c4c691"
+          }
+        ],
+        "verify_commands": [
+          "/home/cowboy/security-tools/bin/pytest -q /media/cowboy/research/zoe-monorepo/zoe-dmanus5/tests/test_dmanus5.py"
+        ]
+      },
+      {
+        "id": "6B",
+        "domain_key": "biomechanics",
+        "domain_label": "6. 3D/4D Anatomy & Titanium Robotics",
+        "title": "Da Vinci 4-Layer Ecorche-to-Drapery CGI Pipeline",
+        "contract_id": "zoe-atelier-cgi/v1",
+        "commit_sha": "7515f433",
+        "source_tag": "zoe-monorepo @ 7515f433",
+        "status": "VERIFIED · 76/76 PYTEST + 30/30 CHALLENGER",
+        "has_experimental_flags": true,
+        "non_clinical_guardrails": true,
+        "verified_claims": [
+          "154,230-triangle 4-layer pipeline: Layer 1 Osteology (70 watertight parts, 7.994 head-stature ratio), Layer 2 Ecorche (34 volume-conserved muscle bellies), Layer 3 Taubin Surface (117,560 tris, 1.462 mm min clearance), Layer 4 Verlet/PBD Drapery (2.157 mm clearance).",
+          "76/76 unit/integration pytest + 30/30 adversarial Challenger invariants PASS across vitruvian_neutral, contrapposto_flex, and dynamic_reach."
+        ],
+        "negative_controls": [
+          "Interpenetration & volume-drift challenger guards reject sub-millimeter cloth-to-skin collisions and non-manifold boundary leaks."
+        ],
+        "boundaries": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false
+        },
+        "evidence_sha256": [
+          {
+            "label": "atelier-report.json SHA-256",
+            "digest": "eb536f17788667ae1e584a79cd87386b89f3e8c5379b86851111c9cc9bd534b7"
+          },
+          {
+            "label": "atelier_bundle.json SHA-256",
+            "digest": "d5e4911ccd168cdf0f32eee48ce3100efa02fe453ef4d710777485739cb54d8b"
+          }
+        ],
+        "verify_commands": [
+          "/home/cowboy/security-tools/bin/pytest -q /media/cowboy/research/zoe-monorepo/zoe-atelier-cgi/tests"
+        ]
+      },
+      {
+        "id": "6C",
+        "domain_key": "biomechanics",
+        "domain_label": "6. 3D/4D Anatomy & Titanium Robotics",
+        "title": "Zoe Anatomia Vitruviana 4D v4 (153,676 Smooth Tris) & Mobile Presence",
+        "contract_id": "zoe-body-studio/v4",
+        "commit_sha": "d2541b2c",
+        "source_tag": "zoe-monorepo @ d2541b2c",
+        "status": "VERIFIED · 20/20 PYTEST + 193/193 JUNIT",
+        "has_experimental_flags": false,
+        "non_clinical_guardrails": true,
+        "verified_claims": [
+          "153,676 Loop-subdivided triangles across 10 anatomical meshes (107,024-tri body, Marschner/Chiang hair normal map, IOR=1.376 corneal parallax iris, 1024x1024 PCF shadow map, volume-conserved biceps ratio 1.0000).",
+          "13/13 studio pytest + 7/7 clean-room UE5/Blender pipeline pytest + 193/193 Android JUnit PASS with 15/15 SHA-256 Web/Android/Apple asset parity on Pixel 7."
+        ],
+        "negative_controls": [
+          "Malformed JSON/NaN/XSS bridge inputs to ZoeBodyBridge.setPresenceState clamped and rejected cleanly with 0 console errors; SafetyRest tilt-down dims PiP automatically."
+        ],
+        "boundaries": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false
+        },
+        "evidence_sha256": [
+          {
+            "label": "zoe_body_manifest.json (v4) SHA-256",
+            "digest": "ca48ef33191fb2b484e92995c4c20e6373ae7d8217db2df5fda42858c9929c38"
+          },
+          {
+            "label": "maison_zoe_printable_manifest.json SHA-256",
+            "digest": "9f0ed21cb692b09a88189057b6c40828b2cb0df38435ce8a26a908730361c26c"
+          }
+        ],
+        "verify_commands": [
+          "/home/cowboy/security-tools/bin/pytest -q /media/cowboy/research/zoe-monorepo/zoe-body-studio"
+        ]
+      },
+      {
+        "id": "6D",
+        "domain_key": "biomechanics",
+        "domain_label": "6. 3D/4D Anatomy & Titanium Robotics",
+        "title": "4D Auxetic Morphogenesis & Maison Zoe 9-Assembly Printable CAD",
+        "contract_id": "zoe-morphogenesis/v1 + zoe-couture-printable/v2",
+        "commit_sha": "22799814",
+        "source_tag": "zoe-monorepo @ 13854082 & 22799814",
+        "status": "VERIFIED · 62/62 PYTEST · 2.0 MS REFLEX",
+        "has_experimental_flags": true,
+        "non_clinical_guardrails": true,
+        "verified_claims": [
+          "zoe-morphogenesis (39/39 pytest): SymPy exact tensegrity equilibrium Q*P=0 (q_s/q_c=-1.5), negative Poisson auxetic shell, 7/7 watertight CAD parts, RK4 dt=2 ms closed-loop Body-to-Mind governor.",
+          "zoe-cephalopod-embodiment (23/23 pytest): 19/19 watertight sculpted links across 26 DOFs, 6/6 sensory scenarios with 2.0 ms peripheral withdrawal reflex, Dual-Hemisphere + 8 Sister ganglia consensus C_K=0.998156."
+        ],
+        "negative_controls": [
+          "3/3 morphogenesis negative controls (over-force -> SAFE_LIMP_ABSTAIN, NaN corruption -> QUARANTINE_RESET) + Kevlar CDR fail-closed gate on Ergo BYO offload."
+        ],
+        "boundaries": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "fail_closed": true
+        },
+        "evidence_sha256": [
+          {
+            "label": "morphogenesis-report.json SHA-256",
+            "digest": "0bc01b3a3f399ab6a566704b0991756b20edb1d7aef8bed3d1b436fb248521e3"
+          },
+          {
+            "label": "cephalopod-embodiment-report.json SHA-256",
+            "digest": "844386c3993f70309dddb1f0269c7b9f4cff18f46d4e39073c5413693ff0940a"
+          }
+        ],
+        "verify_commands": [
+          "/home/cowboy/security-tools/bin/pytest -q /media/cowboy/research/zoe-monorepo/zoe-morphogenesis /media/cowboy/research/zoe-monorepo/zoe-cephalopod-embodiment"
+        ]
       }
     ]
   };

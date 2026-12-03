@@ -123,7 +123,7 @@
             <ul class="audit-check-list">
               <li><strong>NCG-001..NCG-015 Static &amp; CNSA 2.0 Scanner:</strong> Detects MD5, SHA-1, 3DES/DES, RC4, Blowfish, AES-ECB, weak RSA (&lt;2048), TLSv1.0/1.1, static IVs, hardcoded keys, non-CSPRNG, classical ECC/RSA/SHA-256 transitions, and <code>NCG-015 Secret-Prefix Hash MAC</code> while recognizing <code>SHA3-384/512</code>, <code>SHAKE256</code>, <code>KMAC256</code>, <code>BLAKE3</code>, <code>LMS</code>, and <code>XMSS</code>.</li>
               <li><strong>Active Zero-Bluff Verifiers:</strong> ECB block collisions, CTR nonce-reuse crib recovery, LCG PRNG parameter recovery, bounded RSA Fermat factoring, and <code>nuclide-cryptogate verify sha512-lenext</code> (<code>DECIDE_SIGNAL</code> vs 5 immune refusals <code>REFUSED_IMPOSSIBLE</code>).</li>
-              <li><strong>Verified Release &amp; Performance:</strong> <code>140/140</code> pytest passing, <code>0</code> strict <code>mypy</code> issues across 9 source files, and warm-cache interleaved <code>benchmark_site_integrity</code> on this 65-file site: <code>80.19 ms</code> mean (<code>67.5 MB/s</code> single-pass bounded-chunk Merkle seal, <code>1.02x</code> vs warm single-worker <code>81.80 ms</code>, <code>warmup_completed=True</code>, <code>interleaved=True</code>, <code>equivalence_verified=True</code>).</li>
+              <li><strong>Verified Release &amp; Performance:</strong> <code>140/140</code> pytest passing, <code>0</code> strict <code>mypy</code> issues across 9 source files, and warm-cache interleaved <code>benchmark_site_integrity</code> on our CNSA 2.0 SHA-384 Merkle-sealed site (145 tracked files; baseline 65-file microbench: <code>80.19 ms</code> mean (<code>67.5 MB/s</code> single-pass bounded-chunk Merkle seal, <code>1.02x</code> vs warm single-worker <code>81.80 ms</code>, <code>warmup_completed=True</code>, <code>interleaved=True</code>, <code>equivalence_verified=True</code>)).</li>
               <li><strong>8-Lab Offline Workbook &amp; Compliance Exports:</strong> SHA-256 sealed challenges with <code>lab_grader.py</code>, CycloneDX 1.5 CBOM, SARIF 2.1.0, and dual SHA-256/SHA-384 Vault receipts.</li>
             </ul>
           </div>
@@ -145,11 +145,10 @@
     <section id="tiers" class="section section-obsidian">
       <div class="container">
         <div class="section-head section-head-light">
-          <p class="section-kicker kicker-gold">TRANSPARENT COMMERCIAL &amp; OPEN-CORE PRICING</p>
-          <h2>Four Clear Tiers: Open-Core Suite to 72-Hour Air-Gapped Audits</h2>
+          <p class="section-kicker kicker-gold">AUTHORITATIVE COMMERCIAL LICENSING &amp; 72-HOUR AUDITS</p>
+          <h2>Commercial Licenses, PQC Lab Kits &amp; 72-Hour Air-Gapped Audits</h2>
           <p class="section-intro intro-light">
-            No hidden SaaS metering or fake checkout forms. Every commercial license, lab kit, and audit engagement
-            routes directly through GitHub Sponsors and verified direct scope intake.
+            Fixed authoritative pricing ($1,250 &ndash; $45,000) with zero hidden SaaS metering. Acquire commercial dual-licenses, 30-seat PQC lab kits, and 72-hour air-gapped audits directly via the On-Site Commercial Storefront.
           </p>
         </div>
 
@@ -301,11 +300,11 @@
               Every tier uses transparent public rails: sponsor directly via GitHub Sponsors or reach out via our public GitHub profile with your target repo size, CNSA 2.0 deadline, and air-gap requirements.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-ruby" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">
-                Sponsor / License on GitHub
+              <a class="btn btn-ruby" href="../shop/index.html#catalog">
+                Commission 72h Audit ($15k &ndash; $45k) &rarr;
               </a>
-              <a class="btn btn-gold" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">
-                Book 72h Audit via Sponsors
+              <a class="btn btn-gold" href="../shop/index.html#catalog">
+                License CryptoGate ($1,500/mo &ndash; $24k/yr) &rarr;
               </a>
               <a class="btn btn-teal" href="../crypto-lab/index.html">
                 Test Algorithms in Browser Crypto Lab
@@ -389,13 +388,19 @@
       <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
       <div class="footer-links">
         <a href="../index.html">Zoe Home</a>
-        <a href="../shop/index.html">Shop</a>
-        <a href="../research/index.html">Research</a>
+        <a href="../couture/index.html">Maison Zoe Couture</a>
+        <a href="../dmanus5/index.html">D&rsquo;Manus-5 Hand</a>
+        <a href="../atelier/index.html">Da Vinci Atelier</a>
+        <a href="../body/index.html">Anatomia 4D v4</a>
+        <a href="../shop/index.html">Shop &amp; Licensing</a>
+        <a href="../research/index.html">Research Index</a>
         <a href="../ablation/index.html">Ablation</a>
+        <a href="../morphogenesis/index.html">4D CAD</a>
+        <a href="../cephalopod/index.html">9-Brain Body</a>
         <a href="../sisters/index.html">9 Sisters</a>
         <a href="../vault/index.html">Vault</a>
         <a href="../crypto-lab/index.html">Crypto Lab</a>
-        <a href="../audit/index.html">Audits</a>
+        <a href="../audit/index.html">72h Audits</a>
         <a href="../support/index.html">Support</a>
         <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors</a>
@@ -404,6 +409,6 @@
     </div>
   </footer>
 
-  <script src="./audit.js" defer integrity="sha384-baJngIts4kBZIIczX+DX/9Pcii3lPbpG9Bc/aj/8KU0k/jlOg//VfUiPlNjeH8fz"></script>
+  <script src="./audit.js" defer integrity="sha384-npyOXk66y9wXUA28k4ndvP9laz4a+TQmfvKYbG8iYPusmMupal5OE6AKYqE8vw5I"></script>
 </body>
 </html>

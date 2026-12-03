@@ -309,7 +309,7 @@ svg#hexMap {
 
 .metrics-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 10px;
 }
@@ -333,7 +333,7 @@ svg#hexMap {
   font-family: var(--font-mono);
   font-size: 0.9rem;
   color: var(--sister-label);
-  word-break: break-word;
+  word-break: normal; overflow-wrap: break-word;
 }
 
 .sliders {
@@ -530,3 +530,5 @@ svg#stemChart {
     max-width: 96%;
   }
 }
+
+.sister-portal-wrap { margin-top: 10px; }

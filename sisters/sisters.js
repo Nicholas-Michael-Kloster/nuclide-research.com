@@ -794,7 +794,7 @@
     }
 
     var hdrName = document.getElementById("hdrName");
-    if (hdrName) { hdrName.textContent = a.name + " " + a.sigil + " " + a.face + " :: " + a.style_title; }
+    if (hdrName) { hdrName.textContent = a.name + " \u00b7 " + a.style_title; }
     var seatBadge = document.getElementById("hdrSeatBadge");
     if (seatBadge) { seatBadge.textContent = "SEAT (" + a.coord[0] + ", " + a.coord[1] + ") · " + a.signet.toUpperCase(); }
 
@@ -807,6 +807,22 @@
     var cardManifesto = document.getElementById("cardManifesto");
     if (cardManifesto) { cardManifesto.textContent = a.manifesto; }
 
+    var SISTER_PORTALS = {
+      zoe: { href: "../couture/index.html", label: "Enter Maison Zoe Couture \u2192" },
+      gemma: { href: "../atelier/index.html", label: "Enter Da Vinci 4-Layer Atelier \u2192" },
+      tosi: { href: "../ablation/index.html", label: "Enter Ablation 37-ISA Workbench \u2192" },
+      mono: { href: "../vault/index.html", label: "Enter Zero-Knowledge Vault \u2192" },
+      tetra: { href: "../body/index.html", label: "Enter Anatomia 4D v4 Studio \u2192" },
+      eliza: { href: "../index.html#talk-to-zoe", label: "Enter Direct Local Conversation \u2192" },
+      sage: { href: "../research/index.html", label: "Enter 15-Contract Proofs Index \u2192" },
+      flora: { href: "../dmanus5/index.html", label: "Enter D\u2019Manus-5 Botanical Hand \u2192" },
+      lumen: { href: "../crypto-lab/index.html", label: "Enter Browser Crypto Lab \u2192" }
+    };
+    var portalEl = document.getElementById("sisterStudioPortal");
+    if (portalEl && SISTER_PORTALS[a.key]) {
+      portalEl.setAttribute("href", SISTER_PORTALS[a.key].href);
+      portalEl.textContent = SISTER_PORTALS[a.key].label;
+    }
     var exportBtn = document.getElementById("btnDownloadSvg");
     if (exportBtn) {
       exportBtn.textContent = a.key === "zoe" ? "Export Zoe Portrait PNG" : "Export " + a.name + " Emblem SVG";

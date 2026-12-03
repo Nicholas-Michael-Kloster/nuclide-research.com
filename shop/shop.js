@@ -896,6 +896,19 @@
           b.setAttribute("aria-selected", active ? "true" : "false");
         });
         renderCatalog();
+
+  document.querySelectorAll("[data-quick-sku]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sku = btn.getAttribute("data-quick-sku");
+      var item = CATALOG_BY_SKU[sku];
+      if (item && window.NuClideCart && typeof window.NuClideCart.addItem === "function") {
+        window.NuClideCart.addItem(item, 1);
+      }
+      var co = document.getElementById("checkout");
+      if (co && co.scrollIntoView) { co.scrollIntoView({ behavior: "smooth" }); }
+    });
+  });
+
       });
     });
 
@@ -904,6 +917,19 @@
       searchInput.addEventListener("input", function () {
         state.query = searchInput.value || "";
         renderCatalog();
+
+  document.querySelectorAll("[data-quick-sku]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sku = btn.getAttribute("data-quick-sku");
+      var item = CATALOG_BY_SKU[sku];
+      if (item && window.NuClideCart && typeof window.NuClideCart.addItem === "function") {
+        window.NuClideCart.addItem(item, 1);
+      }
+      var co = document.getElementById("checkout");
+      if (co && co.scrollIntoView) { co.scrollIntoView({ behavior: "smooth" }); }
+    });
+  });
+
       });
     }
 
@@ -929,6 +955,19 @@
 
     window.addEventListener("nuclide:cart-change", function () {
       renderCatalog();
+
+  document.querySelectorAll("[data-quick-sku]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sku = btn.getAttribute("data-quick-sku");
+      var item = CATALOG_BY_SKU[sku];
+      if (item && window.NuClideCart && typeof window.NuClideCart.addItem === "function") {
+        window.NuClideCart.addItem(item, 1);
+      }
+      var co = document.getElementById("checkout");
+      if (co && co.scrollIntoView) { co.scrollIntoView({ behavior: "smooth" }); }
+    });
+  });
+
       renderCheckoutSummary();
     });
   }
@@ -950,6 +989,19 @@
         }
         state.catalog = json.shop_catalog;
         renderCatalog();
+
+  document.querySelectorAll("[data-quick-sku]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sku = btn.getAttribute("data-quick-sku");
+      var item = CATALOG_BY_SKU[sku];
+      if (item && window.NuClideCart && typeof window.NuClideCart.addItem === "function") {
+        window.NuClideCart.addItem(item, 1);
+      }
+      var co = document.getElementById("checkout");
+      if (co && co.scrollIntoView) { co.scrollIntoView({ behavior: "smooth" }); }
+    });
+  });
+
         renderCheckoutSummary();
       })
       .catch(function () {
@@ -1078,6 +1130,19 @@
     setAdapterMode(DEFAULT_STRIPE_WORKER_URL ? "stripe_embedded" : "offline_receipt");
     bindEvents();
     renderCatalog();
+
+  document.querySelectorAll("[data-quick-sku]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sku = btn.getAttribute("data-quick-sku");
+      var item = CATALOG_BY_SKU[sku];
+      if (item && window.NuClideCart && typeof window.NuClideCart.addItem === "function") {
+        window.NuClideCart.addItem(item, 1);
+      }
+      var co = document.getElementById("checkout");
+      if (co && co.scrollIntoView) { co.scrollIntoView({ behavior: "smooth" }); }
+    });
+  });
+
     renderCheckoutSummary();
     setStatusBox(
       DEFAULT_STRIPE_WORKER_URL

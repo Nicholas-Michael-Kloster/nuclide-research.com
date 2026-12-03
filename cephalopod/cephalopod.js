@@ -1236,7 +1236,7 @@
       PLATES.forEach(function (pl) {
         var card = el("article", { className: "morph-plate-card" });
         var btn = el("button", { type: "button", className: "morph-plate-btn", "aria-label": "Zoom " + pl.title });
-        btn.appendChild(el("img", { src: pl.src, alt: pl.alt, loading: "lazy" }));
+        btn.appendChild(el("img", { src: pl.src, alt: pl.alt, loading: "eager" }));
         btn.addEventListener("click", function () { openLightbox(pl); });
         card.appendChild(btn);
 
