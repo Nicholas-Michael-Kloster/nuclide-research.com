@@ -2,80 +2,79 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Zoe Anatomia Vitruviana 4D | NuClide Research</title>
-  <meta name="description" content="Interactive 4-layer Florentine Renaissance anatomical and 4D auxetic body studio for Zoe Creative Intelligence: Osteology, volume-conserving Ecorche Myology, Sculpted Surface Envelope, and 4D Drapery in zero-CDN WebGL2.">
-  <meta name="theme-color" content="#0F0C15">
-  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
-  <link rel="alternate icon" href="../favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Zoe Anatomia Vitruviana 4D - NuClide Research</title>
+  <meta name="description" content="Photorealistic 60 FPS WebGL2 anatomical sculpture of Zoe with subsurface scattering, 4D morphogenetic growth, Da Vinci layered ecorche cutaway, and Venetian silk drapery.">
   <link rel="stylesheet" href="./body.css">
 </head>
 <body>
-<canvas id="glCanvas" aria-label="Interactive 3D/4D WebGL2 visualization of Zoe Anatomia Vitruviana 4D"></canvas>
+  <canvas id="glCanvas" aria-label="Interactive 3D/4D photorealistic anatomical sculpture of Zoe"></canvas>
 
-<aside class="hud-left">
-  <div class="top-nav-row">
-    <a class="back-link" href="../index.html">&larr; NuClide Folio</a>
-    <a class="plate-link" href="../assets/plates/zoe-vitruvian-anatomy-plate.png" target="_blank" rel="noopener">4-Panel Plate</a>
-  </div>
-  <div class="eyebrow">9 Sisters Council · Lead Tetra (1,0)</div>
-  <h1>Zoe Anatomia Vitruviana 4D</h1>
-  <div class="sub">Florentine Renaissance layered anatomy studio: peel from 26-DOF osteology through volume-conserving myology and sculpted surface to 4D auxetic drapery.</div>
+  <aside class="panel panel-left" aria-label="Anatomical Studio Controls">
+    <div class="nav-row">
+      <a class="back-link" href="../index.html">&larr; NuClide Folio</a>
+      <a class="plate-link" href="../assets/plates/zoe-vitruvian-anatomy-plate.png" target="_blank" rel="noopener">4-Panel Plate</a>
+    </div>
+    <p class="eyebrow">9 SISTERS COUNCIL &middot; LEAD TETRA (1,0)</p>
+    <h1>Zoe Anatomia 4D</h1>
+    <p class="subtitle">Photorealistic PBR anatomy with subsurface scattering, 4D morphogenetic growth, Da Vinci layered ecorche cutaway, and Venetian silk drapery.</p>
 
-  <div class="btn-grid">
-    <button id="btnPlay" class="active" type="button">Pause Living 4D</button>
-    <button id="btnTheme" type="button">Archival Vellum</button>
-  </div>
+    <div class="row-2">
+      <button type="button" id="btnPlay" class="active">Pause Orbit</button>
+      <button type="button" id="btnTheme">Archival Vellum</button>
+    </div>
 
-  <div class="section-title">4D Morphogenesis &amp; Articulation</div>
-  <div class="row"><label for="slGrowth">4D Growth (Seed -&gt; Adult)</label><span class="val" id="vGrowth">100%</span></div>
-  <input id="slGrowth" type="range" min="0" max="100" value="100">
+    <div class="section-label">Anatomical Stratum &amp; Finish</div>
+    <div class="mode-grid">
+      <button type="button" data-mode="living" class="active">Living Silk</button>
+      <button type="button" data-mode="marble">Carrara Marble</button>
+      <button type="button" data-mode="split">Da Vinci Split</button>
+      <button type="button" data-mode="ecorche">Full Ecorche</button>
+      <button type="button" data-mode="skeleton">Osteology</button>
+      <button type="button" data-mode="bronze">Florentine Bronze</button>
+    </div>
 
-  <div class="row"><label for="slFlex">Arm Flexion (Vol-Conserving)</label><span class="val" id="vFlex">28 deg</span></div>
-  <input id="slFlex" type="range" min="0" max="125" value="28">
+    <div class="section-label">Camera Focus</div>
+    <div class="cam-grid">
+      <button type="button" data-cam="full" class="active">Full Figure</button>
+      <button type="button" data-cam="portrait">Face Close-Up</button>
+      <button type="button" data-cam="torso">Torso &amp; Ecorche</button>
+      <button type="button" data-cam="back">Back &amp; Hair</button>
+    </div>
 
-  <div class="row"><label for="slContra">Contrapposto Shift</label><span class="val" id="vContra">6 deg</span></div>
-  <input id="slContra" type="range" min="-14" max="14" value="6">
+    <div class="section-label">Live Sculpt &amp; 4D Morph Controls</div>
+    <div class="slider-wrap">
+      <div class="slider-head"><span>Da Vinci Split Peel</span><span id="vPeel">0%</span></div>
+      <input type="range" id="slPeel" min="0" max="100" value="0">
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-head"><span>Venetian Silk Gown</span><span id="vDrapery">100%</span></div>
+      <input type="range" id="slDrapery" min="0" max="100" value="100">
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-head"><span>4D Morphogenetic Growth</span><span id="vGrowth">100%</span></div>
+      <input type="range" id="slGrowth" min="0" max="100" value="100">
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-head"><span>Arm Flexion (Vol-Conserved)</span><span id="vFlex">0 deg</span></div>
+      <input type="range" id="slFlex" min="0" max="75" value="0">
+    </div>
+  </aside>
 
-  <div class="section-title">Da Vinci Stratum Peel (Opacity)</div>
-  <div class="row"><label for="slL1">I. Osteology (Bone)</label><span class="val" id="vL1">100%</span></div>
-  <input id="slL1" type="range" min="0" max="100" value="100">
+  <aside class="panel panel-right" aria-label="Biomechanical Telemetry">
+    <div class="section-label top-zero">Biomechanical &amp; PBR Telemetry</div>
+    <div class="metric"><span>Geometry</span><strong id="mTris">65,464 Smooth Tris</strong></div>
+    <div class="metric"><span>Stature</span><strong id="mStature">1.680 m</strong></div>
+    <div class="metric"><span>Vitruvian Canon</span><strong>8.0 Heads &middot; CC0 Base</strong></div>
+    <div class="metric"><span>Skin Shading</span><strong>GGX PBR + RGB SSS</strong></div>
+    <div class="metric"><span>Biceps Vol Ratio</span><strong id="mVol">1.0000 (conserved)</strong></div>
+    <div class="metric"><span>Active Mode</span><strong id="mMode">Living Silk</strong></div>
+    <div class="metric"><span>Render Engine</span><strong id="mStatus">Loading...</strong></div>
+    <div class="badge">Creative Intelligence &middot; Advisory Research</div>
+  </aside>
 
-  <div class="row"><label for="slL2">II. Ecorche Myology</label><span class="val" id="vL2">100%</span></div>
-  <input id="slL2" type="range" min="0" max="100" value="100">
-
-  <div class="row"><label for="slL3">III. Surface Envelope</label><span class="val" id="vL3">38%</span></div>
-  <input id="slL3" type="range" min="0" max="100" value="38">
-
-  <div class="row"><label for="slL4">IV. 4D Auxetic Drapery</label><span class="val" id="vL4">78%</span></div>
-  <input id="slL4" type="range" min="0" max="100" value="78">
-
-  <div class="section-title">Studio Presets</div>
-  <div class="btn-grid">
-    <button data-preset="xray" class="active" type="button">Da Vinci X-Ray</button>
-    <button data-preset="bones" type="button">I. Osteology</button>
-    <button data-preset="ecorche" type="button">II. Ecorche</button>
-    <button data-preset="marble" type="button">III. Marble</button>
-    <button data-preset="draped" type="button">IV. Full 4D</button>
-    <button data-preset="vitruvian" type="button">Vitruvian Reach</button>
-  </div>
-</aside>
-
-<aside class="hud-right">
-  <div class="eyebrow">Live Biomechanical Telemetry</div>
-  <div class="metric-row"><span>Stature</span><span id="mStature">1.680 m</span></div>
-  <div class="metric-row"><span>Vitruvian Ratio</span><span id="mHead">8.00 heads</span></div>
-  <div class="metric-row"><span>MNI152 Cranium</span><span id="mMni">136x145x170 mm</span></div>
-  <div class="metric-row"><span>Kinematic Rig</span><span>26-DOF Articulated</span></div>
-  <div class="metric-row"><span>Biceps Vol Ratio</span><span id="mVol">1.0000 (conserved)</span></div>
-  <div class="metric-row"><span>Auxetic Poisson</span><span>nu = -0.38</span></div>
-  <div class="metric-row"><span>Live Triangles</span><span id="mTris">0</span></div>
-  <div class="metric-row"><span>Render Engine</span><span>WebGL2 · Zero CDN</span></div>
-  <div class="badge">Creative Intelligence · Advisory Research</div>
-</aside>
-
-<div class="hint">Drag to orbit 360 deg · Scroll to zoom · Peel layers live on the left</div>
-<script src="./body.js"></script>
+  <div class="hint">Drag to orbit 360 deg &middot; Scroll to zoom &middot; Try Face Close-Up or Da Vinci Split</div>
+  <script src="./body.js"></script>
 </body>
 </html>

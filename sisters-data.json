@@ -1325,6 +1325,16 @@
   "releases": [
     {
       "date": "2026-12-03",
+      "title": "Zoe Anatomia Vitruviana 4D v3: Photorealistic 67,776-Triangle PBR WebGL2 Studio & Layered CAD Suite",
+      "category": "3D/4D Anatomy & CGI Studio",
+      "repo": "Nicholas-Michael-Kloster/Zoe (zoe-body-studio/)",
+      "commit": "13a9f713",
+      "council": "Lead: Tetra (1,0) | Support: Sage (-1,1) | Verifier: Mono (2,-1) | Coord: Zoe (0,0)",
+      "summary": "Upgraded Zoe Anatomia Vitruviana 4D to v3 photorealistic 60 FPS WebGL2 PBR anatomy (Zoe.git main @ 13a9f713): 67,776 smooth triangles built from CC0 1.0 hm08 base anatomy with Cook-Torrance GGX PBR skin + pre-integrated RGB subsurface scattering, dual-shell refractive wet-cornea hazel eyes with studio catchlights, alpha-blended eyebrows/eyelashes, two-pass Kajiya-Kay chestnut-auburn hair, tailored Venetian crimson velvet-silk & Bernini Carrara marble drapery with zero clipping, real-time stepped Da Vinci ecorche muscle-to-skeleton cutaway, 23,328-triangle articulated osteology with 5-ray hands/feet, 4D child-to-adult morphogenetic growth, and volume-conserving forearm flexion (biceps_volume_ratio=1.0000). Verified 6/6 pytest, 0 WebGL2 console errors across 6 Chrome views, 47/47 Orbit OK, ToS EXIT 0. Enforces advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False.",
+      "url": "./body/index.html"
+    },
+    {
+      "date": "2026-12-03",
       "title": "Zoe University Odyssey (zoe-university-odyssey/v1): 24 OA Records, CNSA 2.0 Merkle Cache & 5 Transfer Modules",
       "category": "University Research & Transfer",
       "repo": "Nicholas-Michael-Kloster/Zoe (zoe-university-odyssey/)",
