@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide_m5_wt",
-  "generated_at": "2026-12-03T05:09:12Z",
+  "generated_at": "2026-12-03T05:15:37Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 145,
-  "merkle_root_sha384": "b675e49da98048c69e90e8c9f2e1ace53c3b9258ea115c688348534a6599957cc89a64f774d0c6489e4fe35130c4b06e",
+  "file_count": 147,
+  "merkle_root_sha384": "d366c50d81eda9cfce08154983799bdac00c506447501a2a161ea4587dda8b193f6ae06ec8d1d89b64510ba2379aa299",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -567,10 +567,10 @@
     },
     {
       "path": "couture/couture.js",
-      "size_bytes": 30037,
-      "sha256": "99c596dc40c515c041749ae8f5a80de0523a75cb56086016c532c830c9c2c7de",
-      "sha384": "ad672fe2e01599ea7a74bd6bbceaf99a8caa8c687bacab1a078c8c88e36d5769e33cf82038dc14afdcc513c7acf77305",
-      "sri": "sha384-rWcv4uAVmep6dL1rvOr5moyqjGh7rKsaB4yMiONtV2njPPggONwUr9zFE8es93MF"
+      "size_bytes": 32626,
+      "sha256": "853e3d386942a2d137bb73d7ca91d88f77606fb180f42c2cc7f9fc631a9ece4a",
+      "sha384": "44ca502e1dc2f1553ce7bf2240c848bd74f0954e0c3faae82c9634db2e308daba9f700e9c6d3743121772703fee8d0c7",
+      "sri": "sha384-RMpQLh3C8VU8578iQMhIvXTwlU4MP6roLJY02y4wjaup9wDpxtN0MSF3JwP+6NDH"
     },
     {
       "path": "couture/downloads/maison_zoe_4d_auxetic_collar.glb",
@@ -587,11 +587,25 @@
       "sri": "sha384-skNj8wJiZdpSihFsBdhEPz6CYWZHVzPHvRPF3/eQczEzPBPXDyivVs+Ton+wxQio"
     },
     {
+      "path": "couture/downloads/maison_zoe_cervical_clavicle_yoke.glb",
+      "size_bytes": 132384,
+      "sha256": "eb7475973811f56e1222fb998c64125f6aaed50e0770ecbb6e292a62dcabbcef",
+      "sha384": "623c2d87047f35f673aa0c1e0a1065c30f714b9f2f5a50bc51086d6912d3d7582801d16b6a3645cb239ec6fe9e03bc3c",
+      "sri": "sha384-YjwthwR/NfZzqgweChBlww9xS58vWlC8UQhtaRLT11goAdFrajZFyyOexv6eA7w8"
+    },
+    {
       "path": "couture/downloads/maison_zoe_cranial_cervical_module.glb",
       "size_bytes": 148804,
       "sha256": "dc3bbbebc41fc432b1b638ac2c9499e7a4d6ae9f1f0941ea6114bc05c1346885",
       "sha384": "3249c11e92ae97bb1a1af4dca0dab3ddd1c49d8f1cdae915a93a11985fdae4ef97fcdf9aa83d23dd2e373d570a2c6ac3",
       "sri": "sha384-MknBHpKul7saGvTcoNqz3dHEnY8c2ukVqToRmF/a5O+X/N+aqD0j3S43PVcKLGrD"
+    },
+    {
+      "path": "couture/downloads/maison_zoe_dorsal_spinal_harness.glb",
+      "size_bytes": 200012,
+      "sha256": "5d3794ab98bf83064ff715e69ebab453aac481dfe53ea3055a210089072b4a52",
+      "sha384": "2eed844763ced93a900bff9ac0cd7e6dfd96b62659f6cbb343e79f7f1b9e4525f7b1e71e35b3ed9a1ee7f5211dc424f9",
+      "sri": "sha384-Lu2ER2PO2TqQC/+awM1+bf2WtiZZ9suzQ+effxueRSX3seceNbPtmh7n9SEdxCT5"
     },
     {
       "path": "couture/downloads/maison_zoe_full_human_anatomy.glb",
@@ -623,10 +637,10 @@
     },
     {
       "path": "couture/downloads/maison_zoe_printable_manifest.json",
-      "size_bytes": 20343,
-      "sha256": "9f0ed21cb692b09a88189057b6c40828b2cb0df38435ce8a26a908730361c26c",
-      "sha384": "fd5cce0bf4ee741325feeb5313b0e176dd4688ad839c5c8ce8c105c2e5177f4bf1e3f78af5c2c25d5372a5d5468a4c3f",
-      "sri": "sha384-/VzOC/TudBMl/utTE7Dhdt1GiK2DnFyM6MEFwuUXf0vx4/eK9cLCXVNypdVGikw/"
+      "size_bytes": 31007,
+      "sha256": "00cf574f9af26e21b89ced9c5652c0206f32c47a65a2a9a921f845536ddf65f4",
+      "sha384": "29037ce0f1e6c2b026bb9316455dfba94fcce4c11bac19d98bd1a496edbc6780e41a20c42a87d152199d2dd3a00432b2",
+      "sri": "sha384-KQN84PHmwrAmu5MWRV37qU/M5MEbrBnZi9Gklu28Z4DkGiDEKofRUhmdLdOgBDKy"
     },
     {
       "path": "couture/downloads/maison_zoe_split_ring.glb",
@@ -644,10 +658,10 @@
     },
     {
       "path": "couture/index.html",
-      "size_bytes": 38135,
-      "sha256": "b3587c1cb88c0d429f77a5bc7c927649f310407bf526836d1c6cb69e09ec3ec1",
-      "sha384": "82757d5f33de9cb9cbc7e3056dcdcf2fb179111f93a2369975782499e1c5db4a56d06a31740975b69b2b728ed4debeb3",
-      "sri": "sha384-gnV9XzPenLnLx+MFbc3PL7F5ER+TojaZdXgkmeHF20pW0GoxdAl1tpsrco7U3r6z"
+      "size_bytes": 38718,
+      "sha256": "a0f76eaceb997019919aed992c43f4212456541a036b74199beedb90e51cd413",
+      "sha384": "e9cd0a4f26d0f76d3968ac9e9e21d28b50e579aa99606f9d53a343c236f82cdaa98899571b4642f1bc2443714b4c58ef",
+      "sri": "sha384-6c0KTybQ9205aKyeniHSi1DleaqZYG+dU6NDwjb4LNqpiJlXG0ZC8bwkQ3FLTFjv"
     },
     {
       "path": "crypto-lab/crypto-lab.css",
