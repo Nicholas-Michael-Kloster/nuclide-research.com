@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.workers.dev http://127.0.0.1:* http://localhost:*; frame-src 'self' https://*.workers.dev http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Storefront &amp; Fixed-Price Editions | NuClide Research</title>
   <meta name="description" content="Door 1 Storefront for NuClide Research: $0.00 Open Core always free, fixed transparent pricing across software licenses, cryptanalysis lab kits, 72-hour audits, and woven collector editions with instant on-site cart and checkout.">
   <meta name="theme-color" content="#F5EDE0">
@@ -287,7 +287,7 @@
                 </select>
               </div>
               <div id="checkoutMount" class="checkout-mount-box" aria-live="polite">
-                Configure an Edge Worker URL and click Submit Order. When <code>window.Stripe</code> is operator-injected, Embedded Checkout mounts here.
+                Enter your deployed Cloudflare Worker URL (<code>https://nuclide-checkout.&lt;subdomain&gt;.workers.dev</code>) and click Create Stripe Edge Checkout Session. PCI-DSS Stripe Embedded Checkout mounts directly here with zero external script tags on <code>nuclide-research.com</code>.
               </div>
             </div>
 

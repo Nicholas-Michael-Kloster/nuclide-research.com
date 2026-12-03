@@ -741,10 +741,20 @@
           mountEl.textContent = "";
           embedded.mount("#checkoutMount");
           setStatusBox("Stripe Embedded Checkout mounted for session " + res.session.session_id + ".", "ok");
-        } else if (res.session && res.session.checkout_url) {
-          setStatusBox("Stripe Hosted Checkout session created (" + res.session.session_id + ").", "ok");
+        } else if (res.ui_mode === "embedded" && res.session && res.session.publishable_key && res.session.client_secret && mountEl) {
+          mountStripeWorkerEmbed(mountEl, res.worker_url, res.session);
+          setStatusBox("Loading PCI-DSS Stripe Embedded Checkout right inside /shop/ (session " + res.session.session_id + ")...", "ok");
+        } else if (res.session && res.session.checkout_url && mountEl) {
+          mountEl.textContent = "";
+          var linkBtn = el("a", {
+            className: "btn btn-ruby btn-sm",
+            href: res.session.checkout_url,
+            rel: "noopener noreferrer"
+          }, "Continue to Branded Stripe Checkout");
+          mountEl.appendChild(linkBtn);
+          setStatusBox("Stripe Hosted Checkout session created (" + res.session.session_id + "). Click Continue to complete payment.", "ok");
         } else {
-          setStatusBox("Stripe Worker session created (" + (res.session && res.session.session_id ? res.session.session_id : "ok") + "). Static build has zero external Stripe script tags until operator-deployed.", "ok");
+          setStatusBox("Stripe Worker session created (" + (res.session && res.session.session_id ? res.session.session_id : "ok") + "). Configure STRIPE_PUBLISHABLE_KEY on the Worker to mount Embedded Checkout.", "ok");
         }
         showReceiptOutput(
           res.session,
@@ -845,13 +855,144 @@
       });
   }
 
+  var DEFAULT_STRIPE_WORKER_URL = "";
+  var STRIPE_WORKER_STORAGE_KEY = "nuclide_stripe_worker_url_v1";
+  var activeEmbedListener = null;
+
+  function getSavedStripeWorkerUrl() {
+    if (DEFAULT_STRIPE_WORKER_URL) {
+      return DEFAULT_STRIPE_WORKER_URL;
+    }
+    try {
+      return (window.localStorage && window.localStorage.getItem(STRIPE_WORKER_STORAGE_KEY)) || "";
+    } catch (_err) {
+      return "";
+    }
+  }
+
+  function saveStripeWorkerUrl(urlVal) {
+    try {
+      if (window.localStorage) {
+        if (urlVal) {
+          window.localStorage.setItem(STRIPE_WORKER_STORAGE_KEY, urlVal);
+        } else {
+          window.localStorage.removeItem(STRIPE_WORKER_STORAGE_KEY);
+        }
+      }
+    } catch (_err) {
+      // Ignore storage failures in private/file contexts
+    }
+  }
+
+  async function verifyAndShowStripeCompletion(workerUrl, sessionId) {
+    if (!window.NuClideCheckout || typeof window.NuClideCheckout.fetchStripeSessionStatus !== "function") {
+      return;
+    }
+    setStatusBox("Verifying completed Stripe session " + sessionId + " with Edge Worker...", "");
+    var st = await window.NuClideCheckout.fetchStripeSessionStatus(workerUrl, sessionId);
+    if (!st || !st.ok) {
+      setStatusBox("Could not verify Stripe session status: " + (st && st.error ? st.error : "unknown error"), "error");
+      return;
+    }
+    var paid = st.payment_status === "paid" || st.status === "complete";
+    var amtLabel = Number.isInteger(st.amount_total) ? formatUsd(st.amount_total) : "";
+    if (paid && window.NuClideCart && typeof window.NuClideCart.clear === "function") {
+      window.NuClideCart.clear();
+    }
+    setStatusBox(
+      paid
+        ? ("Payment confirmed for session " + st.session_id + (amtLabel ? " (" + amtLabel + ")" : "") + ". Thank you for supporting NuClide Research.")
+        : ("Stripe session " + st.session_id + " status: " + (st.status || "open") + " (payment: " + (st.payment_status || "unpaid") + ")."),
+      paid ? "ok" : ""
+    );
+    showReceiptOutput(
+      st,
+      paid ? "STRIPE PAYMENT CONFIRMED" : "STRIPE SESSION STATUS",
+      "Verified server-side via Edge Worker /api/checkout/status",
+      "stripe-confirmation-" + st.session_id + ".json"
+    );
+  }
+
+  function mountStripeWorkerEmbed(mountEl, workerUrl, session) {
+    if (activeEmbedListener) {
+      window.removeEventListener("message", activeEmbedListener);
+      activeEmbedListener = null;
+    }
+    var workerOrigin = "";
+    try {
+      workerOrigin = new URL(workerUrl).origin;
+    } catch (_err) {
+      setStatusBox("Invalid Worker URL origin for embed.", "error");
+      return;
+    }
+
+    mountEl.textContent = "";
+    var iframe = el("iframe", {
+      className: "stripe-embed-frame",
+      src: workerUrl.replace(/\/+$/, "") + "/embed",
+      title: "NuClide PCI-DSS Stripe Embedded Checkout",
+      allow: "payment"
+    });
+    mountEl.appendChild(iframe);
+
+    var sentMount = false;
+    activeEmbedListener = function (ev) {
+      if (ev.origin !== workerOrigin || !ev.data || typeof ev.data !== "object") {
+        return;
+      }
+      if (ev.data.type === "nuclide:stripe-ready" && !sentMount && iframe.contentWindow) {
+        sentMount = true;
+        iframe.contentWindow.postMessage({
+          type: "nuclide:stripe-mount",
+          publishable_key: session.publishable_key,
+          client_secret: session.client_secret,
+          session_id: session.session_id
+        }, workerOrigin);
+      } else if (ev.data.type === "nuclide:stripe-mounted") {
+        setStatusBox("Stripe Embedded Checkout is live inside /shop/ (session " + session.session_id + "). Card, Apple Pay, Google Pay, and Link stay right on nuclide-research.com.", "ok");
+      } else if (ev.data.type === "nuclide:stripe-complete") {
+        mountEl.textContent = "";
+        mountEl.appendChild(el("div", { className: "checkout-confirm-banner" }, "Payment submitted. Confirming receipt with Edge Worker..."));
+        verifyAndShowStripeCompletion(workerUrl, ev.data.session_id || session.session_id);
+      } else if (ev.data.type === "nuclide:stripe-error") {
+        setStatusBox("Stripe Embedded Checkout error: " + (ev.data.error || "unable to initialize"), "error");
+      }
+    };
+    window.addEventListener("message", activeEmbedListener);
+  }
+
   function init() {
-    setAdapterMode("offline_receipt");
+    var workerUrlEl = document.getElementById("stripeWorkerUrl");
+    var savedUrl = getSavedStripeWorkerUrl();
+    if (workerUrlEl && savedUrl) {
+      workerUrlEl.value = savedUrl;
+    }
+    if (workerUrlEl) {
+      workerUrlEl.addEventListener("change", function () {
+        saveStripeWorkerUrl((workerUrlEl.value || "").trim());
+      });
+    }
+
+    setAdapterMode(DEFAULT_STRIPE_WORKER_URL ? "stripe_embedded" : "offline_receipt");
     bindEvents();
     renderCatalog();
     renderCheckoutSummary();
-    setStatusBox("Ready. Select items and click Generate Verified SHA-384 Order Receipt for instant offline nuclide-order/v1 verification.", "");
+    setStatusBox(
+      DEFAULT_STRIPE_WORKER_URL
+        ? "Ready. Select items and click Create Stripe Edge Checkout Session to pay right on nuclide-research.com."
+        : "Ready. Select items and click Generate Verified SHA-384 Order Receipt for instant offline nuclide-order/v1 verification, or switch to Stripe Edge Worker.",
+      ""
+    );
     syncRemoteCatalogIfOnline();
+
+    if (typeof window !== "undefined" && window.location && window.location.search) {
+      var params = new URLSearchParams(window.location.search);
+      var returnedSid = params.get("session_id");
+      if (returnedSid && savedUrl) {
+        setAdapterMode("stripe_embedded");
+        verifyAndShowStripeCompletion(savedUrl, returnedSid);
+      }
+    }
   }
 
   if (document.readyState === "loading") {

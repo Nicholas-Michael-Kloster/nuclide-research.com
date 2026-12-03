@@ -683,6 +683,7 @@
       }
       if (config.uiMode === "embedded") {
         bodyPayload.return_url = shopBase + "?session_id={CHECKOUT_SESSION_ID}#checkout";
+        bodyPayload.redirect_on_completion = "if_required";
       } else {
         bodyPayload.success_url = shopBase + "?status=success&session_id={CHECKOUT_SESSION_ID}#checkout";
         bodyPayload.cancel_url = shopBase + "?status=cancelled#checkout";
@@ -747,6 +748,38 @@
     };
   }
 
+  async function fetchStripeSessionStatus(workerUrl, sessionId) {
+    var cfg = resolveAdapterConfig({ mode: "stripe_embedded", stripeWorkerUrl: workerUrl });
+    if (!cfg.ok || !cfg.stripeWorkerUrl) {
+      return { ok: false, error: "Valid https:// (or localhost) Edge Worker URL is required." };
+    }
+    var sid = typeof sessionId === "string" ? sessionId.trim() : "";
+    if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) {
+      return { ok: false, error: "Invalid Stripe session_id format." };
+    }
+    if (typeof fetch !== "function") {
+      return { ok: false, error: "Fetch API unavailable in this environment." };
+    }
+    var resp = await fetch(
+      cfg.stripeWorkerUrl + "/api/checkout/status?session_id=" + encodeURIComponent(sid),
+      { method: "GET", cache: "no-store" }
+    );
+    var data = null;
+    try {
+      data = await resp.json();
+    } catch (_err) {
+      data = null;
+    }
+    if (!resp.ok || !data || !data.ok) {
+      return {
+        ok: false,
+        status: resp.status,
+        error: (data && data.error) ? data.error : ("Worker responded with HTTP " + resp.status)
+      };
+    }
+    return data;
+  }
+
   return {
     canonicalJsonStringify: canonicalJsonStringify,
     sha384Bytes: sha384Bytes,
@@ -755,6 +788,7 @@
     normalizeCheckoutCart: normalizeCheckoutCart,
     buildOfflineReceipt: buildOfflineReceipt,
     verifyOfflineReceipt: verifyOfflineReceipt,
+    fetchStripeSessionStatus: fetchStripeSessionStatus,
     runCheckout: runCheckout
   };
 }));

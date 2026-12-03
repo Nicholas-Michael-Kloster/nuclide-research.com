@@ -451,3 +451,92 @@ test("POST /api/webhooks/stripe validates HMAC-SHA-256 without Origin, handles m
   );
   assert.equal(invalidSigRes.status, 400);
 });
+
+test("GET /embed returns nonce-protected PCI-DSS Stripe embed host locked to ALLOWED_ORIGIN", async () => {
+  const worker = await loadWorker();
+  const res = await worker.fetch(
+    new Request("https://worker.nuclide-research.com/embed", { method: "GET" }),
+    makeMockEnv()
+  );
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("Content-Type") || "", /^text\/html/i);
+  assert.equal(res.headers.get("Cache-Control"), "no-store");
+  assert.equal(res.headers.get("Referrer-Policy"), "no-referrer");
+  const csp = res.headers.get("Content-Security-Policy") || "";
+  assert.ok(csp.includes(`frame-ancestors ${ALLOWED_ORIGIN}`), `Expected frame-ancestors ${ALLOWED_ORIGIN}, got: ${csp}`);
+  assert.ok(csp.includes("https://js.stripe.com"), "Expected Stripe.js allowlisted in /embed CSP");
+  const nonceMatch = csp.match(/'nonce-([0-9a-f]{32})'/);
+  assert.ok(nonceMatch, `Expected 32-hex CSP nonce, got: ${csp}`);
+  const html = await res.text();
+  assert.ok(html.includes(`nonce="${nonceMatch[1]}"`), "Inline script must carry matching CSP nonce");
+  assert.ok(html.includes("nuclide:stripe-ready"), "Embed must signal readiness via postMessage");
+  assert.ok(html.includes("nuclide:stripe-mount"), "Embed must accept credentials via origin-checked postMessage");
+  assert.equal(html.includes(MOCK_GATEWAY_KEY), false, "Embed HTML must never leak STRIPE_SECRET_KEY");
+});
+
+test("GET /api/checkout/status validates session_id, checks origin, and returns masked confirmation fields", async () => {
+  const worker = await loadWorker();
+
+  // Bad session_id rejected without calling Stripe
+  await withMockedFetch(
+    async () => {
+      throw new Error("Stripe upstream must not be called on invalid session_id");
+    },
+    async () => {
+      const badRes = await worker.fetch(
+        new Request("https://worker.nuclide-research.com/api/checkout/status?session_id=../../evil", {
+          method: "GET",
+          headers: { Origin: ALLOWED_ORIGIN }
+        }),
+        makeMockEnv()
+      );
+      assert.equal(badRes.status, 400);
+      const badOrigin = await worker.fetch(
+        new Request("https://worker.nuclide-research.com/api/checkout/status?session_id=cs_test_abc123", {
+          method: "GET",
+          headers: { Origin: "https://evil.example.com" }
+        }),
+        makeMockEnv()
+      );
+      assert.equal(badOrigin.status, 403);
+    }
+  );
+
+  // Valid paid session returns safe masked payload (no client_secret or raw email)
+  await withMockedFetch(
+    async (url, init) => {
+      assert.equal(url, "https://api.stripe.com/v1/checkout/sessions/cs_test_abc123");
+      assert.equal(init.method, "GET");
+      assert.equal(init.headers.Authorization, `Bearer ${MOCK_GATEWAY_KEY}`);
+      return new Response(
+        JSON.stringify({
+          id: "cs_test_abc123",
+          status: "complete",
+          payment_status: "paid",
+          amount_total: 4900,
+          currency: "usd",
+          client_secret: "cs_test_secret_must_not_leak",
+          customer_details: { email: "buyer@example.com" }
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    },
+    async () => {
+      const okRes = await worker.fetch(
+        new Request("https://worker.nuclide-research.com/api/checkout/status?session_id=cs_test_abc123", {
+          method: "GET",
+          headers: { Origin: ALLOWED_ORIGIN }
+        }),
+        makeMockEnv()
+      );
+      assert.equal(okRes.status, 200);
+      const data = await okRes.json();
+      assert.equal(data.ok, true);
+      assert.equal(data.status, "complete");
+      assert.equal(data.payment_status, "paid");
+      assert.equal(data.amount_total, 4900);
+      assert.equal(data.customer_email_masked, "bu***@example.com");
+      assert.equal("client_secret" in data, false, "Status endpoint must never return client_secret");
+    }
+  );
+});

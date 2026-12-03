@@ -513,6 +513,26 @@
   }
 }
 
+.stripe-embed-frame {
+  display: block;
+  width: 100%;
+  min-height: 580px;
+  border: 1px solid rgba(212, 169, 98, 0.35);
+  border-radius: 12px;
+  background: #1A1416;
+}
+
+.checkout-confirm-banner {
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  color: #D1FAE5;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .shop-card:hover,
   .shop-card:hover .shop-thumb {
