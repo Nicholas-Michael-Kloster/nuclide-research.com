@@ -108,6 +108,24 @@
   color: var(--teal);
 }
 
+.focus-grid .cap-card code,
+main code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.support-inline-link {
+  margin-top: 10px !important;
+}
+
+.support-shop-callout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
 /* Stewardship Tiers Grid */
 .support-tier-grid {
   display: grid;

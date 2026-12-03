@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Open-Research Stewardship &amp; Collector Editions | NuClide Research</title>
-  <meta name="description" content="Open-research stewardship for Zoe and NuClide Research: $0.00 public browser tools forever, Desktop OS and mobile maintenance, fixed-scope defensive audits, and woven collector editions.">
+  <title>Free Public Tools &amp; Opt-In GitHub Sponsors Patronage | NuClide Research</title>
+  <meta name="description" content="$0.00 public browser tools forever and opt-in GitHub Sponsors patronage for Zoe and NuClide Research, with direct links to the fixed-price Storefront (/shop/) and Public Research Index (/research/).">
   <meta name="theme-color" content="#F5EDE0">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
@@ -20,10 +20,10 @@
   <header class="topbar">
     <div class="container topbar-sym">
       <nav class="nav-wing nav-left" aria-label="Primary sections left">
-        <a href="../index.html">Zoe Home</a>
+        <a href="../shop/index.html">Shop</a>
+        <a href="../research/index.html">Research</a>
         <a href="../ablation/index.html">Ablation</a>
         <a href="../sisters/index.html">9 Sisters</a>
-        <a href="../vault/index.html">Vault</a>
       </nav>
 
       <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
@@ -36,10 +36,12 @@
 
       <div class="nav-wing nav-right">
         <nav class="nav-right-links" aria-label="Primary sections right">
+          <a href="../vault/index.html">Vault</a>
           <a href="../crypto-lab/index.html">Crypto Lab</a>
           <a href="../audit/index.html">Audits</a>
           <a href="../support/index.html" class="is-active" aria-current="page">Support</a>
         </nav>
+        <button type="button" id="cartDrawerToggle" class="cart-pill" aria-expanded="false" aria-controls="cartDrawer" aria-label="Open shopping cart">Cart <span id="cartBadgeCount" class="cart-badge">0</span></button>
         <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
           <span id="themeToggleLabel">Velvet</span>
         </button>
@@ -52,38 +54,109 @@
     <!-- Mobile Symmetrical Drawer -->
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
       <a href="../index.html">Zoe Home</a>
+      <a href="../shop/index.html">Shop</a>
+      <a href="../research/index.html">Research</a>
       <a href="../ablation/index.html">Ablation</a>
       <a href="../sisters/index.html">9 Sisters Atelier</a>
       <a href="../vault/index.html">Zero-Knowledge Vault</a>
       <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
       <a href="../audit/index.html">72h Audits &amp; CLI</a>
-      <a href="../support/index.html" class="is-active" aria-current="page">Support &amp; Editions (Active)</a>
-      <a href="#editions">Jump: Collector Editions</a>
-      <a href="#tiers">Jump: Stewardship Tiers</a>
+      <a href="../support/index.html" class="is-active" aria-current="page">Support &amp; Patronage</a>
+      <a href="#free-tools">Jump: $0.00 Public Tools</a>
+      <a href="#tiers">Jump: GitHub Sponsors Tiers</a>
+      <a href="#editions">Jump: Collector Plates</a>
+      <a href="#focus">Jump: Research &amp; Maintenance</a>
       <a href="#audits">Jump: Audits &amp; Grants</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- FOLIO SUBHERO -->
+    <!-- FOLIO SUBHERO: FREE PUBLIC TOOLS + OPT-IN PATRONAGE -->
     <section class="folio-subhero support-subhero">
       <div class="container">
         <div class="support-hero-inner">
-          <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>$0.00 PUBLIC TOOLS FOREVER &middot; 0% GITHUB SPONSORS FEE</p>
-          <h1>Open-Research Stewardship &amp; Collector Editions</h1>
+          <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>$0.00 PUBLIC BROWSER TOOLS FOREVER · OPT-IN GITHUB SPONSORS PATRONAGE</p>
+          <h1>Free Public Browser Tools &amp; Open Patronage</h1>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
           <p class="hero-lead support-hero-lead">
-            All public browser tools (Talk to Zoe Gear 1 and local Gear 2, the <strong>9 Sisters Atelier</strong>,
-            the <strong>Browser Crypto Lab</strong>, and the <strong>Zero-Knowledge Vault</strong>) remain
-            <code>$0.00</code> with zero paywalls and zero cloud tracking. Optional GitHub Sponsors patronage and
-            licensing sustain desktop OS builds, mobile signing, local hardware, and collector editions.
+            Every public browser tool on <strong>NuClide Research</strong> (Talk to Zoe Gear 1 &amp; local Gear 2, the
+            <strong>9 Sisters Atelier</strong>, the <strong>Browser Crypto Lab</strong>, and the <strong>Zero-Knowledge Vault</strong>)
+            is <code>$0.00</code> forever with zero paywalls and zero cloud tracking. Use <strong>GitHub Sponsors</strong> below for
+            voluntary patronage, or visit <a href="../shop/index.html" class="card-link">Door 1: Storefront</a> for direct fixed-price
+            on-site cart checkout and <a href="../research/index.html" class="card-link">Door 2: Research Index</a> for verified proofs.
           </p>
           <div class="hero-actions support-hero-actions">
-            <a class="btn btn-ruby" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">View on GitHub Sponsors</a>
-            <a class="btn btn-folio" href="#editions">Collector Editions</a>
-            <a class="btn btn-teal-folio" href="../ablation/index.html">Explore Ablation</a>
+            <a class="btn btn-ruby" href="../shop/index.html">Door 1: Fixed-Price Storefront</a>
+            <a class="btn btn-teal-folio" href="../research/index.html">Door 2: Proofs &amp; Math Index</a>
+            <a class="btn btn-folio" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Opt-In GitHub Sponsors</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- FREE $0.00 PUBLIC BROWSER TOOLS -->
+    <section id="free-tools" class="section section-vellum-alt">
+      <div class="container">
+        <header class="chapter-head">
+          <p class="chapter-num">$0.00 FOREVER · ZERO TELEMETRY · OFFLINE-CAPABLE</p>
+          <h2>Free Public Browser Tools</h2>
+          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+          <p class="chapter-intro">
+            All browser utilities run 100% locally in vanilla JS over both <code>https://</code> and <code>file://</code> with zero sign-ups.
+          </p>
+        </header>
+
+        <div class="focus-grid">
+          <article class="cap-card">
+            <span class="cap-kicker">$0.00 · GEAR 1 &amp; 2</span>
+            <h3>Talk to Zoe &amp; 9 Sisters</h3>
+            <p>Deterministic Gear-1 Zoe-ELIZA and loopback Qwen2.5 chat plus the interactive 9-Sister Hexagonal Atelier.</p>
+            <p class="support-inline-link"><a href="../sisters/index.html" class="card-link">Open 9 Sisters Atelier &rarr;</a></p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-kicker">$0.00 · AIR-GAPPED</span>
+            <h3>Browser Crypto Lab</h3>
+            <p>6 interactive pure-JS labs (ECB, CTR, LCG, CNSA 2.0 CBOM, Round-Diffusion Cliff, SHA-512 length-extension vs 5 immune refusals).</p>
+            <p class="support-inline-link"><a href="../crypto-lab/index.html" class="card-link">Open Crypto Lab &rarr;</a></p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-kicker">$0.00 · WEBCRYPTO</span>
+            <h3>Zero-Knowledge Vault</h3>
+            <p>Client-side PBKDF2-HMAC-SHA-384 (600,000 iterations) + AES-256-GCM <code>.nuclide.seal</code> v1 sealer and live Merkle root verifier.</p>
+            <p class="support-inline-link"><a href="../vault/index.html" class="card-link">Open Vault &rarr;</a></p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-kicker">DOOR 1 &amp; DOOR 2</span>
+            <h3>Direct Shop &amp; Research</h3>
+            <p>Prefer fixed-price on-site checkout without leaving the site, or inspect full paired negative controls and SHA-256 verification commands.</p>
+            <p class="support-inline-link"><a href="../shop/index.html" class="card-link">Visit Storefront</a> &middot; <a href="../research/index.html" class="card-link">Research Index</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB SPONSORS PATRONAGE TIERS -->
+    <section id="tiers" class="section section-vellum">
+      <div class="container">
+        <header class="chapter-head">
+          <p class="chapter-num">OPT-IN PATRONAGE · 0% GITHUB SPONSORS FEE</p>
+          <h2>GitHub Sponsors Patronage Tiers</h2>
+          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+          <p class="chapter-intro">
+            Optional monthly and one-time patronage sustaining independent OS builds, mobile signing, and open science.
+            Looking for direct fixed-price checkout with a persistent cart and SHA-384 receipt instead? Visit <a href="../shop/index.html" class="card-link">Door 1: Storefront</a>.
+          </p>
+        </header>
+
+        <div class="centered-pills" role="tablist" aria-label="Stewardship Tier Cadence">
+          <button class="filter-btn is-active" id="tabMonthly" type="button" role="tab" aria-selected="true" data-tier-tab="monthly">Monthly Patronage (6)</button>
+          <button class="filter-btn" id="tabOnetime" type="button" role="tab" aria-selected="false" data-tier-tab="onetime">One-Time Patronage (8)</button>
+        </div>
+
+        <div class="support-tier-grid" id="tierGrid"></div>
       </div>
     </section>
 
@@ -91,12 +164,12 @@
     <section id="editions" class="section section-vellum-alt">
       <div class="container">
         <header class="chapter-head">
-          <p class="chapter-num">ORIGINAL ZOE ARTWORK &middot; 300-DPI PRINT MASTERS</p>
+          <p class="chapter-num">ORIGINAL ZOE ARTWORK · 300-DPI PRINT MASTERS</p>
           <h2>Collector Editions Preview</h2>
           <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
           <p class="chapter-intro">
-            Original woven patches, vinyl stickers, and pinback buttons created for open-research supporters, kept
-            strictly distinct from computed scientific telemetry under <code>CONSTITUTION.md</code>.
+            Original woven patches, vinyl stickers, and pinback buttons kept strictly distinct from computed scientific telemetry under <code>CONSTITUTION.md</code>.
+            Order individual SKUs or save $7 to $57 on bundles directly via <a href="../shop/index.html#comparison" class="card-link">Door 1: Storefront</a>.
           </p>
         </header>
 
@@ -106,7 +179,7 @@
               <img class="merch-img" src="./assets/patch-bauhaus.jpg" alt="1984 Bauhaus GEM 3.5 inch woven iron-on patch preview" width="600" height="600" loading="eager">
             </div>
             <div class="edition-body">
-              <span class="cap-kicker">WOVEN PATCH &middot; 3.5&Prime;</span>
+              <span class="cap-kicker">WOVEN PATCH &middot; 3.5&Prime; &middot; $40.00 IN SHOP</span>
               <h3>1984 Bauhaus GEM Patch</h3>
               <p>Merrowed-edge woven iron-on patch celebrating <code>ZOE &middot; STEM ENGINE &middot; WITH PLAY</code>.</p>
             </div>
@@ -117,7 +190,7 @@
               <img class="merch-img" src="./assets/patch-skyward.jpg" alt="Skyward GEM Kite 3.5 inch woven iron-on patch preview" width="600" height="600" loading="eager">
             </div>
             <div class="edition-body">
-              <span class="cap-kicker">WOVEN PATCH &middot; 3.5&Prime;</span>
+              <span class="cap-kicker">WOVEN PATCH &middot; 3.5&Prime; &middot; $40.00 IN SHOP</span>
               <h3>Skyward GEM Kite Patch</h3>
               <p>Woven iron-on edition featuring crescent starlight, kite flight, and faceted Ruby GEM.</p>
             </div>
@@ -128,7 +201,7 @@
               <img class="merch-img" src="./assets/patch-neurogarden.jpg" alt="Neurogarden Rose and GEM 3.5 inch woven iron-on patch preview" width="600" height="600" loading="eager">
             </div>
             <div class="edition-body">
-              <span class="cap-kicker">WOVEN PATCH &middot; 3.5&Prime;</span>
+              <span class="cap-kicker">WOVEN PATCH &middot; 3.5&Prime; &middot; $40.00 IN SHOP</span>
               <h3>Neurogarden Rose &amp; GEM Patch</h3>
               <p>Woven iron-on edition depicting a faceted Ruby GEM blooming inside a botanical garden.</p>
             </div>
@@ -139,7 +212,7 @@
               <img class="merch-img" src="./assets/nine_sisters_sticker_sheet_4x6in.svg" alt="4x6 inch 9 Canonical Sisters Kiss-Cut Collector Sticker Sheet" width="400" height="600" loading="eager">
             </div>
             <div class="edition-body">
-              <span class="cap-kicker">KISS-CUT SHEET &middot; 4&Prime;&times;6&Prime;</span>
+              <span class="cap-kicker">KISS-CUT SHEET &middot; 4&Prime;&times;6&Prime; &middot; $15.00 IN SHOP</span>
               <h3>9-Sisters Collector Sheet</h3>
               <p>All 9 bespoke vector sister emblems and Independent OS badges on a Ruby-to-Teal backing.</p>
             </div>
@@ -150,7 +223,7 @@
               <img class="merch-img" src="./assets/zoe_ruby_gem_sticker_3in.svg" alt="Zoe 3 inch Ruby GEM Die-Cut Vinyl Sticker" width="300" height="300" loading="eager">
             </div>
             <div class="edition-body">
-              <span class="cap-kicker">DIE-CUT VINYL &middot; 3&Prime;</span>
+              <span class="cap-kicker">DIE-CUT VINYL &middot; 3&Prime; &middot; $9.00 IN SHOP</span>
               <h3>Zoe Ruby GEM Sticker</h3>
               <p>Weatherproof matte vinyl die-cut emblem in Deep Crimson Ruby and Deep Ocean Teal.</p>
             </div>
@@ -161,11 +234,16 @@
               <img class="merch-img" src="./assets/zoe_ruby_gem_button_1.25in.svg" alt="Zoe 1.25 inch Ruby GEM Pinback Button" width="300" height="300" loading="eager">
             </div>
             <div class="edition-body">
-              <span class="cap-kicker">METAL PINBACK &middot; 1.25&Prime;</span>
+              <span class="cap-kicker">METAL PINBACK &middot; 1.25&Prime; &middot; $8.00 IN SHOP</span>
               <h3>Zoe Ruby GEM Button</h3>
               <p>Classic metal pinback button finished with full Deep Crimson Ruby wrap bleed.</p>
             </div>
           </article>
+        </div>
+
+        <div class="support-shop-callout">
+          <a class="btn btn-ruby" href="../shop/index.html">Add Collector Editions to Cart in Shop</a>
+          <a class="btn btn-folio" href="../shop/index.html#comparison">Compare Bundle Savings ($25 Pack / $95 Box)</a>
         </div>
       </div>
     </section>
@@ -210,29 +288,8 @@
       </div>
     </section>
 
-    <!-- GITHUB SPONSORS & COLLECTOR EDITIONS TIERS -->
-    <section id="tiers" class="section section-vellum-alt">
-      <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">OPT-IN PATRONAGE &middot; ZERO PAYWALLS</p>
-          <h2>GitHub Sponsors &amp; Collector Editions</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-          <p class="chapter-intro">
-            Every browser tool remains <code>$0.00</code> forever. Browse optional monthly and one-time stewardship tiers below.
-          </p>
-        </header>
-
-        <div class="centered-pills" role="tablist" aria-label="Stewardship Tier Cadence">
-          <button class="filter-btn is-active" id="tabMonthly" type="button" role="tab" aria-selected="true" data-tier-tab="monthly">Monthly Tiers (6)</button>
-          <button class="filter-btn" id="tabOnetime" type="button" role="tab" aria-selected="false" data-tier-tab="onetime">One-Time Tiers (8)</button>
-        </div>
-
-        <div class="support-tier-grid" id="tierGrid"></div>
-      </div>
-    </section>
-
     <!-- FIXED-SCOPE AUDITS & OPEN-SCIENCE GRANTS -->
-    <section id="audits" class="section section-vellum">
+    <section id="audits" class="section section-vellum-alt">
       <div class="container">
         <header class="chapter-head">
           <p class="chapter-num">ENGAGEMENTS &amp; GRANT REVIEW</p>
@@ -247,11 +304,12 @@
             <p>
               Led by <strong>NuClide Research</strong> (6 assigned CVEs, CISA ICS advisory, creator of
               <strong>Ablation</strong>, <strong>Kevlar</strong> MCP firewall, and the 10-component
-              <strong>Unified Defensive Security Service</strong>). Available for fixed-scope offline firmware review,
-              cryptographic hygiene verification, and agent egress firewall auditing.
+              <strong>Unified Defensive Security Service</strong>). Fixed-scope 72-hour air-gapped audits
+              ($2,500 Startup / $9,500 Enterprise) can be added directly to your cart in the storefront or sponsored via GitHub.
             </p>
             <div class="audit-actions">
-              <a class="btn btn-folio btn-sm" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">View on GitHub Sponsors &rarr;</a>
+              <a class="btn btn-ruby btn-sm" href="../shop/index.html">Order Fixed-Scope Audit in Shop</a>
+              <a class="btn btn-folio btn-sm" href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub Sponsors &rarr;</a>
             </div>
           </article>
 
@@ -260,12 +318,13 @@
             <h3>Open-Source Grants &amp; Public Tooling</h3>
             <p>
               Grant reviewers (NLnet / NGI Zero, OTF, Sovereign Tech Fund, Emergent Ventures) can verify our
-              100% client-side <strong>Browser Crypto Lab</strong>, <strong>Zero-Knowledge Vault</strong>,
-              <strong>Ablation</strong> showcase, and <strong>72-Hour Audits</strong> directly in-browser:
+              <strong>Public Research Index</strong>, 100% client-side <strong>Browser Crypto Lab</strong>,
+              <strong>Zero-Knowledge Vault</strong>, and <strong>72-Hour Audits</strong> directly in-browser:
             </p>
             <div class="audit-actions">
+              <a class="btn btn-teal-folio btn-sm" href="../research/index.html">Research Index</a>
               <a class="btn btn-ruby btn-sm" href="../crypto-lab/index.html">Crypto Lab</a>
-              <a class="btn btn-teal-folio btn-sm" href="../vault/index.html">Vault</a>
+              <a class="btn btn-folio btn-sm" href="../vault/index.html">Vault</a>
               <a class="btn btn-folio btn-sm" href="../audit/index.html">72h Audits &amp; CLI</a>
             </div>
           </article>
@@ -274,7 +333,7 @@
     </section>
 
     <!-- COMPACT CONSTITUTIONAL COLOPHON -->
-    <section id="constitution" class="section section-vellum-alt colophon-band">
+    <section id="constitution" class="section section-vellum colophon-band">
       <div class="container">
         <div class="colophon-compact">
           <p class="chapter-num">CONSTITUTIONAL INVARIANTS &middot; ZERO EXTERNAL TELEMETRY</p>
@@ -289,7 +348,7 @@
             <code>external_actions = 0</code>
           </div>
           <p class="colophon-compact-note">
-            Individual open-research stewardship (not a 501(c)(3) tax-deductible charity). Public browser tools remain <code>$0.00</code> forever.
+            Individual open-research patronage (not a 501(c)(3) tax-deductible charity). Public browser tools remain <code>$0.00</code> forever.
           </p>
         </div>
       </div>
@@ -302,6 +361,8 @@
       <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
       <div class="footer-links">
         <a href="../index.html">Zoe Home</a>
+        <a href="../shop/index.html">Shop</a>
+        <a href="../research/index.html">Research</a>
         <a href="../ablation/index.html">Ablation</a>
         <a href="../sisters/index.html">9 Sisters</a>
         <a href="../vault/index.html">Vault</a>
@@ -311,7 +372,7 @@
         <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors</a>
       </div>
-      <div class="footer-note">Verified live via 74-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
+      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
     </div>
   </footer>
 

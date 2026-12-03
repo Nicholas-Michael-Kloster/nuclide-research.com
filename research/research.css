@@ -1,0 +1,209 @@
+/* ==========================================================================
+   nuclide-research.com/research - Door 2 Proofs & Verification Index
+   Inherits Archival Vellum & Nocturnal Velvet tokens from ../styles.css
+   Zero external CDNs | Zero horizontal overflow at 390px
+   ========================================================================== */
+
+.research-subhero {
+  padding: 42px 0 36px;
+}
+
+.research-hero-inner {
+  max-width: 80ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.research-hero-lead {
+  margin: 0 auto;
+  max-width: 72ch;
+}
+
+.research-hero-actions {
+  justify-content: center;
+}
+
+.research-guard-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.research-boundary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.research-boundary-chips .chip-btn {
+  background: var(--bg-card);
+  color: var(--ink-soft);
+  border-color: var(--rule);
+}
+
+.research-boundary-chips .chip-btn.is-active {
+  background: var(--ruby);
+  border-color: var(--ruby);
+  color: #fff;
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.research-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1.5px solid var(--rule);
+  border-top: 3px solid var(--ruby);
+  box-shadow: var(--shadow-folio);
+  min-width: 0;
+}
+
+.research-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.research-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.research-domain-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.research-status-badge {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(31, 92, 69, 0.12);
+  border: 1px solid rgba(31, 92, 69, 0.34);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.research-card h3 {
+  font-size: 1.18rem;
+  line-height: 1.25;
+}
+
+.research-contract-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.research-contract-row code {
+  color: var(--ruby);
+  background: var(--bg-page);
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--rule-soft);
+  overflow-wrap: anywhere;
+}
+
+.research-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.research-block-title {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ruby);
+}
+
+.research-block-title.is-control {
+  color: var(--teal);
+}
+
+.research-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.52;
+}
+
+.research-digests {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.research-digest-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  margin-bottom: 3px;
+}
+
+.research-digest-hex {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.research-cmd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.research-empty-notice {
+  margin: 20px 0 0;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px dashed var(--rule);
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 960px) {
+  .research-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .research-card {
+    padding: 18px;
+  }
+}

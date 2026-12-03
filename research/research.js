@@ -1,0 +1,658 @@
+/* ==========================================================================
+   nuclide-research.com/research/research.js - Door 2 Proofs & Math Index
+   100% Vanilla JS | Strict CSP 'self' | Identical on https:// & file://
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var FALLBACK_RESEARCH_INDEX = [
+    {
+      id: "1A",
+      domain_key: "cryptography",
+      domain_label: "1. Cryptography & PQC",
+      title: "SHA-512 Cryptanalysis Observatory",
+      contract_id: "zoe-sha512-observatory/v1",
+      commit_sha: "03020ce1",
+      source_tag: "zoe-monorepo @ 03020ce1",
+      status: "VERIFIED · 4/4 SIGNAL + 5/5 REFUSED",
+      has_experimental_flags: true,
+      non_clinical_guardrails: true,
+      verified_claims: [
+        "4/4 DECIDE_SIGNAL oracle-matched FIPS 180-4 SHA-512 length-extension exploits (key_len 9, 19, 64, 128).",
+        "Reduced-round 1..80 diffusion cliff mapped at r=20 (z=46,063.52 at r=1, z=1,524.80 at r=16, z=2.6793 ABSTAIN_INSUFFICIENT_EVIDENCE at r=20, SAC=0.4996 at r=80)."
+      ],
+      negative_controls: [
+        "5/5 REFUSED_IMPOSSIBLE (recovered=None, forged=False) on hmac_sha512, sha512_256, sha3_512, blake2b, and blake3.",
+        "5/5 malformed inputs rejected cleanly.",
+        "Full 80-round collision/preimage REFUSED_IMPOSSIBLE (full80_break_claimed=False; generic bounds ~2^256 classical / ~2^170.7 BHT collision, ~2^512 classical / ~2^256 Grover preimage)."
+      ],
+      boundaries: {
+        advisory_only: true,
+        offline_and_100pct_legal: true,
+        full80_break_claimed: false,
+        clinical_action_authorized: false,
+        sentience_claimed: false
+      },
+      evidence_sha256: [
+        {
+          label: "Observatory Report SHA-256",
+          digest: "a228ddd151c362aeda04b0fef32d1cc840c8f8d9292ceff4742f743e3a51b2ea"
+        }
+      ],
+      verify_commands: [
+        "PYTHONPATH=/media/cowboy/research/zoe-monorepo/guiai-lab /home/cowboy/security-tools/bin/python3 /media/cowboy/research/zoe-monorepo/scripts/verify_sha512_observatory.py"
+      ]
+    },
+    {
+      id: "1B",
+      domain_key: "cryptography",
+      domain_label: "1. Cryptography & PQC",
+      title: "Next-Gen Primitive & CNSA 2.0 PQC Benchmark",
+      contract_id: "zoe-nextgen-crypto-bench/v1",
+      commit_sha: "03020ce1",
+      source_tag: "zoe-monorepo @ 03020ce1",
+      status: "VERIFIED · 10 PRIMITIVES + CLIFF CHECK",
+      has_experimental_flags: true,
+      non_clinical_guardrails: false,
+      verified_claims: [
+        "10 primitives benchmarked with explicit backends: SHA-384 444.24 MB/s, SHA-512 276.924 MB/s, SHAKE256 281.088 MB/s, KMAC256 214.132 MB/s, SHA3-512 157.119 MB/s.",
+        "BLAKE3 0.834 MB/s pure-Python reference + 6/6 official vectors; ML-KEM-1024 41.79 op/s lab model; ML-DSA-87 0.27 op/s lab model; LMS/XMSS 206.35 op/s; KLOSTER-SPONGE-TREE-512 0.317 MB/s ref."
+      ],
+      negative_controls: [
+        "KLOSTER-SPONGE-TREE-512 diffusion cliff at r=4 (z=29,649.23 at r=1 -> z=0.406 ABSTAIN_INSUFFICIENT_EVIDENCE at r=4..12)."
+      ],
+      boundaries: {
+        experimental_only: true,
+        production_ready: false,
+        independent_peer_review: false,
+        unbreakable_claim: false,
+        full80_sha512_break_claimed: false
+      },
+      evidence_sha256: [
+        {
+          label: "Next-Gen Bench Report SHA-256",
+          digest: "76daf341ebc91b9fefeb028ca1f1c6d8cd0fe1f172282332cbd36cab44ee9ebf"
+        }
+      ],
+      verify_commands: [
+        "PYTHONPATH=/media/cowboy/research/zoe-monorepo/guiai-lab /home/cowboy/security-tools/bin/python3 /media/cowboy/research/zoe-monorepo/scripts/verify_nextgen_crypto_bench.py"
+      ]
+    },
+    {
+      id: "1C",
+      domain_key: "cryptography",
+      domain_label: "1. Cryptography & PQC",
+      title: "Unified 38-Family Observatory & NuClide CryptoGate",
+      contract_id: "zoe-unified-cryptanalysis-observatory/v1",
+      commit_sha: "870a0647",
+      source_tag: "nuclide-cryptogate @ 870a0647",
+      status: "VERIFIED · 140/140 PYTEST · 0 MYPY",
+      has_experimental_flags: true,
+      non_clinical_guardrails: false,
+      verified_claims: [
+        "23 M2 solvers (0.04 ms to 6.88 s) and Ring 1-4 45/45 verification passing.",
+        "nuclide-cryptogate 140/140 pytest passing, 0 strict mypy issues across 9 source files, NCG-001..NCG-015 scanner active.",
+        "Warm-cache site_integrity SHA-384 Merkle seal 80.19 ms mean (67.5 MB/s, 1.02x vs 81.80 ms) + dual SHA-384 Vault receipt."
+      ],
+      negative_controls: [
+        "100% negative-control abstention (ABSTAIN_INSUFFICIENT_EVIDENCE / REFUSED_IMPOSSIBLE, recovered=None) across paired non-vulnerable inputs."
+      ],
+      boundaries: {
+        advisory_only: true,
+        offline_and_100pct_legal: true,
+        experimental_only: true,
+        production_ready: false,
+        unbreakable_claim: false
+      },
+      evidence_sha256: [
+        {
+          label: "Unified Observatory SHA-256",
+          digest: "a9bf8ab39eeaf823b6f644c31a0f3edda22b6b5863507b94807f11711cbd98dc"
+        },
+        {
+          label: "demo_fintech_repo Scorecard Seal SHA-256",
+          digest: "df443ab7f6b91c0e4658fbe01af7efb7b5d386ae3f083cd30cbaebfcce9690da"
+        }
+      ],
+      verify_commands: [
+        "PYTHONPATH=/home/cowboy/nuclide-cryptogate/src /home/cowboy/security-tools/bin/pytest -q /home/cowboy/nuclide-cryptogate/tests",
+        "PYTHONPATH=/home/cowboy/nuclide-cryptogate/src /home/cowboy/security-tools/bin/python3 -m nuclide_cryptogate.cli site-verify . --tracked-only --json"
+      ]
+    },
+    {
+      id: "2A",
+      domain_key: "os",
+      domain_label: "2. Zoe-GEM OS & C64",
+      title: "Zoe-GEM OS v2.0 Dual-Seal SHA-384 & 55-Unit Unification",
+      contract_id: "zoe-gem-os-suite-verifier/v2",
+      commit_sha: "03020ce1",
+      source_tag: "zoe-monorepo @ 03020ce1",
+      status: "VERIFIED · 10/10 SUITE + 133/133 E2E",
+      has_experimental_flags: false,
+      non_clinical_guardrails: false,
+      verified_claims: [
+        "10/10 suite verifier checks, 122/122 Tiers 1-4 E2E + 133/133 Tiers 1-5 E2E, and 176/176 UEFI pytest passing.",
+        "55 active unified units + 6 folded (0 orphans across 57 component dirs), EXPORT.ACC SHA-384 Merkle airlock (merkle384=ceb98e72611518dd).",
+        "Freestanding C11 zoe_gem_sha512.h passes 8/8 NIST FIPS 180-4 CAVP vectors (185.8 MB/s portable C11; 568 MB/s Pixel 7 ARM64)."
+      ],
+      negative_controls: [
+        "Unilateral UMA transfer blocked (unilateral_blocked=True).",
+        "Tamper & strip/downgrade rejected (tamper_detected=True, strip_rejected=True), traversal blocked, and 4/4 non-loopback sync guards blocked."
+      ],
+      boundaries: {
+        auto_flash_allowed: false,
+        flight_control_authorized: false,
+        external_actions: 0
+      },
+      evidence_sha256: [
+        {
+          label: "Zoe-GEM OS Suite Verifier SHA-256",
+          digest: "1dcde6fb01a46968d60d726e11e9d24729cf08777da23692a9fc41751bb26e34"
+        }
+      ],
+      verify_commands: [
+        "/home/cowboy/security-tools/bin/python3 /media/cowboy/research/zoe-monorepo/scripts/verify_zoe_gem_os_suite.py"
+      ]
+    },
+    {
+      id: "2B",
+      domain_key: "os",
+      domain_label: "2. Zoe-GEM OS & C64",
+      title: "Commodore 64 GEOS64.SYS 6502 VM & Zoe Frontier OS M18",
+      contract_id: "zoe-os-v2-hardening/m18",
+      commit_sha: "db239fc5 / 6f75f8d",
+      source_tag: "zoe-monorepo @ 03020ce1",
+      status: "VERIFIED · 275 PASSED · 37,071 6502 STEPS",
+      has_experimental_flags: false,
+      non_clinical_guardrails: false,
+      verified_claims: [
+        "174,848 B .D64 Commodore 64 GEOS64.SYS verified in pure-Python 14-opcode MOS 6502 VM (37,071 VM steps, VIC-II 320x200 & 3-voice SID chimes).",
+        "Zoe Frontier OS (6f75f8d, 275 passed, 2 skipped) with ZOEZ2(sha384) compaction (11.085x, 90.98% savings, 100% SHA-384 round-trip) and isolated OVMF+KVM boot."
+      ],
+      negative_controls: [
+        "ZOEZ2 rejects 64 MiB frame overflow, truncated EOF, and trailing garbage bytes.",
+        "host_boot_integrity.unchanged=true verified after isolated OVMF+KVM sandbox run."
+      ],
+      boundaries: {
+        host_boot_integrity_unchanged: true,
+        external_actions: 0,
+        cloud_tokens_used: 0
+      },
+      evidence_sha256: [],
+      verify_commands: [
+        "PYTHONPATH=/media/cowboy/research/zoe-monorepo/guiai-lab /home/cowboy/security-tools/bin/pytest -q /media/cowboy/research/zoe-monorepo/guiai-lab/tests/test_zoe_os_v2_hardening.py"
+      ]
+    },
+    {
+      id: "3A",
+      domain_key: "neurology",
+      domain_label: "3. Non-Clinical Neurology",
+      title: "9-Tab PyQt6 neuro_suite & Cycle 2 Pipeline",
+      contract_id: "zoe-neurology-m1-cycle2/v1",
+      commit_sha: "a76bedbb",
+      source_tag: "zoe-monorepo @ a76bedbb",
+      status: "VERIFIED · 403 TESTS · NON-CLINICAL",
+      has_experimental_flags: false,
+      non_clinical_guardrails: true,
+      verified_claims: [
+        "207/207 unit+live + 196/196 sequential E2E (403 tests), 42 strict mypy files (0 errors), 36/36 Dark/FL-41 PNGs.",
+        "7/7 Cycle 2 stages: progressive_scan_diff NIfTI-1 diff (+1.352 mL / +281.67% / 8.379 mm midline shift proxy), asymmetric_resampling_diff (+2.20 mL / 8.548 mm proxy), CYP450 clash auditor, 36-compound C27 + 48-compound BBB screen (mean CNS r_gyr=5.171 A vs blocked 7.269 A)."
+      ],
+      negative_controls: [
+        "Negative control 2a benign pair (levetiracetam + gabapentin) yields 0 clashes.",
+        "Negative control 2b QT negation guard active; BBB PAINS trap controls yield 0 trap leaks."
+      ],
+      boundaries: {
+        advisory_only: true,
+        clinical_action_authorized: false,
+        cure_claim: false,
+        wet_lab_validation_required: true,
+        sentience_claimed: false,
+        zoe_clone_claimed: false,
+        l5_agi_qualified: false
+      },
+      evidence_sha256: [
+        {
+          label: "Neurology M1 Cycle 2 Report SHA-256",
+          digest: "4ea53393616796bbfd6cd6abd561724cd695e79d9eeb4772aad2e2bf4e188220"
+        },
+        {
+          label: "Core Determinism SHA-256",
+          digest: "fb068ab103d4dde997443ff89226c6574746fe6f129f61a0f9df3aa73668bb41"
+        }
+      ],
+      verify_commands: [
+        "/home/cowboy/security-tools/bin/python3 /media/cowboy/research/zoe-monorepo/scripts/verify_neurology_m1_cycle2.py"
+      ]
+    },
+    {
+      id: "3B",
+      domain_key: "neurology",
+      domain_label: "3. Non-Clinical Neurology",
+      title: "Dorothy 3D Human Brain Observatory & Neurogarden Gamma",
+      contract_id: "zoe-dorothy-neurogarden-3d-gamma/v1",
+      commit_sha: "03020ce1",
+      source_tag: "zoe-observatory-and-packages-evidence/v1",
+      status: "VERIFIED · 6/6 OBSERVATORY + 47/47 SEAL",
+      has_experimental_flags: false,
+      non_clinical_guardrails: true,
+      verified_claims: [
+        "6/6 Observatory checks (98 docs, 2,057 links, 0 broken, 146 valid JSONs).",
+        "47/47 Orbit SHA-256 seals OK, Theorem 14 volumetric optics & Kuramoto 40Hz gamma coherence on synthetic expression counts."
+      ],
+      negative_controls: [
+        "synthetic_expression_counts_zero_phi=True (zero PHI) and negative_control_preserved=True."
+      ],
+      boundaries: {
+        synthetic_expression_counts_zero_phi: true,
+        negative_control_preserved: true,
+        patient_specific_recommendation: false,
+        clinical_action_authorized: false,
+        cure_claim: false,
+        wet_lab_validation_required: true
+      },
+      evidence_sha256: [
+        {
+          label: "Dorothy Neurogarden Report SHA-256",
+          digest: "8f96b7c01241959d5a90ca41ad940192f38b87406b45aadb6e553d197622dcbf"
+        },
+        {
+          label: "Observatory & Packages Evidence SHA-256",
+          digest: "15f820c0e42c32c54af042f6bbb9f27239b480c15c523597bd40fb2871df54be"
+        }
+      ],
+      verify_commands: [
+        "/home/cowboy/security-tools/bin/python3 /media/cowboy/research/zoe-monorepo/scripts/verify_dorothy_neurogarden.py"
+      ]
+    },
+    {
+      id: "4A",
+      domain_key: "ablation",
+      domain_label: "4. Ablation Defensive RE",
+      title: "Ablation x Zoe v2.96.0 (37 ISAs, Spatial IR & Ecosystem RE Audit)",
+      contract_id: "zoe-ecosystem-ablation-re/v1",
+      commit_sha: "03020ce1",
+      source_tag: "zoe-monorepo @ 03020ce1",
+      status: "VERIFIED · 2,999 CORPUS · 149/149 KEVLAR",
+      has_experimental_flags: false,
+      non_clinical_guardrails: false,
+      verified_claims: [
+        "Built from scratch across 37 ISAs & Runtimes; 2,999 pytest corpus, 48/48 Zoe Stem, 93/93 ISO 26262 TCL3 (85% gate).",
+        "149/149 Kevlar MCP CDR, 19/19 ecosystem ablation experiments, and 1,081/1,081 adversarial firewall vectors closed."
+      ],
+      negative_controls: [
+        "0/455 benign false positives on the epistemic firewall."
+      ],
+      boundaries: {
+        loopback_only: true,
+        shell: false,
+        defensive_only: true,
+        advisory_only: true,
+        external_actions: 0
+      },
+      evidence_sha256: [
+        {
+          label: "Ecosystem Ablation RE Report SHA-256",
+          digest: "c65c4674ccb66f5eb428662304723e1a868ec7710a8c55c8fc4589cc9b4d417a"
+        },
+        {
+          label: "Core Determinism SHA-256",
+          digest: "6118a5dd082ba3fa0d29b50610297b6131108bff4a19d507829c136851e01c48"
+        }
+      ],
+      verify_commands: [
+        "PYTHONPATH=/media/cowboy/research/zoe-monorepo/guiai-lab /home/cowboy/security-tools/bin/pytest -q /media/cowboy/research/zoe-monorepo/guiai-lab/tests/test_zoe_ablation_bridge.py"
+      ]
+    },
+    {
+      id: "4B",
+      domain_key: "ablation",
+      domain_label: "4. Ablation Defensive RE",
+      title: "Unified Defensive Security Service (zoe defense :8778) & Android APK Self-Audit",
+      contract_id: "zoe-unified-defense/v1",
+      commit_sha: "c8ae40b4",
+      source_tag: "android_ablation_audit.json @ c8ae40b4",
+      status: "VERIFIED · 26/26 TESTS · 0 HIGH/CRITICAL",
+      has_experimental_flags: false,
+      non_clinical_guardrails: false,
+      verified_claims: [
+        "26/26 tests passing (10/10 service + 16/16 workbench).",
+        "0 unwaived first-party CRITICAL/HIGH findings on Android APK self-audit; github_tos_audit.py exits 0."
+      ],
+      negative_controls: [
+        "0 offensive exploit or cracking endpoints exposed behind zoe defense (:8778)."
+      ],
+      boundaries: {
+        action_authorized: false,
+        advisory_only: true,
+        loopback_only_default: true
+      },
+      evidence_sha256: [
+        {
+          label: "Audited Android APK SHA-256",
+          digest: "5f265d99cb7561459fe03f9976c25e4d06ebdbaf2d4aae16417a8665b2cdd6d2"
+        }
+      ],
+      verify_commands: [
+        "PYTHONPATH=/media/cowboy/research/zoe-monorepo/guiai-lab /home/cowboy/security-tools/bin/pytest -q /media/cowboy/research/zoe-monorepo/guiai-lab/tests/test_unified_defense_service.py"
+      ]
+    },
+    {
+      id: "5A",
+      domain_key: "guided-vision",
+      domain_label: "5. Guided Vision Math",
+      title: "3-Layer Zoe Guided Vision Math Engine",
+      contract_id: "zoe-guided-vision-math/v1",
+      commit_sha: "a3d03a8c / f01db8b3",
+      source_tag: "zoe-monorepo @ a3d03a8c, f01db8b3",
+      status: "VERIFIED · 33/33 PYTORCH/ONNX + 162/162 JUNIT",
+      has_experimental_flags: false,
+      non_clinical_guardrails: true,
+      verified_claims: [
+        "Layer 1 (components/zoe-guided-vision/): 33/33 pytest (19 unit + 5 acceptance + 9 empirical challenger), 1.07e-6 ONNX CPU max abs error (<= 1.5e-6), 0 TracerWarnings, 2.89x ONNX CPU speedup (1.094 ms ONNX vs 3.165 ms PyTorch), C++20 LibTorch syntax OK.",
+        "Layer 2 (mobile/android): 162/162 JUnit across 34 suites + 4/4 Pixel 7 Espresso (LiveHudVisionRedesignTest) + 755-1,007 ms cold-to-live, 0.22% 60s soak jank, 201-205 ms $0.00 offline visual turnaround.",
+        "Layer 3 (mobile/apple/Zoe): ZoeGuidedVisionMathEngine.swift stateful ObservableObject parity."
+      ],
+      negative_controls: [
+        "NaN-safe DualSoftmaxModalityGate & TemporalHazardTracker hysteresis (enter=0.55, exit=0.35, alpha=0.25) suppressing alert chatter; clamped urgency 0.70*s_t + 0.30*delta_t."
+      ],
+      boundaries: {
+        advisory_only: true,
+        clinical_action_authorized: false,
+        wet_lab_validation_required: true,
+        sentience_claimed: false,
+        zoe_clone_claimed: false
+      },
+      evidence_sha256: [],
+      verify_commands: [
+        "cd /media/cowboy/research/zoe-monorepo/components/zoe-guided-vision && /home/cowboy/security-tools/bin/pytest -v test_zoe_multimodal_engine.py test_guided_vision_acceptance.py test_guided_vision_challenger.py && /home/cowboy/security-tools/bin/python3 benchmark_ablation.py"
+      ]
+    }
+  ];
+
+  var state = {
+    entries: FALLBACK_RESEARCH_INDEX.slice(),
+    domain: "all",
+    boundary: "all",
+    query: ""
+  };
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === "className") {
+          node.className = attrs[k];
+        } else {
+          node.setAttribute(k, String(attrs[k]));
+        }
+      });
+    }
+    if (text !== undefined) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.className = "sr-only";
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      return ok;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function bindDynamicCopyBtn(btn, targetId) {
+    btn.addEventListener("click", function () {
+      var target = document.getElementById(targetId);
+      if (!target) {
+        return;
+      }
+      var txt = target.textContent || "";
+      var orig = btn.textContent || "Copy";
+      function flash() {
+        btn.textContent = "Copied!";
+        window.setTimeout(function () {
+          btn.textContent = orig;
+        }, 1400);
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(txt).then(flash).catch(function () {
+          if (fallbackCopy(txt)) {
+            flash();
+          }
+        });
+      } else if (fallbackCopy(txt)) {
+        flash();
+      }
+    });
+  }
+
+  function filterEntries() {
+    var q = state.query.trim().toLowerCase();
+    return state.entries.filter(function (item) {
+      if (state.domain !== "all" && item.domain_key !== state.domain) {
+        return false;
+      }
+      if (state.boundary === "experimental" && !item.has_experimental_flags) {
+        return false;
+      }
+      if (state.boundary === "non-clinical" && !item.non_clinical_guardrails) {
+        return false;
+      }
+      if (!q) {
+        return true;
+      }
+      var boundaryStrings = Object.keys(item.boundaries || {}).map(function (k) {
+        return k + "=" + String(item.boundaries[k]);
+      });
+      var digestStrings = (item.evidence_sha256 || []).map(function (d) {
+        return (d.label || "") + " " + (d.digest || "");
+      });
+      var hay = [
+        item.id,
+        item.domain_label,
+        item.title,
+        item.contract_id,
+        item.commit_sha,
+        item.source_tag,
+        item.status,
+        (item.verified_claims || []).join(" "),
+        (item.negative_controls || []).join(" "),
+        boundaryStrings.join(" "),
+        digestStrings.join(" "),
+        (item.verify_commands || []).join(" ")
+      ].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function buildResearchCard(item) {
+    var card = el("article", {
+      className: "research-card",
+      "data-entry-id": item.id
+    });
+
+    var head = el("div", { className: "research-card-head" });
+    var metaRow = el("div", { className: "research-meta-row" });
+    metaRow.appendChild(el("span", { className: "research-domain-badge" }, item.id + " · " + item.domain_label));
+    metaRow.appendChild(el("span", { className: "research-status-badge" }, item.status));
+    head.appendChild(metaRow);
+
+    head.appendChild(el("h3", null, item.title));
+
+    var contractRow = el("div", { className: "research-contract-row" });
+    contractRow.appendChild(el("code", null, item.contract_id));
+    contractRow.appendChild(el("span", null, item.source_tag + " (commit " + item.commit_sha + ")"));
+    head.appendChild(contractRow);
+    card.appendChild(head);
+
+    var claimsBlock = el("div", { className: "research-block" });
+    claimsBlock.appendChild(el("span", { className: "research-block-title" }, "Verified Claims"));
+    var claimsList = el("ul", { className: "research-list" });
+    (item.verified_claims || []).forEach(function (c) {
+      claimsList.appendChild(el("li", null, c));
+    });
+    claimsBlock.appendChild(claimsList);
+    card.appendChild(claimsBlock);
+
+    var negBlock = el("div", { className: "research-block" });
+    negBlock.appendChild(el("span", { className: "research-block-title is-control" }, "Paired Negative Controls & Abstentions"));
+    var negList = el("ul", { className: "research-list" });
+    (item.negative_controls || []).forEach(function (n) {
+      negList.appendChild(el("li", null, n));
+    });
+    negBlock.appendChild(negList);
+    card.appendChild(negBlock);
+
+    var boundBlock = el("div", { className: "research-block" });
+    boundBlock.appendChild(el("span", { className: "research-block-title" }, "Honest & Constitutional Boundaries"));
+    var pills = el("div", { className: "boundary-pills" });
+    Object.keys(item.boundaries || {}).forEach(function (k) {
+      var v = item.boundaries[k];
+      var isGuard = v === false || k === "experimental_only" || k === "wet_lab_validation_required" || k === "advisory_only";
+      pills.appendChild(el("span", {
+        className: "boundary-pill" + (isGuard ? " is-guard" : "")
+      }, k + "=" + String(v)));
+    });
+    boundBlock.appendChild(pills);
+    card.appendChild(boundBlock);
+
+    if (Array.isArray(item.evidence_sha256) && item.evidence_sha256.length > 0) {
+      var digBlock = el("div", { className: "research-block" });
+      digBlock.appendChild(el("span", { className: "research-block-title is-control" }, "Evidence SHA-256 Digest"));
+      var digStack = el("div", { className: "research-digests" });
+      item.evidence_sha256.forEach(function (d) {
+        var box = el("div", { className: "digest-box" });
+        box.appendChild(el("span", { className: "research-digest-label" }, d.label));
+        box.appendChild(el("code", { className: "research-digest-hex" }, d.digest));
+        digStack.appendChild(box);
+      });
+      digBlock.appendChild(digStack);
+      card.appendChild(digBlock);
+    }
+
+    var cmdBlock = el("div", { className: "research-block research-cmd-stack" });
+    cmdBlock.appendChild(el("span", { className: "research-block-title" }, "Verification Command(s)"));
+    (item.verify_commands || []).forEach(function (cmd, idx) {
+      var cmdId = "verifyCmd_" + item.id + "_" + idx;
+      var wrap = el("div", { className: "code-copy-block" });
+      var pre = el("pre");
+      pre.appendChild(el("code", { id: cmdId }, cmd));
+      var copyBtn = el("button", {
+        type: "button",
+        className: "copy-btn",
+        "data-copy-target": cmdId,
+        "aria-label": "Copy verification command for " + item.title
+      }, "Copy");
+      bindDynamicCopyBtn(copyBtn, cmdId);
+      wrap.appendChild(pre);
+      wrap.appendChild(copyBtn);
+      cmdBlock.appendChild(wrap);
+    });
+    card.appendChild(cmdBlock);
+
+    return card;
+  }
+
+  function renderEntries() {
+    var grid = document.getElementById("researchGrid");
+    var badge = document.getElementById("researchCountBadge");
+    var emptyNotice = document.getElementById("researchEmptyNotice");
+    if (!grid) {
+      return;
+    }
+
+    var filtered = filterEntries();
+    grid.textContent = "";
+    var frag = document.createDocumentFragment();
+    filtered.forEach(function (entry) {
+      frag.appendChild(buildResearchCard(entry));
+    });
+    grid.appendChild(frag);
+
+    if (badge) {
+      badge.textContent = filtered.length + " of " + state.entries.length + " evidence entries";
+    }
+    if (emptyNotice) {
+      emptyNotice.hidden = filtered.length > 0;
+    }
+  }
+
+  function bindEvents() {
+    document.querySelectorAll("[data-domain]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.domain = btn.getAttribute("data-domain") || "all";
+        document.querySelectorAll("[data-domain]").forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderEntries();
+      });
+    });
+
+    document.querySelectorAll("[data-boundary]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.boundary = btn.getAttribute("data-boundary") || "all";
+        document.querySelectorAll("[data-boundary]").forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        renderEntries();
+      });
+    });
+
+    var searchInput = document.getElementById("researchSearch");
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value || "";
+        renderEntries();
+      });
+    }
+  }
+
+  function syncRemoteIndexIfOnline() {
+    if (window.location.protocol === "file:" || typeof fetch !== "function") {
+      return;
+    }
+    fetch("../sisters-data.json", { cache: "no-store" })
+      .then(function (resp) {
+        return resp.ok ? resp.json() : null;
+      })
+      .then(function (json) {
+        if (!json || !Array.isArray(json.research_index) || !json.research_index.length) {
+          return;
+        }
+        if (JSON.stringify(json.research_index) === JSON.stringify(state.entries)) {
+          return;
+        }
+        state.entries = json.research_index;
+        renderEntries();
+      })
+      .catch(function () {
+        // Keep embedded fallback index cleanly
+      });
+  }
+
+  function init() {
+    bindEvents();
+    renderEntries();
+    syncRemoteIndexIfOnline();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+}());

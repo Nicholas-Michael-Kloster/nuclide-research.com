@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Storefront &amp; Fixed-Price Editions | NuClide Research</title>
+  <meta name="description" content="Door 1 Storefront for NuClide Research: $0.00 Open Core always free, fixed transparent pricing across software licenses, cryptanalysis lab kits, 72-hour audits, and woven collector editions with instant on-site cart and checkout.">
+  <meta name="theme-color" content="#F5EDE0">
+  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
+  <link rel="alternate icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./shop.css">
+</head>
+<body data-theme="vellum" data-aura="ruby">
+  <script src="../chrome.js"></script>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- SYMMETRICAL BILATERAL RUNNING FOLIO HEADER -->
+  <header class="topbar">
+    <div class="container topbar-sym">
+      <nav class="nav-wing nav-left" aria-label="Primary sections left">
+        <a href="../shop/index.html" class="is-active" aria-current="page">Shop</a>
+        <a href="../research/index.html">Research</a>
+        <a href="../ablation/index.html">Ablation</a>
+        <a href="../sisters/index.html">9 Sisters</a>
+      </nav>
+
+      <a href="../index.html" class="brand-center" aria-label="Zoe - NuClide Research Home">
+        <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="38" height="38" class="brand-icon">
+        <span class="brand-stack">
+          <span class="brand-title">S H O P</span>
+          <span class="brand-sub">NUCLIDE RESEARCH</span>
+        </span>
+      </a>
+
+      <div class="nav-wing nav-right">
+        <nav class="nav-right-links" aria-label="Primary sections right">
+          <a href="../vault/index.html">Vault</a>
+          <a href="../crypto-lab/index.html">Crypto Lab</a>
+          <a href="../audit/index.html">Audits</a>
+          <a href="../support/index.html">Support</a>
+        </nav>
+        <button type="button" id="cartDrawerToggle" class="cart-pill" aria-expanded="false" aria-controls="cartDrawer" aria-label="Open shopping cart">Cart <span id="cartBadgeCount" class="cart-badge">0</span></button>
+        <button type="button" id="themeToggle" class="theme-pill" aria-pressed="false" aria-label="Toggle Archival Vellum and Nocturnal Velvet theme" title="Switch between Archival Vellum and Nocturnal Velvet">
+          <span id="themeToggleLabel">Velvet</span>
+        </button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Symmetrical Drawer -->
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="../index.html">Zoe Home</a>
+      <a href="../shop/index.html" class="is-active" aria-current="page">Shop</a>
+      <a href="../research/index.html">Research</a>
+      <a href="../ablation/index.html">Ablation</a>
+      <a href="../sisters/index.html">9 Sisters Atelier</a>
+      <a href="../vault/index.html">Zero-Knowledge Vault</a>
+      <a href="../crypto-lab/index.html">Browser Crypto Lab</a>
+      <a href="../audit/index.html">72h Audits &amp; CLI</a>
+      <a href="../support/index.html">Support &amp; Patronage</a>
+      <a href="#catalog">Jump: Storefront Catalog</a>
+      <a href="#comparison">Jump: Value Comparison</a>
+      <a href="#checkout">Jump: On-Site Checkout</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- DOOR 1 HERO: 3-SECOND CLARITY -->
+    <section class="folio-subhero shop-subhero">
+      <div class="container">
+        <div class="shop-hero-inner">
+          <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>DOOR 1 · GLASS-BOX STOREFRONT · TRANSPARENT FIXED PRICING</p>
+          <h1>Licenses, Lab Kits, Audits &amp; Collector Editions</h1>
+          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+          <p class="hero-lead shop-hero-lead">
+            <strong>$0.00 Open Core Always Free</strong> | <strong>Fixed Transparent Pricing</strong> | <strong>Instant On-Site Cart &amp; Checkout</strong>.
+            Add software dual-licenses, 8-lab cryptanalysis workbooks, 72-hour air-gapped audits, or woven 9-Sisters
+            collector editions directly to your persistent site-wide cart with zero forced redirect to GitHub Sponsors.
+          </p>
+          <div class="hero-actions shop-hero-actions">
+            <a class="btn btn-ruby" href="#catalog">Browse All 21 SKUs</a>
+            <a class="btn btn-folio" href="#comparison">Compare Value</a>
+            <a class="btn btn-teal-folio" href="#checkout">On-Site Checkout</a>
+            <a class="btn btn-folio" href="../research/index.html">Door 2: Research Index</a>
+          </div>
+          <div class="shop-clarity-strip" aria-label="Storefront guarantees">
+            <span class="bound-pill">21 Fixed-Price SKUs</span>
+            <span class="bound-pill">Zero Client Card Fields</span>
+            <span class="bound-pill">Canonical SHA-384 Receipts Offline</span>
+            <span class="bound-pill">Stripe Edge Worker + MoR Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalog" class="section section-vellum-alt">
+      <div class="container">
+        <header class="chapter-head">
+          <p class="chapter-num">TRANSPARENT CATALOG · AUTHORITATIVE FIXED UNITS</p>
+          <h2>Browse All Storefront Editions</h2>
+          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+          <p class="chapter-intro">
+            Every SKU carries a fixed unit price in USD and a single clear billing cadence. Open Core tools remain <code>$0.00</code> forever.
+          </p>
+        </header>
+
+        <div id="shopFilterBar" class="centered-pills" role="tablist" aria-label="Filter storefront categories">
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-shop-cat="all">All (21)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="software">Software &amp; Licenses</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="lab-kits">Lab Kits</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="audits">72h Audits</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="collector">Collector Editions</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-shop-cat="open-core">Free Open Core</button>
+        </div>
+
+        <div class="folio-toolbar">
+          <div class="folio-search-wrap">
+            <label for="shopSearch" class="sr-only">Search catalog by SKU, product name, or capability</label>
+            <input type="search" id="shopSearch" class="folio-search-input" placeholder="Filter by SKU, tool, ISA, audit scope, or collector item...">
+          </div>
+          <div class="shop-toolbar-meta">
+            <span id="shopCountBadge" class="folio-count-badge" aria-live="polite">21 of 21 SKUs</span>
+            <button type="button" id="shopOpenCartBtn" class="btn btn-teal-folio btn-sm">Open Cart Drawer</button>
+          </div>
+        </div>
+
+        <div id="shopCatalogGrid" class="shop-grid"></div>
+        <p id="shopEmptyNotice" class="shop-empty-notice" hidden>No storefront SKUs matched that filter. Clear search or switch back to All (21).</p>
+      </div>
+    </section>
+
+    <!-- VALUE COMPARISON TABLE -->
+    <section id="comparison" class="section section-vellum">
+      <div class="container">
+        <header class="chapter-head">
+          <p class="chapter-num">PLAIN-NUMBERS VALUE LEDGER · NO HYPE</p>
+          <h2>Transparent Price &amp; Bundle Comparison</h2>
+          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+          <p class="chapter-intro">
+            Direct comparison of standalone SKUs, bundle savings, and fixed commercial dual-licensing without opaque enterprise quotes.
+          </p>
+        </header>
+
+        <div class="folio-table-wrap">
+          <table class="folio-table">
+            <thead>
+              <tr>
+                <th>Offering / Bundle</th>
+                <th>SKU(s)</th>
+                <th>Fixed Price</th>
+                <th>Standalone Baseline</th>
+                <th>What Changes &amp; Exact Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Zoe Free Open Core &amp; Browser Suite</strong></td>
+                <td><code>ZOE-OPEN-CORE</code></td>
+                <td><strong>$0.00</strong> forever</td>
+                <td>Free forever</td>
+                <td>In-browser Gear-1/Qwen2.5 chat, 9 Sisters Atelier, Browser Crypto Lab, Zero-Knowledge Vault, Mobile Open Core + accessibility profiles.</td>
+              </tr>
+              <tr>
+                <td><strong>Zoe Mobile App v1.0.0 (Store Edition)</strong></td>
+                <td><code>ZOE-MOBILE-STORE</code></td>
+                <td><strong>$4.99</strong> one-time</td>
+                <td>vs $20.00/mo ($240/yr) cloud AI</td>
+                <td>Buy once, zero monthly subscription. Signed Android/iOS bundle funding device testing and store signing while keeping offline Qwen2.5 + BYOK free.</td>
+              </tr>
+              <tr>
+                <td><strong>Applied Cryptanalysis &amp; PQC Lab Kit</strong></td>
+                <td><code>CRYP-LAB-SOLO</code> / <code>CRYP-LAB-TEAM</code></td>
+                <td><strong>$49.00</strong> solo / <strong>$499.00</strong> (30 seats)</td>
+                <td>$1,470.00 at 30x solo ($49)</td>
+                <td>Team/University cohort license covers up to 30 seats with <code>SHA256SUMS.lab</code> workbook &amp; deterministic <code>lab_grader.py</code>, saving $971.00 across 30 seats.</td>
+              </tr>
+              <tr>
+                <td><strong>Ablation x Zoe v2.96.0 Commercial</strong></td>
+                <td><code>ABLATION-PRO-ANNUAL</code> / <code>PERP</code> / <code>TEAM</code> / <code>CEROTTO</code></td>
+                <td><strong>$149/yr</strong> or <strong>$199</strong> perp · <strong>$750/yr</strong> · <strong>$1,500/yr</strong></td>
+                <td>Transparent stepped tiers</td>
+                <td>Removes GPL disclosure obligation on original Ablation code across 37 ISAs; Team adds SSDF/TCL3 air-gapped packs; Cerotto adds C11 E01/JSONL forensics.</td>
+              </tr>
+              <tr>
+                <td><strong>9-Sisters Sticker &amp; Button Bundle</strong></td>
+                <td><code>COLLECTOR-STICKER-PACK</code></td>
+                <td><strong>$25.00</strong> one-time</td>
+                <td><strong>$32.00</strong> standalone ($15 + $9 + $8)</td>
+                <td>4&quot;x6&quot; 9-Sisters Kiss-Cut Sheet ($15) + 3&quot; Ruby GEM Vinyl Sticker ($9) + 1.25&quot; Ruby GEM Pinback Button ($8) = $32.00 standalone sum, <strong>save $7.00</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Full 9-Sisters Collector Box (Tracked US)</strong></td>
+                <td><code>COLLECTOR-FULL-BOX</code></td>
+                <td><strong>$95.00</strong> one-time</td>
+                <td><strong>$152.00</strong> (6 SKUs) / <strong>$145.00</strong> (patches + pack)</td>
+                <td>All 3 woven 3.5&quot; patches ($40 x 3 = $120) + 4&quot;x6&quot; sheet ($15) + 3&quot; sticker ($9) + 1.25&quot; button ($8) = $152.00 standalone sum ($145.00 patches + pack), <strong>save $50-$57</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ON-SITE PCI-COMPLIANT CHECKOUT ADAPTER -->
+    <section id="checkout" class="section section-vellum-alt" tabindex="-1">
+      <div class="container">
+        <header class="chapter-head">
+          <p class="chapter-num">ALL THREE + MORE · ZERO CLIENT CARD FIELDS</p>
+          <h2>On-Site Checkout &amp; SHA-384 Order Seal</h2>
+          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+          <p class="chapter-intro">
+            Cart items are re-grounded against the canonical <code>shop_catalog</code> by SKU before checkout.
+            No raw credit-card numbers, security codes, or expiry fields are ever collected in static HTML or JS.
+          </p>
+        </header>
+
+        <div class="checkout-shell">
+          <!-- Left: Re-grounded Cart & Non-PCI Buyer Metadata -->
+          <div class="checkout-panel">
+            <div class="checkout-panel-head">
+              <span class="cap-kicker">STEP 1 · AUTHORITATIVE CART SUMMARY</span>
+              <h3>Order Items &amp; Non-PCI Metadata</h3>
+            </div>
+
+            <div id="checkoutCartStatus" class="checkout-alert" role="status" aria-live="polite"></div>
+            <div id="checkoutCartSummary" class="checkout-summary-list"></div>
+
+            <div class="checkout-subtotal-bar">
+              <span>Authoritative Subtotal (USD)</span>
+              <strong id="checkoutSubtotalReadout">$0.00</strong>
+            </div>
+
+            <div class="checkout-meta-fields">
+              <div class="folio-field">
+                <label for="buyerEmail">Buyer / License Delivery Email (Optional)</label>
+                <input type="email" id="buyerEmail" class="folio-input" autocomplete="email" placeholder="researcher@example.org">
+              </div>
+              <div class="folio-field">
+                <label for="deliveryNotes">Delivery or Cohort Notes (Optional, Non-PCI)</label>
+                <textarea id="deliveryNotes" class="folio-input checkout-textarea" rows="3" placeholder="Organization name, shipping city, or cohort notes (never enter card numbers)."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3-Mode Pluggable Checkout Adapter -->
+          <div class="checkout-panel velvet-plate checkout-velvet-panel">
+            <div class="checkout-panel-head">
+              <span class="cap-kicker checkout-kicker-gold">STEP 2 · ON-SITE CHECKOUT ADAPTER</span>
+              <h3>Select Checkout Mode</h3>
+            </div>
+
+            <div id="adapterModeTabs" class="adapter-tabs" role="tablist" aria-label="Checkout adapter mode">
+              <button type="button" class="mode-tab-btn is-active" role="tab" aria-selected="true" data-adapter-mode="offline_receipt">1. Offline SHA-384 Receipt (Active)</button>
+              <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-adapter-mode="stripe_embedded">2. Stripe Edge Worker</button>
+              <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-adapter-mode="mor_overlay">3. MoR Overlay (Paddle / LS)</button>
+            </div>
+
+            <!-- Mode 1 Panel -->
+            <div id="panelOfflineReceipt" class="adapter-panel">
+              <p class="adapter-desc">
+                Active out of the box over both <code>https://</code> and offline <code>file://</code>.
+                Produces a deterministic canonical sorted-key <code>nuclide-order/v1</code> JSON envelope sealed with a
+                tamper-evident <strong>SHA-384</strong> digest (no client private keys required).
+              </p>
+            </div>
+
+            <!-- Mode 2 Panel -->
+            <div id="panelStripeEmbedded" class="adapter-panel" hidden>
+              <p class="adapter-desc">
+                Posts only <code>{ sku, qty }</code> to your deployed <code>workers/stripe-checkout-worker.js</code> Edge Worker.
+                The Worker computes authoritative USD line totals server-side and returns an Embedded or Hosted Checkout session.
+              </p>
+              <div class="folio-field">
+                <label for="stripeWorkerUrl">Edge Worker URL (<code>https://</code> or <code>http://127.0.0.1</code>)</label>
+                <input type="url" id="stripeWorkerUrl" class="folio-input" placeholder="https://checkout-worker.example.workers.dev">
+              </div>
+              <div class="folio-field">
+                <label for="stripeUiMode">Stripe UI Mode</label>
+                <select id="stripeUiMode" class="folio-select">
+                  <option value="embedded">Embedded Checkout (return_url)</option>
+                  <option value="hosted">Hosted Checkout (success_url + cancel_url)</option>
+                </select>
+              </div>
+              <div id="checkoutMount" class="checkout-mount-box" aria-live="polite">
+                Configure an Edge Worker URL and click Submit Order. When <code>window.Stripe</code> is operator-injected, Embedded Checkout mounts here.
+              </div>
+            </div>
+
+            <!-- Mode 3 Panel -->
+            <div id="panelMorOverlay" class="adapter-panel" hidden>
+              <p class="adapter-desc">
+                Normalizes cart SKUs for Merchant-of-Record overlay checkout (Paddle Billing or Lemon Squeezy) with zero external script tags in the static build.
+              </p>
+              <div class="folio-field">
+                <label for="morProvider">MoR Provider</label>
+                <select id="morProvider" class="folio-select">
+                  <option value="paddle">Paddle Overlay</option>
+                  <option value="lemonsqueezy">Lemon Squeezy Overlay</option>
+                </select>
+              </div>
+              <div class="folio-field">
+                <label for="morVendorId">Vendor / Store ID (Optional)</label>
+                <input type="text" id="morVendorId" class="folio-input" placeholder="vendor_12345">
+              </div>
+              <div class="folio-field">
+                <label for="morCheckoutUrl">Overlay Checkout URL (Optional, <code>https://</code>)</label>
+                <input type="url" id="morCheckoutUrl" class="folio-input" placeholder="https://store.example.com/checkout/...">
+              </div>
+            </div>
+
+            <div class="checkout-submit-row">
+              <button type="button" id="runCheckoutBtn" class="btn btn-ruby btn-lg">Generate Verified SHA-384 Order Receipt</button>
+              <a class="btn btn-gold-velvet btn-sm" href="../support/index.html">Optional: GitHub Sponsors Patronage</a>
+            </div>
+
+            <div id="checkoutStatusBox" class="checkout-status-box" role="status" aria-live="polite"></div>
+
+            <div id="checkoutReceiptOut" class="checkout-receipt-out" hidden>
+              <div class="receipt-out-head">
+                <span class="pill-emerald" id="receiptVerifyPill">SHA-384 VERIFIED</span>
+                <div class="receipt-out-actions">
+                  <button type="button" id="copyReceiptBtn" class="copy-btn" data-copy-target="receiptJsonPre">Copy JSON</button>
+                  <a id="downloadReceiptBtn" class="btn btn-gold-velvet btn-sm" download="order.nuclide-order.json" href="#checkout">Download .nuclide-order.json</a>
+                  <a class="btn btn-folio btn-sm" href="../vault/index.html#panel-seal">Seal in Vault</a>
+                </div>
+              </div>
+              <p id="receiptDigestNote" class="receipt-digest-note"></p>
+              <pre id="receiptJsonPre" class="receipt-json-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT CONSTITUTIONAL COLOPHON -->
+    <section id="constitution" class="section section-vellum colophon-band">
+      <div class="container">
+        <div class="colophon-compact">
+          <p class="chapter-num">GLASS-BOX COMMERCIAL &amp; CONSTITUTIONAL BOUNDARIES</p>
+          <div class="invariant-chips centered-chips">
+            <code>advisory_only = True</code>
+            <code>clinical_action_authorized = False</code>
+            <code>cure_claim = False</code>
+            <code>wet_lab_validation_required = True</code>
+            <code>raw_card_fields_in_static_js = False</code>
+            <code>open_core_price = "$0.00"</code>
+          </div>
+          <p class="colophon-compact-note">
+            Public browser tools remain free forever. For opt-in patronage without purchasing a SKU, visit <a href="../support/index.html" class="card-link">Support &amp; GitHub Sponsors</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-sym">
+      <img src="../assets/zoe-official-avatar-512.png" alt="Official painting of Zoe" width="34" height="34" class="footer-gem">
+      <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
+      <div class="footer-links">
+        <a href="../index.html">Zoe Home</a>
+        <a href="../shop/index.html">Shop</a>
+        <a href="../research/index.html">Research</a>
+        <a href="../ablation/index.html">Ablation</a>
+        <a href="../sisters/index.html">9 Sisters</a>
+        <a href="../vault/index.html">Vault</a>
+        <a href="../crypto-lab/index.html">Crypto Lab</a>
+        <a href="../audit/index.html">Audits</a>
+        <a href="../support/index.html">Support</a>
+        <a href="https://github.com/Nicholas-Michael-Kloster/nuclide-research.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/sponsors/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">Sponsors</a>
+      </div>
+      <div class="footer-note">Verified live via tracked-file CNSA 2.0 SHA-384 Merkle root &amp; W3C SRI. Computational research &amp; defensive security tooling only. Not medical advice or clinical diagnosis.</div>
+    </div>
+  </footer>
+
+  <script src="./checkout-adapter.js" defer></script>
+  <script src="./shop.js" defer></script>
+</body>
+</html>

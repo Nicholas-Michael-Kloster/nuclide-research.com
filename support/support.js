@@ -1,5 +1,5 @@
 /* ==========================================================================
-   nuclide-research.com/support - Stewardship Tiers & Collector Editions
+   nuclide-research.com/support - Opt-In GitHub Sponsors Patronage Tiers
    100% Vanilla JS | Strict CSP 'self' (Zero inline styles/handlers)
    ========================================================================== */
 (function () {
