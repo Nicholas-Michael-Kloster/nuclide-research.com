@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-03T01:54:37Z",
+  "generated_at": "2026-12-03T02:02:14Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 90,
-  "merkle_root_sha384": "7adf9871ad2a236ebf1bb2314d8e72aa44e0bf287381f733fb794a86c9a8e44e5a271e6f5c09ebdea599e528d8046152",
+  "file_count": 94,
+  "merkle_root_sha384": "1b6fbfc4e55fe37dd3a8f9757e2914ff1c93691b23335fec70006320320ec93342c37c5dfd4fc6be747f2242a914f8c2",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -56,10 +56,10 @@
     },
     {
       "path": "app.js",
-      "size_bytes": 170302,
-      "sha256": "e3f5a59000251b844531cea80d90b56bc47995dd8c79b9a9e6753c2f13c390d7",
-      "sha384": "06b757ca284884d6ea4c053a88aad874b229724439015d4fc78e2b0578a571967a58070d4be6ab921c9aded1f835a921",
-      "sri": "sha384-BrdXyihIhNbqTAU6iKrYdLIpckQ5AV1Px44rBXilcZZ6WAcNS+arkhya3tH4Nakh"
+      "size_bytes": 176828,
+      "sha256": "d4ca15aaf5b297dd996afaf67fa8c5b3eeddb650b8a8edf8281e911640cd4c46",
+      "sha384": "ca042849216aa9c997657ed658fdc9d671033670102c166937f38b92d317bc2aab166f175ac47a3b54907dc4199a8431",
+      "sri": "sha384-ygQoSSFqqcmXZX7WWP3J1nEDNnAQLBZpN/OLktMXvCqrFm8XWsR6O1SQfcQZmoQx"
     },
     {
       "path": "assets/ablation/ablation-cli-triage.png",
@@ -200,6 +200,34 @@
       "sha256": "e3a9f9d7c9de69617d4e954603dc81a49d0587d24032a2b44edc1e9ad7d2503a",
       "sha384": "930e6505a2ab677433a50c6662465487235b33d60769524b8c1c23a53bd7bfe1736a6c43b8346dc39a9f4e04bb5533ed",
       "sri": "sha384-kw5lBaKrZ3QzpQxmYkZUhyNbM9YHaVJLjBwjpTvXv+FzamxDuDRtw5qfTgS7VTPt"
+    },
+    {
+      "path": "assets/plates/zoe-university-odyssey-map.svg",
+      "size_bytes": 10423,
+      "sha256": "0b5b3131fcfa288326df68a209f74991838877c17a00f52f8f605a0b9ae9f2f3",
+      "sha384": "bae67860ff321c00927d0d56713a7601f4a2094a020f242c2f09fb06d1bd17324a5990d8e03eca2456b5b4e6473aa069",
+      "sri": "sha384-uuZ4YP8yHACSfQ1WcTp2AfSiCUoCDyQsLwn7BtG9FzJKWZDY4D7KJFa1tOZHOqBp"
+    },
+    {
+      "path": "assets/plates/zoe-university-odyssey-matrix.png",
+      "size_bytes": 466097,
+      "sha256": "4eff401d4b2033a78e415a9fb1e3fdd5128d6e13cbbe5dd0443148ec9f7d1618",
+      "sha384": "ac0d0b961dc5f603b5411a3b8d28e28d1221d70470f156db9ab2b3be87c3d640a0c3f91d96d4cb5d00b05163829f1bfd",
+      "sri": "sha384-rA0Llh3F9gO1QRo7jSjijRIh1wRw8VbbmrKzvofD1kCgw/kdltTLXQCwUWOCnxv9"
+    },
+    {
+      "path": "assets/plates/zoe-university-odyssey-scorecard.svg",
+      "size_bytes": 3655,
+      "sha256": "c025f346230a156e4c49e4288f6a1aac60ed90c2a3f7dcf62e2f3db03dc017b3",
+      "sha384": "061582e3461d0d82d49a6da398b2a2b64ff8b6fe197acae3c87abdbf48d2d8f00e54ee50152c650b71b66b6042825a96",
+      "sri": "sha384-BhWC40YdDYLUmm2jmLKitk/4tv4ZesrjyHq9v0jS2PAOVO5QFSxlC3G2a2BCglqW"
+    },
+    {
+      "path": "assets/plates/zoe-university-odyssey-transfer-pipeline.png",
+      "size_bytes": 381535,
+      "sha256": "c6fc7318743a0027952f273399b1a3e3011171c566469ea593e0deef67666e16",
+      "sha384": "49759b023e4dc7ecece0c19ec9cc8c9e99c290ca6852cc714c8e1827ad7185650a5ef0ca16229d6b26cdfe90e62ebd57",
+      "sri": "sha384-SXWbAj5Nx+zs4MGeycyMnpnCkMpoUsxxTI4YJ61xhWUKXvDKFiKdaybN/pDmLr1X"
     },
     {
       "path": "assets/plates/zoe-vitruvian-anatomy-plate.png",
@@ -427,10 +455,10 @@
     },
     {
       "path": "sisters-data.json",
-      "size_bytes": 123756,
-      "sha256": "a560ae223991fc6f0a5571aded8fd8102575b633dcb08ddb456e26eed4d261ee",
-      "sha384": "ae9a0bd9e21b4bb974a54fb7b36461668a7058365aab3cf2e5bd484238848dcef125a5d0b51eb917882e29fa3c480b5b",
-      "sri": "sha384-rpoL2eIbS7l0pU+3s2RhZopwWDZaqzzy5b1IQjiEjc7xJaXQtR65F4guKfo8SAtb"
+      "size_bytes": 130126,
+      "sha256": "f647a399e2665b6d5f9b9cabf71e630fe430a412ca464dfb4759f65969a45dc6",
+      "sha384": "1a3f6b6ae038c7e3b675182d2bf6c40c3acb1315b21ab5e0246815239b0609fc6430ca02f9a0b68a4d3e558f243fdc07",
+      "sri": "sha384-Gj9rauA4x+O2dRgtK/bEDDrLExWyGrXgJGgVI5sGCfxkMMoC+aC2ik0+VY8kP9wH"
     },
     {
       "path": "sisters/emblems/eliza.svg",

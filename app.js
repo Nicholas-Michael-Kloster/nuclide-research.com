@@ -828,6 +828,30 @@
         "url": "#talk-to-zoe"
       },
       {
+        "id": "university-odyssey",
+        "category": "university-odyssey",
+        "title": "Zoe University Odyssey: 24 OA Records & 5 Body-to-Mind Transfer Modules",
+        "repo": "Nicholas-Michael-Kloster/Zoe (zoe-university-odyssey/)",
+        "commit": "d6302cf3",
+        "status": "5/5 Transfer Modules · 12/12 Params · 5/5 Controls",
+        "summary": "API-verified open-access research harvester, CNSA 2.0 SHA-384 provenance cache, read-only 6-sibling inventory, and 5 runnable Body-to-Mind Creative Intelligence transfer modules spanning MIT (4D auxetic phi=0.70, nu_yx=-0.733333), Stanford (OpenSim isovolumetric ecorche error 4.44e-16), Harvard (Wyss PCC soft contact 2.3558 N vs 9.798 N rigid), Caltech (Kloster A_tau(p) tau=0.58 & Theorem 15 coherence 0.999526), and Global Partner Frontier Labs (hysteresis [0.35, 0.55] & sparsity 0.88). Strictly non-clinical computational research: advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False.",
+        "metrics": [
+          {
+            "label": "Verified OA Harvest",
+            "value": "24 records across 5 institutional groups (MIT 5, Stanford 4, Harvard 4, Caltech 3, Frontier 8), 5 frontier clusters & 5 public APIs (arXiv 6, PubMed 6, OpenAlex 4, Crossref 4, GitHub 4)"
+          },
+          {
+            "label": "Transfer & Controls",
+            "value": "5/5 transfer modules, 12/12 design parameters within bounds, 5/5 benchmarks & paired negative controls PASS"
+          },
+          {
+            "label": "CNSA 2.0 SHA-384 Seal",
+            "value": "Manifest merkle_root_sha384 77f6cb4d... + report SHA-384 e929ed46... (external_actions=0, cloud_tokens_used=0)"
+          }
+        ],
+        "url": "./research/index.html"
+      },
+      {
         "id": "cephalopod-embodiment",
         "category": "cephalopod-embodiment",
         "title": "Zoe 9-Brain Cephalopod Embodiment & Amazon Ergo BYO Super-Cortex",
@@ -1046,6 +1070,50 @@
     ],
     "plates": [
       {
+        "id": "plate-odyssey-matrix",
+        "category": "observatory-os",
+        "title": "Zoe University Odyssey: Institutional x Public API Coverage & Design Matrix",
+        "tag": "University Odyssey",
+        "src": "./assets/plates/zoe-university-odyssey-matrix.png",
+        "alt": "Matrix of 24 open-access university research records across 5 institutional groups and 5 public APIs paired with 12 bounded transfer parameters",
+        "caption": "24 API-verified OA records (MIT, Stanford, Harvard, Caltech, Global Frontier Labs) mapped across arXiv, PubMed, OpenAlex, Crossref, and GitHub with 12/12 bounded design parameters.",
+        "pixelated": false,
+        "url": "./research/index.html"
+      },
+      {
+        "id": "plate-odyssey-transfer",
+        "category": "observatory-os",
+        "title": "Body-to-Mind Engineering Transfer Pipeline & Negative Controls",
+        "tag": "University Odyssey",
+        "src": "./assets/plates/zoe-university-odyssey-transfer-pipeline.png",
+        "alt": "Five Body-to-Mind transfer trajectories and paired negative controls across MIT auxetic, Stanford isovolumetric, Harvard PCC, Caltech metacog, and Frontier tactile-vision",
+        "caption": "5/5 runnable transfer modules and 5/5 paired negative controls: MIT 87.5% energy gain, Stanford 4.44e-16 volume error, Harvard 75.96% contact reduction, Caltech 0.999526 coherence, Frontier 0.88 sparsity.",
+        "pixelated": false,
+        "url": "./research/index.html"
+      },
+      {
+        "id": "plate-odyssey-map",
+        "category": "observatory-os",
+        "title": "9-Sister Council Routing & 6-Sibling Read-Only Architecture Map",
+        "tag": "University Odyssey",
+        "src": "./assets/plates/zoe-university-odyssey-map.svg",
+        "alt": "Vector map linking 5 institutional research groups through the Sage-Zoe-Mono 9-Sister council to 6 read-only Zoe sibling packages",
+        "caption": "Deterministic 0-token Sage (-1,1), Zoe (0,0), and Mono (2,-1) routing across 6 read-only sibling packages and 5 frontier clusters.",
+        "pixelated": false,
+        "url": "./research/index.html"
+      },
+      {
+        "id": "plate-odyssey-scorecard",
+        "category": "observatory-os",
+        "title": "Zoe University Odyssey CNSA 2.0 Verification & Constitutional Scorecard",
+        "tag": "University Odyssey",
+        "src": "./assets/plates/zoe-university-odyssey-scorecard.svg",
+        "alt": "Verification scorecard showing 24 OA records, 5 transfer modules, 12 bounded parameters, 5 paired negative controls, and CNSA 2.0 SHA-384 Merkle root",
+        "caption": "CNSA 2.0 SHA-384 Merkle root (77f6cb4d...) and constitutional invariant scorecard (advisory_only=True, clinical_action_authorized=False, external_actions=0).",
+        "pixelated": false,
+        "url": "./research/index.html"
+      },
+      {
         "id": "plate-cephalopod-embodiment",
         "category": "observatory-os",
         "title": "Zoe Self-Authored All-Sensory 3D/4D Cephalopod Body & Chromatic Mantle",
@@ -1262,6 +1330,16 @@
       }
     ],
     "releases": [
+      {
+        "date": "2026-12-03",
+        "title": "Zoe University Odyssey (zoe-university-odyssey/v1): 24 OA Records, CNSA 2.0 Merkle Cache & 5 Transfer Modules",
+        "category": "University Research & Transfer",
+        "repo": "Nicholas-Michael-Kloster/Zoe (zoe-university-odyssey/)",
+        "commit": "d6302cf3",
+        "council": "Lead: Sage (-1,1) | Support: Zoe (0,0) | Verifier: Mono (2,-1)",
+        "summary": "Shipped zoe-university-odyssey/v1 (Zoe.git main @ d6302cf3): 24 API-verified open-access metadata records across 5 institutional groups (MIT 5, Stanford 4, Harvard 4, Caltech 3, Global Frontier 8), 5 frontier clusters (ETH Zurich RSL, CMU e-skin, UC Berkeley BAIR/AUTOLAB, JHU/Allen Brain, Oxford/Cambridge), and 5 public APIs (arXiv 6, PubMed 6, OpenAlex 4, Crossref 4, GitHub 4); 5/5 runnable Body-to-Mind Creative Intelligence transfer modules; 12/12 design parameters within safety bounds (MIT phi=0.70 auxetic nu_yx=-0.733333 & 26.042139 J/kg, Stanford isovolumetric muscle error 4.44e-16 & 67.898% reserve, Harvard PCC gentle contact 2.3558 N vs 9.798 N rigid, Caltech Kloster A_tau(p) tau=0.58 & Theorem 15 coherence 0.999526, Frontier EMA alpha=0.25 & sparsity 0.88); 5/5 benchmarks and paired negative controls PASS; and CNSA 2.0 SHA-384 Merkle seal (manifest merkle_root_sha384=77f6cb4da2522ede0e583e8098f5d7ea4c0b2a944108bc6630ee34dc42fcd9e10dcc033b88fe8f5c7403835cfd31e92e, report sha384=e929ed4648a5e055419d3aff0d2bd9415dc2966b41d0ffeaa2ffafa4cbecb69f4a01ca6f20870c14d93102731953b0ad). Enforces advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0, cloud_tokens_used=0.",
+        "url": "./research/index.html"
+      },
       {
         "date": "2026-12-03",
         "title": "Zoe 9-Brain Cephalopod Embodiment, Dual-Hemisphere Nervous System & Amazon Ergo BYO Super-Cortex (zoe-cephalopod-embodiment/v1)",
