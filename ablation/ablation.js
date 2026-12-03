@@ -9,18 +9,18 @@
     "ablation_modes": [
       {
         "key": "zoe-auto",
-        "group": "Zoe Free-Token (0 Cloud)",
+        "group": "Zoe Zero-Cloud (0 Cloud)",
         "badge": "0 CLOUD TOKENS",
-        "title": "Zoe Free-Token Auto Mode (Offline-First)",
+        "title": "Zoe Zero-Cloud Auto Mode (Offline-First)",
         "command": "ablation zoe --binary firmware.bin --va 0x4012a0 --mode zoe-auto",
-        "provider": "Zoe Free-Token Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)",
+        "provider": "Zoe Zero-Cloud Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)",
         "cloud_tokens": "0 cloud tokens (100% local execution)",
         "abstention_gate": "Zoe Calibrated Abstention Gate | Ambiguous => deliberate or abstain",
         "summary": "Built completely from scratch for defensive reverse-engineering: probes loopback llama-server (:8080) or Ollama (:11434) with strict loopback-only URL enforcement, or falls back in <5 ms to deterministic Gear-1 Zoe-ELIZA static taint & disassembly triage."
       },
       {
         "key": "zoe-eliza",
-        "group": "Zoe Free-Token (0 Cloud)",
+        "group": "Zoe Zero-Cloud (0 Cloud)",
         "badge": "OFFLINE <5 MS",
         "title": "Gear-1 Deterministic Zoe-ELIZA Companion",
         "command": "ablation zoe --mode zoe-eliza --binary target.elf --offline",
@@ -31,7 +31,7 @@
       },
       {
         "key": "zoe-local",
-        "group": "Zoe Free-Token (0 Cloud)",
+        "group": "Zoe Zero-Cloud (0 Cloud)",
         "badge": "LOCAL QWEN2.5",
         "title": "Loopback Qwen2.5 Local Workstation Stem",
         "command": "ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080",
@@ -106,7 +106,7 @@
         "highlight": false,
         "features": [
           "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
-          "Zoe Free-Token Mode (gear1_eliza + loopback local_qwen, 0 cloud tokens)",
+          "Zoe Zero-Cloud Mode (gear1_eliza + loopback local_qwen, 0 cloud tokens)",
           "BYO-Agent adapters (Anthropic, OpenAI, Gemini, MCP stdio & CLI agents)",
           "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
           "SARIF 2.1.0, JSON & GEM Spatial IR exports"
@@ -292,7 +292,7 @@
         state.activeMode = m.key;
         renderDualMode();
       });
-      var isFree = m.group === "free" || (m.group && m.group.indexOf("Free") !== -1);
+      var isFree = m.group === "free" || (m.group && (m.group.indexOf("Zero-Cloud") !== -1 || m.group.indexOf("0 Cloud") !== -1 || m.group.indexOf("Free") !== -1));
       if (isFree) {
         freeBox.appendChild(btn);
       } else {
@@ -301,12 +301,12 @@
     });
 
     if (active) {
-      var activeIsFree = active.group === "free" || (active.group && active.group.indexOf("Free") !== -1);
+      var activeIsFree = active.group === "free" || (active.group && (active.group.indexOf("Zero-Cloud") !== -1 || active.group.indexOf("0 Cloud") !== -1 || active.group.indexOf("Free") !== -1));
       var set = function (id, val) {
         var n = document.getElementById(id);
         if (n) { n.textContent = val; }
       };
-      set("modeTermBar", "ABLATION v2.96.0 · " + (activeIsFree ? "ZOE FREE-TOKEN" : "BYO AGENT"));
+      set("modeTermBar", "ABLATION v2.96.0 · " + (activeIsFree ? "ZOE ZERO-CLOUD" : "BYO AGENT"));
       set("modeBadge", active.badge);
       set("modeTitle", active.title);
       set("modeCmd", active.command);

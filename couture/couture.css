@@ -794,3 +794,30 @@ button.editorial-link {
   .bar-inner { padding: 10px 0; }
   .container, .bar-inner { width: calc(100vw - 32px); }
 }
+
+/* --- HOROLOGICAL ATELIER INSPECTION MODES --- */
+.horology-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(10, 9, 13, 0.92);
+}
+.horology-btn {
+  padding: 9px 6px;
+  border: 0;
+  border-right: 1px solid rgba(244, 238, 228, 0.12);
+  background: transparent;
+  color: #a89d8b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.horology-btn:last-child { border-right: 0; }
+.horology-btn:hover { color: #f6f2eb; background: rgba(244, 238, 228, 0.06); }
+.horology-btn.is-active {
+  background: rgba(212, 174, 98, 0.18);
+  color: #f4d68c;
+}

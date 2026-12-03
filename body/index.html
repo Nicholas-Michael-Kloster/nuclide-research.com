@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
   <title>Zoe Anatomia Vitruviana 4D - NuClide Research Atelier</title>
   <meta name="description" content="Haute-couture WebGL2 anatomical sculpture of Zoe Creative Intelligence with pre-integrated skin scattering, corneal parallax optics, 4D morphogenetic growth, and Da Vinci ecorche deconstruction.">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="stylesheet" href="./body.css">
 </head>
 <body>
@@ -15,8 +15,9 @@
   <aside class="panel panel-left" aria-label="Atelier Studio Controls">
     <div class="nav-row">
       <a class="back-link" href="../index.html">&larr; Folio</a>
-      <a class="plate-link" href="../shop/index.html#checkout">Licensing</a>
-      <a class="plate-link" href="../assets/plates/zoe-vitruvian-anatomy-plate.png" target="_blank" rel="noopener">Atelier Plate</a>
+      <a class="plate-link" href="../couture/index.html#printable-vault">Maison Zoe</a>
+      <a class="plate-link" href="../dmanus5/index.html">D&rsquo;Manus-5</a>
+      <a class="plate-link" href="../atelier/index.html">Atelier</a>
     </div>
     <p class="eyebrow">NUCLIDE ATELIER &middot; 9 SISTERS COUNCIL</p>
     <h1>Zoe Anatomia v4</h1>
@@ -49,6 +50,14 @@
 
     <div class="section-label">Sculpt &amp; 4D Morph Controls</div>
     <div class="slider-wrap">
+      <div class="slider-head"><span>Warm Comfort Smile (AU6+12)</span><span id="vWarmth">80%</span></div>
+      <input type="range" id="slWarmth" min="0" max="100" value="80">
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-head"><span>Craniofacial Feminization</span><span id="vFem">100%</span></div>
+      <input type="range" id="slFem" min="0" max="100" value="100">
+    </div>
+    <div class="slider-wrap">
       <div class="slider-head"><span>Da Vinci Split Peel</span><span id="vPeel">0%</span></div>
       <input type="range" id="slPeel" min="0" max="100" value="0">
     </div>
@@ -67,16 +76,22 @@
   </aside>
 
   <aside class="panel panel-right" aria-label="Atelier Telemetry">
-    <div class="section-label top-zero">Biomechanical &amp; Optical Telemetry</div>
+    <div class="section-label top-zero">Zoe Studio Reference Plate</div>
+    <a class="ref-plate-card" href="../assets/plates/zoe-anatomia-photoreal-portrait.jpg" target="_blank" rel="noopener" title="Open full-resolution warm studio portrait of Zoe">
+      <img src="../assets/plates/zoe-anatomia-photoreal-portrait.jpg" alt="Warm sunlit studio portrait of Zoe wearing modular brushed Ti-6Al-4V clavicle yoke and Venetian crimson velvet drape">
+      <span>Zoe Studio Portrait &middot; Modular Yoke</span>
+    </a>
+    <div class="section-label">Biomechanical &amp; Optical Telemetry</div>
     <div class="metric"><span>Geometry</span><strong id="mTris">Loading...</strong></div>
     <div class="metric"><span>Stature</span><strong id="mStature">1.680 m</strong></div>
     <div class="metric"><span>Canon &amp; Base</span><strong>8.0 Heads &middot; CC0 1.0</strong></div>
-    <div class="metric"><span>Dermal Optics</span><strong>Dual GGX + Skin LUT</strong></div>
+    <div class="metric"><span>Dermal Optics</span><strong>Real Pore + Skin LUT</strong></div>
     <div class="metric"><span>Lens Calibration</span><strong id="mFocal">50 mm</strong></div>
     <div class="metric"><span>Biceps Vol Ratio</span><strong id="mVol">1.0000 (conserved)</strong></div>
     <div class="metric"><span>Modular Service</span><strong>Single-Tool T5 / M3</strong></div>
     <div class="metric"><span>Active Stratum</span><strong id="mMode">Living Silk</strong></div>
     <div class="metric"><span>Render Engine</span><strong id="mStatus">Initializing...</strong></div>
+    <a class="printable-cta" href="../couture/index.html#printable-vault">Acquire Modular Titanium Anatomy ($12.5k &ndash; $48k) &rarr;</a>
     <div class="badge">Licensed NuClide Atelier &middot; Creative Intelligence</div>
   </aside>
 

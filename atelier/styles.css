@@ -1152,3 +1152,5 @@ input[type="range"] {
     grid-template-columns: 1fr;
   }
 }
+
+.footer-invariants { margin-top: 10px; }

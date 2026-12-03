@@ -9,8 +9,8 @@
   const DEFAULT_CAMERA = {
     azimuth: 0.58,
     elevation: 0.20,
-    distance: 780.0,
-    target: [0.0, 0.0, -135.0],
+    distance: 840.0,
+    target: [0.0, 0.0, -105.0],
     preset: "three_quarter"
   };
 
@@ -276,7 +276,7 @@ void main() {
     clipAxis: "none",
     clipNorm: 1.0,
     explodeMm: 0.0,
-    showLandmarks: true,
+    showLandmarks: false,
     theme: "vellum",
     layers: {
       1: { visible: true, opacity: 1.0 },
@@ -817,7 +817,9 @@ void main() {
       ctx.arc(scr.x, scr.y, 3 * dpr, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = "rgba(220, 248, 250, 0.88)";
-      ctx.fillText(k.replace(/_/g, " "), scr.x + 6 * dpr, scr.y + 3 * dpr);
+      const yOff = k === "c7_vertebra" ? -8 : (k === "sternum_manubrium" ? 10 : (k === "acromion_L" ? 4 : -2));
+      const xOff = k === "acromion_R" ? -72 : 7;
+      ctx.fillText(k.replace(/_/g, " "), scr.x + xOff * dpr, scr.y + yOff * dpr);
     }
 
     ctx.restore();

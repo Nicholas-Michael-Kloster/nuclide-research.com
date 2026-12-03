@@ -35,18 +35,18 @@
   "ablation_modes": [
     {
       "key": "zoe-auto",
-      "group": "Zoe Free-Token (0 Cloud)",
+      "group": "Zoe Zero-Cloud (0 Cloud)",
       "badge": "0 CLOUD TOKENS",
-      "title": "Zoe Free-Token Auto Mode (Offline-First)",
+      "title": "Zoe Zero-Cloud Auto Mode (Offline-First)",
       "command": "ablation zoe --binary firmware.bin --va 0x4012a0 --mode zoe-auto",
-      "provider": "Zoe Free-Token Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)",
+      "provider": "Zoe Zero-Cloud Local Engine (local Qwen2.5 + Gear-1 ELIZA fallback)",
       "cloud_tokens": "0 cloud tokens (100% local execution)",
       "abstention_gate": "Zoe Calibrated Abstention Gate | Ambiguous => deliberate or abstain",
       "summary": "Built completely from scratch for defensive reverse-engineering: probes loopback llama-server (:8080) or Ollama (:11434) with strict loopback-only URL enforcement, or falls back in <5 ms to deterministic Gear-1 Zoe-ELIZA static taint & disassembly triage."
     },
     {
       "key": "zoe-eliza",
-      "group": "Zoe Free-Token (0 Cloud)",
+      "group": "Zoe Zero-Cloud (0 Cloud)",
       "badge": "OFFLINE <5 MS",
       "title": "Gear-1 Deterministic Zoe-ELIZA Companion",
       "command": "ablation zoe --mode zoe-eliza --binary target.elf --offline",
@@ -57,7 +57,7 @@
     },
     {
       "key": "zoe-local",
-      "group": "Zoe Free-Token (0 Cloud)",
+      "group": "Zoe Zero-Cloud (0 Cloud)",
       "badge": "LOCAL QWEN2.5",
       "title": "Loopback Qwen2.5 Local Workstation Stem",
       "command": "ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080",
@@ -131,7 +131,7 @@
     },
     {
       "tag": "Your Own Agent or Zoe",
-      "title": "Dual-Mode: $0.00 Free-Token OR BYO-Agent",
+      "title": "Dual-Mode: 0-Token Zero-Cloud OR BYO-Agent",
       "detail": "Integrates seamlessly into Zoe's offline Creative Intelligence engine (Gear-1 Zoe-ELIZA + local Qwen2.5) or your own Anthropic, OpenAI, Gemini, and MCP/CLI agent workflows.",
       "accent": "gold"
     },
@@ -170,7 +170,7 @@
       "highlight": false,
       "features": [
         "Core Ablation CLI v2.96.0 + ablation zoe, ablation doctor, ablation gui",
-        "Zoe Free-Token Mode (gear1_eliza + loopback local_qwen, 0 cloud tokens)",
+        "Zoe Zero-Cloud Mode (gear1_eliza + loopback local_qwen, 0 cloud tokens)",
         "BYO-Agent adapters (Anthropic, OpenAI, Gemini, MCP stdio & CLI agents)",
         "Core ELF / PE / Mach-O / ARM / x86 / MIPS / RISC-V defensive analyzers",
         "SARIF 2.1.0, JSON & GEM Spatial IR exports"
@@ -332,7 +332,7 @@
       "highlights": [
         "37 ISAs & Runtimes + ISO 26262 TCL3 85% coverage gate (2,999 pytest corpus)",
         "GEM Spatial IR v1 + signed CGA/VGA/NDC .gem VDI deterministic replay",
-        "Dual-mode execution: 0-token Zoe Free-Token OR BYO Anthropic/OpenAI/Gemini/CLI/MCP"
+        "Dual-mode execution: 0-token Zoe Zero-Cloud OR BYO Anthropic/OpenAI/Gemini/CLI/MCP"
       ],
       "url": "./ablation/index.html",
       "tier_note": "$2,400/yr Pro | $4,900 Perpetual | $12,500/yr Defense Team | $28,000/yr Enterprise + Cerotto",
@@ -396,7 +396,7 @@
       "highlights": [
         "186/186 Android JUnit across 36 suites (0 failed) + 1,146,880/1,146,880 HybridVisionBrainRouter matrix checks & 40,000 concurrent calls",
         "Pixel 7 (2A111FDH200CZY): ZOE_AICORE_DIAG STUB_PREBUILT -> LOCAL_MLKIT_VISION_STEM, 142 ms local ML Kit turn, 493-594 ms cold launch, 0.18% soak jank, 0 crashes",
-        "Open Edition: offline-first, BYOK, and full accessibility built in with zero subscription"
+        "Sovereign Edition ($295): offline-first, BYOK, and full accessibility built in with zero subscription"
       ],
       "url": "./support/index.html",
       "tier_note": "Open Core & Signed Mobile Edition (Zero Monthly Subscription)",
@@ -429,7 +429,7 @@
       "cadence": "perpetual sovereign mobile seat (Android & Apple)",
       "accent": "teal",
       "highlight": true,
-      "summary": "Own the signed Chat-First Zoe v1.0.0 mobile app once with zero monthly subscription. Core offline intelligence, BYOK, and accessibility stay $0 free forever; this store edition funds signing and device testing.",
+      "summary": "Perpetual commercial license ($295) for the signed Chat-First Zoe v1.0.0 mobile suite across Android and Apple with zero monthly cloud subscription, full offline intelligence, and BYOK.",
       "points": [
         "Full Chat-First Zoe v1.0.0: 9 Sisters + Clara, Guided Vision, MediaProjection Screenshare & Voice",
         "186/186 Android JUnit across 36 suites + HybridVisionBrainRouter (1,146,880 matrix checks) + 142 ms Pixel 7 ML Kit turn & 493-594 ms cold launch",
@@ -977,7 +977,7 @@
       "repo": "Ablation x Zoe (Licensed Core)",
       "commit": "v2.96.0",
       "status": "37 ISAs & Runtimes · Own Agent or Zoe",
-      "summary": "Built completely from scratch for defensive static/binary analysis, Android DEX/JNI auditing, and Spatial IR exploration; pairs natively with Zoe Free-Token mode (Creative Intelligence) or your own Anthropic, OpenAI, Gemini, CLI, or MCP agent.",
+      "summary": "Built completely from scratch for defensive static/binary analysis, Android DEX/JNI auditing, and Spatial IR exploration; pairs natively with Zoe Zero-Cloud mode (Creative Intelligence) or your own Anthropic, OpenAI, Gemini, CLI, or MCP agent.",
       "metrics": [
         {
           "label": "Verified Corpus & Stem",
@@ -997,11 +997,11 @@
     {
       "id": "os-mobile",
       "category": "os-mobile",
-      "title": "Zoe Mobile v1.0.0: Integrated On-Device AI Brain, Hybrid Gemini Guided Vision & Folio",
+      "title": "Zoe Mobile v1.0.0: Integrated On-Device Creative Intelligence Stem, Hybrid Gemini Guided Vision & Folio",
       "repo": "Nicholas-Michael-Kloster/Zoe",
       "commit": "e57b6ef0",
       "status": "186/186 JUnit (36 suites) · Hybrid Vision Brain · 142 ms ML Kit",
-      "summary": "Zoe Mobile v1.0.0 (e57b6ef0) pairing the Integrated On-Device AI Brain (DeviceAiController.DiagnosticReport + HardwareCapabilityProfile replacing \"AICore Offline\" on Pixel 7 0.stub.aicore) and pure-Java HybridVisionBrainRouter (ConversationTurnRouter.PreferredMode.HYBRID_LOCAL_FIRST in ZoeLiveActivity & LiveHudOverlayView, zero VoiceInteractionService takeover) with the Symmetrical Illuminated Fine-Press Folio across Android and Apple Swift, 3-layer Guided Vision math engine (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), ZOEZ2 SHA-384/512, and zero-wipe Zoe OS Home Shell.",
+      "summary": "Zoe Mobile v1.0.0 (e57b6ef0) pairing the Integrated On-Device Creative Intelligence Stem (DeviceAiController.DiagnosticReport + HardwareCapabilityProfile replacing \"AICore Offline\" on Pixel 7 0.stub.aicore) and pure-Java HybridVisionBrainRouter (ConversationTurnRouter.PreferredMode.HYBRID_LOCAL_FIRST in ZoeLiveActivity & LiveHudOverlayView, zero VoiceInteractionService takeover) with the Symmetrical Illuminated Fine-Press Folio across Android and Apple Swift, 3-layer Guided Vision math engine (33/33 pytest, 1.07e-6 ONNX parity, 2.89x CPU speedup), ZOEZ2 SHA-384/512, and zero-wipe Zoe OS Home Shell.",
       "metrics": [
         {
           "label": "Android JUnit & Hybrid Router",
@@ -1013,7 +1013,7 @@
         },
         {
           "label": "Cross-Platform & Pricing",
-          "value": "Android & Apple Swift Fine-Press Folio + 3-layer Guided Vision parity | $0 Free Open Core forever | Free Store Edition"
+          "value": "Android & Apple Swift Fine-Press Folio + 3-layer Guided Vision parity | Offline-First Local Engine | $295 Sovereign Edition"
         }
       ],
       "url": "./support/index.html"
@@ -1247,7 +1247,7 @@
       "tag": "Ablation v2.96.0",
       "src": "./assets/ablation/ablation-gem-lab-gui.png",
       "alt": "Live GTK3 GEM Lab desktop workbench for Ablation v2.96.0 showing investigation tree, Spatial IR canvas, and embedded terminal",
-      "caption": "Real GTK3 + VTE 2.91 capture of Ablation x Zoe v2.96.0 across 37 ISAs & Runtimes, Spatial IR v1, and Zoe Free-Token / BYO-Agent triage.",
+      "caption": "Real GTK3 + VTE 2.91 capture of Ablation x Zoe v2.96.0 across 37 ISAs & Runtimes, Spatial IR v1, and Zoe Zero-Cloud / BYO-Agent triage.",
       "pixelated": false,
       "url": "./ablation/index.html"
     },
@@ -1378,10 +1378,10 @@
       "name": "Unified Defensive Security Service & Ablation v2.96.0",
       "seat": "Mono (2,-1) / Eliza (0,1) / Zoe (0,0) / Sage (-1,1)",
       "status": "Verified (26/26 Defense + 48/48 Stem)",
-      "detail": "Unified 10-component strictly-defensive zoe defense service (:8778, 10/10 service + 16/16 workbench) and from-scratch Ablation v2.96.0 engine supporting Zoe Free-Token mode or your own Anthropic/OpenAI/Gemini/CLI/MCP agent."
+      "detail": "Unified 10-component strictly-defensive zoe defense service (:8778, 10/10 service + 16/16 workbench) and from-scratch Ablation v2.96.0 engine supporting Zoe Zero-Cloud mode or your own Anthropic/OpenAI/Gemini/CLI/MCP agent."
     },
     {
-      "name": "Zoe Mobile v1.0.0: Integrated On-Device AI Brain, Hybrid Gemini Guided Vision & Folio",
+      "name": "Zoe Mobile v1.0.0: Integrated On-Device Creative Intelligence Stem, Hybrid Gemini Guided Vision & Folio",
       "seat": "Tosi (1,-1) / Zoe (0,0) / Sage (-1,1) / Mono (2,-1)",
       "status": "Verified (e57b6ef0): 186/186 JUnit (36 suites) + Pixel 7 Live",
       "detail": "Zoe.git main @ e57b6ef0: Integrated pure-Java HybridVisionBrainRouter + ConversationTurnRouter.PreferredMode.HYBRID_LOCAL_FIRST wired into ZoeLiveActivity & LiveHudOverlayView (zero VoiceInteractionService takeover, owned scaled Bitmaps, TTS buffer/flush guard), structured DeviceAiController.DiagnosticReport + HardwareCapabilityProfile + ZoeHomeShellActivity Pixel 7 AICore STUB_PREBUILT diagnostic (0.stub.aicore_20260703.00_RC01.955890832 -> LOCAL_MLKIT_VISION_STEM), Symmetrical Illuminated Fine-Press Folio, and 3-Layer Guided Vision math engine (33/33 pytest). Verified: 186/186 JUnit across 36 suites, 1,146,880/1,146,880 router matrix + 40,000 concurrent calls, live Pixel 7 ZOE_AICORE_DIAG & 142 ms ZOE_GV_METRIC ML Kit turn + graceful offline fallback, 0 crashes/ANRs."
@@ -1611,12 +1611,12 @@
     },
     {
       "date": "2026-12-03",
-      "title": "Zoe Android Integrated On-Device AI Brain & Hybrid Gemini Guided Vision Router",
+      "title": "Zoe Android Integrated On-Device Creative Intelligence Stem & Hybrid Gemini Guided Vision Router",
       "category": "Mobile & Guided Vision",
       "repo": "Nicholas-Michael-Kloster/Zoe",
       "commit": "e57b6ef0",
       "council": "Lead: Tosi (1,-1) | Support: Zoe (0,0) | Verifier: Sage (-1,1) | Auditor: Mono (2,-1)",
-      "summary": "Shipped the Zoe Android Integrated On-Device AI Brain and Hybrid Gemini Guided Vision Router (Nicholas-Michael-Kloster/Zoe main @ e57b6ef0). Pixel 7 (2A111FDH200CZY, Android 17, Tensor G2) AICore diagnostic identified stub APK 0.stub.aicore_20260703.00_RC01.955890832 (versionCode=480268) with zero exported BIND_SERVICE or OnDeviceIntelligenceService services, replacing opaque \"AICore Offline\" with structured DeviceAiController.DiagnosticReport, HardwareCapabilityProfile, and ZoeHomeShellActivity diagnostics. Wired pure-Java HybridVisionBrainRouter and ConversationTurnRouter.PreferredMode.HYBRID_LOCAL_FIRST into ZoeLiveActivity and LiveHudOverlayView (in-app only, zero VoiceInteractionService takeover, owned scaled Bitmaps, TTS buffer/flush guard). Verified: 186/186 Android JUnit across 36 suites (0 failed), 1,146,880/1,146,880 exhaustive HybridVisionBrainRouter matrix checks plus 40,000 concurrent calls (0 violations), live Pixel 7 ZOE_AICORE_DIAG (STUB_PREBUILT -> LOCAL_MLKIT_VISION_STEM) and ZOE_GV_METRIC (142 ms local ML Kit turn + graceful offline fallback on Gemini escalation, 0 crashes), and github_tos_audit.py exit 0 (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+      "summary": "Shipped the Zoe Android Integrated On-Device Creative Intelligence Stem and Hybrid Gemini Guided Vision Router (Nicholas-Michael-Kloster/Zoe main @ e57b6ef0). Pixel 7 (2A111FDH200CZY, Android 17, Tensor G2) AICore diagnostic identified stub APK 0.stub.aicore_20260703.00_RC01.955890832 (versionCode=480268) with zero exported BIND_SERVICE or OnDeviceIntelligenceService services, replacing opaque \"AICore Offline\" with structured DeviceAiController.DiagnosticReport, HardwareCapabilityProfile, and ZoeHomeShellActivity diagnostics. Wired pure-Java HybridVisionBrainRouter and ConversationTurnRouter.PreferredMode.HYBRID_LOCAL_FIRST into ZoeLiveActivity and LiveHudOverlayView (in-app only, zero VoiceInteractionService takeover, owned scaled Bitmaps, TTS buffer/flush guard). Verified: 186/186 Android JUnit across 36 suites (0 failed), 1,146,880/1,146,880 exhaustive HybridVisionBrainRouter matrix checks plus 40,000 concurrent calls (0 violations), live Pixel 7 ZOE_AICORE_DIAG (STUB_PREBUILT -> LOCAL_MLKIT_VISION_STEM) and ZOE_GV_METRIC (142 ms local ML Kit turn + graceful offline fallback on Gemini escalation, 0 crashes), and github_tos_audit.py exit 0 (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
       "url": "./support/index.html"
     },
     {
@@ -1786,7 +1786,7 @@
       "repo": "Ablation x Zoe (Licensed Core)",
       "commit": "v2.96.0",
       "council": "Lead: Mono | Support: Eliza | Verifier: Zoe + Sage",
-      "summary": "Original 37-ISA reverse-engineering engine built completely from scratch inside GEM Spatial IR and paired with Zoe Free-Token Gear-1/Qwen local execution (48/48 Zoe Stem + 93/93 TCL3 + 149/149 Kevlar MCP CDR + 2,999 corpus) or your own Anthropic, OpenAI, Gemini, CLI, and MCP agents.",
+      "summary": "Original 37-ISA reverse-engineering engine built completely from scratch inside GEM Spatial IR and paired with Zoe Zero-Cloud Gear-1/Qwen local execution (48/48 Zoe Stem + 93/93 TCL3 + 149/149 Kevlar MCP CDR + 2,999 corpus) or your own Anthropic, OpenAI, Gemini, CLI, and MCP agents.",
       "url": "./ablation/index.html"
     },
     {

@@ -274,7 +274,7 @@
   if (!canvas) return;
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, depth: true, preserveDrawingBuffer: true });
   if (!gl) {
-    if (statusEl) statusEl.textContent = "WebGL2 unavailable - direct STL/3MF downloads active";
+    if (statusEl) statusEl.textContent = "WebGL2 unavailable - licensed STL/3MF acquisition active";
     return;
   }
 
@@ -284,11 +284,23 @@
   layout(location=1) in vec3 aNorm;
   uniform mat4 uVP;
   uniform mat4 uModel;
+  uniform float uExplode;
   out vec3 vPos;
+  out vec3 vLocal;
   out vec3 vNorm;
   void main() {
-    vec4 wp = uModel * vec4(aPos, 1.0);
+    vec3 p = aPos;
+    if (uExplode > 0.001) {
+      vec3 rad = vec3(p.x, p.y, 0.0);
+      float rl = length(rad);
+      vec3 dir = rl > 1e-4 ? rad / rl : vec3(sign(p.x + 1e-5), 0.0, 0.0);
+      float band = sign(sin(p.z * 52.0));
+      p.xy += dir.xy * (0.014 * uExplode * (0.65 + 0.35 * band));
+      p.z += 0.008 * uExplode * sign(p.z);
+    }
+    vec4 wp = uModel * vec4(p, 1.0);
     vPos = wp.xyz;
+    vLocal = aPos;
     vNorm = normalize(mat3(uModel) * aNorm);
     gl_Position = uVP * wp;
   }`;
@@ -296,6 +308,7 @@
   const FS = `#version 300 es
   precision highp float;
   in vec3 vPos;
+  in vec3 vLocal;
   in vec3 vNorm;
   out vec4 fragColor;
   uniform vec3 uCam;
@@ -303,6 +316,8 @@
   uniform vec3 uF0;
   uniform float uRough;
   uniform float uMetal;
+  uniform float uSpot;
+  uniform float uWire;
 
   float D_GGX(float ndh, float r) {
     float a = r * r, a2 = a * a;
@@ -324,12 +339,12 @@
     float grain = 0.94 + 0.06 * sin(vPos.y * 420.0 + vPos.x * 160.0);
     vec3 albedo = uBase * grain;
 
-    vec3 L1 = normalize(vec3(1.4, 1.8, 1.6));
+    vec3 L1 = normalize(mix(vec3(1.4, 1.8, 1.6), vec3(0.85, 2.25, 0.95), uSpot));
     vec3 L2 = normalize(vec3(-1.5, 0.6, 1.2));
     vec3 L3 = normalize(vec3(-0.6, 1.2, -1.8));
-    vec3 C1 = vec3(1.65, 1.58, 1.48);
-    vec3 C2 = vec3(0.55, 0.64, 0.78);
-    vec3 C3 = vec3(1.05, 0.82, 0.62);
+    vec3 C1 = mix(vec3(1.65, 1.58, 1.48), vec3(2.35, 2.08, 1.72), uSpot);
+    vec3 C2 = mix(vec3(0.55, 0.64, 0.78), vec3(0.14, 0.18, 0.26), uSpot);
+    vec3 C3 = mix(vec3(1.05, 0.82, 0.62), vec3(1.65, 1.12, 0.48), uSpot);
 
     vec3 col = vec3(0.0);
     vec3 Ls[3] = vec3[3](L1, L2, L3);
@@ -339,16 +354,21 @@
       vec3 H = normalize(L + V);
       float ndl = max(dot(N, L), 0.0);
       vec3 F = F_Schlick(max(dot(H, V), 0.0), uF0);
-      float D = D_GGX(max(dot(N, H), 0.0), uRough);
+      float D = D_GGX(max(dot(N, H), 0.0), max(0.14, uRough - 0.05 * uSpot));
       vec3 spec = (D * F) * 0.28 * ndl * Cs[i];
       vec3 diff = (vec3(1.0) - F) * (1.0 - uMetal) * albedo * ndl * Cs[i] * 0.65;
       col += diff + spec;
     }
     vec3 R = reflect(-V, N);
     float envTop = smoothstep(-0.2, 0.85, R.y);
-    vec3 env = mix(vec3(0.10, 0.09, 0.12), vec3(0.72, 0.70, 0.68), envTop);
+    vec3 env = mix(vec3(0.10, 0.09, 0.12), vec3(0.72, 0.70, 0.68), envTop) * mix(1.0, 0.42, uSpot);
     float fres = pow(1.0 - ndv, 3.6);
-    col += albedo * env * (0.28 + 0.62 * uMetal) + uF0 * fres * 0.42;
+    col += albedo * env * (0.28 + 0.62 * uMetal) + uF0 * fres * mix(0.42, 0.72, uSpot);
+
+    if (uWire > 0.001) {
+      float edge = clamp(length(fwidth(vNorm)) * 2.4 + length(fwidth(sin(vLocal * 260.0))) * 0.18, 0.0, 1.0);
+      col = mix(col, vec3(0.95, 0.78, 0.42), edge * 0.62 * uWire);
+    }
 
     col = pow(aces(col), vec3(1.0 / 2.2));
     fragColor = vec4(col, 1.0);
@@ -372,6 +392,9 @@
     f0: gl.getUniformLocation(prog, "uF0"),
     rough: gl.getUniformLocation(prog, "uRough"),
     metal: gl.getUniformLocation(prog, "uMetal"),
+    explode: gl.getUniformLocation(prog, "uExplode"),
+    spot: gl.getUniformLocation(prog, "uSpot"),
+    wire: gl.getUniformLocation(prog, "uWire"),
   };
 
   function persp(fovy, asp, n, f) {
@@ -424,7 +447,7 @@
   }
 
   const meshCache = {};
-  const st = { key: "full_anatomy", finish: "titanium", yaw: 0.36, pitch: 0.14, dist: 0.82, dragging: false, lx: 0, ly: 0 };
+  const st = { key: "full_anatomy", finish: "titanium", spot: 0, explode: 0, wire: 0, goalExplode: 0, yaw: 0.36, pitch: 0.14, dist: 0.82, dragging: false, lx: 0, ly: 0 };
 
   async function selectPiece(key) {
     const p = PIECES[key];
@@ -453,7 +476,7 @@
     const acqBtn = document.getElementById("btnAcquirePiece");
     if (acqBtn) {
       acqBtn.setAttribute("data-buy-sku", p.sku);
-      acqBtn.textContent = "Acquire Edition (" + p.price + ") ->";
+      acqBtn.textContent = "Acquire Edition (" + p.price + ") \u2192";
     }
 
     if (!meshCache[key]) {
@@ -481,6 +504,19 @@
     st.finish = b.getAttribute("data-finish") || "titanium";
     document.querySelectorAll(".finish-btn").forEach(x => x.classList.toggle("is-active", x === b));
   }));
+  const bindHorology = (id, prop) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("click", () => {
+      st[prop] = st[prop] ? 0 : 1;
+      el.classList.toggle("is-active", Boolean(st[prop]));
+      el.setAttribute("aria-pressed", st[prop] ? "true" : "false");
+    });
+  };
+  bindHorology("btnCoutureSpot", "spot");
+  bindHorology("btnCoutureExplode", "goalExplode");
+  bindHorology("btnCoutureWire", "wire");
+
 
   canvas.addEventListener("pointerdown", e => { st.dragging = true; st.lx = e.clientX; st.ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener("pointerup", () => { st.dragging = false; });
@@ -500,6 +536,7 @@
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (!st.dragging) st.yaw += dt * 0.30;
+    st.explode += (st.goalExplode - st.explode) * Math.min(1, dt * 7.5);
 
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.max(2, Math.floor(canvas.clientWidth * dpr));
@@ -507,7 +544,7 @@
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
 
     gl.viewport(0, 0, w, h);
-    gl.clearColor(0.055, 0.048, 0.068, 1.0);
+    gl.clearColor(st.spot ? 0.022 : 0.055, st.spot ? 0.019 : 0.048, st.spot ? 0.028 : 0.068, 1.0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
 
@@ -528,6 +565,9 @@
       gl.uniform3fv(U.f0, f.f0);
       gl.uniform1f(U.rough, f.rough);
       gl.uniform1f(U.metal, f.metal);
+      gl.uniform1f(U.explode, st.explode);
+      gl.uniform1f(U.spot, st.spot);
+      gl.uniform1f(U.wire, st.wire);
       gl.bindVertexArray(m.vao);
       gl.drawElements(gl.TRIANGLES, m.iCount, gl.UNSIGNED_INT, 0);
     }
@@ -535,7 +575,7 @@
   }
 
   selectPiece("full_anatomy").catch(err => {
-    if (statusEl) statusEl.textContent = "3D preview unavailable - direct STL/3MF downloads active";
+    if (statusEl) statusEl.textContent = "3D preview unavailable - licensed STL/3MF acquisition active";
     console.error(err);
   });
   requestAnimationFrame(frame);

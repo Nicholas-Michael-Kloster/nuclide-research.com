@@ -53,7 +53,7 @@
   void computeTransformedPose(
     vec3 basePos, vec3 baseNorm, vec3 childDelta, vec3 blinkDelta, vec3 exprDelta,
     vec2 armW, vec2 headEye,
-    float growth, float flex, float blink, float expr,
+    float growth, float flex, float blink, float expr, float fem,
     float breathPhase, float swayAmt,
     vec3 headAnglesRad, vec2 gazeRad,
     vec3 elbowL, vec3 elbowR, vec3 shoulderL, vec3 shoulderR,
@@ -66,6 +66,26 @@
     vec3 p = basePos + childDelta * (1.0 - g);
     vec3 n = normalize(baseNorm);
 
+    // Live fine-tune craniofacial feminization & warm inner-brow serenity
+    if ((part == 0 || part == 2 || part == 3) && fem > 0.001) {
+      vec3 sP = vec3(abs(p.x), p.y, p.z);
+      vec3 d;
+      d = (sP - vec3(0.056, 1.488, 0.072) * sc) / (vec3(0.030, 0.032, 0.048) * sc);
+      float wJaw = exp(-dot(d, d));
+      p.x -= sign(p.x) * 0.0036 * fem * wJaw * sc;
+      p.y += 0.0012 * fem * wJaw * sc;
+      d = (p - vec3(0.0, 1.462, 0.130) * sc) / (vec3(0.022, 0.016, 0.022) * sc);
+      float wChin = exp(-dot(d, d));
+      p.x *= 1.0 - 0.07 * fem * wChin;
+      d = (sP - vec3(0.024, 1.584, 0.136) * sc) / (vec3(0.028, 0.014, 0.024) * sc);
+      p.y += 0.0022 * fem * exp(-dot(d, d)) * sc;
+      d = (sP - vec3(0.041, 1.542, 0.128) * sc) / (vec3(0.024, 0.020, 0.026) * sc);
+      float wMalar = exp(-dot(d, d));
+      p.z += 0.0018 * fem * wMalar * sc;
+      p.y += 0.0014 * fem * wMalar * sc;
+      d = (p - vec3(0.0, 1.505, 0.147) * sc) / (vec3(0.020, 0.010, 0.016) * sc);
+      p.z += 0.0014 * fem * exp(-dot(d, d)) * sc;
+    }
     // Calibrated eyelid blink & facial micro-expression deltas (scaled with growth)
     p += (blinkDelta * blink + exprDelta * expr) * sc;
     if (part == 8) {
@@ -181,6 +201,7 @@
   uniform float uFlex;
   uniform float uBlink;
   uniform float uExpr;
+  uniform float uFem;
   uniform float uBreathPhase;
   uniform float uSway;
   uniform vec3 uHeadAngles;
@@ -200,7 +221,7 @@
     float relEyeY;
     computeTransformedPose(
       aPos, aNorm, aChildDelta, aBlinkDelta, aExprDelta, aArmW, aHeadEye,
-      uGrowth, uFlex, uBlink, uExpr, uBreathPhase, uSway, uHeadAngles, uGazeRad,
+      uGrowth, uFlex, uBlink, uExpr, uFem, uBreathPhase, uSway, uHeadAngles, uGazeRad,
       uElbowL, uElbowR, uShoulderL, uShoulderR, uNeckPivot, uHeadPivot, uEyeLPivot, uEyeRPivot,
       uPart, uInset, p, n, relEyeY
     );
@@ -250,6 +271,7 @@
   uniform float uFlex;
   uniform float uBlink;
   uniform float uExpr;
+  uniform float uFem;
   uniform float uBreathPhase;
   uniform float uSway;
   uniform vec3 uHeadAngles;
@@ -274,7 +296,7 @@
     float relEyeY;
     computeTransformedPose(
       aPos, aNorm, aChildDelta, aBlinkDelta, aExprDelta, aArmW, aHeadEye,
-      uGrowth, uFlex, uBlink, uExpr, uBreathPhase, uSway, uHeadAngles, uGazeRad,
+      uGrowth, uFlex, uBlink, uExpr, uFem, uBreathPhase, uSway, uHeadAngles, uGazeRad,
       uElbowL, uElbowR, uShoulderL, uShoulderR, uNeckPivot, uHeadPivot, uEyeLPivot, uEyeRPivot,
       uPart, uInset, p, n, relEyeY
     );
@@ -308,6 +330,7 @@
   uniform sampler2D uTexAoRough;
   uniform sampler2D uTexSkinLut;
   uniform sampler2D uTexShadow;
+  uniform sampler2D uTexPore;
 
   uniform int uPart;        // 0=body,1=eyes,2=brow,3=lash,4=hair,5=gown,6=skeleton,7=plinth,8=tearline,9=teeth
   uniform int uMode;        // 0=living,1=marble,2=split,3=ecorche,4=skeleton,5=bronze
@@ -451,12 +474,23 @@
     vec3 C2 = vec3(0.42, 0.48, 0.58);
     vec3 C3 = vec3(0.92, 0.69, 0.48);
 
-    // Apply tangent-space micro-pore normal map on Living Skin (anonymized real-skin pores, silky cheeks)
+    // Apply tangent-space micro-pore normal map + seamless real sunlit-forehead dermal pore tile
+    float poreCav = 0.5;
     if (uPart == 0 && uMode == 0 && uPass != 2) {
       mat3 TBN = computeCotangentFrame(N, vWorldPos, vUv);
       vec3 mapN = texture(uTexNormal, vUv).xyz * 2.0 - 1.0;
-      mapN.xy *= 0.19;
-      N = normalize(TBN * mapN);
+      mapN.xy *= 0.17;
+      vec3 tw = pow(abs(geomN), vec3(4.0));
+      tw /= (tw.x + tw.y + tw.z + 1e-5);
+      float pf = 34.0;
+      vec4 sx = texture(uTexPore, vAnatPos.zy * pf);
+      vec4 sy = texture(uTexPore, vAnatPos.xz * pf);
+      vec4 sz = texture(uTexPore, vAnatPos.xy * pf);
+      vec3 tx = sx.rgb * 2.0 - 1.0, ty = sy.rgb * 2.0 - 1.0, tz = sz.rgb * 2.0 - 1.0;
+      vec3 dPore = vec3(0.0, tx.y, tx.x) * tw.x + vec3(ty.x, 0.0, ty.y) * tw.y + vec3(tz.x, tz.y, 0.0) * tw.z;
+      poreCav = dot(vec3(sx.a, sy.a, sz.a), tw);
+      float lipGuard = step(abs(vAnatPos.x), 0.028) * step(1.494, vAnatPos.y) * step(vAnatPos.y, 1.520) * step(0.090, vAnatPos.z);
+      N = normalize(TBN * mapN + dPore * mix(0.095, 0.015, lipGuard));
       ndv = max(dot(N, V), 0.001);
     }
 
@@ -552,7 +586,7 @@
         vec3 texCol = pow(texture(uTexAlbedo, vUv).rgb, vec3(2.2));
         vec3 aoRoughSss = texture(uTexAoRough, vUv).rgb;
         ao = clamp(aoRoughSss.r, 0.26, 1.0);
-        rough = clamp(aoRoughSss.g, 0.26, 0.66);
+        rough = clamp(aoRoughSss.g + (0.5 - poreCav) * 0.045, 0.24, 0.68);
         sssThick = aoRoughSss.b;
         albedo = texCol * vec3(0.88, 0.84, 0.82);
         F0 = vec3(0.024);
@@ -952,6 +986,7 @@
     flex: gl.getUniformLocation(shProg, "uFlex"),
     blink: gl.getUniformLocation(shProg, "uBlink"),
     expr: gl.getUniformLocation(shProg, "uExpr"),
+    fem: gl.getUniformLocation(shProg, "uFem"),
     breathPhase: gl.getUniformLocation(shProg, "uBreathPhase"),
     sway: gl.getUniformLocation(shProg, "uSway"),
     headAngles: gl.getUniformLocation(shProg, "uHeadAngles"),
@@ -980,6 +1015,7 @@
     flex: gl.getUniformLocation(prog, "uFlex"),
     blink: gl.getUniformLocation(prog, "uBlink"),
     expr: gl.getUniformLocation(prog, "uExpr"),
+    fem: gl.getUniformLocation(prog, "uFem"),
     breathPhase: gl.getUniformLocation(prog, "uBreathPhase"),
     sway: gl.getUniformLocation(prog, "uSway"),
     headAngles: gl.getUniformLocation(prog, "uHeadAngles"),
@@ -1000,6 +1036,7 @@
     texAoRough: gl.getUniformLocation(prog, "uTexAoRough"),
     texSkinLut: gl.getUniformLocation(prog, "uTexSkinLut"),
     texShadow: gl.getUniformLocation(prog, "uTexShadow"),
+    texPore: gl.getUniformLocation(prog, "uTexPore"),
     mode: gl.getUniformLocation(prog, "uMode"),
     pass: gl.getUniformLocation(prog, "uPass"),
     peel: gl.getUniformLocation(prog, "uPeel"),
@@ -1181,19 +1218,19 @@
     focalExplicit: false,
     backdropMode: "studio",
     presenceMode: false,
-    growth: 1.0, flexDeg: 0, peel: 0.0, drapery: 1.0, mode: 0,
+    growth: 1.0, fem: 1.0, flexDeg: 0, peel: 0.0, drapery: 1.0, mode: 0,
     playing: true, autoAnimate: true, vellum: false, t: 0, breathPhase: 0,
     frameCount: 0,
     ready: false,
     pointerGazeX: 0.0, pointerGazeY: 0.0, pointerActive: false,
     curGazeX: 0.0, curGazeY: 0.0,
     curYawDeg: 0.0, curPitchDeg: 0.0, curRollDeg: 0.0,
-    curSmile: 0.28, curBrow: 0.0, curVoice: 0.0,
+    curSmile: 0.80, curBrow: 0.44, curVoice: 0.0,
     nextBlinkAt: 3.4, blinkProg: 0.0,
     presence: {
       gazeX: 0.0, gazeY: 0.0,
       headYawDeg: 0.0, headPitchDeg: 0.0, headRollDeg: 0.0,
-      emotion: "calm", smileWeight: 0.28, browRaise: 0.0,
+      emotion: "warm", smileWeight: 0.80, browRaise: 0.44,
       blinkOverride: -1.0, voiceEnergy: 0.0, breathRateHz: 0.23,
       roi: { cx: 0.5, cy: 0.5, w: 0.35, h: 0.35 },
       hazardAlertActive: false, activeSisterKey: "zoe",
@@ -1466,6 +1503,14 @@
     if (!el || !out) return;
     el.addEventListener("input", () => { const v = Number(el.value); out.textContent = fmt(v); fn(v); markDirty(); });
   };
+  bind("slWarmth", "vWarmth", v => v + "%", v => {
+    const w = v / 100;
+    state.presence.smileWeight = w;
+    state.presence.browRaise = w * 0.55;
+    state.curSmile = w;
+    state.curBrow = w * 0.55;
+  });
+  bind("slFem", "vFem", v => v + "%", v => { state.fem = v / 100; });
   bind("slPeel", "vPeel", v => v + "%", v => { state.peel = v / 100; });
   bind("slDrapery", "vDrapery", v => v + "%", v => { state.drapery = v / 100; });
   bind("slGrowth", "vGrowth", v => v + "%", v => {
@@ -1491,7 +1536,7 @@
   let meta = null;
 
   async function initAssets() {
-    const [mRes, bRes, tSkin, tSkinNrm, tAoRough, tSkinLut, tEye, tHair, tHairNrm, tBrow, tLash, tTeeth] = await Promise.all([
+    const [mRes, bRes, tSkin, tSkinNrm, tAoRough, tSkinLut, tEye, tHair, tHairNrm, tBrow, tLash, tTeeth, tPore] = await Promise.all([
       fetch("./assets/zoe_anatomia_v4.json").then(r => r.json()),
       fetch("./assets/zoe_anatomia_v4.bin").then(r => r.arrayBuffer()),
       loadTexture("./assets/zoe_skin_albedo.jpg"),
@@ -1504,6 +1549,7 @@
       loadTexture("./assets/zoe_eyebrow.png"),
       loadTexture("./assets/zoe_eyelash.png"),
       loadTexture("./assets/zoe_teeth.png"),
+      loadTexture("./assets/zoe_dermal_pore_normal.png", false),
     ]);
     meta = mRes;
     textures.skin = tSkin;
@@ -1516,6 +1562,7 @@
     textures.brow = tBrow;
     textures.lash = tLash;
     textures.teeth = tTeeth;
+    textures.pore = tPore;
 
     const stride = meta.stride_floats * 4; // 84 bytes (21 floats)
     for (const [name, info] of Object.entries(meta.meshes)) {
@@ -1554,6 +1601,7 @@
     gl.uniform1f(loc.flex, state.flexDeg * Math.PI / 180);
     gl.uniform1f(loc.blink, anim.blink);
     gl.uniform1f(loc.expr, anim.expr);
+    gl.uniform1f(loc.fem, state.fem);
     gl.uniform1f(loc.breathPhase, state.breathPhase);
     gl.uniform1f(loc.sway, anim.sway);
     gl.uniform3fv(loc.headAngles, anim.headAnglesRad);
@@ -1611,6 +1659,9 @@
     gl.activeTexture(gl.TEXTURE4);
     gl.bindTexture(gl.TEXTURE_2D, shadowTex);
     gl.uniform1i(U.texShadow, 4);
+    gl.activeTexture(gl.TEXTURE5);
+    gl.bindTexture(gl.TEXTURE_2D, textures.pore || textures.flatNormal);
+    gl.uniform1i(U.texPore, 5);
 
     gl.bindVertexArray(m.vao);
     gl.drawElements(gl.TRIANGLES, m.iCount, gl.UNSIGNED_INT, 0);
