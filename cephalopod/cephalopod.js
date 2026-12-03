@@ -536,6 +536,46 @@
       return state.meshCache;
     }
 
+    if (typeof window !== "undefined" && window.__ZOE_CEPHALOPOD_CARBON__ && window.__ZOE_CEPHALOPOD_CARBON__.verts) {
+      var cm = window.__ZOE_CEPHALOPOD_CARBON__;
+      var cv = cm.verts;
+      var cf = cm.faces;
+      var cz = cm.zones;
+      var cTris = [];
+      var ZONE_RGB = [
+        [0.72, 0.76, 0.82],
+        [0.86, 0.31, 0.42],
+        [0.12, 0.72, 0.76],
+        [0.82, 0.56, 0.92]
+      ];
+      var ZONE_EM = [
+        [0.02, 0.03, 0.05],
+        [0.16, 0.08, 0.04],
+        [0.02, 0.11, 0.12],
+        [0.08, 0.05, 0.12]
+      ];
+      var nT = Math.floor(cf.length / 3);
+      for (var ti = 0; ti < nT; ti += 1) {
+        var i0 = cf[ti * 3] * 3;
+        var i1 = cf[ti * 3 + 1] * 3;
+        var i2 = cf[ti * 3 + 2] * 3;
+        var zn = cz[ti] || 0;
+        var breath = zn === 1 ? (1.0 + 0.045 * phi * flare) : 1.0;
+        cTris.push({
+          p: [
+            [cv[i0] * sg * breath, cv[i0 + 1] * sg * breath, cv[i0 + 2] * sg],
+            [cv[i1] * sg * breath, cv[i1 + 1] * sg * breath, cv[i1 + 2] * sg],
+            [cv[i2] * sg * breath, cv[i2 + 1] * sg * breath, cv[i2 + 2] * sg]
+          ],
+          rgb: ZONE_RGB[zn] || ZONE_RGB[0],
+          em: ZONE_EM[zn] || ZONE_EM[0]
+        });
+      }
+      state.meshCache = cTris;
+      state.meshCacheKey = key;
+      return cTris;
+    }
+
     var tris = [];
     var RGB_CHASSIS = [0.58, 0.64, 0.72];
     var RGB_TEAL = [0.094, 0.722, 0.749];

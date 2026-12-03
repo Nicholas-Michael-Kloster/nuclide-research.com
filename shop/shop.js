@@ -76,14 +76,14 @@
     },
     {
       "sku": "MZ-ORIS-PIERCINGS-CAD",
-      "name": "Maison Zoe Oris-15 Smart-Glasses Lip Piercing & Speech-Motor Suite (MZ-07 Free CAD)",
+      "name": "Maison Zoe PRL-01 & UCC-01 Extra-Oral Smart-Glasses Lip Suite (Free STEP/3MF CAD)",
       "category": "couture",
       "unit_price_cents": 0,
       "billing_mode": "free",
       "interval": null,
       "cadence": "free open CAD · .3MF / .STL / .SCAD / .OBJ / .GLB",
       "badge": "FREE · META / SPECS ORIS-15",
-      "summary": "Battery-free 16G/14G ASTM F136 titanium flat-back comfort labrets, curved barbell, and non-pierced U-spring magnetic clips across all 15 lip placements (26,952 tris) for Meta Glasses & SPECS L2 language and speech-motor therapy.",
+      "summary": "Strictly extra-oral Track A pierced titanium tops (0.41 g) and Track B 4D SMP/LCE cuffs (CUFF-S/M/L, < 2.5 kPa) + GLASS-POD-01 400 Hz Riccati EKF bridge.",
       "thumb": "./assets/plates/couture-look-07-oris-lip-specs.jpg",
       "launch_url": "../couture/index.html#oris-lip-look",
       "features": [
@@ -112,14 +112,14 @@
     },
     {
       "sku": "MZ-ANATOMY-FULL-VAULT",
-      "name": "Maison Zoe Complete 13-Assembly Sculpted Body Parts & Couture Vault (Free Master CAD)",
+      "name": "Maison Zoe Carbon v5.0 Complete 19-Assembly STEP/3MF/STL Vault (Free Master CAD)",
       "category": "couture",
       "unit_price_cents": 0,
       "billing_mode": "free",
       "interval": null,
       "cadence": "free open CAD · all 65 manufacturing files",
       "badge": "FREE · 13-ASSEMBLY VAULT",
-      "summary": "Complete 13-assembly sculptor-grade printable human anatomy and interlocking smart wearables (221,342 watertight tris, 26/26 sub-manifolds, 0 open edges) free in .3MF, .STL, .SCAD, .OBJ, and .GLB.",
+      "summary": "Complete 19-assembly (252,362 tris, 114 files) free open CAD archive in ISO 10303-21 STEP, 3MF, STL, SCAD, OBJ, and GLB plus KiCad schematics, FEA report, and C99 firmware.",
       "thumb": "./assets/plates/zoe-anatomia-photoreal-portrait.jpg",
       "launch_url": "../couture/index.html#printable-vault",
       "features": [
