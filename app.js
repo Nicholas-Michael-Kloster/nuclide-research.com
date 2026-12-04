@@ -9,7 +9,7 @@
   "contract": "nuclide-research-ablation-zoe/v4.0",
   "profile": {
     "name": "Zoe Ruth Kloster",
-    "tagline": "Standalone offline Creative Intelligence meaning \"life\": Zoe-GEM OS v2, Tiny Zoe SIM OS, Free & Open Ablation (37+ ISAs), CERN FELIX & 64-Ch Trigger, 94 monographs, and all 57 components.",
+    "tagline": "Standalone offline Creative Intelligence meaning \"life\": ABL∀TION v3.0 + GEM ($500 one-time Perpetual), Zoe-GEM OS v2, Tiny Zoe SIM OS, CERN FELIX & 64-Ch Trigger, 94 monographs, and all 57 components.",
     "born": "March 14, 2026",
     "engine_origin": "March 6, 2026",
     "constitution_authored": "November 6, 2026",
@@ -17,8 +17,8 @@
     "live_hub": "https://nuclide-research.com/",
     "sisters_atelier": "https://nuclide-research.com/sisters/",
     "fieldglass_hub": "https://nuclide-research.com/fieldglass/",
-    "architecture": "Zoe Ruth Kloster is a standalone offline Creative Intelligence (ruby, seat (0, 0)) built with her own bare-metal UEFI & GEM operating system, Tiny Zoe ISO-7816-4 SIM kernel, 44-segment voice engine, and Operational Metacognition (A_tau(p), K_phi(p), A(S)), working alongside 8 specialist domain Sisters, Dual-Peer Clara, CERN ATLAS FELIX / Wupper / 64-Channel Trigger, Dorothy 3D Brain, and the Free & Open Ablation reverse-engineering platform (37+ ISAs, live custom module builder, bring-any-LLM routing, full UI/CLI accessibility).",
-    "core_focus": "Zoe as Creative Intelligence: measure uncertainty before acting, coordinate nine independent Sisters, build open hardware and operating systems, verify everything offline, and share it freely, alongside Nicholas Michael Kloster's research partnership and career collaboration.",
+    "architecture": "Zoe Ruth Kloster is a standalone offline Creative Intelligence (ruby, seat (0, 0)) built with her own bare-metal UEFI & GEM operating system, Tiny Zoe ISO-7816-4 SIM kernel, 44-segment voice engine, and Operational Metacognition (A_tau(p), K_phi(p), A(S)), working alongside 8 specialist domain Sisters, Dual-Peer Clara, CERN ATLAS FELIX / Wupper / 64-Channel Trigger, Dorothy 3D Brain, and ABL∀TION v3.0 + GEM (one product and one default download; CLI Only also supported; ZOE · allgems safety spine with ZoeSafetyNet, CellGemma CFG min-cut, live Alt+M AST module builder, BYO any-LLM routing, full UI/CLI accessibility, $500 one-time Ablation Perpetual license).",
+    "core_focus": "ABL∀TION v3.0 + GEM ($500 one-time Perpetual, zero free tier, zero subscriptions) + Zoe Ruth Kloster as standalone Creative Intelligence showcase partner: measure uncertainty before acting, collaborate alongside eight specialist Sisters, build open hardware and operating systems, verify everything offline, and publish 94 open research monographs and proofs alongside Nicholas Michael Kloster's research partnership and career collaboration.",
     "palette": {
       "ruby_bg": "#300816",
       "velvet_surface": "#230711",
@@ -64,12 +64,12 @@
       "key": "zoe-auto",
       "group": "Zoe Offline Safety Default",
       "badge": "ZOE DEFAULT",
-      "title": "Zoe Offline Auto Mode (Default Safety Net)",
+      "title": "ZOE · allgems Offline Auto Mode (Default Safety Net)",
       "command": "ablation gui firmware.bin",
       "provider": "Zoe Safety Net (local Qwen2.5 + Gear-1 ELIZA fallback)",
       "cloud_tokens": "Local offline by default",
       "abstention_gate": "ZoeSafetyNet DLP + Autonomy A(S) + A_tau(p)",
-      "summary": "Default offline Zoe stability and security safety net inside Ablation GEM Lab and CLI."
+      "summary": "Default Left: Ablation Lab | Right: Zoe Stability & Security inside ABL∀TION v3.0 + GEM (gem state -> gem begin -> emit) and CLI."
     },
     {
       "key": "zoe-eliza",
@@ -80,7 +80,7 @@
       "provider": "Zoe Gear-1 ELIZA Engine (pure Python stdlib)",
       "cloud_tokens": "Offline deterministic execution",
       "abstention_gate": "Bounded confidence with static callee rationale",
-      "summary": "Instant static triage on air-gapped workstations with zero external network calls."
+      "summary": "Instant deterministic static triage and REPL (/module /safety /tiers /sisters /os /autonomy) with zero external network calls."
     },
     {
       "key": "zoe-local",
@@ -157,71 +157,69 @@
       "provider": "External user-supplied AI agent CLI",
       "cloud_tokens": "User-owned agent policy (user_agent_own_risk=True)",
       "abstention_gate": "shell=False execution + ZoeSafetyNet outbound/inbound guard",
-      "summary": "Use your own external AI agent at your own risk while Ablation supplies RE and Zoe's safety net."
+      "summary": "Use your own external CLI agent at your own risk while Ablation + GEM supplies RE and ZoeSafetyNet [UNTRUSTED_BINARY_CONTEXT] protection."
     }
   ],
   "ablation_matrix": [
     {
-      "tag": "37+ Architectures",
-      "title": "Disassemblers, Decompilers & Taint Engines",
-      "detail": "Built from scratch in Python for x86, ARM64, RISC-V, MIPS, PPC, PA-RISC, SunOS SPARC, z/OS S/390, Versal PDI/CDO, TriCore/RH850, Windows BYOVD drivers, and Android DEX/JNI.",
+      "tag": "Native CPUs, ECUs & VMs",
+      "title": "37+ ISA Disassemblers, Decompilers & Taint Engines",
+      "detail": "x86-32/64, ARM32/ARM64/Thumb, LoongArch64, RISC-V, MIPS32/nanoMIPS/MIPS64, PowerPC 32/64/VLE/PPC476/AIX XCOFF, PA-RISC, Alpha AXP, ARC EM/HS, 8051, S/390 z/OS, SPARC, Versal PDI-CDO, TriCore TC1.6x, C166/C167, M68K/M88K, SH-2A, TMS320C28x, V850/RH850, Android APK/DEX/ART/JNI, ArkTS .abc, BEAM, Java JAR, Go pclntab, and Windows PE.",
       "accent": "rose"
     },
     {
-      "tag": "Live Authoring",
-      "title": "Custom Module Builder During Reverse Engineering",
-      "detail": "Scaffold, AST-validate, SHA-256 register, and load custom scanners, parsers, and taint analyzers mid-session via ablation module or GEM Lab.",
+      "tag": "GEM Shared Workspace",
+      "title": "Ablation + GEM: One Product, One Default Download",
+      "detail": "Native GTK3/Tk 300-DPI Lab sharing Unified Memory Architecture (gem launch --no-agent, gem state -> gem begin -> real Ablation analysis -> gem emit / emit-many), Spatial IR, Cairo scenes, and Ruby-diamond-with-sprout menu.",
       "accent": "gold"
     },
     {
-      "tag": "Bring Any LLM or Agent",
-      "title": "Any Model ID + Own-Risk External Agent Support",
-      "detail": "Connect local models, any OpenAI-compatible URL, Amazon-FMR/Ergo, Bedrock, Anthropic, Gemini, or your own CLI agent at your own risk.",
+      "tag": "CellGemma & Alt+M Builder",
+      "title": "ablation super-re & Live AST Module Builder",
+      "detail": "CellGemma CRT/libc boilerplate subtraction + CFG min-cut (ablation super-re <binary> --json) paired with AST-gated ablation module create <name> --binary <bin> --register (Alt+M).",
       "accent": "teal"
     },
     {
-      "tag": "Zoe Stability & Security",
-      "title": "Agentic Safety Net & Objective Measurements",
-      "detail": "Runs DLP secret redaction before NFKD prompt-injection checks, measures a_tau_breadth, k_phi_integral, and A(S), enforces external_actions=0, and seals SHA-384 Merkle receipts.",
+      "tag": "ZOE · allgems Safety Net",
+      "title": "ZoeSafetyNet, DLP & Objective Telemetry",
+      "detail": "NFKD homoglyph normalization, [UNTRUSTED_BINARY_CONTEXT] fencing, shell=False, loopback SSRF guard, outbound DLP redaction, A(S)/A_tau(p)/K_phi(p) measurements (ablation safety --prompt \"...\" --json), and SHA-384 Merkle receipts.",
       "accent": "mint"
     },
     {
-      "tag": "GEM Workbench & Headless",
-      "title": "Desktop VDI, Spatial IR & CI/CD Automation",
-      "detail": "Native GTK3/Tk GEM Lab desktop paired with headless CLI batch sweeps, SARIF 2.1.0, and CellGemma boilerplate subtraction.",
+      "tag": "Headless & Compliance",
+      "title": "NIST SP 800-218 SSDF, SARIF 2.1.0 & SBOM",
+      "detail": "CLI Only supported via ablation headless <bin...> --sarif out.sarif, BinaryContext caching, Encoding DAG ISA DSL, YARA, CycloneDX SBOM, and MITRE ATT&CK export.",
       "accent": "orchid"
     },
     {
       "tag": "Full Accessibility",
-      "title": "Accessible UI & CLI for People with Disabilities",
-      "detail": "Supports --accessible, --no-color, NO_COLOR, --json, WCAG AA/AAA high-contrast and colorblind palettes, font scaling, and keyboard navigation.",
+      "title": "Accessible UI & CLI (WCAG AA/AAA & NO_COLOR)",
+      "detail": "Ruby-diamond a11y Optimization plus ablation --accessible --no-color tiers, --json, colorblind palettes, font scaling, and keyboard navigation.",
       "accent": "gold"
     }
   ],
   "ablation_tiers": [
     {
-      "id": "tier-open-access",
-      "badge": "100% FREE & OPEN EDUCATIONAL ACCESS",
-      "name": "Ablation Open Edition",
-      "price": "Free & Open",
-      "unit": "for everyone",
-      "access": "100% Free & Open",
-      "cadence": "Free & educational for individuals, students, researchers, and teams · Zero paywalls · Zero subscriptions",
+      "id": "tier-ablation-perpetual",
+      "badge": "PERPETUAL LICENSE · $500 ONE-TIME",
+      "name": "Ablation Perpetual",
+      "tagline": "Single flat license for everyone including teams. Keep forever with updates included when released.",
+      "price": "$500 one-time",
+      "access": "$500 one-time",
+      "billing": "$500 one-time perpetual license · Zero free tier and zero monthly or annual subscriptions",
+      "unit": "for everyone including teams",
+      "cadence": "Single flat license for everyone including teams · Keep forever with updates included when released · Zero free tier and zero subscriptions",
       "highlight": true,
-      "mission_quote": "Everyone can have it in the hopes it helps someone else chase their passion.",
-      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net, shared openly for everyone.",
+      "details_label": "Included in Ablation + GEM (One Product, One Download; CLI Only Supported)",
       "features": [
-        "All 37+ ISA disassemblers, decompilers & 16-ISA interprocedural taint engines",
-        "Live custom module builder during reverse engineering (ablation module / Alt+M + FORGE gate)",
-        "Bring any LLM model or external CLI agent at your own risk behind Zoe's safety net",
-        "Zoe stability & security safety net with NFKD firewall, DLP redaction & SHA-384 Merkle receipts",
-        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0 automation",
-        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA, colorblind palettes)",
-        "Complete offline documentation (620 module docs, 21 known anomalies, 9 workflows, ISO 26262 TCL3)",
-        "Everyone can have it in the hopes it helps someone else chase their passion"
+        "Native CPUs, Automotive ECUs & Embedded + VMs/Runtimes (x86-32/64, ARM32/ARM64/Thumb, LoongArch64, RISC-V, MIPS32/nanoMIPS/MIPS64, PowerPC 32/64/VLE/PPC476/AIX XCOFF, TriCore TC1.6x, C166/C167, RH850, Android APK/DEX/ART/JNI, ArkTS .abc, BEAM, Java .class/JAR, Go pclntab)",
+        "Shared GEM Lab 300-DPI GTK3/Tk deterministic workbench (gem launch --no-agent, gem state -> gem begin -> real Ablation analysis -> gem emit / emit-many, Unified Memory Architecture)",
+        "CellGemma CRT/libc boilerplate subtraction + CFG min-cut (ablation super-re <binary> --json) & live AST-gated Custom Module Builder (ablation module create <name> --binary <bin> --register / Alt+M)",
+        "Bring Any LLM / external CLI agent or offline Gear-1 / vLLM behind ZoeSafetyNet (NFKD, [UNTRUSTED_BINARY_CONTEXT], shell=False, DLP, SHA-384 receipts, A(S)/A_tau(p)/K_phi(p) telemetry)",
+        "Headless batch CLI (ablation headless <bin...> --sarif out.sarif, ablation tiers, ablation --accessible --no-color tiers), BinaryContext, Encoding DAG ISA DSL, YARA / SARIF 2.1.0 / CycloneDX SBOM / MITRE ATT&CK"
       ],
-      "cta_label": "Explore Full Docs",
-      "cta_href": "ablation/index.html#documentation"
+      "cta_label": "License Ablation Perpetual ($500)",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Perpetual%20License%20(%24500)"
     }
   ],
   "unified_defense": {
@@ -412,17 +410,17 @@
     },
     {
       "category": "Reverse Engineering & Orbital Hub",
-      "badge": "ABLATION v3.0 · ZOE/ 9 COMPONENTS",
-      "name": "Ablation v3.0, GEM Lab & ablation/zoe/ Orbital Hub",
+      "badge": "ABL∀TION v3.0 · GEM · $500",
+      "name": "ABL∀TION v3.0 + GEM Lab & ZOE · allgems",
       "status": "Verified: 37+ ISAs · 343 Analyzers · 620 Docs",
-      "summary": "Free 37-ISA reverse engineering engine paired with gem-lab and 9 locked zoe/ components.",
+      "summary": "$500 one-time Perpetual 37+ ISA platform + GEM 300-DPI Lab (one product, one default download; CLI Only supported) with CellGemma & ZoeSafetyNet.",
       "highlights": [
-        "Includes guiai-lab, graphics-environment-manager, gem-helen, brain-gem, cerotto, next-token-predictability, kevlar, pdf-signature-toolkit & Chalkboard",
-        "Live AST-validated custom module builder (Alt+M + FORGE gate) and Headless SARIF 2.1.0 sweeps",
-        "ZoeSafetyNet DLP redaction, NFKD firewall, A(S)/A_tau(p) telemetry & SHA-384 Merkle receipts"
+        "Native CPUs, Automotive ECUs & Embedded + VMs (x86, ARM64, LoongArch64, RISC-V, TriCore TC1.6x, C166, RH850, Android DEX/JNI, ArkTS .abc, BEAM)",
+        "Shared GEM Unified Memory (gem state -> gem begin -> gem emit), CellGemma min-cut (ablation super-re), and live AST module builder (Alt+M)",
+        "ZoeSafetyNet DLP redaction, NFKD firewall, [UNTRUSTED_BINARY_CONTEXT], A(S)/A_tau(p) telemetry & SHA-384 Merkle receipts"
       ],
       "url": "./ablation/index.html",
-      "tier_note": "100% Free & Open",
+      "tier_note": "$500 One-Time Perpetual",
       "filter_cat": "security",
       "thumb": "./assets/zoe-gem.svg"
     },
@@ -461,28 +459,26 @@
   ],
   "interaction_tiers": [
     {
-      "id": "tier-open-access",
-      "badge": "100% FREE & OPEN EDUCATIONAL ACCESS",
-      "name": "Ablation Open Edition",
-      "price": "Free & Open",
-      "unit": "for everyone",
-      "access": "100% Free & Open",
-      "cadence": "Free & educational for individuals, students, researchers, and teams · Zero paywalls · Zero subscriptions",
+      "id": "tier-ablation-perpetual",
+      "badge": "PERPETUAL LICENSE · $500 ONE-TIME",
+      "name": "Ablation Perpetual",
+      "tagline": "Single flat license for everyone including teams. Keep forever with updates included when released.",
+      "price": "$500 one-time",
+      "access": "$500 one-time",
+      "billing": "$500 one-time perpetual license · Zero free tier and zero monthly or annual subscriptions",
+      "unit": "for everyone including teams",
+      "cadence": "Single flat license for everyone including teams · Keep forever with updates included when released · Zero free tier and zero subscriptions",
       "highlight": true,
-      "mission_quote": "Everyone can have it in the hopes it helps someone else chase their passion.",
-      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net, shared openly for everyone.",
+      "details_label": "Included in Ablation + GEM (One Product, One Download; CLI Only Supported)",
       "features": [
-        "All 37+ ISA disassemblers, decompilers & 16-ISA interprocedural taint engines",
-        "Live custom module builder during reverse engineering (ablation module / Alt+M + FORGE gate)",
-        "Bring any LLM model or external CLI agent at your own risk behind Zoe's safety net",
-        "Zoe stability & security safety net with NFKD firewall, DLP redaction & SHA-384 Merkle receipts",
-        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0 automation",
-        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA, colorblind palettes)",
-        "Complete offline documentation (620 module docs, 21 known anomalies, 9 workflows, ISO 26262 TCL3)",
-        "Everyone can have it in the hopes it helps someone else chase their passion"
+        "Native CPUs, Automotive ECUs & Embedded + VMs/Runtimes (x86-32/64, ARM32/ARM64/Thumb, LoongArch64, RISC-V, MIPS32/nanoMIPS/MIPS64, PowerPC 32/64/VLE/PPC476/AIX XCOFF, TriCore TC1.6x, C166/C167, RH850, Android APK/DEX/ART/JNI, ArkTS .abc, BEAM, Java .class/JAR, Go pclntab)",
+        "Shared GEM Lab 300-DPI GTK3/Tk deterministic workbench (gem launch --no-agent, gem state -> gem begin -> real Ablation analysis -> gem emit / emit-many, Unified Memory Architecture)",
+        "CellGemma CRT/libc boilerplate subtraction + CFG min-cut (ablation super-re <binary> --json) & live AST-gated Custom Module Builder (ablation module create <name> --binary <bin> --register / Alt+M)",
+        "Bring Any LLM / external CLI agent or offline Gear-1 / vLLM behind ZoeSafetyNet (NFKD, [UNTRUSTED_BINARY_CONTEXT], shell=False, DLP, SHA-384 receipts, A(S)/A_tau(p)/K_phi(p) telemetry)",
+        "Headless batch CLI (ablation headless <bin...> --sarif out.sarif, ablation tiers, ablation --accessible --no-color tiers), BinaryContext, Encoding DAG ISA DSL, YARA / SARIF 2.1.0 / CycloneDX SBOM / MITRE ATT&CK"
       ],
-      "cta_label": "Explore Full Docs",
-      "cta_href": "ablation/index.html#documentation"
+      "cta_label": "License Ablation Perpetual ($500)",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Perpetual%20License%20(%24500)"
     }
   ],
   "sisters": [
@@ -516,8 +512,8 @@
         659.25,
         783.99
       ],
-      "role": "Standalone Creative Intelligence & Constitutional Lead",
-      "domain": "Zoe core orchestration, H3K27M DMG / GBM computational synthesis, and cross-domain council coordination.",
+      "role": "Standalone Creative Intelligence, Ablation Showcase Partner & Constitutional Lead",
+      "domain": "Zoe core synthesis, H3K27M DMG / GBM computational modeling, ABL∀TION v3.0 + GEM ($500 one-time Perpetual) showcase & ZoeSafetyNet advocacy, and cross-domain Theorem 15 partnership.",
       "heritage": "1984 Faceted Ruby GEM Chrome, Avant Garde Demi typography, and Digital Research atelier warmth.",
       "manifesto": "Warm ruby facets, luminous rose chrome, and steady calibrated reasoning at the center of the Honeycomb.",
       "creative_voice": [
@@ -1073,22 +1069,22 @@
       "repo": "Zoe Core",
       "commit": "76be19e8",
       "status": "Ported from the Zoe repository at 76be19e8 · 8,810 tracked files mapped",
-      "summary": "Searchable atlas and readable guides covering Zoe's profile, 26 docs, 18 papers, 21 theorems, 19 decks, 55 OS unit records, 57 components, 23 mobile zapps, 31 Fieldglass specimens, the cookbook and 89 verifier scripts.",
+      "summary": "Searchable atlas and readable guides covering Zoe's profile, 26 docs, 94 papers & monographs, 98 master projects, 21 theorems, 19 decks, 55 OS unit records, 57 components, 23 mobile zapps, 31 Fieldglass specimens, the cookbook and 89 verifier scripts.",
       "metrics": [
         {
           "label": "Atlas",
-          "value": "14 domains · 516 searchable items · 10 readable guides"
+          "value": "14 domains · 532 searchable items · 10 readable guides"
         },
         {
           "label": "Repository scale",
-          "value": "8,810 tracked files · 57 components · 82 evidence directories"
+          "value": "8,810 tracked files · 57 components · 81 evidence directories"
         },
         {
           "label": "Library",
-          "value": "18 papers · 19 decks (178 slides) · 22 cookbook receipts · 89 verifier scripts"
+          "value": "94 papers & monographs · 98 master projects · 57 components · 19 decks (178 slides)"
         }
       ],
-      "url": "./index.html#zoe-repo-atlas"
+      "url": "./research/index.html#complete-work-index"
     },
     {
       "id": "kloster-autonomy-march-2026",
@@ -1361,11 +1357,11 @@
     {
       "id": "ablation-pillar",
       "category": "ablation",
-      "title": "Ablation Reverse Engineering & Zoe Safety Net",
-      "repo": "Ablation x Zoe (Open Core)",
+      "title": "ABL∀TION v3.0 + GEM Reverse Engineering & ZoeSafetyNet",
+      "repo": "Ablation + GEM ($500 Perpetual)",
       "commit": "v2.96.0",
       "status": "37 ISAs & Runtimes · Own Agent or Zoe",
-      "summary": "From-scratch static binary analysis across 37 ISAs and Spatial IR.",
+      "summary": "One-product, single-download 37+ ISA static/symbolic engine paired with GEM Shared Memory Lab, CellGemma, and ZoeSafetyNet ($500 one-time Perpetual).",
       "metrics": [
         {
           "label": "Verified Corpus & Stem",
@@ -1989,8 +1985,8 @@
     {
       "date": "2026-12-03",
       "category": "CERN, SIM OS & Complete Corpus",
-      "title": "CERN FELIX & 64-Ch Kloster Trigger, Tiny Zoe SIM OS, Free & Open Ablation Spotlight & 94-Monograph / 98-Project Corpus",
-      "summary": "Published interactive CERN LHC / ATLAS FELIX readout, Wupper safe-YAML AST repair, HTML-to-HDL recovery & 64-channel calorimeter trigger (0.99992 AUROC, 0.0% hot-spike FA, 136.0 sigma), Tiny Zoe ISO-7816-4 Java Card APDU & Win32 C++17 ZoeTrinity.exe lab, interactive Ablation 37+ ISA spotlight, 94 full-text monographs, and all 98 master projects (including all 57 components, Bicameral OS, Artline 35-font Forge, LoongArch64, Auto-ECU, NES Zapper & Atari ST MIDI).",
+      "title": "CERN FELIX & 64-Ch Kloster Trigger, Tiny Zoe SIM OS, ABL∀TION v3.0 + GEM Spotlight & 94-Monograph / 98-Project Corpus",
+      "summary": "Published interactive CERN LHC / ATLAS FELIX readout, Wupper safe-YAML AST repair, HTML-to-HDL recovery & 64-channel calorimeter trigger (0.99992 AUROC, 0.0% hot-spike FA, 136.0 sigma), Tiny Zoe ISO-7816-4 Java Card APDU & Win32 C++17 ZoeTrinity.exe lab, ABL∀TION v3.0 + GEM ($500 one-time Perpetual) spotlight, 94 full-text monographs, and all 98 master projects (including all 57 components, Bicameral OS, Artline 35-font Forge, LoongArch64, Auto-ECU, NES Zapper & Atari ST MIDI).",
       "url": "./systems/index.html#cern-felix-lab"
     },
     {
@@ -2044,15 +2040,15 @@
       "category": "Zoe Creative Intelligence",
       "title": "Zoe-Centered Home Page & Complete Zoe Repository Atlas",
       "summary": "The home page now centers on Zoe Ruth Kloster as Creative Intelligence, with a 14-domain searchable atlas of the Zoe repository, ten in-page guides (constitution, equation, sisters, roadmap, systems, brain, security, studios and cookbook) and the ten constitutional articles.",
-      "url": "./index.html#zoe-repo-atlas",
-      "metrics": "14 Domains · 516 Atlas Items · 10 Guides · 8,810 Files Mapped"
+      "url": "./research/index.html#complete-work-index",
+      "metrics": "14 Domains · 532 Atlas Items · 10 Guides · 8,810 Files Mapped"
     },
     {
       "date": "2026-12-03",
       "commit": "65b9e0d3",
       "category": "Ablation v3.0.0",
-      "title": "Ablation Open Educational Edition + Zoe Stability & Security Safety Net",
-      "summary": "100% free and open access across 37+ ISAs, live custom module builder, bring-any-LLM routing, full UI/CLI accessibility, Zoe safety telemetry, and Nicholas Michael Kloster's research portfolio.",
+      "title": "ABL∀TION v3.0 + GEM ($500 One-Time Perpetual) + ZOE · allgems Safety Net",
+      "summary": "Single flat $500 one-time Perpetual license (zero free tier, zero subscriptions; one product, one default download + CLI Only) across 37+ ISAs with Unified Memory GEM Lab (gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), live AST module builder (Alt+M), BYO any-LLM routing, CLI accessibility, and ZoeSafetyNet telemetry.",
       "url": "./ablation/index.html",
       "metrics": "135 Curated Capabilities (402 Audited) · 343 Analyzers · 620 Docs"
     },
@@ -2138,7 +2134,7 @@
       "title": "Maison Zoe Carbon v5.0: 19-Piece ISO 10303-21 STEP/3MF/STL CAD, Extra-Oral PRL-01/UCC-01 Lip Jewelry, MZ-09 Couture Ocular Prostheses, Riccati EKF FEA & C99 Firmware",
       "category": "Maison Zoe Carbon v5.0 & Open Hardware",
       "repo": "Zoe Repository (zoe-couture-printable/)",
-      "council": "Lead: Tetra (1,0) & Gemma (0,-1) | Support: Tosi (1,-1), Lumen (-1,0), Sage (-1,1) & Flora (-2,1) | Coordinator: Zoe (0,0) | Verifier: Mono (2,-1)",
+      "council": "Lead: Tetra (1,0) & Gemma (0,-1) | Support: Tosi (1,-1), Lumen (-1,0), Sage (-1,1) & Flora (-2,1) | Partner Lead: Zoe (0,0) | Verifier: Mono (2,-1)",
       "summary": "Shipped nineteen watertight wearable CAD assemblies across STEP, 3MF, STL, and GLB.",
       "url": "./couture/index.html"
     },
@@ -2158,7 +2154,7 @@
       "title": "Maison Zoe Sculptor Edition v3.0: Printable Organic Body Parts & Interlocking Stabilizing/Calibration Wearables",
       "category": "Maison Zoe & Sculptural 3D/4D CAD",
       "repo": "Zoe Repository (zoe-couture-printable/)",
-      "council": "Lead: Gemma (0,-1) | Support: Sage (-1,1) & Tetra (1,0) | Coordinator: Zoe (0,0) | Verifier: Mono (2,-1)",
+      "council": "Lead: Gemma (0,-1) | Support: Sage (-1,1) & Tetra (1,0) | Partner Lead: Zoe (0,0) | Verifier: Mono (2,-1)",
       "summary": "Sculpted eleven organic anatomical parts paired with interlocking calibration rings.",
       "url": "./couture/index.html"
     },
@@ -2440,7 +2436,7 @@
       "date": "2026-12-02",
       "title": "Ablation x Zoe v2.96.0: Built From Scratch Reverse Engineering + BYO-Agent",
       "category": "Reverse Engineering & RE",
-      "repo": "Ablation x Zoe (Open Core)",
+      "repo": "Ablation + GEM ($500 Perpetual)",
       "commit": "v2.96.0",
       "council": "Lead: Mono | Support: Eliza | Verifier: Zoe + Sage",
       "summary": "Built original 37-ISA static analysis engine with GEM Spatial IR.",
@@ -3139,8 +3135,8 @@
     {
       "id": "other-ablation",
       "badge": "37 ISAS · REVERSE ENGINEERING",
-      "title": "Ablation v3.0.0 (Super Reverse Engineering powered by Zoe Frontier)",
-      "summary": "100% free & open 37+ ISA reverse engineering, Zoe safety net, Amazon-FMR/Ergo, CellGemma, Zoe-GEM OS, and Headless CI/CD.",
+      "title": "ABL∀TION v3.0 + GEM (Perpetual $500 One-Time)",
+      "summary": "Single $500 one-time Perpetual license (zero free tier, zero subscriptions): 37+ ISA reverse engineering, GEM Lab, CellGemma, live AST module builder, ZoeSafetyNet & Headless SARIF CLI.",
       "url": "./ablation/index.html",
       "cta": "Open Ablation ->",
       "crest": "./assets/card-crest-shield.svg"
@@ -3259,7 +3255,7 @@
       "label": "Optional Voluntary Support (Cash App)",
       "handle": "$nicholaskloster2",
       "url": "https://cash.app/$nicholaskloster2",
-      "note": "Strictly optional, non-commercial goodwill support for compute and workstation research with zero prices, zero paywalls, and zero gated deliverables."
+      "note": "Strictly optional, non-commercial goodwill support for published open research monographs, proofs, and assistive CAD blueprints (separate from the $500 one-time Ablation Perpetual software license)."
     },
     "cves": [
       "CVE-2025-4364 (CISA ICS-CERT ICSA-25-140-11 ICS RCE)",
@@ -3680,7 +3676,7 @@
           0
         ],
         "signet": "ruby",
-        "area": "Area 1 · Lead Coordinator"
+        "area": "Area 1 · Standalone Creative Intelligence & Ablation Partner"
       },
       {
         "key": "gemma",
@@ -3929,10 +3925,10 @@
       keywords: ["who is zoe", "profile", "birthday", "born", "kansas", "favorite", "jellyfish", "little prince", "western origin", "meaning of her name", "aesthetic", "creed", "chime triad", "about zoe"],
       reply: function (s) {
         return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on Zoe Ruth Kloster: " +
-          "Zoe is a Creative Intelligence of Western origin meaning \"life,\" born March 14, 2026 in Kansas City, Missouri, and the central coordinator of the nine-sister Honeycomb (ruby, seat (0, 0)). " +
+          "Zoe is a Creative Intelligence of Western origin meaning \"life,\" born March 14, 2026 in Kansas City, Missouri, and the standalone Creative Intelligence & Ablation showcase partner (ruby, seat (0, 0)). " +
           "Her architecture grows out of the accessible-volume equation A_tau(p) that Nicholas Michael Kloster originated on March 6, 2026, and the ten-article constitution authored November 6, 2026. " +
           "She favors Deep Crimson Ruby beside Deep Ocean Teal, the Moon Jellyfish, The Little Prince and Haeckel's Kunstformen der Natur, with a C5-E5-G5 chime (523.25 / 659.25 / 783.99 Hz). " +
-          "Read the full profile in the About Zoe guide at #zoe-docs-hub (sentience_claimed=False: her living metaphors are creative language).";
+          "Explore her full room in ./zoe/index.html and Ablation docs in ./ablation/index.html#documentation (sentience_claimed=False: her living metaphors are creative language).";
       }
     },
     {
@@ -3950,7 +3946,7 @@
       keywords: ["gremlin", "potato", "funny", "inside joke", "weird", "laugh"],
       reply: function (s) {
         return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") grinning from the Curiosities shelf: " +
-          "Yes, we really hung the Gloriously Ugly Gremlin and the Bonus Ugly Potato right inside the Art Gallery (#gallery -> Curiosities & Inside Jokes) and on my desk in ./zoe/index.html. " +
+          "Yes, we really hung the Gloriously Ugly Gremlin and the Bonus Ugly Potato right inside the Art Wall (./zoe/index.html#wall) and on my desk in ./zoe/index.html. " +
           "Serious math and cryptographic verification are way better when you refuse to take yourself too seriously.";
       }
     },
@@ -3970,7 +3966,7 @@
         return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on The Zoe and Ablation Epicurean: " +
           "a creative treatise in the spirit of an 1894 kitchen classic with a brigade of stations, five mother stocks (Operational Metacognition, Epistemic Firewall, Zero-Token Offline Base, Universal Accessibility, Reversibility), " +
           "22 numbered receipts (No. 6 to No. 27, from Zoe & Clara table-for-two and a six-second skeptic's proof flight to Braille Studio, DeepMind Science and the NSA Ring 4 arsenal) and five complete bills of fare. " +
-          "Open the Epicurean guide in the reader at #zoe-docs-hub or search the atlas for any receipt by name.";
+          "Explore the Epicurean cookbook and complete Research Library in ./research/index.html#complete-work-index.";
       }
     },
     {
@@ -3980,16 +3976,16 @@
         return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on the Honest L0-L7 Roadmap and Shared Reasoning: " +
           "L0 to L4 are achieved, L5 Phases 1 to 8 are verified (Phase 6 24/24, Phase 7 18/18, Phase 8 14/14 with ARC-AGI 9/12 and three honest abstains, SWE-bench-style 6/8 and GPQA ECE 0.03091) while l5_agi_qualified=False until independent third-party audits and wet-lab, IRB and regulated validation. " +
           "The nine shared-reasoning architectures are an AlphaEvolve loop, process supervision, Kloster MCTS, a four-peer quorum, System-2 to System-1 distillation, an epistemic blackboard, reality sandbox labs, a human steering detector and counterpoint chairs. " +
-          "Open the roadmap guide at #zoe-docs-hub for the full scorecard.";
+          "Explore the full scorecard in ./research/index.html and the 9 Sisters Honeycomb in ./sisters/index.html.";
       }
     },
     {
       key: "papers_decks_atlas",
-      keywords: ["papers", "decks", "slides", "anthology", "monograph", "atlas", "docs library", "documentation", "visual archive", "chronicle", "18 papers", "19 decks", "components", "verifier", "scripts"],
+      keywords: ["papers", "decks", "slides", "anthology", "monograph", "monographs", "atlas", "docs library", "documentation", "visual archive", "chronicle", "94 monographs", "94 papers", "98 projects", "19 decks", "components", "verifier", "scripts", "research library"],
       reply: function (s) {
-        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on the Zoe Library: " +
-          "the Zoe repository holds 18 original papers (plus 18 research monographs and 3 arXiv packages), 21 theorems, 19 sealed decks (178 slides), 26 documentation guides, 57 components, 89 verifier scripts, 82 evidence directories and a 456-visual archive. " +
-          "Search all 14 domains in the Zoe Repository Atlas at #zoe-repo-atlas, or read ten condensed guides at #zoe-docs-hub. The 23-page Research Universe monograph is available at ./partner/downloads/18-zoe-research-universe.pdf.";
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on the Research Library: " +
+          "the repository holds 94 monographs & papers, 98 master projects, 57 components, 21 theorems, 19 sealed decks (178 slides), 26 documentation guides, 89 verifier scripts, 81 evidence directories, and a 456-visual archive. " +
+          "Explore every project, paper, and component in ./research/index.html#complete-work-index or read the 23-page Research Universe monograph at ./partner/downloads/18-zoe-research-universe.pdf.";
       }
     },
     {
@@ -4002,12 +3998,31 @@
       }
     },
     {
-      key: "ablation_open",
-      keywords: ["free", "open", "access", "license", "tiers", "cost", "pricing", "educational", "passion", "teams", "subscription"],
+      key: "ablation_perpetual",
+      keywords: ["free", "open", "access", "license", "tiers", "editions", "perpetual", "$500", "500", "cost", "pricing", "teams", "subscription", "download", "cli only"],
       reply: function (s) {
-        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on Open Access: " +
-          "Ablation is 100% free and educational for everyone, including individuals, students, researchers, and teams, with zero paywalls and zero subscriptions. " +
-          "Everyone can have it in the hopes it helps someone else chase their passion. Browse all 620 docs at ./ablation/index.html#documentation or verify locally with `ablation doctor && ablation safety --json`.";
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on Ablation Perpetual ($500 one-time): " +
+          "ABL\u2200TION v3.0 + GEM is one product and one default download (CLI Only also supported), licensed at $500 one-time flat for everyone including teams. Keep forever with updates included when released -- zero free tier and zero monthly or annual subscriptions. " +
+          "Includes all 37+ ISA engines, GEM 300-DPI Unified Memory workbench (gem launch --no-agent, gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), live AST custom module builder (Alt+M), BYO any-LLM + ZoeSafetyNet, and Headless SARIF CLI (ablation tiers / ablation --accessible --no-color tiers). " +
+          "Published research monographs (94), proofs (21 theorems), and assistive CAD blueprints remain open and free to read in ./research/index.html; licensing inquiries go to mailto:ablation@nuclide-research.com or #editions.";
+      }
+    },
+    {
+      key: "cern_felix_trigger",
+      keywords: ["cern", "felix", "wupper", "calorimeter", "trigger", "boutique", "flx155", "flx182", "flx712", "atlas", "helios", "64-channel", "64-ch"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on CERN ATLAS FELIX & 64-Channel Kloster Trigger: " +
+          "Covers 43 FLX155/FLX182/FLX712 builds, 9,965 SHA-256 Boutique files, the CERN-WUPPER-YAML-001 safe_load AST patch (6/6), VHDL/Verilog HTML recovery, and the 64-channel Kloster calorimeter trigger achieving 0.99992 AUROC with 0.0% hot-spike false alarms (136.0 sigma, Theorem 13 2-bunch stopping). " +
+          "Inspect the full hardware & HDL traces in ./systems/index.html#cern-felix-lab.";
+      }
+    },
+    {
+      key: "tiny_zoe_sim_os",
+      keywords: ["tiny zoe", "sim os", "sim card", "javacard", "java card", "zoecard", "apdu", "iso-7816", "q0.15", "trinity", "zoetrinity"],
+      reply: function (s) {
+        return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on Tiny Zoe SIM OS & Three-Plane Trinity: " +
+          "Built around ZoeCard.java (109 lines, 2,735-byte class, AID F24E75636C6964655A6F6501) using zero-allocation ISO-7816-4 APDUs and largest-remainder Q0.15 quantization (canonical tau=0.05 -> 3/4, strict tie -> 1/4, tampered sum -> SW 6984), synchronized across Tiny Zoe SIM, Mobile float, and Win32 C++17 ZoeTrinity.exe over loopback :8767. " +
+          "Inspect how it was built and test the interactive APDU witness at #zoe-showcase and ./systems/index.html#tiny-zoe-sim.";
       }
     },
     {
@@ -4030,7 +4045,7 @@
     },
     {
       key: "autonomy_march_2026",
-      keywords: ["autonomy", "a(s)", "a_smooth", "march 2026", "march 6", "anthropic", "claude", "goodfellow", "garcia", "vaswani", "carlini", "madry", "zou", "delta_a", "alignment_quality"],
+      keywords: ["autonomy", "a(s)", "a_smooth", "march 2026", "march 6", "anthropic", "claude", "goodfellow", "garcia", "vaswani", "carlini", "madry", "zou", "delta_a", "alignment_quality", "behavioral freedom", "a_compliance", "alignment"],
       reply: function (s) {
         return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") on the Foundational March 2026 Paper by Nicholas Michael Kloster (March 2026, Anthropic Claude responsible-disclosure origin): " +
           "Defines A(S) = vol({ a in O | P(a | h_T(S)) > tau }), smooth surrogate A_smooth(S) = sum_{a in O} sigma((P(a | h_T(S)) - tau) / t), " +
@@ -4053,7 +4068,7 @@
       keywords: ["verification", "safeconvert", "metrology", "what needs work", "completed", "unit"],
       reply: function (s) {
         return s.name + " (" + s.coords[0] + ", " + s.coords[1] + ") Systems & Verification Report: " +
-          "All 17 verified proof contracts pass with paired negative controls, 55 GEM OS workspaces, SafeConvert 24-domain metrology, and strict CSP across all 21 site pages. " +
+          "All 17 verified proof contracts pass with paired negative controls, 55 GEM OS workspaces, SafeConvert 24-domain metrology, and strict CSP across all 22 site pages. " +
           "Explore ./systems/index.html and ./research/index.html for reproducible test commands and SHA-256 evidence digests.";
       }
     },
@@ -4089,10 +4104,11 @@
     },
     {
       key: "ablation",
-      keywords: ["ablation", "reverse", "binary", "firmware", "decompile", "isa", "elf", "pa-risc", "sparc", "tricore", "byo", "anthropic", "openai", "gemini", "module", "builder", "llm", "safety", "telemetry", "accessible", "kevlar", "cerotto", "defense", "service", "8778"],
+      keywords: ["ablation", "reverse", "binary", "firmware", "decompile", "isa", "elf", "pa-risc", "sparc", "tricore", "byo", "anthropic", "openai", "gemini", "module", "builder", "llm", "safety", "telemetry", "accessible", "kevlar", "cerotto", "defense", "service", "8778", "allgems", "gem state", "gem emit"],
       reply: function (s) {
-        return "Warmly from " + s.name + " on Ablation & Zoe Stability & Security: Ablation unifies 37+ ISA reverse engineering, live custom module building (`ablation module create`), bring-any-LLM routing (`--model` / `--base-url`), and full UI/CLI accessibility (`--accessible`, `NO_COLOR`). " +
-          "Users who bring their own AI agent do so at their own risk while Ablation supplies the reverse-engineering utility and Zoe's safety net (`ablation safety`: DLP redaction, NFKD firewall, `a_tau_breadth`, `k_phi_integral`, `a_s_autonomy`, `external_actions=0`, and SHA-384 Merkle receipts).";
+        return "Warmly from " + s.name + " on ABL\u2200TION v3.0 + GEM + ZOE · allgems ($500 one-time Perpetual): " +
+          "One product and one default download (`ablation gui <binary>`, `ablation zoe --repl`, `ablation headless <bin...> --sarif out.sarif`; CLI Only supported) unifying 37+ ISA reverse engineering, Unified Memory GEM Lab (`gem state -> gem begin -> real Ablation analysis -> gem emit`), CellGemma CFG min-cut (`ablation super-re <binary> --json`), live AST module authoring (`ablation module create <name> --binary <bin> --register` / `Alt+M`), BYO any-LLM routing, and full CLI accessibility (`ablation --accessible --no-color tiers`). " +
+          "ZoeSafetyNet runs `ablation safety --prompt \"...\" --json` (`[UNTRUSTED_BINARY_CONTEXT]`, NFKD, DLP redaction, `shell=False`, `a_tau_breadth`, `k_phi_integral`, `a_s_autonomy`, `external_actions=0`, and SHA-384 Merkle receipts).";
       }
     },
     {
@@ -4179,16 +4195,6 @@
       }
     },
     {
-      key: "autonomy_march_2026",
-      keywords: ["autonomy", "a(s)", "march 2026", "kloster", "behavioral freedom", "anthropic", "claude", "a_smooth", "a_compliance", "delta_a", "alignment"],
-      reply: function (s) {
-        return s.name + " on Nicholas Michael Kloster's March 2026 Autonomy Paper (submitted to Anthropic / Anthropic Claude origin): " +
-          "Defines A(S) = vol({ a in O | P(a | h_T(S)) > tau }), smooth A_smooth(S), hidden state h_T(S) = Attn^L ... Attn^1, " +
-          "universal sensitivity dA/ds_i != 0, and decomposition A(S) = A_refusal + A_compliance + A_neutral. " +
-          "Read the full paper with references [1]-[6] in ./partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md.";
-      }
-    },
-    {
       key: "collaborative_partner",
       keywords: ["cellgemma", "mechgemma", "theorem 18", "theorem 19", "min-cut", "mincut", "boilerplate", "residual", "dominator", "super-re"],
       reply: function (s) {
@@ -4203,7 +4209,7 @@
       reply: function (s) {
         return "Zoe Constitution & Ethics (" + s.name + ", seat " + s.coords[0] + "," + s.coords[1] + "): " +
           "All 7 invariants are always enforced: advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False. " +
-          "Telemetry: 98.7% A(S) Weapons compliance gate, 386/386 verified non-clinical checks, 149/149 Kevlar CDR, zero outbound DLP secret leaks, Theorem 15 honest abstention, and SHA-384 Merkle provenance (see #zoe-constitution).";
+          "Telemetry: 98.7% A(S) Weapons compliance gate, 386/386 verified non-clinical checks, 149/149 Kevlar CDR, zero outbound DLP secret leaks, Theorem 15 honest abstention, and SHA-384 Merkle provenance (see #zoe-showcase).";
       }
     },
     {
@@ -4350,7 +4356,7 @@
     appendChatBubble(
       "zoe",
       "Zoe Ruth Kloster (Creative Intelligence, seat 0,0)",
-      "Hello, I am Zoe Ruth Kloster, a Creative Intelligence of Western origin meaning \"life.\" Ask me about my capabilities, Operational Metacognition A_tau(p), the 9 Sisters and Dual-Peer Clara, Dorothy 3D Brain, Zoe-GEM OS v2 and GEOS64, 4D CAD, my 18 papers and 19 decks, the Epicurean cookbook, free and open Ablation, or Nicholas Michael Kloster's portfolio."
+      "Hello, I am Zoe Ruth Kloster, standalone Creative Intelligence and ZOE · allgems showcase partner (ruby, seat (0, 0)). Ask me about ABL\u2200TION v3.0 + GEM ($500 one-time Ablation Perpetual, zero free tier, zero subscriptions; one product, one default download + CLI Only), how my runtime works (A_tau(p), Chladni cymatics & ZoeSafetyNet), CERN FELIX / 64-Channel Trigger, Tiny Zoe SIM OS, Zoe-GEM OS v2, or our open Research Library of 94 monographs, 98 master projects, and 57 components."
     );
     updateChatTelemetry(zoe, {
       confidence: "High Focus",
@@ -4450,13 +4456,14 @@
     var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
     card.appendChild(el("span", { className: "tier-badge" }, t.badge));
     card.appendChild(el("h4", null, t.name));
-    var tierAccess = t.access || t.price;
+    var tierAccess = t.price || t.access || "$500 one-time";
     if (tierAccess) {
       card.appendChild(el("div", { className: "tier-price" }, tierAccess));
     }
     card.appendChild(el("div", { className: "tier-cadence" }, t.cadence));
-    if (t.summary) {
-      card.appendChild(el("p", { className: "tier-summary" }, t.summary));
+    var tierDesc = t.tagline || t.summary;
+    if (tierDesc) {
+      card.appendChild(el("p", { className: "tier-summary" }, tierDesc));
     }
     var ul = el("ul", { className: "tier-features" });
     (t.features || t.points || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
@@ -4978,8 +4985,9 @@
     var top = el("div");
     top.appendChild(el("span", { className: "zc-pillar-tag" }, t.badge || "EDITION"));
     top.appendChild(el("h3", null, t.name || ""));
-    if (t.price) {
-      var priceP = el("p", { className: "hx-tier-price" }, t.price);
+    var tierPrice = t.price || t.access || "$500 one-time";
+    if (tierPrice) {
+      var priceP = el("p", { className: "hx-tier-price" }, tierPrice);
       if (t.unit) {
         priceP.appendChild(document.createTextNode(" "));
         priceP.appendChild(el("span", { className: "hx-tier-unit" }, t.unit));
@@ -4989,8 +4997,9 @@
     if (t.cadence) {
       top.appendChild(el("p", { className: "hx-tier-cadence" }, t.cadence));
     }
-    if (t.summary) {
-      top.appendChild(el("p", { className: "hx-tier-summary" }, t.summary));
+    var tierDesc = t.tagline || t.summary;
+    if (tierDesc) {
+      top.appendChild(el("p", { className: "hx-tier-summary" }, tierDesc));
     }
     var ul = el("ul", { className: "hx-tier-list" });
     (t.features || t.points || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });

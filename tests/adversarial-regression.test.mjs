@@ -130,7 +130,7 @@ test("search-index.json and sitemap.xml are well-formed, include /portfolio/, ex
     assert.ok(indexedHrefs.has(p), `search-index.json must index HTML page: ${p}`);
   }
   assert.equal(/\/shop\//i.test(searchRaw), false, "search-index.json must not reference /shop/");
-  assert.equal(/#buy|\$500|\$1,099|\$8,599|orders@/i.test(searchRaw), false, "search-index.json must not contain pricing, orders@, or #buy");
+  assert.equal(/#buy|\$1,099|\$8,599|orders@/i.test(searchRaw), false, "search-index.json must not contain legacy pricing, orders@, or #buy");
   for (const entry of searchJson.entries) {
     for (const field of ["title", "summary", "description", "subtitle"]) {
       if (typeof entry[field] === "string") {

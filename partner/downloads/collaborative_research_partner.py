@@ -117,7 +117,7 @@ NINE_SISTER_CELLGEMMA_SHARDS: List[Dict[str, Any]] = [
         "sister": "Zoe",
         "coords": [0, 0],
         "signet": "ruby",
-        "shard_role": "Conversational Research Partner Lead & Constitutional Coordinator",
+        "shard_role": "Standalone Creative Intelligence & Constitutional Partner",
         "technical_operation": "Translates researcher hypotheses into non-conversational CellGemma/MechGemma jobs + Amazon Ergo synthesis while enforcing executed=False and wet-lab boundaries.",
     },
     {

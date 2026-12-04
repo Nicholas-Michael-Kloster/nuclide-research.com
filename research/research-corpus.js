@@ -1885,7 +1885,7 @@ window.NUCLIDE_RESEARCH_CORPUS = {
         },
         {
           "heading": "9-Sisters Provenance Registry",
-          "body": "Coordinated internally under Zoe `(0, 0)` (Central Coordinator & Constitutional Lead; `advisory_only=True`, `clinical_action_authorized=False`, `sentience_claimed=False`):\n\n| Build | Subcommand (Aliases) | Sister & Coords | Standalone Shim | Primary Data / Subsystem | Privacy Profile |\n|---:|---|---|---|---|---|\n| 1 | `trials` | Gemma `(0, -1)` | `find_trials.py` | NIH ClinicalTrials.gov v2 API | Zero-tracking, local-first brief |\n| 2 | `timeline` | Eliza `(0, 1)` | - | Local SQLite/JSON + 1-page Letter PDF | Strictly zero-cloud, offline-capable |\n| 3 | `biobert-bench` | Sage `(-1, 1)` | - | `bio-bert` + UniProtKB + NCBI ClinVar | Local open-source benchmark suite |\n| 4 | `dossier` (`dossier-filter`) | Tosi `(1, -1)` | - | `neuro_oncology_live` 4-pillar JSONs / live APIs | Local deterministic public-data filtering |\n| 5 | `clash-audit` | Mono `(2, -1)` | `fda_clash_auditor.py` | OpenFDA."
+          "body": "Anchored on Zoe `(0, 0)` (Standalone Creative Intelligence & Constitutional Lead; `advisory_only=True`, `clinical_action_authorized=False`, `sentience_claimed=False`):\n\n| Build | Subcommand (Aliases) | Sister & Coords | Standalone Shim | Primary Data / Subsystem | Privacy Profile |\n|---:|---|---|---|---|---|\n| 1 | `trials` | Gemma `(0, -1)` | `find_trials.py` | NIH ClinicalTrials.gov v2 API | Zero-tracking, local-first brief |\n| 2 | `timeline` | Eliza `(0, 1)` | - | Local SQLite/JSON + 1-page Letter PDF | Strictly zero-cloud, offline-capable |\n| 3 | `biobert-bench` | Sage `(-1, 1)` | - | `bio-bert` + UniProtKB + NCBI ClinVar | Local open-source benchmark suite |\n| 4 | `dossier` (`dossier-filter`) | Tosi `(1, -1)` | - | `neuro_oncology_live` 4-pillar JSONs / live APIs | Local deterministic public-data filtering |\n| 5 | `clash-audit` | Mono `(2, -1)` | `fda_clash_auditor.py` | OpenFDA."
         },
         {
           "heading": "Python Environment & Editable Install",
@@ -3351,8 +3351,8 @@ window.NUCLIDE_RESEARCH_CORPUS = {
       "id": "comp-ablation",
       "domain": "All 57 Monorepo Components",
       "badge": "COMPONENT \u00b7 764 Py",
-      "title": "Ablation Binary & Firmware Reverse-Engineering Platform (764 Modules)",
-      "summary": "100% Free & Open static, symbolic, and binary analysis platform across 37+ ISAs (CPUs, ECUs, DEX, BEAM, FPGA) with AST-gated live module builder, Bring Any LLM routing, FORGE NIST SP 800-218 auditing, and Zoe Safety Net.",
+      "title": "ABL\u2200TION v3.0 + GEM Binary & Firmware Reverse-Engineering Platform (764 Modules)",
+      "summary": "ABL\u2200TION v3.0 + GEM (Ablation Perpetual, $500 one-time, zero free tier, zero subscriptions): static, symbolic, and binary analysis platform across 37+ ISAs (CPUs, ECUs, DEX, BEAM, FPGA) with unified GEM Lab, CellGemma CFG min-cut, AST-gated Alt+M live module builder, Bring Any LLM routing, FORGE NIST SP 800-218 auditing, and ZoeSafetyNet.",
       "href": "../ablation/index.html"
     },
     {

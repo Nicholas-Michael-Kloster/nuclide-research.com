@@ -307,7 +307,7 @@ test("deleted legacy shop/pricing/scorecard/ari-flow/kloster and non-Zoe files s
   assert.equal(badNames.length, 0, `Unexpected nicholas/kloster filename(s) found:\n${badNames.join("\n")}`);
 });
 
-test("index.html and ablation/index.html enforce strict zero-pricing/zero-selling open mission, Zoe safety net, ruby-sprout emblem, portfolio/hiring CTAs, and zero legacy tiers", () => {
+test("index.html and ablation/index.html enforce Ablation Perpetual ($500) + GEM + Zoe safety net, ruby-sprout emblem, portfolio/hiring CTAs, and zero fake-SaaS/legacy clutter", () => {
   const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const ablationHtml = fs.readFileSync(path.join(REPO_ROOT, "ablation", "index.html"), "utf8");
   const zoeGemSvg = fs.readFileSync(path.join(REPO_ROOT, "assets", "zoe-gem.svg"), "utf8");
@@ -330,20 +330,30 @@ test("index.html and ablation/index.html enforce strict zero-pricing/zero-sellin
   );
 
   for (const reqId of [
-    'id="capabilities"',
-    'id="why-different"',
+    'id="top"',
+    'id="ablation-stage"',
+    'id="editions"',
+    'id="zoe-showcase"',
     'id="zoe-frontier"',
-    'id="ecosystem"',
-    'id="career"',
+    'id="metacognition"',
+    'id="chladni-atelier"',
+    'id="atauSandbox"',
+    'id="atauBarCanvas"',
+    'id="chladniCanvas"',
     'id="chatForm"',
     'id="chatInput"',
     'id="chatTranscript"',
+    'id="research"',
     'id="papers"',
-    'id="plateLightbox"'
+    'id="ecosystem"',
+    'id="career"',
+    'id="anthropic-valueprop"',
+    'id="capabilities"',
+    'id="why-different"'
   ]) {
     assert.ok(home.includes(reqId), `index.html missing required contract element ${reqId}`);
   }
-  assert.ok(/Free\s*(?:&amp;|&)\s*Open/i.test(home), "index.html missing Free & Open framing");
+  assert.ok(/\$500\s+one-time/i.test(home) && home.includes("Ablation Perpetual"), "index.html must present Ablation Perpetual ($500 one-time)");
   assert.ok(
     /What\s+(?:We|I|Nicholas\s+Michael\s+Kloster)\s+Brings?\s+to\s+(?:Safety-First\s+Labs|the\s+Table)/i.test(home),
     "index.html #career must include 'What We Bring to Safety-First Labs' or 'What I/Nicholas Michael Kloster Bring(s) to the Table'"
@@ -376,10 +386,6 @@ test("index.html and ablation/index.html enforce strict zero-pricing/zero-sellin
       `index.html must visibly display constitutional invariant outside closed <details>: ${inv}`
     );
   }
-  assert.ok(
-    /everyone can have it in the hopes it helps someone else chase their passion/i.test(home),
-    "index.html missing free/open mission quote"
-  );
   for (const reqCopy of [
     "nicholas@nuclide-research.com",
     "zoe@nuclide-research.com",
@@ -388,21 +394,22 @@ test("index.html and ablation/index.html enforce strict zero-pricing/zero-sellin
     "Anthropic",
     "Custom Module Builder",
     "Bring Any LLM",
-    "Zoe Stability &amp; Security",
+    "GEM",
+    "ZoeSafetyNet",
+    "CellGemma",
+    "ablation module create",
     "directive_violations_blocked",
     "Nicholas Michael Kloster",
     "KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md"
   ]) {
-    assert.ok(home.includes(reqCopy), `index.html missing required free/open/portfolio content: ${reqCopy}`);
+    assert.ok(home.includes(reqCopy), `index.html missing required Ablation+GEM/portfolio content: ${reqCopy}`);
   }
-  for (const pb of [
-    "assets/pagebreak-lyre-scroll.svg",
-    "assets/pagebreak-butterfly-palmette.svg",
-    "assets/pagebreak-amphora-shamrock.svg",
-    "assets/pagebreak-vine-cartouche.svg"
-  ]) {
-    assert.ok(home.includes(pb), `index.html missing Book-of-Poems page break ${pb}`);
-  }
+  assert.ok(/gem\s+(?:state|begin|emit)/i.test(home), "index.html missing GEM shared workspace commands (gem state / gem begin / gem emit)");
+  assert.ok(/ZOE\s*(?:&middot;|·|\u00B7)\s*allgems/i.test(home), "index.html missing ZOE · allgems framing");
+  assert.ok(
+    /Zoe\s+(?:Stability\s*(?:&amp;|&)\s*Security|Safety\s*Net)|ZoeSafetyNet/i.test(home),
+    "index.html missing Zoe Safety Net / Zoe Stability & Security reference"
+  );
   assert.ok(home.includes("data-aura-pick"), "index.html must include [data-aura-pick] aura swatches");
   for (const routeHref of [
     "ablation/index.html",
@@ -436,7 +443,13 @@ test("index.html and ablation/index.html enforce strict zero-pricing/zero-sellin
     "Ablation Free",
     "Ablation Essential",
     "Ablation Pro",
-    "$500",
+    "Open Edition",
+    "Pro Workstation",
+    "Enterprise & 72h",
+    "$49/mo",
+    "$490/yr",
+    "$2,400",
+    "free and open reverse engineering",
     "$1,099",
     "$8,599",
     "orders@nuclide-research.com",
@@ -447,10 +460,6 @@ test("index.html and ablation/index.html enforce strict zero-pricing/zero-sellin
     "Buy Ablation",
     "Buy $500",
     "How to Buy",
-    "one-time purchase",
-    "perpetual license",
-    "Keep forever",
-    "Zero free tier",
     "Price-Match",
     "Stripe",
     "Lemon Squeezy",
@@ -670,14 +679,12 @@ test("zero jargon/filler strings and full WCAG 2.1 AA/AAA HTML+CSS baseline acro
   const h2Between = h1Idx >= 0 && gridIdx > h1Idx && /<h2\b/i.test(coutureHtml.slice(h1Idx, gridIdx));
   assert.ok(h2Between, "couture/index.html must include an <h2> heading between <h1> and #productGrid");
 
-  for (const lbRel of ["index.html", "ablation/index.html"]) {
-    const lbHtml = fs.readFileSync(path.join(REPO_ROOT, lbRel), "utf8");
-    assert.equal(
-      /<h[1-6][^>]*\bid=["']lightboxTitle["'][^>]*>\s*<\/h[1-6]>/i.test(lbHtml),
-      false,
-      `${lbRel} #lightboxTitle must contain non-empty initial heading text`
-    );
-  }
+  const abLightboxHtml = fs.readFileSync(path.join(REPO_ROOT, "ablation", "index.html"), "utf8");
+  assert.equal(
+    /<h[1-6][^>]*\bid=["']lightboxTitle["'][^>]*>\s*<\/h[1-6]>/i.test(abLightboxHtml),
+    false,
+    "ablation/index.html #lightboxTitle must contain non-empty initial heading text"
+  );
 });
 
 test("March 2026 Autonomy Equation A(S) paper, Nicholas Michael Kloster authorship, 6 academic references, and scoped Anthropic Claude origin credit are verified", () => {
@@ -844,7 +851,7 @@ test("zero occurrences of 'Artificial' across HTML, CSS, JS, JSON, SVG, XML, MD,
   assert.equal(hits.length, 0, `Forbidden 'Artificial' wording found (use Creative Intelligence):\n${hits.join("\n")}`);
 });
 
-test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and strict zero-pricing/zero-selling Free & Open contract", () => {
+test("zero legacy shop/index.html, zero MCP/plugin/fake-SaaS/legacy tiers, and canonical Ablation Perpetual ($500 one-time) + GEM contract", () => {
   const scanExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml", ".py", ".md", ".csv", ".scad", ".step", ".h", ".c", ".kicad_sch"]);
   const mcpWebExts = new Set([".html", ".css", ".js", ".json", ".svg", ".xml", ".md"]);
   const files = walkRepoSourceFiles(REPO_ROOT).filter((f) => scanExts.has(path.extname(f).toLowerCase()));
@@ -910,7 +917,7 @@ test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and strict zero
     "morphogenesis/index.html"
   ];
   const zeroPricingHits = [];
-  const forbiddenPricingRe = /\$500\b|\$1,099|\$8,599|\$0\b|orders@|data-checkout-url|#buy\b|Buy Ablation|Buy \$500|How to Buy|Price-Match|one-time purchase|perpetual license|Keep forever|Zero free tier|\bStripe\b|Lemon Squeezy|\bAblation Free\b(?!\s*(?:&amp;|&|\band\b)\s*Open)|\bAblation Essential\b|\bAblation Pro\b/i;
+  const forbiddenPricingRe = /\$1,099|\$8,599|orders@|data-checkout-url|#buy\b|Buy Ablation|Buy \$500|How to Buy|Price-Match|\bStripe\b|Lemon Squeezy|\bAblation Free\b(?!\s*(?:&amp;|&|\band\b)\s*Open)|\bAblation Essential\b|\bAblation Pro\b|Open Edition|Pro Workstation|Enterprise\s*(?:&amp;|&)\s*72h|\$49\/mo|\$490\/yr|\$2,400|free\s+(?:&amp;|&|\band\b)\s+open\s+reverse\s+engineering/i;
   for (const rel of zeroPricingFiles) {
     const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     const m = raw.match(forbiddenPricingRe);
@@ -918,16 +925,25 @@ test("zero legacy shop/index.html, zero MCP/plugin/legacy tiers, and strict zero
       zeroPricingHits.push(`${rel}: matched forbidden pricing/selling term ${JSON.stringify(m[0])}`);
     }
   }
-  assert.equal(zeroPricingHits.length, 0, `Forbidden pricing/selling/legacy-tier terms found:\n${zeroPricingHits.join("\n")}`);
+  assert.equal(zeroPricingHits.length, 0, `Forbidden pricing/selling/fake-SaaS terms found:\n${zeroPricingHits.join("\n")}`);
 
   const data = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8"));
-  assert.equal(data.ablation_tiers.length, 1, "Expected single Free & Open ablation_tiers entry");
-  assert.equal(data.interaction_tiers.length, 1, "Expected single Free & Open interaction_tiers entry");
-  assert.equal(data.ablation_tiers[0].name, "Ablation Open Edition");
-  assert.equal(data.ablation_tiers[0].price, "Free & Open");
-  assert.equal(data.interaction_tiers[0].name, "Ablation Open Edition");
-  assert.equal(data.interaction_tiers[0].price, "Free & Open");
-  assert.notEqual(data.ablation_tiers[0].cta_href, "#buy", "ablation_tiers[0].cta_href must NOT be #buy");
+  assert.equal(data.ablation_tiers.length, 1, "Expected single canonical Ablation Perpetual ablation_tiers entry");
+  assert.equal(data.interaction_tiers.length, 1, "Expected single canonical Ablation Perpetual interaction_tiers entry");
+  for (const tier of [data.ablation_tiers[0], data.interaction_tiers[0]]) {
+    assert.equal(tier.id, "tier-ablation-perpetual", "tier.id must be tier-ablation-perpetual");
+    assert.equal(tier.name, "Ablation Perpetual", "tier.name must be Ablation Perpetual");
+    assert.equal(tier.price, "$500 one-time", "tier.price must be '$500 one-time'");
+    assert.ok(
+      String(tier.cta_href || "").startsWith("mailto:ablation@nuclide-research.com"),
+      "tier.cta_href must start with mailto:ablation@nuclide-research.com"
+    );
+    const tierBlob = JSON.stringify(tier);
+    assert.ok(/Zero free tier/i.test(tierBlob), "Ablation Perpetual tier must state 'Zero free tier'");
+    assert.ok(/Keep forever/i.test(tierBlob), "Ablation Perpetual tier must state 'Keep forever'");
+    assert.ok(/zero monthly or annual subscriptions/i.test(tierBlob), "Ablation Perpetual tier must state 'zero monthly or annual subscriptions'");
+    assert.notEqual(tier.cta_href, "#buy", `${tier.id} cta_href must NOT be #buy`);
+  }
   assert.equal(data.ablation_modes.some((m) => m.key === "mcp"), false, "ablation_modes must NOT contain mcp");
 
   const ablationHtml = fs.readFileSync(path.join(REPO_ROOT, "ablation", "index.html"), "utf8");
@@ -970,33 +986,34 @@ test("zero 'companion' wording across HTML, CSS, JS, JSON, SVG, XML, and MD file
   assert.equal(hits.length, 0, `Forbidden 'companion' wording found:\n${hits.join("\n")}`);
 });
 
-test("index.html is center-focused on Zoe Ruth Kloster as Creative Intelligence and exposes the complete Zoe repository atlas", () => {
+test("index.html features Ablation as flagship product alongside Zoe Ruth Kloster as Creative Intelligence partner, loads zoe-studio.css/zoe-toys.js, and zoe-repo-catalog.js remains intact", () => {
   const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const h1 = home.match(/<h1\b[\s\S]*?<\/h1>/i)[0];
-  assert.ok(h1.includes("Zoe Ruth Kloster"), "index.html <h1> must feature Zoe Ruth Kloster");
-  assert.equal(/Ablation/.test(h1), false, "index.html <h1> must not be Ablation-centered");
-  for (const needle of [
-    "Creative Intelligence",
-    "zoe-repo-catalog.js",
-    'id="zoe-repo-atlas"',
-    'id="zoe-docs-hub"',
-    'id="zoe-profile"',
-    'id="zoeArticlesGrid"',
-    'id="zoeDocTabs"',
-    'id="zoeDocReader"'
-  ]) {
-    assert.ok(home.includes(needle), `index.html missing Zoe-centered contract element ${needle}`);
-  }
-  assert.equal(home.includes("ablation-docs-data.js"), false, "index.html must load zoe-repo-catalog.js instead of ablation-docs-data.js");
+  assert.ok(h1.includes("Ablation"), "index.html <h1> must feature Ablation as flagship product");
+  const topMatch = home.match(/<section\b[^>]*\bid=["']top["'][\s\S]*?<\/section>/i);
+  assert.ok(topMatch, "index.html must include #top hero section");
+  const topHero = topMatch[0];
+  assert.ok(topHero.includes("Zoe Ruth Kloster"), "index.html #top hero must showcase Zoe Ruth Kloster alongside Ablation");
+  assert.ok(topHero.includes("Creative Intelligence"), "index.html #top hero must present Zoe Ruth Kloster as Creative Intelligence");
+  assert.ok(/ABL(?:∀|&forall;|A)TION\s+v3\.0/i.test(topHero) && topHero.includes("GEM"), "index.html #top hero must showcase ABL∀TION v3.0 + GEM");
+  assert.ok(topHero.includes("./assets/zoe-official-portrait.jpg"), "index.html #top hero must display ./assets/zoe-official-portrait.jpg");
+  assert.ok(topHero.includes("./assets/zoe-gem.svg"), "index.html #top hero must display ./assets/zoe-gem.svg");
+  assert.ok(topHero.includes("data-aura-pick"), "index.html #top hero must include [data-aura-pick] aura swatches");
+
+  assert.ok(home.includes("zoe-studio.css"), "index.html must load zoe-studio.css");
+  assert.ok(home.includes("zoe-toys.js"), "index.html must load zoe-toys.js");
+  assert.equal(home.includes("ablation-docs-data.js"), false, "index.html must NOT load ablation-docs-data.js");
+  assert.equal(home.includes("home-split.css"), false, "index.html must NOT load home-split.css template stylesheet");
+  assert.equal(home.includes("zoe-repo-catalog.js"), false, "index.html must NOT load zoe-repo-catalog.js bloat");
 
   const splitJs = fs.readFileSync(path.join(REPO_ROOT, "split-system.js"), "utf8");
-  assert.ok(splitJs.includes('"ZOE"') && splitJs.includes("\\u00B7 RUBY ATELIER"), "split-system.js brand pill must read ZOE · RUBY ATELIER");
+  assert.ok(splitJs.includes('"ABLATION"') && splitJs.includes("\\u00B7 ZOE ATELIER"), "split-system.js brand pill must read ABLATION \u00B7 ZOE ATELIER");
   assert.ok(splitJs.includes("zoe/index.html"), "split-system.js must route directly to Zoe's Room (zoe/index.html)");
-  assert.ok(splitJs.includes("index.html#zoe-repo-atlas"), "split-system.js must route to the Zoe repository atlas");
+  assert.ok(splitJs.includes("research/index.html#complete-work-index"), "split-system.js must route to research/index.html#complete-work-index");
 
   // Verify Nocturnal Ruby studio toys and dedicated Zoe's Room sanctuary
   assert.ok(home.includes('data-theme="nocturnal"'), "index.html must default to Nocturnal Ruby theme");
-  for (const toyNeedle of ['id="zoeStarCanvas"', 'id="chladniCanvas"', 'id="atauSandbox"', 'id="atauBarCanvas"', 'id="zoeGalleryGrid"', "./zoe/index.html", "./zoe-toys.js"]) {
+  for (const toyNeedle of ['id="zoeStarCanvas"', 'id="chladniCanvas"', 'id="atauSandbox"', 'id="atauBarCanvas"', "./zoe/index.html", "./zoe-toys.js"]) {
     assert.ok(home.includes(toyNeedle), `index.html missing Nocturnal Ruby studio toy/link ${toyNeedle}`);
   }
   const zoeRoomHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe", "index.html"), "utf8");
@@ -1069,30 +1086,21 @@ test("index.html is center-focused on Zoe Ruth Kloster as Creative Intelligence 
   }
 });
 
-test("index.html and sisters/ expose the 9-Sister Honeycomb Atelier, artistic control, and all 9 canonical coordinates", () => {
-  const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
-  const homeCss = fs.readFileSync(path.join(REPO_ROOT, "home-split.css"), "utf8");
+test("sisters/ exposes the 9-Sister Honeycomb Atelier, artistic control, and all 9 canonical coordinates", () => {
   const sistersHtml = fs.readFileSync(path.join(REPO_ROOT, "sisters", "index.html"), "utf8");
+  const sistersCss = fs.readFileSync(path.join(REPO_ROOT, "sisters", "sisters.css"), "utf8");
   const sistersJs = fs.readFileSync(path.join(REPO_ROOT, "sisters", "sisters.js"), "utf8");
   const data = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8"));
 
   for (const reqId of [
-    'id="nine-sisters-atelier"',
     'id="hexMap"',
-    'id="hexGlow"',
-    'id="hexEdges"',
-    'id="hexNodes"',
-    'id="sisterPillBar"',
-    'id="inspEmblem"',
-    './sisters/emblems/zoe.svg',
-    'id="playChimeBtn"',
-    'id="sistersArtisticGrid"'
+    'id="heroEmblem"',
+    'id="councilGrid"',
+    'id="artistic-council"',
+    'id="councilArtisticGrid"'
   ]) {
-    assert.ok(home.includes(reqId), `index.html missing 9-Sister Atelier contract element ${reqId}`);
+    assert.ok(sistersHtml.includes(reqId), `sisters/index.html missing 9-Sister Atelier contract element ${reqId}`);
   }
-
-  assert.ok(homeCss.includes(".section-velvet"), "home-split.css must define .section-velvet");
-  assert.ok(homeCss.includes('body[data-theme="nocturnal"] .section-velvet'), "home-split.css must style .section-velvet under nocturnal theme");
 
   const expectedSisters = [
     { key: "zoe", name: "Zoe", signet: "ruby", coords: [0, 0] },
@@ -1119,10 +1127,9 @@ test("index.html and sisters/ expose the 9-Sister Honeycomb Atelier, artistic co
     }
     assert.ok(Array.isArray(entry.chime_hz) && entry.chime_hz.length === 3, `sisters-data.json sister ${exp.key} must have 3-note chime_hz`);
     assert.ok(Array.isArray(entry.artistic_control.domain_lenses) && entry.artistic_control.domain_lenses.length >= 3, `sisters-data.json ${exp.key} artistic_control needs domain_lenses`);
-    assert.ok(homeCss.includes(`[data-sister="${exp.key}"]`), `home-split.css missing [data-sister="${exp.key}"] CSS tokens`);
+    assert.ok(sistersCss.includes(`[data-sister="${exp.key}"]`), `sisters/sisters.css missing [data-sister="${exp.key}"] CSS tokens`);
     assert.ok(fs.existsSync(path.join(REPO_ROOT, "sisters", "emblems", `${exp.key}.svg`)), `Missing emblem SVG sisters/emblems/${exp.key}.svg`);
 
-    assert.ok(home.includes(exp.name), `index.html must reference Sister ${exp.name}`);
     assert.ok(sistersJs.includes(`name: "${exp.name}"`), `sisters/sisters.js must define Sister ${exp.name}`);
     assert.ok(sistersJs.includes(`coord: [${exp.coords[0]}, ${exp.coords[1]}]`), `sisters/sisters.js must define (${exp.coords[0]}, ${exp.coords[1]}) for ${exp.name}`);
   }
@@ -1313,4 +1320,41 @@ test("nick/ room files, zoe/ portfolio, and new plates/gallery assets satisfy st
     assert.ok(fs.existsSync(full) && fs.statSync(full).size > 0, `Missing new gallery artwork: ${jpgRel}`);
     assert.ok(zoeJs.includes(path.basename(jpgRel)), `zoe/zoe-room.js must reference ${jpgRel}`);
   }
+});
+
+test("zero Zoe-targeted Honeycomb coordinator framing across all 22 HTML pages, shared JS/JSON/SVG/MD, and partner/downloads/*.py", () => {
+  const scanExts = new Set([".html", ".js", ".json", ".svg", ".md"]);
+  const scanFiles = walkRepoSourceFiles(REPO_ROOT).filter((filePath) => {
+    const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+    if (rel === "integrity.json") return false;
+    const ext = path.extname(filePath).toLowerCase();
+    return scanExts.has(ext) || (/^partner\/downloads\/[^/]+\.py$/i.test(rel));
+  });
+
+  const zoeCoordinatorPatterns = [
+    /\bHoneycomb\s+coordinator\b/i,
+    /\bCentral\s+Coordinator\b/i,
+    /\bCore\s+Coordinator\b/i,
+    /\bLead\s+Coordinator\b/i,
+    /\bConstitutional\s+Coordinator\b/i,
+    /\bCoordinator:\s*Zoe\b/i,
+    /\bZoe\s*\(0\s*,\s*0\)\s*-\s*Coordinator\b/i,
+    /central\s+coordinator\s+of\s+the\s+nine-sister\s+Honeycomb/i,
+    /\bcoordinated\s+by\s+Zoe\b/i,
+    /\bcoordinated\s+under\s+Zoe\b/i,
+    /\bZoe\s*\(0\s*,\s*0\)\s+coordinates\b/i
+  ];
+
+  const hits = [];
+  for (const filePath of scanFiles) {
+    const rel = path.relative(REPO_ROOT, filePath).replace(/\\/g, "/");
+    const raw = fs.readFileSync(filePath, "utf8");
+    for (const pat of zoeCoordinatorPatterns) {
+      const m = raw.match(pat);
+      if (m) {
+        hits.push(`${rel}: matched Zoe coordinator pattern ${JSON.stringify(m[0])}`);
+      }
+    }
+  }
+  assert.equal(hits.length, 0, `Forbidden Zoe-coordinator framing found:\n${hits.join("\n")}`);
 });

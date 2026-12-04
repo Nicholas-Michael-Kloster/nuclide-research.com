@@ -11,12 +11,12 @@
       "key": "zoe-auto",
       "group": "Zoe Offline Safety Default",
       "badge": "ZOE DEFAULT",
-      "title": "Zoe Offline Auto Mode (Default Safety Net)",
+      "title": "ZOE · allgems Offline Auto Mode (Default Safety Net)",
       "command": "ablation gui firmware.bin",
       "provider": "Zoe Safety Net (local Qwen2.5 + Gear-1 ELIZA fallback)",
       "cloud_tokens": "Local offline by default",
       "abstention_gate": "ZoeSafetyNet DLP + Autonomy A(S) + A_tau(p)",
-      "summary": "Default offline Zoe stability and security safety net inside Ablation GEM Lab and CLI."
+      "summary": "Default Left: Ablation Lab | Right: Zoe Stability & Security inside ABL∀TION v3.0 + GEM (gem state -> gem begin -> emit) and CLI."
     },
     {
       "key": "zoe-eliza",
@@ -27,7 +27,7 @@
       "provider": "Zoe Gear-1 ELIZA Engine (pure Python stdlib)",
       "cloud_tokens": "Offline deterministic execution",
       "abstention_gate": "Bounded confidence with static callee rationale",
-      "summary": "Instant static triage on air-gapped workstations with zero external network calls."
+      "summary": "Instant deterministic static triage and REPL (/module /safety /tiers /sisters /os /autonomy) with zero external network calls."
     },
     {
       "key": "zoe-local",
@@ -104,33 +104,31 @@
       "provider": "External user-supplied AI agent CLI",
       "cloud_tokens": "User-owned agent policy (user_agent_own_risk=True)",
       "abstention_gate": "shell=False execution + ZoeSafetyNet outbound/inbound guard",
-      "summary": "Use your own external AI agent at your own risk while Ablation supplies RE and Zoe's safety net."
+      "summary": "Use your own external CLI agent at your own risk while Ablation + GEM supplies RE and ZoeSafetyNet [UNTRUSTED_BINARY_CONTEXT] protection."
     }
   ],
   "ablation_tiers": [
     {
-      "id": "tier-open-access",
-      "badge": "100% FREE & OPEN EDUCATIONAL ACCESS",
-      "name": "Ablation Open Edition",
-      "price": "Free & Open",
-      "unit": "for everyone",
-      "access": "100% Free & Open",
-      "cadence": "Free & educational for individuals, students, researchers, and teams · Zero paywalls · Zero subscriptions",
+      "id": "tier-ablation-perpetual",
+      "badge": "PERPETUAL LICENSE · $500 ONE-TIME",
+      "name": "Ablation Perpetual",
+      "tagline": "Single flat license for everyone including teams. Keep forever with updates included when released.",
+      "price": "$500 one-time",
+      "access": "$500 one-time",
+      "billing": "$500 one-time perpetual license · Zero free tier and zero monthly or annual subscriptions",
+      "unit": "for everyone including teams",
+      "cadence": "Single flat license for everyone including teams · Keep forever with updates included when released · Zero free tier and zero subscriptions",
       "highlight": true,
-      "mission_quote": "Everyone can have it in the hopes it helps someone else chase their passion.",
-      "summary": "Complete reverse-engineering platform with 37+ ISAs, live custom module builder, bring-any-LLM support, full UI/CLI accessibility, and Zoe's stability and security safety net, shared openly for everyone.",
+      "details_label": "Included in Ablation + GEM (One Product, One Download; CLI Only Supported)",
       "features": [
-        "All 37+ ISA disassemblers, decompilers & 16-ISA interprocedural taint engines",
-        "Live custom module builder during reverse engineering (ablation module / Alt+M + FORGE gate)",
-        "Bring any LLM model or external CLI agent at your own risk behind Zoe's safety net",
-        "Zoe stability & security safety net with NFKD firewall, DLP redaction & SHA-384 Merkle receipts",
-        "GEM Lab desktop workbench, Headless CLI & SARIF 2.1.0 automation",
-        "Full UI and CLI accessibility (--accessible, NO_COLOR, WCAG AA/AAA, colorblind palettes)",
-        "Complete offline documentation (620 module docs, 21 known anomalies, 9 workflows, ISO 26262 TCL3)",
-        "Everyone can have it in the hopes it helps someone else chase their passion"
+        "Native CPUs, Automotive ECUs & Embedded + VMs/Runtimes (x86-32/64, ARM32/ARM64/Thumb, LoongArch64, RISC-V, MIPS32/nanoMIPS/MIPS64, PowerPC 32/64/VLE/PPC476/AIX XCOFF, TriCore TC1.6x, C166/C167, RH850, Android APK/DEX/ART/JNI, ArkTS .abc, BEAM, Java .class/JAR, Go pclntab)",
+        "Shared GEM Lab 300-DPI GTK3/Tk deterministic workbench (gem launch --no-agent, gem state -> gem begin -> real Ablation analysis -> gem emit / emit-many, Unified Memory Architecture)",
+        "CellGemma CRT/libc boilerplate subtraction + CFG min-cut (ablation super-re <binary> --json) & live AST-gated Custom Module Builder (ablation module create <name> --binary <bin> --register / Alt+M)",
+        "Bring Any LLM / external CLI agent or offline Gear-1 / vLLM behind ZoeSafetyNet (NFKD, [UNTRUSTED_BINARY_CONTEXT], shell=False, DLP, SHA-384 receipts, A(S)/A_tau(p)/K_phi(p) telemetry)",
+        "Headless batch CLI (ablation headless <bin...> --sarif out.sarif, ablation tiers, ablation --accessible --no-color tiers), BinaryContext, Encoding DAG ISA DSL, YARA / SARIF 2.1.0 / CycloneDX SBOM / MITRE ATT&CK"
       ],
-      "cta_label": "Explore Full Docs",
-      "cta_href": "ablation/index.html#documentation"
+      "cta_label": "License Ablation Perpetual ($500)",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Perpetual%20License%20(%24500)"
     }
   ]
 };
@@ -385,19 +383,28 @@
     var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
     card.appendChild(el("span", { className: "tier-badge" }, t.badge));
     card.appendChild(el("h3", null, t.name));
-    card.appendChild(el("div", { className: "tier-price" }, t.access || t.price || "Free & Open"));
+    card.appendChild(el("div", { className: "tier-price" }, t.price || t.access || "$500 one-time"));
     card.appendChild(el("p", { className: "tier-cadence" }, t.cadence));
-    if (t.summary) { card.appendChild(el("p", { className: "tier-cadence" }, t.summary)); }
+    if (t.tagline || t.summary) { card.appendChild(el("p", { className: "tier-cadence" }, t.tagline || t.summary)); }
     var details = el("details", { className: "tier-details", open: "" });
-    details.appendChild(el("summary", null, "Included open-access capabilities"));
+    details.appendChild(el("summary", null, t.details_label || "Included capabilities"));
     var ul = el("ul", { className: "tier-features" });
     (t.features || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
     details.appendChild(ul);
     card.appendChild(details);
     var href = t.cta_href || "#documentation";
+    if (href.indexOf("./") === 0) {
+      href = href.slice(2);
+    }
     if (href.indexOf("ablation/index.html") === 0) {
       href = "./" + href.slice("ablation/".length);
-    } else if (href.indexOf("index.html") === 0) {
+    } else if (
+      href.charAt(0) !== "#" &&
+      href.indexOf("mailto:") !== 0 &&
+      href.indexOf("http") !== 0 &&
+      href.indexOf("../") !== 0 &&
+      href.indexOf("./") !== 0
+    ) {
       href = "../" + href;
     }
     var btnClass = t.highlight ? "btn btn-ruby" : "btn btn-teal-folio";

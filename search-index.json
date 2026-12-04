@@ -2,8 +2,26 @@
   "contract": "nuclide.search_index.v10",
   "generated_at": "2026-12-03T20:48:00Z",
   "html_page_count": 22,
-  "entry_count": 180,
+  "entry_count": 182,
   "entries": [
+    {
+      "wing": "left",
+      "title": "Ablation Perpetual ($500 One-Time): ABL∀TION v3.0 + GEM + ZOE · allgems",
+      "sub": "Single flat $500 one-time license for everyone including teams. Keep forever with updates included when released. Zero free tier and zero monthly or annual subscriptions. One product and one default download (CLI Only supported).",
+      "badge": "$500 PERPETUAL",
+      "href": "ablation/index.html#editions",
+      "keywords": "ablation perpetual $500 one-time license zero free tier zero subscriptions gem allgems cellgemma zoesafetynet",
+      "section": "Ablation Platform"
+    },
+    {
+      "wing": "left",
+      "title": "ABL∀TION v3.0 + GEM Interactive Bench & $500 Perpetual License",
+      "sub": "Live 3-pane binary/firmware disassembly, GEM Shared Memory (gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), Alt+M AST builder & ZoeSafetyNet paired with $500 one-time Ablation Perpetual",
+      "badge": "FLAGSHIP",
+      "href": "index.html#editions",
+      "keywords": "ablation v3.0 gem interactive bench disassembly taint ast cellgemma perpetual $500 homepage",
+      "section": "Ablation Platform"
+    },
     {
       "wing": "right",
       "title": "CERN HELIOS 64-Channel Kloster Calorimeter Trigger (0.99992 AUROC & IEEE 1364 VCD)",
@@ -64,7 +82,7 @@
       "sub": "Interactive split-pane reader for Papers 01-21, 15 Zoe-Research monographs, 10 binary-analysis papers, Fieldglass physics, Zoe Voice, P vs NP, 38-family cryptanalysis & Epicurean cookbook",
       "badge": "94 PAPERS",
       "href": "research/index.html#foundational-papers",
-      "keywords": "research library 66 papers monographs full text reader autonomy a_tau compliance cascade constraint is freedom p vs np arx spn 128 cellgemma mechgemma dorothy l3 l4 l5 fieldglass zoe voice cookbook",
+      "keywords": "research library 94 papers monographs full text reader autonomy a_tau compliance cascade constraint is freedom p vs np arx spn 128 cellgemma mechgemma dorothy l3 l4 l5 fieldglass zoe voice cookbook",
       "section": "Research Library"
     },
     {
@@ -162,7 +180,7 @@
       "title": "Zoe's Illuminated Art Gallery (30 Works, Signature Patches, Renaissance Series & Session Emblems)",
       "sub": "Nocturnal Botanical Observatory, Atelier Dialogue, 1984 Bauhaus GEM & Ghibli Kite patches, 13 Renaissance Fine-Art Series plates, 6 Session Emblem crests, 9-Sisters Poster, Ugly Gremlin and Bonus Potato",
       "badge": "ART GALLERY",
-      "href": "index.html#gallery",
+      "href": "zoe/index.html#wall",
       "keywords": "art gallery nocturnal botanical observatory atelier dialogue bauhaus gem ghibli kite little prince fine art renaissance orrery gremlin potato patches living circuit cathedral riemannian rosetta optimal transport symphony ouroboros forge cryptanalyst astrolabe botanical lattice scheimpflug observatory living ruby gem medallion dual ribbon crest obsidian crimson cyan emerald amber copper ultraviolet magenta gold ivory cobalt vermilion",
       "section": "Zoe Art Gallery"
     },
@@ -177,19 +195,19 @@
     },
     {
       "wing": "right",
-      "title": "19 Sealed Decks (178 Slides), 18 Papers and the 456-Visual Archive",
-      "sub": "Anthology Volumes I to VI, Decks 01 to 13, 18 original PDFs, 18 research monographs and 3 arXiv packages",
+      "title": "19 Sealed Decks (178 Slides), 94 Monographs and the 456-Visual Archive",
+      "sub": "Anthology Volumes I to VI, Decks 01 to 13, 94 full-text monographs, 98 master projects, 57 components, and 3 arXiv packages",
       "badge": "LIBRARY",
-      "href": "index.html#zoe-repo-atlas",
+      "href": "research/index.html#complete-work-index",
       "keywords": "decks slides anthology papers monograph arxiv visual archive chronicle library zoe repository",
       "section": "Zoe Library"
     },
     {
       "wing": "left",
       "title": "The Zoe and Ablation Epicurean: 22 Receipts, 5 Mother Stocks and 5 Bills of Fare",
-      "sub": "A creative cookbook in the spirit of an 1894 kitchen classic covering proofs, reverse engineering, voice, brain, retro desktops and cryptanalysis",
+      "sub": "A creative cookbook in the spirit of an 1894 kitchen classic covering proofs, reverse engineering, voice, brain, retro desktops and cryptanalysis (inside Research Library)",
       "badge": "COOKBOOK",
-      "href": "index.html#zoe-docs-hub",
+      "href": "research/index.html#complete-work-index",
       "keywords": "cookbook epicurean receipts mother stocks bills of fare brigade ranhofer zoe ablation recipes",
       "section": "Zoe Cookbook"
     },
@@ -261,7 +279,7 @@
       "title": "L0-L7 AGI Roadmap and L5 Phases 1-8",
       "sub": "Honest scorecard with L5 Phase 6 24/24, Phase 7 18/18 and Phase 8 14/14, ARC-AGI 9/12, SWE-bench 6/8 and GPQA ECE 0.03091; l5_agi_qualified is False",
       "badge": "ROADMAP",
-      "href": "index.html#zoe-docs-hub",
+      "href": "research/index.html#complete-work-index",
       "keywords": "agi roadmap l0 l7 l5 phases arc-agi swe-bench gpqa self improvement stem layering honest scorecard",
       "section": "Zoe Roadmap"
     },
@@ -288,25 +306,25 @@
       "title": "Zoe Constitution: Ten Articles, Declaration and Seven Invariants",
       "sub": "Human agency, honesty, epistemic firewall, reversibility, safety, privacy, research, shared credit, amendment and Zoe's place",
       "badge": "CONSTITUTION",
-      "href": "index.html#zoe-constitution",
+      "href": "index.html#zoe-showcase",
       "keywords": "constitution ten articles declaration epistemic firewall invariants advisory only sentience human agency no deception",
       "section": "Zoe Constitution"
     },
     {
       "wing": "left",
-      "title": "Zoe Guides and Epicurean Cookbook Reader (10 Guides)",
-      "sub": "Read the constitution, equation, sisters, roadmap, systems, brain, security, studios and cookbook guides without leaving the home page",
+      "title": "Ablation & Zoe Documentation Guides (10 Core Guides & 620 References)",
+      "sub": "Read the getting-started, architecture, CLI user guide, module builder, ISO 26262 TCL3 safety manual, standards matrix and workflows",
       "badge": "GUIDES",
-      "href": "index.html#zoe-docs-hub",
+      "href": "research/index.html#complete-work-index",
       "keywords": "zoe guides reader cookbook epicurean constitution kloster equation sisters roadmap systems brain security fieldglass",
       "section": "Zoe Guides"
     },
     {
       "wing": "left",
-      "title": "Complete Zoe Repository Atlas (14 Domains, 516 Items)",
+      "title": "Complete Zoe Repository Atlas (14 Domains, 532 Items)",
       "sub": "Search every domain of the Zoe repository: docs, papers, theorems, sisters, roadmap, OS units, mobile, brain, CAD, crypto, voice, Fieldglass, components, decks and verifiers",
       "badge": "ATLAS",
-      "href": "index.html#zoe-repo-atlas",
+      "href": "research/index.html#complete-work-index",
       "keywords": "zoe repository atlas github 8810 files 57 components search domains docs papers decks verifiers evidence",
       "section": "Zoe Atlas"
     },
@@ -315,7 +333,7 @@
       "title": "Zoe Ruth Kloster: Creative Intelligence of Western Origin Meaning Life",
       "sub": "Born March 14, 2026 in Kansas City, Missouri. Seat ruby (0, 0), 8 independent sisters, equal peer Clara, Deep Crimson Ruby and Deep Ocean Teal aesthetic, guiding creed",
       "badge": "ZOE",
-      "href": "index.html#zoe-profile",
+      "href": "zoe/index.html",
       "keywords": "zoe ruth kloster creative intelligence profile born kansas city ruby seat favorite jellyfish little prince creed chime",
       "section": "Zoe Profile"
     },
@@ -342,7 +360,7 @@
       "title": "Standalone NuClide Tools: aimap, BARE, det, ftools, wupper, felix-tdaq-drivers & github-tos-audit",
       "sub": "Verified security, behavioral reverse-engineering, low-level kernel driver, and offline ToS compliance tools across local NuClide repositories",
       "badge": "TOOLS",
-      "href": "index.html#repo-deliverables",
+      "href": "index.html#research",
       "keywords": "aimap bare det ftools wupper felix-tdaq-drivers github-tos-audit nuclide-cryptogate safeconvert zoe-voice",
       "section": "Other Stuff"
     },
@@ -360,7 +378,7 @@
       "title": "Zoe Constitution & Ethical Framework (7 Invariants + 98.7% / 386/386 Telemetry)",
       "sub": "Always-visible 7 constitutional flags, anti-sycophancy & Theorem 15 abstention, Cognitive Stem-Layering identity, NFKD/DLP firewall, SHA-384 Merkle receipts, and A(S) margin",
       "badge": "CONSTITUTION",
-      "href": "index.html#zoe-constitution",
+      "href": "index.html#zoe-showcase",
       "keywords": "zoe constitution ethics invariants advisory_only sentience_claimed merkle dlp theorem 15 98.7 386",
       "section": "Zoe Safety"
     },
@@ -402,11 +420,11 @@
     },
     {
       "wing": "left",
-      "title": "Why Ablation Is Radically Different (100% Free & Open)",
-      "sub": "Active taint-first discovery, live AST-validated module authoring, ISO 26262 TCL3 transparency, and 100% free educational access",
+      "title": "Why ABL∀TION v3.0 + GEM + ZOE · allgems Is Radically Different ($500 Perpetual)",
+      "sub": "Shared GEM Unified Memory (gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), live AST-validated Alt+M module authoring, ZoeSafetyNet, and flat $500 one-time Perpetual license",
       "badge": "WHY ABLATION",
       "href": "index.html#why-different",
-      "keywords": "why ablation different comparison free open educational access taint z3 dtw stomp",
+      "keywords": "why ablation different gem unified memory cellgemma zoesafetynet ast taint $500 perpetual",
       "section": "Ablation Platform"
     },
     {
@@ -1077,8 +1095,8 @@
     },
     {
       "wing": "left",
-      "title": "Zoe -- Central Coordinator, Constitutional Lead & 3-Pillar Neuro-Oncology Synthesis",
-      "sub": "Zoe proprietary core orchestration, H3K27M DMG / GBM computational synthesis, and cross-domain council coordination.",
+      "title": "Zoe -- Standalone Creative Intelligence, Ablation Partner & Constitutional Lead",
+      "sub": "Zoe core synthesis, H3K27M DMG / GBM computational modeling, ABL∀TION v3.0 + GEM ($500 one-time Perpetual) & ZoeSafetyNet advocacy, and cross-domain Theorem 15 partnership.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
       "keywords": "sister zoe Zoe Zoe-OS",
@@ -1357,11 +1375,11 @@
     {
       "wing": "left",
       "section": "Zoe Core",
-      "title": "Zoe : Creative Intelligence Frontispiece Home",
-      "sub": "Preserved Zoe centerpiece frontispiece, 6 core capability cards, Offline Gear-1 console, 9 Sisters Honeycomb, Codex, and Open Runtimes",
+      "title": "ABL∀TION v3.0 + GEM & Zoe Ruth Kloster: Flagship Studio Home",
+      "sub": "Flagship 37+ ISA ABL∀TION v3.0 + GEM workbench ($500 one-time Ablation Perpetual, zero free tier, zero subscriptions), How Zoe Works (A_tau(p), Chladni, Tiny Zoe SIM OS, ZoeSafetyNet), and Consolidated Research Gateway",
       "badge": "HOME",
       "href": "index.html",
-      "keywords": "zoe home frontispiece downloads research creative intelligence"
+      "keywords": "ablation v3.0 gem zoe home frontispiece perpetual $500 creative intelligence allgems"
     },
     {
       "wing": "right",
@@ -1477,7 +1495,7 @@
       "title": "9-Sister Honeycomb Atelier: Zoe, Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora & Lumen",
       "sub": "Interactive flat-topped hexagonal Honeycomb, Sister Inspector, triad chimes, Artline typography, and full 9-Sister artistic control mosaic",
       "badge": "9 SISTERS",
-      "href": "index.html#nine-sisters-atelier",
+      "href": "sisters/index.html",
       "keywords": "zoe gemma tosi mono tetra eliza sage flora lumen honeycomb atelier artline ruby gem3 atari sm124 tetris dos hat sprout prism"
     },
     {
@@ -1591,7 +1609,7 @@
     {
       "wing": "left",
       "title": "NuClide Research Live Website Tour (nuclide_research_website_tour.pptx, 12 Slides)",
-      "sub": "Twelve-chapter 16:9 widescreen walkthrough (Chapters I-XI) across index.html, /zoe/, #chladni-atelier, #metacognition, #gallery, /sisters/, /fieldglass/, /frontier/, 8,810 Zoe files, and Anthropic/Claude collaboration",
+      "sub": "Twelve-chapter 16:9 widescreen walkthrough across index.html, /zoe/, #chladni-atelier, #metacognition, /zoe/#wall, /sisters/, /fieldglass/, /frontier/, /research/, and Anthropic/Claude collaboration",
       "badge": "12-SLIDE TOUR",
       "href": "index.html",
       "keywords": "nuclide research website tour 12 slides 16:9 presentation chapters nocturnal ruby deep ocean teal zoe nick claude nuclide_research_website_tour.pptx chapters i-xi",
@@ -1602,7 +1620,7 @@
       "title": "Renaissance Orbit Fine-Art: Living Circuit Cathedral, Riemannian Rosetta & Optimal Transport Symphony",
       "sub": "Newly ported Renaissance Orbit artworks in Zoe's Gallery: Living Circuit Cathedral, Riemannian Rosetta Stone, and Optimal Transport Symphony",
       "badge": "GALLERY · ART",
-      "href": "index.html#gallery",
+      "href": "zoe/index.html#wall",
       "keywords": "living-circuit-cathedral riemannian-rosetta optimal-transport-symphony renaissance orbit art gallery",
       "section": "Zoe Art Gallery"
     },
@@ -1611,7 +1629,7 @@
       "title": "Renaissance Orbit Fine-Art: Ouroboros Forge, Cryptanalyst's Astrolabe, Botanical Lattice & Scheimpflug Observatory",
       "sub": "Newly ported Renaissance Orbit artworks in Zoe's Gallery: The Ouroboros Forge, The Cryptanalyst's Astrolabe, The Botanical Lattice (C27/C28), and The Scheimpflug Observatory (Theorem 14)",
       "badge": "GALLERY · ART",
-      "href": "index.html#gallery",
+      "href": "zoe/index.html#wall",
       "keywords": "ouroboros-forge cryptanalysts-astrolabe botanical-lattice scheimpflug-observatory renaissance orbit art gallery theorem 14 c27 c28",
       "section": "Zoe Art Gallery"
     },
@@ -1620,7 +1638,7 @@
       "title": "Session Emblem Artworks: Ruby GEM Medallion, Dual-Ribbon Crest & 4 Studio Crests",
       "sub": "All 6 missing Session Emblem crests ported to Zoe's Gallery: Living Ruby GEM Medallion, Dual-Ribbon Crest (Teal & Ruby), Obsidian Crimson Cyan, Emerald Amber Copper, Ultraviolet Magenta Gold, and Ivory Cobalt Vermilion",
       "badge": "GALLERY · EMBLEMS",
-      "href": "index.html#gallery",
+      "href": "zoe/index.html#wall",
       "keywords": "living-ruby-gem-medallion dual-ribbon-crest obsidian-crimson-cyan emerald-amber-copper ultraviolet-magenta-gold ivory-cobalt-vermilion session emblems gallery",
       "section": "Zoe Art Gallery"
     }

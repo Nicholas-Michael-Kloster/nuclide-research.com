@@ -7,7 +7,7 @@
   "use strict";
 
   var SISTERS = [
-    { key: "zoe", label: "Zoe (0,0) - Coordinator" },
+    { key: "zoe", label: "Zoe (0,0) - Creative Intelligence" },
     { key: "sage", label: "Sage (-1,1) - Theorems 1-21" },
     { key: "flora", label: "Flora (-2,1) - CellGemma & Bio" },
     { key: "tetra", label: "Tetra (1,0) - 3D/4D CAD" },
@@ -255,7 +255,7 @@
     var activeSister = sisSel ? sisSel.value : "zoe";
     return {
       body:
-        "Zoe (" + activeSister + ") ready. Ask about Nicholas Michael Kloster's March 2026 Autonomy Equation A(S), Pan-CNS Master Equation K_NMK(phi; t), CellGemma, or Maison Zoe CAD.",
+        "Zoe (" + activeSister + ") ready as Ablation Perpetual ($500) + GEM + ZOE · allgems showcase partner. Ask about Ablation (37+ ISAs), CERN FELIX / 64-Ch Trigger, Tiny Zoe SIM OS, 94 monographs, 98 master projects, 57 components, Nicholas Michael Kloster's March 2026 Autonomy Equation A(S), Pan-CNS Master Equation K_NMK(phi; t), CellGemma, or Maison Zoe CAD.",
       formula: "A(S) = vol({ a in O | P(a | h_T(S)) > tau })  |  K_NMK(phi; t)"
     };
   }

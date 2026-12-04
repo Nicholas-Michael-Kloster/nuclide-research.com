@@ -47,15 +47,15 @@
       "detail": "Run local offline Zoe triage by default, or attach any LLM model or external CLI agent at your own risk (--model, --base-url, Bedrock, Amazon-FMR/Ergo 1M context, local vLLM) alongside the embedded Zoe allgems hub (zoe/guiai-lab/). Every turn passes through ZoeSafetyNet: NFKD homoglyph firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Kloster A(S)/A_tau(p) telemetry, and SHA-384 Merkle receipts."
     },
     {
-      "kicker": "06 \u00b7 100% FREE & OPEN EDUCATIONAL ACCESS",
-      "title": "Zero Architecture Taxes. Everyone Can Have It.",
-      "detail": "Traditional suites gate decompilers per CPU family and charge recurring annual subscriptions plus floating-seat surcharges. Ablation makes all 37+ ISAs, 135 curated capabilities (402 granular audited records across 10 domains), 343 analyzers, Zoe's safety net, and full accessibility open and free so anyone can chase their passion in security, firmware, and safe Creative Intelligence."
+      "kicker": "06 \u00b7 SINGLE $500 ONE-TIME PERPETUAL LICENSE",
+      "title": "Zero Architecture Taxes. Keep Forever. Zero Subscriptions.",
+      "detail": "Traditional suites gate decompilers per CPU family and charge punitive recurring subscriptions per seat. Ablation Perpetual is $500 one-time for everyone including teams: keep forever with updates included when released, zero free tier and zero monthly or annual subscriptions. One unified Ablation + GEM download includes all 37+ ISA engines, CellGemma boilerplate subtraction + CFG min-cut, live Alt+M custom module authoring, Headless SARIF 2.1.0, and ZoeSafetyNet."
     }
   ],
   "comparison_rows": [
     {
       "dimension": "Access & Ownership",
-      "ablation": "100% Free & Open Educational Access (all 37+ ISAs, all 10 domains, teams & accessibility included; zero subscriptions)",
+      "ablation": "Ablation Perpetual ($500 one-time flat for everyone including teams; keep forever with updates included; zero free tier, zero subscriptions)",
       "legacy": "Annual subscriptions, per-architecture decompiler add-ons, floating-seat & team surcharges",
       "oss": "Open-source download, heavy JVM runtime, no unified safety net or TCL3 qualification manual"
     },
@@ -1853,9 +1853,9 @@
     },
     {
       "key": "faq",
-      "badge": "FAQ & OPEN ACCESS",
-      "title": "FAQ, Supported Formats & Open Access",
-      "summary": "Answers on static analysis, supported binary/container formats, Windows PE, encrypted firmware, Zoe's BYO-agent safety boundary, and 100% free open educational access.",
+      "badge": "FAQ & PERPETUAL LICENSE",
+      "title": "FAQ, Supported Formats & Perpetual License",
+      "summary": "Answers on static analysis, supported binary/container formats, Windows PE, encrypted firmware, Zoe's BYO-agent safety boundary, GEM shared workspace, and the $500 one-time Ablation Perpetual license.",
       "sections": [
         {
           "heading": "Supported Input Formats & Containers",
@@ -1863,8 +1863,8 @@
           "code": ""
         },
         {
-          "heading": "How Is Ablation Accessed & Shared?",
-          "body": "Ablation, all 37+ ISAs, 135 curated capabilities (402 audited capability records), 343 analyzers, 620 module reference documents, GEM Lab accessibility, and Zoe's safety net are 100% free and open for educational and research use: everyone can have it in the hopes it helps someone else chase their passion. There are zero paywalls, zero per-CPU taxes, and zero subscriptions. For engineering roles, BSI/AI safety collaboration, or direct inquiries with Nicholas Michael Kloster, email nicholas@nuclide-research.com or ablation@nuclide-research.com."
+          "heading": "How Is Ablation Licensed?",
+          "body": "Ablation Perpetual is $500 one-time flat for everyone including teams: keep forever with updates included when released, zero free tier and zero monthly or annual subscriptions. One unified Ablation + GEM download (CLI Only also supported) includes all 37+ ISAs, 135 curated capabilities (402 audited records), 343 analyzers, 620 module reference documents, GEM Lab (gem launch --no-agent, gem state -> gem begin -> gem emit), CellGemma super-re, live Alt+M AST module builder, and ZoeSafetyNet. Published research monographs and educational docs on nuclide-research.com stay free to read separate from the Ablation software license. For licensing or engineering inquiries with Nicholas Michael Kloster, email ablation@nuclide-research.com or nicholas@nuclide-research.com."
         },
         {
           "heading": "Can Ablation Analyze Encrypted Firmware?",

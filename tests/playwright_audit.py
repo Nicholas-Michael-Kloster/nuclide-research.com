@@ -306,9 +306,13 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     const missing = req.filter((token) => !visibleText.includes(token));
                     const careerEl = document.querySelector("#career");
                     const careerText = careerEl ? careerEl.innerText : "";
+                    const h1El = document.querySelector("h1");
+                    const h1Text = h1El ? h1El.innerText : "";
                     return {
                         missingInvariants: missing,
-                        hasAnthropicInCareer: careerText.includes("Anthropic")
+                        hasAnthropicInCareer: careerText.includes("Anthropic"),
+                        hasAblationH1: h1Text.includes("Ablation"),
+                        hasZoePartner: visibleText.includes("Zoe Ruth Kloster") && visibleText.includes("Creative Intelligence")
                     };
                 }"""
             )
@@ -319,6 +323,10 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                 )
             if not const_check["hasAnthropicInCareer"]:
                 failures.append(f"[{vp_name}] {route}: #career missing Anthropic value-proposition copy")
+            if not const_check["hasAblationH1"]:
+                failures.append(f"[{vp_name}] {route}: <h1> must feature Ablation as flagship product")
+            if not const_check["hasZoePartner"]:
+                failures.append(f"[{vp_name}] {route}: #main-content missing Zoe Ruth Kloster Creative Intelligence copy")
 
         # 5. Responsive navigation checks
         if vp_w >= 1024:

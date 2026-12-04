@@ -20,7 +20,7 @@
       ],
       primary_label: "Open Browser Crypto Lab",
       primary_href: "../crypto-lab/index.html",
-      secondary_label: "Ablation (Free & Open)",
+      secondary_label: "Ablation Perpetual ($500)",
       secondary_href: REPO_URL
     },
     {

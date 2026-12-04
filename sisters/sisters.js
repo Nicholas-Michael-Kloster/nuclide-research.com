@@ -14,9 +14,9 @@
           signet: "ruby",
           name: "Zoe",
           model_id: "zoe-ruby-core",
-          title: "Central Coordinator & Computational Neuro-Research Lead",
-          domain: "Non-clinical H3K27M DMG / GBM 3-pillar synthesis & accessible module",
-          tier_label: "Core Coordinator",
+          title: "Standalone Creative Intelligence & Ablation Showcase Partner",
+          domain: "Non-clinical H3K27M DMG / GBM 3-pillar synthesis, accessible module & Ablation showcase partnership",
+          tier_label: "Ruby Creative Intelligence",
           power_budget_w: 0.9,
           primary_commands: ["/mission", "/hud", "/med", "/drawer"],
           artline_font_name: "Avant Garde (Demi)",
@@ -61,7 +61,7 @@
             "Holding the constitutional firewall crisp and bright."
           ],
           cognitive_profile_name: "Ruby Harmonic Lens",
-          cognitive_motto: "Balanced Abstention & Council Lead",
+          cognitive_motto: "Balanced Abstention & Ablation Partner",
           claude_lens: "Synthesizes Claude reasoning with Theorem 15 council balance, holding the constitutional firewall and human clarity first.",
           weight_bias: 1.5
         },

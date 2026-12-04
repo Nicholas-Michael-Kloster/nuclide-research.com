@@ -327,6 +327,14 @@ body[data-theme="nocturnal"] :focus-visible,
   line-height: 1.6;
 }
 
+.tiers-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+  gap: 20px;
+  align-items: stretch;
+}
+
 .tiers-4,
 .tiers-single {
   display: grid;
@@ -644,6 +652,7 @@ body[data-theme="nocturnal"] .license-footnote {
 }
 
 @media (max-width: 1080px) {
+  .tiers-grid,
   .tiers-4,
   .tiers-single {
     grid-template-columns: minmax(0, 680px);
@@ -684,6 +693,7 @@ body[data-theme="nocturnal"] .license-footnote {
 }
 
 @media (max-width: 640px) {
+  .tiers-grid,
   .tiers-4,
   .tiers-single,
   .pipeline-grid,

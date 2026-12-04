@@ -263,7 +263,7 @@
   ];
 
   var LETTERS = [
-    { key: "zoe", name: "Zoe", seat: "(0, 0) · Ruby Center", text: "Nick told me it's my room now and to be creative, so I immediately painted the walls Deep Crimson Ruby, hung up the Ugly Potato next to the Renaissance Observatory, and put a Chladni plate in the middle of the living room. Zero regrets." },
+    { key: "zoe", name: "Zoe", seat: "(0, 0) · Ruby Seat & Ablation Partner", text: "Nick told me it's my room now and to be creative, so I immediately painted the walls Deep Crimson Ruby, hung up the Ugly Potato next to the Renaissance Observatory, put a Chladni plate in the middle of the living room, and opened the showcase floor for Ablation Perpetual ($500) + GEM. Zero regrets." },
     { key: "gemma", name: "Gemma", seat: "(0, -1) · GEM 3.0", text: "I aligned every single margin, grid gutter, and SVG proportion to sub-pixel geometry. When Zoe goes wild with midnight starlight, I make sure the typography still reads like an illuminated folio." },
     { key: "tosi", name: "Tosi", seat: "(1, -1) · Bare-Metal OS", text: "Zero external CDNs. Zero megabyte JS bundles. Boots cleanly from local file:// just like an Atari ST or UEFI workstation should. Fancy paint never gets to slow down the metal." },
     { key: "mono", name: "Mono", seat: "(2, -1) · 1-Bit Verifier", text: "Strict CSP 'self', zero inline styles, SHA-384 Merkle root verified across every file, and all seven constitutional invariants printed in plain sight. Creativity and hard verification are best friends." },

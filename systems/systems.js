@@ -99,7 +99,7 @@
       title: "Guided Vision Live Camera HUD",
       kicker: "ZAPP.VISION_HUD · PIXEL 7 ESPRESSO VERIFIED",
       desc: "Real-time hardware inspection overlay with 20 rotation-resilient Android Activities.",
-      detail: "Verified: 162/162 JUnit + 50/50 Pixel 7 Espresso | 0 Lint errors"
+      detail: "Verified: 162/162 JUnit (+24 cross-checks = 186) + 50/50 Pixel 7 Espresso | 0 Lint errors"
     },
     glasses: {
       title: "UCC-01 Smart-Glasses & Oris BLE 5.4",

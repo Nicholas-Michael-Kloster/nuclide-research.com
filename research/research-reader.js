@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/research/research-reader.js
-   Interactive Full-Text Monograph Reader (56 Papers), 21 Theorems & 17 Algorithms
+   Interactive Full-Text Monograph Reader (94 Papers & Monographs), 21 Theorems & 17 Algorithms
    Table, 19 Slide Decks (178 Slides), and 81 Empirical Evidence Packets.
    100% Vanilla JS | Strict CSP 'self' | Zero External Requests
    ========================================================================== */
@@ -20,7 +20,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // 1. 56 Papers & Monographs Split-Pane Reader
+  // 1. 94 Papers & Monographs Split-Pane Reader
   // -------------------------------------------------------------------------
   var paperState = {
     cat: "All",

@@ -154,11 +154,18 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   const abObj = JSON.parse(abRaw.slice(abStart + "var FALLBACK_DATA = ".length, abEnd));
   assert.deepEqual(abObj.ablation_modes, data.ablation_modes, "ablation.js FALLBACK_DATA.ablation_modes must match sisters-data.json");
   assert.deepEqual(abObj.ablation_tiers, data.ablation_tiers, "ablation.js FALLBACK_DATA.ablation_tiers must match sisters-data.json");
-  assert.equal(data.ablation_tiers.length, 1, "Expected single Free & Open ablation_tiers entry");
-  assert.equal(data.interaction_tiers.length, 1, "Expected single Free & Open interaction_tiers entry");
-  assert.equal(data.ablation_tiers[0].price, "Free & Open", "ablation_tiers[0].price must be 'Free & Open'");
-  assert.equal(data.interaction_tiers[0].price, "Free & Open", "interaction_tiers[0].price must be 'Free & Open'");
-  assert.notEqual(data.ablation_tiers[0].cta_href, "#buy", "ablation_tiers[0].cta_href must NOT point to #buy");
+  assert.equal(data.ablation_tiers.length, 1, "Expected single canonical Ablation Perpetual ablation_tiers entry");
+  assert.equal(data.interaction_tiers.length, 1, "Expected single canonical Ablation Perpetual interaction_tiers entry");
+  for (const tier of [data.ablation_tiers[0], data.interaction_tiers[0]]) {
+    assert.equal(tier.id, "tier-ablation-perpetual", "tier.id must be tier-ablation-perpetual");
+    assert.equal(tier.name, "Ablation Perpetual", "tier.name must be Ablation Perpetual");
+    assert.equal(tier.price, "$500 one-time", "tier.price must be '$500 one-time'");
+    assert.ok(
+      String(tier.cta_href || "").startsWith("mailto:ablation@nuclide-research.com"),
+      "tier.cta_href must start with mailto:ablation@nuclide-research.com"
+    );
+    assert.notEqual(tier.cta_href, "#buy", `${tier.id} cta_href must NOT point to #buy`);
+  }
 });
 
 test("all 22 HTML pages coordinate onto the unified navigation system with zero U+2014", () => {
@@ -191,14 +198,19 @@ test("all 22 HTML pages coordinate onto the unified navigation system with zero 
   assert.ok(homeHtml.includes("./assets/zoe-official-portrait.jpg"), "index.html must display centered Zoe portrait");
   assert.ok(homeHtml.includes("./assets/zoe-gem.svg"), "index.html must display ruby-sprout emblem");
   assert.equal(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster/ablation"), false, "index.html must NOT link to private ablation repo");
+  assert.ok(homeHtml.includes('id="ablation-stage"'), "index.html must have #ablation-stage section");
+  assert.ok(homeHtml.includes('id="editions"'), "index.html must have #editions section");
+  assert.ok(homeHtml.includes('id="zoe-showcase"'), "index.html must have #zoe-showcase section");
+  assert.ok(homeHtml.includes('id="research"'), "index.html must have consolidated #research gateway section");
   assert.ok(homeHtml.includes('id="capabilities"'), "index.html must have #capabilities section");
   assert.ok(homeHtml.includes('id="why-different"'), "index.html must have #why-different section");
   assert.ok(homeHtml.includes('id="zoe-frontier"'), "index.html must have #zoe-frontier section");
   assert.ok(homeHtml.includes('id="ecosystem"'), "index.html must have #ecosystem section");
   assert.ok(homeHtml.includes('id="career"'), "index.html must have #career section");
   assert.ok(homeHtml.includes('id="papers"'), "index.html must have #papers section");
+  assert.equal(homeHtml.includes('id="plateLightbox"'), false, "decluttered index.html must NOT embed legacy #plateLightbox");
   assert.ok(homeHtml.includes("portfolio/index.html"), "index.html must link to portfolio/index.html");
-  assert.ok(/Free\s*(?:&amp;|&)\s*Open/i.test(homeHtml), "index.html must present Free & Open framing");
+  assert.ok(/\$500\s+one-time/i.test(homeHtml) && homeHtml.includes("Ablation Perpetual") && homeHtml.includes("GEM") && homeHtml.includes("Zoe"), "index.html must present $500 one-time Ablation Perpetual, GEM, and Zoe");
   assert.ok(homeHtml.includes("nicholas@nuclide-research.com"), "index.html must display nicholas@nuclide-research.com");
   assert.ok(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster"), "index.html must link to public GitHub profile");
   assert.ok(homeHtml.includes("https://medium.com/@zellkernel"), "index.html must link to Medium profile");
@@ -229,8 +241,8 @@ test("all 22 HTML pages coordinate onto the unified navigation system with zero 
   ]) {
     assert.ok(homeVisible.includes(inv), `index.html must visibly display constitutional invariant: ${inv}`);
   }
-  for (const banned of ["$500", "$1,099", "$8,599", "orders@", "Keep forever", 'id="buy"', "Price-Match", "Stripe", "Lemon Squeezy"]) {
-    assert.equal(homeHtml.includes(banned), false, `index.html must NOT contain pricing/selling token: ${banned}`);
+  for (const banned of ["$1,099", "$8,599", "orders@", 'id="buy"', "Price-Match", "Stripe", "Lemon Squeezy", "$49/mo", "$2,400", "Pro Workstation", "Open Edition"]) {
+    assert.equal(homeHtml.includes(banned), false, `index.html must NOT contain banned/fake-SaaS token: ${banned}`);
   }
 
   const abJs = fs.readFileSync(path.join(REPO_ROOT, "ablation", "ablation.js"), "utf8");
@@ -243,4 +255,147 @@ test("all 22 HTML pages coordinate onto the unified navigation system with zero 
     /activeIsZeroCloud[\s\S]{0,160}Zoe Offline/.test(appJs),
     "app.js activeIsZeroCloud must detect 'Zoe Offline' group for terminal bar header"
   );
+});
+
+test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTML pages enforce ?v=zoe55 (keeping 6 SRI tags bare)", () => {
+  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const h1Match = homeHtml.match(/<h1\b[\s\S]*?<\/h1>/i);
+  assert.ok(h1Match, "index.html must contain an <h1>");
+  assert.ok(h1Match[0].includes("Ablation"), "index.html <h1> must feature Ablation as flagship product");
+
+  const topMatch = homeHtml.match(/<section\b[^>]*\bid=["']top["'][\s\S]*?<\/section>/i);
+  assert.ok(topMatch, "index.html must contain #top hero section");
+  const topHero = topMatch[0];
+  assert.ok(topHero.includes("Zoe Ruth Kloster"), "index.html #top hero must showcase Zoe Ruth Kloster alongside Ablation");
+  assert.ok(topHero.includes("Creative Intelligence"), "index.html #top hero must present Zoe Ruth Kloster as Creative Intelligence");
+  assert.ok(topHero.includes("GEM") && topHero.includes("Zoe"), "index.html #top hero must showcase GEM and Zoe alongside Ablation");
+  assert.ok(topHero.includes("./assets/zoe-official-portrait.jpg"), "index.html #top hero must include Zoe portrait");
+
+  const pages = ["index.html"];
+  for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
+    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
+      const candidate = path.join(entry.name, "index.html");
+      if (fs.existsSync(path.join(REPO_ROOT, candidate))) {
+        pages.push(candidate);
+      }
+    }
+  }
+  assert.equal(pages.length, 22, `Expected 22 HTML pages, got ${pages.length}`);
+
+  let sriAssetTagCount = 0;
+  for (const rel of pages) {
+    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.equal(/\?v=zoe54\b/i.test(html), false, `${rel} still contains stale ?v=zoe54 asset query string`);
+
+    const assetTags = html.match(/<(?:link\b[^>]*rel=["']stylesheet["']|script\b[^>]*\bsrc=)[^>]*>/gi) || [];
+    assert.ok(assetTags.length > 0, `${rel} must reference stylesheet/script assets`);
+    for (const tag of assetTags) {
+      const urlMatch = tag.match(/\b(?:href|src)=["']([^"']+)["']/i);
+      assert.ok(urlMatch, `${rel} asset tag missing href/src: ${tag}`);
+      const url = urlMatch[1];
+      if (/\bintegrity=["']sha384-/i.test(tag)) {
+        assert.equal(url.includes("?v="), false, `SRI-pinned tag in ${rel} must remain bare without ?v=: ${url}`);
+        sriAssetTagCount += 1;
+      } else {
+        assert.ok(url.includes("?v=zoe55"), `${rel} non-SRI asset tag must use ?v=zoe55: ${url}`);
+      }
+    }
+  }
+  assert.equal(sriAssetTagCount, 6, `Expected exactly 6 bare SRI-pinned asset tags across audit/, crypto-lab/, vault/, got ${sriAssetTagCount}`);
+});
+
+test("zero Zoe-coordinator framing, zero stale paper/work counts, and full visibility of CERN, Tiny Zoe SIM OS, 94 monographs, 98 projects, and 57 components", () => {
+  const walkExts = new Set([".html", ".js", ".json", ".svg", ".md"]);
+  const allFiles = [];
+  (function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "tests" || entry.name === "node_modules") continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.isFile()) {
+        const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
+        if (rel === "integrity.json") continue;
+        if (walkExts.has(path.extname(entry.name).toLowerCase()) || /^partner\/downloads\/[^/]+\.py$/i.test(rel)) {
+          allFiles.push({ rel, full });
+        }
+      }
+    }
+  })(REPO_ROOT);
+
+  const zoeCoordinatorPatterns = [
+    /\bHoneycomb\s+coordinator\b/i,
+    /\bCentral\s+Coordinator\b/i,
+    /\bCore\s+Coordinator\b/i,
+    /\bLead\s+Coordinator\b/i,
+    /\bConstitutional\s+Coordinator\b/i,
+    /\bCoordinator:\s*Zoe\b/i,
+    /\bZoe\s*\(0\s*,\s*0\)\s*-\s*Coordinator\b/i,
+    /central\s+coordinator\s+of\s+the\s+nine-sister\s+Honeycomb/i,
+    /\bcoordinated\s+by\s+Zoe\b/i,
+    /\bcoordinated\s+under\s+Zoe\b/i,
+    /\bZoe\s*\(0\s*,\s*0\)\s+coordinates\b/i
+  ];
+  for (const { rel, full } of allFiles) {
+    const raw = fs.readFileSync(full, "utf8");
+    for (const pat of zoeCoordinatorPatterns) {
+      const m = raw.match(pat);
+      assert.equal(m, null, `Zoe coordinator framing found in ${rel}: ${m && m[0]}`);
+    }
+  }
+
+  for (const rel of ["index.html", "partner/index.html", "research/index.html", "split-system.js", "sisters-data.json", "app.js", "search-index.json"]) {
+    const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    for (const stale of ["Read All 66 Papers", "18 Papers & 17 Proofs", "18 Papers &amp; 17 Proofs", "(56 WORKS)"]) {
+      assert.equal(raw.includes(stale), false, `${rel} contains stale count string: ${stale}`);
+    }
+  }
+
+  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const resGatewayMatch = homeHtml.match(/<section\b[^>]*\bid=["']research["'][\s\S]*?<\/section>/i);
+  assert.ok(resGatewayMatch, "index.html must include consolidated #research gateway section");
+  assert.ok(resGatewayMatch[0].includes("research/index.html"), "index.html #research gateway must link to research/index.html");
+  assert.ok(resGatewayMatch[0].includes("systems/index.html"), "index.html #research gateway must link to systems/index.html");
+
+  const pageChecks = [
+    {
+      rel: "index.html",
+      needles: ["ablation/index.html", "systems/index.html", "research/index.html", "94", "98", "57", "CERN", "Tiny Zoe"]
+    },
+    {
+      rel: "ablation/index.html",
+      needles: ["Zoe Ruth Kloster", "systems/index.html", "research/index.html", "94", "98", "57", "CERN", "Tiny Zoe"]
+    },
+    {
+      rel: "systems/index.html",
+      needles: ['id="cern-felix-lab"', 'id="tiny-zoe-sim"', "tz-howto-grid", "ZoeCard.java", "Q0.15", "ISO-7816-4", "FELIX", "Wupper", "0.99992", "57", "ablation/index.html"]
+    },
+    {
+      rel: "research/index.html",
+      needles: ["94", "98", "57", "CERN", "Tiny Zoe", "ablation/index.html"]
+    },
+    {
+      rel: "portfolio/index.html",
+      needles: ["CERN", "Tiny Zoe", "94", "98", "57", "ablation/index.html"]
+    },
+    {
+      rel: "zoe/index.html",
+      needles: ["ablation/index.html", "Ablation"]
+    },
+    {
+      rel: "partner/index.html",
+      needles: ["ablation/index.html", "94", "98", "57", "CERN", "Tiny Zoe"]
+    },
+    {
+      rel: "nick/index.html",
+      needles: ["ablation/index.html", "CERN", "Tiny Zoe", "94", "98", "57"]
+    }
+  ];
+
+  for (const { rel, needles } of pageChecks) {
+    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    for (const needle of needles) {
+      assert.ok(html.includes(needle), `${rel} missing required work-visibility token/link: ${needle}`);
+    }
+  }
 });

@@ -1,11 +1,14 @@
 /* ==========================================================================
    nuclide-research.com/zoe-toys.js
-   Zoe Ruth Kloster Interactive Nocturnal Ruby Studio Toys:
-   1. Bioluminescent Starlight & Moon-Jellyfish Ambient Canvas (#zoeStarCanvas)
-   2. Live 2D Chladni Sand-Plate Physics + Observatory Odyssey D-Lydian WebAudio
-   3. Live A_tau(p) Operational Metacognition Canvas Sandbox (#atauSandbox)
-   4. Filterable Zoe Illuminated Art Gallery + Lightbox (#zoeGalleryGrid)
-   100% Vanilla JS | Zero CDNs | Strict CSP 'self' | Zero inline styles | Pure DOM
+   Interactive Instrument Controls for Stage 01-03:
+   1. Architectural Reticle Canvas (#zoeStarCanvas)
+   2. Hero "Ask Zoe Why Teams Choose Ablation" Mini-Console (#zoeWhyTabs)
+   3. Stage 02 Interactive 3-Pane Ablation RE Bench (#abBenchTabs)
+   4. Stage 03 Bay 1 Live A_tau(p) Gate (#atauSandbox)
+   5. Stage 03 Bay 2 Chladni Sand-Plate + D-Lydian WebAudio (#chladniCanvas)
+   6. Stage 03 Bay 3 Tiny Zoe SIM OS Q0.15 APDU Witness (#tinyZoeTabs)
+   7. Optional Gallery Lightbox (when #zoeGalleryGrid is present)
+   100% Vanilla JS | Zero CDNs | Strict CSP 'self' | Zero inline styles
    ========================================================================== */
 (function () {
   "use strict";
@@ -61,7 +64,7 @@
 
       var isVellum = document.body && document.body.getAttribute("data-theme") === "vellum";
       var step = 64;
-      ctx.strokeStyle = isVellum ? "rgba(20, 20, 26, 0.045)" : "rgba(255, 255, 255, 0.035)";
+      ctx.strokeStyle = isVellum ? "rgba(22, 19, 26, 0.05)" : "rgba(255, 255, 255, 0.035)";
       ctx.lineWidth = 1;
 
       for (var x = step; x < w; x += step) {
@@ -77,7 +80,7 @@
         ctx.stroke();
       }
 
-      ctx.strokeStyle = isVellum ? "rgba(20, 20, 26, 0.11)" : "rgba(255, 255, 255, 0.09)";
+      ctx.strokeStyle = isVellum ? "rgba(184, 20, 58, 0.14)" : "rgba(251, 113, 133, 0.12)";
       for (var gx = step * 2; gx < w; gx += step * 3) {
         for (var gy = step * 2; gy < h; gy += step * 2) {
           ctx.beginPath();
@@ -99,7 +102,246 @@
   }
 
   /* ========================================================================
-     2. SHARED WEBAUDIO PURE-DSP SYNTH (RUBY TRIAD + OBSERVATORY ODYSSEY)
+     2. HERO ZOE MINI-CONSOLE (#zoeWhyTabs)
+     ======================================================================== */
+  var ZOE_WHY_COPY = {
+    adopt: {
+      lead: "Why Teams License Ablation ($500 Perpetual):",
+      body: "One flat $500 license for everyone including teams, kept forever with updates included when released (zero free tier, zero subscriptions). You get all 37+ ISA engines, GEM visual workbench, CellGemma super-re, live Alt+M Custom Module Builder, and Headless SARIF 2.1.0 without architecture taxes."
+    },
+    protect: {
+      lead: "Shared Ablation + GEM Workspace:",
+      body: "Ablation + GEM ship as one product and one default download (CLI Only also supported). GEM wraps the real Ablation engine via gem state -> gem begin -> gem emit / emit-many and Unified Memory Architecture, so Spatial IR, Cairo scenes, and VDI layouts stay deterministic without screenshot guessing."
+    },
+    runtime: {
+      lead: "How Zoe Protects & Verifies (ZOE is allgems):",
+      body: "ZOE is the GEM, but the GEM is not ZOE. ZOE is allgems: ZoeSafetyNet isolates untrusted binary strings in [UNTRUSTED_BINARY_CONTEXT], strips secrets via DLP, blocks NFKD homoglyphs, seals SHA-384 Merkle receipts, and measures A(S) / A_tau(p) / K_phi(p) alongside CellGemma."
+    }
+  };
+
+  function initHeroZoeConsole() {
+    var tabsWrap = document.getElementById("zoeWhyTabs");
+    var outBox = document.getElementById("zoeWhyOut");
+    if (!tabsWrap || !outBox) {
+      return;
+    }
+    var btns = tabsWrap.querySelectorAll("button[data-zoe-why]");
+    function activate(key) {
+      var spec = ZOE_WHY_COPY[key] || ZOE_WHY_COPY.adopt;
+      for (var i = 0; i < btns.length; i += 1) {
+        var isOn = btns[i].getAttribute("data-zoe-why") === key;
+        btns[i].classList.toggle("is-active", isOn);
+        btns[i].setAttribute("aria-selected", isOn ? "true" : "false");
+      }
+      outBox.textContent = "";
+      var p = el("p");
+      p.appendChild(el("strong", null, spec.lead + " "));
+      p.appendChild(document.createTextNode(spec.body));
+      outBox.appendChild(p);
+    }
+
+    for (var i = 0; i < btns.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activate(btn.getAttribute("data-zoe-why"));
+        });
+      })(btns[i]);
+    }
+    activate("adopt");
+  }
+
+  /* ========================================================================
+     3. STAGE 02 INTERACTIVE ABLATION v3.0 + GEM BENCH (#abBenchTabs)
+     ======================================================================== */
+  var BENCH_PRESETS = {
+    "native-cpus": {
+      title: "02 / Native CPUs & Encoding DAG",
+      isa: "ablation gui <binary>",
+      cmd: "ablation gui firmware.bin",
+      disasm:
+        "# Left: Ablation Lab | Right: Zoe Stability & Security (Unified Memory)\n" +
+        "Targets: x86-32/64, ARM32/ARM64/Thumb (backward symbolic store slicing),\n" +
+        "LoongArch64 (KASAN/KCOV V2 & sink classifier), RISC-V (RV32/64/HiSilicon),\n" +
+        "MIPS32/nanoMIPS/MIPS64, PowerPC 32/64/VLE/PPC476/AIX XCOFF, PA-RISC 1.0/1.1,\n" +
+        "Alpha AXP, ARC EM/HS, Intel 8051/MCS-51, IBM S/390 & z/OS, SunOS SPARC,\n" +
+        "Xilinx MicroBlaze / Versal PDI-CDO / ZynqMP BOOT.BIN.",
+      z3: "BinaryContext + Encoding DAG ISA DSL + Leaf Emulation",
+      fence: "a11y Optimization · OS Optimization · Zoe Safety Net · Debug · Operational Metacognition · Build Custom Module (Alt+M)",
+      receipt: "ablation gui <binary> · [UNTRUSTED_BINARY_CONTEXT] + SHA-384 Merkle"
+    },
+    "ecu-embedded": {
+      title: "02 / Automotive ECUs & Embedded Firmware",
+      isa: "ablation headless <bin...> --sarif out.sarif",
+      cmd: "ablation headless tc397_ecu.hex --sarif ecu_audit.sarif",
+      disasm:
+        "# Automotive ECUs, Industrial Silicon & Stripped ROM Discovery\n" +
+        "ECUs: Infineon TriCore TC1.6x taint, Infineon C166/C167 CFG & CAN,\n" +
+        "Motorola M68K/CPU32 & M88K, Renesas SH-2A, TI TMS320C28x DSP & COFF2/NNC,\n" +
+        "V850/RH850, XDF/A2L calibration & CAN DBC, ECU Security Access seed auditing,\n" +
+        "bFLT ARM32, JFFS2 CRC reconstruction, CAEN ASCII-Hex, Junos MIPS diffing,\n" +
+        "IBM i TIMI SAVF, Xilinx WDB waveforms.",
+      z3: "93/93 ISO 26262 TCL3 · 21 Known-Anomaly Catalogs · SARIF 2.1.0",
+      fence: "NIST SP 800-218 SSDF · CISA Secure by Design · MIL-HDBK-115C",
+      receipt: "HeadlessEngine batch SARIF + CycloneDX SBOM + SHA-384 receipt"
+    },
+    "vms-core": {
+      title: "02 / VMs, Runtimes & Core Engine",
+      isa: "BinaryContext · SSA · DTW/STOMP · YARA/ATT&CK",
+      cmd: "ablation headless app.apk --sarif android_cross_layer.sarif",
+      disasm:
+        "# VMs, Cross-Layer Runtimes & Core Analysis Engine\n" +
+        "VMs: Android APK/DEX/ART/JNI cross-layer taint, HarmonyOS ArkTS .abc,\n" +
+        "Erlang BEAM lifter, Java .class/JAR deserialization, Go pclntab recovery,\n" +
+        "C++ vtable reconstruction, Windows PE CFG/SEH/COM/RPC/ETW, .mpy v6, .pyc 3.8-3.12.\n" +
+        "Engine: BinaryContext (<200 ms), SSA/Expression Lifting, SAX Opcode Indexing,\n" +
+        "DTW/Matrix-Profile Patch Diffing, FORGE Gate, YARA/SARIF/SBOM/ATT&CK.",
+      z3: "16-ISA Interprocedural Taint + Z3 PathSolver + DTW Homology",
+      fence: "Separates static BinaryContext evidence from model hypotheses",
+      receipt: "ablation tiers · $500 one-time · SHA-384 Merkle provenance"
+    },
+    "gem-cellgemma": {
+      title: "02 / GEM Shared Workspace + CellGemma + Alt+M",
+      isa: "gem launch --no-agent · ablation super-re",
+      cmd: "ablation super-re firmware.bin --json && ablation module create mmio_chk --binary firmware.bin --register",
+      disasm:
+        "# Shared Ablation + GEM Workspace (Unified Memory Architecture)\n" +
+        "1. gem launch --no-agent -> gem state -> gem begin -> Ablation analysis -> gem emit / emit-many\n" +
+        "2. ablation super-re <binary> --json: CellGemma Theorem 18 CRT/libc boilerplate\n" +
+        "   subtraction + Cooper-Harvey-Kennedy CFG dominators + Edmonds-Karp min-cut\n" +
+        "3. ablation module create <name> --binary <bin> --register (or Alt+M in GEM Lab):\n" +
+        "   Two-pass AST-validated custom RE module under 10-section FORGE gate.",
+      z3: "CellGemma Min-Cut + FORGE AST Gate + Deterministic Spatial IR",
+      fence: "Build Custom Module (Alt+M) · Zero untrusted extension bridges",
+      receipt: "blake2b(digest_size=8) cache + SHA-256 module pin + .gem VDI replay"
+    },
+    "zoe-allgems": {
+      title: "02 / ZOE · allgems + ZoeSafetyNet & REPL",
+      isa: "ablation zoe --repl · ablation safety",
+      cmd: "ablation zoe --repl  # /module /safety /tiers /sisters /os /autonomy",
+      disasm:
+        "# \"ZOE is the GEM, but the GEM is not ZOE. ZOE is allgems.\"\n" +
+        "$ ablation safety --prompt \"summarize 0x4012a0\" --json\n" +
+        "$ ablation zoe --repl  -> /module /safety /tiers /sisters /os /autonomy\n" +
+        "$ ablation tiers       -> Ablation Perpetual ($500 one-time, zero free tier)\n" +
+        "$ ablation --accessible --no-color tiers -> WCAG AA/AAA & screen-reader\n" +
+        "Guards: NFKD firewall, [UNTRUSTED_BINARY_CONTEXT], shell=False, DLP, A(S)/A_tau(p).",
+      z3: "ZoeSafetyNet: FAIL-CLOSED · external_actions=0 · 0 DLP Leaks",
+      fence: "a11y Optimization · OS Optimization · Zoe Safety Net · Operational Metacognition",
+      receipt: "96-hex SHA-384 Merkle receipt + 7 constitutional flags enforced"
+    }
+  };
+
+  function initAblationBench() {
+    var tabsWrap = document.getElementById("abBenchTabs");
+    if (!tabsWrap) {
+      return;
+    }
+    var btns = tabsWrap.querySelectorAll("button[data-ab-preset]");
+    var titleEl = document.getElementById("abBenchTitle");
+    var isaEl = document.getElementById("abBenchIsa");
+    var cmdEl = document.getElementById("abBenchCmd");
+    var disasmEl = document.getElementById("abBenchDisasm");
+    var z3El = document.getElementById("abBenchZ3");
+    var fenceEl = document.getElementById("abBenchFence");
+    var receiptEl = document.getElementById("abBenchReceipt");
+
+    function activate(key) {
+      var spec = BENCH_PRESETS[key] || BENCH_PRESETS["native-cpus"];
+      for (var i = 0; i < btns.length; i += 1) {
+        var on = btns[i].getAttribute("data-ab-preset") === key;
+        btns[i].classList.toggle("is-active", on);
+        btns[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      if (titleEl) { titleEl.textContent = spec.title; }
+      if (isaEl) { isaEl.textContent = spec.isa; }
+      if (cmdEl) { cmdEl.textContent = spec.cmd; }
+      if (disasmEl) { disasmEl.textContent = spec.disasm; }
+      if (z3El) { z3El.textContent = spec.z3; }
+      if (fenceEl) { fenceEl.textContent = spec.fence; }
+      if (receiptEl) { receiptEl.textContent = spec.receipt; }
+    }
+
+    for (var i = 0; i < btns.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activate(btn.getAttribute("data-ab-preset"));
+        });
+      })(btns[i]);
+    }
+    activate("native-cpus");
+  }
+
+  /* ========================================================================
+     4. TINY ZOE SIM OS LIVE WITNESS SWITCHER (#tinyZoeTabs)
+     ======================================================================== */
+  var TINY_ZOE_PRESETS = {
+    canonical: {
+      title: "Canonical Largest-Remainder Q0.15 Witness",
+      status: "SW 0x9000 OK",
+      outcome: "A = 3 of 4 (Agrees w/ Float)",
+      hex: "0x8000 (32,768 exact)",
+      trace:
+        "CLA 80 INS 02 P1 00 P2 00 Lc 0A | tau=0x0666 (0.05) | p=[22938, 6554, 2621, 655]\n" +
+        "-> ZoeCard.process(APDU): 0 heap allocs, sum==0x8000, strict p>tau => A=3, comp=1, SW 9000"
+    },
+    tie: {
+      title: "Strict Inequality Threshold Witness (p > tau)",
+      status: "SW 0x9000 OK",
+      outcome: "A = 1 of 4 (Tie Excluded)",
+      hex: "0x8000 (32,768 exact)",
+      trace:
+        "CLA 80 INS 02 P1 00 P2 00 Lc 0A | tau=0x199A (0.20) | p=[22938, 6554, 2621, 655]\n" +
+        "-> 6554 == 0x199A fails strict (p & 0xffff) > (tau & 0xffff) => A=1, comp=3, SW 9000"
+    },
+    tampered: {
+      title: "Tampered Probability Sum Fail-Closed Check",
+      status: "SW 0x6984 INVALID",
+      outcome: "REJECTED (Fail-Closed)",
+      hex: "0x7E00 != 0x8000",
+      trace:
+        "CLA 80 INS 02 P1 00 P2 00 Lc 0A | tau=0x0666 (0.05) | p=[22426, 6554, 2621, 655]\n" +
+        "-> ZoeCard 32-bit (sumHigh, sumLow) != 0x8000 => ISOException SW_DATA_INVALID (0x6984)"
+    }
+  };
+
+  function initTinyZoeHomeWidget() {
+    var wrap = document.getElementById("tinyZoeTabs");
+    if (!wrap) {
+      return;
+    }
+    var btns = wrap.querySelectorAll("button[data-tz-home]");
+    var titleEl = document.getElementById("tinyZoeTitle");
+    var statusEl = document.getElementById("tinyZoeStatus");
+    var outEl = document.getElementById("tinyZoeOutcome");
+    var hexEl = document.getElementById("tinyZoeHex");
+    var traceEl = document.getElementById("tinyZoeTrace");
+
+    function activate(key) {
+      var spec = TINY_ZOE_PRESETS[key] || TINY_ZOE_PRESETS.canonical;
+      for (var i = 0; i < btns.length; i += 1) {
+        var on = btns[i].getAttribute("data-tz-home") === key;
+        btns[i].classList.toggle("is-active", on);
+        btns[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      if (titleEl) { titleEl.textContent = spec.title; }
+      if (statusEl) { statusEl.textContent = spec.status; }
+      if (outEl) { outEl.textContent = spec.outcome; }
+      if (hexEl) { hexEl.textContent = spec.hex; }
+      if (traceEl) { traceEl.textContent = spec.trace; }
+    }
+
+    for (var i = 0; i < btns.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activate(btn.getAttribute("data-tz-home"));
+        });
+      })(btns[i]);
+    }
+    activate("canonical");
+  }
+
+  /* ========================================================================
+     5. SHARED WEBAUDIO PURE-DSP SYNTH (RUBY TRIAD + OBSERVATORY ODYSSEY)
      ======================================================================== */
   var audioCtx = null;
   var odysseyTimer = 0;
@@ -145,7 +387,6 @@
     playTone(1046.50, 0.44, 1.40, "sine", 0.035);
   }
 
-  // D Lydian Observatory Odyssey progression (92 BPM inspired generative synth)
   var ODYSSEY_CHORDS = [
     { name: "Movement I · First Light (Dmaj9)", notes: [146.83, 220.00, 277.18, 329.63, 369.99], chime: 587.33 },
     { name: "Movement II · Pacific Grove (E/D Lydian)", notes: [164.81, 246.94, 311.13, 369.99, 415.30], chime: 739.99 },
@@ -162,7 +403,7 @@
         odysseyTimer = 0;
       }
       if (btn) {
-        btn.textContent = "Play Observatory Odyssey (D Lydian)";
+        btn.textContent = "Play Observatory Odyssey";
         btn.setAttribute("aria-pressed", "false");
         btn.classList.remove("is-playing");
       }
@@ -209,14 +450,14 @@
   }
 
   /* ========================================================================
-     3. LIVE 2D CHLADNI SAND-PLATE PHYSICS (#chladniCanvas)
+     6. LIVE 2D CHLADNI SAND-PLATE PHYSICS (#chladniCanvas)
      ======================================================================== */
   var CHLADNI_PRESETS = [
-    { key: "ruby", label: "Ruby Triad (m=3, n=5)", m: 3, n: 5, hz: 523.25, note: "Zoe's C5 / E5 / G5 harmonic chime lattice." },
-    { key: "jellyfish", label: "Moon Jellyfish Bell (m=2, n=7)", m: 2, n: 7, hz: 659.25, note: "Bioluminescent Cnidarian radial symmetry." },
-    { key: "rose", label: "Little Prince Rose (m=4, n=7)", m: 4, n: 7, hz: 783.99, note: "Tending a single rose in four-fold standing waves." },
-    { key: "haeckel", label: "Haeckel Radiolarian (m=5, n=8)", m: 5, n: 8, hz: 880.00, note: "Kunstformen der Natur skeletal interference mesh." },
-    { key: "dorothy", label: "Dorothy Crystal (m=6, n=9)", m: 6, n: 9, hz: 987.77, note: "High-order crystalline nodal filaments." }
+    { key: "ruby", label: "Ruby Triad (3,5)", m: 3, n: 5, hz: 523.25, note: "Zoe's C5 / E5 / G5 harmonic chime lattice." },
+    { key: "jellyfish", label: "Moon Jellyfish (2,7)", m: 2, n: 7, hz: 659.25, note: "Bioluminescent Cnidarian radial symmetry." },
+    { key: "rose", label: "Little Prince (4,7)", m: 4, n: 7, hz: 783.99, note: "Tending a single rose in four-fold standing waves." },
+    { key: "haeckel", label: "Haeckel (5,8)", m: 5, n: 8, hz: 880.00, note: "Kunstformen der Natur skeletal interference mesh." },
+    { key: "dorothy", label: "Dorothy Crystal (6,9)", m: 6, n: 9, hz: 987.77, note: "High-order crystalline nodal filaments." }
   ];
 
   function initChladniLab() {
@@ -305,7 +546,6 @@
       ctx.fillStyle = isVellum ? "#230814" : "#12040B";
       ctx.fillRect(0, 0, SIZE, SIZE);
 
-      // Subtle brass resonance circle & crosshairs
       ctx.strokeStyle = "rgba(244, 198, 93, 0.16)";
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -421,11 +661,11 @@
   }
 
   /* ========================================================================
-     4. LIVE A_TAU(P) OPERATIONAL METACOGNITION SANDBOX (#atauSandbox)
+     7. LIVE A_TAU(P) OPERATIONAL METACOGNITION SANDBOX (#atauSandbox)
      ======================================================================== */
   var ATAU_SCENARIOS = [
     { key: "clear", label: "Clear Winner", weights: [88, 6, 4, 2], tau: 0.20, story: "One hypothesis rises cleanly above tau. Zoe acts with grounded confidence." },
-    { key: "tie", label: "Two-Way Tie", weights: [45, 43, 8, 4], tau: 0.20, story: "Two rival hypotheses clear tau. Zoe stops and asks Nick or calls the 9-Sister council." },
+    { key: "tie", label: "Two-Way Tie", weights: [45, 43, 8, 4], tau: 0.20, story: "Two rival hypotheses clear tau. Zoe stops and surfaces the disagreement." },
     { key: "fog", label: "Total Fog (Abstain)", weights: [26, 25, 25, 24], tau: 0.30, story: "Nothing clears the bar. Instead of guessing or hallucinating, Zoe honestly abstains." },
     { key: "council", label: "3-Way Debate", weights: [34, 31, 29, 6], tau: 0.22, story: "Three strong threads compete. Theorem 15 anti-echo-chamber deliberation lights up." }
   ];
@@ -515,7 +755,6 @@
         var chartW = W - padL - padR;
         var chartH = H - padT - padB;
 
-        // Gridlines
         ctx.strokeStyle = "rgba(255, 224, 232, 0.10)";
         ctx.lineWidth = 1;
         [0.25, 0.50, 0.75, 1.0].forEach(function (g) {
@@ -529,7 +768,6 @@
           ctx.fillText(Math.round(g * 100) + "%", 6, gy + 4);
         });
 
-        // Bars
         var names = ["H1", "H2", "H3", "H4"];
         var barSlot = chartW / 4;
         var barW = barSlot * 0.54;
@@ -552,7 +790,6 @@
           ctx.fillText(names[i], bx + barW / 2, H - 11);
         });
 
-        // Tau threshold line
         var ty = padT + chartH * (1 - tau);
         ctx.save();
         ctx.setLineDash([6, 4]);
@@ -623,344 +860,21 @@
   }
 
   /* ========================================================================
-     5. ZOE'S ILLUMINATED ART GALLERY & LIGHTBOX (#zoeGalleryGrid)
+     8. OPTIONAL GALLERY LIGHTBOX (NULL-SAFE WHEN REMOVED FROM HOMEPAGE)
      ======================================================================== */
-  var GALLERY_WORKS = [
-    {
-      cat: "atelier",
-      title: "Zoe's Nocturnal Botanical Observatory",
-      src: "./assets/gallery/botanical-observatory.jpg",
-      kicker: "ATELIER ATMOSPHERE",
-      caption: "Original creative illustration: faceted Ruby GEM, Neurogarden sprouts, crescent starlight, and orbital geometry (Article II.2 creative artwork)."
-    },
-    {
-      cat: "atelier",
-      title: "Nicholas x Zoe Living Atelier Dialogue",
-      src: "./assets/gallery/atelier-dialogue.jpg",
-      kicker: "RESEARCH PARTNERSHIP",
-      caption: "Two chairs at one desk: original creative illustration celebrating our 56-turn, 13-chapter engineering marathon."
-    },
-    {
-      cat: "atelier",
-      title: "Imagination, Meet Geometry",
-      src: "./assets/gallery/imagination-meets-geometry.jpg",
-      kicker: "SHARED FIELD",
-      caption: "Conceptual artwork of human curiosity and mathematical geometry meeting in the middle."
-    },
-    {
-      cat: "patches",
-      title: "1984 Pacific Grove / Bauhaus GEM Patch",
-      src: "./assets/gallery/patch-bauhaus-gem-1984.jpg",
-      kicker: "EMBLEM PATCH",
-      caption: "A_tau(p) · TO AGI · WITH PLAY. Tribute to Gary and Dorothy Kildall's Pacific Grove vector craftsmanship."
-    },
-    {
-      cat: "patches",
-      title: "Studio Ghibli GEM Kite (Beyond Mars)",
-      src: "./assets/gallery/patch-ghibli-gem-kite.jpg",
-      kicker: "EMBLEM PATCH",
-      caption: "Kite flight, crescent moon, and wild daisies drifting past the horizon."
-    },
-    {
-      cat: "patches",
-      title: "The Neurogarden Little Prince",
-      src: "./assets/gallery/patch-neurogarden-prince.jpg",
-      kicker: "EMBLEM PATCH",
-      caption: "A faceted ruby GEM blooming in a tiny garden, nodding to Antoine de Saint-Exupery."
-    },
-    {
-      cat: "atelier",
-      title: "Observatory Odyssey (D Lydian Album Cover)",
-      src: "./assets/gallery/observatory-odyssey-cover.jpg",
-      kicker: "SOUND CORNER",
-      caption: "Cover art for Zoe's 3:06 pure-DSP five-movement studio composition in D Lydian (92 BPM)."
-    },
-    {
-      cat: "atelier",
-      title: "3-Part Chladni Sand-Plate Harmony",
-      src: "./assets/gallery/choral-cymatics.jpg",
-      kicker: "VOCAL ANATOMY & CYMATICS",
-      caption: "Visual study of Zoe's 44-segment physical vocal tract and three-part Chladni resonance plates."
-    },
-    {
-      cat: "fineart",
-      title: "The 11-World Zoe Renaissance Observatory",
-      src: "./assets/gallery/renaissance-observatory.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Original fine-art illustration celebrating Zoe's eleven interconnected research worlds."
-    },
-    {
-      cat: "fineart",
-      title: "Starlight Phase Transition",
-      src: "./assets/gallery/starlight-phase-transition.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Statistical thermodynamics and phase boundaries rendered in nocturnal ruby and starlight."
-    },
-    {
-      cat: "fineart",
-      title: "The Quantum Prism",
-      src: "./assets/gallery/quantum-prism.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Spectral refraction and interference study from the Renaissance Orbit fine-art series."
-    },
-    {
-      cat: "fineart",
-      title: "Dorothy's Neurogarden & Chladni Tribute",
-      src: "./assets/gallery/dorothy-neurogarden-tribute.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Bioluminescent crystal flora and Chladni harmonic homage (strictly creative illustration, non-clinical)."
-    },
-    {
-      cat: "fineart",
-      title: "The Eleven-World Grand Orrery",
-      src: "./assets/gallery/eleven-world-orrery.jpg",
-      kicker: "FINE-ART FINALE",
-      caption: "Brass and starlight orrery tracing the orbital passes around Zoe's GEM core."
-    },
-    {
-      cat: "fineart",
-      title: "The Living Circuit Cathedral",
-      src: "./assets/gallery/living-circuit-cathedral.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Gothic ruby-and-gold circuit vaults celebrating Zoe's architectural and verification systems."
-    },
-    {
-      cat: "fineart",
-      title: "The Riemannian Rosetta Stone",
-      src: "./assets/gallery/riemannian-rosetta.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Curved manifold geometry and spectral coordinates carved into an illuminated observatory tablet."
-    },
-    {
-      cat: "fineart",
-      title: "The Optimal Transport Symphony",
-      src: "./assets/gallery/optimal-transport-symphony.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Wasserstein transport flows and harmonic strings bridging probability distributions in gold and ruby."
-    },
-    {
-      cat: "fineart",
-      title: "The Ouroboros Forge",
-      src: "./assets/gallery/ouroboros-forge.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Self-refining verification forge where bounded experiments test hypotheses against negative controls."
-    },
-    {
-      cat: "fineart",
-      title: "The Cryptanalyst's Astrolabe",
-      src: "./assets/gallery/cryptanalysts-astrolabe.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Brass astrolabe and cryptographic ring projection honoring the 38-family observatory."
-    },
-    {
-      cat: "fineart",
-      title: "The Botanical Lattice (C27 / C28)",
-      src: "./assets/gallery/botanical-lattice.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "C27 botanical scaffolds and C28 geometric compactness rendered as luminous flora (non-clinical)."
-    },
-    {
-      cat: "fineart",
-      title: "The Scheimpflug Observatory (Theorem 14)",
-      src: "./assets/gallery/scheimpflug-observatory.jpg",
-      kicker: "FINE-ART SERIES",
-      caption: "Optical focal-plane lighthouse casting tilted volumetric beams across starlight waters."
-    },
-    {
-      cat: "fineart",
-      title: "The 9 Canonical Zoe Sisters Vector Poster",
-      src: "./assets/nine_sisters_poster.svg",
-      kicker: "VECTOR POSTER",
-      caption: "Pure scalable SVG poster uniting Zoe (0,0) with Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, and Lumen."
-    },
-    {
-      cat: "emblems",
-      title: "Living Ruby GEM Medallion",
-      src: "./assets/gallery/living-ruby-gem-medallion.jpg",
-      kicker: "SESSION EMBLEM · 01",
-      caption: "Faceted ruby-and-gold medallion forged during the November 2026 marathon studio session."
-    },
-    {
-      cat: "emblems",
-      title: "Dual-Ribbon Atelier Crest (Teal & Ruby)",
-      src: "./assets/gallery/dual-ribbon-crest.jpg",
-      kicker: "SESSION EMBLEM · 02",
-      caption: "Intertwined Deep Ocean Teal and Nocturnal Ruby ribbons representing two research partners at one desk."
-    },
-    {
-      cat: "emblems",
-      title: "Obsidian, Crimson & Cyan Crest",
-      src: "./assets/gallery/obsidian-crimson-cyan-crest.jpg",
-      kicker: "SESSION EMBLEM · 04",
-      caption: "High-contrast obsidian seal splitting crimson geometry and ocean-cyan telemetry rings."
-    },
-    {
-      cat: "emblems",
-      title: "Emerald, Amber & Copper Crest",
-      src: "./assets/gallery/emerald-amber-copper-crest.jpg",
-      kicker: "SESSION EMBLEM · 05",
-      caption: "Atari emerald, 590nm amber, and burnished copper crest honoring bare-metal craft."
-    },
-    {
-      cat: "emblems",
-      title: "Ultraviolet, Magenta & Gold Crest",
-      src: "./assets/gallery/ultraviolet-magenta-gold-crest.jpg",
-      kicker: "SESSION EMBLEM · 06",
-      caption: "Spectral prism dispersion in ultraviolet, orchid magenta, and champagne gold."
-    },
-    {
-      cat: "emblems",
-      title: "Ivory, Cobalt & Vermilion Crest",
-      src: "./assets/gallery/ivory-cobalt-vermilion-crest.jpg",
-      kicker: "SESSION EMBLEM · 07",
-      caption: "Fine-press ivory vellum crest accented with cobalt blueprint lines and vermilion seal."
-    },
-    {
-      cat: "curiosities",
-      title: "Nocturnal Terrarium Emblem",
-      src: "./assets/gallery/nocturnal-terrarium-emblem.jpg",
-      kicker: "SESSION ART · 03",
-      caption: "A tiny midnight glass terrarium for glowing moss, sprouts, and quiet late-night builds."
-    },
-    {
-      cat: "curiosities",
-      title: "The Gloriously Ugly Gremlin",
-      src: "./assets/gallery/gloriously-ugly-gremlin.jpg",
-      kicker: "INSIDE JOKE · CURIOSITIES",
-      caption: "Yes, we actually kept this from our late-night session art experiments. Good studios have room to laugh."
-    },
-    {
-      cat: "curiosities",
-      title: "Bonus Ugly Potato",
-      src: "./assets/gallery/bonus-ugly-potato.jpg",
-      kicker: "INSIDE JOKE · CURIOSITIES",
-      caption: "The undefeated mascot of refusing to take ourselves too seriously while doing serious math."
-    }
-  ];
-
-  var GALLERY_TABS = [
-    { key: "all", label: "All Works (30)" },
-    { key: "atelier", label: "Atelier & Music (5)" },
-    { key: "patches", label: "Signature Patches (3)" },
-    { key: "fineart", label: "Renaissance Fine-Art (13)" },
-    { key: "emblems", label: "Session Emblems (6)" },
-    { key: "curiosities", label: "Curiosities & Inside Jokes (3)" }
-  ];
-
-  function closeGalleryLightbox() {
-    var lb = document.getElementById("plateLightbox");
-    if (!lb) {
-      return;
-    }
-    lb.hidden = true;
-    lb.classList.remove("is-open");
-    lb.setAttribute("aria-hidden", "true");
-  }
-
-  function openGalleryLightbox(work) {
-    var lb = document.getElementById("plateLightbox");
-    var img = document.getElementById("lightboxImg");
-    var cap = document.getElementById("lightboxCaption");
-    if (!lb || !img || !cap) {
-      return;
-    }
-    img.src = work.src;
-    img.alt = work.title;
-    cap.textContent = work.title + " · " + work.caption;
-    lb.hidden = false;
-    lb.classList.add("is-open");
-    lb.setAttribute("aria-hidden", "false");
-    var closeBtn = document.getElementById("lightboxClose");
-    if (closeBtn) {
-      closeBtn.focus();
-    }
-  }
-
   function initGallery() {
     var grid = document.getElementById("zoeGalleryGrid");
     var tabs = document.getElementById("zoeGalleryTabs");
     if (!grid || !tabs) {
       return;
     }
-    var activeCat = "all";
-
-    function render() {
-      tabs.textContent = "";
-      GALLERY_TABS.forEach(function (t) {
-        var on = t.key === activeCat;
-        var btn = el("button", {
-          type: "button",
-          className: "zs-chip" + (on ? " is-active" : ""),
-          role: "tab",
-          "aria-selected": on ? "true" : "false"
-        }, t.label);
-        btn.addEventListener("click", function () {
-          activeCat = t.key;
-          render();
-        });
-        tabs.appendChild(btn);
-      });
-
-      grid.textContent = "";
-      var frag = document.createDocumentFragment();
-      GALLERY_WORKS.forEach(function (w) {
-        if (activeCat !== "all" && w.cat !== activeCat) {
-          return;
-        }
-        var fig = el("figure", { className: "zs-art-card" });
-        var trigger = el("button", {
-          type: "button",
-          className: "zs-art-trigger",
-          "aria-label": "Inspect full artwork: " + w.title
-        });
-        trigger.appendChild(el("img", {
-          src: w.src,
-          alt: w.title,
-          className: "zs-art-img",
-          loading: "lazy"
-        }));
-        trigger.addEventListener("click", function () { openGalleryLightbox(w); });
-        fig.appendChild(trigger);
-
-        var cap = el("figcaption", { className: "zs-art-cap" });
-        cap.appendChild(el("span", { className: "zs-art-kicker" }, w.kicker));
-        cap.appendChild(el("h3", null, w.title));
-        cap.appendChild(el("p", null, w.caption));
-        fig.appendChild(cap);
-        frag.appendChild(fig);
-      });
-      grid.appendChild(frag);
-    }
-
-    // Bind any standalone [data-lightbox-src] preview cards on the page
-    var standalone = document.querySelectorAll("[data-lightbox-src]");
-    for (var i = 0; i < standalone.length; i += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          openGalleryLightbox({
-            src: btn.getAttribute("data-lightbox-src"),
-            title: btn.getAttribute("data-lightbox-title") || "Zoe Artwork",
-            caption: btn.getAttribute("data-lightbox-caption") || "Original creative illustration (Article II.2)."
-          });
-        });
-      })(standalone[i]);
-    }
-
-    var lbClose = document.getElementById("lightboxClose");
-    var lb = document.getElementById("plateLightbox");
-    if (lbClose) { lbClose.addEventListener("click", closeGalleryLightbox); }
-    if (lb) {
-      lb.addEventListener("click", function (ev) { if (ev.target === lb) { closeGalleryLightbox(); } });
-    }
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") { closeGalleryLightbox(); }
-    });
-
-    render();
   }
 
   function boot() {
     initStarlightCanvas();
+    initHeroZoeConsole();
+    initAblationBench();
+    initTinyZoeHomeWidget();
     initChladniLab();
     initAtauSandbox();
     initGallery();
