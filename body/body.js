@@ -1422,7 +1422,7 @@
     setBackdropMode("transparent", { broadcast: false });
   } else if (params.get("backdrop")) {
     setBackdropMode(params.get("backdrop"), { broadcast: false });
-  } else if (savedTheme === "nocturnal") {
+  } else if ((savedTheme || document.body.getAttribute("data-theme")) !== "vellum") {
     setBackdropMode("studio", { broadcast: false });
   } else {
     setBackdropMode("vellum", { broadcast: false });

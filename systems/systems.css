@@ -22,15 +22,15 @@
 }
 
 body[data-theme="nocturnal"] {
-  --sy-bg: #0B0B0F;
-  --sy-alt: #111117;
-  --sy-card: #15151D;
-  --sy-ink: #F3F2F6;
-  --sy-soft: #B5B1BF;
-  --sy-muted: #868193;
+  --sy-bg: #09090B;
+  --sy-alt: #0D0D11;
+  --sy-card: #121217;
+  --sy-ink: #FAFAFA;
+  --sy-soft: #A1A1AA;
+  --sy-muted: #71717A;
   --sy-ruby: #FB7185;
   --sy-vermilion: #E11D48;
-  --sy-gold: rgba(255, 255, 255, 0.12);
+  --sy-gold: rgba(255, 255, 255, 0.14);
   --sy-teal: #2DD4BF;
   --sy-emerald: #34D399;
   --sy-rule: rgba(255, 255, 255, 0.08);
@@ -63,12 +63,13 @@ body[data-theme="nocturnal"] {
 
 .sy-hero {
   position: relative;
-  background: var(--sy-card);
-  border: 1px solid var(--sy-rule);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--sy-rule);
   box-shadow: none;
-  border-radius: 8px;
-  margin: 0 auto 32px;
-  padding: 36px 32px;
+  border-radius: 0;
+  margin: 0 auto 36px;
+  padding: 28px 0 40px;
   text-align: left;
 }
 
@@ -115,10 +116,16 @@ body[data-theme="nocturnal"] {
 }
 
 .sy-hero .zc-btn.zc-btn-primary {
-  background: #E11D48 !important;
-  border-color: #E11D48 !important;
-  color: #FFFFFF !important;
+  background: #FAFAFA !important;
+  border-color: #FAFAFA !important;
+  color: #09090B !important;
   font-weight: 600 !important;
+}
+
+body[data-theme="vellum"] .sy-hero .zc-btn.zc-btn-primary {
+  background: #09090B !important;
+  border-color: #09090B !important;
+  color: #FAFAFA !important;
 }
 
 .sy-section {

@@ -6,21 +6,21 @@
    ========================================================================== */
 
 :root {
-  /* Daylight Gallery Paper (Clean Swiss Architectural Light Theme) */
-  --bg-page: #F7F6F3;
-  --bg-page-alt: #EFECE6;
+  /* Daylight Gallery Paper (Clean Architectural Light Theme) */
+  --bg-page: #FAFAFA;
+  --bg-page-alt: #F4F4F5;
   --bg-card: #FFFFFF;
-  --bg-card-elev: #F4F2ED;
+  --bg-card-elev: #F4F4F6;
   --bg-floral-emerald: #0F5C43;
-  --bg-velvet: #111116;
-  --bg-velvet-deep: #0B0B0F;
+  --bg-velvet: #0D0D11;
+  --bg-velvet-deep: #09090B;
 
-  --ink: #141318;
-  --ink-soft: #45424F;
-  --ink-muted: #686374;
-  --ink-velvet: #F3F2F6;
-  --ink-velvet-soft: #B6B2C0;
-  --ink-velvet-muted: #888395;
+  --ink: #09090B;
+  --ink-soft: #52525B;
+  --ink-muted: #71717A;
+  --ink-velvet: #FAFAFA;
+  --ink-velvet-soft: #A1A1AA;
+  --ink-velvet-muted: #71717A;
 
   /* Restrained Functional Jewel Accents (WCAG AA/AAA) */
   --ruby: #BE123C;
@@ -30,34 +30,34 @@
   --orchid: #7E22CE;
   --gold: #B45309;
   --gold-bright: #D97706;
-  --emerald: #0F766E;
-  --mint: #0F766E;
+  --emerald: #059669;
+  --mint: #059669;
   --teal: #0F766E;
   --aqua: #0F766E;
   --accent: #BE123C;
 
-  /* Whisper-Quiet 1px Architectural Hairlines (Zero Double-Frame Clutter) */
-  --rule: rgba(20, 19, 26, 0.10);
-  --rule-ruby: rgba(190, 18, 60, 0.24);
-  --rule-soft: rgba(20, 19, 26, 0.06);
-  --rule-velvet: rgba(255, 255, 255, 0.09);
+  /* Whisper-Quiet 1px Architectural Hairlines */
+  --rule: rgba(9, 9, 11, 0.09);
+  --rule-ruby: rgba(190, 18, 60, 0.22);
+  --rule-soft: rgba(9, 9, 11, 0.05);
+  --rule-velvet: rgba(255, 255, 255, 0.08);
 
   /* Dynamic Aura Accent */
-  --aura-tint: rgba(225, 29, 72, 0.08);
-  --aura-border: rgba(225, 29, 72, 0.32);
+  --aura-tint: rgba(225, 29, 72, 0.07);
+  --aura-border: rgba(225, 29, 72, 0.28);
 
-  /* Swiss / IBM Carbon Typography Stack (Zero External CDNs) */
-  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  /* Modern Unified Sans & Mono Stack (Zero External CDNs, Zero Jarring Serif Mixing) */
+  --font-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
 
-  /* Architectural Radius Scale (Zero 999px Bubble-Gum Pills) */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-pill: 6px;
-  --shadow-folio: 0 1px 3px rgba(15, 14, 20, 0.06), 0 8px 24px rgba(15, 14, 20, 0.04);
-  --shadow-velvet: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.32);
+  /* Modern Radius Scale */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 8px;
+  --shadow-folio: 0 1px 2px rgba(9, 9, 11, 0.05), 0 12px 32px -12px rgba(9, 9, 11, 0.08);
+  --shadow-velvet: 0 1px 2px rgba(0, 0, 0, 0.45), 0 16px 40px -16px rgba(0, 0, 0, 0.55);
   --max-w: 1240px;
 
   /* Sub-page Compatibility Tokens */
@@ -67,49 +67,49 @@
   --ruby-border: var(--rule-ruby);
   --ink-dark: var(--ink);
   --ink-dark-muted: var(--ink-muted);
-  --bg-void: #0B0B0F;
-  --surface: rgba(20, 19, 26, 0.03);
-  --surface-strong: rgba(20, 19, 26, 0.06);
+  --bg-void: #09090B;
+  --surface: rgba(9, 9, 11, 0.03);
+  --surface-strong: rgba(9, 9, 11, 0.06);
   --border: var(--rule);
-  --border-strong: rgba(20, 19, 26, 0.18);
+  --border-strong: rgba(9, 9, 11, 0.16);
 }
 
-/* Default Nocturnal Theme: IBM Carbon Gray-100 Warm Obsidian + Restrained Ruby/Teal */
+/* Default Nocturnal Theme: Neutral Obsidian (#09090B -> #121217) */
 body[data-theme="nocturnal"] {
-  --bg-page: #0B0B0F;
-  --bg-page-alt: #111117;
-  --bg-card: #15151D;
-  --bg-card-elev: #1C1C26;
-  --ink: #F3F2F6;
-  --ink-soft: #B5B1BF;
-  --ink-muted: #868193;
+  --bg-page: #09090B;
+  --bg-page-alt: #0D0D11;
+  --bg-card: #121217;
+  --bg-card-elev: #1A1A22;
+  --ink: #FAFAFA;
+  --ink-soft: #A1A1AA;
+  --ink-muted: #71717A;
   --ruby: #FB7185;
-  --ruby-bright: #F43F5E;
+  --ruby-bright: #E11D48;
   --vermilion: #E11D48;
   --rose: #FDA4AF;
-  --orchid: #D8B4FE;
+  --orchid: #C084FC;
   --gold: #FBBF24;
   --gold-bright: #FCD34D;
   --teal: #2DD4BF;
   --emerald: #34D399;
-  --accent: #F43F5E;
+  --accent: #E11D48;
   --rule: rgba(255, 255, 255, 0.08);
-  --rule-ruby: rgba(244, 63, 94, 0.28);
+  --rule-ruby: rgba(255, 255, 255, 0.14);
   --rule-soft: rgba(255, 255, 255, 0.05);
-  --shadow-folio: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 32px rgba(0, 0, 0, 0.28);
+  --shadow-folio: 0 16px 40px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
-  /* Sub-page Compatibility Tokens (Nocturnal Carbon Overrides) */
+  /* Sub-page Compatibility Tokens (Nocturnal Obsidian Overrides) */
   --ivory-border: var(--rule);
   --ivory-card: var(--bg-card);
   --ivory-bg: var(--bg-page-alt);
   --ruby-border: var(--rule-ruby);
   --ink-dark: var(--ink);
   --ink-dark-muted: var(--ink-muted);
-  --bg-void: #08080B;
-  --surface: rgba(255, 255, 255, 0.03);
-  --surface-strong: rgba(255, 255, 255, 0.06);
+  --bg-void: #070709;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-strong: rgba(255, 255, 255, 0.07);
   --border: var(--rule);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.14);
 }
 
 /* Interactive Palette Swatches */

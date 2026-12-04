@@ -5,13 +5,13 @@
    ========================================================================== */
 
 :root {
-  --zr-bg: #0B0B0F;
-  --zr-bg-alt: #111117;
-  --zr-card: #15151D;
-  --zr-panel: #1B1B25;
-  --zr-ink: #F3F2F6;
-  --zr-ink-soft: #B5B1BF;
-  --zr-muted: #868193;
+  --zr-bg: #09090B;
+  --zr-bg-alt: #0D0D11;
+  --zr-card: #121217;
+  --zr-panel: #1A1A22;
+  --zr-ink: #FAFAFA;
+  --zr-ink-soft: #A1A1AA;
+  --zr-muted: #71717A;
   --zr-accent: #E11D48;
   --zr-accent-text: #FB7185;
   --zr-accent-2: #14B8A6;
@@ -21,8 +21,8 @@
   --zr-rule-hover: rgba(255, 255, 255, 0.16);
   --zr-code-bg: rgba(255, 255, 255, 0.04);
   --zr-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --zr-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --zr-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+  --zr-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --zr-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
 }
 
 body.zr-body[data-room-mood="ocean"] {
@@ -56,21 +56,21 @@ body.zr-body[data-room-mood="starlight"] {
 
 body.zr-body[data-theme="vellum"],
 body.zr-body[data-room-mood="vellum"] {
-  --zr-bg: #F7F6F3;
-  --zr-bg-alt: #EFECE6;
+  --zr-bg: #FAFAFA;
+  --zr-bg-alt: #F4F4F5;
   --zr-card: #FFFFFF;
-  --zr-panel: #F4F2ED;
-  --zr-ink: #141318;
-  --zr-ink-soft: #45424F;
-  --zr-muted: #686374;
+  --zr-panel: #F4F4F6;
+  --zr-ink: #09090B;
+  --zr-ink-soft: #52525B;
+  --zr-muted: #71717A;
   --zr-accent: #BE123C;
   --zr-accent-text: #BE123C;
   --zr-accent-2: #0F766E;
   --zr-accent-2-text: #0F766E;
   --zr-gold: #92400E;
-  --zr-rule: rgba(20, 19, 26, 0.10);
-  --zr-rule-hover: rgba(20, 19, 26, 0.20);
-  --zr-code-bg: rgba(20, 19, 26, 0.04);
+  --zr-rule: rgba(9, 9, 11, 0.09);
+  --zr-rule-hover: rgba(9, 9, 11, 0.18);
+  --zr-code-bg: rgba(9, 9, 11, 0.04);
 }
 
 body.zr-body {
@@ -175,15 +175,17 @@ body.zr-body[data-theme="vellum"] .zr-hero {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
 }
 
 .zr-hero-fig img {
   display: block;
-  width: 100%;
+  width: min(380px, 100%);
   height: auto;
-  border-radius: 8px;
+  border-radius: 14px;
   border: 1px solid var(--zr-rule-hover);
+  box-shadow: 0 28px 72px -18px rgba(0, 0, 0, 0.78);
 }
 
 .zr-hero-fig figcaption {
@@ -814,41 +816,56 @@ body.zr-body[data-theme="vellum"] .zr-hero {
   gap: 10px;
 }
 
-/* Architectural 6px Buttons */
+/* Luminous Primary & Subtle Ghost Buttons */
 .zr-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 42px;
   min-width: 44px;
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
   border: 1px solid var(--zr-rule-hover);
-  background: var(--zr-card);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--zr-ink);
   font-family: var(--zr-sans);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 550;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+body.zr-body[data-theme="vellum"] .zr-btn,
+body.zr-body[data-room-mood="vellum"] .zr-btn {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.15);
 }
 
 .zr-btn:hover {
   background: var(--zr-panel);
-  border-color: var(--zr-muted);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
 }
 
 .zr-btn-ruby {
-  background: var(--zr-accent);
-  border-color: var(--zr-accent);
-  color: #FFFFFF;
+  background: #FAFAFA;
+  border-color: #FAFAFA;
+  color: #09090B;
+  font-weight: 600;
 }
 
 .zr-btn-ruby:hover {
-  background: #BE123C;
-  border-color: #BE123C;
-  color: #FFFFFF;
+  background: #E4E4E7;
+  border-color: #E4E4E7;
+  color: #09090B;
+}
+
+body.zr-body[data-theme="vellum"] .zr-btn-ruby,
+body.zr-body[data-room-mood="vellum"] .zr-btn-ruby {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAFAFA;
 }
 
 .zr-btn-teal {

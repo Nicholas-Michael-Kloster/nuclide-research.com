@@ -5,13 +5,13 @@
    ========================================================================== */
 
 :root {
-  --fr-bg: #0B0B0F;
-  --fr-bg-alt: #111117;
-  --fr-card: #15151D;
-  --fr-panel: #1B1B25;
-  --fr-ink: #F3F2F6;
-  --fr-soft: #B5B1BF;
-  --fr-muted: #868193;
+  --fr-bg: #09090B;
+  --fr-bg-alt: #0D0D11;
+  --fr-card: #121217;
+  --fr-panel: #1A1A22;
+  --fr-ink: #FAFAFA;
+  --fr-soft: #A1A1AA;
+  --fr-muted: #71717A;
   --fr-ruby: #E11D48;
   --fr-ruby-text: #FB7185;
   --fr-teal: #14B8A6;
@@ -21,26 +21,26 @@
   --fr-rule: rgba(255, 255, 255, 0.08);
   --fr-rule-hover: rgba(255, 255, 255, 0.16);
   --fr-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --fr-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --fr-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+  --fr-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fr-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
 }
 
 body.fr-body[data-theme="vellum"] {
-  --fr-bg: #F7F6F3;
-  --fr-bg-alt: #EFECE6;
+  --fr-bg: #FAFAFA;
+  --fr-bg-alt: #F4F4F5;
   --fr-card: #FFFFFF;
-  --fr-panel: #F4F2ED;
-  --fr-ink: #141318;
-  --fr-soft: #45424F;
-  --fr-muted: #686374;
+  --fr-panel: #F4F4F6;
+  --fr-ink: #09090B;
+  --fr-soft: #52525B;
+  --fr-muted: #71717A;
   --fr-ruby: #BE123C;
   --fr-ruby-text: #BE123C;
   --fr-teal: #0F766E;
   --fr-teal-text: #0F766E;
   --fr-gold: #B45309;
   --fr-mint: #047857;
-  --fr-rule: rgba(20, 19, 26, 0.10);
-  --fr-rule-hover: rgba(20, 19, 26, 0.20);
+  --fr-rule: rgba(9, 9, 11, 0.09);
+  --fr-rule-hover: rgba(9, 9, 11, 0.18);
 }
 
 body.fr-body {
@@ -159,41 +159,53 @@ body.fr-body[data-theme="vellum"] .fr-hero {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 42px;
   min-width: 44px;
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
   border: 1px solid var(--fr-rule-hover);
-  background: var(--fr-card);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--fr-ink);
   font-family: var(--fr-sans);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 550;
   text-decoration: none;
   cursor: pointer;
 }
 
+body.fr-body[data-theme="vellum"] .fr-btn {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.15);
+}
+
 .fr-btn:hover {
   background: var(--fr-panel);
-  border-color: var(--fr-muted);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .fr-btn-ruby {
-  background: var(--fr-ruby);
-  border-color: var(--fr-ruby);
-  color: #FFFFFF;
+  background: #FAFAFA;
+  border-color: #FAFAFA;
+  color: #09090B;
+  font-weight: 600;
 }
 
 .fr-btn-ruby:hover {
-  background: #BE123C;
-  border-color: #BE123C;
-  color: #FFFFFF;
+  background: #E4E4E7;
+  border-color: #E4E4E7;
+  color: #09090B;
+}
+
+body.fr-body[data-theme="vellum"] .fr-btn-ruby {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAFAFA;
 }
 
 .fr-btn-teal {
-  background: rgba(20, 184, 166, 0.14);
-  border-color: rgba(45, 212, 191, 0.36);
-  color: var(--fr-teal-text);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--fr-rule-hover);
+  color: var(--fr-ink);
 }
 
 .fr-section {

@@ -97,47 +97,56 @@
   color: var(--ink-muted);
 }
 
-/* Sections & Asymmetric Split Headers - Editorial Journal Paper Surface */
+/* Sections & Asymmetric Split Headers - Neutral Obsidian (Nocturnal) & Clean Daylight (Vellum) */
 .rr-hero {
-  background: #0D0F15;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-page, #09090B);
+  border-bottom: 1px solid var(--rule, rgba(255, 255, 255, 0.08));
 }
 
 body[data-theme="vellum"] .rr-hero {
-  background: #FAF9F5;
-  border-bottom-color: rgba(20, 19, 26, 0.10);
+  background: #FAFAFA;
+  border-bottom-color: rgba(9, 9, 11, 0.09);
 }
 
 .rr-section {
-  --bg-card: #FFFFFF;
-  --bg-page-alt: #F4F3EE;
-  --ink: #141318;
-  --ink-soft: #3B3846;
-  --ink-muted: #656072;
-  --ruby: #BE123C;
-  --teal: #0F766E;
-  --emerald: #047857;
-  --rule: rgba(20, 19, 26, 0.10);
-  --border-strong: rgba(20, 19, 26, 0.20);
-  --surface-strong: rgba(20, 19, 26, 0.04);
-  padding: 72px 0;
+  padding: 76px 0;
   border-top: 1px solid var(--rule);
-  background: #FFFFFF;
+  background: var(--bg-page);
   color: var(--ink);
 }
 
 .rr-section-alt {
-  background: #F4F3EE;
+  background: var(--bg-page-alt);
 }
 
-.rr-section .btn-folio {
+body[data-theme="vellum"] .rr-section {
+  --bg-card: #FFFFFF;
+  --bg-page-alt: #F4F4F5;
+  --ink: #09090B;
+  --ink-soft: #52525B;
+  --ink-muted: #71717A;
+  --ruby: #BE123C;
+  --teal: #0F766E;
+  --emerald: #047857;
+  --rule: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.16);
+  --surface-strong: rgba(9, 9, 11, 0.04);
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+body[data-theme="vellum"] .rr-section-alt {
+  background: #F4F4F5;
+}
+
+body[data-theme="vellum"] .rr-section .btn-folio {
   background: #FFFFFF !important;
-  border: 1px solid rgba(20, 19, 26, 0.18) !important;
-  color: #141318 !important;
+  border: 1px solid rgba(9, 9, 11, 0.16) !important;
+  color: #09090B !important;
 }
 
-.rr-section .btn-folio:hover {
-  background: #F0EEE8 !important;
+body[data-theme="vellum"] .rr-section .btn-folio:hover {
+  background: #F4F4F5 !important;
 }
 
 .rr-sec-head {

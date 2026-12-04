@@ -24,20 +24,20 @@
 }
 
 body[data-theme="nocturnal"] {
-  --pt-vellum: #0B0B0F;
-  --pt-vellum-alt: #111117;
-  --pt-card: #15151D;
-  --pt-ink: #F3F2F6;
-  --pt-ink-soft: #B5B1BF;
-  --pt-ink-muted: #868193;
+  --pt-vellum: #09090B;
+  --pt-vellum-alt: #0D0D11;
+  --pt-card: #121217;
+  --pt-ink: #FAFAFA;
+  --pt-ink-soft: #A1A1AA;
+  --pt-ink-muted: #71717A;
   --pt-ruby: #FB7185;
   --pt-vermilion: #E11D48;
-  --pt-gold: rgba(255, 255, 255, 0.12);
+  --pt-gold: rgba(255, 255, 255, 0.14);
   --pt-teal: #2DD4BF;
   --pt-emerald: #34D399;
   --pt-rule: rgba(255, 255, 255, 0.08);
-  --pt-code-bg: #0B0B0F;
-  --pt-code-ink: #F3F2F6;
+  --pt-code-bg: #070709;
+  --pt-code-ink: #FAFAFA;
   --pt-focus: #FB7185;
 }
 
@@ -106,14 +106,15 @@ body[data-theme="nocturnal"] {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-  gap: 32px;
+  gap: 40px;
   align-items: center;
-  background: var(--pt-card);
-  border: 1px solid var(--pt-rule);
-  box-shadow: none;
-  border-radius: 8px;
-  padding: 36px 32px;
-  margin-bottom: 28px;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--pt-rule) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 28px 0 44px;
+  margin-bottom: 36px;
 }
 
 .pt-kicker {
@@ -158,31 +159,45 @@ body[data-theme="nocturnal"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 42px;
   min-width: 44px;
-  padding: 9px 16px;
-  border-radius: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 550;
   text-decoration: none;
   border: 1px solid var(--pt-gold);
-  background: var(--pt-vellum-alt);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--pt-ink);
   cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 
+body[data-theme="vellum"] .pt-btn {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.15);
+}
+
 .pt-btn:hover,
 .pt-btn:focus-visible {
-  border-color: var(--pt-ruby);
+  border-color: rgba(255, 255, 255, 0.28);
   color: var(--pt-ink);
 }
 
 .pt-btn-primary,
 body[data-theme="nocturnal"] .pt-btn-primary {
-  background: #E11D48;
-  border-color: #E11D48;
+  background: #FAFAFA;
+  border-color: #FAFAFA;
+  color: #09090B;
+  font-weight: 600;
+}
+
+body[data-theme="vellum"] .pt-btn-primary {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAFAFA;
+}
   color: #FFFFFF;
   font-weight: 600;
 }

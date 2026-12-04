@@ -5,13 +5,13 @@
    ========================================================================== */
 
 :root {
-  --fg-bg: #0B0B0F;
-  --fg-bg-alt: #111117;
-  --fg-card: #15151D;
-  --fg-panel: #1B1B25;
-  --fg-ink: #F3F2F6;
-  --fg-soft: #B5B1BF;
-  --fg-muted: #868193;
+  --fg-bg: #09090B;
+  --fg-bg-alt: #0D0D11;
+  --fg-card: #121217;
+  --fg-panel: #1A1A22;
+  --fg-ink: #FAFAFA;
+  --fg-soft: #A1A1AA;
+  --fg-muted: #71717A;
   --fg-ruby: #E11D48;
   --fg-ruby-text: #FB7185;
   --fg-teal: #14B8A6;
@@ -21,26 +21,26 @@
   --fg-rule: rgba(255, 255, 255, 0.08);
   --fg-rule-hover: rgba(255, 255, 255, 0.16);
   --fg-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --fg-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --fg-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+  --fg-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fg-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
 }
 
 body.fg-body[data-theme="vellum"] {
-  --fg-bg: #F7F6F3;
-  --fg-bg-alt: #EFECE6;
+  --fg-bg: #FAFAFA;
+  --fg-bg-alt: #F4F4F5;
   --fg-card: #FFFFFF;
-  --fg-panel: #F4F2ED;
-  --fg-ink: #141318;
-  --fg-soft: #45424F;
-  --fg-muted: #686374;
+  --fg-panel: #F4F4F6;
+  --fg-ink: #09090B;
+  --fg-soft: #52525B;
+  --fg-muted: #71717A;
   --fg-ruby: #BE123C;
   --fg-ruby-text: #BE123C;
   --fg-teal: #0F766E;
   --fg-teal-text: #0F766E;
   --fg-mint: #047857;
   --fg-gold: #B45309;
-  --fg-rule: rgba(20, 19, 26, 0.10);
-  --fg-rule-hover: rgba(20, 19, 26, 0.20);
+  --fg-rule: rgba(9, 9, 11, 0.09);
+  --fg-rule-hover: rgba(9, 9, 11, 0.18);
 }
 
 body.fg-body {
@@ -151,41 +151,53 @@ body.fg-body[data-theme="vellum"] .fg-hero {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 42px;
   min-width: 44px;
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
   border: 1px solid var(--fg-rule-hover);
-  background: var(--fg-card);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--fg-ink);
   font-family: var(--fg-sans);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 550;
   text-decoration: none;
   cursor: pointer;
 }
 
+body.fg-body[data-theme="vellum"] .fg-btn {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.15);
+}
+
 .fg-btn:hover {
   background: var(--fg-panel);
-  border-color: var(--fg-muted);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .fg-btn-ruby {
-  background: var(--fg-ruby);
-  border-color: var(--fg-ruby);
-  color: #FFFFFF;
+  background: #FAFAFA;
+  border-color: #FAFAFA;
+  color: #09090B;
+  font-weight: 600;
 }
 
 .fg-btn-ruby:hover {
-  background: #BE123C;
-  border-color: #BE123C;
-  color: #FFFFFF;
+  background: #E4E4E7;
+  border-color: #E4E4E7;
+  color: #09090B;
+}
+
+body.fg-body[data-theme="vellum"] .fg-btn-ruby {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAFAFA;
 }
 
 .fg-btn-teal {
-  background: rgba(20, 184, 166, 0.14);
-  border-color: rgba(45, 212, 191, 0.36);
-  color: var(--fg-teal-text);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--fg-rule-hover);
+  color: var(--fg-ink);
 }
 
 .fg-section {

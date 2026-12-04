@@ -758,26 +758,42 @@ body[data-theme="vellum"] .ns-dir-badge {
   pointer-events: none !important;
 }
 
-/* Clean IBM Breadcrumb & Jump Masthead across all subpages */
+/* Clean Minimal Breadcrumb Across Subpages (Eliminates Secondary Pill Bars & Duplicate Titles) */
 .folio-subhead,
 .folio-subhead.folio-corners,
 .sisters-subhead {
   position: relative;
-  margin: 16px auto 24px !important;
-  padding: 14px 0 !important;
+  margin: 18px auto 0 !important;
+  padding: 6px 0 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
   border: none !important;
-  border-bottom: 1px solid var(--rule, rgba(255, 255, 255, 0.08)) !important;
   box-shadow: none !important;
 }
 
+.folio-subhead > .container,
 .folio-subhead-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 20px;
+  gap: 8px 16px;
+}
+
+/* Remove stacked secondary button bars and duplicate headings inside .folio-subhead */
+.folio-subhead-actions,
+.folio-subhead .bar-links,
+.folio-subhead .subhead-title,
+.folio-subhead .subhead-kicker,
+.folio-subhead .subhead-heading,
+.folio-subhead .kicker,
+.folio-subhead .eyebrow,
+.folio-subhead h2,
+.folio-subhead h3,
+.folio-subhead strong,
+.folio-subhead p:not(.folio-breadcrumb),
+.dmanus-subnav {
+  display: none !important;
 }
 
 .folio-breadcrumb {
@@ -787,74 +803,43 @@ body[data-theme="vellum"] .ns-dir-badge {
   gap: 6px 8px;
   margin: 0;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--ink-muted, #868193);
+  color: var(--ink-muted, #71717A);
 }
 
 .folio-breadcrumb a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  color: var(--ink-soft, #B5B1BF);
+  min-height: 28px;
+  color: var(--ink-muted, #71717A);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .folio-breadcrumb a:hover {
-  color: var(--ink, #F3F2F6);
+  color: var(--ink, #FAFAFA);
 }
 
-.folio-breadcrumb [aria-current="page"] {
-  color: var(--ink, #F3F2F6);
+.folio-breadcrumb [aria-current="page"],
+.folio-breadcrumb span:last-child {
+  color: var(--ink-soft, #A1A1AA);
   font-weight: 600;
 }
 
-.folio-subhead-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.folio-subhead-actions a,
-.folio-subhead-actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  min-width: 44px;
-  padding: 6px 12px;
-  border-radius: 6px !important;
-  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14)) !important;
-  background: var(--surface, rgba(255, 255, 255, 0.03)) !important;
-  color: var(--ink-soft, #B5B1BF) !important;
-  font-family: inherit;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: none !important;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.folio-subhead-actions a:hover,
-.folio-subhead-actions button:hover {
-  border-color: var(--ink-muted, #868193) !important;
-  color: var(--ink, #F3F2F6) !important;
-  background: var(--surface-strong, rgba(255, 255, 255, 0.07)) !important;
-}
-
-/* Strip double-gold picture frames, maroon hero washes & neon glow boxes across all 22 pages */
+/* Neutral Obsidian & Daylight Vellum Section Backgrounds Across All 22 Pages */
 .folio-subhero,
 .folio-hero,
 .hero-band,
 .hero-folio,
 .mz-hero,
 .section-velvet,
-.section-obsidian {
-  background: var(--bg-alt, #111117) !important;
+.section-obsidian,
+.section-ruby-band {
+  background: var(--bg-page, #09090B) !important;
+  background-image: none !important;
   border-top: 0 !important;
   border-left: 0 !important;
   border-right: 0 !important;
@@ -868,17 +853,40 @@ body[data-theme="vellum"] .hero-band,
 body[data-theme="vellum"] .hero-folio,
 body[data-theme="vellum"] .mz-hero,
 body[data-theme="vellum"] .section-velvet,
-body[data-theme="vellum"] .section-obsidian {
-  background: #EFECE6 !important;
-  border-bottom-color: rgba(20, 19, 26, 0.09) !important;
-  color: #141318 !important;
+body[data-theme="vellum"] .section-obsidian,
+body[data-theme="vellum"] .section-ruby-band {
+  background: #FAFAFA !important;
+  background-image: none !important;
+  border-bottom-color: rgba(9, 9, 11, 0.09) !important;
+  color: #09090B !important;
+}
+
+/* Open-Canvas Subpage Hero Wrappers (Eliminate Boxed-In Hero Plates) */
+.folio-subhero .folio-plate,
+.folio-hero .folio-plate,
+.pf-hero-plate,
+.sisters-hero-frame,
+.research-hero-frame,
+.sy-hero,
+.sy-hero.folio-plate,
+.sy-hero-plate,
+.pt-hero-plate {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.sy-hero .kicker,
+.sy-hero .pill {
+  border: 0 !important;
+  background: transparent !important;
+  padding-left: 0 !important;
 }
 
 .folio-plate,
 .folio-floral-frame,
-.sisters-hero-frame,
-.research-hero-frame,
-.pf-hero-plate,
 .ab-hero-frame,
 .ablation-gold-bezel,
 .triptych-wing,
@@ -921,9 +929,9 @@ body[data-theme="vellum"] .section-obsidian {
 .atelier-hero {
   border-width: 1px !important;
   border-style: solid !important;
-  border-color: var(--rule, rgba(255, 255, 255, 0.09)) !important;
-  box-shadow: none !important;
-  border-radius: 8px !important;
+  border-color: var(--rule, rgba(255, 255, 255, 0.08)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  border-radius: 12px !important;
 }
 
 body[data-theme="nocturnal"] .velvet-plate,
@@ -941,7 +949,7 @@ body[data-theme="nocturnal"] .ablation-gold-bezel,
 body[data-theme="nocturnal"] .hero-wing-card,
 body[data-theme="nocturnal"] .hero-header-grid,
 body[data-theme="nocturnal"] .atelier-hero {
-  background: var(--bg-card, #15151D) !important;
+  background: var(--bg-card, #121217) !important;
 }
 
 body[data-theme="vellum"] .hero-portrait-stage,
@@ -970,9 +978,14 @@ body[data-theme="vellum"] .vault-check-list code {
   color: #0F766E !important;
 }
 
-/* Eliminate traffic-light Red+Teal+Mustard button clashes & oval pills globally */
+/* Unified Luminous Primary CTAs & Subtle Ghost Controls Across All 22 Pages */
 .btn,
 .zc-btn,
+.zr-btn,
+.nr-btn,
+.fg-btn,
+.fr-btn,
+.rs-btn,
 .pill,
 .chip-btn,
 .filter-btn,
@@ -980,8 +993,62 @@ body[data-theme="vellum"] .vault-check-list code {
 .mz-util-link,
 .acquire-pill,
 .atelier-btn {
-  border-radius: 6px !important;
+  border-radius: 8px !important;
   box-shadow: none !important;
+  font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+}
+
+body[data-theme="nocturnal"] .btn-ruby,
+body[data-theme="nocturnal"] .zc-btn-primary,
+body[data-theme="nocturnal"] .zr-btn-primary,
+body[data-theme="nocturnal"] .nr-btn-primary,
+body[data-theme="nocturnal"] .fg-btn-primary,
+body[data-theme="nocturnal"] .fr-btn-primary,
+body[data-theme="nocturnal"] .rs-btn-primary,
+body[data-theme="nocturnal"] .mz-btn-primary,
+body[data-theme="nocturnal"] .dm-btn-primary,
+body[data-theme="nocturnal"] .atelier-btn-primary,
+body[data-theme="nocturnal"] .cp-btn-primary,
+body[data-theme="nocturnal"] .mp-btn-primary {
+  background: #FAFAFA !important;
+  border-color: #FAFAFA !important;
+  color: #09090B !important;
+  font-weight: 600 !important;
+}
+
+body[data-theme="nocturnal"] .btn-ruby:hover,
+body[data-theme="nocturnal"] .zc-btn-primary:hover,
+body[data-theme="nocturnal"] .zr-btn-primary:hover,
+body[data-theme="nocturnal"] .nr-btn-primary:hover,
+body[data-theme="nocturnal"] .fg-btn-primary:hover,
+body[data-theme="nocturnal"] .fr-btn-primary:hover,
+body[data-theme="nocturnal"] .rs-btn-primary:hover,
+body[data-theme="nocturnal"] .mz-btn-primary:hover,
+body[data-theme="nocturnal"] .dm-btn-primary:hover,
+body[data-theme="nocturnal"] .atelier-btn-primary:hover,
+body[data-theme="nocturnal"] .cp-btn-primary:hover,
+body[data-theme="nocturnal"] .mp-btn-primary:hover {
+  background: #E4E4E7 !important;
+  border-color: #E4E4E7 !important;
+  color: #09090B !important;
+}
+
+body[data-theme="vellum"] .btn-ruby,
+body[data-theme="vellum"] .zc-btn-primary,
+body[data-theme="vellum"] .zr-btn-primary,
+body[data-theme="vellum"] .nr-btn-primary,
+body[data-theme="vellum"] .fg-btn-primary,
+body[data-theme="vellum"] .fr-btn-primary,
+body[data-theme="vellum"] .rs-btn-primary,
+body[data-theme="vellum"] .mz-btn-primary,
+body[data-theme="vellum"] .dm-btn-primary,
+body[data-theme="vellum"] .atelier-btn-primary,
+body[data-theme="vellum"] .cp-btn-primary,
+body[data-theme="vellum"] .mp-btn-primary {
+  background: #09090B !important;
+  border-color: #09090B !important;
+  color: #FAFAFA !important;
+  font-weight: 600 !important;
 }
 
 .btn-gold,
@@ -990,10 +1057,11 @@ body[data-theme="vellum"] .vault-check-list code {
 .btn-teal,
 .btn-teal-folio,
 .zc-btn-teal,
+.btn-folio,
 .chime-chip {
   background: var(--surface, rgba(255, 255, 255, 0.04)) !important;
   border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14)) !important;
-  color: var(--ink, #F3F2F6) !important;
+  color: var(--ink, #FAFAFA) !important;
 }
 
 body[data-theme="vellum"] .btn-gold,
@@ -1002,19 +1070,21 @@ body[data-theme="vellum"] .zc-btn-gold,
 body[data-theme="vellum"] .btn-teal,
 body[data-theme="vellum"] .btn-teal-folio,
 body[data-theme="vellum"] .zc-btn-teal,
+body[data-theme="vellum"] .btn-folio,
 body[data-theme="vellum"] .chime-chip {
   background: #FFFFFF !important;
-  border-color: rgba(20, 19, 26, 0.16) !important;
-  color: #141318 !important;
+  border-color: rgba(9, 9, 11, 0.15) !important;
+  color: #09090B !important;
 }
 
 .btn-gold:hover,
 .btn-gold-velvet:hover,
 .zc-btn-gold:hover,
 .btn-teal:hover,
-.zc-btn-teal:hover {
+.zc-btn-teal:hover,
+.btn-folio:hover {
   background: var(--surface-strong, rgba(255, 255, 255, 0.08)) !important;
-  border-color: var(--ink-muted, #868193) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
 }
 
 /* Hide fake Mac window dots, Victorian fleurons & duplicate subpage theme/menu chrome */
@@ -1080,21 +1150,25 @@ h4,
 .chapter-head h2,
 .section-head h2 {
   font-weight: 700 !important;
-  letter-spacing: -0.028em !important;
-  line-height: 1.1 !important;
+  letter-spacing: -0.032em !important;
+  line-height: 1.08 !important;
 }
 
-.chapter-head {
+.chapter-head,
+.section-head {
   text-align: left !important;
   max-width: none !important;
-  margin-bottom: 28px !important;
+  margin-bottom: 32px !important;
   padding-bottom: 16px !important;
   border-bottom: 1px solid var(--rule, rgba(255, 255, 255, 0.08)) !important;
+  background: transparent !important;
 }
 
-.chapter-head p {
+.chapter-head p,
+.section-head p {
   margin-left: 0 !important;
   margin-right: 0 !important;
+  max-width: 66ch;
 }
 
 .site-footer .footer-links a {

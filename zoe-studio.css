@@ -288,15 +288,15 @@ body[data-theme="vellum"].zs-home-body .btn-teal-folio {
 .zs-hero {
   position: relative;
   overflow: hidden;
-  padding: 76px 0 92px;
+  padding: 28px 0 80px;
   background:
-    radial-gradient(ellipse 68% 44% at 50% -6%, rgba(225, 29, 72, 0.14), transparent 68%),
+    radial-gradient(ellipse 64% 48% at 50% 24%, rgba(225, 29, 72, 0.13), transparent 70%),
     var(--zs-bg);
 }
 
 body[data-theme="vellum"] .zs-hero {
   background:
-    radial-gradient(ellipse 68% 44% at 50% -6%, rgba(190, 18, 60, 0.06), transparent 68%),
+    radial-gradient(ellipse 64% 48% at 50% 24%, rgba(190, 18, 60, 0.06), transparent 70%),
     var(--zs-bg);
 }
 
@@ -314,12 +314,12 @@ body[data-theme="vellum"] .zs-hero {
   position: relative;
   z-index: 1;
   max-width: 820px;
-  margin: 0 auto 52px;
+  margin: 0 auto 34px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 22px;
+  gap: 14px;
 }
 
 .zs-announce-pill {
@@ -365,10 +365,10 @@ body[data-theme="vellum"] .zs-announce-pill {
 .zs-hero-title {
   margin: 0;
   font-family: var(--zs-sans);
-  font-size: clamp(2.65rem, 5.4vw, 4.35rem);
+  font-size: clamp(2.15rem, 3.85vw, 3.2rem);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.042em;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
   color: var(--zs-ink);
 }
 
@@ -502,40 +502,114 @@ body[data-theme="vellum"] .zs-aura-dot.is-active::after {
   box-shadow: 0 0 0 2px var(--zs-surface), 0 0 0 3.5px rgba(9, 9, 11, 0.35);
 }
 
-.zs-showcase-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
-  align-items: stretch;
+/* Large Centered Official Painting of Zoe Ruth Kloster */
+.zs-portrait-centerpiece {
+  margin: 2px auto 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
+.zs-portrait-mat {
+  width: min(370px, 84vw);
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--zs-surface);
+  border: 1px solid var(--zs-rule-strong);
+  box-shadow:
+    0 36px 90px -20px rgba(0, 0, 0, 0.85),
+    0 0 84px -24px rgba(225, 29, 72, 0.24),
+    var(--zs-specular);
+}
+
+body[data-theme="vellum"] .zs-portrait-mat {
+  background: #FFFFFF;
+  box-shadow:
+    0 32px 72px -20px rgba(9, 9, 11, 0.18),
+    0 0 0 1px rgba(9, 9, 11, 0.08);
+}
+
+.zs-portrait-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 680 / 820;
+  object-fit: cover;
+  border-radius: 11px;
+  border: 1px solid var(--zs-rule);
+  display: block;
+}
+
+.zs-portrait-plaque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.zs-partner-tag {
+  display: inline-block;
+  font-family: var(--zs-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--zs-ink-soft);
+}
+
+.zs-zoe-console {
+  padding: 22px 26px;
+  border-top: 1px solid var(--zs-rule);
+  background: rgba(255, 255, 255, 0.015);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+body[data-theme="vellum"] .zs-zoe-console {
+  background: rgba(9, 9, 11, 0.02);
+}
+
+.zs-console-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.zs-console-heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--zs-ink);
+}
+
+/* 4-Column Architectural Spec Bar Inside Showcase Window */
 .zs-spec-rail {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-right: 1px solid var(--zs-rule);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .zs-spec-item {
-  padding: 26px 24px;
+  padding: 24px 22px;
   border-right: 1px solid var(--zs-rule);
-  border-bottom: 1px solid var(--zs-rule);
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.zs-spec-item:nth-child(2n) {
+.zs-spec-item:last-child {
   border-right: 0;
-}
-
-.zs-spec-item:nth-child(n+3) {
-  border-bottom: 0;
 }
 
 .zs-spec-item dt {
   font-family: var(--zs-sans);
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--zs-ink);
@@ -543,72 +617,9 @@ body[data-theme="vellum"] .zs-aura-dot.is-active::after {
 
 .zs-spec-item dd {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.58;
-  color: var(--zs-ink-soft);
-}
-
-/* Right Half of Showcase Window: Zoe Ruth Kloster Partner Card */
-.zs-partner-panel {
-  padding: 26px 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-  min-width: 0;
-  background: rgba(255, 255, 255, 0.012);
-}
-
-.zs-portrait-frame {
-  margin: 0;
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  gap: 18px;
-  align-items: center;
-}
-
-.zs-portrait-img {
-  width: 84px;
-  height: 102px;
-  object-fit: cover;
-  object-position: center 14%;
-  border-radius: 10px;
-  border: 1px solid var(--zs-rule-strong);
-  display: block;
-}
-
-.zs-partner-tag {
-  display: block;
-  font-family: var(--zs-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--zs-accent-soft);
-  margin-bottom: 3px;
-}
-
-.zs-portrait-cap h2 {
-  margin: 0 0 5px;
-  font-size: 1.24rem;
-  font-weight: 650;
-  letter-spacing: -0.022em;
-  color: var(--zs-ink);
-}
-
-.zs-portrait-cap p {
-  margin: 0;
   font-size: 0.86rem;
-  line-height: 1.52;
+  line-height: 1.56;
   color: var(--zs-ink-soft);
-}
-
-.zs-zoe-console {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--zs-rule);
 }
 
 /* Sleek Segmented Control (Replaces Heavy Stacked Red Buttons) */
@@ -1597,19 +1608,25 @@ body[data-theme="vellum"].zs-home-body .mode-tab-btn.is-active {
    RESPONSIVE BREAKPOINTS (1120px / 860px / 640px | ZERO OVERFLOW)
    ========================================================================== */
 @media (max-width: 1120px) {
-  .zs-showcase-grid,
   .zs-bench-3pane,
   .zs-deck-2x2 {
     grid-template-columns: 1fr;
   }
 
-  .zs-editions-grid.zs-editions-4col {
+  .zs-spec-rail {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .zs-spec-rail {
+  .zs-spec-item:nth-child(2n) {
     border-right: 0;
+  }
+
+  .zs-spec-item:nth-child(-n+2) {
     border-bottom: 1px solid var(--zs-rule);
+  }
+
+  .zs-editions-grid.zs-editions-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .zs-bench-pane {
@@ -1653,7 +1670,6 @@ body[data-theme="vellum"].zs-home-body .mode-tab-btn.is-active {
   }
 
   .zs-spec-rail,
-  .zs-portrait-frame,
   .zs-chladni-split,
   .zs-slider-compact,
   .zs-slider-2col,
@@ -1671,9 +1687,9 @@ body[data-theme="vellum"].zs-home-body .mode-tab-btn.is-active {
     border-bottom: 0;
   }
 
-  .zs-portrait-img {
-    width: 76px;
-    height: 92px;
+  .zs-portrait-mat {
+    width: min(360px, 90vw);
+    padding: 10px;
   }
 }
 

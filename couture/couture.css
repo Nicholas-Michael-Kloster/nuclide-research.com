@@ -27,20 +27,20 @@ body[data-theme="vellum"] {
 }
 
 body[data-theme="nocturnal"] {
-  --mz-bg: #0B0B0F;
-  --mz-surface: #111117;
-  --mz-card: #15151D;
-  --mz-well: #111117;
-  --mz-ink: #F3F2F6;
-  --mz-soft: #B5B1BF;
-  --mz-muted: #868193;
+  --mz-bg: #09090B;
+  --mz-surface: #0D0D11;
+  --mz-card: #121217;
+  --mz-well: #0D0D11;
+  --mz-ink: #FAFAFA;
+  --mz-soft: #A1A1AA;
+  --mz-muted: #71717A;
   --mz-ruby: #E11D48;
   --mz-ruby-hover: #BE123C;
-  --mz-gold: #9A95A6;
+  --mz-gold: #71717A;
   --mz-teal: #2DD4BF;
   --mz-emerald: #34D399;
   --mz-rule: rgba(255, 255, 255, 0.08);
-  --mz-rule-crimson: rgba(225, 29, 72, 0.28);
+  --mz-rule-crimson: rgba(255, 255, 255, 0.14);
   --mz-shadow: none;
 }
 

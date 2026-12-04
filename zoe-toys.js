@@ -255,7 +255,7 @@
     },
     "gem-cellgemma": {
       title: "02 / GEM Shared Workspace + CellGemma + Alt+M",
-      isa: "gem state -> gem begin -> gem emit · super-re",
+      isa: "gem state -> gem begin -> gem emit · CFG min-cut",
       cmd: "ablation super-re firmware.bin --json && ablation module create mmio_chk --binary firmware.bin --register",
       disasm:
         "# Shared Ablation + GEM Workspace (Unified Memory Architecture)\n" +
@@ -272,7 +272,7 @@
         boilerplate: "Unified Memory Zero-Copy: Cairo + VDI 300-DPI vector scene",
         entry: "1. gem state (read IR)",
         guard: "2. gem begin (tx lock)",
-        branchA: "3a. CellGemma super-re",
+        branchA: "3a. CellGemma CFG min-cut",
         branchB: "3b. Alt+M FORGE module",
         sink: "4. gem emit (.gem VDI)",
         cutLabel: "ZERO SCREENSHOT SCRAPING · DETERMINISTIC VDI IR",

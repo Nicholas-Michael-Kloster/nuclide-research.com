@@ -109,8 +109,8 @@ body[data-theme="nocturnal"] .kicker-teal {
 }
 
 .lab-card {
-  border-radius: 14px;
-  padding: 1.45rem;
+  border-radius: 12px;
+  padding: 1.5rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;

@@ -265,7 +265,7 @@ test("all 22 HTML pages coordinate onto the unified navigation system with zero 
   );
 });
 
-test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTML pages enforce ?v=zoe57 (keeping 6 SRI tags bare)", () => {
+test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTML pages enforce ?v=zoe58 (keeping 6 SRI tags bare)", () => {
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const h1Match = homeHtml.match(/<h1\b[\s\S]*?<\/h1>/i);
   assert.ok(h1Match, "index.html must contain an <h1>");
@@ -305,7 +305,7 @@ test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTM
         assert.equal(url.includes("?v="), false, `SRI-pinned tag in ${rel} must remain bare without ?v=: ${url}`);
         sriAssetTagCount += 1;
       } else {
-        assert.ok(url.includes("?v=zoe57"), `${rel} non-SRI asset tag must use ?v=zoe57: ${url}`);
+        assert.ok(url.includes("?v=zoe58"), `${rel} non-SRI asset tag must use ?v=zoe58: ${url}`);
       }
     }
   }

@@ -43,28 +43,28 @@ body[data-theme="vellum"] {
 }
 
 body[data-theme="nocturnal"] {
-  --bg-page: #0B0B0F;
-  --bg-page-alt: #111117;
-  --bg-card: #15151D;
-  --bg-card-elev: #1C1C26;
-  --bg-viewport: #0B0B0F;
-  --bg-viewport-grad: radial-gradient(circle at 50% 35%, #171721 0%, #0E0E14 72%, #09090D 100%);
+  --bg-page: #09090B;
+  --bg-page-alt: #0D0D11;
+  --bg-card: #121217;
+  --bg-card-elev: #1A1A22;
+  --bg-viewport: #09090B;
+  --bg-viewport-grad: radial-gradient(circle at 50% 35%, #16161E 0%, #0C0C10 72%, #070709 100%);
 
-  --ink: #F3F2F6;
-  --ink-soft: #B5B1BF;
-  --ink-muted: #868193;
+  --ink: #FAFAFA;
+  --ink-soft: #A1A1AA;
+  --ink-muted: #71717A;
 
   --ruby: #E11D48;
   --ruby-bright: #FB7185;
-  --gold: rgba(255, 255, 255, 0.12);
+  --gold: rgba(255, 255, 255, 0.14);
   --gold-bright: #FB7185;
   --teal: #2DD4BF;
   --emerald: #34D399;
 
   --rule: rgba(255, 255, 255, 0.08);
-  --rule-ruby: rgba(225, 29, 72, 0.28);
-  --rule-soft: rgba(250, 243, 245, 0.14);
-  --shadow-folio: 0 18px 46px rgba(0, 0, 0, 0.52);
+  --rule-ruby: rgba(255, 255, 255, 0.14);
+  --rule-soft: rgba(255, 255, 255, 0.08);
+  --shadow-folio: 0 18px 46px -16px rgba(0, 0, 0, 0.55);
 }
 
 *, *::before, *::after {
@@ -320,15 +320,22 @@ body[data-theme="nocturnal"] canvas:focus-visible {
 }
 
 .atelier-nav-link-accent {
-  border-color: var(--ruby);
-  background: var(--ruby);
-  color: #FAF6F0;
+  border-color: #FAFAFA;
+  background: #FAFAFA;
+  color: #09090B;
+  font-weight: 600;
 }
 
 .atelier-nav-link-accent:hover {
-  background: var(--ruby-bright);
-  border-color: var(--ruby-bright);
-  color: #FAF6F0;
+  background: #E4E4E7;
+  border-color: #E4E4E7;
+  color: #09090B;
+}
+
+body[data-theme="vellum"] .atelier-nav-link-accent {
+  border-color: #09090B;
+  background: #09090B;
+  color: #FAFAFA;
 }
 
 .atelier-hero-actions {
@@ -348,10 +355,10 @@ body[data-theme="nocturnal"] canvas:focus-visible {
 .folio-header-card {
   position: relative;
   padding: 28px 32px;
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   background: var(--bg-card);
   border: 1px solid var(--rule);
-  box-shadow: var(--shadow-folio), inset 0 0 0 6px var(--bg-card), inset 0 0 0 7px var(--rule-soft);
+  box-shadow: var(--shadow-folio);
 }
 
 .corner-diamond {
@@ -409,9 +416,9 @@ body[data-theme="nocturnal"] canvas:focus-visible {
 .arch-caption {
   margin-top: 8px;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  color: var(--gold);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
   text-align: center;
 }
 

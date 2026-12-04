@@ -175,7 +175,7 @@
     },
     {
       "tag": "CellGemma & Alt+M Builder",
-      "title": "ablation super-re & Live AST Module Builder",
+      "title": "CellGemma CFG Min-Cut & Live AST Module Builder",
       "detail": "CellGemma CRT/libc boilerplate subtraction + CFG min-cut (ablation super-re <binary> --json) paired with AST-gated ablation module create <name> --binary <bin> --register (Alt+M).",
       "accent": "teal"
     },
@@ -2172,7 +2172,7 @@
       "commit": "65b9e0d3",
       "category": "Ablation v3.0.0",
       "title": "ABL∀TION v3.0 + GEM (Commercial & Home Tiers) + ZOE · allgems Safety Net",
-      "summary": "Single flat Commercial & Home ($365 - $8,599 / yr) license (zero free tier, zero subscriptions; one product, one default download + CLI Only) across 37+ ISAs with Unified Memory GEM Lab (gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), live AST module builder (Alt+M), BYO any-LLM routing, CLI accessibility, and ZoeSafetyNet telemetry.",
+      "summary": "Commercial, individual, and academic editions across Home ($365/yr), Essential ($1,099/yr), Expert ($4,999/yr), Ultimate ($8,599/yr), and Classroom ($0) (one product, one default download + CLI Only) spanning 37+ ISAs with Unified Memory GEM Lab (gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), live AST module builder (Alt+M), BYO any-LLM routing, CLI accessibility, and ZoeSafetyNet telemetry.",
       "url": "./ablation/index.html",
       "metrics": "135 Curated Capabilities (402 Audited) · 343 Analyzers · 620 Docs"
     },

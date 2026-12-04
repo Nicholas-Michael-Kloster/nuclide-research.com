@@ -24,62 +24,62 @@ body[data-theme="nocturnal"] :focus-visible {
 }
 
 .support-hero-inner {
-  max-width: 62ch;
-  margin-inline: auto;
-  text-align: center;
+  max-width: 68ch;
+  margin-inline: 0;
+  text-align: left;
 }
 
 .support-hero-lead {
-  margin: 0 auto;
+  margin: 0;
   max-width: 62ch;
   font-size: 1.04rem;
   line-height: 1.65;
 }
 
 .support-hero-actions {
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 /* Collaboration & Verification Filter Toolbar */
 .collab-filter-bar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 8px;
   margin-bottom: 24px;
 }
 
 .filter-chip {
-  min-height: 44px;
+  min-height: 40px;
   min-width: 44px;
-  padding: 8px 18px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--rule);
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
   background: var(--bg-card);
-  color: var(--ink);
-  font-family: var(--font-serif);
-  font-size: 0.94rem;
-  font-weight: 600;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 550;
   cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 
 .filter-chip:hover {
-  border-color: var(--ruby);
-  color: var(--ruby);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--ink);
 }
 
 .filter-chip.is-active {
-  background: var(--ruby);
-  border-color: var(--gold);
-  color: #FFFDF6;
-  box-shadow: 0 6px 18px rgba(179, 18, 55, 0.22);
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAFAFA;
+  box-shadow: none;
 }
 
 body[data-theme="nocturnal"] .filter-chip.is-active {
-  background: #B91C40;
-  border-color: var(--gold-bright);
-  color: #FFFDF6;
+  background: #FAFAFA;
+  border-color: #FAFAFA;
+  color: #09090B;
 }
 
 /* Verification & Citation Cards Grid */

@@ -1,36 +1,36 @@
 :root,
 body[data-edition="vellum"],
 body[data-theme="vellum"] {
-  --bg: #F7F6F3;
-  --surface: #EFECE6;
+  --bg: #FAFAFA;
+  --surface: #F4F4F5;
   --card: #FFFFFF;
-  --ink: #141318;
-  --muted: #5E5A6B;
-  --rule: rgba(20, 19, 26, 0.10);
-  --gold-rule: rgba(20, 19, 26, 0.10);
+  --ink: #09090B;
+  --muted: #52525B;
+  --rule: rgba(9, 9, 11, 0.09);
+  --gold-rule: rgba(9, 9, 11, 0.09);
   --accent: #BE123C;
   --accent-hover: #9F1239;
-  --gold: #5E5A6B;
+  --gold: #71717A;
   --emerald: #047857;
-  --stage-bg: #111117;
+  --stage-bg: #0D0D11;
 }
 
 body[data-edition="velvet"],
 body[data-theme="nocturnal"] {
-  --bg: #0B0B0F;
-  --surface: #111117;
-  --card: #15151D;
-  --card-elev: #1C1C26;
-  --ink: #F3F2F6;
-  --muted: #868193;
+  --bg: #09090B;
+  --surface: #0D0D11;
+  --card: #121217;
+  --card-elev: #1A1A22;
+  --ink: #FAFAFA;
+  --muted: #A1A1AA;
   --border: rgba(255, 255, 255, 0.10);
   --rule: rgba(255, 255, 255, 0.08);
   --gold-rule: rgba(255, 255, 255, 0.08);
   --accent: #E11D48;
   --accent-hover: #BE123C;
-  --gold: #9A95A6;
+  --gold: #A1A1AA;
   --emerald: #34D399;
-  --stage-bg: #0B0B0F;
+  --stage-bg: #09090B;
 }
 
 * {
@@ -257,72 +257,73 @@ code {
 
 /* --- HERO MASTHEAD --- */
 .hero-folio {
-  padding: 52px 0 48px;
-  background: var(--card);
-  border-bottom: 1px solid var(--gold-rule);
-  box-shadow: inset 0 -4px 0 0 var(--card), inset 0 -5px 0 0 var(--rule);
-  text-align: center;
+  padding: 52px 0 56px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: none;
+  text-align: left;
 }
 
 .folio-kicker {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  gap: 8px 16px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 16px;
+  color: var(--emerald);
+  margin-bottom: 14px;
 }
 
 .maison-title {
   margin: 0;
-  font-size: clamp(2.6rem, 6.2vw, 4.8rem);
-  letter-spacing: 0.18em;
-  font-weight: 400;
+  font-size: clamp(2.5rem, 4.8vw, 3.8rem);
+  letter-spacing: -0.036em;
+  font-weight: 700;
   line-height: 1.05;
 }
 
 .maison-subtitle {
-  margin: 12px auto 22px;
-  max-width: 780px;
-  font-size: clamp(1.08rem, 2vw, 1.38rem);
-  font-style: italic;
+  margin: 10px 0 18px;
+  max-width: 64ch;
+  font-size: clamp(1.04rem, 1.5vw, 1.2rem);
+  font-style: normal;
   color: var(--muted);
 }
 
 .council-strip {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .council-chip {
   padding: 5px 10px;
   border: 1px solid var(--rule);
+  border-radius: 6px;
   background: var(--card);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0.05em;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
 }
 
 .hero-statement {
-  max-width: 890px;
-  margin: 0 auto 28px;
-  font-size: 1.08rem;
-  line-height: 1.68;
-  color: var(--ink);
+  max-width: 64ch;
+  margin: 0 0 24px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--muted);
 }
 
 .hero-cta-row {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .cta-primary,
@@ -330,34 +331,48 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 20px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  text-transform: none;
   text-decoration: none;
   cursor: pointer;
-  border: 1px solid var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   transition: transform 0.15s ease, background 0.18s ease;
 }
 
 .cta-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fffaf4;
+  background: #FAFAFA;
+  border-color: #FAFAFA;
+  color: #09090B;
   font-weight: 600;
 }
 .cta-primary:hover {
-  background: var(--accent-hover);
+  background: #E4E4E7;
+}
+
+body[data-theme="vellum"] .cta-primary,
+body[data-edition="vellum"] .cta-primary {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAFAFA;
 }
 
 .cta-secondary {
-  background: var(--card);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--ink);
 }
+body[data-theme="vellum"] .cta-secondary,
+body[data-edition="vellum"] .cta-secondary {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.16);
+}
 .cta-secondary:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--ink);
 }
 
 .full-width {
@@ -521,35 +536,42 @@ code {
 
 .fruit-tab {
   text-align: left;
-  padding: 9px 11px;
+  padding: 10px 12px;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--rule);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .fruit-tab .f-name {
-  font-family: Georgia, serif;
-  font-size: 0.96rem;
-  font-weight: 700;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 .fruit-tab .f-sub {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   color: var(--muted);
 }
 
 .fruit-tab.is-active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+body[data-theme="vellum"] .fruit-tab.is-active,
+body[data-edition="vellum"] .fruit-tab.is-active {
+  background: #09090B;
+  color: #FAFAFA;
+  border-color: #09090B;
 }
 .fruit-tab.is-active .f-sub {
-  color: color-mix(in srgb, var(--bg) 78%, transparent);
+  color: var(--muted);
 }
 
 .active-fruit-header {

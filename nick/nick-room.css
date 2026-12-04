@@ -5,13 +5,13 @@
    ========================================================================== */
 
 :root {
-  --nr-bg: #080C0F;
-  --nr-bg-alt: #0D1318;
-  --nr-card: #111920;
-  --nr-panel: #16212A;
-  --nr-ink: #F1F6F8;
-  --nr-ink-soft: #AEBEC6;
-  --nr-muted: #7B8E98;
+  --nr-bg: #09090B;
+  --nr-bg-alt: #0D0D11;
+  --nr-card: #121217;
+  --nr-panel: #1A1A22;
+  --nr-ink: #FAFAFA;
+  --nr-ink-soft: #A1A1AA;
+  --nr-muted: #71717A;
   --nr-teal: #0D9488;
   --nr-teal-text: #2DD4BF;
   --nr-ruby: #E11D48;
@@ -20,43 +20,43 @@
   --nr-rule: rgba(255, 255, 255, 0.08);
   --nr-rule-hover: rgba(255, 255, 255, 0.16);
   --nr-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --nr-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --nr-mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+  --nr-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --nr-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
 }
 
 body.nr-body[data-room-mood="ruby"] {
-  --nr-bg: #0B0B0F;
-  --nr-bg-alt: #111117;
-  --nr-card: #15151D;
-  --nr-panel: #1B1B25;
-  --nr-ink: #F3F2F6;
-  --nr-ink-soft: #B5B1BF;
-  --nr-muted: #868193;
+  --nr-bg: #09090B;
+  --nr-bg-alt: #0D0D11;
+  --nr-card: #121217;
+  --nr-panel: #1A1A22;
+  --nr-ink: #FAFAFA;
+  --nr-ink-soft: #A1A1AA;
+  --nr-muted: #71717A;
 }
 
 body.nr-body[data-room-mood="starlight"] {
-  --nr-bg: #0B0D0E;
-  --nr-bg-alt: #111517;
-  --nr-card: #161B1E;
-  --nr-panel: #1D2428;
+  --nr-bg: #0B0A09;
+  --nr-bg-alt: #100E0C;
+  --nr-card: #161411;
+  --nr-panel: #1E1B17;
 }
 
 body.nr-body[data-theme="vellum"],
 body.nr-body[data-room-mood="vellum"] {
-  --nr-bg: #F6F7F7;
-  --nr-bg-alt: #ECEFEF;
+  --nr-bg: #FAFAFA;
+  --nr-bg-alt: #F4F4F5;
   --nr-card: #FFFFFF;
-  --nr-panel: #F2F5F5;
-  --nr-ink: #12171A;
-  --nr-ink-soft: #3F4B52;
-  --nr-muted: #616E76;
+  --nr-panel: #F4F4F6;
+  --nr-ink: #09090B;
+  --nr-ink-soft: #52525B;
+  --nr-muted: #71717A;
   --nr-teal: #0F766E;
   --nr-teal-text: #0F766E;
   --nr-ruby: #BE123C;
   --nr-ruby-text: #BE123C;
   --nr-gold: #B45309;
-  --nr-rule: rgba(18, 23, 26, 0.10);
-  --nr-rule-hover: rgba(18, 23, 26, 0.20);
+  --nr-rule: rgba(9, 9, 11, 0.09);
+  --nr-rule-hover: rgba(9, 9, 11, 0.18);
 }
 
 body.nr-body {
@@ -214,42 +214,55 @@ body.nr-body[data-theme="vellum"] .nr-hero {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 42px;
   min-width: 44px;
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
   border: 1px solid var(--nr-rule-hover);
-  background: var(--nr-card);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--nr-ink);
   font-family: var(--nr-sans);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 550;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+body.nr-body[data-theme="vellum"] .nr-btn,
+body.nr-body[data-room-mood="vellum"] .nr-btn {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.15);
 }
 
 .nr-btn:hover {
   background: var(--nr-panel);
-  border-color: var(--nr-muted);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
 }
 
-.nr-btn-teal {
-  background: var(--nr-teal);
-  border-color: var(--nr-teal);
-  color: #FFFFFF;
-}
-
-.nr-btn-teal:hover {
-  background: #0F766E;
-  border-color: #0F766E;
-  color: #FFFFFF;
-}
-
+.nr-btn-teal,
 .nr-btn-ruby {
-  background: var(--nr-ruby);
-  border-color: var(--nr-ruby);
-  color: #FFFFFF;
+  background: #FAFAFA;
+  border-color: #FAFAFA;
+  color: #09090B;
+  font-weight: 600;
+}
+
+.nr-btn-teal:hover,
+.nr-btn-ruby:hover {
+  background: #E4E4E7;
+  border-color: #E4E4E7;
+  color: #09090B;
+}
+
+body.nr-body[data-theme="vellum"] .nr-btn-teal,
+body.nr-body[data-theme="vellum"] .nr-btn-ruby,
+body.nr-body[data-room-mood="vellum"] .nr-btn-teal,
+body.nr-body[data-room-mood="vellum"] .nr-btn-ruby {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAFAFA;
 }
 
 .nr-btn-gold {

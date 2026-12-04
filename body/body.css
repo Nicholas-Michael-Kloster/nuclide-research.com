@@ -15,16 +15,16 @@ body[data-theme="vellum"] {
 
 body:not(.vellum),
 body[data-theme="nocturnal"] {
-  --bg: #0B0B0F;
-  --panel: rgba(17, 17, 23, 0.92);
+  --bg: #09090B;
+  --panel: rgba(14, 14, 18, 0.90);
   --border: rgba(255, 255, 255, 0.10);
   --hairline: rgba(255, 255, 255, 0.08);
-  --text: #F3F2F6;
-  --muted: #9A95A6;
+  --text: #FAFAFA;
+  --muted: #A1A1AA;
   --gold: #FB7185;
   --ruby: #E11D48;
   --btn-bg: rgba(255, 255, 255, 0.04);
-  --btn-active: rgba(225, 29, 72, 0.18);
+  --btn-active: rgba(255, 255, 255, 0.12);
 }
 
 * { box-sizing: border-box; }
@@ -101,8 +101,8 @@ body[data-theme="nocturnal"] .panel {
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
 }
 
-.panel-left { left: 18px; width: 292px; max-height: calc(100vh - 90px); overflow-y: auto; }
-.panel-right { right: 18px; width: 268px; }
+.panel-left { left: 18px; width: 296px; max-height: calc(100vh - 90px); overflow-y: auto; border-radius: 12px; }
+.panel-right { right: 18px; width: 296px; border-radius: 12px; }
 
 .is-clean-hidden { display: none !important; }
 
@@ -254,9 +254,11 @@ input[type="range"] {
 .quiet-const-note {
   margin: 10px 0 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  font-size: 0.74rem;
+  line-height: 1.55;
   color: var(--muted);
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .hint {

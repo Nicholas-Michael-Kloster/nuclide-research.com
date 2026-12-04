@@ -28,12 +28,12 @@
 }
 
 body[data-theme="nocturnal"] {
-  --tk-bg: #0B0B0F;
-  --tk-panel: #15151D;
-  --tk-well: #1B1B25;
-  --tk-ink: #F3F2F6;
-  --tk-soft: #B5B1BF;
-  --tk-muted: #868193;
+  --tk-bg: #09090B;
+  --tk-panel: #121217;
+  --tk-well: #1A1A22;
+  --tk-ink: #FAFAFA;
+  --tk-soft: #A1A1AA;
+  --tk-muted: #71717A;
   --tk-border: rgba(255, 255, 255, 0.08);
   --tk-teal: #2DD4BF;
   --tk-crimson: #E11D48;
@@ -94,9 +94,16 @@ body[data-theme="nocturnal"] {
 
 .tk-btn-primary,
 body[data-theme="nocturnal"] .tk-btn-primary {
-  background: #E11D48;
-  border-color: #E11D48;
-  color: #FFFFFF;
+  background: #FAFAFA;
+  border-color: #FAFAFA;
+  color: #09090B;
+  font-weight: 600;
+}
+
+body[data-theme="vellum"] .tk-btn-primary {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAFAFA;
 }
 
 .zoe-talk-split {
