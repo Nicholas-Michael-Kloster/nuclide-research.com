@@ -7,28 +7,28 @@
     {
       "wing": "left",
       "title": "Home: Zoe | Ablation Two-Way Entry",
-      "sub": "Centered Zoe | Ablation selector, clear introductions to Zoe (Creative Intelligence), GEM, and Ablation, live previews, Buy summary, and Values.",
+      "sub": "Centered Zoe | Ablation selector, interactive live exhibits for Who is Zoe (Creative Renaissance Intelligence, CRI), GEM, and Ablation, live previews, Buy summary, and Values.",
       "badge": "HOME",
       "href": "index.html",
-      "keywords": "home zoe ablation gem creative intelligence entry selector",
+      "keywords": "home zoe who is zoe ablation gem creative renaissance intelligence cri entry selector",
       "section": "Home"
     },
     {
       "wing": "left",
-      "title": "Live Operational Metacognition A_tau(p) Gate",
-      "sub": "Interactive survival-set calibration showing Focus (Act), Deliberate, and Abstain regimes as probability distribution and tau change.",
-      "badge": "A_TAU(P)",
-      "href": "index.html#atauSandbox",
-      "keywords": "atau a_tau operational metacognition uncertainty tau abstain deliberate",
+      "title": "Answer, Ask, or Abstain Visual Gate",
+      "sub": "Interactive 3-state visual demo showing when Zoe gives a direct Answer, Asks for a distinguishing check, or Abstains honestly.",
+      "badge": "ANSWER / ASK / ABSTAIN",
+      "href": "index.html#decisionDemo",
+      "keywords": "decision gate answer ask abstain evidence bar visual demo uncertainty",
       "section": "Home"
     },
     {
       "wing": "left",
-      "title": "Zoe Conversation Room (Show, Don't Tell)",
-      "sub": "100% offline deterministic multi-turn research partner showcase across hypothesis critique, math decomposition, cross-domain synthesis, honest refusal, and architecture.",
-      "badge": "ZOE ROOM",
+      "title": "Who is Zoe: Conversation Room (Show, Don't Tell)",
+      "sub": "100% offline deterministic Creative Renaissance Intelligence (CRI) multi-turn research partner showcase across hypothesis critique, math decomposition, cross-domain synthesis, honest refusal, and architecture.",
+      "badge": "ZOE · CRI",
       "href": "zoe/index.html",
-      "keywords": "zoe conversation room creative intelligence multi-turn offline research partner",
+      "keywords": "who is zoe conversation room creative renaissance intelligence cri multi-turn offline research partner",
       "section": "Zoe"
     },
     {

@@ -134,6 +134,15 @@ test("search-index.json and sitemap.xml cover all 5 active routes cleanly with z
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
   assert.equal(searchJson.html_page_count, 5, "search-index.json html_page_count must be 5");
+  assert.ok(
+    searchJson.entries.some((e) => e.href === "index.html#decisionDemo"),
+    "search-index.json must point to index.html#decisionDemo"
+  );
+  assert.equal(
+    searchRaw.includes("index.html#atauSandbox"),
+    false,
+    "search-index.json must NOT reference legacy index.html#atauSandbox"
+  );
 
   const indexedHrefs = new Set(searchJson.entries.map((e) => String(e.href || "").split("#")[0].replace(/^\.\//, "")));
   for (const p of EXPECTED_PAGES) {
@@ -299,4 +308,62 @@ test("zoe/zoe-room.js triggers Constitutional Refusal for clinical diagnosis and
       `Expected Constitutional Refusal for clinical prompt ${JSON.stringify(prompt)}, got: ${replyText}`
     );
   }
+});
+
+test("all 5 HTML routes, sisters-data.json, and search-index.json contain zero A_tau(p), Operational Metacognition, lowercase tau, or H1:..H6: jargon", () => {
+  const jargonPatterns = [
+    { name: "A_tau(p) notation", re: /A_tau(?:\s*\(\s*p\s*\))?|A_\d+\.\d+\(p\)/i },
+    { name: "Operational Metacognition", re: /Operational\s+Metacognition/i },
+    { name: "lowercase tau", re: /\btau\b/ },
+    { name: "H1:..H6: candidate prefix", re: /\bH[1-6]:/ }
+  ];
+
+  const hits = [];
+
+  for (const rel of EXPECTED_PAGES) {
+    const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    const metaContents = [...raw.matchAll(/<meta\b[^>]*\bcontent=["']([^"']*)["']/gi)]
+      .map((m) => m[1])
+      .join("\n");
+    const visibleText = raw
+      .replace(/<!--[\s\S]*?-->/g, " ")
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+    const combined = `${visibleText}\n${metaContents}`;
+    for (const pat of jargonPatterns) {
+      const m = combined.match(pat.re);
+      if (m) {
+        hits.push(`${rel}: matched [${pat.name}] -> ${JSON.stringify(m[0])}`);
+      }
+    }
+  }
+
+  function scanJsonStrings(val, sourceLabel) {
+    if (typeof val === "string") {
+      for (const pat of jargonPatterns) {
+        const m = val.match(pat.re);
+        if (m) {
+          hits.push(`${sourceLabel}: matched [${pat.name}] -> ${JSON.stringify(m[0])} in ${JSON.stringify(val.slice(0, 80))}`);
+        }
+      }
+      return;
+    }
+    if (Array.isArray(val)) {
+      val.forEach((item, idx) => scanJsonStrings(item, `${sourceLabel}[${idx}]`));
+      return;
+    }
+    if (val && typeof val === "object") {
+      for (const [k, v] of Object.entries(val)) {
+        scanJsonStrings(v, `${sourceLabel}.${k}`);
+      }
+    }
+  }
+
+  for (const jsonRel of ["sisters-data.json", "search-index.json"]) {
+    const parsed = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, jsonRel), "utf8"));
+    scanJsonStrings(parsed, jsonRel);
+  }
+
+  assert.equal(hits.length, 0, `Unintroduced equations/jargon found:\n${hits.join("\n")}`);
 });

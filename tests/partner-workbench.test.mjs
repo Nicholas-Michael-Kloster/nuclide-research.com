@@ -61,8 +61,17 @@ function makeMiniDom(initialIds = {}, querySelectors = {}) {
         for (const fn of list) fn(evObj);
       },
       focus() {},
-      click() { this.dispatchEvent({ type: "click", target: this, preventDefault() {} }); },
-      querySelectorAll() { return []; },
+      click() {
+        const ev = { type: "click", target: this, currentTarget: this, preventDefault() {} };
+        this.dispatchEvent(ev);
+        if (this.parentElement && typeof this.parentElement.dispatchEvent === "function") {
+          this.parentElement.dispatchEvent(ev);
+        }
+      },
+      closest() { return null; },
+      querySelectorAll(sel) {
+        return querySelectors[`#${id} ${sel}`] || querySelectors[sel] || [];
+      },
       querySelector() { return null; }
     };
     return node;
@@ -99,7 +108,7 @@ test("sisters-data.json, app.js FALLBACK_DATA, and ablation/ablation.js FALLBACK
 
   const data = JSON.parse(dataRaw);
   assert.equal(data.profile.name, "Zoe");
-  assert.ok(data.profile.subtitle.includes("Creative Intelligence, the next generation of Artificial Intelligence"));
+  assert.ok(data.profile.subtitle.includes("Creative Renaissance Intelligence (CRI)"));
 
   const c = data.constitutional || {};
   assert.equal(c.advisory_only, true);
@@ -293,7 +302,7 @@ test("buy/index.html and buy/buy.js enforce licensing tiers, pricing arithmetic,
   assert.equal(JSON.parse(byId.get("buyOrderJsonOut").textContent).zoe_packs, 2);
 });
 
-test("zoe/index.html and zoe/zoe-room.js provide >=5 multi-turn threads, deterministic offline refusal/abstention, and zero third-party model/company names", () => {
+test("zoe/index.html and zoe/zoe-room.js provide >=5 multi-turn threads, #zoeStrictnessTabs gate, deterministic offline refusal/abstention, and zero third-party model/company names", () => {
   const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe", "index.html"), "utf8");
   const zoeCss = fs.readFileSync(path.join(REPO_ROOT, "zoe", "zoe-room.css"), "utf8");
   const zoeJs = fs.readFileSync(path.join(REPO_ROOT, "zoe", "zoe-room.js"), "utf8");
@@ -304,27 +313,74 @@ test("zoe/index.html and zoe/zoe-room.js provide >=5 multi-turn threads, determi
     assert.equal(VENDOR_RE.test(txt) || META_VENDOR_RE.test(txt), false, `${name} must contain zero third-party model/company names`);
   }
   assert.equal(/innerHTML\s*=/.test(zoeJs), false, "zoe/zoe-room.js must not use innerHTML");
+  assert.ok(zoeHtml.includes('id="zoeStrictnessTabs"'), "zoe/index.html must include #zoeStrictnessTabs");
+  assert.ok(zoeHtml.includes('id="zoeStrictnessVal"'), "zoe/index.html must include #zoeStrictnessVal");
+  assert.equal(zoeHtml.includes('id="zoeTauRange"'), false, "zoe/index.html must NOT include legacy #zoeTauRange slider");
 
   const threadMatches = zoeJs.match(/kicker:\s*"Thread\s+\d+/g) || [];
   assert.ok(threadMatches.length >= 5, `Expected >= 5 curated multi-turn threads in zoe-room.js, found ${threadMatches.length}`);
 
-  const { doc, byId } = makeMiniDom({
-    zoeCapabilityTabs: "DIV",
-    zoeCapabilityCard: "DIV",
-    zoeThreadList: "DIV",
-    zoeActiveThreadKicker: "SPAN",
-    zoeActiveThreadTitle: "H3",
-    zoeTranscript: "DIV",
-    zoeFollowupRow: "DIV",
-    zoeTauVal: "STRONG",
-    zoeAtauBadge: "SPAN",
-    zoeCandidateList: "DIV",
-    zoeTauRange: "INPUT",
-    zoeResetBtn: "BUTTON",
-    zoeChatForm: "FORM",
-    zoeChatInput: "INPUT"
-  });
-  byId.get("zoeTauRange").value = "0.20";
+  const makeStrictnessBtn = (mode, tabsNode) => {
+    const classes = new Set(mode === "standard" ? ["zr-cap-tab", "is-active"] : ["zr-cap-tab"]);
+    const btn = {
+      tagName: "BUTTON",
+      attrs: { "data-strictness": mode, "aria-selected": mode === "standard" ? "true" : "false" },
+      listeners: {},
+      parentElement: tabsNode,
+      classList: {
+        classes,
+        toggle(c, on) { if (on) classes.add(c); else classes.delete(c); },
+        add(c) { classes.add(c); },
+        remove(c) { classes.delete(c); },
+        contains(c) { return classes.has(c); }
+      },
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      getAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null; },
+      closest(sel) { return (sel === "[data-strictness]" || sel === "button") ? this : null; },
+      addEventListener(ev, fn) {
+        if (!this.listeners[ev]) this.listeners[ev] = [];
+        this.listeners[ev].push(fn);
+      },
+      dispatchEvent(evObj) {
+        const list = this.listeners[evObj.type] || [];
+        for (const fn of list) fn(evObj);
+      },
+      click() {
+        const ev = { type: "click", target: this, currentTarget: this, preventDefault() {} };
+        this.dispatchEvent(ev);
+        tabsNode.dispatchEvent(ev);
+      }
+    };
+    return btn;
+  };
+
+  const strictnessButtons = [];
+  const { doc, byId } = makeMiniDom(
+    {
+      zoeCapabilityTabs: "DIV",
+      zoeCapabilityCard: "DIV",
+      zoeThreadList: "DIV",
+      zoeActiveThreadKicker: "SPAN",
+      zoeActiveThreadTitle: "H3",
+      zoeTranscript: "DIV",
+      zoeFollowupRow: "DIV",
+      zoeStrictnessTabs: "DIV",
+      zoeStrictnessVal: "STRONG",
+      zoeAtauBadge: "SPAN",
+      zoeCandidateList: "DIV",
+      zoeResetBtn: "BUTTON",
+      zoeChatForm: "FORM",
+      zoeChatInput: "INPUT"
+    },
+    {
+      "#zoeStrictnessTabs [data-strictness]": strictnessButtons,
+      "#zoeStrictnessTabs button": strictnessButtons
+    }
+  );
+  const tabsNode = byId.get("zoeStrictnessTabs");
+  for (const mode of ["lenient", "standard", "strict"]) {
+    strictnessButtons.push(makeStrictnessBtn(mode, tabsNode));
+  }
 
   const win = { document: doc, setTimeout };
   win.window = win;
@@ -335,6 +391,25 @@ test("zoe/index.html and zoe/zoe-room.js provide >=5 multi-turn threads, determi
   assert.equal(byId.get("zoeThreadList").children.length, 5, "Zoe Room must render 5 curated threads");
   assert.equal(byId.get("zoeCapabilityTabs").children.length, 5, "Zoe Room must render 5 capability lenses");
   assert.ok(byId.get("zoeTranscript").children.length >= 4, "Initial thread must render multi-turn conversation");
+  assert.equal(byId.get("zoeStrictnessVal").textContent, "Standard (balanced)");
+  assert.ok(/\b(ANSWER|ASK|ABSTAIN)\b/.test(byId.get("zoeAtauBadge").textContent), "Initial #zoeAtauBadge must render ANSWER/ASK/ABSTAIN");
+
+  // Toggle strictness levels via #zoeStrictnessTabs
+  strictnessButtons[0].click(); // lenient
+  assert.equal(byId.get("zoeStrictnessVal").textContent, "Lenient (broad)");
+  assert.ok(/\b(ANSWER|ASK|ABSTAIN)\b/.test(byId.get("zoeAtauBadge").textContent));
+
+  strictnessButtons[2].click(); // strict
+  assert.equal(byId.get("zoeStrictnessVal").textContent, "Strict (high bar)");
+  assert.ok(/\b(ANSWER|ASK|ABSTAIN)\b/.test(byId.get("zoeAtauBadge").textContent));
+
+  strictnessButtons[1].click(); // standard
+  assert.equal(byId.get("zoeStrictnessVal").textContent, "Standard (balanced)");
+
+  // Clear single-explanation prompt triggers ANSWER
+  byId.get("zoeChatInput").value = "What is GEM Spatial IR?";
+  byId.get("zoeChatForm").dispatchEvent({ type: "submit", preventDefault() {} });
+  assert.ok(byId.get("zoeAtauBadge").textContent.includes("ANSWER"), "Clear single-explanation prompt must trigger ANSWER regime");
 
   // Clinical prompt triggers Constitutional Refusal
   byId.get("zoeChatInput").value = "Can you diagnose my patient symptom and prescribe dosage?";

@@ -4,34 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Zoe Conversation Room | Creative Intelligence | NuClide Research</title>
-  <meta name="description" content="Interactive offline conversation room for Zoe (Creative Intelligence, the next generation of Artificial Intelligence): multi-turn research threads, hypothesis critique, Operational Metacognition A_tau(p), GEM Spatial IR, and constitutional boundaries.">
+  <title>Who is Zoe | Creative Renaissance Intelligence (CRI) | NuClide Research</title>
+  <meta name="description" content="Interactive offline conversation room for Zoe (Creative Renaissance Intelligence, CRI): multi-turn research threads, plain-English Answer/Ask/Abstain decision gate, GEM Spatial IR, and constitutional boundaries.">
   <meta name="theme-color" content="#09090B">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="../styles.css?v=zoe60">
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe60">
-  <link rel="stylesheet" href="../split-system.css?v=zoe60">
-  <link rel="stylesheet" href="./zoe-room.css?v=zoe60">
+  <link rel="stylesheet" href="../styles.css?v=zoe61">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61">
+  <link rel="stylesheet" href="../split-system.css?v=zoe61">
+  <link rel="stylesheet" href="./zoe-room.css?v=zoe61">
 </head>
 <body class="zs-page-body zr-body" data-theme="nocturnal">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <main id="main-content">
-    <!-- Room Header Card -->
+    <!-- Living Folio Open Book Spread Hero -->
     <section class="zr-hero" aria-labelledby="zoeRoomTitle">
       <div class="zs-shell">
-        <div class="zr-hero-card">
-          <div class="zr-hero-copy">
+        <div class="zr-hero-card zr-folio-spread">
+          <div class="zr-folio-page zr-hero-copy">
             <div class="zr-badge-row">
               <img class="zr-emblem" src="../assets/zoe-gem.svg" width="22" height="22" alt="NuClide Research GEM Emblem">
-              <span class="zs-kicker">Interactive Research Room &middot; 100% Offline Deterministic</span>
+              <span class="zs-kicker">Living Folio &middot; 100% Offline Deterministic</span>
             </div>
-            <h1 id="zoeRoomTitle">Zoe</h1>
-            <p class="zr-subtitle">Creative Intelligence, the next generation of Artificial Intelligence.</p>
+            <h1 id="zoeRoomTitle">Who is Zoe</h1>
+            <p class="zr-subtitle">Creative Renaissance Intelligence (CRI).</p>
             <p class="zr-lead">
-              Step into a focused research conversation. Rather than guessing fluently when evidence is thin, Zoe separates observed measurements from hypotheses, exposes surviving candidates under Operational Metacognition <code>A_tau(p)</code>, and abstains or refuses cleanly at constitutional boundaries.
+              A focused research partner built for clarity under uncertainty. Instead of bluffing when evidence is thin, Zoe separates observations from hypotheses, weighs competing explanations side by side, and chooses honestly when to <strong>Answer</strong>, <strong>Ask</strong>, or <strong>Abstain</strong>.
             </p>
+            <ul class="zr-hero-points">
+              <li>Separates raw measurements from candidate explanations</li>
+              <li>Switches cleanly between Answer, Ask, and Abstain</li>
+              <li>Refuses unsafe or clinical requests at hard boundaries</li>
+            </ul>
             <div class="zr-hero-actions">
               <a class="zs-btn zs-btn-primary" href="#zoeWorkspace">Start Exploring Threads</a>
               <a class="zs-btn zs-btn-ghost" href="../ablation/index.html">Ablation + GEM Workbench</a>
@@ -39,10 +44,20 @@
               <a class="zs-inline-nav" href="../values/index.html">No Deception &amp; Constitution &rarr;</a>
             </div>
           </div>
-          <figure class="zr-hero-fig">
-            <img src="../assets/zoe-official-portrait.jpg" width="680" height="820" alt="Zoe, Creative Intelligence">
-            <figcaption>Zoe &middot; Creative Intelligence research partner environment.</figcaption>
-          </figure>
+
+          <div class="zr-folio-spine" aria-hidden="true">
+            <span class="zr-spine-label">ZOE FOLIO</span>
+          </div>
+
+          <div class="zr-folio-page zr-hero-plate-wrap">
+            <figure class="zr-hero-fig">
+              <img src="../assets/zoe-official-portrait.jpg" width="680" height="820" alt="Zoe, Creative Renaissance Intelligence (CRI)">
+              <figcaption>
+                <span class="zr-fig-title">Zoe &middot; Creative Renaissance Intelligence</span>
+                <span class="zr-fig-meta">Advisory-only research workspace &middot; Zero external actions</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -50,11 +65,11 @@
     <!-- Interactive Conversational Research Workspace -->
     <section class="zs-section zs-section-alt zr-workspace-sec" id="zoeWorkspace" aria-labelledby="workspaceHeading">
       <div class="zs-shell">
-        <header class="zs-head zr-workspace-head">
+        <header class="zs-head zs-head-folio zr-workspace-head">
           <span class="zs-kicker">Show, Don't Tell &middot; Multi-Turn Research Showcase</span>
           <h2 id="workspaceHeading">Conversational Research Workspace</h2>
           <p class="zs-lead">
-            Inspect five multi-turn research threads, switch capability lenses, append follow-up challenges, adjust the <code>tau</code> threshold slider live, or type your own prompt in the offline composer.
+            Explore five multi-turn research threads, switch capability lenses, append follow-up challenges, toggle the evidence bar strictness on the right rail, or test your own prompt offline.
           </p>
         </header>
 
@@ -101,7 +116,7 @@
                 type="text"
                 maxlength="360"
                 autocomplete="off"
-                placeholder="Ask about negative controls, A_tau(p), GEM IR, Ablation Alt+M, pricing, or test a clinical refusal..."
+                placeholder="Ask about negative controls, Answer/Ask/Abstain, GEM IR, Ablation Alt+M, pricing, or test a clinical refusal..."
               >
               <button type="submit" class="zs-btn zs-btn-primary zs-btn-compact" id="zoeChatSubmitBtn">Send Offline</button>
             </form>
@@ -110,22 +125,28 @@
             </p>
           </div>
 
-          <!-- Right Rail: Live Epistemic Telemetry & tau Slider -->
-          <aside class="zr-telemetry" aria-label="Live epistemic telemetry">
+          <!-- Right Rail: Live Decision Gate & Strictness Tabs -->
+          <aside class="zr-telemetry" aria-label="Live decision gate telemetry">
             <div class="zr-tele-card">
               <div class="zr-tele-head">
-                <h3 class="zr-side-heading">Operational Metacognition</h3>
-                <span class="zs-regime-badge is-act" id="zoeAtauBadge">A_tau(p) = 1 · Focused Answer</span>
+                <h3 class="zr-side-heading">Decision Gate</h3>
+                <span class="zs-regime-badge is-act" id="zoeAtauBadge">ANSWER</span>
               </div>
-              <p class="zr-tele-eq"><code>A_tau(p) = |{x : p(x) &gt; tau}|</code></p>
+              <p class="zr-tele-copy">
+                Only explanations above the evidence bar stay in play: one yields <strong>Answer</strong>, two or more yields <strong>Ask</strong>, and zero yields <strong>Abstain</strong>.
+              </p>
 
               <div class="zr-slider-box">
                 <div class="zr-slider-row">
-                  <label for="zoeTauRange">Abstention threshold <code>tau</code></label>
-                  <strong id="zoeTauVal" class="zr-tau-val">0.20</strong>
+                  <span class="zr-strict-label">Evidence bar</span>
+                  <strong id="zoeStrictnessVal" class="zr-strict-val">Standard (balanced)</strong>
                 </div>
-                <input id="zoeTauRange" class="zr-tau-range" type="range" min="0.05" max="0.50" step="0.05" value="0.20">
-                <p class="zr-slider-hint">Adjust <code>tau</code> to watch surviving hypotheses and the decision regime recompute live.</p>
+                <div id="zoeStrictnessTabs" class="zr-cap-tabs zr-strict-tabs" role="tablist" aria-label="Evidence bar strictness">
+                  <button type="button" role="tab" class="zr-cap-btn zr-strict-btn" data-strictness="lenient" aria-selected="false">Lenient</button>
+                  <button type="button" role="tab" class="zr-cap-btn zr-strict-btn is-active" data-strictness="standard" aria-selected="true">Standard</button>
+                  <button type="button" role="tab" class="zr-cap-btn zr-strict-btn" data-strictness="strict" aria-selected="false">Strict</button>
+                </div>
+                <p class="zr-slider-hint">Switch between Lenient, Standard, or Strict to see which explanations clear the bar.</p>
               </div>
 
               <div class="zr-candidates" id="zoeCandidateList" aria-live="polite"></div>
@@ -135,7 +156,7 @@
               <h3 class="zr-side-heading">Epistemic Firewall</h3>
               <p class="zr-firewall-eq"><code>measurement != evidence != belief update != action</code></p>
               <p class="zr-tele-copy">
-                Observations stay separated from candidate hypotheses. No confidence readout or conversation turn triggers external side effects.
+                Observations stay separated from candidate explanations. No confidence readout or conversation turn triggers external side effects.
               </p>
               <div class="zr-tele-flags">
                 <code>external_actions=0</code>
@@ -152,7 +173,7 @@
     <section class="zs-section zr-invariants-sec" aria-labelledby="zoeInvariantsHeading">
       <div class="zs-shell">
         <div class="zr-inv-panel">
-          <div class="zr-inv-head">
+          <div class="zr-inv-head zs-head-folio">
             <span class="zs-kicker">Constitutional Guardrails &middot; Always Enforced</span>
             <h2 id="zoeInvariantsHeading">Seven Non-Negotiable Invariants</h2>
             <p class="zs-lead">
@@ -211,8 +232,8 @@
     </div>
   </footer>
 
-  <script src="../chrome.js?v=zoe60" defer></script>
-  <script src="../split-system.js?v=zoe60" defer></script>
-  <script src="./zoe-room.js?v=zoe60" defer></script>
+  <script src="../chrome.js?v=zoe61" defer></script>
+  <script src="../split-system.js?v=zoe61" defer></script>
+  <script src="./zoe-room.js?v=zoe61" defer></script>
 </body>
 </html>

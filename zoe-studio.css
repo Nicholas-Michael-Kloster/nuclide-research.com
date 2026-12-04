@@ -8,6 +8,7 @@
 
 :root {
   --zs-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --zs-serif: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif);
   --zs-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 }
 
@@ -23,14 +24,26 @@ body.zs-page-body {
 
 body.zs-home-body h1,
 body.zs-home-body h2,
+body.zs-page-body h1,
+body.zs-page-body h2 {
+  font-family: var(--zs-serif);
+  font-weight: 680;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+}
+
 body.zs-home-body h3,
 body.zs-home-body h4,
-body.zs-page-body h1,
-body.zs-page-body h2,
 body.zs-page-body h3,
-body.zs-page-body h4 {
+body.zs-page-body h4,
+.zs-logo-title {
   font-family: var(--zs-sans);
-  letter-spacing: -0.028em;
+  letter-spacing: -0.024em;
+}
+
+.zs-logo-title {
+  font-family: var(--zs-serif);
+  font-weight: 680;
 }
 
 /* ==========================================================================
@@ -72,6 +85,26 @@ body.zs-page-body h4 {
   text-align: center;
 }
 
+.zs-head-folio {
+  max-width: 780px;
+  margin: 0 auto 42px;
+  padding: 18px 0 20px;
+  align-items: center;
+  text-align: center;
+  border-top: 1px solid var(--zs-rule);
+  border-bottom: 1px solid var(--zs-rule);
+  gap: 10px;
+}
+
+.zs-head-folio .zs-kicker {
+  justify-content: center;
+}
+
+.zs-head-folio .zs-lead {
+  max-width: 58ch;
+  margin: 2px auto 0;
+}
+
 .zs-kicker {
   display: inline-flex;
   align-items: center;
@@ -89,12 +122,15 @@ body.zs-page-body h4 {
 }
 
 .zs-head h1,
-.zs-head h2 {
+.zs-head h2,
+.zs-head-folio h1,
+.zs-head-folio h2 {
   margin: 0;
+  font-family: var(--zs-serif);
   font-size: clamp(1.85rem, 3.2vw, 2.65rem);
   font-weight: 680;
   line-height: 1.12;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.024em;
   color: var(--zs-ink);
 }
 
@@ -365,10 +401,11 @@ body[data-theme="vellum"] .zs-announce-pill {
 
 .zs-hero-title {
   margin: 0;
+  font-family: var(--zs-serif);
   font-size: clamp(2.2rem, 4.2vw, 3.35rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-weight: 680;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: var(--zs-ink);
 }
 
@@ -961,5 +998,9 @@ body[data-theme="vellum"] .zs-chip.is-active {
   .zs-entry-door,
   .zs-bench-pane {
     padding: 20px 18px;
+  }
+  .zs-head-folio {
+    margin-bottom: 32px;
+    padding: 14px 0 16px;
   }
 }

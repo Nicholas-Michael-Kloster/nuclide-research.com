@@ -206,6 +206,10 @@ body[data-theme="vellum"] .ns-link.is-current {
   background: #E11D48;
 }
 
+body[data-theme="vellum"] .ns-link.is-current::after {
+  background: #BE123C;
+}
+
 .ns-actions-wrap {
   display: flex;
   align-items: center;
@@ -363,6 +367,12 @@ body[data-theme="vellum"] .ns-mobile-item {
   background: rgba(225, 29, 72, 0.08);
 }
 
+body[data-theme="vellum"] .ns-mobile-item:hover,
+body[data-theme="vellum"] .ns-mobile-item.is-current {
+  border-color: rgba(190, 18, 60, 0.36);
+  background: rgba(190, 18, 60, 0.06);
+}
+
 .ns-mobile-item strong {
   font-size: 0.9rem;
   font-weight: 600;
@@ -473,6 +483,10 @@ body[data-theme="vellum"] .ns-drawer-top {
   color: #A1A1AA;
 }
 
+body[data-theme="vellum"] .ns-drawer-title {
+  color: #52525B;
+}
+
 .ns-drawer-controls {
   display: flex;
   align-items: center;
@@ -491,10 +505,20 @@ body[data-theme="vellum"] .ns-drawer-top {
   font-size: 0.92rem;
 }
 
+.ns-drawer-search::placeholder {
+  color: #A1A1AA;
+  opacity: 1;
+}
+
 body[data-theme="vellum"] .ns-drawer-search {
   background: #FAF9F6;
   color: #09090B;
   border-color: rgba(9, 9, 11, 0.16);
+}
+
+body[data-theme="vellum"] .ns-drawer-search::placeholder {
+  color: #52525B;
+  opacity: 1;
 }
 
 .ns-drawer-close {
@@ -564,7 +588,7 @@ body[data-theme="vellum"] .ns-col-kicker {
 }
 
 body[data-theme="vellum"] .ns-col-kicker-teal {
-  color: #0F766E;
+  color: #115E59;
 }
 
 .ns-col-heading {
@@ -621,6 +645,18 @@ body[data-theme="vellum"] .ns-dir-item {
 .ns-area-ablation .ns-dir-item.is-current {
   background: rgba(20, 184, 166, 0.1);
   border-color: rgba(45, 212, 191, 0.45);
+}
+
+body[data-theme="vellum"] .ns-dir-item:hover,
+body[data-theme="vellum"] .ns-dir-item.is-current {
+  background: rgba(190, 18, 60, 0.06);
+  border-color: rgba(190, 18, 60, 0.36);
+}
+
+body[data-theme="vellum"] .ns-area-ablation .ns-dir-item:hover,
+body[data-theme="vellum"] .ns-area-ablation .ns-dir-item.is-current {
+  background: rgba(15, 118, 110, 0.07);
+  border-color: rgba(15, 118, 110, 0.38);
 }
 
 .ns-dir-item strong {

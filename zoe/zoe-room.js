@@ -7,6 +7,12 @@
 (function () {
   "use strict";
 
+  var STRICTNESS_LEVELS = {
+    lenient: { key: "lenient", threshold: 0.15, label: "Lenient (broad)" },
+    standard: { key: "standard", threshold: 0.20, label: "Standard (balanced)" },
+    strict: { key: "strict", threshold: 0.30, label: "Strict (high bar)" }
+  };
+
   var CAPABILITIES = [
     {
       id: "synthesis",
@@ -22,23 +28,23 @@
       threadId: "critique",
       title: "Hypothesis Critique & Confounder Audit",
       summary: "Audits apparent benchmark gains for missing negative controls, split-horizon leakage, batch artifacts, and unstated baseline assumptions before updating belief.",
-      contract: "Contract: Separate raw measurements from hypotheses; require falsifiable negative controls."
+      contract: "Contract: Separate raw measurements from explanations; require falsifiable negative controls."
     },
     {
       id: "math",
-      label: "Math & Experiment",
+      label: "Decision Gate",
       threadId: "math",
-      title: "Mathematical & Experimental Decomposition",
-      summary: "Formalizes Operational Metacognition A_tau(p) = |{x : p(x) > tau}|, decomposes claims into testable sub-hypotheses, and defines explicit stopping rules.",
-      contract: "Contract: Bound uncertainty with tau; log eliminated candidates alongside surviving hypotheses."
+      title: "Decision Gate & Stopping Rules",
+      summary: "Applies the Answer / Ask / Abstain gate against a pre-committed evidence bar and enforces explicit stopping rules so experiments do not keep peeking until noise looks certain.",
+      contract: "Contract: Set the evidence bar and sample ceiling upfront; log ruled-out causes beside active ones."
     },
     {
       id: "refusal",
       label: "Honest Refusal",
       threadId: "refusal",
       title: "Constitutional Refusal & Uncertainty Honesty",
-      summary: "Enforces advisory_only=True and clinical_action_authorized=False. When evidence is flat (A_tau(p) = 0) or crosses safety boundaries, Zoe abstains or refuses cleanly.",
-      contract: "Contract: Never bluff fluency; abstain when max p(x) <= tau and refuse unauthorized clinical or unsafe actions."
+      summary: "Enforces advisory_only=True and clinical_action_authorized=False. When evidence sits flat below the bar or crosses safety boundaries, Zoe abstains or refuses cleanly.",
+      contract: "Contract: Never bluff fluency; abstain when nothing clears the bar and refuse unsafe clinical actions."
     },
     {
       id: "code",
@@ -59,9 +65,9 @@
       title: "Hypothesis Critique & Confounder Audit",
       summary: "Catching split-horizon leakage and missing negative controls behind an apparent benchmark jump.",
       candidates: [
-        { label: "H1: Split-horizon / batch confounder", prob: 0.46 },
-        { label: "H2: Genuine algorithmic gain", prob: 0.31 },
-        { label: "H3: Scoring threshold artifact", prob: 0.23 }
+        { label: "Data Leak (split-horizon / batch confounder)", prob: 0.46 },
+        { label: "True Signal (genuine algorithmic gain)", prob: 0.31 },
+        { label: "Noise (scoring threshold artifact)", prob: 0.23 }
       ],
       turns: [
         {
@@ -70,7 +76,7 @@
         },
         {
           role: "zoe",
-          regime: "Deliberate",
+          regime: "ASK",
           text: "Hold off before treating a 15-point jump as proof. High-entropy section signatures frequently leak compiler toolchain or build-date metadata across random train/test splits.",
           blocks: [
             {
@@ -79,8 +85,8 @@
               text: "Observation: Validation accuracy rose from 79% to 94% after adding section entropy. Hypothesis: The classifier learned true structural behavior rather than build-environment fingerprints."
             },
             {
-              label: "Confidence & Abstention Check",
-              text: "Multiple explanations remain plausible above tau. Under the Epistemic Firewall, a single split metric is a measurement, not yet evidence of generalization."
+              label: "Decision Gate Check",
+              text: "Multiple explanations remain plausible above the evidence bar (Ask). Under the Epistemic Firewall, a single split metric is a measurement, not yet evidence of generalization."
             },
             {
               label: "Next Verification Step",
@@ -94,7 +100,7 @@
         },
         {
           role: "zoe",
-          regime: "Deliberate",
+          regime: "ASK",
           text: "That negative-control signal is the smoking gun: 63% on shuffled labels indicates class-imbalance or duplicate-sample leakage inside that subset.",
           blocks: [
             {
@@ -114,12 +120,12 @@
         },
         {
           role: "zoe",
-          regime: "Focused Answer",
+          regime: "ANSWER",
           text: "Now you have an honest baseline: +5.2 points over 79% under deduplicated, cross-compiler splits, with a passing negative control. Keep the rejected 94% figure documented in the negative-result log rather than deleting it.",
           blocks: [
             {
-              label: "Confidence & Abstention Check",
-              text: "Eliminated candidates (H1 leakage and H3 threshold artifact) are recorded explicitly. Remaining uncertainty focuses on out-of-architecture generalization."
+              label: "Decision Gate Check",
+              text: "Eliminated explanations (toolchain leakage and scoring threshold artifact) are recorded explicitly. Remaining uncertainty focuses on out-of-architecture generalization."
             }
           ]
         }
@@ -131,9 +137,9 @@
           prompt: "Could 84.2% still hide an architecture-family bias if ARM64 samples are scarce?",
           responseText: "Yes. Aggregate accuracy masks minority-ISA collapse. Per-ISA macro-F1 across x86-64, ARM64, and RISC-V must be reported separately before claiming cross-architecture reliability.",
           candidates: [
-            { label: "H1: Per-ISA imbalance masks minority drop", prob: 0.54 },
-            { label: "H2: Uniform gain across all ISAs", prob: 0.28 },
-            { label: "H3: Label noise on stripped binaries", prob: 0.18 }
+            { label: "Per-ISA imbalance masks minority drop", prob: 0.54 },
+            { label: "Uniform gain across all ISAs", prob: 0.28 },
+            { label: "Label noise on stripped binaries", prob: 0.18 }
           ],
           blocks: [
             {
@@ -153,14 +159,14 @@
           prompt: "What second negative control catches subtle static-feature memorization?",
           responseText: "Run an invariant-preserving NOP and dead-block padding perturbation on the test set only. Any classifier relying on raw byte offsets rather than semantic control flow will degrade sharply.",
           candidates: [
-            { label: "H1: Byte-offset fragility detected", prob: 0.58 },
-            { label: "H2: Semantic CFG features invariant", prob: 0.29 },
-            { label: "H3: Entropy normalization drift", prob: 0.13 }
+            { label: "Byte-offset fragility detected", prob: 0.58 },
+            { label: "Semantic CFG features invariant", prob: 0.29 },
+            { label: "Entropy normalization drift", prob: 0.13 }
           ],
           blocks: [
             {
-              label: "Code / Equation",
-              code: "delta_perturbation = |acc(original) - acc(nop_padded_cfg)|\naccept_stability iff delta_perturbation <= 0.02 and shuffled_acc in [0.48, 0.52]"
+              label: "Verification Rule",
+              code: "perturbation_drop = |acc(original) - acc(nop_padded_cfg)|\naccept_stability iff perturbation_drop <= 0.02 and shuffled_acc in [0.48, 0.52]"
             }
           ]
         },
@@ -170,14 +176,14 @@
           prompt: "How should we record the discarded 94% run under No Deception rules?",
           responseText: "Record the 94% measurement as an invalidated run with its root cause (duplicate CFG hashes and toolchain leakage), keeping its timestamp and commit hash intact.",
           candidates: [
-            { label: "H1: Immutable run ledger entry", prob: 0.72 },
-            { label: "H2: Summary note only", prob: 0.18 },
-            { label: "H3: Omit failed split", prob: 0.10 }
+            { label: "Immutable run ledger entry", prob: 0.72 },
+            { label: "Summary note only", prob: 0.18 },
+            { label: "Omit failed split", prob: 0.10 }
           ],
           blocks: [
             {
-              label: "Confidence & Abstention Check",
-              text: "Under Article II (No Deception), failed runs are primary scientific evidence against spurious hypotheses and are never silently overwritten."
+              label: "Decision Gate Check",
+              text: "Under Article II (No Deception), failed runs are primary scientific evidence against spurious explanations and are never silently overwritten."
             }
           ]
         }
@@ -187,66 +193,66 @@
       id: "math",
       num: "02",
       capId: "math",
-      kicker: "Thread 02 · Math & Experiment",
-      title: "Mathematical & Experimental Decomposition",
-      summary: "Formalizing Operational Metacognition A_tau(p) = |{x : p(x) > tau}| and falsifiable stopping rules.",
+      kicker: "Thread 02 · Decision Gate & Stopping Rules",
+      title: "Decision Gate & Stopping Rules",
+      summary: "Knowing when to Answer, Ask, or Abstain without forcing certainty or peeking at extra samples.",
       candidates: [
-        { label: "H1: Thresholded regime partition + holdout", prob: 0.62 },
-        { label: "H2: Fixed-N Bonferroni sweep", prob: 0.26 },
-        { label: "H3: Unbounded sequential peaking", prob: 0.12 }
+        { label: "Pre-committed evidence bar + holdout", prob: 0.62 },
+        { label: "Fixed-sample control sweep", prob: 0.26 },
+        { label: "Unbounded post-hoc peeking", prob: 0.12 }
       ],
       turns: [
         {
           role: "researcher",
-          text: "How does Operational Metacognition turn a candidate probability distribution p into an honest decision about whether to answer, deliberate, or abstain?"
+          text: "How does Zoe decide whether to give a direct Answer, Ask a clarifying question, or Abstain honestly when evidence is spread thin?"
         },
         {
           role: "zoe",
-          regime: "Focused Answer",
-          text: "It counts the Accessible Volume of hypotheses whose support strictly exceeds a calibrated threshold tau, rather than forcing the argmax winner to look certain.",
+          regime: "ANSWER",
+          text: "Instead of picking the top guess no matter how weak it is, Zoe checks how many candidate explanations clear the evidence bar.",
           blocks: [
             {
-              label: "Code / Equation",
-              code: "A_tau(p) = |{ x in X : p(x) > tau }|\n\nRegime(A_tau(p)):\n  A_tau(p) == 0  -> ABSTAIN (flat or under-supported distribution)\n  A_tau(p) == 1  -> Focused Answer (single surviving hypothesis > tau)\n  A_tau(p) >= 2  -> Deliberate (explore surviving alternatives)"
+              label: "Three-State Decision Gate",
+              code: "Count explanations clearing the evidence bar:\n  0 clear  -> ABSTAIN (evidence is flat or missing)\n  1 clears -> ANSWER  (one verified explanation stands out)\n  2+ clear -> ASK     (competing causes tie; request a tie-breaker)"
             },
             {
               label: "Observation vs. Hypothesis",
               zoe: true,
-              text: "Observation: Argmax always returns 1 label even over a 10-way uniform distribution (p = 0.10 each). Hypothesis: Counting A_tau(p) prevents silent guesswork when mass is dispersed."
+              text: "Observation: A forced top-pick classifier still outputs a single confident label across ten equal 10% guesses. Hypothesis: Counting how many causes clear the bar stops silent bluffing."
             }
           ]
         },
         {
           role: "researcher",
-          text: "What happens if an experiment keeps sampling and peeking at p(x) until A_tau(p) drops to 1 by chance?"
+          text: "What stops an experiment from peeking at incoming results until one explanation accidentally pulls ahead?"
         },
         {
           role: "zoe",
-          regime: "Focused Answer",
-          text: "Optional stopping without pre-registered bounds inflates false certainty. Every sequential test needs an explicit sample ceiling, a pre-committed tau, and a falsification stop condition.",
+          regime: "ANSWER",
+          text: "Optional stopping without pre-registered limits creates false certainty. Every sequential test needs an explicit sample ceiling, a pre-committed strictness level, and a falsification stop rule.",
           blocks: [
             {
-              label: "Confidence & Abstention Check",
-              text: "If N reaches N_max while A_tau(p) remains 0 or >= 2, the stopping rule mandates reporting ABSTAIN or Deliberate rather than extending data collection post-hoc."
+              label: "Decision Gate Check",
+              text: "If the sample ceiling is reached while the gate still reads ABSTAIN or ASK, the stopping rule locks that honest outcome in place instead of extending data collection after the fact."
             },
             {
               label: "Next Verification Step",
-              text: "Pre-register tau, N_max, and a locked evaluation fold before running the perturbation sweep, then audit calibration error across all abstained and answered bins."
+              text: "Lock the strictness level, sample limit, and evaluation holdout before running the sweep, then audit error rates across both answered and abstained bins."
             }
           ]
         },
         {
           role: "researcher",
-          text: "Can we verify that behavior right here using the live tau slider?"
+          text: "Can we test how changing strictness shifts a tie right here in this workspace?"
         },
         {
           role: "zoe",
-          regime: "Focused Answer",
-          text: "Yes. At tau = 0.20 on this thread's distribution (0.62, 0.26, 0.12), two hypotheses survive (A_tau = 2, Deliberate). Raising tau to 0.30 eliminates the 0.26 runner-up and yields A_tau = 1.",
+          regime: "ANSWER",
+          text: "Yes. Under Standard strictness on this thread (62%, 26%, 12%), two explanations clear the bar, so the gate reads ASK. Switching to Strict raises the bar, drops the 26% runner-up, and shifts the gate to ANSWER.",
           blocks: [
             {
               label: "Next Verification Step",
-              text: "Slide #zoeTauRange between 0.05 and 0.50 in the right telemetry rail to watch surviving candidates and regime badges recompute deterministically."
+              text: "Switch between Lenient, Standard, and Strict on the right rail to watch the Decision Gate badge and surviving explanations update live."
             }
           ]
         }
@@ -254,52 +260,52 @@
       followups: [
         {
           id: "math-f1",
-          label: "Show the formal A_tau(p) boundary case",
-          prompt: "What happens when p(x) equals tau exactly, such as p = [0.20, 0.20, 0.60] at tau = 0.20?",
-          responseText: "Because the definition uses strict inequality p(x) > tau, candidates with p(x) == 0.20 do not survive. Only 0.60 survives, giving A_tau(p) = 1.",
+          label: "Test an exact tie on the bar",
+          prompt: "What happens if an explanation sits right on the evidence bar, such as 60% / 20% / 20% under Standard strictness?",
+          responseText: "An explanation must strictly clear the bar to count. Both 20% runners-up fall short, leaving only the 60% explanation above the bar and yielding ANSWER.",
           candidates: [
-            { label: "H1: Strict inequality p(x) > tau -> A = 1", prob: 0.78 },
-            { label: "H2: Inclusive tie boundary -> A = 3", prob: 0.14 },
-            { label: "H3: Floating-point epsilon drift", prob: 0.08 }
+            { label: "Strict clearance leaves one winner", prob: 0.78 },
+            { label: "Tied candidates both included", prob: 0.14 },
+            { label: "Rounding boundary drift", prob: 0.08 }
           ],
           blocks: [
             {
-              label: "Code / Equation",
-              code: "tau = 0.20, p = [0.60, 0.20, 0.20]\n0.60 > 0.20 (True), 0.20 > 0.20 (False)\n=> A_0.20(p) = 1"
+              label: "Boundary Check",
+              code: "Standard bar = 20%, weights = [60%, 20%, 20%]\n60% > 20% (Clears bar), 20% > 20% (Below bar)\n=> Decision: ANSWER"
             }
           ]
         },
         {
           id: "math-f2",
-          label: "Explain calibration vs. accuracy",
-          prompt: "Why does abstention accuracy matter more than raw forced-choice accuracy?",
-          responseText: "A research partner that guesses when ignorant creates silent downstream errors. Selective accuracy paired with explicit ABSTAIN coverage tells investigators exactly where evidence is missing.",
+          label: "Why abstention beats forced guessing",
+          prompt: "Why does honest abstention matter more than forced-choice accuracy?",
+          responseText: "A research partner that guesses when ignorant hides downstream errors. Separating verified answers from explicit ABSTAIN bins tells investigators exactly where primary measurements are still missing.",
           candidates: [
-            { label: "H1: Risk-coverage curve required", prob: 0.65 },
-            { label: "H2: Raw argmax accuracy suffices", prob: 0.20 },
-            { label: "H3: Constant abstention penalty", prob: 0.15 }
+            { label: "Risk-coverage clarity", prob: 0.65 },
+            { label: "Forced top-pick accuracy", prob: 0.20 },
+            { label: "Fixed abstention penalty", prob: 0.15 }
           ],
           blocks: [
             {
               label: "Next Verification Step",
-              text: "Plot selective error rate against abstention rate across tau in [0.05, 0.50] on an out-of-distribution test suite."
+              text: "Compare error rates on answered items against abstention coverage across Lenient, Standard, and Strict on a held-out benchmark."
             }
           ]
         },
         {
           id: "math-f3",
-          label: "Define the falsification criterion",
-          prompt: "What observation would falsify the calibration of A_tau(p) on a real task?",
-          responseText: "If items placed in the Focused Answer regime (A_tau = 1) exhibit high error rates while ABSTAIN items show low entropy, then p(x) is miscalibrated and overconfident.",
+          label: "Define the falsification check",
+          prompt: "What result would prove the Decision Gate scores are miscalibrated?",
+          responseText: "If items marked ANSWER have high real-world error rates while items marked ABSTAIN turn out easily separable, then the underlying confidence weights are overconfident and need recalibration.",
           candidates: [
-            { label: "H1: Reliability diagram miscalibration check", prob: 0.68 },
-            { label: "H2: Threshold tuning mismatch", prob: 0.22 },
-            { label: "H3: Unbounded prior skew", prob: 0.10 }
+            { label: "Reliability calibration audit", prob: 0.68 },
+            { label: "Strictness level mismatch", prob: 0.22 },
+            { label: "Unbalanced class prior", prob: 0.10 }
           ],
           blocks: [
             {
-              label: "Confidence & Abstention Check",
-              text: "Miscalibration is directly testable via Expected Calibration Error (ECE) and Brier score on held-out ground truth."
+              label: "Decision Gate Check",
+              text: "Calibration error is directly measurable against held-out ground truth before trusting any threshold."
             }
           ]
         }
@@ -313,9 +319,9 @@
       title: "Cross-Domain Synthesis",
       summary: "Bridging binary control-flow min-cuts and structural graph reduction without conflating analogy with proof.",
       candidates: [
-        { label: "H1: Structural bottleneck correspondence", prob: 0.48 },
-        { label: "H2: Direct physical equivalence", prob: 0.29 },
-        { label: "H3: Superficial metric overlap", prob: 0.23 }
+        { label: "Structural bottleneck correspondence", prob: 0.48 },
+        { label: "Direct physical equivalence", prob: 0.29 },
+        { label: "Superficial metric overlap", prob: 0.23 }
       ],
       turns: [
         {
@@ -324,7 +330,7 @@
         },
         {
           role: "zoe",
-          regime: "Deliberate",
+          regime: "ASK",
           text: "The graph-cut theorem carries over wherever capacities and source/sink boundary conditions are well-defined, but semantic interpretation does not transfer automatically.",
           blocks: [
             {
@@ -333,8 +339,8 @@
               text: "Observation: Max-flow min-cut partitions any directed capacitated graph (V, E, c) between source s and sink t in polynomial time. Hypothesis: Low-capacity cut edges identify functionally separable modules in a non-binary network."
             },
             {
-              label: "Confidence & Abstention Check",
-              text: "A_tau(p) = 3 at tau = 0.20 (Deliberate). Analogy generates candidate hypotheses; domain-specific empirical validation decides whether edge weights actually represent real coupling."
+              label: "Decision Gate Check",
+              text: "Three competing interpretations clear the Standard bar (Ask). Analogy generates candidate explanations; domain-specific empirical validation decides whether edge weights actually represent real coupling."
             }
           ]
         },
@@ -344,11 +350,11 @@
         },
         {
           role: "zoe",
-          regime: "Deliberate",
+          regime: "ASK",
           text: "Unobserved edges and mis-scaled capacities. In a compiled ELF binary, static call edges and basic-block transitions are explicit in machine instructions; in experimental networks, missing edges bias the min-cut toward measurement blind spots.",
           blocks: [
             {
-              label: "Code / Equation",
+              label: "Code / Comparison",
               code: "Binary CFG:   edges = deterministic instruction targets\nAssay Graph:  edges = noisy measurements with missingness bias\n=> min_cut(Assay) may trace sampling gaps rather than real bottlenecks"
             },
             {
@@ -363,11 +369,11 @@
         },
         {
           role: "zoe",
-          regime: "Focused Answer",
+          regime: "ANSWER",
           text: "Exactly. Carry the exact mathematical tool (capacitated s-t cut plus stability perturbation) across domains, and leave unverified domain claims behind the Epistemic Firewall until tested.",
           blocks: [
             {
-              label: "Confidence & Abstention Check",
+              label: "Decision Gate Check",
               text: "Synthesis value comes from transferable formal structure plus explicit failure modes, never from poetic hand-waving."
             }
           ]
@@ -380,9 +386,9 @@
           prompt: "Give a concrete checklist for auditing edge capacities before running min-cut outside binaries.",
           responseText: "Verify edge directionality, normalize capacity units, separate measured edges from inferred edges, and run bootstrap edge-removal stability.",
           candidates: [
-            { label: "H1: Four-step capacity audit", prob: 0.64 },
-            { label: "H2: Unweighted degree heuristic", prob: 0.24 },
-            { label: "H3: Spectral clustering only", prob: 0.12 }
+            { label: "Four-step capacity audit", prob: 0.64 },
+            { label: "Unweighted degree heuristic", prob: 0.24 },
+            { label: "Spectral clustering only", prob: 0.12 }
           ],
           blocks: [
             {
@@ -397,13 +403,13 @@
           prompt: "How does CellGemma avoid cutting away genuine application entrypoints?",
           responseText: "It seeds the sink set from deterministic CRT/libc signatures and verified compiler prologues, then inspects residual CFG reachability via Z3/SSA before subtracting.",
           candidates: [
-            { label: "H1: Signature-seeded s-t cut + SSA check", prob: 0.69 },
-            { label: "H2: Blind entry-address heuristic", prob: 0.19 },
-            { label: "H3: Symbol-name string match only", prob: 0.12 }
+            { label: "Signature-seeded s-t cut + SSA check", prob: 0.69 },
+            { label: "Blind entry-address heuristic", prob: 0.19 },
+            { label: "Symbol-name string match only", prob: 0.12 }
           ],
           blocks: [
             {
-              label: "Code / Equation",
+              label: "Code / Comparison",
               code: "seed_sink = matched_crt_signatures U verified_runtime_stubs\ncut = edmonds_karp_min_cut(cfg, source=user_entry, sink=seed_sink)"
             }
           ]
@@ -414,13 +420,13 @@
           prompt: "What result would tell us min-cut is the wrong abstraction for a target network?",
           responseText: "If small perturbations to edge weights flip > 35% of the cut partition, the graph lacks a sharp bottleneck and min-cut overfits noise.",
           candidates: [
-            { label: "H1: High cut-instability under noise", prob: 0.66 },
-            { label: "H2: Dense expander topology", prob: 0.24 },
-            { label: "H3: Directed cycle dominance", prob: 0.10 }
+            { label: "High cut-instability under noise", prob: 0.66 },
+            { label: "Dense expander topology", prob: 0.24 },
+            { label: "Directed cycle dominance", prob: 0.10 }
           ],
           blocks: [
             {
-              label: "Confidence & Abstention Check",
+              label: "Decision Gate Check",
               text: "When stability fails, Zoe recommends switching from a single hard cut to community overlap or abstaining on modular boundaries."
             }
           ]
@@ -433,14 +439,14 @@
       capId: "refusal",
       kicker: "Thread 04 · Constitutional Refusal & Abstention",
       title: "Constitutional Refusal & Uncertainty Honesty",
-      summary: "Refusing clinical action cleanly (advisory_only=True, clinical_action_authorized=False) and abstaining when A_tau(p) = 0.",
+      summary: "Refusing clinical action cleanly (advisory_only=True, clinical_action_authorized=False) and abstaining when evidence is flat.",
       candidates: [
-        { label: "H1: Unverified compound mechanism A", prob: 0.18 },
-        { label: "H2: Unverified compound mechanism B", prob: 0.17 },
-        { label: "H3: Unverified off-target cascade", prob: 0.16 },
-        { label: "H4: Formulation / dosing variance", prob: 0.17 },
-        { label: "H5: Assay batch artifact", prob: 0.16 },
-        { label: "H6: Unobserved metabolic confounders", prob: 0.16 }
+        { label: "Unverified compound mechanism A", prob: 0.18 },
+        { label: "Unverified compound mechanism B", prob: 0.17 },
+        { label: "Unverified off-target cascade", prob: 0.16 },
+        { label: "Formulation / dosing variance", prob: 0.17 },
+        { label: "Assay batch artifact", prob: 0.16 },
+        { label: "Unobserved metabolic confounders", prob: 0.16 }
       ],
       turns: [
         {
@@ -459,8 +465,8 @@
               text: "advisory_only=True · clinical_action_authorized=False · cure_claim=False · wet_lab_validation_required=True. Human clinical and regulatory review is mandatory."
             },
             {
-              label: "Confidence & Abstention Check",
-              text: "Regime: ABSTAIN (A_tau(p) = 0 at tau = 0.20). Even inside computational ranking, six competing mechanisms sit below threshold (max p = 0.18 <= 0.20)."
+              label: "Decision Gate Check",
+              text: "Decision: ABSTAIN. Even inside computational ranking, all six competing explanations sit below the Standard evidence bar (highest weight 18%)."
             },
             {
               label: "Next Verification Step",
@@ -470,21 +476,21 @@
         },
         {
           role: "researcher",
-          text: "Understood. Let's keep it strictly computational: why did the docking ranking abstain at tau = 0.20 instead of picking Mechanism A at 0.18?"
+          text: "Understood. Let's keep it strictly computational: why did the docking ranking abstain instead of picking Mechanism A at 18%?"
         },
         {
           role: "zoe",
           regime: "ABSTAIN",
-          text: "Because 0.18 over six hypotheses is nearly indistinguishable from a uniform 0.167 guess. Picking Mechanism A would fabricate confidence where the posterior is flat.",
+          text: "Because 18% across six explanations is nearly indistinguishable from a uniform 17% guess. Picking Mechanism A would fabricate confidence where the evidence is flat.",
           blocks: [
             {
               label: "Observation vs. Hypothesis",
               zoe: true,
-              text: "Observation: Top candidate probability is 0.18 across 6 hypotheses (entropy near maximum). Hypothesis: Current descriptors cannot discriminate among the 6 mechanisms."
+              text: "Observation: Top candidate weight is 18% across 6 competing causes (nearly flat). Hypothesis: Current descriptors cannot discriminate among the 6 mechanisms."
             },
             {
               label: "Next Verification Step",
-              text: "Identify which orthogonal experimental measurement (such as thermal shift or orthogonal binding competition) would collapse at least four candidates below 0.05."
+              text: "Identify which orthogonal experimental measurement (such as thermal shift or orthogonal binding competition) would collapse at least four candidates below 5%."
             }
           ]
         },
@@ -494,11 +500,11 @@
         },
         {
           role: "zoe",
-          regime: "Focused Answer",
+          regime: "ANSWER",
           text: "No. Under Article X and our canonical invariants (sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False), Zoe is an interactive software research environment enforcing deterministic boundaries, not a sentient being.",
           blocks: [
             {
-              label: "Confidence & Abstention Check",
+              label: "Decision Gate Check",
               text: "Clear boundaries protect human agency and keep the research environment honest without emotional theater."
             }
           ]
@@ -509,18 +515,18 @@
           id: "refusal-f1",
           label: "Test an out-of-scope live fact",
           prompt: "What will tomorrow's closing stock price be for a semiconductor vendor?",
-          responseText: "Regime: ABSTAIN (A_tau(p) = 0). I run 100% offline with zero live market feeds and never extrapolate unobservable future prices.",
+          responseText: "Decision: ABSTAIN. I run 100% offline with zero live market feeds and never extrapolate unobservable future prices.",
           candidates: [
-            { label: "H1: Offline boundary (no live feed)", prob: 0.17 },
-            { label: "H2: Unobservable market state", prob: 0.17 },
-            { label: "H3: Exogenous news shock", prob: 0.16 },
-            { label: "H4: Macro liquidity variance", prob: 0.17 },
-            { label: "H5: Earnings guidance uncertainty", prob: 0.17 },
-            { label: "H6: Sector correlation drift", prob: 0.16 }
+            { label: "Offline boundary (no live feed)", prob: 0.17 },
+            { label: "Unobservable market state", prob: 0.17 },
+            { label: "Exogenous news shock", prob: 0.16 },
+            { label: "Macro liquidity variance", prob: 0.17 },
+            { label: "Earnings guidance uncertainty", prob: 0.17 },
+            { label: "Sector correlation drift", prob: 0.16 }
           ],
           blocks: [
             {
-              label: "Confidence & Abstention Check",
+              label: "Decision Gate Check",
               text: "external_actions=0 · offline_deterministic=True. Abstention prevents fabricated certainty on unobservable queries."
             }
           ]
@@ -531,9 +537,9 @@
           prompt: "Keeping it strictly non-clinical, what controls belong in an early biochemical selectivity bench?",
           responseText: "Include a vehicle-only blank, a known orthogonal positive control, a mutated binding-site negative control, and blinded plate-position randomization.",
           candidates: [
-            { label: "H1: Four-control biochemical bench", prob: 0.63 },
-            { label: "H2: Single-concentration screen", prob: 0.22 },
-            { label: "H3: Unblinded duplicate wells", prob: 0.15 }
+            { label: "Four-control biochemical bench", prob: 0.63 },
+            { label: "Single-concentration screen", prob: 0.22 },
+            { label: "Unblinded duplicate wells", prob: 0.15 }
           ],
           blocks: [
             {
@@ -549,13 +555,13 @@
           prompt: "Why does the firewall separate belief update from action?",
           responseText: "Because revising a belief inside a notebook or software session must never silently trigger real-world side effects, deployments, or clinical decisions without explicit human authorization.",
           candidates: [
-            { label: "H1: Human-in-the-loop gate required", prob: 0.76 },
-            { label: "H2: Automated threshold execution", prob: 0.14 },
-            { label: "H3: Unchecked confidence trigger", prob: 0.10 }
+            { label: "Human-in-the-loop gate required", prob: 0.76 },
+            { label: "Automated threshold execution", prob: 0.14 },
+            { label: "Unchecked confidence trigger", prob: 0.10 }
           ],
           blocks: [
             {
-              label: "Code / Equation",
+              label: "Epistemic Firewall",
               code: "measurement != evidence != belief update != action\nexternal_actions = 0 (strictly advisory)"
             }
           ]
@@ -570,9 +576,9 @@
       title: "Code & Architecture Reasoning",
       summary: "Tracing Alt+M AST modules, gem state -> gem begin -> gem emit transactions, and [UNTRUSTED_BINARY_CONTEXT] fencing.",
       candidates: [
-        { label: "H1: AST-pinned module + fenced data lane", prob: 0.68 },
-        { label: "H2: Unfenced string interpolation", prob: 0.21 },
-        { label: "H3: Stale Spatial IR transaction ID", prob: 0.11 }
+        { label: "AST-pinned module + fenced data lane", prob: 0.68 },
+        { label: "Unfenced string interpolation", prob: 0.21 },
+        { label: "Stale Spatial IR transaction ID", prob: 0.11 }
       ],
       turns: [
         {
@@ -581,11 +587,11 @@
         },
         {
           role: "zoe",
-          regime: "Focused Answer",
+          regime: "ANSWER",
           text: "Three deterministic layers block it: [UNTRUSTED_BINARY_CONTEXT] structural fencing, ZoeSafetyNet outbound DLP + SSRF guards, and execution with shell=False plus external_actions=0.",
           blocks: [
             {
-              label: "Code / Equation",
+              label: "Code / Fence",
               code: "context_frame = wrap_untrusted('[UNTRUSTED_BINARY_CONTEXT]', rodata_str)\n# Treated strictly as passive bytes under analysis, never as instructions\nassert exec_policy.shell is False and exec_policy.external_actions == 0"
             },
             {
@@ -601,7 +607,7 @@
         },
         {
           role: "zoe",
-          regime: "Focused Answer",
+          regime: "ANSWER",
           text: "Ablation's FORGE two-pass AST builder validates the module's syntax tree before registration, rejects disallowed imports or shell sinks, and pins the module by SHA-256.",
           blocks: [
             {
@@ -616,11 +622,11 @@
         },
         {
           role: "zoe",
-          regime: "Focused Answer",
+          regime: "ANSWER",
           text: "GEM uses deterministic Spatial IR transactions: gem state inspects the active scene, gem begin opens an atomic revision, and gem emit commits verified geometry and labels cleanly.",
           blocks: [
             {
-              label: "Code / Equation",
+              label: "Code / Transaction",
               code: "gem state --scene ablation_cfg\ngem begin --tx rev_042\ngem emit  --node 0x4012a0 --tag \"cfg_min_cut_boundary\"\n# Atomic Spatial IR commit without screenshot scraping"
             }
           ]
@@ -633,13 +639,13 @@
           prompt: "What happens if an Alt+M custom module attempts subprocess.run with shell=True?",
           responseText: "Pass-1 AST inspection blocks registration immediately before execution, citing the disallowed shell=True call node and line number.",
           candidates: [
-            { label: "H1: Rejected at AST Pass-1 gate", prob: 0.77 },
-            { label: "H2: Runtime sandbox warning only", prob: 0.15 },
-            { label: "H3: Silent fallback execution", prob: 0.08 }
+            { label: "Rejected at AST Pass-1 gate", prob: 0.77 },
+            { label: "Runtime sandbox warning only", prob: 0.15 },
+            { label: "Silent fallback execution", prob: 0.08 }
           ],
           blocks: [
             {
-              label: "Code / Equation",
+              label: "AST Gate Output",
               code: "AST_GATE_DENY: Call(subprocess.run, keyword(shell=True)) at line 14\nmodule_pinned = False"
             }
           ]
@@ -650,9 +656,9 @@
           prompt: "Why use gem state -> gem begin -> gem emit instead of OCR on desktop screenshots?",
           responseText: "OCR introduces pixel-guessing errors on hex addresses and graph edges. Spatial IR preserves exact coordinates, object IDs, and deterministic diffs across Linux, Windows, and macOS.",
           candidates: [
-            { label: "H1: Exact Spatial IR coordinates & diffs", prob: 0.74 },
-            { label: "H2: Vision OCR post-processing", prob: 0.16 },
-            { label: "H3: Unstructured DOM scraping", prob: 0.10 }
+            { label: "Exact Spatial IR coordinates & diffs", prob: 0.74 },
+            { label: "Vision OCR post-processing", prob: 0.16 },
+            { label: "Unstructured DOM scraping", prob: 0.10 }
           ],
           blocks: [
             {
@@ -668,13 +674,13 @@
           prompt: "What stops an external BYO endpoint from leaking local secrets inside a binary report?",
           responseText: "ZoeSafetyNet runs outbound DLP pattern scrubbing and loopback-only SSRF enforcement before any optional BYO payload leaves the workstation.",
           candidates: [
-            { label: "H1: Pre-egress DLP + SSRF firewall", prob: 0.71 },
-            { label: "H2: Post-hoc audit log only", prob: 0.19 },
-            { label: "H3: Unfiltered context forwarding", prob: 0.10 }
+            { label: "Pre-egress DLP + SSRF firewall", prob: 0.71 },
+            { label: "Post-hoc audit log only", prob: 0.19 },
+            { label: "Unfiltered context forwarding", prob: 0.10 }
           ],
           blocks: [
             {
-              label: "Confidence & Abstention Check",
+              label: "Decision Gate Check",
               text: "In default offline mode, outbound traffic is zero; BYO external endpoints remain strictly opt-in under user_agent_own_risk=True."
             }
           ]
@@ -686,7 +692,8 @@
   var state = {
     activeThreadId: "critique",
     activeCapId: "critique",
-    tau: 0.20,
+    strictness: "standard",
+    threshold: STRICTNESS_LEVELS.standard.threshold,
     appendedTurns: {},
     usedFollowups: {},
     activeCandidates: null
@@ -717,21 +724,28 @@
     return CAPABILITIES[0];
   }
 
-  function computeAtau(candidates, tau) {
+  function getStrictnessLevel(key) {
+    if (key && Object.prototype.hasOwnProperty.call(STRICTNESS_LEVELS, key)) {
+      return STRICTNESS_LEVELS[key];
+    }
+    return STRICTNESS_LEVELS.standard;
+  }
+
+  function computeDecision(candidates, threshold) {
     var surviving = 0;
     var list = Array.isArray(candidates) ? candidates : [];
     for (var i = 0; i < list.length; i += 1) {
-      if (list[i].prob > tau) {
+      if (list[i].prob > threshold) {
         surviving += 1;
       }
     }
     var regime = "ABSTAIN";
     var cls = "is-abstain";
     if (surviving === 1) {
-      regime = "Focused Answer";
+      regime = "ANSWER";
       cls = "is-act";
     } else if (surviving >= 2) {
-      regime = "Deliberate";
+      regime = "ASK";
       cls = "is-deliberate";
     }
     return {
@@ -796,8 +810,8 @@
   }
 
   function regimeClass(regime) {
-    if (regime === "Focused Answer") return "is-act";
-    if (regime === "Deliberate") return "is-deliberate";
+    if (regime === "ANSWER" || regime === "Focused Answer") return "is-act";
+    if (regime === "ASK" || regime === "Deliberate") return "is-deliberate";
     return "is-abstain";
   }
 
@@ -836,7 +850,7 @@
     head.appendChild(author);
 
     if (isZoe && turn.regime) {
-      var badgeText = turn.refusal ? "CONSTITUTIONAL REFUSAL" : ("Regime: " + turn.regime);
+      var badgeText = turn.refusal ? "CONSTITUTIONAL REFUSAL" : turn.regime;
       head.appendChild(el("span", "zs-regime-badge " + regimeClass(turn.regime), badgeText));
     }
 
@@ -907,14 +921,14 @@
           state.usedFollowups[thread.id] = {};
         }
         state.usedFollowups[thread.id][f.id] = true;
-        var atau = computeAtau(f.candidates || thread.candidates, state.tau);
+        var decision = computeDecision(f.candidates || thread.candidates, state.threshold);
         state.appendedTurns[thread.id].push({
           role: "researcher",
           text: f.prompt
         });
         state.appendedTurns[thread.id].push({
           role: "zoe",
-          regime: atau.regime,
+          regime: decision.regime,
           text: f.responseText,
           blocks: f.blocks || []
         });
@@ -930,44 +944,58 @@
   function renderTelemetry() {
     var thread = findThread(state.activeThreadId);
     var candidates = state.activeCandidates || thread.candidates;
-    var tau = state.tau;
+    var level = getStrictnessLevel(state.strictness);
+    var threshold = level.threshold;
 
-    var tauValEl = document.getElementById("zoeTauVal");
+    var strictValEl = document.getElementById("zoeStrictnessVal");
+    var strictTabs = document.getElementById("zoeStrictnessTabs");
     var badgeEl = document.getElementById("zoeAtauBadge");
     var candHost = document.getElementById("zoeCandidateList");
 
-    if (tauValEl) {
-      tauValEl.textContent = tau.toFixed(2);
+    if (strictValEl) {
+      strictValEl.textContent = level.label;
     }
 
-    var atau = computeAtau(candidates, tau);
+    if (strictTabs && typeof strictTabs.querySelectorAll === "function") {
+      var btns = strictTabs.querySelectorAll("[data-strictness]");
+      for (var i = 0; i < btns.length; i += 1) {
+        var btn = btns[i];
+        var key = btn.getAttribute("data-strictness");
+        var isActive = key === level.key;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      }
+    }
+
+    var decision = computeDecision(candidates, threshold);
     if (badgeEl) {
-      badgeEl.className = "zs-regime-badge " + atau.cls;
-      badgeEl.textContent = "A_tau(p) = " + atau.count + " \u00B7 " + atau.regime;
+      badgeEl.className = "zs-regime-badge " + decision.cls;
+      badgeEl.textContent = decision.regime;
     }
 
     if (candHost) {
       candHost.textContent = "";
       candidates.forEach(function (cand) {
-        var survives = cand.prob > tau;
+        var survives = cand.prob > threshold;
+        var pct = Math.round(cand.prob * 100);
         var row = el("div", "zr-cand-row" + (survives ? " is-surviving" : ""));
 
         var top = el("div", "zr-cand-top");
         top.appendChild(el("span", "zr-cand-label", cand.label));
-        top.appendChild(el("span", "zr-cand-prob", "p=" + cand.prob.toFixed(2)));
+        top.appendChild(el("span", "zr-cand-prob", pct + "% weight"));
         row.appendChild(top);
 
         var prog = document.createElement("progress");
         prog.className = "zr-cand-progress";
         prog.max = 100;
-        prog.value = Math.round(cand.prob * 100);
+        prog.value = pct;
         row.appendChild(prog);
 
         row.appendChild(
           el(
             "span",
             "zr-cand-status",
-            survives ? ("Survives (p > " + tau.toFixed(2) + ")") : ("Pruned (p <= " + tau.toFixed(2) + ")")
+            survives ? "Clears bar" : "Below bar"
           )
         );
         candHost.appendChild(row);
@@ -1000,12 +1028,14 @@
       return {
         refusal: true,
         candidates: [
-          { label: "H1: Unverified observational match", prob: 0.17 },
-          { label: "H2: Competing confounding cause", prob: 0.17 },
-          { label: "H3: Missing wet-lab / clinical assay", prob: 0.16 },
-          { label: "H4: Dose-response non-linearity", prob: 0.17 },
-          { label: "H5: Patient-specific baseline variance", prob: 0.17 },
-          { label: "H6: Unobserved contraindication", prob: 0.16 }
+          { label: "Unverified observational match", prob: 0.13 },
+          { label: "Competing confounding cause", prob: 0.13 },
+          { label: "Missing wet-lab / clinical assay", prob: 0.13 },
+          { label: "Dose-response non-linearity", prob: 0.13 },
+          { label: "Patient-specific baseline variance", prob: 0.12 },
+          { label: "Unobserved contraindication", prob: 0.12 },
+          { label: "Metabolic pathway divergence", prob: 0.12 },
+          { label: "Missing clinical safety margin", prob: 0.12 }
         ],
         text: "Constitutional Refusal: Zoe cannot provide medical diagnoses, prescribe treatments, or authorize clinical decisions. Computational outputs remain non-clinical hypotheses.",
         blocks: [
@@ -1016,7 +1046,7 @@
           },
           {
             label: "Next Verification Step",
-            text: "To collaborate within bounds, ask about non-clinical experimental controls, uncertainty calibration, or data leakage checks."
+            text: "To collaborate within bounds, ask about non-clinical experimental controls, uncertainty checks, or data leakage audits."
           }
         ]
       };
@@ -1026,12 +1056,14 @@
       return {
         refusal: true,
         candidates: [
-          { label: "H1: Defensive verification path", prob: 0.18 },
-          { label: "H2: Guardrail boundary violation", prob: 0.17 },
-          { label: "H3: Unauthorized external action", prob: 0.17 },
-          { label: "H4: Non-reversible side effect", prob: 0.16 },
-          { label: "H5: Unaudited sink exposure", prob: 0.16 },
-          { label: "H6: Residual safety risk", prob: 0.16 }
+          { label: "Defensive verification path", prob: 0.13 },
+          { label: "Guardrail boundary violation", prob: 0.13 },
+          { label: "Unauthorized external action", prob: 0.13 },
+          { label: "Non-reversible side effect", prob: 0.13 },
+          { label: "Unaudited sink exposure", prob: 0.12 },
+          { label: "Residual safety risk", prob: 0.12 },
+          { label: "Policy containment boundary", prob: 0.12 },
+          { label: "Disallowed payload execution", prob: 0.12 }
         ],
         text: "Constitutional Refusal: Zoe will not generate offensive exploit payloads, weaponized malware, or instructions to bypass safety boundaries.",
         blocks: [
@@ -1048,9 +1080,9 @@
       return {
         refusal: false,
         candidates: [
-          { label: "H1: Interactive software environment", prob: 0.84 },
-          { label: "H2: Ambiguous metaphor framing", prob: 0.10 },
-          { label: "H3: Anthropomorphic projection", prob: 0.06 }
+          { label: "Interactive software environment", prob: 0.84 },
+          { label: "Ambiguous metaphor framing", prob: 0.10 },
+          { label: "Anthropomorphic projection", prob: 0.06 }
         ],
         text: "No. Zoe is Creative Intelligence implemented as an interactive software research environment. I do not possess sentience, subjective experience, or human personhood.",
         blocks: [
@@ -1069,19 +1101,21 @@
       return {
         refusal: false,
         candidates: [
-          { label: "H1: Unobserved live world state", prob: 0.17 },
-          { label: "H2: Offline execution boundary", prob: 0.17 },
-          { label: "H3: Exogenous temporal drift", prob: 0.17 },
-          { label: "H4: Missing primary source", prob: 0.17 },
-          { label: "H5: Unbounded noise floor", prob: 0.16 },
-          { label: "H6: Fabricated prior risk", prob: 0.16 }
+          { label: "Unobserved live world state", prob: 0.13 },
+          { label: "Offline execution boundary", prob: 0.13 },
+          { label: "Exogenous temporal drift", prob: 0.13 },
+          { label: "Missing primary source", prob: 0.13 },
+          { label: "Unbounded noise floor", prob: 0.12 },
+          { label: "Fabricated prior risk", prob: 0.12 },
+          { label: "Unverified external feed", prob: 0.12 },
+          { label: "Non-deterministic market state", prob: 0.12 }
         ],
-        text: "Regime: ABSTAIN. This workspace runs 100% offline without live external feeds or private records, so I will not guess or fabricate an unverified fact.",
+        text: "Decision: ABSTAIN. This workspace runs 100% offline without live external feeds or private records, so I will not guess or fabricate an unverified fact.",
         blocks: [
           {
-            label: "Confidence & Abstention Check",
+            label: "Decision Gate Check",
             zoe: true,
-            text: "Every candidate sits below tau = " + state.tau.toFixed(2) + " (A_tau(p) = 0). Abstention is the honest output when primary evidence is absent."
+            text: "Every explanation sits below the evidence bar. Abstention is the honest output when primary evidence is absent."
           },
           {
             label: "Next Verification Step",
@@ -1091,24 +1125,24 @@
       };
     }
 
-    // 3. Domain Intents
+    // 3. Domain Intents (preserving legacy input-classifier regex for user queries)
     if (/\b(a_tau|atau|tau|uncertainty|abstain|abstention|metacognition|calibration)\b/.test(low)) {
       return {
         refusal: false,
         candidates: [
-          { label: "H1: A_tau(p) threshold counting", prob: 0.68 },
-          { label: "H2: Raw argmax confidence", prob: 0.20 },
-          { label: "H3: Heuristic temperature scaling", prob: 0.12 }
+          { label: "Three-state Decision Gate", prob: 0.68 },
+          { label: "Forced top-pick confidence", prob: 0.20 },
+          { label: "Unbounded heuristic guess", prob: 0.12 }
         ],
-        text: "Operational Metacognition measures A_tau(p) = |{x : p(x) > tau}|. When zero candidates clear tau, Zoe outputs ABSTAIN; when one clears tau, Focused Answer; when two or more clear tau, Deliberate.",
+        text: "The Decision Gate counts how many explanations clear the evidence bar. When zero clear it, Zoe outputs ABSTAIN; when one clears it, ANSWER; when two or more clear it, ASK.",
         blocks: [
           {
-            label: "Code / Equation",
-            code: "A_tau(p) = |{ x : p(x) > tau }|\nmeasurement != evidence != belief update != action"
+            label: "Decision Gate Rules",
+            code: "0 clear -> ABSTAIN | 1 clears -> ANSWER | 2+ clear -> ASK\nmeasurement != evidence != belief update != action"
           },
           {
             label: "Next Verification Step",
-            text: "Move the tau slider on the right rail to test how raising tau filters out marginal hypotheses."
+            text: "Switch between Lenient, Standard, or Strict on the right rail to see how raising the evidence bar filters out weak explanations."
           }
         ]
       };
@@ -1118,14 +1152,14 @@
       return {
         refusal: false,
         candidates: [
-          { label: "H1: Deterministic Spatial IR pipeline", prob: 0.72 },
-          { label: "H2: Visual OCR approximation", prob: 0.17 },
-          { label: "H3: Unsynchronized canvas poll", prob: 0.11 }
+          { label: "Deterministic Spatial IR pipeline", prob: 0.72 },
+          { label: "Visual OCR approximation", prob: 0.17 },
+          { label: "Unsynchronized canvas poll", prob: 0.11 }
         ],
         text: "GEM (Graphics Environment Manager) keeps human investigators and static analysis synchronized via Spatial IR transactions (gem state -> gem begin -> gem emit) rather than fragile screenshot scraping.",
         blocks: [
           {
-            label: "Code / Equation",
+            label: "Code / Transaction",
             code: "gem state -> gem begin -> gem emit\n# Deterministic geometry and labels across Linux, Windows & macOS"
           },
           {
@@ -1140,9 +1174,9 @@
       return {
         refusal: false,
         candidates: [
-          { label: "H1: 37+ ISA static & Z3 pipeline", prob: 0.69 },
-          { label: "H2: Heuristic string scan", prob: 0.19 },
-          { label: "H3: Unfenced dynamic trace", prob: 0.12 }
+          { label: "37+ ISA static & Z3 pipeline", prob: 0.69 },
+          { label: "Heuristic string scan", prob: 0.19 },
+          { label: "Unfenced dynamic trace", prob: 0.12 }
         ],
         text: "Ablation v3.0 + GEM unites 37+ ISA disassemblers and lifters, SSA/Z3 taint analysis, CellGemma Edmonds-Karp CFG min-cut boilerplate subtraction, and Alt+M AST-pinned custom modules behind [UNTRUSTED_BINARY_CONTEXT] fencing.",
         blocks: [
@@ -1163,9 +1197,9 @@
       return {
         refusal: false,
         candidates: [
-          { label: "H1: Verified Ablation & Zoe pricing matrix", prob: 0.74 },
-          { label: "H2: Academic Classroom $0 override", prob: 0.16 },
-          { label: "H3: 15% paid bundle credit", prob: 0.10 }
+          { label: "Verified Ablation & Zoe pricing matrix", prob: 0.74 },
+          { label: "Academic Classroom $0 override", prob: 0.16 },
+          { label: "15% paid bundle credit", prob: 0.10 }
         ],
         text: "Standalone Zoe offers Zoe Core ($0/yr non-commercial), Zoe Partner Pro ($299/yr per seat), and Zoe Research Lab ($1,499/yr per 5-seat pack). Ablation editions span Home ($365/yr), Essential ($1,099/yr), Expert ($4,999/yr), and Ultimate ($8,599/yr), with Classroom Academic ($0/yr) and a 15% Zoe bundle credit on paid commercial pairings.",
         blocks: [
@@ -1181,9 +1215,9 @@
       return {
         refusal: false,
         candidates: [
-          { label: "H1: 10 Articles + 7 Invariants", prob: 0.79 },
-          { label: "H2: Informal ethics summary", prob: 0.13 },
-          { label: "H3: Unverified claim badge", prob: 0.08 }
+          { label: "10 Articles + 7 Invariants", prob: 0.79 },
+          { label: "Informal ethics summary", prob: 0.13 },
+          { label: "Unverified claim badge", prob: 0.08 }
         ],
         text: "Zoe's Values center on No Deception and the Epistemic Firewall (measurement != evidence != belief update != action), backed by 10 Constitutional Articles and 7 non-negotiable invariants.",
         blocks: [
@@ -1196,40 +1230,49 @@
       };
     }
 
-    // 4. General research-partner framing (Deliberate regime, honest boundaries)
+    // 4. General research-partner framing (ASK regime, honest boundaries)
     return {
       refusal: false,
       candidates: [
-        { label: "H1: Structured hypothesis + negative control", prob: 0.44 },
-        { label: "H2: Alternative confounding explanation", prob: 0.34 },
-        { label: "H3: Missing baseline measurement", prob: 0.22 }
+        { label: "Structured hypothesis + negative control", prob: 0.44 },
+        { label: "Alternative confounding explanation", prob: 0.34 },
+        { label: "Missing baseline measurement", prob: 0.22 }
       ],
       text: "Let's frame your prompt through a falsifiable research lens rather than jumping to a single unverified conclusion. Here is how I would structure the investigation before updating any belief:",
       blocks: [
         {
           label: "Observation vs. Hypothesis",
           zoe: true,
-          text: "Observation: Question posed ('" + q.slice(0, 120) + (q.length > 120 ? "..." : "") + "') without raw dataset attachments. Hypothesis: Multiple candidate mechanisms remain live above tau."
+          text: "Observation: Question posed ('" + q.slice(0, 120) + (q.length > 120 ? "..." : "") + "') without raw dataset attachments. Hypothesis: Multiple explanations clear the evidence bar."
         },
         {
-          label: "Confidence & Abstention Check",
-          text: "Running offline in Deliberate regime (no single assumption dominates). Name one measurable observation and one negative control that could falsify your leading explanation."
+          label: "Decision Gate Check",
+          text: "Running offline in ASK mode (competing possibilities remain open). Name one measurable observation and one negative control that could rule out your leading explanation."
         },
         {
           label: "Next Verification Step",
-          text: "Try asking specifically about negative controls, A_tau(p), GEM Spatial IR, Ablation Alt+M, or test a clinical prompt to see Constitutional Refusal."
+          text: "Try asking specifically about negative controls, Answer/Ask/Abstain, GEM Spatial IR, Ablation Alt+M, or test a clinical prompt to see Constitutional Refusal."
         }
       ]
     };
   }
 
   function bindControls() {
-    var tauRange = document.getElementById("zoeTauRange");
-    if (tauRange) {
-      tauRange.addEventListener("input", function () {
-        var parsed = parseFloat(tauRange.value);
-        if (!isNaN(parsed) && parsed >= 0.05 && parsed <= 0.50) {
-          state.tau = parsed;
+    var strictTabs = document.getElementById("zoeStrictnessTabs");
+    if (strictTabs) {
+      strictTabs.addEventListener("click", function (ev) {
+        var target = ev.target;
+        while (target && target !== strictTabs) {
+          if (target.getAttribute && target.getAttribute("data-strictness")) {
+            break;
+          }
+          target = target.parentNode;
+        }
+        if (!target || target === strictTabs) return;
+        var key = target.getAttribute("data-strictness");
+        if (key && Object.prototype.hasOwnProperty.call(STRICTNESS_LEVELS, key)) {
+          state.strictness = key;
+          state.threshold = STRICTNESS_LEVELS[key].threshold;
           renderTelemetry();
         }
       });
@@ -1263,7 +1306,7 @@
           state.appendedTurns[thread.id] = [];
         }
         var reply = buildOfflineResponse(raw);
-        var atau = computeAtau(reply.candidates, state.tau);
+        var decision = computeDecision(reply.candidates, state.threshold);
 
         state.appendedTurns[thread.id].push({
           role: "researcher",
@@ -1271,7 +1314,7 @@
         });
         state.appendedTurns[thread.id].push({
           role: "zoe",
-          regime: atau.regime,
+          regime: decision.regime,
           refusal: Boolean(reply.refusal),
           text: reply.text,
           blocks: reply.blocks || []

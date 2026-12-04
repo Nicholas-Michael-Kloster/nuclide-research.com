@@ -11,9 +11,9 @@
     "updated_at": "2026-12-04T16:00:00Z",
     "profile": {
       "name": "Zoe",
-      "subtitle": "Creative Intelligence, the next generation of Artificial Intelligence",
-      "tagline": "Zoe (Creative Intelligence) and Ablation v3.0 + GEM: transparent research partnership via Operational Metacognition A_tau(p), deterministic 37+ ISA binary analysis, shared GEM visual workspace, and strict No-Deception values.",
-      "architecture": "Zoe is Creative Intelligence: a research partner built around calibrated uncertainty A_tau(p) = |{x : p(x) > tau}|, explicit separation of measurements from hypotheses and actions, and honest abstention when evidence is missing. GEM (Graphics Environment Manager) provides a deterministic Spatial IR workspace (gem state -> gem begin -> gem emit). Ablation v3.0 + GEM unites 37+ ISA static & symbolic binary analysis, CellGemma CFG min-cut boilerplate subtraction, live Alt+M AST-gated modules, and fail-closed ZoeSafetyNet fencing.",
+      "subtitle": "Creative Renaissance Intelligence (CRI)",
+      "tagline": "Zoe (Creative Renaissance Intelligence, CRI) and Ablation v3.0 + GEM: transparent research partnership that knows when to answer, ask, or abstain, deterministic 37+ ISA binary analysis, shared GEM visual workspace, and strict No-Deception values.",
+      "architecture": "Who is Zoe? Creative Renaissance Intelligence (CRI): a research partner that separates observations from guesses, compares competing explanations, and abstains honestly when evidence is missing. GEM (Graphics Environment Manager) provides a deterministic Spatial IR workspace (gem state -> gem begin -> gem emit). Ablation v3.0 + GEM unites 37+ ISA static & symbolic binary analysis, CellGemma CFG min-cut boilerplate subtraction, live Alt+M AST-gated modules, and fail-closed ZoeSafetyNet fencing.",
       "live_hub": "https://nuclide-research.com/",
       "version": "3.0.0",
       "emails": [
@@ -44,7 +44,7 @@
         "command": "ablation gui firmware.bin",
         "provider": "Zoe Safety Net (local deterministic runtime + Gear-1 safe-mode fallback)",
         "cloud_tokens": "Local offline by default",
-        "abstention_gate": "ZoeSafetyNet DLP + Operational Metacognition A_tau(p)",
+        "abstention_gate": "ZoeSafetyNet DLP + Answer / Ask / Abstain Gate",
         "summary": "Default unified Ablation + GEM workbench (gem state -> gem begin -> gem emit) paired with offline safety fencing."
       },
       {
@@ -202,14 +202,14 @@
         "access": "$0 / yr",
         "billing": "Free personal non-commercial license (1 seat locked)",
         "unit": "per year",
-        "cadence": "1 seat · Offline deterministic Gear-1 runtime · Live A_tau(p) calibration",
+        "cadence": "1 seat · Offline deterministic Gear-1 runtime · Answer / Ask / Abstain gate",
         "highlight": false,
         "non_commercial": true,
         "seats_locked": 1,
         "details_label": "Included in Zoe Core",
         "features": [
           "100% offline deterministic Gear-1 research partner workspace (zero external cloud calls)",
-          "Interactive Operational Metacognition A_tau(p) uncertainty gate & abstention telemetry",
+          "Interactive Answer / Ask / Abstain uncertainty gate & honest abstention",
           "Full Epistemic Firewall enforcement (measurement != evidence != belief update != action)",
           "Complete inspection of No Deception commitments and all 10 Constitutional Articles"
         ],

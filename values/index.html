@@ -17,10 +17,10 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
   <link rel="apple-touch-icon" href="../assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="../styles.css?v=zoe60">
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe60">
-  <link rel="stylesheet" href="../split-system.css?v=zoe60">
-  <link rel="stylesheet" href="./values.css?v=zoe60">
+  <link rel="stylesheet" href="../styles.css?v=zoe61">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61">
+  <link rel="stylesheet" href="../split-system.css?v=zoe61">
+  <link rel="stylesheet" href="./values.css?v=zoe61">
 </head>
 <body class="zs-page-body" data-theme="nocturnal" data-aura="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -28,37 +28,48 @@
   <main id="main-content">
     <header class="zs-hero val-hero">
       <div class="zs-shell">
-        <div class="val-hero-inner">
-          <div class="zs-announce-pill">
-            <img class="zs-hero-gem" src="../assets/zoe-gem.svg" alt="" width="18" height="18" aria-hidden="true">
-            <span>NuClide Research Design Covenant &middot; Non-Clinical Computational Boundary</span>
+        <div class="val-hero-spread">
+          <div class="val-hero-inner">
+            <div class="zs-announce-pill">
+              <img class="zs-hero-gem" src="../assets/zoe-gem.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>NuClide Research Design Covenant &middot; Non-Clinical Computational Boundary</span>
+            </div>
+            <h1 class="zs-hero-title">
+              Values &amp; Zoe's Constitution
+            </h1>
+            <p class="zs-hero-sub">
+              <strong>Zoe</strong> (Creative Renaissance Intelligence, CRI) and <strong>Ablation + GEM</strong> follow an explicit design covenant: software never fakes clinical authority, sentience, or proof when evidence is missing.
+            </p>
+            <nav class="val-jump-row" aria-label="Values page sections">
+              <a class="zs-btn zs-btn-primary zs-btn-compact" href="#no-deception">No Deception Pledge</a>
+              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="#epistemic-firewall">Epistemic Firewall</a>
+              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="#constitutionArticles">10 Constitutional Articles</a>
+              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="#invariantsGrid">7 Canonical Invariants</a>
+            </nav>
           </div>
-          <h1 class="zs-hero-title">
-            Values &amp; Zoe's Constitution
-          </h1>
-          <p class="zs-hero-sub">
-            <strong>Zoe</strong> (Creative Intelligence, the next generation of Artificial Intelligence) and <strong>Ablation + GEM</strong> are governed by an explicit design covenant. Software must never impersonate clinical authority, subjective sentience, or verified proof when evidence is absent.
-          </p>
-          <nav class="val-jump-row" aria-label="Values page sections">
-            <a class="zs-btn zs-btn-primary zs-btn-compact" href="#no-deception">No Deception Pledge</a>
-            <a class="zs-btn zs-btn-ghost zs-btn-compact" href="#epistemic-firewall">Epistemic Firewall</a>
-            <a class="zs-btn zs-btn-ghost zs-btn-compact" href="#constitutionArticles">10 Constitutional Articles</a>
-            <a class="zs-btn zs-btn-ghost zs-btn-compact" href="#invariantsGrid">7 Canonical Invariants</a>
-          </nav>
-          <p class="val-covenant-note">
-            This Constitution is the project's engineering and epistemic covenant. It guides source changes, experiments, documentation, and review; it is not a legal constitution, a claim of sovereignty, or a grant of autonomous authority.
-          </p>
+
+          <aside class="val-covenant-card" aria-label="Design covenant scope">
+            <span class="val-card-tag">Covenant Scope &middot; Non-Clinical</span>
+            <p class="val-covenant-note">
+              This Constitution is the project's engineering and epistemic covenant. It guides source changes, experiments, documentation, and review; it is not a legal constitution, a claim of sovereignty, or a grant of autonomous authority.
+            </p>
+            <div class="val-covenant-pillars">
+              <span>1. Answer, Ask, or Abstain honestly</span>
+              <span>2. Keep negative results visible</span>
+              <span>3. Require human sign-off on every action</span>
+            </div>
+          </aside>
         </div>
       </div>
     </header>
 
     <section id="no-deception" class="zs-section zs-section-alt">
       <div class="zs-shell">
-        <div class="zs-head">
+        <div class="zs-head zs-head-folio">
           <span class="zs-kicker">01 &middot; Core Commitment</span>
           <h2>The "No Deception" Pledge</h2>
           <p class="zs-lead">
-            Persuasive aesthetics and polished visualizations can create a false sense of certainty. Our "No Deception" pledge forbids blurring the line between a computation, a hypothesis, and a verified fact.
+            Polished visuals must never fake certainty. Our "No Deception" pledge keeps raw computation, open questions, and verified facts clearly apart.
           </p>
         </div>
 
@@ -83,7 +94,7 @@
             <span class="val-card-tag">Pledge 03 &middot; Negative Result Retention</span>
             <h3>Keep Negative Results Visible</h3>
             <p>
-              Preserve failed runs, falsified hypotheses, stale dependencies, and abstention states (<code>A_tau(p) = 0</code>) openly. Never rewrite history or prune counterexamples to make an experiment appear successful.
+              Preserve failed runs, falsified hypotheses, stale dependencies, and honest abstention states (<code>ABSTAIN</code>) openly. Never rewrite history or prune counterexamples to make an experiment appear successful.
             </p>
           </article>
 
@@ -119,11 +130,11 @@
 
     <section id="epistemic-firewall" class="zs-section">
       <div class="zs-shell">
-        <div class="zs-head">
+        <div class="zs-head zs-head-folio">
           <span class="zs-kicker zs-kicker-teal">02 &middot; Architectural Separation</span>
           <h2>The Epistemic Firewall</h2>
           <p class="zs-lead">
-            Zoe and Ablation + GEM enforce four strict architectural boundaries so a raw reading never silently mutates into a belief or an unauthorized action.
+            Four discrete gates keep raw readings from silently turning into beliefs or unreviewed actions.
           </p>
         </div>
 
@@ -135,6 +146,41 @@
           <p class="val-firewall-why">
             Belief updates never execute actions automatically. No score, animation, hash chain, or decision record authorizes autonomous external action without accountable human review.
           </p>
+        </div>
+
+        <div class="val-fw-flow" id="epistemicFlowDiagram" role="region" aria-label="Epistemic Firewall four-gate flow">
+          <div class="val-fw-step">
+            <span class="val-fw-step-num">GATE 01</span>
+            <strong class="val-fw-step-title">1. Measure</strong>
+            <span class="val-fw-step-note">Raw observation only</span>
+          </div>
+          <div class="val-fw-arrow" aria-hidden="true">
+            <span class="val-fw-arrow-tag">No auto-jump</span>
+            <span class="val-fw-arrow-glyph">&rarr;</span>
+          </div>
+          <div class="val-fw-step">
+            <span class="val-fw-step-num">GATE 02</span>
+            <strong class="val-fw-step-title">2. Verify</strong>
+            <span class="val-fw-step-note">Controls &amp; counterexamples</span>
+          </div>
+          <div class="val-fw-arrow" aria-hidden="true">
+            <span class="val-fw-arrow-tag">No auto-jump</span>
+            <span class="val-fw-arrow-glyph">&rarr;</span>
+          </div>
+          <div class="val-fw-step">
+            <span class="val-fw-step-num">GATE 03</span>
+            <strong class="val-fw-step-title">3. Update</strong>
+            <span class="val-fw-step-note">Ledger &amp; Answer/Ask/Abstain</span>
+          </div>
+          <div class="val-fw-arrow" aria-hidden="true">
+            <span class="val-fw-arrow-tag">Human sign-off</span>
+            <span class="val-fw-arrow-glyph">&rarr;</span>
+          </div>
+          <div class="val-fw-step val-fw-step-gate">
+            <span class="val-fw-step-num">GATE 04</span>
+            <strong class="val-fw-step-title">4. Human Gate</strong>
+            <span class="val-fw-step-note">advisory_only=True</span>
+          </div>
         </div>
 
         <div class="val-stage-tabs" id="epistemicStageTabs" role="tablist" aria-label="Inspect Epistemic Firewall stages">
@@ -181,7 +227,7 @@
             </div>
             <h3>Belief Update</h3>
             <p>
-              Revising a claim state updates the hypothesis ledger, preserves eliminated candidates, and recalculates Operational Metacognition (<code>A_tau(p)</code>). A belief update is strictly read-only with respect to external effects.
+              Revising a claim state updates the hypothesis ledger, preserves eliminated candidates, and updates the <code>Answer / Ask / Abstain</code> gate. A belief update is strictly read-only with respect to external effects.
             </p>
             <div class="val-stage-boundary">
               <strong>Boundary:</strong> Updating a belief never triggers a patch, network call, or external actuation.
@@ -214,7 +260,7 @@
 
     <section id="constitutionArticles" class="zs-section zs-section-alt">
       <div class="zs-shell">
-        <div class="zs-head">
+        <div class="zs-head zs-head-folio">
           <span class="zs-kicker">03 &middot; Design Covenant</span>
           <h2>Zoe's 10 Constitutional Articles</h2>
           <p class="zs-lead">
@@ -415,7 +461,7 @@
             </p>
             <div class="val-article-body" id="article-body-8" hidden>
               <ol class="val-clauses">
-                <li>Preserve accurate attribution for the Accessible Volume Equation (<code>A_tau(p)</code>) and foundational project research artifacts.</li>
+                <li>Preserve accurate attribution for the Answer / Ask / Abstain safety gate and foundational project research artifacts.</li>
                 <li>Honor Gary Kildall, Digital Research contributors, and the documented pioneers whose work made graphical and computational exploration possible.</li>
                 <li>Credit sources, reviewers, and collaborators accurately. Do not assign sole authorship to Zoe or erase human contributions.</li>
                 <li>Historical references remain references; their inclusion does not imply endorsement of Zoe or NuClide Research.</li>
@@ -473,7 +519,7 @@
 
     <section class="zs-section" aria-labelledby="invariantsHeading">
       <div class="zs-shell">
-        <div class="zs-head">
+        <div class="zs-head zs-head-folio">
           <span class="zs-kicker">04 &middot; Non-Negotiable Guardrails</span>
           <h2 id="invariantsHeading">Seven Canonical Invariants</h2>
           <p class="zs-lead">
@@ -555,7 +601,7 @@
             </div>
             <h3>No Autonomous General Agency Claim</h3>
             <p>
-              NuClide Research makes zero claims of fully autonomous general intelligence. Capabilities are bounded, testable, and calibrated via <code>A_tau(p)</code> abstention gates.
+              NuClide Research makes zero claims of fully autonomous general intelligence. Capabilities are bounded, testable, and governed by <code>Answer / Ask / Abstain</code> safety gates.
             </p>
           </article>
         </div>
@@ -564,7 +610,7 @@
           <div class="val-next-copy">
             <h3>See these principles in live software</h3>
             <p>
-              Step into Zoe's offline Conversation Room to test <code>A_tau(p)</code> abstention and Constitutional refusal firsthand, or inspect the Ablation + GEM workbench and integrity manifest.
+              Step into Zoe's offline Conversation Room to test <code>Answer / Ask / Abstain</code> safety gates and Constitutional refusal firsthand, or inspect the Ablation + GEM workbench and integrity manifest.
             </p>
           </div>
           <div class="val-next-actions">
@@ -622,8 +668,8 @@
     </div>
   </footer>
 
-  <script defer src="../chrome.js?v=zoe60"></script>
-  <script defer src="../split-system.js?v=zoe60"></script>
-  <script defer src="./values.js?v=zoe60"></script>
+  <script defer src="../chrome.js?v=zoe61"></script>
+  <script defer src="../split-system.js?v=zoe61"></script>
+  <script defer src="./values.js?v=zoe61"></script>
 </body>
 </html>

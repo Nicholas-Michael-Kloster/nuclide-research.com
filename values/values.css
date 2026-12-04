@@ -8,12 +8,25 @@
   padding: 46px 0 64px;
 }
 
+.val-hero-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.78fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
 .val-hero-inner {
-  max-width: 860px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 16px;
+  min-width: 0;
+}
+
+.val-hero-inner h1,
+.val-next-copy h3 {
+  font-family: var(--font-serif, Georgia, serif);
 }
 
 .val-jump-row {
@@ -23,20 +36,35 @@
   margin-top: 4px;
 }
 
+.val-covenant-card {
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-surface);
+  box-shadow: var(--zs-shadow-window), var(--zs-specular);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
 .val-covenant-note {
-  margin: 4px 0 0;
-  max-width: 68ch;
-  padding: 12px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--zs-rule);
-  background: rgba(255, 255, 255, 0.025);
-  font-size: 0.88rem;
+  margin: 0;
+  font-size: 0.9rem;
   line-height: 1.58;
   color: var(--zs-ink-soft);
 }
 
-body[data-theme="vellum"] .val-covenant-note {
-  background: rgba(9, 9, 11, 0.03);
+.val-covenant-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--zs-rule);
+  font-family: var(--zs-mono);
+  font-size: 0.76rem;
+  color: var(--zs-ink);
 }
 
 /* Pledge Grid & Claim State Strip */
@@ -126,8 +154,8 @@ body[data-theme="vellum"] .val-firewall-banner {
   display: inline-block;
   padding: 12px 16px;
   border-radius: 9px;
-  border: 1px solid var(--zs-rule-strong);
-  background: var(--zs-well);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #070709;
   color: #F4F4F5;
   font-family: var(--zs-mono);
   font-size: clamp(0.86rem, 1.35vw, 1.08rem);
@@ -136,11 +164,104 @@ body[data-theme="vellum"] .val-firewall-banner {
   word-break: break-word;
 }
 
+body[data-theme="vellum"] .val-firewall-eq {
+  background: #111116;
+  color: #FAF9F6;
+  border-color: rgba(9, 9, 11, 0.28);
+}
+
 .val-firewall-why {
   margin: 0;
   font-size: 0.94rem;
   line-height: 1.62;
   color: var(--zs-ink);
+}
+
+/* Epistemic Firewall 4-Box Visual Flow */
+.val-fw-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-bg-elev);
+}
+
+.val-fw-step {
+  padding: 14px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.val-fw-step-gate {
+  border-color: rgba(20, 184, 166, 0.45);
+}
+
+body[data-theme="vellum"] .val-fw-step-gate {
+  border-color: rgba(15, 118, 110, 0.45);
+}
+
+.val-fw-step-num {
+  font-family: var(--zs-mono);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--zs-teal-text);
+}
+
+body[data-theme="vellum"] .val-fw-step-num {
+  color: #115E59;
+}
+
+.val-fw-step-title {
+  font-size: 0.96rem;
+  font-weight: 680;
+  color: var(--zs-ink);
+}
+
+.val-fw-step-note {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--zs-ink-soft);
+}
+
+.val-fw-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
+  text-align: center;
+}
+
+.val-fw-arrow-tag {
+  font-family: var(--zs-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--zs-accent-soft);
+  white-space: nowrap;
+}
+
+body[data-theme="vellum"] .val-fw-arrow-tag {
+  color: #9F1239;
+}
+
+.val-fw-arrow-glyph {
+  font-family: var(--zs-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--zs-ink);
+  line-height: 1;
 }
 
 .val-stage-tabs {
@@ -160,13 +281,20 @@ body[data-theme="vellum"] .val-firewall-banner {
 .val-stage-card {
   padding: 22px 20px;
   justify-content: space-between;
-  opacity: 0.56;
-  transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  border-color: var(--zs-rule);
+  background: var(--zs-bg-elev);
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .val-stage-card.is-highlighted {
-  opacity: 1;
-  border-color: rgba(20, 184, 166, 0.42);
+  border-color: rgba(20, 184, 166, 0.52);
+  background: var(--zs-surface);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular), inset 0 2px 0 var(--zs-teal);
+}
+
+body[data-theme="vellum"] .val-stage-card.is-highlighted {
+  border-color: rgba(15, 118, 110, 0.5);
+  box-shadow: var(--zs-shadow-card), inset 0 2px 0 #0F766E;
 }
 
 .val-stage-top {
@@ -271,6 +399,11 @@ body[data-theme="vellum"] .val-firewall-banner {
   font-size: 0.88rem;
 }
 
+.val-search-input::placeholder {
+  color: var(--zs-ink-soft);
+  opacity: 1;
+}
+
 .val-bulk-actions {
   display: flex;
   gap: 8px;
@@ -280,7 +413,7 @@ body[data-theme="vellum"] .val-firewall-banner {
   margin: 0 0 18px;
   font-family: var(--zs-mono);
   font-size: 0.78rem;
-  color: var(--zs-ink-muted);
+  color: var(--zs-ink-soft);
 }
 
 .val-articles-list {
@@ -391,10 +524,16 @@ body[data-theme="vellum"] .val-firewall-banner {
   font-weight: 600;
   padding: 4px 9px;
   border-radius: 6px;
-  background: var(--zs-well);
+  background: #070709;
   color: #F4F4F5;
-  border: 1px solid var(--zs-rule-strong);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   word-break: break-word;
+}
+
+body[data-theme="vellum"] .val-inv-token {
+  background: #111116;
+  color: #FAF9F6;
+  border-color: rgba(9, 9, 11, 0.28);
 }
 
 .val-inv-status {
@@ -412,10 +551,22 @@ body[data-theme="vellum"] .val-firewall-banner {
   border: 1px solid rgba(52, 211, 153, 0.35);
 }
 
+body[data-theme="vellum"] .val-inv-true .val-inv-status {
+  background: rgba(4, 120, 87, 0.1);
+  color: #065F46;
+  border-color: rgba(4, 120, 87, 0.34);
+}
+
 .val-inv-false .val-inv-status {
   background: rgba(225, 29, 72, 0.13);
   color: var(--zs-accent-soft);
   border: 1px solid rgba(225, 29, 72, 0.32);
+}
+
+body[data-theme="vellum"] .val-inv-false .val-inv-status {
+  background: rgba(190, 18, 60, 0.09);
+  color: #9F1239;
+  border-color: rgba(190, 18, 60, 0.34);
 }
 
 .val-next-cta {
@@ -456,12 +607,19 @@ body[data-theme="vellum"] .val-firewall-banner {
 }
 
 @media (max-width: 1120px) {
+  .val-hero-spread,
+  .val-firewall-banner {
+    grid-template-columns: 1fr;
+  }
   .val-distinction-strip,
   .val-firewall-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .val-firewall-banner {
+  .val-fw-flow {
     grid-template-columns: 1fr;
+  }
+  .val-fw-arrow-glyph {
+    transform: rotate(90deg);
   }
 }
 

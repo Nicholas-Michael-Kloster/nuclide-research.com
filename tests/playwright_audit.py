@@ -7,6 +7,7 @@ import argparse
 import functools
 import http.server
 import json
+import re
 import socketserver
 import sys
 import threading
@@ -45,6 +46,323 @@ CONSTITUTIONAL_INVARIANTS = [
     "l5_agi_qualified=False",
 ]
 
+JARGON_PATTERNS = [
+    ("A_tau(p)", re.compile(r"A_tau(?:\s*\(\s*p\s*\))?|A_\d+\.\d+\(p\)", re.IGNORECASE)),
+    ("Operational Metacognition", re.compile(r"Operational\s+Metacognition", re.IGNORECASE)),
+    ("lowercase tau", re.compile(r"\btau\b")),
+    ("H1..H6 label", re.compile(r"\bH[1-6]\b")),
+]
+
+WCAG_CONTRAST_JS = """(rootSelector) => {
+    const rootEl = rootSelector ? document.querySelector(rootSelector) : document.body;
+    if (!rootEl) return { error: "missing root: " + rootSelector, failures: [] };
+
+    const theme = (document.body && document.body.getAttribute("data-theme")) || "nocturnal";
+    const defaultRootRgb = theme === "vellum" ? [243, 242, 238] : [9, 9, 11];
+
+    function clamp01(v) {
+        return v < 0 ? 0 : (v > 1 ? 1 : v);
+    }
+
+    function parseColor(str) {
+        if (!str || str === "none" || str === "transparent") return null;
+        let m = str.match(/rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)(?:[,/\\s]+([\\d.]+%?))?\\s*\\)/i);
+        if (m) {
+            let a = 1;
+            if (m[4] !== undefined) {
+                a = m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+            }
+            return [parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3]), clamp01(a)];
+        }
+        m = str.match(/color\\(\\s*srgb\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)(?:\\s*\\/\\s*([\\d.]+%?))?\\s*\\)/i);
+        if (m) {
+            let a = 1;
+            if (m[4] !== undefined) {
+                a = m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+            }
+            return [parseFloat(m[1]) * 255, parseFloat(m[2]) * 255, parseFloat(m[3]) * 255, clamp01(a)];
+        }
+        return null;
+    }
+
+    function makeLayer(rgba) {
+        if (!rgba) return { c: [0, 0, 0], m: 1 };
+        const a = clamp01(rgba[3]);
+        return { c: [rgba[0] * a, rgba[1] * a, rgba[2] * a], m: 1 - a };
+    }
+
+    function compose(top, bottom) {
+        return {
+            c: [
+                top.c[0] + top.m * bottom.c[0],
+                top.c[1] + top.m * bottom.c[1],
+                top.c[2] + top.m * bottom.c[2]
+            ],
+            m: top.m * bottom.m
+        };
+    }
+
+    function applyOpacity(layer, op) {
+        const p = clamp01(op);
+        return {
+            c: [p * layer.c[0], p * layer.c[1], p * layer.c[2]],
+            m: 1 - p * (1 - layer.m)
+        };
+    }
+
+    function resolve(layer, baseRgb) {
+        return [
+            layer.c[0] + layer.m * baseRgb[0],
+            layer.c[1] + layer.m * baseRgb[1],
+            layer.c[2] + layer.m * baseRgb[2]
+        ];
+    }
+
+    function relLum(rgb) {
+        const lin = rgb.map((v) => {
+            const s = Math.max(0, Math.min(255, v)) / 255;
+            return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+    }
+
+    function contrastRatio(rgb1, rgb2) {
+        const l1 = relLum(rgb1);
+        const l2 = relLum(rgb2);
+        const hi = Math.max(l1, l2);
+        const lo = Math.min(l1, l2);
+        return (hi + 0.05) / (lo + 0.05);
+    }
+
+    function rgbStr(rgb) {
+        return "rgb(" + rgb.map((v) => Math.round(v)).join(",") + ")";
+    }
+
+    function getRootCanvasRgb() {
+        const bodyBg = parseColor(getComputedStyle(document.body).backgroundColor);
+        const htmlBg = parseColor(getComputedStyle(document.documentElement).backgroundColor);
+        let layer = makeLayer(bodyBg);
+        layer = compose(layer, makeLayer(htmlBg));
+        return resolve(layer, defaultRootRgb);
+    }
+
+    const rootRgb = getRootCanvasRgb();
+
+    function isHiddenOrSrOnly(el) {
+        let cur = el;
+        while (cur && cur.nodeType === 1) {
+            if (cur.hasAttribute("hidden")) return true;
+            if (cur.getAttribute("aria-hidden") === "true") return true;
+            const st = getComputedStyle(cur);
+            if (st.display === "none" || st.visibility === "hidden" || st.visibility === "collapse") return true;
+            if (parseFloat(st.opacity) === 0) return true;
+            if (st.clip === "rect(0px, 0px, 0px, 0px)" || st.clipPath === "inset(50%)") return true;
+            if (cur.classList && cur.classList.contains("sr-only")) return true;
+            cur = cur.parentElement;
+        }
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 0.5 || rect.height <= 0.5) return true;
+        const ownSt = getComputedStyle(el);
+        if (rect.width <= 1 && rect.height <= 1 && ownSt.overflow === "hidden") return true;
+        return false;
+    }
+
+    function isLargeText(st) {
+        const size = parseFloat(st.fontSize) || 16;
+        const rawWeight = st.fontWeight;
+        const weight = rawWeight === "bold" ? 700 : (rawWeight === "normal" ? 400 : (parseInt(rawWeight, 10) || 400));
+        return size >= 24 || (size >= 18.66 && weight >= 700);
+    }
+
+    // Computes composited { fgRgb, bgRgb } with ancestor rgba() and ancestor opacity propagation
+    function computeHtmlColors(el, fgRgba, pseudoOpacity) {
+        let fgLayer = makeLayer(fgRgba);
+        if (pseudoOpacity !== undefined && pseudoOpacity !== null && pseudoOpacity < 1) {
+            fgLayer = applyOpacity(fgLayer, pseudoOpacity);
+        }
+        const elSt = getComputedStyle(el);
+        const elBgLayer = makeLayer(parseColor(elSt.backgroundColor));
+        const elOp = parseFloat(elSt.opacity);
+
+        let bgLayer = applyOpacity(elBgLayer, isNaN(elOp) ? 1 : elOp);
+        fgLayer = applyOpacity(compose(fgLayer, elBgLayer), isNaN(elOp) ? 1 : elOp);
+
+        let cur = el.parentElement;
+        while (cur && cur.nodeType === 1) {
+            const st = getComputedStyle(cur);
+            const ancBg = makeLayer(parseColor(st.backgroundColor));
+            const ancOp = parseFloat(st.opacity);
+            const op = isNaN(ancOp) ? 1 : ancOp;
+            bgLayer = applyOpacity(compose(bgLayer, ancBg), op);
+            fgLayer = applyOpacity(compose(fgLayer, ancBg), op);
+            cur = cur.parentElement;
+        }
+
+        return {
+            fgRgb: resolve(fgLayer, rootRgb),
+            bgRgb: resolve(bgLayer, rootRgb)
+        };
+    }
+
+    // Computes background layer behind an element (starting at el itself, including el's own bg + opacity)
+    function computeElementBgLayer(el) {
+        let bgLayer = { c: [0, 0, 0], m: 1 };
+        let cur = el;
+        while (cur && cur.nodeType === 1) {
+            const st = getComputedStyle(cur);
+            const ancBg = makeLayer(parseColor(st.backgroundColor));
+            const ancOp = parseFloat(st.opacity);
+            const op = isNaN(ancOp) ? 1 : ancOp;
+            bgLayer = applyOpacity(compose(bgLayer, ancBg), op);
+            cur = cur.parentElement;
+        }
+        return bgLayer;
+    }
+
+    const failures = [];
+    const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "OPTION", "TITLE", "SVG"]);
+    const candidates = rootSelector ? [rootEl, ...rootEl.querySelectorAll("*")] : [...rootEl.querySelectorAll("*")];
+
+    for (const el of candidates) {
+        if (SKIP_TAGS.has(el.tagName)) continue;
+        if (el.closest && el.closest("svg")) continue;
+        if (isHiddenOrSrOnly(el)) continue;
+
+        if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+            const ph = el.getAttribute("placeholder");
+            if (ph && ph.trim().length > 0 && !el.value) {
+                const elSt = getComputedStyle(el);
+                const phSt = getComputedStyle(el, "::placeholder");
+                const phRgba = parseColor(phSt.color);
+                if (phRgba) {
+                    const phOp = parseFloat(phSt.opacity);
+                    const { fgRgb, bgRgb } = computeHtmlColors(el, phRgba, isNaN(phOp) ? 1 : phOp);
+                    const ratio = contrastRatio(fgRgb, bgRgb);
+                    const minRatio = isLargeText(elSt) ? 3.0 : 4.5;
+                    if (ratio < minRatio) {
+                        failures.push({
+                            kind: "placeholder",
+                            tag: el.tagName.toLowerCase(),
+                            id: el.id || "",
+                            cls: String(el.className || "").slice(0, 48),
+                            text: ph.trim().slice(0, 40),
+                            ratio: Number(ratio.toFixed(2)),
+                            min: minRatio,
+                            fg: rgbStr(fgRgb),
+                            bg: rgbStr(bgRgb)
+                        });
+                    }
+                }
+            }
+            continue;
+        }
+
+        let directText = "";
+        for (const node of el.childNodes) {
+            if (node.nodeType === 3) {
+                directText += node.nodeValue || "";
+            }
+        }
+        directText = directText.trim();
+        if (!directText) continue;
+
+        const st = getComputedStyle(el);
+        const fgRgba = parseColor(st.color);
+        if (!fgRgba || fgRgba[3] === 0) continue;
+
+        const { fgRgb, bgRgb } = computeHtmlColors(el, fgRgba, 1);
+        const ratio = contrastRatio(fgRgb, bgRgb);
+        const minRatio = isLargeText(st) ? 3.0 : 4.5;
+        if (ratio < minRatio) {
+            failures.push({
+                kind: "text",
+                tag: el.tagName.toLowerCase(),
+                id: el.id || "",
+                cls: String(el.className || "").slice(0, 48),
+                text: directText.slice(0, 40),
+                ratio: Number(ratio.toFixed(2)),
+                min: minRatio,
+                fg: rgbStr(fgRgb),
+                bg: rgbStr(bgRgb)
+            });
+        }
+    }
+
+    // Inline <svg> <text> contrast audit against enclosing <rect>/<svg> fill
+    const svgs = rootEl.tagName === "SVG" ? [rootEl] : [...rootEl.querySelectorAll("svg")];
+    for (const svg of svgs) {
+        if (isHiddenOrSrOnly(svg)) continue;
+        const outerBgRgb = svg.parentElement ? resolve(computeElementBgLayer(svg.parentElement), rootRgb) : rootRgb;
+        const svgSt = getComputedStyle(svg);
+        const svgOp = isNaN(parseFloat(svgSt.opacity)) ? 1 : parseFloat(svgSt.opacity);
+        const svgSelfBg = makeLayer(parseColor(svgSt.backgroundColor));
+        const shapes = [...svg.querySelectorAll("rect, circle, ellipse, polygon")];
+        const texts = [...svg.querySelectorAll("text")];
+
+        for (const txt of texts) {
+            if (isHiddenOrSrOnly(txt)) continue;
+            const label = (txt.textContent || "").trim();
+            if (!label) continue;
+            const txtSt = getComputedStyle(txt);
+            const fillRgba = parseColor(txtSt.fill);
+            if (!fillRgba || fillRgba[3] === 0) continue;
+
+            const fillOp = isNaN(parseFloat(txtSt.fillOpacity)) ? 1 : parseFloat(txtSt.fillOpacity);
+            let txtOp = isNaN(parseFloat(txtSt.opacity)) ? 1 : parseFloat(txtSt.opacity);
+            let gCur = txt.parentElement;
+            while (gCur && gCur !== svg) {
+                const gSt = getComputedStyle(gCur);
+                const gOp = parseFloat(gSt.opacity);
+                if (!isNaN(gOp)) txtOp *= gOp;
+                gCur = gCur.parentElement;
+            }
+            const effectiveFill = [fillRgba[0], fillRgba[1], fillRgba[2], clamp01(fillRgba[3] * fillOp * txtOp)];
+            const txtRect = txt.getBoundingClientRect();
+            const cx = txtRect.left + txtRect.width / 2;
+            const cy = txtRect.top + txtRect.height / 2;
+
+            let bgInsideSvg = svgSelfBg;
+            for (const sh of shapes) {
+                const pos = sh.compareDocumentPosition(txt);
+                if (!(pos & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+                const shSt = getComputedStyle(sh);
+                if (shSt.display === "none" || shSt.visibility === "hidden") continue;
+                const shFill = parseColor(shSt.fill);
+                if (!shFill || shFill[3] === 0) continue;
+                const shRect = sh.getBoundingClientRect();
+                if (shRect.width <= 0 || shRect.height <= 0) continue;
+                if (cx >= shRect.left - 1 && cx <= shRect.right + 1 && cy >= shRect.top - 1 && cy <= shRect.bottom + 1) {
+                    const shFillOp = isNaN(parseFloat(shSt.fillOpacity)) ? 1 : parseFloat(shSt.fillOpacity);
+                    const shOp = isNaN(parseFloat(shSt.opacity)) ? 1 : parseFloat(shSt.opacity);
+                    const shLayer = makeLayer([shFill[0], shFill[1], shFill[2], clamp01(shFill[3] * shFillOp * shOp)]);
+                    bgInsideSvg = compose(shLayer, bgInsideSvg);
+                }
+            }
+
+            const fgInsideSvg = compose(makeLayer(effectiveFill), bgInsideSvg);
+            const finalBgRgb = resolve(applyOpacity(bgInsideSvg, svgOp), outerBgRgb);
+            const finalFgRgb = resolve(applyOpacity(fgInsideSvg, svgOp), outerBgRgb);
+            const ratio = contrastRatio(finalFgRgb, finalBgRgb);
+            const minRatio = isLargeText(txtSt) ? 3.0 : 4.5;
+            if (ratio < minRatio) {
+                failures.push({
+                    kind: "svg-text",
+                    tag: "svg text",
+                    id: svg.id || txt.id || "",
+                    cls: String(txt.getAttribute("class") || "").slice(0, 48),
+                    text: label.slice(0, 40),
+                    ratio: Number(ratio.toFixed(2)),
+                    min: minRatio,
+                    fg: rgbStr(finalFgRgb),
+                    bg: rgbStr(finalBgRgb)
+                });
+            }
+        }
+    }
+
+    return { error: null, failures };
+}"""
+
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format: str, *args: object) -> None:
@@ -70,56 +388,82 @@ def route_slug(route: str) -> str:
     return route.replace("/index.html", "").replace("/", "-")
 
 
+def apply_theme(page, theme: str) -> None:
+    current = page.evaluate("() => (document.body && document.body.getAttribute('data-theme')) || 'nocturnal'")
+    if current == theme:
+        return
+    theme_btn = page.locator("#nsThemeBtn")
+    if theme_btn.count() > 0 and theme_btn.first.is_visible():
+        theme_btn.first.click()
+        page.wait_for_timeout(280)
+        after = page.evaluate("() => (document.body && document.body.getAttribute('data-theme')) || 'nocturnal'")
+        if after == theme:
+            return
+    page.evaluate(
+        """(t) => {
+            if (window.ZoeTheme && typeof window.ZoeTheme.apply === 'function') {
+                window.ZoeTheme.apply(t);
+            } else if (document.body) {
+                document.body.setAttribute('data-theme', t);
+                document.dispatchEvent(new CustomEvent('zoe-theme-change', { detail: { theme: t } }));
+            }
+        }""",
+        theme,
+    )
+    page.wait_for_timeout(280)
+
+
+def check_wcag_contrast(
+    page,
+    route: str,
+    vp_name: str,
+    theme: str,
+    failures: list[str],
+    root_selector: str | None = None,
+    context_label: str = "page",
+) -> None:
+    res = page.evaluate(WCAG_CONTRAST_JS, root_selector)
+    if res.get("error"):
+        failures.append(f"[{vp_name}] {route} ({theme}, {context_label}): contrast audit error: {res['error']}")
+        return
+    bad = res.get("failures") or []
+    if bad:
+        preview = "; ".join(
+            f"{item['kind']} <{item['tag']}#{item['id']}> '{item['text']}' {item['ratio']}:1 (<{item['min']}:1) fg={item['fg']} bg={item['bg']}"
+            for item in bad[:6]
+        )
+        failures.append(
+            f"[{vp_name}] {route} ({theme}, {context_label}): {len(bad)} WCAG AA contrast failure(s): {preview}"
+        )
+
+
+def check_rendered_jargon(page, route: str, vp_name: str, theme: str, failures: list[str]) -> None:
+    body_text = page.evaluate("() => document.body ? document.body.innerText : ''") or ""
+    hits = []
+    for label, pattern in JARGON_PATTERNS:
+        m = pattern.search(body_text)
+        if m:
+            hits.append(f"{label}={m.group(0)!r}")
+    if hits:
+        failures.append(f"[{vp_name}] {route} ({theme}): unintroduced jargon in rendered text: {', '.join(hits)}")
+
+
 def capture_theme_screenshots(page, screenshots_dir: Path, vp_name: str, route: str) -> None:
     if vp_name not in ("desktop", "mobile") or route not in SCREENSHOT_ROUTES:
         return
     slug = route_slug(route)
-    initial_theme = page.evaluate("() => (document.body && document.body.getAttribute('data-theme')) || 'nocturnal'")
-    if initial_theme != "nocturnal":
-        page.evaluate(
-            """() => {
-                if (window.ZoeTheme && typeof window.ZoeTheme.apply === 'function') {
-                    window.ZoeTheme.apply('nocturnal');
-                } else if (document.body) {
-                    document.body.setAttribute('data-theme', 'nocturnal');
-                }
-            }"""
-        )
-        page.wait_for_timeout(120)
 
+    apply_theme(page, "nocturnal")
     page.evaluate("() => window.scrollTo({ top: 0, behavior: 'instant' })")
-    page.wait_for_timeout(120)
-    page.screenshot(path=str(screenshots_dir / f"{vp_name}_{slug}_nocturnal.png"), full_page=False)
+    page.wait_for_timeout(140)
+    page.screenshot(path=str(screenshots_dir / f"{vp_name}_{slug}_nocturnal.png"), full_page=True)
 
-    theme_btn = page.locator("#nsThemeBtn")
-    if theme_btn.count() > 0 and theme_btn.first.is_visible():
-        theme_btn.first.click()
-    else:
-        page.evaluate(
-            """() => {
-                if (window.ZoeTheme && typeof window.ZoeTheme.apply === 'function') {
-                    window.ZoeTheme.apply('vellum');
-                } else if (document.body) {
-                    document.body.setAttribute('data-theme', 'vellum');
-                }
-            }"""
-        )
-    page.wait_for_timeout(120)
-    page.screenshot(path=str(screenshots_dir / f"{vp_name}_{slug}_vellum.png"), full_page=False)
+    apply_theme(page, "vellum")
+    page.evaluate("() => window.scrollTo({ top: 0, behavior: 'instant' })")
+    page.wait_for_timeout(140)
+    page.screenshot(path=str(screenshots_dir / f"{vp_name}_{slug}_vellum.png"), full_page=True)
 
-    if theme_btn.count() > 0 and theme_btn.first.is_visible():
-        theme_btn.first.click()
-    else:
-        page.evaluate(
-            """() => {
-                if (window.ZoeTheme && typeof window.ZoeTheme.apply === 'function') {
-                    window.ZoeTheme.apply('nocturnal');
-                } else if (document.body) {
-                    document.body.setAttribute('data-theme', 'nocturnal');
-                }
-            }"""
-        )
-    page.wait_for_timeout(100)
+    apply_theme(page, "nocturnal")
 
 
 def check_tab_group(page, selector: str, route: str, vp_name: str, label: str, failures: list[str]) -> None:
@@ -146,11 +490,163 @@ def check_tab_group(page, selector: str, route: str, vp_name: str, label: str, f
         failures.append(f"[{vp_name}] {route}: clicking {label} tab did not activate any tab")
 
 
+def audit_decision_demo(page, route: str, vp_name: str, theme: str, failures: list[str]) -> None:
+    apply_theme(page, theme)
+    expected_states = [
+        ("answer", "ANSWER"),
+        ("ask", "ASK"),
+        ("abstain", "ABSTAIN"),
+    ]
+    for decision_key, expected_badge in expected_states:
+        btn = page.locator(f"#decisionDemoBtns [data-decision='{decision_key}']").first
+        if btn.count() < 1 or not btn.is_visible():
+            failures.append(f"[{vp_name}] {route} ({theme}): missing #decisionDemoBtns [data-decision='{decision_key}']")
+            continue
+        btn.click()
+        page.wait_for_timeout(180)
+        badge_text = (page.locator("#decisionBadge").first.inner_text() or "").strip()
+        if expected_badge not in badge_text:
+            failures.append(
+                f"[{vp_name}] {route} ({theme}): clicking data-decision='{decision_key}' set #decisionBadge to {badge_text!r}, expected {expected_badge!r}"
+            )
+        svg_children = page.evaluate(
+            "() => { const s = document.getElementById('decisionVisual'); return s ? s.children.length : 0; }"
+        )
+        if svg_children < 1:
+            failures.append(
+                f"[{vp_name}] {route} ({theme}): #decisionVisual SVG empty after clicking data-decision='{decision_key}'"
+            )
+        takeaway_text = (page.locator("#decisionTakeaway").first.inner_text() or "").strip()
+        if not takeaway_text:
+            failures.append(f"[{vp_name}] {route} ({theme}): #decisionTakeaway empty for {decision_key}")
+    check_wcag_contrast(page, route, vp_name, theme, failures, root_selector="#decisionDemo", context_label="decisionDemo")
+    # Reset back to answer
+    ans_btn = page.locator("#decisionDemoBtns [data-decision='answer']").first
+    if ans_btn.count() > 0 and ans_btn.is_visible():
+        ans_btn.click()
+        page.wait_for_timeout(50)
+
+
+def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures: list[str]) -> None:
+    for theme in ("nocturnal", "vellum"):
+        apply_theme(page, theme)
+        check_wcag_contrast(page, route, vp_name, theme, failures, root_selector=None, context_label="settled-page")
+        check_rendered_jargon(page, route, vp_name, theme, failures)
+
+        # Split-system drawer (#nsOpenMapBtn -> #nuclideSplitDrawer)
+        map_btn = page.locator("#nsOpenMapBtn").first
+        drawer = page.locator("#nuclideSplitDrawer").first
+        if map_btn.count() > 0 and map_btn.is_visible():
+            map_btn.click()
+            page.wait_for_timeout(180)
+            if drawer.is_visible():
+                check_wcag_contrast(
+                    page,
+                    route,
+                    vp_name,
+                    theme,
+                    failures,
+                    root_selector="#nuclideSplitDrawer",
+                    context_label="nuclideSplitDrawer",
+                )
+                close_btn = drawer.locator(".ns-drawer-close").first
+                if close_btn.is_visible():
+                    close_btn.click()
+                    page.wait_for_timeout(150)
+            else:
+                failures.append(f"[{vp_name}] {route} ({theme}): #nuclideSplitDrawer failed to open")
+
+        if route == "index.html":
+            audit_decision_demo(page, route, vp_name, theme, failures)
+
+            # Toggled Ablation preview + CellGemma CFG + Alt+M panels
+            ab_btn = page.locator("#entryToggleAblation").first
+            zoe_btn = page.locator("#entryToggleZoe").first
+            ab_panel = page.locator("#ablation-preview").first
+            if ab_btn.count() > 0 and ab_btn.is_visible():
+                ab_btn.click()
+                page.wait_for_timeout(180)
+                if ab_panel.is_visible():
+                    check_wcag_contrast(
+                        page,
+                        route,
+                        vp_name,
+                        theme,
+                        failures,
+                        root_selector="#ablation-preview",
+                        context_label="ablation-preview",
+                    )
+                    cfg_tab = page.locator("#abBenchViewTabs [data-ab-view='cfg']").first
+                    if cfg_tab.count() > 0 and cfg_tab.is_visible():
+                        cfg_tab.click()
+                        page.wait_for_timeout(180)
+                        check_wcag_contrast(
+                            page,
+                            route,
+                            vp_name,
+                            theme,
+                            failures,
+                            root_selector="#abBenchPanelCfg",
+                            context_label="abBenchPanelCfg",
+                        )
+                    altm_tab = page.locator("#abBenchViewTabs [data-ab-view='altm']").first
+                    if altm_tab.count() > 0 and altm_tab.is_visible():
+                        altm_tab.click()
+                        page.wait_for_timeout(180)
+                        check_wcag_contrast(
+                            page,
+                            route,
+                            vp_name,
+                            theme,
+                            failures,
+                            root_selector="#abBenchPanelAltm",
+                            context_label="abBenchPanelAltm",
+                        )
+                    disasm_tab = page.locator("#abBenchViewTabs [data-ab-view='disasm']").first
+                    if disasm_tab.count() > 0 and disasm_tab.is_visible():
+                        disasm_tab.click()
+                        page.wait_for_timeout(150)
+                else:
+                    failures.append(f"[{vp_name}] {route} ({theme}): #ablation-preview failed to open")
+                if zoe_btn.count() > 0 and zoe_btn.is_visible():
+                    zoe_btn.click()
+                    page.wait_for_timeout(150)
+
+        elif route == "ablation/index.html":
+            zoom_btn = page.locator("#heroZoomChip").first
+            lightbox = page.locator("#plateLightbox").first
+            if zoom_btn.count() > 0 and zoom_btn.is_visible():
+                zoom_btn.click()
+                page.wait_for_timeout(180)
+                if lightbox.is_visible():
+                    check_wcag_contrast(
+                        page,
+                        route,
+                        vp_name,
+                        theme,
+                        failures,
+                        root_selector="#plateLightbox",
+                        context_label="plateLightbox",
+                    )
+                    lb_close = page.locator("#lightboxClose").first
+                    if lb_close.is_visible():
+                        lb_close.click()
+                        page.wait_for_timeout(150)
+                else:
+                    failures.append(f"[{vp_name}] {route} ({theme}): #plateLightbox failed to open")
+
+    apply_theme(page, "nocturnal")
+
+
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
     if route == "index.html":
-        for req_id in ("#entry-hub", "#entryToggleZoe", "#entryToggleAblation", "#atauSandbox", "#atauBarCanvas"):
+        for req_id in ("#entry-hub", "#entryToggleZoe", "#entryToggleAblation", "#decisionDemo", "#decisionDemoBtns", "#decisionVisual", "#decisionBadge", "#decisionTakeaway"):
             if page.locator(req_id).count() < 1:
                 failures.append(f"[{vp_name}] {route}: missing {req_id}")
+        for legacy_id in ("#atauSandbox", "#atauBarCanvas", "#atauTau"):
+            if page.locator(legacy_id).count() > 0:
+                failures.append(f"[{vp_name}] {route}: legacy element {legacy_id} must be removed")
+
         ab_btn = page.locator("#entryToggleAblation").first
         zoe_btn = page.locator("#entryToggleZoe").first
         ab_panel = page.locator("#ablation-preview").first
@@ -166,17 +662,29 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
             if not zoe_panel.is_visible() or ab_panel.is_visible():
                 failures.append(f"[{vp_name}] {route}: #entryToggleZoe did not restore #zoe-preview")
 
-        tau_slider = page.locator("#atauTau").first
-        if tau_slider.is_visible():
-            tau_slider.fill("45")
-            tau_slider.dispatch_event("input")
-            page.wait_for_timeout(60)
-            if "0.45" not in (page.locator("#atauTauVal").inner_text() or ""):
-                failures.append(f"[{vp_name}] {route}: #atauTau slider did not update #atauTauVal")
-
     elif route == "zoe/index.html":
+        if page.locator("#zoeTauRange").count() > 0:
+            failures.append(f"[{vp_name}] {route}: legacy #zoeTauRange slider must be removed")
         check_tab_group(page, "#zoeThreadList button[role='tab']", route, vp_name, "zoeThreadList", failures)
         check_tab_group(page, "#zoeCapabilityTabs button[role='tab']", route, vp_name, "zoeCapabilityTabs", failures)
+
+        strictness_cases = [
+            ("lenient", "Lenient (broad)"),
+            ("strict", "Strict (high bar)"),
+            ("standard", "Standard (balanced)"),
+        ]
+        for s_key, expected_val in strictness_cases:
+            s_btn = page.locator(f"#zoeStrictnessTabs [data-strictness='{s_key}']").first
+            if s_btn.count() < 1 or not s_btn.is_visible():
+                failures.append(f"[{vp_name}] {route}: missing #zoeStrictnessTabs [data-strictness='{s_key}']")
+                continue
+            s_btn.click()
+            page.wait_for_timeout(60)
+            actual_val = (page.locator("#zoeStrictnessVal").first.inner_text() or "").strip()
+            if actual_val != expected_val:
+                failures.append(
+                    f"[{vp_name}] {route}: clicking data-strictness='{s_key}' set #zoeStrictnessVal to {actual_val!r}, expected {expected_val!r}"
+                )
 
         before_turns = page.locator("#zoeTranscript .zr-turn").count()
         followup_btn = page.locator("#zoeFollowupRow button").first
@@ -201,15 +709,9 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
                 reset_btn.click()
                 page.wait_for_timeout(60)
 
-        tau_range = page.locator("#zoeTauRange").first
-        if tau_range.is_visible():
-            tau_range.fill("0.45")
-            tau_range.dispatch_event("input")
-            page.wait_for_timeout(60)
-            if page.locator("#zoeTauVal").inner_text().strip() != "0.45":
-                failures.append(f"[{vp_name}] {route}: #zoeTauRange did not update #zoeTauVal to 0.45")
-
     elif route == "ablation/index.html":
+        if page.locator(".book-spread .spread-gutter").count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing .spread-gutter spine inside .book-spread")
         check_tab_group(page, "#abCapTabs button[role='tab']", route, vp_name, "abCapTabs", failures)
         check_tab_group(page, "#abDocTabs button[role='tab']", route, vp_name, "abDocTabs", failures)
         check_tab_group(page, "#abSetupOsTabs button[role='tab']", route, vp_name, "abSetupOsTabs", failures)
@@ -372,19 +874,37 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     const h1El = document.querySelector("h1");
                     const h1Text = h1El ? h1El.innerText : "";
                     const bodyText = document.body ? document.body.innerText : "";
+                    const plateImg = document.querySelector('.home-door-plate img[src*="zoe-official-portrait.jpg"]');
+                    const plateRect = plateImg ? plateImg.getBoundingClientRect() : null;
                     return {
                         hasZoeAblationH1: h1Text.includes("Zoe") && h1Text.includes("Ablation"),
-                        hasCreativeIntel: bodyText.includes("Creative Intelligence") && bodyText.includes("next generation of Artificial Intelligence"),
-                        hasPersonalName: /Zoe Ruth Kloster|Nicholas|Kloster/i.test(bodyText)
+                        hasCreativeIntel: bodyText.includes("Creative Renaissance Intelligence") && bodyText.includes("Who is Zoe"),
+                        hasPersonalName: /Zoe Ruth Kloster|Nicholas|Kloster/i.test(bodyText),
+                        portraitFound: Boolean(plateImg),
+                        portraitLoaded: Boolean(plateImg && plateImg.complete && plateImg.naturalWidth > 0),
+                        portraitWidth: plateRect ? Math.round(plateRect.width) : 0
                     };
                 }"""
             )
             if not home_check["hasZoeAblationH1"]:
                 failures.append(f"[{vp_name}] {route}: <h1> must feature Zoe & Ablation")
             if not home_check["hasCreativeIntel"]:
-                failures.append(f"[{vp_name}] {route}: missing Creative Intelligence / next generation of Artificial Intelligence intro")
+                failures.append(f"[{vp_name}] {route}: missing Creative Renaissance Intelligence / Who is Zoe intro")
             if home_check["hasPersonalName"]:
                 failures.append(f"[{vp_name}] {route}: personal name detected in visible text")
+            if not home_check["portraitFound"] or not home_check["portraitLoaded"] or home_check["portraitWidth"] < 110:
+                failures.append(
+                    f"[{vp_name}] {route}: ./assets/zoe-official-portrait.jpg must render prominently (>=110px) inside .home-door-plate "
+                    f"(found={home_check['portraitFound']}, loaded={home_check['portraitLoaded']}, width={home_check['portraitWidth']}px)"
+                )
+
+            # Verify live Show-Don't-Tell exhibits (#exhibitZoeBtns, #exhibitGemBtns, #exhibitAbBtns)
+            for ex_sel, ex_label in [
+                ("#exhibitZoeBtns button[role='tab']", "exhibitZoeBtns"),
+                ("#exhibitGemBtns button[role='tab']", "exhibitGemBtns"),
+                ("#exhibitAbBtns button[role='tab']", "exhibitAbBtns"),
+            ]:
+                check_tab_group(page, ex_sel, route, vp_name, ex_label, failures)
 
         if vp_w >= 1024:
             desktop_nav = page.locator(".ns-desktop-nav").first
@@ -437,6 +957,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
 
             if vp_name == "desktop":
                 audit_desktop_interactions(page, route, vp_name, failures)
+                audit_toggled_panels_in_both_themes(page, route, vp_name, failures)
 
         else:
             mobile_btn = page.locator("#nsMobileMenuBtn").first
@@ -459,6 +980,13 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                 page.wait_for_timeout(80)
                 if mobile_panel.is_visible() or mobile_btn.get_attribute("aria-expanded") != "false":
                     failures.append(f"[{vp_name}] {route}: #nsMobileMenuPanel failed to close on mobile")
+
+            if vp_name == "mobile":
+                for theme in ("nocturnal", "vellum"):
+                    apply_theme(page, theme)
+                    check_wcag_contrast(page, route, vp_name, theme, failures, root_selector=None, context_label="mobile-page")
+                    check_rendered_jargon(page, route, vp_name, theme, failures)
+                apply_theme(page, "nocturnal")
 
         if screenshots_dir is not None:
             capture_theme_screenshots(page, screenshots_dir, vp_name, route)

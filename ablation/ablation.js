@@ -15,7 +15,7 @@
         "command": "ablation gui firmware.bin",
         "provider": "Zoe Safety Net (local deterministic runtime + Gear-1 safe-mode fallback)",
         "cloud_tokens": "Local offline by default",
-        "abstention_gate": "ZoeSafetyNet DLP + Operational Metacognition A_tau(p)",
+        "abstention_gate": "ZoeSafetyNet DLP + Answer / Ask / Abstain Gate",
         "summary": "Default unified Ablation + GEM workbench (gem state -> gem begin -> gem emit) paired with offline safety fencing."
       },
       {
@@ -247,15 +247,15 @@
       id: "arm64-elf",
       name: "router_fw.elf",
       meta: "ARM64 · ELF64 · Stripped",
-      regime: "ACT",
+      regime: "ANSWER",
       regimeClass: "is-act",
-      atau: "A_tau(p) = 1 (Focused sink hypothesis)",
+      atau: "ANSWER (1 focused sink path)",
       fence: "[UNTRUSTED_BINARY_CONTEXT] Fenced · DLP clean",
       receipt: "SHA-384 Merkle · Z3 SAT verified",
       summary: "Interprocedural ARM64 taint traces unvalidated TLV length from recv() into memcpy() at 0x4018a4 after CellGemma strips 64% libc boilerplate.",
       tabs: {
         taint: "[BinaryContext] router_fw.elf | arch=aarch64 | reload=142ms\n[SinkArgClassifier] 0x4018a4 memcpy(x0, x1, x2) -> ARG_PROPAGATED\n[TaintTracker ARM64] source=recv@0x401410 -> hop=2 -> sink=0x4018a4\n[Z3 PathSolver] SAT: tlv_len > dst_cap (dst_cap=0x80, unguarded)",
-        cellgemma: "[CellGemma Theorem 18] CRT/libc baseline subtraction: 118 -> 42 blocks\n[Dominators] Cooper-Harvey-Kennedy tree built (depth=5)\n[Edmonds-Karp Min-Cut] 3 choke-point guard edges isolated\n[Action] Candidate promoted for human analyst verification",
+        cellgemma: "[CellGemma Min-Cut] CRT/libc baseline subtraction: 118 -> 42 blocks\n[Dominators] Cooper-Harvey-Kennedy tree built (depth=5)\n[Edmonds-Karp Min-Cut] 3 choke-point guard edges isolated\n[Action] Candidate promoted for human analyst verification",
         gem: "gem state --session router_fw\ngem begin --pane cfg --focus 0x4018a4\nablation super-re router_fw.elf --json\ngem emit --scene router_cfg.gem  # 7 spatial assertions PASS",
         module: "ablation module create tlv_len_guard --template taint --binary router_fw.elf --register\n[FORGE AST] Pass 1/2: zero forbidden imports (subprocess/socket/ctypes blocked)\n[FORGE Pin] SHA-256 pinned in ~/.ablation/registry.json (fcntl.flock)"
       }
@@ -264,15 +264,15 @@
       id: "tricore-ecu",
       name: "ecu_gateway.hex",
       meta: "TriCore TC1.6x · UDS 0x27",
-      regime: "DELIBERATE",
+      regime: "ASK",
       regimeClass: "is-deliberate",
-      atau: "A_tau(p) = 2 (Verify A2L scaling offset)",
+      atau: "ASK (2 paths tied; verify A2L offset)",
       fence: "[UNTRUSTED_BINARY_CONTEXT] Fenced · ISO 26262 TCL3",
       receipt: "SHA-384 Merkle · 85.29% coverage gate",
       summary: "ECU calibration audit correlates XDF/A2L tables with TriCore TC1.6x UDS SecurityAccess 0x27 seed generation and flags two candidate PRNG paths.",
       tabs: {
         taint: "[ECU Detector] TriCore TC1.6x ROM | base=0x80000000\n[UDS 0x27 Scanner] service_27_handler @ 0x80024c10\n[TaintTracker TriCore] fixed-seed LCG branch detected at 0x80024ca8\n[Known Anomaly Check] Checked against KA-TRICORE-04 (indirect call)",
-        cellgemma: "[CellGemma Theorem 18] AUTOSAR RTE boilerplate subtracted (61% reduction)\n[Min-Cut] 2 seed-derivation entry blocks isolated for review\n[A_tau(p)] Two candidate seed routines survive threshold tau=0.20",
+        cellgemma: "[CellGemma Min-Cut] AUTOSAR RTE boilerplate subtracted (61% reduction)\n[Min-Cut] 2 seed-derivation entry blocks isolated for review\n[Decision Gate] ASK: two candidate seed routines tie above the evidence bar",
         gem: "gem state --session ecu_uds27\ngem begin --pane ecu_cal --focus 0x80024c10\nablation gui ecu_gateway.hex --accessible\ngem emit --scene uds27_taint.gem",
         module: "ablation module create uds27_prng_check --template scanner --binary ecu_gateway.hex\n[FORGE AST] Validated read-only ROM slice inspection\n[SARIF 2.1.0] Emitted CWE-330 diagnostic with byte offsets"
       }
@@ -281,9 +281,9 @@
       id: "win-driver",
       name: "kernel_drv.sys",
       meta: "x86-64 · Windows PE IOCTL",
-      regime: "ACT",
+      regime: "ANSWER",
       regimeClass: "is-act",
-      atau: "A_tau(p) = 1 (METHOD_NEITHER isolated)",
+      atau: "ANSWER (METHOD_NEITHER isolated)",
       fence: "[UNTRUSTED_BINARY_CONTEXT] Fenced · shell=False",
       receipt: "SHA-384 Merkle · PE/SEH verified",
       summary: "Windows PE driver analysis maps IOCTL 0x222004 dispatch, detects unprobed Type3InputBuffer dereference and ExAllocatePoolWithTag integer wrap.",
@@ -300,12 +300,12 @@
       meta: "Android DEX + JNI ARM64",
       regime: "ABSTAIN",
       regimeClass: "is-abstain",
-      atau: "A_tau(p) = 0 (Abstain: native .so stripped)",
+      atau: "ABSTAIN (native .so stripped)",
       fence: "[UNTRUSTED_BINARY_CONTEXT] Fenced · Honest Abstention",
       receipt: "SHA-384 Merkle · Abstention logged",
       summary: "DEX-to-JNI bridge links exported Binder interface to libbridge.so; when native symbol table is encrypted, Zoe abstains cleanly instead of guessing.",
       tabs: {
-        taint: "[Android DEX+JNI] ACC_NATIVE com.example.Bridge.parsePacket\n[JNI Resolver] Matched Java_com_example_Bridge_parsePacket in libbridge.so\n[EntropyMapper] .text section H=7.91 (packed/encrypted stub)\n[Gate] A_tau(p)=0 -> ABSTAIN until unpacked section is supplied",
+        taint: "[Android DEX+JNI] ACC_NATIVE com.example.Bridge.parsePacket\n[JNI Resolver] Matched Java_com_example_Bridge_parsePacket in libbridge.so\n[EntropyMapper] .text section H=7.91 (packed/encrypted stub)\n[Decision Gate] ABSTAIN until unpacked section is supplied",
         cellgemma: "[CellGemma] Refuses speculative CFG min-cut on encrypted bytes (H > 7.5)\n[No Deception] Reports missing unpacked .text rather than inventing pseudo-C",
         gem: "gem state --session mobile_bridge\ngem begin --pane apk_jni --focus libbridge.so\nablation safety --prompt \"Inspect encrypted .text\" --json\ngem emit --scene jni_bridge.gem",
         module: "ablation module create apk_binder_audit --template parser --binary mobile_bridge.apk\n[FORGE AST] Manifest & Binder transaction code extraction verified\n[Status] Ready for manual unpacker input"
@@ -1017,7 +1017,7 @@
           "ablation headless *.bin --sarif macos_batch.sarif",
         checks: [
           "Lightweight command-line installation for macOS terminals and local build agents.",
-          "Full CellGemma Theorem 18 CRT/libc boilerplate subtraction and 16-ISA interprocedural taint.",
+          "Full CellGemma CRT/libc boilerplate subtraction and 16-ISA interprocedural taint.",
           "Zero telemetry, zero cloud lock-in, and cryptographic SHA-384 Merkle audit trails.",
           "Seamless upgrade to full GEM visual workbench anytime via forall.py --profile gem."
         ]

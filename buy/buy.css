@@ -20,12 +20,20 @@ body[data-theme="vellum"] .buy-hero {
     var(--zs-bg);
 }
 
+.buy-hero-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.85fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
 .buy-hero-head {
-  max-width: 780px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 14px;
+  min-width: 0;
 }
 
 .buy-hero-emblem {
@@ -35,12 +43,17 @@ body[data-theme="vellum"] .buy-hero {
   flex-shrink: 0;
 }
 
+.buy-hero-head h1,
+.buy-panel-head h3 {
+  font-family: var(--font-serif, Georgia, serif);
+}
+
 .buy-hero-head h1 {
   margin: 0;
   font-size: clamp(2.1rem, 3.8vw, 3.1rem);
   font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.034em;
+  letter-spacing: -0.03em;
   color: var(--zs-ink);
 }
 
@@ -52,19 +65,21 @@ body[data-theme="vellum"] .buy-hero {
 }
 
 .buy-notice-banner {
-  margin-top: 28px;
-  padding: 18px 22px;
-  border-radius: 12px;
-  border: 1px solid rgba(52, 211, 153, 0.32);
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(52, 211, 153, 0.35);
   background: rgba(52, 211, 153, 0.06);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 body[data-theme="vellum"] .buy-notice-banner {
-  border-color: rgba(4, 120, 87, 0.28);
-  background: rgba(4, 120, 87, 0.055);
+  border-color: rgba(4, 120, 87, 0.32);
+  background: #FFFFFF;
 }
 
 .buy-notice-badge {
@@ -74,6 +89,10 @@ body[data-theme="vellum"] .buy-notice-banner {
   font-weight: 650;
   letter-spacing: 0.06em;
   color: var(--zs-emerald-text);
+}
+
+body[data-theme="vellum"] .buy-notice-badge {
+  color: #065F46;
 }
 
 .buy-notice-banner p {
@@ -200,8 +219,17 @@ body[data-theme="vellum"] .buy-tier-card.is-selected {
 }
 
 .buy-tier-card:disabled {
-  opacity: 0.45;
+  opacity: 0.75;
+  border-style: dashed;
+  border-color: var(--zs-rule-strong);
+  background: var(--zs-bg-elev);
   cursor: not-allowed;
+}
+
+.buy-tier-card:disabled .buy-tier-badge,
+.buy-tier-card:disabled .buy-tier-desc,
+.buy-tier-card:disabled .buy-tier-price small {
+  color: var(--zs-ink);
 }
 
 .buy-tier-badge {
@@ -209,7 +237,7 @@ body[data-theme="vellum"] .buy-tier-card.is-selected {
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: var(--zs-ink-muted);
+  color: var(--zs-ink-soft);
 }
 
 .buy-tier-card.is-selected .buy-tier-badge {
@@ -293,9 +321,16 @@ body[data-theme="vellum"] .buy-select {
   background: #FAF9F6;
 }
 
+.buy-input::placeholder {
+  color: var(--zs-ink-soft);
+  opacity: 1;
+}
+
 .buy-input:disabled,
 .buy-select:disabled {
-  opacity: 0.55;
+  opacity: 0.76;
+  border-style: dashed;
+  color: var(--zs-ink);
   cursor: not-allowed;
 }
 
@@ -332,8 +367,15 @@ body[data-theme="vellum"] .buy-select {
 }
 
 .buy-addon-item.is-disabled {
-  opacity: 0.48;
+  opacity: 0.75;
+  border-style: dashed;
+  border-color: var(--zs-rule-strong);
   cursor: not-allowed;
+}
+
+.buy-addon-item.is-disabled .buy-addon-copy strong span,
+.buy-addon-item.is-disabled .buy-addon-copy small {
+  color: var(--zs-ink);
 }
 
 .buy-addon-copy {
@@ -522,12 +564,24 @@ body[data-theme="vellum"] .buy-select {
   min-width: 0;
 }
 
+body[data-theme="vellum"] .buy-addon-copy strong span {
+  color: #115E59;
+}
+
+body[data-theme="vellum"] .buy-inline-note {
+  color: #92400E;
+}
+
+body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
+  color: #065F46;
+}
+
 .buy-meta-tile span {
   font-family: var(--zs-mono);
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--zs-ink-muted);
+  color: var(--zs-ink-soft);
 }
 
 .buy-meta-tile strong {
@@ -590,6 +644,7 @@ body[data-theme="vellum"] .buy-select {
 }
 
 @media (max-width: 1040px) {
+  .buy-hero-spread,
   .buy-layout {
     grid-template-columns: 1fr;
   }

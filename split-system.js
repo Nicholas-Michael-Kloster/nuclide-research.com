@@ -32,7 +32,7 @@
 
   var MOBILE_NAV_ITEMS = [
     { slug: "home", label: "Home (Zoe | Ablation)", sub: "Centered Zoe | Ablation selector, introductions, live previews & overview", href: "index.html" },
-    { slug: "zoe", label: "Zoe Conversation Room", sub: "100% offline multi-turn research partner showcase & A_tau(p) calibration", href: "zoe/index.html" },
+    { slug: "zoe", label: "Zoe Conversation Room", sub: "100% offline multi-turn research partner showcase & Answer / Ask / Abstain gate", href: "zoe/index.html" },
     { slug: "ablation", label: "Ablation + GEM Workbench", sub: "37+ ISA static & symbolic binary analysis, CellGemma, Alt+M & 620 docs", href: "ablation/index.html" },
     { slug: "buy", label: "Buy, Download & Pricing", sub: "Ablation & Zoe package selector, static order packet & SHA-256/SHA-384 manifest", href: "buy/index.html" },
     { slug: "values", label: "Values & Constitution", sub: "No Deception pledge, Epistemic Firewall & 7 constitutional invariants", href: "values/index.html" }
@@ -42,18 +42,18 @@
     {
       slug: "home",
       title: "Home: Zoe | Ablation",
-      sub: "Two-way entry selector, introductions to Zoe, GEM & Ablation, and live previews",
+      sub: "Two-way entry selector, interactive exhibits for Who is Zoe (CRI), GEM & Ablation, and live previews",
       badge: "HOME",
       href: "index.html",
-      keywords: "home zoe ablation gem creative intelligence entry"
+      keywords: "home zoe who is zoe ablation gem creative renaissance intelligence cri entry"
     },
     {
       slug: "zoe",
-      title: "Zoe Conversation Room",
-      sub: "Multi-turn research partner threads, capability lenses, follow-ups & A_tau(p) telemetry",
-      badge: "ZOE ROOM",
+      title: "Who is Zoe (Conversation Room)",
+      sub: "Creative Renaissance Intelligence (CRI): multi-turn research partner threads, capability lenses & Answer / Ask / Abstain gate",
+      badge: "ZOE · CRI",
       href: "zoe/index.html",
-      keywords: "zoe conversation room creative intelligence research partner atau uncertainty"
+      keywords: "who is zoe conversation room creative renaissance intelligence cri research partner answer ask abstain uncertainty"
     },
     {
       slug: "values",

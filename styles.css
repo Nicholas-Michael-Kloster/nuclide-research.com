@@ -13,9 +13,10 @@
   --zs-well: #070709;
   --zs-ink: #F4F4F5;
   --zs-ink-soft: #A1A1AA;
-  --zs-ink-muted: #82828C;
+  --zs-ink-muted: #9494A0;
   --zs-accent: #E11D48;
   --zs-accent-soft: #FB7185;
+  --zs-accent-ink: #FFFFFF;
   --zs-teal: #14B8A6;
   --zs-teal-text: #2DD4BF;
   --zs-emerald: #34D399;
@@ -76,7 +77,7 @@
 
   /* Local System Typography Stacks (Zero Webfonts) */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: var(--font-sans);
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 
   --radius-sm: 8px;
@@ -94,51 +95,76 @@ body[data-theme="vellum"] {
   --zs-bg-elev: #F3F2EE;
   --zs-surface: #FFFFFF;
   --zs-surface-2: #F4F4F6;
-  --zs-well: #14141B;
+  --zs-well: #111116;
   --zs-ink: #09090B;
-  --zs-ink-soft: #52525B;
-  --zs-ink-muted: #666670;
+  --zs-ink-soft: #3F3F46;
+  --zs-ink-muted: #52525B;
   --zs-accent: #BE123C;
-  --zs-accent-soft: #BE123C;
+  --zs-accent-soft: #9F1239;
+  --zs-accent-ink: #FFFFFF;
   --zs-teal: #0F766E;
-  --zs-teal-text: #0F766E;
+  --zs-teal-text: #115E59;
   --zs-emerald: #047857;
-  --zs-emerald-text: #047857;
-  --zs-amber: #B45309;
-  --zs-rule: rgba(9, 9, 11, 0.09);
-  --zs-rule-strong: rgba(9, 9, 11, 0.16);
+  --zs-emerald-text: #065F46;
+  --zs-amber: #92400E;
+  --zs-rule: rgba(9, 9, 11, 0.10);
+  --zs-rule-strong: rgba(9, 9, 11, 0.18);
   --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --zs-shadow-window: 0 24px 60px -20px rgba(9, 9, 11, 0.12), 0 0 0 1px rgba(9, 9, 11, 0.09);
   --zs-shadow-card: 0 10px 28px -12px rgba(9, 9, 11, 0.07);
 
+  /* Re-bind ALL semantic aliases for Daylight Vellum so descendants never inherit dark values */
+  --bg-page: #FAF9F6;
+  --bg-page-alt: #F3F2EE;
+  --bg-alt: #F3F2EE;
+  --bg-card: #FFFFFF;
+  --bg-card-elev: #F4F4F6;
+  --bg-void: #111116;
+
+  --ink: #09090B;
+  --ink-soft: #3F3F46;
+  --ink-muted: #52525B;
+  --ink-dark: #09090B;
+  --ink-dark-muted: #52525B;
+
+  --accent: #BE123C;
   --ruby: #BE123C;
   --ruby-bright: #E11D48;
   --vermilion: #BE123C;
   --rose: #9F1239;
   --orchid: #7E22CE;
-  --gold: #B45309;
-  --gold-bright: #D97706;
-  --teal: #0F766E;
+  --gold: #92400E;
+  --gold-bright: #B45309;
+  --teal: #115E59;
   --aqua: #0F766E;
   --emerald: #047857;
-  --mint: #047857;
+  --mint: #065F46;
 
-  --surface: rgba(9, 9, 11, 0.03);
-  --surface-strong: rgba(9, 9, 11, 0.065);
-  --rule-soft: rgba(9, 9, 11, 0.05);
+  --rule: rgba(9, 9, 11, 0.10);
+  --rule-ruby: rgba(190, 18, 60, 0.26);
+  --rule-soft: rgba(9, 9, 11, 0.06);
+  --surface: rgba(9, 9, 11, 0.035);
+  --surface-strong: rgba(9, 9, 11, 0.075);
+  --border: rgba(9, 9, 11, 0.10);
+  --border-strong: rgba(9, 9, 11, 0.18);
+  --ivory-border: rgba(9, 9, 11, 0.10);
+  --ivory-card: #FFFFFF;
+  --ivory-bg: #F3F2EE;
+  --ruby-border: rgba(190, 18, 60, 0.28);
 }
 
 /* Accent Swatch Variations */
-body[data-aura="aqua"] { --zs-accent: #14B8A6; --zs-accent-soft: #2DD4BF; --aura-tint: rgba(20, 184, 166, 0.14); --aura-border: #14B8A6; }
-body[data-aura="gold"] { --zs-accent: #D97706; --zs-accent-soft: #FBBF24; --aura-tint: rgba(217, 119, 6, 0.14); --aura-border: #D97706; }
-body[data-aura="mint"] { --zs-accent: #10B981; --zs-accent-soft: #34D399; --aura-tint: rgba(16, 185, 129, 0.14); --aura-border: #10B981; }
+body[data-aura="aqua"] { --zs-accent: #14B8A6; --zs-accent-soft: #2DD4BF; --zs-accent-ink: #09090B; --aura-tint: rgba(20, 184, 166, 0.14); --aura-border: #14B8A6; }
+body[data-aura="gold"] { --zs-accent: #D97706; --zs-accent-soft: #FBBF24; --zs-accent-ink: #09090B; --aura-tint: rgba(217, 119, 6, 0.14); --aura-border: #D97706; }
+body[data-aura="mint"] { --zs-accent: #10B981; --zs-accent-soft: #34D399; --zs-accent-ink: #09090B; --aura-tint: rgba(16, 185, 129, 0.14); --aura-border: #10B981; }
 body[data-aura="orchid"] { --zs-accent: #9333EA; --zs-accent-soft: #C084FC; --aura-tint: rgba(147, 51, 234, 0.14); --aura-border: #9333EA; }
 body[data-aura="rose"] { --zs-accent: #E11D48; --zs-accent-soft: #FDA4AF; --aura-tint: rgba(225, 29, 72, 0.14); --aura-border: #FB7185; }
 
-body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #0F766E; --zs-accent-soft: #0F766E; }
-body[data-theme="vellum"][data-aura="gold"] { --zs-accent: #B45309; --zs-accent-soft: #B45309; }
-body[data-theme="vellum"][data-aura="mint"] { --zs-accent: #047857; --zs-accent-soft: #047857; }
-body[data-theme="vellum"][data-aura="orchid"] { --zs-accent: #7E22CE; --zs-accent-soft: #7E22CE; }
+body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #0F766E; --zs-accent-soft: #115E59; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="gold"] { --zs-accent: #92400E; --zs-accent-soft: #92400E; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="mint"] { --zs-accent: #047857; --zs-accent-soft: #065F46; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="orchid"] { --zs-accent: #7E22CE; --zs-accent-soft: #6B21A8; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="rose"] { --zs-accent: #BE123C; --zs-accent-soft: #9F1239; --zs-accent-ink: #FFFFFF; }
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -179,16 +205,59 @@ code, pre, kbd, samp {
 
 code {
   font-size: 0.875em;
-  padding: 1px 6px;
+  padding: 2px 6px;
   border-radius: 5px;
   background: var(--surface-strong);
-  color: var(--ink);
+  color: var(--zs-ink);
+  border: 1px solid var(--zs-rule);
 }
 
 pre code {
   background: transparent;
   padding: 0;
+  border: 0;
   border-radius: 0;
+  color: inherit;
+}
+
+/* Dark-Well Token Scope: Isolate intentionally dark terminal/code plates from Vellum ink */
+.velvet-terminal,
+.velvet-plate.verification-plate,
+.zr-code-well,
+.ab-doc-pre,
+.ab-doc-code,
+.zs-bench-cmd,
+.zs-disasm-trace,
+.home-ex-gem-stage,
+.home-ex-ab-stage {
+  --zs-ink: #F4F4F5;
+  --zs-ink-soft: #D4D4D8;
+  --zs-ink-muted: #A1A1AA;
+  --zs-teal-text: #2DD4BF;
+  --zs-accent-soft: #FB7185;
+  --zs-emerald-text: #34D399;
+  --ink: #F4F4F5;
+  --ink-soft: #D4D4D8;
+  --ink-muted: #A1A1AA;
+  --surface-strong: rgba(255, 255, 255, 0.12);
+  --zs-rule: rgba(255, 255, 255, 0.14);
+}
+
+.velvet-plate.verification-plate code,
+.velvet-terminal code:not(pre code),
+.zr-code-well code:not(pre code),
+.ab-doc-code code:not(pre code),
+.home-ex-gem-stage code,
+.home-ex-ab-stage code {
+  color: #F4F4F5;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--zs-ink-muted);
+  opacity: 1;
 }
 
 :focus-visible {
@@ -253,9 +322,10 @@ body[data-theme="vellum"] :focus-visible {
 
 .chapter-head h2 {
   margin: 0;
+  font-family: var(--font-serif);
   font-size: clamp(1.7rem, 2.9vw, 2.4rem);
-  font-weight: 650;
-  letter-spacing: -0.03em;
+  font-weight: 680;
+  letter-spacing: -0.025em;
   line-height: 1.12;
   color: var(--ink);
 }

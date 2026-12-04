@@ -14,7 +14,7 @@
     },
     measurement: {
       kicker: "STAGE 01 \u00B7 MEASUREMENT != EVIDENCE",
-      body: "Example: Ablation disassembles an ELF function or Zoe records an A_tau(p) distribution across candidate explanations. At this stage, the record captures inputs, architecture flags, and tau threshold without declaring truth."
+      body: "Example: Ablation disassembles an ELF function or Zoe weighs competing explanations side by side. At this stage, the record captures inputs, architecture flags, and raw counts without declaring truth."
     },
     evidence: {
       kicker: "STAGE 02 \u00B7 EVIDENCE != BELIEF UPDATE",
@@ -22,7 +22,7 @@
     },
     belief: {
       kicker: "STAGE 03 \u00B7 BELIEF UPDATE != ACTION",
-      body: "Example: Recording that Hypothesis B survived falsification while Candidate A was eliminated updates the session ledger and sets A_tau(p) = 1. This state change is strictly informational and executes zero patches or network calls."
+      body: "Example: Recording that one explanation survived checks while another was ruled out updates the session ledger and sets the gate to ANSWER. This state change is strictly informational and executes zero patches or network calls."
     },
     action: {
       kicker: "STAGE 04 \u00B7 REVIEW-REQUIRED ACTION GATE",

@@ -39,12 +39,12 @@
     {
       "kicker": "04 \u00b7 CROSS-VERSION & CROSS-VENDOR HOMOLOGY",
       "title": "Survives Recompilation, Stripping & Patch Shifts",
-      "detail": "Vendors ship silent firmware patches that scramble every virtual address. Ablation pairs warp-invariant DTWMatcher, O(n log n) STOMP MatrixProfileDiff, 3-stage VersionDelta, 5-signal StructuralSim, and CellGemma Theorem 18 boilerplate subtraction to port function names and locate newly inserted bounds checks across builds and vendors automatically."
+      "detail": "Vendors ship silent firmware patches that scramble every virtual address. Ablation pairs warp-invariant DTWMatcher, O(n log n) STOMP MatrixProfileDiff, 3-stage VersionDelta, 5-signal StructuralSim, and CellGemma CRT/libc boilerplate subtraction to port function names and locate newly inserted bounds checks across builds and vendors automatically."
     },
     {
       "kicker": "05 \u00b7 BRING ANY LLM + ZOE CONSTITUTIONAL SAFETY NET",
       "title": "Zero Model Lock-In. Measurable Security Bounds.",
-      "detail": "Run local offline Zoe triage by default, or attach any Local Offline Runtime, Loopback Workstation Server, or Custom External Endpoint / CLI at your own risk (--model, --base-url) alongside the embedded Zoe allgems hub (zoe/guiai-lab/). Every turn passes through ZoeSafetyNet: NFKD homoglyph firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Autonomy A(S) and Operational Metacognition A_tau(p) telemetry, and SHA-384 Merkle receipts."
+      "detail": "Run local offline Zoe triage by default, or attach any Local Offline Runtime, Loopback Workstation Server, or Custom External Endpoint / CLI at your own risk (--model, --base-url) alongside the embedded Zoe allgems hub (zoe/guiai-lab/). Every turn passes through ZoeSafetyNet: NFKD homoglyph firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Answer / Ask / Abstain decision gate telemetry, and SHA-384 Merkle receipts."
     },
     {
       "kicker": "06 \u00b7 TRANSPARENT COMMERCIAL & ACADEMIC LICENSING",
@@ -79,7 +79,7 @@
     },
     {
       "dimension": "AI / LLM Integration & Safety",
-      "ablation": "Bring any LLM or external CLI agent at your own risk behind ZoeSafetyNet (DLP, NFKD firewall, A(S), SHA-384 Merkle) + Zoe allgems hub",
+      "ablation": "Bring any LLM or external CLI agent at your own risk behind ZoeSafetyNet (DLP, NFKD firewall, Answer / Ask / Abstain gate, SHA-384 Merkle) + Zoe allgems hub",
       "legacy": "Vendor-locked cloud assistants or unfenced external scripts",
       "oss": "Ad-hoc community wrappers with no DLP, data fencing, or Merkle receipts"
     },
@@ -117,8 +117,8 @@
           ]
         },
         {
-          "name": "Operational Metacognition",
-          "desc": "Measures and records next-token forecast breadth with a local model",
+          "name": "Answer / Ask / Abstain Gate",
+          "desc": "Scores candidate explanations against a local evidence bar to choose Answer, Ask, or Abstain",
           "code": [
             "gem-lab/gem/accessible_volume.py",
             "gem-lab/gem/cli.py"
@@ -1134,14 +1134,14 @@
         },
         {
           "name": "Zoe Stability & Security Safety Net",
-          "desc": "NFKD homoglyph prompt firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Autonomy A(S) / Operational Metacognition A_tau(p) telemetry, and SHA-384 Merkle receipts.",
+          "desc": "NFKD homoglyph prompt firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Answer / Ask / Abstain decision gate telemetry, and SHA-384 Merkle receipts.",
           "code": [
             "ablation/zoe_stem/safety_net.py"
           ]
         },
         {
           "name": "CellGemma Bio-Binary Engine",
-          "desc": "Theorem 18 Stage-0 boilerplate mean-shift subtraction, iterative Cooper-Harvey-Kennedy CFG dominators, Edmonds-Karp min-cut, and behavioral shift indexing.",
+          "desc": "CRT/libc boilerplate mean-shift subtraction, iterative Cooper-Harvey-Kennedy CFG dominators, Edmonds-Karp min-cut, and behavioral shift indexing.",
           "code": [
             "ablation/zoe_stem/cellgemma_re.py"
           ]
@@ -1280,7 +1280,7 @@
       "sections": [
         {
           "heading": "Zoe Stability & Security Safety Net (5 Pillars)",
-          "body": "1) Autonomy Equation A(S) separating refusal integrity from unsafe compliance; 2) Operational Metacognition A_tau(p) & K_phi(p) preventing premature hypothesis narrowing; 3) Theorem 15 Multi-Agent Consensus & Abstention Arbitration; 4) Constitutional & Prompt-Injection Firewall (NFKD homoglyph normalization, untrusted binary data fencing, shell=False, loopback SSRF checks, ordered outbound DLP secret redaction); 5) Thread-safe CNSA 2.0 SHA-384 Merkle Receipt Chain.",
+          "body": "1) Refusal boundary separating safe guidance from unsafe compliance; 2) Answer / Ask / Abstain decision gate preventing premature guesses when evidence ties or is missing; 3) Multi-check abstention arbitration; 4) Constitutional & Prompt-Injection Firewall (NFKD homoglyph normalization, untrusted binary data fencing, shell=False, loopback SSRF checks, ordered outbound DLP secret redaction); 5) Thread-safe CNSA 2.0 SHA-384 Merkle Receipt Chain.",
           "code": "ablation safety --prompt \"Audit strcpy at 0x401200\" --binary target.elf --json"
         },
         {
@@ -1877,7 +1877,7 @@
     },
     {
       "slug": "accessible-volume",
-      "title": "Operational Metacognition",
+      "title": "Answer / Ask / Abstain Decision Gate",
       "summary": "A selected token or generated response records an outcome, not the shape of the forecast that produced it. Lab selections and evidence need a reproducible breadth measurement that can be compared across time without claiming correctness or safety."
     },
     {

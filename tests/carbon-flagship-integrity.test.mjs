@@ -195,7 +195,7 @@ test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced 
   }
 });
 
-test("all 5 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe60", () => {
+test("all 5 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
   const pageIds = new Map();
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -217,16 +217,16 @@ test("all 5 HTML pages enforce strict CSP, zero inline styles/handlers, zero ext
     assert.equal(/\sstyle\s*=/i.test(html), false, `${rel} must contain zero inline style= attributes`);
     assert.equal(/\son[a-z]+\s*=/i.test(html), false, `${rel} must contain zero inline on*= event handlers`);
     assert.equal(html.includes("\u2014") || /&mdash;/i.test(html), false, `${rel} must contain zero U+2014 or &mdash;`);
-    assert.ok(html.includes("split-system.css?v=zoe60"), `${rel} must load split-system.css?v=zoe60`);
-    assert.ok(html.includes("split-system.js?v=zoe60"), `${rel} must load split-system.js?v=zoe60`);
-    assert.ok(html.includes("chrome.js?v=zoe60"), `${rel} must load chrome.js?v=zoe60`);
+    assert.ok(html.includes("split-system.css?v=zoe61"), `${rel} must load split-system.css?v=zoe61`);
+    assert.ok(html.includes("split-system.js?v=zoe61"), `${rel} must load split-system.js?v=zoe61`);
+    assert.ok(html.includes("chrome.js?v=zoe61"), `${rel} must load chrome.js?v=zoe61`);
 
     const assetTags = html.match(/<(?:link\b[^>]*rel=["']stylesheet["']|script\b[^>]*\bsrc=)[^>]*>/gi) || [];
     assert.ok(assetTags.length >= 4, `${rel} must reference stylesheet/script assets`);
     for (const tag of assetTags) {
       const urlMatch = tag.match(/\b(?:href|src)=["']([^"']+)["']/i);
       assert.ok(urlMatch, `${rel} asset tag missing href/src: ${tag}`);
-      assert.ok(urlMatch[1].includes("?v=zoe60"), `${rel} asset tag must use ?v=zoe60: ${urlMatch[1]}`);
+      assert.ok(urlMatch[1].includes("?v=zoe61"), `${rel} asset tag must use ?v=zoe61: ${urlMatch[1]}`);
     }
 
     assert.equal(/<(?:script|img|video|source)\b[^>]*\bsrc="https?:\/\//i.test(html), false, `External CDN src forbidden in ${rel}`);
@@ -355,14 +355,17 @@ test("zero personal names, zero third-party model/company names in Zoe & product
   assert.equal(legacyHits.length, 0, `Legacy clutter/U+2014/banned terms found:\n${legacyHits.join("\n")}`);
 });
 
-test("index.html features centered 'Zoe | Ablation' entry, Zoe/GEM/Ablation introductions, interactive previews, Buy summary, and Values", () => {
+test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3-state decision demo, introductions, previews, Buy summary, and Values", () => {
   const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const ablationHtml = fs.readFileSync(path.join(REPO_ROOT, "ablation", "index.html"), "utf8");
   const zoeGemSvg = fs.readFileSync(path.join(REPO_ROOT, "assets", "zoe-gem.svg"), "utf8");
 
   assert.equal(/<image\b/i.test(zoeGemSvg), false, "assets/zoe-gem.svg must be pure vector SVG");
   assert.ok(home.includes("./assets/zoe-official-portrait.jpg"), "index.html must include ./assets/zoe-official-portrait.jpg");
+  assert.ok(home.includes("home-door-plate"), "index.html must feature Zoe portrait inside .home-door-plate");
   assert.ok(home.includes("./assets/zoe-gem.svg"), "index.html must include ./assets/zoe-gem.svg");
   assert.ok(home.includes('data-theme="nocturnal"'), "index.html must default to Nocturnal theme");
+  assert.ok(ablationHtml.includes("spread-gutter"), "ablation/index.html must include .spread-gutter spine inside .book-spread");
 
   for (const idAttr of [
     'id="top"',
@@ -372,8 +375,11 @@ test("index.html features centered 'Zoe | Ablation' entry, Zoe/GEM/Ablation intr
     'id="introductions"',
     'id="zoe-preview"',
     'id="ablation-preview"',
-    'id="atauSandbox"',
-    'id="atauBarCanvas"',
+    'id="decisionDemo"',
+    'id="decisionDemoBtns"',
+    'id="decisionVisual"',
+    'id="decisionBadge"',
+    'id="decisionTakeaway"',
     'id="buy"',
     'id="values"',
     'id="invariantsGrid"'
@@ -381,10 +387,19 @@ test("index.html features centered 'Zoe | Ablation' entry, Zoe/GEM/Ablation intr
     assert.ok(home.includes(idAttr), `index.html missing contract element ${idAttr}`);
   }
 
+  for (const decisionKey of ['data-decision="answer"', 'data-decision="ask"', 'data-decision="abstain"']) {
+    assert.ok(home.includes(decisionKey), `index.html #decisionDemoBtns missing ${decisionKey}`);
+  }
+
+  for (const removedId of ['id="atauSandbox"', 'id="atauBarCanvas"', 'id="atauTau"']) {
+    assert.equal(home.includes(removedId), false, `index.html must NOT contain legacy ${removedId}`);
+  }
+
   for (const reqText of [
     "Zoe",
-    "Creative Intelligence",
-    "next generation of Artificial Intelligence",
+    "Who is Zoe",
+    "Creative Renaissance Intelligence",
+    "CRI",
     "Graphics Environment Manager",
     "gem state",
     "gem begin",
