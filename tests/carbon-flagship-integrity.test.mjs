@@ -11,6 +11,7 @@ const EXPECTED_PAGES = [
   "ablation/index.html",
   "buy/index.html",
   "index.html",
+  "slides/index.html",
   "values/index.html",
   "zoe/index.html"
 ];
@@ -105,9 +106,9 @@ function walkRepoSourceFiles(dir, out = []) {
   return out;
 }
 
-test("repository contains strictly the 5 active HTML pages and all 19 off-scope directories and legacy files remain deleted", () => {
+test("repository contains strictly the 6 active HTML pages and all 19 off-scope directories and legacy files remain deleted", () => {
   const pages = collectHtmlPages();
-  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 5 active HTML pages, found: ${pages.join(", ")}`);
+  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 6 active HTML pages, found: ${pages.join(", ")}`);
 
   for (const dir of DELETED_DIRS) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, dir)), false, `Deleted directory still exists: ${dir}/`);
@@ -195,7 +196,7 @@ test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced 
   }
 });
 
-test("all 5 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
+test("all 6 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
   const pageIds = new Map();
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -258,7 +259,7 @@ test("all 5 HTML pages enforce strict CSP, zero inline styles/handlers, zero ext
   }
 });
 
-test("all 5 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
+test("all 6 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.ok(
@@ -317,7 +318,7 @@ test("zero personal names, zero third-party model/company names in Zoe & product
     { name: "Legacy $0 / Classroom / Zoe Core tier", re: /\$0\s*\/\s*yr|\btier-zoe-core\b|\bZoe Core\b|\bClassroom Academic\b|\bbuyAddonClassroom\b/i }
   ];
 
-  const vendorProtectedPrefixes = ["zoe/", "ablation/", "buy/", "values/"];
+  const vendorProtectedPrefixes = ["zoe/", "slides/", "ablation/", "buy/", "values/"];
   const vendorProtectedFiles = new Set(["index.html", "zoe-toys.js", "app.js", "split-system.js", "sisters-data.json"]);
 
   for (const full of sourceFiles) {

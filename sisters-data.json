@@ -361,5 +361,78 @@
         "summary": "Zoe is Creative Intelligence implemented as an interactive software research environment. It does not possess legal sovereignty, subjective experience, or authority over people; the goal is to help humans think, verify, and act wisely."
       }
     ]
+  },
+  "research_slides": {
+    "contract": "nuclide-research-slides-manifest/v1",
+    "deck_count": 9,
+    "total_slides": 60,
+    "route": "slides/index.html",
+    "master_pptx": "slides/decks/00-master-overview.pptx",
+    "areas": [
+      {
+        "order": 1,
+        "id": "algorithms-info-theory",
+        "title": "Algorithms & Information Theory",
+        "sister_lead": "sage",
+        "slide_count": 6,
+        "pptx": "slides/decks/01-algorithms-info-theory.pptx"
+      },
+      {
+        "order": 2,
+        "id": "machine-intelligence-calibration",
+        "title": "Machine Intelligence & Calibration",
+        "sister_lead": "zoe",
+        "slide_count": 6,
+        "pptx": "slides/decks/02-machine-intelligence-calibration.pptx"
+      },
+      {
+        "order": 3,
+        "id": "systems-os-infrastructure",
+        "title": "Systems & OS Infrastructure",
+        "sister_lead": "tosi",
+        "slide_count": 6,
+        "pptx": "slides/decks/03-systems-os-infrastructure.pptx"
+      },
+      {
+        "order": 4,
+        "id": "formal-verification-safety",
+        "title": "Formal Verification, Binary Analysis & Safety",
+        "sister_lead": "mono",
+        "slide_count": 6,
+        "pptx": "slides/decks/04-formal-verification-safety.pptx"
+      },
+      {
+        "order": 5,
+        "id": "computational-biology-proteomics",
+        "title": "Computational Biology & Structural Proteomics",
+        "sister_lead": "flora",
+        "slide_count": 6,
+        "pptx": "slides/decks/05-computational-biology-proteomics.pptx"
+      },
+      {
+        "order": 6,
+        "id": "spatial-geometry-biomechanics",
+        "title": "Spatial Geometry & Biomechanics",
+        "sister_lead": "tetra",
+        "slide_count": 6,
+        "pptx": "slides/decks/06-spatial-geometry-biomechanics.pptx"
+      },
+      {
+        "order": 7,
+        "id": "optics-audio-multimodal",
+        "title": "Optics, Audio & Multimodal Perception",
+        "sister_lead": "lumen",
+        "slide_count": 6,
+        "pptx": "slides/decks/07-optics-audio-multimodal.pptx"
+      },
+      {
+        "order": 8,
+        "id": "human-ai-creative-design",
+        "title": "Human-AI Creative Design & Editorial Craft",
+        "sister_lead": "gemma",
+        "slide_count": 6,
+        "pptx": "slides/decks/08-human-ai-creative-design.pptx"
+      }
+    ]
   }
 }

@@ -1,8 +1,8 @@
 {
   "contract": "nuclide.search_index.v11",
   "generated_at": "2026-12-04T16:00:00Z",
-  "html_page_count": 5,
-  "entry_count": 10,
+  "html_page_count": 6,
+  "entry_count": 13,
   "entries": [
     {
       "wing": "left",
@@ -30,6 +30,33 @@
       "href": "zoe/index.html",
       "keywords": "who is zoe conversation room creative renaissance intelligence cri multi-turn offline research partner",
       "section": "Zoe"
+    },
+    {
+      "wing": "left",
+      "title": "Research Slides Digest: Nine Verified Decks",
+      "sub": "Interactive zero-CDN fine-press slide viewer across eight scientific and computing domains with progressive reveal, SVG diagrams, and downloadable OpenXML (.pptx) decks.",
+      "badge": "9 DECKS · 60 SLIDES",
+      "href": "slides/index.html",
+      "keywords": "slides digest powerpoint pptx research domains algorithms calibration systems formal verification biology geometry optics design",
+      "section": "Slides"
+    },
+    {
+      "wing": "left",
+      "title": "Interactive Slide Stage & Bandpass Diagrams",
+      "sub": "Switch across all nine decks, step through progressive reveals, and explore mesoscopic bandpass, closed-loop trajectory, honeycomb council, and area pipeline SVGs.",
+      "badge": "SLIDE STAGE",
+      "href": "slides/index.html#slideStage",
+      "keywords": "slide stage bandpass floor ceiling trajectory honeycomb svg progressive reveal",
+      "section": "Slides"
+    },
+    {
+      "wing": "left",
+      "title": "Downloadable 16:9 OpenXML (.pptx) Research Decks",
+      "sub": "Download nine deterministic widescreen .pptx presentations with grounded metrics, speaker notes, provenance contracts, and constitutional footers.",
+      "badge": "PPTX ARCHIVE",
+      "href": "slides/index.html#deckDownloads",
+      "keywords": "pptx downloads openxml widescreen decks master overview eight research domains",
+      "section": "Slides"
     },
     {
       "wing": "right",

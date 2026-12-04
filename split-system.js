@@ -1,7 +1,7 @@
 /* ==========================================================================
    nuclide-research.com/split-system.js
-   Shared 5-Route Navigation Bar, Slide-Down Mobile Menu, Theme Sync & Search Drawer
-   Routes: Home, Zoe, Ablation + GEM, Buy & Download, Values | Cache: ?v=zoe60
+   Shared 6-Route Navigation Bar, Slide-Down Mobile Menu, Theme Sync & Search Drawer
+   Routes: Home, Zoe, Slides, Ablation + GEM, Buy & Download, Values | Cache: ?v=zoe61
    100% Vanilla JS | Strict CSP 'self' | Zero External CDNs
    ========================================================================== */
 (function () {
@@ -25,6 +25,7 @@
   var DESKTOP_NAV_ITEMS = [
     { slug: "home", label: "Home", path: "index.html", desc: "Zoe | Ablation centered entry, three-pillar introductions, previews, Buy & Values" },
     { slug: "zoe", label: "Zoe", path: "zoe/index.html", desc: "Interactive offline Zoe conversation room: multi-turn research partner showcase" },
+    { slug: "slides", label: "Slides", path: "slides/index.html", desc: "Interactive 9-deck research digest across 8 scientific & computing domains with downloadable .pptx decks" },
     { slug: "ablation", label: "Ablation + GEM", path: "ablation/index.html", desc: "Ablation v3.0 + GEM 37+ ISA binary analysis workbench, CellGemma, Alt+M & 620 docs" },
     { slug: "buy", label: "Buy & Download", path: "buy/index.html", desc: "Ablation ($2,499 to $39,999/yr) & Zoe pricing configurator, static order packet & integrity manifest" },
     { slug: "values", label: "Values", path: "values/index.html", desc: "No Deception pledge, Epistemic Firewall & Zoe's 10-Article Constitution" }
@@ -33,6 +34,7 @@
   var MOBILE_NAV_ITEMS = [
     { slug: "home", label: "Home (Zoe | Ablation)", sub: "Centered Zoe | Ablation selector, introductions, live previews & overview", href: "index.html" },
     { slug: "zoe", label: "Zoe Conversation Room", sub: "100% offline multi-turn research partner showcase & Answer / Ask / Abstain gate", href: "zoe/index.html" },
+    { slug: "slides", label: "Research Slides Digest", sub: "Interactive 9-deck research digest across 8 domains with downloadable .pptx decks", href: "slides/index.html" },
     { slug: "ablation", label: "Ablation + GEM Workbench", sub: "37+ ISA static & symbolic binary analysis, CellGemma, Alt+M & 620 docs", href: "ablation/index.html" },
     { slug: "buy", label: "Buy, Download & Pricing", sub: "Ablation & Zoe package selector, static order packet & SHA-256/SHA-384 manifest", href: "buy/index.html" },
     { slug: "values", label: "Values & Constitution", sub: "No Deception pledge, Epistemic Firewall & 7 constitutional invariants", href: "values/index.html" }
@@ -54,6 +56,14 @@
       badge: "ZOE · CRI",
       href: "zoe/index.html",
       keywords: "who is zoe conversation room creative renaissance intelligence cri research partner answer ask abstain uncertainty"
+    },
+    {
+      slug: "slides",
+      title: "Research Slides Digest (9 Decks)",
+      sub: "Interactive 9-deck research digest across 8 scientific & computing domains with downloadable .pptx decks",
+      badge: "9 DECKS · PPTX",
+      href: "slides/index.html",
+      keywords: "slides pptx decks digest swellmark bandpass eight domains algorithms biology geometry optics"
     },
     {
       slug: "values",
@@ -115,7 +125,7 @@
 
   function currentPageSlug() {
     var path = (window.location && window.location.pathname) ? window.location.pathname : "";
-    var slugs = ["zoe", "ablation", "buy", "values"];
+    var slugs = ["zoe", "slides", "ablation", "buy", "values"];
     for (var i = 0; i < slugs.length; i += 1) {
       if (path.indexOf("/" + slugs[i] + "/") !== -1) {
         return slugs[i];
@@ -245,7 +255,7 @@
     }
     brandWrap.appendChild(homeLink);
 
-    // 2. Desktop Navigation (5 Canonical Routes)
+    // 2. Desktop Navigation (6 Canonical Routes)
     var desktopNav = makeEl("div", "ns-desktop-nav");
     DESKTOP_NAV_ITEMS.forEach(function (item) {
       var a = makeEl("a", "ns-link", item.label);
@@ -309,7 +319,7 @@
     inner.appendChild(actionsWrap);
     navBar.appendChild(inner);
 
-    // 4. Mobile Slide-Down Sheet (5 Canonical Routes)
+    // 4. Mobile Slide-Down Sheet (6 Canonical Routes)
     var mobilePanel = makeEl("div", "ns-mobile-panel");
     mobilePanel.id = "nsMobileMenuPanel";
     mobilePanel.hidden = true;
@@ -364,7 +374,7 @@
     dialog.setAttribute("aria-labelledby", "nsDrawerTitle");
 
     var topRow = makeEl("div", "ns-drawer-top");
-    var dTitle = makeEl("h2", "ns-drawer-title", "Site Directory (Zoe, Ablation + GEM, Buy & Values)");
+    var dTitle = makeEl("h2", "ns-drawer-title", "Site Directory (Zoe, Slides, Ablation + GEM, Buy & Values)");
     dTitle.id = "nsDrawerTitle";
 
     var ctrlWrap = makeEl("div", "ns-drawer-controls");
@@ -413,7 +423,7 @@
 
     function isZoeOrValuesHref(href) {
       var clean = cleanRouteHref(href);
-      return /^(zoe|values)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
+      return /^(zoe|values|slides)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
     }
 
     function renderDirectory(filterText) {

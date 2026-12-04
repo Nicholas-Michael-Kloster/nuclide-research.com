@@ -23,6 +23,7 @@ CHROME_PATH = "/usr/bin/google-chrome"
 ROUTES = [
     "index.html",
     "zoe/index.html",
+    "slides/index.html",
     "ablation/index.html",
     "buy/index.html",
     "values/index.html",
@@ -390,14 +391,34 @@ def route_slug(route: str) -> str:
     return route.replace("/index.html", "").replace("/", "-")
 
 
+def settle_transitions(page) -> None:
+    page.evaluate(
+        """() => {
+            const finite = document.getAnimations().filter((a) => {
+                try {
+                    const t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+                    return !t || Number.isFinite(t.iterations);
+                } catch (_e) {
+                    return true;
+                }
+            });
+            return Promise.race([
+                Promise.all(finite.map((a) => a.finished.catch(() => {}))),
+                new Promise((r) => setTimeout(r, 600))
+            ]).then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+        }"""
+    )
+
+
 def apply_theme(page, theme: str) -> None:
     current = page.evaluate("() => (document.body && document.body.getAttribute('data-theme')) || 'nocturnal'")
     if current == theme:
+        settle_transitions(page)
         return
     theme_btn = page.locator("#nsThemeBtn")
     if theme_btn.count() > 0 and theme_btn.first.is_visible():
         theme_btn.first.click()
-        page.wait_for_timeout(280)
+        settle_transitions(page)
         after = page.evaluate("() => (document.body && document.body.getAttribute('data-theme')) || 'nocturnal'")
         if after == theme:
             return
@@ -412,7 +433,7 @@ def apply_theme(page, theme: str) -> None:
         }""",
         theme,
     )
-    page.wait_for_timeout(280)
+    settle_transitions(page)
 
 
 def _make_test_png_bytes() -> bytes:
@@ -496,7 +517,7 @@ def check_ux_craft_and_rule_of_one(page, route: str, vp_name: str, failures: lis
             const wideProse = [];
             const badLineHeight = [];
             const proseNodes = document.querySelectorAll(
-                '.zs-lead, .zs-hero-sub, .zr-lead, .ab-hero-lead, .ab-doc-section p, .ab-setup-lead, .zs-card > p, ' +
+                '.zs-lead, .zs-hero-sub, .zr-lead, .sd-lead, .sd-prose, .sd-headline, .ab-hero-lead, .ab-doc-section p, .ab-setup-lead, .zs-card > p, ' +
                 '.zr-director-summary, .zr-extractor-note, .home-door-copy, .home-ex-bubble p, .home-msg-text, ' +
                 '.val-covenant-note, .val-firewall-why, .val-inspector-body, .buy-notice-banner p, .buy-tier-desc, ' +
                 '.pipeline-card p, .ab-bench-summary, .ab-cap-card p, .ab-why-card p, .ab-ref-card p, .term-desc, .ablation-access-step p'
@@ -608,7 +629,7 @@ def audit_zoe_studio_widgets(page, route: str, vp_name: str, failures: list[str]
             failures.append(f"[{vp_name}] {route}: missing #zoeStudioIngredients [data-ingredient='{preset_id}']")
             continue
         preset_btn.click()
-        page.wait_for_timeout(60)
+        settle_transitions(page)
         actual_mood = page.locator("#zoeStudioStage").get_attribute("data-studio-mood")
         if actual_mood != preset_id:
             failures.append(f"[{vp_name}] {route}: expected data-studio-mood='{preset_id}', got {actual_mood!r}")
@@ -627,7 +648,7 @@ def audit_zoe_studio_widgets(page, route: str, vp_name: str, failures: list[str]
     ruby_btn = page.locator("#zoeStudioIngredients [data-ingredient='ruby-folio']").first
     if ruby_btn.count() > 0:
         ruby_btn.click()
-        page.wait_for_timeout(50)
+        settle_transitions(page)
 
     next_shot_btn = page.locator("#zoeStudioNextBtn").first
     if next_shot_btn.count() < 1 or not next_shot_btn.is_visible():
@@ -709,6 +730,7 @@ def check_wcag_contrast(
     root_selector: str | None = None,
     context_label: str = "page",
 ) -> None:
+    settle_transitions(page)
     res = page.evaluate(WCAG_CONTRAST_JS, root_selector)
     if res.get("error"):
         failures.append(f"[{vp_name}] {route} ({theme}, {context_label}): contrast audit error: {res['error']}")
@@ -725,7 +747,13 @@ def check_wcag_contrast(
 
 
 def check_rendered_jargon(page, route: str, vp_name: str, theme: str, failures: list[str]) -> None:
-    body_text = page.evaluate("() => document.body ? document.body.innerText : ''") or ""
+    body_text = page.evaluate(
+        """() => {
+            const txt = document.body ? document.body.innerText : '';
+            const svgTxt = [...document.querySelectorAll('svg text')].map((n) => n.textContent || '').join(' ');
+            return txt + ' ' + svgTxt;
+        }"""
+    ) or ""
     hits = []
     for label, pattern in JARGON_PATTERNS:
         m = pattern.search(body_text)
@@ -733,6 +761,110 @@ def check_rendered_jargon(page, route: str, vp_name: str, theme: str, failures: 
             hits.append(f"{label}={m.group(0)!r}")
     if hits:
         failures.append(f"[{vp_name}] {route} ({theme}): unintroduced jargon in rendered text: {', '.join(hits)}")
+
+
+def audit_slides_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /slides/ deck switching, Next/Prev/First/Last, Progressive Reveal, SVG controls, and .pptx links."""
+    deck_tabs = page.locator("#deckTabList [role='tab']")
+    if deck_tabs.count() != 9:
+        failures.append(f"[{vp_name}] {route}: expected 9 deck tabs in #deckTabList, got {deck_tabs.count()}")
+        return
+
+    dl_cards = page.locator("#downloadGrid .sd-download-card")
+    if dl_cards.count() != 9:
+        failures.append(f"[{vp_name}] {route}: expected 9 download cards in #downloadGrid, got {dl_cards.count()}")
+    else:
+        bad_pptx = page.evaluate(
+            """() => {
+                const links = [...document.querySelectorAll('#downloadGrid a[href]')];
+                return links.filter((a) => !a.getAttribute('href').endsWith('.pptx')).map((a) => a.getAttribute('href'));
+            }"""
+        )
+        if bad_pptx:
+            failures.append(f"[{vp_name}] {route}: non-.pptx download links: {bad_pptx}")
+
+    # Reveal Next & Reset
+    reveal_next = page.locator("#revealNextBtn").first
+    reveal_reset = page.locator("#revealResetBtn").first
+    if reveal_next.count() < 1 or not reveal_next.is_visible():
+        failures.append(f"[{vp_name}] {route}: #revealNextBtn missing or hidden")
+    else:
+        reveal_next.click()
+        page.wait_for_timeout(60)
+        unlocked_cnt = page.locator("#revealStepsList .sd-reveal-item:not(.is-locked)").count()
+        if unlocked_cnt < 1:
+            failures.append(f"[{vp_name}] {route}: #revealNextBtn did not unlock a progressive reveal step")
+        reveal_reset.click()
+        page.wait_for_timeout(60)
+
+    # Next Slide -> Bandpass SVG (Deck 0 Slide 2)
+    next_btn = page.locator("#nextSlideBtn").first
+    prev_btn = page.locator("#prevSlideBtn").first
+    if next_btn.count() < 1 or not next_btn.is_visible():
+        failures.append(f"[{vp_name}] {route}: #nextSlideBtn missing or hidden")
+    else:
+        next_btn.click()
+        page.wait_for_timeout(80)
+        counter_txt = (page.locator("#slideCounter").inner_text() or "").strip()
+        if not counter_txt.startswith("02"):
+            failures.append(f"[{vp_name}] {route}: #nextSlideBtn expected counter 02 / 12, got {counter_txt!r}")
+
+        # Exercise Bandpass Floor +0.02 control & SVG presence
+        floor_up = page.locator("#diagramControls button", has_text="Floor +0.02").first
+        if floor_up.count() < 1 or not floor_up.is_visible():
+            failures.append(f"[{vp_name}] {route}: Bandpass SVG 'Floor +0.02' control missing on Deck 0 Slide 2")
+        else:
+            before_status = (page.locator("#diagramStatus").inner_text() or "").strip()
+            floor_up.click()
+            page.wait_for_timeout(60)
+            floor_up.click()
+            page.wait_for_timeout(60)
+            after_status = (page.locator("#diagramStatus").inner_text() or "").strip()
+            if before_status == after_status:
+                failures.append(f"[{vp_name}] {route}: Bandpass SVG controls did not update #diagramStatus")
+            reset_win = page.locator("#diagramControls button", has_text="Reset Window").first
+            if reset_win.count() > 0:
+                reset_win.click()
+                page.wait_for_timeout(60)
+
+        prev_btn.click()
+        page.wait_for_timeout(60)
+
+    # Switch to Deck 1 (Algorithms) & test Trajectory SVG (Slide 5)
+    deck_tabs.nth(1).click()
+    page.wait_for_timeout(80)
+    kicker_txt = (page.locator("#activeDeckKicker").inner_text() or "").strip()
+    if "DECK 01" not in kicker_txt:
+        failures.append(f"[{vp_name}] {route}: clicking Deck 1 tab did not update #activeDeckKicker (got {kicker_txt!r})")
+    dot5 = page.locator("#slideDots button").nth(4)
+    if dot5.count() > 0 and dot5.is_visible():
+        dot5.click()
+        page.wait_for_timeout(80)
+        step2 = page.locator("#diagramControls button", has_text="Step 2").first
+        if step2.count() < 1 or not step2.is_visible():
+            failures.append(f"[{vp_name}] {route}: Trajectory SVG 'Step 2' control missing on Deck 1 Slide 5")
+        else:
+            before_traj = (page.locator("#diagramStatus").inner_text() or "").strip()
+            step2.click()
+            page.wait_for_timeout(60)
+            after_traj = (page.locator("#diagramStatus").inner_text() or "").strip()
+            if before_traj == after_traj:
+                failures.append(f"[{vp_name}] {route}: Trajectory SVG Step 2 did not update #diagramStatus")
+
+    # Switch back to Deck 0 Slide 7 (Honeycomb SVG) and click a cell
+    deck_tabs.nth(0).click()
+    page.wait_for_timeout(80)
+    dot7 = page.locator("#slideDots button").nth(6)
+    if dot7.count() > 0 and dot7.is_visible():
+        dot7.click()
+        page.wait_for_timeout(80)
+        hex_nodes = page.locator("#diagramSvgHost svg polygon.sd-svg-node")
+        if hex_nodes.count() != 9:
+            failures.append(f"[{vp_name}] {route}: expected 9 honeycomb hex nodes on Deck 0 Slide 7, got {hex_nodes.count()}")
+
+    # Reset back to Deck 0 Slide 1
+    deck_tabs.nth(0).click()
+    page.wait_for_timeout(60)
 
 
 def capture_theme_screenshots(page, screenshots_dir: Path, vp_name: str, route: str) -> None:
@@ -909,6 +1041,35 @@ def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures
                 root_selector="#zoeStudioPlayground",
                 context_label="zoeStudioPlayground",
             )
+        elif route == "slides/index.html":
+            check_wcag_contrast(
+                page,
+                route,
+                vp_name,
+                theme,
+                failures,
+                root_selector="#slideStage",
+                context_label="slideStage",
+            )
+            # Also verify Bandpass SVG contrast on Slide 2 in both themes
+            dot2 = page.locator("#slideDots button").nth(1)
+            if dot2.count() > 0 and dot2.is_visible():
+                dot2.click()
+                page.wait_for_timeout(80)
+                check_wcag_contrast(
+                    page,
+                    route,
+                    vp_name,
+                    theme,
+                    failures,
+                    root_selector="#diagramPanel",
+                    context_label="slideStage-bandpass-svg",
+                )
+                check_rendered_jargon(page, route, vp_name, f"{theme}:bandpass", failures)
+                dot1 = page.locator("#slideDots button").nth(0)
+                if dot1.count() > 0:
+                    dot1.click()
+                    page.wait_for_timeout(60)
         elif route == "ablation/index.html":
             zoom_btn = page.locator("#heroZoomChip").first
             lightbox = page.locator("#plateLightbox").first
@@ -1007,6 +1168,9 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
                 page.wait_for_timeout(60)
 
         audit_zoe_studio_widgets(page, route, vp_name, failures)
+
+    elif route == "slides/index.html":
+        audit_slides_widgets(page, route, vp_name, failures)
 
     elif route == "ablation/index.html":
         if page.locator(".book-spread .spread-gutter").count() < 1:
@@ -1235,6 +1399,27 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
             mobile_btn = page.locator("#nsMobileMenuBtn").first
             if not desktop_nav.is_visible():
                 failures.append(f"[{vp_name}] {route}: .ns-desktop-nav must be visible at {vp_w}px")
+            else:
+                nav_wrap_check = page.evaluate(
+                    """() => {
+                        const links = [...document.querySelectorAll('#nuclideSplitBar .ns-desktop-nav .ns-link')];
+                        const bar = document.getElementById('nuclideSplitBar');
+                        const tops = new Set(links.map((a) => Math.round(a.getBoundingClientRect().top)));
+                        const badHeights = links.filter((a) => a.getBoundingClientRect().height < 43.5).map((a) => a.textContent);
+                        return {
+                            count: links.length,
+                            topsCount: tops.size,
+                            badHeights,
+                            overflow: bar ? bar.scrollWidth > window.innerWidth : false
+                        };
+                    }"""
+                )
+                if nav_wrap_check["topsCount"] > 1:
+                    failures.append(f"[{vp_name}] {route}: desktop nav wrapped onto {nav_wrap_check['topsCount']} rows")
+                if nav_wrap_check["badHeights"]:
+                    failures.append(f"[{vp_name}] {route}: desktop nav links < 44px height: {nav_wrap_check['badHeights']}")
+                if nav_wrap_check["overflow"]:
+                    failures.append(f"[{vp_name}] {route}: desktop nav bar overflows viewport width {vp_w}px")
             if mobile_btn.is_visible():
                 failures.append(f"[{vp_name}] {route}: #nsMobileMenuBtn must be hidden at {vp_w}px")
 
@@ -1269,12 +1454,12 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     btn = theme_btn.first
                     initial_theme = page.evaluate("() => document.body.getAttribute('data-theme') || 'nocturnal'")
                     btn.click()
-                    page.wait_for_timeout(60)
+                    settle_transitions(page)
                     toggled_theme = page.evaluate("() => document.body.getAttribute('data-theme')")
                     if toggled_theme == initial_theme:
                         failures.append(f"[{vp_name}] {route}: theme toggle did not change data-theme from {initial_theme}")
                     btn.click()
-                    page.wait_for_timeout(60)
+                    settle_transitions(page)
                     restored_theme = page.evaluate("() => document.body.getAttribute('data-theme')")
                     if restored_theme != initial_theme:
                         failures.append(f"[{vp_name}] {route}: theme toggle did not restore {initial_theme} (got {restored_theme})")
@@ -1383,6 +1568,58 @@ def audit_zoe_file_protocol(browser) -> list[str]:
     return failures
 
 
+def audit_slides_file_protocol(browser) -> list[str]:
+    """Verify file:///.../slides/index.html works offline across desktop (1440x900) & narrow (375x812) in both themes."""
+    failures: list[str] = []
+    file_url = (REPO_ROOT / "slides" / "index.html").resolve().as_uri()
+
+    for vp_name, vp_w, vp_h in (("file://-desktop", 1440, 900), ("file://-narrow", 375, 812)):
+        context = browser.new_context(viewport={"width": vp_w, "height": vp_h})
+        context.add_init_script(
+            """() => {
+                window.__cspViolations = [];
+                document.addEventListener('securitypolicyviolation', (ev) => {
+                    window.__cspViolations.push({
+                        violatedDirective: ev.violatedDirective,
+                        blockedURI: ev.blockedURI
+                    });
+                });
+            }"""
+        )
+        page = context.new_page()
+        console_errors: list[str] = []
+        page_errors: list[str] = []
+        page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        try:
+            page.goto(file_url, wait_until="load", timeout=20000)
+            page.wait_for_timeout(200)
+            overflow = page.evaluate(
+                "() => document.documentElement.scrollWidth > window.innerWidth || (document.body && document.body.scrollWidth > window.innerWidth)"
+            )
+            if overflow:
+                failures.append(f"[{vp_name}] slides/index.html: horizontal overflow")
+            check_ux_craft_and_rule_of_one(page, "slides/index.html", vp_name, failures)
+            if vp_name == "file://-desktop":
+                audit_slides_widgets(page, "slides/index.html", vp_name, failures)
+            for theme in ("nocturnal", "vellum"):
+                apply_theme(page, theme)
+                check_wcag_contrast(page, "slides/index.html", vp_name, theme, failures, root_selector=None, context_label="file-page")
+                check_rendered_jargon(page, "slides/index.html", vp_name, theme, failures)
+            apply_theme(page, "nocturnal")
+            csp_violations = page.evaluate("() => window.__cspViolations || []")
+            if csp_violations:
+                failures.append(f"[{vp_name}] slides/index.html: CSP violations: {csp_violations}")
+            if console_errors:
+                failures.append(f"[{vp_name}] slides/index.html: console errors: {console_errors}")
+            if page_errors:
+                failures.append(f"[{vp_name}] slides/index.html: page errors: {page_errors}")
+        finally:
+            context.close()
+    return failures
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Playwright audit for nuclide-research.com")
     parser.add_argument(
@@ -1450,6 +1687,11 @@ def main() -> int:
                 total_checks += 1
                 print(f"[{'FAIL' if file_failures else 'PASS'}] file:// (1440x900) /zoe/index.html")
                 all_failures.extend(file_failures)
+
+                slides_file_failures = audit_slides_file_protocol(browser)
+                total_checks += 1
+                print(f"[{'FAIL' if slides_file_failures else 'PASS'}] file:// (1440x900 & 375x812) /slides/index.html")
+                all_failures.extend(slides_file_failures)
             finally:
                 browser.close()
     finally:

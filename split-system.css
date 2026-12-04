@@ -1,7 +1,7 @@
 /* ==========================================================================
    nuclide-research.com/split-system.css
    Global Navigation Bar, Mobile Sheet, Search Drawer & Subpage Harmonizer
-   5 Focused Routes: Home, Zoe, Ablation + GEM, Buy & Download, Values
+   6 Focused Routes: Home, Zoe, Slides, Ablation + GEM, Buy & Download, Values
    100% Zero-CDN Static CSS | Strict CSP 'self' | WCAG AA/AAA
    ========================================================================== */
 
@@ -691,6 +691,20 @@ body[data-theme="vellum"] .ns-dir-sub {
 body[data-theme="vellum"] .ns-dir-badge {
   background: rgba(9, 9, 11, 0.06);
   color: #3F3F46;
+}
+
+@media (max-width: 1140px) {
+  .ns-bar-inner {
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .ns-brand-sub {
+    display: none;
+  }
+  .ns-link {
+    padding: 0 10px;
+    font-size: 0.83rem;
+  }
 }
 
 @media (max-width: 960px) {
