@@ -14,10 +14,13 @@ const EXPECTED_PAGES = [
   "index.html",
   "zoe/index.html",
   "slides/index.html",
+  "autonomy-lab/index.html",
   "ablation/index.html",
   "buy/index.html",
   "values/index.html"
 ];
+
+const CONSUMER_PAGES = EXPECTED_PAGES.filter((p) => p !== "autonomy-lab/index.html");
 
 const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|\bnicholas\b|\bkloster\b|\bzellkernel\b|nicholaskloster2|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|github\.com\/Nicholas-Michael-Kloster|nicholas-michael-kloster\.github\.io/i;
 
@@ -126,7 +129,7 @@ test("legacy payment worker, shop, checkout adapter, live payment processors, an
   }
 });
 
-test("search-index.json and sitemap.xml cover all 6 active routes cleanly with zero deleted routes, zero personal names, and zero U+2014", () => {
+test("search-index.json and sitemap.xml cover all 7 active routes cleanly with Swellmark & Autonomy Lab entries, zero deleted routes, zero personal names, and zero U+2014", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
   assert.equal(/&mdash;/i.test(searchRaw), false, "search-index.json must contain zero &mdash;");
@@ -134,10 +137,26 @@ test("search-index.json and sitemap.xml cover all 6 active routes cleanly with z
 
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 6, "search-index.json html_page_count must be 6");
+  assert.equal(searchJson.html_page_count, 7, "search-index.json html_page_count must be 7");
   assert.ok(
     searchJson.entries.some((e) => e.href === "index.html#decisionDemo"),
     "search-index.json must point to index.html#decisionDemo"
+  );
+  assert.ok(
+    searchJson.entries.some(
+      (e) =>
+        e.href === "zoe/index.html#zoeDirectorReview" &&
+        /swellmark/i.test(JSON.stringify(e))
+    ),
+    "search-index.json must include Track 2 Zoe Swellmark entry linking to zoe/index.html#zoeDirectorReview"
+  );
+  assert.ok(
+    searchJson.entries.some((e) => e.href === "autonomy-lab/index.html"),
+    "search-index.json must include Track 4 Autonomy Lab entry linking to autonomy-lab/index.html"
+  );
+  assert.ok(
+    searchJson.entries.some((e) => e.href === "autonomy-lab/index.html#tomography-title"),
+    "search-index.json must include Behavioral Tomography entry linking to autonomy-lab/index.html#tomography-title"
   );
   assert.equal(
     searchRaw.includes("index.html#atauSandbox"),
@@ -186,21 +205,22 @@ test("search-index.json and sitemap.xml cover all 6 active routes cleanly with z
       "https://nuclide-research.com/",
       "https://nuclide-research.com/zoe/",
       "https://nuclide-research.com/slides/",
+      "https://nuclide-research.com/autonomy-lab/",
       "https://nuclide-research.com/ablation/",
       "https://nuclide-research.com/buy/",
       "https://nuclide-research.com/values/"
     ],
-    "sitemap.xml must list strictly the 6 active canonical routes"
+    "sitemap.xml must list strictly the 7 active canonical routes"
   );
 });
 
-test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 6 CSP pages", () => {
+test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 7 CSP pages", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(manifest.contract, "nuclide-site-integrity/v1");
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 6);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 7);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
   assert.deepEqual([...manifest.security_audit.csp_checked_pages].sort(), [...EXPECTED_PAGES].sort());
 
@@ -312,7 +332,7 @@ test("zoe/zoe-room.js triggers Constitutional Refusal for clinical diagnosis and
   }
 });
 
-test("all 6 HTML routes, sisters-data.json, and search-index.json contain zero A_tau(p), Operational Metacognition, lowercase tau, or H1:..H6: jargon", () => {
+test("all 6 consumer HTML routes, sisters-data.json, and search-index.json contain zero A_tau(p), Operational Metacognition, lowercase tau, or H1:..H6: jargon", () => {
   const jargonPatterns = [
     { name: "A_tau(p) notation", re: /A_tau(?:\s*\(\s*p\s*\))?|A_\d+\.\d+\(p\)/i },
     { name: "Operational Metacognition", re: /Operational\s+Metacognition/i },
@@ -322,7 +342,7 @@ test("all 6 HTML routes, sisters-data.json, and search-index.json contain zero A
 
   const hits = [];
 
-  for (const rel of EXPECTED_PAGES) {
+  for (const rel of CONSUMER_PAGES) {
     const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     const metaContents = [...raw.matchAll(/<meta\b[^>]*\bcontent=["']([^"']*)["']/gi)]
       .map((m) => m[1])

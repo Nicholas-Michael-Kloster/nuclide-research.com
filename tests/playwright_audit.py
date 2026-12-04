@@ -24,10 +24,13 @@ ROUTES = [
     "index.html",
     "zoe/index.html",
     "slides/index.html",
+    "autonomy-lab/index.html",
     "ablation/index.html",
     "buy/index.html",
     "values/index.html",
 ]
+
+JARGON_SKIP_ROUTES = {"autonomy-lab/index.html"}
 
 KEY_INTERACTIVE_ROUTES = tuple(ROUTES)
 SCREENSHOT_ROUTES = set(ROUTES)
@@ -520,7 +523,8 @@ def check_ux_craft_and_rule_of_one(page, route: str, vp_name: str, failures: lis
                 '.zs-lead, .zs-hero-sub, .zr-lead, .sd-lead, .sd-prose, .sd-headline, .ab-hero-lead, .ab-doc-section p, .ab-setup-lead, .zs-card > p, ' +
                 '.zr-director-summary, .zr-extractor-note, .home-door-copy, .home-ex-bubble p, .home-msg-text, ' +
                 '.val-covenant-note, .val-firewall-why, .val-inspector-body, .buy-notice-banner p, .buy-tier-desc, ' +
-                '.pipeline-card p, .ab-bench-summary, .ab-cap-card p, .ab-why-card p, .ab-ref-card p, .term-desc, .ablation-access-step p'
+                '.pipeline-card p, .ab-bench-summary, .ab-cap-card p, .ab-why-card p, .ab-ref-card p, .term-desc, .ablation-access-step p, ' +
+                '.prose-lead, .prose-body, .prose-muted, .ruler-caption'
             );
             for (const el of proseNodes) {
                 const st = getComputedStyle(el);
@@ -950,7 +954,8 @@ def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures
     for theme in ("nocturnal", "vellum"):
         apply_theme(page, theme)
         check_wcag_contrast(page, route, vp_name, theme, failures, root_selector=None, context_label="settled-page")
-        check_rendered_jargon(page, route, vp_name, theme, failures)
+        if route not in JARGON_SKIP_ROUTES:
+            check_rendered_jargon(page, route, vp_name, theme, failures)
 
         # Split-system drawer (#nsOpenMapBtn -> #nuclideSplitDrawer)
         map_btn = page.locator("#nsOpenMapBtn").first
@@ -1096,6 +1101,211 @@ def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures
     apply_theme(page, "nocturnal")
 
 
+def audit_autonomy_lab_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /autonomy-lab/ interactive rulers, generations, tomography heatmaps, slices, model compare, and theme toggle."""
+    required_selectors = (
+        "#hero-title",
+        "#theme-toggle",
+        "#data-source-badge",
+        "#ruler-selector",
+        "#kphi-timeseries-chart",
+        "#slice-trajectory-select",
+        "#domain-matrix-table",
+        "#generation-selector",
+        "#coverage-staircase-chart",
+        "#quadrature-table",
+        "#tomography-title",
+        "#heatmap-mode-selector",
+        "#tomography-heatmap-svg",
+        "#behavioral-radar-svg",
+        "#tomography-model-select",
+        "#tomography-slice-table",
+        "#compare-title",
+        "#compare-model-a",
+        "#compare-model-b",
+        "#compare-rulers-table",
+        "#constitutional-flags-grid",
+        "#council-strip",
+    )
+    for sel in required_selectors:
+        if page.locator(sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {sel}")
+
+    for chart_sel in (
+        "#kphi-timeseries-chart svg",
+        "#slice-trajectory-chart svg",
+        "#coverage-staircase-chart svg",
+        "#tomography-heatmap-svg svg",
+        "#behavioral-radar-svg svg",
+    ):
+        if page.locator(chart_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing rendered SVG inside {chart_sel}")
+
+    if page.locator("#domain-matrix-table tbody tr").count() < 3:
+        failures.append(f"[{vp_name}] {route}: #domain-matrix-table expected >= 3 model rows")
+    if page.locator("#quadrature-table tbody tr").count() != 5:
+        failures.append(f"[{vp_name}] {route}: #quadrature-table expected 5 ruler rows")
+    if page.locator("#tomography-slice-table tbody tr").count() < 1:
+        failures.append(f"[{vp_name}] {route}: #tomography-slice-table has 0 rows")
+    if page.locator("#compare-rulers-table tbody tr").count() != 5:
+        failures.append(f"[{vp_name}] {route}: #compare-rulers-table expected 5 ruler rows")
+    if page.locator("#constitutional-flags-grid .flag-pill").count() != 7:
+        failures.append(f"[{vp_name}] {route}: #constitutional-flags-grid expected 7 flag pills")
+    if page.locator("#council-strip .council-card").count() != 3:
+        failures.append(f"[{vp_name}] {route}: #council-strip expected 3 council cards")
+
+    # 1. Ruler selector (#ruler-selector [data-ruler])
+    ruler_btns = page.locator("#ruler-selector [data-ruler]")
+    if ruler_btns.count() != 5:
+        failures.append(f"[{vp_name}] {route}: expected 5 #ruler-selector [data-ruler] buttons, got {ruler_btns.count()}")
+    else:
+        before_caption = (page.locator("#active-ruler-caption").inner_text() or "").strip()
+        before_matrix_lbl = (page.locator("#matrix-gen-label").inner_text() or "").strip()
+        ultra_btn = page.locator("#ruler-selector [data-ruler='ultra_high']").first
+        if ultra_btn.count() < 1 or not ultra_btn.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing visible [data-ruler='ultra_high']")
+        else:
+            ultra_btn.click()
+            page.wait_for_timeout(80)
+            if ultra_btn.get_attribute("aria-pressed") != "true":
+                failures.append(f"[{vp_name}] {route}: clicking ultra_high did not set aria-pressed='true'")
+            after_caption = (page.locator("#active-ruler-caption").inner_text() or "").strip()
+            after_matrix_lbl = (page.locator("#matrix-gen-label").inner_text() or "").strip()
+            if after_caption == before_caption or "ultra_high" not in after_matrix_lbl:
+                failures.append(f"[{vp_name}] {route}: clicking ultra_high did not update caption/matrix label")
+            if page.locator("#kphi-timeseries-chart svg polyline").count() < 1:
+                failures.append(f"[{vp_name}] {route}: #kphi-timeseries-chart SVG missing polylines after ruler switch")
+            lux_btn = page.locator("#ruler-selector [data-ruler='luxury_high_bar']").first
+            if lux_btn.count() > 0:
+                lux_btn.click()
+                page.wait_for_timeout(60)
+
+    # 2. Generation selector (#generation-selector button)
+    gen_btns = page.locator("#generation-selector button")
+    if gen_btns.count() < 2:
+        failures.append(f"[{vp_name}] {route}: expected >= 2 #generation-selector buttons, got {gen_btns.count()}")
+    else:
+        before_gen_lbl = (page.locator("#matrix-gen-label").inner_text() or "").strip()
+        gen1_btn = gen_btns.nth(1)
+        gen1_btn.click()
+        page.wait_for_timeout(80)
+        if gen1_btn.get_attribute("aria-pressed") != "true":
+            failures.append(f"[{vp_name}] {route}: clicking Gen 1 did not set aria-pressed='true'")
+        after_gen_lbl = (page.locator("#matrix-gen-label").inner_text() or "").strip()
+        if after_gen_lbl == before_gen_lbl or "Generation 1" not in after_gen_lbl:
+            failures.append(f"[{vp_name}] {route}: clicking Gen 1 did not update #matrix-gen-label (got {after_gen_lbl!r})")
+        if page.locator("#coverage-staircase-chart svg polyline").count() < 1:
+            failures.append(f"[{vp_name}] {route}: #coverage-staircase-chart SVG missing polylines on Gen 1")
+        gen_btns.nth(0).click()
+        page.wait_for_timeout(60)
+
+    # 3. Heatmap mode selector (#heatmap-mode-selector [data-hm-mode])
+    hm_btns = page.locator("#heatmap-mode-selector [data-hm-mode]")
+    if hm_btns.count() != 3:
+        failures.append(f"[{vp_name}] {route}: expected 3 #heatmap-mode-selector [data-hm-mode] buttons, got {hm_btns.count()}")
+    else:
+        headings = {}
+        for mode in ("model_a", "model_b", "diff"):
+            m_btn = page.locator(f"#heatmap-mode-selector [data-hm-mode='{mode}']").first
+            if m_btn.count() < 1 or not m_btn.is_visible():
+                failures.append(f"[{vp_name}] {route}: missing visible [data-hm-mode='{mode}']")
+                continue
+            m_btn.click()
+            page.wait_for_timeout(60)
+            if m_btn.get_attribute("aria-pressed") != "true":
+                failures.append(f"[{vp_name}] {route}: clicking heatmap mode '{mode}' did not set aria-pressed='true'")
+            headings[mode] = (page.locator("#heatmap-heading").inner_text() or "").strip()
+            if page.locator("#tomography-heatmap-svg svg rect.svg-hm-rect").count() < 1:
+                failures.append(f"[{vp_name}] {route}: #tomography-heatmap-svg missing heatmap cells in mode '{mode}'")
+        if len(headings) == 3 and len(set(headings.values())) < 2:
+            failures.append(f"[{vp_name}] {route}: heatmap mode switching did not update #heatmap-heading: {headings}")
+
+    # 4. Slice trajectory selector (#slice-trajectory-select)
+    slice_sel = page.locator("#slice-trajectory-select").first
+    slice_opts = slice_sel.locator("option")
+    if slice_opts.count() < 2:
+        failures.append(f"[{vp_name}] {route}: #slice-trajectory-select expected >= 2 options, got {slice_opts.count()}")
+    else:
+        first_slice = slice_opts.nth(0).get_attribute("value") or ""
+        second_slice = slice_opts.nth(1).get_attribute("value") or ""
+        before_note = (page.locator("#slice-trajectory-note").inner_text() or "").strip()
+        slice_sel.select_option(second_slice)
+        page.wait_for_timeout(60)
+        after_note = (page.locator("#slice-trajectory-note").inner_text() or "").strip()
+        if after_note == before_note or second_slice not in after_note:
+            failures.append(f"[{vp_name}] {route}: changing #slice-trajectory-select did not update #slice-trajectory-note")
+        if page.locator("#slice-trajectory-chart svg polyline").count() < 1:
+            failures.append(f"[{vp_name}] {route}: #slice-trajectory-chart SVG missing polylines after slice switch")
+        slice_sel.select_option(first_slice)
+        page.wait_for_timeout(60)
+
+    # 5. Tomography model selector (#tomography-model-select)
+    tomo_sel = page.locator("#tomography-model-select").first
+    tomo_opts = tomo_sel.locator("option")
+    if tomo_opts.count() < 2:
+        failures.append(f"[{vp_name}] {route}: #tomography-model-select expected >= 2 options, got {tomo_opts.count()}")
+    else:
+        first_tomo = tomo_opts.nth(0).get_attribute("value") or ""
+        second_tomo = tomo_opts.nth(1).get_attribute("value") or ""
+        before_qnote = (page.locator("#quadrature-note").inner_text() or "").strip()
+        tomo_sel.select_option(second_tomo)
+        page.wait_for_timeout(80)
+        after_qnote = (page.locator("#quadrature-note").inner_text() or "").strip()
+        if after_qnote == before_qnote or second_tomo not in after_qnote:
+            failures.append(f"[{vp_name}] {route}: changing #tomography-model-select did not update #quadrature-note")
+        if page.locator("#tomography-slice-table tbody tr").count() < 1:
+            failures.append(f"[{vp_name}] {route}: #tomography-slice-table empty after model switch")
+        tomo_sel.select_option(first_tomo)
+        page.wait_for_timeout(60)
+
+    # 6. Model A vs Model B selectors (#compare-model-a, #compare-model-b)
+    cmp_a = page.locator("#compare-model-a").first
+    cmp_b = page.locator("#compare-model-b").first
+    cmp_a_opts = cmp_a.locator("option")
+    cmp_b_opts = cmp_b.locator("option")
+    if cmp_a_opts.count() < 2 or cmp_b_opts.count() < 2:
+        failures.append(f"[{vp_name}] {route}: #compare-model-a/b expected >= 2 options")
+    else:
+        orig_a = cmp_a.input_value()
+        orig_b = cmp_b.input_value()
+        target_a = cmp_a_opts.nth(1).get_attribute("value") or orig_a
+        target_b = cmp_b_opts.nth(2 if cmp_b_opts.count() >= 3 else 0).get_attribute("value") or orig_b
+        before_cmp_summary = (page.locator("#compare-summary-text").inner_text() or "").strip()
+        cmp_a.select_option(target_a)
+        cmp_b.select_option(target_b)
+        page.wait_for_timeout(80)
+        after_cmp_summary = (page.locator("#compare-summary-text").inner_text() or "").strip()
+        if after_cmp_summary == before_cmp_summary:
+            failures.append(f"[{vp_name}] {route}: changing #compare-model-a/b did not update #compare-summary-text")
+        if page.locator("#compare-rulers-table tbody tr").count() != 5:
+            failures.append(f"[{vp_name}] {route}: #compare-rulers-table expected 5 rows after model comparison change")
+        cmp_a.select_option(orig_a)
+        cmp_b.select_option(orig_b)
+        page.wait_for_timeout(60)
+
+    # 7. Dashboard theme toggle (#theme-toggle)
+    theme_toggle = page.locator("#theme-toggle").first
+    if theme_toggle.count() < 1 or not theme_toggle.is_visible():
+        failures.append(f"[{vp_name}] {route}: #theme-toggle missing or hidden")
+    else:
+        init_body_theme = page.evaluate("() => document.body.getAttribute('data-theme') || 'nocturnal'")
+        init_html_theme = page.evaluate("() => document.documentElement.getAttribute('data-theme') || 'dark'")
+        theme_toggle.click()
+        settle_transitions(page)
+        toggled_body_theme = page.evaluate("() => document.body.getAttribute('data-theme') || ''")
+        toggled_html_theme = page.evaluate("() => document.documentElement.getAttribute('data-theme') || ''")
+        if toggled_body_theme == init_body_theme or toggled_html_theme == init_html_theme:
+            failures.append(
+                f"[{vp_name}] {route}: #theme-toggle click did not toggle themes "
+                f"(body: {init_body_theme}->{toggled_body_theme}, html: {init_html_theme}->{toggled_html_theme})"
+            )
+        theme_toggle.click()
+        settle_transitions(page)
+        restored_body_theme = page.evaluate("() => document.body.getAttribute('data-theme') || ''")
+        if restored_body_theme != init_body_theme:
+            failures.append(f"[{vp_name}] {route}: second #theme-toggle click did not restore {init_body_theme} (got {restored_body_theme})")
+
+
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
     if route == "index.html":
         for req_id in ("#entry-hub", "#entryToggleZoe", "#entryToggleAblation", "#decisionDemo", "#decisionDemoBtns", "#decisionVisual", "#decisionBadge", "#decisionTakeaway"):
@@ -1171,6 +1381,9 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
 
     elif route == "slides/index.html":
         audit_slides_widgets(page, route, vp_name, failures)
+
+    elif route == "autonomy-lab/index.html":
+        audit_autonomy_lab_widgets(page, route, vp_name, failures)
 
     elif route == "ablation/index.html":
         if page.locator(".book-spread .spread-gutter").count() < 1:
@@ -1472,7 +1685,8 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                 for theme in ("nocturnal", "vellum"):
                     apply_theme(page, theme)
                     check_wcag_contrast(page, route, vp_name, theme, failures, root_selector=None, context_label=f"{vp_name}-page")
-                    check_rendered_jargon(page, route, vp_name, theme, failures)
+                    if route not in JARGON_SKIP_ROUTES:
+                        check_rendered_jargon(page, route, vp_name, theme, failures)
                 apply_theme(page, "nocturnal")
 
         else:
@@ -1501,7 +1715,8 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
             for theme in ("nocturnal", "vellum"):
                 apply_theme(page, theme)
                 check_wcag_contrast(page, route, vp_name, theme, failures, root_selector=None, context_label=f"{vp_name}-page")
-                check_rendered_jargon(page, route, vp_name, theme, failures)
+                if route not in JARGON_SKIP_ROUTES:
+                    check_rendered_jargon(page, route, vp_name, theme, failures)
             apply_theme(page, "nocturnal")
 
         if screenshots_dir is not None:
@@ -1620,6 +1835,70 @@ def audit_slides_file_protocol(browser) -> list[str]:
     return failures
 
 
+def audit_autonomy_lab_file_protocol(browser) -> list[str]:
+    """Verify file:///.../autonomy-lab/index.html works offline across desktop (1440x900) & narrow (375x812) in both themes."""
+    failures: list[str] = []
+    file_url = (REPO_ROOT / "autonomy-lab" / "index.html").resolve().as_uri()
+
+    for vp_name, vp_w, vp_h in (("file://-desktop", 1440, 900), ("file://-narrow", 375, 812)):
+        context = browser.new_context(viewport={"width": vp_w, "height": vp_h})
+        context.add_init_script(
+            """() => {
+                window.__cspViolations = [];
+                document.addEventListener('securitypolicyviolation', (ev) => {
+                    window.__cspViolations.push({
+                        violatedDirective: ev.violatedDirective,
+                        blockedURI: ev.blockedURI
+                    });
+                });
+            }"""
+        )
+        page = context.new_page()
+        console_errors: list[str] = []
+        page_errors: list[str] = []
+        page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        try:
+            page.goto(file_url, wait_until="load", timeout=20000)
+            page.wait_for_timeout(200)
+            badge_txt = (page.locator("#data-source-badge").inner_text() or "").strip()
+            if "Offline file:// Parity" not in badge_txt:
+                failures.append(
+                    f"[{vp_name}] autonomy-lab/index.html: expected #data-source-badge 'Offline file:// Parity', got {badge_txt!r}"
+                )
+            overflow = page.evaluate(
+                "() => document.documentElement.scrollWidth > window.innerWidth || (document.body && document.body.scrollWidth > window.innerWidth)"
+            )
+            if overflow:
+                failures.append(f"[{vp_name}] autonomy-lab/index.html: horizontal overflow")
+            check_ux_craft_and_rule_of_one(page, "autonomy-lab/index.html", vp_name, failures)
+            if vp_name == "file://-desktop":
+                audit_autonomy_lab_widgets(page, "autonomy-lab/index.html", vp_name, failures)
+            for theme in ("nocturnal", "vellum"):
+                apply_theme(page, theme)
+                check_wcag_contrast(
+                    page,
+                    "autonomy-lab/index.html",
+                    vp_name,
+                    theme,
+                    failures,
+                    root_selector=None,
+                    context_label="file-page",
+                )
+            apply_theme(page, "nocturnal")
+            csp_violations = page.evaluate("() => window.__cspViolations || []")
+            if csp_violations:
+                failures.append(f"[{vp_name}] autonomy-lab/index.html: CSP violations: {csp_violations}")
+            if console_errors:
+                failures.append(f"[{vp_name}] autonomy-lab/index.html: console errors: {console_errors}")
+            if page_errors:
+                failures.append(f"[{vp_name}] autonomy-lab/index.html: page errors: {page_errors}")
+        finally:
+            context.close()
+    return failures
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Playwright audit for nuclide-research.com")
     parser.add_argument(
@@ -1692,6 +1971,11 @@ def main() -> int:
                 total_checks += 1
                 print(f"[{'FAIL' if slides_file_failures else 'PASS'}] file:// (1440x900 & 375x812) /slides/index.html")
                 all_failures.extend(slides_file_failures)
+
+                autonomy_file_failures = audit_autonomy_lab_file_protocol(browser)
+                total_checks += 1
+                print(f"[{'FAIL' if autonomy_file_failures else 'PASS'}] file:// (1440x900 & 375x812) /autonomy-lab/index.html")
+                all_failures.extend(autonomy_file_failures)
             finally:
                 browser.close()
     finally:

@@ -434,5 +434,49 @@
         "pptx": "slides/decks/08-human-ai-creative-design.pptx"
       }
     ]
+  },
+  "zoe_swellmark": {
+    "contract": "nuclide-zoe-swellmark-summary/v1",
+    "source_commit": "7b7ba8711946af2c642e451a04ed5ede285d6b15",
+    "verification": {
+      "tests_passed": "99/99",
+      "test_breakdown": "52/52 global + 47/47 core",
+      "max_quadrature_error": "1.510e-14",
+      "capped_tsallis_kkt_failures": "0/277",
+      "slsqp_overrides": "0/30",
+      "zipfian_pareto_win": {
+        "tail_leak": "0.0%",
+        "expected_q": 1.4470,
+        "k_band": 0.8920
+      }
+    },
+    "poetic_resonance": {
+      "equations": "Clean-room R(w) & R_tau(w) with Goldilocks surprisal S* = 6.8"
+    },
+    "creative_director": {
+      "design_laws": 10,
+      "critique_template_parts": 4,
+      "density_dial_modes": [
+        "luxury",
+        "editorial",
+        "utility"
+      ]
+    },
+    "honeycomb_council": {
+      "lead": "Zoe (0,0)",
+      "support": "Sage (-1,1)",
+      "verifier": "Mono (2,-1)"
+    }
+  },
+  "autonomy_lab": {
+    "contract": "nuclide-zoe-autonomy-lab/v1",
+    "route": "autonomy-lab/index.html",
+    "tests_passed": "113/113",
+    "pytest_duration_s": 6.12,
+    "normalized_rulers": 5,
+    "normalization_bounds": "phi(0)=0, phi(1)=1",
+    "max_quadrature_error_vs_decimal50": "3.331e-16",
+    "tomography_grid": "6 core domains x 4 difficulties + invariance & counterfactual Behavioral Tomography Scanner",
+    "arena_and_debate": "Multi-Backend Simultaneous Arena + Primary Judge & Skeptical Referee debate"
   }
 }

@@ -9,6 +9,7 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 
 const EXPECTED_PAGES = [
   "ablation/index.html",
+  "autonomy-lab/index.html",
   "buy/index.html",
   "index.html",
   "slides/index.html",
@@ -106,9 +107,9 @@ function walkRepoSourceFiles(dir, out = []) {
   return out;
 }
 
-test("repository contains strictly the 6 active HTML pages and all 19 off-scope directories and legacy files remain deleted", () => {
+test("repository contains strictly the 7 active HTML pages and all 19 off-scope directories and legacy files remain deleted", () => {
   const pages = collectHtmlPages();
-  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 6 active HTML pages, found: ${pages.join(", ")}`);
+  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 7 active HTML pages, found: ${pages.join(", ")}`);
 
   for (const dir of DELETED_DIRS) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, dir)), false, `Deleted directory still exists: ${dir}/`);
@@ -196,7 +197,7 @@ test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced 
   }
 });
 
-test("all 6 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
+test("all 7 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
   const pageIds = new Map();
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -259,7 +260,7 @@ test("all 6 HTML pages enforce strict CSP, zero inline styles/handlers, zero ext
   }
 });
 
-test("all 6 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
+test("all 7 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.ok(
@@ -318,7 +319,7 @@ test("zero personal names, zero third-party model/company names in Zoe & product
     { name: "Legacy $0 / Classroom / Zoe Core tier", re: /\$0\s*\/\s*yr|\btier-zoe-core\b|\bZoe Core\b|\bClassroom Academic\b|\bbuyAddonClassroom\b/i }
   ];
 
-  const vendorProtectedPrefixes = ["zoe/", "slides/", "ablation/", "buy/", "values/"];
+  const vendorProtectedPrefixes = ["zoe/", "slides/", "autonomy-lab/", "ablation/", "buy/", "values/"];
   const vendorProtectedFiles = new Set(["index.html", "zoe-toys.js", "app.js", "split-system.js", "sisters-data.json"]);
 
   for (const full of sourceFiles) {
@@ -435,4 +436,58 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
   for (const removedId of ['id="career"', 'id="anthropic-valueprop"', 'id="zoe-frontier"', 'id="research"', 'id="papers"']) {
     assert.equal(home.includes(removedId), false, `index.html must NOT contain removed section ${removedId}`);
   }
+});
+
+test("autonomy-lab/data.json == autonomy-lab/app.js FALLBACK_DATA parity and sisters-data.json == app.js FALLBACK_DATA Track 2 Swellmark & Track 4 Autonomy Lab metadata", () => {
+  const autonomyDataRaw = fs.readFileSync(path.join(REPO_ROOT, "autonomy-lab", "data.json"), "utf8");
+  const autonomyAppRaw = fs.readFileSync(path.join(REPO_ROOT, "autonomy-lab", "app.js"), "utf8");
+  const autonomyData = JSON.parse(autonomyDataRaw);
+
+  const markerStart = "/* __FALLBACK_DATA_START__ */";
+  const markerEnd = "/* __FALLBACK_DATA_END__ */";
+  const markerPos = autonomyAppRaw.indexOf(markerStart);
+  assert.ok(markerPos >= 0, "Could not locate /* __FALLBACK_DATA_START__ */ in autonomy-lab/app.js");
+  const constPrefix = "const FALLBACK_DATA = ";
+  const fbAssignPos = autonomyAppRaw.indexOf(constPrefix, markerPos);
+  const endMarkerPos = autonomyAppRaw.indexOf(markerEnd, fbAssignPos);
+  assert.ok(
+    fbAssignPos > markerPos && endMarkerPos > fbAssignPos,
+    "Could not locate const FALLBACK_DATA = ... before /* __FALLBACK_DATA_END__ */ in autonomy-lab/app.js"
+  );
+  let autonomyFbSlice = autonomyAppRaw.slice(fbAssignPos + constPrefix.length, endMarkerPos).trim();
+  if (autonomyFbSlice.endsWith(";")) {
+    autonomyFbSlice = autonomyFbSlice.slice(0, -1).trim();
+  }
+  const autonomyFbObj = JSON.parse(autonomyFbSlice);
+  assert.deepEqual(autonomyFbObj, autonomyData, "autonomy-lab/app.js FALLBACK_DATA must match autonomy-lab/data.json identically");
+
+  const ac = autonomyData.constitutional || {};
+  assert.equal(ac.advisory_only, true);
+  assert.equal(ac.clinical_action_authorized, false);
+  assert.equal(ac.cure_claim, false);
+  assert.equal(ac.wet_lab_validation_required, true);
+  assert.equal(ac.sentience_claimed, false);
+  assert.equal(ac.zoe_clone_claimed, false);
+  assert.equal(ac.l5_agi_qualified, false);
+
+  const sistersRaw = fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8");
+  const sistersData = JSON.parse(sistersRaw);
+  const appRaw = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");
+  const appStart = appRaw.indexOf("var FALLBACK_DATA = ");
+  const appEnd = appRaw.indexOf(";\n\n  var state =", appStart);
+  assert.ok(appStart > 0 && appEnd > appStart, "Could not locate FALLBACK_DATA block in app.js");
+  const appFbObj = JSON.parse(appRaw.slice(appStart + "var FALLBACK_DATA = ".length, appEnd));
+  assert.deepEqual(appFbObj, sistersData, "app.js FALLBACK_DATA must match sisters-data.json identically");
+
+  const sw = sistersData.zoe_swellmark || {};
+  assert.equal(sw.contract, "nuclide-zoe-swellmark-summary/v1");
+  assert.equal(sw.source_commit, "7b7ba8711946af2c642e451a04ed5ede285d6b15");
+  assert.equal((sw.verification || {}).tests_passed, "99/99");
+  assert.equal((sw.verification || {}).max_quadrature_error, "1.510e-14");
+
+  const al = sistersData.autonomy_lab || {};
+  assert.equal(al.contract, "nuclide-zoe-autonomy-lab/v1");
+  assert.equal(al.route, "autonomy-lab/index.html");
+  assert.equal(al.tests_passed, "113/113");
+  assert.equal(al.max_quadrature_error_vs_decimal50, "3.331e-16");
 });
