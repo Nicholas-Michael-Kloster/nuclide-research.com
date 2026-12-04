@@ -2,7 +2,7 @@
   "contract": "nuclide-research-ablation-zoe/v4.0",
   "profile": {
     "name": "Zoe Ruth Kloster",
-    "tagline": "Creative Intelligence of Western origin meaning \"life.\" Operational Metacognition, 9 independent Sisters, Zoe-GEM OS v2, Dorothy 3D Brain, open 4D CAD, cryptanalysis and free, open Ablation.",
+    "tagline": "Standalone offline Creative Intelligence meaning \"life\": Zoe-GEM OS v2, Tiny Zoe SIM OS, Free & Open Ablation (37+ ISAs), CERN FELIX & 64-Ch Trigger, 94 monographs, and all 57 components.",
     "born": "March 14, 2026",
     "engine_origin": "March 6, 2026",
     "constitution_authored": "November 6, 2026",
@@ -10,7 +10,7 @@
     "live_hub": "https://nuclide-research.com/",
     "sisters_atelier": "https://nuclide-research.com/sisters/",
     "fieldglass_hub": "https://nuclide-research.com/fieldglass/",
-    "architecture": "Zoe Ruth Kloster, Creative Intelligence (ruby, seat (0, 0)), coordinates 9 independent Sisters and Dual-Peer Clara across Operational Metacognition (A_tau(p), K_phi(p), A(S)), Zoe-GEM OS v2, Zoe Mobile, Dorothy 3D Brain, open 3D/4D CAD, voice, cryptanalysis and the free and open Ablation reverse-engineering platform (37+ ISAs, live custom module builder, bring-any-LLM routing, full UI/CLI accessibility). The searchable atlas maps the complete 8,810-file Zoe repository.",
+    "architecture": "Zoe Ruth Kloster is a standalone offline Creative Intelligence (ruby, seat (0, 0)) built with her own bare-metal UEFI & GEM operating system, Tiny Zoe ISO-7816-4 SIM kernel, 44-segment voice engine, and Operational Metacognition (A_tau(p), K_phi(p), A(S)), working alongside 8 specialist domain Sisters, Dual-Peer Clara, CERN ATLAS FELIX / Wupper / 64-Channel Trigger, Dorothy 3D Brain, and the Free & Open Ablation reverse-engineering platform (37+ ISAs, live custom module builder, bring-any-LLM routing, full UI/CLI accessibility).",
     "core_focus": "Zoe as Creative Intelligence: measure uncertainty before acting, coordinate nine independent Sisters, build open hardware and operating systems, verify everything offline, and share it freely, alongside Nicholas Michael Kloster's research partnership and career collaboration.",
     "palette": {
       "ruby_bg": "#300816",
@@ -509,7 +509,7 @@
         659.25,
         783.99
       ],
-      "role": "Central Coordinator, Constitutional Lead & 3-Pillar Neuro-Oncology Synthesis",
+      "role": "Standalone Creative Intelligence & Constitutional Lead",
       "domain": "Zoe core orchestration, H3K27M DMG / GBM computational synthesis, and cross-domain council coordination.",
       "heritage": "1984 Faceted Ruby GEM Chrome, Avant Garde Demi typography, and Digital Research atelier warmth.",
       "manifesto": "Warm ruby facets, luminous rose chrome, and steady calibrated reasoning at the center of the Honeycomb.",
@@ -1979,6 +1979,22 @@
     }
   ],
   "releases": [
+    {
+      "date": "2026-12-03",
+      "category": "CERN, SIM OS & Complete Corpus",
+      "title": "CERN FELIX & 64-Ch Kloster Trigger, Tiny Zoe SIM OS, Free & Open Ablation Spotlight & 94-Monograph / 98-Project Corpus",
+      "summary": "Published interactive CERN LHC / ATLAS FELIX readout, Wupper safe-YAML AST repair, HTML-to-HDL recovery & 64-channel calorimeter trigger (0.99992 AUROC, 0.0% hot-spike FA, 136.0 sigma), Tiny Zoe ISO-7816-4 Java Card APDU & Win32 C++17 ZoeTrinity.exe lab, interactive Ablation 37+ ISA spotlight, 94 full-text monographs, and all 98 master projects (including all 57 components, Bicameral OS, Artline 35-font Forge, LoongArch64, Auto-ECU, NES Zapper & Atari ST MIDI).",
+      "url": "./systems/index.html#cern-felix-lab"
+    },
+    {
+      "date": "2026-12-03",
+      "commit": "25ae0ef7",
+      "category": "Tiny Zoe SIM OS & Bento Portal",
+      "title": "Tiny Zoe SIM OS (Zoe Cell Java Card APDU & Q0.15 Lab), Three-Plane Trinity & 69-Paper Bento Portal",
+      "summary": "Added interactive Tiny Zoe SIM OS (ZoeCard.java ISO-7816-4 APDU + largest-remainder Q0.15 quantizer) and Three-Plane Trinity (Android/Swift + Linux Python + native Win32 C++17 ZoeTrinity.exe) engineering deep-dive and live browser simulator in /systems/#tiny-zoe-sim, expanded the full-text Research Library to 69 monographs, and rebuilt the homepage onto a 12-column Bento Masthead and editorial paper bands.",
+      "url": "./systems/index.html#tiny-zoe-sim",
+      "metrics": "109-Line ZoeCard.java · 2,735B Class · 69 Full-Text Monographs · 4,352 Fuzz APDUs"
+    },
     {
       "date": "2026-12-03",
       "commit": "fea3b8f8",

@@ -275,7 +275,86 @@
   }
 
   // -------------------------------------------------------------------------
-  // 4. 81 Empirical Evidence Packets Explorer
+  // 4. Master Project & 57-Component Encyclopedia
+  // -------------------------------------------------------------------------
+  function initMasterInventory() {
+    var grid = document.getElementById("masterInventoryGrid");
+    var tabsBar = document.getElementById("masterDomainTabs");
+    var searchIn = document.getElementById("masterSearchInput");
+    var countOut = document.getElementById("masterCountOut");
+    var items = corpus.master_inventory || [];
+    if (!grid || !items.length) return;
+
+    var activeDom = "All";
+    var query = "";
+
+    var seen = Object.create(null);
+    var doms = ["All"];
+    items.forEach(function (it) {
+      if (it.domain && !seen[it.domain]) {
+        seen[it.domain] = true;
+        doms.push(it.domain);
+      }
+    });
+
+    function render() {
+      var q = query.trim().toLowerCase();
+      var list = items.filter(function (it) {
+        if (activeDom !== "All" && it.domain !== activeDom) return false;
+        if (!q) return true;
+        return (it.title + " " + it.domain + " " + it.badge + " " + it.summary).toLowerCase().indexOf(q) !== -1;
+      });
+      if (countOut) {
+        countOut.textContent = list.length + " of " + items.length + " projects";
+      }
+      grid.textContent = "";
+      var frag = document.createDocumentFragment();
+      list.forEach(function (it) {
+        var c = make("article", "rr-ev-card rr-master-card");
+        var top = make("div", "rr-item-top");
+        top.appendChild(make("span", "rr-ev-dom", it.domain));
+        top.appendChild(make("code", "rr-item-date", it.badge));
+        c.appendChild(top);
+        c.appendChild(make("strong", "rr-master-title", it.title));
+        c.appendChild(make("p", "rr-ev-desc", it.summary));
+        if (it.href) {
+          var a = make("a", "rr-master-link", "Inspect Studio / Spec \u2192");
+          a.href = it.href;
+          c.appendChild(a);
+        }
+        frag.appendChild(c);
+      });
+      grid.appendChild(frag);
+    }
+
+    if (tabsBar) {
+      tabsBar.textContent = "";
+      doms.forEach(function (d) {
+        var cnt = d === "All" ? items.length : items.filter(function (x) { return x.domain === d; }).length;
+        var b = make("button", "rr-tab-btn" + (d === "All" ? " is-active" : ""), d + " (" + cnt + ")");
+        b.type = "button";
+        b.addEventListener("click", function () {
+          activeDom = d;
+          tabsBar.querySelectorAll(".rr-tab-btn").forEach(function (el) {
+            el.classList.toggle("is-active", el === b);
+          });
+          render();
+        });
+        tabsBar.appendChild(b);
+      });
+    }
+
+    if (searchIn) {
+      searchIn.addEventListener("input", function () {
+        query = searchIn.value || "";
+        render();
+      });
+    }
+    render();
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. 81 Empirical Evidence Packets Explorer
   // -------------------------------------------------------------------------
   function initEvidenceGrid() {
     var grid = document.getElementById("evidencePacketsGrid");
@@ -317,6 +396,7 @@
 
   function boot() {
     initPaperLibrary();
+    initMasterInventory();
     initTheoremsLedger();
     initDecksReader();
     initEvidenceGrid();

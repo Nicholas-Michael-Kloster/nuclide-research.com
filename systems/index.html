@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Zoe GEM OS, Mobile OS &amp; SafeConvert Studio | NuClide Research</title>
-  <meta name="description" content="Explore Zoe GEM OS, Zoe Mobile OS, and SafeConvert across 24 metrology domains.">
+  <title>Zoe GEM OS, Tiny Zoe SIM OS &amp; CERN FELIX Hardware Studio | NuClide Research</title>
+  <meta name="description" content="Explore Zoe GEM OS, Tiny Zoe ISO-7816-4 Java Card APDU &amp; Q0.15 protocol, Three-Plane Trinity, CERN ATLAS FELIX readout, Wupper repair, and the 64-channel Kloster calorimeter trigger.">
   <meta name="theme-color" content="#13050C">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../styles.css?v=zoe52">
-  <link rel="stylesheet" href="../split-system.css?v=zoe52">
-  <link rel="stylesheet" href="../home-split.css?v=zoe52">
-  <link rel="stylesheet" href="./systems.css?v=zoe52">
+  <link rel="stylesheet" href="../styles.css?v=zoe54">
+  <link rel="stylesheet" href="../split-system.css?v=zoe54">
+  <link rel="stylesheet" href="../home-split.css?v=zoe54">
+  <link rel="stylesheet" href="./systems.css?v=zoe54">
 </head>
 <body data-theme="nocturnal" data-aura="ruby">
-  <script src="../chrome.js?v=zoe52"></script>
-  <script src="../split-system.js?v=zoe52" defer></script>
+  <script src="../chrome.js?v=zoe54"></script>
+  <script src="../split-system.js?v=zoe54" defer></script>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <main id="main-content" class="sy-shell" tabindex="-1">
@@ -28,10 +28,12 @@
           <span>Zoe-GEM OS &amp; Mobile OS</span>
         </nav>
         <div class="folio-subhead-actions">
-          <a class="zc-btn zc-btn-primary" href="#gem-os">GEM OS</a>
+          <a class="zc-btn zc-btn-primary" href="#tiny-zoe-sim">Tiny Zoe SIM OS</a>
+          <a class="zc-btn zc-btn-ruby" href="#cern-felix-lab">CERN &amp; FELIX Lab</a>
+          <a class="zc-btn" href="#gem-os">GEM OS</a>
           <a class="zc-btn" href="#mobile-os">Mobile OS</a>
-          <a class="zc-btn" href="#verification-summary">Verification</a>
-          <a class="zc-btn zc-btn-ruby" href="../couture/index.html">Maison Zoe CAD</a>
+          <a class="zc-btn" href="../ablation/index.html">Ablation (37+ ISAs)</a>
+          <a class="zc-btn" href="../research/index.html">94 Monographs</a>
         </div>
       </div>
     </section>
@@ -43,17 +45,18 @@
       <img src="../assets/floral-corner.svg" alt="" class="floral-corner br" width="96" height="96" aria-hidden="true">
 
       <img src="../assets/card-crest-os.svg" alt="" class="sy-hero-crest" width="120" height="80" aria-hidden="true">
-      <span class="zc-eyebrow">Desktop OS &middot; Mobile OS &middot; SafeConvert</span>
-      <h1 class="sy-title">Zoe GEM OS, Mobile OS &amp; SafeConvert</h1>
+      <span class="zc-eyebrow">Zoe-GEM OS &middot; Tiny Zoe Java Card APDU &middot; CERN FELIX &amp; Calorimeter Trigger</span>
+      <h1 class="sy-title">Zoe GEM OS, Tiny Zoe SIM OS &amp; CERN Hardware Studio</h1>
       <img src="../assets/fleuron-botanical.svg" alt="" class="sy-fleuron" width="640" height="44" aria-hidden="true">
       <p class="sy-lead">
-        Interactive workstation desktop, 120Hz mobile governor, and 24-domain SI unit converter engineered by Nicholas Michael Kloster.
+        Interactive 300-DPI GEM workstation, zero-allocation ISO-7816-4 Java Card APDU measurement kernel (<strong>Tiny Zoe / Zoe Cell</strong>) &amp; three-plane <strong>Trinity</strong> sync, <strong>CERN LHC / ATLAS FELIX</strong> hardware readout &amp; 64-channel <code>A_tau(p)</code> calorimeter trigger, and 23-ZApp mobile runtime.
       </p>
       <div class="zc-hero-actions">
-        <a class="zc-btn zc-btn-primary" href="#gem-os">Workstation GEM OS</a>
-        <a class="zc-btn" href="#mobile-os">Mobile OS &amp; App</a>
-        <a class="zc-btn" href="#verification-summary">Verification Summary</a>
-        <a class="zc-btn zc-btn-ruby" href="../talk/index.html">Talk to Zoe</a>
+        <a class="zc-btn zc-btn-primary" href="#tiny-zoe-sim">Tiny Zoe SIM OS Lab &darr;</a>
+        <a class="zc-btn" href="#cern-felix-lab">CERN FELIX &amp; Trigger Lab &darr;</a>
+        <a class="zc-btn" href="#gem-os">Workstation GEM OS</a>
+        <a class="zc-btn" href="#mobile-os">Mobile OS &amp; 23 ZApps</a>
+        <a class="zc-btn" href="../ablation/index.html">Ablation Reverse Engineering &rarr;</a>
       </div>
     </section>
 
@@ -76,6 +79,8 @@
 
         <div class="gem-dock-tabs" role="toolbar" aria-label="Switch GEM OS Workspace">
           <button type="button" class="gem-ws-btn is-active" data-gem-ws="PARTNER.APP">PARTNER.APP</button>
+          <button type="button" class="gem-ws-btn" data-gem-ws="TINY_ZOE.APP">TINY_ZOE.APP</button>
+          <button type="button" class="gem-ws-btn" data-gem-ws="CERN_FELIX.APP">CERN_FELIX.APP</button>
           <button type="button" class="gem-ws-btn" data-gem-ws="ABLATION.APP">ABLATION.APP</button>
           <button type="button" class="gem-ws-btn" data-gem-ws="CELLGEMMA.APP">CELLGEMMA.APP</button>
           <button type="button" class="gem-ws-btn" data-gem-ws="COUTURE_CAD.APP">COUTURE_CAD.APP</button>
@@ -182,11 +187,286 @@
       <img src="../assets/pagebreak-amphora-shamrock.svg" alt="" width="640" height="64">
     </div>
 
-    <!-- III. VERIFICATION SUMMARY -->
+    <!-- III. TINY ZOE SIM / JAVA CARD APDU PROTOCOL & HOW WE BUILT IT -->
+    <section id="tiny-zoe-sim" class="sy-section" aria-labelledby="tinyZoeHeading">
+      <div class="sy-sec-head">
+        <span class="zc-eyebrow">Zoe Cell &middot; ISO-7816-4 Java Card Applet &middot; Three-Plane Trinity</span>
+        <h2 id="tinyZoeHeading">III. Tiny Zoe SIM OS (Zoe Cell) &amp; How We Built It</h2>
+        <p>
+          How we distilled Nicholas Michael Kloster's accessible-volume equation <code>A_tau(S)</code> into a zero-allocation, 109-line Java Card APDU kernel (<code>2,735</code>-byte compiled host class) synchronized across Android, Swift, Linux Python, and native Win32 C++17.
+        </p>
+      </div>
+
+      <!-- 4-Step Engineering Deep-Dive Grid -->
+      <div class="tz-howto-grid" aria-label="How we engineered Tiny Zoe SIM OS">
+        <article class="tz-step-card">
+          <span class="tz-step-num">01 / Design Constraint</span>
+          <h3>Don't Squeeze the Model Onto the Card</h3>
+          <p>
+            Smart cards have kilobytes of RAM, 16-bit integer ALUs, and zero floating-point hardware. Instead of degrading the UI or model to fit a chip, we kept sensors, voice, and LLM inference on the phone/laptop and isolated <strong>only the deterministic measurement witness</strong> onto <code>ZoeCard.java</code> (local AID <code>F24E75636C6964655A6F6501</code>).
+          </p>
+        </article>
+
+        <article class="tz-step-card">
+          <span class="tz-step-num">02 / Zero-Allocation APDU Kernel</span>
+          <h3>16-Bit Carry Check &amp; Strict Inequality</h3>
+          <p>
+            <code>ZoeCard.process(APDU)</code> performs zero heap allocations and zero EEPROM writes across at most <code>64</code> loop iterations (<code>CLA 0x80</code>, <code>INS 0x01</code> info, <code>INS 0x02</code> measure). It tracks 32-bit carry via <code>(sumHigh, sumLow)</code>, rejects any vector not summing to exact <code>0x8000</code> (<code>32,768</code>) with <code>SW 0x6984</code>, and enforces strict <code>(p &amp; 0xffff) &gt; (tau &amp; 0xffff)</code>.
+          </p>
+        </article>
+
+        <article class="tz-step-card">
+          <span class="tz-step-num">03 / Exact Q0.15 Quantization</span>
+          <h3>Largest-Remainder Conservation</h3>
+          <p>
+            Naive rounding breaks probability conservation (<code>sum != 1.0</code>). In <code>host/zoe_cell.py</code> and <code>CellCodec.java</code>, we scale exact decimal rationals by <code>2^15 = 32,768</code>, take integer floors, and allocate the exact integer remainder <code>32,768 - sum(floors)</code> by largest fractional part, deriving <code>complement = N - A</code> from one source vector.
+          </p>
+        </article>
+
+        <article class="tz-step-card">
+          <span class="tz-step-num">04 / Three-Plane Trinity Sync</span>
+          <h3>Tiny + Mobile + Native Win32 / Linux</h3>
+          <p>
+            <strong>Zoe Trinity</strong> runs the same distribution across <strong>Plane 01 (Tiny Zoe Q0.15 APDU)</strong>, <strong>Plane 02 (Android/Swift IEEE-754 float)</strong>, and <strong>Plane 03 (Laptop :8767 Python &amp; native Win32 C++17 <code>ZoeTrinity.exe</code>)</strong> via <code>adb reverse tcp:8767 tcp:8767</code>, surfacing any quantization shift transparently alongside a SHA-256 hash-chained journal.
+          </p>
+        </article>
+      </div>
+
+      <!-- Pure Inline SVG Architecture Diagram -->
+      <div class="tz-arch-box" aria-label="Three-Plane Trinity and Tiny Zoe APDU byte layout">
+        <svg class="tz-arch-svg" viewBox="0 0 960 190" role="img" aria-label="Three-plane architecture connecting Tiny Zoe Q0.15 APDU kernel, Zoe Mobile IEEE-754 runtime, and Laptop Trinity deck">
+          <rect x="8" y="14" width="284" height="162" rx="6" class="tz-svg-box"></rect>
+          <text x="24" y="40" class="tz-svg-kicker">PLANE 01 / TINY ZOE (ZOE CELL)</text>
+          <text x="24" y="64" class="tz-svg-title">ZoeCard.java (ISO-7816-4)</text>
+          <text x="24" y="88" class="tz-svg-mono">AID: F24E75636C6964655A6F6501</text>
+          <text x="24" y="108" class="tz-svg-mono">CLA 80 | INS 01/02 | Max 135 B</text>
+          <text x="24" y="128" class="tz-svg-mono">Sum == 0x8000 | Strict p &gt; tau</text>
+          <text x="24" y="152" class="tz-svg-sub">0 allocs · 2,735 B host .class · jCardSim</text>
+
+          <line x1="292" y1="95" x2="338" y2="95" class="tz-svg-line"></line>
+          <text x="298" y="86" class="tz-svg-edge">APDU</text>
+
+          <rect x="338" y="14" width="284" height="162" rx="6" class="tz-svg-box"></rect>
+          <text x="354" y="40" class="tz-svg-kicker">PLANE 02 / ZOE MOBILE NATIVE</text>
+          <text x="354" y="64" class="tz-svg-title">Android Java &amp; Apple Swift</text>
+          <text x="354" y="88" class="tz-svg-mono">CellCodec + CellSimulator</text>
+          <text x="354" y="108" class="tz-svg-mono">IEEE-754 Float vs Q0.15 Witness</text>
+          <text x="354" y="128" class="tz-svg-mono">12-Tx Replay · 4,352 Fuzz APDUs</text>
+          <text x="354" y="152" class="tz-svg-sub">17 protocol + 35 host + 8 Swift tests</text>
+
+          <line x1="622" y1="95" x2="668" y2="95" class="tz-svg-line"></line>
+          <text x="625" y="86" class="tz-svg-edge">:8767</text>
+
+          <rect x="668" y="14" width="284" height="162" rx="6" class="tz-svg-box"></rect>
+          <text x="684" y="40" class="tz-svg-kicker">PLANE 03 / LAPTOP FIELD DECK</text>
+          <text x="684" y="64" class="tz-svg-title">Linux Python &amp; Win32 C++17</text>
+          <text x="684" y="88" class="tz-svg-mono">zoe_trinity.py + ZoeTrinity.exe</text>
+          <text x="684" y="108" class="tz-svg-mono">adb reverse tcp:8767 tcp:8767</text>
+          <text x="684" y="128" class="tz-svg-mono">SHA-256 Hash-Chained .jsonl</text>
+          <text x="684" y="152" class="tz-svg-sub">LLVM-MinGW Win32/GDI (zero Electron)</text>
+        </svg>
+      </div>
+
+      <!-- Live Interactive Browser ZoeCard APDU & Q0.15 Simulator -->
+      <div class="tz-sim-shell" role="region" aria-label="Live Interactive Tiny Zoe ISO-7816-4 APDU Simulator">
+        <div class="tz-sim-controls">
+          <h3>Live ISO-7816-4 APDU &amp; Largest-Remainder Q0.15 Simulator</h3>
+          <p class="tz-sim-desc">
+            Runs the exact largest-remainder Q0.15 encoder (<code>zoe_cell.py</code>) and byte-level <code>ZoeCard.process(APDU)</code> kernel locally in your browser.
+          </p>
+
+          <div class="tz-preset-row" role="group" aria-label="Tiny Zoe APDU test presets">
+            <button type="button" class="gem-ws-btn is-active" data-tz-preset="canonical">Canonical (tau=0.05 &rarr; 3 of 4)</button>
+            <button type="button" class="gem-ws-btn" data-tz-preset="tie">Strict Tie (tau=0.20 &rarr; 1 of 4)</button>
+            <button type="button" class="gem-ws-btn" data-tz-preset="uniform">Uniform 8-Way (tau=0.125 &rarr; 0 of 8)</button>
+            <button type="button" class="gem-ws-btn" data-tz-preset="info">INS 0x01 Info</button>
+            <button type="button" class="gem-ws-btn" data-tz-preset="badsum">Tampered Sum (SW 6984)</button>
+          </div>
+
+          <div class="tz-field-grid">
+            <label class="tz-field" for="tzProbsInput">
+              <span>Probabilities (1 to 64 comma-separated floats summing to 1.0)</span>
+              <input id="tzProbsInput" type="text" class="gem-cmd-input" value="0.70, 0.20, 0.08, 0.02">
+            </label>
+            <label class="tz-field" for="tzTauInput">
+              <span>Threshold tau (0.00 to 1.00)</span>
+              <input id="tzTauInput" type="number" min="0" max="1" step="0.01" class="gem-cmd-input" value="0.05">
+            </label>
+          </div>
+
+          <div class="tz-action-row">
+            <button type="button" id="tzRunMeasureBtn" class="zc-btn zc-btn-primary">Encode &amp; Send INS 0x02</button>
+            <a class="zc-btn" href="../research/index.html#foundational-papers">Read Full Tiny Zoe &amp; Trinity Monographs &rarr;</a>
+          </div>
+        </div>
+
+        <div class="tz-sim-output">
+          <div class="tz-kpis">
+            <div class="tz-kpi">
+              <span>Tiny Q0.15 Witness</span>
+              <strong id="tzOutAccessible">A = 3 of 4</strong>
+            </div>
+            <div class="tz-kpi">
+              <span>Float Mobile Plane</span>
+              <strong id="tzOutFloat">A = 3 of 4 (Agrees)</strong>
+            </div>
+            <div class="tz-kpi">
+              <span>ISO-7816 Status</span>
+              <strong id="tzOutStatus">0x9000 OK</strong>
+            </div>
+          </div>
+          <pre id="tzApduTrace" class="gem-pre" aria-live="polite"></pre>
+          <p class="tz-boundary-note">
+            <strong>Verified Scope &amp; Physical Boundary:</strong> Local behavioral simulator + <code>jCardSim</code> verification (<code>8</code> APDU tests, <code>6</code> Python codec tests, <code>17</code> Android session/fuzz tests across <code>4,352</code> arbitrary commands). Not a physical SIM/eUICC installer, carrier modifier, or autonomous agent (<code>advisory_only=True</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="folio-pagebreak" aria-hidden="true">
+      <img src="../assets/pagebreak-vine-cartouche.svg" alt="" width="640" height="64">
+    </div>
+
+    <!-- IV. CERN LHC / ATLAS FELIX READOUT, WUPPER REPAIR & KLOSTER TRIGGER -->
+    <section id="cern-felix-lab" class="sy-section" aria-labelledby="cernHeading">
+      <div class="sy-sec-head">
+        <span class="zc-eyebrow">CERN Boutique (9,968 Records) &middot; ATLAS Phase-2 FELIX / Wupper &middot; 64-Channel Trigger</span>
+        <h2 id="cernHeading">IV. CERN LHC / ATLAS FELIX Readout, Wupper Repair &amp; Kloster Trigger</h2>
+        <p>
+          How we applied Operational Metacognition <code>A_tau(p)</code>, Quartic Spectral Filtration <code>M_4(p)^(1/4)</code>, static binary/RTL reverse engineering, and AST-verified code repair across CERN detector readout and trigger pipelines (strictly observe-only: <code>hardware_connected=False</code>, <code>writes_to_cern=False</code>).
+        </p>
+      </div>
+
+      <div class="tz-howto-grid" aria-label="How we built the CERN FELIX and Calorimeter Trigger suite">
+        <article class="tz-step-card">
+          <span class="tz-step-num">01 / Calorimeter Trigger (0.99992 AUROC)</span>
+          <h3>Rejecting 22-Sigma Electronic Hot-Spikes</h3>
+          <p>
+            In 64-tower LHC bunch crossings (<code>25 ns</code> / <code>40 MHz</code>), single-channel electronic hot-spikes trick classical peak triggers into firing <code>100.0%</code> of the time. In <code>cern_kloster_trigger.py</code>, 3-channel azimuthal Hampel/median despiking + <code>A_0.055(p) &gt;= 3</code> multi-tower shower coherence + <code>M_4^(1/4)</code> achieves <strong><code>0.99992</code> AUROC</strong>, <strong><code>0.0%</code> hot-spike false triggers</strong>, <strong><code>136.0 sigma</code></strong> discovery significance, and Theorem 13 stopping in <strong><code>2</code> bunches</strong>.
+          </p>
+        </article>
+
+        <article class="tz-step-card">
+          <span class="tz-step-num">02 / ATLAS Phase-2 FELIX &amp; Boutique</span>
+          <h3>43 FELIX Builds, STAR/Flink &amp; 9,965 Hashes</h3>
+          <p>
+            <code>felix.py</code>, <code>felix_sources.py</code>, and <code>cern-console</code> index <code>9,965</code> SHA-256-verified CERN Boutique files (<code>0</code> mismatches), analyze <code>43</code> <code>FLX155</code>/<code>FLX182</code>/<code>FLX712</code> Versal PDI &amp; bitstream groups, map <code>BAR0/BAR1/BAR2</code> Wupper PCIe DMA, decode all <code>64</code> LCB + <code>4</code> STAR/Flink control symbols, and sonify timing closure against the <code>40.08 MHz</code> TTCrx/TIM clock.
+          </p>
+        </article>
+
+        <article class="tz-step-card">
+          <span class="tz-step-num">03 / Safe-YAML Repair &amp; HDL Recovery</span>
+          <h3>Wupper AST Patch &amp; HTML-to-Verilog/VHDL</h3>
+          <p>
+            <code>cern_wupper.py</code> remediates <code>CERN-WUPPER-YAML-001</code> in <code>wuppercodegen/cli.py</code> (replacing unsafe <code>yaml.load</code> with AST-verified <code>yaml.safe_load</code>, passing <code>6/6</code> exploit-rejection checks with zero source mutation). <code>felix_hdl.py</code> recovers clean synthesizable VHDL &amp; Verilog from legacy HDL Designer <code>ContentFrame</code> HTML views in <code>sims/lcb</code> and <code>sims/star_flink</code>.
+          </p>
+        </article>
+
+        <article class="tz-step-card">
+          <span class="tz-step-num">04 / Firmware &amp; RTL Defect Reproduction</span>
+          <h3>Infineon C166 HVPS, LCB Delayed-K3 &amp; SPECS</h3>
+          <p>
+            Static reverse engineering decoded Infineon C166 machine code &amp; memory maps in EDMS <code>A1396</code> and <code>A1535</code> (24-ch 3.5 kV HVPS) Intel HEX firmware, statically confirmed the real <code>k3_in_progress</code> delayed-K3 HDL defect in the ATLAS Strips LCB downlink decoder, and reproduced 4 SPECS serial-bus RTL framing anomalies in <code>cern_repair.py</code>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Pure Inline SVG Readout Pipeline Diagram -->
+      <div class="tz-arch-box" aria-label="CERN ATLAS Front-End to FELIX, Wupper, and Kloster Trigger architecture">
+        <svg class="tz-arch-svg" viewBox="0 0 960 190" role="img" aria-label="Four-stage observe-only CERN readout and trigger pipeline">
+          <rect x="8" y="14" width="220" height="162" rx="6" class="tz-svg-box"></rect>
+          <text x="22" y="40" class="tz-svg-kicker">STAGE 01 / FRONT-END &amp; LINKS</text>
+          <text x="22" y="64" class="tz-svg-title">ITk Strips, AMAC &amp; LCB</text>
+          <text x="22" y="88" class="tz-svg-mono">64 LCB + 4 Ctrl Symbols</text>
+          <text x="22" y="108" class="tz-svg-mono">STAR/Flink 4-Bit L0ID</text>
+          <text x="22" y="128" class="tz-svg-mono">C166 A1396/A1535 HVPS RE</text>
+          <text x="22" y="152" class="tz-svg-sub">Delayed-K3 HDL bug confirmed</text>
+
+          <line x1="228" y1="95" x2="254" y2="95" class="tz-svg-line"></line>
+
+          <rect x="254" y="14" width="220" height="162" rx="6" class="tz-svg-box"></rect>
+          <text x="268" y="40" class="tz-svg-kicker">STAGE 02 / FELIX DAQ</text>
+          <text x="268" y="64" class="tz-svg-title">FLX155 / FLX182 / FLX712</text>
+          <text x="268" y="88" class="tz-svg-mono">43 Builds (.bit/.pdi/.xsa)</text>
+          <text x="268" y="108" class="tz-svg-mono">40.08 MHz TTCrx / TIM</text>
+          <text x="268" y="128" class="tz-svg-mono">HTML -&gt; VHDL / Verilog</text>
+          <text x="268" y="152" class="tz-svg-sub">9,965 SHA-256 Boutique files</text>
+
+          <line x1="474" y1="95" x2="500" y2="95" class="tz-svg-line"></line>
+
+          <rect x="500" y="14" width="220" height="162" rx="6" class="tz-svg-box"></rect>
+          <text x="514" y="40" class="tz-svg-kicker">STAGE 03 / WUPPER PCIe DMA</text>
+          <text x="514" y="64" class="tz-svg-title">BAR0 / BAR1 / BAR2 Host</text>
+          <text x="514" y="88" class="tz-svg-mono">256-B CRC32 Descriptors</text>
+          <text x="514" y="108" class="tz-svg-mono">CERN-WUPPER-YAML-001</text>
+          <text x="514" y="128" class="tz-svg-mono">AST yaml.safe_load (6/6)</text>
+          <text x="514" y="152" class="tz-svg-sub">10 read-only ftools isolated</text>
+
+          <line x1="720" y1="95" x2="746" y2="95" class="tz-svg-line"></line>
+
+          <rect x="746" y="14" width="206" height="162" rx="6" class="tz-svg-box"></rect>
+          <text x="760" y="40" class="tz-svg-kicker">STAGE 04 / KLOSTER TRIGGER</text>
+          <text x="760" y="64" class="tz-svg-title">64-Ch Shower Filter</text>
+          <text x="760" y="88" class="tz-svg-mono">M_4^(1/4) * A_0.055 &gt;= 3</text>
+          <text x="760" y="108" class="tz-svg-mono">AUROC 0.99992 | 0% Glitch</text>
+          <text x="760" y="128" class="tz-svg-mono">Thm 13: 2 Bunches (25 ns)</text>
+          <text x="760" y="152" class="tz-svg-sub">IEEE 1364 .VCD trace output</text>
+        </svg>
+      </div>
+
+      <!-- Live Interactive 64-Channel CERN Calorimeter Shower vs Hot-Spike Simulator -->
+      <div class="tz-sim-shell" id="cernSimShell" role="region" aria-label="Live 64-Channel CERN Kloster Calorimeter Trigger Simulator">
+        <div class="tz-sim-controls">
+          <h3>Live 64-Tower Calorimeter Shower vs. Hot-Spike Trigger Simulator</h3>
+          <p class="tz-sim-desc">
+            Executes the exact azimuthal 3-channel median despiker, <code>A_tau(p)</code> shower coherence gate, and <code>M_4(p)^(1/4)</code> spectral filter from <code>cern_kloster_trigger.py</code> across 64 calorimeter towers.
+          </p>
+
+          <div class="tz-preset-row" role="group" aria-label="CERN collision &amp; repair presets">
+            <button type="button" class="gem-ws-btn is-active" data-cern-preset="dijet">Coherent Di-Jet Shower (TRIGGER)</button>
+            <button type="button" class="gem-ws-btn" data-cern-preset="hotspike">22-Sigma Single-Channel Glitch (REJECT)</button>
+            <button type="button" class="gem-ws-btn" data-cern-preset="pileup">HL-LHC 3x Diffuse Pileup (ABSTAIN)</button>
+            <button type="button" class="gem-ws-btn" data-cern-preset="wupper">Wupper YAML &amp; LCB Repair Trace</button>
+          </div>
+
+          <div class="cern-tower-stage">
+            <svg id="cernTowerSvg" class="cern-tower-svg" viewBox="0 0 640 160" role="img" aria-label="64-channel azimuthal calorimeter energy deposition profile"></svg>
+          </div>
+
+          <div class="tz-action-row">
+            <a class="zc-btn zc-btn-primary" href="../research/index.html#foundational-papers">Read All 4 CERN Monographs &rarr;</a>
+            <a class="zc-btn" href="../research/index.html#complete-work-index">Browse All 98 Master Projects &rarr;</a>
+          </div>
+        </div>
+
+        <div class="tz-sim-output">
+          <div class="tz-kpis">
+            <div class="tz-kpi">
+              <span>Kloster A_tau Verdict</span>
+              <strong id="cernOutVerdict">DECIDE_SIGNAL (2 Bunches)</strong>
+            </div>
+            <div class="tz-kpi">
+              <span>Classical Peak Trigger</span>
+              <strong id="cernOutClassical">FIRES (True Jet)</strong>
+            </div>
+            <div class="tz-kpi">
+              <span>Coherence &amp; Quartic</span>
+              <strong id="cernOutMetrics">A_0.055 = 6 | M_4 = 0.241</strong>
+            </div>
+          </div>
+          <pre id="cernVcdTrace" class="gem-pre" aria-live="polite"></pre>
+          <p class="tz-boundary-note">
+            <strong>Observe-Only Hardware Boundary:</strong> All CERN / FELIX / Wupper analyses run strictly offline on static archive snapshots and synthetic bunch-crossing simulations (<code>hardware_connected=False</code>, <code>hardware_accessed=False</code>, <code>writes_to_cern=False</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- V. VERIFICATION SUMMARY -->
     <section id="verification-summary" class="sy-section" aria-labelledby="verificationHeading">
       <div class="sy-sec-head">
-        <h2 id="verificationHeading">III. Verification Summary</h2>
-        <p>Verified VDI geometry, mobile hardware tests, and SI metrology.</p>
+        <h2 id="verificationHeading">V. Verification Summary</h2>
+        <p>Verified VDI geometry, Tiny Zoe APDU fuzzing, CERN trigger negative controls, mobile hardware tests, and SI metrology.</p>
       </div>
 
       <div class="sy-audit-grid">
@@ -219,6 +499,16 @@
           <p>Exact SI unit conversions across thermal, radiation, pressure, and optical spectra.</p>
           <div class="sy-horizon-note">Offline conversion with negative controls</div>
         </article>
+
+        <article class="sy-audit-card">
+          <div class="sy-score-row">
+            <strong>SAGE (-1,1) &middot; TOSI (1,-1)</strong>
+            <span class="sy-score-pill">13/13 CERN PASS</span>
+          </div>
+          <h3>CERN Trigger &amp; Tiny Zoe SIM</h3>
+          <p>0.99992 calorimeter AUROC (0% hot-spike FA), 9,965 SHA-256 Boutique files, and 4,352 Tiny Zoe APDU fuzz checks.</p>
+          <div class="sy-horizon-note">Observe-only &amp; local simulator verified</div>
+        </article>
       </div>
 
       <div class="sy-topo-wrap">
@@ -250,6 +540,6 @@
     </div>
   </footer>
 
-  <script src="./systems.js?v=zoe52" defer></script>
+  <script src="./systems.js?v=zoe54" defer></script>
 </body>
 </html>

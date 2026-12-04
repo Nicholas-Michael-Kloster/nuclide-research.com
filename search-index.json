@@ -1,14 +1,68 @@
 {
   "contract": "nuclide.search_index.v10",
-  "generated_at": "2026-12-03T22:15:00Z",
+  "generated_at": "2026-12-03T20:48:00Z",
   "html_page_count": 22,
-  "entry_count": 174,
+  "entry_count": 180,
   "entries": [
     {
+      "wing": "right",
+      "title": "CERN HELIOS 64-Channel Kloster Calorimeter Trigger (0.99992 AUROC & IEEE 1364 VCD)",
+      "sub": "Azimuthal 3-channel Hampel/median despiking + M_4^(1/4) * A_0.055(p) shower coherence rejecting 22-sigma electronic hot-spikes (0.0% FA vs 100% classical peak, 136.0 sigma, Theorem 13 2-bunch stopping)",
+      "badge": "CERN TRIGGER",
+      "href": "systems/index.html#cern-felix-lab",
+      "keywords": "cern helios kloster trigger 64 channel calorimeter auroc 0.99992 hot spike glitch despiking quartic m4 theorem 13 ieee 1364 vcd lhc",
+      "section": "Zoe Systems & CERN"
+    },
+    {
+      "wing": "right",
+      "title": "CERN ATLAS Phase-2 FELIX Readout, Wupper Safe-YAML Repair & HTML-to-HDL Recovery",
+      "sub": "43 FLX155/FLX182/FLX712 builds, 9,965 SHA-256 Boutique files, CERN-WUPPER-YAML-001 AST patch (6/6), VHDL/Verilog HTML recovery, Infineon C166 HVPS RE & LCB delayed-K3 defect",
+      "badge": "CERN FELIX",
+      "href": "systems/index.html#cern-felix-lab",
+      "keywords": "cern atlas felix wupper yaml safe_load hdl recovery verilog vhdl star flink lcb delayed k3 infineon c166 a1396 a1535 specs boutique 40.08 mhz tim",
+      "section": "Zoe Systems & CERN"
+    },
+    {
       "wing": "left",
-      "title": "Full-Text Research Library: All 66 Papers, Monographs & Domain Treatises",
+      "title": "Complete Master Engineering Encyclopedia: All 98 Projects & All 57 Monorepo Components",
+      "sub": "Zero-skipped searchable directory of all 57 components/* (PALA, RXVM, VisorCAS, VisorScuba, Kevlar, Cerotto, Capo, dBA, FARG, GemSeal, Nina, PCSE, Warrant, Winnow), CERN, SIM OS & 28 standalone repos",
+      "badge": "98 PROJECTS",
+      "href": "research/index.html#complete-work-index",
+      "keywords": "98 projects 57 components pala rxvm visorcas visorscuba visorlog visorcorpus visoragent availgate cerotto capo chainsaw dba farg gemseal kevlar metrix nina pcse warrant white bronco winnow zoe os crypto",
+      "section": "Research Library"
+    },
+    {
+      "wing": "right",
+      "title": "Bicameral OS, Artline 35-Font Forge, LoongArch64 5-Pass, NES Zapper, Auto-ECU & Atari ST MIDI",
+      "sub": "Standalone LaTeX papers, 35 .AF4 Bezier fonts & ADC-12 Duodecimal studio, 5,437 Alpine loongarch64 APKs, Sharp IR3T07A 15.746 kHz Zapper ROM, 5,899 ECU artifacts & 15,003 Atari MIDI files",
+      "badge": "HARDWARE & RE",
+      "href": "research/index.html#foundational-papers",
+      "keywords": "bicameral operating system artline forge af4 syf duodecimal wombats physics room loongarch64 la64 nes zapper ir3t07a auto ecu re tritonecu bosch edc16 tricore atari st midi emutos hatari 16 bit dos mz workbench",
+      "section": "Research Library"
+    },
+    {
+      "wing": "left",
+      "title": "Tiny Zoe SIM OS (Zoe Cell): Zero-Allocation Java Card ISO-7816-4 APDU & Q0.15 Lab",
+      "sub": "How we built ZoeCard.java (109 lines, 2,735-byte class, AID F24E75636C6964655A6F6501) and largest-remainder Q0.15 quantization (800200000A0666599A199A0A3D028F -> 00030001000406669000)",
+      "badge": "TINY ZOE SIM",
+      "href": "systems/index.html#tiny-zoe-sim",
+      "keywords": "tiny zoe sim os zoe cell java card javacard iso 7816 apdu q0.15 largest remainder quantization 2735 bytes jcardsim how we built it",
+      "section": "Zoe Systems"
+    },
+    {
+      "wing": "right",
+      "title": "Zoe Trinity: Three-Plane Sync Across Tiny Zoe, Mobile & Native Win32 C++17 (ZoeTrinity.exe)",
+      "sub": "Synchronizes Tiny Zoe Q0.15 APDU witness, Android/Swift float evaluation, and Linux Python / LLVM-MinGW Win32 C++17 desktop deck over loopback :8767",
+      "badge": "TRINITY 3-PLANE",
+      "href": "systems/index.html#tiny-zoe-sim",
+      "keywords": "zoe trinity three plane zoetrinity.exe win32 c++17 llvm mingw winsock gdi android swift loopback 8767 sha256 jsonl journal",
+      "section": "Zoe Systems"
+    },
+    {
+      "wing": "left",
+      "title": "Full-Text Research Library: All 94 Papers, Monographs & Domain Treatises",
       "sub": "Interactive split-pane reader for Papers 01-21, 15 Zoe-Research monographs, 10 binary-analysis papers, Fieldglass physics, Zoe Voice, P vs NP, 38-family cryptanalysis & Epicurean cookbook",
-      "badge": "66 PAPERS",
+      "badge": "94 PAPERS",
       "href": "research/index.html#foundational-papers",
       "keywords": "research library 66 papers monographs full text reader autonomy a_tau compliance cascade constraint is freedom p vs np arx spn 128 cellgemma mechgemma dorothy l3 l4 l5 fieldglass zoe voice cookbook",
       "section": "Research Library"

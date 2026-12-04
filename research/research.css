@@ -817,6 +817,31 @@ main#main-content {
   overflow-wrap: anywhere;
 }
 
+.rr-master-card {
+  justify-content: space-between;
+}
+
+.rr-master-title {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.rr-master-link {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ruby);
+  text-decoration: none;
+}
+
+.rr-master-link:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 1080px) {
   .research-grid {
     grid-template-columns: minmax(0, 1fr);

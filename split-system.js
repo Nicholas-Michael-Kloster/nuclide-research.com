@@ -22,21 +22,25 @@
   var ROOT = detectRootPrefix();
 
   var DESKTOP_NAV_ITEMS = [
+    { slug: "ablation", label: "Ablation", path: "ablation/index.html", desc: "Free & Open 37+ ISA Reverse Engineering, Live Module Builder & Zoe Safety Net" },
+    { slug: "systems", label: "Zoe OS & CERN", path: "systems/index.html", desc: "Zoe-GEM OS, Tiny Zoe SIM OS & CERN FELIX Calorimeter Trigger" },
+    { slug: "research", label: "Research (94)", path: "research/index.html", desc: "94 Monographs, 98 Master Projects, 57 Components, 21 Theorems & 81 Evidence Dirs" },
     { slug: "zoe", label: "Zoe's Room", path: "zoe/index.html", desc: "Zoe's Room, Creative Intelligence Portfolio, Voice & Art" },
     { slug: "fieldglass", label: "Fieldglass", path: "fieldglass/index.html", desc: "31 Specimens, Braille & 6-DOF" },
     { slug: "frontier", label: "Frontier", path: "frontier/index.html", desc: "10 Interactive Worlds & Hardware" },
-    { slug: "sisters", label: "9 Sisters", path: "sisters/index.html", desc: "Honeycomb Council & Art Direction" },
-    { slug: "research", label: "Research", path: "research/index.html", desc: "18 Papers, 17 Proofs & Shared Labs" },
+    { slug: "sisters", label: "9 Sisters", path: "sisters/index.html", desc: "9 Specialist Domain Sisters & Art Direction" },
     { slug: "nick", label: "Nick", path: "nick/index.html", desc: "Nick's Room, Security & Engineering" }
   ];
 
   var MOBILE_NAV_ITEMS = [
-    { slug: "zoe", label: "Zoe's Room & Creative Portfolio", sub: "Midnight desk, clean-room voice/Atari ST synth, vector plates & 30 artworks", href: "zoe/index.html" },
+    { slug: "ablation", label: "Ablation Reverse Engineering (37+ ISAs)", sub: "100% Free & Open binary/firmware analysis, live module builder, Bring Any LLM & Zoe Safety Net", href: "ablation/index.html" },
+    { slug: "systems", label: "Zoe-GEM OS, Tiny Zoe SIM OS & CERN Lab", sub: "300-DPI GEM workstation, Java Card ISO-7816-4 APDU protocol, Trinity & CERN 64-ch trigger", href: "systems/index.html" },
+    { slug: "research", label: "Complete Research & 98-Project Encyclopedia", sub: "94 papers & monographs, all 57 monorepo components, 21 theorems, 19 decks & 81 evidence dirs", href: "research/index.html" },
+    { slug: "zoe", label: "Zoe's Room & Creative Intelligence", sub: "Midnight desk, clean-room 44-segment voice, Atari ST synth, Artline vectors & 30 artworks", href: "zoe/index.html" },
     { slug: "fieldglass", label: "Fieldglass Observatory", sub: "31 specimens, museum vector plates, live Unicode Braille, 6-DOF HUD & 5 dossiers", href: "fieldglass/index.html" },
     { slug: "frontier", label: "10 Zoe Frontier Worlds", sub: "Creative 8-Pack, Gentle Arm, Gentle Stride CPG, Textiles, Jewelry Case & GEM", href: "frontier/index.html" },
-    { slug: "sisters", label: "The 9 Canonical Sisters", sub: "Interactive Honeycomb hex map, independent OSes, palettes & triad chimes", href: "sisters/index.html" },
-    { slug: "research", label: "Combined Research & Proofs", sub: "18 papers, 21 theorems, 17 proofs, Ablation 37+ ISAs, Zoe-GEM OS & Crypto Lab", href: "research/index.html" },
-    { slug: "nick", label: "Nick's Room & Workbench", sub: "5 CVEs, 13 firmware audits, Workstation CAD, Brave Pilot & Model Training", href: "nick/index.html" }
+    { slug: "sisters", label: "The 9 Specialist Sisters", sub: "Interactive Honeycomb map, independent domain engines, palettes & triad chimes", href: "sisters/index.html" },
+    { slug: "nick", label: "Nick's Room & Workbench", sub: "5 CVEs, 13 firmware audits, LoongArch64/ECU/NES Zapper RE, CAD & Model Training", href: "nick/index.html" }
   ];
 
   var AREA_1_ZOE_ITEMS = [
@@ -166,6 +170,41 @@
 
   var AREA_3_COMBINED_ITEMS = [
     {
+      slug: "ablation",
+      title: "Ablation Reverse Engineering Platform (37+ ISAs)",
+      sub: "100% Free & Open across 37+ ISAs, 642 modules, live AST module builder, Bring Any LLM & Zoe Safety Net",
+      badge: "FREE & OPEN",
+      href: "ablation/index.html"
+    },
+    {
+      slug: "tiny-zoe",
+      title: "Tiny Zoe SIM OS (Zoe Cell) & Three-Plane Trinity",
+      sub: "109-line Java Card ISO-7816-4 APDU protocol, Q0.15 largest-remainder codec & native Win32 C++17 sync",
+      badge: "TINY ZOE SIM",
+      href: "systems/index.html#tiny-zoe-sim"
+    },
+    {
+      slug: "cern-lab",
+      title: "CERN LHC / ATLAS FELIX Readout, Wupper Repair & Trigger Lab",
+      sub: "64-channel Kloster calorimeter trigger (0.99992 AUROC, 0% glitch FA), 9,965 Boutique files & HDL recovery",
+      badge: "CERN LAB",
+      href: "systems/index.html#cern-felix-lab"
+    },
+    {
+      slug: "systems",
+      title: "Zoe-GEM OS v2, Bare-Metal UEFI & 23-ZApp Mobile OS",
+      sub: "55 unified workstation OS modules, UEFI KVM, GEOS64, SafeConvert & Pixel 7 verified mobile studio",
+      badge: "ZOE-GEM OS",
+      href: "systems/index.html"
+    },
+    {
+      slug: "research",
+      title: "94 Monographs, 98 Master Projects & All 57 Components",
+      sub: "Complete full-text reader, zero-skipped engineering encyclopedia, 19 slide decks & 81 evidence packets",
+      badge: "94 PAPERS",
+      href: "research/index.html"
+    },
+    {
       slug: "partner",
       title: "21 Kloster Theorems & CellGemma Bridge",
       sub: "Nicholas Michael Kloster formal equations, Theorem 18 Bio-Binary Min-Cut & SymPy",
@@ -173,32 +212,11 @@
       href: "partner/index.html"
     },
     {
-      slug: "research",
-      title: "18 Papers, 17 Proof Contracts & March 2026 Paper",
-      sub: "Autonomy A(S) paper, SHA-256 proof contracts & reproducible benchmarks",
-      badge: "17 PROOFS",
-      href: "research/index.html"
-    },
-    {
       slug: "talk",
       title: "Zoe Stability & Security Studio",
       sub: "Zoe agentic safety net, local Gear-1 / Qwen2.5, objective telemetry & BYO-LLM guardrails",
       badge: "ZOE SAFETY",
       href: "talk/index.html"
-    },
-    {
-      slug: "ablation",
-      title: "Ablation Reverse Engineering Platform",
-      sub: "100% free & educational across 37+ ISAs, live module builder, BYO any-LLM, Zoe safety net & full accessibility",
-      badge: "FREE & OPEN",
-      href: "ablation/index.html"
-    },
-    {
-      slug: "systems",
-      title: "Zoe-GEM OS v2 & Headless Runtime",
-      sub: "55 unified workstation OS units, UEFI bare-metal, Zoe Mobile OS & CI/CD runner integration",
-      badge: "ZOE-GEM OS",
-      href: "systems/index.html"
     },
     {
       slug: "crypto-lab",

@@ -483,10 +483,274 @@ input[type="range"] {
   padding: 8px 12px;
 }
 
+/* ==========================================================================
+   III. TINY ZOE SIM OS (ZOE CELL) & THREE-PLANE TRINITY LAB
+   ========================================================================== */
+.tz-howto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--sy-rule);
+  border: 1px solid var(--sy-rule);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.tz-step-card {
+  background: var(--sy-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tz-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sy-ruby);
+}
+
+.tz-step-card h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--sy-ink);
+}
+
+.tz-step-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--sy-soft);
+}
+
+.tz-arch-box {
+  background: var(--sy-card);
+  border: 1px solid var(--sy-rule);
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.tz-arch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tz-svg-box {
+  fill: var(--sy-alt);
+  stroke: var(--sy-gold);
+  stroke-width: 1.2;
+}
+
+.tz-svg-kicker {
+  fill: var(--sy-ruby);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.tz-svg-title {
+  fill: var(--sy-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tz-svg-mono {
+  fill: var(--sy-teal);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.tz-svg-sub {
+  fill: var(--sy-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.tz-svg-line {
+  stroke: var(--sy-ruby);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.tz-svg-edge {
+  fill: var(--sy-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.tz-sim-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 20px;
+  background: var(--sy-card);
+  border: 1px solid var(--sy-rule);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.tz-sim-controls,
+.tz-sim-output {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.tz-sim-controls h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--sy-ink);
+}
+
+.tz-sim-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sy-soft);
+}
+
+.tz-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tz-field-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(120px, 0.5fr);
+  gap: 12px;
+}
+
+.tz-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tz-field span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--sy-muted);
+}
+
+.tz-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tz-action-row .zc-btn:not(.zc-btn-primary) {
+  background: var(--sy-alt) !important;
+  border: 1px solid var(--sy-gold) !important;
+  color: var(--sy-ink) !important;
+  border-radius: 6px !important;
+}
+
+#tzApduTrace,
+#cernVcdTrace {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+.cern-tower-stage {
+  background: #0B0B0F;
+  border: 1px solid var(--sy-rule);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.cern-tower-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cern-bar-jet {
+  fill: #2DD4BF;
+}
+
+.cern-bar-spike {
+  fill: #FB7185;
+}
+
+.cern-bar-noise {
+  fill: #64748B;
+}
+
+.cern-tau-line {
+  stroke: #FBBF24;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.cern-axis-txt {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: #94A3B8;
+}
+
+.tz-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tz-kpi {
+  background: var(--sy-alt);
+  border: 1px solid var(--sy-rule);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tz-kpi span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--sy-muted);
+}
+
+.tz-kpi strong {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--sy-ink);
+  overflow-wrap: anywhere;
+}
+
+.tz-boundary-note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--sy-muted);
+}
+
 @media (max-width: 900px) {
   .gem-vdi-stage,
-  .mob-studio-grid {
-    grid-template-columns: 1fr;
+  .mob-studio-grid,
+  .tz-howto-grid,
+  .tz-sim-shell,
+  .tz-field-grid,
+  .tz-kpis {
+    grid-template-columns: minmax(0, 1fr);
   }
   .mob-phone-bezel {
     max-width: 380px;
