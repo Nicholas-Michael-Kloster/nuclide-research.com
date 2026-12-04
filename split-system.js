@@ -22,7 +22,7 @@
   var ROOT = detectRootPrefix();
 
   var DESKTOP_NAV_ITEMS = [
-    { slug: "ablation", label: "Ablation", path: "ablation/index.html", desc: "Flagship ABL∀TION v3.0 + GEM ($500 one-time Perpetual, zero free tier, zero subscriptions), ZoeSafetyNet & CellGemma" },
+    { slug: "ablation", label: "Ablation", path: "ablation/index.html", desc: "Flagship ABL∀TION v3.0 + GEM (Commercial & Home ($365 - $8,599 / yr), zero free tier, zero subscriptions), ZoeSafetyNet & CellGemma" },
     { slug: "systems", label: "Zoe OS & CERN", path: "systems/index.html", desc: "Zoe-GEM OS, Tiny Zoe SIM OS & CERN FELIX Calorimeter Trigger" },
     { slug: "research", label: "Research (94)", path: "research/index.html", desc: "94 Monographs, 98 Master Projects, 57 Components, 21 Theorems & 81 Evidence Dirs" },
     { slug: "zoe", label: "Zoe's Room", path: "zoe/index.html", desc: "Zoe Ruth Kloster, Standalone Creative Intelligence & Ablation Showcase Partner" },
@@ -33,7 +33,7 @@
   ];
 
   var MOBILE_NAV_ITEMS = [
-    { slug: "ablation", label: "Ablation Reverse Engineering (37+ ISAs)", sub: "ABL∀TION v3.0 + GEM (one product, one default download; CLI Only supported) · $500 one-time Perpetual, live AST module builder, Bring Any LLM & ZoeSafetyNet", href: "ablation/index.html" },
+    { slug: "ablation", label: "Ablation Reverse Engineering (37+ ISAs)", sub: "ABL∀TION v3.0 + GEM (one product, one default download; CLI Only supported) · Commercial & Home ($365 - $8,599 / yr), live AST module builder, Bring Any LLM & ZoeSafetyNet", href: "ablation/index.html" },
     { slug: "systems", label: "Zoe-GEM OS, Tiny Zoe SIM OS & CERN Lab", sub: "300-DPI GEM workstation, Java Card ISO-7816-4 APDU protocol, Trinity & CERN 64-ch trigger", href: "systems/index.html" },
     { slug: "research", label: "Complete Research & 98-Project Encyclopedia", sub: "94 papers & monographs, all 57 monorepo components, 21 theorems, 19 decks & 81 evidence dirs", href: "research/index.html" },
     { slug: "zoe", label: "Zoe Ruth Kloster · Standalone Creative Intelligence", sub: "Ablation showcase partner, midnight desk, clean-room 44-segment voice, Atari ST synth & 30 artworks", href: "zoe/index.html" },
@@ -172,8 +172,8 @@
     {
       slug: "ablation",
       title: "ABL∀TION v3.0 + GEM Reverse Engineering Platform (37+ ISAs)",
-      sub: "Ablation Perpetual ($500 one-time, zero free tier, zero subscriptions) · One product, one default download + CLI Only, CellGemma, live AST module builder, Bring Any LLM & ZoeSafetyNet",
-      badge: "$500 PERPETUAL",
+      sub: "Ablation commercial & individual editions ($365 to $8,599 / yr) · One product, one default download + CLI Only, CellGemma, live AST module builder, Bring Any LLM & ZoeSafetyNet",
+      badge: "$365 - $8,599 / YR",
       href: "ablation/index.html"
     },
     {
@@ -600,7 +600,7 @@
     var secR = makeEl("div", "ns-area-group ns-area-combined");
     secR.appendChild(makeEl("p", "ns-col-kicker", "03 \u00B7 Shared Research"));
     secR.appendChild(makeEl("h3", "ns-col-heading", "Combined Research & Verification Labs"));
-    secR.appendChild(makeEl("p", "ns-col-lead", "ABL∀TION v3.0 + GEM ($500 one-time Perpetual), CERN FELIX & Tiny Zoe SIM OS, 94 Monographs, 98 Master Projects, 57 Components, 21 Theorems, 17 Proofs, Zoe-GEM OS v2, Crypto Lab, Audits, Vault, and Bio/CAD."));
+    secR.appendChild(makeEl("p", "ns-col-lead", "ABL∀TION v3.0 + GEM (Commercial & Home ($365 - $8,599 / yr)), CERN FELIX & Tiny Zoe SIM OS, 94 Monographs, 98 Master Projects, 57 Components, 21 Theorems, 17 Proofs, Zoe-GEM OS v2, Crypto Lab, Audits, Vault, and Bio/CAD."));
     var listR = makeEl("div", "ns-card-list");
     secR.appendChild(listR);
     colR.appendChild(secR);

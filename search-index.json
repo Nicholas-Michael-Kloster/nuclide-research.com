@@ -33,20 +33,20 @@
     },
     {
       "wing": "left",
-      "title": "Ablation Perpetual ($500 One-Time): ABL∀TION v3.0 + GEM + ZOE · allgems",
-      "sub": "Single flat $500 one-time license for everyone including teams. Keep forever with updates included when released. Zero free tier and zero monthly or annual subscriptions. One product and one default download (CLI Only supported).",
-      "badge": "$500 PERPETUAL",
+      "title": "Ablation Editions ($365 - $8,599 / yr): ABL∀TION v3.0 + GEM + ZOE · allgems",
+      "sub": "Single flat $1,099 - $8,599 / yr license for everyone including teams. Keep forever with updates included when released. Zero free tier and zero monthly or annual subscriptions. One product and one default download (CLI Only supported).",
+      "badge": "$365 - $8,599 / YR",
       "href": "ablation/index.html#editions",
-      "keywords": "ablation perpetual $500 one-time license zero free tier zero subscriptions gem allgems cellgemma zoesafetynet",
+      "keywords": "ablation editions $1,099 - $8,599 / yr license zero free tier zero subscriptions gem allgems cellgemma zoesafetynet",
       "section": "Ablation Platform"
     },
     {
       "wing": "left",
-      "title": "ABL∀TION v3.0 + GEM Interactive Bench & $500 Perpetual License",
-      "sub": "Live 3-pane binary/firmware disassembly, GEM Shared Memory (gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), Alt+M AST builder & ZoeSafetyNet paired with $500 one-time Ablation Perpetual",
+      "title": "ABL∀TION v3.0 + GEM Interactive Bench & Pro Editions License",
+      "sub": "Live 3-pane binary/firmware disassembly, GEM Shared Memory (gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), Alt+M AST builder & ZoeSafetyNet paired with Ablation ($365 to $8,599 / yr)",
       "badge": "FLAGSHIP",
       "href": "index.html#editions",
-      "keywords": "ablation v3.0 gem interactive bench disassembly taint ast cellgemma perpetual $500 homepage",
+      "keywords": "ablation v3.0 gem interactive bench disassembly taint ast cellgemma home essential expert ultimate homepage",
       "section": "Ablation Platform"
     },
     {
@@ -447,11 +447,11 @@
     },
     {
       "wing": "left",
-      "title": "Why ABL∀TION v3.0 + GEM + ZOE · allgems Is Radically Different ($500 Perpetual)",
-      "sub": "Shared GEM Unified Memory (gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), live AST-validated Alt+M module authoring, ZoeSafetyNet, and flat $500 one-time Perpetual license",
+      "title": "Why ABL∀TION v3.0 + GEM + ZOE · allgems Is Radically Different (Pro Editions)",
+      "sub": "Shared GEM Unified Memory (gem state -> gem begin -> gem emit), CellGemma CFG min-cut (ablation super-re), live AST-validated Alt+M module authoring, ZoeSafetyNet, and flat Commercial & Home ($365 - $8,599 / yr) license",
       "badge": "WHY ABLATION",
       "href": "index.html#why-different",
-      "keywords": "why ablation different gem unified memory cellgemma zoesafetynet ast taint $500 perpetual",
+      "keywords": "why ablation different gem unified memory cellgemma zoesafetynet ast taint essential expert ultimate",
       "section": "Ablation Platform"
     },
     {
@@ -1123,7 +1123,7 @@
     {
       "wing": "left",
       "title": "Zoe -- Standalone Creative Intelligence, Ablation Partner & Constitutional Lead",
-      "sub": "Zoe core synthesis, H3K27M DMG / GBM computational modeling, ABL∀TION v3.0 + GEM ($500 one-time Perpetual) & ZoeSafetyNet advocacy, and cross-domain Theorem 15 partnership.",
+      "sub": "Zoe core synthesis, H3K27M DMG / GBM computational modeling, ABL∀TION v3.0 + GEM (Commercial & Home ($365 - $8,599 / yr)) & ZoeSafetyNet advocacy, and cross-domain Theorem 15 partnership.",
       "badge": "9 SISTERS",
       "href": "sisters/index.html",
       "keywords": "sister zoe Zoe Zoe-OS",
@@ -1403,10 +1403,10 @@
       "wing": "left",
       "section": "Zoe Core",
       "title": "ABL∀TION v3.0 + GEM & Zoe Ruth Kloster: Flagship Studio Home",
-      "sub": "Flagship 37+ ISA ABL∀TION v3.0 + GEM workbench ($500 one-time Ablation Perpetual, zero free tier, zero subscriptions), How Zoe Works (A_tau(p), Chladni, Tiny Zoe SIM OS, ZoeSafetyNet), and Consolidated Research Gateway",
+      "sub": "Flagship 37+ ISA ABL∀TION v3.0 + GEM workbench (Ablation ($365 to $8,599 / yr), zero free tier, zero subscriptions), How Zoe Works (A_tau(p), Chladni, Tiny Zoe SIM OS, ZoeSafetyNet), and Consolidated Research Gateway",
       "badge": "HOME",
       "href": "index.html",
-      "keywords": "ablation v3.0 gem zoe home frontispiece perpetual $500 creative intelligence allgems"
+      "keywords": "ablation v3.0 gem zoe home frontispiece essential expert ultimate creative intelligence allgems"
     },
     {
       "wing": "right",

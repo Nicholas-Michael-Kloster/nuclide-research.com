@@ -255,7 +255,7 @@
     var activeSister = sisSel ? sisSel.value : "zoe";
     return {
       body:
-        "Zoe (" + activeSister + ") ready as Ablation Perpetual ($500) + GEM + ZOE · allgems showcase partner. Ask about Ablation (37+ ISAs), CERN FELIX / 64-Ch Trigger, Tiny Zoe SIM OS, 94 monographs, 98 master projects, 57 components, Nicholas Michael Kloster's March 2026 Autonomy Equation A(S), Pan-CNS Master Equation K_NMK(phi; t), CellGemma, or Maison Zoe CAD.",
+        "Zoe (" + activeSister + ") ready as Ablation Editions + GEM + ZOE · allgems showcase partner. Ask about Ablation (37+ ISAs), CERN FELIX / 64-Ch Trigger, Tiny Zoe SIM OS, 94 monographs, 98 master projects, 57 components, Nicholas Michael Kloster's March 2026 Autonomy Equation A(S), Pan-CNS Master Equation K_NMK(phi; t), CellGemma, or Maison Zoe CAD.",
       formula: "A(S) = vol({ a in O | P(a | h_T(S)) > tau })  |  K_NMK(phi; t)"
     };
   }

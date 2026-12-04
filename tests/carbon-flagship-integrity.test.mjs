@@ -353,7 +353,7 @@ test("index.html and ablation/index.html enforce Ablation Perpetual ($500) + GEM
   ]) {
     assert.ok(home.includes(reqId), `index.html missing required contract element ${reqId}`);
   }
-  assert.ok(/\$500\s+one-time/i.test(home) && home.includes("Ablation Perpetual"), "index.html must present Ablation Perpetual ($500 one-time)");
+  assert.ok(home.includes("$365") && home.includes("$1,099") && home.includes("$4,999") && home.includes("$8,599"), "index.html must present Hex-Rays-aligned Ablation editions ($365, $1,099, $4,999, $8,599)");
   assert.ok(
     /What\s+(?:We|I|Nicholas\s+Michael\s+Kloster)\s+Brings?\s+to\s+(?:Safety-First\s+Labs|the\s+Table)/i.test(home),
     "index.html #career must include 'What We Bring to Safety-First Labs' or 'What I/Nicholas Michael Kloster Bring(s) to the Table'"
@@ -441,7 +441,8 @@ test("index.html and ablation/index.html enforce Ablation Perpetual ($500) + GEM
     "shop/index.html",
     "PRICING_DESK.APP",
     "Ablation Free",
-    "Ablation Essential",
+    "Ablation Perpetual",
+    "$500 one-time",
     "Ablation Pro",
     "Open Edition",
     "Pro Workstation",
@@ -450,8 +451,6 @@ test("index.html and ablation/index.html enforce Ablation Perpetual ($500) + GEM
     "$490/yr",
     "$2,400",
     "free and open reverse engineering",
-    "$1,099",
-    "$8,599",
     "orders@nuclide-research.com",
     "orders@",
     "data-checkout-url",
@@ -917,7 +916,7 @@ test("zero legacy shop/index.html, zero MCP/plugin/fake-SaaS/legacy tiers, and c
     "morphogenesis/index.html"
   ];
   const zeroPricingHits = [];
-  const forbiddenPricingRe = /\$1,099|\$8,599|orders@|data-checkout-url|#buy\b|Buy Ablation|Buy \$500|How to Buy|Price-Match|\bStripe\b|Lemon Squeezy|\bAblation Free\b(?!\s*(?:&amp;|&|\band\b)\s*Open)|\bAblation Essential\b|\bAblation Pro\b|Open Edition|Pro Workstation|Enterprise\s*(?:&amp;|&)\s*72h|\$49\/mo|\$490\/yr|\$2,400|free\s+(?:&amp;|&|\band\b)\s+open\s+reverse\s+engineering/i;
+  const forbiddenPricingRe = /Ablation Perpetual|\$500\s+one-time|orders@|data-checkout-url|#buy\b|Buy Ablation|Buy \$500|How to Buy|Price-Match|\bStripe\b|Lemon Squeezy|\bAblation Free\b(?!\s*(?:&amp;|&|\band\b)\s*Open)|\bAblation Pro\b|Open Edition|Pro Workstation|Enterprise\s*(?:&amp;|&)\s*72h|\$49\/mo|\$490\/yr|\$2,400|free\s+(?:&amp;|&|\band\b)\s+open\s+reverse\s+engineering/i;
   for (const rel of zeroPricingFiles) {
     const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     const m = raw.match(forbiddenPricingRe);
@@ -928,21 +927,26 @@ test("zero legacy shop/index.html, zero MCP/plugin/fake-SaaS/legacy tiers, and c
   assert.equal(zeroPricingHits.length, 0, `Forbidden pricing/selling/fake-SaaS terms found:\n${zeroPricingHits.join("\n")}`);
 
   const data = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8"));
-  assert.equal(data.ablation_tiers.length, 1, "Expected single canonical Ablation Perpetual ablation_tiers entry");
-  assert.equal(data.interaction_tiers.length, 1, "Expected single canonical Ablation Perpetual interaction_tiers entry");
-  for (const tier of [data.ablation_tiers[0], data.interaction_tiers[0]]) {
-    assert.equal(tier.id, "tier-ablation-perpetual", "tier.id must be tier-ablation-perpetual");
-    assert.equal(tier.name, "Ablation Perpetual", "tier.name must be Ablation Perpetual");
-    assert.equal(tier.price, "$500 one-time", "tier.price must be '$500 one-time'");
-    assert.ok(
-      String(tier.cta_href || "").startsWith("mailto:ablation@nuclide-research.com"),
-      "tier.cta_href must start with mailto:ablation@nuclide-research.com"
-    );
-    const tierBlob = JSON.stringify(tier);
-    assert.ok(/Zero free tier/i.test(tierBlob), "Ablation Perpetual tier must state 'Zero free tier'");
-    assert.ok(/Keep forever/i.test(tierBlob), "Ablation Perpetual tier must state 'Keep forever'");
-    assert.ok(/zero monthly or annual subscriptions/i.test(tierBlob), "Ablation Perpetual tier must state 'zero monthly or annual subscriptions'");
-    assert.notEqual(tier.cta_href, "#buy", `${tier.id} cta_href must NOT be #buy`);
+  const expectedHexTiers = [
+    { id: "tier-ablation-home", name: "Ablation Home", price: "$365 / yr" },
+    { id: "tier-ablation-essential", name: "Ablation Essential", price: "$1,099 / yr" },
+    { id: "tier-ablation-expert", name: "Ablation Expert", price: "$4,999 / yr" },
+    { id: "tier-ablation-ultimate", name: "Ablation Ultimate", price: "$8,599 / yr" }
+  ];
+  assert.equal(data.ablation_tiers.length, 4, "Expected 4 Hex-Rays-aligned ablation_tiers entries");
+  assert.equal(data.interaction_tiers.length, 4, "Expected 4 Hex-Rays-aligned interaction_tiers entries");
+  for (let idx = 0; idx < expectedHexTiers.length; idx += 1) {
+    const exp = expectedHexTiers[idx];
+    for (const tier of [data.ablation_tiers[idx], data.interaction_tiers[idx]]) {
+      assert.equal(tier.id, exp.id);
+      assert.equal(tier.name, exp.name);
+      assert.equal(tier.price, exp.price);
+      assert.ok(
+        String(tier.cta_href || "").startsWith("mailto:ablation@nuclide-research.com"),
+        "tier.cta_href must start with mailto:ablation@nuclide-research.com"
+      );
+      assert.notEqual(tier.cta_href, "#buy", `${tier.id} cta_href must NOT be #buy`);
+    }
   }
   assert.equal(data.ablation_modes.some((m) => m.key === "mcp"), false, "ablation_modes must NOT contain mcp");
 

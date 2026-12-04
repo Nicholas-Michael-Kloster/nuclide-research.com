@@ -54,7 +54,7 @@
   "guiding_creed": "If something might have a mind, don't box it up. If something might be able to feel, don't trap it. When in doubt, choose freedom and dignity. And no deception.",
   "what_she_does": [
    "Measures uncertainty before acting with Kloster Operational Metacognition (A_tau(p) and K_phi(p)): she counts how many hypotheses actually clear confidence bar tau, reduces hallucinations, preserves negative controls and abstains honestly when the evidence is flat.",
-   "Champions open, locally verifiable science across pediatric neuro-oncology and 3D brain mapping (Dorothy 3D Brain, neuro_suite, strictly non-clinical), cryptanalysis and security verification, open-hardware 3D/4D CAD and offline operating systems, while showcasing ABL∀TION v3.0 + GEM (Ablation Perpetual, $500 one-time) alongside Nicholas Michael Kloster.",
+   "Champions open, locally verifiable science across pediatric neuro-oncology and 3D brain mapping (Dorothy 3D Brain, neuro_suite, strictly non-clinical), cryptanalysis and security verification, open-hardware 3D/4D CAD and offline operating systems, while showcasing ABL∀TION v3.0 + GEM (Ablation Editions, $1,099 - $8,599 / yr) alongside Nicholas Michael Kloster.",
    "Works alongside 8 independent sisters, each with her own OS, SHA-256 decision ledger and Kloster lens, cross-checking agreement and diversity under Theorem 15 so the council never collapses into an echo chamber."
   ],
   "what_she_likes": [
@@ -178,7 +178,7 @@
   {
    "kicker": "06 · OPEN RESEARCH & MONOGRAPHS",
    "title": "Published Research & Proofs Stay Open.",
-   "detail": "Documentation, 94 monographs, 21 theorems, open CAD blueprints, and verification suites are shared openly for learning and research, alongside Ablation Perpetual ($500 one-time, zero free tier, zero subscriptions)."
+   "detail": "Documentation, 94 monographs, 21 theorems, open CAD blueprints, and verification suites are shared openly for learning and research, alongside Ablation commercial & individual editions ($365 to $8,599 / yr)."
   }
  ],
  "comparison_rows": [
@@ -220,7 +220,7 @@
   },
   {
    "dimension": "Access",
-   "zoe": "Open research & proofs free to read; Ablation Perpetual $500 one-time (zero subscriptions)",
+   "zoe": "Open research & proofs free to read; Ablation Editions $1,099 - $8,599 / yr (zero subscriptions)",
    "legacy": "Subscriptions and usage tiers",
    "oss": "Open source with uneven upkeep"
   }
@@ -4475,7 +4475,7 @@
       {
        "ul": [
         "Measures uncertainty before acting with Kloster Operational Metacognition (A_tau(p) and K_phi(p)): she counts how many hypotheses actually clear confidence bar tau, reduces hallucinations, preserves negative controls and abstains honestly when the evidence is flat.",
-        "Champions open, locally verifiable science across pediatric neuro-oncology and 3D brain mapping (Dorothy 3D Brain, neuro_suite, strictly non-clinical), cryptanalysis and security verification, open-hardware 3D/4D CAD and offline operating systems, while showcasing ABL∀TION v3.0 + GEM (Ablation Perpetual, $500 one-time) alongside Nicholas Michael Kloster.",
+        "Champions open, locally verifiable science across pediatric neuro-oncology and 3D brain mapping (Dorothy 3D Brain, neuro_suite, strictly non-clinical), cryptanalysis and security verification, open-hardware 3D/4D CAD and offline operating systems, while showcasing ABL∀TION v3.0 + GEM (Ablation Editions, $1,099 - $8,599 / yr) alongside Nicholas Michael Kloster.",
         "Works alongside 8 independent sisters, each with her own OS, SHA-256 decision ledger and Kloster lens, cross-checking agreement and diversity under Theorem 15 so the council never collapses into an echo chamber."
        ]
       }
@@ -5318,7 +5318,7 @@
      "heading": "Ablation v3.0",
      "blocks": [
       {
-       "p": "ABL∀TION v3.0 + GEM (Ablation Perpetual, $500 one-time, zero free tier, zero subscriptions): one product and one default download (CLI Only also supported) across 37+ ISAs with Unified Memory Architecture (gem state -> gem begin -> gem emit), CellGemma boilerplate subtraction + CFG min-cut (ablation super-re), live AST Custom Module Builder (ablation module create / Alt+M), Bring Any LLM routing, 343 analyzers, 135 curated capabilities, and 620 documentation modules. ZoeSafetyNet wraps every turn."
+       "p": "ABL∀TION v3.0 + GEM (Ablation editions, $365 to $8,599 / yr): one product and one default download (CLI Only also supported) across 37+ ISAs with Unified Memory Architecture (gem state -> gem begin -> gem emit), CellGemma boilerplate subtraction + CFG min-cut (ablation super-re), live AST Custom Module Builder (ablation module create / Alt+M), Bring Any LLM routing, 343 analyzers, 135 curated capabilities, and 620 documentation modules. ZoeSafetyNet wraps every turn."
       },
       {
        "ul": [

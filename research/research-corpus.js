@@ -3352,7 +3352,7 @@ window.NUCLIDE_RESEARCH_CORPUS = {
       "domain": "All 57 Monorepo Components",
       "badge": "COMPONENT \u00b7 764 Py",
       "title": "ABL\u2200TION v3.0 + GEM Binary & Firmware Reverse-Engineering Platform (764 Modules)",
-      "summary": "ABL\u2200TION v3.0 + GEM (Ablation Perpetual, $500 one-time, zero free tier, zero subscriptions): static, symbolic, and binary analysis platform across 37+ ISAs (CPUs, ECUs, DEX, BEAM, FPGA) with unified GEM Lab, CellGemma CFG min-cut, AST-gated Alt+M live module builder, Bring Any LLM routing, FORGE NIST SP 800-218 auditing, and ZoeSafetyNet.",
+      "summary": "ABL\u2200TION v3.0 + GEM (Ablation editions, $365 to $8,599 / yr): static, symbolic, and binary analysis platform across 37+ ISAs (CPUs, ECUs, DEX, BEAM, FPGA) with unified GEM Lab, CellGemma CFG min-cut, AST-gated Alt+M live module builder, Bring Any LLM routing, FORGE NIST SP 800-218 auditing, and ZoeSafetyNet.",
       "href": "../ablation/index.html"
     },
     {

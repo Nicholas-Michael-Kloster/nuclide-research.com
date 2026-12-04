@@ -154,17 +154,25 @@ test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK
   const abObj = JSON.parse(abRaw.slice(abStart + "var FALLBACK_DATA = ".length, abEnd));
   assert.deepEqual(abObj.ablation_modes, data.ablation_modes, "ablation.js FALLBACK_DATA.ablation_modes must match sisters-data.json");
   assert.deepEqual(abObj.ablation_tiers, data.ablation_tiers, "ablation.js FALLBACK_DATA.ablation_tiers must match sisters-data.json");
-  assert.equal(data.ablation_tiers.length, 1, "Expected single canonical Ablation Perpetual ablation_tiers entry");
-  assert.equal(data.interaction_tiers.length, 1, "Expected single canonical Ablation Perpetual interaction_tiers entry");
-  for (const tier of [data.ablation_tiers[0], data.interaction_tiers[0]]) {
-    assert.equal(tier.id, "tier-ablation-perpetual", "tier.id must be tier-ablation-perpetual");
-    assert.equal(tier.name, "Ablation Perpetual", "tier.name must be Ablation Perpetual");
-    assert.equal(tier.price, "$500 one-time", "tier.price must be '$500 one-time'");
-    assert.ok(
-      String(tier.cta_href || "").startsWith("mailto:ablation@nuclide-research.com"),
-      "tier.cta_href must start with mailto:ablation@nuclide-research.com"
-    );
-    assert.notEqual(tier.cta_href, "#buy", `${tier.id} cta_href must NOT point to #buy`);
+  const expectedTiers = [
+    { id: "tier-ablation-home", name: "Ablation Home", price: "$365 / yr" },
+    { id: "tier-ablation-essential", name: "Ablation Essential", price: "$1,099 / yr" },
+    { id: "tier-ablation-expert", name: "Ablation Expert", price: "$4,999 / yr" },
+    { id: "tier-ablation-ultimate", name: "Ablation Ultimate", price: "$8,599 / yr" }
+  ];
+  assert.equal(data.ablation_tiers.length, 4, "Expected 4 Hex-Rays-aligned ablation_tiers entries");
+  assert.equal(data.interaction_tiers.length, 4, "Expected 4 Hex-Rays-aligned interaction_tiers entries");
+  for (let i = 0; i < expectedTiers.length; i += 1) {
+    for (const tier of [data.ablation_tiers[i], data.interaction_tiers[i]]) {
+      assert.equal(tier.id, expectedTiers[i].id);
+      assert.equal(tier.name, expectedTiers[i].name);
+      assert.equal(tier.price, expectedTiers[i].price);
+      assert.ok(
+        String(tier.cta_href || "").startsWith("mailto:ablation@nuclide-research.com"),
+        "tier.cta_href must start with mailto:ablation@nuclide-research.com"
+      );
+      assert.notEqual(tier.cta_href, "#buy", `${tier.id} cta_href must NOT point to #buy`);
+    }
   }
 });
 
@@ -210,7 +218,7 @@ test("all 22 HTML pages coordinate onto the unified navigation system with zero 
   assert.ok(homeHtml.includes('id="papers"'), "index.html must have #papers section");
   assert.equal(homeHtml.includes('id="plateLightbox"'), false, "decluttered index.html must NOT embed legacy #plateLightbox");
   assert.ok(homeHtml.includes("portfolio/index.html"), "index.html must link to portfolio/index.html");
-  assert.ok(/\$500\s+one-time/i.test(homeHtml) && homeHtml.includes("Ablation Perpetual") && homeHtml.includes("GEM") && homeHtml.includes("Zoe"), "index.html must present $500 one-time Ablation Perpetual, GEM, and Zoe");
+  assert.ok(homeHtml.includes("$365") && homeHtml.includes("$1,099") && homeHtml.includes("$4,999") && homeHtml.includes("$8,599") && homeHtml.includes("GEM") && homeHtml.includes("Zoe"), "index.html must present Hex-Rays-aligned Ablation tiers, GEM, and Zoe");
   assert.ok(homeHtml.includes("nicholas@nuclide-research.com"), "index.html must display nicholas@nuclide-research.com");
   assert.ok(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster"), "index.html must link to public GitHub profile");
   assert.ok(homeHtml.includes("https://medium.com/@zellkernel"), "index.html must link to Medium profile");
@@ -241,7 +249,7 @@ test("all 22 HTML pages coordinate onto the unified navigation system with zero 
   ]) {
     assert.ok(homeVisible.includes(inv), `index.html must visibly display constitutional invariant: ${inv}`);
   }
-  for (const banned of ["$1,099", "$8,599", "orders@", 'id="buy"', "Price-Match", "Stripe", "Lemon Squeezy", "$49/mo", "$2,400", "Pro Workstation", "Open Edition"]) {
+  for (const banned of ["Ablation Perpetual", "$500 one-time", "orders@", 'id="buy"', "Price-Match", "Stripe", "Lemon Squeezy", "$49/mo", "$2,400", "Pro Workstation", "Open Edition"]) {
     assert.equal(homeHtml.includes(banned), false, `index.html must NOT contain banned/fake-SaaS token: ${banned}`);
   }
 
@@ -257,7 +265,7 @@ test("all 22 HTML pages coordinate onto the unified navigation system with zero 
   );
 });
 
-test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTML pages enforce ?v=zoe56 (keeping 6 SRI tags bare)", () => {
+test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTML pages enforce ?v=zoe57 (keeping 6 SRI tags bare)", () => {
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const h1Match = homeHtml.match(/<h1\b[\s\S]*?<\/h1>/i);
   assert.ok(h1Match, "index.html must contain an <h1>");
@@ -285,7 +293,7 @@ test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTM
   let sriAssetTagCount = 0;
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
-    assert.equal(/\?v=zoe55\b/i.test(html), false, `${rel} still contains stale ?v=zoe55 asset query string`);
+    assert.equal(/\?v=zoe56\b/i.test(html), false, `${rel} still contains stale ?v=zoe56 asset query string`);
 
     const assetTags = html.match(/<(?:link\b[^>]*rel=["']stylesheet["']|script\b[^>]*\bsrc=)[^>]*>/gi) || [];
     assert.ok(assetTags.length > 0, `${rel} must reference stylesheet/script assets`);
@@ -297,7 +305,7 @@ test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTM
         assert.equal(url.includes("?v="), false, `SRI-pinned tag in ${rel} must remain bare without ?v=: ${url}`);
         sriAssetTagCount += 1;
       } else {
-        assert.ok(url.includes("?v=zoe56"), `${rel} non-SRI asset tag must use ?v=zoe56: ${url}`);
+        assert.ok(url.includes("?v=zoe57"), `${rel} non-SRI asset tag must use ?v=zoe57: ${url}`);
       }
     }
   }
