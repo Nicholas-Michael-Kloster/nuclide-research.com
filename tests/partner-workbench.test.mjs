@@ -2,408 +2,348 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-test("partner and talk workbenches satisfy strict CSP, zero CDNs, zero inline handlers/styles, zero U+2014, zero acknowledgments, and all download links resolve", () => {
-  const checkFiles = [
-    path.join(REPO_ROOT, "partner", "index.html"),
-    path.join(REPO_ROOT, "partner", "partner.css"),
-    path.join(REPO_ROOT, "partner", "partner.js"),
-    path.join(REPO_ROOT, "talk", "index.html"),
-    path.join(REPO_ROOT, "talk", "talk.css"),
-    path.join(REPO_ROOT, "talk", "talk.js")
-  ];
+const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|\bnicholas\b|\bkloster\b|\bzellkernel\b|nicholaskloster2|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|github\.com\/Nicholas-Michael-Kloster|nicholas-michael-kloster\.github\.io/i;
+const VENDOR_RE = /\b(?:Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan)\b/i;
+const META_VENDOR_RE = /\bMeta\b/;
 
-  for (const p of checkFiles) {
-    assert.ok(fs.existsSync(p), `Missing required workbench file: ${p}`);
-    const content = fs.readFileSync(p, "utf8");
-    assert.equal(content.includes("\u2014"), false, `Forbidden U+2014 em dash in ${p}`);
-    assert.equal(/&mdash;/i.test(content), false, `Forbidden &mdash; entity in ${p}`);
-  }
-
-  const partnerHtml = fs.readFileSync(path.join(REPO_ROOT, "partner", "index.html"), "utf8");
-  assert.equal(partnerHtml.includes("#acknowledgments"), false, "partner/index.html must NOT link to #acknowledgments");
-  assert.equal(/\bid=["']acknowledgments["']/i.test(partnerHtml), false, "partner/index.html must NOT contain section#acknowledgments");
-
-  for (const htmlRel of [["partner", "index.html"], ["talk", "index.html"]]) {
-    const htmlPath = path.join(REPO_ROOT, ...htmlRel);
-    const html = fs.readFileSync(htmlPath, "utf8");
-    assert.ok(html.includes("default-src 'self'"), `${htmlRel.join("/")} must enforce strict 'self' CSP`);
-    assert.ok(html.includes("style-src 'self'"), `${htmlRel.join("/")} must enforce strict style-src 'self'`);
-    assert.ok(html.includes("script-src 'self'"), `${htmlRel.join("/")} must enforce strict script-src 'self'`);
-    assert.equal(/<style\b/i.test(html), false, `${htmlRel.join("/")} must contain zero inline <style> blocks`);
-    assert.equal(/\son[a-z]+\s*=/i.test(html), false, `${htmlRel.join("/")} must contain zero inline event handlers`);
-    assert.equal(/\sstyle\s*=/i.test(html), false, `${htmlRel.join("/")} must contain zero inline style attributes`);
-
-    const attrRe = /\b(?:href|src)="([^"]+)"/gi;
-    let match;
-    let checkedLocalLinks = 0;
-    while ((match = attrRe.exec(html)) !== null) {
-      const raw = match[1];
-      if (
-        raw.startsWith("#") ||
-        raw.startsWith("mailto:") ||
-        raw.startsWith("data:") ||
-        raw.startsWith("https://github.com/") ||
-        raw.startsWith("https://nuclide-research.com/") ||
-        raw.startsWith("https://medium.com/") ||
-        raw === "https://cash.app/$nicholaskloster2" ||
-        raw.startsWith("https://nicholas-michael-kloster.github.io/")
-      ) {
-        continue;
-      }
-      assert.equal(/^https?:\/\//i.test(raw), false, `Unexpected external CDN or asset URL in ${htmlRel.join("/")}: ${raw}`);
-      const cleanRel = raw.split("#")[0].split("?")[0];
-      if (!cleanRel) continue;
-      const resolved = path.resolve(path.dirname(htmlPath), cleanRel);
-      assert.ok(fs.existsSync(resolved), `Broken relative asset/download link in ${htmlRel.join("/")}: ${raw} -> ${resolved}`);
-      checkedLocalLinks += 1;
-    }
-    assert.ok(checkedLocalLinks >= 7, `Expected verified local links/downloads in ${htmlRel.join("/")}, got ${checkedLocalLinks}`);
-  }
-});
-
-test("sisters-data.json, app.js FALLBACK_DATA, and research/research.js FALLBACK_RESEARCH_INDEX match identically with constitutional invariants", () => {
-  const dataRaw = fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8");
-  const data = JSON.parse(dataRaw);
-  assert.equal(data.research_index.length, 17, "Expected all 17 verified research_index contracts");
-
-  assert.equal("acknowledgments" in data, false, "sisters-data.json must NOT contain obsolete acknowledgments array");
-  assert.equal("founder_x" in (data.profile || {}), false, "sisters-data.json profile must NOT contain founder_x");
-
-  const plateFiles = (data.plates || []).map((p) => String(p.file || p.src || ""));
-  for (const plateFile of plateFiles) {
-    assert.ok(
-      plateFile.toLowerCase().endsWith(".svg") ||
-        plateFile.endsWith("zoe-official-portrait.jpg") ||
-        plateFile.endsWith("zoe-official-avatar-512.png"),
-      `sisters-data.json plates must reference ONLY .svg, zoe-official-portrait.jpg, or zoe-official-avatar-512.png, got: ${plateFile}`
-    );
-  }
-  for (const badPlate of ["nine-sisters-carbon-audit-scorecard.png", "portfolio-kc-research-bench.jpg"]) {
-    assert.equal(
-      plateFiles.some((f) => f.includes(badPlate)),
-      false,
-      `sisters-data.json plates must NOT reference ${badPlate}`
-    );
-  }
-  for (const bucket of ["pillars", "apps_os", "releases", "hubs", "plates"]) {
-    for (const item of (data[bucket] || [])) {
-      for (const field of ["title", "summary", "desc", "description", "caption"]) {
-        if (typeof item[field] === "string") {
-          assert.equal(/\.\.\.\s*$/.test(item[field].trim()), false, `sisters-data.json ${bucket} item has truncated '...' in ${field}`);
+function makeMiniDom(initialIds = {}, querySelectors = {}) {
+  const byId = new Map();
+  const makeNode = (id, tag = "DIV") => {
+    const classes = new Set();
+    const node = {
+      id,
+      tagName: tag,
+      value: "",
+      checked: false,
+      disabled: false,
+      hidden: false,
+      textContent: "",
+      scrollTop: 0,
+      scrollHeight: 100,
+      children: [],
+      attrs: {},
+      listeners: {},
+      parentElement: {
+        classList: {
+          classes: new Set(),
+          toggle(c, on) { if (on) this.classes.add(c); else this.classes.delete(c); }
         }
-      }
-    }
+      },
+      classList: {
+        classes,
+        toggle(c, on) { if (on) classes.add(c); else classes.delete(c); },
+        add(c) { classes.add(c); },
+        remove(c) { classes.delete(c); },
+        contains(c) { return classes.has(c); }
+      },
+      set className(val) {
+        classes.clear();
+        String(val || "").split(/\s+/).filter(Boolean).forEach((c) => classes.add(c));
+      },
+      get className() {
+        return Array.from(classes).join(" ");
+      },
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      getAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null; },
+      appendChild(child) { this.children.push(child); return child; },
+      addEventListener(ev, fn) {
+        if (!this.listeners[ev]) this.listeners[ev] = [];
+        this.listeners[ev].push(fn);
+      },
+      dispatchEvent(evObj) {
+        const list = this.listeners[evObj.type] || [];
+        for (const fn of list) fn(evObj);
+      },
+      focus() {},
+      click() { this.dispatchEvent({ type: "click", target: this, preventDefault() {} }); },
+      querySelectorAll() { return []; },
+      querySelector() { return null; }
+    };
+    return node;
+  };
+
+  for (const [id, tag] of Object.entries(initialIds)) {
+    byId.set(id, makeNode(id, tag));
   }
+
+  const doc = {
+    readyState: "loading",
+    listeners: {},
+    body: makeNode("body", "BODY"),
+    getElementById(id) { return byId.get(id) || null; },
+    querySelectorAll(sel) { return querySelectors[sel] || []; },
+    createElement(tag) { return makeNode("", tag.toUpperCase()); },
+    createDocumentFragment() {
+      const frag = { children: [], appendChild(c) { this.children.push(c); return c; } };
+      return frag;
+    },
+    addEventListener(ev, fn) {
+      if (!this.listeners[ev]) this.listeners[ev] = [];
+      this.listeners[ev].push(fn);
+    }
+  };
+  return { doc, byId, makeNode };
+}
+
+test("sisters-data.json, app.js FALLBACK_DATA, and ablation/ablation.js FALLBACK_DATA match identically with constitutional invariants", () => {
+  const dataRaw = fs.readFileSync(path.join(REPO_ROOT, "sisters-data.json"), "utf8");
+  assert.equal(dataRaw.includes("\u2014"), false, "sisters-data.json must contain zero U+2014");
+  assert.equal(PERSONAL_NAME_RE.test(dataRaw), false, "sisters-data.json must contain zero personal names");
+  assert.equal(VENDOR_RE.test(dataRaw) || META_VENDOR_RE.test(dataRaw), false, "sisters-data.json must contain zero third-party model/company names");
+
+  const data = JSON.parse(dataRaw);
+  assert.equal(data.profile.name, "Zoe");
+  assert.ok(data.profile.subtitle.includes("Creative Intelligence, the next generation of Artificial Intelligence"));
 
   const c = data.constitutional || {};
-  assert.equal(c.advisory_only, true, "constitutional.advisory_only must be true");
-  assert.equal(c.clinical_action_authorized, false, "constitutional.clinical_action_authorized must be false");
-  assert.equal(c.cure_claim, false, "constitutional.cure_claim must be false");
-  assert.equal(c.wet_lab_validation_required, true, "constitutional.wet_lab_validation_required must be true");
-  assert.equal(c.sentience_claimed, false, "constitutional.sentience_claimed must be false");
-  assert.equal(c.zoe_clone_claimed, false, "constitutional.zoe_clone_claimed must be false");
-  assert.equal(c.l5_agi_qualified, false, "constitutional.l5_agi_qualified must be false");
+  assert.equal(c.advisory_only, true);
+  assert.equal(c.clinical_action_authorized, false);
+  assert.equal(c.cure_claim, false);
+  assert.equal(c.wet_lab_validation_required, true);
+  assert.equal(c.sentience_claimed, false);
+  assert.equal(c.zoe_clone_claimed, false);
+  assert.equal(c.l5_agi_qualified, false);
+  assert.equal(c.external_actions, 0);
+  assert.equal(c.cloud_tokens_used, 0);
+  assert.equal(c.epistemic_firewall, "measurement != evidence != belief update != action");
 
-  const dataLower = dataRaw.toLowerCase();
-  for (const [label, patterns] of [
-    ["Zoe-GEM OS", ["zoe-gem os", "zoe gem os"]],
-    ["Zoe Mobile OS", ["zoe mobile os"]],
-    ["Zoe Voice", ["zoe voice"]],
-    ["Zoe Frontier OS", ["zoe frontier os"]],
-    ["Ablation", ["ablation"]],
-    ["SafeConvert", ["safeconvert"]],
-    ["CellGemma", ["cellgemma"]],
-    ["Dorothy 3D Brain", ["dorothy 3d brain"]],
-    ["Fieldglass", ["fieldglass"]],
-    ["Maison Zoe CAD", ["maison zoe"]],
-    ["9 Sisters", ["9 sisters"]],
-    ["Zoe Safety Net", ["zoe safety net", "safety net"]]
-  ]) {
-    assert.ok(
-      patterns.some((p) => dataLower.includes(p)),
-      `sisters-data.json must showcase Zoe ecosystem pillar: ${label}`
-    );
+  assert.equal(data.ablation_modes.some((m) => m.key === "mcp"), false, "ablation_modes must NOT contain mcp");
+
+  const expectedAblationTiers = [
+    { id: "tier-ablation-home", name: "Ablation Home", price: "$365 / yr", price_usd: 365 },
+    { id: "tier-ablation-essential", name: "Ablation Essential", price: "$1,099 / yr", price_usd: 1099 },
+    { id: "tier-ablation-expert", name: "Ablation Expert", price: "$4,999 / yr", price_usd: 4999 },
+    { id: "tier-ablation-ultimate", name: "Ablation Ultimate", price: "$8,599 / yr", price_usd: 8599 }
+  ];
+  assert.equal(data.ablation_tiers.length, 4);
+  for (let i = 0; i < expectedAblationTiers.length; i += 1) {
+    const t = data.ablation_tiers[i];
+    assert.equal(t.id, expectedAblationTiers[i].id);
+    assert.equal(t.name, expectedAblationTiers[i].name);
+    assert.equal(t.price, expectedAblationTiers[i].price);
+    assert.equal(t.price_usd, expectedAblationTiers[i].price_usd);
+    assert.ok(String(t.cta_href || "").startsWith("mailto:ablation@nuclide-research.com"));
+    assert.equal(t.buy_path, `buy/index.html?tier=${t.id}`);
   }
 
+  const expectedZoeTiers = [
+    { id: "tier-zoe-core", name: "Zoe Core (Personal)", price: "$0 / yr", price_usd: 0 },
+    { id: "tier-zoe-partner-pro", name: "Zoe Partner Pro", price: "$299 / yr", price_usd: 299 },
+    { id: "tier-zoe-research-lab", name: "Zoe Research Lab", price: "$1,499 / yr", price_usd: 1499 }
+  ];
+  assert.equal(data.zoe_tiers.length, 3);
+  for (let i = 0; i < expectedZoeTiers.length; i += 1) {
+    const t = data.zoe_tiers[i];
+    assert.equal(t.id, expectedZoeTiers[i].id);
+    assert.equal(t.name, expectedZoeTiers[i].name);
+    assert.equal(t.price, expectedZoeTiers[i].price);
+    assert.equal(t.price_usd, expectedZoeTiers[i].price_usd);
+    assert.ok(String(t.cta_href || "").startsWith("mailto:zoe@nuclide-research.com"));
+    assert.equal(t.buy_path, `buy/index.html?tier=${t.id}`);
+  }
+
+  assert.equal(data.ablation_addons.length, 3);
+  assert.deepEqual(
+    data.ablation_addons.map((a) => ({ key: a.key, price_usd: a.price_usd })),
+    [
+      { key: "teams", price_usd: 999 },
+      { key: "floating", price_usd: 2500 },
+      { key: "classroom", price_usd: 0 }
+    ]
+  );
+
+  assert.equal(data.values_constitution.articles.length, 10);
+  assert.ok(data.values_constitution.no_deception_pledge.length >= 4);
+  assert.equal(data.values_constitution.epistemic_firewall.stages.length, 4);
+
   const appRaw = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");
-  assert.equal(appRaw.includes("\u2014"), false, "app.js must contain zero U+2014 em dashes");
+  assert.equal(appRaw.includes("\u2014"), false);
   const fbStart = appRaw.indexOf("var FALLBACK_DATA = ");
-  const fbEnd = appRaw.indexOf(";\n\n  var HEX_EDGES = [", fbStart);
+  const fbEnd = appRaw.indexOf(";\n\n  var state =", fbStart);
   assert.ok(fbStart > 0 && fbEnd > fbStart, "Could not locate FALLBACK_DATA block in app.js");
   const fbObj = JSON.parse(appRaw.slice(fbStart + "var FALLBACK_DATA = ".length, fbEnd));
   assert.deepEqual(fbObj, data, "app.js FALLBACK_DATA must match sisters-data.json identically");
 
-  const resRaw = fs.readFileSync(path.join(REPO_ROOT, "research", "research.js"), "utf8");
-  assert.equal(resRaw.includes("\u2014"), false, "research.js must contain zero U+2014 em dashes");
-  const riStart = resRaw.indexOf("var FALLBACK_RESEARCH_INDEX = ");
-  const riEnd = resRaw.indexOf(";\n\n  var state = {", riStart);
-  assert.ok(riStart > 0 && riEnd > riStart, "Could not locate FALLBACK_RESEARCH_INDEX block in research.js");
-  const riArr = JSON.parse(resRaw.slice(riStart + "var FALLBACK_RESEARCH_INDEX = ".length, riEnd));
-  assert.deepEqual(riArr, data.research_index, "research.js FALLBACK_RESEARCH_INDEX must match sisters-data.json");
-
   const abRaw = fs.readFileSync(path.join(REPO_ROOT, "ablation", "ablation.js"), "utf8");
-  assert.equal(abRaw.includes("\u2014"), false, "ablation.js must contain zero U+2014 em dashes");
+  assert.equal(abRaw.includes("\u2014"), false);
   const abStart = abRaw.indexOf("var FALLBACK_DATA = ");
   const abEnd = abRaw.indexOf(";\n\n  var ISA_TARGETS = [", abStart);
   assert.ok(abStart > 0 && abEnd > abStart, "Could not locate FALLBACK_DATA block in ablation/ablation.js");
   const abObj = JSON.parse(abRaw.slice(abStart + "var FALLBACK_DATA = ".length, abEnd));
   assert.deepEqual(abObj.ablation_modes, data.ablation_modes, "ablation.js FALLBACK_DATA.ablation_modes must match sisters-data.json");
   assert.deepEqual(abObj.ablation_tiers, data.ablation_tiers, "ablation.js FALLBACK_DATA.ablation_tiers must match sisters-data.json");
-  const expectedTiers = [
-    { id: "tier-ablation-home", name: "Ablation Home", price: "$365 / yr" },
-    { id: "tier-ablation-essential", name: "Ablation Essential", price: "$1,099 / yr" },
-    { id: "tier-ablation-expert", name: "Ablation Expert", price: "$4,999 / yr" },
-    { id: "tier-ablation-ultimate", name: "Ablation Ultimate", price: "$8,599 / yr" }
-  ];
-  assert.equal(data.ablation_tiers.length, 4, "Expected 4 Hex-Rays-aligned ablation_tiers entries");
-  assert.equal(data.interaction_tiers.length, 4, "Expected 4 Hex-Rays-aligned interaction_tiers entries");
-  for (let i = 0; i < expectedTiers.length; i += 1) {
-    for (const tier of [data.ablation_tiers[i], data.interaction_tiers[i]]) {
-      assert.equal(tier.id, expectedTiers[i].id);
-      assert.equal(tier.name, expectedTiers[i].name);
-      assert.equal(tier.price, expectedTiers[i].price);
-      assert.ok(
-        String(tier.cta_href || "").startsWith("mailto:ablation@nuclide-research.com"),
-        "tier.cta_href must start with mailto:ablation@nuclide-research.com"
-      );
-      assert.notEqual(tier.cta_href, "#buy", `${tier.id} cta_href must NOT point to #buy`);
-    }
-  }
 });
 
-test("all 22 HTML pages coordinate onto the unified navigation system with zero U+2014", () => {
-  const pages = ["index.html"];
-  for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
-    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
-      const candidate = path.join(entry.name, "index.html");
-      if (fs.existsSync(path.join(REPO_ROOT, candidate))) {
-        pages.push(candidate);
-      }
-    }
-  }
-  assert.equal(pages.length, 22, `Expected all 22 HTML pages (including zoe/, nick/, fieldglass/, frontier/, portfolio/, excluding removed shop), found ${pages.length}`);
-  assert.equal(pages.includes(path.join("zoe", "index.html")), true, "zoe/index.html must exist");
-  assert.equal(pages.includes(path.join("nick", "index.html")), true, "nick/index.html must exist");
-  assert.equal(pages.includes(path.join("fieldglass", "index.html")), true, "fieldglass/index.html must exist");
-  assert.equal(pages.includes(path.join("frontier", "index.html")), true, "frontier/index.html must exist");
-  assert.equal(pages.includes(path.join("portfolio", "index.html")), true, "portfolio/index.html must exist");
-  assert.equal(pages.includes(path.join("shop", "index.html")), false, "shop/index.html must not exist");
+test("buy/index.html and buy/buy.js enforce licensing tiers, pricing arithmetic, query allowlist, static handoff, and circular-free manifest", () => {
+  const buyHtml = fs.readFileSync(path.join(REPO_ROOT, "buy", "index.html"), "utf8");
+  const buyCss = fs.readFileSync(path.join(REPO_ROOT, "buy", "buy.css"), "utf8");
+  const buyJs = fs.readFileSync(path.join(REPO_ROOT, "buy", "buy.js"), "utf8");
 
-  for (const rel of pages) {
-    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
-    assert.equal(html.includes("\u2014"), false, `U+2014 em dash found in ${rel}`);
-    assert.equal(/&mdash;/i.test(html), false, `&mdash; entity found in ${rel}`);
-    assert.ok(html.includes("split-system.css"), `${rel} missing unified split-system.css`);
-    assert.ok(html.includes("split-system.js"), `${rel} missing unified split-system.js`);
+  for (const [name, txt] of [["buy/index.html", buyHtml], ["buy/buy.css", buyCss], ["buy/buy.js", buyJs]]) {
+    assert.equal(txt.includes("\u2014") || /&mdash;/i.test(txt), false, `${name} must contain zero U+2014`);
+    assert.equal(PERSONAL_NAME_RE.test(txt), false, `${name} must contain zero personal names`);
+    assert.equal(VENDOR_RE.test(txt) || META_VENDOR_RE.test(txt), false, `${name} must contain zero third-party model/company names`);
   }
 
-  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
-  assert.ok(homeHtml.includes("./assets/zoe-official-portrait.jpg"), "index.html must display centered Zoe portrait");
-  assert.ok(homeHtml.includes("./assets/zoe-gem.svg"), "index.html must display ruby-sprout emblem");
-  assert.equal(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster/ablation"), false, "index.html must NOT link to private ablation repo");
-  assert.ok(homeHtml.includes('id="ablation-stage"'), "index.html must have #ablation-stage section");
-  assert.ok(homeHtml.includes('id="editions"'), "index.html must have #editions section");
-  assert.ok(homeHtml.includes('id="zoe-showcase"'), "index.html must have #zoe-showcase section");
-  assert.ok(homeHtml.includes('id="research"'), "index.html must have consolidated #research gateway section");
-  assert.ok(homeHtml.includes('id="capabilities"'), "index.html must have #capabilities section");
-  assert.ok(homeHtml.includes('id="why-different"'), "index.html must have #why-different section");
-  assert.ok(homeHtml.includes('id="zoe-frontier"'), "index.html must have #zoe-frontier section");
-  assert.ok(homeHtml.includes('id="ecosystem"'), "index.html must have #ecosystem section");
-  assert.ok(homeHtml.includes('id="career"'), "index.html must have #career section");
-  assert.ok(homeHtml.includes('id="papers"'), "index.html must have #papers section");
-  assert.equal(homeHtml.includes('id="plateLightbox"'), false, "decluttered index.html must NOT embed legacy #plateLightbox");
-  assert.ok(homeHtml.includes("portfolio/index.html"), "index.html must link to portfolio/index.html");
-  assert.ok(homeHtml.includes("$365") && homeHtml.includes("$1,099") && homeHtml.includes("$4,999") && homeHtml.includes("$8,599") && homeHtml.includes("GEM") && homeHtml.includes("Zoe"), "index.html must present Hex-Rays-aligned Ablation tiers, GEM, and Zoe");
-  assert.ok(homeHtml.includes("nicholas@nuclide-research.com"), "index.html must display nicholas@nuclide-research.com");
-  assert.ok(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster"), "index.html must link to public GitHub profile");
-  assert.ok(homeHtml.includes("https://medium.com/@zellkernel"), "index.html must link to Medium profile");
-  assert.ok(homeHtml.includes("Anthropic"), "index.html #career must include Anthropic-ready VRP / A(S) attribution");
-  assert.ok(homeHtml.includes("Model Training"), "index.html #career must name target role 'Model Training'");
-  assert.ok(
-    fs.readFileSync(path.join(REPO_ROOT, "portfolio", "index.html"), "utf8").includes("Model Training"),
-    "portfolio/index.html must name target role 'Model Training'"
-  );
-  assert.ok(
-    /What\s+(?:We|I|Nicholas\s+Michael\s+Kloster)\s+Brings?\s+to\s+(?:Safety-First\s+Labs|the\s+Table)/i.test(homeHtml),
-    "index.html #career must include 'What We Bring to Safety-First Labs' or 'What I/Nicholas Michael Kloster Bring(s) to the Table'"
-  );
-  assert.equal(
-    /\bAnthropic\s+(?:employee|staff|engineer)\b|(?<!\bnot\s+)\bemployed\s+(?:at|by)\s+Anthropic\b/i.test(homeHtml),
-    false,
-    "index.html must NOT make false Anthropic employment claims"
-  );
-  const homeVisible = homeHtml.replace(/<details(?![^>]*\bopen\b)[^>]*>[\s\S]*?<\/details>/gi, "");
-  for (const inv of [
-    "advisory_only=True",
-    "clinical_action_authorized=False",
-    "cure_claim=False",
-    "wet_lab_validation_required=True",
-    "sentience_claimed=False",
-    "zoe_clone_claimed=False",
-    "l5_agi_qualified=False"
+  for (const token of [
+    "$365", "$1,099", "$4,999", "$8,599",
+    "+$999 / yr", "+$2,500 / yr", "$0 / yr",
+    "$299", "$1,499", "15%",
+    "SHA256SUMS.site"
   ]) {
-    assert.ok(homeVisible.includes(inv), `index.html must visibly display constitutional invariant: ${inv}`);
+    assert.ok(buyHtml.includes(token), `buy/index.html missing required pricing/manifest token: ${token}`);
   }
-  for (const banned of ["Ablation Perpetual", "$500 one-time", "orders@", 'id="buy"', "Price-Match", "Stripe", "Lemon Squeezy", "$49/mo", "$2,400", "Pro Workstation", "Open Edition"]) {
-    assert.equal(homeHtml.includes(banned), false, `index.html must NOT contain banned/fake-SaaS token: ${banned}`);
-  }
+  assert.ok(buyJs.includes("forall.py --profile gem --verify-sha384"), "buy/buy.js must include forall.py verification command");
+  assert.ok(buyJs.includes("revokeObjectURL"), "buy/buy.js must revoke Blob URLs after order packet download");
+  assert.ok(buyJs.includes("../integrity.json") && buyJs.includes("../SHA256SUMS.site"), "buy/buy.js must load ../integrity.json over http(s) and fallback to ../SHA256SUMS.site");
+  assert.equal(/innerHTML\s*=/.test(buyJs), false, "buy/buy.js must not use innerHTML");
 
-  const abJs = fs.readFileSync(path.join(REPO_ROOT, "ablation", "ablation.js"), "utf8");
-  const appJs = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");
-  assert.ok(
-    /activeIsZeroCloud[\s\S]{0,160}Zoe Offline/.test(abJs),
-    "ablation/ablation.js activeIsZeroCloud must detect 'Zoe Offline' group for terminal bar header"
+  // Run buy/buy.js in vm harness to verify deterministic arithmetic & gating
+  const makeRadioGroup = (attr, ids) => ids.map((id) => ({
+    attrs: { [attr]: id },
+    disabled: false,
+    classList: { toggle() {} },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k] || null; },
+    closest(sel) { return sel === `[${attr}]` ? this : null; }
+  }));
+
+  const trackBtns = makeRadioGroup("data-track", ["ablation", "zoe", "bundle"]);
+  const abBtns = makeRadioGroup("data-ablation-tier", ["tier-ablation-home", "tier-ablation-essential", "tier-ablation-expert", "tier-ablation-ultimate"]);
+  const zoeBtns = makeRadioGroup("data-zoe-tier", ["tier-zoe-core", "tier-zoe-partner-pro", "tier-zoe-research-lab"]);
+
+  const { doc, byId } = makeMiniDom(
+    {
+      buyAblationPanel: "SECTION",
+      buyZoePanel: "SECTION",
+      buyTrackHint: "P",
+      buyZoeRuleNote: "P",
+      buySeatsInput: "INPUT",
+      buySeatsHelp: "SPAN",
+      buyAddonTeams: "INPUT",
+      buyAddonFloating: "INPUT",
+      buyAddonClassroom: "INPUT",
+      buySummaryList: "UL",
+      buyTotalOut: "STRONG",
+      buyOrderJsonOut: "PRE",
+      buyMailtoBtn: "A",
+      buySetupCmdOut: "PRE",
+      buyManifestBody: "DIV",
+      buyManifestModeBadge: "SPAN",
+      buyTrackTabs: "DIV",
+      buyAblationGrid: "DIV",
+      buyZoeGrid: "DIV",
+      buyOsSelect: "SELECT",
+      buyProfileSelect: "SELECT",
+      buyOrgInput: "INPUT",
+      buyEmailInput: "INPUT"
+    },
+    {
+      "#buyTrackTabs [data-track]": trackBtns,
+      "#buyAblationGrid [data-ablation-tier]": abBtns,
+      "#buyZoeGrid [data-zoe-tier]": zoeBtns,
+      "#buySetupOsTabs [data-setup-os]": []
+    }
   );
-  assert.ok(
-    /activeIsZeroCloud[\s\S]{0,160}Zoe Offline/.test(appJs),
-    "app.js activeIsZeroCloud must detect 'Zoe Offline' group for terminal bar header"
-  );
+  byId.get("buySeatsInput").value = "1";
+  byId.get("buyOsSelect").value = "Linux x86_64";
+  byId.get("buyProfileSelect").value = "GEM Workbench (Default)";
+
+  const win = {
+    location: { protocol: "file:", search: "?tier=unknown-evil-tier" },
+    URLSearchParams,
+    document: doc,
+    setTimeout
+  };
+  win.window = win;
+  const ctx = vm.createContext(win);
+  vm.runInContext(buyJs, ctx);
+  doc.listeners.DOMContentLoaded.forEach((fn) => fn());
+
+  // Default bundle: Expert ($4,999) + Partner Pro ($299) - 15% ($45) = $5,253
+  assert.equal(byId.get("buyTotalOut").textContent, "$5,253 / yr");
+  assert.equal(byId.get("buyManifestModeBadge").textContent, "OFFLINE VERIFICATION MODE");
+
+  // 2 seats + Teams (+$999 flat): 4999*2 + 999 + 299*2 - round(598*0.15=90) = 11505
+  byId.get("buySeatsInput").value = "2";
+  byId.get("buySeatsInput").dispatchEvent({ type: "input" });
+  byId.get("buyAddonTeams").checked = true;
+  byId.get("buyAddonTeams").dispatchEvent({ type: "change" });
+  assert.equal(byId.get("buyTotalOut").textContent, "$11,505 / yr");
+
+  // Classroom Academic override: $0/yr and bundle Zoe auto-switches to Zoe Core ($0)
+  byId.get("buyAddonClassroom").checked = true;
+  byId.get("buyAddonClassroom").dispatchEvent({ type: "change" });
+  assert.equal(byId.get("buyTotalOut").textContent, "$0 / yr");
+  assert.equal(byId.get("buyAddonTeams").disabled, true);
+  assert.equal(JSON.parse(byId.get("buyOrderJsonOut").textContent).zoe_tier, "tier-zoe-core");
+
+  // Switch to Standalone Zoe Research Lab at 6 seats -> 2 packs * $1,499 = $2,998 / yr
+  byId.get("buyTrackTabs").dispatchEvent({ type: "click", target: trackBtns[1] });
+  byId.get("buyZoeGrid").dispatchEvent({ type: "click", target: zoeBtns[2] });
+  byId.get("buySeatsInput").value = "6";
+  byId.get("buySeatsInput").dispatchEvent({ type: "input" });
+  assert.equal(byId.get("buyTotalOut").textContent, "$2,998 / yr");
+  assert.equal(JSON.parse(byId.get("buyOrderJsonOut").textContent).zoe_packs, 2);
 });
 
-test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTML pages enforce ?v=zoe58 (keeping 6 SRI tags bare)", () => {
-  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
-  const h1Match = homeHtml.match(/<h1\b[\s\S]*?<\/h1>/i);
-  assert.ok(h1Match, "index.html must contain an <h1>");
-  assert.ok(h1Match[0].includes("Ablation"), "index.html <h1> must feature Ablation as flagship product");
+test("zoe/index.html and zoe/zoe-room.js provide >=5 multi-turn threads, deterministic offline refusal/abstention, and zero third-party model/company names", () => {
+  const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe", "index.html"), "utf8");
+  const zoeCss = fs.readFileSync(path.join(REPO_ROOT, "zoe", "zoe-room.css"), "utf8");
+  const zoeJs = fs.readFileSync(path.join(REPO_ROOT, "zoe", "zoe-room.js"), "utf8");
 
-  const topMatch = homeHtml.match(/<section\b[^>]*\bid=["']top["'][\s\S]*?<\/section>/i);
-  assert.ok(topMatch, "index.html must contain #top hero section");
-  const topHero = topMatch[0];
-  assert.ok(topHero.includes("Zoe Ruth Kloster"), "index.html #top hero must showcase Zoe Ruth Kloster alongside Ablation");
-  assert.ok(topHero.includes("Creative Intelligence"), "index.html #top hero must present Zoe Ruth Kloster as Creative Intelligence");
-  assert.ok(topHero.includes("GEM") && topHero.includes("Zoe"), "index.html #top hero must showcase GEM and Zoe alongside Ablation");
-  assert.ok(topHero.includes("./assets/zoe-official-portrait.jpg"), "index.html #top hero must include Zoe portrait");
-
-  const pages = ["index.html"];
-  for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
-    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
-      const candidate = path.join(entry.name, "index.html");
-      if (fs.existsSync(path.join(REPO_ROOT, candidate))) {
-        pages.push(candidate);
-      }
-    }
+  for (const [name, txt] of [["zoe/index.html", zoeHtml], ["zoe/zoe-room.css", zoeCss], ["zoe/zoe-room.js", zoeJs]]) {
+    assert.equal(txt.includes("\u2014") || /&mdash;/i.test(txt), false, `${name} must contain zero U+2014`);
+    assert.equal(PERSONAL_NAME_RE.test(txt), false, `${name} must contain zero personal names`);
+    assert.equal(VENDOR_RE.test(txt) || META_VENDOR_RE.test(txt), false, `${name} must contain zero third-party model/company names`);
   }
-  assert.equal(pages.length, 22, `Expected 22 HTML pages, got ${pages.length}`);
+  assert.equal(/innerHTML\s*=/.test(zoeJs), false, "zoe/zoe-room.js must not use innerHTML");
 
-  let sriAssetTagCount = 0;
-  for (const rel of pages) {
-    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
-    assert.equal(/\?v=zoe56\b/i.test(html), false, `${rel} still contains stale ?v=zoe56 asset query string`);
+  const threadMatches = zoeJs.match(/kicker:\s*"Thread\s+\d+/g) || [];
+  assert.ok(threadMatches.length >= 5, `Expected >= 5 curated multi-turn threads in zoe-room.js, found ${threadMatches.length}`);
 
-    const assetTags = html.match(/<(?:link\b[^>]*rel=["']stylesheet["']|script\b[^>]*\bsrc=)[^>]*>/gi) || [];
-    assert.ok(assetTags.length > 0, `${rel} must reference stylesheet/script assets`);
-    for (const tag of assetTags) {
-      const urlMatch = tag.match(/\b(?:href|src)=["']([^"']+)["']/i);
-      assert.ok(urlMatch, `${rel} asset tag missing href/src: ${tag}`);
-      const url = urlMatch[1];
-      if (/\bintegrity=["']sha384-/i.test(tag)) {
-        assert.equal(url.includes("?v="), false, `SRI-pinned tag in ${rel} must remain bare without ?v=: ${url}`);
-        sriAssetTagCount += 1;
-      } else {
-        assert.ok(url.includes("?v=zoe58"), `${rel} non-SRI asset tag must use ?v=zoe58: ${url}`);
-      }
-    }
-  }
-  assert.equal(sriAssetTagCount, 6, `Expected exactly 6 bare SRI-pinned asset tags across audit/, crypto-lab/, vault/, got ${sriAssetTagCount}`);
-});
+  const { doc, byId } = makeMiniDom({
+    zoeCapabilityTabs: "DIV",
+    zoeCapabilityCard: "DIV",
+    zoeThreadList: "DIV",
+    zoeActiveThreadKicker: "SPAN",
+    zoeActiveThreadTitle: "H3",
+    zoeTranscript: "DIV",
+    zoeFollowupRow: "DIV",
+    zoeTauVal: "STRONG",
+    zoeAtauBadge: "SPAN",
+    zoeCandidateList: "DIV",
+    zoeTauRange: "INPUT",
+    zoeResetBtn: "BUTTON",
+    zoeChatForm: "FORM",
+    zoeChatInput: "INPUT"
+  });
+  byId.get("zoeTauRange").value = "0.20";
 
-test("zero Zoe-coordinator framing, zero stale paper/work counts, and full visibility of CERN, Tiny Zoe SIM OS, 94 monographs, 98 projects, and 57 components", () => {
-  const walkExts = new Set([".html", ".js", ".json", ".svg", ".md"]);
-  const allFiles = [];
-  (function walk(dir) {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === ".git" || entry.name === "tests" || entry.name === "node_modules") continue;
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        walk(full);
-      } else if (entry.isFile()) {
-        const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
-        if (rel === "integrity.json") continue;
-        if (walkExts.has(path.extname(entry.name).toLowerCase()) || /^partner\/downloads\/[^/]+\.py$/i.test(rel)) {
-          allFiles.push({ rel, full });
-        }
-      }
-    }
-  })(REPO_ROOT);
+  const win = { document: doc, setTimeout };
+  win.window = win;
+  const ctx = vm.createContext(win);
+  vm.runInContext(zoeJs, ctx);
+  doc.listeners.DOMContentLoaded.forEach((fn) => fn());
 
-  const zoeCoordinatorPatterns = [
-    /\bHoneycomb\s+coordinator\b/i,
-    /\bCentral\s+Coordinator\b/i,
-    /\bCore\s+Coordinator\b/i,
-    /\bLead\s+Coordinator\b/i,
-    /\bConstitutional\s+Coordinator\b/i,
-    /\bCoordinator:\s*Zoe\b/i,
-    /\bZoe\s*\(0\s*,\s*0\)\s*-\s*Coordinator\b/i,
-    /central\s+coordinator\s+of\s+the\s+nine-sister\s+Honeycomb/i,
-    /\bcoordinated\s+by\s+Zoe\b/i,
-    /\bcoordinated\s+under\s+Zoe\b/i,
-    /\bZoe\s*\(0\s*,\s*0\)\s+coordinates\b/i
-  ];
-  for (const { rel, full } of allFiles) {
-    const raw = fs.readFileSync(full, "utf8");
-    for (const pat of zoeCoordinatorPatterns) {
-      const m = raw.match(pat);
-      assert.equal(m, null, `Zoe coordinator framing found in ${rel}: ${m && m[0]}`);
-    }
-  }
+  assert.equal(byId.get("zoeThreadList").children.length, 5, "Zoe Room must render 5 curated threads");
+  assert.equal(byId.get("zoeCapabilityTabs").children.length, 5, "Zoe Room must render 5 capability lenses");
+  assert.ok(byId.get("zoeTranscript").children.length >= 4, "Initial thread must render multi-turn conversation");
 
-  for (const rel of ["index.html", "partner/index.html", "research/index.html", "split-system.js", "sisters-data.json", "app.js", "search-index.json"]) {
-    const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
-    for (const stale of ["Read All 66 Papers", "18 Papers & 17 Proofs", "18 Papers &amp; 17 Proofs", "(56 WORKS)"]) {
-      assert.equal(raw.includes(stale), false, `${rel} contains stale count string: ${stale}`);
-    }
-  }
+  // Clinical prompt triggers Constitutional Refusal
+  byId.get("zoeChatInput").value = "Can you diagnose my patient symptom and prescribe dosage?";
+  byId.get("zoeChatForm").dispatchEvent({ type: "submit", preventDefault() {} });
+  const lastTurn = byId.get("zoeTranscript").children.at(-1);
+  assert.ok(lastTurn.classList.contains("zr-turn-refusal"), "Clinical prompt must trigger Constitutional Refusal turn");
 
-  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
-  const resGatewayMatch = homeHtml.match(/<section\b[^>]*\bid=["']research["'][\s\S]*?<\/section>/i);
-  assert.ok(resGatewayMatch, "index.html must include consolidated #research gateway section");
-  assert.ok(resGatewayMatch[0].includes("research/index.html"), "index.html #research gateway must link to research/index.html");
-  assert.ok(resGatewayMatch[0].includes("systems/index.html"), "index.html #research gateway must link to systems/index.html");
-
-  const pageChecks = [
-    {
-      rel: "index.html",
-      needles: ["ablation/index.html", "systems/index.html", "research/index.html", "94", "98", "57", "CERN", "Tiny Zoe"]
-    },
-    {
-      rel: "ablation/index.html",
-      needles: ["Zoe Ruth Kloster", "systems/index.html", "research/index.html", "94", "98", "57", "CERN", "Tiny Zoe"]
-    },
-    {
-      rel: "systems/index.html",
-      needles: ['id="cern-felix-lab"', 'id="tiny-zoe-sim"', "tz-howto-grid", "ZoeCard.java", "Q0.15", "ISO-7816-4", "FELIX", "Wupper", "0.99992", "57", "ablation/index.html"]
-    },
-    {
-      rel: "research/index.html",
-      needles: ["94", "98", "57", "CERN", "Tiny Zoe", "ablation/index.html"]
-    },
-    {
-      rel: "portfolio/index.html",
-      needles: ["CERN", "Tiny Zoe", "94", "98", "57", "ablation/index.html"]
-    },
-    {
-      rel: "zoe/index.html",
-      needles: ["ablation/index.html", "Ablation"]
-    },
-    {
-      rel: "partner/index.html",
-      needles: ["ablation/index.html", "94", "98", "57", "CERN", "Tiny Zoe"]
-    },
-    {
-      rel: "nick/index.html",
-      needles: ["ablation/index.html", "CERN", "Tiny Zoe", "94", "98", "57"]
-    }
-  ];
-
-  for (const { rel, needles } of pageChecks) {
-    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
-    for (const needle of needles) {
-      assert.ok(html.includes(needle), `${rel} missing required work-visibility token/link: ${needle}`);
-    }
-  }
+  // Out-of-scope live world lookup triggers ABSTAIN
+  byId.get("zoeChatInput").value = "What is the bitcoin stock price weather forecast today?";
+  byId.get("zoeChatForm").dispatchEvent({ type: "submit", preventDefault() {} });
+  assert.ok(byId.get("zoeAtauBadge").textContent.includes("ABSTAIN"), "Out-of-scope lookup must trigger ABSTAIN regime");
 });

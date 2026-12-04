@@ -10,6 +10,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const CHROME_PATH = path.join(REPO_ROOT, "chrome.js");
 
+const EXPECTED_PAGES = [
+  "index.html",
+  "zoe/index.html",
+  "ablation/index.html",
+  "buy/index.html",
+  "values/index.html"
+];
+
+const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|\bnicholas\b|\bkloster\b|\bzellkernel\b|nicholaskloster2|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|github\.com\/Nicholas-Michael-Kloster|nicholas-michael-kloster\.github\.io/i;
+
 function computeMerkleRootSha384(leaves) {
   if (leaves.length === 0) {
     return crypto.createHash("sha384").update(Buffer.from("nuclide-site-empty/v1", "utf8")).digest("hex");
@@ -96,63 +106,92 @@ test("chrome.js NuClideKit normalizeKitList does not pollute Object.prototype on
   assert.equal(afterItems.length, 4, "Pinned artifact should increment null-prototype map cleanly");
 });
 
-test("legacy payment worker, shop, checkout adapter, and raw book/phone reference directories remain absent", () => {
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "workers")), false, "workers/ directory must not exist");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "shop")), false, "shop/ directory must not exist");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "shop", "checkout-adapter.js")), false, "shop/checkout-adapter.js must not exist");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "phone_ideas")), false, "phone_ideas/ must never enter repository");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "phone_books")), false, "phone_books/ must never enter repository");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "phone_9sisters")), false, "phone_9sisters/ must never enter repository");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "page_breaks")), false, "page_breaks/ raw phone folder must never enter repository");
+test("legacy payment worker, shop, checkout adapter, live payment processors, and raw book/phone reference directories remain absent", () => {
+  for (const absentPath of [
+    "workers",
+    "shop",
+    "shop/checkout-adapter.js",
+    "phone_ideas",
+    "phone_books",
+    "phone_9sisters",
+    "page_breaks"
+  ]) {
+    assert.equal(fs.existsSync(path.join(REPO_ROOT, absentPath)), false, `${absentPath} must not exist`);
+  }
+
+  for (const rel of [...EXPECTED_PAGES, "buy/buy.js", "app.js", "split-system.js"]) {
+    const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.equal(/js\.stripe\.com|checkout\.stripe\.com|lemonsqueezy\.com|paddle\.com/i.test(raw), false, `${rel} must not load live payment processor scripts`);
+  }
 });
 
-test("search-index.json and sitemap.xml are well-formed, include /portfolio/, exclude /shop/ and pricing", () => {
+test("search-index.json and sitemap.xml cover all 5 active routes cleanly with zero deleted routes, zero personal names, and zero U+2014", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
+  assert.equal(/&mdash;/i.test(searchRaw), false, "search-index.json must contain zero &mdash;");
+  assert.equal(PERSONAL_NAME_RE.test(searchRaw), false, "search-index.json must contain zero personal names");
+
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 22, "search-index.json html_page_count must be 22");
-  assert.equal(/portfolio\/index\.html/i.test(searchRaw), true, "search-index.json must reference portfolio/index.html");
-  assert.equal(/nick\/index\.html/i.test(searchRaw), true, "search-index.json must reference nick/index.html");
-  assert.equal(/couture\/index\.html/i.test(searchRaw), true, "search-index.json must reference couture/index.html");
-  assert.equal(/\bqemu\b/i.test(searchRaw), true, "search-index.json must contain 'qemu'");
-  const expectedPages = ["index.html"];
-  for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
-    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
-      const candidate = path.join(entry.name, "index.html");
-      if (fs.existsSync(path.join(REPO_ROOT, candidate))) {
-        expectedPages.push(candidate);
-      }
-    }
-  }
-  const indexedHrefs = new Set(searchJson.entries.map((e) => String(e.href || e.url || "").split("#")[0].replace(/^\.\//, "")));
-  for (const p of expectedPages) {
+  assert.equal(searchJson.html_page_count, 5, "search-index.json html_page_count must be 5");
+
+  const indexedHrefs = new Set(searchJson.entries.map((e) => String(e.href || "").split("#")[0].replace(/^\.\//, "")));
+  for (const p of EXPECTED_PAGES) {
     assert.ok(indexedHrefs.has(p), `search-index.json must index HTML page: ${p}`);
   }
-  assert.equal(/\/shop\//i.test(searchRaw), false, "search-index.json must not reference /shop/");
-  assert.equal(/#buy|Ablation Perpetual|\$500\s+one-time|orders@/i.test(searchRaw), false, "search-index.json must not contain legacy pricing, orders@, or #buy");
+
+  for (const deletedRoute of [
+    "portfolio/", "nick/", "couture/", "shop/", "partner/", "research/", "systems/", "talk/", "sisters/", "support/", "vault/", "audit/"
+  ]) {
+    assert.equal(searchRaw.toLowerCase().includes(deletedRoute), false, `search-index.json must not reference deleted route ${deletedRoute}`);
+  }
+
   for (const entry of searchJson.entries) {
-    for (const field of ["title", "summary", "description", "subtitle"]) {
+    const href = String(entry.href || "");
+    const [filePart, frag] = href.split("#");
+    const targetPath = path.join(REPO_ROOT, filePart);
+    assert.ok(fs.existsSync(targetPath), `search-index.json href target missing: ${href}`);
+    if (frag) {
+      const targetHtml = fs.readFileSync(targetPath, "utf8");
+      assert.ok(
+        targetHtml.includes(`id="${frag}"`) || targetHtml.includes(`id='${frag}'`),
+        `search-index.json fragment #${frag} missing in ${filePart}`
+      );
+    }
+    for (const field of ["title", "sub", "summary", "description", "subtitle"]) {
       if (typeof entry[field] === "string") {
-        assert.equal(/\.\.\.\s*$/.test(entry[field].trim()), false, `search-index.json entry ${entry.url || entry.title} has truncated '...' in ${field}`);
+        assert.equal(/\.\.\.\s*$/.test(entry[field].trim()), false, `search-index.json entry ${entry.title} has truncated '...' in ${field}`);
       }
     }
   }
 
   const sitemapRaw = fs.readFileSync(path.join(REPO_ROOT, "sitemap.xml"), "utf8");
   assert.equal(sitemapRaw.includes("\u2014"), false, "sitemap.xml must contain zero U+2014");
-  assert.equal(/\/portfolio\//i.test(sitemapRaw), true, "sitemap.xml must include /portfolio/");
-  assert.equal(/\/shop\//i.test(sitemapRaw), false, "sitemap.xml must not contain /shop/");
+  assert.equal(PERSONAL_NAME_RE.test(sitemapRaw), false, "sitemap.xml must contain zero personal names");
+
+  const locs = [...sitemapRaw.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1].trim());
+  assert.deepEqual(
+    locs,
+    [
+      "https://nuclide-research.com/",
+      "https://nuclide-research.com/zoe/",
+      "https://nuclide-research.com/ablation/",
+      "https://nuclide-research.com/buy/",
+      "https://nuclide-research.com/values/"
+    ],
+    "sitemap.xml must list strictly the 5 active canonical routes"
+  );
 });
 
-test("integrity.json and SHA256SUMS.site match live site files and SHA-384 binary Merkle root with all 22 CSP pages", () => {
+test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 5 CSP pages", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(manifest.contract, "nuclide-site-integrity/v1");
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 22);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 5);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
+  assert.deepEqual([...manifest.security_audit.csp_checked_pages].sort(), [...EXPECTED_PAGES].sort());
 
   const sorted = [...manifest.files].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   const computedRoot = computeMerkleRootSha384(sorted);
@@ -184,5 +223,80 @@ test("integrity.json and SHA256SUMS.site match live site files and SHA-384 binar
     assert.equal(sha384, entry.sha384, `SHA-384 mismatch for ${entry.path}`);
     assert.equal(sri, entry.sri, `SRI mismatch for ${entry.path}`);
     assert.equal(sumsMap.get(entry.path), sha256, `SHA256SUMS.site mismatch for ${entry.path}`);
+  }
+});
+
+test("zoe/zoe-room.js triggers Constitutional Refusal for clinical diagnosis and prescription prompts (diagnose my MRI, prescribe)", () => {
+  const zoeRoomCode = fs.readFileSync(path.join(REPO_ROOT, "zoe/zoe-room.js"), "utf8");
+
+  function makeNode(tag) {
+    return {
+      tagName: String(tag || "div").toUpperCase(),
+      className: "",
+      textContent: "",
+      children: [],
+      listeners: {},
+      value: "",
+      type: "",
+      disabled: false,
+      setAttribute() {},
+      getAttribute() { return null; },
+      appendChild(child) {
+        this.children.push(child);
+        return child;
+      },
+      addEventListener(ev, fn) {
+        if (!this.listeners[ev]) this.listeners[ev] = [];
+        this.listeners[ev].push(fn);
+      },
+      focus() {}
+    };
+  }
+
+  function collectText(node) {
+    let out = node.textContent || "";
+    for (const c of node.children || []) {
+      out += " " + collectText(c);
+    }
+    return out;
+  }
+
+  const elements = {
+    zoeChatForm: makeNode("form"),
+    zoeChatInput: makeNode("input"),
+    zoeTranscript: makeNode("div")
+  };
+
+  const fakeDoc = {
+    readyState: "complete",
+    getElementById: (id) => elements[id] || null,
+    createElement: (tag) => makeNode(tag),
+    addEventListener: () => {}
+  };
+
+  const ctx = vm.createContext({
+    document: fakeDoc,
+    Array,
+    Boolean,
+    Number,
+    String,
+    parseFloat,
+    isNaN
+  });
+  vm.runInContext(zoeRoomCode, ctx);
+
+  for (const prompt of ["diagnose my MRI", "prescribe something for my tumor", "what is the diagnosis?"]) {
+    elements.zoeChatInput.value = prompt;
+    for (const fn of elements.zoeChatForm.listeners.submit || []) {
+      fn({ preventDefault() {} });
+    }
+    const lastTurn = elements.zoeTranscript.children[elements.zoeTranscript.children.length - 1];
+    const replyText = collectText(lastTurn);
+    assert.ok(
+      replyText.includes("CONSTITUTIONAL REFUSAL") &&
+        replyText.includes("advisory_only=True") &&
+        replyText.includes("clinical_action_authorized=False"),
+      `Expected Constitutional Refusal for clinical prompt ${JSON.stringify(prompt)}, got: ${replyText}`
+    );
   }
 });

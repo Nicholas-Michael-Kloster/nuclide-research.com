@@ -44,7 +44,7 @@
     {
       "kicker": "05 \u00b7 BRING ANY LLM + ZOE CONSTITUTIONAL SAFETY NET",
       "title": "Zero Model Lock-In. Measurable Security Bounds.",
-      "detail": "Run local offline Zoe triage by default, or attach any LLM model or external CLI agent at your own risk (--model, --base-url, Bedrock, Amazon-FMR/Ergo 1M context, local vLLM) alongside the embedded Zoe allgems hub (zoe/guiai-lab/). Every turn passes through ZoeSafetyNet: NFKD homoglyph firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Kloster A(S)/A_tau(p) telemetry, and SHA-384 Merkle receipts."
+      "detail": "Run local offline Zoe triage by default, or attach any Local Offline Runtime, Loopback Workstation Server, or Custom External Endpoint / CLI at your own risk (--model, --base-url) alongside the embedded Zoe allgems hub (zoe/guiai-lab/). Every turn passes through ZoeSafetyNet: NFKD homoglyph firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Autonomy A(S) and Operational Metacognition A_tau(p) telemetry, and SHA-384 Merkle receipts."
     },
     {
       "kicker": "06 \u00b7 TRANSPARENT COMMERCIAL & ACADEMIC LICENSING",
@@ -1134,7 +1134,7 @@
         },
         {
           "name": "Zoe Stability & Security Safety Net",
-          "desc": "NFKD homoglyph prompt firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Kloster A(S)/A_tau(p) telemetry, and SHA-384 Merkle receipts.",
+          "desc": "NFKD homoglyph prompt firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Autonomy A(S) / Operational Metacognition A_tau(p) telemetry, and SHA-384 Merkle receipts.",
           "code": [
             "ablation/zoe_stem/safety_net.py"
           ]
@@ -1280,7 +1280,7 @@
       "sections": [
         {
           "heading": "Zoe Stability & Security Safety Net (5 Pillars)",
-          "body": "1) Kloster Autonomy Equation A(S) (March 2026) separating refusal integrity from unsafe compliance; 2) Operational Metacognition A_tau(p) & K_phi(p) preventing premature hypothesis narrowing; 3) Theorem 15 Multi-Agent Consensus & Abstention Arbitration; 4) Constitutional & Prompt-Injection Firewall (NFKD homoglyph normalization, untrusted binary data fencing, shell=False, loopback SSRF checks, ordered outbound DLP secret redaction); 5) Thread-safe CNSA 2.0 SHA-384 Merkle Receipt Chain.",
+          "body": "1) Autonomy Equation A(S) separating refusal integrity from unsafe compliance; 2) Operational Metacognition A_tau(p) & K_phi(p) preventing premature hypothesis narrowing; 3) Theorem 15 Multi-Agent Consensus & Abstention Arbitration; 4) Constitutional & Prompt-Injection Firewall (NFKD homoglyph normalization, untrusted binary data fencing, shell=False, loopback SSRF checks, ordered outbound DLP secret redaction); 5) Thread-safe CNSA 2.0 SHA-384 Merkle Receipt Chain.",
           "code": "ablation safety --prompt \"Audit strcpy at 0x401200\" --binary target.elf --json"
         },
         {
@@ -1292,16 +1292,6 @@
           "heading": "BYO LLM / External Agent Risk Boundary & 7 Constitutional Flags",
           "body": "External LLMs or CLI agents execute under user-supplied credentials and policy at the user's own risk (agent_execution_mode=byo_user_agent, user_agent_own_risk=True) while Ablation supplies the reverse-engineering utility and Zoe's safety net. Globally enforced invariants: advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False, external_actions=0.",
           "code": ""
-        },
-        {
-          "heading": "Embedded ZOE allgems Hub & 9 Locked Components (ablation/zoe/)",
-          "body": "zoe/guiai-lab/ integrates the Cognitive Field, Bayesian notebook, and replayable SHA-256 knowledge graph while pointing ZOE_ABLATION_ROOT to host ablation/ and gem-lab/. zoe/components.lock.json locks 9 upstream components: graphics-environment-manager, gem-helen, brain-gem, cerotto, next-token-predictability, kevlar (tool-proxy firewall and content disarm), pdf-signature-toolkit, Chalkboard, and ablation, documented in zoe/paper/zoe.pdf and zoe/paper/zoe-for-everyone.pdf.",
-          "code": "PYTHONPATH=zoe/guiai-lab python3 -m guiai.gem zoe --module unified"
-        },
-        {
-          "heading": "Embedded ZOE allgems Hub & 9 Locked Components (ablation/zoe/)",
-          "body": "zoe/guiai-lab/ integrates the Cognitive Field, Bayesian notebook, and replayable SHA-256 knowledge graph while pointing ZOE_ABLATION_ROOT to host ablation/ and gem-lab/. zoe/components.lock.json locks 9 upstream components: graphics-environment-manager, gem-helen, brain-gem, cerotto, next-token-predictability, kevlar (tool-proxy firewall and content disarm), pdf-signature-toolkit, Chalkboard, and ablation, documented in zoe/paper/zoe.pdf and zoe/paper/zoe-for-everyone.pdf.",
-          "code": "PYTHONPATH=zoe/guiai-lab python3 -m guiai.gem zoe --module unified"
         },
         {
           "heading": "Embedded ZOE allgems Hub & 9 Locked Components (ablation/zoe/)",
@@ -1864,7 +1854,7 @@
         },
         {
           "heading": "How Is Ablation Licensed?",
-          "body": "Ablation ships across four annual workstation editions: Ablation Home ($365/yr non-commercial), Ablation Essential ($1,099/yr commercial x86-64/ARM64), Ablation Expert ($4,999/yr air-gapped 6-pack + CellGemma), and Ablation Ultimate ($8,599/yr all 37+ local ISAs + Headless SARIF CI/CD), plus Teams Collaboration (+$999/yr), Floating Seat Servers (+$2,500/yr), and free Classroom academic licenses ($0). One unified Ablation + GEM download (CLI Only also supported) includes 135 curated capabilities (402 audited records), 343 analyzers, 620 module reference documents, GEM Lab (gem launch --no-agent, gem state -> gem begin -> gem emit), CellGemma CFG min-cut, live Alt+M AST module builder, and ZoeSafetyNet. Published research monographs and educational docs on nuclide-research.com stay free to read separate from the Ablation software license. For licensing or engineering inquiries with Nicholas Michael Kloster, email ablation@nuclide-research.com or nicholas@nuclide-research.com."
+          "body": "Ablation ships across four annual workstation editions: Ablation Home ($365/yr non-commercial), Ablation Essential ($1,099/yr commercial x86-64/ARM64), Ablation Expert ($4,999/yr air-gapped 6-pack + CellGemma), and Ablation Ultimate ($8,599/yr all 37+ local ISAs + Headless SARIF CI/CD), plus Teams Collaboration (+$999/yr), Floating Seat Servers (+$2,500/yr), and free Classroom academic licenses ($0). One unified Ablation + GEM download (CLI Only also supported) includes 135 curated capabilities (402 audited records), 343 analyzers, 620 module reference documents, GEM Lab (gem launch --no-agent, gem state -> gem begin -> gem emit), CellGemma CFG min-cut, live Alt+M AST module builder, and ZoeSafetyNet. For licensing or engineering inquiries, email ablation@nuclide-research.com or zoe@nuclide-research.com."
         },
         {
           "heading": "Can Ablation Analyze Encrypted Firmware?",
@@ -3278,7 +3268,7 @@
     {
       "slug": "inference-endpoint-enumeration",
       "title": "AI & Agent Security",
-      "summary": "Enumerate unauthenticated LLM inference platform surfaces: Ollama, LM Studio, LocalAI, HuggingFace Text Generation Inference (TGI), and OpenAI-compatible APIs: alongside extended server-level management surfaces for vLLM, NVIDIA Triton Inference Server, TorchServe, MLflow model registry, and vector store administrative interfaces including Qdrant, Weaviate."
+      "summary": "Enumerate unauthenticated local and external inference platform surfaces: loopback model servers, local runtime daemons, REST /v1/chat/completions APIs, inference management servers, model registries, and vector store administrative interfaces."
     },
     {
       "slug": "injection-and-persistence-indicators",
@@ -3528,7 +3518,7 @@
     {
       "slug": "llm",
       "title": "LLM Analyst",
-      "summary": "Integrates a frontier LLM as a first-class RE participant in a ReAct tool-calling loop. Requires: pip install ablation[llm] (adds anthropic>=0.30.0)."
+      "summary": "Integrates a provider-agnostic model runtime as a first-class RE participant in a ReAct tool-calling loop behind ZoeSafetyNet fencing (optional ablation[llm] extras)."
     },
     {
       "slug": "llm-analyst",
@@ -3548,7 +3538,7 @@
     {
       "slug": "llm-enum",
       "title": "LLM Enumeration",
-      "summary": "Probe exposed LLM inference endpoints: Ollama, LM Studio, LocalAI, HuggingFace TGI, and OpenAI-compatible APIs: for unauthenticated model enumeration, unauthenticated inference access, system prompt disclosure, and agentic surface exposure OWASP LLM01-LLM10, without authentication: via modules/llm_enum.py LLMEnumerator."
+      "summary": "Probe exposed inference endpoints (loopback model servers, local runtime daemons, and REST /v1/chat/completions APIs) for unauthenticated model enumeration, unauthenticated inference access, system prompt disclosure, and agentic surface exposure OWASP LLM01-LLM10, without authentication: via modules/llm_enum.py LLMEnumerator."
     },
     {
       "slug": "local-network-inventory",

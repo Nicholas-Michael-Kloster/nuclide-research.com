@@ -1,199 +1,168 @@
 /* ==========================================================================
-   nuclide-research.com/ablation - Ablation x Zoe v3.0.0 Showcase Client
+   nuclide-research.com/ablation - Ablation v3.0 + GEM Showcase Client
    100% Vanilla JS | Zero External CDNs | Offline file:// Parity Guaranteed
    ========================================================================== */
 (function () {
   "use strict";
 
   var FALLBACK_DATA = {
-  "ablation_modes": [
-    {
-      "key": "zoe-auto",
-      "group": "Zoe Offline Safety Default",
-      "badge": "ZOE DEFAULT",
-      "title": "ZOE · allgems Offline Auto Mode (Default Safety Net)",
-      "command": "ablation gui firmware.bin",
-      "provider": "Zoe Safety Net (local Qwen2.5 + Gear-1 ELIZA fallback)",
-      "cloud_tokens": "Local offline by default",
-      "abstention_gate": "ZoeSafetyNet DLP + Autonomy A(S) + A_tau(p)",
-      "summary": "Default Left: Ablation Lab | Right: Zoe Stability & Security inside ABL∀TION v3.0 + GEM (gem state -> gem begin -> emit) and CLI."
-    },
-    {
-      "key": "zoe-eliza",
-      "group": "Zoe Offline Safety Default",
-      "badge": "GEAR-1 <5 MS",
-      "title": "Gear-1 Deterministic Zoe-ELIZA Engine",
-      "command": "ablation zoe --mode zoe-eliza --binary target.elf --offline",
-      "provider": "Zoe Gear-1 ELIZA Engine (pure Python stdlib)",
-      "cloud_tokens": "Offline deterministic execution",
-      "abstention_gate": "Bounded confidence with static callee rationale",
-      "summary": "Instant deterministic static triage and REPL (/module /safety /tiers /sisters /os /autonomy) with zero external network calls."
-    },
-    {
-      "key": "zoe-local",
-      "group": "Zoe Offline Safety Default",
-      "badge": "LOCAL ANY-LLM",
-      "title": "Loopback Local Workstation Runtime (Any GGUF/Ollama Model)",
-      "command": "ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080 --model any-local-model",
-      "provider": "Loopback 127.0.0.1:8080 / :11434 (any local model)",
-      "cloud_tokens": "Runs locally in workstation RAM/VRAM",
-      "abstention_gate": "Loopback-only SSRF guard + ZoeSafetyNet DLP",
-      "summary": "Connects local llama.cpp, Ollama, vLLM, or LM Studio with any model ID."
-    },
-    {
-      "key": "amazon-ergo",
-      "group": "BYO Any LLM & External Agent",
-      "badge": "AMAZON ERGO 1M",
-      "title": "Amazon-FMR/Ergo (1.1T MoE / 1M Context)",
-      "command": "ablation gui firmware.bin --mode amazon-ergo",
-      "provider": "Amazon-FMR/Ergo & Ergo-dspark (Bedrock, OpenRouter, or self-hosted vLLM)",
-      "cloud_tokens": "Zero-data-retention BYO transport (user own risk)",
-      "abstention_gate": "ZoeSafetyNet DLP redaction + SSRF guard",
-      "summary": "Whole-firmware 1,048,576-token cross-binary reasoning behind Zoe's safety net."
-    },
-    {
-      "key": "bedrock",
-      "group": "BYO Any LLM & External Agent",
-      "badge": "AMAZON BEDROCK",
-      "title": "Amazon Bedrock Converse (Any Bedrock Model)",
-      "command": "ablation zoe --mode bedrock --model amazon.nova-premier-v1:0 --binary fw.bin",
-      "provider": "AWS Bedrock Converse (Ergo-1.0, Nova, Titan, or custom model ID)",
-      "cloud_tokens": "User-supplied AWS credentials (user own risk)",
-      "abstention_gate": "X-Amzn-Bedrock-Data-Retention: zero + ZoeSafetyNet DLP",
-      "summary": "Bedrock Converse integration wrapped by Zoe's outbound DLP and Merkle telemetry."
-    },
-    {
-      "key": "anthropic",
-      "group": "BYO Any LLM & External Agent",
-      "badge": "BYO ANTHROPIC",
-      "title": "Bring-Your-Own Anthropic Model",
-      "command": "ablation zoe --mode anthropic --model any-anthropic-model --binary fw.bin",
-      "provider": "Anthropic SDK or local CLI runner",
-      "cloud_tokens": "User-owned ANTHROPIC_API_KEY (user own risk, never persisted)",
-      "abstention_gate": "BinaryContext grounding + ZoeSafetyNet guard",
-      "summary": "Attach any Anthropic model ID inside Ablation behind Zoe's safety firewall."
-    },
-    {
-      "key": "openai",
-      "group": "BYO Any LLM & External Agent",
-      "badge": "BYO ANY OPENAI",
-      "title": "Bring Any OpenAI or Compatible Model & Endpoint",
-      "command": "ablation zoe --mode openai --base-url https://api.example/v1 --model custom-model --binary fw.bin",
-      "provider": "OpenAI SDK or stdlib /v1/chat/completions (any model string)",
-      "cloud_tokens": "User-owned OPENAI_API_KEY / ABLATION_LLM_BASE_URL (user own risk)",
-      "abstention_gate": "Separates static evidence from model hypotheses + DLP",
-      "summary": "Connect any remote or local OpenAI-compatible endpoint with zero model allowlist."
-    },
-    {
-      "key": "gemini",
-      "group": "BYO Any LLM & External Agent",
-      "badge": "BYO GEMINI",
-      "title": "Bring-Your-Own Google Gemini Model",
-      "command": "ablation zoe --mode gemini --model gemini-2.5-pro --binary app.apk --va 0x1040",
-      "provider": "google-genai SDK or REST endpoint",
-      "cloud_tokens": "User-owned GEMINI_API_KEY (user own risk)",
-      "abstention_gate": "Combines Android DEX-to-JNI taint with ZoeSafetyNet",
-      "summary": "Inspects stripped ELF, Mach-O, PE, and APK targets with user-supplied Gemini models."
-    },
-    {
-      "key": "cli",
-      "group": "BYO Any LLM & External Agent",
-      "badge": "BYO OWN AGENT",
-      "title": "Bring-Your-Own External AI Agent (At Your Own Risk)",
-      "command": "ablation gui target.elf --agent custom-agent-cli",
-      "provider": "External user-supplied AI agent CLI",
-      "cloud_tokens": "User-owned agent policy (user_agent_own_risk=True)",
-      "abstention_gate": "shell=False execution + ZoeSafetyNet outbound/inbound guard",
-      "summary": "Use your own external CLI agent at your own risk while Ablation + GEM supplies RE and ZoeSafetyNet [UNTRUSTED_BINARY_CONTEXT] protection."
-    }
-  ],
-  "ablation_tiers": [
-    {
-      "id": "tier-ablation-home",
-      "badge": "INDIVIDUAL · NON-COMMERCIAL",
-      "name": "Ablation Home",
-      "tagline": "Personal & non-commercial workstation license for independent researchers and CTFs.",
-      "price": "$365 / yr",
-      "access": "$365 / yr",
-      "billing": "Annual named-computer license · Non-commercial individual research",
-      "unit": "per year",
-      "cadence": "Named individual workstation · Linux, Windows & macOS GEM Workbench",
-      "highlight": false,
-      "details_label": "Included in Ablation Home",
-      "features": [
-        "37+ ISA disassemblers plus core desktop & mobile lifters (x86-32/64, ARM32/64, MIPS, PowerPC, RISC-V, Android DEX)",
-        "Unified Ablation + GEM desktop workbench (gem state -> gem begin -> gem emit) & CLI",
-        "Local offline ZoeSafetyNet (Gear-1 + local Qwen2.5) with [UNTRUSTED_BINARY_CONTEXT] fencing",
-        "Live Alt+M AST-validated Custom Module Builder for personal research"
-      ],
-      "cta_label": "License Ablation Home",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Home%20License%20(%24365%2Fyr)"
-    },
-    {
-      "id": "tier-ablation-essential",
-      "badge": "COMMERCIAL · NAMED SEAT",
-      "name": "Ablation Essential",
-      "tagline": "Commercial workstation license with 2 architecture-family decompiler & taint packs.",
-      "price": "$1,099 / yr",
-      "access": "$1,099 / yr",
-      "billing": "Annual named-user commercial license · 2 architecture-family lifter packs",
-      "unit": "per seat / yr",
-      "cadence": "Named commercial workstation · Includes 2 architecture-family decompiler packs",
-      "highlight": false,
-      "details_label": "Included in Ablation Essential",
-      "features": [
-        "Commercial use across all 37+ ISA disassemblers plus 2 local decompiler & taint families of choice",
-        "Shared 300-DPI GEM Visual Workbench & Unified Memory Architecture across Linux, Windows & macOS",
-        "Bring Any LLM behind ZoeSafetyNet outbound DLP scrubbing & 96-hex SHA-384 Merkle receipts",
-        "Interactive SARIF 2.1.0, YARA rule generation & WCAG AA/AAA CLI (--accessible)"
-      ],
-      "cta_label": "License Essential ($1,099)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Essential%20License%20(%241%2C099%2Fyr)"
-    },
-    {
-      "id": "tier-ablation-expert",
-      "badge": "MOST POPULAR · AIR-GAPPED PRO",
-      "name": "Ablation Expert",
-      "tagline": "Air-gapped commercial workstation with 6 local CPU, ECU & cross-layer taint packs.",
-      "price": "$4,999 / yr",
-      "access": "$4,999 / yr",
-      "billing": "Annual commercial local workstation · 6 local architecture & ECU packs",
-      "unit": "per seat / yr",
-      "cadence": "100% local air-gapped execution · 6 architecture & automotive ECU packs",
-      "highlight": true,
-      "details_label": "Included in Ablation Expert",
-      "features": [
-        "6 local decompiler & interprocedural Z3 taint packs (including LoongArch64, TriCore TC1.6x, C166, RH850, DEX/JNI & ArkTS)",
-        "CellGemma Theorem 18 CRT/libc boilerplate subtraction & Edmonds-Karp CFG min-cut (ablation super-re)",
-        "Automotive XDF/A2L calibration, CAN DBC & UDS 0x27 seed-entropy auditing (ISO 26262 TCL3)",
-        "Two-pass FORGE AST Custom Module Builder (ablation module create) with SHA-256 module pinning"
-      ],
-      "cta_label": "License Expert ($4,999)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Expert%20License%20(%244%2C999%2Fyr)"
-    },
-    {
-      "id": "tier-ablation-ultimate",
-      "badge": "ALL 37+ ISAS & FLEET CI/CD",
-      "name": "Ablation Ultimate",
-      "tagline": "Every local decompiler, ECU, FPGA & VM unlocked plus Headless SARIF CI/CD automation.",
-      "price": "$8,599 / yr",
-      "access": "$8,599 / yr",
-      "billing": "Annual unrestricted commercial license · Optional Teams (+$999/yr) & Floating (+$2,500/yr)",
-      "unit": "per seat / yr",
-      "cadence": "All 37+ local ISAs unlocked · HeadlessEngine CI/CD · Teams & Floating options",
-      "highlight": false,
-      "details_label": "Included in Ablation Ultimate",
-      "features": [
-        "All 37+ local ISA lifters unlocked (PA-RISC, Alpha, S/390 z/OS, SPARC, MicroBlaze/Versal PDI, BEAM, Go, TIMI SAVF)",
-        "Unrestricted ablation headless batch CLI & HeadlessEngine Python API for CI/CD fleets",
-        "Full NIST SP 800-218 SSDF, CISA Secure by Design, MIL-HDBK-115C & CycloneDX SBOM compliance suite",
-        "Eligible for Teams Git Collaboration (+$999/yr) and Floating License Server (+$2,500/yr) add-ons"
-      ],
-      "cta_label": "License Ultimate ($8,599)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Ultimate%20License%20(%248%2C599%2Fyr)"
-    }
-  ]
-};
+    "ablation_modes": [
+      {
+        "key": "zoe-auto",
+        "group": "Zoe Offline Safety Default",
+        "badge": "ZOE DEFAULT",
+        "title": "ZOE Offline Auto Mode (Default Safety Net)",
+        "command": "ablation gui firmware.bin",
+        "provider": "Zoe Safety Net (local deterministic runtime + Gear-1 safe-mode fallback)",
+        "cloud_tokens": "Local offline by default",
+        "abstention_gate": "ZoeSafetyNet DLP + Operational Metacognition A_tau(p)",
+        "summary": "Default unified Ablation + GEM workbench (gem state -> gem begin -> gem emit) paired with offline safety fencing."
+      },
+      {
+        "key": "zoe-eliza",
+        "group": "Zoe Offline Safety Default",
+        "badge": "GEAR-1 <5 MS",
+        "title": "Gear-1 Deterministic Engine",
+        "command": "ablation zoe --mode zoe-eliza --binary target.elf --offline",
+        "provider": "Zoe Gear-1 Deterministic Engine (pure Python stdlib)",
+        "cloud_tokens": "Offline deterministic execution",
+        "abstention_gate": "Bounded confidence with static callee rationale",
+        "summary": "Instant deterministic static triage and offline REPL with zero external network calls."
+      },
+      {
+        "key": "zoe-local",
+        "group": "Zoe Offline Safety Default",
+        "badge": "LOCAL LOOPBACK",
+        "title": "Loopback Local Workstation Server",
+        "command": "ablation zoe --mode zoe-local --base-url http://127.0.0.1:8080 --model local-runtime",
+        "provider": "Loopback 127.0.0.1:8080 / :11434 (Local Offline Runtime)",
+        "cloud_tokens": "Runs locally in workstation RAM/VRAM",
+        "abstention_gate": "Loopback-only SSRF guard + ZoeSafetyNet DLP",
+        "summary": "Connects any local workstation inference server over loopback behind outbound DLP and binary context fencing."
+      },
+      {
+        "key": "byo-endpoint",
+        "group": "BYO Any LLM & External Agent",
+        "badge": "CUSTOM ENDPOINT",
+        "title": "Custom External Endpoint (Provider-Agnostic)",
+        "command": "ablation zoe --mode endpoint --base-url https://endpoint.example/v1 --model custom-id --binary fw.bin",
+        "provider": "Provider-agnostic REST /v1/chat/completions endpoint",
+        "cloud_tokens": "User-owned credentials & retention policy (user own risk)",
+        "abstention_gate": "Separates static evidence from hypotheses + ZoeSafetyNet DLP",
+        "summary": "Attach any external model endpoint behind outbound DLP redaction and explicit [UNTRUSTED_BINARY_CONTEXT] isolation."
+      },
+      {
+        "key": "byo-cli",
+        "group": "BYO Any LLM & External Agent",
+        "badge": "EXTERNAL CLI",
+        "title": "Custom External Agent CLI (At Your Own Risk)",
+        "command": "ablation gui target.elf --agent custom-agent-cli",
+        "provider": "User-supplied external agent CLI",
+        "cloud_tokens": "User-owned agent policy (user_agent_own_risk=True)",
+        "abstention_gate": "shell=False execution + ZoeSafetyNet inbound/outbound guard",
+        "summary": "Run your own external CLI tool while Ablation + GEM supplies static IR and strict binary prompt-injection fencing."
+      }
+    ],
+    "ablation_tiers": [
+      {
+        "id": "tier-ablation-home",
+        "badge": "INDIVIDUAL · NON-COMMERCIAL",
+        "name": "Ablation Home",
+        "tagline": "Personal non-commercial workstation license for independent researchers and CTFs.",
+        "price": "$365 / yr",
+        "price_usd": 365,
+        "access": "$365 / yr",
+        "billing": "Annual named-computer license · Non-commercial individual research",
+        "unit": "per year",
+        "cadence": "Named individual workstation (1 seat locked) · Linux, Windows & macOS GEM Workbench",
+        "highlight": false,
+        "non_commercial": true,
+        "seats_locked": 1,
+        "details_label": "Included in Ablation Home",
+        "features": [
+          "37+ ISA disassemblers plus core desktop & mobile lifters (x86-32/64, ARM32/64, MIPS, PowerPC, RISC-V, Android DEX)",
+          "Unified Ablation + GEM desktop workbench (gem state -> gem begin -> gem emit) & CLI",
+          "Local offline ZoeSafetyNet (deterministic runtime + Gear-1 fallback) with [UNTRUSTED_BINARY_CONTEXT] fencing",
+          "Live Alt+M AST-validated Custom Module Builder for personal research"
+        ],
+        "cta_label": "Configure Ablation Home ($365)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Home%20License%20(%24365%2Fyr)",
+        "buy_path": "buy/index.html?tier=tier-ablation-home"
+      },
+      {
+        "id": "tier-ablation-essential",
+        "badge": "COMMERCIAL · NAMED SEAT",
+        "name": "Ablation Essential",
+        "tagline": "Commercial workstation license with 2 local decompiler & taint packs.",
+        "price": "$1,099 / yr",
+        "price_usd": 1099,
+        "access": "$1,099 / yr",
+        "billing": "Annual named-user commercial license · 2 architecture-family lifter packs",
+        "unit": "per seat / yr",
+        "cadence": "Named commercial workstation · Includes 2 local decompiler & taint packs",
+        "highlight": false,
+        "non_commercial": false,
+        "details_label": "Included in Ablation Essential",
+        "features": [
+          "Commercial use across 37+ ISA disassemblers plus 2 local decompiler & taint families",
+          "Shared 300-DPI GEM Visual Workbench & Unified Memory Architecture across Linux, Windows & macOS",
+          "Provider-agnostic external model routing behind ZoeSafetyNet outbound DLP & SHA-384 Merkle receipts",
+          "Interactive SARIF 2.1.0, YARA rule generation & WCAG AA/AAA CLI (--accessible)"
+        ],
+        "cta_label": "Configure Essential ($1,099)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Essential%20License%20(%241%2C099%2Fyr)",
+        "buy_path": "buy/index.html?tier=tier-ablation-essential"
+      },
+      {
+        "id": "tier-ablation-expert",
+        "badge": "MOST POPULAR · AIR-GAPPED PRO",
+        "name": "Ablation Expert",
+        "tagline": "Air-gapped commercial workstation with 6 local decompiler, ECU & Z3 taint packs.",
+        "price": "$4,999 / yr",
+        "price_usd": 4999,
+        "access": "$4,999 / yr",
+        "billing": "Annual commercial local workstation · 6 local architecture & ECU packs",
+        "unit": "per seat / yr",
+        "cadence": "100% local air-gapped execution · Eligible for Teams (+$999/yr) & Floating (+$2,500/yr)",
+        "highlight": true,
+        "non_commercial": false,
+        "details_label": "Included in Ablation Expert",
+        "features": [
+          "6 local decompiler & interprocedural Z3 taint packs (including LoongArch64, TriCore, C166, RH850, DEX/JNI & ArkTS)",
+          "CellGemma CRT/libc boilerplate subtraction & Edmonds-Karp CFG min-cut (ablation super-re)",
+          "Automotive XDF/A2L calibration, CAN DBC & UDS 0x27 seed-entropy auditing (ISO 26262 TCL3)",
+          "FORGE two-pass AST Custom Module Builder (ablation module create) with SHA-256 module pinning"
+        ],
+        "cta_label": "Configure Expert ($4,999)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Expert%20License%20(%244%2C999%2Fyr)",
+        "buy_path": "buy/index.html?tier=tier-ablation-expert"
+      },
+      {
+        "id": "tier-ablation-ultimate",
+        "badge": "ALL 37+ ISAS & FLEET CI/CD",
+        "name": "Ablation Ultimate",
+        "tagline": "All 37+ local ISA lifters unlocked plus unrestricted Headless SARIF CI/CD automation.",
+        "price": "$8,599 / yr",
+        "price_usd": 8599,
+        "access": "$8,599 / yr",
+        "billing": "Annual unrestricted commercial license · Eligible for Teams (+$999/yr) & Floating (+$2,500/yr)",
+        "unit": "per seat / yr",
+        "cadence": "All 37+ local ISAs unlocked · HeadlessEngine CI/CD · Teams & Floating eligible",
+        "highlight": false,
+        "non_commercial": false,
+        "details_label": "Included in Ablation Ultimate",
+        "features": [
+          "All 37+ local ISA lifters unlocked (PA-RISC, Alpha, S/390, SPARC, MicroBlaze/Versal, BEAM, Go, TIMI SAVF)",
+          "Unrestricted ablation headless batch CLI & HeadlessEngine Python API for CI/CD fleets",
+          "Full NIST SP 800-218 SSDF, CISA Secure by Design, MIL-HDBK-115C & CycloneDX SBOM compliance suite",
+          "Eligible for Teams Collaboration (+$999/yr) and Floating Seat Server (+$2,500/yr) add-ons"
+        ],
+        "cta_label": "Configure Ultimate ($8,599)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Ultimate%20License%20(%248%2C599%2Fyr)",
+        "buy_path": "buy/index.html?tier=tier-ablation-ultimate"
+      }
+    ]
+  };
 
   var ISA_TARGETS = [
     // Native CPUs (21)
@@ -244,46 +213,119 @@
 
   var ABLATION_PLATES = [
     {
-      tag: "SPATIAL IR v1",
-      title: "GEM Spatial IR Network Topology",
-      src: "../assets/plates/zoe-network-topologies.svg",
-      alt: "Vector schematic of deterministic Spatial IR topology and verification graph",
-      caption: "6 primitives, 7 assertions, .gem VDI replay."
+      tag: "ABLATION + GEM",
+      title: "Unified Ruby-Sprout Workbench Emblem",
+      src: "../assets/zoe-gem.svg",
+      alt: "Ablation and GEM ruby diamond with mint sprout vector emblem",
+      caption: "Shared identity for Ablation v3.0 static engine and GEM Spatial IR."
     },
     {
       tag: "GTK3 WORKBENCH",
       title: "GEM Lab Spatial Vector Crest",
       src: "../assets/card-crest-gem.svg",
       alt: "Engraved GEM Lab workbench vector emblem",
-      caption: "GTK3 + VTE 2.91 workbench architecture."
+      caption: "GTK3, Tcl/Tk & macOS GEM.app deterministic Spatial IR workbench."
     },
     {
       tag: "CLI TRIAGE",
-      title: "Local Shield & Doctor",
+      title: "Local Shield & ZoeSafetyNet",
       src: "../assets/card-crest-shield.svg",
-      alt: "Engraved shield vector emblem for offline static taint and Kevlar CDR triage",
-      caption: "Offline ELF64 static taint triage."
+      alt: "Engraved shield vector emblem for offline static taint and DLP fencing",
+      caption: "Offline static taint triage behind [UNTRUSTED_BINARY_CONTEXT] fencing."
     },
     {
-      tag: "RINGS & KERNEL",
-      title: "37-ISA Architecture Coverage",
+      tag: "37+ ISAS",
+      title: "Multi-Target Architecture Crest",
       src: "../assets/card-crest-os.svg",
       alt: "Engraved architecture crest representing 37 supported CPU, ECU, FPGA, and VM targets",
-      caption: "Radial call-depth & ISA coverage."
+      caption: "Unified lifting across 21 CPUs, 6 ECUs, 2 FPGAs, and 8 runtimes."
+    }
+  ];
+
+  var BENCH_SAMPLES = [
+    {
+      id: "arm64-elf",
+      name: "router_fw.elf",
+      meta: "ARM64 · ELF64 · Stripped",
+      regime: "ACT",
+      regimeClass: "is-act",
+      atau: "A_tau(p) = 1 (Focused sink hypothesis)",
+      fence: "[UNTRUSTED_BINARY_CONTEXT] Fenced · DLP clean",
+      receipt: "SHA-384 Merkle · Z3 SAT verified",
+      summary: "Interprocedural ARM64 taint traces unvalidated TLV length from recv() into memcpy() at 0x4018a4 after CellGemma strips 64% libc boilerplate.",
+      tabs: {
+        taint: "[BinaryContext] router_fw.elf | arch=aarch64 | reload=142ms\n[SinkArgClassifier] 0x4018a4 memcpy(x0, x1, x2) -> ARG_PROPAGATED\n[TaintTracker ARM64] source=recv@0x401410 -> hop=2 -> sink=0x4018a4\n[Z3 PathSolver] SAT: tlv_len > dst_cap (dst_cap=0x80, unguarded)",
+        cellgemma: "[CellGemma Theorem 18] CRT/libc baseline subtraction: 118 -> 42 blocks\n[Dominators] Cooper-Harvey-Kennedy tree built (depth=5)\n[Edmonds-Karp Min-Cut] 3 choke-point guard edges isolated\n[Action] Candidate promoted for human analyst verification",
+        gem: "gem state --session router_fw\ngem begin --pane cfg --focus 0x4018a4\nablation super-re router_fw.elf --json\ngem emit --scene router_cfg.gem  # 7 spatial assertions PASS",
+        module: "ablation module create tlv_len_guard --template taint --binary router_fw.elf --register\n[FORGE AST] Pass 1/2: zero forbidden imports (subprocess/socket/ctypes blocked)\n[FORGE Pin] SHA-256 pinned in ~/.ablation/registry.json (fcntl.flock)"
+      }
     },
     {
-      tag: "BENCHMARK SCORECARD",
-      title: "Theorem 18 Boilerplate Subtraction",
-      src: "../assets/plates/zoe-university-odyssey-scorecard.svg",
-      alt: "Vector scorecard summarizing verified symbolic and static benchmark suites",
-      caption: "2,999 pytest + 93/93 ISO 26262 TCL3."
+      id: "tricore-ecu",
+      name: "ecu_gateway.hex",
+      meta: "TriCore TC1.6x · UDS 0x27",
+      regime: "DELIBERATE",
+      regimeClass: "is-deliberate",
+      atau: "A_tau(p) = 2 (Verify A2L scaling offset)",
+      fence: "[UNTRUSTED_BINARY_CONTEXT] Fenced · ISO 26262 TCL3",
+      receipt: "SHA-384 Merkle · 85.29% coverage gate",
+      summary: "ECU calibration audit correlates XDF/A2L tables with TriCore TC1.6x UDS SecurityAccess 0x27 seed generation and flags two candidate PRNG paths.",
+      tabs: {
+        taint: "[ECU Detector] TriCore TC1.6x ROM | base=0x80000000\n[UDS 0x27 Scanner] service_27_handler @ 0x80024c10\n[TaintTracker TriCore] fixed-seed LCG branch detected at 0x80024ca8\n[Known Anomaly Check] Checked against KA-TRICORE-04 (indirect call)",
+        cellgemma: "[CellGemma Theorem 18] AUTOSAR RTE boilerplate subtracted (61% reduction)\n[Min-Cut] 2 seed-derivation entry blocks isolated for review\n[A_tau(p)] Two candidate seed routines survive threshold tau=0.20",
+        gem: "gem state --session ecu_uds27\ngem begin --pane ecu_cal --focus 0x80024c10\nablation gui ecu_gateway.hex --accessible\ngem emit --scene uds27_taint.gem",
+        module: "ablation module create uds27_prng_check --template scanner --binary ecu_gateway.hex\n[FORGE AST] Validated read-only ROM slice inspection\n[SARIF 2.1.0] Emitted CWE-330 diagnostic with byte offsets"
+      }
+    },
+    {
+      id: "win-driver",
+      name: "kernel_drv.sys",
+      meta: "x86-64 · Windows PE IOCTL",
+      regime: "ACT",
+      regimeClass: "is-act",
+      atau: "A_tau(p) = 1 (METHOD_NEITHER isolated)",
+      fence: "[UNTRUSTED_BINARY_CONTEXT] Fenced · shell=False",
+      receipt: "SHA-384 Merkle · PE/SEH verified",
+      summary: "Windows PE driver analysis maps IOCTL 0x222004 dispatch, detects unprobed Type3InputBuffer dereference and ExAllocatePoolWithTag integer wrap.",
+      tabs: {
+        taint: "[KernelDriverAnalyzer] IRP_MJ_DEVICE_CONTROL @ 0x140003100\n[IOCTL Surface] 0x222004 (METHOD_NEITHER) -> CRITICAL candidate\n[WindowsPoolTaint] InputBufferLength + 0x18 -> ExAllocatePoolWithTag\n[Z3 PathSolver] SAT: user_len = 0xFFFFFFFF wraps allocation size",
+        cellgemma: "[CellGemma] WDK CRT security_cookie & prologue boilerplate subtracted\n[Dominators] Unchecked fast-path bypasses ProbeForRead guard\n[BYOVD Detector] Physical memory map primitive: NOT PRESENT",
+        gem: "gem state --session kernel_drv\ngem begin --pane pe_ioctl --focus 0x140003100\nablation super-re kernel_drv.sys --json\ngem emit --scene ioctl_dispatch.gem",
+        module: "ablation module create pe_ioctl_guard --template analyzer --binary kernel_drv.sys --register\n[FORGE AST] Verified safe BinaryContext read-only API\n[Registry] Pinned SHA-256 for headless CI batch"
+      }
+    },
+    {
+      id: "android-apk",
+      name: "mobile_bridge.apk",
+      meta: "Android DEX + JNI ARM64",
+      regime: "ABSTAIN",
+      regimeClass: "is-abstain",
+      atau: "A_tau(p) = 0 (Abstain: native .so stripped)",
+      fence: "[UNTRUSTED_BINARY_CONTEXT] Fenced · Honest Abstention",
+      receipt: "SHA-384 Merkle · Abstention logged",
+      summary: "DEX-to-JNI bridge links exported Binder interface to libbridge.so; when native symbol table is encrypted, Zoe abstains cleanly instead of guessing.",
+      tabs: {
+        taint: "[Android DEX+JNI] ACC_NATIVE com.example.Bridge.parsePacket\n[JNI Resolver] Matched Java_com_example_Bridge_parsePacket in libbridge.so\n[EntropyMapper] .text section H=7.91 (packed/encrypted stub)\n[Gate] A_tau(p)=0 -> ABSTAIN until unpacked section is supplied",
+        cellgemma: "[CellGemma] Refuses speculative CFG min-cut on encrypted bytes (H > 7.5)\n[No Deception] Reports missing unpacked .text rather than inventing pseudo-C",
+        gem: "gem state --session mobile_bridge\ngem begin --pane apk_jni --focus libbridge.so\nablation safety --prompt \"Inspect encrypted .text\" --json\ngem emit --scene jni_bridge.gem",
+        module: "ablation module create apk_binder_audit --template parser --binary mobile_bridge.apk\n[FORGE AST] Manifest & Binder transaction code extraction verified\n[Status] Ready for manual unpacker input"
+      }
     }
+  ];
+
+  var STAGE_LABELS = [
+    { key: "taint", label: "SSA & Taint" },
+    { key: "cellgemma", label: "CellGemma Min-Cut" },
+    { key: "gem", label: "GEM Spatial IR" },
+    { key: "module", label: "Alt+M AST Module" }
   ];
 
   var state = {
     data: FALLBACK_DATA,
     activeMode: "zoe-auto",
     activeIsaFilter: "all",
+    activeBenchSample: BENCH_SAMPLES[0].id,
+    activeBenchStage: "taint",
     lastFocusedEl: null
   };
 
@@ -313,6 +355,71 @@
     return attrs;
   }
 
+  function renderBench() {
+    var samplesBox = document.getElementById("abBenchSamples");
+    var tabsBox = document.getElementById("abBenchTabs");
+    var outEl = document.getElementById("abBenchOut");
+    if (!samplesBox || !tabsBox || !outEl) { return; }
+
+    var activeSample = BENCH_SAMPLES[0];
+    BENCH_SAMPLES.forEach(function (s) {
+      if (s.id === state.activeBenchSample) { activeSample = s; }
+    });
+
+    samplesBox.textContent = "";
+    BENCH_SAMPLES.forEach(function (s) {
+      var on = s.id === activeSample.id;
+      var btn = el("button", {
+        type: "button",
+        className: "zs-preset-btn" + (on ? " is-active" : ""),
+        role: "tab",
+        "aria-selected": on ? "true" : "false"
+      });
+      btn.appendChild(el("strong", null, s.name));
+      btn.appendChild(el("span", null, s.meta));
+      btn.addEventListener("click", function () {
+        state.activeBenchSample = s.id;
+        renderBench();
+      });
+      samplesBox.appendChild(btn);
+    });
+
+    tabsBox.textContent = "";
+    STAGE_LABELS.forEach(function (st) {
+      var on = st.key === state.activeBenchStage;
+      var btn = el("button", {
+        type: "button",
+        className: "zs-tab-btn" + (on ? " is-active" : ""),
+        role: "tab",
+        "aria-selected": on ? "true" : "false"
+      }, st.label);
+      btn.addEventListener("click", function () {
+        state.activeBenchStage = st.key;
+        renderBench();
+      });
+      tabsBox.appendChild(btn);
+    });
+
+    var titleEl = document.getElementById("abBenchTitle");
+    var regimeEl = document.getElementById("abBenchRegime");
+    var sumEl = document.getElementById("abBenchSummary");
+    var atauEl = document.getElementById("abBenchAtau");
+    var fenceEl = document.getElementById("abBenchFence");
+    var receiptEl = document.getElementById("abBenchReceipt");
+
+    if (titleEl) { titleEl.textContent = activeSample.meta; }
+    if (regimeEl) {
+      regimeEl.textContent = activeSample.regime;
+      regimeEl.className = "zs-regime-badge " + activeSample.regimeClass;
+    }
+    if (sumEl) { sumEl.textContent = activeSample.summary; }
+    if (atauEl) { atauEl.textContent = activeSample.atau; }
+    if (fenceEl) { fenceEl.textContent = activeSample.fence; }
+    if (receiptEl) { receiptEl.textContent = activeSample.receipt; }
+
+    outEl.textContent = activeSample.tabs[state.activeBenchStage] || activeSample.tabs.taint;
+  }
+
   function renderDualMode() {
     var modes = state.data.ablation_modes || FALLBACK_DATA.ablation_modes;
     var freeBox = document.getElementById("ablationModeTabsFree");
@@ -336,7 +443,7 @@
         state.activeMode = m.key;
         renderDualMode();
       });
-      var isZeroCloud = m.group === "zero_cloud" || (m.group && (m.group.indexOf("Zoe Offline") !== -1 || m.group.indexOf("Zoe Frontier") !== -1 || m.group.indexOf("Local") !== -1 || m.group.indexOf("Zero-Cloud") !== -1));
+      var isZeroCloud = m.group === "zero_cloud" || (m.group && (m.group.indexOf("Zoe Offline") !== -1 || m.group.indexOf("Local") !== -1 || m.group.indexOf("Zero-Cloud") !== -1));
       if (isZeroCloud) {
         freeBox.appendChild(btn);
       } else {
@@ -345,7 +452,7 @@
     });
 
     if (active) {
-      var activeIsZeroCloud = active.group === "zero_cloud" || (active.group && (active.group.indexOf("Zoe Offline") !== -1 || active.group.indexOf("Zoe Frontier") !== -1 || active.group.indexOf("Local") !== -1 || active.group.indexOf("Zero-Cloud") !== -1));
+      var activeIsZeroCloud = active.group === "zero_cloud" || (active.group && (active.group.indexOf("Zoe Offline") !== -1 || active.group.indexOf("Local") !== -1 || active.group.indexOf("Zero-Cloud") !== -1));
       var set = function (id, val) {
         var n = document.getElementById(id);
         if (n) { n.textContent = val; }
@@ -441,6 +548,26 @@
     grid.appendChild(frag);
   }
 
+  function resolveFromSubdir(rawHref) {
+    var href = String(rawHref || "../buy/index.html");
+    if (href.indexOf("./") === 0) {
+      href = href.slice(2);
+    }
+    if (href.indexOf("ablation/index.html") === 0) {
+      return "./" + href.slice("ablation/".length);
+    }
+    if (
+      href.charAt(0) !== "#" &&
+      href.indexOf("mailto:") !== 0 &&
+      href.indexOf("http") !== 0 &&
+      href.indexOf("../") !== 0 &&
+      href.indexOf("./") !== 0
+    ) {
+      return "../" + href;
+    }
+    return href;
+  }
+
   function buildTierCard(t) {
     var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
     card.appendChild(el("span", { className: "tier-badge" }, t.badge));
@@ -454,22 +581,8 @@
     (t.features || []).forEach(function (f) { ul.appendChild(el("li", null, f)); });
     details.appendChild(ul);
     card.appendChild(details);
-    var href = t.cta_href || "#documentation";
-    if (href.indexOf("./") === 0) {
-      href = href.slice(2);
-    }
-    if (href.indexOf("ablation/index.html") === 0) {
-      href = "./" + href.slice("ablation/".length);
-    } else if (
-      href.charAt(0) !== "#" &&
-      href.indexOf("mailto:") !== 0 &&
-      href.indexOf("http") !== 0 &&
-      href.indexOf("../") !== 0 &&
-      href.indexOf("./") !== 0
-    ) {
-      href = "../" + href;
-    }
-    var btnClass = t.highlight ? "btn btn-ruby" : "btn btn-teal-folio";
+    var href = resolveFromSubdir(t.buy_path || t.cta_href || "buy/index.html");
+    var btnClass = t.highlight ? "zs-btn zs-btn-primary" : "zs-btn zs-btn-ghost";
     card.appendChild(el("a", linkAttrs(btnClass, href), t.cta_label));
     return card;
   }
@@ -498,7 +611,7 @@
       });
     });
 
-    // Hero preview buttons -> open primary GEM Lab GUI plate in lightbox
+    // Hero preview button -> open primary GEM crest plate in lightbox
     var openHeroPlate = function () { openLightbox(ABLATION_PLATES[0]); };
     var heroPreviewBtn = document.getElementById("heroPreviewBtn");
     var heroZoomChip = document.getElementById("heroZoomChip");
@@ -593,7 +706,7 @@
         matches.forEach(function (entry) {
           var card = el("article", { className: "ab-cap-card" });
           if (q || state.activeCapDomain === "all") {
-            card.appendChild(el("span", { className: "cap-kicker" }, entry.domain));
+            card.appendChild(el("span", { className: "zs-kicker" }, entry.domain));
           }
           card.appendChild(el("h3", null, entry.item.name));
           card.appendChild(el("p", null, entry.item.desc));
@@ -623,7 +736,7 @@
       var wFrag = document.createDocumentFragment();
       (catalog.why_different || []).forEach(function (w) {
         var card = el("article", { className: "ab-why-card" });
-        card.appendChild(el("span", { className: "cap-kicker" }, w.kicker));
+        card.appendChild(el("span", { className: "zs-kicker" }, w.kicker));
         card.appendChild(el("h3", null, w.title));
         card.appendChild(el("p", null, w.detail));
         wFrag.appendChild(card);
@@ -677,7 +790,7 @@
         docReader.textContent = "";
         if (!activeGuide) { return; }
 
-        docReader.appendChild(el("span", { className: "cap-kicker" }, activeGuide.badge));
+        docReader.appendChild(el("span", { className: "zs-kicker" }, activeGuide.badge));
         docReader.appendChild(el("h3", { className: "ab-doc-title" }, activeGuide.title));
         docReader.appendChild(el("p", { className: "ab-doc-summary" }, activeGuide.summary));
 
@@ -722,7 +835,7 @@
           var aGrid = el("div", { className: "ab-cap-grid ab-doc-subgrid" });
           activeGuide.anomalies_rows.forEach(function (a) {
             var card = el("article", { className: "ab-cap-card" });
-            card.appendChild(el("span", { className: "cap-kicker" }, (a.ids && a.ids.length) ? a.ids.join(" · ") : "KNOWN ANOMALY"));
+            card.appendChild(el("span", { className: "zs-kicker" }, (a.ids && a.ids.length) ? a.ids.join(" · ") : "KNOWN ANOMALY"));
             card.appendChild(el("h4", null, a.title));
             card.appendChild(el("p", null, a.summary));
             aGrid.appendChild(card);
@@ -734,7 +847,7 @@
           var wfGrid = el("div", { className: "ab-cap-grid ab-doc-subgrid" });
           activeGuide.workflows_rows.forEach(function (wf) {
             var card = el("article", { className: "ab-cap-card" });
-            card.appendChild(el("span", { className: "cap-kicker" }, "WORKFLOW · " + wf.slug));
+            card.appendChild(el("span", { className: "zs-kicker zs-kicker-teal" }, "WORKFLOW · " + wf.slug));
             card.appendChild(el("h4", null, wf.title));
             card.appendChild(el("p", null, wf.summary));
             wfGrid.appendChild(card);
@@ -970,6 +1083,7 @@
   }
 
   function renderAll() {
+    renderBench();
     renderDualMode();
     renderIsaMatrix();
     renderGallery();
@@ -988,7 +1102,7 @@
       fetch("../sisters-data.json")
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (json) {
-          if (json && Array.isArray(json.ablation_modes) && json.ablation_modes.length >= 8 &&
+          if (json && Array.isArray(json.ablation_modes) && json.ablation_modes.length >= 1 &&
               Array.isArray(json.ablation_tiers) && json.ablation_tiers.length >= 1) {
             state.data = json;
             if (JSON.stringify(json.ablation_modes) !== baselineModes) {

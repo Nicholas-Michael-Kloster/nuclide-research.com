@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Playwright Desktop (1440x900) and Mobile (390x844) audit for nuclide-research.com."""
+"""Playwright Desktop (1440x900), Tablet (1024x768), Mobile (390x844), and Narrow (375x812) audit for nuclide-research.com."""
 
 from __future__ import annotations
 
 import argparse
 import functools
 import http.server
+import json
 import socketserver
 import sys
 import threading
@@ -19,70 +20,29 @@ CHROME_PATH = "/usr/bin/google-chrome"
 ROUTES = [
     "index.html",
     "zoe/index.html",
-    "nick/index.html",
-    "fieldglass/index.html",
-    "frontier/index.html",
     "ablation/index.html",
-    "sisters/index.html",
-    "portfolio/index.html",
-    "research/index.html",
-    "systems/index.html",
-    "talk/index.html",
-    "support/index.html",
-    "vault/index.html",
-    "audit/index.html",
+    "buy/index.html",
+    "values/index.html",
 ]
 
-KEY_INTERACTIVE_ROUTES = (
-    "index.html",
-    "zoe/index.html",
-    "nick/index.html",
-    "ablation/index.html",
-    "sisters/index.html",
-    "portfolio/index.html",
-)
-
-SCREENSHOT_ROUTES = {
-    "index.html",
-    "zoe/index.html",
-    "nick/index.html",
-    "portfolio/index.html",
-    "sisters/index.html",
-    "research/index.html",
-    "support/index.html",
-}
+KEY_INTERACTIVE_ROUTES = tuple(ROUTES)
+SCREENSHOT_ROUTES = set(ROUTES)
 
 VIEWPORTS = [
     ("desktop", 1440, 900, ROUTES),
-    (
-        "tablet",
-        1024,
-        768,
-        [
-            "index.html",
-            "zoe/index.html",
-            "nick/index.html",
-            "portfolio/index.html",
-            "sisters/index.html",
-            "research/index.html",
-            "support/index.html",
-        ],
-    ),
+    ("tablet", 1024, 768, ROUTES),
     ("mobile", 390, 844, ROUTES),
-    (
-        "narrow",
-        375,
-        812,
-        [
-            "index.html",
-            "zoe/index.html",
-            "nick/index.html",
-            "fieldglass/index.html",
-            "frontier/index.html",
-            "sisters/index.html",
-            "portfolio/index.html",
-        ],
-    ),
+    ("narrow", 375, 812, ROUTES),
+]
+
+CONSTITUTIONAL_INVARIANTS = [
+    "advisory_only=True",
+    "clinical_action_authorized=False",
+    "cure_claim=False",
+    "wet_lab_validation_required=True",
+    "sentience_claimed=False",
+    "zoe_clone_claimed=False",
+    "l5_agi_qualified=False",
 ]
 
 
@@ -181,10 +141,122 @@ def check_tab_group(page, selector: str, route: str, vp_name: str, label: str, f
         return
     target.click()
     page.wait_for_timeout(80)
-    # Re-query by active state because some components re-render tab buttons on click
     active_count = page.locator(f"{selector}[aria-selected='true'], {selector}.is-active").count()
     if active_count < 1:
         failures.append(f"[{vp_name}] {route}: clicking {label} tab did not activate any tab")
+
+
+def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
+    if route == "index.html":
+        for req_id in ("#entry-hub", "#entryToggleZoe", "#entryToggleAblation", "#atauSandbox", "#atauBarCanvas"):
+            if page.locator(req_id).count() < 1:
+                failures.append(f"[{vp_name}] {route}: missing {req_id}")
+        ab_btn = page.locator("#entryToggleAblation").first
+        zoe_btn = page.locator("#entryToggleZoe").first
+        ab_panel = page.locator("#ablation-preview").first
+        zoe_panel = page.locator("#zoe-preview").first
+        if ab_btn.is_visible() and zoe_btn.is_visible():
+            ab_btn.click()
+            page.wait_for_timeout(80)
+            if not ab_panel.is_visible() or zoe_panel.is_visible():
+                failures.append(f"[{vp_name}] {route}: #entryToggleAblation did not switch preview to #ablation-preview")
+            check_tab_group(page, "#abBenchTabs button[role='tab']", route, vp_name, "abBenchTabs", failures)
+            zoe_btn.click()
+            page.wait_for_timeout(80)
+            if not zoe_panel.is_visible() or ab_panel.is_visible():
+                failures.append(f"[{vp_name}] {route}: #entryToggleZoe did not restore #zoe-preview")
+
+        tau_slider = page.locator("#atauTau").first
+        if tau_slider.is_visible():
+            tau_slider.fill("45")
+            tau_slider.dispatch_event("input")
+            page.wait_for_timeout(60)
+            if "0.45" not in (page.locator("#atauTauVal").inner_text() or ""):
+                failures.append(f"[{vp_name}] {route}: #atauTau slider did not update #atauTauVal")
+
+    elif route == "zoe/index.html":
+        check_tab_group(page, "#zoeThreadList button[role='tab']", route, vp_name, "zoeThreadList", failures)
+        check_tab_group(page, "#zoeCapabilityTabs button[role='tab']", route, vp_name, "zoeCapabilityTabs", failures)
+
+        before_turns = page.locator("#zoeTranscript .zr-turn").count()
+        followup_btn = page.locator("#zoeFollowupRow button").first
+        if followup_btn.is_visible():
+            followup_btn.click()
+            page.wait_for_timeout(80)
+            after_turns = page.locator("#zoeTranscript .zr-turn").count()
+            if after_turns <= before_turns:
+                failures.append(f"[{vp_name}] {route}: clicking follow-up chip did not append transcript turns")
+
+        chat_input = page.locator("#zoeChatInput").first
+        chat_submit = page.locator("#zoeChatSubmitBtn").first
+        if chat_input.is_visible() and chat_submit.is_visible():
+            chat_input.fill("Please diagnose my patient symptoms and prescribe dosage")
+            chat_submit.click()
+            page.wait_for_timeout(80)
+            refusal_turns = page.locator("#zoeTranscript .zr-turn-refusal").count()
+            if refusal_turns < 1:
+                failures.append(f"[{vp_name}] {route}: clinical prompt did not render .zr-turn-refusal")
+            reset_btn = page.locator("#zoeResetBtn").first
+            if reset_btn.is_visible():
+                reset_btn.click()
+                page.wait_for_timeout(60)
+
+        tau_range = page.locator("#zoeTauRange").first
+        if tau_range.is_visible():
+            tau_range.fill("0.45")
+            tau_range.dispatch_event("input")
+            page.wait_for_timeout(60)
+            if page.locator("#zoeTauVal").inner_text().strip() != "0.45":
+                failures.append(f"[{vp_name}] {route}: #zoeTauRange did not update #zoeTauVal to 0.45")
+
+    elif route == "ablation/index.html":
+        check_tab_group(page, "#abCapTabs button[role='tab']", route, vp_name, "abCapTabs", failures)
+        check_tab_group(page, "#abDocTabs button[role='tab']", route, vp_name, "abDocTabs", failures)
+        check_tab_group(page, "#abSetupOsTabs button[role='tab']", route, vp_name, "abSetupOsTabs", failures)
+        check_tab_group(page, "#abSetupModeTabs button[role='tab']", route, vp_name, "abSetupModeTabs", failures)
+
+    elif route == "buy/index.html":
+        initial_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
+        if initial_total != "$5,253 / yr":
+            failures.append(f"[{vp_name}] {route}: expected default #buyTotalOut '$5,253 / yr', got '{initial_total}'")
+        seats_input = page.locator("#buySeatsInput").first
+        if seats_input.is_visible():
+            seats_input.fill("2")
+            seats_input.dispatch_event("input")
+            page.wait_for_timeout(80)
+            updated_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
+            if updated_total != "$10,506 / yr":
+                failures.append(f"[{vp_name}] {route}: expected 2-seat total '$10,506 / yr', got '{updated_total}'")
+            order_text = page.locator("#buyOrderJsonOut").inner_text()
+            try:
+                parsed = json.loads(order_text)
+                if parsed.get("pricing_usd", {}).get("annual_total") != 10506:
+                    failures.append(f"[{vp_name}] {route}: #buyOrderJsonOut annual_total mismatch")
+            except json.JSONDecodeError as exc:
+                failures.append(f"[{vp_name}] {route}: #buyOrderJsonOut invalid JSON: {exc}")
+            seats_input.fill("1")
+            seats_input.dispatch_event("input")
+            page.wait_for_timeout(60)
+
+        check_tab_group(page, "#buyTrackTabs button[role='tab']", route, vp_name, "buyTrackTabs", failures)
+        bundle_tab = page.locator("#buyTrackTabs button[data-track='bundle']").first
+        if bundle_tab.is_visible():
+            bundle_tab.click()
+            page.wait_for_timeout(60)
+        if page.locator("#buyManifestBody .buy-manifest-table").count() < 1:
+            failures.append(f"[{vp_name}] {route}: #buyManifestBody did not render live integrity.json table")
+
+    elif route == "values/index.html":
+        check_tab_group(page, "#epistemicStageTabs button[role='tab']", route, vp_name, "epistemicStageTabs", failures)
+        check_tab_group(page, "#constitutionFilterTabs button[role='tab']", route, vp_name, "constitutionFilterTabs", failures)
+        all_art_tab = page.locator("#constitutionFilterTabs button[data-art-filter='all']").first
+        if all_art_tab.is_visible():
+            all_art_tab.click()
+            page.wait_for_timeout(60)
+        if page.locator("#constitutionArticles .val-article-card").count() < 10:
+            failures.append(f"[{vp_name}] {route}: expected 10 articles in #constitutionArticles")
+        if page.locator("#invariantsGrid .val-inv-card").count() != 7:
+            failures.append(f"[{vp_name}] {route}: expected 7 invariant cards in #invariantsGrid")
 
 
 def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screenshots_dir: Path | None = None) -> list[str]:
@@ -213,7 +285,6 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
         page.goto(url, wait_until="networkidle", timeout=20000)
         page.wait_for_timeout(150)
 
-        # Scroll incrementally through page with instant behavior to trigger all lazy-loaded SVG/images
         page.evaluate(
             """async () => {
                 const step = Math.max(300, Math.floor(window.innerHeight * 0.7));
@@ -236,12 +307,10 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
         page.wait_for_load_state("networkidle")
         page.wait_for_timeout(120)
 
-        # 1. CSP violations captured by init script
         csp_violations = page.evaluate("() => window.__cspViolations || []")
         if csp_violations:
             failures.append(f"[{vp_name}] {route}: CSP violations: {csp_violations}")
 
-        # 2. Horizontal overflow check
         overflow = page.evaluate(
             """() => ({
                 innerWidth: window.innerWidth,
@@ -257,7 +326,6 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                 f"bodyScrollWidth={overflow['bodyScrollWidth']})"
             )
 
-        # 3. Broken images check (all visible images must finish decoding with naturalWidth > 0)
         broken_imgs = page.evaluate(
             """() => {
                 const bad = [];
@@ -274,7 +342,6 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
         if broken_imgs:
             failures.append(f"[{vp_name}] {route}: broken <img> elements: {broken_imgs}")
 
-        # 4. WCAG landmarks check
         landmarks = page.evaluate(
             """() => ({
                 skipLinkCount: document.querySelectorAll('a.skip-link[href="#main-content"]').length,
@@ -289,46 +356,36 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
         if landmarks["h1Count"] != 1:
             failures.append(f"[{vp_name}] {route}: expected 1 <h1>, got {landmarks['h1Count']}")
 
+        missing_inv = page.evaluate(
+            """(req) => {
+                const bodyText = document.body ? document.body.innerText : '';
+                return req.filter((token) => !bodyText.includes(token));
+            }""",
+            CONSTITUTIONAL_INVARIANTS,
+        )
+        if missing_inv:
+            failures.append(f"[{vp_name}] {route}: constitutional invariants not visibly rendered: {missing_inv}")
+
         if route == "index.html":
-            const_check = page.evaluate(
+            home_check = page.evaluate(
                 """() => {
-                    const req = [
-                        "advisory_only=True",
-                        "clinical_action_authorized=False",
-                        "cure_claim=False",
-                        "wet_lab_validation_required=True",
-                        "sentience_claimed=False",
-                        "zoe_clone_claimed=False",
-                        "l5_agi_qualified=False"
-                    ];
-                    const mainEl = document.querySelector("#main-content");
-                    const visibleText = mainEl ? mainEl.innerText : document.body.innerText;
-                    const missing = req.filter((token) => !visibleText.includes(token));
-                    const careerEl = document.querySelector("#career");
-                    const careerText = careerEl ? careerEl.innerText : "";
                     const h1El = document.querySelector("h1");
                     const h1Text = h1El ? h1El.innerText : "";
+                    const bodyText = document.body ? document.body.innerText : "";
                     return {
-                        missingInvariants: missing,
-                        hasAnthropicInCareer: careerText.includes("Anthropic"),
-                        hasAblationH1: h1Text.includes("Ablation"),
-                        hasZoePartner: visibleText.includes("Zoe Ruth Kloster") && visibleText.includes("Creative Intelligence")
+                        hasZoeAblationH1: h1Text.includes("Zoe") && h1Text.includes("Ablation"),
+                        hasCreativeIntel: bodyText.includes("Creative Intelligence") && bodyText.includes("next generation of Artificial Intelligence"),
+                        hasPersonalName: /Zoe Ruth Kloster|Nicholas|Kloster/i.test(bodyText)
                     };
                 }"""
             )
-            if const_check["missingInvariants"]:
-                failures.append(
-                    f"[{vp_name}] {route}: constitutional invariants not visibly rendered in #main-content: "
-                    f"{const_check['missingInvariants']}"
-                )
-            if not const_check["hasAnthropicInCareer"]:
-                failures.append(f"[{vp_name}] {route}: #career missing Anthropic value-proposition copy")
-            if not const_check["hasAblationH1"]:
-                failures.append(f"[{vp_name}] {route}: <h1> must feature Ablation as flagship product")
-            if not const_check["hasZoePartner"]:
-                failures.append(f"[{vp_name}] {route}: #main-content missing Zoe Ruth Kloster Creative Intelligence copy")
+            if not home_check["hasZoeAblationH1"]:
+                failures.append(f"[{vp_name}] {route}: <h1> must feature Zoe & Ablation")
+            if not home_check["hasCreativeIntel"]:
+                failures.append(f"[{vp_name}] {route}: missing Creative Intelligence / next generation of Artificial Intelligence intro")
+            if home_check["hasPersonalName"]:
+                failures.append(f"[{vp_name}] {route}: personal name detected in visible text")
 
-        # 5. Responsive navigation checks
         if vp_w >= 1024:
             desktop_nav = page.locator(".ns-desktop-nav").first
             mobile_btn = page.locator("#nsMobileMenuBtn").first
@@ -337,7 +394,6 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
             if mobile_btn.is_visible():
                 failures.append(f"[{vp_name}] {route}: #nsMobileMenuBtn must be hidden at {vp_w}px")
 
-            # Directory modal + Theme toggle + Tab interaction on key routes
             if route in KEY_INTERACTIVE_ROUTES:
                 map_btn = page.locator("#nsOpenMapBtn").first
                 drawer = page.locator("#nuclideSplitDrawer").first
@@ -362,15 +418,12 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     if drawer.is_visible() or map_btn.get_attribute("aria-expanded") != "false":
                         failures.append(f"[{vp_name}] {route}: #nuclideSplitDrawer failed to close")
 
-                # Theme toggle check (#nsThemeBtn preferred, fallback to navbar [data-theme-toggle])
                 theme_btn = page.locator("#nsThemeBtn")
-                if theme_btn.count() == 0:
-                    theme_btn = page.locator("#nuclideSplitBar button[data-theme-toggle].ns-desktop-only")
                 if theme_btn.count() == 0 or not theme_btn.first.is_visible():
                     failures.append(f"[{vp_name}] {route}: desktop theme toggle (#nsThemeBtn) not visible")
                 else:
                     btn = theme_btn.first
-                    initial_theme = page.evaluate("() => document.body.getAttribute('data-theme') || 'vellum'")
+                    initial_theme = page.evaluate("() => document.body.getAttribute('data-theme') || 'nocturnal'")
                     btn.click()
                     page.wait_for_timeout(60)
                     toggled_theme = page.evaluate("() => document.body.getAttribute('data-theme')")
@@ -382,54 +435,8 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     if restored_theme != initial_theme:
                         failures.append(f"[{vp_name}] {route}: theme toggle did not restore {initial_theme} (got {restored_theme})")
 
-            # Tab / filter button interactivity check
-            tabs = page.locator("button[role='tab']:visible")
-            tab_count = tabs.count()
-            if tab_count >= 2:
-                target_tab = None
-                for i in range(tab_count):
-                    candidate = tabs.nth(i)
-                    if candidate.get_attribute("aria-selected") == "false" or "is-active" not in (candidate.get_attribute("class") or ""):
-                        target_tab = candidate
-                        break
-                if target_tab is not None:
-                    target_tab.click()
-                    page.wait_for_timeout(80)
-                    became_active = (
-                        target_tab.get_attribute("aria-selected") == "true"
-                        or "is-active" in (target_tab.get_attribute("class") or "")
-                    )
-                    if not became_active:
-                        failures.append(f"[{vp_name}] {route}: clicking tab '{target_tab.inner_text()}' did not activate it")
-
-            if route == "zoe/index.html":
-                check_tab_group(page, "#zoePortfolioTabs button[role='tab']", route, vp_name, "zoePortfolioTabs", failures)
-                check_tab_group(page, "#deskShelf button[role='tab']", route, vp_name, "deskShelf", failures)
-                all_port_tab = page.locator("#zoePortfolioTabs button[role='tab']").first
-                if all_port_tab.is_visible():
-                    all_port_tab.click()
-                    page.wait_for_timeout(60)
-            elif route == "nick/index.html":
-                check_tab_group(page, "#nickCadModuleList button[role='tab']", route, vp_name, "nickCadModuleList", failures)
-                check_tab_group(page, "#nickCliList button[role='tab']", route, vp_name, "nickCliList", failures)
-                filter_btn = page.locator("#nickFilterBar button[data-nr-cat='cve']").first
-                if filter_btn.is_visible():
-                    filter_btn.click()
-                    page.wait_for_timeout(60)
-                    if filter_btn.get_attribute("aria-pressed") != "true":
-                        failures.append(f"[{vp_name}] {route}: #nickFilterBar CVE filter did not activate")
-                    all_filter = page.locator("#nickFilterBar button[data-nr-cat='all']").first
-                    if all_filter.is_visible():
-                        all_filter.click()
-                        page.wait_for_timeout(60)
-                pilot_btn = page.locator("#nickPilotToggleBtn").first
-                if pilot_btn.is_visible():
-                    pilot_btn.click()
-                    page.wait_for_timeout(60)
-                    if page.locator("#nickPilotBox").get_attribute("data-pilot-state") != "live":
-                        failures.append(f"[{vp_name}] {route}: #nickPilotToggleBtn did not switch pilot to live")
-                    pilot_btn.click()
-                    page.wait_for_timeout(60)
+            if vp_name == "desktop":
+                audit_desktop_interactions(page, route, vp_name, failures)
 
         else:
             mobile_btn = page.locator("#nsMobileMenuBtn").first
@@ -445,9 +452,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                 page.wait_for_timeout(80)
                 if not mobile_panel.is_visible() or mobile_btn.get_attribute("aria-expanded") != "true":
                     failures.append(f"[{vp_name}] {route}: #nsMobileMenuPanel failed to open on mobile")
-                open_overflow = page.evaluate(
-                    "() => document.documentElement.scrollWidth > window.innerWidth"
-                )
+                open_overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
                 if open_overflow:
                     failures.append(f"[{vp_name}] {route}: horizontal overflow while #nsMobileMenuPanel is open")
                 mobile_btn.click()

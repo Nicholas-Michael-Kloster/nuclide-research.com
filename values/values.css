@@ -1,0 +1,492 @@
+/* ==========================================================================
+   nuclide-research.com/values/values.css
+   Values ("No Deception"), Epistemic Firewall, 10 Constitutional Articles &
+   7 Canonical Invariants | Nocturnal Obsidian + Daylight Vellum Parity
+   ========================================================================== */
+
+.val-hero {
+  padding: 46px 0 64px;
+}
+
+.val-hero-inner {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.val-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.val-covenant-note {
+  margin: 4px 0 0;
+  max-width: 68ch;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--zs-rule);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--zs-ink-soft);
+}
+
+body[data-theme="vellum"] .val-covenant-note {
+  background: rgba(9, 9, 11, 0.03);
+}
+
+/* Pledge Grid & Claim State Strip */
+.val-pledge-grid {
+  margin-bottom: 24px;
+}
+
+.val-pledge-card {
+  border-top: 2px solid rgba(225, 29, 72, 0.35);
+}
+
+.val-card-tag {
+  font-family: var(--zs-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--zs-accent-soft);
+}
+
+.val-distinction-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.val-distinction-item {
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.val-distinction-label {
+  font-family: var(--zs-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--zs-teal-text);
+}
+
+.val-distinction-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--zs-ink-soft);
+}
+
+/* Epistemic Firewall */
+.val-firewall-banner {
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(225, 29, 72, 0.06));
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+body[data-theme="vellum"] .val-firewall-banner {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.07), rgba(190, 18, 60, 0.04));
+  border-color: rgba(15, 118, 110, 0.28);
+}
+
+.val-firewall-eq-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.val-firewall-eq-label {
+  font-family: var(--zs-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--zs-teal-text);
+}
+
+.val-firewall-eq {
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-well);
+  color: #F4F4F5;
+  font-family: var(--zs-mono);
+  font-size: clamp(0.86rem, 1.35vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.val-firewall-why {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--zs-ink);
+}
+
+.val-stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.val-firewall-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.val-stage-card {
+  padding: 22px 20px;
+  justify-content: space-between;
+  opacity: 0.56;
+  transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.val-stage-card.is-highlighted {
+  opacity: 1;
+  border-color: rgba(20, 184, 166, 0.42);
+}
+
+.val-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.val-stage-num {
+  font-family: var(--zs-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--zs-teal-text);
+  text-transform: uppercase;
+}
+
+.val-stage-gate {
+  font-family: var(--zs-mono);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  color: var(--zs-ink-soft);
+}
+
+.val-stage-boundary {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--zs-rule);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--zs-ink-soft);
+}
+
+.val-stage-boundary strong {
+  color: var(--zs-ink);
+}
+
+.val-stage-inspector {
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.val-inspector-kicker {
+  font-family: var(--zs-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--zs-accent-soft);
+}
+
+.val-inspector-body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--zs-ink-soft);
+}
+
+/* Constitutional Articles */
+.val-articles-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.val-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.val-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 320px;
+  justify-content: flex-end;
+}
+
+.val-search-input {
+  min-height: 40px;
+  min-width: 220px;
+  flex: 1 1 240px;
+  max-width: 340px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-surface);
+  color: var(--zs-ink);
+  font-family: var(--zs-sans);
+  font-size: 0.88rem;
+}
+
+.val-bulk-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.val-articles-status {
+  margin: 0 0 18px;
+  font-family: var(--zs-mono);
+  font-size: 0.78rem;
+  color: var(--zs-ink-muted);
+}
+
+.val-articles-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.val-article-card {
+  gap: 12px;
+  padding: 22px 24px;
+}
+
+.val-article-card[hidden] {
+  display: none;
+}
+
+.val-article-card.is-expanded {
+  border-color: var(--zs-rule-strong);
+}
+
+.val-article-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.val-article-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.val-article-num {
+  font-family: var(--zs-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--zs-accent-soft);
+}
+
+.val-article-summary {
+  font-size: 0.92rem;
+  color: var(--zs-ink);
+}
+
+.val-article-body {
+  padding-top: 12px;
+  border-top: 1px solid var(--zs-rule);
+}
+
+.val-article-body[hidden] {
+  display: none;
+}
+
+.val-clauses {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--zs-ink-soft);
+}
+
+.val-empty-note {
+  margin: 20px 0 0;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  color: var(--zs-ink-soft);
+  font-size: 0.92rem;
+}
+
+.val-empty-note[hidden] {
+  display: none;
+}
+
+/* Seven Canonical Invariants Grid */
+.val-invariants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.val-inv-card {
+  gap: 10px;
+  padding: 22px;
+}
+
+.val-inv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.val-inv-token {
+  font-family: var(--zs-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--zs-well);
+  color: #F4F4F5;
+  border: 1px solid var(--zs-rule-strong);
+  word-break: break-word;
+}
+
+.val-inv-status {
+  font-family: var(--zs-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.val-inv-true .val-inv-status {
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--zs-emerald-text);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.val-inv-false .val-inv-status {
+  background: rgba(225, 29, 72, 0.13);
+  color: var(--zs-accent-soft);
+  border: 1px solid rgba(225, 29, 72, 0.32);
+}
+
+.val-next-cta {
+  padding: 24px 26px;
+  border-radius: 14px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.val-next-copy {
+  max-width: 60ch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.val-next-copy h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--zs-ink);
+}
+
+.val-next-copy p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--zs-ink-soft);
+}
+
+.val-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 1120px) {
+  .val-distinction-strip,
+  .val-firewall-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .val-firewall-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .val-articles-list {
+    grid-template-columns: 1fr;
+  }
+  .val-toolbar-right {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .val-hero {
+    padding: 30px 0 48px;
+  }
+  .val-distinction-strip,
+  .val-firewall-grid {
+    grid-template-columns: 1fr;
+  }
+  .val-search-input {
+    max-width: 100%;
+    width: 100%;
+  }
+  .val-article-card {
+    padding: 18px;
+  }
+}

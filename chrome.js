@@ -1,8 +1,8 @@
 /* ==========================================================================
-   nuclide-research.com - Shared Folio Chrome Controller
-   Handles Vellum/Velvet theme toggle, mobile navigation drawer, Zoe aura
-   swatches, [data-copy-target] clipboard controls, and NuClideKit pinboard.
-   100% Vanilla JS | Strict CSP 'self' | Pure Open Research Runtime | Pure DOM
+   nuclide-research.com - Shared Chrome Controller
+   Handles Nocturnal Obsidian / Daylight Vellum theme toggle, mobile drawer,
+   accent swatches, [data-copy-target] clipboard controls, and NuClideKit.
+   100% Vanilla JS | Strict CSP 'self' | Pure DOM
    ========================================================================== */
 (function () {
   "use strict";
@@ -10,8 +10,8 @@
   var THEME_STORAGE_KEY = "zoe_folio_theme";
   var AURA_STORAGE_KEY = "zoe_folio_aura";
   var KIT_STORAGE_KEY = "nuclide_research_kit_v5";
-  var VELLUM_THEME_COLOR = "#FDF6E4";
-  var NOCTURNAL_THEME_COLOR = "#13050C";
+  var VELLUM_THEME_COLOR = "#FAF9F6";
+  var NOCTURNAL_THEME_COLOR = "#09090B";
   var VALID_AURAS = Object.create(null);
   VALID_AURAS.ruby = true;
   VALID_AURAS.rose = true;
