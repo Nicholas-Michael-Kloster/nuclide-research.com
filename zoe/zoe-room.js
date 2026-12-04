@@ -1193,15 +1193,15 @@
       };
     }
 
-    if (/\b(price|pricing|buy|cost|tier|license|download|checksum|sha256|sha384|classroom|bundle)\b/.test(low)) {
+    if (/\b(price|pricing|buy|cost|tier|license|download|checksum|sha256|sha384|atelier|bundle)\b/.test(low)) {
       return {
         refusal: false,
         candidates: [
-          { label: "Verified Ablation & Zoe pricing matrix", prob: 0.74 },
-          { label: "Academic Classroom $0 override", prob: 0.16 },
+          { label: "Verified Haute Sovereign Luxury pricing matrix", prob: 0.74 },
+          { label: "Zoe Atelier private 1-seat license", prob: 0.16 },
           { label: "15% paid bundle credit", prob: 0.10 }
         ],
-        text: "Standalone Zoe offers Zoe Core ($0/yr non-commercial), Zoe Partner Pro ($299/yr per seat), and Zoe Research Lab ($1,499/yr per 5-seat pack). Ablation editions span Home ($365/yr), Essential ($1,099/yr), Expert ($4,999/yr), and Ultimate ($8,599/yr), with Classroom Academic ($0/yr) and a 15% Zoe bundle credit on paid commercial pairings.",
+        text: "Standalone Zoe offers Zoe Atelier ($1,999/yr private, 1 seat), Zoe Partner Pro ($4,999/yr per seat), and Zoe Research Lab ($19,999/yr per 5-seat pack). Ablation editions span Home ($2,499/yr), Essential ($6,999/yr), Expert ($19,999/yr), and Ultimate ($39,999/yr), with Teams Collaboration (+$4,999/yr) and Floating Seat Server (+$9,999/yr) add-ons on Expert/Ultimate plus a 15% Zoe bundle credit on paired commercial tracks.",
         blocks: [
           {
             label: "Next Verification Step",

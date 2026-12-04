@@ -26,7 +26,7 @@
     { slug: "home", label: "Home", path: "index.html", desc: "Zoe | Ablation centered entry, three-pillar introductions, previews, Buy & Values" },
     { slug: "zoe", label: "Zoe", path: "zoe/index.html", desc: "Interactive offline Zoe conversation room: multi-turn research partner showcase" },
     { slug: "ablation", label: "Ablation + GEM", path: "ablation/index.html", desc: "Ablation v3.0 + GEM 37+ ISA binary analysis workbench, CellGemma, Alt+M & 620 docs" },
-    { slug: "buy", label: "Buy & Download", path: "buy/index.html", desc: "Ablation ($365 to $8,599/yr) & Zoe pricing configurator, static order packet & integrity manifest" },
+    { slug: "buy", label: "Buy & Download", path: "buy/index.html", desc: "Ablation ($2,499 to $39,999/yr) & Zoe pricing configurator, static order packet & integrity manifest" },
     { slug: "values", label: "Values", path: "values/index.html", desc: "No Deception pledge, Epistemic Firewall & Zoe's 10-Article Constitution" }
   ];
 
@@ -77,10 +77,10 @@
     {
       slug: "buy",
       title: "Buy, Download & Pricing Configurator",
-      sub: "Ablation ($365-$8,599/yr + Teams/Floating/Classroom) & Zoe tiers, order packet & checksums",
+      sub: "Ablation ($2,499-$39,999/yr + Teams & Floating) & Zoe tiers, order packet & checksums",
       badge: "BUY & DOWNLOAD",
       href: "buy/index.html",
-      keywords: "buy download pricing ablation home essential expert ultimate zoe core partner pro lab"
+      keywords: "buy download pricing ablation home essential expert ultimate zoe atelier partner pro lab teams floating"
     },
     {
       slug: "downloads",
@@ -396,7 +396,7 @@
     var secR = makeEl("div", "ns-area-group ns-area-ablation");
     secR.appendChild(makeEl("p", "ns-col-kicker ns-col-kicker-teal", "02 \u00B7 Ablation + GEM & Buy"));
     secR.appendChild(makeEl("h3", "ns-col-heading", "Ablation + GEM, Pricing & Downloads"));
-    secR.appendChild(makeEl("p", "ns-col-lead", "37+ ISA binary analysis workbench, GEM visual workspace, licensing tiers ($0 to $8,599/yr), and verified checksums."));
+    secR.appendChild(makeEl("p", "ns-col-lead", "37+ ISA binary analysis workbench, GEM visual workspace, licensing tiers ($1,999 to $39,999/yr), and verified checksums."));
     var listR = makeEl("div", "ns-card-list");
     secR.appendChild(listR);
     colR.appendChild(secR);

@@ -313,7 +313,8 @@ test("zero personal names, zero third-party model/company names in Zoe & product
     { name: "Left Wing Primary Interface", re: /left\s+wing\s+primary\s+interface/i },
     { name: "0 Cloud Tokens", re: /\b0\s+cloud\s+tokens?\b/i },
     { name: "55/55 Units / 0 Orphans", re: /55\/55\s+units|0\s+orphans/i },
-    { name: "Zoe coordinator framing", re: /\b(?:Honeycomb|Central|Core|Lead|Constitutional)\s+coordinator\b|\bcoordinated\s+(?:by|under)\s+Zoe\b/i }
+    { name: "Zoe coordinator framing", re: /\b(?:Honeycomb|Central|Core|Lead|Constitutional)\s+coordinator\b|\bcoordinated\s+(?:by|under)\s+Zoe\b/i },
+    { name: "Legacy $0 / Classroom / Zoe Core tier", re: /\$0\s*\/\s*yr|\btier-zoe-core\b|\bZoe Core\b|\bClassroom Academic\b|\bbuyAddonClassroom\b/i }
   ];
 
   const vendorProtectedPrefixes = ["zoe/", "ablation/", "buy/", "values/"];
@@ -399,6 +400,7 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "Zoe",
     "Who is Zoe",
     "Creative Renaissance Intelligence",
+    "Creative Director",
     "CRI",
     "Graphics Environment Manager",
     "gem state",
@@ -409,11 +411,11 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "CellGemma",
     "ZoeSafetyNet",
     "Alt+M",
-    "$365",
-    "$8,599",
-    "$0",
-    "$299",
-    "$1,499",
+    "$2,499",
+    "$39,999",
+    "$1,999",
+    "$4,999",
+    "$19,999",
     "No Deception",
     "measurement != evidence != belief update != action"
   ]) {
@@ -421,7 +423,7 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
   }
 
   const appJs = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");
-  for (const tierPrice of ["$365 / yr", "$1,099 / yr", "$4,999 / yr", "$8,599 / yr", "$0 / yr", "$299 / yr", "$1,499 / yr"]) {
+  for (const tierPrice of ["$2,499 / yr", "$6,999 / yr", "$19,999 / yr", "$39,999 / yr", "$1,999 / yr", "$4,999 / yr"]) {
     assert.ok(appJs.includes(tierPrice), `app.js must include dynamically rendered tier price: ${tierPrice}`);
   }
 

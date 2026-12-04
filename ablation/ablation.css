@@ -232,6 +232,7 @@ body[data-theme="vellum"] .pipe-step {
 
 .pipeline-card p {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.9rem;
   color: var(--zs-ink-soft);
   line-height: 1.56;
@@ -312,6 +313,7 @@ body[data-theme="vellum"] .pipe-step {
 
 .ab-bench-summary {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.88rem;
   line-height: 1.58;
   color: var(--zs-ink-soft);
@@ -506,6 +508,7 @@ body[data-theme="vellum"] .ab-ref-card {
 .ab-why-card p,
 .ab-ref-card p {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.88rem;
   line-height: 1.56;
   color: var(--zs-ink-soft);
@@ -606,8 +609,9 @@ body[data-theme="vellum"] .ab-doc-reader {
 .ab-doc-summary {
   margin: 0 0 18px;
   font-size: 0.95rem;
+  line-height: 1.62;
   color: var(--zs-ink-soft);
-  max-width: 72ch;
+  max-width: 66ch;
 }
 
 .ab-doc-section {
@@ -630,9 +634,9 @@ body[data-theme="vellum"] .ab-doc-section h4 {
 .ab-doc-section p {
   margin: 0 0 10px;
   font-size: 0.92rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--zs-ink-soft);
-  max-width: 76ch;
+  max-width: 66ch;
 }
 
 .ab-doc-pre,
@@ -888,6 +892,7 @@ body[data-theme="vellum"] .spread-gutter {
 
 .term-desc {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.9rem;
   line-height: 1.58;
   color: #A1A1AA;
@@ -1382,8 +1387,9 @@ body[data-theme="vellum"] .velvet-plate .pill-emerald {
 
 .ab-open-access-banner p {
   margin: 0;
+  max-width: 66ch;
   font-size: 0.92rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--zs-ink-soft);
 }
 
@@ -1414,9 +1420,9 @@ body[data-theme="vellum"] .velvet-plate .pill-emerald {
 .ab-setup-lead {
   margin: 0 0 16px;
   font-size: 0.92rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--zs-ink-soft);
-  max-width: 76ch;
+  max-width: 66ch;
 }
 
 .ab-setup-controls {
@@ -1527,6 +1533,7 @@ body[data-theme="vellum"] .ab-setup-lbl {
 
 .ablation-access-step p {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.88rem;
   line-height: 1.54;
   color: var(--zs-ink-soft);
@@ -1553,8 +1560,9 @@ body[data-theme="vellum"] .ab-setup-lbl {
 
 .license-footnote {
   margin: 0;
+  max-width: 68ch;
   font-size: 0.9rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--zs-ink-soft);
 }
 

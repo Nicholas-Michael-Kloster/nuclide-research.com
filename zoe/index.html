@@ -39,8 +39,9 @@
             </ul>
             <div class="zr-hero-actions">
               <a class="zs-btn zs-btn-primary" href="#zoeWorkspace">Start Exploring Threads</a>
-              <a class="zs-btn zs-btn-ghost" href="../ablation/index.html">Ablation + GEM Workbench</a>
-              <a class="zs-btn zs-btn-quiet" href="../buy/index.html?tier=tier-zoe-core">Zoe Pricing ($0 to $1,499/yr)</a>
+              <a class="zs-btn zs-btn-quiet" href="#zoeStudioPlayground">Storyboard &amp; Aesthetics Studio</a>
+              <a class="zs-btn zs-btn-quiet" href="../ablation/index.html">Ablation + GEM Workbench</a>
+              <a class="zs-btn zs-btn-quiet" href="../buy/index.html?tier=tier-zoe-atelier">Zoe Pricing ($1,999 to $19,999/yr)</a>
               <a class="zs-inline-nav" href="../values/index.html">No Deception &amp; Constitution &rarr;</a>
             </div>
           </div>
@@ -169,6 +170,254 @@
       </div>
     </section>
 
+    <!-- Zoe Creative Renaissance Studio Storyboard Playground & Aesthetics Extractor -->
+    <section class="zs-section zr-studio-sec" id="zoeStudioPlayground" aria-labelledby="zoeStudioHeading">
+      <div class="zs-shell">
+        <header class="zs-head zs-head-folio zr-studio-head">
+          <span class="zs-kicker">Creative Renaissance Studio &middot; 100% Local Browser Canvas</span>
+          <h2 id="zoeStudioHeading">Zoe Storyboard Playground &amp; Aesthetics Extractor</h2>
+          <p class="zs-lead zr-studio-lead">
+            Compose three-shot research storyboards under verified book and cinema grids, or extract deterministic color palettes, WCAG AA/AAA tokens, bilateral symmetry, and folio margins locally with zero uploads.
+          </p>
+        </header>
+
+        <div class="zr-studio-stage" id="zoeStudioStage" data-studio-mood="ruby-folio">
+          <div class="zr-studio-stage-bar">
+            <div class="zr-studio-stage-meta">
+              <span class="zr-mood-badge" id="zoeMoodBadge">Mood: Nocturnal Ruby Folio</span>
+              <span class="zr-privacy-badge">0 bytes uploaded &middot; 100% local browser &lt;canvas&gt;</span>
+            </div>
+            <div class="zr-studio-stage-actions">
+              <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioAudioBtn">Play Shot Chime Cue</button>
+              <a class="zs-inline-nav" href="../buy/index.html?tier=tier-zoe-atelier">Zoe Atelier ($1,999/yr+) &rarr;</a>
+            </div>
+          </div>
+
+          <div class="zr-studio-grid">
+            <!-- Pane 1: Interactive Storyboard Playground -->
+            <div class="zr-studio-panel zr-storyboard-panel">
+              <div class="zr-panel-head">
+                <h3>Interactive Storyboard Playground</h3>
+                <span class="zr-panel-tag" id="zoeActiveShotBadge">Shot 01 of 03</span>
+              </div>
+
+              <div class="zr-control-group">
+                <h4 class="zr-group-title">Style Ingredients</h4>
+                <div class="zr-pill-row" id="zoeStudioIngredients" role="tablist" aria-label="Select Style Ingredient preset">
+                  <button type="button" role="tab" class="zr-cap-btn is-active" data-ingredient="ruby-folio" aria-selected="true">Nocturnal Ruby Folio</button>
+                  <button type="button" role="tab" class="zr-cap-btn" data-ingredient="botanical-vellum" aria-selected="false">Daylight Botanical Vellum</button>
+                  <button type="button" role="tab" class="zr-cap-btn" data-ingredient="gem-teal" aria-selected="false">GEM Teal Spatial</button>
+                  <button type="button" role="tab" class="zr-cap-btn" data-ingredient="gold-atelier" aria-selected="false">Sovereign Gold Atelier</button>
+                  <button type="button" role="tab" class="zr-cap-btn" id="zoeIngredientExtractedBtn" data-ingredient="extracted-card" aria-selected="false" disabled>Extracted Card</button>
+                </div>
+              </div>
+
+              <div class="zr-control-group" id="zoeStudioFraming">
+                <h4 class="zr-group-title">Camera &amp; Book Framing</h4>
+                <div class="zr-framing-rows">
+                  <div class="zr-pill-row" id="zoeFramingTabs" role="tablist" aria-label="Camera and book framing preset">
+                    <button type="button" role="tab" class="zr-cap-btn is-active" data-framing="folio-spread" aria-selected="true">Folio Spread (2-Page)</button>
+                    <button type="button" role="tab" class="zr-cap-btn" data-framing="cinema-16x9" aria-selected="false">16:9 Cinema Frame</button>
+                    <button type="button" role="tab" class="zr-cap-btn" data-framing="archival-4x3" aria-selected="false">4:3 Archival Plate</button>
+                    <button type="button" role="tab" class="zr-cap-btn" data-framing="crest-1x1" aria-selected="false">1:1 Crest</button>
+                  </div>
+                  <div class="zr-framing-subrow">
+                    <div class="zr-pill-row" id="zoeMarginTabs" role="tablist" aria-label="Book margin ratio">
+                      <button type="button" role="tab" class="zr-cap-btn" data-margin="narrow" aria-selected="false">Narrow</button>
+                      <button type="button" role="tab" class="zr-cap-btn is-active" data-margin="classic" aria-selected="true">Classic Book</button>
+                      <button type="button" role="tab" class="zr-cap-btn" data-margin="museum" aria-selected="false">Museum Wide</button>
+                    </div>
+                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeGemOverlayToggle" aria-pressed="true">GEM Grid Overlay: On</button>
+                  </div>
+                </div>
+                <p class="zr-gem-readout" id="zoeGemCoordsReadout">gem state -&gt; gem begin -&gt; gem emit | spread(760x440) | margins(0.11, 0.13, 0.10, 0.12)</p>
+              </div>
+
+              <div class="zr-canvas-frame-wrap">
+                <canvas id="zoeStoryboardCanvas" width="760" height="440" aria-label="Live storyboard composition canvas"></canvas>
+              </div>
+
+              <div class="zr-control-group">
+                <div class="zr-timeline-head">
+                  <h4 class="zr-group-title">3-Shot Continuity Timeline</h4>
+                  <div class="zr-timeline-controls">
+                    <label class="zr-lock-label" for="zoePaletteLockToggle">
+                      <input type="checkbox" id="zoePaletteLockToggle" checked>
+                      <span>Lock Palette Across Shots</span>
+                    </label>
+                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioPlayBtn">Play Sequence</button>
+                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioNextBtn">Next Shot</button>
+                  </div>
+                </div>
+
+                <div class="zr-timeline-strip" id="zoeStudioTimeline" role="tablist" aria-label="Three-shot continuity timeline"></div>
+
+                <div class="zr-shot-editor">
+                  <div class="zr-editor-field">
+                    <label for="zoeShotTitleInput">Shot Title</label>
+                    <input type="text" id="zoeShotTitleInput" class="zr-studio-input" maxlength="64" autocomplete="off">
+                  </div>
+                  <div class="zr-editor-field">
+                    <label for="zoeShotMotifSelect">Focal Motif</label>
+                    <select id="zoeShotMotifSelect" class="zr-studio-select">
+                      <option value="portrait-plate">Portrait Plate</option>
+                      <option value="gem-crest">GEM Vector Crest</option>
+                      <option value="folio-spread">Folio Spread</option>
+                    </select>
+                  </div>
+                  <div class="zr-editor-field zr-editor-wide">
+                    <label for="zoeShotCaptionInput">Shot Caption / Research Beat</label>
+                    <input type="text" id="zoeShotCaptionInput" class="zr-studio-input" maxlength="140" autocomplete="off">
+                  </div>
+                </div>
+              </div>
+
+              <div class="zr-control-group zr-director-box" id="zoeDirectorReview" aria-live="polite">
+                <div class="zr-director-head">
+                  <h4 class="zr-group-title">Zoe Creative Director Review</h4>
+                  <span class="zr-director-score" id="zoeDirectorScore">Director Score: 92 / 100</span>
+                </div>
+                <p class="zr-director-summary" id="zoeDirectorSummary">Evaluating active style card, framing margins, and shot clarity across five Zoe CRI design laws.</p>
+
+                <div class="zr-director-stage-bar">
+                  <div class="zr-editor-field">
+                    <label for="zoeDirectorGoalInput">Part 1 &middot; Goals &amp; Metrics</label>
+                    <input type="text" id="zoeDirectorGoalInput" class="zr-studio-input" maxlength="80" autocomplete="off" value="Clear folio composition &amp; legible hierarchy">
+                  </div>
+                  <div class="zr-editor-field">
+                    <span class="zr-stage-field-label">Critique Stage</span>
+                    <div class="zr-pill-row" id="zoeDirectorStageTabs" role="tablist" aria-label="Critique stage fidelity">
+                      <button type="button" role="tab" class="zr-cap-btn" data-dir-stage="concept" aria-selected="false">concept</button>
+                      <button type="button" role="tab" class="zr-cap-btn is-active" data-dir-stage="draft" aria-selected="true">draft</button>
+                      <button type="button" role="tab" class="zr-cap-btn" data-dir-stage="polish" aria-selected="false">polish</button>
+                    </div>
+                  </div>
+                  <div class="zr-editor-field">
+                    <label for="zoeDirectorAudienceInput">Audience &amp; Friction</label>
+                    <input type="text" id="zoeDirectorAudienceInput" class="zr-studio-input" maxlength="80" autocomplete="off" value="Research reviewers scanning multi-shot evidence">
+                  </div>
+                  <div class="zr-editor-field">
+                    <label for="zoeDirectorConstraintsInput">Constraints &amp; Scope</label>
+                    <input type="text" id="zoeDirectorConstraintsInput" class="zr-studio-input" maxlength="80" autocomplete="off" value="Strict CSP, 58ch-68ch measure, Nocturnal/Vellum AA">
+                  </div>
+                  <div class="zr-editor-field">
+                    <span class="zr-stage-field-label">Density Dial</span>
+                    <div class="zr-pill-row" id="zoeDensityTabs" role="tablist" aria-label="Copy density mode">
+                      <button type="button" role="tab" class="zr-cap-btn is-active" data-density="luxury" aria-selected="true">luxury</button>
+                      <button type="button" role="tab" class="zr-cap-btn" data-density="editorial" aria-selected="false">editorial</button>
+                      <button type="button" role="tab" class="zr-cap-btn" data-density="utility" aria-selected="false">utility</button>
+                    </div>
+                  </div>
+                  <div class="zr-editor-field">
+                    <label for="zoeSectionTypeSelect">Section Type</label>
+                    <select id="zoeSectionTypeSelect" class="zr-studio-select">
+                      <option value="screen" selected>screen</option>
+                      <option value="hero">hero</option>
+                      <option value="story">story</option>
+                      <option value="features">features</option>
+                      <option value="pricing">pricing</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="zr-budget-bar" id="zoeDirectorBudgetReadout"></div>
+
+                <div class="zr-director-critique" id="zoeDirectorCritique" aria-label="Part 2 What Why How Critique"></div>
+
+                <div class="zr-director-triage" id="zoeDirectorTriage" aria-label="Part 3 Three-Column Triage Matrix"></div>
+
+                <div class="zr-director-laws" id="zoeDirectorLaws"></div>
+
+                <div class="zr-director-decision" id="zoeDirectorDecisionLog"></div>
+              </div>
+
+              <div class="zr-control-group">
+                <div class="zr-export-head">
+                  <h4 class="zr-group-title">Style Ingredient Card (JSON + CSS)</h4>
+                  <div class="zr-export-actions">
+                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioExportJsonBtn">Download JSON Card</button>
+                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioDownloadCssBtn">Download CSS Tokens</button>
+                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioDownloadMdBtn">Download Critique Markdown</button>
+                  </div>
+                </div>
+                <pre class="zr-code-well zr-card-pre" id="zoeStudioCardOut" aria-live="polite"></pre>
+              </div>
+            </div>
+
+            <!-- Pane 2: 100% Client-Side <canvas> Aesthetics Extractor -->
+            <aside class="zr-studio-panel zr-extractor-panel" id="zoeAestheticsExtractor" aria-labelledby="zoeExtractorHeading">
+              <div class="zr-panel-head">
+                <h3 id="zoeExtractorHeading">Local Aesthetics Extractor</h3>
+                <span class="zr-panel-tag" id="zoeExtractorSourceTag">zoe-portrait</span>
+              </div>
+              <p class="zr-extractor-note">
+                Sample any built-in study plate or drop a local PNG, JPEG, WEBP, or GIF image. Pixel clustering, WCAG contrast math, symmetry, and margins execute strictly inside your browser.
+              </p>
+
+              <div class="zr-control-group">
+                <h4 class="zr-group-title">Built-in Study Plates &amp; Local Image</h4>
+                <div class="zr-plate-grid" id="zoePlatePicker" role="tablist" aria-label="Built-in study plates">
+                  <button type="button" role="tab" class="zr-plate-btn is-active" data-plate="zoe-portrait" aria-selected="true">
+                    <img class="zr-plate-thumb" src="../assets/zoe-official-portrait.jpg" width="45" height="80" alt="Zoe Official Portrait study plate">
+                    <span class="zr-plate-meta">
+                      <strong>Zoe Official Portrait</strong>
+                      <span>Embedded raster buffer</span>
+                    </span>
+                  </button>
+                  <button type="button" role="tab" class="zr-plate-btn" data-plate="gem-crest" aria-selected="false">
+                    <span class="zr-plate-badge">GEM</span>
+                    <span class="zr-plate-meta">
+                      <strong>GEM Spatial Crest</strong>
+                      <span>Canvas 2D vector plate</span>
+                    </span>
+                  </button>
+                  <button type="button" role="tab" class="zr-plate-btn" data-plate="ruby-sprout" aria-selected="false">
+                    <span class="zr-plate-badge">RUBY</span>
+                    <span class="zr-plate-meta">
+                      <strong>Ruby-Sprout Atelier Emblem</strong>
+                      <span>Canvas 2D vector plate</span>
+                    </span>
+                  </button>
+                  <button type="button" role="tab" class="zr-plate-btn" data-plate="folio-spread" aria-selected="false">
+                    <span class="zr-plate-badge">FOLIO</span>
+                    <span class="zr-plate-meta">
+                      <strong>Illuminated Folio Study</strong>
+                      <span>Canvas 2D vector plate</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="zr-dropzone" id="zoeImageDropZone" tabindex="0" role="button" aria-label="Drop a local image file or choose from disk">
+                  <input type="file" id="zoeImageFileInput" class="zr-file-input" accept="image/png,image/jpeg,image/webp,image/gif">
+                  <span class="zr-dropzone-title">Drop local image or click to sample</span>
+                  <span class="zr-dropzone-sub">FileReader data URL &middot; zero network upload</span>
+                </div>
+                <p class="zr-extractor-status" id="zoeExtractorStatus" aria-live="polite">Deterministic plate buffer ready.</p>
+              </div>
+
+              <div class="zr-extractor-preview-wrap">
+                <canvas id="zoeExtractorCanvas" width="320" height="240" aria-label="Aesthetics extractor sampled frame"></canvas>
+              </div>
+
+              <div class="zr-control-group">
+                <h4 class="zr-group-title">Extracted Palette &amp; WCAG Contrast</h4>
+                <div class="zr-swatch-list" id="zoeExtractedSwatches" aria-live="polite"></div>
+              </div>
+
+              <div class="zr-control-group">
+                <h4 class="zr-group-title">Symmetry, Margins &amp; Rhythm</h4>
+                <div class="zr-metrics-grid" id="zoeExtractedMetrics" aria-live="polite"></div>
+              </div>
+
+              <div class="zr-apply-row">
+                <button type="button" class="zs-btn zs-btn-primary zs-btn-compact" id="zoeApplyExtractedBtn">Apply Extracted Palette to Storyboard</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Visible Constitutional Invariants Strip -->
     <section class="zs-section zr-invariants-sec" aria-labelledby="zoeInvariantsHeading">
       <div class="zs-shell">
@@ -190,8 +439,8 @@
             <span class="zs-inv-pill">l5_agi_qualified=False</span>
           </div>
           <div class="zr-inv-links">
-            <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../values/index.html">Read Full Constitution &amp; No Deception Pledge</a>
-            <a class="zs-btn zs-btn-quiet zs-btn-compact" href="../buy/index.html">Configure Zoe &amp; Ablation Licensing</a>
+            <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?tier=tier-zoe-atelier">Configure Zoe &amp; Ablation Licensing</a>
+            <a class="zs-btn zs-btn-quiet zs-btn-compact" href="../values/index.html">Read Full Constitution &amp; No Deception Pledge</a>
           </div>
         </div>
       </div>
@@ -235,5 +484,6 @@
   <script src="../chrome.js?v=zoe61" defer></script>
   <script src="../split-system.js?v=zoe61" defer></script>
   <script src="./zoe-room.js?v=zoe61" defer></script>
+  <script src="./zoe-studio-playground.js?v=zoe61" defer></script>
 </body>
 </html>

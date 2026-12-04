@@ -11,7 +11,7 @@
     "tier-ablation-home": {
       id: "tier-ablation-home",
       name: "Ablation Home",
-      priceUsd: 365,
+      priceUsd: 2499,
       nonCommercial: true,
       seatsLocked: 1,
       eligibleAddons: false
@@ -19,7 +19,7 @@
     "tier-ablation-essential": {
       id: "tier-ablation-essential",
       name: "Ablation Essential",
-      priceUsd: 1099,
+      priceUsd: 6999,
       nonCommercial: false,
       seatsLocked: null,
       eligibleAddons: false
@@ -27,7 +27,7 @@
     "tier-ablation-expert": {
       id: "tier-ablation-expert",
       name: "Ablation Expert",
-      priceUsd: 4999,
+      priceUsd: 19999,
       nonCommercial: false,
       seatsLocked: null,
       eligibleAddons: true
@@ -35,7 +35,7 @@
     "tier-ablation-ultimate": {
       id: "tier-ablation-ultimate",
       name: "Ablation Ultimate",
-      priceUsd: 8599,
+      priceUsd: 39999,
       nonCommercial: false,
       seatsLocked: null,
       eligibleAddons: true
@@ -43,10 +43,10 @@
   };
 
   var ZOE_TIERS = {
-    "tier-zoe-core": {
-      id: "tier-zoe-core",
-      name: "Zoe Core (Personal)",
-      priceUsd: 0,
+    "tier-zoe-atelier": {
+      id: "tier-zoe-atelier",
+      name: "Zoe Atelier",
+      priceUsd: 1999,
       nonCommercial: true,
       seatsLocked: 1,
       packSize: null
@@ -54,7 +54,7 @@
     "tier-zoe-partner-pro": {
       id: "tier-zoe-partner-pro",
       name: "Zoe Partner Pro",
-      priceUsd: 299,
+      priceUsd: 4999,
       nonCommercial: false,
       seatsLocked: null,
       packSize: null
@@ -62,7 +62,7 @@
     "tier-zoe-research-lab": {
       id: "tier-zoe-research-lab",
       name: "Zoe Research Lab",
-      priceUsd: 1499,
+      priceUsd: 19999,
       nonCommercial: false,
       seatsLocked: null,
       packSize: 5
@@ -74,7 +74,7 @@
   ALLOWED_TIER_IDS["tier-ablation-essential"] = true;
   ALLOWED_TIER_IDS["tier-ablation-expert"] = true;
   ALLOWED_TIER_IDS["tier-ablation-ultimate"] = true;
-  ALLOWED_TIER_IDS["tier-zoe-core"] = true;
+  ALLOWED_TIER_IDS["tier-zoe-atelier"] = true;
   ALLOWED_TIER_IDS["tier-zoe-partner-pro"] = true;
   ALLOWED_TIER_IDS["tier-zoe-research-lab"] = true;
 
@@ -108,7 +108,6 @@
     seats: 1,
     addonTeams: false,
     addonFloating: false,
-    addonClassroom: false,
     os: "Linux x86_64",
     profile: "GEM Workbench (Default)",
     org: "",
@@ -161,7 +160,7 @@
     } else if (Object.prototype.hasOwnProperty.call(ZOE_TIERS, rawTier)) {
       state.track = "zoe";
       state.zoeTier = rawTier;
-      if (rawTier === "tier-zoe-core") {
+      if (rawTier === "tier-zoe-atelier") {
         state.seats = 1;
       }
     }
@@ -173,8 +172,7 @@
     if (state.track === "zoe") {
       state.addonTeams = false;
       state.addonFloating = false;
-      state.addonClassroom = false;
-      if (state.zoeTier === "tier-zoe-core") {
+      if (state.zoeTier === "tier-zoe-atelier") {
         state.seats = 1;
       }
       return;
@@ -185,14 +183,6 @@
       state.seats = 1;
     }
 
-    if (state.addonClassroom) {
-      state.addonTeams = false;
-      state.addonFloating = false;
-      if (state.track === "bundle") {
-        state.zoeTier = "tier-zoe-core";
-      }
-    }
-
     if (!ab.eligibleAddons) {
       state.addonTeams = false;
       state.addonFloating = false;
@@ -201,7 +191,7 @@
     if (state.track === "bundle" && state.ablationTier === "tier-ablation-home") {
       state.seats = 1;
       if (state.zoeTier === "tier-zoe-research-lab") {
-        state.zoeTier = state.addonClassroom ? "tier-zoe-core" : "tier-zoe-partner-pro";
+        state.zoeTier = "tier-zoe-partner-pro";
       }
     }
   }
@@ -222,20 +212,13 @@
     var bundleCredit = 0;
 
     if (hasAblation) {
-      if (state.addonClassroom) {
-        ablationSubtotal = 0;
-        addonsSubtotal = 0;
-      } else {
-        ablationSubtotal = ab.seatsLocked === 1 ? ab.priceUsd : (ab.priceUsd * effectiveSeats);
-        addonsSubtotal = (state.addonTeams ? 999 : 0) + (state.addonFloating ? 2500 : 0);
-      }
+      ablationSubtotal = ab.seatsLocked === 1 ? ab.priceUsd : (ab.priceUsd * effectiveSeats);
+      addonsSubtotal = (state.addonTeams ? 4999 : 0) + (state.addonFloating ? 9999 : 0);
     }
 
     if (hasZoe) {
-      if (state.addonClassroom && state.track === "bundle") {
-        zoeSubtotal = 0;
-      } else if (zoe.id === "tier-zoe-core") {
-        zoeSubtotal = 0;
+      if (zoe.id === "tier-zoe-atelier") {
+        zoeSubtotal = zoe.priceUsd;
       } else if (zoe.id === "tier-zoe-partner-pro") {
         zoeSubtotal = zoe.priceUsd * effectiveSeats;
       } else if (zoe.id === "tier-zoe-research-lab") {
@@ -244,7 +227,7 @@
       }
     }
 
-    if (state.track === "bundle" && !state.addonClassroom && ablationSubtotal > 0 && zoeSubtotal > 0) {
+    if (state.track === "bundle" && ablationSubtotal > 0 && zoeSubtotal > 0) {
       bundleCredit = Math.round(zoeSubtotal * 0.15);
     }
 
@@ -275,9 +258,8 @@
       seats: quote.seats,
       zoe_packs: quote.hasZoe && quote.zoe.id === "tier-zoe-research-lab" ? quote.zoePacks : null,
       addons: {
-        teams_collaboration: Boolean(quote.hasAblation && state.addonTeams && !state.addonClassroom),
-        floating_seat_server: Boolean(quote.hasAblation && state.addonFloating && !state.addonClassroom),
-        classroom_academic: Boolean(quote.hasAblation && state.addonClassroom)
+        teams_collaboration: Boolean(quote.hasAblation && state.addonTeams),
+        floating_seat_server: Boolean(quote.hasAblation && state.addonFloating)
       },
       target_os: state.os,
       runtime_profile: state.profile,
@@ -335,11 +317,11 @@
     var trackHint = document.getElementById("buyTrackHint");
     if (trackHint) {
       if (state.track === "ablation") {
-        trackHint.textContent = "Configuring Ablation v3.0 + GEM workstation licensing ($365 to $8,599 / yr, or Classroom $0).";
+        trackHint.textContent = "Configuring Ablation v3.0 + GEM workstation licensing ($2,499 to $39,999 / yr).";
       } else if (state.track === "zoe") {
-        trackHint.textContent = "Configuring standalone Zoe Creative Intelligence research partner licensing ($0, $299, or $1,499 / yr per 5-seat pack).";
+        trackHint.textContent = "Configuring standalone Zoe Creative Intelligence licensing ($1,999, $4,999, or $19,999 / yr per 5-seat pack).";
       } else {
-        trackHint.textContent = "Bundle mode applies a 15% credit to paid Zoe tiers when paired with a paid Ablation edition.";
+        trackHint.textContent = "Bundle mode applies a 15% credit to Zoe tiers when paired with any Ablation edition.";
       }
     }
 
@@ -353,19 +335,15 @@
       abBtn.setAttribute("aria-checked", isAbSelected ? "true" : "false");
     }
 
-    // 3. Zoe tier buttons & bundle/classroom gating
+    // 3. Zoe tier buttons & bundle gating
     var zoeBtns = document.querySelectorAll("#buyZoeGrid [data-zoe-tier]");
     for (var z = 0; z < zoeBtns.length; z += 1) {
       var zBtn = zoeBtns[z];
       var zId = zBtn.getAttribute("data-zoe-tier");
       var isZSelected = zId === state.zoeTier;
       var zDisabled = false;
-      if (state.track === "bundle") {
-        if (state.addonClassroom && zId !== "tier-zoe-core") {
-          zDisabled = true;
-        } else if (state.ablationTier === "tier-ablation-home" && zId === "tier-zoe-research-lab") {
-          zDisabled = true;
-        }
+      if (state.track === "bundle" && state.ablationTier === "tier-ablation-home" && zId === "tier-zoe-research-lab") {
+        zDisabled = true;
       }
       zBtn.disabled = zDisabled;
       zBtn.classList.toggle("is-selected", isZSelected);
@@ -374,10 +352,10 @@
 
     var zoeRuleNote = document.getElementById("buyZoeRuleNote");
     if (zoeRuleNote) {
-      if (state.track === "bundle" && state.addonClassroom) {
-        zoeRuleNote.textContent = "Classroom Academic ($0 override) pairs exclusively with Zoe Core ($0). Uncheck Classroom Academic to select commercial Zoe tiers.";
-      } else if (state.track === "bundle" && state.ablationTier === "tier-ablation-home") {
+      if (state.track === "bundle" && state.ablationTier === "tier-ablation-home") {
         zoeRuleNote.textContent = "Ablation Home is locked to 1 non-commercial seat; Zoe Research Lab (5-seat team pack) is disabled in Home bundle mode.";
+      } else if (state.track === "bundle" && state.zoeTier === "tier-zoe-atelier" && quote.seats > 1) {
+        zoeRuleNote.textContent = "Zoe Atelier covers 1 private seat ($1,999 flat with 15% bundle credit) alongside your multi-seat Ablation deployment.";
       } else {
         zoeRuleNote.textContent = "";
       }
@@ -387,15 +365,15 @@
     var seatsInput = document.getElementById("buySeatsInput");
     var seatsHelp = document.getElementById("buySeatsHelp");
     var seatsLocked = (quote.hasAblation && state.ablationTier === "tier-ablation-home") ||
-      (state.track === "zoe" && state.zoeTier === "tier-zoe-core");
+      (state.track === "zoe" && state.zoeTier === "tier-zoe-atelier");
     if (seatsInput) {
       seatsInput.value = String(quote.seats);
       seatsInput.disabled = seatsLocked;
     }
     if (seatsHelp) {
       if (seatsLocked) {
-        seatsHelp.textContent = "Locked to 1 non-commercial seat for selected edition.";
-      } else if (quote.hasZoe && quote.zoe.id === "tier-zoe-research-lab" && !(quote.hasAblation && state.addonClassroom)) {
+        seatsHelp.textContent = "Locked to 1 private / non-commercial seat for selected edition.";
+      } else if (quote.hasZoe && quote.zoe.id === "tier-zoe-research-lab") {
         var packWord = quote.zoePacks === 1 ? "pack" : "packs";
         seatsHelp.textContent = quote.seats + (quote.seats === 1 ? " seat" : " seats") + " -> " + quote.zoePacks + " " + packWord + " (up to " + (quote.zoePacks * 5) + " seats).";
       } else {
@@ -406,9 +384,8 @@
     // 5. Add-on checkboxes
     var teamsEl = document.getElementById("buyAddonTeams");
     var floatEl = document.getElementById("buyAddonFloating");
-    var classEl = document.getElementById("buyAddonClassroom");
 
-    var addonsEligible = quote.hasAblation && !state.addonClassroom && Boolean(quote.ablation.eligibleAddons);
+    var addonsEligible = quote.hasAblation && Boolean(quote.ablation.eligibleAddons);
     if (teamsEl) {
       teamsEl.checked = state.addonTeams;
       teamsEl.disabled = !addonsEligible;
@@ -423,13 +400,6 @@
         floatEl.parentElement.classList.toggle("is-disabled", !addonsEligible);
       }
     }
-    if (classEl) {
-      classEl.checked = state.addonClassroom;
-      classEl.disabled = !quote.hasAblation;
-      if (classEl.parentElement) {
-        classEl.parentElement.classList.toggle("is-disabled", !quote.hasAblation);
-      }
-    }
 
     // 6. Summary list & Total
     var summaryList = document.getElementById("buySummaryList");
@@ -437,21 +407,21 @@
       summaryList.textContent = "";
       addSummaryRow(summaryList, "Licensing Track", state.track === "ablation" ? "Ablation + GEM" : (state.track === "zoe" ? "Standalone Zoe" : "Ablation + Zoe Bundle"));
       if (quote.hasAblation) {
-        var abLabel = quote.ablation.name + (state.addonClassroom ? " (Classroom Academic $0)" : " (" + quote.seats + (quote.seats === 1 ? " seat" : " seats") + ")");
+        var abLabel = quote.ablation.name + " (" + quote.seats + (quote.seats === 1 ? " seat" : " seats") + ")";
         addSummaryRow(summaryList, abLabel, formatUsd(quote.ablationSubtotal) + " / yr");
-        if (state.addonTeams && !state.addonClassroom) {
-          addSummaryRow(summaryList, "Teams Collaboration (flat add-on)", "+$999 / yr");
+        if (state.addonTeams) {
+          addSummaryRow(summaryList, "Teams Collaboration (flat add-on)", "+$4,999 / yr");
         }
-        if (state.addonFloating && !state.addonClassroom) {
-          addSummaryRow(summaryList, "Floating Seat Server (flat add-on)", "+$2,500 / yr");
+        if (state.addonFloating) {
+          addSummaryRow(summaryList, "Floating Seat Server (flat add-on)", "+$9,999 / yr");
         }
       }
       if (quote.hasZoe) {
         var zLabel = quote.zoe.name;
-        if (quote.zoe.id === "tier-zoe-research-lab" && !(quote.hasAblation && state.addonClassroom)) {
+        if (quote.zoe.id === "tier-zoe-research-lab") {
           var pWord = quote.zoePacks === 1 ? "pack" : "packs";
           zLabel += " (" + quote.zoePacks + " " + pWord + ", up to " + (quote.zoePacks * 5) + " seats)";
-        } else if (quote.zoe.id === "tier-zoe-partner-pro" && !(quote.hasAblation && state.addonClassroom)) {
+        } else if (quote.zoe.id === "tier-zoe-partner-pro") {
           zLabel += " (" + quote.seats + (quote.seats === 1 ? " seat" : " seats") + ")";
         } else {
           zLabel += " (1 seat)";
@@ -684,14 +654,6 @@
     if (floatEl) {
       floatEl.addEventListener("change", function () {
         state.addonFloating = Boolean(floatEl.checked);
-        renderUI();
-      });
-    }
-
-    var classEl = document.getElementById("buyAddonClassroom");
-    if (classEl) {
-      classEl.addEventListener("change", function () {
-        state.addonClassroom = Boolean(classEl.checked);
         renderUI();
       });
     }

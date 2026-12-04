@@ -51,8 +51,9 @@
 
 .val-covenant-note {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.9rem;
-  line-height: 1.58;
+  line-height: 1.6;
   color: var(--zs-ink-soft);
 }
 
@@ -172,6 +173,7 @@ body[data-theme="vellum"] .val-firewall-eq {
 
 .val-firewall-why {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.62;
   color: var(--zs-ink);
@@ -355,6 +357,7 @@ body[data-theme="vellum"] .val-stage-card.is-highlighted {
 
 .val-inspector-body {
   margin: 0;
+  max-width: 66ch;
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -460,7 +463,9 @@ body[data-theme="vellum"] .val-stage-card.is-highlighted {
 }
 
 .val-article-summary {
+  max-width: 64ch;
   font-size: 0.92rem;
+  line-height: 1.58;
   color: var(--zs-ink);
 }
 
@@ -478,6 +483,7 @@ body[data-theme="vellum"] .val-stage-card.is-highlighted {
   padding-left: 20px;
   display: grid;
   gap: 8px;
+  max-width: 64ch;
   font-size: 0.88rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);

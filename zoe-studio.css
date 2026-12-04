@@ -169,6 +169,7 @@ body.zs-page-body h4,
 
 .zs-card p {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.62;
   color: var(--zs-ink-soft);
@@ -284,6 +285,11 @@ body[data-theme="vellum"] .zs-btn-quiet:hover {
   padding: 7px 14px;
   font-size: 0.83rem;
   border-radius: 7px;
+}
+
+.zs-btn-primary.zs-btn-compact {
+  min-height: 44px;
+  padding: 9px 16px;
 }
 
 .zs-inline-nav {
@@ -792,7 +798,7 @@ body[data-theme="vellum"] .zs-chip.is-active {
 
 .zs-editions-grid .tier-cadence {
   font-size: 0.8rem;
-  line-height: 1.48;
+  line-height: 1.52;
   color: var(--zs-ink-muted);
   padding-bottom: 10px;
   border-bottom: 1px solid var(--zs-rule);

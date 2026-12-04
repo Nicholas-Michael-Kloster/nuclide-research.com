@@ -97,6 +97,7 @@ body[data-theme="vellum"] .buy-notice-badge {
 
 .buy-notice-banner p {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink);
@@ -264,8 +265,38 @@ body[data-theme="vellum"] .buy-tier-card.is-selected {
 }
 
 .buy-tier-desc {
+  max-width: 60ch;
   font-size: 0.83rem;
-  line-height: 1.52;
+  line-height: 1.55;
+  color: var(--zs-ink-soft);
+}
+
+.buy-specs-details {
+  border-radius: 10px;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-bg-elev);
+  padding: 10px 14px;
+}
+
+.buy-specs-details summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-family: var(--zs-mono);
+  font-size: 0.78rem;
+  font-weight: 620;
+  color: var(--zs-ink);
+}
+
+.buy-specs-list {
+  margin: 6px 0 4px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  max-width: 64ch;
+  font-size: 0.82rem;
+  line-height: 1.55;
   color: var(--zs-ink-soft);
 }
 
@@ -402,8 +433,9 @@ body[data-theme="vellum"] .buy-select {
 }
 
 .buy-addon-copy small {
+  max-width: 64ch;
   font-size: 0.8rem;
-  line-height: 1.48;
+  line-height: 1.52;
   color: var(--zs-ink-soft);
 }
 
@@ -639,7 +671,9 @@ body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
 
 .buy-static-verify-card p {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.88rem;
+  line-height: 1.58;
   color: var(--zs-ink-soft);
 }
 

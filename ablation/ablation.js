@@ -68,10 +68,10 @@
         "id": "tier-ablation-home",
         "badge": "INDIVIDUAL · NON-COMMERCIAL",
         "name": "Ablation Home",
-        "tagline": "Personal non-commercial workstation license for independent researchers and CTFs.",
-        "price": "$365 / yr",
-        "price_usd": 365,
-        "access": "$365 / yr",
+        "tagline": "Private non-commercial workstation license for independent binary verification.",
+        "price": "$2,499 / yr",
+        "price_usd": 2499,
+        "access": "$2,499 / yr",
         "billing": "Annual named-computer license · Non-commercial individual research",
         "unit": "per year",
         "cadence": "Named individual workstation (1 seat locked) · Linux, Windows & macOS GEM Workbench",
@@ -80,13 +80,13 @@
         "seats_locked": 1,
         "details_label": "Included in Ablation Home",
         "features": [
-          "37+ ISA disassemblers plus core desktop & mobile lifters (x86-32/64, ARM32/64, MIPS, PowerPC, RISC-V, Android DEX)",
-          "Unified Ablation + GEM desktop workbench (gem state -> gem begin -> gem emit) & CLI",
-          "Local offline ZoeSafetyNet (deterministic runtime + Gear-1 fallback) with [UNTRUSTED_BINARY_CONTEXT] fencing",
-          "Live Alt+M AST-validated Custom Module Builder for personal research"
+          "37+ ISA disassemblers plus core desktop & mobile lifters",
+          "Unified Ablation + GEM workbench (gem state/begin/emit) & CLI",
+          "Local offline ZoeSafetyNet with [UNTRUSTED_BINARY_CONTEXT] binary fencing",
+          "Live Alt+M AST-validated Custom Module Builder"
         ],
-        "cta_label": "Configure Ablation Home ($365)",
-        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Home%20License%20(%24365%2Fyr)",
+        "cta_label": "Configure Ablation Home ($2,499)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Home%20License%20(%242%2C499%2Fyr)",
         "buy_path": "buy/index.html?tier=tier-ablation-home"
       },
       {
@@ -94,9 +94,9 @@
         "badge": "COMMERCIAL · NAMED SEAT",
         "name": "Ablation Essential",
         "tagline": "Commercial workstation license with 2 local decompiler & taint packs.",
-        "price": "$1,099 / yr",
-        "price_usd": 1099,
-        "access": "$1,099 / yr",
+        "price": "$6,999 / yr",
+        "price_usd": 6999,
+        "access": "$6,999 / yr",
         "billing": "Annual named-user commercial license · 2 architecture-family lifter packs",
         "unit": "per seat / yr",
         "cadence": "Named commercial workstation · Includes 2 local decompiler & taint packs",
@@ -104,13 +104,13 @@
         "non_commercial": false,
         "details_label": "Included in Ablation Essential",
         "features": [
-          "Commercial use across 37+ ISA disassemblers plus 2 local decompiler & taint families",
-          "Shared 300-DPI GEM Visual Workbench & Unified Memory Architecture across Linux, Windows & macOS",
-          "Provider-agnostic external model routing behind ZoeSafetyNet outbound DLP & SHA-384 Merkle receipts",
-          "Interactive SARIF 2.1.0, YARA rule generation & WCAG AA/AAA CLI (--accessible)"
+          "Commercial 37+ ISA disassemblers plus 2 decompiler packs",
+          "Shared 300-DPI GEM Visual Workbench across three OSes",
+          "BYO endpoint routing behind DLP & SHA-384 receipts",
+          "SARIF 2.1.0, YARA generation & WCAG --accessible CLI"
         ],
-        "cta_label": "Configure Essential ($1,099)",
-        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Essential%20License%20(%241%2C099%2Fyr)",
+        "cta_label": "Configure Essential ($6,999)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Essential%20License%20(%246%2C999%2Fyr)",
         "buy_path": "buy/index.html?tier=tier-ablation-essential"
       },
       {
@@ -118,23 +118,23 @@
         "badge": "MOST POPULAR · AIR-GAPPED PRO",
         "name": "Ablation Expert",
         "tagline": "Air-gapped commercial workstation with 6 local decompiler, ECU & Z3 taint packs.",
-        "price": "$4,999 / yr",
-        "price_usd": 4999,
-        "access": "$4,999 / yr",
+        "price": "$19,999 / yr",
+        "price_usd": 19999,
+        "access": "$19,999 / yr",
         "billing": "Annual commercial local workstation · 6 local architecture & ECU packs",
         "unit": "per seat / yr",
-        "cadence": "100% local air-gapped execution · Eligible for Teams (+$999/yr) & Floating (+$2,500/yr)",
+        "cadence": "100% local air-gapped execution · Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
         "highlight": true,
         "non_commercial": false,
         "details_label": "Included in Ablation Expert",
         "features": [
-          "6 local decompiler & interprocedural Z3 taint packs (including LoongArch64, TriCore, C166, RH850, DEX/JNI & ArkTS)",
-          "CellGemma CRT/libc boilerplate subtraction & Edmonds-Karp CFG min-cut (ablation super-re)",
-          "Automotive XDF/A2L calibration, CAN DBC & UDS 0x27 seed-entropy auditing (ISO 26262 TCL3)",
-          "FORGE two-pass AST Custom Module Builder (ablation module create) with SHA-256 module pinning"
+          "6 local decompiler & interprocedural Z3 taint packs",
+          "CellGemma boilerplate subtraction & Edmonds-Karp CFG min-cut",
+          "Automotive XDF/A2L, CAN DBC & ISO 26262 TCL3",
+          "FORGE two-pass AST modules with SHA-256 registry pinning"
         ],
-        "cta_label": "Configure Expert ($4,999)",
-        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Expert%20License%20(%244%2C999%2Fyr)",
+        "cta_label": "Configure Expert ($19,999)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Expert%20License%20(%2419%2C999%2Fyr)",
         "buy_path": "buy/index.html?tier=tier-ablation-expert"
       },
       {
@@ -142,23 +142,23 @@
         "badge": "ALL 37+ ISAS & FLEET CI/CD",
         "name": "Ablation Ultimate",
         "tagline": "All 37+ local ISA lifters unlocked plus unrestricted Headless SARIF CI/CD automation.",
-        "price": "$8,599 / yr",
-        "price_usd": 8599,
-        "access": "$8,599 / yr",
-        "billing": "Annual unrestricted commercial license · Eligible for Teams (+$999/yr) & Floating (+$2,500/yr)",
+        "price": "$39,999 / yr",
+        "price_usd": 39999,
+        "access": "$39,999 / yr",
+        "billing": "Annual unrestricted commercial license · Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
         "unit": "per seat / yr",
         "cadence": "All 37+ local ISAs unlocked · HeadlessEngine CI/CD · Teams & Floating eligible",
         "highlight": false,
         "non_commercial": false,
         "details_label": "Included in Ablation Ultimate",
         "features": [
-          "All 37+ local ISA lifters unlocked (PA-RISC, Alpha, S/390, SPARC, MicroBlaze/Versal, BEAM, Go, TIMI SAVF)",
-          "Unrestricted ablation headless batch CLI & HeadlessEngine Python API for CI/CD fleets",
-          "Full NIST SP 800-218 SSDF, CISA Secure by Design, MIL-HDBK-115C & CycloneDX SBOM compliance suite",
-          "Eligible for Teams Collaboration (+$999/yr) and Floating Seat Server (+$2,500/yr) add-ons"
+          "All 37+ local ISA lifters unlocked across architectures",
+          "Unrestricted HeadlessEngine Python API & CI/CD batch CLI",
+          "NIST SP 800-218 SSDF, MIL-HDBK-115C & CycloneDX SBOM",
+          "Teams (+$4,999/yr) & Floating Server (+$9,999/yr) eligible"
         ],
-        "cta_label": "Configure Ultimate ($8,599)",
-        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Ultimate%20License%20(%248%2C599%2Fyr)",
+        "cta_label": "Configure Ultimate ($39,999)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Ultimate%20License%20(%2439%2C999%2Fyr)",
         "buy_path": "buy/index.html?tier=tier-ablation-ultimate"
       }
     ]
@@ -572,7 +572,7 @@
     var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
     card.appendChild(el("span", { className: "tier-badge" }, t.badge));
     card.appendChild(el("h3", null, t.name));
-    card.appendChild(el("div", { className: "tier-price" }, t.price || t.access || "$1,099 - $8,599 / yr"));
+    card.appendChild(el("div", { className: "tier-price" }, t.price || t.access || "$2,499 - $39,999 / yr"));
     card.appendChild(el("p", { className: "tier-cadence" }, t.cadence));
     if (t.tagline || t.summary) { card.appendChild(el("p", { className: "tier-cadence" }, t.tagline || t.summary)); }
     var details = el("details", { className: "tier-details", open: "" });
@@ -582,7 +582,7 @@
     details.appendChild(ul);
     card.appendChild(details);
     var href = resolveFromSubdir(t.buy_path || t.cta_href || "buy/index.html");
-    var btnClass = t.highlight ? "zs-btn zs-btn-primary" : "zs-btn zs-btn-ghost";
+    var btnClass = "zs-btn zs-btn-ghost";
     card.appendChild(el("a", linkAttrs(btnClass, href), t.cta_label));
     return card;
   }
@@ -954,7 +954,7 @@
         checks: [
           "Zero display-server dependencies: runs cleanly in air-gapped Linux build containers and fleets.",
           "Emits deterministic SARIF 2.1.0, CycloneDX SBOMs, YARA signatures, and 96-hex SHA-384 Merkle receipts.",
-          "All 37+ ISA lifters, Z3 PathSolver, and HeadlessEngine Python API unlocked in Ablation Ultimate ($8,599/yr) for CI/CD fleets.",
+          "All 37+ ISA lifters, Z3 PathSolver, and HeadlessEngine Python API unlocked in Ablation Ultimate ($39,999/yr) for CI/CD fleets.",
           "WCAG screen-reader terminal output supported via --accessible --no-color."
         ]
       }
@@ -972,7 +972,7 @@
           "Self-contained Windows x64 Tcl/Tk + VDI desktop workbench with Ruby-sprout GEM menu.",
           "Deep Windows PE/COFF/SEH, C++ vtable, COM/RPC/ETW, and kernel IOCTL taint analysis built in.",
           "Hostile binary strings isolated inside [UNTRUSTED_BINARY_CONTEXT] with shell=False subprocess policy.",
-          "Licensed across Home ($365/yr), Essential ($1,099/yr), Expert ($4,999/yr), and Ultimate ($8,599/yr)."
+          "Licensed across Home ($2,499/yr), Essential ($6,999/yr), Expert ($19,999/yr), and Ultimate ($39,999/yr)."
         ]
       },
       cli: {
@@ -1004,7 +1004,7 @@
           "Builds and verifies native macOS GEM.app bundle wired directly to the Ablation v3.0 engine.",
           "Retina vector VDI rendering for CFG dominators, Edmonds-Karp min-cuts, and cross-layer APK/JNI.",
           "Includes Ruby-diamond-with-sprout menu: a11y Optimization, Zoe Safety Net, and Alt+M Module Builder.",
-          "Available in Named Workstation, Teams (+$999/yr), and Floating (+$2,500/yr) commercial licenses."
+          "Available in Named Workstation, Teams (+$4,999/yr), and Floating (+$9,999/yr) commercial licenses."
         ]
       },
       cli: {

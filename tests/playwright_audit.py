@@ -9,8 +9,10 @@ import http.server
 import json
 import re
 import socketserver
+import struct
 import sys
 import threading
+import zlib
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -413,6 +415,291 @@ def apply_theme(page, theme: str) -> None:
     page.wait_for_timeout(280)
 
 
+def _make_test_png_bytes() -> bytes:
+    """Create a tiny valid 8x8 RGB PNG in memory for local <canvas> extractor testing."""
+    width, height = 8, 8
+    rows = []
+    for y in range(height):
+        row = bytearray([0])
+        for x in range(width):
+            r = 225 if (x + y) % 2 == 0 else 20
+            g = 29 if (x + y) % 2 == 0 else 184
+            b = 72 if (x + y) % 2 == 0 else 166
+            row.extend((r, g, b))
+        rows.append(bytes(row))
+    raw = b"".join(rows)
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    idat = zlib.compress(raw)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
+
+
+def check_ux_craft_and_rule_of_one(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Verify Rule-of-One CTA hierarchy, >=44px primary touch targets, 1.5-1.7 line-height, and <=75ch prose measure."""
+    res = page.evaluate(
+        """(routeName) => {
+            const badButtons = [];
+            for (const btn of document.querySelectorAll('.zs-btn-primary')) {
+                const st = getComputedStyle(btn);
+                if (st.display === 'none' || st.visibility === 'hidden') continue;
+                const rect = btn.getBoundingClientRect();
+                if (rect.width <= 0 || rect.height <= 0) continue;
+                if (rect.height < 43.5) {
+                    badButtons.push({ text: (btn.innerText || '').trim().slice(0, 32), h: Number(rect.height.toFixed(1)) });
+                }
+            }
+
+            const ruleViolations = [];
+            const sections = [...document.querySelectorAll('main > section, main > header')];
+            for (const sec of sections) {
+                if (routeName === 'index.html' && sec.id === 'top') {
+                    const doors = [...sec.querySelectorAll('.home-folio-page')];
+                    doors.forEach((door, idx) => {
+                        const cnt = [...door.querySelectorAll('.zs-btn-primary')].filter((b) => {
+                            const st = getComputedStyle(b);
+                            return st.display !== 'none' && st.visibility !== 'hidden' && !b.closest('[hidden]');
+                        }).length;
+                        if (cnt > 1) {
+                            ruleViolations.push(`index#top door[${idx}] has ${cnt} .zs-btn-primary`);
+                        }
+                    });
+                    const outsideDoors = [...sec.querySelectorAll('.zs-btn-primary')].filter((b) => !b.closest('#entry-hub')).length;
+                    if (outsideDoors > 1) {
+                        ruleViolations.push(`index#top outside #entry-hub has ${outsideDoors} .zs-btn-primary`);
+                    }
+                    continue;
+                }
+                const visiblePrimaries = [...sec.querySelectorAll('.zs-btn-primary')].filter((b) => {
+                    const st = getComputedStyle(b);
+                    return st.display !== 'none' && st.visibility !== 'hidden' && !b.closest('[hidden]');
+                });
+                if (visiblePrimaries.length > 1) {
+                    ruleViolations.push(`${routeName}#${sec.id || sec.className} has ${visiblePrimaries.length} visible .zs-btn-primary`);
+                }
+            }
+
+            const measureCanvas = document.createElement('canvas');
+            const measureCtx = measureCanvas.getContext('2d');
+            const measureChPx = (st, fontSize) => {
+                if (measureCtx) {
+                    measureCtx.font = st.font || `${st.fontWeight} ${fontSize}px ${st.fontFamily}`;
+                    const w = measureCtx.measureText('0').width;
+                    if (w > 0) return w;
+                }
+                return fontSize * 0.56;
+            };
+
+            const wideProse = [];
+            const badLineHeight = [];
+            const proseNodes = document.querySelectorAll(
+                '.zs-lead, .zs-hero-sub, .zr-lead, .ab-hero-lead, .ab-doc-section p, .ab-setup-lead, .zs-card > p, ' +
+                '.zr-director-summary, .zr-extractor-note, .home-door-copy, .home-ex-bubble p, .home-msg-text, ' +
+                '.val-covenant-note, .val-firewall-why, .val-inspector-body, .buy-notice-banner p, .buy-tier-desc, ' +
+                '.pipeline-card p, .ab-bench-summary, .ab-cap-card p, .ab-why-card p, .ab-ref-card p, .term-desc, .ablation-access-step p'
+            );
+            for (const el of proseNodes) {
+                const st = getComputedStyle(el);
+                if (st.display === 'none' || st.visibility === 'hidden' || el.closest('[hidden]')) continue;
+                const rect = el.getBoundingClientRect();
+                if (rect.width <= 0 || rect.height <= 0) continue;
+                const fontSize = parseFloat(st.fontSize) || 16;
+                const lineH = parseFloat(st.lineHeight);
+                if (!isNaN(lineH) && fontSize > 0) {
+                    const lhRatio = lineH / fontSize;
+                    if (lhRatio < 1.48 || lhRatio > 1.75) {
+                        badLineHeight.push({ cls: String(el.className || el.tagName), ratio: Number(lhRatio.toFixed(2)) });
+                    }
+                }
+                const chPx = measureChPx(st, fontSize);
+                const limitPx = 75 * chPx + 1.5;
+                if (rect.width > limitPx) {
+                    wideProse.push({
+                        cls: String(el.className || el.tagName),
+                        width: Math.round(rect.width),
+                        limit75ch: Math.round(limitPx),
+                        maxWidth: st.maxWidth
+                    });
+                } else if (st.maxWidth !== 'none' && parseFloat(st.maxWidth) > limitPx) {
+                    wideProse.push({
+                        cls: String(el.className || el.tagName),
+                        width: Math.round(rect.width),
+                        limit75ch: Math.round(limitPx),
+                        maxWidth: st.maxWidth
+                    });
+                }
+            }
+
+            return { badButtons, ruleViolations, wideProse, badLineHeight };
+        }""",
+        route,
+    )
+    if res["badButtons"]:
+        failures.append(f"[{vp_name}] {route}: primary CTA height < 44px: {res['badButtons']}")
+    if res["ruleViolations"]:
+        failures.append(f"[{vp_name}] {route}: Rule-of-One CTA violation: {res['ruleViolations']}")
+    if res["wideProse"]:
+        failures.append(f"[{vp_name}] {route}: prose measure exceeds <=75ch: {res['wideProse'][:4]}")
+    if res["badLineHeight"]:
+        failures.append(f"[{vp_name}] {route}: prose line-height outside 1.5-1.7: {res['badLineHeight'][:4]}")
+
+
+def audit_zoe_studio_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise #zoeStudioPlayground, #zoeAestheticsExtractor, and #zoeDirectorReview with strict assertions."""
+    for req_sel in (
+        "#zoeStudioPlayground", "#zoeAestheticsExtractor", "#zoeDirectorReview",
+        "#zoeDensityTabs", "#zoeSectionTypeSelect", "#zoeDirectorBudgetReadout",
+        "#zoeImageFileInput", "#zoeApplyExtractedBtn", "#zoeStudioNextBtn",
+        "#zoeIngredientExtractedBtn", "#zoeMoodBadge", "#zoeDirectorDecisionLog"
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # Test all 4 built-in plates in #zoePlatePicker
+    for plate_id in ("zoe-portrait", "gem-crest", "ruby-sprout", "folio-spread"):
+        p_btn = page.locator(f"#zoePlatePicker [data-plate='{plate_id}']").first
+        if p_btn.count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing plate button {plate_id}")
+            continue
+        p_btn.click()
+        page.wait_for_timeout(80)
+        swatches = page.locator("#zoeExtractedSwatches .zr-swatch-row").count()
+        if swatches != 5:
+            failures.append(f"[{vp_name}] {route}: plate '{plate_id}' expected 5 swatches, got {swatches}")
+        metrics = page.locator("#zoeExtractedMetrics .zr-metric-tile").count()
+        if metrics < 4:
+            failures.append(f"[{vp_name}] {route}: plate '{plate_id}' expected >= 4 extracted metrics, got {metrics}")
+
+    # Test local PNG file input extraction (no silent skip)
+    file_input = page.locator("#zoeImageFileInput").first
+    if file_input.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing #zoeImageFileInput")
+    else:
+        file_input.set_input_files({"name": "studio-test.png", "mimeType": "image/png", "buffer": _make_test_png_bytes()})
+        page.wait_for_timeout(200)
+        status_txt = (page.locator("#zoeExtractorStatus").inner_text() or "").strip()
+        if "studio-test.png" not in status_txt:
+            failures.append(f"[{vp_name}] {route}: local PNG upload did not update #zoeExtractorStatus (got {status_txt!r})")
+
+    # Apply extracted palette to storyboard & verify #zoeMoodBadge + #zoeIngredientExtractedBtn active state
+    apply_btn = page.locator("#zoeApplyExtractedBtn").first
+    if apply_btn.count() < 1 or not apply_btn.is_visible():
+        failures.append(f"[{vp_name}] {route}: #zoeApplyExtractedBtn missing or not visible")
+    else:
+        apply_btn.click()
+        page.wait_for_timeout(80)
+        mood_txt = (page.locator("#zoeMoodBadge").inner_text() or "").strip()
+        if "Extracted" not in mood_txt:
+            failures.append(f"[{vp_name}] {route}: #zoeMoodBadge did not update after apply (got {mood_txt!r})")
+        extracted_btn = page.locator("#zoeIngredientExtractedBtn").first
+        if extracted_btn.get_attribute("aria-selected") != "true" or "is-active" not in (extracted_btn.get_attribute("class") or ""):
+            failures.append(f"[{vp_name}] {route}: #zoeIngredientExtractedBtn not active after apply")
+        card_out = (page.locator("#zoeStudioCardOut").inner_text() or "").strip()
+        if "zoe-style-ingredient/v1" not in card_out:
+            failures.append(f"[{vp_name}] {route}: #zoeStudioCardOut missing zoe-style-ingredient/v1 after apply")
+
+    # Test WCAG contrast across ALL 5 data-studio-mood presets in Nocturnal & Vellum
+    for preset_id in ("ruby-folio", "botanical-vellum", "gem-teal", "gold-atelier", "extracted-card"):
+        preset_btn = page.locator(f"#zoeStudioIngredients [data-ingredient='{preset_id}']").first
+        if preset_btn.count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing #zoeStudioIngredients [data-ingredient='{preset_id}']")
+            continue
+        preset_btn.click()
+        page.wait_for_timeout(60)
+        actual_mood = page.locator("#zoeStudioStage").get_attribute("data-studio-mood")
+        if actual_mood != preset_id:
+            failures.append(f"[{vp_name}] {route}: expected data-studio-mood='{preset_id}', got {actual_mood!r}")
+        for theme in ("nocturnal", "vellum"):
+            apply_theme(page, theme)
+            check_wcag_contrast(
+                page,
+                route,
+                vp_name,
+                theme,
+                failures,
+                root_selector="#zoeStudioStage",
+                context_label=f"zoeStudioStage:{preset_id}",
+            )
+    apply_theme(page, "nocturnal")
+    ruby_btn = page.locator("#zoeStudioIngredients [data-ingredient='ruby-folio']").first
+    if ruby_btn.count() > 0:
+        ruby_btn.click()
+        page.wait_for_timeout(50)
+
+    next_shot_btn = page.locator("#zoeStudioNextBtn").first
+    if next_shot_btn.count() < 1 or not next_shot_btn.is_visible():
+        failures.append(f"[{vp_name}] {route}: #zoeStudioNextBtn missing or not visible")
+    else:
+        next_shot_btn.click()
+        page.wait_for_timeout(80)
+        shot_badge = (page.locator("#zoeActiveShotBadge").inner_text() or "").strip()
+        if "02" not in shot_badge:
+            failures.append(f"[{vp_name}] {route}: #zoeStudioNextBtn did not advance to Shot 02 (got {shot_badge!r})")
+
+    # Exercise #zoeDirectorReview: 10-law (2x5), 4-part template, stage switching, density_mode & section type
+    law_groups = page.locator("#zoeDirectorLaws .zr-director-group").count()
+    law_cards = page.locator("#zoeDirectorLaws .zr-law-card").count()
+    triage_cols = page.locator("#zoeDirectorTriage .zr-triage-col").count()
+    critique_cards = page.locator("#zoeDirectorCritique .zr-critique-card").count()
+    if law_groups != 2 or law_cards != 10:
+        failures.append(f"[{vp_name}] {route}: expected 2x5 (2 groups, 10 laws) in #zoeDirectorLaws, got {law_groups} groups / {law_cards} cards")
+    if triage_cols != 3:
+        failures.append(f"[{vp_name}] {route}: expected 3 triage columns in #zoeDirectorTriage, got {triage_cols}")
+    if critique_cards < 3:
+        failures.append(f"[{vp_name}] {route}: expected >= 3 What/Why/How cards in #zoeDirectorCritique, got {critique_cards}")
+
+    decision_txt = (page.locator("#zoeDirectorDecisionLog").inner_text() or "").strip()
+    if "Final Sign-Off & Designer Autonomy" not in decision_txt:
+        failures.append(f"[{vp_name}] {route}: #zoeDirectorDecisionLog missing Designer Autonomy sign-off")
+
+    stage_snapshots = {}
+    for stage_key in ("concept", "polish", "draft"):
+        st_btn = page.locator(f"#zoeDirectorStageTabs [data-dir-stage='{stage_key}']").first
+        if st_btn.count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing #zoeDirectorStageTabs [data-dir-stage='{stage_key}']")
+            continue
+        st_btn.click()
+        page.wait_for_timeout(60)
+        summary_txt = (page.locator("#zoeDirectorSummary").inner_text() or "").strip()
+        if not re.search(rf"\[{re.escape(stage_key)}\b", summary_txt):
+            failures.append(f"[{vp_name}] {route}: stage '{stage_key}' not reflected in #zoeDirectorSummary (got {summary_txt!r})")
+        laws_txt = (page.locator("#zoeDirectorLaws").inner_text() or "").strip()
+        critique_txt = (page.locator("#zoeDirectorCritique").inner_text() or "").strip()
+        stage_snapshots[stage_key] = (summary_txt, laws_txt, critique_txt)
+    if len(stage_snapshots) == 3:
+        if stage_snapshots["concept"][0] == stage_snapshots["polish"][0] or stage_snapshots["concept"][1] == stage_snapshots["polish"][1]:
+            failures.append(f"[{vp_name}] {route}: concept/polish stage switch did not update #zoeDirectorSummary / #zoeDirectorLaws")
+
+    for density_key in ("editorial", "utility", "luxury"):
+        d_btn = page.locator(f"#zoeDensityTabs [data-density='{density_key}']").first
+        if d_btn.count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing #zoeDensityTabs [data-density='{density_key}']")
+            continue
+        d_btn.click()
+        page.wait_for_timeout(60)
+        budget_txt = (page.locator("#zoeDirectorBudgetReadout").inner_text() or "").strip().lower()
+        if density_key not in budget_txt:
+            failures.append(f"[{vp_name}] {route}: density_mode '{density_key}' not reflected in #zoeDirectorBudgetReadout (got {budget_txt!r})")
+
+    sec_select = page.locator("#zoeSectionTypeSelect").first
+    if sec_select.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing #zoeSectionTypeSelect")
+    else:
+        sec_select.select_option("pricing")
+        page.wait_for_timeout(60)
+        pricing_budget = (page.locator("#zoeDirectorBudgetReadout").inner_text() or "").strip().lower()
+        if "pricing" not in pricing_budget:
+            failures.append(f"[{vp_name}] {route}: section type 'pricing' not reflected in #zoeDirectorBudgetReadout (got {pricing_budget!r})")
+        sec_select.select_option("screen")
+        page.wait_for_timeout(60)
+        screen_budget = (page.locator("#zoeDirectorBudgetReadout").inner_text() or "").strip().lower()
+        if "screen" not in screen_budget or screen_budget == pricing_budget:
+            failures.append(f"[{vp_name}] {route}: section type 'screen' did not update #zoeDirectorBudgetReadout (got {screen_budget!r})")
+
+
 def check_wcag_contrast(
     page,
     route: str,
@@ -612,6 +899,16 @@ def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures
                     zoe_btn.click()
                     page.wait_for_timeout(150)
 
+        elif route == "zoe/index.html":
+            check_wcag_contrast(
+                page,
+                route,
+                vp_name,
+                theme,
+                failures,
+                root_selector="#zoeStudioPlayground",
+                context_label="zoeStudioPlayground",
+            )
         elif route == "ablation/index.html":
             zoom_btn = page.locator("#heroZoomChip").first
             lightbox = page.locator("#plateLightbox").first
@@ -709,6 +1006,8 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
                 reset_btn.click()
                 page.wait_for_timeout(60)
 
+        audit_zoe_studio_widgets(page, route, vp_name, failures)
+
     elif route == "ablation/index.html":
         if page.locator(".book-spread .spread-gutter").count() < 1:
             failures.append(f"[{vp_name}] {route}: missing .spread-gutter spine inside .book-spread")
@@ -719,30 +1018,55 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
 
     elif route == "buy/index.html":
         initial_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
-        if initial_total != "$5,253 / yr":
-            failures.append(f"[{vp_name}] {route}: expected default #buyTotalOut '$5,253 / yr', got '{initial_total}'")
+        if initial_total != "$24,248 / yr":
+            failures.append(f"[{vp_name}] {route}: expected default #buyTotalOut '$24,248 / yr', got '{initial_total}'")
         seats_input = page.locator("#buySeatsInput").first
-        if seats_input.is_visible():
+        if seats_input.count() < 1 or not seats_input.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing or hidden #buySeatsInput")
+        else:
             seats_input.fill("2")
             seats_input.dispatch_event("input")
             page.wait_for_timeout(80)
             updated_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
-            if updated_total != "$10,506 / yr":
-                failures.append(f"[{vp_name}] {route}: expected 2-seat total '$10,506 / yr', got '{updated_total}'")
+            if updated_total != "$48,496 / yr":
+                failures.append(f"[{vp_name}] {route}: expected 2-seat total '$48,496 / yr', got '{updated_total}'")
             order_text = page.locator("#buyOrderJsonOut").inner_text()
             try:
                 parsed = json.loads(order_text)
-                if parsed.get("pricing_usd", {}).get("annual_total") != 10506:
+                if parsed.get("pricing_usd", {}).get("annual_total") != 48496:
                     failures.append(f"[{vp_name}] {route}: #buyOrderJsonOut annual_total mismatch")
             except json.JSONDecodeError as exc:
                 failures.append(f"[{vp_name}] {route}: #buyOrderJsonOut invalid JSON: {exc}")
+
+            # Verify Zoe Atelier 1-seat flat pricing inside 2-seat bundle ($41,697 / yr)
+            atelier_btn = page.locator("#buyZoeGrid [data-zoe-tier='tier-zoe-atelier']").first
+            if atelier_btn.count() < 1 or not atelier_btn.is_visible():
+                failures.append(f"[{vp_name}] {route}: missing or hidden [data-zoe-tier='tier-zoe-atelier']")
+            else:
+                atelier_btn.click()
+                page.wait_for_timeout(60)
+                atelier_bundle_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
+                if atelier_bundle_total != "$41,697 / yr":
+                    failures.append(f"[{vp_name}] {route}: expected 2-seat Expert + Zoe Atelier total '$41,697 / yr', got '{atelier_bundle_total}'")
+                summary_text = (page.locator("#buySummaryList").inner_text() or "").strip()
+                if "Zoe Atelier (1 seat)" not in summary_text:
+                    failures.append(f"[{vp_name}] {route}: #buySummaryList missing 'Zoe Atelier (1 seat)'")
+                pro_btn = page.locator("#buyZoeGrid [data-zoe-tier='tier-zoe-partner-pro']").first
+                if pro_btn.count() < 1:
+                    failures.append(f"[{vp_name}] {route}: missing [data-zoe-tier='tier-zoe-partner-pro']")
+                else:
+                    pro_btn.click()
+                    page.wait_for_timeout(60)
+
             seats_input.fill("1")
             seats_input.dispatch_event("input")
             page.wait_for_timeout(60)
 
         check_tab_group(page, "#buyTrackTabs button[role='tab']", route, vp_name, "buyTrackTabs", failures)
         bundle_tab = page.locator("#buyTrackTabs button[data-track='bundle']").first
-        if bundle_tab.is_visible():
+        if bundle_tab.count() < 1 or not bundle_tab.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing or hidden #buyTrackTabs [data-track='bundle']")
+        else:
             bundle_tab.click()
             page.wait_for_timeout(60)
         if page.locator("#buyManifestBody .buy-manifest-table").count() < 1:
@@ -878,7 +1202,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     const plateRect = plateImg ? plateImg.getBoundingClientRect() : null;
                     return {
                         hasZoeAblationH1: h1Text.includes("Zoe") && h1Text.includes("Ablation"),
-                        hasCreativeIntel: bodyText.includes("Creative Renaissance Intelligence") && bodyText.includes("Who is Zoe"),
+                        hasCreativeIntel: bodyText.includes("Creative Renaissance Intelligence") && bodyText.includes("Who is Zoe") && bodyText.includes("Creative Director"),
                         hasPersonalName: /Zoe Ruth Kloster|Nicholas|Kloster/i.test(bodyText),
                         portraitFound: Boolean(plateImg),
                         portraitLoaded: Boolean(plateImg && plateImg.complete && plateImg.naturalWidth > 0),
@@ -955,9 +1279,16 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     if restored_theme != initial_theme:
                         failures.append(f"[{vp_name}] {route}: theme toggle did not restore {initial_theme} (got {restored_theme})")
 
+            check_ux_craft_and_rule_of_one(page, route, vp_name, failures)
             if vp_name == "desktop":
                 audit_desktop_interactions(page, route, vp_name, failures)
                 audit_toggled_panels_in_both_themes(page, route, vp_name, failures)
+            else:
+                for theme in ("nocturnal", "vellum"):
+                    apply_theme(page, theme)
+                    check_wcag_contrast(page, route, vp_name, theme, failures, root_selector=None, context_label=f"{vp_name}-page")
+                    check_rendered_jargon(page, route, vp_name, theme, failures)
+                apply_theme(page, "nocturnal")
 
         else:
             mobile_btn = page.locator("#nsMobileMenuBtn").first
@@ -981,12 +1312,12 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                 if mobile_panel.is_visible() or mobile_btn.get_attribute("aria-expanded") != "false":
                     failures.append(f"[{vp_name}] {route}: #nsMobileMenuPanel failed to close on mobile")
 
-            if vp_name == "mobile":
-                for theme in ("nocturnal", "vellum"):
-                    apply_theme(page, theme)
-                    check_wcag_contrast(page, route, vp_name, theme, failures, root_selector=None, context_label="mobile-page")
-                    check_rendered_jargon(page, route, vp_name, theme, failures)
-                apply_theme(page, "nocturnal")
+            check_ux_craft_and_rule_of_one(page, route, vp_name, failures)
+            for theme in ("nocturnal", "vellum"):
+                apply_theme(page, theme)
+                check_wcag_contrast(page, route, vp_name, theme, failures, root_selector=None, context_label=f"{vp_name}-page")
+                check_rendered_jargon(page, route, vp_name, theme, failures)
+            apply_theme(page, "nocturnal")
 
         if screenshots_dir is not None:
             capture_theme_screenshots(page, screenshots_dir, vp_name, route)
@@ -1003,6 +1334,52 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
         page.remove_listener("pageerror", on_pageerror)
         page.remove_listener("response", on_response)
 
+    return failures
+
+
+def audit_zoe_file_protocol(browser) -> list[str]:
+    """Verify file:///.../zoe/index.html runs Storyboard + Extractor + Director across desktop & narrow in both themes."""
+    failures: list[str] = []
+    file_url = (REPO_ROOT / "zoe" / "index.html").resolve().as_uri()
+
+    for vp_name, vp_w, vp_h in (("file://-desktop", 1440, 900), ("file://-narrow", 375, 812)):
+        context = browser.new_context(viewport={"width": vp_w, "height": vp_h})
+        context.add_init_script(
+            """() => {
+                window.__cspViolations = [];
+                document.addEventListener('securitypolicyviolation', (ev) => {
+                    window.__cspViolations.push({
+                        violatedDirective: ev.violatedDirective,
+                        blockedURI: ev.blockedURI
+                    });
+                });
+            }"""
+        )
+        page = context.new_page()
+        console_errors: list[str] = []
+        page_errors: list[str] = []
+        page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        try:
+            page.goto(file_url, wait_until="load", timeout=20000)
+            page.wait_for_timeout(200)
+            check_ux_craft_and_rule_of_one(page, "zoe/index.html", vp_name, failures)
+            for theme in ("nocturnal", "vellum"):
+                apply_theme(page, theme)
+                check_wcag_contrast(page, "zoe/index.html", vp_name, theme, failures, root_selector=None, context_label="file-page")
+            apply_theme(page, "nocturnal")
+            if vp_name == "file://-desktop":
+                audit_zoe_studio_widgets(page, "zoe/index.html", vp_name, failures)
+            csp_violations = page.evaluate("() => window.__cspViolations || []")
+            if csp_violations:
+                failures.append(f"[{vp_name}] zoe/index.html: CSP violations: {csp_violations}")
+            if console_errors:
+                failures.append(f"[{vp_name}] zoe/index.html: console errors: {console_errors}")
+            if page_errors:
+                failures.append(f"[{vp_name}] zoe/index.html: page errors: {page_errors}")
+        finally:
+            context.close()
     return failures
 
 
@@ -1068,6 +1445,11 @@ def main() -> int:
                         print(f"[{status}] {vp_name:7s} ({vp_w}x{vp_h}) /{route}")
                         all_failures.extend(route_failures)
                     context.close()
+
+                file_failures = audit_zoe_file_protocol(browser)
+                total_checks += 1
+                print(f"[{'FAIL' if file_failures else 'PASS'}] file:// (1440x900) /zoe/index.html")
+                all_failures.extend(file_failures)
             finally:
                 browser.close()
     finally:

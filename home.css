@@ -203,8 +203,9 @@ body[data-theme="vellum"] .home-door-crest {
 
 .home-door-copy {
   margin: 0;
+  max-width: 60ch;
   font-size: 0.93rem;
-  line-height: 1.56;
+  line-height: 1.58;
   color: var(--zs-ink-soft);
 }
 
@@ -442,8 +443,9 @@ body[data-theme="vellum"] .home-ex-role {
 
 .home-ex-bubble p {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.81rem;
-  line-height: 1.46;
+  line-height: 1.52;
   color: inherit;
 }
 
@@ -553,8 +555,9 @@ body[data-theme="vellum"] .home-ex-bar-val {
 
 .home-exhibit-caption {
   margin: 0;
+  max-width: 62ch;
   font-size: 0.87rem;
-  line-height: 1.55;
+  line-height: 1.58;
   color: var(--zs-ink-soft);
 }
 
@@ -705,6 +708,7 @@ body[data-theme="vellum"] .home-window-bar {
 
 .home-msg-text {
   margin: 0;
+  max-width: 64ch;
   font-size: 0.92rem;
   line-height: 1.58;
   color: var(--zs-ink);
@@ -905,8 +909,9 @@ body[data-theme="vellum"] .home-zoe-foot {
 
 .home-ab-summary {
   margin: 0;
+  max-width: 62ch;
   font-size: 0.85rem;
-  line-height: 1.55;
+  line-height: 1.58;
   color: var(--zs-ink-soft);
 }
 
@@ -980,6 +985,7 @@ body[data-theme="vellum"] .home-decision-well {
 
 .home-decision-takeaway {
   margin: 0;
+  max-width: 62ch;
   font-size: 1rem;
   line-height: 1.62;
   color: var(--zs-ink);

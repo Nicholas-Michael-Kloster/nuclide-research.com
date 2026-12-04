@@ -47,15 +47,15 @@
       "detail": "Run local offline Zoe triage by default, or attach any Local Offline Runtime, Loopback Workstation Server, or Custom External Endpoint / CLI at your own risk (--model, --base-url) alongside the embedded Zoe allgems hub (zoe/guiai-lab/). Every turn passes through ZoeSafetyNet: NFKD homoglyph firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Answer / Ask / Abstain decision gate telemetry, and SHA-384 Merkle receipts."
     },
     {
-      "kicker": "06 \u00b7 TRANSPARENT COMMERCIAL & ACADEMIC LICENSING",
-      "title": "Zero Architecture Taxes. Keep Forever. Zero Subscriptions.",
-      "detail": "Ablation aligns cleanly with enterprise reverse-engineering procurement across four annual editions: Home ($365/yr individual non-commercial), Essential ($1,099/yr commercial, 2 arch packs), Expert ($4,999/yr air-gapped, 6 local CPU/ECU packs + CellGemma), and Ultimate ($8,599/yr all 37+ local ISAs + Headless SARIF CI/CD), plus Teams (+$999/yr), Floating (+$2,500/yr), and free Classroom academic licenses."
+      "kicker": "06 \u00b7 TRANSPARENT WORKSTATION & ENTERPRISE LICENSING",
+      "title": "Zero Architecture Taxes. Clear Sovereign Tiers.",
+      "detail": "Ablation aligns cleanly with enterprise reverse-engineering procurement across four annual editions: Home ($2,499/yr individual non-commercial), Essential ($6,999/yr commercial, 2 arch packs), Expert ($19,999/yr air-gapped, 6 local CPU/ECU packs + CellGemma), and Ultimate ($39,999/yr all 37+ local ISAs + Headless SARIF CI/CD), plus Teams (+$4,999/yr) and Floating (+$9,999/yr)."
     }
   ],
   "comparison_rows": [
     {
       "dimension": "Access & Ownership",
-      "ablation": "Home ($365/yr), Essential ($1,099/yr), Expert ($4,999/yr), Ultimate ($8,599/yr) + free Classroom academic seats",
+      "ablation": "Home ($2,499/yr), Essential ($6,999/yr), Expert ($19,999/yr), Ultimate ($39,999/yr) + Teams & Floating",
       "legacy": "Annual subscriptions, per-architecture decompiler add-ons, floating-seat & team surcharges",
       "oss": "Open-source download, heavy JVM runtime, no unified safety net or TCL3 qualification manual"
     },
@@ -1843,9 +1843,9 @@
     },
     {
       "key": "faq",
-      "badge": "FAQ & PERPETUAL LICENSE",
-      "title": "FAQ, Supported Formats & Perpetual License",
-      "summary": "Answers on static analysis, supported binary/container formats, Windows PE, encrypted firmware, Zoe's BYO-agent safety boundary, GEM shared workspace, and the Ablation Home, Essential, Expert & Ultimate licenses ($365 to $8,599 / yr).",
+      "badge": "FAQ & ANNUAL LICENSE",
+      "title": "FAQ, Supported Formats & Annual License",
+      "summary": "Answers on static analysis, supported binary/container formats, Windows PE, encrypted firmware, Zoe's BYO-agent safety boundary, GEM shared workspace, and the Ablation Home, Essential, Expert & Ultimate licenses ($2,499 to $39,999 / yr).",
       "sections": [
         {
           "heading": "Supported Input Formats & Containers",
@@ -1854,7 +1854,7 @@
         },
         {
           "heading": "How Is Ablation Licensed?",
-          "body": "Ablation ships across four annual workstation editions: Ablation Home ($365/yr non-commercial), Ablation Essential ($1,099/yr commercial x86-64/ARM64), Ablation Expert ($4,999/yr air-gapped 6-pack + CellGemma), and Ablation Ultimate ($8,599/yr all 37+ local ISAs + Headless SARIF CI/CD), plus Teams Collaboration (+$999/yr), Floating Seat Servers (+$2,500/yr), and free Classroom academic licenses ($0). One unified Ablation + GEM download (CLI Only also supported) includes 135 curated capabilities (402 audited records), 343 analyzers, 620 module reference documents, GEM Lab (gem launch --no-agent, gem state -> gem begin -> gem emit), CellGemma CFG min-cut, live Alt+M AST module builder, and ZoeSafetyNet. For licensing or engineering inquiries, email ablation@nuclide-research.com or zoe@nuclide-research.com."
+          "body": "Ablation ships across four annual workstation editions: Ablation Home ($2,499/yr non-commercial), Ablation Essential ($6,999/yr commercial x86-64/ARM64), Ablation Expert ($19,999/yr air-gapped 6-pack + CellGemma), and Ablation Ultimate ($39,999/yr all 37+ local ISAs + Headless SARIF CI/CD), plus Teams Collaboration (+$4,999/yr) and Floating Seat Servers (+$9,999/yr). One unified Ablation + GEM download (CLI Only also supported) includes 135 curated capabilities (402 audited records), 343 analyzers, 620 module reference documents, GEM Lab (gem launch --no-agent, gem state -> gem begin -> gem emit), CellGemma CFG min-cut, live Alt+M AST module builder, and ZoeSafetyNet. For licensing or engineering inquiries, email ablation@nuclide-research.com or zoe@nuclide-research.com."
         },
         {
           "heading": "Can Ablation Analyze Encrypted Firmware?",

@@ -125,10 +125,10 @@ test("sisters-data.json, app.js FALLBACK_DATA, and ablation/ablation.js FALLBACK
   assert.equal(data.ablation_modes.some((m) => m.key === "mcp"), false, "ablation_modes must NOT contain mcp");
 
   const expectedAblationTiers = [
-    { id: "tier-ablation-home", name: "Ablation Home", price: "$365 / yr", price_usd: 365 },
-    { id: "tier-ablation-essential", name: "Ablation Essential", price: "$1,099 / yr", price_usd: 1099 },
-    { id: "tier-ablation-expert", name: "Ablation Expert", price: "$4,999 / yr", price_usd: 4999 },
-    { id: "tier-ablation-ultimate", name: "Ablation Ultimate", price: "$8,599 / yr", price_usd: 8599 }
+    { id: "tier-ablation-home", name: "Ablation Home", price: "$2,499 / yr", price_usd: 2499 },
+    { id: "tier-ablation-essential", name: "Ablation Essential", price: "$6,999 / yr", price_usd: 6999 },
+    { id: "tier-ablation-expert", name: "Ablation Expert", price: "$19,999 / yr", price_usd: 19999 },
+    { id: "tier-ablation-ultimate", name: "Ablation Ultimate", price: "$39,999 / yr", price_usd: 39999 }
   ];
   assert.equal(data.ablation_tiers.length, 4);
   for (let i = 0; i < expectedAblationTiers.length; i += 1) {
@@ -142,9 +142,9 @@ test("sisters-data.json, app.js FALLBACK_DATA, and ablation/ablation.js FALLBACK
   }
 
   const expectedZoeTiers = [
-    { id: "tier-zoe-core", name: "Zoe Core (Personal)", price: "$0 / yr", price_usd: 0 },
-    { id: "tier-zoe-partner-pro", name: "Zoe Partner Pro", price: "$299 / yr", price_usd: 299 },
-    { id: "tier-zoe-research-lab", name: "Zoe Research Lab", price: "$1,499 / yr", price_usd: 1499 }
+    { id: "tier-zoe-atelier", name: "Zoe Atelier", price: "$1,999 / yr", price_usd: 1999 },
+    { id: "tier-zoe-partner-pro", name: "Zoe Partner Pro", price: "$4,999 / yr", price_usd: 4999 },
+    { id: "tier-zoe-research-lab", name: "Zoe Research Lab", price: "$19,999 / yr", price_usd: 19999 }
   ];
   assert.equal(data.zoe_tiers.length, 3);
   for (let i = 0; i < expectedZoeTiers.length; i += 1) {
@@ -157,13 +157,12 @@ test("sisters-data.json, app.js FALLBACK_DATA, and ablation/ablation.js FALLBACK
     assert.equal(t.buy_path, `buy/index.html?tier=${t.id}`);
   }
 
-  assert.equal(data.ablation_addons.length, 3);
+  assert.equal(data.ablation_addons.length, 2);
   assert.deepEqual(
     data.ablation_addons.map((a) => ({ key: a.key, price_usd: a.price_usd })),
     [
-      { key: "teams", price_usd: 999 },
-      { key: "floating", price_usd: 2500 },
-      { key: "classroom", price_usd: 0 }
+      { key: "teams", price_usd: 4999 },
+      { key: "floating", price_usd: 9999 }
     ]
   );
 
@@ -201,13 +200,16 @@ test("buy/index.html and buy/buy.js enforce licensing tiers, pricing arithmetic,
   }
 
   for (const token of [
-    "$365", "$1,099", "$4,999", "$8,599",
-    "+$999 / yr", "+$2,500 / yr", "$0 / yr",
-    "$299", "$1,499", "15%",
+    "$2,499", "$6,999", "$19,999", "$39,999",
+    "+$4,999 / yr", "+$9,999 / yr",
+    "$1,999", "$4,999", "15%",
     "SHA256SUMS.site"
   ]) {
     assert.ok(buyHtml.includes(token), `buy/index.html missing required pricing/manifest token: ${token}`);
   }
+  assert.equal(buyHtml.includes("$0"), false, "buy/index.html must contain zero $0 pricing");
+  assert.equal(buyHtml.includes("tier-zoe-core"), false, "buy/index.html must not contain tier-zoe-core");
+  assert.equal(buyHtml.includes("buyAddonClassroom"), false, "buy/index.html must not contain buyAddonClassroom");
   assert.ok(buyJs.includes("forall.py --profile gem --verify-sha384"), "buy/buy.js must include forall.py verification command");
   assert.ok(buyJs.includes("revokeObjectURL"), "buy/buy.js must revoke Blob URLs after order packet download");
   assert.ok(buyJs.includes("../integrity.json") && buyJs.includes("../SHA256SUMS.site"), "buy/buy.js must load ../integrity.json over http(s) and fallback to ../SHA256SUMS.site");
@@ -225,7 +227,7 @@ test("buy/index.html and buy/buy.js enforce licensing tiers, pricing arithmetic,
 
   const trackBtns = makeRadioGroup("data-track", ["ablation", "zoe", "bundle"]);
   const abBtns = makeRadioGroup("data-ablation-tier", ["tier-ablation-home", "tier-ablation-essential", "tier-ablation-expert", "tier-ablation-ultimate"]);
-  const zoeBtns = makeRadioGroup("data-zoe-tier", ["tier-zoe-core", "tier-zoe-partner-pro", "tier-zoe-research-lab"]);
+  const zoeBtns = makeRadioGroup("data-zoe-tier", ["tier-zoe-atelier", "tier-zoe-partner-pro", "tier-zoe-research-lab"]);
 
   const { doc, byId } = makeMiniDom(
     {
@@ -237,7 +239,6 @@ test("buy/index.html and buy/buy.js enforce licensing tiers, pricing arithmetic,
       buySeatsHelp: "SPAN",
       buyAddonTeams: "INPUT",
       buyAddonFloating: "INPUT",
-      buyAddonClassroom: "INPUT",
       buySummaryList: "UL",
       buyTotalOut: "STRONG",
       buyOrderJsonOut: "PRE",
@@ -275,31 +276,44 @@ test("buy/index.html and buy/buy.js enforce licensing tiers, pricing arithmetic,
   vm.runInContext(buyJs, ctx);
   doc.listeners.DOMContentLoaded.forEach((fn) => fn());
 
-  // Default bundle: Expert ($4,999) + Partner Pro ($299) - 15% ($45) = $5,253
-  assert.equal(byId.get("buyTotalOut").textContent, "$5,253 / yr");
+  // Default bundle: Expert ($19,999) + Partner Pro ($4,999) - 15% ($750) = $24,248
+  assert.equal(byId.get("buyTotalOut").textContent, "$24,248 / yr");
   assert.equal(byId.get("buyManifestModeBadge").textContent, "OFFLINE VERIFICATION MODE");
 
-  // 2 seats + Teams (+$999 flat): 4999*2 + 999 + 299*2 - round(598*0.15=90) = 11505
+  // 2 seats without add-ons: 19999*2 + 4999*2 - round(9998*0.15=1500) = $48,496
   byId.get("buySeatsInput").value = "2";
   byId.get("buySeatsInput").dispatchEvent({ type: "input" });
+  assert.equal(byId.get("buyTotalOut").textContent, "$48,496 / yr");
+
+  // 2 seats + Teams (+$4,999 flat): 39998 + 4999 + 9998 - 1500 = $53,495
   byId.get("buyAddonTeams").checked = true;
   byId.get("buyAddonTeams").dispatchEvent({ type: "change" });
-  assert.equal(byId.get("buyTotalOut").textContent, "$11,505 / yr");
+  assert.equal(byId.get("buyTotalOut").textContent, "$53,495 / yr");
 
-  // Classroom Academic override: $0/yr and bundle Zoe auto-switches to Zoe Core ($0)
-  byId.get("buyAddonClassroom").checked = true;
-  byId.get("buyAddonClassroom").dispatchEvent({ type: "change" });
-  assert.equal(byId.get("buyTotalOut").textContent, "$0 / yr");
-  assert.equal(byId.get("buyAddonTeams").disabled, true);
-  assert.equal(JSON.parse(byId.get("buyOrderJsonOut").textContent).zoe_tier, "tier-zoe-core");
+  // Multi-seat bundle with Zoe Atelier (1 private seat flat $1,999 - 15% $300 = $1,699 net Zoe):
+  // 2 Expert seats ($39,998) + Teams ($4,999) + Zoe Atelier ($1,999) - $300 = $46,696 / yr
+  byId.get("buyZoeGrid").dispatchEvent({ type: "click", target: zoeBtns[0] });
+  assert.equal(byId.get("buyTotalOut").textContent, "$46,696 / yr");
+  const summaryLabels = byId.get("buySummaryList").children.map((li) => li.children[0] && li.children[0].textContent);
+  assert.ok(summaryLabels.includes("Zoe Atelier (1 seat)"), "Multi-seat bundle with Zoe Atelier must display 'Zoe Atelier (1 seat)'");
 
-  // Switch to Standalone Zoe Research Lab at 6 seats -> 2 packs * $1,499 = $2,998 / yr
+  // Uncheck Teams, verify 2 Expert + Zoe Atelier = 39998 + 1999 - 300 = $41,697 / yr
+  byId.get("buyAddonTeams").checked = false;
+  byId.get("buyAddonTeams").dispatchEvent({ type: "change" });
+  assert.equal(byId.get("buyTotalOut").textContent, "$41,697 / yr");
+
+  // Switch to Standalone Zoe Research Lab at 6 seats -> 2 packs * $19,999 = $39,998 / yr
   byId.get("buyTrackTabs").dispatchEvent({ type: "click", target: trackBtns[1] });
   byId.get("buyZoeGrid").dispatchEvent({ type: "click", target: zoeBtns[2] });
   byId.get("buySeatsInput").value = "6";
   byId.get("buySeatsInput").dispatchEvent({ type: "input" });
-  assert.equal(byId.get("buyTotalOut").textContent, "$2,998 / yr");
+  assert.equal(byId.get("buyTotalOut").textContent, "$39,998 / yr");
   assert.equal(JSON.parse(byId.get("buyOrderJsonOut").textContent).zoe_packs, 2);
+
+  // Switch to Standalone Zoe Atelier -> locks seats to 1 and prices at $1,999 / yr
+  byId.get("buyZoeGrid").dispatchEvent({ type: "click", target: zoeBtns[0] });
+  assert.equal(byId.get("buySeatsInput").disabled, true);
+  assert.equal(byId.get("buyTotalOut").textContent, "$1,999 / yr");
 });
 
 test("zoe/index.html and zoe/zoe-room.js provide >=5 multi-turn threads, #zoeStrictnessTabs gate, deterministic offline refusal/abstention, and zero third-party model/company names", () => {
