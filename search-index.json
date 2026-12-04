@@ -1,8 +1,8 @@
 {
-  "contract": "nuclide.search_index.v12",
-  "generated_at": "2026-12-04T21:30:00Z",
-  "html_page_count": 11,
-  "entry_count": 21,
+  "contract": "nuclide.search_index.v13",
+  "generated_at": "2026-12-04T22:00:00Z",
+  "html_page_count": 17,
+  "entry_count": 27,
   "entries": [
     {
       "wing": "left",
@@ -34,19 +34,19 @@
     {
       "wing": "left",
       "title": "Zoe Swellmark: Bandpass Optimization, Resonance & Creative Director",
-      "sub": "99/99 verified tests (52/52 global + 47/47 core), 1.510e-14 quadrature precision, 0/277 Capped-Tsallis KKT failures, 0/30 SLSQP overrides, Zipfian Pareto win (0.0% tail leak, E[Q]=1.4470, K_band=0.8920), R(w) & R_tau(w) (S*=6.8), 10 Design Laws, 4-Part Critique Template, 3-Mode Density Dial, Honeycomb Council (Zoe (0,0), Sage (-1,1), Mono (2,-1)), and reference commit 7b7ba8711946af2c642e451a04ed5ede285d6b15.",
+      "sub": "99/99 verified tests (52/52 global + 47/47 core), 1.510e-14 quadrature precision, 0/277 variational KKT failures, 0/30 SLSQP overrides, Zipfian Pareto win (0.0% tail leak, E[Q]=1.4470, bandpass window 0.8920), proprietary poetic resonance scoring, 10 Design Laws, 4-Part Critique Template, 3-Mode Density Dial, Honeycomb Council (Zoe (0,0), Sage (-1,1), Mono (2,-1)), and reference commit 7b7ba8711946af2c642e451a04ed5ede285d6b15.",
       "badge": "SWELLMARK · 99/99",
       "href": "zoe/index.html#zoeDirectorReview",
-      "keywords": "zoe swellmark bandpass optimization capped tsallis kkt slsqp zipfian pareto poetic resonance creative director 10 design laws critique density dial honeycomb council",
+      "keywords": "zoe swellmark bandpass optimization kkt slsqp zipfian pareto poetic resonance creative director 10 design laws critique density dial honeycomb council",
       "section": "Zoe"
     },
     {
       "wing": "left",
       "title": "Research Slides Digest: Nine Verified Decks",
-      "sub": "Interactive zero-CDN fine-press slide viewer across eight scientific and computing domains with progressive reveal, SVG diagrams, and downloadable OpenXML (.pptx) decks.",
+      "sub": "Interactive zero-CDN fine-press slide viewer across eight scientific and computing domains with progressive reveal, SVG diagrams, and NDA technical deck requests.",
       "badge": "9 DECKS · 60 SLIDES",
       "href": "slides/index.html",
-      "keywords": "slides digest powerpoint pptx research domains algorithms calibration systems formal verification biology geometry optics design",
+      "keywords": "slides digest nda research domains algorithms calibration systems formal verification biology geometry optics design",
       "section": "Slides"
     },
     {
@@ -60,17 +60,17 @@
     },
     {
       "wing": "left",
-      "title": "Downloadable 16:9 OpenXML (.pptx) Research Decks",
-      "sub": "Download nine deterministic widescreen .pptx presentations with grounded metrics, speaker notes, provenance contracts, and constitutional footers.",
-      "badge": "PPTX ARCHIVE",
+      "title": "Full Technical Research Decks Available Under NDA",
+      "sub": "Request full 16:9 widescreen technical research decks with grounded metrics, speaker notes, provenance contracts, and constitutional footers under NDA.",
+      "badge": "NDA DECKS",
       "href": "slides/index.html#deckDownloads",
-      "keywords": "pptx downloads openxml widescreen decks master overview eight research domains",
+      "keywords": "nda decks widescreen presentations master overview eight research domains",
       "section": "Slides"
     },
     {
       "wing": "left",
       "title": "Zoe Swellmark Autonomy Lab: Five Normalized Rulers & Arena",
-      "sub": "113/113 pytest verified (6.12s), 5 strictly normalized rulers (phi(0)=0, phi(1)=1), 3.331e-16 max quadrature error vs 50-digit Decimal oracle, 6 core domains x 4 difficulties Behavioral Tomography Scanner, Multi-Backend Simultaneous Arena, and Primary Judge & Skeptical Referee debate.",
+      "sub": "113/113 pytest verified (6.12s), 5 calibrated mastery profiles (0 to 1 bounded), 3.331e-16 max quadrature error vs 50-digit Decimal oracle, 6 core domains x 4 difficulties Behavioral Tomography Scanner, Multi-Backend Simultaneous Arena, and Primary Judge & Skeptical Referee debate.",
       "badge": "AUTONOMY LAB · 113/113",
       "href": "autonomy-lab/index.html",
       "keywords": "autonomy lab rulers normalization quadrature decimal oracle behavioral tomography scanner multi-backend arena primary judge skeptical referee debate",
@@ -97,10 +97,10 @@
     {
       "wing": "left",
       "title": "Poetic Resonance & Bandpass Lab",
-      "sub": "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified browser studio for Capped-Tsallis bandpass creativity optimization and clean-room prosodic resonance scoring.",
+      "sub": "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified browser studio for proprietary bandpass creativity optimization and clean-room prosodic resonance scoring.",
       "badge": "GATE 1 + RUST",
       "href": "poetic-resonance/index.html",
-      "keywords": "poetic resonance bandpass capped tsallis swellmark gate 1 js rust prosody",
+      "keywords": "poetic resonance bandpass swellmark gate 1 js rust prosody",
       "section": "Autonomy Lab"
     },
     {
@@ -119,6 +119,60 @@
       "badge": "C++/C99/RUST",
       "href": "edge-stack/index.html",
       "keywords": "edge stack cpp c++ c99 rust abi parity wheelchair autonomy alerts 36/36 13/13",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "AM-1 Physical Vessel Studio",
+      "sub": "4/4 CTest (< 1e-12) verified five-tab AM-1 physical vessel studio with front-panel LEDs, 300s FDR rewind, Therapy Arcade bar, Universal Dock presets, and orthographic CAD + CAN/UDP packet decoder.",
+      "badge": "4/4 CTEST",
+      "href": "am1-vessel/index.html",
+      "keywords": "am-1 am1 vessel studio ctest led fdr therapy arcade universal dock cad can udp 4/4",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "Autonomy Console 64 Studio",
+      "sub": "61/61 pytest + .D64 bijection verified Commodore 64 workstation with 40x25 PETSCII CRT, live $C000 6502 bytecode VM stepper, Universal Dock manifest inspector, and Serial Bridge replay.",
+      "badge": "61/61 PYTEST",
+      "href": "autonomy64/index.html",
+      "keywords": "autonomy64 c64 commodore 64 6502 petscii crt d64 universal dock serial bridge 61/61",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "Universal Kernel 4-Device Lockstep",
+      "sub": "18/18 pytest + 6-runtime 0-ULP bit-exact parity across iPhone SwiftUI, Android Cart Tablet, Desktop JSON + Trend, and C64 40x25 CRT.",
+      "badge": "0-ULP 6-RUNTIME",
+      "href": "universal-kernel/index.html",
+      "keywords": "universal kernel lockstep 4-device iphone android desktop c64 0-ulp c99 cpp rust jvm js python 18/18",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "DRI GEM (1986) Autonomy Workstation",
+      "sub": "25/25 pytest + ASan/UBSan + 116 fuzz vectors verified Digital Research GEM desktop with 2x2 dither, Atari SM124 mono and GEM color themes, draggable AES windows, and subj07 cohort telemetry.",
+      "badge": "25/25 PYTEST",
+      "href": "gem1986/index.html",
+      "keywords": "gem1986 dri gem 1986 atari sm124 dither aes window subj07 asan ubsan fuzz 25/25",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "Collaborative Blueprint & 4-Form Architecture",
+      "sub": "26/26 pytest verified master editorial blueprint unifying Zoe Box, Zoe Studio, Zoe Kernel, and Zoe 64 alongside an interactive reflection and five-category constitutional linter.",
+      "badge": "26/26 PYTEST",
+      "href": "blueprint/index.html",
+      "keywords": "blueprint 4-form zoe box studio kernel 64 reflection constitutional linter 26/26",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "Her Name Is Zoe Identity Guide",
+      "sub": "CTest 0-warn + 10/10 pytest verified identity and language guide with a three-concentric-circles interactive explorer, Day-One verification replay, and compact cartridge layout inspector.",
+      "badge": "10/10 PYTEST",
+      "href": "zoe-identity/index.html",
+      "keywords": "zoe identity day1 day one concentric circles verification ctest 10/10",
       "section": "Autonomy Lab"
     },
     {

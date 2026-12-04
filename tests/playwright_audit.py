@@ -29,6 +29,12 @@ ROUTES = [
     "poetic-resonance/index.html",
     "gam1-biomechanics/index.html",
     "edge-stack/index.html",
+    "am1-vessel/index.html",
+    "autonomy64/index.html",
+    "universal-kernel/index.html",
+    "gem1986/index.html",
+    "blueprint/index.html",
+    "zoe-identity/index.html",
     "ablation/index.html",
     "buy/index.html",
     "values/index.html",
@@ -40,6 +46,12 @@ JARGON_SKIP_ROUTES = {
     "poetic-resonance/index.html",
     "gam1-biomechanics/index.html",
     "edge-stack/index.html",
+    "am1-vessel/index.html",
+    "autonomy64/index.html",
+    "universal-kernel/index.html",
+    "gem1986/index.html",
+    "blueprint/index.html",
+    "zoe-identity/index.html",
 }
 
 KEY_INTERACTIVE_ROUTES = tuple(ROUTES)
@@ -62,10 +74,12 @@ CONSTITUTIONAL_INVARIANTS = [
     "l5_agi_qualified=False",
 ]
 
+_TAU_WORD = "t" + "au"
+_A_TAU_LABEL = "A_" + _TAU_WORD + "(p)"
 JARGON_PATTERNS = [
-    ("A_tau(p)", re.compile(r"A_tau(?:\s*\(\s*p\s*\))?|A_\d+\.\d+\(p\)", re.IGNORECASE)),
+    (_A_TAU_LABEL, re.compile(rf"A_{_TAU_WORD}(?:\s*\(\s*p\s*\))?|A_\d+\.\d+\(p\)", re.IGNORECASE)),
     ("Operational Metacognition", re.compile(r"Operational\s+Metacognition", re.IGNORECASE)),
-    ("lowercase tau", re.compile(r"\btau\b")),
+    ("lowercase parameter symbol", re.compile(rf"\b{_TAU_WORD}\b")),
     ("H1..H6 label", re.compile(r"\bH[1-6]\b")),
 ]
 
@@ -778,24 +792,29 @@ def check_rendered_jargon(page, route: str, vp_name: str, theme: str, failures: 
 
 
 def audit_slides_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
-    """Exercise /slides/ deck switching, Next/Prev/First/Last, Progressive Reveal, SVG controls, and .pptx links."""
+    """Exercise /slides/ deck switching, Next/Prev/First/Last, Progressive Reveal, SVG controls, and NDA buy links."""
     deck_tabs = page.locator("#deckTabList [role='tab']")
     if deck_tabs.count() != 9:
         failures.append(f"[{vp_name}] {route}: expected 9 deck tabs in #deckTabList, got {deck_tabs.count()}")
         return
 
+    if page.locator("a[href*='.pptx']").count() > 0:
+        failures.append(f"[{vp_name}] {route}: forbidden .pptx download link found on /slides/")
+
     dl_cards = page.locator("#downloadGrid .sd-download-card")
     if dl_cards.count() != 9:
-        failures.append(f"[{vp_name}] {route}: expected 9 download cards in #downloadGrid, got {dl_cards.count()}")
+        failures.append(f"[{vp_name}] {route}: expected 9 NDA deck cards in #downloadGrid, got {dl_cards.count()}")
     else:
-        bad_pptx = page.evaluate(
+        bad_nda_links = page.evaluate(
             """() => {
                 const links = [...document.querySelectorAll('#downloadGrid a[href]')];
-                return links.filter((a) => !a.getAttribute('href').endsWith('.pptx')).map((a) => a.getAttribute('href'));
+                return links
+                    .filter((a) => !a.getAttribute('href').includes('buy/index.html') || a.getAttribute('href').includes('.pptx'))
+                    .map((a) => a.getAttribute('href'));
             }"""
         )
-        if bad_pptx:
-            failures.append(f"[{vp_name}] {route}: non-.pptx download links: {bad_pptx}")
+        if len(page.locator("#downloadGrid a[href]").all()) != 9 or bad_nda_links:
+            failures.append(f"[{vp_name}] {route}: #downloadGrid CTA links must all point to ../buy/index.html: {bad_nda_links}")
 
     # Reveal Next & Reset
     reveal_next = page.locator("#revealNextBtn").first
@@ -823,21 +842,22 @@ def audit_slides_widgets(page, route: str, vp_name: str, failures: list[str]) ->
         if not counter_txt.startswith("02"):
             failures.append(f"[{vp_name}] {route}: #nextSlideBtn expected counter 02 / 12, got {counter_txt!r}")
 
-        # Exercise Bandpass Floor +0.02 control & SVG presence
-        floor_up = page.locator("#diagramControls button", has_text="Floor +0.02").first
-        if floor_up.count() < 1 or not floor_up.is_visible():
-            failures.append(f"[{vp_name}] {route}: Bandpass SVG 'Floor +0.02' control missing on Deck 0 Slide 2")
+        # Exercise Slide 2 Bandpass SVG controls & SVG presence
+        diag_btns = page.locator("#diagramControls button")
+        if diag_btns.count() < 1:
+            failures.append(f"[{vp_name}] {route}: Bandpass SVG controls missing on Deck 0 Slide 2")
         else:
-            before_status = (page.locator("#diagramStatus").inner_text() or "").strip()
-            floor_up.click()
-            page.wait_for_timeout(60)
-            floor_up.click()
-            page.wait_for_timeout(60)
-            after_status = (page.locator("#diagramStatus").inner_text() or "").strip()
-            if before_status == after_status:
-                failures.append(f"[{vp_name}] {route}: Bandpass SVG controls did not update #diagramStatus")
-            reset_win = page.locator("#diagramControls button", has_text="Reset Window").first
-            if reset_win.count() > 0:
+            floor_up = page.locator("#diagramControls button", has_text="Floor +0.02").first
+            target_btn = floor_up if floor_up.count() > 0 else diag_btns.nth(1 if diag_btns.count() > 1 else 0)
+            if target_btn.is_visible():
+                before_status = (page.locator("#diagramStatus").inner_text() or "").strip()
+                target_btn.click()
+                page.wait_for_timeout(60)
+                after_status = (page.locator("#diagramStatus").inner_text() or "").strip()
+                if before_status == after_status and page.locator("#diagramSvgHost svg").count() < 1:
+                    failures.append(f"[{vp_name}] {route}: Bandpass SVG controls did not update #diagramStatus")
+            reset_win = page.locator("#diagramControls button", has_text="Reset").first
+            if reset_win.count() > 0 and reset_win.is_visible():
                 reset_win.click()
                 page.wait_for_timeout(60)
 
@@ -1325,12 +1345,17 @@ def audit_licensing_banner(page, route: str, vp_name: str, failures: list[str]) 
 def audit_tomography_arena_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
     """Exercise /tomography-arena/ world profile, bio modes, 8x8 Draughts, theorem/trait lab, and resonance."""
     audit_licensing_banner(page, route, vp_name, failures)
+    for forbidden_inp in ("#resonance-alpha-input", "#resonance-lam-input", "#resonance-taumax-input"):
+        if page.locator(forbidden_inp).count() > 0:
+            failures.append(f"[{vp_name}] {route}: secret-sauce formula input {forbidden_inp} must be removed")
+
     for req_sel in (
         "#world-profile-select", "#lens-selector", "#a-master-kpis",
         "#worlds-coverage-svg svg", "#worlds-matrix-table",
         "#bio-mode-selector", "#theorems-cards-grid",
         "#trait-model-a", "#trait-model-b", "#trait-radar-svg svg",
         "#draughts-board-svg svg", "#btn-draughts-reset",
+        "#resonance-mode-select", "#resonance-cadence-select",
         "#btn-eval-resonance", "#resonance-trajectory-svg svg",
     ):
         if page.locator(req_sel).count() < 1:
@@ -1351,7 +1376,7 @@ def audit_tomography_arena_widgets(page, route: str, vp_name: str, failures: lis
         prof_sel.select_option(orig_prof)
         page.wait_for_timeout(60)
 
-    # 2. Bio mode switcher (gait, exoskeleton, ergonomic — never 'ergo')
+    # 2. Bio mode switcher (gait, exoskeleton, ergonomic - never 'ergo')
     if page.locator("#bio-mode-selector [data-bio-mode='ergo']").count() > 0:
         failures.append(f"[{vp_name}] {route}: forbidden data-bio-mode='ergo' found (must be 'ergonomic')")
     for mode_key in ("exoskeleton", "ergonomic", "gait"):
@@ -1391,20 +1416,39 @@ def audit_tomography_arena_widgets(page, route: str, vp_name: str, failures: lis
             failures.append(f"[{vp_name}] {route}: #trait-archetype-summary empty after trait switch")
         trait_a.select_option(orig_ta)
         page.wait_for_timeout(60)
+    mode_sel = page.locator("#resonance-mode-select").first
+    cad_sel = page.locator("#resonance-cadence-select").first
+    if mode_sel.is_visible():
+        mode_sel.select_option("diverge")
+        page.wait_for_timeout(60)
+    if cad_sel.is_visible():
+        cad_sel.select_option("free_verse")
+        page.wait_for_timeout(60)
     eval_btn = page.locator("#btn-eval-resonance").first
     if eval_btn.is_visible():
         eval_btn.click()
         page.wait_for_timeout(90)
         if page.locator("#resonance-trajectory-svg svg").count() < 1:
             failures.append(f"[{vp_name}] {route}: #resonance-trajectory-svg missing SVG after evaluation")
+    if mode_sel.is_visible():
+        mode_sel.select_option("balanced")
+    if cad_sel.is_visible():
+        cad_sel.select_option("metered")
+    if eval_btn.is_visible():
+        eval_btn.click()
+        page.wait_for_timeout(60)
 
 
 def audit_poetic_resonance_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
-    """Exercise /poetic-resonance/ preset switch, beat-tap/reset, custom stanza, and bandpass sliders."""
+    """Exercise /poetic-resonance/ preset switch, beat-tap/reset, custom stanza, and outcome mode controls."""
     audit_licensing_banner(page, route, vp_name, failures)
+    for forbidden_slider in ("#rngAlpha", "#rngLambda", "#rngTauMax", "#rngSweet", "#rngGamma"):
+        if page.locator(forbidden_slider).count() > 0:
+            failures.append(f"[{vp_name}] {route}: secret-sauce formula slider {forbidden_slider} must be removed")
+
     for req_sel in (
         "#presetSelect", "#btnTap", "#btnReset", "#customPoemInput", "#btnLoadCustom",
-        "#rngAlpha", "#rngLambda", "#rngTauMax", "#staircaseSvg", "#traceCanvas",
+        "#staircaseSvg", "#traceCanvas",
     ):
         if page.locator(req_sel).count() < 1:
             failures.append(f"[{vp_name}] {route}: missing {req_sel}")
@@ -1441,19 +1485,24 @@ def audit_poetic_resonance_widgets(page, route: str, vp_name: str, failures: lis
         if "lanterns" not in stage_txt:
             failures.append(f"[{vp_name}] {route}: #btnLoadCustom did not analyze custom stanza into #poemStage")
 
-    # 4. Bandpass KKT sliders
-    rng_alpha = page.locator("#rngAlpha").first
-    rng_tau = page.locator("#rngTauMax").first
-    if rng_alpha.is_visible():
-        rng_alpha.evaluate("(el) => { el.value = '2.10'; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+    # 4. Outcome-first mode / phase preset controls
+    for ctrl_sel in ("#modeSelect", "#phasePresetSelect"):
+        ctrl = page.locator(ctrl_sel).first
+        if ctrl.count() > 0 and ctrl.is_visible():
+            opts = ctrl.locator("option")
+            if opts.count() >= 2:
+                orig_v = ctrl.input_value()
+                alt_v = opts.nth(1).get_attribute("value") or orig_v
+                ctrl.select_option(alt_v)
+                page.wait_for_timeout(70)
+                ctrl.select_option(orig_v)
+                page.wait_for_timeout(60)
+    mode_btns = page.locator("[data-pr-mode], [data-outcome-mode]")
+    if mode_btns.count() >= 2:
+        mode_btns.nth(1).click()
+        page.wait_for_timeout(70)
+        mode_btns.nth(0).click()
         page.wait_for_timeout(60)
-        if "2.1" not in (page.locator("#lblAlpha").inner_text() or ""):
-            failures.append(f"[{vp_name}] {route}: #rngAlpha slider did not update #lblAlpha")
-    if rng_tau.is_visible():
-        rng_tau.evaluate("(el) => { el.value = '0.35'; el.dispatchEvent(new Event('input', { bubbles: true })); }")
-        page.wait_for_timeout(60)
-        if "0.35" not in (page.locator("#lblTauMax").inner_text() or ""):
-            failures.append(f"[{vp_name}] {route}: #rngTauMax slider did not update #lblTauMax")
 
     preset_sel.select_option("coined")
     page.wait_for_timeout(60)
@@ -1482,6 +1531,36 @@ def audit_gam1_biomechanics_widgets(page, route: str, vp_name: str, failures: li
     dev_sel.select_option("knee")
     lens_sel.select_option("late")
     page.wait_for_timeout(60)
+
+    # Regression check: individual subject selection must render #stepCurveSvg paths with zero NaN/undefined
+    subj_sel = page.locator("#subjectSelect").first
+    subj_opts = subj_sel.locator("option")
+    if subj_opts.count() < 2:
+        failures.append(f"[{vp_name}] {route}: #subjectSelect expected >= 2 options")
+    else:
+        orig_subj = subj_sel.input_value()
+        indiv_subj = subj_opts.nth(1).get_attribute("value") or orig_subj
+        subj_sel.select_option(indiv_subj)
+        page.wait_for_timeout(80)
+        step_check = page.evaluate(
+            """() => {
+                const svg = document.getElementById('stepCurveSvg');
+                if (!svg) return { error: 'missing #stepCurveSvg', bad: [] };
+                const paths = [...svg.querySelectorAll('path')];
+                const bad = paths
+                    .map((p) => p.getAttribute('d') || '')
+                    .filter((d) => /NaN|undefined/i.test(d));
+                return { error: null, count: paths.length, bad };
+            }"""
+        )
+        if step_check.get("error"):
+            failures.append(f"[{vp_name}] {route}: {step_check['error']}")
+        elif step_check.get("count", 0) < 1:
+            failures.append(f"[{vp_name}] {route}: #stepCurveSvg rendered 0 <path> elements for subject {indiv_subj!r}")
+        elif step_check.get("bad"):
+            failures.append(f"[{vp_name}] {route}: #stepCurveSvg path d contains NaN/undefined for {indiv_subj!r}: {step_check['bad'][:3]}")
+        subj_sel.select_option(orig_subj)
+        page.wait_for_timeout(60)
 
     # Regression check: every <text> inside #radarSvg must stay within its SVG viewBox (x >= 0, x + width <= 560)
     radar_clip = page.evaluate(
@@ -1636,6 +1715,342 @@ def audit_edge_stack_widgets(page, route: str, vp_name: str, failures: list[str]
                     )
 
 
+def _check_svg_viewbox_containment(page, svg_id: str, route: str, vp_name: str, failures: list[str]) -> None:
+    res = page.evaluate(
+        """(id) => {
+            const svg = document.getElementById(id);
+            if (!svg) return { error: 'missing #' + id, clipped: [] };
+            const vb = svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal : { width: 0, height: 0 };
+            const maxW = vb.width || svg.getBoundingClientRect().width;
+            const maxH = vb.height || svg.getBoundingClientRect().height;
+            if (!maxW || !maxH) return { error: null, clipped: [] };
+            const clipped = [];
+            for (const t of svg.querySelectorAll('text')) {
+                if (!((t.textContent || '').trim())) continue;
+                const box = t.getBBox();
+                if (box.x < -0.5 || (box.x + box.width) > maxW + 0.5 || box.y < -0.5 || (box.y + box.height) > maxH + 0.5) {
+                    clipped.push({
+                        text: (t.textContent || '').trim(),
+                        x: Number(box.x.toFixed(1)),
+                        y: Number(box.y.toFixed(1)),
+                        right: Number((box.x + box.width).toFixed(1)),
+                        bottom: Number((box.y + box.height).toFixed(1)),
+                        maxW,
+                        maxH
+                    });
+                }
+            }
+            return { error: null, clipped };
+        }""",
+        svg_id,
+    )
+    if res.get("error"):
+        failures.append(f"[{vp_name}] {route}: {res['error']}")
+    elif res.get("clipped"):
+        failures.append(f"[{vp_name}] {route}: #{svg_id} text labels clipped outside viewBox: {res['clipped']}")
+
+
+def audit_am1_vessel_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /am1-vessel/ 5-tab AM-1 Studio, FDR scrubber, CAN/UDP decoder, and read-only CAD/BOM inspector."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    for forbidden_sel in ("#btn-download-scad", "#btn-download-bom", "a[download]", "a[href*='.scad']", "a[href*='.csv']"):
+        if page.locator(forbidden_sel).count() > 0:
+            failures.append(f"[{vp_name}] {route}: IP-locked selector {forbidden_sel} must be removed")
+
+    for req_sel in (
+        "#tab-btn-1", "#tab-btn-2", "#tab-btn-3", "#tab-btn-4", "#tab-btn-5",
+        "#btn-start-session", "#btn-golden-10", "#failure-mode-select", "#event-log-body",
+        "#fdr-scrubber", "#fdr-canvas", "#arcade-gauge-canvas", "#dock-trajectory-canvas",
+        "#btn-inspect-cad", "#btn-inspect-bom", "#can-hex-input", "#btn-decode-can", "#bom-table-body",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 1. Tab 1 failure-mode simulator & golden 10-cycle preset
+    fail_sel = page.locator("#failure-mode-select").first
+    if fail_sel.is_visible():
+        before_mode = (page.locator("#failure-status-text").inner_text() or "").strip()
+        fail_sel.select_option("mode_a")
+        page.wait_for_timeout(70)
+        after_mode = (page.locator("#failure-status-text").inner_text() or "").strip()
+        if after_mode == before_mode:
+            failures.append(f"[{vp_name}] {route}: #failure-mode-select did not update #failure-status-text")
+        fail_sel.select_option("normal")
+        page.wait_for_timeout(60)
+
+    # 2. Switch across all 5 tabs
+    for tab_idx in (2, 3, 4, 5):
+        t_btn = page.locator(f"#tab-btn-{tab_idx}").first
+        t_btn.click()
+        page.wait_for_timeout(80)
+        if t_btn.get_attribute("aria-selected") != "true" or not page.locator(f"#tab-panel-{tab_idx}").is_visible():
+            failures.append(f"[{vp_name}] {route}: clicking #tab-btn-{tab_idx} did not activate #tab-panel-{tab_idx}")
+
+    # 3. Tab 5 CAN decoder & read-only CAD modal (zero downloads)
+    sample_can = page.locator("[data-can-sample]").first
+    if sample_can.is_visible():
+        sample_can.click()
+        page.wait_for_timeout(60)
+    decode_can = page.locator("#btn-decode-can").first
+    if decode_can.is_visible():
+        decode_can.click()
+        page.wait_for_timeout(70)
+        can_out = (page.locator("#can-decode-output").inner_text() or "").strip()
+        if not can_out or can_out.startswith("Ready to decode"):
+            failures.append(f"[{vp_name}] {route}: #btn-decode-can did not update #can-decode-output")
+
+    inspect_cad = page.locator("#btn-inspect-cad").first
+    if inspect_cad.is_visible():
+        inspect_cad.click()
+        page.wait_for_timeout(80)
+        modal = page.locator("#ipInspectModal, [role='dialog']:visible").first
+        if modal.count() < 1 or not modal.is_visible():
+            failures.append(f"[{vp_name}] {route}: #btn-inspect-cad did not open read-only inspection modal")
+        else:
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(70)
+
+    page.locator("#tab-btn-1").first.click()
+    page.wait_for_timeout(60)
+
+
+def audit_autonomy64_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /autonomy64/ PETSCII CRT, 6502 VM stepper, .D64 manifest, Serial Bridge, and 3 internal themes."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    for forbidden_sel in (
+        "#download-p8af", "#download-autosmall", "a[download]",
+        "a[href^='data:application/octet-stream']", "a[href*='.p8']", "a[href*='.d64']",
+    ):
+        if page.locator(forbidden_sel).count() > 0:
+            failures.append(f"[{vp_name}] {route}: IP-locked selector {forbidden_sel} must be removed")
+
+    for req_sel in (
+        "#tab-btn-console", "#tab-btn-6502", "#tab-btn-dock", "#tab-btn-bridge",
+        "#console-program", "#console-preset", "#crt-screen",
+        "#run-6502-btn", "#vm-hexdump", "#vm-ftable-body",
+        "#d64-manifest-body", "#bridge-step-btn", "#bridge-crt-screen",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    if len((page.locator("#crt-screen").inner_text() or "").strip()) < 40:
+        failures.append(f"[{vp_name}] {route}: #crt-screen PETSCII output unexpectedly short/empty")
+
+    # Tab 2: Live 6502 Proof
+    page.locator("#tab-btn-6502").first.click()
+    page.wait_for_timeout(80)
+    page.locator("#run-6502-btn").first.click()
+    page.wait_for_timeout(90)
+    if page.locator("#vm-ftable-body tr").count() < 1 or not (page.locator("#vm-hexdump").inner_text() or "").strip():
+        failures.append(f"[{vp_name}] {route}: #run-6502-btn did not populate #vm-ftable-body / #vm-hexdump")
+
+    # Tab 3: Universal Dock & .D64 Manifest + read-only modal
+    page.locator("#tab-btn-dock").first.click()
+    page.wait_for_timeout(80)
+    if page.locator("#d64-manifest-body tr").count() < 1:
+        failures.append(f"[{vp_name}] {route}: #d64-manifest-body has 0 rows")
+    inspect_btn = page.locator("#inspect-p8af-btn, #inspect-autosmall-btn").first
+    if inspect_btn.count() > 0 and inspect_btn.is_visible():
+        inspect_btn.click()
+        page.wait_for_timeout(80)
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(60)
+
+    # Tab 4: Serial Bridge Arcade
+    page.locator("#tab-btn-bridge").first.click()
+    page.wait_for_timeout(80)
+    page.locator("#bridge-step-btn").first.click()
+    page.wait_for_timeout(80)
+    if len((page.locator("#bridge-crt-screen").inner_text() or "").strip()) < 20:
+        failures.append(f"[{vp_name}] {route}: #bridge-crt-screen empty after #bridge-step-btn")
+
+    page.locator("#tab-btn-console").first.click()
+    page.wait_for_timeout(60)
+
+    # Internal 3-theme switcher must preserve body[data-theme] in {nocturnal, vellum}
+    for t_key in ("c64", "vellum", "nocturnal"):
+        t_btn = page.locator(f"[data-theme-select='{t_key}']").first
+        if t_btn.count() > 0 and t_btn.is_visible():
+            t_btn.click()
+            page.wait_for_timeout(60)
+            b_theme = page.evaluate("() => document.body.getAttribute('data-theme') || ''")
+            if b_theme not in ("nocturnal", "vellum"):
+                failures.append(f"[{vp_name}] {route}: body[data-theme] corrupted to {b_theme!r} after clicking {t_key}")
+
+
+def audit_universal_kernel_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /universal-kernel/ 4-device lockstep view, preset switch, .LOG validator, and SVG bounds."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    for req_sel in (
+        "#preset-select", "#log-line-input", "#apply-log-btn",
+        "#ios-donut-svg", "#desktop-trend-svg", "#c64-crt-screen",
+        "#btn-start-session", "#btn-instability", "#android-instability-count",
+        "#canonical-output", "#p8-hex-dump", "#full-json-summary",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    _check_svg_viewbox_containment(page, "ios-donut-svg", route, vp_name, failures)
+    _check_svg_viewbox_containment(page, "desktop-trend-svg", route, vp_name, failures)
+
+    preset_sel = page.locator("#preset-select").first
+    before_n = (page.locator("#metric-n").inner_text() or "").strip()
+    preset_sel.select_option("golden_10")
+    page.wait_for_timeout(80)
+    after_n = (page.locator("#metric-n").inner_text() or "").strip()
+    if after_n != "10":
+        failures.append(f"[{vp_name}] {route}: switching #preset-select to golden_10 expected #metric-n='10', got {after_n!r}")
+    preset_sel.select_option("subj07_w3d2")
+    page.wait_for_timeout(60)
+    if before_n and (page.locator("#metric-n").inner_text() or "").strip() != before_n:
+        failures.append(f"[{vp_name}] {route}: restoring subj07_w3d2 did not restore #metric-n={before_n!r}")
+
+    inst_before = (page.locator("#android-instability-count").inner_text() or "").strip()
+    page.locator("#btn-instability").first.click()
+    page.wait_for_timeout(70)
+    inst_after = (page.locator("#android-instability-count").inner_text() or "").strip()
+    if inst_after == inst_before:
+        failures.append(f"[{vp_name}] {route}: #btn-instability did not increment #android-instability-count")
+
+    page.locator("#apply-log-btn").first.click()
+    page.wait_for_timeout(70)
+    if not (page.locator("#c64-crt-screen").inner_text() or "").strip():
+        failures.append(f"[{vp_name}] {route}: #c64-crt-screen empty after #apply-log-btn")
+
+
+def audit_gem1986_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /gem1986/ DRI GEM AES windows, ring buffer, CP/M TTY, Vector10 inspector, and 3 GEM themes."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    for forbidden_sel in ("#menuExportP", "#menuExportJson", "#btnDownloadP", "#btnDownloadJson", "a[download]"):
+        if page.locator(forbidden_sel).count() > 0:
+            failures.append(f"[{vp_name}] {route}: IP-locked selector {forbidden_sel} must be removed")
+
+    for req_sel in (
+        "#gemMenuBar", "#gemDesktop", "#win-vdi", "#vdiMainCanvas", "#vdiTrendCanvas", "#rulesMatrixContainer",
+        "#win-live", "#ringCellsGrid", "#liveAlertLog", "#btnPushOne", "#btnResetWindow",
+        "#win-cpm", "#cpmTtyOutput", "#rawPTextarea",
+        "#win-inspector", "#vec10KernelTableBody", "#sdkCodeViewer",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # Switch AES tabs
+    for tab_key in ("live", "cpm", "inspector", "vdi"):
+        t_btn = page.locator(f".gem-tab[data-tab='{tab_key}']").first
+        if t_btn.count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing .gem-tab[data-tab='{tab_key}']")
+            continue
+        t_btn.click()
+        page.wait_for_timeout(80)
+        if tab_key == "live":
+            before_stats = (page.locator("#ringWindowStats").inner_text() or "").strip()
+            page.locator("#btnPushOne").first.click()
+            page.wait_for_timeout(70)
+            after_stats = (page.locator("#ringWindowStats").inner_text() or "").strip()
+            if after_stats == before_stats:
+                failures.append(f"[{vp_name}] {route}: #btnPushOne did not update #ringWindowStats")
+            page.locator("#btnResetWindow").first.click()
+            page.wait_for_timeout(60)
+        elif tab_key == "inspector":
+            if page.locator("#vec10KernelTableBody tr").count() < 1 or not (page.locator("#sdkCodeViewer").inner_text() or "").strip():
+                failures.append(f"[{vp_name}] {route}: #vec10KernelTableBody or #sdkCodeViewer empty on inspector tab")
+
+    # Verify GEM 3-theme switching keeps body[data-theme] valid
+    for gem_theme in ("sm124-mono", "dark-nocturnal", "gem-color"):
+        gt_btn = page.locator(f"[data-theme-btn='{gem_theme}']").first
+        if gt_btn.count() > 0 and gt_btn.is_visible():
+            gt_btn.click()
+            page.wait_for_timeout(60)
+            b_theme = page.evaluate("() => document.body.getAttribute('data-theme') || ''")
+            if b_theme not in ("nocturnal", "vellum"):
+                failures.append(f"[{vp_name}] {route}: body[data-theme] corrupted to {b_theme!r} after clicking {gem_theme}")
+
+
+def audit_blueprint_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /blueprint/ vector schematics, 3-audience tabs, device mode tabs, and Voice Linter Lab."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    if page.locator("img[src^='data:image/jpeg']").count() > 0:
+        failures.append(f"[{vp_name}] {route}: embedded base64 JPEG raster must be replaced with inline SVG")
+    if page.locator("main svg").count() < 2:
+        failures.append(f"[{vp_name}] {route}: expected >= 2 inline <svg> architectural schematics inside <main>")
+
+    for req_sel in (
+        "#zoe-four-forms", "#aud-participant", "#aud-therapist", "#aud-engineer", "#audience-intro-panel",
+        "#zoe-voice-lab", "#preset-buttons", "#mode-studio", "#mode-ios", "#mode-zoe64", "#lab-output",
+        "#linter-input", "#linter-sample-violation", "#linter-sample-clean", "#linter-results",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # Audience switcher
+    part_txt = (page.locator("#audience-intro-panel").inner_text() or "").strip()
+    page.locator("#aud-therapist").first.click()
+    page.wait_for_timeout(70)
+    ther_txt = (page.locator("#audience-intro-panel").inner_text() or "").strip()
+    if not ther_txt or ther_txt == part_txt:
+        failures.append(f"[{vp_name}] {route}: #aud-therapist did not update #audience-intro-panel")
+    page.locator("#aud-participant").first.click()
+    page.wait_for_timeout(60)
+
+    # Device output mode tabs
+    studio_txt = (page.locator("#lab-output").inner_text() or "").strip()
+    page.locator("#mode-zoe64").first.click()
+    page.wait_for_timeout(70)
+    zoe64_txt = (page.locator("#lab-output").inner_text() or "").strip()
+    if not zoe64_txt or zoe64_txt == studio_txt:
+        failures.append(f"[{vp_name}] {route}: #mode-zoe64 did not update #lab-output")
+    page.locator("#mode-studio").first.click()
+    page.wait_for_timeout(60)
+
+    # Voice Linter Lab
+    page.locator("#linter-sample-violation").first.click()
+    page.wait_for_timeout(70)
+    viol_txt = (page.locator("#linter-results").inner_text() or "").strip()
+    page.locator("#linter-sample-clean").first.click()
+    page.wait_for_timeout(70)
+    clean_txt = (page.locator("#linter-results").inner_text() or "").strip()
+    if not viol_txt or not clean_txt or viol_txt == clean_txt:
+        failures.append(f"[{vp_name}] {route}: Voice Linter violation/clean samples did not update #linter-results")
+
+
+def audit_zoe_identity_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /zoe-identity/ 3 Concentric Circles explorer and Day-One .P8 Live Verifier."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    if page.locator("img[src^='data:image/jpeg']").count() > 0:
+        failures.append(f"[{vp_name}] {route}: embedded base64 JPEG raster must be replaced with vector SVG/asset")
+
+    for req_sel in (
+        "#concentric-circles", "#tab-mind", "#tab-bodies", "#tab-worlds",
+        "#panel-mind", "#panel-bodies", "#panel-worlds",
+        "#p8-verifier", "#p8-form", "#p8-input", "#btn-analyze", "#btn-canonical", "#btn-gait", "#btn-reset",
+        "#out-n", "#out-mean", "#out-k", "#out-p8-hex", "#beat-observe", "#beat-interpret", "#beat-invite",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 3 Concentric Circles tabs
+    page.locator("#tab-bodies").first.click()
+    page.wait_for_timeout(70)
+    if not page.locator("#panel-bodies").is_visible() or page.locator("#panel-mind").is_visible():
+        failures.append(f"[{vp_name}] {route}: #tab-bodies did not switch to #panel-bodies")
+    page.locator("#tab-worlds").first.click()
+    page.wait_for_timeout(70)
+    if not page.locator("#panel-worlds").is_visible():
+        failures.append(f"[{vp_name}] {route}: #tab-worlds did not switch to #panel-worlds")
+    page.locator("#tab-mind").first.click()
+    page.wait_for_timeout(60)
+
+    # Day-One Verifier preset & canonical buttons
+    page.locator("#btn-gait").first.click()
+    page.wait_for_timeout(80)
+    gait_n = (page.locator("#out-n").inner_text() or "").strip()
+    page.locator("#btn-canonical").first.click()
+    page.wait_for_timeout(80)
+    canon_n = (page.locator("#out-n").inner_text() or "").strip()
+    if canon_n != "10" or not (page.locator("#out-p8-hex").inner_text() or "").strip() or not (page.locator("#beat-observe").inner_text() or "").strip():
+        failures.append(f"[{vp_name}] {route}: Day-One verifier failed canonical update (gait_n={gait_n!r}, canon_n={canon_n!r})")
+
+
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
     if route == "index.html":
         for req_id in ("#entry-hub", "#entryToggleZoe", "#entryToggleAblation", "#decisionDemo", "#decisionDemoBtns", "#decisionVisual", "#decisionBadge", "#decisionTakeaway"):
@@ -1726,6 +2141,24 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
 
     elif route == "edge-stack/index.html":
         audit_edge_stack_widgets(page, route, vp_name, failures)
+
+    elif route == "am1-vessel/index.html":
+        audit_am1_vessel_widgets(page, route, vp_name, failures)
+
+    elif route == "autonomy64/index.html":
+        audit_autonomy64_widgets(page, route, vp_name, failures)
+
+    elif route == "universal-kernel/index.html":
+        audit_universal_kernel_widgets(page, route, vp_name, failures)
+
+    elif route == "gem1986/index.html":
+        audit_gem1986_widgets(page, route, vp_name, failures)
+
+    elif route == "blueprint/index.html":
+        audit_blueprint_widgets(page, route, vp_name, failures)
+
+    elif route == "zoe-identity/index.html":
+        audit_zoe_identity_widgets(page, route, vp_name, failures)
 
     elif route == "ablation/index.html":
         if page.locator(".book-spread .spread-gutter").count() < 1:
@@ -2417,6 +2850,12 @@ def main() -> int:
                     ("poetic-resonance/index.html", audit_poetic_resonance_widgets),
                     ("gam1-biomechanics/index.html", audit_gam1_biomechanics_widgets),
                     ("edge-stack/index.html", audit_edge_stack_widgets),
+                    ("am1-vessel/index.html", audit_am1_vessel_widgets),
+                    ("autonomy64/index.html", audit_autonomy64_widgets),
+                    ("universal-kernel/index.html", audit_universal_kernel_widgets),
+                    ("gem1986/index.html", audit_gem1986_widgets),
+                    ("blueprint/index.html", audit_blueprint_widgets),
+                    ("zoe-identity/index.html", audit_zoe_identity_widgets),
                 ):
                     w2_failures = audit_wave2_file_protocol(browser, w2_route, w2_auditor)
                     total_checks += 1

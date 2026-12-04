@@ -25,7 +25,7 @@
   var DESKTOP_NAV_ITEMS = [
     { slug: "home", label: "Home", path: "index.html", desc: "Zoe | Ablation centered entry, three-pillar introductions, previews, Buy & Values" },
     { slug: "zoe", label: "Zoe", path: "zoe/index.html", desc: "Interactive offline Zoe conversation room: multi-turn research partner showcase" },
-    { slug: "slides", label: "Slides", path: "slides/index.html", desc: "Interactive 9-deck research digest across 8 scientific & computing domains with downloadable .pptx decks" },
+    { slug: "slides", label: "Slides", path: "slides/index.html", desc: "Interactive 9-deck research digest across 8 scientific & computing domains (Request Full Technical Deck Under NDA)" },
     { slug: "autonomy-lab", label: "Autonomy Lab", path: "autonomy-lab/index.html", desc: "Zoe Swellmark Autonomy Lab: 5 normalized evaluation rulers, Multi-Backend Arena & Behavioral Tomography Scanner" },
     { slug: "ablation", label: "Ablation + GEM", path: "ablation/index.html", desc: "Ablation v3.0 + GEM 37+ ISA binary analysis workbench, CellGemma, Alt+M & 620 docs" },
     { slug: "buy", label: "Buy & Download", path: "buy/index.html", desc: "Ablation ($2,499 to $39,999/yr) & Zoe pricing configurator, static order packet & integrity manifest" },
@@ -35,7 +35,7 @@
   var MOBILE_NAV_ITEMS = [
     { slug: "home", label: "Home (Zoe | Ablation)", sub: "Centered Zoe | Ablation selector, introductions, live previews & overview", href: "index.html" },
     { slug: "zoe", label: "Zoe Conversation Room", sub: "100% offline multi-turn research partner showcase & Answer / Ask / Abstain gate", href: "zoe/index.html" },
-    { slug: "slides", label: "Research Slides Digest", sub: "Interactive 9-deck research digest across 8 domains with downloadable .pptx decks", href: "slides/index.html" },
+    { slug: "slides", label: "Research Slides Digest", sub: "Interactive 9-deck research digest across 8 domains (Request Full Technical Deck Under NDA)", href: "slides/index.html" },
     { slug: "autonomy-lab", label: "Zoe Swellmark Autonomy Lab", sub: "5 normalized evaluation rulers, Multi-Backend Arena & Behavioral Tomography Scanner", href: "autonomy-lab/index.html" },
     { slug: "ablation", label: "Ablation + GEM Workbench", sub: "37+ ISA static & symbolic binary analysis, CellGemma, Alt+M & 620 docs", href: "ablation/index.html" },
     { slug: "buy", label: "Buy, Download & Pricing", sub: "Ablation & Zoe package selector, static order packet & SHA-256/SHA-384 manifest", href: "buy/index.html" },
@@ -62,10 +62,10 @@
     {
       slug: "slides",
       title: "Research Slides Digest (9 Decks)",
-      sub: "Interactive 9-deck research digest across 8 scientific & computing domains with downloadable .pptx decks",
-      badge: "9 DECKS · PPTX",
+      sub: "Interactive 9-deck research digest across 8 scientific & computing domains (Request Full Technical Deck Under NDA)",
+      badge: "9 DECKS · NDA",
       href: "slides/index.html",
-      keywords: "slides pptx decks digest swellmark bandpass eight domains algorithms biology geometry optics"
+      keywords: "slides decks digest swellmark bandpass eight domains algorithms biology geometry optics nda"
     },
     {
       slug: "autonomy-lab",
@@ -89,7 +89,7 @@
       sub: "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified bandpass creativity optimization & clean-room poetic resonance",
       badge: "GATE 1 + RUST",
       href: "poetic-resonance/index.html",
-      keywords: "poetic resonance bandpass capped tsallis swellmark gate 1 js rust parity"
+      keywords: "poetic resonance bandpass swellmark gate 1 js rust parity"
     },
     {
       slug: "gam1-biomechanics",
@@ -106,6 +106,54 @@
       badge: "C++/C99/RUST",
       href: "edge-stack/index.html",
       keywords: "edge stack cpp c++ c99 c++17 rust abi parity 36/36 13/13"
+    },
+    {
+      slug: "am1-vessel",
+      title: "AM-1 Physical Vessel Studio",
+      sub: "4/4 CTest verified 5-tab physical vessel studio with LED bezel, 300s FDR rewind, Therapy Arcade & CAD/CAN decoder",
+      badge: "4/4 CTEST",
+      href: "am1-vessel/index.html",
+      keywords: "am-1 am1 vessel studio ctest led fdr therapy arcade universal dock cad can udp 4/4"
+    },
+    {
+      slug: "autonomy64",
+      title: "Autonomy Console 64 Studio",
+      sub: "61/61 pytest + .D64 verified 40x25 PETSCII CRT, live $C000 6502 VM stepper, Universal Dock & Serial Bridge",
+      badge: "61/61 PYTEST",
+      href: "autonomy64/index.html",
+      keywords: "autonomy64 c64 commodore 64 6502 petscii crt d64 universal dock serial bridge 61/61"
+    },
+    {
+      slug: "universal-kernel",
+      title: "Universal Kernel 4-Device Lockstep",
+      sub: "18/18 pytest + 6-runtime 0-ULP bit-exact parity across iPhone SwiftUI, Android Tablet, Desktop & C64 CRT",
+      badge: "0-ULP 6-RUNTIME",
+      href: "universal-kernel/index.html",
+      keywords: "universal kernel lockstep 4-device iphone android desktop c64 0-ulp c99 cpp rust jvm js python 18/18"
+    },
+    {
+      slug: "gem1986",
+      title: "DRI GEM (1986) Autonomy Workstation",
+      sub: "25/25 pytest + ASan/UBSan + 116 fuzz vectors: Digital Research GEM desktop, 2x2 dither & subj07 cohort telemetry",
+      badge: "25/25 PYTEST",
+      href: "gem1986/index.html",
+      keywords: "gem1986 dri gem 1986 atari sm124 dither aes window subj07 asan ubsan fuzz 25/25"
+    },
+    {
+      slug: "blueprint",
+      title: "Collaborative Blueprint & 4-Form Architecture",
+      sub: "26/26 pytest verified master editorial blueprint unifying Zoe Box, Zoe Studio, Zoe Kernel & Zoe 64 + linter lab",
+      badge: "26/26 PYTEST",
+      href: "blueprint/index.html",
+      keywords: "blueprint 4-form zoe box studio kernel 64 reflection constitutional linter 26/26"
+    },
+    {
+      slug: "zoe-identity",
+      title: "Her Name Is Zoe Identity Guide",
+      sub: "CTest 0-warn + 10/10 pytest verified identity & language guide, 3 concentric circles & Day-One verification replay",
+      badge: "10/10 PYTEST",
+      href: "zoe-identity/index.html",
+      keywords: "zoe identity day1 day one concentric circles verification ctest 10/10"
     },
     {
       slug: "values",
@@ -159,7 +207,7 @@
       sub: "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified bandpass creativity optimization & clean-room poetic resonance",
       badge: "GATE 1 + RUST",
       href: "poetic-resonance/index.html",
-      keywords: "poetic resonance bandpass capped tsallis swellmark gate 1 js rust parity"
+      keywords: "poetic resonance bandpass swellmark gate 1 js rust parity"
     },
     {
       slug: "gam1-biomechanics",
@@ -176,6 +224,54 @@
       badge: "C++/C99/RUST",
       href: "edge-stack/index.html",
       keywords: "edge stack cpp c++ c99 c++17 rust abi parity 36/36 13/13"
+    },
+    {
+      slug: "am1-vessel",
+      title: "AM-1 Physical Vessel Studio",
+      sub: "4/4 CTest verified 5-tab physical vessel studio with LED bezel, 300s FDR rewind, Therapy Arcade & CAD/CAN decoder",
+      badge: "4/4 CTEST",
+      href: "am1-vessel/index.html",
+      keywords: "am-1 am1 vessel studio ctest led fdr therapy arcade universal dock cad can udp 4/4"
+    },
+    {
+      slug: "autonomy64",
+      title: "Autonomy Console 64 Studio",
+      sub: "61/61 pytest + .D64 verified 40x25 PETSCII CRT, live $C000 6502 VM stepper, Universal Dock & Serial Bridge",
+      badge: "61/61 PYTEST",
+      href: "autonomy64/index.html",
+      keywords: "autonomy64 c64 commodore 64 6502 petscii crt d64 universal dock serial bridge 61/61"
+    },
+    {
+      slug: "universal-kernel",
+      title: "Universal Kernel 4-Device Lockstep",
+      sub: "18/18 pytest + 6-runtime 0-ULP bit-exact parity across iPhone SwiftUI, Android Tablet, Desktop & C64 CRT",
+      badge: "0-ULP 6-RUNTIME",
+      href: "universal-kernel/index.html",
+      keywords: "universal kernel lockstep 4-device iphone android desktop c64 0-ulp c99 cpp rust jvm js python 18/18"
+    },
+    {
+      slug: "gem1986",
+      title: "DRI GEM (1986) Autonomy Workstation",
+      sub: "25/25 pytest + ASan/UBSan + 116 fuzz vectors: Digital Research GEM desktop, 2x2 dither & subj07 cohort telemetry",
+      badge: "25/25 PYTEST",
+      href: "gem1986/index.html",
+      keywords: "gem1986 dri gem 1986 atari sm124 dither aes window subj07 asan ubsan fuzz 25/25"
+    },
+    {
+      slug: "blueprint",
+      title: "Collaborative Blueprint & 4-Form Architecture",
+      sub: "26/26 pytest verified master editorial blueprint unifying Zoe Box, Zoe Studio, Zoe Kernel & Zoe 64 + linter lab",
+      badge: "26/26 PYTEST",
+      href: "blueprint/index.html",
+      keywords: "blueprint 4-form zoe box studio kernel 64 reflection constitutional linter 26/26"
+    },
+    {
+      slug: "zoe-identity",
+      title: "Her Name Is Zoe Identity Guide",
+      sub: "CTest 0-warn + 10/10 pytest verified identity & language guide, 3 concentric circles & Day-One verification replay",
+      badge: "10/10 PYTEST",
+      href: "zoe-identity/index.html",
+      keywords: "zoe identity day1 day one concentric circles verification ctest 10/10"
     }
   ];
   var searchIndexLoaded = false;
@@ -206,7 +302,18 @@
         return slugs[i];
       }
     }
-    var autonomyShowcaseSlugs = ["tomography-arena", "poetic-resonance", "gam1-biomechanics", "edge-stack"];
+    var autonomyShowcaseSlugs = [
+      "tomography-arena",
+      "poetic-resonance",
+      "gam1-biomechanics",
+      "edge-stack",
+      "am1-vessel",
+      "autonomy64",
+      "universal-kernel",
+      "gem1986",
+      "blueprint",
+      "zoe-identity"
+    ];
     for (var j = 0; j < autonomyShowcaseSlugs.length; j += 1) {
       if (path.indexOf("/" + autonomyShowcaseSlugs[j] + "/") !== -1) {
         return "autonomy-lab";
@@ -504,7 +611,7 @@
 
     function isZoeOrValuesHref(href) {
       var clean = cleanRouteHref(href);
-      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
+      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack|am1-vessel|autonomy64|universal-kernel|gem1986|blueprint|zoe-identity)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
     }
 
     function renderDirectory(filterText) {

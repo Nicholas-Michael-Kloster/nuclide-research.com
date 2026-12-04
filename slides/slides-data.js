@@ -18,11 +18,10 @@ window.NUCLIDE_SLIDES_FALLBACK = {
   "swellmark_selection_summary": {
     "selected_granularity": "G_8",
     "selected_hierarchy": "master_plus_8_areas",
-    "k_band": 0.52,
-    "tau_min": 0.06,
-    "tau_max": 0.22,
-    "alpha": 1.75,
-    "lam": 0.35
+    "bandpass_mass_display": "0.5200",
+    "floor_label": "0.06",
+    "ceiling_label": "0.22",
+    "tail_leak": "0.0%"
   },
   "decks": [
     {
@@ -42,7 +41,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         "signet": "hat"
       },
       "accent_token": "ruby",
-      "pptx_filename": "00-master-overview.pptx",
       "slide_count": 12,
       "slides": [
         {
@@ -84,7 +82,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport, mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1 | Stage: diverge/concept | Title R_tau=20.511771 R100=33.2336 | Body words=53 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport, mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=53 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "alg-sympy-16-theorems",
             "alg-knot-lebesgue-16llm",
@@ -141,7 +139,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "kind": "bandpass",
             "floor_default": 0.06,
             "ceiling_default": 0.22,
-            "k_band": 0.52,
             "tail_leak": 0.0,
             "surviving_count": 8,
             "bars": [
@@ -225,9 +222,407 @@ window.NUCLIDE_SLIDES_FALLBACK = {
                 "utility": 0.9365,
                 "status": "surviving"
               }
-            ]
+            ],
+            "snapshots": {
+              "0.02_0.04": {
+                "surviving": 8,
+                "capped": 8,
+                "mass": 0.16,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.06": {
+                "surviving": 8,
+                "capped": 8,
+                "mass": 0.32,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.08": {
+                "surviving": 8,
+                "capped": 8,
+                "mass": 0.48,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.10": {
+                "surviving": 8,
+                "capped": 7,
+                "mass": 0.6321,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.12": {
+                "surviving": 8,
+                "capped": 4,
+                "mass": 0.761,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.14": {
+                "surviving": 8,
+                "capped": 2,
+                "mass": 0.8181,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.16": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.84,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.18": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.84,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.20": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.84,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.22": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.84,
+                "tail_leak_pct": 0.0
+              },
+              "0.02_0.24": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.84,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.06": {
+                "surviving": 8,
+                "capped": 8,
+                "mass": 0.16,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.08": {
+                "surviving": 8,
+                "capped": 8,
+                "mass": 0.32,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.10": {
+                "surviving": 8,
+                "capped": 7,
+                "mass": 0.4721,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.12": {
+                "surviving": 8,
+                "capped": 4,
+                "mass": 0.601,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.14": {
+                "surviving": 8,
+                "capped": 2,
+                "mass": 0.6581,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.16": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.68,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.18": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.68,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.20": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.68,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.22": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.68,
+                "tail_leak_pct": 0.0
+              },
+              "0.04_0.24": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.68,
+                "tail_leak_pct": 0.0
+              },
+              "0.06_0.08": {
+                "surviving": 8,
+                "capped": 8,
+                "mass": 0.16,
+                "tail_leak_pct": 0.0
+              },
+              "0.06_0.10": {
+                "surviving": 8,
+                "capped": 7,
+                "mass": 0.3121,
+                "tail_leak_pct": 0.0
+              },
+              "0.06_0.12": {
+                "surviving": 8,
+                "capped": 4,
+                "mass": 0.441,
+                "tail_leak_pct": 0.0
+              },
+              "0.06_0.14": {
+                "surviving": 8,
+                "capped": 2,
+                "mass": 0.4981,
+                "tail_leak_pct": 0.0
+              },
+              "0.06_0.16": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.52,
+                "tail_leak_pct": 0.0
+              },
+              "0.06_0.18": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.52,
+                "tail_leak_pct": 0.0
+              },
+              "0.06_0.20": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.52,
+                "tail_leak_pct": 0.0
+              },
+              "0.06_0.22": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.52,
+                "tail_leak_pct": 0.0
+              },
+              "0.06_0.24": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.52,
+                "tail_leak_pct": 0.0
+              },
+              "0.08_0.10": {
+                "surviving": 8,
+                "capped": 7,
+                "mass": 0.1521,
+                "tail_leak_pct": 0.0
+              },
+              "0.08_0.12": {
+                "surviving": 8,
+                "capped": 4,
+                "mass": 0.281,
+                "tail_leak_pct": 0.0
+              },
+              "0.08_0.14": {
+                "surviving": 8,
+                "capped": 2,
+                "mass": 0.3381,
+                "tail_leak_pct": 0.0
+              },
+              "0.08_0.16": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.36,
+                "tail_leak_pct": 0.0
+              },
+              "0.08_0.18": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.36,
+                "tail_leak_pct": 0.0
+              },
+              "0.08_0.20": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.36,
+                "tail_leak_pct": 0.0
+              },
+              "0.08_0.22": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.36,
+                "tail_leak_pct": 0.0
+              },
+              "0.08_0.24": {
+                "surviving": 8,
+                "capped": 0,
+                "mass": 0.36,
+                "tail_leak_pct": 0.0
+              },
+              "0.10_0.12": {
+                "surviving": 7,
+                "capped": 4,
+                "mass": 0.129,
+                "tail_leak_pct": 9.2
+              },
+              "0.10_0.14": {
+                "surviving": 7,
+                "capped": 2,
+                "mass": 0.186,
+                "tail_leak_pct": 9.2
+              },
+              "0.10_0.16": {
+                "surviving": 7,
+                "capped": 0,
+                "mass": 0.2079,
+                "tail_leak_pct": 9.2
+              },
+              "0.10_0.18": {
+                "surviving": 7,
+                "capped": 0,
+                "mass": 0.2079,
+                "tail_leak_pct": 9.2
+              },
+              "0.10_0.20": {
+                "surviving": 7,
+                "capped": 0,
+                "mass": 0.2079,
+                "tail_leak_pct": 9.2
+              },
+              "0.10_0.22": {
+                "surviving": 7,
+                "capped": 0,
+                "mass": 0.2079,
+                "tail_leak_pct": 9.2
+              },
+              "0.10_0.24": {
+                "surviving": 7,
+                "capped": 0,
+                "mass": 0.2079,
+                "tail_leak_pct": 9.2
+              },
+              "0.12_0.14": {
+                "surviving": 4,
+                "capped": 2,
+                "mass": 0.0571,
+                "tail_leak_pct": 44.1
+              },
+              "0.12_0.16": {
+                "surviving": 4,
+                "capped": 0,
+                "mass": 0.079,
+                "tail_leak_pct": 44.1
+              },
+              "0.12_0.18": {
+                "surviving": 4,
+                "capped": 0,
+                "mass": 0.079,
+                "tail_leak_pct": 44.1
+              },
+              "0.12_0.20": {
+                "surviving": 4,
+                "capped": 0,
+                "mass": 0.079,
+                "tail_leak_pct": 44.1
+              },
+              "0.12_0.22": {
+                "surviving": 4,
+                "capped": 0,
+                "mass": 0.079,
+                "tail_leak_pct": 44.1
+              },
+              "0.12_0.24": {
+                "surviving": 4,
+                "capped": 0,
+                "mass": 0.079,
+                "tail_leak_pct": 44.1
+              },
+              "0.14_0.16": {
+                "surviving": 2,
+                "capped": 0,
+                "mass": 0.0219,
+                "tail_leak_pct": 69.8
+              },
+              "0.14_0.18": {
+                "surviving": 2,
+                "capped": 0,
+                "mass": 0.0219,
+                "tail_leak_pct": 69.8
+              },
+              "0.14_0.20": {
+                "surviving": 2,
+                "capped": 0,
+                "mass": 0.0219,
+                "tail_leak_pct": 69.8
+              },
+              "0.14_0.22": {
+                "surviving": 2,
+                "capped": 0,
+                "mass": 0.0219,
+                "tail_leak_pct": 69.8
+              },
+              "0.14_0.24": {
+                "surviving": 2,
+                "capped": 0,
+                "mass": 0.0219,
+                "tail_leak_pct": 69.8
+              },
+              "0.16_0.18": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              },
+              "0.16_0.20": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              },
+              "0.16_0.22": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              },
+              "0.16_0.24": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              },
+              "0.18_0.20": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              },
+              "0.18_0.22": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              },
+              "0.18_0.24": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              },
+              "0.20_0.22": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              },
+              "0.20_0.24": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              },
+              "0.22_0.24": {
+                "surviving": 0,
+                "capped": 0,
+                "mass": 0.0,
+                "tail_leak_pct": 100.0
+              }
+            }
           },
-          "speaker_notes": "Sources: hcd-swellmark-bandpass-and-laws, alg-sympy-16-theorems | Contracts: zoe-swellmark-engine/v1, zoe-metacognition-proof-packet/v1 | Stage: diverge/concept | Title R_tau=18.6734 R100=45.4976 | Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: hcd-swellmark-bandpass-and-laws, alg-sympy-16-theorems | Contracts: zoe-swellmark-engine/v1, zoe-metacognition-proof-packet/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "hcd-swellmark-bandpass-and-laws",
             "alg-sympy-16-theorems"
@@ -276,7 +671,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/concept | Title R_tau=17.726566 R100=50.1678 | Body words=60 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=60 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "alg-sympy-16-theorems",
             "alg-knot-lebesgue-16llm",
@@ -326,7 +721,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/concept | Title R_tau=18.751134 R100=41.5077 | Body words=54 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=54 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "mi-six-baseline-shootout",
             "mi-open-llm-hallucination",
@@ -379,7 +774,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/draft | Title R_tau=20.806863 R100=38.1152 | Body words=58 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=58 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sys-zoe-gem-os-unification",
             "sys-ecosystem-ablation"
@@ -428,7 +823,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/draft | Title R_tau=16.895166 R100=42.2348 | Body words=54 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=54 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "fv-cryptanalysis-observatory",
             "fv-theorem13-stopping",
@@ -593,7 +988,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               }
             ]
           },
-          "speaker_notes": "Sources: hcd-sisters-atelier, mi-causal-ablation-and-brier | Contracts: zoe-9-sisters-creative-atelier/v1, zoe-theorem15-consensus/v1 | Stage: diverge/draft | Title R_tau=17.72242 R100=45.5205 | Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: hcd-sisters-atelier, mi-causal-ablation-and-brier | Contracts: zoe-9-sisters-creative-atelier/v1, zoe-theorem15-consensus/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "hcd-sisters-atelier",
             "mi-causal-ablation-and-brier"
@@ -642,7 +1037,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: crystallize/polish | Title R_tau=17.094446 R100=41.2073 | Body words=55 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=55 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "bio-botanical-atlas-c27",
             "bio-cycle2-3d-compactness",
@@ -693,7 +1088,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: crystallize/polish | Title R_tau=13.988621 R100=46.7422 | Body words=55 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=55 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sgb-dorothy-3d-observatory",
             "sgb-observatory-seal-and-docs",
@@ -744,7 +1139,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: crystallize/polish | Title R_tau=18.390842 R100=39.5396 | Body words=59 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=59 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "oam-theorem14-spatial-optics",
             "oam-native-voice-and-active-perception",
@@ -770,7 +1165,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           "prose": "Ten Design Laws govern focal clarity, contrast, typographic measure (45-75ch), line height (1.5-1.7), and working memory across 19 decks and 9 studio themes.",
           "bullets": [
             "Budgets enforce 25-60 words on prose slides, 15-35 on diagrams.",
-            "Poetic resonance scores titles around Goldilocks peak S* = 6.8.",
+            "Poetic resonance scores titles around verified resonance craft.",
             "Linter strips hype qualifiers and U+2014 em dashes."
           ],
           "metrics": [
@@ -791,13 +1186,13 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             }
           ],
           "reveal_steps": [
-            "Every slide title wins a 3-candidate R_tau selection gate.",
+            "Every slide title wins a multi-candidate editorial resonance gate.",
             "Nocturnal Obsidian and Daylight Vellum maintain WCAG AA/AAA contrast.",
             "Safety Abstain Gate halts if zero candidates clear the craft floor."
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: crystallize/polish | Title R_tau=11.694424 R100=42.917 | Body words=59 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=59 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "hcd-presentations-anthology",
             "hcd-sisters-atelier",
@@ -827,7 +1222,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           "metrics": [
             {
               "label": "Dual Outputs",
-              "value": "9 .pptx + Web",
+              "value": "9 Decks + Web",
               "unit": "100% title parity"
             },
             {
@@ -843,12 +1238,12 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "reveal_steps": [
             "Select any area deck below to inspect detailed controls and verifiers.",
-            "Download any .pptx file for offline or standard presentation import.",
+            "Request full technical decks under NDA via the licensing configurator.",
             "All claims remain computational research findings, not clinical advice."
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics, hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-groove-forensics-polyrhythm/v1, zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: crystallize/polish | Title R_tau=16.705196 R100=41.0023 | Body words=49 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics, hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-groove-forensics-polyrhythm/v1, zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=49 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "oam-native-voice-and-active-perception",
             "oam-event-causal-evaluation",
@@ -864,7 +1259,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "zoe-swellmark-engine/v1"
           ]
         }
-      ]
+      ],
+      "nda_request_path": "../buy/index.html"
     },
     {
       "id": "algorithms-info-theory",
@@ -883,7 +1279,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         "signet": "hat"
       },
       "accent_token": "orchid",
-      "pptx_filename": "01-algorithms-info-theory.pptx",
       "slide_count": 6,
       "slides": [
         {
@@ -919,7 +1314,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/concept | Title R_tau=16.356387 R100=33.058 | Body words=52 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=52 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "alg-sympy-16-theorems",
             "alg-knot-lebesgue-16llm",
@@ -996,7 +1391,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               "Naive forward versus retrograde divergence falls below chance at 0.40870 AUROC."
             ]
           },
-          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/concept | Title R_tau=14.62061 R100=38.3181 | Body words=33 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=33 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "alg-sympy-16-theorems",
             "alg-knot-lebesgue-16llm",
@@ -1046,7 +1441,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/draft | Title R_tau=18.546585 R100=38.8817 | Body words=56 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=56 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "alg-sympy-16-theorems",
             "alg-knot-lebesgue-16llm",
@@ -1090,7 +1485,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/draft | Title R_tau=16.790935 R100=37.3006 | Body words=50 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=50 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "alg-sympy-16-theorems",
             "alg-knot-lebesgue-16llm",
@@ -1214,7 +1609,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               }
             ]
           },
-          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: crystallize/polish | Title R_tau=13.063953 R100=37.2351 | Body words=33 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=33 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "alg-sympy-16-theorems",
             "alg-knot-lebesgue-16llm",
@@ -1264,7 +1659,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: crystallize/polish | Title R_tau=11.16442 R100=37.8167 | Body words=48 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: alg-sympy-16-theorems, alg-knot-lebesgue-16llm, alg-wasserstein-optimal-transport | Contracts: zoe-metacognition-proof-packet/v1, zoe-research-chronicle/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=48 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "alg-sympy-16-theorems",
             "alg-knot-lebesgue-16llm",
@@ -1275,7 +1670,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "zoe-research-chronicle/v1"
           ]
         }
-      ]
+      ],
+      "nda_request_path": "../buy/index.html"
     },
     {
       "id": "machine-intelligence-calibration",
@@ -1294,7 +1690,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         "signet": "ruby"
       },
       "accent_token": "ruby",
-      "pptx_filename": "02-machine-intelligence-calibration.pptx",
       "slide_count": 6,
       "slides": [
         {
@@ -1330,7 +1725,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/concept | Title R_tau=16.071213 R100=37.8059 | Body words=55 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=55 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "mi-six-baseline-shootout",
             "mi-open-llm-hallucination",
@@ -1418,7 +1813,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               "Cloned echo-chamber committees collapse to zero disagreement (D_K = 0); l5_agi_qualified remains False."
             ]
           },
-          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/concept | Title R_tau=13.645524 R100=41.1498 | Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "mi-six-baseline-shootout",
             "mi-open-llm-hallucination",
@@ -1471,7 +1866,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/draft | Title R_tau=18.549689 R100=38.7204 | Body words=60 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=60 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "mi-six-baseline-shootout",
             "mi-open-llm-hallucination",
@@ -1518,7 +1913,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/draft | Title R_tau=14.544887 R100=42.4668 | Body words=56 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=56 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "mi-six-baseline-shootout",
             "mi-open-llm-hallucination",
@@ -1645,7 +2040,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               }
             ]
           },
-          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: crystallize/polish | Title R_tau=11.941292 R100=36.1752 | Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "mi-six-baseline-shootout",
             "mi-open-llm-hallucination",
@@ -1698,7 +2093,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: crystallize/polish | Title R_tau=15.675983 R100=33.0309 | Body words=52 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: mi-six-baseline-shootout, mi-open-llm-hallucination, mi-causal-ablation-and-brier, mi-l3-l5-research-cycles | Contracts: zoe-metacognition-proof-packet/v1, zoe-open-llm-hallucination-shootout/v1, zoe-theorem15-consensus/v1, zoe-l5-phase6-autonomous-frontier/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=52 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "mi-six-baseline-shootout",
             "mi-open-llm-hallucination",
@@ -1712,7 +2107,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "zoe-l5-phase6-autonomous-frontier/v1"
           ]
         }
-      ]
+      ],
+      "nda_request_path": "../buy/index.html"
     },
     {
       "id": "systems-os-infrastructure",
@@ -1731,7 +2127,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         "signet": "atari"
       },
       "accent_token": "mint",
-      "pptx_filename": "03-systems-os-infrastructure.pptx",
       "slide_count": 6,
       "slides": [
         {
@@ -1767,7 +2162,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/concept | Title R_tau=16.188613 R100=45.0127 | Body words=58 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=58 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sys-zoe-gem-os-unification",
             "sys-ecosystem-ablation"
@@ -1835,7 +2230,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               "Six folded legacy modules without standalone runtimes fold into parent OS units rather than inflating active unit counts."
             ]
           },
-          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/concept | Title R_tau=12.883529 R100=33.457 | Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sys-zoe-gem-os-unification",
             "sys-ecosystem-ablation"
@@ -1884,7 +2279,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/draft | Title R_tau=15.968771 R100=45.1695 | Body words=60 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=60 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sys-zoe-gem-os-unification",
             "sys-ecosystem-ablation"
@@ -1927,7 +2322,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/draft | Title R_tau=17.830673 R100=37.3356 | Body words=58 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=58 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sys-zoe-gem-os-unification",
             "sys-ecosystem-ablation"
@@ -2050,7 +2445,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               }
             ]
           },
-          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: crystallize/polish | Title R_tau=15.952622 R100=26.7425 | Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sys-zoe-gem-os-unification",
             "sys-ecosystem-ablation"
@@ -2099,7 +2494,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: crystallize/polish | Title R_tau=16.299276 R100=38.6404 | Body words=43 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sys-zoe-gem-os-unification, sys-ecosystem-ablation | Contracts: zoe-gem-os-unification/v2, zoe-ecosystem-ablation-re/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=43 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sys-zoe-gem-os-unification",
             "sys-ecosystem-ablation"
@@ -2109,7 +2504,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "zoe-ecosystem-ablation-re/v1"
           ]
         }
-      ]
+      ],
+      "nda_request_path": "../buy/index.html"
     },
     {
       "id": "formal-verification-safety",
@@ -2128,7 +2524,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         "signet": "sm124"
       },
       "accent_token": "aqua",
-      "pptx_filename": "04-formal-verification-safety.pptx",
       "slide_count": 6,
       "slides": [
         {
@@ -2164,7 +2559,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/concept | Title R_tau=14.670639 R100=42.5745 | Body words=55 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=55 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "fv-cryptanalysis-observatory",
             "fv-theorem13-stopping",
@@ -2251,7 +2646,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               "Theorem 13 triggers 0/200 (0.0%) false alarms on uniform-null streams; hostile AST/DoS probes are blocked 17/17."
             ]
           },
-          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/concept | Title R_tau=13.682416 R100=35.3491 | Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "fv-cryptanalysis-observatory",
             "fv-theorem13-stopping",
@@ -2304,7 +2699,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/draft | Title R_tau=24.528264 R100=36.1612 | Body words=59 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=59 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "fv-cryptanalysis-observatory",
             "fv-theorem13-stopping",
@@ -2351,7 +2746,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/draft | Title R_tau=19.41881 R100=39.6967 | Body words=53 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=53 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "fv-cryptanalysis-observatory",
             "fv-theorem13-stopping",
@@ -2478,7 +2873,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               }
             ]
           },
-          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: crystallize/polish | Title R_tau=11.908168 R100=44.2862 | Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "fv-cryptanalysis-observatory",
             "fv-theorem13-stopping",
@@ -2531,7 +2926,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: crystallize/polish | Title R_tau=11.289462 R100=39.9779 | Body words=51 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: fv-cryptanalysis-observatory, fv-theorem13-stopping, fv-mccabe-code-elegance, fv-l4-ast-and-firewall | Contracts: zoe-unified-cryptanalysis-observatory/v1, zoe-theorem13-stopping/v1, zoe-mccabe-elegance/v1, zoe-l4-multimodule-code-evolution/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=51 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "fv-cryptanalysis-observatory",
             "fv-theorem13-stopping",
@@ -2545,7 +2940,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "zoe-l4-multimodule-code-evolution/v1"
           ]
         }
-      ]
+      ],
+      "nda_request_path": "../buy/index.html"
     },
     {
       "id": "computational-biology-proteomics",
@@ -2564,7 +2960,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         "signet": "sprout"
       },
       "accent_token": "mint",
-      "pptx_filename": "05-computational-biology-proteomics.pptx",
       "slide_count": 6,
       "slides": [
         {
@@ -2600,7 +2995,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: diverge/concept | Title R_tau=14.97973 R100=39.5579 | Body words=46 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=46 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "bio-botanical-atlas-c27",
             "bio-cycle2-3d-compactness",
@@ -2678,7 +3073,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               "3/3 Baell-Holloway PAINS and permanent cation traps are flagged and rejected; naive toxins trigger Theorem 13 abstention."
             ]
           },
-          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: diverge/concept | Title R_tau=18.994623 R100=39.1751 | Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "bio-botanical-atlas-c27",
             "bio-cycle2-3d-compactness",
@@ -2729,7 +3124,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: diverge/draft | Title R_tau=21.720826 R100=30.477 | Body words=56 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=56 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "bio-botanical-atlas-c27",
             "bio-cycle2-3d-compactness",
@@ -2774,7 +3169,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: diverge/draft | Title R_tau=21.807624 R100=39.5276 | Body words=47 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=47 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "bio-botanical-atlas-c27",
             "bio-cycle2-3d-compactness",
@@ -2899,7 +3294,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               }
             ]
           },
-          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: crystallize/polish | Title R_tau=13.132033 R100=47.9753 | Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "bio-botanical-atlas-c27",
             "bio-cycle2-3d-compactness",
@@ -2950,7 +3345,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: crystallize/polish | Title R_tau=12.386352 R100=42.6428 | Body words=47 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: bio-botanical-atlas-c27, bio-cycle2-3d-compactness, bio-neuro-suite-workbench | Contracts: zoe-botanical-atlas-c27/v1, zoe-neurology-m1-cycle2/v1, zoe-neuro-suite/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=47 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "bio-botanical-atlas-c27",
             "bio-cycle2-3d-compactness",
@@ -2962,7 +3357,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "zoe-neuro-suite/v1"
           ]
         }
-      ]
+      ],
+      "nda_request_path": "../buy/index.html"
     },
     {
       "id": "spatial-geometry-biomechanics",
@@ -2981,7 +3377,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         "signet": "tetris"
       },
       "accent_token": "gold",
-      "pptx_filename": "06-spatial-geometry-biomechanics.pptx",
       "slide_count": 6,
       "slides": [
         {
@@ -3017,7 +3412,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: diverge/concept | Title R_tau=16.266843 R100=38.5595 | Body words=46 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=46 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sgb-dorothy-3d-observatory",
             "sgb-observatory-seal-and-docs",
@@ -3095,7 +3490,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               "98 markdown docs and 2,057 local links verify with zero broken references and zero patient-specific clinical claims."
             ]
           },
-          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: diverge/concept | Title R_tau=17.461976 R100=34.99 | Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=35 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sgb-dorothy-3d-observatory",
             "sgb-observatory-seal-and-docs",
@@ -3146,7 +3541,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: diverge/draft | Title R_tau=22.738625 R100=35.152 | Body words=58 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=58 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sgb-dorothy-3d-observatory",
             "sgb-observatory-seal-and-docs",
@@ -3191,7 +3586,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: diverge/draft | Title R_tau=18.458749 R100=36.3157 | Body words=49 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=49 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sgb-dorothy-3d-observatory",
             "sgb-observatory-seal-and-docs",
@@ -3316,7 +3711,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               }
             ]
           },
-          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: crystallize/polish | Title R_tau=12.814326 R100=37.5495 | Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sgb-dorothy-3d-observatory",
             "sgb-observatory-seal-and-docs",
@@ -3367,7 +3762,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: crystallize/polish | Title R_tau=13.680827 R100=35.331 | Body words=40 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: sgb-dorothy-3d-observatory, sgb-observatory-seal-and-docs, sgb-analytical-biomechanics | Contracts: zoe-dorothy-neurogarden-3d-gamma/v1, zoe-observatory-and-packages-evidence/v1, zoe-dorothy-biomechanics-workbench/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=40 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "sgb-dorothy-3d-observatory",
             "sgb-observatory-seal-and-docs",
@@ -3379,7 +3774,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "zoe-dorothy-biomechanics-workbench/v1"
           ]
         }
-      ]
+      ],
+      "nda_request_path": "../buy/index.html"
     },
     {
       "id": "optics-audio-multimodal",
@@ -3398,7 +3794,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         "signet": "prism"
       },
       "accent_token": "rose",
-      "pptx_filename": "07-optics-audio-multimodal.pptx",
       "slide_count": 6,
       "slides": [
         {
@@ -3434,7 +3829,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: diverge/concept | Title R_tau=19.528438 R100=40.2343 | Body words=48 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=48 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "oam-theorem14-spatial-optics",
             "oam-native-voice-and-active-perception",
@@ -3521,7 +3916,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               "Poisson noise rhythm control drops to PLV 0.10936 against 0.998-0.999 polyrhythm locks; event-causal validation records 0 false positives."
             ]
           },
-          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: diverge/concept | Title R_tau=17.095605 R100=39.4489 | Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=32 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "oam-theorem14-spatial-optics",
             "oam-native-voice-and-active-perception",
@@ -3574,7 +3969,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: diverge/draft | Title R_tau=19.286063 R100=39.8148 | Body words=59 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=59 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "oam-theorem14-spatial-optics",
             "oam-native-voice-and-active-perception",
@@ -3621,7 +4016,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: diverge/draft | Title R_tau=20.008174 R100=42.5739 | Body words=52 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=52 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "oam-theorem14-spatial-optics",
             "oam-native-voice-and-active-perception",
@@ -3748,7 +4143,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               }
             ]
           },
-          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: crystallize/polish | Title R_tau=14.240557 R100=40.2656 | Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "oam-theorem14-spatial-optics",
             "oam-native-voice-and-active-perception",
@@ -3801,7 +4196,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: crystallize/polish | Title R_tau=15.342837 R100=36.8117 | Body words=43 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: oam-theorem14-spatial-optics, oam-native-voice-and-active-perception, oam-event-causal-evaluation, oam-groove-forensics | Contracts: zoe-theorem14-optics/v1, zoe-native-voice/v1, zoe-event-causal-evaluation/v1, zoe-groove-forensics-polyrhythm/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=43 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "oam-theorem14-spatial-optics",
             "oam-native-voice-and-active-perception",
@@ -3815,7 +4210,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "zoe-groove-forensics-polyrhythm/v1"
           ]
         }
-      ]
+      ],
+      "nda_request_path": "../buy/index.html"
     },
     {
       "id": "human-ai-creative-design",
@@ -3834,7 +4230,6 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         "signet": "gem3"
       },
       "accent_token": "ruby",
-      "pptx_filename": "08-human-ai-creative-design.pptx",
       "slide_count": 6,
       "slides": [
         {
@@ -3846,7 +4241,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           "trajectory_sub_stage": "concept",
           "layout_mode": "editorial",
           "headline": "Turning editorial judgment into auditable mathematical and typographic gates.",
-          "prose": "Creative design combines 10 Design Laws, a 4-part critique discipline, 19 cataloged presentation decks, 9 independent studio themes, and Capped-Tsallis bandpass optimization with poetic resonance scoring.",
+          "prose": "Creative design combines 10 Design Laws, a 4-part critique discipline, 19 cataloged presentation decks, 9 independent studio themes, and proprietary bandpass creativity optimization with poetic resonance scoring.",
           "bullets": [
             "Enforces 1 focal point, 45-75ch measure, and 1.5-1.7 line height.",
             "Eliminates cliche monopolies above ceiling and noise below floor."
@@ -3870,7 +4265,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: diverge/concept | Title R_tau=16.338603 R100=40.3162 | Body words=54 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=54 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "hcd-presentations-anthology",
             "hcd-sisters-atelier",
@@ -3891,7 +4286,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           "trajectory_sub_stage": "concept",
           "layout_mode": "visual-diagram",
           "headline": "Four deterministic stages from taxonomy grouping to title selection.",
-          "prose": "Candidate concepts pass Capped-Tsallis optimization, Diverge-to-Crystallize pacing, resonance scoring, and automated hype linting.",
+          "prose": "Candidate concepts pass proprietary bandpass selection, Diverge-to-Crystallize pacing, resonance scoring, and automated hype linting.",
           "bullets": [
             "Covers 3 verified research artifacts.",
             "Enforces explicit negative controls at exit."
@@ -3939,8 +4334,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
                 "id": "hcd-swellmark-bandpass-and-laws",
                 "label": "Swellmark Bandpass, Resonance & 10 Design Laws",
                 "short_label": "Bandpass & 10 Laws",
-                "metric_label": "Design Laws & Goldilocks Peak",
-                "metric_value": "10 Design Laws, S*=6.8"
+                "metric_label": "Design Laws & Resonance",
+                "metric_value": "10 Design Laws, Audited"
               }
             ],
             "negative_controls": [
@@ -3948,7 +4343,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               "Safety Abstain Gate halts output whenever zero candidates clear the dynamic craft floor."
             ]
           },
-          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: diverge/concept | Title R_tau=14.604216 R100=39.8021 | Body words=33 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: diverge/concept | Executive Digest Verified| Body words=33 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "hcd-presentations-anthology",
             "hcd-sisters-atelier",
@@ -3963,7 +4358,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
         {
           "index": 3,
           "slide_id": "human-ai-creative-design-03-benchmarks",
-          "title": "19 Decks, 9 Studios, and Goldilocks Peak S* = 6.8",
+          "title": "19 Decks, 9 Studios, and Verified Resonance Craft",
           "kicker": "AREA 08 / QUANTITATIVE EVIDENCE",
           "trajectory_stage": "diverge",
           "trajectory_sub_stage": "draft",
@@ -3973,7 +4368,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           "bullets": [
             "10 Design Laws enforce 5 Structure and 5 Execution laws.",
             "Density modes calibrate 30-100w luxury to 120-450w utility.",
-            "Resonance peaks at S* = 6.8 with Fast-Map Crossover detection."
+            "Resonance peaks at verified resonance balance with crossover detection."
           ],
           "metrics": [
             {
@@ -3999,7 +4394,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: diverge/draft | Title R_tau=20.422987 R100=36.0108 | Body words=56 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=56 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "hcd-presentations-anthology",
             "hcd-sisters-atelier",
@@ -4024,7 +4419,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           "bullets": [
             "Safety Abstain Gate triggers ABSTAIN_AND_WIDEN when zero candidates clear floor.",
             "Measured-confidence linter rejects superlatives and false certainty.",
-            "Capped-Tsallis ceiling blocks single-winner cliche dominance."
+            "Upper-bound bandpass capping blocks single-winner cliche dominance."
           ],
           "metrics": [
             {
@@ -4044,7 +4439,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: diverge/draft | Title R_tau=20.176772 R100=46.2845 | Body words=49 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: diverge/draft | Executive Digest Verified| Body words=49 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "hcd-presentations-anthology",
             "hcd-sisters-atelier",
@@ -4169,7 +4564,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
               }
             ]
           },
-          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: crystallize/polish | Title R_tau=12.251904 R100=47.9323 | Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=34 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "hcd-presentations-anthology",
             "hcd-sisters-atelier",
@@ -4193,7 +4588,7 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           "prose": "Run pytest on Swellmark and audit scripts on this digest to verify word budgets, WCAG contrast, CSP headers, and zero hype violations.",
           "bullets": [
             "advisory_only=True, zero cloud tokens, zero personal attribution.",
-            "100% parity between OpenXML .pptx decks and static web viewer.",
+            "100% parity between verified archive summaries and static web viewer.",
             "Designer autonomy preserved in final 4-part critique log."
           ],
           "metrics": [
@@ -4215,12 +4610,12 @@ window.NUCLIDE_SLIDES_FALLBACK = {
           ],
           "reveal_steps": [
             "advisory_only=True, zero cloud tokens, zero personal attribution.",
-            "100% parity between OpenXML .pptx decks and static web viewer.",
+            "100% parity between verified archive summaries and static web viewer.",
             "Designer autonomy preserved in final 4-part critique log."
           ],
           "diagram_type": "none",
           "diagram_data": {},
-          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: crystallize/polish | Title R_tau=16.604791 R100=35.897 | Body words=57 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
+          "speaker_notes": "Sources: hcd-presentations-anthology, hcd-sisters-atelier, hcd-swellmark-bandpass-and-laws | Contracts: zoe-research-presentations-ledger/v1, zoe-9-sisters-creative-atelier/v1, zoe-swellmark-engine/v1 | Stage: crystallize/polish | Executive Digest Verified| Body words=57 | NuClide Research | advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False",
           "source_ids": [
             "hcd-presentations-anthology",
             "hcd-sisters-atelier",
@@ -4232,7 +4627,8 @@ window.NUCLIDE_SLIDES_FALLBACK = {
             "zoe-swellmark-engine/v1"
           ]
         }
-      ]
+      ],
+      "nda_request_path": "../buy/index.html"
     }
   ]
 };

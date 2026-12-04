@@ -110,7 +110,7 @@
     return sortedVals[lo] * (1 - frac) + sortedVals[hi] * frac;
   }
 
-  function interpolateLensPhi(bundle, lensName, val) {
+  function interpolateLensCurve(bundle, lensName, val) {
     var curve = bundle.lenses[lensName];
     if (!curve || curve.length === 0) {
       return val;
@@ -118,13 +118,13 @@
     var x = Math.max(0, Math.min(1, val));
     var idx = Math.floor(x / 0.02);
     if (idx >= curve.length - 1) {
-      return curve[curve.length - 1].phi;
+      return curve[curve.length - 1].curve_val;
     }
     var p0 = curve[idx];
     var p1 = curve[idx + 1];
-    var span = p1.tau - p0.tau;
-    var t = span > 0 ? (x - p0.tau) / span : 0;
-    return p0.phi * (1 - t) + p1.phi * t;
+    var span = p1.bar - p0.bar;
+    var t = span > 0 ? (x - p0.bar) / span : 0;
+    return p0.curve_val * (1 - t) + p1.curve_val * t;
   }
 
   function computeAggregateFromSessions(bundle, rows) {
@@ -150,14 +150,14 @@
         p75: 0,
         min_p: 0,
         max_p: 0,
-        a_tilde_050: 0,
-        a_tilde_070: 0,
-        a_tilde_085: 0,
-        k_phi: { uniform: 0, early: 0, late: 0, luxury: 0 },
+        tier_050: 0,
+        tier_070: 0,
+        tier_085: 0,
+        mastery_index: { uniform: 0, early: 0, late: 0, luxury: 0 },
         safety_violation_count: 0,
         torque_saturated_count: 0,
-        step_curve: bundle.tau_grid.map(function (t) {
-          return { tau: t, a_tilde: 0 };
+        step_curve: bundle.bar_grid.map(function (t) {
+          return { bar: t, tier_rate: 0 };
         })
       };
     }
@@ -179,24 +179,24 @@
     var kPhiMap = {};
     for (var l = 0; l < lenses.length; l += 1) {
       var lname = lenses[l];
-      if (rows.length === 1 && rows[0].k_phi && typeof rows[0].k_phi[lname] === "number") {
-        kPhiMap[lname] = rows[0].k_phi[lname];
+      if (rows.length === 1 && rows[0].mastery_index && typeof rows[0].mastery_index[lname] === "number") {
+        kPhiMap[lname] = rows[0].mastery_index[lname];
       } else {
         var acc = 0;
         for (var m = 0; m < rows.length; m += 1) {
-          acc += rows[m].k_phi[lname] * rows[m].n_cycles;
+          acc += rows[m].mastery_index[lname] * rows[m].n_cycles;
         }
         kPhiMap[lname] = acc / n;
       }
     }
-    var curve = bundle.tau_grid.map(function (t) {
+    var curve = bundle.bar_grid.map(function (t) {
       var pass = 0;
       for (var z = 0; z < n; z += 1) {
         if (sorted[z] > t) {
           pass += 1;
         }
       }
-      return { tau: t, a_tilde: pass / n };
+      return { bar: t, tier_rate: pass / n };
     });
 
     return {
@@ -208,10 +208,10 @@
       p75: quantile(sorted, 0.75),
       min_p: sorted[0],
       max_p: sorted[n - 1],
-      a_tilde_050: c50 / n,
-      a_tilde_070: c70 / n,
-      a_tilde_085: c85 / n,
-      k_phi: kPhiMap,
+      tier_050: c50 / n,
+      tier_070: c70 / n,
+      tier_085: c85 / n,
+      mastery_index: kPhiMap,
       safety_violation_count: safetyCount,
       torque_saturated_count: torqueCount,
       step_curve: curve
@@ -250,7 +250,7 @@
         var bottleneck = devices[0];
         for (var di = 0; di < devices.length; di += 1) {
           var dv = devices[di];
-          var kv = result[ctrl].by_device[dv].k_phi[lname];
+          var kv = result[ctrl].by_device[dv].mastery_index[lname];
           rVec.push(kv);
           byDev[dv] = kv;
           sumSq += kv * kv;
@@ -264,8 +264,8 @@
           R: rVec,
           by_device: byDev,
           l2_norm: Math.sqrt(sumSq),
-          mean_k_phi: sumK / devices.length,
-          min_k_phi: minK,
+          mean_mastery: sumK / devices.length,
+          min_mastery: minK,
           bottleneck_device: bottleneck
         };
       }
@@ -278,14 +278,14 @@
       result.deltas_v5_minus_v4.by_device[dev2] = {
         mean_p: a5.mean_p - a4.mean_p,
         median_p: a5.median_p - a4.median_p,
-        a_tilde_050: a5.a_tilde_050 - a4.a_tilde_050,
-        a_tilde_070: a5.a_tilde_070 - a4.a_tilde_070,
-        a_tilde_085: a5.a_tilde_085 - a4.a_tilde_085,
-        k_phi: {
-          uniform: a5.k_phi.uniform - a4.k_phi.uniform,
-          early: a5.k_phi.early - a4.k_phi.early,
-          late: a5.k_phi.late - a4.k_phi.late,
-          luxury: a5.k_phi.luxury - a4.k_phi.luxury
+        tier_050: a5.tier_050 - a4.tier_050,
+        tier_070: a5.tier_070 - a4.tier_070,
+        tier_085: a5.tier_085 - a4.tier_085,
+        mastery_index: {
+          uniform: a5.mastery_index.uniform - a4.mastery_index.uniform,
+          early: a5.mastery_index.early - a4.mastery_index.early,
+          late: a5.mastery_index.late - a4.mastery_index.late,
+          luxury: a5.mastery_index.luxury - a4.mastery_index.luxury
         }
       };
     }
@@ -301,8 +301,8 @@
           b5.R[2] - b4.R[2],
           b5.R[3] - b4.R[3]
         ],
-        mean_k_phi_delta: b5.mean_k_phi - b4.mean_k_phi,
-        min_k_phi_delta: b5.min_k_phi - b4.min_k_phi,
+        mean_mastery_delta: b5.mean_mastery - b4.mean_mastery,
+        min_mastery_delta: b5.min_mastery - b4.min_mastery,
         l2_norm_delta: b5.l2_norm - b4.l2_norm
       };
     }
@@ -347,12 +347,12 @@
       " cycles | mean=" + fmt(s.mean_p) +
       " | median=" + fmt(s.median_p) +
       " [IQR " + fmt(s.p25) + " to " + fmt(s.p75) + "]" +
-      " | A_tilde(0.50/0.70/0.85)=" +
-      fmt(s.a_tilde_050, 2) + " / " + fmt(s.a_tilde_070, 2) + " / " + fmt(s.a_tilde_085, 2) +
-      " | K_" + state.lens + "=" + fmt(s.k_phi[state.lens]);
+      " | Tiers(0.50/0.70/0.85)=" +
+      fmt(s.tier_050, 2) + " / " + fmt(s.tier_070, 2) + " / " + fmt(s.tier_085, 2) +
+      " | Mastery(" + state.lens + ")=" + fmt(s.mastery_index[state.lens]);
   }
 
-  /* Visual 1: Multi-Session A_tilde_{0.50, 0.70, 0.85} Progression Chart */
+  /* Visual 1: Multi-Session Quality Coverage Progression Chart */
   function renderProgressionChart(bundle) {
     var svg = document.getElementById("progressionSvg");
     if (!svg) return;
@@ -361,7 +361,7 @@
     var title = document.getElementById("progChartTitle");
     if (title) {
       title.textContent =
-        "Multi-Session A_tilde_{0.50, 0.70, 0.85} Progression (" +
+        "Multi-Session Quality Coverage Progression (" +
         DEVICE_LABELS[state.device] + ", " +
         (state.subject === "all" ? "All Subjects" : state.subject) + ")";
     }
@@ -391,18 +391,18 @@
 
     // Legend
     svg.appendChild(svgEl("line", { x1: 120, y1: 14, x2: 146, y2: 14, class: "svg-line-t50" }));
-    svg.appendChild(svgEl("text", { x: 152, y: 18, class: "svg-legend" }, "A_tilde_0.50"));
+    svg.appendChild(svgEl("text", { x: 152, y: 18, class: "svg-legend" }, "OK (0.50)"));
     svg.appendChild(svgEl("line", { x1: 274, y1: 14, x2: 300, y2: 14, class: "svg-line-t70" }));
-    svg.appendChild(svgEl("text", { x: 306, y: 18, class: "svg-legend" }, "A_tilde_0.70"));
+    svg.appendChild(svgEl("text", { x: 306, y: 18, class: "svg-legend" }, "Good (0.70)"));
     svg.appendChild(svgEl("line", { x1: 428, y1: 14, x2: 454, y2: 14, class: "svg-line-t85" }));
-    svg.appendChild(svgEl("text", { x: 460, y: 18, class: "svg-legend" }, "A_tilde_0.85"));
+    svg.appendChild(svgEl("text", { x: 460, y: 18, class: "svg-legend" }, "High (0.85)"));
 
     svg.appendChild(svgEl("text", {
       x: 18, y: (top + bottom) / 2,
       transform: "rotate(-90 18 " + ((top + bottom) / 2) + ")",
       "text-anchor": "middle",
       class: "svg-axis-label"
-    }, "Surviving cycle fraction A_tilde_tau"));
+    }, "Surviving cycle coverage fraction"));
 
     if (sessions.length === 0) {
       svg.appendChild(svgEl("text", {
@@ -421,9 +421,9 @@
       coords.push({
         item: sessions[i],
         x: xPos,
-        y50: bottom - s.a_tilde_050 * height,
-        y70: bottom - s.a_tilde_070 * height,
-        y85: bottom - s.a_tilde_085 * height
+        y50: bottom - s.tier_050 * height,
+        y70: bottom - s.tier_070 * height,
+        y85: bottom - s.tier_085 * height
       });
       svg.appendChild(svgEl("text", {
         x: xPos, y: bottom + 22, "text-anchor": "middle", class: "svg-tick"
@@ -453,7 +453,7 @@
 
       svg.appendChild(svgEl("text", {
         x: pt.x, y: pt.y85 - 10, "text-anchor": "middle", class: "svg-label-v4"
-      }, fmt(pt.item.summary.a_tilde_085, 2)));
+      }, fmt(pt.item.summary.tier_085, 2)));
 
       var hit = svgEl("rect", {
         x: pt.x - 36, y: top, width: 72, height: bottom - top + 28,
@@ -462,7 +462,7 @@
         role: "button",
         "aria-label": "Inspect session " + pt.item.session
       });
-      hit.appendChild(svgEl("title", {}, SESSION_SHORT[pt.item.session] + ": A_0.85=" + fmt(pt.item.summary.a_tilde_085)));
+      hit.appendChild(svgEl("title", {}, SESSION_SHORT[pt.item.session] + ": T_0.85=" + fmt(pt.item.summary.tier_085)));
       (function (captured) {
         hit.addEventListener("mouseenter", function () { updateSessionReadout(captured); });
         hit.addEventListener("click", function () { updateSessionReadout(captured); });
@@ -517,7 +517,7 @@
     svg.appendChild(svgEl("line", { x1: left, y1: yBar85, x2: right, y2: yBar85, class: "svg-ref-line" }));
     svg.appendChild(svgEl("text", {
       x: right - 4, y: yBar85 - 6, "text-anchor": "end", class: "svg-label-muted"
-    }, "tau = 0.85 high-autonomy reference"));
+    }, "0.85 high-mastery reference"));
 
     svg.appendChild(svgEl("text", {
       x: 18, y: (top + bottom) / 2,
@@ -590,18 +590,18 @@
     }
   }
 
-  /* Visual 3: Overlaid A_tilde_tau Step Curves + phi'(tau) Lens Density */
+  /* Visual 3: Overlaid Coverage Step Curves + Lens Density */
   function evalStepCurveAt(curve, tau) {
     var best = curve[0];
     var bestDiff = Infinity;
     for (var i = 0; i < curve.length; i += 1) {
-      var d = Math.abs(curve[i].tau - tau);
+      var d = Math.abs(curve[i].bar - tau);
       if (d < bestDiff) {
         bestDiff = d;
         best = curve[i];
       }
     }
-    return best ? best.a_tilde : 0;
+    return best ? best.tier_rate : 0;
   }
 
   function renderStepCurveChart(bundle, comp) {
@@ -616,7 +616,7 @@
     var title = document.getElementById("stepChartTitle");
     if (title) {
       title.textContent =
-        "Overlaid A_tilde_tau Step Curves (" +
+        "Overlaid Coverage Step Curves (" +
         DEVICE_LABELS[state.device] + ", " + LENS_LABELS[state.lens] + " Lens)";
     }
 
@@ -651,23 +651,23 @@
       x: 18, y: (top + bottom) / 2,
       transform: "rotate(-90 18 " + ((top + bottom) / 2) + ")",
       "text-anchor": "middle", class: "svg-axis-label"
-    }, "Normalized accessible volume A_tilde_tau"));
+    }, "Normalized quality coverage"));
     svg.appendChild(svgEl("text", {
       x: (left + right) / 2, y: bottom + 46,
       "text-anchor": "middle", class: "svg-axis-label"
-    }, "Autonomy threshold tau in [0, 1] (click chart or drag slider)"));
+    }, "Quality bar in [0, 1] (click chart or drag slider)"));
 
-    // Shaded phi'(tau) density scaled to its maximum
-    var maxPhiPrime = 1e-9;
+    // Shaded Lens density scaled to its maximum
+    var maxLensDensity = 1e-9;
     for (var pi = 0; pi < lensPts.length; pi += 1) {
-      if (lensPts[pi].phi_prime > maxPhiPrime) {
-        maxPhiPrime = lensPts[pi].phi_prime;
+      if (lensPts[pi].lens_density > maxLensDensity) {
+        maxLensDensity = lensPts[pi].lens_density;
       }
     }
     var densityLineD = "";
     for (var pj = 0; pj < lensPts.length; pj += 1) {
-      var px = left + lensPts[pj].tau * width;
-      var py = bottom - (lensPts[pj].phi_prime / maxPhiPrime) * height * 0.92;
+      var px = left + lensPts[pj].bar * width;
+      var py = bottom - (lensPts[pj].lens_density / maxLensDensity) * height * 0.92;
       densityLineD += (pj === 0 ? "M " : " L ") + px.toFixed(1) + "," + py.toFixed(1);
     }
     var densityAreaD = densityLineD + " L " + right + "," + bottom + " L " + left + "," + bottom + " Z";
@@ -679,12 +679,12 @@
       if (!curve || curve.length === 0) return "";
       var d = "";
       for (var idx = 0; idx < curve.length; idx += 1) {
-        var cx = left + curve[idx].tau * width;
-        var cy = bottom - curve[idx].a_tilde * height;
+        var cx = left + curve[idx].bar * width;
+        var cy = bottom - curve[idx].tier_rate * height;
         if (idx === 0) {
           d = "M " + cx.toFixed(1) + "," + cy.toFixed(1);
         } else {
-          var prevY = bottom - curve[idx - 1].a_tilde * height;
+          var prevY = bottom - curve[idx - 1].tier_rate * height;
           d += " L " + cx.toFixed(1) + "," + prevY.toFixed(1) + " L " + cx.toFixed(1) + "," + cy.toFixed(1);
         }
       }
@@ -697,15 +697,15 @@
     // Legend top
     svg.appendChild(svgEl("line", { x1: left + 10, y1: 14, x2: left + 36, y2: 14, class: "svg-step-v5" }));
     svg.appendChild(svgEl("text", { x: left + 42, y: 18, class: "svg-label-v5" },
-      "ctrl_v5 (K_phi = " + fmt(d5.k_phi[state.lens]) + ")"));
+      "ctrl_v5 (Mastery = " + fmt(d5.mastery_index[state.lens]) + ")"));
     svg.appendChild(svgEl("line", { x1: left + 230, y1: 14, x2: left + 256, y2: 14, class: "svg-step-v4" }));
     svg.appendChild(svgEl("text", { x: left + 262, y: 18, class: "svg-label-v4" },
-      "ctrl_v4 (K_phi = " + fmt(d4.k_phi[state.lens]) + ")"));
+      "ctrl_v4 (Mastery = " + fmt(d4.mastery_index[state.lens]) + ")"));
     svg.appendChild(svgEl("line", { x1: left + 455, y1: 14, x2: left + 481, y2: 14, class: "svg-phi-line" }));
     svg.appendChild(svgEl("text", { x: left + 487, y: 18, class: "svg-label-muted" },
-      "phi'(tau) density"));
+      "Lens density"));
 
-    // Interactive cursor tau*
+    // Interactive cursor bar
     var xStar = left + state.tauStar * width;
     var a4Star = evalStepCurveAt(d4.step_curve, state.tauStar);
     var a5Star = evalStepCurveAt(d5.step_curve, state.tauStar);
@@ -720,20 +720,20 @@
     var labelOffset = state.tauStar > 0.72 ? -8 : 8;
     svg.appendChild(svgEl("text", {
       x: xStar + labelOffset, y: top + 16, "text-anchor": anchorSide, class: "svg-legend"
-    }, "tau* = " + state.tauStar.toFixed(2)));
+    }, "Bar = " + state.tauStar.toFixed(2)));
 
     // Update live readout
-    var lensVal = evalPhiAtTau(lensPts, state.tauStar);
+    var lensVal = evalLensAtBar(lensPts, state.tauStar);
     var readout = document.getElementById("tauReadout");
     if (readout) {
       readout.textContent =
-        "tau* = " + state.tauStar.toFixed(2) +
-        " | v4 A_tilde = " + fmt(a4Star) +
-        " | v5 A_tilde = " + fmt(a5Star) +
-        " | phi'(tau*) = " + fmt(lensVal.phi_prime, 2);
+        "Bar = " + state.tauStar.toFixed(2) +
+        " | v4 Coverage = " + fmt(a4Star) +
+        " | v5 Coverage = " + fmt(a5Star) +
+        " | Lens density = " + fmt(lensVal.lens_density, 2);
     }
 
-    // Clickable overlay to scrub tau* directly on chart
+    // Clickable overlay to scrub quality bar directly on chart
     var overlay = svgEl("rect", {
       x: left, y: top, width: width, height: height, class: "svg-hit-zone"
     });
@@ -748,11 +748,11 @@
     svg.appendChild(overlay);
   }
 
-  function evalPhiAtTau(lensPts, tau) {
+  function evalLensAtBar(lensPts, tau) {
     var best = lensPts[0];
     var bestDiff = Infinity;
     for (var i = 0; i < lensPts.length; i += 1) {
-      var d = Math.abs(lensPts[i].tau - tau);
+      var d = Math.abs(lensPts[i].bar - tau);
       if (d < bestDiff) {
         bestDiff = d;
         best = lensPts[i];
@@ -775,10 +775,10 @@
         "Active " + LENS_LABELS[state.lens] + " lens (" +
         (state.subject === "all" ? "Cohort" : state.subject) + "): " +
         "ctrl_v5 R = (" + vec5.R.map(function (x) { return fmt(x, 3); }).join(", ") + ")" +
-        " | Mean K_phi = " + fmt(vec5.mean_k_phi) +
+        " | Mean Mastery = " + fmt(vec5.mean_mastery) +
         " | L2 = " + fmt(vec5.l2_norm) +
         " | Weakest-Link Bottleneck = " + DEVICE_LABELS[vec5.bottleneck_device] +
-        " (" + fmt(vec5.min_k_phi) + ", delta " + fmtDelta(dVec.min_k_phi_delta) + " vs v4)";
+        " (" + fmt(vec5.min_mastery) + ", delta " + fmtDelta(dVec.min_mastery_delta) + " vs v4)";
     }
 
     // 4A. Diamond Radar SVG
@@ -877,7 +877,7 @@
       }
       barSvg.appendChild(svgEl("text", {
         x: (bLeft + bRight) / 2, y: bBottom + 44, "text-anchor": "middle", class: "svg-axis-label"
-      }, "K_phi(" + state.lens + ") in [0, 1]"));
+      }, "Mastery Index (" + state.lens + ") in [0, 1]"));
 
       // Legend
       barSvg.appendChild(svgEl("rect", { x: 252, y: 8, width: 12, height: 12, class: "svg-bar-v5" }));
@@ -919,10 +919,10 @@
     var dl = comp.deltas_v5_minus_v4.by_device[state.device];
     var dBwv = comp.deltas_v5_minus_v4.body_wide_vector[state.lens];
 
-    // Hero emphasis numeral: body-wide mean K_phi delta for selected lens & subject
+    // Hero emphasis numeral: body-wide mean Mastery delta for selected lens & subject
     var heroBigNum = document.getElementById("heroBigNum");
     if (heroBigNum) {
-      heroBigNum.textContent = fmtDelta(dBwv.mean_k_phi_delta, 3);
+      heroBigNum.textContent = fmtDelta(dBwv.mean_mastery_delta, 3);
     }
 
     var kpiSliceLabel = document.getElementById("kpiSliceLabel");
@@ -942,19 +942,19 @@
         (state.subject === "all" ? "All 6 subjects" : state.subject) +
         " (" + d4.n_cycles + " v4 / " + d5.n_cycles + " v5 cycles)";
     }
-    if (kpiV4Val) kpiV4Val.textContent = fmt(d4.k_phi[state.lens]);
-    if (kpiV4Sub) kpiV4Sub.textContent = "Mean p = " + fmt(d4.mean_p) + " | A_0.85 = " + fmt(d4.a_tilde_085);
-    if (kpiV5Val) kpiV5Val.textContent = fmt(d5.k_phi[state.lens]);
-    if (kpiV5Sub) kpiV5Sub.textContent = "Mean p = " + fmt(d5.mean_p) + " | A_0.85 = " + fmt(d5.a_tilde_085);
+    if (kpiV4Val) kpiV4Val.textContent = fmt(d4.mastery_index[state.lens]);
+    if (kpiV4Sub) kpiV4Sub.textContent = "Mean p = " + fmt(d4.mean_p) + " | T_0.85 = " + fmt(d4.tier_085);
+    if (kpiV5Val) kpiV5Val.textContent = fmt(d5.mastery_index[state.lens]);
+    if (kpiV5Sub) kpiV5Sub.textContent = "Mean p = " + fmt(d5.mean_p) + " | T_0.85 = " + fmt(d5.tier_085);
 
-    var kDelta = dl.k_phi[state.lens];
+    var kDelta = dl.mastery_index[state.lens];
     if (kpiDeltaVal) {
       kpiDeltaVal.textContent = fmtDelta(kDelta);
       kpiDeltaVal.classList.toggle("delta-pos", kDelta >= 0);
       kpiDeltaVal.classList.toggle("delta-neg", kDelta < 0);
     }
     if (kpiDeltaSub) {
-      kpiDeltaSub.textContent = "A_tilde_0.85 delta: " + fmtDelta(dl.a_tilde_085);
+      kpiDeltaSub.textContent = "High Mastery (0.85) delta: " + fmtDelta(dl.tier_085);
     }
 
     // Comparator Table
@@ -978,13 +978,13 @@
         var cells = [
           { text: fmt(r4.mean_p), cls: "num" },
           { text: fmt(r5.mean_p), cls: "num" },
-          { text: fmt(r4.a_tilde_070), cls: "num" },
-          { text: fmt(r5.a_tilde_070), cls: "num" },
-          { text: fmt(r4.a_tilde_085), cls: "num" },
-          { text: fmt(r5.a_tilde_085), cls: "num" },
-          { text: fmt(r4.k_phi[state.lens]), cls: "num amber-strong" },
-          { text: fmt(r5.k_phi[state.lens]), cls: "num accent-strong" },
-          { text: fmtDelta(rd.k_phi[state.lens]), cls: "num " + (rd.k_phi[state.lens] >= 0 ? "delta-pos" : "delta-neg") },
+          { text: fmt(r4.tier_070), cls: "num" },
+          { text: fmt(r5.tier_070), cls: "num" },
+          { text: fmt(r4.tier_085), cls: "num" },
+          { text: fmt(r5.tier_085), cls: "num" },
+          { text: fmt(r4.mastery_index[state.lens]), cls: "num amber-strong" },
+          { text: fmt(r5.mastery_index[state.lens]), cls: "num accent-strong" },
+          { text: fmtDelta(rd.mastery_index[state.lens]), cls: "num " + (rd.mastery_index[state.lens] >= 0 ? "delta-pos" : "delta-neg") },
           { text: r4.safety_violation_count + " / " + r5.safety_violation_count, cls: "num" }
         ];
         for (var c = 0; c < cells.length; c += 1) {
@@ -1081,13 +1081,13 @@
     var bnV = document.getElementById("printBottleneckVal");
 
     if (v4R) v4R.textContent = vec4.R.map(function (x) { return fmt(x, 2); }).join(", ");
-    if (v4M) v4M.textContent = "Mean K_phi = " + fmt(vec4.mean_k_phi) + " | L2 = " + fmt(vec4.l2_norm);
+    if (v4M) v4M.textContent = "Mean Mastery = " + fmt(vec4.mean_mastery) + " | L2 = " + fmt(vec4.l2_norm);
     if (v5R) v5R.textContent = vec5.R.map(function (x) { return fmt(x, 2); }).join(", ");
-    if (v5M) v5M.textContent = "Mean K_phi = " + fmt(vec5.mean_k_phi) + " | L2 = " + fmt(vec5.l2_norm);
-    if (dM) dM.textContent = fmtDelta(dVec.mean_k_phi_delta);
+    if (v5M) v5M.textContent = "Mean Mastery = " + fmt(vec5.mean_mastery) + " | L2 = " + fmt(vec5.l2_norm);
+    if (dM) dM.textContent = fmtDelta(dVec.mean_mastery_delta);
     if (dL2) dL2.textContent = "L2 norm delta = " + fmtDelta(dVec.l2_norm_delta);
     if (bn) bn.textContent = vec5.bottleneck_device.toUpperCase();
-    if (bnV) bnV.textContent = "min K_phi = " + fmt(vec5.min_k_phi) + " (ctrl_v5)";
+    if (bnV) bnV.textContent = "min Mastery = " + fmt(vec5.min_mastery) + " (ctrl_v5)";
 
     var ptb = document.getElementById("printTableBody");
     if (ptb) {
@@ -1105,11 +1105,11 @@
 
         var vals = [
           fmt(r4.mean_p), fmt(r5.mean_p),
-          fmt(r4.a_tilde_050), fmt(r5.a_tilde_050),
-          fmt(r4.a_tilde_070), fmt(r5.a_tilde_070),
-          fmt(r4.a_tilde_085), fmt(r5.a_tilde_085),
-          fmt(r4.k_phi[state.lens]), fmt(r5.k_phi[state.lens]),
-          fmtDelta(rd.k_phi[state.lens])
+          fmt(r4.tier_050), fmt(r5.tier_050),
+          fmt(r4.tier_070), fmt(r5.tier_070),
+          fmt(r4.tier_085), fmt(r5.tier_085),
+          fmt(r4.mastery_index[state.lens]), fmt(r5.mastery_index[state.lens]),
+          fmtDelta(rd.mastery_index[state.lens])
         ];
         for (var vi = 0; vi < vals.length; vi += 1) {
           var td = document.createElement("td");
@@ -1238,16 +1238,16 @@
       sumComf += ep.components.comfort_fatigue_task;
       for (var li = 0; li < lensNames.length; li += 1) {
         var ln = lensNames[li];
-        kAcc[ln] += interpolateLensPhi(bundle, ln, p);
+        kAcc[ln] += interpolateLensCurve(bundle, ln, p);
       }
     }
     return {
       n_episodes: n,
       mean_p_task: sumP / n,
-      a_tilde_050: c50 / n,
-      a_tilde_070: c70 / n,
-      a_tilde_085: c85 / n,
-      k_phi: {
+      tier_050: c50 / n,
+      tier_070: c70 / n,
+      tier_085: c85 / n,
+      mastery_index: {
         uniform: kAcc.uniform / n,
         early: kAcc.early / n,
         late: kAcc.late / n,
@@ -1281,20 +1281,20 @@
     var durEl = document.getElementById("ftDurationSub");
     var colK = document.getElementById("ftColKPhi");
 
-    if (colK) colK.textContent = "K_phi (" + state.lens + ")";
+    if (colK) colK.textContent = "Mastery (" + state.lens + ")";
     if (v4MeanEl) v4MeanEl.textContent = fmt(v4.mean_p_task);
-    if (v4SubEl) v4SubEl.textContent = "K_phi = " + fmt(v4.k_phi[state.lens]) + " | Instability = " + v4.major_instability_count;
+    if (v4SubEl) v4SubEl.textContent = "Mastery = " + fmt(v4.mastery_index[state.lens]) + " | Instability = " + v4.major_instability_count;
     if (v5MeanEl) v5MeanEl.textContent = fmt(v5.mean_p_task);
-    if (v5SubEl) v5SubEl.textContent = "K_phi = " + fmt(v5.k_phi[state.lens]) + " | Instability = " + v5.major_instability_count;
+    if (v5SubEl) v5SubEl.textContent = "Mastery = " + fmt(v5.mastery_index[state.lens]) + " | Instability = " + v5.major_instability_count;
 
     var pDelta = v5.mean_p_task - v4.mean_p_task;
-    var kDelta = v5.k_phi[state.lens] - v4.k_phi[state.lens];
+    var kDelta = v5.mastery_index[state.lens] - v4.mastery_index[state.lens];
     if (dMeanEl) {
       dMeanEl.textContent = fmtDelta(pDelta);
       dMeanEl.classList.toggle("delta-pos", pDelta >= 0);
       dMeanEl.classList.toggle("delta-neg", pDelta < 0);
     }
-    if (dSubEl) dSubEl.textContent = "K_phi delta = " + fmtDelta(kDelta);
+    if (dSubEl) dSubEl.textContent = "Mastery delta = " + fmtDelta(kDelta);
     if (succEl) succEl.textContent = (v5.success_rate * 100).toFixed(1) + "%";
     if (durEl) durEl.textContent = "v5 mean " + v5.mean_duration_s.toFixed(1) + " s vs v4 " + v4.mean_duration_s.toFixed(1) + " s";
 
@@ -1330,10 +1330,10 @@
 
       var metrics = [
         { label: "Mean p_task", v4: v4.mean_p_task, v5: v5.mean_p_task },
-        { label: "A_tilde 0.50", v4: v4.a_tilde_050, v5: v5.a_tilde_050 },
-        { label: "A_tilde 0.70", v4: v4.a_tilde_070, v5: v5.a_tilde_070 },
-        { label: "A_tilde 0.85", v4: v4.a_tilde_085, v5: v5.a_tilde_085 },
-        { label: "K_phi (" + state.lens + ")", v4: v4.k_phi[state.lens], v5: v5.k_phi[state.lens] },
+        { label: "OK 0.50", v4: v4.tier_050, v5: v5.tier_050 },
+        { label: "Good 0.70", v4: v4.tier_070, v5: v5.tier_070 },
+        { label: "High 0.85", v4: v4.tier_085, v5: v5.tier_085 },
+        { label: "Mastery (" + state.lens + ")", v4: v4.mastery_index[state.lens], v5: v5.mastery_index[state.lens] },
         { label: "seg_quality", v4: v4.component_means.seg_quality, v5: v5.component_means.seg_quality },
         { label: "task_result", v4: v4.component_means.task_result, v5: v5.component_means.task_result },
         { label: "comfort_fat", v4: v4.component_means.comfort_fatigue_task, v5: v5.component_means.comfort_fatigue_task }
@@ -1382,9 +1382,9 @@
         var vals = [
           String(r.data.n_episodes),
           fmt(r.data.mean_p_task),
-          fmt(r.data.a_tilde_070),
-          fmt(r.data.a_tilde_085),
-          fmt(r.data.k_phi[state.lens]),
+          fmt(r.data.tier_070),
+          fmt(r.data.tier_085),
+          fmt(r.data.mastery_index[state.lens]),
           fmt(r.data.component_means.seg_quality),
           fmt(r.data.component_means.task_result),
           fmt(r.data.component_means.comfort_fatigue_task),
@@ -1473,8 +1473,8 @@
     }
 
     var overall = activeItem.overall || {};
-    var overallKPhi = (overall.k_phi && typeof overall.k_phi[state.lens] === "number")
-      ? fmt(overall.k_phi[state.lens])
+    var overallKPhi = (overall.mastery_index && typeof overall.mastery_index[state.lens] === "number")
+      ? fmt(overall.mastery_index[state.lens])
       : "0.000";
     if (callout) {
       callout.textContent =
@@ -1484,7 +1484,7 @@
         " (" + activeItem.controller_version + ", wk" + activeItem.week_of_rehab + ")" +
         " | Overall Events = " + (overall.n_events || 0) +
         " | Mean p = " + fmt(overall.mean_p || 0) +
-        " | K_" + state.lens + " = " + overallKPhi;
+        " | Mastery(" + state.lens + ") = " + overallKPhi;
     }
 
     if (tbody) {
@@ -1509,13 +1509,13 @@
         tdG.appendChild(spG);
         tr.appendChild(tdG);
 
-        var kp = g.k_phi || {};
+        var kp = g.mastery_index || {};
         var rowVals = [
           String(g.n_events || 0),
           fmt(g.mean_p || 0),
-          fmt(g.a_tilde_050 || 0),
-          fmt(g.a_tilde_070 || 0),
-          fmt(g.a_tilde_085 || 0),
+          fmt(g.tier_050 || 0),
+          fmt(g.tier_070 || 0),
+          fmt(g.tier_085 || 0),
           fmt(kp.early || 0),
           fmt(kp.late || 0),
           String(g.safety_violation_count || 0),
@@ -1579,7 +1579,7 @@
           controller_version: "error",
           week_of_rehab: 0,
           sha256_verified: false,
-          overall: { n_events: 0, mean_p: 0, k_phi: { uniform: 0, early: 0, late: 0, luxury: 0 } },
+          overall: { n_events: 0, mean_p: 0, mastery_index: { uniform: 0, early: 0, late: 0, luxury: 0 } },
           per_event_group: {}
         };
         state.cartridgeSourceLabel = "Local FileReader Error: " + String(err.message || err);
@@ -1592,7 +1592,7 @@
     reader.readAsText(file);
   }
 
-  /* Section 4d: Intra-Session A_tau(p) Safety Drift Advisories */
+  /* Section 4d: Intra-Session Safety Drift Advisories */
   function getSafetyAlertSessions(bundle) {
     if (state.liveAlertsSessions && state.liveAlertsSessions.length > 0) {
       return state.liveAlertsSessions;
@@ -1656,9 +1656,9 @@
       tr.appendChild(tdStatus);
 
       var numVals = [
-        fmt(rec.baseline_a_050),
-        fmt(rec.min_rolling_a_050),
-        fmt(rec.max_a_050_drop),
+        fmt(rec.baseline_tier_050),
+        fmt(rec.min_rolling_tier_050),
+        fmt(rec.max_tier_050_drop),
         String(rec.alert_count || 0)
       ];
       for (var ni = 0; ni < numVals.length; ni += 1) {
@@ -1673,7 +1673,7 @@
       if (rec.alerts && rec.alerts.length > 0 && rec.alerts[0].reasons) {
         tdReason.textContent = rec.alerts[0].reasons.join(", ");
       } else {
-        tdReason.textContent = "Rolling A_0.50 nominal";
+        tdReason.textContent = "Rolling T_0.50 nominal";
       }
       tr.appendChild(tdReason);
 
@@ -1710,22 +1710,15 @@
         var metaDiv = document.createElement("div");
         metaDiv.className = "mono";
         metaDiv.textContent =
-          "Target effort m* = " + fmt(pInfo.target_effort, 2) +
-          " | sigma_e = " + fmt(pInfo.sigma_err_cm, 1) + " cm" +
-          " | " + pInfo.tau_focus;
+          "Weeks " + (pInfo.week_range || "-") +
+          " | Target: " + (pInfo.target_band || "Calibrated Bar");
         card.appendChild(metaDiv);
 
-        var w = pInfo.weights || {};
         var wBox = document.createElement("div");
         wBox.className = "phase-weights-box";
         wBox.textContent =
-          "w_task=" + fmt(w.w_task, 2) +
-          ", w_smooth=" + fmt(w.w_smoothness, 2) +
-          ", w_effort=" + fmt(w.w_effort_balance, 2) +
-          ", w_comp=" + fmt(w.w_compensation_control, 2) +
-          ", w_load=" + fmt(w.w_load_safety, 2) +
-          ", w_comfort=" + fmt(w.w_comfort_pain, 2) +
-          " (sum=1.00)";
+          (pInfo.priority_summary || "Calibrated phase progression") +
+          " (Calibration spec under NDA)";
         card.appendChild(wBox);
 
         grid.appendChild(card);
@@ -1744,10 +1737,10 @@
         (state.subject === "all" ? "All Subjects" : state.subject) +
         " | " + state.activeSessionId + "): |X|=" + agg.n_cycles +
         " | Mean p_arm=" + fmt(agg.mean_p) +
-        " | K_" + state.lens + "^arm=" + fmt(agg.k_phi[state.lens]) +
-        " | A_tilde_0.50=" + (agg.a_tilde_050 * 100).toFixed(1) + "%" +
-        " | A_tilde_0.70=" + (agg.a_tilde_070 * 100).toFixed(1) + "%" +
-        " | A_tilde_0.85=" + (agg.a_tilde_085 * 100).toFixed(1) + "%";
+        " | Mastery(" + state.lens + ")=" + fmt(agg.mastery_index[state.lens]) +
+        " | T0.50=" + (agg.tier_050 * 100).toFixed(1) + "%" +
+        " | T0.70=" + (agg.tier_070 * 100).toFixed(1) + "%" +
+        " | T0.85=" + (agg.tier_085 * 100).toFixed(1) + "%";
     }
   }
 
@@ -1877,7 +1870,7 @@
     var st = computeScoreStats(scores);
     var kSum = 0;
     for (var i = 0; i < scores.length; i += 1) {
-      kSum += interpolateLensPhi(bundle, lensName, scores[i]);
+      kSum += interpolateLensCurve(bundle, lensName, scores[i]);
     }
     var kLens = scores.length > 0 ? kSum / scores.length : 0;
     var bins = computeHistogramBins(scores);
@@ -1890,8 +1883,8 @@
       "# advisory_only=true clinical_action_authorized=false",
       "SUBJ=" + subjectLabel + " SESS=" + sessionId + " TYPE=" + pType + " N=" + st.n,
       "MEAN=" + fmt(st.mean) + " MED=" + fmt(st.median) + " IQR=[" + fmt(st.p25) + "," + fmt(st.p75) + "]",
-      "A0.50=" + fmt(st.a050) + " A0.70=" + fmt(st.a070) + " A0.85=" + fmt(st.a085),
-      "K_UNIF=" + fmt(st.mean) + " K_" + lensName.toUpperCase() + "=" + fmt(kLens),
+      "T0.50=" + fmt(st.a050) + " T0.70=" + fmt(st.a070) + " T0.85=" + fmt(st.a085),
+      "M_UNIF=" + fmt(st.mean) + " M_" + lensName.toUpperCase() + "=" + fmt(kLens),
       "HIST 10-BIN [0.0..1.0]:"
     ];
     for (var idx = 0; idx < 10; idx += 1) {
@@ -1929,10 +1922,10 @@
       "median             : " + fmt(st.median, 6),
       "p25                : " + fmt(st.p25, 6),
       "p75                : " + fmt(st.p75, 6),
-      "A_0.50             : " + fmt(st.a050, 6) + " (" + st.c50 + "/" + st.n + ")",
-      "A_0.70             : " + fmt(st.a070, 6) + " (" + st.c70 + "/" + st.n + ")",
-      "A_0.85             : " + fmt(st.a085, 6) + " (" + st.c85 + "/" + st.n + ")",
-      "K_uniform          : " + fmt(st.mean, 6)
+      "Tier 0.50          : " + fmt(st.a050, 6) + " (" + st.c50 + "/" + st.n + ")",
+      "Tier 0.70          : " + fmt(st.a070, 6) + " (" + st.c70 + "/" + st.n + ")",
+      "Tier 0.85          : " + fmt(st.a085, 6) + " (" + st.c85 + "/" + st.n + ")",
+      "Mastery (uniform)  : " + fmt(st.mean, 6)
     ];
     return lines.join("\n");
   }
@@ -1985,8 +1978,8 @@
       "subject_id=" + subjectLabel + " p_type=" + pType + " sessions=" + order.length,
       padRight("SESSION", 18) + " | WK | " + padRight("CTRL", 8) + " | " +
         padLeft("N", 3) + " | " + padLeft("MEAN", 8) + " | " +
-        padLeft("A0.50", 8) + " | " + padLeft("A0.70", 8) + " | " +
-        padLeft("A0.85", 8) + " | " + padLeft("K_LATE", 8),
+        padLeft("T0.50", 8) + " | " + padLeft("T0.70", 8) + " | " +
+        padLeft("T0.85", 8) + " | " + padLeft("M_LATE", 8),
       "-------------------+----+----------+-----+----------+----------+----------+----------+----------"
     ];
     var sparkMean = "";
@@ -2001,7 +1994,7 @@
       var st = computeScoreStats(sc);
       var kSum = 0;
       for (var k = 0; k < sc.length; k += 1) {
-        kSum += interpolateLensPhi(bundle, "late", sc[k]);
+        kSum += interpolateLensCurve(bundle, "late", sc[k]);
       }
       var kLate = sc.length > 0 ? kSum / sc.length : 0;
       lines.push(
@@ -2021,11 +2014,11 @@
       lastRow = { mean: st.mean, kLate: kLate };
     }
     lines.push("SPARKLINE_MEAN     : [" + sparkMean + "] (scale: . _ - = + * # % @)");
-    lines.push("SPARKLINE_K_LATE   : [" + sparkLate + "]");
+    lines.push("SPARKLINE_M_LATE   : [" + sparkLate + "]");
     if (firstRow && lastRow) {
       lines.push(
         "DELTA_LATEST_FIRST : mean=" + fmtDelta(lastRow.mean - firstRow.mean, 4) +
-        "  k_late=" + fmtDelta(lastRow.kLate - firstRow.kLate, 4)
+        "  m_late=" + fmtDelta(lastRow.kLate - firstRow.kLate, 4)
       );
     }
     return lines.join("\n");
@@ -2054,7 +2047,7 @@
         { key: "walk_carry_place", label: "Walk-Carry-Place", ptype: "WALK_CARRY_PLACE" }
       ];
       var w1Lines = [
-        "MODALITY          MEAN_P  K_" + padRight(state.lens.toUpperCase(), 5) + " A_0.85",
+        "MODALITY          MEAN_P  K_" + padRight(state.lens.toUpperCase(), 5) + " T_0.85",
         "----------------------------------------"
       ];
       for (var mi = 0; mi < modList.length; mi += 1) {
@@ -2063,7 +2056,7 @@
         var mStats = computeScoreStats(mScores);
         var kAcc = 0;
         for (var ki = 0; ki < mScores.length; ki += 1) {
-          kAcc += interpolateLensPhi(bundle, state.lens, mScores[ki]);
+          kAcc += interpolateLensCurve(bundle, state.lens, mScores[ki]);
         }
         var kVal = mScores.length > 0 ? kAcc / mScores.length : 0;
         w1Lines.push(
@@ -2074,24 +2067,24 @@
       win1Pre.textContent = w1Lines.join("\n");
     }
 
-    // Window 2: VDI A_tilde_tau(p) Polyline SVG
+    // Window 2: VDI Coverage Polyline SVG
     var activePtype = PTYPE_BY_DEVICE[state.device] || "KNEE_GAIT";
     var devScores = collectAutoconScores(bundle, state.subject, state.activeSessionId, activePtype);
     var devStats = computeScoreStats(devScores);
     var devKAcc = 0;
     for (var dki = 0; dki < devScores.length; dki += 1) {
-      devKAcc += interpolateLensPhi(bundle, state.lens, devScores[dki]);
+      devKAcc += interpolateLensCurve(bundle, state.lens, devScores[dki]);
     }
     var devKVal = devScores.length > 0 ? devKAcc / devScores.length : 0;
 
     var win2Sub = document.getElementById("gemzWin2Sub");
     var win2Cap = document.getElementById("gemzWin2Caption");
-    if (win2Sub) win2Sub.textContent = "device=" + state.device + " | lens=" + state.lens + " | K_phi=" + fmt(devKVal);
+    if (win2Sub) win2Sub.textContent = "device=" + state.device + " | lens=" + state.lens + " | Mastery=" + fmt(devKVal);
     if (win2Cap) {
       win2Cap.textContent =
-        "tau=0.50: " + fmt(devStats.a050) +
-        " | tau=0.70: " + fmt(devStats.a070) +
-        " | tau=0.85: " + fmt(devStats.a085) +
+        "Bar=0.50: " + fmt(devStats.a050) +
+        " | Bar=0.70: " + fmt(devStats.a070) +
+        " | Bar=0.85: " + fmt(devStats.a085) +
         " | N=" + devStats.n;
     }
 
@@ -2109,7 +2102,7 @@
         vdiSvg.appendChild(svgEl("line", { x1: px, y1: gy, x2: px + pw, y2: gy, class: "gemz-svg-grid" }));
       }
 
-      var taus = bundle.tau_grid || [];
+      var taus = bundle.bar_grid || [];
       var coords = [];
       for (var ti = 0; ti < taus.length; ti += 1) {
         var tVal = taus[ti];
@@ -2175,18 +2168,18 @@
     }
     if (win4Pre) {
       var alertCount = 0;
-      var minRoll = activeAlert ? activeAlert.min_rolling_a_050 : devStats.a050;
-      var base50 = activeAlert ? activeAlert.baseline_a_050 : devStats.a050;
-      var maxDrop = activeAlert ? activeAlert.max_a_050_drop : 0;
+      var minRoll = activeAlert ? activeAlert.min_rolling_tier_050 : devStats.a050;
+      var base50 = activeAlert ? activeAlert.baseline_tier_050 : devStats.a050;
+      var maxDrop = activeAlert ? activeAlert.max_tier_050_drop : 0;
       for (var al = 0; al < matchingAlerts.length; al += 1) {
         alertCount += matchingAlerts[al].alert_count || 0;
-        if (matchingAlerts[al].min_rolling_a_050 < minRoll) minRoll = matchingAlerts[al].min_rolling_a_050;
-        if (matchingAlerts[al].max_a_050_drop > maxDrop) maxDrop = matchingAlerts[al].max_a_050_drop;
+        if (matchingAlerts[al].min_rolling_tier_050 < minRoll) minRoll = matchingAlerts[al].min_rolling_tier_050;
+        if (matchingAlerts[al].max_tier_050_drop > maxDrop) maxDrop = matchingAlerts[al].max_tier_050_drop;
       }
       var w4Lines = [
         "advisory_only=True | clinical_action_authorized=False",
-        "baseline_A0.50=" + fmt(base50) + "  min_rolling_A0.50=" + fmt(minRoll),
-        "max_drop=" + fmt(maxDrop) + " (trigger >= 0.150 or A0.50 < 0.600)",
+        "baseline_T0.50=" + fmt(base50) + "  min_rolling_T0.50=" + fmt(minRoll),
+        "max_drop=" + fmt(maxDrop) + " (trigger >= 0.150 or T0.50 < 0.600)",
         "active_alerts=" + alertCount
       ];
       if (activeAlert && activeAlert.alerts && activeAlert.alerts.length > 0) {
@@ -2196,7 +2189,7 @@
           (firstAl.reasons || []).join(", ")
         );
       } else {
-        w4Lines.push("Rolling A_0.50 stable; zero safety/pain-gate drift triggers.");
+        w4Lines.push("Rolling T_0.50 stable; zero safety/pain-gate drift triggers.");
       }
       w4Lines.push("Research instrumentation only (not medical advice).");
       win4Pre.textContent = w4Lines.join("\n");

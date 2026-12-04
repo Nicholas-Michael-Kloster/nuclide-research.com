@@ -39,7 +39,7 @@
           <div>
             <h1 class="brand-title">Zoe Swellmark Body-Wide &amp; Wheelchair Autonomy Studio</h1>
             <p class="brand-subtitle mono">
-              KneeExo_V5 &bull; AnkleExo_A1 &bull; ArmRobot_R1 &bull; wc_drive &bull; Coupled ADL | <span class="overline">A</span><sub>&tau;</sub>(p) &amp; K<sub>&phi;</sub>(p)
+              KneeExo_V5 &bull; AnkleExo_A1 &bull; ArmRobot_R1 &bull; wc_drive &bull; Coupled ADL | Proprietary Autonomy Scoring Engine
             </p>
           </div>
         </div>
@@ -112,30 +112,30 @@
         <div class="kpi-card">
           <div class="kpi-top">
             <span class="kpi-label" id="kpiActiveSessionTitle">ArmRobot_R1 Session</span>
-            <span id="armKernelBadge" class="pill mono">&phi;_early</span>
+            <span id="armKernelBadge" class="pill mono">Early Lens</span>
           </div>
           <div class="kpi-value-row">
             <span id="kpiActiveKphi" class="kpi-value mono">0.550</span>
-            <span class="kpi-hint mono">K<sub>&phi;</sub></span>
+            <span class="kpi-hint mono">Mastery</span>
           </div>
           <div class="kpi-foot mono">
-            <span><span class="overline">A</span><sub>0.70</sub>: <strong id="kpiActiveA70">49%</strong></span>
-            <span><span class="overline">A</span><sub>0.85</sub>: <strong id="kpiActiveA85">16%</strong></span>
+            <span>Good (0.70): <strong id="kpiActiveA70">49%</strong></span>
+            <span>High (0.85): <strong id="kpiActiveA85">16%</strong></span>
           </div>
         </div>
 
         <div class="kpi-card">
           <div class="kpi-top">
             <span class="kpi-label">Coupled Walk + Carry</span>
-            <span id="coupledLambdaBadge" class="pill mono">&lambda; = 0.45</span>
+            <span id="coupledLambdaBadge" class="pill mono">Weakest-Link</span>
           </div>
           <div class="kpi-value-row">
             <span id="kpiCoupledKphi" class="kpi-value mono">0.560</span>
-            <span class="kpi-hint mono">K<sub>&phi;</sub><sup>ADL</sup></span>
+            <span class="kpi-hint mono">ADL Mastery</span>
           </div>
           <div class="kpi-foot mono">
             <span>Weakest limb: <strong id="kpiWeakestLimb">Arm</strong></span>
-            <span><span class="overline">A</span><sub>0.70</sub>: <strong id="kpiCoupledA70">44%</strong></span>
+            <span>Good (0.70): <strong id="kpiCoupledA70">44%</strong></span>
           </div>
         </div>
 
@@ -145,7 +145,7 @@
             <span id="clinicalDecisionBadge" class="pill level-yellow mono">HOLD PHASE</span>
           </div>
           <p id="clinicalGateShort" class="card-subtitle">
-            Requires A_0.70 &gt;= 65% (2+ sessions), mean_pain &lt;= 0.20, and 0 aborts.
+            Requires Good (0.70) &gt;= 65% (2+ sessions), mean_pain &lt;= 0.20, and 0 aborts.
           </p>
         </div>
       </section>
@@ -182,7 +182,7 @@
               </button>
               <button type="button" data-preset="late_ready" class="preset-btn">
                 <span class="preset-name domain-text-coupled">ADL Mastery Ready</span>
-                <span class="preset-desc">All limbs &gt; 65% at tau = 0.70</span>
+                <span class="preset-desc">All limbs &gt; 65% at Good (0.70)</span>
               </button>
             </div>
           </div>
@@ -202,7 +202,7 @@
 
             <div class="slider-field">
               <div class="slider-label-row">
-                <label for="slErrorCm">Endpoint Error e (cm) [sigma_e = 2.0 cm]</label>
+                <label for="slErrorCm">Endpoint Error (cm)</label>
                 <span id="valErrorCm" class="slider-val mono">2.8 cm</span>
               </div>
               <input id="slErrorCm" type="range" min="0.0" max="8.0" step="0.1" value="2.8" />
@@ -491,9 +491,9 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title">2. Coupled Walk + Carry (p_type=4)</h2>
-                <p class="card-subtitle">Weakest-link geometric coupling (min p_j)^lambda * (prod p_j^(1/3))^(1-lambda)</p>
+                <p class="card-subtitle">Proprietary weakest-link coupling across lower and upper limbs</p>
               </div>
-              <span class="pill mono">lambda=0.45</span>
+              <span class="pill mono">Weakest-Link</span>
             </div>
 
             <div class="slider-field">
@@ -508,21 +508,24 @@
           <!-- Card 3: Body-Wide Session & Threshold Probe -->
           <div class="card">
             <div class="card-header">
-              <h2 class="card-title">3. Body-Wide Coupling &amp; Threshold Probe</h2>
-              <span class="pill mono">24-Cycle Synth</span>
+              <h2 class="card-title">3. Body-Wide Coupling &amp; Quality Bar Probe</h2>
+              <span class="pill mono">24-Cycle Snapshot</span>
             </div>
 
             <div class="slider-field">
               <div class="slider-label-row">
-                <label for="slCouplingLambda">Walk+Carry Weakest-Link Coupling &lambda;</label>
-                <span id="valCouplingLambda" class="slider-val mono">0.45</span>
+                <label for="couplingProfileSelect">Walk+Carry Coupling Profile</label>
+                <span id="valCouplingProfile" class="slider-val mono">Standard</span>
               </div>
-              <input id="slCouplingLambda" type="range" min="0.00" max="1.00" step="0.05" value="0.45" />
+              <select id="couplingProfileSelect" class="ctrl-select" aria-label="Select Walk+Carry coupling profile">
+                <option value="standard" selected>Standard Weakest-Link (Default)</option>
+                <option value="strict">Strict Weakest-Link Focus</option>
+              </select>
             </div>
 
             <div class="slider-field">
               <div class="slider-label-row">
-                <label for="slProbeTau">Interactive Threshold Probe &tau;* (or drag on curve)</label>
+                <label for="slProbeTau">Interactive Quality Bar Probe (or drag on curve)</label>
                 <span id="valProbeTau" class="slider-val mono">0.70</span>
               </div>
               <input id="slProbeTau" type="range" min="0.10" max="0.98" step="0.01" value="0.70" />
@@ -566,9 +569,9 @@
             </div>
 
             <div class="ring-metrics-row mono" id="ringMetricsRow">
-              <span class="ring-metric-chip">A_0.5,w: <strong id="ringA50">0%</strong></span>
-              <span class="ring-metric-chip">A_0.7,w: <strong id="ringA70">0%</strong></span>
-              <span class="ring-metric-chip">A_0.85,w: <strong id="ringA85">0%</strong></span>
+              <span class="ring-metric-chip">OK 0.50: <strong id="ringA50">0%</strong></span>
+              <span class="ring-metric-chip">Good 0.70: <strong id="ringA70">0%</strong></span>
+              <span class="ring-metric-chip">High 0.85: <strong id="ringA85">0%</strong></span>
               <span class="ring-metric-chip">Instab(10): <strong id="ringInst10">0</strong></span>
               <span class="ring-metric-chip">Incomplete: <strong id="ringIncomplete">0</strong></span>
             </div>
@@ -592,7 +595,7 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title">Body-Wide Autonomy Curves <span class="overline">A</span><sub>&tau;</sub>(p) &amp; Phase Weight &phi;&prime;(&tau;)</h2>
+                <h2 class="card-title">Body-Wide Autonomy Curves &amp; Phase Lens Profile</h2>
                 <p class="card-subtitle">Comparing all 5 modalities across 0.50 (OK), 0.70 (Good), 0.85 (High) bars</p>
               </div>
               <div class="legend-row mono">
@@ -629,7 +632,7 @@
               <div class="card-header">
                 <div>
                   <h3 class="card-title">5-Domain Autonomy Card Spectrum</h3>
-                  <p class="card-subtitle">Comparing <span class="overline">A</span><sub>0.70</sub>, <span class="overline">A</span><sub>0.85</sub>, and K<sub>&phi;</sub> across all 5 modalities</p>
+                  <p class="card-subtitle">Comparing Good (0.70), High Mastery (0.85), and Mastery Index across all 5 modalities</p>
                 </div>
               </div>
               <div class="canvas-box-sub">
@@ -651,7 +654,7 @@
             <div class="gate-checklist">
               <div id="gateCheckA70" class="gate-item is-unmet">
                 <strong>1. Good Coverage Bar</strong>
-                <div class="mono" id="gateValA70">A_0.70 &gt;= 65% (2+ sessions)</div>
+                <div class="mono" id="gateValA70">Good (0.70) &gt;= 65% (2+ sessions)</div>
               </div>
               <div id="gateCheckPain" class="gate-item is-met">
                 <strong>2. Pain Safety Cap</strong>
@@ -668,7 +671,7 @@
           <div class="card">
             <div class="card-header">
               <h3 class="card-title">Combined 5-Domain Autonomy Card &amp; Advisory Summary</h3>
-              <span id="wholeBodyBarycenterReadout" class="pill mono">Body Mean K_phi: 0.560</span>
+              <span id="wholeBodyBarycenterReadout" class="pill mono">Body Mean Mastery: 0.560</span>
             </div>
 
             <div class="table-wrap">
@@ -678,10 +681,10 @@
                     <th>Domain / Device</th>
                     <th>Phase</th>
                     <th class="num">Mean p</th>
-                    <th class="num"><span class="overline">A</span><sub>0.50</sub></th>
-                    <th class="num"><span class="overline">A</span><sub>0.70</sub></th>
-                    <th class="num"><span class="overline">A</span><sub>0.85</sub></th>
-                    <th class="num">K<sub>&phi;</sub></th>
+                    <th class="num">OK (0.50)</th>
+                    <th class="num">Good (0.70)</th>
+                    <th class="num">High (0.85)</th>
+                    <th class="num">Mastery</th>
                   </tr>
                 </thead>
                 <tbody id="summaryCardTableBody"></tbody>
@@ -689,6 +692,9 @@
             </div>
 
             <div id="clinicalNotesBox" class="notes-box"></div>
+            <p class="card-subtitle">
+              <a href="../buy/index.html?track=autonomy">Proprietary Mathematical Specifications, Calibration Kernels &amp; Production SDKs Available Under NDA / Commercial License -&gt; /buy/</a>
+            </p>
           </div>
         </div>
       </section>

@@ -19,6 +19,12 @@ const EXPECTED_PAGES = [
   "poetic-resonance/index.html",
   "gam1-biomechanics/index.html",
   "edge-stack/index.html",
+  "am1-vessel/index.html",
+  "autonomy64/index.html",
+  "universal-kernel/index.html",
+  "gem1986/index.html",
+  "blueprint/index.html",
+  "zoe-identity/index.html",
   "ablation/index.html",
   "buy/index.html",
   "values/index.html"
@@ -29,7 +35,13 @@ const TECH_SHOWCASE_PAGES = new Set([
   "tomography-arena/index.html",
   "poetic-resonance/index.html",
   "gam1-biomechanics/index.html",
-  "edge-stack/index.html"
+  "edge-stack/index.html",
+  "am1-vessel/index.html",
+  "autonomy64/index.html",
+  "universal-kernel/index.html",
+  "gem1986/index.html",
+  "blueprint/index.html",
+  "zoe-identity/index.html"
 ]);
 
 const CONSUMER_PAGES = EXPECTED_PAGES.filter((p) => !TECH_SHOWCASE_PAGES.has(p));
@@ -141,15 +153,25 @@ test("legacy payment worker, shop, checkout adapter, live payment processors, an
   }
 });
 
-test("search-index.json and sitemap.xml cover all 11 active routes cleanly with Swellmark & Autonomy Lab entries, zero deleted routes, zero personal names, and zero U+2014", () => {
+test("search-index.json and sitemap.xml cover all 17 active routes cleanly with Swellmark & Autonomy Lab entries, zero deleted routes, zero personal names, zero secret-sauce formulas, and zero U+2014", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
   assert.equal(/&mdash;/i.test(searchRaw), false, "search-index.json must contain zero &mdash;");
   assert.equal(PERSONAL_NAME_RE.test(searchRaw), false, "search-index.json must contain zero personal names");
+  const searchForbiddenRe = new RegExp(
+    [
+      "\\.pptx\\b",
+      ["capped", "tsallis"].join("-"),
+      ["S\\*\\s*=\\s*6", "\\.8"].join(""),
+      `\\b${["K", "band"].join("_")}\\b`
+    ].join("|"),
+    "i"
+  );
+  assert.equal(searchForbiddenRe.test(searchRaw), false, "search-index.json must contain zero .pptx or secret-sauce solver terms");
 
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 11, "search-index.json html_page_count must be 11");
+  assert.equal(searchJson.html_page_count, 17, "search-index.json html_page_count must be 17");
   assert.ok(
     searchJson.entries.some((e) => e.href === "buy/index.html#buyAutonomyPanel"),
     "search-index.json must include Autonomy Instrumentation entry linking to buy/index.html#buyAutonomyPanel"
@@ -215,32 +237,40 @@ test("search-index.json and sitemap.xml cover all 11 active routes cleanly with 
   assert.equal(PERSONAL_NAME_RE.test(sitemapRaw), false, "sitemap.xml must contain zero personal names");
 
   const locs = [...sitemapRaw.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1].trim());
+  const expectedLocs = [
+    "https://nuclide-research.com/",
+    "https://nuclide-research.com/zoe/",
+    "https://nuclide-research.com/slides/",
+    "https://nuclide-research.com/autonomy-lab/",
+    "https://nuclide-research.com/tomography-arena/",
+    "https://nuclide-research.com/poetic-resonance/",
+    "https://nuclide-research.com/gam1-biomechanics/",
+    "https://nuclide-research.com/edge-stack/",
+    "https://nuclide-research.com/am1-vessel/",
+    "https://nuclide-research.com/autonomy64/",
+    "https://nuclide-research.com/universal-kernel/",
+    "https://nuclide-research.com/gem1986/",
+    "https://nuclide-research.com/blueprint/",
+    "https://nuclide-research.com/zoe-identity/",
+    "https://nuclide-research.com/ablation/",
+    "https://nuclide-research.com/buy/",
+    "https://nuclide-research.com/values/"
+  ];
+  assert.equal(locs.length, 17, `sitemap.xml must list strictly 17 routes, found ${locs.length}`);
   assert.deepEqual(
-    locs,
-    [
-      "https://nuclide-research.com/",
-      "https://nuclide-research.com/zoe/",
-      "https://nuclide-research.com/slides/",
-      "https://nuclide-research.com/autonomy-lab/",
-      "https://nuclide-research.com/tomography-arena/",
-      "https://nuclide-research.com/poetic-resonance/",
-      "https://nuclide-research.com/gam1-biomechanics/",
-      "https://nuclide-research.com/edge-stack/",
-      "https://nuclide-research.com/ablation/",
-      "https://nuclide-research.com/buy/",
-      "https://nuclide-research.com/values/"
-    ],
-    "sitemap.xml must list strictly the 11 active canonical routes"
+    [...locs].sort(),
+    [...expectedLocs].sort(),
+    "sitemap.xml must list strictly the 17 active canonical routes"
   );
 });
 
-test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 11 CSP pages", () => {
+test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 17 CSP pages", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(manifest.contract, "nuclide-site-integrity/v1");
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 11);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 17);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
   assert.deepEqual([...manifest.security_audit.csp_checked_pages].sort(), [...EXPECTED_PAGES].sort());
 
@@ -352,17 +382,30 @@ test("zoe/zoe-room.js triggers Constitutional Refusal for clinical diagnosis and
   }
 });
 
-test("all 6 consumer HTML routes, sisters-data.json, and search-index.json contain zero A_tau(p), Operational Metacognition, lowercase tau, or H1:..H6: jargon", () => {
-  const jargonPatterns = [
-    { name: "A_tau(p) notation", re: /A_tau(?:\s*\(\s*p\s*\))?|A_\d+\.\d+\(p\)/i },
+test("all 17 HTML routes, JSON manifests, and consumer pages remain secret-sauce-clean with zero leaked formulas or unintroduced jargon", () => {
+  const tauToken = ["t", "a", "u"].join("");
+  const phiToken = ["p", "h", "i"].join("");
+  const tauSym = String.fromCharCode(0x03c4);
+  const phiSym1 = String.fromCharCode(0x03c6);
+  const phiSym2 = String.fromCharCode(0x03d5);
+
+  const secretSaucePatterns = [
+    { name: "accessible volume symbol", re: new RegExp(`(?:\\bA_(?:${tauToken}|${tauSym})|A_\\\\${tauToken}|A_\\d+\\.\\d+\\(p\\))`) },
+    { name: "weighted functional symbol", re: new RegExp(`(?:\\bK_(?:${phiToken}|${phiSym1}|${phiSym2})|K_\\\\${phiToken})`) },
+    { name: "kernel derivative notation", re: new RegExp(`(?:\\b${phiToken}|\\\\${phiToken}|${phiSym1}|${phiSym2})'\\s*\\(`) },
+    { name: "Goldilocks constant", re: new RegExp(["S\\*\\s*=\\s*6", "\\.8"].join("")) },
+    { name: "variational bandpass solver label", re: new RegExp(["capped", "tsallis"].join("[-_]?"), "i") }
+  ];
+
+  const consumerJargonPatterns = [
     { name: "Operational Metacognition", re: /Operational\s+Metacognition/i },
-    { name: "lowercase tau", re: /\btau\b/ },
+    { name: "lowercase parameter symbol", re: new RegExp(`\\b${tauToken}\\b`) },
     { name: "H1:..H6: candidate prefix", re: /\bH[1-6]:/ }
   ];
 
   const hits = [];
 
-  for (const rel of CONSUMER_PAGES) {
+  for (const rel of EXPECTED_PAGES) {
     const raw = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     const metaContents = [...raw.matchAll(/<meta\b[^>]*\bcontent=["']([^"']*)["']/gi)]
       .map((m) => m[1])
@@ -373,17 +416,26 @@ test("all 6 consumer HTML routes, sisters-data.json, and search-index.json conta
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
       .replace(/<[^>]+>/g, " ");
     const combined = `${visibleText}\n${metaContents}`;
-    for (const pat of jargonPatterns) {
+
+    for (const pat of secretSaucePatterns) {
       const m = combined.match(pat.re);
       if (m) {
         hits.push(`${rel}: matched [${pat.name}] -> ${JSON.stringify(m[0])}`);
       }
     }
+    if (!TECH_SHOWCASE_PAGES.has(rel)) {
+      for (const pat of consumerJargonPatterns) {
+        const m = combined.match(pat.re);
+        if (m) {
+          hits.push(`${rel}: matched [${pat.name}] -> ${JSON.stringify(m[0])}`);
+        }
+      }
+    }
   }
 
-  function scanJsonStrings(val, sourceLabel) {
+  function scanJsonStrings(val, sourceLabel, patterns) {
     if (typeof val === "string") {
-      for (const pat of jargonPatterns) {
+      for (const pat of patterns) {
         const m = val.match(pat.re);
         if (m) {
           hits.push(`${sourceLabel}: matched [${pat.name}] -> ${JSON.stringify(m[0])} in ${JSON.stringify(val.slice(0, 80))}`);
@@ -392,20 +444,38 @@ test("all 6 consumer HTML routes, sisters-data.json, and search-index.json conta
       return;
     }
     if (Array.isArray(val)) {
-      val.forEach((item, idx) => scanJsonStrings(item, `${sourceLabel}[${idx}]`));
+      val.forEach((item, idx) => scanJsonStrings(item, `${sourceLabel}[${idx}]`, patterns));
       return;
     }
     if (val && typeof val === "object") {
       for (const [k, v] of Object.entries(val)) {
-        scanJsonStrings(v, `${sourceLabel}.${k}`);
+        scanJsonStrings(v, `${sourceLabel}.${k}`, patterns);
       }
     }
   }
 
   for (const jsonRel of ["sisters-data.json", "search-index.json"]) {
     const parsed = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, jsonRel), "utf8"));
-    scanJsonStrings(parsed, jsonRel);
+    scanJsonStrings(parsed, jsonRel, [...secretSaucePatterns, ...consumerJargonPatterns]);
   }
 
-  assert.equal(hits.length, 0, `Unintroduced equations/jargon found:\n${hits.join("\n")}`);
+  const autonomyData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "autonomy-lab", "data.json"), "utf8"));
+  assert.equal(Object.prototype.hasOwnProperty.call(autonomyData, "equations"), false, "autonomy-lab/data.json must not expose equations");
+  for (const [rk, rv] of Object.entries(autonomyData.rulers || {})) {
+    assert.equal(Object.prototype.hasOwnProperty.call(rv, "formula"), false, `autonomy-lab/data.json rulers.${rk} must not expose formula`);
+    assert.equal(Object.prototype.hasOwnProperty.call(rv, "params"), false, `autonomy-lab/data.json rulers.${rk} must not expose params`);
+  }
+
+  const tomoData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "tomography-arena", "data.json"), "utf8"));
+  assert.equal(Object.prototype.hasOwnProperty.call(tomoData, "equations"), false, "tomography-arena/data.json must not expose equations");
+  for (const [lk, lv] of Object.entries(tomoData.lenses || {})) {
+    assert.equal(Object.prototype.hasOwnProperty.call(lv, "formula"), false, `tomography-arena/data.json lenses.${lk} must not expose formula`);
+  }
+
+  for (const jsonRel of ["autonomy-lab/data.json", "tomography-arena/data.json", "slides/slides-manifest.json"]) {
+    const parsed = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, jsonRel), "utf8"));
+    scanJsonStrings(parsed, jsonRel, secretSaucePatterns);
+  }
+
+  assert.equal(hits.length, 0, `Secret-sauce or jargon violations found:\n${hits.join("\n")}`);
 });

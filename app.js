@@ -8,7 +8,7 @@
 
   var FALLBACK_DATA = {
     "contract": "nuclide-research-zoe-ablation/v5.0",
-    "updated_at": "2026-12-04T21:30:00Z",
+    "updated_at": "2026-12-04T22:00:00Z",
     "profile": {
       "name": "Zoe",
       "subtitle": "Creative Renaissance Intelligence (CRI)",
@@ -381,7 +381,6 @@
       "deck_count": 9,
       "total_slides": 60,
       "route": "slides/index.html",
-      "master_pptx": "slides/decks/00-master-overview.pptx",
       "areas": [
         {
           "order": 1,
@@ -389,7 +388,7 @@
           "title": "Algorithms & Information Theory",
           "sister_lead": "sage",
           "slide_count": 6,
-          "pptx": "slides/decks/01-algorithms-info-theory.pptx"
+          "nda_licensing_path": "buy/index.html"
         },
         {
           "order": 2,
@@ -397,7 +396,7 @@
           "title": "Machine Intelligence & Calibration",
           "sister_lead": "zoe",
           "slide_count": 6,
-          "pptx": "slides/decks/02-machine-intelligence-calibration.pptx"
+          "nda_licensing_path": "buy/index.html"
         },
         {
           "order": 3,
@@ -405,7 +404,7 @@
           "title": "Systems & OS Infrastructure",
           "sister_lead": "tosi",
           "slide_count": 6,
-          "pptx": "slides/decks/03-systems-os-infrastructure.pptx"
+          "nda_licensing_path": "buy/index.html"
         },
         {
           "order": 4,
@@ -413,7 +412,7 @@
           "title": "Formal Verification, Binary Analysis & Safety",
           "sister_lead": "mono",
           "slide_count": 6,
-          "pptx": "slides/decks/04-formal-verification-safety.pptx"
+          "nda_licensing_path": "buy/index.html"
         },
         {
           "order": 5,
@@ -421,7 +420,7 @@
           "title": "Computational Biology & Structural Proteomics",
           "sister_lead": "flora",
           "slide_count": 6,
-          "pptx": "slides/decks/05-computational-biology-proteomics.pptx"
+          "nda_licensing_path": "buy/index.html"
         },
         {
           "order": 6,
@@ -429,7 +428,7 @@
           "title": "Spatial Geometry & Biomechanics",
           "sister_lead": "tetra",
           "slide_count": 6,
-          "pptx": "slides/decks/06-spatial-geometry-biomechanics.pptx"
+          "nda_licensing_path": "buy/index.html"
         },
         {
           "order": 7,
@@ -437,7 +436,7 @@
           "title": "Optics, Audio & Multimodal Perception",
           "sister_lead": "lumen",
           "slide_count": 6,
-          "pptx": "slides/decks/07-optics-audio-multimodal.pptx"
+          "nda_licensing_path": "buy/index.html"
         },
         {
           "order": 8,
@@ -445,9 +444,10 @@
           "title": "Human-AI Creative Design & Editorial Craft",
           "sister_lead": "gemma",
           "slide_count": 6,
-          "pptx": "slides/decks/08-human-ai-creative-design.pptx"
+          "nda_licensing_path": "buy/index.html"
         }
-      ]
+      ],
+      "nda_licensing_path": "buy/index.html"
     },
     "zoe_swellmark": {
       "contract": "nuclide-zoe-swellmark-summary/v1",
@@ -456,16 +456,16 @@
         "tests_passed": "99/99",
         "test_breakdown": "52/52 global + 47/47 core",
         "max_quadrature_error": "1.510e-14",
-        "capped_tsallis_kkt_failures": "0/277",
         "slsqp_overrides": "0/30",
         "zipfian_pareto_win": {
           "tail_leak": "0.0%",
-          "expected_q": 1.4470,
-          "k_band": 0.8920
-        }
+          "expected_q": 1.447,
+          "bandpass_window_score": 0.892
+        },
+        "variational_kkt_failures": "0/277"
       },
       "poetic_resonance": {
-        "equations": "Clean-room R(w) & R_tau(w) with Goldilocks surprisal S* = 6.8"
+        "engine": "Proprietary clean-room prosodic resonance and surprise-balance engine"
       },
       "creative_director": {
         "design_laws": 10,
@@ -488,7 +488,7 @@
       "tests_passed": "113/113",
       "pytest_duration_s": 6.12,
       "normalized_rulers": 5,
-      "normalization_bounds": "phi(0)=0, phi(1)=1",
+      "normalization_bounds": "0 to 1 calibrated bounds",
       "max_quadrature_error_vs_decimal50": "3.331e-16",
       "tomography_grid": "6 core domains x 4 difficulties + invariance & counterfactual Behavioral Tomography Scanner",
       "arena_and_debate": "Multi-Backend Simultaneous Arena + Primary Judge & Skeptical Referee debate"
@@ -537,7 +537,7 @@
         "features": [
           "Production C99/C++17/Rust crates with < 1e-12 cross-language parity",
           "ASan/UBSan-verified GAM-1 spatial biomechanics and kinematics kernels",
-          "Capped-Tsallis bandpass optimizer and clean-room prosodic resonance module",
+          "Proprietary bandpass optimizer and clean-room prosodic resonance module",
           "Deterministic offline execution with zero hidden network endpoints"
         ],
         "cta_label": "Select GAM-1 Edge SDK ($18,500)",
@@ -586,7 +586,7 @@
         "route": "poetic-resonance/index.html",
         "verified_tests": "Gate 1 7/7 + 16/16 JS + 12/12 Rust",
         "parity": "< 1e-12",
-        "summary": "Zero-CDN browser studio for Capped-Tsallis bandpass creativity optimization, clean-room prosodic resonance scoring, and diverge-to-crystallize trajectory control.",
+        "summary": "Zero-CDN browser studio for proprietary bandpass creativity optimization, clean-room prosodic resonance scoring, and diverge-to-crystallize trajectory control.",
         "buy_path": "buy/index.html?track=autonomy"
       },
       {
@@ -605,6 +605,62 @@
         "verified_tests": "36/36 pytest + 13/13 Rust",
         "parity": "< 1e-12",
         "summary": "Five-domain body-wide and wheelchair autonomy studio with deterministic sliding-window alerts and cross-language C++, C99, and Rust reference parity.",
+        "buy_path": "buy/index.html?track=autonomy"
+      }
+    ],
+    "wave3_showcases": [
+      {
+        "id": "am1-vessel",
+        "title": "AM-1 Physical Vessel Studio",
+        "route": "am1-vessel/index.html",
+        "verified_tests": "4/4 CTest (< 1e-12)",
+        "parity": "< 1e-12",
+        "summary": "Five-tab AM-1 physical vessel studio with front-panel LEDs, 300s FDR rewind, Therapy Arcade bar, Universal Dock presets, and orthographic CAD + CAN/UDP packet decoder.",
+        "buy_path": "buy/index.html?track=autonomy"
+      },
+      {
+        "id": "autonomy64",
+        "title": "Autonomy Console 64 Studio",
+        "route": "autonomy64/index.html",
+        "verified_tests": "61/61 pytest + .D64",
+        "parity": "< 1e-12",
+        "summary": "Four-tab Commodore 64 workstation featuring a 40x25 PETSCII CRT, live $C000 6502 bytecode VM stepper, Universal Dock manifest inspector, and Serial Bridge replay.",
+        "buy_path": "buy/index.html?track=autonomy"
+      },
+      {
+        "id": "universal-kernel",
+        "title": "Universal Kernel 4-Device Lockstep",
+        "route": "universal-kernel/index.html",
+        "verified_tests": "18/18 pytest + 6-runtime 0-ULP",
+        "parity": "0-ULP (6 runtimes)",
+        "summary": "Interactive iPhone-to-C64 four-device lockstep studio demonstrating 0-ULP bit-exact parity across C99, C++17, Rust, JVM, JavaScript, and Python.",
+        "buy_path": "buy/index.html?track=autonomy"
+      },
+      {
+        "id": "gem1986",
+        "title": "DRI GEM (1986) Autonomy Workstation",
+        "route": "gem1986/index.html",
+        "verified_tests": "25/25 pytest + ASan/UBSan + 116 fuzz",
+        "parity": "< 1e-12",
+        "summary": "Zero-CDN Digital Research GEM (1986) desktop environment with 2x2 dither, Atari SM124 mono and GEM color themes, draggable AES windows, and subj07 cohort telemetry.",
+        "buy_path": "buy/index.html?track=autonomy"
+      },
+      {
+        "id": "blueprint",
+        "title": "Collaborative Blueprint & 4-Form Architecture",
+        "route": "blueprint/index.html",
+        "verified_tests": "26/26 pytest",
+        "parity": "Static Verified",
+        "summary": "Master editorial blueprint unifying Zoe Box, Zoe Studio, Zoe Kernel, and Zoe 64 alongside an interactive reflection and five-category constitutional linter.",
+        "buy_path": "buy/index.html?track=autonomy"
+      },
+      {
+        "id": "zoe-identity",
+        "title": "Her Name Is Zoe Identity Guide",
+        "route": "zoe-identity/index.html",
+        "verified_tests": "CTest 0-warn + 10/10 pytest",
+        "parity": "Deterministic Verified",
+        "summary": "Identity and language guide with a three-concentric-circles interactive explorer, Day-One verification replay, and compact cartridge layout inspector.",
         "buy_path": "buy/index.html?track=autonomy"
       }
     ]

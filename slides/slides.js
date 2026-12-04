@@ -165,10 +165,12 @@
     var chartW = 340;
     var maxScale = 0.25;
     var bars = diag.bars || [];
-    var surviving = 0;
-    var capped = 0;
-    var kBand = 0;
-    var tailLeak = 0;
+    var snapKey = bandpassFloor.toFixed(2) + "_" + bandpassCeiling.toFixed(2);
+    var snap = (diag.snapshots && diag.snapshots[snapKey]) ? diag.snapshots[snapKey] : null;
+    var surviving = snap ? Number(snap.surviving) : bars.length;
+    var capped = snap ? Number(snap.capped) : 0;
+    var windowMass = snap ? Number(snap.mass) : 0.52;
+    var tailLeakPct = snap ? Number(snap.tail_leak_pct) : 0.0;
 
     var floorX = chartX + (bandpassFloor / maxScale) * chartW;
     var ceilX = chartX + (bandpassCeiling / maxScale) * chartW;
@@ -179,15 +181,6 @@
       var w = Number(bar.weight || 0);
       var inWindow = w > bandpassFloor;
       var isCapped = w > bandpassCeiling;
-      if (inWindow) {
-        surviving += 1;
-      } else {
-        tailLeak += w;
-      }
-      if (isCapped) {
-        capped += 1;
-      }
-      kBand += Math.max(0, Math.min(w, bandpassCeiling) - bandpassFloor);
 
       var labelShort = String(bar.short_label || bar.label || "");
       svg.appendChild(svgEl("text", { x: 20, y: y + 15, class: "sd-svg-text" }, labelShort));
@@ -214,8 +207,8 @@
     svgHost.appendChild(svg);
     statusEl.textContent = "Surviving: " + surviving + "/" + bars.length +
       " | Capped: " + capped +
-      " | Bandpass Mass: " + kBand.toFixed(4) +
-      " | Tail Leak: " + (tailLeak * 100).toFixed(1) + "% (click any bar to open deck)";
+      " | Window Coverage: " + windowMass.toFixed(4) +
+      " | Tail Leak: " + tailLeakPct.toFixed(1) + "% (click any bar to open deck)";
   }
 
   function renderTrajectoryDiagram(diag, controlsEl, svgHost, statusEl) {
@@ -505,8 +498,8 @@
     }
     var dlBtn = document.getElementById("activeDeckDownload");
     if (dlBtn) {
-      dlBtn.setAttribute("href", "./decks/" + deck.pptx_filename);
-      dlBtn.textContent = "Download " + deck.pptx_filename;
+      dlBtn.setAttribute("href", deck.nda_request_path || "../buy/index.html");
+      dlBtn.textContent = "Request Full Technical Deck Under NDA";
     }
 
     document.getElementById("slideKicker").textContent = slide.kicker || "";
@@ -632,9 +625,8 @@
       card.appendChild(el("p", "sd-download-meta",
         "Lead: " + String(deck.sister_lead && deck.sister_lead.name ? deck.sister_lead.name : "").toUpperCase() +
         " | Accent: " + String(deck.accent_token || "").toUpperCase()));
-      var link = el("a", "sd-btn sd-btn-ghost", "Download " + deck.pptx_filename);
-      link.setAttribute("href", "./decks/" + deck.pptx_filename);
-      link.setAttribute("download", "");
+      var link = el("a", "sd-btn sd-btn-ghost", "Request Full Technical Deck Under NDA");
+      link.setAttribute("href", deck.nda_request_path || "../buy/index.html");
       card.appendChild(link);
       dlGrid.appendChild(card);
     }

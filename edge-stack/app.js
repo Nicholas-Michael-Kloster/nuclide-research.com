@@ -43,198 +43,6 @@
     };
   }
 
-  function buildActiveEpisodes() {
-    const phaseCode = E.normalizePhase(state.phase);
-
-    const kneeEp = {
-      stance_stability: state.kneeStance,
-      swing_flexion_score: state.kneeFlexion,
-      user_torque_share: state.kneeShare,
-      m_star: state.mStar,
-      symmetry: state.kneeSymmetry,
-      comfort: state.comfort,
-      max_assist_torque: state.kneeTorque,
-      pain: state.pain,
-      stumble_event: Boolean(state.kneeStumble),
-      overload_event: false,
-      valid_sensors: true,
-      rehab_phase: phaseCode
-    };
-
-    const ankleEp = {
-      toe_clearance_score: state.ankleClearance,
-      pushoff_timing_score: state.anklePushoff,
-      user_torque_share: state.ankleShare,
-      m_star: state.mStar,
-      joint_load_norm: state.ankleLoad,
-      comfort: state.comfort,
-      pain: state.pain,
-      drop_foot_catch: Boolean(state.ankleDropFoot),
-      overload_event: false,
-      valid_sensors: true,
-      rehab_phase: phaseCode
-    };
-
-    const armEp = {
-      task_success: Boolean(state.taskSuccess),
-      endpoint_error_cm: state.errorCm,
-      smoothness: state.smoothness,
-      user_force_share: state.userShare,
-      m_star: state.mStar,
-      compensation: state.compensation,
-      max_assist_torque: state.torque,
-      comfort: state.comfort,
-      pain: state.pain,
-      safety_gate_enabled: Boolean(state.safetyGateEnabled),
-      abort_event: Boolean(state.abortEvent),
-      valid_sensors: true,
-      rehab_phase: phaseCode
-    };
-
-    const wcEp = {
-      distance_m: state.wcDistanceM,
-      duration_s: state.wcDurationS,
-      n_stops: Math.round(state.wcStops),
-      n_jerky_events: Math.round(state.wcJerks),
-      collisions: Math.round(state.wcCollisions),
-      near_collisions: Math.round(state.wcNearCollisions),
-      therapist_interventions: Math.round(state.wcInterventions),
-      avoidance_triggers: Math.round(state.wcAvoidance),
-      task_success: Boolean(state.wcTaskSuccess),
-      path_deviation_m: state.wcPathDevM,
-      comfort: state.wcComfort,
-      anxiety: state.wcAnxiety,
-      fatigue: state.wcFatigue,
-      valid_sensors: true,
-      rehab_phase: phaseCode
-    };
-
-    const kneeEval = E.scoreKnee(kneeEp);
-    const ankleEval = E.scoreAnkle(ankleEp);
-    const armEval = E.scoreArm(armEp);
-    const wcEval = E.scoreWheelchair(wcEp);
-    const coupledEval = E.scoreCoupled(
-      kneeEval.p,
-      kneeEval.valid,
-      ankleEval.p,
-      ankleEval.valid,
-      armEval.p,
-      armEval.valid,
-      state.lambda,
-      true
-    );
-
-    return {
-      phaseCode,
-      kneeEp,
-      ankleEp,
-      armEp,
-      wcEp,
-      evals: {
-        knee_gait: kneeEval,
-        ankle_gait: ankleEval,
-        arm_reach: armEval,
-        wc_drive: wcEval,
-        task_walk_carry_place: coupledEval
-      }
-    };
-  }
-
-  function synthesizeAllSeries(epBundle) {
-    const N = 24;
-    const kneeItems = [];
-    const ankleItems = [];
-    const armItems = [];
-    const wcItems = [];
-    const coupledItems = [];
-
-    for (let i = 1; i <= N; i++) {
-      const zk = E.invNormal(E.halton(i, 2));
-      const za = E.invNormal(E.halton(i, 3));
-      const zr = E.invNormal(E.halton(i, 5));
-      const zw = E.invNormal(E.halton(i + 15, 7));
-
-      const kEval =
-        i === 1
-          ? epBundle.evals.knee_gait
-          : E.scoreKnee({
-              ...epBundle.kneeEp,
-              stance_stability: E.clampRange(state.kneeStance + 0.08 * zk, 0.05, 0.99),
-              swing_flexion_score: E.clampRange(state.kneeFlexion + 0.09 * zk, 0.05, 0.99),
-              user_torque_share: E.clampRange(state.kneeShare + 0.07 * za, 0.01, 0.99),
-              symmetry: E.clampRange(state.kneeSymmetry + 0.08 * zk, 0.05, 0.99)
-            });
-
-      const aEval =
-        i === 1
-          ? epBundle.evals.ankle_gait
-          : E.scoreAnkle({
-              ...epBundle.ankleEp,
-              toe_clearance_score: E.clampRange(state.ankleClearance + 0.10 * za, 0.05, 0.99),
-              pushoff_timing_score: E.clampRange(state.anklePushoff + 0.09 * za, 0.05, 0.99),
-              user_torque_share: E.clampRange(state.ankleShare + 0.08 * zk, 0.01, 0.99)
-            });
-
-      const rEval =
-        i === 1
-          ? epBundle.evals.arm_reach
-          : E.scoreArm({
-              ...epBundle.armEp,
-              endpoint_error_cm: Math.max(0.1, state.errorCm + 0.85 * zr),
-              smoothness: E.clampRange(state.smoothness - 0.08 * zr, 0.10, 0.99),
-              user_force_share: E.clampRange(state.userShare + 0.09 * zw, 0.02, 0.99),
-              compensation: E.clampRange(state.compensation + 0.09 * zr, 0.0, 0.98)
-            });
-
-      const wEval =
-        i === 1
-          ? epBundle.evals.wc_drive
-          : E.scoreWheelchair({
-              ...epBundle.wcEp,
-              path_deviation_m: Math.max(0.02, state.wcPathDevM + 0.10 * zw),
-              comfort: E.clampRange(state.wcComfort - 0.06 * zw, 0.10, 0.99),
-              anxiety: E.clampRange(state.wcAnxiety + 0.06 * zw, 0.0, 0.95)
-            });
-
-      const cEval = E.scoreCoupled(
-        kEval.p,
-        kEval.valid,
-        aEval.p,
-        aEval.valid,
-        rEval.p,
-        rEval.valid,
-        state.lambda,
-        true
-      );
-
-      kneeItems.push(kEval);
-      ankleItems.push(aEval);
-      armItems.push(rEval);
-      wcItems.push(wEval);
-      coupledItems.push(cEval);
-    }
-
-    const out = {
-      knee_gait: kneeItems,
-      ankle_gait: ankleItems,
-      arm_reach: armItems,
-      wc_drive: wcItems,
-      task_walk_carry_place: coupledItems
-    };
-    if (
-      state.importedSeries &&
-      state.importedSeries.domainKey &&
-      Array.isArray(state.importedSeries.values) &&
-      out[state.importedSeries.domainKey]
-    ) {
-      out[state.importedSeries.domainKey] = state.importedSeries.values.map((v) => ({
-        valid: typeof v === "number" && Number.isFinite(v) && v >= 0.0 && v <= 1.0,
-        p: typeof v === "number" && Number.isFinite(v) ? E.clamp01(v) : 0.0
-      }));
-    }
-    return out;
-  }
-
   function setupCanvas(canvas) {
     const rect = canvas.parentElement.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
@@ -284,14 +92,16 @@
       ctx.fillText(v.toFixed(1), xOf(v), pad.top + ph + 7);
     }
 
-    // Kernel density phi'(tau)
+    // Lens density profile from pre-computed lookup
+    const densityArr = (activeKernel && activeKernel.density) ? activeKernel.density : [0.25, 0.5, 0.9, 1.0];
     let maxP = 0.001;
+    for (let i = 0; i < densityArr.length; i++) {
+      if (densityArr[i] > maxP) maxP = densityArr[i];
+    }
     const pts = [];
-    for (let i = 0; i <= 160; i++) {
-      const t = i / 160;
-      const d = activeKernel.phiPrime(t);
-      pts.push({ t, d });
-      if (d > maxP) maxP = d;
+    for (let i = 0; i < densityArr.length; i++) {
+      const t = densityArr.length > 1 ? i / (densityArr.length - 1) : 0;
+      pts.push({ t, d: densityArr[i] });
     }
     ctx.beginPath();
     ctx.moveTo(xOf(0), yOf(0));
@@ -324,7 +134,7 @@
       ctx.fillText(bar.lbl, xOf(bar.t) - 4, pad.top + ph - 5);
     }
 
-    // Step curves A_tau(p)
+    // Step curves across quality bars
     for (let sIdx = 0; sIdx < seriesList.length; sIdx++) {
       const s = seriesList[sIdx];
       const sorted = s.ps.slice().sort((a, b) => a - b);
@@ -350,7 +160,7 @@
       ctx.stroke();
     }
 
-    // Probe line tau*
+    // Probe line bar
     const px = xOf(state.probeTau);
     ctx.strokeStyle = pal.probe;
     ctx.lineWidth = 1.5;
@@ -450,7 +260,7 @@
       const series = [
         { val: c.a70, col: pal.knee },
         { val: c.a85, col: pal.coupled },
-        { val: c.k_phi, col: pal.arm }
+        { val: c.mastery_index, col: pal.arm }
       ];
       for (let j = 0; j < series.length; j++) {
         const s = series[j];
@@ -504,7 +314,7 @@
 
     ctx.fillStyle = pal.axisText;
     ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
-    ctx.fillText("More Green Over Time (A_0.70)", cx, cy + 22);
+    ctx.fillText("More Green Over Time (Good 0.70)", cx, cy + 22);
   }
 
   function setLevelClass(el, level) {
@@ -533,16 +343,22 @@
   }
 
   function computeFullModel() {
-    const epBundle = buildActiveEpisodes();
-    const series = synthesizeAllSeries(epBundle);
-    const phaseCode = epBundle.phaseCode;
+    const phaseCode = E.normalizePhase(state.phase);
+    const snap = E.buildScenarioSnapshot(state, P);
+    const series = snap.series;
+    const masteryMap = snap.mastery || {};
 
     const stats = {
-      knee_gait: E.summarizeSlice(series.knee_gait, phaseCode, false),
-      ankle_gait: E.summarizeSlice(series.ankle_gait, phaseCode, false),
-      arm_reach: E.summarizeSlice(series.arm_reach, phaseCode, false),
-      wc_drive: E.summarizeSlice(series.wc_drive, phaseCode, false),
-      task_walk_carry_place: E.summarizeSlice(series.task_walk_carry_place, phaseCode, false)
+      knee_gait: E.summarizeSlice(series.knee_gait, phaseCode, masteryMap.knee_gait),
+      ankle_gait: E.summarizeSlice(series.ankle_gait, phaseCode, masteryMap.ankle_gait),
+      arm_reach: E.summarizeSlice(series.arm_reach, phaseCode, masteryMap.arm_reach),
+      wc_drive: E.summarizeSlice(series.wc_drive, phaseCode, masteryMap.wc_drive),
+      task_walk_carry_place: E.summarizeSlice(series.task_walk_carry_place, phaseCode, masteryMap.task_walk_carry_place)
+    };
+
+    const epBundle = {
+      phaseCode,
+      evals: snap.evals
     };
 
     const activeStat = stats[state.activeDomain] || stats.arm_reach;
@@ -596,7 +412,7 @@
   function renderAll() {
     const pal = getPalette();
     const model = computeFullModel();
-    const activeKernel = E.buildKernel(model.phaseCode, false);
+    const activeKernel = E.getPhaseLensProfile(model.phaseCode, P);
 
     // Top KPIs
     const domainMeta = P.DOMAIN_TABS.find((d) => d.key === state.activeDomain) || P.DOMAIN_TABS[2];
@@ -628,13 +444,16 @@
 
     document.getElementById("kpiActiveSessionTitle").textContent = domainMeta.shortLabel + " Session";
     document.getElementById("armKernelBadge").textContent = activeKernel.label;
-    document.getElementById("kpiActiveKphi").textContent = model.activeStat.k_phi.toFixed(3);
+    document.getElementById("kpiActiveKphi").textContent = model.activeStat.mastery_index.toFixed(3);
+    const a50HintEl = document.getElementById("kpiActiveA50Hint");
+    if (a50HintEl) a50HintEl.textContent = Math.round(model.activeStat.a50 * 100) + "%";
     document.getElementById("kpiActiveA70").textContent = Math.round(model.activeStat.a70 * 100) + "%";
     document.getElementById("kpiActiveA85").textContent = Math.round(model.activeStat.a85 * 100) + "%";
 
     const coupledStat = model.stats.task_walk_carry_place;
-    document.getElementById("coupledLambdaBadge").textContent = "\u03bb = " + state.lambda.toFixed(2);
-    document.getElementById("kpiCoupledKphi").textContent = coupledStat.k_phi.toFixed(3);
+    document.getElementById("coupledLambdaBadge").textContent =
+      state.couplingProfile === "strict" ? "Strict Link" : "Weakest-Link";
+    document.getElementById("kpiCoupledKphi").textContent = coupledStat.mastery_index.toFixed(3);
     document.getElementById("kpiCoupledA70").textContent = Math.round(coupledStat.a70 * 100) + "%";
 
     const limbMeans = [
@@ -671,21 +490,21 @@
       setLevelClass(decBadge, E.AdvisoryLevel.GREEN);
       setLevelClass(gateVerdict, E.AdvisoryLevel.GREEN);
       decShort.textContent =
-        "Conjunctive Gate met: A_0.70 >= 65% (2+ sessions), mean_pain <= 0.20, 0 aborts (advisory only).";
+        "Conjunctive Gate met: Good (0.70) >= 65% (2+ sessions), mean_pain <= 0.20, 0 aborts (advisory only).";
     } else {
       decBadge.textContent = "HOLD PHASE";
       gateVerdict.textContent = "HOLD PHASE";
       setLevelClass(decBadge, E.AdvisoryLevel.YELLOW);
       setLevelClass(gateVerdict, E.AdvisoryLevel.YELLOW);
       decShort.textContent =
-        "Consolidate current phase until A_0.70 >= 65% across 2 sessions with pain <= 0.20 and 0 aborts.";
+        "Consolidate current phase until Good (0.70) >= 65% across 2 sessions with pain <= 0.20 and 0 aborts.";
     }
 
     const chkA70 = document.getElementById("gateCheckA70");
     chkA70.classList.toggle("is-met", twoA70Met);
     chkA70.classList.toggle("is-unmet", !twoA70Met);
     document.getElementById("gateValA70").textContent =
-      "Latest A_0.70=" + Math.round(model.activeStat.a70 * 100) + "% (req >= 65% x2)";
+      "Latest Good (0.70)=" + Math.round(model.activeStat.a70 * 100) + "% (req >= 65% x2)";
 
     const chkPain = document.getElementById("gateCheckPain");
     chkPain.classList.toggle("is-met", twoPainMet);
@@ -735,7 +554,8 @@
     document.getElementById("valWcFatigue").textContent = state.wcFatigue.toFixed(2);
 
     document.getElementById("valDaysNoInstab").textContent = Math.round(state.daysWithoutInstability) + " days";
-    document.getElementById("valCouplingLambda").textContent = state.lambda.toFixed(2);
+    const cpLabelEl = document.getElementById("valCouplingProfile");
+    if (cpLabelEl) cpLabelEl.textContent = state.couplingProfile === "strict" ? "Strict" : "Standard";
     document.getElementById("valProbeTau").textContent = state.probeTau.toFixed(2);
     document.getElementById("slProbeTau").value = String(state.probeTau);
 
@@ -803,9 +623,9 @@
     probeBar.replaceChildren(...probeNodes);
 
     // Summary Table (pure DOM, zero inline styles)
-    const bodyMeanK = cards.reduce((s, c) => s + c.k_phi, 0) / cards.length;
+    const bodyMeanK = cards.reduce((s, c) => s + c.mastery_index, 0) / cards.length;
     document.getElementById("wholeBodyBarycenterReadout").textContent =
-      "Body Mean K_phi: " + bodyMeanK.toFixed(3);
+      "Body Mean Mastery: " + bodyMeanK.toFixed(3);
     const summaryTbody = document.getElementById("summaryCardTableBody");
     const summaryRows = cards.map((c) => {
       const tr = document.createElement("tr");
@@ -846,7 +666,7 @@
       const tdK = document.createElement("td");
       tdK.className = "num";
       const strongK = document.createElement("strong");
-      strongK.textContent = c.k_phi.toFixed(3);
+      strongK.textContent = c.mastery_index.toFixed(3);
       tdK.appendChild(strongK);
       tr.appendChild(tdK);
 
@@ -867,13 +687,13 @@
     if (lagging.length > 0) {
       notes.push(
         lagging.map((l) => l.shortName).join(", ") +
-          " below 65% A_0.70 bar (" +
+          " below 65% Good (0.70) bar (" +
           lagging.map((l) => Math.round(l.a70 * 100) + "%").join(", ") +
           ") -- prioritize weakest-link quality before advancing coupled ADL."
       );
     } else {
       notes.push(
-        "All single-modality domains exceed 65% A_0.70 good-episode coverage (advisory only)."
+        "All single-modality domains exceed 65% Good (0.70) coverage (advisory only)."
       );
     }
     if (Math.abs(state.userShare - state.mStar) > 0.22) {
@@ -910,20 +730,20 @@
     document.getElementById("detailSafety").textContent =
       ring.n_valid === 0
         ? "Awaiting valid cycle"
-        : "Instab(10)=" + ring.instability_last_10 + ", A_0.5,w=" + Math.round(ring.a50_w * 100) + "%";
+        : "Instab(10)=" + ring.instability_last_10 + ", OK(0.5)=" + Math.round(ring.a50_w * 100) + "%";
 
     const bQuality = document.getElementById("bannerQuality");
     setLevelClass(bQuality, ring.quality);
     document.getElementById("stateQuality").textContent = ring.quality_label;
     document.getElementById("detailQuality").textContent = ring.warmed_up
-      ? "A_0.7,w=" + Math.round(ring.a70_w * 100) + "%"
+      ? "Good(0.7)=" + Math.round(ring.a70_w * 100) + "%"
       : "Suppressed until n >= " + Math.floor(ring.W / 2);
 
     const bProg = document.getElementById("bannerProgression");
     setLevelClass(bProg, ring.progression);
     document.getElementById("stateProgression").textContent = ring.progression_label;
     document.getElementById("detailProgression").textContent = ring.warmed_up
-      ? "A_0.85,w=" + Math.round(ring.a85_w * 100) + "%"
+      ? "High(0.85)=" + Math.round(ring.a85_w * 100) + "%"
       : "Suppressed until n >= " + Math.floor(ring.W / 2);
 
     document.getElementById("ringA50").textContent = Math.round(ring.a50_w * 100) + "%";
@@ -997,9 +817,9 @@
     const vRow2StrongA = document.createElement("strong");
     vRow2StrongA.textContent = Math.round(model.activeStat.a85 * 100) + "%";
     vRow2.appendChild(vRow2StrongA);
-    vRow2.appendChild(document.createTextNode(" | K_phi = "));
+    vRow2.appendChild(document.createTextNode(" | Mastery = "));
     const vRow2StrongK = document.createElement("strong");
-    vRow2StrongK.textContent = model.activeStat.k_phi.toFixed(3);
+    vRow2StrongK.textContent = model.activeStat.mastery_index.toFixed(3);
     vRow2.appendChild(vRow2StrongK);
 
     const vRow3 = document.createElement("div");
@@ -1074,7 +894,8 @@
     document.getElementById("slWcFatigue").value = String(state.wcFatigue);
 
     document.getElementById("slDaysNoInstab").value = String(state.daysWithoutInstability);
-    document.getElementById("slCouplingLambda").value = String(state.lambda);
+    const cpSel = document.getElementById("couplingProfileSelect");
+    if (cpSel) cpSel.value = state.couplingProfile || "standard";
     document.getElementById("slProbeTau").value = String(state.probeTau);
 
     // Phase buttons
@@ -1402,7 +1223,6 @@
       ["slWcAnxiety", "wcAnxiety"],
       ["slWcFatigue", "wcFatigue"],
       ["slDaysNoInstab", "daysWithoutInstability"],
-      ["slCouplingLambda", "lambda"],
       ["slProbeTau", "probeTau"]
     ].forEach(([id, prop]) => {
       document.getElementById(id).addEventListener("input", (e) => {
@@ -1413,6 +1233,15 @@
         renderAll();
       });
     });
+
+    const cpSelect = document.getElementById("couplingProfileSelect");
+    if (cpSelect) {
+      cpSelect.addEventListener("change", (e) => {
+        state.couplingProfile = e.target.value === "strict" ? "strict" : "standard";
+        state.importedSeries = null;
+        renderAll();
+      });
+    }
 
     // Boolean toggle buttons
     document.getElementById("btnTaskSuccess").addEventListener("click", () => {
@@ -1689,11 +1518,11 @@
       const note = [
         "Zoe Swellmark Autonomy Research Note -- " + state.label + " [Phase: " + state.phase.toUpperCase() + "]",
         "Flags: advisory_only=True, clinical_action_authorized=False, cure_claim=False",
-        "- KneeExo_V5:  mean=" + m.stats.knee_gait.mean_p.toFixed(2) + ", A_0.70=" + Math.round(m.stats.knee_gait.a70 * 100) + "%, K_phi=" + m.stats.knee_gait.k_phi.toFixed(2),
-        "- AnkleExo_A1: mean=" + m.stats.ankle_gait.mean_p.toFixed(2) + ", A_0.70=" + Math.round(m.stats.ankle_gait.a70 * 100) + "%, K_phi=" + m.stats.ankle_gait.k_phi.toFixed(2),
-        "- ArmRobot_R1: mean=" + m.stats.arm_reach.mean_p.toFixed(2) + ", A_0.70=" + Math.round(m.stats.arm_reach.a70 * 100) + "%, K_phi=" + m.stats.arm_reach.k_phi.toFixed(2),
-        "- wc_drive:    mean=" + m.stats.wc_drive.mean_p.toFixed(2) + ", A_0.70=" + Math.round(m.stats.wc_drive.a70 * 100) + "%, K_phi=" + m.stats.wc_drive.k_phi.toFixed(2),
-        "- Coupled_ADL: mean=" + m.stats.task_walk_carry_place.mean_p.toFixed(2) + ", A_0.70=" + Math.round(m.stats.task_walk_carry_place.a70 * 100) + "%, K_phi=" + m.stats.task_walk_carry_place.k_phi.toFixed(2)
+        "- KneeExo_V5:  mean=" + m.stats.knee_gait.mean_p.toFixed(2) + ", Good=" + Math.round(m.stats.knee_gait.a70 * 100) + "%, Mastery=" + m.stats.knee_gait.mastery_index.toFixed(2),
+        "- AnkleExo_A1: mean=" + m.stats.ankle_gait.mean_p.toFixed(2) + ", Good=" + Math.round(m.stats.ankle_gait.a70 * 100) + "%, Mastery=" + m.stats.ankle_gait.mastery_index.toFixed(2),
+        "- ArmRobot_R1: mean=" + m.stats.arm_reach.mean_p.toFixed(2) + ", Good=" + Math.round(m.stats.arm_reach.a70 * 100) + "%, Mastery=" + m.stats.arm_reach.mastery_index.toFixed(2),
+        "- wc_drive:    mean=" + m.stats.wc_drive.mean_p.toFixed(2) + ", Good=" + Math.round(m.stats.wc_drive.a70 * 100) + "%, Mastery=" + m.stats.wc_drive.mastery_index.toFixed(2),
+        "- Coupled_ADL: mean=" + m.stats.task_walk_carry_place.mean_p.toFixed(2) + ", Good=" + Math.round(m.stats.task_walk_carry_place.a70 * 100) + "%, Mastery=" + m.stats.task_walk_carry_place.mastery_index.toFixed(2)
       ].join("\n");
       copySafe(note);
       showToast("Copied advisory research note");

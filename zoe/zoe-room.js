@@ -1125,8 +1125,8 @@
       };
     }
 
-    // 3. Domain Intents (preserving legacy input-classifier regex for user queries)
-    if (/\b(a_tau|atau|tau|uncertainty|abstain|abstention|metacognition|calibration)\b/.test(low)) {
+    // 3. Domain Intents (uncertainty & decision-gate queries)
+    if (/\b(uncertainty|abstain|abstention|calibration)\b/.test(low)) {
       return {
         refusal: false,
         candidates: [
