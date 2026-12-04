@@ -37,7 +37,7 @@
   }
 
   /* ========================================================================
-     1. AMBIENT NOCTURNAL STARLIGHT & MOON-JELLYFISH CANVAS
+     1. ARCHITECTURAL 2X COORDINATE GRID CANVAS (#zoeStarCanvas)
      ======================================================================== */
   function initStarlightCanvas() {
     var canvas = document.getElementById("zoeStarCanvas");
@@ -49,127 +49,53 @@
       return;
     }
 
-    var w = 0;
-    var h = 0;
-    var motes = [];
-    var jellies = [];
-    var rafId = 0;
-    var t = 0;
-
-    function seed() {
+    function drawGrid() {
       var rect = canvas.getBoundingClientRect();
-      w = Math.max(320, Math.floor(rect.width || 1200));
-      h = Math.max(320, Math.floor(rect.height || 620));
+      var w = Math.max(320, Math.floor(rect.width || 1200));
+      var h = Math.max(320, Math.floor(rect.height || 620));
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      motes = [];
-      var count = Math.min(72, Math.max(28, Math.floor((w * h) / 14000)));
-      var palette = ["#FF5C7C", "#F4C65D", "#3CE2E6", "#F7A8BE", "#92F5CC"];
-      for (var i = 0; i < count; i += 1) {
-        motes.push({
-          x: ((i * 197.3) % 1000) / 1000 * w,
-          y: ((i * 353.7) % 1000) / 1000 * h,
-          r: 0.9 + (i % 4) * 0.55,
-          vx: ((i % 7) - 3) * 0.045,
-          vy: -0.06 - (i % 5) * 0.03,
-          phase: i * 0.71,
-          color: palette[i % palette.length]
-        });
-      }
-      jellies = [
-        { x: w * 0.16, y: h * 0.28, r: 44, phase: 0.4, tint: "rgba(60, 226, 230, 0.20)" },
-        { x: w * 0.84, y: h * 0.68, r: 54, phase: 2.3, tint: "rgba(255, 59, 92, 0.22)" },
-        { x: w * 0.54, y: h * 0.19, r: 34, phase: 4.1, tint: "rgba(244, 198, 93, 0.16)" }
-      ];
-    }
-
-    function drawJelly(j, time) {
-      var pulse = Math.sin(time * 0.018 + j.phase);
-      var bx = j.x + Math.cos(time * 0.008 + j.phase) * 18;
-      var by = j.y + Math.sin(time * 0.011 + j.phase) * 14;
-      var rx = j.r * (1 + pulse * 0.08);
-      var ry = j.r * 0.62 * (1 - pulse * 0.07);
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(bx, by, rx, ry, 0, Math.PI, Math.PI * 2);
-      ctx.strokeStyle = j.tint;
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-
-      var grad = ctx.createRadialGradient(bx, by - ry * 0.2, 2, bx, by, rx);
-      grad.addColorStop(0, j.tint);
-      grad.addColorStop(1, "rgba(18, 5, 11, 0)");
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      for (var k = -2; k <= 2; k += 1) {
-        ctx.beginPath();
-        var sx = bx + k * (rx * 0.28);
-        ctx.moveTo(sx, by);
-        for (var s = 1; s <= 4; s += 1) {
-          var sway = Math.sin(time * 0.025 + j.phase + s * 0.7 + k) * (4 + s * 2);
-          ctx.lineTo(sx + sway, by + s * (j.r * 0.36));
-        }
-        ctx.strokeStyle = j.tint;
-        ctx.lineWidth = 0.9;
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function frame() {
-      var isVellum = document.body && document.body.getAttribute("data-theme") === "vellum";
       ctx.clearRect(0, 0, w, h);
 
-      for (var j = 0; j < jellies.length; j += 1) {
-        drawJelly(jellies[j], t);
-      }
+      var isVellum = document.body && document.body.getAttribute("data-theme") === "vellum";
+      var step = 64;
+      ctx.strokeStyle = isVellum ? "rgba(20, 20, 26, 0.045)" : "rgba(255, 255, 255, 0.035)";
+      ctx.lineWidth = 1;
 
-      for (var i = 0; i < motes.length; i += 1) {
-        var m = motes[i];
-        if (!REDUCED_MOTION) {
-          m.x += m.vx;
-          m.y += m.vy;
-          if (m.y < -8) { m.y = h + 8; }
-          if (m.x < -8) { m.x = w + 8; }
-          if (m.x > w + 8) { m.x = -8; }
-        }
-        var alpha = (isVellum ? 0.24 : 0.52) + 0.30 * Math.sin(t * 0.03 + m.phase);
-        ctx.globalAlpha = Math.max(0.08, Math.min(0.88, alpha));
-        ctx.fillStyle = m.color;
+      for (var x = step; x < w; x += step) {
         ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(x + 0.5, 0);
+        ctx.lineTo(x + 0.5, h);
+        ctx.stroke();
       }
-      ctx.globalAlpha = 1;
-      t += 1;
+      for (var y = step; y < h; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y + 0.5);
+        ctx.lineTo(w, y + 0.5);
+        ctx.stroke();
+      }
 
-      if (!REDUCED_MOTION && !document.hidden) {
-        rafId = window.requestAnimationFrame(frame);
+      ctx.strokeStyle = isVellum ? "rgba(20, 20, 26, 0.11)" : "rgba(255, 255, 255, 0.09)";
+      for (var gx = step * 2; gx < w; gx += step * 3) {
+        for (var gy = step * 2; gy < h; gy += step * 2) {
+          ctx.beginPath();
+          ctx.moveTo(gx - 4, gy + 0.5);
+          ctx.lineTo(gx + 5, gy + 0.5);
+          ctx.moveTo(gx + 0.5, gy - 4);
+          ctx.lineTo(gx + 0.5, gy + 5);
+          ctx.stroke();
+        }
       }
     }
 
-    seed();
-    frame();
-
-    window.addEventListener("resize", function () {
-      seed();
-      if (REDUCED_MOTION) {
-        frame();
-      }
-    });
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden && rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      } else if (!document.hidden && !REDUCED_MOTION && !rafId) {
-        rafId = window.requestAnimationFrame(frame);
-      }
-    });
+    drawGrid();
+    window.addEventListener("resize", drawGrid);
+    if (window.MutationObserver && document.body) {
+      var obs = new MutationObserver(drawGrid);
+      obs.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+    }
   }
 
   /* ========================================================================
