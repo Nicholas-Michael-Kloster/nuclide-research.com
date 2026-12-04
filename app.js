@@ -8,7 +8,7 @@
 
   var FALLBACK_DATA = {
     "contract": "nuclide-research-zoe-ablation/v5.0",
-    "updated_at": "2026-12-04T16:00:00Z",
+    "updated_at": "2026-12-04T21:30:00Z",
     "profile": {
       "name": "Zoe",
       "subtitle": "Creative Renaissance Intelligence (CRI)",
@@ -492,7 +492,122 @@
       "max_quadrature_error_vs_decimal50": "3.331e-16",
       "tomography_grid": "6 core domains x 4 difficulties + invariance & counterfactual Behavioral Tomography Scanner",
       "arena_and_debate": "Multi-Backend Simultaneous Arena + Primary Judge & Skeptical Referee debate"
-    }
+    },
+    "autonomy_tiers": [
+      {
+        "id": "tier-autonomy-lab",
+        "badge": "COMMERCIAL · 1 SEAT",
+        "name": "Swellmark Autonomy Lab License",
+        "tagline": "Single-seat workstation license for normalized layer-cake evaluation rulers, Behavioral Tomography, and multi-backend arena audits.",
+        "price": "$7,500 / yr",
+        "price_usd": 7500,
+        "access": "$7,500 / yr",
+        "billing": "Annual commercial single-seat license (1 seat locked)",
+        "unit": "per year",
+        "cadence": "1 seat locked · 5 normalized layer-cake rulers & Behavioral Tomography suite",
+        "highlight": false,
+        "non_commercial": false,
+        "seats_locked": 1,
+        "pack_type": null,
+        "features": [
+          "All 5 normalized layer-cake evaluation rulers with < 1e-12 parity",
+          "Primary Judge and Skeptical Referee disagreement audit logs",
+          "6-domain x 4-difficulty Behavioral Tomography heatmaps and radar exports",
+          "100% offline deterministic verification with zero external telemetry"
+        ],
+        "cta_label": "Select Autonomy Lab ($7,500)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Swellmark%20Autonomy%20Lab%20License%20(%247%2C500%2Fyr)",
+        "buy_path": "buy/index.html?tier=tier-autonomy-lab"
+      },
+      {
+        "id": "tier-autonomy-edge-pro",
+        "badge": "MOST POPULAR · PER BENCH SEAT",
+        "name": "GAM-1 Edge SDK & C++/C99/Rust License",
+        "tagline": "Commercial bench seat for deterministic biomechanics, bandpass kernels, and cross-language C++/C99/Rust parity libraries.",
+        "price": "$18,500 / yr",
+        "price_usd": 18500,
+        "access": "$18,500 / yr per bench seat",
+        "billing": "Annual commercial bench seat ($18,500 * seats)",
+        "unit": "per bench seat / yr",
+        "cadence": "Scales per bench seat · C99/C++17/Rust parity libraries (< 1e-12)",
+        "highlight": true,
+        "non_commercial": false,
+        "seats_locked": null,
+        "pack_type": null,
+        "features": [
+          "Production C99/C++17/Rust crates with < 1e-12 cross-language parity",
+          "ASan/UBSan-verified GAM-1 spatial biomechanics and kinematics kernels",
+          "Capped-Tsallis bandpass optimizer and clean-room prosodic resonance module",
+          "Deterministic offline execution with zero hidden network endpoints"
+        ],
+        "cta_label": "Select GAM-1 Edge SDK ($18,500)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=GAM-1%20Edge%20SDK%20License%20(%2418%2C500%2Fyr)",
+        "buy_path": "buy/index.html?tier=tier-autonomy-edge-pro"
+      },
+      {
+        "id": "tier-autonomy-hardware-partner",
+        "badge": "SITE KIT · 1 SITE LICENSE",
+        "name": "Hardware Partner & Site Integration Kit",
+        "tagline": "Site-wide integration kit with native C99/Rust ABI bindings, tomography testbed templates, and SHA-384 provenance receipts.",
+        "price": "$45,000 / yr",
+        "price_usd": 45000,
+        "access": "$45,000 / yr",
+        "billing": "Annual site integration license (1 site locked)",
+        "unit": "per site / yr",
+        "cadence": "1 site license locked · Native ABI bindings, tomography harness & SHA-384 receipts",
+        "highlight": false,
+        "non_commercial": false,
+        "seats_locked": 1,
+        "pack_type": "site",
+        "features": [
+          "Site-wide C99/Rust ABI bindings for on-premise hardware testbeds",
+          "Custom Behavioral Tomography harness templates and regression gates",
+          "SHA-384 provenance receipts and reproducible offline audit archives",
+          "Non-clinical computational research boundaries enforced at every layer"
+        ],
+        "cta_label": "Select Partner Site Kit ($45,000)",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Hardware%20Partner%20Site%20Integration%20Kit%20(%2445%2C000%2Fyr)",
+        "buy_path": "buy/index.html?tier=tier-autonomy-hardware-partner"
+      }
+    ],
+    "wave2_showcases": [
+      {
+        "id": "tomography-arena",
+        "title": "Tomography Arena & 6-World Ruler",
+        "route": "tomography-arena/index.html",
+        "verified_tests": "53/53 pytest",
+        "parity": "< 1e-12",
+        "summary": "Six-world master evaluation console, formal theorem verifiers, 8-axis character trait lab, playable 8x8 dual-evolving draughts arena, and resonance bandpass.",
+        "buy_path": "buy/index.html?track=autonomy"
+      },
+      {
+        "id": "poetic-resonance",
+        "title": "Poetic Resonance & Bandpass Lab",
+        "route": "poetic-resonance/index.html",
+        "verified_tests": "Gate 1 7/7 + 16/16 JS + 12/12 Rust",
+        "parity": "< 1e-12",
+        "summary": "Zero-CDN browser studio for Capped-Tsallis bandpass creativity optimization, clean-room prosodic resonance scoring, and diverge-to-crystallize trajectory control.",
+        "buy_path": "buy/index.html?track=autonomy"
+      },
+      {
+        "id": "gam1-biomechanics",
+        "title": "GAM-1 Biomechanics & Spatial Bench",
+        "route": "gam1-biomechanics/index.html",
+        "verified_tests": "88/88 pytest + ASan/UBSan",
+        "parity": "< 1e-12",
+        "summary": "Multi-device computational biomechanics monitor unifying Knee, Ankle, Hip, Upper-Limb, and coupled ADL trajectories under non-compensatory safety gating.",
+        "buy_path": "buy/index.html?track=autonomy"
+      },
+      {
+        "id": "edge-stack",
+        "title": "C++/C99/Rust Multi-Language Edge Stack",
+        "route": "edge-stack/index.html",
+        "verified_tests": "36/36 pytest + 13/13 Rust",
+        "parity": "< 1e-12",
+        "summary": "Five-domain body-wide and wheelchair autonomy studio with deterministic sliding-window alerts and cross-language C++, C99, and Rust reference parity.",
+        "buy_path": "buy/index.html?track=autonomy"
+      }
+    ]
   };
 
   var state = {

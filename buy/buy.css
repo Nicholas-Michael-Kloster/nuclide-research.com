@@ -182,7 +182,8 @@ body[data-theme="vellum"] .buy-notice-badge {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.buy-tier-grid-zoe {
+.buy-tier-grid-zoe,
+.buy-tier-grid-autonomy {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -685,7 +686,8 @@ body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
   .buy-summary-column {
     position: static;
   }
-  .buy-tier-grid-zoe {
+  .buy-tier-grid-zoe,
+  .buy-tier-grid-autonomy {
     grid-template-columns: 1fr;
   }
 }

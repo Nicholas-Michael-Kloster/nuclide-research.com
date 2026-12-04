@@ -25,12 +25,22 @@ ROUTES = [
     "zoe/index.html",
     "slides/index.html",
     "autonomy-lab/index.html",
+    "tomography-arena/index.html",
+    "poetic-resonance/index.html",
+    "gam1-biomechanics/index.html",
+    "edge-stack/index.html",
     "ablation/index.html",
     "buy/index.html",
     "values/index.html",
 ]
 
-JARGON_SKIP_ROUTES = {"autonomy-lab/index.html"}
+JARGON_SKIP_ROUTES = {
+    "autonomy-lab/index.html",
+    "tomography-arena/index.html",
+    "poetic-resonance/index.html",
+    "gam1-biomechanics/index.html",
+    "edge-stack/index.html",
+}
 
 KEY_INTERACTIVE_ROUTES = tuple(ROUTES)
 SCREENSHOT_ROUTES = set(ROUTES)
@@ -1306,6 +1316,326 @@ def audit_autonomy_lab_widgets(page, route: str, vp_name: str, failures: list[st
             failures.append(f"[{vp_name}] {route}: second #theme-toggle click did not restore {init_body_theme} (got {restored_body_theme})")
 
 
+def audit_licensing_banner(page, route: str, vp_name: str, failures: list[str]) -> None:
+    banner_cta = page.locator(".zs-licensing-band a[href*='buy/index.html?track=autonomy']").first
+    if banner_cta.count() < 1 or not banner_cta.is_visible():
+        failures.append(f"[{vp_name}] {route}: missing visible Commercial IP Lock CTA in .zs-licensing-band")
+
+
+def audit_tomography_arena_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /tomography-arena/ world profile, bio modes, 8x8 Draughts, theorem/trait lab, and resonance."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    for req_sel in (
+        "#world-profile-select", "#lens-selector", "#a-master-kpis",
+        "#worlds-coverage-svg svg", "#worlds-matrix-table",
+        "#bio-mode-selector", "#theorems-cards-grid",
+        "#trait-model-a", "#trait-model-b", "#trait-radar-svg svg",
+        "#draughts-board-svg svg", "#btn-draughts-reset",
+        "#btn-eval-resonance", "#resonance-trajectory-svg svg",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 1. World profile selector
+    prof_sel = page.locator("#world-profile-select").first
+    prof_opts = prof_sel.locator("option")
+    if prof_opts.count() < 2:
+        failures.append(f"[{vp_name}] {route}: #world-profile-select expected >= 2 options")
+    else:
+        orig_prof = prof_sel.input_value()
+        alt_prof = prof_opts.nth(1).get_attribute("value") or orig_prof
+        prof_sel.select_option(alt_prof)
+        page.wait_for_timeout(80)
+        if page.locator("#a-master-kpis .kpi-card, #a-master-kpis > div").count() < 1:
+            failures.append(f"[{vp_name}] {route}: #a-master-kpis empty after profile switch")
+        prof_sel.select_option(orig_prof)
+        page.wait_for_timeout(60)
+
+    # 2. Bio mode switcher (gait, exoskeleton, ergonomic — never 'ergo')
+    if page.locator("#bio-mode-selector [data-bio-mode='ergo']").count() > 0:
+        failures.append(f"[{vp_name}] {route}: forbidden data-bio-mode='ergo' found (must be 'ergonomic')")
+    for mode_key in ("exoskeleton", "ergonomic", "gait"):
+        m_btn = page.locator(f"#bio-mode-selector [data-bio-mode='{mode_key}']").first
+        if m_btn.count() < 1 or not m_btn.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing #bio-mode-selector [data-bio-mode='{mode_key}']")
+            continue
+        m_btn.click()
+        page.wait_for_timeout(70)
+        if m_btn.get_attribute("aria-pressed") != "true":
+            failures.append(f"[{vp_name}] {route}: bio mode '{mode_key}' did not set aria-pressed='true'")
+
+    # 3. 8x8 Draughts board move & reset
+    legal_btns = page.locator("#draughts-legal-moves button")
+    if legal_btns.count() > 0:
+        before_status = (page.locator("#draughts-move-status").inner_text() or "").strip()
+        legal_btns.first.click()
+        page.wait_for_timeout(120)
+        after_status = (page.locator("#draughts-move-status").inner_text() or "").strip()
+        if after_status == before_status and page.locator("#draughts-board-svg svg").count() < 1:
+            failures.append(f"[{vp_name}] {route}: Draughts move did not update board/status")
+    reset_btn = page.locator("#btn-draughts-reset").first
+    if reset_btn.is_visible():
+        reset_btn.click()
+        page.wait_for_timeout(80)
+
+    # 4. Theorem / Trait Lab & Resonance eval
+    if page.locator("#theorems-cards-grid > div").count() < 1:
+        failures.append(f"[{vp_name}] {route}: #theorems-cards-grid has 0 cards")
+    trait_a = page.locator("#trait-model-a").first
+    if trait_a.locator("option").count() >= 2:
+        orig_ta = trait_a.input_value()
+        alt_ta = trait_a.locator("option").nth(1).get_attribute("value") or orig_ta
+        trait_a.select_option(alt_ta)
+        page.wait_for_timeout(70)
+        if not (page.locator("#trait-archetype-summary").inner_text() or "").strip():
+            failures.append(f"[{vp_name}] {route}: #trait-archetype-summary empty after trait switch")
+        trait_a.select_option(orig_ta)
+        page.wait_for_timeout(60)
+    eval_btn = page.locator("#btn-eval-resonance").first
+    if eval_btn.is_visible():
+        eval_btn.click()
+        page.wait_for_timeout(90)
+        if page.locator("#resonance-trajectory-svg svg").count() < 1:
+            failures.append(f"[{vp_name}] {route}: #resonance-trajectory-svg missing SVG after evaluation")
+
+
+def audit_poetic_resonance_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /poetic-resonance/ preset switch, beat-tap/reset, custom stanza, and bandpass sliders."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    for req_sel in (
+        "#presetSelect", "#btnTap", "#btnReset", "#customPoemInput", "#btnLoadCustom",
+        "#rngAlpha", "#rngLambda", "#rngTauMax", "#staircaseSvg", "#traceCanvas",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 1. Preset switch
+    preset_sel = page.locator("#presetSelect").first
+    orig_title = (page.locator("#poemHeaderTitle").inner_text() or "").strip()
+    preset_sel.select_option("nocturne")
+    page.wait_for_timeout(80)
+    new_title = (page.locator("#poemHeaderTitle").inner_text() or "").strip()
+    if new_title == orig_title or page.locator("#poemStage > *").count() < 1:
+        failures.append(f"[{vp_name}] {route}: #presetSelect switch to 'nocturne' did not update stage/title")
+
+    # 2. Beat-Tap / Reset
+    tap_btn = page.locator("#btnTap").first
+    reset_btn = page.locator("#btnReset").first
+    if tap_btn.is_visible():
+        tap_btn.click()
+        page.wait_for_timeout(60)
+        tap_btn.click()
+        page.wait_for_timeout(60)
+    if reset_btn.is_visible():
+        reset_btn.click()
+        page.wait_for_timeout(60)
+
+    # 3. Custom stanza analyzer
+    custom_in = page.locator("#customPoemInput").first
+    load_custom = page.locator("#btnLoadCustom").first
+    if custom_in.is_visible() and load_custom.is_visible():
+        custom_in.fill("Cold stone lanterns steady over quiet glass")
+        load_custom.click()
+        page.wait_for_timeout(90)
+        stage_txt = (page.locator("#poemStage").inner_text() or "").lower()
+        if "lanterns" not in stage_txt:
+            failures.append(f"[{vp_name}] {route}: #btnLoadCustom did not analyze custom stanza into #poemStage")
+
+    # 4. Bandpass KKT sliders
+    rng_alpha = page.locator("#rngAlpha").first
+    rng_tau = page.locator("#rngTauMax").first
+    if rng_alpha.is_visible():
+        rng_alpha.evaluate("(el) => { el.value = '2.10'; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+        page.wait_for_timeout(60)
+        if "2.1" not in (page.locator("#lblAlpha").inner_text() or ""):
+            failures.append(f"[{vp_name}] {route}: #rngAlpha slider did not update #lblAlpha")
+    if rng_tau.is_visible():
+        rng_tau.evaluate("(el) => { el.value = '0.35'; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+        page.wait_for_timeout(60)
+        if "0.35" not in (page.locator("#lblTauMax").inner_text() or ""):
+            failures.append(f"[{vp_name}] {route}: #rngTauMax slider did not update #lblTauMax")
+
+    preset_sel.select_option("coined")
+    page.wait_for_timeout(60)
+
+
+def audit_gam1_biomechanics_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /gam1-biomechanics/ Three-Face Switcher and device/lens filters."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    for req_sel in (
+        "#faceBtnDashboard", "#faceBtnGemz", "#faceBtnAutocon",
+        "#deviceSelect", "#subjectSelect", "#lensSelect",
+        "#kpiSliceLabel", "#progressionSvg", "#boxplotSvg", "#stepCurveSvg", "#radarSvg",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 1. Device & lens filter
+    dev_sel = page.locator("#deviceSelect").first
+    lens_sel = page.locator("#lensSelect").first
+    dev_sel.select_option("ankle")
+    lens_sel.select_option("early")
+    page.wait_for_timeout(80)
+    slice_lbl = (page.locator("#kpiSliceLabel").inner_text() or "").upper()
+    if "ANKLE" not in slice_lbl or "EARLY" not in slice_lbl:
+        failures.append(f"[{vp_name}] {route}: device/lens filter did not update #kpiSliceLabel (got {slice_lbl!r})")
+    dev_sel.select_option("knee")
+    lens_sel.select_option("late")
+    page.wait_for_timeout(60)
+
+    # Regression check: every <text> inside #radarSvg must stay within its SVG viewBox (x >= 0, x + width <= 560)
+    radar_clip = page.evaluate(
+        """() => {
+            const svg = document.getElementById('radarSvg');
+            if (!svg) return { error: 'missing #radarSvg', clipped: [] };
+            const vb = svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal : { width: 560, height: 390 };
+            const maxW = vb.width || 560;
+            const maxH = vb.height || 390;
+            const clipped = [];
+            for (const t of svg.querySelectorAll('text')) {
+                const box = t.getBBox();
+                if (box.x < 0 || (box.x + box.width) > maxW || box.y < 0 || (box.y + box.height) > maxH) {
+                    clipped.push({
+                        text: (t.textContent || '').trim(),
+                        x: Number(box.x.toFixed(1)),
+                        y: Number(box.y.toFixed(1)),
+                        right: Number((box.x + box.width).toFixed(1)),
+                        bottom: Number((box.y + box.height).toFixed(1)),
+                        maxW,
+                        maxH
+                    });
+                }
+            }
+            return { error: null, clipped };
+        }"""
+    )
+    if radar_clip.get("error"):
+        failures.append(f"[{vp_name}] {route}: {radar_clip['error']}")
+    elif radar_clip.get("clipped"):
+        failures.append(f"[{vp_name}] {route}: #radarSvg text labels clipped outside viewBox: {radar_clip['clipped']}")
+
+    # 2. Three-Face Switcher: Dashboard -> GEMZ -> AUTOCON -> Dashboard
+    page.locator("#faceBtnGemz").first.click()
+    page.wait_for_timeout(90)
+    if not page.locator("#faceGemzPanel").is_visible() or page.locator("#faceDashboardPanel").is_visible():
+        failures.append(f"[{vp_name}] {route}: #faceBtnGemz did not switch to #faceGemzPanel")
+    if not (page.locator("#gemzWin1Pre").inner_text() or "").strip():
+        failures.append(f"[{vp_name}] {route}: #gemzWin1Pre empty in GEMZ face")
+
+    page.locator("#faceBtnAutocon").first.click()
+    page.wait_for_timeout(90)
+    if not page.locator("#faceAutoconPanel").is_visible() or page.locator("#faceGemzPanel").is_visible():
+        failures.append(f"[{vp_name}] {route}: #faceBtnAutocon did not switch to #faceAutoconPanel")
+    autocon_txt = (page.locator("#autoconSummaryPre").inner_text() or "").strip()
+    if not autocon_txt:
+        failures.append(f"[{vp_name}] {route}: #autoconSummaryPre empty in AUTOCON face")
+    if ".p\n" in autocon_txt or "cpm/" in autocon_txt and ".p " in autocon_txt:
+        failures.append(f"[{vp_name}] {route}: raw .p file reference found in AUTOCON output")
+
+    page.locator("#faceBtnDashboard").first.click()
+    page.wait_for_timeout(80)
+    if not page.locator("#faceDashboardPanel").is_visible():
+        failures.append(f"[{vp_name}] {route}: #faceBtnDashboard did not restore #faceDashboardPanel")
+
+
+def audit_edge_stack_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /edge-stack/ domain tabs, S1-P3 ring buffer, Green-Time mode, and APBF inspection modal."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    for forbidden_btn in ("#btnExportP", "#btnExportPbin", "#btnExportCard"):
+        if page.locator(forbidden_btn).count() > 0:
+            failures.append(f"[{vp_name}] {route}: IP-locked export button {forbidden_btn} must be removed")
+
+    for req_sel in (
+        "#domainTabGroup", "#btnPushGood", "#btnResetRing", "#ringWarmupPill",
+        "#btnModeWorkbench", "#btnModeGreenTime", "#btnPreviewApbf", "#apbfPreviewModal",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 1. Domain tabs
+    wc_tab = page.locator("#domainTabGroup [data-domain='wc_drive']").first
+    arm_tab = page.locator("#domainTabGroup [data-domain='arm_reach']").first
+    if wc_tab.is_visible():
+        wc_tab.click()
+        page.wait_for_timeout(80)
+        dom_lbl = (page.locator("#kpiEpisodeDomain").inner_text() or "").lower()
+        if "wc" not in dom_lbl and "wheelchair" not in dom_lbl:
+            failures.append(f"[{vp_name}] {route}: clicking wc_drive tab did not update #kpiEpisodeDomain (got {dom_lbl!r})")
+    if arm_tab.is_visible():
+        arm_tab.click()
+        page.wait_for_timeout(60)
+
+    # 2. S1-P3 ring push / reset
+    push_good = page.locator("#btnPushGood").first
+    reset_ring = page.locator("#btnResetRing").first
+    if push_good.is_visible() and reset_ring.is_visible():
+        reset_ring.click()
+        page.wait_for_timeout(50)
+        push_good.click()
+        page.wait_for_timeout(50)
+        push_good.click()
+        page.wait_for_timeout(60)
+        pill_txt = (page.locator("#ringWarmupPill").inner_text() or "").strip()
+        if not pill_txt.startswith("2 "):
+            failures.append(f"[{vp_name}] {route}: pushing 2 cycles expected #ringWarmupPill starting with '2 ', got {pill_txt!r}")
+        reset_ring.click()
+        page.wait_for_timeout(50)
+        if not (page.locator("#ringWarmupPill").inner_text() or "").strip().startswith("0 "):
+            failures.append(f"[{vp_name}] {route}: #btnResetRing did not reset #ringWarmupPill to 0")
+
+    # 3. Green-Time mode toggle
+    gt_btn = page.locator("#btnModeGreenTime").first
+    wb_btn = page.locator("#btnModeWorkbench").first
+    if gt_btn.is_visible() and wb_btn.is_visible():
+        gt_btn.click()
+        page.wait_for_timeout(80)
+        if not page.locator("#greenTimeView").is_visible() or page.locator("#workbenchView").is_visible():
+            failures.append(f"[{vp_name}] {route}: #btnModeGreenTime did not switch to #greenTimeView")
+        wb_btn.click()
+        page.wait_for_timeout(80)
+        if not page.locator("#workbenchView").is_visible():
+            failures.append(f"[{vp_name}] {route}: #btnModeWorkbench did not restore #workbenchView")
+
+    # 4. APBF .PBIN inspection modal (zero downloads, Escape + button close restore focus)
+    preview_btn = page.locator("#btnPreviewApbf").first
+    modal = page.locator("#apbfPreviewModal").first
+    if not preview_btn.is_visible():
+        failures.append(f"[{vp_name}] {route}: #btnPreviewApbf missing or hidden")
+    else:
+        preview_btn.click()
+        page.wait_for_timeout(90)
+        if not modal.is_visible():
+            failures.append(f"[{vp_name}] {route}: #apbfPreviewModal failed to open on #btnPreviewApbf click")
+        else:
+            modal_txt = (modal.inner_text() or "").strip()
+            if "APBF" not in modal_txt:
+                failures.append(f"[{vp_name}] {route}: #apbfPreviewModal missing APBF header/hex inspection text")
+            # Regression check: pressing Escape closes #apbfPreviewModal and restores focus to #btnPreviewApbf
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(80)
+            if modal.is_visible():
+                failures.append(f"[{vp_name}] {route}: #apbfPreviewModal did not close on Escape key")
+            active_id_after_esc = page.evaluate("() => document.activeElement ? document.activeElement.id : ''")
+            if active_id_after_esc != "btnPreviewApbf":
+                failures.append(
+                    f"[{vp_name}] {route}: Escape close on #apbfPreviewModal did not restore focus to #btnPreviewApbf (activeElement={active_id_after_esc!r})"
+                )
+            # Re-open and verify close button also restores focus
+            preview_btn.click()
+            page.wait_for_timeout(80)
+            close_btn = modal.locator("#btnCloseApbfModal, button").first
+            if close_btn.is_visible():
+                close_btn.click()
+                page.wait_for_timeout(70)
+                if modal.is_visible():
+                    failures.append(f"[{vp_name}] {route}: #apbfPreviewModal did not close on #btnCloseApbfModal click")
+                active_id_after_btn = page.evaluate("() => document.activeElement ? document.activeElement.id : ''")
+                if active_id_after_btn != "btnPreviewApbf":
+                    failures.append(
+                        f"[{vp_name}] {route}: #btnCloseApbfModal did not restore focus to #btnPreviewApbf (activeElement={active_id_after_btn!r})"
+                    )
+
+
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
     if route == "index.html":
         for req_id in ("#entry-hub", "#entryToggleZoe", "#entryToggleAblation", "#decisionDemo", "#decisionDemoBtns", "#decisionVisual", "#decisionBadge", "#decisionTakeaway"):
@@ -1385,6 +1715,18 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
     elif route == "autonomy-lab/index.html":
         audit_autonomy_lab_widgets(page, route, vp_name, failures)
 
+    elif route == "tomography-arena/index.html":
+        audit_tomography_arena_widgets(page, route, vp_name, failures)
+
+    elif route == "poetic-resonance/index.html":
+        audit_poetic_resonance_widgets(page, route, vp_name, failures)
+
+    elif route == "gam1-biomechanics/index.html":
+        audit_gam1_biomechanics_widgets(page, route, vp_name, failures)
+
+    elif route == "edge-stack/index.html":
+        audit_edge_stack_widgets(page, route, vp_name, failures)
+
     elif route == "ablation/index.html":
         if page.locator(".book-spread .spread-gutter").count() < 1:
             failures.append(f"[{vp_name}] {route}: missing .spread-gutter spine inside .book-spread")
@@ -1440,6 +1782,34 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
             page.wait_for_timeout(60)
 
         check_tab_group(page, "#buyTrackTabs button[role='tab']", route, vp_name, "buyTrackTabs", failures)
+
+        # Exercise 4th Autonomy Instrumentation & Hardware Partner Kits track
+        au_tab = page.locator("#buyTrackTabs button[data-track='autonomy']").first
+        if au_tab.count() < 1 or not au_tab.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing or hidden #buyTrackTabs [data-track='autonomy']")
+        else:
+            au_tab.click()
+            page.wait_for_timeout(70)
+            if not page.locator("#buyAutonomyPanel").is_visible():
+                failures.append(f"[{vp_name}] {route}: #buyAutonomyPanel failed to display on autonomy track")
+            au_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
+            if au_total != "$18,500 / yr":
+                failures.append(f"[{vp_name}] {route}: expected autonomy default #buyTotalOut '$18,500 / yr', got {au_total!r}")
+            lab_btn = page.locator("#buyAutonomyGrid [data-autonomy-tier='tier-autonomy-lab']").first
+            if lab_btn.count() < 1 or not lab_btn.is_visible():
+                failures.append(f"[{vp_name}] {route}: missing [data-autonomy-tier='tier-autonomy-lab']")
+            else:
+                lab_btn.click()
+                page.wait_for_timeout(60)
+                if (page.locator("#buyTotalOut").inner_text() or "").strip() != "$7,500 / yr":
+                    failures.append(f"[{vp_name}] {route}: expected tier-autonomy-lab total '$7,500 / yr'")
+                if not page.locator("#buySeatsInput").first.is_disabled():
+                    failures.append(f"[{vp_name}] {route}: tier-autonomy-lab must lock #buySeatsInput")
+            edge_btn = page.locator("#buyAutonomyGrid [data-autonomy-tier='tier-autonomy-edge-pro']").first
+            if edge_btn.count() > 0:
+                edge_btn.click()
+                page.wait_for_timeout(60)
+
         bundle_tab = page.locator("#buyTrackTabs button[data-track='bundle']").first
         if bundle_tab.count() < 1 or not bundle_tab.is_visible():
             failures.append(f"[{vp_name}] {route}: missing or hidden #buyTrackTabs [data-track='bundle']")
@@ -1899,6 +2269,71 @@ def audit_autonomy_lab_file_protocol(browser) -> list[str]:
     return failures
 
 
+def audit_wave2_file_protocol(browser, route: str, widget_auditor) -> list[str]:
+    """Verify file:///.../<route> works offline across desktop (1440x900) & narrow (375x812) in both themes."""
+    failures: list[str] = []
+    file_url = (REPO_ROOT / route).resolve().as_uri()
+
+    for vp_name, vp_w, vp_h in (("file://-desktop", 1440, 900), ("file://-narrow", 375, 812)):
+        context = browser.new_context(viewport={"width": vp_w, "height": vp_h})
+        context.add_init_script(
+            """() => {
+                window.__cspViolations = [];
+                document.addEventListener('securitypolicyviolation', (ev) => {
+                    window.__cspViolations.push({
+                        violatedDirective: ev.violatedDirective,
+                        blockedURI: ev.blockedURI
+                    });
+                });
+            }"""
+        )
+        page = context.new_page()
+        console_errors: list[str] = []
+        page_errors: list[str] = []
+        page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        try:
+            page.goto(file_url, wait_until="load", timeout=20000)
+            page.wait_for_timeout(200)
+            if route == "tomography-arena/index.html":
+                badge_txt = (page.locator("#data-source-badge").inner_text() or "").strip()
+                if "Offline file:// Parity" not in badge_txt:
+                    failures.append(
+                        f"[{vp_name}] {route}: expected #data-source-badge 'Offline file:// Parity', got {badge_txt!r}"
+                    )
+            overflow = page.evaluate(
+                "() => document.documentElement.scrollWidth > window.innerWidth || (document.body && document.body.scrollWidth > window.innerWidth)"
+            )
+            if overflow:
+                failures.append(f"[{vp_name}] {route}: horizontal overflow")
+            check_ux_craft_and_rule_of_one(page, route, vp_name, failures)
+            if vp_name == "file://-desktop":
+                widget_auditor(page, route, vp_name, failures)
+            for theme in ("nocturnal", "vellum"):
+                apply_theme(page, theme)
+                check_wcag_contrast(
+                    page,
+                    route,
+                    vp_name,
+                    theme,
+                    failures,
+                    root_selector=None,
+                    context_label="file-page",
+                )
+            apply_theme(page, "nocturnal")
+            csp_violations = page.evaluate("() => window.__cspViolations || []")
+            if csp_violations:
+                failures.append(f"[{vp_name}] {route}: CSP violations: {csp_violations}")
+            if console_errors:
+                failures.append(f"[{vp_name}] {route}: console errors: {console_errors}")
+            if page_errors:
+                failures.append(f"[{vp_name}] {route}: page errors: {page_errors}")
+        finally:
+            context.close()
+    return failures
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Playwright audit for nuclide-research.com")
     parser.add_argument(
@@ -1976,6 +2411,17 @@ def main() -> int:
                 total_checks += 1
                 print(f"[{'FAIL' if autonomy_file_failures else 'PASS'}] file:// (1440x900 & 375x812) /autonomy-lab/index.html")
                 all_failures.extend(autonomy_file_failures)
+
+                for w2_route, w2_auditor in (
+                    ("tomography-arena/index.html", audit_tomography_arena_widgets),
+                    ("poetic-resonance/index.html", audit_poetic_resonance_widgets),
+                    ("gam1-biomechanics/index.html", audit_gam1_biomechanics_widgets),
+                    ("edge-stack/index.html", audit_edge_stack_widgets),
+                ):
+                    w2_failures = audit_wave2_file_protocol(browser, w2_route, w2_auditor)
+                    total_checks += 1
+                    print(f"[{'FAIL' if w2_failures else 'PASS'}] file:// (1440x900 & 375x812) /{w2_route}")
+                    all_failures.extend(w2_failures)
             finally:
                 browser.close()
     finally:

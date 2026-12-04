@@ -166,6 +166,29 @@ test("sisters-data.json, app.js FALLBACK_DATA, and ablation/ablation.js FALLBACK
     ]
   );
 
+  const expectedAutonomyTiers = [
+    { id: "tier-autonomy-lab", price_usd: 7500 },
+    { id: "tier-autonomy-edge-pro", price_usd: 18500 },
+    { id: "tier-autonomy-hardware-partner", price_usd: 45000 }
+  ];
+  assert.ok(Array.isArray(data.autonomy_tiers) && data.autonomy_tiers.length === 3, "sisters-data.json must include 3 autonomy_tiers");
+  for (let i = 0; i < expectedAutonomyTiers.length; i += 1) {
+    const au = data.autonomy_tiers[i];
+    assert.equal(au.id, expectedAutonomyTiers[i].id);
+    assert.equal(au.price_usd, expectedAutonomyTiers[i].price_usd);
+    assert.ok(au.price_usd > 0 && !String(au.price || "").includes("$0"), "autonomy_tiers must have zero $0 pricing");
+  }
+  assert.ok(Array.isArray(data.wave2_showcases) && data.wave2_showcases.length === 4, "sisters-data.json must include 4 wave2_showcases");
+  assert.deepEqual(
+    data.wave2_showcases.map((s) => s.route).sort(),
+    [
+      "edge-stack/index.html",
+      "gam1-biomechanics/index.html",
+      "poetic-resonance/index.html",
+      "tomography-arena/index.html"
+    ]
+  );
+
   assert.equal(data.values_constitution.articles.length, 10);
   assert.ok(data.values_constitution.no_deception_pledge.length >= 4);
   assert.equal(data.values_constitution.epistemic_firewall.stages.length, 4);
@@ -203,11 +226,13 @@ test("buy/index.html and buy/buy.js enforce licensing tiers, pricing arithmetic,
     "$2,499", "$6,999", "$19,999", "$39,999",
     "+$4,999 / yr", "+$9,999 / yr",
     "$1,999", "$4,999", "15%",
+    "$7,500", "$18,500", "$45,000",
     "SHA256SUMS.site"
   ]) {
     assert.ok(buyHtml.includes(token), `buy/index.html missing required pricing/manifest token: ${token}`);
   }
-  assert.equal(buyHtml.includes("$0"), false, "buy/index.html must contain zero $0 pricing");
+  assert.equal(/\$0(?:\b|[^0-9.])/.test(buyHtml), false, "buy/index.html must contain zero $0 pricing");
+  assert.equal(/\$0(?:\b|[^0-9.])/.test(buyJs), false, "buy/buy.js must contain zero $0 pricing");
   assert.equal(buyHtml.includes("tier-zoe-core"), false, "buy/index.html must not contain tier-zoe-core");
   assert.equal(buyHtml.includes("buyAddonClassroom"), false, "buy/index.html must not contain buyAddonClassroom");
   assert.ok(buyJs.includes("forall.py --profile gem --verify-sha384"), "buy/buy.js must include forall.py verification command");
@@ -225,56 +250,66 @@ test("buy/index.html and buy/buy.js enforce licensing tiers, pricing arithmetic,
     closest(sel) { return sel === `[${attr}]` ? this : null; }
   }));
 
-  const trackBtns = makeRadioGroup("data-track", ["ablation", "zoe", "bundle"]);
-  const abBtns = makeRadioGroup("data-ablation-tier", ["tier-ablation-home", "tier-ablation-essential", "tier-ablation-expert", "tier-ablation-ultimate"]);
-  const zoeBtns = makeRadioGroup("data-zoe-tier", ["tier-zoe-atelier", "tier-zoe-partner-pro", "tier-zoe-research-lab"]);
+  function runBuyHarness(searchQuery) {
+    const trackBtns = makeRadioGroup("data-track", ["ablation", "zoe", "bundle", "autonomy"]);
+    const abBtns = makeRadioGroup("data-ablation-tier", ["tier-ablation-home", "tier-ablation-essential", "tier-ablation-expert", "tier-ablation-ultimate"]);
+    const zoeBtns = makeRadioGroup("data-zoe-tier", ["tier-zoe-atelier", "tier-zoe-partner-pro", "tier-zoe-research-lab"]);
+    const auBtns = makeRadioGroup("data-autonomy-tier", ["tier-autonomy-lab", "tier-autonomy-edge-pro", "tier-autonomy-hardware-partner"]);
 
-  const { doc, byId } = makeMiniDom(
-    {
-      buyAblationPanel: "SECTION",
-      buyZoePanel: "SECTION",
-      buyTrackHint: "P",
-      buyZoeRuleNote: "P",
-      buySeatsInput: "INPUT",
-      buySeatsHelp: "SPAN",
-      buyAddonTeams: "INPUT",
-      buyAddonFloating: "INPUT",
-      buySummaryList: "UL",
-      buyTotalOut: "STRONG",
-      buyOrderJsonOut: "PRE",
-      buyMailtoBtn: "A",
-      buySetupCmdOut: "PRE",
-      buyManifestBody: "DIV",
-      buyManifestModeBadge: "SPAN",
-      buyTrackTabs: "DIV",
-      buyAblationGrid: "DIV",
-      buyZoeGrid: "DIV",
-      buyOsSelect: "SELECT",
-      buyProfileSelect: "SELECT",
-      buyOrgInput: "INPUT",
-      buyEmailInput: "INPUT"
-    },
-    {
-      "#buyTrackTabs [data-track]": trackBtns,
-      "#buyAblationGrid [data-ablation-tier]": abBtns,
-      "#buyZoeGrid [data-zoe-tier]": zoeBtns,
-      "#buySetupOsTabs [data-setup-os]": []
-    }
-  );
-  byId.get("buySeatsInput").value = "1";
-  byId.get("buyOsSelect").value = "Linux x86_64";
-  byId.get("buyProfileSelect").value = "GEM Workbench (Default)";
+    const { doc, byId } = makeMiniDom(
+      {
+        buyAblationPanel: "SECTION",
+        buyZoePanel: "SECTION",
+        buyAutonomyPanel: "SECTION",
+        buyTrackHint: "P",
+        buyZoeRuleNote: "P",
+        buyAutonomyRuleNote: "P",
+        buySeatsInput: "INPUT",
+        buySeatsHelp: "SPAN",
+        buyAddonTeams: "INPUT",
+        buyAddonFloating: "INPUT",
+        buySummaryList: "UL",
+        buyTotalOut: "STRONG",
+        buyOrderJsonOut: "PRE",
+        buyMailtoBtn: "A",
+        buySetupCmdOut: "PRE",
+        buyManifestBody: "DIV",
+        buyManifestModeBadge: "SPAN",
+        buyTrackTabs: "DIV",
+        buyAblationGrid: "DIV",
+        buyZoeGrid: "DIV",
+        buyAutonomyGrid: "DIV",
+        buyOsSelect: "SELECT",
+        buyProfileSelect: "SELECT",
+        buyOrgInput: "INPUT",
+        buyEmailInput: "INPUT"
+      },
+      {
+        "#buyTrackTabs [data-track]": trackBtns,
+        "#buyAblationGrid [data-ablation-tier]": abBtns,
+        "#buyZoeGrid [data-zoe-tier]": zoeBtns,
+        "#buyAutonomyGrid [data-autonomy-tier]": auBtns,
+        "#buySetupOsTabs [data-setup-os]": []
+      }
+    );
+    byId.get("buySeatsInput").value = "1";
+    byId.get("buyOsSelect").value = "Linux x86_64";
+    byId.get("buyProfileSelect").value = "GEM Workbench (Default)";
 
-  const win = {
-    location: { protocol: "file:", search: "?tier=unknown-evil-tier" },
-    URLSearchParams,
-    document: doc,
-    setTimeout
-  };
-  win.window = win;
-  const ctx = vm.createContext(win);
-  vm.runInContext(buyJs, ctx);
-  doc.listeners.DOMContentLoaded.forEach((fn) => fn());
+    const win = {
+      location: { protocol: "file:", search: searchQuery },
+      URLSearchParams,
+      document: doc,
+      setTimeout
+    };
+    win.window = win;
+    const ctx = vm.createContext(win);
+    vm.runInContext(buyJs, ctx);
+    doc.listeners.DOMContentLoaded.forEach((fn) => fn());
+    return { doc, byId, trackBtns, abBtns, zoeBtns, auBtns };
+  }
+
+  const { byId, trackBtns, zoeBtns, auBtns } = runBuyHarness("?tier=unknown-evil-tier");
 
   // Default bundle: Expert ($19,999) + Partner Pro ($4,999) - 15% ($750) = $24,248
   assert.equal(byId.get("buyTotalOut").textContent, "$24,248 / yr");
@@ -314,6 +349,90 @@ test("buy/index.html and buy/buy.js enforce licensing tiers, pricing arithmetic,
   byId.get("buyZoeGrid").dispatchEvent({ type: "click", target: zoeBtns[0] });
   assert.equal(byId.get("buySeatsInput").disabled, true);
   assert.equal(byId.get("buyTotalOut").textContent, "$1,999 / yr");
+
+  // Switch to Autonomy track -> default tier-autonomy-edge-pro ($18,500/yr), Teams/Floating disabled
+  byId.get("buyTrackTabs").dispatchEvent({ type: "click", target: trackBtns[3] });
+  assert.equal(byId.get("buyAutonomyPanel").hidden, false);
+  assert.equal(byId.get("buyAblationPanel").hidden, true);
+  assert.equal(byId.get("buyZoePanel").hidden, true);
+  assert.equal(byId.get("buyAddonTeams").disabled, true);
+  assert.equal(byId.get("buyAddonFloating").disabled, true);
+  assert.equal(byId.get("buySeatsInput").disabled, false);
+  assert.equal(byId.get("buyTotalOut").textContent, "$18,500 / yr");
+  const auPacket1 = JSON.parse(byId.get("buyOrderJsonOut").textContent);
+  assert.equal(auPacket1.track, "autonomy");
+  assert.equal(auPacket1.autonomy_tier, "tier-autonomy-edge-pro");
+  assert.equal(auPacket1.pricing_usd.autonomy_subtotal, 18500);
+  assert.ok(String(byId.get("buyMailtoBtn").href || "").startsWith("mailto:ablation@nuclide-research.com"));
+
+  // Scale tier-autonomy-edge-pro to 3 seats -> 3 * $18,500 = $55,500 / yr
+  byId.get("buySeatsInput").value = "3";
+  byId.get("buySeatsInput").dispatchEvent({ type: "input" });
+  assert.equal(byId.get("buyTotalOut").textContent, "$55,500 / yr");
+
+  // Select tier-autonomy-lab -> locks seats to 1 and prices at $7,500 / yr
+  byId.get("buyAutonomyGrid").dispatchEvent({ type: "click", target: auBtns[0] });
+  assert.equal(byId.get("buySeatsInput").disabled, true);
+  assert.equal(byId.get("buySeatsInput").value, "1");
+  assert.equal(byId.get("buyTotalOut").textContent, "$7,500 / yr");
+
+  // Select tier-autonomy-hardware-partner -> locks seats to 1 site pack at $45,000 / yr
+  byId.get("buyAutonomyGrid").dispatchEvent({ type: "click", target: auBtns[2] });
+  assert.equal(byId.get("buySeatsInput").disabled, true);
+  assert.equal(byId.get("buySeatsInput").value, "1");
+  assert.equal(byId.get("buyTotalOut").textContent, "$45,000 / yr");
+
+  // Verify ?track=autonomy and ?tier=tier-autonomy-edge-pro query allowlist
+  const qTrack = runBuyHarness("?track=autonomy");
+  assert.equal(qTrack.byId.get("buyAutonomyPanel").hidden, false);
+  assert.equal(qTrack.byId.get("buyTotalOut").textContent, "$18,500 / yr");
+
+  const qTierPro = runBuyHarness("?tier=tier-autonomy-edge-pro");
+  assert.equal(qTierPro.byId.get("buyAutonomyPanel").hidden, false);
+  assert.equal(JSON.parse(qTierPro.byId.get("buyOrderJsonOut").textContent).autonomy_tier, "tier-autonomy-edge-pro");
+  assert.equal(qTierPro.byId.get("buyTotalOut").textContent, "$18,500 / yr");
+
+  const qTierLab = runBuyHarness("?tier=tier-autonomy-lab");
+  assert.equal(qTierLab.byId.get("buySeatsInput").disabled, true);
+  assert.equal(qTierLab.byId.get("buyTotalOut").textContent, "$7,500 / yr");
+});
+
+test("tomography-arena/data.json == tomography-arena/app.js FALLBACK_DATA parity and constitutional invariants", () => {
+  const taDataRaw = fs.readFileSync(path.join(REPO_ROOT, "tomography-arena", "data.json"), "utf8");
+  const taAppRaw = fs.readFileSync(path.join(REPO_ROOT, "tomography-arena", "app.js"), "utf8");
+  const taData = JSON.parse(taDataRaw);
+
+  const markerStart = "/* __FALLBACK_DATA_START__ */";
+  const markerEnd = "/* __FALLBACK_DATA_END__ */";
+  const markerPos = taAppRaw.indexOf(markerStart);
+  assert.ok(markerPos >= 0, "Could not locate /* __FALLBACK_DATA_START__ */ in tomography-arena/app.js");
+  const fbMatch = taAppRaw.slice(markerPos).match(/(?:const|var)\s+FALLBACK_DATA\s*=\s*/);
+  assert.ok(fbMatch, "Could not locate FALLBACK_DATA assignment in tomography-arena/app.js");
+  const fbStart = markerPos + fbMatch.index + fbMatch[0].length;
+  const endMarkerPos = taAppRaw.indexOf(markerEnd, fbStart);
+  assert.ok(endMarkerPos > fbStart, "Could not locate /* __FALLBACK_DATA_END__ */ in tomography-arena/app.js");
+  let fbSlice = taAppRaw.slice(fbStart, endMarkerPos).trim();
+  if (fbSlice.endsWith(";")) {
+    fbSlice = fbSlice.slice(0, -1).trim();
+  }
+  const fbObj = JSON.parse(fbSlice);
+  assert.deepEqual(fbObj, taData, "tomography-arena/app.js FALLBACK_DATA must match tomography-arena/data.json identically");
+
+  const tc = taData.constitutional || {};
+  assert.equal(tc.advisory_only, true);
+  assert.equal(tc.clinical_action_authorized, false);
+  assert.equal(tc.cure_claim, false);
+  assert.equal(tc.wet_lab_validation_required, true);
+  assert.equal(tc.sentience_claimed, false);
+  assert.equal(tc.zoe_clone_claimed, false);
+  assert.equal(tc.l5_agi_qualified, false);
+  assert.ok(Array.isArray(taData.profiles) && taData.profiles.length > 0, "tomography-arena/data.json must declare profiles");
+  const wcResults = (taData.worlds_comparison || {}).results || {};
+  for (const prof of taData.profiles) {
+    const modes = ((wcResults[prof] || {}).bio_benchmarks || {}).modes || {};
+    assert.ok(modes.ergonomic, `tomography-arena worlds_comparison.results.${prof}.bio_benchmarks.modes must use 'ergonomic' key`);
+    assert.equal(Object.prototype.hasOwnProperty.call(modes, "ergo"), false, `tomography-arena worlds_comparison.results.${prof}.bio_benchmarks.modes must not contain 'ergo'`);
+  }
 });
 
 test("zoe/index.html and zoe/zoe-room.js provide >=5 multi-turn threads, #zoeStrictnessTabs gate, deterministic offline refusal/abstention, and zero third-party model/company names", () => {

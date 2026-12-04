@@ -76,6 +76,38 @@
       keywords: "autonomy lab swellmark normalized rulers behavioral tomography scanner arena judge referee"
     },
     {
+      slug: "tomography-arena",
+      title: "Tomography Arena & 6-World Ruler",
+      sub: "53/53 pytest verified 6-world ruler, formal theorem verifiers, 8-axis trait lab, playable 8x8 draughts arena & resonance bandpass (< 1e-12 parity)",
+      badge: "53/53 PYTEST",
+      href: "tomography-arena/index.html",
+      keywords: "tomography arena 6-world ruler theorem verifier character trait lab 8x8 draughts resonance bandpass parity 53/53"
+    },
+    {
+      slug: "poetic-resonance",
+      title: "Poetic Resonance & Bandpass Lab",
+      sub: "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified bandpass creativity optimization & clean-room poetic resonance",
+      badge: "GATE 1 + RUST",
+      href: "poetic-resonance/index.html",
+      keywords: "poetic resonance bandpass capped tsallis swellmark gate 1 js rust parity"
+    },
+    {
+      slug: "gam1-biomechanics",
+      title: "GAM-1 Biomechanics & Spatial Bench",
+      sub: "88/88 pytest + ASan/UBSan verified deterministic biomechanics & structural bounds (< 1e-12 parity)",
+      badge: "88/88 PYTEST",
+      href: "gam1-biomechanics/index.html",
+      keywords: "gam-1 gam1 biomechanics spatial kinematics asan ubsan sanitizer parity 88/88"
+    },
+    {
+      slug: "edge-stack",
+      title: "C++/C99/Rust Multi-Language Edge Stack",
+      sub: "36/36 pytest + 13/13 Rust verified native C99/C++17/Rust reference kernels (< 1e-12 parity)",
+      badge: "C++/C99/RUST",
+      href: "edge-stack/index.html",
+      keywords: "edge stack cpp c++ c99 c++17 rust abi parity 36/36 13/13"
+    },
+    {
       slug: "values",
       title: "Values (No Deception) & Constitution",
       sub: "10 Constitutional Articles, Epistemic Firewall & 7 non-negotiable invariants",
@@ -112,7 +144,40 @@
     }
   ];
 
-  var EXTRA_SEARCH_ENTRIES = [];
+  var EXTRA_SEARCH_ENTRIES = [
+    {
+      slug: "tomography-arena",
+      title: "Tomography Arena & 6-World Ruler",
+      sub: "53/53 pytest verified 6-world ruler, formal theorem verifiers, 8-axis trait lab, playable 8x8 draughts arena & resonance bandpass (< 1e-12 parity)",
+      badge: "53/53 PYTEST",
+      href: "tomography-arena/index.html",
+      keywords: "tomography arena 6-world ruler theorem verifier character trait lab 8x8 draughts resonance bandpass parity 53/53"
+    },
+    {
+      slug: "poetic-resonance",
+      title: "Poetic Resonance & Bandpass Lab",
+      sub: "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified bandpass creativity optimization & clean-room poetic resonance",
+      badge: "GATE 1 + RUST",
+      href: "poetic-resonance/index.html",
+      keywords: "poetic resonance bandpass capped tsallis swellmark gate 1 js rust parity"
+    },
+    {
+      slug: "gam1-biomechanics",
+      title: "GAM-1 Biomechanics & Spatial Bench",
+      sub: "88/88 pytest + ASan/UBSan verified deterministic biomechanics & structural bounds (< 1e-12 parity)",
+      badge: "88/88 PYTEST",
+      href: "gam1-biomechanics/index.html",
+      keywords: "gam-1 gam1 biomechanics spatial kinematics asan ubsan sanitizer parity 88/88"
+    },
+    {
+      slug: "edge-stack",
+      title: "C++/C99/Rust Multi-Language Edge Stack",
+      sub: "36/36 pytest + 13/13 Rust verified native C99/C++17/Rust reference kernels (< 1e-12 parity)",
+      badge: "C++/C99/RUST",
+      href: "edge-stack/index.html",
+      keywords: "edge stack cpp c++ c99 c++17 rust abi parity 36/36 13/13"
+    }
+  ];
   var searchIndexLoaded = false;
 
   function loadSearchIndex() {
@@ -139,6 +204,12 @@
     for (var i = 0; i < slugs.length; i += 1) {
       if (path.indexOf("/" + slugs[i] + "/") !== -1) {
         return slugs[i];
+      }
+    }
+    var autonomyShowcaseSlugs = ["tomography-arena", "poetic-resonance", "gam1-biomechanics", "edge-stack"];
+    for (var j = 0; j < autonomyShowcaseSlugs.length; j += 1) {
+      if (path.indexOf("/" + autonomyShowcaseSlugs[j] + "/") !== -1) {
+        return "autonomy-lab";
       }
     }
     return "home";
@@ -433,22 +504,27 @@
 
     function isZoeOrValuesHref(href) {
       var clean = cleanRouteHref(href);
-      return /^(zoe|values|slides|autonomy-lab)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
+      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
     }
 
     function renderDirectory(filterText) {
       var q = (filterText || "").trim().toLowerCase();
       listL.textContent = "";
       listR.textContent = "";
+      var seenHrefs = Object.create(null);
 
       function populate(targetList, items) {
         items.forEach(function (it) {
+          var href = cleanRouteHref(it.href || "");
+          if (seenHrefs[href]) {
+            return;
+          }
+          seenHrefs[href] = true;
           var hay = ((it.title || "") + " " + (it.sub || "") + " " + (it.badge || "") + " " + (it.keywords || "")).toLowerCase();
           if (q && hay.indexOf(q) === -1) {
             return;
           }
           var card = makeEl("a", "ns-dir-item");
-          var href = cleanRouteHref(it.href || "");
           card.href = ROOT + href;
           if (it.slug && it.slug === activeSlug) {
             card.classList.add("is-current");

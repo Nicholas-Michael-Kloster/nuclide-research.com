@@ -1,8 +1,8 @@
 {
-  "contract": "nuclide.search_index.v11",
-  "generated_at": "2026-12-04T19:47:00Z",
-  "html_page_count": 7,
-  "entry_count": 16,
+  "contract": "nuclide.search_index.v12",
+  "generated_at": "2026-12-04T21:30:00Z",
+  "html_page_count": 11,
+  "entry_count": 21,
   "entries": [
     {
       "wing": "left",
@@ -86,6 +86,42 @@
       "section": "Autonomy Lab"
     },
     {
+      "wing": "left",
+      "title": "Tomography Arena & 6-World Ruler",
+      "sub": "53/53 pytest verified interactive 6-world master ruler, formal theorem verifiers, 8-axis character trait lab, playable 8x8 dual-evolving draughts arena, and resonance bandpass with < 1e-12 parity.",
+      "badge": "53/53 PYTEST",
+      "href": "tomography-arena/index.html",
+      "keywords": "tomography arena 6-world ruler formal theorem verifier character trait lab 8x8 draughts resonance bandpass parity 53/53",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "Poetic Resonance & Bandpass Lab",
+      "sub": "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified browser studio for Capped-Tsallis bandpass creativity optimization and clean-room prosodic resonance scoring.",
+      "badge": "GATE 1 + RUST",
+      "href": "poetic-resonance/index.html",
+      "keywords": "poetic resonance bandpass capped tsallis swellmark gate 1 js rust prosody",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "GAM-1 Biomechanics & Spatial Bench",
+      "sub": "88/88 pytest + ASan/UBSan verified multi-device computational biomechanics monitor across Knee, Ankle, Hip, Upper-Limb, and coupled ADL trajectories with < 1e-12 parity.",
+      "badge": "88/88 PYTEST",
+      "href": "gam1-biomechanics/index.html",
+      "keywords": "gam-1 gam1 biomechanics knee ankle hip upper limb asan ubsan sanitizer parity 88/88",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "right",
+      "title": "C++/C99/Rust Multi-Language Edge Stack",
+      "sub": "36/36 pytest + 13/13 Rust verified five-domain body-wide and wheelchair autonomy studio with deterministic sliding-window alerts and < 1e-12 cross-language parity.",
+      "badge": "C++/C99/RUST",
+      "href": "edge-stack/index.html",
+      "keywords": "edge stack cpp c++ c99 rust abi parity wheelchair autonomy alerts 36/36 13/13",
+      "section": "Autonomy Lab"
+    },
+    {
       "wing": "right",
       "title": "Ablation v3.0 + GEM Reverse Engineering Workbench",
       "sub": "5-stage binary analysis pipeline across 37+ ISAs, 3-pane disassembly & taint bench, CellGemma CFG min-cut, Alt+M AST modules, and GEM Spatial IR.",
@@ -106,10 +142,19 @@
     {
       "wing": "right",
       "title": "Buy, Download & Pricing Configurator",
-      "sub": "Interactive configurator for Ablation Home ($2,499), Essential ($6,999), Expert ($19,999), Ultimate ($39,999), Teams/Floating, and Zoe tiers ($1,999, $4,999, $19,999).",
+      "sub": "Interactive configurator for Ablation Home ($2,499), Essential ($6,999), Expert ($19,999), Ultimate ($39,999), Teams/Floating, Zoe tiers ($1,999, $4,999, $19,999), and Autonomy Instrumentation & Kits ($7,500, $18,500, $45,000).",
       "badge": "BUY & PRICING",
       "href": "buy/index.html",
-      "keywords": "buy pricing ablation home essential expert ultimate zoe atelier partner pro lab teams floating",
+      "keywords": "buy pricing ablation home essential expert ultimate zoe atelier partner pro lab teams floating autonomy sdk kit",
+      "section": "Buy & Download"
+    },
+    {
+      "wing": "right",
+      "title": "Autonomy Instrumentation & Kits Licensing",
+      "sub": "Commercial licensing for Swellmark Autonomy Lab ($7,500/yr), GAM-1 Edge SDK C++/C99/Rust ($18,500/yr per bench seat), and Hardware Partner Site Integration Kit ($45,000/yr).",
+      "badge": "AUTONOMY KITS",
+      "href": "buy/index.html#buyAutonomyPanel",
+      "keywords": "autonomy licensing swellmark lab gam-1 edge sdk cpp c99 rust hardware partner site kit 7500 18500 45000",
       "section": "Buy & Download"
     },
     {

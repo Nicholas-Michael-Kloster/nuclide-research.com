@@ -11,11 +11,29 @@ const EXPECTED_PAGES = [
   "ablation/index.html",
   "autonomy-lab/index.html",
   "buy/index.html",
+  "edge-stack/index.html",
+  "gam1-biomechanics/index.html",
   "index.html",
+  "poetic-resonance/index.html",
   "slides/index.html",
+  "tomography-arena/index.html",
   "values/index.html",
   "zoe/index.html"
 ];
+
+const WAVE2_SHOWCASE_PAGES = [
+  "tomography-arena/index.html",
+  "poetic-resonance/index.html",
+  "gam1-biomechanics/index.html",
+  "edge-stack/index.html"
+];
+
+const TECH_SHOWCASE_PAGES = new Set([
+  "autonomy-lab/index.html",
+  ...WAVE2_SHOWCASE_PAGES
+]);
+
+const CONSUMER_PAGES = EXPECTED_PAGES.filter((p) => !TECH_SHOWCASE_PAGES.has(p));
 
 const DELETED_DIRS = [
   "atelier", "audit", "body", "cephalopod", "couture", "crypto-lab",
@@ -107,9 +125,9 @@ function walkRepoSourceFiles(dir, out = []) {
   return out;
 }
 
-test("repository contains strictly the 7 active HTML pages and all 19 off-scope directories and legacy files remain deleted", () => {
+test("repository contains strictly the 11 active HTML pages and all 19 off-scope directories and legacy/IP-locked files remain absent", () => {
   const pages = collectHtmlPages();
-  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 7 active HTML pages, found: ${pages.join(", ")}`);
+  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 11 active HTML pages, found: ${pages.join(", ")}`);
 
   for (const dir of DELETED_DIRS) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, dir)), false, `Deleted directory still exists: ${dir}/`);
@@ -131,10 +149,30 @@ test("repository contains strictly the 7 active HTML pages and all 19 off-scope 
     "assets/zoe-fleuron-divider.svg",
     "assets/card-crest-brain.svg",
     "assets/card-crest-cad.svg",
-    "assets/card-crest-voice.svg"
+    "assets/card-crest-voice.svg",
+    "tomography-arena/README.md",
+    "gam1-biomechanics/forms",
+    "gam1-biomechanics/report_sample.html",
+    "gam1-biomechanics/report_sample.md",
+    "gam1-biomechanics/README_PORTABLE.md"
   ]) {
-    assert.equal(fs.existsSync(path.join(REPO_ROOT, rel)), false, `Pruned legacy path still exists: ${rel}`);
+    assert.equal(fs.existsSync(path.join(REPO_ROOT, rel)), false, `Pruned or IP-locked path still exists: ${rel}`);
   }
+
+  const forbiddenSdkOrBinaryExts = new Set([
+    ".c", ".cpp", ".cc", ".cxx", ".h", ".hpp", ".rs",
+    ".scad", ".stl", ".d64", ".prg", ".apk", ".iso", ".pbin", ".p"
+  ]);
+  const { files: allRepoFiles } = walkAllRepoPaths(REPO_ROOT);
+  const leakedFiles = [];
+  for (const full of allRepoFiles) {
+    const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
+    const ext = path.extname(full).toLowerCase();
+    if (forbiddenSdkOrBinaryExts.has(ext) || (ext === ".py" && rel !== "reseal.py")) {
+      leakedFiles.push(rel);
+    }
+  }
+  assert.equal(leakedFiles.length, 0, `Forbidden SDK/source/CAD/binary files found:\n${leakedFiles.join("\n")}`);
 });
 
 test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced assets under assets/", () => {
@@ -197,7 +235,7 @@ test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced 
   }
 });
 
-test("all 7 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
+test("all 11 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
   const pageIds = new Map();
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -233,6 +271,12 @@ test("all 7 HTML pages enforce strict CSP, zero inline styles/handlers, zero ext
 
     assert.equal(/<(?:script|img|video|source)\b[^>]*\bsrc="https?:\/\//i.test(html), false, `External CDN src forbidden in ${rel}`);
     assert.equal(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="https?:\/\//i.test(html), false, `External CDN stylesheet forbidden in ${rel}`);
+    if (WAVE2_SHOWCASE_PAGES.includes(rel)) {
+      assert.ok(html.includes('class="zs-licensing-band"'), `${rel} must include Commercial IP Lock .zs-licensing-band banner`);
+      assert.ok(html.includes("../buy/index.html?track=autonomy"), `${rel} must link to ../buy/index.html?track=autonomy`);
+      const footerMatches = html.match(/<footer\b/gi) || [];
+      assert.equal(footerMatches.length, 1, `${rel} must contain strictly 1 <footer> landmark, found ${footerMatches.length}`);
+    }
 
     const ids = pageIds.get(rel);
     for (const hm of html.matchAll(/\bhref=["']#([A-Za-z0-9_-]+)["']/gi)) {
@@ -260,7 +304,7 @@ test("all 7 HTML pages enforce strict CSP, zero inline styles/handlers, zero ext
   }
 });
 
-test("all 7 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
+test("all 11 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.ok(
@@ -316,11 +360,21 @@ test("zero personal names, zero third-party model/company names in Zoe & product
     { name: "0 Cloud Tokens", re: /\b0\s+cloud\s+tokens?\b/i },
     { name: "55/55 Units / 0 Orphans", re: /55\/55\s+units|0\s+orphans/i },
     { name: "Zoe coordinator framing", re: /\b(?:Honeycomb|Central|Core|Lead|Constitutional)\s+coordinator\b|\bcoordinated\s+(?:by|under)\s+Zoe\b/i },
-    { name: "Legacy $0 / Classroom / Zoe Core tier", re: /\$0\s*\/\s*yr|\btier-zoe-core\b|\bZoe Core\b|\bClassroom Academic\b|\bbuyAddonClassroom\b/i }
+    { name: "Legacy $0 / Classroom / Zoe Core tier", re: /\$0(?:\b|[^0-9.])|\btier-zoe-core\b|\bZoe Core\b|\bClassroom Academic\b|\bbuyAddonClassroom\b/i },
+    { name: "IP-locked .PBIN/.P file download", re: /\.download\s*=\s*["'][^"']*\.(?:pbin|p)["']|\bExport\s+\.P(?:BIN)?\b/i },
+    { name: "Forbidden unbacked /api/ call", re: /\/api\/(?:eval-resonance|cartridge|alerts)\b/i },
+    { name: "Internal SDK/form/report leak", re: /edge_core\/c\/autocon\.c|forms\/form_ul0[12]|README_PORTABLE|report_sample\.(?:html|md)/i },
+    { name: "Out-of-scope C++20 reference", re: /C\+\+20\b/i },
+    { name: "Inaccurate tomography-arena framing", re: /\bjudge-versus-referee\b|\bbehavioral\s+heatmaps\b/i }
   ];
 
-  const vendorProtectedPrefixes = ["zoe/", "slides/", "autonomy-lab/", "ablation/", "buy/", "values/"];
+  const vendorProtectedPrefixes = [
+    "zoe/", "slides/", "autonomy-lab/",
+    "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
+    "ablation/", "buy/", "values/"
+  ];
   const vendorProtectedFiles = new Set(["index.html", "zoe-toys.js", "app.js", "split-system.js", "sisters-data.json"]);
+  const wave2Prefixes = ["tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/"];
 
   for (const full of sourceFiles) {
     const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
@@ -350,6 +404,16 @@ test("zero personal names, zero third-party model/company names in Zoe & product
       if (m) {
         legacyHits.push(`${rel}: matched [${pat.name}] -> ${JSON.stringify(m[0])}`);
       }
+    }
+
+    if (wave2Prefixes.some((p) => rel.startsWith(p)) && rel.endsWith(".js")) {
+      if (/innerHTML\s*=/.test(raw)) {
+        legacyHits.push(`${rel}: forbidden innerHTML assignment in Wave 2 JS`);
+      }
+    }
+
+    if (rel.startsWith("edge-stack/") && /Weekly\s+Vital\s+Sign/i.test(raw)) {
+      legacyHits.push(`${rel}: forbidden clinical phrasing 'Weekly Vital Sign' in edge-stack/`);
     }
   }
 
@@ -429,8 +493,40 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     assert.ok(appJs.includes(tierPrice), `app.js must include dynamically rendered tier price: ${tierPrice}`);
   }
 
-  for (const routeHref of ["./zoe/index.html", "./ablation/index.html", "./buy/index.html", "./values/index.html"]) {
+  for (const routeHref of [
+    "./zoe/index.html",
+    "./ablation/index.html",
+    "./buy/index.html",
+    "./values/index.html",
+    "./tomography-arena/index.html",
+    "./poetic-resonance/index.html",
+    "./gam1-biomechanics/index.html",
+    "./edge-stack/index.html"
+  ]) {
     assert.ok(home.includes(routeHref), `index.html must link to ${routeHref}`);
+  }
+  assert.ok(home.includes('id="interactive-labs"'), "index.html must include #interactive-labs featured showcase grid");
+
+  const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe", "index.html"), "utf8");
+  assert.ok(zoeHtml.includes('id="zoeInteractiveLabs"'), "zoe/index.html must include #zoeInteractiveLabs featured showcase grid");
+  for (const relHref of [
+    "../tomography-arena/index.html",
+    "../poetic-resonance/index.html",
+    "../gam1-biomechanics/index.html",
+    "../edge-stack/index.html"
+  ]) {
+    assert.ok(zoeHtml.includes(relHref), `zoe/index.html must link to ${relHref}`);
+  }
+
+  const autonomyHtml = fs.readFileSync(path.join(REPO_ROOT, "autonomy-lab", "index.html"), "utf8");
+  assert.ok(autonomyHtml.includes('id="wave2-showcase-hub"'), "autonomy-lab/index.html must include #wave2-showcase-hub");
+  for (const relHref of [
+    "../tomography-arena/index.html",
+    "../poetic-resonance/index.html",
+    "../gam1-biomechanics/index.html",
+    "../edge-stack/index.html"
+  ]) {
+    assert.ok(autonomyHtml.includes(relHref), `autonomy-lab/index.html must link to ${relHref}`);
   }
 
   for (const removedId of ['id="career"', 'id="anthropic-valueprop"', 'id="zoe-frontier"', 'id="research"', 'id="papers"']) {

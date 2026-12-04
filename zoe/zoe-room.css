@@ -1951,6 +1951,91 @@ body[data-theme="vellum"] .zr-extractor-status {
 }
 
 /* ==========================================================================
+   FEATURED VERIFIED INTERACTIVE LABS (#zoeInteractiveLabs)
+   ========================================================================== */
+.zr-labs-sec {
+  padding: 64px 0;
+}
+
+.zr-labs-head h2 {
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
+}
+
+.zr-labs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.zr-lab-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+}
+
+.zr-lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.zr-lab-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--zs-mono);
+  font-size: 0.68rem;
+  font-weight: 650;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  background: rgba(20, 184, 166, 0.12);
+  color: var(--zs-teal-text);
+}
+
+body[data-theme="vellum"] .zr-lab-badge {
+  border-color: rgba(15, 118, 110, 0.32);
+  background: rgba(15, 118, 110, 0.08);
+  color: #115E59;
+}
+
+.zr-lab-parity {
+  font-family: var(--zs-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--zs-ink-soft);
+}
+
+.zr-lab-copy {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--zs-ink-soft);
+}
+
+.zr-lab-foot {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.zr-lab-foot .zs-btn,
+.zr-labs-actions .zs-btn {
+  min-height: 44px;
+}
+
+.zr-labs-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ==========================================================================
    VISIBLE CONSTITUTIONAL INVARIANTS STRIP
    ========================================================================== */
 .zr-invariants-sec {
@@ -2000,6 +2085,9 @@ body[data-theme="vellum"] .zr-extractor-status {
   }
   .zr-studio-grid {
     grid-template-columns: 1fr;
+  }
+  .zr-labs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .zr-storyboard-panel {
     border-right: 0;
@@ -2084,7 +2172,8 @@ body[data-theme="vellum"] .zr-extractor-status {
   .zr-metrics-grid,
   .zr-director-laws,
   .zr-director-stage-bar,
-  .zr-director-triage {
+  .zr-director-triage,
+  .zr-labs-grid {
     grid-template-columns: 1fr;
   }
 }

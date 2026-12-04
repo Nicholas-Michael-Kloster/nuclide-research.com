@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Buy, Download &amp; Pricing | Ablation + GEM &amp; Zoe | NuClide Research</title>
-  <meta name="description" content="Configure Ablation v3.0 + GEM ($2,499 to $39,999/yr + Teams &amp; Floating) and standalone Zoe Creative Renaissance Intelligence (CRI) tiers ($1,999, $4,999, $19,999/yr), generate a static order request packet, and inspect live SHA-256/SHA-384 integrity checksums.">
+  <meta name="description" content="Configure Ablation v3.0 + GEM ($2,499 to $39,999/yr + Teams &amp; Floating), standalone Zoe Creative Renaissance Intelligence (CRI) tiers ($1,999, $4,999, $19,999/yr), and Autonomy Instrumentation &amp; Kits ($7,500, $18,500, $45,000/yr), generate a static order request packet, and inspect live SHA-256/SHA-384 integrity checksums.">
   <meta name="theme-color" content="#09090B">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
@@ -28,7 +28,7 @@
             </div>
             <h1 id="buyHeroHeading">Buy, Download &amp; Pricing</h1>
             <p class="zs-lead">
-              Configure <strong>Ablation v3.0 + GEM</strong> workstation editions (<code>$2,499</code> to <code>$39,999 / yr</code>) and standalone <strong>Zoe</strong> tiers (<code>$1,999</code>, <code>$4,999</code>, <code>$19,999 / yr</code>), or pair them for a <strong>15% Zoe bundle credit</strong>.
+              Configure <strong>Ablation v3.0 + GEM</strong> workstation editions (<code>$2,499</code> to <code>$39,999 / yr</code>), standalone <strong>Zoe</strong> tiers (<code>$1,999</code>, <code>$4,999</code>, <code>$19,999 / yr</code>), and <strong>Autonomy Instrumentation &amp; Kits</strong> (<code>$7,500</code> to <code>$45,000 / yr</code>), or pair Ablation and Zoe for a <strong>15% Zoe bundle credit</strong>.
             </p>
             <div class="buy-hero-links">
               <a class="zs-btn zs-btn-primary zs-btn-compact" href="#configurator">Open Package Configurator</a>
@@ -53,7 +53,7 @@
           <span class="zs-kicker">01 / Interactive Package Configurator</span>
           <h2 id="configuratorHeading">Select Track, Edition, Seats &amp; Add-Ons</h2>
           <p class="zs-lead">
-            Pick Ablation + GEM, standalone Zoe, or a bundle. Compatibility rules and totals update locally in real time.
+            Pick Ablation + GEM, standalone Zoe, an Ablation + Zoe bundle, or Autonomy Instrumentation &amp; Kits. Compatibility rules and totals update locally in real time.
           </p>
         </header>
 
@@ -62,6 +62,7 @@
             <button type="button" class="zs-seg-btn" role="tab" aria-selected="false" data-track="ablation">Ablation + GEM</button>
             <button type="button" class="zs-seg-btn" role="tab" aria-selected="false" data-track="zoe">Standalone Zoe</button>
             <button type="button" class="zs-seg-btn is-active" role="tab" aria-selected="true" data-track="bundle">Ablation + Zoe Bundle</button>
+            <button type="button" class="zs-seg-btn" role="tab" aria-selected="false" data-track="autonomy">Autonomy Instrumentation &amp; Kits</button>
           </div>
           <p class="buy-track-hint" id="buyTrackHint">
             Bundle mode applies a 15% credit to Zoe tiers when paired with any Ablation edition.
@@ -157,6 +158,48 @@
                   <li><strong>Zoe Atelier ($1,999/yr):</strong> 1 private seat, offline deterministic runtime, 15% credit in bundles.</li>
                   <li><strong>Zoe Partner Pro ($4,999/yr):</strong> Commercial per-seat pricing ($4,999 * seats) with 15% bundle credit.</li>
                   <li><strong>Zoe Research Lab ($19,999/yr):</strong> 5-seat pack pricing (Math.ceil(seats / 5) * $19,999) with 15% bundle credit.</li>
+                </ul>
+              </details>
+            </section>
+
+            <section class="buy-panel" id="buyAutonomyPanel" hidden aria-labelledby="autonomyTierHeading">
+              <div class="buy-panel-head">
+                <div>
+                  <span class="zs-kicker zs-kicker-teal">Autonomy Lab &middot; GAM-1 &middot; Edge Stack</span>
+                  <h3 id="autonomyTierHeading">Autonomy Instrumentation &amp; Kits</h3>
+                </div>
+                <span class="zs-chassis-code">Layer-Cake Rulers &middot; C++/C99/Rust &middot; Zero Telemetry</span>
+              </div>
+
+              <div id="buyAutonomyGrid" class="buy-tier-grid buy-tier-grid-autonomy" role="radiogroup" aria-label="Autonomy instrumentation and edge kit editions">
+                <button type="button" class="buy-tier-card" role="radio" aria-checked="false" data-autonomy-tier="tier-autonomy-lab">
+                  <span class="buy-tier-badge">COMMERCIAL &middot; 1 SEAT</span>
+                  <span class="buy-tier-name">Swellmark Autonomy Lab License</span>
+                  <span class="buy-tier-price">$7,500 <small>/ yr</small></span>
+                  <span class="buy-tier-desc">Single-seat workstation license for normalized layer-cake evaluation rulers, Behavioral Tomography, and multi-backend arena audits.</span>
+                </button>
+
+                <button type="button" class="buy-tier-card is-selected" role="radio" aria-checked="true" data-autonomy-tier="tier-autonomy-edge-pro">
+                  <span class="buy-tier-badge">MOST POPULAR &middot; PER BENCH SEAT</span>
+                  <span class="buy-tier-name">GAM-1 Edge SDK &amp; C++/C99/Rust License</span>
+                  <span class="buy-tier-price">$18,500 <small>/ yr per bench seat</small></span>
+                  <span class="buy-tier-desc">Commercial bench seat for deterministic biomechanics, bandpass kernels, and cross-language C++/C99/Rust parity libraries.</span>
+                </button>
+
+                <button type="button" class="buy-tier-card" role="radio" aria-checked="false" data-autonomy-tier="tier-autonomy-hardware-partner">
+                  <span class="buy-tier-badge">SITE KIT &middot; 1 SITE LICENSE</span>
+                  <span class="buy-tier-name">Hardware Partner &amp; Site Integration Kit</span>
+                  <span class="buy-tier-price">$45,000 <small>/ yr</small></span>
+                  <span class="buy-tier-desc">Site-wide integration kit with native C99/Rust ABI bindings, tomography testbed templates, and SHA-384 provenance receipts.</span>
+                </button>
+              </div>
+              <p class="buy-inline-note" id="buyAutonomyRuleNote" aria-live="polite"></p>
+              <details class="buy-specs-details">
+                <summary>Inspect Autonomy Instrumentation &amp; Kit Licensing Rules</summary>
+                <ul class="buy-specs-list">
+                  <li><strong>Swellmark Autonomy Lab License ($7,500/yr):</strong> Locked to 1 seat; includes all 5 normalized rulers, judge/referee debate logs, and tomography suite.</li>
+                  <li><strong>GAM-1 Edge SDK &amp; C++/C99/Rust License ($18,500/yr per bench seat):</strong> Scales linearly with seat count ($18,500 * seats); includes C99/C++17/Rust crates under &lt; 1e-12 numerical parity.</li>
+                  <li><strong>Hardware Partner &amp; Site Integration Kit ($45,000/yr):</strong> Locked to 1 site integration license; covers on-premise hardware testbeds and ABI integration support.</li>
                 </ul>
               </details>
             </section>

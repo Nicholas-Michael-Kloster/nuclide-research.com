@@ -717,10 +717,80 @@ body.al-body .main-stack code {
   color: var(--text-primary);
 }
 
+/* Interactive Labs & Autonomy Ecosystem Showcase Hub (#wave2-showcase-hub) */
+.al-showcase-header {
+  align-items: flex-end;
+}
+
+.al-showcase-header h2 {
+  margin-top: 10px;
+}
+
+.al-showcase-header .prose-body {
+  max-width: 68ch;
+  line-height: 1.62;
+  margin-bottom: 0;
+}
+
+.al-showcase-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.al-showcase-cta .zs-btn-primary {
+  min-height: 44px;
+}
+
+.al-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.al-showcase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.al-showcase-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.al-showcase-card .card-heading {
+  margin-bottom: 0;
+}
+
+.al-showcase-copy {
+  max-width: 64ch;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.al-showcase-actions {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.al-showcase-actions .zs-btn {
+  min-height: 44px;
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .two-col-grid,
-  .three-col-grid {
+  .three-col-grid,
+  .al-showcase-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

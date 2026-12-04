@@ -15,12 +15,24 @@ const EXPECTED_PAGES = [
   "zoe/index.html",
   "slides/index.html",
   "autonomy-lab/index.html",
+  "tomography-arena/index.html",
+  "poetic-resonance/index.html",
+  "gam1-biomechanics/index.html",
+  "edge-stack/index.html",
   "ablation/index.html",
   "buy/index.html",
   "values/index.html"
 ];
 
-const CONSUMER_PAGES = EXPECTED_PAGES.filter((p) => p !== "autonomy-lab/index.html");
+const TECH_SHOWCASE_PAGES = new Set([
+  "autonomy-lab/index.html",
+  "tomography-arena/index.html",
+  "poetic-resonance/index.html",
+  "gam1-biomechanics/index.html",
+  "edge-stack/index.html"
+]);
+
+const CONSUMER_PAGES = EXPECTED_PAGES.filter((p) => !TECH_SHOWCASE_PAGES.has(p));
 
 const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|\bnicholas\b|\bkloster\b|\bzellkernel\b|nicholaskloster2|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|github\.com\/Nicholas-Michael-Kloster|nicholas-michael-kloster\.github\.io/i;
 
@@ -129,7 +141,7 @@ test("legacy payment worker, shop, checkout adapter, live payment processors, an
   }
 });
 
-test("search-index.json and sitemap.xml cover all 7 active routes cleanly with Swellmark & Autonomy Lab entries, zero deleted routes, zero personal names, and zero U+2014", () => {
+test("search-index.json and sitemap.xml cover all 11 active routes cleanly with Swellmark & Autonomy Lab entries, zero deleted routes, zero personal names, and zero U+2014", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
   assert.equal(/&mdash;/i.test(searchRaw), false, "search-index.json must contain zero &mdash;");
@@ -137,7 +149,11 @@ test("search-index.json and sitemap.xml cover all 7 active routes cleanly with S
 
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 7, "search-index.json html_page_count must be 7");
+  assert.equal(searchJson.html_page_count, 11, "search-index.json html_page_count must be 11");
+  assert.ok(
+    searchJson.entries.some((e) => e.href === "buy/index.html#buyAutonomyPanel"),
+    "search-index.json must include Autonomy Instrumentation entry linking to buy/index.html#buyAutonomyPanel"
+  );
   assert.ok(
     searchJson.entries.some((e) => e.href === "index.html#decisionDemo"),
     "search-index.json must point to index.html#decisionDemo"
@@ -206,21 +222,25 @@ test("search-index.json and sitemap.xml cover all 7 active routes cleanly with S
       "https://nuclide-research.com/zoe/",
       "https://nuclide-research.com/slides/",
       "https://nuclide-research.com/autonomy-lab/",
+      "https://nuclide-research.com/tomography-arena/",
+      "https://nuclide-research.com/poetic-resonance/",
+      "https://nuclide-research.com/gam1-biomechanics/",
+      "https://nuclide-research.com/edge-stack/",
       "https://nuclide-research.com/ablation/",
       "https://nuclide-research.com/buy/",
       "https://nuclide-research.com/values/"
     ],
-    "sitemap.xml must list strictly the 7 active canonical routes"
+    "sitemap.xml must list strictly the 11 active canonical routes"
   );
 });
 
-test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 7 CSP pages", () => {
+test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 11 CSP pages", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(manifest.contract, "nuclide-site-integrity/v1");
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 7);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 11);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
   assert.deepEqual([...manifest.security_audit.csp_checked_pages].sort(), [...EXPECTED_PAGES].sort());
 
