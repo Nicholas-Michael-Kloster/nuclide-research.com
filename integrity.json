@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-04T22:21:09Z",
+  "generated_at": "2026-12-04T22:34:50Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 93,
-  "merkle_root_sha384": "89e82b7b427b4477479eabef0977803e109dc1fb24b2b3a76b99694fdb02a795a15684b0f24c5048b6bc1308fd6e6596",
+  "file_count": 97,
+  "merkle_root_sha384": "3a6d581f8df96261bb14bbf3417631562ae1fd21e62419fac58ba7dbc337b53e7c10681a0dda0c48a125370f3ecd175f",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -36,11 +36,32 @@
   },
   "files": [
     {
+      "path": ".firebaserc",
+      "size_bytes": 62,
+      "sha256": "0c17dc2394371c987f64ff5115cd685ecf92594496b605ea58d6c2712f06c87f",
+      "sha384": "f6caaf9c027db1d09be5b7a7df0cada06621ec4055f4d8b6d2ca1f079c018037ce104d33f78992289a309c9c09575e66",
+      "sri": "sha384-9sqvnAJ9sdCb5ben3wytoGYh7EBV9Ni20sofB5wBgDfOEE0z94mSKJownJwJV15m"
+    },
+    {
       "path": ".github-tos-audit.json",
       "size_bytes": 141,
       "sha256": "64ff61d21eab28d812898b6dd7e1ba1816c102e1629ee6d542b2dab4d8c67158",
       "sha384": "13089fa14d447ac4beceeee47ecfef3b6513fca0709ff8e190e02fc414bb592cde009912cab74e7d27ed45ce03df3790",
       "sri": "sha384-EwifoU1EesS+zu7kfs/vO2UT/KBwn/jhkOAvxBS7WSzeAJkSyrdOfSftRc4D3zeQ"
+    },
+    {
+      "path": ".github/workflows/google-firebase-deploy.yml",
+      "size_bytes": 1700,
+      "sha256": "57c71e20e2ef18730a19666d2e3254a1dd3199a5d807a211ae7e342d56a2bab1",
+      "sha384": "ffc2d90180a6c200a758d4c7f552c76a158f2027d1b272be2dcc69521b9b46b295cc3eb93ce68836fe737f320d901d5c",
+      "sri": "sha384-/8LZAYCmwgCnWNTH9VLHahWPICfRsnK+LcxpUhubRrKVzD65POaINv5zfzINkB1c"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 30,
+      "sha256": "5a2f8f18c1420c7044836fbc93fa56fe9d0dd51fc4b7bd07f1f469e30479d7da",
+      "sha384": "8fc1c48b86967006c42b98cd1309856542dcbb80325f8023841898e62b761a76c3349e613c52640c16321fd8743018e1",
+      "sri": "sha384-j8HEi4aWcAbEK5jNEwmFZULcu4AyX4AjhBiY5it2GnbDNJ5hPFJkDBYyH9h0MBjh"
     },
     {
       "path": ".nojekyll",
@@ -342,6 +363,13 @@
       "sha256": "7f00267a9bb1ce637c6a1d8aee14b73cb52cfa9beb7fad8e0272496fe0d6e5cc",
       "sha384": "eda4fd88371f1bc4bb0fba63f5240f5af35f24aef23ced25a5e156c6a09b88fc99720969243a67bb83a6bbf091b42818",
       "sri": "sha384-7aT9iDcfG8S7D7pj9SQPWvNfJK7yPO0lpeFWxqCbiPyZcglpJDpnu4Omu/CRtCgY"
+    },
+    {
+      "path": "firebase.json",
+      "size_bytes": 7621,
+      "sha256": "8acd90ded79c5c249dc061e9169f85b81f4908fc8fad544aefc7bb929e92263e",
+      "sha384": "9e9db003bce9d949ed1c656c4078a04ba327bf813f417beabd38466bf35ea155ea82651146833384f88ec4e5acdc17c4",
+      "sri": "sha384-np2wA7zp2UntHGVsQHigS6Mnv4E/QXvqvThGa/NeoVXqgmURRoMzhPiOxOWs3BfE"
     },
     {
       "path": "gam1-biomechanics/app.js",
