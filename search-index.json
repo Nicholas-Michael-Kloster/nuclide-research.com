@@ -1,8 +1,8 @@
 {
   "contract": "nuclide.search_index.v13",
   "generated_at": "2026-12-04T22:00:00Z",
-  "html_page_count": 17,
-  "entry_count": 27,
+  "html_page_count": 18,
+  "entry_count": 28,
   "entries": [
     {
       "wing": "left",
@@ -173,6 +173,15 @@
       "badge": "10/10 PYTEST",
       "href": "zoe-identity/index.html",
       "keywords": "zoe identity day1 day one concentric circles verification ctest 10/10",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "Unified Architecture Hub",
+      "sub": "Three public front doors, interactive 21-route consolidation explorer, qualitative five-embodiment studio, Option A IP-locked anatomical hardware index, dual-host static architecture, and launch checklist.",
+      "badge": "21-ROUTE IA · 5 EMBODIMENTS",
+      "href": "unified-architecture/index.html",
+      "keywords": "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock checklist",
       "section": "Autonomy Lab"
     },
     {

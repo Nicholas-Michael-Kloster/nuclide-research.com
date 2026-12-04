@@ -35,6 +35,7 @@ ROUTES = [
     "gem1986/index.html",
     "blueprint/index.html",
     "zoe-identity/index.html",
+    "unified-architecture/index.html",
     "ablation/index.html",
     "buy/index.html",
     "values/index.html",
@@ -52,6 +53,7 @@ JARGON_SKIP_ROUTES = {
     "gem1986/index.html",
     "blueprint/index.html",
     "zoe-identity/index.html",
+    "unified-architecture/index.html",
 }
 
 KEY_INTERACTIVE_ROUTES = tuple(ROUTES)
@@ -2051,6 +2053,86 @@ def audit_zoe_identity_widgets(page, route: str, vp_name: str, failures: list[st
         failures.append(f"[{vp_name}] {route}: Day-One verifier failed canonical update (gait_n={gait_n!r}, canon_n={canon_n!r})")
 
 
+def audit_unified_architecture_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /unified-architecture/ 3 front doors, 21-route explorer, 5-embodiment studio, IP-locked index, and launch checklist."""
+    audit_licensing_banner(page, route, vp_name, failures)
+    if page.locator("main svg").count() < 2:
+        failures.append(f"[{vp_name}] {route}: expected >= 2 inline <svg> visuals inside <main>")
+
+    for req_sel in (
+        "#frontDoorsGrid", "#route-explorer", "#routeFilterGroup", "#routeSearchInput", "#routeCountBadge", "#routesTableBody",
+        "#embodiment-studio", "#embodimentTabs", "#domainTabs", "#qualityRange", "#lensToggleGroup",
+        "#btnAddSteps", "#btnFlagInstability", "#btnCycleCartridge", "#studioChartSvg", "#reflectionOutput", "#petsciiConsole",
+        "#ip-locked-index", "#hardwareSystemsTableBody", "#securityUpgradesGrid",
+        "#dual-host-arch", "#dualHostSvg", "#dualHostTableBody",
+        "#launch-checklist", "#checklistProgress", "#checklistStatus", "#launchChecklistGrid", "#btnResetChecklist",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    if page.locator("#frontDoorsGrid .ua-door-card").count() != 3:
+        failures.append(f"[{vp_name}] {route}: expected 3 front door cards in #frontDoorsGrid")
+    if page.locator("#uaInvariantsList .ua-inv-chip").count() != 7:
+        failures.append(f"[{vp_name}] {route}: expected 7 invariant chips in #uaInvariantsList")
+    if page.locator("#routesTableBody tr").count() != 21:
+        failures.append(f"[{vp_name}] {route}: expected 21 initial route rows in #routesTableBody")
+    if page.locator("#hardwareSystemsTableBody tr").count() != 6:
+        failures.append(f"[{vp_name}] {route}: expected 6 hardware system rows in #hardwareSystemsTableBody")
+    if page.locator("#securityUpgradesGrid article").count() != 5:
+        failures.append(f"[{vp_name}] {route}: expected 5 security upgrade cards in #securityUpgradesGrid")
+    if page.locator("#dualHostTableBody tr").count() != 4:
+        failures.append(f"[{vp_name}] {route}: expected 4 dual-host layers in #dualHostTableBody")
+
+    # 21-Route filter & search
+    orphaned_btn = page.locator("#routeFilterGroup button[data-route-group='Orphaned']").first
+    orphaned_btn.click()
+    page.wait_for_timeout(60)
+    if page.locator("#routesTableBody tr").count() != 8:
+        failures.append(f"[{vp_name}] {route}: Orphaned filter did not narrow #routesTableBody to 8 rows")
+    page.locator("#routeSearchInput").fill("visorbishop")
+    page.wait_for_timeout(60)
+    if page.locator("#routesTableBody tr").count() != 1:
+        failures.append(f"[{vp_name}] {route}: search 'visorbishop' did not narrow #routesTableBody to 1 row")
+    page.locator("#routeSearchInput").fill("")
+    page.locator("#routeFilterGroup button[data-route-group='All']").first.click()
+    page.wait_for_timeout(60)
+    if page.locator("#routesTableBody tr").count() != 21:
+        failures.append(f"[{vp_name}] {route}: All filter restore did not restore 21 rows")
+
+    # Embodiment & Domain Studio interactions
+    aza_tab = page.locator("#embodimentTabs button", has_text="Zoe AZA").first
+    aza_tab.click()
+    page.wait_for_timeout(60)
+    ankle_tab = page.locator("#domainTabs button", has_text="Ankle Exoskeleton Gait").first
+    ankle_tab.click()
+    page.wait_for_timeout(60)
+    before_kpi = (page.locator("#kpiEpisodes").inner_text() or "").strip()
+    page.locator("#btnAddSteps").first.click()
+    page.wait_for_timeout(60)
+    after_kpi = (page.locator("#kpiEpisodes").inner_text() or "").strip()
+    if before_kpi == after_kpi:
+        failures.append(f"[{vp_name}] {route}: #btnAddSteps did not increment #kpiEpisodes")
+    page.locator("#btnFlagInstability").first.click()
+    page.locator("#btnCycleCartridge").first.click()
+    page.wait_for_timeout(60)
+    petscii_txt = (page.locator("#petsciiConsole").inner_text() or "").strip()
+    if "ZOE AZA" not in petscii_txt or "SAFETY GATE" not in petscii_txt:
+        failures.append(f"[{vp_name}] {route}: #petsciiConsole did not reflect Zoe AZA + instability state")
+    page.locator("#btnFlagInstability").first.click()
+
+    # Launch checklist interaction & reset
+    page.locator("#btnResetChecklist").first.click()
+    page.wait_for_timeout(50)
+    chk = page.locator("#chk-csp").first
+    chk.check()
+    page.wait_for_timeout(60)
+    chk_status = (page.locator("#checklistStatus").inner_text() or "").strip()
+    if "1 / 6" not in chk_status:
+        failures.append(f"[{vp_name}] {route}: checking #chk-csp did not update #checklistStatus to 1 / 6 (got {chk_status!r})")
+    page.locator("#btnResetChecklist").first.click()
+    page.wait_for_timeout(50)
+
+
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
     if route == "index.html":
         for req_id in ("#entry-hub", "#entryToggleZoe", "#entryToggleAblation", "#decisionDemo", "#decisionDemoBtns", "#decisionVisual", "#decisionBadge", "#decisionTakeaway"):
@@ -2159,6 +2241,9 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
 
     elif route == "zoe-identity/index.html":
         audit_zoe_identity_widgets(page, route, vp_name, failures)
+
+    elif route == "unified-architecture/index.html":
+        audit_unified_architecture_widgets(page, route, vp_name, failures)
 
     elif route == "ablation/index.html":
         if page.locator(".book-spread .spread-gutter").count() < 1:
@@ -2856,6 +2941,7 @@ def main() -> int:
                     ("gem1986/index.html", audit_gem1986_widgets),
                     ("blueprint/index.html", audit_blueprint_widgets),
                     ("zoe-identity/index.html", audit_zoe_identity_widgets),
+                    ("unified-architecture/index.html", audit_unified_architecture_widgets),
                 ):
                     w2_failures = audit_wave2_file_protocol(browser, w2_route, w2_auditor)
                     total_checks += 1

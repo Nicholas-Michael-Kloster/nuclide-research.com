@@ -663,7 +663,19 @@
         "summary": "Identity and language guide with a three-concentric-circles interactive explorer, Day-One verification replay, and compact cartridge layout inspector.",
         "buy_path": "buy/index.html?track=autonomy"
       }
-    ]
+    ],
+    "unified_architecture": {
+      "contract": "nuclide-unified-architecture/v1",
+      "route": "unified-architecture/index.html",
+      "front_doors": 3,
+      "consolidated_routes": 21,
+      "embodiments": 5,
+      "domains": 5,
+      "hardware_systems": 6,
+      "security_upgrades": 5,
+      "ip_lock": "Option A IP Lock ($1,999 to $45,000/yr, zero raw CAD/binary/formula exports)",
+      "buy_path": "buy/index.html?track=autonomy"
+    }
   };
 
   var state = {

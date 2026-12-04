@@ -25,6 +25,7 @@ const EXPECTED_PAGES = [
   "gem1986/index.html",
   "blueprint/index.html",
   "zoe-identity/index.html",
+  "unified-architecture/index.html",
   "ablation/index.html",
   "buy/index.html",
   "values/index.html"
@@ -41,7 +42,8 @@ const TECH_SHOWCASE_PAGES = new Set([
   "universal-kernel/index.html",
   "gem1986/index.html",
   "blueprint/index.html",
-  "zoe-identity/index.html"
+  "zoe-identity/index.html",
+  "unified-architecture/index.html"
 ]);
 
 const CONSUMER_PAGES = EXPECTED_PAGES.filter((p) => !TECH_SHOWCASE_PAGES.has(p));
@@ -153,7 +155,7 @@ test("legacy payment worker, shop, checkout adapter, live payment processors, an
   }
 });
 
-test("search-index.json and sitemap.xml cover all 17 active routes cleanly with Swellmark & Autonomy Lab entries, zero deleted routes, zero personal names, zero secret-sauce formulas, and zero U+2014", () => {
+test("search-index.json and sitemap.xml cover all 18 active routes cleanly with Swellmark & Autonomy Lab entries, zero deleted routes, zero personal names, zero secret-sauce formulas, and zero U+2014", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
   assert.equal(/&mdash;/i.test(searchRaw), false, "search-index.json must contain zero &mdash;");
@@ -171,7 +173,7 @@ test("search-index.json and sitemap.xml cover all 17 active routes cleanly with 
 
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 17, "search-index.json html_page_count must be 17");
+  assert.equal(searchJson.html_page_count, 18, "search-index.json html_page_count must be 18");
   assert.ok(
     searchJson.entries.some((e) => e.href === "buy/index.html#buyAutonomyPanel"),
     "search-index.json must include Autonomy Instrumentation entry linking to buy/index.html#buyAutonomyPanel"
@@ -252,25 +254,26 @@ test("search-index.json and sitemap.xml cover all 17 active routes cleanly with 
     "https://nuclide-research.com/gem1986/",
     "https://nuclide-research.com/blueprint/",
     "https://nuclide-research.com/zoe-identity/",
+    "https://nuclide-research.com/unified-architecture/",
     "https://nuclide-research.com/ablation/",
     "https://nuclide-research.com/buy/",
     "https://nuclide-research.com/values/"
   ];
-  assert.equal(locs.length, 17, `sitemap.xml must list strictly 17 routes, found ${locs.length}`);
+  assert.equal(locs.length, 18, `sitemap.xml must list strictly 18 routes, found ${locs.length}`);
   assert.deepEqual(
     [...locs].sort(),
     [...expectedLocs].sort(),
-    "sitemap.xml must list strictly the 17 active canonical routes"
+    "sitemap.xml must list strictly the 18 active canonical routes"
   );
 });
 
-test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 17 CSP pages", () => {
+test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 18 CSP pages", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(manifest.contract, "nuclide-site-integrity/v1");
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 17);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 18);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
   assert.deepEqual([...manifest.security_audit.csp_checked_pages].sort(), [...EXPECTED_PAGES].sort());
 
@@ -382,7 +385,7 @@ test("zoe/zoe-room.js triggers Constitutional Refusal for clinical diagnosis and
   }
 });
 
-test("all 17 HTML routes, JSON manifests, and consumer pages remain secret-sauce-clean with zero leaked formulas or unintroduced jargon", () => {
+test("all 18 HTML routes, JSON manifests, and consumer pages remain secret-sauce-clean with zero leaked formulas or unintroduced jargon", () => {
   const tauToken = ["t", "a", "u"].join("");
   const phiToken = ["p", "h", "i"].join("");
   const tauSym = String.fromCharCode(0x03c4);
@@ -478,4 +481,33 @@ test("all 17 HTML routes, JSON manifests, and consumer pages remain secret-sauce
   }
 
   assert.equal(hits.length, 0, `Secret-sauce or jargon violations found:\n${hits.join("\n")}`);
+});
+
+test("firebase.json (when present on hosting branch) preserves 'self' framing on /buy/**, /values/**, ** and allows Workspace framing on /unified-architecture/**", () => {
+  const fbPath = path.join(REPO_ROOT, "firebase.json");
+  if (!fs.existsSync(fbPath)) {
+    return;
+  }
+  const fb = JSON.parse(fs.readFileSync(fbPath, "utf8"));
+  const headers = (fb.hosting && fb.hosting.headers) || [];
+  const bySource = new Map(headers.map((h) => [h.source, h.headers || []]));
+
+  function getCsp(src) {
+    const list = bySource.get(src) || [];
+    const found = list.find((item) => item.key === "Content-Security-Policy");
+    return found ? String(found.value || "") : "";
+  }
+
+  for (const lockedSrc of ["**", "/buy/**", "/values/**"]) {
+    const csp = getCsp(lockedSrc);
+    assert.ok(csp.includes("connect-src 'self'"), `${lockedSrc} CSP must preserve connect-src 'self'`);
+    assert.ok(csp.includes("frame-ancestors 'self';"), `${lockedSrc} CSP must stay locked to frame-ancestors 'self';`);
+  }
+
+  const uaCsp = getCsp("/unified-architecture/**");
+  assert.ok(uaCsp.includes("connect-src 'self'"), "/unified-architecture/** CSP must preserve connect-src 'self'");
+  assert.ok(
+    uaCsp.includes("frame-ancestors 'self' https://sites.google.com https://*.google.com;"),
+    "/unified-architecture/** CSP must include Google Sites frame-ancestors"
+  );
 });

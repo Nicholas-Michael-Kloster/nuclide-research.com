@@ -21,6 +21,7 @@ const EXPECTED_PAGES = [
   "poetic-resonance/index.html",
   "slides/index.html",
   "tomography-arena/index.html",
+  "unified-architecture/index.html",
   "universal-kernel/index.html",
   "values/index.html",
   "zoe-identity/index.html",
@@ -45,7 +46,8 @@ const WAVE3_SHOWCASE_PAGES = [
 
 const ALL_SHOWCASE_PAGES = [
   ...WAVE2_SHOWCASE_PAGES,
-  ...WAVE3_SHOWCASE_PAGES
+  ...WAVE3_SHOWCASE_PAGES,
+  "unified-architecture/index.html"
 ];
 
 const TECH_SHOWCASE_PAGES = new Set([
@@ -145,9 +147,9 @@ function walkRepoSourceFiles(dir, out = []) {
   return out;
 }
 
-test("repository contains strictly the 17 active HTML pages and all 19 off-scope directories and legacy/IP-locked files remain absent", () => {
+test("repository contains strictly the 18 active HTML pages and all 19 off-scope directories and legacy/IP-locked files remain absent", () => {
   const pages = collectHtmlPages();
-  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 17 active HTML pages, found: ${pages.join(", ")}`);
+  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 18 active HTML pages, found: ${pages.join(", ")}`);
 
   for (const dir of DELETED_DIRS) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, dir)), false, `Deleted directory still exists: ${dir}/`);
@@ -258,7 +260,7 @@ test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced 
   }
 });
 
-test("all 17 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
+test("all 18 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
   const pageIds = new Map();
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -329,7 +331,7 @@ test("all 17 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
   }
 });
 
-test("all 17 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
+test("all 18 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.ok(
@@ -397,12 +399,14 @@ test("zero personal names, zero third-party model/company names in Zoe & product
     "zoe/", "slides/", "autonomy-lab/",
     "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
     "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/",
+    "unified-architecture/",
     "ablation/", "buy/", "values/"
   ];
   const vendorProtectedFiles = new Set(["index.html", "zoe-toys.js", "app.js", "split-system.js", "sisters-data.json"]);
   const wave2Prefixes = [
     "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
-    "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/"
+    "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/",
+    "unified-architecture/"
   ];
 
   for (const full of sourceFiles) {
@@ -545,7 +549,8 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "./universal-kernel/index.html",
     "./gem1986/index.html",
     "./blueprint/index.html",
-    "./zoe-identity/index.html"
+    "./zoe-identity/index.html",
+    "./unified-architecture/index.html"
   ]) {
     assert.ok(home.includes(routeHref), `index.html must link to ${routeHref}`);
   }
@@ -563,7 +568,8 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "../universal-kernel/index.html",
     "../gem1986/index.html",
     "../blueprint/index.html",
-    "../zoe-identity/index.html"
+    "../zoe-identity/index.html",
+    "../unified-architecture/index.html"
   ]) {
     assert.ok(zoeHtml.includes(relHref), `zoe/index.html must link to ${relHref}`);
   }
@@ -580,7 +586,8 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "../universal-kernel/index.html",
     "../gem1986/index.html",
     "../blueprint/index.html",
-    "../zoe-identity/index.html"
+    "../zoe-identity/index.html",
+    "../unified-architecture/index.html"
   ]) {
     assert.ok(autonomyHtml.includes(relHref), `autonomy-lab/index.html must link to ${relHref}`);
   }
@@ -659,7 +666,23 @@ test("autonomy-lab/data.json == autonomy-lab/app.js FALLBACK_DATA parity and sis
     assert.equal(item.buy_path, "buy/index.html?track=autonomy", `wave3_showcases ${item.route} must route buy_path to buy/index.html?track=autonomy`);
   }
 
+  const ua = sistersData.unified_architecture || {};
+  assert.equal(ua.contract, "nuclide-unified-architecture/v1");
+  assert.equal(ua.route, "unified-architecture/index.html");
+  assert.equal(ua.buy_path, "buy/index.html?track=autonomy");
+
+  const uaDataRaw = fs.readFileSync(path.join(REPO_ROOT, "unified-architecture", "data.json"), "utf8");
+  const uaAppRaw = fs.readFileSync(path.join(REPO_ROOT, "unified-architecture", "app.js"), "utf8");
+  const uaData = JSON.parse(uaDataRaw);
+  const uaStart = uaAppRaw.indexOf("/* __FALLBACK_DATA_START__ */");
+  const uaEnd = uaAppRaw.indexOf("/* __FALLBACK_DATA_END__ */", uaStart);
+  assert.ok(uaStart >= 0 && uaEnd > uaStart, "Could not locate FALLBACK_DATA markers in unified-architecture/app.js");
+  const uaAssign = uaAppRaw.indexOf("var FALLBACK_DATA = ", uaStart);
+  let uaSlice = uaAppRaw.slice(uaAssign + "var FALLBACK_DATA = ".length, uaEnd).trim();
+  if (uaSlice.endsWith(";")) uaSlice = uaSlice.slice(0, -1).trim();
+  assert.deepEqual(JSON.parse(uaSlice), uaData, "unified-architecture/app.js FALLBACK_DATA must match unified-architecture/data.json identically");
+
   const integrityManifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(integrityManifest.security_audit.passed, true, "integrity.json security_audit.passed must be true");
-  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 17, "integrity.json must report 17 CSP-checked pages");
+  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 18, "integrity.json must report 18 CSP-checked pages");
 });

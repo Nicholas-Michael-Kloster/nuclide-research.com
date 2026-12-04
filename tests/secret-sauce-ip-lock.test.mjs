@@ -39,6 +39,7 @@ const SHOWCASE_JS_PREFIXES = [
   "gem1986/",
   "blueprint/",
   "zoe-identity/",
+  "unified-architecture/",
   "tomography-arena/",
   "poetic-resonance/",
   "gam1-biomechanics/",
