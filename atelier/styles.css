@@ -6,63 +6,63 @@
 
 :root,
 body[data-theme="vellum"] {
-  --bg-page: #FDF6E4;
-  --bg-page-alt: #F7ECD1;
-  --bg-card: #FFFDF6;
+  --bg-page: #F7F6F3;
+  --bg-page-alt: #EFECE6;
+  --bg-card: #FFFFFF;
   --bg-card-elev: #FFFFFF;
-  --bg-viewport: #160C12;
-  --bg-viewport-grad: radial-gradient(circle at 50% 35%, #2A1622 0%, #160C12 72%, #0D050A 100%);
+  --bg-viewport: #111117;
+  --bg-viewport-grad: radial-gradient(circle at 50% 35%, #1A1A24 0%, #111117 72%, #0B0B0F 100%);
 
-  --ink: #1B1016;
-  --ink-soft: #2A1922;
-  --ink-muted: #4A313D;
-  --ink-viewport: #FAF3F5;
+  --ink: #141318;
+  --ink-soft: #3D3A47;
+  --ink-muted: #5E5A6B;
+  --ink-viewport: #F3F2F6;
 
-  --ruby: #B31237;
-  --ruby-bright: #D1232A;
-  --gold: #7A510A;
-  --gold-bright: #B57C14;
-  --emerald: #146B48;
-  --teal: #0F5E72;
+  --ruby: #BE123C;
+  --ruby-bright: #E11D48;
+  --gold: rgba(20, 19, 26, 0.14);
+  --gold-bright: #BE123C;
+  --emerald: #047857;
+  --teal: #0F766E;
 
-  --rule: rgba(181, 124, 20, 0.36);
-  --rule-ruby: rgba(179, 18, 55, 0.24);
-  --rule-soft: rgba(27, 16, 22, 0.12);
+  --rule: rgba(20, 19, 26, 0.10);
+  --rule-ruby: rgba(190, 18, 60, 0.22);
+  --rule-soft: rgba(20, 19, 26, 0.08);
 
-  --font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "IBM Plex Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-pill: 4px;
-  --shadow-folio: 0 12px 32px rgba(27, 16, 22, 0.08);
-  --shadow-velvet: 0 22px 54px rgba(13, 5, 10, 0.45);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 6px;
+  --shadow-folio: none;
+  --shadow-velvet: none;
   --max-w: 1380px;
 }
 
 body[data-theme="nocturnal"] {
-  --bg-page: #140810;
-  --bg-page-alt: #1B0C16;
-  --bg-card: #210F1B;
-  --bg-card-elev: #2A1423;
-  --bg-viewport: #0D050A;
-  --bg-viewport-grad: radial-gradient(circle at 50% 35%, #23111C 0%, #140810 72%, #080306 100%);
+  --bg-page: #0B0B0F;
+  --bg-page-alt: #111117;
+  --bg-card: #15151D;
+  --bg-card-elev: #1C1C26;
+  --bg-viewport: #0B0B0F;
+  --bg-viewport-grad: radial-gradient(circle at 50% 35%, #171721 0%, #0E0E14 72%, #09090D 100%);
 
-  --ink: #FAF3F5;
-  --ink-soft: #EEDEE4;
-  --ink-muted: #E2CED6;
+  --ink: #F3F2F6;
+  --ink-soft: #B5B1BF;
+  --ink-muted: #868193;
 
-  --ruby: #F43F5E;
+  --ruby: #E11D48;
   --ruby-bright: #FB7185;
-  --gold: #F4C04A;
-  --gold-bright: #F4C04A;
-  --teal: #38BDF8;
+  --gold: rgba(255, 255, 255, 0.12);
+  --gold-bright: #FB7185;
+  --teal: #2DD4BF;
   --emerald: #34D399;
 
-  --rule: rgba(229, 169, 42, 0.34);
-  --rule-ruby: rgba(244, 63, 94, 0.30);
+  --rule: rgba(255, 255, 255, 0.08);
+  --rule-ruby: rgba(225, 29, 72, 0.28);
   --rule-soft: rgba(250, 243, 245, 0.14);
   --shadow-folio: 0 18px 46px rgba(0, 0, 0, 0.52);
 }

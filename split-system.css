@@ -832,21 +832,222 @@ body[data-theme="vellum"] .ns-dir-badge {
   background: var(--surface-strong, rgba(255, 255, 255, 0.07)) !important;
 }
 
-/* Strip double-gold picture frames on subpage hero & content plates */
+/* Strip double-gold picture frames, maroon hero washes & neon glow boxes across all 22 pages */
+.folio-subhero,
+.folio-hero,
+.hero-band,
+.hero-folio,
+.mz-hero,
+.section-velvet,
+.section-obsidian {
+  background: var(--bg-alt, #111117) !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1px solid var(--rule, rgba(255, 255, 255, 0.08)) !important;
+  box-shadow: none !important;
+}
+
+body[data-theme="vellum"] .folio-subhero,
+body[data-theme="vellum"] .folio-hero,
+body[data-theme="vellum"] .hero-band,
+body[data-theme="vellum"] .hero-folio,
+body[data-theme="vellum"] .mz-hero,
+body[data-theme="vellum"] .section-velvet,
+body[data-theme="vellum"] .section-obsidian {
+  background: #EFECE6 !important;
+  border-bottom-color: rgba(20, 19, 26, 0.09) !important;
+  color: #141318 !important;
+}
+
 .folio-plate,
 .folio-floral-frame,
 .sisters-hero-frame,
 .research-hero-frame,
 .pf-hero-plate,
 .ab-hero-frame,
+.ablation-gold-bezel,
+.triptych-wing,
+.hero-wing-card,
 .hx-catalog-panel,
 .inspector-card,
-.hex-panel {
+.hex-panel,
+.velvet-plate,
+.velvet-terminal,
+.hero-portrait-stage,
+.audit-summary-card,
+.audit-tiers-grid .tier-card,
+.audit-workbench,
+.audit-cta-strip,
+.const-panel,
+.vault-summary-card,
+.vault-shell,
+.vault-cli-card,
+.vault-cta-strip,
+.vault-output-card,
+.lab-status-panel,
+.lab-card,
+.lab-card-dark,
+.lab-output-col,
+.t13-chart-box,
+.t13-table-box,
+.morph-council-card,
+.ceph-council-card,
+.pipeline-card,
+.ab-docs-shell,
+.tier-card,
+.tier-card.is-featured,
+.support-card,
+.support-tier-card,
+.support-suite-card,
+.support-cite-card,
+.partner-card,
+.systems-card,
+.hero-header-grid,
+.atelier-hero {
   border-width: 1px !important;
   border-style: solid !important;
-  border-color: var(--rule, rgba(255, 255, 255, 0.08)) !important;
+  border-color: var(--rule, rgba(255, 255, 255, 0.09)) !important;
   box-shadow: none !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
+}
+
+body[data-theme="nocturnal"] .velvet-plate,
+body[data-theme="nocturnal"] .velvet-terminal,
+body[data-theme="nocturnal"] .hero-portrait-stage,
+body[data-theme="nocturnal"] .audit-summary-card,
+body[data-theme="nocturnal"] .vault-summary-card,
+body[data-theme="nocturnal"] .vault-shell,
+body[data-theme="nocturnal"] .lab-status-panel,
+body[data-theme="nocturnal"] .lab-card-dark,
+body[data-theme="nocturnal"] .vault-output-card,
+body[data-theme="nocturnal"] .morph-council-card,
+body[data-theme="nocturnal"] .ceph-council-card,
+body[data-theme="nocturnal"] .ablation-gold-bezel,
+body[data-theme="nocturnal"] .hero-wing-card,
+body[data-theme="nocturnal"] .hero-header-grid,
+body[data-theme="nocturnal"] .atelier-hero {
+  background: var(--bg-card, #15151D) !important;
+}
+
+body[data-theme="vellum"] .hero-portrait-stage,
+body[data-theme="vellum"] .audit-summary-card,
+body[data-theme="vellum"] .vault-summary-card,
+body[data-theme="vellum"] .vault-shell,
+body[data-theme="vellum"] .lab-status-panel,
+body[data-theme="vellum"] .morph-council-card,
+body[data-theme="vellum"] .ceph-council-card,
+body[data-theme="vellum"] .hero-header-grid {
+  background: #FFFFFF !important;
+  border-color: rgba(20, 19, 26, 0.10) !important;
+  color: #141318 !important;
+}
+
+body[data-theme="vellum"] .audit-card-body h2,
+body[data-theme="vellum"] .audit-check-list,
+body[data-theme="vellum"] .vault-card-body h2,
+body[data-theme="vellum"] .vault-check-list,
+body[data-theme="vellum"] .lab-panel-body h2 {
+  color: #141318 !important;
+}
+
+body[data-theme="vellum"] .audit-check-list code,
+body[data-theme="vellum"] .vault-check-list code {
+  color: #0F766E !important;
+}
+
+/* Eliminate traffic-light Red+Teal+Mustard button clashes & oval pills globally */
+.btn,
+.zc-btn,
+.pill,
+.chip-btn,
+.filter-btn,
+.mz-util-btn,
+.mz-util-link,
+.acquire-pill,
+.atelier-btn {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+.btn-gold,
+.btn-gold-velvet,
+.zc-btn-gold,
+.btn-teal,
+.btn-teal-folio,
+.zc-btn-teal,
+.chime-chip {
+  background: var(--surface, rgba(255, 255, 255, 0.04)) !important;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14)) !important;
+  color: var(--ink, #F3F2F6) !important;
+}
+
+body[data-theme="vellum"] .btn-gold,
+body[data-theme="vellum"] .btn-gold-velvet,
+body[data-theme="vellum"] .zc-btn-gold,
+body[data-theme="vellum"] .btn-teal,
+body[data-theme="vellum"] .btn-teal-folio,
+body[data-theme="vellum"] .zc-btn-teal,
+body[data-theme="vellum"] .chime-chip {
+  background: #FFFFFF !important;
+  border-color: rgba(20, 19, 26, 0.16) !important;
+  color: #141318 !important;
+}
+
+.btn-gold:hover,
+.btn-gold-velvet:hover,
+.zc-btn-gold:hover,
+.btn-teal:hover,
+.zc-btn-teal:hover {
+  background: var(--surface-strong, rgba(255, 255, 255, 0.08)) !important;
+  border-color: var(--ink-muted, #868193) !important;
+}
+
+/* Hide fake Mac window dots, Victorian fleurons & duplicate subpage theme/menu chrome */
+.gem-dots,
+.term-dots,
+.win-dots,
+.window-dots,
+.fleuron-rule,
+.fleuron-left,
+.fleuron-right,
+.folio-pagebreak,
+.engraving-lines,
+.folio-corners::before,
+.folio-corners::after,
+.folio-subhead [data-theme-toggle],
+.folio-subhead #btnEditionToggle,
+.folio-subhead #themeToggle,
+.folio-subhead #btnTheme,
+.folio-subhead #btnMegaMenu,
+.folio-subhead #btnContrastToggle,
+.folio-subhead .mz-wordmark {
+  display: none !important;
+}
+
+.folio-subhead .bar-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.8rem;
+  color: var(--ink-soft, #B5B1BF);
+}
+
+.folio-subhead .mz-subhead-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.folio-subhead .mz-nav-left,
+.folio-subhead .mz-nav-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 /* Swiss Left-Aligned Subpage Typography Harmonizer */

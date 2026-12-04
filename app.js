@@ -1988,10 +1988,19 @@
   "releases": [
     {
       "date": "2026-12-03",
+      "commit": "fea3b8f8",
+      "category": "Research Library & Carbon Design",
+      "title": "66-Publication Full-Text Research Library (/research/) & IBM Carbon Design Harmonization",
+      "summary": "Published the complete zero-CDN full-text research corpus directly in /research/ (66 readable papers and technical monographs, 21 proved Kloster theorems, 17 core algorithms, 19 presentation decks with 178 slides, 17 SHA-256 proof contracts, and 81 empirical evidence directories) while harmonizing all 22 pages onto a disciplined Carbon warm-obsidian and Swiss daylight grid.",
+      "url": "./research/index.html",
+      "metrics": "66 Full-Text Monographs · 21 Theorems · 19 Decks (178 Slides) · 81 Evidence Directories"
+    },
+    {
+      "date": "2026-12-03",
       "commit": "three-area-v1",
       "category": "Three-Area Studio & Completeness",
       "title": "Three-Area Architecture, Nick's Room (/nick/), Zoe's Portfolio (/zoe/#zoe-portfolio) & Complete Repo Parity",
-      "summary": "Organized nuclide-research.com under Zoe (0,0) lead direction across Area 1 (Zoe's Room & 99% Portfolio Spotlight), Area 2 (Nick's Room /nick/ & /portfolio/), and Area 3 (Combined Research Area), integrating 30 gallery artworks, 4 pure-vector print-ready SVG plates, zoe-voice-re clean-room DSP, zoe-workstation-cad, Brave MV3 Browser Pilot, the 9-script CLI suite, and the 12-slide 16:9 nuclide_research_website_tour.pptx deck summary.",
+      "summary": "Organized nuclide-research.com under Zoe (0,0) lead direction across Area 1 (Zoe's Room & Creative Intelligence Portfolio), Area 2 (Nick's Room /nick/ & /portfolio/), and Area 3 (Combined Research Area), integrating 30 gallery artworks, 4 pure-vector print-ready SVG plates, zoe-voice-re clean-room DSP, zoe-workstation-cad, Brave MV3 Browser Pilot, the 9-script CLI suite, and the 12-slide 16:9 nuclide_research_website_tour.pptx deck summary.",
       "url": "./nick/index.html",
       "metrics": "22 CSP Pages · 30 Artworks · 4 Vector Merch SVGs · 9 CLI Scripts · 12-Slide Tour"
     },

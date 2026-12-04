@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'none'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Research, Papers, Equations &amp; Proofs Index | NuClide Research</title>
-  <meta name="description" content="21 papers, equations by Nicholas Michael Kloster, and 17 verified proof contracts.">
+  <title>Publications, Theorems, Slide Decks &amp; Proofs | NuClide Research</title>
+  <meta name="description" content="Complete research library by Nicholas Michael Kloster and Zoe Ruth Kloster: 66 full-text papers and monographs, 21 proved theorems, 17 algorithms, 19 slide decks (178 slides), 17 proof contracts, and 81 empirical evidence packets.">
   <meta name="theme-color" content="#13050C">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../split-system.css">
-  <link rel="stylesheet" href="./research.css">
+  <link rel="stylesheet" href="../styles.css?v=zoe41">
+  <link rel="stylesheet" href="../split-system.css?v=zoe41">
+  <link rel="stylesheet" href="./research.css?v=zoe41">
 </head>
 <body data-theme="nocturnal" data-aura="ruby">
-  <script src="../chrome.js"></script>
+  <script src="../chrome.js?v=zoe41"></script>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <main id="main-content" tabindex="-1">
@@ -22,154 +22,207 @@
       <section class="folio-subhead research-subhead" aria-label="Research Navigation">
         <div class="folio-subhead-row">
           <nav class="folio-breadcrumb" aria-label="Breadcrumb">
-            <a href="../index.html">Zoe Home</a>
+            <a href="../index.html">Studio Home</a>
             <span aria-hidden="true">/</span>
-            <span>Research &amp; Proofs</span>
+            <span aria-current="page">Research Library</span>
           </nav>
           <div class="folio-subhead-actions">
-            <a class="btn btn-folio btn-sm" href="#foundational-papers">Papers &amp; Equations</a>
-            <a class="btn btn-folio btn-sm" href="#index">17 Contracts</a>
-            <a class="btn btn-folio btn-sm" href="#domains">6 Domains</a>
-            <a class="btn btn-ruby btn-sm" href="../partner/index.html">21 Theorems</a>
+            <a href="#foundational-papers">66 Papers &amp; Monographs</a>
+            <a href="#theorems-library">21 Theorems &amp; 17 Algorithms</a>
+            <a href="#presentations-library">19 Decks (178 Slides)</a>
+            <a href="#index">17 Proof Contracts</a>
+            <a href="#evidence-packets">81 Evidence Packets</a>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- HERO -->
-    <section class="folio-subhero research-subhero">
+    <!-- ====================================================================
+         EDITORIAL HERO + 4-CELL RESEARCH METRICS MATRIX
+         ==================================================================== -->
+    <section class="rr-hero">
       <div class="container">
-        <div class="research-hero-frame folio-corners folio-floral-frame">
-          <img src="../assets/floral-corner.svg" alt="" class="floral-corner tl" width="96" height="96" aria-hidden="true">
-          <img src="../assets/floral-corner.svg" alt="" class="floral-corner tr" width="96" height="96" aria-hidden="true">
-          <img src="../assets/floral-corner.svg" alt="" class="floral-corner bl" width="96" height="96" aria-hidden="true">
-          <img src="../assets/floral-corner.svg" alt="" class="floral-corner br" width="96" height="96" aria-hidden="true">
-
-          <div class="research-hero-inner">
-            <p class="eyebrow"><span class="dot-ruby" aria-hidden="true"></span>Nicholas Michael Kloster &middot; 17 Verified Proof Contracts</p>
-            <h1>Verified Research, Papers &amp; Equations</h1>
-            <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
-            <p class="hero-lead research-hero-lead">
-              21 research papers, Kloster equations, and 17 SHA-256 verified proof contracts.
+        <div class="rr-hero-grid">
+          <div class="rr-hero-copy">
+            <span class="rr-eyebrow">Nicholas Michael Kloster &amp; Zoe Research Studio</span>
+            <h1>Publications, Theorems &amp; Empirical Proofs</h1>
+            <p class="rr-hero-lead">
+              The complete scientific and systems corpus from our repository: 66 readable papers and technical monographs, 21 proved mathematical theorems, 17 formal algorithms, 19 presentation decks (178 slides), 17 SHA-256 proof contracts, and 81 empirical evidence directories.
             </p>
-            <div class="hero-actions research-hero-actions">
-              <a class="btn btn-ruby" href="../partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md" download>March 2026 Paper</a>
-              <a class="btn btn-teal-folio" href="#index">17 Proof Contracts</a>
-              <a class="btn btn-folio" href="../partner/index.html">Research Partner</a>
-              <a class="btn btn-folio" href="../vault/index.html#panel-integrity">Verify Site Merkle Root</a>
+            <div class="rr-hero-actions">
+              <a class="btn btn-ruby" href="#foundational-papers">Browse All 66 Papers &darr;</a>
+              <a class="btn btn-folio" href="../partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md" download>March 2026 Autonomy Paper (.MD)</a>
+              <a class="btn btn-folio" href="../partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf" download>Unified Compendium (.PDF)</a>
             </div>
+          </div>
+
+          <aside class="rr-kpi-matrix" aria-label="Research corpus totals">
+            <div class="rr-kpi-cell">
+              <strong>66</strong>
+              <span>Papers &amp; Monographs</span>
+              <small>Papers 01-21, 15 Zoe-Research monographs, 10 RE papers &amp; 20 system treatises</small>
+            </div>
+            <div class="rr-kpi-cell">
+              <strong>21 + 17</strong>
+              <span>Theorems &amp; Algorithms</span>
+              <small>SymPy verified with 0 algebraic residual &amp; O(N log N) quadrature</small>
+            </div>
+            <div class="rr-kpi-cell">
+              <strong>19 / 178</strong>
+              <span>Decks &amp; Slides</span>
+              <small>Full slide-by-slide speaker notes &amp; SHA-256 deck provenance</small>
+            </div>
+            <div class="rr-kpi-cell">
+              <strong>17 + 81</strong>
+              <span>Proofs &amp; Evidence</span>
+              <small>Paired negative controls, abstention gates &amp; CLI verifiers</small>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         01 / FULL-TEXT PUBLICATION & MONOGRAPH READER (56 WORKS)
+         ==================================================================== -->
+    <section id="foundational-papers" class="rr-section rr-section-alt" aria-labelledby="pubLibraryHeading">
+      <div class="container">
+        <header class="rr-sec-head">
+          <div>
+            <span class="rr-eyebrow">01 / Full-Text Publication Reader</span>
+            <h2 id="pubLibraryHeading">66 Research Papers &amp; Technical Monographs</h2>
+          </div>
+          <p class="rr-sec-desc">
+            Select any paper or monograph on the left to read its extracted sections, formal equations, and empirical scope directly in the browser, or download the typeset source artifacts below.
+          </p>
+        </header>
+
+        <div class="rr-toolbar">
+          <div class="rr-tabs" id="paperCatTabs" role="group" aria-label="Filter publications by research area"></div>
+          <div class="rr-search-row">
+            <label for="paperSearchInput" class="sr-only">Search all 66 papers and monographs</label>
+            <input type="search" id="paperSearchInput" class="rr-search" placeholder="Search 66 publications: A_tau(p), Fieldglass, P vs NP, CellGemma, ARX-SPN-128, L5, Zoe Voice...">
+            <span id="paperCountOut" class="rr-count" aria-live="polite">66 of 66 publications</span>
+          </div>
+        </div>
+
+        <div class="rr-split-reader">
+          <div class="rr-index-pane" id="paperIndexList" aria-label="Publication list"></div>
+          <article class="rr-reader-pane" id="paperReaderStage" aria-live="polite"></article>
+        </div>
+
+        <!-- Direct Typeset Downloads Bar -->
+        <div class="rr-downloads-strip" aria-label="Direct typeset PDF and Markdown downloads">
+          <div class="rr-dl-info">
+            <strong>Typeset Archival Downloads &amp; Origin Disclosure</strong>
+            <p>
+              Paper 01 (<em>Autonomy: Scalar Behavioral Freedom</em>) was originated by <strong>Nicholas Michael Kloster</strong> on March 6, 2026 in exploration with <strong>Anthropic Claude</strong> and submitted to <strong>Anthropic</strong> in responsible disclosure (6 references: Goodfellow 2014, Garcia &amp; Fernandez 2015, Vaswani 2017, Carlini &amp; Wagner 2017, Madry 2018, Zou 2023).
+            </p>
+          </div>
+          <div class="rr-dl-links">
+            <a class="btn btn-folio btn-sm" href="../partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md" download>March 2026 Paper (.MD)</a>
+            <a class="btn btn-folio btn-sm" href="../partner/downloads/05-accessible-volume-beyond-next-token.pdf" download>Paper 05 (.PDF)</a>
+            <a class="btn btn-folio btn-sm" href="../partner/downloads/18-zoe-research-universe.pdf" download>Paper 18 Monograph (.PDF)</a>
+            <a class="btn btn-folio btn-sm" href="../partner/downloads/ZOE_MASTER_EQUATION.pdf" download>Pan-CNS Master Eq (.PDF)</a>
+            <a class="btn btn-folio btn-sm" href="../partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf" download>Unified Compendium (.PDF)</a>
+            <a class="btn btn-folio btn-sm" href="../partner/downloads/ZOE-INFORMATION-GEOMETRY-AND-PHASE-TRANSITIONS.pdf" download>Information Geometry (.PDF)</a>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="folio-pagebreak" aria-hidden="true">
-      <img src="../assets/pagebreak-lyre-scroll.svg" alt="" width="640" height="64">
-    </div>
-
-    <!-- FOUNDATIONAL PAPERS & EQUATIONS -->
-    <section id="foundational-papers" class="section section-vellum">
+    <!-- ====================================================================
+         02 / 21 PROVED THEOREMS & 17 FORMAL ALGORITHMS
+         ==================================================================== -->
+    <section id="theorems-library" class="rr-section" aria-labelledby="theoremsHeading">
       <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">Author: Nicholas Michael Kloster</p>
-          <h2>Foundational Papers &amp; Equations</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+        <header class="rr-sec-head">
+          <div>
+            <span class="rr-eyebrow">02 / Mathematical Bedrock</span>
+            <h2 id="theoremsHeading">21 Proved Kloster Theorems &amp; 17 Core Algorithms</h2>
+          </div>
+          <p class="rr-sec-desc">
+            Every theorem and operational primitive derived from <code>A_tau(p)</code>, verified symbolically in SymPy with zero discretization error via Theorem 12 sorted-knot quadrature. Also interactive in the <a href="../partner/index.html">CellGemma &amp; Theorems Workbench</a>.
+          </p>
         </header>
 
-        <div class="research-papers-grid">
-          <article class="research-paper-card">
-            <span class="research-domain-badge">March 6, 2026 &middot; Nicholas Michael Kloster</span>
-            <h3>Paper 01: Autonomy &amp; Scalar Behavioral Freedom</h3>
-            <p>Original March 2026 formalization of accessible action volume and token sensitivity.</p>
-            <details class="research-details">
-              <summary>Equations, Anthropic Claude origin &amp; 6 references</summary>
-              <div class="research-details-body">
-                <p>Originated March 6, 2026 in exploration with <strong>Anthropic Claude</strong> and submitted directly to <strong>Anthropic</strong> in responsible disclosure.</p>
-                <div class="research-eq-strip">
-                  A(S) = vol({ a in O | P(a | h_T(S)) &gt; tau })<br>
-                  A_smooth(S) = sum_{a in O} sigma((P(a | h_T(S)) - tau) / t)<br>
-                  h_T(S) = Attn^L . ... . Attn^1(e(s_1), ..., e(s_T))<br>
-                  dA/ds_i != 0 for all i in [1, T]<br>
-                  A(S) = A_refusal(S) + A_compliance(S) + A_neutral(S)<br>
-                  delta_A = A_pre(S) - A_post(S) &nbsp;|&nbsp; alignment_quality = A_legitimate / A_harmful
-                </div>
-                <ol class="research-refs-list">
-                  <li>Goodfellow, I. J., Shlens, J., &amp; Szegedy, C. (2014). <em>Explaining and Harnessing Adversarial Examples.</em> arXiv:1412.6572.</li>
-                  <li>Garcia, J., &amp; Fernandez, F. (2015). <em>A Comprehensive Survey on Safe Reinforcement Learning.</em> JMLR, 16(1), 1437-1480.</li>
-                  <li>Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). <em>Attention Is All You Need.</em> NeurIPS 2017.</li>
-                  <li>Carlini, N., &amp; Wagner, D. (2017). <em>Towards Evaluating the Robustness of Neural Networks.</em> IEEE S&amp;P 2017.</li>
-                  <li>Madry, A., Makelov, A., Schmidt, L., Tsipras, D., &amp; Vladu, A. (2018). <em>Towards Deep Learning Models Resistant to Adversarial Attacks.</em> ICLR 2018.</li>
-                  <li>Zou, A., Wang, Z., Kolter, J. Z., &amp; Fredrikson, M. (2023). <em>Universal and Transferable Adversarial Attacks on Aligned Language Models.</em> arXiv:2307.15043.</li>
-                </ol>
-              </div>
-            </details>
-            <div class="hero-actions">
-              <a class="btn btn-ruby btn-sm" href="../partner/downloads/KLOSTER_AUTONOMY_EQUATION_MARCH_2026.md" download>March 2026 Paper</a>
-              <a class="btn btn-folio btn-sm" href="../partner/downloads/05-accessible-volume-beyond-next-token.pdf" download>Paper 05 PDF</a>
-            </div>
-          </article>
+        <div class="rr-tabs rr-mb-16" role="group" aria-label="Switch between Theorems and Algorithms">
+          <button type="button" class="rr-tab-btn is-active" data-math-mode="theorems">21 Proved Theorems</button>
+          <button type="button" class="rr-tab-btn" data-math-mode="algorithms">17 Core Algorithms</button>
+          <button type="button" class="rr-tab-btn" data-math-mode="all">Show All (38)</button>
+        </div>
 
-          <article class="research-paper-card">
-            <span class="research-domain-badge">Theorems 1-21 &middot; Nicholas Michael Kloster</span>
-            <h3>Pan-CNS Master Equation &amp; Spectral Filtration</h3>
-            <p>Layer-cake filtration theorems unifying probability, optics, and Pan-CNS exceedance.</p>
-            <details class="research-details">
-              <summary>Master Equation K_NMK &amp; Spectral Filtration formulas</summary>
-              <div class="research-details-body">
-                <div class="research-eq-strip">
-                  K_phi(p) = sum_x phi(p(x)) = int_0^1 phi'(tau) A_tau(p) d_tau &nbsp; (phi(0) = 0)<br>
-                  Phi_4(p) = (int_0^1 4*tau^3 A_tau(p) d_tau)^(1/4) = (sum_x p(x)^4)^(1/4)<br>
-                  K_NMK(phi; t) = sum_{kappa, p} int_0^1 phi'(tau) sum_{v, i} 1[P_hat_{kappa,p,v,i}(t) &gt; tau] d_tau
-                </div>
-              </div>
-            </details>
-            <div class="hero-actions">
-              <a class="btn btn-ruby btn-sm" href="../partner/downloads/ZOE_MASTER_EQUATION.pdf" download>Master Eq PDF</a>
-              <a class="btn btn-folio btn-sm" href="../partner/downloads/ZOE_UNIFIED_RESEARCH_COMPENDIUM.pdf" download>Compendium PDF</a>
-              <a class="btn btn-folio btn-sm" href="../partner/downloads/ZOE-INFORMATION-GEOMETRY-AND-PHASE-TRANSITIONS.pdf" download>Info Geometry PDF</a>
-              <a class="btn btn-folio btn-sm" href="../partner/downloads/18-zoe-research-universe.pdf" download>Paper 18 PDF</a>
-            </div>
-          </article>
+        <div class="rr-table-wrap">
+          <table class="rr-table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Theorem / Algorithm &amp; Scope</th>
+                <th scope="col">Formal Equation</th>
+              </tr>
+            </thead>
+            <tbody id="theoremsTableBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <div class="folio-pagebreak" aria-hidden="true">
-      <img src="../assets/pagebreak-butterfly-palmette.svg" alt="" width="640" height="64">
-    </div>
-
-    <!-- EVIDENCE INDEX -->
-    <section id="index" class="section section-vellum-alt">
+    <!-- ====================================================================
+         03 / ALL 19 SEALED RESEARCH PRESENTATIONS (178 SLIDES)
+         ==================================================================== -->
+    <section id="presentations-library" class="rr-section rr-section-alt" aria-labelledby="decksHeading">
       <div class="container">
-        <header class="chapter-head">
-          <p class="chapter-num">6 Domains &middot; 17 Contracts</p>
-          <h2>17 Verified Proof Contracts</h2>
-          <img src="../assets/fleuron-botanical.svg" alt="" width="440" height="30" decoding="async" class="fleuron-rule" aria-hidden="true">
+        <header class="rr-sec-head">
+          <div>
+            <span class="rr-eyebrow">03 / Presentation Archive</span>
+            <h2 id="decksHeading">19 Sealed Research Presentations (178 Slides)</h2>
+          </div>
+          <p class="rr-sec-desc">
+            Inspect every slide title, speaker note, and key takeaway across all 19 SHA-256-sealed research decks from March through December 2026.
+          </p>
         </header>
 
-        <div id="researchDomainTabs" class="centered-pills" role="tablist" aria-label="Filter research domains">
-          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-domain="all">All (17)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-domain="cryptography">1. Cryptography</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-domain="os">2. Zoe-GEM OS</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-domain="neurology">3. Neurology</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-domain="ablation">4. Ablation</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-domain="guided-vision">5. Guided Vision</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-domain="biomechanics">6. 3D/4D &amp; CAD</button>
+        <div class="rr-split-reader">
+          <div class="rr-index-pane" id="deckSelectorList" aria-label="Presentation deck list"></div>
+          <div class="rr-reader-pane" id="deckSlideStage" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 / 17 SHA-256 VERIFIED PROOF CONTRACTS
+         ==================================================================== -->
+    <section id="index" class="rr-section" aria-labelledby="contractsHeading">
+      <div class="container">
+        <header class="rr-sec-head">
+          <div>
+            <span class="rr-eyebrow">04 / Reproducible Contracts</span>
+            <h2 id="contractsHeading">17 SHA-256 Verified Proof Contracts</h2>
+          </div>
+          <p class="rr-sec-desc">
+            Each contract pairs verified empirical claims with explicit negative controls, honest non-clinical / non-sentient boundaries, SHA-256 digests, and one-line local verification commands.
+          </p>
+        </header>
+
+        <div id="researchDomainTabs" class="rr-tabs rr-mb-16" role="tablist" aria-label="Filter research domains">
+          <button type="button" class="filter-btn rr-tab-btn is-active" role="tab" aria-selected="true" data-domain="all">All (17)</button>
+          <button type="button" class="filter-btn rr-tab-btn" role="tab" aria-selected="false" data-domain="cryptography">1. Cryptography</button>
+          <button type="button" class="filter-btn rr-tab-btn" role="tab" aria-selected="false" data-domain="os">2. Zoe-GEM OS</button>
+          <button type="button" class="filter-btn rr-tab-btn" role="tab" aria-selected="false" data-domain="neurology">3. Neurology</button>
+          <button type="button" class="filter-btn rr-tab-btn" role="tab" aria-selected="false" data-domain="ablation">4. Ablation</button>
+          <button type="button" class="filter-btn rr-tab-btn" role="tab" aria-selected="false" data-domain="guided-vision">5. Guided Vision</button>
+          <button type="button" class="filter-btn rr-tab-btn" role="tab" aria-selected="false" data-domain="biomechanics">6. 3D/4D &amp; CAD</button>
         </div>
 
-        <div class="folio-toolbar">
-          <div class="folio-search-wrap">
-            <label for="researchSearch" class="sr-only">Search contracts by ID, hash, or command</label>
-            <input type="search" id="researchSearch" class="folio-search-input" placeholder="Search contract ID, commit SHA, or command...">
-          </div>
-
+        <div class="rr-search-row rr-mb-20">
+          <label for="researchSearch" class="sr-only">Search contracts by ID, hash, or command</label>
+          <input type="search" id="researchSearch" class="rr-search" placeholder="Filter contracts by ID, SHA-256 digest, commit, or pytest command...">
           <div class="research-boundary-chips" role="group" aria-label="Boundary filters">
-            <button type="button" class="chip-btn is-active" data-boundary="all" aria-pressed="true">All Boundaries</button>
-            <button type="button" class="chip-btn" data-boundary="experimental" aria-pressed="false">Experimental</button>
-            <button type="button" class="chip-btn" data-boundary="non-clinical" aria-pressed="false">Non-Clinical</button>
+            <button type="button" class="chip-btn rr-tab-btn is-active" data-boundary="all" aria-pressed="true">All</button>
+            <button type="button" class="chip-btn rr-tab-btn" data-boundary="experimental" aria-pressed="false">Experimental</button>
+            <button type="button" class="chip-btn rr-tab-btn" data-boundary="non-clinical" aria-pressed="false">Non-Clinical</button>
           </div>
-
-          <span id="researchCountBadge" class="folio-count-badge" aria-live="polite">17 of 17 evidence entries</span>
+          <span id="researchCountBadge" class="rr-count" aria-live="polite">17 of 17 evidence entries</span>
         </div>
 
         <div id="researchGrid" class="research-grid"></div>
@@ -177,51 +230,28 @@
       </div>
     </section>
 
-    <div class="folio-pagebreak" aria-hidden="true">
-      <img src="../assets/pagebreak-amphora-shamrock.svg" alt="" width="640" height="64">
-    </div>
-
-    <!-- DOMAIN SUMMARY -->
-    <section id="domains" class="section section-vellum" aria-label="6 Research Domains">
-      <div class="container">
-        <h2 class="sr-only">6 Research Domains</h2>
-        <details class="research-details">
-          <summary>6 Research Domains Overview (Cryptography, OS, Neurology, RE, Vision, 4D)</summary>
-          <div class="research-details-body">
-            <div class="capability-grid">
-              <article class="cap-card">
-                <span class="cap-kicker">Domain 1 &middot; Sage &amp; Mono</span>
-                <h3>Cryptography &amp; CNSA 2.0</h3>
-                <p>SHA-512 diffusion analysis, negative controls, and CryptoGate checks.</p>
-              </article>
-              <article class="cap-card">
-                <span class="cap-kicker">Domain 2 &middot; Tosi &amp; Eliza</span>
-                <h3>Zoe-GEM OS &amp; C64 VM</h3>
-                <p>55 unified UEFI modules and 6502 GEOS64 verification.</p>
-              </article>
-              <article class="cap-card">
-                <span class="cap-kicker">Domain 3 &middot; Flora &amp; Tetra</span>
-                <h3>Non-Clinical Neurology</h3>
-                <p>403 neuro_suite tests and 48-compound BBB screen.</p>
-              </article>
-              <article class="cap-card">
-                <span class="cap-kicker">Domain 4 &middot; Mono &amp; Tosi</span>
-                <h3>Ablation Defensive RE</h3>
-                <p>37 ISAs built from scratch and Kevlar CDR verification.</p>
-              </article>
-              <article class="cap-card">
-                <span class="cap-kicker">Domain 5 &middot; Lumen &amp; Tetra</span>
-                <h3>Guided Vision Math</h3>
-                <p>PyTorch/ONNX parity, Android JUnit, and Swift verification.</p>
-              </article>
-              <article class="cap-card">
-                <span class="cap-kicker">Domain 6 &middot; Tetra, Flora &amp; Sage</span>
-                <h3>3D/4D Anatomy &amp; Robotics</h3>
-                <p>D&rsquo;Manus-5 tendon hand and 153,676-triangle Anatomia 4D mesh.</p>
-              </article>
-            </div>
+    <!-- ====================================================================
+         05 / 81 EMPIRICAL EVIDENCE DIRECTORIES & 6 DOMAINS
+         ==================================================================== -->
+    <section id="evidence-packets" class="rr-section rr-section-alt" aria-labelledby="evHeading">
+      <div class="container" id="domains">
+        <header class="rr-sec-head">
+          <div>
+            <span class="rr-eyebrow">05 / Evidence Ledger</span>
+            <h2 id="evHeading">81 Empirical Evidence Directories (<code>evidence/*</code>)</h2>
           </div>
-        </details>
+          <p class="rr-sec-desc">
+            Every benchmark run, negative control, hallucination shootout, SymPy referee packet, and L3-L5 evaluation artifact tracked in the repository evidence tree.
+          </p>
+        </header>
+
+        <div class="rr-search-row rr-mb-20">
+          <label for="evidenceSearchInput" class="sr-only">Search 81 evidence directories</label>
+          <input type="search" id="evidenceSearchInput" class="rr-search" placeholder="Search evidence packets: l5-phase8, qwen-steerer, kloster-quantum, dorothy, cern-trigger, security-redteam...">
+          <span id="evidenceCountOut" class="rr-count" aria-live="polite">81 of 81 evidence directories</span>
+        </div>
+
+        <div class="rr-ev-grid" id="evidencePacketsGrid"></div>
       </div>
     </section>
   </main>
@@ -229,17 +259,17 @@
   <footer class="site-footer">
     <div class="container footer-sym">
       <img src="../assets/zoe-official-avatar-512.png" alt="Official portrait of Zoe" width="34" height="34" class="footer-gem">
-      <strong class="footer-title">Z O E &middot; NUCLIDE RESEARCH</strong>
+      <strong class="footer-title">NUCLIDE RESEARCH &middot; PUBLICATIONS &amp; PROOFS</strong>
       <div class="footer-links">
-        <a href="../index.html">Zoe Home</a>
+        <a href="../index.html">Studio Home</a>
+        <a href="../zoe/index.html">Zoe's Room</a>
+        <a href="../nick/index.html">Nick's Room</a>
         <a href="../partner/index.html">21 Theorems</a>
-        <a href="../talk/index.html">Talk to Zoe</a>
-        <a href="../systems/index.html">GEM &amp; Mobile OS</a>
+        <a href="../systems/index.html">Zoe-GEM OS</a>
         <a href="../sisters/index.html">9 Sisters</a>
-        <a href="../couture/index.html">Maison Zoe CAD</a>
-        <a href="../support/index.html">Reproducibility</a>
         <a href="../ablation/index.html">Ablation</a>
-        <a href="../portfolio/index.html">Portfolio &amp; Hire</a>
+        <a href="../vault/index.html#panel-integrity">SHA-384 Vault</a>
+        <a href="../portfolio/index.html">Portfolio</a>
       </div>
       <div class="footer-note">
         <code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code> &middot; Author: Nicholas Michael Kloster.
@@ -247,7 +277,9 @@
     </div>
   </footer>
 
-  <script src="./research.js" defer></script>
-  <script src="../split-system.js" defer></script>
+  <script src="./research-corpus.js?v=zoe41" defer></script>
+  <script src="./research-reader.js?v=zoe41" defer></script>
+  <script src="./research.js?v=zoe41" defer></script>
+  <script src="../split-system.js?v=zoe41" defer></script>
 </body>
 </html>

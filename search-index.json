@@ -2,8 +2,44 @@
   "contract": "nuclide.search_index.v10",
   "generated_at": "2026-12-03T22:15:00Z",
   "html_page_count": 22,
-  "entry_count": 170,
+  "entry_count": 174,
   "entries": [
+    {
+      "wing": "left",
+      "title": "Full-Text Research Library: All 66 Papers, Monographs & Domain Treatises",
+      "sub": "Interactive split-pane reader for Papers 01-21, 15 Zoe-Research monographs, 10 binary-analysis papers, Fieldglass physics, Zoe Voice, P vs NP, 38-family cryptanalysis & Epicurean cookbook",
+      "badge": "66 PAPERS",
+      "href": "research/index.html#foundational-papers",
+      "keywords": "research library 66 papers monographs full text reader autonomy a_tau compliance cascade constraint is freedom p vs np arx spn 128 cellgemma mechgemma dorothy l3 l4 l5 fieldglass zoe voice cookbook",
+      "section": "Research Library"
+    },
+    {
+      "wing": "left",
+      "title": "21 Proved Kloster Theorems & 17 Core Operational Algorithms",
+      "sub": "Complete symbolic math ledger from Theorem 1 conservation to Theorem 21 Pan-CNS Master Equation plus volume/strict@v1 through brain/mirror@v1",
+      "badge": "21 + 17 MATH",
+      "href": "research/index.html#theorems-library",
+      "keywords": "21 theorems 17 algorithms sympy zero residual fisher rao wasserstein karamata von neumann sorted knot quadrature brier diversity pan cns master equation",
+      "section": "Research Library"
+    },
+    {
+      "wing": "right",
+      "title": "19 Sealed Research Slide Decks (178 Slides & Speaker Notes)",
+      "sub": "Interactive presentation reader across all 19 SHA-256 sealed decks from March through December 2026 with full slide-by-slide speaker notes",
+      "badge": "19 DECKS",
+      "href": "research/index.html#presentations-library",
+      "keywords": "19 presentations 178 slides decks anthology speaker notes master chronicle gem os shared reasoning structural biology",
+      "section": "Research Library"
+    },
+    {
+      "wing": "right",
+      "title": "81 Empirical Evidence Directories & 17 SHA-256 Proof Contracts",
+      "sub": "Verified telemetry reports, paired negative controls, Brier/ECE calibration numbers, and reproducible pytest/SymPy referee commands",
+      "badge": "81 EVIDENCE",
+      "href": "research/index.html#evidence-packets",
+      "keywords": "81 evidence directories 17 proof contracts negative controls abstention sha256 telemetry pytest sympy referee",
+      "section": "Research Library"
+    },
     {
       "wing": "left",
       "title": "Fieldglass Observatory: All 31 Specimens, Museum Plates, Live Braille & 5 Engineering Dossiers",
