@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#13050C">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../styles.css?v=zoe55">
-  <link rel="stylesheet" href="./ablation.css?v=zoe55">
-  <link rel="stylesheet" href="../split-system.css?v=zoe55">
+  <link rel="stylesheet" href="../styles.css?v=zoe56">
+  <link rel="stylesheet" href="./ablation.css?v=zoe56">
+  <link rel="stylesheet" href="../split-system.css?v=zoe56">
 </head>
 <body data-theme="nocturnal" data-aura="ruby">
-  <script src="../chrome.js?v=zoe55"></script>
+  <script src="../chrome.js?v=zoe56"></script>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <main id="main-content" tabindex="-1">
@@ -41,6 +41,7 @@
             <a href="#why-different">Why Different</a>
             <a href="#documentation">Docs (620)</a>
             <a href="#security">ZOE &middot; allgems</a>
+            <a href="#universal-setup">OS Setup</a>
             <a href="../zoe/index.html">Zoe Showcase</a>
             <a href="../systems/index.html#cern-felix-lab">CERN &amp; Tiny SIM</a>
             <a href="../research/index.html">94 Monographs</a>
@@ -602,6 +603,49 @@
           </p>
         </div>
 
+        <div id="universal-setup" class="ab-setup-box" aria-labelledby="abSetupHeading">
+          <div class="ab-setup-head">
+            <div>
+              <p class="chapter-num">UNIVERSAL OS INSTALLER &amp; GEM WORKBENCH CONFIGURATOR</p>
+              <h3 id="abSetupHeading">Choose Target OS &amp; Install Profile: 1. Ablation + GEM vs 2. CLI Only</h3>
+            </div>
+            <span id="abSetupRuntimeBadge" class="pill-emerald">CHECKSUM-VERIFIED BOOTSTRAP</span>
+          </div>
+          <p class="ab-setup-lead">
+            Every licensed copy ships with the deterministic cross-platform <code>forall.py</code> bootstrapper and offline wheelhouse verification across Linux, Windows x64, and macOS. Select your host OS and profile to inspect the exact workstation setup and GEM shared-workspace handshake.
+          </p>
+
+          <div class="ab-setup-controls">
+            <div class="ab-setup-group">
+              <span class="ab-setup-lbl">Host Operating System:</span>
+              <div id="abSetupOsTabs" class="ab-tab-strip" role="tablist" aria-label="Select host operating system">
+                <button type="button" class="ab-tab-btn is-active" role="tab" aria-selected="true" data-setup-os="linux">Linux (GTK3 / Cairo / Wayland)</button>
+                <button type="button" class="ab-tab-btn" role="tab" aria-selected="false" data-setup-os="windows">Windows 10/11 x64 (Tcl/Tk)</button>
+                <button type="button" class="ab-tab-btn" role="tab" aria-selected="false" data-setup-os="macos">macOS (GEM.app Bundle)</button>
+              </div>
+            </div>
+
+            <div class="ab-setup-group">
+              <span class="ab-setup-lbl">Deployment Mode:</span>
+              <div id="abSetupModeTabs" class="ab-tab-strip" role="tablist" aria-label="Select Ablation installation profile">
+                <button type="button" class="ab-tab-btn is-active" role="tab" aria-selected="true" data-setup-mode="gem">1. GEM: Ablation + GEM Workbench (Default)</button>
+                <button type="button" class="ab-tab-btn" role="tab" aria-selected="false" data-setup-mode="cli">2. CLI Only (Headless &amp; CI/CD)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ab-setup-terminal" aria-live="polite">
+            <div class="ab-setup-term-bar">
+              <strong id="abSetupTitle">Linux Workstation :: 1. GEM (Ablation + GEM Visual Workbench)</strong>
+              <button type="button" class="btn btn-folio btn-sm" data-copy-target="abSetupCmdOut">Copy Commands</button>
+            </div>
+            <pre class="ab-doc-code"><code id="abSetupCmdOut">python3 forall.py --profile gem --verify-sha384
+gem launch --no-agent &amp;&amp; gem state
+ablation gui firmware.bin   # Left: Ablation Lab | Right: Zoe Stability &amp; Security</code></pre>
+            <ul id="abSetupChecks" class="ab-setup-checks"></ul>
+          </div>
+        </div>
+
         <div id="open-access" class="ablation-access-plate" aria-labelledby="ablationAccessHeading">
           <p class="chapter-num">CLI VERIFICATION, GEM WORKSPACE &amp; DIRECT LICENSING</p>
           <h3 id="ablationAccessHeading">Verify Locally &amp; License Ablation Perpetual ($500 One-Time)</h3>
@@ -710,8 +754,8 @@
     </div>
   </div>
 
-  <script src="./ablation-docs-data.js?v=zoe55" defer></script>
-  <script src="./ablation.js?v=zoe55" defer></script>
-  <script src="../split-system.js?v=zoe55" defer></script>
+  <script src="./ablation-docs-data.js?v=zoe56" defer></script>
+  <script src="./ablation.js?v=zoe56" defer></script>
+  <script src="../split-system.js?v=zoe56" defer></script>
 </body>
 </html>

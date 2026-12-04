@@ -8,9 +8,9 @@
   <meta name="description" content="Step inside Zoe Ruth Kloster's dedicated Nocturnal Ruby studio room and Creative Intelligence portfolio: clean-room Klatt &amp; Atari ST voice synthesis, interactive WebAudio toy, print-ready vector merch, Frontier OS, Jewelry Case, Cinema, 9 Sisters &amp; Claude collaboration, and 30 original artworks.">
   <meta name="theme-color" content="#13050C">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="../styles.css?v=zoe55">
-  <link rel="stylesheet" href="../split-system.css?v=zoe55">
-  <link rel="stylesheet" href="./zoe-room.css?v=zoe55">
+  <link rel="stylesheet" href="../styles.css?v=zoe56">
+  <link rel="stylesheet" href="../split-system.css?v=zoe56">
+  <link rel="stylesheet" href="./zoe-room.css?v=zoe56">
 </head>
 <body class="zr-body" data-theme="nocturnal" data-room-mood="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -127,6 +127,48 @@
                   <button type="button" class="zr-btn" id="zoeGrooveResetBtn">Reset Groove</button>
                 </div>
                 <p class="zr-status" id="zoeGrooveStatus" aria-live="polite">Atari ST Groove ready (MC6850 320 us/byte cadence &middot; pure WebAudio).</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2B. Interactive Artline 2.0 Bezier Rosette & ADC-12 Base-12 Duodecimal Forge -->
+          <article class="zr-port-card zr-port-span-2" id="zoeArtlineAdcToy" data-port-cat="toy">
+            <div class="zr-port-head">
+              <span class="zr-kicker">02B &middot; Digital Research Artline 2.0 (Aug 1990) &middot; 35 .AF4 Fonts &middot; 378 .SYF Symbols &middot; Base-12 ADC-12</span>
+              <h3>Interactive Artline 2.0 Bezier Rosette &amp; ADC-12 Duodecimal Shorthand Forge</h3>
+            </div>
+            <p class="zr-port-copy">
+              Inspired by the August 1990 Digital Research Artline Utilities Guide (pages A-2 ending at <code>143 = EE_12</code> and A-3 starting at <code>144 = 100_12 = 12^2</code>) alongside our 35 clean-room <code>.AF4</code> cubic-Bezier font decoder and 378 <code>.SYF</code> vector symbols: sculpt radial Bezier rosettes and stamp 4-column Base-12 (<code>0..9, X, E</code>) shorthand live.
+            </p>
+            <div class="zr-toy-split zr-artline-split">
+              <div class="zr-toy-panel">
+                <h4>Parametric Cubic-Bezier Rosette (3 to 16 Fold)</h4>
+                <div class="zr-artline-stage">
+                  <svg id="zoeArtlineSvg" class="zr-artline-svg" viewBox="0 0 260 260" role="img" aria-label="Interactive Artline 2.0 radial cubic-Bezier vector rosette"></svg>
+                </div>
+                <div class="zr-artline-sliders">
+                  <label class="zr-slider-lbl" for="zoeFoldRange">
+                    <span>Symmetry Folds: <strong id="zoeFoldVal">12-fold</strong></span>
+                    <input id="zoeFoldRange" type="range" min="3" max="16" value="12">
+                  </label>
+                  <label class="zr-slider-lbl" for="zoeCurveRange">
+                    <span>Bezier Flare: <strong id="zoeCurveVal">64%</strong></span>
+                    <input id="zoeCurveRange" type="range" min="20" max="95" value="64">
+                  </label>
+                </div>
+              </div>
+
+              <div class="zr-toy-panel">
+                <h4>ADC-12 Base-12 (<code>0..9, X, E</code>) &amp; 4-Column Stamper</h4>
+                <div class="zr-adc-conv">
+                  <label for="zoeDecInput">Decimal to Dozenal:</label>
+                  <input id="zoeDecInput" class="zr-adc-input" type="number" min="0" max="20735" value="144">
+                  <code id="zoeDozReadout" class="zr-adc-out">144_10 = 100_12 (Page A-3 = 12^2)</code>
+                </div>
+                <div class="zr-vowel-row" id="zoeAdcClassRow" role="tablist" aria-label="Select ADC-12 Duodecimal Shorthand Class"></div>
+                <pre class="zr-adc-stamp"><code id="zoeAdcStampOut">[100_12 | Dec 90 (76_12) | Int Z | Sym Z | Wombat ✺]
+Class: Ideas &amp; Brain-Blasts (Page A-2)
+Meaning: New creative sparks, geometric concepts, and brainstorm notes.</code></pre>
               </div>
             </div>
           </article>
@@ -416,8 +458,8 @@
     </div>
   </div>
 
-  <script src="../chrome.js?v=zoe55" defer></script>
-  <script src="../split-system.js?v=zoe55" defer></script>
-  <script src="./zoe-room.js?v=zoe55" defer></script>
+  <script src="../chrome.js?v=zoe56" defer></script>
+  <script src="../split-system.js?v=zoe56" defer></script>
+  <script src="./zoe-room.js?v=zoe56" defer></script>
 </body>
 </html>

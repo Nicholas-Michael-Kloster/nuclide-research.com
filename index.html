@@ -8,9 +8,9 @@
   <meta name="description" content="ABL&forall;TION v3.0 + GEM + Zoe: Super Reverse Engineering Platform and AIARE framework (NIST SP 800-218 SSDF, CISA Secure by Design, MIL-HDBK-115C). One product and one download ($500 one-time Ablation Perpetual), showcased with Zoe Ruth Kloster, plus one Research Gateway to CERN FELIX, Tiny Zoe SIM OS, 94 monographs, 98 master projects, and 57 components.">
   <meta name="theme-color" content="#13050C">
   <link rel="icon" type="image/png" href="./assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="./styles.css?v=zoe55">
-  <link rel="stylesheet" href="./split-system.css?v=zoe55">
-  <link rel="stylesheet" href="./zoe-studio.css?v=zoe55">
+  <link rel="stylesheet" href="./styles.css?v=zoe56">
+  <link rel="stylesheet" href="./split-system.css?v=zoe56">
+  <link rel="stylesheet" href="./zoe-studio.css?v=zoe56">
 </head>
 <body class="zs-home-body" data-theme="nocturnal" data-aura="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -191,22 +191,56 @@
             </div>
           </div>
 
-          <!-- Pane 2: Live Annotated Disassembly, GEM IR & CLI Stage -->
+          <!-- Pane 2: Live Annotated Disassembly, CellGemma CFG Min-Cut SVG & Live Alt+M Module Stage -->
           <div class="zs-bench-pane zs-bench-disasm" aria-live="polite">
             <div class="zs-pane-label-row">
               <h3 id="abBenchTitle">02 / Native CPUs &amp; Encoding DAG</h3>
-              <code id="abBenchIsa" class="zs-chassis-code">ablation gui &lt;binary&gt;</code>
+              <code id="abBenchIsa" class="zs-chassis-code">LoongArch64 &middot; x86-64 &middot; ARM64 &middot; 37+ ISAs</code>
             </div>
             <pre class="zs-bench-cmd"><code id="abBenchCmd">ablation gui firmware.bin</code></pre>
-            <pre class="zs-disasm-trace"><code id="abBenchDisasm"># Left: Ablation Lab | Right: Zoe Stability &amp; Security (Unified Memory)
-Targets: x86-32/64, ARM32/ARM64/Thumb (backward symbolic store slicing),
-LoongArch64 (KASAN/KCOV V2 &amp; sink classifier), RISC-V (RV32/64/HiSilicon),
-MIPS32/nanoMIPS/MIPS64, PowerPC 32/64/VLE/PPC476/AIX XCOFF, PA-RISC 1.0/1.1,
-Alpha AXP, ARC EM/HS, Intel 8051/MCS-51, IBM S/390 &amp; z/OS, SunOS SPARC,
-Xilinx MicroBlaze / Versal PDI-CDO / ZynqMP BOOT.BIN.</code></pre>
+
+            <div id="abBenchViewTabs" class="zs-tab-row zs-bench-view-tabs" role="tablist" aria-label="Ablation stage inspection views">
+              <button type="button" class="zs-tab-btn is-active" role="tab" aria-selected="true" data-ab-view="disasm">Disasm &amp; SSA Lifting</button>
+              <button type="button" class="zs-tab-btn" role="tab" aria-selected="false" data-ab-view="cfg">CellGemma CFG &amp; GEM IR</button>
+              <button type="button" class="zs-tab-btn" role="tab" aria-selected="false" data-ab-view="altm">Alt+M Module &amp; SARIF</button>
+            </div>
+
+            <!-- Subview A: Real Machine Instructions + SSA Lifting -->
+            <div id="abBenchPanelDisasm" class="zs-bench-subpanel">
+              <pre class="zs-disasm-trace"><code id="abBenchDisasm">; LoongArch64 ELF64 :: Encoding DAG + SSA Lifting (Left: Ablation Lab | Right: Zoe Stability)
+0x1200041a0  0280408c   addi.w    $t0, $a0, 0x10      ; SSA: t0_1 = zext32(a0_0 + 16) [32-bit wrap!]
+0x1200041a4  0015018d   slli.d    $t1, $t0, 0x3       ; SSA: bytes_2 = shl64(t0_1, 3)
+0x1200041a8  54001400   bl        0x120004428 &lt;alloc&gt; ; alloc(bytes_2) &lt; a0_0*8 when a0_0 &gt;= 0x7ffffff0
+0x1200041ac  29c02085   st.d      $a1, $a0, 0x8       ; SINK: KASAN/Z3 proves OOB heap write (SAT)
+; Coverage: x86-32/64, ARM32/64/Thumb, LoongArch64, RISC-V, MIPS/nanoMIPS, PPC/VLE, PA-RISC, Alpha, S/390, SPARC, MicroBlaze</code></pre>
+            </div>
+
+            <!-- Subview B: CellGemma CFG Dominator + Edmonds-Karp Min-Cut + GEM Spatial IR SVG -->
+            <div id="abBenchPanelCfg" class="zs-bench-subpanel" hidden>
+              <div class="zs-cfg-well">
+                <svg id="abBenchCfgSvg" class="zs-cfg-svg" viewBox="0 0 540 206" role="img" aria-label="CellGemma Control-Flow Dominator and Edmonds-Karp Min-Cut Spatial IR Diagram"></svg>
+              </div>
+              <p class="zs-cfg-caption" id="abBenchCfgCaption">
+                CellGemma Theorem 18 subtracts CRT/libc boilerplate, computes Cooper-Harvey-Kennedy dominators, and emits deterministic VDI coordinates via <code>gem state &rarr; gem begin &rarr; gem emit</code>.
+              </p>
+            </div>
+
+            <!-- Subview C: Live Alt+M AST-Validated Custom Module & SARIF 2.1.0 -->
+            <div id="abBenchPanelAltm" class="zs-bench-subpanel" hidden>
+              <div class="zs-altm-bar">
+                <code id="abBenchModName" class="zs-chassis-code">ablation module create la64_wrap_guard --register</code>
+                <button type="button" class="zs-btn zs-btn-ruby zs-btn-compact" id="abRunAltmBtn">Run FORGE AST Audit</button>
+              </div>
+              <pre class="zs-disasm-trace zs-altm-trace"><code id="abBenchModCode"></code></pre>
+              <div class="zs-altm-status" id="abBenchModStatus" aria-live="polite"></div>
+            </div>
+
             <div class="zs-bench-verdict-row">
-              <span class="zs-verdict-pill" id="abBenchZ3">BinaryContext + Encoding DAG ISA DSL + Leaf Emulation</span>
-              <a class="zs-inline-nav" href="./ablation/index.html#all-capabilities">All 135 Capabilities &rarr;</a>
+              <span class="zs-verdict-pill" id="abBenchZ3">BinaryContext + Encoding DAG + Z3 SAT Witness</span>
+              <div class="zs-bench-inline-actions">
+                <button type="button" class="zs-btn zs-btn-teal zs-btn-compact" id="abSendToZoeBtn">Ask Zoe About Finding &rarr;</button>
+                <a class="zs-inline-nav" href="./ablation/index.html#all-capabilities">All 135 Capabilities &rarr;</a>
+              </div>
             </div>
           </div>
 
@@ -610,9 +644,9 @@ Xilinx MicroBlaze / Versal PDI-CDO / ZynqMP BOOT.BIN.</code></pre>
     </div>
   </footer>
 
-  <script src="./chrome.js?v=zoe55" defer></script>
-  <script src="./split-system.js?v=zoe55" defer></script>
-  <script src="./app.js?v=zoe55" defer></script>
-  <script src="./zoe-toys.js?v=zoe55" defer></script>
+  <script src="./chrome.js?v=zoe56" defer></script>
+  <script src="./split-system.js?v=zoe56" defer></script>
+  <script src="./app.js?v=zoe56" defer></script>
+  <script src="./zoe-toys.js?v=zoe56" defer></script>
 </body>
 </html>

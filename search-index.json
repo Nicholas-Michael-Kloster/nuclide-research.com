@@ -2,8 +2,35 @@
   "contract": "nuclide.search_index.v10",
   "generated_at": "2026-12-03T20:48:00Z",
   "html_page_count": 22,
-  "entry_count": 182,
+  "entry_count": 185,
   "entries": [
+    {
+      "wing": "left",
+      "title": "Universal OS Installer & GEM Workbench Configurator (Linux, Windows x64, macOS GEM.app)",
+      "sub": "Interactive setup configurator comparing 1. GEM (Ablation + GEM Visual Workbench via gem state -> gem begin -> gem emit) vs 2. CLI Only across Linux GTK3/Cairo, Windows Tcl/Tk, and macOS GEM.app with forall.py SHA-384 verification",
+      "badge": "OS SETUP",
+      "href": "ablation/index.html#universal-setup",
+      "keywords": "ablation universal os installer setup configurator forall.py linux windows macos gem.app cli only headless",
+      "section": "Ablation Platform"
+    },
+    {
+      "wing": "right",
+      "title": "Interactive Artline 2.0 Bezier Rosette & ADC-12 Duodecimal Shorthand Forge",
+      "sub": "Digital Research Artline 2.0 (Aug 1990, pp. A-2/A-3: 143 = EE_12, 144 = 100_12 = 12^2), 35 .AF4 cubic-Bezier fonts, 378 .SYF symbols, 3-to-16 fold radial rosette generator & 4-column Base-12 stamper",
+      "badge": "ARTLINE ADC-12",
+      "href": "zoe/index.html#zoeArtlineAdcToy",
+      "keywords": "artline 2.0 adc-12 duodecimal base-12 dozenal bezier rosette af4 syf wombat zoe room",
+      "section": "Zoe Core"
+    },
+    {
+      "wing": "left",
+      "title": "Cross-ISA, Analog Silicon & HDL Root-Cause Dissection Bench",
+      "sub": "Interactive technical traces for LoongArch64 5-Pass (5,437 APKs, 172 findings), NES Zapper Sharp IR3T07A (15,745.80 Hz NTSC & 40 KB 6502), CERN C166 HVPS & Delayed-K3 HDL defect, Auto-ECU-RE (5,899), and 339 DOS MZ GEM binaries",
+      "badge": "DISSECTION",
+      "href": "nick/index.html#hardware-dissection",
+      "keywords": "loongarch64 5-pass nes zapper ir3t07a 15745 hz cern c166 hvps k3_in_progress auto-ecu-re 5899 dos mz gem 339 nick room",
+      "section": "Ablation Platform"
+    },
     {
       "wing": "left",
       "title": "Ablation Perpetual ($500 One-Time): ABL∀TION v3.0 + GEM + ZOE · allgems",

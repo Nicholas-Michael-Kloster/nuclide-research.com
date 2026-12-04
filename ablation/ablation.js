@@ -751,12 +751,169 @@
     }
   }
 
+  var SETUP_MATRIX = {
+    linux: {
+      gem: {
+        title: "Linux Workstation :: 1. GEM (Ablation + GEM Visual Workbench)",
+        badge: "GTK3 + CAIRO 300-DPI · UMA",
+        cmd:
+          "python3 forall.py --profile gem --verify-sha384\n" +
+          "gem launch --no-agent && gem state\n" +
+          "gem begin && ablation super-re firmware.bin --json && gem emit --scene cfg.gem\n" +
+          "ablation gui firmware.bin   # Left: Ablation Lab | Right: Zoe Stability & Security",
+        checks: [
+          "Unified download: installs Ablation v3.0 + GEM GTK3/Cairo workbench with zero external CDN calls.",
+          "Shared workspace protocol: gem state -> gem begin -> gem emit keeps human and CLI views deterministic.",
+          "Press Alt+M inside GEM Lab to author two-pass FORGE AST-validated custom RE modules live.",
+          "Verify safety spine: ablation doctor && ablation safety --json && ablation tiers."
+        ]
+      },
+      cli: {
+        title: "Linux Server / CI :: 2. CLI Only (Headless & SARIF 2.1.0)",
+        badge: "HEADLESS · SHELL=FALSE · AIR-GAPPED",
+        cmd:
+          "python3 forall.py --profile cli --verify-sha384\n" +
+          "ablation doctor && ablation --accessible --no-color tiers\n" +
+          "ablation headless ./firmware/*.elf --sarif audit.sarif --sbom sbom.cdx.json\n" +
+          "ablation zoe --repl   # offline local ZoeSafetyNet & /module /safety /autonomy",
+        checks: [
+          "Zero display-server dependencies: runs cleanly in air-gapped Linux build containers and fleets.",
+          "Emits deterministic SARIF 2.1.0, CycloneDX SBOMs, YARA signatures, and 96-hex SHA-384 Merkle receipts.",
+          "All 37+ ISA lifters, Z3 PathSolver, and HeadlessEngine Python API included in $500 perpetual license.",
+          "WCAG screen-reader terminal output supported via --accessible --no-color."
+        ]
+      }
+    },
+    windows: {
+      gem: {
+        title: "Windows 10/11 x64 :: 1. GEM (Native Tcl/Tk Visual Workbench)",
+        badge: "WINDOWS X64 · TCL/TK + VDI",
+        cmd:
+          "py -3 forall.py --profile gem --verify-sha384\n" +
+          "gem launch --no-agent && gem state\n" +
+          "ablation gui target_driver.sys   # PE/COFF CFG, SEH, COM/RPC/ETW + ZoeSafetyNet\n" +
+          "ablation module create pe_ioctl_guard --binary target_driver.sys --register",
+        checks: [
+          "Self-contained Windows x64 Tcl/Tk + VDI desktop workbench with Ruby-sprout GEM menu.",
+          "Deep Windows PE/COFF/SEH, C++ vtable, COM/RPC/ETW, and kernel IOCTL taint analysis built in.",
+          "Hostile binary strings isolated inside [UNTRUSTED_BINARY_CONTEXT] with shell=False subprocess policy.",
+          "Keep forever under one $500 perpetual license with zero monthly or annual subscriptions."
+        ]
+      },
+      cli: {
+        title: "Windows 10/11 x64 :: 2. CLI Only (PowerShell & CI Runners)",
+        badge: "POWERSHELL · HEADLESS SARIF",
+        cmd:
+          "py -3 forall.py --profile cli --verify-sha384\n" +
+          "ablation doctor\n" +
+          "ablation headless C:\\samples\\*.sys --sarif windows_drivers.sarif\n" +
+          "ablation safety --prompt \"triage IOCTL 0x222004\" --json",
+        checks: [
+          "Native PowerShell and Windows Server runner execution with zero GUI overhead.",
+          "Batch-audits PE drivers, ECU hex dumps, and firmware archives into SARIF 2.1.0.",
+          "Supports local offline ZoeSafetyNet by default or BYO endpoint behind outbound DLP scrubbing.",
+          "Deterministic SHA-256 BinaryContext cache reloads binaries in under 200 ms."
+        ]
+      }
+    },
+    macos: {
+      gem: {
+        title: "macOS (Apple Silicon & Intel) :: 1. GEM (GEM.app + Ablation)",
+        badge: "MACOS GEM.APP · 300-DPI RETINA",
+        cmd:
+          "python3 forall.py --profile gem --bundle-macos-app --verify-sha384\n" +
+          "open -a GEM --args --no-agent && gem state\n" +
+          "ablation gui app_universal.macho   # ARM64e PAC/BTI + x86_64 + CellGemma\n" +
+          "gem begin && ablation super-re app_universal.macho --json && gem emit",
+        checks: [
+          "Builds and verifies native macOS GEM.app bundle wired directly to the Ablation v3.0 engine.",
+          "Retina vector VDI rendering for CFG dominators, Edmonds-Karp min-cuts, and cross-layer APK/JNI.",
+          "Includes Ruby-diamond-with-sprout menu: a11y Optimization, Zoe Safety Net, and Alt+M Module Builder.",
+          "Single $500 perpetual license covers your workstation fleet with updates included when released."
+        ]
+      },
+      cli: {
+        title: "macOS :: 2. CLI Only (Terminal & Headless Analysis)",
+        badge: "MACOS CLI · ZERO CLOUD EGRESS",
+        cmd:
+          "python3 forall.py --profile cli --verify-sha384\n" +
+          "ablation doctor && ablation tiers\n" +
+          "ablation super-re firmware.bin --json\n" +
+          "ablation headless *.bin --sarif macos_batch.sarif",
+        checks: [
+          "Lightweight command-line installation for macOS terminals and local build agents.",
+          "Full CellGemma Theorem 18 CRT/libc boilerplate subtraction and 16-ISA interprocedural taint.",
+          "Zero telemetry, zero cloud lock-in, and cryptographic SHA-384 Merkle audit trails.",
+          "Seamless upgrade to full GEM visual workbench anytime via forall.py --profile gem."
+        ]
+      }
+    }
+  };
+
+  function initUniversalSetup() {
+    var osWrap = document.getElementById("abSetupOsTabs");
+    var modeWrap = document.getElementById("abSetupModeTabs");
+    var titleEl = document.getElementById("abSetupTitle");
+    var badgeEl = document.getElementById("abSetupRuntimeBadge");
+    var cmdEl = document.getElementById("abSetupCmdOut");
+    var checksEl = document.getElementById("abSetupChecks");
+    if (!osWrap || !modeWrap || !cmdEl) { return; }
+
+    var osBtns = osWrap.querySelectorAll("button[data-setup-os]");
+    var modeBtns = modeWrap.querySelectorAll("button[data-setup-mode]");
+    var activeOs = "linux";
+    var activeMode = "gem";
+
+    function syncSetup() {
+      var osGroup = SETUP_MATRIX[activeOs] || SETUP_MATRIX.linux;
+      var spec = osGroup[activeMode] || osGroup.gem;
+      for (var i = 0; i < osBtns.length; i += 1) {
+        var onOs = osBtns[i].getAttribute("data-setup-os") === activeOs;
+        osBtns[i].classList.toggle("is-active", onOs);
+        osBtns[i].setAttribute("aria-selected", onOs ? "true" : "false");
+      }
+      for (var j = 0; j < modeBtns.length; j += 1) {
+        var onMode = modeBtns[j].getAttribute("data-setup-mode") === activeMode;
+        modeBtns[j].classList.toggle("is-active", onMode);
+        modeBtns[j].setAttribute("aria-selected", onMode ? "true" : "false");
+      }
+      if (titleEl) { titleEl.textContent = spec.title; }
+      if (badgeEl) { badgeEl.textContent = spec.badge; }
+      cmdEl.textContent = spec.cmd;
+      if (checksEl) {
+        checksEl.textContent = "";
+        spec.checks.forEach(function (item) {
+          checksEl.appendChild(el("li", null, item));
+        });
+      }
+    }
+
+    for (var i = 0; i < osBtns.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activeOs = btn.getAttribute("data-setup-os") || "linux";
+          syncSetup();
+        });
+      })(osBtns[i]);
+    }
+    for (var j = 0; j < modeBtns.length; j += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activeMode = btn.getAttribute("data-setup-mode") || "gem";
+          syncSetup();
+        });
+      })(modeBtns[j]);
+    }
+    syncSetup();
+  }
+
   function renderAll() {
     renderDualMode();
     renderIsaMatrix();
     renderGallery();
     renderTiers();
     renderCapabilitiesAndDocs();
+    initUniversalSetup();
   }
 
   function init() {

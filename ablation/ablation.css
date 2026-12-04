@@ -1023,6 +1023,123 @@ body[data-theme="nocturnal"] .ab-compare-table td.is-ablation-col {
   color: var(--ink-soft);
 }
 
+/* Universal OS & GEM Workbench Setup Configurator */
+.ab-setup-box {
+  max-width: 980px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 24px auto 0;
+  padding: 24px 26px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 2px solid var(--gold);
+  box-shadow: var(--shadow-folio);
+}
+
+.ab-setup-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ab-setup-head > div {
+  min-width: 0;
+}
+
+.ab-setup-head h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  color: var(--ink);
+}
+
+.ab-setup-lead {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+  max-width: 78ch;
+}
+
+.ab-setup-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.ab-setup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ab-setup-group .ab-tab-btn {
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+}
+
+.ab-setup-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ruby);
+}
+
+.ab-setup-terminal {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1.5px solid var(--rule);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ab-setup-terminal .ab-doc-code {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ab-setup-term-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ab-setup-term-bar strong {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.ab-setup-checks {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
 /* Hex-Rays KPI Metrics Strip & ZOE Hub Grid */
 .ab-kpi-strip {
   display: grid;
@@ -1097,6 +1214,10 @@ body[data-theme="nocturnal"] .ab-compare-table td.is-ablation-col {
   .ab-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .ab-setup-checks {
+    grid-template-columns: 1fr;
+  }
+  .ab-setup-box,
   .ab-catalog-box,
   .ab-docs-shell,
   .ab-doc-reader,

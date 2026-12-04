@@ -1202,8 +1202,8 @@
           "code": "Binary -> BinaryContext -> SemanticSearcher -> SinkArgClassifier -> TaintTracker -> PathSolver -> BinaryLifter -> SARIF + SHA-384"
         },
         {
-          "heading": "Why Ablation Does Not Depend on Ghidra",
-          "body": "Ghidra's decompiler emits text that shifts across versions and requires a heavyweight JVM runtime that breaks CI pipelines. Ablation operates directly on structured, typed IR (NativeVal register slots tracking ctype, expr, is_ptr, tainted, and uses) so taint analysis runs interprocedurally across the full CFG BEFORE lifting only the functions worth reviewing.",
+          "heading": "Why Ablation Does Not Depend on External JVM Decompilers",
+          "body": "Legacy JVM-based decompilers emit text that shifts across versions and require a heavyweight JVM runtime that breaks CI pipelines. Ablation operates directly on structured, typed IR (NativeVal register slots tracking ctype, expr, is_ptr, tainted, and uses) so taint analysis runs interprocedurally across the full CFG BEFORE lifting only the functions worth reviewing.",
           "code": ""
         },
         {
@@ -2312,8 +2312,8 @@
     },
     {
       "slug": "c2-exfiltration-indicators",
-      "title": "C2 / Exfiltration Indicators",
-      "summary": "Probe a live host for active command-and-control channel signatures: Cobalt Strike default beacon responses, Meterpreter HTTP stager behavior, Empire and Metasploit default listener ports, and ransomware initial-access precursors exposed RDP, OWA, Network Appliance VPN, Pulse VPN: using raw socket connections with no external tool dependencies."
+      "title": "Defensive C2 & Exfiltration Telemetry Indicators",
+      "summary": "Audit static captures and authorized defensive telemetry for known command-and-control beacon fingerprints, anomalous HTTP staging headers, non-standard listener port profiles, and exposed remote-management precursors using pure-stdlib parsers with zero external tool dependencies."
     },
     {
       "slug": "caen-ascii-hex",

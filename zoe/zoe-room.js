@@ -533,6 +533,150 @@
     }
   }
 
+  var ADC12_CLASSES = [
+    { code: "000", dec: 118, doz: "9X", intl: "v", sym: "\u03D6", wom: "\u2756", page: "A-2", name: "Core & Architecture", use: "System rules, GEM/Artline VDI structure, meta-schema.", color: "#AC82FF", hz: 523.25 },
+    { code: "100", dec: 90, doz: "76", intl: "Z", sym: "Z", wom: "\u273A", page: "A-2", name: "Ideas & Brain-Blasts", use: "New creative sparks, geometric concepts, brainstorm prompts.", color: "#F8CC30", hz: 587.33 },
+    { code: "300", dec: 83, doz: "6E", intl: "S", sym: "\u03A3", wom: "\u2736", page: "A-2", name: "Science, Math & Proof", use: "Kloster A_tau(p), SymPy/Z3 formal proofs, computational models.", color: "#4F8EF7", hz: 659.25 },
+    { code: "400", dec: 46, doz: "3X", intl: ".", sym: ".", wom: "\u270E", page: "A-2", name: "Art, Visuals & Decks", use: "Artline .AF4/.SYF vectors, plates, rosettes, fine-press layouts.", color: "#FF85B3", hz: 739.99 },
+    { code: "500", dec: 108, doz: "90", intl: "l", sym: "\u03BB", wom: "\u25CF", page: "A-2", name: "Code & Clean-Room Build", use: "Clean-room C/Python synthesis, Ablation lifters, deterministic builds.", color: "#5CE1E6", hz: 783.99 },
+    { code: "600", dec: 101, doz: "85", intl: "e", sym: "\u03B5", wom: "\u2744", page: "A-2", name: "Verify, Test & Freeze", use: "Pytest gates, SHA-384 Merkle seals, verified ground truth.", color: "#6CB4FF", hz: 880.00 },
+    { code: "X00", dec: 53, doz: "45", intl: "5", sym: "5", wom: "\u2715", page: "A-2", name: "Guards, Stops & Cuts", use: "Fail-closed ZoeSafetyNet boundary, non-clinical guardrails.", color: "#FB7185", hz: 493.88 },
+    { code: "E00", dec: 44, doz: "38", intl: ",", sym: ",", wom: "\u270C", page: "A-2", name: "Play, Physics & Freeform", use: "Chladni sand-plates, Atari ST grooves, zero-pressure curiosity.", color: "#52E5A8", hz: 987.77 }
+  ];
+
+  function toDozenal(num) {
+    var n = Math.max(0, Math.min(20735, Math.floor(Number(num) || 0)));
+    if (n === 0) { return "0"; }
+    var digits = "0123456789XE";
+    var out = "";
+    while (n > 0) {
+      out = digits.charAt(n % 12) + out;
+      n = Math.floor(n / 12);
+    }
+    return out;
+  }
+
+  function svgArtEl(tag, attrs, text) {
+    var node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        node.setAttribute(k, String(attrs[k]));
+      });
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  function initArtlineAdcToy() {
+    var svg = document.getElementById("zoeArtlineSvg");
+    var foldRange = document.getElementById("zoeFoldRange");
+    var foldVal = document.getElementById("zoeFoldVal");
+    var curveRange = document.getElementById("zoeCurveRange");
+    var curveVal = document.getElementById("zoeCurveVal");
+    var decIn = document.getElementById("zoeDecInput");
+    var dozOut = document.getElementById("zoeDozReadout");
+    var classRow = document.getElementById("zoeAdcClassRow");
+    var stampOut = document.getElementById("zoeAdcStampOut");
+    if (!svg || !classRow) { return; }
+
+    var activeCls = ADC12_CLASSES[1];
+    var classBtns = [];
+
+    function drawRosette() {
+      var folds = foldRange ? Math.max(3, Math.min(16, parseInt(foldRange.value, 10) || 12)) : 12;
+      var flare = curveRange ? Math.max(20, Math.min(95, parseInt(curveRange.value, 10) || 64)) : 64;
+      if (foldVal) { foldVal.textContent = folds + "-fold"; }
+      if (curveVal) { curveVal.textContent = flare + "%"; }
+
+      while (svg.firstChild) { svg.removeChild(svg.firstChild); }
+      var cx = 130;
+      var cy = 130;
+      svg.appendChild(svgArtEl("rect", { x: 0, y: 0, width: 260, height: 260, rx: 8, fill: "#09060C" }));
+      svg.appendChild(svgArtEl("circle", { cx: cx, cy: cy, r: 108, fill: "none", stroke: "rgba(255,255,255,0.08)", "stroke-width": "1" }));
+      svg.appendChild(svgArtEl("circle", { cx: cx, cy: cy, r: 68, fill: "none", stroke: "rgba(255,255,255,0.06)", "stroke-width": "1", "stroke-dasharray": "3 3" }));
+
+      var outerR = 102;
+      var ctrlR = 26 + (flare * 0.86);
+      var spread = (Math.PI / folds) * (0.45 + flare / 115);
+
+      for (var i = 0; i < folds; i += 1) {
+        var a = (i * 2 * Math.PI) / folds - Math.PI / 2;
+        var tipX = (cx + outerR * Math.cos(a)).toFixed(2);
+        var tipY = (cy + outerR * Math.sin(a)).toFixed(2);
+        var c1X = (cx + ctrlR * Math.cos(a - spread)).toFixed(2);
+        var c1Y = (cy + ctrlR * Math.sin(a - spread)).toFixed(2);
+        var c2X = (cx + ctrlR * Math.cos(a + spread)).toFixed(2);
+        var c2Y = (cy + ctrlR * Math.sin(a + spread)).toFixed(2);
+        var d = "M " + cx + " " + cy + " C " + c1X + " " + c1Y + ", " + tipX + " " + tipY + ", " + tipX + " " + tipY +
+                " C " + tipX + " " + tipY + ", " + c2X + " " + c2Y + ", " + cx + " " + cy + " Z";
+        svg.appendChild(svgArtEl("path", {
+          d: d,
+          fill: activeCls.color,
+          "fill-opacity": "0.14",
+          stroke: activeCls.color,
+          "stroke-width": "1.5"
+        }));
+      }
+
+      svg.appendChild(svgArtEl("circle", { cx: cx, cy: cy, r: 22, fill: "#140B18", stroke: activeCls.color, "stroke-width": "1.8" }));
+      svg.appendChild(svgArtEl("text", {
+        x: cx, y: cy + 5, "text-anchor": "middle", fill: "#FAF5F8", "font-family": "monospace", "font-size": "13", "font-weight": "700"
+      }, activeCls.code));
+    }
+
+    function updateDozenalReadout() {
+      if (!decIn || !dozOut) { return; }
+      var raw = Math.max(0, Math.min(20735, Math.floor(Number(decIn.value) || 0)));
+      var doz = toDozenal(raw);
+      var note = raw === 143 ? " (Page A-2 end)" : (raw === 144 ? " (Page A-3 = 12^2)" : (raw === 1728 ? " (12^3 gross-dozen)" : ""));
+      dozOut.textContent = raw + "_10 = " + doz + "_12" + note;
+    }
+
+    function selectAdcClass(cls, shouldChime) {
+      activeCls = cls;
+      for (var i = 0; i < classBtns.length; i += 1) {
+        var on = classBtns[i].getAttribute("data-adc-code") === cls.code;
+        classBtns[i].classList.toggle("is-active", on);
+        classBtns[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      if (stampOut) {
+        stampOut.textContent =
+          "[" + cls.code + "_12 | Dec " + cls.dec + " (" + cls.doz + "_12) | Int " + cls.intl + " | Sym " + cls.sym + " | Wombat " + cls.wom + "]\n" +
+          "Class: " + cls.name + " (Artline Guide p. " + cls.page + ")\n" +
+          "Meaning: " + cls.use;
+      }
+      drawRosette();
+      if (shouldChime) {
+        chime(cls.hz, 0, 0.55, "triangle", 0.055);
+      }
+    }
+
+    ADC12_CLASSES.forEach(function (cls) {
+      var on = cls.code === activeCls.code;
+      var btn = el("button", {
+        type: "button",
+        className: "zr-chip" + (on ? " is-active" : ""),
+        role: "tab",
+        "aria-selected": on ? "true" : "false",
+        "data-adc-code": cls.code
+      }, cls.code + " " + cls.wom);
+      btn.addEventListener("click", function () {
+        selectAdcClass(cls, true);
+      });
+      classBtns.push(btn);
+      classRow.appendChild(btn);
+    });
+
+    if (foldRange) { foldRange.addEventListener("input", drawRosette); }
+    if (curveRange) { curveRange.addEventListener("input", drawRosette); }
+    if (decIn) { decIn.addEventListener("input", updateDozenalReadout); }
+
+    updateDozenalReadout();
+    selectAdcClass(activeCls, false);
+  }
+
   function boot() {
     // 1. Mood Lamp Mixer (synced with global ZoeTheme & zoe-theme-change)
     var moodBar = document.getElementById("roomMoodBar");
@@ -593,6 +737,7 @@
     // 2. Zoe's Creative Intelligence Portfolio & Audio Toy
     initPortfolio();
     initPortfolioAudioToy();
+    initArtlineAdcToy();
 
     // 3. Midnight Drafting Desk Curiosities
     var shelf = document.getElementById("deskShelf");

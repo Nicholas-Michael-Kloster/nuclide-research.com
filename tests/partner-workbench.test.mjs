@@ -257,7 +257,7 @@ test("all 22 HTML pages coordinate onto the unified navigation system with zero 
   );
 });
 
-test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTML pages enforce ?v=zoe55 (keeping 6 SRI tags bare)", () => {
+test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTML pages enforce ?v=zoe56 (keeping 6 SRI tags bare)", () => {
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const h1Match = homeHtml.match(/<h1\b[\s\S]*?<\/h1>/i);
   assert.ok(h1Match, "index.html must contain an <h1>");
@@ -285,7 +285,7 @@ test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTM
   let sriAssetTagCount = 0;
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
-    assert.equal(/\?v=zoe54\b/i.test(html), false, `${rel} still contains stale ?v=zoe54 asset query string`);
+    assert.equal(/\?v=zoe55\b/i.test(html), false, `${rel} still contains stale ?v=zoe55 asset query string`);
 
     const assetTags = html.match(/<(?:link\b[^>]*rel=["']stylesheet["']|script\b[^>]*\bsrc=)[^>]*>/gi) || [];
     assert.ok(assetTags.length > 0, `${rel} must reference stylesheet/script assets`);
@@ -297,7 +297,7 @@ test("index.html hero centers Ablation alongside Zoe Ruth Kloster and all 22 HTM
         assert.equal(url.includes("?v="), false, `SRI-pinned tag in ${rel} must remain bare without ?v=: ${url}`);
         sriAssetTagCount += 1;
       } else {
-        assert.ok(url.includes("?v=zoe55"), `${rel} non-SRI asset tag must use ?v=zoe55: ${url}`);
+        assert.ok(url.includes("?v=zoe56"), `${rel} non-SRI asset tag must use ?v=zoe56: ${url}`);
       }
     }
   }

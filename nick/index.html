@@ -10,9 +10,9 @@
   <link rel="canonical" href="https://nuclide-research.com/nick/">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
   <link rel="alternate icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../styles.css?v=zoe55">
-  <link rel="stylesheet" href="../split-system.css?v=zoe55">
-  <link rel="stylesheet" href="nick-room.css?v=zoe55">
+  <link rel="stylesheet" href="../styles.css?v=zoe56">
+  <link rel="stylesheet" href="../split-system.css?v=zoe56">
+  <link rel="stylesheet" href="nick-room.css?v=zoe56">
 </head>
 <body class="nr-body" data-theme="nocturnal" data-room-mood="ocean">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -110,7 +110,22 @@
       </div>
     </section>
 
-    <section class="nr-section nr-section-alt" id="workstation-cad" aria-labelledby="cadPilotHeading">
+    <section class="nr-section nr-section-alt" id="hardware-dissection" aria-labelledby="dissectHeading">
+      <div class="nr-shell">
+        <header class="nr-head">
+          <span class="nr-kicker">Deep Reverse-Engineering Dissections</span>
+          <h2 id="dissectHeading">Cross-ISA, Analog Silicon &amp; HDL Root-Cause Bench</h2>
+          <p class="nr-lead">Select any standalone hardware, firmware, or compiler campaign below to inspect the exact instruction-level trace, silicon physics, and root-cause proof.</p>
+        </header>
+
+        <div class="nr-cli-layout nr-dissect-layout">
+          <div class="nr-cli-list" id="nickDissectList" role="tablist" aria-label="Select reverse-engineering dissection target"></div>
+          <article class="nr-cli-reader nr-dissect-reader" id="nickDissectReader" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="nr-section" id="workstation-cad" aria-labelledby="cadPilotHeading">
       <div class="nr-shell">
         <header class="nr-head">
           <span class="nr-kicker">Hardware &amp; Loopback Pilot Bench</span>
@@ -281,8 +296,8 @@
     </div>
   </footer>
 
-  <script defer src="../chrome.js?v=zoe55"></script>
-  <script defer src="../split-system.js?v=zoe55"></script>
-  <script defer src="nick-room.js?v=zoe55"></script>
+  <script defer src="../chrome.js?v=zoe56"></script>
+  <script defer src="../split-system.js?v=zoe56"></script>
+  <script defer src="nick-room.js?v=zoe56"></script>
 </body>
 </html>

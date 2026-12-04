@@ -764,6 +764,30 @@ body.nr-body[data-theme="vellum"] .nr-hero {
   overflow-x: auto;
 }
 
+.nr-dissect-reader .nr-cli-cmd {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.nr-dissect-meta {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nr-dissect-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--nr-rule-hover);
+  background: var(--nr-panel);
+  font-family: var(--nr-mono);
+  font-size: 0.75rem;
+  color: var(--nr-ink);
+}
+
 .nr-ops-grid,
 .nr-model-grid {
   display: grid;

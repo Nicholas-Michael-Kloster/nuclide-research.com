@@ -735,6 +735,79 @@ body[data-theme="vellum"] .zs-preset-btn.is-active {
   min-height: 170px;
 }
 
+.zs-bench-view-tabs {
+  gap: 6px;
+}
+
+.zs-bench-subpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zs-bench-subpanel[hidden] {
+  display: none;
+}
+
+.zs-cfg-well {
+  border-radius: 4px;
+  border: 1px solid var(--zs-rule-strong);
+  background: #08060B;
+  padding: 8px 10px;
+  overflow: hidden;
+}
+
+.zs-cfg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 168px;
+}
+
+.zs-cfg-caption {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--zs-ink-soft);
+}
+
+.zs-altm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.zs-altm-trace {
+  min-height: 146px;
+  color: #F4EDF2;
+}
+
+.zs-altm-status {
+  padding: 8px 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(20, 184, 166, 0.38);
+  background: rgba(20, 184, 166, 0.09);
+  color: var(--zs-teal-text);
+  font-family: var(--zs-mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.zs-bench-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.zs-btn-compact {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
 .zs-bench-verdict-row,
 .zs-bench-links-row {
   display: flex;
