@@ -667,5 +667,24 @@
     "security_upgrades": 5,
     "ip_lock": "Option A IP Lock ($1,999 to $45,000/yr, zero raw CAD/binary/formula exports)",
     "buy_path": "buy/index.html?track=autonomy"
+  },
+  "research_universe": {
+    "contract": "nuclide-research-universe/v1",
+    "route": "research-universe/index.html",
+    "title": "Zoe Research Universe & Complete Papers Archive",
+    "paper_count": 24,
+    "domains_count": 8,
+    "sisters_count": 9,
+    "ip_lock": "Option A IP Lock ($1,999 to $45,000/yr, zero raw CAD/STL/formula/Drive leaks)",
+    "buy_path": "buy/index.html?track=autonomy"
+  },
+  "aza_studio_v3": {
+    "contract": "nuclide-aza-studio/v3",
+    "route": "aza-studio-v3/index.html",
+    "title": "Zoe AZA Unified Studio v3.0 Workbench",
+    "cockpit_tabs": 7,
+    "constitutional_checks": 8,
+    "ip_lock": "100% Secret-Sauce IP Lock (zero equations, solvers, weights, or exponential scorers)",
+    "buy_path": "buy/index.html?track=autonomy"
   }
 }

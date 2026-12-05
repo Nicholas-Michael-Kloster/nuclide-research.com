@@ -164,6 +164,22 @@
       keywords: "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock"
     },
     {
+      slug: "research-universe",
+      title: "Zoe Research Universe & Complete Papers Archive",
+      sub: "24 monographs, 8 domains, Answer/Ask/Abstain explorer, 9 Sisters Honeycomb, Option A hardware summaries & 10-Article Constitution",
+      badge: "RESEARCH UNIVERSE",
+      href: "research-universe/index.html",
+      keywords: "research universe papers archive 24 monographs 8 domains 9 sisters honeycomb answer ask abstain option a ip lock constitution"
+    },
+    {
+      slug: "aza-studio-v3",
+      title: "Zoe AZA Unified Studio v3.0 Workbench",
+      sub: "7-tab Creative & Embodied studio: Poetic Atelier, 8x8 Draughts, GAM-1/AM-1 lockstep, GEM Spatial IR, PTY shell & 8-check gauntlet",
+      badge: "AZA STUDIO V3",
+      href: "aza-studio-v3/index.html",
+      keywords: "aza studio v3 unified workbench 7 tabs poetic atelier draughts arena gam-1 am-1 lockstep gem spatial ir pty shell selftest gauntlet"
+    },
+    {
       slug: "values",
       title: "Values (No Deception) & Constitution",
       sub: "10 Constitutional Articles, Epistemic Firewall & 7 non-negotiable invariants",
@@ -288,6 +304,22 @@
       badge: "21-ROUTE IA",
       href: "unified-architecture/index.html",
       keywords: "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock"
+    },
+    {
+      slug: "research-universe",
+      title: "Zoe Research Universe & Complete Papers Archive",
+      sub: "24 monographs, 8 domains, Answer/Ask/Abstain explorer, 9 Sisters Honeycomb, Option A hardware summaries & 10-Article Constitution",
+      badge: "RESEARCH UNIVERSE",
+      href: "research-universe/index.html",
+      keywords: "research universe papers archive 24 monographs 8 domains 9 sisters honeycomb answer ask abstain option a ip lock constitution"
+    },
+    {
+      slug: "aza-studio-v3",
+      title: "Zoe AZA Unified Studio v3.0 Workbench",
+      sub: "7-tab Creative & Embodied studio: Poetic Atelier, 8x8 Draughts, GAM-1/AM-1 lockstep, GEM Spatial IR, PTY shell & 8-check gauntlet",
+      badge: "AZA STUDIO V3",
+      href: "aza-studio-v3/index.html",
+      keywords: "aza studio v3 unified workbench 7 tabs poetic atelier draughts arena gam-1 am-1 lockstep gem spatial ir pty shell selftest gauntlet"
     }
   ];
   var searchIndexLoaded = false;
@@ -329,7 +361,9 @@
       "gem1986",
       "blueprint",
       "zoe-identity",
-      "unified-architecture"
+      "unified-architecture",
+      "research-universe",
+      "aza-studio-v3"
     ];
     for (var j = 0; j < autonomyShowcaseSlugs.length; j += 1) {
       if (path.indexOf("/" + autonomyShowcaseSlugs[j] + "/") !== -1) {
@@ -628,7 +662,7 @@
 
     function isZoeOrValuesHref(href) {
       var clean = cleanRouteHref(href);
-      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack|am1-vessel|autonomy64|universal-kernel|gem1986|blueprint|zoe-identity|unified-architecture)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
+      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack|am1-vessel|autonomy64|universal-kernel|gem1986|blueprint|zoe-identity|unified-architecture|research-universe|aza-studio-v3)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
     }
 
     function renderDirectory(filterText) {

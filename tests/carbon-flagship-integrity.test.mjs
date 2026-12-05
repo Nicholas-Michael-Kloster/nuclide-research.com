@@ -12,6 +12,7 @@ const EXPECTED_PAGES = [
   "am1-vessel/index.html",
   "autonomy-lab/index.html",
   "autonomy64/index.html",
+  "aza-studio-v3/index.html",
   "blueprint/index.html",
   "buy/index.html",
   "edge-stack/index.html",
@@ -19,6 +20,7 @@ const EXPECTED_PAGES = [
   "gem1986/index.html",
   "index.html",
   "poetic-resonance/index.html",
+  "research-universe/index.html",
   "slides/index.html",
   "tomography-arena/index.html",
   "unified-architecture/index.html",
@@ -47,7 +49,9 @@ const WAVE3_SHOWCASE_PAGES = [
 const ALL_SHOWCASE_PAGES = [
   ...WAVE2_SHOWCASE_PAGES,
   ...WAVE3_SHOWCASE_PAGES,
-  "unified-architecture/index.html"
+  "unified-architecture/index.html",
+  "research-universe/index.html",
+  "aza-studio-v3/index.html"
 ];
 
 const TECH_SHOWCASE_PAGES = new Set([
@@ -147,9 +151,9 @@ function walkRepoSourceFiles(dir, out = []) {
   return out;
 }
 
-test("repository contains strictly the 18 active HTML pages and all 19 off-scope directories and legacy/IP-locked files remain absent", () => {
+test("repository contains strictly the 20 active HTML pages and all 19 off-scope directories and legacy/IP-locked files remain absent", () => {
   const pages = collectHtmlPages();
-  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 18 active HTML pages, found: ${pages.join(", ")}`);
+  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 20 active HTML pages, found: ${pages.join(", ")}`);
 
   for (const dir of DELETED_DIRS) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, dir)), false, `Deleted directory still exists: ${dir}/`);
@@ -260,7 +264,7 @@ test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced 
   }
 });
 
-test("all 18 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
+test("all 20 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
   const pageIds = new Map();
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -331,7 +335,7 @@ test("all 18 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
   }
 });
 
-test("all 18 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
+test("all 20 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.ok(
@@ -399,14 +403,14 @@ test("zero personal names, zero third-party model/company names in Zoe & product
     "zoe/", "slides/", "autonomy-lab/",
     "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
     "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/",
-    "unified-architecture/",
+    "unified-architecture/", "research-universe/", "aza-studio-v3/",
     "ablation/", "buy/", "values/"
   ];
   const vendorProtectedFiles = new Set(["index.html", "zoe-toys.js", "app.js", "split-system.js", "sisters-data.json"]);
   const wave2Prefixes = [
     "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
     "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/",
-    "unified-architecture/"
+    "unified-architecture/", "research-universe/", "aza-studio-v3/"
   ];
 
   for (const full of sourceFiles) {
@@ -550,7 +554,9 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "./gem1986/index.html",
     "./blueprint/index.html",
     "./zoe-identity/index.html",
-    "./unified-architecture/index.html"
+    "./unified-architecture/index.html",
+    "./research-universe/index.html",
+    "./aza-studio-v3/index.html"
   ]) {
     assert.ok(home.includes(routeHref), `index.html must link to ${routeHref}`);
   }
@@ -569,7 +575,9 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "../gem1986/index.html",
     "../blueprint/index.html",
     "../zoe-identity/index.html",
-    "../unified-architecture/index.html"
+    "../unified-architecture/index.html",
+    "../research-universe/index.html",
+    "../aza-studio-v3/index.html"
   ]) {
     assert.ok(zoeHtml.includes(relHref), `zoe/index.html must link to ${relHref}`);
   }
@@ -587,7 +595,9 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "../gem1986/index.html",
     "../blueprint/index.html",
     "../zoe-identity/index.html",
-    "../unified-architecture/index.html"
+    "../unified-architecture/index.html",
+    "../research-universe/index.html",
+    "../aza-studio-v3/index.html"
   ]) {
     assert.ok(autonomyHtml.includes(relHref), `autonomy-lab/index.html must link to ${relHref}`);
   }
@@ -671,6 +681,21 @@ test("autonomy-lab/data.json == autonomy-lab/app.js FALLBACK_DATA parity and sis
   assert.equal(ua.route, "unified-architecture/index.html");
   assert.equal(ua.buy_path, "buy/index.html?track=autonomy");
 
+  const ru = sistersData.research_universe || {};
+  assert.equal(ru.contract, "nuclide-research-universe/v1");
+  assert.equal(ru.route, "research-universe/index.html");
+  assert.equal(ru.paper_count, 24);
+  assert.equal(ru.domains_count, 8);
+  assert.equal(ru.sisters_count, 9);
+  assert.equal(ru.buy_path, "buy/index.html?track=autonomy");
+
+  const aza = sistersData.aza_studio_v3 || {};
+  assert.equal(aza.contract, "nuclide-aza-studio/v3");
+  assert.equal(aza.route, "aza-studio-v3/index.html");
+  assert.equal(aza.cockpit_tabs, 7);
+  assert.equal(aza.constitutional_checks, 8);
+  assert.equal(aza.buy_path, "buy/index.html?track=autonomy");
+
   const uaDataRaw = fs.readFileSync(path.join(REPO_ROOT, "unified-architecture", "data.json"), "utf8");
   const uaAppRaw = fs.readFileSync(path.join(REPO_ROOT, "unified-architecture", "app.js"), "utf8");
   const uaData = JSON.parse(uaDataRaw);
@@ -684,5 +709,5 @@ test("autonomy-lab/data.json == autonomy-lab/app.js FALLBACK_DATA parity and sis
 
   const integrityManifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(integrityManifest.security_audit.passed, true, "integrity.json security_audit.passed must be true");
-  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 18, "integrity.json must report 18 CSP-checked pages");
+  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 20, "integrity.json must report 20 CSP-checked pages");
 });

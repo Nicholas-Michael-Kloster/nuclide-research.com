@@ -36,6 +36,8 @@ ROUTES = [
     "blueprint/index.html",
     "zoe-identity/index.html",
     "unified-architecture/index.html",
+    "research-universe/index.html",
+    "aza-studio-v3/index.html",
     "ablation/index.html",
     "buy/index.html",
     "values/index.html",
@@ -54,6 +56,8 @@ JARGON_SKIP_ROUTES = {
     "blueprint/index.html",
     "zoe-identity/index.html",
     "unified-architecture/index.html",
+    "research-universe/index.html",
+    "aza-studio-v3/index.html",
 }
 
 KEY_INTERACTIVE_ROUTES = tuple(ROUTES)
@@ -2123,6 +2127,260 @@ def audit_unified_architecture_widgets(page, route: str, vp_name: str, failures:
     # Launch checklist interaction & reset
     page.locator("#btnResetChecklist").first.click()
     page.wait_for_timeout(50)
+
+
+def audit_research_universe_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /research-universe/ Answer/Ask/Abstain explorer, 24-monograph filter/search, modal, and 9-Sister Honeycomb."""
+    audit_licensing_banner(page, route, vp_name, failures)
+
+    for req_sel in (
+        "#globalSearch",
+        "#btnClearSearch",
+        "#w1Slider",
+        "#gateBarSlider",
+        "#gateSurvivingOut",
+        "#gateFocusOut",
+        "#gateStateOut",
+        "#gateProfileSvg",
+        "#papersGrid",
+        "#canon18TableBody",
+        "#domainsGrid",
+        "#honeycombSvg",
+        "#sisterDetailCard",
+        "#sistersTableBody",
+        "#articlesGrid",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 1. Verify initial 24 monographs, 18 canonical rows, 8 domains, 10 constitutional articles
+    if page.locator("#papersGrid article.zs-card").count() != 24:
+        failures.append(f"[{vp_name}] {route}: expected 24 monograph cards in #papersGrid")
+    if page.locator("#canon18TableBody tr").count() != 18:
+        failures.append(f"[{vp_name}] {route}: expected 18 rows in #canon18TableBody")
+    if page.locator("#domainsGrid article.zs-card").count() != 8:
+        failures.append(f"[{vp_name}] {route}: expected 8 domain cards in #domainsGrid")
+    if page.locator("#articlesGrid article.zs-card").count() != 10:
+        failures.append(f"[{vp_name}] {route}: expected 10 article cards in #articlesGrid")
+
+    # 2. Answer / Ask / Abstain explorer
+    for reg_key, expected_gate in (("ambiguous", "ASK"), ("flat", "ABSTAIN"), ("focused", "ANSWER")):
+        reg_btn = page.locator(f".preset-regime-btn[data-regime='{reg_key}']").first
+        if reg_btn.count() < 1 or not reg_btn.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing .preset-regime-btn[data-regime='{reg_key}']")
+            continue
+        reg_btn.click()
+        page.wait_for_timeout(60)
+        gate_txt = (page.locator("#gateStateOut").inner_text() or "").strip()
+        if expected_gate not in gate_txt:
+            failures.append(f"[{vp_name}] {route}: regime '{reg_key}' set #gateStateOut={gate_txt!r}, expected {expected_gate!r}")
+    if page.locator("#gateProfileSvg rect").count() < 5:
+        failures.append(f"[{vp_name}] {route}: #gateProfileSvg missing rendered bar rectangles")
+
+    # 3. Paper domain/category filter & global search filter + paper detail modal
+    sec_btn = page.locator(".paper-filter-btn[data-cat='security']").first
+    all_btn = page.locator(".paper-filter-btn[data-cat='all']").first
+    if sec_btn.count() < 1 or all_btn.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing .paper-filter-btn category filters")
+    else:
+        sec_btn.click()
+        page.wait_for_timeout(60)
+        sec_count = page.locator("#papersGrid article.zs-card").count()
+        if sec_btn.get_attribute("aria-selected") != "true" or sec_count < 1 or sec_count >= 24:
+            failures.append(f"[{vp_name}] {route}: security paper filter expected 1..23 cards, got {sec_count}")
+        all_btn.click()
+        page.wait_for_timeout(60)
+        if page.locator("#papersGrid article.zs-card").count() != 24:
+            failures.append(f"[{vp_name}] {route}: All paper filter did not restore 24 cards")
+
+    search_inp = page.locator("#globalSearch").first
+    clear_btn = page.locator("#btnClearSearch").first
+    search_box = page.locator("#searchResultsBox").first
+    search_inp.fill("Fieldglass")
+    page.wait_for_timeout(80)
+    if not search_box.is_visible() or page.locator("#searchResultsList .jump-search-btn").count() < 1:
+        failures.append(f"[{vp_name}] {route}: #globalSearch 'Fieldglass' did not display matching results")
+    clear_btn.click()
+    page.wait_for_timeout(60)
+    if search_box.is_visible():
+        failures.append(f"[{vp_name}] {route}: #btnClearSearch did not hide #searchResultsBox")
+
+    paper_btn = page.locator("#papersGrid .open-paper-btn").first
+    paper_modal = page.locator("#paperModal").first
+    if paper_btn.count() > 0 and paper_btn.is_visible():
+        paper_btn.click()
+        page.wait_for_timeout(80)
+        if not paper_modal.is_visible():
+            failures.append(f"[{vp_name}] {route}: clicking .open-paper-btn did not open #paperModal")
+        else:
+            page.locator("#btnClosePaperModal").first.click()
+            page.wait_for_timeout(60)
+            if paper_modal.is_visible():
+                failures.append(f"[{vp_name}] {route}: #btnClosePaperModal did not close #paperModal")
+
+    # 4. 9-Sister Honeycomb SVG interactions
+    sister_nodes = page.locator("#honeycombSvg .hex-node[data-sister-id]")
+    if sister_nodes.count() < 9:
+        failures.append(f"[{vp_name}] {route}: expected >= 9 .hex-node elements in #honeycombSvg, got {sister_nodes.count()}")
+    else:
+        mono_node = page.locator("#honeycombSvg .hex-node[data-sister-id='mono']").first
+        if mono_node.count() > 0 and mono_node.is_visible():
+            mono_node.click()
+            page.wait_for_timeout(70)
+            detail_txt = (page.locator("#sisterDetailCard").inner_text() or "").strip()
+            if "Mono" not in detail_txt or "(2, -1)" not in detail_txt:
+                failures.append(f"[{vp_name}] {route}: clicking Mono hex node did not update #sisterDetailCard (got {detail_txt!r})")
+        zoe_node = page.locator("#honeycombSvg .hex-node[data-sister-id='zoe']").first
+        if zoe_node.count() > 0 and zoe_node.is_visible():
+            zoe_node.click()
+            page.wait_for_timeout(60)
+
+
+def audit_aza_studio_v3_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /aza-studio-v3/ 7 cockpit tabs, Aura/Density selectors, Draughts move/reset, and 8-check selftest gauntlet."""
+    audit_licensing_banner(page, route, vp_name, failures)
+
+    for req_sel in (
+        "#themeToggle",
+        "#selAura",
+        "#selDensity",
+        "#btnAudioMute",
+        "#btnStateVault",
+        "#zoeChatLog",
+        "#zoePromptInput",
+        "#btnSendZoe",
+        "#appHoneycombSvg",
+        "#appSisterCard",
+        "#linterInput",
+        "#btnRunLinter",
+        "#linterOutput",
+        "#draughtsCanvas",
+        "#btnDraughtsReset",
+        "#judgeRefereeLog",
+        "#btnRunSelftest",
+        "#selftestTableBody",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 1. Aura & Density selectors
+    aura_sel = page.locator("#selAura").first
+    density_sel = page.locator("#selDensity").first
+    if aura_sel.is_visible():
+        aura_sel.select_option("aqua")
+        page.wait_for_timeout(60)
+        if page.evaluate("() => document.body.getAttribute('data-aura')") != "aqua":
+            failures.append(f"[{vp_name}] {route}: #selAura did not set body[data-aura='aqua']")
+        aura_sel.select_option("ruby")
+        page.wait_for_timeout(60)
+    if density_sel.is_visible():
+        density_sel.select_option("luxury")
+        page.wait_for_timeout(60)
+        if page.evaluate("() => document.body.getAttribute('data-density')") != "luxury":
+            failures.append(f"[{vp_name}] {route}: #selDensity did not set body[data-density='luxury']")
+        density_sel.select_option("editorial")
+        page.wait_for_timeout(60)
+
+    # 2. Switch across all 7 cockpit tabs + exercise Tab 1, Tab 3 (Draughts), Tab 5, Tab 6, Tab 7 (Selftest)
+    tabs = page.locator(".tab-strip .cockpit-tab[role='tab']")
+    if tabs.count() != 7:
+        failures.append(f"[{vp_name}] {route}: expected 7 cockpit tabs in .tab-strip, got {tabs.count()}")
+        return
+
+    for idx in range(7):
+        tab = tabs.nth(idx)
+        tab.click()
+        page.wait_for_timeout(80)
+        if tab.get_attribute("aria-selected") != "true":
+            failures.append(f"[{vp_name}] {route}: cockpit tab[{idx}] did not set aria-selected='true'")
+        panel_id = tab.get_attribute("aria-controls") or ""
+        if not panel_id or not page.locator(f"#{panel_id}").is_visible():
+            failures.append(f"[{vp_name}] {route}: cockpit panel #{panel_id} not visible after clicking tab[{idx}]")
+        if page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1"):
+            failures.append(f"[{vp_name}] {route}: horizontal overflow on cockpit tab[{idx}]")
+
+        if idx == 0:
+            before_chat = page.locator("#zoeChatLog").inner_text() or ""
+            preset_btn = page.locator(".zoe-preset-btn").nth(2)
+            if preset_btn.count() > 0 and preset_btn.is_visible():
+                preset_btn.click()
+                page.wait_for_timeout(70)
+            page.locator("#zoePromptInput").fill("Summarize local offline cadence checks.")
+            page.locator("#btnSendZoe").click()
+            page.wait_for_timeout(80)
+            after_chat = page.locator("#zoeChatLog").inner_text() or ""
+            if after_chat == before_chat:
+                failures.append(f"[{vp_name}] {route}: Tab 1 deliberation did not update #zoeChatLog")
+
+            page.locator("#btnRunLinter").click()
+            page.wait_for_timeout(70)
+            if not (page.locator("#linterOutput").inner_text() or "").strip():
+                failures.append(f"[{vp_name}] {route}: #btnRunLinter did not populate #linterOutput")
+
+            if page.locator("#appHoneycombSvg .hex-seat[data-sis]").count() < 9:
+                failures.append(f"[{vp_name}] {route}: #appHoneycombSvg expected >= 9 .hex-seat nodes")
+            else:
+                mono_seat = page.locator("#appHoneycombSvg .hex-seat[data-sis='mono']").first
+                if mono_seat.is_visible():
+                    mono_seat.click()
+                    page.wait_for_timeout(60)
+                    if "Mono" not in (page.locator("#appSisterCard").inner_text() or ""):
+                        failures.append(f"[{vp_name}] {route}: clicking Mono seat did not update #appSisterCard")
+                zoe_seat = page.locator("#appHoneycombSvg .hex-seat[data-sis='zoe']").first
+                if zoe_seat.is_visible():
+                    zoe_seat.click()
+                    page.wait_for_timeout(50)
+
+        elif idx == 2:
+            reset_btn = page.locator("#btnDraughtsReset").first
+            reset_btn.click()
+            page.wait_for_timeout(60)
+            canvas = page.locator("#view-autonomy #draughtsCanvas").first
+            box = canvas.bounding_box()
+            if not box or box["width"] <= 0 or box["height"] <= 0:
+                failures.append(f"[{vp_name}] {route}: #view-autonomy #draughtsCanvas invalid bounding box")
+            else:
+                sq_w = box["width"] / 8.0
+                sq_h = box["height"] / 8.0
+                canvas.click(position={"x": 2.5 * sq_w, "y": 5.5 * sq_h})
+                page.wait_for_timeout(60)
+                canvas.click(position={"x": 3.5 * sq_w, "y": 4.5 * sq_h})
+                page.wait_for_timeout(360)
+                judge_txt = (page.locator("#judgeRefereeLog").inner_text() or "").strip()
+                if "(5,2) -> (4,3)" not in judge_txt:
+                    failures.append(f"[{vp_name}] {route}: Draughts move (5,2)->(4,3) missing in #judgeRefereeLog (got {judge_txt!r})")
+                reset_btn.click()
+                page.wait_for_timeout(60)
+                if "Your Turn" not in (page.locator("#draughtsStatusBadge").inner_text() or ""):
+                    failures.append(f"[{vp_name}] {route}: #btnDraughtsReset did not reset #draughtsStatusBadge")
+
+        elif idx == 4:
+            page.locator("#btnCompileGemIr").click()
+            page.wait_for_timeout(70)
+            if page.evaluate("() => { const s = document.getElementById('gemIrSvg'); return s ? s.children.length : 0; }") < 1:
+                failures.append(f"[{vp_name}] {route}: #btnCompileGemIr produced empty #gemIrSvg")
+
+        elif idx == 5:
+            pty_inp = page.locator("#ptyCmdInput").first
+            pty_inp.fill("proof-packet")
+            pty_inp.press("Enter")
+            page.wait_for_timeout(90)
+            if "[PROOF PACKET]" not in (page.locator("#ptyOutput").inner_text() or ""):
+                failures.append(f"[{vp_name}] {route}: PTY proof-packet command missing [PROOF PACKET] in #ptyOutput")
+
+        elif idx == 6:
+            page.locator("#btnRunSelftest").click()
+            page.wait_for_timeout(100)
+            rows = page.locator("#selftestTableBody tr")
+            if rows.count() != 8:
+                failures.append(f"[{vp_name}] {route}: #btnRunSelftest expected 8 rows in #selftestTableBody, got {rows.count()}")
+            else:
+                pass_count = page.locator("#selftestTableBody tr", has_text="PASS").count()
+                if pass_count != 8:
+                    failures.append(f"[{vp_name}] {route}: #btnRunSelftest expected 8 PASS checks, got {pass_count}")
+
+    tabs.nth(0).click()
+    page.wait_for_timeout(60)
     chk = page.locator("#chk-csp").first
     chk.check()
     page.wait_for_timeout(60)
@@ -2131,6 +2389,260 @@ def audit_unified_architecture_widgets(page, route: str, vp_name: str, failures:
         failures.append(f"[{vp_name}] {route}: checking #chk-csp did not update #checklistStatus to 1 / 6 (got {chk_status!r})")
     page.locator("#btnResetChecklist").first.click()
     page.wait_for_timeout(50)
+
+
+def audit_research_universe_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /research-universe/ Answer/Ask/Abstain explorer, 24-monograph filter/search, modal, and 9-Sister Honeycomb."""
+    audit_licensing_banner(page, route, vp_name, failures)
+
+    for req_sel in (
+        "#globalSearch",
+        "#btnClearSearch",
+        "#w1Slider",
+        "#gateBarSlider",
+        "#gateSurvivingOut",
+        "#gateFocusOut",
+        "#gateStateOut",
+        "#gateProfileSvg",
+        "#papersGrid",
+        "#canon18TableBody",
+        "#domainsGrid",
+        "#honeycombSvg",
+        "#sisterDetailCard",
+        "#sistersTableBody",
+        "#articlesGrid",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 1. Verify initial 24 monographs, 18 canonical rows, 8 domains, 10 constitutional articles
+    if page.locator("#papersGrid article.zs-card").count() != 24:
+        failures.append(f"[{vp_name}] {route}: expected 24 monograph cards in #papersGrid")
+    if page.locator("#canon18TableBody tr").count() != 18:
+        failures.append(f"[{vp_name}] {route}: expected 18 rows in #canon18TableBody")
+    if page.locator("#domainsGrid article.zs-card").count() != 8:
+        failures.append(f"[{vp_name}] {route}: expected 8 domain cards in #domainsGrid")
+    if page.locator("#articlesGrid article.zs-card").count() != 10:
+        failures.append(f"[{vp_name}] {route}: expected 10 article cards in #articlesGrid")
+
+    # 2. Answer / Ask / Abstain explorer
+    for reg_key, expected_gate in (("ambiguous", "ASK"), ("flat", "ABSTAIN"), ("focused", "ANSWER")):
+        reg_btn = page.locator(f".preset-regime-btn[data-regime='{reg_key}']").first
+        if reg_btn.count() < 1 or not reg_btn.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing .preset-regime-btn[data-regime='{reg_key}']")
+            continue
+        reg_btn.click()
+        page.wait_for_timeout(60)
+        gate_txt = (page.locator("#gateStateOut").inner_text() or "").strip()
+        if expected_gate not in gate_txt:
+            failures.append(f"[{vp_name}] {route}: regime '{reg_key}' set #gateStateOut={gate_txt!r}, expected {expected_gate!r}")
+    if page.locator("#gateProfileSvg rect").count() < 5:
+        failures.append(f"[{vp_name}] {route}: #gateProfileSvg missing rendered bar rectangles")
+
+    # 3. Paper domain/category filter & global search filter + paper detail modal
+    sec_btn = page.locator(".paper-filter-btn[data-cat='security']").first
+    all_btn = page.locator(".paper-filter-btn[data-cat='all']").first
+    if sec_btn.count() < 1 or all_btn.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing .paper-filter-btn category filters")
+    else:
+        sec_btn.click()
+        page.wait_for_timeout(60)
+        sec_count = page.locator("#papersGrid article.zs-card").count()
+        if sec_btn.get_attribute("aria-selected") != "true" or sec_count < 1 or sec_count >= 24:
+            failures.append(f"[{vp_name}] {route}: security paper filter expected 1..23 cards, got {sec_count}")
+        all_btn.click()
+        page.wait_for_timeout(60)
+        if page.locator("#papersGrid article.zs-card").count() != 24:
+            failures.append(f"[{vp_name}] {route}: All paper filter did not restore 24 cards")
+
+    search_inp = page.locator("#globalSearch").first
+    clear_btn = page.locator("#btnClearSearch").first
+    search_box = page.locator("#searchResultsBox").first
+    search_inp.fill("Fieldglass")
+    page.wait_for_timeout(80)
+    if not search_box.is_visible() or page.locator("#searchResultsList .jump-search-btn").count() < 1:
+        failures.append(f"[{vp_name}] {route}: #globalSearch 'Fieldglass' did not display matching results")
+    clear_btn.click()
+    page.wait_for_timeout(60)
+    if search_box.is_visible():
+        failures.append(f"[{vp_name}] {route}: #btnClearSearch did not hide #searchResultsBox")
+
+    paper_btn = page.locator("#papersGrid .open-paper-btn").first
+    paper_modal = page.locator("#paperModal").first
+    if paper_btn.count() > 0 and paper_btn.is_visible():
+        paper_btn.click()
+        page.wait_for_timeout(80)
+        if not paper_modal.is_visible():
+            failures.append(f"[{vp_name}] {route}: clicking .open-paper-btn did not open #paperModal")
+        else:
+            page.locator("#btnClosePaperModal").first.click()
+            page.wait_for_timeout(60)
+            if paper_modal.is_visible():
+                failures.append(f"[{vp_name}] {route}: #btnClosePaperModal did not close #paperModal")
+
+    # 4. 9-Sister Honeycomb SVG interactions
+    sister_nodes = page.locator("#honeycombSvg .hex-node[data-sister-id]")
+    if sister_nodes.count() < 9:
+        failures.append(f"[{vp_name}] {route}: expected >= 9 .hex-node elements in #honeycombSvg, got {sister_nodes.count()}")
+    else:
+        mono_node = page.locator("#honeycombSvg .hex-node[data-sister-id='mono']").first
+        if mono_node.count() > 0 and mono_node.is_visible():
+            mono_node.click()
+            page.wait_for_timeout(70)
+            detail_txt = (page.locator("#sisterDetailCard").inner_text() or "").strip()
+            if "Mono" not in detail_txt or "(2, -1)" not in detail_txt:
+                failures.append(f"[{vp_name}] {route}: clicking Mono hex node did not update #sisterDetailCard (got {detail_txt!r})")
+        zoe_node = page.locator("#honeycombSvg .hex-node[data-sister-id='zoe']").first
+        if zoe_node.count() > 0 and zoe_node.is_visible():
+            zoe_node.click()
+            page.wait_for_timeout(60)
+
+
+def audit_aza_studio_v3_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /aza-studio-v3/ 7 cockpit tabs, Aura/Density selectors, Draughts move/reset, and 8-check selftest gauntlet."""
+    audit_licensing_banner(page, route, vp_name, failures)
+
+    for req_sel in (
+        "#themeToggle",
+        "#selAura",
+        "#selDensity",
+        "#btnAudioMute",
+        "#btnStateVault",
+        "#zoeChatLog",
+        "#zoePromptInput",
+        "#btnSendZoe",
+        "#appHoneycombSvg",
+        "#appSisterCard",
+        "#linterInput",
+        "#btnRunLinter",
+        "#linterOutput",
+        "#draughtsCanvas",
+        "#btnDraughtsReset",
+        "#judgeRefereeLog",
+        "#btnRunSelftest",
+        "#selftestTableBody",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+
+    # 1. Aura & Density selectors
+    aura_sel = page.locator("#selAura").first
+    density_sel = page.locator("#selDensity").first
+    if aura_sel.is_visible():
+        aura_sel.select_option("aqua")
+        page.wait_for_timeout(60)
+        if page.evaluate("() => document.body.getAttribute('data-aura')") != "aqua":
+            failures.append(f"[{vp_name}] {route}: #selAura did not set body[data-aura='aqua']")
+        aura_sel.select_option("ruby")
+        page.wait_for_timeout(60)
+    if density_sel.is_visible():
+        density_sel.select_option("luxury")
+        page.wait_for_timeout(60)
+        if page.evaluate("() => document.body.getAttribute('data-density')") != "luxury":
+            failures.append(f"[{vp_name}] {route}: #selDensity did not set body[data-density='luxury']")
+        density_sel.select_option("editorial")
+        page.wait_for_timeout(60)
+
+    # 2. Switch across all 7 cockpit tabs + exercise Tab 1, Tab 3 (Draughts), Tab 5, Tab 6, Tab 7 (Selftest)
+    tabs = page.locator(".tab-strip .cockpit-tab[role='tab']")
+    if tabs.count() != 7:
+        failures.append(f"[{vp_name}] {route}: expected 7 cockpit tabs in .tab-strip, got {tabs.count()}")
+        return
+
+    for idx in range(7):
+        tab = tabs.nth(idx)
+        tab.click()
+        page.wait_for_timeout(80)
+        if tab.get_attribute("aria-selected") != "true":
+            failures.append(f"[{vp_name}] {route}: cockpit tab[{idx}] did not set aria-selected='true'")
+        panel_id = tab.get_attribute("aria-controls") or ""
+        if not panel_id or not page.locator(f"#{panel_id}").is_visible():
+            failures.append(f"[{vp_name}] {route}: cockpit panel #{panel_id} not visible after clicking tab[{idx}]")
+        if page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1"):
+            failures.append(f"[{vp_name}] {route}: horizontal overflow on cockpit tab[{idx}]")
+
+        if idx == 0:
+            before_chat = page.locator("#zoeChatLog").inner_text() or ""
+            preset_btn = page.locator(".zoe-preset-btn").nth(2)
+            if preset_btn.count() > 0 and preset_btn.is_visible():
+                preset_btn.click()
+                page.wait_for_timeout(70)
+            page.locator("#zoePromptInput").fill("Summarize local offline cadence checks.")
+            page.locator("#btnSendZoe").click()
+            page.wait_for_timeout(80)
+            after_chat = page.locator("#zoeChatLog").inner_text() or ""
+            if after_chat == before_chat:
+                failures.append(f"[{vp_name}] {route}: Tab 1 deliberation did not update #zoeChatLog")
+
+            page.locator("#btnRunLinter").click()
+            page.wait_for_timeout(70)
+            if not (page.locator("#linterOutput").inner_text() or "").strip():
+                failures.append(f"[{vp_name}] {route}: #btnRunLinter did not populate #linterOutput")
+
+            if page.locator("#appHoneycombSvg .hex-seat[data-sis]").count() < 9:
+                failures.append(f"[{vp_name}] {route}: #appHoneycombSvg expected >= 9 .hex-seat nodes")
+            else:
+                mono_seat = page.locator("#appHoneycombSvg .hex-seat[data-sis='mono']").first
+                if mono_seat.is_visible():
+                    mono_seat.click()
+                    page.wait_for_timeout(60)
+                    if "Mono" not in (page.locator("#appSisterCard").inner_text() or ""):
+                        failures.append(f"[{vp_name}] {route}: clicking Mono seat did not update #appSisterCard")
+                zoe_seat = page.locator("#appHoneycombSvg .hex-seat[data-sis='zoe']").first
+                if zoe_seat.is_visible():
+                    zoe_seat.click()
+                    page.wait_for_timeout(50)
+
+        elif idx == 2:
+            reset_btn = page.locator("#btnDraughtsReset").first
+            reset_btn.click()
+            page.wait_for_timeout(60)
+            canvas = page.locator("#view-autonomy #draughtsCanvas").first
+            box = canvas.bounding_box()
+            if not box or box["width"] <= 0 or box["height"] <= 0:
+                failures.append(f"[{vp_name}] {route}: #view-autonomy #draughtsCanvas invalid bounding box")
+            else:
+                sq_w = box["width"] / 8.0
+                sq_h = box["height"] / 8.0
+                canvas.click(position={"x": 2.5 * sq_w, "y": 5.5 * sq_h})
+                page.wait_for_timeout(60)
+                canvas.click(position={"x": 3.5 * sq_w, "y": 4.5 * sq_h})
+                page.wait_for_timeout(360)
+                judge_txt = (page.locator("#judgeRefereeLog").inner_text() or "").strip()
+                if "(5,2) -> (4,3)" not in judge_txt:
+                    failures.append(f"[{vp_name}] {route}: Draughts move (5,2)->(4,3) missing in #judgeRefereeLog (got {judge_txt!r})")
+                reset_btn.click()
+                page.wait_for_timeout(60)
+                if "Your Turn" not in (page.locator("#draughtsStatusBadge").inner_text() or ""):
+                    failures.append(f"[{vp_name}] {route}: #btnDraughtsReset did not reset #draughtsStatusBadge")
+
+        elif idx == 4:
+            page.locator("#btnCompileGemIr").click()
+            page.wait_for_timeout(70)
+            if page.evaluate("() => { const s = document.getElementById('gemIrSvg'); return s ? s.children.length : 0; }") < 1:
+                failures.append(f"[{vp_name}] {route}: #btnCompileGemIr produced empty #gemIrSvg")
+
+        elif idx == 5:
+            pty_inp = page.locator("#ptyCmdInput").first
+            pty_inp.fill("proof-packet")
+            pty_inp.press("Enter")
+            page.wait_for_timeout(90)
+            if "[PROOF PACKET]" not in (page.locator("#ptyOutput").inner_text() or ""):
+                failures.append(f"[{vp_name}] {route}: PTY proof-packet command missing [PROOF PACKET] in #ptyOutput")
+
+        elif idx == 6:
+            page.locator("#btnRunSelftest").click()
+            page.wait_for_timeout(100)
+            rows = page.locator("#selftestTableBody tr")
+            if rows.count() != 8:
+                failures.append(f"[{vp_name}] {route}: #btnRunSelftest expected 8 rows in #selftestTableBody, got {rows.count()}")
+            else:
+                pass_count = page.locator("#selftestTableBody tr", has_text="PASS").count()
+                if pass_count != 8:
+                    failures.append(f"[{vp_name}] {route}: #btnRunSelftest expected 8 PASS checks, got {pass_count}")
+
+    tabs.nth(0).click()
+    page.wait_for_timeout(60)
 
 
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
@@ -2244,6 +2756,12 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
 
     elif route == "unified-architecture/index.html":
         audit_unified_architecture_widgets(page, route, vp_name, failures)
+
+    elif route == "research-universe/index.html":
+        audit_research_universe_widgets(page, route, vp_name, failures)
+
+    elif route == "aza-studio-v3/index.html":
+        audit_aza_studio_v3_widgets(page, route, vp_name, failures)
 
     elif route == "ablation/index.html":
         if page.locator(".book-spread .spread-gutter").count() < 1:
@@ -2942,6 +3460,8 @@ def main() -> int:
                     ("blueprint/index.html", audit_blueprint_widgets),
                     ("zoe-identity/index.html", audit_zoe_identity_widgets),
                     ("unified-architecture/index.html", audit_unified_architecture_widgets),
+                    ("research-universe/index.html", audit_research_universe_widgets),
+                    ("aza-studio-v3/index.html", audit_aza_studio_v3_widgets),
                 ):
                     w2_failures = audit_wave2_file_protocol(browser, w2_route, w2_auditor)
                     total_checks += 1
