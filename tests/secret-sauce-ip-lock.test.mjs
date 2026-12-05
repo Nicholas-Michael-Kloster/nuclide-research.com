@@ -47,6 +47,7 @@ const SHOWCASE_JS_PREFIXES = [
   "gam1-biomechanics/",
   "edge-stack/",
   "autonomy-lab/",
+  "ablation-v3/",
   "slides/"
 ];
 
