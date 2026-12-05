@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-05T03:36:20Z",
+  "generated_at": "2026-12-05T04:25:10Z",
   "hash_algorithm": "SHA-384",
   "file_count": 111,
-  "merkle_root_sha384": "9cd041087aea37240766082b1dbd87357c5a4fb3b2c5a77ebbaa14c3864ae898ddbd255dccb82d1dd03cb103aa7c44c2",
+  "merkle_root_sha384": "6b6d8dd47dd4a562728dbd215d4c92adb0f5c1ea70653fbd93875ab42455e21bc28df60546e9b553e0c24cbec07ec930",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -174,10 +174,10 @@
     },
     {
       "path": "app.js",
-      "size_bytes": 51580,
-      "sha256": "32640479481332fac861590ed0eae309ed1564c503a4b03540102b88f0ea1184",
-      "sha384": "599e281ed9926bcfd1c4046c97ec5e1932fa22137b467ca0cffebf45ef5f97e4e8446de255471238f0f1960998b56d9a",
-      "sri": "sha384-WZ4oHtmSa8/RxARsl+xeGTL6IhN7Rnygz/6/Re9fl+ToRG3iVUcSOPDxlgmYtW2a"
+      "size_bytes": 53689,
+      "sha256": "9a0bbd91be146f79a46c8dc7693417bbe490def82edd2a7094e4caa583d2ec9d",
+      "sha384": "92d6a75a2d75081543f4727c2d47a80391068b7602295c3de537aa241a3edac6abeff42a1fb4407cc7b1ee7aecb5c28c",
+      "sri": "sha384-ktanWi11CBVD9HJ8LUeoA5EGi3YCKVw95TeqJBo+2sar7/QqH7RAfMex7nrstcKM"
     },
     {
       "path": "assets/card-crest-gem.svg",
@@ -573,10 +573,10 @@
     },
     {
       "path": "sisters-data.json",
-      "size_bytes": 43688,
-      "sha256": "0a6d6f80045a7b685c9ef39023524b32335d2a4fd99d1f1642ee7378e2d734f1",
-      "sha384": "78ce7365a27ee19be8aba6fa5cff7bc483407823d6ef3f2ab6ca66659e29f8065ead5a30b684c6fb102fe00cc2898771",
-      "sri": "sha384-eM5zZaJ+4Zvoq6b6XP97xINAeCPW7z8qtspmZZ4p+AZerVowtoTG+xAv4AzCiYdx"
+      "size_bytes": 45711,
+      "sha256": "73e21da07159629d62bc238f70d1b99b71d92e8344f3d7f62d164841dc7f481a",
+      "sha384": "873fd4bb58e7281772e1d34346485539ddeffb7728b750048826ad041624181598497e228769feed354c7373c00e1a7c",
+      "sri": "sha384-hz/Uu1jnKBdy4dNDRkhVOd3v+3cot1AEiCatBBYkGBWYSX4ih2n+7TVMc3PADhp8"
     },
     {
       "path": "sitemap.xml",

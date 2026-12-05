@@ -1,6 +1,6 @@
 {
   "contract": "nuclide-research-zoe-ablation/v5.0",
-  "updated_at": "2026-12-04T22:00:00Z",
+  "updated_at": "2026-12-05T03:58:00Z",
   "profile": {
     "name": "Zoe",
     "subtitle": "Creative Intelligence",
@@ -718,6 +718,49 @@
       "support": "Sage (-1,1), Gemma (0,-1), Flora (-2,1)",
       "verifier": "Mono (2,-1)",
       "offline_fallback": "Eliza (0,1)"
+    },
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "executed": false
+    }
+  },
+  "unified_constellation": {
+    "contract": "nuclide-unified-constellation/v1",
+    "title": "Unified Multimodal, Bio-Sequence & Botanical Constellation Hub",
+    "source_commit": "2574df77ab36916a778541d23ceb4e77bc350b5d",
+    "updated_at": "2026-12-05T03:58:00Z",
+    "verification": {
+      "tests_passed": "89/89",
+      "sealed_orbit_manifest_verified": "47/47",
+      "tos_secret_audit_findings": 0,
+      "cached_local_models_count": 4,
+      "botanical_orchid_atlas_entries": 10,
+      "receipt_algorithm": "SHA-384"
+    },
+    "local_capabilities": [
+      "Local 0.5B instruction model inference and loopback :8080 model-ID verification",
+      "Dual local speech-to-text acoustic models (tiny and base English snapshots) with raw WAV loopback transcription and phonetics synthesis",
+      "8M-parameter protein language model embeddings with thread-safe singleton weight caching",
+      "Botanical orchid structural lens across 10 reference families with PIL floral morphology and C27 negative-control screening",
+      "Dual-model medical vision-language and 1M-context consensus bridge behind loopback-only SSRF guards and fail-closed CDR/DLP",
+      "Offline Gear-1 sub-5 ms deterministic fallback and epistemic calibration"
+    ],
+    "interfaces": [
+      "Zoe Web Atelier constellation panel",
+      "Zoe Unified CLI constellation status, run, orchid, protein, and serve subcommands",
+      "Zoe Desktop local constellation workbench",
+      "Local stdio JSON-RPC tool servers"
+    ],
+    "honeycomb_council": {
+      "lead": "Lumen (-1,0), Zoe (0,0) [Central Hub]",
+      "support": "Flora (-2,1), Gemma (0,-1), Eliza (0,1), Tosi (1,-1), Sage (-1,1)",
+      "verifier": "Zoe (0,0), Mono (2,-1)"
     },
     "constitutional": {
       "advisory_only": true,
