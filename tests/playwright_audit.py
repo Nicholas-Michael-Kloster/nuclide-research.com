@@ -39,6 +39,7 @@ ROUTES = [
     "research-universe/index.html",
     "aza-studio-v3/index.html",
     "ablation/index.html",
+    "ablation-v3/index.html",
     "buy/index.html",
     "values/index.html",
 ]
@@ -1133,6 +1134,49 @@ def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures
                         page.wait_for_timeout(150)
                 else:
                     failures.append(f"[{vp_name}] {route} ({theme}): #plateLightbox failed to open")
+        elif route == "ablation-v3/index.html":
+            open_search_btn = page.locator("#openSearchBtn").first
+            search_modal = page.locator("#searchModal").first
+            if open_search_btn.count() > 0 and open_search_btn.is_visible():
+                open_search_btn.click()
+                page.wait_for_timeout(120)
+                if search_modal.is_visible():
+                    check_wcag_contrast(
+                        page,
+                        route,
+                        vp_name,
+                        theme,
+                        failures,
+                        root_selector="#searchModal .modal-card",
+                        context_label="searchModal",
+                    )
+                    close_search_btn = page.locator("#closeSearchModalBtn").first
+                    if close_search_btn.is_visible():
+                        close_search_btn.click()
+                        page.wait_for_timeout(100)
+                else:
+                    failures.append(f"[{vp_name}] {route} ({theme}): #searchModal failed to open")
+            zoom_art_btn = page.locator("#heroZoomArtBtn").first
+            art_modal = page.locator("#artModal").first
+            if zoom_art_btn.count() > 0 and zoom_art_btn.is_visible():
+                zoom_art_btn.click()
+                page.wait_for_timeout(120)
+                if art_modal.is_visible():
+                    check_wcag_contrast(
+                        page,
+                        route,
+                        vp_name,
+                        theme,
+                        failures,
+                        root_selector="#artModal .modal-card",
+                        context_label="artModal",
+                    )
+                    close_art_btn = page.locator("#closeArtModalBtn").first
+                    if close_art_btn.is_visible():
+                        close_art_btn.click()
+                        page.wait_for_timeout(100)
+                else:
+                    failures.append(f"[{vp_name}] {route} ({theme}): #artModal failed to open")
 
     apply_theme(page, "nocturnal")
 
@@ -2645,6 +2689,228 @@ def audit_aza_studio_v3_widgets(page, route: str, vp_name: str, failures: list[s
     page.wait_for_timeout(60)
 
 
+def audit_ablation_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    if page.locator(".book-spread .spread-gutter").count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing .spread-gutter spine inside .book-spread")
+    check_tab_group(page, "#abCapTabs button[role='tab']", route, vp_name, "abCapTabs", failures)
+    check_tab_group(page, "#abDocTabs button[role='tab']", route, vp_name, "abDocTabs", failures)
+    check_tab_group(page, "#abSetupOsTabs button[role='tab']", route, vp_name, "abSetupOsTabs", failures)
+    check_tab_group(page, "#abSetupModeTabs button[role='tab']", route, vp_name, "abSetupModeTabs", failures)
+
+
+def audit_ablation_v3_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /ablation-v3/ lenses, funnel, 3-pane RE bench, FORGE AST, DLP, pipeline graph, 37 ISAs, 620 docs, quote, modals, and theme sync."""
+    # 1. Single-click theme toggle synchronization on #themeToggle
+    theme_btn = page.locator("#themeToggle").first
+    theme_lbl = page.locator("#themeToggleLabel").first
+    if theme_btn.count() < 1 or not theme_btn.is_visible():
+        failures.append(f"[{vp_name}] {route}: missing visible #themeToggle")
+    else:
+        before_theme = page.evaluate("() => document.body.getAttribute('data-theme') || 'nocturnal'")
+        theme_btn.click()
+        settle_transitions(page)
+        mid_theme = page.evaluate("() => document.body.getAttribute('data-theme')")
+        if mid_theme == before_theme:
+            failures.append(f"[{vp_name}] {route}: #themeToggle single click did not toggle theme (stayed {before_theme})")
+        expected_pressed = "true" if mid_theme == "nocturnal" else "false"
+        expected_lbl = "Light" if mid_theme == "nocturnal" else "Dark"
+        if theme_btn.get_attribute("aria-pressed") != expected_pressed:
+            failures.append(f"[{vp_name}] {route}: #themeToggle aria-pressed={theme_btn.get_attribute('aria-pressed')!r}, expected {expected_pressed!r}")
+        if (theme_lbl.inner_text() or "").strip() != expected_lbl:
+            failures.append(f"[{vp_name}] {route}: #themeToggleLabel={(theme_lbl.inner_text() or '').strip()!r}, expected {expected_lbl!r}")
+        theme_btn.click()
+        settle_transitions(page)
+        restored_theme = page.evaluate("() => document.body.getAttribute('data-theme')")
+        if restored_theme != before_theme:
+            failures.append(f"[{vp_name}] {route}: #themeToggle second click did not restore {before_theme} (got {restored_theme})")
+
+    # 2. 4 Explanation Lenses
+    lens_tabs = page.locator("#explainLensTabs [role='tab']")
+    if lens_tabs.count() != 4:
+        failures.append(f"[{vp_name}] {route}: expected 4 #explainLensTabs tabs, got {lens_tabs.count()}")
+    else:
+        lens_outputs = set()
+        for idx in range(4):
+            lens_tabs.nth(idx).click()
+            page.wait_for_timeout(40)
+            if lens_tabs.nth(idx).get_attribute("aria-selected") != "true":
+                failures.append(f"[{vp_name}] {route}: lens tab {idx} not aria-selected='true'")
+            lens_outputs.add((page.locator("#explainLensPanel").inner_text() or "").strip())
+        if len(lens_outputs) != 4:
+            failures.append(f"[{vp_name}] {route}: all 4 explanation lenses must render distinct content")
+        lens_tabs.nth(0).click()
+
+    # 3. 4-Layer Noise-Ablation Funnel + inline SVG
+    funnel_btns = page.locator("#ablationFunnelBtns button")
+    if funnel_btns.count() != 4:
+        failures.append(f"[{vp_name}] {route}: expected 4 #ablationFunnelBtns buttons, got {funnel_btns.count()}")
+    else:
+        funnel_outputs = set()
+        for idx in range(4):
+            funnel_btns.nth(idx).click()
+            page.wait_for_timeout(40)
+            funnel_outputs.add((page.locator("#ablationFunnelOut").inner_text() or "").strip())
+        if len(funnel_outputs) != 4:
+            failures.append(f"[{vp_name}] {route}: all 4 funnel buttons must update #ablationFunnelOut distinctly")
+        funnel_btns.nth(0).click()
+    if page.locator("#what-is-ablation svg").count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing inline <svg> in #what-is-ablation")
+
+    # 4. 3-Pane RE Bench + FORGE AST Audit
+    sample_btns = page.locator("#benchSampleList button")
+    if sample_btns.count() < 4:
+        failures.append(f"[{vp_name}] {route}: expected >=4 #benchSampleList buttons, got {sample_btns.count()}")
+    else:
+        traces = set()
+        for idx in range(min(4, sample_btns.count())):
+            sample_btns.nth(idx).click()
+            page.wait_for_timeout(40)
+            traces.add((page.locator("#benchTraceOut").inner_text() or "").strip())
+        if len(traces) < 3:
+            failures.append(f"[{vp_name}] {route}: #benchSampleList did not update #benchTraceOut")
+        sample_btns.nth(0).click()
+
+    stage_tabs = page.locator("#benchStageTabs [role='tab']")
+    if stage_tabs.count() >= 2:
+        stage_tabs.nth(1).click()
+        page.wait_for_timeout(40)
+        stage_tabs.nth(0).click()
+
+    forge_presets = page.locator("#forgePresetBtns button")
+    forge_btn = page.locator("#runForgeAuditBtn").first
+    if forge_presets.count() < 2 or forge_btn.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing FORGE AST controls")
+    else:
+        forge_presets.nth(1).click()
+        forge_btn.click()
+        page.wait_for_timeout(40)
+        bad_audit = (page.locator("#forgeAuditOut").inner_text() or "").strip()
+        if "BLOCK" not in bad_audit.upper() and "FAIL" not in bad_audit.upper() and "DENY" not in bad_audit.upper():
+            failures.append(f"[{vp_name}] {route}: FORGE unsafe preset did not flag block/deny: {bad_audit[:80]!r}")
+        forge_presets.nth(0).click()
+        forge_btn.click()
+        page.wait_for_timeout(40)
+
+    # 5. ZoeSafetyNet DLP fence
+    dlp_in = page.locator("#dlpTestInput").first
+    dlp_btn = page.locator("#runDlpCheckBtn").first
+    if dlp_in.count() < 1 or dlp_btn.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing ZoeSafetyNet DLP tester controls")
+    else:
+        sample_tok = "ghp_" + "Abcd1234Efgh5678Ijkl9012Mnop3456Qrst"
+        dlp_in.fill(f"Authorization: Bearer {sample_tok}")
+        dlp_btn.click()
+        page.wait_for_timeout(40)
+        dlp_out = (page.locator("#dlpCheckOut").inner_text() or "").strip()
+        if sample_tok in dlp_out or ("REDACT" not in dlp_out.upper() and "FENC" not in dlp_out.upper()):
+            failures.append(f"[{vp_name}] {route}: ZoeSafetyNet DLP failed to redact test token")
+
+    # 6. 69-module Pipeline cards + SVG graph
+    graph_btn = page.locator("#pipeViewGraphBtn").first
+    cards_btn = page.locator("#pipeViewCardsBtn").first
+    if graph_btn.count() < 1 or cards_btn.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing pipeline view toggle buttons")
+    else:
+        graph_btn.click()
+        page.wait_for_timeout(60)
+        svg_nodes = page.locator("#pipeGraphSvg g[data-mod], #pipeGraphSvg [data-node], #pipeGraphSvg .pipe-node")
+        if svg_nodes.count() < 1:
+            failures.append(f"[{vp_name}] {route}: #pipeGraphSvg missing interactive module nodes")
+        else:
+            svg_nodes.first.click()
+            page.wait_for_timeout(40)
+            if len((page.locator("#pipeInspector").inner_text() or "").strip()) < 10:
+                failures.append(f"[{vp_name}] {route}: #pipeInspector empty after clicking SVG node")
+        cards_btn.click()
+        page.wait_for_timeout(40)
+
+    # 7. 37-ISA filter
+    isa_btns = page.locator("#isaCatBtns button")
+    if isa_btns.count() < 4:
+        failures.append(f"[{vp_name}] {route}: expected >=4 #isaCatBtns filter buttons")
+    else:
+        isa_btns.first.click()
+        page.wait_for_timeout(40)
+        if page.locator("#isaGrid > *").count() != 37:
+            failures.append(f"[{vp_name}] {route}: expected 37 ISAs in #isaGrid, got {page.locator('#isaGrid > *').count()}")
+        isa_btns.nth(1).click()
+        page.wait_for_timeout(40)
+        narrowed = page.locator("#isaGrid > *").count()
+        if not (0 < narrowed < 37):
+            failures.append(f"[{vp_name}] {route}: ISA filter did not narrow 37 ISAs (got {narrowed})")
+        isa_btns.first.click()
+        page.wait_for_timeout(40)
+
+    # 8. 620 docs search
+    ref_in = page.locator("#refSearchInput").first
+    if ref_in.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing #refSearchInput")
+    else:
+        ref_in.fill("sarif")
+        ref_in.dispatch_event("input")
+        page.wait_for_timeout(50)
+        if len((page.locator("#refStatusText").inner_text() or "").strip()) < 5:
+            failures.append(f"[{vp_name}] {route}: #refStatusText empty after 'sarif' search")
+        ref_in.fill("")
+        ref_in.dispatch_event("input")
+
+    # 9. Quote Configurator
+    quote_sel = page.locator("#quoteTierSelect").first
+    quote_seats = page.locator("#quoteSeatsInput").first
+    if quote_sel.count() < 1 or quote_seats.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing quote configurator controls")
+    else:
+        before_q = (page.locator("#quoteSummaryOut").inner_text() or "").strip()
+        quote_seats.fill("3")
+        quote_seats.dispatch_event("input")
+        page.wait_for_timeout(40)
+        after_q = (page.locator("#quoteSummaryOut").inner_text() or "").strip()
+        if before_q == after_q or "$0" in after_q:
+            failures.append(f"[{vp_name}] {route}: quote configurator failed to update cleanly: {after_q!r}")
+        quote_seats.fill("1")
+        quote_seats.dispatch_event("input")
+
+    # 10. #searchModal and #artModal open/close & z-index layering above #nuclideSplitBar
+    open_search = page.locator("#openSearchBtn").first
+    search_modal = page.locator("#searchModal").first
+    close_search = page.locator("#closeSearchModalBtn").first
+    if open_search.count() < 1 or search_modal.count() < 1 or close_search.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing #searchModal controls")
+    else:
+        open_search.click()
+        page.wait_for_timeout(60)
+        if not search_modal.is_visible():
+            failures.append(f"[{vp_name}] {route}: #searchModal did not open")
+        else:
+            page.locator("#globalSearchInput").fill("tricore")
+            page.locator("#globalSearchInput").dispatch_event("input")
+            page.wait_for_timeout(40)
+            if page.locator("#globalSearchResults .search-hit").count() < 1:
+                failures.append(f"[{vp_name}] {route}: #globalSearchResults returned 0 hits for 'tricore'")
+            close_search.click()
+            page.wait_for_timeout(50)
+            if search_modal.is_visible():
+                failures.append(f"[{vp_name}] {route}: #searchModal did not close")
+
+    zoom_art = page.locator("#heroZoomArtBtn").first
+    art_modal = page.locator("#artModal").first
+    close_art = page.locator("#closeArtModalBtn").first
+    if zoom_art.count() < 1 or art_modal.count() < 1 or close_art.count() < 1:
+        failures.append(f"[{vp_name}] {route}: missing #artModal controls")
+    else:
+        zoom_art.click()
+        page.wait_for_timeout(60)
+        if not art_modal.is_visible():
+            failures.append(f"[{vp_name}] {route}: #artModal did not open")
+        else:
+            if page.locator("#artModalStage svg").count() < 1:
+                failures.append(f"[{vp_name}] {route}: #artModalStage missing SVG")
+            close_art.click()
+            page.wait_for_timeout(50)
+            if art_modal.is_visible():
+                failures.append(f"[{vp_name}] {route}: #artModal did not close")
+
+
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
     if route == "index.html":
         for req_id in ("#entry-hub", "#entryToggleZoe", "#entryToggleAblation", "#decisionDemo", "#decisionDemoBtns", "#decisionVisual", "#decisionBadge", "#decisionTakeaway"):
@@ -2764,12 +3030,10 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
         audit_aza_studio_v3_widgets(page, route, vp_name, failures)
 
     elif route == "ablation/index.html":
-        if page.locator(".book-spread .spread-gutter").count() < 1:
-            failures.append(f"[{vp_name}] {route}: missing .spread-gutter spine inside .book-spread")
-        check_tab_group(page, "#abCapTabs button[role='tab']", route, vp_name, "abCapTabs", failures)
-        check_tab_group(page, "#abDocTabs button[role='tab']", route, vp_name, "abDocTabs", failures)
-        check_tab_group(page, "#abSetupOsTabs button[role='tab']", route, vp_name, "abSetupOsTabs", failures)
-        check_tab_group(page, "#abSetupModeTabs button[role='tab']", route, vp_name, "abSetupModeTabs", failures)
+        audit_ablation_widgets(page, route, vp_name, failures)
+
+    elif route == "ablation-v3/index.html":
+        audit_ablation_v3_widgets(page, route, vp_name, failures)
 
     elif route == "buy/index.html":
         initial_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
@@ -3462,6 +3726,8 @@ def main() -> int:
                     ("unified-architecture/index.html", audit_unified_architecture_widgets),
                     ("research-universe/index.html", audit_research_universe_widgets),
                     ("aza-studio-v3/index.html", audit_aza_studio_v3_widgets),
+                    ("ablation/index.html", audit_ablation_widgets),
+                    ("ablation-v3/index.html", audit_ablation_v3_widgets),
                 ):
                     w2_failures = audit_wave2_file_protocol(browser, w2_route, w2_auditor)
                     total_checks += 1

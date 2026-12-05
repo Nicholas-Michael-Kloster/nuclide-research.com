@@ -109,6 +109,12 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://nuclide-research.com/ablation-v3/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
+  </url>
+  <url>
     <loc>https://nuclide-research.com/buy/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
