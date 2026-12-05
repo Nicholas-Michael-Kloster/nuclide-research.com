@@ -707,6 +707,7 @@
           <div class="home-buy-cta-row">
             <a class="zs-btn zs-btn-primary" href="./autonomy-lab/index.html">Explore Full Autonomy Lab &rarr;</a>
             <a class="zs-btn zs-btn-ghost" href="./buy/index.html?track=autonomy">Autonomy Pricing &amp; Kits &rarr;</a>
+            <a class="zs-btn zs-btn-quiet" href="./unified-architecture/index.html#honeycomb-council">Explore 9-Sister Honeycomb &amp; Consensus Bridge &rarr;</a>
           </div>
         </div>
       </div>
@@ -790,6 +791,43 @@
             </div>
           </article>
         </div>
+
+        <article class="zs-card home-firewall-stepper" id="firewallStepper" aria-labelledby="firewallStepperHeading">
+          <div class="home-firewall-stepper-head">
+            <div>
+              <span class="zs-kicker zs-kicker-teal">Interactive Gate Audit &middot; Article III</span>
+              <h3 id="firewallStepperHeading">Step Through the Four Epistemic Firewall Gates</h3>
+            </div>
+            <span class="home-exhibit-badge home-exhibit-badge-teal" id="firewallGateBadge">GATE 1 OF 4 &middot; MEASURE</span>
+          </div>
+
+          <div class="zs-chip-row home-firewall-tabs" id="firewallStepperTabs" role="tablist" aria-label="Epistemic Firewall gates">
+            <button type="button" class="zs-chip is-active" role="tab" aria-selected="true" data-firewall-gate="measure">1. Measure</button>
+            <button type="button" class="zs-chip" role="tab" aria-selected="false" data-firewall-gate="evidence">2. Evidence</button>
+            <button type="button" class="zs-chip" role="tab" aria-selected="false" data-firewall-gate="belief">3. Belief Update</button>
+            <button type="button" class="zs-chip" role="tab" aria-selected="false" data-firewall-gate="review">4. Human Review</button>
+          </div>
+
+          <div class="home-firewall-stage" id="firewallGatePanel" aria-live="polite">
+            <div class="home-firewall-stage-top">
+              <strong class="home-firewall-stage-title" id="firewallGateTitle">Gate 1: Measurement Records Bounded Inputs Only</strong>
+              <span class="zs-chassis-code" id="firewallGateRule">Rule: measurement != evidence</span>
+            </div>
+            <p class="home-firewall-stage-body" id="firewallGateBody">
+              A raw score, benchmark jump, or docking rank records only its input, method, and scope. A measurement cannot promote itself into verified evidence or auto-trigger any downstream action.
+            </p>
+            <div class="home-firewall-boundaries">
+              <div class="home-firewall-bound">
+                <span class="home-firewall-bound-lbl">Blocked Transition</span>
+                <p class="home-firewall-bound-text" id="firewallGateBlocked">Auto-triggering treatment, deployment, or safety sign-off directly from a raw score.</p>
+              </div>
+              <div class="home-firewall-bound">
+                <span class="home-firewall-bound-lbl">Required Before Next Gate</span>
+                <p class="home-firewall-bound-text" id="firewallGateNext">Attach matched negative controls, split provenance, and explicit error bounds.</p>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <div class="home-values-invariants" aria-labelledby="invariantsHeading">
           <div class="home-values-invariants-head">

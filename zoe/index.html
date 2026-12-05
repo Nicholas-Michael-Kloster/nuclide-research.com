@@ -109,6 +109,15 @@
               <div class="zr-followup-row" id="zoeFollowupRow" role="group" aria-label="Suggested follow-up prompts"></div>
             </div>
 
+            <div class="zr-quick-wrap">
+              <span class="zr-followup-label">Quick-challenge architecture checks</span>
+              <div class="zr-quick-row" id="zoeQuickPromptRow" role="group" aria-label="Quick-challenge offline prompts">
+                <button type="button" class="zr-quick-chip" data-quick-prompt="Audit Dual-Model Consensus Bridge">Audit Dual-Model Consensus Bridge</button>
+                <button type="button" class="zr-quick-chip" data-quick-prompt="Check Single-File Embed CSP">Check Single-File Embed CSP</button>
+                <button type="button" class="zr-quick-chip" data-quick-prompt="Trace 9-Sister Council Route">Trace 9-Sister Council Route</button>
+              </div>
+            </div>
+
             <form class="zr-composer" id="zoeChatForm" aria-label="Offline Zoe prompt composer">
               <label class="sr-only" for="zoeChatInput">Ask Zoe a research, GEM, Ablation, or constitutional question</label>
               <input
@@ -124,6 +133,17 @@
             <p class="zr-composer-note">
               Deterministic browser runtime only. Clinical/diagnostic requests trigger an explicit Constitutional Refusal; out-of-scope live factual lookups trigger honest <code>ABSTAIN</code>.
             </p>
+
+            <div class="zr-digest-box" id="zoeDigestBox" aria-labelledby="zoeDigestHeading">
+              <div class="zr-digest-head">
+                <div>
+                  <h4 class="zr-group-title" id="zoeDigestHeading">Plain-Text Session Digest &amp; Provenance</h4>
+                  <p class="zr-digest-note">Auditable plain-text transcript summary for peer review. Zero file downloads or external uploads.</p>
+                </div>
+                <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeCopyDigestBtn" data-copy-target="zoeDigestOut">Copy Digest</button>
+              </div>
+              <pre class="zr-code-well zr-digest-pre" id="zoeDigestOut" aria-live="polite"></pre>
+            </div>
           </div>
 
           <!-- Right Rail: Live Decision Gate & Strictness Tabs -->

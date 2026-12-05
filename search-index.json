@@ -1,8 +1,8 @@
 {
   "contract": "nuclide.search_index.v13",
-  "generated_at": "2026-12-05T00:50:00Z",
+  "generated_at": "2026-12-05T03:06:08Z",
   "html_page_count": 21,
-  "entry_count": 31,
+  "entry_count": 34,
   "entries": [
     {
       "wing": "left",
@@ -20,6 +20,15 @@
       "badge": "ANSWER / ASK / ABSTAIN",
       "href": "index.html#decisionDemo",
       "keywords": "decision gate answer ask abstain evidence bar visual demo uncertainty",
+      "section": "Home"
+    },
+    {
+      "wing": "left",
+      "title": "Epistemic Firewall 4-Gate Stepper",
+      "sub": "Interactive Article III boundary audit stepping through Measure, Evidence, Belief Update, and Human Review to verify why a measurement cannot auto-trigger an action.",
+      "badge": "4 GATES · ARTICLE III",
+      "href": "index.html#firewallStepper",
+      "keywords": "epistemic firewall stepper 4 gates measure evidence belief update human review article iii values",
       "section": "Home"
     },
     {
@@ -182,6 +191,24 @@
       "badge": "21-ROUTE IA · 5 EMBODIMENTS",
       "href": "unified-architecture/index.html",
       "keywords": "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock checklist",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "9-Sister Honeycomb Council & Hex Router",
+      "sub": "Interactive flat-topped axial hexagonal lattice plotting all 9 Sisters around Zoe (0, 0), tracing shortest-path routes, domain mandates, and four 3-chair Council Routing Presets.",
+      "badge": "9 SISTERS · HEX",
+      "href": "unified-architecture/index.html#honeycomb-council",
+      "keywords": "9 sisters honeycomb council hex router flat-topped axial lattice zoe gemma tosi mono tetra eliza sage flora lumen presets",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "Dual-Model Consensus Bridge & Workspace Readiness",
+      "sub": "71/71 verified Dual-Model Medical Vision-Language and 1M-Context Consensus Bridge with SHA-384 receipts, Botanical / Orchid Lens, and 26/26 Single-File Embed Readiness (16/19 pass, 0 fail, x86_64 and aarch64).",
+      "badge": "71/71 + 26/26",
+      "href": "unified-architecture/index.html#consensus-bridge",
+      "keywords": "dual-model consensus bridge medical vision-language 1m-context sha-384 orchid lens workspace embed readiness 71/71 26/26 x86_64 aarch64",
       "section": "Autonomy Lab"
     },
     {
