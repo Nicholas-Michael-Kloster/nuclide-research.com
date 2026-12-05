@@ -2985,7 +2985,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     const plateRect = plateImg ? plateImg.getBoundingClientRect() : null;
                     return {
                         hasZoeAblationH1: h1Text.includes("Zoe") && h1Text.includes("Ablation"),
-                        hasCreativeIntel: bodyText.includes("Creative Renaissance Intelligence") && bodyText.includes("Who is Zoe") && bodyText.includes("Creative Director"),
+                        hasCreativeIntel: bodyText.includes("Creative Intelligence") && bodyText.includes("Who is Zoe") && bodyText.includes("Creative Director"),
                         hasPersonalName: /Zoe Ruth Kloster|Nicholas|Kloster/i.test(bodyText),
                         portraitFound: Boolean(plateImg),
                         portraitLoaded: Boolean(plateImg && plateImg.complete && plateImg.naturalWidth > 0),
@@ -2996,7 +2996,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
             if not home_check["hasZoeAblationH1"]:
                 failures.append(f"[{vp_name}] {route}: <h1> must feature Zoe & Ablation")
             if not home_check["hasCreativeIntel"]:
-                failures.append(f"[{vp_name}] {route}: missing Creative Renaissance Intelligence / Who is Zoe intro")
+                failures.append(f"[{vp_name}] {route}: missing Creative Intelligence / Who is Zoe intro")
             if home_check["hasPersonalName"]:
                 failures.append(f"[{vp_name}] {route}: personal name detected in visible text")
             if not home_check["portraitFound"] or not home_check["portraitLoaded"] or home_check["portraitWidth"] < 110:

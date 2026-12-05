@@ -46,18 +46,18 @@
     {
       slug: "home",
       title: "Home: Zoe | Ablation",
-      sub: "Two-way entry selector, interactive exhibits for Who is Zoe (CRI), GEM & Ablation, and live previews",
+      sub: "Two-way entry selector, interactive exhibits for Who is Zoe (Creative Intelligence), GEM & Ablation, and live previews",
       badge: "HOME",
       href: "index.html",
-      keywords: "home zoe who is zoe ablation gem creative renaissance intelligence cri entry"
+      keywords: "home zoe who is zoe ablation gem creative intelligence entry"
     },
     {
       slug: "zoe",
       title: "Who is Zoe (Conversation Room)",
-      sub: "Creative Renaissance Intelligence (CRI): multi-turn research partner threads, capability lenses & Answer / Ask / Abstain gate",
-      badge: "ZOE · CRI",
+      sub: "Creative Intelligence: multi-turn research partner threads, capability lenses & Answer / Ask / Abstain gate",
+      badge: "ZOE · CREATIVE INTELLIGENCE",
       href: "zoe/index.html",
-      keywords: "who is zoe conversation room creative renaissance intelligence cri research partner answer ask abstain uncertainty"
+      keywords: "who is zoe conversation room creative intelligence research partner answer ask abstain uncertainty"
     },
     {
       slug: "slides",

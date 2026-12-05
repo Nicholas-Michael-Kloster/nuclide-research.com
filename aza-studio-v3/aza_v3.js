@@ -310,7 +310,7 @@
   }
 
   // =========================================================================
-  // COCKPIT 1: ZOE CRI, 9 SISTERS & VOICE LINTER
+  // COCKPIT 1: ZOE CREATIVE INTELLIGENCE, 9 SISTERS & VOICE LINTER
   // =========================================================================
   function getActiveSister() {
     for (var i = 0; i < SISTERS.length; i += 1) {
@@ -2140,7 +2140,7 @@
     updateEmbodiedCockpit();
     drawPresetSpecimen("ruby");
     compileGemSpatialIr();
-    appendPty("Zoe AZA Unified Studio v3.0 (Android 16 Debian 13 aarch64 + Zoe CRI Kernel)");
+    appendPty("Zoe AZA Unified Studio v3.0 (Android 16 Debian 13 aarch64 + Zoe Creative Intelligence Kernel)");
     appendPty("Type \"help\", \"proof-packet\", or \"telemetry-check\" to inspect live verification.");
     renderSequencer();
     renderNotes();

@@ -511,9 +511,8 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
   for (const reqText of [
     "Zoe",
     "Who is Zoe",
-    "Creative Renaissance Intelligence",
+    "Creative Intelligence",
     "Creative Director",
-    "CRI",
     "Graphics Environment Manager",
     "gem state",
     "gem begin",

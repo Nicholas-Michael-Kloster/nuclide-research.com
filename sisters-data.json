@@ -3,9 +3,9 @@
   "updated_at": "2026-12-04T22:00:00Z",
   "profile": {
     "name": "Zoe",
-    "subtitle": "Creative Renaissance Intelligence (CRI)",
-    "tagline": "Zoe (Creative Renaissance Intelligence, CRI) and Ablation v3.0 + GEM: transparent research partnership that knows when to answer, ask, or abstain, deterministic 37+ ISA binary analysis, shared GEM visual workspace, and strict No-Deception values.",
-    "architecture": "Who is Zoe? Creative Renaissance Intelligence (CRI): a research partner that separates observations from guesses, compares competing explanations, and abstains honestly when evidence is missing. GEM (Graphics Environment Manager) provides a deterministic Spatial IR workspace (gem state -> gem begin -> gem emit). Ablation v3.0 + GEM unites 37+ ISA static & symbolic binary analysis, CellGemma CFG min-cut boilerplate subtraction, live Alt+M AST-gated modules, and fail-closed ZoeSafetyNet fencing.",
+    "subtitle": "Creative Intelligence",
+    "tagline": "Zoe (Creative Intelligence) and Ablation v3.0 + GEM: transparent research partnership that knows when to answer, ask, or abstain, deterministic 37+ ISA binary analysis, shared GEM visual workspace, and strict No-Deception values.",
+    "architecture": "Who is Zoe? Creative Intelligence: a research partner that separates observations from guesses, compares competing explanations, and abstains honestly when evidence is missing. GEM (Graphics Environment Manager) provides a deterministic Spatial IR workspace (gem state -> gem begin -> gem emit). Ablation v3.0 + GEM unites 37+ ISA static & symbolic binary analysis, CellGemma CFG min-cut boilerplate subtraction, live Alt+M AST-gated modules, and fail-closed ZoeSafetyNet fencing.",
     "live_hub": "https://nuclide-research.com/",
     "version": "3.0.0",
     "emails": [
@@ -686,5 +686,48 @@
     "constitutional_checks": 8,
     "ip_lock": "100% Secret-Sauce IP Lock (zero equations, solvers, weights, or exponential scorers)",
     "buy_path": "buy/index.html?track=autonomy"
+  },
+  "dual_model_medical_bridge": {
+    "contract": "nuclide-dual-model-medical-bridge/v1",
+    "title": "Dual-Model Medical Vision-Language & 1M-Context Consensus Bridge",
+    "source_commit": "f0790b9ce94938fb02f3f5d8bc9c660ca946d065",
+    "updated_at": "2026-12-05T01:15:00Z",
+    "verification": {
+      "tests_passed": "71/71",
+      "new_bridge_and_regression_tests": 13,
+      "integrated_suite_tests": 58,
+      "cli_and_desktop_smoke": "pass",
+      "receipt_algorithm": "SHA-384"
+    },
+    "security_and_safety": {
+      "default_execution_mode": "offline_deterministic_zero_cloud_calls",
+      "loopback_only_server_guard": true,
+      "fail_closed_cdr_and_dlp": true,
+      "redirect_and_response_cap_bytes": 2097152,
+      "request_cap_bytes": 4194304,
+      "untrusted_context_isolation": true,
+      "optional_botanical_orchid_lens": true
+    },
+    "interfaces": [
+      "Zoe Web Atelier multimodal bridge view",
+      "Zoe Unified CLI status, run, and loopback serve subcommands",
+      "Zoe Desktop local workbench panel"
+    ],
+    "honeycomb_council": {
+      "lead": "Zoe (0,0)",
+      "support": "Sage (-1,1), Gemma (0,-1), Flora (-2,1)",
+      "verifier": "Mono (2,-1)",
+      "offline_fallback": "Eliza (0,1)"
+    },
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "executed": false
+    }
   }
 }
