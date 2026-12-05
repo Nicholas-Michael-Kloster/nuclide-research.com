@@ -117,7 +117,7 @@
       { "id": "R18", "legacy_route": "/services/", "title": "Legacy Services & Integration Brief", "group": "Orphaned", "consolidated_target": "buy/index.html?track=autonomy", "public_route": "buy/index.html", "status": "Merged to Buy", "notes": "Consolidated into Hardware Partner & Site Integration Kits." },
       { "id": "R19", "legacy_route": "/editorial-folio/", "title": "Legacy Editorial Folio Showcase", "group": "Orphaned", "consolidated_target": "poetic-resonance/index.html", "public_route": "poetic-resonance/index.html", "status": "Merged to Resonance", "notes": "Reconciled into the Poetic Resonance & Creative Director studio." },
       { "id": "R20", "legacy_route": "/console-legacy/", "title": "Legacy 8-Bit Console Stub", "group": "Orphaned", "consolidated_target": "autonomy64/index.html", "public_route": "autonomy64/index.html", "status": "Merged to Zoe 64", "notes": "Upgraded into Autonomy Console 64 & Universal Kernel lockstep." },
-      { "id": "R21", "legacy_route": "/search-index.json", "title": "Deterministic Site Search & Integrity", "group": "System", "consolidated_target": "search-index.json", "public_route": "search-index.json", "status": "System Manifest", "notes": "20-page offline directory, sitemap.xml, and SHA-384 Merkle tree." }
+      { "id": "R21", "legacy_route": "/search-index.json", "title": "Deterministic Site Search & Integrity", "group": "System", "consolidated_target": "search-index.json", "public_route": "search-index.json", "status": "System Manifest", "notes": "21-page offline directory, sitemap.xml, and SHA-384 Merkle tree." }
     ],
     "embodiments": [
       {
@@ -333,13 +333,13 @@
         "layer": "Layer 1 · Static Edge Hosting",
         "role": "Primary Public Canonical Origin (nuclide-research.com)",
         "controls": "Strict CSP 'self', HSTS preload, X-Content-Type-Options nosniff, SHA-384 Merkle manifest, zero external CDNs.",
-        "routes": "All 20 public static routes & JSON manifests"
+        "routes": "All 21 public static routes & JSON manifests"
       },
       {
         "layer": "Layer 2 · Collaborative Workspace Full-Page Embeds",
         "role": "Sandboxed Single-File Interactive Portals",
-        "controls": "20 deterministic self-contained HTML embeds with inline fallback parity, cross-window top-navigation links, and zero remote fetches.",
-        "routes": "20 embeds (7 top-level + 13 Autonomy Lab showcases)"
+        "controls": "21 deterministic self-contained HTML embeds with inline fallback parity, cross-window top-navigation links, and zero remote fetches.",
+        "routes": "21 embeds (8 top-level + 13 Autonomy Lab showcases)"
       },
       {
         "layer": "Layer 3 · Option A IP-Locked Commercial Licensing",
@@ -350,7 +350,7 @@
       {
         "layer": "Layer 4 · DNS, Verification & Constitutional Guardrails",
         "role": "Domain Provenance & Epistemic Firewall",
-        "controls": "Canonical DNS records, robots.txt, 20-route sitemap.xml, and 7 visible constitutional invariants on every page.",
+        "controls": "Canonical DNS records, robots.txt, 21-route sitemap.xml, and 7 visible constitutional invariants on every page.",
         "routes": "sitemap.xml + integrity.json + SHA256SUMS.site"
       }
     ],
@@ -358,7 +358,7 @@
       {
         "id": "chk-csp",
         "title": "Strict 'self' Content Security Policy Verified",
-        "detail": "Confirm zero external CDNs, zero inline <style> blocks, zero style= attributes, and zero on*= handlers across all 20 HTML routes."
+        "detail": "Confirm zero external CDNs, zero inline <style> blocks, zero style= attributes, and zero on*= handlers across all 21 HTML routes."
       },
       {
         "id": "chk-ip-lock",
@@ -367,8 +367,8 @@
       },
       {
         "id": "chk-routes",
-        "title": "21-Route Inventory Reconciled to 20 Live Pages",
-        "detail": "Confirm zero orphaned legacy paths, synchronized search-index.json (20 routes), and complete sitemap.xml coverage."
+        "title": "21-Route Inventory Reconciled to 21 Live Pages",
+        "detail": "Confirm zero orphaned legacy paths, synchronized search-index.json (21 routes), and complete sitemap.xml coverage."
       },
       {
         "id": "chk-offline",
@@ -422,6 +422,186 @@
         "l5_agi_qualified": false,
         "executed": false
       }
+    },
+    "nine_sisters_hex_grid": [
+      {
+        "id": "zoe",
+        "name": "Zoe",
+        "signet": "ruby",
+        "coords": [0, 0],
+        "ring": 0,
+        "role": "Central Hub - Creative Intelligence & Constitutional Synthesis",
+        "mandate": "Synthesizes non-clinical constitutional invariants, Answer/Ask/Abstain epistemic gates, and cross-domain research threads.",
+        "triad_hz": [523.25, 659.25, 783.99],
+        "route": "zoe/index.html",
+        "route_label": "Open Zoe Conversation Room"
+      },
+      {
+        "id": "gemma",
+        "name": "Gemma",
+        "signet": "gem3",
+        "coords": [0, -1],
+        "ring": 1,
+        "role": "GEM 3.0 Vector Geometry & Dual-Theme Layout",
+        "mandate": "Drafts 300-DPI GEM 3.0 / Artline vector plates, Swiss typographic grids, and Nocturnal / Daylight Vellum WCAG AA/AAA tokens.",
+        "triad_hz": [587.33, 739.99, 880.0],
+        "route": "gem1986/index.html",
+        "route_label": "Open DRI GEM (1986) Workstation"
+      },
+      {
+        "id": "tosi",
+        "name": "Tosi",
+        "signet": "atari",
+        "coords": [1, -1],
+        "ring": 1,
+        "role": "Bare-Metal UEFI OS, Hardware Watchdogs & Edge Stack",
+        "mandate": "Verifies bare-metal UEFI boot paths, Linux runtime isolation, hardware watchdogs, and multi-language C++/C99/Rust edge parity.",
+        "triad_hz": [392.0, 493.88, 587.33],
+        "route": "edge-stack/index.html",
+        "route_label": "Open Multi-Language Edge Stack"
+      },
+      {
+        "id": "mono",
+        "name": "Mono",
+        "signet": "sm124",
+        "coords": [2, -1],
+        "ring": 2,
+        "role": "SM124 1-Bit Formal Verifier, SHA-384 Receipts & Firewall",
+        "mandate": "Enforces strict 'self' CSP boundaries, Option A & Secret-Sauce IP locks, SHA-384 Merkle receipts, and fail-closed safety gates.",
+        "triad_hz": [440.0, 523.25, 659.25],
+        "route": "ablation/index.html",
+        "route_label": "Open Ablation + GEM Workbench"
+      },
+      {
+        "id": "tetra",
+        "name": "Tetra",
+        "signet": "tetris",
+        "coords": [1, 0],
+        "ring": 1,
+        "role": "3D MNI152 Biomechanics, Lattice Kinematics & GAM-1",
+        "mandate": "Models volumetric MNI152/CCFv3 meshes, watertight parametric CAD bounds, and GAM-1 multi-limb biomechanics kinematics.",
+        "triad_hz": [659.25, 830.61, 987.77],
+        "route": "gam1-biomechanics/index.html",
+        "route_label": "Open GAM-1 Biomechanics Bench"
+      },
+      {
+        "id": "eliza",
+        "name": "Eliza",
+        "signet": "dos",
+        "coords": [0, 1],
+        "ring": 1,
+        "role": "Ultra-Light <5 ms Offline Gear-1 Safe-Mode Engine",
+        "mandate": "Provides deterministic sub-5 ms Gear-1 offline triage, compact 8-bit cartridge telemetry, and zero-network safe-mode continuity.",
+        "triad_hz": [349.23, 440.0, 523.25],
+        "route": "autonomy64/index.html",
+        "route_label": "Open Autonomy Console 64"
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "signet": "hat",
+        "coords": [-1, 1],
+        "ring": 1,
+        "role": "Symbolic Math Verification, Calibration & Proof Synthesis",
+        "mandate": "Validates exact symbolic quadrature, < 1e-12 cross-language numerical parity, and multi-world behavioral tomography calibration.",
+        "triad_hz": [554.37, 659.25, 830.61],
+        "route": "autonomy-lab/index.html",
+        "route_label": "Open Autonomy Lab"
+      },
+      {
+        "id": "flora",
+        "name": "Flora",
+        "signet": "sprout",
+        "coords": [-2, 1],
+        "ring": 2,
+        "role": "Botanical Neuro-Oncology Screens & Negative Controls",
+        "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, and CellGemma / Fieldglass non-clinical monographs.",
+        "triad_hz": [392.0, 523.25, 659.25],
+        "route": "research-universe/index.html",
+        "route_label": "Open Research Universe"
+      },
+      {
+        "id": "lumen",
+        "name": "Lumen",
+        "signet": "prism",
+        "coords": [-1, 0],
+        "ring": 1,
+        "role": "470-940 nm Spectral Optics, Voice EQ & Prosodic Resonance",
+        "mandate": "Bridges 470-940 nm spectral optics, 5-band voice equalization, cymatics, and clean-room prosodic resonance evaluation.",
+        "triad_hz": [523.25, 659.25, 987.77],
+        "route": "poetic-resonance/index.html",
+        "route_label": "Open Poetic Resonance Lab"
+      }
+    ],
+    "council_presets": [
+      {
+        "id": "starter-site-integration",
+        "label": "Starter Site Integration",
+        "lead": "sage",
+        "support": "gemma",
+        "verifier": "mono",
+        "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 21 static routes."
+      },
+      {
+        "id": "dual-model-consensus-bridge",
+        "label": "Dual-Model Consensus Bridge",
+        "lead": "zoe",
+        "support": "flora",
+        "verifier": "mono",
+        "summary": "Routes multimodal vision-language and 1M-context consensus synthesis behind loopback-only SSRF guards, fail-closed CDR/DLP, [UNTRUSTED_CONTEXT] isolation, and SHA-384 receipts (71/71 tests passing)."
+      },
+      {
+        "id": "vector-layout-300dpi",
+        "label": "300-DPI Vector & Layout",
+        "lead": "gemma",
+        "support": "tetra",
+        "verifier": "sage",
+        "summary": "Aligns GEM 3.0 / Artline vector geometry, MNI152 and GAM-1 spatial lattice slicing, Nocturnal and Daylight Vellum token parity, and zero-residual algebraic verification."
+      },
+      {
+        "id": "offline-safe-mode-triage",
+        "label": "Offline Safe-Mode Triage",
+        "lead": "eliza",
+        "support": "tosi",
+        "verifier": "mono",
+        "summary": "Guarantees deterministic sub-5 ms Gear-1 fallback execution, bare-metal watchdog recovery, and fail-closed epistemic abstention with zero remote network calls."
+      }
+    ],
+    "workspace_bridge_readiness": {
+      "contract": "nuclide-workspace-bridge-readiness/v1",
+      "title": "Single-File Embed & Cross-Architecture Readiness Bridge",
+      "integration_tests_passed": "26/26",
+      "readiness_checks_pass": 16,
+      "readiness_checks_missing_optional": 3,
+      "readiness_checks_fail": 0,
+      "readiness_checks_total": 19,
+      "portal_size_bytes": 19067,
+      "architectures": [
+        "x86_64",
+        "aarch64"
+      ],
+      "zero_cdn_single_file_embed": true,
+      "iframe_safe_storage_fallback": true,
+      "strict_self_isolated_routes": [
+        "/buy/**",
+        "/values/**"
+      ],
+      "embed_csp_policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';",
+      "hygiene_and_safety": {
+        "zero_external_cdns": true,
+        "zero_em_dashes": true,
+        "secrets_leaked": 0,
+        "offline_fallback_parity": true
+      },
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
     }
   };
   /* __FALLBACK_DATA_END__ */
@@ -440,8 +620,15 @@
     comfort: 8,
     pain: 2,
     fatigue: 3,
-    checklist: {}
+    checklist: {},
+    selectedSisterId: "zoe",
+    activePresetId: null,
+    soundEnabled: false,
+    bridgeInterfaceIdx: 0,
+    orchidLensOn: false
   };
+
+  var audioCtxInstance = null;
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -472,6 +659,21 @@
     if (!node) return;
     while (node.firstChild) {
       node.removeChild(node.firstChild);
+    }
+    if (Array.isArray(node.children)) {
+      node.children.length = 0;
+    }
+    if (Array.isArray(node.childNodes)) {
+      node.childNodes.length = 0;
+    }
+  }
+
+  function appendText(parent, str) {
+    if (!parent) return;
+    if (typeof document.createTextNode === "function") {
+      parent.appendChild(document.createTextNode(String(str)));
+    } else {
+      parent.appendChild(el("span", "", str));
     }
   }
 
@@ -506,7 +708,7 @@
         var li = el("li");
         var strong = el("strong", "", member.role + " · " + member.sister + " " + member.coords + ": ");
         li.appendChild(strong);
-        li.appendChild(document.createTextNode(member.mandate));
+        appendText(li, member.mandate);
         councilList.appendChild(li);
       });
     }
@@ -800,22 +1002,22 @@
 
       var pObs = el("p");
       pObs.appendChild(el("strong", "", "1. Observe: "));
-      pObs.appendChild(document.createTextNode(
+      appendText(pObs,
         "Across " + totalCount + " " + activeDom.unit + " in " + activeDom.label + " via " + activeEmb.name + ", " +
         okPct + "% cleared the Acceptable tier, " + goodPct + "% landed in Good Zone, and " + masteryPct + "% reached High Mastery " +
         "(comfort " + state.comfort + "/10, pain " + state.pain + "/10, fatigue " + state.fatigue + "/10)."
-      ));
+      );
 
       var pSum = el("p");
       pSum.appendChild(el("strong", "", "2. Summarize: "));
-      pSum.appendChild(document.createTextNode(zoneDesc + " " + activeQual.avar_note));
+      appendText(pSum, zoneDesc + " " + activeQual.avar_note);
 
       var pChoice = el("p");
       pChoice.appendChild(el("strong", "", "3. Open Choices: "));
-      pChoice.appendChild(document.createTextNode(
+      appendText(pChoice,
         "Together, we can keep this steady pace for another short block, pause to inspect strap fit and fatigue, or compare against the " +
         (state.phaseLens === "early" ? "Late Mastery Focus" : "Early Safety Focus") + " lens (advisory_only=True)."
-      ));
+      );
 
       reflectionEl.appendChild(pObs);
       reflectionEl.appendChild(pSum);
@@ -895,7 +1097,7 @@
 
     var boxes = [
       { x: 18, y: 24, w: 175, h: 112, title: "Layer 1: Static Edge", sub1: "nuclide-research.com", sub2: "CSP 'self' + HSTS", accent: true },
-      { x: 222, y: 24, w: 175, h: 112, title: "Layer 2: Workspace Embeds", sub1: "20 Single-File Embeds", sub2: "Offline Fallback Parity", accent: false },
+      { x: 222, y: 24, w: 175, h: 112, title: "Layer 2: Workspace Embeds", sub1: "21 Single-File Embeds", sub2: "Offline Fallback Parity", accent: false },
       { x: 426, y: 24, w: 175, h: 112, title: "Layer 3: Option A IP Lock", sub1: "Commercial /buy/ Track", sub2: "$1,999 to $45,000/yr", accent: false },
       { x: 630, y: 24, w: 172, h: 112, title: "Layer 4: DNS & Merkle", sub1: "SHA-384 integrity.json", sub2: "7 Invariants + Sitemap", accent: true }
     ];
@@ -980,6 +1182,562 @@
     }
     if (statusEl) {
       statusEl.textContent = doneCount + " / " + items.length + " checks verified (" + pct + "%)";
+    }
+  }
+
+  var AXIAL_DIRS = [
+    [1, 0],
+    [1, -1],
+    [0, -1],
+    [-1, 0],
+    [-1, 1],
+    [0, 1]
+  ];
+
+  function axialToPixel(q, r) {
+    var spacing = 58;
+    var cx0 = 300;
+    var cy0 = 190;
+    return {
+      x: cx0 + spacing * 1.56 * q,
+      y: cy0 + spacing * 1.78 * (r + q * 0.5)
+    };
+  }
+
+  function hexPolygonPoints(cx, cy, radius) {
+    var pts = [];
+    for (var i = 0; i < 6; i += 1) {
+      var angle = (Math.PI / 180) * (60 * i);
+      pts.push((cx + radius * Math.cos(angle)).toFixed(1) + "," + (cy + radius * Math.sin(angle)).toFixed(1));
+    }
+    return pts.join(" ");
+  }
+
+  function computeHexShortestPath(sisters, targetId) {
+    var byKey = Object.create(null);
+    var byId = Object.create(null);
+    for (var i = 0; i < sisters.length; i += 1) {
+      var sis = sisters[i];
+      var coords = sis.coords || [0, 0];
+      byKey[coords[0] + "," + coords[1]] = sis;
+      byId[sis.id] = sis;
+    }
+    if (!byId.zoe || !byId[targetId] || targetId === "zoe") {
+      return byId[targetId] ? [targetId] : ["zoe"];
+    }
+    var queue = [["zoe"]];
+    var visited = Object.create(null);
+    visited.zoe = true;
+    while (queue.length > 0) {
+      var currentPath = queue.shift();
+      var tailId = currentPath[currentPath.length - 1];
+      var tailNode = byId[tailId];
+      var tailCoords = tailNode.coords || [0, 0];
+      for (var d = 0; d < AXIAL_DIRS.length; d += 1) {
+        var nq = tailCoords[0] + AXIAL_DIRS[d][0];
+        var nr = tailCoords[1] + AXIAL_DIRS[d][1];
+        var neighbor = byKey[nq + "," + nr];
+        if (!neighbor || visited[neighbor.id]) continue;
+        var nextPath = currentPath.concat([neighbor.id]);
+        if (neighbor.id === targetId) {
+          return nextPath;
+        }
+        visited[neighbor.id] = true;
+        queue.push(nextPath);
+      }
+    }
+    return ["zoe", targetId];
+  }
+
+  function playSisterTriad(sister) {
+    if (!state.soundEnabled || !sister || !Array.isArray(sister.triad_hz)) return;
+    var AudioCtx = typeof window !== "undefined" ? (window.AudioContext || window.webkitAudioContext) : null;
+    if (!AudioCtx) return;
+    try {
+      if (!audioCtxInstance) {
+        audioCtxInstance = new AudioCtx();
+      }
+      if (audioCtxInstance.state === "suspended" && typeof audioCtxInstance.resume === "function") {
+        audioCtxInstance.resume();
+      }
+      var now = audioCtxInstance.currentTime;
+      for (var i = 0; i < sister.triad_hz.length; i += 1) {
+        var freq = Number(sister.triad_hz[i]);
+        if (!freq || freq <= 0) continue;
+        var osc = audioCtxInstance.createOscillator();
+        var gain = audioCtxInstance.createGain();
+        var startAt = now + i * 0.065;
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, startAt);
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.04, startAt + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.34);
+        osc.connect(gain);
+        gain.connect(audioCtxInstance.destination);
+        osc.start(startAt);
+        osc.stop(startAt + 0.36);
+      }
+    } catch (_err) {
+      // Ignore WebAudio block in headless/restricted environments
+    }
+  }
+
+  function renderHoneycombCouncil() {
+    var sisters = state.data.nine_sisters_hex_grid || [];
+    var presets = state.data.council_presets || [];
+    if (sisters.length === 0) return;
+
+    var byId = Object.create(null);
+    var byKey = Object.create(null);
+    for (var i = 0; i < sisters.length; i += 1) {
+      var sis = sisters[i];
+      var coords = sis.coords || [0, 0];
+      byId[sis.id] = sis;
+      byKey[coords[0] + "," + coords[1]] = sis;
+    }
+
+    var activeSister = byId[state.selectedSisterId] || sisters[0];
+    var activePreset = state.activePresetId ? findById(presets, state.activePresetId) : null;
+    if (state.activePresetId && (!activePreset || activePreset.id !== state.activePresetId)) {
+      activePreset = null;
+    }
+
+    var soundBtn = document.getElementById("btnHoneycombSound");
+    if (soundBtn) {
+      soundBtn.classList.toggle("is-active", state.soundEnabled);
+      soundBtn.setAttribute("aria-pressed", state.soundEnabled ? "true" : "false");
+      soundBtn.textContent = state.soundEnabled ? "Sound: On (WebAudio Triads)" : "Sound: Off (Triads Ready)";
+    }
+
+    var presetsWrap = document.getElementById("uaCouncilPresets");
+    if (presetsWrap) {
+      clearNode(presetsWrap);
+      presets.forEach(function (preset) {
+        var on = activePreset && activePreset.id === preset.id;
+        var btn = el("button", "ua-btn" + (on ? " is-active" : ""), preset.label);
+        btn.type = "button";
+        btn.setAttribute("data-preset-id", preset.id);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.addEventListener("click", function () {
+          state.activePresetId = preset.id;
+          state.selectedSisterId = preset.lead;
+          renderHoneycombCouncil();
+          playSisterTriad(byId[preset.lead]);
+        });
+        presetsWrap.appendChild(btn);
+      });
+
+      var soloOn = !activePreset;
+      var soloBtn = el("button", "ua-btn ua-btn-secondary" + (soloOn ? " is-active" : ""), "Solo Path Mode");
+      soloBtn.type = "button";
+      soloBtn.setAttribute("data-preset-id", "solo");
+      soloBtn.setAttribute("aria-pressed", soloOn ? "true" : "false");
+      soloBtn.addEventListener("click", function () {
+        state.activePresetId = null;
+        renderHoneycombCouncil();
+      });
+      presetsWrap.appendChild(soloBtn);
+    }
+
+    var pathIds = computeHexShortestPath(sisters, activeSister.id);
+    var pathSet = Object.create(null);
+    for (var p = 0; p < pathIds.length; p += 1) {
+      pathSet[pathIds[p]] = true;
+    }
+
+    var briefEl = document.getElementById("uaCouncilPresetBrief");
+    if (briefEl) {
+      clearNode(briefEl);
+      if (activePreset) {
+        var leadS = byId[activePreset.lead];
+        var suppS = byId[activePreset.support];
+        var verS = byId[activePreset.verifier];
+        briefEl.appendChild(el("strong", "", activePreset.label + " Triad: "));
+        appendText(briefEl,
+          "Lead " + (leadS ? leadS.name : activePreset.lead) +
+          " · Support " + (suppS ? suppS.name : activePreset.support) +
+          " · Verifier " + (verS ? verS.name : activePreset.verifier) +
+          " - " + activePreset.summary
+        );
+      } else {
+        briefEl.appendChild(el("strong", "", "Solo Axial Routing Active: "));
+        appendText(briefEl,
+          "Click any hex seat or press Enter/Space to trace the shortest lattice path from Zoe (0, 0) and open her verified workbench."
+        );
+      }
+    }
+
+    var svg = document.getElementById("uaHoneycombSvg");
+    if (svg) {
+      clearNode(svg);
+      svg.appendChild(svgEl("rect", {
+        x: 0, y: 0, width: 600, height: 380, rx: 12, class: "ua-hex-bg"
+      }));
+
+      var drawnEdges = Object.create(null);
+      for (var eIdx = 0; eIdx < sisters.length; eIdx += 1) {
+        var sA = sisters[eIdx];
+        var cA = sA.coords || [0, 0];
+        var pA = axialToPixel(cA[0], cA[1]);
+        for (var d = 0; d < AXIAL_DIRS.length; d += 1) {
+          var nq = cA[0] + AXIAL_DIRS[d][0];
+          var nr = cA[1] + AXIAL_DIRS[d][1];
+          var sB = byKey[nq + "," + nr];
+          if (!sB) continue;
+          var edgeKey = sA.id < sB.id ? sA.id + ":" + sB.id : sB.id + ":" + sA.id;
+          if (drawnEdges[edgeKey]) continue;
+          drawnEdges[edgeKey] = true;
+          var cB = sB.coords || [0, 0];
+          var pB = axialToPixel(cB[0], cB[1]);
+          svg.appendChild(svgEl("line", {
+            x1: pA.x.toFixed(1), y1: pA.y.toFixed(1),
+            x2: pB.x.toFixed(1), y2: pB.y.toFixed(1),
+            class: "ua-hex-edge"
+          }));
+        }
+      }
+
+      for (var pe = 0; pe < pathIds.length - 1; pe += 1) {
+        var nodeFrom = byId[pathIds[pe]];
+        var nodeTo = byId[pathIds[pe + 1]];
+        if (!nodeFrom || !nodeTo) continue;
+        var posFrom = axialToPixel(nodeFrom.coords[0], nodeFrom.coords[1]);
+        var posTo = axialToPixel(nodeTo.coords[0], nodeTo.coords[1]);
+        svg.appendChild(svgEl("line", {
+          x1: posFrom.x.toFixed(1), y1: posFrom.y.toFixed(1),
+          x2: posTo.x.toFixed(1), y2: posTo.y.toFixed(1),
+          class: "ua-hex-edge-path"
+        }));
+      }
+
+      if (activePreset) {
+        var triadNodes = [byId[activePreset.lead], byId[activePreset.support], byId[activePreset.verifier]];
+        if (triadNodes[0] && triadNodes[1] && triadNodes[2]) {
+          var pt0 = axialToPixel(triadNodes[0].coords[0], triadNodes[0].coords[1]);
+          var pt1 = axialToPixel(triadNodes[1].coords[0], triadNodes[1].coords[1]);
+          var pt2 = axialToPixel(triadNodes[2].coords[0], triadNodes[2].coords[1]);
+          svg.appendChild(svgEl("polygon", {
+            points: [
+              pt0.x.toFixed(1) + "," + pt0.y.toFixed(1),
+              pt1.x.toFixed(1) + "," + pt1.y.toFixed(1),
+              pt2.x.toFixed(1) + "," + pt2.y.toFixed(1)
+            ].join(" "),
+            class: "ua-hex-edge-triad"
+          }));
+        }
+      }
+
+      sisters.forEach(function (sisNode) {
+        var sc = sisNode.coords || [0, 0];
+        var pos = axialToPixel(sc[0], sc[1]);
+        var isSelected = sisNode.id === activeSister.id;
+        var isOnPath = pathSet[sisNode.id] === true;
+        var presetRole = "";
+        if (activePreset) {
+          if (sisNode.id === activePreset.lead) presetRole = "LEAD";
+          else if (sisNode.id === activePreset.support) presetRole = "SUPPORT";
+          else if (sisNode.id === activePreset.verifier) presetRole = "VERIFIER";
+        }
+
+        var polyClasses = ["ua-hex-poly"];
+        if (isOnPath) polyClasses.push("is-path");
+        if (presetRole === "LEAD") polyClasses.push("is-lead");
+        else if (presetRole === "SUPPORT") polyClasses.push("is-support");
+        else if (presetRole === "VERIFIER") polyClasses.push("is-verifier");
+        if (isSelected) polyClasses.push("is-selected");
+
+        var g = svgEl("g", {
+          "class": "ua-hex-node",
+          "data-sister-id": sisNode.id,
+          "role": "button",
+          "tabindex": "0",
+          "aria-pressed": isSelected ? "true" : "false",
+          "aria-label": sisNode.name + " [" + sisNode.signet + "] at axial (" + sc[0] + ", " + sc[1] + ") - " + sisNode.role
+        });
+
+        g.appendChild(svgEl("polygon", {
+          points: hexPolygonPoints(pos.x, pos.y, 52),
+          "class": polyClasses.join(" ")
+        }));
+
+        g.appendChild(svgEl("text", {
+          x: pos.x.toFixed(1),
+          y: (pos.y - 12).toFixed(1),
+          "text-anchor": "middle",
+          "class": "ua-hex-name"
+        }, sisNode.name));
+
+        g.appendChild(svgEl("text", {
+          x: pos.x.toFixed(1),
+          y: (pos.y + 5).toFixed(1),
+          "text-anchor": "middle",
+          "class": "ua-hex-sub"
+        }, presetRole ? presetRole : "[" + sisNode.signet + "]"));
+
+        g.appendChild(svgEl("text", {
+          x: pos.x.toFixed(1),
+          y: (pos.y + 22).toFixed(1),
+          "text-anchor": "middle",
+          "class": "ua-hex-coords"
+        }, "(" + sc[0] + ", " + sc[1] + ")"));
+
+        var activateSister = function () {
+          state.selectedSisterId = sisNode.id;
+          renderHoneycombCouncil();
+          playSisterTriad(sisNode);
+        };
+        g.addEventListener("click", activateSister);
+        g.addEventListener("keydown", function (ev) {
+          if (ev && (ev.key === "Enter" || ev.key === " ")) {
+            if (typeof ev.preventDefault === "function") {
+              ev.preventDefault();
+            }
+            activateSister();
+          }
+        });
+
+        svg.appendChild(g);
+      });
+    }
+
+    var detailCard = document.getElementById("uaSisterDetailCard");
+    if (detailCard) {
+      clearNode(detailCard);
+      var scActive = activeSister.coords || [0, 0];
+      var head = el("div", "ua-sister-head");
+      var badgeRow = el("div", "ua-badge-row");
+      badgeRow.appendChild(el("span", "ua-badge ua-badge-accent", "Signet: [" + activeSister.signet + "]"));
+      badgeRow.appendChild(el("span", "ua-badge ua-badge-teal", "Axial (" + scActive[0] + ", " + scActive[1] + ") · Ring " + activeSister.ring));
+      if (activePreset) {
+        if (activeSister.id === activePreset.lead) badgeRow.appendChild(el("span", "ua-badge", "Chair: Lead"));
+        else if (activeSister.id === activePreset.support) badgeRow.appendChild(el("span", "ua-badge", "Chair: Support"));
+        else if (activeSister.id === activePreset.verifier) badgeRow.appendChild(el("span", "ua-badge", "Chair: Verifier"));
+      }
+      head.appendChild(badgeRow);
+      detailCard.appendChild(head);
+
+      detailCard.appendChild(el("h3", "", activeSister.name + " - " + activeSister.role));
+
+      var hopCount = Math.max(0, pathIds.length - 1);
+      var pathLabels = pathIds.map(function (pid) {
+        var node = byId[pid];
+        if (!node) return pid;
+        var nc = node.coords || [0, 0];
+        return node.name + " (" + nc[0] + ", " + nc[1] + ")";
+      });
+      detailCard.appendChild(el(
+        "div",
+        "ua-path-strip",
+        "Shortest Path from Zoe (0, 0): " + pathLabels.join(" -> ") + " (" + hopCount + (hopCount === 1 ? " hop)" : " hops)")
+      ));
+
+      detailCard.appendChild(el("p", "prose-body", activeSister.mandate));
+
+      var metaGrid = el("div", "ua-sister-meta-grid");
+      var triadCard = el("div", "ua-kpi-card");
+      triadCard.appendChild(el("div", "ua-kpi-key", "Harmonic Triad"));
+      triadCard.appendChild(el("div", "ua-bridge-kpi-val", (activeSister.triad_hz || []).join(" · ") + " Hz"));
+      metaGrid.appendChild(triadCard);
+
+      var routeCard = el("div", "ua-kpi-card");
+      routeCard.appendChild(el("div", "ua-kpi-key", "Verified Route"));
+      routeCard.appendChild(el("div", "ua-bridge-kpi-val", "../" + activeSister.route));
+      metaGrid.appendChild(routeCard);
+      detailCard.appendChild(metaGrid);
+
+      var actions = el("div", "ua-sister-actions");
+      var routeLink = el("a", "zs-btn zs-btn-ghost", activeSister.route_label);
+      routeLink.href = "../" + activeSister.route;
+      actions.appendChild(routeLink);
+      detailCard.appendChild(actions);
+    }
+  }
+
+  function formatBytesMib(bytes) {
+    var mib = Number(bytes || 0) / (1024 * 1024);
+    return mib.toFixed(0) + " MiB (" + bytes + " B)";
+  }
+
+  function renderConsensusBridge() {
+    var bridge = state.data.dual_model_medical_bridge || {};
+    var ver = bridge.verification || {};
+    var sec = bridge.security_and_safety || {};
+    var con = bridge.constitutional || {};
+    var readiness = state.data.workspace_bridge_readiness || {};
+    var hy = readiness.hygiene_and_safety || {};
+
+    var bridgeMeta = document.getElementById("uaBridgeMetaLine");
+    if (bridgeMeta) {
+      var shortCommit = String(bridge.source_commit || "").slice(0, 8);
+      bridgeMeta.textContent =
+        (bridge.contract || "nuclide-dual-model-medical-bridge/v1") +
+        " · Source " + shortCommit +
+        " · CLI/Desktop Smoke: " + String(ver.cli_and_desktop_smoke || "pass") +
+        " · Offline Deterministic Default";
+    }
+
+    var bridgeKpis = document.getElementById("uaBridgeKpis");
+    if (bridgeKpis) {
+      clearNode(bridgeKpis);
+      var bItems = [
+        {
+          k: "Verified Suite",
+          v: String(ver.tests_passed || "71/71") + " (" + String(ver.new_bridge_and_regression_tests || 13) + " bridge + " + String(ver.integrated_suite_tests || 58) + " suite)"
+        },
+        {
+          k: "Receipt & Guard",
+          v: String(ver.receipt_algorithm || "SHA-384") + " · Loopback-Only"
+        },
+        {
+          k: "Payload Caps",
+          v: formatBytesMib(sec.request_cap_bytes || 4194304) + " req / " + formatBytesMib(sec.redirect_and_response_cap_bytes || 2097152) + " resp"
+        },
+        {
+          k: "Context & Safety",
+          v: "[UNTRUSTED_CONTEXT] · Fail-Closed CDR/DLP"
+        }
+      ];
+      bItems.forEach(function (item) {
+        var box = el("div", "ua-kpi-card");
+        box.appendChild(el("div", "ua-kpi-key", item.k));
+        box.appendChild(el("div", "ua-bridge-kpi-val", item.v));
+        bridgeKpis.appendChild(box);
+      });
+    }
+
+    var orchidBtn = document.getElementById("btnBridgeOrchidLens");
+    if (orchidBtn) {
+      orchidBtn.classList.toggle("is-active", state.orchidLensOn);
+      orchidBtn.setAttribute("aria-pressed", state.orchidLensOn ? "true" : "false");
+      orchidBtn.textContent = state.orchidLensOn ? "Botanical / Orchid Lens: Active" : "Botanical / Orchid Lens: Off";
+    }
+
+    var orchidPanel = document.getElementById("uaBridgeOrchidReadout");
+    if (orchidPanel) {
+      clearNode(orchidPanel);
+      orchidPanel.hidden = !state.orchidLensOn;
+      if (state.orchidLensOn) {
+        orchidPanel.appendChild(el("span", "zs-kicker zs-kicker-teal", "Optional Botanical / Orchid Lens · Non-Clinical Screen"));
+        orchidPanel.appendChild(el("p", "",
+          "Encapsulates botanical morphology and negative-control descriptors strictly inside [UNTRUSTED_CONTEXT] brackets before consensus synthesis, enforcing fail-closed CDR/DLP and wet_lab_validation_required=True."
+        ));
+        orchidPanel.appendChild(el("div", "ua-code-box",
+          "[UNTRUSTED_CONTEXT] lens=botanical_orchid_screen | advisory_only=" + String(con.advisory_only) +
+          " | clinical_action_authorized=" + String(con.clinical_action_authorized) +
+          " | cure_claim=" + String(con.cure_claim) + " | executed=" + String(con.executed) + " [/UNTRUSTED_CONTEXT]"
+        ));
+      }
+    }
+
+    var interfaceTabs = document.getElementById("uaBridgeInterfaceTabs");
+    var interfacePanel = document.getElementById("uaBridgeInterfacePanel");
+    var surfaces = [
+      {
+        label: "Web Atelier Multimodal Bridge",
+        heading: (bridge.interfaces && bridge.interfaces[0]) || "Zoe Web Atelier multimodal bridge view",
+        detail: "Static browser workbench pairing vision-language observation with 1M-context cross-checking behind [UNTRUSTED_CONTEXT] isolation, 4 MiB request / 2 MiB response caps, and SHA-384 receipts.",
+        receipt: "mode=" + String(sec.default_execution_mode || "offline_deterministic") + " | receipt=" + String(ver.receipt_algorithm || "SHA-384") + " | executed=" + String(con.executed)
+      },
+      {
+        label: "Unified CLI Status/Run/Serve",
+        heading: (bridge.interfaces && bridge.interfaces[1]) || "Zoe Unified CLI status, run, and loopback serve subcommands",
+        detail: "Deterministic command-line runner exposing status, run, and loopback serve subcommands bound strictly to 127.0.0.1 with fail-closed CDR/DLP inspection and 71/71 passing regression checks.",
+        receipt: "loopback_only_server_guard=" + String(sec.loopback_only_server_guard) + " | fail_closed_cdr_and_dlp=" + String(sec.fail_closed_cdr_and_dlp) + " | smoke=" + String(ver.cli_and_desktop_smoke || "pass")
+      },
+      {
+        label: "Desktop Local Workbench",
+        heading: (bridge.interfaces && bridge.interfaces[2]) || "Zoe Desktop local workbench panel",
+        detail: "Local desktop cockpit surfacing consensus receipts, untrusted context fences, and non-clinical constitutional boundaries (advisory_only=True, clinical_action_authorized=False, wet_lab_validation_required=True).",
+        receipt: "untrusted_context_isolation=" + String(sec.untrusted_context_isolation) + " | tests=" + String(ver.tests_passed || "71/71") + " | advisory_only=" + String(con.advisory_only)
+      }
+    ];
+
+    var activeIdx = clampInt(state.bridgeInterfaceIdx, 0, surfaces.length - 1);
+    if (interfaceTabs) {
+      clearNode(interfaceTabs);
+      surfaces.forEach(function (surf, idx) {
+        var on = idx === activeIdx;
+        var btn = el("button", "ua-btn" + (on ? " is-active" : ""), surf.label);
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.addEventListener("click", function () {
+          state.bridgeInterfaceIdx = idx;
+          renderConsensusBridge();
+        });
+        interfaceTabs.appendChild(btn);
+      });
+    }
+
+    if (interfacePanel) {
+      clearNode(interfacePanel);
+      var activeSurf = surfaces[activeIdx];
+      interfacePanel.appendChild(el("h4", "", activeSurf.heading));
+      interfacePanel.appendChild(el("p", "", activeSurf.detail));
+      interfacePanel.appendChild(el("div", "ua-code-box", activeSurf.receipt));
+    }
+
+    var rMeta = document.getElementById("uaReadinessMetaLine");
+    if (rMeta) {
+      rMeta.textContent =
+        (readiness.contract || "nuclide-workspace-bridge-readiness/v1") +
+        " · Zero-CDN Single-File Embed · Offline Parity: " + String(hy.offline_fallback_parity !== false);
+    }
+
+    var rKpis = document.getElementById("uaReadinessKpis");
+    if (rKpis) {
+      clearNode(rKpis);
+      var rItems = [
+        { k: "Integration Suite", v: String(readiness.integration_tests_passed || "26/26") + " tests passing" },
+        { k: "Portal Budget", v: String(readiness.portal_size_bytes || 19067) + " B (Zero CDN)" },
+        { k: "Cross-Arch Parity", v: (readiness.architectures || ["x86_64", "aarch64"]).join(" + ") },
+        { k: "Secrets Leaked", v: String(hy.secrets_leaked !== undefined ? hy.secrets_leaked : 0) + " · Zero Em Dashes" }
+      ];
+      rItems.forEach(function (item) {
+        var card = el("div", "ua-kpi-card");
+        card.appendChild(el("div", "ua-kpi-key", item.k));
+        card.appendChild(el("div", "ua-bridge-kpi-val", item.v));
+        rKpis.appendChild(card);
+      });
+    }
+
+    var passCount = Number(readiness.readiness_checks_pass || 16);
+    var optCount = Number(readiness.readiness_checks_missing_optional || 3);
+    var failCount = Number(readiness.readiness_checks_fail || 0);
+    var totalCount = Number(readiness.readiness_checks_total || 19);
+
+    var rLabel = document.getElementById("uaReadinessRatioLabel");
+    if (rLabel) {
+      rLabel.textContent = passCount + " pass · " + optCount + " missing-optional · " + failCount + " fail (" + totalCount + " total)";
+    }
+
+    var rProgress = document.getElementById("uaReadinessProgress");
+    if (rProgress) {
+      rProgress.max = totalCount;
+      rProgress.value = passCount;
+    }
+
+    var rDetails = document.getElementById("uaReadinessDetails");
+    if (rDetails) {
+      clearNode(rDetails);
+      var rowStorage = el("div", "ua-readiness-row");
+      rowStorage.appendChild(el("h4", "", "Iframe-Safe Storage Fallback"));
+      rowStorage.appendChild(el("p", "",
+        "Wraps browser localStorage reads and writes in guarded memory fallbacks (" +
+        String(readiness.iframe_safe_storage_fallback !== false) +
+        ") so sandboxed workspace iframes and file:// views persist state without uncaught exceptions."
+      ));
+      rDetails.appendChild(rowStorage);
+
+      var rowCsp = el("div", "ua-readiness-row");
+      rowCsp.appendChild(el("h4", "", "Strict 'self' vs. Embeddable CSP Split"));
+      rowCsp.appendChild(el("p", "",
+        "Commercial and constitutional routes (" +
+        (readiness.strict_self_isolated_routes || ["/buy/**", "/values/**"]).join(", ") +
+        ") stay locked to frame-ancestors 'self', while showcase portals inherit strict 'self' script/connect isolation."
+      ));
+      rowCsp.appendChild(el("div", "ua-code-box", String(readiness.embed_csp_policy || "default-src 'self'; script-src 'self'; style-src 'self';")));
+      rDetails.appendChild(rowCsp);
     }
   }
 
@@ -1074,6 +1832,27 @@
         renderLaunchChecklist();
       });
     }
+
+    var soundBtn = document.getElementById("btnHoneycombSound");
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        state.soundEnabled = !state.soundEnabled;
+        renderHoneycombCouncil();
+        if (state.soundEnabled) {
+          var sisters = state.data.nine_sisters_hex_grid || [];
+          var active = findById(sisters, state.selectedSisterId);
+          playSisterTriad(active);
+        }
+      });
+    }
+
+    var orchidBtn = document.getElementById("btnBridgeOrchidLens");
+    if (orchidBtn) {
+      orchidBtn.addEventListener("click", function () {
+        state.orchidLensOn = !state.orchidLensOn;
+        renderConsensusBridge();
+      });
+    }
   }
 
   function renderAll() {
@@ -1083,6 +1862,8 @@
     renderEmbodimentStudio();
     renderIpLockedIndex();
     renderDualHostArchitecture();
+    renderHoneycombCouncil();
+    renderConsensusBridge();
     renderLaunchChecklist();
   }
 

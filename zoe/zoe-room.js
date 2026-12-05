@@ -936,6 +936,7 @@
         renderFollowups();
         renderTranscript(true);
         renderTelemetry();
+        renderSessionDigest();
       });
       host.appendChild(btn);
     });
@@ -1003,6 +1004,57 @@
     }
   }
 
+  function computeFnv64Hex(text) {
+    var str = String(text || "");
+    var h1 = 0x811c9dc5;
+    var h2 = 0x9e3779b9;
+    for (var i = 0; i < str.length; i += 1) {
+      var c = str.charCodeAt(i);
+      h1 ^= c;
+      h1 = (h1 + ((h1 << 1) + (h1 << 4) + (h1 << 7) + (h1 << 8) + (h1 << 24))) >>> 0;
+      h2 ^= (c + i) & 0xff;
+      h2 = (h2 + ((h2 << 1) + (h2 << 4) + (h2 << 7) + (h2 << 8) + (h2 << 24))) >>> 0;
+    }
+    var hex1 = ("00000000" + h1.toString(16)).slice(-8);
+    var hex2 = ("00000000" + h2.toString(16)).slice(-8);
+    return "0x" + hex1 + hex2;
+  }
+
+  function renderSessionDigest() {
+    if (typeof document === "undefined" || typeof document.getElementById !== "function") {
+      return;
+    }
+    var outEl = document.getElementById("zoeDigestOut");
+    if (!outEl) {
+      return;
+    }
+    var thread = findThread(state.activeThreadId);
+    var extras = state.appendedTurns[thread.id] || [];
+    var allTurns = thread.turns.concat(extras);
+    var candidates = state.activeCandidates || thread.candidates;
+    var level = getStrictnessLevel(state.strictness);
+    var decision = computeDecision(candidates, level.threshold);
+
+    var transcriptLines = allTurns.map(function (t, idx) {
+      var tag = t.role === "zoe" ? ("ZOE[" + (t.refusal ? "REFUSAL" : (t.regime || decision.regime)) + "]") : "RESEARCHER";
+      return String(idx + 1) + ":" + tag + ":" + String(t.text || "");
+    }).join("\n");
+
+    var digestHex = computeFnv64Hex(
+      thread.id + "|" + level.key + "|" + decision.regime + "|" + transcriptLines
+    );
+
+    outEl.textContent = [
+      "NUCLIDE ZOE ROOM · DETERMINISTIC SESSION DIGEST (PLAIN TEXT)",
+      "thread=" + thread.id + " | strictness=" + level.key + " (" + level.threshold.toFixed(2) + ") | gate=" + decision.regime + " (" + decision.count + "/" + candidates.length + " clear)",
+      "turns_total=" + allTurns.length + " | appended_turns=" + extras.length + " | external_actions=0",
+      "epistemic_firewall=measurement != evidence != belief update != action",
+      "invariants=advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False",
+      "deterministic_transcript_tag=" + digestHex + " (plain-text 64-bit session tag)",
+      "verified_manifest_provenance=../integrity.json (offline site manifest)"
+    ].join("\n");
+  }
+
   function selectThreadAndCap(threadId, capId) {
     var thread = findThread(threadId);
     state.activeThreadId = thread.id;
@@ -1013,6 +1065,7 @@
     renderFollowups();
     renderTranscript(false);
     renderTelemetry();
+    renderSessionDigest();
   }
 
   function buildOfflineResponse(rawPrompt) {
@@ -1125,7 +1178,76 @@
       };
     }
 
-    // 3. Domain Intents (uncertainty & decision-gate queries)
+    // 3. Domain Intents (consensus bridge, embed CSP, 9-sister council, uncertainty & workbench queries)
+    if (/\b(consensus\s+bridge|dual-model|medical\s+bridge|1m-context|untrusted_context|cdr|dlp)\b/.test(low)) {
+      return {
+        refusal: false,
+        candidates: [
+          { label: "Loopback-fenced 71/71 consensus bridge", prob: 0.72 },
+          { label: "Unvalidated single-model hypothesis", prob: 0.17 },
+          { label: "Unfenced external endpoint call", prob: 0.11 }
+        ],
+        text: "Dual-Model Medical Vision-Language & 1M-Context Consensus Bridge runs behind a loopback-only server guard with fail-closed CDR/DLP, 4 MiB request / 2 MiB response caps, [UNTRUSTED_CONTEXT] isolation, and SHA-384 receipts (71/71 tests: 13 bridge/regression + 58 integrated suite).",
+        blocks: [
+          {
+            label: "Epistemic Firewall & Bridge Fence",
+            zoe: true,
+            text: "advisory_only=True · clinical_action_authorized=False · external_actions=0 · executed=False. Optional Botanical / Orchid Lens outputs remain computational measurements requiring human and wet-lab validation."
+          },
+          {
+            label: "Next Verification Step",
+            text: "Inspect the interactive 3-interface switcher and readiness card in ../unified-architecture/index.html#consensus-bridge."
+          }
+        ]
+      };
+    }
+
+    if (/\b(single-file|embed\s+csp|frame-ancestors|readiness|workspace\s+bridge|x86_64|aarch64|19067|19,067)\b/.test(low)) {
+      return {
+        refusal: false,
+        candidates: [
+          { label: "Zero-CDN 'self' CSP + iframe storage fallback", prob: 0.74 },
+          { label: "Third-party CDN script injection", prob: 0.15 },
+          { label: "Unbounded cross-origin framing on /buy", prob: 0.11 }
+        ],
+        text: "The Single-File Embed & Cross-Architecture Readiness Bridge passes 26/26 integration tests and 16/19 readiness checks (3 optional external-host checks, 0 failures) inside a 19,067-byte zero-CDN bundle with x86_64 and aarch64 parity and iframe-safe localStorage fallback.",
+        blocks: [
+          {
+            label: "CSP & Framing Split",
+            code: "connect-src 'self' | script-src 'self' | style-src 'self' | object-src 'none'\n/buy/** and /values/** stay locked to frame-ancestors 'self'\nzero external CDNs · zero inline <style> or style= attributes"
+          },
+          {
+            label: "Epistemic Firewall",
+            zoe: true,
+            text: "measurement != evidence != belief update != action. Strict CSP blocks inline script/style execution before any turn renders."
+          }
+        ]
+      };
+    }
+
+    if (/\b(9-sister|nine-sister|nine\s+sister|honeycomb|council\s+route|hex\s+grid|hexagonal)\b/.test(low)) {
+      return {
+        refusal: false,
+        candidates: [
+          { label: "Deterministic 3-chair hex council routing", prob: 0.69 },
+          { label: "Single-perspective unverified pass", prob: 0.19 },
+          { label: "Unbounded free-form delegation", prob: 0.12 }
+        ],
+        text: "The 9-Sister flat-topped hexagonal Honeycomb maps Zoe (0,0) as Central Hub surrounded by Gemma (0,-1), Tosi (1,-1), Mono (2,-1), Tetra (1,0), Eliza (0,1), Sage (-1,1), Flora (-2,1), and Lumen (-1,0), assigning Lead, Support, and Verifier chairs across four deterministic presets.",
+        blocks: [
+          {
+            label: "Council Presets & Epistemic Firewall",
+            zoe: true,
+            text: "Presets route Starter Site Integration (Sage/Gemma/Mono), Dual-Model Consensus Bridge (Zoe/Flora/Mono), 300-DPI Vector & Layout (Gemma/Tetra/Sage), and Offline Safe-Mode Triage (Eliza/Tosi/Mono) with advisory_only=True and external_actions=0."
+          },
+          {
+            label: "Next Verification Step",
+            text: "Explore the interactive 9-Sister hexagonal console in ../unified-architecture/index.html#honeycomb-council."
+          }
+        ]
+      };
+    }
+
     if (/\b(uncertainty|abstain|abstention|calibration)\b/.test(low)) {
       return {
         refusal: false,
@@ -1257,6 +1379,36 @@
     };
   }
 
+  function submitOfflinePrompt(rawPrompt) {
+    var raw = String(rawPrompt || "").trim();
+    if (!raw) {
+      return false;
+    }
+    var thread = findThread(state.activeThreadId);
+    if (!state.appendedTurns[thread.id]) {
+      state.appendedTurns[thread.id] = [];
+    }
+    var reply = buildOfflineResponse(raw);
+    var decision = computeDecision(reply.candidates, state.threshold);
+
+    state.appendedTurns[thread.id].push({
+      role: "researcher",
+      text: raw
+    });
+    state.appendedTurns[thread.id].push({
+      role: "zoe",
+      regime: decision.regime,
+      refusal: Boolean(reply.refusal),
+      text: reply.text,
+      blocks: reply.blocks || []
+    });
+    state.activeCandidates = reply.candidates;
+    renderTranscript(true);
+    renderTelemetry();
+    renderSessionDigest();
+    return true;
+  }
+
   function bindControls() {
     var strictTabs = document.getElementById("zoeStrictnessTabs");
     if (strictTabs) {
@@ -1274,6 +1426,7 @@
           state.strictness = key;
           state.threshold = STRICTNESS_LEVELS[key].threshold;
           renderTelemetry();
+          renderSessionDigest();
         }
       });
     }
@@ -1288,7 +1441,21 @@
         renderFollowups();
         renderTranscript(false);
         renderTelemetry();
+        renderSessionDigest();
       });
+    }
+
+    var quickRow = document.getElementById("zoeQuickPromptRow");
+    if (quickRow && typeof quickRow.querySelectorAll === "function") {
+      var quickBtns = quickRow.querySelectorAll("[data-quick-prompt]");
+      for (var qi = 0; qi < quickBtns.length; qi += 1) {
+        (function (qbtn) {
+          qbtn.addEventListener("click", function () {
+            var qPrompt = qbtn.getAttribute("data-quick-prompt") || qbtn.textContent;
+            submitOfflinePrompt(qPrompt);
+          });
+        })(quickBtns[qi]);
+      }
     }
 
     var form = document.getElementById("zoeChatForm");
@@ -1301,28 +1468,8 @@
           input.focus();
           return;
         }
-        var thread = findThread(state.activeThreadId);
-        if (!state.appendedTurns[thread.id]) {
-          state.appendedTurns[thread.id] = [];
-        }
-        var reply = buildOfflineResponse(raw);
-        var decision = computeDecision(reply.candidates, state.threshold);
-
-        state.appendedTurns[thread.id].push({
-          role: "researcher",
-          text: raw
-        });
-        state.appendedTurns[thread.id].push({
-          role: "zoe",
-          regime: decision.regime,
-          refusal: Boolean(reply.refusal),
-          text: reply.text,
-          blocks: reply.blocks || []
-        });
-        state.activeCandidates = reply.candidates;
+        submitOfflinePrompt(raw);
         input.value = "";
-        renderTranscript(true);
-        renderTelemetry();
       });
     }
   }
@@ -1335,6 +1482,7 @@
     renderFollowups();
     renderTranscript(false);
     renderTelemetry();
+    renderSessionDigest();
     bindControls();
   }
 

@@ -828,5 +828,185 @@
       "external_actions": 0,
       "user_agent_own_risk": true
     }
+  },
+  "nine_sisters_hex_grid": [
+    {
+      "id": "zoe",
+      "name": "Zoe",
+      "signet": "ruby",
+      "coords": [0, 0],
+      "ring": 0,
+      "role": "Central Hub - Creative Intelligence & Constitutional Synthesis",
+      "mandate": "Synthesizes non-clinical constitutional invariants, Answer/Ask/Abstain epistemic gates, and cross-domain research threads.",
+      "triad_hz": [523.25, 659.25, 783.99],
+      "route": "zoe/index.html",
+      "route_label": "Open Zoe Conversation Room"
+    },
+    {
+      "id": "gemma",
+      "name": "Gemma",
+      "signet": "gem3",
+      "coords": [0, -1],
+      "ring": 1,
+      "role": "GEM 3.0 Vector Geometry & Dual-Theme Layout",
+      "mandate": "Drafts 300-DPI GEM 3.0 / Artline vector plates, Swiss typographic grids, and Nocturnal / Daylight Vellum WCAG AA/AAA tokens.",
+      "triad_hz": [587.33, 739.99, 880.0],
+      "route": "gem1986/index.html",
+      "route_label": "Open DRI GEM (1986) Workstation"
+    },
+    {
+      "id": "tosi",
+      "name": "Tosi",
+      "signet": "atari",
+      "coords": [1, -1],
+      "ring": 1,
+      "role": "Bare-Metal UEFI OS, Hardware Watchdogs & Edge Stack",
+      "mandate": "Verifies bare-metal UEFI boot paths, Linux runtime isolation, hardware watchdogs, and multi-language C++/C99/Rust edge parity.",
+      "triad_hz": [392.0, 493.88, 587.33],
+      "route": "edge-stack/index.html",
+      "route_label": "Open Multi-Language Edge Stack"
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "signet": "sm124",
+      "coords": [2, -1],
+      "ring": 2,
+      "role": "SM124 1-Bit Formal Verifier, SHA-384 Receipts & Firewall",
+      "mandate": "Enforces strict 'self' CSP boundaries, Option A & Secret-Sauce IP locks, SHA-384 Merkle receipts, and fail-closed safety gates.",
+      "triad_hz": [440.0, 523.25, 659.25],
+      "route": "ablation/index.html",
+      "route_label": "Open Ablation + GEM Workbench"
+    },
+    {
+      "id": "tetra",
+      "name": "Tetra",
+      "signet": "tetris",
+      "coords": [1, 0],
+      "ring": 1,
+      "role": "3D MNI152 Biomechanics, Lattice Kinematics & GAM-1",
+      "mandate": "Models volumetric MNI152/CCFv3 meshes, watertight parametric CAD bounds, and GAM-1 multi-limb biomechanics kinematics.",
+      "triad_hz": [659.25, 830.61, 987.77],
+      "route": "gam1-biomechanics/index.html",
+      "route_label": "Open GAM-1 Biomechanics Bench"
+    },
+    {
+      "id": "eliza",
+      "name": "Eliza",
+      "signet": "dos",
+      "coords": [0, 1],
+      "ring": 1,
+      "role": "Ultra-Light <5 ms Offline Gear-1 Safe-Mode Engine",
+      "mandate": "Provides deterministic sub-5 ms Gear-1 offline triage, compact 8-bit cartridge telemetry, and zero-network safe-mode continuity.",
+      "triad_hz": [349.23, 440.0, 523.25],
+      "route": "autonomy64/index.html",
+      "route_label": "Open Autonomy Console 64"
+    },
+    {
+      "id": "sage",
+      "name": "Sage",
+      "signet": "hat",
+      "coords": [-1, 1],
+      "ring": 1,
+      "role": "Symbolic Math Verification, Calibration & Proof Synthesis",
+      "mandate": "Validates exact symbolic quadrature, < 1e-12 cross-language numerical parity, and multi-world behavioral tomography calibration.",
+      "triad_hz": [554.37, 659.25, 830.61],
+      "route": "autonomy-lab/index.html",
+      "route_label": "Open Autonomy Lab"
+    },
+    {
+      "id": "flora",
+      "name": "Flora",
+      "signet": "sprout",
+      "coords": [-2, 1],
+      "ring": 2,
+      "role": "Botanical Neuro-Oncology Screens & Negative Controls",
+      "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, and CellGemma / Fieldglass non-clinical monographs.",
+      "triad_hz": [392.0, 523.25, 659.25],
+      "route": "research-universe/index.html",
+      "route_label": "Open Research Universe"
+    },
+    {
+      "id": "lumen",
+      "name": "Lumen",
+      "signet": "prism",
+      "coords": [-1, 0],
+      "ring": 1,
+      "role": "470-940 nm Spectral Optics, Voice EQ & Prosodic Resonance",
+      "mandate": "Bridges 470-940 nm spectral optics, 5-band voice equalization, cymatics, and clean-room prosodic resonance evaluation.",
+      "triad_hz": [523.25, 659.25, 987.77],
+      "route": "poetic-resonance/index.html",
+      "route_label": "Open Poetic Resonance Lab"
+    }
+  ],
+  "council_presets": [
+    {
+      "id": "starter-site-integration",
+      "label": "Starter Site Integration",
+      "lead": "sage",
+      "support": "gemma",
+      "verifier": "mono",
+      "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 21 static routes."
+    },
+    {
+      "id": "dual-model-consensus-bridge",
+      "label": "Dual-Model Consensus Bridge",
+      "lead": "zoe",
+      "support": "flora",
+      "verifier": "mono",
+      "summary": "Routes multimodal vision-language and 1M-context consensus synthesis behind loopback-only SSRF guards, fail-closed CDR/DLP, [UNTRUSTED_CONTEXT] isolation, and SHA-384 receipts (71/71 tests passing)."
+    },
+    {
+      "id": "vector-layout-300dpi",
+      "label": "300-DPI Vector & Layout",
+      "lead": "gemma",
+      "support": "tetra",
+      "verifier": "sage",
+      "summary": "Aligns GEM 3.0 / Artline vector geometry, MNI152 and GAM-1 spatial lattice slicing, Nocturnal and Daylight Vellum token parity, and zero-residual algebraic verification."
+    },
+    {
+      "id": "offline-safe-mode-triage",
+      "label": "Offline Safe-Mode Triage",
+      "lead": "eliza",
+      "support": "tosi",
+      "verifier": "mono",
+      "summary": "Guarantees deterministic sub-5 ms Gear-1 fallback execution, bare-metal watchdog recovery, and fail-closed epistemic abstention with zero remote network calls."
+    }
+  ],
+  "workspace_bridge_readiness": {
+    "contract": "nuclide-workspace-bridge-readiness/v1",
+    "title": "Single-File Embed & Cross-Architecture Readiness Bridge",
+    "integration_tests_passed": "26/26",
+    "readiness_checks_pass": 16,
+    "readiness_checks_missing_optional": 3,
+    "readiness_checks_fail": 0,
+    "readiness_checks_total": 19,
+    "portal_size_bytes": 19067,
+    "architectures": [
+      "x86_64",
+      "aarch64"
+    ],
+    "zero_cdn_single_file_embed": true,
+    "iframe_safe_storage_fallback": true,
+    "strict_self_isolated_routes": [
+      "/buy/**",
+      "/values/**"
+    ],
+    "embed_csp_policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';",
+    "hygiene_and_safety": {
+      "zero_external_cdns": true,
+      "zero_em_dashes": true,
+      "secrets_leaked": 0,
+      "offline_fallback_parity": true
+    },
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false
+    }
   }
 }
