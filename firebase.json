@@ -157,6 +157,24 @@
         ]
       },
       {
+        "source": "/research-universe/**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://sites.google.com https://*.google.com;"
+          }
+        ]
+      },
+      {
+        "source": "/aza-studio-v3/**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://sites.google.com https://*.google.com;"
+          }
+        ]
+      },
+      {
         "source": "/slides/**",
         "headers": [
           {

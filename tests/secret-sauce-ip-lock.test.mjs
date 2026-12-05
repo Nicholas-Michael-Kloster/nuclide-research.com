@@ -40,6 +40,8 @@ const SHOWCASE_JS_PREFIXES = [
   "blueprint/",
   "zoe-identity/",
   "unified-architecture/",
+  "research-universe/",
+  "aza-studio-v3/",
   "tomography-arena/",
   "poetic-resonance/",
   "gam1-biomechanics/",

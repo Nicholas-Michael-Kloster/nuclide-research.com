@@ -117,7 +117,7 @@
       { "id": "R18", "legacy_route": "/services/", "title": "Legacy Services & Integration Brief", "group": "Orphaned", "consolidated_target": "buy/index.html?track=autonomy", "public_route": "buy/index.html", "status": "Merged to Buy", "notes": "Consolidated into Hardware Partner & Site Integration Kits." },
       { "id": "R19", "legacy_route": "/editorial-folio/", "title": "Legacy Editorial Folio Showcase", "group": "Orphaned", "consolidated_target": "poetic-resonance/index.html", "public_route": "poetic-resonance/index.html", "status": "Merged to Resonance", "notes": "Reconciled into the Poetic Resonance & Creative Director studio." },
       { "id": "R20", "legacy_route": "/console-legacy/", "title": "Legacy 8-Bit Console Stub", "group": "Orphaned", "consolidated_target": "autonomy64/index.html", "public_route": "autonomy64/index.html", "status": "Merged to Zoe 64", "notes": "Upgraded into Autonomy Console 64 & Universal Kernel lockstep." },
-      { "id": "R21", "legacy_route": "/search-index.json", "title": "Deterministic Site Search & Integrity", "group": "System", "consolidated_target": "search-index.json", "public_route": "search-index.json", "status": "System Manifest", "notes": "18-page offline directory, sitemap.xml, and SHA-384 Merkle tree." }
+      { "id": "R21", "legacy_route": "/search-index.json", "title": "Deterministic Site Search & Integrity", "group": "System", "consolidated_target": "search-index.json", "public_route": "search-index.json", "status": "System Manifest", "notes": "20-page offline directory, sitemap.xml, and SHA-384 Merkle tree." }
     ],
     "embodiments": [
       {
@@ -333,13 +333,13 @@
         "layer": "Layer 1 · Static Edge Hosting",
         "role": "Primary Public Canonical Origin (nuclide-research.com)",
         "controls": "Strict CSP 'self', HSTS preload, X-Content-Type-Options nosniff, SHA-384 Merkle manifest, zero external CDNs.",
-        "routes": "All 18 public static routes & JSON manifests"
+        "routes": "All 20 public static routes & JSON manifests"
       },
       {
         "layer": "Layer 2 · Collaborative Workspace Full-Page Embeds",
         "role": "Sandboxed Single-File Interactive Portals",
-        "controls": "18 deterministic self-contained HTML embeds with inline fallback parity, cross-window top-navigation links, and zero remote fetches.",
-        "routes": "18 embeds (7 top-level + 11 Autonomy Lab showcases)"
+        "controls": "20 deterministic self-contained HTML embeds with inline fallback parity, cross-window top-navigation links, and zero remote fetches.",
+        "routes": "20 embeds (7 top-level + 13 Autonomy Lab showcases)"
       },
       {
         "layer": "Layer 3 · Option A IP-Locked Commercial Licensing",
@@ -350,7 +350,7 @@
       {
         "layer": "Layer 4 · DNS, Verification & Constitutional Guardrails",
         "role": "Domain Provenance & Epistemic Firewall",
-        "controls": "Canonical DNS records, robots.txt, 18-route sitemap.xml, and 7 visible constitutional invariants on every page.",
+        "controls": "Canonical DNS records, robots.txt, 20-route sitemap.xml, and 7 visible constitutional invariants on every page.",
         "routes": "sitemap.xml + integrity.json + SHA256SUMS.site"
       }
     ],
@@ -358,7 +358,7 @@
       {
         "id": "chk-csp",
         "title": "Strict 'self' Content Security Policy Verified",
-        "detail": "Confirm zero external CDNs, zero inline <style> blocks, zero style= attributes, and zero on*= handlers across all 18 HTML routes."
+        "detail": "Confirm zero external CDNs, zero inline <style> blocks, zero style= attributes, and zero on*= handlers across all 20 HTML routes."
       },
       {
         "id": "chk-ip-lock",
@@ -367,8 +367,8 @@
       },
       {
         "id": "chk-routes",
-        "title": "21-Route Inventory Reconciled to 18 Live Pages",
-        "detail": "Confirm zero orphaned legacy paths, synchronized search-index.json (18 routes), and complete sitemap.xml coverage."
+        "title": "21-Route Inventory Reconciled to 20 Live Pages",
+        "detail": "Confirm zero orphaned legacy paths, synchronized search-index.json (20 routes), and complete sitemap.xml coverage."
       },
       {
         "id": "chk-offline",
@@ -858,7 +858,7 @@
 
     var boxes = [
       { x: 18, y: 24, w: 175, h: 112, title: "Layer 1: Static Edge", sub1: "nuclide-research.com", sub2: "CSP 'self' + HSTS", accent: true },
-      { x: 222, y: 24, w: 175, h: 112, title: "Layer 2: Workspace Embeds", sub1: "18 Single-File Embeds", sub2: "Offline Fallback Parity", accent: false },
+      { x: 222, y: 24, w: 175, h: 112, title: "Layer 2: Workspace Embeds", sub1: "20 Single-File Embeds", sub2: "Offline Fallback Parity", accent: false },
       { x: 426, y: 24, w: 175, h: 112, title: "Layer 3: Option A IP Lock", sub1: "Commercial /buy/ Track", sub2: "$1,999 to $45,000/yr", accent: false },
       { x: 630, y: 24, w: 172, h: 112, title: "Layer 4: DNS & Merkle", sub1: "SHA-384 integrity.json", sub2: "7 Invariants + Sitemap", accent: true }
     ];
