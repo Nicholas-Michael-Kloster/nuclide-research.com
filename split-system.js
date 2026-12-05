@@ -156,6 +156,14 @@
       keywords: "zoe identity day1 day one concentric circles verification ctest 10/10"
     },
     {
+      slug: "unified-architecture",
+      title: "Unified Architecture Hub",
+      sub: "3 public front doors, 21-route IA consolidation explorer, 5-embodiment qualitative studio & Option A IP-locked hardware index",
+      badge: "21-ROUTE IA",
+      href: "unified-architecture/index.html",
+      keywords: "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock"
+    },
+    {
       slug: "values",
       title: "Values (No Deception) & Constitution",
       sub: "10 Constitutional Articles, Epistemic Firewall & 7 non-negotiable invariants",
@@ -272,6 +280,14 @@
       badge: "10/10 PYTEST",
       href: "zoe-identity/index.html",
       keywords: "zoe identity day1 day one concentric circles verification ctest 10/10"
+    },
+    {
+      slug: "unified-architecture",
+      title: "Unified Architecture Hub",
+      sub: "3 public front doors, 21-route IA consolidation explorer, 5-embodiment qualitative studio & Option A IP-locked hardware index",
+      badge: "21-ROUTE IA",
+      href: "unified-architecture/index.html",
+      keywords: "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock"
     }
   ];
   var searchIndexLoaded = false;
@@ -312,7 +328,8 @@
       "universal-kernel",
       "gem1986",
       "blueprint",
-      "zoe-identity"
+      "zoe-identity",
+      "unified-architecture"
     ];
     for (var j = 0; j < autonomyShowcaseSlugs.length; j += 1) {
       if (path.indexOf("/" + autonomyShowcaseSlugs[j] + "/") !== -1) {
@@ -611,7 +628,7 @@
 
     function isZoeOrValuesHref(href) {
       var clean = cleanRouteHref(href);
-      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack|am1-vessel|autonomy64|universal-kernel|gem1986|blueprint|zoe-identity)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
+      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack|am1-vessel|autonomy64|universal-kernel|gem1986|blueprint|zoe-identity|unified-architecture)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
     }
 
     function renderDirectory(filterText) {

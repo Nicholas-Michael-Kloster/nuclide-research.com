@@ -1,0 +1,1082 @@
+/* ==========================================================================
+   nuclide-research.com/unified-architecture/app.js
+   Unified Architecture Hub Controller
+   Zero External CDNs | Zero innerHTML | Zero Math.exp | Zero Inline Styles
+   Offline file:// & Sandboxed Embed Parity via FALLBACK_DATA
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var CHECKLIST_KEY = "nuclide_unified_arch_checklist_v1";
+
+  /* __FALLBACK_DATA_START__ */
+  var FALLBACK_DATA = {
+    "contract": "nuclide-unified-architecture/v1",
+    "title": "NuClide Research & Zoe Unified Architecture Hub",
+    "subtitle": "Three Public Front Doors, 21-Route Consolidation Explorer, Qualitative Embodiment Studio, Option A IP-Locked Systems Index, and Dual-Host Static Ecosystem",
+    "updated_at": "2026-12-04T23:45:00Z",
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "epistemic_firewall": "measurement != evidence != belief update != action"
+    },
+    "council": [
+      {
+        "role": "Coordinator",
+        "sister": "Zoe",
+        "coords": "(0, 0)",
+        "mandate": "Non-clinical constitutional governance & unified 3-door ecosystem synthesis"
+      },
+      {
+        "role": "Lead",
+        "sister": "Mono",
+        "coords": "(2, -1)",
+        "mandate": "IP lock, strict 'self' CSP firewall, SHA-384 Merkle manifest & ToS gate"
+      },
+      {
+        "role": "Support",
+        "sister": "Gemma",
+        "coords": "(0, -1)",
+        "mandate": "Nocturnal Obsidian & Daylight Vellum design tokens, WCAG AA/AAA & vector plates"
+      },
+      {
+        "role": "Verifier",
+        "sister": "Sage",
+        "coords": "(-1, 1)",
+        "mandate": "21-route inventory reconciliation, offline parity & multi-viewport audit gates"
+      }
+    ],
+    "front_doors": [
+      {
+        "id": "door-security-lab",
+        "kicker": "Front Door 01 · Security & Verification",
+        "title": "AI Infrastructure Security Lab",
+        "brand": "NuClide Research · nuclide-research.com",
+        "summary": "Five top-level security pillars (Findings, Research, Disclosures, Tools, Map & Lab) unifying the DEADBUG tool-bus boundary protocol, Kevlar defense hardening, ABLATION 37+ ISA verification, CEROTTO, SafeConvert, Fieldglass Observatory, NuClide Atlas, and the 6D Behavioral Color Framework.",
+        "highlights": [
+          "Five canonical navigation pillars with zero orphaned routes",
+          "DEADBUG agent tool-bus security & Kevlar fail-closed proxy",
+          "ABLATION, CEROTTO, SafeConvert & Fieldglass Observatory"
+        ],
+        "cta_label": "Explore Ablation + GEM Workbench",
+        "cta_href": "../ablation/index.html"
+      },
+      {
+        "id": "door-zoe-suite",
+        "kicker": "Front Door 02 · Creative Intelligence",
+        "title": "Creative Intelligence / Zoe Commercial Suite",
+        "brand": "Zoe Swellmark · Five Unified Embodiments",
+        "summary": "One deterministic research partner across five hardware and software scales: Zoe Box (AM-1 / GAM-1), Zoe Studio, Zoe Kernel, Zoe 64, and Zoe AZA. Combines Allan Variance IMU sensor-drift honesty with qualitative early-safety and late-mastery recovery lenses.",
+        "highlights": [
+          "Five embodiments sharing one advisory partner voice",
+          "Allan Variance IMU drift uncertainty surfaced openly",
+          "Qualitative early-safety vs. late-mastery lens tuning"
+        ],
+        "cta_label": "Open Zoe Conversation Room",
+        "cta_href": "../zoe/index.html"
+      },
+      {
+        "id": "door-assistive-hardware",
+        "kicker": "Front Door 03 · Anatomical Index 00-09",
+        "title": "Assistive & Open-Hardware Systems",
+        "brand": "Option A IP-Locked Architecture Index",
+        "summary": "Precision assistive hardware and ergonomic instrumentation spanning MZ-01 through MZ-09 and UCC-01. Published strictly under Option A IP Lock: technical specifications, safety bounds, and commercial integration kits without raw CAD, binary, or formula exports.",
+        "highlights": [
+          "Anatomical Index MZ-01, MZ-03, MZ-04, MZ-A4, UCC-01, MZ-09",
+          "Option A IP Lock: zero raw CAD, mesh, or APK downloads",
+          "Paid commercial licensing from $1,999 to $45,000/yr"
+        ],
+        "cta_label": "Configure Commercial Licensing",
+        "cta_href": "../buy/index.html?track=autonomy"
+      }
+    ],
+    "routes_inventory": [
+      { "id": "R01", "legacy_route": "/", "title": "Findings & Executive Hub", "group": "Main nav", "consolidated_target": "index.html", "public_route": "index.html", "status": "Active Pillar", "notes": "Two-way Zoe | Ablation gateway and primary lab findings." },
+      { "id": "R02", "legacy_route": "/library/", "title": "Research & Evidence Library", "group": "Main nav", "consolidated_target": "slides/index.html", "public_route": "slides/index.html", "status": "Active Pillar", "notes": "Nine verified research decks across eight scientific domains." },
+      { "id": "R03", "legacy_route": "/disclosures/outcomes/", "title": "Disclosures & Advisory Outcomes", "group": "Main nav", "consolidated_target": "values/index.html", "public_route": "values/index.html", "status": "Active Pillar", "notes": "No-Deception covenant, Epistemic Firewall, and 10 Articles." },
+      { "id": "R04", "legacy_route": "/tools/", "title": "Security & Analysis Tools", "group": "Main nav", "consolidated_target": "ablation/index.html", "public_route": "ablation/index.html", "status": "Active Pillar", "notes": "Ablation v3.0 + GEM 37+ ISA workbench and 620 module docs." },
+      { "id": "R05", "legacy_route": "/map/", "title": "Map & Interactive Autonomy Lab", "group": "Main nav", "consolidated_target": "autonomy-lab/index.html", "public_route": "autonomy-lab/index.html", "status": "Active Pillar", "notes": "Normalized evaluation rulers, tomography scanner, and showcase hub." },
+      { "id": "R06", "legacy_route": "/about/", "title": "Lab Charter & Constitutional Scope", "group": "Footer", "consolidated_target": "values/index.html#constitutionArticles", "public_route": "values/index.html", "status": "Footer Consolidated", "notes": "Organizational charter and non-clinical research boundaries." },
+      { "id": "R07", "legacy_route": "/governance/", "title": "Constitutional Governance & Invariants", "group": "Footer", "consolidated_target": "values/index.html#invariantsGrid", "public_route": "values/index.html", "status": "Footer Consolidated", "notes": "Seven non-negotiable invariants enforced across all routes." },
+      { "id": "R08", "legacy_route": "/licensing/", "title": "Commercial Licensing & Pricing", "group": "Footer", "consolidated_target": "buy/index.html?track=autonomy", "public_route": "buy/index.html", "status": "Footer Consolidated", "notes": "Paid annual commercial licensing ($1,999 to $45,000/yr)." },
+      { "id": "R09", "legacy_route": "/checksums/", "title": "SHA-384 Merkle & Integrity Manifest", "group": "Footer", "consolidated_target": "buy/index.html#downloads", "public_route": "buy/index.html", "status": "Footer Consolidated", "notes": "Live verification manifest and SHA256SUMS.site checks." },
+      { "id": "R10", "legacy_route": "/contact/", "title": "Direct Research & Licensing Contact", "group": "Footer", "consolidated_target": "buy/index.html", "public_route": "buy/index.html", "status": "Footer Consolidated", "notes": "Direct email channels (zoe@ and ablation@nuclide-research.com)." },
+      { "id": "R11", "legacy_route": "/privacy/", "title": "Zero-Telemetry Privacy Posture", "group": "Footer", "consolidated_target": "values/index.html", "public_route": "values/index.html", "status": "Footer Consolidated", "notes": "Static zero-CDN architecture with strict connect-src 'self'." },
+      { "id": "R12", "legacy_route": "/accessibility/", "title": "WCAG AA/AAA Dual-Theme Ergonomics", "group": "Footer", "consolidated_target": "unified-architecture/index.html", "public_route": "unified-architecture/index.html", "status": "Footer Consolidated", "notes": "Nocturnal Obsidian & Daylight Vellum >=44px hit-target standard." },
+      { "id": "R13", "legacy_route": "/corpus/", "title": "Legacy Corpus Archive", "group": "Orphaned", "consolidated_target": "slides/index.html", "public_route": "slides/index.html", "status": "Merged to Research", "notes": "Reconciled into the 9-deck Research Slides Digest." },
+      { "id": "R14", "legacy_route": "/discoveries/", "title": "Legacy Discoveries Feed", "group": "Orphaned", "consolidated_target": "zoe/index.html", "public_route": "zoe/index.html", "status": "Merged to Zoe Room", "notes": "Consolidated into multi-turn Zoe conversation threads." },
+      { "id": "R15", "legacy_route": "/track/", "title": "Legacy Telemetry Tracker", "group": "Orphaned", "consolidated_target": "gam1-biomechanics/index.html", "public_route": "gam1-biomechanics/index.html", "status": "Merged to GAM-1", "notes": "Reconciled into the GAM-1 Biomechanics & Spatial Bench." },
+      { "id": "R16", "legacy_route": "/visorbishop/", "title": "Visor & Ambient Vision Prototype", "group": "Orphaned", "consolidated_target": "unified-architecture/index.html#embodiment-studio", "public_route": "unified-architecture/index.html", "status": "Merged to Zoe AZA", "notes": "Unified under the Smart Eyewear / Ambient Vision Bridge." },
+      { "id": "R17", "legacy_route": "/engage/", "title": "Legacy Collaboration Portal", "group": "Orphaned", "consolidated_target": "blueprint/index.html", "public_route": "blueprint/index.html", "status": "Merged to Blueprint", "notes": "Reconciled into the 4-Form Collaborative Blueprint & Voice Lab." },
+      { "id": "R18", "legacy_route": "/services/", "title": "Legacy Services & Integration Brief", "group": "Orphaned", "consolidated_target": "buy/index.html?track=autonomy", "public_route": "buy/index.html", "status": "Merged to Buy", "notes": "Consolidated into Hardware Partner & Site Integration Kits." },
+      { "id": "R19", "legacy_route": "/editorial-folio/", "title": "Legacy Editorial Folio Showcase", "group": "Orphaned", "consolidated_target": "poetic-resonance/index.html", "public_route": "poetic-resonance/index.html", "status": "Merged to Resonance", "notes": "Reconciled into the Poetic Resonance & Creative Director studio." },
+      { "id": "R20", "legacy_route": "/console-legacy/", "title": "Legacy 8-Bit Console Stub", "group": "Orphaned", "consolidated_target": "autonomy64/index.html", "public_route": "autonomy64/index.html", "status": "Merged to Zoe 64", "notes": "Upgraded into Autonomy Console 64 & Universal Kernel lockstep." },
+      { "id": "R21", "legacy_route": "/search-index.json", "title": "Deterministic Site Search & Integrity", "group": "System", "consolidated_target": "search-index.json", "public_route": "search-index.json", "status": "System Manifest", "notes": "18-page offline directory, sitemap.xml, and SHA-384 Merkle tree." }
+    ],
+    "embodiments": [
+      {
+        "id": "zoe-box",
+        "name": "Zoe Box",
+        "form": "Edge SoM (GAM-1 / AM-1)",
+        "channel": "Wired CAN, IMU & Heart-Rate Sync",
+        "summary": "Fanless bedside edge unit synchronizing multimodal sensors locally and gating unstable episodes without network dependencies.",
+        "c64_tag": "ZOE BOX GAM-1 EDGE"
+      },
+      {
+        "id": "zoe-studio",
+        "name": "Zoe Studio",
+        "form": "Tablet & Offline Web Workbench",
+        "channel": "Static Local Cartridge Viewer",
+        "summary": "Calm, legible visual studio translating qualitative movement coverage and drift intervals into shared session choices.",
+        "c64_tag": "ZOE STUDIO OFFLINE"
+      },
+      {
+        "id": "zoe-kernel",
+        "name": "Zoe Kernel",
+        "form": "6-Runtime Deterministic Engine",
+        "channel": "Bit-Exact Cross-Platform Core",
+        "summary": "Zero-heap deterministic runtime ensuring identical qualitative zone classification across mobile, desktop, and 8-bit targets.",
+        "c64_tag": "ZOE KERNEL LOCKSTEP"
+      },
+      {
+        "id": "zoe-64",
+        "name": "Zoe 64",
+        "form": "40-Column PETSCII CRT Console",
+        "channel": "Compact 8-Bit Cartridge Readout",
+        "summary": "Minimalist 40-column display proving that clear, respectful research collaboration requires only kilobytes of memory.",
+        "c64_tag": "ZOE 64 PETSCII CRT"
+      },
+      {
+        "id": "zoe-aza",
+        "name": "Zoe AZA",
+        "form": "Mobile & Ambient Eyewear Bridge",
+        "channel": "Smart Eyewear / Ambient Vision Bridge",
+        "summary": "Lightweight portable terminal and ambient eyewear bridge surfacing quiet, non-coercive cues on the move.",
+        "c64_tag": "ZOE AZA AMBIENT"
+      }
+    ],
+    "domains": [
+      {
+        "id": "knee-exo",
+        "label": "Knee Exoskeleton Gait",
+        "count_label": "184 steps",
+        "unit": "steps",
+        "base_count": 184,
+        "sensor_note": "Bilateral knee encoders, foot IMUs, and Allan Variance IMU drift guard active."
+      },
+      {
+        "id": "ankle-exo",
+        "label": "Ankle Exoskeleton Gait",
+        "count_label": "162 strides",
+        "unit": "strides",
+        "base_count": 162,
+        "sensor_note": "Swing toe clearance, push-off symmetry, and ankle load telemetry active."
+      },
+      {
+        "id": "arm-robot",
+        "label": "Upper-Limb Rehab Robot",
+        "count_label": "96 reaches",
+        "unit": "reaches",
+        "base_count": 96,
+        "sensor_note": "Endpoint smoothness, trunk compensation check, and assist share active."
+      },
+      {
+        "id": "wheelchair",
+        "label": "Powered Wheelchair Driving",
+        "count_label": "48 segments",
+        "unit": "segments",
+        "base_count": 48,
+        "sensor_note": "Corridor smoothness, shared obstacle safeguard, and turn pacing active."
+      },
+      {
+        "id": "sit-to-stand",
+        "label": "Non-Exo Sit-to-Stand",
+        "count_label": "60 reps",
+        "unit": "reps",
+        "base_count": 60,
+        "sensor_note": "Pelvic IMU rise symmetry, transfer stability, and cadence consistency active."
+      }
+    ],
+    "quality_levels": [
+      {
+        "id": "low",
+        "label": "Low",
+        "acceptable_pct": 44,
+        "good_pct": 22,
+        "mastery_pct": 6,
+        "zone_label": "FOUNDATION FOCUS",
+        "avar_note": "Allan Variance IMU drift window: +/- 1.8 deg over 10 min block; prioritize stability checks before pacing."
+      },
+      {
+        "id": "developing",
+        "label": "Developing",
+        "acceptable_pct": 74,
+        "good_pct": 48,
+        "mastery_pct": 14,
+        "zone_label": "DEVELOPING ZONE",
+        "avar_note": "Allan Variance IMU drift window: +/- 1.2 deg; steady baseline forming across mid-block turns."
+      },
+      {
+        "id": "good",
+        "label": "Good",
+        "acceptable_pct": 88,
+        "good_pct": 68,
+        "mastery_pct": 24,
+        "zone_label": "GOOD ZONE",
+        "avar_note": "Allan Variance IMU drift window: +/- 0.8 deg; strong repeatable rhythm with low compensatory strain."
+      },
+      {
+        "id": "high-mastery",
+        "label": "High Mastery",
+        "acceptable_pct": 96,
+        "good_pct": 84,
+        "mastery_pct": 46,
+        "zone_label": "HIGH MASTERY",
+        "avar_note": "Allan Variance IMU drift window: +/- 0.5 deg; high-consistency independent execution ready for light dual-task trials."
+      }
+    ],
+    "hardware_systems": [
+      {
+        "code": "MZ-01",
+        "name": "Spinal Titanium Corset",
+        "domain": "Anatomical Index 01 · Thoracic & Lumbar Support",
+        "spec_summary": "Option A IP-Locked structural lattice architecture, load-distribution bounds, and clinical fit checkpoints.",
+        "license_tier": "$18,500 / yr Bench SDK",
+        "buy_href": "../buy/index.html?track=autonomy"
+      },
+      {
+        "code": "MZ-03",
+        "name": "Kinetic Calibration Cuff",
+        "domain": "Anatomical Index 03 · Forearm & Wrist Telemetry",
+        "spec_summary": "Dual-IMU strap geometry with Allan Variance bias floor calibration and quick-release ergonomic latch.",
+        "license_tier": "$18,500 / yr Bench SDK",
+        "buy_href": "../buy/index.html?track=autonomy"
+      },
+      {
+        "code": "MZ-04",
+        "name": "Phalanx Stabilizer Rings",
+        "domain": "Anatomical Index 04 · Fine Grip & Finger Alignment",
+        "spec_summary": "Low-profile articulated ring kinematics engineered for tremor damping and neutral joint tracking.",
+        "license_tier": "$7,500 / yr Lab License",
+        "buy_href": "../buy/index.html?track=autonomy"
+      },
+      {
+        "code": "MZ-A4",
+        "name": "D'Manus-5 Hand",
+        "domain": "Anatomical Index A4 · Five-Digit Tendon Assembly",
+        "spec_summary": "Compliant five-finger assistive actuator reference spec with non-backdrivable safety stops and force telemetry.",
+        "license_tier": "$45,000 / yr Site Kit",
+        "buy_href": "../buy/index.html?track=autonomy"
+      },
+      {
+        "code": "UCC-01",
+        "name": "Universal Core Capsule & Assistive Jewelry",
+        "domain": "Anatomical Index 00 · Wearable Sensor Enclosure",
+        "spec_summary": "Sub-18g sealed IMU/BLE capsule housed inside discreet everyday wearable forms for longitudinal observation.",
+        "license_tier": "$18,500 / yr Bench SDK",
+        "buy_href": "../buy/index.html?track=autonomy"
+      },
+      {
+        "code": "MZ-09",
+        "name": "Prosthetic Eye Collection",
+        "domain": "Anatomical Index 09 · Orbital & Gaze Aesthetics",
+        "spec_summary": "Biocompatible scleral form specifications and ambient gaze-alignment calibration protocol.",
+        "license_tier": "$45,000 / yr Site Kit",
+        "buy_href": "../buy/index.html?track=autonomy"
+      }
+    ],
+    "security_upgrades": [
+      {
+        "id": "SEC-01",
+        "system": "DEADBUG + Kevlar Defense",
+        "scope": "Agent Tool-Bus Security & Proxy",
+        "detail": "Fail-closed boundary proxy inspecting tool-bus payloads, enforcing outbound DLP, and blocking unverified side effects.",
+        "buy_href": "../buy/index.html?track=autonomy"
+      },
+      {
+        "id": "SEC-02",
+        "system": "+6 Toolchain Additions",
+        "scope": "Static & Symbolic Binary Verification",
+        "detail": "Extended ABLATION 37+ ISA lifting, CEROTTO validation, SafeConvert sanitizers, and Fieldglass Observatory telemetry.",
+        "buy_href": "../buy/index.html?track=ablation"
+      },
+      {
+        "id": "SEC-03",
+        "system": "Behavioral Tomography & 6D Color Framework",
+        "scope": "Non-Invasive Black-Box Evaluation",
+        "detail": "Multi-world behavioral slicing paired with the 6D Behavioral Color Framework and NuClide Atlas signature profiles.",
+        "buy_href": "../buy/index.html?track=autonomy"
+      },
+      {
+        "id": "SEC-04",
+        "system": "Build Pipeline Hygiene",
+        "scope": "Zero-CDN CSP & SHA-384 Merkle Sealing",
+        "detail": "Deterministic offline verification, zero inline style/script policies, and automated ToS/secret-hygiene gates.",
+        "buy_href": "../buy/index.html?track=autonomy"
+      },
+      {
+        "id": "SEC-05",
+        "system": "Generative Instruments",
+        "scope": "Zoe Swellmark Creative Studio",
+        "detail": "Clean-room prosodic resonance scoring, 10-law Creative Director audit, and measured-confidence copy linting.",
+        "buy_href": "../buy/index.html?track=zoe"
+      }
+    ],
+    "dual_host_layers": [
+      {
+        "layer": "Layer 1 · Static Edge Hosting",
+        "role": "Primary Public Canonical Origin (nuclide-research.com)",
+        "controls": "Strict CSP 'self', HSTS preload, X-Content-Type-Options nosniff, SHA-384 Merkle manifest, zero external CDNs.",
+        "routes": "All 18 public static routes & JSON manifests"
+      },
+      {
+        "layer": "Layer 2 · Collaborative Workspace Full-Page Embeds",
+        "role": "Sandboxed Single-File Interactive Portals",
+        "controls": "18 deterministic self-contained HTML embeds with inline fallback parity, cross-window top-navigation links, and zero remote fetches.",
+        "routes": "18 embeds (7 top-level + 11 Autonomy Lab showcases)"
+      },
+      {
+        "layer": "Layer 3 · Option A IP-Locked Commercial Licensing",
+        "role": "Protected Hardware & SDK Distribution",
+        "controls": "Zero raw CAD/STL/APK/formula downloads; deterministic client-side order packets ($1,999 to $45,000/yr).",
+        "routes": "buy/index.html?track=autonomy"
+      },
+      {
+        "layer": "Layer 4 · DNS, Verification & Constitutional Guardrails",
+        "role": "Domain Provenance & Epistemic Firewall",
+        "controls": "Canonical DNS records, robots.txt, 18-route sitemap.xml, and 7 visible constitutional invariants on every page.",
+        "routes": "sitemap.xml + integrity.json + SHA256SUMS.site"
+      }
+    ],
+    "checklist_items": [
+      {
+        "id": "chk-csp",
+        "title": "Strict 'self' Content Security Policy Verified",
+        "detail": "Confirm zero external CDNs, zero inline <style> blocks, zero style= attributes, and zero on*= handlers across all 18 HTML routes."
+      },
+      {
+        "id": "chk-ip-lock",
+        "title": "Option A IP Lock & Paid-Only Licensing Confirmed",
+        "detail": "Verify zero raw CAD/STL/APK/formula exports and all commercial links route cleanly to /buy/ ($1,999 to $45,000/yr)."
+      },
+      {
+        "id": "chk-routes",
+        "title": "21-Route Inventory Reconciled to 18 Live Pages",
+        "detail": "Confirm zero orphaned legacy paths, synchronized search-index.json (18 routes), and complete sitemap.xml coverage."
+      },
+      {
+        "id": "chk-offline",
+        "title": "Offline file:// & Sandboxed Embed Parity Verified",
+        "detail": "Confirm deterministic FALLBACK_DATA hydration in app.js with zero reliance on network fetches during sandboxed execution."
+      },
+      {
+        "id": "chk-wcag",
+        "title": "Nocturnal & Daylight Vellum WCAG AA/AAA Contrast",
+        "detail": "Verify >=4.5:1 body contrast, >=44px primary buttons, 1.5-1.7 line-height, <=75ch measure, and zero horizontal overflow at 375px."
+      },
+      {
+        "id": "chk-merkle",
+        "title": "SHA-384 Merkle Root & ToS Hygiene Sealed",
+        "detail": "Run reseal.py, full Node & Playwright suites, and read-only ToS audit before committing and pushing."
+      }
+    ]
+  };
+  /* __FALLBACK_DATA_END__ */
+
+  var state = {
+    data: FALLBACK_DATA,
+    routeGroup: "All",
+    routeQuery: "",
+    embodimentId: "zoe-box",
+    domainId: "knee-exo",
+    qualityIdx: 2,
+    phaseLens: "early",
+    extraSteps: 0,
+    instabilityFlagged: false,
+    cartridgeIdx: 0,
+    comfort: 8,
+    pain: 2,
+    fatigue: 3,
+    checklist: {}
+  };
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) {
+      node.className = className;
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = String(text);
+    }
+    return node;
+  }
+
+  function svgEl(tag, attrs, text) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      var keys = Object.keys(attrs);
+      for (var i = 0; i < keys.length; i += 1) {
+        node.setAttribute(keys[i], String(attrs[keys[i]]));
+      }
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = String(text);
+    }
+    return node;
+  }
+
+  function clearNode(node) {
+    if (!node) return;
+    while (node.firstChild) {
+      node.removeChild(node.firstChild);
+    }
+  }
+
+  function renderCouncilAndInvariants() {
+    var invList = document.getElementById("uaInvariantsList");
+    var fwEq = document.getElementById("uaFirewallEq");
+    var councilList = document.getElementById("uaCouncilList");
+    var c = state.data.constitutional || {};
+
+    if (fwEq) {
+      fwEq.textContent = c.epistemic_firewall || "measurement != evidence != belief update != action";
+    }
+    if (invList) {
+      clearNode(invList);
+      var keys = [
+        "advisory_only",
+        "clinical_action_authorized",
+        "cure_claim",
+        "wet_lab_validation_required",
+        "sentience_claimed",
+        "zoe_clone_claimed",
+        "l5_agi_qualified"
+      ];
+      keys.forEach(function (k) {
+        var val = c[k] === true ? "True" : "False";
+        invList.appendChild(el("li", "ua-inv-chip", k + "=" + val));
+      });
+    }
+    if (councilList) {
+      clearNode(councilList);
+      (state.data.council || []).forEach(function (member) {
+        var li = el("li");
+        var strong = el("strong", "", member.role + " · " + member.sister + " " + member.coords + ": ");
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(member.mandate));
+        councilList.appendChild(li);
+      });
+    }
+  }
+
+  function renderFrontDoors() {
+    var grid = document.getElementById("frontDoorsGrid");
+    if (!grid) return;
+    clearNode(grid);
+    (state.data.front_doors || []).forEach(function (door) {
+      var card = el("article", "ua-door-card");
+      card.id = door.id;
+      var top = el("div");
+      top.appendChild(el("div", "zs-kicker", door.kicker));
+      top.appendChild(el("h3", "", door.title));
+      top.appendChild(el("div", "ua-door-brand", door.brand));
+      var p = el("p", "prose-body", door.summary);
+      top.appendChild(p);
+
+      var ul = el("ul", "ua-clean-list");
+      (door.highlights || []).forEach(function (h) {
+        ul.appendChild(el("li", "", h));
+      });
+      top.appendChild(ul);
+      card.appendChild(top);
+
+      var foot = el("div", "ua-door-foot");
+      var link = el("a", "zs-btn zs-btn-ghost", door.cta_label);
+      link.href = door.cta_href;
+      foot.appendChild(link);
+      card.appendChild(foot);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderRoutesExplorer() {
+    var tbody = document.getElementById("routesTableBody");
+    var countBadge = document.getElementById("routeCountBadge");
+    var filterBtns = document.querySelectorAll("#routeFilterGroup button[data-route-group]");
+    var allRoutes = state.data.routes_inventory || [];
+    var q = state.routeQuery.trim().toLowerCase();
+
+    for (var i = 0; i < filterBtns.length; i += 1) {
+      var btn = filterBtns[i];
+      var grp = btn.getAttribute("data-route-group");
+      var isActive = grp === state.routeGroup;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+
+    var filtered = allRoutes.filter(function (row) {
+      var groupMatch = state.routeGroup === "All" || row.group === state.routeGroup;
+      if (!groupMatch) return false;
+      if (!q) return true;
+      var hay = [row.id, row.legacy_route, row.title, row.group, row.consolidated_target, row.status, row.notes].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    if (countBadge) {
+      countBadge.textContent = filtered.length + " of " + allRoutes.length + " routes";
+    }
+    if (!tbody) return;
+    clearNode(tbody);
+
+    if (filtered.length === 0) {
+      var emptyTr = el("tr");
+      var emptyTd = el("td", "", "No routes match the current filter. Clear search or choose All (21).");
+      emptyTd.setAttribute("colspan", "6");
+      emptyTr.appendChild(emptyTd);
+      tbody.appendChild(emptyTr);
+      return;
+    }
+
+    filtered.forEach(function (row) {
+      var tr = el("tr");
+      tr.appendChild(el("td", "ua-mono", row.id));
+      tr.appendChild(el("td", "ua-mono", row.legacy_route));
+      tr.appendChild(el("td", "", row.title));
+      tr.appendChild(el("td", "", row.group));
+      var targetTd = el("td");
+      var targetLink = el("a", "ua-table-link", row.consolidated_target);
+      targetLink.href = "../" + row.consolidated_target;
+      targetTd.appendChild(targetLink);
+      tr.appendChild(targetTd);
+      tr.appendChild(el("td", "", row.status + " - " + row.notes));
+      tbody.appendChild(tr);
+    });
+  }
+
+  function findById(list, id) {
+    for (var i = 0; i < list.length; i += 1) {
+      if (list[i].id === id) return list[i];
+    }
+    return list[0] || null;
+  }
+
+  function clampInt(val, lo, hi) {
+    if (val < lo) return lo;
+    if (val > hi) return hi;
+    return Math.round(val);
+  }
+
+  function padRight40(str) {
+    var clean = String(str || "");
+    if (clean.length > 40) return clean.slice(0, 40);
+    while (clean.length < 40) clean += " ";
+    return clean;
+  }
+
+  function renderStudioChart(okPct, goodPct, masteryPct, phaseLens) {
+    var svg = document.getElementById("studioChartSvg");
+    if (!svg) return;
+    clearNode(svg);
+
+    var left = 56;
+    var right = 592;
+    var top = 28;
+    var bottom = 210;
+    var width = right - left;
+    var height = bottom - top;
+
+    [0, 25, 50, 75, 100].forEach(function (pct) {
+      var y = bottom - (pct / 100) * height;
+      svg.appendChild(svgEl("line", {
+        x1: left, y1: y, x2: right, y2: y,
+        class: pct === 0 ? "ua-svg-axis" : "ua-svg-grid"
+      }));
+      svg.appendChild(svgEl("text", {
+        x: left - 8, y: y + 4, "text-anchor": "end", class: "ua-svg-tick"
+      }, pct + "%"));
+    });
+    svg.appendChild(svgEl("line", { x1: left, y1: top, x2: left, y2: bottom, class: "ua-svg-axis" }));
+
+    var bars = [
+      { label: "Acceptable", pct: okPct, cls: "ua-svg-bar-ok" },
+      { label: "Good Zone", pct: goodPct, cls: "ua-svg-bar-good" },
+      { label: "High Mastery", pct: masteryPct, cls: "ua-svg-bar-mastery" }
+    ];
+    var barWidth = 86;
+    var gap = (width - bars.length * barWidth) / (bars.length + 1);
+
+    for (var i = 0; i < bars.length; i += 1) {
+      var x = left + gap + i * (barWidth + gap);
+      var h = Math.max(4, (bars[i].pct / 100) * height);
+      var y = bottom - h;
+      svg.appendChild(svgEl("rect", {
+        x: x, y: y, width: barWidth, height: h, rx: 6, class: bars[i].cls
+      }));
+      svg.appendChild(svgEl("text", {
+        x: x + barWidth / 2, y: y - 8, "text-anchor": "middle", class: "ua-svg-label"
+      }, bars[i].pct + "%"));
+      svg.appendChild(svgEl("text", {
+        x: x + barWidth / 2, y: bottom + 20, "text-anchor": "middle", class: "ua-svg-label"
+      }, bars[i].label));
+    }
+
+    var curvePoints = phaseLens === "early"
+      ? [
+          [left + 12, bottom - 22],
+          [left + width * 0.25, bottom - 125],
+          [left + width * 0.50, bottom - 152],
+          [left + width * 0.75, bottom - 82],
+          [right - 12, bottom - 28]
+        ]
+      : [
+          [left + 12, bottom - 14],
+          [left + width * 0.25, bottom - 34],
+          [left + width * 0.50, bottom - 86],
+          [left + width * 0.75, bottom - 162],
+          [right - 12, bottom - 146]
+        ];
+
+    var dPath = "M " + curvePoints[0][0] + " " + curvePoints[0][1];
+    for (var c = 1; c < curvePoints.length; c += 1) {
+      dPath += " L " + curvePoints[c][0] + " " + curvePoints[c][1];
+    }
+    svg.appendChild(svgEl("path", { d: dPath, class: "ua-svg-curve" }));
+    svg.appendChild(svgEl("text", {
+      x: right, y: 16, "text-anchor": "end", class: "ua-svg-tick"
+    }, phaseLens === "early" ? "Active Lens: Early Safety Focus" : "Active Lens: Late Mastery Focus"));
+  }
+
+  function renderEmbodimentStudio() {
+    var embodiments = state.data.embodiments || [];
+    var domains = state.data.domains || [];
+    var levels = state.data.quality_levels || [];
+    var activeEmb = findById(embodiments, state.embodimentId);
+    var activeDom = findById(domains, state.domainId);
+    var activeQual = levels[state.qualityIdx] || levels[2];
+    if (!activeEmb || !activeDom || !activeQual) return;
+
+    var embTabs = document.getElementById("embodimentTabs");
+    if (embTabs) {
+      clearNode(embTabs);
+      embodiments.forEach(function (emb) {
+        var on = emb.id === activeEmb.id;
+        var btn = el("button", "ua-btn" + (on ? " is-active" : ""), emb.name);
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.addEventListener("click", function () {
+          state.embodimentId = emb.id;
+          renderEmbodimentStudio();
+        });
+        embTabs.appendChild(btn);
+      });
+    }
+
+    var domTabs = document.getElementById("domainTabs");
+    if (domTabs) {
+      clearNode(domTabs);
+      domains.forEach(function (dom) {
+        var on = dom.id === activeDom.id;
+        var btn = el("button", "ua-btn ua-btn-secondary" + (on ? " is-active" : ""), dom.label);
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.addEventListener("click", function () {
+          state.domainId = dom.id;
+          state.extraSteps = 0;
+          renderEmbodimentStudio();
+        });
+        domTabs.appendChild(btn);
+      });
+    }
+
+    var embSummary = document.getElementById("embodimentSummary");
+    if (embSummary) {
+      embSummary.textContent = activeEmb.name + " (" + activeEmb.form + " · " + activeEmb.channel + "): " + activeEmb.summary;
+    }
+
+    var qualLabel = document.getElementById("qualityLabel");
+    if (qualLabel) {
+      qualLabel.textContent = activeQual.label + " (" + activeQual.zone_label + ")";
+    }
+
+    var lensButtons = document.querySelectorAll("#lensToggleGroup button[data-lens]");
+    for (var li = 0; li < lensButtons.length; li += 1) {
+      var lBtn = lensButtons[li];
+      var lKey = lBtn.getAttribute("data-lens");
+      var lOn = lKey === state.phaseLens;
+      lBtn.classList.toggle("is-active", lOn);
+      lBtn.setAttribute("aria-pressed", lOn ? "true" : "false");
+    }
+
+    var instabilityBtn = document.getElementById("btnFlagInstability");
+    if (instabilityBtn) {
+      instabilityBtn.classList.toggle("is-active", state.instabilityFlagged);
+      instabilityBtn.setAttribute("aria-pressed", state.instabilityFlagged ? "true" : "false");
+      instabilityBtn.textContent = state.instabilityFlagged ? "Instability Flagged (Active)" : "Flag Instability";
+    }
+
+    var comfortVal = document.getElementById("valComfort");
+    var painVal = document.getElementById("valPain");
+    var fatigueVal = document.getElementById("valFatigue");
+    if (comfortVal) comfortVal.textContent = String(state.comfort) + "/10";
+    if (painVal) painVal.textContent = String(state.pain) + "/10";
+    if (fatigueVal) fatigueVal.textContent = String(state.fatigue) + "/10";
+
+    var penalty = (state.instabilityFlagged ? 14 : 0) + Math.max(0, state.pain - 3) * 3 + Math.max(0, state.fatigue - 4) * 2 - Math.max(0, state.comfort - 7) * 2;
+    var lensShift = state.phaseLens === "late" ? 4 : 0;
+    var okPct = clampInt(activeQual.acceptable_pct - Math.round(penalty * 0.6), 15, 99);
+    var goodPct = clampInt(activeQual.good_pct - penalty + (state.cartridgeIdx % 2 === 1 ? 3 : 0), 8, okPct);
+    var masteryPct = clampInt(activeQual.mastery_pct - Math.round(penalty * 0.7) + lensShift, 2, goodPct);
+    var totalCount = activeDom.base_count + state.extraSteps;
+
+    var kpiCount = document.getElementById("kpiEpisodes");
+    var kpiOk = document.getElementById("kpiAcceptable");
+    var kpiGood = document.getElementById("kpiGood");
+    var kpiMastery = document.getElementById("kpiMastery");
+    if (kpiCount) kpiCount.textContent = totalCount + " " + activeDom.unit;
+    if (kpiOk) kpiOk.textContent = okPct + "%";
+    if (kpiGood) kpiGood.textContent = goodPct + "%";
+    if (kpiMastery) kpiMastery.textContent = masteryPct + "%";
+
+    renderStudioChart(okPct, goodPct, masteryPct, state.phaseLens);
+
+    var avarEl = document.getElementById("avarHonestyNote");
+    if (avarEl) {
+      avarEl.textContent = activeQual.avar_note + " " + activeDom.sensor_note;
+    }
+
+    var reflectionEl = document.getElementById("reflectionOutput");
+    if (reflectionEl) {
+      clearNode(reflectionEl);
+      var zoneDesc = state.instabilityFlagged
+        ? "Instability flag active: prioritize balance inspection and slower pacing before advancing."
+        : (goodPct >= 65
+          ? "Strong steady movement across the block with comfortable effort balance."
+          : "Developing consistency; brief rest intervals may support cleaner repetitions.");
+
+      var pObs = el("p");
+      pObs.appendChild(el("strong", "", "1. Observe: "));
+      pObs.appendChild(document.createTextNode(
+        "Across " + totalCount + " " + activeDom.unit + " in " + activeDom.label + " via " + activeEmb.name + ", " +
+        okPct + "% cleared the Acceptable tier, " + goodPct + "% landed in Good Zone, and " + masteryPct + "% reached High Mastery " +
+        "(comfort " + state.comfort + "/10, pain " + state.pain + "/10, fatigue " + state.fatigue + "/10)."
+      ));
+
+      var pSum = el("p");
+      pSum.appendChild(el("strong", "", "2. Summarize: "));
+      pSum.appendChild(document.createTextNode(zoneDesc + " " + activeQual.avar_note));
+
+      var pChoice = el("p");
+      pChoice.appendChild(el("strong", "", "3. Open Choices: "));
+      pChoice.appendChild(document.createTextNode(
+        "Together, we can keep this steady pace for another short block, pause to inspect strap fit and fatigue, or compare against the " +
+        (state.phaseLens === "early" ? "Late Mastery Focus" : "Early Safety Focus") + " lens (advisory_only=True)."
+      ));
+
+      reflectionEl.appendChild(pObs);
+      reflectionEl.appendChild(pSum);
+      reflectionEl.appendChild(pChoice);
+    }
+
+    var petsciiEl = document.getElementById("petsciiConsole");
+    if (petsciiEl) {
+      var cartridgeNames = ["CART_A_BASE", "CART_B_STEADY", "CART_C_LATE"];
+      var cartLabel = cartridgeNames[state.cartridgeIdx % cartridgeNames.length];
+      var lines = [
+        padRight40("CREATIVE INTELLIGENCE / " + activeEmb.c64_tag),
+        padRight40("CART: " + cartLabel + "  ZONE: " + activeQual.zone_label),
+        padRight40("----------------------------------------"),
+        padRight40("DOMAIN : " + activeDom.label.toUpperCase().slice(0, 31)),
+        padRight40("EVENTS : " + totalCount + " " + activeDom.unit.toUpperCase()),
+        padRight40("ACCEPTABLE: " + okPct + "%   GOOD ZONE: " + goodPct + "%"),
+        padRight40("HIGH MASTERY: " + masteryPct + "%  LENS: " + state.phaseLens.toUpperCase()),
+        padRight40(state.instabilityFlagged ? "SAFETY GATE: PAUSE & INSPECT FIT" : "ZOE: LET'S TALK ABOUT HOW THIS FELT.")
+      ];
+      petsciiEl.textContent = lines.join("\n");
+    }
+  }
+
+  function renderIpLockedIndex() {
+    var hwBody = document.getElementById("hardwareSystemsTableBody");
+    if (hwBody) {
+      clearNode(hwBody);
+      (state.data.hardware_systems || []).forEach(function (item) {
+        var tr = el("tr");
+        tr.appendChild(el("td", "ua-mono", item.code));
+        tr.appendChild(el("td", "", item.name));
+        tr.appendChild(el("td", "", item.domain));
+        tr.appendChild(el("td", "", item.spec_summary));
+        var licTd = el("td");
+        var licLink = el("a", "ua-table-link", item.license_tier + " -> /buy/");
+        licLink.href = item.buy_href;
+        licTd.appendChild(licLink);
+        tr.appendChild(licTd);
+        hwBody.appendChild(tr);
+      });
+    }
+
+    var secGrid = document.getElementById("securityUpgradesGrid");
+    if (secGrid) {
+      clearNode(secGrid);
+      (state.data.security_upgrades || []).forEach(function (sec) {
+        var card = el("article", "ua-subcard");
+        card.appendChild(el("span", "zs-kicker zs-kicker-teal", sec.id + " · " + sec.scope));
+        card.appendChild(el("h3", "", sec.system));
+        card.appendChild(el("p", "", sec.detail));
+        var a = el("a", "ua-table-link", "Commercial Licensing -> /buy/");
+        a.href = sec.buy_href;
+        card.appendChild(a);
+        secGrid.appendChild(card);
+      });
+    }
+  }
+
+  function renderDualHostArchitecture() {
+    var tbody = document.getElementById("dualHostTableBody");
+    if (tbody) {
+      clearNode(tbody);
+      (state.data.dual_host_layers || []).forEach(function (layer) {
+        var tr = el("tr");
+        tr.appendChild(el("td", "", layer.layer));
+        tr.appendChild(el("td", "", layer.role));
+        tr.appendChild(el("td", "", layer.controls));
+        tr.appendChild(el("td", "ua-mono", layer.routes));
+        tbody.appendChild(tr);
+      });
+    }
+
+    var svg = document.getElementById("dualHostSvg");
+    if (!svg) return;
+    clearNode(svg);
+
+    var boxes = [
+      { x: 18, y: 24, w: 175, h: 112, title: "Layer 1: Static Edge", sub1: "nuclide-research.com", sub2: "CSP 'self' + HSTS", accent: true },
+      { x: 222, y: 24, w: 175, h: 112, title: "Layer 2: Workspace Embeds", sub1: "18 Single-File Embeds", sub2: "Offline Fallback Parity", accent: false },
+      { x: 426, y: 24, w: 175, h: 112, title: "Layer 3: Option A IP Lock", sub1: "Commercial /buy/ Track", sub2: "$1,999 to $45,000/yr", accent: false },
+      { x: 630, y: 24, w: 172, h: 112, title: "Layer 4: DNS & Merkle", sub1: "SHA-384 integrity.json", sub2: "7 Invariants + Sitemap", accent: true }
+    ];
+    for (var i = 0; i < boxes.length; i += 1) {
+      var b = boxes[i];
+      svg.appendChild(svgEl("rect", {
+        x: b.x, y: b.y, width: b.w, height: b.h, rx: 10,
+        class: b.accent ? "ua-svg-node-accent" : "ua-svg-node"
+      }));
+      svg.appendChild(svgEl("text", { x: b.x + 12, y: b.y + 32, class: "ua-svg-label" }, b.title));
+      svg.appendChild(svgEl("text", { x: b.x + 12, y: b.y + 60, class: "ua-svg-tick" }, b.sub1));
+      svg.appendChild(svgEl("text", { x: b.x + 12, y: b.y + 84, class: "ua-svg-tick" }, b.sub2));
+      if (i < boxes.length - 1) {
+        svg.appendChild(svgEl("line", {
+          x1: b.x + b.w, y1: b.y + b.h / 2, x2: boxes[i + 1].x, y2: boxes[i + 1].y + boxes[i + 1].h / 2,
+          class: "ua-svg-wire"
+        }));
+      }
+    }
+  }
+
+  function loadChecklistState() {
+    try {
+      var raw = window.localStorage.getItem(CHECKLIST_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          state.checklist = parsed;
+        }
+      }
+    } catch (_err) {
+      state.checklist = {};
+    }
+  }
+
+  function saveChecklistState() {
+    try {
+      window.localStorage.setItem(CHECKLIST_KEY, JSON.stringify(state.checklist));
+    } catch (_err) {
+      // Storage unavailable in sandboxed mode
+    }
+  }
+
+  function renderLaunchChecklist() {
+    var grid = document.getElementById("launchChecklistGrid");
+    var progress = document.getElementById("checklistProgress");
+    var statusEl = document.getElementById("checklistStatus");
+    var items = state.data.checklist_items || [];
+    if (!grid) return;
+    clearNode(grid);
+
+    var doneCount = 0;
+    items.forEach(function (item) {
+      var checked = state.checklist[item.id] === true;
+      if (checked) doneCount += 1;
+
+      var label = el("label", "ua-check-item" + (checked ? " is-done" : ""));
+      label.setAttribute("for", item.id);
+
+      var cb = el("input", "ua-check-input");
+      cb.type = "checkbox";
+      cb.id = item.id;
+      cb.checked = checked;
+      cb.addEventListener("change", function () {
+        state.checklist[item.id] = cb.checked;
+        saveChecklistState();
+        renderLaunchChecklist();
+      });
+
+      var copy = el("span", "ua-check-copy");
+      copy.appendChild(el("span", "ua-check-title", item.title));
+      copy.appendChild(el("span", "ua-check-detail", item.detail));
+
+      label.appendChild(cb);
+      label.appendChild(copy);
+      grid.appendChild(label);
+    });
+
+    var pct = items.length > 0 ? Math.round((doneCount / items.length) * 100) : 0;
+    if (progress) {
+      progress.value = pct;
+    }
+    if (statusEl) {
+      statusEl.textContent = doneCount + " / " + items.length + " checks verified (" + pct + "%)";
+    }
+  }
+
+  function bindEvents() {
+    var filterBtns = document.querySelectorAll("#routeFilterGroup button[data-route-group]");
+    for (var i = 0; i < filterBtns.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          state.routeGroup = btn.getAttribute("data-route-group") || "All";
+          renderRoutesExplorer();
+        });
+      })(filterBtns[i]);
+    }
+
+    var searchInput = document.getElementById("routeSearchInput");
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        state.routeQuery = searchInput.value || "";
+        renderRoutesExplorer();
+      });
+    }
+
+    var qualityRange = document.getElementById("qualityRange");
+    if (qualityRange) {
+      qualityRange.addEventListener("input", function () {
+        state.qualityIdx = clampInt(Number(qualityRange.value), 0, 3);
+        renderEmbodimentStudio();
+      });
+    }
+
+    var lensBtns = document.querySelectorAll("#lensToggleGroup button[data-lens]");
+    for (var j = 0; j < lensBtns.length; j += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          state.phaseLens = btn.getAttribute("data-lens") || "early";
+          renderEmbodimentStudio();
+        });
+      })(lensBtns[j]);
+    }
+
+    var addStepsBtn = document.getElementById("btnAddSteps");
+    if (addStepsBtn) {
+      addStepsBtn.addEventListener("click", function () {
+        state.extraSteps += 20;
+        renderEmbodimentStudio();
+      });
+    }
+
+    var instabBtn = document.getElementById("btnFlagInstability");
+    if (instabBtn) {
+      instabBtn.addEventListener("click", function () {
+        state.instabilityFlagged = !state.instabilityFlagged;
+        renderEmbodimentStudio();
+      });
+    }
+
+    var cartBtn = document.getElementById("btnCycleCartridge");
+    if (cartBtn) {
+      cartBtn.addEventListener("click", function () {
+        state.cartridgeIdx = (state.cartridgeIdx + 1) % 3;
+        renderEmbodimentStudio();
+      });
+    }
+
+    var comfortSlider = document.getElementById("comfortSlider");
+    var painSlider = document.getElementById("painSlider");
+    var fatigueSlider = document.getElementById("fatigueSlider");
+    if (comfortSlider) {
+      comfortSlider.addEventListener("input", function () {
+        state.comfort = clampInt(Number(comfortSlider.value), 0, 10);
+        renderEmbodimentStudio();
+      });
+    }
+    if (painSlider) {
+      painSlider.addEventListener("input", function () {
+        state.pain = clampInt(Number(painSlider.value), 0, 10);
+        renderEmbodimentStudio();
+      });
+    }
+    if (fatigueSlider) {
+      fatigueSlider.addEventListener("input", function () {
+        state.fatigue = clampInt(Number(fatigueSlider.value), 0, 10);
+        renderEmbodimentStudio();
+      });
+    }
+
+    var resetBtn = document.getElementById("btnResetChecklist");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        state.checklist = {};
+        saveChecklistState();
+        renderLaunchChecklist();
+      });
+    }
+  }
+
+  function renderAll() {
+    renderCouncilAndInvariants();
+    renderFrontDoors();
+    renderRoutesExplorer();
+    renderEmbodimentStudio();
+    renderIpLockedIndex();
+    renderDualHostArchitecture();
+    renderLaunchChecklist();
+  }
+
+  function init() {
+    loadChecklistState();
+    bindEvents();
+    renderAll();
+
+    if (window.location && window.location.protocol !== "file:" && typeof window.fetch === "function") {
+      window.fetch("./data.json")
+        .then(function (res) {
+          if (!res || !res.ok || res.status === 204) {
+            return null;
+          }
+          return res.json();
+        })
+        .then(function (json) {
+          if (json && json.contract === FALLBACK_DATA.contract && Array.isArray(json.routes_inventory)) {
+            state.data = json;
+            renderAll();
+          }
+        })
+        .catch(function () {
+          // Retain deterministic inline FALLBACK_DATA
+        });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
