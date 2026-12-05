@@ -758,11 +758,389 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
   max-width: min(62ch, 100%);
 }
 
+/* ==========================================================================
+   9-Sister Honeycomb Council & Dual-Model Consensus Bridge
+   ========================================================================== */
+.ua-preset-brief {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-bg-elev);
+  color: var(--zs-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.62;
+  max-width: min(68ch, 100%);
+}
+
+.ua-preset-brief strong {
+  color: var(--zs-ink);
+}
+
+.ua-honeycomb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.ua-honeycomb-canvas-wrap {
+  gap: 12px;
+}
+
+.ua-honeycomb-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ua-hex-bg {
+  fill: #0B0D14;
+}
+
+body[data-theme="vellum"] .ua-hex-bg {
+  fill: #EFECE4;
+}
+
+.ua-hex-edge {
+  stroke: #334155;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+body[data-theme="vellum"] .ua-hex-edge {
+  stroke: #CBD5E1;
+}
+
+.ua-hex-edge-path {
+  stroke: #2DD4BF;
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+
+body[data-theme="vellum"] .ua-hex-edge-path {
+  stroke: #0F766E;
+}
+
+.ua-hex-edge-triad {
+  stroke: #FBBF24;
+  stroke-width: 2.6;
+  stroke-dasharray: 6 4;
+  fill: none;
+}
+
+body[data-theme="vellum"] .ua-hex-edge-triad {
+  stroke: #B45309;
+}
+
+.ua-hex-node {
+  cursor: pointer;
+}
+
+.ua-hex-poly {
+  fill: #161822;
+  fill-opacity: 1;
+  stroke: #64748B;
+  stroke-width: 1.8;
+  transition: fill 0.14s ease, stroke 0.14s ease, stroke-width 0.14s ease;
+}
+
+body[data-theme="vellum"] .ua-hex-poly {
+  fill: #FFFFFF;
+  stroke: #64748B;
+}
+
+.ua-hex-poly.is-path {
+  fill: #112A2E;
+  stroke: #2DD4BF;
+  stroke-width: 2.6;
+}
+
+body[data-theme="vellum"] .ua-hex-poly.is-path {
+  fill: #CCFBF1;
+  stroke: #0F766E;
+}
+
+.ua-hex-poly.is-support {
+  fill: #112A2E;
+  stroke: #2DD4BF;
+  stroke-width: 2.8;
+}
+
+body[data-theme="vellum"] .ua-hex-poly.is-support {
+  fill: #CCFBF1;
+  stroke: #0F766E;
+}
+
+.ua-hex-poly.is-verifier {
+  fill: #2C200B;
+  stroke: #FBBF24;
+  stroke-width: 2.8;
+}
+
+body[data-theme="vellum"] .ua-hex-poly.is-verifier {
+  fill: #FEF3C7;
+  stroke: #B45309;
+}
+
+.ua-hex-poly.is-lead,
+.ua-hex-poly.is-selected {
+  fill: #3B1020;
+  stroke: #FB7185;
+  stroke-width: 3.2;
+}
+
+body[data-theme="vellum"] .ua-hex-poly.is-lead,
+body[data-theme="vellum"] .ua-hex-poly.is-selected {
+  fill: #FFE4E6;
+  stroke: #BE123C;
+}
+
+.ua-hex-node:hover .ua-hex-poly {
+  stroke-width: 3.4;
+}
+
+.ua-hex-node:focus-visible .ua-hex-poly {
+  stroke-width: 4;
+}
+
+.ua-hex-name {
+  font-family: var(--zs-sans);
+  font-size: 13px;
+  font-weight: 700;
+  fill: #F4F4F5;
+  pointer-events: none;
+}
+
+.ua-hex-sub {
+  font-family: var(--zs-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: #D4D4D8;
+  pointer-events: none;
+}
+
+.ua-hex-coords {
+  font-family: var(--zs-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: #E4E4E7;
+  pointer-events: none;
+}
+
+body[data-theme="vellum"] .ua-hex-name {
+  fill: #09090B;
+}
+
+body[data-theme="vellum"] .ua-hex-sub,
+body[data-theme="vellum"] .ua-hex-coords {
+  fill: #27272A;
+}
+
+.ua-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.ua-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--zs-mono);
+  font-size: 0.76rem;
+  color: var(--zs-ink-soft);
+}
+
+.ua-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 2px solid var(--zs-rule-strong);
+  display: inline-block;
+}
+
+.ua-swatch-selected {
+  background: #3B1020;
+  border-color: #FB7185;
+}
+
+.ua-swatch-path {
+  background: #112A2E;
+  border-color: #2DD4BF;
+}
+
+.ua-swatch-lead {
+  background: #3B1020;
+  border-color: #FB7185;
+}
+
+.ua-swatch-support {
+  background: #112A2E;
+  border-color: #2DD4BF;
+}
+
+.ua-swatch-verifier {
+  background: #2C200B;
+  border-color: #FBBF24;
+}
+
+body[data-theme="vellum"] .ua-swatch-selected,
+body[data-theme="vellum"] .ua-swatch-lead {
+  background: #FFE4E6;
+  border-color: #BE123C;
+}
+
+body[data-theme="vellum"] .ua-swatch-path,
+body[data-theme="vellum"] .ua-swatch-support {
+  background: #CCFBF1;
+  border-color: #0F766E;
+}
+
+body[data-theme="vellum"] .ua-swatch-verifier {
+  background: #FEF3C7;
+  border-color: #B45309;
+}
+
+.ua-sister-card {
+  gap: 14px;
+}
+
+.ua-sister-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ua-path-strip {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--zs-teal);
+  background: var(--zs-surface);
+  color: var(--zs-teal-text);
+  font-family: var(--zs-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ua-sister-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ua-sister-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* Consensus Bridge & Workspace Readiness Console */
+.ua-bridge-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ua-bridge-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ua-bridge-kpi-val {
+  margin-top: 4px;
+  font-family: var(--zs-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--zs-ink);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ua-orchid-panel {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--zs-teal);
+  background: var(--zs-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ua-orchid-panel p {
+  margin: 0;
+  max-width: min(68ch, 100%);
+  line-height: 1.62;
+  font-size: 0.92rem;
+  color: var(--zs-ink-soft);
+}
+
+.ua-readiness-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ua-readiness-meter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ua-readiness-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ua-readiness-row {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ua-readiness-row p {
+  margin: 0;
+  max-width: min(68ch, 100%);
+  line-height: 1.62;
+  font-size: 0.9rem;
+  color: var(--zs-ink-soft);
+}
+
+.ua-code-box {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-bg);
+  color: var(--zs-ink);
+  font-family: var(--zs-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 /* Focus visibility */
 .ua-main a:focus-visible,
 .ua-main button:focus-visible,
 .ua-main input:focus-visible,
-.ua-main select:focus-visible {
+.ua-main select:focus-visible,
+svg [role="button"]:focus-visible {
   outline: 3px solid var(--zs-teal-text);
   outline-offset: 2px;
 }
@@ -772,6 +1150,7 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
   .ua-covenant-panel,
   .ua-doors-grid,
   .ua-studio-grid,
+  .ua-honeycomb-grid,
   .ua-split-2,
   .ua-checklist-grid {
     grid-template-columns: 1fr;
@@ -793,7 +1172,9 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
     padding: 20px 16px;
   }
 
-  .ua-slider-grid {
+  .ua-slider-grid,
+  .ua-sister-meta-grid,
+  .ua-bridge-kpis {
     grid-template-columns: 1fr;
   }
 

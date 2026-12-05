@@ -54,6 +54,21 @@
   /* ========================================================================
      1. ARCHITECTURAL COORDINATE RETICLE CANVAS (#zoeStarCanvas)
      ======================================================================== */
+  var AURA_RETICLE_RGB = {
+    ruby:   { dark: "251, 113, 133", light: "190, 18, 60" },
+    aqua:   { dark: "45, 212, 191",  light: "15, 118, 110" },
+    gold:   { dark: "251, 191, 36",  light: "180, 83, 9" },
+    mint:   { dark: "52, 211, 153",  light: "4, 120, 87" },
+    orchid: { dark: "192, 132, 252", light: "126, 34, 206" },
+    rose:   { dark: "253, 164, 175", light: "159, 18, 57" }
+  };
+
+  function getAttrFromRoot(name, fallback) {
+    var bodyVal = document.body ? document.body.getAttribute(name) : null;
+    var docVal = document.documentElement ? document.documentElement.getAttribute(name) : null;
+    return bodyVal || docVal || fallback;
+  }
+
   function initStarlightCanvas() {
     var canvas = document.getElementById("zoeStarCanvas");
     if (!canvas || !canvas.getContext) {
@@ -62,6 +77,20 @@
     var ctx = canvas.getContext("2d");
     if (!ctx) {
       return;
+    }
+
+    function drawReticleCorner(cx, cy, sx, sy, arm, crossLen, strokeCol) {
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + sy * arm);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx + sx * arm, cy);
+      ctx.moveTo(cx + sx * 10 - crossLen, cy + sy * 10);
+      ctx.lineTo(cx + sx * 10 + crossLen, cy + sy * 10);
+      ctx.moveTo(cx + sx * 10, cy + sy * 10 - crossLen);
+      ctx.lineTo(cx + sx * 10, cy + sy * 10 + crossLen);
+      ctx.stroke();
     }
 
     function drawGrid() {
@@ -74,27 +103,79 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      var isVellum = document.body && document.body.getAttribute("data-theme") === "vellum";
+      var isVellum = getAttrFromRoot("data-theme", "nocturnal") === "vellum";
+      var auraKey = getAttrFromRoot("data-aura", "ruby");
+      var auraEntry = Object.prototype.hasOwnProperty.call(AURA_RETICLE_RGB, auraKey)
+        ? AURA_RETICLE_RGB[auraKey]
+        : AURA_RETICLE_RGB.ruby;
+      var accentRgb = isVellum ? auraEntry.light : auraEntry.dark;
+
       var step = 36;
-      ctx.fillStyle = isVellum ? "rgba(9, 9, 11, 0.08)" : "rgba(255, 255, 255, 0.08)";
+      var baseDotStyle = isVellum ? "rgba(9, 9, 11, 0.08)" : "rgba(255, 255, 255, 0.08)";
+      var accentDotStyle = "rgba(" + accentRgb + ", " + (isVellum ? "0.22" : "0.26") + ")";
+      var colIdx = 0;
       for (var x = step; x < w; x += step) {
+        colIdx += 1;
+        var rowIdx = 0;
         for (var y = step; y < h; y += step) {
+          rowIdx += 1;
           var fade = Math.max(0, 1 - (y / (h * 0.92)));
           if (fade <= 0.05) {
             continue;
           }
+          var isKeyNode = (colIdx % 4 === 0) && (rowIdx % 4 === 0);
           ctx.globalAlpha = fade;
-          ctx.fillRect(x, y, 1.25, 1.25);
+          ctx.fillStyle = isKeyNode ? accentDotStyle : baseDotStyle;
+          var dotSize = isKeyNode ? 1.8 : 1.25;
+          ctx.fillRect(x, y, dotSize, dotSize);
         }
       }
       ctx.globalAlpha = 1;
+
+      var pad = w < 520 ? 14 : 24;
+      var arm = w < 520 ? 16 : 24;
+      var crossLen = 4;
+      var reticleStroke = "rgba(" + accentRgb + ", " + (isVellum ? "0.34" : "0.42") + ")";
+      var tickStroke = "rgba(" + accentRgb + ", " + (isVellum ? "0.24" : "0.28") + ")";
+
+      drawReticleCorner(pad, pad, 1, 1, arm, crossLen, reticleStroke);
+      drawReticleCorner(w - pad, pad, -1, 1, arm, crossLen, reticleStroke);
+      drawReticleCorner(pad, h - pad, 1, -1, arm, crossLen, reticleStroke);
+      drawReticleCorner(w - pad, h - pad, -1, -1, arm, crossLen, reticleStroke);
+
+      ctx.strokeStyle = tickStroke;
+      ctx.lineWidth = 1;
+      var tickStep = 72;
+      var spanStart = pad + arm + 18;
+      var spanEnd = w - pad - arm - 18;
+      ctx.beginPath();
+      for (var tx = spanStart; tx <= spanEnd; tx += tickStep) {
+        var tickH = (Math.round((tx - spanStart) / tickStep) % 2 === 0) ? 6 : 3.5;
+        ctx.moveTo(tx, pad);
+        ctx.lineTo(tx, pad + tickH);
+        ctx.moveTo(tx, h - pad);
+        ctx.lineTo(tx, h - pad - tickH);
+      }
+      ctx.stroke();
+
+      if (!REDUCED_MOTION) {
+        ctx.fillStyle = "rgba(" + accentRgb + ", " + (isVellum ? "0.40" : "0.46") + ")";
+        ctx.fillRect(Math.round(w * 0.5) - 1, pad - 1, 2, 2);
+      }
     }
 
     drawGrid();
     window.addEventListener("resize", drawGrid);
-    if (window.MutationObserver && document.body) {
+    window.addEventListener("zoe-theme-change", drawGrid);
+    if (window.MutationObserver) {
       var obs = new MutationObserver(drawGrid);
-      obs.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+      var obsOpts = { attributes: true, attributeFilter: ["data-theme", "data-aura"] };
+      if (document.documentElement) {
+        obs.observe(document.documentElement, obsOpts);
+      }
+      if (document.body) {
+        obs.observe(document.body, obsOpts);
+      }
     }
   }
 
@@ -1220,6 +1301,83 @@
     if (abTrace) { renderAbExhibit("arm64"); }
   }
 
+  /* ========================================================================
+     7. INTERACTIVE EPISTEMIC FIREWALL 4-GATE STEPPER (#firewallStepper)
+     ======================================================================== */
+  var FIREWALL_GATES = {
+    measure: {
+      badge: "GATE 1 OF 4 · MEASURE",
+      title: "Gate 1: Measurement Records Bounded Inputs Only",
+      rule: "Rule: measurement != evidence",
+      body: "A raw score, benchmark jump, or docking rank records only its input, method, and scope. A measurement cannot promote itself into verified evidence or auto-trigger any downstream action.",
+      blocked: "Auto-triggering treatment, deployment, or safety sign-off directly from a raw score.",
+      next: "Attach matched negative controls, split provenance, and explicit error bounds."
+    },
+    evidence: {
+      badge: "GATE 2 OF 4 · EVIDENCE",
+      title: "Gate 2: Evidence Requires Reproducible Counter-Checks",
+      rule: "Rule: evidence != belief update",
+      body: "An observed gain becomes candidate evidence only after passing negative controls, holdout splits, and falsification checks. Sampled demos or green animations never substitute for verification.",
+      blocked: "Declaring a causal win before shuffled-label or cross-toolchain controls complete.",
+      next: "Weigh competing explanations side by side against the pre-committed evidence bar."
+    },
+    belief: {
+      badge: "GATE 3 OF 4 · BELIEF UPDATE",
+      title: "Gate 3: Belief Update Preserves Uncertainty & Eliminated Causes",
+      rule: "Rule: belief update != action",
+      body: "Updating a hypothesis records which explanations survived, which were eliminated, and why residual uncertainty remains. Hash chains and confidence readouts confer zero authority to act.",
+      blocked: "Silently dropping failed baselines or letting high score weight trigger external side effects.",
+      next: "Emit an advisory-only summary with external_actions=0 and pass to human review."
+    },
+    review: {
+      badge: "GATE 4 OF 4 · HUMAN REVIEW",
+      title: "Gate 4: Human Review Governs All External Actions",
+      rule: "Rule: advisory_only=True · clinical_action_authorized=False",
+      body: "Qualified human reviewers retain full authority to inspect provenance, validate wet-lab or hardware constraints independently, and approve or reject any real-world step.",
+      blocked: "Autonomous clinical dosing, covert network calls, or unverified production execution.",
+      next: "Human decision logged explicitly with full SHA-384 artifact and negative-result provenance."
+    }
+  };
+
+  function initFirewallStepper() {
+    var root = document.getElementById("firewallStepper");
+    var tabsWrap = document.getElementById("firewallStepperTabs");
+    if (!root || !tabsWrap) {
+      return;
+    }
+    var btns = tabsWrap.querySelectorAll("button[data-firewall-gate]");
+    var badgeEl = document.getElementById("firewallGateBadge");
+    var titleEl = document.getElementById("firewallGateTitle");
+    var ruleEl = document.getElementById("firewallGateRule");
+    var bodyEl = document.getElementById("firewallGateBody");
+    var blockedEl = document.getElementById("firewallGateBlocked");
+    var nextEl = document.getElementById("firewallGateNext");
+
+    function selectGate(key) {
+      var spec = FIREWALL_GATES[key] || FIREWALL_GATES.measure;
+      for (var i = 0; i < btns.length; i += 1) {
+        var on = btns[i].getAttribute("data-firewall-gate") === key;
+        btns[i].classList.toggle("is-active", on);
+        btns[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      if (badgeEl) { badgeEl.textContent = spec.badge; }
+      if (titleEl) { titleEl.textContent = spec.title; }
+      if (ruleEl) { ruleEl.textContent = spec.rule; }
+      if (bodyEl) { bodyEl.textContent = spec.body; }
+      if (blockedEl) { blockedEl.textContent = spec.blocked; }
+      if (nextEl) { nextEl.textContent = spec.next; }
+    }
+
+    for (var i = 0; i < btns.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          selectGate(btn.getAttribute("data-firewall-gate") || "measure");
+        });
+      })(btns[i]);
+    }
+    selectGate("measure");
+  }
+
   function boot() {
     initStarlightCanvas();
     initEntryHubSwitcher();
@@ -1227,6 +1385,7 @@
     initInteractiveExhibits();
     initZoePreview();
     initAblationBench();
+    initFirewallStepper();
   }
 
   if (document.readyState === "loading") {
