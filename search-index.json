@@ -7,10 +7,10 @@
     {
       "wing": "left",
       "title": "Home: Zoe | Ablation Two-Way Entry",
-      "sub": "Centered Zoe | Ablation selector, interactive live exhibits for Who is Zoe (Creative Renaissance Intelligence, CRI), GEM, and Ablation, live previews, Buy summary, and Values.",
+      "sub": "Centered Zoe | Ablation selector, interactive live exhibits for Who is Zoe (Creative Intelligence), GEM, and Ablation, live previews, Buy summary, and Values.",
       "badge": "HOME",
       "href": "index.html",
-      "keywords": "home zoe who is zoe ablation gem creative renaissance intelligence cri entry selector",
+      "keywords": "home zoe who is zoe ablation gem creative intelligence entry selector",
       "section": "Home"
     },
     {
@@ -25,10 +25,10 @@
     {
       "wing": "left",
       "title": "Who is Zoe: Conversation Room (Show, Don't Tell)",
-      "sub": "100% offline deterministic Creative Renaissance Intelligence (CRI) multi-turn research partner showcase across hypothesis critique, math decomposition, cross-domain synthesis, honest refusal, and architecture.",
-      "badge": "ZOE · CRI",
+      "sub": "100% offline deterministic Creative Intelligence multi-turn research partner showcase across hypothesis critique, math decomposition, cross-domain synthesis, honest refusal, and architecture.",
+      "badge": "ZOE · CREATIVE INTELLIGENCE",
       "href": "zoe/index.html",
-      "keywords": "who is zoe conversation room creative renaissance intelligence cri multi-turn offline research partner",
+      "keywords": "who is zoe conversation room creative intelligence multi-turn offline research partner",
       "section": "Zoe"
     },
     {

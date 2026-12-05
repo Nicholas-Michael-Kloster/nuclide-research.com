@@ -1600,7 +1600,7 @@
     if (summaryEl) {
       summaryEl.textContent =
         "Stage [" + critique.brief.stage + " · " + critique.brief.density_mode + "] review for Shot " + activeShot.num + " (" + activeShot.title + ") toward \"" +
-        critique.brief.goals_and_metrics + "\": " + critique.score + "/100 across 10 Zoe CRI design laws.";
+        critique.brief.goals_and_metrics + "\": " + critique.score + "/100 across 10 Zoe Creative Intelligence design laws.";
     }
 
     if (critiqueEl) {

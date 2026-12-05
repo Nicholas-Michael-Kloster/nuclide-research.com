@@ -108,7 +108,7 @@ test("sisters-data.json, app.js FALLBACK_DATA, and ablation/ablation.js FALLBACK
 
   const data = JSON.parse(dataRaw);
   assert.equal(data.profile.name, "Zoe");
-  assert.ok(data.profile.subtitle.includes("Creative Renaissance Intelligence (CRI)"));
+  assert.ok(data.profile.subtitle.includes("Creative Intelligence"));
 
   const c = data.constitutional || {};
   assert.equal(c.advisory_only, true);

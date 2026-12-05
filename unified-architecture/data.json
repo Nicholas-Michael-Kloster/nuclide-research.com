@@ -372,5 +372,42 @@
       "title": "SHA-384 Merkle Root & ToS Hygiene Sealed",
       "detail": "Run reseal.py, full Node & Playwright suites, and read-only ToS audit before committing and pushing."
     }
-  ]
+  ],
+  "dual_model_medical_bridge": {
+    "contract": "nuclide-dual-model-medical-bridge/v1",
+    "title": "Dual-Model Medical Vision-Language & 1M-Context Consensus Bridge",
+    "source_commit": "f0790b9ce94938fb02f3f5d8bc9c660ca946d065",
+    "updated_at": "2026-12-05T01:15:00Z",
+    "verification": {
+      "tests_passed": "71/71",
+      "new_bridge_and_regression_tests": 13,
+      "integrated_suite_tests": 58,
+      "cli_and_desktop_smoke": "pass",
+      "receipt_algorithm": "SHA-384"
+    },
+    "security_and_safety": {
+      "default_execution_mode": "offline_deterministic_zero_cloud_calls",
+      "loopback_only_server_guard": true,
+      "fail_closed_cdr_and_dlp": true,
+      "redirect_and_response_cap_bytes": 2097152,
+      "request_cap_bytes": 4194304,
+      "untrusted_context_isolation": true,
+      "optional_botanical_orchid_lens": true
+    },
+    "interfaces": [
+      "Zoe Web Atelier multimodal bridge view",
+      "Zoe Unified CLI status, run, and loopback serve subcommands",
+      "Zoe Desktop local workbench panel"
+    ],
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "executed": false
+    }
+  }
 }

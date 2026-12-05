@@ -519,3 +519,33 @@ test("firebase.json (when present on hosting branch) preserves 'self' framing on
     );
   }
 });
+
+test("all public .html, .js, .css, .json files contain 0 standalone CRI and 0 Creative Renaissance Intelligence occurrences", () => {
+  const targetExts = new Set([".html", ".js", ".css", ".json"]);
+  const skipDirs = new Set([".git", "tests", "node_modules", "__pycache__"]);
+  const hits = [];
+
+  function walkPublic(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (skipDirs.has(entry.name)) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walkPublic(full);
+      } else if (entry.isFile() && targetExts.has(path.extname(entry.name).toLowerCase())) {
+        const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
+        const raw = fs.readFileSync(full, "utf8");
+        const criMatch = raw.match(/\bCRI\b/);
+        if (criMatch) {
+          hits.push(`${rel}: matched standalone CRI -> ${JSON.stringify(criMatch[0])}`);
+        }
+        const renaisMatch = raw.match(/Creative\s+Renaissance\s+Intelligence/i);
+        if (renaisMatch) {
+          hits.push(`${rel}: matched Creative Renaissance Intelligence -> ${JSON.stringify(renaisMatch[0])}`);
+        }
+      }
+    }
+  }
+
+  walkPublic(REPO_ROOT);
+  assert.equal(hits.length, 0, `Legacy CRI / Creative Renaissance Intelligence branding found:\n${hits.join("\n")}`);
+});

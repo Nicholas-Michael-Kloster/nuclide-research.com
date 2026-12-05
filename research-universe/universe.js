@@ -434,7 +434,7 @@
       id: "p21",
       cat: "monograph",
       badge: "Creative Renaissance · Dec 2026",
-      title: "Zoe Studio (CRI), GEM Spatial IR & Bandpass Outcomes",
+      title: "Zoe Studio (Creative Intelligence), GEM Spatial IR & Bandpass Outcomes",
       meta: "Creative Intelligence · Executive Brief 01",
       arch: "Public Architectural Summary: Unites the 3-State Decision Gate, deterministic Aesthetics Extractor (zoe-style-ingredient/v1), GEM Spatial IR, and 10 Design Laws.",
       summary: "Achieves 99/99 verified proofs with 0.0% low-quality tail leak while optimizing creative exploration and poetic cadence.",
@@ -568,7 +568,7 @@
       apps: "ZOE.APP, COUNCIL.APP, CONSTITUTION.ACC, DRAWER.APP",
       animal: "Moon Jellyfish (plus gentle cats)",
       book: "The Little Prince & Kunstformen der Natur",
-      craft: "Honeycomb Center Chair, Constitutional Synthesis & Creative Renaissance Intelligence",
+      craft: "Honeycomb Center Chair, Constitutional Synthesis & Creative Intelligence",
       motto: "Keep every surviving option visible until the evidence earns focus."
     },
     {
