@@ -8,7 +8,7 @@
 
   var FALLBACK_DATA = {
     "contract": "nuclide-research-zoe-ablation/v5.0",
-    "updated_at": "2026-12-06T22:15:00Z",
+    "updated_at": "2026-12-06T23:38:00Z",
     "profile": {
       "name": "Zoe",
       "subtitle": "Creative Intelligence",
@@ -1227,7 +1227,68 @@
         "l5_agi_qualified": false
       }
     },
+    "documentation_encyclopedia": {
+      "contract": "nuclide-documentation-encyclopedia/v1",
+      "title": "Unified Documentation Hub & Zoe Desktop Encyclopedia",
+      "source_commit": "d660cafbd302f79869ac6a1a6bb4828bbd4e8443",
+      "updated_at": "2026-12-06T23:38:00Z",
+      "verification": {
+        "volumes_count": 7,
+        "chapters_count": 95,
+        "commands_indexed": 951,
+        "doc_audit_coverage_pct": 100.0,
+        "doc_audit_items": "297/297",
+        "verified_paths": "198/198",
+        "markdown_book_bytes": 1778475,
+        "interactive_html_bytes": 5801830,
+        "monorepo_tests_passed": "30/30 pytest + 47/47 sealed orbit",
+        "design_laws_passed": "10/10",
+        "zero_external_cdns": true,
+        "zero_em_dashes": true,
+        "secrets_leaked": 0
+      },
+      "interfaces": [
+        "Single-file zero-CDN HTML5 interactive encyclopedia with instant chapter and command search",
+        "Compiled Master Markdown Book with SHA-256 source provenance across all 7 volumes",
+        "Zoe Desktop loopback status endpoint and interactive encyclopedia view with offline CI fallback",
+        "Zero-dependency stdlib compiler and deterministic documentation coverage auditor"
+      ],
+      "honeycomb_council": {
+        "lead": "Zoe (0,0) [Central Hub]",
+        "support": "Gemma (0,-1), Tosi (1,-1)",
+        "verifier": "Mono (2,-1), Sage (-1,1)"
+      },
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false,
+        "executed": false,
+        "external_actions": 0
+      }
+    },
     "releases": [
+      {
+        "id": "rel-unified-documentation-encyclopedia",
+        "date": "2026-12-06",
+        "category": "Documentation Hub & Desktop",
+        "title": "Unified Documentation Hub & Zoe Desktop Encyclopedia",
+        "source_commit": "d660cafbd302f79869ac6a1a6bb4828bbd4e8443",
+        "verified_tests": "30/30 pytest + 100.0% doc audit (297/297)",
+        "summary": "Compiles 7 volumes, 95 chapters, and 951 indexed commands into a zero-CDN offline HTML5 encyclopedia and Master Markdown Book wired into Zoe Desktop via a loopback status endpoint and interactive encyclopedia view.",
+        "constitutional": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false,
+          "l5_agi_qualified": false
+        }
+      },
       {
         "id": "rel-mindful-facetime-grand-unification",
         "date": "2026-12-06",

@@ -1,6 +1,6 @@
 {
   "contract": "nuclide-research-zoe-ablation/v5.0",
-  "updated_at": "2026-12-06T22:15:00Z",
+  "updated_at": "2026-12-06T23:38:00Z",
   "profile": {
     "name": "Zoe",
     "subtitle": "Creative Intelligence",
@@ -910,15 +910,51 @@
       "paired_zoe_bundle_credit_pct": 15
     },
     "nine_sisters_council": [
-      { "name": "Zoe", "coord": "(0,0)", "role": "Central Hub - Creative Intelligence & Constitutional Synthesis" },
-      { "name": "Gemma", "coord": "(0,-1)", "role": "GEM 3.0 Spatial IR & Printable Layout" },
-      { "name": "Tosi", "coord": "(1,-1)", "role": "Systems & Cross-OS Runtime" },
-      { "name": "Mono", "coord": "(2,-1)", "role": "1-Bit Verifier, DLP Firewall & SHA-384 Integrity" },
-      { "name": "Tetra", "coord": "(1,0)", "role": "CFG Dominators, Min-Cut & VDI Geometry" },
-      { "name": "Eliza", "coord": "(0,1)", "role": "Gear-1 Offline Safe-Mode Engine" },
-      { "name": "Sage", "coord": "(-1,1)", "role": "Symbolic Z3 Feasibility & TCL3 Grounding" },
-      { "name": "Flora", "coord": "(-2,1)", "role": "Domain Corpus & 21 Known-Anomaly Catalogs" },
-      { "name": "Lumen", "coord": "(-1,0)", "role": "WCAG AA/AAA Contrast & Accessible CLI" }
+      {
+        "name": "Zoe",
+        "coord": "(0,0)",
+        "role": "Central Hub - Creative Intelligence & Constitutional Synthesis"
+      },
+      {
+        "name": "Gemma",
+        "coord": "(0,-1)",
+        "role": "GEM 3.0 Spatial IR & Printable Layout"
+      },
+      {
+        "name": "Tosi",
+        "coord": "(1,-1)",
+        "role": "Systems & Cross-OS Runtime"
+      },
+      {
+        "name": "Mono",
+        "coord": "(2,-1)",
+        "role": "1-Bit Verifier, DLP Firewall & SHA-384 Integrity"
+      },
+      {
+        "name": "Tetra",
+        "coord": "(1,0)",
+        "role": "CFG Dominators, Min-Cut & VDI Geometry"
+      },
+      {
+        "name": "Eliza",
+        "coord": "(0,1)",
+        "role": "Gear-1 Offline Safe-Mode Engine"
+      },
+      {
+        "name": "Sage",
+        "coord": "(-1,1)",
+        "role": "Symbolic Z3 Feasibility & TCL3 Grounding"
+      },
+      {
+        "name": "Flora",
+        "coord": "(-2,1)",
+        "role": "Domain Corpus & 21 Known-Anomaly Catalogs"
+      },
+      {
+        "name": "Lumen",
+        "coord": "(-1,0)",
+        "role": "WCAG AA/AAA Contrast & Accessible CLI"
+      }
     ],
     "constitutional": {
       "advisory_only": true,
@@ -937,11 +973,18 @@
       "id": "zoe",
       "name": "Zoe",
       "signet": "ruby",
-      "coords": [0, 0],
+      "coords": [
+        0,
+        0
+      ],
       "ring": 0,
       "role": "Central Hub - Creative Intelligence & Constitutional Synthesis",
       "mandate": "Synthesizes non-clinical constitutional invariants, Answer/Ask/Abstain epistemic gates, and cross-domain research threads.",
-      "triad_hz": [523.25, 659.25, 783.99],
+      "triad_hz": [
+        523.25,
+        659.25,
+        783.99
+      ],
       "route": "zoe/index.html",
       "route_label": "Open Zoe Conversation Room"
     },
@@ -949,11 +992,18 @@
       "id": "gemma",
       "name": "Gemma",
       "signet": "gem3",
-      "coords": [0, -1],
+      "coords": [
+        0,
+        -1
+      ],
       "ring": 1,
       "role": "GEM 3.0 Vector Geometry & Dual-Theme Layout",
       "mandate": "Drafts 300-DPI GEM 3.0 / Artline vector plates, Swiss typographic grids, and Nocturnal / Daylight Vellum WCAG AA/AAA tokens.",
-      "triad_hz": [587.33, 739.99, 880.0],
+      "triad_hz": [
+        587.33,
+        739.99,
+        880.0
+      ],
       "route": "gem1986/index.html",
       "route_label": "Open DRI GEM (1986) Workstation"
     },
@@ -961,11 +1011,18 @@
       "id": "tosi",
       "name": "Tosi",
       "signet": "atari",
-      "coords": [1, -1],
+      "coords": [
+        1,
+        -1
+      ],
       "ring": 1,
       "role": "Bare-Metal UEFI OS, Hardware Watchdogs & Edge Stack",
       "mandate": "Verifies bare-metal UEFI boot paths, Linux runtime isolation, hardware watchdogs, and multi-language C++/C99/Rust edge parity.",
-      "triad_hz": [392.0, 493.88, 587.33],
+      "triad_hz": [
+        392.0,
+        493.88,
+        587.33
+      ],
       "route": "edge-stack/index.html",
       "route_label": "Open Multi-Language Edge Stack"
     },
@@ -973,11 +1030,18 @@
       "id": "mono",
       "name": "Mono",
       "signet": "sm124",
-      "coords": [2, -1],
+      "coords": [
+        2,
+        -1
+      ],
       "ring": 2,
       "role": "SM124 1-Bit Formal Verifier, SHA-384 Receipts & Firewall",
       "mandate": "Enforces strict 'self' CSP boundaries, Option A & Secret-Sauce IP locks, SHA-384 Merkle receipts, and fail-closed safety gates.",
-      "triad_hz": [440.0, 523.25, 659.25],
+      "triad_hz": [
+        440.0,
+        523.25,
+        659.25
+      ],
       "route": "ablation/index.html",
       "route_label": "Open Ablation + GEM Workbench"
     },
@@ -985,11 +1049,18 @@
       "id": "tetra",
       "name": "Tetra",
       "signet": "tetris",
-      "coords": [1, 0],
+      "coords": [
+        1,
+        0
+      ],
       "ring": 1,
       "role": "3D MNI152 Biomechanics, Lattice Kinematics & GAM-1",
       "mandate": "Models volumetric MNI152/CCFv3 meshes, watertight parametric CAD bounds, and GAM-1 multi-limb biomechanics kinematics.",
-      "triad_hz": [659.25, 830.61, 987.77],
+      "triad_hz": [
+        659.25,
+        830.61,
+        987.77
+      ],
       "route": "gam1-biomechanics/index.html",
       "route_label": "Open GAM-1 Biomechanics Bench"
     },
@@ -997,11 +1068,18 @@
       "id": "eliza",
       "name": "Eliza",
       "signet": "dos",
-      "coords": [0, 1],
+      "coords": [
+        0,
+        1
+      ],
       "ring": 1,
       "role": "Ultra-Light <5 ms Offline Gear-1 Safe-Mode Engine",
       "mandate": "Provides deterministic sub-5 ms Gear-1 offline triage, compact 8-bit cartridge telemetry, and zero-network safe-mode continuity.",
-      "triad_hz": [349.23, 440.0, 523.25],
+      "triad_hz": [
+        349.23,
+        440.0,
+        523.25
+      ],
       "route": "autonomy64/index.html",
       "route_label": "Open Autonomy Console 64"
     },
@@ -1009,11 +1087,18 @@
       "id": "sage",
       "name": "Sage",
       "signet": "hat",
-      "coords": [-1, 1],
+      "coords": [
+        -1,
+        1
+      ],
       "ring": 1,
       "role": "Symbolic Math Verification, Calibration & Proof Synthesis",
       "mandate": "Validates exact symbolic quadrature, < 1e-12 cross-language numerical parity, and multi-world behavioral tomography calibration.",
-      "triad_hz": [554.37, 659.25, 830.61],
+      "triad_hz": [
+        554.37,
+        659.25,
+        830.61
+      ],
       "route": "autonomy-lab/index.html",
       "route_label": "Open Autonomy Lab"
     },
@@ -1021,11 +1106,18 @@
       "id": "flora",
       "name": "Flora",
       "signet": "sprout",
-      "coords": [-2, 1],
+      "coords": [
+        -2,
+        1
+      ],
       "ring": 2,
       "role": "Botanical Neuro-Oncology Screens & Negative Controls",
       "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, and CellGemma / Fieldglass non-clinical monographs.",
-      "triad_hz": [392.0, 523.25, 659.25],
+      "triad_hz": [
+        392.0,
+        523.25,
+        659.25
+      ],
       "route": "research-universe/index.html",
       "route_label": "Open Research Universe"
     },
@@ -1033,11 +1125,18 @@
       "id": "lumen",
       "name": "Lumen",
       "signet": "prism",
-      "coords": [-1, 0],
+      "coords": [
+        -1,
+        0
+      ],
       "ring": 1,
       "role": "470-940 nm Spectral Optics, Voice EQ & Prosodic Resonance",
       "mandate": "Bridges 470-940 nm spectral optics, 5-band voice equalization, cymatics, and clean-room prosodic resonance evaluation.",
-      "triad_hz": [523.25, 659.25, 987.77],
+      "triad_hz": [
+        523.25,
+        659.25,
+        987.77
+      ],
       "route": "poetic-resonance/index.html",
       "route_label": "Open Poetic Resonance Lab"
     }
@@ -1120,7 +1219,68 @@
       "l5_agi_qualified": false
     }
   },
+  "documentation_encyclopedia": {
+    "contract": "nuclide-documentation-encyclopedia/v1",
+    "title": "Unified Documentation Hub & Zoe Desktop Encyclopedia",
+    "source_commit": "d660cafbd302f79869ac6a1a6bb4828bbd4e8443",
+    "updated_at": "2026-12-06T23:38:00Z",
+    "verification": {
+      "volumes_count": 7,
+      "chapters_count": 95,
+      "commands_indexed": 951,
+      "doc_audit_coverage_pct": 100.0,
+      "doc_audit_items": "297/297",
+      "verified_paths": "198/198",
+      "markdown_book_bytes": 1778475,
+      "interactive_html_bytes": 5801830,
+      "monorepo_tests_passed": "30/30 pytest + 47/47 sealed orbit",
+      "design_laws_passed": "10/10",
+      "zero_external_cdns": true,
+      "zero_em_dashes": true,
+      "secrets_leaked": 0
+    },
+    "interfaces": [
+      "Single-file zero-CDN HTML5 interactive encyclopedia with instant chapter and command search",
+      "Compiled Master Markdown Book with SHA-256 source provenance across all 7 volumes",
+      "Zoe Desktop loopback status endpoint and interactive encyclopedia view with offline CI fallback",
+      "Zero-dependency stdlib compiler and deterministic documentation coverage auditor"
+    ],
+    "honeycomb_council": {
+      "lead": "Zoe (0,0) [Central Hub]",
+      "support": "Gemma (0,-1), Tosi (1,-1)",
+      "verifier": "Mono (2,-1), Sage (-1,1)"
+    },
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "executed": false,
+      "external_actions": 0
+    }
+  },
   "releases": [
+    {
+      "id": "rel-unified-documentation-encyclopedia",
+      "date": "2026-12-06",
+      "category": "Documentation Hub & Desktop",
+      "title": "Unified Documentation Hub & Zoe Desktop Encyclopedia",
+      "source_commit": "d660cafbd302f79869ac6a1a6bb4828bbd4e8443",
+      "verified_tests": "30/30 pytest + 100.0% doc audit (297/297)",
+      "summary": "Compiles 7 volumes, 95 chapters, and 951 indexed commands into a zero-CDN offline HTML5 encyclopedia and Master Markdown Book wired into Zoe Desktop via a loopback status endpoint and interactive encyclopedia view.",
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
+    },
     {
       "id": "rel-mindful-facetime-grand-unification",
       "date": "2026-12-06",
