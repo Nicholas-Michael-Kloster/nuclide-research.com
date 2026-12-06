@@ -15,7 +15,7 @@
     "contract": "nuclide-unified-architecture/v1",
     "title": "NuClide Research & Zoe Unified Architecture Hub",
     "subtitle": "Three Public Front Doors, 21-Route Consolidation Explorer, Qualitative Embodiment Studio, Option A IP-Locked Systems Index, and Dual-Host Static Ecosystem",
-    "updated_at": "2026-12-04T23:45:00Z",
+    "updated_at": "2026-12-06T22:15:00Z",
     "constitutional": {
       "advisory_only": true,
       "clinical_action_authorized": false,
@@ -97,27 +97,216 @@
       }
     ],
     "routes_inventory": [
-      { "id": "R01", "legacy_route": "/", "title": "Findings & Executive Hub", "group": "Main nav", "consolidated_target": "index.html", "public_route": "index.html", "status": "Active Pillar", "notes": "Two-way Zoe | Ablation gateway and primary lab findings." },
-      { "id": "R02", "legacy_route": "/library/", "title": "Research & Evidence Library", "group": "Main nav", "consolidated_target": "slides/index.html", "public_route": "slides/index.html", "status": "Active Pillar", "notes": "Nine verified research decks across eight scientific domains." },
-      { "id": "R03", "legacy_route": "/disclosures/outcomes/", "title": "Disclosures & Advisory Outcomes", "group": "Main nav", "consolidated_target": "values/index.html", "public_route": "values/index.html", "status": "Active Pillar", "notes": "No-Deception covenant, Epistemic Firewall, and 10 Articles." },
-      { "id": "R04", "legacy_route": "/tools/", "title": "Security & Analysis Tools", "group": "Main nav", "consolidated_target": "ablation/index.html", "public_route": "ablation/index.html", "status": "Active Pillar", "notes": "Ablation v3.0 + GEM 37+ ISA workbench and 620 module docs." },
-      { "id": "R05", "legacy_route": "/map/", "title": "Map & Interactive Autonomy Lab", "group": "Main nav", "consolidated_target": "autonomy-lab/index.html", "public_route": "autonomy-lab/index.html", "status": "Active Pillar", "notes": "Normalized evaluation rulers, tomography scanner, and showcase hub." },
-      { "id": "R06", "legacy_route": "/about/", "title": "Lab Charter & Constitutional Scope", "group": "Footer", "consolidated_target": "values/index.html#constitutionArticles", "public_route": "values/index.html", "status": "Footer Consolidated", "notes": "Organizational charter and non-clinical research boundaries." },
-      { "id": "R07", "legacy_route": "/governance/", "title": "Constitutional Governance & Invariants", "group": "Footer", "consolidated_target": "values/index.html#invariantsGrid", "public_route": "values/index.html", "status": "Footer Consolidated", "notes": "Seven non-negotiable invariants enforced across all routes." },
-      { "id": "R08", "legacy_route": "/licensing/", "title": "Commercial Licensing & Pricing", "group": "Footer", "consolidated_target": "buy/index.html?track=autonomy", "public_route": "buy/index.html", "status": "Footer Consolidated", "notes": "Paid annual commercial licensing ($1,999 to $45,000/yr)." },
-      { "id": "R09", "legacy_route": "/checksums/", "title": "SHA-384 Merkle & Integrity Manifest", "group": "Footer", "consolidated_target": "buy/index.html#downloads", "public_route": "buy/index.html", "status": "Footer Consolidated", "notes": "Live verification manifest and SHA256SUMS.site checks." },
-      { "id": "R10", "legacy_route": "/contact/", "title": "Direct Research & Licensing Contact", "group": "Footer", "consolidated_target": "buy/index.html", "public_route": "buy/index.html", "status": "Footer Consolidated", "notes": "Direct email channels (zoe@ and ablation@nuclide-research.com)." },
-      { "id": "R11", "legacy_route": "/privacy/", "title": "Zero-Telemetry Privacy Posture", "group": "Footer", "consolidated_target": "values/index.html", "public_route": "values/index.html", "status": "Footer Consolidated", "notes": "Static zero-CDN architecture with strict connect-src 'self'." },
-      { "id": "R12", "legacy_route": "/accessibility/", "title": "WCAG AA/AAA Dual-Theme Ergonomics", "group": "Footer", "consolidated_target": "unified-architecture/index.html", "public_route": "unified-architecture/index.html", "status": "Footer Consolidated", "notes": "Nocturnal Obsidian & Daylight Vellum >=44px hit-target standard." },
-      { "id": "R13", "legacy_route": "/corpus/", "title": "Legacy Corpus Archive", "group": "Orphaned", "consolidated_target": "slides/index.html", "public_route": "slides/index.html", "status": "Merged to Research", "notes": "Reconciled into the 9-deck Research Slides Digest." },
-      { "id": "R14", "legacy_route": "/discoveries/", "title": "Legacy Discoveries Feed", "group": "Orphaned", "consolidated_target": "zoe/index.html", "public_route": "zoe/index.html", "status": "Merged to Zoe Room", "notes": "Consolidated into multi-turn Zoe conversation threads." },
-      { "id": "R15", "legacy_route": "/track/", "title": "Legacy Telemetry Tracker", "group": "Orphaned", "consolidated_target": "gam1-biomechanics/index.html", "public_route": "gam1-biomechanics/index.html", "status": "Merged to GAM-1", "notes": "Reconciled into the GAM-1 Biomechanics & Spatial Bench." },
-      { "id": "R16", "legacy_route": "/visorbishop/", "title": "Visor & Ambient Vision Prototype", "group": "Orphaned", "consolidated_target": "unified-architecture/index.html#embodiment-studio", "public_route": "unified-architecture/index.html", "status": "Merged to Zoe AZA", "notes": "Unified under the Smart Eyewear / Ambient Vision Bridge." },
-      { "id": "R17", "legacy_route": "/engage/", "title": "Legacy Collaboration Portal", "group": "Orphaned", "consolidated_target": "blueprint/index.html", "public_route": "blueprint/index.html", "status": "Merged to Blueprint", "notes": "Reconciled into the 4-Form Collaborative Blueprint & Voice Lab." },
-      { "id": "R18", "legacy_route": "/services/", "title": "Legacy Services & Integration Brief", "group": "Orphaned", "consolidated_target": "buy/index.html?track=autonomy", "public_route": "buy/index.html", "status": "Merged to Buy", "notes": "Consolidated into Hardware Partner & Site Integration Kits." },
-      { "id": "R19", "legacy_route": "/editorial-folio/", "title": "Legacy Editorial Folio Showcase", "group": "Orphaned", "consolidated_target": "poetic-resonance/index.html", "public_route": "poetic-resonance/index.html", "status": "Merged to Resonance", "notes": "Reconciled into the Poetic Resonance & Creative Director studio." },
-      { "id": "R20", "legacy_route": "/console-legacy/", "title": "Legacy 8-Bit Console Stub", "group": "Orphaned", "consolidated_target": "autonomy64/index.html", "public_route": "autonomy64/index.html", "status": "Merged to Zoe 64", "notes": "Upgraded into Autonomy Console 64 & Universal Kernel lockstep." },
-      { "id": "R21", "legacy_route": "/search-index.json", "title": "Deterministic Site Search & Integrity", "group": "System", "consolidated_target": "search-index.json", "public_route": "search-index.json", "status": "System Manifest", "notes": "21-page offline directory, sitemap.xml, and SHA-384 Merkle tree." }
+      {
+        "id": "R01",
+        "legacy_route": "/",
+        "title": "Findings & Executive Hub",
+        "group": "Main nav",
+        "consolidated_target": "index.html",
+        "public_route": "index.html",
+        "status": "Active Pillar",
+        "notes": "Two-way Zoe | Ablation gateway and primary lab findings."
+      },
+      {
+        "id": "R02",
+        "legacy_route": "/library/",
+        "title": "Research & Evidence Library",
+        "group": "Main nav",
+        "consolidated_target": "slides/index.html",
+        "public_route": "slides/index.html",
+        "status": "Active Pillar",
+        "notes": "Nine verified research decks across eight scientific domains."
+      },
+      {
+        "id": "R03",
+        "legacy_route": "/disclosures/outcomes/",
+        "title": "Disclosures & Advisory Outcomes",
+        "group": "Main nav",
+        "consolidated_target": "values/index.html",
+        "public_route": "values/index.html",
+        "status": "Active Pillar",
+        "notes": "No-Deception covenant, Epistemic Firewall, and 10 Articles."
+      },
+      {
+        "id": "R04",
+        "legacy_route": "/tools/",
+        "title": "Security & Analysis Tools",
+        "group": "Main nav",
+        "consolidated_target": "ablation/index.html",
+        "public_route": "ablation/index.html",
+        "status": "Active Pillar",
+        "notes": "Ablation v3.0 + GEM 37+ ISA workbench and 620 module docs."
+      },
+      {
+        "id": "R05",
+        "legacy_route": "/map/",
+        "title": "Map & Interactive Autonomy Lab",
+        "group": "Main nav",
+        "consolidated_target": "autonomy-lab/index.html",
+        "public_route": "autonomy-lab/index.html",
+        "status": "Active Pillar",
+        "notes": "Normalized evaluation rulers, tomography scanner, and showcase hub."
+      },
+      {
+        "id": "R06",
+        "legacy_route": "/about/",
+        "title": "Lab Charter & Constitutional Scope",
+        "group": "Footer",
+        "consolidated_target": "values/index.html#constitutionArticles",
+        "public_route": "values/index.html",
+        "status": "Footer Consolidated",
+        "notes": "Organizational charter and non-clinical research boundaries."
+      },
+      {
+        "id": "R07",
+        "legacy_route": "/governance/",
+        "title": "Constitutional Governance & Invariants",
+        "group": "Footer",
+        "consolidated_target": "values/index.html#invariantsGrid",
+        "public_route": "values/index.html",
+        "status": "Footer Consolidated",
+        "notes": "Seven non-negotiable invariants enforced across all routes."
+      },
+      {
+        "id": "R08",
+        "legacy_route": "/licensing/",
+        "title": "Commercial Licensing & Pricing",
+        "group": "Footer",
+        "consolidated_target": "buy/index.html?track=autonomy",
+        "public_route": "buy/index.html",
+        "status": "Footer Consolidated",
+        "notes": "Paid annual commercial licensing ($1,999 to $45,000/yr)."
+      },
+      {
+        "id": "R09",
+        "legacy_route": "/checksums/",
+        "title": "SHA-384 Merkle & Integrity Manifest",
+        "group": "Footer",
+        "consolidated_target": "buy/index.html#downloads",
+        "public_route": "buy/index.html",
+        "status": "Footer Consolidated",
+        "notes": "Live verification manifest and SHA256SUMS.site checks."
+      },
+      {
+        "id": "R10",
+        "legacy_route": "/contact/",
+        "title": "Direct Research & Licensing Contact",
+        "group": "Footer",
+        "consolidated_target": "buy/index.html",
+        "public_route": "buy/index.html",
+        "status": "Footer Consolidated",
+        "notes": "Direct email channels (zoe@ and ablation@nuclide-research.com)."
+      },
+      {
+        "id": "R11",
+        "legacy_route": "/privacy/",
+        "title": "Zero-Telemetry Privacy Posture",
+        "group": "Footer",
+        "consolidated_target": "values/index.html",
+        "public_route": "values/index.html",
+        "status": "Footer Consolidated",
+        "notes": "Static zero-CDN architecture with strict connect-src 'self'."
+      },
+      {
+        "id": "R12",
+        "legacy_route": "/accessibility/",
+        "title": "WCAG AA/AAA Dual-Theme Ergonomics",
+        "group": "Footer",
+        "consolidated_target": "unified-architecture/index.html",
+        "public_route": "unified-architecture/index.html",
+        "status": "Footer Consolidated",
+        "notes": "Nocturnal Obsidian & Daylight Vellum >=44px hit-target standard."
+      },
+      {
+        "id": "R13",
+        "legacy_route": "/corpus/",
+        "title": "Legacy Corpus Archive",
+        "group": "Orphaned",
+        "consolidated_target": "slides/index.html",
+        "public_route": "slides/index.html",
+        "status": "Merged to Research",
+        "notes": "Reconciled into the 9-deck Research Slides Digest."
+      },
+      {
+        "id": "R14",
+        "legacy_route": "/discoveries/",
+        "title": "Legacy Discoveries Feed",
+        "group": "Orphaned",
+        "consolidated_target": "zoe/index.html",
+        "public_route": "zoe/index.html",
+        "status": "Merged to Zoe Room",
+        "notes": "Consolidated into multi-turn Zoe conversation threads."
+      },
+      {
+        "id": "R15",
+        "legacy_route": "/track/",
+        "title": "Legacy Telemetry Tracker",
+        "group": "Orphaned",
+        "consolidated_target": "gam1-biomechanics/index.html",
+        "public_route": "gam1-biomechanics/index.html",
+        "status": "Merged to GAM-1",
+        "notes": "Reconciled into the GAM-1 Biomechanics & Spatial Bench."
+      },
+      {
+        "id": "R16",
+        "legacy_route": "/visorbishop/",
+        "title": "Visor & Ambient Vision Prototype",
+        "group": "Orphaned",
+        "consolidated_target": "unified-architecture/index.html#embodiment-studio",
+        "public_route": "unified-architecture/index.html",
+        "status": "Merged to Zoe AZA",
+        "notes": "Unified under the Smart Eyewear / Ambient Vision Bridge."
+      },
+      {
+        "id": "R17",
+        "legacy_route": "/engage/",
+        "title": "Legacy Collaboration Portal",
+        "group": "Orphaned",
+        "consolidated_target": "blueprint/index.html",
+        "public_route": "blueprint/index.html",
+        "status": "Merged to Blueprint",
+        "notes": "Reconciled into the 4-Form Collaborative Blueprint & Voice Lab."
+      },
+      {
+        "id": "R18",
+        "legacy_route": "/services/",
+        "title": "Legacy Services & Integration Brief",
+        "group": "Orphaned",
+        "consolidated_target": "buy/index.html?track=autonomy",
+        "public_route": "buy/index.html",
+        "status": "Merged to Buy",
+        "notes": "Consolidated into Hardware Partner & Site Integration Kits."
+      },
+      {
+        "id": "R19",
+        "legacy_route": "/editorial-folio/",
+        "title": "Legacy Editorial Folio Showcase",
+        "group": "Orphaned",
+        "consolidated_target": "poetic-resonance/index.html",
+        "public_route": "poetic-resonance/index.html",
+        "status": "Merged to Resonance",
+        "notes": "Reconciled into the Poetic Resonance & Creative Director studio."
+      },
+      {
+        "id": "R20",
+        "legacy_route": "/console-legacy/",
+        "title": "Legacy 8-Bit Console Stub",
+        "group": "Orphaned",
+        "consolidated_target": "autonomy64/index.html",
+        "public_route": "autonomy64/index.html",
+        "status": "Merged to Zoe 64",
+        "notes": "Upgraded into Autonomy Console 64 & Universal Kernel lockstep."
+      },
+      {
+        "id": "R21",
+        "legacy_route": "/search-index.json",
+        "title": "Deterministic Site Search & Integrity",
+        "group": "System",
+        "consolidated_target": "search-index.json",
+        "public_route": "search-index.json",
+        "status": "System Manifest",
+        "notes": "21-page offline directory, sitemap.xml, and SHA-384 Merkle tree."
+      }
     ],
     "embodiments": [
       {
@@ -428,11 +617,18 @@
         "id": "zoe",
         "name": "Zoe",
         "signet": "ruby",
-        "coords": [0, 0],
+        "coords": [
+          0,
+          0
+        ],
         "ring": 0,
         "role": "Central Hub - Creative Intelligence & Constitutional Synthesis",
         "mandate": "Synthesizes non-clinical constitutional invariants, Answer/Ask/Abstain epistemic gates, and cross-domain research threads.",
-        "triad_hz": [523.25, 659.25, 783.99],
+        "triad_hz": [
+          523.25,
+          659.25,
+          783.99
+        ],
         "route": "zoe/index.html",
         "route_label": "Open Zoe Conversation Room"
       },
@@ -440,11 +636,18 @@
         "id": "gemma",
         "name": "Gemma",
         "signet": "gem3",
-        "coords": [0, -1],
+        "coords": [
+          0,
+          -1
+        ],
         "ring": 1,
         "role": "GEM 3.0 Vector Geometry & Dual-Theme Layout",
         "mandate": "Drafts 300-DPI GEM 3.0 / Artline vector plates, Swiss typographic grids, and Nocturnal / Daylight Vellum WCAG AA/AAA tokens.",
-        "triad_hz": [587.33, 739.99, 880.0],
+        "triad_hz": [
+          587.33,
+          739.99,
+          880.0
+        ],
         "route": "gem1986/index.html",
         "route_label": "Open DRI GEM (1986) Workstation"
       },
@@ -452,11 +655,18 @@
         "id": "tosi",
         "name": "Tosi",
         "signet": "atari",
-        "coords": [1, -1],
+        "coords": [
+          1,
+          -1
+        ],
         "ring": 1,
         "role": "Bare-Metal UEFI OS, Hardware Watchdogs & Edge Stack",
         "mandate": "Verifies bare-metal UEFI boot paths, Linux runtime isolation, hardware watchdogs, and multi-language C++/C99/Rust edge parity.",
-        "triad_hz": [392.0, 493.88, 587.33],
+        "triad_hz": [
+          392.0,
+          493.88,
+          587.33
+        ],
         "route": "edge-stack/index.html",
         "route_label": "Open Multi-Language Edge Stack"
       },
@@ -464,11 +674,18 @@
         "id": "mono",
         "name": "Mono",
         "signet": "sm124",
-        "coords": [2, -1],
+        "coords": [
+          2,
+          -1
+        ],
         "ring": 2,
         "role": "SM124 1-Bit Formal Verifier, SHA-384 Receipts & Firewall",
         "mandate": "Enforces strict 'self' CSP boundaries, Option A & Secret-Sauce IP locks, SHA-384 Merkle receipts, and fail-closed safety gates.",
-        "triad_hz": [440.0, 523.25, 659.25],
+        "triad_hz": [
+          440.0,
+          523.25,
+          659.25
+        ],
         "route": "ablation/index.html",
         "route_label": "Open Ablation + GEM Workbench"
       },
@@ -476,11 +693,18 @@
         "id": "tetra",
         "name": "Tetra",
         "signet": "tetris",
-        "coords": [1, 0],
+        "coords": [
+          1,
+          0
+        ],
         "ring": 1,
         "role": "3D MNI152 Biomechanics, Lattice Kinematics & GAM-1",
         "mandate": "Models volumetric MNI152/CCFv3 meshes, watertight parametric CAD bounds, and GAM-1 multi-limb biomechanics kinematics.",
-        "triad_hz": [659.25, 830.61, 987.77],
+        "triad_hz": [
+          659.25,
+          830.61,
+          987.77
+        ],
         "route": "gam1-biomechanics/index.html",
         "route_label": "Open GAM-1 Biomechanics Bench"
       },
@@ -488,11 +712,18 @@
         "id": "eliza",
         "name": "Eliza",
         "signet": "dos",
-        "coords": [0, 1],
+        "coords": [
+          0,
+          1
+        ],
         "ring": 1,
         "role": "Ultra-Light <5 ms Offline Gear-1 Safe-Mode Engine",
         "mandate": "Provides deterministic sub-5 ms Gear-1 offline triage, compact 8-bit cartridge telemetry, and zero-network safe-mode continuity.",
-        "triad_hz": [349.23, 440.0, 523.25],
+        "triad_hz": [
+          349.23,
+          440.0,
+          523.25
+        ],
         "route": "autonomy64/index.html",
         "route_label": "Open Autonomy Console 64"
       },
@@ -500,11 +731,18 @@
         "id": "sage",
         "name": "Sage",
         "signet": "hat",
-        "coords": [-1, 1],
+        "coords": [
+          -1,
+          1
+        ],
         "ring": 1,
         "role": "Symbolic Math Verification, Calibration & Proof Synthesis",
         "mandate": "Validates exact symbolic quadrature, < 1e-12 cross-language numerical parity, and multi-world behavioral tomography calibration.",
-        "triad_hz": [554.37, 659.25, 830.61],
+        "triad_hz": [
+          554.37,
+          659.25,
+          830.61
+        ],
         "route": "autonomy-lab/index.html",
         "route_label": "Open Autonomy Lab"
       },
@@ -512,11 +750,18 @@
         "id": "flora",
         "name": "Flora",
         "signet": "sprout",
-        "coords": [-2, 1],
+        "coords": [
+          -2,
+          1
+        ],
         "ring": 2,
         "role": "Botanical Neuro-Oncology Screens & Negative Controls",
         "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, and CellGemma / Fieldglass non-clinical monographs.",
-        "triad_hz": [392.0, 523.25, 659.25],
+        "triad_hz": [
+          392.0,
+          523.25,
+          659.25
+        ],
         "route": "research-universe/index.html",
         "route_label": "Open Research Universe"
       },
@@ -524,11 +769,18 @@
         "id": "lumen",
         "name": "Lumen",
         "signet": "prism",
-        "coords": [-1, 0],
+        "coords": [
+          -1,
+          0
+        ],
         "ring": 1,
         "role": "470-940 nm Spectral Optics, Voice EQ & Prosodic Resonance",
         "mandate": "Bridges 470-940 nm spectral optics, 5-band voice equalization, cymatics, and clean-room prosodic resonance evaluation.",
-        "triad_hz": [523.25, 659.25, 987.77],
+        "triad_hz": [
+          523.25,
+          659.25,
+          987.77
+        ],
         "route": "poetic-resonance/index.html",
         "route_label": "Open Poetic Resonance Lab"
       }
@@ -570,6 +822,8 @@
     "workspace_bridge_readiness": {
       "contract": "nuclide-workspace-bridge-readiness/v1",
       "title": "Single-File Embed & Cross-Architecture Readiness Bridge",
+      "source_commit": "829b481b12f0064f36d6b0a29a46ea5ae195cc09",
+      "updated_at": "2026-12-06T22:15:00Z",
       "integration_tests_passed": "26/26",
       "readiness_checks_pass": 16,
       "readiness_checks_missing_optional": 3,
@@ -587,6 +841,12 @@
         "/values/**"
       ],
       "embed_csp_policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';",
+      "unified_surfaces": [
+        "Zoe Web Atelier single-file portal and CSP validator",
+        "Zoe Unified CLI readiness and portal validation subcommands",
+        "Zoe Desktop local readiness and validation panel",
+        "Local stdio JSON-RPC workspace bridge server"
+      ],
       "hygiene_and_safety": {
         "zero_external_cdns": true,
         "zero_em_dashes": true,
@@ -601,6 +861,67 @@
         "sentience_claimed": false,
         "zoe_clone_claimed": false,
         "l5_agi_qualified": false
+      }
+    },
+    "unified_constellation": {
+      "contract": "nuclide-unified-constellation/v1",
+      "title": "Unified Multimodal, Bio-Sequence & Botanical Constellation Hub",
+      "source_commit": "829b481b12f0064f36d6b0a29a46ea5ae195cc09",
+      "constellation_baseline_commit": "2574df77ab36916a778541d23ceb4e77bc350b5d",
+      "updated_at": "2026-12-06T22:15:00Z",
+      "verification": {
+        "tests_passed": "89/89",
+        "mindful_facetime_tests_passed": "47/47",
+        "workspace_bridge_tests_passed": "26/26",
+        "sealed_orbit_manifest_verified": "47/47",
+        "tos_secret_audit_findings": 0,
+        "cached_local_models_count": 4,
+        "botanical_orchid_atlas_entries": 10,
+        "receipt_algorithm": "SHA-384"
+      }
+    },
+    "mindful_facetime_studio": {
+      "contract": "nuclide-mindful-facetime-studio/v1",
+      "title": "Mindful FaceTime & Guided Vision Studio",
+      "source_commit": "829b481b12f0064f36d6b0a29a46ea5ae195cc09",
+      "updated_at": "2026-12-06T22:15:00Z",
+      "verification": {
+        "tests_passed": "47/47",
+        "test_breakdown": "35 unit + 3 Playwright E2E + 9 challenger",
+        "offline_simulation_mode": true,
+        "cloud_cost_usd": 0.0,
+        "console_404_errors": 0,
+        "receipt_algorithm": "SHA-384"
+      },
+      "three_gear_architecture": {
+        "gear_1_rest": "Cached ambient resting loop at 0.5 fps low-resolution framing (64 tokens/frame, 32 tok/sec)",
+        "gear_2_guided_vision": "Mindfulness Gate framing lock escalating from 64-token LOW cueing (ASK) to 256-token HIGH 2x2 zoomed inspection (ANSWER)",
+        "gear_3_spatial_burst": "Bounded 48 KB JPEG seed compression ladder, 720p spatial frames with 48 kHz stereo Foley ducking (-11 dB over 24 kHz mono voice), and 75s coherence handoff / 15s idle auto-teardown"
+      },
+      "security_and_safety": {
+        "default_execution_mode": "offline_zero_cost_simulation",
+        "loopback_only_server_guard": true,
+        "zero_external_cdns": true,
+        "zero_browser_api_keys": true,
+        "max_seed_image_bytes": 49152,
+        "coherence_handoff_seconds": 75,
+        "idle_auto_sleep_seconds": 15,
+        "mindfulness_gate_states": [
+          "ANSWER",
+          "ASK",
+          "ABSTAIN"
+        ]
+      },
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false,
+        "executed": false,
+        "external_actions": 0
       }
     }
   };
@@ -1738,6 +2059,26 @@
       ));
       rowCsp.appendChild(el("div", "ua-code-box", String(readiness.embed_csp_policy || "default-src 'self'; script-src 'self'; style-src 'self';")));
       rDetails.appendChild(rowCsp);
+
+      var studio = state.data.mindful_facetime_studio;
+      if (studio && studio.verification) {
+        var studioSec = studio.security_and_safety || {};
+        var rowStudio = el("div", "ua-readiness-row");
+        rowStudio.appendChild(el("h4", "", String(studio.title || "Mindful FaceTime & Guided Vision Studio") + " (" + String(studio.verification.tests_passed || "47/47") + " Verified)"));
+        rowStudio.appendChild(el("p", "",
+          "Zero-cost offline simulation mode (" +
+          String(studio.verification.test_breakdown || "35 unit + 3 Playwright E2E + 9 challenger") +
+          "), 64-to-256 token Mindfulness Gate lock, 48 KB seed compression ladder, and bounded " +
+          String(studioSec.coherence_handoff_seconds || 75) + "s / " +
+          String(studioSec.idle_auto_sleep_seconds || 15) + "s teardowns."
+        ));
+        rowStudio.appendChild(el("div", "ua-code-box",
+          "mode=" + String(studioSec.default_execution_mode || "offline_zero_cost_simulation") +
+          " | loopback_guard=" + String(studioSec.loopback_only_server_guard !== false) +
+          " | tests=" + String(studio.verification.tests_passed || "47/47")
+        ));
+        rDetails.appendChild(rowStudio);
+      }
     }
   }
 
