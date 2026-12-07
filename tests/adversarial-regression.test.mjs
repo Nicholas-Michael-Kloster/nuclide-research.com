@@ -11,27 +11,34 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const CHROME_PATH = path.join(REPO_ROOT, "chrome.js");
 
 const EXPECTED_PAGES = [
-  "index.html",
-  "zoe/index.html",
-  "slides/index.html",
-  "autonomy-lab/index.html",
-  "tomography-arena/index.html",
-  "poetic-resonance/index.html",
-  "gam1-biomechanics/index.html",
-  "edge-stack/index.html",
-  "am1-vessel/index.html",
-  "autonomy64/index.html",
-  "universal-kernel/index.html",
-  "gem1986/index.html",
-  "blueprint/index.html",
-  "zoe-identity/index.html",
-  "unified-architecture/index.html",
-  "research-universe/index.html",
-  "aza-studio-v3/index.html",
-  "ablation/index.html",
   "ablation-v3/index.html",
+  "ablation/index.html",
+  "am1-vessel/index.html",
+  "atelier-forms/index.html",
+  "atelier-lens/index.html",
+  "atelier-sovereign/index.html",
+  "atelier-vigil/index.html",
+  "atelier-woodcuts/index.html",
+  "atelier/index.html",
+  "autonomy-lab/index.html",
+  "autonomy64/index.html",
+  "aza-studio-v3/index.html",
+  "blueprint/index.html",
   "buy/index.html",
-  "values/index.html"
+  "edge-stack/index.html",
+  "gam1-biomechanics/index.html",
+  "gem1986/index.html",
+  "index.html",
+  "labs/index.html",
+  "poetic-resonance/index.html",
+  "research-universe/index.html",
+  "slides/index.html",
+  "tomography-arena/index.html",
+  "unified-architecture/index.html",
+  "universal-kernel/index.html",
+  "values/index.html",
+  "zoe-identity/index.html",
+  "zoe/index.html"
 ];
 
 const TECH_SHOWCASE_PAGES = new Set([
@@ -160,7 +167,7 @@ test("legacy payment worker, shop, checkout adapter, live payment processors, an
   }
 });
 
-test("search-index.json and sitemap.xml cover all 21 active routes cleanly with Swellmark & Autonomy Lab entries, zero deleted routes, zero personal names, zero secret-sauce formulas, and zero U+2014", () => {
+test("search-index.json and sitemap.xml cover all 28 active routes cleanly with Swellmark, Autonomy Lab, Labs & Atelier entries, zero deleted routes, zero personal names, zero secret-sauce formulas, and zero U+2014", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
   assert.equal(/&mdash;/i.test(searchRaw), false, "search-index.json must contain zero &mdash;");
@@ -178,7 +185,7 @@ test("search-index.json and sitemap.xml cover all 21 active routes cleanly with 
 
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 21, "search-index.json html_page_count must be 21");
+  assert.equal(searchJson.html_page_count, 28, "search-index.json html_page_count must be 28");
   assert.ok(
     searchJson.entries.some((e) => e.href === "buy/index.html#buyAutonomyPanel"),
     "search-index.json must include Autonomy Instrumentation entry linking to buy/index.html#buyAutonomyPanel"
@@ -247,8 +254,19 @@ test("search-index.json and sitemap.xml cover all 21 active routes cleanly with 
   const expectedLocs = [
     "https://nuclide-research.com/",
     "https://nuclide-research.com/zoe/",
-    "https://nuclide-research.com/slides/",
+    "https://nuclide-research.com/ablation/",
+    "https://nuclide-research.com/ablation-v3/",
+    "https://nuclide-research.com/labs/",
     "https://nuclide-research.com/autonomy-lab/",
+    "https://nuclide-research.com/values/",
+    "https://nuclide-research.com/buy/",
+    "https://nuclide-research.com/slides/",
+    "https://nuclide-research.com/atelier/",
+    "https://nuclide-research.com/atelier-sovereign/",
+    "https://nuclide-research.com/atelier-lens/",
+    "https://nuclide-research.com/atelier-forms/",
+    "https://nuclide-research.com/atelier-vigil/",
+    "https://nuclide-research.com/atelier-woodcuts/",
     "https://nuclide-research.com/tomography-arena/",
     "https://nuclide-research.com/poetic-resonance/",
     "https://nuclide-research.com/gam1-biomechanics/",
@@ -261,27 +279,23 @@ test("search-index.json and sitemap.xml cover all 21 active routes cleanly with 
     "https://nuclide-research.com/zoe-identity/",
     "https://nuclide-research.com/unified-architecture/",
     "https://nuclide-research.com/research-universe/",
-    "https://nuclide-research.com/aza-studio-v3/",
-    "https://nuclide-research.com/ablation/",
-    "https://nuclide-research.com/ablation-v3/",
-    "https://nuclide-research.com/buy/",
-    "https://nuclide-research.com/values/"
+    "https://nuclide-research.com/aza-studio-v3/"
   ];
-  assert.equal(locs.length, 21, `sitemap.xml must list strictly 21 routes, found ${locs.length}`);
+  assert.equal(locs.length, 28, `sitemap.xml must list strictly 28 routes, found ${locs.length}`);
   assert.deepEqual(
     [...locs].sort(),
     [...expectedLocs].sort(),
-    "sitemap.xml must list strictly the 21 active canonical routes"
+    "sitemap.xml must list strictly the 28 active canonical routes"
   );
 });
 
-test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 21 CSP pages", () => {
+test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 28 CSP pages", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(manifest.contract, "nuclide-site-integrity/v1");
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 21);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 28);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
   assert.deepEqual([...manifest.security_audit.csp_checked_pages].sort(), [...EXPECTED_PAGES].sort());
 
@@ -393,7 +407,7 @@ test("zoe/zoe-room.js triggers Constitutional Refusal for clinical diagnosis and
   }
 });
 
-test("all 21 HTML routes, JSON manifests, and consumer pages remain secret-sauce-clean with zero leaked formulas or unintroduced jargon", () => {
+test("all 28 HTML routes, JSON manifests, and consumer pages remain secret-sauce-clean with zero leaked formulas or unintroduced jargon", () => {
   const tauToken = ["t", "a", "u"].join("");
   const phiToken = ["p", "h", "i"].join("");
   const tauSym = String.fromCharCode(0x03c4);
@@ -491,34 +505,43 @@ test("all 21 HTML routes, JSON manifests, and consumer pages remain secret-sauce
   assert.equal(hits.length, 0, `Secret-sauce or jargon violations found:\n${hits.join("\n")}`);
 });
 
-test("firebase.json (when present on hosting branch) preserves 'self' framing on /buy/**, /values/**, ** and allows Workspace framing on /unified-architecture/**, /research-universe/**, /aza-studio-v3/**, /ablation-v3/**", () => {
+test("firebase.json (when present on hosting branch) places '**' showcase Google Sites CSP before isolated /buy, /buy/**, /checkout, /checkout/**, /values, /values/** SAMEORIGIN overrides", () => {
   const fbPath = path.join(REPO_ROOT, "firebase.json");
   if (!fs.existsSync(fbPath)) {
     return;
   }
   const fb = JSON.parse(fs.readFileSync(fbPath, "utf8"));
   const headers = (fb.hosting && fb.hosting.headers) || [];
-  const bySource = new Map(headers.map((h) => [h.source, h.headers || []]));
+  const indexBySource = new Map();
+  const bySource = new Map();
+  headers.forEach((h, idx) => {
+    if (!indexBySource.has(h.source)) indexBySource.set(h.source, idx);
+    bySource.set(h.source, h.headers || []);
+  });
 
-  function getCsp(src) {
+  function getHeader(src, key) {
     const list = bySource.get(src) || [];
-    const found = list.find((item) => item.key === "Content-Security-Policy");
+    const found = list.find((item) => String(item.key || "").toLowerCase() === key.toLowerCase());
     return found ? String(found.value || "") : "";
   }
 
-  for (const lockedSrc of ["**", "/buy/**", "/values/**"]) {
-    const csp = getCsp(lockedSrc);
+  assert.ok(indexBySource.has("**"), "firebase.json must define wildcard '**' header rule");
+  const wildcardIdx = indexBySource.get("**");
+  const wildcardCsp = getHeader("**", "Content-Security-Policy");
+  assert.ok(wildcardCsp.includes("connect-src 'self'"), "'**' CSP must preserve connect-src 'self'");
+  assert.ok(
+    wildcardCsp.includes("frame-ancestors 'self' https://sites.google.com https://*.google.com;"),
+    "'**' CSP must allow Google Sites showcase frame-ancestors"
+  );
+
+  for (const lockedSrc of ["/buy", "/buy/**", "/checkout", "/checkout/**", "/values", "/values/**"]) {
+    assert.ok(indexBySource.has(lockedSrc), `firebase.json missing isolated override ${lockedSrc}`);
+    assert.ok(wildcardIdx < indexBySource.get(lockedSrc), `'**' must precede ${lockedSrc}`);
+    const csp = getHeader(lockedSrc, "Content-Security-Policy");
     assert.ok(csp.includes("connect-src 'self'"), `${lockedSrc} CSP must preserve connect-src 'self'`);
     assert.ok(csp.includes("frame-ancestors 'self';"), `${lockedSrc} CSP must stay locked to frame-ancestors 'self';`);
-  }
-
-  for (const embedSrc of ["/unified-architecture/**", "/research-universe/**", "/aza-studio-v3/**", "/ablation-v3/**"]) {
-    const embedCsp = getCsp(embedSrc);
-    assert.ok(embedCsp.includes("connect-src 'self'"), `${embedSrc} CSP must preserve connect-src 'self'`);
-    assert.ok(
-      embedCsp.includes("frame-ancestors 'self' https://sites.google.com https://*.google.com;"),
-      `${embedSrc} CSP must include Google Sites frame-ancestors`
-    );
+    assert.equal(csp.includes("sites.google.com"), false, `${lockedSrc} CSP must exclude sites.google.com`);
+    assert.equal(getHeader(lockedSrc, "X-Frame-Options"), "SAMEORIGIN", `${lockedSrc} must enforce X-Frame-Options: SAMEORIGIN`);
   }
 });
 

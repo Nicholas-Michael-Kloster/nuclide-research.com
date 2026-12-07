@@ -4,70 +4,75 @@
  * Scoped under html[data-theme] + body.zi-body / .zi-shell
  */
 
-:root,
-html[data-theme="light"] body.zi-body {
-  --paper: #E8F0EC;
-  --surface: #DCE7E1;
-  --surface-elevated: #F2F7F4;
-  --ink: #0E1916;
-  --ink2: #1B2B26;
-  --mute: #31453F;
-  --hair: #BCCBC5;
-  --accent: #165B47;
-  --accent-text: #0F4535;
+html[data-theme="light"] body.zi-body,
+body.zi-body[data-theme="vellum"] {
+  --paper: #F4F1E8;
+  --surface: #EAE5D7;
+  --surface-elevated: #FAF8F2;
+  --ink: #0D1014;
+  --ink2: #2B3138;
+  --mute: #4A525D;
+  --hair: #C6C0B0;
+  --accent: #15485A;
+  --accent-text: #15485A;
   --accent-contrast: #FFFFFF;
-  --accent-2: #8E3A2A;
-  --accent-2-text: #6B281B;
+  --btn-active-bg: #15485A;
+  --btn-active-fg: #FFFFFF;
+  --accent-2: #8E2438;
+  --accent-2-text: #7A1C2E;
 
-  --band-bg: #0E1916;
-  --band-border: #29423B;
-  --band-ink: #F2F7F5;
-  --band-ink2: #D2E0DB;
-  --band-accent: #9FE0C8;
+  --band-bg: #0D1116;
+  --band-border: #26313F;
+  --band-ink: #ECE8DC;
+  --band-ink2: #C5C0B2;
+  --band-accent: #72C7E3;
   --band-quote: #FFFFFF;
-  --band-c64: #B9F3DC;
-  --band-mute: #B8C9C3;
+  --band-c64: #9BD9EE;
+  --band-mute: #9E998B;
 
-  --error-bg: #FBECE9;
-  --error-border: #8E3A2A;
-  --error-text: #6B281B;
+  --error-bg: #FDECEF;
+  --error-border: #8E2438;
+  --error-text: #7A1C2E;
 
-  --font-serif: Georgia, "Liberation Serif", "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", sans-serif;
-  --font-mono: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 }
 
 html[data-theme="dark"] body.zi-body,
-body.zi-body {
-  --paper: #0A1411;
-  --surface: #11201B;
-  --surface-elevated: #162822;
-  --ink: #EEF5F2;
-  --ink2: #D2E0DB;
-  --mute: #A8BFB7;
-  --hair: #29423B;
-  --accent: #349E7C;
-  --accent-text: #6AD7B2;
-  --accent-contrast: #0A1411;
-  --accent-2: #D97562;
-  --accent-2-text: #F29C8B;
+body.zi-body,
+body.zi-body[data-theme="nocturnal"] {
+  --paper: #090B0E;
+  --surface: #12171E;
+  --surface-elevated: #181F28;
+  --ink: #ECE8DC;
+  --ink2: #C5C0B2;
+  --mute: #9E998B;
+  --hair: #26313F;
+  --accent: #2E6E86;
+  --accent-text: #72C7E3;
+  --accent-contrast: #090B0E;
+  --btn-active-bg: #72C7E3;
+  --btn-active-fg: #090B0E;
+  --accent-2: #E06D5A;
+  --accent-2-text: #F59787;
 
-  --band-bg: #11201B;
-  --band-border: #29423B;
-  --band-ink: #EEF5F2;
-  --band-ink2: #D2E0DB;
-  --band-accent: #6AD7B2;
+  --band-bg: #0D1116;
+  --band-border: #26313F;
+  --band-ink: #ECE8DC;
+  --band-ink2: #C5C0B2;
+  --band-accent: #72C7E3;
   --band-quote: #FFFFFF;
-  --band-c64: #B9F3DC;
-  --band-mute: #A8BFB7;
+  --band-c64: #9BD9EE;
+  --band-mute: #9E998B;
 
-  --error-bg: #2B1512;
-  --error-border: #D97562;
-  --error-text: #F29C8B;
+  --error-bg: #2B1218;
+  --error-border: #E06D5A;
+  --error-text: #FCA5A5;
 
-  --font-serif: Georgia, "Liberation Serif", "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", sans-serif;
-  --font-mono: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 }
 
 body.zi-body {
@@ -75,7 +80,7 @@ body.zi-body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.62;
+  line-height: 1.6;
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -95,7 +100,7 @@ body.zi-body.ns-split-ready {
   width: 100%;
   min-width: 0;
   font-size: 16.5px;
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
 .zi-shell :focus-visible {
@@ -127,7 +132,7 @@ body.zi-body.ns-split-ready {
 
 .zi-shell .zs-licensing-copy {
   margin: 0;
-  max-width: 68ch;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -250,9 +255,9 @@ body.zi-body.ns-split-ready {
   grid-column: 2 / 11;
   margin: 20px 0 0 0;
   font-size: clamp(18px, 1.9vw, 21px);
-  line-height: 1.54;
+  line-height: 1.6;
   color: var(--ink2);
-  max-width: 65ch;
+  max-width: 64ch;
   text-wrap: pretty;
 }
 
@@ -285,13 +290,13 @@ body.zi-body.ns-split-ready {
 .zi-shell p {
   margin: 0 0 18px 0;
   color: var(--ink2);
-  line-height: 1.62;
-  max-width: 66ch;
+  line-height: 1.6;
+  max-width: 64ch;
 }
 
 .zi-shell .measure {
-  max-width: 66ch;
-  line-height: 1.62;
+  max-width: 64ch;
+  line-height: 1.6;
 }
 
 .zi-shell .sec {
@@ -323,19 +328,20 @@ body.zi-body.ns-split-ready {
 
 .zi-shell .img-wrap {
   width: 100%;
-  border-radius: 28px;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--hair);
   background: var(--surface);
   padding: 16px;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.28)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .zi-shell figcaption {
   margin-top: 12px;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--mute);
-  max-width: 72ch;
+  max-width: 64ch;
 }
 
 /* Inline Vector Plate Styles */
@@ -514,6 +520,7 @@ body.zi-body.ns-split-ready {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
+  font-variant-numeric: tabular-nums;
 }
 
 .zi-shell thead th {
@@ -551,6 +558,7 @@ body.zi-body.ns-split-ready {
 .zi-shell .num,
 .zi-shell code.inline-code {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
   color: var(--ink);
   white-space: nowrap;
@@ -627,8 +635,9 @@ body.zi-body.ns-split-ready {
 .zi-shell .circle-diagram-card {
   background: var(--surface);
   border: 1px solid var(--hair);
-  border-radius: 20px;
+  border-radius: 14px;
   padding: 20px;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.28)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .zi-shell .concentric-svg {
@@ -687,25 +696,20 @@ body.zi-body.ns-split-ready {
 }
 
 .zi-shell .tab-btn[aria-selected="true"] {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border-color: var(--accent);
-}
-
-html[data-theme="dark"] .zi-shell .tab-btn[aria-selected="true"] {
-  background: var(--accent-text);
-  color: var(--accent-contrast);
-  border-color: var(--accent-text);
+  background: var(--btn-active-bg);
+  color: var(--btn-active-fg);
+  border-color: var(--btn-active-bg);
 }
 
 .zi-shell .explorer-panel {
   background: var(--surface);
   border: 1px solid var(--hair);
-  border-radius: 20px;
+  border-radius: 14px;
   padding: 24px 28px;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.28)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
-.zi-shell .explorer-panel p { max-width: 65ch; }
+.zi-shell .explorer-panel p { max-width: 64ch; }
 
 .zi-shell .explorer-kicker {
   font-family: var(--font-mono);
@@ -746,8 +750,9 @@ html[data-theme="dark"] .zi-shell .tab-btn[aria-selected="true"] {
   margin-top: 28px;
   background: var(--surface);
   border: 1px solid var(--hair);
-  border-radius: 24px;
+  border-radius: 14px;
   padding: 28px;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.28)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .zi-shell .verifier-form {
@@ -796,15 +801,9 @@ html[data-theme="dark"] .zi-shell .tab-btn[aria-selected="true"] {
 }
 
 .zi-shell .btn-primary {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border-color: var(--accent);
-}
-
-html[data-theme="dark"] .zi-shell .btn-primary {
-  background: var(--accent-text);
-  color: var(--accent-contrast);
-  border-color: var(--accent-text);
+  background: var(--btn-active-bg);
+  color: var(--btn-active-fg);
+  border-color: var(--btn-active-bg);
 }
 
 .zi-shell .btn-secondary {
@@ -881,6 +880,7 @@ html[data-theme="dark"] .zi-shell .btn-primary {
 .zi-shell .metric-val {
   display: block;
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 16px;
   font-weight: 700;
   color: var(--ink);
@@ -909,6 +909,7 @@ html[data-theme="dark"] .zi-shell .btn-primary {
 
 .zi-shell .zone-pct {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
   font-weight: 700;
   text-align: right;
@@ -1025,10 +1026,10 @@ html[data-theme="dark"] .zi-shell .btn-primary {
 .zi-shell .quote-caption {
   grid-column: 2 / 12;
   font-size: 14.5px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--mute);
   margin: 6px 0 0;
-  max-width: 68ch;
+  max-width: 64ch;
 }
 
 /* Constitutional Honesty Disclosure */
@@ -1037,12 +1038,13 @@ html[data-theme="dark"] .zi-shell .btn-primary {
   margin-top: 12px;
   background: var(--surface);
   border: 1px solid var(--hair);
-  border-radius: 20px;
+  border-radius: 14px;
   padding: 28px;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.28)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .zi-shell .constitution-card p {
-  max-width: 65ch;
+  max-width: 64ch;
 }
 
 .zi-shell .flag-grid {

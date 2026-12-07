@@ -5,45 +5,47 @@
  * Scoped under .gb-shell / body.gb-body so #nuclideSplitBar, .zs-licensing-band, and .zs-footer remain unmutated.
  */
 
-:root,
+html[data-theme="dark"] body.gb-body,
+body.gb-body,
 body.gb-body[data-theme="nocturnal"] {
-  --paper: #0B1120;
-  --band: #131C31;
-  --gb-surface: #111827;
-  --gb-ink: #F1F5F9;
-  --ink2: #CBD5E1;
-  --mute: #94A3B8;
-  --hair: #334155;
-  --hair-soft: #1E293B;
-  --gb-accent: #38BDF8;
-  --accent-mid: #7DD3FC;
-  --accent-soft: #0B3B59;
+  --paper: #090B0E;
+  --band: #0D1116;
+  --gb-surface: #12171E;
+  --gb-ink: #ECE8DC;
+  --ink2: #C5C0B2;
+  --mute: #9E998B;
+  --hair: #2A3544;
+  --hair-soft: #1B232E;
+  --gb-accent: #72C7E3;
+  --accent-mid: #9BD9EE;
+  --accent-soft: #102630;
   --accent-2: #FBBF24;
   --accent-2-mid: #FCD34D;
-  --accent-2-soft: #451A03;
+  --accent-2-soft: #3B2506;
   --good: #34D399;
-  --bad: #F87171;
-  --focus-ring: #38BDF8;
+  --bad: #FB7185;
+  --focus-ring: #72C7E3;
 }
 
+html[data-theme="light"] body.gb-body,
 body.gb-body[data-theme="vellum"] {
-  --paper: #FAF8F4;
-  --band: #EFECE4;
-  --gb-surface: #FFFFFF;
-  --gb-ink: #111827;
-  --ink2: #1F2937;
-  --mute: #4B5563;
-  --hair: #CBD5E1;
-  --hair-soft: #E2E8F0;
-  --gb-accent: #075985;
-  --accent-mid: #0369A1;
-  --accent-soft: #E0F2FE;
-  --accent-2: #92400E;
-  --accent-2-mid: #B45309;
+  --paper: #F4F1E8;
+  --band: #EAE5D7;
+  --gb-surface: #FAF8F2;
+  --gb-ink: #0D1014;
+  --ink2: #2B3138;
+  --mute: #4A525D;
+  --hair: #C6C0B0;
+  --hair-soft: #DFD9C9;
+  --gb-accent: #15485A;
+  --accent-mid: #1B5266;
+  --accent-soft: #DFEEF3;
+  --accent-2: #78350F;
+  --accent-2-mid: #92400E;
   --accent-2-soft: #FEF3C7;
   --good: #065F46;
-  --bad: #991B1B;
-  --focus-ring: #075985;
+  --bad: #9F1239;
+  --focus-ring: #15485A;
 }
 
 .gb-shell *,
@@ -65,7 +67,7 @@ html {
 body.gb-body {
   background-color: var(--paper);
   color: var(--gb-ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
   font-size: 1rem;
   line-height: 1.60;
   padding: 0;
@@ -112,7 +114,7 @@ body.gb-body.ns-split-ready {
 
 .zs-licensing-copy {
   margin: 0;
-  max-width: 68ch;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -135,12 +137,14 @@ body.gb-body.ns-split-ready {
 }
 
 .gb-shell h1 {
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-size: clamp(2rem, 3.8vw, 3.1rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
 }
 
 .gb-shell h2 {
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   font-weight: 600;
   line-height: 1.25;
@@ -158,7 +162,7 @@ body.gb-body.ns-split-ready {
   color: var(--ink2);
   margin-bottom: 14px;
   line-height: 1.6;
-  max-width: 66ch;
+  max-width: 64ch;
 }
 
 .gb-shell main > :not(.zs-licensing-band) p:last-child {
@@ -166,12 +170,13 @@ body.gb-body.ns-split-ready {
 }
 
 .gb-shell .measure {
-  max-width: 66ch;
+  max-width: 64ch;
   line-height: 1.6;
 }
 
 .gb-shell .mono {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.88em;
 }
 
@@ -195,12 +200,12 @@ body.gb-body.ns-split-ready {
 .gb-shell .const-disclaimer {
   font-size: 0.875rem;
   color: var(--ink2);
-  max-width: 66ch;
+  max-width: 64ch;
   line-height: 1.6;
 }
 
 .gb-shell .const-kicker {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -301,7 +306,7 @@ body.gb-body.ns-split-ready {
 }
 
 .gb-shell .eyebrow {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -330,6 +335,7 @@ body.gb-body.ns-split-ready {
   font-weight: 700;
   line-height: 1.0;
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
   color: var(--gb-accent);
   white-space: nowrap;
 }
@@ -427,7 +433,7 @@ body.gb-body.ns-split-ready {
 }
 
 .gb-shell .filter-label {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -456,7 +462,7 @@ body.gb-body.ns-split-ready {
 }
 
 .gb-shell .kpi-label {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 0.78rem;
   color: var(--mute);
   text-transform: uppercase;
@@ -465,7 +471,8 @@ body.gb-body.ns-split-ready {
 
 .gb-shell .kpi-val {
   margin-top: 4px;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 1.55rem;
   font-weight: 700;
   color: var(--gb-ink);
@@ -498,9 +505,9 @@ body.gb-body.ns-split-ready {
 .gb-shell figcaption {
   margin-top: 10px;
   font-size: 0.86rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--mute);
-  max-width: 72ch;
+  max-width: 64ch;
 }
 
 .gb-shell .tau-controls {
@@ -530,7 +537,8 @@ body.gb-body.ns-split-ready {
 }
 
 .gb-shell .tau-readout {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.88rem;
   color: var(--gb-ink);
   padding: 6px 10px;
@@ -761,10 +769,11 @@ body.gb-body.ns-split-ready {
   border-collapse: collapse;
   text-align: left;
   font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .gb-shell th {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--mute);
@@ -786,7 +795,8 @@ body.gb-body.ns-split-ready {
 }
 
 .gb-shell .num {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.88rem;
   white-space: nowrap;
   text-align: right;
@@ -1245,11 +1255,12 @@ body.gb-body.ns-split-ready {
 
 .gb-shell .autocon-pre {
   padding: 14px;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.84rem;
   line-height: 1.5;
-  color: var(--gb-ink);
-  background-color: var(--gb-surface);
+  color: #ECE8DC;
+  background-color: #050709;
   overflow-x: auto;
   white-space: pre;
   max-width: 100%;

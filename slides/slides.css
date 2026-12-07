@@ -6,25 +6,25 @@
    ========================================================================== */
 
 body.sd-body {
-  --sd-bg: #09090B;
-  --sd-bg-elev: #0F0F14;
-  --sd-surface: #14141B;
-  --sd-surface-2: #1B1B24;
-  --sd-ink: #F4F4F5;
-  --sd-ink-soft: #D4D4D8;
-  --sd-ink-muted: #A1A1AA;
-  --sd-rule: rgba(255, 255, 255, 0.10);
-  --sd-rule-strong: rgba(255, 255, 255, 0.20);
+  --sd-bg: var(--zs-bg, #090B0E);
+  --sd-bg-elev: var(--zs-bg-elev, #0D1116);
+  --sd-surface: var(--zs-surface, #12171E);
+  --sd-surface-2: var(--zs-surface-2, #181F28);
+  --sd-ink: var(--zs-ink, #ECE8DC);
+  --sd-ink-soft: var(--zs-ink-soft, #C5C0B2);
+  --sd-ink-muted: var(--zs-ink-muted, #9E998B);
+  --sd-rule: var(--zs-rule, rgba(236, 232, 220, 0.09));
+  --sd-rule-strong: var(--zs-rule-strong, rgba(236, 232, 220, 0.18));
   --sd-accent: #E11D48;
   --sd-accent-fill: #9F1239;
   --sd-accent-text: #FB7185;
-  --sd-accent-tint: rgba(225, 29, 72, 0.16);
-  --sd-teal-text: #2DD4BF;
-  --sd-teal-fill: #0F766E;
+  --sd-accent-tint: rgba(225, 29, 72, 0.15);
+  --sd-teal-text: #72C7E3;
+  --sd-teal-fill: #1B5266;
   --sd-amber-text: #FBBF24;
-  --sd-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  --sd-font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --sd-font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  --sd-font-sans: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif);
+  --sd-font-serif: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  --sd-font-mono: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
 
   margin: 0;
   background: var(--sd-bg);
@@ -37,22 +37,22 @@ body.sd-body {
 }
 
 body.sd-body[data-theme="vellum"] {
-  --sd-bg: #FAF7F2;
-  --sd-bg-elev: #F2EDE4;
-  --sd-surface: #FFFFFF;
-  --sd-surface-2: #F4EFE6;
-  --sd-ink: #09090B;
-  --sd-ink-soft: #27272A;
-  --sd-ink-muted: #52525B;
-  --sd-rule: rgba(9, 9, 11, 0.12);
-  --sd-rule-strong: rgba(9, 9, 11, 0.24);
-  --sd-accent: #BE123C;
+  --sd-bg: #F4F1E8;
+  --sd-bg-elev: #EAE5D7;
+  --sd-surface: #FAF8F2;
+  --sd-surface-2: #EFECE1;
+  --sd-ink: #0D1014;
+  --sd-ink-soft: #2B3138;
+  --sd-ink-muted: #4A525D;
+  --sd-rule: rgba(13, 16, 20, 0.10);
+  --sd-rule-strong: rgba(13, 16, 20, 0.19);
+  --sd-accent: #9F1239;
   --sd-accent-fill: #9F1239;
-  --sd-accent-text: #9F1239;
-  --sd-accent-tint: rgba(190, 18, 60, 0.10);
-  --sd-teal-text: #115E59;
-  --sd-teal-fill: #0F766E;
-  --sd-amber-text: #92400E;
+  --sd-accent-text: #881337;
+  --sd-accent-tint: rgba(159, 18, 57, 0.09);
+  --sd-teal-text: #15485A;
+  --sd-teal-fill: #1B5266;
+  --sd-amber-text: #78350F;
 }
 
 /* 6 Sister Auras (Nocturnal) */
@@ -221,16 +221,16 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
 }
 
 .sd-body .zs-btn-primary {
-  background: #F4F4F5;
-  border-color: #F4F4F5;
-  color: #09090B;
-  font-weight: 650;
+  background: #ECE8DC;
+  border-color: #ECE8DC;
+  color: #090B0E;
+  font-weight: 620;
 }
 
 .sd-body[data-theme="vellum"] .zs-btn-primary {
-  background: #09090B;
-  border-color: #09090B;
-  color: #FAF7F2;
+  background: #0D1014;
+  border-color: #0D1014;
+  color: #FAF8F2;
 }
 
 .sd-btn-ghost {
@@ -326,9 +326,10 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
 
 .sd-summary-panel {
   padding: 24px;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 1px solid var(--sd-rule-strong);
   background: var(--sd-surface);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
 }
 
 .sd-summary-metrics {
@@ -350,6 +351,7 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   font-family: var(--sd-font-mono);
   font-size: 0.74rem;
   color: var(--sd-ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .sd-mini-value {
@@ -358,6 +360,7 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   font-family: var(--sd-font-serif);
   font-size: 1.25rem;
   color: var(--sd-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .sd-summary-note {
@@ -400,10 +403,11 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
 
 .sd-slide-card {
   padding: 28px;
-  border-radius: 16px;
+  border-radius: 14px;
   border: 1px solid var(--sd-rule-strong);
-  border-top: 4px solid var(--sd-accent);
+  border-top: 3px solid var(--sd-accent);
   background: var(--sd-surface);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
 }
 
 .sd-slide-meta-bar {
@@ -432,6 +436,7 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   font-family: var(--sd-font-mono);
   font-size: 0.76rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .sd-pill-stage {
@@ -544,6 +549,7 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--sd-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .sd-metric-unit {
@@ -700,6 +706,7 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   padding: 6px 10px;
   font-family: var(--sd-font-mono);
   font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .sd-notes-drawer {
@@ -734,8 +741,9 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   gap: 12px;
   padding: 20px;
   border-radius: 12px;
-  border: 1px solid var(--sd-rule-strong);
+  border: 1px solid var(--sd-rule);
   background: var(--sd-surface);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
 }
 
 .sd-download-title {
@@ -768,6 +776,7 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   color: var(--sd-ink);
   font-family: var(--sd-font-mono);
   font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 960px) {

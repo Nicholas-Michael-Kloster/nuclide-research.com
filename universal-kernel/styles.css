@@ -3,89 +3,89 @@
  * Scoped cleanly under body.uk-body / .uk-shell | Zero padding reset on body
  */
 
-:root,
-html[data-theme="dark"],
+html[data-theme="dark"] body.uk-body,
+body.uk-body,
 body.uk-body[data-theme="nocturnal"] {
-  --bg: #0b0f17;
-  --surface: #141b29;
-  --surface-alt: #1b2436;
-  --border: #334155;
-  --text: #f1f5f9;
-  --text-muted: #cbd5e1;
-  --accent: #93c5fd;
-  --accent-good: #34d399;
-  --accent-warn: #fbbf24;
-  --accent-vg: #60a5fa;
-  --btn-primary-bg: #1e40af;
-  --btn-primary-fg: #ffffff;
-  --btn-primary-border: #3b82f6;
-  --btn-secondary-bg: #1e293b;
-  --btn-secondary-fg: #f8fafc;
-  --btn-secondary-border: #475569;
-  --btn-warn-bg: #92400e;
-  --btn-warn-fg: #fef3c7;
-  --btn-warn-border: #d97706;
-  --input-bg: #0f1623;
-  --input-fg: #f8fafc;
-  --input-border: #475569;
-  --code-bg: #090d14;
-  --code-fg: #e2e8f0;
-  --track-bg: #293548;
-  --info-bg: #1e3a8a;
-  --info-fg: #eff6ff;
-  --good-bg: #064e3b;
-  --good-fg: #ecfdf5;
-  --warn-bg: #78350f;
-  --warn-fg: #fef3c7;
-  --err-bg: #7f1d1d;
-  --err-fg: #fee2e2;
-  --idle-bg: #1e293b;
-  --idle-fg: #f1f5f9;
-  --c64-bg: #1b175c;
-  --c64-fg: #c7d2fe;
-  --c64-border: #6366f1;
+  --bg: #090B0E;
+  --surface: #12171E;
+  --surface-alt: #181F28;
+  --border: #2A3544;
+  --text: #ECE8DC;
+  --text-muted: #C5C0B2;
+  --accent: #72C7E3;
+  --accent-good: #34D399;
+  --accent-warn: #FBBF24;
+  --accent-vg: #9BD9EE;
+  --btn-primary-bg: #1B5266;
+  --btn-primary-fg: #FFFFFF;
+  --btn-primary-border: #2E6E86;
+  --btn-secondary-bg: #181F28;
+  --btn-secondary-fg: #ECE8DC;
+  --btn-secondary-border: #334154;
+  --btn-warn-bg: #92400E;
+  --btn-warn-fg: #FEF3C7;
+  --btn-warn-border: #D97706;
+  --input-bg: #0D1116;
+  --input-fg: #ECE8DC;
+  --input-border: #334154;
+  --code-bg: #050709;
+  --code-fg: #ECE8DC;
+  --track-bg: #222B37;
+  --info-bg: #102630;
+  --info-fg: #E3EFF3;
+  --good-bg: #064E3B;
+  --good-fg: #ECFDF5;
+  --warn-bg: #78350F;
+  --warn-fg: #FEF3C7;
+  --err-bg: #7F1D1D;
+  --err-fg: #FEE2E2;
+  --idle-bg: #181F28;
+  --idle-fg: #ECE8DC;
+  --c64-bg: #1B175C;
+  --c64-fg: #C7D2FE;
+  --c64-border: #6366F1;
 }
 
-html[data-theme="light"],
+html[data-theme="light"] body.uk-body,
 body.uk-body[data-theme="vellum"] {
-  --bg: #f7f4ec;
-  --surface: #fffdf7;
-  --surface-alt: #f0ebe0;
-  --border: #94a3b8;
-  --text: #111827;
-  --text-muted: #374151;
-  --accent: #1d4ed8;
+  --bg: #F4F1E8;
+  --surface: #FAF8F2;
+  --surface-alt: #EFECE1;
+  --border: #BFB9AA;
+  --text: #0D1014;
+  --text-muted: #2B3138;
+  --accent: #15485A;
   --accent-good: #047857;
-  --accent-warn: #92400e;
-  --accent-vg: #1e40af;
-  --btn-primary-bg: #1e40af;
-  --btn-primary-fg: #ffffff;
-  --btn-primary-border: #1e3a8a;
-  --btn-secondary-bg: #e2ddd0;
-  --btn-secondary-fg: #111827;
-  --btn-secondary-border: #64748b;
-  --btn-warn-bg: #92400e;
-  --btn-warn-fg: #ffffff;
-  --btn-warn-border: #78350f;
-  --input-bg: #ffffff;
-  --input-fg: #111827;
-  --input-border: #64748b;
-  --code-bg: #f3efe4;
-  --code-fg: #111827;
-  --track-bg: #d6d0c0;
-  --info-bg: #dbeafe;
-  --info-fg: #1e3a8a;
-  --good-bg: #d1fae5;
-  --good-fg: #064e3b;
-  --warn-bg: #fef3c7;
-  --warn-fg: #78350f;
-  --err-bg: #fee2e2;
-  --err-fg: #7f1d1d;
-  --idle-bg: #e2e8f0;
-  --idle-fg: #0f172a;
-  --c64-bg: #1b175c;
-  --c64-fg: #e0e7ff;
-  --c64-border: #3730a3;
+  --accent-warn: #92400E;
+  --accent-vg: #1B5266;
+  --btn-primary-bg: #15485A;
+  --btn-primary-fg: #FFFFFF;
+  --btn-primary-border: #0F3847;
+  --btn-secondary-bg: #EAE5D7;
+  --btn-secondary-fg: #0D1014;
+  --btn-secondary-border: #8E8879;
+  --btn-warn-bg: #92400E;
+  --btn-warn-fg: #FFFFFF;
+  --btn-warn-border: #78350F;
+  --input-bg: #FFFFFF;
+  --input-fg: #0D1014;
+  --input-border: #8E8879;
+  --code-bg: #EAE5D7;
+  --code-fg: #0D1014;
+  --track-bg: #D8D2C2;
+  --info-bg: #DFEEF3;
+  --info-fg: #0F3847;
+  --good-bg: #D1FAE5;
+  --good-fg: #064E3B;
+  --warn-bg: #FEF3C7;
+  --warn-fg: #78350F;
+  --err-bg: #FEE2E2;
+  --err-fg: #7F1D1D;
+  --idle-bg: #EAE5D7;
+  --idle-fg: #0D1014;
+  --c64-bg: #1B175C;
+  --c64-fg: #E0E7FF;
+  --c64-border: #3730A3;
 }
 
 .uk-shell *,
@@ -98,9 +98,9 @@ body.uk-body {
   margin: 0;
   background-color: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.6;
   overflow-x: clip;
 }
 
@@ -141,7 +141,7 @@ body.uk-body.ns-split-ready {
 
 .uk-shell .zs-licensing-copy {
   margin: 0;
-  max-width: 68ch;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -160,6 +160,7 @@ body.uk-body.ns-split-ready {
   border-radius: 12px;
   padding: 16px;
   min-width: 0;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.34)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .uk-shell .subpanel {
@@ -178,8 +179,11 @@ body.uk-body.ns-split-ready {
 }
 
 .uk-shell h1 {
-  font-size: 1.55rem;
-  line-height: 1.25;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 1.6rem;
+  line-height: 1.2;
   color: var(--text);
 }
 
@@ -209,8 +213,8 @@ body.uk-body.ns-split-ready {
 .uk-shell .muted-note {
   font-size: 0.9rem;
   color: var(--text-muted);
-  max-width: 68ch;
-  line-height: 1.55;
+  max-width: 64ch;
+  line-height: 1.6;
 }
 
 .uk-shell .top-header {
@@ -320,7 +324,8 @@ body.uk-body.ns-split-ready {
 }
 
 .uk-shell .mono-input {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.88rem;
 }
 
@@ -469,6 +474,7 @@ body.uk-body.ns-split-ready {
   fill: var(--text);
   font-size: 18px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .uk-shell .donut-subtext {
@@ -535,11 +541,13 @@ body.uk-body.ns-split-ready {
 
 .uk-shell .kv-v {
   font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
 .uk-shell .mono-line {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.82rem;
   color: var(--text);
   word-break: break-all;
@@ -596,6 +604,7 @@ body.uk-body.ns-split-ready {
 
 .uk-shell .counter-num {
   font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
@@ -677,7 +686,7 @@ body.uk-body.ns-split-ready {
   border: 3px solid var(--c64-border);
   background-color: var(--c64-bg);
   color: var(--c64-fg);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 0.78rem;
   line-height: 1.25;
   overflow-x: auto;
@@ -691,7 +700,8 @@ body.uk-body.ns-split-ready {
   border: 1px solid var(--border);
   background-color: var(--code-bg);
   color: var(--code-fg);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
   line-height: 1.4;
   max-height: 220px;
@@ -729,6 +739,7 @@ body.uk-body.ns-split-ready {
 
 .uk-shell .metric-tile strong {
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
   word-break: break-word;
 }
@@ -757,7 +768,7 @@ body.uk-body.ns-split-ready {
 }
 
 .uk-shell .footer-flags {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 0.85rem;
   color: var(--text);
   word-break: break-word;

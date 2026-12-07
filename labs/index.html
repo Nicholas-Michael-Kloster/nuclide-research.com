@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Engineering Labs Directory (20 Workbenches) | NuClide Research</title>
+  <meta name="description" content="Unified engineering directory indexing all 20 verified NuClide Research studios, 37+ ISA binary workbenches, native C99/C++17/Rust kernels, physical vessels, and constitutional monographs.">
+  <meta name="theme-color" content="#09090B">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NuClide Research">
+  <meta property="og:title" content="Engineering Labs Directory (20 Workbenches) | NuClide Research">
+  <meta property="og:description" content="Search and launch all 20 verified engineering workbenches, 0-ULP kernels, binary analyzers, and research monographs.">
+  <meta property="og:url" content="https://nuclide-research.com/labs/">
+  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../styles.css?v=zoe61">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61">
+  <link rel="stylesheet" href="../split-system.css?v=zoe61">
+  <link rel="stylesheet" href="./labs.css?v=zoe61">
+</head>
+<body class="zs-page-body" data-theme="nocturnal" data-aura="ruby">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         DIRECTORY HEADER & TELEMETRY SUMMARY
+         ==================================================================== -->
+    <section class="zs-section labs-hero" id="labs-top" aria-labelledby="labsHeading">
+      <div class="zs-shell">
+        <div class="labs-hero-grid">
+          <div class="labs-hero-copy">
+            <span class="zs-kicker">UNIFIED RESEARCH INDEX &middot; 20 VERIFIED STUDIOS</span>
+            <h1 class="labs-h1" id="labsHeading">Engineering Labs Directory</h1>
+            <p class="zs-lead labs-lead">
+              Direct 1-click access to all 20 verified NuClide workbenches: static and Z3 symbolic binary lifters, 6-runtime 0-ULP reference kernels, sanitizer-audited biomechanics, and constitutional monographs.
+            </p>
+          </div>
+
+          <div class="labs-summary-strip tabular-nums" aria-label="Directory verification summary">
+            <div class="labs-stat-cell">
+              <span class="labs-stat-lbl">Indexed Studios</span>
+              <strong class="labs-stat-val">20 Routes</strong>
+            </div>
+            <div class="labs-stat-cell">
+              <span class="labs-stat-lbl">Binary &amp; Silicon</span>
+              <strong class="labs-stat-val">37+ ISAs &middot; 0-ULP</strong>
+            </div>
+            <div class="labs-stat-cell">
+              <span class="labs-stat-lbl">Network Policy</span>
+              <strong class="labs-stat-val">0.00 Cloud Calls</strong>
+            </div>
+            <div class="labs-stat-cell">
+              <span class="labs-stat-lbl">Provenance</span>
+              <strong class="labs-stat-val">SHA-384 Merkle</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LIVE FILTERABLE 20-WORKBENCH TABULAR DIRECTORY
+         ==================================================================== -->
+    <section class="zs-section zs-section-alt labs-directory-section" id="directory" aria-labelledby="directoryHeading">
+      <div class="zs-shell">
+        <div class="labs-toolbar">
+          <div class="labs-toolbar-top">
+            <div>
+              <span class="zs-kicker">PRECISION WORKBENCH MATRIX</span>
+              <h2 class="labs-h2" id="directoryHeading">Browse &amp; Filter All 20 Workbenches</h2>
+            </div>
+            <span class="labs-count-pill tabular-nums" id="labsMatchCount" aria-live="polite">Showing 20 of 20 workbenches</span>
+          </div>
+
+          <div class="labs-controls-row">
+            <div class="labs-search-box">
+              <label class="sr-only" for="labsSearchInput">Filter engineering workbenches</label>
+              <input
+                type="search"
+                id="labsSearchInput"
+                class="labs-search-input"
+                placeholder="Search by ISA, test suite, language, or studio..."
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button type="button" class="labs-clear-btn" id="labsClearBtn" hidden aria-label="Clear search query">Clear</button>
+            </div>
+
+            <div class="labs-cat-tabs tabular-nums" id="labsCategoryTabs" role="tablist" aria-label="Filter workbenches by category">
+              <button type="button" class="labs-cat-btn is-active" role="tab" aria-selected="true" data-lab-cat="all">
+                All 20 Workbenches
+              </button>
+              <button type="button" class="labs-cat-btn" role="tab" aria-selected="false" data-lab-cat="flagship">
+                Flagship Products (3)
+              </button>
+              <button type="button" class="labs-cat-btn" role="tab" aria-selected="false" data-lab-cat="binary">
+                Binary &amp; Security (3)
+              </button>
+              <button type="button" class="labs-cat-btn" role="tab" aria-selected="false" data-lab-cat="silicon">
+                Biomechanics, Vessels &amp; Silicon (7)
+              </button>
+              <button type="button" class="labs-cat-btn" role="tab" aria-selected="false" data-lab-cat="epistemic">
+                Epistemic, Architecture &amp; Monographs (7)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="labs-table-card">
+          <table class="labs-table tabular-nums" aria-describedby="labsMatchCount">
+            <thead>
+              <tr>
+                <th scope="col" class="labs-col-idx">ID</th>
+                <th scope="col" class="labs-col-studio">Workbench / Studio</th>
+                <th scope="col" class="labs-col-suite">Verified Test Suite</th>
+                <th scope="col" class="labs-col-parity">Runtime &amp; Parity</th>
+                <th scope="col" class="labs-col-action">Launch</th>
+              </tr>
+            </thead>
+            <tbody id="labsTableBody">
+              <!-- ==================== FLAGSHIP PRODUCTS (3) ==================== -->
+              <tr class="labs-row" data-category="flagship" data-keywords="zoe creative intelligence conversation room answer ask abstain creative director 10 design laws offline">
+                <td class="labs-cell-idx">01</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../zoe/index.html">Zoe &middot; Creative Intelligence Room</a>
+                    <span class="labs-domain-tag">Flagship</span>
+                  </div>
+                  <p class="labs-studio-desc">Offline multi-turn research partner, Answer / Ask / Abstain uncertainty gate, Aesthetics Extractor, and 10-Law Creative Director bench.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">99/99 pytest + 10 Design Laws</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">Zero Cloud Telemetry</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../zoe/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="flagship" data-keywords="ablation gem 37 isa binary analysis decompiler ssa z3 symbolic sarif cellgemma alt+m ast">
+                <td class="labs-cell-idx">02</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../ablation/index.html">Ablation v3.0 + GEM Workbench</a>
+                    <span class="labs-domain-tag">Flagship</span>
+                  </div>
+                  <p class="labs-studio-desc">5-stage static and Z3 symbolic binary verification across 37+ ISAs, CellGemma CFG min-cuts, Alt+M AST modules, and 300-DPI GEM Spatial IR.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">37+ ISAs &middot; 343 Analyzers</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">Z3 SAT + SARIF 2.1.0</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../ablation/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="flagship" data-keywords="autonomy lab swellmark 5 normalized rulers behavioral tomography scanner multi-backend arena quadrature">
+                <td class="labs-cell-idx">03</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../autonomy-lab/index.html">Zoe Swellmark Autonomy Lab</a>
+                    <span class="labs-domain-tag">Flagship</span>
+                  </div>
+                  <p class="labs-studio-desc">Five normalized evaluation rulers, Multi-Backend Arena, and Behavioral Tomography Scanner with verified quadrature bounds.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">113/113 pytest</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-emerald">3.331e-16 Quadrature</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../autonomy-lab/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <!-- ==================== BINARY & SECURITY (3) ==================== -->
+              <tr class="labs-row" data-category="binary" data-keywords="ablation v3 portal stripped firmware 4-layer noise funnel 69 modules l0-l7 zoesafetynet dlp tricore loongarch arm64">
+                <td class="labs-cell-idx">04</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../ablation-v3/index.html">Ablation v3.0 + GEM Interactive Portal</a>
+                    <span class="labs-domain-tag">Binary &amp; Security</span>
+                  </div>
+                  <p class="labs-studio-desc">Stripped firmware walkthrough, 4-layer noise-ablation funnel, 69-module L0-L7 architecture atlas, and ZoeSafetyNet DLP fence tester.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">69 Modules (L0-L7) &middot; DLP</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">[UNTRUSTED_BINARY_CONTEXT]</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../ablation-v3/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="binary" data-keywords="gem1986 dri gem 1986 digital research sm124 dither aes vdi workstation asan ubsan fuzz c99">
+                <td class="labs-cell-idx">05</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../gem1986/index.html">DRI GEM (1986) Autonomy Workstation</a>
+                    <span class="labs-domain-tag">Binary &amp; Security</span>
+                  </div>
+                  <p class="labs-studio-desc">Digital Research GEM (1986) vector desktop with 2x2 dither, SM124 monochrome and color modes, draggable AES windows, and fuzz-hardened parser.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">25/25 pytest + ASan/UBSan + 116 fuzz</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-emerald">&lt; 1e-12 C99 Parity</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../gem1986/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="binary" data-keywords="buy pricing license configurator order packet sha256 sha384 merkle integrity manifest sri checksums">
+                <td class="labs-cell-idx">06</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../buy/index.html">Enterprise Licensing &amp; SHA-384 Manifest</a>
+                    <span class="labs-domain-tag">Binary &amp; Security</span>
+                  </div>
+                  <p class="labs-studio-desc">Offline workstation and lab license configurator generating auditable JSON/text procurement packets alongside the live SHA-384 Merkle manifest.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">SHA-384 Binary Merkle Tree</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">Deterministic SRI</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../buy/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <!-- ============= BIOMECHANICS, VESSELS & SILICON (7) ============= -->
+              <tr class="labs-row" data-category="silicon" data-keywords="gam-1 gam1 biomechanics spatial kinematics mesh structural bounds asan ubsan sanitizer c99 c++17">
+                <td class="labs-cell-idx">07</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../gam1-biomechanics/index.html">GAM-1 Biomechanics &amp; Spatial Bench</a>
+                    <span class="labs-domain-tag">Silicon &amp; Vessels</span>
+                  </div>
+                  <p class="labs-studio-desc">Sanitizer-verified spatial biomechanics, joint-torque envelope solver, and deterministic structural safety bounds.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">88/88 pytest + ASan/UBSan</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-emerald">&lt; 1e-12 Parity</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../gam1-biomechanics/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="silicon" data-keywords="edge stack c++ c++17 c99 rust multi-language reference kernels abi parity native">
+                <td class="labs-cell-idx">08</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../edge-stack/index.html">C++/C99/Rust Multi-Language Edge Stack</a>
+                    <span class="labs-domain-tag">Silicon &amp; Vessels</span>
+                  </div>
+                  <p class="labs-studio-desc">Cross-compiled native C99, C++17, and Rust reference edge kernels verified for ABI stability and numerical agreement.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">36/36 pytest + 13/13 Rust</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-emerald">&lt; 1e-12 ABI Parity</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../edge-stack/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="silicon" data-keywords="am-1 am1 physical vessel studio ctest 300s fdr flight data recorder rewind led bezel can udp">
+                <td class="labs-cell-idx">09</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../am1-vessel/index.html">AM-1 Physical Vessel Studio</a>
+                    <span class="labs-domain-tag">Silicon &amp; Vessels</span>
+                  </div>
+                  <p class="labs-studio-desc">Five-tab physical vessel instrumentation bench with LED ring telemetry, 300-second flight-data rewind, and CAN/UDP frame decoder.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">4/4 CTest &middot; 300s FDR</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">CAN / UDP Lockstep</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../am1-vessel/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="silicon" data-keywords="autonomy64 console 64 6502 vm stepper petscii 40x25 crt serial bridge retro silicon">
+                <td class="labs-cell-idx">10</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../autonomy64/index.html">Autonomy Console 64 Studio</a>
+                    <span class="labs-domain-tag">Silicon &amp; Vessels</span>
+                  </div>
+                  <p class="labs-studio-desc">40x25 character CRT console with live $C000 6502 machine-code stepper, deterministic raster state, and serial dock bridge.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">61/61 pytest</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-emerald">Cycle-Exact 6502 VM</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../autonomy64/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="silicon" data-keywords="universal kernel 4-device lockstep 0-ulp 6-runtime c99 c++17 rust jvm js python bit-exact">
+                <td class="labs-cell-idx">11</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../universal-kernel/index.html">Universal Kernel 4-Device Lockstep</a>
+                    <span class="labs-domain-tag">Silicon &amp; Vessels</span>
+                  </div>
+                  <p class="labs-studio-desc">Bit-exact 0-ULP kernel verification across handheld, mobile, desktop workstation, and 8-bit CRT surfaces spanning 6 runtimes.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">18/18 pytest &middot; 6 Runtimes</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-emerald">0-ULP Bit-Exact</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../universal-kernel/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="silicon" data-keywords="tomography arena 6-world ruler formal theorem verifier 8-axis trait lab 8x8 draughts">
+                <td class="labs-cell-idx">12</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../tomography-arena/index.html">Tomography Arena &amp; 6-World Ruler</a>
+                    <span class="labs-domain-tag">Silicon &amp; Vessels</span>
+                  </div>
+                  <p class="labs-studio-desc">Six-world behavioral ruler, formal theorem verifiers, 8-axis trait lab, and playable deterministic 8x8 draughts bench.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">53/53 pytest</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">Theorem Verified</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../tomography-arena/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="silicon" data-keywords="aza studio v3 unified 7-tab workbench poetic atelier draughts gam-1 am-1 lockstep gem spatial ir">
+                <td class="labs-cell-idx">13</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../aza-studio-v3/index.html">Zoe AZA Unified Studio v3.0</a>
+                    <span class="labs-domain-tag">Silicon &amp; Vessels</span>
+                  </div>
+                  <p class="labs-studio-desc">Seven-tab integrated cockpit uniting Answer/Ask/Abstain dialogue, 8x8 Draughts, GAM-1/AM-1 lockstep, GEM Spatial IR, and 8-check self-test.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">7-Tab Studio &middot; 8-Check Gauntlet</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">Zero-CDN CSP</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../aza-studio-v3/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <!-- ======== EPISTEMIC, ARCHITECTURE & MONOGRAPHS (7) ======== -->
+              <tr class="labs-row" data-category="epistemic" data-keywords="poetic resonance bandpass lab creativity optimization prosody js rust gate 1">
+                <td class="labs-cell-idx">14</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../poetic-resonance/index.html">Poetic Resonance &amp; Bandpass Lab</a>
+                    <span class="labs-domain-tag">Epistemic &amp; Architecture</span>
+                  </div>
+                  <p class="labs-studio-desc">Clean-room prosodic cadence evaluator and mesoscopic bandpass exploration bench verified across JavaScript and Rust test suites.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">Gate 1 7/7 + 16/16 JS + 12/12 Rust</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-emerald">JS / Rust Parity</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../poetic-resonance/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="epistemic" data-keywords="collaborative blueprint 4-form architecture zoe box studio kernel 64 constitutional linter">
+                <td class="labs-cell-idx">15</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../blueprint/index.html">Collaborative Blueprint &amp; 4-Form Architecture</a>
+                    <span class="labs-domain-tag">Epistemic &amp; Architecture</span>
+                  </div>
+                  <p class="labs-studio-desc">Master architectural specification uniting Zoe Box, Zoe Studio, Zoe Kernel, and Zoe 64 with an interactive 5-category constitutional linter.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">26/26 pytest</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">5-Category Linter</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../blueprint/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="epistemic" data-keywords="her name is zoe identity guide 3 concentric circles day-one verification replay cartridge ctest">
+                <td class="labs-cell-idx">16</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../zoe-identity/index.html">Her Name Is Zoe Identity Guide</a>
+                    <span class="labs-domain-tag">Epistemic &amp; Architecture</span>
+                  </div>
+                  <p class="labs-studio-desc">Identity and measured-language reference featuring the three concentric circles explorer, Day-One replay, and cartridge layout inspector.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">CTest 0-warn + 10/10 pytest</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-emerald">Deterministic Replay</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../zoe-identity/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="epistemic" data-keywords="unified architecture hub 9 sisters honeycomb hex council dual-model consensus bridge option a ip lock">
+                <td class="labs-cell-idx">17</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../unified-architecture/index.html">Unified Architecture &amp; 9-Sister Honeycomb</a>
+                    <span class="labs-domain-tag">Epistemic &amp; Architecture</span>
+                  </div>
+                  <p class="labs-studio-desc">Interactive 9-Sister axial hexagonal router, Dual-Model Consensus Bridge inspector, 5-embodiment studio, and readiness verifier.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">71/71 Bridge + 26/26 Embed</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">Option A IP Lock</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../unified-architecture/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="epistemic" data-keywords="zoe research universe 24 monographs 8 domains fieldglass negative controls constitution archive">
+                <td class="labs-cell-idx">18</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../research-universe/index.html">Zoe Research Universe &amp; 24 Monographs</a>
+                    <span class="labs-domain-tag">Epistemic &amp; Architecture</span>
+                  </div>
+                  <p class="labs-studio-desc">Filterable 24-monograph archive across 8 computing and preclinical research domains with explicit negative-control provenance.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">24 Monographs &middot; 8 Domains</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">9 Sisters Indexed</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../research-universe/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="epistemic" data-keywords="research slides digest 9 briefing decks 60 slides 8 domains algorithms geometry optics biology nda">
+                <td class="labs-cell-idx">19</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../slides/index.html">Research Slides Digest (9 Briefing Decks)</a>
+                    <span class="labs-domain-tag">Epistemic &amp; Architecture</span>
+                  </div>
+                  <p class="labs-studio-desc">Executive 9-deck, 60-slide research digest spanning algorithms, calibration, geometry, spectral optics, and binary analysis (Full Deck Under NDA).</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">9 Decks &middot; 60 Slides</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-teal">Full Deck Under NDA</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../slides/index.html">Launch &rarr;</a></td>
+              </tr>
+
+              <tr class="labs-row" data-category="epistemic" data-keywords="values trust no deception pledge 10 constitutional articles epistemic firewall 7 invariants">
+                <td class="labs-cell-idx">20</td>
+                <td class="labs-cell-studio">
+                  <div class="labs-studio-title-row">
+                    <a class="labs-studio-link" href="../values/index.html">Trust, Epistemic Firewall &amp; 10-Article Constitution</a>
+                    <span class="labs-domain-tag">Epistemic &amp; Architecture</span>
+                  </div>
+                  <p class="labs-studio-desc">Complete text of the No Deception pledge, 10 Constitutional Articles, 4-gate Epistemic Firewall, and 7 runtime invariants.</p>
+                </td>
+                <td class="labs-cell-suite"><span class="labs-suite-badge">10 Articles &middot; 4 Gates</span></td>
+                <td class="labs-cell-parity"><span class="labs-parity-badge is-emerald">7/7 Invariants Locked</span></td>
+                <td class="labs-cell-action"><a class="labs-launch-btn" href="../values/index.html">Launch &rarr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="labs-empty-state" id="labsEmptyState" hidden>
+            <p id="labsEmptyMsg">No engineering workbenches match the active filter.</p>
+            <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact" id="labsResetBtn">Reset All Filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ENTERPRISE LICENSING CALLOUT & VISIBLE CONSTITUTIONAL INVARIANTS
+         ==================================================================== -->
+    <section class="zs-section" id="governance" aria-labelledby="labsGovHeading">
+      <div class="zs-shell">
+        <div class="labs-gov-card">
+          <div class="labs-gov-copy">
+            <span class="zs-kicker">COMMERCIAL DEPLOYMENT &amp; IP BOUNDARY</span>
+            <h2 class="labs-h2" id="labsGovHeading">Workstation, Lab &amp; Air-Gapped Licensing</h2>
+            <p class="zs-lead">
+              All 20 static browser workbenches run client-side under strict <code>'self'</code> CSP with zero telemetry. Full native SDKs, 37+ ISA decompiler packs, and hardware kits are delivered under annual enterprise licenses.
+            </p>
+          </div>
+          <div class="labs-gov-actions">
+            <a class="zs-btn zs-btn-primary" href="../buy/index.html">Configure Enterprise License &rarr;</a>
+            <a class="zs-btn zs-btn-ghost" href="../index.html">Return to Platform Overview &rarr;</a>
+          </div>
+        </div>
+
+        <div class="labs-invariants-box" aria-labelledby="labsInvariantsHeading">
+          <div class="labs-invariants-head">
+            <h3 id="labsInvariantsHeading">Seven Canonical Constitutional Invariants</h3>
+            <span>Enforced across all 20 engineering workbenches &amp; offline artifacts</span>
+          </div>
+          <div class="zs-invariants-bar" aria-label="Seven canonical constitutional invariants">
+            <span class="zs-inv-pill">advisory_only=True</span>
+            <span class="zs-inv-pill">clinical_action_authorized=False</span>
+            <span class="zs-inv-pill">cure_claim=False</span>
+            <span class="zs-inv-pill">wet_lab_validation_required=True</span>
+            <span class="zs-inv-pill">sentience_claimed=False</span>
+            <span class="zs-inv-pill">zoe_clone_claimed=False</span>
+            <span class="zs-inv-pill">l5_agi_qualified=False</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zs-footer" aria-label="NuClide Research footer">
+    <div class="zs-shell">
+      <div class="zs-footer-grid">
+        <div>
+          <h3>Flagship Systems</h3>
+          <ul>
+            <li><a href="../index.html">Platform Overview</a></li>
+            <li><a href="../zoe/index.html">Zoe AI Conversation Room</a></li>
+            <li><a href="../ablation/index.html">Ablation v3.0 + GEM Workbench</a></li>
+            <li><a href="../autonomy-lab/index.html">Autonomy Lab &amp; 5-Ruler Arena</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Directory &amp; Governance</h3>
+          <ul>
+            <li><a href="./index.html">Engineering Labs Directory (20)</a></li>
+            <li><a href="../slides/index.html">Research Slides Digest (9 Decks)</a></li>
+            <li><a href="../values/index.html">Trust &amp; 10-Article Constitution</a></li>
+            <li><a href="../buy/index.html">Enterprise Pricing &amp; Checksums</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact &amp; Creative Wing</h3>
+          <ul>
+            <li><a href="mailto:zoe@nuclide-research.com">zoe@nuclide-research.com</a></li>
+            <li><a href="mailto:ablation@nuclide-research.com">ablation@nuclide-research.com</a></li>
+            <li><a href="../atelier/index.html">The NuClide Atelier (Art Wing)</a></li>
+            <li><button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="themeToggle" data-theme-toggle="true">Light</button></li>
+          </ul>
+        </div>
+      </div>
+      <p class="zs-colophon">
+        NuClide Research &middot; Unified 20-Workbench Engineering Directory &middot; Non-clinical computational research and binary verification software only: <code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../chrome.js?v=zoe61" defer></script>
+  <script src="../split-system.js?v=zoe61" defer></script>
+  <script src="./labs.js?v=zoe61" defer></script>
+</body>
+</html>

@@ -5,57 +5,59 @@
 
 :root,
 html[data-theme="dark"],
+html[data-theme="nocturnal"],
 body.am1-body[data-theme="nocturnal"] {
-  --bg: #0b101b;
-  --surface: #121a2b;
-  --surface-alt: #182338;
-  --bezel: #0d1422;
-  --border: #2a3956;
-  --text: #eef3fb;
-  --text-muted: #b4c2d9;
-  --accent: #38bdf8;
-  --accent-strong: #0ea5e9;
-  --accent-text: #06121e;
-  --green: #4ade80;
-  --green-btn-bg: #15803d;
-  --green-btn-text: #ffffff;
-  --green-soft: #14532d;
-  --amber: #fbbf24;
-  --amber-soft: #451a03;
-  --red: #fca5a5;
-  --red-btn-bg: #b91c1c;
-  --red-btn-text: #ffffff;
-  --red-soft: #450a0a;
-  --banner-bg: #172033;
-  --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --bg: #090B0E;
+  --surface: #12171E;
+  --surface-alt: #181F28;
+  --bezel: #050709;
+  --border: #2A3544;
+  --text: #ECE8DC;
+  --text-muted: #C5C0B2;
+  --accent: #72C7E3;
+  --accent-strong: #2E6E86;
+  --accent-text: #090B0E;
+  --green: #34D399;
+  --green-btn-bg: #15803D;
+  --green-btn-text: #FFFFFF;
+  --green-soft: #0F2E1E;
+  --amber: #FBBF24;
+  --amber-soft: #3B1D06;
+  --red: #FCA5A5;
+  --red-btn-bg: #B91C1C;
+  --red-btn-text: #FFFFFF;
+  --red-soft: #3B0D11;
+  --banner-bg: #0D1116;
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --font-sans: "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
 }
 
 html[data-theme="light"],
+html[data-theme="vellum"],
 body.am1-body[data-theme="vellum"] {
-  --bg: #f4f1ea;
-  --surface: #fffdf8;
-  --surface-alt: #ebe6dc;
-  --bezel: #ece6da;
-  --border: #9f9687;
-  --text: #141820;
-  --text-muted: #333a47;
-  --accent: #0369a1;
-  --accent-strong: #075985;
-  --accent-text: #ffffff;
-  --green: #14532d;
-  --green-btn-bg: #15803d;
-  --green-btn-text: #ffffff;
-  --green-soft: #dcfce7;
-  --amber: #78350f;
-  --amber-soft: #fef3c7;
-  --red: #7f1d1d;
-  --red-btn-bg: #b91c1c;
-  --red-btn-text: #ffffff;
-  --red-soft: #fee2e2;
-  --banner-bg: #e7e1d5;
-  --shadow: 0 6px 18px rgba(20, 24, 32, 0.12);
+  --bg: #F4F1E8;
+  --surface: #FAF8F2;
+  --surface-alt: #EFECE1;
+  --bezel: #EAE5D7;
+  --border: #B8B1A1;
+  --text: #0D1014;
+  --text-muted: #2B3138;
+  --accent: #15485A;
+  --accent-strong: #1B5266;
+  --accent-text: #FFFFFF;
+  --green: #065F46;
+  --green-btn-bg: #15803D;
+  --green-btn-text: #FFFFFF;
+  --green-soft: #DCFCE7;
+  --amber: #78350F;
+  --amber-soft: #FEF3C7;
+  --red: #7F1D1D;
+  --red-btn-bg: #B91C1C;
+  --red-btn-text: #FFFFFF;
+  --red-soft: #FEE2E2;
+  --banner-bg: #EAE5D7;
+  --shadow: 0 10px 26px rgba(13, 16, 20, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .am1-shell *,
@@ -69,7 +71,7 @@ body.am1-body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.55;
+  line-height: 1.6;
   font-size: 16px;
   overflow-x: clip;
 }
@@ -111,7 +113,7 @@ body.am1-body.ns-split-ready {
 
 .am1-shell .zs-licensing-copy {
   margin: 0;
-  max-width: 68ch;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -157,7 +159,10 @@ body.am1-body.ns-split-ready {
 
 .am1-shell .top-header h1 {
   margin: 0;
-  font-size: 1.45rem;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 1.5rem;
   line-height: 1.2;
 }
 
@@ -165,8 +170,8 @@ body.am1-body.ns-split-ready {
   margin: 4px 0 0;
   color: var(--text-muted);
   font-size: 0.92rem;
-  max-width: 68ch;
-  line-height: 1.55;
+  max-width: 64ch;
+  line-height: 1.6;
 }
 
 .am1-shell .header-actions {
@@ -320,8 +325,8 @@ body.am1-body.ns-split-ready {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.9rem;
-  max-width: 68ch;
-  line-height: 1.55;
+  max-width: 64ch;
+  line-height: 1.6;
 }
 
 .am1-shell .bezel-plate {
@@ -612,6 +617,7 @@ body.am1-body.ns-split-ready {
 
 .am1-shell .kpi-value {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 1.08rem;
 }
 
@@ -623,6 +629,7 @@ body.am1-body.ns-split-ready {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .am1-shell .data-table th,
@@ -732,6 +739,7 @@ body.am1-body.ns-split-ready {
 
 .am1-shell .arcade-score-big {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 2.2rem;
   font-weight: 800;
   line-height: 1.1;
@@ -770,7 +778,7 @@ body.am1-body.ns-split-ready {
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
-  max-width: 68ch;
+  max-width: 64ch;
 }
 
 .am1-shell .badge-grid {
@@ -926,6 +934,7 @@ body.am1-body.ns-split-ready {
   background: var(--bezel);
   border: 1px solid var(--border);
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.84rem;
   white-space: pre-wrap;
   word-break: break-word;
