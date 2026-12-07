@@ -7,9 +7,9 @@
    ========================================================================== */
 
 :root {
-  --zs-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --zs-serif: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif);
-  --zs-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  --zs-sans: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --zs-serif: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  --zs-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
 }
 
 body.zs-home-body,
@@ -220,49 +220,49 @@ body[data-theme="vellum"] .zs-btn:hover {
 }
 
 .zs-btn-primary {
-  background: #F4F4F5;
-  border-color: #F4F4F5;
-  color: #09090B;
+  background: #E9E3D3;
+  border-color: #E9E3D3;
+  color: #0E1012;
   font-weight: 620;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
 .zs-btn-primary:hover {
-  background: #E4E4E7;
-  border-color: #E4E4E7;
-  color: #09090B;
+  background: #F4F0E4;
+  border-color: #F4F0E4;
+  color: #0E1012;
 }
 
 body[data-theme="vellum"] .zs-btn-primary {
-  background: #09090B;
-  border-color: #09090B;
-  color: #FAF9F6;
+  background: #0E1012;
+  border-color: #0E1012;
+  color: #F2EFE6;
 }
 
 body[data-theme="vellum"] .zs-btn-primary:hover {
-  background: #27272A;
-  border-color: #27272A;
-  color: #FAF9F6;
+  background: #1D242B;
+  border-color: #1D242B;
+  color: #F2EFE6;
 }
 
 .zs-btn-ghost {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(233, 227, 211, 0.05);
   border-color: var(--zs-rule-strong);
   color: var(--zs-ink);
 }
 
 body[data-theme="vellum"] .zs-btn-ghost {
-  background: #FFFFFF;
-  border-color: rgba(9, 9, 11, 0.16);
-  color: #09090B;
+  background: #F8F5EC;
+  border-color: rgba(14, 16, 18, 0.18);
+  color: #0E1012;
 }
 
 .zs-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(233, 227, 211, 0.10);
 }
 
 body[data-theme="vellum"] .zs-btn-ghost:hover {
-  background: #F4F4F6;
+  background: #EFEADE;
 }
 
 .zs-btn-quiet {

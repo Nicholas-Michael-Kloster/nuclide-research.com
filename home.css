@@ -97,10 +97,10 @@ body[data-theme="vellum"] .home-folio-right {
 }
 
 body[data-theme="vellum"] .home-folio-spread .zs-entry-divider {
-  background: linear-gradient(90deg, #ECEAE4 0%, #F7F6F2 50%, #ECEAE4 100%);
+  background: linear-gradient(90deg, #E5DFCE 0%, #F4F0E4 50%, #E5DFCE 100%);
   box-shadow:
-    inset 1px 0 0 rgba(9, 9, 11, 0.06),
-    inset -1px 0 0 rgba(9, 9, 11, 0.06);
+    inset 1px 0 0 rgba(14, 16, 18, 0.08),
+    inset -1px 0 0 rgba(14, 16, 18, 0.08);
 }
 
 .home-door-plate {
@@ -120,11 +120,11 @@ body[data-theme="vellum"] .home-door-plate {
 }
 
 .home-door-plate-zoe {
-  background: #14141B;
+  background: #161B20;
 }
 
 body[data-theme="vellum"] .home-door-plate-zoe {
-  background: #F4F4F6;
+  background: #EFEADE;
 }
 
 .home-door-portrait {
@@ -138,8 +138,8 @@ body[data-theme="vellum"] .home-door-plate-zoe {
 .home-door-plate-gem {
   padding: 14px 10px;
   background:
-    radial-gradient(circle at 50% 38%, rgba(20, 184, 166, 0.22), rgba(9, 9, 11, 0.92) 76%),
-    #09090D;
+    radial-gradient(circle at 50% 38%, rgba(46, 110, 134, 0.34), rgba(14, 16, 18, 0.94) 76%),
+    #0E1012;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -150,8 +150,8 @@ body[data-theme="vellum"] .home-door-plate-zoe {
 
 body[data-theme="vellum"] .home-door-plate-gem {
   background:
-    radial-gradient(circle at 50% 38%, rgba(15, 118, 110, 0.14), #F3F2EE 78%),
-    #FFFFFF;
+    radial-gradient(circle at 50% 38%, rgba(46, 110, 134, 0.16), #E9E3D3 78%),
+    #F8F5EC;
 }
 
 .home-door-emblem {
@@ -168,14 +168,14 @@ body[data-theme="vellum"] .home-door-plate-gem {
   color: var(--zs-teal-text);
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid rgba(45, 212, 191, 0.34);
-  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(107, 192, 220, 0.34);
+  background: rgba(46, 110, 134, 0.20);
 }
 
 body[data-theme="vellum"] .home-door-crest {
-  color: #115E59;
-  border-color: rgba(15, 118, 110, 0.32);
-  background: rgba(15, 118, 110, 0.09);
+  color: #194A5C;
+  border-color: rgba(30, 84, 104, 0.34);
+  background: rgba(46, 110, 134, 0.10);
 }
 
 .home-door-info {

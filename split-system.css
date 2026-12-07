@@ -14,6 +14,142 @@ body {
   overflow-x: clip;
 }
 
+/* ==========================================================================
+   UNIVERSAL 21-ROUTE MINERAL EDITION 60/30/10 PALETTE INHERITANCE
+   High-specificity compound selectors (0,2,1) ensure even standalone subpages
+   like ablation-v3/portal.css inherit all 4 Mineral Edition modes cleanly.
+   ========================================================================== */
+:root {
+  --mineral-teal: #2E6E86;
+  --archival-bone: #E9E3D3;
+  --obsidian-ink: #0E1012;
+  --vellum-paper: #F2EFE6;
+  --vellum-daylight: #F2EFE6;
+}
+
+body[data-theme="nocturnal"][data-palette-mode="nocturnal"] {
+  --zs-bg: #0E1012;
+  --zs-bg-elev: #13171B;
+  --zs-surface: #161B20;
+  --zs-surface-2: #1D242B;
+  --zs-well: #090B0D;
+  --zs-ink: #E9E3D3;
+  --zs-ink-soft: #C8C1AF;
+  --zs-ink-muted: #A9A292;
+  --zs-teal: #2E6E86;
+  --zs-teal-text: #6BC0DC;
+  --zs-rule: rgba(233, 227, 211, 0.12);
+  --zs-rule-strong: rgba(233, 227, 211, 0.22);
+  --bg-page: #0E1012;
+  --bg-page-alt: #13171B;
+  --bg-alt: #13171B;
+  --bg-surface: #161B20;
+  --bg-card: #161B20;
+  --bg-card-elev: #1D242B;
+  --fg-primary: #E9E3D3;
+  --ink: #E9E3D3;
+  --ink-soft: #C8C1AF;
+  --ink-muted: #A9A292;
+  --border-subtle: rgba(233, 227, 211, 0.22);
+}
+
+body[data-theme="nocturnal"][data-palette-mode="mineral"] {
+  --zs-bg: #122932;
+  --zs-bg-elev: #173440;
+  --zs-surface: #1B3D4B;
+  --zs-surface-2: #214959;
+  --zs-well: #0B1920;
+  --zs-ink: #F4F0E4;
+  --zs-ink-soft: #DFD9C8;
+  --zs-ink-muted: #C6C0AE;
+  --zs-teal: #2E6E86;
+  --zs-teal-text: #8AD7EE;
+  --zs-emerald: #6EE7B7;
+  --zs-emerald-text: #6EE7B7;
+  --zs-amber: #FCD34D;
+  --zs-accent-soft: #FDA4AF;
+  --zs-rule: rgba(244, 240, 228, 0.15);
+  --zs-rule-strong: rgba(244, 240, 228, 0.25);
+  --bg-page: #122932;
+  --bg-page-alt: #173440;
+  --bg-alt: #173440;
+  --bg-surface: #1B3D4B;
+  --bg-card: #1B3D4B;
+  --bg-card-elev: #214959;
+  --fg-primary: #F4F0E4;
+  --ink: #F4F0E4;
+  --ink-soft: #DFD9C8;
+  --ink-muted: #C6C0AE;
+  --border-subtle: rgba(244, 240, 228, 0.25);
+}
+
+body[data-theme="vellum"][data-palette-mode="duotone"] {
+  --zs-bg: #E9E3D3;
+  --zs-bg-elev: #DFD8C5;
+  --zs-surface: #F4F0E4;
+  --zs-surface-2: #E4DEC9;
+  --zs-well: #0E1012;
+  --zs-ink: #0E1012;
+  --zs-ink-soft: #262B30;
+  --zs-ink-muted: #3E464E;
+  --zs-teal: #194A5C;
+  --zs-teal-text: #154050;
+  --zs-emerald: #065F46;
+  --zs-emerald-text: #064E3B;
+  --zs-amber: #78350F;
+  --zs-rule: rgba(14, 16, 18, 0.14);
+  --zs-rule-strong: rgba(14, 16, 18, 0.24);
+  --bg-page: #E9E3D3;
+  --bg-page-alt: #DFD8C5;
+  --bg-alt: #DFD8C5;
+  --bg-surface: #F4F0E4;
+  --bg-card: #F4F0E4;
+  --bg-card-elev: #E4DEC9;
+  --fg-primary: #0E1012;
+  --ink: #0E1012;
+  --ink-soft: #262B30;
+  --ink-muted: #3E464E;
+  --border-subtle: rgba(14, 16, 18, 0.24);
+}
+
+body[data-theme="vellum"][data-palette-mode="vellum"] {
+  --zs-bg: #F2EFE6;
+  --zs-bg-elev: #E9E3D3;
+  --zs-surface: #F8F5EC;
+  --zs-surface-2: #EFEADE;
+  --zs-well: #0E1012;
+  --zs-ink: #0E1012;
+  --zs-ink-soft: #2C3237;
+  --zs-ink-muted: #464E56;
+  --zs-teal: #1E5468;
+  --zs-teal-text: #194A5C;
+  --zs-emerald: #065F46;
+  --zs-emerald-text: #064E3B;
+  --zs-amber: #78350F;
+  --zs-rule: rgba(14, 16, 18, 0.13);
+  --zs-rule-strong: rgba(14, 16, 18, 0.22);
+  --bg-page: #F2EFE6;
+  --bg-page-alt: #E9E3D3;
+  --bg-alt: #E9E3D3;
+  --bg-surface: #F8F5EC;
+  --bg-card: #F8F5EC;
+  --bg-card-elev: #EFEADE;
+  --fg-primary: #0E1012;
+  --ink: #0E1012;
+  --ink-soft: #2C3237;
+  --ink-muted: #464E56;
+  --border-subtle: rgba(14, 16, 18, 0.22);
+}
+
+/* Preserve 5.69:1 AA contrast when --zs-teal (#2E6E86) backs secondary active controls */
+body[data-theme="nocturnal"] .ua-btn-secondary.is-active,
+body[data-theme="nocturnal"] .ua-btn-secondary[aria-pressed="true"],
+body[data-theme="nocturnal"] .ua-btn-secondary[aria-selected="true"] {
+  background: #2E6E86;
+  border-color: #2E6E86;
+  color: #FFFFFF;
+}
+
 section[id],
 article[id],
 div[id] {
@@ -62,19 +198,31 @@ body.ns-split-ready {
   right: 0;
   z-index: 260;
   height: 56px;
-  background: rgba(9, 9, 11, 0.88);
+  background: rgba(14, 16, 18, 0.90);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: #F4F4F5;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-bottom: 1px solid rgba(233, 227, 211, 0.12);
+  color: #E9E3D3;
+  font-family: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body[data-palette-mode="mineral"] .ns-split-bar {
+  background: rgba(18, 41, 50, 0.92);
+  border-bottom-color: rgba(244, 240, 228, 0.16);
+  color: #F4F0E4;
 }
 
 body[data-theme="vellum"] .ns-split-bar {
-  background: rgba(250, 249, 246, 0.92);
-  border-bottom: 1px solid rgba(9, 9, 11, 0.1);
-  color: #09090B;
-  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+  background: rgba(242, 239, 230, 0.93);
+  border-bottom: 1px solid rgba(14, 16, 18, 0.12);
+  color: #0E1012;
+  box-shadow: 0 1px 2px rgba(14, 16, 18, 0.04);
+}
+
+body[data-palette-mode="duotone"] .ns-split-bar {
+  background: rgba(233, 227, 211, 0.94);
+  border-bottom-color: rgba(14, 16, 18, 0.15);
+  color: #0E1012;
 }
 
 .ns-bar-inner {
@@ -131,21 +279,21 @@ body[data-theme="vellum"] .ns-split-bar {
 
 .ns-brand-core {
   font-weight: 700;
-  color: #F4F4F5;
+  color: #E9E3D3;
 }
 
 body[data-theme="vellum"] .ns-brand-core {
-  color: #09090B;
+  color: #0E1012;
 }
 
 .ns-brand-sub {
   font-weight: 500;
   font-size: 0.78rem;
-  color: #A1A1AA;
+  color: #C8C1AF;
 }
 
 body[data-theme="vellum"] .ns-brand-sub {
-  color: #52525B;
+  color: #3E464E;
 }
 
 .ns-desktop-nav {
@@ -164,9 +312,9 @@ body[data-theme="vellum"] .ns-brand-sub {
   justify-content: center;
   height: 56px;
   min-width: 44px;
-  padding: 0 13px;
-  color: #A1A1AA;
-  font-size: 0.86rem;
+  padding: 0 12px;
+  color: #C8C1AF;
+  font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -174,48 +322,148 @@ body[data-theme="vellum"] .ns-brand-sub {
 }
 
 body[data-theme="vellum"] .ns-link {
-  color: #52525B;
+  color: #3E464E;
 }
 
 .ns-link:hover {
-  color: #F4F4F5;
-  background: rgba(255, 255, 255, 0.03);
+  color: #FFFFFF;
+  background: rgba(233, 227, 211, 0.05);
 }
 
 body[data-theme="vellum"] .ns-link:hover {
-  color: #09090B;
-  background: rgba(9, 9, 11, 0.04);
+  color: #0E1012;
+  background: rgba(14, 16, 18, 0.05);
 }
 
 .ns-link.is-current {
-  color: #F4F4F5;
+  color: #FFFFFF;
   font-weight: 600;
 }
 
 body[data-theme="vellum"] .ns-link.is-current {
-  color: #09090B;
+  color: #0E1012;
 }
 
 .ns-link.is-current::after {
   content: "";
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 10px;
+  right: 10px;
   bottom: 0;
   height: 2px;
-  background: #E11D48;
+  background: #2E6E86;
 }
 
 body[data-theme="vellum"] .ns-link.is-current::after {
-  background: #BE123C;
+  background: #2E6E86;
 }
 
 .ns-actions-wrap {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
+}
+
+.ns-rosette-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #2E6E86;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.ns-rosette-btn:hover {
+  background: #245B70;
+  transform: scale(1.04);
+}
+
+body[data-theme="vellum"] .ns-rosette-btn {
+  background: #2E6E86;
+  border-color: rgba(14, 16, 18, 0.22);
+  color: #FFFFFF;
+}
+
+.ns-palette-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #0E1012;
+  border: 1px solid rgba(233, 227, 211, 0.22);
+  color: #E9E3D3;
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ns-palette-pill:hover {
+  border-color: #6BC0DC;
+  background: #161B20;
+}
+
+body[data-theme="vellum"] .ns-palette-pill {
+  background: #F8F5EC;
+  border-color: rgba(14, 16, 18, 0.20);
+  color: #0E1012;
+}
+
+body[data-theme="vellum"] .ns-palette-pill:hover {
+  border-color: #2E6E86;
+  background: #EFEADE;
+}
+
+.ns-pigment-dots {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ns-pigment-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: -2px;
+}
+
+.ns-pigment-dot:first-child {
+  margin-left: 0;
+}
+
+.ns-pigment-dot-ink {
+  background: #0E1012;
+  box-shadow: 0 0 0 1px rgba(233, 227, 211, 0.55);
+}
+
+.ns-pigment-dot-teal {
+  background: #2E6E86;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.ns-pigment-dot-bone {
+  background: #E9E3D3;
+  box-shadow: 0 0 0 1px rgba(14, 16, 18, 0.45);
 }
 
 .ns-map-btn,
@@ -225,11 +473,11 @@ body[data-theme="vellum"] .ns-link.is-current::after {
   justify-content: center;
   min-height: 36px;
   min-width: 44px;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #E4E4E7;
+  background: rgba(233, 227, 211, 0.05);
+  border: 1px solid rgba(233, 227, 211, 0.16);
+  color: #E9E3D3;
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 500;
@@ -240,23 +488,23 @@ body[data-theme="vellum"] .ns-link.is-current::after {
 
 body[data-theme="vellum"] .ns-map-btn,
 body[data-theme="vellum"] .ns-theme-toggle {
-  background: rgba(9, 9, 11, 0.04);
-  border-color: rgba(9, 9, 11, 0.14);
-  color: #18181B;
+  background: #F8F5EC;
+  border-color: rgba(14, 16, 18, 0.18);
+  color: #0E1012;
 }
 
 .ns-map-btn:hover,
 .ns-theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(233, 227, 211, 0.12);
+  border-color: rgba(233, 227, 211, 0.28);
   color: #FFFFFF;
 }
 
 body[data-theme="vellum"] .ns-map-btn:hover,
 body[data-theme="vellum"] .ns-theme-toggle:hover {
-  background: rgba(9, 9, 11, 0.08);
-  border-color: rgba(9, 9, 11, 0.25);
-  color: #09090B;
+  background: #EFEADE;
+  border-color: rgba(14, 16, 18, 0.30);
+  color: #0E1012;
 }
 
 /* Mobile Hamburger Trigger */
@@ -693,25 +941,98 @@ body[data-theme="vellum"] .ns-dir-badge {
   color: #3F3F46;
 }
 
+/* ==========================================================================
+   UNIVERSAL STIPPLE ROSETTE INTERSTITIAL MODAL (#stippleInterstitial)
+   ========================================================================== */
+.ns-stipple-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  background: #0E1012;
+  color: #E9E3D3;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ns-stipple-modal.is-open {
+  display: flex;
+}
+
+.ns-stipple-modal[hidden] {
+  display: none;
+}
+
+.ns-stipple-canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ns-stipple-kicker {
+  margin: 14px 0 0;
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #E9E3D3;
+}
+
+.ns-stipple-sub {
+  margin: 6px 0 0;
+  max-width: 54ch;
+  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: #C8C1AF;
+}
+
+@media (max-width: 1240px) {
+  .ns-palette-prefix {
+    display: none;
+  }
+  .ns-bar-inner {
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .ns-link {
+    padding: 0 9px;
+    font-size: 0.83rem;
+  }
+}
+
 @media (max-width: 1140px) {
   .ns-bar-inner {
-    padding: 0 14px;
-    gap: 10px;
+    padding: 0 12px;
+    gap: 8px;
   }
   .ns-brand-sub {
     display: none;
   }
   .ns-desktop-nav {
-    gap: 2px;
+    gap: 1px;
   }
   .ns-link {
-    padding: 0 8px;
-    font-size: 0.81rem;
+    padding: 0 7px;
+    font-size: 0.79rem;
+  }
+  .ns-actions-wrap {
+    gap: 5px;
+  }
+  .ns-palette-pill {
+    padding: 5px 8px;
+    font-size: 0.69rem;
   }
   .ns-map-btn,
   .ns-theme-toggle {
-    padding: 6px 10px;
-    font-size: 0.78rem;
+    padding: 6px 9px;
+    font-size: 0.76rem;
   }
 }
 

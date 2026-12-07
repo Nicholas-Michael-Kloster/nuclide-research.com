@@ -2,7 +2,7 @@
   "contract": "nuclide.search_index.v13",
   "generated_at": "2026-12-05T03:06:08Z",
   "html_page_count": 21,
-  "entry_count": 34,
+  "entry_count": 35,
   "entries": [
     {
       "wing": "left",
@@ -11,6 +11,15 @@
       "badge": "HOME",
       "href": "index.html",
       "keywords": "home zoe who is zoe ablation gem creative intelligence entry selector",
+      "section": "Home"
+    },
+    {
+      "wing": "left",
+      "title": "Mineral Edition Web Design System & Shader Studio",
+      "sub": "Edition N° 14 triadic 60/30/10 design tokens (#2E6E86 Mineral Teal, #E9E3D3 Archival Bone, #0E1012 Obsidian Ink, #F2EFE6 Warm Vellum), kinetic editorial bento, live WCAG 2.1 luminance calculator, and 4-mode procedural halftone studio.",
+      "badge": "EDITION N° 14",
+      "href": "index.html#mineral-edition",
+      "keywords": "mineral edition design system 60 30 10 mineral teal archival bone obsidian ink vellum halftone shader bento rosette",
       "section": "Home"
     },
     {

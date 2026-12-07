@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./zoe-studio.css?v=zoe61">
   <link rel="stylesheet" href="./split-system.css?v=zoe61">
   <link rel="stylesheet" href="./home.css?v=zoe61">
+  <link rel="stylesheet" href="./mineral-edition.css?v=zoe61">
 </head>
 <body class="zs-home-body" data-theme="nocturnal" data-aura="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -129,6 +130,540 @@
               </div>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MINERAL EDITION WEB DESIGN SYSTEM & SHADER STUDIO (#mineral-edition)
+         ==================================================================== -->
+    <section class="zs-section mineral-edition-section" id="mineral-edition" aria-labelledby="mineralEditionHeading">
+      <div class="zs-shell">
+        <!-- Edition Header & 4-View Switcher -->
+        <div class="me-header-card">
+          <div class="me-brand-cluster">
+            <button type="button" class="me-rosette-trigger" id="btnOpenInterstitial" title="Play Stipple Rosette Emblem Transition" aria-label="Open NuClide stipple rosette emblem">&#9880;</button>
+            <div class="me-brand-meta">
+              <div class="me-brand-badges">
+                <span class="me-brand-kicker">NUCLIDE RESEARCH</span>
+                <span class="me-edition-pill">&#9880; MINERAL EDITION N&deg; 14</span>
+              </div>
+              <p class="me-brand-sub">Curated Triadic Design System &amp; Procedural Halftone Studio for <code>nuclide-research.com</code></p>
+            </div>
+          </div>
+
+          <div class="me-view-nav" role="tablist" aria-label="Mineral Edition design system views">
+            <button type="button" class="me-view-tab is-active" id="navBtn-showcase" role="tab" aria-selected="true" aria-controls="view-showcase">I &middot; Live Site &amp; Bento</button>
+            <button type="button" class="me-view-tab" id="navBtn-system" role="tab" aria-selected="false" aria-controls="view-system">II &middot; 60/30/10 Palette &amp; Type</button>
+            <button type="button" class="me-view-tab" id="navBtn-raster" role="tab" aria-selected="false" aria-controls="view-raster">III &middot; Shader &amp; Asset Studio</button>
+            <button type="button" class="me-view-tab" id="navBtn-export" role="tab" aria-selected="false" aria-controls="view-export">IV &middot; Drop-In Code</button>
+          </div>
+
+          <div class="me-header-actions">
+            <button type="button" class="me-mode-cycle-btn" id="btnCycleTheme" aria-label="Cycle global 60/30/10 Mineral Edition palette mode">
+              <span class="me-triad-dots" aria-hidden="true">
+                <span class="me-triad-dot me-triad-dot-ink"></span>
+                <span class="me-triad-dot me-triad-dot-teal"></span>
+                <span class="me-triad-dot me-triad-dot-bone"></span>
+              </span>
+              <span id="headerModeLabel">60/30/10: Nocturnal</span>
+            </button>
+            <button type="button" class="me-audio-btn" id="btnAudioPulse" aria-pressed="false" title="Toggle Gmaj7 Harmonic Beat Pulse">&#9834; Mute</button>
+          </div>
+        </div>
+
+        <!-- VIEW I: LIVE CURATED HOMEPAGE & KINETIC BENTO SHOWCASE -->
+        <div class="me-view-panel" id="view-showcase" role="tabpanel" aria-labelledby="navBtn-showcase">
+          <div class="me-context-bar">
+            <div class="me-context-copy">
+              <span class="me-overline">CURATED AESTHETIC TRANSLATION &middot; STUDIO MONOGRAPH MEETS TECHNICAL LAB</span>
+              <h2 class="me-display-h2" id="mineralEditionHeading">
+                Discipline in three tones: <span class="me-inflection">mineral teal, bone, and ink.</span>
+              </h2>
+            </div>
+
+            <div class="me-pillar-bar" role="group" aria-label="Switch Mineral Edition pillar preview">
+              <span class="me-pillar-label">Pillar:</span>
+              <button type="button" class="me-pillar-btn is-active" id="pillarBtn-kinematics" aria-pressed="true">01 &middot; Embodied Kinematics</button>
+              <button type="button" class="me-pillar-btn" id="pillarBtn-zoe" aria-pressed="false">02 &middot; &#9880; Zoe Partner</button>
+              <button type="button" class="me-pillar-btn" id="pillarBtn-security" aria-pressed="false">03 &middot; Security &amp; Tomography</button>
+            </div>
+          </div>
+
+          <div class="me-showcase-grid">
+            <!-- Left (5 cols): Kinetic Editorial Bento Module -->
+            <div class="me-bento-shell">
+              <div class="me-bento-index-bar">
+                <span id="bentoTopLeft">EMBODIED KINEMATICS</span>
+                <span id="bentoTopRight">N&deg; 01 &middot; MZ-01</span>
+              </div>
+
+              <div class="me-bento-tile me-bento-hero-tile">
+                <canvas id="bentoHeroCanvas" width="560" height="180" class="me-canvas-cover" aria-label="Wide halftone macro specimen strip"></canvas>
+                <span class="me-bento-chip-dark">MACRO &middot; HALFTONE</span>
+              </div>
+
+              <div class="me-bento-row-2">
+                <div id="bentoSwatchStack" class="me-swatch-stack" aria-label="Triadic pigment swatches (click to copy HEX)"></div>
+
+                <div class="me-bento-tile me-bento-portrait-tile">
+                  <canvas id="bentoPortraitCanvas" width="320" height="240" class="me-canvas-cover" aria-label="Sculptural halftone portrait study"></canvas>
+                  <span id="bentoTimecode" class="me-bento-timecode">00:01 &middot; I</span>
+                </div>
+              </div>
+
+              <div class="me-bento-row-3">
+                <button type="button" class="me-bento-tile me-bento-type-btn" id="bentoTypeBtn" title="Click to advance typographic voice beat">
+                  <span class="me-bento-type-body">
+                    <span id="bentoTypeSample" class="me-type-voice-sans">What holds</span>
+                  </span>
+                  <span id="bentoTypeLabel" class="me-bento-type-label">GEIST BOLD</span>
+                </button>
+
+                <button type="button" class="me-bento-tile me-bento-shader-btn" id="bentoShaderBtn" title="Click to cycle procedural raster treatment">
+                  <canvas id="bentoTextureCanvas" width="280" height="160" class="me-canvas-cover" aria-hidden="true"></canvas>
+                  <span id="bentoShaderBadge" class="me-bento-shader-badge">BONE DOTS</span>
+                </button>
+              </div>
+
+              <div class="me-bento-tile me-bento-epigraph-tile">
+                <p id="bentoEpigraph" class="me-bento-epigraph-text">
+                  <span>What holds the spine in motion? </span><span class="me-inflection">Shared poise.</span>
+                </p>
+                <span class="me-bento-epigraph-ratio">60&middot;30&middot;10</span>
+              </div>
+
+              <div class="me-bento-footer">
+                <div class="me-bento-id-tag">
+                  <span class="me-bento-fleuron" aria-hidden="true">&#9880;</span>
+                  <span id="bentoFooterTag">VESSEL &middot; KINEMATICS</span>
+                </div>
+
+                <div class="me-choreo-controls">
+                  <button type="button" class="me-choreo-play-btn" id="btnPlayChoreo" aria-pressed="true">&#10074;&#10074; Pause Loop</button>
+                  <div class="me-beat-strip" role="group" aria-label="Select choreography beat">
+                    <button type="button" class="me-beat-dot is-active" id="beatBtn-0" aria-pressed="true" aria-label="Beat I">I</button>
+                    <button type="button" class="me-beat-dot" id="beatBtn-1" aria-pressed="false" aria-label="Beat II">II</button>
+                    <button type="button" class="me-beat-dot" id="beatBtn-2" aria-pressed="false" aria-label="Beat III">III</button>
+                    <button type="button" class="me-beat-dot" id="beatBtn-3" aria-pressed="false" aria-label="Beat IV">IV</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right (7 cols): Stippled Specimen Deck + Browser Window Hero Stage -->
+            <div class="me-right-stack">
+              <div class="me-specimen-card">
+                <canvas id="stippleHeaderCanvas" width="760" height="290" class="me-stipple-backdrop" aria-hidden="true"></canvas>
+
+                <div class="me-specimen-inner">
+                  <div class="me-specimen-topbar">
+                    <span class="me-specimen-pill">&#9880; NUCLIDE PALETTE &middot; N&deg; 14</span>
+                    <div class="me-ratio-group" role="group" aria-label="Select 60/30/10 ratio preset">
+                      <button type="button" class="me-ratio-btn" id="ratioPreset-0" aria-pressed="false" aria-label="Preset I Mineral">I</button>
+                      <button type="button" class="me-ratio-btn" id="ratioPreset-1" aria-pressed="false" aria-label="Preset II Duotone">II</button>
+                      <button type="button" class="me-ratio-btn" id="ratioPreset-2" aria-pressed="false" aria-label="Preset III Vellum">III</button>
+                      <button type="button" class="me-ratio-btn is-active" id="ratioPreset-3" aria-pressed="true" aria-label="Preset IV Nocturnal">IV</button>
+                    </div>
+                  </div>
+
+                  <div class="me-folder-deck">
+                    <button type="button" class="me-folder-tab-60" id="folderTab60" data-pigment="ink" aria-label="60 percent main pigment tab">
+                      <span class="me-folder-tab-left">
+                        <span id="dot60" class="me-folder-dot" data-pigment="teal" aria-hidden="true"></span>
+                        <span id="name60">Ink</span>
+                      </span>
+                      <span>60% &middot; MAIN</span>
+                    </button>
+
+                    <button type="button" class="me-folder-tab-30" id="folderTab30" data-pigment="teal" aria-label="30 percent secondary pigment tab">
+                      <span class="me-folder-tab-left">
+                        <span id="dot30" class="me-folder-dot" data-pigment="bone" aria-hidden="true"></span>
+                        <span id="name30">Teal</span>
+                      </span>
+                      <span>30% &middot; SECOND</span>
+                    </button>
+
+                    <div class="me-folder-card-10" id="folderCard10">
+                      <div class="me-folder-10-layout">
+                        <div id="swatch10Box" class="me-swatch-10-box" data-pigment="bone" aria-hidden="true"></div>
+                        <div class="me-folder-10-info">
+                          <div class="me-folder-10-head">
+                            <h3 id="name10" class="me-folder-10-title">Bone</h3>
+                            <span class="me-folder-token-chip">NUCLIDE &middot; TOKEN</span>
+                          </div>
+                          <div id="role10" class="me-folder-10-role">10% &middot; SPECIMEN CALLOUT</div>
+                          <div class="me-folder-10-specs">
+                            <div><span class="me-spec-lbl">CMYK</span><span id="cmyk10">0 &middot; 3 &middot; 9 &middot; 9</span></div>
+                            <div><span class="me-spec-lbl">RGB</span><span id="rgb10">233 &middot; 227 &middot; 211</span></div>
+                            <div><span class="me-spec-lbl">HEX</span><span id="hex10">#E9E3D3</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="me-browser-card">
+                <div class="me-browser-intro">
+                  <div id="specimenHeadline" class="me-specimen-headline">Ink, teal, and bone.</div>
+                  <p class="me-specimen-sub">LIVE COMPONENT PREVIEW &middot; ZERO-CDN STATIC &amp; SINGLE-FILE PORTAL READY</p>
+                </div>
+
+                <div class="me-browser-window">
+                  <div class="me-browser-bar">
+                    <div class="me-browser-lights" aria-hidden="true">
+                      <span class="me-browser-light me-browser-light-1"></span>
+                      <span class="me-browser-light me-browser-light-2"></span>
+                      <span class="me-browser-light me-browser-light-3"></span>
+                    </div>
+                    <div id="browserTitle" class="me-browser-url">&bull; nuclide-research.com/am1-vessel - AM-1 &amp; MZ-01</div>
+                  </div>
+
+                  <div id="browserHeroStage" class="me-hero-stage" data-stage-preset="nocturnal">
+                    <div class="me-stage-copy-col">
+                      <div>
+                        <div id="stageRouteTag" class="me-stage-route-tag">ROUTE 01 &middot; /AM1-VESSEL/ &middot; MZ-01 KINEMATICS</div>
+                        <h3 id="stageHeroTitle" class="me-stage-title">
+                          <span>What holds the </span><span class="me-inflection">living spine?</span>
+                        </h3>
+                        <p id="stageHeroBody" class="me-stage-body">
+                          Twelve Ti-6Al-4V rib blades and bounded vessel kinematics toned in quiet archival contrast.
+                        </p>
+                      </div>
+
+                      <div class="me-stage-ctas">
+                        <a id="stageRouteLink" class="me-btn-primary" href="./am1-vessel/index.html">Open Live Route &rarr;</a>
+                        <button type="button" id="stagePrimaryCta" class="me-btn-secondary">Copy Hero Code</button>
+                        <button type="button" id="stageTuneBtn" class="me-btn-secondary">Tune Shader</button>
+                      </div>
+                    </div>
+
+                    <div class="me-stage-canvas-col">
+                      <canvas id="browserStageCanvas" width="440" height="340" class="me-canvas-cover" aria-label="Live browser hero halftone stage"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="me-shader-strip">
+                  <span class="me-shader-strip-label">Active Raster Mode:</span>
+                  <div class="me-shader-pills" role="group" aria-label="Switch active raster mode">
+                    <button type="button" class="me-shader-pill" data-shader-pill="still" aria-pressed="false">THE STILL</button>
+                    <button type="button" class="me-shader-pill is-active" data-shader-pill="dots" aria-pressed="true">BONE DOTS</button>
+                    <button type="button" class="me-shader-pill" data-shader-pill="capsules" aria-pressed="false">CAPSULES</button>
+                    <button type="button" class="me-shader-pill" data-shader-pill="static" aria-pressed="false">STATIC</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Curated Design Translation Pillar Cards -->
+          <div class="me-pillars-grid">
+            <article class="me-pillar-card">
+              <span class="me-pillar-card-kicker">01 &middot; CHROMATIC RESTRAINT</span>
+              <h3>Mineral Teal + Bone + Ink</h3>
+              <p>
+                Replaces harsh neon cyber-cliches with an archival monograph triad (<code>#2E6E86</code>, <code>#E9E3D3</code>, <code>#0E1012</code>) that bridges vessel kinematics, computational research, and formal binary verification.
+              </p>
+            </article>
+            <article class="me-pillar-card">
+              <span class="me-pillar-card-kicker">02 &middot; THREE-VOICE TYPOGRAPHY</span>
+              <h3>Structural Sans x Literary Italic</h3>
+              <p>
+                Pairs <strong>Geist Bold</strong> assertions with <em class="me-inflection">Newsreader Light Italic</em> human inflections and <code>Geist Mono</code> edition indices: facts first, shared choices second.
+              </p>
+            </article>
+            <article class="me-pillar-card">
+              <span class="me-pillar-card-kicker">03 &middot; PROCEDURAL UNIFICATION</span>
+              <h3>Four Live Raster Treatments</h3>
+              <p>
+                CAD meshes, tomography diagrams, and studio photography pass through one unified tritone and halftone pipeline (<code>STILL</code>, <code>DOTS</code>, <code>CAPSULES</code>, <code>STATIC</code>) across all 21 routes.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- VIEW II: 60 / 30 / 10 PALETTE & TYPOGRAPHY SYSTEM -->
+        <div class="me-view-panel me-hidden" id="view-system" role="tabpanel" aria-labelledby="navBtn-system" hidden>
+          <div class="me-context-bar">
+            <div class="me-context-copy">
+              <span class="me-overline">PART II &middot; DESIGN TOKENS, WCAG CONTRAST &amp; TYPOGRAPHIC SCALE</span>
+              <h2 class="me-display-h2" id="meSystemHeading">
+                Four permutations from <span class="me-inflection">three immutable pigments.</span>
+              </h2>
+            </div>
+            <button type="button" class="me-action-teal-btn" id="btnCopyRootVars">Copy :root CSS Variables</button>
+          </div>
+
+          <div class="me-swatches-grid">
+            <article class="me-swatch-card me-swatch-card-teal">
+              <div class="me-swatch-card-top">
+                <span>SWATCH 01 &middot; PRIMARY FIELD</span>
+                <button type="button" class="me-copy-hex-btn" data-copy-hex="#2E6E86">#2E6E86</button>
+              </div>
+              <div class="me-swatch-card-mid">
+                <h3>Mineral Teal</h3>
+                <div class="me-swatch-card-sub">Submerged optical cyan-slate</div>
+              </div>
+              <div class="me-swatch-card-specs">
+                <div><span class="me-swatch-meta-lbl">HEX</span>#2E6E86</div>
+                <div><span class="me-swatch-meta-lbl">RGB</span>46, 110, 134</div>
+                <div><span class="me-swatch-meta-lbl">CMYK</span>66&middot;18&middot;0&middot;47</div>
+              </div>
+            </article>
+
+            <article class="me-swatch-card me-swatch-card-bone">
+              <div class="me-swatch-card-top">
+                <span>SWATCH 02 &middot; VELLUM GROUND</span>
+                <button type="button" class="me-copy-hex-btn" data-copy-hex="#E9E3D3">#E9E3D3</button>
+              </div>
+              <div class="me-swatch-card-mid">
+                <h3>Archival Bone</h3>
+                <div class="me-swatch-card-sub">Warm unbleached monograph stock</div>
+              </div>
+              <div class="me-swatch-card-specs">
+                <div><span class="me-swatch-meta-lbl">HEX</span>#E9E3D3</div>
+                <div><span class="me-swatch-meta-lbl">RGB</span>233, 227, 211</div>
+                <div><span class="me-swatch-meta-lbl">CMYK</span>0&middot;3&middot;9&middot;9</div>
+              </div>
+            </article>
+
+            <article class="me-swatch-card me-swatch-card-ink">
+              <div class="me-swatch-card-top">
+                <span>SWATCH 03 &middot; STRUCTURAL INK</span>
+                <button type="button" class="me-copy-hex-btn" data-copy-hex="#0E1012">#0E1012</button>
+              </div>
+              <div class="me-swatch-card-mid">
+                <h3>Obsidian Ink</h3>
+                <div class="me-swatch-card-sub">Deep matte carbon gutter &amp; type</div>
+              </div>
+              <div class="me-swatch-card-specs">
+                <div><span class="me-swatch-meta-lbl">HEX</span>#0E1012</div>
+                <div><span class="me-swatch-meta-lbl">RGB</span>14, 16, 18</div>
+                <div><span class="me-swatch-meta-lbl">CMYK</span>22&middot;11&middot;0&middot;93</div>
+              </div>
+            </article>
+          </div>
+
+          <div class="me-system-split">
+            <div class="me-system-panel">
+              <div class="me-panel-head">
+                <h3>60 / 30 / 10 Route Mapping Across All 21 Routes</h3>
+                <span class="me-panel-hint">CLICK TO APPLY GLOBALLY</span>
+              </div>
+
+              <div class="me-modes-grid">
+                <button type="button" class="me-mode-card me-mode-card-nocturnal" data-apply-mode="nocturnal">
+                  <span class="me-mode-kicker">MODE I &middot; SECURITY &amp; TOMOGRAPHY</span>
+                  <span class="me-mode-title">Nocturnal Bento (60 Ink &middot; 30 Teal &middot; 10 Bone)</span>
+                  <span class="me-ratio-bar" aria-hidden="true">
+                    <span class="me-seg-60 me-seg-ink"></span>
+                    <span class="me-seg-30 me-seg-teal"></span>
+                    <span class="me-seg-10 me-seg-bone"></span>
+                  </span>
+                </button>
+
+                <button type="button" class="me-mode-card me-mode-card-mineral" data-apply-mode="mineral">
+                  <span class="me-mode-kicker">MODE II &middot; HERO &amp; ZOE STUDIO</span>
+                  <span class="me-mode-title">Mineral Field (60 Teal &middot; 30 Ink &middot; 10 Bone)</span>
+                  <span class="me-ratio-bar" aria-hidden="true">
+                    <span class="me-seg-60 me-seg-teal"></span>
+                    <span class="me-seg-30 me-seg-ink"></span>
+                    <span class="me-seg-10 me-seg-bone"></span>
+                  </span>
+                </button>
+
+                <button type="button" class="me-mode-card me-mode-card-duotone" data-apply-mode="duotone">
+                  <span class="me-mode-kicker">MODE III &middot; VESSEL FOLIO</span>
+                  <span class="me-mode-title">Duotone Editorial (60 Teal &middot; 30 Bone &middot; 10 Ink)</span>
+                  <span class="me-ratio-bar" aria-hidden="true">
+                    <span class="me-seg-60 me-seg-teal"></span>
+                    <span class="me-seg-30 me-seg-bone"></span>
+                    <span class="me-seg-10 me-seg-ink"></span>
+                  </span>
+                </button>
+
+                <button type="button" class="me-mode-card me-mode-card-vellum" data-apply-mode="vellum">
+                  <span class="me-mode-kicker">MODE IV &middot; RESEARCH PAPERS &amp; DOCS</span>
+                  <span class="me-mode-title">Vellum Daylight (60 Bone &middot; 30 Teal &middot; 10 Ink)</span>
+                  <span class="me-ratio-bar" aria-hidden="true">
+                    <span class="me-seg-60 me-seg-vellum"></span>
+                    <span class="me-seg-30 me-seg-teal"></span>
+                    <span class="me-seg-10 me-seg-ink"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="me-system-panel">
+              <h3>WCAG 2.1 Accessibility Rules</h3>
+              <p class="me-panel-note">
+                Because <code>#2E6E86</code> sits at mid-luminance, follow these computed sRGB pairing rules across body copy and display titles:
+              </p>
+              <div id="wcagTableBody" class="me-wcag-list" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="me-system-panel">
+            <div class="me-type-tester-bar">
+              <div>
+                <span class="me-overline">LIVE TYPE TESTER</span>
+                <h3>Test Your Headlines in the Three-Voice Triad</h3>
+              </div>
+              <input id="liveTypeInput" class="me-type-input" type="text" value="Discipline in three tones: mineral teal, archival bone, and obsidian ink." aria-label="Custom headline text for three-voice specimen">
+            </div>
+
+            <div class="me-type-specimens-grid">
+              <div class="me-type-card me-type-card-sans">
+                <span class="me-type-card-kicker">01 &middot; GEIST BOLD (-0.032EM) &middot; ASSERTION</span>
+                <div id="specimenOutSans" class="me-specimen-out-sans">Discipline in three tones: mineral teal, archival bone, and obsidian ink.</div>
+                <span class="me-type-card-foot">Use for Bento Display Titles &amp; Structural Claims</span>
+              </div>
+
+              <div class="me-type-card me-type-card-serif">
+                <span class="me-type-card-kicker">02 &middot; NEWSREADER LIGHT ITALIC &middot; INFLECTION</span>
+                <div id="specimenOutSerif" class="me-specimen-out-serif">Discipline in three tones: mineral teal, archival bone, and obsidian ink.</div>
+                <span class="me-type-card-foot">Use for Poetic Pivots, Epigraphs &amp; Reveal Phrases</span>
+              </div>
+
+              <div class="me-type-card me-type-card-mono">
+                <span class="me-type-card-kicker">03 &middot; GEIST MONO (+0.04EM) &middot; TELEMETRY</span>
+                <div id="specimenOutMono" class="me-specimen-out-mono">N&deg; 14 &middot; DISCIPLINE IN THREE TONES: MINERAL TEAL, ARCHIVAL BONE, AND OBSIDIAN INK.</div>
+                <span class="me-type-card-foot">Use for Route Indices, CAD Specs &amp; Hex Tokens</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW III: PROCEDURAL RASTER & HALFTONE ASSET STUDIO -->
+        <div class="me-view-panel me-hidden" id="view-raster" role="tabpanel" aria-labelledby="navBtn-raster" hidden>
+          <div class="me-context-bar">
+            <div class="me-context-copy">
+              <span class="me-overline">PART III &middot; REAL-TIME HALFTONE, CAPSULE &amp; TRITONE ASSET GENERATOR</span>
+              <h2 class="me-display-h2" id="meRasterHeading">
+                Turn any CAD render or photo into <span class="me-inflection">Mineral Edition art.</span>
+              </h2>
+            </div>
+
+            <div class="me-studio-actions">
+              <label for="studioFileInput" class="me-action-ghost-btn">&uarr; Upload Image / CAD</label>
+              <input id="studioFileInput" type="file" accept="image/*" class="sr-only">
+              <button type="button" class="me-action-ghost-btn" id="btnCopyStudioSpec">Copy Studio Spec</button>
+              <button type="button" class="me-action-teal-btn" id="btnExportPng">&darr; Export Processed PNG</button>
+            </div>
+          </div>
+
+          <div class="me-studio-grid">
+            <div class="me-studio-controls">
+              <div>
+                <span class="me-control-group-label">1. Source Subject</span>
+                <div class="me-src-grid" role="group" aria-label="Choose source subject">
+                  <button type="button" class="me-studio-src-btn is-active" id="srcBtn-corset" aria-pressed="true">MZ-01 Kinematics</button>
+                  <button type="button" class="me-studio-src-btn" id="srcBtn-hands" aria-pressed="false">Zoe Hands</button>
+                  <button type="button" class="me-studio-src-btn" id="srcBtn-prisms" aria-pressed="false">Prisms</button>
+                  <button type="button" class="me-studio-src-btn" id="srcBtn-zoe" aria-pressed="false">Zoe Portrait</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="me-control-group-label">2. Raster Treatment</span>
+                <div class="me-modes-2x2" role="group" aria-label="Choose raster treatment">
+                  <button type="button" class="me-studio-mode-btn" id="studioMode-still" aria-pressed="false">
+                    <span class="me-studio-mode-title">THE STILL</span>
+                    <span class="me-studio-mode-sub">Smooth tritone map</span>
+                  </button>
+                  <button type="button" class="me-studio-mode-btn is-active" id="studioMode-dots" aria-pressed="true">
+                    <span class="me-studio-mode-title">BONE DOTS</span>
+                    <span class="me-studio-mode-sub">Circular matrix</span>
+                  </button>
+                  <button type="button" class="me-studio-mode-btn" id="studioMode-capsules" aria-pressed="false">
+                    <span class="me-studio-mode-title">CAPSULES</span>
+                    <span class="me-studio-mode-sub">Vertical pill scan</span>
+                  </button>
+                  <button type="button" class="me-studio-mode-btn" id="studioMode-static" aria-pressed="false">
+                    <span class="me-studio-mode-title">STATIC</span>
+                    <span class="me-studio-mode-sub">Organic stipple cell</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="me-sliders-stack">
+                <div>
+                  <div class="me-slider-head">
+                    <label for="sliderPitch">Cell Pitch (Grid Size)</label>
+                    <span id="valPitch">9 px</span>
+                  </div>
+                  <input id="sliderPitch" class="me-range-input" type="range" min="4" max="22" step="1" value="9">
+                </div>
+
+                <div>
+                  <div class="me-slider-head">
+                    <label for="sliderContrast">Chiaroscuro Contrast</label>
+                    <span id="valContrast">1.25x</span>
+                  </div>
+                  <input id="sliderContrast" class="me-range-input" type="range" min="0.70" max="2.10" step="0.05" value="1.25">
+                </div>
+
+                <div>
+                  <div class="me-slider-head">
+                    <label for="sliderMidpoint">Mineral Teal Midpoint</label>
+                    <span id="valMidpoint">0.48</span>
+                  </div>
+                  <input id="sliderMidpoint" class="me-range-input" type="range" min="0.20" max="0.80" step="0.02" value="0.48">
+                </div>
+
+                <div class="me-invert-row">
+                  <span>Invert Bone / Ink Polarity</span>
+                  <button type="button" class="me-invert-btn" id="btnInvertPolarity" aria-pressed="false">Off</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="me-studio-stage">
+              <div class="me-studio-stage-meta">
+                <span id="studioCanvasLabel">OUTPUT &middot; 960 x 600 PX &middot; BONE DOTS &middot; PITCH 9PX</span>
+                <span>INK #0E1012 &middot; TEAL #2E6E86 &middot; BONE #E9E3D3</span>
+              </div>
+              <div class="me-studio-canvas-frame">
+                <canvas id="studioMainCanvas" width="960" height="600" class="me-studio-canvas" aria-label="Processed 960 by 600 Mineral Edition output canvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW IV: ZERO-CDN DROP-IN PRODUCTION CODE -->
+        <div class="me-view-panel me-hidden" id="view-export" role="tabpanel" aria-labelledby="navBtn-export" hidden>
+          <div class="me-context-bar">
+            <div class="me-context-copy">
+              <span class="me-overline">PART IV &middot; DROP-IN PRODUCTION CODE FOR NUCLIDE-RESEARCH.COM</span>
+              <h2 class="me-display-h2" id="meExportHeading">
+                Drop straight into <span class="me-inflection">static routes or single-file portals.</span>
+              </h2>
+            </div>
+            <button type="button" class="me-action-teal-btn" id="btnCopyCodeTop">Copy Active Code File</button>
+          </div>
+
+          <div class="me-code-tabs" role="tablist" aria-label="Choose drop-in code snippet">
+            <button type="button" class="me-code-tab is-active" id="codeTab-tokens" role="tab" aria-selected="true">1 &middot; mineral-tokens.css</button>
+            <button type="button" class="me-code-tab" id="codeTab-bento" role="tab" aria-selected="false">2 &middot; MineralBentoSection.html</button>
+            <button type="button" class="me-code-tab" id="codeTab-shader" role="tab" aria-selected="false">3 &middot; mineralHalftoneCanvas.js</button>
+          </div>
+
+          <div class="me-code-well">
+            <div class="me-code-well-bar">
+              <span id="codeFilenameLabel">mineral-tokens.css</span>
+              <button type="button" class="me-code-copy-inline" id="btnCopyCodeInline">Copy Snippet</button>
+            </div>
+            <pre id="codeBlockDisplay" class="me-code-pre"></pre>
+          </div>
+        </div>
+
+        <!-- Clipboard / Action Toast Banner -->
+        <div id="toastBanner" class="me-toast" role="status" aria-live="polite" hidden>
+          <span class="me-toast-dot" aria-hidden="true"></span>
+          <span id="toastText">Copied CSS tokens to clipboard</span>
         </div>
       </div>
     </section>
@@ -889,5 +1424,6 @@
   <script src="./split-system.js?v=zoe61" defer></script>
   <script src="./app.js?v=zoe61" defer></script>
   <script src="./zoe-toys.js?v=zoe61" defer></script>
+  <script src="./mineral-edition.js?v=zoe61" defer></script>
 </body>
 </html>
