@@ -1,2 +1,7 @@
 .firebase/
 .migration_backup/
+.env
+*.key
+*.pem
+credentials.json
+secrets.yaml

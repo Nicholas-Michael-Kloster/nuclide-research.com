@@ -17,9 +17,9 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
-EXCLUDED_DIRS = {".git", "tests", "node_modules", "__pycache__"}
+EXCLUDED_DIRS = {".git", ".firebase", ".migration_backup", "tests", "node_modules", "__pycache__"}
 EXCLUDED_FILES = {"integrity.json", "SHA256SUMS.site"}
-TEXT_AUDIT_EXTS = {".html", ".css", ".js", ".mjs", ".json", ".svg", ".xml", ".py", ".md", ".txt"}
+TEXT_AUDIT_EXTS = {".html", ".css", ".js", ".mjs", ".json", ".svg", ".xml", ".py", ".md", ".txt", ".sh", ".yml", ".yaml"}
 
 
 class HtmlPolicyInspector(html.parser.HTMLParser):

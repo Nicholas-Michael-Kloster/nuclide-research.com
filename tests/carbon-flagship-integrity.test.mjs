@@ -111,7 +111,7 @@ function collectHtmlPages() {
     pages.push("index.html");
   }
   for (const entry of fs.readdirSync(REPO_ROOT, { withFileTypes: true })) {
-    if (entry.isDirectory() && entry.name !== ".git" && entry.name !== "tests" && entry.name !== "node_modules") {
+    if (entry.isDirectory() && !entry.name.startsWith(".") && entry.name !== "tests" && entry.name !== "node_modules") {
       const rel = path.join(entry.name, "index.html").replace(/\\/g, "/");
       if (fs.existsSync(path.join(REPO_ROOT, rel))) {
         pages.push(rel);
@@ -123,7 +123,7 @@ function collectHtmlPages() {
 
 function walkAllRepoPaths(dir, filesOut = [], dirsOut = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "tests" || entry.name === "node_modules" || entry.name === "__pycache__") {
+    if (entry.name === ".git" || entry.name === ".firebase" || entry.name === ".migration_backup" || entry.name === "tests" || entry.name === "node_modules" || entry.name === "__pycache__") {
       continue;
     }
     const full = path.join(dir, entry.name);
@@ -139,7 +139,7 @@ function walkAllRepoPaths(dir, filesOut = [], dirsOut = []) {
 
 function walkRepoSourceFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "tests" || entry.name === "node_modules" || entry.name === "__pycache__") {
+    if (entry.name === ".git" || entry.name === ".firebase" || entry.name === ".migration_backup" || entry.name === "tests" || entry.name === "node_modules" || entry.name === "__pycache__") {
       continue;
     }
     const full = path.join(dir, entry.name);

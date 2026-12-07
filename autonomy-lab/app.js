@@ -1347,7 +1347,7 @@
       return;
     }
     try {
-      const resp = await fetch("./data.json", { cache: "no-store" });
+      const resp = await fetch("../autonomy-lab/data.json", { cache: "no-store" });
       if (!resp.ok) {
         throw new Error("HTTP " + resp.status);
       }

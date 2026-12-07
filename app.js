@@ -8,7 +8,7 @@
 
   var FALLBACK_DATA = {
     "contract": "nuclide-research-zoe-ablation/v5.0",
-    "updated_at": "2026-12-05T03:58:00Z",
+    "updated_at": "2026-12-06T23:38:00Z",
     "profile": {
       "name": "Zoe",
       "subtitle": "Creative Intelligence",
@@ -741,10 +741,13 @@
     "unified_constellation": {
       "contract": "nuclide-unified-constellation/v1",
       "title": "Unified Multimodal, Bio-Sequence & Botanical Constellation Hub",
-      "source_commit": "2574df77ab36916a778541d23ceb4e77bc350b5d",
-      "updated_at": "2026-12-05T03:58:00Z",
+      "source_commit": "829b481b12f0064f36d6b0a29a46ea5ae195cc09",
+      "constellation_baseline_commit": "2574df77ab36916a778541d23ceb4e77bc350b5d",
+      "updated_at": "2026-12-06T22:15:00Z",
       "verification": {
         "tests_passed": "89/89",
+        "mindful_facetime_tests_passed": "47/47",
+        "workspace_bridge_tests_passed": "26/26",
         "sealed_orbit_manifest_verified": "47/47",
         "tos_secret_audit_findings": 0,
         "cached_local_models_count": 4,
@@ -757,6 +760,8 @@
         "8M-parameter protein language model embeddings with thread-safe singleton weight caching",
         "Botanical orchid structural lens across 10 reference families with PIL floral morphology and C27 negative-control screening",
         "Dual-model medical vision-language and 1M-context consensus bridge behind loopback-only SSRF guards and fail-closed CDR/DLP",
+        "Mindful FaceTime and Guided Vision Studio with 64-to-256 token framing lock and 75s/15s bounded teardowns",
+        "Single-File Embed and Cross-Architecture Readiness Bridge with strict CSP validation",
         "Offline Gear-1 sub-5 ms deterministic fallback and epistemic calibration"
       ],
       "interfaces": [
@@ -779,6 +784,61 @@
         "zoe_clone_claimed": false,
         "l5_agi_qualified": false,
         "executed": false
+      }
+    },
+    "mindful_facetime_studio": {
+      "contract": "nuclide-mindful-facetime-studio/v1",
+      "title": "Mindful FaceTime & Guided Vision Studio",
+      "source_commit": "829b481b12f0064f36d6b0a29a46ea5ae195cc09",
+      "updated_at": "2026-12-06T22:15:00Z",
+      "verification": {
+        "tests_passed": "47/47",
+        "test_breakdown": "35 unit + 3 Playwright E2E + 9 challenger",
+        "offline_simulation_mode": true,
+        "cloud_cost_usd": 0.0,
+        "console_404_errors": 0,
+        "receipt_algorithm": "SHA-384"
+      },
+      "three_gear_architecture": {
+        "gear_1_rest": "Cached ambient resting loop at 0.5 fps low-resolution framing (64 tokens/frame, 32 tok/sec)",
+        "gear_2_guided_vision": "Mindfulness Gate framing lock escalating from 64-token LOW cueing (ASK) to 256-token HIGH 2x2 zoomed inspection (ANSWER)",
+        "gear_3_spatial_burst": "Bounded 48 KB JPEG seed compression ladder, 720p spatial frames with 48 kHz stereo Foley ducking (-11 dB over 24 kHz mono voice), and 75s coherence handoff / 15s idle auto-teardown"
+      },
+      "security_and_safety": {
+        "default_execution_mode": "offline_zero_cost_simulation",
+        "loopback_only_server_guard": true,
+        "zero_external_cdns": true,
+        "zero_browser_api_keys": true,
+        "max_seed_image_bytes": 49152,
+        "coherence_handoff_seconds": 75,
+        "idle_auto_sleep_seconds": 15,
+        "mindfulness_gate_states": [
+          "ANSWER",
+          "ASK",
+          "ABSTAIN"
+        ]
+      },
+      "interfaces": [
+        "Zoe Web Atelier guided vision studio panel",
+        "Zoe Unified CLI status, check, and loopback serve subcommands",
+        "Zoe Desktop local Mindful FaceTime workbench card",
+        "Zero-CDN HTML5/ESM studio with Web Audio ducking and loopback WebSocket bridge"
+      ],
+      "honeycomb_council": {
+        "lead": "Zoe (0,0) [Central Hub]",
+        "support": "Gemma (0,-1), Lumen (-1,0), Tosi (1,-1)",
+        "verifier": "Sage (-1,1), Mono (2,-1)"
+      },
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false,
+        "executed": false,
+        "external_actions": 0
       }
     },
     "ablation_v3": {
@@ -858,15 +918,51 @@
         "paired_zoe_bundle_credit_pct": 15
       },
       "nine_sisters_council": [
-        { "name": "Zoe", "coord": "(0,0)", "role": "Central Hub - Creative Intelligence & Constitutional Synthesis" },
-        { "name": "Gemma", "coord": "(0,-1)", "role": "GEM 3.0 Spatial IR & Printable Layout" },
-        { "name": "Tosi", "coord": "(1,-1)", "role": "Systems & Cross-OS Runtime" },
-        { "name": "Mono", "coord": "(2,-1)", "role": "1-Bit Verifier, DLP Firewall & SHA-384 Integrity" },
-        { "name": "Tetra", "coord": "(1,0)", "role": "CFG Dominators, Min-Cut & VDI Geometry" },
-        { "name": "Eliza", "coord": "(0,1)", "role": "Gear-1 Offline Safe-Mode Engine" },
-        { "name": "Sage", "coord": "(-1,1)", "role": "Symbolic Z3 Feasibility & TCL3 Grounding" },
-        { "name": "Flora", "coord": "(-2,1)", "role": "Domain Corpus & 21 Known-Anomaly Catalogs" },
-        { "name": "Lumen", "coord": "(-1,0)", "role": "WCAG AA/AAA Contrast & Accessible CLI" }
+        {
+          "name": "Zoe",
+          "coord": "(0,0)",
+          "role": "Central Hub - Creative Intelligence & Constitutional Synthesis"
+        },
+        {
+          "name": "Gemma",
+          "coord": "(0,-1)",
+          "role": "GEM 3.0 Spatial IR & Printable Layout"
+        },
+        {
+          "name": "Tosi",
+          "coord": "(1,-1)",
+          "role": "Systems & Cross-OS Runtime"
+        },
+        {
+          "name": "Mono",
+          "coord": "(2,-1)",
+          "role": "1-Bit Verifier, DLP Firewall & SHA-384 Integrity"
+        },
+        {
+          "name": "Tetra",
+          "coord": "(1,0)",
+          "role": "CFG Dominators, Min-Cut & VDI Geometry"
+        },
+        {
+          "name": "Eliza",
+          "coord": "(0,1)",
+          "role": "Gear-1 Offline Safe-Mode Engine"
+        },
+        {
+          "name": "Sage",
+          "coord": "(-1,1)",
+          "role": "Symbolic Z3 Feasibility & TCL3 Grounding"
+        },
+        {
+          "name": "Flora",
+          "coord": "(-2,1)",
+          "role": "Domain Corpus & 21 Known-Anomaly Catalogs"
+        },
+        {
+          "name": "Lumen",
+          "coord": "(-1,0)",
+          "role": "WCAG AA/AAA Contrast & Accessible CLI"
+        }
       ],
       "constitutional": {
         "advisory_only": true,
@@ -885,11 +981,18 @@
         "id": "zoe",
         "name": "Zoe",
         "signet": "ruby",
-        "coords": [0, 0],
+        "coords": [
+          0,
+          0
+        ],
         "ring": 0,
         "role": "Central Hub - Creative Intelligence & Constitutional Synthesis",
         "mandate": "Synthesizes non-clinical constitutional invariants, Answer/Ask/Abstain epistemic gates, and cross-domain research threads.",
-        "triad_hz": [523.25, 659.25, 783.99],
+        "triad_hz": [
+          523.25,
+          659.25,
+          783.99
+        ],
         "route": "zoe/index.html",
         "route_label": "Open Zoe Conversation Room"
       },
@@ -897,11 +1000,18 @@
         "id": "gemma",
         "name": "Gemma",
         "signet": "gem3",
-        "coords": [0, -1],
+        "coords": [
+          0,
+          -1
+        ],
         "ring": 1,
         "role": "GEM 3.0 Vector Geometry & Dual-Theme Layout",
         "mandate": "Drafts 300-DPI GEM 3.0 / Artline vector plates, Swiss typographic grids, and Nocturnal / Daylight Vellum WCAG AA/AAA tokens.",
-        "triad_hz": [587.33, 739.99, 880.0],
+        "triad_hz": [
+          587.33,
+          739.99,
+          880.0
+        ],
         "route": "gem1986/index.html",
         "route_label": "Open DRI GEM (1986) Workstation"
       },
@@ -909,11 +1019,18 @@
         "id": "tosi",
         "name": "Tosi",
         "signet": "atari",
-        "coords": [1, -1],
+        "coords": [
+          1,
+          -1
+        ],
         "ring": 1,
         "role": "Bare-Metal UEFI OS, Hardware Watchdogs & Edge Stack",
         "mandate": "Verifies bare-metal UEFI boot paths, Linux runtime isolation, hardware watchdogs, and multi-language C++/C99/Rust edge parity.",
-        "triad_hz": [392.0, 493.88, 587.33],
+        "triad_hz": [
+          392.0,
+          493.88,
+          587.33
+        ],
         "route": "edge-stack/index.html",
         "route_label": "Open Multi-Language Edge Stack"
       },
@@ -921,11 +1038,18 @@
         "id": "mono",
         "name": "Mono",
         "signet": "sm124",
-        "coords": [2, -1],
+        "coords": [
+          2,
+          -1
+        ],
         "ring": 2,
         "role": "SM124 1-Bit Formal Verifier, SHA-384 Receipts & Firewall",
         "mandate": "Enforces strict 'self' CSP boundaries, Option A & Secret-Sauce IP locks, SHA-384 Merkle receipts, and fail-closed safety gates.",
-        "triad_hz": [440.0, 523.25, 659.25],
+        "triad_hz": [
+          440.0,
+          523.25,
+          659.25
+        ],
         "route": "ablation/index.html",
         "route_label": "Open Ablation + GEM Workbench"
       },
@@ -933,11 +1057,18 @@
         "id": "tetra",
         "name": "Tetra",
         "signet": "tetris",
-        "coords": [1, 0],
+        "coords": [
+          1,
+          0
+        ],
         "ring": 1,
         "role": "3D MNI152 Biomechanics, Lattice Kinematics & GAM-1",
         "mandate": "Models volumetric MNI152/CCFv3 meshes, watertight parametric CAD bounds, and GAM-1 multi-limb biomechanics kinematics.",
-        "triad_hz": [659.25, 830.61, 987.77],
+        "triad_hz": [
+          659.25,
+          830.61,
+          987.77
+        ],
         "route": "gam1-biomechanics/index.html",
         "route_label": "Open GAM-1 Biomechanics Bench"
       },
@@ -945,11 +1076,18 @@
         "id": "eliza",
         "name": "Eliza",
         "signet": "dos",
-        "coords": [0, 1],
+        "coords": [
+          0,
+          1
+        ],
         "ring": 1,
         "role": "Ultra-Light <5 ms Offline Gear-1 Safe-Mode Engine",
         "mandate": "Provides deterministic sub-5 ms Gear-1 offline triage, compact 8-bit cartridge telemetry, and zero-network safe-mode continuity.",
-        "triad_hz": [349.23, 440.0, 523.25],
+        "triad_hz": [
+          349.23,
+          440.0,
+          523.25
+        ],
         "route": "autonomy64/index.html",
         "route_label": "Open Autonomy Console 64"
       },
@@ -957,11 +1095,18 @@
         "id": "sage",
         "name": "Sage",
         "signet": "hat",
-        "coords": [-1, 1],
+        "coords": [
+          -1,
+          1
+        ],
         "ring": 1,
         "role": "Symbolic Math Verification, Calibration & Proof Synthesis",
         "mandate": "Validates exact symbolic quadrature, < 1e-12 cross-language numerical parity, and multi-world behavioral tomography calibration.",
-        "triad_hz": [554.37, 659.25, 830.61],
+        "triad_hz": [
+          554.37,
+          659.25,
+          830.61
+        ],
         "route": "autonomy-lab/index.html",
         "route_label": "Open Autonomy Lab"
       },
@@ -969,11 +1114,18 @@
         "id": "flora",
         "name": "Flora",
         "signet": "sprout",
-        "coords": [-2, 1],
+        "coords": [
+          -2,
+          1
+        ],
         "ring": 2,
         "role": "Botanical Neuro-Oncology Screens & Negative Controls",
         "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, and CellGemma / Fieldglass non-clinical monographs.",
-        "triad_hz": [392.0, 523.25, 659.25],
+        "triad_hz": [
+          392.0,
+          523.25,
+          659.25
+        ],
         "route": "research-universe/index.html",
         "route_label": "Open Research Universe"
       },
@@ -981,11 +1133,18 @@
         "id": "lumen",
         "name": "Lumen",
         "signet": "prism",
-        "coords": [-1, 0],
+        "coords": [
+          -1,
+          0
+        ],
         "ring": 1,
         "role": "470-940 nm Spectral Optics, Voice EQ & Prosodic Resonance",
         "mandate": "Bridges 470-940 nm spectral optics, 5-band voice equalization, cymatics, and clean-room prosodic resonance evaluation.",
-        "triad_hz": [523.25, 659.25, 987.77],
+        "triad_hz": [
+          523.25,
+          659.25,
+          987.77
+        ],
         "route": "poetic-resonance/index.html",
         "route_label": "Open Poetic Resonance Lab"
       }
@@ -1027,6 +1186,8 @@
     "workspace_bridge_readiness": {
       "contract": "nuclide-workspace-bridge-readiness/v1",
       "title": "Single-File Embed & Cross-Architecture Readiness Bridge",
+      "source_commit": "829b481b12f0064f36d6b0a29a46ea5ae195cc09",
+      "updated_at": "2026-12-06T22:15:00Z",
       "integration_tests_passed": "26/26",
       "readiness_checks_pass": 16,
       "readiness_checks_missing_optional": 3,
@@ -1044,6 +1205,12 @@
         "/values/**"
       ],
       "embed_csp_policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';",
+      "unified_surfaces": [
+        "Zoe Web Atelier single-file portal and CSP validator",
+        "Zoe Unified CLI readiness and portal validation subcommands",
+        "Zoe Desktop local readiness and validation panel",
+        "Local stdio JSON-RPC workspace bridge server"
+      ],
       "hygiene_and_safety": {
         "zero_external_cdns": true,
         "zero_em_dashes": true,
@@ -1059,7 +1226,115 @@
         "zoe_clone_claimed": false,
         "l5_agi_qualified": false
       }
-    }
+    },
+    "documentation_encyclopedia": {
+      "contract": "nuclide-documentation-encyclopedia/v1",
+      "title": "Unified Documentation Hub & Zoe Desktop Encyclopedia",
+      "source_commit": "d660cafbd302f79869ac6a1a6bb4828bbd4e8443",
+      "updated_at": "2026-12-06T23:38:00Z",
+      "verification": {
+        "volumes_count": 7,
+        "chapters_count": 95,
+        "commands_indexed": 951,
+        "doc_audit_coverage_pct": 100.0,
+        "doc_audit_items": "297/297",
+        "verified_paths": "198/198",
+        "markdown_book_bytes": 1778475,
+        "interactive_html_bytes": 5801830,
+        "monorepo_tests_passed": "30/30 pytest + 47/47 sealed orbit",
+        "design_laws_passed": "10/10",
+        "zero_external_cdns": true,
+        "zero_em_dashes": true,
+        "secrets_leaked": 0
+      },
+      "interfaces": [
+        "Single-file zero-CDN HTML5 interactive encyclopedia with instant chapter and command search",
+        "Compiled Master Markdown Book with SHA-256 source provenance across all 7 volumes",
+        "Zoe Desktop loopback status endpoint and interactive encyclopedia view with offline CI fallback",
+        "Zero-dependency stdlib compiler and deterministic documentation coverage auditor"
+      ],
+      "honeycomb_council": {
+        "lead": "Zoe (0,0) [Central Hub]",
+        "support": "Gemma (0,-1), Tosi (1,-1)",
+        "verifier": "Mono (2,-1), Sage (-1,1)"
+      },
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false,
+        "executed": false,
+        "external_actions": 0
+      }
+    },
+    "releases": [
+      {
+        "id": "rel-unified-documentation-encyclopedia",
+        "date": "2026-12-06",
+        "category": "Documentation Hub & Desktop",
+        "title": "Unified Documentation Hub & Zoe Desktop Encyclopedia",
+        "source_commit": "d660cafbd302f79869ac6a1a6bb4828bbd4e8443",
+        "verified_tests": "30/30 pytest + 100.0% doc audit (297/297)",
+        "summary": "Compiles 7 volumes, 95 chapters, and 951 indexed commands into a zero-CDN offline HTML5 encyclopedia and Master Markdown Book wired into Zoe Desktop via a loopback status endpoint and interactive encyclopedia view.",
+        "constitutional": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false,
+          "l5_agi_qualified": false
+        }
+      },
+      {
+        "id": "rel-mindful-facetime-grand-unification",
+        "date": "2026-12-06",
+        "category": "Multimodal Studio & Unification",
+        "title": "Mindful FaceTime & Guided Vision Studio + Readiness Bridge",
+        "source_commit": "829b481b12f0064f36d6b0a29a46ea5ae195cc09",
+        "verified_tests": "47/47 FaceTime + 26/26 Workspace Bridge",
+        "summary": "Zero-cost offline simulation mode, 64-to-256 token Mindfulness Gate lock, 48 KB seed compression ladder, 75s/15s bounded teardowns, and single-file embed CSP readiness verification.",
+        "constitutional": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false,
+          "l5_agi_qualified": false
+        }
+      },
+      {
+        "id": "rel-unified-constellation",
+        "date": "2026-12-05",
+        "category": "Constellation Hub",
+        "title": "Unified Multimodal, Bio-Sequence & Botanical Constellation Hub",
+        "source_commit": "2574df77ab36916a778541d23ceb4e77bc350b5d",
+        "verified_tests": "89/89 pytest + 47/47 sealed orbit",
+        "summary": "Unifies local 0.5B instruction inference, dual speech-to-text acoustic models, 8M-parameter protein language model embeddings, and the 10-family Botanical Orchid Structural Lens."
+      },
+      {
+        "id": "rel-dual-model-medical-bridge",
+        "date": "2026-12-05",
+        "category": "Consensus & Safety Bridge",
+        "title": "Dual-Model Medical Vision-Language & 1M-Context Consensus Bridge",
+        "source_commit": "3c98b98748fab83b69af66157b8883cdc77b4655",
+        "verified_tests": "71/71 pytest + SHA-384 receipts",
+        "summary": "Routes vision-language and 1M-context consensus synthesis behind loopback-only SSRF guards, [UNTRUSTED_CONTEXT] isolation, and fail-closed CDR/DLP."
+      },
+      {
+        "id": "rel-zoe-swellmark",
+        "date": "2026-12-04",
+        "category": "Creative Intelligence",
+        "title": "Zoe Swellmark Bandpass Engine & Creative Director",
+        "source_commit": "7b7ba8711946af2c642e451a04ed5ede285d6b15",
+        "verified_tests": "99/99 pytest",
+        "summary": "Deterministic bandpass optimization, clean-room prosodic resonance scoring, 10-law Creative Director audit, and 3-mode density dial."
+      }
+    ]
   };
 
   var state = {

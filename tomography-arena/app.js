@@ -1938,7 +1938,7 @@
       if (badge) badge.textContent = "Offline file:// Parity";
     } else {
       try {
-        const resp = await fetch("./data.json", { cache: "no-store" });
+        const resp = await fetch("../tomography-arena/data.json", { cache: "no-store" });
         if (resp.ok) {
           payload = await resp.json();
           if (badge) badge.textContent = "Live ./data.json";

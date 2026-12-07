@@ -759,7 +759,7 @@
       }
       return;
     }
-    fetch("./slides-manifest.json")
+    fetch("../slides/slides-manifest.json")
       .then(function (resp) {
         if (!resp.ok) {
           throw new Error("HTTP " + resp.status);

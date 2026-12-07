@@ -491,40 +491,89 @@ test("all 21 HTML routes, JSON manifests, and consumer pages remain secret-sauce
   assert.equal(hits.length, 0, `Secret-sauce or jargon violations found:\n${hits.join("\n")}`);
 });
 
-test("firebase.json (when present on hosting branch) preserves 'self' framing on /buy/**, /values/**, ** and allows Workspace framing on /unified-architecture/**, /research-universe/**, /aza-studio-v3/**, /ablation-v3/**", () => {
+test("firebase.json (when present on hosting branch) places wildcard Google Sites CSP FIRST and isolates /buy, /buy/**, /checkout, /checkout/**, /values, /values/** AFTER ** with SAMEORIGIN", () => {
   const fbPath = path.join(REPO_ROOT, "firebase.json");
   if (!fs.existsSync(fbPath)) {
     return;
   }
   const fb = JSON.parse(fs.readFileSync(fbPath, "utf8"));
-  const headers = (fb.hosting && fb.hosting.headers) || [];
-  const bySource = new Map(headers.map((h) => [h.source, h.headers || []]));
+  assert.ok(fb.hosting, "firebase.json must define hosting");
+  assert.equal(fb.hosting.public, ".", "firebase.json hosting.public must be '.'");
+  assert.equal(fb.hosting.cleanUrls, true, "firebase.json hosting.cleanUrls must be true");
+  assert.equal(fb.hosting.trailingSlash, false, "firebase.json hosting.trailingSlash must be false");
 
-  function getCsp(src) {
+  const ignoreSet = new Set(fb.hosting.ignore || []);
+  for (const reqIgnore of [
+    "firebase.json",
+    "**/.*",
+    "**/node_modules/**",
+    ".migration_backup/**",
+    "tests/**",
+    "reseal.py",
+    "migrate_to_google_hosting.sh",
+    "CNAME"
+  ]) {
+    assert.ok(ignoreSet.has(reqIgnore), `firebase.json hosting.ignore must include ${reqIgnore}`);
+  }
+
+  const headers = fb.hosting.headers || [];
+  const idxBySource = new Map();
+  const bySource = new Map();
+  headers.forEach((entry, idx) => {
+    idxBySource.set(entry.source, idx);
+    bySource.set(entry.source, entry.headers || []);
+  });
+
+  function getHeader(src, key) {
     const list = bySource.get(src) || [];
-    const found = list.find((item) => item.key === "Content-Security-Policy");
+    const found = list.find((item) => item.key === key);
     return found ? String(found.value || "") : "";
   }
 
-  for (const lockedSrc of ["**", "/buy/**", "/values/**"]) {
-    const csp = getCsp(lockedSrc);
+  const corsRule = headers.find((entry) => String(entry.source || "").includes("stl"));
+  assert.ok(corsRule, "firebase.json must include binary/CAD CORS header rule");
+  assert.equal(
+    getHeader(corsRule.source, "Access-Control-Allow-Origin"),
+    "*",
+    "Binary/CAD header rule must set Access-Control-Allow-Origin: *"
+  );
+
+  assert.ok(idxBySource.has("**"), "firebase.json must define wildcard '**' header rule");
+  const wildcardIdx = idxBySource.get("**");
+  const wildcardCsp = getHeader("**", "Content-Security-Policy");
+  assert.ok(wildcardCsp.includes("connect-src 'self'"), "** CSP must preserve connect-src 'self'");
+  assert.ok(
+    wildcardCsp.includes("frame-ancestors 'self' https://sites.google.com https://*.google.com;"),
+    "** CSP must allow Google Sites frame-ancestors"
+  );
+  assert.equal(getHeader("**", "X-Content-Type-Options"), "nosniff", "** must set X-Content-Type-Options: nosniff");
+  assert.equal(
+    getHeader("**", "Referrer-Policy"),
+    "strict-origin-when-cross-origin",
+    "** must set Referrer-Policy: strict-origin-when-cross-origin"
+  );
+
+  for (const lockedSrc of ["/buy", "/buy/**", "/checkout", "/checkout/**", "/values", "/values/**"]) {
+    assert.ok(idxBySource.has(lockedSrc), `firebase.json must define isolated header rule for ${lockedSrc}`);
+    assert.ok(
+      idxBySource.get(lockedSrc) > wildcardIdx,
+      `${lockedSrc} rule must appear AFTER '**' so it overrides wildcard framing`
+    );
+    const csp = getHeader(lockedSrc, "Content-Security-Policy");
     assert.ok(csp.includes("connect-src 'self'"), `${lockedSrc} CSP must preserve connect-src 'self'`);
     assert.ok(csp.includes("frame-ancestors 'self';"), `${lockedSrc} CSP must stay locked to frame-ancestors 'self';`);
-  }
-
-  for (const embedSrc of ["/unified-architecture/**", "/research-universe/**", "/aza-studio-v3/**", "/ablation-v3/**"]) {
-    const embedCsp = getCsp(embedSrc);
-    assert.ok(embedCsp.includes("connect-src 'self'"), `${embedSrc} CSP must preserve connect-src 'self'`);
-    assert.ok(
-      embedCsp.includes("frame-ancestors 'self' https://sites.google.com https://*.google.com;"),
-      `${embedSrc} CSP must include Google Sites frame-ancestors`
+    assert.equal(
+      csp.includes("sites.google.com") || csp.includes("*.google.com"),
+      false,
+      `${lockedSrc} CSP must strictly exclude Google Sites origins`
     );
+    assert.equal(getHeader(lockedSrc, "X-Frame-Options"), "SAMEORIGIN", `${lockedSrc} must set X-Frame-Options: SAMEORIGIN`);
   }
 });
 
 test("all public .html, .js, .css, .json files contain 0 standalone CRI and 0 Creative Renaissance Intelligence occurrences", () => {
   const targetExts = new Set([".html", ".js", ".css", ".json"]);
-  const skipDirs = new Set([".git", "tests", "node_modules", "__pycache__"]);
+  const skipDirs = new Set([".git", ".firebase", ".migration_backup", "tests", "node_modules", "__pycache__"]);
   const hits = [];
 
   function walkPublic(dir) {

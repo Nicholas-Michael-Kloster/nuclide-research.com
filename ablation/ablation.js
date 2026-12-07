@@ -554,7 +554,7 @@
       href = href.slice(2);
     }
     if (href.indexOf("ablation/index.html") === 0) {
-      return "./" + href.slice("ablation/".length);
+      return "../" + href;
     }
     if (
       href.charAt(0) !== "#" &&
