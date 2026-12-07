@@ -1,6 +1,6 @@
 {
   "contract": "nuclide-research-zoe-ablation/v5.0",
-  "updated_at": "2026-12-07T10:35:00Z",
+  "updated_at": "2026-12-07T22:24:00Z",
   "profile": {
     "name": "Zoe",
     "subtitle": "Creative Intelligence",
@@ -1273,6 +1273,21 @@
     }
   },
   "releases": [
+    {
+      "id": "rel-zoe-word-compass-studio",
+      "date": "2026-12-07",
+      "category": "Creative Intelligence & Lexical Telemetry",
+      "title": "Zoe Word Compass: Universal Word Uniqueness, First-Draft Flow & Finite-Sample Voice Instrument",
+      "source_commit": "ad6e729",
+      "verified_tests": "5/5 SymPy & unit tests + 28/28 strict-CSP HTML routes + 27/27 Node regression suites",
+      "summary": "Live browser-local Word Compass inside Poetic Resonance Studio featuring four-axis lexical uniqueness scoring, 3-Word Spark prompts, 60-second No-Backspace First-Draft Flow timer, interactive Spark and Echo word map, finite-sample confidence gating, and tactile 2x4 Unicode Braille voice crests.",
+      "links": [
+        {
+          "label": "Open Word Compass Studio",
+          "href": "./poetic-resonance/index.html#wordCompassSection"
+        }
+      ]
+    },
     {
       "id": "rel-sovereign-20cycle-elevation",
       "date": "2026-12-07",

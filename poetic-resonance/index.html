@@ -18,6 +18,7 @@
   <script defer src="../split-system.js?v=zoe63"></script>
   <script defer src="./presets.js?v=zoe63"></script>
   <script defer src="./app.js?v=zoe63"></script>
+  <script defer src="./word-compass.js?v=zoe63"></script>
 </head>
 <body class="zs-page-body pr-body" data-theme="nocturnal" data-aura="aqua">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -235,6 +236,87 @@
           </div>
         </section>
       </div>
+
+      <section class="card wc-section" id="wordCompassSection" aria-labelledby="wordCompassHeading">
+        <div class="row-wrap section-bar">
+          <h2 id="wordCompassHeading" class="section-title">Word Compass: Universal Word Uniqueness &amp; First-Draft Voice Instrument</h2>
+          <span id="wcGatePill" class="pill pill-emerald">ANSWER_CONFIDENT_VOICE</span>
+        </div>
+        <p class="editorial-note footer-text">
+          Paste or write any words - a journal note, song lyrics, story, or unedited first draft - to measure lexical freshness, concrete creative turns, opening-to-landing movement, and tactile Braille voice geometry with zero network calls.
+        </p>
+
+        <div class="wc-grid">
+          <div class="col-stack">
+            <div class="row-wrap control-bar">
+              <button type="button" class="btn" data-wc-preset="diner">Sample: Midnight Diner</button>
+              <button type="button" class="btn" data-wc-preset="porch">Sample: Porch Fireflies</button>
+              <button type="button" class="btn" data-wc-preset="autopilot">Sample: Autopilot Note</button>
+              <button type="button" class="btn" data-wc-preset="clear">Clear</button>
+            </div>
+
+            <label for="wcInput" class="section-subtitle">Your Collected Words</label>
+            <textarea id="wcInput" rows="6" class="text-ctrl" placeholder="Type or paste any words here..."></textarea>
+
+            <div class="row-wrap control-bar">
+              <button id="wcBtnDice" type="button" class="btn btn-accent">Roll 3-Word Spark</button>
+              <button id="wcBtnFlow" type="button" class="btn btn-emerald" aria-pressed="false">Start 60s No-Backspace Flow</button>
+              <span id="wcFlowStatus" class="muted-note">Write forward without editing to capture natural voice.</span>
+            </div>
+
+            <div id="wcSparkBanner" class="wc-coach-card" hidden>
+              <h3 id="wcSparkTitle" class="wc-coach-title">Spark Prompt</h3>
+              <p id="wcSparkBody" class="wc-coach-body"></p>
+            </div>
+
+            <div id="wcTokenCloud" class="wc-token-cloud" aria-label="Annotated word map"></div>
+          </div>
+
+          <div class="col-stack">
+            <div class="wc-hero">
+              <svg class="wc-compass-svg" viewBox="0 0 124 124" role="img" aria-label="Four-axis voice compass rose">
+                <circle class="wc-compass-bg" cx="62" cy="62" r="54"></circle>
+                <circle class="wc-compass-ring" cx="62" cy="62" r="38"></circle>
+                <line class="wc-compass-axis" x1="62" y1="10" x2="62" y2="114"></line>
+                <line class="wc-compass-axis" x1="10" y1="62" x2="114" y2="62"></line>
+                <polygon id="wcCompassPoly" class="wc-compass-poly" points="62,22 98,62 62,98 26,62"></polygon>
+                <circle class="wc-compass-dot" cx="62" cy="62" r="4.5"></circle>
+              </svg>
+              <div>
+                <div class="kpi-label">Word Uniqueness Score</div>
+                <div id="wcScoreVal" class="kpi-val val-amber">0/100</div>
+                <p id="wcVerdict" class="editorial-note footer-text">Vivid &amp; Distinct Voice</p>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-cell">
+                <div class="kpi-label">Word Freshness</div>
+                <div id="wcFreshVal" class="kpi-val val-emerald">0/100</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Creative Sparks</div>
+                <div id="wcSparkVal" class="kpi-val val-amber">0/100</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Story Landing</div>
+                <div id="wcArcVal" class="kpi-val val-blue">0/100</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Sound &amp; Rhythm</div>
+                <div id="wcVoiceVal" class="kpi-val val-purple">0/100</div>
+              </div>
+            </div>
+
+            <div id="wcCoachList" class="wc-coach-list"></div>
+
+            <div>
+              <div class="kpi-label">2x4 Unicode Braille Voice Crest</div>
+              <pre id="wcBrailleCrest" class="wc-braille-crest"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="card constitutional-card" aria-labelledby="prConstHeading">
         <div class="row-wrap">

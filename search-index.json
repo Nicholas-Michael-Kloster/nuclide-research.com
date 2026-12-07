@@ -2,7 +2,7 @@
   "contract": "nuclide.search_index.v15",
   "generated_at": "2026-12-07T10:35:00Z",
   "html_page_count": 28,
-  "entry_count": 51,
+  "entry_count": 52,
   "entries": [
     {
       "wing": "left",
@@ -462,6 +462,15 @@
       "href": "atelier-woodcuts/index.html#woodcut-vault",
       "keywords": "woodcut vault 15 antique botanical plates 4039 4100 engravings stipple burst gallery",
       "section": "Creative Atelier"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe Word Compass: Universal Word Uniqueness & First-Draft Flow",
+      "sub": "Measure lexical freshness, concrete creative turns, story movement, finite-sample confidence, and 2x4 Braille voice crests on any words with a 60-second No-Backspace Flow timer.",
+      "badge": "WORD COMPASS",
+      "href": "poetic-resonance/index.html#wordCompassSection",
+      "keywords": "word compass uniqueness poetry lyrics first draft flow spark dice braille voice confidence",
+      "section": "Labs"
     }
   ]
 }

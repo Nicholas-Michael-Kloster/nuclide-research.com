@@ -717,3 +717,141 @@ body.pr-body.ns-split-ready {
     padding: 16px;
   }
 }
+
+
+/* Word Compass Universal Interactive Panel */
+.pr-shell .wc-section {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pr-shell .wc-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 18px;
+}
+
+@media (max-width: 880px) {
+  .pr-shell .wc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pr-shell .wc-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+}
+
+.pr-shell .wc-compass-svg {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+}
+
+.pr-shell .wc-compass-bg {
+  fill: var(--bg-surface);
+  stroke: var(--border-default);
+  stroke-width: 2;
+}
+
+.pr-shell .wc-compass-ring {
+  fill: none;
+  stroke: var(--border-default);
+  stroke-dasharray: 3 4;
+}
+
+.pr-shell .wc-compass-axis {
+  stroke: var(--border-default);
+  stroke-width: 1;
+}
+
+.pr-shell .wc-compass-poly {
+  fill: var(--accent-blue);
+  fill-opacity: 0.22;
+  stroke: var(--accent-blue);
+  stroke-width: 2.2;
+}
+
+.pr-shell .wc-compass-dot {
+  fill: var(--accent-amber);
+}
+
+.pr-shell .wc-token-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  max-height: 168px;
+  overflow-y: auto;
+}
+
+.pr-shell .wc-tok {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.pr-shell .wc-tok-spark {
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+
+.pr-shell .wc-tok-echo {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+  cursor: pointer;
+}
+
+.pr-shell .wc-coach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pr-shell .wc-coach-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+}
+
+.pr-shell .wc-coach-title {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.pr-shell .wc-coach-body {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.pr-shell .wc-braille-crest {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  font-family: var(--font-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-blue);
+  white-space: pre;
+  overflow-x: auto;
+}
