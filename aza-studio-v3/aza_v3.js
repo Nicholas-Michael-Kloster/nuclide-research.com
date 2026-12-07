@@ -113,8 +113,16 @@
     return normalized;
   }
 
+  function getBodyDefaultAura() {
+    var bodyAura = document.body ? document.body.getAttribute("data-aura") : null;
+    if (typeof bodyAura === "string" && Object.prototype.hasOwnProperty.call(VALID_AURAS, bodyAura)) {
+      return bodyAura;
+    }
+    return "aqua";
+  }
+
   function applyAuraVisuals(aura) {
-    var normalized = (typeof aura === "string" && Object.prototype.hasOwnProperty.call(VALID_AURAS, aura)) ? aura : "ruby";
+    var normalized = (typeof aura === "string" && Object.prototype.hasOwnProperty.call(VALID_AURAS, aura)) ? aura : getBodyDefaultAura();
     if (document.body) {
       document.body.setAttribute("data-aura", normalized);
     }
@@ -152,8 +160,8 @@
   }
 
   var SISTERS = [
-    { id: "zoe", name: "Zoe", glyph: "Zoe", os: "Zoe-OS", q: 0, r: 0, posture: "Balanced Editorial", room: "#300816", ink: "#FB7185", triad: [523.25, 659.25, 783.99], role: "Constitutional Synthesis & Creative Lead" },
-    { id: "gemma", name: "Gemma", glyph: "Gemma", os: "Gemma-OS", q: 0, r: -1, posture: "Spatial Layout", room: "#24090D", ink: "#FDA4AF", triad: [587.33, 739.99, 880.00], role: "GEM 3.0 Vectors & Editorial Layout" },
+    { id: "zoe", name: "Zoe", glyph: "Zoe", os: "Zoe-OS", q: 0, r: 0, posture: "Balanced Editorial", room: "#0E2430", ink: "#72C7E3", triad: [523.25, 659.25, 783.99], role: "Constitutional Synthesis & Creative Lead" },
+    { id: "gemma", name: "Gemma", glyph: "Gemma", os: "Gemma-OS", q: 0, r: -1, posture: "Spatial Layout", room: "#1E170A", ink: "#F0BC5E", triad: [587.33, 739.99, 880.00], role: "GEM 3.0 Vectors & Editorial Layout" },
     { id: "tosi", name: "Tosi", glyph: "Tosi", os: "Tosi-OS", q: 1, r: -1, posture: "Systems Guard", room: "#052115", ink: "#34D399", triad: [392.00, 493.88, 587.33], role: "Bare-Metal OS, PTY & Watchdogs" },
     { id: "mono", name: "Mono", glyph: "Mono", os: "Mono-OS", q: 2, r: -1, posture: "Strict Verifier", room: "#101217", ink: "#F8FAFC", triad: [440.00, 523.25, 659.25], role: "SM124 1-Bit Verifier & Formal Gate" },
     { id: "tetra", name: "Tetra", glyph: "Tetra", os: "Tetra-OS", q: 1, r: 0, posture: "3D Kinematics", room: "#051B2E", ink: "#38BDF8", triad: [659.25, 830.61, 987.77], role: "3D MNI152/CAD & GAM-1 Kinematics" },
@@ -205,7 +213,7 @@
     demoMode: "torus",
     demoRaf: null,
     selftestResults: [],
-    lastPalette: ["#300816", "#E11D48", "#062B33", "#14B8A6", "#FBBF24", "#F4F4F5"],
+    lastPalette: ["#051B2E", "#1B5266", "#2E6E86", "#72C7E3", "#D99B26", "#ECE8DC"],
     lastBalancePct: 89,
     lastLeakPct: 0.0
   };
@@ -241,10 +249,12 @@
     var el = document.getElementById("appToast");
     if (!el) return;
     el.textContent = msg;
+    el.removeAttribute("hidden");
     el.classList.add("show");
     window.clearTimeout(toast._t);
     toast._t = window.setTimeout(function () {
       el.classList.remove("show");
+      el.setAttribute("hidden", "");
     }, 2500);
   }
 
@@ -612,12 +622,12 @@
       svg.appendChild(makeSvgEl("polyline", {
         points: ptsBand.join(" "),
         fill: "none",
-        stroke: "#FB7185",
+        stroke: "#72C7E3",
         "stroke-width": "2.8"
       }));
       svg.appendChild(makeSvgEl("text", {
         x: pL, y: 15, fill: "#F4F4F5", "font-size": "10.5", "font-family": "monospace"
-      }, "Bandpass Profile (Ruby) vs Baseline (Dashed)"));
+      }, "Bandpass Profile (Teal) vs Baseline (Dashed)"));
       svg.appendChild(makeSvgEl("text", {
         x: pL + 24, y: 214, fill: "#A1A1AA", "font-size": "10", "font-family": "monospace"
       }, "Selectivity Sweep [0.00 to 0.65]"));
@@ -658,7 +668,7 @@
         cx: cxDot.toFixed(1),
         cy: cyDot.toFixed(1),
         r: "5.5",
-        fill: "#E11D48",
+        fill: "#D99B26",
         stroke: "#FFFFFF",
         "stroke-width": "1.6"
       }));
@@ -686,10 +696,22 @@
         box.appendChild(makeEl("div", "kpi-lbl", nodes[nIdx][0]));
         box.appendChild(makeEl("div", "mono kpi-val-sec", nodes[nIdx][1] + "%"));
         var track = makeEl("div", "cortical-bar-track");
-        var fill = makeEl("div", "cortical-bar-fill");
-        fill.setAttribute("data-pct", String(nodes[nIdx][1]));
-        fill.style.width = nodes[nIdx][1] + "%";
-        track.appendChild(fill);
+        var barSvg = makeSvgEl("svg", {
+          class: "cortical-bar-svg",
+          viewBox: "0 0 100 6",
+          preserveAspectRatio: "none",
+          "aria-hidden": "true"
+        });
+        barSvg.appendChild(makeSvgEl("rect", {
+          x: 0,
+          y: 0,
+          width: Math.max(0, Math.min(100, Number(nodes[nIdx][1]) || 0)),
+          height: 6,
+          rx: 3,
+          class: "cortical-bar-rect",
+          "data-pct": String(nodes[nIdx][1])
+        }));
+        track.appendChild(barSvg);
         box.appendChild(track);
         strip.appendChild(box);
       }
@@ -716,13 +738,13 @@
       role: "img",
       "aria-label": "Zoe AZA Studio Poetic Fingerprint Card"
     });
-    svg.appendChild(makeSvgEl("rect", { width: 800, height: 520, fill: "#09090B" }));
+    svg.appendChild(makeSvgEl("rect", { width: 800, height: 520, fill: "#090B0E" }));
     svg.appendChild(makeSvgEl("rect", {
       x: 24, y: 24, width: 752, height: 472, rx: 18,
-      fill: "#14141B", stroke: "#E11D48", "stroke-width": 2
+      fill: "#12171E", stroke: "#2E6E86", "stroke-width": 2
     }));
     svg.appendChild(makeSvgEl("text", {
-      x: 52, y: 72, fill: "#FB7185", "font-size": 15, "font-family": "monospace"
+      x: 52, y: 72, fill: "#72C7E3", "font-size": 15, "font-family": "monospace"
     }, "ZOE AZA UNIFIED STUDIO v3.0 · POETIC FINGERPRINT CARD"));
     svg.appendChild(makeSvgEl("text", {
       x: 52, y: 112, fill: "#FFFFFF", "font-size": 24, "font-weight": "bold", "font-family": "sans-serif"
@@ -751,7 +773,15 @@
     titleEl.textContent = titleText;
     clearEl(contentEl);
     buildFn(contentEl);
+    modal.removeAttribute("hidden");
     modal.classList.add("open");
+  }
+
+  function closeStudioModal() {
+    var modal = document.getElementById("studioModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("hidden", "");
   }
 
   function openFingerprintModal() {
@@ -990,7 +1020,7 @@
 
         var v = draughts.board[r][c];
         if (v !== 0) {
-          ctx.fillStyle = v > 0 ? "#14B8A6" : "#E11D48";
+          ctx.fillStyle = v > 0 ? "#14B8A6" : "#D99B26";
           ctx.beginPath();
           ctx.arc(c * S + S / 2, r * S + S / 2, S * 0.36, 0, Math.PI * 2);
           ctx.fill();
@@ -1039,8 +1069,8 @@
     }
     svg.appendChild(makeSvgEl("polygon", {
       points: poly.join(" "),
-      fill: "rgba(225,29,72,0.28)",
-      stroke: "#FB7185",
+      fill: "rgba(114,199,227,0.26)",
+      stroke: "#72C7E3",
       "stroke-width": "2"
     }));
   }
@@ -1240,9 +1270,21 @@
         mastery: Number(f85.toFixed(3))
       })));
       var track = makeEl("div", "lockstep-bar-track");
-      var fill = makeEl("div", "lockstep-bar-fill");
-      fill.style.width = Math.round(kUniformInt * 100) + "%";
-      track.appendChild(fill);
+      var lockSvg = makeSvgEl("svg", {
+        class: "lockstep-bar-svg",
+        viewBox: "0 0 100 8",
+        preserveAspectRatio: "none",
+        "aria-hidden": "true"
+      });
+      lockSvg.appendChild(makeSvgEl("rect", {
+        x: 0,
+        y: 0,
+        width: Math.max(0, Math.min(100, Math.round(kUniformInt * 100))),
+        height: 8,
+        rx: 4,
+        class: "lockstep-bar-rect"
+      }));
+      track.appendChild(lockSvg);
       desktop.appendChild(track);
     }
   }
@@ -1288,9 +1330,20 @@
       clearEl(swatchesEl);
       for (var s = 0; s < top6.length; s += 1) {
         var chip = makeEl("div", "inset-box swatch-chip");
-        var colorBox = makeEl("div", "swatch-color");
-        colorBox.style.backgroundColor = top6[s];
-        chip.appendChild(colorBox);
+        var swatchSvg = makeSvgEl("svg", {
+          class: "swatch-color",
+          viewBox: "0 0 64 28",
+          preserveAspectRatio: "none",
+          "aria-hidden": "true"
+        });
+        swatchSvg.appendChild(makeSvgEl("rect", {
+          x: 0,
+          y: 0,
+          width: 64,
+          height: 28,
+          fill: top6[s]
+        }));
+        chip.appendChild(swatchSvg);
         chip.appendChild(makeEl("span", "swatch-hex", top6[s]));
         swatchesEl.appendChild(chip);
       }
@@ -1365,8 +1418,8 @@
         var isHero = t.indexOf("gem begin") === 0;
         svg.appendChild(makeSvgEl("rect", {
           x: px, y: py, width: pw, height: ph, rx: 8,
-          fill: isHero ? "rgba(225,29,72,0.18)" : "rgba(20,184,166,0.15)",
-          stroke: isHero ? "#FB7185" : "#2DD4BF",
+          fill: isHero ? "rgba(46,110,134,0.24)" : "rgba(20,184,166,0.15)",
+          stroke: isHero ? "#72C7E3" : "#2DD4BF",
           "stroke-width": "1.8"
         }));
         svg.appendChild(makeSvgEl("text", {
@@ -1439,45 +1492,71 @@
   for (var li = 0; li < 24 * 8; li += 1) {
     lifeGrid.push((li * 17 + 3) % 5 === 0 ? 1 : 0);
   }
-  var demoT = 0;
+  var demoT = 0.72;
 
-  function stepDemoscene() {
-    if (!app.demoRunning || app.activeTab !== "terminal") {
-      app.demoRaf = null;
-      return;
-    }
+  function renderDemosceneFrame() {
     var cv = document.getElementById("demoCanvas");
     if (!cv) return;
     var ctx = cv.getContext("2d");
+    if (!ctx) return;
     var W = cv.width, H = cv.height;
-    demoT += 0.04;
-    ctx.fillStyle = "#05060A";
+
+    var bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, "#0E1D27");
+    bgGrad.addColorStop(0.52, "#152C3A");
+    bgGrad.addColorStop(1, "#0C1821");
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
+    ctx.strokeStyle = "rgba(114, 199, 227, 0.14)";
+    ctx.lineWidth = 1;
+    for (var gx = 24; gx < W; gx += 32) {
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, H);
+      ctx.stroke();
+    }
+    for (var gy = 22; gy < H; gy += 28) {
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(W, gy);
+      ctx.stroke();
+    }
+
     if (app.demoMode === "torus") {
-      for (var u = 0; u < Math.PI * 2; u += 0.35) {
-        for (var v = 0; v < Math.PI * 2; v += 0.52) {
-          var r1 = 42, r2 = 18;
+      for (var u = 0; u < Math.PI * 2; u += 0.28) {
+        for (var v = 0; v < Math.PI * 2; v += 0.40) {
+          var r1 = 44, r2 = 19;
           var x3 = (r1 + r2 * Math.cos(v)) * Math.cos(u + demoT);
-          var y3 = (r1 + r2 * Math.cos(v)) * Math.sin(u + demoT) * 0.54 - r2 * Math.sin(v) * 0.75;
-          ctx.fillStyle = Math.sin(v) > 0 ? "#E11D48" : "#14B8A6";
-          ctx.fillRect(W / 2 + x3 * 2.2, H / 2 + y3 * 1.4, 3, 3);
+          var y3 = (r1 + r2 * Math.cos(v)) * Math.sin(u + demoT) * 0.56 - r2 * Math.sin(v) * 0.78;
+          var depth = 0.5 + 0.5 * Math.sin(u + demoT + v * 0.5);
+          var rad = 2.0 + depth * 2.4;
+          if (Math.sin(v) > 0.25) {
+            ctx.fillStyle = depth > 0.55 ? "#F0BC5E" : "#D99B26";
+          } else {
+            ctx.fillStyle = depth > 0.5 ? "#72C7E3" : "#2DD4BF";
+          }
+          ctx.beginPath();
+          ctx.arc(W / 2 + x3 * 2.35, H / 2 + y3 * 1.42, rad, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
     } else if (app.demoMode === "plasma") {
       for (var px = 0; px < W; px += 12) {
         for (var py = 0; py < H; py += 12) {
           var val = Math.sin(px * 0.03 + demoT) + Math.cos(py * 0.04 - demoT);
-          ctx.fillStyle = val > 0 ? "rgba(225,29,72,0.65)" : "rgba(20,184,166,0.65)";
-          ctx.fillRect(px, py, 10, 10);
+          ctx.fillStyle = val > 0.35 ? "rgba(240,188,94,0.72)" : (val > -0.25 ? "rgba(114,199,227,0.68)" : "rgba(20,184,166,0.58)");
+          ctx.fillRect(px + 1, py + 1, 10, 10);
         }
       }
     } else if (app.demoMode === "starfield") {
-      for (var st = 0; st < 60; st += 1) {
+      for (var st = 0; st < 72; st += 1) {
         var sx = ((st * 97 + demoT * (25 + (st % 5) * 14)) % W);
-        var sy = (st * 53) % H;
-        ctx.fillStyle = st % 3 === 0 ? "#FB7185" : "#FFFFFF";
-        ctx.fillRect(sx, sy, 2.5, 2.5);
+        var sy = (st * 53 + 11) % H;
+        ctx.fillStyle = st % 4 === 0 ? "#F0BC5E" : (st % 2 === 0 ? "#72C7E3" : "#ECE8DC");
+        ctx.beginPath();
+        ctx.arc(sx, sy, st % 3 === 0 ? 2.2 : 1.5, 0, Math.PI * 2);
+        ctx.fill();
       }
     } else {
       var cols = 24, rows = 8, cw = W / cols, ch = H / rows;
@@ -1502,11 +1581,26 @@
       }
       for (var idx = 0; idx < lifeGrid.length; idx += 1) {
         if (lifeGrid[idx]) {
-          ctx.fillStyle = "#34D399";
+          ctx.fillStyle = idx % 3 === 0 ? "#72C7E3" : "#34D399";
           ctx.fillRect((idx % cols) * cw + 2, Math.floor(idx / cols) * ch + 2, cw - 4, ch - 4);
         }
       }
     }
+
+    ctx.fillStyle = "rgba(9, 14, 20, 0.72)";
+    ctx.fillRect(10, 8, 198, 20);
+    ctx.fillStyle = "#ECE8DC";
+    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillText("AZA TELEMETRY · " + app.demoMode.toUpperCase() + " · 60 HZ", 16, 21);
+  }
+
+  function stepDemoscene() {
+    if (!app.demoRunning || app.activeTab !== "terminal") {
+      app.demoRaf = null;
+      return;
+    }
+    demoT += 0.04;
+    renderDemosceneFrame();
     app.demoRaf = window.requestAnimationFrame(stepDemoscene);
   }
 
@@ -1644,7 +1738,13 @@
     app.activeTab = tabId;
     var views = document.querySelectorAll(".cockpit-view");
     for (var i = 0; i < views.length; i += 1) {
-      views[i].classList.toggle("active", views[i].id === "view-" + tabId);
+      var isTargetView = views[i].id === "view-" + tabId;
+      views[i].classList.toggle("active", isTargetView);
+      if (isTargetView) {
+        views[i].removeAttribute("hidden");
+      } else {
+        views[i].setAttribute("hidden", "");
+      }
     }
     var tabs = document.querySelectorAll(".cockpit-tab");
     for (var j = 0; j < tabs.length; j += 1) {
@@ -1652,8 +1752,11 @@
       tabs[j].classList.toggle("active", isAct);
       tabs[j].setAttribute("aria-selected", isAct ? "true" : "false");
     }
-    if (tabId === "terminal" && app.demoRunning && !app.demoRaf) {
-      app.demoRaf = window.requestAnimationFrame(stepDemoscene);
+    if (tabId === "terminal") {
+      renderDemosceneFrame();
+      if (app.demoRunning && !app.demoRaf) {
+        app.demoRaf = window.requestAnimationFrame(stepDemoscene);
+      }
     }
   }
 
@@ -1664,7 +1767,7 @@
       ? window.ZoeTheme.get()
       : (savedTheme === "vellum" ? "vellum" : "nocturnal");
     applyThemeVisuals(initialTheme);
-    applyAuraVisuals(safeGetItem(AURA_STORAGE_KEY) || "ruby");
+    applyAuraVisuals(safeGetItem(AURA_STORAGE_KEY) || getBodyDefaultAura());
 
     window.ZoeTheme.bind(document.getElementById("themeToggle"));
 
@@ -1763,6 +1866,10 @@
     });
 
     document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        closeStudioModal();
+        return;
+      }
       var target = ev.target;
       if ((ev.key === "Enter" || ev.key === " ") && target && target.classList && target.classList.contains("hex-seat")) {
         ev.preventDefault();
@@ -1983,6 +2090,7 @@
     });
     document.getElementById("selDemoMode").addEventListener("change", function (e) {
       app.demoMode = e.target.value;
+      renderDemosceneFrame();
     });
     document.getElementById("btnDemoPause").addEventListener("click", function () {
       app.demoRunning = !app.demoRunning;
@@ -2096,7 +2204,7 @@
             renderSavedPoems();
             renderNotes();
             updateEmbodiedCockpit();
-            document.getElementById("studioModal").classList.remove("open");
+            closeStudioModal();
             toast("Imported JSON state into Zoe AZA Studio");
           } catch (_err) {
             toast("Invalid JSON syntax - check brackets");
@@ -2108,12 +2216,10 @@
       });
     });
 
-    document.getElementById("btnCloseStudioModal").addEventListener("click", function () {
-      document.getElementById("studioModal").classList.remove("open");
-    });
+    document.getElementById("btnCloseStudioModal").addEventListener("click", closeStudioModal);
     document.getElementById("studioModal").addEventListener("click", function (e) {
       if (e.target && e.target.id === "studioModal") {
-        document.getElementById("studioModal").classList.remove("open");
+        closeStudioModal();
       }
     });
 
@@ -2121,6 +2227,13 @@
       var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
       if (next === "nocturnal" || next === "vellum") {
         applyThemeVisuals(next);
+      }
+    });
+
+    window.addEventListener("zoe-aura-change", function (ev) {
+      var nextAura = ev && ev.detail && ev.detail.aura ? ev.detail.aura : null;
+      if (nextAura && Object.prototype.hasOwnProperty.call(VALID_AURAS, nextAura)) {
+        applyAuraVisuals(nextAura);
       }
     });
 
@@ -2138,8 +2251,9 @@
     updateAutonomyLab();
     initDraughts();
     updateEmbodiedCockpit();
-    drawPresetSpecimen("ruby");
+    drawPresetSpecimen("teal");
     compileGemSpatialIr();
+    renderDemosceneFrame();
     appendPty("Zoe AZA Unified Studio v3.0 (Android 16 Debian 13 aarch64 + Zoe Creative Intelligence Kernel)");
     appendPty("Type \"help\", \"proof-packet\", or \"telemetry-check\" to inspect live verification.");
     renderSequencer();

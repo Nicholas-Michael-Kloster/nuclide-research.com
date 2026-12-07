@@ -1,7 +1,7 @@
 /* ==========================================================================
    nuclide-research.com/values/values.js
    Interactive Epistemic Firewall Stage Inspector & 10 Constitutional Articles
-   Filter / Search / Expand-Collapse Controller
+   Filter / Search / Expand-Collapse & Active-Anchor Highlight Controller
    100% Vanilla JS | Strict CSP 'self' | Pure DOM | Offline file:// Ready
    ========================================================================== */
 (function () {
@@ -85,14 +85,38 @@
     if (!root) return;
 
     var filterBar = document.getElementById("constitutionFilterTabs");
+    var indexBar = document.getElementById("constitutionIndexBar");
     var searchInput = document.getElementById("constitutionSearchInput");
     var expandAllBtn = document.getElementById("constitutionExpandAllBtn");
     var collapseAllBtn = document.getElementById("constitutionCollapseAllBtn");
     var countEl = document.getElementById("constitutionVisibleCount");
     var emptyNote = document.getElementById("constitutionEmptyNote");
     var cards = root.querySelectorAll(".val-article-card");
+    var indexPills = indexBar ? indexBar.querySelectorAll("[data-art-jump]") : [];
 
     var activeCategory = "all";
+    var anchorTimer = null;
+
+    function clearAnchorHighlights() {
+      root.classList.remove("is-anchor-active");
+      for (var i = 0; i < cards.length; i += 1) {
+        cards[i].classList.remove("is-anchor-active");
+      }
+      for (var p = 0; p < indexPills.length; p += 1) {
+        indexPills[p].classList.remove("is-active");
+      }
+    }
+
+    function setActiveCategoryTab(catKey) {
+      activeCategory = catKey || "all";
+      if (!filterBar) return;
+      var filterTabs = filterBar.querySelectorAll("button[role='tab'][data-art-filter]");
+      for (var x = 0; x < filterTabs.length; x += 1) {
+        var active = filterTabs[x].getAttribute("data-art-filter") === activeCategory;
+        filterTabs[x].classList.toggle("is-active", active);
+        filterTabs[x].setAttribute("aria-selected", active ? "true" : "false");
+      }
+    }
 
     function applyArticleFilter() {
       var query = searchInput ? (searchInput.value || "").trim().toLowerCase() : "";
@@ -121,17 +145,52 @@
       }
     }
 
+    function highlightTargetHash(rawHash) {
+      var hash = String(rawHash || "").replace(/^#/, "");
+      if (!hash) return;
+
+      if (hash === "constitutionArticles") {
+        clearAnchorHighlights();
+        root.classList.add("is-anchor-active");
+        if (anchorTimer && typeof window !== "undefined" && typeof window.clearTimeout === "function") {
+          window.clearTimeout(anchorTimer);
+        }
+        if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
+          anchorTimer = window.setTimeout(function () {
+            root.classList.remove("is-anchor-active");
+            anchorTimer = null;
+          }, 4200);
+        }
+        return;
+      }
+
+      if (hash.indexOf("article-") === 0) {
+        var targetCard = document.getElementById(hash);
+        if (!targetCard) return;
+        if (targetCard.hidden) {
+          if (searchInput && searchInput.value) {
+            searchInput.value = "";
+          }
+          setActiveCategoryTab("all");
+          applyArticleFilter();
+        }
+        clearAnchorHighlights();
+        root.classList.add("is-anchor-active");
+        targetCard.classList.add("is-anchor-active");
+        setArticleExpanded(targetCard, true);
+        for (var p = 0; p < indexPills.length; p += 1) {
+          var isMatch = indexPills[p].getAttribute("data-art-jump") === hash;
+          indexPills[p].classList.toggle("is-active", isMatch);
+        }
+      }
+    }
+
     if (filterBar) {
       var filterTabs = filterBar.querySelectorAll("button[role='tab'][data-art-filter]");
       for (var t = 0; t < filterTabs.length; t += 1) {
         (function (btn) {
           btn.addEventListener("click", function () {
-            activeCategory = btn.getAttribute("data-art-filter") || "all";
-            for (var x = 0; x < filterTabs.length; x += 1) {
-              var active = filterTabs[x] === btn;
-              filterTabs[x].classList.toggle("is-active", active);
-              filterTabs[x].setAttribute("aria-selected", active ? "true" : "false");
-            }
+            setActiveCategoryTab(btn.getAttribute("data-art-filter") || "all");
             applyArticleFilter();
           });
         })(filterTabs[t]);
@@ -173,7 +232,28 @@
       });
     }
 
+    var jumpLinks = document.querySelectorAll('a[href="#constitutionArticles"], a[href^="#article-"]');
+    for (var j = 0; j < jumpLinks.length; j += 1) {
+      (function (link) {
+        link.addEventListener("click", function () {
+          var href = link.getAttribute("href") || "";
+          highlightTargetHash(href);
+        });
+      })(jumpLinks[j]);
+    }
+
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("hashchange", function () {
+        if (window.location && window.location.hash) {
+          highlightTargetHash(window.location.hash);
+        }
+      });
+    }
+
     applyArticleFilter();
+    if (typeof window !== "undefined" && window.location && window.location.hash) {
+      highlightTargetHash(window.location.hash);
+    }
   }
 
   function initValuesPage() {

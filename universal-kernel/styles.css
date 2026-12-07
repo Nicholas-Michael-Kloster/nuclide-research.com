@@ -3,9 +3,9 @@
  * Scoped cleanly under body.uk-body / .uk-shell | Zero padding reset on body
  */
 
-html[data-theme="dark"] body.uk-body,
+html[data-theme="dark"] body.uk-body:not([data-theme="vellum"]),
 body.uk-body,
-body.uk-body[data-theme="nocturnal"] {
+html body.uk-body[data-theme="nocturnal"] {
   --bg: #090B0E;
   --surface: #12171E;
   --surface-alt: #181F28;
@@ -47,7 +47,8 @@ body.uk-body[data-theme="nocturnal"] {
 }
 
 html[data-theme="light"] body.uk-body,
-body.uk-body[data-theme="vellum"] {
+html[data-theme="vellum"] body.uk-body,
+html body.uk-body[data-theme="vellum"] {
   --bg: #F4F1E8;
   --surface: #FAF8F2;
   --surface-alt: #EFECE1;
@@ -278,12 +279,14 @@ body.uk-body.ns-split-ready {
 .uk-shell .controls-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 14px 18px;
+  align-items: start;
 }
 
 .uk-shell .control-group {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 6px;
   min-width: 0;
 }
@@ -295,10 +298,9 @@ body.uk-body.ns-split-ready {
 .uk-shell .control-label,
 .uk-shell .control-heading-text {
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
   color: var(--text);
-  min-width: 44px;
-  min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
@@ -308,19 +310,40 @@ body.uk-body.ns-split-ready {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  min-height: 46px;
   gap: 10px;
 }
 
 .uk-shell .control-input {
-  flex: 1 1 240px;
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+  max-height: 52px;
+  flex: 0 0 auto;
   min-width: 44px;
-  min-height: 44px;
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--input-border);
   background-color: var(--input-bg);
   color: var(--input-fg);
   font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.uk-shell select,
+.uk-shell select.control-input {
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+  max-height: 52px;
+  flex: 0 0 auto;
+  align-self: start;
+  cursor: pointer;
+}
+
+.uk-shell .input-action-row > .control-input {
+  flex: 1 1 240px;
+  width: auto;
 }
 
 .uk-shell .mono-input {
@@ -338,7 +361,7 @@ body.uk-body.ns-split-ready {
   align-items: center;
   justify-content: center;
   min-width: 44px;
-  min-height: 44px;
+  min-height: 46px;
   padding: 10px 16px;
   border-radius: 8px;
   border: 1px solid transparent;

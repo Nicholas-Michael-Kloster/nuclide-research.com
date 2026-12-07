@@ -4,19 +4,40 @@
    Zero External CDNs | Nocturnal Obsidian + Daylight Vellum | Strict CSP 'self'
    ========================================================================== */
 
+:root,
+body[data-theme="nocturnal"] {
+  --buy-teal: #72C7E3;
+  --buy-teal-border: rgba(114, 199, 227, 0.40);
+  --buy-teal-tint: rgba(114, 199, 227, 0.10);
+  --buy-brass: #F0BC5E;
+  --buy-brass-border: rgba(240, 188, 94, 0.36);
+  --buy-brass-tint: rgba(240, 188, 94, 0.10);
+  --buy-check-ink: #090B0E;
+}
+
+body[data-theme="vellum"] {
+  --buy-teal: #15485A;
+  --buy-teal-border: rgba(21, 72, 90, 0.34);
+  --buy-teal-tint: rgba(21, 72, 90, 0.075);
+  --buy-brass: #78350F;
+  --buy-brass-border: rgba(120, 53, 15, 0.30);
+  --buy-brass-tint: rgba(120, 53, 15, 0.075);
+  --buy-check-ink: #FAF8F2;
+}
+
 .buy-hero {
   position: relative;
   padding: 52px 0 64px;
   background:
-    radial-gradient(ellipse 64% 48% at 18% 10%, rgba(46, 110, 134, 0.12), transparent 70%),
-    radial-gradient(ellipse 56% 44% at 84% 16%, rgba(225, 29, 72, 0.06), transparent 68%),
+    radial-gradient(ellipse 64% 48% at 18% 10%, rgba(46, 110, 134, 0.13), transparent 70%),
+    radial-gradient(ellipse 56% 44% at 84% 16%, rgba(240, 188, 94, 0.06), transparent 68%),
     var(--zs-bg);
 }
 
 body[data-theme="vellum"] .buy-hero {
   background:
-    radial-gradient(ellipse 64% 48% at 18% 10%, rgba(27, 82, 102, 0.06), transparent 70%),
-    radial-gradient(ellipse 56% 44% at 84% 16%, rgba(159, 18, 57, 0.035), transparent 68%),
+    radial-gradient(ellipse 64% 48% at 18% 10%, rgba(21, 72, 90, 0.065), transparent 70%),
+    radial-gradient(ellipse 56% 44% at 84% 16%, rgba(120, 53, 15, 0.04), transparent 68%),
     var(--zs-bg);
 }
 
@@ -78,8 +99,10 @@ body[data-theme="vellum"] .buy-hero {
 }
 
 body[data-theme="vellum"] .buy-notice-banner {
-  border-color: rgba(6, 95, 70, 0.32);
-  background: var(--zs-surface);
+  border-color: rgba(13, 16, 20, 0.14);
+  border-left: 3px solid #065F46;
+  background: #FAF8F2;
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
 }
 
 .buy-notice-badge {
@@ -98,7 +121,7 @@ body[data-theme="vellum"] .buy-notice-badge {
 
 .buy-notice-banner p {
   margin: 0;
-  max-width: 64ch;
+  max-width: 65ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink);
@@ -115,6 +138,7 @@ body[data-theme="vellum"] .buy-notice-badge {
 
 .buy-track-hint {
   margin: 0;
+  max-width: 65ch;
   font-size: 0.88rem;
   color: var(--zs-ink-soft);
 }
@@ -135,8 +159,10 @@ body[data-theme="vellum"] .buy-notice-badge {
 
 .buy-summary-column {
   position: sticky;
-  top: 74px;
+  top: 76px;
+  align-self: start;
   min-width: 0;
+  z-index: 4;
 }
 
 .buy-panel,
@@ -151,6 +177,29 @@ body[data-theme="vellum"] .buy-notice-badge {
   flex-direction: column;
   gap: 18px;
   min-width: 0;
+}
+
+.buy-summary-card {
+  border-color: var(--zs-rule-strong);
+  border-top: 2px solid var(--buy-teal);
+  box-shadow: var(--zs-shadow-window), var(--zs-specular);
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+body[data-theme="vellum"] .buy-panel,
+body[data-theme="vellum"] .buy-manifest-panel {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.14);
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
+}
+
+body[data-theme="vellum"] .buy-summary-card {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.14);
+  border-top: 2px solid #15485A;
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
 }
 
 .buy-panel[hidden] {
@@ -193,6 +242,7 @@ body[data-theme="vellum"] .buy-notice-badge {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+  min-height: 44px;
   padding: 18px;
   text-align: left;
   border-radius: 12px;
@@ -202,7 +252,7 @@ body[data-theme="vellum"] .buy-notice-badge {
   font-family: var(--zs-sans);
   cursor: pointer;
   min-width: 0;
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.14s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
 }
 
 .buy-tier-card:hover:not(:disabled) {
@@ -211,14 +261,30 @@ body[data-theme="vellum"] .buy-notice-badge {
   transform: translateY(-1px);
 }
 
+.buy-tier-card:focus-visible {
+  outline: 2px solid var(--buy-teal);
+  outline-offset: 2px;
+}
+
 .buy-tier-card.is-selected {
-  border-color: var(--zs-accent);
-  background: rgba(225, 29, 72, 0.08);
-  box-shadow: inset 0 0 0 1px var(--zs-accent);
+  border-color: var(--buy-teal);
+  background: var(--buy-teal-tint);
+  box-shadow: inset 0 0 0 1px var(--buy-teal);
+}
+
+body[data-theme="vellum"] .buy-tier-card:not(.is-selected):not(:disabled) {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.14);
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
+}
+
+body[data-theme="vellum"] .buy-tier-card:hover:not(:disabled):not(.is-selected) {
+  background: #EFECE1;
+  border-color: rgba(21, 72, 90, 0.34);
 }
 
 body[data-theme="vellum"] .buy-tier-card.is-selected {
-  background: rgba(190, 18, 60, 0.055);
+  background: var(--buy-teal-tint);
 }
 
 .buy-tier-card:disabled {
@@ -238,14 +304,14 @@ body[data-theme="vellum"] .buy-tier-card.is-selected {
 .buy-tier-badge {
   font-family: var(--zs-mono);
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: 620;
   letter-spacing: 0.05em;
   color: var(--zs-ink-soft);
   font-variant-numeric: tabular-nums;
 }
 
 .buy-tier-card.is-selected .buy-tier-badge {
-  color: var(--zs-accent-soft);
+  color: var(--buy-teal);
 }
 
 .buy-tier-name {
@@ -279,7 +345,7 @@ body[data-theme="vellum"] .buy-tier-card.is-selected {
   border-radius: 10px;
   border: 1px solid var(--zs-rule);
   background: var(--zs-bg-elev);
-  padding: 10px 14px;
+  padding: 6px 14px;
 }
 
 .buy-specs-details summary {
@@ -293,21 +359,28 @@ body[data-theme="vellum"] .buy-tier-card.is-selected {
   color: var(--zs-ink);
 }
 
+.buy-specs-details summary:focus-visible {
+  outline: 2px solid var(--buy-teal);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 .buy-specs-list {
-  margin: 6px 0 4px;
+  margin: 6px 0 8px;
   padding-left: 18px;
   display: grid;
   gap: 6px;
-  max-width: 64ch;
+  max-width: 65ch;
   font-size: 0.82rem;
-  line-height: 1.55;
+  line-height: 1.58;
   color: var(--zs-ink-soft);
 }
 
 .buy-inline-note {
   margin: 0;
+  max-width: 65ch;
   font-size: 0.82rem;
-  color: var(--zs-amber);
+  color: var(--buy-brass);
   min-height: 1.2em;
 }
 
@@ -349,11 +422,18 @@ body[data-theme="vellum"] .buy-tier-card.is-selected {
   color: var(--zs-ink);
   font-family: var(--zs-sans);
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
 
 body[data-theme="vellum"] .buy-input,
 body[data-theme="vellum"] .buy-select {
   background: var(--zs-surface);
+}
+
+.buy-input:focus-visible,
+.buy-select:focus-visible {
+  outline: 2px solid var(--buy-teal);
+  outline-offset: 2px;
 }
 
 .buy-input::placeholder {
@@ -373,6 +453,7 @@ body[data-theme="vellum"] .buy-select {
   font-family: var(--zs-mono);
   font-size: 0.74rem;
   color: var(--zs-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .buy-addon-list {
@@ -383,22 +464,96 @@ body[data-theme="vellum"] .buy-select {
 
 .buy-addon-item {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  min-height: 48px;
-  padding: 12px 14px;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 16px;
   border-radius: 10px;
-  border: 1px solid var(--zs-rule);
+  border: 1px solid var(--zs-rule-strong);
   background: var(--zs-bg-elev);
   cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
+.buy-addon-item:hover:not(.is-disabled) {
+  border-color: var(--buy-teal-border);
+  background: var(--zs-surface-2);
+}
+
+.buy-addon-item:has(input[type="checkbox"]:checked) {
+  border-color: var(--buy-teal);
+  background: var(--buy-teal-tint);
+}
+
+/* Machined 44x44px Fitts-compliant touch target checkbox control */
 .buy-addon-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
   flex-shrink: 0;
-  accent-color: var(--zs-accent);
+  border-radius: 9px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-surface);
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.buy-addon-item input[type="checkbox"]::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--zs-ink-muted);
+  background: transparent;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.buy-addon-item input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 11px;
+  border-right: 2px solid var(--buy-check-ink);
+  border-bottom: 2px solid var(--buy-check-ink);
+  transform: translate(-50%, -58%) rotate(45deg) scale(0);
+  transition: transform 0.14s ease;
+}
+
+.buy-addon-item input[type="checkbox"]:hover:not(:disabled) {
+  border-color: var(--buy-teal);
+}
+
+.buy-addon-item input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--buy-teal);
+  outline-offset: 2px;
+}
+
+.buy-addon-item input[type="checkbox"]:checked {
+  border-color: var(--buy-teal);
+  background: var(--buy-teal-tint);
+}
+
+.buy-addon-item input[type="checkbox"]:checked::before {
+  background: var(--buy-teal);
+  border-color: var(--buy-teal);
+}
+
+.buy-addon-item input[type="checkbox"]:checked::after {
+  transform: translate(-50%, -58%) rotate(45deg) scale(1);
+}
+
+.buy-addon-item input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
 }
 
 .buy-addon-item.is-disabled {
@@ -433,13 +588,14 @@ body[data-theme="vellum"] .buy-select {
 .buy-addon-copy strong span {
   font-family: var(--zs-mono);
   font-size: 0.78rem;
-  color: var(--zs-teal-text);
+  color: var(--buy-teal);
+  font-variant-numeric: tabular-nums;
 }
 
 .buy-addon-copy small {
-  max-width: 64ch;
+  max-width: 65ch;
   font-size: 0.8rem;
-  line-height: 1.52;
+  line-height: 1.54;
   color: var(--zs-ink-soft);
 }
 
@@ -486,8 +642,12 @@ body[data-theme="vellum"] .buy-select {
   gap: 12px;
   padding: 14px 16px;
   border-radius: 10px;
-  border: 1px solid var(--zs-rule-strong);
+  border: 1px solid var(--buy-teal-border);
   background: var(--zs-bg-elev);
+}
+
+body[data-theme="vellum"] .buy-total-row {
+  background: #EFECE1;
 }
 
 .buy-total-row span {
@@ -514,6 +674,37 @@ body[data-theme="vellum"] .buy-select {
   flex: 1 1 auto;
 }
 
+/* Tactile Copy & JSON Handoff Feedback */
+.buy-actions-row .zs-btn.is-copied {
+  background: #065F46;
+  border-color: #34D399;
+  color: #FAF8F2;
+}
+
+body[data-theme="vellum"] .buy-actions-row .zs-btn.is-copied {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FAF8F2;
+}
+
+.buy-copy-feedback {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--buy-teal-border);
+  background: var(--buy-teal-tint);
+  color: var(--buy-teal);
+  font-family: var(--zs-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.buy-copy-feedback[hidden] {
+  display: none;
+}
+
 .buy-json-wrap {
   display: flex;
   flex-direction: column;
@@ -523,6 +714,7 @@ body[data-theme="vellum"] .buy-select {
 .buy-json-label {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
   font-family: var(--zs-mono);
@@ -530,10 +722,26 @@ body[data-theme="vellum"] .buy-select {
   color: var(--zs-ink-soft);
 }
 
+.buy-json-status {
+  font-weight: 600;
+  color: var(--buy-teal);
+  transition: color 0.15s ease;
+}
+
+.buy-json-status.is-confirmed {
+  color: var(--zs-emerald-text);
+}
+
 .buy-json-pre {
-  max-height: 290px;
+  max-height: 224px;
   overflow-y: auto;
   font-size: 0.74rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buy-json-pre.is-flash-copied {
+  border-color: #72C7E3;
+  box-shadow: 0 0 0 1px rgba(114, 199, 227, 0.45);
 }
 
 .buy-downloads-grid {
@@ -568,8 +776,9 @@ body[data-theme="vellum"] .buy-select {
 }
 
 .buy-distinction-list span {
+  max-width: 65ch;
   font-size: 0.83rem;
-  line-height: 1.52;
+  line-height: 1.55;
   color: var(--zs-ink-soft);
 }
 
@@ -594,7 +803,7 @@ body[data-theme="vellum"] .buy-select {
 .buy-meta-tile {
   padding: 12px 14px;
   border-radius: 9px;
-  border: 1px solid var(--zs-rule);
+  border: 1px solid var(--zs-rule-strong);
   background: var(--zs-bg-elev);
   display: flex;
   flex-direction: column;
@@ -603,11 +812,11 @@ body[data-theme="vellum"] .buy-select {
 }
 
 body[data-theme="vellum"] .buy-addon-copy strong span {
-  color: var(--zs-teal-text);
+  color: var(--buy-teal);
 }
 
 body[data-theme="vellum"] .buy-inline-note {
-  color: var(--zs-amber);
+  color: var(--buy-brass);
 }
 
 body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
@@ -617,6 +826,7 @@ body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
 .buy-meta-tile span {
   font-family: var(--zs-mono);
   font-size: 0.7rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--zs-ink-soft);
@@ -631,37 +841,115 @@ body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
   font-variant-numeric: tabular-nums;
 }
 
+/* Merkle Verification Manifest Table - High-Contrast Nocturnal & Daylight Vellum */
 .buy-manifest-table-wrap {
   width: 100%;
-  overflow-x: auto;
-  border: 1px solid var(--zs-rule);
+  max-height: 440px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid var(--zs-rule-strong);
   border-radius: 10px;
+  background: var(--zs-surface);
 }
 
 .buy-manifest-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-family: var(--zs-mono);
   font-size: 0.76rem;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
 .buy-manifest-table th,
 .buy-manifest-table td {
-  padding: 10px 12px;
+  padding: 11px 14px;
   text-align: left;
   border-bottom: 1px solid var(--zs-rule);
   vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .buy-manifest-table th {
-  background: var(--zs-bg-elev);
-  color: var(--zs-ink-soft);
-  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #181F28;
+  color: #ECE8DC;
+  font-size: 0.71rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--zs-rule-strong);
+}
+
+body[data-theme="vellum"] .buy-manifest-table th {
+  background: #EAE5D7;
+  color: #0D1014;
+  border-bottom: 1px solid rgba(13, 16, 20, 0.22);
 }
 
 .buy-manifest-table td {
+  background: var(--zs-surface);
   color: var(--zs-ink);
+}
+
+.buy-manifest-table tbody tr:nth-child(even) td {
+  background: #151B24;
+}
+
+body[data-theme="vellum"] .buy-manifest-table tbody tr:nth-child(odd) td {
+  background: #FAF8F2;
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .buy-manifest-table tbody tr:nth-child(even) td {
+  background: #F2EFE5;
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .buy-manifest-table td {
+  border-bottom-color: rgba(13, 16, 20, 0.13);
+}
+
+.buy-manifest-table tbody tr:hover td {
+  background: #1A232E;
+}
+
+body[data-theme="vellum"] .buy-manifest-table tbody tr:hover td {
+  background: #EAE5D7;
+}
+
+.buy-manifest-table .buy-col-path {
+  width: 35%;
+  font-weight: 600;
+  color: var(--buy-teal);
+}
+
+.buy-manifest-table th.buy-col-path {
+  color: inherit;
+}
+
+.buy-manifest-table .buy-col-bytes {
+  width: 13%;
+  text-align: right;
+}
+
+.buy-manifest-table .buy-col-hash {
+  width: 23%;
+  color: var(--zs-ink-soft);
+}
+
+.buy-manifest-table .buy-col-sri {
+  width: 29%;
+  color: var(--zs-ink-soft);
+}
+
+body[data-theme="vellum"] .buy-manifest-table .buy-col-hash,
+body[data-theme="vellum"] .buy-manifest-table .buy-col-sri {
+  color: #1F252C;
 }
 
 .buy-manifest-table tr:last-child td {
@@ -680,10 +968,17 @@ body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
 
 .buy-static-verify-card p {
   margin: 0;
-  max-width: 64ch;
+  max-width: 65ch;
   font-size: 0.88rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
+}
+
+body[data-theme="vellum"] .buy-meta-tile,
+body[data-theme="vellum"] .buy-static-verify-card {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.14);
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
 }
 
 @media (max-width: 1040px) {
@@ -693,6 +988,10 @@ body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
   }
   .buy-summary-column {
     position: static;
+  }
+  .buy-summary-card {
+    max-height: none;
+    overflow-y: visible;
   }
   .buy-tier-grid-zoe,
   .buy-tier-grid-autonomy {
@@ -707,6 +1006,79 @@ body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
   .buy-manifest-meta {
     grid-template-columns: 1fr;
   }
+
+  /* Responsive Zero-Overflow Stacked Merkle Ledger on Mobile (375px / 390px) */
+  .buy-manifest-table-wrap {
+    max-height: 480px;
+    overflow-x: hidden;
+  }
+
+  .buy-manifest-table,
+  .buy-manifest-table tbody,
+  .buy-manifest-table tr,
+  .buy-manifest-table td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .buy-manifest-table thead {
+    display: none;
+  }
+
+  .buy-manifest-table tbody tr {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--zs-rule-strong);
+  }
+
+  .buy-manifest-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .buy-manifest-table td,
+  .buy-manifest-table .buy-col-path,
+  .buy-manifest-table .buy-col-bytes,
+  .buy-manifest-table .buy-col-hash,
+  .buy-manifest-table .buy-col-sri {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+    padding: 4px 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  .buy-manifest-table tbody tr:nth-child(odd),
+  body[data-theme="vellum"] .buy-manifest-table tbody tr:nth-child(odd) {
+    background: var(--zs-surface);
+  }
+
+  .buy-manifest-table tbody tr:nth-child(even) {
+    background: #151B24;
+  }
+
+  body[data-theme="vellum"] .buy-manifest-table tbody tr:nth-child(even) {
+    background: #F2EFE5;
+  }
+
+  .buy-manifest-table tbody tr td,
+  body[data-theme="vellum"] .buy-manifest-table tbody tr td {
+    background: transparent;
+  }
+
+  .buy-manifest-table td::before {
+    content: attr(data-label);
+    font-size: 0.67rem;
+    font-weight: 650;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--zs-ink-soft);
+    flex-shrink: 0;
+  }
 }
 
 @media (max-width: 640px) {
@@ -717,5 +1089,74 @@ body[data-theme="vellum"] .buy-summary-row.is-credit .buy-summary-val {
   .buy-summary-card,
   .buy-manifest-panel {
     padding: 18px 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .buy-addon-item {
+    padding: 12px;
+    gap: 10px;
+  }
+  .buy-actions-row .zs-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buy-tier-card,
+  .buy-addon-item,
+  .buy-addon-item input[type="checkbox"],
+  .buy-addon-item input[type="checkbox"]::before,
+  .buy-addon-item input[type="checkbox"]::after,
+  .buy-json-status,
+  .buy-json-pre {
+    transition: none !important;
+  }
+
+  .buy-tier-card:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+@media print {
+  .buy-hero {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    padding: 20px 0 !important;
+  }
+
+  .buy-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .buy-summary-column {
+    position: static !important;
+  }
+
+  .buy-panel,
+  .buy-summary-card,
+  .buy-manifest-panel,
+  .buy-tier-card,
+  .buy-notice-banner,
+  .buy-static-verify-card {
+    background: #FAF8F2 !important;
+    color: #0D1014 !important;
+    border: 1px solid rgba(13, 16, 20, 0.22) !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .buy-json-pre,
+  .buy-manifest-table-wrap {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .buy-hero-links,
+  .buy-actions-row {
+    display: none !important;
   }
 }

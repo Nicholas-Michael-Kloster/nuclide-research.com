@@ -26,6 +26,16 @@
       }
     });
 
+    if (typeof MutationObserver === "function" && document.body) {
+      var bodyObserver = new MutationObserver(function () {
+        var bTheme = document.body.getAttribute("data-theme");
+        if (bTheme === "nocturnal" || bTheme === "vellum") {
+          applyLocalTheme(bTheme, toggleBtn);
+        }
+      });
+      bodyObserver.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function () {
         var curSite = window.ZoeTheme && typeof window.ZoeTheme.get === "function"

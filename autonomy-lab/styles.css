@@ -1,40 +1,43 @@
 /* Zoe Swellmark Autonomy Lab - Quiet Sovereign Luxury Stylesheet (Zero CDN, WCAG AA/AAA) */
 
-html[data-theme="dark"] body.al-body,
 body.al-body,
-body.al-body[data-theme="nocturnal"] {
+body.al-body[data-theme="nocturnal"],
+html[data-theme="dark"] body.al-body:not([data-theme="vellum"]) {
   --bg-canvas: #090B0E;
   --bg-surface: #12171E;
   --bg-elevated: #181F28;
   --border-subtle: rgba(236, 232, 220, 0.10);
-  --border-strong: rgba(236, 232, 220, 0.20);
+  --border-strong: rgba(236, 232, 220, 0.22);
   --text-primary: #ECE8DC;
-  --text-muted: #C5C0B2;
+  --text-muted: #C8C3B5;
   --accent-primary: #72C7E3;
-  --accent-secondary: #FBBF24;
+  --accent-secondary: #F0BC5E;
   --accent-tertiary: #34D399;
-  --accent-danger: #FB7185;
+  --accent-danger: #F0BC5E;
   --accent-contrast-text: #090B0E;
-  --svg-grid: #1E2733;
-  --svg-axis: #6B7888;
+  --svg-grid: #232D3B;
+  --svg-axis: #7D8B9D;
+  --svg-label-ink: #D8D3C5;
 }
 
-html[data-theme="light"] body.al-body,
+html[data-theme="light"] body.al-body:not([data-theme="nocturnal"]),
+html body.al-body[data-theme="vellum"],
 body.al-body[data-theme="vellum"] {
   --bg-canvas: #F4F1E8;
   --bg-surface: #FAF8F2;
   --bg-elevated: #EFECE1;
-  --border-subtle: rgba(13, 16, 20, 0.11);
-  --border-strong: rgba(13, 16, 20, 0.22);
+  --border-subtle: rgba(13, 16, 20, 0.12);
+  --border-strong: rgba(13, 16, 20, 0.24);
   --text-primary: #0D1014;
-  --text-muted: #2B3138;
+  --text-muted: #222830;
   --accent-primary: #15485A;
-  --accent-secondary: #78350F;
+  --accent-secondary: #8F5B08;
   --accent-tertiary: #065F46;
-  --accent-danger: #9F1239;
+  --accent-danger: #78350F;
   --accent-contrast-text: #FAF8F2;
-  --svg-grid: #DDD7C7;
-  --svg-axis: #5E6670;
+  --svg-grid: #D5CEBC;
+  --svg-axis: #3C4450;
+  --svg-label-ink: #161B22;
 }
 
 *,
@@ -461,9 +464,10 @@ body.al-body .main-stack code {
 }
 
 .svg-label {
-  fill: var(--text-muted);
+  fill: var(--svg-label-ink);
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-  font-size: 11px;
+  font-size: 11.5px;
+  font-weight: 550;
   font-variant-numeric: tabular-nums;
 }
 
@@ -471,7 +475,7 @@ body.al-body .main-stack code {
   fill: var(--text-primary);
   font-family: var(--font-sans, system-ui, system-ui, sans-serif);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .svg-line-0 {
@@ -574,6 +578,15 @@ body.al-body .main-stack code {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--bg-surface);
+}
+
+.table-scroll + .table-scroll {
+  margin-top: 12px;
 }
 
 .data-table {
@@ -585,10 +598,14 @@ body.al-body .main-stack code {
 
 .data-table th,
 .data-table td {
-  padding: 9px 10px;
+  padding: 9px 11px;
   text-align: left;
   border-bottom: 1px solid var(--border-subtle);
   white-space: nowrap;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .data-table th {
@@ -803,5 +820,38 @@ body.al-body .main-stack code {
 
   .kpi-mini-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  }
+
+  #domain-matrix-table th:first-child,
+  #domain-matrix-table td:first-child,
+  #quadrature-table th:first-child,
+  #quadrature-table td:first-child,
+  #compare-rulers-table th:first-child,
+  #compare-rulers-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background-color: var(--bg-surface);
+    box-shadow: 1px 0 0 var(--border-subtle);
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 520px) {
+  .data-table {
+    font-size: 0.8125rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 9px;
+  }
+}
+
+@media (max-width: 389px) {
+  .kpi-mini-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

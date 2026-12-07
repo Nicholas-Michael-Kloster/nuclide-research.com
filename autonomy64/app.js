@@ -68,6 +68,20 @@
       syncThemeButtons(targetHtml);
     });
 
+    if (typeof MutationObserver === 'function' && document.body) {
+      var bodyObs = new MutationObserver(function () {
+        var bTheme = document.body.getAttribute('data-theme');
+        if (bTheme === 'vellum' && document.documentElement.getAttribute('data-theme') !== 'vellum') {
+          document.documentElement.setAttribute('data-theme', 'vellum');
+          syncThemeButtons('vellum');
+        } else if (bTheme === 'nocturnal' && document.documentElement.getAttribute('data-theme') === 'vellum') {
+          document.documentElement.setAttribute('data-theme', 'nocturnal');
+          syncThemeButtons('nocturnal');
+        }
+      });
+      bodyObs.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+
     var initialFolio = window.ZoeTheme && typeof window.ZoeTheme.get === 'function'
       ? window.ZoeTheme.get()
       : (document.body && document.body.getAttribute('data-theme') === 'vellum' ? 'vellum' : 'nocturnal');

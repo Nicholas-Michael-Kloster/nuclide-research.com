@@ -274,7 +274,7 @@ test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced 
   }
 });
 
-test("all 28 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
+test("all 28 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe63", () => {
   const pageIds = new Map();
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -296,16 +296,16 @@ test("all 28 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
     assert.equal(/\sstyle\s*=/i.test(html), false, `${rel} must contain zero inline style= attributes`);
     assert.equal(/\son[a-z]+\s*=/i.test(html), false, `${rel} must contain zero inline on*= event handlers`);
     assert.equal(html.includes("\u2014") || /&mdash;/i.test(html), false, `${rel} must contain zero U+2014 or &mdash;`);
-    assert.ok(html.includes("split-system.css?v=zoe61"), `${rel} must load split-system.css?v=zoe61`);
-    assert.ok(html.includes("split-system.js?v=zoe61"), `${rel} must load split-system.js?v=zoe61`);
-    assert.ok(html.includes("chrome.js?v=zoe61"), `${rel} must load chrome.js?v=zoe61`);
+    assert.ok(html.includes("split-system.css?v=zoe63"), `${rel} must load split-system.css?v=zoe63`);
+    assert.ok(html.includes("split-system.js?v=zoe63"), `${rel} must load split-system.js?v=zoe63`);
+    assert.ok(html.includes("chrome.js?v=zoe63"), `${rel} must load chrome.js?v=zoe63`);
 
     const assetTags = html.match(/<(?:link\b[^>]*rel=["']stylesheet["']|script\b[^>]*\bsrc=)[^>]*>/gi) || [];
     assert.ok(assetTags.length >= 4, `${rel} must reference stylesheet/script assets`);
     for (const tag of assetTags) {
       const urlMatch = tag.match(/\b(?:href|src)=["']([^"']+)["']/i);
       assert.ok(urlMatch, `${rel} asset tag missing href/src: ${tag}`);
-      assert.ok(urlMatch[1].includes("?v=zoe61"), `${rel} asset tag must use ?v=zoe61: ${urlMatch[1]}`);
+      assert.ok(urlMatch[1].includes("?v=zoe63"), `${rel} asset tag must use ?v=zoe63: ${urlMatch[1]}`);
     }
 
     assert.equal(/<(?:script|img|video|source)\b[^>]*\bsrc="https?:\/\//i.test(html), false, `External CDN src forbidden in ${rel}`);
@@ -499,7 +499,7 @@ test("index.html enforces 4-screen Calm Enterprise Homepage + separated /labs/ d
   assert.ok(home.includes('data-theme="nocturnal"'), "index.html must default to Nocturnal theme");
   assert.equal(home.includes("atelier-plates.js"), false, "index.html must NOT load atelier-plates.js (zero woodcut base64 clutter on /)");
   assert.equal(home.includes("atelier.css"), false, "index.html must NOT load atelier.css");
-  assert.ok(atelierHtml.includes("../atelier-plates.js?v=zoe61"), "atelier/index.html must load ../atelier-plates.js?v=zoe61");
+  assert.ok(atelierHtml.includes("../atelier-plates.js?v=zoe63"), "atelier/index.html must load ../atelier-plates.js?v=zoe63");
   assert.ok(ablationHtml.includes("spread-gutter"), "ablation/index.html must include .spread-gutter spine inside .book-spread");
   assert.ok(ablationHtml.includes("../ablation-v3/index.html"), "ablation/index.html must link to ../ablation-v3/index.html");
 

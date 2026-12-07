@@ -3,6 +3,35 @@
  * Zero CDN | Strict CSP 'self' | Scoped under .gm-shell / body.gm-body
  */
 
+body.gm-body,
+body.gm-body[data-gem-theme="dark-nocturnal"] {
+  --desk-a: #090B0E;
+  --desk-b: #0D1116;
+  --win-bg: #12171E;
+  --win-surface: #181F28;
+  --win-chrome: #1D2631;
+  --win-ink: #ECE8DC;
+  --win-muted: #C5C0B2;
+  --win-border: #B8B3A6;
+  --accent-primary: #72C7E3;
+  --accent-early: #5EDBD0;
+  --accent-late: #34D399;
+  --accent-warn: #F0BC5E;
+  --accent-stop: #F0BC5E;
+  --accent-amber: #F0BC5E;
+  --accent-ok: #34D399;
+  --card-stop-bg: #291E10;
+  --card-wait-bg: #291E10;
+  --card-note-bg: #10251A;
+  --grid-line: #6F8094;
+  --tty-bg: #050709;
+  --tty-fg: #72FFAA;
+  --shadow-ink: #050709;
+  --font-ui: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+html[data-theme="light"] body.gm-body:not([data-gem-theme="sm124-mono"]),
+body.gm-body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]),
 body.gm-body[data-gem-theme="gem-color"] {
   --desk-a: #aebec4;
   --desk-b: #eff4f6;
@@ -14,14 +43,15 @@ body.gm-body[data-gem-theme="gem-color"] {
   --win-border: #10161a;
   --accent-primary: #0b5d7a;
   --accent-early: #155f64;
-  --accent-late: #6b2d5c;
-  --accent-warn: #8c3d00;
-  --accent-stop: #9e1919;
+  --accent-late: #0b5d7a;
+  --accent-warn: #78350F;
+  --accent-stop: #78350F;
+  --accent-amber: #78350F;
   --accent-ok: #165c31;
-  --card-stop-bg: #fff5f5;
+  --card-stop-bg: #fffbf0;
   --card-wait-bg: #fffbf0;
   --card-note-bg: #f2fbf5;
-  --grid-line: #6b7d87;
+  --grid-line: #5a6b75;
   --tty-bg: #0c1912;
   --tty-fg: #5bf799;
   --shadow-ink: rgba(16, 22, 26, 0.85);
@@ -42,6 +72,7 @@ body.gm-body[data-gem-theme="sm124-mono"] {
   --accent-late: #000000;
   --accent-warn: #000000;
   --accent-stop: #000000;
+  --accent-amber: #000000;
   --accent-ok: #000000;
   --card-stop-bg: #ffffff;
   --card-wait-bg: #ffffff;
@@ -50,32 +81,6 @@ body.gm-body[data-gem-theme="sm124-mono"] {
   --tty-bg: #000000;
   --tty-fg: #ffffff;
   --shadow-ink: #000000;
-  --font-ui: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
-}
-
-body.gm-body,
-body.gm-body[data-gem-theme="dark-nocturnal"] {
-  --desk-a: #090B0E;
-  --desk-b: #0D1116;
-  --win-bg: #12171E;
-  --win-surface: #181F28;
-  --win-chrome: #1D2631;
-  --win-ink: #ECE8DC;
-  --win-muted: #C5C0B2;
-  --win-border: #B8B3A6;
-  --accent-primary: #72C7E3;
-  --accent-early: #5EDBD0;
-  --accent-late: #E09BE0;
-  --accent-warn: #FBBF24;
-  --accent-stop: #FB7185;
-  --accent-ok: #34D399;
-  --card-stop-bg: #2A141A;
-  --card-wait-bg: #291E10;
-  --card-note-bg: #10251A;
-  --grid-line: #6F8094;
-  --tty-bg: #050709;
-  --tty-fg: #72FFAA;
-  --shadow-ink: #050709;
   --font-ui: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
 }
 
@@ -220,7 +225,8 @@ body.gm-body.ns-split-ready {
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 270px;
+  min-width: 260px;
+  max-width: calc(100vw - 24px);
   background: var(--win-bg);
   border: 2px solid var(--win-border);
   box-shadow: 4px 4px 0 var(--shadow-ink);
@@ -448,15 +454,18 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
   color: var(--win-bg);
 }
 
-.gm-shell .gem-btn.danger {
-  border-color: var(--accent-stop);
-  color: var(--accent-stop);
-  box-shadow: 2px 2px 0 var(--accent-stop);
+.gm-shell .gem-btn.danger,
+.gm-shell #btnPushInstab {
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+  box-shadow: 2px 2px 0 var(--accent-amber);
 }
 
 .gm-shell .gem-btn.danger:hover,
-.gm-shell .gem-btn.danger.selected {
-  background: var(--accent-stop);
+.gm-shell .gem-btn.danger.selected,
+.gm-shell #btnPushInstab:hover,
+.gm-shell #btnPushInstab.selected {
+  background: var(--accent-amber);
   color: var(--win-bg);
 }
 
@@ -508,7 +517,9 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
   }
 }
 
-.gm-shell .gem-desktop[data-aes-layout="single"] .gem-window:not([data-active="true"]) {
+.gm-shell .gem-desktop[data-aes-layout="single"] .gem-window:not([data-active="true"]),
+.gm-shell .gem-window[hidden],
+.gm-shell .gem-modal-backdrop[hidden] {
   display: none;
 }
 
@@ -669,6 +680,7 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
   font-size: 11px;
   margin-top: 2px;
   color: var(--win-muted);
+  overflow-wrap: anywhere;
 }
 
 /* VDI Canvas Containers */
@@ -1114,6 +1126,12 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .rule-card.fired-note .rule-
   gap: 14px;
   align-items: start;
   margin-bottom: 14px;
+}
+
+.gm-shell #gemAlertIconCanvas {
+  width: 40px;
+  height: 40px;
+  display: block;
 }
 
 .gm-shell .gem-alert-lines {

@@ -115,18 +115,47 @@
     return normalized;
   }
 
+  function getCurrentBodyAura() {
+    if (document && document.body && typeof document.body.getAttribute === "function") {
+      var current = document.body.getAttribute("data-aura");
+      if (isValidAura(current)) {
+        return current;
+      }
+    }
+    return "aqua";
+  }
+
   function syncAuraControls(normalized) {
     var swatches = safeQueryAll("[data-aura-pick]");
     for (var i = 0; i < swatches.length; i += 1) {
       var btn = swatches[i];
+      if (!btn || typeof btn.getAttribute !== "function") continue;
       var match = btn.getAttribute("data-aura-pick") === normalized;
-      btn.classList.toggle("is-active", match);
-      btn.setAttribute("aria-pressed", match ? "true" : "false");
+      if (btn.classList && typeof btn.classList.toggle === "function") {
+        btn.classList.toggle("is-active", match);
+      }
+      if (typeof btn.setAttribute === "function") {
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
+      }
+    }
+    var selAura = safeGetById("selAura");
+    if (selAura && selAura.value !== normalized) {
+      selAura.value = normalized;
+    }
+  }
+
+  function dispatchAuraEvent(normalizedAura) {
+    try {
+      if (typeof window !== "undefined" && typeof window.CustomEvent === "function" && typeof window.dispatchEvent === "function") {
+        window.dispatchEvent(new window.CustomEvent("zoe-aura-change", { detail: { aura: normalizedAura } }));
+      }
+    } catch (_err) {
+      // CustomEvent unavailable in constrained VM
     }
   }
 
   function applyAuraVisuals(aura) {
-    var normalized = isValidAura(aura) ? aura : "ruby";
+    var normalized = isValidAura(aura) ? aura : getCurrentBodyAura();
     if (document && document.body && typeof document.body.setAttribute === "function") {
       document.body.setAttribute("data-aura", normalized);
     }
@@ -134,7 +163,7 @@
     return normalized;
   }
 
-  function applyAura(aura) {
+  function applyAura(aura, silentEvent) {
     var normalized = applyAuraVisuals(aura);
     try {
       if (window && window.localStorage) {
@@ -142,6 +171,9 @@
       }
     } catch (_err) {
       // Storage unavailable
+    }
+    if (!silentEvent) {
+      dispatchAuraEvent(normalized);
     }
     return normalized;
   }
@@ -156,9 +188,10 @@
       }
     } catch (_err) {
       savedTheme = null;
+      savedAura = null;
     }
     applyThemeVisuals(savedTheme === "vellum" ? "vellum" : "nocturnal");
-    applyAuraVisuals(isValidAura(savedAura) ? savedAura : "ruby");
+    applyAuraVisuals(isValidAura(savedAura) ? savedAura : getCurrentBodyAura());
   }
 
   function bindThemeButton(btn) {
@@ -251,6 +284,15 @@
     },
     sync: function (theme) {
       return applyThemeVisuals(theme);
+    },
+    getAura: function () {
+      return getCurrentBodyAura();
+    },
+    applyAura: function (aura, silentEvent) {
+      return applyAura(aura, silentEvent);
+    },
+    syncAura: function (aura) {
+      return applyAuraVisuals(aura);
     },
     bind: bindThemeButton
   };
@@ -345,6 +387,8 @@
     var auraSwatches = safeQueryAll("[data-aura-pick]");
     for (var i = 0; i < auraSwatches.length; i += 1) {
       (function (btn) {
+        if (!btn || typeof btn.getAttribute !== "function" || btn.getAttribute("data-aura-bound") === "1") return;
+        btn.setAttribute("data-aura-bound", "1");
         btn.addEventListener("click", function () {
           var picked = btn.getAttribute("data-aura-pick");
           if (isValidAura(picked)) {
@@ -352,6 +396,16 @@
           }
         });
       })(auraSwatches[i]);
+    }
+
+    var selAura = safeGetById("selAura");
+    if (selAura && typeof selAura.getAttribute === "function" && selAura.getAttribute("data-aura-bound") !== "1") {
+      selAura.setAttribute("data-aura-bound", "1");
+      selAura.addEventListener("change", function () {
+        if (isValidAura(selAura.value)) {
+          applyAura(selAura.value);
+        }
+      });
     }
 
     if (!window.__zoeCopyDelegated && document && typeof document.addEventListener === "function") {

@@ -3,9 +3,9 @@
  * Zero CDN | Strict CSP 'self' | >= 44px controls | Scoped under .es-shell / body.es-body
  */
 
-html[data-theme="dark"] body.es-body,
+html[data-theme="dark"] body.es-body:not([data-theme="vellum"]),
 body.es-body,
-body.es-body[data-theme="nocturnal"] {
+html body.es-body[data-theme="nocturnal"] {
   --bg-canvas: #090B0E;
   --bg-surface: #12171E;
   --bg-surface-alt: #0D1116;
@@ -22,9 +22,9 @@ body.es-body[data-theme="nocturnal"] {
   --accent-contrast-text: #090B0E;
 
   --color-knee: #72C7E3;
-  --color-ankle: #FBBF24;
+  --color-ankle: #E89958;
   --color-arm: #34D399;
-  --color-wc: #F472B6;
+  --color-wc: #F0BC5E;
   --color-coupled: #A78BFA;
 
   --status-green-text: #6EE7B7;
@@ -35,9 +35,9 @@ body.es-body[data-theme="nocturnal"] {
   --status-yellow-bg: rgba(234, 179, 8, 0.16);
   --status-yellow-border: rgba(250, 204, 21, 0.48);
 
-  --status-red-text: #FDA4AF;
-  --status-red-bg: rgba(244, 63, 94, 0.18);
-  --status-red-border: rgba(251, 113, 133, 0.55);
+  --status-red-text: #FCA586;
+  --status-red-bg: rgba(194, 65, 12, 0.20);
+  --status-red-border: rgba(234, 88, 12, 0.52);
 
   --canvas-bg: #050709;
   --canvas-grid: #1B232E;
@@ -56,7 +56,8 @@ body.es-body[data-theme="nocturnal"] {
 }
 
 html[data-theme="light"] body.es-body,
-body.es-body[data-theme="vellum"] {
+html[data-theme="vellum"] body.es-body,
+html body.es-body[data-theme="vellum"] {
   --bg-canvas: #F4F1E8;
   --bg-surface: #FAF8F2;
   --bg-surface-alt: #EAE5D7;
@@ -73,9 +74,9 @@ body.es-body[data-theme="vellum"] {
   --accent-contrast-text: #FFFFFF;
 
   --color-knee: #15485A;
-  --color-ankle: #92400E;
+  --color-ankle: #9A3412;
   --color-arm: #065F46;
-  --color-wc: #9D174D;
+  --color-wc: #854D0E;
   --color-coupled: #5B21B6;
 
   --status-green-text: #065F46;
@@ -87,8 +88,8 @@ body.es-body[data-theme="vellum"] {
   --status-yellow-border: rgba(161, 98, 7, 0.55);
 
   --status-red-text: #991B1B;
-  --status-red-bg: rgba(225, 29, 72, 0.10);
-  --status-red-border: rgba(190, 18, 60, 0.55);
+  --status-red-bg: rgba(180, 60, 14, 0.10);
+  --status-red-border: rgba(154, 52, 18, 0.50);
 
   --canvas-bg: #FAF8F2;
   --canvas-grid: #D8D2C2;
@@ -603,6 +604,24 @@ body.es-body.ns-split-ready {
   background-color: var(--accent-primary-bg);
 }
 
+.es-shell .preset-btn.is-active .preset-desc {
+  color: var(--text-secondary);
+}
+
+.es-shell .ctrl-select {
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+  max-height: 52px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--es-border-strong);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
 .es-shell .preset-name {
   font-size: 0.82rem;
   font-weight: 700;
@@ -1002,6 +1021,30 @@ body.es-body.ns-split-ready {
 .es-shell .summary-table th {
   color: var(--text-muted);
   font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .es-shell .summary-table {
+    table-layout: fixed;
+    font-size: 0.68rem;
+  }
+
+  .es-shell .summary-table th,
+  .es-shell .summary-table td {
+    padding: 0.42rem 0.16rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .es-shell .summary-table th:first-child,
+  .es-shell .summary-table td:first-child {
+    width: 26%;
+  }
+
+  .es-shell .summary-table th:nth-child(2),
+  .es-shell .summary-table td:nth-child(2) {
+    width: 10%;
+  }
 }
 
 .es-shell .notes-box {

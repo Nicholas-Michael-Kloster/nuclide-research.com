@@ -8,44 +8,34 @@
   <meta name="description" content="Ablation v3.0 + GEM: plain-English stripped firmware analysis, 4-layer noise ablation, 37+ ISAs, CellGemma CFG min-cut, 16+ ISA taint + Z3 PathSolver, 69-module L0-L7 pipeline, ZoeSafetyNet, 620 reference docs, and enterprise editions ($2,499 to $39,999/yr).">
   <meta name="theme-color" content="#09090B">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../split-system.css?v=zoe61">
-  <link rel="stylesheet" href="./portal.css?v=zoe61">
+  <link rel="stylesheet" href="../split-system.css?v=zoe63">
+  <link rel="stylesheet" href="./portal.css?v=zoe63">
+  <link rel="stylesheet" href="./ablation-v3.css?v=zoe63">
 </head>
-<body data-theme="nocturnal">
+<body data-theme="nocturnal" data-aura="aqua">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="zs-nav-bar">
-    <div class="zs-shell zs-nav-inner">
-      <a class="zs-brand" href="#top" aria-label="Ablation v3.0 + GEM Portal Home">
-        <svg class="zs-brand-svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
-          <polygon points="32,6 56,28 32,58 8,28" fill="#E11D48" stroke="#FB7185" stroke-width="2.5"/>
-          <polygon points="32,12 48,28 32,50 16,28" fill="#9F1239"/>
-          <path d="M32 18 C36 10, 46 10, 44 18 C40 20, 35 20, 32 18 Z" fill="#34D399"/>
-          <path d="M32 18 C28 11, 20 12, 22 18 C25 20, 29 20, 32 18 Z" fill="#2DD4BF"/>
-        </svg>
-        <span class="zs-brand-title">ABL&#8704;TION v3.0 + GEM</span>
-        <span class="zs-brand-sub">37+ ISAs</span>
-      </a>
+  <div class="zs-nav-bar ab3-topbar" role="region" aria-label="In-page workbench jump bar">
+    <div class="zs-shell zs-nav-inner ab3-topbar-inner">
+      <a class="ab3-topbar-label" href="#top">WORKBENCH SECTIONS &middot; v3.0</a>
 
-      <nav class="zs-nav-links" aria-label="Portal sections and Wave-5 routes">
-        <a class="zs-nav-link" href="#what-is-ablation">Start Here</a>
-        <a class="zs-nav-link" href="#workbench-preview">RE Bench</a>
-        <a class="zs-nav-link" href="#safety-net">ZoeSafetyNet</a>
-        <a class="zs-nav-link" href="#pipeline">Pipeline</a>
-        <a class="zs-nav-link" href="#all-capabilities">ISAs &amp; Caps</a>
-        <a class="zs-nav-link" href="#documentation">620 Docs</a>
-        <a class="zs-nav-link" href="#editions">Editions</a>
-        <a class="zs-nav-link" href="../buy/index.html">Buy</a>
+      <nav class="zs-nav-links ab3-jump-links" aria-label="Portal sections and Wave-5 routes">
+        <a class="zs-nav-link ab3-jump-link" href="#what-is-ablation">Start Here</a>
+        <a class="zs-nav-link ab3-jump-link" href="#workbench-preview">RE Bench</a>
+        <a class="zs-nav-link ab3-jump-link" href="#safety-net">ZoeSafetyNet</a>
+        <a class="zs-nav-link ab3-jump-link" href="#pipeline">Pipeline</a>
+        <a class="zs-nav-link ab3-jump-link" href="#all-capabilities">ISAs &amp; Caps</a>
+        <a class="zs-nav-link ab3-jump-link" href="#documentation">620 Docs</a>
+        <a class="zs-nav-link ab3-jump-link" href="#editions">Editions</a>
+        <a class="zs-nav-link ab3-jump-link" href="../buy/index.html">Buy</a>
       </nav>
 
-      <div class="zs-nav-actions">
-        <button type="button" id="openSearchBtn" class="btn">Search All</button>
-        <button type="button" id="themeToggle" data-theme-toggle="true" class="btn btn-primary" aria-pressed="true" aria-label="Switch to Daylight Vellum theme">
-          <span id="themeToggleLabel">Light</span>
-        </button>
+      <div class="zs-nav-actions ab3-topbar-actions">
+        <button type="button" id="openSearchBtn" class="ab3-util-pill" aria-haspopup="dialog" aria-controls="searchModal">Search 620 Docs</button>
+        <button type="button" id="themeToggle" data-theme-toggle="true" class="ab3-util-pill ab3-theme-pill" aria-pressed="true" aria-label="Switch to Daylight Vellum theme"><span class="ab3-theme-prefix">Theme:</span> <span id="themeToggleLabel">Light</span></button>
       </div>
     </div>
-  </header>
+  </div>
 
   <main id="main-content" tabindex="-1">
     <section id="top" class="ab-hero" aria-labelledby="ovHeroHeading">
@@ -83,12 +73,12 @@
             <div id="heroArtStage" class="art-stage"></div>
             <div class="pane-head">
               <div class="chip-group" id="heroArtSwitcher" role="tablist" aria-label="Select Ablation emblem style">
-                <button type="button" class="chip-btn is-active" role="tab" aria-selected="true" data-art="pinkInkWordmark">1A Pink Ink</button>
+                <button type="button" class="chip-btn is-active" role="tab" aria-selected="true" data-art="pinkInkWordmark">1A Mineral Plate</button>
                 <button type="button" class="chip-btn" role="tab" aria-selected="false" data-art="rivetedWordmark">1B Riveted</button>
-                <button type="button" class="chip-btn" role="tab" aria-selected="false" data-art="neonGlow">1C Neon</button>
-                <button type="button" class="chip-btn" role="tab" aria-selected="false" data-art="rubyGem">Ruby GEM</button>
+                <button type="button" class="chip-btn" role="tab" aria-selected="false" data-art="neonGlow">1C Trace</button>
+                <button type="button" class="chip-btn" role="tab" aria-selected="false" data-art="rubyGem">GEM Crest</button>
               </div>
-              <button type="button" class="btn" id="heroZoomArtBtn">Zoom Plate</button>
+              <button type="button" class="btn" id="heroZoomArtBtn" aria-haspopup="dialog" aria-controls="artModal">Zoom Plate</button>
             </div>
           </div>
         </div>
@@ -228,7 +218,7 @@
           </div>
 
           <div class="bench-3pane">
-            <div class="pane-box">
+            <div class="pane-box bench-pane bench-pane-targets">
               <div class="pane-head">
                 <h4>1. Target Binary</h4>
                 <span class="code-pill">SHA-256 CACHE</span>
@@ -236,7 +226,7 @@
               <div id="benchSampleList" class="preset-stack" role="tablist" aria-label="Binary target presets"></div>
             </div>
 
-            <div class="pane-box">
+            <div class="pane-box bench-pane bench-pane-stage">
               <div class="pane-head">
                 <h4>2. Inspection Stage</h4>
                 <span id="benchMetaLabel" class="code-pill">ARM64 &middot; ELF64</span>
@@ -248,7 +238,7 @@
               </div>
             </div>
 
-            <div class="pane-box">
+            <div class="pane-box bench-pane bench-pane-gate">
               <div class="pane-head">
                 <h4>3. Safety &amp; Decision Gate</h4>
                 <span id="benchRegimeBadge" class="regime-badge is-act">ANSWER</span>
@@ -480,7 +470,7 @@
             </div>
           </div>
 
-          <aside class="pane-box" id="pipeInspector" aria-live="polite"></aside>
+          <aside class="pane-box pipeline-inspector" id="pipeInspector" aria-live="polite"></aside>
         </div>
       </div>
     </section>
@@ -612,7 +602,7 @@
           <pre id="setupCmdOut" class="trace-pre"></pre>
           <ul id="setupChecksOut" class="setup-checks"></ul>
           <div class="btn-row">
-            <button type="button" class="btn btn-primary" data-copy-target="setupCmdOut">Copy Bootstrap Commands</button>
+            <button type="button" class="btn" data-copy-target="setupCmdOut">Copy Bootstrap Commands</button>
           </div>
         </div>
 
@@ -634,10 +624,10 @@
               <input id="quoteSeatsInput" type="number" min="1" max="100" value="1" class="text-input">
             </div>
           </div>
-          <div class="spacer-top">
-            <label class="check-row"><input type="checkbox" id="quoteTeamsChk"> Add Git-backed <strong>Teams Collaboration (+$4,999 / yr)</strong> (Expert / Ultimate)</label>
-            <label class="check-row"><input type="checkbox" id="quoteFloatingChk"> Add On-Premise <strong>Floating Seat Server (+$9,999 / yr)</strong> (Expert / Ultimate)</label>
-            <label class="check-row"><input type="checkbox" id="quoteZoeBundleChk"> Apply <strong>15% Paired Zoe Bundle Credit</strong> on base workstation seats</label>
+          <div class="spacer-top check-stack">
+            <label class="check-row" for="quoteTeamsChk"><input type="checkbox" id="quoteTeamsChk"><span>Add Git-backed <strong>Teams Collaboration (+$4,999 / yr)</strong> (Expert / Ultimate)</span></label>
+            <label class="check-row" for="quoteFloatingChk"><input type="checkbox" id="quoteFloatingChk"><span>Add On-Premise <strong>Floating Seat Server (+$9,999 / yr)</strong> (Expert / Ultimate)</span></label>
+            <label class="check-row" for="quoteZoeBundleChk"><input type="checkbox" id="quoteZoeBundleChk"><span>Apply <strong>15% Paired Zoe Bundle Credit</strong> on base workstation seats</span></label>
           </div>
           <pre id="quoteSummaryOut" class="trace-pre spacer-top" aria-live="polite"></pre>
           <div class="btn-row">
@@ -723,9 +713,9 @@
     </div>
   </div>
 
-  <script src="../chrome.js?v=zoe61" defer></script>
-  <script src="../split-system.js?v=zoe61" defer></script>
-  <script src="./portal_data.js?v=zoe61" defer></script>
-  <script src="./portal.js?v=zoe61" defer></script>
+  <script src="../chrome.js?v=zoe63" defer></script>
+  <script src="../split-system.js?v=zoe63" defer></script>
+  <script src="./portal_data.js?v=zoe63" defer></script>
+  <script src="./portal.js?v=zoe63" defer></script>
 </body>
 </html>

@@ -1,0 +1,610 @@
+/* ==========================================================================
+   nuclide-research.com/ablation-v3/ablation-v3.css
+   Compact 44px In-Page Workbench Jump Bar & Mineral Teal Cohesion Overrides
+   Zero External CDNs | Strict CSP 'self' | WCAG AA/AAA Contrast in Both Themes
+   ========================================================================== */
+
+:root {
+  --zs-accent: #2E6E86;
+  --zs-accent-soft: #72C7E3;
+  --zs-accent-ink: #FFFFFF;
+  --zs-tint-rose: rgba(114, 199, 227, 0.14);
+}
+
+body[data-theme="vellum"] {
+  --zs-accent: #15485A;
+  --zs-accent-soft: #155E75;
+  --zs-accent-ink: #FFFFFF;
+  --zs-tint-rose: rgba(21, 72, 90, 0.08);
+}
+
+body[data-aura="aqua"] {
+  --zs-accent: #2E6E86;
+  --zs-accent-soft: #72C7E3;
+  --zs-accent-ink: #FFFFFF;
+}
+
+body[data-theme="vellum"][data-aura="aqua"] {
+  --zs-accent: #15485A;
+  --zs-accent-soft: #155E75;
+  --zs-accent-ink: #FFFFFF;
+}
+
+/* ==========================================================================
+   52px Recessed Single-Row In-Page Workbench Jump Bar (.ab3-topbar)
+   ========================================================================== */
+.zs-nav-bar.ab3-topbar {
+  position: static;
+  z-index: 80;
+  height: 52px;
+  min-height: 52px;
+  background: #0C1016;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(236, 232, 220, 0.12);
+}
+
+body[data-theme="vellum"] .zs-nav-bar.ab3-topbar {
+  background: #EAE5D7;
+  border-bottom: 1px solid rgba(21, 72, 90, 0.20);
+}
+
+.ab3-topbar .ab3-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0 24px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.ab3-topbar .ab3-topbar-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.ab3-topbar-label {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  min-height: 44px;
+  padding: 0 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #72C7E3;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+body[data-theme="vellum"] .ab3-topbar-label {
+  color: #15485A;
+}
+
+.ab3-topbar-label:hover {
+  color: var(--zs-ink);
+}
+
+.ab3-topbar .ab3-jump-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.ab3-topbar .ab3-jump-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  min-height: 44px;
+  padding: 0 9px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 540;
+  color: #C5C0B2;
+  white-space: nowrap;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+body[data-theme="vellum"] .ab3-topbar .ab3-jump-link {
+  color: #2B3138;
+}
+
+.ab3-topbar .ab3-jump-link:hover {
+  color: var(--zs-ink);
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: #72C7E3;
+}
+
+body[data-theme="vellum"] .ab3-topbar .ab3-jump-link:hover {
+  border-bottom-color: #15485A;
+}
+
+.ab3-topbar .ab3-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.ab3-util-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 232, 220, 0.22);
+  background: rgba(236, 232, 220, 0.05);
+  color: #ECE8DC;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 560;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+body[data-theme="vellum"] .ab3-util-pill {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.22);
+  color: #0D1014;
+}
+
+.ab3-util-pill:hover {
+  border-color: #72C7E3;
+  background: rgba(114, 199, 227, 0.12);
+  color: #ECE8DC;
+}
+
+body[data-theme="vellum"] .ab3-util-pill:hover {
+  border-color: #15485A;
+  background: #EFECE1;
+  color: #0D1014;
+}
+
+.ab3-theme-prefix {
+  color: #C5C0B2;
+}
+
+body[data-theme="vellum"] .ab3-theme-prefix {
+  color: #2B3138;
+}
+
+/* ==========================================================================
+   Mineral Teal CTA, Kickers, Chips, Cards & SVG Crest Harmonization
+   ========================================================================== */
+.ab-hero {
+  background:
+    radial-gradient(ellipse 68% 46% at 50% 6%, rgba(46, 110, 134, 0.14), transparent 68%),
+    radial-gradient(ellipse 52% 40% at 78% 22%, rgba(217, 155, 38, 0.045), transparent 66%),
+    var(--zs-bg);
+}
+
+body[data-theme="vellum"] .ab-hero {
+  background:
+    radial-gradient(ellipse 68% 46% at 50% 6%, rgba(27, 82, 102, 0.065), transparent 68%),
+    radial-gradient(ellipse 52% 40% at 78% 22%, rgba(120, 53, 15, 0.03), transparent 66%),
+    var(--zs-bg);
+}
+
+/* Machined Mineral Teal secondary accent button (5.69:1 AA dark, 9.97:1 AAA vellum) */
+.btn-accent {
+  background: #2E6E86;
+  border-color: #3E89A6;
+  color: #FFFFFF;
+  font-weight: 620;
+}
+
+.btn-accent:hover {
+  background: #245A6E;
+  border-color: #72C7E3;
+  color: #FFFFFF;
+}
+
+body[data-theme="vellum"] .btn-accent {
+  background: #15485A;
+  border-color: #15485A;
+  color: #FFFFFF;
+}
+
+body[data-theme="vellum"] .btn-accent:hover {
+  background: #1B5266;
+  border-color: #1B5266;
+  color: #FFFFFF;
+}
+
+.btn:hover,
+.chip-btn:hover,
+.tab-btn:hover,
+.filter-btn:hover,
+.stage-btn:hover,
+.funnel-step:hover,
+.ab-hero-pill:hover {
+  border-color: #72C7E3;
+}
+
+body[data-theme="vellum"] .btn:hover,
+body[data-theme="vellum"] .chip-btn:hover,
+body[data-theme="vellum"] .tab-btn:hover,
+body[data-theme="vellum"] .filter-btn:hover,
+body[data-theme="vellum"] .stage-btn:hover,
+body[data-theme="vellum"] .funnel-step:hover,
+body[data-theme="vellum"] .ab-hero-pill:hover {
+  border-color: #15485A;
+}
+
+.chip-btn.is-active,
+.tab-btn.is-active,
+.filter-btn.is-active,
+.stage-btn.is-active,
+.funnel-step.is-active {
+  background: rgba(46, 110, 134, 0.22);
+  border-color: #72C7E3;
+  color: #ECE8DC;
+}
+
+body[data-theme="vellum"] .chip-btn.is-active,
+body[data-theme="vellum"] .tab-btn.is-active,
+body[data-theme="vellum"] .filter-btn.is-active,
+body[data-theme="vellum"] .stage-btn.is-active,
+body[data-theme="vellum"] .funnel-step.is-active {
+  background: rgba(21, 72, 90, 0.09);
+  border-color: #15485A;
+  color: #0D1014;
+}
+
+.zs-kicker {
+  color: var(--zs-teal-text);
+}
+
+.zs-kicker-emerald {
+  color: var(--zs-emerald-text);
+}
+
+.zs-kicker-amber {
+  color: var(--zs-amber);
+}
+
+.regime-badge.is-abstain {
+  background: #1F1709;
+  color: #F0BC5E;
+  border-color: rgba(240, 188, 94, 0.42);
+}
+
+body[data-theme="vellum"] .regime-badge.is-abstain {
+  background: #FEF3C7;
+  color: #78350F;
+  border-color: rgba(120, 53, 15, 0.34);
+}
+
+.tier-card.is-featured {
+  border-color: #72C7E3;
+  box-shadow: 0 0 0 1px rgba(114, 199, 227, 0.42), var(--zs-shadow-card);
+}
+
+body[data-theme="vellum"] .tier-card.is-featured {
+  border-color: #15485A;
+  box-shadow: 0 0 0 1px rgba(21, 72, 90, 0.36), var(--zs-shadow-card);
+}
+
+.check-row input[type="checkbox"] {
+  accent-color: #2E6E86;
+}
+
+body[data-theme="vellum"] .check-row {
+  background: #F3EFE4;
+  border-color: rgba(21, 72, 90, 0.24);
+}
+
+body[data-theme="vellum"] .check-row:hover {
+  border-color: #15485A;
+  background: #EDE8DA;
+}
+
+body[data-theme="vellum"] .check-row input[type="checkbox"]::before {
+  background: #FAF8F2;
+  border-color: rgba(21, 72, 90, 0.36);
+}
+
+body[data-theme="vellum"] .check-row input[type="checkbox"]:checked::before {
+  background: #15485A;
+  border-color: #15485A;
+}
+
+body[data-theme="vellum"] .check-row input[type="checkbox"]:focus-visible::before {
+  outline-color: #15485A;
+}
+
+/* ==========================================================================
+   3-Pane RE Bench, Trace Readouts, 69-Module Pipeline Graph & Modal Contrast
+   ========================================================================== */
+.bench-3pane .bench-pane {
+  border-color: rgba(236, 232, 220, 0.16);
+  box-shadow: var(--zs-specular), var(--zs-shadow-card);
+}
+
+.bench-3pane .bench-pane > .pane-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(236, 232, 220, 0.10);
+}
+
+.bench-3pane .bench-pane h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--zs-ink);
+}
+
+.bench-3pane .preset-btn {
+  background: var(--zs-bg-elev);
+  border-color: rgba(236, 232, 220, 0.16);
+}
+
+.bench-3pane .preset-btn.is-active {
+  background: rgba(46, 110, 134, 0.24);
+  border-color: #72C7E3;
+  box-shadow: inset 3px 0 0 #72C7E3;
+}
+
+.bench-3pane .preset-btn.is-active small {
+  color: #C5C0B2;
+}
+
+body[data-theme="vellum"] .bench-3pane .bench-pane {
+  background: #FAF8F2;
+  border: 1px solid rgba(21, 72, 90, 0.28);
+  box-shadow: 0 12px 28px -16px rgba(13, 16, 20, 0.14), inset 0 1px 0 #FFFFFF;
+}
+
+body[data-theme="vellum"] .bench-3pane .bench-pane > .pane-head {
+  border-bottom: 1px solid rgba(21, 72, 90, 0.16);
+}
+
+body[data-theme="vellum"] .code-pill {
+  background: #EAE5D7;
+  border-color: rgba(21, 72, 90, 0.26);
+  color: #15485A;
+  font-weight: 600;
+}
+
+body[data-theme="vellum"] .bench-3pane .preset-btn {
+  background: #F3EFE4;
+  border-color: rgba(21, 72, 90, 0.22);
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .bench-3pane .preset-btn small {
+  color: #37414B;
+}
+
+body[data-theme="vellum"] .bench-3pane .preset-btn:hover {
+  background: #EAE5D7;
+  border-color: #15485A;
+}
+
+body[data-theme="vellum"] .bench-3pane .preset-btn.is-active {
+  background: #DCECF2;
+  border-color: #15485A;
+  color: #0D1014;
+  box-shadow: inset 3px 0 0 #15485A;
+}
+
+body[data-theme="vellum"] .bench-3pane .preset-btn.is-active small {
+  color: #15485A;
+}
+
+body[data-theme="vellum"] #benchStageTabs .chip-btn {
+  background: #F3EFE4;
+  border-color: rgba(21, 72, 90, 0.22);
+}
+
+body[data-theme="vellum"] #benchStageTabs .chip-btn.is-active {
+  background: #DCECF2;
+  border-color: #15485A;
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .bench-3pane .kv-row {
+  background: #F3EFE4;
+  border: 1px solid rgba(21, 72, 90, 0.22);
+}
+
+body[data-theme="vellum"] .bench-3pane .kv-row span {
+  color: #37414B;
+}
+
+body[data-theme="vellum"] .regime-badge.is-act {
+  background: #DCFCE7;
+  color: #064E3B;
+  border-color: rgba(6, 95, 70, 0.40);
+}
+
+body[data-theme="vellum"] .regime-badge.is-deliberate {
+  background: #FEF3C7;
+  color: #78350F;
+  border-color: rgba(120, 53, 15, 0.36);
+}
+
+body[data-theme="vellum"] .trace-pre {
+  background: #EDE8DA;
+  color: #0D1014;
+  border: 1px solid rgba(21, 72, 90, 0.28);
+  box-shadow: inset 0 1px 2px rgba(13, 16, 20, 0.05);
+  --zs-ink: #0D1014;
+  --zs-ink-soft: #2B3138;
+}
+
+/* 69-Module Pipeline Atlas & SVG Connection Graph */
+#pipeCardsPane .card.is-selected {
+  border-color: #72C7E3;
+  box-shadow: 0 0 0 1px rgba(114, 199, 227, 0.32), var(--zs-shadow-card);
+}
+
+.graph-box {
+  background: #070A0E;
+  border: 1px solid rgba(114, 199, 227, 0.24);
+}
+
+.pipe-node-group.is-match .pipe-node-rect {
+  stroke: #72C7E3;
+  stroke-width: 1.9;
+}
+
+body[data-theme="vellum"] #pipeline .stage-btn {
+  background: #FAF8F2;
+  border-color: rgba(21, 72, 90, 0.24);
+}
+
+body[data-theme="vellum"] #pipeline .stage-btn.is-active {
+  background: #DCECF2;
+  border-color: #15485A;
+  color: #0D1014;
+  box-shadow: inset 3px 0 0 #15485A;
+}
+
+body[data-theme="vellum"] #pipeCardsPane .card,
+body[data-theme="vellum"] .pipeline-inspector {
+  background: #FAF8F2;
+  border-color: rgba(21, 72, 90, 0.26);
+}
+
+body[data-theme="vellum"] #pipeCardsPane .card.is-selected {
+  border-color: #15485A;
+  box-shadow: 0 0 0 1px rgba(21, 72, 90, 0.28), var(--zs-shadow-card);
+}
+
+body[data-theme="vellum"] .graph-box {
+  background: #FAF8F2;
+  border: 1px solid rgba(21, 72, 90, 0.32);
+  box-shadow: inset 0 1px 3px rgba(13, 16, 20, 0.06);
+}
+
+body[data-theme="vellum"] .pipe-stage-lane {
+  fill: #F2EFE5;
+  stroke: rgba(21, 72, 90, 0.14);
+}
+
+body[data-theme="vellum"] .pipe-stage-label {
+  fill: #15485A;
+}
+
+body[data-theme="vellum"] .pipe-link {
+  stroke: rgba(21, 72, 90, 0.28);
+}
+
+body[data-theme="vellum"] .pipe-link.is-active-edge {
+  stroke: #15485A;
+  stroke-width: 2.2;
+}
+
+body[data-theme="vellum"] .pipe-link.is-feedback {
+  stroke: #065F46;
+  stroke-width: 1.65;
+}
+
+body[data-theme="vellum"] .pipe-node-rect {
+  fill: #FFFFFF;
+  stroke: rgba(21, 72, 90, 0.44);
+}
+
+body[data-theme="vellum"] .pipe-node-group.is-neighbor .pipe-node-rect,
+body[data-theme="vellum"] .pipe-node-group:hover .pipe-node-rect {
+  fill: #EEF5F8;
+  stroke: #15485A;
+}
+
+body[data-theme="vellum"] .pipe-node-group.is-match .pipe-node-rect {
+  stroke: #15485A;
+  stroke-width: 1.9;
+}
+
+body[data-theme="vellum"] .pipe-node-group.is-selected .pipe-node-rect {
+  fill: #DCECF2;
+  stroke: #15485A;
+  stroke-width: 2.4;
+}
+
+body[data-theme="vellum"] .pipe-node-text {
+  fill: #0D1014;
+  font-weight: 560;
+}
+
+/* Modals in Vellum & Nocturnal */
+body[data-theme="vellum"] .modal-backdrop {
+  background: rgba(13, 16, 20, 0.56);
+}
+
+body[data-theme="vellum"] .modal-card {
+  background: #FAF8F2;
+  border: 1px solid rgba(21, 72, 90, 0.30);
+}
+
+body[data-theme="vellum"] .funnel-svg-frame,
+body[data-theme="vellum"] .art-stage {
+  border-color: rgba(21, 72, 90, 0.28);
+}
+
+/* Harmonize inline SVG plates, funnel boxes, Honeycomb hub & pipeline selection */
+.funnel-svg-frame {
+  --zs-accent-soft: #72C7E3;
+}
+
+.funnel-svg-node.is-active .funnel-svg-box {
+  fill: #0E222E;
+  stroke: #72C7E3;
+}
+
+.hex-cell.is-hub {
+  fill: #0E222E;
+  stroke: #D99B26;
+}
+
+.crest-svg rect[fill="#16111B"] {
+  fill: #0E151D;
+  stroke: #72C7E3;
+}
+
+.crest-svg text[fill="#FB7185"] {
+  fill: #ECE8DC;
+}
+
+.crest-svg text[fill="#2DD4BF"] {
+  fill: #72C7E3;
+}
+
+.crest-svg polygon[fill="#E11D48"] {
+  fill: #2E6E86;
+  stroke: #72C7E3;
+}
+
+.crest-svg polygon[fill="#9F1239"] {
+  fill: #1B5266;
+}
+
+.crest-svg circle[fill="#FB7185"] {
+  fill: #D99B26;
+}
+
+@media (max-width: 680px) {
+  .ab3-topbar .ab3-topbar-inner {
+    padding: 0 16px;
+  }
+}

@@ -15,19 +15,19 @@
   <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="icon" type="image/png" href="./assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="./styles.css?v=zoe61">
-  <link rel="stylesheet" href="./zoe-studio.css?v=zoe61">
-  <link rel="stylesheet" href="./split-system.css?v=zoe61">
-  <link rel="stylesheet" href="./home.css?v=zoe61">
+  <link rel="stylesheet" href="./styles.css?v=zoe63">
+  <link rel="stylesheet" href="./zoe-studio.css?v=zoe63">
+  <link rel="stylesheet" href="./split-system.css?v=zoe63">
+  <link rel="stylesheet" href="./home.css?v=zoe63">
 </head>
-<body class="zs-home-body" data-theme="nocturnal" data-aura="ruby">
+<body class="zs-home-body" data-theme="nocturnal" data-aura="aqua">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <main id="main-content">
     <!-- ====================================================================
          SCREEN 1: ARCHITECTURAL STATEMENT + MACHINED 3-TAB PRODUCT STAGE
          ==================================================================== -->
-    <section class="zs-section home-hero-screen" id="top" aria-labelledby="heroHeading">
+    <section class="zs-section home-hero-screen home-hero" id="top" aria-labelledby="heroHeading">
       <div class="zs-shell">
         <header class="home-hero-header">
           <span class="zs-kicker home-hero-kicker">OFFLINE AI &middot; 37+ ISA BINARY PROOF &middot; EMBODIED AUTONOMY</span>
@@ -41,23 +41,45 @@
           </div>
         </header>
 
+        <div class="home-proof-ribbon tabular-nums" role="region" aria-label="Verified platform telemetry">
+          <div class="home-proof-cell">
+            <strong class="home-proof-val">37+ ISAs</strong>
+            <span class="home-proof-lbl">Static SSA &amp; Z3 Witness</span>
+          </div>
+          <div class="home-proof-cell">
+            <strong class="home-proof-val">0.00 Cloud Calls</strong>
+            <span class="home-proof-lbl">100% Air-Gapped RAM</span>
+          </div>
+          <div class="home-proof-cell">
+            <strong class="home-proof-val">0-ULP Parity</strong>
+            <span class="home-proof-lbl">6-Runtime Silicon Lockstep</span>
+          </div>
+          <div class="home-proof-cell">
+            <strong class="home-proof-val">SHA-384 Merkle</strong>
+            <span class="home-proof-lbl">114 Sealed Static Artifacts</span>
+          </div>
+        </div>
+
         <div class="home-machined-stage" id="productStage" role="region" aria-labelledby="stageRegionHeading">
           <h2 class="sr-only" id="stageRegionHeading">Interactive Product Verification Stage</h2>
 
           <div class="stage-chrome-bar">
-            <div class="stage-status-cluster">
-              <span class="stage-led" aria-hidden="true"></span>
-              <span class="stage-instrument-id tabular-nums">VERIFICATION STAGE &middot; 0.00 CLOUD CALLS</span>
+            <div class="stage-chrome-top">
+              <div class="stage-status-cluster">
+                <span class="stage-led" aria-hidden="true"></span>
+                <span class="stage-instrument-id tabular-nums">VERIFICATION STAGE &middot; 0.00 CLOUD CALLS</span>
+              </div>
+              <span class="stage-chrome-seal tabular-nums">SHA-384 MERKLE SEALED &middot; AIR-GAPPED RAM</span>
             </div>
 
             <div class="stage-tabs" id="stageProductTabs" role="tablist" aria-label="Select NuClide verification stage">
-              <button type="button" class="stage-tab is-active" role="tab" id="stageTabBinary" aria-selected="true" aria-controls="stagePaneBinary" data-stage-tab="binary">
+              <button type="button" class="stage-tab stage-top-tab is-active" role="tab" id="stageTabBinary" aria-selected="true" aria-controls="stagePaneBinary" data-stage-tab="binary">
                 01 &middot; Ablation v3.0 + GEM (Binary Proof)
               </button>
-              <button type="button" class="stage-tab" role="tab" id="stageTabZoe" aria-selected="false" aria-controls="decisionDemo" data-stage-tab="zoe">
+              <button type="button" class="stage-tab stage-top-tab" role="tab" id="stageTabZoe" aria-selected="false" aria-controls="decisionDemo" data-stage-tab="zoe">
                 02 &middot; Zoe AI (Answer &middot; Ask &middot; Abstain Gate)
               </button>
-              <button type="button" class="stage-tab" role="tab" id="stageTabAutonomy" aria-selected="false" aria-controls="stagePaneAutonomy" data-stage-tab="autonomy">
+              <button type="button" class="stage-tab stage-top-tab" role="tab" id="stageTabAutonomy" aria-selected="false" aria-controls="stagePaneAutonomy" data-stage-tab="autonomy">
                 03 &middot; Autonomy &amp; 0-ULP Silicon
               </button>
             </div>
@@ -75,7 +97,7 @@
                   <span class="stage-verdict-pill is-sat tabular-nums" id="stageBinaryVerdict">Z3 SAT &middot; WITNESS</span>
                 </div>
 
-                <div class="stage-chip-group" id="stageBinaryTargets" role="tablist" aria-label="Select firmware architecture target">
+                <div class="stage-chip-group stage-binary-targets" id="stageBinaryTargets" role="tablist" aria-label="Select firmware architecture target">
                   <button type="button" class="stage-chip is-active" role="tab" aria-selected="true" data-bin-target="arm64">ARM64 Heap Wrap</button>
                   <button type="button" class="stage-chip" role="tab" aria-selected="false" data-bin-target="tricore">TriCore ISO 26262 ECU</button>
                   <button type="button" class="stage-chip" role="tab" aria-selected="false" data-bin-target="loongarch">LoongArch64 ELF64</button>
@@ -104,7 +126,7 @@
                     <span class="stage-kicker">GRAPHICS ENVIRONMENT MANAGER &middot; 300-DPI VDI</span>
                     <h3 class="stage-panel-title">Spatial IR Control-Flow Dominator</h3>
                   </div>
-                  <div class="stage-step-pills" id="stageGemSteps" role="tablist" aria-label="Inspect GEM Spatial IR transaction step">
+                  <div class="stage-step-pills stage-gem-steps" id="stageGemSteps" role="tablist" aria-label="Inspect GEM Spatial IR transaction step">
                     <button type="button" class="stage-step-btn" role="tab" aria-selected="false" data-gem-step="state">gem state</button>
                     <button type="button" class="stage-step-btn" role="tab" aria-selected="false" data-gem-step="begin">gem begin</button>
                     <button type="button" class="stage-step-btn is-active" role="tab" aria-selected="true" data-gem-step="emit">gem emit</button>
@@ -167,7 +189,7 @@
                 </div>
 
                 <div class="stage-svg-frame">
-                  <svg id="decisionVisual" class="stage-svg" viewBox="0 0 480 228" role="img" aria-label="Candidate explanations plotted against the pre-committed evidence bar"></svg>
+                  <svg id="decisionVisual" class="stage-svg" viewBox="0 0 480 228" role="img" aria-label="Horizontal confidence diagram comparing Observed Measurement, Primary Hypothesis, Competing Hypothesis, and Negative-Control Baseline against the 60% decision threshold gate"></svg>
                 </div>
 
                 <div class="stage-foot-bar">
@@ -196,6 +218,15 @@
                   <button type="button" class="stage-chip" role="tab" aria-selected="false" data-kernel-vec="fdr">300s FDR Rewind Frame</button>
                 </div>
 
+                <div class="stage-chip-group stage-runtime-chips" id="stageRuntimeChips" role="tablist" aria-label="Inspect 0-ULP runtime target">
+                  <button type="button" class="stage-chip stage-runtime-chip is-active" role="tab" aria-selected="true" data-runtime="c99">C99</button>
+                  <button type="button" class="stage-chip stage-runtime-chip" role="tab" aria-selected="false" data-runtime="cpp17">C++17</button>
+                  <button type="button" class="stage-chip stage-runtime-chip" role="tab" aria-selected="false" data-runtime="rust">Rust</button>
+                  <button type="button" class="stage-chip stage-runtime-chip" role="tab" aria-selected="false" data-runtime="wasm">WASM</button>
+                  <button type="button" class="stage-chip stage-runtime-chip" role="tab" aria-selected="false" data-runtime="python">Python</button>
+                  <button type="button" class="stage-chip stage-runtime-chip" role="tab" aria-selected="false" data-runtime="js">JS</button>
+                </div>
+
                 <div class="stage-matrix-wrap">
                   <table class="stage-matrix-table tabular-nums" aria-label="6-runtime 0-ULP lockstep verification">
                     <thead>
@@ -206,14 +237,31 @@
                       </tr>
                     </thead>
                     <tbody id="stageKernelTableBody">
-                      <tr><td>C99</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
-                      <tr><td>C++17</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
-                      <tr><td>Rust</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
-                      <tr><td>JVM</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
-                      <tr><td>JS</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
-                      <tr><td>Python</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
+                      <tr class="stage-matrix-row is-active" data-runtime="c99" tabindex="0" aria-selected="true"><td>C99</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
+                      <tr class="stage-matrix-row" data-runtime="cpp17" tabindex="0" aria-selected="false"><td>C++17</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
+                      <tr class="stage-matrix-row" data-runtime="rust" tabindex="0" aria-selected="false"><td>Rust</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
+                      <tr class="stage-matrix-row" data-runtime="wasm" tabindex="0" aria-selected="false"><td>WASM</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
+                      <tr class="stage-matrix-row" data-runtime="python" tabindex="0" aria-selected="false"><td>Python</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
+                      <tr class="stage-matrix-row" data-runtime="js" tabindex="0" aria-selected="false"><td>JS</td><td><code>0x3FE921FB54442D18</code></td><td class="stage-ok">0 ULP</td></tr>
                     </tbody>
                   </table>
+                </div>
+
+                <div class="stage-lockstep-inspector tabular-nums" id="stageLockstepInspector" role="status" aria-live="polite">
+                  <div class="stage-inspector-head">
+                    <span class="stage-mini-tag is-teal" id="stageInspectorRuntime">C99 &middot; REFERENCE ORACLE</span>
+                    <span class="stage-mini-tag is-emerald" id="stageInspectorResidual">0.000e+00 ULP</span>
+                  </div>
+                  <div class="stage-inspector-grid">
+                    <div class="stage-inspector-row">
+                      <span class="stage-inspector-lbl">Toolchain &amp; Triple</span>
+                      <code class="stage-inspector-val" id="stageInspectorTriple">gcc 13.2 -std=c99 -ffp-contract=off &middot; x86_64-linux-gnu</code>
+                    </div>
+                    <div class="stage-inspector-row">
+                      <span class="stage-inspector-lbl">IEEE-754 Digest</span>
+                      <code class="stage-inspector-val" id="stageInspectorDigest">0x3FE921FB54442D18 &middot; sha384:9c41e8b2 &middot; 0.000e+00 ULP parity</code>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -286,6 +334,59 @@
               </div>
             </div>
 
+            <div class="home-card-diagram">
+              <svg class="home-card-svg" viewBox="0 0 360 132" role="img" aria-label="Zoe epistemic gate schematic: raw input splits into observation and hypothesis before Answer, Ask, or Abstain">
+                <rect width="360" height="132" fill="#06090D"/>
+                <rect x="0" y="0" width="360" height="22" fill="#0B1017"/>
+                <rect x="0" y="112" width="360" height="20" fill="#090E14"/>
+                <g stroke="#131E29" stroke-width="1">
+                  <line x1="0" y1="22" x2="360" y2="22"/>
+                  <line x1="0" y1="112" x2="360" y2="112"/>
+                  <line x1="96" y1="22" x2="96" y2="112"/>
+                  <line x1="238" y1="22" x2="238" y2="112"/>
+                </g>
+                <path d="M 6 28 L 6 25 L 9 25 M 354 28 L 354 25 L 351 25 M 6 106 L 6 109 L 9 109 M 354 106 L 354 109 L 351 109" fill="none" stroke="#2E6E86" stroke-width="1"/>
+                <text x="10" y="14.8" fill="#C5C0B2" font-family="monospace" font-size="8.2" font-weight="600">EPISTEMIC SPLIT SCHEMATIC</text>
+                <text x="350" y="14.8" text-anchor="end" fill="#72C7E3" font-family="monospace" font-size="8.2" font-weight="700">0.00 CLOUD</text>
+
+                <!-- Flow connectors & arrowheads -->
+                <path d="M 88 67 L 96 67 M 96 67 L 96 45.5 L 106 45.5 M 96 67 L 96 88.5 L 106 88.5" fill="none" stroke="#72C7E3" stroke-width="1.3"/>
+                <path d="M 103 43 L 107.5 45.5 L 103 48" fill="none" stroke="#72C7E3" stroke-width="1.2"/>
+                <path d="M 103 86 L 107.5 88.5 L 103 91" fill="none" stroke="#F0BC5E" stroke-width="1.2"/>
+
+                <path d="M 230 45.5 L 239 45.5 L 239 39 L 248 39 M 239 45.5 L 239 67 L 248 67 M 230 88.5 L 239 88.5 L 239 95 L 248 95" fill="none" stroke="#9E998B" stroke-width="1.2"/>
+                <path d="M 244.5 36.5 L 249 39 L 244.5 41.5" fill="none" stroke="#72C7E3" stroke-width="1.2"/>
+                <path d="M 244.5 64.5 L 249 67 L 244.5 69.5" fill="none" stroke="#F0BC5E" stroke-width="1.2"/>
+                <path d="M 244.5 92.5 L 249 95 L 244.5 97.5" fill="none" stroke="#ECE8DC" stroke-width="1.2"/>
+
+                <!-- Left: RAW INPUT -->
+                <rect x="10" y="35" width="78" height="64" rx="4" fill="#080D13" stroke="#2E6E86" stroke-width="1.2"/>
+                <text x="49" y="63" text-anchor="middle" fill="#ECE8DC" font-family="monospace" font-size="9.5" font-weight="700">RAW INPUT</text>
+                <text x="49" y="78.5" text-anchor="middle" fill="#72C7E3" font-family="monospace" font-size="8">LOCAL RAM</text>
+
+                <!-- Center: OBSERVATION | HYPOTHESIS Split -->
+                <rect x="108" y="28" width="122" height="35" rx="4" fill="#080D13" stroke="#72C7E3" stroke-width="1.2"/>
+                <text x="169" y="42.5" text-anchor="middle" fill="#72C7E3" font-family="monospace" font-size="9" font-weight="700">OBSERVATION</text>
+                <text x="169" y="55.5" text-anchor="middle" fill="#C5C0B2" font-family="monospace" font-size="7.6">BOUNDED FACT</text>
+
+                <rect x="108" y="71" width="122" height="35" rx="4" fill="#141007" stroke="#D99B26" stroke-width="1.2"/>
+                <text x="169" y="85.5" text-anchor="middle" fill="#F0BC5E" font-family="monospace" font-size="9" font-weight="700">HYPOTHESIS</text>
+                <text x="169" y="98.5" text-anchor="middle" fill="#ECE8DC" font-family="monospace" font-size="7.6">TESTABLE CLAIM</text>
+
+                <!-- Right: [ANSWER · ASK · ABSTAIN] Gate Badges -->
+                <rect x="250" y="28" width="100" height="22" rx="4" fill="#080D13" stroke="#72C7E3" stroke-width="1.3"/>
+                <text x="300" y="42.5" text-anchor="middle" fill="#72C7E3" font-family="monospace" font-size="9" font-weight="700">ANSWER</text>
+
+                <rect x="250" y="56" width="100" height="22" rx="4" fill="#141007" stroke="#F0BC5E" stroke-width="1.3"/>
+                <text x="300" y="70.5" text-anchor="middle" fill="#F0BC5E" font-family="monospace" font-size="9" font-weight="700">ASK</text>
+
+                <rect x="250" y="84" width="100" height="22" rx="4" fill="#0A0E14" stroke="#ECE8DC" stroke-width="1.2"/>
+                <text x="300" y="98.5" text-anchor="middle" fill="#ECE8DC" font-family="monospace" font-size="9" font-weight="700">ABSTAIN</text>
+
+                <text x="10" y="124.8" fill="#C5C0B2" font-family="monospace" font-size="7.8">OBSERVATION | HYPOTHESIS &middot; ANSWER &middot; ASK &middot; ABSTAIN</text>
+              </svg>
+            </div>
+
             <p class="home-card-desc">
               Offline research partner and Creative Director that separates observed measurements from hypotheses and never bluffs.
             </p>
@@ -306,13 +407,56 @@
             <div class="home-card-top">
               <div class="home-card-identity">
                 <div class="home-icon-badge" aria-hidden="true">
-                  <img src="./assets/zoe-gem.svg" width="32" height="32" alt="">
+                  <img src="./assets/zoe-gem.svg" width="34" height="34" alt="">
                 </div>
                 <div>
                   <span class="zs-kicker">02 &middot; BINARY VERIFICATION</span>
                   <h3 id="cardAblationTitle"><a href="./ablation/index.html">Ablation v3.0 + GEM</a></h3>
                 </div>
               </div>
+            </div>
+
+            <div class="home-card-diagram">
+              <svg class="home-card-svg" viewBox="0 0 360 132" role="img" aria-label="Ablation and GEM schematic: stripped binary across 37+ ISAs lifts through SSA and CellGemma into Z3 SAT witness and GEM Spatial IR">
+                <rect width="360" height="132" fill="#06090D"/>
+                <rect x="0" y="0" width="360" height="22" fill="#0B1017"/>
+                <rect x="0" y="112" width="360" height="20" fill="#090E14"/>
+                <g stroke="#131E29" stroke-width="1">
+                  <line x1="0" y1="22" x2="360" y2="22"/>
+                  <line x1="0" y1="112" x2="360" y2="112"/>
+                  <line x1="120" y1="22" x2="120" y2="112"/>
+                  <line x1="240" y1="22" x2="240" y2="112"/>
+                </g>
+                <path d="M 6 28 L 6 25 L 9 25 M 354 28 L 354 25 L 351 25 M 6 106 L 6 109 L 9 109 M 354 106 L 354 109 L 351 109" fill="none" stroke="#2E6E86" stroke-width="1"/>
+                <text x="10" y="14.8" fill="#C5C0B2" font-family="monospace" font-size="8.2" font-weight="600">SYMBOLIC PROOF PIPELINE</text>
+                <text x="350" y="14.8" text-anchor="end" fill="#F0BC5E" font-family="monospace" font-size="8.2" font-weight="700">300-DPI .GEM</text>
+
+                <!-- Stage connectors -->
+                <path d="M 114 67 L 126 67" fill="none" stroke="#72C7E3" stroke-width="1.5"/>
+                <path d="M 122.5 64 L 127 67 L 122.5 70" fill="none" stroke="#72C7E3" stroke-width="1.3"/>
+                <path d="M 232 67 L 244 67" fill="none" stroke="#F0BC5E" stroke-width="1.5"/>
+                <path d="M 240.5 64 L 245 67 L 240.5 70" fill="none" stroke="#F0BC5E" stroke-width="1.3"/>
+
+                <!-- Stage 1: STRIPPED BINARY (37+ ISA) -->
+                <rect x="10" y="30" width="104" height="74" rx="4" fill="#080D13" stroke="#2E6E86" stroke-width="1.2"/>
+                <text x="62" y="53" text-anchor="middle" fill="#ECE8DC" font-family="monospace" font-size="8.6" font-weight="700">STRIPPED BINARY</text>
+                <text x="62" y="69" text-anchor="middle" fill="#72C7E3" font-family="monospace" font-size="8.8" font-weight="700">(37+ ISA)</text>
+                <text x="62" y="86" text-anchor="middle" fill="#C5C0B2" font-family="monospace" font-size="7.5">ELF &middot; PE &middot; MACH-O</text>
+
+                <!-- Stage 2: SSA + CELLGEMMA (-89.4%) -->
+                <rect x="128" y="30" width="104" height="74" rx="4" fill="#141007" stroke="#D99B26" stroke-width="1.3"/>
+                <text x="180" y="53" text-anchor="middle" fill="#F0BC5E" font-family="monospace" font-size="8.6" font-weight="700">SSA + CELLGEMMA</text>
+                <text x="180" y="69" text-anchor="middle" fill="#ECE8DC" font-family="monospace" font-size="8.8" font-weight="700">(-89.4%)</text>
+                <text x="180" y="86" text-anchor="middle" fill="#C5C0B2" font-family="monospace" font-size="7.6">CFG MIN-CUT</text>
+
+                <!-- Stage 3: Z3 SAT WITNESS + .GEM IR -->
+                <rect x="246" y="30" width="104" height="74" rx="4" fill="#080D13" stroke="#72C7E3" stroke-width="1.4"/>
+                <text x="298" y="53" text-anchor="middle" fill="#72C7E3" font-family="monospace" font-size="8.6" font-weight="700">Z3 SAT WITNESS</text>
+                <text x="298" y="69" text-anchor="middle" fill="#ECE8DC" font-family="monospace" font-size="8.8" font-weight="700">+ .GEM IR</text>
+                <text x="298" y="86" text-anchor="middle" fill="#F0BC5E" font-family="monospace" font-size="7.6">SARIF 2.1.0</text>
+
+                <text x="10" y="124.8" fill="#C5C0B2" font-family="monospace" font-size="7.8">343 ANALYZERS &middot; FAIL-CLOSED BINARY FENCE</text>
+              </svg>
             </div>
 
             <p class="home-card-desc">
@@ -349,6 +493,44 @@
                   <h3 id="cardAutonomyTitle"><a href="./autonomy-lab/index.html">Autonomy &amp; Physical Vessels</a></h3>
                 </div>
               </div>
+            </div>
+
+            <div class="home-card-diagram">
+              <svg class="home-card-svg" viewBox="0 0 360 132" role="img" aria-label="Autonomy schematic: AM-1 Hex Vessel and C99, C++17, Rust, and WASM runtimes converge into 0-ULP Lockstep and ASan Pass">
+                <rect width="360" height="132" fill="#06090D"/>
+                <rect x="0" y="0" width="360" height="22" fill="#0B1017"/>
+                <rect x="0" y="112" width="360" height="20" fill="#090E14"/>
+                <g stroke="#131E29" stroke-width="1">
+                  <line x1="0" y1="22" x2="360" y2="22"/>
+                  <line x1="0" y1="112" x2="360" y2="112"/>
+                  <line x1="178" y1="22" x2="178" y2="112"/>
+                </g>
+                <path d="M 6 28 L 6 25 L 9 25 M 354 28 L 354 25 L 351 25 M 6 106 L 6 109 L 9 109 M 354 106 L 354 109 L 351 109" fill="none" stroke="#2E6E86" stroke-width="1"/>
+                <text x="10" y="14.8" fill="#C5C0B2" font-family="monospace" font-size="8.2" font-weight="600">SILICON LOCKSTEP BUS</text>
+                <text x="350" y="14.8" text-anchor="end" fill="#72C7E3" font-family="monospace" font-size="8.2" font-weight="700">88/88 PYTEST</text>
+
+                <!-- Converging bus connectors -->
+                <path d="M 168 45.5 L 178 45.5 L 178 67 L 190 67 M 168 88.5 L 178 88.5 L 178 67" fill="none" stroke="#72C7E3" stroke-width="1.4"/>
+                <path d="M 185.5 64 L 190.5 67 L 185.5 70" fill="none" stroke="#72C7E3" stroke-width="1.3"/>
+
+                <!-- Left Top: AM-1 HEX VESSEL -->
+                <rect x="10" y="28" width="158" height="35" rx="4" fill="#080D13" stroke="#2E6E86" stroke-width="1.2"/>
+                <text x="89" y="42.5" text-anchor="middle" fill="#ECE8DC" font-family="monospace" font-size="9" font-weight="700">AM-1 HEX VESSEL</text>
+                <text x="89" y="55.5" text-anchor="middle" fill="#72C7E3" font-family="monospace" font-size="7.5">300S FDR &middot; CAN FRAME LOCK</text>
+
+                <!-- Left Bottom: C99 / C++17 / RUST / WASM -->
+                <rect x="10" y="71" width="158" height="35" rx="4" fill="#141007" stroke="#D99B26" stroke-width="1.2"/>
+                <text x="89" y="85.5" text-anchor="middle" fill="#F0BC5E" font-family="monospace" font-size="8.2" font-weight="700">C99 / C++17 / RUST / WASM</text>
+                <text x="89" y="98.5" text-anchor="middle" fill="#C5C0B2" font-family="monospace" font-size="7.3">+ PYTHON &middot; JS &middot; 6-RUNTIME ABI</text>
+
+                <!-- Right: 0-ULP LOCKSTEP & ASAN PASS -->
+                <rect x="192" y="28" width="158" height="78" rx="4" fill="#080D13" stroke="#72C7E3" stroke-width="1.4"/>
+                <text x="271" y="53" text-anchor="middle" fill="#72C7E3" font-family="monospace" font-size="9.4" font-weight="700">0-ULP LOCKSTEP</text>
+                <text x="271" y="69" text-anchor="middle" fill="#ECE8DC" font-family="monospace" font-size="9.4" font-weight="700">&amp; ASAN PASS</text>
+                <text x="271" y="88" text-anchor="middle" fill="#F0BC5E" font-family="monospace" font-size="7.8">0x3FE921FB54442D18</text>
+
+                <text x="10" y="124.8" fill="#C5C0B2" font-family="monospace" font-size="7.8">BIT-EXACT IEEE-754 &middot; UBSAN BOUNDED</text>
+              </svg>
             </div>
 
             <p class="home-card-desc">
@@ -463,13 +645,13 @@
             <div class="home-firewall-eq tabular-nums">measurement != evidence != belief update != action</div>
 
             <div class="zs-chip-row home-firewall-tabs" id="firewallStepperTabs" role="tablist" aria-label="Epistemic Firewall gates">
-              <button type="button" class="zs-chip is-active" role="tab" aria-selected="true" data-firewall-gate="measure">1. Measure</button>
-              <button type="button" class="zs-chip" role="tab" aria-selected="false" data-firewall-gate="evidence">2. Evidence</button>
-              <button type="button" class="zs-chip" role="tab" aria-selected="false" data-firewall-gate="belief">3. Belief Update</button>
-              <button type="button" class="zs-chip" role="tab" aria-selected="false" data-firewall-gate="review">4. Human Review</button>
+              <button type="button" class="zs-chip is-active" role="tab" id="fwTabMeasure" aria-selected="true" aria-controls="firewallGatePanel" tabindex="0" data-firewall-gate="measure">1. Measure</button>
+              <button type="button" class="zs-chip" role="tab" id="fwTabEvidence" aria-selected="false" aria-controls="firewallGatePanel" tabindex="-1" data-firewall-gate="evidence">2. Evidence</button>
+              <button type="button" class="zs-chip" role="tab" id="fwTabBelief" aria-selected="false" aria-controls="firewallGatePanel" tabindex="-1" data-firewall-gate="belief">3. Belief Update</button>
+              <button type="button" class="zs-chip" role="tab" id="fwTabReview" aria-selected="false" aria-controls="firewallGatePanel" tabindex="-1" data-firewall-gate="review">4. Human Review</button>
             </div>
 
-            <div class="home-firewall-panel" id="firewallGatePanel" aria-live="polite">
+            <div class="home-firewall-panel" id="firewallGatePanel" role="tabpanel" aria-labelledby="fwTabMeasure" aria-live="polite">
               <div class="home-firewall-panel-head">
                 <strong id="firewallGateTitle">Gate 1: Measurement Records Bounded Inputs Only</strong>
                 <span class="zs-chassis-code tabular-nums" id="firewallGateRule">Rule: measurement != evidence</span>
@@ -486,6 +668,61 @@
                   <span class="home-bound-lbl">Required Before Next Gate</span>
                   <p id="firewallGateNext">Attach matched negative controls, split provenance, and explicit error bounds.</p>
                 </div>
+              </div>
+            </div>
+
+            <div class="home-firewall-footer">
+              <div class="home-firewall-pipeline tabular-nums" id="firewallPipelineBar" aria-label="Four-stage epistemic verification progression">
+                <div class="home-fw-stage is-current" data-fw-stage="measure" aria-current="step">
+                  <div class="home-fw-head">
+                    <span class="home-fw-num">01</span>
+                    <span class="home-fw-state" data-fw-state="true">ACTIVE</span>
+                  </div>
+                  <span class="home-fw-name">MEASURE</span>
+                </div>
+                <span class="home-fw-arrow" data-fw-edge="0" aria-hidden="true">
+                  <svg class="home-fw-arrow-svg" width="14" height="12" viewBox="0 0 14 12" fill="none">
+                    <line x1="1.5" y1="6" x2="11.2" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <polyline points="7.4,2.3 11.6,6 7.4,9.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="home-fw-stage" data-fw-stage="evidence">
+                  <div class="home-fw-head">
+                    <span class="home-fw-num">02</span>
+                    <span class="home-fw-state" data-fw-state="true">WAIT</span>
+                  </div>
+                  <span class="home-fw-name">EVIDENCE</span>
+                </div>
+                <span class="home-fw-arrow" data-fw-edge="1" aria-hidden="true">
+                  <svg class="home-fw-arrow-svg" width="14" height="12" viewBox="0 0 14 12" fill="none">
+                    <line x1="1.5" y1="6" x2="11.2" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <polyline points="7.4,2.3 11.6,6 7.4,9.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="home-fw-stage" data-fw-stage="belief">
+                  <div class="home-fw-head">
+                    <span class="home-fw-num">03</span>
+                    <span class="home-fw-state" data-fw-state="true">WAIT</span>
+                  </div>
+                  <span class="home-fw-name">BELIEF</span>
+                </div>
+                <span class="home-fw-arrow" data-fw-edge="2" aria-hidden="true">
+                  <svg class="home-fw-arrow-svg" width="14" height="12" viewBox="0 0 14 12" fill="none">
+                    <line x1="1.5" y1="6" x2="11.2" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <polyline points="7.4,2.3 11.6,6 7.4,9.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div class="home-fw-stage" data-fw-stage="review">
+                  <div class="home-fw-head">
+                    <span class="home-fw-num">04</span>
+                    <span class="home-fw-state" data-fw-state="true">WAIT</span>
+                  </div>
+                  <span class="home-fw-name">HUMAN SIGN-OFF</span>
+                </div>
+              </div>
+
+              <div class="home-firewall-receipt tabular-nums" id="firewallGateReceipt">
+                Policy Receipt: SHA-384 Merkle Audited &middot; Gate 01/04 (Measure) &middot; Zero Autonomous Execution
               </div>
             </div>
           </article>
@@ -527,30 +764,54 @@
           <article class="home-tier-summary-card" aria-labelledby="tierSumZoe">
             <span class="home-tier-track">TRACK 01 &middot; OFFLINE AI</span>
             <h3 id="tierSumZoe">Zoe AI</h3>
-            <div class="home-tier-price-line">$1,999 &middot; $4,999 &middot; $19,999 / yr</div>
+            <div class="home-tier-price-stack">
+              <div class="home-tier-display-price">From $1,999 / yr</div>
+              <div class="home-tier-price-line">$1,999 &middot; $4,999 &middot; $19,999 / yr</div>
+            </div>
             <p class="home-tier-note">
               Atelier (1 private seat), Partner Pro (commercial researcher), and Research Lab (5-seat pack). Eligible for 15% bundle credit with paid Ablation.
             </p>
+            <ul class="home-tier-deliverables">
+              <li>Offline Zoe Room &amp; 10-Law Creative Director Bench</li>
+              <li>Answer / Ask / Abstain Epistemic Firewall &amp; Provenance</li>
+              <li>0.00 Cloud Calls + 15% Ablation Bundle Credit</li>
+            </ul>
             <a class="home-bone-link" href="./buy/index.html?tier=tier-zoe-partner-pro">Compare Zoe Tiers &rarr;</a>
           </article>
 
           <article class="home-tier-summary-card is-highlighted" aria-labelledby="tierSumAblation">
             <span class="home-tier-track">TRACK 02 &middot; 37+ ISA BINARY PROOF</span>
             <h3 id="tierSumAblation">Ablation v3.0 + GEM</h3>
-            <div class="home-tier-price-line">$2,499 to $39,999 / yr</div>
+            <div class="home-tier-price-stack">
+              <div class="home-tier-display-price">From $2,499 / yr</div>
+              <div class="home-tier-price-line">$2,499 to $39,999 / yr</div>
+            </div>
             <p class="home-tier-note">
               Home ($2,499), Essential ($6,999), Expert ($19,999), and Ultimate ($39,999/yr), plus Teams (+$4,999/yr) and Air-Gapped Floating Server (+$9,999/yr).
             </p>
+            <ul class="home-tier-deliverables">
+              <li>37+ ISA Static SSA Lifter &amp; 343 Symbolic Analyzers</li>
+              <li>Z3 Concrete Witnesses, CellGemma &amp; 300-DPI GEM IR</li>
+              <li>Deterministic SARIF 2.1.0 &amp; Air-Gapped Floating Options</li>
+            </ul>
             <a class="home-bone-link" href="./buy/index.html?tier=tier-ablation-expert">Compare Ablation Editions &rarr;</a>
           </article>
 
           <article class="home-tier-summary-card" aria-labelledby="tierSumAutonomy">
             <span class="home-tier-track">TRACK 03 &middot; VESSELS &amp; SILICON</span>
             <h3 id="tierSumAutonomy">Autonomy &amp; Hardware</h3>
-            <div class="home-tier-price-line">$7,500 &middot; $18,500 &middot; $45,000 / yr</div>
+            <div class="home-tier-price-stack">
+              <div class="home-tier-display-price">From $7,500 / yr</div>
+              <div class="home-tier-price-line">$7,500 &middot; $18,500 &middot; $45,000 / yr</div>
+            </div>
             <p class="home-tier-note">
               0-ULP 6-Runtime Kernels ($7,500), GAM-1 Biomechanics &amp; Tomography ($18,500), and AM-1 Physical Vessel Lab Instrumentation ($45,000/yr).
             </p>
+            <ul class="home-tier-deliverables">
+              <li>6-Runtime 0-ULP Lockstep Kernels (C99 / C++17 / Rust)</li>
+              <li>GAM-1 Spatial Biomechanics (88/88 ASan/UBSan Clean)</li>
+              <li>AM-1 Hex Vessel Instrumentation &amp; 300s FDR Rewind</li>
+            </ul>
             <a class="home-bone-link" href="./buy/index.html?track=autonomy">Compare Autonomy Kits &rarr;</a>
           </article>
         </div>
@@ -664,9 +925,9 @@
     </div>
   </footer>
 
-  <script src="./chrome.js?v=zoe61" defer></script>
-  <script src="./split-system.js?v=zoe61" defer></script>
-  <script src="./app.js?v=zoe61" defer></script>
-  <script src="./home-stage.js?v=zoe61" defer></script>
+  <script src="./chrome.js?v=zoe63" defer></script>
+  <script src="./split-system.js?v=zoe63" defer></script>
+  <script src="./app.js?v=zoe63" defer></script>
+  <script src="./home-stage.js?v=zoe63" defer></script>
 </body>
 </html>

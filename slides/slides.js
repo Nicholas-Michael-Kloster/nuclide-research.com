@@ -57,9 +57,41 @@
     return next;
   }
 
-  function applyAura(aura) {
+  function getStoredUserAura() {
     var allowed = ["ruby", "aqua", "gold", "mint", "orchid", "rose"];
-    var next = allowed.indexOf(aura) >= 0 ? aura : "ruby";
+    try {
+      if (window && window.localStorage) {
+        var saved = window.localStorage.getItem("zoe_folio_aura");
+        if (saved && allowed.indexOf(saved) >= 0) {
+          return saved;
+        }
+      }
+    } catch (_err) {
+      /* Storage unavailable */
+    }
+    return null;
+  }
+
+  function resolveDeckAura(deck, index) {
+    if (index === 0) {
+      return "aqua";
+    }
+    var allowed = ["ruby", "aqua", "gold", "mint", "orchid", "rose"];
+    var token = deck && deck.accent_token ? String(deck.accent_token) : "aqua";
+    return allowed.indexOf(token) >= 0 ? token : "aqua";
+  }
+
+  function applyAura(aura, persist) {
+    var allowed = ["ruby", "aqua", "gold", "mint", "orchid", "rose"];
+    var next = allowed.indexOf(aura) >= 0 ? aura : "aqua";
+    if (persist && window.ZoeTheme && typeof window.ZoeTheme.applyAura === "function") {
+      window.ZoeTheme.applyAura(next);
+      return;
+    }
+    if (!persist && window.ZoeTheme && typeof window.ZoeTheme.syncAura === "function") {
+      window.ZoeTheme.syncAura(next);
+      return;
+    }
     document.body.setAttribute("data-aura", next);
     var buttons = document.querySelectorAll("[data-aura-pick]");
     for (var i = 0; i < buttons.length; i += 1) {
@@ -71,6 +103,15 @@
   }
 
   function bindThemeAndAura() {
+    var storedAura = getStoredUserAura();
+    if (storedAura) {
+      userLockedAura = true;
+      applyAura(storedAura, false);
+    } else {
+      userLockedAura = false;
+      applyAura("aqua", false);
+    }
+
     var themeBtn = document.getElementById("themeToggleBtn");
     if (themeBtn) {
       if (window.ZoeTheme && typeof window.ZoeTheme.bind === "function") {
@@ -87,7 +128,12 @@
     for (var i = 0; i < auraBtns.length; i += 1) {
       auraBtns[i].addEventListener("click", function () {
         userLockedAura = true;
-        applyAura(this.getAttribute("data-aura-pick"));
+        applyAura(this.getAttribute("data-aura-pick"), true);
+      });
+    }
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("zoe-aura-change", function () {
+        userLockedAura = true;
       });
     }
   }
@@ -503,12 +549,70 @@
     }
 
     document.getElementById("slideKicker").textContent = slide.kicker || "";
+    var sisterBadge = document.getElementById("slideSisterBadge");
+    if (sisterBadge) {
+      var leadObj = deck.sister_lead || {};
+      var leadName = String(leadObj.name || "sage").toUpperCase();
+      var coordsArr = Array.isArray(leadObj.coords) && leadObj.coords.length === 2
+        ? " (" + leadObj.coords[0] + ", " + leadObj.coords[1] + ")"
+        : "";
+      sisterBadge.textContent = "Lead: " + leadName + coordsArr;
+    }
     document.getElementById("slideStageBadge").textContent =
       (slide.trajectory_stage === "crystallize" ? "Crystallize" : "Diverge") +
       " / " +
       String(slide.trajectory_sub_stage || "").toUpperCase();
-    document.getElementById("slideCounter").textContent =
-      String(slide.index).padStart(2, "0") + " / " + String(deck.slide_count).padStart(2, "0");
+    var totalSlides = Math.max(1, slides.length);
+    var curSlideNum = activeSlideIndex + 1;
+    var curNumStr = String(curSlideNum).padStart(2, "0");
+    var totNumStr = String(totalSlides).padStart(2, "0");
+    document.getElementById("slideCounter").textContent = curNumStr + " / " + totNumStr;
+
+    var progressRail = document.getElementById("slideProgressRail");
+    var progressPctEl = document.getElementById("slideProgressPct");
+    var pct = Math.round((curSlideNum / totalSlides) * 100);
+    if (progressRail) {
+      clearNode(progressRail);
+      progressRail.setAttribute("aria-valuemax", String(totalSlides));
+      progressRail.setAttribute("aria-valuenow", String(curSlideNum));
+      progressRail.setAttribute("aria-valuetext", "Slide " + curSlideNum + " of " + totalSlides + " (" + pct + "%)");
+      for (var p = 0; p < totalSlides; p += 1) {
+        var segCls = "sd-progress-seg";
+        if (p < activeSlideIndex) {
+          segCls += " is-complete";
+        } else if (p === activeSlideIndex) {
+          segCls += " is-current";
+        }
+        progressRail.appendChild(el("span", segCls));
+      }
+    }
+    if (progressPctEl) {
+      progressPctEl.textContent = "Slide " + curNumStr + " of " + totNumStr + " \u00B7 " + pct + "%";
+    }
+
+    var atStart = activeSlideIndex <= 0;
+    var atEnd = activeSlideIndex >= totalSlides - 1;
+    var firstBtn = document.getElementById("firstSlideBtn");
+    var prevBtn = document.getElementById("prevSlideBtn");
+    var nextBtn = document.getElementById("nextSlideBtn");
+    var lastBtn = document.getElementById("lastSlideBtn");
+    if (firstBtn) {
+      firstBtn.classList.toggle("is-at-bound", atStart);
+      firstBtn.setAttribute("aria-disabled", atStart ? "true" : "false");
+    }
+    if (prevBtn) {
+      prevBtn.classList.toggle("is-at-bound", atStart);
+      prevBtn.setAttribute("aria-disabled", atStart ? "true" : "false");
+    }
+    if (nextBtn) {
+      nextBtn.classList.toggle("is-at-bound", atEnd);
+      nextBtn.setAttribute("aria-disabled", atEnd ? "true" : "false");
+    }
+    if (lastBtn) {
+      lastBtn.classList.toggle("is-at-bound", atEnd);
+      lastBtn.setAttribute("aria-disabled", atEnd ? "true" : "false");
+    }
+
     document.getElementById("slideTitle").textContent = slide.title || "";
     document.getElementById("slideHeadline").textContent = slide.headline || "";
     document.getElementById("slideProse").textContent = slide.prose || "";
@@ -592,7 +696,7 @@
     revealedCount = 0;
     activeTrajectoryStep = 0;
     if (!userLockedAura) {
-      applyAura(manifest.decks[index].accent_token || "ruby");
+      applyAura(resolveDeckAura(manifest.decks[index], index), false);
     }
     renderActiveSlide();
   }
@@ -624,7 +728,7 @@
       card.appendChild(el("h3", "sd-download-title", deck.title));
       card.appendChild(el("p", "sd-download-meta",
         "Lead: " + String(deck.sister_lead && deck.sister_lead.name ? deck.sister_lead.name : "").toUpperCase() +
-        " | Accent: " + String(deck.accent_token || "").toUpperCase()));
+        " | Accent: " + resolveDeckAura(deck, i).toUpperCase()));
       var link = el("a", "sd-btn sd-btn-ghost", "Request Full Technical Deck Under NDA");
       link.setAttribute("href", deck.nda_request_path || "../buy/index.html");
       card.appendChild(link);

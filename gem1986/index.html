@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#09090B" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png" />
-  <link rel="stylesheet" href="../styles.css?v=zoe61" />
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61" />
-  <link rel="stylesheet" href="../split-system.css?v=zoe61" />
-  <link rel="stylesheet" href="./styles.css?v=zoe61" />
+  <link rel="stylesheet" href="../styles.css?v=zoe63" />
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63" />
+  <link rel="stylesheet" href="../split-system.css?v=zoe63" />
+  <link rel="stylesheet" href="./styles.css?v=zoe63" />
 </head>
 <body class="zs-page-body gm-body" data-theme="nocturnal" data-gem-theme="dark-nocturnal" data-aura="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -163,7 +163,7 @@
             </p>
           </div>
           <div class="zs-licensing-actions">
-            <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Commercial Licensing -&gt; /buy/</a>
+            <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
             <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../autonomy-lab/index.html">Back to Autonomy Lab</a>
           </div>
         </section>
@@ -247,7 +247,7 @@
           </section>
 
           <!-- AES WINDOW 1: Live Ring-Buffer & Protocol Monitor (W=20) -->
-          <section class="gem-window" id="win-live" data-aes-window="live" data-aes-slot="1" data-active="false">
+          <section class="gem-window" id="win-live" data-aes-window="live" data-aes-slot="1" data-active="false" hidden>
             <div class="gem-titlebar" draggable="true" data-drag-window="live">
               <button type="button" class="gem-gadget closer" id="btnWinCloserLive" aria-label="Reset Live Ring Buffer" title="Clear Ring Buffer">&#9632;</button>
               <div class="gem-title-stripes">
@@ -355,7 +355,7 @@
           </section>
 
           <!-- AES WINDOW 2: CP/M 8.3 *.P & TTY Console -->
-          <section class="gem-window" id="win-cpm" data-aes-window="cpm" data-aes-slot="2" data-active="false">
+          <section class="gem-window" id="win-cpm" data-aes-window="cpm" data-aes-slot="2" data-active="false" hidden>
             <div class="gem-titlebar" draggable="true" data-drag-window="cpm">
               <button type="button" class="gem-gadget closer" id="btnWinCloserCpm" aria-label="Reset CP/M buffer" title="Reload Active Slice into CP/M Buffer">&#9632;</button>
               <div class="gem-title-stripes">
@@ -397,7 +397,7 @@
           </section>
 
           <!-- AES WINDOW 3: Canonical Study & Schema Inspector -->
-          <section class="gem-window" id="win-inspector" data-aes-window="inspector" data-aes-slot="3" data-active="false">
+          <section class="gem-window" id="win-inspector" data-aes-window="inspector" data-aes-slot="3" data-active="false" hidden>
             <div class="gem-titlebar" draggable="true" data-drag-window="inspector">
               <button type="button" class="gem-gadget closer" id="btnWinCloserInspector" aria-label="Reset Inspector view" title="Reset Inspector to Session Summary">&#9632;</button>
               <div class="gem-title-stripes">
@@ -507,7 +507,7 @@
     </div>
 
     <!-- Authentic DRI GEM form_alert() Modal Dialog -->
-    <div class="gem-modal-backdrop" id="gemAlertBackdrop" role="dialog" aria-modal="true" aria-labelledby="gemAlertLines">
+    <div class="gem-modal-backdrop" id="gemAlertBackdrop" role="dialog" aria-modal="true" aria-labelledby="gemAlertLines" hidden>
       <div class="gem-dialog">
         <div class="gem-alert-body">
           <canvas id="gemAlertIconCanvas" width="40" height="40"></canvas>
@@ -519,7 +519,7 @@
     </div>
 
     <!-- Authentic DRI GEM fsel_input() Item Selector Modal -->
-    <div class="gem-modal-backdrop" id="gemFselBackdrop" role="dialog" aria-modal="true" aria-labelledby="fselHeading">
+    <div class="gem-modal-backdrop" id="gemFselBackdrop" role="dialog" aria-modal="true" aria-labelledby="fselHeading" hidden>
       <div class="gem-dialog">
         <div class="modal-heading" id="fselHeading">ITEM SELECTOR - fsel_input()</div>
         <div class="modal-section-label"><label for="fselPathInput">Directory:</label></div>
@@ -545,7 +545,7 @@
     </div>
 
     <!-- Commercial IP Lock Read-Only Inspection Modal -->
-    <div class="gem-modal-backdrop" id="gemInspectBackdrop" role="dialog" aria-modal="true" aria-labelledby="inspectModalTitle">
+    <div class="gem-modal-backdrop" id="gemInspectBackdrop" role="dialog" aria-modal="true" aria-labelledby="inspectModalTitle" hidden>
       <div class="gem-dialog gem-dialog-wide">
         <div class="row-between">
           <div>
@@ -556,7 +556,7 @@
         </div>
         <pre class="code-viewer" id="inspectModalPre" tabindex="0"></pre>
         <div class="gem-alert-buttons">
-          <a class="gem-alert-btn default-btn" href="../buy/index.html?track=autonomy">Commercial Licensing -&gt; /buy/</a>
+          <a class="gem-alert-btn default-btn" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
         </div>
       </div>
     </div>
@@ -609,10 +609,10 @@
     </div>
   </footer>
 
-  <script src="../chrome.js?v=zoe61" defer></script>
-  <script src="../split-system.js?v=zoe61" defer></script>
-  <script src="./gem_engine.js?v=zoe61" defer></script>
-  <script src="./presets.js?v=zoe61" defer></script>
-  <script src="./app.js?v=zoe61" defer></script>
+  <script src="../chrome.js?v=zoe63" defer></script>
+  <script src="../split-system.js?v=zoe63" defer></script>
+  <script src="./gem_engine.js?v=zoe63" defer></script>
+  <script src="./presets.js?v=zoe63" defer></script>
+  <script src="./app.js?v=zoe63" defer></script>
 </body>
 </html>

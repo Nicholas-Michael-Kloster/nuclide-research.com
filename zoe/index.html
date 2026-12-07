@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#09090B">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="../styles.css?v=zoe61">
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61">
-  <link rel="stylesheet" href="../split-system.css?v=zoe61">
-  <link rel="stylesheet" href="./zoe-room.css?v=zoe61">
+  <link rel="stylesheet" href="../styles.css?v=zoe63">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63">
+  <link rel="stylesheet" href="../split-system.css?v=zoe63">
+  <link rel="stylesheet" href="./zoe-room.css?v=zoe63">
 </head>
-<body class="zs-page-body zr-body" data-theme="nocturnal">
+<body class="zs-page-body zr-body" data-theme="nocturnal" data-aura="aqua">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <main id="main-content">
@@ -39,11 +39,13 @@
             </ul>
             <div class="zr-hero-actions">
               <a class="zs-btn zs-btn-primary" href="#zoeWorkspace">Start Exploring Threads</a>
-              <a class="zs-btn zs-btn-quiet" href="#zoeStudioPlayground">Storyboard &amp; Aesthetics Studio</a>
-              <a class="zs-btn zs-btn-quiet" href="../ablation/index.html">Ablation + GEM Workbench</a>
-              <a class="zs-btn zs-btn-quiet" href="../buy/index.html?tier=tier-zoe-atelier">Zoe Pricing ($1,999 to $19,999/yr)</a>
-              <a class="zs-inline-nav" href="../values/index.html">No Deception &amp; Constitution &rarr;</a>
+              <a class="zs-btn zs-btn-ghost" href="../buy/index.html?tier=tier-zoe-atelier">Zoe Pricing ($1,999 to $19,999/yr)</a>
             </div>
+            <nav class="zr-hero-wayfinding" aria-label="Zoe room cross-links">
+              <a class="zr-wayfinding-link" href="#zoeStudioPlayground">Storyboard &amp; Aesthetics Studio</a>
+              <a class="zr-wayfinding-link" href="../ablation/index.html">Ablation + GEM Workbench</a>
+              <a class="zr-wayfinding-link" href="../values/index.html">No Deception &amp; Constitution</a>
+            </nav>
           </div>
 
           <div class="zr-folio-spine" aria-hidden="true">
@@ -170,6 +172,8 @@
                 <p class="zr-slider-hint">Switch between Lenient, Standard, or Strict to see which explanations clear the bar.</p>
               </div>
 
+              <div class="zr-tele-metrics" id="zoeTeleSummary" aria-label="Decision gate evidence summary"></div>
+
               <div class="zr-candidates" id="zoeCandidateList" aria-live="polite"></div>
             </div>
 
@@ -263,7 +267,7 @@
                   <div class="zr-timeline-controls">
                     <label class="zr-lock-label" for="zoePaletteLockToggle">
                       <input type="checkbox" id="zoePaletteLockToggle" checked>
-                      <span>Lock Palette Across Shots</span>
+                      <span class="zr-lock-text">Lock Palette Across Shots</span>
                     </label>
                     <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioPlayBtn">Play Sequence</button>
                     <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioNextBtn">Next Shot</button>
@@ -703,9 +707,9 @@
     </div>
   </footer>
 
-  <script src="../chrome.js?v=zoe61" defer></script>
-  <script src="../split-system.js?v=zoe61" defer></script>
-  <script src="./zoe-room.js?v=zoe61" defer></script>
-  <script src="./zoe-studio-playground.js?v=zoe61" defer></script>
+  <script src="../chrome.js?v=zoe63" defer></script>
+  <script src="../split-system.js?v=zoe63" defer></script>
+  <script src="./zoe-room.js?v=zoe63" defer></script>
+  <script src="./zoe-studio-playground.js?v=zoe63" defer></script>
 </body>
 </html>

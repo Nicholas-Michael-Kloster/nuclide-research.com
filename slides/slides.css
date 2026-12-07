@@ -15,10 +15,10 @@ body.sd-body {
   --sd-ink-muted: var(--zs-ink-muted, #9E998B);
   --sd-rule: var(--zs-rule, rgba(236, 232, 220, 0.09));
   --sd-rule-strong: var(--zs-rule-strong, rgba(236, 232, 220, 0.18));
-  --sd-accent: #E11D48;
-  --sd-accent-fill: #9F1239;
-  --sd-accent-text: #FB7185;
-  --sd-accent-tint: rgba(225, 29, 72, 0.15);
+  --sd-accent: #3898B8;
+  --sd-accent-fill: #1B5266;
+  --sd-accent-text: #72C7E3;
+  --sd-accent-tint: rgba(46, 110, 134, 0.20);
   --sd-teal-text: #72C7E3;
   --sd-teal-fill: #1B5266;
   --sd-amber-text: #FBBF24;
@@ -42,20 +42,20 @@ body.sd-body[data-theme="vellum"] {
   --sd-surface: #FAF8F2;
   --sd-surface-2: #EFECE1;
   --sd-ink: #0D1014;
-  --sd-ink-soft: #2B3138;
-  --sd-ink-muted: #4A525D;
-  --sd-rule: rgba(13, 16, 20, 0.10);
-  --sd-rule-strong: rgba(13, 16, 20, 0.19);
-  --sd-accent: #9F1239;
-  --sd-accent-fill: #9F1239;
-  --sd-accent-text: #881337;
-  --sd-accent-tint: rgba(159, 18, 57, 0.09);
-  --sd-teal-text: #15485A;
-  --sd-teal-fill: #1B5266;
+  --sd-ink-soft: #1F252C;
+  --sd-ink-muted: #3B434E;
+  --sd-rule: rgba(13, 16, 20, 0.12);
+  --sd-rule-strong: rgba(13, 16, 20, 0.22);
+  --sd-accent: #15485A;
+  --sd-accent-fill: #15485A;
+  --sd-accent-text: #124050;
+  --sd-accent-tint: rgba(21, 72, 90, 0.10);
+  --sd-teal-text: #124050;
+  --sd-teal-fill: #15485A;
   --sd-amber-text: #78350F;
 }
 
-/* 6 Sister Auras (Nocturnal) */
+/* 6 Sister Auras (Nocturnal) - Mineral Teal (aqua) Default */
 body.sd-body[data-aura="ruby"] {
   --sd-accent: #E11D48;
   --sd-accent-fill: #9F1239;
@@ -63,10 +63,10 @@ body.sd-body[data-aura="ruby"] {
   --sd-accent-tint: rgba(225, 29, 72, 0.16);
 }
 body.sd-body[data-aura="aqua"] {
-  --sd-accent: #14B8A6;
-  --sd-accent-fill: #0F766E;
-  --sd-accent-text: #2DD4BF;
-  --sd-accent-tint: rgba(20, 184, 166, 0.16);
+  --sd-accent: #3898B8;
+  --sd-accent-fill: #1B5266;
+  --sd-accent-text: #72C7E3;
+  --sd-accent-tint: rgba(46, 110, 134, 0.20);
 }
 body.sd-body[data-aura="gold"] {
   --sd-accent: #D97706;
@@ -76,7 +76,7 @@ body.sd-body[data-aura="gold"] {
 }
 body.sd-body[data-aura="mint"] {
   --sd-accent: #10B981;
-  --sd-accent-fill: #047857;
+  --sd-accent-fill: #065F46;
   --sd-accent-text: #34D399;
   --sd-accent-tint: rgba(16, 185, 129, 0.16);
 }
@@ -95,40 +95,40 @@ body.sd-body[data-aura="rose"] {
 
 /* 6 Sister Auras (Daylight Vellum WCAG AA/AAA overrides) */
 body.sd-body[data-theme="vellum"][data-aura="ruby"] {
-  --sd-accent: #BE123C;
+  --sd-accent: #9F1239;
   --sd-accent-fill: #9F1239;
-  --sd-accent-text: #9F1239;
-  --sd-accent-tint: rgba(190, 18, 60, 0.10);
+  --sd-accent-text: #881337;
+  --sd-accent-tint: rgba(159, 18, 57, 0.10);
 }
 body.sd-body[data-theme="vellum"][data-aura="aqua"] {
-  --sd-accent: #0F766E;
-  --sd-accent-fill: #0F766E;
-  --sd-accent-text: #115E59;
-  --sd-accent-tint: rgba(15, 118, 110, 0.10);
+  --sd-accent: #15485A;
+  --sd-accent-fill: #15485A;
+  --sd-accent-text: #124050;
+  --sd-accent-tint: rgba(21, 72, 90, 0.10);
 }
 body.sd-body[data-theme="vellum"][data-aura="gold"] {
-  --sd-accent: #92400E;
-  --sd-accent-fill: #92400E;
-  --sd-accent-text: #92400E;
-  --sd-accent-tint: rgba(146, 64, 14, 0.10);
+  --sd-accent: #78350F;
+  --sd-accent-fill: #78350F;
+  --sd-accent-text: #78350F;
+  --sd-accent-tint: rgba(120, 53, 15, 0.10);
 }
 body.sd-body[data-theme="vellum"][data-aura="mint"] {
-  --sd-accent: #047857;
-  --sd-accent-fill: #047857;
-  --sd-accent-text: #065F46;
-  --sd-accent-tint: rgba(4, 120, 87, 0.10);
+  --sd-accent: #065F46;
+  --sd-accent-fill: #065F46;
+  --sd-accent-text: #064E3B;
+  --sd-accent-tint: rgba(6, 95, 70, 0.10);
 }
 body.sd-body[data-theme="vellum"][data-aura="orchid"] {
-  --sd-accent: #7E22CE;
+  --sd-accent: #6B21A8;
   --sd-accent-fill: #6B21A8;
-  --sd-accent-text: #6B21A8;
-  --sd-accent-tint: rgba(126, 34, 206, 0.10);
+  --sd-accent-text: #581C87;
+  --sd-accent-tint: rgba(107, 33, 168, 0.10);
 }
 body.sd-body[data-theme="vellum"][data-aura="rose"] {
-  --sd-accent: #BE123C;
+  --sd-accent: #9F1239;
   --sd-accent-fill: #9F1239;
-  --sd-accent-text: #9F1239;
-  --sd-accent-tint: rgba(190, 18, 60, 0.10);
+  --sd-accent-text: #881337;
+  --sd-accent-tint: rgba(159, 18, 57, 0.10);
 }
 
 .sd-shell {
@@ -209,7 +209,7 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   font-weight: 560;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  transition: border-color 0.15s ease, transform 0.12s ease;
 }
 
 .sd-btn:hover,
@@ -238,12 +238,33 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   color: var(--sd-ink);
 }
 
+body.sd-body[data-theme="vellum"] .sd-btn-ghost {
+  background: #EFECE1;
+  border-color: rgba(13, 16, 20, 0.22);
+  color: #0D1014;
+}
+
 .sd-btn-quiet {
   background: transparent;
-  border-color: var(--sd-rule);
+  border-color: var(--sd-rule-strong);
   color: var(--sd-ink-soft);
 }
 
+body.sd-body[data-theme="vellum"] .sd-btn-quiet {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.22);
+  color: #1F252C;
+}
+
+.sd-btn:focus-visible,
+.sd-aura-btn:focus-visible,
+.sd-tab-btn:focus-visible,
+.sd-dot-btn:focus-visible {
+  outline: 2px solid var(--sd-accent-text);
+  outline-offset: 2px;
+}
+
+.sd-btn.is-active,
 .sd-aura-btn.is-active,
 .sd-tab-btn.is-active,
 .sd-dot-btn.is-active {
@@ -252,9 +273,28 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   color: #FFFFFF;
 }
 
+.sd-btn.is-at-bound {
+  border-style: dashed;
+  cursor: default;
+  transform: none;
+}
+
+.sd-btn.is-at-bound:hover {
+  border-color: var(--sd-rule-strong);
+  transform: none;
+}
+
 .sd-hero {
   padding: 32px 0 64px;
-  background: var(--sd-bg);
+  background:
+    radial-gradient(ellipse 68% 46% at 50% 0%, rgba(46, 110, 134, 0.11), transparent 70%),
+    var(--sd-bg);
+}
+
+body.sd-body[data-theme="vellum"] .sd-hero {
+  background:
+    radial-gradient(ellipse 68% 46% at 50% 0%, rgba(21, 72, 90, 0.06), transparent 70%),
+    var(--sd-bg);
 }
 
 .sd-hero-grid {
@@ -309,6 +349,12 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   max-width: 64ch;
   line-height: 1.6;
   color: var(--sd-ink-soft);
+}
+
+body.sd-body[data-theme="vellum"] .sd-lead,
+body.sd-body[data-theme="vellum"] .sd-prose,
+body.sd-body[data-theme="vellum"] .sd-note-text {
+  color: #1F252C;
 }
 
 .sd-headline {
@@ -402,12 +448,19 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
 }
 
 .sd-slide-card {
-  padding: 28px;
+  padding: 28px 30px;
   border-radius: 14px;
   border: 1px solid var(--sd-rule-strong);
   border-top: 3px solid var(--sd-accent);
   background: var(--sd-surface);
-  box-shadow: var(--zs-shadow-card), var(--zs-specular);
+  box-shadow: var(--zs-shadow-window), var(--zs-specular);
+}
+
+body.sd-body[data-theme="vellum"] .sd-slide-card {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.22);
+  border-top: 3px solid var(--sd-accent);
+  box-shadow: 0 20px 48px -20px rgba(13, 16, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 .sd-slide-meta-bar {
@@ -419,10 +472,72 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   margin-bottom: 12px;
 }
 
+.sd-slide-meta-bar .sd-kicker {
+  margin-bottom: 0;
+}
+
 .sd-slide-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.sd-progress-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--sd-rule);
+  background: var(--sd-bg-elev);
+}
+
+body.sd-body[data-theme="vellum"] .sd-progress-bar-row {
+  background: #EFECE1;
+  border-color: rgba(13, 16, 20, 0.16);
+}
+
+.sd-progress-rail {
+  flex: 1 1 180px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 6px;
+  min-width: 0;
+}
+
+.sd-progress-seg {
+  flex: 1 1 0;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sd-rule-strong);
+  transition: background 0.16s ease;
+}
+
+.sd-progress-seg.is-complete {
+  background: var(--sd-accent-fill);
+}
+
+.sd-progress-seg.is-current {
+  background: var(--sd-accent-text);
+  box-shadow: 0 0 0 1px var(--sd-accent);
+}
+
+body.sd-body[data-theme="vellum"] .sd-progress-seg.is-current {
+  background: var(--sd-accent);
+  box-shadow: none;
+}
+
+.sd-progress-pct {
+  flex-shrink: 0;
+  font-family: var(--sd-font-mono);
+  font-size: 0.74rem;
+  font-weight: 620;
+  color: var(--sd-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .sd-pill {
@@ -434,7 +549,7 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   background: var(--sd-surface-2);
   color: var(--sd-ink);
   font-family: var(--sd-font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -443,6 +558,10 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   background: var(--sd-accent-tint);
   border-color: var(--sd-accent);
   color: var(--sd-ink);
+}
+
+.sd-slide-title {
+  max-width: 56ch;
 }
 
 .sd-slide-body-grid {
@@ -779,6 +898,28 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   font-variant-numeric: tabular-nums;
 }
 
+body.sd-body[data-theme="vellum"] .sd-bullets,
+body.sd-body[data-theme="vellum"] .sd-metric-card,
+body.sd-body[data-theme="vellum"] .sd-diagram-panel {
+  background: #EFECE1;
+  border-color: rgba(13, 16, 20, 0.16);
+}
+
+body.sd-body[data-theme="vellum"] .sd-metric-card {
+  border-left: 4px solid var(--sd-accent);
+}
+
+body.sd-body[data-theme="vellum"] .sd-reveal-box,
+body.sd-body[data-theme="vellum"] .sd-notes-drawer {
+  background: #F4F1E8;
+  border-color: rgba(13, 16, 20, 0.16);
+}
+
+body.sd-body[data-theme="vellum"] .sd-reveal-item {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.16);
+}
+
 @media (max-width: 960px) {
   .sd-hero-grid,
   .sd-slide-body-grid {
@@ -793,10 +934,33 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
   .sd-shell {
     padding: 0 16px;
   }
+  .sd-studio-bar {
+    padding: 12px 14px;
+  }
+  .sd-brand {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
   .sd-slide-card {
-    padding: 18px;
+    padding: 18px 16px;
+  }
+  .sd-tab-btn {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
   }
   .sd-download-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-btn,
+  .sd-aura-btn,
+  .sd-tab-btn,
+  .sd-dot-btn,
+  .sd-progress-seg {
+    transition: none;
+    transform: none;
   }
 }

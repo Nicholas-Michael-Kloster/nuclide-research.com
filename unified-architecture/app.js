@@ -1417,9 +1417,12 @@
         tr.appendChild(el("td", "", item.domain));
         tr.appendChild(el("td", "", item.spec_summary));
         var licTd = el("td");
-        var licLink = el("a", "ua-table-link", item.license_tier + " -> /buy/");
+        var licStack = el("div", "ua-license-cell");
+        licStack.appendChild(el("span", "ua-mono", item.license_tier));
+        var licLink = el("a", "ua-license-cta", "Configure Enterprise License \u2192");
         licLink.href = item.buy_href;
-        licTd.appendChild(licLink);
+        licStack.appendChild(licLink);
+        licTd.appendChild(licStack);
         tr.appendChild(licTd);
         hwBody.appendChild(tr);
       });
@@ -1433,7 +1436,7 @@
         card.appendChild(el("span", "zs-kicker zs-kicker-teal", sec.id + " · " + sec.scope));
         card.appendChild(el("h3", "", sec.system));
         card.appendChild(el("p", "", sec.detail));
-        var a = el("a", "ua-table-link", "Commercial Licensing -> /buy/");
+        var a = el("a", "ua-license-cta", "Configure Enterprise License \u2192");
         a.href = sec.buy_href;
         card.appendChild(a);
         secGrid.appendChild(card);
@@ -1461,7 +1464,7 @@
 
     var boxes = [
       { x: 18, y: 24, w: 175, h: 112, title: "Layer 1: Static Edge", sub1: "nuclide-research.com", sub2: "CSP 'self' + HSTS", accent: true },
-      { x: 222, y: 24, w: 175, h: 112, title: "Layer 2: Workspace Embeds", sub1: "21 Single-File Embeds", sub2: "Offline Fallback Parity", accent: false },
+      { x: 222, y: 24, w: 175, h: 112, title: "Layer 2: Workspace Embeds", sub1: "28 Routes & Embeds", sub2: "Offline Fallback Parity", accent: false },
       { x: 426, y: 24, w: 175, h: 112, title: "Layer 3: Option A IP Lock", sub1: "Commercial /buy/ Track", sub2: "$1,999 to $45,000/yr", accent: false },
       { x: 630, y: 24, w: 172, h: 112, title: "Layer 4: DNS & Merkle", sub1: "SHA-384 integrity.json", sub2: "7 Invariants + Sitemap", accent: true }
     ];

@@ -20,6 +20,8 @@ body {
    ========================================================================== */
 :root {
   --mineral-teal: #2E6E86;
+  --saffron-brass: #D99B26;
+  --saffron-gold: #F0BC5E;
   --archival-bone: #E9E3D3;
   --obsidian-ink: #090B0E;
   --vellum-paper: #F4F1E8;
@@ -53,6 +55,7 @@ body[data-theme="nocturnal"] {
   --border-subtle: rgba(236, 232, 220, 0.18);
 }
 
+html body[data-theme="vellum"],
 body[data-theme="vellum"] {
   --zs-bg: #F4F1E8;
   --zs-bg-elev: #EAE5D7;
@@ -61,14 +64,17 @@ body[data-theme="vellum"] {
   --zs-well: #0D1116;
   --zs-ink: #0D1014;
   --zs-ink-soft: #2B3138;
-  --zs-ink-muted: #4A525D;
+  --zs-ink-muted: #3D444E;
   --zs-teal: #1B5266;
   --zs-teal-text: #15485A;
   --zs-emerald: #065F46;
   --zs-emerald-text: #064E3B;
   --zs-amber: #78350F;
-  --zs-rule: rgba(13, 16, 20, 0.10);
-  --zs-rule-strong: rgba(13, 16, 20, 0.19);
+  --zs-rule: rgba(13, 16, 20, 0.14);
+  --zs-rule-strong: rgba(13, 16, 20, 0.22);
+  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  --zs-shadow-card: 0 2px 10px rgba(13, 16, 20, 0.04);
+  --zs-shadow-window: 0 18px 44px -18px rgba(13, 16, 20, 0.10), 0 2px 10px rgba(13, 16, 20, 0.04), 0 0 0 1px rgba(13, 16, 20, 0.14);
   --bg-page: #F4F1E8;
   --bg-page-alt: #EAE5D7;
   --bg-alt: #EAE5D7;
@@ -78,8 +84,36 @@ body[data-theme="vellum"] {
   --fg-primary: #0D1014;
   --ink: #0D1014;
   --ink-soft: #2B3138;
-  --ink-muted: #4A525D;
-  --border-subtle: rgba(13, 16, 20, 0.19);
+  --ink-muted: #3D444E;
+  --border-subtle: rgba(13, 16, 20, 0.22);
+}
+
+/* Unified 28-Route Keyboard Focus-Visible Rings & Daylight Vellum Card Rules */
+body[data-theme="nocturnal"] :focus-visible {
+  outline: 2px solid #72C7E3;
+  outline-offset: 2px;
+}
+
+html body[data-theme="vellum"] :focus-visible {
+  outline: 2px solid #15485A;
+  outline-offset: 2px;
+}
+
+html body[data-theme="vellum"] .velvet-terminal :focus-visible,
+html body[data-theme="vellum"] .velvet-plate.verification-plate :focus-visible,
+html body[data-theme="vellum"] .zr-code-well :focus-visible,
+html body[data-theme="vellum"] .home-machined-stage :focus-visible {
+  outline-color: #72C7E3;
+}
+
+html body[data-theme="vellum"] .card:not(.is-selected):not(.is-featured):not(.is-active):not(.rule-card),
+html body[data-theme="vellum"] .surface-card:not(.al-referee-status-card),
+html body[data-theme="vellum"] .ua-covenant-panel,
+html body[data-theme="vellum"] .ua-kpi-card,
+html body[data-theme="vellum"] .panel {
+  background-color: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.14);
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
 }
 
 /* Preserve 5.69:1 AA contrast when --zs-teal (#2E6E86) backs secondary active controls */
@@ -129,6 +163,18 @@ body.ns-split-ready {
   outline-offset: 2px;
 }
 
+body[data-theme="vellum"] .skip-link {
+  background: #0D1014;
+  color: #FAF8F2;
+  border-color: #0D1014;
+}
+
+body[data-theme="vellum"] .skip-link:focus,
+body[data-theme="vellum"] .skip-link:focus-visible {
+  outline: 2px solid #15485A;
+  outline-offset: 2px;
+}
+
 /* ==========================================================================
    GLOBAL TOP NAVIGATION BAR (56PX ARCHITECTURAL MASTHEAD)
    ========================================================================== */
@@ -149,9 +195,9 @@ body.ns-split-ready {
 
 body[data-theme="vellum"] .ns-split-bar {
   background: rgba(244, 241, 232, 0.94);
-  border-bottom: 1px solid rgba(13, 16, 20, 0.10);
+  border-bottom: 1px solid rgba(13, 16, 20, 0.14);
   color: #0D1014;
-  box-shadow: 0 1px 2px rgba(13, 16, 20, 0.04);
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
 }
 
 .ns-bar-inner {
@@ -196,6 +242,12 @@ body[data-theme="vellum"] .ns-split-bar {
   height: 20px;
   flex-shrink: 0;
   display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.34));
+}
+
+body[data-theme="vellum"] .ns-brand-emblem {
+  filter: drop-shadow(0 1px 1px rgba(13, 16, 20, 0.14));
 }
 
 .ns-brand-text {
@@ -339,9 +391,9 @@ body[data-theme="vellum"] .ns-link-atelier.is-current .ns-atelier-chip {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
+  min-height: 44px;
   min-width: 44px;
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: 7px;
   background: rgba(236, 232, 220, 0.04);
   border: 1px solid rgba(236, 232, 220, 0.16);
@@ -401,7 +453,7 @@ body[data-theme="vellum"] .ns-kbd-hint {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   min-width: 44px;
   padding: 6px 12px;
   border-radius: 7px;
@@ -492,9 +544,10 @@ body[data-theme="vellum"] .ns-mobile-panel {
 }
 
 body[data-theme="vellum"] .ns-mobile-item {
-  background: #F4F1E8;
-  border-color: rgba(13, 16, 20, 0.10);
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.14);
   color: #0D1014;
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
 }
 
 .ns-mobile-item:hover,
@@ -520,7 +573,7 @@ body[data-theme="vellum"] .ns-mobile-item.is-current {
 }
 
 body[data-theme="vellum"] .ns-mobile-item span {
-  color: #4A525D;
+  color: #3D444E;
 }
 
 .ns-mobile-utils {
@@ -617,6 +670,13 @@ body[data-theme="vellum"] .ns-drawer-top {
   gap: 8px;
 }
 
+.ns-drawer-title-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .ns-drawer-title {
   margin: 0;
   font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
@@ -632,6 +692,28 @@ body[data-theme="vellum"] .ns-drawer-title {
   color: #15485A;
 }
 
+.ns-drawer-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #12171E;
+  border: 1px solid rgba(114, 199, 227, 0.36);
+  color: #8FD8EF;
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-theme="vellum"] .ns-drawer-count {
+  background: #EAE5D7;
+  border-color: rgba(21, 72, 90, 0.28);
+  color: #0D1014;
+}
+
 .ns-drawer-hint {
   margin: 0;
   font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
@@ -641,7 +723,7 @@ body[data-theme="vellum"] .ns-drawer-title {
 }
 
 body[data-theme="vellum"] .ns-drawer-hint {
-  color: #4A525D;
+  color: #3D444E;
 }
 
 .ns-drawer-controls {
@@ -674,7 +756,7 @@ body[data-theme="vellum"] .ns-drawer-search {
 }
 
 body[data-theme="vellum"] .ns-drawer-search::placeholder {
-  color: #4A525D;
+  color: #3D444E;
   opacity: 1;
 }
 
@@ -698,6 +780,105 @@ body[data-theme="vellum"] .ns-drawer-close {
   color: #0D1014;
 }
 
+.ns-drawer-close:hover {
+  background: rgba(236, 232, 220, 0.10);
+  border-color: rgba(114, 199, 227, 0.45);
+}
+
+body[data-theme="vellum"] .ns-drawer-close:hover {
+  background: #EAE5D7;
+  border-color: rgba(21, 72, 90, 0.40);
+}
+
+.ns-drawer-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ns-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 232, 220, 0.16);
+  background: #12171E;
+  color: #ECE8DC;
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+body[data-theme="vellum"] .ns-cat-pill {
+  background: #F4F1E8;
+  border-color: rgba(13, 16, 20, 0.18);
+  color: #0D1014;
+}
+
+.ns-cat-pill:hover {
+  background: #181F28;
+  border-color: rgba(114, 199, 227, 0.44);
+  color: #FFFFFF;
+}
+
+body[data-theme="vellum"] .ns-cat-pill:hover {
+  background: #EAE5D7;
+  border-color: rgba(21, 72, 90, 0.40);
+  color: #0D1014;
+}
+
+.ns-cat-pill.is-active,
+.ns-cat-pill[aria-pressed="true"] {
+  background: #1B5266;
+  border-color: #72C7E3;
+  color: #FFFFFF;
+}
+
+body[data-theme="vellum"] .ns-cat-pill.is-active,
+body[data-theme="vellum"] .ns-cat-pill[aria-pressed="true"] {
+  background: #15485A;
+  border-color: #15485A;
+  color: #FFFFFF;
+}
+
+.ns-home-pill:focus-visible,
+.ns-link:focus-visible,
+.ns-map-btn:focus-visible,
+.ns-theme-toggle:focus-visible,
+.ns-hamburger-btn:focus-visible,
+.ns-mobile-item:focus-visible,
+.ns-mobile-util-btn:focus-visible,
+.ns-drawer-search:focus-visible,
+.ns-drawer-close:focus-visible,
+.ns-cat-pill:focus-visible,
+.ns-dir-item:focus-visible {
+  outline: 2px solid #72C7E3;
+  outline-offset: 2px;
+}
+
+body[data-theme="vellum"] .ns-home-pill:focus-visible,
+body[data-theme="vellum"] .ns-link:focus-visible,
+body[data-theme="vellum"] .ns-map-btn:focus-visible,
+body[data-theme="vellum"] .ns-theme-toggle:focus-visible,
+body[data-theme="vellum"] .ns-hamburger-btn:focus-visible,
+body[data-theme="vellum"] .ns-mobile-item:focus-visible,
+body[data-theme="vellum"] .ns-mobile-util-btn:focus-visible,
+body[data-theme="vellum"] .ns-drawer-search:focus-visible,
+body[data-theme="vellum"] .ns-drawer-close:focus-visible,
+body[data-theme="vellum"] .ns-cat-pill:focus-visible,
+body[data-theme="vellum"] .ns-dir-item:focus-visible {
+  outline-color: #15485A;
+}
+
 .ns-drawer-columns {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -705,10 +886,22 @@ body[data-theme="vellum"] .ns-drawer-close {
   align-items: start;
 }
 
+.ns-drawer-columns.is-single-col {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ns-drawer-columns[hidden] {
+  display: none;
+}
+
 .ns-col {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.ns-col[hidden] {
+  display: none;
 }
 
 .ns-area-group {
@@ -720,7 +913,7 @@ body[data-theme="vellum"] .ns-drawer-close {
 
 body[data-theme="vellum"] .ns-area-group {
   background: #F4F1E8;
-  border-color: rgba(13, 16, 20, 0.10);
+  border-color: rgba(13, 16, 20, 0.14);
 }
 
 .ns-area-group[hidden] {
@@ -766,7 +959,7 @@ body[data-theme="vellum"] .ns-col-kicker-atelier {
 }
 
 body[data-theme="vellum"] .ns-col-lead {
-  color: #4A525D;
+  color: #3D444E;
 }
 
 .ns-card-list {
@@ -798,7 +991,8 @@ body[data-theme="vellum"] .ns-col-lead {
 
 body[data-theme="vellum"] .ns-dir-item {
   background: #FAF8F2;
-  border-color: rgba(13, 16, 20, 0.09);
+  border-color: rgba(13, 16, 20, 0.14);
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
 }
 
 .ns-dir-item:hover,
@@ -844,7 +1038,7 @@ body[data-theme="vellum"] .ns-area-atelier .ns-dir-item.is-current {
 }
 
 body[data-theme="vellum"] .ns-dir-sub {
-  color: #4A525D;
+  color: #3D444E;
 }
 
 .ns-dir-badge {
@@ -876,8 +1070,8 @@ body[data-theme="vellum"] .ns-dir-badge {
 }
 
 body[data-theme="vellum"] .ns-drawer-empty {
-  border-color: rgba(13, 16, 20, 0.16);
-  color: #4A525D;
+  border-color: rgba(13, 16, 20, 0.18);
+  color: #3D444E;
 }
 
 .ns-drawer-empty[hidden] {
@@ -937,7 +1131,70 @@ body[data-theme="vellum"] .ns-drawer-empty {
 }
 
 @media (max-width: 420px) {
+  .ns-bar-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .ns-brand-text {
+    font-size: 0.84rem;
+  }
+  .ns-brand-sub {
+    font-size: 0.81rem;
+  }
   .ns-mobile-utils {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .ns-home-pill,
+  .ns-link,
+  .ns-atelier-chip,
+  .ns-map-btn,
+  .ns-theme-toggle,
+  .ns-hamburger-bars span,
+  .ns-cat-pill,
+  .ns-dir-item {
+    transition: none !important;
+  }
+}
+
+@media print {
+  html {
+    scroll-padding-top: 0;
+    overflow-x: visible;
+    background: #FFFFFF !important;
+  }
+  body,
+  body.ns-split-ready {
+    padding-top: 0 !important;
+    overflow-x: visible;
+    background: #FFFFFF !important;
+    color: #0D1014 !important;
+  }
+  .zs-card,
+  .card,
+  .surface-card,
+  .home-flagship-card,
+  .home-tier-summary-card,
+  .val-article-card {
+    background: #FAF8F2 !important;
+    color: #0D1014 !important;
+    border: 1px solid rgba(13, 16, 20, 0.22) !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .ns-split-bar,
+  #nuclideSplitBar,
+  #nuclideSplitDrawer,
+  .ns-drawer-backdrop,
+  .ns-mobile-panel,
+  .ab3-topbar,
+  .skip-link {
+    display: none !important;
   }
 }

@@ -22,32 +22,35 @@
       return v ? v.trim() : fallback;
     };
     return {
-      bg: val("--canvas-bg", "#0d1422"),
-      grid: val("--canvas-grid", "#1e293b"),
-      axisText: val("--canvas-axis-text", "#cbd5e1"),
-      barLine: val("--canvas-bar-line", "#64748b"),
-      barText: val("--canvas-bar-text", "#cbd5e1"),
-      probe: val("--canvas-probe", "#f8fafc"),
-      probeStroke: val("--canvas-probe-stroke", "#090e17"),
-      kernelFill: val("--canvas-kernel-fill", "rgba(52, 211, 153, 0.14)"),
-      trackBg: val("--canvas-track-bg", "#1e293b"),
-      valueText: val("--canvas-value-text", "#f8fafc"),
-      knee: val("--color-knee", "#38bdf8"),
-      ankle: val("--color-ankle", "#fbbf24"),
-      arm: val("--color-arm", "#34d399"),
-      wc: val("--color-wc", "#f472b6"),
-      coupled: val("--color-coupled", "#a78bfa"),
-      green: val("--status-green-text", "#6ee7b7"),
-      yellow: val("--status-yellow-text", "#fde047"),
-      red: val("--status-red-text", "#fda4af")
+      bg: val("--canvas-bg", "#050709"),
+      grid: val("--canvas-grid", "#1B232E"),
+      axisText: val("--canvas-axis-text", "#C5C0B2"),
+      barLine: val("--canvas-bar-line", "#687382"),
+      barText: val("--canvas-bar-text", "#C5C0B2"),
+      probe: val("--canvas-probe", "#ECE8DC"),
+      probeStroke: val("--canvas-probe-stroke", "#090B0E"),
+      kernelFill: val("--canvas-kernel-fill", "rgba(114, 199, 227, 0.16)"),
+      trackBg: val("--canvas-track-bg", "#181F28"),
+      valueText: val("--canvas-value-text", "#ECE8DC"),
+      knee: val("--color-knee", "#72C7E3"),
+      ankle: val("--color-ankle", "#E89958"),
+      arm: val("--color-arm", "#34D399"),
+      wc: val("--color-wc", "#F0BC5E"),
+      coupled: val("--color-coupled", "#A78BFA"),
+      green: val("--status-green-text", "#6EE7B7"),
+      yellow: val("--status-yellow-text", "#FDE047"),
+      red: val("--status-red-text", "#FCA586")
     };
   }
 
   function setupCanvas(canvas) {
-    const rect = canvas.parentElement.getBoundingClientRect();
+    const parent = canvas.parentElement;
+    const rect = parent.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    const w = Math.max(220, Math.floor(rect.width));
-    const h = Math.max(160, Math.floor(rect.height));
+    const cssW = parent.clientWidth || Math.floor(rect.width);
+    const cssH = parent.clientHeight || Math.floor(rect.height);
+    const w = Math.max(220, Math.floor(cssW));
+    const h = Math.max(160, Math.floor(cssH));
     if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
@@ -114,10 +117,11 @@
     ctx.fill();
 
     // Threshold markers 0.50, 0.70, 0.85
+    const compactBars = pw < 360;
     const bars = [
-      { t: 0.50, lbl: "0.50 OK" },
-      { t: 0.70, lbl: "0.70 Good" },
-      { t: 0.85, lbl: "0.85 High" }
+      { t: 0.50, lbl: compactBars ? ".50" : "0.50 OK" },
+      { t: 0.70, lbl: compactBars ? ".70" : "0.70 Good" },
+      { t: 0.85, lbl: compactBars ? ".85" : "0.85 High" }
     ];
     for (let i = 0; i < bars.length; i++) {
       const bar = bars[i];
@@ -226,10 +230,30 @@
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, w, h);
 
-    const pad = { left: 36, right: 12, top: 18, bottom: 32 };
+    const pad = { left: 36, right: 12, top: 26, bottom: 32 };
     const pw = w - pad.left - pad.right;
     const ph = h - pad.top - pad.bottom;
     const yOf = (v) => pad.top + (1.0 - v) * ph;
+
+    // Inline mini-legend for 3 grouped bars
+    const legendItems = [
+      { lbl: "Good", col: pal.knee },
+      { lbl: "High", col: pal.coupled },
+      { lbl: "Mastery", col: pal.arm }
+    ];
+    ctx.font = "10px ui-monospace, monospace";
+    let lx = pad.left + pw;
+    for (let li = legendItems.length - 1; li >= 0; li--) {
+      const item = legendItems[li];
+      ctx.fillStyle = pal.axisText;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(item.lbl, lx, 11);
+      const tw = ctx.measureText(item.lbl).width;
+      ctx.fillStyle = item.col;
+      ctx.fillRect(lx - tw - 11, 7, 8, 8);
+      lx -= tw + 20;
+    }
 
     ctx.strokeStyle = pal.grid;
     const shortLabels = {
@@ -689,7 +713,7 @@
         lagging.map((l) => l.shortName).join(", ") +
           " below 65% Good (0.70) bar (" +
           lagging.map((l) => Math.round(l.a70 * 100) + "%").join(", ") +
-          ") -- prioritize weakest-link quality before advancing coupled ADL."
+          ") - prioritize weakest-link quality before advancing coupled ADL."
       );
     } else {
       notes.push(
@@ -1137,6 +1161,19 @@
       }
     });
 
+    if (typeof MutationObserver === "function" && document.body) {
+      const obs = new MutationObserver(() => {
+        const bTheme = document.body.getAttribute("data-theme");
+        const wantLight = bTheme === "vellum";
+        const curLight = state.theme === "light";
+        if ((bTheme === "vellum" || bTheme === "nocturnal") && wantLight !== curLight) {
+          syncThemeVisuals(bTheme);
+          renderAll();
+        }
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+
     // View mode toggle
     const setViewMode = (mode) => {
       state.viewMode = mode;
@@ -1516,7 +1553,7 @@
     document.getElementById("btnCopyNote").addEventListener("click", () => {
       const m = computeFullModel();
       const note = [
-        "Zoe Swellmark Autonomy Research Note -- " + state.label + " [Phase: " + state.phase.toUpperCase() + "]",
+        "Zoe Swellmark Autonomy Research Note - " + state.label + " [Phase: " + state.phase.toUpperCase() + "]",
         "Flags: advisory_only=True, clinical_action_authorized=False, cure_claim=False",
         "- KneeExo_V5:  mean=" + m.stats.knee_gait.mean_p.toFixed(2) + ", Good=" + Math.round(m.stats.knee_gait.a70 * 100) + "%, Mastery=" + m.stats.knee_gait.mastery_index.toFixed(2),
         "- AnkleExo_A1: mean=" + m.stats.ankle_gait.mean_p.toFixed(2) + ", Good=" + Math.round(m.stats.ankle_gait.a70 * 100) + "%, Mastery=" + m.stats.ankle_gait.mastery_index.toFixed(2),

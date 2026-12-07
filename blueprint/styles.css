@@ -3,63 +3,23 @@
  * Scoped under body.bp-body / .bp-shell so #nuclideSplitBar & .zs-footer stay intact
  */
 
-html[data-theme="light"] body.bp-body,
-body.bp-body[data-theme="vellum"] {
-  --paper: #F4F1E8;
-  --surface: #EAE5D7;
-  --surface-elevated: #FAF8F2;
-  --ink: #0D1014;
-  --ink2: #2B3138;
-  --mute: #4A525D;
-  --hair: #C6C0B0;
-  --accent: #1B5266;
-  --accent-text: #15485A;
-  --accent-2: #7A2858;
-  --accent-2-text: #591B40;
-  --btn-active-bg: #15485A;
-  --btn-active-ink: #FFFFFF;
-  --btn-plum-bg: #7A2858;
-  --btn-plum-ink: #FFFFFF;
-  --band-bg: #0D1116;
-  --band-ink: #ECE8DC;
-  --band-mute: #C5C0B2;
-  --band-hair: #26313F;
-  --c64-bg: #1B1D4E;
-  --c64-ink: #BCE0FF;
-  --c64-border: #4D62A8;
-  --focus-ring: #15485A;
-  --pass-bg: #DFEEF3;
-  --pass-ink: #0F3847;
-  --pass-border: #1B5266;
-  --warn-bg: #F9EBF2;
-  --warn-ink: #591B40;
-  --warn-border: #7A2858;
-  --svg-task: #15485A;
-  --svg-safety: #2E6E86;
-  --svg-effort: #7A2858;
-  --svg-comfort: #4A525D;
-  --svg-uniform: #4A525D;
-  --svg-grid: #7C848F;
-  --svg-axis: #0D1014;
-}
-
-html[data-theme="dark"] body.bp-body,
 body.bp-body,
-body.bp-body[data-theme="nocturnal"] {
+body.bp-body[data-theme="nocturnal"],
+html[data-theme="dark"] body.bp-body:not([data-theme="vellum"]) {
   --paper: #090B0E;
   --surface: #12171E;
   --surface-elevated: #181F28;
   --ink: #ECE8DC;
   --ink2: #C5C0B2;
-  --mute: #9E998B;
-  --hair: #26313F;
-  --accent: #2E6E86;
+  --mute: #A8A293;
+  --hair: #2A3646;
+  --accent: #72C7E3;
   --accent-text: #72C7E3;
-  --accent-2: #D97AB0;
-  --accent-2-text: #F09BC9;
+  --accent-2: #F0BC5E;
+  --accent-2-text: #F0BC5E;
   --btn-active-bg: #72C7E3;
   --btn-active-ink: #090B0E;
-  --btn-plum-bg: #D97AB0;
+  --btn-plum-bg: #F0BC5E;
   --btn-plum-ink: #090B0E;
   --band-bg: #0D1116;
   --band-ink: #ECE8DC;
@@ -72,16 +32,67 @@ body.bp-body[data-theme="nocturnal"] {
   --pass-bg: #102630;
   --pass-ink: #9BD9EE;
   --pass-border: #2E6E86;
-  --warn-bg: #351629;
-  --warn-ink: #F7C2DF;
-  --warn-border: #D97AB0;
+  --warn-bg: #291E10;
+  --warn-ink: #F7DFA0;
+  --warn-border: #F0BC5E;
+  --sch-card-stroke: #5C6F84;
+  --sch-wire: #72C7E3;
+  --sch-wire-2: #F0BC5E;
+  --sch-band: #1F2A37;
+  --sch-pill: #231C11;
   --svg-task: #72C7E3;
   --svg-safety: #9BD9EE;
-  --svg-effort: #D97AB0;
-  --svg-comfort: #9E998B;
-  --svg-uniform: #9E998B;
-  --svg-grid: #4E5B6B;
+  --svg-effort: #F0BC5E;
+  --svg-comfort: #A8A293;
+  --svg-uniform: #A8A293;
+  --svg-grid: #607084;
   --svg-axis: #ECE8DC;
+}
+
+html[data-theme="light"] body.bp-body:not([data-theme="nocturnal"]),
+html body.bp-body[data-theme="vellum"],
+body.bp-body[data-theme="vellum"] {
+  --paper: #F4F1E8;
+  --surface: #EAE5D7;
+  --surface-elevated: #FAF8F2;
+  --ink: #0D1014;
+  --ink2: #222830;
+  --mute: #3E4650;
+  --hair: #B5AEA0;
+  --accent: #0F4457;
+  --accent-text: #0F4457;
+  --accent-2: #78350F;
+  --accent-2-text: #78350F;
+  --btn-active-bg: #15485A;
+  --btn-active-ink: #FFFFFF;
+  --btn-plum-bg: #78350F;
+  --btn-plum-ink: #FFFFFF;
+  --band-bg: #0D1116;
+  --band-ink: #ECE8DC;
+  --band-mute: #C5C0B2;
+  --band-hair: #26313F;
+  --c64-bg: #1B1D4E;
+  --c64-ink: #BCE0FF;
+  --c64-border: #4D62A8;
+  --focus-ring: #15485A;
+  --pass-bg: #DFEEF3;
+  --pass-ink: #0F3847;
+  --pass-border: #1B5266;
+  --warn-bg: #FEF6E4;
+  --warn-ink: #5C280B;
+  --warn-border: #78350F;
+  --sch-card-stroke: #52606D;
+  --sch-wire: #0F4457;
+  --sch-wire-2: #78350F;
+  --sch-band: #EFECE1;
+  --sch-pill: #F7EFE0;
+  --svg-task: #0F4457;
+  --svg-safety: #24637A;
+  --svg-effort: #78350F;
+  --svg-comfort: #434B56;
+  --svg-uniform: #434B56;
+  --svg-grid: #5F6874;
+  --svg-axis: #0D1014;
 }
 
 body.bp-body {
@@ -176,11 +187,14 @@ body.bp-body.ns-split-ready {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .bp-shell .const-pill {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
   padding: 6px 12px;
   border: 1px solid var(--hair);
   background: var(--surface-elevated);
@@ -188,6 +202,7 @@ body.bp-body.ns-split-ready {
   font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 12.5px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .bp-shell .utility-actions {
@@ -313,16 +328,17 @@ body.bp-body.ns-split-ready {
 .bp-shell h1 {
   font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-weight: 400;
-  font-size: clamp(38px, 5.2vw, 70px);
+  font-size: clamp(30px, 5.2vw, 68px);
   line-height: 1.08;
   letter-spacing: -0.02em;
+  max-width: 22ch;
   grid-column: 1 / -1;
 }
 
 .bp-shell .deck {
   grid-column: 1 / 10;
   margin: 22px 0 0 0;
-  font-size: clamp(18px, 1.8vw, 20.5px);
+  font-size: clamp(17.5px, 1.8vw, 20.5px);
   line-height: 1.6;
   color: var(--ink2);
   max-width: 64ch;
@@ -332,9 +348,10 @@ body.bp-body.ns-split-ready {
 .bp-shell h2 {
   font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-weight: 400;
-  font-size: clamp(28px, 3.4vw, 42px);
+  font-size: clamp(26px, 3.4vw, 42px);
   line-height: 1.15;
   letter-spacing: -0.015em;
+  max-width: 28ch;
   margin-bottom: 18px;
 }
 
@@ -377,17 +394,18 @@ body.bp-body.ns-split-ready {
   font-weight: 700;
   line-height: 1.3;
   color: var(--ink);
+  max-width: 64ch;
   margin: 0 0 12px 0;
   text-wrap: pretty;
 }
 
 .bp-shell .img-wrap {
   width: 100%;
-  border-radius: 0;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--hair);
+  border: 1px solid var(--sch-card-stroke);
   background: var(--surface);
-  padding: 16px;
+  padding: 18px;
 }
 
 .bp-shell figcaption {
@@ -402,42 +420,90 @@ body.bp-body.ns-split-ready {
 .bp-shell svg.schematic-svg {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
 }
 
 .bp-shell .sch-card {
   fill: var(--surface-elevated);
-  stroke: var(--hair);
-  stroke-width: 1.5;
+  stroke: var(--sch-card-stroke);
+  stroke-width: 1.75;
+}
+
+.bp-shell .sch-card-accent {
+  stroke: var(--sch-wire-2);
+  stroke-width: 1.9;
+}
+
+.bp-shell .sch-rail {
+  fill: var(--sch-wire);
+}
+
+.bp-shell .sch-rail-amber {
+  fill: var(--sch-wire-2);
 }
 
 .bp-shell .sch-hub {
   fill: var(--surface-elevated);
-  stroke: var(--accent);
-  stroke-width: 2.2;
+  stroke: var(--sch-wire);
+  stroke-width: 2.3;
+}
+
+.bp-shell .sch-hub-band {
+  fill: var(--sch-band);
+}
+
+.bp-shell .sch-pill-bg {
+  fill: var(--sch-pill);
+  stroke: var(--sch-wire-2);
+  stroke-width: 1.25;
 }
 
 .bp-shell .sch-cart {
   fill: var(--surface-elevated);
-  stroke: var(--accent-2);
-  stroke-width: 2.2;
+  stroke: var(--sch-wire-2);
+  stroke-width: 2.3;
 }
 
 .bp-shell .sch-wire {
-  stroke: var(--accent);
-  stroke-width: 2;
+  stroke: var(--sch-wire);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   fill: none;
 }
 
 .bp-shell .sch-wire-plum {
-  stroke: var(--accent-2);
-  stroke-width: 2;
-  stroke-dasharray: 5 4;
+  stroke: var(--sch-wire-2);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   fill: none;
 }
 
+.bp-shell .sch-port {
+  fill: var(--surface-elevated);
+  stroke: var(--sch-wire);
+  stroke-width: 2.2;
+}
+
+.bp-shell .sch-port-plum {
+  fill: var(--surface-elevated);
+  stroke: var(--sch-wire-2);
+  stroke-width: 2.2;
+}
+
+.bp-shell .sch-arrow {
+  fill: var(--sch-wire);
+}
+
+.bp-shell .sch-arrow-plum {
+  fill: var(--sch-wire-2);
+}
+
 .bp-shell .sch-title {
-  font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif;
+  font-family: system-ui, ui-sans-serif, "Segoe UI", sans-serif;
   font-size: 14px;
   font-weight: 700;
   fill: var(--ink);
@@ -445,20 +511,36 @@ body.bp-body.ns-split-ready {
 
 .bp-shell .sch-kicker {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.04em;
   fill: var(--accent-text);
 }
 
 .bp-shell .sch-kicker-plum {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 11.5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  fill: var(--accent-2-text);
+}
+
+.bp-shell .sch-atom {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--accent-text);
+}
+
+.bp-shell .sch-atom-amber {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10.5px;
   font-weight: 700;
   fill: var(--accent-2-text);
 }
 
 .bp-shell .sch-sub {
-  font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif;
+  font-family: system-ui, ui-sans-serif, "Segoe UI", sans-serif;
   font-size: 12px;
   fill: var(--mute);
 }
@@ -655,8 +737,9 @@ body.bp-body.ns-split-ready {
   border-top: 2px solid var(--ink);
   font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-style: italic;
-  font-size: clamp(24px, 3vw, 38px);
+  font-size: clamp(22px, 3vw, 38px);
   line-height: 1.24;
+  max-width: 34ch;
   color: var(--ink);
   text-wrap: pretty;
 }
@@ -683,6 +766,8 @@ body.bp-body.ns-split-ready {
   border-bottom: 1px solid var(--hair);
   color: var(--ink2);
   font-size: 15.5px;
+  line-height: 1.6;
+  max-width: 64ch;
 }
 
 .bp-shell ul.open-list li::before {
@@ -878,6 +963,8 @@ body.bp-body.ns-split-ready {
 
 .bp-shell .studio-choices li {
   margin-bottom: 8px;
+  line-height: 1.6;
+  max-width: 64ch;
 }
 
 .bp-shell .ios-frame {
@@ -908,7 +995,7 @@ body.bp-body.ns-split-ready {
 .bp-shell .c64-screen {
   margin: 0;
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: clamp(10.5px, 2.75vw, 14px);
+  font-size: clamp(10px, 2.6vw, 14px);
   line-height: 1.45;
   color: var(--c64-ink);
   white-space: pre;
@@ -930,7 +1017,8 @@ body.bp-body.ns-split-ready {
   color: var(--warn-ink);
   border: 1px solid var(--warn-border);
   font-size: 14.5px;
-  line-height: 1.5;
+  line-height: 1.6;
+  max-width: 64ch;
 }
 
 .bp-shell .uncertainty-banner[hidden] {
@@ -983,6 +1071,8 @@ body.bp-body.ns-split-ready {
   border: 1px solid var(--warn-border);
   color: var(--ink);
   font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 66ch;
 }
 
 .bp-shell .linter-cat {
@@ -1034,6 +1124,8 @@ body.bp-body.ns-split-ready {
   padding: 6px 0;
   border-bottom: 1px solid var(--hair);
   font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 64ch;
   color: var(--ink2);
 }
 
@@ -1077,7 +1169,70 @@ body.bp-body.ns-split-ready {
 
 @media (max-width: 720px) {
   .bp-shell .table-wrap {
-    overflow-x: auto;
+    overflow-x: visible;
+    margin: 20px 0 28px;
+  }
+  .bp-shell table.bp-spec-table,
+  .bp-shell table.bp-spec-table tbody,
+  .bp-shell table.bp-spec-table tr,
+  .bp-shell table.bp-spec-table td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+  .bp-shell table.bp-spec-table thead,
+  .bp-shell table.bp-spec-table thead tr,
+  .bp-shell table.bp-spec-table thead th {
+    position: absolute;
+    display: block;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: normal;
+    border: 0;
+  }
+  .bp-shell table.bp-spec-table tbody tr {
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 8px;
+  }
+  .bp-shell table.bp-spec-table tbody td {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hair);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .bp-shell table.bp-spec-table tbody td:first-child {
+    padding-top: 0;
+    font-size: 16px;
+    border-bottom: 1px solid var(--sch-card-stroke);
+  }
+  .bp-shell table.bp-spec-table tbody td:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .bp-shell table.bp-spec-table tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .bp-shell .num {
+    white-space: normal;
+  }
+  .bp-shell .img-wrap {
+    padding: 12px;
   }
   .bp-shell .lab-card,
   .bp-shell .form-card,
@@ -1087,5 +1242,32 @@ body.bp-body.ns-split-ready {
   }
   .bp-shell .c64-bezel {
     padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bp-shell .utility-bar {
+    padding: 12px 16px;
+  }
+  .bp-shell .page {
+    padding: 28px 16px 64px;
+  }
+  .bp-shell .band-full {
+    margin: 52px -16px 0;
+    padding: 40px 16px;
+  }
+  .bp-shell .blueprint-covenant {
+    margin-top: 56px;
+    padding: 32px 16px 44px;
+  }
+  .bp-shell .zs-licensing-band {
+    padding: 16px;
+    margin-bottom: 28px;
+  }
+  .bp-shell .nav-pill,
+  .bp-shell .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }

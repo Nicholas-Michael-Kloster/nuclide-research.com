@@ -154,8 +154,15 @@
     };
 
     function syncThemeVisuals(folioTheme) {
-      var isLight = folioTheme === "vellum";
-      document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+      var isLight = folioTheme === "vellum" || folioTheme === "light";
+      var targetHtml = isLight ? "light" : "dark";
+      var targetBody = isLight ? "vellum" : "nocturnal";
+      if (document.documentElement.getAttribute("data-theme") !== targetHtml) {
+        document.documentElement.setAttribute("data-theme", targetHtml);
+      }
+      if (document.body && document.body.getAttribute("data-theme") !== targetBody) {
+        document.body.setAttribute("data-theme", targetBody);
+      }
       if (isLight) {
         els.themeToggle.textContent = "Theme: Light Daylight Vellum";
         els.themeToggle.setAttribute("aria-pressed", "true");
@@ -495,6 +502,16 @@
       var nextFolio = ev && ev.detail && ev.detail.theme ? ev.detail.theme : "nocturnal";
       syncThemeVisuals(nextFolio);
     });
+
+    if (typeof MutationObserver === "function" && document.body) {
+      var bodyThemeObserver = new MutationObserver(function () {
+        var bTheme = document.body.getAttribute("data-theme");
+        if (bTheme === "vellum" || bTheme === "nocturnal") {
+          syncThemeVisuals(bTheme);
+        }
+      });
+      bodyThemeObserver.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+    }
 
     els.presetSelect.addEventListener("change", function () {
       loadPreset(els.presetSelect.value);

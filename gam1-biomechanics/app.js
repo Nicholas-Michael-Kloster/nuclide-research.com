@@ -2091,10 +2091,11 @@
     var vdiSvg = document.getElementById("gemzVdiSvg");
     if (vdiSvg) {
       clearNode(vdiSvg);
+      vdiSvg.setAttribute("viewBox", "0 0 420 220");
       var px = 38;
-      var py = 14;
+      var py = 16;
       var pw = 364;
-      var ph = 146;
+      var ph = 172;
       vdiSvg.appendChild(svgEl("rect", { x: px, y: py, width: pw, height: ph, class: "gemz-svg-axis" }));
       var fracs = [0.25, 0.50, 0.75];
       for (var fi = 0; fi < fracs.length; fi += 1) {
@@ -2129,7 +2130,7 @@
         var mt = markers[mki];
         var mx = px + mt * pw;
         vdiSvg.appendChild(svgEl("line", { x1: mx, y1: py, x2: mx, y2: py + ph, class: "gemz-svg-marker" }));
-        vdiSvg.appendChild(svgEl("text", { x: mx, y: py + ph + 14, "text-anchor": "middle", class: "gemz-svg-tick" }, mt.toFixed(2)));
+        vdiSvg.appendChild(svgEl("text", { x: mx, y: py + ph + 16, "text-anchor": "middle", class: "gemz-svg-tick" }, mt.toFixed(2)));
       }
       vdiSvg.appendChild(svgEl("text", { x: px - 6, y: py + 8, "text-anchor": "end", class: "gemz-svg-tick" }, "1.0"));
       vdiSvg.appendChild(svgEl("text", { x: px - 6, y: py + ph, "text-anchor": "end", class: "gemz-svg-tick" }, "0.0"));
@@ -2226,9 +2227,21 @@
     var dashEl = document.getElementById("faceDashboardPanel");
     var gemzEl = document.getElementById("faceGemzPanel");
     var autoEl = document.getElementById("faceAutoconPanel");
-    if (dashEl) dashEl.classList.toggle("is-hidden", faceName !== "dashboard");
-    if (gemzEl) gemzEl.classList.toggle("is-hidden", faceName !== "gemz");
-    if (autoEl) autoEl.classList.toggle("is-hidden", faceName !== "autocon");
+    if (dashEl) {
+      var hideDash = faceName !== "dashboard";
+      dashEl.classList.toggle("is-hidden", hideDash);
+      dashEl.hidden = hideDash;
+    }
+    if (gemzEl) {
+      var hideGemz = faceName !== "gemz";
+      gemzEl.classList.toggle("is-hidden", hideGemz);
+      gemzEl.hidden = hideGemz;
+    }
+    if (autoEl) {
+      var hideAuto = faceName !== "autocon";
+      autoEl.classList.toggle("is-hidden", hideAuto);
+      autoEl.hidden = hideAuto;
+    }
 
     var btns = document.querySelectorAll("#faceSwitcherGroup button[data-face]");
     for (var i = 0; i < btns.length; i += 1) {
@@ -2287,6 +2300,17 @@
           syncThemeVisuals(next);
         }
       });
+      if (typeof MutationObserver === "function" && document.body) {
+        var bodyThemeObserver = new MutationObserver(function () {
+          var bodyTheme = document.body.getAttribute("data-theme");
+          if (bodyTheme === "vellum" && state.theme !== "light") {
+            syncThemeVisuals("vellum");
+          } else if (bodyTheme === "nocturnal" && state.theme !== "dark") {
+            syncThemeVisuals("nocturnal");
+          }
+        });
+        bodyThemeObserver.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+      }
     }
 
     var printBtn = document.getElementById("printReportBtn");

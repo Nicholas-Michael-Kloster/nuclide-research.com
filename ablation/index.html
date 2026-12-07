@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#09090B">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="../styles.css?v=zoe61">
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61">
-  <link rel="stylesheet" href="../split-system.css?v=zoe61">
-  <link rel="stylesheet" href="./ablation.css?v=zoe61">
+  <link rel="stylesheet" href="../styles.css?v=zoe63">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63">
+  <link rel="stylesheet" href="../split-system.css?v=zoe63">
+  <link rel="stylesheet" href="./ablation.css?v=zoe63">
 </head>
-<body class="zs-page-body" data-theme="nocturnal" data-aura="ruby">
+<body class="zs-page-body" data-theme="nocturnal" data-aura="aqua">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <main id="main-content" tabindex="-1">
@@ -38,43 +38,48 @@
           <div class="ab-hero-ctas">
             <a class="zs-btn zs-btn-primary" href="../buy/index.html">Buy &amp; Configure License</a>
             <a class="zs-btn zs-btn-ghost" href="../ablation-v3/index.html">Open Ablation v3.0 + GEM Master Portal &rarr;</a>
-            <a class="zs-btn zs-btn-ghost" href="#all-capabilities">Explore 135 Capabilities</a>
-            <button type="button" id="heroZoomChip" class="zs-btn zs-btn-quiet" aria-label="Open Spatial IR vector crest preview">Inspect GEM Crest Plate</button>
           </div>
 
-          <nav class="ab-quick-links" aria-label="Ablation sections">
-            <a href="../ablation-v3/index.html">Ablation v3.0 + GEM Master Portal</a>
-            <a href="#workbench-preview">3-Pane RE Bench</a>
-            <a href="#documentation">620 Module Docs</a>
-            <a href="#why-different">Comparison Matrix</a>
-            <a href="#security">ZOE &amp; Safety Net</a>
-            <a href="#universal-setup">OS Setup (Linux / Win / Mac)</a>
-            <a href="../zoe/index.html">Enter Zoe's Room &rarr;</a>
+          <nav class="ab-quick-links ab-jump-pill-bar" aria-label="Ablation sections">
+            <a class="ab-jump-pill" href="#workbench-preview">3-Pane RE Bench</a>
+            <a class="ab-jump-pill" href="#all-capabilities">135 Capabilities</a>
+            <a class="ab-jump-pill" href="#documentation">620 Module Docs</a>
+            <a class="ab-jump-pill" href="#why-different">Comparison Matrix</a>
+            <a class="ab-jump-pill" href="#security">ZOE &amp; Safety Net</a>
+            <a class="ab-jump-pill" href="#universal-setup">OS Setup</a>
+            <button type="button" id="heroZoomChip" class="ab-jump-pill" aria-label="Open Spatial IR vector crest preview">Inspect GEM Crest Plate</button>
+            <a class="ab-jump-pill ab-jump-pill-accent" href="../zoe/index.html">Enter Zoe's Room &rarr;</a>
           </nav>
         </div>
 
         <div class="ab-kpi-strip" aria-label="Ablation Verified Inventory Metrics">
           <div class="ab-kpi-cell">
+            <span class="ab-kpi-index">01 &middot; INVENTORY</span>
             <strong class="ab-kpi-num">135 / 402</strong>
             <span class="ab-kpi-label">Curated / Audited Caps</span>
           </div>
           <div class="ab-kpi-cell">
+            <span class="ab-kpi-index">02 &middot; ANALYZERS</span>
             <strong class="ab-kpi-num">343</strong>
             <span class="ab-kpi-label">Static Analyzers (.py)</span>
           </div>
           <div class="ab-kpi-cell">
+            <span class="ab-kpi-index">03 &middot; MODULES</span>
             <strong class="ab-kpi-num">102 / 14</strong>
             <span class="ab-kpi-label">Modules / Sweeps</span>
           </div>
           <div class="ab-kpi-cell">
+            <span class="ab-kpi-index">04 &middot; TARGETS</span>
             <strong class="ab-kpi-num">37+ ISAs</strong>
             <span class="ab-kpi-label">CPUs, ECUs, FPGA &amp; VMs</span>
           </div>
           <div class="ab-kpi-cell">
+            <span class="ab-kpi-index">05 &middot; CORPUS</span>
             <strong class="ab-kpi-num">620 Docs</strong>
             <span class="ab-kpi-label">21 Anomalies &middot; 9 Playbooks</span>
           </div>
           <div class="ab-kpi-cell">
+            <span class="ab-kpi-index">06 &middot; STANDARDS</span>
             <strong class="ab-kpi-num">32 / 32 MET</strong>
             <span class="ab-kpi-label">8 Standards Frameworks</span>
           </div>
@@ -209,8 +214,12 @@
 
         <div class="ab-catalog-box">
           <div class="ab-catalog-controls">
-            <label for="abCapSearch" class="sr-only">Search all 135 Ablation capabilities</label>
-            <input id="abCapSearch" type="search" class="ab-search-input" placeholder="Filter 135 capabilities by ISA, analyzer, protocol, or file path..." autocomplete="off">
+            <div class="ab-catalog-search-row">
+              <label for="abCapSearch" class="sr-only">Search all 135 Ablation capabilities</label>
+              <input id="abCapSearch" type="search" class="ab-search-input" placeholder="Filter 135 capabilities by ISA, analyzer, protocol, or file path..." autocomplete="off">
+              <button type="button" id="abCapResetBtn" class="zs-btn zs-btn-ghost zs-btn-compact" hidden>Reset Filter</button>
+            </div>
+            <span class="ab-catalog-ledger-pill">135 Curated &middot; 402 Audited Records</span>
           </div>
           <div id="abCapTabs" class="ab-tab-strip" role="tablist" aria-label="Ablation Capability Domains"></div>
           <p id="abCapStatus" class="isa-status-note" aria-live="polite">Loading 10 capability domains...</p>
@@ -228,7 +237,11 @@
 
         <div id="abWhyGrid" class="ab-why-grid"></div>
 
-        <div class="ab-compare-wrap" aria-label="Feature comparison between Ablation, legacy commercial suites, and open-source viewers">
+        <div class="ab-table-scroll-cue" aria-hidden="true">
+          <span>COMPARISON MATRIX &middot; 4 COLUMNS</span>
+          <span>Scroll horizontally &rarr;</span>
+        </div>
+        <div class="ab-compare-wrap" role="region" tabindex="0" aria-label="Feature comparison between Ablation, legacy commercial suites, and open-source viewers">
           <table class="ab-compare-table">
             <thead>
               <tr>
@@ -288,6 +301,10 @@
 
         <div class="book-spread">
           <div class="spread-page spread-left">
+            <div class="spread-folio-bar">
+              <span>FOLIO I &middot; EXECUTION ROUTING</span>
+              <span class="spread-folio-num">P. 01</span>
+            </div>
             <div class="mode-group-label">Zoe Offline Safety Default</div>
             <div id="ablationModeTabsFree" class="mode-tab-list" role="tablist" aria-label="Zoe Offline Safety Execution Modes"></div>
 
@@ -313,6 +330,10 @@
           <div class="spread-gutter" aria-hidden="true"></div>
 
           <div class="spread-page spread-right" aria-live="polite">
+            <div class="spread-folio-bar">
+              <span>FOLIO II &middot; RUNTIME TELEMETRY</span>
+              <span class="spread-folio-num">P. 02</span>
+            </div>
             <div class="velvet-terminal">
               <div class="term-chrome">
                 <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -543,6 +564,47 @@
             Every licensed copy ships with the deterministic cross-platform <code>forall.py</code> bootstrapper and offline wheelhouse verification across Linux, Windows x64, and macOS. Select your host OS and profile to inspect the workstation setup and GEM shared-workspace handshake.
           </p>
 
+          <div class="ab-os-cards-grid" aria-label="Air-gapped host operating system installation profiles">
+            <article class="ab-os-card is-active" data-os-card="linux">
+              <div class="ab-os-card-top">
+                <span class="ab-os-tag">LINUX &middot; GTK3 / WAYLAND / X11</span>
+                <span class="ab-os-airgap-pill">AIR-GAPPED</span>
+              </div>
+              <h4>Linux Workstation &amp; Build Fleets</h4>
+              <p>300-DPI GTK3/Cairo visual workbench plus zero-display headless container CLI verified via offline SHA-384 wheelhouse.</p>
+              <div class="ab-os-card-meta">
+                <span class="ab-os-wheel">x86_64 &amp; ARM64 &middot; shell=False</span>
+                <button type="button" class="ab-os-select-btn" data-select-os="linux" aria-pressed="true">Selected OS</button>
+              </div>
+            </article>
+
+            <article class="ab-os-card" data-os-card="windows">
+              <div class="ab-os-card-top">
+                <span class="ab-os-tag">WINDOWS 10/11 X64 &middot; TCL/TK</span>
+                <span class="ab-os-airgap-pill">AIR-GAPPED</span>
+              </div>
+              <h4>Windows x64 Desktop &amp; PowerShell</h4>
+              <p>Self-contained Tcl/Tk + VDI desktop bench with native PE/COFF/SEH, kernel IOCTL taint, and zero external runtime downloads.</p>
+              <div class="ab-os-card-meta">
+                <span class="ab-os-wheel">PE64 / WDK &middot; DLP Fenced</span>
+                <button type="button" class="ab-os-select-btn" data-select-os="windows" aria-pressed="false">Select Windows</button>
+              </div>
+            </article>
+
+            <article class="ab-os-card" data-os-card="macos">
+              <div class="ab-os-card-top">
+                <span class="ab-os-tag">MACOS &middot; GEM.APP BUNDLE</span>
+                <span class="ab-os-airgap-pill">AIR-GAPPED</span>
+              </div>
+              <h4>macOS Universal Retina Bundle</h4>
+              <p>Local <code>GEM.app</code> bundle builder for ARM64 &amp; x86_64 with Universal Mach-O PAC/BTI lifting and zero cloud egress.</p>
+              <div class="ab-os-card-meta">
+                <span class="ab-os-wheel">ARM64 &amp; x86_64 &middot; Mach-O</span>
+                <button type="button" class="ab-os-select-btn" data-select-os="macos" aria-pressed="false">Select macOS</button>
+              </div>
+            </article>
+          </div>
+
           <div class="ab-setup-controls">
             <div class="ab-setup-group">
               <span class="ab-setup-lbl">Host Operating System:</span>
@@ -704,9 +766,9 @@ ablation gui firmware.bin   # Left: Ablation Lab | Right: Zoe Stability &amp; Se
     </div>
   </div>
 
-  <script src="../chrome.js?v=zoe61" defer></script>
-  <script src="../split-system.js?v=zoe61" defer></script>
-  <script src="./ablation-docs-data.js?v=zoe61" defer></script>
-  <script src="./ablation.js?v=zoe61" defer></script>
+  <script src="../chrome.js?v=zoe63" defer></script>
+  <script src="../split-system.js?v=zoe63" defer></script>
+  <script src="./ablation-docs-data.js?v=zoe63" defer></script>
+  <script src="./ablation.js?v=zoe63" defer></script>
 </body>
 </html>
