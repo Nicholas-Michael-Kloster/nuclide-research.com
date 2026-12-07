@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#09090B" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png" />
-  <link rel="stylesheet" href="../styles.css?v=zoe61" />
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61" />
-  <link rel="stylesheet" href="../split-system.css?v=zoe61" />
-  <link rel="stylesheet" href="../gam1-biomechanics/styles.css?v=zoe61" />
+  <link rel="stylesheet" href="../styles.css?v=zoe63" />
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63" />
+  <link rel="stylesheet" href="../split-system.css?v=zoe63" />
+  <link rel="stylesheet" href="../gam1-biomechanics/styles.css?v=zoe63" />
 </head>
 <body class="zs-page-body gb-body" data-theme="nocturnal" data-aura="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -45,7 +45,7 @@
           </p>
         </div>
         <div class="zs-licensing-actions">
-          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Commercial Licensing -&gt; /buy/</a>
+          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
           <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../autonomy-lab/index.html">Back to Autonomy Lab</a>
         </div>
       </section>
@@ -92,10 +92,10 @@
           <div class="split-left">
             <h2>Proprietary Autonomy Scoring Engine Across Every Joint &amp; Reach Fiber</h2>
             <p class="measure">
-              Every device trajectory maps cycle kinematics, normalized load safety, and non-compensatory safety gates onto calibrated <span class="mono">[0, 1]</span> autonomy scores without midpoint bin drift.
+              Every device trajectory maps cycle kinematics, normalized load safety, and non-compensatory safety gates onto calibrated <span class="mono">[0, 1]</span> autonomy scores without midpoint bin drift. Proprietary mathematical specifications, calibration kernels, and production SDKs are available under NDA and commercial license.
             </p>
             <p class="measure">
-              <a class="btn btn-accent" href="../buy/index.html?track=autonomy">Proprietary Mathematical Specifications, Calibration Kernels &amp; Production SDKs Available Under NDA / Commercial License -&gt; /buy/</a>
+              <a class="btn btn-accent" href="../buy/index.html?track=autonomy">Request NDA Specifications &amp; Production SDKs &rarr;</a>
             </p>
           </div>
           <div class="split-right">
@@ -206,7 +206,7 @@
           <div class="split-right">
             <figure>
               <div class="fig-title" id="progChartTitle">Multi-Session Quality Coverage Progression (Knee Exo, All Subjects)</div>
-              <svg id="progressionSvg" class="data-chart" viewBox="0 0 700 320" role="img" aria-label="Multi-session quality tier progression chart across wk1 to wk6"></svg>
+              <svg id="progressionSvg" class="data-chart" width="700" height="320" viewBox="0 0 700 320" role="img" aria-label="Multi-session quality tier progression chart across wk1 to wk6"></svg>
               <figcaption>
                 Solid blue: Acceptable (0.50). Solid emerald: Good (0.70). Dashed amber: High Mastery (0.85).
               </figcaption>
@@ -216,7 +216,7 @@
 
         <figure>
           <div class="fig-title" id="boxplotTitle">Per-Session Cycle Score p(x) Distribution Box Plots (min / p25 / median / p75 / max + mean diamond)</div>
-          <svg id="boxplotSvg" class="data-chart" viewBox="0 0 880 310" role="img" aria-label="Per-session cycle score box plots"></svg>
+          <svg id="boxplotSvg" class="data-chart" width="880" height="310" viewBox="0 0 880 310" role="img" aria-label="Per-session cycle score box plots"></svg>
           <figcaption>
             Amber boxes represent ctrl_v4 sessions (wk1, wk2); blue boxes represent ctrl_v5 sessions (wk4, wk6). Horizontal crossbar is median_p; diamond marker is mean_p.
           </figcaption>
@@ -250,7 +250,7 @@
 
             <figure>
               <div class="fig-title" id="stepChartTitle">Overlaid Coverage Step Curves (ctrl_v4 vs ctrl_v5) with Lens Profile</div>
-              <svg id="stepCurveSvg" class="data-chart" viewBox="0 0 720 380" role="img" aria-label="Overlaid coverage step curves comparing ctrl_v4 and ctrl_v5 with lens profile"></svg>
+              <svg id="stepCurveSvg" class="data-chart" width="720" height="380" viewBox="0 0 720 380" role="img" aria-label="Overlaid coverage step curves comparing ctrl_v4 and ctrl_v5 with lens profile"></svg>
               <figcaption>
                 Shaded region shows the calibrated lens profile across [0, 1]. Vertical hairline marks the interactive quality bar cursor.
               </figcaption>
@@ -273,15 +273,15 @@
         <div class="cols-2">
           <figure>
             <div class="fig-title" id="radarTitle">4-Axis Body-Wide Autonomy Radar (Knee, Ankle, Hip, Arm)</div>
-            <svg id="radarSvg" class="data-chart" viewBox="0 0 560 390" role="img" aria-label="4-device body-wide autonomy radar chart"></svg>
+            <svg id="radarSvg" class="data-chart" width="560" height="390" viewBox="0 0 560 390" role="img" aria-label="4-device body-wide autonomy radar chart"></svg>
             <figcaption>
-              Dashed crimson ring marks the weakest-link device bottleneck under ctrl_v5 for the selected lens and subject slice.
+              Dashed saffron-amber ring marks the weakest-link device bottleneck under ctrl_v5 for the selected lens and subject slice.
             </figcaption>
           </figure>
 
           <figure>
             <div class="fig-title" id="barTitle">Paired Mastery Index Comparison Across All Four Devices (ctrl_v4 vs ctrl_v5)</div>
-            <svg id="bodyBarSvg" class="data-chart" viewBox="0 0 540 390" role="img" aria-label="Paired horizontal bars comparing ctrl_v4 and ctrl_v5 Mastery Index across Knee, Ankle, Hip, and Arm"></svg>
+            <svg id="bodyBarSvg" class="data-chart" width="540" height="390" viewBox="0 0 540 390" role="img" aria-label="Paired horizontal bars comparing ctrl_v4 and ctrl_v5 Mastery Index across Knee, Ankle, Hip, and Arm"></svg>
             <figcaption>
               Horizontal scale [0.0, 1.0]. Blue bars: ctrl_v5. Amber bars: ctrl_v4. Sorted in canonical order: Knee, Ankle, Hip, Arm.
             </figcaption>
@@ -367,7 +367,7 @@
 
         <figure>
           <div class="fig-title" id="ftChartTitle">Multi-Joint walk_carry_place Comparison: Task Score, Tier Coverage, Mastery Index, and Components</div>
-          <svg id="functionalTaskSvg" class="data-chart" viewBox="0 0 820 300" role="img" aria-label="Multi-joint walk_carry_place p_task and component comparison chart"></svg>
+          <svg id="functionalTaskSvg" class="data-chart" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="Multi-joint walk_carry_place p_task and component comparison chart"></svg>
           <figcaption>
             Paired comparison between ctrl_v4 (amber) and ctrl_v5 (blue) across overall task score, multi-tier coverage (0.50 / 0.70 / 0.85), active Mastery Index, and task sub-components.
           </figcaption>
@@ -418,8 +418,10 @@
 
           <div class="filter-group">
             <span class="filter-label">Offline File Inspector</span>
-            <label for="cartridgeFileInput" class="btn file-btn">Load Local summary.json</label>
-            <input type="file" id="cartridgeFileInput" accept=".json" class="sr-only-input" aria-label="Load local summary.json file offline" />
+            <label for="cartridgeFileInput" class="btn file-btn">
+              <span>Load Local summary.json</span>
+              <input type="file" id="cartridgeFileInput" accept=".json" class="file-overlay-input" aria-label="Load local summary.json file offline" />
+            </label>
           </div>
         </div>
 
@@ -487,7 +489,7 @@
         </p>
 
         <div class="top-actions forms-link-row">
-          <a class="btn btn-accent" href="../buy/index.html?track=autonomy">Licensed Instrumentation Documentation -&gt; /buy/</a>
+          <a class="btn btn-accent" href="../buy/index.html?track=autonomy">Configure Licensed Instrumentation Pack &rarr;</a>
         </div>
 
         <div class="cols-3" id="armPhaseCardsGrid"></div>
@@ -573,7 +575,7 @@
       </div>
 
       <!-- Face 2: GEMZ VDI/AES Tiled Desk -->
-      <section id="faceGemzPanel" class="sec no-print is-hidden" aria-label="GEMZ VDI AES Tiled Desk">
+      <section id="faceGemzPanel" class="sec no-print is-hidden" aria-label="GEMZ VDI AES Tiled Desk" hidden>
         <div class="face-header-row">
           <div>
             <h2>GEMZ VDI/AES Tiled Biomechanics Desk</h2>
@@ -620,7 +622,7 @@
               <div class="gemz-win-title">2. VDI COVERAGE STEP CURVE</div>
               <div class="gemz-win-sub" id="gemzWin2Sub">lens=late | Mastery=0.000</div>
               <div class="gemz-win-body">
-                <svg id="gemzVdiSvg" class="data-chart" viewBox="0 0 420 190" role="img" aria-label="GEMZ VDI coverage step polyline plot"></svg>
+                <svg id="gemzVdiSvg" class="data-chart gemz-vdi-svg" width="420" height="220" viewBox="0 0 420 220" role="img" aria-label="GEMZ VDI coverage step polyline plot"></svg>
                 <div class="gemz-vdi-caption mono" id="gemzWin2Caption">Bar=0.50: 0.000 | Bar=0.70: 0.000 | Bar=0.85: 0.000</div>
               </div>
             </article>
@@ -650,7 +652,7 @@
       </section>
 
       <!-- Face 3: CP/M AUTOCON Console -->
-      <section id="faceAutoconPanel" class="sec no-print is-hidden" aria-label="CP/M-Style AUTOCON Console">
+      <section id="faceAutoconPanel" class="sec no-print is-hidden" aria-label="CP/M-Style AUTOCON Console" hidden>
         <div class="face-header-row">
           <div>
             <h2>CP/M-Style <span class="mono">AUTOCON</span> Console</h2>
@@ -747,9 +749,9 @@
     </div>
   </footer>
 
-  <script src="../chrome.js?v=zoe61" defer></script>
-  <script src="../split-system.js?v=zoe61" defer></script>
-  <script src="../gam1-biomechanics/data.js?v=zoe61" defer></script>
-  <script src="../gam1-biomechanics/app.js?v=zoe61" defer></script>
+  <script src="../chrome.js?v=zoe63" defer></script>
+  <script src="../split-system.js?v=zoe63" defer></script>
+  <script src="../gam1-biomechanics/data.js?v=zoe63" defer></script>
+  <script src="../gam1-biomechanics/app.js?v=zoe63" defer></script>
 </body>
 </html>

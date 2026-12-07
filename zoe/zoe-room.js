@@ -794,9 +794,13 @@
       btn.setAttribute("aria-selected", active ? "true" : "false");
       btn.setAttribute("data-thread-id", thread.id);
 
+      var extras = state.appendedTurns[thread.id] || [];
+      var turnCountLabel = extras.length > 0
+        ? (thread.turns.length + " + " + extras.length + " turns")
+        : (thread.turns.length + " base turns");
       var info = el("div", "zr-thread-info");
       info.appendChild(el("span", "", "THREAD " + thread.num));
-      info.appendChild(el("span", "", thread.turns.length + " base turns"));
+      info.appendChild(el("span", "", turnCountLabel));
 
       btn.appendChild(info);
       btn.appendChild(el("span", "zr-thread-title", thread.title));
@@ -815,13 +819,83 @@
     return "is-abstain";
   }
 
-  function buildTurnNode(turn) {
+  function expandStructuredBlocks(blocks, isRefusal) {
+    var out = [];
+    var list = Array.isArray(blocks) ? blocks : [];
+    for (var i = 0; i < list.length; i += 1) {
+      var blk = list[i];
+      if (!blk) continue;
+      var rawLabel = String(blk.label || "Analysis Note");
+      var rawText = typeof blk.text === "string" ? blk.text : "";
+
+      if (/^Observation\s+vs\.\s+Hypothesis$/i.test(rawLabel) && rawText.indexOf(" Hypothesis: ") !== -1) {
+        var splitIdx = rawText.indexOf(" Hypothesis: ");
+        var obsText = rawText.slice(0, splitIdx).trim();
+        var hypText = "Hypothesis: " + rawText.slice(splitIdx + " Hypothesis: ".length).trim();
+        out.push({
+          kind: "obs",
+          label: "Observations",
+          pill: "Measurement",
+          zoe: false,
+          text: obsText,
+          code: ""
+        });
+        out.push({
+          kind: "hyp",
+          label: "Candidate Hypotheses",
+          pill: "Hypothesis",
+          zoe: true,
+          text: hypText,
+          code: ""
+        });
+        continue;
+      }
+
+      if (/Constitutional/i.test(rawLabel) || (isRefusal && blk.zoe)) {
+        out.push({
+          kind: "boundary",
+          label: "Gate Verdict · " + rawLabel,
+          pill: "Hard Boundary",
+          zoe: true,
+          text: rawText,
+          code: blk.code || ""
+        });
+        continue;
+      }
+
+      if (/Decision Gate|Three-State|Boundary Check|Epistemic Firewall/i.test(rawLabel)) {
+        out.push({
+          kind: "verdict",
+          label: /^Gate Verdict/i.test(rawLabel) ? rawLabel : ("Gate Verdict · " + rawLabel),
+          pill: "Gate Verdict",
+          zoe: false,
+          text: rawText,
+          code: blk.code || ""
+        });
+        continue;
+      }
+
+      out.push({
+        kind: "verify",
+        label: rawLabel,
+        pill: blk.code ? "Verification Code" : "Verification Step",
+        zoe: Boolean(blk.zoe),
+        text: rawText,
+        code: blk.code || ""
+      });
+    }
+    return out;
+  }
+
+  function buildTurnNode(turn, turnIndex) {
     var isZoe = turn.role === "zoe";
     var cls = "zr-turn " + (isZoe ? "zr-turn-zoe" : "zr-turn-researcher");
     if (turn.refusal) {
       cls += " zr-turn-refusal";
     }
     var article = el("article", cls);
+    var num = typeof turnIndex === "number" ? turnIndex + 1 : 1;
+    var stepLabel = "Turn " + (num < 10 ? "0" : "") + String(num);
 
     var head = el("div", "zr-turn-head");
     var author = el("div", "zr-turn-author");
@@ -835,34 +909,43 @@
       img.height = 28;
       author.appendChild(img);
 
-      var nameWrap = el("div", "");
-      nameWrap.appendChild(el("span", "zr-author-name", "Zoe "));
+      var nameWrap = el("div", "zr-author-stack");
+      nameWrap.appendChild(el("span", "zr-author-name", "Zoe"));
       nameWrap.appendChild(el("span", "zr-author-role", "Creative Intelligence"));
       author.appendChild(nameWrap);
     } else {
       author.appendChild(el("span", "zr-role-badge", "R"));
-      var rWrap = el("div", "");
-      rWrap.appendChild(el("span", "zr-author-name", "Researcher "));
+      var rWrap = el("div", "zr-author-stack");
+      rWrap.appendChild(el("span", "zr-author-name", "Researcher"));
       rWrap.appendChild(el("span", "zr-author-role", "Investigator"));
       author.appendChild(rWrap);
     }
 
     head.appendChild(author);
 
+    var meta = el("div", "zr-turn-meta");
+    meta.appendChild(el("span", "zr-turn-step", stepLabel));
     if (isZoe && turn.regime) {
       var badgeText = turn.refusal ? "CONSTITUTIONAL REFUSAL" : turn.regime;
-      head.appendChild(el("span", "zs-regime-badge " + regimeClass(turn.regime), badgeText));
+      meta.appendChild(el("span", "zs-regime-badge " + regimeClass(turn.regime), badgeText));
+    } else if (!isZoe) {
+      meta.appendChild(el("span", "zr-prompt-tag", "Prompt"));
     }
+    head.appendChild(meta);
 
     article.appendChild(head);
     article.appendChild(el("p", "zr-turn-text", turn.text));
 
-    if (Array.isArray(turn.blocks) && turn.blocks.length > 0) {
+    var structuredBlocks = expandStructuredBlocks(turn.blocks, Boolean(turn.refusal));
+    if (structuredBlocks.length > 0) {
       var blocksWrap = el("div", "zr-subblocks");
-      turn.blocks.forEach(function (blk) {
-        var box = el("div", "zr-subblock");
+      structuredBlocks.forEach(function (blk) {
+        var box = el("div", "zr-subblock zr-subblock-" + blk.kind);
+        var subHead = el("div", "zr-subblock-head");
         var lblCls = "zr-subblock-label" + (blk.zoe ? " zr-subblock-zoe" : "");
-        box.appendChild(el("span", lblCls, blk.label));
+        subHead.appendChild(el("span", lblCls, blk.label));
+        subHead.appendChild(el("span", "zr-subblock-pill", blk.pill));
+        box.appendChild(subHead);
         if (blk.text) {
           box.appendChild(el("p", "zr-subblock-body", blk.text));
         }
@@ -879,6 +962,42 @@
     return article;
   }
 
+  function smoothScrollTranscript(host, targetTurn) {
+    if (!host) return;
+    var prefersReduced = false;
+    if (typeof window !== "undefined" && window && typeof window.matchMedia === "function") {
+      try {
+        prefersReduced = Boolean(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      } catch (_err) {
+        prefersReduced = false;
+      }
+    }
+    var behavior = prefersReduced ? "auto" : "smooth";
+    if (
+      typeof host.scrollTo === "function" &&
+      typeof host.clientHeight === "number" &&
+      typeof host.scrollHeight === "number" &&
+      host.scrollHeight > host.clientHeight + 2
+    ) {
+      try {
+        host.scrollTo({ top: host.scrollHeight, behavior: behavior });
+        return;
+      } catch (_err2) {
+        host.scrollTop = host.scrollHeight;
+        return;
+      }
+    }
+    if (targetTurn && typeof targetTurn.scrollIntoView === "function") {
+      try {
+        targetTurn.scrollIntoView({ behavior: behavior, block: "nearest" });
+        return;
+      } catch (_err3) {
+        // Fall through to scrollTop assignment
+      }
+    }
+    host.scrollTop = host.scrollHeight;
+  }
+
   function renderTranscript(scrollToEnd) {
     var thread = findThread(state.activeThreadId);
     var kickerEl = document.getElementById("zoeActiveThreadKicker");
@@ -892,12 +1011,14 @@
     host.textContent = "";
     var extras = state.appendedTurns[thread.id] || [];
     var allTurns = thread.turns.concat(extras);
-    allTurns.forEach(function (t) {
-      host.appendChild(buildTurnNode(t));
+    var lastNode = null;
+    allTurns.forEach(function (t, idx) {
+      lastNode = buildTurnNode(t, idx);
+      host.appendChild(lastNode);
     });
 
     if (scrollToEnd) {
-      host.scrollTop = host.scrollHeight;
+      smoothScrollTranscript(host, lastNode);
     }
   }
 
@@ -933,6 +1054,7 @@
           blocks: f.blocks || []
         });
         state.activeCandidates = f.candidates || thread.candidates;
+        renderThreadList();
         renderFollowups();
         renderTranscript(true);
         renderTelemetry();
@@ -974,16 +1096,42 @@
       badgeEl.textContent = decision.regime;
     }
 
+    var summaryHost = document.getElementById("zoeTeleSummary");
+    if (summaryHost) {
+      summaryHost.textContent = "";
+      var sortedProbs = candidates.map(function (c) { return Number(c.prob) || 0; }).sort(function (a, b) { return b - a; });
+      var leadGap = sortedProbs.length >= 2 ? (sortedProbs[0] - sortedProbs[1]) * 100 : (sortedProbs[0] || 0) * 100;
+      var stats = [
+        { label: "Bar", val: (threshold * 100).toFixed(1) + "%" },
+        { label: "Clearing", val: String(decision.count) + " / " + String(candidates.length) },
+        { label: "Lead Gap", val: "+" + leadGap.toFixed(1) + " pts" }
+      ];
+      for (var si = 0; si < stats.length; si += 1) {
+        var tile = el("div", "zr-tele-stat");
+        tile.appendChild(el("span", "zr-tele-stat-label", stats[si].label));
+        tile.appendChild(el("strong", "zr-tele-stat-val", stats[si].val));
+        summaryHost.appendChild(tile);
+      }
+    }
+
     if (candHost) {
       candHost.textContent = "";
-      candidates.forEach(function (cand) {
+      var barPctInt = Math.round(threshold * 100);
+      candidates.forEach(function (cand, idx) {
         var survives = cand.prob > threshold;
         var pct = Math.round(cand.prob * 100);
+        var pctFixed = (cand.prob * 100).toFixed(1);
+        var deltaPts = (cand.prob - threshold) * 100;
+        var deltaSign = deltaPts >= 0 ? "+" : "";
+        var ord = (idx + 1 < 10 ? "0" : "") + String(idx + 1);
         var row = el("div", "zr-cand-row" + (survives ? " is-surviving" : ""));
 
         var top = el("div", "zr-cand-top");
-        top.appendChild(el("span", "zr-cand-label", cand.label));
-        top.appendChild(el("span", "zr-cand-prob", pct + "% weight"));
+        var titleWrap = el("span", "zr-cand-title-wrap");
+        titleWrap.appendChild(el("span", "zr-cand-ord", ord));
+        titleWrap.appendChild(el("span", "zr-cand-label", cand.label));
+        top.appendChild(titleWrap);
+        top.appendChild(el("span", "zr-cand-prob", pctFixed + "%"));
         row.appendChild(top);
 
         var prog = document.createElement("progress");
@@ -992,13 +1140,22 @@
         prog.value = pct;
         row.appendChild(prog);
 
-        row.appendChild(
+        var foot = el("div", "zr-cand-foot");
+        foot.appendChild(
           el(
             "span",
             "zr-cand-status",
             survives ? "Clears bar" : "Below bar"
           )
         );
+        foot.appendChild(
+          el(
+            "span",
+            "zr-cand-delta",
+            deltaSign + deltaPts.toFixed(1) + " pts vs " + barPctInt + "% bar"
+          )
+        );
+        row.appendChild(foot);
         candHost.appendChild(row);
       });
     }
@@ -1403,6 +1560,7 @@
       blocks: reply.blocks || []
     });
     state.activeCandidates = reply.candidates;
+    renderThreadList();
     renderTranscript(true);
     renderTelemetry();
     renderSessionDigest();
@@ -1438,6 +1596,7 @@
         state.appendedTurns[thread.id] = [];
         state.usedFollowups[thread.id] = {};
         state.activeCandidates = thread.candidates;
+        renderThreadList();
         renderFollowups();
         renderTranscript(false);
         renderTelemetry();

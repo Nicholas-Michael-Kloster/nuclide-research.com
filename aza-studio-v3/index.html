@@ -10,12 +10,12 @@
   <meta name="description" content="Zero-CDN, strict-CSP edition of Zoe AZA Unified Studio v3.0: 7-tab creative and embodied research workbench with 9-Sister Honeycomb routing, Poetic Resonance Atelier, 8x8 Draughts Arena, GAM-1/AM-1 Lockstep, GEM Spatial IR, Mobile Linux PTY, and 8-check hardware gauntlet.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png" />
-  <link rel="stylesheet" href="../styles.css?v=zoe61" />
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61" />
-  <link rel="stylesheet" href="../split-system.css?v=zoe61" />
-  <link rel="stylesheet" href="../aza-studio-v3/aza_v3.css?v=zoe61" />
+  <link rel="stylesheet" href="../styles.css?v=zoe63" />
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63" />
+  <link rel="stylesheet" href="../split-system.css?v=zoe63" />
+  <link rel="stylesheet" href="../aza-studio-v3/aza_v3.css?v=zoe63" />
 </head>
-<body data-theme="nocturnal" data-aura="ruby" data-density="editorial">
+<body data-theme="nocturnal" data-aura="aqua" data-density="editorial">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <div class="invariant-bar mono" role="region" aria-label="Constitutional non-clinical invariants">
@@ -36,11 +36,7 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <svg class="brand-emblem" viewBox="0 0 64 64" role="img" aria-label="Zoe AZA Faceted Ruby Emblem">
-          <polygon points="32,4 56,20 48,54 16,54 8,20" fill="#E11D48" stroke="#FFFFFF" stroke-width="2"/>
-          <polygon points="32,4 46,22 32,36 18,22" fill="#FFFFFF" opacity="0.28"/>
-          <circle cx="32" cy="36" r="4.5" fill="#14B8A6"/>
-        </svg>
+        <img class="brand-emblem" src="../assets/zoe-gem.svg" width="36" height="36" alt="">
         <div>
           <h1 class="brand-title">
             <span>Zoe AZA Unified Studio v3.0</span>
@@ -54,8 +50,8 @@
       <div class="controls-row">
         <button id="themeToggle" class="btn" type="button" data-theme-toggle="true" aria-pressed="true">Light</button>
         <select id="selAura" class="select-ctrl" aria-label="Studio Aura Selector">
+          <option value="aqua" selected>Aura: Aqua</option>
           <option value="ruby">Aura: Ruby</option>
-          <option value="aqua">Aura: Aqua</option>
           <option value="gold">Aura: Gold</option>
           <option value="mint">Aura: Mint</option>
           <option value="orchid">Aura: Orchid</option>
@@ -91,7 +87,7 @@
         </p>
       </div>
       <div class="zs-licensing-actions">
-        <a class="zs-btn zs-btn-primary" href="../buy/index.html?track=autonomy">Commercial Licensing ($1,999 to $45,000/yr)</a>
+        <a class="zs-btn zs-btn-primary" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
         <a class="zs-btn" href="../values/index.html">Constitution &amp; No Deception</a>
       </div>
     </section>
@@ -177,7 +173,7 @@
     </section>
 
     <!-- COCKPIT 2: POETIC RESONANCE & ATELIER ZINE -->
-    <section id="view-resonance" class="cockpit-view" role="tabpanel" aria-labelledby="tab-resonance">
+    <section id="view-resonance" class="cockpit-view" role="tabpanel" aria-labelledby="tab-resonance" hidden>
       <div class="cockpit-heading-bar">
         <h2>2. Poetic Resonance Studio &amp; Atelier Zine</h2>
         <p class="cockpit-heading-sub">Shape stanza cadence across the Diverge-to-Crystallize phase arc, inspect qualitative bandpass balance, save to the local Atelier, and preview an 800x520 SVG card.</p>
@@ -252,7 +248,7 @@ between ruby ember and deep ocean teal.</textarea>
     </section>
 
     <!-- COCKPIT 3: AUTONOMY PROFILES & PLAYABLE 8x8 DRAUGHTS ARENA -->
-    <section id="view-autonomy" class="cockpit-view" role="tabpanel" aria-labelledby="tab-autonomy">
+    <section id="view-autonomy" class="cockpit-view" role="tabpanel" aria-labelledby="tab-autonomy" hidden>
       <div class="cockpit-heading-bar">
         <h2>3. Autonomy Evaluation Profiles &amp; 8x8 Draughts Arena</h2>
         <p class="cockpit-heading-sub">Compare 5 qualitative evaluation profiles against candidate scores, inspect bounded multi-step pruning, and play 1-vs-1 8x8 Draughts with live trait telemetry.</p>
@@ -317,7 +313,7 @@ between ruby ember and deep ocean teal.</textarea>
     </section>
 
     <!-- COCKPIT 4: GAM-1, AM-1 & 4-DEVICE LOCKSTEP -->
-    <section id="view-embodied" class="cockpit-view" role="tabpanel" aria-labelledby="tab-embodied">
+    <section id="view-embodied" class="cockpit-view" role="tabpanel" aria-labelledby="tab-embodied" hidden>
       <div class="cockpit-heading-bar">
         <h2>4. GAM-1 Kinematics, AM-1 Passive Tap &amp; 4-Device Lockstep</h2>
         <p class="cockpit-heading-sub">Simulate non-clinical benchtop movement telemetry across 5 kinematics domains, verify passive listen-only isolation, step the C64 PETSCII console, and inspect 4-device parity.</p>
@@ -399,7 +395,7 @@ between ruby ember and deep ocean teal.</textarea>
     </section>
 
     <!-- COCKPIT 5: AESTHETICS EXTRACTOR, GEM SPATIAL IR & 1986 SM124 -->
-    <section id="view-aesthetics" class="cockpit-view" role="tabpanel" aria-labelledby="tab-aesthetics">
+    <section id="view-aesthetics" class="cockpit-view" role="tabpanel" aria-labelledby="tab-aesthetics" hidden>
       <div class="cockpit-heading-bar">
         <h2>5. Aesthetics Extractor, GEM Spatial IR &amp; 1986 SM124</h2>
         <p class="cockpit-heading-sub">Extract deterministic 6-swatch palettes and WCAG contrast ratios locally in-browser with zero uploads, toggle 1-bit SM124 emulation, and compile GEM Spatial IR plates.</p>
@@ -412,9 +408,9 @@ between ruby ember and deep ocean teal.</textarea>
             <button id="btnToggleSm124" class="btn" type="button">1986 SM124 1-Bit: OFF</button>
           </h3>
           <div class="btn-row">
-            <button class="btn spec-art-btn btn-accent" data-art="ruby" type="button">Ruby Neurogarden</button>
-            <button class="btn spec-art-btn" data-art="teal" type="button">Ocean Fieldglass</button>
+            <button class="btn spec-art-btn btn-accent" data-art="teal" type="button">Ocean Fieldglass</button>
             <button class="btn spec-art-btn" data-art="brass" type="button">Midnight Astrolabe</button>
+            <button class="btn spec-art-btn" data-art="ruby" type="button">Ruby Neurogarden</button>
             <label class="btn btn-sec" for="localImagePicker">
               <span>Load Local PNG/JPG/WebP</span>
               <input id="localImagePicker" class="file-input-hidden" type="file" accept="image/png,image/jpeg,image/webp">
@@ -435,7 +431,7 @@ between ruby ember and deep ocean teal.</textarea>
             <button id="btnCompileGemIr" class="btn btn-accent" type="button">Emit VDI Plate</button>
           </h3>
           <label class="sr-only" for="gemIrInput">GEM Spatial IR source</label>
-          <textarea id="gemIrInput" class="area-ctrl mono" rows="6">gem state canvas=520x250 grid=12 palette=ruby-teal
+          <textarea id="gemIrInput" class="area-ctrl mono" rows="6">gem state canvas=520x250 grid=12 palette=mineral-teal
 gem begin frame id=hero x=1 y=1 w=10 h=3 title="ZOE · COLLABORATIVE RESEARCH WORKBENCH"
 gem emit card id=band_panel x=1 y=5 w=5 h=5 metric="Bandpass Balance = 89%"
 gem emit card id=gate_panel x=6 y=5 w=5 h=5 metric="GATE: ANSWER (1 Clear Path)"</textarea>
@@ -445,7 +441,7 @@ gem emit card id=gate_panel x=6 y=5 w=5 h=5 metric="GATE: ANSWER (1 Clear Path)"
     </section>
 
     <!-- COCKPIT 6: AZA SHELL, AGY & POCKET SYNTH LAB -->
-    <section id="view-terminal" class="cockpit-view" role="tabpanel" aria-labelledby="tab-terminal">
+    <section id="view-terminal" class="cockpit-view" role="tabpanel" aria-labelledby="tab-terminal" hidden>
       <div class="cockpit-heading-bar">
         <h2>6. AZA Mobile Linux PTY, Demoscene &amp; Pocket Synth</h2>
         <p class="cockpit-heading-sub">Run sandboxed local verification commands, explore the auto-pausing Demoscene canvas, sequence an 8-step WebAudio synth, and store tagged field notes.</p>
@@ -495,7 +491,7 @@ gem emit card id=gate_panel x=6 y=5 w=5 h=5 metric="GATE: ANSWER (1 Clear Path)"
                 <label class="sr-only" for="selDemoMode">Demoscene Mode</label>
                 <select id="selDemoMode" class="select-ctrl" aria-label="Demoscene Mode">
                   <option value="torus">3D Torus</option>
-                  <option value="plasma">Ruby/Teal Plasma</option>
+                  <option value="plasma">Mineral/Brass Plasma</option>
                   <option value="starfield">Starfield</option>
                   <option value="life">Game of Life</option>
                 </select>
@@ -527,7 +523,7 @@ gem emit card id=gate_panel x=6 y=5 w=5 h=5 metric="GATE: ANSWER (1 Clear Path)"
     </section>
 
     <!-- COCKPIT 7: ABLATION, SYMBIOSIS & 8-CHECK HARDWARE GAUNTLET -->
-    <section id="view-ablation" class="cockpit-view" role="tabpanel" aria-labelledby="tab-ablation">
+    <section id="view-ablation" class="cockpit-view" role="tabpanel" aria-labelledby="tab-ablation" hidden>
       <div class="cockpit-heading-bar">
         <h2>7. Ablation Safety Net, Silicon Peace Treaty &amp; Hardware Gauntlet</h2>
         <p class="cockpit-heading-sub">Tune host-to-VM resource symbiosis under the Silicon Peace Treaty, sanitize untrusted binary strings, and run the 8-check hardware and parity gauntlet.</p>
@@ -613,7 +609,7 @@ gem emit card id=gate_panel x=6 y=5 w=5 h=5 metric="GATE: ANSWER (1 Clear Path)"
   </footer>
 
   <!-- PRINTABLE ZINE, SVG PREVIEW, RECEIPT & JSON STATE MODAL -->
-  <div id="studioModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle">
+  <div id="studioModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle" hidden>
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="studioModalTitle">Studio Drawer</h3>
@@ -623,10 +619,10 @@ gem emit card id=gate_panel x=6 y=5 w=5 h=5 metric="GATE: ANSWER (1 Clear Path)"
     </div>
   </div>
 
-  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+  <div id="appToast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="../chrome.js?v=zoe61" defer></script>
-  <script src="../split-system.js?v=zoe61" defer></script>
-  <script src="../aza-studio-v3/aza_v3.js?v=zoe61" defer></script>
+  <script src="../chrome.js?v=zoe63" defer></script>
+  <script src="../split-system.js?v=zoe63" defer></script>
+  <script src="../aza-studio-v3/aza_v3.js?v=zoe63" defer></script>
 </body>
 </html>

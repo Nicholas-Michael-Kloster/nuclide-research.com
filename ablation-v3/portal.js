@@ -341,16 +341,88 @@
     }
   }
 
-  function openArtModal(crestId, tag, title, desc) {
+  var lastSearchFocusEl = null;
+  var lastArtFocusEl = null;
+
+  function restoreTriggerFocus(targetEl, fallbackId) {
+    var candidate = (targetEl && document.contains(targetEl)) ? targetEl : $(fallbackId);
+    if (candidate && typeof candidate.focus === "function") {
+      try {
+        candidate.focus();
+      } catch (_err) {
+        // Ignore focus error in headless sandbox
+      }
+    }
+  }
+
+  function trapModalTab(modal, ev) {
+    if (!modal || modal.hidden || ev.key !== "Tab") return;
+    var nodes = modal.querySelectorAll(
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+    );
+    var focusables = [];
+    for (var i = 0; i < nodes.length; i += 1) {
+      if (!nodes[i].hidden && nodes[i].offsetParent !== null) {
+        focusables.push(nodes[i]);
+      }
+    }
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (ev.shiftKey && document.activeElement === first) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && document.activeElement === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  }
+
+  function openSearchModal(triggerEl) {
+    var modal = $("searchModal");
+    if (!modal) return;
+    lastSearchFocusEl = triggerEl || document.activeElement || $("openSearchBtn");
+    modal.hidden = false;
+    runGlobalSearch();
+    if ($("globalSearchInput")) {
+      $("globalSearchInput").focus();
+    }
+  }
+
+  function closeSearchModal(shouldRestoreFocus) {
+    var modal = $("searchModal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    if (shouldRestoreFocus !== false) {
+      restoreTriggerFocus(lastSearchFocusEl, "openSearchBtn");
+    }
+    lastSearchFocusEl = null;
+  }
+
+  function openArtModal(crestId, tag, title, desc, triggerEl) {
     var modal = $("artModal");
     var stage = $("artModalStage");
     if (!modal || !stage) return;
+    lastArtFocusEl = triggerEl || document.activeElement || $("heroZoomArtBtn");
     stage.textContent = "";
     stage.appendChild(buildCrestSvg(crestId, "crest-svg"));
     $("artModalTag").textContent = tag || "VECTOR CREST";
     $("artModalTitle").textContent = title || "Ablation Vector Crest";
     $("artModalDesc").textContent = desc || "";
     modal.hidden = false;
+    if ($("closeArtModalBtn")) {
+      $("closeArtModalBtn").focus();
+    }
+  }
+
+  function closeArtModal(shouldRestoreFocus) {
+    var modal = $("artModal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    if (shouldRestoreFocus !== false) {
+      restoreTriggerFocus(lastArtFocusEl, "heroZoomArtBtn");
+    }
+    lastArtFocusEl = null;
   }
 
   function renderWhatIsAblation() {
@@ -857,15 +929,16 @@
       for (var f = 0; f < filtered.length; f += 1) {
         (function (key) {
           var m = mods[key];
-          var card = el("article", { className: "card" });
+          var isSelected = state.pipeSelectedMod === key;
+          var card = el("article", { className: "card" + (isSelected ? " is-selected" : "") });
           card.appendChild(el("span", { className: "zs-kicker zs-kicker-teal" }, m.path));
           card.appendChild(el("h3", null, key));
           card.appendChild(el("p", null, m.desc));
           var btnRow = el("div", { className: "btn-row" });
           var selBtn = el("button", {
             type: "button",
-            className: "btn" + (state.pipeSelectedMod === key ? " btn-primary" : "")
-          }, state.pipeSelectedMod === key ? "Inspecting" : "Inspect API");
+            className: "btn" + (isSelected ? " btn-primary" : "")
+          }, isSelected ? "Inspecting" : "Inspect API");
           selBtn.addEventListener("click", function () {
             state.pipeSelectedMod = key;
             renderPipeline();
@@ -884,14 +957,25 @@
       svg.setAttribute("height", String(Math.round(680 * state.graphZoom)));
       svg.textContent = "";
 
+      var hasFilter = Boolean(q || state.pipeStage !== "all");
+      var filteredMap = Object.create(null);
+      for (var fi = 0; fi < filtered.length; fi += 1) {
+        filteredMap[filtered[fi]] = true;
+      }
+
       var pos = Object.create(null);
       for (var si = 0; si < stages.length; si += 1) {
         var st = stages[si];
         var colX = 18 + si * 122;
         var stMods = st.modules || [];
+        var laneH = Math.max(68, 36 + stMods.length * 26);
+        svg.appendChild(svgEl("rect", {
+          x: colX - 4, y: 6, width: 114, height: Math.min(664, laneH), rx: 6,
+          "class": "pipe-stage-lane"
+        }));
         svg.appendChild(svgEl("text", {
-          x: colX + 52, y: 20, fill: "#2DD4BF", "text-anchor": "middle",
-          "font-family": "monospace", "font-size": "10.5", "font-weight": "700"
+          x: colX + 53, y: 21, "text-anchor": "middle",
+          "class": "pipe-stage-label"
         }, "L" + st.id));
         for (var mi = 0; mi < stMods.length; mi += 1) {
           var name = stMods[mi];
@@ -915,15 +999,34 @@
       }
 
       var links = PIPELINE.links || [];
+      var neighbors = Object.create(null);
+      var activeLinks = [];
       for (var li = 0; li < links.length; li += 1) {
         var lnk = links[li];
         var p1 = pos[lnk.s];
         var p2 = pos[lnk.t];
         if (!p1 || !p2) continue;
+        var isConnected = lnk.s === state.pipeSelectedMod || lnk.t === state.pipeSelectedMod;
+        if (lnk.s === state.pipeSelectedMod) neighbors[lnk.t] = true;
+        if (lnk.t === state.pipeSelectedMod) neighbors[lnk.s] = true;
+        if (isConnected) {
+          activeLinks.push(lnk);
+        } else {
+          svg.appendChild(svgEl("line", {
+            x1: p1.x + 106, y1: p1.y + 10,
+            x2: p2.x, y2: p2.y + 10,
+            "class": "pipe-link" + (lnk.fw ? " is-feedback" : "")
+          }));
+        }
+      }
+      for (var al = 0; al < activeLinks.length; al += 1) {
+        var aLnk = activeLinks[al];
+        var ap1 = pos[aLnk.s];
+        var ap2 = pos[aLnk.t];
         svg.appendChild(svgEl("line", {
-          x1: p1.x + 106, y1: p1.y + 10,
-          x2: p2.x, y2: p2.y + 10,
-          "class": "pipe-link" + (lnk.fw ? " is-feedback" : "")
+          x1: ap1.x + 106, y1: ap1.y + 10,
+          x2: ap2.x, y2: ap2.y + 10,
+          "class": "pipe-link is-active-edge" + (aLnk.fw ? " is-feedback" : "")
         }));
       }
 
@@ -931,10 +1034,19 @@
       for (var pk = 0; pk < posKeys.length; pk += 1) {
         (function (mName) {
           var pt = pos[mName];
+          var isSel = state.pipeSelectedMod === mName;
+          var isNbr = !isSel && Boolean(neighbors[mName]);
+          var isMatch = !isSel && hasFilter && Boolean(filteredMap[mName]);
+          var cls = "pipe-node-group"
+            + (isSel ? " is-selected" : "")
+            + (isNbr ? " is-neighbor" : "")
+            + (isMatch ? " is-match" : "");
           var grp = svgEl("g", {
-            "class": "pipe-node-group" + (state.pipeSelectedMod === mName ? " is-selected" : ""),
+            "class": cls,
             "data-mod": mName
           });
+          var modInfo = mods[mName];
+          grp.appendChild(svgEl("title", null, mName + (modInfo && modInfo.path ? " (" + modInfo.path + ")" : "")));
           grp.appendChild(svgEl("rect", {
             x: pt.x, y: pt.y, width: 106, height: 20, rx: 4,
             "class": "pipe-node-rect"
@@ -1145,9 +1257,14 @@
         card.appendChild(el("h3", null, cr.title));
         card.appendChild(el("p", null, cr.desc));
         var btnRow = el("div", { className: "btn-row" });
-        var zoomBtn = el("button", { type: "button", className: "btn" }, "Inspect Plate");
+        var zoomBtn = el("button", {
+          type: "button",
+          className: "btn",
+          "aria-haspopup": "dialog",
+          "aria-controls": "artModal"
+        }, "Inspect Plate");
         zoomBtn.addEventListener("click", function () {
-          openArtModal(cr.id, cr.tag, cr.title, cr.desc);
+          openArtModal(cr.id, cr.tag, cr.title, cr.desc, zoomBtn);
         });
         btnRow.appendChild(zoomBtn);
         card.appendChild(btnRow);
@@ -1356,14 +1473,26 @@
         btn.appendChild(el("strong", null, hit.title));
         btn.appendChild(el("small", null, hit.sub.slice(0, 140)));
         btn.addEventListener("click", function () {
-          $("searchModal").hidden = true;
           if (hit.mod) {
             state.pipeSelectedMod = hit.mod;
             renderPipeline();
           }
           var dest = document.querySelector(hit.target);
-          if (dest && typeof dest.scrollIntoView === "function") {
-            dest.scrollIntoView();
+          closeSearchModal(!dest);
+          if (dest) {
+            if (!dest.hasAttribute("tabindex")) {
+              dest.setAttribute("tabindex", "-1");
+            }
+            if (typeof dest.scrollIntoView === "function") {
+              dest.scrollIntoView();
+            }
+            if (typeof dest.focus === "function") {
+              try {
+                dest.focus({ preventScroll: true });
+              } catch (_err) {
+                dest.focus();
+              }
+            }
           }
         });
         box.appendChild(btn);
@@ -1419,7 +1548,7 @@
             break;
           }
         }
-        openArtModal(found.id, found.tag, found.title, found.desc);
+        openArtModal(found.id, found.tag, found.title, found.desc, zoomHeroBtn);
       });
     }
 
@@ -1562,14 +1691,19 @@
 
     if ($("openSearchBtn")) {
       $("openSearchBtn").addEventListener("click", function () {
-        $("searchModal").hidden = false;
-        runGlobalSearch();
-        if ($("globalSearchInput")) $("globalSearchInput").focus();
+        openSearchModal($("openSearchBtn"));
       });
     }
     if ($("closeSearchModalBtn")) {
       $("closeSearchModalBtn").addEventListener("click", function () {
-        $("searchModal").hidden = true;
+        closeSearchModal(true);
+      });
+    }
+    if ($("searchModal")) {
+      $("searchModal").addEventListener("click", function (ev) {
+        if (ev.target === $("searchModal")) {
+          closeSearchModal(true);
+        }
       });
     }
     if ($("globalSearchInput")) {
@@ -1577,14 +1711,35 @@
     }
     if ($("closeArtModalBtn")) {
       $("closeArtModalBtn").addEventListener("click", function () {
-        $("artModal").hidden = true;
+        closeArtModal(true);
+      });
+    }
+    if ($("artModal")) {
+      $("artModal").addEventListener("click", function (ev) {
+        if (ev.target === $("artModal")) {
+          closeArtModal(true);
+        }
       });
     }
 
     document.addEventListener("keydown", function (ev) {
+      var sModal = $("searchModal");
+      var aModal = $("artModal");
       if (ev.key === "Escape") {
-        if ($("searchModal")) $("searchModal").hidden = true;
-        if ($("artModal")) $("artModal").hidden = true;
+        if (sModal && !sModal.hidden) {
+          ev.preventDefault();
+          closeSearchModal(true);
+        }
+        if (aModal && !aModal.hidden) {
+          ev.preventDefault();
+          closeArtModal(true);
+        }
+      } else if (ev.key === "Tab") {
+        if (sModal && !sModal.hidden) {
+          trapModalTab(sModal, ev);
+        } else if (aModal && !aModal.hidden) {
+          trapModalTab(aModal, ev);
+        }
       }
     });
   }

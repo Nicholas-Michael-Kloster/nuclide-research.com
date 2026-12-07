@@ -14,8 +14,8 @@ body[data-theme="nocturnal"] {
   --zs-ink: #ECE8DC;
   --zs-ink-soft: #C5C0B2;
   --zs-ink-muted: #9E998B;
-  --zs-accent: #BE123C;
-  --zs-accent-text: #FB7185;
+  --zs-accent: #1B5266;
+  --zs-accent-text: #72C7E3;
   --zs-accent-ink: #FFFFFF;
   --zs-teal: #2E6E86;
   --zs-teal-text: #72C7E3;
@@ -38,7 +38,7 @@ body[data-theme="nocturnal"] {
   --border-strong: var(--zs-rule-strong);
   --accent: var(--zs-accent);
   --accent-text: var(--zs-accent-text);
-  --accent-soft: rgba(225, 29, 72, 0.16);
+  --accent-soft: rgba(46, 110, 134, 0.18);
   --secondary: var(--zs-teal-text);
   --secondary-soft: rgba(46, 110, 134, 0.16);
   --ok: var(--zs-emerald-text);
@@ -61,8 +61,8 @@ body[data-theme="vellum"] {
   --zs-ink: #0D1014;
   --zs-ink-soft: #2B3138;
   --zs-ink-muted: #4A525D;
-  --zs-accent: #9F1239;
-  --zs-accent-text: #881337;
+  --zs-accent: #15485A;
+  --zs-accent-text: #154050;
   --zs-accent-ink: #FFFFFF;
   --zs-teal: #1B5266;
   --zs-teal-text: #15485A;
@@ -85,7 +85,7 @@ body[data-theme="vellum"] {
   --border-strong: var(--zs-rule-strong);
   --accent: var(--zs-accent);
   --accent-text: var(--zs-accent-text);
-  --accent-soft: rgba(159, 18, 57, 0.09);
+  --accent-soft: rgba(21, 72, 90, 0.10);
   --secondary: var(--zs-teal-text);
   --secondary-soft: rgba(27, 82, 102, 0.09);
   --ok: var(--zs-emerald-text);
@@ -95,16 +95,18 @@ body[data-theme="vellum"] {
 
 /* Aura Variations */
 body[data-density][data-aura="aqua"] { --zs-accent: #1B5266; --zs-accent-text: #72C7E3; --accent-soft: rgba(46, 110, 134, 0.18); }
+body[data-density][data-aura="ruby"] { --zs-accent: #BE123C; --zs-accent-text: #FB7185; --accent-soft: rgba(225, 29, 72, 0.16); }
 body[data-density][data-aura="gold"] { --zs-accent: #92400E; --zs-accent-text: #FBBF24; --accent-soft: rgba(251, 191, 36, 0.18); }
 body[data-density][data-aura="mint"] { --zs-accent: #065F46; --zs-accent-text: #34D399; --accent-soft: rgba(52, 211, 153, 0.18); }
 body[data-density][data-aura="orchid"] { --zs-accent: #6B21A8; --zs-accent-text: #C084FC; --accent-soft: rgba(147, 51, 234, 0.18); }
 body[data-density][data-aura="rose"] { --zs-accent: #BE123C; --zs-accent-text: #FDA4AF; --accent-soft: rgba(225, 29, 72, 0.18); }
 
-body[data-theme="vellum"][data-density][data-aura="aqua"] { --zs-accent: #15485A; --zs-accent-text: #154050; }
-body[data-theme="vellum"][data-density][data-aura="gold"] { --zs-accent: #78350F; --zs-accent-text: #78350F; }
-body[data-theme="vellum"][data-density][data-aura="mint"] { --zs-accent: #065F46; --zs-accent-text: #064E3B; }
-body[data-theme="vellum"][data-density][data-aura="orchid"] { --zs-accent: #6B21A8; --zs-accent-text: #581C87; }
-body[data-theme="vellum"][data-density][data-aura="rose"] { --zs-accent: #9F1239; --zs-accent-text: #881337; }
+body[data-theme="vellum"][data-density][data-aura="aqua"] { --zs-accent: #15485A; --zs-accent-text: #154050; --accent-soft: rgba(21, 72, 90, 0.10); }
+body[data-theme="vellum"][data-density][data-aura="ruby"] { --zs-accent: #9F1239; --zs-accent-text: #881337; --accent-soft: rgba(159, 18, 57, 0.09); }
+body[data-theme="vellum"][data-density][data-aura="gold"] { --zs-accent: #78350F; --zs-accent-text: #78350F; --accent-soft: rgba(120, 53, 15, 0.10); }
+body[data-theme="vellum"][data-density][data-aura="mint"] { --zs-accent: #065F46; --zs-accent-text: #064E3B; --accent-soft: rgba(6, 95, 70, 0.10); }
+body[data-theme="vellum"][data-density][data-aura="orchid"] { --zs-accent: #6B21A8; --zs-accent-text: #581C87; --accent-soft: rgba(107, 33, 168, 0.10); }
+body[data-theme="vellum"][data-density][data-aura="rose"] { --zs-accent: #9F1239; --zs-accent-text: #881337; --accent-soft: rgba(159, 18, 57, 0.09); }
 
 body[data-density="luxury"] { --pad: 22px; --gap: 18px; }
 body[data-density="editorial"] { --pad: 18px; --gap: 16px; }
@@ -180,19 +182,26 @@ body[data-theme="vellum"] :focus-visible {
 }
 
 .skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 8px;
+  position: fixed;
+  left: 16px;
+  top: -120px;
   z-index: 200;
-  background: var(--zs-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  background: #15485A;
   color: #FFFFFF;
   padding: 10px 16px;
   border-radius: 8px;
   font-weight: 600;
 }
 
-.skip-link:focus {
-  left: 12px;
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 16px;
+  top: 12px;
 }
 
 /* Constitutional Invariant Banner */
@@ -518,6 +527,12 @@ body[data-theme="vellum"] .badge-warn {
   display: block;
 }
 
+.cockpit-view[hidden],
+.modal-backdrop[hidden],
+.toast[hidden] {
+  display: none !important;
+}
+
 .cockpit-heading-bar {
   display: flex;
   flex-wrap: wrap;
@@ -827,10 +842,13 @@ input[type="range"] {
 }
 
 .swatch-color {
+  width: 100%;
   height: 28px;
+  display: block;
   border-radius: 6px;
   border: 1px solid var(--border);
   margin-bottom: 4px;
+  overflow: hidden;
 }
 
 .swatch-hex {
@@ -923,6 +941,17 @@ th {
   background: var(--accent);
 }
 
+.cortical-bar-svg,
+.lockstep-bar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cortical-bar-rect {
+  fill: var(--accent);
+}
+
 .lockstep-bar-track {
   height: 8px;
   background: var(--bg-inset);
@@ -935,6 +964,10 @@ th {
 .lockstep-bar-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--accent), var(--secondary));
+}
+
+.lockstep-bar-rect {
+  fill: var(--secondary);
 }
 
 .svg-preview-box {

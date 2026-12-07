@@ -268,28 +268,39 @@ body[data-theme="vellum"] .zs-btn-ghost:hover {
 
 .zs-btn-quiet {
   background: transparent;
-  border-color: var(--zs-rule);
+  border-color: var(--zs-rule-strong);
   color: var(--zs-ink-soft);
 }
 
 .zs-btn-quiet:hover {
   color: var(--zs-ink);
-  background: rgba(236, 232, 220, 0.04);
+  border-color: rgba(114, 199, 227, 0.42);
+  background: rgba(46, 110, 134, 0.14);
+}
+
+body[data-theme="vellum"] .zs-btn-quiet {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.22);
+  color: #1F252C;
 }
 
 body[data-theme="vellum"] .zs-btn-quiet:hover {
-  background: rgba(13, 16, 20, 0.04);
+  border-color: #15485A;
+  background: #EFECE1;
+  color: #0D1014;
 }
 
 .zs-btn-compact {
-  min-height: 40px;
-  padding: 7px 14px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 9px 15px;
   font-size: 0.83rem;
   border-radius: 7px;
 }
 
 .zs-btn-primary.zs-btn-compact {
   min-height: 44px;
+  min-width: 44px;
   padding: 9px 16px;
 }
 
@@ -382,8 +393,8 @@ body[data-theme="vellum"] .zs-hero {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 36px;
-  padding: 5px 14px 5px 10px;
+  min-height: 44px;
+  padding: 6px 15px 6px 11px;
   border-radius: 999px;
   background: rgba(236, 232, 220, 0.04);
   border: 1px solid var(--zs-rule-strong);
@@ -501,8 +512,9 @@ body[data-theme="vellum"] .zs-split-pill {
 }
 
 .zs-split-btn {
-  min-height: 36px;
-  padding: 6px 14px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -549,8 +561,9 @@ body[data-theme="vellum"] .zs-segmented {
 }
 
 .zs-seg-btn {
-  min-height: 36px;
-  padding: 5px 12px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 13px;
   border-radius: 6px;
   border: 0;
   background: transparent;
@@ -694,8 +707,9 @@ body[data-theme="vellum"] .zs-preset-btn:hover {
 
 .zs-tab-btn,
 .zs-chip {
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 13px;
   border-radius: 7px;
   border: 1px solid var(--zs-rule);
   background: rgba(236, 232, 220, 0.03);
@@ -845,7 +859,7 @@ body[data-theme="vellum"] .zs-editions-grid .tier-card.is-featured {
   width: 100%;
 }
 
-/* Readouts & Uncertainty Regime Badges */
+/* Readouts & Uncertainty Regime Badges (Mineral Teal, Saffron & Archival Bone) */
 .zs-readout-strip {
   display: flex;
   flex-wrap: wrap;
@@ -855,10 +869,16 @@ body[data-theme="vellum"] .zs-editions-grid .tier-card.is-featured {
   padding: 9px 12px;
   border: 1px solid var(--zs-rule);
   border-radius: 8px;
-  background: rgba(236, 232, 220, 0.02);
+  background: rgba(236, 232, 220, 0.03);
   font-family: var(--zs-mono);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
+}
+
+body[data-theme="vellum"] .zs-readout-strip {
+  background: #EFECE1;
+  border-color: rgba(13, 16, 20, 0.14);
+  color: #0D1014;
 }
 
 .zs-regime-badge {
@@ -873,30 +893,54 @@ body[data-theme="vellum"] .zs-editions-grid .tier-card.is-featured {
 }
 
 .zs-regime-badge.is-act {
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(52, 211, 153, 0.13);
   color: var(--zs-emerald-text);
-  border: 1px solid rgba(52, 211, 153, 0.34);
+  border: 1px solid rgba(52, 211, 153, 0.36);
 }
 
 .zs-regime-badge.is-deliberate {
-  background: rgba(251, 191, 36, 0.14);
-  color: var(--zs-amber);
-  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(240, 188, 94, 0.14);
+  color: #F0BC5E;
+  border: 1px solid rgba(240, 188, 94, 0.38);
 }
 
 .zs-regime-badge.is-abstain {
-  background: rgba(225, 29, 72, 0.14);
-  color: var(--zs-accent-soft);
-  border: 1px solid rgba(225, 29, 72, 0.35);
+  background: rgba(46, 110, 134, 0.20);
+  color: #ECE8DC;
+  border: 1px solid rgba(114, 199, 227, 0.44);
+}
+
+body[data-theme="vellum"] .zs-regime-badge.is-act {
+  background: rgba(6, 95, 70, 0.10);
+  color: #064E3B;
+  border-color: rgba(6, 95, 70, 0.36);
+}
+
+body[data-theme="vellum"] .zs-regime-badge.is-deliberate {
+  background: rgba(180, 83, 9, 0.11);
+  color: #78350F;
+  border-color: rgba(120, 53, 15, 0.36);
+}
+
+body[data-theme="vellum"] .zs-regime-badge.is-abstain {
+  background: rgba(21, 72, 90, 0.10);
+  color: #15485A;
+  border-color: rgba(21, 72, 90, 0.38);
 }
 
 .zs-canvas-well {
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid rgba(236, 232, 220, 0.10);
+  border: 1px solid rgba(114, 199, 227, 0.22);
   background: #050709;
   display: flex;
   justify-content: center;
+}
+
+body[data-theme="vellum"] .zs-canvas-well {
+  background: #EAE5D7;
+  border-color: rgba(21, 72, 90, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .zs-atau-canvas {
@@ -905,6 +949,131 @@ body[data-theme="vellum"] .zs-editions-grid .tier-card.is-featured {
   height: auto;
   max-width: 100%;
   border-radius: 6px;
+}
+
+/* ==========================================================================
+   ZOE STUDIO PLAYGROUND, AESTHETICS EXTRACTOR & 10-LAW DIRECTOR BENCH (/ZOE/)
+   >= 44PX TOUCH ERGONOMICS, MINERAL TEAL / VELLUM CONTRAST & 375PX POLISH
+   ========================================================================== */
+#zoeWorkspace .zr-cap-btn,
+#zoeWorkspace .zr-followup-chip,
+#zoeWorkspace .zr-quick-chip,
+#zoeStudioPlayground .zr-cap-btn,
+#zoeStudioPlayground .zr-plate-btn,
+#zoeStudioPlayground .zr-dropzone,
+#zoeStudioPlayground .zr-shot-card,
+#zoeStudioPlayground .zr-studio-input,
+#zoeStudioPlayground .zr-studio-select,
+#zoeStudioPlayground .zs-btn,
+#zoeStudioPlayground .zs-inline-nav {
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+
+#zoeStudioPlayground .zr-cap-btn {
+  padding: 8px 13px;
+}
+
+#zoeStudioPlayground .zr-gem-readout {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#zoeStudioPlayground .zr-canvas-frame-wrap,
+#zoeStudioPlayground .zr-extractor-preview-wrap {
+  border-color: rgba(114, 199, 227, 0.24);
+  box-shadow: inset 0 1px 0 rgba(236, 232, 220, 0.06);
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-canvas-frame-wrap,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-extractor-preview-wrap {
+  background: #EAE5D7;
+  border-color: rgba(21, 72, 90, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.74);
+}
+
+#zoeStudioPlayground .zr-studio-input:focus-visible,
+#zoeStudioPlayground .zr-studio-select:focus-visible,
+#zoeStudioPlayground .zr-cap-btn:focus-visible,
+#zoeStudioPlayground .zr-plate-btn:focus-visible,
+#zoeStudioPlayground .zr-dropzone:focus-visible,
+#zoeStudioPlayground .zr-shot-card:focus-visible {
+  outline: 2px solid #72C7E3;
+  outline-offset: 2px;
+  border-color: #72C7E3;
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-studio-input,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-studio-select {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.24);
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-studio-input:focus-visible,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-studio-select:focus-visible,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-cap-btn:focus-visible,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-plate-btn:focus-visible,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-dropzone:focus-visible,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-shot-card:focus-visible {
+  outline: 2px solid #15485A;
+  outline-offset: 2px;
+  border-color: #15485A;
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-cap-btn {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.20);
+  color: #1F252C;
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-cap-btn:hover:not(:disabled) {
+  background: #EFECE1;
+  border-color: #15485A;
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-cap-btn.is-active {
+  background: rgba(21, 72, 90, 0.11);
+  border-color: #15485A;
+  color: #0D1014;
+  box-shadow: inset 0 0 0 1px rgba(21, 72, 90, 0.28);
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-plate-btn,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-shot-card,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-swatch-row,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-metric-tile {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.16);
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-plate-btn.is-active,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-shot-card.is-active {
+  background: #EFECE1;
+  border-color: #15485A;
+  box-shadow: inset 0 0 0 1px rgba(21, 72, 90, 0.30);
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-dropzone {
+  background: #FAF8F2;
+  border-color: rgba(21, 72, 90, 0.34);
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-director-box,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-shot-editor {
+  background: #EFECE1;
+  border-color: rgba(13, 16, 20, 0.16);
+}
+
+body[data-theme="vellum"] #zoeStudioPlayground .zr-critique-card,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-triage-col,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-law-card,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-budget-bar,
+body[data-theme="vellum"] #zoeStudioPlayground .zr-director-decision {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.14);
 }
 
 /* ==========================================================================
@@ -936,16 +1105,19 @@ body[data-theme="vellum"] .zs-editions-grid .tier-card.is-featured {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 4px;
 }
 
 .zs-footer-grid a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 0;
   color: var(--zs-ink-soft);
   text-decoration: none;
   font-size: 0.86rem;
+  box-sizing: border-box;
   transition: color 0.14s ease;
 }
 
@@ -1022,5 +1194,34 @@ body[data-theme="vellum"] .zs-editions-grid .tier-card.is-featured {
   .zs-head-folio {
     margin-bottom: 32px;
     padding: 14px 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .zs-shell {
+    padding: 0 14px;
+  }
+  #zoeStudioPlayground .zr-studio-stage-bar,
+  #zoeStudioPlayground .zr-studio-panel {
+    padding: 14px;
+  }
+  #zoeStudioPlayground .zr-swatch-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 8px 10px;
+  }
+  #zoeStudioPlayground .zr-swatch-wcag {
+    grid-column: 1 / -1;
+    text-align: left;
+    padding-top: 5px;
+    border-top: 1px solid var(--zs-rule);
+  }
+  #zoeStudioPlayground .zr-export-actions,
+  #zoeStudioPlayground .zr-apply-row {
+    width: 100%;
+  }
+  #zoeStudioPlayground .zr-export-actions .zs-btn,
+  #zoeStudioPlayground .zr-apply-row .zs-btn {
+    width: 100%;
+    justify-content: center;
   }
 }

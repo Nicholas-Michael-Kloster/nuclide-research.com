@@ -18,6 +18,15 @@
     "safety",
   ];
 
+  const SERIES_TONES = [
+    "mineral-teal",
+    "saffron-gold-light",
+    "emerald",
+    "mineral-teal-deep",
+    "saffron-gold",
+    "archival-bone",
+  ];
+
   const state = {
     data: null,
     theme: "dark",
@@ -267,8 +276,12 @@
     }
     clearNode(node);
     items.forEach((label, idx) => {
+      const sIdx = idx % SERIES_TONES.length;
       const chip = el("span", "legend-chip");
-      chip.appendChild(el("span", `legend-swatch legend-swatch-${idx % 6}`));
+      const swatch = el("span", `legend-swatch legend-swatch-${sIdx}`);
+      swatch.setAttribute("data-series-tone", SERIES_TONES[sIdx]);
+      swatch.setAttribute("aria-hidden", "true");
+      chip.appendChild(swatch);
       chip.appendChild(el("span", null, label));
       node.appendChild(chip);
     });
@@ -308,12 +321,38 @@
     clearNode(kpiGrid);
     const worldSeries = [];
     const worldLegend = [];
-    data.world_order.forEach((wname) => {
+    data.world_order.forEach((wname, wIdx) => {
+      const sIdx = wIdx % SERIES_TONES.length;
       const entry = profRes.worlds[wname];
       const kVal = entry.mastery_index[activeLens];
-      const card = el("div", "kpi-card");
-      card.appendChild(el("span", "kpi-label", entry.label));
+      const card = el("div", `kpi-card world-eval-card world-card-${sIdx}`);
+      const head = el("div", "world-card-head");
+      head.appendChild(el("span", "kpi-label", entry.label));
+      const swatch = el("span", `legend-swatch legend-swatch-${sIdx}`);
+      swatch.setAttribute("data-series-tone", SERIES_TONES[sIdx]);
+      swatch.setAttribute("aria-hidden", "true");
+      head.appendChild(swatch);
+      card.appendChild(head);
       card.appendChild(el("span", "kpi-value", fmtNum(kVal, 3)));
+      const barSvg = svgEl("svg", {
+        viewBox: "0 0 100 4",
+        class: "world-micro-bar",
+        "aria-hidden": "true",
+      });
+      barSvg.appendChild(
+        svgEl("rect", { x: 0, y: 0, width: 100, height: 4, rx: 2, class: "svg-meter-track" })
+      );
+      barSvg.appendChild(
+        svgEl("rect", {
+          x: 0,
+          y: 0,
+          width: Math.round(Math.max(2, Math.min(100, (Number(kVal) || 0) * 100))),
+          height: 4,
+          rx: 2,
+          class: `svg-dot-${sIdx}`,
+        })
+      );
+      card.appendChild(barSvg);
       card.appendChild(
         el(
           "span",
@@ -874,8 +913,8 @@
       return;
     }
     clearNode(container);
-    const W = 420;
-    const H = 310;
+    const W = 460;
+    const H = 316;
     const cx = W / 2;
     const cy = H / 2;
     const R = 104;
@@ -1475,17 +1514,18 @@
       else if (nd.group === "agent_b") cls = "svg-dot-1";
       else if (nd.group === "motif") cls = "svg-dot-3";
 
+      const rPx = Math.max(5, (nd.radius || 0.02) * 320);
       svg.appendChild(
         svgEl("circle", {
           cx: nd.px,
           cy: nd.py,
-          r: Math.max(5, (nd.radius || 0.02) * 320),
+          r: rPx,
           class: cls,
         })
       );
       const lbl = svgEl("text", {
         x: nd.px,
-        y: nd.py - 11,
+        y: Math.max(13, nd.py - rPx - 6),
         "text-anchor": "middle",
         class: "svg-label",
       });
@@ -1752,6 +1792,19 @@
         applyTheme(next);
       }
     });
+
+    if (typeof MutationObserver === "function" && document.body) {
+      const obs = new MutationObserver(() => {
+        const bTheme = document.body.getAttribute("data-theme");
+        if (bTheme === "vellum" || bTheme === "nocturnal") {
+          const next = bTheme === "vellum" ? "light" : "dark";
+          if (next !== state.theme || document.documentElement.getAttribute("data-theme") !== next) {
+            applyTheme(next);
+          }
+        }
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+    }
 
     document
       .getElementById("world-profile-select")

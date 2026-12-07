@@ -42,24 +42,29 @@
   }
 
   function getThemeColors() {
-    var cs = getComputedStyle(document.documentElement);
+    var rootEl = document.body || document.documentElement;
+    var cs = getComputedStyle(rootEl);
     return {
-      bg: cs.getPropertyValue("--bezel").trim() || "#0d1422",
-      surface: cs.getPropertyValue("--surface").trim() || "#121a2b",
-      border: cs.getPropertyValue("--border").trim() || "#2a3956",
-      text: cs.getPropertyValue("--text").trim() || "#eef3fb",
-      muted: cs.getPropertyValue("--text-muted").trim() || "#a6b7d1",
-      accent: cs.getPropertyValue("--accent").trim() || "#38bdf8",
-      green: cs.getPropertyValue("--green").trim() || "#22c55e",
-      amber: cs.getPropertyValue("--amber").trim() || "#f59e0b",
-      red: cs.getPropertyValue("--red").trim() || "#ef4444"
+      bg: cs.getPropertyValue("--bezel").trim() || "#06080B",
+      surface: cs.getPropertyValue("--surface").trim() || "#12171E",
+      border: cs.getPropertyValue("--border").trim() || "#2A3544",
+      text: cs.getPropertyValue("--text").trim() || "#ECE8DC",
+      muted: cs.getPropertyValue("--text-muted").trim() || "#C5C0B2",
+      accent: cs.getPropertyValue("--accent").trim() || "#72C7E3",
+      green: cs.getPropertyValue("--green").trim() || "#34D399",
+      amber: cs.getPropertyValue("--amber").trim() || "#F0BC5E",
+      red: cs.getPropertyValue("--red").trim() || "#F79468"
     };
   }
 
   function syncThemeVisuals(folioTheme) {
     var isVellum = folioTheme === "vellum";
+    var normalized = isVellum ? "vellum" : "nocturnal";
     state.theme = isVellum ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", state.theme);
+    if (document.body && document.body.getAttribute("data-theme") !== normalized) {
+      document.body.setAttribute("data-theme", normalized);
+    }
     var toggleBtn = $("theme-toggle");
     if (toggleBtn) {
       toggleBtn.textContent = isVellum ? "Dark Nocturnal" : "Light Daylight Vellum";
@@ -121,6 +126,12 @@
     var db9Chip = $("conn-db9");
     var failBox = $("failure-status-text");
     var badge = $("panel-state-badge");
+    var pwrBtn = $("hw-power-btn");
+
+    if (pwrBtn) {
+      pwrBtn.classList.toggle("is-off", !state.powerOn);
+      pwrBtn.setAttribute("aria-pressed", state.powerOn ? "true" : "false");
+    }
 
     if (!state.powerOn) {
       setLedState("led-power", "led-power-text", "off");
@@ -203,16 +214,20 @@
       for (var n = 0; n <= 10; n++) {
         (function (score) {
           var btn = document.createElement("button");
+          var isSelected = state[cfg.key] === score;
           btn.type = "button";
-          btn.className = "tap-btn" + (state[cfg.key] === score ? " is-selected" : "");
+          btn.className = "tap-btn" + (isSelected ? " is-selected" : "");
           btn.textContent = String(score);
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
           btn.setAttribute("aria-label", cfg.key + " " + score + " out of 10");
           btn.addEventListener("click", function () {
             state[cfg.key] = score;
             $(cfg.valId).textContent = score + " / 10";
             var siblings = container.querySelectorAll(".tap-btn");
             for (var s = 0; s < siblings.length; s++) {
-              siblings[s].classList.toggle("is-selected", s === score);
+              var active = s === score;
+              siblings[s].classList.toggle("is-selected", active);
+              siblings[s].setAttribute("aria-pressed", active ? "true" : "false");
             }
             $("ratings-summary-badge").textContent =
               "Comfort " + state.comfort + " | Pain " + state.pain + " | Fatigue " + state.fatigue;
@@ -839,6 +854,20 @@
       syncThemeVisuals(nextTheme);
       refreshAllMetricsAndViews();
     });
+
+    if (typeof MutationObserver === "function" && document.body) {
+      var bodyThemeObserver = new MutationObserver(function () {
+        var bodyTheme = document.body.getAttribute("data-theme");
+        if (bodyTheme === "vellum" && state.theme !== "light") {
+          syncThemeVisuals("vellum");
+          refreshAllMetricsAndViews();
+        } else if (bodyTheme === "nocturnal" && state.theme !== "dark") {
+          syncThemeVisuals("nocturnal");
+          refreshAllMetricsAndViews();
+        }
+      });
+      bodyThemeObserver.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+    }
 
     $("hw-power-btn").addEventListener("click", function () {
       state.powerOn = !state.powerOn;

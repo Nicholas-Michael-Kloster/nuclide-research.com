@@ -1,6 +1,8 @@
 /* ==========================================================================
    nuclide-research.com/atelier-woodcuts/woodcuts.js
    Exhibition No. 05 - Flora x Mineral Bento, Split-Curtain & 15 Woodcut Studio
+   - 2-Column Editorial Hero Medallion (#woodcutHeroCanvas) with rotating
+     copperplate botanical rosette & 60/30/10 proportion gauge
    - Stacked Folder-Tab Specimen Deck
    - Copperplate <-> Capsules Split-Curtain Slider (0..100%)
    - 960x600 Custom Image Halftone / Capsule / Stipple / Static Shader Studio
@@ -19,6 +21,14 @@
   var vault = window.NUCLIDE_ATELIER_PLATES || null;
   var fleurons = (vault && vault.fleurons) ? vault.fleurons : [];
   var STIPPLE_COUNT = 920;
+  var prefersReducedMotion = false;
+  try {
+    prefersReducedMotion = Boolean(
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  } catch (_err) {
+    prefersReducedMotion = false;
+  }
 
   /* Fix initial aria-pressed on non-active palette button if present */
   var allPaletteBtns = document.querySelectorAll("[data-studio-palette]");
@@ -52,6 +62,288 @@
         };
         im.src = uri;
       })(entries[i][0], entries[i][1]);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     0. EDITORIAL HERO MEDALLION & 60/30/10 PROPORTION GAUGE (#woodcutHeroCanvas)
+     ------------------------------------------------------------------------ */
+  function initWoodcutHeroMedallion() {
+    var canvas = document.getElementById("woodcutHeroCanvas");
+    if (!canvas || typeof canvas.getContext !== "function") return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var LOGICAL_W = 520;
+    var LOGICAL_H = 360;
+    var emblemImg = null;
+
+    if (fleurons.length && typeof window.Image === "function") {
+      var pick = fleurons[14] || fleurons[0];
+      if (pick && pick.dataUri) {
+        var im = new window.Image();
+        im.onload = function () {
+          emblemImg = im;
+          drawHeroMedallion(heroClock);
+        };
+        im.src = pick.dataUri;
+      }
+    }
+
+    var heroClock = 0.25;
+
+    function syncBacking() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var targetW = Math.round(LOGICAL_W * dpr);
+      var targetH = Math.round(LOGICAL_H * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawRegMark(x, y) {
+      ctx.strokeStyle = "rgba(14, 16, 18, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x - 6, y);
+      ctx.lineTo(x + 6, y);
+      ctx.moveTo(x, y - 6);
+      ctx.lineTo(x, y + 6);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    function drawHeroMedallion(time) {
+      var w = LOGICAL_W;
+      var h = LOGICAL_H;
+
+      /* Warm Archival Vellum rag sheet (#F2EDE0) */
+      ctx.fillStyle = "#F2EDE0";
+      ctx.fillRect(0, 0, w, h);
+
+      /* Subtle laid paper horizontal chain lines */
+      ctx.strokeStyle = "rgba(14, 16, 18, 0.055)";
+      ctx.lineWidth = 1;
+      for (var ly = 10; ly < h; ly += 8) {
+        ctx.beginPath();
+        ctx.moveTo(0, ly);
+        ctx.lineTo(w, ly);
+        ctx.stroke();
+      }
+
+      /* Double copperplate plate-mark borders & corner registration marks */
+      ctx.strokeStyle = "#15485A";
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(12, 12, w - 24, h - 24);
+      ctx.strokeStyle = "rgba(14, 16, 18, 0.32)";
+      ctx.lineWidth = 0.9;
+      ctx.strokeRect(17, 17, w - 34, h - 34);
+
+      drawRegMark(28, 28);
+      drawRegMark(w - 28, 28);
+      drawRegMark(28, h - 78);
+      drawRegMark(w - 28, h - 78);
+
+      /* Header plate inscription (+16px clear of corner registration crosshairs) */
+      var regClearX = 50;
+      ctx.fillStyle = "#15485A";
+      ctx.font = "600 10px monospace";
+      ctx.fillText("HERBARIUM FOLIO // PLATES 4039-4100", regClearX, 31);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#8F1845";
+      ctx.fillText("ALPHA COPPERPLATE", w - regClearX, 31);
+      ctx.textAlign = "start";
+
+      /* Central rotating Copperplate Botanical Medallion */
+      var cx = w * 0.5;
+      var cy = 152;
+      var outerR = 104;
+
+      /* Mineral Teal outer compass ring */
+      ctx.fillStyle = "#0E2532";
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#2E6E86";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR - 3, 0, Math.PI * 2);
+      ctx.stroke();
+
+      /* Rotating 48-tick vernier degree bezel & Saffron/Carmine stipple orbit */
+      for (var deg = 0; deg < 48; deg += 1) {
+        var da = (deg / 48) * Math.PI * 2 + time * 0.24;
+        var rIn = deg % 4 === 0 ? outerR - 15 : outerR - 10;
+        ctx.strokeStyle = deg % 4 === 0 ? "#F0BC5E" : "rgba(236, 232, 220, 0.55)";
+        ctx.lineWidth = deg % 4 === 0 ? 1.4 : 0.9;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(da) * rIn, cy + Math.sin(da) * rIn);
+        ctx.lineTo(cx + Math.cos(da) * (outerR - 4), cy + Math.sin(da) * (outerR - 4));
+        ctx.stroke();
+
+        if (deg % 2 === 0) {
+          var stA = -time * 0.32 + (deg / 48) * Math.PI * 2;
+          var sx = cx + Math.cos(stA) * (outerR - 21);
+          var sy = cy + Math.sin(stA) * (outerR - 21);
+          ctx.fillStyle = deg % 6 === 0 ? "#F284AE" : "#F0BC5E";
+          ctx.beginPath();
+          ctx.arc(sx, sy, deg % 6 === 0 ? 2.6 : 1.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      /* Inner Archival Vellum engraved botanical disc */
+      var innerR = 76;
+      ctx.fillStyle = "#F5F1E5";
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#D99B26";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      /* Rotating 16-petal copperplate acanthus & rose rosette */
+      var petals = 16;
+      for (var p = 0; p < petals; p += 1) {
+        var pa = (p / petals) * Math.PI * 2 + time * 0.18;
+        var tipR = 68;
+        var baseR = 16;
+        var tipX = cx + Math.cos(pa) * tipR;
+        var tipY = cy + Math.sin(pa) * tipR;
+        var ctrlLX = cx + Math.cos(pa - 0.19) * 44;
+        var ctrlLY = cy + Math.sin(pa - 0.19) * 44;
+        var ctrlRX = cx + Math.cos(pa + 0.19) * 44;
+        var ctrlRY = cy + Math.sin(pa + 0.19) * 44;
+        var bx = cx + Math.cos(pa) * baseR;
+        var by = cy + Math.sin(pa) * baseR;
+
+        ctx.strokeStyle = p % 2 === 0 ? "#0E1012" : "#15485A";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.quadraticCurveTo(ctrlLX, ctrlLY, tipX, tipY);
+        ctx.quadraticCurveTo(ctrlRX, ctrlRY, bx, by);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(143, 24, 69, 0.42)";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(pa) * 20, cy + Math.sin(pa) * 20);
+        ctx.lineTo(cx + Math.cos(pa) * 58, cy + Math.sin(pa) * 58);
+        ctx.stroke();
+      }
+
+      /* Overlaid de-bleeded antique woodcut emblem when decoded */
+      if (emblemImg) {
+        var iw = emblemImg.naturalWidth || emblemImg.width || 220;
+        var ih = emblemImg.naturalHeight || emblemImg.height || 64;
+        var sc = Math.min(116 / iw, 54 / ih);
+        var dw = iw * sc;
+        var dh = ih * sc;
+        ctx.fillStyle = "rgba(245, 241, 229, 0.88)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#15485A";
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        ctx.drawImage(emblemImg, cx - dw * 0.5, cy - dh * 0.5, dw, dh);
+      } else {
+        ctx.fillStyle = "#15485A";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#F0BC5E";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* Bottom 60 / 30 / 10 Chromatic Proportion Gauge (label +16px clear of registration crosshair) */
+      var gx = 28;
+      var gy = 298;
+      var gw = w - 56;
+      var gh = 26;
+
+      ctx.fillStyle = "#0E1012";
+      ctx.font = "700 10px monospace";
+      ctx.fillText("60 / 30 / 10 CHROMATIC PROPORTION GAUGE", regClearX, 285);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#15485A";
+      ctx.font = "600 10px monospace";
+      ctx.fillText("60 : 30 : 10", w - regClearX, 285);
+      ctx.textAlign = "start";
+
+      var w60 = Math.round(gw * 0.60);
+      var w30 = Math.round(gw * 0.30);
+      var w10 = gw - w60 - w30;
+
+      /* 60% Machined Obsidian */
+      ctx.fillStyle = "#090B0E";
+      ctx.fillRect(gx, gy, w60, gh);
+      ctx.fillStyle = "#ECE8DC";
+      ctx.font = "600 10.5px monospace";
+      ctx.fillText("60% OBSIDIAN & VELLUM", gx + 10, gy + 17);
+
+      /* 30% Mineral Teal */
+      ctx.fillStyle = "#2E6E86";
+      ctx.fillRect(gx + w60, gy, w30, gh);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText("30% TEAL", gx + w60 + 10, gy + 17);
+
+      /* 10% Carmine & Saffron Signet */
+      ctx.fillStyle = "#B8295E";
+      ctx.fillRect(gx + w60 + w30, gy, Math.round(w10 * 0.55), gh);
+      ctx.fillStyle = "#D99B26";
+      ctx.fillRect(gx + w60 + w30 + Math.round(w10 * 0.55), gy, w10 - Math.round(w10 * 0.55), gh);
+      ctx.fillStyle = "#090B0E";
+      ctx.font = "700 10px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("10%", gx + w60 + w30 + w10 * 0.5, gy + 17);
+      ctx.textAlign = "start";
+
+      ctx.strokeStyle = "#0E1012";
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(gx, gy, gw, gh);
+
+      /* Animated Vernier balance caliper marker sliding gently along gauge */
+      var needleX = gx + w60 + Math.sin(time * 1.1) * 28;
+      ctx.fillStyle = "#D99B26";
+      ctx.beginPath();
+      ctx.moveTo(needleX, gy - 1);
+      ctx.lineTo(needleX - 5, gy - 8);
+      ctx.lineTo(needleX + 5, gy - 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#090B0E";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    function handleResize() {
+      syncBacking();
+      drawHeroMedallion(heroClock);
+    }
+
+    /* Render non-blank pixels immediately on load and on every resize */
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    function stepHeroMedallion() {
+      heroClock += 0.02;
+      drawHeroMedallion(heroClock);
+      if (!prefersReducedMotion) {
+        window.requestAnimationFrame(stepHeroMedallion);
+      }
+    }
+
+    if (!prefersReducedMotion) {
+      window.requestAnimationFrame(stepHeroMedallion);
     }
   }
 
@@ -139,8 +431,8 @@
 
     var splitPct = 52;
     var activePlate = "copperCorset";
-    var sampleCols = 64;
-    var sampleRows = 36;
+    var sampleCols = 72;
+    var sampleRows = 42;
     var cachedLums = Object.create(null);
 
     function getPlateLuminance(key) {
@@ -192,6 +484,22 @@
         var dw = iw * sc;
         var dh = ih * sc;
         ctx.drawImage(img, (w - dw) * 0.5, (h - dh) * 0.5, dw, dh);
+      } else {
+        /* Immediate rich procedural copperplate rosette before async plate decode */
+        for (var pr = 0; pr < 16; pr += 1) {
+          var pa = (pr / 16) * Math.PI * 2;
+          ctx.strokeStyle = pr % 2 === 0 ? "#ECE8DC" : "#F0BC5E";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5, h * 0.5);
+          ctx.quadraticCurveTo(
+            w * 0.5 + Math.cos(pa - 0.2) * 110,
+            h * 0.5 + Math.sin(pa - 0.2) * 90,
+            w * 0.5 + Math.cos(pa) * 180,
+            h * 0.5 + Math.sin(pa) * 150
+          );
+          ctx.stroke();
+        }
       }
 
       /* Fine copperplate ruled lines */
@@ -394,7 +702,8 @@
         for (var r0 = 0; r0 < rows; r0 += 1) {
           for (var c0 = 0; c0 < cols; c0 += 1) {
             var d = Math.hypot(c0 / cols - 0.5, r0 / rows - 0.5);
-            lumArr[r0 * cols + c0] = Math.max(0, 0.85 - d * 1.35);
+            var a0 = Math.atan2(r0 / rows - 0.5, c0 / cols - 0.5);
+            lumArr[r0 * cols + c0] = Math.max(0, (0.85 - d * 1.35) * (0.65 + 0.35 * Math.cos(a0 * 6)));
           }
         }
       }
@@ -804,6 +1113,7 @@
     redrawSplitCurtain();
     redrawStudio();
   });
+  initWoodcutHeroMedallion();
   initFolderDeck();
   initSplitCurtain();
   initShaderStudio();

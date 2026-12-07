@@ -24,9 +24,9 @@
   --zs-ink: #ECE8DC;
   --zs-ink-soft: #C5C0B2;
   --zs-ink-muted: #9E998B;
-  --zs-accent: #E11D48;
-  --zs-accent-soft: #FB7185;
-  --zs-accent-ink: #FFFFFF;
+  --zs-accent: #72C7E3;
+  --zs-accent-soft: #67E8F9;
+  --zs-accent-ink: #09090B;
   --zs-teal: #2E6E86;
   --zs-teal-text: #72C7E3;
   --zs-emerald: #34D399;
@@ -73,7 +73,7 @@
 
   --rule: var(--zs-rule);
   --border-subtle: var(--zs-rule-strong);
-  --rule-ruby: rgba(225, 29, 72, 0.28);
+  --rule-ruby: rgba(114, 199, 227, 0.28);
   --rule-soft: rgba(236, 232, 220, 0.06);
   --rule-velvet: rgba(236, 232, 220, 0.09);
   --surface: rgba(236, 232, 220, 0.035);
@@ -83,9 +83,9 @@
   --ivory-border: var(--zs-rule);
   --ivory-card: var(--zs-surface);
   --ivory-bg: var(--zs-bg-elev);
-  --ruby-border: rgba(225, 29, 72, 0.30);
+  --ruby-border: rgba(114, 199, 227, 0.30);
 
-  --aura-tint: rgba(46, 110, 134, 0.14);
+  --aura-tint: rgba(114, 199, 227, 0.14);
   --aura-border: rgba(114, 199, 227, 0.36);
 
   /* Three-Voice Local System Typography Stacks (Zero External Webfonts) */
@@ -114,20 +114,20 @@ body[data-theme="vellum"] {
   --zs-well: #0D1116;
   --zs-ink: #0D1014;
   --zs-ink-soft: #2B3138;
-  --zs-ink-muted: #4A525D;
-  --zs-accent: #9F1239;
-  --zs-accent-soft: #881337;
+  --zs-ink-muted: #3D444E;
+  --zs-accent: #15485A;
+  --zs-accent-soft: #155E75;
   --zs-accent-ink: #FFFFFF;
   --zs-teal: #1B5266;
   --zs-teal-text: #15485A;
   --zs-emerald: #065F46;
   --zs-emerald-text: #064E3B;
   --zs-amber: #78350F;
-  --zs-rule: rgba(13, 16, 20, 0.10);
-  --zs-rule-strong: rgba(13, 16, 20, 0.19);
+  --zs-rule: rgba(13, 16, 20, 0.14);
+  --zs-rule-strong: rgba(13, 16, 20, 0.22);
   --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.84);
-  --zs-shadow-window: 0 24px 60px -20px rgba(13, 16, 20, 0.13), 0 0 0 1px rgba(13, 16, 20, 0.10);
-  --zs-shadow-card: 0 10px 28px -12px rgba(13, 16, 20, 0.08);
+  --zs-shadow-window: 0 18px 44px -18px rgba(13, 16, 20, 0.10), 0 2px 10px rgba(13, 16, 20, 0.04), 0 0 0 1px rgba(13, 16, 20, 0.14);
+  --zs-shadow-card: 0 2px 10px rgba(13, 16, 20, 0.04);
 
   /* Re-bind ALL semantic aliases for Daylight Vellum so descendants never inherit dark values */
   --bg-page: #F4F1E8;
@@ -141,11 +141,11 @@ body[data-theme="vellum"] {
   --fg-primary: #0D1014;
   --ink: #0D1014;
   --ink-soft: #2B3138;
-  --ink-muted: #4A525D;
+  --ink-muted: #3D444E;
   --ink-dark: #0D1014;
-  --ink-dark-muted: #4A525D;
+  --ink-dark-muted: #3D444E;
 
-  --accent: #9F1239;
+  --accent: #15485A;
   --ruby: #9F1239;
   --ruby-bright: #9F1239;
   --vermilion: #9F1239;
@@ -158,30 +158,33 @@ body[data-theme="vellum"] {
   --emerald: #065F46;
   --mint: #064E3B;
 
-  --rule: rgba(13, 16, 20, 0.10);
-  --border-subtle: rgba(13, 16, 20, 0.19);
-  --rule-ruby: rgba(159, 18, 57, 0.26);
-  --rule-soft: rgba(13, 16, 20, 0.06);
+  --rule: rgba(13, 16, 20, 0.14);
+  --border-subtle: rgba(13, 16, 20, 0.22);
+  --rule-ruby: rgba(21, 72, 90, 0.24);
+  --rule-soft: rgba(13, 16, 20, 0.08);
   --surface: rgba(13, 16, 20, 0.035);
   --surface-strong: rgba(13, 16, 20, 0.07);
-  --border: rgba(13, 16, 20, 0.10);
-  --border-strong: rgba(13, 16, 20, 0.19);
-  --ivory-border: rgba(13, 16, 20, 0.10);
+  --border: rgba(13, 16, 20, 0.14);
+  --border-strong: rgba(13, 16, 20, 0.22);
+  --ivory-border: rgba(13, 16, 20, 0.14);
   --ivory-card: #FAF8F2;
   --ivory-bg: #EAE5D7;
-  --ruby-border: rgba(159, 18, 57, 0.28);
+  --ruby-border: rgba(21, 72, 90, 0.26);
+  --aura-tint: rgba(21, 72, 90, 0.10);
+  --aura-border: rgba(21, 72, 90, 0.34);
+  --shadow-folio: 0 2px 10px rgba(13, 16, 20, 0.04);
 }
 
 /* Accent Swatch Variations (6 Auras x 2 Themes >= 4.5:1 WCAG AA Lock) */
 body[data-aura="ruby"] { --zs-accent: #E11D48; --zs-accent-soft: #FB7185; --zs-accent-ink: #FFFFFF; --aura-tint: rgba(225, 29, 72, 0.14); --aura-border: #FB7185; }
-body[data-aura="aqua"] { --zs-accent: #14B8A6; --zs-accent-soft: #2DD4BF; --zs-accent-ink: #09090B; --aura-tint: rgba(20, 184, 166, 0.14); --aura-border: #14B8A6; }
+body[data-aura="aqua"] { --zs-accent: #72C7E3; --zs-accent-soft: #67E8F9; --zs-accent-ink: #09090B; --aura-tint: rgba(114, 199, 227, 0.14); --aura-border: #72C7E3; }
 body[data-aura="gold"] { --zs-accent: #D97706; --zs-accent-soft: #FBBF24; --zs-accent-ink: #09090B; --aura-tint: rgba(217, 119, 6, 0.14); --aura-border: #D97706; }
 body[data-aura="mint"] { --zs-accent: #10B981; --zs-accent-soft: #34D399; --zs-accent-ink: #09090B; --aura-tint: rgba(16, 185, 129, 0.14); --aura-border: #10B981; }
 body[data-aura="orchid"] { --zs-accent: #9333EA; --zs-accent-soft: #C084FC; --zs-accent-ink: #FFFFFF; --aura-tint: rgba(147, 51, 234, 0.14); --aura-border: #9333EA; }
 body[data-aura="rose"] { --zs-accent: #E11D48; --zs-accent-soft: #FDA4AF; --zs-accent-ink: #FFFFFF; --aura-tint: rgba(225, 29, 72, 0.14); --aura-border: #FB7185; }
 
 body[data-theme="vellum"][data-aura="ruby"] { --zs-accent: #9F1239; --zs-accent-soft: #881337; --zs-accent-ink: #FFFFFF; }
-body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #15485A; --zs-accent-soft: #154050; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #15485A; --zs-accent-soft: #155E75; --zs-accent-ink: #FFFFFF; --aura-tint: rgba(21, 72, 90, 0.10); --aura-border: #15485A; }
 body[data-theme="vellum"][data-aura="gold"] { --zs-accent: #78350F; --zs-accent-soft: #78350F; --zs-accent-ink: #FFFFFF; }
 body[data-theme="vellum"][data-aura="mint"] { --zs-accent: #065F46; --zs-accent-soft: #064E3B; --zs-accent-ink: #FFFFFF; }
 body[data-theme="vellum"][data-aura="orchid"] { --zs-accent: #6B21A8; --zs-accent-soft: #581C87; --zs-accent-ink: #FFFFFF; }
@@ -275,7 +278,7 @@ pre code {
   --zs-ink-soft: #C5C0B2;
   --zs-ink-muted: #9E998B;
   --zs-teal-text: #72C7E3;
-  --zs-accent-soft: #FB7185;
+  --zs-accent-soft: #72C7E3;
   --zs-emerald-text: #34D399;
   --ink: #ECE8DC;
   --ink-soft: #C5C0B2;
@@ -303,12 +306,22 @@ textarea::placeholder {
 }
 
 :focus-visible {
-  outline: 2px solid var(--zs-teal-text);
+  outline: 2px solid #72C7E3;
   outline-offset: 2px;
 }
 
 body[data-theme="vellum"] :focus-visible {
-  outline-color: var(--zs-teal);
+  outline: 2px solid #15485A;
+  outline-offset: 2px;
+}
+
+body[data-theme="vellum"] .velvet-terminal :focus-visible,
+body[data-theme="vellum"] .velvet-plate.verification-plate :focus-visible,
+body[data-theme="vellum"] .zr-code-well :focus-visible,
+body[data-theme="vellum"] .home-ex-gem-stage :focus-visible,
+body[data-theme="vellum"] .home-ex-ab-stage :focus-visible,
+body[data-theme="vellum"] .home-machined-stage :focus-visible {
+  outline-color: #72C7E3;
 }
 
 .sr-only {
@@ -468,6 +481,241 @@ body[data-theme="vellum"] .btn-ruby:hover {
   font-variant-numeric: tabular-nums;
 }
 
+/* ==========================================================================
+   Enterprise Subpage Mineral Teal & Archival Bone Harmonization
+   Eliminates leftover crimson/pink bleed across /zoe/, /values/, and /buy/
+   while maintaining >= 4.5:1 (7:1+ AAA) contrast in Nocturnal & Vellum.
+   ========================================================================== */
+
+body.zs-page-body .zr-hero,
+body.zs-page-body .buy-hero {
+  background:
+    radial-gradient(ellipse 60% 48% at 18% 10%, rgba(46, 110, 134, 0.13), transparent 70%),
+    radial-gradient(ellipse 50% 42% at 84% 16%, rgba(217, 155, 38, 0.045), transparent 68%),
+    var(--zs-bg);
+}
+
+body.zs-page-body[data-theme="vellum"] .zr-hero,
+body.zs-page-body[data-theme="vellum"] .buy-hero {
+  background:
+    radial-gradient(ellipse 60% 48% at 18% 10%, rgba(27, 82, 102, 0.065), transparent 70%),
+    radial-gradient(ellipse 50% 42% at 84% 16%, rgba(120, 53, 15, 0.03), transparent 68%),
+    var(--zs-bg);
+}
+
+/* /zoe/ subtitle, active workspace tabs, thread accents & wayfinding strip */
+body.zr-body .zr-subtitle {
+  color: #72C7E3;
+}
+
+body.zr-body[data-theme="vellum"] .zr-subtitle {
+  color: #15485A;
+}
+
+body.zr-body .zr-hero-wayfinding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  width: 100%;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--zs-rule);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+body.zr-body .zr-wayfinding-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--zs-ink-soft);
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+
+body.zr-body .zr-wayfinding-link:hover {
+  color: var(--zs-teal-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.zr-body .zr-wayfinding-dot {
+  color: var(--zs-ink-muted);
+  user-select: none;
+}
+
+body.zr-body .zr-cap-btn.is-active {
+  background: rgba(114, 199, 227, 0.13);
+  border-color: #72C7E3;
+  color: var(--zs-ink);
+}
+
+body.zr-body[data-theme="vellum"] .zr-cap-btn.is-active {
+  background: rgba(21, 72, 90, 0.085);
+  border-color: #15485A;
+  color: #0D1014;
+}
+
+body.zr-body .zr-thread-btn.is-active {
+  box-shadow: inset 3px 0 0 #72C7E3;
+}
+
+body.zr-body[data-theme="vellum"] .zr-thread-btn.is-active {
+  box-shadow: inset 3px 0 0 #15485A;
+}
+
+body.zr-body .zr-thread-info,
+body.zr-body .zr-triage-kind,
+body.zr-body .zr-director-group-title {
+  color: #72C7E3;
+}
+
+body.zr-body[data-theme="vellum"] .zr-thread-info,
+body.zr-body[data-theme="vellum"] .zr-triage-kind,
+body.zr-body[data-theme="vellum"] .zr-director-group-title {
+  color: #15485A;
+}
+
+body.zr-body .zr-turn-zoe {
+  border-left-color: #72C7E3;
+}
+
+body.zr-body[data-theme="vellum"] .zr-turn-zoe {
+  border-left-color: #15485A;
+}
+
+body.zr-body .zr-turn-refusal {
+  border-color: rgba(240, 188, 94, 0.42);
+  background: rgba(217, 155, 38, 0.06);
+  color: var(--zs-ink);
+}
+
+body.zr-body[data-theme="vellum"] .zr-turn-refusal {
+  border-color: rgba(120, 53, 15, 0.34);
+  background: rgba(254, 243, 199, 0.55);
+  color: #0D1014;
+}
+
+body.zr-body[data-theme="vellum"] .zr-turn-refusal .zs-regime-badge {
+  background: #FEF3C7;
+  border-color: rgba(120, 53, 15, 0.34);
+  color: #78350F;
+}
+
+/* /values/ covenant card, pledge top borders, firewall banner & status tags */
+body.zs-page-body .val-covenant-card {
+  border-top: 2px solid #D99B26;
+}
+
+body.zs-page-body[data-theme="vellum"] .val-covenant-card {
+  border-top: 2px solid #78350F;
+}
+
+body.zs-page-body .val-pledge-card {
+  border-top: 2px solid rgba(114, 199, 227, 0.48);
+}
+
+body.zs-page-body[data-theme="vellum"] .val-pledge-card {
+  border-top: 2px solid #15485A;
+}
+
+body.zs-page-body .val-card-tag,
+body.zs-page-body .val-fw-arrow-tag,
+body.zs-page-body .val-inspector-kicker {
+  color: #72C7E3;
+}
+
+body.zs-page-body[data-theme="vellum"] .val-card-tag,
+body.zs-page-body[data-theme="vellum"] .val-fw-arrow-tag,
+body.zs-page-body[data-theme="vellum"] .val-inspector-kicker {
+  color: #15485A;
+}
+
+body.zs-page-body .val-covenant-card .val-card-tag {
+  color: #F0BC5E;
+}
+
+body.zs-page-body[data-theme="vellum"] .val-covenant-card .val-card-tag {
+  color: #78350F;
+}
+
+body.zs-page-body .val-firewall-banner {
+  border-color: rgba(114, 199, 227, 0.30);
+  background: linear-gradient(135deg, rgba(46, 110, 134, 0.14), rgba(217, 155, 38, 0.045));
+}
+
+body.zs-page-body[data-theme="vellum"] .val-firewall-banner {
+  border-color: rgba(21, 72, 90, 0.28);
+  background: linear-gradient(135deg, rgba(27, 82, 102, 0.075), rgba(120, 53, 15, 0.03));
+}
+
+body.zs-page-body .val-inv-false .val-inv-status,
+body .zs-regime-badge.is-abstain {
+  background: #1F1709;
+  color: #F0BC5E;
+  border: 1px solid rgba(240, 188, 94, 0.40);
+}
+
+body.zs-page-body[data-theme="vellum"] .val-inv-false .val-inv-status,
+body[data-theme="vellum"] .zs-regime-badge.is-abstain {
+  background: #FEF3C7;
+  color: #78350F;
+  border-color: rgba(120, 53, 15, 0.34);
+}
+
+/* /buy/ selected tier card accents & non-wrapping inline price code chips */
+body.zs-page-body .buy-hero .zs-lead code,
+body.zs-page-body code.buy-price-chip {
+  white-space: nowrap;
+}
+
+body.zs-page-body .buy-tier-card.is-selected {
+  border-color: #72C7E3;
+  background: rgba(114, 199, 227, 0.085);
+  box-shadow: inset 0 0 0 1px #72C7E3;
+}
+
+body.zs-page-body[data-theme="vellum"] .buy-tier-card.is-selected {
+  border-color: #15485A;
+  background: rgba(21, 72, 90, 0.06);
+  box-shadow: inset 0 0 0 1px #15485A;
+}
+
+body.zs-page-body .buy-tier-card.is-selected .buy-tier-badge {
+  color: #72C7E3;
+}
+
+body.zs-page-body[data-theme="vellum"] .buy-tier-card.is-selected .buy-tier-badge {
+  color: #15485A;
+}
+
+body.zs-page-body .buy-addon-item input[type="checkbox"] {
+  accent-color: #2E6E86;
+}
+
+/* ==========================================================================
+   Universal Daylight Vellum Fine-Press Card Surface Harmony
+   #FAF8F2 on #F4F1E8 | 1px solid rgba(13, 16, 20, 0.14) | 0 2px 10px elevation
+   ========================================================================== */
+body[data-theme="vellum"] .zs-card:not(.is-highlighted):not(.is-selected):not(.is-active):not(.is-expanded):not(:target),
+body[data-theme="vellum"] .zs-editions-grid .tier-card:not(.is-featured),
+body[data-theme="vellum"] .zr-hero-card,
+body[data-theme="vellum"] .zr-tele-card,
+body[data-theme="vellum"] .zr-critique-card,
+body[data-theme="vellum"] .zr-triage-col,
+body[data-theme="vellum"] .zr-law-card,
+body[data-theme="vellum"] .pipeline-card,
+body[data-theme="vellum"] .ab-cap-card,
+body[data-theme="vellum"] .ab-ref-card,
+body[data-theme="vellum"] .plate-card,
+body[data-theme="vellum"] .sd-summary-panel,
+body[data-theme="vellum"] .sd-download-card {
+  background-color: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.14);
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04);
+}
+
 @media (max-width: 640px) {
   .container {
     padding: 0 16px;
@@ -477,12 +725,133 @@ body[data-theme="vellum"] .btn-ruby:hover {
   }
 }
 
+@media (max-width: 390px) {
+  .container {
+    padding: 0 14px;
+  }
+  .section {
+    padding: 48px 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: auto !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html,
+  html body,
+  html body.zs-home-body,
+  html body.zs-page-body {
+    background: #FFFFFF !important;
+    color: #0D1014 !important;
+    overflow: visible !important;
+    padding-top: 0 !important;
+  }
+
+  .section,
+  .section-vellum-alt,
+  .section-alt,
+  .zs-section,
+  .zs-section-alt,
+  .zs-hero,
+  .zs-footer {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #0D1014 !important;
+    padding: 24px 0 !important;
+    border-top-color: rgba(13, 16, 20, 0.18) !important;
+    box-shadow: none !important;
+  }
+
+  .zs-card,
+  .home-flagship-card,
+  .home-tier-summary-card,
+  .val-article-card,
+  .val-covenant-card,
+  .val-pledge-card,
+  .val-inv-card,
+  .buy-panel,
+  .buy-summary-card,
+  .buy-tier-card,
+  .labs-stat-cell,
+  .labs-gov-card,
+  .tier-card,
+  .pipeline-card,
+  .ab-cap-card,
+  .ab-why-card,
+  .ab-ref-card,
+  .plate-card {
+    background: #FAF8F2 !important;
+    color: #0D1014 !important;
+    border: 1px solid rgba(13, 16, 20, 0.22) !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .zs-head,
+  .zs-head-folio,
+  .chapter-head {
+    color: #0D1014 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  p,
+  li,
+  dd,
+  td,
+  th,
+  .zs-lead,
+  .zs-hero-sub,
+  .zs-colophon {
+    color: #1F252C !important;
+  }
+
+  .zs-kicker,
+  .chapter-num {
+    color: #15485A !important;
+  }
+
+  code,
+  pre,
+  .zs-bench-cmd,
+  .zs-disasm-trace,
+  .zr-code-well,
+  .velvet-terminal {
+    background: #F4F1E8 !important;
+    color: #0D1014 !important;
+    border: 1px solid rgba(13, 16, 20, 0.22) !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .ns-split-bar,
+  #nuclideSplitBar,
+  #nuclideSplitDrawer,
+  .ns-drawer-backdrop,
+  .ns-mobile-panel,
+  .skip-link,
+  .zs-star-canvas,
+  .zs-entry-divider {
+    display: none !important;
   }
 }

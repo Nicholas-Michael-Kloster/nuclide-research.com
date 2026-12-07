@@ -632,8 +632,8 @@
     const container = document.getElementById("coverage-staircase-chart");
     clearNode(container);
     const w = 560;
-    const h = 270;
-    const pad = { l: 48, r: 20, t: 20, b: 36 };
+    const h = 278;
+    const pad = { l: 48, r: 20, t: 28, b: 36 };
     const plotW = w - pad.l - pad.r;
     const plotH = h - pad.t - pad.b;
     const svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h });
@@ -650,14 +650,18 @@
       );
     }
 
-    for (const refBar of [0.5, 0.8, 0.9]) {
-      const rx = xMap(refBar);
+    for (const refSpec of [
+      { bar: 0.5, anchor: "middle", dx: 0, text: "Bar=0.50" },
+      { bar: 0.8, anchor: "end", dx: -3, text: "0.80" },
+      { bar: 0.9, anchor: "start", dx: 3, text: "0.90" },
+    ]) {
+      const rx = xMap(refSpec.bar);
       svg.appendChild(svgEl("line", { x1: rx, y1: pad.t, x2: rx, y2: h - pad.b, class: "svg-ref-line" }));
       svg.appendChild(
         svgEl(
           "text",
-          { x: rx, y: pad.t + 12, "text-anchor": "middle", class: "svg-label" },
-          "Bar=" + refBar.toFixed(2)
+          { x: rx + refSpec.dx, y: 18, "text-anchor": refSpec.anchor, class: "svg-label" },
+          refSpec.text
         )
       );
     }
@@ -802,7 +806,10 @@
         const cA = (gridA[dom] || {})[diff];
         const cB = (gridB[dom] || {})[diff];
         let label = "n=0";
-        let colorSpec = { fill: "#232A38", textClass: "svg-hm-text-light" };
+        let colorSpec =
+          state.theme === "light"
+            ? { fill: "#DED8C8", textClass: "svg-hm-text-dark" }
+            : { fill: "#232A38", textClass: "svg-hm-text-light" };
 
         if (state.heatmapMode === "model_a" && cA) {
           const val = cA.mastery_scores[state.ruler];
@@ -847,8 +854,8 @@
     // 8-Axis Behavioral Radar Chart (6 domains + invariance + counterfactual_consistency)
     const radarContainer = document.getElementById("behavioral-radar-svg");
     clearNode(radarContainer);
-    const rw = 420;
-    const rh = 310;
+    const rw = 464;
+    const rh = 316;
     const cx = rw / 2;
     const cy = rh / 2 + 4;
     const radius = 104;
@@ -1284,6 +1291,9 @@
         }
       }
       renderThemeButton();
+      if (state.data) {
+        renderTomographySection();
+      }
     });
 
     window.addEventListener("zoe-theme-change", (ev) => {
@@ -1292,8 +1302,28 @@
       if (next !== state.theme || document.documentElement.getAttribute("data-theme") !== next) {
         state.theme = next;
         renderThemeButton();
+        if (state.data) {
+          renderTomographySection();
+        }
       }
     });
+
+    if (typeof MutationObserver === "function" && document.body) {
+      const obs = new MutationObserver(() => {
+        const bTheme = document.body.getAttribute("data-theme");
+        if (bTheme === "vellum" || bTheme === "nocturnal") {
+          const next = bTheme === "vellum" ? "light" : "dark";
+          if (next !== state.theme || document.documentElement.getAttribute("data-theme") !== next) {
+            state.theme = next;
+            renderThemeButton();
+            if (state.data) {
+              renderTomographySection();
+            }
+          }
+        }
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+    }
 
     document.getElementById("slice-trajectory-select").addEventListener("change", (ev) => {
       state.sliceKey = ev.target.value;

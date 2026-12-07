@@ -18,8 +18,8 @@ body.zi-body[data-theme="vellum"] {
   --accent-contrast: #FFFFFF;
   --btn-active-bg: #15485A;
   --btn-active-fg: #FFFFFF;
-  --accent-2: #8E2438;
-  --accent-2-text: #7A1C2E;
+  --accent-2: #92400E;
+  --accent-2-text: #78350F;
 
   --band-bg: #0D1116;
   --band-border: #26313F;
@@ -30,9 +30,9 @@ body.zi-body[data-theme="vellum"] {
   --band-c64: #9BD9EE;
   --band-mute: #9E998B;
 
-  --error-bg: #FDECEF;
-  --error-border: #8E2438;
-  --error-text: #7A1C2E;
+  --error-bg: #FEF3C7;
+  --error-border: #92400E;
+  --error-text: #78350F;
 
   --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --font-sans: "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif;
@@ -54,8 +54,8 @@ body.zi-body[data-theme="nocturnal"] {
   --accent-contrast: #090B0E;
   --btn-active-bg: #72C7E3;
   --btn-active-fg: #090B0E;
-  --accent-2: #E06D5A;
-  --accent-2-text: #F59787;
+  --accent-2: #D99B26;
+  --accent-2-text: #F0BC5E;
 
   --band-bg: #0D1116;
   --band-border: #26313F;
@@ -66,9 +66,9 @@ body.zi-body[data-theme="nocturnal"] {
   --band-c64: #9BD9EE;
   --band-mute: #9E998B;
 
-  --error-bg: #2B1218;
-  --error-border: #E06D5A;
-  --error-text: #FCA5A5;
+  --error-bg: #241A08;
+  --error-border: #D99B26;
+  --error-text: #F5C97B;
 
   --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --font-sans: "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif;
@@ -143,6 +143,10 @@ body.zi-body.ns-split-ready {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+
+.zi-shell .zs-btn {
+  min-height: 44px;
 }
 
 /* Guide Subnav Bar (position: static so it never collides with #nuclideSplitBar) */
@@ -257,13 +261,14 @@ body.zi-body.ns-split-ready {
   font-size: clamp(18px, 1.9vw, 21px);
   line-height: 1.6;
   color: var(--ink2);
-  max-width: 64ch;
+  max-width: min(58ch, 660px);
   text-wrap: pretty;
 }
 
 .zi-shell .hero-intro {
   grid-column: 2 / 11;
   margin-top: 24px;
+  max-width: min(68ch, 680px);
 }
 
 .zi-shell .section-lead {
@@ -291,11 +296,11 @@ body.zi-body.ns-split-ready {
   margin: 0 0 18px 0;
   color: var(--ink2);
   line-height: 1.6;
-  max-width: 64ch;
+  max-width: min(68ch, 680px);
 }
 
 .zi-shell .measure {
-  max-width: 64ch;
+  max-width: min(68ch, 680px);
   line-height: 1.6;
 }
 
@@ -341,7 +346,7 @@ body.zi-body.ns-split-ready {
   font-size: 14px;
   line-height: 1.6;
   color: var(--mute);
-  max-width: 64ch;
+  max-width: min(68ch, 680px);
 }
 
 /* Inline Vector Plate Styles */
@@ -508,7 +513,8 @@ body.zi-body.ns-split-ready {
 /* Open Tables */
 .zi-shell .table-wrap {
   grid-column: 1 / -1;
-  overflow: visible;
+  max-width: 100%;
+  overflow-x: auto;
   margin: 24px 0 32px;
 }
 

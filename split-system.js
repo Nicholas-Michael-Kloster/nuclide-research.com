@@ -3,7 +3,7 @@
    Clean Sovereign Masthead, Mobile Menu, Theme Sync & Cmd+K Command Palette
    7 Calm Routes: Overview, Zoe AI, Ablation + GEM, Labs, Trust, Pricing, Atelier
    Indexes All 28 Site Routes Across Flagship Platform, Engineering Labs (20) & Creative Atelier (6)
-   100% Vanilla JS | Strict CSP 'self' | Zero External CDNs | Cache: ?v=zoe61
+   100% Vanilla JS | Strict CSP 'self' | Zero External CDNs | Cache: ?v=zoe63
    ========================================================================== */
 (function () {
   "use strict";
@@ -345,8 +345,12 @@
 
   var EXTRA_SEARCH_ENTRIES = [];
   var searchIndexLoaded = false;
+  var searchIndexCallbacks = [];
 
-  function loadSearchIndex() {
+  function loadSearchIndex(onReady) {
+    if (typeof onReady === "function") {
+      searchIndexCallbacks.push(onReady);
+    }
     if (searchIndexLoaded || typeof window.fetch !== "function") {
       return;
     }
@@ -359,6 +363,15 @@
       .then(function (payload) {
         if (payload && Array.isArray(payload.entries)) {
           EXTRA_SEARCH_ENTRIES = payload.entries;
+        }
+        var pending = searchIndexCallbacks.slice();
+        searchIndexCallbacks = [];
+        for (var c = 0; c < pending.length; c += 1) {
+          try {
+            pending[c]();
+          } catch (_cbErr) {
+            // Ignore callback errors
+          }
         }
       })
       .catch(function () {});
@@ -701,10 +714,17 @@
 
     var topRow = makeEl("div", "ns-drawer-top");
     var titleRow = makeEl("div", "ns-drawer-title-row");
+    var titleGroup = makeEl("div", "ns-drawer-title-group");
     var dTitle = makeEl("h2", "ns-drawer-title", "Command Palette \u00B7 All 28 Site Routes");
     dTitle.id = "nsDrawerTitle";
+    var countBadge = makeEl("span", "ns-drawer-count", "28 of 28 routes");
+    countBadge.id = "nsDrawerCount";
+    countBadge.setAttribute("aria-live", "polite");
+    countBadge.setAttribute("aria-atomic", "true");
+    titleGroup.appendChild(dTitle);
+    titleGroup.appendChild(countBadge);
     var dHint = makeEl("p", "ns-drawer-hint", "\u2191\u2193 Navigate \u00B7 Enter Open \u00B7 Esc Close");
-    titleRow.appendChild(dTitle);
+    titleRow.appendChild(titleGroup);
     titleRow.appendChild(dHint);
 
     var ctrlWrap = makeEl("div", "ns-drawer-controls");
@@ -719,10 +739,47 @@
     closeBtn.setAttribute("aria-label", "Close command palette");
     ctrlWrap.appendChild(searchIn);
     ctrlWrap.appendChild(closeBtn);
+
+    var pillsWrap = makeEl("div", "ns-drawer-pills");
+    pillsWrap.setAttribute("role", "group");
+    pillsWrap.setAttribute("aria-label", "Filter routes by category");
+    var CATEGORY_PILLS = [
+      { key: "all", label: "All (28)" },
+      { key: "flagship", label: "Flagship (6)" },
+      { key: "labs", label: "Engineering Labs (20)" },
+      { key: "atelier", label: "Atelier (6)" }
+    ];
+    var activeCategory = "all";
+    var categoryButtons = [];
+
+    function syncCategoryPills() {
+      for (var p = 0; p < categoryButtons.length; p += 1) {
+        var pillBtn = categoryButtons[p];
+        var isMatch = pillBtn.getAttribute("data-drawer-cat") === activeCategory;
+        pillBtn.classList.toggle("is-active", isMatch);
+        pillBtn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      }
+    }
+
+    CATEGORY_PILLS.forEach(function (cat) {
+      var pillBtn = makeEl("button", cat.key === "all" ? "ns-cat-pill is-active" : "ns-cat-pill", cat.label);
+      pillBtn.type = "button";
+      pillBtn.setAttribute("data-drawer-cat", cat.key);
+      pillBtn.setAttribute("aria-pressed", cat.key === "all" ? "true" : "false");
+      pillBtn.addEventListener("click", function () {
+        activeCategory = cat.key;
+        syncCategoryPills();
+        renderDirectory(searchIn.value);
+      });
+      categoryButtons.push(pillBtn);
+      pillsWrap.appendChild(pillBtn);
+    });
+
     topRow.appendChild(titleRow);
     topRow.appendChild(ctrlWrap);
+    topRow.appendChild(pillsWrap);
 
-    var emptyNotice = makeEl("p", "ns-drawer-empty", "No matching routes found. Clear the filter to browse all 28 routes.");
+    var emptyNotice = makeEl("p", "ns-drawer-empty", "No matching routes found. Clear the filter or select All (28) to browse all 28 routes.");
     emptyNotice.hidden = true;
 
     var cols = makeEl("div", "ns-drawer-columns");
@@ -805,6 +862,9 @@
       renderedCards = [];
       activeKeyIdx = -1;
       var seenHrefs = Object.create(null);
+      var allowFlagship = activeCategory === "all" || activeCategory === "flagship";
+      var allowLabs = activeCategory === "all" || activeCategory === "labs";
+      var allowAtelier = activeCategory === "all" || activeCategory === "atelier";
 
       function populate(targetList, items) {
         items.forEach(function (it) {
@@ -831,16 +891,18 @@
           var badgeSpan = makeEl("span", "ns-dir-badge", isHere ? "HERE" : (it.badge || "ROUTE"));
           card.appendChild(copyDiv);
           card.appendChild(badgeSpan);
-          card.addEventListener("click", closeDrawer);
+          card.addEventListener("click", function () {
+            closeDrawer(true);
+          });
           targetList.appendChild(card);
           renderedCards.push(card);
         });
       }
 
       if (!q) {
-        populate(listFlagship, FLAGSHIP_ITEMS);
-        populate(listLabs, LABS_ITEMS);
-        populate(listAtelier, ATELIER_ITEMS);
+        if (allowFlagship) populate(listFlagship, FLAGSHIP_ITEMS);
+        if (allowLabs) populate(listLabs, LABS_ITEMS);
+        if (allowAtelier) populate(listAtelier, ATELIER_ITEMS);
       } else {
         var extraFlagship = [];
         var extraLabs = [];
@@ -851,9 +913,9 @@
           else if (bucket === "flagship") extraFlagship.push(e);
           else extraLabs.push(e);
         });
-        populate(listFlagship, FLAGSHIP_ITEMS.concat(extraFlagship));
-        populate(listLabs, LABS_ITEMS.concat(extraLabs));
-        populate(listAtelier, ATELIER_ITEMS.concat(extraAtelier));
+        if (allowFlagship) populate(listFlagship, FLAGSHIP_ITEMS.concat(extraFlagship));
+        if (allowLabs) populate(listLabs, LABS_ITEMS.concat(extraLabs));
+        if (allowAtelier) populate(listAtelier, ATELIER_ITEMS.concat(extraAtelier));
       }
 
       secFlagship.hidden = listFlagship.children.length === 0;
@@ -861,7 +923,15 @@
       secAtelier.hidden = listAtelier.children.length === 0;
       colL.hidden = secFlagship.hidden && secAtelier.hidden;
       colR.hidden = secLabs.hidden;
+      cols.hidden = colL.hidden && colR.hidden;
+      cols.classList.toggle("is-single-col", Boolean(colL.hidden) !== Boolean(colR.hidden));
       emptyNotice.hidden = renderedCards.length > 0;
+
+      if (!q && activeCategory === "all") {
+        countBadge.textContent = "28 of 28 routes";
+      } else {
+        countBadge.textContent = renderedCards.length === 1 ? "1 match" : (renderedCards.length + " matches");
+      }
 
       if (q && renderedCards.length > 0) {
         activeKeyIdx = 0;
@@ -869,8 +939,39 @@
       }
     }
 
+    var lastFocusedBeforeDrawer = null;
+
+    function isElementVisibleAndFocusable(el) {
+      if (!el || typeof el.focus !== "function" || el.disabled) return false;
+      if (el.hidden) return false;
+      if (typeof el.closest === "function" && el.closest("[hidden]")) return false;
+      if (typeof document.contains === "function" && !document.contains(el)) return false;
+      if (typeof window.getComputedStyle === "function") {
+        var cs = window.getComputedStyle(el);
+        if (cs && (cs.display === "none" || cs.visibility === "hidden")) return false;
+      }
+      if (typeof el.getClientRects === "function" && el.getClientRects().length === 0) {
+        return false;
+      }
+      return true;
+    }
+
+    function getDrawerFocusableElements() {
+      if (typeof dialog.querySelectorAll !== "function") return [];
+      var nodes = dialog.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      var out = [];
+      for (var i = 0; i < nodes.length; i += 1) {
+        if (isElementVisibleAndFocusable(nodes[i])) {
+          out.push(nodes[i]);
+        }
+      }
+      return out;
+    }
+
     function openMobileMenu() {
-      closeDrawer();
+      closeDrawer(true);
       mobilePanel.hidden = false;
       mobileMenuBtn.classList.add("is-open");
       mobileMenuBtn.setAttribute("aria-expanded", "true");
@@ -888,28 +989,54 @@
     }
 
     function openDrawer() {
+      if (backdrop.hidden) {
+        lastFocusedBeforeDrawer = document.activeElement || null;
+      }
       closeMobileMenu();
-      loadSearchIndex();
+      loadSearchIndex(function () {
+        if (!backdrop.hidden && searchIn.value.trim()) {
+          renderDirectory(searchIn.value);
+        }
+      });
       renderDirectory(searchIn.value);
       backdrop.hidden = false;
       mapBtn.setAttribute("aria-expanded", "true");
       searchIn.focus();
     }
 
-    function closeDrawer() {
+    function closeDrawer(skipFocusRestore) {
+      if (backdrop.hidden) return;
       backdrop.hidden = true;
       mapBtn.setAttribute("aria-expanded", "false");
+      var toRestore = lastFocusedBeforeDrawer;
+      lastFocusedBeforeDrawer = null;
+      if (skipFocusRestore === true) {
+        return;
+      }
+      try {
+        if (isElementVisibleAndFocusable(toRestore)) {
+          toRestore.focus();
+        } else if (isElementVisibleAndFocusable(mapBtn)) {
+          mapBtn.focus();
+        } else if (isElementVisibleAndFocusable(mobileMenuBtn)) {
+          mobileMenuBtn.focus();
+        }
+      } catch (_err) {
+        // Focus restoration unavailable
+      }
     }
 
     mobileMenuBtn.addEventListener("click", function () {
       if (mobilePanel.hidden) openMobileMenu(); else closeMobileMenu();
     });
     mapBtn.addEventListener("click", function () {
-      if (backdrop.hidden) openDrawer(); else closeDrawer();
+      if (backdrop.hidden) openDrawer(); else closeDrawer(false);
     });
-    closeBtn.addEventListener("click", closeDrawer);
+    closeBtn.addEventListener("click", function () {
+      closeDrawer(false);
+    });
     backdrop.addEventListener("click", function (ev) {
-      if (ev.target === backdrop) closeDrawer();
+      if (ev.target === backdrop) closeDrawer(false);
     });
     searchIn.addEventListener("input", function () {
       renderDirectory(searchIn.value);
@@ -928,7 +1055,7 @@
         var chosen = renderedCards[idx];
         if (chosen && chosen.href && window.location) {
           ev.preventDefault();
-          closeDrawer();
+          closeDrawer(true);
           window.location.href = chosen.href;
         }
       }
@@ -936,14 +1063,35 @@
 
     document.addEventListener("keydown", function (ev) {
       var key = String(ev.key || "");
+      if (key === "Tab" && !backdrop.hidden) {
+        var focusables = getDrawerFocusableElements();
+        if (focusables.length === 0) {
+          ev.preventDefault();
+          return;
+        }
+        var firstEl = focusables[0];
+        var lastEl = focusables[focusables.length - 1];
+        var activeEl = document.activeElement;
+        var isInside = Boolean(activeEl && typeof dialog.contains === "function" && dialog.contains(activeEl));
+        if (ev.shiftKey) {
+          if (!isInside || activeEl === firstEl) {
+            ev.preventDefault();
+            lastEl.focus();
+          }
+        } else if (!isInside || activeEl === lastEl) {
+          ev.preventDefault();
+          firstEl.focus();
+        }
+        return;
+      }
       if (key === "Escape") {
         if (!mobilePanel.hidden) closeMobileMenu();
-        if (!backdrop.hidden) closeDrawer();
+        if (!backdrop.hidden) closeDrawer(false);
         return;
       }
       if ((ev.metaKey || ev.ctrlKey) && key.toLowerCase() === "k") {
         ev.preventDefault();
-        if (backdrop.hidden) openDrawer(); else closeDrawer();
+        if (backdrop.hidden) openDrawer(); else closeDrawer(false);
         return;
       }
       if (key === "/" && !ev.metaKey && !ev.ctrlKey && !ev.altKey && backdrop.hidden && !isEditableTarget(ev.target)) {

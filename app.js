@@ -8,7 +8,7 @@
 
   var FALLBACK_DATA = {
     "contract": "nuclide-research-zoe-ablation/v5.0",
-    "updated_at": "2026-12-07T03:30:00Z",
+    "updated_at": "2026-12-07T10:35:00Z",
     "profile": {
       "name": "Zoe",
       "subtitle": "Creative Intelligence",
@@ -669,12 +669,22 @@
       "route": "unified-architecture/index.html",
       "front_doors": 3,
       "consolidated_routes": 21,
+      "active_public_routes": 28,
       "embodiments": 5,
       "domains": 5,
       "hardware_systems": 6,
       "security_upgrades": 5,
       "ip_lock": "Option A IP Lock ($1,999 to $45,000/yr, zero raw CAD/binary/formula exports)",
-      "buy_path": "buy/index.html?track=autonomy"
+      "buy_path": "buy/index.html?track=autonomy",
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
     },
     "research_universe": {
       "contract": "nuclide-research-universe/v1",
@@ -1272,11 +1282,29 @@
     },
     "releases": [
       {
+        "id": "rel-sovereign-20cycle-elevation",
+        "date": "2026-12-07",
+        "category": "Grand Final 28-Route Sovereign Elevation",
+        "title": "20-Cycle Sovereign Enterprise Elevation, 3-Tab Verification Stage, 20-Workbench Labs Matrix & 6-Route Atelier Cinema",
+        "source_commit": "ce7e85505ba5dcc77e5ae6b273bf3e4541859373",
+        "verified_tests": "28/28 strict-CSP HTML routes + 27/27 Node regression suites + WCAG 2.1 AA/AAA dual-theme parity",
+        "summary": "Completes the 20-cycle architectural and visual elevation across all 28 active public routes: upgrades the 3-tab interactive proof stage, 4-gate Epistemic Firewall stepper, and 30-second client-side Executive Brief builder on index.html, refines the searchable 20-workbench Engineering Labs directory, elevates all 6 NuClide Atelier canvas exhibitions and 15 de-bleeded botanical woodcuts, and seals offline JSON/JS fallback parity with SHA-384 Merkle provenance.",
+        "constitutional": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false,
+          "l5_agi_qualified": false
+        }
+      },
+      {
         "id": "rel-quiet-sovereign-flagship-atelier",
         "date": "2026-12-06",
         "category": "Flagship Architecture & Creative Wing",
         "title": "28-Route Quiet Sovereign Flagship, 20-Workbench Labs Directory & 6-Route Atelier Wing",
-        "source_commit": "b444963",
+        "source_commit": "ce7e85505ba5dcc77e5ae6b273bf3e4541859373",
         "verified_tests": "28/28 CSP-self HTML routes + 20/20 Labs + 6/6 Atelier exhibitions + WCAG 2.1 AA/AAA",
         "summary": "Separates the calm 4-screen Machined Obsidian, Mineral Teal (#2E6E86), and Warm Archival Bone (#ECE8DC) enterprise front door and 20-workbench Engineering Labs directory from the dedicated 6-route NuClide Atelier interactive cinema and 15-plate botanical woodcut wing.",
         "constitutional": {
@@ -1294,7 +1322,7 @@
         "date": "2026-12-06",
         "category": "Design System & Web Architecture",
         "title": "Mineral Edition Web Design System & Procedural Halftone Studio (Edition N\u00b0 14)",
-        "source_commit": "b444963",
+        "source_commit": "1013f415f8be3ae9de4dbd1a79fa3db070818051",
         "verified_tests": "All 21 routes + 4 palette modes + WCAG 2.1 AA/AAA",
         "summary": "Establishes the triadic 60/30/10 Mineral Teal (#2E6E86), Archival Bone (#ECE8DC), Machined Obsidian (#090B0E), and Daylight Vellum (#F4F1E8) palette alongside local system typography, 920-particle stipple bursts, and the 960x600 procedural halftone studio.",
         "constitutional": {
@@ -1350,7 +1378,16 @@
         "title": "Unified Multimodal, Bio-Sequence & Botanical Constellation Hub",
         "source_commit": "2574df77ab36916a778541d23ceb4e77bc350b5d",
         "verified_tests": "89/89 pytest + 47/47 sealed orbit",
-        "summary": "Unifies local 0.5B instruction inference, dual speech-to-text acoustic models, 8M-parameter protein language model embeddings, and the 10-family Botanical Orchid Structural Lens."
+        "summary": "Unifies local 0.5B instruction inference, dual speech-to-text acoustic models, 8M-parameter protein language model embeddings, and the 10-family Botanical Orchid Structural Lens.",
+        "constitutional": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false,
+          "l5_agi_qualified": false
+        }
       },
       {
         "id": "rel-dual-model-medical-bridge",
@@ -1359,7 +1396,16 @@
         "title": "Dual-Model Medical Vision-Language & 1M-Context Consensus Bridge",
         "source_commit": "3c98b98748fab83b69af66157b8883cdc77b4655",
         "verified_tests": "71/71 pytest + SHA-384 receipts",
-        "summary": "Routes vision-language and 1M-context consensus synthesis behind loopback-only SSRF guards, [UNTRUSTED_CONTEXT] isolation, and fail-closed CDR/DLP."
+        "summary": "Routes vision-language and 1M-context consensus synthesis behind loopback-only SSRF guards, [UNTRUSTED_CONTEXT] isolation, and fail-closed CDR/DLP.",
+        "constitutional": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false,
+          "l5_agi_qualified": false
+        }
       },
       {
         "id": "rel-zoe-swellmark",
@@ -1368,7 +1414,16 @@
         "title": "Zoe Swellmark Bandpass Engine & Creative Director",
         "source_commit": "7b7ba8711946af2c642e451a04ed5ede285d6b15",
         "verified_tests": "99/99 pytest",
-        "summary": "Deterministic bandpass optimization, clean-room prosodic resonance scoring, 10-law Creative Director audit, and 3-mode density dial."
+        "summary": "Deterministic bandpass optimization, clean-room prosodic resonance scoring, 10-law Creative Director audit, and 3-mode density dial.",
+        "constitutional": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false,
+          "l5_agi_qualified": false
+        }
       }
     ],
     "quiet_sovereign_design_system": {
@@ -1378,7 +1433,11 @@
       "labs_directory_route": "labs/index.html",
       "atelier_hub_route": "atelier/index.html",
       "active_html_routes": 28,
-      "updated_at": "2026-12-07T03:30:00Z",
+      "flagship_core_routes": 6,
+      "labs_workbench_count": 20,
+      "atelier_route_count": 6,
+      "node_regression_suites_passed": "27/27",
+      "updated_at": "2026-12-07T10:35:00Z",
       "pigments": {
         "machined_obsidian": "#090B0E",
         "mineral_teal": "#2E6E86",
@@ -1397,6 +1456,9 @@
         "zero_external_cdns": true,
         "zero_inline_styles": true,
         "zero_em_dashes": true,
+        "strict_self_csp": true,
+        "offline_fallback_parity": true,
+        "secret_sauce_ip_locked": true,
         "wcag_aa_verified": true
       },
       "constitutional": {
@@ -1413,6 +1475,8 @@
       "contract": "nuclide-atelier-wing/v1",
       "hub_route": "atelier/index.html",
       "title": "The NuClide Atelier: Point-Cloud Cinema, Five Canvas Exhibitions & 15 Woodcuts",
+      "updated_at": "2026-12-07T10:35:00Z",
+      "total_atelier_routes": 6,
       "particle_sculpture_count": 4800,
       "exhibition_count": 5,
       "woodcut_count": 15,
@@ -1473,6 +1537,7 @@
       "contract": "nuclide-labs-directory/v1",
       "route": "labs/index.html",
       "title": "Engineering Labs Directory (20 Verified Workbenches)",
+      "updated_at": "2026-12-07T10:35:00Z",
       "workbench_count": 20,
       "category_counts": {
         "flagship": 3,
@@ -1639,6 +1704,12 @@
     activeAblationMode: "zoe-auto"
   };
 
+  function byId(id) {
+    return (typeof document !== "undefined" && document && typeof document.getElementById === "function")
+      ? document.getElementById(id)
+      : null;
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) {
@@ -1651,7 +1722,7 @@
   }
 
   function renderTierGrid(containerId, tiers) {
-    var grid = document.getElementById(containerId);
+    var grid = byId(containerId);
     if (!grid || !Array.isArray(tiers)) {
       return;
     }
@@ -1682,7 +1753,7 @@
   }
 
   function renderInvariantsBar(containerId) {
-    var container = document.getElementById(containerId);
+    var container = byId(containerId);
     if (!container) {
       return;
     }
@@ -1707,13 +1778,13 @@
 
   function renderAblationModes() {
     var modes = (state.data && state.data.ablation_modes) || [];
-    var freeHost = document.getElementById("ablationModeTabsFree");
-    var byoHost = document.getElementById("ablationModeTabsByo");
-    var cmdOut = document.getElementById("abBenchCmd");
-    var titleOut = document.getElementById("abModeTitle");
-    var provOut = document.getElementById("abModeProvider");
-    var gateOut = document.getElementById("abModeGate");
-    var sumOut = document.getElementById("abModeSummary");
+    var freeHost = byId("ablationModeTabsFree");
+    var byoHost = byId("ablationModeTabsByo");
+    var cmdOut = byId("abBenchCmd");
+    var titleOut = byId("abModeTitle");
+    var provOut = byId("abModeProvider");
+    var gateOut = byId("abModeGate");
+    var sumOut = byId("abModeSummary");
     if (!freeHost && !byoHost) {
       return;
     }
@@ -1759,15 +1830,18 @@
   }
 
   function renderAll() {
-    window.NUCLIDE_SITE_DATA = state.data;
+    var rootWin = typeof window !== "undefined" ? window : null;
+    if (rootWin) {
+      rootWin.NUCLIDE_SITE_DATA = state.data;
+    }
     renderTierGrid("ablationTiersGrid", state.data.ablation_tiers);
     renderTierGrid("zoeTiersGrid", state.data.zoe_tiers);
     renderInvariantsBar("invariantsGrid");
     renderAblationModes();
 
     try {
-      if (typeof window.CustomEvent === "function") {
-        window.dispatchEvent(new window.CustomEvent("nuclide-data-ready", { detail: state.data }));
+      if (rootWin && typeof rootWin.CustomEvent === "function" && typeof rootWin.dispatchEvent === "function") {
+        rootWin.dispatchEvent(new rootWin.CustomEvent("nuclide-data-ready", { detail: state.data }));
       }
     } catch (_err) {
       // CustomEvent unavailable
@@ -1777,9 +1851,10 @@
   function init() {
     renderAll();
 
-    if (window.location && window.location.protocol !== "file:" && typeof window.fetch === "function") {
+    var rootWin = typeof window !== "undefined" ? window : null;
+    if (rootWin && rootWin.location && rootWin.location.protocol !== "file:" && typeof rootWin.fetch === "function") {
       var fallbackSerialized = JSON.stringify(FALLBACK_DATA);
-      window.fetch("./sisters-data.json")
+      rootWin.fetch("./sisters-data.json")
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (json) {
           if (json && json.contract && Array.isArray(json.ablation_tiers) && Array.isArray(json.zoe_tiers)) {
@@ -1794,9 +1869,11 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
+  if (typeof document !== "undefined" && document) {
+    if (document.readyState === "loading" && typeof document.addEventListener === "function") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
   }
 })();

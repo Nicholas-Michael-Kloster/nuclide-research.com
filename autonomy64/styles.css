@@ -4,10 +4,10 @@
  */
 
 body.a64-body,
-html[data-theme="dark"] body.a64-body,
-html[data-theme="dark"] .a64-shell,
-html[data-theme="nocturnal"] body.a64-body,
-html[data-theme="nocturnal"] .a64-shell {
+html[data-theme="dark"] body.a64-body:not([data-theme="vellum"]),
+html[data-theme="dark"] body.a64-body:not([data-theme="vellum"]) .a64-shell,
+html[data-theme="nocturnal"] body.a64-body:not([data-theme="vellum"]),
+html[data-theme="nocturnal"] body.a64-body:not([data-theme="vellum"]) .a64-shell {
   --bg: #090B0E;
   --surface: #12171E;
   --surface-alt: #0D1116;
@@ -26,9 +26,9 @@ html[data-theme="nocturnal"] .a64-shell {
   --code-fg: #ECE8DC;
   --banner-bg: #0D1116;
   --banner-fg: #ECE8DC;
-  --error-bg: #4D1018;
-  --error-fg: #FFEBEE;
-  --error-border: #FF8F9E;
+  --error-bg: #45140B;
+  --error-fg: #FEF3C7;
+  --error-border: #FCA586;
   --badge-bg: #102630;
   --badge-fg: #9BD9EE;
   --progress-track: #050709;
@@ -36,40 +36,8 @@ html[data-theme="nocturnal"] .a64-shell {
   --focus-ring: #72C7E3;
 }
 
-html[data-theme="light"] body.a64-body,
-html[data-theme="light"] .a64-shell,
-html[data-theme="vellum"] body.a64-body,
-html[data-theme="vellum"] .a64-shell {
-  --bg: #F4F1E8;
-  --surface: #FAF8F2;
-  --surface-alt: #EAE5D7;
-  --border: #6A727E;
-  --text: #0D1014;
-  --muted: #2B3138;
-  --btn-bg: #EFECE1;
-  --btn-fg: #0D1014;
-  --btn-hover-bg: #E3DEC9;
-  --btn-active-bg: #15485A;
-  --btn-active-fg: #FFFFFF;
-  --crt-bg: #090B0E;
-  --crt-fg: #B8F5D2;
-  --crt-border: #2E6E86;
-  --code-bg: #EFECE1;
-  --code-fg: #0D1014;
-  --banner-bg: #EAE5D7;
-  --banner-fg: #0D1014;
-  --error-bg: #FDE8EB;
-  --error-fg: #6B0F1C;
-  --error-border: #A11C2F;
-  --badge-bg: #15485A;
-  --badge-fg: #FFFFFF;
-  --progress-track: #DDD7C5;
-  --progress-fill: #15485A;
-  --focus-ring: #15485A;
-}
-
-html[data-theme="c64"] body.a64-body,
-html[data-theme="c64"] .a64-shell {
+html[data-theme="c64"] body.a64-body:not([data-theme="vellum"]),
+html[data-theme="c64"] body.a64-body:not([data-theme="vellum"]) .a64-shell {
   --bg: #1b2273;
   --surface: #252e8c;
   --surface-alt: #131858;
@@ -88,14 +56,48 @@ html[data-theme="c64"] .a64-shell {
   --code-fg: #e2e8ff;
   --banner-bg: #10154a;
   --banner-fg: #f3f6ff;
-  --error-bg: #54121b;
-  --error-fg: #ffecef;
-  --error-border: #ff99a8;
+  --error-bg: #45140B;
+  --error-fg: #FEF3C7;
+  --error-border: #FCA586;
   --badge-bg: #0f1447;
   --badge-fg: #bfe8ff;
   --progress-track: #0e1342;
   --progress-fill: #9ee6ff;
   --focus-ring: #ffe875;
+}
+
+html[data-theme="light"] body.a64-body,
+html[data-theme="light"] .a64-shell,
+html[data-theme="vellum"] body.a64-body,
+html[data-theme="vellum"] .a64-shell,
+html body.a64-body[data-theme="vellum"],
+html body.a64-body[data-theme="vellum"] .a64-shell {
+  --bg: #F4F1E8;
+  --surface: #FAF8F2;
+  --surface-alt: #EAE5D7;
+  --border: #6A727E;
+  --text: #0D1014;
+  --muted: #2B3138;
+  --btn-bg: #EFECE1;
+  --btn-fg: #0D1014;
+  --btn-hover-bg: #E3DEC9;
+  --btn-active-bg: #15485A;
+  --btn-active-fg: #FFFFFF;
+  --crt-bg: #090B0E;
+  --crt-fg: #B8F5D2;
+  --crt-border: #2E6E86;
+  --code-bg: #EFECE1;
+  --code-fg: #0D1014;
+  --banner-bg: #EAE5D7;
+  --banner-fg: #0D1014;
+  --error-bg: #FDECE6;
+  --error-fg: #7C2D12;
+  --error-border: #991B1B;
+  --badge-bg: #15485A;
+  --badge-fg: #FFFFFF;
+  --progress-track: #DDD7C5;
+  --progress-fill: #15485A;
+  --focus-ring: #15485A;
 }
 
 .a64-shell *,
@@ -346,8 +348,9 @@ body.a64-body.ns-split-ready {
 
 .a64-shell .controls-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 0.95rem 1rem;
+  align-items: end;
   margin-bottom: 1rem;
 }
 
@@ -355,6 +358,7 @@ body.a64-body.ns-split-ready {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  min-width: 0;
 }
 
 .a64-shell .control-field label,
@@ -366,8 +370,18 @@ body.a64-body.ns-split-ready {
 }
 
 .a64-shell .control-actions {
-  justify-content: flex-end;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
   gap: 0.5rem;
+}
+
+.a64-shell .control-actions .action-btn {
+  flex: 1 1 auto;
+  min-height: 46px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.88rem;
 }
 
 .a64-shell select,
@@ -375,11 +389,34 @@ body.a64-body.ns-split-ready {
 .a64-shell input[type="number"],
 .a64-shell input[type="file"] {
   width: 100%;
-  padding: 0.5rem 0.7rem;
+  max-width: 100%;
+  height: 46px;
+  min-height: 46px;
+  max-height: 52px;
+  padding: 0.45rem 0.7rem;
   border-radius: 8px;
   border: 2px solid var(--border);
   background-color: var(--btn-bg);
   color: var(--btn-fg);
+  font-size: 0.9rem;
+}
+
+.a64-shell input[type="file"] {
+  padding: 0.32rem 0.55rem;
+  font-size: 0.86rem;
+}
+
+.a64-shell input[type="file"]::file-selector-button {
+  margin-right: 0.6rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .a64-shell input[type="range"] {

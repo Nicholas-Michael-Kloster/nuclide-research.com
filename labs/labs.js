@@ -76,10 +76,15 @@
     function applyFilter() {
       var rawQuery = (searchInput && typeof searchInput.value === "string") ? searchInput.value.trim() : "";
       var tokens = rawQuery ? rawQuery.toLowerCase().split(/\s+/).filter(Boolean) : [];
+      var hasActiveFilter = rawQuery.length > 0 || activeCategory !== "all";
       var visible = 0;
 
       if (clearBtn) {
-        clearBtn.hidden = rawQuery.length === 0;
+        clearBtn.hidden = !hasActiveFilter;
+      }
+
+      if (tbody.classList && typeof tbody.classList.toggle === "function") {
+        tbody.classList.toggle("is-filtered", hasActiveFilter);
       }
 
       for (var c = 0; c < catBtns.length; c += 1) {
@@ -105,6 +110,9 @@
         entry.node.hidden = !show;
         if (show) {
           visible += 1;
+        }
+        if (entry.node.classList && typeof entry.node.classList.toggle === "function") {
+          entry.node.classList.toggle("is-zebra", show && (visible % 2 === 0));
         }
       }
 
@@ -133,21 +141,21 @@
     if (searchInput) {
       searchInput.addEventListener("input", applyFilter);
       searchInput.addEventListener("keydown", function (ev) {
-        if (ev && ev.key === "Escape" && searchInput.value) {
-          if (typeof ev.preventDefault === "function") ev.preventDefault();
-          searchInput.value = "";
-          applyFilter();
+        if (ev && ev.key === "Escape") {
+          if (searchInput.value || activeCategory !== "all") {
+            if (typeof ev.preventDefault === "function") ev.preventDefault();
+            resetAll();
+          }
         }
       });
     }
 
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
-        if (searchInput) {
-          searchInput.value = "";
-          if (typeof searchInput.focus === "function") searchInput.focus();
+        resetAll();
+        if (searchInput && typeof searchInput.focus === "function") {
+          searchInput.focus();
         }
-        applyFilter();
       });
     }
 

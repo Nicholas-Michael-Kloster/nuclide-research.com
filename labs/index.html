@@ -15,12 +15,12 @@
   <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="../styles.css?v=zoe61">
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61">
-  <link rel="stylesheet" href="../split-system.css?v=zoe61">
-  <link rel="stylesheet" href="../labs/labs.css?v=zoe61">
+  <link rel="stylesheet" href="../styles.css?v=zoe63">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63">
+  <link rel="stylesheet" href="../split-system.css?v=zoe63">
+  <link rel="stylesheet" href="../labs/labs.css?v=zoe63">
 </head>
-<body class="zs-page-body" data-theme="nocturnal" data-aura="ruby">
+<body class="zs-page-body" data-theme="nocturnal" data-aura="aqua">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <main id="main-content">
@@ -75,17 +75,20 @@
           </div>
 
           <div class="labs-controls-row">
-            <div class="labs-search-box">
-              <label class="sr-only" for="labsSearchInput">Filter engineering workbenches</label>
-              <input
-                type="search"
-                id="labsSearchInput"
-                class="labs-search-input"
-                placeholder="Search by ISA, test suite, language, or studio..."
-                autocomplete="off"
-                spellcheck="false"
-              >
-              <button type="button" class="labs-clear-btn" id="labsClearBtn" hidden aria-label="Clear search query">Clear</button>
+            <div class="labs-search-row">
+              <div class="labs-search-box">
+                <label class="sr-only" for="labsSearchInput">Filter engineering workbenches</label>
+                <input
+                  type="search"
+                  id="labsSearchInput"
+                  class="labs-search-input"
+                  placeholder="Search by ISA, test suite, language, or studio..."
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+              </div>
+              <button type="button" class="labs-clear-btn" id="labsClearBtn" hidden aria-label="Clear active search and category filter">Clear Filter</button>
+              <span class="labs-key-hint tabular-nums" aria-hidden="true">Press Esc in search to reset</span>
             </div>
 
             <div class="labs-cat-tabs tabular-nums" id="labsCategoryTabs" role="tablist" aria-label="Filter workbenches by category">
@@ -489,8 +492,8 @@
     </div>
   </footer>
 
-  <script src="../chrome.js?v=zoe61" defer></script>
-  <script src="../split-system.js?v=zoe61" defer></script>
-  <script src="../labs/labs.js?v=zoe61" defer></script>
+  <script src="../chrome.js?v=zoe63" defer></script>
+  <script src="../split-system.js?v=zoe63" defer></script>
+  <script src="../labs/labs.js?v=zoe63" defer></script>
 </body>
 </html>

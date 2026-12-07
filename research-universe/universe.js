@@ -92,8 +92,13 @@
     return normalized;
   }
 
+  function getBodyDefaultAura() {
+    var cur = document.body ? document.body.getAttribute("data-aura") : null;
+    return isValidAura(cur) ? cur : "aqua";
+  }
+
   function applyAuraVisuals(aura) {
-    var normalized = isValidAura(aura) ? aura : "ruby";
+    var normalized = isValidAura(aura) ? aura : getBodyDefaultAura();
     if (document.body) {
       document.body.setAttribute("data-aura", normalized);
     }
@@ -557,12 +562,12 @@
       id: "zoe",
       slot: 1,
       name: "Zoe",
-      glyph: "Zoe (Ruby)",
+      glyph: "Zoe (Sovereign)",
       os: "Zoe-OS",
       q: 0,
       r: 0,
-      room: "#300816",
-      ink: "#FB7185",
+      room: "#0E2430",
+      ink: "#72C7E3",
       triad: [523.25, 659.25, 783.99],
       triadLabel: "C5 - E5 - G5 (523.25 / 659.25 / 783.99 Hz)",
       apps: "ZOE.APP, COUNCIL.APP, CONSTITUTION.ACC, DRAWER.APP",
@@ -579,8 +584,8 @@
       os: "Gemma-OS",
       q: 0,
       r: -1,
-      room: "#24090D",
-      ink: "#FDA4AF",
+      room: "#1E170A",
+      ink: "#F0BC5E",
       triad: [587.33, 739.99, 880.00],
       triadLabel: "D5 - F#5 - A5 (587.33 / 739.99 / 880.00 Hz)",
       apps: "ARTLINE.APP, VDIDRAFT.APP, LAYOUT.APP, DRAWER.APP",
@@ -933,7 +938,7 @@
       y1: barY.toFixed(1),
       x2: W - padR,
       y2: barY.toFixed(1),
-      stroke: "#FB7185",
+      stroke: "#FBBF24",
       "stroke-width": 2,
       "stroke-dasharray": "6 4"
     }));
@@ -941,7 +946,7 @@
       x: W - padR - 4,
       y: Math.max(padT + 14, barY - 6).toFixed(1),
       "text-anchor": "end",
-      fill: "#FDA4AF",
+      fill: "#FBBF24",
       "font-size": 11,
       "font-family": "monospace"
     }, "Evidence Bar " + bar.toFixed(2) + " -> " + gateText));
@@ -1261,7 +1266,14 @@
       ? window.ZoeTheme.get()
       : (savedTheme === "vellum" ? "vellum" : "nocturnal");
     applyThemeVisuals(initialTheme);
-    applyAuraVisuals(isValidAura(savedAura) ? savedAura : "ruby");
+    applyAuraVisuals(isValidAura(savedAura) ? savedAura : getBodyDefaultAura());
+
+    window.addEventListener("zoe-aura-change", function (ev) {
+      var nextAura = ev && ev.detail && ev.detail.aura ? ev.detail.aura : null;
+      if (isValidAura(nextAura)) {
+        applyAuraVisuals(nextAura);
+      }
+    });
 
     var toggles = document.querySelectorAll("[data-theme-toggle]");
     for (var t = 0; t < toggles.length; t += 1) {

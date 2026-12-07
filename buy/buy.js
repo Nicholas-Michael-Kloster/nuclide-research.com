@@ -656,20 +656,29 @@
     var table = el("table", "buy-manifest-table");
     var thead = el("thead");
     var hRow = el("tr");
-    hRow.appendChild(el("th", "", "Artifact Path"));
-    hRow.appendChild(el("th", "", "Bytes"));
-    hRow.appendChild(el("th", "", "SHA-256 Prefix"));
-    hRow.appendChild(el("th", "", "SRI (SHA-384)"));
+    hRow.appendChild(el("th", "buy-col-path", "Artifact Path"));
+    hRow.appendChild(el("th", "buy-col-bytes", "Bytes"));
+    hRow.appendChild(el("th", "buy-col-hash", "SHA-256 Prefix"));
+    hRow.appendChild(el("th", "buy-col-sri", "SRI (SHA-384)"));
     thead.appendChild(hRow);
     table.appendChild(thead);
 
     var tbody = el("tbody");
     files.forEach(function (entry) {
       var tr = el("tr");
-      tr.appendChild(el("td", "", String(entry.path || "")));
-      tr.appendChild(el("td", "", String(entry.size_bytes || 0)));
-      tr.appendChild(el("td", "", String(entry.sha256 || "").slice(0, 16) + "..."));
-      tr.appendChild(el("td", "", String(entry.sri || "").slice(0, 24) + "..."));
+      var tdPath = el("td", "buy-col-path", String(entry.path || ""));
+      tdPath.setAttribute("data-label", "Artifact Path");
+      var byteCount = Number(entry.size_bytes || 0);
+      var tdBytes = el("td", "buy-col-bytes", Number.isFinite(byteCount) ? byteCount.toLocaleString("en-US") : "0");
+      tdBytes.setAttribute("data-label", "Bytes");
+      var tdSha = el("td", "buy-col-hash", String(entry.sha256 || "").slice(0, 16) + "...");
+      tdSha.setAttribute("data-label", "SHA-256 Prefix");
+      var tdSri = el("td", "buy-col-sri", String(entry.sri || "").slice(0, 24) + "...");
+      tdSri.setAttribute("data-label", "SRI (SHA-384)");
+      tr.appendChild(tdPath);
+      tr.appendChild(tdBytes);
+      tr.appendChild(tdSha);
+      tr.appendChild(tdSri);
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
@@ -818,6 +827,52 @@
       });
     }
 
+    var feedbackTimer = null;
+    function announceOrderAction(feedbackText, badgeText) {
+      var feedbackEl = document.getElementById("buyCopyFeedback");
+      var badgeEl = document.getElementById("buyJsonStateBadge");
+      var jsonOut = document.getElementById("buyOrderJsonOut");
+      if (feedbackEl) {
+        feedbackEl.textContent = feedbackText;
+        feedbackEl.hidden = false;
+      }
+      if (badgeEl && badgeEl.classList) {
+        badgeEl.textContent = badgeText;
+        badgeEl.classList.add("is-confirmed");
+      }
+      if (jsonOut && jsonOut.classList) {
+        jsonOut.classList.add("is-flash-copied");
+      }
+      if (feedbackTimer && typeof window.clearTimeout === "function") {
+        window.clearTimeout(feedbackTimer);
+      }
+      if (typeof window.setTimeout === "function") {
+        feedbackTimer = window.setTimeout(function () {
+          if (feedbackEl) {
+            feedbackEl.hidden = true;
+          }
+          if (badgeEl && badgeEl.classList) {
+            badgeEl.textContent = "Zero Network Transmission";
+            badgeEl.classList.remove("is-confirmed");
+          }
+          if (jsonOut && jsonOut.classList) {
+            jsonOut.classList.remove("is-flash-copied");
+          }
+          feedbackTimer = null;
+        }, 2400);
+      }
+    }
+
+    var copyBtn = document.getElementById("buyCopyJsonBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        announceOrderAction(
+          "Copied nuclide-order-request.json packet to clipboard (local only).",
+          "Copied Locally"
+        );
+      });
+    }
+
     var dlBtn = document.getElementById("buyDownloadJsonBtn");
     if (dlBtn) {
       dlBtn.addEventListener("click", function () {
@@ -834,6 +889,10 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        announceOrderAction(
+          "Downloaded nuclide-order-request.json locally (zero network transmission).",
+          "Saved JSON Locally"
+        );
         window.setTimeout(function () {
           window.URL.revokeObjectURL(url);
         }, 1000);

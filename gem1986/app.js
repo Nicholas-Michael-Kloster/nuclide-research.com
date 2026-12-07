@@ -31,6 +31,7 @@
     ringBuffer: [],
     draggedWindowId: null,
     lastFocusedEl: null,
+    lastAlertIcon: 1,
     alertLog: [
       "[BOOT] Mounted Autonomy Cartridge v1 (subj07, 4 sessions, 14 *.P files).",
       "[CAL] Verified pre-computed cohort telemetry snapshots loaded.",
@@ -42,6 +43,7 @@
     if (AppState.theme === "sm124-mono") {
       return {
         bg: "#ffffff",
+        surface: "#ffffff",
         ink: "#000000",
         grid: "#000000",
         col50: "#000000",
@@ -56,29 +58,43 @@
     if (AppState.theme === "dark-nocturnal") {
       return {
         bg: "#121820",
-        ink: "#eef4f8",
-        grid: "#7a8fa0",
-        col50: "#5edbd0",
-        col70: "#66ccf2",
-        col85: "#e09be0",
-        stop: "#ff7a7a",
-        warn: "#ffb84d",
-        activeDot: "#ff7a7a",
-        inactiveDot: "#121820"
+        surface: "#18222d",
+        ink: "#ECE8DC",
+        grid: "#6F8094",
+        col50: "#5EDBD0",
+        col70: "#72C7E3",
+        col85: "#34D399",
+        stop: "#F0BC5E",
+        warn: "#F0BC5E",
+        activeDot: "#F0BC5E",
+        inactiveDot: "#18222d"
       };
     }
     return {
-      bg: "#ffffff",
-      ink: "#10161a",
-      grid: "#6b7d87",
-      col50: "#155f64",
-      col70: "#0b5d7a",
-      col85: "#6b2d5c",
-      stop: "#9e1919",
-      warn: "#8c3d00",
-      activeDot: "#9e1919",
-      inactiveDot: "#ffffff"
+      bg: "#FAF8F2",
+      surface: "#EFECE1",
+      ink: "#10161A",
+      grid: "#5A6B75",
+      col50: "#155F64",
+      col70: "#0B5D7A",
+      col85: "#165C31",
+      stop: "#78350F",
+      warn: "#78350F",
+      activeDot: "#78350F",
+      inactiveDot: "#FAF8F2"
     };
+  }
+
+  function setModalOpen(backdropId, isOpen) {
+    const el = document.getElementById(backdropId);
+    if (!el) return;
+    if (isOpen) {
+      el.hidden = false;
+      el.classList.add("open");
+    } else {
+      el.classList.remove("open");
+      el.hidden = true;
+    }
   }
 
   function isWindowVisible(winName) {
@@ -194,8 +210,8 @@
     if (rect.width < 20 || rect.height < 20) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const W = Math.max(300, Math.floor(rect.width));
-    const H = Math.max(220, Math.floor(rect.height));
+    const W = Math.max(300, Math.round(rect.width));
+    const H = Math.max(220, Math.round(rect.height));
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     const ctx = canvas.getContext("2d");
@@ -366,8 +382,8 @@
     if (rect.width < 20 || rect.height < 20) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const W = Math.max(260, Math.floor(rect.width));
-    const H = Math.max(220, Math.floor(rect.height));
+    const W = Math.max(260, Math.round(rect.width));
+    const H = Math.max(220, Math.round(rect.height));
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     const ctx = canvas.getContext("2d");
@@ -619,55 +635,89 @@
   function drawGemAlertIcon(iconCode) {
     const can = document.getElementById("gemAlertIconCanvas");
     if (!can) return;
+    const code = iconCode || 1;
+    AppState.lastAlertIcon = code;
+    const dpr = window.devicePixelRatio || 1;
+    can.width = Math.round(40 * dpr);
+    can.height = Math.round(40 * dpr);
     const ctx = can.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const pal = getCanvasPalette();
 
-    ctx.clearRect(0, 0, 40, 40);
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, 40, 40);
 
-    if (iconCode === 3) {
+    ctx.fillStyle = pal.surface || pal.bg;
+    ctx.fillRect(2, 2, 36, 36);
+    ctx.strokeStyle = pal.grid;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(1.5, 1.5, 37, 37);
+
+    if (code === 3) {
       ctx.fillStyle = pal.stop;
+      ctx.strokeStyle = pal.ink;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(12, 2);
-      ctx.lineTo(28, 2);
-      ctx.lineTo(38, 12);
-      ctx.lineTo(38, 28);
-      ctx.lineTo(28, 38);
-      ctx.lineTo(12, 38);
-      ctx.lineTo(2, 28);
-      ctx.lineTo(2, 12);
+      ctx.moveTo(13, 4);
+      ctx.lineTo(27, 4);
+      ctx.lineTo(36, 13);
+      ctx.lineTo(36, 27);
+      ctx.lineTo(27, 36);
+      ctx.lineTo(13, 36);
+      ctx.lineTo(4, 27);
+      ctx.lineTo(4, 13);
       ctx.closePath();
       ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = pal.col70;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(9.5, 14.5, 21, 11);
+
       ctx.fillStyle = pal.bg;
-      ctx.font = "bold 11px monospace";
+      ctx.font = "bold 10px monospace";
       ctx.textAlign = "center";
-      ctx.fillText("STOP", 20, 24);
-    } else if (iconCode === 2) {
+      ctx.fillText("STOP", 20, 23.5);
+    } else if (code === 2) {
       ctx.fillStyle = pal.warn;
       ctx.strokeStyle = pal.ink;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(20, 2);
-      ctx.lineTo(38, 20);
-      ctx.lineTo(20, 38);
-      ctx.lineTo(2, 20);
+      ctx.moveTo(20, 4);
+      ctx.lineTo(36, 20);
+      ctx.lineTo(20, 36);
+      ctx.lineTo(4, 20);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = pal.bg;
-      ctx.font = "bold 20px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("?", 20, 27);
-    } else {
-      ctx.strokeStyle = pal.ink;
+
       ctx.fillStyle = pal.col70;
-      ctx.lineWidth = 2;
-      ctx.fillRect(4, 4, 32, 32);
+      ctx.fillRect(18, 6, 4, 2);
+      ctx.fillRect(18, 32, 4, 2);
+
       ctx.fillStyle = pal.bg;
-      ctx.font = "bold 22px monospace";
+      ctx.font = "bold 19px monospace";
       ctx.textAlign = "center";
-      ctx.fillText("!", 20, 28);
+      ctx.fillText("?", 20, 26.5);
+    } else {
+      ctx.fillStyle = pal.col70;
+      ctx.strokeStyle = pal.ink;
+      ctx.lineWidth = 2;
+      ctx.fillRect(5, 5, 30, 30);
+      ctx.strokeRect(5, 5, 30, 30);
+
+      ctx.strokeStyle = pal.col50;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(8, 8, 24, 24);
+
+      ctx.fillStyle = pal.warn;
+      ctx.fillRect(8, 8, 4, 4);
+      ctx.fillRect(28, 8, 4, 4);
+
+      ctx.fillStyle = pal.bg;
+      ctx.font = "bold 21px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("!", 20, 27.5);
     }
     ctx.textAlign = "left";
   }
@@ -696,14 +746,14 @@
       btn.className = "gem-alert-btn" + (idx === 0 ? " default-btn" : "");
       btn.textContent = bLabel.trim();
       btn.addEventListener("click", function () {
-        document.getElementById("gemAlertBackdrop").classList.remove("open");
+        setModalOpen("gemAlertBackdrop", false);
         if (onButtonSelect) onButtonSelect(idx + 1, bLabel.trim());
       });
       return btn;
     });
     btnsEl.replaceChildren.apply(btnsEl, btnNodes);
 
-    document.getElementById("gemAlertBackdrop").classList.add("open");
+    setModalOpen("gemAlertBackdrop", true);
   }
 
   function computeSliderEpisodeScore() {
@@ -786,6 +836,126 @@
     renderLiveRingUI();
   }
 
+  function renderLiveSparkCanvas(pArr, cap) {
+    const can = document.getElementById("liveSparkCanvas");
+    if (!can || !can.parentElement) return;
+    const r = can.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const W = r.width >= 20 ? Math.max(240, Math.round(r.width)) : 520;
+    const H = r.height >= 20 ? Math.max(95, Math.round(r.height)) : 135;
+    can.width = Math.round(W * dpr);
+    can.height = Math.round(H * dpr);
+
+    const ctx = can.getContext("2d");
+    const pal = getCanvasPalette();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = pal.surface || pal.bg;
+    ctx.fillRect(1, 1, W - 2, 20);
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(1, 1, W - 2, H - 2);
+    ctx.beginPath();
+    ctx.moveTo(1, 21);
+    ctx.lineTo(W - 1, 21);
+    ctx.stroke();
+
+    ctx.fillStyle = pal.ink;
+    ctx.font = "bold 10px monospace";
+    ctx.fillText("v_pline() RING SPARKLINE (W=" + cap + ")", 8, 14);
+    ctx.fillStyle = pal.col70;
+    ctx.textAlign = "right";
+    ctx.fillText("0.50 | 0.70 | 0.85", W - 8, 14);
+    ctx.textAlign = "left";
+
+    const padL = 34;
+    const padR = 14;
+    const topY = 28;
+    const baseY = H - 14;
+    const plotW = Math.max(120, W - padL - padR);
+    const plotH = Math.max(48, baseY - topY);
+
+    const tiers = [
+      { val: 0.50, label: "0.50", col: pal.col50 },
+      { val: 0.70, label: "0.70", col: pal.col70 },
+      { val: 0.85, label: "0.85", col: pal.col85 }
+    ];
+
+    tiers.forEach(function (t) {
+      const ty = baseY - t.val * plotH;
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = t.col;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, ty);
+      ctx.lineTo(padL + plotW, ty);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = t.col;
+      ctx.font = "9px monospace";
+      ctx.fillText(t.label, 5, ty + 3);
+    });
+
+    const n = pArr.length;
+    if (n > 0) {
+      const coords = pArr.map(function (v, idx) {
+        const cx = padL + (cap <= 1 ? 0 : (idx / (cap - 1)) * plotW);
+        const cy = baseY - Engine.clamp01(v) * plotH;
+        return { x: cx, y: cy, v: v, instab: !!(AppState.ringBuffer[idx] && AppState.ringBuffer[idx].instab) };
+      });
+
+      if (coords.length >= 2) {
+        ctx.beginPath();
+        ctx.moveTo(coords[0].x, baseY);
+        coords.forEach(function (pt) {
+          ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.lineTo(coords[coords.length - 1].x, baseY);
+        ctx.closePath();
+        ctx.fillStyle = createVdiPattern(ctx, "dots", pal.col50, pal.bg);
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      coords.forEach(function (pt, idx) {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.strokeStyle = pal.col70;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      coords.forEach(function (pt) {
+        if (pt.instab) {
+          ctx.fillStyle = pal.stop;
+          ctx.strokeStyle = pal.ink;
+          ctx.lineWidth = 1.2;
+          ctx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
+          ctx.strokeRect(pt.x - 3, pt.y - 3, 6, 6);
+        } else {
+          ctx.fillStyle = pt.v >= 0.85 ? pal.col85 : pt.v >= 0.70 ? pal.col70 : pal.warn;
+          ctx.strokeStyle = pal.ink;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.v >= 0.85 ? 3.4 : 2.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      });
+    } else {
+      ctx.fillStyle = pal.grid;
+      ctx.font = "10px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("RING BUFFER EMPTY - PUSH EPISODE OR AUTO-STREAM", padL + plotW / 2, topY + plotH / 2 + 3);
+      ctx.textAlign = "left";
+    }
+  }
+
   function renderLiveRingUI() {
     const cap = AppState.domain === "arm_reach" ? 10 : 20;
     document.getElementById("ringHeaderTitle").textContent =
@@ -821,51 +991,7 @@
     }
     grid.replaceChildren.apply(grid, cellNodes);
 
-    if (isWindowVisible("live")) {
-      const can = document.getElementById("liveSparkCanvas");
-      if (can && can.parentElement) {
-        const r = can.parentElement.getBoundingClientRect();
-        if (r.width >= 20 && r.height >= 20) {
-          const dpr = window.devicePixelRatio || 1;
-          const W = Math.max(240, Math.floor(r.width));
-          const H = Math.max(95, Math.floor(r.height));
-          can.width = W * dpr;
-          can.height = H * dpr;
-          const ctx = can.getContext("2d");
-          const pal = getCanvasPalette();
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.fillStyle = pal.bg;
-          ctx.fillRect(0, 0, W, H);
-          ctx.strokeStyle = pal.ink;
-          ctx.strokeRect(1, 1, W - 2, H - 2);
-
-          [0.50, 0.70, 0.85].forEach(function (t) {
-            const ty = H - 14 - t * (H - 24);
-            ctx.save();
-            ctx.setLineDash([2, 3]);
-            ctx.strokeStyle = pal.grid;
-            ctx.beginPath();
-            ctx.moveTo(8, ty);
-            ctx.lineTo(W - 8, ty);
-            ctx.stroke();
-            ctx.restore();
-          });
-
-          if (n > 0) {
-            ctx.beginPath();
-            pArr.forEach(function (v, idx) {
-              const cx = 16 + (cap <= 1 ? 0 : (idx / (cap - 1)) * (W - 32));
-              const cy = H - 14 - v * (H - 24);
-              if (idx === 0) ctx.moveTo(cx, cy);
-              else ctx.lineTo(cx, cy);
-            });
-            ctx.strokeStyle = pal.col70;
-            ctx.lineWidth = 2;
-            ctx.stroke();
-          }
-        }
-      }
-    }
+    renderLiveSparkCanvas(pArr, cap);
 
     const logEl = document.getElementById("liveAlertLog");
     const logNodes = AppState.alertLog.slice(0, 18).map(function (entry) {
@@ -992,7 +1118,9 @@
     if (["vdi", "live", "cpm", "inspector"].indexOf(winName) === -1) return;
     AppState.activeWindow = winName;
     document.querySelectorAll(".gem-window[data-aes-window]").forEach(function (w) {
-      w.dataset.active = w.dataset.aesWindow === winName ? "true" : "false";
+      const isAct = w.dataset.aesWindow === AppState.activeWindow;
+      w.dataset.active = isAct ? "true" : "false";
+      w.hidden = AppState.aesLayout === "single" && !isAct;
     });
     document.querySelectorAll(".gem-tab[role='tab']").forEach(function (t) {
       const isAct = t.dataset.tab === winName;
@@ -1036,7 +1164,9 @@
       b.classList.toggle("selected", b.dataset.themeBtn === AppState.theme);
     });
     document.querySelectorAll(".gem-window[data-aes-window]").forEach(function (w) {
-      w.dataset.active = w.dataset.aesWindow === AppState.activeWindow ? "true" : "false";
+      const isAct = w.dataset.aesWindow === AppState.activeWindow;
+      w.dataset.active = isAct ? "true" : "false";
+      w.hidden = AppState.aesLayout === "single" && !isAct;
       w.classList.toggle("is-compact", AppState.compactWin);
     });
     document.querySelectorAll(".gem-tab[role='tab']").forEach(function (t) {
@@ -1101,6 +1231,7 @@
 
     computeSliderEpisodeScore();
     renderLiveRingUI();
+    drawGemAlertIcon(AppState.lastAlertIcon || 1);
 
     document.getElementById("cpmTtyOutput").textContent = formatCpmReport(data, tel);
     const ta = document.getElementById("rawPTextarea");
@@ -1118,7 +1249,7 @@
     document.getElementById("inspectModalTitle").textContent = title;
     document.getElementById("inspectModalSub").textContent = subtitle;
     document.getElementById("inspectModalPre").textContent = bodyText;
-    backdrop.classList.add("open");
+    setModalOpen("gemInspectBackdrop", true);
     const closeBtn = document.getElementById("btnCloseInspectModal");
     if (closeBtn) closeBtn.focus();
   }
@@ -1126,7 +1257,7 @@
   function closeInspectModal() {
     const backdrop = document.getElementById("gemInspectBackdrop");
     if (!backdrop) return;
-    backdrop.classList.remove("open");
+    setModalOpen("gemInspectBackdrop", false);
     if (AppState.lastFocusedEl && typeof AppState.lastFocusedEl.focus === "function") {
       AppState.lastFocusedEl.focus();
       AppState.lastFocusedEl = null;
@@ -1185,7 +1316,7 @@
 
     listEl.replaceChildren.apply(listEl, items);
     document.getElementById("fselSelInput").value = AppState.selectedPFile;
-    document.getElementById("gemFselBackdrop").classList.add("open");
+    setModalOpen("gemFselBackdrop", true);
   }
 
   function wireDragAndSnap() {
@@ -1281,6 +1412,24 @@
       if (next === "nocturnal" || next === "vellum") {
         syncThemeFromSite(next);
       }
+    });
+
+    if (typeof MutationObserver === "function" && document.body) {
+      const themeObserver = new MutationObserver(function () {
+        const bodyTheme = document.body.getAttribute("data-theme");
+        if (bodyTheme === "vellum" && AppState.theme === "dark-nocturnal") {
+          syncThemeFromSite("vellum");
+        } else if (bodyTheme === "nocturnal" && AppState.theme === "gem-color") {
+          syncThemeFromSite("nocturnal");
+        }
+      });
+      themeObserver.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+
+    document.querySelectorAll("a[href='#win-inspector']").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setActiveWindow("inspector");
+      });
     });
 
     const initSlice = getActivePData();
@@ -1622,18 +1771,18 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") {
         closeInspectModal();
-        document.getElementById("gemAlertBackdrop").classList.remove("open");
-        document.getElementById("gemFselBackdrop").classList.remove("open");
+        setModalOpen("gemAlertBackdrop", false);
+        setModalOpen("gemFselBackdrop", false);
       }
     });
 
     document.getElementById("btnFselCancel").addEventListener("click", function () {
-      document.getElementById("gemFselBackdrop").classList.remove("open");
+      setModalOpen("gemFselBackdrop", false);
     });
     document.getElementById("btnFselOk").addEventListener("click", function () {
       const fname = document.getElementById("fselSelInput").value;
       if (fname === Presets.CANONICAL_VECTOR_10_PRESET.filename) {
-        document.getElementById("gemFselBackdrop").classList.remove("open");
+        setModalOpen("gemFselBackdrop", false);
         loadVector10Preset();
         return;
       }
@@ -1646,7 +1795,7 @@
         AppState.lens = parsed.meta.phase === "late" ? "late" : "early";
         AppState.selectedPFile = fname;
       }
-      document.getElementById("gemFselBackdrop").classList.remove("open");
+      setModalOpen("gemFselBackdrop", false);
       renderAll();
     });
 
@@ -1677,7 +1826,7 @@
               phase: parsed.meta.phase,
               vals: parsed.vals
             };
-            document.getElementById("gemFselBackdrop").classList.remove("open");
+            setModalOpen("gemFselBackdrop", false);
             renderAll();
           }
         }

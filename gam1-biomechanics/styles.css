@@ -5,47 +5,57 @@
  * Scoped under .gb-shell / body.gb-body so #nuclideSplitBar, .zs-licensing-band, and .zs-footer remain unmutated.
  */
 
-html[data-theme="dark"] body.gb-body,
 body.gb-body,
-body.gb-body[data-theme="nocturnal"] {
+body.gb-body[data-theme="nocturnal"],
+html[data-theme="dark"] body.gb-body[data-theme="nocturnal"] {
   --paper: #090B0E;
   --band: #0D1116;
   --gb-surface: #12171E;
   --gb-ink: #ECE8DC;
   --ink2: #C5C0B2;
-  --mute: #9E998B;
+  --mute: #A5A092;
   --hair: #2A3544;
   --hair-soft: #1B232E;
   --gb-accent: #72C7E3;
   --accent-mid: #9BD9EE;
   --accent-soft: #102630;
-  --accent-2: #FBBF24;
+  --accent-2: #F0BC5E;
   --accent-2-mid: #FCD34D;
-  --accent-2-soft: #3B2506;
+  --accent-2-soft: #1F1709;
   --good: #34D399;
-  --bad: #FB7185;
+  --good-bg: #0B2219;
+  --warn-ink: #F0BC5E;
+  --warn-bg: #1F1709;
+  --warn-border: #F0BC5E;
+  --bad: #F0BC5E;
   --focus-ring: #72C7E3;
 }
 
 html[data-theme="light"] body.gb-body,
-body.gb-body[data-theme="vellum"] {
+html[data-theme="vellum"] body.gb-body,
+body.gb-body[data-theme="vellum"],
+html[data-theme="dark"] body.gb-body[data-theme="vellum"] {
   --paper: #F4F1E8;
   --band: #EAE5D7;
   --gb-surface: #FAF8F2;
   --gb-ink: #0D1014;
-  --ink2: #2B3138;
-  --mute: #4A525D;
-  --hair: #C6C0B0;
-  --hair-soft: #DFD9C9;
-  --gb-accent: #15485A;
+  --ink2: #242A31;
+  --mute: #434B56;
+  --hair: #BFB8A7;
+  --hair-soft: #DAD3C3;
+  --gb-accent: #134658;
   --accent-mid: #1B5266;
   --accent-soft: #DFEEF3;
   --accent-2: #78350F;
   --accent-2-mid: #92400E;
   --accent-2-soft: #FEF3C7;
   --good: #065F46;
-  --bad: #9F1239;
-  --focus-ring: #15485A;
+  --good-bg: #DCFCE7;
+  --warn-ink: #78350F;
+  --warn-bg: #FEF3C7;
+  --warn-border: #78350F;
+  --bad: #78350F;
+  --focus-ring: #134658;
 }
 
 .gb-shell *,
@@ -125,6 +135,10 @@ body.gb-body.ns-split-ready {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+
+.zs-licensing-band .zs-btn {
+  transition: transform 0.14s ease;
 }
 
 .gb-shell h1,
@@ -242,7 +256,7 @@ body.gb-body.ns-split-ready {
   justify-content: center;
   gap: 8px;
   text-decoration: none;
-  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: transform 0.08s ease;
 }
 
 .gb-shell .btn:hover,
@@ -917,34 +931,43 @@ body.gb-body.ns-split-ready {
 }
 
 .gb-shell .badge-verified {
+  background-color: var(--good-bg);
   border-color: var(--good);
   color: var(--good);
 }
 
 .gb-shell .badge-unverified {
-  border-color: var(--bad);
-  color: var(--bad);
-}
-
-.gb-shell .sr-only-input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  background-color: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
 }
 
 .gb-shell .file-btn {
+  position: relative;
   min-height: 44px;
   min-width: 44px;
+  overflow: hidden;
 }
 
+.gb-shell .file-btn:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.gb-shell .file-overlay-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gb-shell [hidden],
 .gb-shell .is-hidden {
-  display: none;
+  display: none !important;
 }
 
 /* Three-Face Switcher */
@@ -1017,24 +1040,28 @@ body.gb-body.ns-split-ready {
 
 /* Safety Alert Pills */
 .gb-shell .status-pill {
-  display: inline-block;
-  padding: 3px 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
   border: 1px solid var(--hair);
 }
 
 .gb-shell .status-nominal {
-  background-color: var(--accent-soft);
+  background-color: var(--good-bg);
   border-color: var(--good);
   color: var(--good);
 }
 
 .gb-shell .status-advisory {
-  background-color: var(--accent-2-soft);
-  border-color: var(--bad);
-  color: var(--bad);
+  background-color: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
 }
 
 /* Face 2: GEMZ VDI/AES Tiled Desk */
@@ -1155,8 +1182,17 @@ body.gb-body.ns-split-ready {
   word-break: break-word;
 }
 
+.gb-shell #gemzVdiSvg,
+.gb-shell svg.gemz-vdi-svg {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  height: auto;
+  aspect-ratio: 420 / 220;
+}
+
 .gb-shell .gemz-vdi-caption {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 0.78rem;
   color: var(--gemz-body-ink);
 }
@@ -1167,14 +1203,15 @@ body.gb-body.ns-split-ready {
   font-weight: 700;
   padding: 6px 10px;
   margin-bottom: 8px;
-  border: 1px solid var(--gemz-win-border);
-  background-color: #ECFDF5;
+  border: 1px solid #065F46;
+  background-color: #DCFCE7;
   color: #065F46;
 }
 
 .gb-shell .gemz-alert-pill.is-alert {
-  background-color: #FEF2F2;
-  color: #991B1B;
+  border-color: #78350F;
+  background-color: #FEF3C7;
+  color: #78350F;
 }
 
 .gb-shell .gemz-desk-frame[data-gemz-theme="viewmax_sm124"] .gemz-alert-pill,

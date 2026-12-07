@@ -355,6 +355,49 @@
     return attrs;
   }
 
+  function bindTablistKeyboard(container) {
+    if (!container || container.getAttribute("data-kb-bound") === "1") { return; }
+    container.setAttribute("data-kb-bound", "1");
+    container.addEventListener("keydown", function (ev) {
+      var key = ev.key;
+      if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "Home" && key !== "End") { return; }
+      var tabs = container.querySelectorAll('button[role="tab"]');
+      if (!tabs || tabs.length < 2) { return; }
+      var curIdx = -1;
+      for (var i = 0; i < tabs.length; i += 1) {
+        if (tabs[i] === document.activeElement || tabs[i].getAttribute("aria-selected") === "true") {
+          if (tabs[i] === document.activeElement) {
+            curIdx = i;
+            break;
+          }
+          if (curIdx === -1) { curIdx = i; }
+        }
+      }
+      if (curIdx === -1) { curIdx = 0; }
+      var nextIdx = curIdx;
+      if (key === "ArrowRight") {
+        nextIdx = (curIdx + 1) % tabs.length;
+      } else if (key === "ArrowLeft") {
+        nextIdx = (curIdx - 1 + tabs.length) % tabs.length;
+      } else if (key === "Home") {
+        nextIdx = 0;
+      } else if (key === "End") {
+        nextIdx = tabs.length - 1;
+      }
+      ev.preventDefault();
+      var targetBtn = tabs[nextIdx];
+      if (targetBtn) {
+        targetBtn.click();
+        var refreshed = container.querySelectorAll('button[role="tab"]');
+        if (refreshed && refreshed[nextIdx] && typeof refreshed[nextIdx].focus === "function") {
+          refreshed[nextIdx].focus();
+        } else if (typeof targetBtn.focus === "function") {
+          targetBtn.focus();
+        }
+      }
+    });
+  }
+
   function renderBench() {
     var samplesBox = document.getElementById("abBenchSamples");
     var tabsBox = document.getElementById("abBenchTabs");
@@ -417,6 +460,8 @@
     if (fenceEl) { fenceEl.textContent = activeSample.fence; }
     if (receiptEl) { receiptEl.textContent = activeSample.receipt; }
 
+    bindTablistKeyboard(samplesBox);
+    bindTablistKeyboard(tabsBox);
     outEl.textContent = activeSample.tabs[state.activeBenchStage] || activeSample.tabs.taint;
   }
 
@@ -466,6 +511,8 @@
       set("modeGate", active.abstention_gate);
       set("modeSummary", active.summary);
     }
+    bindTablistKeyboard(freeBox);
+    bindTablistKeyboard(byoBox);
   }
 
   function renderIsaMatrix() {
@@ -599,6 +646,8 @@
 
   function bindEvents() {
     // ISA Filter Pills
+    var isaBar = document.getElementById("isaFilterBar");
+    bindTablistKeyboard(isaBar);
     document.querySelectorAll("[data-isa-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.activeIsaFilter = btn.getAttribute("data-isa-filter");
@@ -645,11 +694,19 @@
     var capGrid = document.getElementById("abCapGrid");
     var capStatus = document.getElementById("abCapStatus");
     var capSearch = document.getElementById("abCapSearch");
+    var capReset = document.getElementById("abCapResetBtn");
     if (capTabs && capGrid) {
       var domains = catalog.capability_domains || [];
+      var defaultDomainKey = domains.length ? domains[0].key : "all";
       if (!state.activeCapDomain && domains.length) {
         state.activeCapDomain = domains[0].key;
       }
+
+      var formatSeq = function (num) {
+        if (num < 10) { return "#00" + num; }
+        if (num < 100) { return "#0" + num; }
+        return "#" + num;
+      };
 
       var drawCaps = function () {
         var q = capSearch ? (capSearch.value || "").trim().toLowerCase() : "";
@@ -657,11 +714,15 @@
         var totalAll = 0;
         domains.forEach(function (d) { totalAll += (d.items || []).length; });
 
+        if (capReset) {
+          capReset.hidden = !q && state.activeCapDomain === defaultDomainKey;
+        }
+
         var addTab = function (key, label, count) {
           var active = !q && state.activeCapDomain === key;
           var btn = el("button", {
             type: "button",
-            className: "ab-tab-btn" + (active ? " is-active" : ""),
+            className: "ab-tab-btn ab-filter-chip" + (active ? " is-active" : ""),
             role: "tab",
             "aria-selected": active ? "true" : "false"
           }, label + " (" + count + ")");
@@ -677,16 +738,20 @@
         domains.forEach(function (d) {
           addTab(d.key, d.title, (d.items || []).length);
         });
+        bindTablistKeyboard(capTabs);
 
         var matches = [];
+        var runningSeq = 0;
         domains.forEach(function (d) {
-          if (!q && state.activeCapDomain !== "all" && d.key !== state.activeCapDomain) { return; }
+          var domainMatches = !q && state.activeCapDomain !== "all" && d.key !== state.activeCapDomain;
           (d.items || []).forEach(function (it) {
+            runningSeq += 1;
+            if (domainMatches) { return; }
             if (q) {
               var hay = (d.title + " " + it.name + " " + it.desc + " " + (it.code || []).join(" ")).toLowerCase();
               if (hay.indexOf(q) === -1) { return; }
             }
-            matches.push({ domain: d.title, item: it });
+            matches.push({ domain: d.title, item: it, seq: runningSeq });
           });
         });
 
@@ -705,13 +770,18 @@
         var frag = document.createDocumentFragment();
         matches.forEach(function (entry) {
           var card = el("article", { className: "ab-cap-card" });
-          if (q || state.activeCapDomain === "all") {
-            card.appendChild(el("span", { className: "zs-kicker" }, entry.domain));
-          }
+          var headRow = el("div", { className: "ab-cap-head-row" });
+          headRow.appendChild(el("span", { className: "zs-kicker" }, entry.domain));
+          headRow.appendChild(el("span", { className: "ab-cap-seq" }, formatSeq(entry.seq)));
+          card.appendChild(headRow);
           card.appendChild(el("h3", null, entry.item.name));
           card.appendChild(el("p", null, entry.item.desc));
           if (entry.item.code && entry.item.code.length) {
-            card.appendChild(el("code", { className: "ab-code-path" }, entry.item.code.join(" · ")));
+            var codeWrap = el("div", { className: "ab-code-list" });
+            entry.item.code.forEach(function (cPath) {
+              codeWrap.appendChild(el("code", { className: "ab-code-path" }, cPath));
+            });
+            card.appendChild(codeWrap);
           }
           frag.appendChild(card);
         });
@@ -725,6 +795,14 @@
       if (capSearch && capSearch.getAttribute("data-bound") !== "1") {
         capSearch.setAttribute("data-bound", "1");
         capSearch.addEventListener("input", drawCaps);
+      }
+      if (capReset && capReset.getAttribute("data-bound") !== "1") {
+        capReset.setAttribute("data-bound", "1");
+        capReset.addEventListener("click", function () {
+          if (capSearch) { capSearch.value = ""; }
+          state.activeCapDomain = defaultDomainKey;
+          drawCaps();
+        });
       }
       drawCaps();
     }
@@ -786,6 +864,7 @@
           });
           docTabs.appendChild(btn);
         });
+        bindTablistKeyboard(docTabs);
 
         docReader.textContent = "";
         if (!activeGuide) { return; }
@@ -807,7 +886,12 @@
         });
 
         if (activeGuide.standards_rows && activeGuide.standards_rows.length) {
-          var wrap = el("div", { className: "ab-compare-wrap ab-std-table-wrap" });
+          var wrap = el("div", {
+            className: "ab-compare-wrap ab-std-table-wrap",
+            role: "region",
+            tabindex: "0",
+            "aria-label": "Standards compliance matrix"
+          });
           var tbl = el("table", { className: "ab-compare-table" });
           var thead = el("thead");
           var htr = el("tr");
@@ -1036,8 +1120,18 @@
 
     var osBtns = osWrap.querySelectorAll("button[data-setup-os]");
     var modeBtns = modeWrap.querySelectorAll("button[data-setup-mode]");
+    var osCards = document.querySelectorAll("[data-os-card]");
+    var osSelectBtns = document.querySelectorAll("button[data-select-os]");
+    var osSelectLabels = {
+      linux: "Select Linux",
+      windows: "Select Windows",
+      macos: "Select macOS"
+    };
     var activeOs = "linux";
     var activeMode = "gem";
+
+    bindTablistKeyboard(osWrap);
+    bindTablistKeyboard(modeWrap);
 
     function syncSetup() {
       var osGroup = SETUP_MATRIX[activeOs] || SETUP_MATRIX.linux;
@@ -1046,6 +1140,16 @@
         var onOs = osBtns[i].getAttribute("data-setup-os") === activeOs;
         osBtns[i].classList.toggle("is-active", onOs);
         osBtns[i].setAttribute("aria-selected", onOs ? "true" : "false");
+      }
+      for (var c = 0; c < osCards.length; c += 1) {
+        var cardOs = osCards[c].getAttribute("data-os-card") === activeOs;
+        osCards[c].classList.toggle("is-active", cardOs);
+      }
+      for (var s = 0; s < osSelectBtns.length; s += 1) {
+        var selKey = osSelectBtns[s].getAttribute("data-select-os") || "linux";
+        var isSelOs = selKey === activeOs;
+        osSelectBtns[s].setAttribute("aria-pressed", isSelOs ? "true" : "false");
+        osSelectBtns[s].textContent = isSelOs ? "Selected OS" : (osSelectLabels[selKey] || "Select OS");
       }
       for (var j = 0; j < modeBtns.length; j += 1) {
         var onMode = modeBtns[j].getAttribute("data-setup-mode") === activeMode;
@@ -1070,6 +1174,14 @@
           syncSetup();
         });
       })(osBtns[i]);
+    }
+    for (var k = 0; k < osSelectBtns.length; k += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activeOs = btn.getAttribute("data-select-os") || "linux";
+          syncSetup();
+        });
+      })(osSelectBtns[k]);
     }
     for (var j = 0; j < modeBtns.length; j += 1) {
       (function (btn) {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#09090B" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png" />
-  <link rel="stylesheet" href="../styles.css?v=zoe61" />
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe61" />
-  <link rel="stylesheet" href="../split-system.css?v=zoe61" />
-  <link rel="stylesheet" href="../blueprint/styles.css?v=zoe61" />
+  <link rel="stylesheet" href="../styles.css?v=zoe63" />
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63" />
+  <link rel="stylesheet" href="../split-system.css?v=zoe63" />
+  <link rel="stylesheet" href="../blueprint/styles.css?v=zoe63" />
 </head>
 <body class="zs-page-body bp-body" data-theme="nocturnal" data-aura="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -39,7 +39,7 @@
           </p>
         </div>
         <div class="zs-licensing-actions">
-          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Commercial Licensing -&gt; /buy/</a>
+          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
           <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../autonomy-lab/index.html">Back to Autonomy Lab</a>
         </div>
       </section>
@@ -54,54 +54,89 @@
         <figure class="mt-hero">
           <div class="fig-title">Five physical rehabilitation modalities converge into one bedside edge hub and removable cartridge</div>
           <div class="img-wrap">
-            <svg class="schematic-svg" viewBox="0 0 820 330" role="img" aria-label="Architectural schematic showing Arm Robot, Knee Exo, Ankle Exo, Powered Chair, and Walk+Carry streaming telemetry into the GAM-1 Hub and removable Autonomy Cartridge">
+            <svg class="schematic-svg" viewBox="0 0 840 392" role="img" aria-label="Architectural schematic showing Arm Robot, Knee Exo, Ankle Exo, Powered Chair, and Walk+Carry streaming telemetry into the GAM-1 Hub and removable Autonomy Cartridge">
               <!-- Left 5 Modality Cards -->
-              <rect class="sch-card" x="18" y="18" width="210" height="48" rx="6" />
-              <text class="sch-kicker" x="32" y="37">MODALITY 0</text>
-              <text class="sch-title" x="32" y="55">KneeExo_V5 (Gait Cycle)</text>
+              <rect class="sch-card" x="16" y="14" width="256" height="64" rx="8" />
+              <rect class="sch-rail" x="16" y="14" width="5" height="64" rx="2.5" />
+              <text class="sch-kicker" x="32" y="33">MODALITY 01</text>
+              <text class="sch-atom" x="258" y="33" text-anchor="end">1 CYCLE</text>
+              <text class="sch-title" x="32" y="53">KneeExo_V5 (Knee Gait)</text>
+              <text class="sch-sub" x="32" y="69">CAN torque &middot; bilateral symmetry</text>
+              <circle class="sch-port" cx="272" cy="46" r="4.5" />
 
-              <rect class="sch-card" x="18" y="78" width="210" height="48" rx="6" />
-              <text class="sch-kicker" x="32" y="97">MODALITY 1</text>
-              <text class="sch-title" x="32" y="115">AnkleExo_A2 (Clearance)</text>
+              <rect class="sch-card" x="16" y="88" width="256" height="64" rx="8" />
+              <rect class="sch-rail" x="16" y="88" width="5" height="64" rx="2.5" />
+              <text class="sch-kicker" x="32" y="107">MODALITY 02</text>
+              <text class="sch-atom" x="258" y="107" text-anchor="end">1 CYCLE</text>
+              <text class="sch-title" x="32" y="127">AnkleExo_A2 (Clearance)</text>
+              <text class="sch-sub" x="32" y="143">Swing toe clearance &middot; push-off</text>
+              <circle class="sch-port" cx="272" cy="120" r="4.5" />
 
-              <rect class="sch-card" x="18" y="138" width="210" height="48" rx="6" />
-              <text class="sch-kicker" x="32" y="157">MODALITY 2</text>
-              <text class="sch-title" x="32" y="175">ArmRobot_R1 (Upper Reach)</text>
+              <rect class="sch-card" x="16" y="162" width="256" height="64" rx="8" />
+              <rect class="sch-rail" x="16" y="162" width="5" height="64" rx="2.5" />
+              <text class="sch-kicker" x="32" y="181">MODALITY 03</text>
+              <text class="sch-atom" x="258" y="181" text-anchor="end">1 REACH</text>
+              <text class="sch-title" x="32" y="201">ArmRobot_R1 (Upper Reach)</text>
+              <text class="sch-sub" x="32" y="217">Target accuracy &middot; trunk control</text>
+              <circle class="sch-port" cx="272" cy="194" r="4.5" />
 
-              <rect class="sch-card" x="18" y="198" width="210" height="48" rx="6" />
-              <text class="sch-kicker" x="32" y="217">MODALITY 3</text>
-              <text class="sch-title" x="32" y="235">Powered Chair (Navigation)</text>
+              <rect class="sch-card" x="16" y="236" width="256" height="64" rx="8" />
+              <rect class="sch-rail" x="16" y="236" width="5" height="64" rx="2.5" />
+              <text class="sch-kicker" x="32" y="255">MODALITY 04</text>
+              <text class="sch-atom" x="258" y="255" text-anchor="end">1 ROUTE</text>
+              <text class="sch-title" x="32" y="275">Powered Chair (Navigation)</text>
+              <text class="sch-sub" x="32" y="291">Path smoothness &middot; safeguarding</text>
+              <circle class="sch-port" cx="272" cy="268" r="4.5" />
 
-              <rect class="sch-card" x="18" y="258" width="210" height="48" rx="6" />
-              <text class="sch-kicker-plum" x="32" y="277">MODALITY 4</text>
-              <text class="sch-title" x="32" y="295">Coupled Walk + Carry ADL</text>
+              <rect class="sch-card sch-card-accent" x="16" y="310" width="256" height="64" rx="8" />
+              <rect class="sch-rail-amber" x="16" y="310" width="5" height="64" rx="2.5" />
+              <text class="sch-kicker-plum" x="32" y="329">MODALITY 05</text>
+              <text class="sch-atom-amber" x="258" y="329" text-anchor="end">1 ADL</text>
+              <text class="sch-title" x="32" y="349">Coupled Walk + Carry ADL</text>
+              <text class="sch-sub" x="32" y="365">Multi-limb transfer &middot; pacing</text>
+              <circle class="sch-port-plum" cx="272" cy="342" r="4.5" />
 
-              <!-- Convergence Wires -->
-              <path class="sch-wire" d="M 228 42 C 280 42, 285 145, 342 152" />
-              <path class="sch-wire" d="M 228 102 C 276 102, 285 154, 342 158" />
-              <path class="sch-wire" d="M 228 162 L 342 162" />
-              <path class="sch-wire" d="M 228 222 C 276 222, 285 170, 342 168" />
-              <path class="sch-wire-plum" d="M 228 282 C 280 282, 285 178, 342 174" />
+              <!-- Convergence Wires & Directional Terminals -->
+              <path class="sch-wire" d="M 276 46 C 318 46, 322 154, 355 154" />
+              <polygon class="sch-arrow" points="362,154 353,149.5 353,158.5" />
+
+              <path class="sch-wire" d="M 276 120 C 314 120, 322 174, 355 174" />
+              <polygon class="sch-arrow" points="362,174 353,169.5 353,178.5" />
+
+              <path class="sch-wire" d="M 276 194 L 355 194" />
+              <polygon class="sch-arrow" points="362,194 353,189.5 353,198.5" />
+
+              <path class="sch-wire" d="M 276 268 C 314 268, 322 214, 355 214" />
+              <polygon class="sch-arrow" points="362,214 353,209.5 353,218.5" />
+
+              <path class="sch-wire-plum" d="M 276 342 C 318 342, 322 234, 355 234" />
+              <polygon class="sch-arrow-plum" points="362,234 353,229.5 353,238.5" />
 
               <!-- Center GAM-1 Hub -->
-              <rect class="sch-hub" x="342" y="88" width="224" height="154" rx="10" />
-              <text class="sch-kicker" x="360" y="114">EDGE COMPUTE HUB</text>
-              <text class="sch-title" x="360" y="138">GAM-1 / Zoe Box</text>
-              <text class="sch-sub" x="360" y="162">CAN / Serial / BLE Sync</text>
-              <text class="sch-sub" x="360" y="182">Deterministic Scoring Engine</text>
-              <text class="sch-sub" x="360" y="202">Acute Stability Safety Gate</text>
-              <text class="sch-kicker-plum" x="360" y="226">advisory_only=True</text>
+              <rect class="sch-hub" x="362" y="96" width="224" height="196" rx="10" />
+              <rect class="sch-hub-band" x="364" y="98" width="220" height="30" rx="8" />
+              <text class="sch-kicker" x="378" y="118">EDGE COMPUTE HUB</text>
+              <text class="sch-title" x="378" y="148">GAM-1 / Zoe Box</text>
+              <text class="sch-sub" x="378" y="172">CAN / Serial / BLE Bus Sync</text>
+              <text class="sch-sub" x="378" y="194">Deterministic Episode Engine</text>
+              <text class="sch-sub" x="378" y="216">Acute Stability Safety Gate</text>
+              <text class="sch-sub" x="378" y="238">Zero Cloud / Air-Gapped Log</text>
+              <rect class="sch-pill-bg" x="376" y="252" width="166" height="24" rx="5" />
+              <text class="sch-kicker-plum" x="386" y="268">advisory_only=True</text>
+              <circle class="sch-port-plum" cx="586" cy="194" r="4.5" />
 
               <!-- Bridge Wire to Cartridge -->
-              <path class="sch-wire-plum" d="M 566 165 L 614 165" />
+              <path class="sch-wire-plum" d="M 590 194 L 629 194" />
+              <polygon class="sch-arrow-plum" points="636,194 627,189.5 627,198.5" />
 
               <!-- Right Autonomy Cartridge -->
-              <rect class="sch-cart" x="614" y="96" width="188" height="138" rx="10" />
-              <text class="sch-kicker-plum" x="632" y="122">REMOVABLE MEDIA</text>
-              <text class="sch-title" x="632" y="146">Autonomy Cartridge</text>
-              <text class="sch-sub" x="632" y="170">Flat .P &amp; .PBIN Arrays</text>
-              <text class="sch-sub" x="632" y="190">Compact 8-Bit .P8 Logs</text>
-              <text class="sch-sub" x="632" y="210">Offline JSON Manifests</text>
+              <rect class="sch-cart" x="636" y="108" width="188" height="172" rx="10" />
+              <text class="sch-kicker-plum" x="652" y="134">REMOVABLE MEDIA</text>
+              <text class="sch-title" x="652" y="158">Autonomy Cartridge</text>
+              <text class="sch-sub" x="652" y="184">Flat .P &amp; .PBIN Arrays</text>
+              <text class="sch-sub" x="652" y="206">Compact 8-Bit .P8 Logs</text>
+              <text class="sch-sub" x="652" y="228">Offline JSON Manifests</text>
+              <text class="sch-kicker" x="652" y="256">40-Yr Archival Schema</text>
             </svg>
           </div>
           <figcaption>
@@ -161,7 +196,7 @@
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table class="bp-spec-table">
             <thead>
               <tr>
                 <th class="th-w-19">Domain &amp; Event Atom</th>
@@ -173,33 +208,33 @@
             <tbody>
               <tr>
                 <td>Knee Exoskeleton<br><span class="num">knee_gait &middot; 1 cycle</span></td>
-                <td>Speed vs. target (<span class="num">m/s</span>), paretic/non-paretic step lengths, peak knee moment, HR/EMG/RPE effort proxy, phase timing error, comfort, pain, stability</td>
-                <td>Speed performance, step symmetry, joint-load safety, effort band, assist timing, comfort-pain</td>
-                <td>Early prioritizes load protection, symmetry, and comfort; late elevates speed and active effort share</td>
+                <td data-label="Measured Sensor &amp; Clinical Inputs">Speed vs. target (<span class="num">m/s</span>), paretic/non-paretic step lengths, peak knee moment, HR/EMG/RPE effort proxy, phase timing error, comfort, pain, stability</td>
+                <td data-label="Normalized Sub-Scores">Speed performance, step symmetry, joint-load safety, effort band, assist timing, comfort-pain</td>
+                <td data-label="Early vs. Late Lens Shift">Early prioritizes load protection, symmetry, and comfort; late elevates speed and active effort share</td>
               </tr>
               <tr>
                 <td>Ankle Exoskeleton<br><span class="num">ankle_gait &middot; 1 cycle</span></td>
-                <td>Minimum toe clearance (<span class="num">mtc_cm</span>), bilateral step lengths, peak ankle moment, effort proxy, dorsi/plantar phase errors, comfort, pain</td>
-                <td>Toe-drag safety, push-off quality, symmetry, ankle load safety, effort band, timing, comfort-pain</td>
-                <td>Early guards swing clearance and ankle load; late emphasizes propulsive push-off and user effort</td>
+                <td data-label="Measured Sensor &amp; Clinical Inputs">Minimum toe clearance (<span class="num">mtc_cm</span>), bilateral step lengths, peak ankle moment, effort proxy, dorsi/plantar phase errors, comfort, pain</td>
+                <td data-label="Normalized Sub-Scores">Toe-drag safety, push-off quality, symmetry, ankle load safety, effort band, timing, comfort-pain</td>
+                <td data-label="Early vs. Late Lens Shift">Early guards swing clearance and ankle load; late emphasizes propulsive push-off and user effort</td>
               </tr>
               <tr>
                 <td>Upper-Limb Robot<br><span class="num">arm_reach &middot; 1 reach</span></td>
-                <td>Task success, endpoint error (<span class="num">cm</span>), duration, jerk/arc smoothness, user force share, trunk compensation, max assist torque, comfort, pain, fatigue</td>
-                <td>Target success/accuracy, smoothness, effort balance, compensation control, torque safety, comfort-pain</td>
-                <td>Early penalizes trunk compensation and pain at moderate force share; late rewards smoothness and active patient share</td>
+                <td data-label="Measured Sensor &amp; Clinical Inputs">Task success, endpoint error (<span class="num">cm</span>), duration, jerk/arc smoothness, user force share, trunk compensation, max assist torque, comfort, pain, fatigue</td>
+                <td data-label="Normalized Sub-Scores">Target success/accuracy, smoothness, effort balance, compensation control, torque safety, comfort-pain</td>
+                <td data-label="Early vs. Late Lens Shift">Early penalizes trunk compensation and pain at moderate force share; late rewards smoothness and active patient share</td>
               </tr>
               <tr>
                 <td>Multi-Joint Task<br><span class="num">walk_carry &middot; 1 ADL</span></td>
-                <td>Coupled segment quality across walk-carry-place, task completion, duration (<span class="num">s</span>), comfort, fatigue, major instability</td>
-                <td>Coupled multi-limb segment quality, task completion &amp; pacing efficiency, task comfort-fatigue</td>
-                <td>Requires balanced quality across participating limbs without bottlenecking or instability during transfers</td>
+                <td data-label="Measured Sensor &amp; Clinical Inputs">Coupled segment quality across walk-carry-place, task completion, duration (<span class="num">s</span>), comfort, fatigue, major instability</td>
+                <td data-label="Normalized Sub-Scores">Coupled multi-limb segment quality, task completion &amp; pacing efficiency, task comfort-fatigue</td>
+                <td data-label="Early vs. Late Lens Shift">Requires balanced quality across participating limbs without bottlenecking or instability during transfers</td>
               </tr>
               <tr>
                 <td>Powered Wheelchair<br><span class="num">wc_drive &middot; 1 route</span></td>
-                <td>Distance (<span class="num">m</span>), duration, stop &amp; jerk counts, collisions, near-collisions, therapist/auto avoidance interventions, path deviation, anxiety, fatigue</td>
-                <td>Route efficiency, collision/intervention safety, motion smoothness, autonomy balance, comfort-anxiety state</td>
-                <td>Early rewards zero-collision smoothness with shared safeguarding; late rewards independent navigation</td>
+                <td data-label="Measured Sensor &amp; Clinical Inputs">Distance (<span class="num">m</span>), duration, stop &amp; jerk counts, collisions, near-collisions, therapist/auto avoidance interventions, path deviation, anxiety, fatigue</td>
+                <td data-label="Normalized Sub-Scores">Route efficiency, collision/intervention safety, motion smoothness, autonomy balance, comfort-anxiety state</td>
+                <td data-label="Early vs. Late Lens Shift">Early rewards zero-collision smoothness with shared safeguarding; late rewards independent navigation</td>
               </tr>
             </tbody>
           </table>
@@ -415,17 +450,24 @@
             <svg class="schematic-svg" viewBox="0 0 820 260" role="img" aria-label="Systems schematic of Sensor Streams entering GAM-1 Edge SBC, writing flat text and binary files to an Autonomy Cartridge read by an Offline Static Workbench and a Retro CLI Console">
               <!-- Col 1: Sensor Buses -->
               <rect class="sch-card" x="18" y="34" width="166" height="80" rx="8" />
-              <text class="sch-kicker" x="32" y="58">BUS A</text>
-              <text class="sch-title" x="32" y="80">Wired CAN Bus</text>
-              <text class="sch-sub" x="32" y="99">Joint angles &amp; torque</text>
+              <rect class="sch-rail" x="18" y="34" width="5" height="80" rx="2.5" />
+              <text class="sch-kicker" x="34" y="58">BUS A</text>
+              <text class="sch-title" x="34" y="80">Wired CAN Bus</text>
+              <text class="sch-sub" x="34" y="99">Joint angles &amp; torque</text>
+              <circle class="sch-port" cx="184" cy="74" r="4" />
 
               <rect class="sch-card" x="18" y="142" width="166" height="80" rx="8" />
-              <text class="sch-kicker" x="32" y="166">BUS B</text>
-              <text class="sch-title" x="32" y="188">Wireless IMU / HR</text>
-              <text class="sch-sub" x="32" y="207">BLE gait &amp; effort</text>
+              <rect class="sch-rail" x="18" y="142" width="5" height="80" rx="2.5" />
+              <text class="sch-kicker" x="34" y="166">BUS B</text>
+              <text class="sch-title" x="34" y="188">Wireless IMU / HR</text>
+              <text class="sch-sub" x="34" y="207">BLE gait &amp; effort</text>
+              <circle class="sch-port" cx="184" cy="182" r="4" />
 
-              <path class="sch-wire" d="M 184 74 L 238 112" />
-              <path class="sch-wire" d="M 184 182 L 238 144" />
+              <path class="sch-wire" d="M 188 74 L 231 108" />
+              <polygon class="sch-arrow" points="238,113 228,111 233,104" />
+
+              <path class="sch-wire" d="M 188 182 L 231 148" />
+              <polygon class="sch-arrow" points="238,143 233,152 228,145" />
 
               <!-- Col 2: GAM-1 Edge SBC -->
               <rect class="sch-hub" x="238" y="56" width="176" height="146" rx="10" />
@@ -435,8 +477,10 @@
               <text class="sch-sub" x="254" y="150">Zero Dynamic Heap</text>
               <text class="sch-sub" x="254" y="170">Air-Gapped Storage</text>
               <text class="sch-kicker-plum" x="254" y="190">Offline Verified</text>
+              <circle class="sch-port-plum" cx="414" cy="129" r="4" />
 
-              <path class="sch-wire-plum" d="M 414 129 L 460 129" />
+              <path class="sch-wire-plum" d="M 418 129 L 453 129" />
+              <polygon class="sch-arrow-plum" points="460,129 451,124.5 451,133.5" />
 
               <!-- Col 3: Autonomy Cartridge -->
               <rect class="sch-cart" x="460" y="56" width="160" height="146" rx="10" />
@@ -446,17 +490,24 @@
               <text class="sch-sub" x="476" y="150">.PBIN Float Arrays</text>
               <text class="sch-sub" x="476" y="170">.P8 8-Bit Packets</text>
               <text class="sch-sub" x="476" y="190">SUMMARY.txt / JSON</text>
+              <circle class="sch-port" cx="620" cy="105" r="4" />
+              <circle class="sch-port-plum" cx="620" cy="155" r="4" />
 
-              <path class="sch-wire" d="M 620 105 L 664 78" />
-              <path class="sch-wire-plum" d="M 620 155 L 664 182" />
+              <path class="sch-wire" d="M 624 105 L 657 82" />
+              <polygon class="sch-arrow" points="664,78 658,87 653,80" />
+
+              <path class="sch-wire-plum" d="M 624 155 L 657 178" />
+              <polygon class="sch-arrow-plum" points="664,182 653,180 658,173" />
 
               <!-- Col 4: Local Viewers -->
               <rect class="sch-card" x="664" y="34" width="138" height="80" rx="8" />
+              <rect class="sch-rail" x="664" y="34" width="5" height="80" rx="2.5" />
               <text class="sch-kicker" x="678" y="58">MODERN UI</text>
               <text class="sch-title" x="678" y="80">Zoe Studio</text>
               <text class="sch-sub" x="678" y="99">Offline file:// UI</text>
 
-              <rect class="sch-card" x="664" y="142" width="138" height="80" rx="8" />
+              <rect class="sch-card sch-card-accent" x="664" y="142" width="138" height="80" rx="8" />
+              <rect class="sch-rail-amber" x="664" y="142" width="5" height="80" rx="2.5" />
               <text class="sch-kicker-plum" x="678" y="166">RETRO CLI</text>
               <text class="sch-title" x="678" y="188">Zoe 64 / GEM</text>
               <text class="sch-sub" x="678" y="207">40-col PETSCII / TTY</text>
@@ -668,7 +719,7 @@
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table class="bp-spec-table">
             <thead>
               <tr>
                 <th class="th-w-20">Monitoring Horizon</th>
@@ -680,33 +731,33 @@
             <tbody>
               <tr>
                 <td>Live safety window<br><span class="num">Rolling buffer</span></td>
-                <td>Rolling Acceptable coverage drops below safety floor or multiple instability flags occur</td>
-                <td><span class="plum-strong">Pause block immediately:</span> inspect pain, dizziness, orthosis fit, and resume at slower speed or higher assist</td>
-                <td>Advisory alert only; therapist commands device</td>
+                <td data-label="Trigger Condition">Rolling Acceptable coverage drops below safety floor or multiple instability flags occur</td>
+                <td data-label="Advisory Therapist Prompt"><span class="plum-strong">Pause block immediately:</span> inspect pain, dizziness, orthosis fit, and resume at slower speed or higher assist</td>
+                <td data-label="Control Boundary">Advisory alert only; therapist commands device</td>
               </tr>
               <tr>
                 <td>Live late-phase push<br><span class="num">Rolling buffer</span></td>
-                <td>Rolling Good and High Mastery coverage stay consistently high with zero instabilities</td>
-                <td><span class="accent-strong">Optional block challenge:</span> trial modest assist reduction or slight speed increment on next block</td>
-                <td>Advisory prompt at block boundary</td>
+                <td data-label="Trigger Condition">Rolling Good and High Mastery coverage stay consistently high with zero instabilities</td>
+                <td data-label="Advisory Therapist Prompt"><span class="accent-strong">Optional block challenge:</span> trial modest assist reduction or slight speed increment on next block</td>
+                <td data-label="Control Boundary">Advisory prompt at block boundary</td>
               </tr>
               <tr>
                 <td>Early session stagnation<br><span class="num">Multi-session</span></td>
-                <td>Session Good coverage remains low and flat across consecutive early sessions</td>
-                <td>Increase trajectory/torque support or lower target speed to prioritize fewer, cleaner repetitions</td>
-                <td>Session report recommendation</td>
+                <td data-label="Trigger Condition">Session Good coverage remains low and flat across consecutive early sessions</td>
+                <td data-label="Advisory Therapist Prompt">Increase trajectory/torque support or lower target speed to prioritize fewer, cleaner repetitions</td>
+                <td data-label="Control Boundary">Session report recommendation</td>
               </tr>
               <tr>
                 <td>Phase lens graduation<br><span class="num">Multi-session</span></td>
-                <td>Early-phase Good and High Mastery tiers stay high and stable with low pain</td>
-                <td><span class="accent-strong">Shift evaluation lens:</span> graduate limb module from Early-Phase safety focus to Late-Phase mastery focus</td>
-                <td>Scoring &amp; report configuration update</td>
+                <td data-label="Trigger Condition">Early-phase Good and High Mastery tiers stay high and stable with low pain</td>
+                <td data-label="Advisory Therapist Prompt"><span class="accent-strong">Shift evaluation lens:</span> graduate limb module from Early-Phase safety focus to Late-Phase mastery focus</td>
+                <td data-label="Control Boundary">Scoring &amp; report configuration update</td>
               </tr>
               <tr>
                 <td>Functional ADL mastery<br><span class="num">Multi-session</span></td>
-                <td>Coupled walk-carry-place Good tier remains high and stable across blocks</td>
-                <td>Introduce higher shelves, longer carries, doorway turns, or cognitive dual-task variants</td>
-                <td>Therapist care-plan progression</td>
+                <td data-label="Trigger Condition">Coupled walk-carry-place Good tier remains high and stable across blocks</td>
+                <td data-label="Advisory Therapist Prompt">Introduce higher shelves, longer carries, doorway turns, or cognitive dual-task variants</td>
+                <td data-label="Control Boundary">Therapist care-plan progression</td>
               </tr>
             </tbody>
           </table>
@@ -826,10 +877,10 @@
     </div>
   </footer>
 
-  <script src="../chrome.js?v=zoe61" defer></script>
-  <script src="../split-system.js?v=zoe61" defer></script>
-  <script src="../blueprint/voice_engine.js?v=zoe61" defer></script>
-  <script src="../blueprint/presets.js?v=zoe61" defer></script>
-  <script src="../blueprint/app.js?v=zoe61" defer></script>
+  <script src="../chrome.js?v=zoe63" defer></script>
+  <script src="../split-system.js?v=zoe63" defer></script>
+  <script src="../blueprint/voice_engine.js?v=zoe63" defer></script>
+  <script src="../blueprint/presets.js?v=zoe63" defer></script>
+  <script src="../blueprint/app.js?v=zoe63" defer></script>
 </body>
 </html>

@@ -55,12 +55,12 @@
      1. ARCHITECTURAL COORDINATE RETICLE CANVAS (#zoeStarCanvas)
      ======================================================================== */
   var AURA_RETICLE_RGB = {
-    ruby:   { dark: "251, 113, 133", light: "190, 18, 60" },
-    aqua:   { dark: "45, 212, 191",  light: "15, 118, 110" },
-    gold:   { dark: "251, 191, 36",  light: "180, 83, 9" },
-    mint:   { dark: "52, 211, 153",  light: "4, 120, 87" },
-    orchid: { dark: "192, 132, 252", light: "126, 34, 206" },
-    rose:   { dark: "253, 164, 175", light: "159, 18, 57" }
+    aqua:   { dark: "114, 199, 227", deepDark: "46, 110, 134",  light: "21, 72, 90",   deepLight: "27, 82, 102" },
+    ruby:   { dark: "251, 113, 133", deepDark: "190, 18, 60",   light: "159, 18, 57",  deepLight: "136, 19, 55" },
+    gold:   { dark: "240, 188, 94",  deepDark: "217, 155, 38",  light: "120, 53, 15",  deepLight: "146, 64, 14" },
+    mint:   { dark: "52, 211, 153",  deepDark: "16, 185, 129",  light: "6, 95, 70",    deepLight: "4, 120, 87" },
+    orchid: { dark: "192, 132, 252", deepDark: "147, 51, 234",  light: "107, 33, 168", deepLight: "88, 28, 135" },
+    rose:   { dark: "253, 164, 175", deepDark: "225, 29, 72",   light: "159, 18, 57",  deepLight: "136, 19, 55" }
   };
 
   function getAttrFromRoot(name, fallback) {
@@ -79,18 +79,89 @@
       return;
     }
 
-    function drawReticleCorner(cx, cy, sx, sy, arm, crossLen, strokeCol) {
+    function drawReticleCorner(cx, cy, sx, sy, arm, crossLen, strokeCol, innerCol) {
       ctx.strokeStyle = strokeCol;
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = 1.35;
       ctx.beginPath();
       ctx.moveTo(cx, cy + sy * arm);
       ctx.lineTo(cx, cy);
       ctx.lineTo(cx + sx * arm, cy);
+      ctx.stroke();
+
+      ctx.strokeStyle = innerCol;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
       ctx.moveTo(cx + sx * 10 - crossLen, cy + sy * 10);
       ctx.lineTo(cx + sx * 10 + crossLen, cy + sy * 10);
       ctx.moveTo(cx + sx * 10, cy + sy * 10 - crossLen);
       ctx.lineTo(cx + sx * 10, cy + sy * 10 + crossLen);
       ctx.stroke();
+    }
+
+    function drawHoneycombDatum(cx, cy, radius, primaryRgb, deepRgb, saffronRgb, boneRgb, isVellum) {
+      var ringAlpha = isVellum ? "0.24" : "0.28";
+      var innerAlpha = isVellum ? "0.18" : "0.22";
+      var hexAlpha = isVellum ? "0.26" : "0.32";
+      var axisAlpha = isVellum ? "0.16" : "0.18";
+
+      // Outer calibrated Mineral Teal coordinate circle
+      ctx.strokeStyle = "rgba(" + primaryRgb + ", " + ringAlpha + ")";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Inner Deep Mineral Teal vernier ring
+      ctx.strokeStyle = "rgba(" + deepRgb + ", " + innerAlpha + ")";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.round(radius * 0.62), 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Archival Bone orthogonal datum crosshairs
+      ctx.strokeStyle = "rgba(" + boneRgb + ", " + axisAlpha + ")";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - radius - 14, cy);
+      ctx.lineTo(cx + radius + 14, cy);
+      ctx.moveTo(cx, cy - radius - 14);
+      ctx.lineTo(cx, cy + radius + 14);
+      ctx.stroke();
+
+      // Flat-topped hexagonal Sovereign Saffron ring + 6 vertex nodes
+      var hexR = radius * 0.82;
+      var verts = [];
+      for (var i = 0; i < 6; i += 1) {
+        var ang = (i * Math.PI) / 3;
+        verts.push({
+          x: cx + Math.cos(ang) * hexR,
+          y: cy + Math.sin(ang) * hexR
+        });
+      }
+
+      ctx.strokeStyle = "rgba(" + saffronRgb + ", " + hexAlpha + ")";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(verts[0].x, verts[0].y);
+      for (var j = 1; j < verts.length; j += 1) {
+        ctx.lineTo(verts[j].x, verts[j].y);
+      }
+      ctx.lineTo(verts[0].x, verts[0].y);
+      ctx.stroke();
+
+      for (var k = 0; k < verts.length; k += 1) {
+        var nodeRgb = (k % 3 === 0) ? primaryRgb : ((k % 3 === 1) ? saffronRgb : boneRgb);
+        ctx.fillStyle = "rgba(" + nodeRgb + ", " + (isVellum ? "0.42" : "0.48") + ")";
+        ctx.beginPath();
+        ctx.arc(verts[k].x, verts[k].y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Center (0, 0) axial origin beacon
+      ctx.fillStyle = "rgba(" + saffronRgb + ", " + (isVellum ? "0.46" : "0.54") + ")";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 2.8, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     function drawGrid() {
@@ -104,29 +175,43 @@
       ctx.clearRect(0, 0, w, h);
 
       var isVellum = getAttrFromRoot("data-theme", "nocturnal") === "vellum";
-      var auraKey = getAttrFromRoot("data-aura", "ruby");
+      var auraKey = getAttrFromRoot("data-aura", "aqua");
       var auraEntry = Object.prototype.hasOwnProperty.call(AURA_RETICLE_RGB, auraKey)
         ? AURA_RETICLE_RGB[auraKey]
-        : AURA_RETICLE_RGB.ruby;
+        : AURA_RETICLE_RGB.aqua;
       var accentRgb = isVellum ? auraEntry.light : auraEntry.dark;
+      var deepRgb = isVellum ? auraEntry.deepLight : auraEntry.deepDark;
+      var saffronRgb = isVellum ? "146, 64, 14" : "240, 188, 94";
+      var boneRgb = isVellum ? "13, 16, 20" : "236, 232, 220";
+      var mutedBoneRgb = isVellum ? "74, 82, 93" : "158, 153, 139";
+
+      // Subtle top horizonwash band (Archival Bone / Mineral Teal)
+      ctx.fillStyle = "rgba(" + deepRgb + ", " + (isVellum ? "0.035" : "0.055") + ")";
+      ctx.fillRect(0, 0, w, Math.min(96, Math.round(h * 0.22)));
 
       var step = 36;
-      var baseDotStyle = isVellum ? "rgba(9, 9, 11, 0.08)" : "rgba(255, 255, 255, 0.08)";
-      var accentDotStyle = "rgba(" + accentRgb + ", " + (isVellum ? "0.22" : "0.26") + ")";
+      var baseDotStyle = "rgba(" + boneRgb + ", " + (isVellum ? "0.10" : "0.10") + ")";
+      var midDotStyle = "rgba(" + mutedBoneRgb + ", " + (isVellum ? "0.15" : "0.16") + ")";
+      var accentDotStyle = "rgba(" + accentRgb + ", " + (isVellum ? "0.28" : "0.34") + ")";
+      var saffronDotStyle = "rgba(" + saffronRgb + ", " + (isVellum ? "0.30" : "0.36") + ")";
       var colIdx = 0;
       for (var x = step; x < w; x += step) {
         colIdx += 1;
         var rowIdx = 0;
         for (var y = step; y < h; y += step) {
           rowIdx += 1;
-          var fade = Math.max(0, 1 - (y / (h * 0.92)));
+          var fade = Math.max(0, 1 - (y / (h * 0.94)));
           if (fade <= 0.05) {
             continue;
           }
-          var isKeyNode = (colIdx % 4 === 0) && (rowIdx % 4 === 0);
+          var isSaffronAnchor = (colIdx % 6 === 0) && (rowIdx % 4 === 0);
+          var isKeyNode = (colIdx % 3 === 0) && (rowIdx % 3 === 0);
+          var isMidNode = ((colIdx + rowIdx) % 2 === 0);
           ctx.globalAlpha = fade;
-          ctx.fillStyle = isKeyNode ? accentDotStyle : baseDotStyle;
-          var dotSize = isKeyNode ? 1.8 : 1.25;
+          ctx.fillStyle = isSaffronAnchor
+            ? saffronDotStyle
+            : (isKeyNode ? accentDotStyle : (isMidNode ? midDotStyle : baseDotStyle));
+          var dotSize = isSaffronAnchor ? 2.2 : (isKeyNode ? 1.9 : 1.3);
           ctx.fillRect(x, y, dotSize, dotSize);
         }
       }
@@ -135,32 +220,49 @@
       var pad = w < 520 ? 14 : 24;
       var arm = w < 520 ? 16 : 24;
       var crossLen = 4;
-      var reticleStroke = "rgba(" + accentRgb + ", " + (isVellum ? "0.34" : "0.42") + ")";
-      var tickStroke = "rgba(" + accentRgb + ", " + (isVellum ? "0.24" : "0.28") + ")";
+      var reticleStroke = "rgba(" + accentRgb + ", " + (isVellum ? "0.40" : "0.48") + ")";
+      var reticleInner = "rgba(" + saffronRgb + ", " + (isVellum ? "0.34" : "0.42") + ")";
+      var tickStroke = "rgba(" + accentRgb + ", " + (isVellum ? "0.26" : "0.30") + ")";
+      var majorTickStroke = "rgba(" + saffronRgb + ", " + (isVellum ? "0.32" : "0.38") + ")";
 
-      drawReticleCorner(pad, pad, 1, 1, arm, crossLen, reticleStroke);
-      drawReticleCorner(w - pad, pad, -1, 1, arm, crossLen, reticleStroke);
-      drawReticleCorner(pad, h - pad, 1, -1, arm, crossLen, reticleStroke);
-      drawReticleCorner(w - pad, h - pad, -1, -1, arm, crossLen, reticleStroke);
+      drawReticleCorner(pad, pad, 1, 1, arm, crossLen, reticleStroke, reticleInner);
+      drawReticleCorner(w - pad, pad, -1, 1, arm, crossLen, reticleStroke, reticleInner);
+      drawReticleCorner(pad, h - pad, 1, -1, arm, crossLen, reticleStroke, reticleInner);
+      drawReticleCorner(w - pad, h - pad, -1, -1, arm, crossLen, reticleStroke, reticleInner);
 
-      ctx.strokeStyle = tickStroke;
-      ctx.lineWidth = 1;
-      var tickStep = 72;
+      var datumRadius = Math.max(44, Math.min(92, Math.round(Math.min(w, h) * 0.17)));
+      drawHoneycombDatum(
+        Math.round(w * 0.5),
+        Math.round(Math.min(h * 0.45, Math.max(pad + datumRadius + 16, 180))),
+        datumRadius,
+        accentRgb,
+        deepRgb,
+        saffronRgb,
+        boneRgb,
+        isVellum
+      );
+
+      var tickStep = 60;
       var spanStart = pad + arm + 18;
       var spanEnd = w - pad - arm - 18;
-      ctx.beginPath();
+      var tickIdx = 0;
       for (var tx = spanStart; tx <= spanEnd; tx += tickStep) {
-        var tickH = (Math.round((tx - spanStart) / tickStep) % 2 === 0) ? 6 : 3.5;
+        var isMajor = (tickIdx % 3 === 0);
+        var tickH = isMajor ? 7 : ((tickIdx % 2 === 0) ? 5 : 3.5);
+        ctx.strokeStyle = isMajor ? majorTickStroke : tickStroke;
+        ctx.lineWidth = isMajor ? 1.2 : 1;
+        ctx.beginPath();
         ctx.moveTo(tx, pad);
         ctx.lineTo(tx, pad + tickH);
         ctx.moveTo(tx, h - pad);
         ctx.lineTo(tx, h - pad - tickH);
+        ctx.stroke();
+        tickIdx += 1;
       }
-      ctx.stroke();
 
       if (!REDUCED_MOTION) {
-        ctx.fillStyle = "rgba(" + accentRgb + ", " + (isVellum ? "0.40" : "0.46") + ")";
-        ctx.fillRect(Math.round(w * 0.5) - 1, pad - 1, 2, 2);
+        ctx.fillStyle = "rgba(" + accentRgb + ", " + (isVellum ? "0.48" : "0.56") + ")";
+        ctx.fillRect(Math.round(w * 0.5) - 1, pad - 1, 3, 3);
       }
     }
 
@@ -649,19 +751,19 @@
     while (svgEl.firstChild) {
       svgEl.removeChild(svgEl.firstChild);
     }
-    svgEl.appendChild(svgNode("rect", { x: 0, y: 0, width: 540, height: 206, rx: 4, fill: "#08060B" }));
+    svgEl.appendChild(svgNode("rect", { x: 0, y: 0, width: 540, height: 206, rx: 4, fill: "#06090D" }));
     svgEl.appendChild(svgNode("text", {
-      x: 14, y: 20, fill: "#FB7185", "font-family": "monospace", "font-size": "10.5", "font-weight": "700"
+      x: 14, y: 20, fill: "#72C7E3", "font-family": "monospace", "font-size": "10.5", "font-weight": "700"
     }, cfg.header));
     svgEl.appendChild(svgNode("text", {
-      x: 14, y: 35, fill: "#9CA3AF", "font-family": "monospace", "font-size": "9.5"
+      x: 14, y: 35, fill: "#C5C0B2", "font-family": "monospace", "font-size": "9.5"
     }, cfg.boilerplate));
 
     var edges = [
-      { x1: 146, y1: 76, x2: 172, y2: 76, stroke: "#2DD4BF", dash: "" },
-      { x1: 318, y1: 68, x2: 366, y2: 56, stroke: "#FB7185", dash: "" },
-      { x1: 318, y1: 86, x2: 366, y2: 112, stroke: "#6B7280", dash: "4 3" },
-      { x1: 446, y1: 76, x2: 446, y2: 144, stroke: "#FB7185", dash: "" }
+      { x1: 146, y1: 76, x2: 172, y2: 76, stroke: "#72C7E3", dash: "" },
+      { x1: 318, y1: 68, x2: 366, y2: 56, stroke: "#F0BC5E", dash: "" },
+      { x1: 318, y1: 86, x2: 366, y2: 112, stroke: "#9E998B", dash: "4 3" },
+      { x1: 446, y1: 76, x2: 446, y2: 144, stroke: "#72C7E3", dash: "" }
     ];
     edges.forEach(function (e) {
       var lineAttrs = { x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2, stroke: e.stroke, "stroke-width": "2" };
@@ -670,28 +772,28 @@
     });
 
     svgEl.appendChild(svgNode("line", {
-      x1: 342, y1: 42, x2: 342, y2: 92, stroke: "#FBBF24", "stroke-width": "2", "stroke-dasharray": "3 3"
+      x1: 342, y1: 42, x2: 342, y2: 92, stroke: "#F0BC5E", "stroke-width": "2", "stroke-dasharray": "3 3"
     }));
     svgEl.appendChild(svgNode("rect", {
-      x: 14, y: 174, width: 512, height: 22, rx: 3, fill: "#1A0E17", stroke: "#E11D48", "stroke-width": "1"
+      x: 14, y: 174, width: 512, height: 22, rx: 3, fill: "#0B131B", stroke: "#2E6E86", "stroke-width": "1"
     }));
     svgEl.appendChild(svgNode("text", {
-      x: 270, y: 189, "text-anchor": "middle", fill: "#FDE68A", "font-family": "monospace", "font-size": "10", "font-weight": "700"
+      x: 270, y: 189, "text-anchor": "middle", fill: "#F0BC5E", "font-family": "monospace", "font-size": "10", "font-weight": "700"
     }, cfg.cutLabel));
 
     var boxes = [
-      { x: 14, y: 56, w: 132, h: 38, stroke: "#2DD4BF", fill: "#0D191B", label: cfg.entry },
-      { x: 172, y: 56, w: 146, h: 38, stroke: "#FBBF24", fill: "#1B160D", label: cfg.guard },
-      { x: 366, y: 38, w: 160, h: 36, stroke: "#FB7185", fill: "#230D16", label: cfg.branchA },
-      { x: 366, y: 96, w: 160, h: 34, stroke: "#4B5563", fill: "#12131A", label: cfg.branchB },
-      { x: 172, y: 130, w: 354, h: 34, stroke: "#E11D48", fill: "#290B15", label: cfg.sink }
+      { x: 14, y: 56, w: 132, h: 38, stroke: "#72C7E3", fill: "#0A141C", label: cfg.entry },
+      { x: 172, y: 56, w: 146, h: 38, stroke: "#D99B26", fill: "#171208", label: cfg.guard },
+      { x: 366, y: 38, w: 160, h: 36, stroke: "#F0BC5E", fill: "#191308", label: cfg.branchA },
+      { x: 366, y: 96, w: 160, h: 34, stroke: "#4A525D", fill: "#0F141B", label: cfg.branchB },
+      { x: 172, y: 130, w: 354, h: 34, stroke: "#72C7E3", fill: "#0D1A24", label: cfg.sink }
     ];
     boxes.forEach(function (b) {
       svgEl.appendChild(svgNode("rect", {
         x: b.x, y: b.y, width: b.w, height: b.h, rx: 4, fill: b.fill, stroke: b.stroke, "stroke-width": "1.4"
       }));
       svgEl.appendChild(svgNode("text", {
-        x: b.x + 8, y: b.y + Math.floor(b.h / 2) + 4, fill: "#F8FAFC", "font-family": "monospace", "font-size": "9.6"
+        x: b.x + 8, y: b.y + Math.floor(b.h / 2) + 4, fill: "#ECE8DC", "font-family": "monospace", "font-size": "9.6"
       }, b.label));
     });
   }
@@ -890,39 +992,39 @@
     function getPalette(isVellum, key) {
       if (isVellum) {
         return {
-          bg: "#FFFFFF",
-          grid: "rgba(9, 9, 11, 0.10)",
-          axisText: "#3F3F46",
-          labelText: "#09090B",
-          mutedBarFill: "#6B7280",
-          mutedBarStroke: "#3F3F46",
-          mutedValueText: "#3F3F46",
-          barLine: "#9F1239",
-          pillStroke: "rgba(159, 18, 57, 0.35)",
-          activeFill: key === "answer" ? "#0F766E" : (key === "ask" ? "#92400E" : "#9F1239"),
-          activeStroke: key === "answer" ? "#115E59" : (key === "ask" ? "#78350F" : "#881337"),
-          activeValueText: key === "answer" ? "#115E59" : (key === "ask" ? "#92400E" : "#9F1239")
+          bg: "#FAF8F2",
+          grid: "rgba(13, 16, 20, 0.11)",
+          axisText: "#2B3138",
+          labelText: "#0D1014",
+          mutedBarFill: "#68707A",
+          mutedBarStroke: "#2B3138",
+          mutedValueText: "#2B3138",
+          barLine: "#15485A",
+          pillStroke: "rgba(21, 72, 90, 0.36)",
+          activeFill: key === "answer" ? "#15485A" : (key === "ask" ? "#78350F" : "#2E6E86"),
+          activeStroke: key === "answer" ? "#0E3442" : (key === "ask" ? "#5C280B" : "#15485A"),
+          activeValueText: key === "answer" ? "#15485A" : (key === "ask" ? "#78350F" : "#15485A")
         };
       }
       return {
-        bg: "#070709",
-        grid: "rgba(255, 255, 255, 0.11)",
-        axisText: "#D4D4D8",
-        labelText: "#F4F4F5",
-        mutedBarFill: "#52525B",
-        mutedBarStroke: "#A1A1AA",
-        mutedValueText: "#D4D4D8",
-        barLine: "#FB7185",
-        pillStroke: "rgba(251, 113, 133, 0.45)",
-        activeFill: key === "answer" ? "#2DD4BF" : (key === "ask" ? "#FBBF24" : "#FB7185"),
-        activeStroke: key === "answer" ? "#5EEAD4" : (key === "ask" ? "#FDE68A" : "#FDA4AF"),
-        activeValueText: key === "answer" ? "#2DD4BF" : (key === "ask" ? "#FBBF24" : "#FB7185")
+        bg: "#06090D",
+        grid: "rgba(236, 232, 220, 0.11)",
+        axisText: "#C5C0B2",
+        labelText: "#ECE8DC",
+        mutedBarFill: "#3B4450",
+        mutedBarStroke: "#9E998B",
+        mutedValueText: "#C5C0B2",
+        barLine: "#F0BC5E",
+        pillStroke: "rgba(240, 188, 94, 0.44)",
+        activeFill: key === "answer" ? "#72C7E3" : (key === "ask" ? "#F0BC5E" : "#2E6E86"),
+        activeStroke: key === "answer" ? "#A5E1F4" : (key === "ask" ? "#FDE68A" : "#72C7E3"),
+        activeValueText: key === "answer" ? "#72C7E3" : (key === "ask" ? "#F0BC5E" : "#ECE8DC")
       };
     }
 
     function renderVisual() {
       var spec = DECISION_SCENARIOS[activeKey] || DECISION_SCENARIOS.answer;
-      var isVellum = Boolean(document.body && document.body.getAttribute("data-theme") === "vellum");
+      var isVellum = getAttrFromRoot("data-theme", "nocturnal") === "vellum";
       var pal = getPalette(isVellum, spec.key);
 
       for (var i = 0; i < btns.length; i += 1) {
@@ -1062,10 +1164,17 @@
       })(btns[i]);
     }
 
+    window.addEventListener("resize", renderVisual);
     window.addEventListener("zoe-theme-change", renderVisual);
-    if (window.MutationObserver && document.body) {
+    if (window.MutationObserver) {
       var themeObs = new MutationObserver(renderVisual);
-      themeObs.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+      var themeObsOpts = { attributes: true, attributeFilter: ["data-theme", "data-aura"] };
+      if (document.documentElement) {
+        themeObs.observe(document.documentElement, themeObsOpts);
+      }
+      if (document.body) {
+        themeObs.observe(document.body, themeObsOpts);
+      }
     }
     renderVisual();
   }
@@ -1220,42 +1329,42 @@
       if (gemLog) { gemLog.textContent = st.log; }
       if (gemSvg) {
         gemSvg.textContent = "";
-        gemSvg.appendChild(svgNode("rect", { x: 0, y: 0, width: 320, height: 172, fill: "#07070B" }));
+        gemSvg.appendChild(svgNode("rect", { x: 0, y: 0, width: 320, height: 172, fill: "#06090D" }));
         for (var gx = 20; gx < 320; gx += 20) {
-          gemSvg.appendChild(svgNode("line", { x1: gx, y1: 24, x2: gx, y2: 172, stroke: "rgba(255,255,255,0.04)", "stroke-width": 1 }));
+          gemSvg.appendChild(svgNode("line", { x1: gx, y1: 24, x2: gx, y2: 172, stroke: "rgba(236,232,220,0.04)", "stroke-width": 1 }));
         }
-        gemSvg.appendChild(svgNode("rect", { x: 0, y: 0, width: 320, height: 24, fill: "#13131B" }));
+        gemSvg.appendChild(svgNode("rect", { x: 0, y: 0, width: 320, height: 24, fill: "#0D131B" }));
         gemSvg.appendChild(svgNode("circle", { cx: 12, cy: 12, r: 3.5, fill: st.accent }));
-        gemSvg.appendChild(svgNode("text", { x: 24, y: 15, fill: "#E4E4E7", "font-family": "monospace", "font-size": 8.5, "font-weight": "bold" }, st.header));
+        gemSvg.appendChild(svgNode("text", { x: 24, y: 15, fill: "#ECE8DC", "font-family": "monospace", "font-size": 8.5, "font-weight": "bold" }, st.header));
 
-        gemSvg.appendChild(svgNode("rect", { x: 14, y: 34, width: 132, height: 102, rx: 6, fill: "#111119", stroke: st.showCoords ? st.accent : "rgba(255,255,255,0.18)", "stroke-width": st.showCoords ? 1.5 : 1 }));
-        gemSvg.appendChild(svgNode("text", { x: 22, y: 49, fill: "#A1A1AA", "font-family": "monospace", "font-size": 8 }, "PANE A · DISASM"));
-        gemSvg.appendChild(svgNode("rect", { x: 22, y: 58, width: 96, height: 8, rx: 2, fill: "rgba(255,255,255,0.16)" }));
-        gemSvg.appendChild(svgNode("rect", { x: 22, y: 72, width: 112, height: 8, rx: 2, fill: "rgba(45,212,191,0.34)" }));
-        gemSvg.appendChild(svgNode("rect", { x: 22, y: 86, width: 84, height: 8, rx: 2, fill: "rgba(251,113,133,0.38)" }));
+        gemSvg.appendChild(svgNode("rect", { x: 14, y: 34, width: 132, height: 102, rx: 6, fill: "#0B1117", stroke: st.showCoords ? st.accent : "rgba(236,232,220,0.18)", "stroke-width": st.showCoords ? 1.5 : 1 }));
+        gemSvg.appendChild(svgNode("text", { x: 22, y: 49, fill: "#C5C0B2", "font-family": "monospace", "font-size": 8 }, "PANE A · DISASM"));
+        gemSvg.appendChild(svgNode("rect", { x: 22, y: 58, width: 96, height: 8, rx: 2, fill: "rgba(236,232,220,0.16)" }));
+        gemSvg.appendChild(svgNode("rect", { x: 22, y: 72, width: 112, height: 8, rx: 2, fill: "rgba(114,199,227,0.34)" }));
+        gemSvg.appendChild(svgNode("rect", { x: 22, y: 86, width: 84, height: 8, rx: 2, fill: "rgba(240,188,94,0.38)" }));
         if (st.showCoords) {
-          gemSvg.appendChild(svgNode("text", { x: 22, y: 124, fill: "#2DD4BF", "font-family": "monospace", "font-size": 7.5 }, "x:14 y:34 w:132 h:102"));
+          gemSvg.appendChild(svgNode("text", { x: 22, y: 124, fill: "#72C7E3", "font-family": "monospace", "font-size": 7.5 }, "x:14 y:34 w:132 h:102"));
         }
 
-        gemSvg.appendChild(svgNode("rect", { x: 174, y: 34, width: 132, height: 102, rx: 6, fill: "#111119", stroke: st.highlightCut ? "#34D399" : (st.showCoords ? st.accent : "rgba(255,255,255,0.18)"), "stroke-width": (st.showCoords || st.highlightCut) ? 1.5 : 1 }));
-        gemSvg.appendChild(svgNode("text", { x: 182, y: 49, fill: "#A1A1AA", "font-family": "monospace", "font-size": 8 }, "PANE B · VDI CFG"));
-        gemSvg.appendChild(svgNode("rect", { x: 214, y: 56, width: 52, height: 16, rx: 4, fill: "#1B1B28", stroke: "#2DD4BF", "stroke-width": 1 }));
-        gemSvg.appendChild(svgNode("text", { x: 240, y: 67, "text-anchor": "middle", fill: "#F4F4F5", "font-family": "monospace", "font-size": 7.5 }, "entry"));
-        gemSvg.appendChild(svgNode("line", { x1: 240, y1: 72, x2: 240, y2: 96, stroke: st.highlightCut ? "#34D399" : "#71717A", "stroke-width": 1.5 }));
-        gemSvg.appendChild(svgNode("rect", { x: 204, y: 96, width: 72, height: 18, rx: 4, fill: "#22121A", stroke: "#FB7185", "stroke-width": 1.2 }));
-        gemSvg.appendChild(svgNode("text", { x: 240, y: 108, "text-anchor": "middle", fill: "#FDA4AF", "font-family": "monospace", "font-size": 7.5 }, "sink_oob"));
+        gemSvg.appendChild(svgNode("rect", { x: 174, y: 34, width: 132, height: 102, rx: 6, fill: "#0B1117", stroke: st.highlightCut ? "#34D399" : (st.showCoords ? st.accent : "rgba(236,232,220,0.18)"), "stroke-width": (st.showCoords || st.highlightCut) ? 1.5 : 1 }));
+        gemSvg.appendChild(svgNode("text", { x: 182, y: 49, fill: "#C5C0B2", "font-family": "monospace", "font-size": 8 }, "PANE B · VDI CFG"));
+        gemSvg.appendChild(svgNode("rect", { x: 214, y: 56, width: 52, height: 16, rx: 4, fill: "#101D26", stroke: "#72C7E3", "stroke-width": 1 }));
+        gemSvg.appendChild(svgNode("text", { x: 240, y: 67, "text-anchor": "middle", fill: "#ECE8DC", "font-family": "monospace", "font-size": 7.5 }, "entry"));
+        gemSvg.appendChild(svgNode("line", { x1: 240, y1: 72, x2: 240, y2: 96, stroke: st.highlightCut ? "#34D399" : "#9E998B", "stroke-width": 1.5 }));
+        gemSvg.appendChild(svgNode("rect", { x: 204, y: 96, width: 72, height: 18, rx: 4, fill: "#18130A", stroke: "#F0BC5E", "stroke-width": 1.2 }));
+        gemSvg.appendChild(svgNode("text", { x: 240, y: 108, "text-anchor": "middle", fill: "#F0BC5E", "font-family": "monospace", "font-size": 7.5 }, "sink_oob"));
 
         if (st.showFlow) {
           gemSvg.appendChild(svgNode("path", { d: "M 146 84 C 158 84, 162 84, 174 84", fill: "none", stroke: st.accent, "stroke-width": 2, "stroke-dasharray": "4 2" }));
         }
         if (st.highlightCut) {
-          gemSvg.appendChild(svgNode("line", { x1: 186, y1: 84, x2: 294, y2: 84, stroke: "#FB7185", "stroke-width": 1.5, "stroke-dasharray": "5 3" }));
+          gemSvg.appendChild(svgNode("line", { x1: 186, y1: 84, x2: 294, y2: 84, stroke: "#F0BC5E", "stroke-width": 1.5, "stroke-dasharray": "5 3" }));
           gemSvg.appendChild(svgNode("text", { x: 240, y: 127, "text-anchor": "middle", fill: "#34D399", "font-family": "monospace", "font-size": 7.5, "font-weight": "bold" }, "MIN-CUT SEALED · 300 DPI"));
         } else if (st.showCoords) {
-          gemSvg.appendChild(svgNode("text", { x: 182, y: 127, fill: "#2DD4BF", "font-family": "monospace", "font-size": 7.5 }, "x:174 y:34 w:132 h:102"));
+          gemSvg.appendChild(svgNode("text", { x: 182, y: 127, fill: "#72C7E3", "font-family": "monospace", "font-size": 7.5 }, "x:174 y:34 w:132 h:102"));
         }
 
-        gemSvg.appendChild(svgNode("rect", { x: 14, y: 144, width: 292, height: 18, rx: 4, fill: "#13131B", stroke: "rgba(255,255,255,0.10)" }));
+        gemSvg.appendChild(svgNode("rect", { x: 14, y: 144, width: 292, height: 18, rx: 4, fill: "#0D131B", stroke: "rgba(236,232,220,0.12)" }));
         gemSvg.appendChild(svgNode("text", { x: 22, y: 156, fill: st.accent, "font-family": "monospace", "font-size": 8, "font-weight": "bold" }, st.lockText));
       }
       for (var j = 0; j < gemBtns.length; j += 1) {
