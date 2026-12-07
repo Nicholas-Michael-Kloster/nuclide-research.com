@@ -1282,17 +1282,17 @@
     },
     "releases": [
       {
-        "id": "rel-zoe-word-compass-studio",
+        "id": "rel-word-uniqueness-calculator",
         "date": "2026-12-07",
-        "category": "Creative Intelligence & Lexical Telemetry",
-        "title": "Zoe Word Compass: Universal Word Uniqueness, First-Draft Flow & Finite-Sample Voice Instrument",
-        "source_commit": "ad6e729",
+        "category": "Lexical Statistics & Text Telemetry",
+        "title": "Word Uniqueness Calculator: Four-Axis Lexical Distribution, Progression & Sample-Confidence Scorer",
+        "source_commit": "f6a2df8e1b7f4ae38b14e124c0c05eded554bbc2",
         "verified_tests": "5/5 SymPy & unit tests + 28/28 strict-CSP HTML routes + 27/27 Node regression suites",
-        "summary": "Live browser-local Word Compass inside Poetic Resonance Studio featuring four-axis lexical uniqueness scoring, 3-Word Spark prompts, 60-second No-Backspace First-Draft Flow timer, interactive Spark and Echo word map, finite-sample confidence gating, and tactile 2x4 Unicode Braille voice crests.",
+        "summary": "Browser-local Word Uniqueness Calculator inside Poetic Resonance Studio scoring vocabulary breadth, surprise balance, half-to-half progression, line cadence, and finite-sample confidence with optional 60-second unedited draft timing and threshold distribution plots.",
         "links": [
           {
-            "label": "Open Word Compass Studio",
-            "href": "./poetic-resonance/index.html#wordCompassSection"
+            "label": "Open Word Uniqueness Calculator",
+            "href": "./poetic-resonance/index.html#wordUniquenessSection"
           }
         ]
       },

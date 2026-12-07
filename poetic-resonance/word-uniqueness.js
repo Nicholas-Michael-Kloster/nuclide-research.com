@@ -1,4 +1,4 @@
-/* Zoe Word Compass: Universal Word Uniqueness & First-Draft Flow Instrument (Zero-CDN, IP-Lock Safe) */
+/* Word Uniqueness Calculator (Zero-CDN, IP-Lock Safe) */
 (function () {
   "use strict";
 
@@ -251,12 +251,12 @@
     var rawQuality = 0.30 * freshNorm + 0.30 * sparkNorm + 0.20 * arcNorm + 0.20 * voiceNorm;
     var finalScore = Math.round(100 * conf * rawQuality);
 
-    var verdict = "Vivid & Distinct Voice";
-    if (gate !== "ANSWER_CONFIDENT_VOICE") verdict = "Early Spark (Add a Few More Words)";
-    else if (finalScore >= 76) verdict = "Singular First-Draft Voice";
-    else if (finalScore >= 58) verdict = "Vivid & Distinct Voice";
-    else if (finalScore >= 40) verdict = "Clear Everyday Voice";
-    else verdict = "Heavy Autopilot (Room for Concrete Detail)";
+    var verdict = "Above-Average Uniqueness";
+    if (gate !== "ANSWER_CONFIDENT_VOICE") verdict = "Short Sample (< 18 words)";
+    else if (finalScore >= 76) verdict = "High Uniqueness";
+    else if (finalScore >= 58) verdict = "Above-Average Uniqueness";
+    else if (finalScore >= 40) verdict = "Moderate Uniqueness";
+    else verdict = "High Repetition";
 
     var cards = [];
     var topSparks = annotated.filter(function (a) { return a.kind === "spark"; }).slice(0, 4).map(function (a) {
@@ -264,27 +264,27 @@
     });
     if (topSparks.length) {
       cards.push({
-        title: "Brightest Spark Words",
-        body: "Your freshest concrete word choices are " + topSparks.join(", ") + "."
+        title: "Distinct Word Choices",
+        body: "Highest-scoring specific words: " + topSparks.join(", ") + "."
       });
     }
     if (echoes.size > 0) {
       var firstPair = echoes.entries().next().value;
       cards.push({
-        title: "Sensory Upgrade Question ('" + firstPair[0] + "')",
+        title: "Repetition / Filler Note ('" + firstPair[0] + "')",
         body: firstPair[1]
       });
     }
     if (lines.length === 1 && total >= 18) {
       cards.push({
-        title: "Give Your Words Breath Breaks",
-        body: "Try breaking long prose lines where you naturally pause aloud."
+        title: "Line Structure",
+        body: "Single long line detected; shorter lines increase measured prosodic cadence."
       });
     }
     if (!cards.length) {
       cards.push({
-        title: "Balanced Cadence",
-        body: "Concrete imagery and sound texture are working cleanly together."
+        title: "Balanced Distribution",
+        body: "Low repetition with steady progression across lines."
       });
     }
 
@@ -424,26 +424,26 @@
           flowOn = false;
           clearInterval(flowTimer);
           flowBtn.setAttribute("aria-pressed", "false");
-          flowBtn.textContent = "Start 60s No-Backspace Flow";
-          if (flowNote) flowNote.textContent = "Flow paused.";
+          flowBtn.textContent = "60s No-Backspace Timer";
+          if (flowNote) flowNote.textContent = "Timer stopped.";
           return;
         }
         flowOn = true;
         flowSec = 60;
         flowBtn.setAttribute("aria-pressed", "true");
-        flowBtn.textContent = "Stop Flow Timer";
+        flowBtn.textContent = "Stop Timer";
         box.focus();
-        if (flowNote) flowNote.textContent = "60s left - trust your first thought!";
+        if (flowNote) flowNote.textContent = "60s remaining";
         flowTimer = setInterval(function () {
           flowSec -= 1;
           if (flowSec <= 0) {
             flowOn = false;
             clearInterval(flowTimer);
             flowBtn.setAttribute("aria-pressed", "false");
-            flowBtn.textContent = "Start 60s No-Backspace Flow";
-            if (flowNote) flowNote.textContent = "60s complete - pure zero-edit first draft!";
+            flowBtn.textContent = "60s No-Backspace Timer";
+            if (flowNote) flowNote.textContent = "60s draft timer complete.";
           } else if (flowNote) {
-            flowNote.textContent = String(flowSec) + "s left - keep moving forward!";
+            flowNote.textContent = String(flowSec) + "s remaining";
           }
         }, 1000);
       });

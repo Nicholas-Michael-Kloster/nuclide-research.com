@@ -465,11 +465,11 @@
     },
     {
       "wing": "left",
-      "title": "Zoe Word Compass: Universal Word Uniqueness & First-Draft Flow",
-      "sub": "Measure lexical freshness, concrete creative turns, story movement, finite-sample confidence, and 2x4 Braille voice crests on any words with a 60-second No-Backspace Flow timer.",
-      "badge": "WORD COMPASS",
-      "href": "poetic-resonance/index.html#wordCompassSection",
-      "keywords": "word compass uniqueness poetry lyrics first draft flow spark dice braille voice confidence",
+      "title": "Word Uniqueness Calculator",
+      "sub": "Measure vocabulary breadth, surprise balance, half-to-half progression, line cadence, and finite-sample confidence on any text.",
+      "badge": "WORD UNIQUENESS",
+      "href": "poetic-resonance/index.html#wordUniquenessSection",
+      "keywords": "word uniqueness calculator lexical variety surprise progression cadence sample confidence",
       "section": "Labs"
     }
   ]
