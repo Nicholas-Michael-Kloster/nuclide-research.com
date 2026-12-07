@@ -26,7 +26,7 @@
 
 .val-hero-inner h1,
 .val-next-copy h3 {
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-serif);
 }
 
 .val-jump-row {
@@ -38,7 +38,7 @@
 
 .val-covenant-card {
   padding: 22px 24px;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 1px solid var(--zs-rule-strong);
   background: var(--zs-surface);
   box-shadow: var(--zs-shadow-window), var(--zs-specular);
@@ -66,6 +66,7 @@
   font-family: var(--zs-mono);
   font-size: 0.76rem;
   color: var(--zs-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Pledge Grid & Claim State Strip */
@@ -121,9 +122,9 @@
 .val-firewall-banner {
   padding: 24px 26px;
   margin-bottom: 24px;
-  border-radius: 14px;
-  border: 1px solid rgba(20, 184, 166, 0.35);
-  background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(225, 29, 72, 0.06));
+  border-radius: 12px;
+  border: 1px solid rgba(114, 199, 227, 0.28);
+  background: linear-gradient(135deg, rgba(46, 110, 134, 0.12), rgba(225, 29, 72, 0.05));
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 20px;
@@ -131,8 +132,8 @@
 }
 
 body[data-theme="vellum"] .val-firewall-banner {
-  background: linear-gradient(135deg, rgba(15, 118, 110, 0.07), rgba(190, 18, 60, 0.04));
-  border-color: rgba(15, 118, 110, 0.28);
+  background: linear-gradient(135deg, rgba(27, 82, 102, 0.07), rgba(159, 18, 57, 0.035));
+  border-color: rgba(27, 82, 102, 0.26);
 }
 
 .val-firewall-eq-wrap {
@@ -149,33 +150,35 @@ body[data-theme="vellum"] .val-firewall-banner {
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--zs-teal-text);
+  font-variant-numeric: tabular-nums;
 }
 
 .val-firewall-eq {
   display: inline-block;
   padding: 12px 16px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: #070709;
-  color: #F4F4F5;
+  border-radius: 8px;
+  border: 1px solid rgba(236, 232, 220, 0.18);
+  background: #050709;
+  color: #ECE8DC;
   font-family: var(--zs-mono);
   font-size: clamp(0.86rem, 1.35vw, 1.08rem);
   font-weight: 600;
   line-height: 1.45;
   word-break: break-word;
+  font-variant-numeric: tabular-nums;
 }
 
 body[data-theme="vellum"] .val-firewall-eq {
-  background: #111116;
-  color: #FAF9F6;
-  border-color: rgba(9, 9, 11, 0.28);
+  background: #0D1116;
+  color: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.24);
 }
 
 .val-firewall-why {
   margin: 0;
   max-width: 64ch;
   font-size: 0.94rem;
-  line-height: 1.62;
+  line-height: 1.6;
   color: var(--zs-ink);
 }
 
@@ -204,11 +207,11 @@ body[data-theme="vellum"] .val-firewall-eq {
 }
 
 .val-fw-step-gate {
-  border-color: rgba(20, 184, 166, 0.45);
+  border-color: rgba(114, 199, 227, 0.42);
 }
 
 body[data-theme="vellum"] .val-fw-step-gate {
-  border-color: rgba(15, 118, 110, 0.45);
+  border-color: rgba(27, 82, 102, 0.42);
 }
 
 .val-fw-step-num {
@@ -217,10 +220,11 @@ body[data-theme="vellum"] .val-fw-step-gate {
   font-weight: 650;
   letter-spacing: 0.06em;
   color: var(--zs-teal-text);
+  font-variant-numeric: tabular-nums;
 }
 
 body[data-theme="vellum"] .val-fw-step-num {
-  color: #115E59;
+  color: var(--zs-teal-text);
 }
 
 .val-fw-step-title {
@@ -289,14 +293,14 @@ body[data-theme="vellum"] .val-fw-arrow-tag {
 }
 
 .val-stage-card.is-highlighted {
-  border-color: rgba(20, 184, 166, 0.52);
+  border-color: rgba(114, 199, 227, 0.46);
   background: var(--zs-surface);
-  box-shadow: var(--zs-shadow-card), var(--zs-specular), inset 0 2px 0 var(--zs-teal);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular), inset 0 2px 0 var(--zs-teal-text);
 }
 
 body[data-theme="vellum"] .val-stage-card.is-highlighted {
-  border-color: rgba(15, 118, 110, 0.5);
-  box-shadow: var(--zs-shadow-card), inset 0 2px 0 #0F766E;
+  border-color: rgba(27, 82, 102, 0.46);
+  box-shadow: var(--zs-shadow-card), inset 0 2px 0 var(--zs-teal);
 }
 
 .val-stage-top {
@@ -312,6 +316,7 @@ body[data-theme="vellum"] .val-stage-card.is-highlighted {
   font-weight: 600;
   color: var(--zs-teal-text);
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .val-stage-gate {
@@ -322,6 +327,7 @@ body[data-theme="vellum"] .val-stage-card.is-highlighted {
   border: 1px solid var(--zs-rule);
   background: var(--zs-surface);
   color: var(--zs-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .val-stage-boundary {
@@ -357,7 +363,7 @@ body[data-theme="vellum"] .val-stage-card.is-highlighted {
 
 .val-inspector-body {
   margin: 0;
-  max-width: 66ch;
+  max-width: 64ch;
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -417,6 +423,7 @@ body[data-theme="vellum"] .val-stage-card.is-highlighted {
   font-family: var(--zs-mono);
   font-size: 0.78rem;
   color: var(--zs-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .val-articles-list {
@@ -460,12 +467,13 @@ body[data-theme="vellum"] .val-stage-card.is-highlighted {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--zs-accent-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .val-article-summary {
   max-width: 64ch;
   font-size: 0.92rem;
-  line-height: 1.58;
+  line-height: 1.6;
   color: var(--zs-ink);
 }
 
@@ -530,16 +538,17 @@ body[data-theme="vellum"] .val-stage-card.is-highlighted {
   font-weight: 600;
   padding: 4px 9px;
   border-radius: 6px;
-  background: #070709;
-  color: #F4F4F5;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #050709;
+  color: #ECE8DC;
+  border: 1px solid rgba(236, 232, 220, 0.18);
   word-break: break-word;
+  font-variant-numeric: tabular-nums;
 }
 
 body[data-theme="vellum"] .val-inv-token {
-  background: #111116;
-  color: #FAF9F6;
-  border-color: rgba(9, 9, 11, 0.28);
+  background: #0D1116;
+  color: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.24);
 }
 
 .val-inv-status {
@@ -549,6 +558,7 @@ body[data-theme="vellum"] .val-inv-token {
   letter-spacing: 0.05em;
   padding: 3px 8px;
   border-radius: 5px;
+  font-variant-numeric: tabular-nums;
 }
 
 .val-inv-true .val-inv-status {

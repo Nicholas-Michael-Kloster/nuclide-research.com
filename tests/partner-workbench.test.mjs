@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
 const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|\bnicholas\b|\bkloster\b|\bzellkernel\b|nicholaskloster2|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|github\.com\/Nicholas-Michael-Kloster|nicholas-michael-kloster\.github\.io/i;
-const VENDOR_RE = /\b(?:Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan)\b/i;
+const VENDOR_RE = /\b(?:Studio\s+Putto|studioputto|Melodrama|Switzer|Raphael|Sistine\s+Madonna|Gumroad|web3forms|Stripe|Apple|IBM|Fortinet|Cisco|Linear(?!-gradient)|Palantir|Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan|MedGemma)\b/i;
 const META_VENDOR_RE = /\bMeta\b/;
 
 function makeMiniDom(initialIds = {}, querySelectors = {}) {

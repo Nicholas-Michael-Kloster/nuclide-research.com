@@ -2,128 +2,170 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nuclide-research.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
     <loc>https://nuclide-research.com/zoe/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/slides/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/autonomy-lab/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.97</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/tomography-arena/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/poetic-resonance/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/gam1-biomechanics/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/edge-stack/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/am1-vessel/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/autonomy64/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/universal-kernel/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/gem1986/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/blueprint/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/zoe-identity/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/unified-architecture/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.96</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/research-universe/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.97</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/aza-studio-v3/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.97</priority>
-  </url>
-  <url>
     <loc>https://nuclide-research.com/ablation/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
   <url>
     <loc>https://nuclide-research.com/ablation-v3/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.97</priority>
   </url>
   <url>
+    <loc>https://nuclide-research.com/labs/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/autonomy-lab/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/values/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
     <loc>https://nuclide-research.com/buy/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/slides/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/atelier/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/atelier-sovereign/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/values/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://nuclide-research.com/atelier-lens/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/atelier-forms/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/atelier-vigil/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/atelier-woodcuts/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/tomography-arena/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/poetic-resonance/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/gam1-biomechanics/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/edge-stack/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/am1-vessel/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/autonomy64/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/universal-kernel/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/gem1986/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/blueprint/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/zoe-identity/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/unified-architecture/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/research-universe/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/aza-studio-v3/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.97</priority>
   </url>
 </urlset>

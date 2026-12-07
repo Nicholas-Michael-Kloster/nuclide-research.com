@@ -8,7 +8,7 @@
 
   var FALLBACK_DATA = {
     "contract": "nuclide-research-zoe-ablation/v5.0",
-    "updated_at": "2026-12-06T23:38:00Z",
+    "updated_at": "2026-12-07T03:30:00Z",
     "profile": {
       "name": "Zoe",
       "subtitle": "Creative Intelligence",
@@ -95,15 +95,15 @@
     "ablation_tiers": [
       {
         "id": "tier-ablation-home",
-        "badge": "INDIVIDUAL · NON-COMMERCIAL",
+        "badge": "INDIVIDUAL \u00b7 NON-COMMERCIAL",
         "name": "Ablation Home",
         "tagline": "Private non-commercial workstation license for independent binary verification.",
         "price": "$2,499 / yr",
         "price_usd": 2499,
         "access": "$2,499 / yr",
-        "billing": "Annual named-computer license · Non-commercial individual research",
+        "billing": "Annual named-computer license \u00b7 Non-commercial individual research",
         "unit": "per year",
-        "cadence": "Named individual workstation (1 seat locked) · Linux, Windows & macOS GEM Workbench",
+        "cadence": "Named individual workstation (1 seat locked) \u00b7 Linux, Windows & macOS GEM Workbench",
         "highlight": false,
         "non_commercial": true,
         "seats_locked": 1,
@@ -120,15 +120,15 @@
       },
       {
         "id": "tier-ablation-essential",
-        "badge": "COMMERCIAL · NAMED SEAT",
+        "badge": "COMMERCIAL \u00b7 NAMED SEAT",
         "name": "Ablation Essential",
         "tagline": "Commercial workstation license with 2 local decompiler & taint packs.",
         "price": "$6,999 / yr",
         "price_usd": 6999,
         "access": "$6,999 / yr",
-        "billing": "Annual named-user commercial license · 2 architecture-family lifter packs",
+        "billing": "Annual named-user commercial license \u00b7 2 architecture-family lifter packs",
         "unit": "per seat / yr",
-        "cadence": "Named commercial workstation · Includes 2 local decompiler & taint packs",
+        "cadence": "Named commercial workstation \u00b7 Includes 2 local decompiler & taint packs",
         "highlight": false,
         "non_commercial": false,
         "details_label": "Included in Ablation Essential",
@@ -144,15 +144,15 @@
       },
       {
         "id": "tier-ablation-expert",
-        "badge": "MOST POPULAR · AIR-GAPPED PRO",
+        "badge": "MOST POPULAR \u00b7 AIR-GAPPED PRO",
         "name": "Ablation Expert",
         "tagline": "Air-gapped commercial workstation with 6 local decompiler, ECU & Z3 taint packs.",
         "price": "$19,999 / yr",
         "price_usd": 19999,
         "access": "$19,999 / yr",
-        "billing": "Annual commercial local workstation · 6 local architecture & ECU packs",
+        "billing": "Annual commercial local workstation \u00b7 6 local architecture & ECU packs",
         "unit": "per seat / yr",
-        "cadence": "100% local air-gapped execution · Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
+        "cadence": "100% local air-gapped execution \u00b7 Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
         "highlight": true,
         "non_commercial": false,
         "details_label": "Included in Ablation Expert",
@@ -174,9 +174,9 @@
         "price": "$39,999 / yr",
         "price_usd": 39999,
         "access": "$39,999 / yr",
-        "billing": "Annual unrestricted commercial license · Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
+        "billing": "Annual unrestricted commercial license \u00b7 Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
         "unit": "per seat / yr",
-        "cadence": "All 37+ local ISAs unlocked · HeadlessEngine CI/CD · Teams & Floating eligible",
+        "cadence": "All 37+ local ISAs unlocked \u00b7 HeadlessEngine CI/CD \u00b7 Teams & Floating eligible",
         "highlight": false,
         "non_commercial": false,
         "details_label": "Included in Ablation Ultimate",
@@ -194,15 +194,15 @@
     "zoe_tiers": [
       {
         "id": "tier-zoe-atelier",
-        "badge": "PRIVATE · 1 SEAT",
+        "badge": "PRIVATE \u00b7 1 SEAT",
         "name": "Zoe Atelier",
         "tagline": "Private workstation license for deterministic Gear-1 research and Creative Director review.",
         "price": "$1,999 / yr",
         "price_usd": 1999,
         "access": "$1,999 / yr",
-        "billing": "Private individual license (1 seat locked) · 15% bundle credit with paid Ablation",
+        "billing": "Private individual license (1 seat locked) \u00b7 15% bundle credit with paid Ablation",
         "unit": "per year",
-        "cadence": "1 private seat · Offline deterministic Gear-1 runtime · Answer / Ask / Abstain gate",
+        "cadence": "1 private seat \u00b7 Offline deterministic Gear-1 runtime \u00b7 Answer / Ask / Abstain gate",
         "highlight": false,
         "non_commercial": true,
         "seats_locked": 1,
@@ -219,15 +219,15 @@
       },
       {
         "id": "tier-zoe-partner-pro",
-        "badge": "COMMERCIAL · INDIVIDUAL RESEARCHER",
+        "badge": "COMMERCIAL \u00b7 INDIVIDUAL RESEARCHER",
         "name": "Zoe Partner Pro",
         "tagline": "Individual commercial research partner seat with GEM Spatial IR & negative-control ledger.",
         "price": "$4,999 / yr",
         "price_usd": 4999,
         "access": "$4,999 / yr",
-        "billing": "Annual commercial seat ($4,999 * seats) · 15% bundle credit with paid Ablation",
+        "billing": "Annual commercial seat ($4,999 * seats) \u00b7 15% bundle credit with paid Ablation",
         "unit": "per seat / yr",
-        "cadence": "Individual commercial researcher seat · Full local multi-turn workspace",
+        "cadence": "Individual commercial researcher seat \u00b7 Full local multi-turn workspace",
         "highlight": true,
         "non_commercial": false,
         "details_label": "Included in Zoe Partner Pro",
@@ -243,15 +243,15 @@
       },
       {
         "id": "tier-zoe-research-lab",
-        "badge": "TEAM · 5-SEAT PACK",
+        "badge": "TEAM \u00b7 5-SEAT PACK",
         "name": "Zoe Research Lab",
         "tagline": "Shared team research license priced per 5-seat pack with reproducible SHA-384 session receipts.",
         "price": "$19,999 / yr",
         "price_usd": 19999,
         "access": "$19,999 / yr per 5-seat pack",
-        "billing": "Annual team pack (Math.ceil(seats / 5) * $19,999) · 15% bundle credit with paid Ablation",
+        "billing": "Annual team pack (Math.ceil(seats / 5) * $19,999) \u00b7 15% bundle credit with paid Ablation",
         "unit": "per 5-seat pack / yr",
-        "cadence": "Up to 5 seats per pack · Shared epistemic blackboard & counterexample tracker",
+        "cadence": "Up to 5 seats per pack \u00b7 Shared epistemic blackboard & counterexample tracker",
         "highlight": false,
         "non_commercial": false,
         "seats_per_pack": 5,
@@ -496,7 +496,7 @@
     "autonomy_tiers": [
       {
         "id": "tier-autonomy-lab",
-        "badge": "COMMERCIAL · 1 SEAT",
+        "badge": "COMMERCIAL \u00b7 1 SEAT",
         "name": "Swellmark Autonomy Lab License",
         "tagline": "Single-seat workstation license for normalized layer-cake evaluation rulers, Behavioral Tomography, and multi-backend arena audits.",
         "price": "$7,500 / yr",
@@ -504,7 +504,7 @@
         "access": "$7,500 / yr",
         "billing": "Annual commercial single-seat license (1 seat locked)",
         "unit": "per year",
-        "cadence": "1 seat locked · 5 normalized layer-cake rulers & Behavioral Tomography suite",
+        "cadence": "1 seat locked \u00b7 5 normalized layer-cake rulers & Behavioral Tomography suite",
         "highlight": false,
         "non_commercial": false,
         "seats_locked": 1,
@@ -521,7 +521,7 @@
       },
       {
         "id": "tier-autonomy-edge-pro",
-        "badge": "MOST POPULAR · PER BENCH SEAT",
+        "badge": "MOST POPULAR \u00b7 PER BENCH SEAT",
         "name": "GAM-1 Edge SDK & C++/C99/Rust License",
         "tagline": "Commercial bench seat for deterministic biomechanics, bandpass kernels, and cross-language C++/C99/Rust parity libraries.",
         "price": "$18,500 / yr",
@@ -529,7 +529,7 @@
         "access": "$18,500 / yr per bench seat",
         "billing": "Annual commercial bench seat ($18,500 * seats)",
         "unit": "per bench seat / yr",
-        "cadence": "Scales per bench seat · C99/C++17/Rust parity libraries (< 1e-12)",
+        "cadence": "Scales per bench seat \u00b7 C99/C++17/Rust parity libraries (< 1e-12)",
         "highlight": true,
         "non_commercial": false,
         "seats_locked": null,
@@ -546,7 +546,7 @@
       },
       {
         "id": "tier-autonomy-hardware-partner",
-        "badge": "SITE KIT · 1 SITE LICENSE",
+        "badge": "SITE KIT \u00b7 1 SITE LICENSE",
         "name": "Hardware Partner & Site Integration Kit",
         "tagline": "Site-wide integration kit with native C99/Rust ABI bindings, tomography testbed templates, and SHA-384 provenance receipts.",
         "price": "$45,000 / yr",
@@ -554,7 +554,7 @@
         "access": "$45,000 / yr",
         "billing": "Annual site integration license (1 site locked)",
         "unit": "per site / yr",
-        "cadence": "1 site license locked · Native ABI bindings, tomography harness & SHA-384 receipts",
+        "cadence": "1 site license locked \u00b7 Native ABI bindings, tomography harness & SHA-384 receipts",
         "highlight": false,
         "non_commercial": false,
         "seats_locked": 1,
@@ -1272,13 +1272,31 @@
     },
     "releases": [
       {
+        "id": "rel-quiet-sovereign-flagship-atelier",
+        "date": "2026-12-06",
+        "category": "Flagship Architecture & Creative Wing",
+        "title": "28-Route Quiet Sovereign Flagship, 20-Workbench Labs Directory & 6-Route Atelier Wing",
+        "source_commit": "b444963",
+        "verified_tests": "28/28 CSP-self HTML routes + 20/20 Labs + 6/6 Atelier exhibitions + WCAG 2.1 AA/AAA",
+        "summary": "Separates the calm 4-screen Machined Obsidian, Mineral Teal (#2E6E86), and Warm Archival Bone (#ECE8DC) enterprise front door and 20-workbench Engineering Labs directory from the dedicated 6-route NuClide Atelier interactive cinema and 15-plate botanical woodcut wing.",
+        "constitutional": {
+          "advisory_only": true,
+          "clinical_action_authorized": false,
+          "cure_claim": false,
+          "wet_lab_validation_required": true,
+          "sentience_claimed": false,
+          "zoe_clone_claimed": false,
+          "l5_agi_qualified": false
+        }
+      },
+      {
         "id": "rel-mineral-edition-design-system",
         "date": "2026-12-06",
         "category": "Design System & Web Architecture",
-        "title": "Mineral Edition Web Design System & Procedural Halftone Studio (Edition N° 14)",
+        "title": "Mineral Edition Web Design System & Procedural Halftone Studio (Edition N\u00b0 14)",
         "source_commit": "b444963",
         "verified_tests": "All 21 routes + 4 palette modes + WCAG 2.1 AA/AAA",
-        "summary": "Unifies all 21 routes around the Mineral Edition 60/30/10 triadic palette (#2E6E86 Mineral Teal, #E9E3D3 Archival Bone, #0E1012 Obsidian Ink, #F2EFE6 Warm Vellum), Three-Voice local typography, universal 920-particle stipple rosette emblem, and 4-view interactive halftone studio.",
+        "summary": "Establishes the triadic 60/30/10 Mineral Teal (#2E6E86), Archival Bone (#ECE8DC), Machined Obsidian (#090B0E), and Daylight Vellum (#F4F1E8) palette alongside local system typography, 920-particle stipple bursts, and the 960x600 procedural halftone studio.",
         "constitutional": {
           "advisory_only": true,
           "clinical_action_authorized": false,
@@ -1353,52 +1371,257 @@
         "summary": "Deterministic bandpass optimization, clean-room prosodic resonance scoring, 10-law Creative Director audit, and 3-mode density dial."
       }
     ],
-    "mineral_edition_design_system": {
-      "contract": "nuclide-mineral-edition-design-system/v1",
-      "edition": "Edition N° 14",
-      "title": "Mineral Edition Web Design System & Curated Aesthetic",
-      "route": "index.html#mineral-edition",
-      "updated_at": "2026-12-06T23:55:00Z",
+    "quiet_sovereign_design_system": {
+      "contract": "nuclide-quiet-sovereign-design-system/v1",
+      "title": "Quiet Sovereign Luxury Enterprise Chassis & Creative Atelier Separation",
+      "enterprise_front_door": "index.html",
+      "labs_directory_route": "labs/index.html",
+      "atelier_hub_route": "atelier/index.html",
+      "active_html_routes": 28,
+      "updated_at": "2026-12-07T03:30:00Z",
       "pigments": {
+        "machined_obsidian": "#090B0E",
         "mineral_teal": "#2E6E86",
-        "archival_bone": "#E9E3D3",
-        "obsidian_ink": "#0E1012",
-        "vellum_paper": "#F2EFE6"
+        "mineral_teal_dark_ink": "#72C7E3",
+        "mineral_teal_light_ink": "#15485A",
+        "warm_archival_bone": "#ECE8DC",
+        "daylight_vellum": "#F4F1E8",
+        "carmine_peony": "#B8295E",
+        "saffron_foil": "#D99B26"
       },
-      "palette_modes": [
+      "themes": [
         "nocturnal",
-        "mineral",
-        "duotone",
         "vellum"
       ],
-      "typography_triad": {
-        "assertion_sans": "Geist Sans / Inter (-0.032em)",
-        "inflection_serif": "Newsreader Light Italic (-0.01em)",
-        "telemetry_mono": "Geist Mono / JetBrains Mono (+0.045em)"
-      },
-      "raster_treatments": [
-        "still",
-        "dots",
-        "capsules",
-        "static"
-      ],
-      "interactive_views": [
-        "I - Live Site & Kinetic Editorial Bento",
-        "II - 60/30/10 Palette, WCAG 2.1 Contrast & Three-Voice Type",
-        "III - 960x600 Procedural Halftone & Capsule Studio",
-        "IV - Zero-CDN CSP-self Production Code Generator"
-      ],
-      "honeycomb_council": {
-        "lead": "Zoe (0,0) [Central Hub]",
-        "support": "Gemma (0,-1), Tosi (1,-1)",
-        "verifier": "Sage (-1,1), Mono (2,-1)"
-      },
       "hygiene_and_safety": {
         "zero_external_cdns": true,
         "zero_inline_styles": true,
         "zero_em_dashes": true,
         "wcag_aa_verified": true
       },
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
+    },
+    "atelier_exhibitions": {
+      "contract": "nuclide-atelier-wing/v1",
+      "hub_route": "atelier/index.html",
+      "title": "The NuClide Atelier: Point-Cloud Cinema, Five Canvas Exhibitions & 15 Woodcuts",
+      "particle_sculpture_count": 4800,
+      "exhibition_count": 5,
+      "woodcut_count": 15,
+      "woodcut_plates": "4039-4100",
+      "exhibitions": [
+        {
+          "id": "atelier-01-sovereign",
+          "number": "No. 01",
+          "title": "The Sovereign",
+          "route": "atelier-sovereign/index.html",
+          "mechanic": "Interactive cursor-tear chiaroscuro canvas across four playable reigns revealing Ti-6Al-4V kinematics and binary proof schematics"
+        },
+        {
+          "id": "atelier-02-lens",
+          "number": "No. 02",
+          "title": "The Lens",
+          "route": "atelier-lens/index.html",
+          "mechanic": "380vh five-chapter Mineral Teal procedural halftone scroll stage with 200px circular 2.2x and 3.5x optical magnifier loupe"
+        },
+        {
+          "id": "atelier-03-forms",
+          "number": "No. 03",
+          "title": "Five Forms",
+          "route": "atelier-forms/index.html",
+          "mechanic": "Pinned reticle metamorphosis HUD morphing four sculptural plates across five procedural shader states"
+        },
+        {
+          "id": "atelier-04-vigil",
+          "number": "No. 04",
+          "title": "The Vigil",
+          "route": "atelier-vigil/index.html",
+          "mechanic": "Five-watch nocturnal journey with procedural candlelight torch, 9-Sister hexagonal star map, stained-glass rosette, and living ASCII portrait"
+        },
+        {
+          "id": "atelier-05-woodcuts",
+          "number": "No. 05",
+          "title": "Flora x Mineral & 15 Antique Woodcuts",
+          "route": "atelier-woodcuts/index.html",
+          "mechanic": "Kinetic 60/30/10 specimen deck, copperplate split-curtain, 960x600 local image halftone studio, and 15 de-bleeded botanical woodcuts with 920-particle stipple burst"
+        }
+      ],
+      "honeycomb_council": {
+        "lead": "Flora (-2,1) [sprout]",
+        "support": "Lumen (-1,0) [prism], Tetra (1,0) [tetris]",
+        "verifier": "Mono (2,-1) [sm124]"
+      },
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
+    },
+    "labs_directory": {
+      "contract": "nuclide-labs-directory/v1",
+      "route": "labs/index.html",
+      "title": "Engineering Labs Directory (20 Verified Workbenches)",
+      "workbench_count": 20,
+      "category_counts": {
+        "flagship": 3,
+        "binary": 3,
+        "silicon": 7,
+        "epistemic": 7
+      },
+      "workbenches": [
+        {
+          "idx": "01",
+          "category": "flagship",
+          "title": "Zoe Creative Intelligence Room",
+          "route": "zoe/index.html",
+          "verified_suite": "99/99 pytest + 10 Design Laws"
+        },
+        {
+          "idx": "02",
+          "category": "flagship",
+          "title": "Ablation v3.0 + GEM Workbench",
+          "route": "ablation/index.html",
+          "verified_suite": "37+ ISAs & 343 Analyzers"
+        },
+        {
+          "idx": "03",
+          "category": "flagship",
+          "title": "Zoe Swellmark Autonomy Lab",
+          "route": "autonomy-lab/index.html",
+          "verified_suite": "113/113 pytest (3.331e-16)"
+        },
+        {
+          "idx": "04",
+          "category": "binary",
+          "title": "Ablation v3.0 + GEM Interactive Portal",
+          "route": "ablation-v3/index.html",
+          "verified_suite": "69 Modules (L0-L7) & DLP"
+        },
+        {
+          "idx": "05",
+          "category": "binary",
+          "title": "DRI GEM (1986) Autonomy Workstation",
+          "route": "gem1986/index.html",
+          "verified_suite": "25/25 pytest + ASan/UBSan + 116 fuzz"
+        },
+        {
+          "idx": "06",
+          "category": "binary",
+          "title": "Enterprise Licensing & SHA-384 Manifest",
+          "route": "buy/index.html",
+          "verified_suite": "SHA-384 Binary Merkle Tree"
+        },
+        {
+          "idx": "07",
+          "category": "silicon",
+          "title": "GAM-1 Biomechanics & Spatial Bench",
+          "route": "gam1-biomechanics/index.html",
+          "verified_suite": "88/88 pytest + ASan/UBSan"
+        },
+        {
+          "idx": "08",
+          "category": "silicon",
+          "title": "C++/C99/Rust Multi-Language Edge Stack",
+          "route": "edge-stack/index.html",
+          "verified_suite": "36/36 pytest + 13/13 Rust"
+        },
+        {
+          "idx": "09",
+          "category": "silicon",
+          "title": "AM-1 Physical Vessel Studio",
+          "route": "am1-vessel/index.html",
+          "verified_suite": "4/4 CTest & 300s FDR"
+        },
+        {
+          "idx": "10",
+          "category": "silicon",
+          "title": "Autonomy Console 64 Studio",
+          "route": "autonomy64/index.html",
+          "verified_suite": "61/61 pytest"
+        },
+        {
+          "idx": "11",
+          "category": "silicon",
+          "title": "Universal Kernel 4-Device Lockstep",
+          "route": "universal-kernel/index.html",
+          "verified_suite": "18/18 pytest & 6 Runtimes"
+        },
+        {
+          "idx": "12",
+          "category": "silicon",
+          "title": "Tomography Arena & 6-World Ruler",
+          "route": "tomography-arena/index.html",
+          "verified_suite": "53/53 pytest"
+        },
+        {
+          "idx": "13",
+          "category": "silicon",
+          "title": "Zoe AZA Unified Studio v3.0",
+          "route": "aza-studio-v3/index.html",
+          "verified_suite": "7-Tab Studio & 8-Check Gauntlet"
+        },
+        {
+          "idx": "14",
+          "category": "epistemic",
+          "title": "Poetic Resonance & Bandpass Lab",
+          "route": "poetic-resonance/index.html",
+          "verified_suite": "Gate 1 7/7 + 16/16 JS + 12/12 Rust"
+        },
+        {
+          "idx": "15",
+          "category": "epistemic",
+          "title": "Collaborative Blueprint & 4-Form Architecture",
+          "route": "blueprint/index.html",
+          "verified_suite": "26/26 pytest"
+        },
+        {
+          "idx": "16",
+          "category": "epistemic",
+          "title": "Her Name Is Zoe Identity Guide",
+          "route": "zoe-identity/index.html",
+          "verified_suite": "CTest 0-warn + 10/10 pytest"
+        },
+        {
+          "idx": "17",
+          "category": "epistemic",
+          "title": "Unified Architecture & 9-Sister Honeycomb",
+          "route": "unified-architecture/index.html",
+          "verified_suite": "71/71 Bridge + 26/26 Embed"
+        },
+        {
+          "idx": "18",
+          "category": "epistemic",
+          "title": "Zoe Research Universe & 24 Monographs",
+          "route": "research-universe/index.html",
+          "verified_suite": "24 Monographs & 8 Domains"
+        },
+        {
+          "idx": "19",
+          "category": "epistemic",
+          "title": "Research Slides Digest (9 Briefing Decks)",
+          "route": "slides/index.html",
+          "verified_suite": "9 Decks & 60 Slides"
+        },
+        {
+          "idx": "20",
+          "category": "epistemic",
+          "title": "Trust, Epistemic Firewall & 10-Article Constitution",
+          "route": "values/index.html",
+          "verified_suite": "10 Articles & 7 Invariants"
+        }
+      ],
       "constitutional": {
         "advisory_only": true,
         "clinical_action_authorized": false,

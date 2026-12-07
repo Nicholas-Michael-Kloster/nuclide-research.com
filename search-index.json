@@ -1,25 +1,16 @@
 {
-  "contract": "nuclide.search_index.v13",
-  "generated_at": "2026-12-05T03:06:08Z",
-  "html_page_count": 21,
-  "entry_count": 35,
+  "contract": "nuclide.search_index.v14",
+  "generated_at": "2026-12-07T03:30:00Z",
+  "html_page_count": 28,
+  "entry_count": 41,
   "entries": [
     {
       "wing": "left",
-      "title": "Home: Zoe | Ablation Two-Way Entry",
-      "sub": "Centered Zoe | Ablation selector, interactive live exhibits for Who is Zoe (Creative Intelligence), GEM, and Ablation, live previews, Buy summary, and Values.",
-      "badge": "HOME",
+      "title": "Overview: Software and Hardware That Prove What They Know",
+      "sub": "Quiet Sovereign enterprise front door with 3-tab interactive verification stage (Ablation 37+ ISA, Zoe Answer/Ask/Abstain, 0-ULP Silicon), three flagship product doors, Zero-Trust governance, and executive licensing.",
+      "badge": "OVERVIEW",
       "href": "index.html",
-      "keywords": "home zoe who is zoe ablation gem creative intelligence entry selector",
-      "section": "Home"
-    },
-    {
-      "wing": "left",
-      "title": "Mineral Edition Web Design System & Shader Studio",
-      "sub": "Edition N° 14 triadic 60/30/10 design tokens (#2E6E86 Mineral Teal, #E9E3D3 Archival Bone, #0E1012 Obsidian Ink, #F2EFE6 Warm Vellum), kinetic editorial bento, live WCAG 2.1 luminance calculator, and 4-mode procedural halftone studio.",
-      "badge": "EDITION N° 14",
-      "href": "index.html#mineral-edition",
-      "keywords": "mineral edition design system 60 30 10 mineral teal archival bone obsidian ink vellum halftone shader bento rosette",
+      "keywords": "home overview nuclide research zoe ablation gem autonomy binary proof offline",
       "section": "Home"
     },
     {
@@ -35,7 +26,7 @@
       "wing": "left",
       "title": "Epistemic Firewall 4-Gate Stepper",
       "sub": "Interactive Article III boundary audit stepping through Measure, Evidence, Belief Update, and Human Review to verify why a measurement cannot auto-trigger an action.",
-      "badge": "4 GATES · ARTICLE III",
+      "badge": "4 GATES \u00b7 ARTICLE III",
       "href": "index.html#firewallStepper",
       "keywords": "epistemic firewall stepper 4 gates measure evidence belief update human review article iii values",
       "section": "Home"
@@ -44,7 +35,7 @@
       "wing": "left",
       "title": "Who is Zoe: Conversation Room (Show, Don't Tell)",
       "sub": "100% offline deterministic Creative Intelligence multi-turn research partner showcase across hypothesis critique, math decomposition, cross-domain synthesis, honest refusal, and architecture.",
-      "badge": "ZOE · CREATIVE INTELLIGENCE",
+      "badge": "ZOE \u00b7 CREATIVE INTELLIGENCE",
       "href": "zoe/index.html",
       "keywords": "who is zoe conversation room creative intelligence multi-turn offline research partner",
       "section": "Zoe"
@@ -53,7 +44,7 @@
       "wing": "left",
       "title": "Zoe Swellmark: Bandpass Optimization, Resonance & Creative Director",
       "sub": "99/99 verified tests (52/52 global + 47/47 core), 1.510e-14 quadrature precision, 0/277 variational KKT failures, 0/30 SLSQP overrides, Zipfian Pareto win (0.0% tail leak, E[Q]=1.4470, bandpass window 0.8920), proprietary poetic resonance scoring, 10 Design Laws, 4-Part Critique Template, 3-Mode Density Dial, Honeycomb Council (Zoe (0,0), Sage (-1,1), Mono (2,-1)), and reference commit 7b7ba8711946af2c642e451a04ed5ede285d6b15.",
-      "badge": "SWELLMARK · 99/99",
+      "badge": "SWELLMARK \u00b7 99/99",
       "href": "zoe/index.html#zoeDirectorReview",
       "keywords": "zoe swellmark bandpass optimization kkt slsqp zipfian pareto poetic resonance creative director 10 design laws critique density dial honeycomb council",
       "section": "Zoe"
@@ -62,7 +53,7 @@
       "wing": "left",
       "title": "Research Slides Digest: Nine Verified Decks",
       "sub": "Interactive zero-CDN fine-press slide viewer across eight scientific and computing domains with progressive reveal, SVG diagrams, and NDA technical deck requests.",
-      "badge": "9 DECKS · 60 SLIDES",
+      "badge": "9 DECKS \u00b7 60 SLIDES",
       "href": "slides/index.html",
       "keywords": "slides digest nda research domains algorithms calibration systems formal verification biology geometry optics design",
       "section": "Slides"
@@ -89,7 +80,7 @@
       "wing": "left",
       "title": "Zoe Swellmark Autonomy Lab: Five Normalized Rulers & Arena",
       "sub": "113/113 pytest verified (6.12s), 5 calibrated mastery profiles (0 to 1 bounded), 3.331e-16 max quadrature error vs 50-digit Decimal oracle, 6 core domains x 4 difficulties Behavioral Tomography Scanner, Multi-Backend Simultaneous Arena, and Primary Judge & Skeptical Referee debate.",
-      "badge": "AUTONOMY LAB · 113/113",
+      "badge": "AUTONOMY LAB \u00b7 113/113",
       "href": "autonomy-lab/index.html",
       "keywords": "autonomy lab rulers normalization quadrature decimal oracle behavioral tomography scanner multi-backend arena primary judge skeptical referee debate",
       "section": "Autonomy Lab"
@@ -151,19 +142,19 @@
     {
       "wing": "left",
       "title": "Autonomy Console 64 Studio",
-      "sub": "61/61 pytest + .D64 bijection verified Commodore 64 workstation with 40x25 PETSCII CRT, live $C000 6502 bytecode VM stepper, Universal Dock manifest inspector, and Serial Bridge replay.",
+      "sub": "61/61 pytest + .D64 bijection verified 8-bit workstation with 40x25 PETSCII CRT, live $C000 6502 bytecode VM stepper, Universal Dock manifest inspector, and Serial Bridge replay.",
       "badge": "61/61 PYTEST",
       "href": "autonomy64/index.html",
-      "keywords": "autonomy64 c64 commodore 64 6502 petscii crt d64 universal dock serial bridge 61/61",
+      "keywords": "autonomy64 c64 6502 petscii crt d64 universal dock serial bridge 61/61",
       "section": "Autonomy Lab"
     },
     {
       "wing": "left",
       "title": "Universal Kernel 4-Device Lockstep",
-      "sub": "18/18 pytest + 6-runtime 0-ULP bit-exact parity across iPhone SwiftUI, Android Cart Tablet, Desktop JSON + Trend, and C64 40x25 CRT.",
+      "sub": "18/18 pytest + 6-runtime 0-ULP bit-exact parity across handheld mobile, cart tablet, desktop JSON + trend, and 40x25 8-bit CRT.",
       "badge": "0-ULP 6-RUNTIME",
       "href": "universal-kernel/index.html",
-      "keywords": "universal kernel lockstep 4-device iphone android desktop c64 0-ulp c99 cpp rust jvm js python 18/18",
+      "keywords": "universal kernel lockstep 4-device mobile tablet desktop c64 0-ulp c99 c++17 rust jvm js python 18/18",
       "section": "Autonomy Lab"
     },
     {
@@ -196,8 +187,8 @@
     {
       "wing": "left",
       "title": "Unified Architecture Hub",
-      "sub": "Three public front doors, interactive 21-route consolidation explorer, qualitative five-embodiment studio, Option A IP-locked anatomical hardware index, dual-host static architecture, and launch checklist.",
-      "badge": "21-ROUTE IA · 5 EMBODIMENTS",
+      "sub": "Three public front doors, interactive 28-route consolidation explorer, qualitative five-embodiment studio, Option A IP-locked anatomical hardware index, dual-host static architecture, and launch checklist.",
+      "badge": "ARCHITECTURE \u00b7 5 EMBODIMENTS",
       "href": "unified-architecture/index.html",
       "keywords": "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock checklist",
       "section": "Autonomy Lab"
@@ -206,7 +197,7 @@
       "wing": "left",
       "title": "9-Sister Honeycomb Council & Hex Router",
       "sub": "Interactive flat-topped axial hexagonal lattice plotting all 9 Sisters around Zoe (0, 0), tracing shortest-path routes, domain mandates, and four 3-chair Council Routing Presets.",
-      "badge": "9 SISTERS · HEX",
+      "badge": "9 SISTERS \u00b7 HEX",
       "href": "unified-architecture/index.html#honeycomb-council",
       "keywords": "9 sisters honeycomb council hex router flat-topped axial lattice zoe gemma tosi mono tetra eliza sage flora lumen presets",
       "section": "Autonomy Lab"
@@ -318,6 +309,69 @@
       "href": "values/index.html#invariantsGrid",
       "keywords": "invariants advisory_only clinical_action_authorized cure_claim sentience_claimed",
       "section": "Values"
+    },
+    {
+      "wing": "right",
+      "title": "Engineering Labs Directory: All 20 Verified Workbenches",
+      "sub": "Unified searchable and category-filterable matrix indexing all 20 NuClide engineering studios across Flagship Products (3), Binary & Security (3), Biomechanics & Silicon (7), and Epistemic & Architecture (7).",
+      "badge": "20 WORKBENCHES",
+      "href": "labs/index.html",
+      "keywords": "labs directory 20 workbenches engineering studios search filter binary silicon biomechanics monographs",
+      "section": "Engineering Labs"
+    },
+    {
+      "wing": "left",
+      "title": "The NuClide Atelier: Point-Cloud Cinema & Five Interactive Exhibitions",
+      "sub": "Dedicated visual mathematics and printmaking gallery featuring a 4,800-particle morphing point-cloud sculpture, WebAudio harmonic pad, curatorial line reveal, and five live 16:10 canvas exhibition portals.",
+      "badge": "ATELIER HUB",
+      "href": "atelier/index.html",
+      "keywords": "atelier art gallery 4800 particles point cloud cinema exhibitions porcelain roses zoe portrait wreath 4100",
+      "section": "Creative Atelier"
+    },
+    {
+      "wing": "left",
+      "title": "Atelier No. 01: The Sovereign (Cursor-Tear Chiaroscuro)",
+      "sub": "Full-screen interactive chiaroscuro canvas across four playable reigns where saffron-lined cursor tears expose Ti-6Al-4V structural kinematics and binary proof schematics.",
+      "badge": "EXHIBITION 01",
+      "href": "atelier-sovereign/index.html",
+      "keywords": "atelier sovereign exhibition 01 cursor tear chiaroscuro four reigns alloy kinematics",
+      "section": "Creative Atelier"
+    },
+    {
+      "wing": "left",
+      "title": "Atelier No. 02: The Lens (Mineral Teal Halftone & Optical Loupe)",
+      "sub": "Five-chapter 380vh Mineral Teal procedural halftone scroll stage with a 200px circular 2.2x and 3.5x optical magnifier loupe resolving copperplate hatching.",
+      "badge": "EXHIBITION 02",
+      "href": "atelier-lens/index.html",
+      "keywords": "atelier lens exhibition 02 mineral teal halftone 200px optical loupe magnifier copperplate",
+      "section": "Creative Atelier"
+    },
+    {
+      "wing": "left",
+      "title": "Atelier No. 03: Five Forms (5-State Shader Metamorphosis)",
+      "sub": "Pinned 4-reticle metamorphosis HUD morphing Optical Prisms, Titanium Corset, Porcelain Roses, and Zoe Portrait across stone, halftone, capsules, glitch, and wireframe.",
+      "badge": "EXHIBITION 03",
+      "href": "atelier-forms/index.html",
+      "keywords": "atelier five forms exhibition 03 shader metamorphosis stone halftone capsules glitch wireframe",
+      "section": "Creative Atelier"
+    },
+    {
+      "wing": "left",
+      "title": "Atelier No. 04: The Vigil (Candlelight Torch & 9-Sister Sky)",
+      "sub": "Five-watch nocturnal passage featuring a procedural candlelight cursor torch, interactive 9-Sister hexagonal constellation, stained-glass mineral rosette, and living ASCII portrait.",
+      "badge": "EXHIBITION 04",
+      "href": "atelier-vigil/index.html",
+      "keywords": "atelier vigil exhibition 04 candlelight torch 9 sisters constellation stained glass living ascii",
+      "section": "Creative Atelier"
+    },
+    {
+      "wing": "left",
+      "title": "Atelier No. 05: Flora x Mineral & 15 Antique Botanical Woodcuts",
+      "sub": "Kinetic 60/30/10 specimen deck, copperplate-to-capsule split curtain, 960x600 local image halftone studio, and all 15 de-bleeded botanical woodcut emblems (Plates 4039-4100) with 920-particle stipple burst.",
+      "badge": "15 WOODCUTS",
+      "href": "atelier-woodcuts/index.html",
+      "keywords": "atelier woodcuts exhibition 05 flora mineral 15 botanical emblems plates 4039 4100 split curtain halftone studio",
+      "section": "Creative Atelier"
     }
   ]
 }

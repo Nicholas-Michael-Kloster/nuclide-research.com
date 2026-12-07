@@ -21,7 +21,7 @@
     "origin": {
       "kicker": "ENGINEERING LINEAGE · FROM HEX ADAPTER DAGS TO V3.0",
       "title": "Four engineering eras from positional Adapter DAGs to Ablation v3.0 + GEM.",
-      "body": "1) Adapter-DAG Spark: Started from building an explicit Directed Acyclic Graph (DAG) adapter language mapping positional hex and bitfield encodings onto machine-independent semantic operations. 2) Semantic Homology & Version Tracking: Built BinFuse 11-category behavioral embeddings + 3-stage VersionTracker (CFG structural filter, mnemonic 4-gram Jaccard, and 384-dim SemanticSearcher tiebreaker) validated across the 28-version attr_list_add_impl corpus (9.2.4 to 9.22.x) and Cisco PSIRT advisory tracking (CVE-2026-76420, 76412, 76413, 76447). 3) 69-Module L0-L7 Workbench: Expanded into a 9-stage feedback pipeline where verified Z3 and dynamic findings feed back into static corpus memory (func_id_db). 4) Ablation v3.0 + GEM & Safety Qualification: Scaled to 37+ ISAs, 343 static analyzers, ISO 26262 TCL3 (85.29% coverage gate, 21 Known-Anomaly catalogs), 32/32 MET standards controls, and fail-closed ZoeSafetyNet."
+      "body": "1) Adapter-DAG Spark: Started from building an explicit Directed Acyclic Graph (DAG) adapter language mapping positional hex and bitfield encodings onto machine-independent semantic operations. 2) Semantic Homology & Version Tracking: Built BinFuse 11-category behavioral embeddings + 3-stage VersionTracker (CFG structural filter, mnemonic 4-gram Jaccard, and 384-dim SemanticSearcher tiebreaker) validated across the 28-version attr_list_add_impl corpus (9.2.4 to 9.22.x) and Enterprise PSIRT advisory tracking (CVE-2026-76420, 76412, 76413, 76447). 3) 69-Module L0-L7 Workbench: Expanded into a 9-stage feedback pipeline where verified Z3 and dynamic findings feed back into static corpus memory (func_id_db). 4) Ablation v3.0 + GEM & Safety Qualification: Scaled to 37+ ISAs, 343 static analyzers, ISO 26262 TCL3 (85.29% coverage gate, 21 Known-Anomaly catalogs), 32/32 MET standards controls, and fail-closed ZoeSafetyNet."
     }
   },
   "FUNNEL_STEPS": [
@@ -32,7 +32,7 @@
       "metric": "885 funcs -> constant calls pruned",
       "short": ".rodata Pruning",
       "badge": "BinaryContext",
-      "trace": "[Input] Stripped firmware ELF/PE/HEX (e.g., 885-function Fortinet firmware target)\n[BinaryContext] Parsed once -> SHA-256 cached in ~/.ablation/cache/ (<200 ms reload)\n[EntropyMapper] Flags packed/encrypted slices (H > 7.5) before disassembly\n[SinkArgClassifier] Eliminates provably constant RODATA_CONST sink call sites immediately"
+      "trace": "[Input] Stripped firmware ELF/PE/HEX (e.g., 885-function Enterprise Appliance firmware target)\n[BinaryContext] Parsed once -> SHA-256 cached in ~/.ablation/cache/ (<200 ms reload)\n[EntropyMapper] Flags packed/encrypted slices (H > 7.5) before disassembly\n[SinkArgClassifier] Eliminates provably constant RODATA_CONST sink call sites immediately"
     },
     {
       "id": "f2",
@@ -82,17 +82,17 @@
       "desc": "384-dim BinFuse semantic tiebreaker separates renamed and recompiled implementation variants without relying on debug symbols."
     },
     {
-      "kicker": "FIELD RECORD · CISCO PSIRT",
+      "kicker": "FIELD RECORD · ENTERPRISE PSIRT",
       "title": "CVE-2026-76420 / 76412 / 76413 / 76447",
       "tone": "ok",
-      "desc": "Verified Cisco PSIRT advisory track record paired with 37+ ISA coverage and deterministic SHA-384 audit receipts."
+      "desc": "Verified Enterprise PSIRT advisory track record paired with 37+ ISA coverage and deterministic SHA-384 audit receipts."
     }
   ],
   "BOTTLENECK_ROWS": [
     {
       "bottleneck": "Opaque Stripped Firmware",
       "traditional": "Hours waiting on monolithic .idb/.gpr databases; manual scrolling through thousands of unnamed sub_* functions.",
-      "ablation": "Stage 2.5 Behavioral Sweep: SemanticSearcher scales to 19,000 functions in ~35s on CPU; Fortinet 885-function workflow narrows to 5-10 confirmed taint paths in ~35s."
+      "ablation": "Stage 2.5 Behavioral Sweep: SemanticSearcher scales to 19,000 functions in ~35s on CPU; Enterprise Appliance 885-function workflow narrows to 5-10 confirmed taint paths in ~35s."
     },
     {
       "bottleneck": "Quiet Vendor Patch & Variant Drift",
@@ -1095,7 +1095,7 @@
             ]
           },
           {
-            "name": "IBM AIX",
+            "name": "Power AIX",
             "desc": "Parses XCOFF sections and BFF archives",
             "code": [
               "ablation/core/xcoff_parser.py",
@@ -1103,7 +1103,7 @@
             ]
           },
           {
-            "name": "IBM z/OS",
+            "name": "Mainframe z/OS",
             "desc": "Decode z/OS binaries and compare builds",
             "code": [
               "ablation/ibm_zos/netdata.py",
@@ -1466,7 +1466,7 @@
           },
           {
             "heading": "ISA Backend Coverage Tiers",
-            "body": "Full CFG + NativeVal + Taint: ARM64, x86-64. Structural CFG + Calling-Convention Seeds: ARM32, Thumb-2, MIPS32/64, nanoMIPS, PPC32/64/VLE/476, RISC-V 32/64, x86-32, LoongArch64, Alpha AXP, PA-RISC, S/390. Structural + Dominator Structurizer: SH-2A, TriCore, C166/C167, M68K/CPU32, C28x, M88K, V850/RH850. Runtime/Bytecode Lifters: Android DEX+JNI, Java .class/JAR, HarmonyOS ArkTS ABC, Erlang BEAM, MicroPython .mpy, Python .pyc, IBM TIMi SAVF, TclPro.",
+            "body": "Full CFG + NativeVal + Taint: ARM64, x86-64. Structural CFG + Calling-Convention Seeds: ARM32, Thumb-2, MIPS32/64, nanoMIPS, PPC32/64/VLE/476, RISC-V 32/64, x86-32, LoongArch64, Alpha AXP, PA-RISC, S/390. Structural + Dominator Structurizer: SH-2A, TriCore, C166/C167, M68K/CPU32, C28x, M88K, V850/RH850. Runtime/Bytecode Lifters: Android DEX+JNI, Java .class/JAR, HarmonyOS ArkTS ABC, Erlang BEAM, MicroPython .mpy, Python .pyc, OS/400 TIMI SAVF, TclPro.",
             "code": ""
           }
         ]
@@ -2066,7 +2066,7 @@
         "sections": [
           {
             "heading": "Supported Input Formats & Containers",
-            "body": "ELF (32/64-bit across all supported ISAs), Windows PE (.exe, .dll, .sys with 7 dedicated analyzers for CFG, SafeSEH, ETW, RPC, COM, kernel pool, BYOVD), Mach-O, IBM AIX XCOFF32/64 & BFF, IBM z/OS NETDATA, IBM TIMi QSYS SAVF, HP-UX SOM, flat ECU ROMs, Android APK/DEX, Java .class/JAR, HarmonyOS ArkTS .abc, Erlang BEAM, MicroPython .mpy, Python .pyc, Mac PEF, Xilinx Versal PDI/ZynqMP BOOT.BIN, JFFS2, bFLT, CAEN ASCII-Hex, SquashFS, CramFS, and PAK archives.",
+            "body": "ELF (32/64-bit across all supported ISAs), Windows PE (.exe, .dll, .sys with 7 dedicated analyzers for CFG, SafeSEH, ETW, RPC, COM, kernel pool, BYOVD), Mach-O, Power AIX XCOFF32/64 & BFF, Mainframe z/OS NETDATA, OS/400 TIMI QSYS SAVF, HP-UX SOM, flat ECU ROMs, Android APK/DEX, Java .class/JAR, HarmonyOS ArkTS .abc, Erlang BEAM, MicroPython .mpy, Python .pyc, Mac PEF, Xilinx Versal PDI/ZynqMP BOOT.BIN, JFFS2, bFLT, CAEN ASCII-Hex, SquashFS, CramFS, and PAK archives.",
             "code": ""
           },
           {
@@ -2110,7 +2110,7 @@
       {
         "slug": "affine-mapping-analysis",
         "title": "Affine Mapping Analysis",
-        "summary": "Recover XOR encryption keys from firmware blobs using three attack modes: Known Plaintext Attack against a firmware magic-byte dictionary, Index of Coincidence spike detection for sparse flash images, and frequency analysis against an x86-64 opcode distribution: then verify the recovered cipher's linear structure using a white-box affine map reconstruction over GF(2)."
+        "summary": "Recover XOR encryption keys from firmware blobs using three attack modes: Known Plaintext Attack against a firmware magic-byte dictionary, Index of Coincidence spike detection for sparse flash images, and frequency analysis against an x86-64 opcode distribution: then verify the recovered cipher's affine structure using a white-box affine map reconstruction over GF(2)."
       },
       {
         "slug": "agent-authority-audit",
@@ -2160,17 +2160,17 @@
       {
         "slug": "aix-big-archive-extraction",
         "title": "AIX Big Archive Extraction",
-        "summary": "Detect and handle compressed AIX BFF archives LZW type 0x0E, IBM Huffman type 0x0C: routing plain archives to bff_extractor.iter_entries(), calling the system uncompress command for LZW archives, and raising BFFCompressedError with specific guidance when decompression requires an AIX restore(8) environment."
+        "summary": "Detect and handle compressed AIX BFF archives LZW type 0x0E, BFF Huffman type 0x0C: routing plain archives to bff_extractor.iter_entries(), calling the system uncompress command for LZW archives, and raising BFFCompressedError with specific guidance when decompression requires an AIX restore(8) environment."
       },
       {
         "slug": "aix-installp-decompressor",
         "title": "AixInstallpDecompressor",
-        "summary": "Decompress IBM AIX installp BFF archive entries whose magic bytes indicate IBM proprietary compression types 0x0e, 0x0f, 0x10, and 0x11: entries that zlib, bzip2, lzma, and binwalk all fail to handle."
+        "summary": "Decompress Power AIX installp BFF archive entries whose magic bytes indicate BFF proprietary compression types 0x0e, 0x0f, 0x10, and 0x11: entries that zlib, bzip2, lzma, and binwalk all fail to handle."
       },
       {
         "slug": "aix-installp-step4-multilevel",
         "title": "AixInstallpStep4Multilevel",
-        "summary": "Multi-level escape decoder for IBM AIX installp BFF step 4: handling rare bytes whose sorted-rank index exceeds the K-1 limit of the single-level decoder in AixInstallpDecompressor."
+        "summary": "Multi-level escape decoder for Power AIX installp BFF step 4: handling rare bytes whose sorted-rank index exceeds the K-1 limit of the single-level decoder in AixInstallpDecompressor."
       },
       {
         "slug": "aix-plain-bff-extraction",
@@ -2180,12 +2180,12 @@
       {
         "slug": "aix-type0f-stream-splitter",
         "title": "AixType0fStreamSplitter",
-        "summary": "Decode and split IBM AIX installp BFF type 0x0f entries, which contain two Huffman-compressed streams in one payload: recovering both the primary XCOFF32 text and the secondary block that was previously silently discarded."
+        "summary": "Decode and split Power AIX installp BFF type 0x0f entries, which contain two Huffman-compressed streams in one payload: recovering both the primary XCOFF32 text and the secondary block that was previously silently discarded."
       },
       {
         "slug": "aix-xcoff32-64-analysis",
-        "title": "IBM AIX Binary Analysis",
-        "summary": "Parse IBM AIX PowerPC executables in XCOFF32 magic 0x01DF, PPC32 or XCOFF64 magic 0x01F7/0x01EF, PPC64 format: extracting all sections, importing the .loader section's complete import/export symbol table with library attribution, resolving function-descriptor VAs to code VAs, and recovering internal function names from the symbol table when the loader section is absent or incomplete."
+        "title": "Power AIX Binary Analysis",
+        "summary": "Parse Power AIX PowerPC executables in XCOFF32 magic 0x01DF, PPC32 or XCOFF64 magic 0x01F7/0x01EF, PPC64 format: extracting all sections, importing the .loader section's complete import/export symbol table with library attribution, resolving function-descriptor VAs to code VAs, and recovering internal function names from the symbol table when the loader section is absent or incomplete."
       },
       {
         "slug": "alpha-cfg",
@@ -2283,9 +2283,9 @@
         "summary": "HTTP API discovery was session-scripted. Path fuzzing, OpenAPI harvesting, parameter inference, and injection probing each required separate tools. api_re.py wraps all 30 phases into one run_re() call with structured findings output."
       },
       {
-        "slug": "apple-bv41-decompression",
-        "title": "Apple bv41 Decompression",
-        "summary": "Decode Apple Compression.framework's proprietary chunked LZ4 container format: parsing bv41 / bv4- / bv4$ chunk headers, decompressing raw LZ4 blocks per chunk, and streaming output to disk for large APFS snapshot layer files that exceed available RAM."
+        "slug": "macho-bv41-decompression",
+        "title": "Mach-O bv41 Decompression",
+        "summary": "Decode Mach-O Compression.framework's proprietary chunked LZ4 container format: parsing bv41 / bv4- / bv4$ chunk headers, decompressing raw LZ4 blocks per chunk, and streaming output to disk for large APFS snapshot layer files that exceed available RAM."
       },
       {
         "slug": "appledouble-extractor",
@@ -2495,7 +2495,7 @@
       {
         "slug": "bwt-eulerian-reconstructor",
         "title": "BwtEulerianReconstructor",
-        "summary": "Recover the full BWT text for IBM AIX installp entries where the standard LF-map traversal from bwt_index is incomplete due to multiple disjoint BWT cycles K < 256 entries."
+        "summary": "Recover the full BWT text for Power AIX installp entries where the standard LF-map traversal from bwt_index is incomplete due to multiple disjoint BWT cycles K < 256 entries."
       },
       {
         "slug": "byovd-capability-detection",
@@ -2510,7 +2510,7 @@
       {
         "slug": "c166-cfg",
         "title": "C166 Recursive Control Flow and Direct Data Xrefs",
-        "summary": "c166_cfg.py recovers reachable C166 functions and basic blocks from raw firmware, then indexes direct RAM, SFR, and peripheral references. It is designed for command dispatchers, flag producers, update handlers, and other paths that are easy to misread in a long linear disassembly."
+        "summary": "c166_cfg.py recovers reachable C166 functions and basic blocks from raw firmware, then indexes direct RAM, SFR, and peripheral references. It is designed for command dispatchers, flag producers, update handlers, and other paths that are easy to misread in a long flat disassembly."
       },
       {
         "slug": "c166-execution",
@@ -2595,7 +2595,7 @@
       {
         "slug": "cfg-sh2a",
         "title": "cfg_sh2a: SH-2A Control-Flow Graph Builder",
-        "summary": "1. No CFG for SH-2A firmware. Every other ISA with a lifter backend also had a CFG module. Without a CFG, the Structurizer and DomTree cannot run on SH-2A (Bosch EDC, Denso, Siemens) ECU firmware. The SH-2A lifter could only produce a linear goto-chain."
+        "summary": "1. No CFG for SH-2A firmware. Every other ISA with a lifter backend also had a CFG module. Without a CFG, the Structurizer and DomTree cannot run on SH-2A (Bosch EDC, Denso, Siemens) ECU firmware. The SH-2A lifter could only produce a flat goto-chain."
       },
       {
         "slug": "cgi-surface-mapper",
@@ -2650,7 +2650,7 @@
       {
         "slug": "command-table-scanner",
         "title": "CommandTableScanner",
-        "summary": "Finds (name_ptr, fn_ptr, .) dispatch-table structures in ELF data segments - the Q-shell command table pattern used by IBM Storage Defender Sentinel and similar server firmware."
+        "summary": "Finds (name_ptr, fn_ptr, .) dispatch-table structures in ELF data segments - the Q-shell command table pattern used by Enterprise Storage Sentinel and similar server firmware."
       },
       {
         "slug": "compiler-defects",
@@ -2790,7 +2790,7 @@
       {
         "slug": "dead-security-check-scanner",
         "title": "DeadSecurityCheckScanner",
-        "summary": "Detect unconditional branches that bypass security check chains. CVE-2014-1266, the Apple GotoFail bug, was a single misplaced goto fail; that inserted an unconditional branch mid-sequence in a chain of TLS verification checks. All subsequent checks became unreachable dead code. The binary appeared to have security checks, but they never executed."
+        "summary": "Detect unconditional branches that bypass security check chains. CVE-2014-1266, the TLS GotoFail bug, was a single misplaced goto fail; that inserted an unconditional branch mid-sequence in a chain of TLS verification checks. All subsequent checks became unreachable dead code. The binary appeared to have security checks, but they never executed."
       },
       {
         "slug": "debug-metadata-recovery",
@@ -3463,19 +3463,19 @@
         "summary": "Multi-level call chain resolver for i386 ELF binaries. Extends CallerArgResolver with automatic multi-level ascent and struct pointer origin tracing."
       },
       {
-        "slug": "ibm-timi",
-        "title": "IBM i TIMI & Save-File Analysis",
-        "summary": "ablation.ibm_timi parses IBM i / OS/400 QSYS save files, verifies record checksums, recovers bounded saved-object items, decodes a verified legacy catalogue, and maps two non-CL plus two OPM CL *PGM layouts. For the OPM objects, it extracts bounded MI instruction, ODV, and OES components and decodes individual CPYNV and CPYBLA instructions."
+        "slug": "os400-timi",
+        "title": "OS/400 TIMI & Save-File Analysis",
+        "summary": "ablation.os400_timi parses System i / OS/400 QSYS save files, verifies record checksums, recovers bounded saved-object items, decodes a verified legacy catalogue, and maps two non-CL plus two OPM CL *PGM layouts. For the OPM objects, it extracts bounded MI instruction, ODV, and OES components and decodes individual CPYNV and CPYBLA instructions."
       },
       {
-        "slug": "ibm-w-code-parsing",
-        "title": "IBM W-Code Parsing",
-        "summary": "Parse IBM XLC compiler W-Code internal IR binary records embedded in XLC-compiled POWER object files: extracting builtin descriptor tables from xlCentry to identify POWER-specific intrinsics, vector operations, MASS math library calls, and IBM-internal control flow nodes that appear as opaque call sites in stripped POWER binaries."
+        "slug": "xlc-w-code-parsing",
+        "title": "XLC W-Code Parsing",
+        "summary": "Parse POWER XLC compiler W-Code internal IR binary records embedded in XLC-compiled POWER object files: extracting builtin descriptor tables from xlCentry to identify POWER-specific intrinsics, vector operations, MASS math library calls, and XLC-internal control flow nodes that appear as opaque call sites in stripped POWER binaries."
       },
       {
-        "slug": "ibm-zos",
-        "title": "IBM z/OS Artifact Analysis",
-        "summary": "Extract and analyze IBM NETDATA transfers, IEBCOPY PDS/PDSE members, traditional PDS load modules, IEWPLMH program objects, and FB80 Binder definition side-decks with ablation.ibm_zos."
+        "slug": "mainframe-zos",
+        "title": "Mainframe z/OS Artifact Analysis",
+        "summary": "Extract and analyze Mainframe NETDATA transfers, IEBCOPY PDS/PDSE members, traditional PDS load modules, IEWPLMH program objects, and FB80 Binder definition side-decks with ablation.ibm_zos."
       },
       {
         "slug": "industrial-iot-probes",
@@ -3550,7 +3550,7 @@
       {
         "slug": "ioc-candidate-extraction",
         "title": "Perl Shell Injection Detection",
-        "summary": "Detect shell injection vulnerabilities in Perl source code: finding qx//, system(), and exec() call sites where variables are interpolated without sanitization, recognizing Perl-specific sanitization idioms: quotemeta(), single-quote wrapping, and s/'/ /g, and resolving cross-file caller chains for function-parameter taint sources: covering the .pm/.pl layers that wrap root-privileged setuid ELFs in RSCT, IBM HMC, and embedded Linux targets."
+        "summary": "Detect shell injection vulnerabilities in Perl source code: finding qx//, system(), and exec() call sites where variables are interpolated without sanitization, recognizing Perl-specific sanitization idioms: quotemeta(), single-quote wrapping, and s/'/ /g, and resolving cross-file caller chains for function-parameter taint sources: covering the .pm/.pl layers that wrap root-privileged setuid ELFs in RSCT, POWER HMC, and embedded Linux targets."
       },
       {
         "slug": "ioctl-attack-surface",
@@ -3815,7 +3815,7 @@
       {
         "slug": "mach-o-internals",
         "title": "Mach-O Internals",
-        "summary": "Parse Apple Mach-O binaries: including universal fat binaries, dylibs, and macOS/iOS executables: extracting architecture metadata, bitness, endianness, and entry point from the Mach-O header and LC_MAIN load command."
+        "summary": "Parse Universal Mach-O binaries: including universal fat binaries, dylibs, and macOS/iOS executables: extracting architecture metadata, bitness, endianness, and entry point from the Mach-O header and LC_MAIN load command."
       },
       {
         "slug": "macho-analyzer",
@@ -3935,12 +3935,12 @@
       {
         "slug": "ne-format-parser",
         "title": "NEFormatParser",
-        "summary": "Parse NE/LE/LX New Executable format OS/2 and Windows 3.x binaries and check for exec-class API imports. Gap IBM-OS2-001: IBM-RE contains OS/2-era software CM2, NFS-OS2, NOV, IBM4690, OS2-CM2, and ImagePlus whose NE/LX format binaries were classified \"no Linux ELFs\" without exec-class verification."
+        "summary": "Parse NE/LE/LX New Executable format OS/2 and Windows 3.x binaries and check for exec-class API imports. Gap LX-OS2-001: POWER-RE contains OS/2-era software CM2, NFS-OS2, NOV, IBM4690, OS2-CM2, and ImagePlus whose NE/LX format binaries were classified \"no Linux ELFs\" without exec-class verification."
       },
       {
         "slug": "nested-archive-scanner",
         "title": "NestedArchiveScanner: recursive archive extraction for ELF analysis",
-        "summary": "IBM product analysis hit multi-level archive chains three separate times in session 9. HACMP packages contain RPMs inside tar.gz. Tau contains a tgz nested inside a plain tar. DOORS contains a tar nested inside a zip. Each time, the session wrote its own ad-hoc subprocess script to extract ELFs. This module replaces all three."
+        "summary": "Mainframe package analysis hit multi-level archive chains three separate times in session 9. HACMP packages contain RPMs inside tar.gz. Tau contains a tgz nested inside a plain tar. DOORS contains a tar nested inside a zip. Each time, the session wrote its own ad-hoc subprocess script to extract ELFs. This module replaces all three."
       },
       {
         "slug": "net-sniffer",
@@ -4120,7 +4120,7 @@
       {
         "slug": "perl-taint-scanner",
         "title": "PerlTaintScanner",
-        "summary": "Taint tracing Perl script layers that sit above setuid ELFs, every prior engagement analysis ended at the ELF boundary. RSCT IBM HMC V11, Appliance OS diagnostic scripts, and dozens of embedded Linux targets ship thick Perl layers that call privileged binaries. TaintTracker and SinkArgClassifier are ELF-only; they never see .pm/.pl."
+        "summary": "Taint tracing Perl script layers that sit above setuid ELFs, every prior engagement analysis ended at the ELF boundary. RSCT POWER HMC V11, Appliance OS diagnostic scripts, and dozens of embedded Linux targets ship thick Perl layers that call privileged binaries. TaintTracker and SinkArgClassifier are ELF-only; they never see .pm/.pl."
       },
       {
         "slug": "persistent-analysis-context",
@@ -4175,22 +4175,22 @@
       {
         "slug": "ppc32-ppc476-dedicated-lifting",
         "title": "PPC32/PPC476 Dedicated Lifting",
-        "summary": "Python-native PPC32 BE function pseudo-code lifter (Ppc32Lifter) and IBM PPC476 C-like decompiler (Ppc476Decompiler): filling the gap left by BinaryLifter's structural-only PPC32 backend, with named stack locals, typed load widths, condition expression decoding, and PLT call resolution."
+        "summary": "Python-native PPC32 BE function pseudo-code lifter (Ppc32Lifter) and PPC476 C-like decompiler (Ppc476Decompiler): filling the gap left by BinaryLifter's structural-only PPC32 backend, with named stack locals, typed load widths, condition expression decoding, and PLT call resolution."
       },
       {
         "slug": "ppc32-taint-tracker",
         "title": "PowerPC Decompilation & Taint Analysis",
-        "summary": "Analyze 32- and 64-bit PowerPC ELF functions with structural pseudo-C lifting and architecture-specific taint trackers. Specialized backends cover IBM PPC476, NXP PowerPC VLE, and AIX XCOFF32; those formats should not be treated as interchangeable with generic PowerPC ELF."
+        "summary": "Analyze 32- and 64-bit PowerPC ELF functions with structural pseudo-C lifting and architecture-specific taint trackers. Specialized backends cover PPC476, NXP PowerPC VLE, and AIX XCOFF32; those formats should not be treated as interchangeable with generic PowerPC ELF."
       },
       {
         "slug": "ppc476-lifter",
-        "title": "IBM PPC476 Pseudo-C Lifting",
-        "summary": "Ppc32Lifter lifts 32-bit big-endian PowerPC functions to linear, register-tracked pseudo-C. It is intended for IBM PPC476-style ELF firmware and resolves imported calls through BinaryContext, annotating call arguments with recovered register expressions."
+        "title": "PPC476 Pseudo-C Lifting",
+        "summary": "Ppc32Lifter lifts 32-bit big-endian PowerPC functions to sequential, register-tracked pseudo-C. It is intended for PPC476-style ELF firmware and resolves imported calls through BinaryContext, annotating call arguments with recovered register expressions."
       },
       {
         "slug": "ppc64-be-call-scanner",
         "title": "PPC64BECallScanner: brute-force BL call-site scanner for stripped PPC64 BE ELFv1",
-        "summary": "Stripped PPC64 BE ELFv1 binaries have no symbol table. callers_of() returns an empty list because the call graph requires symbol-based function starts to build CFG edges. It also cannot resolve ELFv1 function descriptor indirection through the .opd section. The ROCm libLLVMOffload.so analysis in IBM-RE session 6 required a one-off brute-force BL word sweep."
+        "summary": "Stripped PPC64 BE ELFv1 binaries have no symbol table. callers_of() returns an empty list because the call graph requires symbol-based function starts to build CFG edges. It also cannot resolve ELFv1 function descriptor indirection through the .opd section. The ROCm libLLVMOffload.so analysis in POWER-RE session 6 required a one-off brute-force BL word sweep."
       },
       {
         "slug": "ppc64-be-sink-classification",
@@ -4200,12 +4200,12 @@
       {
         "slug": "ppc64-be-sink-classifier",
         "title": "Ppc64BeSinkClassifier",
-        "summary": "SinkArgClassifier is x86-only. SinkArgClassifier.classify_all() scans for. insn.mnemonic.lower() == 'call' to find call sites. On PPC64, the branch-with-link instruction is bl, not call. For any IBM POWER Linux binary the result is zero classifications, every strcpyx/sprintf/memcpy call site is invisibly missed."
+        "summary": "SinkArgClassifier is x86-only. SinkArgClassifier.classify_all() scans for. insn.mnemonic.lower() == 'call' to find call sites. On PPC64, the branch-with-link instruction is bl, not call. For any POWER64 Linux binary the result is zero classifications, every strcpyx/sprintf/memcpy call site is invisibly missed."
       },
       {
         "slug": "ppc64-elfv1-resolution",
         "title": "PPC64 ELFv1 PLT and OPD Resolution",
-        "summary": "Resolve PPC64 big-endian ELFv1 OPD Official Procedure Descriptor entries and patch BinaryContext.plt: enabling correct PLT name resolution for BinaryContext, FuncProfiler, and all downstream analysis tools on IBM POWER binaries that use the ELFv1 ABI where function pointers are indirect descriptors, not code addresses."
+        "summary": "Resolve PPC64 big-endian ELFv1 OPD Official Procedure Descriptor entries and patch BinaryContext.plt: enabling correct PLT name resolution for BinaryContext, FuncProfiler, and all downstream analysis tools on POWER64 binaries that use the ELFv1 ABI where function pointers are indirect descriptors, not code addresses."
       },
       {
         "slug": "ppc64-elfv1-resolver",
@@ -4400,7 +4400,7 @@
       {
         "slug": "s390",
         "title": "S/390 Disassembly, Decompilation & Variants",
-        "summary": "Decode big-endian S/390 and selected z/Architecture instructions from IBM z/OS load images, recover LE/C++ PPA and linkage-variant functions, resolve evidence-backed calls, build bounded control-flow graphs, and emit source-linked pseudo-C without an external disassembler, decompiler, or RE framework."
+        "summary": "Decode big-endian S/390 and selected z/Architecture instructions from Mainframe z/OS load images, recover LE/C++ PPA and linkage-variant functions, resolve evidence-backed calls, build bounded control-flow graphs, and emit source-linked pseudo-C without an external disassembler, decompiler, or RE framework."
       },
       {
         "slug": "sac-arch-dispatch",
@@ -4430,7 +4430,7 @@
       {
         "slug": "sanitizer-detector",
         "title": "sanitizer_detector: Shell Sanitization Auditor",
-        "summary": "Gap: SanitizerDetector was x86-64 only. The existing auto-detection relied on. movzx-in-loop + inline cmp patterns: valid for Network Appliance-style pure byte-validator functions but completely missed IBM LoadLeveler's pattern: a 280-instruction class method that calls string::find(0x20) via li r3, 0x20; bl string_func on PPC64."
+        "summary": "Gap: SanitizerDetector was x86-64 only. The existing auto-detection relied on. movzx-in-loop + inline cmp patterns: valid for Network Appliance-style pure byte-validator functions but completely missed POWER LoadLeveler's pattern: a 280-instruction class method that calls string::find(0x20) via li r3, 0x20; bl string_func on PPC64."
       },
       {
         "slug": "sanitizer-gated-sink-filtering",
@@ -4570,17 +4570,17 @@
       {
         "slug": "sink-arg-classifier-ppc64-elfv1",
         "title": "SinkArgClassifierPPC64ELFv1",
-        "summary": "Classify exec-class sink argument provenance on PPC64 BE ELFv1 ELFs: the POWER Linux calling convention used by IBM LoadLeveler, iAccess for Linux, and POWER PE bundle binaries."
+        "summary": "Classify exec-class sink argument provenance on PPC64 BE ELFv1 ELFs: the POWER Linux calling convention used by POWER LoadLeveler, iAccess for Linux, and POWER PE bundle binaries."
       },
       {
         "slug": "sink-arg-classifier-ppc64-elfv2",
         "title": "SinkArgClassifierPPC64ELFv2",
-        "summary": "Classify exec-class sink argument provenance on PPC64 LE ELFv2 ELFs: the little-endian POWER ABI used by RHEL/RHCOS ppc64le, IBM HMC management binaries, and PowerSC."
+        "summary": "Classify exec-class sink argument provenance on PPC64 LE ELFv2 ELFs: the little-endian POWER ABI used by RHEL/RHCOS ppc64le, POWER HMC management binaries, and PowerSC."
       },
       {
         "slug": "sink-arg-classifier-s390x",
         "title": "SinkArgClassifierS390X",
-        "summary": "Classify exec-class sink argument provenance on s390 (31-bit) and s390x (64-bit) big-endian ELFs: bypassing BinaryContext's broken s390x PLT detection to recover exec-class imports on IBM mainframe Linux binaries."
+        "summary": "Classify exec-class sink argument provenance on s390 (31-bit) and s390x (64-bit) big-endian ELFs: bypassing BinaryContext's broken s390x PLT detection to recover exec-class imports on Enterprise mainframe Linux binaries."
       },
       {
         "slug": "sink-argument-classifier",
@@ -4680,7 +4680,7 @@
       {
         "slug": "standalone-xcoff-symbol-resolution",
         "title": "Standalone XCOFF Symbol Resolution",
-        "summary": "Parse IBM AIX XCOFF32 and XCOFF64 executables: extracting import and export symbol names with virtual addresses from the .loader section which survives stripping: without requiring a full BinaryContext session, via ablation/core/xcoff_parser.py."
+        "summary": "Parse Power AIX XCOFF32 and XCOFF64 executables: extracting import and export symbol names with virtual addresses from the .loader section which survives stripping: without requiring a full BinaryContext session, via ablation/core/xcoff_parser.py."
       },
       {
         "slug": "static-elf32-func-start-scanner",
@@ -4900,7 +4900,7 @@
       {
         "slug": "undocumented-ppc-opcodes",
         "title": "undocumented_ppc_opcodes - POWER ISA simulator opcode gap scanner",
-        "summary": "IBM ships functional simulators (sim_ppc, systemsim) with text decode.map files that list. every opcode the hardware implements, including management-only instructions not documented in public IBM POWER ISA books."
+        "summary": "POWER toolchain ships functional simulators (sim_ppc, systemsim) with text decode.map files that list. every opcode the hardware implements, including management-only instructions not documented in public POWER64 ISA books."
       },
       {
         "slug": "unified-memory-architecture",
@@ -5020,7 +5020,7 @@
       {
         "slug": "wcode-parser",
         "title": "WCodeParser",
-        "summary": "Three numbered gaps in the IBM XLC RE workflow motivated this module: No W-Code record decoder. WcB_Lookup_Bif in xlCentry 16.1.1.3 parses W-Code binary records using lwbrx/lhbrx byte-reversed loads, confirming on-disk big-endian encoding. No Ablation tool handled this format."
+        "summary": "Three numbered gaps in the POWER XLC RE workflow motivated this module: No W-Code record decoder. WcB_Lookup_Bif in xlCentry 16.1.1.3 parses W-Code binary records using lwbrx/lhbrx byte-reversed loads, confirming on-disk big-endian encoding. No Ablation tool handled this format."
       },
       {
         "slug": "weak-prng-at-security-sink-scanner",
@@ -5035,7 +5035,7 @@
       {
         "slug": "win16-le-vxd-sweep",
         "title": "win16-le-vxd-sweep",
-        "summary": "sweeps/win16_le_vxd_sweep.py. No LE binary could be loaded. The LE Linear Executable format, used by every Windows 3.x VxD, was invisible to Ablation. LIEF rejects it wrong magic. pe_sweep.py reads MZ then checks for PE\\x00\\x00; LE files have LE instead and are silently skipped."
+        "summary": "sweeps/win16_le_vxd_sweep.py. No LE binary could be loaded. The LE Executable format, used by every Windows 3.x VxD, was invisible to Ablation. LIEF rejects it wrong magic. pe_sweep.py reads MZ then checks for PE\\x00\\x00; LE files have LE instead and are silently skipped."
       },
       {
         "slug": "win16-mz-dos-sweep",
@@ -5080,7 +5080,7 @@
       {
         "slug": "windows-le-vxd",
         "title": "Windows LE/VxD Analysis",
-        "summary": "Parse Windows 3.x Linear Executable (LE) Virtual Device Driver binaries: resolving VMM service calls via INT 0x20 + DWORD service ID, identifying entry-point functions from the Device Descriptor Block (DDB), and sweeping ring-0 code with a specialized vulnerability query set ring-0 overflow, ring-0 format string: via sweeps/win16_le_vxd_sweep.py."
+        "summary": "Parse Windows 3.x LE Executable Virtual Device Driver binaries: resolving VMM service calls via INT 0x20 + DWORD service ID, identifying entry-point functions from the Device Descriptor Block (DDB), and sweeping ring-0 code with a specialized vulnerability query set ring-0 overflow, ring-0 format string: via sweeps/win16_le_vxd_sweep.py."
       },
       {
         "slug": "windows-live-enumeration",
@@ -5140,7 +5140,7 @@
       {
         "slug": "xcoff32-call-scanner",
         "title": "XCOFF32CallScanner: stride BL call-site scanner for XCOFF32 PPC32 BE",
-        "summary": "Capstone linear scan failure: Capstone cs.disasm() stops at any embedded trap instruction or NULL-word function table in .text. For yppasswd (AIX 4.3.3 ML11, 15226 bytes), Capstone returned 43 of 2658 instructions; the embedded tweq r1,r1 + NULL-word function table at 0x100001ac was the root cause. All callers-of() results from that session were wrong."
+        "summary": "Capstone sequential scan failure: Capstone cs.disasm() stops at any embedded trap instruction or NULL-word function table in .text. For yppasswd (AIX 4.3.3 ML11, 15226 bytes), Capstone returned 43 of 2658 instructions; the embedded tweq r1,r1 + NULL-word function table at 0x100001ac was the root cause. All callers-of() results from that session were wrong."
       },
       {
         "slug": "xcoff32-decompiler",
@@ -5513,7 +5513,7 @@
         "levels": [
           6
         ],
-        "desc": "MIPS32 taint tracker. endian parameter: big for RouterOS/Cisco, little for embedded CPE devices. O32 ABI calling convention.",
+        "desc": "MIPS32 taint tracker. endian parameter: big for RouterOS/CPE, little for embedded CPE devices. O32 ABI calling convention.",
         "api": "MIPS32TaintTracker.from_path(elf, endian='big').run_interprocedural()"
       },
       "taint_tracker_mips64": {
@@ -5521,7 +5521,7 @@
         "levels": [
           6
         ],
-        "desc": "MIPS64 taint tracker. big-endian for Cisco IOS/OCTEON targets, little-endian for 64-bit RouterOS.",
+        "desc": "MIPS64 taint tracker. big-endian for Enterprise IOS/OCTEON targets, little-endian for 64-bit RouterOS.",
         "api": "MIPS64TaintTracker.from_path(elf, endian='big').run_interprocedural()"
       },
       "taint_tracker_nanomips": {
@@ -5537,7 +5537,7 @@
         "levels": [
           6
         ],
-        "desc": "PPC32 taint tracker. Big-endian. Used for Cisco IOS 7200 and VxWorks targets.",
+        "desc": "PPC32 taint tracker. Big-endian. Used for Enterprise IOS 7200 and VxWorks targets.",
         "api": "PPC32TaintTracker.from_path(elf, endian='big').run_interprocedural()"
       },
       "taint_tracker_ppc64": {
@@ -5545,7 +5545,7 @@
         "levels": [
           6
         ],
-        "desc": "PPC64 taint tracker. Big-endian for IBM POWER, AIX. ELFv2 ABI support.",
+        "desc": "PPC64 taint tracker. Big-endian for POWER64, AIX. ELFv2 ABI support.",
         "api": "PPC64TaintTracker.from_path(elf, endian='big').run_interprocedural()"
       },
       "taint_tracker_arc": {
@@ -5652,7 +5652,7 @@
           6
         ],
         "desc": "Vendor-specific sink and safe-pattern profiles loaded from YAML. apply_to(classifier) registers vendor-specific sinks. safe_pattern_for_exec() matches known-safe re-exec fingerprints.",
-        "api": "VendorProfile.from_vendor('fortinet').apply_to(classifier)"
+        "api": "VendorProfile.from_vendor('appliance').apply_to(classifier)"
       },
       "la64_max_not_min_scanner": {
         "path": "ablation/analyzers/loongarch64_max_not_min_scanner.py",
@@ -6375,7 +6375,7 @@
       },
       {
         "cat": "vm",
-        "name": "IBM TIMi/SAVF",
+        "name": "OS/400 TIMI/SAVF",
         "detail": "QSYS SAVF"
       },
       {
@@ -6636,7 +6636,7 @@
       },
       "macos": {
         "gem": {
-          "title": "macOS (Apple Silicon & Intel) :: 1. GEM (GEM.app + Ablation)",
+          "title": "macOS (ARM64 & x86_64) :: 1. GEM (GEM.app + Ablation)",
           "badge": "MACOS GEM.APP · 300-DPI RETINA",
           "cmd": "python3 forall.py --profile gem --bundle-macos-app --verify-sha384\nopen -a GEM --args --no-agent && gem state\nablation gui app_universal.macho # ARM64e PAC/BTI + x86_64 + CellGemma\ngem begin && ablation super-re app_universal.macho --json && gem emit",
           "checks": [

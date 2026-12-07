@@ -3,6 +3,71 @@
  * Scoped cleanly under body.a64-body / .a64-shell so #nuclideSplitBar and .zs-footer stay untouched.
  */
 
+body.a64-body,
+html[data-theme="dark"] body.a64-body,
+html[data-theme="dark"] .a64-shell,
+html[data-theme="nocturnal"] body.a64-body,
+html[data-theme="nocturnal"] .a64-shell {
+  --bg: #090B0E;
+  --surface: #12171E;
+  --surface-alt: #0D1116;
+  --border: #2E3B4B;
+  --text: #ECE8DC;
+  --muted: #C5C0B2;
+  --btn-bg: #181F28;
+  --btn-fg: #ECE8DC;
+  --btn-hover-bg: #202A36;
+  --btn-active-bg: #72C7E3;
+  --btn-active-fg: #090B0E;
+  --crt-bg: #050709;
+  --crt-fg: #8BF2BE;
+  --crt-border: #2E6E86;
+  --code-bg: #050709;
+  --code-fg: #ECE8DC;
+  --banner-bg: #0D1116;
+  --banner-fg: #ECE8DC;
+  --error-bg: #4D1018;
+  --error-fg: #FFEBEE;
+  --error-border: #FF8F9E;
+  --badge-bg: #102630;
+  --badge-fg: #9BD9EE;
+  --progress-track: #050709;
+  --progress-fill: #72C7E3;
+  --focus-ring: #72C7E3;
+}
+
+html[data-theme="light"] body.a64-body,
+html[data-theme="light"] .a64-shell,
+html[data-theme="vellum"] body.a64-body,
+html[data-theme="vellum"] .a64-shell {
+  --bg: #F4F1E8;
+  --surface: #FAF8F2;
+  --surface-alt: #EAE5D7;
+  --border: #6A727E;
+  --text: #0D1014;
+  --muted: #2B3138;
+  --btn-bg: #EFECE1;
+  --btn-fg: #0D1014;
+  --btn-hover-bg: #E3DEC9;
+  --btn-active-bg: #15485A;
+  --btn-active-fg: #FFFFFF;
+  --crt-bg: #090B0E;
+  --crt-fg: #B8F5D2;
+  --crt-border: #2E6E86;
+  --code-bg: #EFECE1;
+  --code-fg: #0D1014;
+  --banner-bg: #EAE5D7;
+  --banner-fg: #0D1014;
+  --error-bg: #FDE8EB;
+  --error-fg: #6B0F1C;
+  --error-border: #A11C2F;
+  --badge-bg: #15485A;
+  --badge-fg: #FFFFFF;
+  --progress-track: #DDD7C5;
+  --progress-fill: #15485A;
+  --focus-ring: #15485A;
+}
+
 html[data-theme="c64"] body.a64-body,
 html[data-theme="c64"] .a64-shell {
   --bg: #1b2273;
@@ -33,66 +98,6 @@ html[data-theme="c64"] .a64-shell {
   --focus-ring: #ffe875;
 }
 
-html[data-theme="nocturnal"] body.a64-body,
-html[data-theme="nocturnal"] .a64-shell {
-  --bg: #0b101b;
-  --surface: #141c2e;
-  --surface-alt: #0f1624;
-  --border: #5c76a3;
-  --text: #f0f5fc;
-  --muted: #c2d0e6;
-  --btn-bg: #19243b;
-  --btn-fg: #f7faff;
-  --btn-hover-bg: #233252;
-  --btn-active-bg: #8bf2be;
-  --btn-active-fg: #061c12;
-  --crt-bg: #070c14;
-  --crt-fg: #90f5c4;
-  --crt-border: #4e9e79;
-  --code-bg: #080d16;
-  --code-fg: #dce8fa;
-  --banner-bg: #111b2e;
-  --banner-fg: #eaf2ff;
-  --error-bg: #4d1018;
-  --error-fg: #ffebee;
-  --error-border: #ff8f9e;
-  --badge-bg: #0b1626;
-  --badge-fg: #90f5c4;
-  --progress-track: #09101a;
-  --progress-fill: #8bf2be;
-  --focus-ring: #ffd866;
-}
-
-html[data-theme="vellum"] body.a64-body,
-html[data-theme="vellum"] .a64-shell {
-  --bg: #f5f0e4;
-  --surface: #fffdf8;
-  --surface-alt: #e9e2d1;
-  --border: #4f586b;
-  --text: #161a24;
-  --muted: #394152;
-  --btn-bg: #e5decb;
-  --btn-fg: #12161f;
-  --btn-hover-bg: #d7ceba;
-  --btn-active-bg: #18274a;
-  --btn-active-fg: #ffffff;
-  --crt-bg: #141a2b;
-  --crt-fg: #b8f5d2;
-  --crt-border: #3a4663;
-  --code-bg: #ece5d5;
-  --code-fg: #141822;
-  --banner-bg: #e7dfc9;
-  --banner-fg: #151924;
-  --error-bg: #fde8eb;
-  --error-fg: #6b0f1c;
-  --error-border: #a11c2f;
-  --badge-bg: #18274a;
-  --badge-fg: #ffffff;
-  --progress-track: #d9d0bc;
-  --progress-fill: #18274a;
-  --focus-ring: #9e2a00;
-}
-
 .a64-shell *,
 .a64-shell *::before,
 .a64-shell *::after {
@@ -105,10 +110,10 @@ html[data-theme="vellum"] .a64-shell {
 
 body.a64-body {
   margin: 0;
-  font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", sans-serif);
   background-color: var(--bg);
   color: var(--text);
-  line-height: 1.55;
+  line-height: 1.6;
   font-size: 16px;
   overflow-x: clip;
 }
@@ -146,7 +151,7 @@ body.a64-body.ns-split-ready {
 
 .a64-shell .zs-licensing-copy {
   margin: 0;
-  max-width: 68ch;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -168,7 +173,10 @@ body.a64-body.ns-split-ready {
 }
 
 .a64-shell h1 {
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
   margin-bottom: 0.35rem;
 }
 
@@ -184,6 +192,8 @@ body.a64-body.ns-split-ready {
 
 .a64-shell p {
   margin-top: 0;
+  max-width: 64ch;
+  line-height: 1.6;
   color: var(--text);
 }
 
@@ -242,8 +252,8 @@ body.a64-body.ns-split-ready {
 
 .a64-shell .subtitle {
   margin: 0;
-  max-width: 68ch;
-  line-height: 1.55;
+  max-width: 64ch;
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -298,7 +308,7 @@ body.a64-body.ns-split-ready {
   background-color: var(--banner-bg);
   color: var(--banner-fg);
   font-size: 0.88rem;
-  font-family: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", "DejaVu Sans Mono", ui-monospace, monospace);
   overflow-wrap: anywhere;
 }
 
@@ -317,9 +327,10 @@ body.a64-body.ns-split-ready {
 
 .a64-shell .tab-panel {
   background-color: var(--surface);
-  border: 2px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.2rem;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.34)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .a64-shell .panel-header {
@@ -328,8 +339,8 @@ body.a64-body.ns-split-ready {
 
 .a64-shell .panel-header p {
   margin-bottom: 0;
-  max-width: 68ch;
-  line-height: 1.55;
+  max-width: 64ch;
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -408,7 +419,8 @@ body.a64-body.ns-split-ready {
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--crt-border);
   color: var(--crt-fg);
-  font-family: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", "DejaVu Sans Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -418,7 +430,7 @@ body.a64-body.ns-split-ready {
   padding: 0.4rem;
   background-color: var(--crt-bg);
   color: var(--crt-fg);
-  font-family: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", "DejaVu Sans Mono", ui-monospace, monospace);
   font-size: clamp(0.75rem, 1.35vw, 0.98rem);
   line-height: 1.32;
   white-space: pre;
@@ -464,7 +476,8 @@ body.a64-body.ns-split-ready {
 
 .a64-shell .metric-list dd {
   margin: 0.15rem 0 0;
-  font-family: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", "DejaVu Sans Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   color: var(--text);
 }
@@ -477,6 +490,7 @@ body.a64-body.ns-split-ready {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .a64-shell .data-table th,
@@ -499,7 +513,8 @@ body.a64-body.ns-split-ready {
   border: 1px solid var(--border);
   background-color: var(--code-bg);
   color: var(--code-fg);
-  font-family: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", "DejaVu Sans Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.82rem;
   line-height: 1.4;
   max-height: 290px;
@@ -532,21 +547,23 @@ body.a64-body.ns-split-ready {
 .a64-shell .score-big {
   margin: 0 0 0.35rem;
   font-size: 1.12rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .a64-shell .score-sub {
   margin: 0;
   font-size: 0.86rem;
   color: var(--muted);
-  font-family: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", "DejaVu Sans Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
 .a64-shell .muted-note {
   font-size: 0.88rem;
   color: var(--muted);
-  max-width: 68ch;
-  line-height: 1.55;
+  max-width: 64ch;
+  line-height: 1.6;
 }
 
 .a64-shell .badge {
@@ -556,7 +573,8 @@ body.a64-body.ns-split-ready {
   background-color: var(--badge-bg);
   color: var(--badge-fg);
   border: 1px solid var(--border);
-  font-family: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", "DejaVu Sans Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.85rem;
 }
 

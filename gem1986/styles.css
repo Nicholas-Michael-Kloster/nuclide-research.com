@@ -25,7 +25,7 @@ body.gm-body[data-gem-theme="gem-color"] {
   --tty-bg: #0c1912;
   --tty-fg: #5bf799;
   --shadow-ink: rgba(16, 22, 26, 0.85);
-  --font-ui: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-ui: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
 }
 
 body.gm-body[data-gem-theme="sm124-mono"] {
@@ -50,33 +50,33 @@ body.gm-body[data-gem-theme="sm124-mono"] {
   --tty-bg: #000000;
   --tty-fg: #ffffff;
   --shadow-ink: #000000;
-  --font-ui: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-ui: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
 }
 
 body.gm-body,
 body.gm-body[data-gem-theme="dark-nocturnal"] {
-  --desk-a: #0d131a;
-  --desk-b: #16202b;
-  --win-bg: #121820;
-  --win-surface: #18202a;
-  --win-chrome: #1e2835;
-  --win-ink: #eef4f8;
-  --win-muted: #b4c3cf;
-  --win-border: #b4c3cf;
-  --accent-primary: #66ccf2;
-  --accent-early: #5edbd0;
-  --accent-late: #e09be0;
-  --accent-warn: #ffb84d;
-  --accent-stop: #ff7a7a;
-  --accent-ok: #6fe39c;
-  --card-stop-bg: #2a161b;
-  --card-wait-bg: #292014;
-  --card-note-bg: #12261c;
-  --grid-line: #7a8fa0;
-  --tty-bg: #08100c;
-  --tty-fg: #72ffaa;
-  --shadow-ink: #05080b;
-  --font-ui: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --desk-a: #090B0E;
+  --desk-b: #0D1116;
+  --win-bg: #12171E;
+  --win-surface: #181F28;
+  --win-chrome: #1D2631;
+  --win-ink: #ECE8DC;
+  --win-muted: #C5C0B2;
+  --win-border: #B8B3A6;
+  --accent-primary: #72C7E3;
+  --accent-early: #5EDBD0;
+  --accent-late: #E09BE0;
+  --accent-warn: #FBBF24;
+  --accent-stop: #FB7185;
+  --accent-ok: #34D399;
+  --card-stop-bg: #2A141A;
+  --card-wait-bg: #291E10;
+  --card-note-bg: #10251A;
+  --grid-line: #6F8094;
+  --tty-bg: #050709;
+  --tty-fg: #72FFAA;
+  --shadow-ink: #050709;
+  --font-ui: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
 }
 
 body.gm-body {
@@ -140,7 +140,7 @@ body.gm-body.ns-split-ready {
   border: 1px solid var(--zs-rule-strong);
   background: var(--zs-surface);
   color: var(--zs-ink);
-  font-family: var(--zs-sans);
+  font-family: var(--font-sans, var(--zs-sans));
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -154,7 +154,7 @@ body.gm-body.ns-split-ready {
 
 .gm-shell .zs-licensing-copy {
   margin: 0;
-  max-width: 68ch;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -660,6 +660,7 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
 .gm-shell .kpi-val {
   font-size: 19px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   margin-top: 2px;
   color: var(--win-ink);
 }
@@ -886,6 +887,7 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .rule-card.fired-note .rule-
   text-align: center;
   font-size: 11px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   background: var(--win-bg);
   color: var(--win-ink);
 }
@@ -1026,6 +1028,7 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .rule-card.fired-note .rule-
   width: 100%;
   border-collapse: collapse;
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 
 .gm-shell table.kernel-table th,

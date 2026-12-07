@@ -5,54 +5,54 @@
    ========================================================================== */
 
 :root {
-  --zs-bg: #09090B;
-  --zs-bg-elev: #0F0F14;
-  --zs-surface: #14141B;
-  --zs-surface-2: #1B1B24;
-  --zs-well: #07070A;
-  --zs-ink: #F4F4F5;
-  --zs-ink-soft: #D4D4D8;
-  --zs-ink-muted: #A1A1AA;
+  --zs-bg: #090B0E;
+  --zs-bg-elev: #0D1116;
+  --zs-surface: #12171E;
+  --zs-surface-2: #181F28;
+  --zs-well: #050709;
+  --zs-ink: #ECE8DC;
+  --zs-ink-soft: #C5C0B2;
+  --zs-ink-muted: #9E998B;
   --zs-accent: #E11D48;
   --zs-accent-soft: #FB7185;
   --zs-accent-ink: #FFFFFF;
-  --zs-teal: #14B8A6;
-  --zs-teal-text: #2DD4BF;
+  --zs-teal: #2E6E86;
+  --zs-teal-text: #72C7E3;
   --zs-emerald: #34D399;
   --zs-emerald-text: #34D399;
   --zs-amber: #FBBF24;
-  --zs-rule: rgba(255, 255, 255, 0.10);
-  --zs-rule-strong: rgba(255, 255, 255, 0.18);
-  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --zs-shadow-window: 0 28px 72px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --zs-shadow-card: 0 14px 36px -16px rgba(0, 0, 0, 0.54);
-  --zs-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --zs-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --zs-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  --zs-rule: rgba(236, 232, 220, 0.09);
+  --zs-rule-strong: rgba(236, 232, 220, 0.18);
+  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --zs-shadow-window: 0 28px 72px -20px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(236, 232, 220, 0.09);
+  --zs-shadow-card: 0 14px 36px -16px rgba(0, 0, 0, 0.58);
+  --zs-sans: "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif;
+  --zs-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --zs-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 }
 
 body[data-theme="vellum"] {
-  --zs-bg: #FAF9F6;
-  --zs-bg-elev: #F3F2EE;
-  --zs-surface: #FFFFFF;
-  --zs-surface-2: #F4F4F6;
-  --zs-well: #0B0D13;
-  --zs-ink: #09090B;
-  --zs-ink-soft: #27272A;
-  --zs-ink-muted: #52525B;
-  --zs-accent: #BE123C;
-  --zs-accent-soft: #9F1239;
+  --zs-bg: #F4F1E8;
+  --zs-bg-elev: #EAE5D7;
+  --zs-surface: #FAF8F2;
+  --zs-surface-2: #EFECE1;
+  --zs-well: #0D1116;
+  --zs-ink: #0D1014;
+  --zs-ink-soft: #2B3138;
+  --zs-ink-muted: #4A525D;
+  --zs-accent: #9F1239;
+  --zs-accent-soft: #881337;
   --zs-accent-ink: #FFFFFF;
-  --zs-teal: #0F766E;
-  --zs-teal-text: #0F766E;
-  --zs-emerald: #047857;
-  --zs-emerald-text: #065F46;
-  --zs-amber: #92400E;
-  --zs-rule: rgba(9, 9, 11, 0.12);
-  --zs-rule-strong: rgba(9, 9, 11, 0.22);
-  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --zs-shadow-window: 0 24px 60px -20px rgba(9, 9, 11, 0.14), 0 0 0 1px rgba(9, 9, 11, 0.09);
-  --zs-shadow-card: 0 10px 28px -12px rgba(9, 9, 11, 0.08);
+  --zs-teal: #1B5266;
+  --zs-teal-text: #15485A;
+  --zs-emerald: #065F46;
+  --zs-emerald-text: #064E3B;
+  --zs-amber: #78350F;
+  --zs-rule: rgba(13, 16, 20, 0.10);
+  --zs-rule-strong: rgba(13, 16, 20, 0.19);
+  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  --zs-shadow-window: 0 24px 60px -20px rgba(13, 16, 20, 0.13), 0 0 0 1px rgba(13, 16, 20, 0.10);
+  --zs-shadow-card: 0 10px 28px -12px rgba(13, 16, 20, 0.08);
 }
 
 body[data-aura="aqua"] { --zs-accent: #14B8A6; --zs-accent-soft: #2DD4BF; --zs-accent-ink: #09090B; }
@@ -61,11 +61,11 @@ body[data-aura="mint"] { --zs-accent: #10B981; --zs-accent-soft: #34D399; --zs-a
 body[data-aura="orchid"] { --zs-accent: #9333EA; --zs-accent-soft: #C084FC; --zs-accent-ink: #FFFFFF; }
 body[data-aura="rose"] { --zs-accent: #E11D48; --zs-accent-soft: #FDA4AF; --zs-accent-ink: #FFFFFF; }
 
-body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #0F766E; --zs-accent-soft: #115E59; --zs-accent-ink: #FFFFFF; }
-body[data-theme="vellum"][data-aura="gold"] { --zs-accent: #92400E; --zs-accent-soft: #92400E; --zs-accent-ink: #FFFFFF; }
-body[data-theme="vellum"][data-aura="mint"] { --zs-accent: #047857; --zs-accent-soft: #065F46; --zs-accent-ink: #FFFFFF; }
-body[data-theme="vellum"][data-aura="orchid"] { --zs-accent: #7E22CE; --zs-accent-soft: #6B21A8; --zs-accent-ink: #FFFFFF; }
-body[data-theme="vellum"][data-aura="rose"] { --zs-accent: #BE123C; --zs-accent-soft: #9F1239; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #15485A; --zs-accent-soft: #154050; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="gold"] { --zs-accent: #78350F; --zs-accent-soft: #78350F; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="mint"] { --zs-accent: #065F46; --zs-accent-soft: #064E3B; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="orchid"] { --zs-accent: #6B21A8; --zs-accent-soft: #581C87; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="rose"] { --zs-accent: #9F1239; --zs-accent-soft: #881337; --zs-accent-ink: #FFFFFF; }
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -84,7 +84,7 @@ body {
   color: var(--zs-ink);
   font-family: var(--zs-sans);
   font-size: 1rem;
-  line-height: 1.62;
+  line-height: 1.6;
   overflow-x: clip;
   max-width: 100%;
   -webkit-font-smoothing: antialiased;
@@ -103,6 +103,7 @@ a {
 
 code, pre, kbd, samp {
   font-family: var(--zs-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 code {
@@ -192,7 +193,7 @@ body[data-theme="vellum"] :focus-visible {
 
 .zs-licensing-copy {
   margin: 0;
-  max-width: min(66ch, 100%);
+  max-width: min(64ch, 100%);
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -277,15 +278,15 @@ body[data-theme="vellum"] :focus-visible {
 
 .zs-lead {
   margin: 0;
-  max-width: 66ch;
+  max-width: 64ch;
   font-size: 1.02rem;
-  line-height: 1.62;
+  line-height: 1.6;
   color: var(--zs-ink-soft);
 }
 
 .ru-prose {
-  max-width: 66ch;
-  line-height: 1.62;
+  max-width: 64ch;
+  line-height: 1.6;
   color: var(--zs-ink-soft);
 }
 
@@ -294,7 +295,7 @@ body[data-theme="vellum"] :focus-visible {
   flex-direction: column;
   gap: 12px;
   padding: 22px;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 1px solid var(--zs-rule);
   background: var(--zs-surface);
   box-shadow: var(--zs-shadow-card), var(--zs-specular);
@@ -312,7 +313,7 @@ body[data-theme="vellum"] :focus-visible {
 .zs-card p,
 .zs-card li {
   margin: 0;
-  max-width: 66ch;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -364,28 +365,28 @@ body[data-theme="vellum"] :focus-visible {
 }
 
 .zs-btn-primary {
-  background: #F4F4F5;
-  border-color: #F4F4F5;
-  color: #09090B;
-  font-weight: 640;
+  background: #ECE8DC;
+  border-color: #ECE8DC;
+  color: #090B0E;
+  font-weight: 620;
 }
 
 .zs-btn-primary:hover {
-  background: #E4E4E7;
-  border-color: #E4E4E7;
-  color: #09090B;
+  background: #FAF8F2;
+  border-color: #FAF8F2;
+  color: #090B0E;
 }
 
 body[data-theme="vellum"] .zs-btn-primary {
-  background: #09090B;
-  border-color: #09090B;
-  color: #FAF9F6;
+  background: #0D1014;
+  border-color: #0D1014;
+  color: #FAF8F2;
 }
 
 body[data-theme="vellum"] .zs-btn-primary:hover {
-  background: #27272A;
-  border-color: #27272A;
-  color: #FAF9F6;
+  background: #181F28;
+  border-color: #181F28;
+  color: #FAF8F2;
 }
 
 .zs-btn-ghost {
@@ -483,15 +484,15 @@ body[data-theme="vellum"] .zs-btn-primary:hover {
   position: relative;
   padding: 42px 0 56px;
   background:
-    radial-gradient(ellipse 68% 46% at 50% 8%, rgba(225, 29, 72, 0.10), transparent 70%),
-    radial-gradient(ellipse 52% 40% at 78% 24%, rgba(20, 184, 166, 0.08), transparent 68%),
+    radial-gradient(ellipse 68% 46% at 50% 8%, rgba(46, 110, 134, 0.12), transparent 70%),
+    radial-gradient(ellipse 52% 40% at 78% 24%, rgba(225, 29, 72, 0.06), transparent 68%),
     var(--zs-bg);
 }
 
 body[data-theme="vellum"] .zs-hero {
   background:
-    radial-gradient(ellipse 68% 46% at 50% 8%, rgba(190, 18, 60, 0.05), transparent 70%),
-    radial-gradient(ellipse 52% 40% at 78% 24%, rgba(15, 118, 110, 0.045), transparent 68%),
+    radial-gradient(ellipse 68% 46% at 50% 8%, rgba(27, 82, 102, 0.06), transparent 70%),
+    radial-gradient(ellipse 52% 40% at 78% 24%, rgba(159, 18, 57, 0.035), transparent 68%),
     var(--zs-bg);
 }
 
@@ -518,14 +519,14 @@ body[data-theme="vellum"] .zs-hero {
 
 .ru-quote {
   margin: 0;
-  max-width: 66ch;
+  max-width: 64ch;
   padding: 14px 18px;
   border-left: 3px solid var(--zs-teal-text);
   background: var(--zs-surface);
   border-radius: 0 10px 10px 0;
   color: var(--zs-ink-soft);
   font-style: italic;
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
 .ru-cta-row {
@@ -540,6 +541,7 @@ body[data-theme="vellum"] .zs-hero {
   font-weight: 760;
   letter-spacing: -0.02em;
   color: var(--zs-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .ru-kpi-ruby { color: var(--zs-accent-soft); }
@@ -637,9 +639,9 @@ body[data-theme="vellum"] .zs-hero {
 .ru-svg-well {
   padding: 14px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #0B0D13;
-  color: #F4F4F5;
+  border: 1px solid rgba(236, 232, 220, 0.14);
+  background: #050709;
+  color: #ECE8DC;
 }
 
 .ru-svg-canvas {
@@ -721,6 +723,7 @@ body[data-theme="vellum"] .zs-hero {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .ru-table th,
@@ -777,9 +780,9 @@ body[data-theme="vellum"] .zs-hero {
   align-items: center;
   padding: 5px 12px;
   border-radius: 999px;
-  background: #14141B;
-  color: #F4F4F5;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #12171E;
+  color: #ECE8DC;
+  border: 1px solid rgba(236, 232, 220, 0.22);
   font-family: var(--zs-mono);
   font-size: 0.78rem;
   font-weight: 600;
@@ -831,12 +834,13 @@ body[data-theme="vellum"] .zs-hero {
   margin: 0;
   padding: 14px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #0B0D13;
-  color: #E4E4E7;
+  border: 1px solid rgba(236, 232, 220, 0.14);
+  background: #050709;
+  color: #ECE8DC;
   font-family: var(--zs-mono);
   font-size: 0.78rem;
   line-height: 1.56;
+  font-variant-numeric: tabular-nums;
   max-height: 280px;
   overflow: auto;
   white-space: pre-wrap;

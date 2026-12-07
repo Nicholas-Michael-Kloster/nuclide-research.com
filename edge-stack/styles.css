@@ -3,105 +3,107 @@
  * Zero CDN | Strict CSP 'self' | >= 44px controls | Scoped under .es-shell / body.es-body
  */
 
-:root,
+html[data-theme="dark"] body.es-body,
+body.es-body,
 body.es-body[data-theme="nocturnal"] {
-  --bg-canvas: #090e17;
-  --bg-surface: #111827;
-  --bg-surface-alt: #0d1422;
-  --bg-elevated: #172033;
-  --border-subtle: #233046;
-  --es-border-strong: #334155;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --bg-canvas: #090B0E;
+  --bg-surface: #12171E;
+  --bg-surface-alt: #0D1116;
+  --bg-elevated: #181F28;
+  --border-subtle: #222B37;
+  --es-border-strong: #313E4F;
+  --text-primary: #ECE8DC;
+  --text-secondary: #C5C0B2;
+  --text-muted: #9E998B;
 
-  --accent-primary: #34d399;
-  --accent-primary-bg: rgba(16, 185, 129, 0.16);
-  --accent-primary-border: rgba(52, 211, 153, 0.45);
-  --accent-contrast-text: #042f2e;
+  --accent-primary: #72C7E3;
+  --accent-primary-bg: rgba(46, 110, 134, 0.22);
+  --accent-primary-border: rgba(114, 199, 227, 0.48);
+  --accent-contrast-text: #090B0E;
 
-  --color-knee: #38bdf8;
-  --color-ankle: #fbbf24;
-  --color-arm: #34d399;
-  --color-wc: #f472b6;
-  --color-coupled: #a78bfa;
+  --color-knee: #72C7E3;
+  --color-ankle: #FBBF24;
+  --color-arm: #34D399;
+  --color-wc: #F472B6;
+  --color-coupled: #A78BFA;
 
-  --status-green-text: #6ee7b7;
+  --status-green-text: #6EE7B7;
   --status-green-bg: rgba(16, 185, 129, 0.16);
   --status-green-border: rgba(52, 211, 153, 0.48);
 
-  --status-yellow-text: #fde047;
+  --status-yellow-text: #FDE047;
   --status-yellow-bg: rgba(234, 179, 8, 0.16);
   --status-yellow-border: rgba(250, 204, 21, 0.48);
 
-  --status-red-text: #fda4af;
+  --status-red-text: #FDA4AF;
   --status-red-bg: rgba(244, 63, 94, 0.18);
   --status-red-border: rgba(251, 113, 133, 0.55);
 
-  --canvas-bg: #0d1422;
-  --canvas-grid: #1e293b;
-  --canvas-axis-text: #cbd5e1;
-  --canvas-bar-line: #64748b;
-  --canvas-bar-text: #cbd5e1;
-  --canvas-probe: #f8fafc;
-  --canvas-probe-stroke: #090e17;
-  --canvas-kernel-fill: rgba(52, 211, 153, 0.14);
-  --canvas-track-bg: #1e293b;
-  --canvas-value-text: #f8fafc;
+  --canvas-bg: #050709;
+  --canvas-grid: #1B232E;
+  --canvas-axis-text: #C5C0B2;
+  --canvas-bar-line: #687382;
+  --canvas-bar-text: #C5C0B2;
+  --canvas-probe: #ECE8DC;
+  --canvas-probe-stroke: #090B0E;
+  --canvas-kernel-fill: rgba(114, 199, 227, 0.16);
+  --canvas-track-bg: #181F28;
+  --canvas-value-text: #ECE8DC;
 
-  --slider-track: #263248;
-  --slider-thumb-border: #090e17;
-  --focus-ring: #38bdf8;
+  --slider-track: #222B37;
+  --slider-thumb-border: #090B0E;
+  --focus-ring: #72C7E3;
 }
 
+html[data-theme="light"] body.es-body,
 body.es-body[data-theme="vellum"] {
-  --bg-canvas: #f5f2ea;
-  --bg-surface: #fffdf8;
-  --bg-surface-alt: #efeae0;
-  --bg-elevated: #e7e0d2;
-  --border-subtle: #cfc6b4;
-  --es-border-strong: #9f947e;
-  --text-primary: #14181f;
-  --text-secondary: #2d3748;
-  --text-muted: #4a5568;
+  --bg-canvas: #F4F1E8;
+  --bg-surface: #FAF8F2;
+  --bg-surface-alt: #EAE5D7;
+  --bg-elevated: #EFECE1;
+  --border-subtle: #CFC9B8;
+  --es-border-strong: #9E9786;
+  --text-primary: #0D1014;
+  --text-secondary: #2B3138;
+  --text-muted: #4A525D;
 
-  --accent-primary: #065f46;
-  --accent-primary-bg: rgba(6, 95, 70, 0.10);
-  --accent-primary-border: rgba(6, 95, 70, 0.55);
-  --accent-contrast-text: #ffffff;
+  --accent-primary: #15485A;
+  --accent-primary-bg: rgba(21, 72, 90, 0.11);
+  --accent-primary-border: rgba(21, 72, 90, 0.48);
+  --accent-contrast-text: #FFFFFF;
 
-  --color-knee: #075985;
-  --color-ankle: #92400e;
-  --color-arm: #065f46;
-  --color-wc: #9d174d;
-  --color-coupled: #5b21b6;
+  --color-knee: #15485A;
+  --color-ankle: #92400E;
+  --color-arm: #065F46;
+  --color-wc: #9D174D;
+  --color-coupled: #5B21B6;
 
-  --status-green-text: #065f46;
+  --status-green-text: #065F46;
   --status-green-bg: rgba(5, 150, 105, 0.10);
   --status-green-border: rgba(5, 150, 105, 0.55);
 
-  --status-yellow-text: #713f12;
+  --status-yellow-text: #713F12;
   --status-yellow-bg: rgba(202, 138, 4, 0.12);
   --status-yellow-border: rgba(161, 98, 7, 0.55);
 
-  --status-red-text: #991b1b;
+  --status-red-text: #991B1B;
   --status-red-bg: rgba(225, 29, 72, 0.10);
   --status-red-border: rgba(190, 18, 60, 0.55);
 
-  --canvas-bg: #fffdf8;
-  --canvas-grid: #d6cebe;
-  --canvas-axis-text: #1f2937;
-  --canvas-bar-line: #57534e;
-  --canvas-bar-text: #1f2937;
-  --canvas-probe: #0f172a;
-  --canvas-probe-stroke: #fffdf8;
-  --canvas-kernel-fill: rgba(4, 120, 87, 0.13);
-  --canvas-track-bg: #e5decb;
-  --canvas-value-text: #111827;
+  --canvas-bg: #FAF8F2;
+  --canvas-grid: #D8D2C2;
+  --canvas-axis-text: #2B3138;
+  --canvas-bar-line: #5C6470;
+  --canvas-bar-text: #2B3138;
+  --canvas-probe: #0D1014;
+  --canvas-probe-stroke: #FAF8F2;
+  --canvas-kernel-fill: rgba(21, 72, 90, 0.13);
+  --canvas-track-bg: #E5DFCF;
+  --canvas-value-text: #0D1014;
 
-  --slider-track: #cfc6b4;
-  --slider-thumb-border: #fffdf8;
-  --focus-ring: #0369a1;
+  --slider-track: #CFC9B8;
+  --slider-thumb-border: #FAF8F2;
+  --focus-ring: #15485A;
 }
 
 .es-shell *,
@@ -116,7 +118,7 @@ body.es-body {
   min-height: 100%;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif);
   line-height: 1.60;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -132,7 +134,8 @@ body.es-body.ns-split-ready {
 }
 
 .es-shell .mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
 }
 
 .es-shell .overline {
@@ -167,7 +170,7 @@ body.es-body.ns-split-ready {
 
 .zs-licensing-copy {
   margin: 0;
-  max-width: 68ch;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -262,11 +265,12 @@ body.es-body.ns-split-ready {
 
 .es-shell .brand-title {
   margin: 0;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  font-weight: 700;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 600;
   line-height: 1.25;
   color: var(--text-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .es-shell .brand-subtitle {
@@ -399,6 +403,7 @@ body.es-body.ns-split-ready {
   border-radius: 14px;
   padding: 1rem;
   min-width: 0;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.34)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .es-shell .card-header {
@@ -422,8 +427,8 @@ body.es-body.ns-split-ready {
 .es-shell .card-subtitle {
   margin: 0.2rem 0 0;
   font-size: 0.82rem;
-  line-height: 1.58;
-  max-width: 68ch;
+  line-height: 1.6;
+  max-width: 64ch;
   color: var(--text-muted);
 }
 
@@ -461,6 +466,7 @@ body.es-body.ns-split-ready {
   border-radius: 14px;
   padding: 0.95rem 1rem;
   min-width: 0;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.34)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .es-shell .kpi-card-highlight {
@@ -492,6 +498,7 @@ body.es-body.ns-split-ready {
 .es-shell .kpi-value {
   font-size: 1.65rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
@@ -625,6 +632,7 @@ body.es-body.ns-split-ready {
 
 .es-shell .slider-val {
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
@@ -976,6 +984,7 @@ body.es-body.ns-split-ready {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .es-shell .summary-table th,
@@ -1004,7 +1013,7 @@ body.es-body.ns-split-ready {
   font-size: 0.82rem;
   line-height: 1.6;
   color: var(--text-secondary);
-  max-width: 68ch;
+  max-width: 64ch;
 }
 
 .es-shell .notes-box div + div {
@@ -1054,7 +1063,7 @@ body.es-body.ns-split-ready {
   font-size: 0.84rem;
   line-height: 1.6;
   color: var(--text-secondary);
-  max-width: 68ch;
+  max-width: 64ch;
 }
 
 /* Domain panel & View visibility */

@@ -1,73 +1,40 @@
-/* Zoe Swellmark Autonomy Lab - Fine-Press Stylesheet (Zero CDN, WCAG AA/AAA) */
+/* Zoe Swellmark Autonomy Lab - Quiet Sovereign Luxury Stylesheet (Zero CDN, WCAG AA/AAA) */
 
-:root,
-html[data-theme="dark"] {
-  --bg-canvas: #0D1017;
-  --bg-surface: #151A24;
-  --bg-elevated: #1C2331;
-  --border-subtle: #2A3346;
-  --border-strong: #3E4B66;
-  --text-primary: #F2F4F8;
-  --text-muted: #B0B8C9;
-  --accent-primary: #7AD3F0;
-  --accent-secondary: #E6A85C;
-  --accent-tertiary: #8BE0A4;
-  --accent-danger: #F28B82;
-  --accent-contrast-text: #0D1017;
-  --svg-grid: #273042;
-  --svg-axis: #52607D;
+html[data-theme="dark"] body.al-body,
+body.al-body,
+body.al-body[data-theme="nocturnal"] {
+  --bg-canvas: #090B0E;
+  --bg-surface: #12171E;
+  --bg-elevated: #181F28;
+  --border-subtle: rgba(236, 232, 220, 0.10);
+  --border-strong: rgba(236, 232, 220, 0.20);
+  --text-primary: #ECE8DC;
+  --text-muted: #C5C0B2;
+  --accent-primary: #72C7E3;
+  --accent-secondary: #FBBF24;
+  --accent-tertiary: #34D399;
+  --accent-danger: #FB7185;
+  --accent-contrast-text: #090B0E;
+  --svg-grid: #1E2733;
+  --svg-axis: #6B7888;
 }
 
-html[data-theme="light"] {
-  --bg-canvas: #F6F2E9;
-  --bg-surface: #FFFDF8;
-  --bg-elevated: #EFE9DC;
-  --border-subtle: #D8CFC0;
-  --border-strong: #A69B89;
-  --text-primary: #1B1E24;
-  --text-muted: #4A5160;
-  --accent-primary: #0F5C78;
-  --accent-secondary: #8C4A08;
-  --accent-tertiary: #1B6B3A;
-  --accent-danger: #9B2226;
-  --accent-contrast-text: #FFFDF8;
-  --svg-grid: #DFD7C8;
-  --svg-axis: #7A7060;
-}
-
-/* Harmonized Site Theme Blocks (chrome.js ZoeTheme nocturnal <-> dark, vellum <-> light) */
-body[data-theme="nocturnal"] {
-  --bg-canvas: #0D1017;
-  --bg-surface: #151A24;
-  --bg-elevated: #1C2331;
-  --border-subtle: #2A3346;
-  --border-strong: #3E4B66;
-  --text-primary: #F2F4F8;
-  --text-muted: #B0B8C9;
-  --accent-primary: #7AD3F0;
-  --accent-secondary: #E6A85C;
-  --accent-tertiary: #8BE0A4;
-  --accent-danger: #F28B82;
-  --accent-contrast-text: #0D1017;
-  --svg-grid: #273042;
-  --svg-axis: #52607D;
-}
-
-body[data-theme="vellum"] {
-  --bg-canvas: #F6F2E9;
-  --bg-surface: #FFFDF8;
-  --bg-elevated: #EFE9DC;
-  --border-subtle: #D8CFC0;
-  --border-strong: #A69B89;
-  --text-primary: #1B1E24;
-  --text-muted: #4A5160;
-  --accent-primary: #0F5C78;
-  --accent-secondary: #8C4A08;
-  --accent-tertiary: #1B6B3A;
-  --accent-danger: #9B2226;
-  --accent-contrast-text: #FFFDF8;
-  --svg-grid: #DFD7C8;
-  --svg-axis: #7A7060;
+html[data-theme="light"] body.al-body,
+body.al-body[data-theme="vellum"] {
+  --bg-canvas: #F4F1E8;
+  --bg-surface: #FAF8F2;
+  --bg-elevated: #EFECE1;
+  --border-subtle: rgba(13, 16, 20, 0.11);
+  --border-strong: rgba(13, 16, 20, 0.22);
+  --text-primary: #0D1014;
+  --text-muted: #2B3138;
+  --accent-primary: #15485A;
+  --accent-secondary: #78350F;
+  --accent-tertiary: #065F46;
+  --accent-danger: #9F1239;
+  --accent-contrast-text: #FAF8F2;
+  --svg-grid: #DDD7C7;
+  --svg-axis: #5E6670;
 }
 
 *,
@@ -84,7 +51,7 @@ body.al-body {
   margin: 0;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif);
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -105,51 +72,52 @@ body.al-body .main-stack ul {
 }
 
 body.al-body h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-weight: 640;
+  line-height: 1.15;
+  letter-spacing: -0.024em;
   margin-bottom: 12px;
   color: var(--text-primary);
 }
 
 body.al-body h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 640;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
   margin-bottom: 6px;
   color: var(--text-primary);
 }
 
 body.al-body .main-stack h3,
 body.al-body .card-heading {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif);
   font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 620;
+  line-height: 1.35;
   letter-spacing: -0.01em;
   margin-bottom: 10px;
   color: var(--text-primary);
 }
 
 body.al-body .main-stack code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 0.875rem;
   background-color: var(--bg-elevated);
   color: var(--text-primary);
   padding: 2px 5px;
   border-radius: 4px;
   border: 1px solid var(--border-subtle);
+  font-variant-numeric: tabular-nums;
 }
 
 .prose-lead,
 .prose-body,
 .prose-muted,
 .ruler-caption {
-  max-width: 65ch;
+  max-width: 64ch;
   line-height: 1.6;
 }
 
@@ -205,6 +173,7 @@ body.al-body .main-stack code {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 24px;
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
 }
 
 .hero-section {
@@ -281,7 +250,7 @@ body.al-body .main-stack code {
 }
 
 .equation-strip {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   font-size: 0.875rem;
   color: var(--accent-primary);
   background-color: var(--bg-elevated);
@@ -291,6 +260,7 @@ body.al-body .main-stack code {
   overflow-x: auto;
   max-width: 100%;
   margin-bottom: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-status-card {
@@ -396,13 +366,14 @@ body.al-body .main-stack code {
 }
 
 .kpi-value {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--text-primary);
   display: block;
   margin: 4px 0;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 .al-verified-strip .kpi-value {
@@ -491,13 +462,14 @@ body.al-body .main-stack code {
 
 .svg-label {
   fill: var(--text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 
 .svg-label-strong {
   fill: var(--text-primary);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans, system-ui, system-ui, sans-serif);
   font-size: 12px;
   font-weight: 600;
 }
@@ -608,6 +580,7 @@ body.al-body .main-stack code {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .data-table th,
@@ -625,7 +598,8 @@ body.al-body .main-stack code {
 }
 
 .data-table td.num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
 }
 
 .delta-pos {
@@ -684,10 +658,11 @@ body.al-body .main-stack code {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   font-size: 0.875rem;
   min-width: 0;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 .flag-pill-true {
@@ -727,8 +702,8 @@ body.al-body .main-stack code {
 }
 
 .al-showcase-header .prose-body {
-  max-width: 68ch;
-  line-height: 1.62;
+  max-width: 64ch;
+  line-height: 1.6;
   margin-bottom: 0;
 }
 

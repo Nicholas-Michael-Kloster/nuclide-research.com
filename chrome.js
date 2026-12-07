@@ -1,14 +1,13 @@
 /* ==========================================================================
    nuclide-research.com - Shared Chrome Controller
-   Handles Nocturnal Obsidian / Daylight Vellum theme toggle, mobile drawer,
-   accent swatches, [data-copy-target] clipboard controls, and NuClideKit.
-   100% Vanilla JS | Strict CSP 'self' | Pure DOM
+   Handles Machined Obsidian / Daylight Archival Bone 1-click theme switch,
+   mobile drawer, accent swatches, [data-copy-target] clipboard, and NuClideKit.
+   100% Vanilla JS | Strict CSP 'self' | Pure DOM | Node VM Sandbox Safe
    ========================================================================== */
 (function () {
   "use strict";
 
   var THEME_STORAGE_KEY = "zoe_folio_theme";
-  var MINERAL_MODE_STORAGE_KEY = "nuclide_mineral_mode";
   var AURA_STORAGE_KEY = "zoe_folio_aura";
   var KIT_STORAGE_KEY = "nuclide_research_kit_v5";
   var VELLUM_THEME_COLOR = "#FAF9F6";
@@ -22,25 +21,8 @@
   VALID_AURAS.mint = true;
   VALID_AURAS.aqua = true;
 
-  var VALID_MINERAL_MODES = Object.create(null);
-  VALID_MINERAL_MODES.nocturnal = "Nocturnal";
-  VALID_MINERAL_MODES.mineral = "Mineral";
-  VALID_MINERAL_MODES.duotone = "Duotone";
-  VALID_MINERAL_MODES.vellum = "Vellum";
-
-  var MINERAL_MODE_ORDER = ["nocturnal", "mineral", "duotone", "vellum"];
-  var rosetteHandlers = { open: null, close: null };
-
   function isValidAura(aura) {
     return typeof aura === "string" && Object.prototype.hasOwnProperty.call(VALID_AURAS, aura);
-  }
-
-  function isValidMineralMode(mode) {
-    return typeof mode === "string" && Object.prototype.hasOwnProperty.call(VALID_MINERAL_MODES, mode);
-  }
-
-  function themeForMineralMode(mode) {
-    return (mode === "duotone" || mode === "vellum") ? "vellum" : "nocturnal";
   }
 
   function safeGetById(id) {
@@ -53,31 +35,6 @@
 
   function safeQueryAll(sel) {
     return (document && typeof document.querySelectorAll === "function") ? document.querySelectorAll(sel) : [];
-  }
-
-  function syncPaletteControls(mode) {
-    var cleanMode = isValidMineralMode(mode) ? mode : "nocturnal";
-    var shortLabel = VALID_MINERAL_MODES[cleanMode];
-    var fullLabel = "60/30/10: " + shortLabel;
-    var shortNodes = safeQueryAll("[data-palette-mode-short]");
-    for (var i = 0; i < shortNodes.length; i += 1) {
-      shortNodes[i].textContent = shortLabel;
-    }
-    var fullNodes = safeQueryAll("[data-palette-mode-label]");
-    for (var j = 0; j < fullNodes.length; j += 1) {
-      fullNodes[j].textContent = fullLabel;
-    }
-    var headerLabel = safeGetById("headerModeLabel");
-    if (headerLabel) {
-      headerLabel.textContent = fullLabel;
-    }
-    var pills = safeQueryAll("[data-palette-cycle]");
-    for (var k = 0; k < pills.length; k += 1) {
-      if (typeof pills[k].setAttribute === "function") {
-        pills[k].setAttribute("data-active-mode", cleanMode);
-        pills[k].setAttribute("aria-label", "Cycle 60/30/10 Mineral Edition palette (current: " + shortLabel + ")");
-      }
-    }
   }
 
   function syncButtonState(btn, normalized) {
@@ -93,7 +50,7 @@
       : null;
     if (labelEl) {
       labelEl.textContent = isNocturnal ? "Light" : "Dark";
-    } else if (typeof btn.hasAttribute === "function" && btn.hasAttribute("data-theme-toggle")) {
+    } else if (typeof btn.hasAttribute === "function" && (btn.hasAttribute("data-theme-toggle") || btn.id === "themeToggle" || btn.id === "nsThemeBtn")) {
       btn.textContent = isNocturnal ? "Light" : "Dark";
     }
   }
@@ -102,6 +59,10 @@
     var toggle = safeGetById("themeToggle");
     if (toggle) {
       syncButtonState(toggle, normalized);
+    }
+    var barToggle = safeGetById("nsThemeBtn");
+    if (barToggle) {
+      syncButtonState(barToggle, normalized);
     }
     var label = safeGetById("themeToggleLabel");
     if (label) {
@@ -113,89 +74,44 @@
     }
   }
 
-  function applyPaletteVisuals(mode) {
-    var cleanMode = isValidMineralMode(mode) ? mode : "nocturnal";
-    var normalizedTheme = themeForMineralMode(cleanMode);
+  function applyThemeVisuals(theme) {
+    var normalized = theme === "vellum" ? "vellum" : "nocturnal";
     if (document && document.body && typeof document.body.setAttribute === "function") {
-      document.body.setAttribute("data-theme", normalizedTheme);
-      document.body.setAttribute("data-palette-mode", cleanMode);
+      document.body.setAttribute("data-theme", normalized);
     }
     var metaTheme = safeQueryOne('meta[name="theme-color"]');
     if (metaTheme && typeof metaTheme.setAttribute === "function") {
       metaTheme.setAttribute(
         "content",
-        normalizedTheme === "nocturnal" ? NOCTURNAL_THEME_COLOR : VELLUM_THEME_COLOR
+        normalized === "nocturnal" ? NOCTURNAL_THEME_COLOR : VELLUM_THEME_COLOR
       );
     }
-    syncThemeControls(normalizedTheme);
-    syncPaletteControls(cleanMode);
-    return { mode: cleanMode, theme: normalizedTheme };
-  }
-
-  function applyThemeVisuals(theme) {
-    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
-    var curMode = (document && document.body && typeof document.body.getAttribute === "function")
-      ? document.body.getAttribute("data-palette-mode")
-      : null;
-    var nextMode = normalized;
-    if (isValidMineralMode(curMode) && themeForMineralMode(curMode) === normalized) {
-      nextMode = curMode;
-    }
-    applyPaletteVisuals(nextMode);
+    syncThemeControls(normalized);
     return normalized;
   }
 
-  function dispatchThemeAndPaletteEvents(normalizedTheme, cleanMode) {
+  function dispatchThemeEvent(normalizedTheme) {
     try {
       if (typeof window !== "undefined" && typeof window.CustomEvent === "function" && typeof window.dispatchEvent === "function") {
-        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: normalizedTheme, mode: cleanMode } }));
-        window.dispatchEvent(new window.CustomEvent("nuclide-palette-change", { detail: { mode: cleanMode, theme: normalizedTheme } }));
+        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: normalizedTheme } }));
       }
     } catch (_err) {
       // CustomEvent unavailable in constrained VM
     }
   }
 
-  function applyMineralMode(mode, silentEvent) {
-    var cleanMode = isValidMineralMode(mode) ? mode : "nocturnal";
-    var applied = applyPaletteVisuals(cleanMode);
+  function applyTheme(theme, silentEvent) {
+    var normalized = applyThemeVisuals(theme === "vellum" ? "vellum" : "nocturnal");
     try {
       if (window && window.localStorage) {
-        window.localStorage.setItem(MINERAL_MODE_STORAGE_KEY, applied.mode);
-        window.localStorage.setItem(THEME_STORAGE_KEY, applied.theme);
+        window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
       }
     } catch (_err) {
       // Storage unavailable
     }
     if (!silentEvent) {
-      dispatchThemeAndPaletteEvents(applied.theme, applied.mode);
+      dispatchThemeEvent(normalized);
     }
-    return applied.mode;
-  }
-
-  function cycleMineralMode(silentEvent) {
-    var current = getActiveMineralMode();
-    var idx = MINERAL_MODE_ORDER.indexOf(current);
-    var next = MINERAL_MODE_ORDER[(idx + 1) % MINERAL_MODE_ORDER.length];
-    return applyMineralMode(next, silentEvent);
-  }
-
-  function getActiveMineralMode() {
-    var attr = (document && document.body && typeof document.body.getAttribute === "function")
-      ? document.body.getAttribute("data-palette-mode")
-      : null;
-    if (isValidMineralMode(attr)) {
-      return attr;
-    }
-    var themeAttr = (document && document.body && typeof document.body.getAttribute === "function")
-      ? document.body.getAttribute("data-theme")
-      : null;
-    return themeAttr === "vellum" ? "vellum" : "nocturnal";
-  }
-
-  function applyTheme(theme, silentEvent) {
-    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
-    applyMineralMode(normalized, silentEvent);
     return normalized;
   }
 
@@ -232,29 +148,16 @@
 
   function applyStoredThemeImmediately() {
     var savedTheme = null;
-    var savedMode = null;
     var savedAura = null;
     try {
       if (window && window.localStorage) {
         savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-        savedMode = window.localStorage.getItem(MINERAL_MODE_STORAGE_KEY);
         savedAura = window.localStorage.getItem(AURA_STORAGE_KEY);
       }
     } catch (_err) {
       savedTheme = null;
-      savedMode = null;
     }
-    if (isValidMineralMode(savedMode)) {
-      if ((savedTheme === "nocturnal" || savedTheme === "vellum") && themeForMineralMode(savedMode) !== savedTheme) {
-        applyPaletteVisuals(savedTheme);
-      } else {
-        applyPaletteVisuals(savedMode);
-      }
-    } else if (savedTheme === "nocturnal" || savedTheme === "vellum") {
-      applyPaletteVisuals(savedTheme);
-    } else {
-      applyPaletteVisuals("nocturnal");
-    }
+    applyThemeVisuals(savedTheme === "vellum" ? "vellum" : "nocturnal");
     applyAuraVisuals(isValidAura(savedAura) ? savedAura : "ruby");
   }
 
@@ -315,7 +218,7 @@
     if (!btn) return;
     var targetId = btn.getAttribute("data-copy-target");
     if (!targetId) return;
-    var targetEl = document.getElementById(targetId);
+    var targetEl = safeGetById(targetId);
     if (!targetEl) return;
     var rawText = (targetEl.tagName === "INPUT" || targetEl.tagName === "TEXTAREA")
       ? (targetEl.value || "")
@@ -339,9 +242,9 @@
 
   window.ZoeTheme = {
     get: function () {
-      return document && document.body && typeof document.body.getAttribute === "function" && document.body.getAttribute("data-theme") === "nocturnal"
-        ? "nocturnal"
-        : "vellum";
+      return document && document.body && typeof document.body.getAttribute === "function" && document.body.getAttribute("data-theme") === "vellum"
+        ? "vellum"
+        : "nocturnal";
     },
     apply: function (theme, silentEvent) {
       return applyTheme(theme, silentEvent);
@@ -350,27 +253,6 @@
       return applyThemeVisuals(theme);
     },
     bind: bindThemeButton
-  };
-
-  window.NuClideMineral = {
-    getMode: getActiveMineralMode,
-    applyMode: applyMineralMode,
-    cycleMode: cycleMineralMode,
-    syncControls: syncPaletteControls,
-    openRosette: function () {
-      if (typeof rosetteHandlers.open === "function") {
-        rosetteHandlers.open();
-      }
-    },
-    closeRosette: function () {
-      if (typeof rosetteHandlers.close === "function") {
-        rosetteHandlers.close();
-      }
-    },
-    registerRosetteHandlers: function (openFn, closeFn) {
-      rosetteHandlers.open = openFn;
-      rosetteHandlers.close = closeFn;
-    }
   };
 
   applyStoredThemeImmediately();
@@ -445,6 +327,7 @@
     applyStoredThemeImmediately();
 
     bindThemeButton(safeGetById("themeToggle"));
+    bindThemeButton(safeGetById("nsThemeBtn"));
     var dataToggles = safeQueryAll("[data-theme-toggle]");
     for (var t = 0; t < dataToggles.length; t += 1) {
       bindThemeButton(dataToggles[t]);
@@ -471,9 +354,6 @@
       })(auraSwatches[i]);
     }
 
-    if (document && document.getAttribute && document.getAttribute("data-copy-delegated") !== "1") {
-      // No-op guard for plain DOM documents
-    }
     if (!window.__zoeCopyDelegated && document && typeof document.addEventListener === "function") {
       window.__zoeCopyDelegated = true;
       document.addEventListener("click", function (ev) {
@@ -490,10 +370,7 @@
     if (window && typeof window.addEventListener === "function") {
       window.addEventListener("zoe-theme-change", function (ev) {
         var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
-        var mode = ev && ev.detail && ev.detail.mode ? ev.detail.mode : null;
-        if (isValidMineralMode(mode)) {
-          applyPaletteVisuals(mode);
-        } else if (next === "nocturnal" || next === "vellum") {
+        if (next === "nocturnal" || next === "vellum") {
           applyThemeVisuals(next);
         }
       });

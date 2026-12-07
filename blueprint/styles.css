@@ -3,92 +3,93 @@
  * Scoped under body.bp-body / .bp-shell so #nuclideSplitBar & .zs-footer stay intact
  */
 
-:root,
-html[data-theme="light"] body.bp-body {
-  --paper: #FAF8F4;
-  --surface: #F1EDE5;
-  --surface-elevated: #FFFFFF;
-  --ink: #0F1720;
-  --ink2: #1E2B38;
-  --mute: #3B4956;
-  --hair: #CFC8BC;
-  --accent: #0B6E78;
-  --accent-text: #054A52;
+html[data-theme="light"] body.bp-body,
+body.bp-body[data-theme="vellum"] {
+  --paper: #F4F1E8;
+  --surface: #EAE5D7;
+  --surface-elevated: #FAF8F2;
+  --ink: #0D1014;
+  --ink2: #2B3138;
+  --mute: #4A525D;
+  --hair: #C6C0B0;
+  --accent: #1B5266;
+  --accent-text: #15485A;
   --accent-2: #7A2858;
   --accent-2-text: #591B40;
-  --btn-active-bg: #054A52;
+  --btn-active-bg: #15485A;
   --btn-active-ink: #FFFFFF;
   --btn-plum-bg: #7A2858;
   --btn-plum-ink: #FFFFFF;
-  --band-bg: #0F1720;
-  --band-ink: #FFFFFF;
-  --band-mute: #D3DFEA;
-  --band-hair: #2C3D4F;
+  --band-bg: #0D1116;
+  --band-ink: #ECE8DC;
+  --band-mute: #C5C0B2;
+  --band-hair: #26313F;
   --c64-bg: #1B1D4E;
   --c64-ink: #BCE0FF;
   --c64-border: #4D62A8;
-  --focus-ring: #054A52;
-  --pass-bg: #E6F4F1;
-  --pass-ink: #054A52;
-  --pass-border: #0B6E78;
+  --focus-ring: #15485A;
+  --pass-bg: #DFEEF3;
+  --pass-ink: #0F3847;
+  --pass-border: #1B5266;
   --warn-bg: #F9EBF2;
   --warn-ink: #591B40;
   --warn-border: #7A2858;
-  --svg-task: #0B6E78;
-  --svg-safety: #187D87;
+  --svg-task: #15485A;
+  --svg-safety: #2E6E86;
   --svg-effort: #7A2858;
-  --svg-comfort: #5B6B7C;
-  --svg-uniform: #526273;
-  --svg-grid: #7B8794;
-  --svg-axis: #0F1720;
+  --svg-comfort: #4A525D;
+  --svg-uniform: #4A525D;
+  --svg-grid: #7C848F;
+  --svg-axis: #0D1014;
 }
 
 html[data-theme="dark"] body.bp-body,
-body.bp-body {
-  --paper: #0B1118;
-  --surface: #131C26;
-  --surface-elevated: #1A2532;
-  --ink: #F1F5F9;
-  --ink2: #CBD5E1;
-  --mute: #9FB0C3;
-  --hair: #2A3848;
-  --accent: #38B9C7;
-  --accent-text: #4FD1DE;
+body.bp-body,
+body.bp-body[data-theme="nocturnal"] {
+  --paper: #090B0E;
+  --surface: #12171E;
+  --surface-elevated: #181F28;
+  --ink: #ECE8DC;
+  --ink2: #C5C0B2;
+  --mute: #9E998B;
+  --hair: #26313F;
+  --accent: #2E6E86;
+  --accent-text: #72C7E3;
   --accent-2: #D97AB0;
   --accent-2-text: #F09BC9;
-  --btn-active-bg: #38B9C7;
-  --btn-active-ink: #0B1118;
+  --btn-active-bg: #72C7E3;
+  --btn-active-ink: #090B0E;
   --btn-plum-bg: #D97AB0;
-  --btn-plum-ink: #0B1118;
-  --band-bg: #131C26;
-  --band-ink: #F8FAFC;
-  --band-mute: #CBD5E1;
-  --band-hair: #2E4054;
+  --btn-plum-ink: #090B0E;
+  --band-bg: #0D1116;
+  --band-ink: #ECE8DC;
+  --band-mute: #C5C0B2;
+  --band-hair: #26313F;
   --c64-bg: #111338;
   --c64-ink: #CFE8FF;
   --c64-border: #556EC2;
-  --focus-ring: #4FD1DE;
-  --pass-bg: #0D2D33;
-  --pass-ink: #8CE8F2;
-  --pass-border: #38B9C7;
+  --focus-ring: #72C7E3;
+  --pass-bg: #102630;
+  --pass-ink: #9BD9EE;
+  --pass-border: #2E6E86;
   --warn-bg: #351629;
   --warn-ink: #F7C2DF;
   --warn-border: #D97AB0;
-  --svg-task: #38B9C7;
-  --svg-safety: #67D4E0;
+  --svg-task: #72C7E3;
+  --svg-safety: #9BD9EE;
   --svg-effort: #D97AB0;
-  --svg-comfort: #94A3B8;
-  --svg-uniform: #94A3B8;
-  --svg-grid: #5E7187;
-  --svg-axis: #E2E8F0;
+  --svg-comfort: #9E998B;
+  --svg-uniform: #9E998B;
+  --svg-grid: #4E5B6B;
+  --svg-axis: #ECE8DC;
 }
 
 body.bp-body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.62;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", sans-serif);
+  line-height: 1.6;
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -108,7 +109,7 @@ body.bp-body.ns-split-ready {
   width: 100%;
   min-width: 0;
   font-size: 16px;
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
 /* Commercial IP Lock Banner */
@@ -135,7 +136,7 @@ body.bp-body.ns-split-ready {
 
 .bp-shell .zs-licensing-copy {
   margin: 0;
-  max-width: 68ch;
+  max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -169,7 +170,7 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell .brand-mark {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -184,7 +185,7 @@ body.bp-body.ns-split-ready {
   border: 1px solid var(--hair);
   background: var(--surface-elevated);
   color: var(--accent-text);
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 12.5px;
   font-weight: 600;
 }
@@ -310,7 +311,7 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-weight: 400;
   font-size: clamp(38px, 5.2vw, 70px);
   line-height: 1.08;
@@ -322,14 +323,14 @@ body.bp-body.ns-split-ready {
   grid-column: 1 / 10;
   margin: 22px 0 0 0;
   font-size: clamp(18px, 1.8vw, 20.5px);
-  line-height: 1.56;
+  line-height: 1.6;
   color: var(--ink2);
-  max-width: 66ch;
+  max-width: 64ch;
   text-wrap: pretty;
 }
 
 .bp-shell h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-weight: 400;
   font-size: clamp(28px, 3.4vw, 42px);
   line-height: 1.15;
@@ -338,7 +339,7 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell h3 {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", sans-serif);
   font-weight: 700;
   font-size: 19px;
   line-height: 1.3;
@@ -348,13 +349,13 @@ body.bp-body.ns-split-ready {
 .bp-shell p {
   margin: 0 0 18px 0;
   color: var(--ink2);
-  line-height: 1.62;
-  max-width: 66ch;
+  line-height: 1.6;
+  max-width: 64ch;
 }
 
 .bp-shell .measure {
-  max-width: 66ch;
-  line-height: 1.62;
+  max-width: 64ch;
+  line-height: 1.6;
 }
 
 .bp-shell .sec {
@@ -371,7 +372,7 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell .fig-title {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", sans-serif);
   font-size: 20px;
   font-weight: 700;
   line-height: 1.3;
@@ -392,9 +393,9 @@ body.bp-body.ns-split-ready {
 .bp-shell figcaption {
   margin-top: 10px;
   font-size: 13.5px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--mute);
-  max-width: 72ch;
+  max-width: 64ch;
 }
 
 /* Inline Schematic SVG classes */
@@ -436,7 +437,7 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell .sch-title {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif;
   font-size: 14px;
   font-weight: 700;
   fill: var(--ink);
@@ -457,7 +458,7 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell .sch-sub {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif;
   font-size: 12px;
   fill: var(--mute);
 }
@@ -493,7 +494,7 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell .eq-formula {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-size: clamp(20px, 2vw, 25px);
   line-height: 1.35;
   color: var(--band-ink);
@@ -502,7 +503,7 @@ body.bp-body.ns-split-ready {
 
 .bp-shell .eq-desc {
   font-size: 14.5px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--band-mute);
   margin: 0;
 }
@@ -550,7 +551,7 @@ body.bp-body.ns-split-ready {
 .bp-shell .form-tag {
   display: inline-block;
   margin-bottom: 8px;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 12.5px;
   font-weight: 700;
   text-transform: uppercase;
@@ -559,7 +560,8 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell .Zone-metric {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-variant-numeric: tabular-nums;
   font-size: 28px;
   font-weight: 400;
   line-height: 1.15;
@@ -582,10 +584,11 @@ body.bp-body.ns-split-ready {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
+  font-variant-numeric: tabular-nums;
 }
 
 .bp-shell thead th {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink);
@@ -619,7 +622,8 @@ body.bp-body.ns-split-ready {
 
 .bp-shell .num,
 .bp-shell code.inline-code {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
   color: var(--ink);
 }
@@ -649,7 +653,7 @@ body.bp-body.ns-split-ready {
   margin: 44px 0 12px;
   padding: 28px 0 0;
   border-top: 2px solid var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-style: italic;
   font-size: clamp(24px, 3vw, 38px);
   line-height: 1.24;
@@ -660,10 +664,10 @@ body.bp-body.ns-split-ready {
 .bp-shell .quote-note {
   grid-column: 2 / 12;
   font-size: 14px;
-  line-height: 1.58;
+  line-height: 1.6;
   color: var(--mute);
   margin: 8px 0 0;
-  max-width: 68ch;
+  max-width: 64ch;
 }
 
 /* Open Lists */
@@ -702,15 +706,15 @@ body.bp-body.ns-split-ready {
 .bp-shell .svg-ref-50 { stroke: var(--svg-uniform); stroke-width: 1.2; stroke-dasharray: 4 4; }
 .bp-shell .svg-ref-70 { stroke: var(--svg-task); stroke-width: 1.2; stroke-dasharray: 4 4; }
 .bp-shell .svg-ref-85 { stroke: var(--svg-effort); stroke-width: 1.2; stroke-dasharray: 4 4; }
-.bp-shell .svg-legend { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; fill: var(--ink); }
-.bp-shell .svg-label { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink); }
-.bp-shell .svg-label-bold { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--mute); }
-.bp-shell .svg-label-accent { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: var(--accent-text); }
-.bp-shell .svg-label-plum { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: var(--accent-2-text); }
+.bp-shell .svg-legend { font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif; font-size: 13px; fill: var(--ink); }
+.bp-shell .svg-label { font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink); }
+.bp-shell .svg-label-bold { font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--mute); }
+.bp-shell .svg-label-accent { font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: var(--accent-text); }
+.bp-shell .svg-label-plum { font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: var(--accent-2-text); }
 .bp-shell .svg-tick { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 13px; fill: var(--mute); }
 .bp-shell .svg-tick-accent { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12.5px; fill: var(--accent-text); }
 .bp-shell .svg-tick-plum { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12.5px; fill: var(--accent-2-text); }
-.bp-shell .svg-axis-caption { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; fill: var(--mute); }
+.bp-shell .svg-axis-caption { font-family: system-ui, system-ui, ui-sans-serif, "Segoe UI", sans-serif; font-size: 13px; fill: var(--mute); }
 .bp-shell .svg-bar-task { fill: var(--svg-task); }
 .bp-shell .svg-bar-safety { fill: var(--svg-safety); }
 .bp-shell .svg-bar-effort { fill: var(--svg-effort); }
@@ -811,7 +815,8 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell .field-value {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   color: var(--accent-text);
 }
 
@@ -846,7 +851,7 @@ body.bp-body.ns-split-ready {
   align-items: center;
 }
 
-/* Output Views: Studio Card, iPhone Frame, Zoe 64 PETSCII */
+/* Output Views: Studio Card, Mobile Frame, Zoe 64 PETSCII */
 .bp-shell .studio-card {
   padding: 22px;
   background: var(--surface-elevated);
@@ -854,7 +859,8 @@ body.bp-body.ns-split-ready {
 }
 
 .bp-shell .studio-metrics {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
   color: var(--accent-text);
   padding: 8px 12px;
@@ -1036,9 +1042,9 @@ body.bp-body.ns-split-ready {
   padding-top: 16px;
   border-top: 1px solid var(--hair);
   font-size: 13.5px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--mute);
-  max-width: 72ch;
+  max-width: 64ch;
 }
 
 @media (max-width: 1040px) {

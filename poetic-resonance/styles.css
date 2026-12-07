@@ -4,65 +4,68 @@
  */
 
 html[data-theme="dark"],
+html[data-theme="dark"] body.pr-body,
+body.pr-body,
 body.pr-body[data-theme="nocturnal"] {
   color-scheme: dark;
-  --bg-canvas: #080b12;
-  --bg-surface: #0f1624;
-  --bg-elevated: #162033;
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --btn-primary-bg: #0369a1;
-  --btn-primary-fg: #ffffff;
-  --btn-primary-hover: #075985;
-  --btn-emerald-bg: #065f46;
-  --btn-emerald-fg: #ecfdf5;
+  --bg-canvas: #090B0E;
+  --bg-surface: #12171E;
+  --bg-elevated: #181F28;
+  --text-primary: #ECE8DC;
+  --text-secondary: #C5C0B2;
+  --text-muted: #9E998B;
+  --btn-primary-bg: #1B5266;
+  --btn-primary-fg: #FFFFFF;
+  --btn-primary-hover: #2E6E86;
+  --btn-emerald-bg: #065F46;
+  --btn-emerald-fg: #ECFDF5;
   --btn-emerald-hover: #047857;
-  --accent-blue: #38bdf8;
-  --accent-amber: #fbbf24;
-  --accent-purple: #c084fc;
-  --accent-emerald: #6ee7b7;
-  --border-default: #64748b;
-  --chip-normal-bg: #1e293b;
-  --chip-normal-fg: #f1f5f9;
-  --chip-sweet-bg: #0c2d48;
-  --chip-sweet-fg: #e0f2fe;
-  --chip-novel-bg: #2e1065;
-  --chip-novel-fg: #f3e8ff;
-  --chip-chill-bg: #451a03;
-  --chip-chill-fg: #fef3c7;
-  --focus-ring: #38bdf8;
+  --accent-blue: #72C7E3;
+  --accent-amber: #FBBF24;
+  --accent-purple: #C084FC;
+  --accent-emerald: #34D399;
+  --border-default: #2A3544;
+  --chip-normal-bg: #181F28;
+  --chip-normal-fg: #ECE8DC;
+  --chip-sweet-bg: #102630;
+  --chip-sweet-fg: #E3EFF3;
+  --chip-novel-bg: #27134A;
+  --chip-novel-fg: #F3E8FF;
+  --chip-chill-bg: #3B1D06;
+  --chip-chill-fg: #FEF3C7;
+  --focus-ring: #72C7E3;
 }
 
 html[data-theme="light"],
+html[data-theme="light"] body.pr-body,
 body.pr-body[data-theme="vellum"] {
   color-scheme: light;
-  --bg-canvas: #f7f3ea;
-  --bg-surface: #fffdf8;
-  --bg-elevated: #efe9dc;
-  --text-primary: #1c1917;
-  --text-secondary: #374151;
-  --text-muted: #57534e;
-  --btn-primary-bg: #075985;
-  --btn-primary-fg: #ffffff;
-  --btn-primary-hover: #0c4a6e;
-  --btn-emerald-bg: #065f46;
-  --btn-emerald-fg: #ffffff;
+  --bg-canvas: #F4F1E8;
+  --bg-surface: #FAF8F2;
+  --bg-elevated: #EFECE1;
+  --text-primary: #0D1014;
+  --text-secondary: #2B3138;
+  --text-muted: #4A525D;
+  --btn-primary-bg: #15485A;
+  --btn-primary-fg: #FFFFFF;
+  --btn-primary-hover: #1B5266;
+  --btn-emerald-bg: #065F46;
+  --btn-emerald-fg: #FFFFFF;
   --btn-emerald-hover: #047857;
-  --accent-blue: #0369a1;
-  --accent-amber: #92400e;
-  --accent-purple: #6b21a8;
-  --accent-emerald: #065f46;
-  --border-default: #78716c;
-  --chip-normal-bg: #e7e0d2;
-  --chip-normal-fg: #1c1917;
-  --chip-sweet-bg: #e0f2fe;
-  --chip-sweet-fg: #0c4a6e;
-  --chip-novel-bg: #f3e8ff;
-  --chip-novel-fg: #4c1d95;
-  --chip-chill-bg: #fef3c7;
-  --chip-chill-fg: #78350f;
-  --focus-ring: #075985;
+  --accent-blue: #15485A;
+  --accent-amber: #78350F;
+  --accent-purple: #6B21A8;
+  --accent-emerald: #065F46;
+  --border-default: #BFB9AA;
+  --chip-normal-bg: #EAE5D7;
+  --chip-normal-fg: #0D1014;
+  --chip-sweet-bg: #DFEEF3;
+  --chip-sweet-fg: #0F3847;
+  --chip-novel-bg: #F3E8FF;
+  --chip-novel-fg: #4C1D95;
+  --chip-chill-bg: #FEF3C7;
+  --chip-chill-fg: #78350F;
+  --focus-ring: #15485A;
 }
 
 *,
@@ -77,7 +80,7 @@ body.pr-body[data-theme="vellum"] {
 
 body.pr-body {
   margin: 0;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans, "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif);
   font-size: 16px;
   line-height: 1.6;
   background-color: var(--bg-canvas);
@@ -129,6 +132,7 @@ body.pr-body.ns-split-ready {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: 14px;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.34)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .pr-shell .brand-block {
@@ -140,21 +144,25 @@ body.pr-body.ns-split-ready {
 
 .pr-shell h1.brand-title {
   margin: 0;
-  font-size: 1.65rem;
-  line-height: 1.25;
-  font-weight: 700;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .pr-shell p.brand-sub {
   margin: 0;
+  max-width: 64ch;
+  line-height: 1.6;
   font-size: 0.92rem;
   color: var(--text-secondary);
 }
 
 .pr-shell .editorial-note,
 .pr-shell .prose-body {
-  max-width: 65ch;
+  max-width: 64ch;
   line-height: 1.6;
 }
 
@@ -195,6 +203,7 @@ body.pr-body.ns-split-ready {
   border: 1px solid var(--border-default);
   background-color: var(--bg-surface);
   color: var(--text-primary);
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.34)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .pr-shell .zs-licensing-copy {
@@ -207,6 +216,8 @@ body.pr-body.ns-split-ready {
 
 .pr-shell .zs-licensing-copy p {
   margin: 0;
+  max-width: 64ch;
+  line-height: 1.6;
   color: var(--text-primary);
 }
 
@@ -239,6 +250,7 @@ body.pr-body.ns-split-ready {
   gap: 14px;
   min-width: 0;
   max-width: 100%;
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.34)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
 }
 
 .pr-shell .section-bar {
@@ -366,7 +378,7 @@ body.pr-body.ns-split-ready {
   border: 1px solid var(--border-default);
   background-color: var(--bg-elevated);
   color: var(--text-primary);
-  font-family: Charter, Cambria, Georgia, serif;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", Charter, Cambria, Georgia, serif);
   font-size: 1rem;
   line-height: 1.6;
   resize: vertical;
@@ -397,7 +409,8 @@ body.pr-body.ns-split-ready {
   border: 1px solid var(--border-default);
   background-color: var(--bg-elevated);
   color: var(--text-secondary);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -418,8 +431,8 @@ body.pr-body.ns-split-ready {
 
 /* Word-Chip Stage */
 .pr-shell .verse-stage {
-  max-width: 65ch;
-  font-family: Charter, Cambria, Georgia, serif;
+  max-width: 64ch;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", Charter, Cambria, Georgia, serif);
   font-size: 1.15rem;
   line-height: 1.6;
   display: flex;
@@ -515,7 +528,8 @@ body.pr-body.ns-split-ready {
 }
 
 .pr-shell .kpi-val {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 1rem;
   font-weight: 700;
   margin-top: 4px;
@@ -563,7 +577,7 @@ body.pr-body.ns-split-ready {
 .pr-shell .svg-label {
   fill: var(--text-secondary);
   font-size: 9.5px;
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
 }
 
 .pr-shell .svg-stair-sm {
@@ -616,7 +630,8 @@ body.pr-body.ns-split-ready {
 }
 
 .pr-shell .mono-val {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
@@ -661,7 +676,7 @@ body.pr-body.ns-split-ready {
 
 .pr-shell .custom-poem-wrap {
   width: 100%;
-  max-width: 65ch;
+  max-width: 64ch;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -674,13 +689,18 @@ body.pr-body.ns-split-ready {
 
 .pr-shell p.footer-text {
   margin: 0;
+  max-width: 64ch;
+  line-height: 1.6;
   font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
 .pr-shell p.mono-note {
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  max-width: 64ch;
+  line-height: 1.6;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   color: var(--text-muted);
   word-break: break-word;

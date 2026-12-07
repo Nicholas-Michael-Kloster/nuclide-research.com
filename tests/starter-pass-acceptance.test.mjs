@@ -47,6 +47,13 @@ const STARTER_PASS_FILES = [
   "unified-architecture/app.js",
   "index.html",
   "home.css",
+  "home-stage.js",
+  "labs/index.html",
+  "labs/labs.css",
+  "labs/labs.js",
+  "atelier.css",
+  "atelier/index.html",
+  "atelier/atelier-hub.js",
   "zoe-toys.js",
   "zoe/index.html",
   "zoe/zoe-room.css",
@@ -57,13 +64,14 @@ const STARTER_PASS_FILES = [
 
 const CONSUMER_ARTIFACTS = [
   "index.html",
+  "labs/index.html",
   "zoe/index.html",
   "sisters-data.json",
   "search-index.json"
 ];
 
 const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|\bnicholas\b|\bkloster\b|\bzellkernel\b|nicholaskloster2|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|github\.com\/Nicholas-Michael-Kloster|nicholas-michael-kloster\.github\.io/i;
-const VENDOR_RE = /\b(?:Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan|MedGemma)\b/i;
+const VENDOR_RE = /\b(?:Studio\s+Putto|studioputto|Melodrama|Switzer|Raphael|Sistine\s+Madonna|Gumroad|web3forms|Stripe|Apple|IBM|Fortinet|Cisco|Linear(?!-gradient)|Palantir|Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan|MedGemma)\b/i;
 const META_VENDOR_RE = /\bMeta\b/;
 
 function extractAppJsFallback(raw) {
@@ -789,19 +797,26 @@ test("Home (#firewallStepper, #interactive-labs, aura-synced reticle) and Zoe Ro
   assert.equal(/FNV-?1a.*SHA-?384|SHA-?384.*FNV-?1a/i.test(digestText), false, "Must never conflate FNV-1a with SHA-384");
 });
 
-test("Search Index & split-system.js Contract: 21 html_page_count, entry_count parity, wing/section fields, zero '...', literal targets", () => {
+test("Search Index & split-system.js Contract: 28 html_page_count, entry_count parity, wing/section fields, zero '...', literal targets", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   const searchJson = JSON.parse(searchRaw);
   const splitJs = fs.readFileSync(path.join(REPO_ROOT, "split-system.js"), "utf8");
 
-  assert.equal(searchJson.html_page_count, 21, "search-index.json html_page_count must be 21");
+  assert.equal(searchJson.html_page_count, 28, "search-index.json html_page_count must be 28");
   assert.ok(Array.isArray(searchJson.entries), "search-index.json must contain entries array");
   assert.equal(searchJson.entry_count, searchJson.entries.length, "search-index.json entry_count must equal entries.length");
 
   const requiredTargets = [
     "unified-architecture/index.html#honeycomb-council",
     "unified-architecture/index.html#consensus-bridge",
-    "index.html#firewallStepper"
+    "index.html#firewallStepper",
+    "index.html#decisionDemo",
+    "zoe/index.html#zoeDirectorReview",
+    "autonomy-lab/index.html",
+    "autonomy-lab/index.html#tomography-title",
+    "buy/index.html#buyAutonomyPanel",
+    "labs/index.html",
+    "atelier/index.html"
   ];
   for (const href of requiredTargets) {
     const entry = searchJson.entries.find((e) => e.href === href);

@@ -1,15 +1,15 @@
 /* ==========================================================================
    nuclide-research.com/zoe-studio.css
-   Conversational Research Interface & Product Design System
-   Nocturnal Obsidian (#09090B -> #14141B) + Daylight Vellum (#FAF9F6 -> #FFFFFF)
-   Defines all frozen .zs-* classes shared across all 5 routes.
+   Quiet Sovereign Luxury Enterprise & Product Design System
+   Machined Obsidian (#090B0E -> #12171E) + Daylight Archival Bone (#F4F1E8 -> #FAF8F2)
+   Defines all shared .zs-* classes across all 28 routes.
    Zero External CDNs | Strict CSP 'self' | Zero Horizontal Overflow
    ========================================================================== */
 
 :root {
-  --zs-sans: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --zs-serif: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
-  --zs-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  --zs-sans: "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif;
+  --zs-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --zs-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 }
 
 body.zs-home-body,
@@ -18,7 +18,7 @@ body.zs-page-body {
   color: var(--zs-ink);
   font-family: var(--zs-sans);
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.6;
   overflow-x: clip;
 }
 
@@ -27,9 +27,9 @@ body.zs-home-body h2,
 body.zs-page-body h1,
 body.zs-page-body h2 {
   font-family: var(--zs-serif);
-  font-weight: 680;
+  font-weight: 640;
   line-height: 1.12;
-  letter-spacing: -0.024em;
+  letter-spacing: -0.025em;
 }
 
 body.zs-home-body h3,
@@ -38,22 +38,22 @@ body.zs-page-body h3,
 body.zs-page-body h4,
 .zs-logo-title {
   font-family: var(--zs-sans);
-  letter-spacing: -0.024em;
+  letter-spacing: -0.02em;
 }
 
 .zs-logo-title {
   font-family: var(--zs-serif);
-  font-weight: 680;
+  font-weight: 640;
 }
 
 /* ==========================================================================
-   FROZEN SHARED SHELL, SECTIONS, HEADINGS & GRIDS (SPEC 2.1)
+   SHARED SHELL, SECTIONS, HEADINGS & GRIDS (8PX MODULAR BASELINE)
    ========================================================================== */
 .zs-shell {
   width: 100%;
   max-width: 1220px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 24px;
   box-sizing: border-box;
 }
 
@@ -87,8 +87,8 @@ body.zs-page-body h4,
 
 .zs-head-folio {
   max-width: 780px;
-  margin: 0 auto 42px;
-  padding: 18px 0 20px;
+  margin: 0 auto 40px;
+  padding: 16px 0 20px;
   align-items: center;
   text-align: center;
   border-top: 1px solid var(--zs-rule);
@@ -101,7 +101,7 @@ body.zs-page-body h4,
 }
 
 .zs-head-folio .zs-lead {
-  max-width: 58ch;
+  max-width: 60ch;
   margin: 2px auto 0;
 }
 
@@ -112,9 +112,10 @@ body.zs-page-body h4,
   font-family: var(--zs-mono);
   font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--zs-accent-soft);
+  color: var(--zs-teal-text);
+  font-variant-numeric: tabular-nums;
 }
 
 .zs-kicker-teal {
@@ -128,9 +129,9 @@ body.zs-page-body h4,
   margin: 0;
   font-family: var(--zs-serif);
   font-size: clamp(1.85rem, 3.2vw, 2.65rem);
-  font-weight: 680;
+  font-weight: 640;
   line-height: 1.12;
-  letter-spacing: -0.024em;
+  letter-spacing: -0.025em;
   color: var(--zs-ink);
 }
 
@@ -138,7 +139,7 @@ body.zs-page-body h4,
   margin: 2px 0 0;
   max-width: 64ch;
   font-size: 1.03rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--zs-ink-soft);
 }
 
@@ -146,8 +147,8 @@ body.zs-page-body h4,
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 26px;
-  border-radius: 14px;
+  padding: 24px;
+  border-radius: 12px;
   border: 1px solid var(--zs-rule);
   background: var(--zs-surface);
   box-shadow: var(--zs-shadow-card), var(--zs-specular);
@@ -161,8 +162,8 @@ body.zs-page-body h4,
 
 .zs-card h3 {
   margin: 0;
-  font-size: 1.18rem;
-  font-weight: 650;
+  font-size: 1.16rem;
+  font-weight: 640;
   line-height: 1.25;
   color: var(--zs-ink);
 }
@@ -171,14 +172,14 @@ body.zs-page-body h4,
   margin: 0;
   max-width: 64ch;
   font-size: 0.94rem;
-  line-height: 1.62;
+  line-height: 1.6;
   color: var(--zs-ink-soft);
 }
 
 .zs-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 .zs-grid-3 {
@@ -188,7 +189,7 @@ body.zs-page-body h4,
 }
 
 /* ==========================================================================
-   FROZEN BUTTONS & INLINE NAV (SPEC 2.1)
+   RESTRAINED HIGH-CONTRAST LUXURY BUTTONS & INLINE NAV (>= 44PX TARGETS)
    ========================================================================== */
 .zs-btn {
   display: inline-flex;
@@ -197,7 +198,7 @@ body.zs-page-body h4,
   gap: 8px;
   min-height: 44px;
   padding: 10px 20px;
-  border-radius: 9px;
+  border-radius: 8px;
   border: 1px solid var(--zs-rule-strong);
   background: var(--zs-surface-2);
   color: var(--zs-ink);
@@ -211,58 +212,58 @@ body.zs-page-body h4,
 }
 
 .zs-btn:hover {
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(236, 232, 220, 0.30);
   transform: translateY(-1px);
 }
 
 body[data-theme="vellum"] .zs-btn:hover {
-  border-color: rgba(9, 9, 11, 0.32);
+  border-color: rgba(13, 16, 20, 0.32);
 }
 
 .zs-btn-primary {
-  background: #E9E3D3;
-  border-color: #E9E3D3;
-  color: #0E1012;
+  background: #ECE8DC;
+  border-color: #ECE8DC;
+  color: #090B0E;
   font-weight: 620;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
 .zs-btn-primary:hover {
-  background: #F4F0E4;
-  border-color: #F4F0E4;
-  color: #0E1012;
+  background: #FAF8F2;
+  border-color: #FAF8F2;
+  color: #090B0E;
 }
 
 body[data-theme="vellum"] .zs-btn-primary {
-  background: #0E1012;
-  border-color: #0E1012;
-  color: #F2EFE6;
+  background: #0D1014;
+  border-color: #0D1014;
+  color: #FAF8F2;
 }
 
 body[data-theme="vellum"] .zs-btn-primary:hover {
-  background: #1D242B;
-  border-color: #1D242B;
-  color: #F2EFE6;
+  background: #181F28;
+  border-color: #181F28;
+  color: #FAF8F2;
 }
 
 .zs-btn-ghost {
-  background: rgba(233, 227, 211, 0.05);
+  background: rgba(236, 232, 220, 0.04);
   border-color: var(--zs-rule-strong);
   color: var(--zs-ink);
 }
 
 body[data-theme="vellum"] .zs-btn-ghost {
-  background: #F8F5EC;
-  border-color: rgba(14, 16, 18, 0.18);
-  color: #0E1012;
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.19);
+  color: #0D1014;
 }
 
 .zs-btn-ghost:hover {
-  background: rgba(233, 227, 211, 0.10);
+  background: rgba(236, 232, 220, 0.09);
 }
 
 body[data-theme="vellum"] .zs-btn-ghost:hover {
-  background: #EFEADE;
+  background: #EFECE1;
 }
 
 .zs-btn-quiet {
@@ -273,15 +274,15 @@ body[data-theme="vellum"] .zs-btn-ghost:hover {
 
 .zs-btn-quiet:hover {
   color: var(--zs-ink);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(236, 232, 220, 0.04);
 }
 
 body[data-theme="vellum"] .zs-btn-quiet:hover {
-  background: rgba(9, 9, 11, 0.04);
+  background: rgba(13, 16, 20, 0.04);
 }
 
 .zs-btn-compact {
-  min-height: 38px;
+  min-height: 40px;
   padding: 7px 14px;
   font-size: 0.83rem;
   border-radius: 7px;
@@ -295,7 +296,7 @@ body[data-theme="vellum"] .zs-btn-quiet:hover {
 .zs-inline-nav {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   font-family: var(--zs-sans);
   font-size: 0.88rem;
   font-weight: 540;
@@ -309,7 +310,7 @@ body[data-theme="vellum"] .zs-btn-quiet:hover {
 }
 
 /* ==========================================================================
-   CONSTITUTIONAL INVARIANTS BAR & PILLS (SPEC 2.1)
+   CONSTITUTIONAL INVARIANTS BAR & PILLS
    ========================================================================== */
 .zs-invariants-bar {
   display: flex;
@@ -323,36 +324,35 @@ body[data-theme="vellum"] .zs-btn-quiet:hover {
   padding: 4px 10px;
   border-radius: 6px;
   border: 1px solid var(--zs-rule);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(236, 232, 220, 0.03);
   color: var(--zs-ink-soft);
   font-family: var(--zs-mono);
   font-size: 0.74rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
 }
 
 body[data-theme="vellum"] .zs-inv-pill {
-  background: rgba(9, 9, 11, 0.035);
-  color: #3F3F46;
+  background: rgba(13, 16, 20, 0.035);
+  color: #2B3138;
 }
 
 /* ==========================================================================
-   HERO & CENTERED TWO-WAY "ZOE | ABLATION" ENTRY
+   HERO & ARCHITECTURAL ENTRY SURFACES
    ========================================================================== */
 .zs-hero {
   position: relative;
   overflow: hidden;
-  padding: 44px 0 76px;
+  padding: 56px 0 80px;
   background:
-    radial-gradient(ellipse 68% 46% at 50% 8%, rgba(225, 29, 72, 0.11), transparent 70%),
-    radial-gradient(ellipse 52% 40% at 78% 24%, rgba(20, 184, 166, 0.08), transparent 68%),
+    radial-gradient(ellipse 68% 46% at 50% 0%, rgba(46, 110, 134, 0.12), transparent 72%),
     var(--zs-bg);
 }
 
 body[data-theme="vellum"] .zs-hero {
   background:
-    radial-gradient(ellipse 68% 46% at 50% 8%, rgba(190, 18, 60, 0.055), transparent 70%),
-    radial-gradient(ellipse 52% 40% at 78% 24%, rgba(15, 118, 110, 0.045), transparent 68%),
+    radial-gradient(ellipse 68% 46% at 50% 0%, rgba(27, 82, 102, 0.06), transparent 72%),
     var(--zs-bg);
 }
 
@@ -363,7 +363,7 @@ body[data-theme="vellum"] .zs-hero {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.55;
+  opacity: 0.45;
 }
 
 .zs-hero-center {
@@ -385,7 +385,7 @@ body[data-theme="vellum"] .zs-hero {
   min-height: 36px;
   padding: 5px 14px 5px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(236, 232, 220, 0.04);
   border: 1px solid var(--zs-rule-strong);
   box-shadow: var(--zs-specular);
   color: var(--zs-ink-soft);
@@ -395,7 +395,7 @@ body[data-theme="vellum"] .zs-hero {
 }
 
 body[data-theme="vellum"] .zs-announce-pill {
-  background: #FFFFFF;
+  background: #FAF8F2;
 }
 
 .zs-hero-gem {
@@ -409,7 +409,7 @@ body[data-theme="vellum"] .zs-announce-pill {
   margin: 0;
   font-family: var(--zs-serif);
   font-size: clamp(2.2rem, 4.2vw, 3.35rem);
-  font-weight: 680;
+  font-weight: 640;
   line-height: 1.12;
   letter-spacing: -0.025em;
   color: var(--zs-ink);
@@ -424,7 +424,7 @@ body[data-theme="vellum"] .zs-announce-pill {
   margin: 0;
   max-width: 64ch;
   font-size: 1.04rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--zs-ink-soft);
 }
 
@@ -437,7 +437,7 @@ body[data-theme="vellum"] .zs-announce-pill {
 .zs-entry-hub {
   position: relative;
   z-index: 1;
-  border-radius: 16px;
+  border-radius: 14px;
   border: 1px solid var(--zs-rule-strong);
   background: var(--zs-surface);
   box-shadow: var(--zs-shadow-window), var(--zs-specular);
@@ -452,11 +452,11 @@ body[data-theme="vellum"] .zs-announce-pill {
   gap: 12px;
   padding: 12px 20px;
   border-bottom: 1px solid var(--zs-rule);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(236, 232, 220, 0.02);
 }
 
 body[data-theme="vellum"] .zs-entry-bar {
-  background: rgba(9, 9, 11, 0.025);
+  background: rgba(13, 16, 20, 0.025);
 }
 
 .zs-entry-grid {
@@ -491,20 +491,20 @@ body[data-theme="vellum"] .zs-entry-bar {
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border-radius: 10px;
+  border-radius: 9px;
   border: 1px solid var(--zs-rule-strong);
   background: var(--zs-well);
 }
 
 body[data-theme="vellum"] .zs-split-pill {
-  background: #ECEBE6;
+  background: #EAE5D7;
 }
 
 .zs-split-btn {
   min-height: 36px;
   padding: 6px 14px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 6px;
   background: transparent;
   color: var(--zs-ink-soft);
   font-family: var(--zs-sans);
@@ -521,8 +521,8 @@ body[data-theme="vellum"] .zs-split-pill {
 }
 
 body[data-theme="vellum"] .zs-split-btn.is-active {
-  background: #FFFFFF;
-  color: #09090B;
+  background: #FAF8F2;
+  color: #0D1014;
 }
 
 .zs-split-sep {
@@ -545,11 +545,11 @@ body[data-theme="vellum"] .zs-split-btn.is-active {
 }
 
 body[data-theme="vellum"] .zs-segmented {
-  background: #F0EFEA;
+  background: #EAE5D7;
 }
 
 .zs-seg-btn {
-  min-height: 34px;
+  min-height: 36px;
   padding: 5px 12px;
   border-radius: 6px;
   border: 0;
@@ -573,16 +573,16 @@ body[data-theme="vellum"] .zs-segmented {
 }
 
 body[data-theme="vellum"] .zs-seg-btn.is-active {
-  background: #FFFFFF;
-  color: #09090B;
-  box-shadow: 0 1px 3px rgba(9, 9, 11, 0.08), inset 0 0 0 1px rgba(9, 9, 11, 0.1);
+  background: #FAF8F2;
+  color: #0D1014;
+  box-shadow: 0 1px 3px rgba(13, 16, 20, 0.08), inset 0 0 0 1px rgba(13, 16, 20, 0.12);
 }
 
 /* 3-Pane Workbench & Shared Monospace Output Wells */
 .zs-bench-3pane {
   display: grid;
   grid-template-columns: minmax(230px, 0.82fr) minmax(0, 1.32fr) minmax(240px, 0.86fr);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--zs-rule);
   background: var(--zs-surface);
@@ -623,15 +623,16 @@ body[data-theme="vellum"] .zs-seg-btn.is-active {
   font-family: var(--zs-mono);
   font-size: 0.72rem;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--zs-ink-soft);
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(236, 232, 220, 0.04);
   border: 1px solid var(--zs-rule);
 }
 
 body[data-theme="vellum"] .zs-chassis-code {
-  background: rgba(9, 9, 11, 0.04);
+  background: rgba(13, 16, 20, 0.04);
 }
 
 .zs-preset-stack {
@@ -658,11 +659,11 @@ body[data-theme="vellum"] .zs-chassis-code {
 }
 
 .zs-preset-btn:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(236, 232, 220, 0.04);
 }
 
 body[data-theme="vellum"] .zs-preset-btn:hover {
-  background: rgba(9, 9, 11, 0.04);
+  background: rgba(13, 16, 20, 0.04);
 }
 
 .zs-preset-btn strong {
@@ -675,12 +676,13 @@ body[data-theme="vellum"] .zs-preset-btn:hover {
   font-family: var(--zs-mono);
   font-size: 0.73rem;
   color: var(--zs-ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .zs-preset-btn.is-active {
   background: var(--zs-surface-2);
   border-color: var(--zs-rule-strong);
-  box-shadow: inset 2px 0 0 var(--zs-accent);
+  box-shadow: inset 2px 0 0 var(--zs-teal-text);
 }
 
 .zs-tab-row,
@@ -696,7 +698,7 @@ body[data-theme="vellum"] .zs-preset-btn:hover {
   padding: 6px 12px;
   border-radius: 7px;
   border: 1px solid var(--zs-rule);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(236, 232, 220, 0.03);
   color: var(--zs-ink-soft);
   font-family: var(--zs-sans);
   font-size: 0.78rem;
@@ -707,7 +709,7 @@ body[data-theme="vellum"] .zs-preset-btn:hover {
 
 body[data-theme="vellum"] .zs-tab-btn,
 body[data-theme="vellum"] .zs-chip {
-  background: #F4F4F6;
+  background: #EFECE1;
 }
 
 .zs-tab-btn:hover,
@@ -719,13 +721,14 @@ body[data-theme="vellum"] .zs-chip {
 .zs-tab-btn.is-active,
 .zs-chip.is-active {
   background: var(--zs-surface-2);
-  border-color: var(--zs-accent);
+  border-color: var(--zs-teal-text);
   color: var(--zs-ink);
 }
 
 body[data-theme="vellum"] .zs-tab-btn.is-active,
 body[data-theme="vellum"] .zs-chip.is-active {
-  background: #FFFFFF;
+  background: #FAF8F2;
+  border-color: var(--zs-teal);
 }
 
 .zs-bench-cmd,
@@ -733,12 +736,13 @@ body[data-theme="vellum"] .zs-chip.is-active {
   margin: 0;
   padding: 13px 15px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #070709;
-  color: #E4E4E7;
+  border: 1px solid rgba(236, 232, 220, 0.10);
+  background: #050709;
+  color: #ECE8DC;
   font-family: var(--zs-mono);
   font-size: 0.78rem;
   line-height: 1.6;
+  font-variant-numeric: tabular-nums;
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-word;
@@ -757,7 +761,7 @@ body[data-theme="vellum"] .zs-chip.is-active {
   flex-direction: column;
   gap: 10px;
   padding: 24px 20px;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 1px solid var(--zs-rule);
   background: var(--zs-surface);
   box-shadow: var(--zs-shadow-card), var(--zs-specular);
@@ -765,20 +769,26 @@ body[data-theme="vellum"] .zs-chip.is-active {
 }
 
 .zs-editions-grid .tier-card.is-featured {
-  border-color: rgba(225, 29, 72, 0.48);
-  box-shadow: 0 20px 52px -20px rgba(225, 29, 72, 0.24), inset 0 2px 0 var(--zs-accent);
+  border-color: rgba(114, 199, 227, 0.42);
+  box-shadow: 0 20px 52px -20px rgba(46, 110, 134, 0.28), inset 0 2px 0 var(--zs-teal-text);
+}
+
+body[data-theme="vellum"] .zs-editions-grid .tier-card.is-featured {
+  border-color: rgba(27, 82, 102, 0.44);
+  box-shadow: 0 18px 44px -20px rgba(27, 82, 102, 0.16), inset 0 2px 0 var(--zs-teal);
 }
 
 .zs-editions-grid .tier-badge {
   font-family: var(--zs-mono);
   font-size: 0.69rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--zs-ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .zs-editions-grid .tier-card.is-featured .tier-badge {
-  color: var(--zs-accent-soft);
+  color: var(--zs-teal-text);
 }
 
 .zs-editions-grid .tier-card h4 {
@@ -794,11 +804,12 @@ body[data-theme="vellum"] .zs-chip.is-active {
   letter-spacing: -0.03em;
   line-height: 1.1;
   color: var(--zs-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .zs-editions-grid .tier-cadence {
   font-size: 0.8rem;
-  line-height: 1.52;
+  line-height: 1.55;
   color: var(--zs-ink-muted);
   padding-bottom: 10px;
   border-bottom: 1px solid var(--zs-rule);
@@ -811,7 +822,7 @@ body[data-theme="vellum"] .zs-chip.is-active {
   display: grid;
   gap: 8px;
   font-size: 0.84rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--zs-ink-soft);
 }
 
@@ -844,9 +855,10 @@ body[data-theme="vellum"] .zs-chip.is-active {
   padding: 9px 12px;
   border: 1px solid var(--zs-rule);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(236, 232, 220, 0.02);
   font-family: var(--zs-mono);
   font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .zs-regime-badge {
@@ -857,6 +869,7 @@ body[data-theme="vellum"] .zs-chip.is-active {
   font-family: var(--zs-mono);
   font-size: 0.72rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .zs-regime-badge.is-act {
@@ -880,8 +893,8 @@ body[data-theme="vellum"] .zs-chip.is-active {
 .zs-canvas-well {
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #070709;
+  border: 1px solid rgba(236, 232, 220, 0.10);
+  background: #050709;
   display: flex;
   justify-content: center;
 }
@@ -895,7 +908,7 @@ body[data-theme="vellum"] .zs-chip.is-active {
 }
 
 /* ==========================================================================
-   FROZEN FOOTER & COLOPHON (SPEC 2.1)
+   SHARED FOOTER & COLOPHON
    ========================================================================== */
 .zs-footer {
   padding: 56px 0 44px;
@@ -929,7 +942,7 @@ body[data-theme="vellum"] .zs-chip.is-active {
 .zs-footer-grid a {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 36px;
   color: var(--zs-ink-soft);
   text-decoration: none;
   font-size: 0.86rem;
@@ -942,10 +955,11 @@ body[data-theme="vellum"] .zs-chip.is-active {
 
 .zs-colophon {
   margin: 0;
+  max-width: 72ch;
   padding-top: 22px;
   border-top: 1px solid var(--zs-rule);
   font-size: 0.8rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--zs-ink-muted);
 }
 
@@ -995,7 +1009,7 @@ body[data-theme="vellum"] .zs-chip.is-active {
     padding: 0 16px;
   }
   .zs-hero {
-    padding: 32px 0 52px;
+    padding: 36px 0 56px;
   }
   .zs-section {
     padding: 56px 0;

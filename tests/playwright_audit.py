@@ -23,6 +23,9 @@ CHROME_PATH = "/usr/bin/google-chrome"
 ROUTES = [
     "index.html",
     "zoe/index.html",
+    "ablation/index.html",
+    "ablation-v3/index.html",
+    "labs/index.html",
     "slides/index.html",
     "autonomy-lab/index.html",
     "tomography-arena/index.html",
@@ -38,10 +41,14 @@ ROUTES = [
     "unified-architecture/index.html",
     "research-universe/index.html",
     "aza-studio-v3/index.html",
-    "ablation/index.html",
-    "ablation-v3/index.html",
     "buy/index.html",
     "values/index.html",
+    "atelier/index.html",
+    "atelier-sovereign/index.html",
+    "atelier-lens/index.html",
+    "atelier-forms/index.html",
+    "atelier-vigil/index.html",
+    "atelier-woodcuts/index.html",
 ]
 
 JARGON_SKIP_ROUTES = {
@@ -511,23 +518,6 @@ def check_ux_craft_and_rule_of_one(page, route: str, vp_name: str, failures: lis
             const ruleViolations = [];
             const sections = [...document.querySelectorAll('main > section, main > header')];
             for (const sec of sections) {
-                if (routeName === 'index.html' && sec.id === 'top') {
-                    const doors = [...sec.querySelectorAll('.home-folio-page')];
-                    doors.forEach((door, idx) => {
-                        const cnt = [...door.querySelectorAll('.zs-btn-primary')].filter((b) => {
-                            const st = getComputedStyle(b);
-                            return st.display !== 'none' && st.visibility !== 'hidden' && !b.closest('[hidden]');
-                        }).length;
-                        if (cnt > 1) {
-                            ruleViolations.push(`index#top door[${idx}] has ${cnt} .zs-btn-primary`);
-                        }
-                    });
-                    const outsideDoors = [...sec.querySelectorAll('.zs-btn-primary')].filter((b) => !b.closest('#entry-hub')).length;
-                    if (outsideDoors > 1) {
-                        ruleViolations.push(`index#top outside #entry-hub has ${outsideDoors} .zs-btn-primary`);
-                    }
-                    continue;
-                }
                 const visiblePrimaries = [...sec.querySelectorAll('.zs-btn-primary')].filter((b) => {
                     const st = getComputedStyle(b);
                     return st.display !== 'none' && st.visibility !== 'hidden' && !b.closest('[hidden]');
@@ -1018,60 +1008,54 @@ def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures
                 failures.append(f"[{vp_name}] {route} ({theme}): #nuclideSplitDrawer failed to open")
 
         if route == "index.html":
-            audit_decision_demo(page, route, vp_name, theme, failures)
-
-            # Toggled Ablation preview + CellGemma CFG + Alt+M panels
-            ab_btn = page.locator("#entryToggleAblation").first
-            zoe_btn = page.locator("#entryToggleZoe").first
-            ab_panel = page.locator("#ablation-preview").first
-            if ab_btn.count() > 0 and ab_btn.is_visible():
-                ab_btn.click()
-                page.wait_for_timeout(180)
-                if ab_panel.is_visible():
-                    check_wcag_contrast(
-                        page,
-                        route,
-                        vp_name,
-                        theme,
-                        failures,
-                        root_selector="#ablation-preview",
-                        context_label="ablation-preview",
-                    )
-                    cfg_tab = page.locator("#abBenchViewTabs [data-ab-view='cfg']").first
-                    if cfg_tab.count() > 0 and cfg_tab.is_visible():
-                        cfg_tab.click()
-                        page.wait_for_timeout(180)
-                        check_wcag_contrast(
-                            page,
-                            route,
-                            vp_name,
-                            theme,
-                            failures,
-                            root_selector="#abBenchPanelCfg",
-                            context_label="abBenchPanelCfg",
-                        )
-                    altm_tab = page.locator("#abBenchViewTabs [data-ab-view='altm']").first
-                    if altm_tab.count() > 0 and altm_tab.is_visible():
-                        altm_tab.click()
-                        page.wait_for_timeout(180)
-                        check_wcag_contrast(
-                            page,
-                            route,
-                            vp_name,
-                            theme,
-                            failures,
-                            root_selector="#abBenchPanelAltm",
-                            context_label="abBenchPanelAltm",
-                        )
-                    disasm_tab = page.locator("#abBenchViewTabs [data-ab-view='disasm']").first
-                    if disasm_tab.count() > 0 and disasm_tab.is_visible():
-                        disasm_tab.click()
-                        page.wait_for_timeout(150)
-                else:
-                    failures.append(f"[{vp_name}] {route} ({theme}): #ablation-preview failed to open")
-                if zoe_btn.count() > 0 and zoe_btn.is_visible():
-                    zoe_btn.click()
-                    page.wait_for_timeout(150)
+            # Tab 01 (Binary Proof) + GEM Spatial IR SVG contrast
+            bin_tab = page.locator("#stageTabBinary").first
+            zoe_tab = page.locator("#stageTabZoe").first
+            au_tab = page.locator("#stageTabAutonomy").first
+            if bin_tab.count() > 0 and bin_tab.is_visible():
+                bin_tab.click()
+                page.wait_for_timeout(120)
+                check_wcag_contrast(
+                    page,
+                    route,
+                    vp_name,
+                    theme,
+                    failures,
+                    root_selector="#stagePaneBinary",
+                    context_label="stagePaneBinary",
+                )
+            # Tab 02 (Zoe Answer / Ask / Abstain Gate)
+            if zoe_tab.count() > 0 and zoe_tab.is_visible():
+                zoe_tab.click()
+                page.wait_for_timeout(140)
+                audit_decision_demo(page, route, vp_name, theme, failures)
+            else:
+                failures.append(f"[{vp_name}] {route} ({theme}): missing or hidden #stageTabZoe")
+            # Tab 03 (Autonomy & 0-ULP Silicon)
+            if au_tab.count() > 0 and au_tab.is_visible():
+                au_tab.click()
+                page.wait_for_timeout(120)
+                check_wcag_contrast(
+                    page,
+                    route,
+                    vp_name,
+                    theme,
+                    failures,
+                    root_selector="#stagePaneAutonomy",
+                    context_label="stagePaneAutonomy",
+                )
+            if bin_tab.count() > 0 and bin_tab.is_visible():
+                bin_tab.click()
+                page.wait_for_timeout(100)
+            check_wcag_contrast(
+                page,
+                route,
+                vp_name,
+                theme,
+                failures,
+                root_selector="#buy",
+                context_label="home-bone-procurement",
+            )
 
         elif route == "zoe/index.html":
             check_wcag_contrast(
@@ -2911,29 +2895,303 @@ def audit_ablation_v3_widgets(page, route: str, vp_name: str, failures: list[str
                 failures.append(f"[{vp_name}] {route}: #artModal did not close")
 
 
+def _check_non_blank_canvases(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Assert every visible <canvas> on the page has rendered non-blank pixels."""
+    blank_canvases = page.evaluate(
+        """() => {
+            const bad = [];
+            for (const c of document.querySelectorAll('canvas')) {
+                const st = getComputedStyle(c);
+                if (st.display === 'none' || st.visibility === 'hidden' || c.closest('[hidden]')) continue;
+                const rect = c.getBoundingClientRect();
+                if (rect.width <= 0 || rect.height <= 0 || c.width <= 0 || c.height <= 0) {
+                    bad.push((c.id || '(anon)') + ':zero-dims');
+                    continue;
+                }
+                const ctx = c.getContext('2d');
+                if (!ctx) continue;
+                const sw = Math.min(c.width, 160);
+                const sh = Math.min(c.height, 120);
+                const ox = Math.max(0, Math.floor((c.width - sw) / 2));
+                const oy = Math.max(0, Math.floor((c.height - sh) / 2));
+                const data = ctx.getImageData(ox, oy, sw, sh).data;
+                let nonZeroAlpha = 0;
+                const distinct = new Set();
+                for (let i = 0; i < data.length; i += 16) {
+                    const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+                    if (a > 0) {
+                        nonZeroAlpha += 1;
+                        distinct.add((r >> 3) + ':' + (g >> 3) + ':' + (b >> 3));
+                    }
+                }
+                if (nonZeroAlpha === 0 || distinct.size < 2) {
+                    bad.push((c.id || '(anon)') + ':blank(colors=' + distinct.size + ')');
+                }
+            }
+            return bad;
+        }"""
+    )
+    if blank_canvases:
+        failures.append(f"[{vp_name}] {route}: blank or zero-dimension <canvas> elements: {blank_canvases}")
+
+
+def audit_labs_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /labs/ category filtering (3 + 3 + 7 + 7 = 20) and instant search."""
+    total_rows = page.locator("#labsTableBody tr.labs-row").count()
+    if total_rows != 20:
+        failures.append(f"[{vp_name}] {route}: expected 20 .labs-row entries, got {total_rows}")
+        return
+
+    expected_cats = [
+        ("flagship", 3),
+        ("binary", 3),
+        ("silicon", 7),
+        ("epistemic", 7),
+        ("all", 20),
+    ]
+    for cat_key, expected_cnt in expected_cats:
+        btn = page.locator(f"#labsCategoryTabs [data-lab-cat='{cat_key}']").first
+        if btn.count() < 1 or not btn.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing #labsCategoryTabs [data-lab-cat='{cat_key}']")
+            continue
+        btn.click()
+        page.wait_for_timeout(40)
+        vis_cnt = page.evaluate(
+            "() => [...document.querySelectorAll('#labsTableBody tr.labs-row')].filter((r) => !r.hidden).length"
+        )
+        if vis_cnt != expected_cnt:
+            failures.append(f"[{vp_name}] {route}: category '{cat_key}' expected {expected_cnt} visible rows, got {vis_cnt}")
+
+    search_in = page.locator("#labsSearchInput").first
+    clear_btn = page.locator("#labsClearBtn").first
+    if search_in.count() < 1 or not search_in.is_visible():
+        failures.append(f"[{vp_name}] {route}: missing #labsSearchInput")
+    else:
+        search_in.fill("tricore")
+        search_in.dispatch_event("input")
+        page.wait_for_timeout(50)
+        narrowed = page.evaluate(
+            "() => [...document.querySelectorAll('#labsTableBody tr.labs-row')].filter((r) => !r.hidden).length"
+        )
+        if not (1 <= narrowed < 20):
+            failures.append(f"[{vp_name}] {route}: search 'tricore' expected 1..19 visible rows, got {narrowed}")
+        if clear_btn.count() > 0 and clear_btn.is_visible():
+            clear_btn.click()
+            page.wait_for_timeout(40)
+        else:
+            search_in.fill("")
+            search_in.dispatch_event("input")
+            page.wait_for_timeout(40)
+        restored = page.evaluate(
+            "() => [...document.querySelectorAll('#labsTableBody tr.labs-row')].filter((r) => !r.hidden).length"
+        )
+        if restored != 20:
+            failures.append(f"[{vp_name}] {route}: clearing search expected 20 rows, got {restored}")
+
+
+def audit_atelier_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise all 6 /atelier* exhibitions and verify non-blank <canvas> rendering."""
+    page.wait_for_timeout(160)
+    _check_non_blank_canvases(page, route, vp_name, failures)
+
+    if route == "atelier/index.html":
+        for cid in ("#atelierHeroCanvas", "#portalCanvas01", "#portalCanvas02", "#portalCanvas03", "#portalCanvas04", "#portalCanvas05"):
+            if page.locator(cid).count() != 1:
+                failures.append(f"[{vp_name}] {route}: missing {cid}")
+        subj_btn = page.locator("[data-hero-subject='portrait']").first
+        if subj_btn.count() > 0 and subj_btn.is_visible():
+            before_tel = (page.locator("#atelierTelemetry").inner_text() or "").strip()
+            subj_btn.click()
+            page.wait_for_timeout(80)
+            after_tel = (page.locator("#atelierTelemetry").inner_text() or "").strip()
+            if before_tel == after_tel:
+                failures.append(f"[{vp_name}] {route}: clicking portrait subject did not update #atelierTelemetry")
+            roses_btn = page.locator("[data-hero-subject='roses']").first
+            if roses_btn.count() > 0 and roses_btn.is_visible():
+                roses_btn.click()
+                page.wait_for_timeout(60)
+        p_toggle = page.locator("[data-portal-toggle='0']").first
+        if p_toggle.count() > 0 and p_toggle.is_visible():
+            p_toggle.click()
+            page.wait_for_timeout(50)
+            p_toggle.click()
+            page.wait_for_timeout(50)
+
+    elif route == "atelier-sovereign/index.html":
+        sweep_btn = page.locator("#sovereignSweepBtn").first
+        reset_btn = page.locator("#sovereignResetBtn").first
+        reign2 = page.locator("[data-reign='1']").first
+        if sweep_btn.count() > 0 and sweep_btn.is_visible():
+            sweep_btn.click()
+            page.wait_for_timeout(100)
+            pct_txt = (page.locator("#sovereignTearPct").inner_text() or "").strip()
+            if pct_txt == "0%":
+                failures.append(f"[{vp_name}] {route}: #sovereignSweepBtn did not advance #sovereignTearPct")
+        if reign2.count() > 0 and reign2.is_visible():
+            reign2.click()
+            page.wait_for_timeout(80)
+            kicker = (page.locator("#sovereignKicker").inner_text() or "").strip()
+            if "II" not in kicker and "2" not in kicker:
+                failures.append(f"[{vp_name}] {route}: [data-reign='1'] did not update #sovereignKicker ({kicker!r})")
+            reign1 = page.locator("[data-reign='0']").first
+            if reign1.count() > 0 and reign1.is_visible():
+                reign1.click()
+                page.wait_for_timeout(60)
+        if reset_btn.count() > 0 and reset_btn.is_visible():
+            reset_btn.click()
+            page.wait_for_timeout(60)
+
+    elif route == "atelier-lens/index.html":
+        ch3 = page.locator("[data-lens-chapter='2']").first
+        zoom_btn = page.locator("#lensZoomBtn").first
+        if ch3.count() > 0 and ch3.is_visible():
+            ch3.click()
+            page.wait_for_timeout(80)
+            kicker = (page.locator("#lensChapterKicker").inner_text() or "").strip()
+            if "03" not in kicker:
+                failures.append(f"[{vp_name}] {route}: [data-lens-chapter='2'] did not switch to Chapter 03 ({kicker!r})")
+            ch1 = page.locator("[data-lens-chapter='0']").first
+            if ch1.count() > 0 and ch1.is_visible():
+                ch1.click()
+                page.wait_for_timeout(60)
+        if zoom_btn.count() > 0 and zoom_btn.is_visible():
+            before_zoom = (zoom_btn.inner_text() or "").strip()
+            zoom_btn.click()
+            page.wait_for_timeout(60)
+            after_zoom = (zoom_btn.inner_text() or "").strip()
+            if before_zoom == after_zoom:
+                failures.append(f"[{vp_name}] {route}: #lensZoomBtn did not toggle magnification")
+            zoom_btn.click()
+            page.wait_for_timeout(60)
+
+    elif route == "atelier-forms/index.html":
+        st3 = page.locator("[data-form-state='2']").first
+        subj_roses = page.locator("[data-form-subject='roses']").first
+        if st3.count() > 0 and st3.is_visible():
+            st3.click()
+            page.wait_for_timeout(80)
+            kicker = (page.locator("#formsStateKicker").inner_text() or "").strip()
+            if "03" not in kicker:
+                failures.append(f"[{vp_name}] {route}: [data-form-state='2'] did not switch to Form 03 ({kicker!r})")
+        if subj_roses.count() > 0 and subj_roses.is_visible():
+            subj_roses.click()
+            page.wait_for_timeout(80)
+            tel = (page.locator("#formsTelemetry").inner_text() or "").strip().upper()
+            if "ROSES" not in tel:
+                failures.append(f"[{vp_name}] {route}: [data-form-subject='roses'] did not update #formsTelemetry ({tel!r})")
+        st1 = page.locator("[data-form-state='0']").first
+        subj_prisms = page.locator("[data-form-subject='prisms']").first
+        if st1.count() > 0 and st1.is_visible():
+            st1.click()
+        if subj_prisms.count() > 0 and subj_prisms.is_visible():
+            subj_prisms.click()
+        page.wait_for_timeout(60)
+
+    elif route == "atelier-vigil/index.html":
+        sky_stars = page.locator("#vigilSkyNodes > *").count()
+        if sky_stars != 9:
+            failures.append(f"[{vp_name}] {route}: expected 9 Sister star nodes in #vigilSkyNodes, got {sky_stars}")
+        lantern_btn = page.locator("#vigilLanternBtn").first
+        if lantern_btn.count() > 0 and lantern_btn.is_visible():
+            lantern_btn.click()
+            page.wait_for_timeout(60)
+            if lantern_btn.get_attribute("aria-pressed") != "true":
+                failures.append(f"[{vp_name}] {route}: #vigilLanternBtn did not toggle aria-pressed='true'")
+            lantern_btn.click()
+            page.wait_for_timeout(60)
+        quick_btns = page.locator("#vigilSisterQuickBar button")
+        if quick_btns.count() == 9:
+            quick_btns.nth(2).click()
+            page.wait_for_timeout(60)
+            quick_btns.nth(0).click()
+            page.wait_for_timeout(50)
+        else:
+            failures.append(f"[{vp_name}] {route}: expected 9 buttons in #vigilSisterQuickBar, got {quick_btns.count()}")
+
+    elif route == "atelier-woodcuts/index.html":
+        wc_cards = page.locator("#wcGalleryGrid > *").count()
+        if wc_cards != 15:
+            failures.append(f"[{vp_name}] {route}: expected 15 woodcut cards in #wcGalleryGrid, got {wc_cards}")
+        flora_btn = page.locator("[data-wc-filter='flora']").first
+        all_btn = page.locator("[data-wc-filter='all']").first
+        if flora_btn.count() > 0 and flora_btn.is_visible():
+            flora_btn.click()
+            page.wait_for_timeout(60)
+            vis_cards = page.evaluate(
+                "() => [...document.querySelectorAll('#wcGalleryGrid > *')].filter((el) => !el.hidden && getComputedStyle(el).display !== 'none').length"
+            )
+            if not (1 <= vis_cards < 15):
+                failures.append(f"[{vp_name}] {route}: [data-wc-filter='flora'] expected 1..14 visible cards, got {vis_cards}")
+            if all_btn.count() > 0 and all_btn.is_visible():
+                all_btn.click()
+                page.wait_for_timeout(60)
+        folder2 = page.locator("[data-folder-idx='1']").first
+        folder1 = page.locator("[data-folder-idx='0']").first
+        if folder2.count() > 0 and folder2.is_visible():
+            before_title = (page.locator("#wcFolderTitle").inner_text() or "").strip()
+            folder2.click()
+            page.wait_for_timeout(60)
+            after_title = (page.locator("#wcFolderTitle").inner_text() or "").strip()
+            if before_title == after_title:
+                failures.append(f"[{vp_name}] {route}: [data-folder-idx='1'] did not update #wcFolderTitle")
+            if folder1.count() > 0 and folder1.is_visible():
+                folder1.click()
+                page.wait_for_timeout(50)
+
+
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
     if route == "index.html":
-        for req_id in ("#entry-hub", "#entryToggleZoe", "#entryToggleAblation", "#decisionDemo", "#decisionDemoBtns", "#decisionVisual", "#decisionBadge", "#decisionTakeaway"):
+        for req_id in (
+            "#top", "#heroHeading", "#productStage", "#stageProductTabs",
+            "#stagePaneBinary", "#decisionDemo", "#decisionDemoBtns",
+            "#decisionVisual", "#decisionBadge", "#decisionTakeaway",
+            "#stagePaneAutonomy", "#products", "#interactive-labs",
+            "#values", "#firewallStepper", "#invariantsGrid", "#buy", "#homeBriefForm",
+        ):
             if page.locator(req_id).count() < 1:
                 failures.append(f"[{vp_name}] {route}: missing {req_id}")
-        for legacy_id in ("#atauSandbox", "#atauBarCanvas", "#atauTau"):
+        for legacy_id in ("#atauSandbox", "#atauBarCanvas", "#atauTau", "#mineral-edition"):
             if page.locator(legacy_id).count() > 0:
                 failures.append(f"[{vp_name}] {route}: legacy element {legacy_id} must be removed")
 
-        ab_btn = page.locator("#entryToggleAblation").first
-        zoe_btn = page.locator("#entryToggleZoe").first
-        ab_panel = page.locator("#ablation-preview").first
-        zoe_panel = page.locator("#zoe-preview").first
-        if ab_btn.is_visible() and zoe_btn.is_visible():
-            ab_btn.click()
+        # Exercise 3-tab Verification Stage (#stageProductTabs)
+        bin_tab = page.locator("#stageTabBinary").first
+        zoe_tab = page.locator("#stageTabZoe").first
+        au_tab = page.locator("#stageTabAutonomy").first
+        check_tab_group(page, "#stageBinaryTargets button[role='tab']", route, vp_name, "stageBinaryTargets", failures)
+        check_tab_group(page, "#stageGemSteps button[role='tab']", route, vp_name, "stageGemSteps", failures)
+
+        if zoe_tab.is_visible() and au_tab.is_visible() and bin_tab.is_visible():
+            zoe_tab.click()
             page.wait_for_timeout(80)
-            if not ab_panel.is_visible() or zoe_panel.is_visible():
-                failures.append(f"[{vp_name}] {route}: #entryToggleAblation did not switch preview to #ablation-preview")
-            check_tab_group(page, "#abBenchTabs button[role='tab']", route, vp_name, "abBenchTabs", failures)
-            zoe_btn.click()
+            if not page.locator("#decisionDemo").is_visible() or page.locator("#stagePaneBinary").is_visible():
+                failures.append(f"[{vp_name}] {route}: #stageTabZoe did not activate #decisionDemo")
+            au_tab.click()
             page.wait_for_timeout(80)
-            if not zoe_panel.is_visible() or ab_panel.is_visible():
-                failures.append(f"[{vp_name}] {route}: #entryToggleZoe did not restore #zoe-preview")
+            if not page.locator("#stagePaneAutonomy").is_visible() or page.locator("#decisionDemo").is_visible():
+                failures.append(f"[{vp_name}] {route}: #stageTabAutonomy did not activate #stagePaneAutonomy")
+            check_tab_group(page, "#stageKernelVectors button[role='tab']", route, vp_name, "stageKernelVectors", failures)
+            bin_tab.click()
+            page.wait_for_timeout(80)
+            if not page.locator("#stagePaneBinary").is_visible():
+                failures.append(f"[{vp_name}] {route}: #stageTabBinary did not restore #stagePaneBinary")
+
+        # Exercise 4-Gate Epistemic Firewall stepper (#firewallStepperTabs)
+        check_tab_group(page, "#firewallStepperTabs button[role='tab']", route, vp_name, "firewallStepperTabs", failures)
+        m_gate = page.locator("#firewallStepperTabs [data-firewall-gate='measure']").first
+        if m_gate.count() > 0 and m_gate.is_visible():
+            m_gate.click()
+            page.wait_for_timeout(50)
+
+        # Exercise 30-second offline Executive Brief builder (#homeBriefForm)
+        brief_submit = page.locator("#homeBriefForm button[type='submit']").first
+        if brief_submit.count() > 0 and brief_submit.is_visible():
+            brief_submit.click()
+            page.wait_for_timeout(80)
+            if not page.locator("#homeBriefOutputWrap").is_visible():
+                failures.append(f"[{vp_name}] {route}: submitting #homeBriefForm did not reveal #homeBriefOutputWrap")
+            elif len((page.locator("#homeBriefOut").inner_text() or "").strip()) < 40:
+                failures.append(f"[{vp_name}] {route}: #homeBriefOut empty after submitting #homeBriefForm")
 
     elif route == "zoe/index.html":
         if page.locator("#zoeTauRange").count() > 0:
@@ -3131,6 +3389,12 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
         if page.locator("#invariantsGrid .val-inv-card").count() != 7:
             failures.append(f"[{vp_name}] {route}: expected 7 invariant cards in #invariantsGrid")
 
+    elif route == "labs/index.html":
+        audit_labs_widgets(page, route, vp_name, failures)
+
+    elif route.startswith("atelier"):
+        audit_atelier_widgets(page, route, vp_name, failures)
+
 
 def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screenshots_dir: Path | None = None) -> list[str]:
     failures: list[str] = []
@@ -3242,40 +3506,42 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
         if route == "index.html":
             home_check = page.evaluate(
                 """() => {
-                    const h1El = document.querySelector("h1");
-                    const h1Text = h1El ? h1El.innerText : "";
+                    const h1El = document.getElementById("heroHeading") || document.querySelector("h1");
+                    const h1Text = h1El ? h1El.innerText.trim() : "";
                     const bodyText = document.body ? document.body.innerText : "";
-                    const plateImg = document.querySelector('.home-door-plate img[src*="zoe-official-portrait.jpg"]');
-                    const plateRect = plateImg ? plateImg.getBoundingClientRect() : null;
+                    const portraitImg = document.querySelector('img[src*="zoe-official-portrait.jpg"]');
+                    const hasAtelierPlates = document.querySelectorAll('script[src*="atelier-plates"]').length > 0;
+                    const hasLabsLink = document.querySelectorAll('a[href*="./labs/index.html"]').length > 0;
+                    const hasAtelierLink = document.querySelectorAll('a[href*="./atelier/index.html"]').length > 0;
                     return {
-                        hasZoeAblationH1: h1Text.includes("Zoe") && h1Text.includes("Ablation"),
-                        hasCreativeIntel: bodyText.includes("Creative Intelligence") && bodyText.includes("Who is Zoe") && bodyText.includes("Creative Director"),
+                        hasCalmH1: h1Text.length >= 20,
+                        hasCoreCopy: bodyText.includes("Creative Intelligence") && bodyText.includes("Creative Director") && bodyText.includes("37+ ISA") && bodyText.includes("No Deception"),
                         hasPersonalName: /Zoe Ruth Kloster|Nicholas|Kloster/i.test(bodyText),
-                        portraitFound: Boolean(plateImg),
-                        portraitLoaded: Boolean(plateImg && plateImg.complete && plateImg.naturalWidth > 0),
-                        portraitWidth: plateRect ? Math.round(plateRect.width) : 0
+                        hasAtelierPlates,
+                        hasLabsLink,
+                        hasAtelierLink,
+                        portraitFound: Boolean(portraitImg),
+                        portraitLoaded: Boolean(portraitImg && portraitImg.complete && portraitImg.naturalWidth > 0)
                     };
                 }"""
             )
-            if not home_check["hasZoeAblationH1"]:
-                failures.append(f"[{vp_name}] {route}: <h1> must feature Zoe & Ablation")
-            if not home_check["hasCreativeIntel"]:
-                failures.append(f"[{vp_name}] {route}: missing Creative Intelligence / Who is Zoe intro")
+            if not home_check["hasCalmH1"]:
+                failures.append(f"[{vp_name}] {route}: <h1>#heroHeading missing or empty")
+            if not home_check["hasCoreCopy"]:
+                failures.append(f"[{vp_name}] {route}: missing Creative Intelligence / Creative Director / 37+ ISA / No Deception copy")
             if home_check["hasPersonalName"]:
                 failures.append(f"[{vp_name}] {route}: personal name detected in visible text")
-            if not home_check["portraitFound"] or not home_check["portraitLoaded"] or home_check["portraitWidth"] < 110:
+            if home_check["hasAtelierPlates"]:
+                failures.append(f"[{vp_name}] {route}: index.html must NOT load atelier-plates.js")
+            if not home_check["hasLabsLink"] or not home_check["hasAtelierLink"]:
+                failures.append(f"[{vp_name}] {route}: index.html must link to ./labs/index.html and ./atelier/index.html")
+            if not home_check["portraitFound"] or not home_check["portraitLoaded"]:
                 failures.append(
-                    f"[{vp_name}] {route}: ./assets/zoe-official-portrait.jpg must render prominently (>=110px) inside .home-door-plate "
-                    f"(found={home_check['portraitFound']}, loaded={home_check['portraitLoaded']}, width={home_check['portraitWidth']}px)"
+                    f"[{vp_name}] {route}: ./assets/zoe-official-portrait.jpg failed to load "
+                    f"(found={home_check['portraitFound']}, loaded={home_check['portraitLoaded']})"
                 )
-
-            # Verify live Show-Don't-Tell exhibits (#exhibitZoeBtns, #exhibitGemBtns, #exhibitAbBtns)
-            for ex_sel, ex_label in [
-                ("#exhibitZoeBtns button[role='tab']", "exhibitZoeBtns"),
-                ("#exhibitGemBtns button[role='tab']", "exhibitGemBtns"),
-                ("#exhibitAbBtns button[role='tab']", "exhibitAbBtns"),
-            ]:
-                check_tab_group(page, ex_sel, route, vp_name, ex_label, failures)
+        elif route.startswith("atelier"):
+            _check_non_blank_canvases(page, route, vp_name, failures)
 
         if vp_w >= 1024:
             desktop_nav = page.locator(".ns-desktop-nav").first
@@ -3728,6 +3994,13 @@ def main() -> int:
                     ("aza-studio-v3/index.html", audit_aza_studio_v3_widgets),
                     ("ablation/index.html", audit_ablation_widgets),
                     ("ablation-v3/index.html", audit_ablation_v3_widgets),
+                    ("labs/index.html", audit_labs_widgets),
+                    ("atelier/index.html", audit_atelier_widgets),
+                    ("atelier-sovereign/index.html", audit_atelier_widgets),
+                    ("atelier-lens/index.html", audit_atelier_widgets),
+                    ("atelier-forms/index.html", audit_atelier_widgets),
+                    ("atelier-vigil/index.html", audit_atelier_widgets),
+                    ("atelier-woodcuts/index.html", audit_atelier_widgets),
                 ):
                     w2_failures = audit_wave2_file_protocol(browser, w2_route, w2_auditor)
                     total_checks += 1

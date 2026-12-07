@@ -207,7 +207,7 @@
     { cat: "vm", name: "Erlang BEAM", detail: "IFF 85" },
     { cat: "vm", name: "MicroPython", detail: ".mpy v6" },
     { cat: "vm", name: "Python Bytecode", detail: ".pyc 3.8-3.12" },
-    { cat: "vm", name: "IBM TIMi/SAVF", detail: "QSYS SAVF" },
+    { cat: "vm", name: "OS/400 TIMI/SAVF", detail: "QSYS SAVF" },
     { cat: "vm", name: "TclPro (.tbc)", detail: "Compiled Tcl" }
   ];
 
@@ -993,7 +993,7 @@
     },
     macos: {
       gem: {
-        title: "macOS (Apple Silicon & Intel) :: 1. GEM (GEM.app + Ablation)",
+        title: "macOS (ARM64 & x86_64) :: 1. GEM (GEM.app + Ablation)",
         badge: "MACOS GEM.APP · 300-DPI RETINA",
         cmd:
           "python3 forall.py --profile gem --bundle-macos-app --verify-sha384\n" +

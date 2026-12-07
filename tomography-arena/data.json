@@ -132,7 +132,7 @@
     "uniform": {
       "name": "uniform",
       "label": "Uniform",
-      "description": "Uniform linear weighting across all evaluation bars.",
+      "description": "Uniform proportional weighting across all evaluation bars.",
       "breakpoints": [],
       "is_convex": true,
       "is_strictly_convex": false

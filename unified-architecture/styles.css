@@ -10,7 +10,7 @@ body.ua-body {
   color: var(--zs-ink);
   font-family: var(--zs-sans);
   font-size: 1rem;
-  line-height: 1.62;
+  line-height: 1.6;
   overflow-x: clip;
 }
 
@@ -58,7 +58,7 @@ body.ua-body.ns-split-ready {
 
 .ua-main .zs-licensing-copy {
   margin: 0;
-  max-width: min(66ch, 100%);
+  max-width: min(64ch, 100%);
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--zs-ink-soft);
@@ -123,6 +123,7 @@ body.ua-body.ns-split-ready {
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.3;
+  font-variant-numeric: tabular-nums;
 }
 
 .ua-badge-accent {
@@ -178,8 +179,8 @@ body.ua-body.ns-split-ready {
 .ua-main .prose-body,
 .ua-main .prose-muted {
   margin: 0;
-  max-width: min(68ch, 100%);
-  line-height: 1.62;
+  max-width: min(64ch, 100%);
+  line-height: 1.6;
 }
 
 .ua-main .prose-lead {
@@ -256,6 +257,7 @@ body.ua-body.ns-split-ready {
   font-family: var(--zs-mono);
   font-size: 0.78rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .ua-council-list {
@@ -375,7 +377,7 @@ body.ua-body.ns-split-ready {
 .ua-btn-secondary[aria-selected="true"] {
   background: var(--zs-teal);
   border-color: var(--zs-teal);
-  color: #09090B;
+  color: #FFFFFF;
 }
 
 body[data-theme="vellum"] .ua-btn-secondary.is-active,
@@ -425,6 +427,7 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
   border-collapse: collapse;
   text-align: left;
   min-width: 680px;
+  font-variant-numeric: tabular-nums;
 }
 
 .ua-table thead th {
@@ -456,6 +459,7 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
   font-family: var(--zs-mono);
   font-size: 0.84rem;
   color: var(--zs-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .ua-table-link {
@@ -546,6 +550,7 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
   font-weight: 680;
   color: var(--zs-ink);
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .ua-svg-box {
@@ -634,7 +639,7 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
 
 .ua-dialogue-box p {
   margin: 0;
-  max-width: min(66ch, 100%);
+  max-width: min(64ch, 100%);
   line-height: 1.6;
   color: var(--zs-ink-soft);
   font-size: 0.94rem;
@@ -678,8 +683,8 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
 
 .ua-subcard p {
   margin: 0;
-  max-width: min(66ch, 100%);
-  line-height: 1.58;
+  max-width: min(64ch, 100%);
+  line-height: 1.6;
   color: var(--zs-ink-soft);
   font-size: 0.92rem;
 }
@@ -768,8 +773,8 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
   background: var(--zs-bg-elev);
   color: var(--zs-ink-soft);
   font-size: 0.92rem;
-  line-height: 1.62;
-  max-width: min(68ch, 100%);
+  line-height: 1.6;
+  max-width: min(64ch, 100%);
 }
 
 .ua-preset-brief strong {
@@ -795,11 +800,11 @@ body[data-theme="vellum"] .ua-btn-secondary[aria-selected="true"] {
 }
 
 .ua-hex-bg {
-  fill: #0B0D14;
+  fill: #090B0E;
 }
 
 body[data-theme="vellum"] .ua-hex-bg {
-  fill: #EFECE4;
+  fill: #EAE5D7;
 }
 
 .ua-hex-edge {
@@ -809,18 +814,18 @@ body[data-theme="vellum"] .ua-hex-bg {
 }
 
 body[data-theme="vellum"] .ua-hex-edge {
-  stroke: #CBD5E1;
+  stroke: #B8B2A4;
 }
 
 .ua-hex-edge-path {
-  stroke: #2DD4BF;
+  stroke: #72C7E3;
   stroke-width: 4;
   stroke-linecap: round;
   fill: none;
 }
 
 body[data-theme="vellum"] .ua-hex-edge-path {
-  stroke: #0F766E;
+  stroke: #1B5266;
 }
 
 .ua-hex-edge-triad {
@@ -831,7 +836,7 @@ body[data-theme="vellum"] .ua-hex-edge-path {
 }
 
 body[data-theme="vellum"] .ua-hex-edge-triad {
-  stroke: #B45309;
+  stroke: #78350F;
 }
 
 .ua-hex-node {
@@ -839,7 +844,7 @@ body[data-theme="vellum"] .ua-hex-edge-triad {
 }
 
 .ua-hex-poly {
-  fill: #161822;
+  fill: #12171E;
   fill-opacity: 1;
   stroke: #64748B;
   stroke-width: 1.8;
@@ -847,30 +852,30 @@ body[data-theme="vellum"] .ua-hex-edge-triad {
 }
 
 body[data-theme="vellum"] .ua-hex-poly {
-  fill: #FFFFFF;
+  fill: #FAF8F2;
   stroke: #64748B;
 }
 
 .ua-hex-poly.is-path {
-  fill: #112A2E;
-  stroke: #2DD4BF;
+  fill: #102630;
+  stroke: #72C7E3;
   stroke-width: 2.6;
 }
 
 body[data-theme="vellum"] .ua-hex-poly.is-path {
-  fill: #CCFBF1;
-  stroke: #0F766E;
+  fill: #E3EFF3;
+  stroke: #1B5266;
 }
 
 .ua-hex-poly.is-support {
-  fill: #112A2E;
-  stroke: #2DD4BF;
+  fill: #102630;
+  stroke: #72C7E3;
   stroke-width: 2.8;
 }
 
 body[data-theme="vellum"] .ua-hex-poly.is-support {
-  fill: #CCFBF1;
-  stroke: #0F766E;
+  fill: #E3EFF3;
+  stroke: #1B5266;
 }
 
 .ua-hex-poly.is-verifier {
@@ -881,7 +886,7 @@ body[data-theme="vellum"] .ua-hex-poly.is-support {
 
 body[data-theme="vellum"] .ua-hex-poly.is-verifier {
   fill: #FEF3C7;
-  stroke: #B45309;
+  stroke: #78350F;
 }
 
 .ua-hex-poly.is-lead,
@@ -894,7 +899,7 @@ body[data-theme="vellum"] .ua-hex-poly.is-verifier {
 body[data-theme="vellum"] .ua-hex-poly.is-lead,
 body[data-theme="vellum"] .ua-hex-poly.is-selected {
   fill: #FFE4E6;
-  stroke: #BE123C;
+  stroke: #9F1239;
 }
 
 .ua-hex-node:hover .ua-hex-poly {
@@ -909,7 +914,7 @@ body[data-theme="vellum"] .ua-hex-poly.is-selected {
   font-family: var(--zs-sans);
   font-size: 13px;
   font-weight: 700;
-  fill: #F4F4F5;
+  fill: #ECE8DC;
   pointer-events: none;
 }
 
@@ -917,7 +922,7 @@ body[data-theme="vellum"] .ua-hex-poly.is-selected {
   font-family: var(--zs-mono);
   font-size: 10.5px;
   font-weight: 600;
-  fill: #D4D4D8;
+  fill: #C5C0B2;
   pointer-events: none;
 }
 
@@ -925,17 +930,17 @@ body[data-theme="vellum"] .ua-hex-poly.is-selected {
   font-family: var(--zs-mono);
   font-size: 10.5px;
   font-weight: 600;
-  fill: #E4E4E7;
+  fill: #ECE8DC;
   pointer-events: none;
 }
 
 body[data-theme="vellum"] .ua-hex-name {
-  fill: #09090B;
+  fill: #0D1014;
 }
 
 body[data-theme="vellum"] .ua-hex-sub,
 body[data-theme="vellum"] .ua-hex-coords {
-  fill: #27272A;
+  fill: #2B3138;
 }
 
 .ua-legend-row {
@@ -1065,6 +1070,7 @@ body[data-theme="vellum"] .ua-swatch-verifier {
   color: var(--zs-ink);
   line-height: 1.35;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 .ua-orchid-panel {
@@ -1079,8 +1085,8 @@ body[data-theme="vellum"] .ua-swatch-verifier {
 
 .ua-orchid-panel p {
   margin: 0;
-  max-width: min(68ch, 100%);
-  line-height: 1.62;
+  max-width: min(64ch, 100%);
+  line-height: 1.6;
   font-size: 0.92rem;
   color: var(--zs-ink-soft);
 }
@@ -1117,8 +1123,8 @@ body[data-theme="vellum"] .ua-swatch-verifier {
 
 .ua-readiness-row p {
   margin: 0;
-  max-width: min(68ch, 100%);
-  line-height: 1.62;
+  max-width: min(64ch, 100%);
+  line-height: 1.6;
   font-size: 0.9rem;
   color: var(--zs-ink-soft);
 }
@@ -1133,6 +1139,7 @@ body[data-theme="vellum"] .ua-swatch-verifier {
   font-size: 0.78rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Focus visibility */

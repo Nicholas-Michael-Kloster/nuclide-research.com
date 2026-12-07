@@ -1,41 +1,44 @@
 /* ==========================================================================
-   nuclide-research.com - Core Design System & Shared Surface Tokens
-   Nocturnal Obsidian (default) + Daylight Vellum | 100% Local System Stacks
+   nuclide-research.com - Quiet Sovereign Luxury Design System & Tokens
+   Machined Obsidian (default) + Daylight Archival Bone | 100% Local Stacks
    Zero External CDNs | Strict CSP 'self' | Accessible WCAG AA/AAA Contrast
    ========================================================================== */
 
 :root {
-  /* Immutable Mineral Edition Triadic Pigments (Edition N° 14) */
+  /* Sovereign Triadic Pigments & Atelier Accents */
   --mineral-teal: #2E6E86;
   --archival-bone: #E9E3D3;
-  --obsidian-ink: #0E1012;
-  --vellum-paper: #F2EFE6;
-  --vellum-daylight: #F2EFE6;
+  --obsidian-ink: #090B0E;
+  --vellum-paper: #F4F1E8;
+  --vellum-daylight: #FAF8F2;
+  --atelier-peony: #B8295E;
+  --atelier-saffron: #D99B26;
+  --atelier-moss: #4A6B46;
 
-  /* Nocturnal Obsidian & Mineral Slate Default Tokens (Mode I: 60 Ink / 30 Teal / 10 Bone) */
-  --zs-bg: #0E1012;
-  --zs-bg-elev: #13171B;
-  --zs-surface: #161B20;
-  --zs-surface-2: #1D242B;
-  --zs-well: #090B0D;
-  --zs-ink: #E9E3D3;
-  --zs-ink-soft: #C8C1AF;
-  --zs-ink-muted: #A9A292;
+  /* Machined Obsidian Default Tokens (data-theme="nocturnal") */
+  --zs-bg: #090B0E;
+  --zs-bg-elev: #0D1116;
+  --zs-surface: #12171E;
+  --zs-surface-2: #181F28;
+  --zs-well: #050709;
+  --zs-ink: #ECE8DC;
+  --zs-ink-soft: #C5C0B2;
+  --zs-ink-muted: #9E998B;
   --zs-accent: #E11D48;
   --zs-accent-soft: #FB7185;
   --zs-accent-ink: #FFFFFF;
   --zs-teal: #2E6E86;
-  --zs-teal-text: #6BC0DC;
+  --zs-teal-text: #72C7E3;
   --zs-emerald: #34D399;
   --zs-emerald-text: #34D399;
   --zs-amber: #FBBF24;
-  --zs-rule: rgba(233, 227, 211, 0.12);
-  --zs-rule-strong: rgba(233, 227, 211, 0.22);
-  --zs-specular: inset 0 1px 0 rgba(233, 227, 211, 0.06);
-  --zs-shadow-window: 0 28px 72px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(233, 227, 211, 0.10);
-  --zs-shadow-card: 0 14px 36px -16px rgba(0, 0, 0, 0.55);
+  --zs-rule: rgba(236, 232, 220, 0.09);
+  --zs-rule-strong: rgba(236, 232, 220, 0.18);
+  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --zs-shadow-window: 0 28px 72px -20px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(236, 232, 220, 0.09);
+  --zs-shadow-card: 0 14px 36px -16px rgba(0, 0, 0, 0.58);
 
-  /* Shared Semantic Aliases Across All 21 Routes */
+  /* Shared Semantic Aliases Across All 28 Routes */
   --bg-page: var(--zs-bg);
   --bg-page-alt: var(--zs-bg-elev);
   --bg-alt: var(--zs-bg-elev);
@@ -43,8 +46,8 @@
   --bg-card: var(--zs-surface);
   --bg-card-elev: var(--zs-surface-2);
   --bg-void: var(--zs-well);
-  --bg-velvet: #0B0E11;
-  --bg-velvet-deep: #0E1012;
+  --bg-velvet: #07090C;
+  --bg-velvet-deep: #090B0E;
 
   --fg-primary: var(--zs-ink);
   --ink: var(--zs-ink);
@@ -52,8 +55,8 @@
   --ink-muted: var(--zs-ink-muted);
   --ink-dark: var(--zs-ink);
   --ink-dark-muted: var(--zs-ink-muted);
-  --ink-velvet: #E9E3D3;
-  --ink-velvet-soft: #C8C1AF;
+  --ink-velvet: #ECE8DC;
+  --ink-velvet-soft: #C5C0B2;
 
   --accent: var(--zs-accent);
   --ruby: #FB7185;
@@ -63,7 +66,7 @@
   --orchid: #C084FC;
   --gold: #FBBF24;
   --gold-bright: #FCD34D;
-  --teal: #6BC0DC;
+  --teal: #72C7E3;
   --aqua: #2E6E86;
   --emerald: #34D399;
   --mint: #34D399;
@@ -71,27 +74,27 @@
   --rule: var(--zs-rule);
   --border-subtle: var(--zs-rule-strong);
   --rule-ruby: rgba(225, 29, 72, 0.28);
-  --rule-soft: rgba(233, 227, 211, 0.06);
-  --rule-velvet: rgba(233, 227, 211, 0.10);
-  --surface: rgba(233, 227, 211, 0.035);
-  --surface-strong: rgba(233, 227, 211, 0.075);
+  --rule-soft: rgba(236, 232, 220, 0.06);
+  --rule-velvet: rgba(236, 232, 220, 0.09);
+  --surface: rgba(236, 232, 220, 0.035);
+  --surface-strong: rgba(236, 232, 220, 0.075);
   --border: var(--zs-rule);
   --border-strong: var(--zs-rule-strong);
   --ivory-border: var(--zs-rule);
   --ivory-card: var(--zs-surface);
   --ivory-bg: var(--zs-bg-elev);
-  --ruby-border: rgba(225, 29, 72, 0.3);
+  --ruby-border: rgba(225, 29, 72, 0.30);
 
-  --aura-tint: rgba(225, 29, 72, 0.12);
-  --aura-border: rgba(251, 113, 133, 0.4);
+  --aura-tint: rgba(46, 110, 134, 0.14);
+  --aura-border: rgba(114, 199, 227, 0.36);
 
   /* Three-Voice Local System Typography Stacks (Zero External Webfonts) */
-  --font-assertion: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-assertion: "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif;
   --font-inflection: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-telemetry: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
-  --font-sans: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-telemetry: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: "Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  --font-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 
   --radius-sm: 8px;
   --radius-md: 10px;
@@ -102,45 +105,45 @@
   --max-w: 1240px;
 }
 
-/* Daylight Vellum & Archival Bone Parity (Mode IV: 60 Vellum/Bone / 30 Teal / 10 Ink) */
+/* Daylight Archival Bone (body[data-theme="vellum"]) */
 body[data-theme="vellum"] {
-  --zs-bg: #F2EFE6;
-  --zs-bg-elev: #E9E3D3;
-  --zs-surface: #F8F5EC;
-  --zs-surface-2: #EFEADE;
-  --zs-well: #0E1012;
-  --zs-ink: #0E1012;
-  --zs-ink-soft: #2C3237;
-  --zs-ink-muted: #464E56;
+  --zs-bg: #F4F1E8;
+  --zs-bg-elev: #EAE5D7;
+  --zs-surface: #FAF8F2;
+  --zs-surface-2: #EFECE1;
+  --zs-well: #0D1116;
+  --zs-ink: #0D1014;
+  --zs-ink-soft: #2B3138;
+  --zs-ink-muted: #4A525D;
   --zs-accent: #9F1239;
   --zs-accent-soft: #881337;
   --zs-accent-ink: #FFFFFF;
-  --zs-teal: #1E5468;
-  --zs-teal-text: #194A5C;
+  --zs-teal: #1B5266;
+  --zs-teal-text: #15485A;
   --zs-emerald: #065F46;
   --zs-emerald-text: #064E3B;
   --zs-amber: #78350F;
-  --zs-rule: rgba(14, 16, 18, 0.13);
-  --zs-rule-strong: rgba(14, 16, 18, 0.22);
-  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  --zs-shadow-window: 0 24px 60px -20px rgba(14, 16, 18, 0.14), 0 0 0 1px rgba(14, 16, 18, 0.10);
-  --zs-shadow-card: 0 10px 28px -12px rgba(14, 16, 18, 0.08);
+  --zs-rule: rgba(13, 16, 20, 0.10);
+  --zs-rule-strong: rgba(13, 16, 20, 0.19);
+  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  --zs-shadow-window: 0 24px 60px -20px rgba(13, 16, 20, 0.13), 0 0 0 1px rgba(13, 16, 20, 0.10);
+  --zs-shadow-card: 0 10px 28px -12px rgba(13, 16, 20, 0.08);
 
   /* Re-bind ALL semantic aliases for Daylight Vellum so descendants never inherit dark values */
-  --bg-page: #F2EFE6;
-  --bg-page-alt: #E9E3D3;
-  --bg-alt: #E9E3D3;
-  --bg-surface: #F8F5EC;
-  --bg-card: #F8F5EC;
-  --bg-card-elev: #EFEADE;
-  --bg-void: #0E1012;
+  --bg-page: #F4F1E8;
+  --bg-page-alt: #EAE5D7;
+  --bg-alt: #EAE5D7;
+  --bg-surface: #FAF8F2;
+  --bg-card: #FAF8F2;
+  --bg-card-elev: #EFECE1;
+  --bg-void: #0D1116;
 
-  --fg-primary: #0E1012;
-  --ink: #0E1012;
-  --ink-soft: #2C3237;
-  --ink-muted: #464E56;
-  --ink-dark: #0E1012;
-  --ink-dark-muted: #464E56;
+  --fg-primary: #0D1014;
+  --ink: #0D1014;
+  --ink-soft: #2B3138;
+  --ink-muted: #4A525D;
+  --ink-dark: #0D1014;
+  --ink-dark-muted: #4A525D;
 
   --accent: #9F1239;
   --ruby: #9F1239;
@@ -150,112 +153,35 @@ body[data-theme="vellum"] {
   --orchid: #6B21A8;
   --gold: #78350F;
   --gold-bright: #78350F;
-  --teal: #154050;
-  --aqua: #194A5C;
+  --teal: #15485A;
+  --aqua: #1B5266;
   --emerald: #065F46;
   --mint: #064E3B;
 
-  --rule: rgba(14, 16, 18, 0.13);
-  --border-subtle: rgba(14, 16, 18, 0.22);
+  --rule: rgba(13, 16, 20, 0.10);
+  --border-subtle: rgba(13, 16, 20, 0.19);
   --rule-ruby: rgba(159, 18, 57, 0.26);
-  --rule-soft: rgba(14, 16, 18, 0.07);
-  --surface: rgba(14, 16, 18, 0.035);
-  --surface-strong: rgba(14, 16, 18, 0.075);
-  --border: rgba(14, 16, 18, 0.13);
-  --border-strong: rgba(14, 16, 18, 0.22);
-  --ivory-border: rgba(14, 16, 18, 0.13);
-  --ivory-card: #F8F5EC;
-  --ivory-bg: #E9E3D3;
+  --rule-soft: rgba(13, 16, 20, 0.06);
+  --surface: rgba(13, 16, 20, 0.035);
+  --surface-strong: rgba(13, 16, 20, 0.07);
+  --border: rgba(13, 16, 20, 0.10);
+  --border-strong: rgba(13, 16, 20, 0.19);
+  --ivory-border: rgba(13, 16, 20, 0.10);
+  --ivory-card: #FAF8F2;
+  --ivory-bg: #EAE5D7;
   --ruby-border: rgba(159, 18, 57, 0.28);
 }
 
-/* Mode II: Submerged Mineral Field (60 Mineral Teal / 30 Obsidian Ink / 10 Archival Bone) */
-body[data-palette-mode="mineral"] {
-  --zs-bg: #122932;
-  --zs-bg-elev: #173440;
-  --zs-surface: #1B3D4B;
-  --zs-surface-2: #214959;
-  --zs-well: #0B1920;
-  --zs-ink: #F4F0E4;
-  --zs-ink-soft: #DFD9C8;
-  --zs-ink-muted: #C6C0AE;
-  --zs-teal: #2E6E86;
-  --zs-teal-text: #8AD7EE;
-  --zs-emerald: #6EE7B7;
-  --zs-emerald-text: #6EE7B7;
-  --zs-amber: #FCD34D;
-  --zs-accent-soft: #FDA4AF;
-  --zs-rule: rgba(244, 240, 228, 0.15);
-  --zs-rule-strong: rgba(244, 240, 228, 0.25);
-
-  --bg-page: #122932;
-  --bg-page-alt: #173440;
-  --bg-alt: #173440;
-  --bg-surface: #1B3D4B;
-  --bg-card: #1B3D4B;
-  --bg-card-elev: #214959;
-  --bg-void: #0B1920;
-  --fg-primary: #F4F0E4;
-  --ink: #F4F0E4;
-  --ink-soft: #DFD9C8;
-  --ink-muted: #C6C0AE;
-  --ink-dark: #F4F0E4;
-  --ink-dark-muted: #C6C0AE;
-  --rule: rgba(244, 240, 228, 0.15);
-  --border-subtle: rgba(244, 240, 228, 0.25);
-  --border: rgba(244, 240, 228, 0.15);
-  --border-strong: rgba(244, 240, 228, 0.25);
-  --ivory-card: #1B3D4B;
-  --ivory-bg: #173440;
-}
-
-/* Mode III: Duotone Editorial (60 Teal / 30 Archival Bone / 10 Obsidian Ink) */
-body[data-palette-mode="duotone"] {
-  --zs-bg: #E9E3D3;
-  --zs-bg-elev: #DFD8C5;
-  --zs-surface: #F4F0E4;
-  --zs-surface-2: #E4DEC9;
-  --zs-well: #0E1012;
-  --zs-ink: #0E1012;
-  --zs-ink-soft: #262B30;
-  --zs-ink-muted: #3E464E;
-  --zs-teal: #194A5C;
-  --zs-teal-text: #154050;
-  --zs-emerald: #065F46;
-  --zs-emerald-text: #064E3B;
-  --zs-amber: #78350F;
-  --zs-rule: rgba(14, 16, 18, 0.14);
-  --zs-rule-strong: rgba(14, 16, 18, 0.24);
-
-  --bg-page: #E9E3D3;
-  --bg-page-alt: #DFD8C5;
-  --bg-alt: #DFD8C5;
-  --bg-surface: #F4F0E4;
-  --bg-card: #F4F0E4;
-  --bg-card-elev: #E4DEC9;
-  --bg-void: #0E1012;
-  --fg-primary: #0E1012;
-  --ink: #0E1012;
-  --ink-soft: #262B30;
-  --ink-muted: #3E464E;
-  --ink-dark: #0E1012;
-  --ink-dark-muted: #3E464E;
-  --rule: rgba(14, 16, 18, 0.14);
-  --border-subtle: rgba(14, 16, 18, 0.24);
-  --border: rgba(14, 16, 18, 0.14);
-  --border-strong: rgba(14, 16, 18, 0.24);
-  --ivory-card: #F4F0E4;
-  --ivory-bg: #DFD8C5;
-}
-
-/* Accent Swatch Variations (6 Auras x 2 Themes >= 4.5:1 AA Lock) */
+/* Accent Swatch Variations (6 Auras x 2 Themes >= 4.5:1 WCAG AA Lock) */
+body[data-aura="ruby"] { --zs-accent: #E11D48; --zs-accent-soft: #FB7185; --zs-accent-ink: #FFFFFF; --aura-tint: rgba(225, 29, 72, 0.14); --aura-border: #FB7185; }
 body[data-aura="aqua"] { --zs-accent: #14B8A6; --zs-accent-soft: #2DD4BF; --zs-accent-ink: #09090B; --aura-tint: rgba(20, 184, 166, 0.14); --aura-border: #14B8A6; }
 body[data-aura="gold"] { --zs-accent: #D97706; --zs-accent-soft: #FBBF24; --zs-accent-ink: #09090B; --aura-tint: rgba(217, 119, 6, 0.14); --aura-border: #D97706; }
 body[data-aura="mint"] { --zs-accent: #10B981; --zs-accent-soft: #34D399; --zs-accent-ink: #09090B; --aura-tint: rgba(16, 185, 129, 0.14); --aura-border: #10B981; }
-body[data-aura="orchid"] { --zs-accent: #9333EA; --zs-accent-soft: #C084FC; --aura-tint: rgba(147, 51, 234, 0.14); --aura-border: #9333EA; }
-body[data-aura="rose"] { --zs-accent: #E11D48; --zs-accent-soft: #FDA4AF; --aura-tint: rgba(225, 29, 72, 0.14); --aura-border: #FB7185; }
+body[data-aura="orchid"] { --zs-accent: #9333EA; --zs-accent-soft: #C084FC; --zs-accent-ink: #FFFFFF; --aura-tint: rgba(147, 51, 234, 0.14); --aura-border: #9333EA; }
+body[data-aura="rose"] { --zs-accent: #E11D48; --zs-accent-soft: #FDA4AF; --zs-accent-ink: #FFFFFF; --aura-tint: rgba(225, 29, 72, 0.14); --aura-border: #FB7185; }
 
-body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #194A5C; --zs-accent-soft: #154050; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="ruby"] { --zs-accent: #9F1239; --zs-accent-soft: #881337; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #15485A; --zs-accent-soft: #154050; --zs-accent-ink: #FFFFFF; }
 body[data-theme="vellum"][data-aura="gold"] { --zs-accent: #78350F; --zs-accent-soft: #78350F; --zs-accent-ink: #FFFFFF; }
 body[data-theme="vellum"][data-aura="mint"] { --zs-accent: #065F46; --zs-accent-soft: #064E3B; --zs-accent-ink: #FFFFFF; }
 body[data-theme="vellum"][data-aura="orchid"] { --zs-accent: #6B21A8; --zs-accent-soft: #581C87; --zs-accent-ink: #FFFFFF; }
@@ -275,12 +201,30 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--ink);
   background: var(--bg-page);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+p,
+li {
+  line-height: 1.6;
+}
+
+main p,
+.prose-lead,
+.prose-body,
+.prose-muted,
+.ruler-caption {
+  max-width: 64ch;
+  line-height: 1.6;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 img {
@@ -296,6 +240,7 @@ a {
 
 code, pre, kbd, samp {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 code {
@@ -324,18 +269,19 @@ pre code {
 .zs-bench-cmd,
 .zs-disasm-trace,
 .home-ex-gem-stage,
-.home-ex-ab-stage {
-  --zs-ink: #E9E3D3;
-  --zs-ink-soft: #D6CFC0;
-  --zs-ink-muted: #B0A999;
-  --zs-teal-text: #6BC0DC;
+.home-ex-ab-stage,
+.home-machined-stage {
+  --zs-ink: #ECE8DC;
+  --zs-ink-soft: #C5C0B2;
+  --zs-ink-muted: #9E998B;
+  --zs-teal-text: #72C7E3;
   --zs-accent-soft: #FB7185;
   --zs-emerald-text: #34D399;
-  --ink: #E9E3D3;
-  --ink-soft: #D6CFC0;
-  --ink-muted: #B0A999;
-  --surface-strong: rgba(233, 227, 211, 0.12);
-  --zs-rule: rgba(233, 227, 211, 0.16);
+  --ink: #ECE8DC;
+  --ink-soft: #C5C0B2;
+  --ink-muted: #9E998B;
+  --surface-strong: rgba(236, 232, 220, 0.11);
+  --zs-rule: rgba(236, 232, 220, 0.14);
 }
 
 .velvet-plate.verification-plate code,
@@ -343,10 +289,11 @@ pre code {
 .zr-code-well code:not(pre code),
 .ab-doc-code code:not(pre code),
 .home-ex-gem-stage code,
-.home-ex-ab-stage code {
-  color: #E9E3D3;
-  background: rgba(233, 227, 211, 0.12);
-  border-color: rgba(233, 227, 211, 0.2);
+.home-ex-ab-stage code,
+.home-machined-stage code {
+  color: #ECE8DC;
+  background: rgba(236, 232, 220, 0.11);
+  border-color: rgba(236, 232, 220, 0.18);
 }
 
 input::placeholder,
@@ -356,12 +303,12 @@ textarea::placeholder {
 }
 
 :focus-visible {
-  outline: 2px solid var(--zs-accent-soft);
+  outline: 2px solid var(--zs-teal-text);
   outline-offset: 2px;
 }
 
 body[data-theme="vellum"] :focus-visible {
-  outline-color: var(--zs-accent);
+  outline-color: var(--zs-teal);
 }
 
 .sr-only {
@@ -376,7 +323,7 @@ body[data-theme="vellum"] :focus-visible {
   border: 0;
 }
 
-/* Shared Container & Section Cadence (Used by ablation/ and legacy selectors) */
+/* Shared Container & Section Cadence */
 .container {
   width: 100%;
   max-width: var(--max-w);
@@ -385,7 +332,7 @@ body[data-theme="vellum"] :focus-visible {
 }
 
 .section {
-  padding: 84px 0;
+  padding: 88px 0;
   border-top: 1px solid var(--rule);
   background: var(--bg-page);
   color: var(--ink);
@@ -412,22 +359,23 @@ body[data-theme="vellum"] :focus-visible {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--zs-accent-soft);
+  color: var(--zs-teal-text);
 }
 
 .chapter-head h2 {
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(1.7rem, 2.9vw, 2.4rem);
-  font-weight: 680;
+  font-weight: 640;
   letter-spacing: -0.025em;
-  line-height: 1.12;
+  line-height: 1.14;
   color: var(--ink);
 }
 
 .chapter-head p {
   margin: 0;
   max-width: 64ch;
+  line-height: 1.6;
   color: var(--ink-soft);
 }
 
@@ -445,44 +393,44 @@ body[data-theme="vellum"] :focus-visible {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 550;
+  font-weight: 560;
   letter-spacing: -0.01em;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
 }
 
 .btn:hover {
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(236, 232, 220, 0.30);
   transform: translateY(-1px);
 }
 
 body[data-theme="vellum"] .btn:hover {
-  border-color: rgba(9, 9, 11, 0.3);
+  border-color: rgba(13, 16, 20, 0.30);
 }
 
 .btn-ruby {
-  background: #E9E3D3;
-  border-color: #E9E3D3;
-  color: #0E1012;
-  font-weight: 600;
+  background: #ECE8DC;
+  border-color: #ECE8DC;
+  color: #090B0E;
+  font-weight: 620;
 }
 
 .btn-ruby:hover {
-  background: #F4F0E4;
-  border-color: #F4F0E4;
-  color: #0E1012;
+  background: #FAF8F2;
+  border-color: #FAF8F2;
+  color: #090B0E;
 }
 
 body[data-theme="vellum"] .btn-ruby {
-  background: #0E1012;
-  border-color: #0E1012;
-  color: #F2EFE6;
+  background: #0D1014;
+  border-color: #0D1014;
+  color: #FAF8F2;
 }
 
 body[data-theme="vellum"] .btn-ruby:hover {
-  background: #1D242B;
-  border-color: #1D242B;
-  color: #F2EFE6;
+  background: #181F28;
+  border-color: #181F28;
+  color: #FAF8F2;
 }
 
 .btn-folio,
@@ -517,6 +465,7 @@ body[data-theme="vellum"] .btn-ruby:hover {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 640px) {

@@ -11,6 +11,12 @@ const EXPECTED_PAGES = [
   "ablation-v3/index.html",
   "ablation/index.html",
   "am1-vessel/index.html",
+  "atelier-forms/index.html",
+  "atelier-lens/index.html",
+  "atelier-sovereign/index.html",
+  "atelier-vigil/index.html",
+  "atelier-woodcuts/index.html",
+  "atelier/index.html",
   "autonomy-lab/index.html",
   "autonomy64/index.html",
   "aza-studio-v3/index.html",
@@ -20,6 +26,7 @@ const EXPECTED_PAGES = [
   "gam1-biomechanics/index.html",
   "gem1986/index.html",
   "index.html",
+  "labs/index.html",
   "poetic-resonance/index.html",
   "research-universe/index.html",
   "slides/index.html",
@@ -63,7 +70,7 @@ const TECH_SHOWCASE_PAGES = new Set([
 const CONSUMER_PAGES = EXPECTED_PAGES.filter((p) => !TECH_SHOWCASE_PAGES.has(p));
 
 const DELETED_DIRS = [
-  "atelier", "audit", "body", "cephalopod", "couture", "crypto-lab",
+  "audit", "body", "cephalopod", "couture", "crypto-lab",
   "dmanus5", "fieldglass", "frontier", "morphogenesis", "nick", "partner",
   "portfolio", "research", "sisters", "support", "systems", "talk", "vault"
 ];
@@ -102,7 +109,7 @@ const PERSONAL_NAME_PATTERNS = [
   { name: "poetry-archive path", re: /\/home\/cowboy\/poetry-archive/i }
 ];
 
-const VENDOR_RE = /\b(?:Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan)\b/i;
+const VENDOR_RE = /\b(?:Studio\s+Putto|studioputto|Melodrama|Switzer|Raphael|Sistine\s+Madonna|Gumroad|web3forms|Stripe|Apple|IBM|Fortinet|Cisco|Linear(?!-gradient)|Palantir|Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan|MedGemma)\b/i;
 const META_VENDOR_RE = /\bMeta\b/;
 
 function collectHtmlPages() {
@@ -152,9 +159,9 @@ function walkRepoSourceFiles(dir, out = []) {
   return out;
 }
 
-test("repository contains strictly the 21 active HTML pages and all 19 off-scope directories and legacy/IP-locked files remain absent", () => {
+test("repository contains strictly the 28 active HTML pages and all 18 off-scope directories and legacy/IP-locked files remain absent", () => {
   const pages = collectHtmlPages();
-  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 21 active HTML pages, found: ${pages.join(", ")}`);
+  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 28 active HTML pages, found: ${pages.join(", ")}`);
 
   for (const dir of DELETED_DIRS) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, dir)), false, `Deleted directory still exists: ${dir}/`);
@@ -162,6 +169,8 @@ test("repository contains strictly the 21 active HTML pages and all 19 off-scope
 
   for (const rel of [
     "home-split.css",
+    "mineral-edition.css",
+    "mineral-edition.js",
     "zoe-repo-catalog.js",
     "assets/plates",
     "assets/gallery",
@@ -265,7 +274,7 @@ test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced 
   }
 });
 
-test("all 21 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
+test("all 28 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe61", () => {
   const pageIds = new Map();
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -336,7 +345,7 @@ test("all 21 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
   }
 });
 
-test("all 21 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
+test("all 28 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.ok(
@@ -401,14 +410,19 @@ test("zero personal names, zero third-party model/company names in Zoe & product
   ];
 
   const vendorProtectedPrefixes = [
-    "zoe/", "slides/", "autonomy-lab/",
+    "zoe/", "slides/", "autonomy-lab/", "labs/",
+    "atelier/", "atelier-sovereign/", "atelier-lens/", "atelier-forms/", "atelier-vigil/", "atelier-woodcuts/",
     "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
     "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/",
     "unified-architecture/", "research-universe/", "aza-studio-v3/",
     "ablation/", "ablation-v3/", "buy/", "values/"
   ];
-  const vendorProtectedFiles = new Set(["index.html", "zoe-toys.js", "app.js", "split-system.js", "sisters-data.json"]);
+  const vendorProtectedFiles = new Set([
+    "index.html", "home.css", "home-stage.js", "atelier.css", "atelier-plates.js",
+    "zoe-toys.js", "app.js", "split-system.js", "sisters-data.json", "search-index.json"
+  ]);
   const wave2Prefixes = [
+    "labs/", "atelier/", "atelier-sovereign/", "atelier-lens/", "atelier-forms/", "atelier-vigil/", "atelier-woodcuts/",
     "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
     "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/",
     "unified-architecture/", "research-universe/", "aza-studio-v3/"
@@ -446,11 +460,14 @@ test("zero personal names, zero third-party model/company names in Zoe & product
 
     if (wave2Prefixes.some((p) => rel.startsWith(p)) && rel.endsWith(".js")) {
       if (/innerHTML\s*=/.test(raw)) {
-        legacyHits.push(`${rel}: forbidden innerHTML assignment in Wave 2/3 showcase JS`);
+        legacyHits.push(`${rel}: forbidden innerHTML assignment in showcase/atelier/labs JS`);
       }
-      if (/createObjectURL\s*\(|\.download\s*=/.test(raw)) {
+      if (!rel.startsWith("atelier-woodcuts/") && /createObjectURL\s*\(|\.download\s*=/.test(raw)) {
         legacyHits.push(`${rel}: forbidden createObjectURL or .download assignment in Wave 2/3 showcase JS`);
       }
+    }
+    if (rel === "home-stage.js" && /innerHTML\s*=/.test(raw)) {
+      legacyHits.push("home-stage.js: forbidden innerHTML assignment");
     }
 
     if ((rel.startsWith("slides/") || rel.startsWith("autonomy-lab/")) && rel.endsWith(".js")) {
@@ -469,35 +486,45 @@ test("zero personal names, zero third-party model/company names in Zoe & product
   assert.equal(legacyHits.length, 0, `Legacy clutter/U+2014/banned terms found:\n${legacyHits.join("\n")}`);
 });
 
-test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3-state decision demo, introductions, previews, Buy summary, and Values", () => {
+test("index.html enforces 4-screen Calm Enterprise Homepage + separated /labs/ directory (20 workbenches) and /atelier/ wing (zero woodcut clutter on /)", () => {
   const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const labsHtml = fs.readFileSync(path.join(REPO_ROOT, "labs", "index.html"), "utf8");
+  const atelierHtml = fs.readFileSync(path.join(REPO_ROOT, "atelier", "index.html"), "utf8");
   const ablationHtml = fs.readFileSync(path.join(REPO_ROOT, "ablation", "index.html"), "utf8");
   const zoeGemSvg = fs.readFileSync(path.join(REPO_ROOT, "assets", "zoe-gem.svg"), "utf8");
 
   assert.equal(/<image\b/i.test(zoeGemSvg), false, "assets/zoe-gem.svg must be pure vector SVG");
   assert.ok(home.includes("./assets/zoe-official-portrait.jpg"), "index.html must include ./assets/zoe-official-portrait.jpg");
-  assert.ok(home.includes("home-door-plate"), "index.html must feature Zoe portrait inside .home-door-plate");
   assert.ok(home.includes("./assets/zoe-gem.svg"), "index.html must include ./assets/zoe-gem.svg");
   assert.ok(home.includes('data-theme="nocturnal"'), "index.html must default to Nocturnal theme");
+  assert.equal(home.includes("atelier-plates.js"), false, "index.html must NOT load atelier-plates.js (zero woodcut base64 clutter on /)");
+  assert.equal(home.includes("atelier.css"), false, "index.html must NOT load atelier.css");
+  assert.ok(atelierHtml.includes("../atelier-plates.js?v=zoe61"), "atelier/index.html must load ../atelier-plates.js?v=zoe61");
   assert.ok(ablationHtml.includes("spread-gutter"), "ablation/index.html must include .spread-gutter spine inside .book-spread");
   assert.ok(ablationHtml.includes("../ablation-v3/index.html"), "ablation/index.html must link to ../ablation-v3/index.html");
 
   for (const idAttr of [
     'id="top"',
-    'id="entry-hub"',
-    'id="entryToggleZoe"',
-    'id="entryToggleAblation"',
-    'id="introductions"',
-    'id="zoe-preview"',
-    'id="ablation-preview"',
+    'id="heroHeading"',
+    'id="productStage"',
+    'id="stageProductTabs"',
+    'id="stageTabBinary"',
+    'id="stageTabZoe"',
+    'id="stageTabAutonomy"',
+    'id="stagePaneBinary"',
     'id="decisionDemo"',
     'id="decisionDemoBtns"',
     'id="decisionVisual"',
     'id="decisionBadge"',
     'id="decisionTakeaway"',
-    'id="buy"',
+    'id="stagePaneAutonomy"',
+    'id="products"',
+    'id="interactive-labs"',
     'id="values"',
-    'id="invariantsGrid"'
+    'id="firewallStepper"',
+    'id="invariantsGrid"',
+    'id="buy"',
+    'id="homeBriefForm"'
   ]) {
     assert.ok(home.includes(idAttr), `index.html missing contract element ${idAttr}`);
   }
@@ -506,16 +533,15 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     assert.ok(home.includes(decisionKey), `index.html #decisionDemoBtns missing ${decisionKey}`);
   }
 
-  for (const removedId of ['id="atauSandbox"', 'id="atauBarCanvas"', 'id="atauTau"']) {
+  for (const removedId of ['id="atauSandbox"', 'id="atauBarCanvas"', 'id="atauTau"', 'id="mineral-edition"']) {
     assert.equal(home.includes(removedId), false, `index.html must NOT contain legacy ${removedId}`);
   }
 
   for (const reqText of [
     "Zoe",
-    "Who is Zoe",
     "Creative Intelligence",
     "Creative Director",
-    "Graphics Environment Manager",
+    "GRAPHICS ENVIRONMENT MANAGER",
     "gem state",
     "gem begin",
     "gem emit",
@@ -524,11 +550,14 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "CellGemma",
     "ZoeSafetyNet",
     "Alt+M",
+    "0-ULP",
     "$2,499",
     "$39,999",
     "$1,999",
     "$4,999",
     "$19,999",
+    "$7,500",
+    "$45,000",
     "No Deception",
     "measurement != evidence != belief update != action"
   ]) {
@@ -544,25 +573,41 @@ test("index.html features centered 'Zoe | Ablation' entry, prominent portrait, 3
     "./zoe/index.html",
     "./ablation/index.html",
     "./ablation-v3/index.html",
+    "./autonomy-lab/index.html",
+    "./labs/index.html",
+    "./unified-architecture/index.html#honeycomb-council",
+    "./slides/index.html",
     "./buy/index.html",
     "./values/index.html",
-    "./tomography-arena/index.html",
-    "./poetic-resonance/index.html",
-    "./gam1-biomechanics/index.html",
-    "./edge-stack/index.html",
-    "./am1-vessel/index.html",
-    "./autonomy64/index.html",
-    "./universal-kernel/index.html",
-    "./gem1986/index.html",
-    "./blueprint/index.html",
-    "./zoe-identity/index.html",
-    "./unified-architecture/index.html",
-    "./research-universe/index.html",
-    "./aza-studio-v3/index.html"
+    "./atelier/index.html"
   ]) {
     assert.ok(home.includes(routeHref), `index.html must link to ${routeHref}`);
   }
-  assert.ok(home.includes('id="interactive-labs"'), "index.html must include #interactive-labs featured showcase grid");
+
+  for (const labHref of [
+    "../zoe/index.html",
+    "../ablation/index.html",
+    "../autonomy-lab/index.html",
+    "../ablation-v3/index.html",
+    "../gem1986/index.html",
+    "../buy/index.html",
+    "../gam1-biomechanics/index.html",
+    "../edge-stack/index.html",
+    "../am1-vessel/index.html",
+    "../autonomy64/index.html",
+    "../universal-kernel/index.html",
+    "../tomography-arena/index.html",
+    "../aza-studio-v3/index.html",
+    "../poetic-resonance/index.html",
+    "../blueprint/index.html",
+    "../zoe-identity/index.html",
+    "../unified-architecture/index.html",
+    "../research-universe/index.html",
+    "../slides/index.html",
+    "../values/index.html"
+  ]) {
+    assert.ok(labsHtml.includes(labHref), `labs/index.html must link to ${labHref}`);
+  }
 
   const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe", "index.html"), "utf8");
   assert.ok(zoeHtml.includes('id="zoeInteractiveLabs"'), "zoe/index.html must include #zoeInteractiveLabs featured showcase grid");
@@ -709,7 +754,20 @@ test("autonomy-lab/data.json == autonomy-lab/app.js FALLBACK_DATA parity and sis
   if (uaSlice.endsWith(";")) uaSlice = uaSlice.slice(0, -1).trim();
   assert.deepEqual(JSON.parse(uaSlice), uaData, "unified-architecture/app.js FALLBACK_DATA must match unified-architecture/data.json identically");
 
+  const atEx = sistersData.atelier_exhibitions || {};
+  assert.equal(atEx.contract, "nuclide-atelier-wing/v1");
+  assert.equal(atEx.hub_route, "atelier/index.html");
+  assert.equal(atEx.exhibition_count, 5);
+  assert.equal(atEx.woodcut_count, 15);
+  assert.equal((atEx.exhibitions || []).length, 5);
+
+  const labsDir = sistersData.labs_directory || {};
+  assert.equal(labsDir.contract, "nuclide-labs-directory/v1");
+  assert.equal(labsDir.route, "labs/index.html");
+  assert.equal(labsDir.workbench_count, 20);
+  assert.equal((labsDir.workbenches || []).length, 20);
+
   const integrityManifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(integrityManifest.security_audit.passed, true, "integrity.json security_audit.passed must be true");
-  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 21, "integrity.json must report 21 CSP-checked pages");
+  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 28, "integrity.json must report 28 CSP-checked pages");
 });
