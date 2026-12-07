@@ -8,10 +8,12 @@
   "use strict";
 
   var THEME_STORAGE_KEY = "zoe_folio_theme";
+  var MINERAL_MODE_STORAGE_KEY = "nuclide_mineral_mode";
   var AURA_STORAGE_KEY = "zoe_folio_aura";
   var KIT_STORAGE_KEY = "nuclide_research_kit_v5";
   var VELLUM_THEME_COLOR = "#FAF9F6";
   var NOCTURNAL_THEME_COLOR = "#09090B";
+
   var VALID_AURAS = Object.create(null);
   VALID_AURAS.ruby = true;
   VALID_AURAS.rose = true;
@@ -20,82 +22,185 @@
   VALID_AURAS.mint = true;
   VALID_AURAS.aqua = true;
 
+  var VALID_MINERAL_MODES = Object.create(null);
+  VALID_MINERAL_MODES.nocturnal = "Nocturnal";
+  VALID_MINERAL_MODES.mineral = "Mineral";
+  VALID_MINERAL_MODES.duotone = "Duotone";
+  VALID_MINERAL_MODES.vellum = "Vellum";
+
+  var MINERAL_MODE_ORDER = ["nocturnal", "mineral", "duotone", "vellum"];
+  var rosetteHandlers = { open: null, close: null };
+
   function isValidAura(aura) {
     return typeof aura === "string" && Object.prototype.hasOwnProperty.call(VALID_AURAS, aura);
   }
 
+  function isValidMineralMode(mode) {
+    return typeof mode === "string" && Object.prototype.hasOwnProperty.call(VALID_MINERAL_MODES, mode);
+  }
+
+  function themeForMineralMode(mode) {
+    return (mode === "duotone" || mode === "vellum") ? "vellum" : "nocturnal";
+  }
+
+  function safeGetById(id) {
+    return (document && typeof document.getElementById === "function") ? document.getElementById(id) : null;
+  }
+
+  function safeQueryOne(sel) {
+    return (document && typeof document.querySelector === "function") ? document.querySelector(sel) : null;
+  }
+
+  function safeQueryAll(sel) {
+    return (document && typeof document.querySelectorAll === "function") ? document.querySelectorAll(sel) : [];
+  }
+
+  function syncPaletteControls(mode) {
+    var cleanMode = isValidMineralMode(mode) ? mode : "nocturnal";
+    var shortLabel = VALID_MINERAL_MODES[cleanMode];
+    var fullLabel = "60/30/10: " + shortLabel;
+    var shortNodes = safeQueryAll("[data-palette-mode-short]");
+    for (var i = 0; i < shortNodes.length; i += 1) {
+      shortNodes[i].textContent = shortLabel;
+    }
+    var fullNodes = safeQueryAll("[data-palette-mode-label]");
+    for (var j = 0; j < fullNodes.length; j += 1) {
+      fullNodes[j].textContent = fullLabel;
+    }
+    var headerLabel = safeGetById("headerModeLabel");
+    if (headerLabel) {
+      headerLabel.textContent = fullLabel;
+    }
+    var pills = safeQueryAll("[data-palette-cycle]");
+    for (var k = 0; k < pills.length; k += 1) {
+      if (typeof pills[k].setAttribute === "function") {
+        pills[k].setAttribute("data-active-mode", cleanMode);
+        pills[k].setAttribute("aria-label", "Cycle 60/30/10 Mineral Edition palette (current: " + shortLabel + ")");
+      }
+    }
+  }
+
   function syncButtonState(btn, normalized) {
-    if (!btn) return;
+    if (!btn || typeof btn.setAttribute !== "function") return;
     var isNocturnal = normalized === "nocturnal";
     btn.setAttribute("aria-pressed", isNocturnal ? "true" : "false");
     btn.setAttribute(
       "aria-label",
-      isNocturnal ? "Switch to Daylight Vellum theme" : "Switch to Nocturnal Ruby theme"
+      isNocturnal ? "Switch to Daylight Vellum theme" : "Switch to Nocturnal Obsidian theme"
     );
-    var labelEl = btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
+    var labelEl = typeof btn.querySelector === "function"
+      ? btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]")
+      : null;
     if (labelEl) {
       labelEl.textContent = isNocturnal ? "Light" : "Dark";
-    } else if (btn.hasAttribute("data-theme-toggle")) {
+    } else if (typeof btn.hasAttribute === "function" && btn.hasAttribute("data-theme-toggle")) {
       btn.textContent = isNocturnal ? "Light" : "Dark";
     }
   }
 
   function syncThemeControls(normalized) {
-    var toggle = document.getElementById("themeToggle");
+    var toggle = safeGetById("themeToggle");
     if (toggle) {
       syncButtonState(toggle, normalized);
     }
-    var label = document.getElementById("themeToggleLabel");
+    var label = safeGetById("themeToggleLabel");
     if (label) {
       label.textContent = normalized === "nocturnal" ? "Light" : "Dark";
     }
-    var allToggles = document.querySelectorAll("[data-theme-toggle]");
+    var allToggles = safeQueryAll("[data-theme-toggle]");
     for (var i = 0; i < allToggles.length; i += 1) {
       syncButtonState(allToggles[i], normalized);
     }
   }
 
-  function applyThemeVisuals(theme) {
-    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
-    if (document.body) {
-      document.body.setAttribute("data-theme", normalized);
+  function applyPaletteVisuals(mode) {
+    var cleanMode = isValidMineralMode(mode) ? mode : "nocturnal";
+    var normalizedTheme = themeForMineralMode(cleanMode);
+    if (document && document.body && typeof document.body.setAttribute === "function") {
+      document.body.setAttribute("data-theme", normalizedTheme);
+      document.body.setAttribute("data-palette-mode", cleanMode);
     }
-    var metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
+    var metaTheme = safeQueryOne('meta[name="theme-color"]');
+    if (metaTheme && typeof metaTheme.setAttribute === "function") {
       metaTheme.setAttribute(
         "content",
-        normalized === "nocturnal" ? NOCTURNAL_THEME_COLOR : VELLUM_THEME_COLOR
+        normalizedTheme === "nocturnal" ? NOCTURNAL_THEME_COLOR : VELLUM_THEME_COLOR
       );
     }
-    syncThemeControls(normalized);
+    syncThemeControls(normalizedTheme);
+    syncPaletteControls(cleanMode);
+    return { mode: cleanMode, theme: normalizedTheme };
+  }
+
+  function applyThemeVisuals(theme) {
+    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
+    var curMode = (document && document.body && typeof document.body.getAttribute === "function")
+      ? document.body.getAttribute("data-palette-mode")
+      : null;
+    var nextMode = normalized;
+    if (isValidMineralMode(curMode) && themeForMineralMode(curMode) === normalized) {
+      nextMode = curMode;
+    }
+    applyPaletteVisuals(nextMode);
     return normalized;
   }
 
-  function dispatchThemeChange(normalized) {
+  function dispatchThemeAndPaletteEvents(normalizedTheme, cleanMode) {
     try {
-      if (typeof window.CustomEvent === "function") {
-        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: normalized } }));
+      if (typeof window !== "undefined" && typeof window.CustomEvent === "function" && typeof window.dispatchEvent === "function") {
+        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: normalizedTheme, mode: cleanMode } }));
+        window.dispatchEvent(new window.CustomEvent("nuclide-palette-change", { detail: { mode: cleanMode, theme: normalizedTheme } }));
       }
     } catch (_err) {
       // CustomEvent unavailable in constrained VM
     }
   }
 
-  function applyTheme(theme, silentEvent) {
-    var normalized = applyThemeVisuals(theme);
+  function applyMineralMode(mode, silentEvent) {
+    var cleanMode = isValidMineralMode(mode) ? mode : "nocturnal";
+    var applied = applyPaletteVisuals(cleanMode);
     try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
+      if (window && window.localStorage) {
+        window.localStorage.setItem(MINERAL_MODE_STORAGE_KEY, applied.mode);
+        window.localStorage.setItem(THEME_STORAGE_KEY, applied.theme);
+      }
     } catch (_err) {
       // Storage unavailable
     }
     if (!silentEvent) {
-      dispatchThemeChange(normalized);
+      dispatchThemeAndPaletteEvents(applied.theme, applied.mode);
     }
+    return applied.mode;
+  }
+
+  function cycleMineralMode(silentEvent) {
+    var current = getActiveMineralMode();
+    var idx = MINERAL_MODE_ORDER.indexOf(current);
+    var next = MINERAL_MODE_ORDER[(idx + 1) % MINERAL_MODE_ORDER.length];
+    return applyMineralMode(next, silentEvent);
+  }
+
+  function getActiveMineralMode() {
+    var attr = (document && document.body && typeof document.body.getAttribute === "function")
+      ? document.body.getAttribute("data-palette-mode")
+      : null;
+    if (isValidMineralMode(attr)) {
+      return attr;
+    }
+    var themeAttr = (document && document.body && typeof document.body.getAttribute === "function")
+      ? document.body.getAttribute("data-theme")
+      : null;
+    return themeAttr === "vellum" ? "vellum" : "nocturnal";
+  }
+
+  function applyTheme(theme, silentEvent) {
+    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
+    applyMineralMode(normalized, silentEvent);
     return normalized;
   }
 
   function syncAuraControls(normalized) {
-    var swatches = document.querySelectorAll("[data-aura-pick]");
+    var swatches = safeQueryAll("[data-aura-pick]");
     for (var i = 0; i < swatches.length; i += 1) {
       var btn = swatches[i];
       var match = btn.getAttribute("data-aura-pick") === normalized;
@@ -106,7 +211,7 @@
 
   function applyAuraVisuals(aura) {
     var normalized = isValidAura(aura) ? aura : "ruby";
-    if (document.body) {
+    if (document && document.body && typeof document.body.setAttribute === "function") {
       document.body.setAttribute("data-aura", normalized);
     }
     syncAuraControls(normalized);
@@ -116,7 +221,9 @@
   function applyAura(aura) {
     var normalized = applyAuraVisuals(aura);
     try {
-      window.localStorage.setItem(AURA_STORAGE_KEY, normalized);
+      if (window && window.localStorage) {
+        window.localStorage.setItem(AURA_STORAGE_KEY, normalized);
+      }
     } catch (_err) {
       // Storage unavailable
     }
@@ -125,26 +232,39 @@
 
   function applyStoredThemeImmediately() {
     var savedTheme = null;
+    var savedMode = null;
     var savedAura = null;
     try {
-      savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-      savedAura = window.localStorage.getItem(AURA_STORAGE_KEY);
+      if (window && window.localStorage) {
+        savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+        savedMode = window.localStorage.getItem(MINERAL_MODE_STORAGE_KEY);
+        savedAura = window.localStorage.getItem(AURA_STORAGE_KEY);
+      }
     } catch (_err) {
       savedTheme = null;
+      savedMode = null;
     }
-    if (savedTheme === "nocturnal" || savedTheme === "vellum") {
-      applyThemeVisuals(savedTheme);
+    if (isValidMineralMode(savedMode)) {
+      if ((savedTheme === "nocturnal" || savedTheme === "vellum") && themeForMineralMode(savedMode) !== savedTheme) {
+        applyPaletteVisuals(savedTheme);
+      } else {
+        applyPaletteVisuals(savedMode);
+      }
+    } else if (savedTheme === "nocturnal" || savedTheme === "vellum") {
+      applyPaletteVisuals(savedTheme);
     } else {
-      applyThemeVisuals("nocturnal");
+      applyPaletteVisuals("nocturnal");
     }
     applyAuraVisuals(isValidAura(savedAura) ? savedAura : "ruby");
   }
 
   function bindThemeButton(btn) {
-    if (!btn || btn.getAttribute("data-theme-bound") === "1") return;
+    if (!btn || typeof btn.getAttribute !== "function" || btn.getAttribute("data-theme-bound") === "1") return;
     btn.setAttribute("data-theme-bound", "1");
     btn.addEventListener("click", function () {
-      var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
+      var cur = (document && document.body && typeof document.body.getAttribute === "function")
+        ? document.body.getAttribute("data-theme")
+        : "nocturnal";
       applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
     });
   }
@@ -219,7 +339,7 @@
 
   window.ZoeTheme = {
     get: function () {
-      return document.body && document.body.getAttribute("data-theme") === "nocturnal"
+      return document && document.body && typeof document.body.getAttribute === "function" && document.body.getAttribute("data-theme") === "nocturnal"
         ? "nocturnal"
         : "vellum";
     },
@@ -230,6 +350,27 @@
       return applyThemeVisuals(theme);
     },
     bind: bindThemeButton
+  };
+
+  window.NuClideMineral = {
+    getMode: getActiveMineralMode,
+    applyMode: applyMineralMode,
+    cycleMode: cycleMineralMode,
+    syncControls: syncPaletteControls,
+    openRosette: function () {
+      if (typeof rosetteHandlers.open === "function") {
+        rosetteHandlers.open();
+      }
+    },
+    closeRosette: function () {
+      if (typeof rosetteHandlers.close === "function") {
+        rosetteHandlers.close();
+      }
+    },
+    registerRosetteHandlers: function (openFn, closeFn) {
+      rosetteHandlers.open = openFn;
+      rosetteHandlers.close = closeFn;
+    }
   };
 
   applyStoredThemeImmediately();
@@ -303,14 +444,14 @@
   function initInteractiveChrome() {
     applyStoredThemeImmediately();
 
-    bindThemeButton(document.getElementById("themeToggle"));
-    var dataToggles = document.querySelectorAll("[data-theme-toggle]");
+    bindThemeButton(safeGetById("themeToggle"));
+    var dataToggles = safeQueryAll("[data-theme-toggle]");
     for (var t = 0; t < dataToggles.length; t += 1) {
       bindThemeButton(dataToggles[t]);
     }
 
-    var navBtn = document.getElementById("navToggle");
-    var mobileNav = document.getElementById("mobileNav");
+    var navBtn = safeGetById("navToggle");
+    var mobileNav = safeGetById("mobileNav");
     if (navBtn && mobileNav) {
       navBtn.addEventListener("click", function () {
         var open = mobileNav.classList.toggle("is-open");
@@ -318,7 +459,7 @@
       });
     }
 
-    var auraSwatches = document.querySelectorAll("[data-aura-pick]");
+    var auraSwatches = safeQueryAll("[data-aura-pick]");
     for (var i = 0; i < auraSwatches.length; i += 1) {
       (function (btn) {
         btn.addEventListener("click", function () {
@@ -330,10 +471,10 @@
       })(auraSwatches[i]);
     }
 
-    if (document.getAttribute && document.getAttribute("data-copy-delegated") !== "1") {
+    if (document && document.getAttribute && document.getAttribute("data-copy-delegated") !== "1") {
       // No-op guard for plain DOM documents
     }
-    if (!window.__zoeCopyDelegated) {
+    if (!window.__zoeCopyDelegated && document && typeof document.addEventListener === "function") {
       window.__zoeCopyDelegated = true;
       document.addEventListener("click", function (ev) {
         var target = ev && ev.target;
@@ -346,12 +487,17 @@
       });
     }
 
-    window.addEventListener("zoe-theme-change", function (ev) {
-      var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
-      if (next === "nocturnal" || next === "vellum") {
-        applyThemeVisuals(next);
-      }
-    });
+    if (window && typeof window.addEventListener === "function") {
+      window.addEventListener("zoe-theme-change", function (ev) {
+        var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
+        var mode = ev && ev.detail && ev.detail.mode ? ev.detail.mode : null;
+        if (isValidMineralMode(mode)) {
+          applyPaletteVisuals(mode);
+        } else if (next === "nocturnal" || next === "vellum") {
+          applyThemeVisuals(next);
+        }
+      });
+    }
   }
 
   if (document.readyState === "loading") {

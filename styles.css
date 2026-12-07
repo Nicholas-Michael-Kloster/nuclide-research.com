@@ -5,46 +5,55 @@
    ========================================================================== */
 
 :root {
-  /* Nocturnal Obsidian Default Tokens (SPEC 2.1) */
-  --zs-bg: #09090B;
-  --zs-bg-elev: #0F0F14;
-  --zs-surface: #14141B;
-  --zs-surface-2: #1B1B24;
-  --zs-well: #070709;
-  --zs-ink: #F4F4F5;
-  --zs-ink-soft: #A1A1AA;
-  --zs-ink-muted: #9494A0;
+  /* Immutable Mineral Edition Triadic Pigments (Edition N° 14) */
+  --mineral-teal: #2E6E86;
+  --archival-bone: #E9E3D3;
+  --obsidian-ink: #0E1012;
+  --vellum-paper: #F2EFE6;
+  --vellum-daylight: #F2EFE6;
+
+  /* Nocturnal Obsidian & Mineral Slate Default Tokens (Mode I: 60 Ink / 30 Teal / 10 Bone) */
+  --zs-bg: #0E1012;
+  --zs-bg-elev: #13171B;
+  --zs-surface: #161B20;
+  --zs-surface-2: #1D242B;
+  --zs-well: #090B0D;
+  --zs-ink: #E9E3D3;
+  --zs-ink-soft: #C8C1AF;
+  --zs-ink-muted: #A9A292;
   --zs-accent: #E11D48;
   --zs-accent-soft: #FB7185;
   --zs-accent-ink: #FFFFFF;
-  --zs-teal: #14B8A6;
-  --zs-teal-text: #2DD4BF;
+  --zs-teal: #2E6E86;
+  --zs-teal-text: #6BC0DC;
   --zs-emerald: #34D399;
   --zs-emerald-text: #34D399;
   --zs-amber: #FBBF24;
-  --zs-rule: rgba(255, 255, 255, 0.08);
-  --zs-rule-strong: rgba(255, 255, 255, 0.15);
-  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --zs-shadow-window: 0 28px 72px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --zs-rule: rgba(233, 227, 211, 0.12);
+  --zs-rule-strong: rgba(233, 227, 211, 0.22);
+  --zs-specular: inset 0 1px 0 rgba(233, 227, 211, 0.06);
+  --zs-shadow-window: 0 28px 72px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(233, 227, 211, 0.10);
   --zs-shadow-card: 0 14px 36px -16px rgba(0, 0, 0, 0.55);
 
-  /* Shared Semantic Aliases Across All 5 Pages */
+  /* Shared Semantic Aliases Across All 21 Routes */
   --bg-page: var(--zs-bg);
   --bg-page-alt: var(--zs-bg-elev);
   --bg-alt: var(--zs-bg-elev);
+  --bg-surface: var(--zs-surface);
   --bg-card: var(--zs-surface);
   --bg-card-elev: var(--zs-surface-2);
   --bg-void: var(--zs-well);
-  --bg-velvet: #0D0D12;
-  --bg-velvet-deep: #09090B;
+  --bg-velvet: #0B0E11;
+  --bg-velvet-deep: #0E1012;
 
+  --fg-primary: var(--zs-ink);
   --ink: var(--zs-ink);
   --ink-soft: var(--zs-ink-soft);
   --ink-muted: var(--zs-ink-muted);
   --ink-dark: var(--zs-ink);
   --ink-dark-muted: var(--zs-ink-muted);
-  --ink-velvet: #F4F4F5;
-  --ink-velvet-soft: #A1A1AA;
+  --ink-velvet: #E9E3D3;
+  --ink-velvet-soft: #C8C1AF;
 
   --accent: var(--zs-accent);
   --ruby: #FB7185;
@@ -54,17 +63,18 @@
   --orchid: #C084FC;
   --gold: #FBBF24;
   --gold-bright: #FCD34D;
-  --teal: #2DD4BF;
-  --aqua: #14B8A6;
+  --teal: #6BC0DC;
+  --aqua: #2E6E86;
   --emerald: #34D399;
   --mint: #34D399;
 
   --rule: var(--zs-rule);
+  --border-subtle: var(--zs-rule-strong);
   --rule-ruby: rgba(225, 29, 72, 0.28);
-  --rule-soft: rgba(255, 255, 255, 0.05);
-  --rule-velvet: rgba(255, 255, 255, 0.08);
-  --surface: rgba(255, 255, 255, 0.035);
-  --surface-strong: rgba(255, 255, 255, 0.075);
+  --rule-soft: rgba(233, 227, 211, 0.06);
+  --rule-velvet: rgba(233, 227, 211, 0.10);
+  --surface: rgba(233, 227, 211, 0.035);
+  --surface-strong: rgba(233, 227, 211, 0.075);
   --border: var(--zs-rule);
   --border-strong: var(--zs-rule-strong);
   --ivory-border: var(--zs-rule);
@@ -75,10 +85,13 @@
   --aura-tint: rgba(225, 29, 72, 0.12);
   --aura-border: rgba(251, 113, 133, 0.4);
 
-  /* Local System Typography Stacks (Zero Webfonts) */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  /* Three-Voice Local System Typography Stacks (Zero External Webfonts) */
+  --font-assertion: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-inflection: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-telemetry: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  --font-sans: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
 
   --radius-sm: 8px;
   --radius-md: 10px;
@@ -89,82 +102,164 @@
   --max-w: 1240px;
 }
 
-/* Daylight Vellum Theme Parity (SPEC 2.1) */
+/* Daylight Vellum & Archival Bone Parity (Mode IV: 60 Vellum/Bone / 30 Teal / 10 Ink) */
 body[data-theme="vellum"] {
-  --zs-bg: #FAF9F6;
-  --zs-bg-elev: #F3F2EE;
-  --zs-surface: #FFFFFF;
-  --zs-surface-2: #F4F4F6;
-  --zs-well: #111116;
-  --zs-ink: #09090B;
-  --zs-ink-soft: #3F3F46;
-  --zs-ink-muted: #52525B;
-  --zs-accent: #BE123C;
-  --zs-accent-soft: #9F1239;
+  --zs-bg: #F2EFE6;
+  --zs-bg-elev: #E9E3D3;
+  --zs-surface: #F8F5EC;
+  --zs-surface-2: #EFEADE;
+  --zs-well: #0E1012;
+  --zs-ink: #0E1012;
+  --zs-ink-soft: #2C3237;
+  --zs-ink-muted: #464E56;
+  --zs-accent: #9F1239;
+  --zs-accent-soft: #881337;
   --zs-accent-ink: #FFFFFF;
-  --zs-teal: #0F766E;
-  --zs-teal-text: #115E59;
-  --zs-emerald: #047857;
-  --zs-emerald-text: #065F46;
-  --zs-amber: #92400E;
-  --zs-rule: rgba(9, 9, 11, 0.10);
-  --zs-rule-strong: rgba(9, 9, 11, 0.18);
-  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --zs-shadow-window: 0 24px 60px -20px rgba(9, 9, 11, 0.12), 0 0 0 1px rgba(9, 9, 11, 0.09);
-  --zs-shadow-card: 0 10px 28px -12px rgba(9, 9, 11, 0.07);
+  --zs-teal: #1E5468;
+  --zs-teal-text: #194A5C;
+  --zs-emerald: #065F46;
+  --zs-emerald-text: #064E3B;
+  --zs-amber: #78350F;
+  --zs-rule: rgba(14, 16, 18, 0.13);
+  --zs-rule-strong: rgba(14, 16, 18, 0.22);
+  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  --zs-shadow-window: 0 24px 60px -20px rgba(14, 16, 18, 0.14), 0 0 0 1px rgba(14, 16, 18, 0.10);
+  --zs-shadow-card: 0 10px 28px -12px rgba(14, 16, 18, 0.08);
 
   /* Re-bind ALL semantic aliases for Daylight Vellum so descendants never inherit dark values */
-  --bg-page: #FAF9F6;
-  --bg-page-alt: #F3F2EE;
-  --bg-alt: #F3F2EE;
-  --bg-card: #FFFFFF;
-  --bg-card-elev: #F4F4F6;
-  --bg-void: #111116;
+  --bg-page: #F2EFE6;
+  --bg-page-alt: #E9E3D3;
+  --bg-alt: #E9E3D3;
+  --bg-surface: #F8F5EC;
+  --bg-card: #F8F5EC;
+  --bg-card-elev: #EFEADE;
+  --bg-void: #0E1012;
 
-  --ink: #09090B;
-  --ink-soft: #3F3F46;
-  --ink-muted: #52525B;
-  --ink-dark: #09090B;
-  --ink-dark-muted: #52525B;
+  --fg-primary: #0E1012;
+  --ink: #0E1012;
+  --ink-soft: #2C3237;
+  --ink-muted: #464E56;
+  --ink-dark: #0E1012;
+  --ink-dark-muted: #464E56;
 
-  --accent: #BE123C;
-  --ruby: #BE123C;
-  --ruby-bright: #E11D48;
-  --vermilion: #BE123C;
-  --rose: #9F1239;
-  --orchid: #7E22CE;
-  --gold: #92400E;
-  --gold-bright: #B45309;
-  --teal: #115E59;
-  --aqua: #0F766E;
-  --emerald: #047857;
-  --mint: #065F46;
+  --accent: #9F1239;
+  --ruby: #9F1239;
+  --ruby-bright: #9F1239;
+  --vermilion: #9F1239;
+  --rose: #881337;
+  --orchid: #6B21A8;
+  --gold: #78350F;
+  --gold-bright: #78350F;
+  --teal: #154050;
+  --aqua: #194A5C;
+  --emerald: #065F46;
+  --mint: #064E3B;
 
-  --rule: rgba(9, 9, 11, 0.10);
-  --rule-ruby: rgba(190, 18, 60, 0.26);
-  --rule-soft: rgba(9, 9, 11, 0.06);
-  --surface: rgba(9, 9, 11, 0.035);
-  --surface-strong: rgba(9, 9, 11, 0.075);
-  --border: rgba(9, 9, 11, 0.10);
-  --border-strong: rgba(9, 9, 11, 0.18);
-  --ivory-border: rgba(9, 9, 11, 0.10);
-  --ivory-card: #FFFFFF;
-  --ivory-bg: #F3F2EE;
-  --ruby-border: rgba(190, 18, 60, 0.28);
+  --rule: rgba(14, 16, 18, 0.13);
+  --border-subtle: rgba(14, 16, 18, 0.22);
+  --rule-ruby: rgba(159, 18, 57, 0.26);
+  --rule-soft: rgba(14, 16, 18, 0.07);
+  --surface: rgba(14, 16, 18, 0.035);
+  --surface-strong: rgba(14, 16, 18, 0.075);
+  --border: rgba(14, 16, 18, 0.13);
+  --border-strong: rgba(14, 16, 18, 0.22);
+  --ivory-border: rgba(14, 16, 18, 0.13);
+  --ivory-card: #F8F5EC;
+  --ivory-bg: #E9E3D3;
+  --ruby-border: rgba(159, 18, 57, 0.28);
 }
 
-/* Accent Swatch Variations */
+/* Mode II: Submerged Mineral Field (60 Mineral Teal / 30 Obsidian Ink / 10 Archival Bone) */
+body[data-palette-mode="mineral"] {
+  --zs-bg: #122932;
+  --zs-bg-elev: #173440;
+  --zs-surface: #1B3D4B;
+  --zs-surface-2: #214959;
+  --zs-well: #0B1920;
+  --zs-ink: #F4F0E4;
+  --zs-ink-soft: #DFD9C8;
+  --zs-ink-muted: #C6C0AE;
+  --zs-teal: #2E6E86;
+  --zs-teal-text: #8AD7EE;
+  --zs-emerald: #6EE7B7;
+  --zs-emerald-text: #6EE7B7;
+  --zs-amber: #FCD34D;
+  --zs-accent-soft: #FDA4AF;
+  --zs-rule: rgba(244, 240, 228, 0.15);
+  --zs-rule-strong: rgba(244, 240, 228, 0.25);
+
+  --bg-page: #122932;
+  --bg-page-alt: #173440;
+  --bg-alt: #173440;
+  --bg-surface: #1B3D4B;
+  --bg-card: #1B3D4B;
+  --bg-card-elev: #214959;
+  --bg-void: #0B1920;
+  --fg-primary: #F4F0E4;
+  --ink: #F4F0E4;
+  --ink-soft: #DFD9C8;
+  --ink-muted: #C6C0AE;
+  --ink-dark: #F4F0E4;
+  --ink-dark-muted: #C6C0AE;
+  --rule: rgba(244, 240, 228, 0.15);
+  --border-subtle: rgba(244, 240, 228, 0.25);
+  --border: rgba(244, 240, 228, 0.15);
+  --border-strong: rgba(244, 240, 228, 0.25);
+  --ivory-card: #1B3D4B;
+  --ivory-bg: #173440;
+}
+
+/* Mode III: Duotone Editorial (60 Teal / 30 Archival Bone / 10 Obsidian Ink) */
+body[data-palette-mode="duotone"] {
+  --zs-bg: #E9E3D3;
+  --zs-bg-elev: #DFD8C5;
+  --zs-surface: #F4F0E4;
+  --zs-surface-2: #E4DEC9;
+  --zs-well: #0E1012;
+  --zs-ink: #0E1012;
+  --zs-ink-soft: #262B30;
+  --zs-ink-muted: #3E464E;
+  --zs-teal: #194A5C;
+  --zs-teal-text: #154050;
+  --zs-emerald: #065F46;
+  --zs-emerald-text: #064E3B;
+  --zs-amber: #78350F;
+  --zs-rule: rgba(14, 16, 18, 0.14);
+  --zs-rule-strong: rgba(14, 16, 18, 0.24);
+
+  --bg-page: #E9E3D3;
+  --bg-page-alt: #DFD8C5;
+  --bg-alt: #DFD8C5;
+  --bg-surface: #F4F0E4;
+  --bg-card: #F4F0E4;
+  --bg-card-elev: #E4DEC9;
+  --bg-void: #0E1012;
+  --fg-primary: #0E1012;
+  --ink: #0E1012;
+  --ink-soft: #262B30;
+  --ink-muted: #3E464E;
+  --ink-dark: #0E1012;
+  --ink-dark-muted: #3E464E;
+  --rule: rgba(14, 16, 18, 0.14);
+  --border-subtle: rgba(14, 16, 18, 0.24);
+  --border: rgba(14, 16, 18, 0.14);
+  --border-strong: rgba(14, 16, 18, 0.24);
+  --ivory-card: #F4F0E4;
+  --ivory-bg: #DFD8C5;
+}
+
+/* Accent Swatch Variations (6 Auras x 2 Themes >= 4.5:1 AA Lock) */
 body[data-aura="aqua"] { --zs-accent: #14B8A6; --zs-accent-soft: #2DD4BF; --zs-accent-ink: #09090B; --aura-tint: rgba(20, 184, 166, 0.14); --aura-border: #14B8A6; }
 body[data-aura="gold"] { --zs-accent: #D97706; --zs-accent-soft: #FBBF24; --zs-accent-ink: #09090B; --aura-tint: rgba(217, 119, 6, 0.14); --aura-border: #D97706; }
 body[data-aura="mint"] { --zs-accent: #10B981; --zs-accent-soft: #34D399; --zs-accent-ink: #09090B; --aura-tint: rgba(16, 185, 129, 0.14); --aura-border: #10B981; }
 body[data-aura="orchid"] { --zs-accent: #9333EA; --zs-accent-soft: #C084FC; --aura-tint: rgba(147, 51, 234, 0.14); --aura-border: #9333EA; }
 body[data-aura="rose"] { --zs-accent: #E11D48; --zs-accent-soft: #FDA4AF; --aura-tint: rgba(225, 29, 72, 0.14); --aura-border: #FB7185; }
 
-body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #0F766E; --zs-accent-soft: #115E59; --zs-accent-ink: #FFFFFF; }
-body[data-theme="vellum"][data-aura="gold"] { --zs-accent: #92400E; --zs-accent-soft: #92400E; --zs-accent-ink: #FFFFFF; }
-body[data-theme="vellum"][data-aura="mint"] { --zs-accent: #047857; --zs-accent-soft: #065F46; --zs-accent-ink: #FFFFFF; }
-body[data-theme="vellum"][data-aura="orchid"] { --zs-accent: #7E22CE; --zs-accent-soft: #6B21A8; --zs-accent-ink: #FFFFFF; }
-body[data-theme="vellum"][data-aura="rose"] { --zs-accent: #BE123C; --zs-accent-soft: #9F1239; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #194A5C; --zs-accent-soft: #154050; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="gold"] { --zs-accent: #78350F; --zs-accent-soft: #78350F; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="mint"] { --zs-accent: #065F46; --zs-accent-soft: #064E3B; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="orchid"] { --zs-accent: #6B21A8; --zs-accent-soft: #581C87; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="rose"] { --zs-accent: #9F1239; --zs-accent-soft: #881337; --zs-accent-ink: #FFFFFF; }
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -230,17 +325,17 @@ pre code {
 .zs-disasm-trace,
 .home-ex-gem-stage,
 .home-ex-ab-stage {
-  --zs-ink: #F4F4F5;
-  --zs-ink-soft: #D4D4D8;
-  --zs-ink-muted: #A1A1AA;
-  --zs-teal-text: #2DD4BF;
+  --zs-ink: #E9E3D3;
+  --zs-ink-soft: #D6CFC0;
+  --zs-ink-muted: #B0A999;
+  --zs-teal-text: #6BC0DC;
   --zs-accent-soft: #FB7185;
   --zs-emerald-text: #34D399;
-  --ink: #F4F4F5;
-  --ink-soft: #D4D4D8;
-  --ink-muted: #A1A1AA;
-  --surface-strong: rgba(255, 255, 255, 0.12);
-  --zs-rule: rgba(255, 255, 255, 0.14);
+  --ink: #E9E3D3;
+  --ink-soft: #D6CFC0;
+  --ink-muted: #B0A999;
+  --surface-strong: rgba(233, 227, 211, 0.12);
+  --zs-rule: rgba(233, 227, 211, 0.16);
 }
 
 .velvet-plate.verification-plate code,
@@ -249,9 +344,9 @@ pre code {
 .ab-doc-code code:not(pre code),
 .home-ex-gem-stage code,
 .home-ex-ab-stage code {
-  color: #F4F4F5;
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.18);
+  color: #E9E3D3;
+  background: rgba(233, 227, 211, 0.12);
+  border-color: rgba(233, 227, 211, 0.2);
 }
 
 input::placeholder,
@@ -366,28 +461,28 @@ body[data-theme="vellum"] .btn:hover {
 }
 
 .btn-ruby {
-  background: #F4F4F5;
-  border-color: #F4F4F5;
-  color: #09090B;
+  background: #E9E3D3;
+  border-color: #E9E3D3;
+  color: #0E1012;
   font-weight: 600;
 }
 
 .btn-ruby:hover {
-  background: #E4E4E7;
-  border-color: #E4E4E7;
-  color: #09090B;
+  background: #F4F0E4;
+  border-color: #F4F0E4;
+  color: #0E1012;
 }
 
 body[data-theme="vellum"] .btn-ruby {
-  background: #09090B;
-  border-color: #09090B;
-  color: #FAF9F6;
+  background: #0E1012;
+  border-color: #0E1012;
+  color: #F2EFE6;
 }
 
 body[data-theme="vellum"] .btn-ruby:hover {
-  background: #27272A;
-  border-color: #27272A;
-  color: #FAF9F6;
+  background: #1D242B;
+  border-color: #1D242B;
+  color: #F2EFE6;
 }
 
 .btn-folio,

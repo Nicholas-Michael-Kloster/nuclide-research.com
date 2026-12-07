@@ -1264,6 +1264,24 @@
   },
   "releases": [
     {
+      "id": "rel-mineral-edition-design-system",
+      "date": "2026-12-06",
+      "category": "Design System & Web Architecture",
+      "title": "Mineral Edition Web Design System & Procedural Halftone Studio (Edition N° 14)",
+      "source_commit": "b444963",
+      "verified_tests": "All 21 routes + 4 palette modes + WCAG 2.1 AA/AAA",
+      "summary": "Unifies all 21 routes around the Mineral Edition 60/30/10 triadic palette (#2E6E86 Mineral Teal, #E9E3D3 Archival Bone, #0E1012 Obsidian Ink, #F2EFE6 Warm Vellum), Three-Voice local typography, universal 920-particle stipple rosette emblem, and 4-view interactive halftone studio.",
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
+    },
+    {
       "id": "rel-unified-documentation-encyclopedia",
       "date": "2026-12-06",
       "category": "Documentation Hub & Desktop",
@@ -1326,5 +1344,61 @@
       "verified_tests": "99/99 pytest",
       "summary": "Deterministic bandpass optimization, clean-room prosodic resonance scoring, 10-law Creative Director audit, and 3-mode density dial."
     }
-  ]
+  ],
+  "mineral_edition_design_system": {
+    "contract": "nuclide-mineral-edition-design-system/v1",
+    "edition": "Edition N° 14",
+    "title": "Mineral Edition Web Design System & Curated Aesthetic",
+    "route": "index.html#mineral-edition",
+    "updated_at": "2026-12-06T23:55:00Z",
+    "pigments": {
+      "mineral_teal": "#2E6E86",
+      "archival_bone": "#E9E3D3",
+      "obsidian_ink": "#0E1012",
+      "vellum_paper": "#F2EFE6"
+    },
+    "palette_modes": [
+      "nocturnal",
+      "mineral",
+      "duotone",
+      "vellum"
+    ],
+    "typography_triad": {
+      "assertion_sans": "Geist Sans / Inter (-0.032em)",
+      "inflection_serif": "Newsreader Light Italic (-0.01em)",
+      "telemetry_mono": "Geist Mono / JetBrains Mono (+0.045em)"
+    },
+    "raster_treatments": [
+      "still",
+      "dots",
+      "capsules",
+      "static"
+    ],
+    "interactive_views": [
+      "I - Live Site & Kinetic Editorial Bento",
+      "II - 60/30/10 Palette, WCAG 2.1 Contrast & Three-Voice Type",
+      "III - 960x600 Procedural Halftone & Capsule Studio",
+      "IV - Zero-CDN CSP-self Production Code Generator"
+    ],
+    "honeycomb_council": {
+      "lead": "Zoe (0,0) [Central Hub]",
+      "support": "Gemma (0,-1), Tosi (1,-1)",
+      "verifier": "Sage (-1,1), Mono (2,-1)"
+    },
+    "hygiene_and_safety": {
+      "zero_external_cdns": true,
+      "zero_inline_styles": true,
+      "zero_em_dashes": true,
+      "wcag_aa_verified": true
+    },
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false
+    }
+  }
 }

@@ -8,8 +8,16 @@
   "use strict";
 
   var THEME_STORAGE_KEY = "zoe_folio_theme";
+  var MINERAL_MODE_STORAGE_KEY = "nuclide_mineral_mode";
   var VELLUM_THEME_COLOR = "#FAF9F6";
   var NOCTURNAL_THEME_COLOR = "#09090B";
+
+  var VALID_MINERAL_MODES = Object.create(null);
+  VALID_MINERAL_MODES.nocturnal = "Nocturnal";
+  VALID_MINERAL_MODES.mineral = "Mineral";
+  VALID_MINERAL_MODES.duotone = "Duotone";
+  VALID_MINERAL_MODES.vellum = "Vellum";
+  var MINERAL_MODE_ORDER = ["nocturnal", "mineral", "duotone", "vellum"];
 
   function detectRootPrefix() {
     var script = document.currentScript || document.querySelector('script[src*="split-system.js"]');
@@ -50,6 +58,14 @@
       badge: "HOME",
       href: "index.html",
       keywords: "home zoe who is zoe ablation gem creative intelligence entry"
+    },
+    {
+      slug: "mineral-edition",
+      title: "Mineral Edition Design System & Shader Studio",
+      sub: "Edition N° 14 triadic 60/30/10 palette (#2E6E86, #E9E3D3, #0E1012), kinetic editorial bento, live WCAG luminance calculator & 4-mode halftone studio",
+      badge: "EDITION N° 14",
+      href: "index.html#mineral-edition",
+      keywords: "mineral edition design system 60 30 10 mineral teal archival bone obsidian ink vellum halftone shader bento rosette"
     },
     {
       slug: "zoe",
@@ -330,6 +346,14 @@
       keywords: "dual-model consensus bridge medical vision-language 1m-context sha-384 orchid lens workspace embed readiness 71/71 26/26 x86_64 aarch64"
     },
     {
+      slug: "mineral-edition",
+      title: "Mineral Edition Design System & Shader Studio",
+      sub: "Edition N° 14 triadic 60/30/10 palette (#2E6E86, #E9E3D3, #0E1012), kinetic editorial bento, live WCAG luminance calculator & 4-mode halftone studio",
+      badge: "EDITION N° 14",
+      href: "index.html#mineral-edition",
+      keywords: "mineral edition design system 60 30 10 mineral teal archival bone obsidian ink vellum halftone shader bento rosette"
+    },
+    {
       slug: "firewall-stepper",
       title: "Epistemic Firewall 4-Gate Stepper",
       sub: "Interactive Article III audit stepping through Measure, Evidence, Belief Update, and Human Review",
@@ -427,6 +451,106 @@
     return node;
   }
 
+  function isValidMineralMode(mode) {
+    return typeof mode === "string" && Object.prototype.hasOwnProperty.call(VALID_MINERAL_MODES, mode);
+  }
+
+  function themeForMineralMode(mode) {
+    return (mode === "duotone" || mode === "vellum") ? "vellum" : "nocturnal";
+  }
+
+  function readStoredPaletteMode() {
+    if (window.NuClideMineral && typeof window.NuClideMineral.getMode === "function") {
+      return window.NuClideMineral.getMode();
+    }
+    var savedMode = null;
+    var savedTheme = null;
+    try {
+      if (window.localStorage) {
+        savedMode = window.localStorage.getItem(MINERAL_MODE_STORAGE_KEY);
+        savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      }
+    } catch (_err) {
+      savedMode = null;
+      savedTheme = null;
+    }
+    if (isValidMineralMode(savedMode)) {
+      if ((savedTheme === "nocturnal" || savedTheme === "vellum") && themeForMineralMode(savedMode) !== savedTheme) {
+        return savedTheme;
+      }
+      return savedMode;
+    }
+    if (savedTheme === "nocturnal" || savedTheme === "vellum") {
+      return savedTheme;
+    }
+    return "nocturnal";
+  }
+
+  function syncPaletteUi(mode) {
+    var cleanMode = isValidMineralMode(mode) ? mode : "nocturnal";
+    var shortLabel = VALID_MINERAL_MODES[cleanMode];
+    var fullLabel = "60/30/10: " + shortLabel;
+    if (document.body) {
+      document.body.setAttribute("data-palette-mode", cleanMode);
+    }
+    if (typeof document.querySelectorAll === "function") {
+      var shortNodes = document.querySelectorAll("[data-palette-mode-short]");
+      for (var i = 0; i < shortNodes.length; i += 1) {
+        shortNodes[i].textContent = shortLabel;
+      }
+      var fullNodes = document.querySelectorAll("[data-palette-mode-label]");
+      for (var j = 0; j < fullNodes.length; j += 1) {
+        fullNodes[j].textContent = fullLabel;
+      }
+      var pills = document.querySelectorAll("[data-palette-cycle]");
+      for (var k = 0; k < pills.length; k += 1) {
+        pills[k].setAttribute("data-active-mode", cleanMode);
+        pills[k].setAttribute("aria-label", "Cycle 60/30/10 Mineral Edition palette (current: " + shortLabel + ")");
+      }
+    }
+    var headerLabel = typeof document.getElementById === "function" ? document.getElementById("headerModeLabel") : null;
+    if (headerLabel) {
+      headerLabel.textContent = fullLabel;
+    }
+  }
+
+  function applyUnifiedPaletteMode(mode) {
+    var cleanMode = isValidMineralMode(mode) ? mode : "nocturnal";
+    if (window.NuClideMineral && typeof window.NuClideMineral.applyMode === "function") {
+      var applied = window.NuClideMineral.applyMode(cleanMode);
+      syncThemeVisuals(themeForMineralMode(applied));
+      syncPaletteUi(applied);
+      return applied;
+    }
+    var mappedTheme = themeForMineralMode(cleanMode);
+    syncThemeVisuals(mappedTheme);
+    syncPaletteUi(cleanMode);
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(MINERAL_MODE_STORAGE_KEY, cleanMode);
+        window.localStorage.setItem(THEME_STORAGE_KEY, mappedTheme);
+      }
+    } catch (_err) {
+      // Storage unavailable
+    }
+    try {
+      if (typeof window.CustomEvent === "function") {
+        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: mappedTheme, mode: cleanMode } }));
+        window.dispatchEvent(new window.CustomEvent("nuclide-palette-change", { detail: { mode: cleanMode, theme: mappedTheme } }));
+      }
+    } catch (_err2) {
+      // CustomEvent unavailable
+    }
+    return cleanMode;
+  }
+
+  function cycleUnifiedPaletteMode() {
+    var cur = readStoredPaletteMode();
+    var idx = MINERAL_MODE_ORDER.indexOf(cur);
+    var next = MINERAL_MODE_ORDER[(idx + 1) % MINERAL_MODE_ORDER.length];
+    return applyUnifiedPaletteMode(next);
+  }
+
   function syncToggleButton(btn, normalized) {
     if (!btn) return;
     var isNocturnal = normalized === "nocturnal";
@@ -435,7 +559,9 @@
       "aria-label",
       isNocturnal ? "Switch to Daylight Vellum theme" : "Switch to Nocturnal Obsidian theme"
     );
-    var labelEl = btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
+    var labelEl = typeof btn.querySelector === "function"
+      ? btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]")
+      : null;
     if (labelEl) {
       labelEl.textContent = isNocturnal ? "Light" : "Dark";
     } else if (btn.hasAttribute("data-theme-toggle")) {
@@ -447,8 +573,14 @@
     var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
     if (document.body) {
       document.body.setAttribute("data-theme", normalized);
+      var curMode = document.body.getAttribute("data-palette-mode");
+      if (!isValidMineralMode(curMode) || themeForMineralMode(curMode) !== normalized) {
+        document.body.setAttribute("data-palette-mode", normalized);
+      }
     }
-    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    var metaTheme = typeof document.querySelector === "function"
+      ? document.querySelector('meta[name="theme-color"]')
+      : null;
     if (metaTheme) {
       metaTheme.setAttribute(
         "content",
@@ -460,7 +592,9 @@
     if (label) {
       label.textContent = normalized === "nocturnal" ? "Light" : "Dark";
     }
-    var allToggles = document.querySelectorAll("[data-theme-toggle]");
+    var allToggles = typeof document.querySelectorAll === "function"
+      ? document.querySelectorAll("[data-theme-toggle]")
+      : [];
     for (var i = 0; i < allToggles.length; i += 1) {
       syncToggleButton(allToggles[i], normalized);
     }
@@ -468,36 +602,138 @@
   }
 
   function readStoredTheme() {
-    var saved = null;
-    try {
-      saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    } catch (_err) {
-      saved = null;
-    }
-    if (saved === "nocturnal" || saved === "vellum") {
-      return saved;
-    }
-    return "nocturnal";
+    return themeForMineralMode(readStoredPaletteMode());
   }
 
   function setUnifiedTheme(theme) {
-    if (window.ZoeTheme && typeof window.ZoeTheme.apply === "function") {
-      return window.ZoeTheme.apply(theme);
-    }
-    var normalized = syncThemeVisuals(theme);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
-    } catch (_err) {
-      // Storage unavailable
-    }
-    try {
-      if (typeof window.CustomEvent === "function") {
-        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: normalized } }));
-      }
-    } catch (_err2) {
-      // CustomEvent unavailable
-    }
+    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
+    applyUnifiedPaletteMode(normalized);
     return normalized;
+  }
+
+  function mountStippleInterstitial() {
+    var existing = document.getElementById("stippleInterstitial");
+    var canvas = document.getElementById("interstitialCanvas");
+    if (!existing) {
+      existing = makeEl("div", "ns-stipple-modal");
+      existing.id = "stippleInterstitial";
+      existing.hidden = true;
+      existing.setAttribute("role", "dialog");
+      existing.setAttribute("aria-modal", "true");
+      existing.setAttribute("aria-label", "NuClide Stipple Rosette Emblem");
+
+      canvas = makeEl("canvas", "ns-stipple-canvas");
+      canvas.id = "interstitialCanvas";
+      canvas.width = 380;
+      canvas.height = 340;
+      canvas.setAttribute("aria-hidden", "true");
+
+      var kicker = makeEl("p", "ns-stipple-kicker", "\u2698 NUCLIDE RESEARCH \u00B7 EDITION N\u00B0 14");
+      var sub = makeEl("p", "ns-stipple-sub", "Mineral Teal, Archival Bone & Obsidian Ink - click anywhere or press Esc to return");
+
+      existing.appendChild(canvas);
+      existing.appendChild(kicker);
+      existing.appendChild(sub);
+      document.body.appendChild(existing);
+    }
+
+    var rafId = null;
+
+    function closeRosette() {
+      existing.classList.remove("is-open");
+      existing.hidden = true;
+      if (rafId && typeof window.cancelAnimationFrame === "function") {
+        window.cancelAnimationFrame(rafId);
+      }
+      rafId = null;
+    }
+
+    function openRosette() {
+      existing.hidden = false;
+      existing.classList.add("is-open");
+      if (!canvas || typeof canvas.getContext !== "function") {
+        return;
+      }
+      var ctx = canvas.getContext("2d");
+      if (!ctx) {
+        return;
+      }
+      var W = canvas.width || 380;
+      var H = canvas.height || 340;
+      var reduced = false;
+      try {
+        reduced = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      } catch (_err) {
+        reduced = false;
+      }
+
+      var particles = [];
+      for (var i = 0; i < 920; i += 1) {
+        var t = (i / 920) * Math.PI * 2;
+        var petal = Math.cos(3 * t);
+        var baseR = 36 + 78 * Math.abs(petal);
+        var seedA = Math.sin(i * 12.9898 + 1.7) * 43758.5453;
+        var fracA = seedA - Math.floor(seedA);
+        var seedB = Math.sin(i * 78.233 + 3.1) * 29431.1127;
+        var fracB = seedB - Math.floor(seedB);
+        var spread = (fracA - 0.5) * 26;
+        var r = baseR + spread;
+        var tx = W * 0.5 + Math.cos(t) * r;
+        var ty = H * 0.48 + Math.sin(t) * r;
+        particles.push({
+          x: reduced ? tx : (W * 0.5 + (fracA - 0.5) * W),
+          y: reduced ? ty : (H * 0.5 + (fracB - 0.5) * H),
+          tx: tx,
+          ty: ty,
+          sz: fracB < 0.72 ? 1.6 : 2.5,
+          teal: fracA < 0.34
+        });
+      }
+
+      if (rafId && typeof window.cancelAnimationFrame === "function") {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+
+      var frame = 0;
+      function drawFrame() {
+        frame += 1;
+        ctx.fillStyle = "#0E1012";
+        ctx.fillRect(0, 0, W, H);
+        for (var p = 0; p < particles.length; p += 1) {
+          var pt = particles[p];
+          if (!reduced) {
+            pt.x += (pt.tx - pt.x) * 0.09 + Math.sin(frame * 0.04 + p) * 0.35;
+            pt.y += (pt.ty - pt.y) * 0.09 + Math.cos(frame * 0.04 + p) * 0.35;
+          }
+          ctx.fillStyle = pt.teal ? "#2E6E86" : "#E9E3D3";
+          ctx.fillRect(pt.x, pt.y, pt.sz, pt.sz);
+        }
+        if (!reduced && existing.classList.contains("is-open") && typeof window.requestAnimationFrame === "function") {
+          rafId = window.requestAnimationFrame(drawFrame);
+        }
+      }
+      drawFrame();
+    }
+
+    existing.addEventListener("click", closeRosette);
+
+    if (!window.NuClideMineral) {
+      window.NuClideMineral = {
+        getMode: readStoredPaletteMode,
+        applyMode: applyUnifiedPaletteMode,
+        cycleMode: cycleUnifiedPaletteMode,
+        openRosette: openRosette,
+        closeRosette: closeRosette
+      };
+    } else if (typeof window.NuClideMineral.registerRosetteHandlers === "function") {
+      window.NuClideMineral.registerRosetteHandlers(openRosette, closeRosette);
+    } else {
+      window.NuClideMineral.openRosette = openRosette;
+      window.NuClideMineral.closeRosette = closeRosette;
+    }
+
+    return { modal: existing, openRosette: openRosette, closeRosette: closeRosette };
   }
 
   function mountSiteNavigation() {
@@ -507,8 +743,12 @@
     var activeSlug = currentPageSlug();
     document.body.classList.add("ns-split-ready");
 
-    var currentTheme = readStoredTheme();
+    var initialPaletteMode = readStoredPaletteMode();
+    var currentTheme = themeForMineralMode(initialPaletteMode);
     syncThemeVisuals(currentTheme);
+    syncPaletteUi(initialPaletteMode);
+
+    var rosetteCtrl = mountStippleInterstitial();
 
     var navBar = makeEl("nav", "ns-split-bar");
     navBar.id = "nuclideSplitBar";
@@ -555,6 +795,36 @@
     // 3. Right Utility Controls
     var actionsWrap = makeEl("div", "ns-actions-wrap");
 
+    var rosetteBtn = makeEl("button", "ns-rosette-btn", "\u2698");
+    rosetteBtn.type = "button";
+    rosetteBtn.id = "nsRosetteBtn";
+    rosetteBtn.title = "Play NuClide Stipple Rosette Emblem";
+    rosetteBtn.setAttribute("aria-label", "Open NuClide stipple rosette emblem");
+    rosetteBtn.addEventListener("click", function () {
+      rosetteCtrl.openRosette();
+    });
+
+    var paletteBtn = makeEl("button", "ns-palette-pill ns-desktop-only");
+    paletteBtn.type = "button";
+    paletteBtn.id = "nsPaletteBtn";
+    paletteBtn.setAttribute("data-palette-cycle", "true");
+    paletteBtn.setAttribute("data-active-mode", initialPaletteMode);
+    paletteBtn.setAttribute("aria-label", "Cycle 60/30/10 Mineral Edition palette (current: " + VALID_MINERAL_MODES[initialPaletteMode] + ")");
+    var pigmentDots = makeEl("span", "ns-pigment-dots");
+    pigmentDots.setAttribute("aria-hidden", "true");
+    pigmentDots.appendChild(makeEl("span", "ns-pigment-dot ns-pigment-dot-ink"));
+    pigmentDots.appendChild(makeEl("span", "ns-pigment-dot ns-pigment-dot-teal"));
+    pigmentDots.appendChild(makeEl("span", "ns-pigment-dot ns-pigment-dot-bone"));
+    var palettePrefix = makeEl("span", "ns-palette-prefix", "60/30/10: ");
+    var paletteShort = makeEl("span", "ns-palette-short", VALID_MINERAL_MODES[initialPaletteMode]);
+    paletteShort.setAttribute("data-palette-mode-short", "true");
+    paletteBtn.appendChild(pigmentDots);
+    paletteBtn.appendChild(palettePrefix);
+    paletteBtn.appendChild(paletteShort);
+    paletteBtn.addEventListener("click", function () {
+      cycleUnifiedPaletteMode();
+    });
+
     var mapBtn = makeEl("button", "ns-map-btn ns-desktop-only", "Search");
     mapBtn.type = "button";
     mapBtn.id = "nsOpenMapBtn";
@@ -592,6 +862,8 @@
     mobileMenuBtn.appendChild(bars);
     mobileMenuBtn.appendChild(menuLabel);
 
+    actionsWrap.appendChild(rosetteBtn);
+    actionsWrap.appendChild(paletteBtn);
     actionsWrap.appendChild(mapBtn);
     actionsWrap.appendChild(barThemeBtn);
     actionsWrap.appendChild(mobileMenuBtn);
@@ -640,8 +912,27 @@
       setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
     });
 
+    var mobileRosetteBtn = makeEl("button", "ns-mobile-util-btn", "\u2698 Stipple Emblem");
+    mobileRosetteBtn.type = "button";
+    mobileRosetteBtn.addEventListener("click", function () {
+      closeMobileMenu();
+      rosetteCtrl.openRosette();
+    });
+
+    var mobilePaletteBtn = makeEl("button", "ns-mobile-util-btn");
+    mobilePaletteBtn.type = "button";
+    mobilePaletteBtn.setAttribute("data-palette-cycle", "true");
+    var mobilePaletteTxt = makeEl("span", "", "60/30/10: " + VALID_MINERAL_MODES[initialPaletteMode]);
+    mobilePaletteTxt.setAttribute("data-palette-mode-label", "true");
+    mobilePaletteBtn.appendChild(mobilePaletteTxt);
+    mobilePaletteBtn.addEventListener("click", function () {
+      cycleUnifiedPaletteMode();
+    });
+
     mobileUtils.appendChild(mobileDirBtn);
     mobileUtils.appendChild(mobileThemeBtn);
+    mobileUtils.appendChild(mobileRosetteBtn);
+    mobileUtils.appendChild(mobilePaletteBtn);
     mobilePanel.appendChild(mobileUtils);
     navBar.appendChild(mobilePanel);
 
@@ -813,6 +1104,7 @@
       if (ev.key === "Escape") {
         if (!mobilePanel.hidden) closeMobileMenu();
         if (!backdrop.hidden) closeDrawer();
+        if (!rosetteCtrl.modal.hidden) rosetteCtrl.closeRosette();
       }
     });
     document.addEventListener("click", function (ev) {
@@ -823,8 +1115,22 @@
 
     window.addEventListener("zoe-theme-change", function (ev) {
       var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
+      var mode = ev && ev.detail && ev.detail.mode ? ev.detail.mode : null;
       if (next === "nocturnal" || next === "vellum") {
         syncThemeVisuals(next);
+      }
+      if (isValidMineralMode(mode)) {
+        syncPaletteUi(mode);
+      } else if (next === "nocturnal" || next === "vellum") {
+        syncPaletteUi(next);
+      }
+    });
+
+    window.addEventListener("nuclide-palette-change", function (ev) {
+      var mode = ev && ev.detail && ev.detail.mode ? ev.detail.mode : null;
+      if (isValidMineralMode(mode)) {
+        syncThemeVisuals(themeForMineralMode(mode));
+        syncPaletteUi(mode);
       }
     });
 
@@ -843,7 +1149,9 @@
         });
       }
     }
-    syncThemeVisuals(readStoredTheme());
+    var syncedMode = readStoredPaletteMode();
+    syncThemeVisuals(themeForMineralMode(syncedMode));
+    syncPaletteUi(syncedMode);
   }
 
   if (document.readyState === "loading") {
