@@ -41,60 +41,99 @@
       </div>
     </section>
 
-    <section class="stage-section" id="home-panel-zoe" aria-labelledby="home-panel-zoe-title">
+    <section class="stage-section stage-section--hero-visual" id="home-panel-zoe" aria-labelledby="home-panel-zoe-title">
       <div class="shell">
         <a class="stage-frame stage-frame--interactive" href="./zoe/" aria-labelledby="home-panel-zoe-title">
           <svg class="stage-svg" viewBox="0 0 1120 560" role="img" aria-label="Zoe collaborative intelligence interface preview" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="hzGlow" cx="76%" cy="54%" r="44%">
-      <stop offset="0%" stop-color="#D8E4F2" stop-opacity="0.10"/>
+    <radialGradient id="hzGlow" cx="78%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#DCE6F5" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#B8C8E0" stop-opacity="0.04"/>
       <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="hzRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8A8A94" stop-opacity="0.18"/>
-      <stop offset="52%" stop-color="#F5F5F7" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#D8E4F2" stop-opacity="0.34"/>
+    <linearGradient id="hzChassis" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14141C"/>
+      <stop offset="100%" stop-color="#0B0B10"/>
     </linearGradient>
+    <linearGradient id="hzArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DCE6F5" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hzRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8A8A94" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#DCE6F5" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="hzSpec" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="hzShadow" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
     <pattern id="hzGrid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.030)" stroke-width="1"/>
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.028)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="1120" height="560" fill="#0A0A0E"/>
+  <rect width="1120" height="560" fill="#08080C"/>
   <rect width="1120" height="560" fill="url(#hzGrid)"/>
   <rect width="1120" height="560" fill="url(#hzGlow)"/>
 
-  <rect x="64" y="56" width="992" height="448" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
-  <line x1="65" y1="56.5" x2="1055" y2="56.5" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+  <!-- Precision Corner Registration Ticks -->
+  <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+    <path d="M 28 34 L 28 22 M 22 28 L 34 28"/>
+    <path d="M 1092 34 L 1092 22 M 1086 28 L 1098 28"/>
+    <path d="M 28 538 L 28 526 M 22 532 L 34 532"/>
+    <path d="M 1092 538 L 1092 526 M 1086 532 L 1098 532"/>
+  </g>
+
+  <!-- Sculpted 2.5D Studio Window Chassis -->
+  <g filter="url(#hzShadow)">
+    <rect x="64" y="56" width="992" height="448" rx="14" fill="url(#hzChassis)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  </g>
+  <line x1="120" y1="56.5" x2="1000" y2="56.5" stroke="url(#hzSpec)" stroke-width="1"/>
   <line x1="64" y1="110" x2="1056" y2="110" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
 
   <circle cx="96" cy="83" r="3.5" fill="#F5F5F7" class="svg-pulse"/>
-  <text x="114" y="87" fill="#F5F5F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.2">ZOE</text>
-  <text x="1024" y="87" text-anchor="end" fill="#8A8A94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.8">LOCAL VERIFICATION</text>
+  <text x="114" y="87" fill="#F5F5F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.4">ZOE</text>
+  <text x="1024" y="87" text-anchor="end" fill="#8A8A94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="2">LOCAL VERIFICATION</text>
 
-  <line x1="256" y1="110" x2="256" y2="504" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-  <rect x="92" y="152" width="136" height="50" rx="8" fill="#13131A" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
-  <text x="110" y="182" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="12.5" font-weight="500">Collaboration</text>
+  <!-- Left Mode Rail -->
+  <line x1="264" y1="110" x2="264" y2="504" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect x="92" y="152" width="144" height="52" rx="9" fill="#171721" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+  <rect x="92" y="164" width="2.5" height="28" rx="1.25" fill="#F5F5F7"/>
+  <text x="112" y="183" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="12.5" font-weight="500">Collaboration</text>
 
-  <rect x="92" y="222" width="136" height="50" rx="8" fill="#0B0B10" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-  <text x="110" y="252" fill="#8A8A94" font-family="system-ui, sans-serif" font-size="12.5" font-weight="500">Movement</text>
+  <rect x="92" y="220" width="144" height="52" rx="9" fill="#09090E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="112" y="251" fill="#8A8A94" font-family="system-ui, sans-serif" font-size="12.5" font-weight="500">Movement</text>
 
-  <rect x="92" y="292" width="136" height="50" rx="8" fill="#0B0B10" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-  <text x="110" y="322" fill="#8A8A94" font-family="system-ui, sans-serif" font-size="12.5" font-weight="500">Verification</text>
+  <rect x="92" y="288" width="144" height="52" rx="9" fill="#09090E" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="112" y="319" fill="#8A8A94" font-family="system-ui, sans-serif" font-size="12.5" font-weight="500">Verification</text>
 
-  <line x1="308" y1="308" x2="996" y2="308" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 6"/>
-  <path d="M 308 342 C 412 392, 496 218, 610 266 C 718 312, 795 292, 912 308" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="1.4"/>
-  <path d="M 308 274 C 418 228, 502 360, 616 312 C 722 268, 800 318, 912 308" fill="none" stroke="url(#hzRibbon)" stroke-width="2.2"/>
-  <path d="M 308 274 C 418 228, 502 360, 616 312 C 722 268, 800 318, 912 308" fill="none" stroke="#F5F5F7" stroke-width="2.2" stroke-linecap="round" class="svg-flow"/>
+  <!-- Recessed Harmonic Alignment Bay -->
+  <rect x="292" y="138" width="732" height="336" rx="10" fill="#060609" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <g stroke="rgba(255,255,255,0.07)" stroke-width="1">
+    <line x1="316" y1="308" x2="996" y2="308" stroke-dasharray="3 6"/>
+    <line x1="452" y1="302" x2="452" y2="314"/>
+    <line x1="616" y1="302" x2="616" y2="314"/>
+    <line x1="772" y1="302" x2="772" y2="314"/>
+  </g>
+  <path d="M 326 274 C 428 228, 506 360, 616 312 C 722 268, 800 318, 908 308 L 908 424 L 326 424 Z" fill="url(#hzArea)"/>
+  <path d="M 326 342 C 426 392, 502 218, 614 266 C 720 312, 795 292, 908 308" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.35"/>
+  <path d="M 326 274 C 428 228, 506 360, 616 312 C 722 268, 800 318, 908 308" fill="none" stroke="url(#hzRibbon)" stroke-width="2.3"/>
+  <path d="M 326 274 C 428 228, 506 360, 616 312 C 722 268, 800 318, 908 308" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" class="svg-flow"/>
 
-  <!-- Single Von Restorff Focal Ring -->
-  <circle cx="912" cy="308" r="64" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-  <circle cx="912" cy="308" r="38" fill="#0A0A0F" stroke="rgba(255,255,255,0.26)" stroke-width="1.3"/>
-  <circle cx="912" cy="308" r="14" fill="none" stroke="#F5F5F7" stroke-width="1.4" class="svg-pulse"/>
-  <circle cx="912" cy="308" r="4.5" fill="#F5F5F7"/>
-  <text x="912" y="398" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">VERIFIED STATE</text>
+  <!-- Single Preattentive Focal Seal -->
+  <circle cx="908" cy="308" r="76" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <circle cx="908" cy="308" r="54" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="2 7"/>
+  <circle cx="908" cy="308" r="36" fill="#0B0B11" stroke="rgba(255,255,255,0.34)" stroke-width="1.4"/>
+  <circle cx="908" cy="308" r="15" fill="none" stroke="#FFFFFF" stroke-width="1.4" class="svg-pulse"/>
+  <circle cx="908" cy="308" r="4.5" fill="#FFFFFF"/>
+  <text x="908" y="418" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">VERIFIED STATE</text>
 
-  <circle cx="308" cy="274" r="4" fill="#F5F5F7"/>
-  <circle cx="616" cy="312" r="4.5" fill="#0E0E13" stroke="#F5F5F7" stroke-width="1.5"/>
+  <circle cx="326" cy="274" r="4" fill="#F5F5F7"/>
+  <circle cx="616" cy="312" r="5" fill="#0B0B11" stroke="#F5F5F7" stroke-width="1.6"/>
 </svg>
         </a>
         <div class="stage-meta">
@@ -112,72 +151,108 @@
         <a class="stage-frame stage-frame--interactive" href="./ablation/" aria-labelledby="home-panel-ablation-title">
           <svg class="stage-svg" viewBox="0 0 1120 560" role="img" aria-label="ABL∀TION multi-architecture binary resolution preview" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="haGlow" cx="72%" cy="50%" r="44%">
-      <stop offset="0%" stop-color="#D8E4F2" stop-opacity="0.10"/>
+    <radialGradient id="haGlow" cx="78%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#DCE6F5" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#B8C8E0" stop-opacity="0.035"/>
       <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="haCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14141C"/>
+      <stop offset="100%" stop-color="#0C0C12"/>
+    </linearGradient>
+    <linearGradient id="haFocal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#171722"/>
+      <stop offset="100%" stop-color="#0D0D14"/>
+    </linearGradient>
+    <linearGradient id="haSpec" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="haShadow" x="-10%" y="-10%" width="120%" height="128%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
     <pattern id="haGrid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.030)" stroke-width="1"/>
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.028)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="1120" height="560" fill="#0A0A0E"/>
+  <rect width="1120" height="560" fill="#08080C"/>
   <rect width="1120" height="560" fill="url(#haGrid)"/>
   <rect width="1120" height="560" fill="url(#haGlow)"/>
 
+  <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+    <path d="M 28 34 L 28 22 M 22 28 L 34 28"/>
+    <path d="M 1092 34 L 1092 22 M 1086 28 L 1098 28"/>
+    <path d="M 28 538 L 28 526 M 22 532 L 34 532"/>
+    <path d="M 1092 538 L 1092 526 M 1086 532 L 1098 532"/>
+  </g>
+
+  <!-- Four Machined Stripped Architecture Cards -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
-    <rect x="76" y="76" width="236" height="82" rx="10" fill="#0E0E13" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-    <text x="98" y="106" fill="#C8C8D0" font-size="11" letter-spacing="1.8">X86_64</text>
+    <rect x="76" y="76" width="236" height="82" rx="10" fill="url(#haCard)" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+    <line x1="88" y1="76.5" x2="300" y2="76.5" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <text x="98" y="106" fill="#D4D4DC" font-size="11" letter-spacing="1.8">X86_64</text>
     <text x="290" y="106" text-anchor="end" fill="#8A8A94" font-size="10">sub_4018a0</text>
-    <rect x="98" y="122" width="124" height="5" rx="2.5" fill="rgba(255,255,255,0.18)"/>
+    <rect x="98" y="122" width="124" height="5" rx="2.5" fill="rgba(255,255,255,0.22)"/>
     <rect x="98" y="135" width="176" height="5" rx="2.5" fill="rgba(255,255,255,0.08)"/>
 
-    <rect x="76" y="184" width="236" height="82" rx="10" fill="#0E0E13" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-    <text x="98" y="214" fill="#C8C8D0" font-size="11" letter-spacing="1.8">ARM64</text>
+    <rect x="76" y="184" width="236" height="82" rx="10" fill="url(#haCard)" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+    <line x1="88" y1="184.5" x2="300" y2="184.5" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <text x="98" y="214" fill="#D4D4DC" font-size="11" letter-spacing="1.8">ARM64</text>
     <text x="290" y="214" text-anchor="end" fill="#8A8A94" font-size="10">sub_0048c0</text>
-    <rect x="98" y="230" width="148" height="5" rx="2.5" fill="rgba(255,255,255,0.18)"/>
+    <rect x="98" y="230" width="148" height="5" rx="2.5" fill="rgba(255,255,255,0.22)"/>
     <rect x="98" y="243" width="112" height="5" rx="2.5" fill="rgba(255,255,255,0.08)"/>
 
-    <rect x="76" y="292" width="236" height="82" rx="10" fill="#0E0E13" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-    <text x="98" y="322" fill="#C8C8D0" font-size="11" letter-spacing="1.8">MIPS</text>
+    <rect x="76" y="292" width="236" height="82" rx="10" fill="url(#haCard)" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+    <line x1="88" y1="292.5" x2="300" y2="292.5" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <text x="98" y="322" fill="#D4D4DC" font-size="11" letter-spacing="1.8">MIPS</text>
     <text x="290" y="322" text-anchor="end" fill="#8A8A94" font-size="10">sub_8002f4</text>
-    <rect x="98" y="338" width="106" height="5" rx="2.5" fill="rgba(255,255,255,0.18)"/>
+    <rect x="98" y="338" width="106" height="5" rx="2.5" fill="rgba(255,255,255,0.22)"/>
     <rect x="98" y="351" width="164" height="5" rx="2.5" fill="rgba(255,255,255,0.08)"/>
 
-    <rect x="76" y="400" width="236" height="82" rx="10" fill="#0E0E13" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-    <text x="98" y="430" fill="#C8C8D0" font-size="11" letter-spacing="1.8">RISC-V</text>
+    <rect x="76" y="400" width="236" height="82" rx="10" fill="url(#haCard)" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+    <line x1="88" y1="400.5" x2="300" y2="400.5" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <text x="98" y="430" fill="#D4D4DC" font-size="11" letter-spacing="1.8">RISC-V</text>
     <text x="290" y="430" text-anchor="end" fill="#8A8A94" font-size="10">sub_0104e0</text>
-    <rect x="98" y="446" width="136" height="5" rx="2.5" fill="rgba(255,255,255,0.18)"/>
+    <rect x="98" y="446" width="136" height="5" rx="2.5" fill="rgba(255,255,255,0.22)"/>
     <rect x="98" y="459" width="146" height="5" rx="2.5" fill="rgba(255,255,255,0.08)"/>
   </g>
 
-  <g fill="none" stroke-width="1.3">
-    <path d="M 312 117 C 446 117, 462 280, 586 280" stroke="rgba(255,255,255,0.22)"/>
-    <path d="M 312 225 C 430 225, 462 280, 586 280" stroke="rgba(255,255,255,0.38)"/>
-    <path d="M 312 333 C 430 333, 462 280, 586 280" stroke="rgba(255,255,255,0.38)"/>
-    <path d="M 312 441 C 446 441, 462 280, 586 280" stroke="rgba(255,255,255,0.22)"/>
+  <!-- Convergence Traces -->
+  <g fill="none" stroke-width="1.35">
+    <path d="M 312 117 C 446 117, 462 280, 574 280" stroke="rgba(255,255,255,0.22)"/>
+    <path d="M 312 225 C 430 225, 462 280, 574 280" stroke="rgba(255,255,255,0.44)"/>
+    <path d="M 312 225 C 430 225, 462 280, 574 280" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" class="svg-flow"/>
+    <path d="M 312 333 C 430 333, 462 280, 574 280" stroke="rgba(255,255,255,0.44)"/>
+    <path d="M 312 441 C 446 441, 462 280, 574 280" stroke="rgba(255,255,255,0.22)"/>
   </g>
 
-  <polygon points="622,228 668,280 622,332 576,280" fill="#0E0E13" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
-  <circle cx="622" cy="280" r="6" fill="#F5F5F7" class="svg-pulse"/>
-  <line x1="668" y1="280" x2="736" y2="280" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+  <!-- Beveled Prism Lens -->
+  <polygon points="622,222 674,280 622,338 570,280" fill="#0F0F16" stroke="rgba(255,255,255,0.32)" stroke-width="1.3"/>
+  <polygon points="622,238 660,280 622,322 584,280" fill="#06060A" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+  <text x="622" y="285" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13">∀</text>
+  <line x1="674" y1="280" x2="736" y2="280" stroke="#FFFFFF" stroke-width="1.6"/>
 
-  <!-- Single Von Restorff Focal Identity Monolith -->
-  <rect x="736" y="154" width="308" height="252" rx="14" fill="#111118" stroke="rgba(255,255,255,0.24)" stroke-width="1.2"/>
-  <line x1="737" y1="154.5" x2="1043" y2="154.5" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
-  <text x="764" y="192" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">UNIFIED IDENTITY</text>
-  <text x="764" y="226" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="18" font-weight="500">verify_session_mac</text>
+  <!-- Single Preattentive Focal Identity Monolith -->
+  <g filter="url(#haShadow)">
+    <rect x="736" y="146" width="308" height="268" rx="14" fill="url(#haFocal)" stroke="rgba(255,255,255,0.28)" stroke-width="1.25"/>
+  </g>
+  <line x1="764" y1="146.5" x2="1016" y2="146.5" stroke="url(#haSpec)" stroke-width="1"/>
+  <text x="764" y="186" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.2">UNIFIED IDENTITY</text>
+  <text x="764" y="220" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="18.5" font-weight="500">verify_session_mac</text>
 
-  <g stroke="rgba(255,255,255,0.28)" stroke-width="1.2" fill="#070709">
-    <line x1="890" y1="264" x2="834" y2="306"/>
-    <line x1="890" y1="264" x2="946" y2="306"/>
-    <line x1="834" y1="306" x2="890" y2="348"/>
-    <line x1="946" y1="306" x2="890" y2="348"/>
-    <rect x="866" y="252" width="48" height="22" rx="5"/>
+  <rect x="764" y="242" width="252" height="128" rx="10" fill="#06060A" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <g stroke="rgba(255,255,255,0.34)" stroke-width="1.25" fill="#0D0D14">
+    <line x1="890" y1="268" x2="834" y2="306"/>
+    <line x1="890" y1="268" x2="946" y2="306"/>
+    <line x1="834" y1="306" x2="890" y2="344"/>
+    <line x1="946" y1="306" x2="890" y2="344"/>
+    <rect x="866" y="256" width="48" height="22" rx="5"/>
     <rect x="810" y="295" width="48" height="22" rx="5"/>
     <rect x="922" y="295" width="48" height="22" rx="5"/>
-    <rect x="866" y="337" width="48" height="22" rx="5" stroke="#F5F5F7"/>
+    <rect x="866" y="333" width="48" height="22" rx="5" fill="#171722" stroke="#FFFFFF" stroke-width="1.4"/>
   </g>
-  <text x="890" y="388" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">4 ARCHITECTURES</text>
+  <text x="890" y="396" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">4 ARCHITECTURES</text>
 </svg>
         </a>
         <div class="stage-meta">
@@ -195,60 +270,100 @@
         <a class="stage-frame stage-frame--interactive" href="./gem-os/" aria-labelledby="home-panel-gem-os-title">
           <svg class="stage-svg" viewBox="0 0 1120 560" role="img" aria-label="GEM OS ARM64 mobile supervisor and app sandboxes preview" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="hgGlow" cx="38%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#D8E4F2" stop-opacity="0.10"/>
+    <radialGradient id="hgGlow" cx="28%" cy="50%" r="46%">
+      <stop offset="0%" stop-color="#DCE6F5" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#B8C8E0" stop-opacity="0.035"/>
       <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="hgBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1C1C26"/>
+      <stop offset="45%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#0A0A10"/>
+    </linearGradient>
+    <linearGradient id="hgPlane" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#151520"/>
+      <stop offset="100%" stop-color="#0C0C12"/>
+    </linearGradient>
+    <linearGradient id="hgSpec" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="hgShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#000000" flood-opacity="0.78"/>
+    </filter>
     <pattern id="hgGrid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.030)" stroke-width="1"/>
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.028)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="1120" height="560" fill="#0A0A0E"/>
+  <rect width="1120" height="560" fill="#08080C"/>
   <rect width="1120" height="560" fill="url(#hgGrid)"/>
   <rect width="1120" height="560" fill="url(#hgGlow)"/>
 
-  <!-- Mobile Hardware Monolith (Focal Point) -->
-  <rect x="132" y="72" width="236" height="416" rx="34" fill="#0E0E13" stroke="rgba(255,255,255,0.24)" stroke-width="1.4"/>
-  <rect x="146" y="88" width="208" height="384" rx="24" fill="#070709" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-  <rect x="220" y="102" width="60" height="5" rx="2.5" fill="rgba(255,255,255,0.18)"/>
-  <text x="168" y="140" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">GEM OS</text>
-  <circle cx="328" cy="136" r="3.5" fill="#F5F5F7" class="svg-pulse"/>
-
-  <rect x="166" y="164" width="168" height="128" rx="12" fill="#0E0E13" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-  <text x="184" y="192" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Active App</text>
-  <text x="184" y="212" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.2">SANDBOXED</text>
-  <path d="M 184 256 L 210 256 L 222 238 L 236 270 L 250 248 L 266 256 L 316 256" fill="none" stroke="#F5F5F7" stroke-width="1.4"/>
-
-  <rect x="166" y="314" width="168" height="54" rx="10" fill="#0B0B10" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
-  <text x="184" y="338" fill="#C8C8D0" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.4">SUPERVISOR</text>
-  <rect x="184" y="350" width="132" height="3" rx="1.5" fill="rgba(255,255,255,0.12)"/>
-  <rect x="184" y="350" width="76" height="3" rx="1.5" fill="#F5F5F7"/>
-
-  <rect x="166" y="384" width="168" height="60" rx="10" fill="#0B0B10" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-  <text x="184" y="418" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.4">ARM64</text>
-
-  <g stroke="rgba(255,255,255,0.12)" stroke-width="1">
-    <line x1="368" y1="168" x2="462" y2="168" stroke-dasharray="3 5"/>
-    <line x1="368" y1="286" x2="462" y2="286" stroke-dasharray="3 5"/>
-    <line x1="368" y1="406" x2="462" y2="406" stroke-dasharray="3 5"/>
+  <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+    <path d="M 28 34 L 28 22 M 22 28 L 34 28"/>
+    <path d="M 1092 34 L 1092 22 M 1086 28 L 1098 28"/>
+    <path d="M 28 538 L 28 526 M 22 532 L 34 532"/>
+    <path d="M 1092 538 L 1092 526 M 1086 532 L 1098 532"/>
   </g>
 
-  <rect x="462" y="108" width="566" height="114" rx="12" fill="#0E0E13" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
-  <text x="492" y="140" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">ON-DEMAND APP SANDBOXES</text>
-  <rect x="492" y="158" width="154" height="44" rx="8" fill="#070709" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-  <text x="569" y="184" text-anchor="middle" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">APP A · LIVE</text>
-  <rect x="668" y="158" width="154" height="44" rx="8" fill="#070709" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-  <text x="745" y="184" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">APP B · ISOLATED</text>
-  <rect x="844" y="158" width="154" height="44" rx="8" fill="#070709" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="4 4"/>
-  <text x="921" y="184" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">STANDBY</text>
+  <!-- Sculpted Titanium-Obsidian ARM64 Handset Monolith (Focal Point) -->
+  <g filter="url(#hgShadow)">
+    <rect x="130" y="68" width="240" height="424" rx="36" fill="url(#hgBezel)" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+  </g>
+  <rect x="144" y="84" width="212" height="392" rx="26" fill="#050508" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+  <rect x="218" y="99" width="64" height="5" rx="2.5" fill="rgba(255,255,255,0.22)"/>
+  <text x="166" y="138" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="2">GEM OS</text>
+  <circle cx="330" cy="134" r="3.5" fill="#FFFFFF" class="svg-pulse"/>
 
-  <rect x="462" y="246" width="566" height="84" rx="12" fill="#121219" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
-  <text x="492" y="282" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">CONTINUOUS SUPERVISOR</text>
-  <text x="492" y="306" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4">SCHEDULER   ·   ISOLATION GUARD</text>
+  <rect x="164" y="162" width="172" height="130" rx="12" fill="#0F0F16" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+  <text x="182" y="190" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12.5" font-weight="500">Active App</text>
+  <text x="182" y="210" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.4">SANDBOXED</text>
+  <path d="M 182 256 L 208 256 L 222 236 L 236 272 L 252 246 L 268 256 L 318 256" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+  <path d="M 182 256 L 208 256 L 222 236 L 236 272 L 252 246 L 268 256 L 318 256" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" class="svg-flow"/>
 
-  <rect x="462" y="354" width="566" height="96" rx="12" fill="#0B0B10" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
-  <text x="492" y="392" fill="#C8C8D0" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">ARM64 HARDWARE</text>
-  <text x="492" y="418" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4">SILICON CORES   ·   MEMORY   ·   SENSORS</text>
+  <rect x="164" y="312" width="172" height="58" rx="10" fill="#0B0B11" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <text x="182" y="337" fill="#D4D4DC" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.5">SUPERVISOR</text>
+  <rect x="182" y="350" width="136" height="3.5" rx="1.75" fill="rgba(255,255,255,0.10)"/>
+  <rect x="182" y="350" width="84" height="3.5" rx="1.75" fill="#FFFFFF"/>
+
+  <rect x="164" y="386" width="172" height="64" rx="10" fill="#09090E" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <text x="182" y="422" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.8">ARM64</text>
+  <g fill="rgba(255,255,255,0.18)">
+    <rect x="272" y="410" width="8" height="14" rx="2"/>
+    <rect x="284" y="410" width="8" height="14" rx="2"/>
+    <rect x="296" y="410" width="8" height="14" rx="2"/>
+    <rect x="308" y="410" width="8" height="14" rx="2"/>
+  </g>
+
+  <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+    <line x1="370" y1="168" x2="462" y2="168" stroke-dasharray="3 5"/>
+    <line x1="370" y1="286" x2="462" y2="286" stroke-dasharray="3 5"/>
+    <line x1="370" y1="406" x2="462" y2="406" stroke-dasharray="3 5"/>
+    <circle cx="462" cy="168" r="2.5" fill="#F5F5F7"/>
+    <circle cx="462" cy="286" r="2.5" fill="#F5F5F7"/>
+    <circle cx="462" cy="406" r="2.5" fill="#8A8A94"/>
+  </g>
+
+  <!-- Exploded Architectural Strata -->
+  <rect x="462" y="106" width="566" height="118" rx="12" fill="url(#hgPlane)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+  <line x1="500" y1="106.5" x2="990" y2="106.5" stroke="url(#hgSpec)" stroke-width="1"/>
+  <text x="492" y="138" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">ON-DEMAND APP SANDBOXES</text>
+  <rect x="492" y="158" width="154" height="46" rx="8" fill="#06060A" stroke="rgba(255,255,255,0.28)" stroke-width="1.1"/>
+  <text x="569" y="185" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">APP A · LIVE</text>
+  <rect x="668" y="158" width="154" height="46" rx="8" fill="#06060A" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <text x="745" y="185" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">APP B · ISOLATED</text>
+  <rect x="844" y="158" width="154" height="46" rx="8" fill="#06060A" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="921" y="185" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">STANDBY</text>
+
+  <rect x="462" y="246" width="566" height="86" rx="12" fill="#151520" stroke="rgba(255,255,255,0.24)" stroke-width="1.1"/>
+  <line x1="500" y1="246.5" x2="990" y2="246.5" stroke="url(#hgSpec)" stroke-width="1"/>
+  <text x="492" y="282" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2.2">CONTINUOUS SUPERVISOR</text>
+  <text x="492" y="308" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">SCHEDULER   ·   ISOLATION GUARD</text>
+
+  <rect x="462" y="354" width="566" height="96" rx="12" fill="#0A0A10" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <text x="492" y="392" fill="#D4D4DC" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2.2">ARM64 HARDWARE</text>
+  <text x="492" y="418" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">SILICON CORES   ·   MEMORY   ·   SENSORS</text>
 </svg>
         </a>
         <div class="stage-meta">
