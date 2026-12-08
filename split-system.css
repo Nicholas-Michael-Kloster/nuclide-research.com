@@ -1,7 +1,7 @@
 /* ==========================================================================
    nuclide-research.com/split-system.css
    Nuclide Research Masthead, Mobile Sheet, Cmd+K Command Palette & Harmonizer
-   8 Calm Routes: Overview, Zoe AI, Ablation + GEM, Labs, Papers, Portfolio, Checksums, Atelier
+   9 Calm Routes: Overview, Zoe AI, Ablation + GEM, Labs, Papers, Portfolio, Downloads, Checksums, Atelier
    100% Zero-CDN Static CSS | Strict CSP 'self' | WCAG AA/AAA
    ========================================================================== */
 
@@ -21,7 +21,7 @@ html.ns-modal-open body {
 }
 
 /* ==========================================================================
-   UNIVERSAL 32-ROUTE PALETTE INHERITANCE
+   UNIVERSAL 33-ROUTE PALETTE INHERITANCE
    Ensures standalone subpages inherit Machined Obsidian & Daylight Bone tokens.
    ========================================================================== */
 :root {
@@ -111,7 +111,7 @@ body[data-theme="vellum"] {
   --border-subtle: rgba(13, 16, 20, 0.22);
 }
 
-/* Unified 28-Route Keyboard Focus-Visible Rings & Daylight Vellum Card Rules */
+/* Unified 33-Route Keyboard Focus-Visible Rings & Daylight Vellum Card Rules */
 body[data-theme="nocturnal"] :focus-visible {
   outline: 2px solid #72C7E3;
   outline-offset: 2px;
@@ -152,6 +152,16 @@ html body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-
 
 html body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]) .zs-licensing-band .zs-licensing-copy {
   color: #1F252C;
+}
+
+html body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]) .zs-licensing-band .zs-licensing-copy > strong {
+  color: #0D1014;
+}
+
+html body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]) .zs-licensing-band .zs-licensing-badge {
+  background-color: #F4F1E8;
+  border-color: rgba(13, 16, 20, 0.22);
+  color: #0D1014;
 }
 
 html body[data-theme="vellum"] .zs-invariants-bar .zs-inv-pill {
@@ -203,7 +213,7 @@ body[data-theme="nocturnal"] .ua-btn-secondary[aria-selected="true"] {
   color: #FFFFFF;
 }
 
-/* Unified 28-Route [data-copy-target] & .is-copied Verification State (>= 7:1 AAA) */
+/* Unified 33-Route [data-copy-target] & .is-copied Verification State (>= 7:1 AAA) */
 .zs-copy-buffer,
 #zoeCopyLiveRegion {
   position: fixed;
@@ -879,7 +889,7 @@ body[data-theme="vellum"] .ns-mobile-util-btn:hover {
 }
 
 /* ==========================================================================
-   CMD+K COMMAND PALETTE & 28-ROUTE DIRECTORY (#nuclideSplitDrawer)
+   CMD+K COMMAND PALETTE & 33-ROUTE DIRECTORY (#nuclideSplitDrawer)
    ========================================================================== */
 .ns-drawer-backdrop {
   position: fixed;
@@ -1494,6 +1504,48 @@ body[data-theme="vellum"] .ns-drawer-empty {
   }
 }
 
+@media (max-width: 1160px) {
+  .ns-bar-inner {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .ns-brand-text {
+    font-size: 0.79rem;
+    gap: 3px;
+  }
+  .ns-brand-sub {
+    font-size: 0.77rem;
+  }
+  .ns-desktop-nav {
+    gap: 0;
+  }
+  .ns-link {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 5px;
+    font-size: 0.74rem;
+  }
+  .ns-link.is-current::after {
+    left: 4px;
+    right: 4px;
+  }
+  .ns-atelier-chip {
+    padding: 3px 7px;
+    font-size: 0.78rem;
+  }
+  .ns-kbd-hint {
+    display: none;
+  }
+  .ns-actions-wrap {
+    gap: 4px;
+  }
+  .ns-map-btn,
+  .ns-theme-toggle {
+    padding: 6px 7px;
+    font-size: 0.73rem;
+  }
+}
+
 @media (min-width: 961px) {
   #nsMobileMenuPanel,
   .ns-mobile-panel {
@@ -1665,7 +1717,9 @@ body[data-theme="vellum"] .ns-drawer-empty {
   .ns-mobile-util-btn,
   .ns-drawer-clear,
   .ns-cat-pill,
-  .ns-dir-item {
+  .ns-dir-item,
+  a.zs-btn-secondary:not(.zs-btn),
+  button.zs-btn-secondary:not(.zs-btn) {
     transition: none !important;
   }
 }
@@ -1734,11 +1788,12 @@ button.zs-btn-secondary:not(.zs-btn) {
   border: 1px solid rgba(236, 232, 220, 0.22);
   background: #121720;
   color: #F4F1E8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.3;
   text-decoration: none;
-  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
 
 a.zs-btn-secondary:not(.zs-btn):hover,
@@ -1753,6 +1808,7 @@ body[data-theme="vellum"] button.zs-btn-secondary:not(.zs-btn) {
   background: #FAF8F2;
   border-color: rgba(13, 16, 20, 0.22);
   color: #0D1014;
+  box-shadow: 0 2px 6px rgba(13, 16, 20, 0.04);
 }
 
 body[data-theme="vellum"] a.zs-btn-secondary:not(.zs-btn):hover,
@@ -1762,12 +1818,54 @@ body[data-theme="vellum"] button.zs-btn-secondary:not(.zs-btn):hover {
   color: #0D1014;
 }
 
-/* Universal 32-Route Narrow Mobile (375x812) Long-Token, Hex, Code-Well & Table Safety */
+/* Universal 33-Route Two-Tier Inline Code Wrapping & SVG Crispness */
+svg {
+  shape-rendering: geometricPrecision;
+}
+
+code:not(pre code) {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+code.code-wrap:not(pre code),
+.code-wrap {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  max-width: 100%;
+}
+
+code.code-hash:not(pre code),
+.code-hash {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+/* Universal 33-Route Narrow Mobile (375x812) Long-Token, Hex, Code-Well & Table Safety */
 @media (max-width: 640px) {
   code:not(pre code) {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    white-space: nowrap;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+  code.code-wrap:not(pre code),
+  .code-wrap {
     white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: none;
+    max-width: 100%;
+  }
+  code.code-hash:not(pre code),
+  .code-hash {
+    white-space: normal;
+    overflow-wrap: anywhere;
     max-width: 100%;
   }
   pre {
@@ -1781,5 +1879,9 @@ body[data-theme="vellum"] button.zs-btn-secondary:not(.zs-btn):hover {
   [class*="merkle"],
   [class*="digest"] {
     overflow-wrap: anywhere;
+  }
+  .zs-licensing-band a {
+    min-height: 44px;
+    min-width: 44px;
   }
 }

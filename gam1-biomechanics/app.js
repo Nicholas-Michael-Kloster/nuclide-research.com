@@ -31,6 +31,40 @@
     hip: "HIP_GAIT",
     arm: "ARM_REACH"
   };
+  var PTYPE_DISPLAY = {
+    KNEE_GAIT: "Knee Gait",
+    ANKLE_GAIT: "Ankle Gait",
+    HIP_GAIT: "Hip Gait",
+    ARM_REACH: "Arm Reach",
+    WALK_CARRY_PLACE: "Walk, Carry & Place",
+    OVERALL: "Overall"
+  };
+
+  function formatStatusLabel(status) {
+    if (status === "ADVISORY_PAUSE_REVIEW") return "Advisory Pause Review";
+    if (status === "NOMINAL") return "Nominal";
+    return String(status || "Nominal");
+  }
+
+  function syncTableDataLabels(tbody) {
+    if (!tbody || typeof tbody.closest !== "function") return;
+    var tbl = tbody.closest("table");
+    if (!tbl) return;
+    var ths = tbl.querySelectorAll("thead th");
+    var headers = [];
+    for (var i = 0; i < ths.length; i += 1) {
+      headers.push(String(ths[i].textContent || "").trim());
+    }
+    var rows = tbody.querySelectorAll("tr");
+    for (var r = 0; r < rows.length; r += 1) {
+      var tds = rows[r].querySelectorAll("td");
+      for (var c = 0; c < tds.length; c += 1) {
+        if (headers[c]) {
+          tds[c].setAttribute("data-label", headers[c]);
+        }
+      }
+    }
+  }
 
   var FACE_NOTES = {
     dashboard: "Active Face 1/3: Standard Web View Dashboard - Multi-session progression, step-survival curves, 4-device radar, and offline cartridge inspector",
@@ -1018,6 +1052,7 @@
         }
         tbody.appendChild(tr);
       }
+      syncTableDataLabels(tbody);
     }
 
     // Device Calibration Specs Table
@@ -1067,6 +1102,7 @@
 
         specBody.appendChild(row);
       }
+      syncTableDataLabels(specBody);
     }
   }
 
@@ -1146,6 +1182,7 @@
         }
         ptb.appendChild(tr);
       }
+      syncTableDataLabels(ptb);
     }
 
     var printFt = document.getElementById("printFunctionalSummary");
@@ -1449,6 +1486,7 @@
         }
         tbody.appendChild(tr);
       }
+      syncTableDataLabels(tbody);
     }
   }
 
@@ -1578,6 +1616,7 @@
         }
         tbody.appendChild(tr);
       }
+      syncTableDataLabels(tbody);
     }
   }
 
@@ -1668,7 +1707,7 @@
       callout.textContent =
         sliceText +
         ": " + alertRows.length + " of " + filtered.length +
-        " device-sessions triggered ADVISORY_PAUSE_REVIEW (" +
+        " device-sessions triggered Advisory Pause Review (" +
         totalAlerts + " rolling window flags; advisory_only=True, clinical_action_authorized=False).";
     }
 
@@ -1700,7 +1739,7 @@
       var tdStatus = document.createElement("td");
       var pill = document.createElement("span");
       pill.className = "status-pill " + (rec.has_alerts ? "status-advisory" : "status-nominal");
-      pill.textContent = rec.status;
+      pill.textContent = formatStatusLabel(rec.status);
       tdStatus.appendChild(pill);
       tr.appendChild(tdStatus);
 
@@ -1728,6 +1767,7 @@
 
       tbody.appendChild(tr);
     }
+    syncTableDataLabels(tbody);
   }
 
   /* Section 4e: Upper-Limb FORM UL-01 / UL-02 Phase Calibration & Block Readout */
@@ -2217,7 +2257,7 @@
     // Window 3: Embedded AUTOCON ASCII Console
     var win3Sub = document.getElementById("gemzWin3Sub");
     var win3Pre = document.getElementById("gemzAutoconPre");
-    if (win3Sub) win3Sub.textContent = "TYPE=" + activePtype + " | ZERO-HEAP FORMAT";
+    if (win3Sub) win3Sub.textContent = "Type: " + (PTYPE_DISPLAY[activePtype] || activePtype) + " | Zero-Heap Format";
     if (win3Pre) {
       win3Pre.textContent = formatGemzAutoconPane(bundle, devScores, subjLabel, state.activeSessionId, activePtype, state.lens);
     }
@@ -2242,7 +2282,7 @@
     var win4Pre = document.getElementById("gemzWin4Pre");
     var isWarn = activeAlert && activeAlert.has_alerts;
     if (alertPill) {
-      alertPill.textContent = "STATUS: " + (activeAlert ? activeAlert.status : "NOMINAL");
+      alertPill.textContent = "Status: " + (activeAlert ? formatStatusLabel(activeAlert.status) : "Nominal");
       alertPill.classList.toggle("is-alert", Boolean(isWarn));
     }
     if (win4Pre) {

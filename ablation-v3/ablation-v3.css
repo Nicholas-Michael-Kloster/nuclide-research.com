@@ -789,10 +789,108 @@ body[data-theme="vellum"] .art-stage {
   }
 }
 
+.data-table {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .table-wrap {
+    border: 0;
+    background: transparent;
+    overflow-x: visible;
+  }
+
+  .data-table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .data-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .data-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--zs-rule-strong);
+    background: var(--zs-surface);
+    box-shadow: var(--zs-shadow-card), var(--zs-specular);
+  }
+
+  body[data-theme="vellum"] .data-table tbody tr {
+    background: #FAF8F2;
+    border-color: rgba(21, 72, 90, 0.24);
+  }
+
+  .data-table tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--zs-rule);
+    border-radius: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table tbody tr td:last-child {
+    border-bottom: 0;
+  }
+
+  .data-table tbody td[data-label]::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zs-teal-text);
+  }
+
+  body[data-theme="vellum"] .data-table tbody td[data-label]::before {
+    color: #15485A;
+  }
+}
+
 @media (max-width: 520px) {
   .ab3-topbar .ab3-topbar-actions {
     width: 100%;
     margin-left: 0;
     justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab3-topbar .ab3-jump-link,
+  .ab3-util-pill,
+  .btn,
+  .chip-btn,
+  .tab-btn,
+  .filter-btn,
+  .stage-btn,
+  .funnel-step,
+  .card,
+  .pane-box {
+    transition: none !important;
+    transform: none !important;
   }
 }

@@ -44,7 +44,7 @@
   --zs-shadow-window: 0 28px 72px -20px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(236, 232, 220, 0.09);
   --zs-shadow-card: 0 14px 36px -16px rgba(0, 0, 0, 0.58);
 
-  /* Shared Semantic Aliases Across All 28 Routes */
+  /* Shared Semantic Aliases Across All 33 Routes */
   --bg-page: var(--zs-bg);
   --bg-page-alt: var(--zs-bg-elev);
   --bg-alt: var(--zs-bg-elev);
@@ -251,6 +251,10 @@ img {
   display: block;
 }
 
+svg {
+  shape-rendering: geometricPrecision;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -276,6 +280,30 @@ pre code {
   border: 0;
   border-radius: 0;
   color: inherit;
+}
+
+/* Two-Tier Inline Code Wrapping Rule: keep short hyphenated tokens intact; wrap long commands/hashes */
+code:not(pre code) {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+code.code-wrap,
+.code-wrap {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  max-width: 100%;
+}
+
+code.code-hash,
+.code-hash {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 /* Dark-Well Token Scope: Isolate intentionally dark terminal/code plates from Vellum ink */
@@ -434,7 +462,7 @@ body[data-theme="vellum"] .home-machined-stage :focus-visible {
   font-weight: 560;
   letter-spacing: -0.01em;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
 }
 
 .btn:hover {
@@ -446,29 +474,37 @@ body[data-theme="vellum"] .btn:hover {
   border-color: rgba(13, 16, 20, 0.30);
 }
 
-.btn-ruby {
-  background: #ECE8DC;
-  border-color: #ECE8DC;
-  color: #090B0E;
-  font-weight: 620;
+.btn-ruby,
+.btn-primary {
+  background: #F4F1E8;
+  border-color: #F4F1E8;
+  color: #09090B;
+  font-weight: 640;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-.btn-ruby:hover {
-  background: #FAF8F2;
-  border-color: #FAF8F2;
-  color: #090B0E;
+.btn-ruby:hover,
+.btn-primary:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #09090B;
+  box-shadow: 0 6px 16px -4px rgba(244, 241, 232, 0.24);
 }
 
-body[data-theme="vellum"] .btn-ruby {
+body[data-theme="vellum"] .btn-ruby,
+body[data-theme="vellum"] .btn-primary {
   background: #0D1014;
   border-color: #0D1014;
   color: #FAF8F2;
+  box-shadow: 0 2px 6px rgba(13, 16, 20, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
-body[data-theme="vellum"] .btn-ruby:hover {
+body[data-theme="vellum"] .btn-ruby:hover,
+body[data-theme="vellum"] .btn-primary:hover {
   background: #181F28;
   border-color: #181F28;
   color: #FAF8F2;
+  box-shadow: 0 6px 16px -4px rgba(13, 16, 20, 0.26);
 }
 
 .btn-folio,

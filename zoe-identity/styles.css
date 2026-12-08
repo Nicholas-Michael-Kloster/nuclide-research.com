@@ -148,7 +148,8 @@ body.zi-body.ns-split-ready {
 
 /* Offline Browser Demo Banner */
 .zi-shell .zs-licensing-band {
-  margin-bottom: 32px;
+  margin-top: 32px;
+  margin-bottom: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1755,7 +1756,8 @@ body.zi-body[data-theme="vellum"] .zi-shell .speech-col {
 
   .zi-shell .zs-licensing-band {
     padding: 16px;
-    margin-bottom: 24px;
+    margin-top: 24px;
+    margin-bottom: 0;
   }
 
   .zi-shell .nav-link,
@@ -1766,5 +1768,14 @@ body.zi-body[data-theme="vellum"] .zi-shell .speech-col {
     max-width: 100%;
     white-space: normal;
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zi-shell *,
+  .zi-shell *::before,
+  .zi-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

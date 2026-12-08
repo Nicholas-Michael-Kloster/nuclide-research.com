@@ -183,7 +183,7 @@ body.ta-body.ns-split-ready {
   color: var(--text-primary);
 }
 
-.ta-shell code {
+.ta-shell code:not(pre code) {
   font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-size: 0.875rem;
   background-color: var(--bg-elevated);
@@ -191,9 +191,27 @@ body.ta-body.ns-split-ready {
   padding: 2px 5px;
   border-radius: 4px;
   border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ta-shell code.code-wrap {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  max-width: 100%;
+}
+
+.ta-shell code.code-hash {
+  white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-word;
-  font-variant-numeric: tabular-nums;
+  hyphens: none;
+  max-width: 100%;
 }
 
 .ta-shell .prose-lead,
@@ -1303,5 +1321,14 @@ body.ta-body[data-theme="vellum"] .ta-shell .badge-danger {
 @media (max-width: 389px) {
   .ta-shell .kpi-six-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-shell *,
+  .ta-shell *::before,
+  .ta-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

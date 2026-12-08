@@ -64,19 +64,6 @@
     </header>
 
     <main id="main-content" class="studio-main" tabindex="-1">
-      <section class="zs-licensing-band" aria-label="Offline Browser Demo and Open Editions">
-        <div class="zs-licensing-copy-wrap">
-          <span class="zs-kicker">Offline Browser Demo</span>
-          <p class="zs-licensing-copy">
-            Offline Browser Demo - Runs locally in your browser with zero network calls. Open editions, public repositories, and SHA-384 checksums appear on the Editions &amp; Checksums page.
-          </p>
-        </div>
-        <div class="zs-licensing-actions">
-          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums &rarr;</a>
-          <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../autonomy-lab/index.html">Back to Autonomy Lab</a>
-        </div>
-      </section>
-
       <div class="tab-bar" role="tablist" aria-label="Autonomy Console 64 views">
         <button type="button" role="tab" id="tab-btn-console" aria-selected="true" aria-controls="panel-console" tabindex="0">1. Autonomy Console 64 (CRT)</button>
         <button type="button" role="tab" id="tab-btn-6502" aria-selected="false" aria-controls="panel-6502" tabindex="-1">2. Live 6502 Proof ($C000)</button>
@@ -117,9 +104,9 @@
           <div class="control-field">
             <label for="seq-block-select">AUTOCON64 .SEQ Block</label>
             <select id="seq-block-select">
-              <option value="0">Block 1: KNEE_GAIT (N=184)</option>
+              <option value="0">Block 1: Knee Gait (N=184)</option>
               <option value="1">Block 2: STS (N=24)</option>
-              <option value="2">Block 3: FREE_GAIT (N=32)</option>
+              <option value="2">Block 3: Free Gait (N=32)</option>
             </select>
           </div>
 
@@ -375,6 +362,19 @@
               <pre id="bridge-crt-screen" class="crt-screen" aria-label="40 by 25 PETSCII Therapy Arcade screen"></pre>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="zs-licensing-band" aria-label="Offline Browser Demo and Open Editions">
+        <div class="zs-licensing-copy-wrap">
+          <span class="zs-kicker">Offline Browser Demo</span>
+          <p class="zs-licensing-copy">
+            Offline Browser Demo - Runs locally in your browser with zero network calls. Open editions, public repositories, and SHA-384 checksums appear on the Editions &amp; Checksums page.
+          </p>
+        </div>
+        <div class="zs-licensing-actions">
+          <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums &rarr;</a>
+          <a class="zs-btn zs-btn-quiet zs-btn-compact" href="../autonomy-lab/index.html">Back to Autonomy Lab</a>
         </div>
       </section>
     </main>

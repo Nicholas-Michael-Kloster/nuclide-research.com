@@ -58,6 +58,24 @@
     }
   }
 
+  function syncTableDataLabels(tableEl) {
+    if (!tableEl) {
+      return;
+    }
+    const headers = Array.from(tableEl.querySelectorAll("thead th")).map((th) =>
+      String(th.textContent || "").trim()
+    );
+    const rows = tableEl.querySelectorAll("tbody tr");
+    rows.forEach((tr) => {
+      const cells = tr.querySelectorAll("td");
+      cells.forEach((td, idx) => {
+        if (headers[idx]) {
+          td.setAttribute("data-label", headers[idx]);
+        }
+      });
+    });
+  }
+
   function fmt(val, digits) {
     const num = Number(val);
     if (!Number.isFinite(num)) {
@@ -692,6 +710,7 @@
       tbody.appendChild(tr);
     }
     table.appendChild(tbody);
+    syncTableDataLabels(table);
 
     // Regression alerts
     const alertStrip = document.getElementById("regression-alerts-strip");
@@ -873,6 +892,7 @@
       tbody.appendChild(tr);
     }
     qTable.appendChild(tbody);
+    syncTableDataLabels(qTable);
     document.getElementById("quadrature-note").textContent =
       "Model: " + qModel + " (Gen " + currentGen.generation + "). High-precision quadrature agrees with exact reference scores to < 1e-12.";
   }
@@ -1257,6 +1277,7 @@
       sTbody.appendChild(tr);
     }
     sliceTable.appendChild(sTbody);
+    syncTableDataLabels(sliceTable);
   }
 
   function renderComparisonSection() {
@@ -1337,6 +1358,7 @@
       rBody.appendChild(tr);
     }
     rTable.appendChild(rBody);
+    syncTableDataLabels(rTable);
 
     // Top (domain, difficulty) bucket divergences from domain_difficulty_grid
     const bTable = document.getElementById("compare-buckets-table");
@@ -1393,6 +1415,7 @@
       bBody.appendChild(tr);
     });
     bTable.appendChild(bBody);
+    syncTableDataLabels(bTable);
 
     // Largest task-level or 6-axis slice divergences for active (modelA, modelB, generation)
     const tTable = document.getElementById("compare-tasks-table");
@@ -1420,6 +1443,7 @@
       tr.appendChild(el("td", "num", "0.000"));
       tBody.appendChild(tr);
       tTable.appendChild(tBody);
+      syncTableDataLabels(tTable);
     } else if ((isSeedPairForward || isSeedPairReversed) && compDivs.length > 0) {
       const tHead = el("thead");
       const tHr = el("tr");
@@ -1449,6 +1473,7 @@
         tBody.appendChild(tr);
       });
       tTable.appendChild(tBody);
+      syncTableDataLabels(tTable);
     } else {
       const topSlices = dist.top_diverging_slices || [];
       const signFlip = dist.model_a === modelA ? 1 : -1;
@@ -1481,6 +1506,7 @@
         tBody.appendChild(tr);
       });
       tTable.appendChild(tBody);
+      syncTableDataLabels(tTable);
     }
 
     // Attribution headings for Model A Failure / Boundary Inspector

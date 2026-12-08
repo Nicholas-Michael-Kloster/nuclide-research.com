@@ -234,6 +234,7 @@
       viewBox: "0 0 240 130",
       width: "240",
       height: "130",
+      "shape-rendering": "geometricPrecision",
       "class": cls || "crest-svg",
       role: "img",
       "aria-label": crestId + " vector crest"
@@ -580,11 +581,11 @@
       for (var r = 0; r < BOTTLENECK_ROWS.length; r += 1) {
         var row = BOTTLENECK_ROWS[r];
         var tr = el("tr");
-        var td1 = el("td");
+        var td1 = el("td", { "data-label": "Real-World Bottleneck" });
         td1.appendChild(el("strong", null, row.bottleneck));
         tr.appendChild(td1);
-        tr.appendChild(el("td", null, row.traditional));
-        tr.appendChild(el("td", { className: "hl-col" }, row.ablation));
+        tr.appendChild(el("td", { "data-label": "Traditional Passive Workflow" }, row.traditional));
+        tr.appendChild(el("td", { className: "hl-col", "data-label": "How Ablation Solves It" }, row.ablation));
         btBody.appendChild(tr);
       }
     }
@@ -610,12 +611,12 @@
       for (var j = 0; j < rows.length; j += 1) {
         var r = rows[j];
         var tr = el("tr");
-        var td1 = el("td");
+        var td1 = el("td", { "data-label": "Capability & Architecture" });
         td1.appendChild(el("strong", null, r.dimension));
         tr.appendChild(td1);
-        tr.appendChild(el("td", { className: "hl-col" }, r.ablation));
-        tr.appendChild(el("td", null, r.legacy));
-        tr.appendChild(el("td", null, r.oss));
+        tr.appendChild(el("td", { className: "hl-col", "data-label": "Ablation v3.0 + GEM (Open Editions)" }, r.ablation));
+        tr.appendChild(el("td", { "data-label": "Proprietary Legacy Suites" }, r.legacy));
+        tr.appendChild(el("td", { "data-label": "Open-Source Viewers" }, r.oss));
         cmpBody.appendChild(tr);
       }
     }
@@ -1485,7 +1486,9 @@
         if (entry.item.code && entry.item.code.length) {
           var pills = el("div", { className: "btn-row" });
           for (var p = 0; p < entry.item.code.length; p += 1) {
-            pills.appendChild(el("code", null, entry.item.code[p]));
+            var codeStr = String(entry.item.code[p]);
+            var codeCls = codeStr.length > 26 ? (/\s/.test(codeStr) ? "code-wrap" : "code-hash") : null;
+            pills.appendChild(el("code", codeCls ? { className: codeCls } : null, codeStr));
           }
           card.appendChild(pills);
         }

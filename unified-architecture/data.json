@@ -1,7 +1,7 @@
 {
   "contract": "nuclide-unified-architecture/v1",
   "title": "Nuclide Research & Zoe Unified Architecture Hub",
-  "subtitle": "Three Public Front Doors, 32-Page Route Inventory, Five-Embodiment Simulator, Hardware Specification Index, 9-Sister Honeycomb Router, and Static Delivery Map",
+  "subtitle": "Three Public Front Doors, 33-Page Route Inventory, Five-Embodiment Simulator, Hardware Specification Index, 9-Sister Honeycomb Router, and Static Delivery Map",
   "updated_at": "2026-12-07T19:20:00Z",
   "constitutional": {
     "advisory_only": true,
@@ -36,15 +36,15 @@
       "role": "Verifier",
       "sister": "Sage",
       "coords": "(-1, 1)",
-      "mandate": "32-route inventory reconciliation, offline file:// parity & multi-viewport audit gates"
+      "mandate": "33-route inventory reconciliation, offline file:// parity & multi-viewport audit gates"
     }
   ],
   "front_doors": [
     {
       "id": "door-security-lab",
-      "kicker": "Front Door 01 · Security & Verification",
+      "kicker": "Front Door 01 \u00b7 Security & Verification",
       "title": "AI Infrastructure Security Lab",
-      "brand": "Nuclide Research · nuclide-research.com",
+      "brand": "Nuclide Research \u00b7 nuclide-research.com",
       "summary": "Five top-level security pillars (Findings, Research, Disclosures, Tools, Map & Lab) unifying the DEADBUG tool-bus boundary protocol, Kevlar defense hardening, ABLATION 37+ ISA verification, CEROTTO, SafeConvert, Fieldglass Observatory, Nuclide Atlas, and the 6D Behavioral Color Framework.",
       "highlights": [
         "Five canonical navigation pillars with zero orphaned routes",
@@ -56,9 +56,9 @@
     },
     {
       "id": "door-zoe-suite",
-      "kicker": "Front Door 02 · Creative Intelligence",
+      "kicker": "Front Door 02 \u00b7 Creative Intelligence",
       "title": "Creative Intelligence / Zoe Research Suite",
-      "brand": "Zoe Swellmark · Five Unified Embodiments",
+      "brand": "Zoe Swellmark \u00b7 Five Unified Embodiments",
       "summary": "One deterministic research partner across five hardware and software scales: Zoe Box (AM-1 / GAM-1), Zoe Studio, Zoe Kernel, Zoe 64, and Zoe AZA. Combines Allan Variance IMU sensor-drift honesty with qualitative early-safety and late-mastery recovery lenses.",
       "highlights": [
         "Five embodiments sharing one advisory partner voice",
@@ -70,7 +70,7 @@
     },
     {
       "id": "door-assistive-hardware",
-      "kicker": "Front Door 03 · Anatomical Index 00-09",
+      "kicker": "Front Door 03 \u00b7 Anatomical Index 00-09",
       "title": "Assistive & Open-Hardware Systems",
       "brand": "Read-Only Browser Hardware Index",
       "summary": "Assistive hardware and ergonomic specifications spanning MZ-01 through MZ-09 and UCC-01. Each entry runs as a Read-Only Browser Preview showing dimensions, safety bounds, and open workbench profiles without raw CAD, binary, or formula files.",
@@ -292,7 +292,7 @@
       "consolidated_target": "search-index.json",
       "public_route": "search-index.json",
       "status": "System Manifest",
-      "notes": "32-route offline directory, 32-route sitemap.xml, and SHA-384 Merkle tree."
+      "notes": "33-route offline directory, 33-route sitemap.xml, and SHA-384 Merkle tree."
     }
   ],
   "embodiments": [
@@ -421,49 +421,49 @@
     {
       "code": "MZ-01",
       "name": "Spinal Titanium Corset",
-      "domain": "Anatomical Index 01 · Thoracic & Lumbar Support",
+      "domain": "Anatomical Index 01 \u00b7 Thoracic & Lumbar Support",
       "spec_summary": "Read-Only Browser Preview of structural lattice dimensions, load-distribution bounds, and clinical fit checkpoints.",
-      "license_tier": "6-RUNTIME 0-ULP SDK · Open Edition",
+      "license_tier": "6-RUNTIME 0-ULP SDK \u00b7 Open Edition",
       "buy_href": "../buy/index.html?track=autonomy"
     },
     {
       "code": "MZ-03",
       "name": "Kinetic Calibration Cuff",
-      "domain": "Anatomical Index 03 · Forearm & Wrist Telemetry",
+      "domain": "Anatomical Index 03 \u00b7 Forearm & Wrist Telemetry",
       "spec_summary": "Dual-IMU strap geometry with Allan Variance bias floor calibration and quick-release ergonomic latch.",
-      "license_tier": "6-RUNTIME 0-ULP SDK · Open Edition",
+      "license_tier": "6-RUNTIME 0-ULP SDK \u00b7 Open Edition",
       "buy_href": "../buy/index.html?track=autonomy"
     },
     {
       "code": "MZ-04",
       "name": "Phalanx Stabilizer Rings",
-      "domain": "Anatomical Index 04 · Fine Grip & Finger Alignment",
+      "domain": "Anatomical Index 04 \u00b7 Fine Grip & Finger Alignment",
       "spec_summary": "Low-profile articulated ring kinematics engineered for tremor damping and neutral joint tracking.",
-      "license_tier": "TOMOGRAPHY BENCH · Open Edition",
+      "license_tier": "TOMOGRAPHY BENCH \u00b7 Open Edition",
       "buy_href": "../buy/index.html?track=autonomy"
     },
     {
       "code": "MZ-A4",
       "name": "D'Manus-5 Hand",
-      "domain": "Anatomical Index A4 · Five-Digit Tendon Assembly",
+      "domain": "Anatomical Index A4 \u00b7 Five-Digit Tendon Assembly",
       "spec_summary": "Compliant five-finger assistive actuator reference spec with non-backdrivable safety stops and force telemetry.",
-      "license_tier": "VESSEL & HARDWARE KIT · Open Edition",
+      "license_tier": "VESSEL & HARDWARE KIT \u00b7 Open Edition",
       "buy_href": "../buy/index.html?track=autonomy"
     },
     {
       "code": "UCC-01",
       "name": "Universal Core Capsule & Assistive Jewelry",
-      "domain": "Anatomical Index 00 · Wearable Sensor Enclosure",
+      "domain": "Anatomical Index 00 \u00b7 Wearable Sensor Enclosure",
       "spec_summary": "Sub-18g sealed IMU/BLE capsule housed inside discreet everyday wearable forms for longitudinal observation.",
-      "license_tier": "6-RUNTIME 0-ULP SDK · Open Edition",
+      "license_tier": "6-RUNTIME 0-ULP SDK \u00b7 Open Edition",
       "buy_href": "../buy/index.html?track=autonomy"
     },
     {
       "code": "MZ-09",
       "name": "Prosthetic Eye Collection",
-      "domain": "Anatomical Index 09 · Orbital & Gaze Aesthetics",
+      "domain": "Anatomical Index 09 \u00b7 Orbital & Gaze Aesthetics",
       "spec_summary": "Biocompatible scleral form specifications and ambient gaze-alignment calibration protocol.",
-      "license_tier": "VESSEL & HARDWARE KIT · Open Edition",
+      "license_tier": "VESSEL & HARDWARE KIT \u00b7 Open Edition",
       "buy_href": "../buy/index.html?track=autonomy"
     }
   ],
@@ -506,27 +506,27 @@
   ],
   "dual_host_layers": [
     {
-      "layer": "Layer 1 · Static Edge Hosting",
+      "layer": "Layer 1 \u00b7 Static Edge Hosting",
       "role": "Primary Public Canonical Origin (nuclide-research.com)",
       "controls": "Strict CSP 'self', HSTS preload, X-Content-Type-Options nosniff, SHA-384 Merkle manifest, zero external CDNs.",
-      "routes": "All 32 HTML routes & JSON manifests"
+      "routes": "All 33 HTML routes & JSON manifests"
     },
     {
-      "layer": "Layer 2 · Collaborative Workspace Full-Page Embeds",
+      "layer": "Layer 2 \u00b7 Collaborative Workspace Full-Page Embeds",
       "role": "Sandboxed Single-File Interactive Portals",
-      "controls": "32 deterministic static HTML routes and self-contained workspace embeds with inline fallback parity, cross-window top-navigation links, and zero remote fetches.",
-      "routes": "32 HTML routes (overview, labs, papers, portfolio, word uniqueness, poems & showcases)"
+      "controls": "33 deterministic static HTML routes and self-contained workspace embeds with inline fallback parity, cross-window top-navigation links, and zero remote fetches.",
+      "routes": "33 HTML routes (overview, labs, papers, portfolio, word uniqueness, poems & showcases)"
     },
     {
-      "layer": "Layer 3 · Open Editions & Checksums",
+      "layer": "Layer 3 \u00b7 Open Editions & Checksums",
       "role": "Open Editions, Setup Commands & SHA-384 Checksums",
       "controls": "Client-side environment manifests, SHA-384 Merkle checksums, and read-only browser previews with zero raw CAD, STL, APK, or formula files.",
       "routes": "buy/index.html?track=autonomy"
     },
     {
-      "layer": "Layer 4 · DNS, Verification & Constitutional Guardrails",
+      "layer": "Layer 4 \u00b7 DNS, Verification & Constitutional Guardrails",
       "role": "Domain Provenance & Epistemic Firewall",
-      "controls": "Canonical DNS records, robots.txt, 32-route sitemap.xml, and 7 visible constitutional invariants on every page.",
+      "controls": "Canonical DNS records, robots.txt, 33-route sitemap.xml, and 7 visible constitutional invariants on every page.",
       "routes": "sitemap.xml + integrity.json + SHA256SUMS.site"
     }
   ],
@@ -534,7 +534,7 @@
     {
       "id": "chk-csp",
       "title": "Strict 'self' Content Security Policy Verified",
-      "detail": "Confirm zero external CDNs, zero inline <style> blocks, zero style= attributes, and zero on*= handlers across all 32 HTML routes."
+      "detail": "Confirm zero external CDNs, zero inline <style> blocks, zero style= attributes, and zero on*= handlers across all 33 HTML routes."
     },
     {
       "id": "chk-ip-lock",
@@ -543,8 +543,8 @@
     },
     {
       "id": "chk-routes",
-      "title": "32-Route Inventory Reconciled Across 32 HTML Routes",
-      "detail": "Confirm zero orphaned legacy paths, synchronized search-index.json (32 HTML routes), and complete 32-route sitemap.xml coverage."
+      "title": "33-Route Inventory Reconciled Across 33 HTML Routes",
+      "detail": "Confirm zero orphaned legacy paths, synchronized search-index.json (33 HTML routes), and complete 33-route sitemap.xml coverage."
     },
     {
       "id": "chk-offline",
@@ -779,7 +779,7 @@
       "lead": "sage",
       "support": "gemma",
       "verifier": "mono",
-      "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 32 static routes."
+      "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 33 static routes."
     },
     {
       "id": "dual-model-consensus-bridge",
@@ -956,9 +956,9 @@
   },
   "site_update_2026_12_07": {
     "date": "2026-12-07",
-    "active_html_routes": 32,
+    "active_html_routes": 33,
     "repositories_and_tools_route": "labs/index.html#complete-arsenal",
-    "repositories_and_tools_count": 1008,
+    "repositories_and_tools_count": 1009,
     "repositories_and_tools_page_size": 36,
     "public_github_repositories": 30,
     "word_uniqueness_route": "word-uniqueness/index.html",
@@ -970,7 +970,7 @@
     "papers_route": "papers/index.html",
     "papers_count": 12,
     "atelier_offscreen_canvas_pause": true,
-    "summary": "Records the 2026-12-07 32-route site update: adds all 1,008 repositories and tools on /labs/#complete-arsenal (36 cards per page, including 30 public GitHub repositories), /word-uniqueness/, /collected-poems/ (Books I-XV, 1,017 poems, 93,904 words), /portfolio/, /papers/, and off-screen canvas animation pause across /atelier*.",
+    "summary": "Records the 2026-12-07 33-route site update: adds /downloads/ for one-click offline HTML tools, Collected Poems (Books I-XV, 1,017 poems), 12 technical papers, and all 30 public GitHub source archives, alongside all 1,009 repositories and tools on /labs/#complete-arsenal, /word-uniqueness/, /portfolio/, and /papers/.",
     "constitutional": {
       "advisory_only": true,
       "clinical_action_authorized": false,
@@ -979,6 +979,7 @@
       "sentience_claimed": false,
       "zoe_clone_claimed": false,
       "l5_agi_qualified": false
-    }
+    },
+    "downloads_route": "downloads/index.html"
   }
 }

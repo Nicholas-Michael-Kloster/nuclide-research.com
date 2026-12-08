@@ -1775,11 +1775,11 @@
     clearEl(out);
     out.appendChild(makeEl("strong", "", "ZoeSafetyNet Airlock: "));
     out.appendChild(document.createTextNode("Wrapped in "));
-    out.appendChild(makeEl("code", "", "[UNTRUSTED_BINARY_CONTEXT]"));
+    out.appendChild(makeEl("code", "code-hash", "[UNTRUSTED_BINARY_CONTEXT]"));
     out.appendChild(document.createTextNode(" · CFG Min-Cut partitions = "));
     out.appendChild(makeEl("code", "", "3"));
     out.appendChild(document.createElement("br"));
-    out.appendChild(makeEl("code", "", "[UNTRUSTED_BINARY_CONTEXT] " + clean + " [/UNTRUSTED_BINARY_CONTEXT]"));
+    out.appendChild(makeEl("code", "code-wrap", "[UNTRUSTED_BINARY_CONTEXT] " + clean + " [/UNTRUSTED_BINARY_CONTEXT]"));
   }
 
   function runEightCheckGauntlet(fromUserGesture) {
@@ -1812,10 +1812,13 @@
       var r = app.selftestResults[i];
       var tr = makeEl("tr");
       var td1 = makeEl("td", "mono");
+      td1.setAttribute("data-label", "Check ID");
       td1.appendChild(makeEl("strong", "", r[0]));
       var td2 = makeEl("td");
+      td2.setAttribute("data-label", "Status");
       td2.appendChild(makeEl("span", "badge badge-ok", r[1]));
       var td3 = makeEl("td", "", r[2]);
+      td3.setAttribute("data-label", "Measured Telemetry & Proof");
       tr.appendChild(td1);
       tr.appendChild(td2);
       tr.appendChild(td3);

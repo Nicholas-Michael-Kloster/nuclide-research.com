@@ -23,6 +23,7 @@ const EXPECTED_PAGES = [
   "blueprint/index.html",
   "buy/index.html",
   "collected-poems/index.html",
+  "downloads/index.html",
   "edge-stack/index.html",
   "gam1-biomechanics/index.html",
   "gem1986/index.html",
@@ -611,7 +612,7 @@ test("zero personal names, zero third-party model/company names in Zoe & product
     "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
     "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/",
     "unified-architecture/", "research-universe/", "aza-studio-v3/",
-    "ablation/", "ablation-v3/", "buy/", "values/"
+    "ablation/", "ablation-v3/", "buy/", "downloads/", "values/"
   ];
   const vendorProtectedFiles = new Set([
     "index.html", "home.css", "home-stage.js", "atelier.css", "atelier-plates.js",
@@ -765,6 +766,8 @@ test("index.html enforces 4-screen Calm Enterprise Homepage + separated /labs/ d
     "index.html",
     "buy/index.html",
     "buy/buy.js",
+    "downloads/index.html",
+    "downloads/downloads.js",
     "ablation/index.html",
     "ablation/ablation.js",
     "zoe/index.html",
@@ -792,6 +795,7 @@ test("index.html enforces 4-screen Calm Enterprise Homepage + separated /labs/ d
     "./labs/index.html",
     "./papers/index.html",
     "./portfolio/index.html",
+    "./downloads/index.html",
     "https://github.com/Nicholas-Michael-Kloster",
     "./unified-architecture/index.html#honeycomb-council",
     "./slides/index.html",
@@ -987,7 +991,7 @@ test("autonomy-lab/data.json == autonomy-lab/app.js FALLBACK_DATA parity and sis
 
   const integrityManifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(integrityManifest.security_audit.passed, true, "integrity.json security_audit.passed must be true");
-  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 32, "integrity.json must report 32 CSP-checked pages");
+  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 33, "integrity.json must report 33 CSP-checked pages");
   const homeRaw = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   assert.ok(
     homeRaw.includes(`${integrityManifest.file_count} Sealed Static Artifacts`),

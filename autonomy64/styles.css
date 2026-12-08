@@ -157,7 +157,8 @@ body.a64-body.ns-split-ready {
   justify-content: space-between;
   gap: 14px 20px;
   padding: 18px 22px;
-  margin-bottom: 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
   border-radius: 12px;
   border: 1px solid var(--zs-rule-strong);
   background: var(--zs-surface);
@@ -937,5 +938,14 @@ html body.a64-body[data-theme="vellum"] .a64-shell .zs-licensing-band {
     text-transform: uppercase;
     letter-spacing: 0.03em;
     color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a64-shell *,
+  .a64-shell *::before,
+  .a64-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

@@ -26,6 +26,7 @@ const EXPECTED_PAGES = [
   "blueprint/index.html",
   "buy/index.html",
   "collected-poems/index.html",
+  "downloads/index.html",
   "edge-stack/index.html",
   "gam1-biomechanics/index.html",
   "gem1986/index.html",
@@ -194,7 +195,7 @@ test("search-index.json and sitemap.xml cover all 30 active routes cleanly with 
 
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 32, "search-index.json html_page_count must be 32");
+  assert.equal(searchJson.html_page_count, 33, "search-index.json html_page_count must be 33");
   assert.ok(
     searchJson.entries.some((e) => e.href === "buy/index.html#buyAutonomyPanel"),
     "search-index.json must include Autonomy Instrumentation entry linking to buy/index.html#buyAutonomyPanel"
@@ -292,9 +293,10 @@ test("search-index.json and sitemap.xml cover all 30 active routes cleanly with 
     "https://nuclide-research.com/research-universe/",
     "https://nuclide-research.com/aza-studio-v3/",
     "https://nuclide-research.com/word-uniqueness/",
-    "https://nuclide-research.com/collected-poems/"
+    "https://nuclide-research.com/collected-poems/",
+    "https://nuclide-research.com/downloads/"
   ];
-  assert.equal(locs.length, 32, `sitemap.xml must list strictly 32 routes, found ${locs.length}`);
+  assert.equal(locs.length, 33, `sitemap.xml must list strictly 33 routes, found ${locs.length}`);
   assert.deepEqual(
     [...locs].sort(),
     [...expectedLocs].sort(),
@@ -308,7 +310,7 @@ test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 32);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 33);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
   assert.deepEqual([...manifest.security_audit.csp_checked_pages].sort(), [...EXPECTED_PAGES].sort());
 

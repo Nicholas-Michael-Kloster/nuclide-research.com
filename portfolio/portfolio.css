@@ -230,6 +230,7 @@ body[data-theme="vellum"] .pf-avail-pill {
 .pf-orbit-seal {
   flex-shrink: 0;
   color: #ECE8DC;
+  shape-rendering: geometricPrecision;
 }
 
 .pf-seal-ring {
@@ -942,8 +943,26 @@ body[data-theme="vellum"] .pf-pre {
   }
 
   .pf-table td {
-    padding: 0.25rem 0;
+    padding: 0.32rem 0;
     border-bottom: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pf-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--zs-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #72C7E3;
+    margin-bottom: 0.16rem;
+  }
+
+  body[data-theme="vellum"] .pf-table td[data-label]::before {
+    color: #14546C;
   }
 
   .pf-table td:nth-child(3) {
@@ -959,5 +978,18 @@ body[data-theme="vellum"] .pf-pre {
 @media (max-width: 420px) {
   .pf-stat-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-tab-btn,
+  .pf-social-chip,
+  .pf-select,
+  .pf-input,
+  .pf-ext-link,
+  .pf-sys-card,
+  .pf-record-card {
+    transition: none !important;
+    transform: none !important;
   }
 }

@@ -130,7 +130,8 @@ body.bp-body.ns-split-ready {
 
 /* Offline Browser Demo Banner */
 .bp-shell .zs-licensing-band {
-  margin-bottom: 36px;
+  margin-top: 36px;
+  margin-bottom: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -990,8 +991,26 @@ body.bp-body[data-theme="vellum"] .bp-shell .band-full {
 }
 
 .bp-shell code.inline-code {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.bp-shell code.inline-code.code-wrap {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  max-width: 100%;
+}
+
+.bp-shell code.inline-code.code-hash {
   white-space: normal;
   overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: none;
+  max-width: 100%;
 }
 
 .bp-shell .accent-strong {
@@ -1748,7 +1767,8 @@ body.bp-body[data-theme="vellum"] .bp-shell .blueprint-covenant {
   }
   .bp-shell .zs-licensing-band {
     padding: 16px;
-    margin-bottom: 28px;
+    margin-top: 28px;
+    margin-bottom: 0;
   }
   .bp-shell .linter-cat-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1758,5 +1778,14 @@ body.bp-body[data-theme="vellum"] .bp-shell .blueprint-covenant {
     max-width: 100%;
     white-space: normal;
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-shell *,
+  .bp-shell *::before,
+  .bp-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

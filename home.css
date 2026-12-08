@@ -75,6 +75,8 @@ body[data-theme="vellum"] .home-hero-caustic {
   font-family: var(--zs-serif);
   font-size: clamp(2.4rem, 4.8vw, 4.15rem);
   font-weight: 640;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--zs-ink);
@@ -132,6 +134,7 @@ body[data-theme="vellum"] .home-proof-cell {
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
+  font-variant-numeric: tabular-nums;
   color: var(--zs-ink);
 }
 
@@ -144,6 +147,7 @@ body[data-theme="vellum"] .home-proof-val {
   font-size: 0.73rem;
   font-weight: 560;
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
   color: var(--zs-ink-soft);
 }
 
@@ -531,6 +535,7 @@ body[data-theme="vellum"] .home-machined-stage .zs-regime-badge.is-abstain {
   display: block;
   width: 100%;
   height: auto;
+  shape-rendering: geometricPrecision;
 }
 
 .stage-foot-bar {
@@ -642,6 +647,7 @@ body[data-theme="vellum"] .home-machined-stage .zs-regime-badge.is-abstain {
   border-collapse: collapse;
   font-family: var(--zs-mono);
   font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .stage-matrix-table th,
@@ -791,12 +797,14 @@ body[data-theme="vellum"] .home-machined-stage .zs-regime-badge.is-abstain {
   font-family: var(--zs-sans);
   font-size: 1.06rem;
   font-weight: 680;
+  font-variant-numeric: tabular-nums;
   color: #ECE8DC;
 }
 
 .stage-metric-sub {
   font-family: var(--zs-mono);
   font-size: 0.73rem;
+  font-variant-numeric: tabular-nums;
   color: #72C7E3;
 }
 
@@ -1009,6 +1017,7 @@ body[data-theme="vellum"] .home-card-svg text[fill="#F0BC5E"] {
   width: 100%;
   height: auto;
   border-radius: 5px;
+  shape-rendering: geometricPrecision;
 }
 
 .home-flagship-card h3 {
@@ -1525,6 +1534,7 @@ body[data-theme="vellum"] .home-fw-stage.is-passed .home-fw-name {
 
 .home-fw-arrow-svg {
   display: block;
+  shape-rendering: geometricPrecision;
 }
 
 .home-fw-arrow.is-passed {
@@ -1655,15 +1665,16 @@ body[data-theme="vellum"] .home-bone-editions .zs-btn-primary {
   background: #0D1014;
   border-color: #0D1014;
   color: #FAF8F2;
-  box-shadow: 0 2px 6px rgba(13, 16, 20, 0.18);
+  box-shadow: 0 2px 6px rgba(13, 16, 20, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 .home-bone-editions .zs-btn-primary:hover,
 body[data-theme="nocturnal"] .home-bone-editions .zs-btn-primary:hover,
 body[data-theme="vellum"] .home-bone-editions .zs-btn-primary:hover {
-  background: #1B222C;
-  border-color: #1B222C;
-  color: #FFFFFF;
+  background: #181F28;
+  border-color: #181F28;
+  color: #FAF8F2;
+  box-shadow: 0 6px 16px -4px rgba(13, 16, 20, 0.26);
 }
 
 .home-bone-editions .zs-btn-ghost,
@@ -1754,6 +1765,7 @@ body[data-theme="vellum"] .home-bone-editions .zs-btn-ghost.is-copied:hover {
   font-weight: 660;
   line-height: 1.12;
   letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
   color: #0D1014;
 }
 

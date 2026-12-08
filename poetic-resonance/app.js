@@ -541,7 +541,7 @@
 
     if (actTok) {
       var wordShort = actTok.word.length > 14 ? actTok.word.slice(0, 13) + "." : actTok.word;
-      var callout = "W" + (safeIdx + 1) + " " + wordShort + " | R " + actTok.r1.toFixed(0) + (actTok.cp ? " | Chill" : "");
+      var callout = "W" + (safeIdx + 1) + " " + wordShort + " | R " + actTok.r1.toFixed(0) + (actTok.cp ? " | Peak" : "");
       ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
       ctx.fillStyle = primaryText;
       ctx.fillText(callout, padL, 16);
@@ -708,11 +708,21 @@
     getEl("valMeter").textContent = cur.ms.toFixed(2) + "b";
     getEl("valResonance").textContent = cur.rw.toFixed(2) + " (" + cur.r1.toFixed(0) + ")";
     getEl("valBreadth").textContent = cur.br.toFixed(2);
-    getEl("valLeap").textContent = cur.lp + " (" + cur.lr.replace(/_/g, " ") + ")";
+    var leapLabel = cur.lr === "sweet_spot_poetic_turn"
+      ? "Poetic Turn"
+      : cur.lr === "cliche"
+        ? "Standard"
+        : cur.lr.replace(/_/g, " ");
+    var regimeLabel = cur.sr === "polysemy"
+      ? "Polysemy"
+      : cur.sr === "word_salad"
+        ? "Word Salad"
+        : cur.sr.replace(/_/g, " ");
+    getEl("valLeap").textContent = cur.lp + " (" + leapLabel + ")";
     getEl("valCrossover").textContent = cur.cx
       ? "Crossover (+" + cur.cg + ")"
       : "Gain " + cur.cg;
-    getEl("valRegime").textContent = cur.sr.replace(/_/g, " ");
+    getEl("valRegime").textContent = regimeLabel;
 
     var chillsCount = 0;
     var crossCount = 0;
@@ -761,7 +771,7 @@
 
       var meta = document.createElement("div");
       meta.className = "line-breakdown-meta";
-      meta.textContent = "Idx " + meanIdx + " | " + turnCount + " turns | " + chillCount + " chills";
+      meta.textContent = "Idx " + meanIdx + " | " + turnCount + " turns | " + chillCount + " peaks";
 
       cell.appendChild(title);
       cell.appendChild(meta);

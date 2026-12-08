@@ -93,7 +93,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "Single dedicated workstation node (1 node locked) · Linux, Windows & macOS GEM Workbench",
+      "cadence": "Single dedicated workstation node (1 node locked) \u00b7 Linux, Windows & macOS GEM Workbench",
       "highlight": false,
       "non_commercial": true,
       "seats_locked": 1,
@@ -116,7 +116,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "Multi-node workstation profile · Includes 2 architecture-family decompiler & taint packs",
+      "cadence": "Multi-node workstation profile \u00b7 Includes 2 architecture-family decompiler & taint packs",
       "highlight": false,
       "non_commercial": false,
       "details_label": "Included in Ablation Essential",
@@ -138,7 +138,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "100% local air-gapped execution · Supports Teams Collaboration & Distributed Lab modules",
+      "cadence": "100% local air-gapped execution \u00b7 Supports Teams Collaboration & Distributed Lab modules",
       "highlight": true,
       "non_commercial": false,
       "details_label": "Included in Ablation Expert",
@@ -160,7 +160,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "All 37+ local ISAs · HeadlessEngine CI/CD · Teams & Distributed Lab modules",
+      "cadence": "All 37+ local ISAs \u00b7 HeadlessEngine CI/CD \u00b7 Teams & Distributed Lab modules",
       "highlight": false,
       "non_commercial": false,
       "details_label": "Included in Ablation Ultimate",
@@ -184,7 +184,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "1 dedicated studio node · Offline deterministic Gear-1 runtime · Answer / Ask / Abstain gate",
+      "cadence": "1 dedicated studio node \u00b7 Offline deterministic Gear-1 runtime \u00b7 Answer / Ask / Abstain gate",
       "highlight": false,
       "non_commercial": true,
       "seats_locked": 1,
@@ -207,7 +207,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "Multi-node researcher workspace · Loopback DLP guard & GEM Spatial IR",
+      "cadence": "Multi-node researcher workspace \u00b7 Loopback DLP guard & GEM Spatial IR",
       "highlight": true,
       "non_commercial": false,
       "details_label": "Included in Zoe Partner Pro",
@@ -229,7 +229,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "Up to 5 nodes per lab cluster · Shared epistemic blackboard & counterexample tracker",
+      "cadence": "Up to 5 nodes per lab cluster \u00b7 Shared epistemic blackboard & counterexample tracker",
       "highlight": false,
       "non_commercial": false,
       "seats_per_pack": 5,
@@ -478,7 +478,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "1 dedicated bench node · 5 normalized layer-cake rulers & Behavioral Tomography suite",
+      "cadence": "1 dedicated bench node \u00b7 5 normalized layer-cake rulers & Behavioral Tomography suite",
       "highlight": false,
       "non_commercial": false,
       "seats_locked": 1,
@@ -501,7 +501,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "Scales across bench nodes · C99/C++17/Rust/WASM/Python/JS parity (< 1e-12 & 0-ULP)",
+      "cadence": "Scales across bench nodes \u00b7 C99/C++17/Rust/WASM/Python/JS parity (< 1e-12 & 0-ULP)",
       "highlight": true,
       "non_commercial": false,
       "seats_locked": null,
@@ -524,7 +524,7 @@
       "price": "Open Edition",
       "access": "Available Online & on GitHub",
       "availability": "OPEN & AVAILABLE",
-      "cadence": "1 unified site testbed · Native ABI bindings, tomography harness & SHA-384 receipts",
+      "cadence": "1 unified site testbed \u00b7 Native ABI bindings, tomography harness & SHA-384 receipts",
       "highlight": false,
       "non_commercial": false,
       "seats_locked": 1,
@@ -639,7 +639,7 @@
     "route": "unified-architecture/index.html",
     "front_doors": 3,
     "consolidated_routes": 21,
-    "active_public_routes": 32,
+    "active_public_routes": 33,
     "embodiments": 5,
     "domains": 5,
     "hardware_systems": 6,
@@ -1140,7 +1140,7 @@
       "lead": "sage",
       "support": "gemma",
       "verifier": "mono",
-      "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 32 static routes."
+      "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 33 static routes."
     },
     {
       "id": "dual-model-consensus-bridge",
@@ -1256,6 +1256,42 @@
   },
   "releases": [
     {
+      "id": "rel-downloads-center-and-33-routes",
+      "date": "2026-12-07",
+      "category": "Downloads Center & 33-Route Site",
+      "title": "Downloads Center (/downloads/): Offline HTML Tools, Collected Poems (Books I-XV), 12 Papers & All 30 GitHub Source Archives",
+      "source_commit": "3b0d1cd4aea45b5c65f63007f4acfe076c76564c",
+      "verified_tests": "33/33 strict-CSP HTML routes + 29/29 Node suites + 0 White Bronco prose violations",
+      "summary": "Adds a dedicated Downloads page (/downloads/) providing one-click local downloads for standalone offline HTML5 applications (Word Uniqueness Calculator, SafeConvert, Line Cadence & Meter Analyzer), Collected Poems (Books I-XV, 1,017 poems in Offline HTML, Markdown, plain text, and JSON), all 12 technical papers with BibTeX citations, main.tar.gz source archives for all 30 public GitHub repositories, 9 slide decks, and SHA-384 site checksums.",
+      "links": [
+        {
+          "label": "Open Downloads Center",
+          "href": "./downloads/index.html"
+        },
+        {
+          "label": "Browse All 1,009 Repositories and Tools",
+          "href": "./labs/index.html#complete-arsenal"
+        },
+        {
+          "label": "Open Word Uniqueness Calculator",
+          "href": "./word-uniqueness/index.html"
+        },
+        {
+          "label": "Read Collected Poems (1,017)",
+          "href": "./collected-poems/index.html"
+        }
+      ],
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
+    },
+    {
       "id": "rel-32-route-site-and-1008-tools",
       "date": "2026-12-07",
       "category": "32-Route Site & 1,008-Item Directory",
@@ -1354,7 +1390,7 @@
       "id": "rel-mineral-edition-design-system",
       "date": "2026-12-06",
       "category": "Design System & Web Architecture",
-      "title": "Mineral Edition Web Design System & Procedural Halftone Studio (Edition N° 14)",
+      "title": "Mineral Edition Web Design System & Procedural Halftone Studio (Edition N\u00b0 14)",
       "source_commit": "1013f415f8be3ae9de4dbd1a79fa3db070818051",
       "verified_tests": "All 21 routes + 4 palette modes + WCAG 2.1 AA/AAA",
       "summary": "Establishes the triadic 60/30/10 Mineral Teal (#2E6E86), Archival Bone (#ECE8DC), Machined Obsidian (#090B0E), and Daylight Vellum (#F4F1E8) palette alongside local system typography, 920-particle stipple bursts, and the 960x600 procedural halftone studio.",
@@ -1465,7 +1501,7 @@
     "enterprise_front_door": "index.html",
     "labs_directory_route": "labs/index.html",
     "atelier_hub_route": "atelier/index.html",
-    "active_html_routes": 32,
+    "active_html_routes": 33,
     "flagship_core_routes": 8,
     "labs_workbench_count": 20,
     "atelier_route_count": 7,
@@ -1738,12 +1774,12 @@
       "l5_agi_qualified": false
     },
     "repositories_and_tools_route": "labs/index.html#complete-arsenal",
-    "repositories_and_tools_count": 1008,
+    "repositories_and_tools_count": 1009,
     "public_github_repos_count": 30,
     "page_size": 36,
     "type_counts": {
       "Public GitHub Repo": 30,
-      "Interactive Studio": 32,
+      "Interactive Studio": 33,
       "Standalone System": 68,
       "Monorepo Component": 49,
       "Monograph & Deck": 56,
@@ -1757,7 +1793,7 @@
       "ai-epistemic": 210,
       "papers-studios": 128,
       "hardware-bio-optics": 85,
-      "os-kernels-cli": 60
+      "os-kernels-cli": 61
     }
   }
 }

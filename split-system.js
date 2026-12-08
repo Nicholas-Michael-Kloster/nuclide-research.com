@@ -1,8 +1,8 @@
 /* ==========================================================================
    nuclide-research.com/split-system.js
    Clean Masthead, Mobile Menu, Theme Sync & Cmd+K Command Palette
-   8 Calm Routes: Overview, Zoe AI, Ablation + GEM, Labs, Papers, Portfolio, Checksums, Atelier
-   Indexes All 32 Site Routes Across Flagship Platform (8), Engineering Labs (22) & Creative Atelier (7)
+   9 Calm Routes: Overview, Zoe AI, Ablation + GEM, Labs, Papers, Portfolio, Downloads, Checksums, Atelier
+   Indexes All 33 Site Routes Across Flagship Platform (9), Engineering Labs (22) & Creative Atelier (7)
    100% Vanilla JS | Strict CSP 'self' | Zero External CDNs | Cache: ?v=zoe64
    ========================================================================== */
 (function () {
@@ -27,9 +27,10 @@
     { slug: "home", label: "Overview", path: "index.html", desc: "Nuclide Research platform overview, 3-tab product proof stage & open editions" },
     { slug: "zoe", label: "Zoe AI", path: "zoe/index.html", desc: "Offline Zoe conversation room, Creative Director bench & Answer / Ask / Abstain firewall" },
     { slug: "ablation", label: "Ablation + GEM", path: "ablation/index.html", desc: "37+ ISA static & Z3 symbolic binary analysis workbench and 300-DPI GEM Spatial IR" },
-    { slug: "labs", label: "Labs", path: "labs/index.html", desc: "20 interactive browser tools plus all 1,008 repositories, modules, analyzers & verification suites" },
+    { slug: "labs", label: "Labs", path: "labs/index.html", desc: "20 interactive browser tools plus all 1,009 repositories, modules, analyzers & verification suites" },
     { slug: "papers", label: "Papers", path: "papers/index.html", desc: "12 open-access technical monographs by Nicholas Michael Kloster with BibTeX & live benches" },
     { slug: "portfolio", label: "Portfolio", path: "portfolio/index.html", desc: "Nicholas Michael Kloster engineering portfolio: 6 assigned CVEs, SafeConvert & hiring dossier" },
+    { slug: "downloads", label: "Downloads", path: "downloads/index.html", desc: "Download standalone offline HTML apps, Collected Poems (Books I-XV), 12 papers, 30 GitHub source archives & checksums" },
     { slug: "buy", label: "Checksums", path: "buy/index.html", desc: "Open platform editions, Setup Commands & SHA-384 Merkle integrity manifest" },
     { slug: "atelier", label: "Atelier", path: "atelier/index.html", isAtelier: true, desc: "The Nuclide Atelier: 5 interactive canvas exhibitions & 15 antique botanical woodcuts" }
   ];
@@ -38,15 +39,16 @@
     { slug: "home", label: "Overview", sub: "Platform overview, live 3-tab proof stage & open architecture brief", href: "index.html" },
     { slug: "zoe", label: "Zoe AI", sub: "Offline multi-turn research partner, Creative Director & Answer / Ask / Abstain gate", href: "zoe/index.html" },
     { slug: "ablation", label: "Ablation + GEM", sub: "37+ ISA static & symbolic binary analysis, CellGemma & 300-DPI Spatial IR", href: "ablation/index.html" },
-    { slug: "labs", label: "Engineering Labs (20 + 1,008)", sub: "20 interactive browser tools plus all 1,008 repositories, modules, papers & analyzers", href: "labs/index.html" },
+    { slug: "labs", label: "Engineering Labs (20 + 1,009)", sub: "20 interactive browser tools plus all 1,009 repositories, modules, papers & analyzers", href: "labs/index.html" },
     { slug: "papers", label: "Research Papers (12)", sub: "12 open-access technical monographs by Nicholas Michael Kloster with BibTeX & live benches", href: "papers/index.html" },
     { slug: "portfolio", label: "Founder Portfolio & CVEs", sub: "Nicholas Michael Kloster: 6 assigned CVEs, CISA ICS advisory, SafeConvert & hiring dossier", href: "portfolio/index.html" },
+    { slug: "downloads", label: "Downloads", sub: "Download offline HTML apps, Collected Poems (Books I-XV), 12 papers & all 30 GitHub source archives", href: "downloads/index.html" },
     { slug: "values", label: "Trust & Constitution", sub: "No Deception pledge, 4-gate Epistemic Firewall & 7 constitutional invariants", href: "values/index.html" },
     { slug: "buy", label: "Editions & Checksums", sub: "Open platform editions, environment manifest generator & SHA-384 Merkle checksums", href: "buy/index.html" },
     { slug: "atelier", label: "The Nuclide Atelier", sub: "5 full-screen interactive art exhibitions & 15 antique botanical woodcuts", href: "atelier/index.html" }
   ];
 
-  /* Group 1: Flagship Routes (8 Core Product & Research Pages) */
+  /* Group 1: Flagship Routes (9 Core Product & Research Pages) */
   var FLAGSHIP_ITEMS = [
     {
       slug: "home",
@@ -78,11 +80,11 @@
     {
       slug: "labs",
       routeKey: "labs/index.html",
-      title: "Engineering Labs (20 Tools & All 1,008 Repositories and Tools)",
-      sub: "Launch 20 interactive browser tools and search all 1,008 repositories, GEM 3.0 modules, Ablation analyzers & suites",
-      badge: "20 + 1,008",
+      title: "Engineering Labs (20 Tools & All 1,009 Repositories and Tools)",
+      sub: "Launch 20 interactive browser tools and search all 1,009 repositories, GEM 3.0 modules, Ablation analyzers & suites",
+      badge: "20 + 1,009",
       href: "labs/index.html",
-      keywords: "labs engineering directory 20 workbenches 1008 repositories tools studios kernels benchmarks index"
+      keywords: "labs engineering directory 20 workbenches 1009 repositories tools studios kernels benchmarks index"
     },
     {
       slug: "papers",
@@ -101,6 +103,15 @@
       badge: "PORTFOLIO \u00B7 6 CVES",
       href: "portfolio/index.html",
       keywords: "portfolio nicholas michael kloster founder cve cisa ics safeconvert hiring dossier cv resume ssg security binary verification"
+    },
+    {
+      slug: "downloads",
+      routeKey: "downloads/index.html",
+      title: "Downloads Center",
+      sub: "Download standalone offline HTML apps, Collected Poems (Books I-XV, 1,017 poems), 12 technical papers, all 30 GitHub source archives & SHA-384 checksums",
+      badge: "DOWNLOADS",
+      href: "downloads/index.html",
+      keywords: "downloads offline html apps word uniqueness safeconvert collected poems books i xv 1017 poems 12 papers bibtex 30 github tar.gz archives checksums"
     },
     {
       slug: "values",
@@ -189,16 +200,16 @@
     }
   ];
 
-  /* Group 3: Engineering Labs (Verified Studios, Calculators, All 1,008 Items & Sub-Benches) */
+  /* Group 3: Engineering Labs (Verified Studios, Calculators, All 1,009 Items & Sub-Benches) */
   var LABS_ITEMS = [
     {
       slug: "complete-arsenal",
       routeKey: "labs/index.html#complete-arsenal",
-      title: "All 1,008 Repositories and Tools",
-      sub: "Search and filter 30 public GitHub repos, 32 studios, 68 systems, 49 components, 56 papers, 220 GEM modules & 432 analyzers",
-      badge: "1,008 ITEMS",
+      title: "All 1,009 Repositories and Tools",
+      sub: "Search and filter 30 public GitHub repos, 33 studios, 68 systems, 49 components, 56 papers, 220 GEM modules & 432 analyzers",
+      badge: "1,009 ITEMS",
       href: "labs/index.html#complete-arsenal",
-      keywords: "all 1008 repositories and tools 30 public github repos gem modules ablation analyzers verification suites"
+      keywords: "all 1009 repositories and tools 30 public github repos gem modules ablation analyzers verification suites"
     },
     {
       slug: "word-uniqueness",
@@ -381,13 +392,13 @@
       keywords: "zoe swellmark creative director 10 design laws critique density dial linter"
     },
     {
-      slug: "downloads",
+      slug: "integrity-checksums",
       routeKey: "buy/index.html#downloads",
       title: "SHA-384 Merkle & Integrity Checksums",
       sub: "Live SHA-256/SHA-384 verification manifest and offline SHA256SUMS.site audit instructions",
       badge: "SHA-384 MERKLE",
       href: "buy/index.html#downloads",
-      keywords: "downloads checksums sha256 sha384 merkle integrity manifest reseal"
+      keywords: "checksums sha256 sha384 merkle integrity manifest reseal"
     }
   ];
 
@@ -456,11 +467,18 @@
       keywords: "dual-model consensus bridge sha-384 orchid lens embed readiness 71/71 26/26"
     },
     {
-      title: "All 1,008 Repositories and Tools",
-      sub: "Search and filter all 1,008 Nuclide repositories, browser studios, systems, papers, CLI utilities, GEM 3.0 modules, and Ablation analyzers (36 per page)",
-      badge: "1,008 ITEMS",
+      title: "All 1,009 Repositories and Tools",
+      sub: "Search and filter all 1,009 Nuclide repositories, browser studios, systems, papers, CLI utilities, GEM 3.0 modules, and Ablation analyzers (36 per page)",
+      badge: "1,009 ITEMS",
       href: "labs/index.html#complete-arsenal",
-      keywords: "all 1008 repositories and tools 30 public github repos gem 3.0 modules ablation analyzers verification suites"
+      keywords: "all 1009 repositories and tools 30 public github repos gem 3.0 modules ablation analyzers verification suites"
+    },
+    {
+      title: "Downloads: Offline Apps, Collected Poems, 12 Papers & 30 GitHub Repositories",
+      sub: "One-click downloads for standalone offline HTML tools, Collected Poems (Books I-XV, 1,017 poems), 12 papers + BibTeX, all 30 GitHub .tar.gz archives, and SHA-384 checksums",
+      badge: "DOWNLOADS",
+      href: "downloads/index.html",
+      keywords: "downloads offline html word uniqueness safeconvert collected poems 1017 poems 12 papers bibtex 30 github tar.gz clone script checksums"
     },
     {
       title: "Word Uniqueness Calculator",
@@ -533,7 +551,7 @@
     if (path.indexOf("/ablation-v3/") !== -1) {
       return { navSlug: "ablation", pageSlug: "ablation-v3" };
     }
-    var directSlugs = ["zoe", "ablation", "labs", "papers", "portfolio", "values", "buy"];
+    var directSlugs = ["zoe", "ablation", "labs", "papers", "portfolio", "downloads", "values", "buy"];
     for (var i = 0; i < directSlugs.length; i += 1) {
       if (path.indexOf("/" + directSlugs[i] + "/") !== -1) {
         return { navSlug: directSlugs[i], pageSlug: directSlugs[i] };
@@ -761,7 +779,7 @@
     }
     brandWrap.appendChild(homeLink);
 
-    /* 2. Center Desktop Navigation (8 Calm Routes) */
+    /* 2. Center Desktop Navigation (9 Calm Routes) */
     var desktopNav = makeEl("div", "ns-desktop-nav");
     DESKTOP_NAV_ITEMS.forEach(function (item) {
       var a = makeEl("a", item.isAtelier ? "ns-link ns-link-atelier" : "ns-link");
@@ -789,7 +807,7 @@
     mapBtn.id = "nsOpenMapBtn";
     mapBtn.setAttribute("aria-expanded", "false");
     mapBtn.setAttribute("aria-controls", "nuclideSplitDrawer");
-    mapBtn.setAttribute("aria-label", "Search all 32 routes (Command+K)");
+    mapBtn.setAttribute("aria-label", "Search all 33 routes (Command+K)");
     mapBtn.appendChild(makeEl("span", "", "Search"));
     var kbdHint = makeEl("kbd", "ns-kbd-hint", "\u2318K");
     kbdHint.setAttribute("aria-hidden", "true");
@@ -834,7 +852,7 @@
     inner.appendChild(actionsWrap);
     navBar.appendChild(inner);
 
-    /* 4. Mobile Slide-Down Sheet (9 Calm Routes + 2 Quiet Utilities) */
+    /* 4. Mobile Slide-Down Sheet (10 Calm Routes + 2 Quiet Utilities) */
     var mobilePanel = makeEl("div", "ns-mobile-panel");
     mobilePanel.id = "nsMobileMenuPanel";
     mobilePanel.hidden = true;
@@ -857,7 +875,7 @@
     mobilePanel.appendChild(mobileList);
 
     var mobileUtils = makeEl("div", "ns-mobile-utils");
-    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "Search \u00B7 32 Routes");
+    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "Search \u00B7 33 Routes");
     mobileDirBtn.type = "button";
     mobileDirBtn.addEventListener("click", function () {
       closeMobileMenu();
@@ -879,7 +897,7 @@
     mobilePanel.appendChild(mobileUtils);
     navBar.appendChild(mobilePanel);
 
-    /* 5. Cmd+K Command Palette & 32-Route Directory (#nuclideSplitDrawer) */
+    /* 5. Cmd+K Command Palette & 33-Route Directory (#nuclideSplitDrawer) */
     var backdrop = makeEl("div", "ns-drawer-backdrop");
     backdrop.id = "nuclideSplitDrawer";
     backdrop.hidden = true;
@@ -892,9 +910,9 @@
     var topRow = makeEl("div", "ns-drawer-top");
     var titleRow = makeEl("div", "ns-drawer-title-row");
     var titleGroup = makeEl("div", "ns-drawer-title-group");
-    var dTitle = makeEl("h2", "ns-drawer-title", "Command Palette \u00B7 All 32 Site Routes");
+    var dTitle = makeEl("h2", "ns-drawer-title", "Command Palette \u00B7 All 33 Site Routes");
     dTitle.id = "nsDrawerTitle";
-    var countBadge = makeEl("span", "ns-drawer-count", "32 of 32 routes");
+    var countBadge = makeEl("span", "ns-drawer-count", "33 of 33 routes");
     countBadge.id = "nsDrawerCount";
     countBadge.setAttribute("aria-live", "polite");
     countBadge.setAttribute("aria-atomic", "true");
@@ -908,8 +926,8 @@
     var searchIn = makeEl("input", "ns-drawer-search");
     searchIn.type = "search";
     searchIn.id = "nsDrawerSearch";
-    searchIn.placeholder = "Jump to Zoe AI, Ablation + GEM, 1,008 Tools, Papers, Portfolio, Word Uniqueness, Poems, or Atelier...";
-    searchIn.setAttribute("aria-label", "Search all 32 Nuclide Research routes");
+    searchIn.placeholder = "Jump to Zoe AI, Ablation + GEM, Downloads, 1,009 Tools, Papers, Portfolio, Poems, or Atelier...";
+    searchIn.setAttribute("aria-label", "Search all 33 Nuclide Research routes");
 
     var clearBtn = makeEl("button", "ns-drawer-clear", "Clear");
     clearBtn.type = "button";
@@ -928,8 +946,8 @@
     pillsWrap.setAttribute("role", "group");
     pillsWrap.setAttribute("aria-label", "Filter routes by category");
     var CATEGORY_PILLS = [
-      { key: "all", label: "All (32)" },
-      { key: "flagship", label: "Flagship (8)" },
+      { key: "all", label: "All (33)" },
+      { key: "flagship", label: "Flagship (9)" },
       { key: "labs", label: "Engineering Labs (22)" },
       { key: "atelier", label: "Atelier (7)" }
     ];
@@ -963,7 +981,7 @@
     topRow.appendChild(ctrlWrap);
     topRow.appendChild(pillsWrap);
 
-    var emptyNotice = makeEl("p", "ns-drawer-empty", "No matching routes found. Clear the filter or select All (32) to browse all 32 routes.");
+    var emptyNotice = makeEl("p", "ns-drawer-empty", "No matching routes found. Clear the filter or select All (33) to browse all 33 routes.");
     emptyNotice.hidden = true;
     emptyNotice.setAttribute("role", "status");
     emptyNotice.setAttribute("aria-live", "polite");
@@ -977,8 +995,8 @@
 
     var secFlagship = makeEl("div", "ns-area-group ns-area-flagship");
     secFlagship.appendChild(makeEl("p", "ns-col-kicker", "01 \u00B7 Flagship Platform"));
-    secFlagship.appendChild(makeEl("h3", "ns-col-heading", "Flagship Platform (8)"));
-    secFlagship.appendChild(makeEl("p", "ns-col-lead", "Nuclide Research overview, Zoe AI, Ablation + GEM, 20 browser tools, 12 technical papers, founder portfolio, Zero-Trust governance, and SHA-384 checksums."));
+    secFlagship.appendChild(makeEl("h3", "ns-col-heading", "Flagship Platform (9)"));
+    secFlagship.appendChild(makeEl("p", "ns-col-lead", "Nuclide Research overview, Zoe AI, Ablation + GEM, 20 browser tools, 12 technical papers, founder portfolio, Downloads center, Zero-Trust governance, and SHA-384 checksums."));
     var listFlagship = makeEl("div", "ns-card-list");
     secFlagship.appendChild(listFlagship);
 
@@ -995,8 +1013,8 @@
     var colR = makeEl("div", "ns-col");
     var secLabs = makeEl("div", "ns-area-group ns-area-labs");
     secLabs.appendChild(makeEl("p", "ns-col-kicker", "02 \u00B7 Verified Studios & Benches"));
-    secLabs.appendChild(makeEl("h3", "ns-col-heading", "Engineering Labs (20 Tools & 1,008 Items)"));
-    secLabs.appendChild(makeEl("p", "ns-col-lead", "All 20 verified browser workbenches, the Word Uniqueness Calculator, and all 1,008 repositories, GEM 3.0 modules, and Ablation analyzers."));
+    secLabs.appendChild(makeEl("h3", "ns-col-heading", "Engineering Labs (20 Tools & 1,009 Items)"));
+    secLabs.appendChild(makeEl("p", "ns-col-lead", "All 20 verified browser workbenches, the Word Uniqueness Calculator, and all 1,009 repositories, GEM 3.0 modules, and Ablation analyzers."));
     var listLabs = makeEl("div", "ns-card-list ns-card-list-scroll");
     secLabs.appendChild(listLabs);
     colR.appendChild(secLabs);
@@ -1029,6 +1047,7 @@
         /^labs\/index\.html$/.test(clean) ||
         /^papers\/index\.html/.test(clean) ||
         /^portfolio\/index\.html/.test(clean) ||
+        /^downloads\/index\.html/.test(clean) ||
         /^values\/index\.html/.test(clean) ||
         /^buy\/index\.html$/.test(clean)
       ) {
@@ -1125,7 +1144,7 @@
       emptyNotice.hidden = renderedCards.length > 0;
 
       if (!q && activeCategory === "all") {
-        countBadge.textContent = "32 of 32 routes";
+        countBadge.textContent = "33 of 33 routes";
       } else {
         countBadge.textContent = renderedCards.length === 1 ? "1 match" : (renderedCards.length + " matches");
       }

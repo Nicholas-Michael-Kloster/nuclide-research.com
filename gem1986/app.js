@@ -1220,6 +1220,7 @@
     document.getElementById("vec10P8Array").textContent = "[" + ev.p8.join(", ") + "]";
 
     const tbody = document.getElementById("vec10KernelTableBody");
+    const colLabels = ["Step", "Bar", "Passing Count", "Coverage", "Tier Band"];
     const rows = ev.grid21.map(function (row) {
       const tr = document.createElement("tr");
       const cells = [
@@ -1229,8 +1230,9 @@
         row.fraction.toFixed(4),
         row.tierLabel
       ];
-      cells.forEach(function (txt) {
+      cells.forEach(function (txt, cIdx) {
         const td = document.createElement("td");
+        td.setAttribute("data-label", colLabels[cIdx]);
         td.textContent = txt;
         tr.appendChild(td);
       });

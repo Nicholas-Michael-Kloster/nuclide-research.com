@@ -47,19 +47,6 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <main id="main-content" class="wu-main" tabindex="-1">
-    <div class="zs-licensing-band" role="region" aria-label="Execution scope and checksums">
-      <div class="zs-licensing-inner">
-        <span class="zs-licensing-badge">Offline Browser Tool</span>
-        <p class="zs-licensing-copy">
-          Runs locally in your browser with zero network calls. CLI package (<code>bin/word-uniqueness</code>) and SHA-384 file digests are listed on Checksums.
-        </p>
-        <div class="zs-licensing-actions">
-          <a class="zs-btn-secondary" href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums &rarr;</a>
-          <a class="zs-btn-secondary" href="../collected-poems/index.html">Collected Poems (1,017) &rarr;</a>
-        </div>
-      </div>
-    </div>
-
     <header class="wu-hero" aria-labelledby="wuHeroHeading">
       <div class="wu-kicker-row">
         <span class="wu-pill">WORD UNIQUENESS CALCULATOR</span>
@@ -76,6 +63,7 @@
           <button type="button" id="wuModeDetailed" class="wu-mode-btn" data-wu-mode="detailed" aria-pressed="true">Detailed</button>
           <button type="button" id="wuModeMetrics" class="wu-mode-btn" data-wu-mode="metrics" aria-pressed="false">Metrics</button>
         </div>
+        <a class="wu-link-btn" href="../downloads/index.html#offline-apps">Download Offline HTML &rarr;</a>
         <a class="wu-link-btn" href="../collected-poems/index.html">Browse All 1,017 Poems (Books I-XV) &rarr;</a>
         <a class="wu-link-btn" href="../poetic-resonance/index.html">Line Cadence & Meter Analyzer &rarr;</a>
       </div>
@@ -97,7 +85,7 @@
           <textarea id="wuInput" class="wu-textarea" rows="10" placeholder="Type or paste a poem, paragraph, song verse, or unedited first draft..."></textarea>
 
           <div class="wu-toolbar">
-            <button type="button" id="wuPromptBtn" class="zs-btn-primary wu-btn">Load Writing Prompt</button>
+            <button type="button" id="wuPromptBtn" class="zs-btn zs-btn-primary wu-btn">Load Writing Prompt</button>
             <button type="button" id="wuTimerBtn" class="wu-btn" aria-pressed="false">60s No-Backspace Timer</button>
             <button type="button" id="wuCopyJsonBtn" class="wu-btn">Copy JSON Report</button>
             <span id="wuTimerStatus" class="wu-muted" role="status" aria-live="polite">Ready for live scoring.</span>
@@ -119,7 +107,7 @@
 
         <div class="wu-card">
           <div class="wu-score-header">
-            <svg class="wu-radar-svg" viewBox="0 0 132 132" role="img" aria-label="Four-axis uniqueness radar plot">
+            <svg class="wu-radar-svg" viewBox="0 0 132 132" shape-rendering="geometricPrecision" role="img" aria-label="Four-axis uniqueness radar plot">
               <circle class="wu-radar-bg" cx="66" cy="66" r="56"></circle>
               <circle class="wu-radar-ring" cx="66" cy="66" r="38"></circle>
               <circle class="wu-radar-ring" cx="66" cy="66" r="20"></circle>
@@ -129,7 +117,7 @@
               <circle class="wu-radar-center" cx="66" cy="66" r="4"></circle>
             </svg>
             <div class="wu-score-copy">
-              <span id="wuGateBadge" class="wu-gate-badge">CONFIDENT_SAMPLE</span>
+              <span id="wuGateBadge" class="wu-gate-badge">Confident Sample</span>
               <div class="wu-score-row">
                 <span id="wuScoreOut" class="wu-score-num">0</span>
                 <span class="wu-score-denom">/ 100</span>
@@ -142,19 +130,19 @@
           <div class="wu-axes">
             <div class="wu-axis-row">
               <div class="wu-axis-top"><span>Vocabulary Breadth (30%)</span><strong id="wuBreadthVal">0 / 100</strong></div>
-              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect id="wuBreadthRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
+              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" shape-rendering="geometricPrecision" aria-hidden="true"><rect id="wuBreadthRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
             </div>
             <div class="wu-axis-row">
               <div class="wu-axis-top"><span>Surprise Balance (30%)</span><strong id="wuSurpriseVal">0 / 100</strong></div>
-              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect id="wuSurpriseRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
+              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" shape-rendering="geometricPrecision" aria-hidden="true"><rect id="wuSurpriseRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
             </div>
             <div class="wu-axis-row">
               <div class="wu-axis-top"><span>Half-to-Half Progression (20%)</span><strong id="wuArcVal">0 / 100</strong></div>
-              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect id="wuArcRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
+              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" shape-rendering="geometricPrecision" aria-hidden="true"><rect id="wuArcRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
             </div>
             <div class="wu-axis-row">
               <div class="wu-axis-top"><span>Line Cadence &amp; Sound (20%)</span><strong id="wuVoiceVal">0 / 100</strong></div>
-              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect id="wuVoiceRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
+              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" shape-rendering="geometricPrecision" aria-hidden="true"><rect id="wuVoiceRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
             </div>
           </div>
 
@@ -196,7 +184,7 @@
         </div>
       </div>
       <div class="wu-toolbar">
-        <button type="button" id="wuCompareBtn" class="zs-btn-primary wu-btn">Compare Draft A vs Draft B</button>
+        <button type="button" id="wuCompareBtn" class="zs-btn zs-btn-primary wu-btn">Compare Draft A vs Draft B</button>
         <span id="wuCompareSummary" class="wu-compare-out" role="status" aria-live="polite">Click Compare to compute A/B deltas.</span>
       </div>
     </section>
@@ -231,13 +219,27 @@
         </article>
       </div>
     </section>
+
+    <section class="zs-licensing-band" aria-label="Execution scope and checksums">
+      <div class="zs-licensing-inner">
+        <span class="zs-licensing-badge">Offline Browser Tool</span>
+        <p class="zs-licensing-copy">
+          Runs locally in your browser with zero network calls. CLI package (<code>bin/word-uniqueness</code>) and SHA-384 file digests are listed on Checksums.
+        </p>
+        <div class="zs-licensing-actions">
+          <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../downloads/index.html#offline-apps">Download Offline HTML &rarr;</a>
+          <a class="zs-btn-secondary" href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums &rarr;</a>
+          <a class="zs-btn-secondary" href="../collected-poems/index.html">Collected Poems (1,017) &rarr;</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="zs-invariants-bar wu-footer" aria-label="Constitutional invariants">
     <p class="wu-muted">
       Nuclide Research &middot; Local CLI: <code>bin/word-uniqueness</code> (<code>score</code>, <code>compare</code>, <code>prompt</code>, <code>prove</code>, <code>serve</code>) &middot;
-      <code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot;
-      <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code>
+      <code>advisory_only=True</code> &middot; <code class="code-hash">clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot;
+      <code class="code-hash">wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code>
     </p>
   </footer>
 </body>

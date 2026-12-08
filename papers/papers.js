@@ -282,7 +282,15 @@
     ].join("\n");
   }
 
+  if (typeof window !== "undefined") {
+    window.NUCLIDE_PAPERS_DATA = PAPERS;
+    window.NUCLIDE_FORMAT_BIBTEX = buildBibtex;
+  }
+
   function initPapersBench() {
+    if (!document.getElementById("ppCatalogList") && !document.getElementById("ppReaderTitle")) {
+      return;
+    }
     var searchIn = document.getElementById("ppSearchInput");
     var clearBtn = document.getElementById("ppClearBtn");
     var emptyResetBtn = document.getElementById("ppEmptyResetBtn");
