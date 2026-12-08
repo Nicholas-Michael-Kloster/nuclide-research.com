@@ -1,4 +1,4 @@
-// Pre-computed verified telemetry snapshots (Commercial IP Lock).
+// Pre-computed verified telemetry snapshots (Read-Only Browser Scope).
 // Computational biomechanics and assistive-robotics research instrumentation only.
 window.ZOE_GAM1_BUNDLE = {
   "schema_version": "1.0.0",

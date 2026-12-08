@@ -1,6 +1,7 @@
 /* Zoe Swellmark Universal Autonomy Kernel - Studio Stylesheet
  * Dual Themes: Nocturnal Obsidian (default) & Daylight Vellum
- * Scoped cleanly under body.uk-body / .uk-shell | Zero padding reset on body
+ * Signature B Double-Ruled Archival Folio Framing in Vellum + Signature C Dual-Instrument Bridge
+ * Scoped cleanly under body.uk-body / .uk-shell | Zero padding reset on body | Strict 'self' CSP
  */
 
 html[data-theme="dark"] body.uk-body:not([data-theme="vellum"]),
@@ -8,31 +9,37 @@ body.uk-body,
 html body.uk-body[data-theme="nocturnal"] {
   --bg: #090B0E;
   --surface: #12171E;
-  --surface-alt: #181F28;
+  --surface-alt: #171E27;
   --border: #2A3544;
+  --border-strong: #39485C;
   --text: #ECE8DC;
   --text-muted: #C5C0B2;
   --accent: #72C7E3;
+  --accent-ochre: #F0BC5E;
   --accent-good: #34D399;
   --accent-warn: #FBBF24;
   --accent-vg: #9BD9EE;
   --btn-primary-bg: #1B5266;
   --btn-primary-fg: #FFFFFF;
-  --btn-primary-border: #2E6E86;
+  --btn-primary-border: #3A829D;
   --btn-secondary-bg: #181F28;
   --btn-secondary-fg: #ECE8DC;
-  --btn-secondary-border: #334154;
-  --btn-warn-bg: #92400E;
+  --btn-secondary-border: #364559;
+  --btn-warn-bg: #853A0D;
   --btn-warn-fg: #FEF3C7;
   --btn-warn-border: #D97706;
-  --input-bg: #0D1116;
+  --input-bg: #0B0F14;
   --input-fg: #ECE8DC;
-  --input-border: #334154;
-  --code-bg: #050709;
-  --code-fg: #ECE8DC;
-  --track-bg: #222B37;
+  --input-border: #39485C;
+  --code-bg: #05070A;
+  --code-fg: #F2EFE4;
+  --code-accent: #8BD5EE;
+  --code-border: #2B3748;
+  --table-head-bg: #0D1218;
+  --table-row-alt: #0A0E13;
+  --track-bg: #232D3A;
   --info-bg: #102630;
-  --info-fg: #E3EFF3;
+  --info-fg: #E5F2F6;
   --good-bg: #064E3B;
   --good-fg: #ECFDF5;
   --warn-bg: #78350F;
@@ -41,8 +48,8 @@ html body.uk-body[data-theme="nocturnal"] {
   --err-fg: #FEE2E2;
   --idle-bg: #181F28;
   --idle-fg: #ECE8DC;
-  --c64-bg: #1B175C;
-  --c64-fg: #C7D2FE;
+  --c64-bg: #17134F;
+  --c64-fg: #DDE5FF;
   --c64-border: #6366F1;
 }
 
@@ -51,41 +58,48 @@ html[data-theme="vellum"] body.uk-body,
 html body.uk-body[data-theme="vellum"] {
   --bg: #F4F1E8;
   --surface: #FAF8F2;
-  --surface-alt: #EFECE1;
-  --border: #BFB9AA;
-  --text: #0D1014;
-  --text-muted: #2B3138;
-  --accent: #15485A;
-  --accent-good: #047857;
-  --accent-warn: #92400E;
-  --accent-vg: #1B5266;
-  --btn-primary-bg: #15485A;
+  --surface-alt: #F0ECE1;
+  --border: #B8B1A0;
+  --border-strong: #948C7B;
+  --text: #0B0E12;
+  --text-muted: #272D34;
+  --accent: #124354;
+  --accent-ochre: #78350F;
+  --accent-good: #065F46;
+  --accent-warn: #78350F;
+  --accent-vg: #15485A;
+  --btn-primary-bg: #124354;
   --btn-primary-fg: #FFFFFF;
-  --btn-primary-border: #0F3847;
-  --btn-secondary-bg: #EAE5D7;
-  --btn-secondary-fg: #0D1014;
-  --btn-secondary-border: #8E8879;
-  --btn-warn-bg: #92400E;
+  --btn-primary-border: #0C2F3C;
+  --btn-secondary-bg: #ECE7D9;
+  --btn-secondary-fg: #0B0E12;
+  --btn-secondary-border: #857E6F;
+  --btn-warn-bg: #853A0D;
   --btn-warn-fg: #FFFFFF;
-  --btn-warn-border: #78350F;
+  --btn-warn-border: #692D09;
   --input-bg: #FFFFFF;
-  --input-fg: #0D1014;
-  --input-border: #8E8879;
-  --code-bg: #EAE5D7;
-  --code-fg: #0D1014;
-  --track-bg: #D8D2C2;
-  --info-bg: #DFEEF3;
-  --info-fg: #0F3847;
-  --good-bg: #D1FAE5;
-  --good-fg: #064E3B;
-  --warn-bg: #FEF3C7;
-  --warn-fg: #78350F;
-  --err-bg: #FEE2E2;
-  --err-fg: #7F1D1D;
+  --input-fg: #0B0E12;
+  --input-border: #7F7869;
+  /* Daylight Vellum AAA Code Wells: #0B0E12 ink on #F3F0E6 cotton rag => 16.9:1 (>= 7:1 AAA) */
+  --code-bg: #F3F0E6;
+  --code-fg: #0B0E12;
+  --code-accent: #0F3B4A;
+  --code-border: #9E9786;
+  --table-head-bg: #E7E2D3;
+  --table-row-alt: #EFECE0;
+  --track-bg: #D5CEBE;
+  --info-bg: #DCECF2;
+  --info-fg: #0C313F;
+  --good-bg: #CCF5E1;
+  --good-fg: #053E2F;
+  --warn-bg: #FDE8B2;
+  --warn-fg: #5F290A;
+  --err-bg: #FADADA;
+  --err-fg: #6E1616;
   --idle-bg: #EAE5D7;
-  --idle-fg: #0D1014;
-  --c64-bg: #1B175C;
-  --c64-fg: #E0E7FF;
+  --idle-fg: #0B0E12;
+  --c64-bg: #181454;
+  --c64-fg: #E6ECFF;
   --c64-border: #3730A3;
 }
 
@@ -112,14 +126,14 @@ body.uk-body.ns-split-ready {
 .uk-shell {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 18px 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   min-width: 0;
 }
 
-/* Commercial IP Lock Banner (Site Design System Tokens) */
+/* Offline Browser Demo Banner (Site Design System Tokens) */
 .uk-shell .zs-licensing-band {
   display: flex;
   flex-wrap: wrap;
@@ -128,9 +142,9 @@ body.uk-body.ns-split-ready {
   gap: 14px 20px;
   padding: 18px 22px;
   border-radius: 12px;
-  border: 1px solid var(--zs-rule-strong);
-  background: var(--zs-surface);
-  color: var(--zs-ink);
+  border: 1px solid var(--zs-rule-strong, var(--border-strong));
+  background: var(--zs-surface, var(--surface));
+  color: var(--zs-ink, var(--text));
 }
 
 .uk-shell .zs-licensing-copy-wrap {
@@ -145,7 +159,7 @@ body.uk-body.ns-split-ready {
   max-width: 64ch;
   font-size: 0.94rem;
   line-height: 1.6;
-  color: var(--zs-ink-soft);
+  color: var(--zs-ink-soft, var(--text-muted));
 }
 
 .uk-shell .zs-licensing-actions {
@@ -155,20 +169,40 @@ body.uk-body.ns-split-ready {
   gap: 10px;
 }
 
+.uk-shell .zs-licensing-actions .zs-btn {
+  min-height: 44px;
+  transition: transform 140ms ease;
+}
+
+/* Specimen Cards & Signature B Double-Ruled Archival Folio Framing in Daylight Vellum */
 .uk-shell .card {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 16px;
+  padding: 18px;
   min-width: 0;
-  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.34)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
+  box-shadow: var(--zs-shadow-card, 0 14px 34px rgba(0, 0, 0, 0.32)), var(--zs-specular, inset 0 1px 0 rgba(255, 255, 255, 0.05));
+}
+
+html[data-theme="light"] body.uk-body .uk-shell .card,
+html[data-theme="vellum"] body.uk-body .uk-shell .card,
+html body.uk-body[data-theme="vellum"] .uk-shell .card,
+html[data-theme="light"] body.uk-body .uk-shell .zs-licensing-band,
+html[data-theme="vellum"] body.uk-body .uk-shell .zs-licensing-band,
+html body.uk-body[data-theme="vellum"] .uk-shell .zs-licensing-band {
+  background-color: #FAF8F2;
+  border: 1px solid #968E7C;
+  box-shadow:
+    inset 0 0 0 3px #FAF8F2,
+    inset 0 0 0 4px #CFC8B7,
+    0 8px 22px rgba(24, 20, 14, 0.06);
 }
 
 .uk-shell .subpanel {
   background-color: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 12px;
+  padding: 12px 14px;
   min-width: 0;
 }
 
@@ -183,30 +217,35 @@ body.uk-body.ns-split-ready {
   font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
   font-weight: 600;
   letter-spacing: -0.02em;
-  font-size: 1.6rem;
-  line-height: 1.2;
+  font-size: clamp(1.42rem, 2.2vw, 1.78rem);
+  line-height: 1.18;
   color: var(--text);
 }
 
 .uk-shell h2 {
-  font-size: 1.2rem;
-  line-height: 1.3;
+  font-family: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
   color: var(--text);
 }
 
 .uk-shell h3 {
   font-size: 1.02rem;
+  font-weight: 650;
   line-height: 1.35;
   color: var(--text);
 }
 
 .uk-shell .eyebrow {
-  font-size: 0.85rem;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--accent);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 4px;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
 }
 
 .uk-shell .subtitle,
@@ -214,14 +253,32 @@ body.uk-body.ns-split-ready {
 .uk-shell .muted-note {
   font-size: 0.9rem;
   color: var(--text-muted);
-  max-width: 64ch;
-  line-height: 1.6;
+  max-width: 65ch;
+  line-height: 1.58;
 }
 
+/* Signature C Topographic Contour Field & Dual-Instrument Header Bridge */
 .uk-shell .top-header {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  background-image:
+    repeating-radial-gradient(
+      ellipse 74% 135% at 90% 12%,
+      transparent 0 24px,
+      rgba(114, 199, 227, 0.05) 24px 25px
+    );
+}
+
+html[data-theme="light"] body.uk-body .uk-shell .top-header,
+html[data-theme="vellum"] body.uk-body .uk-shell .top-header,
+html body.uk-body[data-theme="vellum"] .uk-shell .top-header {
+  background-image:
+    repeating-radial-gradient(
+      ellipse 74% 135% at 90% 12%,
+      transparent 0 24px,
+      rgba(18, 67, 84, 0.05) 24px 25px
+    );
 }
 
 .uk-shell .header-main {
@@ -229,7 +286,32 @@ body.uk-body.ns-split-ready {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 12px 16px;
+}
+
+.uk-shell .brand-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.uk-shell .brand-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: var(--info-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .uk-shell .brand-block {
@@ -237,6 +319,89 @@ body.uk-body.ns-split-ready {
   flex-direction: column;
   gap: 4px;
   min-width: 0;
+}
+
+.uk-shell .instrument-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.uk-shell .bridge-harmony {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  min-width: 0;
+}
+
+.uk-shell .bridge-pole {
+  font-weight: 650;
+}
+
+.uk-shell .bridge-pole-human {
+  color: var(--accent-ochre);
+}
+
+.uk-shell .bridge-pole-geom {
+  color: var(--accent);
+}
+
+.uk-shell .bridge-sep {
+  color: var(--text-muted);
+}
+
+.uk-shell .bridge-lens {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.uk-shell .bridge-cycle {
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.uk-shell .uk-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.uk-shell .proof-chip {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-border);
+  color: var(--code-fg);
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.uk-shell .proof-chip strong {
+  color: var(--code-accent);
+  font-weight: 700;
 }
 
 .uk-shell .constitutional-banner {
@@ -248,32 +413,41 @@ body.uk-body.ns-split-ready {
   background-color: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .uk-shell .main-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
+  min-width: 0;
+}
+
+.uk-shell .devices-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   min-width: 0;
 }
 
 .uk-shell .panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .uk-shell .panel-header,
 .uk-shell .section-title-row,
 .uk-shell .device-header,
-.uk-shell .validator-header-row {
+.uk-shell .validator-header-row,
+.uk-shell .lockstep-header-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 10px 14px;
 }
 
 .uk-shell .controls-grid {
@@ -326,7 +500,7 @@ body.uk-body.ns-split-ready {
   border: 1px solid var(--input-border);
   background-color: var(--input-bg);
   color: var(--input-fg);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.3;
 }
 
@@ -349,7 +523,7 @@ body.uk-body.ns-split-ready {
 .uk-shell .mono-input {
   font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-variant-numeric: tabular-nums;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 .uk-shell .file-input-hidden {
@@ -365,15 +539,17 @@ body.uk-body.ns-split-ready {
   padding: 10px 16px;
   border-radius: 8px;
   border: 1px solid transparent;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   text-align: center;
   line-height: 1.2;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .uk-shell .btn:focus-visible,
-.uk-shell .control-input:focus-visible {
+.uk-shell .control-input:focus-visible,
+.uk-shell .table-scroll-well:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
@@ -396,11 +572,18 @@ body.uk-body.ns-split-ready {
   border-color: var(--btn-warn-border);
 }
 
+.uk-shell .glove-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .uk-shell .btn-glove {
-  min-height: 52px;
-  min-width: 110px;
-  flex: 1 1 130px;
-  font-size: 0.98rem;
+  min-height: 50px;
+  min-width: 44px;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.94rem;
 }
 
 .uk-shell .badge,
@@ -410,7 +593,8 @@ body.uk-body.ns-split-ready {
   justify-content: center;
   padding: 6px 12px;
   border-radius: 14px;
-  font-size: 0.82rem;
+  border: 1px solid transparent;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: normal;
@@ -423,6 +607,7 @@ body.uk-body.ns-split-ready {
 .uk-shell .badge-accent {
   background-color: var(--info-bg);
   color: var(--info-fg);
+  border-color: var(--border);
 }
 
 .uk-shell .badge-good,
@@ -446,12 +631,15 @@ body.uk-body.ns-split-ready {
 .uk-shell .status-idle {
   background-color: var(--idle-bg);
   color: var(--idle-fg);
+  border-color: var(--border);
 }
 
+/* Synchronized 4-Device Live View: 2x2 on Desktop (1440px) AND Tablet (768x1024); 1x4 on Mobile (375x812) */
 .uk-shell .devices-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
 .uk-shell .device-card {
@@ -465,12 +653,12 @@ body.uk-body.ns-split-ready {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 14px 16px;
 }
 
 .uk-shell .donut-wrap {
-  width: 120px;
-  height: 120px;
+  width: 116px;
+  height: 116px;
   flex-shrink: 0;
 }
 
@@ -507,7 +695,7 @@ body.uk-body.ns-split-ready {
 }
 
 .uk-shell .ios-gauges {
-  flex: 1 1 200px;
+  flex: 1 1 180px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -556,24 +744,37 @@ body.uk-body.ns-split-ready {
 
 .uk-shell .kv-k {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 
 .uk-shell .kv-v {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .uk-shell .mono-line {
   font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-variant-numeric: tabular-nums;
-  font-size: 0.82rem;
-  color: var(--text);
-  word-break: break-all;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--code-fg);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.uk-shell .code-inline-well {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--code-border);
+  background-color: var(--code-bg);
+  color: var(--code-fg);
 }
 
 .uk-shell .am1-status-wrap {
@@ -587,7 +788,8 @@ body.uk-body.ns-split-ready {
   height: 14px;
   border-radius: 50%;
   display: inline-block;
-  border: 2px solid var(--border);
+  border: 2px solid var(--border-strong);
+  flex-shrink: 0;
 }
 
 .uk-shell .dot-good {
@@ -606,6 +808,7 @@ body.uk-body.ns-split-ready {
 
 .uk-shell .phase-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
@@ -621,29 +824,24 @@ body.uk-body.ns-split-ready {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 8px;
+  padding: 8px 6px;
   text-align: center;
+  min-width: 0;
 }
 
 .uk-shell .counter-num {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   font-variant-numeric: tabular-nums;
   color: var(--text);
-}
-
-.uk-shell .glove-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
 }
 
 .uk-shell .trend-legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   margin-bottom: 8px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
 }
 
 .uk-shell .legend-item {
@@ -670,7 +868,7 @@ body.uk-body.ns-split-ready {
 
 .uk-shell .trend-svg {
   width: 100%;
-  height: 130px;
+  height: 136px;
   display: block;
 }
 
@@ -679,9 +877,11 @@ body.uk-body.ns-split-ready {
   stroke-width: 1;
 }
 
-.uk-shell .trend-axis-label {
+.uk-shell .trend-axis-label,
+.uk-shell .trend-tick-label {
   fill: var(--text-muted);
-  font-size: 10px;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-size: 9.5px;
 }
 
 .uk-shell .trend-line-k {
@@ -710,27 +910,119 @@ body.uk-body.ns-split-ready {
   background-color: var(--c64-bg);
   color: var(--c64-fg);
   font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
-  font-size: 0.78rem;
-  line-height: 1.25;
+  font-size: 0.77rem;
+  line-height: 1.28;
+  max-width: 100%;
   overflow-x: auto;
   white-space: pre;
+  flex: 1 1 auto;
 }
 
 .uk-shell .code-box {
   margin: 8px 0 0 0;
-  padding: 10px;
+  padding: 10px 12px;
   border-radius: 6px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--code-border);
   background-color: var(--code-bg);
   color: var(--code-fg);
   font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
   font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
-  line-height: 1.4;
+  line-height: 1.46;
   max-height: 220px;
+  max-width: 100%;
   overflow: auto;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+/* 6-Runtime IEEE-754 Binary64 Hex Lockstep Parity Matrix */
+.uk-shell .lockstep-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.uk-shell .table-scroll-well {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  border: 1px solid var(--code-border);
+  background-color: var(--code-bg);
+}
+
+.uk-shell .lockstep-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+  line-height: 1.42;
+  color: var(--code-fg);
+}
+
+.uk-shell .lockstep-table th,
+.uk-shell .lockstep-table td {
+  padding: 9px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--code-border);
+  vertical-align: middle;
+}
+
+.uk-shell .lockstep-table thead th {
+  background-color: var(--table-head-bg);
+  color: var(--code-fg);
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.uk-shell .lockstep-table tbody tr:nth-child(even) {
+  background-color: var(--table-row-alt);
+}
+
+.uk-shell .lockstep-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.uk-shell .runtime-name-cell {
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-weight: 700;
+  color: var(--code-accent);
+  white-space: nowrap;
+}
+
+.uk-shell .runtime-abi-cell {
+  color: var(--code-fg);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.uk-shell .hex-cell {
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--code-fg);
+  white-space: nowrap;
+}
+
+.uk-shell .ulp-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: var(--good-bg);
+  color: var(--good-fg);
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .uk-shell .parity-badges {
@@ -764,6 +1056,7 @@ body.uk-body.ns-split-ready {
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
   color: var(--text);
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
@@ -776,6 +1069,7 @@ body.uk-body.ns-split-ready {
 
 .uk-shell .quick-log-btn {
   flex: 1 1 110px;
+  min-height: 46px;
   font-size: 0.85rem;
   padding: 8px 10px;
 }
@@ -792,12 +1086,60 @@ body.uk-body.ns-split-ready {
 
 .uk-shell .footer-flags {
   font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text);
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
+/* Tablet Breakpoint (768x1024 -> 1024x768): preserve 2x2 Synchronized 4-Device Grid */
 @media (max-width: 960px) {
+  .uk-shell {
+    padding: 14px 16px 20px;
+  }
+
+  .uk-shell .uk-proof-strip,
+  .uk-shell .metrics-grid,
+  .uk-shell .counters-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .uk-shell .metrics-grid > *:last-child:nth-child(odd),
+  .uk-shell .counters-row > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .uk-shell .parity-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uk-shell .device-card {
+    padding: 14px;
+  }
+
+  .uk-shell .donut-wrap {
+    width: 104px;
+    height: 104px;
+  }
+
+  .uk-shell .c64-crt {
+    font-size: 0.69rem;
+    padding: 10px;
+  }
+}
+
+/* Mobile Breakpoint (375x812 & 390x844): crisp 1x4 Device Stack with zero overflow */
+@media (max-width: 699px) {
+  .uk-shell {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .uk-shell .card {
+    padding: 14px;
+  }
+
+  .uk-shell .uk-proof-strip,
   .uk-shell .controls-grid,
   .uk-shell .devices-grid,
   .uk-shell .parity-grid {
@@ -811,15 +1153,27 @@ body.uk-body.ns-split-ready {
   .uk-shell .metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 520px) {
-  .uk-shell {
+  .uk-shell .c64-crt {
+    font-size: 0.68rem;
     padding: 10px;
   }
+}
 
+@media (max-width: 440px) {
   .uk-shell .metrics-grid,
   .uk-shell .kv-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uk-shell .brand-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uk-shell .btn {
+    transition: none;
   }
 }

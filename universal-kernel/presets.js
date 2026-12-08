@@ -1,5 +1,5 @@
 /* Zoe Swellmark Universal Autonomy Kernel - Pre-Computed Verified Lockstep Snapshots
- * Creative Intelligence | Commercial IP Lock Edition
+ * Creative Intelligence | Offline Browser Demo
  * Self-contained inline fixtures so file:// works identically to http:// with zero network calls.
  */
 (function (root, factory) {

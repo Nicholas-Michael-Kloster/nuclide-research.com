@@ -93,19 +93,31 @@ body[data-theme="vellum"] {
   --shadow: var(--zs-shadow-card);
 }
 
-/* Aura Variations */
+/* Aura Variations (guaranteed >= 6.29:1 WCAG AA/AAA white ink on --zs-accent across all 6 auras & both themes) */
+body[data-aura="aqua"],
 body[data-density][data-aura="aqua"] { --zs-accent: #1B5266; --zs-accent-text: #72C7E3; --accent-soft: rgba(46, 110, 134, 0.18); }
+body[data-aura="ruby"],
 body[data-density][data-aura="ruby"] { --zs-accent: #BE123C; --zs-accent-text: #FB7185; --accent-soft: rgba(225, 29, 72, 0.16); }
+body[data-aura="gold"],
 body[data-density][data-aura="gold"] { --zs-accent: #92400E; --zs-accent-text: #FBBF24; --accent-soft: rgba(251, 191, 36, 0.18); }
+body[data-aura="mint"],
 body[data-density][data-aura="mint"] { --zs-accent: #065F46; --zs-accent-text: #34D399; --accent-soft: rgba(52, 211, 153, 0.18); }
+body[data-aura="orchid"],
 body[data-density][data-aura="orchid"] { --zs-accent: #6B21A8; --zs-accent-text: #C084FC; --accent-soft: rgba(147, 51, 234, 0.18); }
+body[data-aura="rose"],
 body[data-density][data-aura="rose"] { --zs-accent: #BE123C; --zs-accent-text: #FDA4AF; --accent-soft: rgba(225, 29, 72, 0.18); }
 
+body[data-theme="vellum"][data-aura="aqua"],
 body[data-theme="vellum"][data-density][data-aura="aqua"] { --zs-accent: #15485A; --zs-accent-text: #154050; --accent-soft: rgba(21, 72, 90, 0.10); }
+body[data-theme="vellum"][data-aura="ruby"],
 body[data-theme="vellum"][data-density][data-aura="ruby"] { --zs-accent: #9F1239; --zs-accent-text: #881337; --accent-soft: rgba(159, 18, 57, 0.09); }
+body[data-theme="vellum"][data-aura="gold"],
 body[data-theme="vellum"][data-density][data-aura="gold"] { --zs-accent: #78350F; --zs-accent-text: #78350F; --accent-soft: rgba(120, 53, 15, 0.10); }
+body[data-theme="vellum"][data-aura="mint"],
 body[data-theme="vellum"][data-density][data-aura="mint"] { --zs-accent: #065F46; --zs-accent-text: #064E3B; --accent-soft: rgba(6, 95, 70, 0.10); }
+body[data-theme="vellum"][data-aura="orchid"],
 body[data-theme="vellum"][data-density][data-aura="orchid"] { --zs-accent: #6B21A8; --zs-accent-text: #581C87; --accent-soft: rgba(107, 33, 168, 0.10); }
+body[data-theme="vellum"][data-aura="rose"],
 body[data-theme="vellum"][data-density][data-aura="rose"] { --zs-accent: #9F1239; --zs-accent-text: #881337; --accent-soft: rgba(159, 18, 57, 0.09); }
 
 body[data-density="luxury"] { --pad: 22px; --gap: 18px; }
@@ -160,12 +172,14 @@ textarea::placeholder {
   opacity: 1;
 }
 
-:focus-visible {
+:focus-visible,
+.btn:focus-within {
   outline: 2px solid var(--zs-accent-text);
   outline-offset: 2px;
 }
 
-body[data-theme="vellum"] :focus-visible {
+body[data-theme="vellum"] :focus-visible,
+body[data-theme="vellum"] .btn:focus-within {
   outline-color: var(--zs-accent);
 }
 
@@ -474,7 +488,7 @@ body[data-theme="vellum"] .badge-warn {
   background: rgba(146, 64, 14, 0.10);
 }
 
-/* Main Workspace & Commercial IP-Lock Strip */
+/* Main Workspace & Offline Browser Demo Strip */
 .workspace {
   max-width: 1380px;
   margin: 0 auto;
@@ -598,6 +612,13 @@ body[data-theme="vellum"] .badge-warn {
   border-radius: 10px;
   padding: 12px 14px;
   min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.inset-box code,
+.panel .mono:not(.c64-screen) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .inset-box p,
@@ -669,7 +690,8 @@ body[data-theme="vellum"] .badge-warn {
 
 input[type="range"] {
   width: 100%;
-  min-height: 36px;
+  min-height: 44px;
+  cursor: pointer;
   accent-color: var(--accent);
 }
 
@@ -721,6 +743,8 @@ input[type="range"] {
 }
 
 .hex-seat { cursor: pointer; }
+.hex-seat:focus-visible { outline: 2px solid var(--zs-accent-text); outline-offset: 2px; }
+.hex-seat:focus-visible polygon { stroke-width: 3.2px; }
 
 .sister-card-title {
   font-weight: 800;
@@ -1097,8 +1121,16 @@ th {
   margin: 0;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1080px) {
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .honeycomb-grid,
+  .draughts-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .honeycomb-svg {
+    max-width: min(100%, 340px);
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 780px) {
@@ -1108,11 +1140,12 @@ th {
   .draughts-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .swatch-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .cockpit-tab {
+    white-space: normal;
   }
+  .swatch-grid,
   .seq-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

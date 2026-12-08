@@ -1,18 +1,44 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
-  <title>Zoe Swellmark GAM-1 Edge Autonomy Studio | NuClide Research</title>
-  <meta name="description" content="Zoe Swellmark GAM-1 Body-Wide &amp; Wheelchair Autonomy Studio: deterministic 5-domain simulation, S1-P3 sliding-window alert engine, and read-only APBF .PBIN structure inspector." />
-  <meta name="theme-color" content="#09090B" />
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png" />
-  <link rel="stylesheet" href="../styles.css?v=zoe63" />
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63" />
-  <link rel="stylesheet" href="../split-system.css?v=zoe63" />
-  <link rel="stylesheet" href="./styles.css?v=zoe63" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Nuclide Research">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#09090B">
+  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False; actuator_command_issued=False">
+  <title>Zoe Swellmark GAM-1 Edge Autonomy Studio | Nuclide Research</title>
+  <meta name="description" content="Zoe Swellmark GAM-1 Edge Autonomy Studio simulates five body-wide and wheelchair telemetry domains with an S1-P3 sliding-window alert engine, Green-Time Trajectory Mode, and a read-only APBF .PBIN structure inspector.">
+  <link rel="canonical" href="https://nuclide-research.com/edge-stack/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nuclide Research">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Zoe Swellmark GAM-1 Edge Autonomy Studio | Nuclide Research">
+  <meta property="og:description" content="Run deterministic 5-domain body-wide and wheelchair autonomy simulations with an S1-P3 sliding-window alert engine, Green-Time Trajectory Mode, and a read-only APBF .PBIN packet inspector.">
+  <meta property="og:url" content="https://nuclide-research.com/edge-stack/">
+  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1116">
+  <meta property="og:image:height" content="2000">
+  <meta property="og:image:alt" content="Zoe Swellmark GAM-1 Edge Autonomy Studio by Nuclide Research">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@nuclideresearch">
+  <meta name="twitter:url" content="https://nuclide-research.com/edge-stack/">
+  <meta name="twitter:title" content="Zoe Swellmark GAM-1 Edge Autonomy Studio | Nuclide Research">
+  <meta name="twitter:description" content="Run deterministic 5-domain body-wide and wheelchair autonomy simulations with an S1-P3 sliding-window alert engine, Green-Time Trajectory Mode, and a read-only APBF .PBIN packet inspector.">
+  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta name="twitter:image:alt" content="Zoe Swellmark GAM-1 Edge Autonomy Studio by Nuclide Research">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../styles.css?v=zoe64">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe64">
+  <link rel="stylesheet" href="../split-system.css?v=zoe64">
+  <link rel="stylesheet" href="./styles.css?v=zoe64">
 </head>
 <body class="zs-page-body es-body" data-theme="nocturnal" data-aura="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -39,7 +65,7 @@
           <div>
             <h1 class="brand-title">Zoe Swellmark Body-Wide &amp; Wheelchair Autonomy Studio</h1>
             <p class="brand-subtitle mono">
-              KneeExo_V5 &bull; AnkleExo_A1 &bull; ArmRobot_R1 &bull; wc_drive &bull; Coupled ADL | Proprietary Autonomy Scoring Engine
+              KneeExo_V5 &bull; AnkleExo_A1 &bull; ArmRobot_R1 &bull; wc_drive &bull; Coupled ADL | Offline Episode Scoring Engine
             </p>
           </div>
         </div>
@@ -52,24 +78,36 @@
         </div>
 
         <div class="header-controls">
-          <button id="btnThemeToggle" type="button" class="btn" aria-pressed="true">Light Daylight Vellum</button>
+          <button id="btnThemeToggle" type="button" class="btn" aria-pressed="true" aria-label="Toggle Daylight Vellum and Nocturnal Obsidian theme">Light Daylight Vellum</button>
           <button id="btnOpenModal" type="button" class="btn">Import Session JSON</button>
           <button id="btnCopyNote" type="button" class="btn">Copy Research Note</button>
           <button id="btnPreviewApbf" type="button" class="btn btn-accent">Inspect .P / APBF .PBIN &amp; JSON</button>
         </div>
       </div>
+      <div class="instrument-bridge" role="region" aria-label="Dual-Instrument Epistemic Workflow">
+        <div class="instrument-bridge-inner">
+          <div class="bridge-harmony">
+            <span class="bridge-pole bridge-pole-human">Human Insight &middot; Green-Time Advisory</span>
+            <span class="bridge-sep" aria-hidden="true">&harr;</span>
+            <span class="bridge-lens mono">Phase &amp; Safety Gate Lens</span>
+            <span class="bridge-sep" aria-hidden="true">&harr;</span>
+            <span class="bridge-pole bridge-pole-geom">Inspectable Geometry &middot; 5-Domain &amp; APBF .PBIN</span>
+          </div>
+          <div class="bridge-cycle mono">QUESTION &rarr; EXPLORE &rarr; VERIFY &rarr; Human Judgment</div>
+        </div>
+      </div>
     </header>
 
     <main class="studio-main" id="main-content" tabindex="-1">
-      <section class="zs-licensing-band" aria-label="Commercial Licensing">
+      <section class="zs-licensing-band" aria-label="Offline Browser Demo and Open Editions">
         <div class="zs-licensing-copy-wrap">
-          <span class="zs-kicker">Commercial Evaluation Sandbox</span>
+          <span class="zs-kicker">Offline Browser Demo</span>
           <p class="zs-licensing-copy">
-            Interactive Evaluation Sandbox - Production C++/C99/Rust SDKs, Hardware Integration Kits &amp; Site Licenses Available via Commercial Licensing
+            Offline Browser Demo - Runs locally in your browser with zero network calls. Open editions, public repositories, and SHA-384 checksums appear on the Editions &amp; Checksums page.
           </p>
         </div>
         <div class="zs-licensing-actions">
-          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
+          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums &rarr;</a>
           <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../autonomy-lab/index.html">Back to Autonomy Lab</a>
         </div>
       </section>
@@ -78,16 +116,16 @@
       <section class="card" aria-label="Studio Mode and Domain Navigation">
         <div class="toolbar-row">
           <div class="pill-group" role="tablist" aria-label="Active Modality Domain" id="domainTabGroup">
-            <button type="button" role="tab" aria-selected="false" data-domain="knee_gait" class="domain-tab">KneeExo_V5 (0)</button>
-            <button type="button" role="tab" aria-selected="false" data-domain="ankle_gait" class="domain-tab">AnkleExo_A1 (1)</button>
-            <button type="button" role="tab" aria-selected="true" data-domain="arm_reach" class="domain-tab is-active">ArmRobot_R1 (2)</button>
-            <button type="button" role="tab" aria-selected="false" data-domain="wc_drive" class="domain-tab">Wheelchair wc_drive (3)</button>
-            <button type="button" role="tab" aria-selected="false" data-domain="task_walk_carry_place" class="domain-tab">Coupled Walk+Carry (4)</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel_knee_gait" data-domain="knee_gait" class="domain-tab">KneeExo_V5 (0)</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel_ankle_gait" data-domain="ankle_gait" class="domain-tab">AnkleExo_A1 (1)</button>
+            <button type="button" role="tab" aria-selected="true" aria-controls="panel_arm_reach" data-domain="arm_reach" class="domain-tab is-active">ArmRobot_R1 (2)</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel_wc_drive" data-domain="wc_drive" class="domain-tab">Wheelchair wc_drive (3)</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel_task_walk_carry_place" data-domain="task_walk_carry_place" class="domain-tab">Coupled Walk+Carry (4)</button>
           </div>
 
           <div class="pill-group" role="group" aria-label="Studio View Mode">
-            <button id="btnModeWorkbench" type="button" class="mode-btn is-active" aria-pressed="true">Research Workbench</button>
-            <button id="btnModeGreenTime" type="button" class="mode-btn" aria-pressed="false">Green-Time Trajectory Mode</button>
+            <button id="btnModeWorkbench" type="button" class="mode-btn is-active" aria-pressed="true" aria-controls="workbenchView">Research Workbench</button>
+            <button id="btnModeGreenTime" type="button" class="mode-btn" aria-pressed="false" aria-controls="greenTimeView">Green-Time Trajectory Mode</button>
           </div>
         </div>
       </section>
@@ -493,8 +531,11 @@
                 <h2 class="card-title">2. Coupled Walk + Carry (p_type=4)</h2>
                 <p class="card-subtitle">Proprietary weakest-link coupling across lower and upper limbs</p>
               </div>
-              <span class="pill mono">Weakest-Link</span>
+              <span id="panelCoupledModePill" class="pill mono">Weakest-Link</span>
             </div>
+
+            <div id="coupledLimbGrid" class="coupled-limb-grid" aria-label="Coupled Walk and Carry Weakest-Link Limb Cards" role="group"></div>
+            <div id="coupledReadinessSummary" class="coupled-readiness-strip mono" aria-live="polite"></div>
 
             <div class="slider-field">
               <div class="slider-label-row">
@@ -576,7 +617,7 @@
               <span class="ring-metric-chip">Incomplete: <strong id="ringIncomplete">0</strong></span>
             </div>
 
-            <div class="rule-badges-grid mono" aria-label="S1-P3 Advisory Rule Engine Badges">
+            <div class="rule-badges-grid mono" aria-label="S1-P3 Advisory Rule Engine Badges" role="group">
               <div id="badgeS1" class="rule-badge"><span>S1 Acute Drop</span><span>OFF</span></div>
               <div id="badgeS2" class="rule-badge"><span>S2 Low Safety</span><span>OFF</span></div>
               <div id="badgeQ1" class="rule-badge"><span>Q1 Early Low</span><span>OFF</span></div>
@@ -592,7 +633,7 @@
         <!-- Right Visuals Column -->
         <div class="col-stack">
           <!-- Main Body-Wide Curve -->
-          <div class="card">
+          <div class="card card-specimen">
             <div class="card-header">
               <div>
                 <h2 class="card-title">Body-Wide Autonomy Curves &amp; Phase Lens Profile</h2>
@@ -642,7 +683,7 @@
           </div>
 
           <!-- Conjunctive Advancement Gate Panel -->
-          <div class="card" id="conjunctiveGateCard">
+          <div class="card card-specimen" id="conjunctiveGateCard">
             <div class="card-header">
               <div>
                 <h3 class="card-title">Conjunctive Advancement Gate (Pilot Protocol Criteria)</h3>
@@ -668,7 +709,7 @@
           </div>
 
           <!-- Summary Card Table & Advisory Notes -->
-          <div class="card">
+          <div class="card card-specimen">
             <div class="card-header">
               <h3 class="card-title">Combined 5-Domain Autonomy Card &amp; Advisory Summary</h3>
               <span id="wholeBodyBarycenterReadout" class="pill mono">Body Mean Mastery: 0.560</span>
@@ -693,18 +734,18 @@
 
             <div id="clinicalNotesBox" class="notes-box"></div>
             <p class="card-subtitle">
-              <a href="../buy/index.html?track=autonomy">Proprietary Mathematical Specifications, Calibration Kernels &amp; Production SDKs Available Under NDA / Commercial License &rarr;</a>
+              <a href="../buy/index.html?track=autonomy">Open Editions &amp; SHA-384 Checksums &rarr;</a>
             </p>
           </div>
         </div>
       </section>
 
       <!-- Green-Time Trajectory Mode -->
-      <section id="greenTimeView" class="card is-hidden" aria-label="Green-Time Trajectory Mode">
+      <section id="greenTimeView" class="card card-specimen is-hidden" aria-label="Green-Time Trajectory Mode">
         <div class="card-header">
           <div>
             <h2 class="card-title">Green-Time Trajectory Mode: &ldquo;More Green Over Time&rdquo;</h2>
-            <p class="card-subtitle">Plain-language trajectory dial, weekly stability summary, and operator advisory notes 1-3 (computational research only)</p>
+            <p class="card-subtitle">Plain-language trajectory dial, 5-modality readiness overview, weekly stability summary, and operator advisory notes 1-3 (computational research only)</p>
           </div>
           <span id="greenTimeBadge" class="pill level-green mono">GREEN TIME 0%</span>
         </div>
@@ -719,6 +760,10 @@
               <canvas id="canvasGreenDial" aria-label="More Green Over Time Dial"></canvas>
             </div>
             <div class="notes-box" id="rehabVitalSignSummary"></div>
+            <div class="gt-domain-section">
+              <div class="gt-domain-heading mono">5-Modality Green-Time Readiness (Select Modality)</div>
+              <div id="greenTimeDomainGrid" class="gt-domain-grid" role="group" aria-label="Select Modality for Green-Time Dial"></div>
+            </div>
           </div>
 
           <div class="card">
@@ -726,6 +771,7 @@
               <h3 class="card-title">Operator Advisory Notes (1-3)</h3>
               <span class="pill mono">Human-Factors Advisory</span>
             </div>
+            <div id="greenTimeGateStrip" class="gt-gate-strip" aria-label="Three-Check Phase Step-Up Status" role="group"></div>
             <div id="microScriptsContainer"></div>
           </div>
         </div>
@@ -733,16 +779,25 @@
     </main>
 
     <!-- Import Session JSON Modal -->
-    <div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
       <div class="modal-panel">
         <div class="card-header">
           <div>
             <h2 id="modalTitle" class="card-title">Import Session / Episode JSON</h2>
-            <p class="card-subtitle">Paste an ArmEpisode, WheelchairEpisode, or Autonomy Card JSON payload.</p>
+            <p class="card-subtitle">Load a sample schema or paste an ArmEpisode, WheelchairEpisode, 24-Cycle Session, or Autonomy Card JSON payload.</p>
           </div>
           <button type="button" id="btnCloseModal" class="btn">Close</button>
         </div>
-        <textarea id="textareaImportJson" class="modal-textarea mono" aria-label="Session JSON Input"></textarea>
+        <div class="btn-row" id="importSampleGroup" role="group" aria-label="Sample JSON Payloads">
+          <button type="button" class="btn" data-import-sample="arm">ArmEpisode Sample</button>
+          <button type="button" class="btn" data-import-sample="wc">Wheelchair Sample</button>
+          <button type="button" class="btn" data-import-sample="session">24-Cycle Session v1</button>
+          <button type="button" class="btn" data-import-sample="card">Autonomy Card v1</button>
+        </div>
+        <div class="modal-field-wrap">
+          <label class="modal-field-label mono" for="textareaImportJson">Session or Episode JSON Payload</label>
+          <textarea id="textareaImportJson" class="modal-textarea mono" aria-label="Session JSON Input"></textarea>
+        </div>
         <p id="modalError" class="modal-error is-hidden"></p>
         <div class="btn-row">
           <button type="button" id="btnApplyJson" class="btn btn-solid">Load into Studio</button>
@@ -750,22 +805,23 @@
       </div>
     </div>
 
-    <!-- Read-Only .P / APBF v1 .PBIN & JSON Inspection Modal (Commercial IP Lock) -->
-    <div id="apbfPreviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apbfModalTitle">
+    <!-- Read-Only .P / APBF v1 .PBIN & JSON Inspection Modal (Read-Only Browser Scope) -->
+    <div id="apbfPreviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="apbfModalTitle">
       <div class="modal-panel modal-panel-wide">
         <div class="card-header">
           <div>
             <h2 id="apbfModalTitle" class="card-title">In-Browser Read-Only Inspection: .P / APBF v1 .PBIN &amp; JSON</h2>
-            <p class="card-subtitle">Commercial IP Lock sandbox: inspect .P text layout, APBF v1 14-byte header + float32 hex dump, and Autonomy Card JSON without file downloads.</p>
+            <p class="card-subtitle">Read-only browser preview: inspect .P text layout, APBF v1 14-byte header + float32 hex dump, and Autonomy Card JSON without file downloads.</p>
           </div>
           <button type="button" id="btnCloseApbfModal" class="btn">Close</button>
         </div>
         <div class="pill-group" role="tablist" aria-label="Inspection Format Tabs" id="apbfTabGroup">
-          <button type="button" role="tab" aria-selected="true" data-apbf-tab="p" class="apbf-tab is-active">.P Text Format</button>
-          <button type="button" role="tab" aria-selected="false" data-apbf-tab="pbin" class="apbf-tab">APBF v1 .PBIN Hex</button>
-          <button type="button" role="tab" aria-selected="false" data-apbf-tab="json" class="apbf-tab">Autonomy Card JSON</button>
+          <button type="button" role="tab" aria-selected="true" aria-controls="apbfPreviewPre" data-apbf-tab="p" class="apbf-tab is-active">.P Text Format</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="apbfPreviewPre" data-apbf-tab="pbin" class="apbf-tab">APBF v1 .PBIN Hex</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="apbfPreviewPre" data-apbf-tab="json" class="apbf-tab">Autonomy Card JSON</button>
         </div>
         <div id="apbfMetaBar" class="ring-metrics-row mono"></div>
+        <div id="apbfHeaderBreakdown" class="apbf-header-grid mono" aria-label="APBF v1 14-Byte Header Breakdown" role="group"></div>
         <pre id="apbfPreviewPre" class="modal-pre mono" tabindex="0" aria-label="Read-only format inspection output"></pre>
       </div>
     </div>
@@ -773,23 +829,23 @@
     <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
   </div>
 
-  <footer class="zs-footer" aria-label="NuClide Research footer">
+  <footer class="zs-footer" aria-label="Nuclide Research footer">
     <div class="zs-shell">
       <div class="zs-footer-grid">
         <div>
-          <h3>NuClide Research</h3>
+          <h3>Nuclide Research</h3>
           <ul>
             <li><a href="../index.html">Home (Zoe | Ablation)</a></li>
             <li><a href="../zoe/index.html">Zoe Conversation Room</a></li>
-            <li><a href="../slides/index.html">Research Slides Digest</a></li>
+            <li><a href="../slides/index.html">9 Slide Decks</a></li>
             <li><a href="../autonomy-lab/index.html">Autonomy Lab &amp; Tomography</a></li>
           </ul>
         </div>
         <div>
-          <h3>Platforms &amp; Licensing</h3>
+          <h3>Tools &amp; Checksums</h3>
           <ul>
             <li><a href="../ablation/index.html">Ablation v3.0 + GEM Workbench</a></li>
-            <li><a href="../buy/index.html?track=autonomy">Buy &amp; Pricing Configurator</a></li>
+            <li><a href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums</a></li>
             <li><a href="../values/index.html">Values &amp; Constitution</a></li>
             <li><a href="#liveSimulatorCard">Edge S1-P3 Ring Buffer</a></li>
           </ul>
@@ -804,7 +860,7 @@
         </div>
       </div>
 
-      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants">
+      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants" role="group">
         <span class="zs-inv-pill">advisory_only=True</span>
         <span class="zs-inv-pill">clinical_action_authorized=False</span>
         <span class="zs-inv-pill">cure_claim=False</span>
@@ -815,15 +871,15 @@
       </div>
 
       <p class="zs-colophon">
-        NuClide Research &middot; Zoe Swellmark GAM-1 Edge Autonomy Studio &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Non-clinical computational research instrumentation only; actuator_command_issued=False.
+        Nuclide Research &middot; Zoe Swellmark GAM-1 Edge Autonomy Studio &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Non-clinical computational research instrumentation only; actuator_command_issued=False.
       </p>
     </div>
   </footer>
 
-  <script src="../chrome.js?v=zoe63" defer></script>
-  <script src="../split-system.js?v=zoe63" defer></script>
-  <script src="./engine.js?v=zoe63" defer></script>
-  <script src="./presets.js?v=zoe63" defer></script>
-  <script src="./app.js?v=zoe63" defer></script>
+  <script src="../chrome.js?v=zoe64" defer></script>
+  <script src="../split-system.js?v=zoe64" defer></script>
+  <script src="./engine.js?v=zoe64" defer></script>
+  <script src="./presets.js?v=zoe64" defer></script>
+  <script src="./app.js?v=zoe64" defer></script>
 </body>
 </html>

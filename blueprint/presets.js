@@ -82,7 +82,7 @@
       roleLabel: "Participant-Facing Introduction",
       headline: "Plain-language movement notes built around your comfort and agency",
       body:
-        "Hi, I am Zoe, a software instrument that helps turn movement sensor readings into plain-language session notes for you and your therapist. I can report what the sensors observed during your steps or reaches, while only you know how the effort, comfort, and fatigue actually felt. Together, you and your clinician decide what felt right and what to try next.",
+        "Hi, I am Zoe, a software instrument that turns movement sensor readings into plain-language session notes for you and your therapist. I report what the sensors observed during your steps or reaches, while only you know how the effort, comfort, and fatigue felt. Together, you and your clinician decide what felt right and what to try next.",
       boundary: "Zoe never guesses how your body feels and never changes your device settings automatically."
     },
     therapist: {
@@ -98,7 +98,7 @@
       roleLabel: "Engineer / Clinical-Tech Introduction",
       headline: "Deterministic 3-layer edge-to-retro pipeline with zero cloud dependencies",
       body:
-        "Zoe implements a deterministic three-layer pipeline: Zoe Box segments CAN/serial/BLE streams into offline static cartridge schemas (.P, .PBIN, .LOG, SUMMARY.txt, .P8, and JSON); Zoe Kernel runs bit-exact scoring from iPhone to Commodore 64 (full calibration kernels available under Commercial License); and Zoe Studio / Zoe 64 renders linter-checked reflections. All telemetry channels fail safely with explicit partial-data notices and zero cloud dependencies.",
+        "Zoe runs a deterministic three-layer pipeline: Zoe Box segments CAN/serial/BLE streams into offline static cartridge schemas (.P, .PBIN, .LOG, SUMMARY.txt, .P8, and JSON); Zoe Kernel runs bit-exact scoring from iPhone to Commodore 64 (read-only browser preview; open editions and SHA-384 checksums on /buy/); and Zoe Studio / Zoe 64 renders linter-checked reflections. All telemetry channels fail safely with explicit partial-data notices and zero cloud dependencies.",
       boundary: "Strict CSP self-only execution, integer half-up parity, and offline cartridge persistence."
     }
   });

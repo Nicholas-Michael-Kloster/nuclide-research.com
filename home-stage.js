@@ -130,15 +130,21 @@
         });
         btn.addEventListener("keydown", function (ev) {
           var key = ev && ev.key ? ev.key : "";
+          var hasMod = Boolean(ev && (ev.altKey || ev.ctrlKey || ev.metaKey));
           var nextIdx = -1;
-          if (key === "ArrowRight") {
+          if (key === "ArrowRight" || key === "ArrowDown") {
             nextIdx = (idx + 1) % tabs.length;
-          } else if (key === "ArrowLeft") {
+          } else if (key === "ArrowLeft" || key === "ArrowUp") {
             nextIdx = (idx - 1 + tabs.length) % tabs.length;
           } else if (key === "Home") {
             nextIdx = 0;
           } else if (key === "End") {
             nextIdx = tabs.length - 1;
+          } else if (!hasMod && (key === "1" || key === "2" || key === "3")) {
+            var numIdx = parseInt(key, 10) - 1;
+            if (numIdx >= 0 && numIdx < tabs.length) {
+              nextIdx = numIdx;
+            }
           }
           if (nextIdx >= 0) {
             if (typeof ev.preventDefault === "function") ev.preventDefault();
@@ -152,7 +158,9 @@
       var h = (typeof window !== "undefined" && window.location && window.location.hash)
         ? window.location.hash
         : "";
-      if (h === "#decisionDemo") {
+      if (h === "#stagePaneBinary") {
+        activateStageTab("binary", false);
+      } else if (h === "#decisionDemo") {
         activateStageTab("zoe", false);
       } else if (h === "#stagePaneAutonomy") {
         activateStageTab("autonomy", false);
@@ -292,15 +300,21 @@
       (function (btn, idx) {
         btn.addEventListener("keydown", function (ev) {
           var key = ev && ev.key ? ev.key : "";
+          var hasMod = Boolean(ev && (ev.altKey || ev.ctrlKey || ev.metaKey));
           var nextIdx = -1;
-          if (key === "ArrowRight") {
+          if (key === "ArrowRight" || key === "ArrowDown") {
             nextIdx = (idx + 1) % buttons.length;
-          } else if (key === "ArrowLeft") {
+          } else if (key === "ArrowLeft" || key === "ArrowUp") {
             nextIdx = (idx - 1 + buttons.length) % buttons.length;
           } else if (key === "Home") {
             nextIdx = 0;
           } else if (key === "End") {
             nextIdx = buttons.length - 1;
+          } else if (!hasMod && key.length === 1 && key >= "1" && key <= "9") {
+            var numIdx = parseInt(key, 10) - 1;
+            if (numIdx >= 0 && numIdx < buttons.length) {
+              nextIdx = numIdx;
+            }
           }
           if (nextIdx >= 0) {
             if (typeof ev.preventDefault === "function") ev.preventDefault();
@@ -345,11 +359,13 @@
         var tOn = targetBtns[i].getAttribute("data-bin-target") === activeTarget;
         targetBtns[i].classList.toggle("is-active", tOn);
         targetBtns[i].setAttribute("aria-selected", tOn ? "true" : "false");
+        targetBtns[i].setAttribute("tabindex", tOn ? "0" : "-1");
       }
       for (var j = 0; j < stepBtns.length; j += 1) {
         var sOn = stepBtns[j].getAttribute("data-gem-step") === activeStep;
         stepBtns[j].classList.toggle("is-active", sOn);
         stepBtns[j].setAttribute("aria-selected", sOn ? "true" : "false");
+        stepBtns[j].setAttribute("tabindex", sOn ? "0" : "-1");
       }
 
       clearNode(svg);
@@ -667,6 +683,7 @@
         var on = btns[i].getAttribute("data-decision") === spec.key;
         btns[i].classList.toggle("is-active", on);
         btns[i].setAttribute("aria-selected", on ? "true" : "false");
+        btns[i].setAttribute("tabindex", on ? "0" : "-1");
       }
 
       if (kickerEl) kickerEl.textContent = spec.kicker;
@@ -730,7 +747,7 @@
         x: 18, y: 44,
         fill: "#C5C0B2",
         "font-family": "monospace",
-        "font-size": 8.3,
+        "font-size": 8.8,
         "font-weight": "700"
       }, "EVIDENCE CHANNEL"));
       svg.appendChild(svgEl("text", {
@@ -738,7 +755,7 @@
         "text-anchor": "end",
         fill: "#C5C0B2",
         "font-family": "monospace",
-        "font-size": 8.3,
+        "font-size": 8.8,
         "font-weight": "700"
       }, "SCORE"));
 
@@ -753,7 +770,7 @@
         "text-anchor": "middle",
         fill: "#72C7E3",
         "font-family": "monospace",
-        "font-size": 8.6,
+        "font-size": 8.9,
         "font-weight": "700"
       }, "GATE · 60%"));
 
@@ -780,7 +797,7 @@
           "text-anchor": "middle",
           fill: isGateTick ? "#72C7E3" : "#C5C0B2",
           "font-family": "monospace",
-          "font-size": 8.5,
+          "font-size": 8.8,
           "font-weight": isGateTick ? "700" : "600"
         }, pctTick + "%"));
       }
@@ -827,7 +844,7 @@
           x: 18, y: by + 12.5,
           fill: labelColor,
           "font-family": "monospace",
-          "font-size": 9.1,
+          "font-size": 9.4,
           "font-weight": (b.clears || b.role === "measurement") ? "700" : "600"
         }, b.label));
 
@@ -1003,8 +1020,7 @@
       (function (rtSpec, rIdx) {
         var tr = el("tr", "stage-matrix-row");
         tr.setAttribute("data-runtime", rtSpec.key);
-        tr.setAttribute("tabindex", "0");
-        tr.setAttribute("aria-selected", rtSpec.key === activeRuntime ? "true" : "false");
+        tr.setAttribute("tabindex", rtSpec.key === activeRuntime ? "0" : "-1");
 
         var nameTd = el("td", "stage-runtime-cell", rtSpec.label);
         var hexTd = el("td", "");
@@ -1028,22 +1044,31 @@
         });
         tr.addEventListener("keydown", function (ev) {
           var key = ev && ev.key ? ev.key : "";
+          var hasMod = Boolean(ev && (ev.altKey || ev.ctrlKey || ev.metaKey));
+          var targetRow = null;
           if (key === "Enter" || key === " ") {
             if (typeof ev.preventDefault === "function") ev.preventDefault();
             activeRuntime = rtSpec.key;
             syncMatrixState();
           } else if (key === "ArrowDown" || key === "ArrowRight") {
-            if (typeof ev.preventDefault === "function") ev.preventDefault();
-            var nextRow = rowRefs[(rIdx + 1) % rowRefs.length];
-            activeRuntime = nextRow.key;
-            syncMatrixState();
-            if (typeof nextRow.tr.focus === "function") nextRow.tr.focus();
+            targetRow = rowRefs[(rIdx + 1) % rowRefs.length];
           } else if (key === "ArrowUp" || key === "ArrowLeft") {
+            targetRow = rowRefs[(rIdx - 1 + rowRefs.length) % rowRefs.length];
+          } else if (key === "Home") {
+            targetRow = rowRefs[0];
+          } else if (key === "End") {
+            targetRow = rowRefs[rowRefs.length - 1];
+          } else if (!hasMod && key.length === 1 && key >= "1" && key <= "6") {
+            var rowNumIdx = parseInt(key, 10) - 1;
+            if (rowNumIdx >= 0 && rowNumIdx < rowRefs.length) {
+              targetRow = rowRefs[rowNumIdx];
+            }
+          }
+          if (targetRow) {
             if (typeof ev.preventDefault === "function") ev.preventDefault();
-            var prevRow = rowRefs[(rIdx - 1 + rowRefs.length) % rowRefs.length];
-            activeRuntime = prevRow.key;
+            activeRuntime = targetRow.key;
             syncMatrixState();
-            if (typeof prevRow.tr.focus === "function") prevRow.tr.focus();
+            if (typeof targetRow.tr.focus === "function") targetRow.tr.focus();
           }
         });
 
@@ -1060,12 +1085,14 @@
         var vOn = vecBtns[i].getAttribute("data-kernel-vec") === activeVec;
         vecBtns[i].classList.toggle("is-active", vOn);
         vecBtns[i].setAttribute("aria-selected", vOn ? "true" : "false");
+        vecBtns[i].setAttribute("tabindex", vOn ? "0" : "-1");
       }
 
       for (var j = 0; j < runtimeBtns.length; j += 1) {
         var rOn = runtimeBtns[j].getAttribute("data-runtime") === rtSpec.key;
         runtimeBtns[j].classList.toggle("is-active", rOn);
         runtimeBtns[j].setAttribute("aria-selected", rOn ? "true" : "false");
+        runtimeBtns[j].setAttribute("tabindex", rOn ? "0" : "-1");
       }
 
       for (var k = 0; k < rowRefs.length; k += 1) {
@@ -1073,7 +1100,7 @@
         var rowActive = item.key === rtSpec.key;
         item.codeNode.textContent = vSpec.word;
         item.tr.classList.toggle("is-active", rowActive);
-        item.tr.setAttribute("aria-selected", rowActive ? "true" : "false");
+        item.tr.setAttribute("tabindex", rowActive ? "0" : "-1");
       }
 
       if (inspectorRuntimeEl) {
@@ -1280,15 +1307,21 @@
         });
         btn.addEventListener("keydown", function (ev) {
           var key = ev && ev.key ? ev.key : "";
+          var hasMod = Boolean(ev && (ev.altKey || ev.ctrlKey || ev.metaKey));
           var nextIdx = -1;
-          if (key === "ArrowRight") {
+          if (key === "ArrowRight" || key === "ArrowDown") {
             nextIdx = (idx + 1) % btns.length;
-          } else if (key === "ArrowLeft") {
+          } else if (key === "ArrowLeft" || key === "ArrowUp") {
             nextIdx = (idx - 1 + btns.length) % btns.length;
           } else if (key === "Home") {
             nextIdx = 0;
           } else if (key === "End") {
             nextIdx = btns.length - 1;
+          } else if (!hasMod && key.length === 1 && key >= "1" && key <= "4") {
+            var numIdx = parseInt(key, 10) - 1;
+            if (numIdx >= 0 && numIdx < btns.length) {
+              nextIdx = numIdx;
+            }
           }
           if (nextIdx >= 0) {
             if (typeof ev.preventDefault === "function") ev.preventDefault();
@@ -1296,6 +1329,17 @@
           }
         });
       })(btns[i], i);
+    }
+
+    for (var p = 0; p < stageNodes.length; p += 1) {
+      (function (stNode) {
+        stNode.addEventListener("click", function () {
+          var stKey = stNode.getAttribute("data-fw-stage");
+          if (stKey) {
+            selectGate(stKey, false);
+          }
+        });
+      })(stageNodes[p]);
     }
 
     selectGate("measure", false);
@@ -1306,42 +1350,60 @@
      ======================================================================== */
   var TRACK_CATALOG = {
     bundle: {
-      code: "TRACK-00 · COMBINED SOVEREIGN SUITE",
-      label: "Combined Platform (Zoe AI + Ablation v3.0 + GEM)",
-      pricing: "Ablation ($2,499 - $39,999/yr) + Zoe AI ($1,999 - $19,999/yr with 15% bundle credit)",
-      tierSummary: "Zoe Atelier ($1,999/yr), Partner Pro ($4,999/yr), or 5-Seat Lab ($19,999/yr) paired with Ablation Home ($2,499/yr) through Ultimate ($39,999/yr); 15% Zoe bundle credit applied",
+      code: "TRACK-00 · COMBINED WORKSTATION SUITE",
+      label: "Combined Stack (Zoe AI + Ablation v3.0 + GEM)",
+      availability: "Open Edition · Available Online & on GitHub",
+      tierSummary: "Zoe Atelier, Partner Pro, or 5-Node Lab paired with Ablation Home, Essential, Expert, or Ultimate",
       runtimeScope: "Offline Zoe Room + 37+ ISA Static SSA Lifter + 300-DPI GEM Spatial IR + SARIF 2.1.0",
       recipient: "zoe@nuclide-research.com"
     },
     ablation: {
       code: "TRACK-02 · 37+ ISA BINARY PROOF",
       label: "Ablation v3.0 + GEM Binary Verification",
-      pricing: "$2,499 to $39,999 / yr (+Teams $4,999/yr, +Floating $9,999/yr)",
-      tierSummary: "Home ($2,499/yr) · Essential ($6,999/yr) · Expert ($19,999/yr) · Ultimate ($39,999/yr) · Optional Teams (+$4,999/yr) & Air-Gapped Floating Server (+$9,999/yr)",
+      availability: "Open Edition · Home, Essential, Expert & Ultimate Profiles",
+      tierSummary: "Home · Essential · Expert · Ultimate · Optional Git-Backed Teams & Air-Gapped Floating Server",
       runtimeScope: "37+ ISA Static SSA Lifter · 343 Symbolic Analyzers · Z3 SAT Witnesses & SARIF 2.1.0",
       recipient: "ablation@nuclide-research.com"
     },
     zoe: {
       code: "TRACK-01 · OFFLINE RESEARCH INTELLIGENCE",
       label: "Zoe AI Offline Research Intelligence",
-      pricing: "$1,999 (Atelier) · $4,999 (Partner Pro) · $19,999 / yr (5-Seat Research Lab)",
-      tierSummary: "Atelier 1-Seat ($1,999/yr) · Partner Pro Commercial ($4,999/yr) · 5-Seat Research Lab Pack ($19,999/yr) · Eligible for 15% bundle credit with paid Ablation",
+      availability: "Open Edition · Atelier, Partner Pro & 5-Node Lab Profiles",
+      tierSummary: "Atelier (1 node) · Partner Pro · 5-Node Research Lab · Local execution with SHA-384 checksums",
       runtimeScope: "Air-Gapped Zoe Conversation Room · 10-Law Creative Director Bench · Answer / Ask / Abstain Gate",
       recipient: "zoe@nuclide-research.com"
     },
     autonomy: {
-      code: "TRACK-03 · VESSELS & 0-ULP SILICON",
+      code: "TRACK-03 · HARDWARE & 0-ULP KERNELS",
       label: "Autonomy Systems & Hardware Instrumentation",
-      pricing: "$7,500 (0-ULP Kernels) · $18,500 (GAM-1 Suite) · $45,000 / yr (AM-1 Lab)",
-      tierSummary: "6-Runtime 0-ULP Lockstep Kernels ($7,500/yr) · GAM-1 Biomechanics & Tomography ($18,500/yr) · AM-1 Physical Vessel Lab Instrumentation ($45,000/yr)",
+      availability: "Open Edition · 0-ULP Kernels, GAM-1 & AM-1 Profiles",
+      tierSummary: "6-Runtime 0-ULP Lockstep Kernels · GAM-1 Biomechanics & Tomography · AM-1 Hardware Monitor",
       runtimeScope: "C99 / C++17 / Rust 0-ULP Lockstep Kernels · 88/88 ASan/UBSan Suite · 300s FDR Rewind",
       recipient: "zoe@nuclide-research.com"
     }
   };
 
-  function cleanField(val, fallback) {
-    var trimmed = typeof val === "string" ? val.trim() : "";
-    return trimmed ? trimmed.slice(0, 120) : fallback;
+  function trimField(val, maxLen) {
+    var limit = (typeof maxLen === "number" && maxLen > 0) ? maxLen : 160;
+    return typeof val === "string" ? val.trim().slice(0, limit) : "";
+  }
+
+  function cleanField(val, fallback, maxLen) {
+    var trimmed = trimField(val, maxLen);
+    return trimmed || fallback;
+  }
+
+  function clipDisplaySnippet(val, maxLen) {
+    var s = String(val || "");
+    if (s.length <= maxLen) {
+      return s;
+    }
+    return s.slice(0, Math.max(8, maxLen - 3)) + "...";
+  }
+
+  function isValidWorkEmail(val) {
+    if (!val) return false;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
   }
 
   /* Deterministic 64-bit unsigned FNV-1a digest (offset=0xcbf29ce484222325, prime=0x100000001b3)
@@ -1407,6 +1469,7 @@
     var outWrap = byId("homeBriefOutputWrap");
     var outPre = byId("homeBriefOut");
     var statusEl = byId("homeBriefStatus");
+    var feedbackEl = byId("homeBriefFeedback");
     var mailtoLink = byId("homeBriefMailto");
     var nameInput = byId("briefName");
     var orgInput = byId("briefOrg");
@@ -1414,13 +1477,54 @@
     var emailInput = byId("briefEmail");
     if (!form || !outWrap || !outPre) return;
 
-    function buildBrief() {
-      var name = cleanField(nameInput && nameInput.value, "Prospective Reviewer");
-      var org = cleanField(orgInput && orgInput.value, "Enterprise Evaluation Team");
+    function applyFeedbackState(mode, message) {
+      if (!feedbackEl) return;
+      feedbackEl.className = "home-brief-feedback tabular-nums " + mode;
+      feedbackEl.textContent = message;
+      feedbackEl.hidden = false;
+    }
+
+    function syncEmailValidityUi(isInvalid) {
+      if (!emailInput) return;
+      if (emailInput.classList && typeof emailInput.classList.toggle === "function") {
+        emailInput.classList.toggle("is-invalid", Boolean(isInvalid));
+      }
+      if (typeof emailInput.setAttribute === "function") {
+        emailInput.setAttribute("aria-invalid", isInvalid ? "true" : "false");
+      }
+    }
+
+    function buildBrief(isSubmitEvent) {
+      var rawName = trimField(nameInput && nameInput.value, 160);
+      var rawOrg = trimField(orgInput && orgInput.value, 160);
+      var rawEmail = trimField(emailInput && emailInput.value, 254);
+      var emailMalformed = rawEmail.length > 0 && !isValidWorkEmail(rawEmail);
+
+      syncEmailValidityUi(emailMalformed);
+      if (emailMalformed && isSubmitEvent && emailInput && typeof emailInput.focus === "function") {
+        emailInput.focus();
+      }
+
+      var name = rawName || "Prospective Reviewer";
+      var org = rawOrg || "Security Verification Team";
       var rawTrackKey = (trackSelect && trackSelect.value) ? trackSelect.value : "bundle";
       var resolvedTrackKey = Object.prototype.hasOwnProperty.call(TRACK_CATALOG, rawTrackKey) ? rawTrackKey : "bundle";
-      var email = cleanField(emailInput && emailInput.value, "unspecified@organization.org");
+      var email = (!emailMalformed && rawEmail) ? rawEmail : "unspecified@organization.org";
       var track = TRACK_CATALOG[resolvedTrackKey];
+
+      var missingFields = [];
+      if (!rawName) missingFields.push("Your Name");
+      if (!rawOrg) missingFields.push("Organization");
+      if (!rawEmail) missingFields.push("Work Email");
+
+      var briefMode = "named_verified";
+      if (emailMalformed) {
+        briefMode = "email_validation_required";
+      } else if (missingFields.length === 3) {
+        briefMode = "template_preview";
+      } else if (missingFields.length > 0) {
+        briefMode = "partial_draft";
+      }
 
       var canonicalSeed = [
         "nuclide-executive-brief/v1",
@@ -1454,6 +1558,7 @@
       var payload = {
         contract: "nuclide-executive-brief/v1",
         packet_ref: packetRef,
+        packet_status: briefMode,
         digest_algorithm: "FNV-1a-64",
         fnv1a_64_hex: "0x" + fnvHex,
         contact_name: name,
@@ -1461,8 +1566,8 @@
         work_email: email,
         track_code: track.code,
         selected_track: track.label,
-        annual_pricing_band: track.pricing,
-        annual_tier_summary: track.tierSummary,
+        availability: track.availability,
+        edition_summary: track.tierSummary,
         runtime_scope: track.runtimeScope,
         delivery_mode: "100% air-gapped offline bundle + SHA-384 Merkle manifest",
         air_gapped_delivery_checklist: checklist,
@@ -1477,35 +1582,67 @@
         }
       };
 
-      var ruleLine = "========================================================================";
+      var ruleLine = "======================================";
       var textSummary =
         ruleLine + "\n" +
-        "NUCLIDE RESEARCH :: OFFLINE EXECUTIVE PROCUREMENT BRIEF\n" +
+        "NUCLIDE RESEARCH :: EXECUTIVE BRIEF\n" +
         ruleLine + "\n" +
         "PACKET-REF   : " + packetRef + " (FNV-1a 64-bit: 0x" + fnvHex + ")\n" +
+        "Packet Mode  : " + briefMode.toUpperCase() + "\n" +
         "Requester    : " + name + " (" + org + ")\n" +
         "Contact      : " + email + "\n" +
         "Track Code   : " + track.code + "\n" +
         "System Track : " + track.label + "\n" +
-        "Annual Band  : " + track.pricing + "\n" +
-        "Tier Summary : " + track.tierSummary + "\n" +
+        "Availability : " + track.availability + "\n" +
+        "Editions     : " + track.tierSummary + "\n" +
         "Runtime Pack : " + track.runtimeScope + "\n" +
         "Delivery     : Offline workstation/lab distribution · 0.00 external cloud calls\n\n" +
         "AIR-GAPPED DELIVERY CHECKLIST\n" +
-        "  [x] SHA-384 Merkle Manifest              :: Signed artifact checksums & provenance receipt\n" +
-        "  [x] SARIF 2.1.0 / Offline Runtime        :: Deterministic local binaries & zero cloud telemetry\n" +
-        "  [x] No-Deception Constitutional Schedule :: measurement != evidence != belief update != action\n\n" +
+        "  [x] SHA-384 Merkle Manifest: Signed artifact checksums & provenance receipt\n" +
+        "  [x] SARIF 2.1.0 / Offline Runtime: Deterministic local binaries & zero cloud telemetry\n" +
+        "  [x] No-Deception Constitutional Schedule: measurement != evidence != belief update != action\n\n" +
         "DETERMINISTIC JSON PACKET\n" +
         JSON.stringify(payload, null, 2);
 
       outPre.textContent = textSummary;
       outWrap.hidden = false;
-      if (statusEl) {
-        statusEl.textContent = "LOCAL EXECUTIVE BRIEF READY · PACKET-REF " + packetRef + " · ZERO NETWORK CALLS";
+
+      if (emailMalformed) {
+        applyFeedbackState(
+          "is-invalid",
+          "VALIDATION CHECK · Enter a valid Work Email (for example, security@organization.org) or clear the field for an unaddressed template brief."
+        );
+        if (statusEl) {
+          statusEl.textContent = "VALIDATION REQUIRED · CHECK WORK EMAIL · PACKET-REF " + packetRef;
+        }
+      } else if (missingFields.length === 3) {
+        applyFeedbackState(
+          "is-template",
+          "TEMPLATE PREVIEW · Generated with placeholder requester fields. Enter Your Name, Organization, and Work Email above to seal a named packet."
+        );
+        if (statusEl) {
+          statusEl.textContent = "TEMPLATE BRIEF PREVIEW · PACKET-REF " + packetRef + " · ZERO NETWORK CALLS";
+        }
+      } else if (missingFields.length > 0) {
+        applyFeedbackState(
+          "is-partial",
+          "DRAFT BRIEF · Placeholder default applied for " + missingFields.join(" & ") + ". Complete remaining fields to lock final requester metadata."
+        );
+        if (statusEl) {
+          statusEl.textContent = "DRAFT BRIEF READY · PACKET-REF " + packetRef + " · ZERO NETWORK CALLS";
+        }
+      } else {
+        applyFeedbackState(
+          "is-valid",
+          "VERIFIED NAMED PACKET · Sealed locally for " + clipDisplaySnippet(name, 36) + " (" + clipDisplaySnippet(org, 44) + ") · 0.00 external network calls."
+        );
+        if (statusEl) {
+          statusEl.textContent = "NAMED EXECUTIVE BRIEF READY · PACKET-REF " + packetRef + " · ZERO NETWORK CALLS";
+        }
       }
 
       if (mailtoLink) {
-        var subject = encodeURIComponent("NuClide Executive Brief [" + packetRef + "] - " + org + " (" + track.label + ")");
+        var subject = encodeURIComponent("Nuclide Executive Brief [" + packetRef + "] - " + clipDisplaySnippet(org, 60) + " (" + track.label + ")");
         var body = encodeURIComponent(textSummary);
         mailtoLink.setAttribute("href", "mailto:" + track.recipient + "?subject=" + subject + "&body=" + body);
       }
@@ -1513,7 +1650,12 @@
 
     function refreshIfVisible() {
       if (!outWrap.hidden) {
-        buildBrief();
+        buildBrief(false);
+      } else if (emailInput && emailInput.getAttribute("aria-invalid") === "true") {
+        var curEmail = trimField(emailInput.value, 254);
+        if (!curEmail || isValidWorkEmail(curEmail)) {
+          syncEmailValidityUi(false);
+        }
       }
     }
 
@@ -1521,7 +1663,7 @@
       if (ev && typeof ev.preventDefault === "function") {
         ev.preventDefault();
       }
-      buildBrief();
+      buildBrief(true);
     });
 
     if (trackSelect && typeof trackSelect.addEventListener === "function") {

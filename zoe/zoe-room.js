@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/zoe/zoe-room.js
-   Interactive Offline Zoe Conversation Room ("Show, Don't Tell")
+   Interactive Offline Zoe Conversation Room ("Example Sessions")
    100% Vanilla JS | Zero CDNs | Strict CSP 'self' | Pure DOM | Zero XSS Sinks
    Zero third-party model/company names | Zero personal names | Zero em dashes
    ========================================================================== */
@@ -340,7 +340,7 @@
             },
             {
               label: "Decision Gate Check",
-              text: "Three competing interpretations clear the Standard bar (Ask). Analogy generates candidate explanations; domain-specific empirical validation decides whether edge weights actually represent real coupling."
+              text: "Three competing interpretations clear the Standard bar (Ask). Analogy generates candidate explanations; domain-specific empirical validation decides whether edge weights represent real coupling."
             }
           ]
         },
@@ -699,6 +699,27 @@
     activeCandidates: null
   };
 
+  var renderedCapBtns = [];
+  var renderedThreadBtns = [];
+
+  function resolveRovingIndex(ev, currentIdx, totalCount) {
+    if (!ev || totalCount <= 0) return -1;
+    var key = ev.key ? String(ev.key) : "";
+    if (key === "ArrowRight" || key === "ArrowDown") {
+      return (currentIdx + 1) % totalCount;
+    }
+    if (key === "ArrowLeft" || key === "ArrowUp") {
+      return (currentIdx - 1 + totalCount) % totalCount;
+    }
+    if (key === "Home") {
+      return 0;
+    }
+    if (key === "End") {
+      return totalCount - 1;
+    }
+    return -1;
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) {
@@ -761,16 +782,33 @@
     if (!tabsHost || !cardHost) return;
 
     tabsHost.textContent = "";
-    CAPABILITIES.forEach(function (cap) {
+    renderedCapBtns = [];
+    CAPABILITIES.forEach(function (cap, idx) {
       var active = cap.id === state.activeCapId;
       var btn = el("button", "zr-cap-btn" + (active ? " is-active" : ""), cap.label);
       btn.type = "button";
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.setAttribute("tabindex", active ? "0" : "-1");
       btn.setAttribute("data-cap-id", cap.id);
       btn.addEventListener("click", function () {
         selectThreadAndCap(cap.threadId, cap.id);
       });
+      btn.addEventListener("keydown", function (ev) {
+        var nextIdx = resolveRovingIndex(ev, idx, CAPABILITIES.length);
+        if (nextIdx >= 0) {
+          if (typeof ev.preventDefault === "function") {
+            ev.preventDefault();
+          }
+          var nextCap = CAPABILITIES[nextIdx];
+          selectThreadAndCap(nextCap.threadId, nextCap.id);
+          var targetBtn = renderedCapBtns[nextIdx];
+          if (targetBtn && typeof targetBtn.focus === "function") {
+            targetBtn.focus();
+          }
+        }
+      });
+      renderedCapBtns.push(btn);
       tabsHost.appendChild(btn);
     });
 
@@ -786,12 +824,14 @@
     if (!listHost) return;
 
     listHost.textContent = "";
-    THREADS.forEach(function (thread) {
+    renderedThreadBtns = [];
+    THREADS.forEach(function (thread, idx) {
       var active = thread.id === state.activeThreadId;
       var btn = el("button", "zr-thread-btn" + (active ? " is-active" : ""));
       btn.type = "button";
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.setAttribute("tabindex", active ? "0" : "-1");
       btn.setAttribute("data-thread-id", thread.id);
 
       var extras = state.appendedTurns[thread.id] || [];
@@ -809,6 +849,21 @@
       btn.addEventListener("click", function () {
         selectThreadAndCap(thread.id, thread.capId);
       });
+      btn.addEventListener("keydown", function (ev) {
+        var nextIdx = resolveRovingIndex(ev, idx, THREADS.length);
+        if (nextIdx >= 0) {
+          if (typeof ev.preventDefault === "function") {
+            ev.preventDefault();
+          }
+          var nextThread = THREADS[nextIdx];
+          selectThreadAndCap(nextThread.id, nextThread.capId);
+          var targetBtn = renderedThreadBtns[nextIdx];
+          if (targetBtn && typeof targetBtn.focus === "function") {
+            targetBtn.focus();
+          }
+        }
+      });
+      renderedThreadBtns.push(btn);
       listHost.appendChild(btn);
     });
   }
@@ -1085,8 +1140,13 @@
         var btn = btns[i];
         var key = btn.getAttribute("data-strictness");
         var isActive = key === level.key;
-        btn.classList.toggle("is-active", isActive);
-        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        if (btn.classList && typeof btn.classList.toggle === "function") {
+          btn.classList.toggle("is-active", isActive);
+        }
+        if (typeof btn.setAttribute === "function") {
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+          btn.setAttribute("tabindex", isActive ? "0" : "-1");
+        }
       }
     }
 
@@ -1138,6 +1198,9 @@
         prog.className = "zr-cand-progress";
         prog.max = 100;
         prog.value = pct;
+        if (typeof prog.setAttribute === "function") {
+          prog.setAttribute("aria-label", cand.label + " support probability");
+        }
         row.appendChild(prog);
 
         var foot = el("div", "zr-cand-foot");
@@ -1177,6 +1240,20 @@
     return "0x" + hex1 + hex2;
   }
 
+  function summarizeTurnExcerpt(text, maxLen) {
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    var limit = typeof maxLen === "number" && maxLen > 12 ? maxLen : 52;
+    if (clean.length <= limit) {
+      return clean;
+    }
+    var cut = clean.slice(0, limit - 3);
+    var lastSpace = cut.lastIndexOf(" ");
+    if (lastSpace > Math.floor((limit - 3) * 0.6)) {
+      cut = cut.slice(0, lastSpace);
+    }
+    return cut + "...";
+  }
+
   function renderSessionDigest() {
     if (typeof document === "undefined" || typeof document.getElementById !== "function") {
       return;
@@ -1186,11 +1263,20 @@
       return;
     }
     var thread = findThread(state.activeThreadId);
+    var activeCap = findCap(state.activeCapId);
     var extras = state.appendedTurns[thread.id] || [];
     var allTurns = thread.turns.concat(extras);
     var candidates = state.activeCandidates || thread.candidates;
     var level = getStrictnessLevel(state.strictness);
     var decision = computeDecision(candidates, level.threshold);
+
+    var sortedCands = candidates.slice().sort(function (a, b) {
+      return (Number(b.prob) || 0) - (Number(a.prob) || 0);
+    });
+    var topCand = sortedCands[0] || { label: "None", prob: 0 };
+    var secondProb = sortedCands.length >= 2 ? (Number(sortedCands[1].prob) || 0) : 0;
+    var leadGapPts = (((Number(topCand.prob) || 0) - secondProb) * 100).toFixed(1);
+    var topProbPct = ((Number(topCand.prob) || 0) * 100).toFixed(1);
 
     var transcriptLines = allTurns.map(function (t, idx) {
       var tag = t.role === "zoe" ? ("ZOE[" + (t.refusal ? "REFUSAL" : (t.regime || decision.regime)) + "]") : "RESEARCHER";
@@ -1201,15 +1287,40 @@
       thread.id + "|" + level.key + "|" + decision.regime + "|" + transcriptLines
     );
 
+    var recentStart = allTurns.length > 2 ? allTurns.length - 2 : 0;
+    var recentLines = [];
+    for (var ri = recentStart; ri < allTurns.length; ri += 1) {
+      var rt = allTurns[ri];
+      var turnNum = (ri + 1 < 10 ? "0" : "") + String(ri + 1);
+      var speaker = rt.role === "zoe"
+        ? ("ZOE [" + (rt.refusal ? "REFUSAL" : (rt.regime || decision.regime)) + "]")
+        : "RESEARCHER  ";
+      recentLines.push("  [" + turnNum + "] " + speaker + ": " + summarizeTurnExcerpt(rt.text, 52));
+    }
+
+    var rule = "------------------------------------------------------------------------";
     outEl.textContent = [
       "NUCLIDE ZOE ROOM · DETERMINISTIC SESSION DIGEST (PLAIN TEXT)",
-      "thread=" + thread.id + " | strictness=" + level.key + " (" + level.threshold.toFixed(2) + ") | gate=" + decision.regime + " (" + decision.count + "/" + candidates.length + " clear)",
-      "turns_total=" + allTurns.length + " | appended_turns=" + extras.length + " | external_actions=0",
-      "epistemic_firewall=measurement != evidence != belief update != action",
-      "invariants=advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False",
-      "deterministic_transcript_tag=" + digestHex + " (plain-text 64-bit session tag)",
-      "verified_manifest_provenance=../integrity.json (offline site manifest)"
-    ].join("\n");
+      rule,
+      "Thread         : " + thread.num + " · " + thread.title + " (" + thread.id + ")",
+      "Capability Lens: " + activeCap.title,
+      "Evidence Bar   : " + level.label + " · " + (level.threshold * 100).toFixed(1) + "% threshold",
+      "Gate Verdict   : " + decision.regime + " · " + decision.count + " / " + candidates.length + " explanations clear · +" + leadGapPts + " pts lead gap",
+      "Lead Candidate : " + topCand.label + " [" + topProbPct + "%]",
+      "Turn Ledger    : " + allTurns.length + " total (" + thread.turns.length + " curated + " + extras.length + " appended) · external_actions=0",
+      "Firewall       : measurement != evidence != belief update != action",
+      rule,
+      "Invariants     : advisory_only=True · clinical_action_authorized=False",
+      "                 cure_claim=False · wet_lab_validation_required=True",
+      "                 sentience_claimed=False · zoe_clone_claimed=False",
+      "                 l5_agi_qualified=False",
+      rule,
+      "Recent Turns   :"
+    ].concat(recentLines).concat([
+      rule,
+      "Session Tag    : " + digestHex + " (deterministic 64-bit plain-text tag)",
+      "Site Manifest  : ../integrity.json (offline site manifest)"
+    ]).join("\n");
   }
 
   function selectThreadAndCap(threadId, capId) {
@@ -1476,15 +1587,15 @@
       return {
         refusal: false,
         candidates: [
-          { label: "Verified Haute Sovereign Luxury pricing matrix", prob: 0.74 },
-          { label: "Zoe Atelier private 1-seat license", prob: 0.16 },
-          { label: "15% paid bundle credit", prob: 0.10 }
+          { label: "Open Editions & SHA-384 checksum manifest", prob: 0.74 },
+          { label: "Zoe Atelier single-node studio profile", prob: 0.16 },
+          { label: "Paired Ablation + Zoe local workspace", prob: 0.10 }
         ],
-        text: "Standalone Zoe offers Zoe Atelier ($1,999/yr private, 1 seat), Zoe Partner Pro ($4,999/yr per seat), and Zoe Research Lab ($19,999/yr per 5-seat pack). Ablation editions span Home ($2,499/yr), Essential ($6,999/yr), Expert ($19,999/yr), and Ultimate ($39,999/yr), with Teams Collaboration (+$4,999/yr) and Floating Seat Server (+$9,999/yr) add-ons on Expert/Ultimate plus a 15% Zoe bundle credit on paired commercial tracks.",
+        text: "Standalone Zoe ships three open profiles: Zoe Atelier (Open Edition), Zoe Partner Pro (Open Edition), and Zoe Research Lab (Open Edition). Ablation ships Home (Open Edition), Essential (Open Edition), Expert (Open Edition), and Ultimate (Open Edition), plus Teams Collaboration (Open Module) and Distributed Lab Coordinator (Open Module) on Expert and Ultimate.",
         blocks: [
           {
             label: "Next Verification Step",
-            text: "Open Buy & Download (../buy/index.html) to build an itemized static order packet and verify SHA-256 / SHA-384 checksums locally."
+            text: "Open Editions & Setup (../buy/index.html) to export a local environment manifest and verify SHA-256 and SHA-384 checksums."
           }
         ]
       };
@@ -1587,6 +1698,34 @@
           renderSessionDigest();
         }
       });
+
+      if (typeof strictTabs.querySelectorAll === "function") {
+        var strictBtns = strictTabs.querySelectorAll("[data-strictness]");
+        for (var si = 0; si < strictBtns.length; si += 1) {
+          (function (sBtn, sIdx) {
+            if (typeof sBtn.addEventListener !== "function") return;
+            sBtn.addEventListener("keydown", function (ev) {
+              var nextIdx = resolveRovingIndex(ev, sIdx, strictBtns.length);
+              if (nextIdx >= 0) {
+                if (typeof ev.preventDefault === "function") {
+                  ev.preventDefault();
+                }
+                var targetBtn = strictBtns[nextIdx];
+                var nextKey = targetBtn && targetBtn.getAttribute ? targetBtn.getAttribute("data-strictness") : null;
+                if (nextKey && Object.prototype.hasOwnProperty.call(STRICTNESS_LEVELS, nextKey)) {
+                  state.strictness = nextKey;
+                  state.threshold = STRICTNESS_LEVELS[nextKey].threshold;
+                  renderTelemetry();
+                  renderSessionDigest();
+                  if (typeof targetBtn.focus === "function") {
+                    targetBtn.focus();
+                  }
+                }
+              }
+            });
+          })(strictBtns[si], si);
+        }
+      }
     }
 
     var resetBtn = document.getElementById("zoeResetBtn");

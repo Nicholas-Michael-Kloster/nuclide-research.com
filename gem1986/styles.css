@@ -12,7 +12,7 @@ body.gm-body[data-gem-theme="dark-nocturnal"] {
   --win-chrome: #1D2631;
   --win-ink: #ECE8DC;
   --win-muted: #C5C0B2;
-  --win-border: #B8B3A6;
+  --win-border: #C4BFB1;
   --accent-primary: #72C7E3;
   --accent-early: #5EDBD0;
   --accent-late: #34D399;
@@ -30,31 +30,31 @@ body.gm-body[data-gem-theme="dark-nocturnal"] {
   --font-ui: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
 }
 
-html[data-theme="light"] body.gm-body:not([data-gem-theme="sm124-mono"]),
-body.gm-body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]),
+html[data-theme="light"] body.gm-body:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]),
+body.gm-body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]),
 body.gm-body[data-gem-theme="gem-color"] {
-  --desk-a: #aebec4;
-  --desk-b: #eff4f6;
-  --win-bg: #ffffff;
-  --win-surface: #f7fafb;
-  --win-chrome: #e6ecef;
-  --win-ink: #10161a;
-  --win-muted: #3d4c55;
-  --win-border: #10161a;
-  --accent-primary: #0b5d7a;
-  --accent-early: #155f64;
-  --accent-late: #0b5d7a;
+  --desk-a: #C9C2B0;
+  --desk-b: #F2EFE6;
+  --win-bg: #FAF8F2;
+  --win-surface: #F4F1E8;
+  --win-chrome: #EAE5D7;
+  --win-ink: #10161A;
+  --win-muted: #3A4750;
+  --win-border: #10161A;
+  --accent-primary: #095570;
+  --accent-early: #135A5F;
+  --accent-late: #095570;
   --accent-warn: #78350F;
   --accent-stop: #78350F;
   --accent-amber: #78350F;
-  --accent-ok: #165c31;
-  --card-stop-bg: #fffbf0;
-  --card-wait-bg: #fffbf0;
-  --card-note-bg: #f2fbf5;
-  --grid-line: #5a6b75;
-  --tty-bg: #0c1912;
-  --tty-fg: #5bf799;
-  --shadow-ink: rgba(16, 22, 26, 0.85);
+  --accent-ok: #165C31;
+  --card-stop-bg: #FDF6E7;
+  --card-wait-bg: #FDF6E7;
+  --card-note-bg: #EEF8F1;
+  --grid-line: #5A6B75;
+  --tty-bg: #0C1912;
+  --tty-fg: #5BF799;
+  --shadow-ink: rgba(16, 22, 26, 0.82);
   --font-ui: "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
 }
 
@@ -132,7 +132,7 @@ body.gm-body.ns-split-ready {
   border: 0;
 }
 
-/* Commercial IP Lock Banner (Site Design System Tokens) */
+/* Offline Browser Demo Banner (Site Design System Tokens + SM124 / Vellum Double-Rule Sync) */
 .gm-shell .zs-licensing-band {
   grid-column: 1 / -1;
   display: flex;
@@ -148,6 +148,63 @@ body.gm-body.ns-split-ready {
   font-family: var(--font-sans, var(--zs-sans));
   font-size: 1rem;
   line-height: 1.6;
+}
+
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #000000;
+  font-family: var(--font-ui);
+}
+
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-kicker,
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-licensing-copy {
+  color: #000000;
+}
+
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-btn {
+  border-radius: 0;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+  font-family: var(--font-ui);
+}
+
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-btn-primary {
+  background: #000000;
+  color: #ffffff;
+}
+
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-btn-ghost {
+  background: #ffffff;
+  color: #000000;
+}
+
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-btn:hover,
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-btn:focus-visible {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* Signature B: Double-Ruled Archival Folio Framing in Daylight Vellum / GEM Color */
+body.gm-body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]) .gm-shell .zs-licensing-band,
+body.gm-body[data-gem-theme="gem-color"] .gm-shell .zs-licensing-band {
+  background: #FAF8F2;
+  border: 1.5px solid #10161A;
+  box-shadow: 0 0 0 3px #FAF8F2, 0 0 0 4px rgba(16, 22, 26, 0.28);
+}
+
+body.gm-body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]) .gm-shell .research-banner,
+body.gm-body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]) .gm-shell .gem-master-controls,
+body.gm-body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]) .gm-shell .gem-window,
+body.gm-body[data-theme="vellum"]:not([data-gem-theme="sm124-mono"]):not([data-gem-theme="dark-nocturnal"]) .gm-shell .gem-desktop-statusbar,
+body.gm-body[data-gem-theme="gem-color"] .gm-shell .research-banner,
+body.gm-body[data-gem-theme="gem-color"] .gm-shell .gem-master-controls,
+body.gm-body[data-gem-theme="gem-color"] .gm-shell .gem-window,
+body.gm-body[data-gem-theme="gem-color"] .gm-shell .gem-desktop-statusbar {
+  border: 2px solid #10161A;
+  box-shadow: 0 0 0 2px #FAF8F2, 0 0 0 3px rgba(16, 22, 26, 0.34), 5px 5px 0 rgba(16, 22, 26, 0.78);
 }
 
 .gm-shell .zs-licensing-copy-wrap {
@@ -481,22 +538,30 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
   color: var(--win-bg);
 }
 
-/* Desktop Multi-Window AES Grid */
+/* Desktop Multi-Window AES Grid & Main Stage */
+.gm-shell .gem-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
 .gm-shell .gem-desktop {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 14px;
   align-items: start;
+  min-width: 0;
 }
 
 .gm-shell .gem-desktop[data-aes-layout="tiled"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
 }
 
-@media (min-width: 960px) {
+@media (min-width: 901px) {
   .gm-shell .gem-desktop[data-aes-layout="tiled"] .gem-window {
-    height: 360px;
-    max-height: 360px;
+    height: 540px;
+    max-height: 560px;
     overflow: hidden;
   }
 
@@ -507,11 +572,24 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
   }
 
   .gm-shell .gem-desktop[data-aes-layout="tiled"] .canvas-wrap {
-    height: 220px;
+    height: 235px;
   }
 }
 
-@media (max-width: 959px) {
+/* Collapse Tiled 2x2 cleanly to 1x4 on <= 768px tablet/mobile (and up to 900px) so windows never crush below 300px */
+@media (max-width: 900px) {
+  .gm-shell .gem-desktop[data-aes-layout="tiled"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gm-shell .gem-desktop[data-aes-layout="tiled"] .gem-window {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 768px) {
   .gm-shell .gem-desktop[data-aes-layout="tiled"] {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -592,7 +670,8 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
   border-left: 2px solid var(--win-border);
 }
 
-.gm-shell .gem-gadget:hover {
+.gm-shell .gem-gadget:hover,
+.gm-shell .gem-gadget:focus-visible {
   background: var(--win-ink);
   color: var(--win-bg);
 }
@@ -604,6 +683,20 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
   height: 100%;
   min-height: 44px;
   padding: 0 8px;
+  background-color: var(--win-chrome);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    var(--win-border) 3px,
+    var(--win-border) 4px
+  );
+  overflow: hidden;
+  min-width: 0;
+}
+
+.gm-shell .gem-window[data-active="true"] .gem-title-stripes {
+  background-color: var(--win-bg);
   background-image: repeating-linear-gradient(
     to bottom,
     var(--win-border) 0px,
@@ -611,20 +704,31 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
     var(--win-bg) 1px,
     var(--win-bg) 3px
   );
-  overflow: hidden;
 }
 
 .gm-shell .gem-title-text {
   background: var(--win-bg);
   color: var(--win-ink);
-  padding: 2px 10px;
+  padding: 3px 12px;
   font-weight: 700;
   font-size: 12px;
+  line-height: 1.3;
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  border-left: 2px solid var(--win-border);
-  border-right: 2px solid var(--win-border);
+  border: 1.5px solid var(--win-border);
+}
+
+.gm-shell .gem-window[data-active="true"] .gem-title-text {
+  border: 2px solid var(--accent-primary);
+}
+
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .gem-window[data-active="true"] .gem-title-text {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: 0 0 0 2px #ffffff;
 }
 
 .gm-shell .gem-infobar {
@@ -726,6 +830,16 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .research-notice {
   position: relative;
   width: 100%;
   height: 290px;
+}
+
+@media (max-width: 560px) {
+  .gm-shell .gem-workarea {
+    padding: 10px;
+  }
+
+  .gm-shell .canvas-wrap.canvas-wrap--main {
+    height: 380px;
+  }
 }
 
 .gm-shell .canvas-wrap-spark {
@@ -887,7 +1001,7 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .rule-card.fired-note .rule-
   gap: 4px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 860px) {
   .gm-shell .ring-cells {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -915,9 +1029,20 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .rule-card.fired-note .rule-
   color: var(--win-bg);
 }
 
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .ring-cell.instab {
+  background: #000000;
+  color: #ffffff;
+}
+
 .gm-shell .ring-cell.high {
   border-width: 2px;
   border-color: var(--accent-primary);
+}
+
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .ring-cell.high {
+  border-width: 2px;
+  border-color: #000000;
+  text-decoration: underline;
 }
 
 .gm-shell .log-list {
@@ -959,6 +1084,11 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .rule-card.fired-note .rule-
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 6px;
+}
+
+.gm-shell .tty-panel-label {
+  font-weight: 700;
+  color: var(--win-ink);
 }
 
 .gm-shell .cpm-screen {
@@ -1256,4 +1386,25 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .rule-card.fired-note .rule-
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .gm-shell .kpi-grid,
+  .gm-shell .rules-strip,
+  .gm-shell .constitution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gm-shell .kpi-grid > *:last-child:nth-child(odd),
+  .gm-shell .rules-strip > *:last-child:nth-child(odd),
+  .gm-shell .constitution-grid > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .gm-shell .rules-strip,
+  .gm-shell .constitution-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

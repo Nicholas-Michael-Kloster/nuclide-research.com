@@ -1,6 +1,6 @@
 /**
- * Zoe Swellmark Poetic Resonance Studio -- Zero-CDN Static Browser Controller
- * Outcome-first snapshot & replay architecture under Strict Commercial IP Lock.
+ * Line Cadence & Meter Analyzer -- Zero-CDN Static Browser Controller
+ * Outcome-first snapshot & replay architecture under Strict Read-Only Browser Scope.
  * Zero solver equations, zero inline styles, zero direct CSSOM mutations, zero external requests.
  */
 (function () {
@@ -78,23 +78,68 @@
       return window.ZoeTheme.get() === "vellum" ? "light" : "dark";
     }
     try {
-      return window.localStorage.getItem("zoe_folio_theme") === "vellum" ? "light" : "dark";
+      var stored = window.localStorage.getItem("zoe_folio_theme");
+      if (stored === "vellum") return "light";
+      if (stored === "nocturnal") return "dark";
     } catch (_err) {
-      return "dark";
+      /* Safe storage fallback */
     }
+    if (document && document.body && typeof document.body.getAttribute === "function") {
+      return document.body.getAttribute("data-theme") === "vellum" ? "light" : "dark";
+    }
+    return "dark";
+  }
+
+  function prefersReducedMotion() {
+    try {
+      return Boolean(
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      );
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function setupRetinaCanvas(canvas, fallbackW, fallbackH) {
+    if (!canvas) return null;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    var dpr = typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+    if (!isFinite(dpr) || dpr <= 0) dpr = 1;
+    var parent = canvas.parentElement;
+    var cssW = canvas.clientWidth || (parent && parent.clientWidth) || fallbackW;
+    var cssH = canvas.clientHeight || (parent && parent.clientHeight) || fallbackH;
+    var w = Math.max(120, Math.round(cssW));
+    var h = Math.max(48, Math.round(cssH));
+    var targetW = Math.round(w * dpr);
+    var targetH = Math.round(h * dpr);
+    if (canvas.width !== targetW) canvas.width = targetW;
+    if (canvas.height !== targetH) canvas.height = targetH;
+    if (typeof ctx.setTransform === "function") {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    return { ctx: ctx, w: w, h: h, dpr: dpr };
   }
 
   function applyTheme(theme) {
     state.theme = theme === "light" ? "light" : "dark";
     var isLight = state.theme === "light";
-    document.documentElement.dataset.theme = state.theme;
-    if (document.body) {
-      document.body.setAttribute("data-theme", isLight ? "vellum" : "nocturnal");
+    var targetBodyTheme = isLight ? "vellum" : "nocturnal";
+    if (document.documentElement && document.documentElement.getAttribute("data-theme") !== state.theme) {
+      document.documentElement.setAttribute("data-theme", state.theme);
+    }
+    if (document.body && document.body.getAttribute("data-theme") !== targetBodyTheme) {
+      document.body.setAttribute("data-theme", targetBodyTheme);
     }
     var btn = getEl("prThemeToggle");
     if (btn) {
       btn.textContent = isLight ? "Theme: Daylight Vellum" : "Theme: Dark Nocturnal";
       btn.setAttribute("aria-pressed", isLight ? "true" : "false");
+    }
+    if (state.tokens && state.tokens.length > 0) {
+      renderStaircaseSvg(state.tokens[state.currentIndex]);
     }
     renderTraceCanvas();
     drawWaveFrame();
@@ -269,21 +314,32 @@
   }
 
   function clearStaircaseSvg() {
-    getEl("valA0").textContent = "0";
-    getEl("valATau").textContent = "0 (Base 0)";
-    getEl("valKBand").textContent = "0.000";
+    getEl("valActiveSupport").textContent = "0";
+    getEl("valBandCount").textContent = "0 (Base 0)";
+    getEl("valBandMastery").textContent = "0.000";
     getEl("valLeak").textContent = "0.0%";
 
     var barsGroup = getEl("barsGroup");
     while (barsGroup.firstChild) {
       barsGroup.removeChild(barsGroup.firstChild);
     }
-    var capLine = getEl("tauMaxLine");
-    capLine.setAttribute("y1", "122");
-    capLine.setAttribute("y2", "122");
-    getEl("stairStar").setAttribute("d", "M 232 122 L 404 122");
+    var capLine = getEl("capCeilingLine");
+    if (capLine) {
+      capLine.setAttribute("y1", "128");
+      capLine.setAttribute("y2", "128");
+    }
+    var capLabel = getEl("capAxisLabel");
+    if (capLabel) {
+      capLabel.setAttribute("y", "118");
+      capLabel.textContent = "Cap";
+    }
+    var topTick = getEl("stairTopTick");
+    if (topTick) {
+      topTick.textContent = "6";
+    }
+    getEl("stairStar").setAttribute("d", "M 246 128 L 422 128");
     getEl("stairArea").setAttribute("d", "");
-    getEl("stairSm").setAttribute("d", "M 232 122 L 404 122");
+    getEl("stairSm").setAttribute("d", "M 246 128 L 422 128");
   }
 
   function renderStaircaseSvg(tok) {
@@ -291,9 +347,9 @@
       clearStaircaseSvg();
       return;
     }
-    getEl("valA0").textContent = String(tok.sc);
-    getEl("valATau").textContent = tok.bc + " (Base " + tok.bbc + ")";
-    getEl("valKBand").textContent = tok.bs.toFixed(3);
+    getEl("valActiveSupport").textContent = String(tok.sc);
+    getEl("valBandCount").textContent = tok.bc + " (Base " + tok.bbc + ")";
+    getEl("valBandMastery").textContent = tok.bs.toFixed(3);
     getEl("valLeak").textContent = "0.0% (Base " + tok.bl.toFixed(1) + "%)";
 
     var barsGroup = getEl("barsGroup");
@@ -301,45 +357,56 @@
       barsGroup.removeChild(barsGroup.firstChild);
     }
 
-    var yBase = 122;
-    var plotH = 98;
+    var yBase = 128;
+    var plotH = 104;
     var pStarSorted = tok.ts || [];
     var pSmSorted = tok.tb || [];
     var maxP = Math.max(0.32, tok.cap * 1.15, pSmSorted[0] || 0.3, pStarSorted[0] || 0.3);
     var barCount = Math.min(10, pStarSorted.length);
 
     for (var i = 0; i < barCount; i++) {
-      var bx = 34 + i * 16;
+      var bx = 37 + i * 16.4;
       var hSm = Math.min(plotH, ((pSmSorted[i] || 0) / maxP) * plotH);
       var hSt = Math.min(plotH, ((pStarSorted[i] || 0) / maxP) * plotH);
 
       var rectSm = document.createElementNS(SVG_NS, "rect");
-      rectSm.setAttribute("x", String(bx));
-      rectSm.setAttribute("y", (yBase - hSm).toFixed(1));
+      rectSm.setAttribute("x", bx.toFixed(2));
+      rectSm.setAttribute("y", (yBase - hSm).toFixed(2));
       rectSm.setAttribute("width", "5");
-      rectSm.setAttribute("height", Math.max(1, hSm).toFixed(1));
+      rectSm.setAttribute("height", Math.max(1.5, hSm).toFixed(2));
       rectSm.setAttribute("rx", "1.5");
-      rectSm.setAttribute("class", "svg-bar-softmax");
+      rectSm.setAttribute("class", "svg-bar-baseline");
       barsGroup.appendChild(rectSm);
 
       var rectSt = document.createElementNS(SVG_NS, "rect");
-      rectSt.setAttribute("x", String(bx + 5.5));
-      rectSt.setAttribute("y", (yBase - hSt).toFixed(1));
-      rectSt.setAttribute("width", "6.5");
-      rectSt.setAttribute("height", Math.max(1, hSt).toFixed(1));
+      rectSt.setAttribute("x", (bx + 5.6).toFixed(2));
+      rectSt.setAttribute("y", (yBase - hSt).toFixed(2));
+      rectSt.setAttribute("width", "6.4");
+      rectSt.setAttribute("height", Math.max(1.5, hSt).toFixed(2));
       rectSt.setAttribute("rx", "1.5");
       rectSt.setAttribute("class", (pStarSorted[i] || 0) > tok.flr ? "svg-bar-star" : "svg-bar-star-sub");
       barsGroup.appendChild(rectSt);
     }
 
     var yCap = yBase - Math.min(plotH, (tok.cap / maxP) * plotH);
-    var capLine = getEl("tauMaxLine");
-    capLine.setAttribute("y1", yCap.toFixed(1));
-    capLine.setAttribute("y2", yCap.toFixed(1));
+    var capLine = getEl("capCeilingLine");
+    if (capLine) {
+      capLine.setAttribute("y1", yCap.toFixed(2));
+      capLine.setAttribute("y2", yCap.toFixed(2));
+    }
+    var capLabel = getEl("capAxisLabel");
+    if (capLabel) {
+      capLabel.setAttribute("y", Math.max(26, Math.min(118, yCap + 3)).toFixed(1));
+      capLabel.textContent = Math.round(tok.cap * 100) + "%";
+    }
 
-    var sx0 = 232;
-    var sxMax = 404;
+    var sx0 = 246;
+    var sxMax = 422;
     var maxCount = Math.max(6, tok.sc + 2);
+    var topTick = getEl("stairTopTick");
+    if (topTick) {
+      topTick.textContent = String(maxCount);
+    }
 
     function buildStairPath(arr) {
       var nz = [];
@@ -352,13 +419,13 @@
       }
       var cnt = Math.min(maxCount, nz.length);
       var cy = yBase - (cnt / maxCount) * plotH;
-      var d = "M " + sx0 + " " + cy.toFixed(1);
+      var d = "M " + sx0 + " " + cy.toFixed(2);
       for (var k = 0; k < nz.length; k++) {
         var tx = Math.min(sxMax, sx0 + (nz[k] / maxP) * (sxMax - sx0));
-        d += " L " + tx.toFixed(1) + " " + cy.toFixed(1);
+        d += " L " + tx.toFixed(2) + " " + cy.toFixed(2);
         cnt = Math.min(maxCount, nz.length - 1 - k);
         cy = yBase - (cnt / maxCount) * plotH;
-        d += " L " + tx.toFixed(1) + " " + cy.toFixed(1);
+        d += " L " + tx.toFixed(2) + " " + cy.toFixed(2);
       }
       d += " L " + sxMax + " " + yBase;
       return { line: d, area: "M " + sx0 + " " + yBase + " " + d.slice(2) + " Z" };
@@ -373,37 +440,39 @@
 
   function renderTraceCanvas() {
     var canvas = getEl("traceCanvas");
-    if (!canvas) return;
-    var ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    var surface = setupRetinaCanvas(canvas, 560, 210);
+    if (!surface) return;
+    var ctx = surface.ctx;
+    var w = surface.w;
+    var h = surface.h;
 
-    var w = canvas.clientWidth || 560;
-    var h = canvas.clientHeight || 210;
-    if (canvas.width !== w) canvas.width = w;
-    if (canvas.height !== h) canvas.height = h;
+    var bg = getCssToken("--bg-elevated", "#181F28");
+    var surfaceBg = getCssToken("--bg-surface", "#12171E");
+    var gridColor = getCssToken("--border-default", "#2A3544");
+    var textColor = getCssToken("--text-secondary", "#C5C0B2");
+    var mutedColor = getCssToken("--text-muted", "#9E998B");
+    var primaryText = getCssToken("--text-primary", "#ECE8DC");
+    var blue = getCssToken("--accent-blue", "#72C7E3");
+    var purple = getCssToken("--accent-purple", "#C084FC");
+    var amber = getCssToken("--accent-amber", "#FBBF24");
+    var areaFill = getCssToken("--chart-area", "rgba(114, 199, 227, 0.14)");
 
-    var bg = getCssToken("--bg-elevated", "#162033");
-    var gridColor = getCssToken("--border-default", "#64748b");
-    var textColor = getCssToken("--text-secondary", "#cbd5e1");
-    var blue = getCssToken("--accent-blue", "#38bdf8");
-    var purple = getCssToken("--accent-purple", "#c084fc");
-    var amber = getCssToken("--accent-amber", "#fbbf24");
-
+    ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    var padL = 40;
+    var padL = w < 360 ? 34 : 40;
     var padR = 16;
-    var padT = 24;
-    var padB = 28;
+    var padT = 26;
+    var padB = 26;
     var plotW = Math.max(40, w - padL - padR);
     var plotH = Math.max(40, h - padT - padB);
 
     ctx.strokeStyle = gridColor;
-    ctx.globalAlpha = 0.35;
+    ctx.globalAlpha = 0.42;
     ctx.lineWidth = 1;
     for (var g = 0; g <= 4; g++) {
-      var gy = padT + (g / 4) * plotH;
+      var gy = Math.round(padT + (g / 4) * plotH) + 0.5;
       ctx.beginPath();
       ctx.moveTo(padL, gy);
       ctx.lineTo(padL + plotW, gy);
@@ -411,33 +480,20 @@
     }
     ctx.globalAlpha = 1.0;
 
-    ctx.fillStyle = textColor;
-    ctx.font = "11px ui-monospace, monospace";
-    ctx.fillText("100", 6, padT + 4);
-    ctx.fillText("50", 12, padT + plotH * 0.5 + 4);
-    ctx.fillText("0", 18, padT + plotH + 4);
-
-    ctx.fillStyle = blue;
-    ctx.fillRect(padL, 8, 12, 3);
-    ctx.fillStyle = textColor;
-    ctx.fillText("Resonance 0-100", padL + 16, 13);
-
-    ctx.fillStyle = purple;
-    ctx.fillRect(padL + 132, 8, 12, 3);
-    ctx.fillStyle = textColor;
-    ctx.fillText("Surprise (x8)", padL + 148, 13);
-
-    ctx.fillStyle = amber;
-    ctx.fillRect(padL + 248, 8, 12, 3);
-    ctx.fillStyle = textColor;
-    ctx.fillText("Breadth scaled", padL + 264, 13);
+    ctx.fillStyle = mutedColor;
+    ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "right";
+    ctx.fillText("100", padL - 6, padT + 4);
+    ctx.fillText("50", padL - 6, padT + plotH * 0.5 + 4);
+    ctx.fillText("0", padL - 6, padT + plotH + 4);
+    ctx.textAlign = "left";
 
     var tokens = state.tokens;
     var n = tokens.length;
     if (n === 0) {
       ctx.fillStyle = textColor;
       ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText("No scorable tokens to plot.", padL + 12, padT + plotH * 0.5);
+      ctx.fillText("No scorable tokens to plot.", padL + 8, padT + plotH * 0.5);
       return;
     }
 
@@ -451,22 +507,60 @@
       return padT + plotH - (clamped / 100) * plotH;
     }
 
+    ctx.fillStyle = mutedColor;
+    ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "left";
+    ctx.fillText("W1", padL, h - 7);
+    if (n >= 5) {
+      var midIdx = Math.floor((n - 1) * 0.5);
+      ctx.textAlign = "center";
+      ctx.fillText("W" + (midIdx + 1), xFor(midIdx), h - 7);
+    }
+    if (n > 1) {
+      ctx.textAlign = "right";
+      ctx.fillText("W" + n, padL + plotW, h - 7);
+    }
+    ctx.textAlign = "left";
+
     var maxBreadth = 1.0;
     for (var m = 0; m < n; m++) {
       if (tokens[m].br > maxBreadth) maxBreadth = tokens[m].br;
     }
 
-    var actX = xFor(state.currentIndex);
+    var safeIdx = Math.max(0, Math.min(n - 1, state.currentIndex));
+    var actTok = tokens[safeIdx];
+    var actX = xFor(safeIdx);
     ctx.strokeStyle = amber;
-    ctx.globalAlpha = 0.45;
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.moveTo(actX, padT);
     ctx.lineTo(actX, padT + plotH);
     ctx.stroke();
     ctx.globalAlpha = 1.0;
 
+    if (actTok) {
+      var wordShort = actTok.word.length > 14 ? actTok.word.slice(0, 13) + "." : actTok.word;
+      var callout = "W" + (safeIdx + 1) + " " + wordShort + " | R " + actTok.r1.toFixed(0) + (actTok.cp ? " | Chill" : "");
+      ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = primaryText;
+      ctx.fillText(callout, padL, 16);
+    }
+
+    ctx.fillStyle = areaFill;
+    ctx.beginPath();
+    ctx.moveTo(xFor(0), padT + plotH);
+    for (var a = 0; a < n; a++) {
+      ctx.lineTo(xFor(a), yFor(tokens[a].r1));
+    }
+    ctx.lineTo(xFor(n - 1), padT + plotH);
+    ctx.closePath();
+    ctx.fill();
+
     ctx.strokeStyle = purple;
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 1.75;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
     ctx.setLineDash([4, 3]);
     ctx.beginPath();
     for (var i = 0; i < n; i++) {
@@ -479,7 +573,7 @@
     ctx.setLineDash([]);
 
     ctx.strokeStyle = amber;
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.65;
     ctx.beginPath();
     for (var j = 0; j < n; j++) {
       var rx = xFor(j);
@@ -490,7 +584,7 @@
     ctx.stroke();
 
     ctx.strokeStyle = blue;
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 2.35;
     ctx.beginPath();
     for (var k = 0; k < n; k++) {
       var kx = xFor(k);
@@ -503,10 +597,16 @@
     for (var c = 0; c < n; c++) {
       var cx = xFor(c);
       var cy = yFor(tokens[c].r1);
-      if (tokens[c].cp || c === state.currentIndex) {
+      var isCur = c === safeIdx;
+      if (tokens[c].cp || isCur) {
+        ctx.fillStyle = surfaceBg;
+        ctx.beginPath();
+        ctx.arc(cx, cy, isCur ? 6.2 : 4.6, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.fillStyle = tokens[c].cp ? amber : blue;
         ctx.beginPath();
-        ctx.arc(cx, cy, c === state.currentIndex ? 5 : 3.5, 0, Math.PI * 2);
+        ctx.arc(cx, cy, isCur ? 4.6 : 3.3, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -555,6 +655,7 @@
           }
           if (idx === state.currentIndex) cls += " is-active";
           btn.className = cls;
+          btn.setAttribute("aria-pressed", idx === state.currentIndex ? "true" : "false");
           btn.textContent = t.word;
           btn.addEventListener("click", function () {
             state.currentIndex = idx;
@@ -566,6 +667,8 @@
       }
       stage.appendChild(row);
     });
+
+    renderLineBreakdown(linesMap);
 
     var cur = state.tokens[state.currentIndex];
     if (!cur) {
@@ -581,14 +684,15 @@
       getEl("valSurprisal").textContent = "0.00b";
       getEl("valMeter").textContent = "0.00b";
       getEl("valResonance").textContent = "0.00";
-      getEl("valRTau").textContent = "0.00";
+      getEl("valBreadth").textContent = "0.00";
       getEl("valLeap").textContent = "0";
       getEl("valCrossover").textContent = "Steady";
       getEl("valRegime").textContent = "none";
-      getEl("chillSummary").textContent = "Chills: 0 | Crossovers: 0";
+      getEl("chillSummary").textContent = "Peaks: 0 | Crossovers: 0";
       getEl("anthologySummary").textContent = "Mean Resonance: 0.00 | Mean Index: 0.0 | Cumulative Breadth: 0.00";
       clearStaircaseSvg();
       renderTraceCanvas();
+      drawWaveFrame();
       return;
     }
 
@@ -603,7 +707,7 @@
     getEl("valSurprisal").textContent = cur.sp.toFixed(2) + "b";
     getEl("valMeter").textContent = cur.ms.toFixed(2) + "b";
     getEl("valResonance").textContent = cur.rw.toFixed(2) + " (" + cur.r1.toFixed(0) + ")";
-    getEl("valRTau").textContent = cur.br.toFixed(2);
+    getEl("valBreadth").textContent = cur.br.toFixed(2);
     getEl("valLeap").textContent = cur.lp + " (" + cur.lr.replace(/_/g, " ") + ")";
     getEl("valCrossover").textContent = cur.cx
       ? "Crossover (+" + cur.cg + ")"
@@ -616,7 +720,7 @@
       if (state.tokens[k].cp) chillsCount++;
       if (state.tokens[k].cx) crossCount++;
     }
-    getEl("chillSummary").textContent = "Chills: " + chillsCount + " | Crossovers: " + crossCount;
+    getEl("chillSummary").textContent = "Peaks: " + chillsCount + " | Crossovers: " + crossCount;
 
     getEl("anthologySummary").textContent =
       "Mean Resonance: " + state.summary.mr.toFixed(2) +
@@ -625,6 +729,44 @@
 
     renderStaircaseSvg(cur);
     renderTraceCanvas();
+    drawWaveFrame();
+  }
+
+  function renderLineBreakdown(linesMap) {
+    var grid = getEl("lineBreakdownGrid");
+    if (!grid) return;
+    while (grid.firstChild) {
+      grid.removeChild(grid.firstChild);
+    }
+    var lineOrdinal = 0;
+    linesMap.forEach(function (items) {
+      if (!items || items.length === 0) return;
+      lineOrdinal += 1;
+      var sumIndex = 0;
+      var turnCount = 0;
+      var chillCount = 0;
+      for (var i = 0; i < items.length; i++) {
+        var tk = items[i].tok;
+        sumIndex += tk.r1;
+        if (tk.lr === "sweet_spot_poetic_turn") turnCount += 1;
+        if (tk.cp) chillCount += 1;
+      }
+      var meanIdx = (sumIndex / items.length).toFixed(1);
+      var cell = document.createElement("div");
+      cell.className = "line-breakdown-cell";
+
+      var title = document.createElement("div");
+      title.className = "line-breakdown-title";
+      title.textContent = "Line " + lineOrdinal + " (" + items.length + "w)";
+
+      var meta = document.createElement("div");
+      meta.className = "line-breakdown-meta";
+      meta.textContent = "Idx " + meanIdx + " | " + turnCount + " turns | " + chillCount + " chills";
+
+      cell.appendChild(title);
+      cell.appendChild(meta);
+      grid.appendChild(cell);
+    });
   }
 
   function estimateSimplePitch(buf, sampleRate) {
@@ -642,27 +784,43 @@
 
   function drawWaveFrame() {
     var canvas = getEl("waveCanvas");
-    if (!canvas) return;
-    var ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    var surface = setupRetinaCanvas(canvas, 560, 84);
+    if (!surface) return;
+    var ctx = surface.ctx;
+    var w = surface.w;
+    var h = surface.h;
 
-    var w = canvas.clientWidth || 560;
-    var h = canvas.clientHeight || 84;
-    if (canvas.width !== w) canvas.width = w;
-    if (canvas.height !== h) canvas.height = h;
+    var bg = getCssToken("--bg-elevated", "#181F28");
+    var gridColor = getCssToken("--border-default", "#2A3544");
+    var blue = getCssToken("--accent-blue", "#72C7E3");
+    var purple = getCssToken("--accent-purple", "#C084FC");
+    var emerald = getCssToken("--accent-emerald", "#34D399");
 
-    var bg = getCssToken("--bg-elevated", "#162033");
-    var blue = getCssToken("--accent-blue", "#38bdf8");
-    var emerald = getCssToken("--accent-emerald", "#6ee7b7");
-
+    ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
+
+    var midY = Math.round(h * 0.5) + 0.5;
+    ctx.strokeStyle = gridColor;
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, midY);
+    ctx.lineTo(w, midY);
+    for (var q = 1; q <= 3; q++) {
+      var qx = Math.round((q / 4) * w) + 0.5;
+      ctx.moveTo(qx, 8);
+      ctx.lineTo(qx, h - 8);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1.0;
 
     if (state.micActive && state.analyser && state.audioCtx) {
       var buf = new Float32Array(state.analyser.fftSize);
       state.analyser.getFloatTimeDomainData(buf);
       ctx.strokeStyle = emerald;
       ctx.lineWidth = 2;
+      ctx.lineJoin = "round";
       ctx.beginPath();
       for (var i = 0; i < buf.length; i += 4) {
         var x = (i / buf.length) * w;
@@ -675,18 +833,38 @@
       var est = estimateSimplePitch(buf, state.audioCtx.sampleRate);
       state.liveF0Hz = est.f0Hz;
       var mStr = state.liveMeterScore !== null ? state.liveMeterScore.toFixed(2) : "0.22";
-      getEl("yinReadout").textContent =
+      getEl("pitchReadout").textContent =
         "F0: " + (est.f0Hz !== null ? est.f0Hz.toFixed(1) : "--") +
         " Hz | Clarity: " + Math.round(est.clarity * 100) + "% | Meter Regularity: " + mStr + "b";
     } else {
-      var t = (typeof performance !== "undefined" ? performance.now() : Date.now()) * 0.004;
-      ctx.strokeStyle = blue;
-      ctx.lineWidth = 1.8;
+      var reduced = prefersReducedMotion();
+      var phaseShift = reduced
+        ? (state.currentIndex * 0.65)
+        : ((typeof performance !== "undefined" ? performance.now() : Date.now()) * 0.004);
+      var curTok = state.tokens[state.currentIndex];
+      var tokBoost = curTok ? Math.min(1.35, 0.75 + curTok.r1 / 95.0) : 1.0;
+      var amp = (state.isPlaying ? 20 : 10) * tokBoost;
+
+      ctx.strokeStyle = purple;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
-      var amp = state.isPlaying ? 18 : 7;
-      for (var k = 0; k <= 100; k++) {
-        var u = k / 100;
-        var yy = h * 0.5 + Math.sin(u * 18 - t * 2.0) * Math.sin(u * Math.PI) * amp;
+      for (var s = 0; s <= 120; s++) {
+        var us = s / 120;
+        var ys = h * 0.5 + Math.sin(us * 26 - phaseShift * 1.4 + 0.9) * Math.sin(us * Math.PI) * (amp * 0.58);
+        if (s === 0) ctx.moveTo(0, ys);
+        else ctx.lineTo(us * w, ys);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1.0;
+
+      ctx.strokeStyle = blue;
+      ctx.lineWidth = 2.0;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      for (var k = 0; k <= 120; k++) {
+        var u = k / 120;
+        var yy = h * 0.5 + Math.sin(u * 18 - phaseShift * 2.0) * Math.sin(u * Math.PI) * amp;
         if (k === 0) ctx.moveTo(0, yy);
         else ctx.lineTo(u * w, yy);
       }
@@ -695,9 +873,15 @@
   }
 
   function startWaveLoop() {
-    function step() {
+    if (prefersReducedMotion()) {
       drawWaveFrame();
-      if (typeof globalThis.requestAnimationFrame === "function") {
+      return;
+    }
+    function step() {
+      if (!document.hidden) {
+        drawWaveFrame();
+      }
+      if (typeof globalThis.requestAnimationFrame === "function" && (!prefersReducedMotion() || state.micActive || state.isPlaying)) {
         state.rafId = globalThis.requestAnimationFrame(step);
       }
     }
@@ -706,6 +890,15 @@
     } else {
       drawWaveFrame();
     }
+  }
+
+  function stepActiveWord(delta) {
+    if (!state.tokens || state.tokens.length === 0) return;
+    var len = state.tokens.length;
+    state.currentIndex = (state.currentIndex + delta + len) % len;
+    var cur = state.tokens[state.currentIndex];
+    playChime(Boolean(cur && cur.cp));
+    renderAll();
   }
 
   function doBeatTap() {
@@ -732,7 +925,7 @@
       var lockScore = Math.max(0.20, Math.min(0.98, 1.0 - cv * 0.9));
       state.liveMeterScore = meterScore;
       state.liveProsodicLock = lockScore;
-      getEl("yinReadout").textContent =
+      getEl("pitchReadout").textContent =
         "F0: " + (state.liveF0Hz !== null ? state.liveF0Hz.toFixed(1) : "--") +
         " Hz | Meter Regularity: " + meterScore.toFixed(2) +
         "b | Lock: " + lockScore.toFixed(2);
@@ -752,10 +945,12 @@
       state.isPlaying = false;
       clearTimeout(state.playTimer);
       btn.textContent = "Start Pacer";
+      btn.setAttribute("aria-pressed", "false");
       return;
     }
     state.isPlaying = true;
     btn.textContent = "Pause Pacer";
+    btn.setAttribute("aria-pressed", "true");
     if (state.currentIndex >= state.tokens.length - 1) {
       state.currentIndex = 0;
     }
@@ -770,6 +965,7 @@
       } else {
         state.isPlaying = false;
         btn.textContent = "Start Pacer";
+        btn.setAttribute("aria-pressed", "false");
       }
     }
     advance();
@@ -784,13 +980,14 @@
         state.mediaStream.getTracks().forEach(function (track) { track.stop(); });
       }
       btn.textContent = "Live Mic Pitch";
+      btn.setAttribute("aria-pressed", "false");
       note.textContent = "Mic stopped. Spacebar beat-tap remains active offline.";
       return;
     }
 
     if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
       note.textContent = "Microphone API unavailable here; using deterministic Spacebar beat-tap.";
-      getEl("yinReadout").textContent = "Mic unavailable | Meter Regularity: " +
+      getEl("pitchReadout").textContent = "Mic unavailable | Meter Regularity: " +
         (state.liveMeterScore !== null ? state.liveMeterScore.toFixed(2) : "0.22") + "b";
       return;
     }
@@ -809,10 +1006,11 @@
       state.analyser = analyser;
       state.micActive = true;
       btn.textContent = "Stop Live Mic";
+      btn.setAttribute("aria-pressed", "true");
       note.textContent = "Live pitch contour active.";
     }).catch(function () {
       note.textContent = "Mic permission declined; using Spacebar beat-tap.";
-      getEl("yinReadout").textContent = "Mic fallback | Meter Regularity: " +
+      getEl("pitchReadout").textContent = "Mic fallback | Meter Regularity: " +
         (state.liveMeterScore !== null ? state.liveMeterScore.toFixed(2) : "0.22") + "b";
     });
   }
@@ -822,6 +1020,10 @@
     var chosenWord = LEXICON_BANK[pickIdx];
     state.isCustom = true;
     state.rawText = state.rawText.trim() + " " + chosenWord;
+    var customInput = getEl("customPoemInput");
+    if (customInput) {
+      customInput.value = state.rawText;
+    }
     evaluateStanza();
     state.currentIndex = Math.max(0, state.tokens.length - 1);
     var cur = state.tokens[state.currentIndex];
@@ -852,13 +1054,42 @@
       applyTheme(next);
     });
 
-    window.addEventListener("zoe-theme-change", function (ev) {
+    function handleThemeEvent(ev) {
       var zoeTheme = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
       var next = zoeTheme === "vellum" ? "light" : zoeTheme === "nocturnal" ? "dark" : readInitialTheme();
-      if (next !== state.theme || document.documentElement.dataset.theme !== next) {
+      if (next !== state.theme || document.documentElement.getAttribute("data-theme") !== next) {
         applyTheme(next);
+      } else {
+        renderStaircaseSvg(state.tokens[state.currentIndex]);
+        renderTraceCanvas();
+        drawWaveFrame();
       }
-    });
+    }
+
+    window.addEventListener("zoe-theme-change", handleThemeEvent);
+    if (document && typeof document.addEventListener === "function") {
+      document.addEventListener("zoe-theme-change", handleThemeEvent);
+    }
+
+    if (typeof MutationObserver === "function" && document.body) {
+      var bodyThemeObserver = new MutationObserver(function () {
+        var bTheme = document.body.getAttribute("data-theme");
+        if (bTheme === "vellum" || bTheme === "nocturnal") {
+          var next = bTheme === "vellum" ? "light" : "dark";
+          if (next !== state.theme || document.documentElement.getAttribute("data-theme") !== next) {
+            applyTheme(next);
+          } else {
+            renderStaircaseSvg(state.tokens[state.currentIndex]);
+            renderTraceCanvas();
+            drawWaveFrame();
+          }
+        }
+      });
+      bodyThemeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+    }
 
     getEl("btnChimeToggle").addEventListener("click", function () {
       state.chimeEnabled = !state.chimeEnabled;
@@ -899,18 +1130,28 @@
       }
     });
 
+    var prevBtn = getEl("btnPrevWord");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () { stepActiveWord(-1); });
+    }
+    var nextBtn = getEl("btnNextWord");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () { stepActiveWord(1); });
+    }
     getEl("btnPlay").addEventListener("click", togglePacer);
     getEl("btnTap").addEventListener("click", doBeatTap);
     getEl("btnMic").addEventListener("click", toggleMic);
     getEl("btnReset").addEventListener("click", function () {
       state.isPlaying = false;
       clearTimeout(state.playTimer);
-      getEl("btnPlay").textContent = "Start Pacer";
+      var playBtn = getEl("btnPlay");
+      playBtn.textContent = "Start Pacer";
+      playBtn.setAttribute("aria-pressed", "false");
       state.currentIndex = 0;
       state.tapTimes = [];
       state.intervalsMs = [];
       state.liveMeterScore = null;
-      getEl("yinReadout").textContent = "F0: -- Hz | Meter Regularity: 0.22b | Lock: 0.80";
+      getEl("pitchReadout").textContent = "F0: -- Hz | Meter Regularity: 0.22b | Lock: 0.80";
       evaluateStanza();
       renderAll();
     });
@@ -936,13 +1177,31 @@
       if (e.code === "Space") {
         e.preventDefault();
         doBeatTap();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepActiveWord(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepActiveWord(1);
       }
     });
 
     globalThis.addEventListener("resize", function () {
+      renderStaircaseSvg(state.tokens[state.currentIndex]);
       renderTraceCanvas();
       drawWaveFrame();
     });
+
+    if (typeof ResizeObserver === "function") {
+      var ro = new ResizeObserver(function () {
+        renderTraceCanvas();
+        drawWaveFrame();
+      });
+      var traceCanvas = getEl("traceCanvas");
+      var waveCanvas = getEl("waveCanvas");
+      if (traceCanvas && traceCanvas.parentElement) ro.observe(traceCanvas.parentElement);
+      if (waveCanvas && waveCanvas.parentElement) ro.observe(waveCanvas.parentElement);
+    }
   }
 
   function init() {

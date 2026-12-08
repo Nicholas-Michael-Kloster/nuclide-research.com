@@ -13,6 +13,9 @@
     "dark-nocturnal": "THEME: DARK NOCTURNAL"
   };
 
+  let isSyncingSiteTheme = false;
+  let lastObservedSiteTheme = null;
+
   const AppState = {
     theme: "dark-nocturnal",
     aesLayout: "single",
@@ -72,11 +75,11 @@
     }
     return {
       bg: "#FAF8F2",
-      surface: "#EFECE1",
+      surface: "#F4F1E8",
       ink: "#10161A",
       grid: "#5A6B75",
-      col50: "#155F64",
-      col70: "#0B5D7A",
+      col50: "#135A5F",
+      col70: "#095570",
       col85: "#165C31",
       stop: "#78350F",
       warn: "#78350F",
@@ -175,8 +178,8 @@
 
     if (kind === "dots") {
       for (let y = 0; y < 8; y += 2) {
-        for (let x = y % 4 === 0 ? 0 : 1; x < 8; x += 2) {
-          pCtx.fillRect(x, y, 1, 1);
+        for (let x = y % 4 === 0 ? 0 : 2; x < 8; x += 4) {
+          pCtx.fillRect(x, y, 1.5, 1.5);
         }
       }
     } else if (kind === "diag") {
@@ -184,23 +187,57 @@
         pCtx.beginPath();
         pCtx.moveTo(i, 8);
         pCtx.lineTo(i + 8, 0);
-        pCtx.lineWidth = 1.4;
+        pCtx.lineWidth = 1.5;
         pCtx.strokeStyle = inkColor;
         pCtx.stroke();
       }
     } else if (kind === "cross") {
       pCtx.strokeStyle = inkColor;
-      pCtx.lineWidth = 1;
+      pCtx.lineWidth = 1.15;
       pCtx.beginPath();
       pCtx.moveTo(0, 0);
       pCtx.lineTo(8, 8);
       pCtx.moveTo(8, 0);
       pCtx.lineTo(0, 8);
       pCtx.stroke();
+    } else if (kind === "contour") {
+      pCtx.globalAlpha = AppState.theme === "sm124-mono" ? 1 : 0.16;
+      for (let y = 1; y < 8; y += 4) {
+        for (let x = 1; x < 8; x += 4) {
+          pCtx.fillRect(x, y, 1, 1);
+        }
+      }
+      pCtx.globalAlpha = 1;
     } else {
       pCtx.fillRect(0, 0, 8, 8);
     }
     return ctx.createPattern(pCan, "repeat");
+  }
+
+  function drawVdiPolymarker(ctx, shape, x, y, r, fillCol, strokeCol) {
+    ctx.save();
+    ctx.fillStyle = fillCol;
+    ctx.strokeStyle = strokeCol;
+    ctx.lineWidth = 1.6;
+    if (shape === "diamond") {
+      ctx.beginPath();
+      ctx.moveTo(x, y - r - 1);
+      ctx.lineTo(x + r + 1, y);
+      ctx.lineTo(x, y + r + 1);
+      ctx.lineTo(x - r - 1, y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (shape === "square") {
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      ctx.strokeRect(x - r, y - r, r * 2, r * 2);
+    } else {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   function renderVdiMainCanvas(data) {
@@ -210,14 +247,15 @@
     if (rect.width < 20 || rect.height < 20) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const W = Math.max(300, Math.round(rect.width));
+    const W = Math.max(280, Math.round(rect.width));
     const H = Math.max(220, Math.round(rect.height));
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const pal = getCanvasPalette();
+    const isMono = AppState.theme === "sm124-mono";
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -226,33 +264,48 @@
     const a70 = tel.good;
     const a85 = tel.mastery;
 
-    const splitX = Math.floor(W * 0.42);
-    const topY = 30;
-    const baseY = H - 42;
-    const chartH = Math.max(80, baseY - topY);
+    canvas.setAttribute(
+      "aria-label",
+      "VDI Workstation plot for " +
+        data.filename +
+        ": Acceptable " +
+        (a50.fraction * 100).toFixed(1) +
+        "%, Good " +
+        (a70.fraction * 100).toFixed(1) +
+        "%, High Mastery " +
+        (a85.fraction * 100).toFixed(1) +
+        "%"
+    );
+
+    const isStacked = W < 480;
+    const barLeftX = 12;
+    const barTopY = 26;
+    const barBaseY = isStacked ? Math.floor(H * 0.43) : H - 42;
+    const barChartH = Math.max(68, barBaseY - barTopY);
+    const availLeftW = isStacked ? W - 24 : Math.floor(W * 0.41) - 20;
 
     ctx.fillStyle = pal.ink;
     ctx.font = "bold 11px monospace";
-    ctx.fillText("v_bar() TIER COVERAGE", 12, 17);
+    ctx.fillText(W < 580 && !isStacked ? "v_bar() TIERS" : "v_bar() TIER COVERAGE", barLeftX, 16);
+
+    const barGap = Math.max(10, Math.floor(availLeftW * 0.08));
+    const barW = Math.max(26, Math.floor((availLeftW - barGap * 2) / 3));
+    const compactSub = barW < 52;
 
     const bars = [
-      { label: "0.50", sub: "Acceptable", frac: a50.fraction, pat: "dots", color: pal.col50 },
+      { label: "0.50", sub: compactSub ? "Accept" : "Acceptable", frac: a50.fraction, pat: "dots", color: pal.col50 },
       { label: "0.70", sub: "Good", frac: a70.fraction, pat: "diag", color: pal.col70 },
       { label: "0.85", sub: "Mastery", frac: a85.fraction, pat: "cross", color: pal.col85 }
     ];
 
-    const availLeftW = splitX - 24;
-    const barGap = Math.max(10, Math.floor(availLeftW * 0.08));
-    const barW = Math.max(24, Math.floor((availLeftW - barGap * 2) / 3));
-
     bars.forEach(function (b, idx) {
-      const bx = 12 + idx * (barW + barGap);
-      const bh = Math.round(b.frac * chartH);
-      const by = baseY - bh;
+      const bx = barLeftX + idx * (barW + barGap);
+      const bh = Math.round(b.frac * barChartH);
+      const by = barBaseY - bh;
 
       ctx.strokeStyle = pal.ink;
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(bx, topY, barW, chartH);
+      ctx.strokeRect(bx, barTopY, barW, barChartH);
 
       if (bh > 0) {
         ctx.fillStyle = createVdiPattern(ctx, b.pat, b.color, pal.bg);
@@ -263,7 +316,7 @@
       }
 
       const pctStr = Math.round(b.frac * 100) + "%";
-      const pctY = Math.max(topY + 14, by - 5);
+      const pctY = Math.max(barTopY + 14, by - 5);
       ctx.font = "bold 11px monospace";
       const tw = ctx.measureText(pctStr).width + 6;
       ctx.fillStyle = pal.bg;
@@ -272,29 +325,32 @@
       ctx.textAlign = "center";
       ctx.fillText(pctStr, bx + barW / 2, pctY);
       ctx.font = "11px monospace";
-      ctx.fillText(b.label, bx + barW / 2, baseY + 15);
+      ctx.fillText(b.label, bx + barW / 2, barBaseY + 14);
       ctx.font = "10px monospace";
-      ctx.fillText(b.sub, bx + barW / 2, baseY + 28);
+      ctx.fillText(b.sub, bx + barW / 2, barBaseY + 27);
     });
     ctx.textAlign = "left";
 
-    const px0 = splitX + 18;
-    const pw = Math.max(100, W - px0 - 16);
+    const px0 = isStacked ? 16 : barLeftX + availLeftW + 22;
+    const pw = Math.max(120, W - px0 - 16);
+    const pTopY = isStacked ? barBaseY + 56 : barTopY;
+    const pBaseY = H - 40;
+    const pChartH = Math.max(72, pBaseY - pTopY);
 
     ctx.fillStyle = pal.ink;
     ctx.font = "bold 11px monospace";
-    ctx.fillText("v_pline() QUALITY PROFILE", px0, 17);
+    ctx.fillText(W < 580 && !isStacked ? "v_pline() PROFILE" : "v_pline() QUALITY PROFILE", px0, pTopY - 10);
 
     ctx.strokeStyle = pal.ink;
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(px0, topY, pw, chartH);
+    ctx.strokeRect(px0, pTopY, pw, pChartH);
 
     ctx.save();
     ctx.setLineDash([2, 4]);
     ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 1;
     [0.25, 0.50, 0.75].forEach(function (g) {
-      const gy = baseY - g * chartH;
+      const gy = pBaseY - g * pChartH;
       ctx.beginPath();
       ctx.moveTo(px0, gy);
       ctx.lineTo(px0 + pw, gy);
@@ -304,22 +360,36 @@
     [0.50, 0.70, 0.85].forEach(function (t) {
       const tx = px0 + t * pw;
       ctx.beginPath();
-      ctx.moveTo(tx, topY);
-      ctx.lineTo(tx, baseY);
+      ctx.moveTo(tx, pTopY);
+      ctx.lineTo(tx, pBaseY);
       ctx.stroke();
       ctx.fillStyle = pal.ink;
       ctx.font = "10px monospace";
-      ctx.fillText(t.toFixed(2), tx - 12, baseY + 14);
+      ctx.textAlign = "center";
+      ctx.fillText(t.toFixed(2), tx, pBaseY + 14);
     });
     ctx.restore();
+    ctx.textAlign = "left";
 
     const curve = tel.curve41;
+    ctx.beginPath();
+    ctx.moveTo(px0, pBaseY);
+    for (let k = 0; k <= 40; k++) {
+      const bar = k / 40;
+      const frac = curve[k] !== undefined ? curve[k] : 0;
+      ctx.lineTo(px0 + bar * pw, pBaseY - frac * pChartH);
+    }
+    ctx.lineTo(px0 + pw, pBaseY);
+    ctx.closePath();
+    ctx.fillStyle = createVdiPattern(ctx, "contour", AppState.lens === "late" ? pal.col85 : pal.col70, pal.bg);
+    ctx.fill();
+
     ctx.beginPath();
     for (let k = 0; k <= 40; k++) {
       const bar = k / 40;
       const frac = curve[k] !== undefined ? curve[k] : 0;
       const cx = px0 + bar * pw;
-      const cy = baseY - frac * chartH;
+      const cy = pBaseY - frac * pChartH;
       if (k === 0) ctx.moveTo(cx, cy);
       else ctx.lineTo(cx, cy);
     }
@@ -327,52 +397,70 @@
     ctx.lineWidth = 2.6;
     ctx.stroke();
 
+    [
+      { bar: 0.50, frac: a50.fraction, shape: "circle", fill: isMono ? pal.bg : pal.col50 },
+      { bar: 0.70, frac: a70.fraction, shape: "diamond", fill: isMono ? pal.ink : pal.col70 },
+      { bar: 0.85, frac: a85.fraction, shape: "square", fill: isMono ? pal.bg : pal.col85 }
+    ].forEach(function (mk) {
+      drawVdiPolymarker(
+        ctx,
+        mk.shape,
+        px0 + mk.bar * pw,
+        pBaseY - mk.frac * pChartH,
+        3.3,
+        mk.fill,
+        pal.ink
+      );
+    });
+
     if (AppState.hoverBar !== null) {
       const ht = Engine.clamp01(AppState.hoverBar);
       const kIdx = Math.min(40, Math.max(0, Math.round(ht * 40)));
       const hFrac = curve[kIdx] !== undefined ? curve[kIdx] : 0;
       const hx = px0 + ht * pw;
-      const hy = baseY - hFrac * chartH;
+      const hy = pBaseY - hFrac * pChartH;
       ctx.save();
       ctx.setLineDash([3, 3]);
       ctx.strokeStyle = pal.stop;
       ctx.beginPath();
-      ctx.moveTo(hx, topY);
-      ctx.lineTo(hx, baseY);
+      ctx.moveTo(hx, pTopY);
+      ctx.lineTo(hx, pBaseY);
       ctx.moveTo(px0, hy);
       ctx.lineTo(px0 + pw, hy);
       ctx.stroke();
       ctx.restore();
-      ctx.fillStyle = pal.stop;
-      ctx.beginPath();
-      ctx.arc(hx, hy, 4, 0, Math.PI * 2);
-      ctx.fill();
+      drawVdiPolymarker(ctx, "circle", hx, hy, 4.2, pal.stop, pal.ink);
     }
 
     ctx.fillStyle = pal.ink;
     ctx.font = "10px monospace";
-    ctx.fillText("0.0", px0 - 2, baseY + 14);
-    ctx.fillText("1.0", px0 + pw - 14, baseY + 14);
-    ctx.fillText("Quality Bar ->", px0 + pw / 2 - 40, baseY + 29);
+    ctx.fillText("0.0", px0, pBaseY + 14);
+    if (pw >= 210) {
+      ctx.textAlign = "right";
+      ctx.fillText("1.0", px0 + pw, pBaseY + 14);
+    }
+    ctx.textAlign = "center";
+    ctx.fillText("Quality Bar ->", px0 + pw / 2, pBaseY + 28);
+    ctx.textAlign = "left";
 
     if (AppState.showClipOverlay) {
       ctx.save();
       ctx.strokeStyle = pal.stop;
       ctx.lineWidth = 2;
       ctx.setLineDash([6, 4]);
-      ctx.strokeRect(6, 6, Math.floor(W * 0.66), H - 12);
-      ctx.strokeRect(Math.floor(W * 0.66) + 4, 58, Math.floor(W * 0.32), H - 64);
+      ctx.strokeRect(6, 6, Math.floor(W * 0.64), H - 12);
+      ctx.strokeRect(Math.floor(W * 0.64) + 4, 58, Math.floor(W * 0.34), H - 64);
       ctx.fillStyle = pal.bg;
-      ctx.fillRect(Math.floor(W * 0.66) + 6, 8, Math.floor(W * 0.32) - 4, 46);
-      ctx.strokeRect(Math.floor(W * 0.66) + 6, 8, Math.floor(W * 0.32) - 4, 46);
+      ctx.fillRect(Math.floor(W * 0.64) + 6, 8, Math.floor(W * 0.34) - 4, 46);
+      ctx.strokeRect(Math.floor(W * 0.64) + 6, 8, Math.floor(W * 0.34) - 4, 46);
       ctx.fillStyle = pal.stop;
       ctx.font = "bold 10px monospace";
-      ctx.fillText("ACC MASKED", Math.floor(W * 0.66) + 12, 24);
-      ctx.fillText("WF_FIRST/NEXTXYWH", Math.floor(W * 0.66) + 12, 40);
+      ctx.fillText("ACC MASKED", Math.floor(W * 0.64) + 11, 24);
+      ctx.fillText("WF_FIRST/NEXT", Math.floor(W * 0.64) + 11, 40);
       ctx.restore();
     }
 
-    canvas._plotBounds = { px0: px0, pw: pw, topY: topY, baseY: baseY };
+    canvas._plotBounds = { px0: px0, pw: pw, topY: pTopY, baseY: pBaseY };
   }
 
   function renderTrendCanvas() {
@@ -474,6 +562,17 @@
       const kv = AppState.lens === "late" ? pt.kLate : pt.kEarly;
       const cyK = baseY - kv * ph;
 
+      if (pt.active) {
+        ctx.save();
+        ctx.strokeStyle = pal.stop;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.arc(cx, cyA, 8.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       ctx.fillStyle = pt.active ? pal.activeDot : pal.inactiveDot;
       ctx.strokeStyle = pal.ink;
       ctx.lineWidth = 2;
@@ -482,22 +581,57 @@
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = pal.ink;
-      ctx.fillRect(cx - 3, cyK - 3, 6, 6);
+      drawVdiPolymarker(
+        ctx,
+        "diamond",
+        cx,
+        cyK,
+        3.2,
+        AppState.theme === "sm124-mono" ? pal.bg : pal.col85,
+        pal.ink
+      );
 
+      ctx.fillStyle = pal.ink;
       ctx.font = pt.active ? "bold 11px monospace" : "10px monospace";
       ctx.textAlign = "center";
       ctx.fillText(pt.short, cx, baseY + 16);
       ctx.font = "9px monospace";
-      ctx.fillText("Good:" + Math.round(pt.goodRate * 100) + "%", cx, baseY + 29);
+      ctx.fillText(
+        (W < 380 ? "" : "Good:") + Math.round(pt.goodRate * 100) + "%",
+        cx,
+        baseY + 29
+      );
     });
     ctx.textAlign = "left";
 
+    canvas.setAttribute(
+      "aria-label",
+      "Longitudinal trajectory for " +
+        dom +
+        ": " +
+        points
+          .map(function (pt) {
+            return pt.short + " Good " + Math.round(pt.goodRate * 100) + "%";
+          })
+          .join(", ")
+    );
+
     ctx.font = "10px monospace";
-    ctx.fillStyle = pal.col70;
-    ctx.fillText("* Solid: Good Tier (0.70)", padL + 6, 17);
-    ctx.fillStyle = pal.col85;
-    ctx.fillText("# Dashed: Mastery (" + AppState.lens + ")", padL + 158, 17);
+    if (W < 430) {
+      ctx.fillStyle = pal.col70;
+      ctx.fillText("* Good (0.70)", padL, 17);
+      ctx.fillStyle = pal.col85;
+      ctx.textAlign = "right";
+      ctx.fillText("# Mastery (" + AppState.lens + ")", W - 8, 17);
+      ctx.textAlign = "left";
+    } else {
+      ctx.fillStyle = pal.col70;
+      ctx.fillText("* Solid: Good Tier (0.70)", padL + 4, 17);
+      ctx.fillStyle = pal.col85;
+      ctx.textAlign = "right";
+      ctx.fillText("# Dashed: Mastery (" + AppState.lens + ")", padL + pw, 17);
+      ctx.textAlign = "left";
+    }
   }
 
   function renderProtocolRules(data, tel) {
@@ -643,6 +777,7 @@
     const ctx = can.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const pal = getCanvasPalette();
+    const isMono = AppState.theme === "sm124-mono";
 
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, 40, 40);
@@ -670,7 +805,7 @@
       ctx.fill();
       ctx.stroke();
 
-      ctx.strokeStyle = pal.col70;
+      ctx.strokeStyle = isMono ? pal.bg : pal.col70;
       ctx.lineWidth = 1;
       ctx.strokeRect(9.5, 14.5, 21, 11);
 
@@ -691,7 +826,7 @@
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = pal.col70;
+      ctx.fillStyle = isMono ? pal.bg : pal.col70;
       ctx.fillRect(18, 6, 4, 2);
       ctx.fillRect(18, 32, 4, 2);
 
@@ -706,11 +841,11 @@
       ctx.fillRect(5, 5, 30, 30);
       ctx.strokeRect(5, 5, 30, 30);
 
-      ctx.strokeStyle = pal.col50;
+      ctx.strokeStyle = isMono ? pal.bg : pal.col50;
       ctx.lineWidth = 1.5;
       ctx.strokeRect(8, 8, 24, 24);
 
-      ctx.fillStyle = pal.warn;
+      ctx.fillStyle = isMono ? pal.bg : pal.warn;
       ctx.fillRect(8, 8, 4, 4);
       ctx.fillRect(28, 8, 4, 4);
 
@@ -773,7 +908,7 @@
     document.getElementById("valParam4").textContent = phaseErr.toFixed(2);
     document.getElementById("valParam5").textContent = "Comfort " + comfort.toFixed(2) + " / Discomfort " + discomfort.toFixed(2);
 
-    /* Bounded UI scenario preview (proprietary C99 calibration kernel available under Commercial License) */
+    /* Bounded UI scenario preview (proprietary C99 calibration kernel available under Open Edition) */
     const perfPreview = AppState.domain === "arm_reach"
       ? Engine.clamp01(1.0 - v1 * 0.55)
       : Engine.clamp01(1.0 - Math.abs(v1 - 0.60) * 1.45);
@@ -837,6 +972,7 @@
   }
 
   function renderLiveSparkCanvas(pArr, cap) {
+    if (!isWindowVisible("live")) return;
     const can = document.getElementById("liveSparkCanvas");
     if (!can || !can.parentElement) return;
     const r = can.parentElement.getBoundingClientRect();
@@ -848,6 +984,7 @@
 
     const ctx = can.getContext("2d");
     const pal = getCanvasPalette();
+    const isMono = AppState.theme === "sm124-mono";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     ctx.fillStyle = pal.bg;
@@ -935,8 +1072,24 @@
           ctx.fillStyle = pal.stop;
           ctx.strokeStyle = pal.ink;
           ctx.lineWidth = 1.2;
-          ctx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
-          ctx.strokeRect(pt.x - 3, pt.y - 3, 6, 6);
+          ctx.fillRect(pt.x - 3.5, pt.y - 3.5, 7, 7);
+          ctx.strokeRect(pt.x - 3.5, pt.y - 3.5, 7, 7);
+          if (isMono) {
+            ctx.strokeStyle = pal.bg;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(pt.x - 2, pt.y - 2);
+            ctx.lineTo(pt.x + 2, pt.y + 2);
+            ctx.moveTo(pt.x + 2, pt.y - 2);
+            ctx.lineTo(pt.x - 2, pt.y + 2);
+            ctx.stroke();
+          }
+        } else if (isMono) {
+          if (pt.v >= 0.85) {
+            drawVdiPolymarker(ctx, "diamond", pt.x, pt.y, 3.2, pal.ink, pal.ink);
+          } else {
+            drawVdiPolymarker(ctx, "circle", pt.x, pt.y, 2.9, pt.v >= 0.70 ? pal.ink : pal.bg, pal.ink);
+          }
         } else {
           ctx.fillStyle = pt.v >= 0.85 ? pal.col85 : pt.v >= 0.70 ? pal.col70 : pal.warn;
           ctx.strokeStyle = pal.ink;
@@ -1015,8 +1168,10 @@
         pushRingEpisode(Engine.clamp01(base + jitter), false, false);
       }, 800);
     }
-    document.getElementById("btnToggleStream").textContent = "Auto-Stream: " + (AppState.streamTimer ? "ON" : "OFF");
-    document.getElementById("btnToggleStream").classList.toggle("selected", !!AppState.streamTimer);
+    const streamBtn = document.getElementById("btnToggleStream");
+    streamBtn.textContent = "Auto-Stream: " + (AppState.streamTimer ? "ON" : "OFF");
+    streamBtn.classList.toggle("selected", !!AppState.streamTimer);
+    streamBtn.setAttribute("aria-pressed", AppState.streamTimer ? "true" : "false");
   }
 
   function getActiveJsonPayload() {
@@ -1100,10 +1255,43 @@
     document.getElementById("sdkCodeViewer").textContent = getActiveJsonPayload();
   }
 
-  function setGemTheme(themeName) {
+  function syncGlobalSiteTheme(targetSiteTheme) {
+    if (targetSiteTheme !== "vellum" && targetSiteTheme !== "nocturnal") return;
+    lastObservedSiteTheme = targetSiteTheme;
+    const currentBodyTheme = document.body ? document.body.getAttribute("data-theme") : null;
+    if (currentBodyTheme === targetSiteTheme) return;
+
+    isSyncingSiteTheme = true;
+    try {
+      if (document.body) {
+        document.body.setAttribute("data-theme", targetSiteTheme);
+      }
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem("zoe_folio_theme", targetSiteTheme);
+        }
+      } catch (_storageErr) {
+        /* localStorage unavailable */
+      }
+      if (typeof window.CustomEvent === "function") {
+        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: targetSiteTheme } }));
+      }
+    } finally {
+      isSyncingSiteTheme = false;
+    }
+  }
+
+  function setGemTheme(themeName, fromSiteSync) {
     if (THEMES.indexOf(themeName) === -1) return;
     AppState.theme = themeName;
     document.body.dataset.gemTheme = themeName;
+    if (!fromSiteSync) {
+      if (themeName === "gem-color") {
+        syncGlobalSiteTheme("vellum");
+      } else if (themeName === "dark-nocturnal") {
+        syncGlobalSiteTheme("nocturnal");
+      }
+    }
     renderAll();
   }
 
@@ -1114,7 +1302,7 @@
     renderAll();
   }
 
-  function setActiveWindow(winName) {
+  function setActiveWindow(winName, scrollOnTiledMobile) {
     if (["vdi", "live", "cpm", "inspector"].indexOf(winName) === -1) return;
     AppState.activeWindow = winName;
     document.querySelectorAll(".gem-window[data-aes-window]").forEach(function (w) {
@@ -1127,8 +1315,16 @@
       t.dataset.active = isAct ? "true" : "false";
       t.classList.toggle("active", isAct);
       t.setAttribute("aria-selected", isAct ? "true" : "false");
+      t.setAttribute("tabindex", isAct ? "0" : "-1");
     });
     renderAll();
+
+    if (scrollOnTiledMobile && AppState.aesLayout === "tiled" && window.innerWidth <= 900) {
+      const targetWin = document.querySelector(".gem-window[data-aes-window='" + winName + "']");
+      if (targetWin && typeof targetWin.scrollIntoView === "function") {
+        targetWin.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
   }
 
   function loadVector10Preset() {
@@ -1151,17 +1347,26 @@
     const desk = document.getElementById("gemDesktop");
     desk.dataset.aesLayout = AppState.aesLayout;
 
-    document.getElementById("btnCycleTheme").textContent = THEME_LABELS[AppState.theme] || "THEME: GEM COLOR";
-    document.getElementById("btnCycleTheme").classList.toggle("active", AppState.theme !== "gem-color");
-    document.getElementById("btnLayoutToggle").textContent =
+    const cycleBtn = document.getElementById("btnCycleTheme");
+    cycleBtn.textContent = THEME_LABELS[AppState.theme] || "THEME: GEM COLOR";
+    cycleBtn.classList.toggle("active", AppState.theme !== "gem-color");
+    cycleBtn.setAttribute("aria-pressed", AppState.theme !== "gem-color" ? "true" : "false");
+
+    const layoutToggleBtn = document.getElementById("btnLayoutToggle");
+    layoutToggleBtn.textContent =
       AppState.aesLayout === "tiled" ? "LAYOUT: TILED 2x2" : "LAYOUT: SINGLE";
-    document.getElementById("btnLayoutToggle").classList.toggle("active", AppState.aesLayout === "tiled");
+    layoutToggleBtn.classList.toggle("active", AppState.aesLayout === "tiled");
+    layoutToggleBtn.setAttribute("aria-pressed", AppState.aesLayout === "tiled" ? "true" : "false");
 
     document.querySelectorAll("[data-layout-btn]").forEach(function (b) {
-      b.classList.toggle("selected", b.dataset.layoutBtn === AppState.aesLayout);
+      const isSel = b.dataset.layoutBtn === AppState.aesLayout;
+      b.classList.toggle("selected", isSel);
+      b.setAttribute("aria-pressed", isSel ? "true" : "false");
     });
     document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
-      b.classList.toggle("selected", b.dataset.themeBtn === AppState.theme);
+      const isSel = b.dataset.themeBtn === AppState.theme;
+      b.classList.toggle("selected", isSel);
+      b.setAttribute("aria-pressed", isSel ? "true" : "false");
     });
     document.querySelectorAll(".gem-window[data-aes-window]").forEach(function (w) {
       const isAct = w.dataset.aesWindow === AppState.activeWindow;
@@ -1174,6 +1379,7 @@
       t.dataset.active = isAct ? "true" : "false";
       t.classList.toggle("active", isAct);
       t.setAttribute("aria-selected", isAct ? "true" : "false");
+      t.setAttribute("tabindex", isAct ? "0" : "-1");
     });
 
     const data = getActivePData();
@@ -1198,17 +1404,32 @@
       " | Mastery=" + (a85.fraction * 100).toFixed(1) + "%" +
       " | Index=" + kActive.toFixed(4);
 
+    const isVec10Active = !!(AppState.customSliceOverride && AppState.customSliceOverride.filename === "VECTOR10.P");
+    const vec10PresetBtn = document.getElementById("btnLoadVector10Preset");
+    if (vec10PresetBtn) {
+      vec10PresetBtn.classList.toggle("selected", isVec10Active);
+      vec10PresetBtn.setAttribute("aria-pressed", isVec10Active ? "true" : "false");
+    }
+
     document.querySelectorAll("[data-session]").forEach(function (b) {
-      b.classList.toggle("selected", !AppState.customSliceOverride && b.dataset.session === AppState.sessionId);
+      const isSel = !AppState.customSliceOverride && b.dataset.session === AppState.sessionId;
+      b.classList.toggle("selected", isSel);
+      b.setAttribute("aria-pressed", isSel ? "true" : "false");
     });
     document.querySelectorAll("[data-domain]").forEach(function (b) {
-      b.classList.toggle("selected", b.dataset.domain === AppState.domain);
+      const isSel = b.dataset.domain === AppState.domain;
+      b.classList.toggle("selected", isSel);
+      b.setAttribute("aria-pressed", isSel ? "true" : "false");
     });
     document.querySelectorAll("[data-lens]").forEach(function (b) {
-      b.classList.toggle("selected", b.dataset.lens === AppState.lens);
+      const isSel = b.dataset.lens === AppState.lens;
+      b.classList.toggle("selected", isSel);
+      b.setAttribute("aria-pressed", isSel ? "true" : "false");
     });
     document.querySelectorAll("[data-docview]").forEach(function (b) {
-      b.classList.toggle("selected", b.dataset.docview === AppState.docView);
+      const isSel = b.dataset.docview === AppState.docView;
+      b.classList.toggle("selected", isSel);
+      b.setAttribute("aria-pressed", isSel ? "true" : "false");
     });
 
     document.getElementById("kpiA50").textContent = (a50.fraction * 100).toFixed(1) + "%";
@@ -1339,6 +1560,11 @@
             w.classList.remove("drag-over");
           });
         });
+
+        titlebar.addEventListener("dblclick", function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest(".gem-gadget")) return;
+          setAesLayout(AppState.aesLayout === "single" ? "tiled" : "single");
+        });
       }
 
       win.addEventListener("dragenter", function (e) {
@@ -1396,18 +1622,23 @@
   }
 
   function syncThemeFromSite(siteTheme) {
+    if (isSyncingSiteTheme) return;
+    if (siteTheme !== "vellum" && siteTheme !== "nocturnal") return;
+    lastObservedSiteTheme = siteTheme;
     const mapped = siteTheme === "vellum" ? "gem-color" : "dark-nocturnal";
-    setGemTheme(mapped);
+    if (AppState.theme !== mapped) {
+      setGemTheme(mapped, true);
+    }
   }
 
   function initWorkstation() {
-    const initialSiteTheme = window.ZoeTheme && typeof window.ZoeTheme.get === "function"
-      ? window.ZoeTheme.get()
-      : (document.body.getAttribute("data-theme") || "nocturnal");
+    const initialSiteTheme = document.body.getAttribute("data-theme") || "nocturnal";
+    lastObservedSiteTheme = initialSiteTheme;
     AppState.theme = initialSiteTheme === "vellum" ? "gem-color" : "dark-nocturnal";
     document.body.dataset.gemTheme = AppState.theme;
 
     window.addEventListener("zoe-theme-change", function (ev) {
+      if (isSyncingSiteTheme) return;
       const next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
       if (next === "nocturnal" || next === "vellum") {
         syncThemeFromSite(next);
@@ -1416,11 +1647,10 @@
 
     if (typeof MutationObserver === "function" && document.body) {
       const themeObserver = new MutationObserver(function () {
+        if (isSyncingSiteTheme) return;
         const bodyTheme = document.body.getAttribute("data-theme");
-        if (bodyTheme === "vellum" && AppState.theme === "dark-nocturnal") {
-          syncThemeFromSite("vellum");
-        } else if (bodyTheme === "nocturnal" && AppState.theme === "gem-color") {
-          syncThemeFromSite("nocturnal");
+        if ((bodyTheme === "vellum" || bodyTheme === "nocturnal") && bodyTheme !== lastObservedSiteTheme) {
+          syncThemeFromSite(bodyTheme);
         }
       });
       themeObserver.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
@@ -1493,7 +1723,7 @@
       const d = getActivePData();
       openInspectModal(
         "Read-Only .P Slice Inspection: " + d.filename,
-        "Commercial IP Lock sandbox: read-only cartridge buffer preview. Full SDKs & source builds available via Commercial Licensing.",
+        "Read-only browser preview of the cartridge buffer. Open editions and SHA-384 checksums appear on /buy/.",
         d.rawText
       );
     });
@@ -1504,7 +1734,7 @@
       }) || CARTRIDGE.profile.sessions[2];
       openInspectModal(
         "Read-Only Session Summary JSON: subj07 / " + AppState.sessionId,
-        "Commercial IP Lock sandbox: read-only schema & verified telemetry snapshot.",
+        "Read-only browser preview: read-only schema & verified telemetry snapshot.",
         JSON.stringify(sessObj.summary, null, 2)
       );
     });
@@ -1619,9 +1849,22 @@
       });
     });
 
-    document.querySelectorAll(".gem-tab").forEach(function (t) {
+    const tabButtons = Array.from(document.querySelectorAll(".gem-tab[role='tab']"));
+    tabButtons.forEach(function (t, idx) {
       t.addEventListener("click", function () {
-        setActiveWindow(t.dataset.tab);
+        setActiveWindow(t.dataset.tab, true);
+      });
+      t.addEventListener("keydown", function (ev) {
+        let nextIdx = -1;
+        if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+        else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+        else if (ev.key === "Home") nextIdx = 0;
+        else if (ev.key === "End") nextIdx = tabButtons.length - 1;
+        if (nextIdx !== -1) {
+          ev.preventDefault();
+          tabButtons[nextIdx].focus();
+          setActiveWindow(tabButtons[nextIdx].dataset.tab, true);
+        }
       });
     });
 
@@ -1655,7 +1898,8 @@
       if (!b) return;
       const r = vdiCan.getBoundingClientRect();
       const mx = ev.clientX - r.left;
-      if (mx >= b.px0 && mx <= b.px0 + b.pw) {
+      const my = ev.clientY - r.top;
+      if (mx >= b.px0 && mx <= b.px0 + b.pw && my >= b.topY - 8 && my <= b.baseY + 8) {
         const bar = Engine.clamp01((mx - b.px0) / b.pw);
         AppState.hoverBar = bar;
         const d = getActivePData();
@@ -1736,7 +1980,7 @@
       const buf = document.getElementById("rawPTextarea").value || d.rawText;
       openInspectModal(
         "Read-Only .P Buffer Inspection: " + d.filename,
-        "Commercial IP Lock sandbox: inspect flat cartridge scores without file downloads.",
+        "Read-only browser preview: inspect flat cartridge scores without file downloads.",
         buf
       );
     });
@@ -1753,7 +1997,7 @@
     document.getElementById("btnInspectJson").addEventListener("click", function () {
       openInspectModal(
         "Read-Only Artifact Inspection: " + AppState.docView,
-        "Commercial IP Lock sandbox: read-only JSON & VDI/AES architecture specification.",
+        "Read-only browser preview: read-only JSON & VDI/AES architecture specification.",
         getActiveJsonPayload()
       );
     });

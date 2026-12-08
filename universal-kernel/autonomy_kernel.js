@@ -1,5 +1,5 @@
 /* Zoe Swellmark Universal Autonomy Kernel - Deterministic Replay, .P8 Header & .LOG Validator
- * Creative Intelligence | Commercial IP Lock Edition (zero proprietary kernel loops)
+ * Creative Intelligence | Read-Only Browser Scope Edition (zero proprietary kernel loops)
  *
  * Constitutional Guardrails:
  *   advisory_only = true

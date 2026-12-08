@@ -613,7 +613,7 @@
     quality_tiers: "Acceptable (0.50), Good (0.70), High Mastery (0.85)",
     mastery_lenses: "Uniform, Early-Phase (Safety / Comfort), Late-Phase (Effort / Mastery)",
     p8_wire_format: "Compact 1-byte per episode quantization for 8-bit & embedded transport",
-    licensing_note: "Proprietary calibration specifications & C99/Rust SDKs available under Commercial License (/buy/)"
+    preview_note: "Read-only browser preview. Open editions and SHA-384 checksums appear on /buy/."
   };
 
   const VDI_AES_ARCH_NOTES = [
@@ -648,9 +648,9 @@
     " *    with v_bar() and dotted/solid v_pline() so 1-bit 640x400 displays",
     " *    (Atari ST SM124 / Hercules / EGA monochrome) preserve visual separation.",
     " *",
-    " * 4. Commercial IP Notice:",
-    " *    Full C99 kernel sources, calibration matrices, and Atari/GEM binary builds",
-    " *    are licensed exclusively under NDA / Commercial License via /buy/.",
+    " * 4. Read-Only Browser Preview Notice:",
+    " *    This browser demo runs offline with verified presets. Open editions",
+    " *    and SHA-384 checksums appear on /buy/.",
     " */"
   ].join("\n");
 

@@ -1,18 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
-  <title>Zoe Swellmark GEM (1986) Autonomy Workstation | Creative Intelligence</title>
-  <meta name="description" content="Zoe Swellmark GEM (1986) Autonomy Workstation by Creative Intelligence: Digital Research GEM VDI/AES showcase, 4 verified longitudinal sessions, 10-Sample Study, and read-only CP/M .P inspector." />
-  <meta name="theme-color" content="#09090B" />
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png" />
-  <link rel="stylesheet" href="../styles.css?v=zoe63" />
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63" />
-  <link rel="stylesheet" href="../split-system.css?v=zoe63" />
-  <link rel="stylesheet" href="./styles.css?v=zoe63" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Nuclide Research">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#09090B">
+  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False">
+  <title>Zoe Swellmark GEM (1986) Autonomy Workstation | Creative Intelligence | Nuclide Research</title>
+  <meta name="description" content="Zoe Swellmark GEM (1986) Autonomy Workstation renders a Digital Research GEM VDI/AES desktop with four AES windows, Atari SM124 1-bit monochrome mode, four longitudinal sessions, a 10-Sample Study, and a read-only CP/M .P inspector.">
+  <link rel="canonical" href="https://nuclide-research.com/gem1986/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nuclide Research">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Zoe Swellmark GEM (1986) Autonomy Workstation | Nuclide Research">
+  <meta property="og:description" content="Operate a Digital Research GEM (1986) VDI/AES autonomy desktop with four AES windows, Single and Tiled 2x2 layouts, Atari SM124 1-bit monochrome rendering, and a read-only CP/M .P inspector.">
+  <meta property="og:url" content="https://nuclide-research.com/gem1986/">
+  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1116">
+  <meta property="og:image:height" content="2000">
+  <meta property="og:image:alt" content="Zoe Swellmark GEM (1986) VDI/AES Autonomy Workstation by Nuclide Research">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@nuclideresearch">
+  <meta name="twitter:url" content="https://nuclide-research.com/gem1986/">
+  <meta name="twitter:title" content="Zoe Swellmark GEM (1986) Autonomy Workstation | Nuclide Research">
+  <meta name="twitter:description" content="Operate a Digital Research GEM (1986) VDI/AES autonomy desktop with four AES windows, Single and Tiled 2x2 layouts, Atari SM124 1-bit monochrome rendering, and a read-only CP/M .P inspector.">
+  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta name="twitter:image:alt" content="Zoe Swellmark GEM (1986) VDI/AES Autonomy Workstation by Nuclide Research">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../styles.css?v=zoe64">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe64">
+  <link rel="stylesheet" href="../split-system.css?v=zoe64">
+  <link rel="stylesheet" href="./styles.css?v=zoe64">
 </head>
 <body class="zs-page-body gm-body" data-theme="nocturnal" data-gem-theme="dark-nocturnal" data-aura="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -85,8 +111,8 @@
 
       <div class="gem-menubar-right">
         <button type="button" class="gem-pill-btn" id="btnOpenFsel">A:\AUTONOMY\*.P</button>
-        <button type="button" class="gem-pill-btn" id="btnCycleTheme">THEME: DARK NOCTURNAL</button>
-        <button type="button" class="gem-pill-btn" id="btnLayoutToggle">LAYOUT: SINGLE</button>
+        <button type="button" class="gem-pill-btn" id="btnCycleTheme" aria-pressed="true">THEME: DARK NOCTURNAL</button>
+        <button type="button" class="gem-pill-btn" id="btnLayoutToggle" aria-pressed="false">LAYOUT: SINGLE</button>
       </div>
     </div>
 
@@ -107,63 +133,63 @@
       <section class="gem-master-controls" aria-label="Workstation Controls">
         <div class="gem-toolbar">
           <div class="gem-tabs" role="tablist" aria-label="AES Windows">
-            <button type="button" class="gem-tab active" role="tab" aria-selected="true" data-tab="vdi" data-active="true">1. VDI Autonomy Plotter</button>
-            <button type="button" class="gem-tab" role="tab" aria-selected="false" data-tab="live" data-active="false">2. Live Ring-Buffer (W=20)</button>
-            <button type="button" class="gem-tab" role="tab" aria-selected="false" data-tab="cpm" data-active="false">3. CP/M 8.3 *.P &amp; TTY</button>
-            <button type="button" class="gem-tab" role="tab" aria-selected="false" data-tab="inspector" data-active="false">4. Study &amp; Schema Inspector</button>
+            <button type="button" class="gem-tab active" id="tab-vdi" role="tab" aria-selected="true" aria-controls="win-vdi" tabindex="0" data-tab="vdi" data-active="true">1. VDI Autonomy Plotter</button>
+            <button type="button" class="gem-tab" id="tab-live" role="tab" aria-selected="false" aria-controls="win-live" tabindex="-1" data-tab="live" data-active="false">2. Live Ring-Buffer (W=20)</button>
+            <button type="button" class="gem-tab" id="tab-cpm" role="tab" aria-selected="false" aria-controls="win-cpm" tabindex="-1" data-tab="cpm" data-active="false">3. CP/M 8.3 *.P &amp; TTY</button>
+            <button type="button" class="gem-tab" id="tab-inspector" role="tab" aria-selected="false" aria-controls="win-inspector" tabindex="-1" data-tab="inspector" data-active="false">4. Study &amp; Schema Inspector</button>
           </div>
 
-          <div class="ctrl-group">
+          <div class="ctrl-group" role="group" aria-label="AES Desktop Layout">
             <span class="ctrl-label">AES Layout:</span>
-            <button type="button" class="gem-btn selected" data-layout-btn="single">Single</button>
-            <button type="button" class="gem-btn" data-layout-btn="tiled">Tiled 2x2</button>
+            <button type="button" class="gem-btn selected" data-layout-btn="single" aria-pressed="true">Single</button>
+            <button type="button" class="gem-btn" data-layout-btn="tiled" aria-pressed="false">Tiled 2x2</button>
           </div>
         </div>
 
         <div class="gem-controls-row">
-          <div class="ctrl-group">
+          <div class="ctrl-group" role="group" aria-label="Cartridge Session">
             <span class="ctrl-label">Cartridge Session:</span>
-            <button type="button" class="gem-btn" data-session="week2_day1">W2D1 (Early)</button>
-            <button type="button" class="gem-btn" data-session="week2_day3">W2D3 (Early)</button>
-            <button type="button" class="gem-btn selected" data-session="week3_day2">W3D2 (Early)</button>
-            <button type="button" class="gem-btn" data-session="week4_day1">W4D1 (Late)</button>
-            <button type="button" class="gem-btn" id="btnLoadVector10Preset">10-Sample Study</button>
+            <button type="button" class="gem-btn" data-session="week2_day1" aria-pressed="false">W2D1 (Early)</button>
+            <button type="button" class="gem-btn" data-session="week2_day3" aria-pressed="false">W2D3 (Early)</button>
+            <button type="button" class="gem-btn selected" data-session="week3_day2" aria-pressed="true">W3D2 (Early)</button>
+            <button type="button" class="gem-btn" data-session="week4_day1" aria-pressed="false">W4D1 (Late)</button>
+            <button type="button" class="gem-btn" id="btnLoadVector10Preset" aria-pressed="false">10-Sample Study</button>
           </div>
 
-          <div class="ctrl-group">
+          <div class="ctrl-group" role="group" aria-label="Biomechanics Domain Slice">
             <span class="ctrl-label">Slice:</span>
-            <button type="button" class="gem-btn selected" data-domain="knee_gait">Knee Exo</button>
-            <button type="button" class="gem-btn" data-domain="ankle_gait">Ankle Exo</button>
-            <button type="button" class="gem-btn" data-domain="arm_reach">Upper-Limb Robot</button>
-            <button type="button" class="gem-btn" data-domain="task_walk_carry_place">Walk-Carry-Place</button>
+            <button type="button" class="gem-btn selected" data-domain="knee_gait" aria-pressed="true">Knee Exo</button>
+            <button type="button" class="gem-btn" data-domain="ankle_gait" aria-pressed="false">Ankle Exo</button>
+            <button type="button" class="gem-btn" data-domain="arm_reach" aria-pressed="false">Upper-Limb Robot</button>
+            <button type="button" class="gem-btn" data-domain="task_walk_carry_place" aria-pressed="false">Walk-Carry-Place</button>
           </div>
 
-          <div class="ctrl-group">
+          <div class="ctrl-group" role="group" aria-label="Phase Evaluation Lens">
             <span class="ctrl-label">Lens:</span>
-            <button type="button" class="gem-btn selected" data-lens="early">Early-Phase Lens</button>
-            <button type="button" class="gem-btn" data-lens="late">Late-Phase Lens</button>
+            <button type="button" class="gem-btn selected" data-lens="early" aria-pressed="true">Early-Phase Lens</button>
+            <button type="button" class="gem-btn" data-lens="late" aria-pressed="false">Late-Phase Lens</button>
           </div>
 
-          <div class="ctrl-group">
+          <div class="ctrl-group" role="group" aria-label="GEM Display Palette">
             <span class="ctrl-label">GEM Display:</span>
-            <button type="button" class="gem-btn" data-theme-btn="gem-color">GEM Color</button>
-            <button type="button" class="gem-btn" data-theme-btn="sm124-mono">SM124 Mono</button>
-            <button type="button" class="gem-btn selected" data-theme-btn="dark-nocturnal">Dark Nocturnal</button>
+            <button type="button" class="gem-btn" data-theme-btn="gem-color" aria-pressed="false">GEM Color</button>
+            <button type="button" class="gem-btn" data-theme-btn="sm124-mono" aria-pressed="false">SM124 Mono</button>
+            <button type="button" class="gem-btn selected" data-theme-btn="dark-nocturnal" aria-pressed="true">Dark Nocturnal</button>
           </div>
         </div>
       </section>
 
-      <!-- 4 Named AES Windows + Commercial Licensing Band -->
-      <main class="gem-desktop" id="main-content" data-aes-layout="single" tabindex="-1">
-        <section class="zs-licensing-band" aria-label="Commercial Licensing">
+      <!-- 4 Named AES Windows + Offline Browser Demo Band -->
+      <main class="gem-stage" id="main-content" tabindex="-1">
+        <section class="zs-licensing-band" aria-label="Offline Browser Demo and Open Editions">
           <div class="zs-licensing-copy-wrap">
-            <span class="zs-kicker">Commercial Evaluation Sandbox</span>
+            <span class="zs-kicker">Offline Browser Demo</span>
             <p class="zs-licensing-copy">
-              Interactive Evaluation Sandbox - Proprietary Mathematical Specifications, Calibration Kernels &amp; Production C++/C99/Rust SDKs Available Under NDA / Commercial License
+              Offline Browser Demo - Runs locally in your browser with zero network calls. Open editions, public repositories, and SHA-384 checksums appear on the Editions &amp; Checksums page.
             </p>
           </div>
           <div class="zs-licensing-actions">
-            <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
+            <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums &rarr;</a>
             <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../autonomy-lab/index.html">Back to Autonomy Lab</a>
           </div>
         </section>
@@ -171,7 +197,7 @@
         <div class="gem-desktop" id="gemDesktop" data-aes-layout="single">
           <h2 class="visually-hidden">DRI GEM Workstation Desktop</h2>
           <!-- AES WINDOW 0: VDI Autonomy Plotter -->
-          <section class="gem-window" id="win-vdi" data-aes-window="vdi" data-aes-slot="0" data-active="true">
+          <section class="gem-window" id="win-vdi" aria-labelledby="winTitleText" data-aes-window="vdi" data-aes-slot="0" data-active="true">
             <div class="gem-titlebar" draggable="true" data-drag-window="vdi">
               <button type="button" class="gem-gadget closer" id="btnWinCloserVdi" aria-label="Reset VDI to default cartridge slice" title="Reset to Default Cartridge Slice">&#9632;</button>
               <div class="gem-title-stripes">
@@ -220,8 +246,8 @@
                     <span>VDI WORKSTATION #101: v_bar() Hatch &amp; v_pline() Quality Profile</span>
                     <span id="vdiHoverReadout">Hover curve for tier coverage</span>
                   </div>
-                  <div class="canvas-wrap">
-                    <canvas id="vdiMainCanvas" class="vdi-surface"></canvas>
+                  <div class="canvas-wrap canvas-wrap--main">
+                    <canvas id="vdiMainCanvas" class="vdi-surface" role="img" aria-label="VDI workstation tier coverage hatch bars and quality profile curve"></canvas>
                   </div>
                 </div>
 
@@ -231,7 +257,7 @@
                     <span id="trendDomainTag">knee_gait</span>
                   </div>
                   <div class="canvas-wrap">
-                    <canvas id="vdiTrendCanvas" class="vdi-surface"></canvas>
+                    <canvas id="vdiTrendCanvas" class="vdi-surface" role="img" aria-label="Longitudinal cartridge trajectory across four sessions W2D1 through W4D1"></canvas>
                   </div>
                 </div>
               </div>
@@ -247,11 +273,11 @@
           </section>
 
           <!-- AES WINDOW 1: Live Ring-Buffer & Protocol Monitor (W=20) -->
-          <section class="gem-window" id="win-live" data-aes-window="live" data-aes-slot="1" data-active="false" hidden>
+          <section class="gem-window" id="win-live" aria-labelledby="winTitleLive" data-aes-window="live" data-aes-slot="1" data-active="false" hidden>
             <div class="gem-titlebar" draggable="true" data-drag-window="live">
               <button type="button" class="gem-gadget closer" id="btnWinCloserLive" aria-label="Reset Live Ring Buffer" title="Clear Ring Buffer">&#9632;</button>
               <div class="gem-title-stripes">
-                <span class="gem-title-text">LIVE RING-BUFFER &amp; PROTOCOL MONITOR (W=20)</span>
+                <span class="gem-title-text" id="winTitleLive">LIVE RING-BUFFER &amp; PROTOCOL MONITOR (W=20)</span>
               </div>
               <button type="button" class="gem-gadget fuller" id="btnWinFullerLive" aria-label="Toggle Single or Tiled layout" title="Toggle Single / Tiled 2x2 Layout">&#9670;</button>
             </div>
@@ -303,7 +329,7 @@
 
                   <div class="slider-row">
                     <div class="slider-top">
-                      <label for="rngParam5">Comfort vs Discomfort Rating</label>
+                      <label for="rngParam5" id="lblParam5">Comfort vs Discomfort Rating</label>
                       <span id="valParam5">Comfort 0.84 / Discomfort 0.08</span>
                     </div>
                     <input type="range" id="rngParam5" min="0.10" max="1.00" step="0.02" value="0.84" />
@@ -314,7 +340,7 @@
                     <button type="button" class="gem-btn success" id="btnPushMastery">+5 Mastery Streak (P1)</button>
                     <button type="button" class="gem-btn" id="btnPushStruggle">+5 Low-Mid Batch (Q1)</button>
                     <button type="button" class="gem-btn danger" id="btnPushInstab">Inject Instability (S1)</button>
-                    <button type="button" class="gem-btn" id="btnToggleStream">Auto-Stream: OFF</button>
+                    <button type="button" class="gem-btn" id="btnToggleStream" aria-pressed="false">Auto-Stream: OFF</button>
                     <button type="button" class="gem-btn" id="btnResetWindow">Clear Ring Buffer</button>
                   </div>
                 </div>
@@ -344,7 +370,7 @@
                   <div class="ring-cells" id="ringCellsGrid"></div>
 
                   <div class="canvas-wrap-spark">
-                    <canvas id="liveSparkCanvas" class="vdi-surface"></canvas>
+                    <canvas id="liveSparkCanvas" class="vdi-surface" role="img" aria-label="Sliding window ring buffer episode sparkline"></canvas>
                   </div>
 
                   <div class="ctrl-label">AES form_alert() &amp; Advisory Action Log:</div>
@@ -355,11 +381,11 @@
           </section>
 
           <!-- AES WINDOW 2: CP/M 8.3 *.P & TTY Console -->
-          <section class="gem-window" id="win-cpm" data-aes-window="cpm" data-aes-slot="2" data-active="false" hidden>
+          <section class="gem-window" id="win-cpm" aria-labelledby="winTitleCpm" data-aes-window="cpm" data-aes-slot="2" data-active="false" hidden>
             <div class="gem-titlebar" draggable="true" data-drag-window="cpm">
               <button type="button" class="gem-gadget closer" id="btnWinCloserCpm" aria-label="Reset CP/M buffer" title="Reload Active Slice into CP/M Buffer">&#9632;</button>
               <div class="gem-title-stripes">
-                <span class="gem-title-text">CP/M 8.3 *.P &amp; TTY CONSOLE (AUTONOMY.COM)</span>
+                <span class="gem-title-text" id="winTitleCpm">CP/M 8.3 *.P &amp; TTY CONSOLE (AUTONOMY.COM)</span>
               </div>
               <button type="button" class="gem-gadget fuller" id="btnWinFullerCpm" aria-label="Toggle Single or Tiled layout" title="Toggle Single / Tiled 2x2 Layout">&#9670;</button>
             </div>
@@ -381,7 +407,7 @@
 
                 <div>
                   <div class="row-between">
-                    <strong>Flat Cartridge *.P File Buffer (Editable)</strong>
+                    <label class="tty-panel-label" for="rawPTextarea">Flat Cartridge *.P File Buffer (Editable)</label>
                     <div class="btn-row">
                       <button type="button" class="gem-btn" id="btnApplyCustomP">Parse &amp; Plot Buffer</button>
                       <button type="button" class="gem-btn" id="btnInspectP">Inspect .P (Read-Only)</button>
@@ -397,11 +423,11 @@
           </section>
 
           <!-- AES WINDOW 3: Canonical Study & Schema Inspector -->
-          <section class="gem-window" id="win-inspector" data-aes-window="inspector" data-aes-slot="3" data-active="false" hidden>
+          <section class="gem-window" id="win-inspector" aria-labelledby="winTitleInspector" data-aes-window="inspector" data-aes-slot="3" data-active="false" hidden>
             <div class="gem-titlebar" draggable="true" data-drag-window="inspector">
               <button type="button" class="gem-gadget closer" id="btnWinCloserInspector" aria-label="Reset Inspector view" title="Reset Inspector to Session Summary">&#9632;</button>
               <div class="gem-title-stripes">
-                <span class="gem-title-text">CANONICAL 10-SAMPLE STUDY &amp; SCHEMA INSPECTOR</span>
+                <span class="gem-title-text" id="winTitleInspector">CANONICAL 10-SAMPLE STUDY &amp; SCHEMA INSPECTOR</span>
               </div>
               <button type="button" class="gem-gadget fuller" id="btnWinFullerInspector" aria-label="Toggle Single or Tiled layout" title="Toggle Single / Tiled 2x2 Layout">&#9670;</button>
             </div>
@@ -478,14 +504,14 @@
                 <!-- Cartridge JSON & VDI/AES Spec Viewer -->
                 <div class="vdi-frame">
                   <div class="row-between">
-                    <div class="ctrl-group">
+                    <div class="ctrl-group" role="group" aria-label="Inspect Artifact Document">
                       <span class="ctrl-label">Inspect Artifact:</span>
-                      <button type="button" class="gem-btn selected" data-docview="summary">session_summary.json</button>
-                      <button type="button" class="gem-btn" data-docview="event">autonomy_event.json</button>
-                      <button type="button" class="gem-btn" data-docview="profile">patient_profile.json</button>
-                      <button type="button" class="gem-btn" data-docview="schema">autonomy_schema_v1.json</button>
-                      <button type="button" class="gem-btn" data-docview="vector10">study10_parity.json</button>
-                      <button type="button" class="gem-btn" data-docview="gemc">VDI/AES Spec</button>
+                      <button type="button" class="gem-btn selected" data-docview="summary" aria-pressed="true">session_summary.json</button>
+                      <button type="button" class="gem-btn" data-docview="event" aria-pressed="false">autonomy_event.json</button>
+                      <button type="button" class="gem-btn" data-docview="profile" aria-pressed="false">patient_profile.json</button>
+                      <button type="button" class="gem-btn" data-docview="schema" aria-pressed="false">autonomy_schema_v1.json</button>
+                      <button type="button" class="gem-btn" data-docview="vector10" aria-pressed="false">study10_parity.json</button>
+                      <button type="button" class="gem-btn" data-docview="gemc" aria-pressed="false">VDI/AES Spec</button>
                     </div>
                     <div class="ctrl-group">
                       <button type="button" class="gem-btn" id="btnCopyDoc">Copy View</button>
@@ -510,7 +536,7 @@
     <div class="gem-modal-backdrop" id="gemAlertBackdrop" role="dialog" aria-modal="true" aria-labelledby="gemAlertLines" hidden>
       <div class="gem-dialog">
         <div class="gem-alert-body">
-          <canvas id="gemAlertIconCanvas" width="40" height="40"></canvas>
+          <canvas id="gemAlertIconCanvas" width="40" height="40" aria-hidden="true"></canvas>
           <div class="gem-alert-lines" id="gemAlertLines"></div>
         </div>
         <div class="modal-preview-line" id="gemRawStringPreview"></div>
@@ -532,9 +558,9 @@
         <input type="text" class="gem-input" id="fselSelInput" value="S07W3D2K.P" readonly />
 
         <div class="fsel-footer-row">
-          <label class="gem-alert-btn file-upload-label">
+          <label class="gem-alert-btn file-upload-label" for="localFileUpload">
             Import Local .P/.JSON
-            <input type="file" id="localFileUpload" class="visually-hidden" accept=".p,.P,.json,.txt" />
+            <input type="file" id="localFileUpload" class="visually-hidden" aria-label="Import local .P or .JSON file" accept=".p,.P,.json,.txt" />
           </label>
           <div class="btn-row">
             <button type="button" class="gem-alert-btn default-btn" id="btnFselOk">OK</button>
@@ -544,41 +570,41 @@
       </div>
     </div>
 
-    <!-- Commercial IP Lock Read-Only Inspection Modal -->
+    <!-- Read-Only Browser Scope Read-Only Inspection Modal -->
     <div class="gem-modal-backdrop" id="gemInspectBackdrop" role="dialog" aria-modal="true" aria-labelledby="inspectModalTitle" hidden>
       <div class="gem-dialog gem-dialog-wide">
         <div class="row-between">
           <div>
             <div class="modal-heading" id="inspectModalTitle">Read-Only Artifact Inspection</div>
-            <div class="muted-note" id="inspectModalSub">Commercial IP Lock sandbox: read-only preview.</div>
+            <div class="muted-note" id="inspectModalSub">Read-only browser preview: read-only preview.</div>
           </div>
           <button type="button" class="gem-alert-btn" id="btnCloseInspectModal">Close</button>
         </div>
         <pre class="code-viewer" id="inspectModalPre" tabindex="0"></pre>
         <div class="gem-alert-buttons">
-          <a class="gem-alert-btn default-btn" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
+          <a class="gem-alert-btn default-btn" href="../buy/index.html?track=autonomy">Editions & SHA-384 Checksums &rarr;</a>
         </div>
       </div>
     </div>
   </div>
 
-  <footer class="zs-footer" aria-label="NuClide Research footer">
+  <footer class="zs-footer" aria-label="Nuclide Research footer">
     <div class="zs-shell">
       <div class="zs-footer-grid">
         <div>
-          <h3>NuClide Research</h3>
+          <h3>Nuclide Research</h3>
           <ul>
             <li><a href="../index.html">Home (Zoe | Ablation)</a></li>
             <li><a href="../zoe/index.html">Zoe Conversation Room</a></li>
-            <li><a href="../slides/index.html">Research Slides Digest</a></li>
+            <li><a href="../slides/index.html">9 Slide Decks</a></li>
             <li><a href="../autonomy-lab/index.html">Autonomy Lab &amp; Tomography</a></li>
           </ul>
         </div>
         <div>
-          <h3>Platforms &amp; Licensing</h3>
+          <h3>Tools &amp; Checksums</h3>
           <ul>
             <li><a href="../ablation/index.html">Ablation v3.0 + GEM Workbench</a></li>
-            <li><a href="../buy/index.html?track=autonomy">Buy &amp; Pricing Configurator</a></li>
+            <li><a href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums</a></li>
             <li><a href="../values/index.html">Values &amp; Constitution</a></li>
             <li><a href="#win-inspector">10-Sample Study &amp; Schema</a></li>
           </ul>
@@ -593,7 +619,7 @@
         </div>
       </div>
 
-      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants">
+      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants" role="group">
         <span class="zs-inv-pill">advisory_only=True</span>
         <span class="zs-inv-pill">clinical_action_authorized=False</span>
         <span class="zs-inv-pill">cure_claim=False</span>
@@ -604,15 +630,15 @@
       </div>
 
       <p class="zs-colophon">
-        NuClide Research &middot; Creative Intelligence &middot; Zoe Swellmark GEM (1986) Autonomy Workstation &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Non-clinical computational research instrumentation only.
+        Nuclide Research &middot; Creative Intelligence &middot; Zoe Swellmark GEM (1986) Autonomy Workstation &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Non-clinical computational research instrumentation only.
       </p>
     </div>
   </footer>
 
-  <script src="../chrome.js?v=zoe63" defer></script>
-  <script src="../split-system.js?v=zoe63" defer></script>
-  <script src="./gem_engine.js?v=zoe63" defer></script>
-  <script src="./presets.js?v=zoe63" defer></script>
-  <script src="./app.js?v=zoe63" defer></script>
+  <script src="../chrome.js?v=zoe64" defer></script>
+  <script src="../split-system.js?v=zoe64" defer></script>
+  <script src="./gem_engine.js?v=zoe64" defer></script>
+  <script src="./presets.js?v=zoe64" defer></script>
+  <script src="./app.js?v=zoe64" defer></script>
 </body>
 </html>

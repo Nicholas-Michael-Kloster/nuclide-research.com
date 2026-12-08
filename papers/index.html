@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Nuclide Research">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#09090B">
+  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False">
+  <title>Research Papers &amp; Technical Monographs (12 Open-Access Papers) | Nicholas Michael Kloster | Nuclide Research</title>
+  <meta name="description" content="Nicholas Michael Kloster publishes 12 open-access technical monographs at Nuclide Research covering 37+ ISA binary verification, scoped symbolic execution, epistemic abstention, trajectory safety, lock-free CAS deduplication, and CNSA 2.0 cryptographic auditing.">
+  <link rel="canonical" href="https://nuclide-research.com/papers/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nuclide Research">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Research Papers &amp; Technical Monographs (12 Open-Access Papers) | Nuclide Research">
+  <meta property="og:description" content="Read 12 open-access technical monographs by Nicholas Michael Kloster with empirical benchmarks, preserved negative controls, BibTeX citations, and paired browser workbenches.">
+  <meta property="og:url" content="https://nuclide-research.com/papers/">
+  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1116">
+  <meta property="og:image:height" content="2000">
+  <meta property="og:image:alt" content="12 open-access technical monographs by Nicholas Michael Kloster at Nuclide Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@nuclideresearch">
+  <meta name="twitter:url" content="https://nuclide-research.com/papers/">
+  <meta name="twitter:title" content="Research Papers &amp; Technical Monographs (12 Open-Access Papers) | Nuclide Research">
+  <meta name="twitter:description" content="Read 12 open-access technical monographs by Nicholas Michael Kloster with empirical benchmarks, preserved negative controls, BibTeX citations, and paired browser workbenches.">
+  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta name="twitter:image:alt" content="12 open-access technical monographs by Nicholas Michael Kloster at Nuclide Research">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../styles.css?v=zoe64">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe64">
+  <link rel="stylesheet" href="../split-system.css?v=zoe64">
+  <link rel="stylesheet" href="./papers.css?v=zoe64">
+</head>
+<body class="zs-page-body" data-theme="nocturnal" data-aura="aqua">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" tabindex="-1">
+    <!-- ====================================================================
+         01 / EDITORIAL MONOGRAPH LIBRARY HERO
+         ==================================================================== -->
+    <section class="zs-section pp-hero" id="papers-top" aria-labelledby="ppHeroHeading">
+      <div class="zs-shell">
+        <div class="pp-hero-grid">
+          <div class="pp-hero-copy">
+            <div class="zs-kicker">
+              <img class="pp-emblem" src="../assets/zoe-gem.svg" width="18" height="18" alt="" aria-hidden="true">
+              <span>OPEN-ACCESS TECHNICAL MONOGRAPHS &middot; ZERO TELEMETRY</span>
+            </div>
+            <h1 class="pp-h1" id="ppHeroHeading">Research Papers &amp; Technical Monographs</h1>
+            <p class="zs-lead pp-lead">
+              <strong>Nicholas Michael Kloster</strong> writes 12 open-access technical papers (NR-2026-01 to NR-2026-12) on binary analysis, symbolic execution, abstention gates, lock-free concurrency, and CNSA 2.0 crypto audits. Every paper keeps its negative controls visible and links to a browser demo.
+            </p>
+            <div class="pp-hero-actions">
+              <a class="zs-btn zs-btn-primary" href="#monograph-bench">Read All 12 Monographs &darr;</a>
+              <a class="zs-btn zs-btn-ghost" href="../portfolio/index.html">Author Portfolio &amp; 6 CVEs &rarr;</a>
+              <a class="zs-btn zs-btn-ghost" href="../labs/index.html#complete-arsenal">Browse All 1,008 Repositories and Tools &rarr;</a>
+              <a class="zs-btn zs-btn-quiet" href="https://medium.com/@zellkernel" rel="noopener noreferrer">Medium Essays (@zellkernel) &nearr;</a>
+              <a class="zs-btn zs-btn-quiet" href="../research-universe/index.html">24-Monograph Domain Map &rarr;</a>
+            </div>
+          </div>
+
+          <div class="pp-metrics-card tabular-nums" aria-label="Research library verification summary" role="group">
+            <div class="pp-metric-cell">
+              <span class="pp-metric-lbl">Open Monographs</span>
+              <strong class="pp-metric-val">12 Full Papers</strong>
+            </div>
+            <div class="pp-metric-cell">
+              <span class="pp-metric-lbl">Symbolic Theorems</span>
+              <strong class="pp-metric-val">16/16 Residual 0</strong>
+            </div>
+            <div class="pp-metric-cell">
+              <span class="pp-metric-lbl">Empirical Shootout</span>
+              <strong class="pp-metric-val">142,456+ Samples</strong>
+            </div>
+            <div class="pp-metric-cell">
+              <span class="pp-metric-lbl">Verification</span>
+              <strong class="pp-metric-val">Offline &middot; 0 Telemetry</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 / INTERACTIVE 12-PAPER CATALOG & FULL MONOGRAPH READER
+         ==================================================================== -->
+    <section class="zs-section zs-section-alt" id="monograph-bench" aria-labelledby="ppBenchHeading">
+      <div class="zs-shell">
+        <div class="pp-toolbar">
+          <div class="pp-toolbar-head">
+            <div>
+              <span class="zs-kicker">TECHNICAL PAPERS (NR-2026-01 TO NR-2026-12)</span>
+              <h2 class="pp-h2" id="ppBenchHeading">Filter, Inspect &amp; Cite Technical Papers</h2>
+            </div>
+            <span class="pp-count-pill tabular-nums" id="ppMatchCount" aria-live="polite">Showing 12 of 12 monographs</span>
+          </div>
+
+          <div class="pp-controls-row">
+            <div class="pp-search-wrap">
+              <label class="sr-only" for="ppSearchInput">Search research papers by topic, method, or metric</label>
+              <input
+                type="search"
+                id="ppSearchInput"
+                class="pp-search-input"
+                placeholder="Search by PIE symbolic execution, BEAM IFF, CAS lock-free, CNSA 2.0, abstention..."
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact" id="ppClearBtn" hidden>Reset Filter</button>
+            </div>
+
+            <div class="pp-domain-tabs tabular-nums" id="ppDomainTabs" role="tablist" aria-label="Filter research papers by technical domain">
+              <button type="button" class="pp-tab-btn is-active" role="tab" aria-selected="true" aria-controls="ppCatalogList" data-paper-cat="all">All 12 Papers</button>
+              <button type="button" class="pp-tab-btn" role="tab" aria-selected="false" aria-controls="ppCatalogList" data-paper-cat="binary">Binary &amp; Symbolic (5)</button>
+              <button type="button" class="pp-tab-btn" role="tab" aria-selected="false" aria-controls="ppCatalogList" data-paper-cat="epistemic">Epistemic &amp; AI Safety (4)</button>
+              <button type="button" class="pp-tab-btn" role="tab" aria-selected="false" aria-controls="ppCatalogList" data-paper-cat="systems">Concurrency &amp; Crypto (2)</button>
+              <button type="button" class="pp-tab-btn" role="tab" aria-selected="false" aria-controls="ppCatalogList" data-paper-cat="embodied">Hardware &amp; Optics (1)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pp-bench-layout">
+          <!-- Left column: 12 Semantic Paper Cards -->
+          <div class="pp-catalog-list" id="ppCatalogList">
+            <article class="zs-card pp-paper-card is-selected" id="paper-spectral-filtration" data-paper-id="NR-2026-01" data-paper-cat="epistemic">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-01 &middot; EPISTEMIC CALCULUS</span>
+                <span class="pp-metric-badge">16/16 SymPy &middot; 142,456+ Samples</span>
+              </div>
+              <h3>Threshold-Cardinality Spectral Filtration &amp; Causal Selective Abstention</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Integrates support counts across probability bars with 1.22e-15 quadrature precision across 16 models. Closed-loop abstention scores +34.52 reward versus -45.07 blind commit (p = 8.50e-7) and keeps all negative controls.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-01">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../autonomy-lab/index.html">Live Autonomy Lab &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-anytime-stopping" data-paper-id="NR-2026-02" data-paper-cat="epistemic">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-02 &middot; SEQUENTIAL STOPPING</span>
+                <span class="pp-metric-badge">0/200 Null False Alarms</span>
+              </div>
+              <h3>Finite-Sample Anytime Sequential Stopping &amp; Unbiased U-Statistic Concentration</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Removes small-sample plug-in bias with an exact pairwise U-statistic. Stops at 16 token draws (+8.2 SD) on real signal while holding 0/200 false alarms on uniform noise.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-02">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../zoe/index.html">Live Decision Gate &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-bounded-binary" data-paper-id="NR-2026-03" data-paper-cat="binary">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-03 &middot; BINARY VERIFICATION</span>
+                <span class="pp-metric-badge">37+ ISAs &middot; 343 Passes</span>
+              </div>
+              <h3>Semantic Binary Analysis &amp; Bounded Execution Space Reduction</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Cuts 2^64 path growth in stripped binaries across 37+ ISAs. Combines input interval splitting, bounded loop unrolling, and syscall stubs before Z3 witness solving.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-03">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../ablation-v3/index.html">Ablation v3.0 Portal &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-scoped-pie" data-paper-id="NR-2026-04" data-paper-cat="binary">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-04 &middot; SYMBOLIC EXECUTION</span>
+                <span class="pp-metric-badge">105 MB Stripped PIE Targets</span>
+              </div>
+              <h3>Scoped Symbolic Execution &amp; Algebraic Struct Recovery in Stripped PIE Binaries</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Recovers C++ vtables, struct offsets, and path witnesses in 105 MB stripped PIE binaries under 2 GB RAM. Zero-base alignment and call-slice seeding avoid global CFG exhaustion.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-04">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../ablation/index.html">Ablation Architecture &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-vectorized-disasm" data-paper-id="NR-2026-05" data-paper-cat="binary">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-05 &middot; FIRMWARE TRIAGE</span>
+                <span class="pp-metric-badge">-89.4% CRT Boilerplate</span>
+              </div>
+              <h3>Vectorized Multi-ISA Displacement Scanning &amp; CRT Boilerplate Subtraction</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Subtracts 89.4% of compiler runtime and SDK noise from monolithic firmware builds. Pairs vectorized RIP-relative displacement scans with CellGemma graph min-cuts.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-05">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../ablation-v3/index.html">Noise-Ablation Funnel &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-beam-iff" data-paper-id="NR-2026-06" data-paper-cat="binary">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-06 &middot; BYTECODE FORENSICS</span>
+                <span class="pp-metric-badge">EA IFF 85 &middot; Atom/AtU8</span>
+              </div>
+              <h3>BEAM IFF Container Integrity &amp; Atom-Table Obfuscation Detection</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Flags chunk stuffing, stripped debug headers, and altered Atom/AtU8 tables in Erlang and Elixir BEAM containers. Checks 4-byte EA IFF 85 chunk alignment in one offline pass.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-06">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../ablation-v3/index.html">ISA &amp; Container Atlas &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-bloom-cas" data-paper-id="NR-2026-07" data-paper-cat="systems">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-07 &middot; LOCK-FREE CONCURRENCY</span>
+                <span class="pp-metric-badge">1,000+ Workers &middot; 0 Mutexes</span>
+              </div>
+              <h3>Two-Layer Lock-Free Probabilistic + Atomic CAS Deduplication at Scale</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Deduplicates keys across 1,000+ workers in 48 MB RAM with zero mutexes. A 16 MB L3 bitset drops 98% of repeats before a 32 MB atomic CAS ring confirms hits.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-07">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../edge-stack/index.html">Native C99/Rust Bench &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-compliance-cascade" data-paper-id="NR-2026-08" data-paper-cat="epistemic">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-08 &middot; TRAJECTORY SAFETY</span>
+                <span class="pp-metric-badge">Multi-Turn Drift Guard</span>
+              </div>
+              <h3>The Autoregressive Compliance Cascade: Sequential Drift &amp; Trajectory Circuit Breakers</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Halts multi-turn compliance drift with stateless per-turn invariant checks. Shows how small single-turn concessions compound in the prompt prefix until they break initial safety bounds.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-08">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../tomography-arena/index.html">Tomography Arena &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-context-isolation" data-paper-id="NR-2026-09" data-paper-cat="epistemic">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-09 &middot; CHANNEL ISOLATION</span>
+                <span class="pp-metric-badge">71/71 Bridge Verified</span>
+              </div>
+              <h3>Conversational Trajectory Manipulation, Context Isolation &amp; Dual-Path Validation</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Blocks prompt-channel hijacking by tagging external data with untrusted_context=True. Cross-checks natural-language answers against a structured query pipeline (71/71 checks pass).
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-09">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../unified-architecture/index.html#consensus-bridge">Consensus Bridge &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-verification-asymmetry" data-paper-id="NR-2026-10" data-paper-cat="binary">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-10 &middot; FORMAL COMPLEXITY</span>
+                <span class="pp-metric-badge">Algebraic Postconditions</span>
+              </div>
+              <h3>Verification-Exploitation Asymmetry in High-Dimensional State Systems</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Narrows the cost gap between finding one bug and verifying all reachable paths. Dominance-frontier guards and capability-scoped interfaces reduce exponential search to local checks.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-10">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../values/index.html">Epistemic Firewall &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-cnsa-cbom" data-paper-id="NR-2026-11" data-paper-cat="systems">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-11 &middot; POST-QUANTUM CRYPTO</span>
+                <span class="pp-metric-badge">CNSA 2.0 &middot; CycloneDX 1.5</span>
+              </div>
+              <h3>Zero-Cloud CNSA 2.0 Cryptographic Bill of Materials (CBOM) &amp; Post-Quantum Auditing</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Scans source trees and binaries offline against CNSA 2.0 transition rules (ML-KEM, ML-DSA, AES-256, SHA-384). Emits signed CycloneDX 1.5 CBOM and SARIF 2.1.0 files.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-11">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../buy/index.html#downloads">SHA-384 Merkle Manifest &rarr;</a>
+              </div>
+            </article>
+
+            <article class="zs-card pp-paper-card" id="paper-actuation-optics" data-paper-id="NR-2026-12" data-paper-cat="embodied">
+              <div class="pp-card-meta tabular-nums">
+                <span class="pp-paper-code">NR-2026-12 &middot; HARDWARE &amp; OPTICS</span>
+                <span class="pp-metric-badge">0-ULP &middot; 88/88 ASan/UBSan</span>
+              </div>
+              <h3>Fail-Passive Hardware Actuation Bounds, 0-ULP Kernels &amp; Scheimpflug Optical Tomography</h3>
+              <p class="pp-author-line">Nicholas Michael Kloster &middot; Nuclide Research Monograph (2026)</p>
+              <p class="pp-card-desc">
+                Clamps multi-DOF hardware motion behind motor-halt interlocks and human sign-off. Verifies 0.000e+00 ULP parity across six runtimes and optical MTF sharpness bounds.
+              </p>
+              <div class="pp-card-actions">
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact pp-read-btn" data-open-paper="NR-2026-12">Open in Monograph Reader</button>
+                <a class="pp-bench-link" href="../universal-kernel/index.html">0-ULP 6-Runtime Kernel &rarr;</a>
+              </div>
+            </article>
+
+            <div class="pp-empty-box" id="ppEmptyState" hidden>
+              <p>No monographs match the current search filter.</p>
+              <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact" id="ppEmptyResetBtn">Show All 12 Monographs</button>
+            </div>
+          </div>
+
+          <!-- Right column: Double-Ruled Full Monograph Reader Sheet -->
+          <aside class="pp-reader-sheet" id="paperReaderPanel" aria-labelledby="ppReaderTitle">
+            <div class="pp-reader-top">
+              <div>
+                <span class="pp-paper-code tabular-nums" id="ppReaderCode">NR-2026-01 &middot; EPISTEMIC CALCULUS</span>
+                <h3 class="pp-reader-title" id="ppReaderTitle">Threshold-Cardinality Spectral Filtration &amp; Causal Selective Abstention</h3>
+                <p class="pp-reader-byline" id="ppReaderByline">Nicholas Michael Kloster &middot; Open-Access Technical Monograph</p>
+              </div>
+              <svg class="pp-orbit-seal" viewBox="0 0 56 56" width="44" height="44" role="img" aria-label="Nuclide archival monograph verification seal">
+                <circle class="pp-seal-ring" cx="28" cy="28" r="25" fill="none" stroke-width="1"/>
+                <ellipse class="pp-seal-aqua" cx="28" cy="28" rx="10" ry="22" fill="none" stroke-width="1.4"/>
+                <ellipse class="pp-seal-gold" cx="28" cy="28" rx="22" ry="10" fill="none" stroke-width="1.4"/>
+                <circle class="pp-seal-core" cx="28" cy="28" r="3"/>
+              </svg>
+            </div>
+
+            <div class="pp-reader-section">
+              <h4>I. Abstract &amp; Problem Formulation</h4>
+              <p id="ppReaderAbstract"></p>
+            </div>
+
+            <div class="pp-reader-section">
+              <div class="pp-arch-head">
+                <h4>II. Formal Architecture &amp; Method</h4>
+                <span class="pp-pipe-domain-pill tabular-nums" id="ppPipelineDomainBadge">DOMAIN PIPELINE &middot; EPISTEMIC &amp; AI SAFETY</span>
+              </div>
+              <figure class="pp-pipeline-figure" id="ppPipelineFigure" data-pipe-domain="epistemic">
+                <svg class="pp-pipeline-svg" id="ppPipelineSvg" data-pipe-domain="epistemic" viewBox="0 0 600 108" role="img" aria-labelledby="ppPipelineTitle ppPipelineDesc">
+                  <title id="ppPipelineTitle">Domain Architectural Verification Pipeline</title>
+                  <desc id="ppPipelineDesc">Three-stage deterministic architecture schematic updating dynamically for Binary and Symbolic, Epistemic and AI Safety, Concurrency and Crypto, and Hardware and Optics monographs.</desc>
+                  <rect class="pp-pipe-bg" x="1" y="1" width="598" height="106" rx="10"/>
+                  <rect class="pp-pipe-box" x="14" y="12" width="172" height="84" rx="8"/>
+                  <rect class="pp-pipe-box" x="214" y="12" width="172" height="84" rx="8"/>
+                  <rect class="pp-pipe-box pp-pipe-box-gate" x="414" y="12" width="172" height="84" rx="8"/>
+                  <line class="pp-pipe-arrow" x1="188" y1="54" x2="210" y2="54"/>
+                  <polyline class="pp-pipe-arrow" points="205,49 211,54 205,59" fill="none"/>
+                  <line class="pp-pipe-arrow" x1="388" y1="54" x2="410" y2="54"/>
+                  <polyline class="pp-pipe-arrow" points="405,49 411,54 405,59" fill="none"/>
+                  <text class="pp-pipe-kicker" id="ppPipeS1Kicker" x="100" y="34" text-anchor="middle">STAGE 01 &middot; ISOLATE</text>
+                  <text class="pp-pipe-label" id="ppPipeS1Label" x="100" y="57" text-anchor="middle">Context &amp; Stream</text>
+                  <text class="pp-pipe-sub" id="ppPipeS1Sub" x="100" y="78" text-anchor="middle">Untrusted envelope</text>
+                  <text class="pp-pipe-kicker" id="ppPipeS2Kicker" x="300" y="34" text-anchor="middle">STAGE 02 &middot; CALIBRATE</text>
+                  <text class="pp-pipe-label" id="ppPipeS2Label" x="300" y="57" text-anchor="middle">Sorted-Knot Norm</text>
+                  <text class="pp-pipe-sub" id="ppPipeS2Sub" x="300" y="78" text-anchor="middle">1.22e-15 quadrature</text>
+                  <text class="pp-pipe-kicker" id="ppPipeS3Kicker" x="500" y="34" text-anchor="middle">STAGE 03 &middot; GATE</text>
+                  <text class="pp-pipe-label" id="ppPipeS3Label" x="500" y="57" text-anchor="middle">Answer / Ask / Halt</text>
+                  <text class="pp-pipe-sub" id="ppPipeS3Sub" x="500" y="78" text-anchor="middle">0/200 null bluffs</text>
+                </svg>
+                <figcaption class="pp-pipeline-caption" id="ppPipelineCaption">Epistemic &amp; AI Safety pipeline: untrusted-context envelope isolation -&gt; unbiased finite-sample concentration -&gt; stateless Answer / Ask / Abstain circuit breaker.</figcaption>
+              </figure>
+              <ul class="pp-method-list" id="ppReaderMethod"></ul>
+            </div>
+
+            <div class="pp-reader-section">
+              <h4>III. Empirical Verification &amp; Preserved Negative Controls</h4>
+              <div class="pp-evidence-box">
+                <p class="pp-ev-positive" id="ppReaderPositive"></p>
+                <p class="pp-ev-negative" id="ppReaderNegative"></p>
+              </div>
+            </div>
+
+            <div class="pp-reader-section">
+              <div class="pp-cite-head">
+                <h4>IV. BibTeX Citation &amp; Paired Live Workbench</h4>
+                <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact" id="ppCopyBibtexBtn" data-copy-target="ppBibtexOut">Copy BibTeX</button>
+              </div>
+              <pre class="pp-bibtex tabular-nums" id="ppBibtexOut" tabindex="0" aria-label="BibTeX citation record"></pre>
+              <div class="pp-reader-links">
+                <a class="zs-btn zs-btn-primary zs-btn-compact" id="ppReaderBenchLink" href="../autonomy-lab/index.html">Launch Paired Live Workbench &rarr;</a>
+                <a class="zs-btn zs-btn-quiet zs-btn-compact" href="../portfolio/index.html">View Author Portfolio &amp; CVEs &rarr;</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="labs-invariants-box pp-invariants-box" aria-labelledby="ppInvariantsHeading" role="region">
+          <div class="labs-invariants-head">
+            <h3 id="ppInvariantsHeading">Seven Canonical Constitutional Invariants</h3>
+            <span>Enforced across all 12 open-access monographs, benchmarks, and non-clinical computational studies</span>
+          </div>
+          <div class="zs-invariants-bar" aria-label="Seven canonical constitutional invariants" role="group">
+            <span class="zs-inv-pill">advisory_only=True</span>
+            <span class="zs-inv-pill">clinical_action_authorized=False</span>
+            <span class="zs-inv-pill">cure_claim=False</span>
+            <span class="zs-inv-pill">wet_lab_validation_required=True</span>
+            <span class="zs-inv-pill">sentience_claimed=False</span>
+            <span class="zs-inv-pill">zoe_clone_claimed=False</span>
+            <span class="zs-inv-pill">l5_agi_qualified=False</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="zs-crosslink-strip" aria-label="Repositories, Word Uniqueness, and Collected Poems" role="navigation">
+    <a class="zs-btn-secondary" href="../labs/index.html#complete-arsenal">Browse All 1,008 Repositories and Tools &rarr;</a>
+    <a class="zs-btn-secondary" href="../word-uniqueness/index.html">Word Uniqueness Calculator &rarr;</a>
+    <a class="zs-btn-secondary" href="../collected-poems/index.html">Collected Poems (Books I-XV &middot; 1,017 Poems) &rarr;</a>
+  </div>
+  <footer class="zs-footer" aria-label="Nuclide Research footer">
+    <div class="zs-shell">
+      <div class="zs-footer-grid">
+        <div>
+          <h3>Open Research &amp; Author</h3>
+          <ul>
+            <li><a href="./index.html">Research Papers &amp; Monographs (12)</a></li>
+            <li><a href="../portfolio/index.html">Nicholas Michael Kloster Portfolio</a></li>
+            <li><a href="../research-universe/index.html">24-Monograph Research Universe</a></li>
+            <li><a href="../slides/index.html">9 Slide Decks Across 8 Areas</a></li>
+            <li><a href="../collected-poems/index.html">Collected Poems (Books I-XV, 1,017 Poems)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Flagship Workbenches</h3>
+          <ul>
+            <li><a href="../index.html">Platform Overview</a></li>
+            <li><a href="../ablation-v3/index.html">Ablation v3.0 + GEM Portal</a></li>
+            <li><a href="../zoe/index.html">Zoe AI Conversation Room</a></li>
+            <li><a href="../labs/index.html">Engineering Labs Directory (20)</a></li>
+            <li><a href="../labs/index.html#complete-arsenal">Browse All 1,008 Repositories and Tools</a></li>
+            <li><a href="../word-uniqueness/index.html">Word Uniqueness Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Governance &amp; Contact</h3>
+          <ul>
+            <li><a href="../values/index.html">Trust &amp; 10-Article Constitution</a></li>
+            <li><a href="../buy/index.html">Editions, Setup &amp; Checksums</a></li>
+            <li><a href="mailto:zoe@nuclide-research.com">zoe@nuclide-research.com</a></li>
+            <li><button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="themeToggle" data-theme-toggle="true">Light</button></li>
+          </ul>
+        </div>
+      </div>
+      <p class="zs-colophon">
+        Nuclide Research Open Monograph Library &middot; Authored by Nicholas Michael Kloster &middot; Non-clinical computational research and defensive binary verification only: <code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../chrome.js?v=zoe64" defer></script>
+  <script src="../split-system.js?v=zoe64" defer></script>
+  <script src="./papers.js?v=zoe64" defer></script>
+</body>
+</html>

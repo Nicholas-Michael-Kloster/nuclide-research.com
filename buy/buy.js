@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/buy/buy.js
-   Interactive Package Selector, Deterministic Pricing Math, Static Order Handoff
+   Open Editions Selector, Deterministic Environment Manifest Builder
    & Circular-Free Live integrity.json Verification Manifest.
    100% Vanilla JS | Strict CSP 'self' | Pure DOM textContent | Zero Telemetry
    ========================================================================== */
@@ -11,32 +11,32 @@
     "tier-ablation-home": {
       id: "tier-ablation-home",
       name: "Ablation Home",
-      priceUsd: 2499,
-      nonCommercial: true,
+      profileBadge: "WORKSTATION PROFILE",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: 1,
       eligibleAddons: false
     },
     "tier-ablation-essential": {
       id: "tier-ablation-essential",
       name: "Ablation Essential",
-      priceUsd: 6999,
-      nonCommercial: false,
+      profileBadge: "2-PACK LIFTER PROFILE",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: null,
       eligibleAddons: false
     },
     "tier-ablation-expert": {
       id: "tier-ablation-expert",
       name: "Ablation Expert",
-      priceUsd: 19999,
-      nonCommercial: false,
+      profileBadge: "SYMBOLIC Z3 PROFILE",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: null,
       eligibleAddons: true
     },
     "tier-ablation-ultimate": {
       id: "tier-ablation-ultimate",
       name: "Ablation Ultimate",
-      priceUsd: 39999,
-      nonCommercial: false,
+      profileBadge: "FULL 37+ ISA SUITE",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: null,
       eligibleAddons: true
     }
@@ -46,24 +46,24 @@
     "tier-zoe-atelier": {
       id: "tier-zoe-atelier",
       name: "Zoe Atelier",
-      priceUsd: 1999,
-      nonCommercial: true,
+      profileBadge: "OFFLINE STUDIO",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: 1,
       packSize: null
     },
     "tier-zoe-partner-pro": {
       id: "tier-zoe-partner-pro",
       name: "Zoe Partner Pro",
-      priceUsd: 4999,
-      nonCommercial: false,
+      profileBadge: "DUAL-PEER RESEARCH",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: null,
       packSize: null
     },
     "tier-zoe-research-lab": {
       id: "tier-zoe-research-lab",
       name: "Zoe Research Lab",
-      priceUsd: 19999,
-      nonCommercial: false,
+      profileBadge: "9-SISTER LAB SUITE",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: null,
       packSize: 5
     }
@@ -72,28 +72,48 @@
   var AUTONOMY_TIERS = {
     "tier-autonomy-lab": {
       id: "tier-autonomy-lab",
-      name: "Swellmark Autonomy Lab License",
-      priceUsd: 7500,
-      nonCommercial: false,
+      name: "Swellmark Autonomy Lab Edition",
+      profileBadge: "TOMOGRAPHY BENCH",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: 1,
       packType: null
     },
     "tier-autonomy-edge-pro": {
       id: "tier-autonomy-edge-pro",
-      name: "GAM-1 Edge SDK & C++/C99/Rust License",
-      priceUsd: 18500,
-      nonCommercial: false,
+      name: "GAM-1 Edge SDK & C++/C99/Rust Suite",
+      profileBadge: "6-RUNTIME 0-ULP SDK",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: null,
       packType: null
     },
     "tier-autonomy-hardware-partner": {
       id: "tier-autonomy-hardware-partner",
-      name: "Hardware Partner & Site Integration Kit",
-      priceUsd: 45000,
-      nonCommercial: false,
+      name: "Hardware & Site Integration Kit",
+      profileBadge: "VESSEL & HARDWARE KIT",
+      availability: "OPEN & AVAILABLE",
       seatsLocked: 1,
       packType: "site"
     }
+  };
+
+  var TRACK_REPOSITORIES = {
+    ablation: [
+      "https://github.com/Nicholas-Michael-Kloster/Ablation",
+      "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com"
+    ],
+    zoe: [
+      "https://github.com/Nicholas-Michael-Kloster/Zoe",
+      "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com"
+    ],
+    bundle: [
+      "https://github.com/Nicholas-Michael-Kloster/Ablation",
+      "https://github.com/Nicholas-Michael-Kloster/Zoe",
+      "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com"
+    ],
+    autonomy: [
+      "https://github.com/Nicholas-Michael-Kloster/Zoe",
+      "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com"
+    ]
   };
 
   var ALLOWED_TIER_IDS = Object.create(null);
@@ -110,14 +130,14 @@
 
   var SETUP_COMMANDS = {
     linux: [
-      "# Verify static site integrity and bootstrapper SHA-384 provenance",
+      "# Verify static site integrity and setup SHA-384 provenance",
       "sha256sum -c --quiet SHA256SUMS.site",
       "python3 forall.py --profile gem --verify-sha384",
       "# Launch unified Ablation + GEM workbench (offline default)",
       "ablation gui firmware.bin"
     ].join("\n"),
     windows: [
-      "# Verify static manifest and bootstrapper checksums (PowerShell)",
+      "# Verify static manifest and setup checksums (PowerShell)",
       "python forall.py --profile gem --verify-sha384",
       "# Launch GEM visual workspace on Windows 10/11 x64",
       "ablation.exe gui firmware.bin"
@@ -155,11 +175,6 @@
       node.textContent = String(text);
     }
     return node;
-  }
-
-  function formatUsd(amount) {
-    var n = Math.round(Number(amount) || 0);
-    return "$" + n.toLocaleString("en-US");
   }
 
   function clampSeats(val) {
@@ -248,49 +263,21 @@
     }
   }
 
-  function computeQuote() {
+  function computeEnvironmentSelection() {
     enforceConstraints();
 
     var hasAblation = state.track === "ablation" || state.track === "bundle";
     var hasZoe = state.track === "zoe" || state.track === "bundle";
     var hasAutonomy = state.track === "autonomy";
-    var ab = ABLATION_TIERS[state.ablationTier];
-    var zoe = ZOE_TIERS[state.zoeTier];
+    var ab = ABLATION_TIERS[state.ablationTier] || ABLATION_TIERS["tier-ablation-expert"];
+    var zoe = ZOE_TIERS[state.zoeTier] || ZOE_TIERS["tier-zoe-partner-pro"];
     var autonomy = AUTONOMY_TIERS[state.autonomyTier] || AUTONOMY_TIERS["tier-autonomy-edge-pro"];
 
-    var effectiveSeats = state.seats;
-    var ablationSubtotal = 0;
-    var addonsSubtotal = 0;
-    var zoeSubtotal = 0;
-    var autonomySubtotal = 0;
-    var zoePacks = 0;
-    var bundleCredit = 0;
-
-    if (hasAblation) {
-      ablationSubtotal = ab.seatsLocked === 1 ? ab.priceUsd : (ab.priceUsd * effectiveSeats);
-      addonsSubtotal = (state.addonTeams ? 4999 : 0) + (state.addonFloating ? 9999 : 0);
+    var effectiveNodes = state.seats;
+    var zoeClusters = 0;
+    if (hasZoe && zoe.id === "tier-zoe-research-lab") {
+      zoeClusters = Math.ceil(effectiveNodes / 5);
     }
-
-    if (hasZoe) {
-      if (zoe.id === "tier-zoe-atelier") {
-        zoeSubtotal = zoe.priceUsd;
-      } else if (zoe.id === "tier-zoe-partner-pro") {
-        zoeSubtotal = zoe.priceUsd * effectiveSeats;
-      } else if (zoe.id === "tier-zoe-research-lab") {
-        zoePacks = Math.ceil(effectiveSeats / 5);
-        zoeSubtotal = zoePacks * zoe.priceUsd;
-      }
-    }
-
-    if (hasAutonomy) {
-      autonomySubtotal = autonomy.seatsLocked === 1 ? autonomy.priceUsd : (autonomy.priceUsd * effectiveSeats);
-    }
-
-    if (state.track === "bundle" && ablationSubtotal > 0 && zoeSubtotal > 0) {
-      bundleCredit = Math.round(zoeSubtotal * 0.15);
-    }
-
-    var annualTotal = ablationSubtotal + addonsSubtotal + zoeSubtotal + autonomySubtotal - bundleCredit;
 
     return {
       track: state.track,
@@ -300,43 +287,45 @@
       ablation: ab,
       zoe: zoe,
       autonomy: autonomy,
-      seats: effectiveSeats,
-      zoePacks: zoePacks,
-      ablationSubtotal: ablationSubtotal,
-      addonsSubtotal: addonsSubtotal,
-      zoeSubtotal: zoeSubtotal,
-      autonomySubtotal: autonomySubtotal,
-      bundleCredit: bundleCredit,
-      annualTotal: annualTotal
+      nodes: effectiveNodes,
+      zoeClusters: zoeClusters,
+      repositories: TRACK_REPOSITORIES[state.track] || TRACK_REPOSITORIES.bundle,
+      statusBadge: "OPEN ACCESS \u00B7 SHA-384 VERIFIED"
     };
   }
 
-  function buildOrderPacket(quote) {
-    var packet = {
-      contract: "nuclide-order-request/v1",
-      track: quote.track,
-      ablation_tier: quote.hasAblation ? quote.ablation.id : null,
-      zoe_tier: quote.hasZoe ? quote.zoe.id : null,
-      autonomy_tier: quote.hasAutonomy ? quote.autonomy.id : null,
-      seats: quote.seats,
-      zoe_packs: quote.hasZoe && quote.zoe.id === "tier-zoe-research-lab" ? quote.zoePacks : null,
-      addons: {
-        teams_collaboration: Boolean(quote.hasAblation && state.addonTeams),
-        floating_seat_server: Boolean(quote.hasAblation && state.addonFloating)
+  function buildEnvironmentManifest(selection) {
+    return {
+      contract: "nuclide-open-environment-manifest/v1",
+      availability: "OPEN & AVAILABLE",
+      verification_status: selection.statusBadge,
+      track: selection.track,
+      selected_editions: {
+        ablation_edition: selection.hasAblation ? selection.ablation.id : null,
+        ablation_profile: selection.hasAblation ? selection.ablation.profileBadge : null,
+        zoe_edition: selection.hasZoe ? selection.zoe.id : null,
+        zoe_profile: selection.hasZoe ? selection.zoe.profileBadge : null,
+        autonomy_edition: selection.hasAutonomy ? selection.autonomy.id : null,
+        autonomy_profile: selection.hasAutonomy ? selection.autonomy.profileBadge : null
+      },
+      ablation_tier: selection.hasAblation ? selection.ablation.id : null,
+      zoe_tier: selection.hasZoe ? selection.zoe.id : null,
+      autonomy_tier: selection.hasAutonomy ? selection.autonomy.id : null,
+      nodes: selection.nodes,
+      lab_clusters: selection.hasZoe && selection.zoe.id === "tier-zoe-research-lab" ? selection.zoeClusters : null,
+      modules: {
+        teams_collaboration: Boolean(selection.hasAblation && state.addonTeams),
+        distributed_lab_coordinator: Boolean(selection.hasAblation && state.addonFloating)
       },
       target_os: state.os,
       runtime_profile: state.profile,
       organization: state.org.trim() || null,
       contact_email: state.email.trim() || null,
-      pricing_usd: {
-        ablation_subtotal: quote.ablationSubtotal,
-        addons_subtotal: quote.addonsSubtotal,
-        zoe_subtotal: quote.zoeSubtotal,
-        autonomy_subtotal: quote.autonomySubtotal,
-        bundle_credit_15pct: quote.bundleCredit,
-        annual_total: quote.annualTotal
-      },
-      billing_notice: "Static order packet only. Zero third-party payment processors, credit card capture, or telemetry scripts are loaded.",
+      github_repositories: selection.repositories,
+      merkle_manifest: "SHA256SUMS.site",
+      integrity_tree: "integrity.json",
+      bootstrap_verify_cmd: "python3 forall.py --profile gem --verify-sha384",
+      privacy_notice: "Deterministic local environment manifest only. Zero analytics, zero telemetry, and zero external network calls.",
       constitutional: {
         advisory_only: true,
         clinical_action_authorized: false,
@@ -347,7 +336,6 @@
         l5_agi_qualified: false
       }
     };
-    return packet;
   }
 
   function addSummaryRow(listEl, label, value, extraClass) {
@@ -358,7 +346,7 @@
   }
 
   function renderUI() {
-    var quote = computeQuote();
+    var sel = computeEnvironmentSelection();
 
     // 1. Track tabs & panel visibility
     var trackBtns = document.querySelectorAll("#buyTrackTabs [data-track]");
@@ -373,29 +361,29 @@
     var zoePanel = document.getElementById("buyZoePanel");
     var autonomyPanel = document.getElementById("buyAutonomyPanel");
     if (abPanel) {
-      abPanel.hidden = !quote.hasAblation;
+      abPanel.hidden = !sel.hasAblation;
     }
     if (zoePanel) {
-      zoePanel.hidden = !quote.hasZoe;
+      zoePanel.hidden = !sel.hasZoe;
     }
     if (autonomyPanel) {
-      autonomyPanel.hidden = !quote.hasAutonomy;
+      autonomyPanel.hidden = !sel.hasAutonomy;
     }
 
     var trackHint = document.getElementById("buyTrackHint");
     if (trackHint) {
       if (state.track === "ablation") {
-        trackHint.textContent = "Configuring Ablation v3.0 + GEM workstation licensing ($2,499 to $39,999 / yr).";
+        trackHint.textContent = "Configuring open Ablation v3.0 + GEM binary verification profiles across 37+ ISAs.";
       } else if (state.track === "zoe") {
-        trackHint.textContent = "Configuring standalone Zoe Creative Intelligence licensing ($1,999, $4,999, or $19,999 / yr per 5-seat pack).";
+        trackHint.textContent = "Configuring standalone Zoe Creative Intelligence offline studio, peer, and 9-Sister lab profiles.";
       } else if (state.track === "autonomy") {
-        trackHint.textContent = "Configuring Autonomy Instrumentation & Kits ($7,500, $18,500/seat, or $45,000 site kit / yr).";
+        trackHint.textContent = "Configuring open Autonomy Tomography Bench, 6-Runtime 0-ULP SDK, and Hardware Integration profiles.";
       } else {
-        trackHint.textContent = "Bundle mode applies a 15% credit to Zoe tiers when paired with any Ablation edition.";
+        trackHint.textContent = "Unified track pairs Ablation v3.0 + GEM binary verification with Zoe Creative Intelligence in one shared offline environment.";
       }
     }
 
-    // 2. Ablation tier buttons
+    // 2. Ablation edition buttons
     var abBtns = document.querySelectorAll("#buyAblationGrid [data-ablation-tier]");
     for (var a = 0; a < abBtns.length; a += 1) {
       var abBtn = abBtns[a];
@@ -405,7 +393,7 @@
       abBtn.setAttribute("aria-checked", isAbSelected ? "true" : "false");
     }
 
-    // 3. Zoe tier buttons & bundle gating
+    // 3. Zoe edition buttons & single-node topology gating
     var zoeBtns = document.querySelectorAll("#buyZoeGrid [data-zoe-tier]");
     for (var z = 0; z < zoeBtns.length; z += 1) {
       var zBtn = zoeBtns[z];
@@ -423,15 +411,15 @@
     var zoeRuleNote = document.getElementById("buyZoeRuleNote");
     if (zoeRuleNote) {
       if (state.track === "bundle" && state.ablationTier === "tier-ablation-home") {
-        zoeRuleNote.textContent = "Ablation Home is locked to 1 non-commercial seat; Zoe Research Lab (5-seat team pack) is disabled in Home bundle mode.";
-      } else if (state.track === "bundle" && state.zoeTier === "tier-zoe-atelier" && quote.seats > 1) {
-        zoeRuleNote.textContent = "Zoe Atelier covers 1 private seat ($1,999 flat with 15% bundle credit) alongside your multi-seat Ablation deployment.";
+        zoeRuleNote.textContent = "Ablation Home targets 1 dedicated workstation node; Zoe Research Lab (5-node cluster suite) is disabled in single-node Home mode.";
+      } else if (state.track === "bundle" && state.zoeTier === "tier-zoe-atelier" && sel.nodes > 1) {
+        zoeRuleNote.textContent = "Zoe Atelier runs on 1 dedicated offline studio node alongside your multi-node Ablation topology.";
       } else {
         zoeRuleNote.textContent = "";
       }
     }
 
-    // 3b. Autonomy tier buttons & rule note
+    // 3b. Autonomy edition buttons & topology note
     var autonomyBtns = document.querySelectorAll("#buyAutonomyGrid [data-autonomy-tier]");
     for (var au = 0; au < autonomyBtns.length; au += 1) {
       var auBtn = autonomyBtns[au];
@@ -443,47 +431,47 @@
 
     var autonomyRuleNote = document.getElementById("buyAutonomyRuleNote");
     if (autonomyRuleNote) {
-      if (quote.hasAutonomy && quote.autonomy.packType === "site") {
-        autonomyRuleNote.textContent = "Hardware Partner & Site Integration Kit is licensed per site (1 site integration license, flat $45,000 / yr).";
-      } else if (quote.hasAutonomy && quote.autonomy.seatsLocked === 1) {
-        autonomyRuleNote.textContent = "Swellmark Autonomy Lab License is locked to 1 seat ($7,500 / yr).";
+      if (sel.hasAutonomy && sel.autonomy.packType === "site") {
+        autonomyRuleNote.textContent = "Hardware & Site Integration Kit configures 1 unified site testbed profile with C99/Rust ABI bindings.";
+      } else if (sel.hasAutonomy && sel.autonomy.seatsLocked === 1) {
+        autonomyRuleNote.textContent = "Swellmark Autonomy Lab Edition configures 1 dedicated tomography workstation node.";
       } else {
         autonomyRuleNote.textContent = "";
       }
     }
 
-    // 4. Seat input & lock rules
+    // 4. Workstation node input & lock rules
     var seatsInput = document.getElementById("buySeatsInput");
     var seatsHelp = document.getElementById("buySeatsHelp");
-    var seatsLocked = (quote.hasAblation && state.ablationTier === "tier-ablation-home") ||
+    var seatsLocked = (sel.hasAblation && state.ablationTier === "tier-ablation-home") ||
       (state.track === "zoe" && state.zoeTier === "tier-zoe-atelier") ||
-      (quote.hasAutonomy && quote.autonomy.seatsLocked === 1);
+      (sel.hasAutonomy && sel.autonomy.seatsLocked === 1);
     if (seatsInput) {
-      seatsInput.value = String(quote.seats);
+      seatsInput.value = String(sel.nodes);
       seatsInput.disabled = seatsLocked;
     }
     if (seatsHelp) {
       if (seatsLocked) {
-        if (quote.hasAutonomy && quote.autonomy.packType === "site") {
-          seatsHelp.textContent = "Locked to 1 site integration license for selected kit.";
-        } else if (quote.hasAutonomy) {
-          seatsHelp.textContent = "Locked to 1 seat for selected autonomy license.";
+        if (sel.hasAutonomy && sel.autonomy.packType === "site") {
+          seatsHelp.textContent = "Locked to 1 site integration testbed for selected kit.";
+        } else if (sel.hasAutonomy) {
+          seatsHelp.textContent = "Locked to 1 dedicated tomography bench node.";
         } else {
-          seatsHelp.textContent = "Locked to 1 private / non-commercial seat for selected edition.";
+          seatsHelp.textContent = "Locked to 1 single-workstation node for selected profile.";
         }
-      } else if (quote.hasZoe && quote.zoe.id === "tier-zoe-research-lab") {
-        var packWord = quote.zoePacks === 1 ? "pack" : "packs";
-        seatsHelp.textContent = quote.seats + (quote.seats === 1 ? " seat" : " seats") + " -> " + quote.zoePacks + " " + packWord + " (up to " + (quote.zoePacks * 5) + " seats).";
+      } else if (sel.hasZoe && sel.zoe.id === "tier-zoe-research-lab") {
+        var clusterWord = sel.zoeClusters === 1 ? "cluster" : "clusters";
+        seatsHelp.textContent = sel.nodes + (sel.nodes === 1 ? " node" : " nodes") + " -> " + sel.zoeClusters + " lab " + clusterWord + " (up to " + (sel.zoeClusters * 5) + " nodes).";
       } else {
-        seatsHelp.textContent = quote.seats + (quote.seats === 1 ? " seat selected." : " seats selected.");
+        seatsHelp.textContent = sel.nodes + (sel.nodes === 1 ? " node configured." : " nodes configured.");
       }
     }
 
-    // 5. Add-on checkboxes
+    // 5. Optional collaboration module checkboxes
     var teamsEl = document.getElementById("buyAddonTeams");
     var floatEl = document.getElementById("buyAddonFloating");
 
-    var addonsEligible = quote.hasAblation && Boolean(quote.ablation.eligibleAddons);
+    var addonsEligible = sel.hasAblation && Boolean(sel.ablation.eligibleAddons);
     if (teamsEl) {
       teamsEl.checked = state.addonTeams;
       teamsEl.disabled = !addonsEligible;
@@ -499,63 +487,61 @@
       }
     }
 
-    // 6. Summary list & Total
+    // 6. Summary list & Platform Status
     var summaryList = document.getElementById("buySummaryList");
+    var trackLabel = state.track === "ablation"
+      ? "Ablation + GEM"
+      : (state.track === "zoe"
+        ? "Standalone Zoe"
+        : (state.track === "autonomy" ? "Autonomy Instrumentation & Kits" : "Ablation + Zoe Unified"));
     if (summaryList) {
       summaryList.textContent = "";
-      var trackLabel = state.track === "ablation"
-        ? "Ablation + GEM"
-        : (state.track === "zoe"
-          ? "Standalone Zoe"
-          : (state.track === "autonomy" ? "Autonomy Instrumentation & Kits" : "Ablation + Zoe Bundle"));
-      addSummaryRow(summaryList, "Licensing Track", trackLabel);
-      if (quote.hasAblation) {
-        var abLabel = quote.ablation.name + " (" + quote.seats + (quote.seats === 1 ? " seat" : " seats") + ")";
-        addSummaryRow(summaryList, abLabel, formatUsd(quote.ablationSubtotal) + " / yr");
+      addSummaryRow(summaryList, "Architecture Track", trackLabel);
+      if (sel.hasAblation) {
+        var abLabel = sel.ablation.name + " (" + sel.nodes + (sel.nodes === 1 ? " node" : " nodes") + ")";
+        addSummaryRow(summaryList, abLabel, sel.ablation.profileBadge);
         if (state.addonTeams) {
-          addSummaryRow(summaryList, "Teams Collaboration (flat add-on)", "+$4,999 / yr");
+          addSummaryRow(summaryList, "Teams Collaboration", "OPEN MODULE", "is-credit");
         }
         if (state.addonFloating) {
-          addSummaryRow(summaryList, "Floating Seat Server (flat add-on)", "+$9,999 / yr");
+          addSummaryRow(summaryList, "Distributed Lab Coordinator", "OPEN MODULE", "is-credit");
         }
       }
-      if (quote.hasZoe) {
-        var zLabel = quote.zoe.name;
-        if (quote.zoe.id === "tier-zoe-research-lab") {
-          var pWord = quote.zoePacks === 1 ? "pack" : "packs";
-          zLabel += " (" + quote.zoePacks + " " + pWord + ", up to " + (quote.zoePacks * 5) + " seats)";
-        } else if (quote.zoe.id === "tier-zoe-partner-pro") {
-          zLabel += " (" + quote.seats + (quote.seats === 1 ? " seat" : " seats") + ")";
+      if (sel.hasZoe) {
+        var zLabel = sel.zoe.name;
+        if (sel.zoe.id === "tier-zoe-research-lab") {
+          var cWord = sel.zoeClusters === 1 ? "cluster" : "clusters";
+          zLabel += " (" + sel.zoeClusters + " " + cWord + ", up to " + (sel.zoeClusters * 5) + " nodes)";
+        } else if (sel.zoe.id === "tier-zoe-partner-pro") {
+          zLabel += " (" + sel.nodes + (sel.nodes === 1 ? " node" : " nodes") + ")";
         } else {
-          zLabel += " (1 seat)";
+          zLabel += " (1 node)";
         }
-        addSummaryRow(summaryList, zLabel, formatUsd(quote.zoeSubtotal) + " / yr");
+        addSummaryRow(summaryList, zLabel, sel.zoe.profileBadge);
       }
-      if (quote.hasAutonomy) {
-        var auLabel = quote.autonomy.name;
-        if (quote.autonomy.packType === "site") {
+      if (sel.hasAutonomy) {
+        var auLabel = sel.autonomy.name;
+        if (sel.autonomy.packType === "site") {
           auLabel += " (1 site)";
-        } else if (quote.autonomy.seatsLocked === 1) {
-          auLabel += " (1 seat)";
+        } else if (sel.autonomy.seatsLocked === 1) {
+          auLabel += " (1 node)";
         } else {
-          auLabel += " (" + quote.seats + (quote.seats === 1 ? " seat" : " seats") + ")";
+          auLabel += " (" + sel.nodes + (sel.nodes === 1 ? " node" : " nodes") + ")";
         }
-        addSummaryRow(summaryList, auLabel, formatUsd(quote.autonomySubtotal) + " / yr");
+        addSummaryRow(summaryList, auLabel, sel.autonomy.profileBadge);
       }
-      if (quote.bundleCredit > 0) {
-        addSummaryRow(summaryList, "15% Zoe Bundle Credit", "-" + formatUsd(quote.bundleCredit) + " / yr", "is-credit");
-      }
-      addSummaryRow(summaryList, "Target Environment", state.os + " | " + state.profile);
+      addSummaryRow(summaryList, "Host Environment", state.os + " | " + state.profile);
+      addSummaryRow(summaryList, "Merkle Provenance", "SHA256SUMS.site", "is-credit");
     }
 
     var totalOut = document.getElementById("buyTotalOut");
     if (totalOut) {
-      totalOut.textContent = formatUsd(quote.annualTotal) + " / yr";
+      totalOut.textContent = sel.statusBadge;
     }
 
-    // 7. JSON Order Packet & mailto href
-    var packet = buildOrderPacket(quote);
-    var jsonText = JSON.stringify(packet, null, 2);
+    // 7. JSON Environment Manifest & mailto href
+    var manifestPacket = buildEnvironmentManifest(sel);
+    var jsonText = JSON.stringify(manifestPacket, null, 2);
     var jsonOut = document.getElementById("buyOrderJsonOut");
     if (jsonOut) {
       jsonOut.textContent = jsonText;
@@ -564,18 +550,18 @@
     var mailBtn = document.getElementById("buyMailtoBtn");
     if (mailBtn) {
       var recipient = state.track === "zoe" ? "zoe@nuclide-research.com" : "ablation@nuclide-research.com";
-      var subject = "NuClide Research Order Request (" + formatUsd(quote.annualTotal) + "/yr)";
+      var subject = "Nuclide Research Environment Manifest (" + trackLabel + ")";
       var bodyLines = [
-        "NuClide Research Static Order Request",
-        "Track: " + packet.track,
-        "Ablation Edition: " + (packet.ablation_tier || "None"),
-        "Zoe Edition: " + (packet.zoe_tier || "None"),
-        "Autonomy Edition: " + (packet.autonomy_tier || "None"),
-        "Seats: " + packet.seats,
-        "Estimated Annual Total: " + formatUsd(quote.annualTotal) + " / yr",
+        "Nuclide Research Open Environment & Verification Manifest",
+        "Track: " + manifestPacket.track,
+        "Ablation Edition: " + (manifestPacket.ablation_tier || "None"),
+        "Zoe Edition: " + (manifestPacket.zoe_tier || "None"),
+        "Autonomy Edition: " + (manifestPacket.autonomy_tier || "None"),
+        "Nodes: " + manifestPacket.nodes,
+        "Status: " + manifestPacket.verification_status,
         "Target OS / Profile: " + state.os + " / " + state.profile,
         "",
-        "JSON Packet:",
+        "Environment Manifest JSON:",
         jsonText
       ];
       mailBtn.href = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyLines.join("\n"));
@@ -828,7 +814,7 @@
     }
 
     var feedbackTimer = null;
-    function announceOrderAction(feedbackText, badgeText) {
+    function announceManifestAction(feedbackText, badgeText) {
       var feedbackEl = document.getElementById("buyCopyFeedback");
       var badgeEl = document.getElementById("buyJsonStateBadge");
       var jsonOut = document.getElementById("buyOrderJsonOut");
@@ -866,8 +852,8 @@
     var copyBtn = document.getElementById("buyCopyJsonBtn");
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
-        announceOrderAction(
-          "Copied nuclide-order-request.json packet to clipboard (local only).",
+        announceManifestAction(
+          "Copied nuclide-environment-manifest.json to clipboard (local only).",
           "Copied Locally"
         );
       });
@@ -885,12 +871,12 @@
         var url = window.URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url;
-        a.download = "nuclide-order-request.json";
+        a.download = "nuclide-environment-manifest.json";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        announceOrderAction(
-          "Downloaded nuclide-order-request.json locally (zero network transmission).",
+        announceManifestAction(
+          "Downloaded nuclide-environment-manifest.json locally (zero network transmission).",
           "Saved JSON Locally"
         );
         window.setTimeout(function () {

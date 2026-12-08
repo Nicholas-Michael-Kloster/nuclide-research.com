@@ -625,7 +625,7 @@
       view.getUint8(2) !== 0x42 ||
       view.getUint8(3) !== 0x46
     ) {
-      throw new Error("Invalid APBF magic");
+      throw new Error("Invalid APBF header signature");
     }
     const version = view.getUint8(4);
     if (version !== 0x01) {

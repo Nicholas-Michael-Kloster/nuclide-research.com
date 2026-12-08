@@ -205,50 +205,194 @@
     });
   }
 
+  function scheduleTimer(fn, ms) {
+    if (typeof window !== "undefined" && window && typeof window.setTimeout === "function") {
+      return window.setTimeout(fn, ms);
+    }
+    if (typeof setTimeout === "function") {
+      return setTimeout(fn, ms);
+    }
+    return null;
+  }
+
+  function cancelTimer(timerId) {
+    if (!timerId) return;
+    if (typeof window !== "undefined" && window && typeof window.clearTimeout === "function") {
+      window.clearTimeout(timerId);
+    } else if (typeof clearTimeout === "function") {
+      clearTimeout(timerId);
+    }
+  }
+
+  var copyLiveRegionEl = null;
+  var copyAnnounceFlip = false;
+
+  function ensureCopyLiveRegion() {
+    if (copyLiveRegionEl) {
+      return copyLiveRegionEl;
+    }
+    var existing = safeGetById("zoeCopyLiveRegion");
+    if (existing) {
+      copyLiveRegionEl = existing;
+      return existing;
+    }
+    if (!document || typeof document.createElement !== "function" || !document.body || typeof document.body.appendChild !== "function") {
+      return null;
+    }
+    var region = document.createElement("div");
+    region.id = "zoeCopyLiveRegion";
+    region.className = "sr-only";
+    if (typeof region.setAttribute === "function") {
+      region.setAttribute("role", "status");
+      region.setAttribute("aria-live", "polite");
+      region.setAttribute("aria-atomic", "true");
+    }
+    document.body.appendChild(region);
+    copyLiveRegionEl = region;
+    return region;
+  }
+
+  function primeCopyTargetButton(btn) {
+    if (!btn || typeof btn.getAttribute !== "function" || typeof btn.setAttribute !== "function") {
+      return "Copy";
+    }
+    var savedDefault = btn.getAttribute("data-copy-default");
+    if (!savedDefault) {
+      var currentLabel = String(btn.textContent || "").trim();
+      var cleanDefault = (currentLabel && !/^(?:\u2713\s*)?copied$/i.test(currentLabel))
+        ? currentLabel
+        : "Copy";
+      btn.setAttribute("data-copy-default", cleanDefault);
+      savedDefault = cleanDefault;
+    }
+    if (!btn.getAttribute("data-copy-has-aria")) {
+      var origAria = btn.getAttribute("aria-label");
+      if (origAria) {
+        btn.setAttribute("data-copy-has-aria", "1");
+        btn.setAttribute("data-copy-aria-default", origAria);
+      } else {
+        btn.setAttribute("data-copy-has-aria", "0");
+      }
+    }
+    return savedDefault || "Copy";
+  }
+
+  function buildCopiedAnnouncement(defaultLabel) {
+    var base = String(defaultLabel || "Copy").trim();
+    var subject = base.replace(/^copy\b[\s:-]*/i, "").trim();
+    return subject ? ("Copied " + subject + " to clipboard") : "Copied to clipboard";
+  }
+
+  function announceCopiedStatus(message) {
+    var region = ensureCopyLiveRegion();
+    if (!region) return;
+    copyAnnounceFlip = !copyAnnounceFlip;
+    region.textContent = message + (copyAnnounceFlip ? "." : ".\u00A0");
+  }
+
   function fallbackCopyText(text) {
-    if (!document || !document.createElement || !document.body) {
+    if (!document || typeof document.createElement !== "function" || !document.body || typeof document.body.appendChild !== "function") {
       return false;
     }
+    var prevActive = document.activeElement || null;
+    var ta = null;
     try {
-      var ta = document.createElement("textarea");
+      ta = document.createElement("textarea");
       ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.className = "sr-only";
+      if (typeof ta.setAttribute === "function") {
+        ta.setAttribute("readonly", "");
+        ta.setAttribute("aria-hidden", "true");
+        ta.setAttribute("tabindex", "-1");
+      }
+      ta.className = "sr-only zs-copy-buffer";
       document.body.appendChild(ta);
+      if (typeof ta.focus === "function") {
+        try {
+          ta.focus({ preventScroll: true });
+        } catch (_focusErr) {
+          ta.focus();
+        }
+      }
       if (typeof ta.select === "function") {
         ta.select();
+      }
+      if (typeof ta.setSelectionRange === "function") {
+        ta.setSelectionRange(0, text.length);
       }
       var ok = typeof document.execCommand === "function" ? document.execCommand("copy") : false;
       if (typeof document.body.removeChild === "function") {
         document.body.removeChild(ta);
       }
+      if (prevActive && typeof prevActive.focus === "function") {
+        try {
+          prevActive.focus({ preventScroll: true });
+        } catch (_restoreErr) {
+          prevActive.focus();
+        }
+      }
       return Boolean(ok);
     } catch (_err) {
+      if (ta && document.body && typeof document.body.removeChild === "function") {
+        try {
+          document.body.removeChild(ta);
+        } catch (_rmErr) {
+          // Ignore cleanup failure
+        }
+      }
       return false;
     }
   }
 
+  function restoreCopyButton(btn) {
+    if (!btn) return;
+    var defaultLabel = (typeof btn.getAttribute === "function" && btn.getAttribute("data-copy-default")) || "Copy";
+    btn.textContent = defaultLabel;
+    if (btn.classList && typeof btn.classList.remove === "function") {
+      btn.classList.remove("is-copied");
+    }
+    if (typeof btn.removeAttribute === "function") {
+      btn.removeAttribute("data-copy-state");
+    } else if (typeof btn.setAttribute === "function") {
+      btn.setAttribute("data-copy-state", "");
+    }
+    if (typeof btn.getAttribute === "function" && typeof btn.setAttribute === "function") {
+      if (btn.getAttribute("data-copy-has-aria") === "1") {
+        btn.setAttribute("aria-label", btn.getAttribute("data-copy-aria-default") || defaultLabel);
+      } else if (typeof btn.removeAttribute === "function") {
+        btn.removeAttribute("aria-label");
+      }
+    }
+    btn._zoeCopyTimer = null;
+  }
+
   function confirmCopied(btn) {
     if (!btn) return;
-    if (!btn.getAttribute("data-copy-default")) {
-      btn.setAttribute("data-copy-default", btn.textContent || "Copy");
+    var defaultLabel = primeCopyTargetButton(btn);
+    var announcement = buildCopiedAnnouncement(defaultLabel);
+
+    cancelTimer(btn._zoeCopyTimer);
+    if (btn._copyTimer) {
+      cancelTimer(btn._copyTimer);
+      btn._copyTimer = null;
     }
-    btn.setAttribute("aria-live", "polite");
+
     btn.textContent = "Copied";
-    btn.classList.add("is-copied");
-    var prevTimer = btn._zoeCopyTimer;
-    if (prevTimer) {
-      window.clearTimeout(prevTimer);
+    if (btn.classList && typeof btn.classList.add === "function") {
+      btn.classList.add("is-copied");
     }
-    btn._zoeCopyTimer = window.setTimeout(function () {
-      btn.textContent = btn.getAttribute("data-copy-default") || "Copy";
-      btn.classList.remove("is-copied");
-      btn._zoeCopyTimer = null;
+    if (typeof btn.setAttribute === "function") {
+      btn.setAttribute("data-copy-state", "copied");
+      btn.setAttribute("aria-label", announcement);
+    }
+    announceCopiedStatus(announcement);
+
+    btn._zoeCopyTimer = scheduleTimer(function () {
+      restoreCopyButton(btn);
     }, 1800);
   }
 
   function handleCopyTargetClick(btn) {
-    if (!btn) return;
+    if (!btn || typeof btn.getAttribute !== "function") return;
     var targetId = btn.getAttribute("data-copy-target");
     if (!targetId) return;
     var targetEl = safeGetById(targetId);
@@ -259,19 +403,37 @@
     var text = rawText.trim();
     if (!text) return;
 
-    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(text).then(
-        function () { confirmCopied(btn); },
-        function () {
-          if (fallbackCopyText(text)) {
-            confirmCopied(btn);
+    var canUseAsyncClipboard = Boolean(
+      typeof navigator !== "undefined" &&
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === "function" &&
+      (typeof window === "undefined" || typeof window.isSecureContext !== "boolean" || window.isSecureContext)
+    );
+
+    if (canUseAsyncClipboard) {
+      try {
+        navigator.clipboard.writeText(text).then(
+          function () { confirmCopied(btn); },
+          function () {
+            if (fallbackCopyText(text)) {
+              confirmCopied(btn);
+            }
           }
-        }
-      );
-    } else if (fallbackCopyText(text)) {
+        );
+        return;
+      } catch (_clipErr) {
+        // Fall through to synchronous execCommand buffer
+      }
+    }
+    if (fallbackCopyText(text)) {
       confirmCopied(btn);
     }
   }
+
+  window.ZoeClipboard = {
+    confirmCopied: confirmCopied,
+    copyFromTarget: handleCopyTargetClick
+  };
 
   window.ZoeTheme = {
     get: function () {
@@ -377,11 +539,18 @@
 
     var navBtn = safeGetById("navToggle");
     var mobileNav = safeGetById("mobileNav");
-    if (navBtn && mobileNav) {
+    if (navBtn && mobileNav && typeof navBtn.getAttribute === "function" && navBtn.getAttribute("data-nav-bound") !== "1") {
+      navBtn.setAttribute("data-nav-bound", "1");
       navBtn.addEventListener("click", function () {
         var open = mobileNav.classList.toggle("is-open");
         navBtn.setAttribute("aria-expanded", open ? "true" : "false");
       });
+    }
+
+    ensureCopyLiveRegion();
+    var copyTargets = safeQueryAll("[data-copy-target]");
+    for (var c = 0; c < copyTargets.length; c += 1) {
+      primeCopyTargetButton(copyTargets[c]);
     }
 
     var auraSwatches = safeQueryAll("[data-aura-pick]");
@@ -421,11 +590,26 @@
       });
     }
 
-    if (window && typeof window.addEventListener === "function") {
+    if (!window.__zoeChromeEventsBound && window && typeof window.addEventListener === "function") {
+      window.__zoeChromeEventsBound = true;
       window.addEventListener("zoe-theme-change", function (ev) {
         var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
         if (next === "nocturnal" || next === "vellum") {
           applyThemeVisuals(next);
+        }
+      });
+      window.addEventListener("zoe-aura-change", function (ev) {
+        var nextAura = ev && ev.detail && ev.detail.aura ? ev.detail.aura : null;
+        if (isValidAura(nextAura)) {
+          applyAuraVisuals(nextAura);
+        }
+      });
+      window.addEventListener("storage", function (ev) {
+        if (!ev) return;
+        if (ev.key === THEME_STORAGE_KEY && (ev.newValue === "nocturnal" || ev.newValue === "vellum")) {
+          applyThemeVisuals(ev.newValue);
+        } else if (ev.key === AURA_STORAGE_KEY && isValidAura(ev.newValue)) {
+          applyAuraVisuals(ev.newValue);
         }
       });
     }

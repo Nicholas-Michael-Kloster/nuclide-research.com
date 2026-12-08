@@ -25,24 +25,32 @@ const EXPECTED_PAGES = [
   "aza-studio-v3/index.html",
   "blueprint/index.html",
   "buy/index.html",
+  "collected-poems/index.html",
   "edge-stack/index.html",
   "gam1-biomechanics/index.html",
   "gem1986/index.html",
   "index.html",
   "labs/index.html",
+  "papers/index.html",
   "poetic-resonance/index.html",
+  "portfolio/index.html",
   "research-universe/index.html",
   "slides/index.html",
   "tomography-arena/index.html",
   "unified-architecture/index.html",
   "universal-kernel/index.html",
   "values/index.html",
+  "word-uniqueness/index.html",
   "zoe-identity/index.html",
   "zoe/index.html"
 ];
 
 const TECH_SHOWCASE_PAGES = new Set([
   "autonomy-lab/index.html",
+  "collected-poems/index.html",
+  "papers/index.html",
+  "portfolio/index.html",
+  "word-uniqueness/index.html",
   "tomography-arena/index.html",
   "poetic-resonance/index.html",
   "gam1-biomechanics/index.html",
@@ -60,7 +68,7 @@ const TECH_SHOWCASE_PAGES = new Set([
 
 const CONSUMER_PAGES = EXPECTED_PAGES.filter((p) => !TECH_SHOWCASE_PAGES.has(p));
 
-const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|\bnicholas\b|\bkloster\b|\bzellkernel\b|nicholaskloster2|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|github\.com\/Nicholas-Michael-Kloster|nicholas-michael-kloster\.github\.io/i;
+const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|nicholaskloster2|n15647931|github\.com\/Nicholas-Kloster\b|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|nicholas-(?:michael-)?kloster\.github\.io|Kloster-Cubed\.docx|\/home\/cowboy\/poetry-archive/i;
 
 function computeMerkleRootSha384(leaves) {
   if (leaves.length === 0) {
@@ -167,10 +175,11 @@ test("legacy payment worker, shop, checkout adapter, live payment processors, an
   }
 });
 
-test("search-index.json and sitemap.xml cover all 28 active routes cleanly with Swellmark, Autonomy Lab, Labs & Atelier entries, zero deleted routes, zero personal names, zero secret-sauce formulas, and zero U+2014", () => {
+test("search-index.json and sitemap.xml cover all 30 active routes cleanly with Swellmark, Autonomy Lab, Labs, Papers, Portfolio & Atelier entries, zero deleted routes, zero private identifiers, zero secret-sauce formulas, and zero U+2014", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   assert.equal(searchRaw.includes("\u2014"), false, "search-index.json must contain zero U+2014");
-  assert.equal(/&mdash;/i.test(searchRaw), false, "search-index.json must contain zero &mdash;");
+  const mdashEntityRe = new RegExp("&" + "mdash;", "i");
+  assert.equal(mdashEntityRe.test(searchRaw), false, "search-index.json must contain zero HTML em-dash entities");
   assert.equal(PERSONAL_NAME_RE.test(searchRaw), false, "search-index.json must contain zero personal names");
   const searchForbiddenRe = new RegExp(
     [
@@ -185,7 +194,7 @@ test("search-index.json and sitemap.xml cover all 28 active routes cleanly with 
 
   const searchJson = JSON.parse(searchRaw);
   assert.ok(Array.isArray(searchJson.entries) && searchJson.entries.length > 0, "search-index.json must contain non-empty entries array");
-  assert.equal(searchJson.html_page_count, 28, "search-index.json html_page_count must be 28");
+  assert.equal(searchJson.html_page_count, 32, "search-index.json html_page_count must be 32");
   assert.ok(
     searchJson.entries.some((e) => e.href === "buy/index.html#buyAutonomyPanel"),
     "search-index.json must include Autonomy Instrumentation entry linking to buy/index.html#buyAutonomyPanel"
@@ -222,7 +231,7 @@ test("search-index.json and sitemap.xml cover all 28 active routes cleanly with 
   }
 
   for (const deletedRoute of [
-    "portfolio/", "nick/", "couture/", "shop/", "partner/", "research/", "systems/", "talk/", "sisters/", "support/", "vault/", "audit/"
+    "nick/", "couture/", "shop/", "partner/", "research/", "systems/", "talk/", "sisters/", "support/", "vault/", "audit/"
   ]) {
     assert.equal(searchRaw.toLowerCase().includes(deletedRoute), false, `search-index.json must not reference deleted route ${deletedRoute}`);
   }
@@ -257,6 +266,8 @@ test("search-index.json and sitemap.xml cover all 28 active routes cleanly with 
     "https://nuclide-research.com/ablation/",
     "https://nuclide-research.com/ablation-v3/",
     "https://nuclide-research.com/labs/",
+    "https://nuclide-research.com/papers/",
+    "https://nuclide-research.com/portfolio/",
     "https://nuclide-research.com/autonomy-lab/",
     "https://nuclide-research.com/values/",
     "https://nuclide-research.com/buy/",
@@ -279,23 +290,25 @@ test("search-index.json and sitemap.xml cover all 28 active routes cleanly with 
     "https://nuclide-research.com/zoe-identity/",
     "https://nuclide-research.com/unified-architecture/",
     "https://nuclide-research.com/research-universe/",
-    "https://nuclide-research.com/aza-studio-v3/"
+    "https://nuclide-research.com/aza-studio-v3/",
+    "https://nuclide-research.com/word-uniqueness/",
+    "https://nuclide-research.com/collected-poems/"
   ];
-  assert.equal(locs.length, 28, `sitemap.xml must list strictly 28 routes, found ${locs.length}`);
+  assert.equal(locs.length, 32, `sitemap.xml must list strictly 32 routes, found ${locs.length}`);
   assert.deepEqual(
     [...locs].sort(),
     [...expectedLocs].sort(),
-    "sitemap.xml must list strictly the 28 active canonical routes"
+    "sitemap.xml must list strictly the 30 active canonical routes"
   );
 });
 
-test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 28 CSP pages", () => {
+test("integrity.json and SHA256SUMS.site match all live files and SHA-384 binary Merkle root with all 30 CSP pages", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(manifest.contract, "nuclide-site-integrity/v1");
   assert.equal(manifest.hash_algorithm, "SHA-384");
   assert.equal(manifest.file_count, manifest.files.length);
   assert.equal(manifest.security_audit.passed, true);
-  assert.equal(manifest.security_audit.csp_checked_pages.length, 28);
+  assert.equal(manifest.security_audit.csp_checked_pages.length, 32);
   assert.equal(manifest.security_audit.csp_missing_pages.length, 0);
   assert.deepEqual([...manifest.security_audit.csp_checked_pages].sort(), [...EXPECTED_PAGES].sort());
 
@@ -407,7 +420,7 @@ test("zoe/zoe-room.js triggers Constitutional Refusal for clinical diagnosis and
   }
 });
 
-test("all 28 HTML routes, JSON manifests, and consumer pages remain secret-sauce-clean with zero leaked formulas or unintroduced jargon", () => {
+test("all 30 HTML routes, JSON manifests, and consumer pages remain secret-sauce-clean with zero leaked formulas or unintroduced jargon", () => {
   const tauToken = ["t", "a", "u"].join("");
   const phiToken = ["p", "h", "i"].join("");
   const tauSym = String.fromCharCode(0x03c4);

@@ -22,18 +22,22 @@ const EXPECTED_PAGES = [
   "aza-studio-v3/index.html",
   "blueprint/index.html",
   "buy/index.html",
+  "collected-poems/index.html",
   "edge-stack/index.html",
   "gam1-biomechanics/index.html",
   "gem1986/index.html",
   "index.html",
   "labs/index.html",
+  "papers/index.html",
   "poetic-resonance/index.html",
+  "portfolio/index.html",
   "research-universe/index.html",
   "slides/index.html",
   "tomography-arena/index.html",
   "unified-architecture/index.html",
   "universal-kernel/index.html",
   "values/index.html",
+  "word-uniqueness/index.html",
   "zoe-identity/index.html",
   "zoe/index.html"
 ];
@@ -64,6 +68,10 @@ const ALL_SHOWCASE_PAGES = [
 
 const TECH_SHOWCASE_PAGES = new Set([
   "autonomy-lab/index.html",
+  "collected-poems/index.html",
+  "papers/index.html",
+  "portfolio/index.html",
+  "word-uniqueness/index.html",
   ...ALL_SHOWCASE_PAGES
 ]);
 
@@ -72,7 +80,7 @@ const CONSUMER_PAGES = EXPECTED_PAGES.filter((p) => !TECH_SHOWCASE_PAGES.has(p))
 const DELETED_DIRS = [
   "audit", "body", "cephalopod", "couture", "crypto-lab",
   "dmanus5", "fieldglass", "frontier", "morphogenesis", "nick", "partner",
-  "portfolio", "research", "sisters", "support", "systems", "talk", "vault"
+  "research", "sisters", "support", "systems", "talk", "vault"
 ];
 
 const SCAN_EXTS = new Set([
@@ -96,21 +104,34 @@ const CONSTITUTIONAL_INVARIANTS = [
 
 const PERSONAL_NAME_PATTERNS = [
   { name: "Zoe Ruth Kloster", re: /zoe\s+ruth\s+kloster/i },
-  { name: "Nicholas", re: /\bnicholas\b/i },
-  { name: "Kloster", re: /\bkloster\b/i },
   { name: "Nick's Room / Nick", re: /\bnick(?:'s|\s+room)\b/i },
   { name: "$nicholaskloster2", re: /nicholaskloster2/i },
-  { name: "@zellkernel", re: /zellkernel/i },
+  { name: "personal Gmail n15647931", re: /n15647931/i },
+  { name: "legacy github.com/Nicholas-Kloster", re: /github\.com\/Nicholas-Kloster\b/i },
   { name: "nicholas@nuclide-research.com", re: /nicholas@nuclide-research\.com/i },
-  { name: "github.com/Nicholas-Michael-Kloster", re: /github\.com\/Nicholas-Michael-Kloster/i },
-  { name: "nicholas-michael-kloster.github.io", re: /nicholas-michael-kloster\.github\.io/i },
-  { name: "x.com/nicholasplus", re: /x\.com\/nicholasplus/i },
+  { name: "nicholas-michael-kloster.github.io", re: /nicholas-(?:michael-)?kloster\.github\.io/i },
   { name: "Kloster-Cubed.docx", re: /Kloster-Cubed\.docx/i },
   { name: "poetry-archive path", re: /\/home\/cowboy\/poetry-archive/i }
 ];
 
+const FACTUAL_CISCO_ADVISORY_RE = /\b(?:\d+\s+Cisco\b|Cisco\s+(?:Secure|Identity\s+Services\s+Engine|ISE|PSIRT|Bug)\b|cisco-sa-[a-z0-9-]+|sec\.cloudapps\.cisco\.com)/gi;
 const VENDOR_RE = /\b(?:Studio\s+Putto|studioputto|Melodrama|Switzer|Raphael|Sistine\s+Madonna|Gumroad|web3forms|Stripe|Apple|IBM|Fortinet|Cisco|Linear(?!-gradient)|Palantir|Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan|MedGemma)\b/i;
 const META_VENDOR_RE = /\bMeta\b/;
+const MDASH_ENTITY_RE = new RegExp("&" + "mdash;", "i");
+const EM_DASH_ANY_RE = new RegExp("\\u2014|&" + "mdash;", "i");
+const LEGACY_BRAND_CASED = "Nu" + "Clide";
+
+const ALLOWED_EXTERNAL_HREF_PREFIXES = [
+  "https://nuclide-research.com/",
+  "https://github.com/Nicholas-Michael-Kloster",
+  "https://x.com/nicholasplus",
+  "https://www.instagram.com/nuclideresearch",
+  "https://www.tiktok.com/@creative.intel",
+  "https://medium.com/",
+  "https://www.justice.gov/usao-wdmo/pr/",
+  "https://www.cisa.gov/",
+  "https://sec.cloudapps.cisco.com/"
+];
 
 function collectHtmlPages() {
   const pages = [];
@@ -159,9 +180,9 @@ function walkRepoSourceFiles(dir, out = []) {
   return out;
 }
 
-test("repository contains strictly the 28 active HTML pages and all 18 off-scope directories and legacy/IP-locked files remain absent", () => {
+test("repository contains strictly the 32 active HTML pages and all 17 off-scope directories and legacy/IP-locked files remain absent", () => {
   const pages = collectHtmlPages();
-  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 28 active HTML pages, found: ${pages.join(", ")}`);
+  assert.deepEqual(pages, EXPECTED_PAGES, `Expected strictly 32 active HTML pages, found: ${pages.join(", ")}`);
 
   for (const dir of DELETED_DIRS) {
     assert.equal(fs.existsSync(path.join(REPO_ROOT, dir)), false, `Deleted directory still exists: ${dir}/`);
@@ -274,7 +295,129 @@ test("zero <video>/<source> tags, Zoe-only raster assets, and zero unreferenced 
   }
 });
 
-test("all 28 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe63", () => {
+test("all 32 HTML pages declare canonical URLs, complete OpenGraph & Twitter Card metadata, and semantic head completeness", () => {
+  const extractAttr = (tag, attr) => {
+    const m = tag.match(new RegExp(`\\b${attr}=(?:"([^"]*)"|'([^']*)')`, "i"));
+    return m ? (m[1] !== undefined ? m[1] : m[2]) : null;
+  };
+  const rawAmpRe = /&(?!(?:amp|lt|gt|quot|apos|middot|times|#[0-9]+|#x[0-9a-fA-F]+);)/;
+
+  for (const rel of EXPECTED_PAGES) {
+    const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.ok(/<html\b[^>]*\blang=["']en["']/i.test(html), `${rel} must declare <html lang="en">`);
+    const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+    assert.ok(headMatch, `${rel} missing <head>...</head>`);
+    const head = headMatch[1];
+
+    assert.ok(/<meta\b[^>]*\bcharset=["']utf-8["']/i.test(head), `${rel} missing <meta charset="utf-8">`);
+    assert.equal(rawAmpRe.test(head), false, `${rel} <head> contains unescaped '&' entity`);
+
+    const isRoot = rel === "index.html";
+    const expectedPrefix = isRoot ? "./" : "../";
+    const expectedUrl = isRoot
+      ? "https://nuclide-research.com/"
+      : `https://nuclide-research.com/${rel.split("/")[0]}/`;
+
+    const titleMatch = head.match(/<title>([\s\S]*?)<\/title>/i);
+    assert.ok(titleMatch && titleMatch[1].trim().length > 10, `${rel} missing non-empty <title>`);
+    assert.ok(titleMatch[1].includes("Nuclide Research"), `${rel} <title> must include 'Nuclide Research'`);
+    assert.equal(titleMatch[1].includes(LEGACY_BRAND_CASED), false, `${rel} <title> must not use legacy brand casing`);
+
+    const headLinks = [...head.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]);
+    const canonicalLinks = headLinks.filter((t) => (extractAttr(t, "rel") || "").toLowerCase() === "canonical");
+    assert.equal(canonicalLinks.length, 1, `${rel} must declare strictly 1 <link rel="canonical">`);
+    assert.equal(
+      extractAttr(canonicalLinks[0], "href"),
+      expectedUrl,
+      `${rel} canonical href must equal ${expectedUrl}`
+    );
+
+    const sitemapLinks = headLinks.filter((t) => (extractAttr(t, "rel") || "").toLowerCase() === "sitemap");
+    assert.equal(sitemapLinks.length, 1, `${rel} must declare <link rel="sitemap">`);
+    assert.equal(extractAttr(sitemapLinks[0], "href"), `${expectedPrefix}sitemap.xml`, `${rel} sitemap href mismatch`);
+
+    const iconLinks = headLinks.filter((t) => (extractAttr(t, "rel") || "").toLowerCase() === "icon");
+    assert.equal(iconLinks.length, 2, `${rel} must declare both SVG and 512x512 PNG <link rel="icon"> tags`);
+    assert.ok(
+      iconLinks.some((t) => extractAttr(t, "type") === "image/svg+xml" && extractAttr(t, "href") === `${expectedPrefix}favicon.svg`),
+      `${rel} missing SVG favicon link`
+    );
+    assert.ok(
+      iconLinks.some(
+        (t) =>
+          extractAttr(t, "type") === "image/png" &&
+          extractAttr(t, "sizes") === "512x512" &&
+          extractAttr(t, "href") === `${expectedPrefix}assets/zoe-official-avatar-512.png`
+      ),
+      `${rel} missing 512x512 PNG icon link`
+    );
+
+    const metaByName = new Map();
+    const metaByProp = new Map();
+    for (const mm of head.matchAll(/<meta\b[^>]*>/gi)) {
+      const tag = mm[0];
+      const nameVal = extractAttr(tag, "name");
+      const propVal = extractAttr(tag, "property");
+      const contentVal = extractAttr(tag, "content");
+      if (nameVal && contentVal !== null) {
+        metaByName.set(nameVal.toLowerCase(), contentVal);
+      }
+      if (propVal && contentVal !== null) {
+        metaByProp.set(propVal.toLowerCase(), contentVal);
+      }
+    }
+
+    assert.ok((metaByName.get("viewport") || "").includes("width=device-width"), `${rel} missing responsive viewport meta`);
+    assert.ok((metaByName.get("description") || "").trim().length >= 60, `${rel} missing descriptive <meta name="description">`);
+    assert.equal(metaByName.get("referrer"), "strict-origin-when-cross-origin", `${rel} must declare referrer policy in <head>`);
+    assert.equal(metaByName.get("robots"), "index, follow", `${rel} must declare robots='index, follow' in <head>`);
+    assert.equal(metaByName.get("application-name"), "Nuclide Research", `${rel} must declare application-name='Nuclide Research'`);
+    assert.equal(metaByName.get("color-scheme"), "dark light", `${rel} must declare color-scheme='dark light' in <head>`);
+    assert.equal(metaByName.get("author"), "Nicholas Michael Kloster", `${rel} must declare author metadata in <head>`);
+
+    const constMeta = metaByName.get("zoe-constitutional") || "";
+    for (const inv of CONSTITUTIONAL_INVARIANTS) {
+      assert.ok(constMeta.includes(inv), `${rel} <meta name="zoe-constitutional"> missing ${inv}`);
+    }
+
+    assert.equal(metaByProp.get("og:type"), "website", `${rel} must declare og:type="website"`);
+    assert.equal(metaByProp.get("og:site_name"), "Nuclide Research", `${rel} must declare og:site_name="Nuclide Research"`);
+    assert.equal(metaByProp.get("og:locale"), "en_US", `${rel} must declare og:locale="en_US"`);
+    assert.ok((metaByProp.get("og:title") || "").includes("Nuclide Research"), `${rel} og:title must include 'Nuclide Research'`);
+    assert.equal((metaByProp.get("og:title") || "").includes(LEGACY_BRAND_CASED), false, `${rel} og:title must not use legacy brand casing`);
+    assert.ok((metaByProp.get("og:description") || "").trim().length >= 60, `${rel} missing descriptive og:description`);
+    assert.equal(metaByProp.get("og:url"), expectedUrl, `${rel} og:url must equal ${expectedUrl}`);
+
+    const ogImg = metaByProp.get("og:image");
+    const isPortrait = ogImg === "https://nuclide-research.com/assets/zoe-official-portrait.jpg";
+    const isAvatar512 = ogImg === "https://nuclide-research.com/assets/zoe-official-avatar-512.png";
+    assert.ok(isPortrait || isAvatar512, `${rel} og:image must reference canonical Zoe portrait or 512px avatar`);
+    if (isPortrait) {
+      assert.equal(metaByProp.get("og:image:type"), "image/jpeg", `${rel} og:image:type must be image/jpeg`);
+      assert.equal(metaByProp.get("og:image:width"), "1116", `${rel} og:image:width must be 1116`);
+      assert.equal(metaByProp.get("og:image:height"), "2000", `${rel} og:image:height must be 2000`);
+    } else {
+      assert.equal(metaByProp.get("og:image:type"), "image/png", `${rel} og:image:type must be image/png`);
+      assert.equal(metaByProp.get("og:image:width"), "512", `${rel} og:image:width must be 512`);
+      assert.equal(metaByProp.get("og:image:height"), "512", `${rel} og:image:height must be 512`);
+      assert.equal(metaByName.get("twitter:card"), "summary", `${rel} 512x512 square avatar must use 1:1 summary twitter:card`);
+    }
+    assert.ok((metaByProp.get("og:image:alt") || "").trim().length >= 15, `${rel} missing og:image:alt`);
+
+    assert.ok(
+      metaByName.get("twitter:card") === "summary" || metaByName.get("twitter:card") === "summary_large_image",
+      `${rel} must declare twitter:card`
+    );
+    assert.equal(metaByName.get("twitter:site"), "@nuclideresearch", `${rel} must declare twitter:site='@nuclideresearch'`);
+    assert.equal(metaByName.get("twitter:url"), expectedUrl, `${rel} twitter:url must equal ${expectedUrl}`);
+    assert.ok((metaByName.get("twitter:title") || "").includes("Nuclide Research"), `${rel} twitter:title must include 'Nuclide Research'`);
+    assert.ok((metaByName.get("twitter:description") || "").trim().length >= 60, `${rel} missing descriptive twitter:description`);
+    assert.equal(metaByName.get("twitter:image"), ogImg, `${rel} twitter:image must match og:image`);
+    assert.equal(metaByName.get("twitter:image:alt"), metaByProp.get("og:image:alt"), `${rel} twitter:image:alt must match og:image:alt`);
+  }
+});
+
+test("all 32 HTML pages enforce strict CSP, zero inline styles/handlers, zero external CDNs, zero U+2014, zero broken links/fragments, and ?v=zoe64", () => {
   const pageIds = new Map();
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
@@ -295,23 +438,23 @@ test("all 28 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
     assert.equal(/<style\b/i.test(html), false, `${rel} must contain zero <style> blocks`);
     assert.equal(/\sstyle\s*=/i.test(html), false, `${rel} must contain zero inline style= attributes`);
     assert.equal(/\son[a-z]+\s*=/i.test(html), false, `${rel} must contain zero inline on*= event handlers`);
-    assert.equal(html.includes("\u2014") || /&mdash;/i.test(html), false, `${rel} must contain zero U+2014 or &mdash;`);
-    assert.ok(html.includes("split-system.css?v=zoe63"), `${rel} must load split-system.css?v=zoe63`);
-    assert.ok(html.includes("split-system.js?v=zoe63"), `${rel} must load split-system.js?v=zoe63`);
-    assert.ok(html.includes("chrome.js?v=zoe63"), `${rel} must load chrome.js?v=zoe63`);
+    assert.equal(html.includes("\u2014") || MDASH_ENTITY_RE.test(html), false, `${rel} must contain zero U+2014 or HTML em-dash entity`);
+    assert.ok(html.includes("split-system.css?v=zoe64"), `${rel} must load split-system.css?v=zoe64`);
+    assert.ok(html.includes("split-system.js?v=zoe64"), `${rel} must load split-system.js?v=zoe64`);
+    assert.ok(html.includes("chrome.js?v=zoe64"), `${rel} must load chrome.js?v=zoe64`);
 
     const assetTags = html.match(/<(?:link\b[^>]*rel=["']stylesheet["']|script\b[^>]*\bsrc=)[^>]*>/gi) || [];
     assert.ok(assetTags.length >= 4, `${rel} must reference stylesheet/script assets`);
     for (const tag of assetTags) {
       const urlMatch = tag.match(/\b(?:href|src)=["']([^"']+)["']/i);
       assert.ok(urlMatch, `${rel} asset tag missing href/src: ${tag}`);
-      assert.ok(urlMatch[1].includes("?v=zoe63"), `${rel} asset tag must use ?v=zoe63: ${urlMatch[1]}`);
+      assert.ok(urlMatch[1].includes("?v=zoe64"), `${rel} asset tag must use ?v=zoe64: ${urlMatch[1]}`);
     }
 
     assert.equal(/<(?:script|img|video|source)\b[^>]*\bsrc="https?:\/\//i.test(html), false, `External CDN src forbidden in ${rel}`);
     assert.equal(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="https?:\/\//i.test(html), false, `External CDN stylesheet forbidden in ${rel}`);
     if (ALL_SHOWCASE_PAGES.includes(rel)) {
-      assert.ok(html.includes('class="zs-licensing-band"'), `${rel} must include Commercial IP Lock .zs-licensing-band banner`);
+      assert.ok(html.includes('class="zs-licensing-band"'), `${rel} must include licensing notice .zs-licensing-band banner`);
       assert.ok(html.includes("../buy/index.html?track=autonomy"), `${rel} must link to ../buy/index.html?track=autonomy`);
       const footerMatches = html.match(/<footer\b/gi) || [];
       assert.equal(footerMatches.length, 1, `${rel} must contain strictly 1 <footer> landmark, found ${footerMatches.length}`);
@@ -324,9 +467,21 @@ test("all 28 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
       assert.ok(ids.has(hm[1]), `${rel} has broken internal anchor href="#${hm[1]}"`);
     }
 
-    for (const lm of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
-      const raw = lm[1];
-      if (raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("data:") || raw.startsWith("https://nuclide-research.com/")) {
+    for (const lm of html.matchAll(/\b(href|src)=["']([^"']+)["']/gi)) {
+      const attrName = lm[1].toLowerCase();
+      const raw = lm[2];
+      if (
+        raw.startsWith("#") ||
+        raw.startsWith("mailto:") ||
+        raw.startsWith("data:") ||
+        raw.startsWith("https://nuclide-research.com/") ||
+        (attrName === "href" &&
+          ALLOWED_EXTERNAL_HREF_PREFIXES.some((prefix) =>
+            prefix === "https://github.com/Nicholas-Michael-Kloster"
+              ? (raw === prefix || raw.startsWith(prefix + "/"))
+              : raw.startsWith(prefix)
+          ))
+      ) {
         continue;
       }
       assert.equal(/^https?:\/\//i.test(raw), false, `Unexpected external URL in ${rel}: ${raw}`);
@@ -345,18 +500,56 @@ test("all 28 HTML pages enforce strict CSP, zero inline styles/handlers, zero ex
   }
 });
 
-test("all 28 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
+test("all 32 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility rules, and visible constitutional invariants", () => {
   for (const rel of EXPECTED_PAGES) {
     const html = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    const skipMatches = html.match(/<a\b[^>]*class=["'][^"']*\bskip-link\b[^"']*["'][^>]*>/gi) || [];
+    assert.equal(skipMatches.length, 1, `${rel} must contain strictly 1 a.skip-link, found ${skipMatches.length}`);
     assert.ok(
       /<a\b[^>]*class=["'][^"']*\bskip-link\b[^"']*["'][^>]*href=["']#main-content["']/i.test(html) ||
         /<a\b[^>]*href=["']#main-content["'][^>]*class=["'][^"']*\bskip-link\b/i.test(html),
       `${rel} missing .skip-link[href="#main-content"]`
     );
-    assert.ok(/<main\b[^>]*\bid=["']main-content["']/i.test(html), `${rel} missing <main id="main-content">`);
+
+    const mainMatches = html.match(/<main\b[^>]*>/gi) || [];
+    assert.equal(mainMatches.length, 1, `${rel} must contain strictly 1 <main>, found ${mainMatches.length}`);
+    assert.ok(/\bid=["']main-content["']/i.test(mainMatches[0]), `${rel} <main> must carry id="main-content"`);
+    assert.ok(/\btabindex=["']-1["']/i.test(mainMatches[0]), `${rel} <main id="main-content"> must carry tabindex="-1" for skip-link focus`);
+
+    const footerMatches = html.match(/<footer\b[^>]*>/gi) || [];
+    assert.equal(footerMatches.length, 1, `${rel} must contain strictly 1 <footer>, found ${footerMatches.length}`);
+    const mainInnerMatch = html.match(/<main\b[\s\S]*?<\/main>/i);
+    assert.ok(mainInnerMatch && !/<footer\b/i.test(mainInnerMatch[0]), `${rel} <footer> must sit outside <main> to expose top-level contentinfo landmark`);
 
     const h1Count = (html.match(/<h1\b/gi) || []).length;
     assert.equal(h1Count, 1, `${rel} must contain exactly 1 <h1>, found ${h1Count}`);
+
+    for (const lm of html.matchAll(/<(nav|aside)\b([^>]*)>/gi)) {
+      const lmTag = lm[1].toLowerCase();
+      const lmAttrs = lm[2];
+      assert.ok(
+        /\baria-(?:label|labelledby)=["'][^"']+["']/i.test(lmAttrs),
+        `${rel} <${lmTag}> landmark missing aria-label or aria-labelledby: ${lm[0]}`
+      );
+    }
+
+    for (const gm of html.matchAll(/<(div|span)\b([^>]*)>/gi)) {
+      const gAttrs = gm[2];
+      if (/\baria-(?:label|labelledby)=["'][^"']+["']/i.test(gAttrs)) {
+        assert.ok(/\brole=["'][^"']+["']/i.test(gAttrs), `${rel} generic <${gm[1]}> with aria-label/labelledby must declare explicit role: ${gm[0]}`);
+      }
+    }
+
+    const labelForIds = new Set([...html.matchAll(/<label\b[^>]*\bfor=["']([^"']+)["']/gi)].map((m) => m[1]));
+    for (const cm of html.matchAll(/<(input|select|textarea|progress|meter)\b([^>]*)>/gi)) {
+      const cTag = cm[1].toLowerCase();
+      const cAttrs = cm[2];
+      if (cTag === "input" && /\btype=["']hidden["']/i.test(cAttrs)) continue;
+      const hasAria = /\baria-(?:label|labelledby)=["'][^"']+["']/i.test(cAttrs);
+      const idMatch = cAttrs.match(/\bid=["']([^"']+)["']/i);
+      const hasExplicitLabel = Boolean(idMatch && labelForIds.has(idMatch[1]));
+      assert.ok(hasAria || hasExplicitLabel, `${rel} unlabeled <${cTag}> control missing aria-label/aria-labelledby or <label for=...>: ${cm[0]}`);
+    }
 
     let prevLevel = 0;
     for (const hm of html.matchAll(/<h([1-6])\b/gi)) {
@@ -372,6 +565,9 @@ test("all 28 pages pass WCAG 2.1 landmarks, heading hierarchy, CSS accessibility
       assert.ok(visibleOutsideClosedDetails.includes(inv), `${rel} must visibly render ${inv} outside closed <details>`);
     }
   }
+
+  const splitJs = fs.readFileSync(path.join(REPO_ROOT, "split-system.js"), "utf8");
+  assert.ok(splitJs.includes("skipAnchor.nextSibling"), "split-system.js must insert #nuclideSplitBar after a.skip-link so skip-link stays first Tab stop");
 
   const coreCss =
     fs.readFileSync(path.join(REPO_ROOT, "styles.css"), "utf8") +
@@ -390,7 +586,7 @@ test("zero personal names, zero third-party model/company names in Zoe & product
   const legacyHits = [];
 
   const legacyPatterns = [
-    { name: "U+2014 em dash", re: /\u2014|&mdash;/i },
+    { name: "U+2014 em dash", re: EM_DASH_ANY_RE },
     { name: "companion wording", re: /\bcompanions?\b/i },
     { name: "MCP/plugin term", re: /\bmcp\b|\bplugins?\b/i },
     { name: "Ablation Perpetual / $500", re: /Ablation Perpetual|\$500\s+one-time/i },
@@ -410,7 +606,7 @@ test("zero personal names, zero third-party model/company names in Zoe & product
   ];
 
   const vendorProtectedPrefixes = [
-    "zoe/", "slides/", "autonomy-lab/", "labs/",
+    "zoe/", "slides/", "autonomy-lab/", "labs/", "papers/", "portfolio/", "word-uniqueness/",
     "atelier/", "atelier-sovereign/", "atelier-lens/", "atelier-forms/", "atelier-vigil/", "atelier-woodcuts/",
     "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
     "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/",
@@ -419,10 +615,11 @@ test("zero personal names, zero third-party model/company names in Zoe & product
   ];
   const vendorProtectedFiles = new Set([
     "index.html", "home.css", "home-stage.js", "atelier.css", "atelier-plates.js",
-    "zoe-toys.js", "app.js", "split-system.js", "sisters-data.json", "search-index.json"
+    "zoe-toys.js", "app.js", "split-system.js", "sisters-data.json", "search-index.json",
+    "collected-poems/index.html", "collected-poems/poems.css", "collected-poems/poems.js"
   ]);
   const wave2Prefixes = [
-    "labs/", "atelier/", "atelier-sovereign/", "atelier-lens/", "atelier-forms/", "atelier-vigil/", "atelier-woodcuts/",
+    "labs/", "papers/", "portfolio/", "word-uniqueness/", "atelier/", "atelier-sovereign/", "atelier-lens/", "atelier-forms/", "atelier-vigil/", "atelier-woodcuts/",
     "tomography-arena/", "poetic-resonance/", "gam1-biomechanics/", "edge-stack/",
     "am1-vessel/", "autonomy64/", "universal-kernel/", "gem1986/", "blueprint/", "zoe-identity/",
     "unified-architecture/", "research-universe/", "aza-studio-v3/"
@@ -441,17 +638,19 @@ test("zero personal names, zero third-party model/company names in Zoe & product
     }
 
     if (vendorProtectedFiles.has(rel) || vendorProtectedPrefixes.some((p) => rel.startsWith(p))) {
-      const vm1 = raw.match(VENDOR_RE);
+      const sanitizedForVendorScan = raw.replace(FACTUAL_CISCO_ADVISORY_RE, " ");
+      const vm1 = sanitizedForVendorScan.match(VENDOR_RE);
       if (vm1) {
         vendorHits.push(`${rel}: matched third-party model/company ${JSON.stringify(vm1[0])}`);
       }
-      const vm2 = raw.match(META_VENDOR_RE);
+      const vm2 = sanitizedForVendorScan.match(META_VENDOR_RE);
       if (vm2) {
         vendorHits.push(`${rel}: matched third-party company 'Meta'`);
       }
     }
 
     for (const pat of legacyPatterns) {
+      if (rel === "collected-poems/poems-data.js" && pat.name === "companion wording") continue;
       const m = raw.match(pat.re);
       if (m) {
         legacyHits.push(`${rel}: matched [${pat.name}] -> ${JSON.stringify(m[0])}`);
@@ -499,7 +698,7 @@ test("index.html enforces 4-screen Calm Enterprise Homepage + separated /labs/ d
   assert.ok(home.includes('data-theme="nocturnal"'), "index.html must default to Nocturnal theme");
   assert.equal(home.includes("atelier-plates.js"), false, "index.html must NOT load atelier-plates.js (zero woodcut base64 clutter on /)");
   assert.equal(home.includes("atelier.css"), false, "index.html must NOT load atelier.css");
-  assert.ok(atelierHtml.includes("../atelier-plates.js?v=zoe63"), "atelier/index.html must load ../atelier-plates.js?v=zoe63");
+  assert.ok(atelierHtml.includes("../atelier-plates.js?v=zoe64"), "atelier/index.html must load ../atelier-plates.js?v=zoe64");
   assert.ok(ablationHtml.includes("spread-gutter"), "ablation/index.html must include .spread-gutter spine inside .book-spread");
   assert.ok(ablationHtml.includes("../ablation-v3/index.html"), "ablation/index.html must link to ../ablation-v3/index.html");
 
@@ -551,23 +750,39 @@ test("index.html enforces 4-screen Calm Enterprise Homepage + separated /labs/ d
     "ZoeSafetyNet",
     "Alt+M",
     "0-ULP",
-    "$2,499",
-    "$39,999",
-    "$1,999",
-    "$4,999",
-    "$19,999",
-    "$7,500",
-    "$45,000",
+    "Open Editions, Public GitHub Repositories &amp; Architecture Brief",
+    "Open Edition",
+    "Nicholas Michael Kloster",
     "No Deception",
     "measurement != evidence != belief update != action"
   ]) {
     assert.ok(home.includes(reqText), `index.html missing required copy: ${reqText}`);
   }
 
-  const appJs = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");
-  for (const tierPrice of ["$2,499 / yr", "$6,999 / yr", "$19,999 / yr", "$39,999 / yr", "$1,999 / yr", "$4,999 / yr"]) {
-    assert.ok(appJs.includes(tierPrice), `app.js must include dynamically rendered tier price: ${tierPrice}`);
+  const priceTagRe = /\$[0-9][0-9,]*(?:\s*\/\s*yr)?/;
+  const bannedPitchRe = /\b(?:free\s+(?:tier|forever|download|community)|for\s+free|zero\s+paywall|bundle\s+credit|most\s+popular|billing\s+notice|annual\s+license|per\s+seat)\b/i;
+  for (const openRel of [
+    "index.html",
+    "buy/index.html",
+    "buy/buy.js",
+    "ablation/index.html",
+    "ablation/ablation.js",
+    "zoe/index.html",
+    "sisters-data.json",
+    "app.js",
+    "split-system.js",
+    "search-index.json"
+  ]) {
+    const rawOpen = fs.readFileSync(path.join(REPO_ROOT, openRel), "utf8");
+    const priceMatch = rawOpen.match(priceTagRe);
+    assert.equal(priceMatch, null, `${openRel} must contain zero '$' price tags, found: ${priceMatch ? priceMatch[0] : ""}`);
+    const pitchMatch = rawOpen.match(bannedPitchRe);
+    assert.equal(pitchMatch, null, `${openRel} must contain zero 'free' pitch or commercial billing terms, found: ${pitchMatch ? pitchMatch[0] : ""}`);
   }
+
+  const appJs = fs.readFileSync(path.join(REPO_ROOT, "app.js"), "utf8");
+  assert.ok(appJs.includes('"price": "Open Edition"'), "app.js must include Open Edition availability");
+  assert.ok(appJs.includes('"access": "Available Online & on GitHub"'), "app.js must include Available Online & on GitHub");
 
   for (const routeHref of [
     "./zoe/index.html",
@@ -575,6 +790,9 @@ test("index.html enforces 4-screen Calm Enterprise Homepage + separated /labs/ d
     "./ablation-v3/index.html",
     "./autonomy-lab/index.html",
     "./labs/index.html",
+    "./papers/index.html",
+    "./portfolio/index.html",
+    "https://github.com/Nicholas-Michael-Kloster",
     "./unified-architecture/index.html#honeycomb-council",
     "./slides/index.html",
     "./buy/index.html",
@@ -769,5 +987,24 @@ test("autonomy-lab/data.json == autonomy-lab/app.js FALLBACK_DATA parity and sis
 
   const integrityManifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(integrityManifest.security_audit.passed, true, "integrity.json security_audit.passed must be true");
-  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 28, "integrity.json must report 28 CSP-checked pages");
+  assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 32, "integrity.json must report 32 CSP-checked pages");
+  const homeRaw = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  assert.ok(
+    homeRaw.includes(`${integrityManifest.file_count} Sealed Static Artifacts`),
+    `index.html proof ribbon must match integrity.json file_count (${integrityManifest.file_count} Sealed Static Artifacts)`
+  );
+
+  const portfolioHtml = fs.readFileSync(path.join(REPO_ROOT, "portfolio", "index.html"), "utf8");
+  for (const cveId of ["CVE-2026-76420", "CVE-2025-4364", "CVE-2026-76412", "CVE-2026-76413", "CVE-2026-76447", "CVE-2026-20241"]) {
+    assert.ok(portfolioHtml.includes(cveId), `portfolio/index.html must include ${cveId}`);
+  }
+  assert.ok(portfolioHtml.includes('id="safeconvert-bench"'), "portfolio/index.html must include #safeconvert-bench");
+  assert.ok(portfolioHtml.includes('id="hiring-packet"'), "portfolio/index.html must include #hiring-packet");
+
+  const papersHtml = fs.readFileSync(path.join(REPO_ROOT, "papers", "index.html"), "utf8");
+  for (let n = 1; n <= 12; n += 1) {
+    const code = `NR-2026-${String(n).padStart(2, "0")}`;
+    assert.ok(papersHtml.includes(code), `papers/index.html must include monograph ${code}`);
+  }
+  assert.ok(papersHtml.includes('id="paperReaderPanel"'), "papers/index.html must include #paperReaderPanel");
 });

@@ -32,12 +32,18 @@
     arm: "ARM_REACH"
   };
 
+  var FACE_NOTES = {
+    dashboard: "Active Face 1/3: Standard Web View Dashboard - Multi-session progression, step-survival curves, 4-device radar, and offline cartridge inspector",
+    gemz: "Active Face 2/3: GEMZ VDI/AES Tiled Desk - 4-window tiled biomechanics desk with GEM Classic and ViewMAX SM124 Monochrome palettes",
+    autocon: "Active Face 3/3: CP/M AUTOCON Console - Zero-heap ASCII summary, 10-bin histogram, and longitudinal sparkline trend"
+  };
+
   var state = {
     device: "knee",
     subject: "all",
     lens: "late",
     controllerFilter: "all",
-    tauStar: 0.84,
+    qualityBar: 0.84,
     selectedSession: null,
     selectedCartridgeKey: null,
     cartridgeSessions: null,
@@ -176,17 +182,17 @@
       if (s > 0.85) c85 += 1;
     }
     var lenses = ["uniform", "early", "late", "luxury"];
-    var kPhiMap = {};
+    var masteryMap = {};
     for (var l = 0; l < lenses.length; l += 1) {
       var lname = lenses[l];
       if (rows.length === 1 && rows[0].mastery_index && typeof rows[0].mastery_index[lname] === "number") {
-        kPhiMap[lname] = rows[0].mastery_index[lname];
+        masteryMap[lname] = rows[0].mastery_index[lname];
       } else {
         var acc = 0;
         for (var m = 0; m < rows.length; m += 1) {
           acc += rows[m].mastery_index[lname] * rows[m].n_cycles;
         }
-        kPhiMap[lname] = acc / n;
+        masteryMap[lname] = acc / n;
       }
     }
     var curve = bundle.bar_grid.map(function (t) {
@@ -211,7 +217,7 @@
       tier_050: c50 / n,
       tier_070: c70 / n,
       tier_085: c85 / n,
-      mastery_index: kPhiMap,
+      mastery_index: masteryMap,
       safety_violation_count: safetyCount,
       torque_saturated_count: torqueCount,
       step_curve: curve
@@ -455,8 +461,10 @@
         x: pt.x, y: pt.y85 - 10, "text-anchor": "middle", class: "svg-label-v4"
       }, fmt(pt.item.summary.tier_085, 2)));
 
+      var hitW = 96;
+      var hitX = Math.max(2, Math.min(700 - hitW - 2, pt.x - hitW / 2));
       var hit = svgEl("rect", {
-        x: pt.x - 36, y: top, width: 72, height: bottom - top + 28,
+        x: hitX.toFixed(1), y: top, width: hitW, height: bottom - top + 28,
         class: "svg-hit-zone",
         tabindex: "0",
         role: "button",
@@ -465,8 +473,18 @@
       hit.appendChild(svgEl("title", {}, SESSION_SHORT[pt.item.session] + ": T_0.85=" + fmt(pt.item.summary.tier_085)));
       (function (captured) {
         hit.addEventListener("mouseenter", function () { updateSessionReadout(captured); });
-        hit.addEventListener("click", function () { updateSessionReadout(captured); });
+        hit.addEventListener("click", function () {
+          state.selectedSession = captured.session;
+          updateSessionReadout(captured);
+        });
         hit.addEventListener("focus", function () { updateSessionReadout(captured); });
+        hit.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            state.selectedSession = captured.session;
+            updateSessionReadout(captured);
+          }
+        });
       }(pt.item));
       svg.appendChild(hit);
     }
@@ -512,7 +530,7 @@
     }
     svg.appendChild(svgEl("line", { x1: left, y1: top, x2: left, y2: bottom, class: "svg-axis" }));
 
-    // Reference bar at tau = 0.85
+    // Reference bar at 0.85
     var yBar85 = bottom - 0.85 * height;
     svg.appendChild(svgEl("line", { x1: left, y1: yBar85, x2: right, y2: yBar85, class: "svg-ref-line" }));
     svg.appendChild(svgEl("text", {
@@ -591,11 +609,11 @@
   }
 
   /* Visual 3: Overlaid Coverage Step Curves + Lens Density */
-  function evalStepCurveAt(curve, tau) {
+  function evalStepCurveAt(curve, barVal) {
     var best = curve[0];
     var bestDiff = Infinity;
     for (var i = 0; i < curve.length; i += 1) {
-      var d = Math.abs(curve[i].bar - tau);
+      var d = Math.abs(curve[i].bar - barVal);
       if (d < bestDiff) {
         bestDiff = d;
         best = curve[i];
@@ -671,8 +689,8 @@
       densityLineD += (pj === 0 ? "M " : " L ") + px.toFixed(1) + "," + py.toFixed(1);
     }
     var densityAreaD = densityLineD + " L " + right + "," + bottom + " L " + left + "," + bottom + " Z";
-    svg.appendChild(svgEl("path", { d: densityAreaD, class: "svg-phi-area" }));
-    svg.appendChild(svgEl("path", { d: densityLineD, class: "svg-phi-line" }));
+    svg.appendChild(svgEl("path", { d: densityAreaD, class: "svg-lens-area" }));
+    svg.appendChild(svgEl("path", { d: densityLineD, class: "svg-lens-line" }));
 
     // Build exact staircase SVG path from 51-pt step_curve
     function buildStepPath(curve) {
@@ -701,14 +719,14 @@
     svg.appendChild(svgEl("line", { x1: left + 230, y1: 14, x2: left + 256, y2: 14, class: "svg-step-v4" }));
     svg.appendChild(svgEl("text", { x: left + 262, y: 18, class: "svg-label-v4" },
       "ctrl_v4 (Mastery = " + fmt(d4.mastery_index[state.lens]) + ")"));
-    svg.appendChild(svgEl("line", { x1: left + 455, y1: 14, x2: left + 481, y2: 14, class: "svg-phi-line" }));
+    svg.appendChild(svgEl("line", { x1: left + 455, y1: 14, x2: left + 481, y2: 14, class: "svg-lens-line" }));
     svg.appendChild(svgEl("text", { x: left + 487, y: 18, class: "svg-label-muted" },
       "Lens density"));
 
     // Interactive cursor bar
-    var xStar = left + state.tauStar * width;
-    var a4Star = evalStepCurveAt(d4.step_curve, state.tauStar);
-    var a5Star = evalStepCurveAt(d5.step_curve, state.tauStar);
+    var xStar = left + state.qualityBar * width;
+    var a4Star = evalStepCurveAt(d4.step_curve, state.qualityBar);
+    var a5Star = evalStepCurveAt(d5.step_curve, state.qualityBar);
     var y4Star = bottom - a4Star * height;
     var y5Star = bottom - a5Star * height;
 
@@ -716,18 +734,18 @@
     svg.appendChild(svgEl("circle", { cx: xStar, cy: y4Star, r: 5, class: "svg-dot-t85" }));
     svg.appendChild(svgEl("circle", { cx: xStar, cy: y5Star, r: 5, class: "svg-dot-t50" }));
 
-    var anchorSide = state.tauStar > 0.72 ? "end" : "start";
-    var labelOffset = state.tauStar > 0.72 ? -8 : 8;
+    var anchorSide = state.qualityBar > 0.72 ? "end" : "start";
+    var labelOffset = state.qualityBar > 0.72 ? -8 : 8;
     svg.appendChild(svgEl("text", {
       x: xStar + labelOffset, y: top + 16, "text-anchor": anchorSide, class: "svg-legend"
-    }, "Bar = " + state.tauStar.toFixed(2)));
+    }, "Bar = " + state.qualityBar.toFixed(2)));
 
     // Update live readout
-    var lensVal = evalLensAtBar(lensPts, state.tauStar);
+    var lensVal = evalLensAtBar(lensPts, state.qualityBar);
     var readout = document.getElementById("tauReadout");
     if (readout) {
       readout.textContent =
-        "Bar = " + state.tauStar.toFixed(2) +
+        "Bar = " + state.qualityBar.toFixed(2) +
         " | v4 Coverage = " + fmt(a4Star) +
         " | v5 Coverage = " + fmt(a5Star) +
         " | Lens density = " + fmt(lensVal.lens_density, 2);
@@ -741,18 +759,18 @@
       var rect = svg.getBoundingClientRect();
       if (!rect.width) return;
       var svgX = ((ev.clientX - rect.left) / rect.width) * 720;
-      var rawTau = Math.max(0, Math.min(1, (svgX - left) / width));
-      var snapped = Math.round(rawTau * 50) / 50;
-      setTauStar(snapped);
+      var rawBar = Math.max(0, Math.min(1, (svgX - left) / width));
+      var snapped = Math.round(rawBar * 50) / 50;
+      setQualityBar(snapped);
     });
     svg.appendChild(overlay);
   }
 
-  function evalLensAtBar(lensPts, tau) {
+  function evalLensAtBar(lensPts, barVal) {
     var best = lensPts[0];
     var bestDiff = Infinity;
     for (var i = 0; i < lensPts.length; i += 1) {
-      var d = Math.abs(lensPts[i].bar - tau);
+      var d = Math.abs(lensPts[i].bar - barVal);
       if (d < bestDiff) {
         bestDiff = d;
         best = lensPts[i];
@@ -857,7 +875,7 @@
     var barSvg = document.getElementById("bodyBarSvg");
     if (barSvg) {
       clearNode(barSvg);
-      var bLeft = 132;
+      var bLeft = 140;
       var bRight = 480;
       var bWidth = bRight - bLeft;
       var bTop = 36;
@@ -958,6 +976,11 @@
     }
 
     // Comparator Table
+    var compColV4 = document.getElementById("compColV4");
+    var compColV5 = document.getElementById("compColV5");
+    if (compColV4) compColV4.textContent = "v4 Mastery (" + state.lens + ")";
+    if (compColV5) compColV5.textContent = "v5 Mastery (" + state.lens + ")";
+
     var tbody = document.getElementById("comparatorTableBody");
     if (tbody) {
       clearNode(tbody);
@@ -1055,10 +1078,14 @@
 
     var meta = document.getElementById("printReportMeta");
     if (meta) {
+      var faceLabel = state.face === "gemz"
+        ? "GEMZ VDI/AES"
+        : (state.face === "autocon" ? "CP/M AUTOCON" : "Standard Dashboard");
       meta.textContent =
         "Cohort Seed " + bundle.seed +
         " · Participant: " + (state.subject === "all" ? "All Subjects (subj01 to subj06)" : state.subject) +
         " · Active Lens: " + state.lens +
+        " · View: " + faceLabel +
         " · Schema v" + bundle.schema_version;
     }
 
@@ -1121,6 +1148,24 @@
       }
     }
 
+    var printFt = document.getElementById("printFunctionalSummary");
+    if (printFt) {
+      var ft4 = computeFunctionalTaskSlice(bundle, "ctrl_v4");
+      var ft5 = computeFunctionalTaskSlice(bundle, "ctrl_v5");
+      if (ft4 && ft5) {
+        printFt.textContent =
+          "Coupled Walk-Carry-Place Functional Task (" +
+          (state.subject === "all" ? "All Subjects" : state.subject) +
+          ", " + state.lens + " lens): ctrl_v4 Mean p_task = " + fmt(ft4.mean_p_task) +
+          " (Mastery = " + fmt(ft4.mastery_index[state.lens]) +
+          ", Major Instability = " + ft4.major_instability_count +
+          ") vs ctrl_v5 Mean p_task = " + fmt(ft5.mean_p_task) +
+          " (Mastery = " + fmt(ft5.mastery_index[state.lens]) +
+          ", Major Instability = " + ft5.major_instability_count +
+          ", Success = " + (ft5.success_rate * 100).toFixed(1) + "%).";
+      }
+    }
+
     var flagsGrid = document.getElementById("constitutionalFlagsGrid");
     if (flagsGrid && bundle.constitutional) {
       clearNode(flagsGrid);
@@ -1143,16 +1188,18 @@
     }
   }
 
-  function setTauStar(newTau) {
-    state.tauStar = Math.max(0, Math.min(1, Number(newTau)));
+  function setQualityBar(newBar) {
+    state.qualityBar = Math.max(0, Math.min(1, Number(newBar)));
     var slider = document.getElementById("tauSlider");
     if (slider) {
-      slider.value = state.tauStar.toFixed(2);
+      slider.value = state.qualityBar.toFixed(2);
     }
     var presetBtns = document.querySelectorAll("#tauPresetGroup button");
     for (var i = 0; i < presetBtns.length; i += 1) {
-      var btnTau = parseFloat(presetBtns[i].getAttribute("data-tau"));
-      presetBtns[i].classList.toggle("is-active", Math.abs(btnTau - state.tauStar) < 0.005);
+      var btnBar = parseFloat(presetBtns[i].getAttribute("data-tau"));
+      var isActive = Math.abs(btnBar - state.qualityBar) < 0.005;
+      presetBtns[i].classList.toggle("is-active", isActive);
+      presetBtns[i].setAttribute("aria-pressed", isActive ? "true" : "false");
     }
     var bundle = getBundle();
     if (bundle) {
@@ -1188,7 +1235,9 @@
     var btns = document.querySelectorAll("#" + containerId + " button");
     for (var i = 0; i < btns.length; i += 1) {
       var val = btns[i].getAttribute(attrName);
-      btns[i].classList.toggle("is-active", val === activeValue);
+      var active = val === activeValue;
+      btns[i].classList.toggle("is-active", active);
+      btns[i].setAttribute("aria-pressed", active ? "true" : "false");
     }
   }
 
@@ -1279,7 +1328,7 @@
     var dSubEl = document.getElementById("ftDeltaSub");
     var succEl = document.getElementById("ftSuccessVal");
     var durEl = document.getElementById("ftDurationSub");
-    var colK = document.getElementById("ftColKPhi");
+    var colK = document.getElementById("ftColMastery");
 
     if (colK) colK.textContent = "Mastery (" + state.lens + ")";
     if (v4MeanEl) v4MeanEl.textContent = fmt(v4.mean_p_task);
@@ -1333,7 +1382,7 @@
         { label: "OK 0.50", v4: v4.tier_050, v5: v5.tier_050 },
         { label: "Good 0.70", v4: v4.tier_070, v5: v5.tier_070 },
         { label: "High 0.85", v4: v4.tier_085, v5: v5.tier_085 },
-        { label: "Mastery (" + state.lens + ")", v4: v4.mastery_index[state.lens], v5: v5.mastery_index[state.lens] },
+        { label: "M (" + state.lens + ")", v4: v4.mastery_index[state.lens], v5: v5.mastery_index[state.lens] },
         { label: "seg_quality", v4: v4.component_means.seg_quality, v5: v5.component_means.seg_quality },
         { label: "task_result", v4: v4.component_means.task_result, v5: v5.component_means.task_result },
         { label: "comfort_fat", v4: v4.component_means.comfort_fatigue_task, v5: v5.component_means.comfort_fatigue_task }
@@ -1473,7 +1522,7 @@
     }
 
     var overall = activeItem.overall || {};
-    var overallKPhi = (overall.mastery_index && typeof overall.mastery_index[state.lens] === "number")
+    var overallMastery = (overall.mastery_index && typeof overall.mastery_index[state.lens] === "number")
       ? fmt(overall.mastery_index[state.lens])
       : "0.000";
     if (callout) {
@@ -1484,7 +1533,7 @@
         " (" + activeItem.controller_version + ", wk" + activeItem.week_of_rehab + ")" +
         " | Overall Events = " + (overall.n_events || 0) +
         " | Mean p = " + fmt(overall.mean_p || 0) +
-        " | Mastery(" + state.lens + ") = " + overallKPhi;
+        " | Mastery(" + state.lens + ") = " + overallMastery;
     }
 
     if (tbody) {
@@ -1553,7 +1602,7 @@
   function handleCartridgeFileUpload(file) {
     if (!file || typeof FileReader === "undefined") return;
     var reader = new FileReader();
-    reader.onload = function () {
+    reader.addEventListener("load", function () {
       try {
         var parsed = JSON.parse(String(reader.result || ""));
         if (parsed.schema_type !== "session_summary" || !parsed.per_event_group) {
@@ -1588,7 +1637,7 @@
       if (bundle) {
         renderCartridgeBrowser(bundle);
       }
-    };
+    });
     reader.readAsText(file);
   }
 
@@ -1718,7 +1767,7 @@
         wBox.className = "phase-weights-box";
         wBox.textContent =
           (pInfo.priority_summary || "Calibrated phase progression") +
-          " (Calibration spec under NDA)";
+          " (Read-only calibration summary)";
         card.appendChild(wBox);
 
         grid.appendChild(card);
@@ -1903,10 +1952,16 @@
     return lines.join("\n");
   }
 
-  function formatAutoconSummaryText(scores, subjectLabel, sessionId, pType, ctrlVer, week) {
+  function formatAutoconSummaryText(bundle, scores, subjectLabel, sessionId, pType, ctrlVer, week, lensName) {
     var st = computeScoreStats(scores);
+    var lensSum = 0;
+    for (var i = 0; i < scores.length; i += 1) {
+      lensSum += interpolateLensCurve(bundle, lensName, scores[i]);
+    }
+    var lensMastery = scores.length > 0 ? lensSum / scores.length : 0;
     var subjTok = subjectLabel.toUpperCase();
     var sessTok = sessionId.toUpperCase();
+    var lensField = padRight("Mastery (" + lensName + ")", 18);
     var lines = [
       "=== AUTOCON SUMMARY ===",
       "advisory_only=true clinical_action_authorized=false",
@@ -1925,7 +1980,8 @@
       "Tier 0.50          : " + fmt(st.a050, 6) + " (" + st.c50 + "/" + st.n + ")",
       "Tier 0.70          : " + fmt(st.a070, 6) + " (" + st.c70 + "/" + st.n + ")",
       "Tier 0.85          : " + fmt(st.a085, 6) + " (" + st.c85 + "/" + st.n + ")",
-      "Mastery (uniform)  : " + fmt(st.mean, 6)
+      "Mastery (uniform)  : " + fmt(st.mean, 6),
+      lensField + " : " + fmt(lensMastery, 6)
     ];
     return lines.join("\n");
   }
@@ -2047,23 +2103,36 @@
         { key: "walk_carry_place", label: "Walk-Carry-Place", ptype: "WALK_CARRY_PLACE" }
       ];
       var w1Lines = [
-        "MODALITY          MEAN_P  K_" + padRight(state.lens.toUpperCase(), 5) + " T_0.85",
-        "----------------------------------------"
+        "MODALITY          MEAN_P  M_" + padRight(state.lens.toUpperCase(), 6) + " T_0.85",
+        "-----------------------------------------"
       ];
+      var minSingleMastery = Infinity;
+      var bottleneckKey = "ankle";
+      var computedRows = [];
       for (var mi = 0; mi < modList.length; mi += 1) {
         var mItem = modList[mi];
         var mScores = collectAutoconScores(bundle, state.subject, state.activeSessionId, mItem.ptype);
         var mStats = computeScoreStats(mScores);
-        var kAcc = 0;
+        var mAcc = 0;
         for (var ki = 0; ki < mScores.length; ki += 1) {
-          kAcc += interpolateLensCurve(bundle, state.lens, mScores[ki]);
+          mAcc += interpolateLensCurve(bundle, state.lens, mScores[ki]);
         }
-        var kVal = mScores.length > 0 ? kAcc / mScores.length : 0;
+        var mVal = mScores.length > 0 ? mAcc / mScores.length : 0;
+        if (mItem.key !== "walk_carry_place" && mVal < minSingleMastery) {
+          minSingleMastery = mVal;
+          bottleneckKey = mItem.key;
+        }
+        computedRows.push({ item: mItem, stats: mStats, mastery: mVal });
+      }
+      for (var ri = 0; ri < computedRows.length; ri += 1) {
+        var cr = computedRows[ri];
+        var tag = cr.item.key === bottleneckKey ? " *" : "";
         w1Lines.push(
-          padRight(mItem.label, 17) + " " +
-          fmt(mStats.mean) + "   " + fmt(kVal) + "   " + fmt(mStats.a085)
+          padRight(cr.item.label + tag, 17) + " " +
+          fmt(cr.stats.mean) + "   " + fmt(cr.mastery) + "    " + fmt(cr.stats.a085)
         );
       }
+      w1Lines.push("(* = single-joint bottleneck)");
       win1Pre.textContent = w1Lines.join("\n");
     }
 
@@ -2092,21 +2161,24 @@
     if (vdiSvg) {
       clearNode(vdiSvg);
       vdiSvg.setAttribute("viewBox", "0 0 420 220");
-      var px = 38;
+      var px = 44;
       var py = 16;
-      var pw = 364;
+      var pw = 358;
       var ph = 172;
       vdiSvg.appendChild(svgEl("rect", { x: px, y: py, width: pw, height: ph, class: "gemz-svg-axis" }));
       var fracs = [0.25, 0.50, 0.75];
       for (var fi = 0; fi < fracs.length; fi += 1) {
         var gy = py + fracs[fi] * ph;
         vdiSvg.appendChild(svgEl("line", { x1: px, y1: gy, x2: px + pw, y2: gy, class: "gemz-svg-grid" }));
+        vdiSvg.appendChild(svgEl("text", {
+          x: px - 6, y: gy + 3.5, "text-anchor": "end", class: "gemz-svg-tick"
+        }, (1 - fracs[fi]).toFixed(2)));
       }
 
-      var taus = bundle.bar_grid || [];
+      var barGrid = bundle.bar_grid || [];
       var coords = [];
-      for (var ti = 0; ti < taus.length; ti += 1) {
-        var tVal = taus[ti];
+      for (var ti = 0; ti < barGrid.length; ti += 1) {
+        var tVal = barGrid[ti];
         var pass = 0;
         for (var si = 0; si < devScores.length; si += 1) {
           if (devScores[si] > tVal) pass += 1;
@@ -2125,15 +2197,21 @@
         vdiSvg.appendChild(svgEl("polygon", { points: areaPts, class: "gemz-svg-area" }));
         vdiSvg.appendChild(svgEl("polyline", { points: linePts, class: "gemz-svg-line" }));
       }
-      var markers = [0.50, 0.70, 0.85];
+      var markers = [
+        { bar: 0.50, rate: devStats.a050 },
+        { bar: 0.70, rate: devStats.a070 },
+        { bar: 0.85, rate: devStats.a085 }
+      ];
       for (var mki = 0; mki < markers.length; mki += 1) {
-        var mt = markers[mki];
-        var mx = px + mt * pw;
+        var mk = markers[mki];
+        var mx = px + mk.bar * pw;
+        var my = py + (1 - mk.rate) * ph;
         vdiSvg.appendChild(svgEl("line", { x1: mx, y1: py, x2: mx, y2: py + ph, class: "gemz-svg-marker" }));
-        vdiSvg.appendChild(svgEl("text", { x: mx, y: py + ph + 16, "text-anchor": "middle", class: "gemz-svg-tick" }, mt.toFixed(2)));
+        vdiSvg.appendChild(svgEl("circle", { cx: mx, cy: my, r: 3.5, class: "gemz-svg-dot" }));
+        vdiSvg.appendChild(svgEl("text", { x: mx, y: py + ph + 16, "text-anchor": "middle", class: "gemz-svg-tick" }, mk.bar.toFixed(2)));
       }
-      vdiSvg.appendChild(svgEl("text", { x: px - 6, y: py + 8, "text-anchor": "end", class: "gemz-svg-tick" }, "1.0"));
-      vdiSvg.appendChild(svgEl("text", { x: px - 6, y: py + ph, "text-anchor": "end", class: "gemz-svg-tick" }, "0.0"));
+      vdiSvg.appendChild(svgEl("text", { x: px - 6, y: py + 8, "text-anchor": "end", class: "gemz-svg-tick" }, "1.00"));
+      vdiSvg.appendChild(svgEl("text", { x: px - 6, y: py + ph, "text-anchor": "end", class: "gemz-svg-tick" }, "0.00"));
     }
 
     // Window 3: Embedded AUTOCON ASCII Console
@@ -2216,38 +2294,63 @@
     var scores = collectAutoconScores(bundle, state.subject, state.activeSessionId, state.autoconPtype);
 
     sumPre.textContent = formatAutoconSummaryText(
-      scores, subjLabel, state.activeSessionId, state.autoconPtype, meta.controller_version, meta.week_of_rehab
+      bundle, scores, subjLabel, state.activeSessionId, state.autoconPtype, meta.controller_version, meta.week_of_rehab, state.lens
     );
     histPre.textContent = formatAutoconHistText(scores, subjLabel, state.activeSessionId, state.autoconPtype);
     trendPre.textContent = formatAutoconTrendText(bundle, subjLabel, state.autoconPtype);
   }
 
-  function setFace(faceName) {
-    state.face = faceName;
+  function setFace(faceName, moveFocus) {
+    var nextFace = (faceName === "gemz" || faceName === "autocon") ? faceName : "dashboard";
+    state.face = nextFace;
     var dashEl = document.getElementById("faceDashboardPanel");
     var gemzEl = document.getElementById("faceGemzPanel");
     var autoEl = document.getElementById("faceAutoconPanel");
+    var printCardEl = document.getElementById("printReportCard");
     if (dashEl) {
-      var hideDash = faceName !== "dashboard";
+      var hideDash = nextFace !== "dashboard";
       dashEl.classList.toggle("is-hidden", hideDash);
       dashEl.hidden = hideDash;
     }
     if (gemzEl) {
-      var hideGemz = faceName !== "gemz";
+      var hideGemz = nextFace !== "gemz";
       gemzEl.classList.toggle("is-hidden", hideGemz);
       gemzEl.hidden = hideGemz;
     }
     if (autoEl) {
-      var hideAuto = faceName !== "autocon";
+      var hideAuto = nextFace !== "autocon";
       autoEl.classList.toggle("is-hidden", hideAuto);
       autoEl.hidden = hideAuto;
+    }
+    if (printCardEl) {
+      printCardEl.classList.toggle("is-screen-hidden", nextFace !== "dashboard");
+    }
+
+    var noteEl = document.getElementById("activeFaceSummary");
+    if (noteEl && FACE_NOTES[nextFace]) {
+      noteEl.textContent = FACE_NOTES[nextFace];
     }
 
     var btns = document.querySelectorAll("#faceSwitcherGroup button[data-face]");
     for (var i = 0; i < btns.length; i += 1) {
-      var active = btns[i].getAttribute("data-face") === faceName;
+      var active = btns[i].getAttribute("data-face") === nextFace;
       btns[i].classList.toggle("is-active", active);
-      btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      btns[i].setAttribute("aria-selected", active ? "true" : "false");
+      btns[i].setAttribute("tabindex", active ? "0" : "-1");
+      if (active && moveFocus) {
+        btns[i].focus();
+      }
+    }
+
+    var bundle = getBundle();
+    if (bundle) {
+      var comp = getSliceComparison(bundle);
+      renderPrintReportCard(bundle, comp);
+      if (nextFace === "gemz") {
+        renderGemzDesk(bundle);
+      } else if (nextFace === "autocon") {
+        renderAutoconConsole(bundle);
+      }
     }
   }
 
@@ -2316,7 +2419,20 @@
     var printBtn = document.getElementById("printReportBtn");
     if (printBtn) {
       printBtn.addEventListener("click", function () {
+        var bundle = getBundle();
+        if (bundle) {
+          renderPrintReportCard(bundle, getSliceComparison(bundle));
+        }
         window.print();
+      });
+    }
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("beforeprint", function () {
+        var bundle = getBundle();
+        if (bundle) {
+          renderPrintReportCard(bundle, getSliceComparison(bundle));
+        }
       });
     }
 
@@ -2328,10 +2444,6 @@
         if (PTYPE_BY_DEVICE[state.device]) {
           state.autoconPtype = PTYPE_BY_DEVICE[state.device];
           syncButtonGroup("autoconPtypeGroup", "data-ptype", state.autoconPtype);
-          var pBtns = document.querySelectorAll("#autoconPtypeGroup button[data-ptype]");
-          for (var pi = 0; pi < pBtns.length; pi += 1) {
-            pBtns[pi].setAttribute("aria-pressed", pBtns[pi].getAttribute("data-ptype") === state.autoconPtype ? "true" : "false");
-          }
         }
         renderAll();
       });
@@ -2368,7 +2480,7 @@
     var tauSlider = document.getElementById("tauSlider");
     if (tauSlider) {
       tauSlider.addEventListener("input", function () {
-        setTauStar(parseFloat(tauSlider.value));
+        setQualityBar(parseFloat(tauSlider.value));
       });
     }
 
@@ -2377,7 +2489,7 @@
       tauPresetGroup.addEventListener("click", function (ev) {
         var btn = ev.target.closest("button[data-tau]");
         if (!btn) return;
-        setTauStar(parseFloat(btn.getAttribute("data-tau")));
+        setQualityBar(parseFloat(btn.getAttribute("data-tau")));
       });
     }
 
@@ -2408,7 +2520,26 @@
       faceGroup.addEventListener("click", function (ev) {
         var btn = ev.target.closest("button[data-face]");
         if (!btn) return;
-        setFace(btn.getAttribute("data-face"));
+        setFace(btn.getAttribute("data-face"), false);
+      });
+      faceGroup.addEventListener("keydown", function (ev) {
+        var order = ["dashboard", "gemz", "autocon"];
+        var curIdx = order.indexOf(state.face);
+        if (curIdx === -1) curIdx = 0;
+        var nextIdx = -1;
+        if (ev.key === "ArrowRight") {
+          nextIdx = (curIdx + 1) % order.length;
+        } else if (ev.key === "ArrowLeft") {
+          nextIdx = (curIdx - 1 + order.length) % order.length;
+        } else if (ev.key === "Home") {
+          nextIdx = 0;
+        } else if (ev.key === "End") {
+          nextIdx = order.length - 1;
+        }
+        if (nextIdx !== -1) {
+          ev.preventDefault();
+          setFace(order[nextIdx], true);
+        }
       });
     }
 
@@ -2418,12 +2549,7 @@
         var btn = ev.target.closest("button[data-gemz-theme]");
         if (!btn) return;
         state.gemzTheme = btn.getAttribute("data-gemz-theme");
-        var tBtns = gemzThemeGroup.querySelectorAll("button[data-gemz-theme]");
-        for (var ti = 0; ti < tBtns.length; ti += 1) {
-          var active = tBtns[ti].getAttribute("data-gemz-theme") === state.gemzTheme;
-          tBtns[ti].classList.toggle("is-active", active);
-          tBtns[ti].setAttribute("aria-pressed", active ? "true" : "false");
-        }
+        syncButtonGroup("gemzThemeGroup", "data-gemz-theme", state.gemzTheme);
         var bundle = getBundle();
         if (bundle) renderGemzDesk(bundle);
       });
@@ -2453,12 +2579,7 @@
         var btn = ev.target.closest("button[data-ptype]");
         if (!btn) return;
         state.autoconPtype = btn.getAttribute("data-ptype");
-        var pBtns = ptypeGroup.querySelectorAll("button[data-ptype]");
-        for (var pi = 0; pi < pBtns.length; pi += 1) {
-          var active = pBtns[pi].getAttribute("data-ptype") === state.autoconPtype;
-          pBtns[pi].classList.toggle("is-active", active);
-          pBtns[pi].setAttribute("aria-pressed", active ? "true" : "false");
-        }
+        syncButtonGroup("autoconPtypeGroup", "data-ptype", state.autoconPtype);
         var bundle = getBundle();
         if (bundle) renderAutoconConsole(bundle);
       });
@@ -2473,10 +2594,10 @@
       savedFolioTheme = "vellum";
     }
     syncThemeVisuals(savedFolioTheme);
-    setFace("dashboard");
     syncSessionButtons(state.activeSessionId);
     bindEvents();
     renderAll();
+    setFace("dashboard", false);
   }
 
   if (document.readyState === "loading") {

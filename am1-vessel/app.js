@@ -1,6 +1,6 @@
 /* Zoe Swellmark AM-1 Autonomy Monitor Studio - Main Interactive Application
  * Creative Intelligence | Zero-CDN, zero inline style/handler, offline file:// and http:// compatible.
- * Commercial IP Lock Edition: read-only CAD & BOM inspection modals + pre-computed verified telemetry snapshots.
+ * Read-Only Browser Scope Edition: read-only CAD & BOM inspection modals + pre-computed verified telemetry snapshots.
  */
 (function () {
   "use strict";
@@ -44,17 +44,46 @@
   function getThemeColors() {
     var rootEl = document.body || document.documentElement;
     var cs = getComputedStyle(rootEl);
+    var isVellum = state.theme === "light" || (document.body && document.body.getAttribute("data-theme") === "vellum");
     return {
-      bg: cs.getPropertyValue("--bezel").trim() || "#06080B",
+      isVellum: isVellum,
+      bg: cs.getPropertyValue("--canvas-bg").trim() || cs.getPropertyValue("--bezel").trim() || (isVellum ? "#F4F1E8" : "#080B10"),
+      grid: cs.getPropertyValue("--canvas-grid").trim() || (isVellum ? "rgba(13, 16, 20, 0.15)" : "rgba(197, 192, 178, 0.16)"),
       surface: cs.getPropertyValue("--surface").trim() || "#12171E",
+      surfaceAlt: cs.getPropertyValue("--surface-alt").trim() || "#181F28",
       border: cs.getPropertyValue("--border").trim() || "#2A3544",
       text: cs.getPropertyValue("--text").trim() || "#ECE8DC",
       muted: cs.getPropertyValue("--text-muted").trim() || "#C5C0B2",
       accent: cs.getPropertyValue("--accent").trim() || "#72C7E3",
       green: cs.getPropertyValue("--green").trim() || "#34D399",
       amber: cs.getPropertyValue("--amber").trim() || "#F0BC5E",
-      red: cs.getPropertyValue("--red").trim() || "#F79468"
+      red: cs.getPropertyValue("--red").trim() || "#F79468",
+      goodBand: isVellum ? "rgba(6, 95, 70, 0.065)" : "rgba(52, 211, 153, 0.065)",
+      deltaBand: isVellum ? "rgba(19, 70, 88, 0.10)" : "rgba(114, 199, 227, 0.12)"
     };
+  }
+
+  function setupCanvas(canvas, fallbackW, fallbackH) {
+    if (!canvas || !canvas.getContext) {
+      return null;
+    }
+    var rect = canvas.getBoundingClientRect();
+    var isVisible = rect.width > 0 && rect.height > 0;
+    var cssW = isVisible ? Math.max(200, Math.round(rect.width)) : fallbackW;
+    var cssH = isVisible ? Math.max(96, Math.round(rect.height)) : fallbackH;
+    var dpr = isVisible ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+    var targetW = Math.round(cssW * dpr);
+    var targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      return null;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: cssW, h: cssH };
   }
 
   function syncThemeVisuals(folioTheme) {
@@ -89,6 +118,10 @@
     renderEventLog();
   }
 
+  var EVENT_LOG_HEADERS = ["Time / Cycle", "Event", "Quality", "Good Coverage", "Details"];
+  var BOM_TABLE_HEADERS = ["ID", "Subsystem", "Part Name", "Qty", "Package", "Interface / Pinout"];
+  var MODAL_BOM_HEADERS = ["ID", "Subsystem", "Part Name", "Qty", "Package", "Mechanical / Interface Notes"];
+
   function renderEventLog() {
     var tbody = $("event-log-body");
     while (tbody.firstChild) {
@@ -107,6 +140,7 @@
       ];
       for (var c = 0; c < cells.length; c++) {
         var td = document.createElement("td");
+        td.setAttribute("data-label", EVENT_LOG_HEADERS[c]);
         td.textContent = cells[c];
         tr.appendChild(td);
       }
@@ -315,49 +349,31 @@
     $("kpi-k-late").textContent = formatNum(sum.high_bar_index, 3);
   }
 
+  var fdrPlotGeom = null;
+
   function drawFdrChart() {
     var canvas = $("fdr-canvas");
-    if (!canvas || !canvas.getContext) {
+    var surface = setupCanvas(canvas, 960, 310);
+    if (!surface || !state.activeDataset) {
       return;
     }
-    var ctx = canvas.getContext("2d");
+    var ctx = surface.ctx;
+    var w = surface.w;
+    var h = surface.h;
     var c = getThemeColors();
-    var w = canvas.width;
-    var h = canvas.height;
-    var padL = 48;
-    var padR = 20;
-    var padT = 22;
-    var padB = 34;
-    var plotW = w - padL - padR;
-    var plotH = h - padT - padB;
+    var compact = w < 520;
+    var padL = compact ? 38 : 48;
+    var padR = compact ? 14 : 22;
+    var padT = compact ? 42 : 28;
+    var padB = 30;
+    var plotW = Math.max(80, w - padL - padR);
+    var plotH = Math.max(80, h - padT - padB);
+    var maxT = Math.max(1, state.activeDataset.duration_s);
+
+    fdrPlotGeom = { padL: padL, plotW: plotW, maxT: maxT };
 
     ctx.fillStyle = c.bg;
     ctx.fillRect(0, 0, w, h);
-
-    ctx.strokeStyle = c.border;
-    ctx.lineWidth = 1;
-    ctx.font = "12px monospace";
-    ctx.fillStyle = c.muted;
-    var yTicks = [0.0, 0.25, 0.50, 0.70, 1.0];
-    for (var y = 0; y < yTicks.length; y++) {
-      var val = yTicks[y];
-      var py = padT + (1.0 - val) * plotH;
-      ctx.beginPath();
-      ctx.moveTo(padL, py);
-      ctx.lineTo(w - padR, py);
-      if (val === 0.70) {
-        ctx.strokeStyle = c.green;
-      } else if (val === 0.50) {
-        ctx.strokeStyle = c.amber;
-      } else {
-        ctx.strokeStyle = c.border;
-      }
-      ctx.stroke();
-      ctx.fillText(val.toFixed(2), 6, py + 4);
-    }
-
-    var tl = state.activeDataset.timeline;
-    var maxT = Math.max(1, state.activeDataset.duration_s);
 
     function xForT(t) {
       return padL + (t / maxT) * plotW;
@@ -365,6 +381,59 @@
     function yForV(v) {
       return padT + (1.0 - Engine.clamp01(v)) * plotH;
     }
+
+    // Subtle Good-tier target band (>= 0.70)
+    var y70 = yForV(0.70);
+    ctx.fillStyle = c.goodBand;
+    ctx.fillRect(padL, padT, plotW, Math.max(0, y70 - padT));
+
+    // X-axis time gridlines and labels
+    var xSteps = compact ? 3 : 5;
+    ctx.font = (compact ? "10.5px" : "11.5px") + " ui-monospace, monospace";
+    for (var xt = 0; xt <= xSteps; xt++) {
+      var tTick = Math.round((xt / xSteps) * maxT);
+      var pxTick = xForT(tTick);
+      ctx.strokeStyle = c.grid;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(pxTick, padT);
+      ctx.lineTo(pxTick, padT + plotH);
+      ctx.stroke();
+      ctx.fillStyle = c.muted;
+      ctx.textAlign = xt === 0 ? "left" : (xt === xSteps ? "right" : "center");
+      ctx.textBaseline = "top";
+      ctx.fillText(tTick + "s", pxTick, padT + plotH + 7);
+    }
+
+    // Y-axis ticks and threshold hairlines
+    var yTicks = [0.0, 0.25, 0.50, 0.70, 1.0];
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (var y = 0; y < yTicks.length; y++) {
+      var val = yTicks[y];
+      var py = yForV(val);
+      ctx.beginPath();
+      ctx.moveTo(padL, py);
+      ctx.lineTo(w - padR, py);
+      if (val === 0.70) {
+        ctx.strokeStyle = c.green;
+        ctx.setLineDash([4, 3]);
+      } else if (val === 0.50) {
+        ctx.strokeStyle = c.amber;
+        ctx.setLineDash([3, 3]);
+      } else {
+        ctx.strokeStyle = c.grid;
+        ctx.setLineDash([]);
+      }
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = c.muted;
+      ctx.fillText(val.toFixed(2), padL - 6, py);
+    }
+
+    var tl = state.activeDataset.timeline;
 
     // Rolling Acceptable coverage (amber dashed)
     ctx.strokeStyle = c.amber;
@@ -394,7 +463,7 @@
 
     // Stride Autonomy Quality Score (accent bold)
     ctx.strokeStyle = c.accent;
-    ctx.lineWidth = 2.8;
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (i = 0; i < tl.length; i++) {
       x = xForT(tl[i].t_s);
@@ -404,34 +473,70 @@
     }
     ctx.stroke();
 
+    // Instability pins
     var pins = state.activeDataset.pins;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
     for (i = 0; i < pins.length; i++) {
       var px = xForT(pins[i].t_s);
       var ppy = yForV(pins[i].score);
+      ctx.fillStyle = c.bg;
+      ctx.beginPath();
+      ctx.arc(px, ppy, 7.5, 0, Math.PI * 2);
+      ctx.fill();
       ctx.fillStyle = c.red;
       ctx.beginPath();
-      ctx.arc(px, ppy, 6, 0, Math.PI * 2);
+      ctx.arc(px, ppy, 5.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = c.text;
-      ctx.fillText("!", px - 3, ppy - 10);
+      ctx.fillText("!", px, Math.max(padT + 12, ppy - 7));
     }
 
+    // Current scrubber playhead
     var curX = xForT(state.scrubSec);
     ctx.strokeStyle = c.text;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(curX, padT);
-    ctx.lineTo(curX, h - padB);
+    ctx.lineTo(curX, padT + plotH);
     ctx.stroke();
 
-    ctx.fillStyle = c.accent;
-    ctx.fillText("Quality Score", padL + 8, 15);
-    ctx.fillStyle = c.green;
-    ctx.fillText("Rolling Good", padL + 115, 15);
-    ctx.fillStyle = c.amber;
-    ctx.fillText("Rolling Acceptable", padL + 215, 15);
-    ctx.fillStyle = c.red;
-    ctx.fillText("Instability Pin", padL + 355, 15);
+    // Responsive non-overlapping legend
+    var legendItems = compact
+      ? [
+          { label: "Quality", col: c.accent },
+          { label: "Good >=.70", col: c.green },
+          { label: "OK >=.50", col: c.amber },
+          { label: "Pin (!)", col: c.red }
+        ]
+      : [
+          { label: "Quality Score", col: c.accent },
+          { label: "Rolling Good", col: c.green },
+          { label: "Rolling Acceptable", col: c.amber },
+          { label: "Instability Pin", col: c.red }
+        ];
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    if (compact) {
+      var colW = Math.floor((w - padL - padR) / 2);
+      for (var li = 0; li < legendItems.length; li++) {
+        var lx = padL + (li % 2) * colW;
+        var ly = 11 + Math.floor(li / 2) * 15;
+        ctx.fillStyle = legendItems[li].col;
+        ctx.fillRect(lx, ly - 4, 8, 8);
+        ctx.fillStyle = c.text;
+        ctx.fillText(legendItems[li].label, lx + 12, ly);
+      }
+    } else {
+      var cursorX = padL;
+      for (var lj = 0; lj < legendItems.length; lj++) {
+        ctx.fillStyle = legendItems[lj].col;
+        ctx.fillRect(cursorX, 10, 9, 9);
+        ctx.fillStyle = c.text;
+        ctx.fillText(legendItems[lj].label, cursorX + 13, 14.5);
+        cursorX += ctx.measureText(legendItems[lj].label).width + 30;
+      }
+    }
   }
 
   function refreshTab2Fdr() {
@@ -527,40 +632,66 @@
       ". This summary is strictly advisory (non-clinical instrumentation).";
 
     var canvas = $("arcade-gauge-canvas");
-    if (canvas && canvas.getContext) {
-      var ctx = canvas.getContext("2d");
+    var gaugeSurface = setupCanvas(canvas, 640, 124);
+    if (gaugeSurface) {
+      var ctx = gaugeSurface.ctx;
       var c = getThemeColors();
-      var w = canvas.width;
-      var h = canvas.height;
+      var w = gaugeSurface.w;
+      var h = gaugeSurface.h;
+      var compact = w < 380;
       ctx.fillStyle = c.bg;
       ctx.fillRect(0, 0, w, h);
 
-      var barX = 24;
-      var barY = 30;
-      var barW = w - 48;
+      var barX = compact ? 16 : 24;
+      var barY = 34;
+      var barW = Math.max(120, w - barX * 2);
       var barH = 38;
 
+      // Zone track + subtle threshold regions
       ctx.fillStyle = c.surface;
       ctx.fillRect(barX, barY, barW, barH);
-      ctx.strokeStyle = c.border;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(barX, barY, barW, barH);
+      ctx.fillStyle = c.goodBand;
+      ctx.fillRect(barX + 0.70 * barW, barY, 0.30 * barW, barH);
 
+      var clampedPct = Engine.clamp01(goodPct);
       var fillColor = goodPct >= 0.70 ? c.green : (goodPct >= 0.40 ? c.amber : c.red);
       ctx.fillStyle = fillColor;
-      ctx.fillRect(barX + 2, barY + 2, Math.max(4, (barW - 4) * Engine.clamp01(goodPct)), barH - 4);
+      ctx.fillRect(barX + 2, barY + 2, Math.max(4, (barW - 4) * clampedPct), barH - 4);
 
-      var marks = [{ v: 0.40, label: "40%" }, { v: 0.70, label: "70%" }];
-      ctx.font = "12px monospace";
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(barX, barY, barW, barH);
+
+      // Top current reading label
+      ctx.font = (compact ? "10.5px" : "11.5px") + " ui-monospace, monospace";
+      ctx.fillStyle = c.muted;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("0%", barX, 16);
+      ctx.fillStyle = c.text;
+      ctx.textAlign = "center";
+      ctx.fillText("Recorded Good-Tier Coverage: " + pct, barX + barW * 0.5, 16);
+      ctx.fillStyle = c.muted;
+      ctx.textAlign = "right";
+      ctx.fillText("100%", barX + barW, 16);
+
+      // Threshold hairlines at 40% and 70%
+      var marks = [
+        { v: 0.40, label: compact ? "40%" : "40% Transition" },
+        { v: 0.70, label: compact ? "70%" : "70% Green Time" }
+      ];
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
       for (var m = 0; m < marks.length; m++) {
         var mx = barX + marks[m].v * barW;
         ctx.strokeStyle = c.text;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(mx, barY - 6);
-        ctx.lineTo(mx, barY + barH + 6);
+        ctx.moveTo(mx, barY - 5);
+        ctx.lineTo(mx, barY + barH + 5);
         ctx.stroke();
         ctx.fillStyle = c.text;
-        ctx.fillText(marks[m].label, mx - 12, barY + barH + 22);
+        ctx.fillText(marks[m].label, mx, barY + barH + 9);
       }
     }
 
@@ -613,6 +744,7 @@
       prog.className = "comp-progress";
       prog.max = 100;
       prog.value = Math.round(items[i].val * 100);
+      prog.setAttribute("aria-label", items[i].name + " component score");
       var num = document.createElement("strong");
       num.textContent = Math.round(items[i].val * 100) + "%";
       row.appendChild(lbl);
@@ -639,17 +771,19 @@
     $("transfer-retention-badge").textContent = "Retention " + (transfer.retention_ratio * 100).toFixed(1) + "%";
 
     var canvas = $("dock-trajectory-canvas");
-    if (canvas && canvas.getContext) {
-      var ctx = canvas.getContext("2d");
+    var dockSurface = setupCanvas(canvas, 960, 284);
+    if (dockSurface) {
+      var ctx = dockSurface.ctx;
       var c = getThemeColors();
-      var w = canvas.width;
-      var h = canvas.height;
-      var padL = 52;
-      var padR = 24;
-      var padT = 26;
-      var padB = 34;
-      var plotW = w - padL - padR;
-      var plotH = h - padT - padB;
+      var w = dockSurface.w;
+      var h = dockSurface.h;
+      var compact = w < 460;
+      var padL = compact ? 40 : 52;
+      var padR = compact ? 20 : 28;
+      var padT = compact ? 38 : 30;
+      var padB = 32;
+      var plotW = Math.max(80, w - padL - padR);
+      var plotH = Math.max(80, h - padT - padB);
 
       ctx.fillStyle = c.bg;
       ctx.fillRect(0, 0, w, h);
@@ -661,24 +795,55 @@
         unassisted: transfer.unassisted_score
       });
 
-      ctx.font = "12px monospace";
+      ctx.font = (compact ? "10.5px" : "11.5px") + " ui-monospace, monospace";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
       for (var y = 0; y <= 4; y++) {
         var val = y * 0.25;
         var py = padT + (1 - val) * plotH;
-        ctx.strokeStyle = c.border;
+        ctx.strokeStyle = c.grid;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([]);
         ctx.beginPath();
         ctx.moveTo(padL, py);
         ctx.lineTo(w - padR, py);
         ctx.stroke();
         ctx.fillStyle = c.muted;
-        ctx.fillText(val.toFixed(2), 8, py + 4);
+        ctx.fillText(val.toFixed(2), padL - 6, py);
       }
 
+      // 0.70 Good reference guide
+      var py70 = padT + (1 - 0.70) * plotH;
+      ctx.strokeStyle = c.amber;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(padL, py70);
+      ctx.lineTo(w - padR, py70);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
       var stepX = plotW / Math.max(1, sessions.length - 1);
-      ctx.strokeStyle = c.accent;
-      ctx.lineWidth = 3;
+
+      // Shaded transfer retention gap polygon between Assisted & Unassisted
+      ctx.fillStyle = c.deltaBand;
       ctx.beginPath();
       for (var i = 0; i < sessions.length; i++) {
+        var gx = padL + i * stepX;
+        var gy = padT + (1 - sessions[i].assisted) * plotH;
+        if (i === 0) ctx.moveTo(gx, gy);
+        else ctx.lineTo(gx, gy);
+      }
+      for (var k = sessions.length - 1; k >= 0; k--) {
+        ctx.lineTo(padL + k * stepX, padT + (1 - sessions[k].unassisted) * plotH);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = c.accent;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (i = 0; i < sessions.length; i++) {
         var sx = padL + i * stepX;
         var sy = padT + (1 - sessions[i].assisted) * plotH;
         if (i === 0) ctx.moveTo(sx, sy);
@@ -687,7 +852,7 @@
       ctx.stroke();
 
       ctx.strokeStyle = c.green;
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
       for (i = 0; i < sessions.length; i++) {
         sx = padL + i * stepX;
@@ -697,27 +862,160 @@
       }
       ctx.stroke();
 
+      ctx.textBaseline = "top";
       for (i = 0; i < sessions.length; i++) {
         sx = padL + i * stepX;
         ctx.fillStyle = c.accent;
         ctx.beginPath();
-        ctx.arc(sx, padT + (1 - sessions[i].assisted) * plotH, 5, 0, Math.PI * 2);
+        ctx.arc(sx, padT + (1 - sessions[i].assisted) * plotH, 4.5, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = c.green;
         ctx.beginPath();
-        ctx.arc(sx, padT + (1 - sessions[i].unassisted) * plotH, 5, 0, Math.PI * 2);
+        ctx.arc(sx, padT + (1 - sessions[i].unassisted) * plotH, 4.5, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = c.text;
-        ctx.fillText(sessions[i].session, sx - 14, h - 10);
+        ctx.textAlign = i === 0 ? "left" : (i === sessions.length - 1 ? "right" : "center");
+        ctx.fillText(sessions[i].session, sx, padT + plotH + 8);
       }
 
-      ctx.fillStyle = c.accent;
-      ctx.fillText("Assisted Score", padL + 8, 16);
-      ctx.fillStyle = c.green;
-      ctx.fillText("Unassisted Score", padL + 135, 16);
+      // Responsive legend
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      if (compact) {
+        ctx.fillStyle = c.accent;
+        ctx.fillRect(padL, 8, 8, 8);
+        ctx.fillStyle = c.text;
+        ctx.fillText("Assisted", padL + 12, 12);
+
+        ctx.fillStyle = c.green;
+        ctx.fillRect(padL + 92, 8, 8, 8);
+        ctx.fillStyle = c.text;
+        ctx.fillText("Unassisted", padL + 104, 12);
+
+        ctx.fillStyle = c.amber;
+        ctx.fillRect(padL, 23, 8, 8);
+        ctx.fillStyle = c.muted;
+        ctx.fillText("0.70 Good Bar", padL + 12, 27);
+      } else {
+        ctx.fillStyle = c.accent;
+        ctx.fillRect(padL, 11, 9, 9);
+        ctx.fillStyle = c.text;
+        ctx.fillText("Assisted Score", padL + 13, 15.5);
+
+        ctx.fillStyle = c.green;
+        ctx.fillRect(padL + 136, 11, 9, 9);
+        ctx.fillStyle = c.text;
+        ctx.fillText("Unassisted Score", padL + 149, 15.5);
+
+        ctx.fillStyle = c.amber;
+        ctx.fillRect(padL + 292, 11, 9, 9);
+        ctx.fillStyle = c.muted;
+        ctx.fillText("0.70 Good Threshold", padL + 305, 15.5);
+      }
     }
+  }
+
+  function extractHexBytePairs(rawText, stripCanPrefix) {
+    if (typeof rawText !== "string") {
+      return { prefixId: null, pairs: [] };
+    }
+    var trimmed = rawText.trim();
+    var prefixId = null;
+    if (stripCanPrefix) {
+      var m = trimmed.match(/^(?:0x)?(1[0-9a-fA-F]{2})\s*[:,\s]\s*(.+)$/);
+      if (m) {
+        prefixId = "0x" + m[1].toUpperCase();
+        trimmed = m[2];
+      }
+    }
+    var cleaned = trimmed.replace(/0x/gi, " ").replace(/[^0-9a-fA-F]/g, "").toUpperCase();
+    var pairs = [];
+    for (var i = 0; i + 1 < cleaned.length; i += 2) {
+      pairs.push(cleaned.substr(i, 2));
+    }
+    return { prefixId: prefixId, pairs: pairs };
+  }
+
+  function renderHexInspector(containerId, rawText, mode) {
+    var box = $(containerId);
+    if (!box) {
+      return;
+    }
+    while (box.firstChild) {
+      box.removeChild(box.firstChild);
+    }
+    var parsed = extractHexBytePairs(rawText, mode === "can");
+    var pairs = parsed.pairs;
+    if (pairs.length === 0) {
+      var emptyPre = document.createElement("pre");
+      emptyPre.className = "hex-dump-lines";
+      emptyPre.textContent = "0000: (enter hex bytes above to inspect byte offsets)";
+      box.appendChild(emptyPre);
+      return;
+    }
+
+    var fieldsRow = document.createElement("div");
+    fieldsRow.className = "hex-fields";
+    var descriptors = [];
+    if (mode === "can") {
+      if (parsed.prefixId) {
+        descriptors.push({ off: "ID", val: parsed.prefixId, lbl: "can_id" });
+        descriptors.push({ off: "00.." + String(Math.max(0, pairs.length - 1)).padStart(2, "0"), val: pairs.slice(0, 8).join(" "), lbl: "data[" + Math.min(8, pairs.length) + "]" });
+      } else if (pairs.length === 16) {
+        descriptors.push({ off: "00..03", val: pairs.slice(0, 4).join(" "), lbl: "ts_ms (LE)" });
+        descriptors.push({ off: "04..05", val: pairs.slice(4, 6).join(" "), lbl: "can_id" });
+        descriptors.push({ off: "06", val: pairs[6], lbl: "dlc" });
+        descriptors.push({ off: "07", val: pairs[7], lbl: "flags" });
+        descriptors.push({ off: "08..0F", val: pairs.slice(8, 16).join(" "), lbl: "payload[8]" });
+      } else {
+        descriptors.push({ off: "00.." + (pairs.length - 1).toString(16).toUpperCase().padStart(2, "0"), val: pairs.length + "B", lbl: "raw frame" });
+      }
+    } else {
+      if (pairs.length >= 8) {
+        descriptors.push({ off: "00", val: pairs[0], lbl: "ver" });
+        descriptors.push({ off: "01", val: pairs[1], lbl: "type" });
+        descriptors.push({ off: "02..03", val: pairs.slice(2, 4).join(" "), lbl: "seq (LE)" });
+        descriptors.push({ off: "04..07", val: pairs.slice(4, 8).join(" "), lbl: "ts_ms (LE)" });
+        if (pairs.length === 48) {
+          descriptors.push({ off: "08..2F", val: "10x f32", lbl: "stream kinematics" });
+        } else if (pairs.length === 32) {
+          descriptors.push({ off: "08..0F", val: pairs.slice(8, 16).join(" "), lbl: "episode + flags" });
+          descriptors.push({ off: "10..1F", val: "4x f32", lbl: "event metrics" });
+        }
+      } else {
+        descriptors.push({ off: "00.." + (pairs.length - 1).toString(16).toUpperCase().padStart(2, "0"), val: pairs.length + "B", lbl: "raw datagram" });
+      }
+    }
+
+    for (var d = 0; d < descriptors.length; d++) {
+      var chip = document.createElement("span");
+      chip.className = "hex-chip";
+      var offSpan = document.createElement("span");
+      offSpan.className = "hex-chip-offset";
+      offSpan.textContent = "[" + descriptors[d].off + "] " + descriptors[d].lbl + ":";
+      var valSpan = document.createElement("span");
+      valSpan.className = "hex-chip-val";
+      valSpan.textContent = descriptors[d].val;
+      chip.appendChild(offSpan);
+      chip.appendChild(valSpan);
+      fieldsRow.appendChild(chip);
+    }
+    box.appendChild(fieldsRow);
+
+    var lines = [];
+    for (var r = 0; r < pairs.length; r += 16) {
+      var chunk = pairs.slice(r, r + 16);
+      var left8 = chunk.slice(0, 8).join(" ");
+      var right8 = chunk.slice(8, 16).join(" ");
+      var rowHex = right8 ? (left8 + "  " + right8) : left8;
+      lines.push(r.toString(16).toUpperCase().padStart(4, "0") + ": " + rowHex);
+    }
+    var dumpPre = document.createElement("pre");
+    dumpPre.className = "hex-dump-lines";
+    dumpPre.textContent = lines.join("\n");
+    box.appendChild(dumpPre);
   }
 
   function populateBomTable() {
@@ -729,9 +1027,10 @@
     for (var i = 0; i < items.length; i++) {
       var item = items[i];
       var tr = document.createElement("tr");
-      var pick = [item.item_id, item.subsystem, item.part_name, String(item.qty), "$" + item.ext_usd, item.interface_pinout];
+      var pick = [item.item_id, item.subsystem, item.part_name, String(item.qty), item.pkg_spec, item.interface_pinout];
       for (var c = 0; c < pick.length; c++) {
         var td = document.createElement("td");
+        td.setAttribute("data-label", BOM_TABLE_HEADERS[c]);
         td.textContent = pick[c];
         tr.appendChild(td);
       }
@@ -740,13 +1039,21 @@
     $("bom-total-badge").textContent = items.length + " Line Items";
   }
 
-  function renderIpInspectModal() {
+  function renderIpInspectModal(shouldFocusActiveTab) {
     var tabBtns = document.querySelectorAll("#ipInspectTabGroup button[data-inspect-tab]");
+    var activeTabEl = null;
     for (var i = 0; i < tabBtns.length; i++) {
       var b = tabBtns[i];
       var active = b.getAttribute("data-inspect-tab") === state.inspectTab;
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-selected", active ? "true" : "false");
+      b.setAttribute("tabindex", active ? "0" : "-1");
+      if (active) {
+        activeTabEl = b;
+      }
+    }
+    if (shouldFocusActiveTab && activeTabEl && typeof activeTabEl.focus === "function") {
+      activeTabEl.focus();
     }
 
     var metaBar = $("ipInspectMetaBar");
@@ -760,7 +1067,9 @@
 
     if (state.inspectTab === "cad") {
       cadPanel.classList.remove("is-hidden");
+      cadPanel.hidden = false;
       bomWrap.classList.add("is-hidden");
+      bomWrap.hidden = true;
       var chips = [
         "Envelope: 200 x 150 x 60 mm",
         "Wall: 3.0 mm",
@@ -776,11 +1085,13 @@
       pre.textContent = JSON.stringify(Presets.CAD_ENVELOPE_SUMMARY, null, 2);
     } else {
       cadPanel.classList.add("is-hidden");
+      cadPanel.hidden = true;
       bomWrap.classList.remove("is-hidden");
+      bomWrap.hidden = false;
       var bomChips = [
         "Rev A BOM: " + Presets.BOM_ITEMS.length + " Line Items",
         "Read-Only Hardware Table",
-        "Commercial Licensing Required for Full Pack"
+        "Read-Only Browser Preview"
       ];
       bomChips.forEach(function (txt) {
         var span = document.createElement("span");
@@ -794,11 +1105,13 @@
       }
       Presets.BOM_ITEMS.forEach(function (item) {
         var tr = document.createElement("tr");
-        [item.item_id, item.subsystem, item.part_name, String(item.qty), "$" + item.ext_usd, item.notes].forEach(function (val) {
+        var vals = [item.item_id, item.subsystem, item.part_name, String(item.qty), item.pkg_spec, item.notes];
+        for (var mc = 0; mc < vals.length; mc++) {
           var td = document.createElement("td");
-          td.textContent = val;
+          td.setAttribute("data-label", MODAL_BOM_HEADERS[mc]);
+          td.textContent = vals[mc];
           tr.appendChild(td);
-        });
+        }
         modalBomBody.appendChild(tr);
       });
     }
@@ -812,32 +1125,69 @@
     refreshTab4UniversalDock();
   }
 
-  function switchTab(tabNum) {
+  function switchTab(tabNum, shouldFocus) {
     state.activeTab = tabNum;
     var btns = document.querySelectorAll(".tab-btn");
     var panels = document.querySelectorAll(".tab-panel");
+    var activeBtn = null;
     for (var i = 0; i < btns.length; i++) {
       var active = Number(btns[i].getAttribute("data-tab")) === tabNum;
       btns[i].classList.toggle("is-active", active);
       btns[i].setAttribute("aria-selected", active ? "true" : "false");
+      btns[i].setAttribute("tabindex", active ? "0" : "-1");
+      if (active) {
+        activeBtn = btns[i];
+      }
     }
     for (var p = 0; p < panels.length; p++) {
       var pActive = panels[p].id === "tab-panel-" + tabNum;
       panels[p].classList.toggle("is-active", pActive);
       panels[p].hidden = !pActive;
     }
+    if (shouldFocus && activeBtn && typeof activeBtn.focus === "function") {
+      activeBtn.focus();
+    }
     refreshAllMetricsAndViews();
   }
 
   function bindEvents() {
     var tabBtns = document.querySelectorAll(".tab-btn");
-    for (var i = 0; i < tabBtns.length; i++) {
-      (function (btn) {
+    var totalTabs = tabBtns.length;
+    for (var i = 0; i < totalTabs; i++) {
+      (function (btn, idx) {
         btn.addEventListener("click", function () {
-          switchTab(Number(btn.getAttribute("data-tab")));
+          switchTab(Number(btn.getAttribute("data-tab")), false);
         });
-      })(tabBtns[i]);
+        btn.addEventListener("keydown", function (ev) {
+          var targetIdx = -1;
+          if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+            targetIdx = (idx + 1) % totalTabs;
+          } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+            targetIdx = (idx - 1 + totalTabs) % totalTabs;
+          } else if (ev.key === "Home") {
+            targetIdx = 0;
+          } else if (ev.key === "End") {
+            targetIdx = totalTabs - 1;
+          }
+          if (targetIdx >= 0) {
+            ev.preventDefault();
+            var nextNum = Number(tabBtns[targetIdx].getAttribute("data-tab"));
+            switchTab(nextNum, true);
+          }
+        });
+      })(tabBtns[i], i);
     }
+
+    var resizeRaf = 0;
+    window.addEventListener("resize", function () {
+      if (resizeRaf) {
+        return;
+      }
+      resizeRaf = window.requestAnimationFrame(function () {
+        resizeRaf = 0;
+        refreshAllMetricsAndViews();
+      });
+    });
 
     $("theme-toggle").addEventListener("click", function () {
       var nextFolio = state.theme === "dark" ? "vellum" : "nocturnal";
@@ -945,6 +1295,50 @@
       refreshTab2Fdr();
     });
 
+    var fdrCanvas = $("fdr-canvas");
+    if (fdrCanvas) {
+      var isScrubDragging = false;
+      function scrubFromPointer(ev) {
+        if (!fdrPlotGeom || !state.activeDataset) {
+          return;
+        }
+        var rect = fdrCanvas.getBoundingClientRect();
+        var relX = ev.clientX - rect.left;
+        var frac = Engine.clamp01((relX - fdrPlotGeom.padL) / Math.max(1, fdrPlotGeom.plotW));
+        var step = Number($("fdr-scrubber").step) || 2;
+        var maxVal = Number($("fdr-scrubber").max) || fdrPlotGeom.maxT;
+        var snapped = Math.min(maxVal, Math.max(0, Math.round((frac * maxVal) / step) * step));
+        state.scrubSec = snapped;
+        $("fdr-scrubber").value = String(snapped);
+        refreshTab2Fdr();
+      }
+      fdrCanvas.addEventListener("click", function (ev) {
+        scrubFromPointer(ev);
+      });
+      fdrCanvas.addEventListener("pointerdown", function (ev) {
+        isScrubDragging = true;
+        if (typeof fdrCanvas.setPointerCapture === "function" && typeof ev.pointerId === "number") {
+          try {
+            fdrCanvas.setPointerCapture(ev.pointerId);
+          } catch (_e) {
+            // Ignore synthetic events without active pointerId
+          }
+        }
+        scrubFromPointer(ev);
+      });
+      fdrCanvas.addEventListener("pointermove", function (ev) {
+        if (isScrubDragging) {
+          scrubFromPointer(ev);
+        }
+      });
+      fdrCanvas.addEventListener("pointerup", function () {
+        isScrubDragging = false;
+      });
+      fdrCanvas.addEventListener("pointercancel", function () {
+        isScrubDragging = false;
+      });
+    }
+
     $("fdr-reset-btn").addEventListener("click", function () {
       if (state.playingRewind) {
         clearInterval(state.rewindTimer);
@@ -985,7 +1379,7 @@
       });
     }
 
-    // Read-Only CAD & BOM Inspection Modal (Commercial IP Lock)
+    // Read-Only CAD & BOM Inspection Modal (Read-Only Browser Scope)
     var modal = $("ipInspectModal");
     var btnInspectCad = $("btn-inspect-cad");
     var btnInspectBom = $("btn-inspect-bom");
@@ -995,7 +1389,8 @@
     function openIpModal(tabKey, triggerBtn) {
       lastFocusedBeforeModal = triggerBtn || document.activeElement;
       state.inspectTab = tabKey;
-      renderIpInspectModal();
+      renderIpInspectModal(false);
+      modal.hidden = false;
       modal.removeAttribute("hidden");
       modal.setAttribute("aria-hidden", "false");
       modal.classList.add("is-open");
@@ -1007,6 +1402,7 @@
     function closeIpModal() {
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
+      modal.hidden = true;
       if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
         lastFocusedBeforeModal.focus();
       }
@@ -1031,12 +1427,44 @@
         closeIpModal();
       }
     });
-    document.querySelectorAll("#ipInspectTabGroup button[data-inspect-tab]").forEach(function (tabBtn) {
+    var modalTabBtns = document.querySelectorAll("#ipInspectTabGroup button[data-inspect-tab]");
+    modalTabBtns.forEach(function (tabBtn, mIdx) {
       tabBtn.addEventListener("click", function () {
         state.inspectTab = tabBtn.getAttribute("data-inspect-tab") || "cad";
-        renderIpInspectModal();
+        renderIpInspectModal(false);
+      });
+      tabBtn.addEventListener("keydown", function (ev) {
+        var nextModalIdx = -1;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+          nextModalIdx = (mIdx + 1) % modalTabBtns.length;
+        } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+          nextModalIdx = (mIdx - 1 + modalTabBtns.length) % modalTabBtns.length;
+        } else if (ev.key === "Home") {
+          nextModalIdx = 0;
+        } else if (ev.key === "End") {
+          nextModalIdx = modalTabBtns.length - 1;
+        }
+        if (nextModalIdx >= 0) {
+          ev.preventDefault();
+          state.inspectTab = modalTabBtns[nextModalIdx].getAttribute("data-inspect-tab") || "cad";
+          renderIpInspectModal(true);
+        }
       });
     });
+
+    function runCanDecode() {
+      var rawVal = $("can-hex-input").value;
+      renderHexInspector("can-byte-map", rawVal, "can");
+      var res = Engine.decodeCanPacket(rawVal);
+      $("can-decode-output").textContent = JSON.stringify(res, null, 2);
+    }
+
+    function runUdpDecode() {
+      var rawVal = $("udp-hex-input").value;
+      renderHexInspector("udp-byte-map", rawVal, "udp");
+      var res = Engine.decodeUdpPacket(rawVal);
+      $("udp-decode-output").textContent = JSON.stringify(res, null, 2);
+    }
 
     var canSamples = document.querySelectorAll("[data-can-sample]");
     for (var cs = 0; cs < canSamples.length; cs++) {
@@ -1044,15 +1472,17 @@
         btn.addEventListener("click", function () {
           var key = btn.getAttribute("data-can-sample");
           $("can-hex-input").value = Presets.CAN_UDP_SAMPLES[key];
-          var res = Engine.decodeCanPacket($("can-hex-input").value);
-          $("can-decode-output").textContent = JSON.stringify(res, null, 2);
+          runCanDecode();
         });
       })(canSamples[cs]);
     }
 
-    $("btn-decode-can").addEventListener("click", function () {
-      var res = Engine.decodeCanPacket($("can-hex-input").value);
-      $("can-decode-output").textContent = JSON.stringify(res, null, 2);
+    $("btn-decode-can").addEventListener("click", runCanDecode);
+    $("can-hex-input").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        runCanDecode();
+      }
     });
 
     var udpSamples = document.querySelectorAll("[data-udp-sample]");
@@ -1061,15 +1491,17 @@
         btn.addEventListener("click", function () {
           var key = btn.getAttribute("data-udp-sample");
           $("udp-hex-input").value = Presets.CAN_UDP_SAMPLES[key];
-          var res = Engine.decodeUdpPacket($("udp-hex-input").value);
-          $("udp-decode-output").textContent = JSON.stringify(res, null, 2);
+          runUdpDecode();
         });
       })(udpSamples[us]);
     }
 
-    $("btn-decode-udp").addEventListener("click", function () {
-      var res = Engine.decodeUdpPacket($("udp-hex-input").value);
-      $("udp-decode-output").textContent = JSON.stringify(res, null, 2);
+    $("btn-decode-udp").addEventListener("click", runUdpDecode);
+    $("udp-hex-input").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        runUdpDecode();
+      }
     });
   }
 
@@ -1083,8 +1515,10 @@
     bindEvents();
     loadDemoDataset(true);
     $("can-hex-input").value = Presets.CAN_UDP_SAMPLES.can_16b_0x100;
+    renderHexInspector("can-byte-map", $("can-hex-input").value, "can");
     $("can-decode-output").textContent = JSON.stringify(Engine.decodeCanPacket($("can-hex-input").value), null, 2);
     $("udp-hex-input").value = Presets.CAN_UDP_SAMPLES.udp_32b_event;
+    renderHexInspector("udp-byte-map", $("udp-hex-input").value, "udp");
     $("udp-decode-output").textContent = JSON.stringify(Engine.decodeUdpPacket($("udp-hex-input").value), null, 2);
     addEventLog("BOOT_COMPLETE", state.activeDataset.summary.mean_score, state.activeDataset.summary.good_pct, "Offline zero-CDN studio initialized");
   }

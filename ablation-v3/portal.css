@@ -357,6 +357,7 @@ body[data-theme="vellum"] .btn-accent:hover {
   color: #FFFFFF;
 }
 
+.btn.is-active,
 .chip-btn.is-active,
 .tab-btn.is-active,
 .filter-btn.is-active,
@@ -1023,6 +1024,32 @@ body[data-theme="vellum"] .ab-hero {
   min-width: 0;
 }
 
+.grid-2 .text-input,
+.modal-card .text-input,
+select.text-input {
+  width: 100%;
+  display: block;
+}
+
+.well-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: #0D131A;
+  border: 1px solid rgba(236, 232, 220, 0.16);
+  border-bottom: 0;
+}
+
+.trace-pre-attached {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
 .code-editor {
   width: 100%;
   min-height: 170px;
@@ -1421,17 +1448,54 @@ body[data-theme="vellum"] .inv-pill {
   box-shadow: var(--zs-shadow-window);
 }
 
+.modal-card > .modal-head {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--zs-rule-strong);
+}
+
+.modal-card > .modal-head h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.35;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.modal-close-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.modal-quick-chips {
+  margin-top: 10px;
+  gap: 6px;
+}
+
+.modal-status-note {
+  margin: 10px 0 8px;
+}
+
 .modal-card p {
   max-width: 65ch;
   line-height: 1.6;
   color: var(--zs-ink-soft);
 }
 
+#artModalTitle {
+  margin: 12px 0 6px;
+  font-size: 1.12rem;
+  color: var(--zs-ink);
+}
+
 .search-results {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .search-hit {
@@ -1442,11 +1506,179 @@ body[data-theme="vellum"] .inv-pill {
   width: 100%;
   padding: 12px 14px;
   gap: 4px;
+  background: #141B23;
+  border: 1px solid rgba(114, 199, 227, 0.24);
+  border-left: 3px solid #2E6E86;
+}
+
+.search-hit-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.search-hit-slug {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--zs-ink-muted);
+}
+
+.search-hit strong {
+  color: var(--zs-ink);
+  font-size: 0.92rem;
 }
 
 .search-hit small {
   color: var(--zs-ink-soft);
   line-height: 1.45;
+}
+
+/* 37+ ISA Target Matrix Cards & Responsive Datasheet Grid */
+.isa-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.isa-card {
+  padding: 10px 12px;
+  gap: 3px;
+  border-left: 3px solid #2E6E86;
+}
+
+.isa-card[data-isa-cat="automotive"] {
+  border-left-color: #D99B26;
+}
+
+.isa-card[data-isa-cat="fpga"] {
+  border-left-color: #34D399;
+}
+
+.isa-card[data-isa-cat="vm"] {
+  border-left-color: #A78BFA;
+}
+
+.isa-cat-tag {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  color: var(--zs-teal-text);
+  text-transform: uppercase;
+}
+
+.isa-card[data-isa-cat="automotive"] .isa-cat-tag {
+  color: var(--zs-amber);
+}
+
+.isa-card[data-isa-cat="fpga"] .isa-cat-tag {
+  color: var(--zs-emerald-text);
+}
+
+.isa-card[data-isa-cat="vm"] .isa-cat-tag {
+  color: #C4B5FD;
+}
+
+.isa-card strong {
+  font-size: 0.88rem;
+  line-height: 1.3;
+  color: var(--zs-ink);
+}
+
+.isa-card .isa-detail {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--zs-ink-soft);
+}
+
+/* Tabular Quote Summary Ledger (#quoteSummaryOut) */
+.quote-ledger {
+  padding: 0;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.quote-ledger-head,
+.quote-ledger-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--zs-ink-soft);
+  background: #0B1016;
+  border-bottom: 1px solid rgba(236, 232, 220, 0.12);
+}
+
+.quote-ledger-foot {
+  border-bottom: 0;
+  border-top: 1px solid rgba(236, 232, 220, 0.12);
+}
+
+.quote-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-table th,
+.quote-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(236, 232, 220, 0.09);
+  vertical-align: top;
+  text-align: left;
+  color: var(--zs-ink);
+}
+
+.quote-table thead th {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--zs-ink-soft);
+  background: rgba(236, 232, 220, 0.03);
+}
+
+.quote-table th.quote-num,
+.quote-table td.quote-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.quote-table td.quote-num.is-muted-val {
+  color: var(--zs-ink-muted);
+  font-weight: 500;
+}
+
+.quote-table td.quote-num.is-credit-val {
+  color: var(--zs-emerald-text);
+}
+
+.quote-item-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.73rem;
+  color: var(--zs-ink-soft);
+  font-weight: 400;
+}
+
+.quote-table tfoot th,
+.quote-table tfoot td {
+  border-bottom: 0;
+  background: rgba(46, 110, 134, 0.20);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ECE8DC;
 }
 
 /* Footer */
@@ -1540,8 +1772,26 @@ body[data-theme="vellum"] .inv-pill {
   .era-timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .isa-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab-kpi-strip,
+  .isa-grid,
+  .zs-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zs-footer-grid > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1555,6 +1805,16 @@ body[data-theme="vellum"] .inv-pill {
   .what-is-box {
     padding: 16px;
   }
+  .funnel-svg-frame {
+    padding: 10px;
+  }
+  .funnel-svg {
+    min-width: 0;
+  }
+  .card,
+  .pane-box {
+    padding: 16px;
+  }
   .ab-kpi-strip,
   .grid-5,
   .grid-4,
@@ -1564,6 +1824,51 @@ body[data-theme="vellum"] .inv-pill {
   .era-timeline,
   .zs-footer-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .isa-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .isa-card {
+    padding: 9px 10px;
+  }
+  .isa-card strong {
+    font-size: 0.82rem;
+  }
+  .isa-card .isa-detail {
+    font-size: 0.7rem;
+  }
+  .modal-backdrop {
+    padding: 10px;
+  }
+  .modal-card {
+    padding: 14px;
+    max-height: 90vh;
+    border-radius: 12px;
+  }
+  .modal-card > .modal-head {
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+  .modal-card > .modal-head h3 {
+    font-size: 0.94rem;
+  }
+  .modal-close-btn {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+  .search-hit {
+    padding: 10px 12px;
+  }
+  .quote-ledger-head,
+  .quote-ledger-foot,
+  .quote-table th,
+  .quote-table td {
+    padding: 9px 11px;
+  }
+  .quote-table {
+    font-size: 0.76rem;
   }
 }
 

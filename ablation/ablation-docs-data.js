@@ -47,15 +47,15 @@
       "detail": "Run local offline Zoe triage by default, or attach any Local Offline Runtime, Loopback Workstation Server, or Custom External Endpoint / CLI at your own risk (--model, --base-url) alongside the embedded Zoe allgems hub (zoe/guiai-lab/). Every turn passes through ZoeSafetyNet: NFKD homoglyph firewall, ordered outbound DLP secret redaction, untrusted binary data fencing, Answer / Ask / Abstain decision gate telemetry, and SHA-384 Merkle receipts."
     },
     {
-      "kicker": "06 \u00b7 TRANSPARENT WORKSTATION & ENTERPRISE LICENSING",
-      "title": "Zero Architecture Taxes. Clear Sovereign Tiers.",
-      "detail": "Ablation aligns cleanly with enterprise reverse-engineering procurement across four annual editions: Home ($2,499/yr individual non-commercial), Essential ($6,999/yr commercial, 2 arch packs), Expert ($19,999/yr air-gapped, 6 local CPU/ECU packs + CellGemma), and Ultimate ($39,999/yr all 37+ local ISAs + Headless SARIF CI/CD), plus Teams (+$4,999/yr) and Floating (+$9,999/yr)."
+      "kicker": "06 \u00b7 FOUR OPEN WORKSTATION & FLEET PROFILES",
+      "title": "Four Open Profiles. Zero Per-ISA Surcharges.",
+      "detail": "Ablation ships four open workstation and fleet profiles: Home (Open Edition), Essential (Open Edition), Expert (Open Edition), and Ultimate (Open Edition), plus Teams Collaboration (Open Module) and Distributed Lab Coordinator (Open Module)."
     }
   ],
   "comparison_rows": [
     {
       "dimension": "Access & Ownership",
-      "ablation": "Home ($2,499/yr), Essential ($6,999/yr), Expert ($19,999/yr), Ultimate ($39,999/yr) + Teams & Floating",
+      "ablation": "Home (Open Edition), Essential (Open Edition), Expert (Open Edition), Ultimate (Open Edition) + Teams & Floating",
       "legacy": "Annual subscriptions, per-architecture decompiler add-ons, floating-seat & team surcharges",
       "oss": "Open-source download, heavy JVM runtime, no unified safety net or TCL3 qualification manual"
     },
@@ -1843,9 +1843,9 @@
     },
     {
       "key": "faq",
-      "badge": "FAQ & ANNUAL LICENSE",
-      "title": "FAQ, Supported Formats & Annual License",
-      "summary": "Answers on static analysis, supported binary/container formats, Windows PE, encrypted firmware, Zoe's BYO-agent safety boundary, GEM shared workspace, and the Ablation Home, Essential, Expert & Ultimate licenses ($2,499 to $39,999 / yr).",
+      "badge": "FAQ & OPEN EDITIONS",
+      "title": "FAQ, Supported Formats & Open Editions",
+      "summary": "Answers on static analysis, supported binary/container formats, Windows PE, encrypted firmware, Zoe's BYO-agent safety boundary, GEM shared workspace, and the Ablation Home, Essential, Expert & Ultimate licenses (Open Editions).",
       "sections": [
         {
           "heading": "Supported Input Formats & Containers",
@@ -1853,8 +1853,8 @@
           "code": ""
         },
         {
-          "heading": "How Is Ablation Licensed?",
-          "body": "Ablation ships across four annual workstation editions: Ablation Home ($2,499/yr non-commercial), Ablation Essential ($6,999/yr commercial x86-64/ARM64), Ablation Expert ($19,999/yr air-gapped 6-pack + CellGemma), and Ablation Ultimate ($39,999/yr all 37+ local ISAs + Headless SARIF CI/CD), plus Teams Collaboration (+$4,999/yr) and Floating Seat Servers (+$9,999/yr). One unified Ablation + GEM download (CLI Only also supported) includes 135 curated capabilities (402 audited records), 343 analyzers, 620 module reference documents, GEM Lab (gem launch --no-agent, gem state -> gem begin -> gem emit), CellGemma CFG min-cut, live Alt+M AST module builder, and ZoeSafetyNet. For licensing or engineering inquiries, email ablation@nuclide-research.com or zoe@nuclide-research.com."
+          "heading": "Which Ablation Editions Are Available?",
+          "body": "Ablation ships across four open workstation and fleet profiles: Ablation Home (Open Edition), Ablation Essential (Open Edition), Ablation Expert (Open Edition), and Ablation Ultimate (Open Edition), plus Teams Collaboration (Open Add-On) and Floating Seat Servers (Open Add-On). One unified Ablation + GEM download (CLI Only also supported) includes 135 curated capabilities (402 audited records), 343 analyzers, 620 module reference documents, GEM Lab (gem launch --no-agent, gem state -> gem begin -> gem emit), CellGemma CFG min-cut, live Alt+M AST module builder, and ZoeSafetyNet. For technical or research inquiries, email ablation@nuclide-research.com or zoe@nuclide-research.com."
         },
         {
           "heading": "Can Ablation Analyze Encrypted Firmware?",
@@ -1893,7 +1893,7 @@
     {
       "slug": "affine-mapping-analysis",
       "title": "Affine Mapping Analysis",
-      "summary": "Recover XOR encryption keys from firmware blobs using three attack modes: Known Plaintext Attack against a firmware magic-byte dictionary, Index of Coincidence spike detection for sparse flash images, and frequency analysis against an x86-64 opcode distribution: then verify the recovered cipher's affine structure using a white-box affine map reconstruction over GF(2)."
+      "summary": "Recover XOR encryption keys from firmware blobs using three attack modes: Known Plaintext Attack against a firmware header-signature dictionary, Index of Coincidence spike detection for sparse flash images, and frequency analysis against an x86-64 opcode distribution: then verify the recovered cipher's affine structure using a white-box affine map reconstruction over GF(2)."
     },
     {
       "slug": "agent-authority-audit",
@@ -1933,7 +1933,7 @@
     {
       "slug": "aix-bff-extractor",
       "title": "AixBffExtractor / XCOFF32Info",
-      "summary": "Extract XCOFF binaries from AIX installp BFF archives by magic-scan, and enumerate dangerous imports directly from the XCOFF32 loader section: without needing AIX or a working pax(1)."
+      "summary": "Extract XCOFF binaries from AIX installp BFF archives by signature-scan, and enumerate dangerous imports directly from the XCOFF32 loader section: without needing AIX or a working pax(1)."
     },
     {
       "slug": "aix-big-ar-extractor",
@@ -1948,7 +1948,7 @@
     {
       "slug": "aix-installp-decompressor",
       "title": "AixInstallpDecompressor",
-      "summary": "Decompress Power AIX installp BFF archive entries whose magic bytes indicate BFF proprietary compression types 0x0e, 0x0f, 0x10, and 0x11: entries that zlib, bzip2, lzma, and binwalk all fail to handle."
+      "summary": "Decompress Power AIX installp BFF archive entries whose signature bytes indicate BFF proprietary compression types 0x0e, 0x0f, 0x10, and 0x11: entries that zlib, bzip2, lzma, and binwalk all fail to handle."
     },
     {
       "slug": "aix-installp-step4-multilevel",
@@ -1968,7 +1968,7 @@
     {
       "slug": "aix-xcoff32-64-analysis",
       "title": "Power AIX Binary Analysis",
-      "summary": "Parse Power AIX PowerPC executables in XCOFF32 magic 0x01DF, PPC32 or XCOFF64 magic 0x01F7/0x01EF, PPC64 format: extracting all sections, importing the .loader section's complete import/export symbol table with library attribution, resolving function-descriptor VAs to code VAs, and recovering internal function names from the symbol table when the loader section is absent or incomplete."
+      "summary": "Parse Power AIX PowerPC executables in XCOFF32 header 0x01DF, PPC32 or XCOFF64 header 0x01F7/0x01EF, PPC64 format: extracting all sections, importing the .loader section's complete import/export symbol table with library attribution, resolving function-descriptor VAs to code VAs, and recovering internal function names from the symbol table when the loader section is absent or incomplete."
     },
     {
       "slug": "alpha-cfg",
@@ -2208,7 +2208,7 @@
     {
       "slug": "bff-extractor",
       "title": "BffExtractor",
-      "summary": "Extract files from AIX backup-by-name (BFF) archives. GNU tar, ar, file, and binwalk all fail on BFF: tar does not recognise the format, ar errors on the magic bytes, and binwalk extracts raw byte-offset slices that are not the actual archived files. Before this module, every AIX OS package was opaque to the analysis chain."
+      "summary": "Extract files from AIX backup-by-name (BFF) archives. GNU tar, ar, file, and binwalk all fail on BFF: tar does not recognise the format, ar errors on the signature bytes, and binwalk extracts raw byte-offset slices that are not the actual archived files. Before this module, every AIX OS package was opaque to the analysis chain."
     },
     {
       "slug": "bflt",
@@ -2228,7 +2228,7 @@
     {
       "slug": "binary-format-and-platform-identification",
       "title": "Binary Parsing & Hardening",
-      "summary": "Identify a binary's format ELF, PE, Mach-O, architecture 32/64-bit, endianness, and entry point from raw magic bytes and header fields: without external dependencies: before any analysis begins."
+      "summary": "Identify a binary's format ELF, PE, Mach-O, architecture 32/64-bit, endianness, and entry point from raw signature bytes and header fields: without external dependencies: before any analysis begins."
     },
     {
       "slug": "binary-lifter",
@@ -2343,7 +2343,7 @@
     {
       "slug": "caller-arg-resolver",
       "title": "CallerArgResolver",
-      "summary": "Trace one hop up the call chain from a SinkArgClassifier ARG_PROPAGATED finding to classify what each caller actually passes for the propagated argument: determining whether the propagated argument is attacker-controlled or internally fixed."
+      "summary": "Trace one hop up the call chain from a SinkArgClassifier ARG_PROPAGATED finding to classify what each caller passes for the propagated argument: determining whether the propagated argument is attacker-controlled or internally fixed."
     },
     {
       "slug": "calling-convention-and-syscall-models",
@@ -2873,7 +2873,7 @@
     {
       "slug": "finding-validation",
       "title": "Exploit Path Validation",
-      "summary": "Symbolic path solving answers the question taint analysis cannot: not \"does attacker-controlled data reach this sink?\" but \"is there a concrete input that causes execution to actually reach this sink?\" The distinction matters because taint analysis is sound-over-approximate."
+      "summary": "Symbolic path solving answers the question taint analysis cannot: not \"does attacker-controlled data reach this sink?\" but \"is there a concrete input that causes execution to reach this sink?\" The distinction matters because taint analysis is sound-over-approximate."
     },
     {
       "slug": "firmware-analysis",
@@ -3058,7 +3058,7 @@
     {
       "slug": "gem-review-workflow",
       "title": "Review & Evidence Integrity",
-      "summary": "The review workflow records what has been inspected, what remains unresolved, and what a human has actually reviewed. It separates agent output from human judgment instead of turning every discovered node into a confirmed vulnerability."
+      "summary": "The review workflow records what has been inspected, what remains unresolved, and what a human has reviewed. It separates agent output from human judgment instead of turning every discovered node into a confirmed vulnerability."
     },
     {
       "slug": "gem-terminal",
@@ -3078,7 +3078,7 @@
     {
       "slug": "generic-dataflow-worklist",
       "title": "XOR Key Recovery",
-      "summary": "Recover repeating multi-byte XOR keys from firmware images using three attack modes: magic-byte known-plaintext attack (KPA), index-of-coincidence (IC) key-length estimation, and frequency-analysis key byte recovery: automating what was previously a manual Vigen\u00e8re-style attack on each new firmware target."
+      "summary": "Recover repeating multi-byte XOR keys from firmware images using three attack modes: header-signature known-plaintext attack (KPA), index-of-coincidence (IC) key-length estimation, and frequency-analysis key byte recovery: automating what was previously a manual Vigen\u00e8re-style attack on each new firmware target."
     },
     {
       "slug": "generic-vulnerability-profile-sweeps",
@@ -3353,7 +3353,7 @@
     {
       "slug": "iot-firmware-unpacker",
       "title": "IoTFirmwareUnpacker",
-      "summary": "Generic IoT firmware format detector and extraction pipeline: identifies the container format by magic bytes, strips wrapper headers, decompresses, extracts the inner filesystem, and walks the result to build a file inventory."
+      "summary": "Generic IoT firmware format detector and extraction pipeline: identifies the container format by signature bytes, strips wrapper headers, decompresses, extracts the inner filesystem, and walks the result to build a file inventory."
     },
     {
       "slug": "ipbus-addr-parser",
@@ -3823,7 +3823,7 @@
     {
       "slug": "partition-table-extraction",
       "title": "Partition-Table Extraction",
-      "summary": "Parse a fixed-record firmware container image: reading the 84-byte header, walking the 296-byte-per-entry partition table, identifying partition payload types from magic bytes, and extracting individual or all partitions to disk for downstream analysis."
+      "summary": "Parse a fixed-record firmware container image: reading the 84-byte header, walking the 296-byte-per-entry partition table, identifying partition payload types from signature bytes, and extracting individual or all partitions to disk for downstream analysis."
     },
     {
       "slug": "path-solver",
@@ -4133,7 +4133,7 @@
     {
       "slug": "repeating-xor-key-recovery",
       "title": "Repeating XOR Key Recovery",
-      "summary": "Automated recovery of static repeating XOR encryption keys from obfuscated firmware images: using three attack modes in priority order: magic-byte known-plaintext attack (KPA), Hamming-distance key-length guessing, and frequency analysis over x86-64/ARM opcode distributions."
+      "summary": "Automated recovery of static repeating XOR encryption keys from obfuscated firmware images: using three attack modes in priority order: header-signature known-plaintext attack (KPA), Hamming-distance key-length guessing, and frequency analysis over x86-64/ARM opcode distributions."
     },
     {
       "slug": "repository-ingestion-and-search",
@@ -4408,7 +4408,7 @@
     {
       "slug": "source-audit",
       "title": "Source Code Auditor",
-      "summary": "Audit any large source codebase for security vulnerabilities without reading every file. The toolchain indexes files, profiles their risk signals, and directs your reads to the files that actually matter."
+      "summary": "Audit any large source codebase for security vulnerabilities without reading every file. The toolchain indexes files, profiles their risk signals, and directs your reads to the files that matter."
     },
     {
       "slug": "source-code-auditing",
@@ -4818,12 +4818,12 @@
     {
       "slug": "win16-le-vxd-sweep",
       "title": "win16-le-vxd-sweep",
-      "summary": "sweeps/win16_le_vxd_sweep.py. No LE binary could be loaded. The LE Executable format, used by every Windows 3.x VxD, was invisible to Ablation. LIEF rejects it wrong magic. pe_sweep.py reads MZ then checks for PE\\x00\\x00; LE files have LE instead and are silently skipped."
+      "summary": "sweeps/win16_le_vxd_sweep.py. No LE binary could be loaded. The LE Executable format, used by every Windows 3.x VxD, was invisible to Ablation. LIEF rejects it wrong signature. pe_sweep.py reads MZ then checks for PE\\x00\\x00; LE files have LE instead and are silently skipped."
     },
     {
       "slug": "win16-mz-dos-sweep",
       "title": "win16-mz-dos-sweep",
-      "summary": "sweeps/win16_mz_dos_sweep.py. No 16-bit real-mode MS-DOS executable could be loaded. MZ Mark Zbikowski is the original DOS executable format used by all real-mode DOS programs. Before this module, any binary with a two-byte MZ magic was opaque to Ablation: no header parser, no function-start recovery, no disassembly pipeline."
+      "summary": "sweeps/win16_mz_dos_sweep.py. No 16-bit real-mode MS-DOS executable could be loaded. MZ Mark Zbikowski is the original DOS executable format used by all real-mode DOS programs. Before this module, any binary with a two-byte MZ signature was opaque to Ablation: no header parser, no function-start recovery, no disassembly pipeline."
     },
     {
       "slug": "win16-ne-sweep",
@@ -4898,7 +4898,7 @@
     {
       "slug": "x86-64-relocation-based-vtables",
       "title": "x86-64 Virtual Dispatch Slot Analysis",
-      "summary": "Find every CALL [reg+disp] indirect dispatch site in x86-64 ELF .text: determining which virtual function slots are actually dispatched (live) versus never called (dead) in the binary: covering all standard x86-64 indirect call encodings including REX.B-extended registers (r8-r15) and disp8/disp32 forms."
+      "summary": "Find every CALL [reg+disp] indirect dispatch site in x86-64 ELF .text: determining which virtual function slots are dispatched (live) versus never called (dead) in the binary: covering all standard x86-64 indirect call encodings including REX.B-extended registers (r8-r15) and disp8/disp32 forms."
     },
     {
       "slug": "xcoff-executable-analyzer",

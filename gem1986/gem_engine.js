@@ -166,7 +166,9 @@
         if (mPh) meta.phase = mPh[1].toLowerCase();
         continue;
       }
-      const v = Number(line);
+      const numericToken = line.split("#")[0].trim();
+      if (!numericToken) continue;
+      const v = Number(numericToken);
       if (Number.isFinite(v)) {
         vals.push(clamp01(v));
       }

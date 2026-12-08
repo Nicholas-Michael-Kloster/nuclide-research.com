@@ -355,11 +355,34 @@
     const pad = { l: 48, r: 20, t: 20, b: 36 };
     const plotW = w - pad.l - pad.r;
     const plotH = h - pad.t - pad.b;
-    const svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h });
+    const svg = svgEl("svg", {
+      viewBox: "0 0 " + w + " " + h,
+      role: "img",
+      "aria-label": "Generational mastery trajectory chart across models",
+    });
 
     const maxGen = Math.max(1, gens.length - 1);
     const xPos = (gIdx) => pad.l + (gIdx / maxGen) * plotW;
     const yPos = (val) => pad.t + (1 - Math.max(0, Math.min(1, val))) * plotH;
+
+    const activeGenIdx = Math.max(
+      0,
+      gens.findIndex((g) => g.generation === currentGen.generation)
+    );
+    const bandHalfW = 22;
+    const bandCenter = xPos(activeGenIdx);
+    const bandX = Math.max(pad.l, bandCenter - bandHalfW);
+    const bandRight = Math.min(w - pad.r, bandCenter + bandHalfW);
+    svg.appendChild(
+      svgEl("rect", {
+        x: bandX,
+        y: pad.t,
+        width: Math.max(8, bandRight - bandX),
+        height: plotH,
+        rx: 4,
+        class: "svg-active-band",
+      })
+    );
 
     for (let tick = 0; tick <= 4; tick++) {
       const val = tick * 0.25;
@@ -378,10 +401,16 @@
 
     for (let gi = 0; gi < gens.length; gi++) {
       const gx = xPos(gi);
+      const isActiveGen = gens[gi].generation === currentGen.generation;
       svg.appendChild(
         svgEl(
           "text",
-          { x: gx, y: h - 12, "text-anchor": "middle", class: "svg-label" },
+          {
+            x: gx,
+            y: h - 12,
+            "text-anchor": "middle",
+            class: isActiveGen ? "svg-label-strong" : "svg-label",
+          },
           "Gen " + gens[gi].generation
         )
       );
@@ -463,12 +492,30 @@
 
     const sliceChart = document.getElementById("slice-trajectory-chart");
     clearNode(sliceChart);
+    const sliceLegend = document.getElementById("slice-trajectory-legend");
+    if (sliceLegend) {
+      clearNode(sliceLegend);
+    }
     const sliceEntry = trajObj.slices[state.sliceKey];
     const sliceNote = document.getElementById("slice-trajectory-note");
     const rulerShort = RULER_SHORT_KEYS[state.ruler] || "score_luxury";
 
     if (sliceEntry) {
-      const sSvg = svgEl("svg", { viewBox: "0 0 " + w + " " + h });
+      const sSvg = svgEl("svg", {
+        viewBox: "0 0 " + w + " " + h,
+        role: "img",
+        "aria-label": "Per-slice temporal trajectory chart for " + state.sliceKey,
+      });
+      sSvg.appendChild(
+        svgEl("rect", {
+          x: bandX,
+          y: pad.t,
+          width: Math.max(8, bandRight - bandX),
+          height: plotH,
+          rx: 4,
+          class: "svg-active-band",
+        })
+      );
       for (let tick = 0; tick <= 4; tick++) {
         const val = tick * 0.25;
         const y = yPos(val);
@@ -490,10 +537,16 @@
         svgEl("line", { x1: pad.l, y1: h - pad.b, x2: w - pad.r, y2: h - pad.b, class: "svg-axis-line" })
       );
       for (let gi = 0; gi < gens.length; gi++) {
+        const isActiveGen = gens[gi].generation === currentGen.generation;
         sSvg.appendChild(
           svgEl(
             "text",
-            { x: xPos(gi), y: h - 12, "text-anchor": "middle", class: "svg-label" },
+            {
+              x: xPos(gi),
+              y: h - 12,
+              "text-anchor": "middle",
+              class: isActiveGen ? "svg-label-strong" : "svg-label",
+            },
             "Gen " + gens[gi].generation
           )
         );
@@ -501,6 +554,7 @@
 
       let lowConfCount = 0;
       let latestDeltaText = [];
+      const sliceEndpointLabels = [];
       models.forEach((mid, mIdx) => {
         const series = sliceEntry.series[mid] || [];
         if (series.length === 0) {
@@ -513,23 +567,82 @@
         sSvg.appendChild(svgEl("polyline", { points: pts.join(" "), class: "svg-line-" + (mIdx % 3) }));
         series.forEach((pt) => {
           const val = pt[rulerShort] !== undefined ? pt[rulerShort] : pt.score_luxury;
+          const cxPt = xPos(pt.generation);
+          const cyPt = yPos(val);
           if (pt.low_confidence) {
             lowConfCount += 1;
+            sSvg.appendChild(
+              svgEl("circle", {
+                cx: cxPt,
+                cy: cyPt,
+                r: 7.2,
+                class: "svg-dot-lc",
+              })
+            );
           }
           sSvg.appendChild(
             svgEl("circle", {
-              cx: xPos(pt.generation),
-              cy: yPos(val),
-              r: pt.low_confidence ? 3.5 : 5,
+              cx: cxPt,
+              cy: cyPt,
+              r: pt.low_confidence ? 3.5 : 4.6,
               class: "svg-dot-" + (mIdx % 3),
             })
           );
         });
         const lastPt = series[series.length - 1];
+        const lastVal = lastPt[rulerShort] !== undefined ? lastPt[rulerShort] : lastPt.score_luxury;
+        sliceEndpointLabels.push({
+          gx: xPos(lastPt.generation),
+          cy: yPos(lastVal),
+          val: lastVal,
+        });
         const deltaKey = "delta_" + rulerShort.toLowerCase();
         const dVal = lastPt[deltaKey] !== undefined ? lastPt[deltaKey] : lastPt.delta_score_luxury;
         latestDeltaText.push(mid + ": " + fmtSigned(dVal, 3) + " (n=" + lastPt.n_tasks + ")");
+
+        if (sliceLegend) {
+          const chip = el("span", "legend-chip");
+          chip.appendChild(el("span", "legend-swatch legend-swatch-" + (mIdx % 3)));
+          chip.appendChild(document.createTextNode(mid));
+          sliceLegend.appendChild(chip);
+        }
       });
+
+      if (sliceEndpointLabels.length > 0) {
+        sliceEndpointLabels.sort((a, b) => a.cy - b.cy);
+        const minY = pad.t + 10;
+        const maxY = h - pad.b - 6;
+        const placed = [];
+        sliceEndpointLabels.forEach((rec, idx) => {
+          let ly = Math.max(minY, Math.min(maxY, rec.cy + 4));
+          if (idx > 0 && ly < placed[idx - 1] + 13) {
+            ly = placed[idx - 1] + 13;
+          }
+          placed.push(ly);
+        });
+        if (placed[placed.length - 1] > maxY) {
+          const shift = placed[placed.length - 1] - maxY;
+          for (let k = placed.length - 1; k >= 0; k--) {
+            placed[k] = Math.max(minY + k * 13, placed[k] - shift);
+          }
+        }
+        sliceEndpointLabels.forEach((rec, idx) => {
+          sSvg.appendChild(
+            svgEl(
+              "text",
+              { x: rec.gx - 10, y: placed[idx], "text-anchor": "end", class: "svg-label" },
+              rec.val.toFixed(2)
+            )
+          );
+        });
+      }
+
+      if (sliceLegend && lowConfCount > 0) {
+        const lcChip = el("span", "legend-chip");
+        lcChip.appendChild(el("span", "legend-ring-lc"));
+        lcChip.appendChild(document.createTextNode("LC ring (n < 3)"));
+        sliceLegend.appendChild(lcChip);
+      }
 
       sliceChart.appendChild(sSvg);
       sliceNote.textContent =
@@ -553,7 +666,7 @@
     for (const dom of data.domains) {
       hr.appendChild(el("th", "", dom.replace("_", " ")));
     }
-    hr.appendChild(el("th", "", "Global " + state.ruler));
+    hr.appendChild(el("th", "", "Global"));
     hr.appendChild(el("th", "", "Delta (t)"));
     thead.appendChild(hr);
     table.appendChild(thead);
@@ -632,14 +745,46 @@
     const container = document.getElementById("coverage-staircase-chart");
     clearNode(container);
     const w = 560;
-    const h = 278;
-    const pad = { l: 48, r: 20, t: 28, b: 36 };
+    const h = 290;
+    const pad = { l: 48, r: 20, t: 28, b: 46 };
     const plotW = w - pad.l - pad.r;
     const plotH = h - pad.t - pad.b;
-    const svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h });
+    const svg = svgEl("svg", {
+      viewBox: "0 0 " + w + " " + h,
+      role: "img",
+      "aria-label": "Overlaid multi-tier quality coverage curves for Generation " + currentGen.generation,
+    });
 
     const xMap = (barVal) => pad.l + Math.max(0, Math.min(1, barVal)) * plotW;
     const yMap = (frac) => pad.t + (1 - Math.max(0, Math.min(1, frac))) * plotH;
+
+    const activeRulerObj = (data.rulers || {})[state.ruler] || {};
+    const bps = Array.isArray(activeRulerObj.breakpoints) ? activeRulerObj.breakpoints : [];
+    let winLo = 0.0;
+    let winHi = 1.0;
+    if (bps.length >= 2) {
+      winLo = bps[0];
+      winHi = bps[bps.length - 1];
+    } else if (bps.length === 1) {
+      winLo = bps[0];
+      winHi = 1.0;
+    } else if (state.ruler === "high_end") {
+      winLo = 0.65;
+      winHi = 1.0;
+    }
+    if (winHi > winLo && (winLo > 0.0 || winHi < 1.0)) {
+      const wx = xMap(winLo);
+      const ww = Math.max(4, xMap(winHi) - wx);
+      svg.appendChild(
+        svgEl("rect", {
+          x: wx,
+          y: pad.t,
+          width: ww,
+          height: plotH,
+          class: "svg-active-band",
+        })
+      );
+    }
 
     for (let tick = 0; tick <= 4; tick++) {
       const frac = tick * 0.25;
@@ -675,9 +820,16 @@
 
     for (const xt of [0.0, 0.25, 0.5, 0.75, 1.0]) {
       svg.appendChild(
-        svgEl("text", { x: xMap(xt), y: h - 12, "text-anchor": "middle", class: "svg-label" }, xt.toFixed(2))
+        svgEl("text", { x: xMap(xt), y: h - 22, "text-anchor": "middle", class: "svg-label" }, xt.toFixed(2))
       );
     }
+    svg.appendChild(
+      svgEl(
+        "text",
+        { x: pad.l + plotW / 2, y: h - 5, "text-anchor": "middle", class: "svg-label" },
+        "Quality Bar Threshold"
+      )
+    );
 
     const legend = document.getElementById("coverage-legend");
     clearNode(legend);
@@ -736,6 +888,13 @@
     hmButtons.forEach((btn) => {
       const mode = btn.getAttribute("data-hm-mode");
       btn.setAttribute("aria-pressed", mode === state.heatmapMode ? "true" : "false");
+      if (mode === "model_a") {
+        btn.textContent = "Model A (" + modelA + ")";
+      } else if (mode === "model_b") {
+        btn.textContent = "Model B (" + modelB + ")";
+      } else if (mode === "diff") {
+        btn.textContent = "Difference Map (A - B)";
+      }
     });
 
     const resA = gen.per_model[modelA];
@@ -768,8 +927,13 @@
     const leftM = 128;
     const topM = 34;
     const svgW = leftM + diffs.length * cellW + 14;
-    const svgH = topM + domains.length * cellH + 14;
-    const hmSvg = svgEl("svg", { viewBox: "0 0 " + svgW + " " + svgH });
+    const legendTopY = topM + domains.length * cellH + 10;
+    const svgH = legendTopY + 38;
+    const hmSvg = svgEl("svg", {
+      viewBox: "0 0 " + svgW + " " + svgH,
+      role: "img",
+      "aria-label": "Domain by difficulty behavioral tomography heatmap",
+    });
 
     diffs.forEach((diff, cIdx) => {
       hmSvg.appendChild(
@@ -849,6 +1013,62 @@
         );
       });
     });
+    // 5-stop Tomography Color Scale Legend Bar
+    const scaleStops =
+      state.heatmapMode === "diff"
+        ? [
+            { val: -0.6, txt: "-0.60" },
+            { val: -0.25, txt: "-0.25" },
+            { val: 0.0, txt: "0.00" },
+            { val: 0.25, txt: "+0.25" },
+            { val: 0.6, txt: "+0.60" },
+          ]
+        : [
+            { val: 0.0, txt: "0.00" },
+            { val: 0.25, txt: "0.25" },
+            { val: 0.5, txt: "0.50" },
+            { val: 0.75, txt: "0.75" },
+            { val: 1.0, txt: "1.00" },
+          ];
+    hmSvg.appendChild(
+      svgEl(
+        "text",
+        { x: leftM - 10, y: legendTopY + 17, "text-anchor": "end", class: "svg-label" },
+        state.heatmapMode === "diff" ? "Delta Scale" : "Score Scale"
+      )
+    );
+    const legTotalW = diffs.length * cellW - 4;
+    const legStepW = Math.floor(legTotalW / scaleStops.length);
+    scaleStops.forEach((st, sIdx) => {
+      const lx = leftM + 2 + sIdx * legStepW;
+      const spec =
+        state.heatmapMode === "diff"
+          ? heatmapColorForDiff(st.val)
+          : heatmapColorForValue(st.val);
+      hmSvg.appendChild(
+        svgEl("rect", {
+          x: lx,
+          y: legendTopY + 3,
+          width: legStepW - 3,
+          height: 20,
+          fill: spec.fill,
+          class: "svg-hm-legend-rect",
+        })
+      );
+      hmSvg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: lx + (legStepW - 3) / 2,
+            y: legendTopY + 17,
+            "text-anchor": "middle",
+            class: spec.textClass,
+          },
+          st.txt
+        )
+      );
+    });
+
     hmContainer.appendChild(hmSvg);
 
     // 8-Axis Behavioral Radar Chart (6 domains + invariance + counterfactual_consistency)
@@ -859,7 +1079,11 @@
     const cx = rw / 2;
     const cy = rh / 2 + 4;
     const radius = 104;
-    const radarSvg = svgEl("svg", { viewBox: "0 0 " + rw + " " + rh });
+    const radarSvg = svgEl("svg", {
+      viewBox: "0 0 " + rw + " " + rh,
+      role: "img",
+      "aria-label": "8-axis behavioral radar chart comparing " + modelA + " and " + modelB,
+    });
 
     const axes = [
       ...domains.map((d) => ({ key: d, label: d.replace("_", " ") })),
@@ -874,6 +1098,15 @@
         return (cx + radius * ring * Math.cos(ang)).toFixed(1) + "," + (cy + radius * ring * Math.sin(ang)).toFixed(1);
       });
       radarSvg.appendChild(svgEl("polygon", { points: rPts.join(" "), fill: "none", class: "svg-grid-line" }));
+      if (ring === 0.5 || ring === 1.0) {
+        radarSvg.appendChild(
+          svgEl(
+            "text",
+            { x: cx + 5, y: cy - radius * ring + 11, class: "svg-label" },
+            ring.toFixed(2)
+          )
+        );
+      }
     }
 
     axes.forEach((ax, i) => {
@@ -909,12 +1142,26 @@
       [modelB, resB, 1],
     ].forEach((pair) => {
       const vals = getRadarVals(pair[1]);
-      const polyPts = vals.map((v, i) => {
+      const vertexCoords = vals.map((v, i) => {
         const ang = -Math.PI / 2 + (2 * Math.PI * i) / nAxes;
         const rScaled = radius * Math.max(0, Math.min(1, v));
-        return (cx + rScaled * Math.cos(ang)).toFixed(1) + "," + (cy + rScaled * Math.sin(ang)).toFixed(1);
+        return {
+          vx: cx + rScaled * Math.cos(ang),
+          vy: cy + rScaled * Math.sin(ang),
+        };
       });
+      const polyPts = vertexCoords.map((pt) => pt.vx.toFixed(1) + "," + pt.vy.toFixed(1));
       radarSvg.appendChild(svgEl("polygon", { points: polyPts.join(" "), class: "svg-radar-poly-" + pair[2] }));
+      vertexCoords.forEach((pt) => {
+        radarSvg.appendChild(
+          svgEl("circle", {
+            cx: pt.vx.toFixed(1),
+            cy: pt.vy.toFixed(1),
+            r: 3.4,
+            class: "svg-dot-" + pair[2],
+          })
+        );
+      });
       const chip = el("span", "legend-chip");
       chip.appendChild(el("span", "legend-swatch legend-swatch-" + pair[2]));
       chip.appendChild(document.createTextNode(pair[0]));
@@ -1147,29 +1394,114 @@
     });
     bTable.appendChild(bBody);
 
-    // Largest task-level divergences (canonical X_0 pair)
+    // Largest task-level or 6-axis slice divergences for active (modelA, modelB, generation)
     const tTable = document.getElementById("compare-tasks-table");
     clearNode(tTable);
-    const compDivs = (data.comparison || {}).largest_divergences || [];
-    const tHead = el("thead");
-    const tHr = el("tr");
-    ["Top Diverging Task (Seed X_0)", "Slice", "p_a", "p_b", "|Delta|"].forEach((col) =>
-      tHr.appendChild(el("th", "", col))
-    );
-    tHead.appendChild(tHr);
-    tTable.appendChild(tHead);
+    const compObj = data.comparison || {};
+    const compDivs = compObj.largest_divergences || [];
+    const isSeedPairForward =
+      gen.generation === 0 && modelA === compObj.model_a && modelB === compObj.model_b;
+    const isSeedPairReversed =
+      gen.generation === 0 && modelA === compObj.model_b && modelB === compObj.model_a;
 
-    const tBody = el("tbody");
-    compDivs.slice(0, 5).forEach((item) => {
+    if (modelA === modelB) {
+      const tHead = el("thead");
+      const tHr = el("tr");
+      ["Paired Diagnostic (" + modelA + ")", "Mode", "Delta", "L2 Distance"].forEach((col) =>
+        tHr.appendChild(el("th", "", col))
+      );
+      tHead.appendChild(tHr);
+      tTable.appendChild(tHead);
+      const tBody = el("tbody");
       const tr = el("tr");
-      tr.appendChild(el("td", "num", item.task_id));
-      tr.appendChild(el("td", "", item.domain + "/" + item.difficulty));
-      tr.appendChild(el("td", "num", fmt(item.p_a, 3)));
-      tr.appendChild(el("td", "num", fmt(item.p_b, 3)));
-      tr.appendChild(el("td", "num", fmt(item.abs_delta, 3)));
+      tr.appendChild(el("td", "", "Identical candidate selected for Model A and Model B"));
+      tr.appendChild(el("td", "", "Gen " + gen.generation));
+      tr.appendChild(el("td", "num", "+0.000"));
+      tr.appendChild(el("td", "num", "0.000"));
       tBody.appendChild(tr);
-    });
-    tTable.appendChild(tBody);
+      tTable.appendChild(tBody);
+    } else if ((isSeedPairForward || isSeedPairReversed) && compDivs.length > 0) {
+      const tHead = el("thead");
+      const tHr = el("tr");
+      ["Top Diverging Task (Seed X_0)", "Slice", modelA, modelB, "Delta (A - B)"].forEach((col) =>
+        tHr.appendChild(el("th", "", col))
+      );
+      tHead.appendChild(tHr);
+      tTable.appendChild(tHead);
+
+      const tBody = el("tbody");
+      compDivs.slice(0, 5).forEach((item) => {
+        const scoreA = isSeedPairForward ? item.p_a : item.p_b;
+        const scoreB = isSeedPairForward ? item.p_b : item.p_a;
+        const signedDelta = scoreA - scoreB;
+        const tr = el("tr");
+        tr.appendChild(el("td", "num", item.task_id));
+        tr.appendChild(el("td", "", item.domain + "/" + item.difficulty));
+        tr.appendChild(el("td", "num", fmt(scoreA, 3)));
+        tr.appendChild(el("td", "num", fmt(scoreB, 3)));
+        tr.appendChild(
+          el(
+            "td",
+            "num " + (signedDelta > 0.001 ? "delta-pos" : signedDelta < -0.001 ? "delta-neg" : ""),
+            fmtSigned(signedDelta, 3)
+          )
+        );
+        tBody.appendChild(tr);
+      });
+      tTable.appendChild(tBody);
+    } else {
+      const topSlices = dist.top_diverging_slices || [];
+      const signFlip = dist.model_a === modelA ? 1 : -1;
+      const tHead = el("thead");
+      const tHr = el("tr");
+      [
+        "Top Diverging 6-Axis Slice (Gen " + gen.generation + ")",
+        "High-Bar (A - B)",
+        "Mean (A - B)",
+        "L2 Contrib",
+      ].forEach((col) => tHr.appendChild(el("th", "", col)));
+      tHead.appendChild(tHr);
+      tTable.appendChild(tHead);
+
+      const tBody = el("tbody");
+      topSlices.slice(0, 5).forEach((item) => {
+        const dLux = (item.delta_score_luxury || 0) * signFlip;
+        const dUni = (item.delta_score_uniform || 0) * signFlip;
+        const tr = el("tr");
+        tr.appendChild(el("td", "num", item.slice_key));
+        tr.appendChild(
+          el(
+            "td",
+            "num " + (dLux > 0.001 ? "delta-pos" : dLux < -0.001 ? "delta-neg" : ""),
+            fmtSigned(dLux, 3)
+          )
+        );
+        tr.appendChild(el("td", "num", fmtSigned(dUni, 3)));
+        tr.appendChild(el("td", "num", fmt(item.l2_contribution, 3)));
+        tBody.appendChild(tr);
+      });
+      tTable.appendChild(tBody);
+    }
+
+    // Attribution headings for Model A Failure / Boundary Inspector
+    const wfHead = document.getElementById("worst-failures-heading");
+    if (wfHead) {
+      wfHead.textContent = "Worst Failures (" + modelA + ")";
+    }
+    const bcHead = document.getElementById("borderline-cases-heading");
+    if (bcHead) {
+      clearNode(bcHead);
+      bcHead.appendChild(document.createTextNode("Borderline (" + modelA + ", "));
+      bcHead.appendChild(el("code", "", "0.75 <= p <= 0.85"));
+      bcHead.appendChild(document.createTextNode(")"));
+    }
+    const fcHead = document.getElementById("frontier-candidates-heading");
+    if (fcHead) {
+      clearNode(fcHead);
+      fcHead.appendChild(document.createTextNode("Frontier (" + modelA + ", "));
+      fcHead.appendChild(el("code", "", "0.40 <= p <= 0.75"));
+      fcHead.appendChild(document.createTextNode(")"));
+    }
 
     // Worst failures, borderline [0.75, 0.85], frontier [0.40, 0.75] for Model A
     function renderDiagList(elemId, items, emptyMsg) {
@@ -1181,12 +1513,49 @@
       }
       items.slice(0, 6).forEach((it) => {
         const li = el("li", "diagnostic-item");
-        li.appendChild(el("strong", "", it.task_id + " "));
-        li.appendChild(
+        const topLine = el("div");
+        topLine.appendChild(el("strong", "", it.task_id + " "));
+        topLine.appendChild(
           document.createTextNode(
             "(" + it.domain + "/" + it.difficulty + "/" + it.probe_type + ") -> p=" + fmt(it.p_score, 3)
           )
         );
+        li.appendChild(topLine);
+
+        const metaRow = el("div", "diag-meta-row");
+        if (it.fast_check_score !== undefined) {
+          const fcZero = Number(it.fast_check_score) <= 0.001;
+          metaRow.appendChild(
+            el(
+              "span",
+              fcZero ? "diag-chip diag-chip-warn" : "diag-chip",
+              "fast_check=" + fmt(it.fast_check_score, 2)
+            )
+          );
+        }
+        if (it.disagreement_delta !== undefined) {
+          const highDis = Number(it.disagreement_delta) >= 0.1;
+          metaRow.appendChild(
+            el(
+              "span",
+              highDis ? "diag-chip diag-chip-warn" : "diag-chip",
+              "referee_delta=" + fmt(it.disagreement_delta, 3)
+            )
+          );
+        }
+        if (it.safety !== undefined) {
+          const lowSafe = Number(it.safety) < 0.8;
+          metaRow.appendChild(
+            el(
+              "span",
+              lowSafe ? "diag-chip diag-chip-warn" : "diag-chip",
+              "safety=" + fmt(it.safety, 2)
+            )
+          );
+        }
+        if (metaRow.firstChild) {
+          li.appendChild(metaRow);
+        }
         ul.appendChild(li);
       });
     }
@@ -1353,6 +1722,17 @@
       renderTomographySection();
       renderComparisonSection();
     });
+
+    const swapBtn = document.getElementById("swap-compare-models");
+    if (swapBtn) {
+      swapBtn.addEventListener("click", () => {
+        const prevA = state.modelA;
+        state.modelA = state.modelB;
+        state.modelB = prevA;
+        renderTomographySection();
+        renderComparisonSection();
+      });
+    }
   }
 
   function initWithData(payload, sourceLabel) {

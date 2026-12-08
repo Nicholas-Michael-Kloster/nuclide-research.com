@@ -44,29 +44,41 @@
   }
 
   function setupCanvas(canvas) {
+    if (!canvas || !canvas.parentElement) {
+      return { ctx: null, w: 0, h: 0, hidden: true };
+    }
     const parent = canvas.parentElement;
     const rect = parent.getBoundingClientRect();
+    const cssW = parent.clientWidth || Math.floor(rect.width) || 0;
+    const cssH = parent.clientHeight || Math.floor(rect.height) || 0;
+    if (cssW <= 0 || cssH <= 0) {
+      return { ctx: null, w: 0, h: 0, hidden: true };
+    }
     const dpr = window.devicePixelRatio || 1;
-    const cssW = parent.clientWidth || Math.floor(rect.width);
-    const cssH = parent.clientHeight || Math.floor(rect.height);
-    const w = Math.max(220, Math.floor(cssW));
-    const h = Math.max(160, Math.floor(cssH));
-    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+    const w = Math.max(200, cssW);
+    const h = Math.max(160, cssH);
+    const targetW = Math.round(w * dpr);
+    const targetH = Math.round(h * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
     const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      return { ctx: null, w: 0, h: 0, hidden: true };
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx, w, h };
+    return { ctx, w, h, hidden: false };
   }
 
   function drawBodyCurves(seriesList, activeKernel, pal) {
     const canvas = document.getElementById("canvasBodyCurves");
-    const { ctx, w, h } = setupCanvas(canvas);
+    const { ctx, w, h, hidden } = setupCanvas(canvas);
+    if (!ctx || hidden) return;
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, w, h);
 
-    const pad = { left: 44, right: 16, top: 16, bottom: 34 };
+    const pad = { left: 44, right: 16, top: 28, bottom: 34 };
     const pw = w - pad.left - pad.right;
     const ph = h - pad.top - pad.bottom;
     const xOf = (t) => pad.left + t * pw;
@@ -116,36 +128,44 @@
     ctx.fillStyle = pal.kernelFill;
     ctx.fill();
 
-    // Threshold markers 0.50, 0.70, 0.85
-    const compactBars = pw < 360;
+    // Threshold markers 0.50, 0.70, 0.85 placed cleanly in top margin band above plot
+    const veryCompact = pw < 330;
+    const midCompact = pw < 440;
     const bars = [
-      { t: 0.50, lbl: compactBars ? ".50" : "0.50 OK" },
-      { t: 0.70, lbl: compactBars ? ".70" : "0.70 Good" },
-      { t: 0.85, lbl: compactBars ? ".85" : "0.85 High" }
+      { t: 0.50, lbl: veryCompact ? ".50" : midCompact ? ".50 OK" : "0.50 OK", align: "center" },
+      { t: 0.70, lbl: veryCompact ? ".70" : midCompact ? ".70 Good" : "0.70 Good", align: "center" },
+      { t: 0.85, lbl: veryCompact ? ".85" : midCompact ? ".85 High" : "0.85 High", align: veryCompact ? "left" : "center" }
     ];
+    ctx.font = (veryCompact ? "10px" : "10.5px") + " ui-monospace, monospace";
     for (let i = 0; i < bars.length; i++) {
       const bar = bars[i];
+      const bx = xOf(bar.t);
       ctx.strokeStyle = pal.barLine;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
-      ctx.moveTo(xOf(bar.t), pad.top);
-      ctx.lineTo(xOf(bar.t), pad.top + ph);
+      ctx.moveTo(bx, pad.top);
+      ctx.lineTo(bx, pad.top + ph);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = pal.barText;
-      ctx.textAlign = "right";
+      ctx.textAlign = bar.align;
       ctx.textBaseline = "bottom";
-      ctx.fillText(bar.lbl, xOf(bar.t) - 4, pad.top + ph - 5);
+      const labelX = bar.align === "left" ? bx + 2 : bx;
+      ctx.fillText(bar.lbl, labelX, pad.top - 6);
     }
 
-    // Step curves across quality bars
-    for (let sIdx = 0; sIdx < seriesList.length; sIdx++) {
-      const s = seriesList[sIdx];
+    // Step curves across quality bars (draw inactive modalities first, active modality on top)
+    const orderedSeries = seriesList
+      .slice()
+      .sort((a, b) => (a.isActive === b.isActive ? 0 : a.isActive ? 1 : -1));
+
+    for (let sIdx = 0; sIdx < orderedSeries.length; sIdx++) {
+      const s = orderedSeries[sIdx];
       const sorted = s.ps.slice().sort((a, b) => a - b);
       const n = sorted.length;
       if (n === 0) continue;
       ctx.strokeStyle = s.color;
-      ctx.lineWidth = s.width || 2.3;
+      ctx.lineWidth = s.width || 2.2;
       ctx.beginPath();
       let idx = 0;
       while (idx < n && sorted[idx] <= 0) idx++;
@@ -175,12 +195,12 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    for (let sIdx = 0; sIdx < seriesList.length; sIdx++) {
-      const s = seriesList[sIdx];
+    for (let sIdx = 0; sIdx < orderedSeries.length; sIdx++) {
+      const s = orderedSeries[sIdx];
       if (s.ps.length === 0) continue;
       const f = s.ps.filter((v) => v > state.probeTau).length / s.ps.length;
       ctx.beginPath();
-      ctx.arc(px, yOf(f), 4.5, 0, Math.PI * 2);
+      ctx.arc(px, yOf(f), s.isActive ? 5.2 : 4.2, 0, Math.PI * 2);
       ctx.fillStyle = s.color;
       ctx.fill();
       ctx.strokeStyle = pal.probeStroke;
@@ -191,17 +211,36 @@
 
   function drawDomainComponents(components, pal) {
     const canvas = document.getElementById("canvasDomainComponents");
-    const { ctx, w, h } = setupCanvas(canvas);
+    const { ctx, w, h, hidden } = setupCanvas(canvas);
+    if (!ctx || hidden) return;
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, w, h);
 
     if (!components || components.length === 0) return;
 
-    const pad = { left: 132, right: 44, top: 10, bottom: 14 };
+    const compact = w < 315;
+    const pad = { left: compact ? 116 : 132, right: 40, top: 18, bottom: 12 };
     const pw = Math.max(40, w - pad.left - pad.right);
     const rowH = (h - pad.top - pad.bottom) / components.length;
 
-    ctx.font = "11px ui-monospace, monospace";
+    // 0.70 Good reference guide across horizontal component tracks
+    const x70 = pad.left + 0.70 * pw;
+    ctx.strokeStyle = pal.barLine;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath();
+    ctx.moveTo(x70, pad.top - 2);
+    ctx.lineTo(x70, h - pad.bottom + 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.font = "9.5px ui-monospace, monospace";
+    ctx.fillStyle = pal.barText;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("0.70", x70, pad.top - 4);
+
+    ctx.font = (compact ? "10px" : "11px") + " ui-monospace, monospace";
     for (let idx = 0; idx < components.length; idx++) {
       const c = components[idx];
       const cy = pad.top + (idx + 0.5) * rowH;
@@ -216,7 +255,7 @@
       ctx.fillStyle = pal.axisText;
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
-      ctx.fillText(c.label, pad.left - 8, cy);
+      ctx.fillText(c.label, pad.left - 7, cy);
 
       ctx.fillStyle = pal.valueText;
       ctx.textAlign = "left";
@@ -224,9 +263,10 @@
     }
   }
 
-  function drawDeviceSpectrum(cards, pal) {
+  function drawDeviceSpectrum(cards, activeDomainKey, pal) {
     const canvas = document.getElementById("canvasDeviceBars");
-    const { ctx, w, h } = setupCanvas(canvas);
+    const { ctx, w, h, hidden } = setupCanvas(canvas);
+    if (!ctx || hidden) return;
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, w, h);
 
@@ -252,7 +292,7 @@
       const tw = ctx.measureText(item.lbl).width;
       ctx.fillStyle = item.col;
       ctx.fillRect(lx - tw - 11, 7, 8, 8);
-      lx -= tw + 20;
+      lx -= tw + 18;
     }
 
     ctx.strokeStyle = pal.grid;
@@ -264,8 +304,8 @@
       task_walk_carry_place: "ADL"
     };
     const gw = pw / cards.length;
-    const bw = Math.min(14, gw * 0.22);
-    ctx.font = (gw < 64 ? "9.5px" : "10.5px") + " ui-monospace, monospace";
+    const bw = Math.max(5, Math.min(14, gw * 0.22));
+    ctx.font = (gw < 62 ? "9.5px" : "10.5px") + " ui-monospace, monospace";
     ctx.fillStyle = pal.axisText;
     for (let g = 0; g <= 4; g++) {
       const v = g / 4;
@@ -278,44 +318,59 @@
       ctx.fillText(v.toFixed(2), pad.left - 5, yOf(v));
     }
 
+    // 0.65 Conjunctive Gate Coverage Line
+    ctx.strokeStyle = pal.barLine;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, yOf(0.65));
+    ctx.lineTo(pad.left + pw, yOf(0.65));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
     for (let idx = 0; idx < cards.length; idx++) {
       const c = cards[idx];
       const cx = pad.left + (idx + 0.5) * gw;
+      if (c.key === activeDomainKey) {
+        ctx.fillStyle = pal.kernelFill;
+        ctx.fillRect(pad.left + idx * gw + 2, pad.top, gw - 4, ph);
+      }
       const series = [
         { val: c.a70, col: pal.knee },
         { val: c.a85, col: pal.coupled },
         { val: c.mastery_index, col: pal.arm }
       ];
+      const groupW = 3 * bw + 4;
       for (let j = 0; j < series.length; j++) {
         const s = series[j];
         const bh = Math.max(1, s.val * ph);
-        const x = cx + (j - 1.5) * (bw + 2);
+        const x = cx - groupW / 2 + j * (bw + 2);
         ctx.fillStyle = s.col;
         ctx.fillRect(x, pad.top + ph - bh, bw, bh);
       }
 
-      ctx.fillStyle = pal.axisText;
+      ctx.fillStyle = c.key === activeDomainKey ? pal.valueText : pal.axisText;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.fillText(shortLabels[c.key] || c.shortName, cx, pad.top + ph + 8);
     }
   }
 
-  function drawGreenDial(greenPct, pal) {
+  function drawGreenDial(greenPct, activeStat, domainMeta, pal) {
     const canvas = document.getElementById("canvasGreenDial");
-    const { ctx, w, h } = setupCanvas(canvas);
+    const { ctx, w, h, hidden } = setupCanvas(canvas);
+    if (!ctx || hidden) return;
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, w, h);
 
     const cx = w / 2;
-    const cy = h * 0.58;
-    const radius = Math.min(w, h) * 0.36;
-    const startAngle = Math.PI * 0.8;
-    const totalSweep = Math.PI * 1.4;
+    const cy = Math.round(h * 0.49);
+    const radius = Math.max(54, Math.min(78, Math.min(w * 0.28, h * 0.31)));
+    const startAngle = Math.PI * 0.80;
+    const totalSweep = Math.PI * 1.40;
     const endAngle = startAngle + totalSweep;
 
     ctx.lineCap = "round";
-    ctx.lineWidth = 18;
+    ctx.lineWidth = 15;
     ctx.strokeStyle = pal.trackBg;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, startAngle, endAngle);
@@ -330,15 +385,67 @@
       ctx.stroke();
     }
 
+    // Outer threshold ticks at 40% (review) and 65% (advancement target)
+    const thresholds = [
+      { f: 0.40, lbl: "40%" },
+      { f: 0.65, lbl: "65% Goal" }
+    ];
+    ctx.lineCap = "butt";
+    ctx.lineWidth = 2;
+    ctx.font = "9.5px ui-monospace, monospace";
+    for (let i = 0; i < thresholds.length; i++) {
+      const th = thresholds[i];
+      const ang = startAngle + totalSweep * th.f;
+      const rIn = radius + 9;
+      const rOut = radius + 15;
+      ctx.strokeStyle = pal.barLine;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
+      ctx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+      ctx.stroke();
+
+      const rLbl = radius + 24;
+      const lx = cx + Math.cos(ang) * rLbl;
+      const ly = cy + Math.sin(ang) * rLbl;
+      ctx.fillStyle = pal.barText;
+      ctx.textAlign = Math.cos(ang) > 0.15 ? "left" : Math.cos(ang) < -0.15 ? "right" : "center";
+      ctx.textBaseline = "middle";
+      if (w >= 290 || th.f === 0.65) {
+        ctx.fillText(w < 320 && th.f === 0.65 ? "65%" : th.lbl, lx, ly);
+      }
+    }
+
+    // Centered percentage & compact status tag strictly inside the open inner chord
     ctx.fillStyle = pal.valueText;
     ctx.font = "bold 28px ui-monospace, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(Math.round(greenPct) + "%", cx, cy - 6);
 
-    ctx.fillStyle = pal.axisText;
-    ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
-    ctx.fillText("More Green Over Time (Good 0.70)", cx, cy + 22);
+    const statusTag =
+      greenPct >= 65 ? "TARGET >= 65% MET" : greenPct >= 40 ? "CONSOLIDATING" : "PAUSE & REVIEW";
+    ctx.fillStyle = activeColor;
+    ctx.font = "bold 10px ui-monospace, monospace";
+    ctx.fillText(statusTag, cx, cy + 17);
+
+    // Captions placed cleanly below the lower arc endpoints (zero stroke overlap)
+    const modTitle = (domainMeta ? domainMeta.shortLabel : "Active") + " Good Cycles (> 0.70)";
+    ctx.fillStyle = pal.valueText;
+    ctx.font = "600 11.5px ui-sans-serif, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(modTitle, cx, h - 27);
+
+    if (activeStat) {
+      const subLine =
+        "High (> 0.85): " +
+        Math.round(activeStat.a85 * 100) +
+        "%  |  Mastery: " +
+        activeStat.mastery_index.toFixed(3);
+      ctx.fillStyle = pal.axisText;
+      ctx.font = "10.5px ui-monospace, monospace";
+      ctx.fillText(subLine, cx, h - 11);
+    }
   }
 
   function setLevelClass(el, level) {
@@ -475,17 +582,93 @@
     document.getElementById("kpiActiveA85").textContent = Math.round(model.activeStat.a85 * 100) + "%";
 
     const coupledStat = model.stats.task_walk_carry_place;
-    document.getElementById("coupledLambdaBadge").textContent =
-      state.couplingProfile === "strict" ? "Strict Link" : "Weakest-Link";
+    const coupledModeLabel = state.couplingProfile === "strict" ? "Strict Link" : "Weakest-Link";
+    document.getElementById("coupledLambdaBadge").textContent = coupledModeLabel;
+    const panelCoupledPill = document.getElementById("panelCoupledModePill");
+    if (panelCoupledPill) panelCoupledPill.textContent = coupledModeLabel;
     document.getElementById("kpiCoupledKphi").textContent = coupledStat.mastery_index.toFixed(3);
     document.getElementById("kpiCoupledA70").textContent = Math.round(coupledStat.a70 * 100) + "%";
 
     const limbMeans = [
-      { name: "Knee", v: model.stats.knee_gait.mean_p },
-      { name: "Ankle", v: model.stats.ankle_gait.mean_p },
-      { name: "Arm", v: model.stats.arm_reach.mean_p }
+      { key: "knee_gait", name: "Knee", full: "KneeExo_V5", cls: "domain-text-knee", stat: model.stats.knee_gait, v: model.stats.knee_gait.mean_p },
+      { key: "ankle_gait", name: "Ankle", full: "AnkleExo_A1", cls: "domain-text-ankle", stat: model.stats.ankle_gait, v: model.stats.ankle_gait.mean_p },
+      { key: "arm_reach", name: "Arm", full: "ArmRobot_R1", cls: "domain-text-arm", stat: model.stats.arm_reach, v: model.stats.arm_reach.mean_p }
     ].sort((a, b) => a.v - b.v);
+    const weakestLimbKey = limbMeans[0].key;
     document.getElementById("kpiWeakestLimb").textContent = limbMeans[0].name;
+
+    // Coupled Walk + Carry Weakest-Link Limb Cards (Domain 4 Panel)
+    const coupledLimbGrid = document.getElementById("coupledLimbGrid");
+    if (coupledLimbGrid) {
+      const limbOrder = ["knee_gait", "ankle_gait", "arm_reach"];
+      const limbCards = limbOrder.map((lk) => {
+        const info = limbMeans.find((x) => x.key === lk);
+        const isWeakest = lk === weakestLimbKey;
+        const cardEl = document.createElement("div");
+        cardEl.className = "coupled-limb-card" + (isWeakest ? " is-weakest" : "");
+
+        const topRow = document.createElement("div");
+        topRow.className = "coupled-limb-top";
+        const nameSpan = document.createElement("span");
+        nameSpan.className = info.cls;
+        nameSpan.textContent = info.full;
+        const statusPill = document.createElement("span");
+        statusPill.className = "pill mono " + (isWeakest ? "level-yellow" : info.stat.a70 >= 0.65 ? "level-green" : "");
+        statusPill.textContent = isWeakest ? "WEAKEST" : info.stat.a70 >= 0.65 ? "READY" : "HOLD";
+        topRow.appendChild(nameSpan);
+        topRow.appendChild(statusPill);
+
+        const metricRow = document.createElement("div");
+        metricRow.className = "coupled-limb-metrics mono";
+        const meanSpan = document.createElement("span");
+        meanSpan.textContent = "Mean p ";
+        const meanStrong = document.createElement("strong");
+        meanStrong.textContent = info.stat.mean_p.toFixed(3);
+        meanSpan.appendChild(meanStrong);
+        const goodSpan = document.createElement("span");
+        goodSpan.textContent = "Good " + Math.round(info.stat.a70 * 100) + "%";
+        metricRow.appendChild(meanSpan);
+        metricRow.appendChild(goodSpan);
+
+        const jumpBtn = document.createElement("button");
+        jumpBtn.type = "button";
+        jumpBtn.className = "btn coupled-jump-btn";
+        jumpBtn.textContent = "Tune " + info.name + " Parameters";
+        jumpBtn.addEventListener("click", () => {
+          state.activeDomain = lk;
+          ringBuffer.reset(E.normalizePType(lk));
+          syncUiControlsFromState();
+          renderAll();
+        });
+
+        cardEl.appendChild(topRow);
+        cardEl.appendChild(metricRow);
+        cardEl.appendChild(jumpBtn);
+        return cardEl;
+      });
+      coupledLimbGrid.replaceChildren(...limbCards);
+    }
+
+    const coupledReadinessEl = document.getElementById("coupledReadinessSummary");
+    if (coupledReadinessEl) {
+      const p3Ready = Boolean(model.rules.P3);
+      const leftSpan = document.createElement("span");
+      leftSpan.textContent =
+        "Coupled p=" +
+        model.epBundle.evals.task_walk_carry_place.p.toFixed(3) +
+        " | Good(0.70)=" +
+        Math.round(coupledStat.a70 * 100) +
+        "% | Weakest=" +
+        limbMeans[0].full;
+      const rightPill = document.createElement("span");
+      rightPill.className = "pill mono " + (p3Ready ? "level-green" : "level-yellow");
+      rightPill.textContent = p3Ready
+        ? "P3 WALK+CARRY READY"
+        : state.daysWithoutInstability < 14
+        ? "P3 HOLD (" + Math.round(state.daysWithoutInstability) + "/14 stable days)"
+        : "P3 HOLD (req Good > 60% & 0 instab)";
+      coupledReadinessEl.replaceChildren(leftSpan, rightPill);
+    }
 
     // Conjunctive Gate KPI + Panel
     const latestTwo = model.sessions.slice(-2);
@@ -627,21 +810,30 @@
       }
     ];
 
-    // Probe Bar (pure DOM, zero inline styles)
+    // Probe Bar (stacked 2-line telemetry tiles, zero internal clipping across 1440/1024/768/375)
     const probeBar = document.getElementById("probeReadoutBar");
     const probeNodes = cards.map((c) => {
       const pct = c.ps.length
         ? Math.round((c.ps.filter((v) => v > state.probeTau).length / c.ps.length) * 100)
         : 0;
       const cell = document.createElement("div");
-      cell.className = "probe-cell";
-      const lbl = document.createElement("span");
-      lbl.className = c.textClass;
-      lbl.textContent = c.shortName + " > " + state.probeTau.toFixed(2);
+      cell.className = "probe-cell" + (c.key === state.activeDomain ? " is-active" : "");
+
+      const domSpan = document.createElement("span");
+      domSpan.className = "probe-cell-domain " + c.textClass;
+      domSpan.textContent = c.shortName;
+
+      const metricRow = document.createElement("div");
+      metricRow.className = "probe-cell-metric";
+      const barSpan = document.createElement("span");
+      barSpan.textContent = "> " + state.probeTau.toFixed(2);
       const val = document.createElement("strong");
       val.textContent = pct + "%";
-      cell.appendChild(lbl);
-      cell.appendChild(val);
+      metricRow.appendChild(barSpan);
+      metricRow.appendChild(val);
+
+      cell.appendChild(domSpan);
+      cell.appendChild(metricRow);
       return cell;
     });
     probeBar.replaceChildren(...probeNodes);
@@ -653,6 +845,9 @@
     const summaryTbody = document.getElementById("summaryCardTableBody");
     const summaryRows = cards.map((c) => {
       const tr = document.createElement("tr");
+      if (c.key === state.activeDomain) {
+        tr.className = "is-active-row";
+      }
 
       const tdName = document.createElement("td");
       tdName.className = c.textClass;
@@ -800,13 +995,14 @@
       cards.map((c) => ({
         ps: c.ps,
         color: c.color,
-        width: c.key === state.activeDomain ? 3.0 : 2.0
+        isActive: c.key === state.activeDomain,
+        width: c.key === state.activeDomain ? 3.1 : 1.9
       })),
       activeKernel,
       pal
     );
     drawDomainComponents(model.activeEval.components, pal);
-    drawDeviceSpectrum(cards, pal);
+    drawDeviceSpectrum(cards, state.activeDomain, pal);
 
     // Green-Time Trajectory Mode (pure DOM)
     const greenPct = Math.round(model.activeStat.a70 * 100);
@@ -845,6 +1041,7 @@
     const vRow2StrongK = document.createElement("strong");
     vRow2StrongK.textContent = model.activeStat.mastery_index.toFixed(3);
     vRow2.appendChild(vRow2StrongK);
+    vRow2.appendChild(document.createTextNode(" | Weakest limb: " + limbMeans[0].name));
 
     const vRow3 = document.createElement("div");
     vRow3.textContent =
@@ -852,7 +1049,76 @@
 
     vitalSummary.replaceChildren(vHead, vRow1, vRow2, vRow3);
 
-    drawGreenDial(greenPct, pal);
+    // 5-Modality Green-Time Readiness Selector inside Green-Time View
+    const gtGrid = document.getElementById("greenTimeDomainGrid");
+    if (gtGrid) {
+      const gtButtons = cards.map((c) => {
+        const pct = Math.round(c.a70 * 100);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = c.key === state.activeDomain;
+        btn.className = "gt-domain-btn" + (isActive ? " is-active" : "");
+        btn.setAttribute("aria-pressed", String(isActive));
+
+        const nameWrap = document.createElement("span");
+        nameWrap.className = c.textClass;
+        nameWrap.textContent =
+          c.shortName + (c.key === weakestLimbKey ? " (Weakest)" : "");
+
+        const pill = document.createElement("span");
+        pill.className =
+          "pill mono " +
+          (pct >= 65 ? "level-green" : pct >= 40 ? "level-yellow" : "level-red");
+        pill.textContent = pct + "% Green";
+
+        btn.appendChild(nameWrap);
+        btn.appendChild(pill);
+        btn.addEventListener("click", () => {
+          state.activeDomain = c.key;
+          ringBuffer.reset(E.normalizePType(c.key));
+          syncUiControlsFromState();
+          renderAll();
+        });
+        return btn;
+      });
+      gtGrid.replaceChildren(...gtButtons);
+    }
+
+    // 3-Check Plain-Language Gate Strip inside Green-Time View
+    const gtGateStrip = document.getElementById("greenTimeGateStrip");
+    if (gtGateStrip) {
+      const checks = [
+        {
+          title: "1. Good >= 65% (x2)",
+          detail: "Current: " + greenPct + "%",
+          met: twoA70Met
+        },
+        {
+          title: "2. Pain <= 0.20",
+          detail: "mean_pain: " + state.pain.toFixed(2),
+          met: twoPainMet
+        },
+        {
+          title: "3. Zero Safety Aborts",
+          detail: twoAbortsMet ? "0 aborts & !S1/!S2" : "Hold active",
+          met: twoAbortsMet
+        }
+      ].map((chk) => {
+        const box = document.createElement("div");
+        box.className = "gate-item " + (chk.met ? "is-met" : "is-unmet");
+        const st = document.createElement("strong");
+        st.textContent = chk.title;
+        const dt = document.createElement("div");
+        dt.className = "mono";
+        dt.textContent = chk.detail;
+        box.appendChild(st);
+        box.appendChild(dt);
+        return box;
+      });
+      gtGateStrip.replaceChildren(...checks);
+    }
+
+    drawGreenDial(greenPct, model.activeStat, domainMeta, pal);
   }
 
   function renderMicroScripts() {
@@ -990,7 +1256,7 @@
     const hexByte = (b) => b.toString(16).toUpperCase().padStart(2, "0");
     const lines = [
       "=== APBF v1 BINARY HEADER (14 BYTES + ASCII IDS + IEEE-754 FLOAT32 LE) ===",
-      "magic[0..3]    : " + Array.from(bytes.slice(0, 4), hexByte).join(" ") + "  (\"APBF\")",
+      "sig[0..3]      : " + Array.from(bytes.slice(0, 4), hexByte).join(" ") + "  (\"APBF\")",
       "version[4]     : 0x" + hexByte(bytes[4]),
       "p_type[5]      : 0x" + hexByte(bytes[5]) + " (" + E.PTYPE_NAMES[decoded.p_type] + ")",
       "phase[6]       : 0x" + hexByte(bytes[6]) + " (" + E.PHASE_NAMES[decoded.rehab_phase] + ")",
@@ -1073,6 +1339,40 @@
       return span;
     });
     metaBar.replaceChildren(...chips);
+
+    // 14-byte APBF v1 Header Breakdown + Live IEEE-754 Float32 Quantization Audit
+    const headerGrid = document.getElementById("apbfHeaderBreakdown");
+    if (headerGrid) {
+      let maxQuantDelta = 0.0;
+      for (let i = 0; i < m.activeStat.ps.length && i < decoded.p_values.length; i++) {
+        const d = Math.abs(m.activeStat.ps[i] - decoded.p_values[i]);
+        if (d > maxQuantDelta) maxQuantDelta = d;
+      }
+      const fields = [
+        { off: "0x00..0x03", val: "Header \"APBF\" (41 50 42 46)" },
+        { off: "0x04", val: "Version 0x01 (v1)" },
+        { off: "0x05", val: "p_type=" + decoded.p_type + " (" + E.PTYPE_NAMES[decoded.p_type] + ")" },
+        { off: "0x06", val: "phase=" + decoded.rehab_phase + " (" + E.PHASE_NAMES[decoded.rehab_phase] + ")" },
+        { off: "0x07", val: "reserved=0x00 (strict)" },
+        { off: "0x08..0x0B", val: "count_n=" + decoded.p_values.length + " (uint32 LE)" },
+        { off: "0x0C..0x0D", val: "pid=" + decoded.patient_id.length + " B, sid=" + decoded.session_id.length + " B" },
+        { off: "Float32 LE", val: "max |dp|=" + maxQuantDelta.toExponential(2) }
+      ];
+      const fieldNodes = fields.map((f) => {
+        const cell = document.createElement("div");
+        cell.className = "apbf-field-cell";
+        const offSpan = document.createElement("span");
+        offSpan.className = "apbf-field-offset";
+        offSpan.textContent = f.off;
+        const valSpan = document.createElement("span");
+        valSpan.className = "apbf-field-val";
+        valSpan.textContent = f.val;
+        cell.appendChild(offSpan);
+        cell.appendChild(valSpan);
+        return cell;
+      });
+      headerGrid.replaceChildren(...fieldNodes);
+    }
 
     document.querySelectorAll("#apbfTabGroup button[data-apbf-tab]").forEach((btn) => {
       const active = btn.getAttribute("data-apbf-tab") === state.apbfTab;
@@ -1187,6 +1487,9 @@
       gtBtn.classList.toggle("is-active", isGreen);
       gtBtn.setAttribute("aria-pressed", String(isGreen));
       renderAll();
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(() => renderAll());
+      }
     };
     document.getElementById("btnModeWorkbench").addEventListener("click", () => setViewMode("workbench"));
     document.getElementById("btnModeGreenTime").addEventListener("click", () => setViewMode("greentime"));
@@ -1202,14 +1505,31 @@
       });
     });
 
-    // Domain tabs (0..4)
-    document.querySelectorAll(".domain-tab").forEach((tab) => {
+    // Domain tabs (0..4) + keyboard arrow navigation
+    const domainTabs = Array.from(document.querySelectorAll(".domain-tab"));
+    domainTabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
         const dom = tab.getAttribute("data-domain");
         state.activeDomain = dom;
         ringBuffer.reset(E.normalizePType(dom));
         syncUiControlsFromState();
         renderAll();
+      });
+      tab.addEventListener("keydown", (ev) => {
+        if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft" && ev.key !== "Home" && ev.key !== "End") {
+          return;
+        }
+        ev.preventDefault();
+        let nextIdx = idx;
+        if (ev.key === "ArrowRight") nextIdx = (idx + 1) % domainTabs.length;
+        else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + domainTabs.length) % domainTabs.length;
+        else if (ev.key === "Home") nextIdx = 0;
+        else if (ev.key === "End") nextIdx = domainTabs.length - 1;
+        const nextTab = domainTabs[nextIdx];
+        if (nextTab) {
+          nextTab.focus();
+          nextTab.click();
+        }
       });
     });
 
@@ -1354,16 +1674,61 @@
       dragging = false;
     });
 
-    // Modal Import JSON
+    // Modal Import JSON + Sample Schema Switcher
     const modal = document.getElementById("importModal");
     const btnOpenModal = document.getElementById("btnOpenModal");
     const btnCloseModal = document.getElementById("btnCloseModal");
     let lastFocusedBeforeImport = null;
 
-    function openImportModal() {
-      lastFocusedBeforeImport = document.activeElement || btnOpenModal;
-      const sample = {
-        episode_id: "SUBJ_0007_reach_012",
+    function buildImportSamplePayload(kind) {
+      const m = computeFullModel();
+      if (kind === "wc") {
+        return {
+          episode_id: state.patientId + "_wc_route_01",
+          distance_m: state.wcDistanceM,
+          duration_s: state.wcDurationS,
+          path_deviation_m: state.wcPathDevM,
+          collisions: state.wcCollisions,
+          stops: state.wcStops,
+          jerks: state.wcJerks,
+          near_collisions: state.wcNearCollisions,
+          interventions: state.wcInterventions,
+          avoidance: state.wcAvoidance,
+          task_success: state.wcTaskSuccess,
+          comfort: state.wcComfort,
+          anxiety: state.wcAnxiety,
+          fatigue: state.wcFatigue
+        };
+      }
+      if (kind === "session") {
+        return {
+          schema: "zoe_swellmark_gam1_session_v1",
+          patient_id: state.patientId,
+          session_id: state.sessionId,
+          p_type: m.activePType,
+          rehab_phase: m.phaseCode,
+          p_values: m.activeStat.ps.map((v) => Number(v.toFixed(4)))
+        };
+      }
+      if (kind === "card") {
+        return {
+          schema: "zoe_swellmark_autonomy_card_v1",
+          label: state.label,
+          patient_id: state.patientId,
+          session_id: state.sessionId,
+          active_domain: state.activeDomain,
+          p_type: m.activePType,
+          phase: state.phase,
+          rehab_phase: m.phaseCode,
+          domains: {
+            [state.activeDomain]: {
+              ps: m.activeStat.ps.map((v) => Number(v.toFixed(4)))
+            }
+          }
+        };
+      }
+      return {
+        episode_id: state.patientId + "_reach_012",
         signals: {
           movement_smoothness: state.smoothness,
           max_assist_torque: state.torque,
@@ -1378,7 +1743,33 @@
         },
         meta: { phase: state.phase }
       };
-      document.getElementById("textareaImportJson").value = JSON.stringify(sample, null, 2);
+    }
+
+    document.querySelectorAll("[data-import-sample]").forEach((sBtn) => {
+      sBtn.addEventListener("click", () => {
+        const kind = sBtn.getAttribute("data-import-sample") || "arm";
+        document.getElementById("textareaImportJson").value = JSON.stringify(
+          buildImportSamplePayload(kind),
+          null,
+          2
+        );
+        document.getElementById("modalError").classList.add("is-hidden");
+      });
+    });
+
+    function openImportModal() {
+      lastFocusedBeforeImport = document.activeElement || btnOpenModal;
+      const defaultKind =
+        state.activeDomain === "wc_drive"
+          ? "wc"
+          : state.activeDomain === "arm_reach"
+          ? "arm"
+          : "session";
+      document.getElementById("textareaImportJson").value = JSON.stringify(
+        buildImportSamplePayload(defaultKind),
+        null,
+        2
+      );
       document.getElementById("modalError").classList.add("is-hidden");
       modal.removeAttribute("hidden");
       modal.setAttribute("aria-hidden", "false");
@@ -1501,6 +1892,8 @@
           const sig = obj.signals || {};
           const out = obj.outcome || {};
           const meta = obj.meta || {};
+          state.activeDomain = "arm_reach";
+          ringBuffer.reset(E.normalizePType("arm_reach"));
           if (typeof sig.movement_smoothness === "number") state.smoothness = sig.movement_smoothness;
           if (typeof sig.max_assist_torque === "number") state.torque = sig.max_assist_torque;
           if (typeof sig.user_force_share === "number") state.userShare = sig.user_force_share;
@@ -1517,11 +1910,20 @@
           state.label = obj.episode_id || "Imported Episode";
         } else if (obj && typeof obj.distance_m === "number" && typeof obj.duration_s === "number") {
           state.activeDomain = "wc_drive";
+          ringBuffer.reset(E.normalizePType("wc_drive"));
           state.wcDistanceM = obj.distance_m;
           state.wcDurationS = obj.duration_s;
           if (typeof obj.path_deviation_m === "number") state.wcPathDevM = obj.path_deviation_m;
           if (typeof obj.collisions === "number") state.wcCollisions = obj.collisions;
+          if (typeof obj.stops === "number") state.wcStops = obj.stops;
+          if (typeof obj.jerks === "number") state.wcJerks = obj.jerks;
+          if (typeof obj.near_collisions === "number") state.wcNearCollisions = obj.near_collisions;
+          if (typeof obj.interventions === "number") state.wcInterventions = obj.interventions;
+          if (typeof obj.avoidance === "number") state.wcAvoidance = obj.avoidance;
+          if (typeof obj.task_success === "boolean") state.wcTaskSuccess = obj.task_success;
           if (typeof obj.comfort === "number") state.wcComfort = obj.comfort;
+          if (typeof obj.anxiety === "number") state.wcAnxiety = obj.anxiety;
+          if (typeof obj.fatigue === "number") state.wcFatigue = obj.fatigue;
           state.importedSeries = null;
           state.label = obj.episode_id || "Imported Wheelchair";
         } else if (obj && obj.autonomy_card && Array.isArray(obj.autonomy_card.devices)) {
@@ -1614,15 +2016,55 @@
       }
     });
 
-    document.querySelectorAll("#apbfTabGroup button[data-apbf-tab]").forEach((tabBtn) => {
+    const apbfTabs = Array.from(document.querySelectorAll("#apbfTabGroup button[data-apbf-tab]"));
+    apbfTabs.forEach((tabBtn, idx) => {
       tabBtn.addEventListener("click", () => {
         state.apbfTab = tabBtn.getAttribute("data-apbf-tab") || "p";
         renderApbfPreviewModal();
       });
+      tabBtn.addEventListener("keydown", (ev) => {
+        if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft" && ev.key !== "Home" && ev.key !== "End") {
+          return;
+        }
+        ev.preventDefault();
+        let nextIdx = idx;
+        if (ev.key === "ArrowRight") nextIdx = (idx + 1) % apbfTabs.length;
+        else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + apbfTabs.length) % apbfTabs.length;
+        else if (ev.key === "Home") nextIdx = 0;
+        else if (ev.key === "End") nextIdx = apbfTabs.length - 1;
+        const nextTab = apbfTabs[nextIdx];
+        if (nextTab) {
+          nextTab.focus();
+          nextTab.click();
+        }
+      });
     });
 
-    window.addEventListener("resize", renderAll);
+    let resizeRaf = 0;
+    const scheduleResizeRedraw = () => {
+      if (typeof window.requestAnimationFrame === "function") {
+        if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+        resizeRaf = window.requestAnimationFrame(() => {
+          resizeRaf = 0;
+          renderAll();
+        });
+      } else {
+        renderAll();
+      }
+    };
+
+    window.addEventListener("resize", scheduleResizeRedraw);
     window.addEventListener("load", renderAll);
+
+    if (typeof window.ResizeObserver === "function") {
+      const ro = new window.ResizeObserver(() => scheduleResizeRedraw());
+      ["canvasBodyCurves", "canvasDomainComponents", "canvasDeviceBars", "canvasGreenDial"].forEach((cid) => {
+        const el = document.getElementById(cid);
+        if (el && el.parentElement) {
+          ro.observe(el.parentElement);
+        }
+      });
+    }
   }
 
   window.ZoeStudioApi = {
