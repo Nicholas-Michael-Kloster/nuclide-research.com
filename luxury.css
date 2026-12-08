@@ -323,6 +323,92 @@ a {
   transform: translateX(3px);
 }
 
+/* Machined Obsidian 1-Click Download Bar (44px Touch Targets, Zero JS) */
+.download-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+}
+
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.dl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(180deg, #13131A 0%, #0C0C11 100%);
+  color: #E5E5EC;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.dl-pill:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: linear-gradient(180deg, #1A1A24 0%, #111118 100%);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.dl-pill--primary {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2E2EA 100%);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: #070709;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.10);
+}
+
+.dl-pill--primary:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #070709;
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.18);
+}
+
+.dl-pill--quiet {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.10);
+  color: #9A9AA6;
+}
+
+.dl-pill--quiet:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #F5F5F7;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dl-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.footer-link {
+  color: #C8C8D2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.28);
+}
+
+.footer-link:hover {
+  color: #FFFFFF;
+  text-decoration-color: rgba(255, 255, 255, 0.72);
+}
+
 /* Quiet Architectural Footer */
 .site-footer {
   padding-block: clamp(3.5rem, 6vw, 5.5rem);
