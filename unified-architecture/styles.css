@@ -1577,3 +1577,12 @@ svg [role="button"]:focus-visible {
     width: 100%;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .ua-main *,
+  .ua-main *::before,
+  .ua-main *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

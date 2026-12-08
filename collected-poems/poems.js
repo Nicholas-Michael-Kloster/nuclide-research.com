@@ -129,7 +129,17 @@
       renderGrid();
     }
 
-    // Build 15-book table
+    // Build 15-book table with mobile card labels
+    var BOOK_COL_LABELS = [
+      "Book",
+      "Notebook Title",
+      "Poems",
+      "Words",
+      "Mean Score",
+      "Raw Quality",
+      "2D Indent",
+      "Words/Line"
+    ];
     clearChildren(booksTbody);
     data.books.forEach(function (b) {
       var tr = document.createElement("tr");
@@ -144,8 +154,9 @@
         b.staggered_pct.toFixed(1) + "%",
         b.words_per_line.toFixed(2)
       ];
-      cols.forEach(function (c) {
+      cols.forEach(function (c, colIdx) {
         var td = document.createElement("td");
+        td.setAttribute("data-label", BOOK_COL_LABELS[colIdx] || "");
         td.textContent = c;
         tr.appendChild(td);
       });

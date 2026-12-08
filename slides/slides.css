@@ -221,15 +221,28 @@ body.sd-body[data-theme="vellum"][data-aura="rose"] {
 }
 
 .sd-body .zs-btn-primary {
-  background: #ECE8DC;
-  border-color: #ECE8DC;
-  color: #090B0E;
+  background: #F4F1E8;
+  border-color: #F4F1E8;
+  color: #09090B;
   font-weight: 620;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.sd-body .zs-btn-primary:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #09090B;
 }
 
 .sd-body[data-theme="vellum"] .zs-btn-primary {
   background: #0D1014;
   border-color: #0D1014;
+  color: #FAF8F2;
+}
+
+.sd-body[data-theme="vellum"] .zs-btn-primary:hover {
+  background: #181F28;
+  border-color: #181F28;
   color: #FAF8F2;
 }
 
@@ -750,6 +763,7 @@ body.sd-body[data-theme="vellum"] .sd-progress-seg.is-current {
   width: 100%;
   height: auto;
   display: block;
+  shape-rendering: geometricPrecision;
 }
 
 .sd-svg-bg {

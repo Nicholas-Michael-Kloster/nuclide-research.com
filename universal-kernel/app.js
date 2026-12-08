@@ -313,6 +313,13 @@
       els.iosMicroLog.textContent = state.microLog;
     }
 
+    var ANDROID_PHASE_LABELS = {
+      ACTIVE_SESSION: "Active Session",
+      BLOCK_COMPLETE: "Block Complete",
+      INSTABILITY_FLAGGED: "Instability Flagged",
+      SESSION_ENDED: "Session Ended"
+    };
+
     function renderAndroid() {
       var a = state.android;
       var active = getActiveMetrics();
@@ -321,7 +328,7 @@
       els.androidQualityText.textContent = a.quality;
       els.androidQualityText.className = "status-pill " + (a.quality === "GOOD" ? "status-good" : "status-warn");
 
-      els.androidPhaseLabel.textContent = a.phase;
+      els.androidPhaseLabel.textContent = ANDROID_PHASE_LABELS[a.phase] || a.phase;
       if (a.phase === "INSTABILITY_FLAGGED") {
         els.androidPhaseLabel.className = "badge badge-warn";
       } else if (a.phase === "SESSION_ENDED") {
@@ -486,35 +493,42 @@
 
         var tdName = document.createElement("td");
         tdName.className = "runtime-name-cell";
+        tdName.setAttribute("data-label", "Runtime");
         tdName.textContent = spec.id;
         tr.appendChild(tdName);
 
         var tdAbi = document.createElement("td");
         tdAbi.className = "runtime-abi-cell";
+        tdAbi.setAttribute("data-label", "ABI & Rounding Gate");
         tdAbi.textContent = spec.abi;
         tr.appendChild(tdAbi);
 
         var tdFnv = document.createElement("td");
         tdFnv.className = "hex-cell";
+        tdFnv.setAttribute("data-label", ".P8 FNV-1a32");
         tdFnv.textContent = active.frameDigest;
         tr.appendChild(tdFnv);
 
         var tdMean = document.createElement("td");
         tdMean.className = "hex-cell";
+        tdMean.setAttribute("data-label", "mean_score (f64 Hex)");
         tdMean.textContent = meanHex + " (" + Number(active.mean).toFixed(4) + ")";
         tr.appendChild(tdMean);
 
         var tdGood = document.createElement("td");
         tdGood.className = "hex-cell";
+        tdGood.setAttribute("data-label", "Good Tier (f64 Hex)");
         tdGood.textContent = goodHex + " (" + Number(active.good).toFixed(4) + ")";
         tr.appendChild(tdGood);
 
         var tdMastery = document.createElement("td");
         tdMastery.className = "hex-cell";
+        tdMastery.setAttribute("data-label", "mastery_index (f64 Hex)");
         tdMastery.textContent = masteryHex + " (" + Number(active.mastery).toFixed(4) + ")";
         tr.appendChild(tdMastery);
 
         var tdDrift = document.createElement("td");
+        tdDrift.setAttribute("data-label", "Drift");
         var pill = document.createElement("span");
         pill.className = "ulp-pill";
         pill.textContent = "0 ULP";

@@ -1,6 +1,6 @@
-/* Zoe Swellmark Poetic Resonance Studio -- Zero-CDN Static Stylesheet
+/* Line Cadence & Meter Analyzer -- Zero-CDN Static Stylesheet
  * Dark Nocturnal (default) & Light Daylight Vellum WCAG AA/AAA Themes
- * Enforces Zoe's 10 Design Laws & >= 44px interactive hit targets.
+ * Enforces >= 44px interactive hit targets and editorial typography.
  */
 
 html[data-theme="dark"],
@@ -263,9 +263,11 @@ body.pr-body.ns-split-ready {
 
 .pr-shell h2.section-title {
   margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.35;
-  font-weight: 650;
+  font-family: var(--font-serif, var(--zs-serif, "Newsreader", "Iowan Old Style", Georgia, serif));
+  font-size: 1.24rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -337,6 +339,7 @@ body.pr-body.ns-split-ready {
   font-weight: 600;
   cursor: pointer;
   border: 1px solid var(--border-default);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
 }
 
 .pr-shell .btn {
@@ -886,9 +889,14 @@ body.pr-body.ns-split-ready {
   .pr-shell .zs-licensing-band {
     padding: 16px;
   }
+
+  .pr-shell .wc-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
-/* Word Compass Universal Interactive Panel */
+/* Word Uniqueness Universal Interactive Panel */
 .pr-shell .wc-section {
   grid-column: 1 / -1;
   display: flex;
@@ -898,13 +906,13 @@ body.pr-body.ns-split-ready {
 
 .pr-shell .wc-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 18px;
 }
 
 @media (max-width: 880px) {
   .pr-shell .wc-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1013,6 +1021,7 @@ body.pr-body.ns-split-ready {
 
 .pr-shell .wc-braille-crest {
   margin: 0;
+  max-width: 100%;
   padding: 10px 14px;
   border-radius: 10px;
   background-color: var(--bg-elevated);
@@ -1023,4 +1032,27 @@ body.pr-body.ns-split-ready {
   color: var(--accent-blue);
   white-space: pre;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.code-wrap {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  max-width: 100%;
+}
+
+.code-hash {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-shell .btn,
+  .pr-shell .select-ctrl,
+  .pr-shell .word-chip {
+    transition: none;
+  }
 }

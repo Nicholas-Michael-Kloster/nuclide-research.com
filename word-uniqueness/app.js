@@ -165,7 +165,7 @@
     var total = tokens.length;
     if (total === 0) {
       return {
-        score: 0, rawScore: 0, confPct: 0, gate: "EMPTY_INPUT",
+        score: 0, rawScore: 0, confPct: 0, gate: "Empty Input",
         verdict: "Enter or select text to compute uniqueness.",
         breadth: 0, surprise: 0, arc: 0, voice: 0,
         wordCount: 0, uniqueTypes: 0, ttr: 0, lineCount: 0, wordsPerLine: 0,
@@ -186,7 +186,7 @@
 
     var tMin = 18;
     var conf = total < tMin ? (total / (total + tMin)) : Math.min(1, total / (total + 0.42 * tMin));
-    var gate = total < tMin ? "SHORT_SAMPLE" : "CONFIDENT_SAMPLE";
+    var gate = total < tMin ? "Short Sample" : "Confident Sample";
 
     var floorShare = Math.max(0.004, Math.min(0.025, 0.85 / Math.max(8, total)));
     var capShare = 0.16;
@@ -261,7 +261,7 @@
     var rawScore = Math.round(100 * rawQuality);
 
     var verdict = "High Uniqueness - above the Books I-XV first-draft mean (65.31)";
-    if (gate === "SHORT_SAMPLE") {
+    if (gate === "Short Sample") {
       verdict = "Short sample (" + total + " words) - add " + (tMin - total) + " more words for full confidence.";
     } else if (score < 45) {
       verdict = "High repetition - replace filler modifiers with concrete nouns and verbs.";
@@ -369,7 +369,8 @@
     function render() {
       var rep = analyzeText(input.value);
       lastReport = rep;
-      document.getElementById("wuGateBadge").textContent = rep.gate + " (" + rep.confPct + "% CONFIDENCE)";
+      document.getElementById("wuGateBadge").textContent =
+        rep.wordCount === 0 ? "Empty Input" : (rep.gate + " (" + rep.confPct + "% confidence)");
       document.getElementById("wuScoreOut").textContent = String(rep.score);
       document.getElementById("wuVerdictOut").textContent = rep.verdict;
 
@@ -421,10 +422,12 @@
         ["Second-Half Novel Vocabulary", rep.novelSecondHalfPct + "%", "54.8%"],
         ["Pair Collision Rate", rep.pairCollision.toFixed(4), "0.0184"]
       ];
+      var WU_COL_LABELS = ["Metric", "Current Text", "Books I-XV Mean (1,017 Poems)"];
       rows.forEach(function (r) {
         var tr = document.createElement("tr");
-        r.forEach(function (cell) {
+        r.forEach(function (cell, colIdx) {
           var td = document.createElement("td");
+          td.setAttribute("data-label", WU_COL_LABELS[colIdx] || "");
           td.textContent = cell;
           tr.appendChild(td);
         });

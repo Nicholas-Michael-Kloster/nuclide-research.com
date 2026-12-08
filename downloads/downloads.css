@@ -1,0 +1,566 @@
+/* ==========================================================================
+   nuclide-research.com/downloads/downloads.css
+   Nuclide Research Downloads Center (Nocturnal + Daylight Vellum AAA Parity)
+   Strict CSP 'self' | >= 44px Touch Targets | Zero Horizontal Overflow
+   ========================================================================== */
+
+.dl-hero {
+  padding-top: clamp(2.5rem, 5vw, 4.25rem);
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.dl-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(270px, 0.85fr);
+  gap: clamp(1.5rem, 3.2vw, 2.75rem);
+  align-items: start;
+}
+
+.dl-emblem {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+
+.dl-h1 {
+  margin: 0.45rem 0 0.85rem;
+  font-family: var(--zs-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 640;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #F4F1E8;
+}
+
+body[data-theme="vellum"] .dl-h1 {
+  color: #0D1014;
+}
+
+.dl-lead {
+  max-width: 65ch;
+  margin: 0 0 1.35rem;
+  font-size: 1.04rem;
+  line-height: 1.62;
+  color: #D7D2C4;
+}
+
+body[data-theme="vellum"] .dl-lead {
+  color: #1F252C;
+}
+
+.dl-jump-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 1.15rem;
+}
+
+.dl-status-banner {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(114, 199, 227, 0.30);
+  background: rgba(18, 26, 35, 0.88);
+  color: #ECE8DC;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  max-width: 68ch;
+}
+
+.dl-status-banner.is-confirmed {
+  border-color: rgba(52, 211, 153, 0.58);
+  background: rgba(6, 56, 42, 0.55);
+  color: #ECFDF5;
+}
+
+body[data-theme="vellum"] .dl-status-banner {
+  background: #FAF8F2;
+  border-color: rgba(21, 72, 90, 0.28);
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .dl-status-banner.is-confirmed {
+  background: #E6F6EF;
+  border-color: #065F46;
+  color: #04392A;
+}
+
+.dl-metrics-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #11161E;
+  border: 1px solid rgba(236, 232, 220, 0.14);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
+}
+
+body[data-theme="vellum"] .dl-metrics-card {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.16);
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+.dl-metric-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(236, 232, 220, 0.03);
+  border: 1px solid rgba(236, 232, 220, 0.08);
+}
+
+body[data-theme="vellum"] .dl-metric-cell {
+  background: #F4F1E8;
+  border-color: rgba(13, 16, 20, 0.12);
+}
+
+.dl-metric-lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #C5C0B2;
+}
+
+body[data-theme="vellum"] .dl-metric-lbl {
+  color: #3D444E;
+}
+
+.dl-metric-val {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #F4F1E8;
+}
+
+body[data-theme="vellum"] .dl-metric-val {
+  color: #0D1014;
+}
+
+/* Section Headers */
+.dl-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+}
+
+.dl-h2 {
+  margin: 0.35rem 0 0.55rem;
+  font-family: var(--zs-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 640;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  color: #F4F1E8;
+}
+
+body[data-theme="vellum"] .dl-h2 {
+  color: #0D1014;
+}
+
+.dl-sec-sub {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #C9C4B6;
+}
+
+body[data-theme="vellum"] .dl-sec-sub {
+  color: #2B3138;
+}
+
+.dl-bundle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Card Grids */
+.dl-cards-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.dl-cards-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dl-cards-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dl-books-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.dl-papers-grid,
+.dl-repos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dl-card,
+.dl-paper-card,
+.dl-repo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 13px;
+  background: #11161E;
+  border: 1px solid rgba(236, 232, 220, 0.14);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
+  min-width: 0;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dl-card:hover,
+.dl-paper-card:hover,
+.dl-repo-card:hover {
+  border-color: rgba(114, 199, 227, 0.36);
+}
+
+body[data-theme="vellum"] .dl-card,
+body[data-theme="vellum"] .dl-paper-card,
+body[data-theme="vellum"] .dl-repo-card {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.15);
+  box-shadow: 0 2px 10px rgba(13, 16, 20, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+body[data-theme="vellum"] .dl-card:hover,
+body[data-theme="vellum"] .dl-paper-card:hover,
+body[data-theme="vellum"] .dl-repo-card:hover {
+  border-color: rgba(21, 72, 90, 0.34);
+}
+
+.dl-card h3,
+.dl-paper-card h3,
+.dl-repo-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.32;
+  color: #F4F1E8;
+  overflow-wrap: anywhere;
+}
+
+body[data-theme="vellum"] .dl-card h3,
+body[data-theme="vellum"] .dl-paper-card h3,
+body[data-theme="vellum"] .dl-repo-card h3 {
+  color: #0D1014;
+}
+
+.dl-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dl-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(114, 199, 227, 0.13);
+  border: 1px solid rgba(114, 199, 227, 0.32);
+  color: #9EE0F5;
+}
+
+body[data-theme="vellum"] .dl-badge {
+  background: #E8F2F6;
+  border-color: rgba(21, 72, 90, 0.30);
+  color: #103B4A;
+}
+
+.dl-meta-tag {
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.73rem;
+  color: #C5C0B2;
+}
+
+body[data-theme="vellum"] .dl-meta-tag {
+  color: #3D444E;
+}
+
+.dl-card-desc {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.58;
+  color: #CECAC0;
+  max-width: 64ch;
+}
+
+body[data-theme="vellum"] .dl-card-desc {
+  color: #262C34;
+}
+
+.dl-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.dl-card-actions .zs-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Individual Notebook Selector */
+.dl-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dl-field-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ECE8DC;
+}
+
+body[data-theme="vellum"] .dl-field-label {
+  color: #0D1014;
+}
+
+.dl-select,
+.dl-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #0C1016;
+  border: 1px solid rgba(236, 232, 220, 0.22);
+  color: #F4F1E8;
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dl-select:focus-visible,
+.dl-search-input:focus-visible,
+.dl-tab:focus-visible {
+  outline: 2px solid #72C7E3;
+  outline-offset: 2px;
+  border-color: #72C7E3;
+}
+
+body[data-theme="vellum"] .dl-select,
+body[data-theme="vellum"] .dl-search-input {
+  background: #FFFFFF;
+  border-color: rgba(13, 16, 20, 0.26);
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .dl-select:focus-visible,
+body[data-theme="vellum"] .dl-search-input:focus-visible,
+body[data-theme="vellum"] .dl-tab:focus-visible {
+  outline-color: #15485A;
+  border-color: #15485A;
+}
+
+.dl-search-input::placeholder {
+  color: #ABA698;
+}
+
+body[data-theme="vellum"] .dl-search-input::placeholder {
+  color: #4D5561;
+}
+
+/* 30-Repository Search & Domain Filter Toolbar */
+.dl-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #11161E;
+  border: 1px solid rgba(236, 232, 220, 0.13);
+}
+
+body[data-theme="vellum"] .dl-toolbar {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.15);
+}
+
+.dl-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dl-search-wrap {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dl-count-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(236, 232, 220, 0.06);
+  border: 1px solid rgba(236, 232, 220, 0.14);
+  color: #ECE8DC;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+body[data-theme="vellum"] .dl-count-pill {
+  background: #F4F1E8;
+  border-color: rgba(13, 16, 20, 0.18);
+  color: #0D1014;
+}
+
+.dl-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dl-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: rgba(236, 232, 220, 0.04);
+  border: 1px solid rgba(236, 232, 220, 0.16);
+  color: #D7D2C4;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 560;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.dl-tab:hover {
+  background: rgba(236, 232, 220, 0.09);
+  border-color: rgba(114, 199, 227, 0.44);
+  color: #FFFFFF;
+}
+
+.dl-tab.is-active,
+.dl-tab[aria-selected="true"] {
+  background: #245B70;
+  border-color: #72C7E3;
+  color: #FFFFFF;
+}
+
+body[data-theme="vellum"] .dl-tab {
+  background: #F4F1E8;
+  border-color: rgba(13, 16, 20, 0.18);
+  color: #1F252C;
+}
+
+body[data-theme="vellum"] .dl-tab:hover {
+  background: #EAE5D7;
+  border-color: #15485A;
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .dl-tab.is-active,
+body[data-theme="vellum"] .dl-tab[aria-selected="true"] {
+  background: #15485A;
+  border-color: #103B4A;
+  color: #FFFFFF;
+}
+
+.dl-empty-box {
+  margin-top: 16px;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px dashed rgba(236, 232, 220, 0.22);
+  text-align: center;
+  color: #D7D2C4;
+}
+
+body[data-theme="vellum"] .dl-empty-box {
+  border-color: rgba(13, 16, 20, 0.22);
+  color: #1F252C;
+}
+
+.dl-licensing-band {
+  margin-top: 24px;
+}
+
+.dl-invariants-box {
+  margin-top: 22px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .dl-hero-grid,
+  .dl-books-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dl-cards-3,
+  .dl-papers-grid,
+  .dl-repos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .dl-cards-3,
+  .dl-cards-2,
+  .dl-papers-grid,
+  .dl-repos-grid,
+  .dl-metrics-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dl-card,
+  .dl-paper-card,
+  .dl-repo-card {
+    padding: 16px;
+  }
+  .dl-search-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-card,
+  .dl-paper-card,
+  .dl-repo-card,
+  .dl-select,
+  .dl-search-input,
+  .dl-tab {
+    transition: none !important;
+    transform: none !important;
+  }
+}

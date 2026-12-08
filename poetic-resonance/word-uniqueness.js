@@ -146,8 +146,8 @@
       return {
         score: 0,
         confPct: 0,
-        gate: "ABSTAIN_AND_WIDEN",
-        verdict: "Blank Canvas - Roll a 3-Word Spark or start typing",
+        gate: "Widen Sample",
+        verdict: "Blank Canvas - Load a writing prompt or start typing",
         fresh: 0,
         spark: 0,
         arc: 0,
@@ -170,7 +170,7 @@
 
     var tMin = 18;
     var conf = total < tMin ? (total / (total + tMin)) : Math.min(1, total / (total + 0.42 * tMin));
-    var gate = total < tMin ? "ASK_GATHER_MORE_WORDS" : "ANSWER_CONFIDENT_VOICE";
+    var gate = total < tMin ? "Gather More Words" : "Confident Voice";
 
     var floorShare = Math.max(0.004, Math.min(0.025, 0.85 / Math.max(8, total)));
     var capShare = 0.16;
@@ -252,7 +252,7 @@
     var finalScore = Math.round(100 * conf * rawQuality);
 
     var verdict = "Above-Average Uniqueness";
-    if (gate !== "ANSWER_CONFIDENT_VOICE") verdict = "Short Sample (< 18 words)";
+    if (gate !== "Confident Voice") verdict = "Short Sample (< 18 words)";
     else if (finalScore >= 76) verdict = "High Uniqueness";
     else if (finalScore >= 58) verdict = "Above-Average Uniqueness";
     else if (finalScore >= 40) verdict = "Moderate Uniqueness";
@@ -324,7 +324,11 @@
       var gateEl = document.getElementById("wcGatePill");
       if (scoreEl) scoreEl.textContent = String(r.score) + "/100";
       if (verdictEl) verdictEl.textContent = r.verdict;
-      if (gateEl) gateEl.textContent = r.gate + " (" + String(r.confPct) + "% confidence)";
+      if (gateEl) {
+        gateEl.textContent = r.gate === "Widen Sample"
+          ? "Widen Sample"
+          : (r.gate + " (" + String(r.confPct) + "% confidence)");
+      }
 
       var pairs = [
         ["wcFreshVal", r.fresh],

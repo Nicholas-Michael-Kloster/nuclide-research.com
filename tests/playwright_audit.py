@@ -30,6 +30,7 @@ ROUTES = [
     "portfolio/index.html",
     "word-uniqueness/index.html",
     "collected-poems/index.html",
+    "downloads/index.html",
     "slides/index.html",
     "autonomy-lab/index.html",
     "tomography-arena/index.html",
@@ -3074,8 +3075,8 @@ def audit_labs_widgets(page, route: str, vp_name: str, failures: list[str]) -> N
 
     status_txt = (page.locator("#arsenalCountStatus").inner_text() or "").strip()
     cards_cnt = page.locator("#arsenalCardsGrid .arsenal-card").count()
-    if status_txt != "Showing 36 of 1008 items" or cards_cnt != 36:
-        failures.append(f"[{vp_name}] {route}: expected 'Showing 36 of 1008 items' and 36 cards, got '{status_txt}' ({cards_cnt} cards)")
+    if status_txt != "Showing 36 of 1009 items" or cards_cnt != 36:
+        failures.append(f"[{vp_name}] {route}: expected 'Showing 36 of 1009 items' and 36 cards, got '{status_txt}' ({cards_cnt} cards)")
 
     more_btn = page.locator("#arsenalLoadMoreBtn").first
     if more_btn.count() == 1 and more_btn.is_visible():
@@ -3740,6 +3741,9 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
     elif route == "collected-poems/index.html":
         audit_collected_poems_widgets(page, route, vp_name, failures)
 
+    elif route == "downloads/index.html":
+        audit_downloads_widgets(page, route, vp_name, failures)
+
     elif route.startswith("atelier"):
         audit_atelier_widgets(page, route, vp_name, failures)
 
@@ -3778,6 +3782,45 @@ def audit_collected_poems_widgets(page, route: str, vp_name: str, failures: list
         t2 = (page.locator("#cpActiveTitle").inner_text() or "").strip()
         if not t2 or t2 == t1:
             failures.append(f"[{vp_name}] {route}: #cpNextPoemBtn did not advance active poem ({t1!r} -> {t2!r})")
+
+
+def audit_downloads_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    book_opts = page.locator("#dlBookSelect option").count()
+    if book_opts != 15:
+        failures.append(f"[{vp_name}] {route}: expected 15 book options in #dlBookSelect, got {book_opts}")
+    paper_cards = page.locator("#dlPapersGrid .dl-paper-card").count()
+    if paper_cards != 12:
+        failures.append(f"[{vp_name}] {route}: expected 12 paper cards in #dlPapersGrid, got {paper_cards}")
+    repo_cards = page.locator("#dlReposGrid .dl-repo-card").count()
+    if repo_cards != 30:
+        failures.append(f"[{vp_name}] {route}: expected 30 repo cards in #dlReposGrid, got {repo_cards}")
+
+    check_tab_group(page, "#dlRepoTabs button[role='tab']", route, vp_name, "dlRepoTabs", failures)
+    all_tab = page.locator("#dlRepoTabs button[data-repo-cat='all']").first
+    if all_tab.count() > 0:
+        all_tab.click()
+        page.wait_for_timeout(40)
+
+    search_in = page.locator("#dlRepoSearch").first
+    if search_in.count() > 0:
+        search_in.fill("nuclide-cryptogate")
+        page.wait_for_timeout(50)
+        count_txt = (page.locator("#dlRepoCount").inner_text() or "").strip()
+        if count_txt != "Showing 1 of 30 repositories":
+            failures.append(f"[{vp_name}] {route}: expected 'Showing 1 of 30 repositories', got {count_txt!r}")
+        search_in.press("Escape")
+        page.wait_for_timeout(50)
+        reset_txt = (page.locator("#dlRepoCount").inner_text() or "").strip()
+        if reset_txt != "Showing 30 of 30 repositories":
+            failures.append(f"[{vp_name}] {route}: Escape did not reset #dlRepoCount, got {reset_txt!r}")
+
+    dl_btn = page.locator("[data-dl-action='word-uniqueness-html']").first
+    if dl_btn.count() > 0:
+        dl_btn.click()
+        page.wait_for_timeout(60)
+        banner_txt = (page.locator("#dlStatusBanner").inner_text() or "").strip()
+        if "word-uniqueness-offline.html" not in banner_txt:
+            failures.append(f"[{vp_name}] {route}: #dlStatusBanner did not confirm word-uniqueness-offline.html download: {banner_txt!r}")
 
 
 def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screenshots_dir: Path | None = None) -> list[str]:
@@ -4386,6 +4429,7 @@ def main() -> int:
                     ("portfolio/index.html", audit_portfolio_widgets),
                     ("word-uniqueness/index.html", audit_word_uniqueness_widgets),
                     ("collected-poems/index.html", audit_collected_poems_widgets),
+                    ("downloads/index.html", audit_downloads_widgets),
                     ("atelier/index.html", audit_atelier_widgets),
                     ("atelier-sovereign/index.html", audit_atelier_widgets),
                     ("atelier-lens/index.html", audit_atelier_widgets),

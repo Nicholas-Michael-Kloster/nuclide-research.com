@@ -197,3 +197,12 @@ body.al-body .zs-footer .zs-btn-compact {
     width: 100%;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  body.al-body *,
+  body.al-body *::before,
+  body.al-body *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

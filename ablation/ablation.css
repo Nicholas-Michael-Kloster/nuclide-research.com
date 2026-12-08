@@ -961,6 +961,7 @@ body[data-theme="vellum"] .ab-why-card {
   text-underline-offset: 3px;
 }
 
+code.ab-code-path:not(pre code),
 .ab-code-path {
   display: inline-block;
   max-width: 100%;
@@ -971,6 +972,8 @@ body[data-theme="vellum"] .ab-why-card {
   font-family: var(--zs-mono);
   font-size: 0.75rem;
   color: var(--zs-teal-text);
+  white-space: normal;
+  word-break: normal;
   overflow-wrap: anywhere;
 }
 

@@ -275,8 +275,14 @@ body[data-theme="vellum"] .pp-bibtex:focus-visible {
 .pp-paper-card {
   padding: 1.25rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
   cursor: pointer;
   transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.pp-pipeline-svg,
+.pp-orbit-seal {
+  shape-rendering: geometricPrecision;
 }
 
 .pp-paper-card:hover:not(.is-selected) {
@@ -750,5 +756,14 @@ body[data-theme="vellum"] .pp-empty-box {
 @media (max-width: 480px) {
   .pp-metrics-card {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-tab-btn,
+  .pp-paper-card,
+  .pp-search-input {
+    transition: none !important;
+    transform: none !important;
   }
 }

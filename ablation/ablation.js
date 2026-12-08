@@ -896,7 +896,9 @@
           if (entry.item.code && entry.item.code.length) {
             var codeWrap = el("div", { className: "ab-code-list" });
             entry.item.code.forEach(function (cPath) {
-              codeWrap.appendChild(el("code", { className: "ab-code-path" }, cPath));
+              var cStr = String(cPath);
+              var cCls = "ab-code-path" + (cStr.length > 26 ? (/\s/.test(cStr) ? " code-wrap" : " code-hash") : "");
+              codeWrap.appendChild(el("code", { className: cCls }, cStr));
             });
             card.appendChild(codeWrap);
           }
@@ -1123,7 +1125,9 @@
         for (var i = 0; i < cap; i += 1) {
           var m = filtered[i];
           var card = el("article", { className: "ab-ref-card" });
-          card.appendChild(el("code", { className: "ab-code-path" }, m.slug + ".md"));
+          var refPath = m.slug + ".md";
+          var refCls = "ab-code-path" + (refPath.length > 26 ? (/\s/.test(refPath) ? " code-wrap" : " code-hash") : "");
+          card.appendChild(el("code", { className: refCls }, refPath));
           card.appendChild(el("h4", null, m.title));
           card.appendChild(el("p", null, m.summary));
           rFrag.appendChild(card);

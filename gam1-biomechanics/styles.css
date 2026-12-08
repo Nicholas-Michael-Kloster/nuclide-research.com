@@ -112,7 +112,8 @@ body.gb-body.ns-split-ready {
   justify-content: space-between;
   gap: 14px 20px;
   padding: 18px 22px;
-  margin-bottom: 24px;
+  margin-top: 28px;
+  margin-bottom: 0;
   border-radius: 12px;
   border: 1px solid var(--zs-rule-strong);
   background: var(--zs-surface);
@@ -1506,6 +1507,81 @@ body.gb-body[data-theme="vellum"] .gb-shell .gemz-desk-frame[data-gemz-theme="vi
   .gb-shell .autocon-pre {
     padding: 10px 12px;
     font-size: 0.76rem;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .gb-shell .table-wrap {
+    overflow-x: visible;
+  }
+
+  .gb-shell .table-wrap table,
+  .gb-shell .table-wrap tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .gb-shell .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .gb-shell .table-wrap tbody tr {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--hair);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    background-color: var(--gb-surface);
+  }
+
+  .gb-shell .table-wrap tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .gb-shell .table-wrap td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    padding: 6px 0;
+    white-space: normal;
+    text-align: right;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .gb-shell .table-wrap td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--mute);
+    text-align: left;
+    flex: 0 0 auto;
+    max-width: 48%;
+  }
+
+  .gb-shell .table-wrap tbody tr td:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-shell *,
+  .gb-shell *::before,
+  .gb-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 

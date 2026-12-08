@@ -851,27 +851,32 @@
 
       const tdName = document.createElement("td");
       tdName.className = c.textClass;
+      tdName.setAttribute("data-label", "Domain / Device");
       const strongName = document.createElement("strong");
       strongName.textContent = c.fullName;
       tdName.appendChild(strongName);
       tr.appendChild(tdName);
 
       const tdPhase = document.createElement("td");
+      tdPhase.setAttribute("data-label", "Phase");
       tdPhase.textContent = String(c.phase);
       tr.appendChild(tdPhase);
 
       const tdMean = document.createElement("td");
       tdMean.className = "num";
+      tdMean.setAttribute("data-label", "Mean p");
       tdMean.textContent = c.mean_p.toFixed(3);
       tr.appendChild(tdMean);
 
       const td50 = document.createElement("td");
       td50.className = "num";
+      td50.setAttribute("data-label", "OK (0.50)");
       td50.textContent = Math.round(c.a50 * 100) + "%";
       tr.appendChild(td50);
 
       const td70 = document.createElement("td");
       td70.className = "num";
+      td70.setAttribute("data-label", "Good (0.70)");
       const strong70 = document.createElement("strong");
       strong70.textContent = Math.round(c.a70 * 100) + "%";
       td70.appendChild(strong70);
@@ -879,11 +884,13 @@
 
       const td85 = document.createElement("td");
       td85.className = "num";
+      td85.setAttribute("data-label", "High (0.85)");
       td85.textContent = Math.round(c.a85 * 100) + "%";
       tr.appendChild(td85);
 
       const tdK = document.createElement("td");
       tdK.className = "num";
+      tdK.setAttribute("data-label", "Mastery");
       const strongK = document.createElement("strong");
       strongK.textContent = c.mastery_index.toFixed(3);
       tdK.appendChild(strongK);

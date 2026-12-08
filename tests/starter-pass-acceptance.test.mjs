@@ -810,7 +810,7 @@ test("Search Index & split-system.js Contract: 30 html_page_count, entry_count p
   const searchJson = JSON.parse(searchRaw);
   const splitJs = fs.readFileSync(path.join(REPO_ROOT, "split-system.js"), "utf8");
 
-  assert.equal(searchJson.html_page_count, 32, "search-index.json html_page_count must be 32");
+  assert.equal(searchJson.html_page_count, 33, "search-index.json html_page_count must be 33");
   assert.ok(Array.isArray(searchJson.entries), "search-index.json must contain entries array");
   assert.equal(searchJson.entry_count, searchJson.entries.length, "search-index.json entry_count must equal entries.length");
 
@@ -833,6 +833,9 @@ test("Search Index & split-system.js Contract: 30 html_page_count, entry_count p
     "portfolio/index.html#hiring-packet",
     "word-uniqueness/index.html",
     "collected-poems/index.html",
+    "downloads/index.html",
+    "downloads/index.html#books-downloads",
+    "downloads/index.html#repos-downloads",
     "atelier/index.html"
   ];
   for (const href of requiredTargets) {
@@ -867,10 +870,11 @@ test("Search Index & split-system.js Contract: 30 html_page_count, entry_count p
   assert.ok(splitJs.includes("labs/index.html#complete-arsenal"), "split-system.js missing labs/index.html#complete-arsenal");
   assert.ok(splitJs.includes("word-uniqueness/index.html"), "split-system.js missing word-uniqueness/index.html");
   assert.ok(splitJs.includes("collected-poems/index.html"), "split-system.js missing collected-poems/index.html");
+  assert.ok(splitJs.includes("downloads/index.html"), "split-system.js missing downloads/index.html");
   assert.ok(splitJs.includes('label: "Checksums"'), "split-system.js DESKTOP_NAV_ITEMS must rename buy label to Checksums");
 });
 
-test("Labs #complete-arsenal (All 1,008 Repositories and Tools): 36-per-page memory filter, 10 type tabs, 6 domain tabs, cross-links, and zero innerHTML", () => {
+test("Labs #complete-arsenal (All 1,009 Repositories and Tools): 36-per-page memory filter, 10 type tabs, 6 domain tabs, cross-links, and zero innerHTML", () => {
   const labsHtml = fs.readFileSync(path.join(REPO_ROOT, "labs", "index.html"), "utf8");
   const labsJs = fs.readFileSync(path.join(REPO_ROOT, "labs", "labs.js"), "utf8");
   const catalogJs = fs.readFileSync(path.join(REPO_ROOT, "labs", "creations-catalog.js"), "utf8");
@@ -885,10 +889,10 @@ test("Labs #complete-arsenal (All 1,008 Repositories and Tools): 36-per-page mem
     "labs/index.html must load ./creations-catalog.js?v=zoe64 before ./labs.js?v=zoe64"
   );
   assert.ok(labsHtml.includes('id="complete-arsenal"'), "labs/index.html missing #complete-arsenal");
-  assert.ok(labsHtml.includes("All 1,008 Repositories and Tools"), "labs/index.html missing 'All 1,008 Repositories and Tools' heading");
+  assert.ok(labsHtml.includes("All 1,009 Repositories and Tools"), "labs/index.html missing 'All 1,009 Repositories and Tools' heading");
   assert.ok(
-    /<label\b[^>]*\bfor=["']arsenalSearchInput["'][^>]*>Search 1,008 repositories and tools<\/label>/.test(labsHtml),
-    "labs/index.html missing explicit <label for=\"arsenalSearchInput\">Search 1,008 repositories and tools</label>"
+    /<label\b[^>]*\bfor=["']arsenalSearchInput["'][^>]*>Search 1,009 repositories and tools<\/label>/.test(labsHtml),
+    "labs/index.html missing explicit <label for=\"arsenalSearchInput\">Search 1,009 repositories and tools</label>"
   );
   assert.equal(/Creation\s+Atlas|Complete\s+Arsenal/i.test(labsHtml.replace(/id=["']complete-arsenal["']/g, "")), false, "labs/index.html must not contain banned 'Creation Atlas' or 'Complete Arsenal' text");
 
@@ -933,9 +937,9 @@ test("Labs #complete-arsenal (All 1,008 Repositories and Tools): 36-per-page mem
   }
 
   const expectedKinds = [
-    ["all", "All Types (1008)"],
+    ["all", "All Types (1009)"],
     ["Public GitHub Repo", "Public GitHub Repos (30)"],
-    ["Interactive Studio", "Interactive Studios (32)"],
+    ["Interactive Studio", "Interactive Studios (33)"],
     ["Standalone System", "Standalone Systems (68)"],
     ["Monorepo Component", "Monorepo Components (49)"],
     ["Monograph & Deck", "Monographs & Decks (56)"],
@@ -952,12 +956,12 @@ test("Labs #complete-arsenal (All 1,008 Repositories and Tools): 36-per-page mem
   }
 
   const expectedCats = [
-    ["all", "All Domains (1008)"],
+    ["all", "All Domains (1009)"],
     ["security-binary", "Security & Binary (525)"],
     ["ai-epistemic", "Epistemic AI (210)"],
     ["papers-studios", "Papers & Studios (128)"],
     ["hardware-bio-optics", "Hardware, Bio & Optics (85)"],
-    ["os-kernels-cli", "OS, Kernels & CLI (60)"]
+    ["os-kernels-cli", "OS, Kernels & CLI (61)"]
   ];
   const catWrap = byId.get("arsenalCategoryTabs");
   for (const [cKey] of expectedCats) {
@@ -973,8 +977,8 @@ test("Labs #complete-arsenal (All 1,008 Repositories and Tools): 36-per-page mem
   win.window = win;
   const ctx = vm.createContext(win);
   vm.runInContext(catalogJs, ctx);
-  assert.equal(win.NUCLIDE_COMPLETE_ARSENAL.total_count, 1008);
-  assert.equal(win.NUCLIDE_COMPLETE_ARSENAL.items.length, 1008);
+  assert.equal(win.NUCLIDE_COMPLETE_ARSENAL.total_count, 1009);
+  assert.equal(win.NUCLIDE_COMPLETE_ARSENAL.items.length, 1009);
 
   vm.runInContext(labsJs, ctx);
   (doc.listeners.DOMContentLoaded || []).forEach((fn) => fn());
@@ -991,14 +995,14 @@ test("Labs #complete-arsenal (All 1,008 Repositories and Tools): 36-per-page mem
     "#arsenalCategoryTabs must hydrate exact 6 button labels from window.NUCLIDE_COMPLETE_ARSENAL.categories"
   );
 
-  // Initial page: 36 of 1008 items, Show 36 More visible
-  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 36 of 1008 items");
+  // Initial page: 36 of 1009 items, Show 36 More visible
+  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 36 of 1009 items");
   assert.equal(byId.get("arsenalCardsGrid").children.length, 36);
   assert.equal(byId.get("arsenalLoadMoreBtn").hidden, false);
 
-  // Click Show 36 More -> 72 of 1008 items
+  // Click Show 36 More -> 72 of 1009 items
   byId.get("arsenalLoadMoreBtn").click();
-  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 72 of 1008 items");
+  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 72 of 1009 items");
   assert.equal(byId.get("arsenalCardsGrid").children.length, 72);
 
   // Click Public GitHub Repos (30) -> resets limit to 36 -> Showing 30 of 30 items, hides Show 36 More
@@ -1007,9 +1011,9 @@ test("Labs #complete-arsenal (All 1,008 Repositories and Tools): 36-per-page mem
   assert.equal(byId.get("arsenalCardsGrid").children.length, 30);
   assert.equal(byId.get("arsenalLoadMoreBtn").hidden, true);
 
-  // Reset via Escape on #arsenalSearchInput -> back to Showing 36 of 1008 items
+  // Reset via Escape on #arsenalSearchInput -> back to Showing 36 of 1009 items
   byId.get("arsenalSearchInput").dispatchEvent({ type: "keydown", key: "Escape" });
-  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 36 of 1008 items");
+  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 36 of 1009 items");
   assert.equal(byId.get("arsenalCardsGrid").children.length, 36);
   assert.equal(byId.get("arsenalLoadMoreBtn").hidden, false);
 });

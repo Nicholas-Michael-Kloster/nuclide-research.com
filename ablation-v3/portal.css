@@ -122,7 +122,29 @@ code {
   background: var(--zs-surface-2);
   color: var(--zs-ink);
   border: 1px solid var(--zs-rule);
+}
+
+code:not(pre code) {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+code.code-wrap:not(pre code),
+.code-wrap {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  max-width: 100%;
+}
+
+code.code-hash:not(pre code),
+.code-hash {
+  white-space: normal;
   overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 pre code {
@@ -316,16 +338,17 @@ body[data-theme="vellum"] .zs-nav-bar {
 }
 
 .btn-primary {
-  background: #ECE8DC;
-  border-color: #ECE8DC;
-  color: #090B0E;
+  background: #F4F1E8;
+  border-color: #F4F1E8;
+  color: #09090B;
   font-weight: 620;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
 .btn-primary:hover {
-  background: #FAF8F2;
-  border-color: #FAF8F2;
-  color: #090B0E;
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #09090B;
 }
 
 body[data-theme="vellum"] .btn-primary {
@@ -540,7 +563,7 @@ body[data-theme="vellum"] .ab-hero {
   border: 1px solid var(--zs-rule-strong);
   border-radius: var(--radius-lg);
   padding: 18px;
-  box-shadow: var(--zs-shadow-card);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
   min-width: 0;
 }
 
@@ -581,6 +604,7 @@ body[data-theme="vellum"] .ab-hero {
   border-radius: var(--radius-md);
   border: 1px solid var(--zs-rule);
   background: var(--zs-surface);
+  box-shadow: var(--zs-specular);
   color: var(--zs-ink);
   text-align: left;
   min-height: 82px;
@@ -606,7 +630,15 @@ body[data-theme="vellum"] .ab-hero {
   border-radius: var(--radius-lg);
   background: var(--zs-surface);
   border: 1px solid var(--zs-rule-strong);
-  box-shadow: var(--zs-shadow-card);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
+}
+
+.what-is-box h2,
+.pane-head h2 {
+  font-family: var(--font-serif);
+  font-weight: 660;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
 }
 
 .pane-head {
@@ -884,8 +916,16 @@ body[data-theme="vellum"] .ab-hero {
   border-radius: var(--radius-md);
   background: var(--zs-surface);
   border: 1px solid var(--zs-rule);
-  box-shadow: var(--zs-shadow-card);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
   min-width: 0;
+  transition: border-color 0.16s ease;
+}
+
+.funnel-svg,
+.honeycomb-svg,
+.pipe-svg,
+.crest-svg {
+  shape-rendering: geometricPrecision;
 }
 
 .card h3,

@@ -176,7 +176,8 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-btn-p
   color: #ffffff;
 }
 
-body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-btn-ghost {
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-btn-ghost,
+body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .zs-licensing-band .zs-btn-quiet {
   background: #ffffff;
   color: #000000;
 }
@@ -1402,9 +1403,88 @@ body.gm-body[data-gem-theme="sm124-mono"] .gm-shell .ring-cell.high {
   }
 }
 
+@media (max-width: 640px) {
+  .gm-shell .table-scroll {
+    max-height: none;
+    overflow: visible;
+    border: 0;
+  }
+
+  .gm-shell table.kernel-table {
+    display: block;
+    width: 100%;
+  }
+
+  .gm-shell table.kernel-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .gm-shell table.kernel-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .gm-shell table.kernel-table tbody tr {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--win-border);
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    background: var(--win-surface);
+  }
+
+  .gm-shell table.kernel-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .gm-shell table.kernel-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    padding: 4px 0;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .gm-shell table.kernel-table td:first-child {
+    text-align: right;
+  }
+
+  .gm-shell table.kernel-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--win-ink);
+    text-align: left;
+    flex: 0 0 auto;
+  }
+
+  .gm-shell table.kernel-table tbody tr td:last-child {
+    border-bottom: none;
+  }
+}
+
 @media (max-width: 520px) {
   .gm-shell .rules-strip,
   .gm-shell .constitution-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-shell *,
+  .gm-shell *::before,
+  .gm-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

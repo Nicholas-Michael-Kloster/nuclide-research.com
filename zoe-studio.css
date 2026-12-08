@@ -2,7 +2,7 @@
    nuclide-research.com/zoe-studio.css
    Nuclide Research Product Design System
    Machined Obsidian (#090B0E -> #12171E) + Daylight Archival Bone (#F4F1E8 -> #FAF8F2)
-   Defines all shared .zs-* classes across all 28 routes.
+   Defines all shared .zs-* classes across all 33 routes.
    Zero External CDNs | Strict CSP 'self' | Zero Horizontal Overflow
    ========================================================================== */
 
@@ -19,6 +19,8 @@ body.zs-page-body {
   font-family: var(--zs-sans);
   font-size: 1rem;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
@@ -28,6 +30,8 @@ body.zs-page-body h1,
 body.zs-page-body h2 {
   font-family: var(--zs-serif);
   font-weight: 640;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
@@ -44,6 +48,30 @@ body.zs-page-body h4,
 .zs-logo-title {
   font-family: var(--zs-serif);
   font-weight: 640;
+}
+
+/* Two-Tier Inline Code Wrapping Rule */
+code:not(pre code) {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+code.code-wrap,
+.code-wrap {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  max-width: 100%;
+}
+
+code.code-hash,
+.code-hash {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 /* ==========================================================================
@@ -153,7 +181,7 @@ body.zs-page-body h4,
   background: var(--zs-surface);
   box-shadow: var(--zs-shadow-card), var(--zs-specular);
   min-width: 0;
-  transition: border-color 0.16s ease, transform 0.16s ease;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .zs-card:hover {
@@ -197,6 +225,7 @@ body.zs-page-body h4,
   justify-content: center;
   gap: 8px;
   min-height: 44px;
+  min-width: 44px;
   padding: 10px 20px;
   border-radius: 8px;
   border: 1px solid var(--zs-rule-strong);
@@ -208,7 +237,7 @@ body.zs-page-body h4,
   letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease, color 0.15s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .zs-btn:hover {
@@ -216,65 +245,106 @@ body.zs-page-body h4,
   transform: translateY(-1px);
 }
 
+.zs-btn:focus-visible {
+  outline: 2px solid #72C7E3;
+  outline-offset: 2px;
+}
+
 body[data-theme="vellum"] .zs-btn:hover {
   border-color: rgba(13, 16, 20, 0.32);
 }
 
+body[data-theme="vellum"] .zs-btn:focus-visible {
+  outline: 2px solid #15485A;
+  outline-offset: 2px;
+}
+
 .zs-btn-primary {
-  background: #ECE8DC;
-  border-color: #ECE8DC;
-  color: #090B0E;
-  font-weight: 620;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  background: #F4F1E8;
+  border-color: #F4F1E8;
+  color: #09090B;
+  font-weight: 640;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .zs-btn-primary:hover {
-  background: #FAF8F2;
-  border-color: #FAF8F2;
-  color: #090B0E;
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #09090B;
+  box-shadow: 0 6px 16px -4px rgba(244, 241, 232, 0.24);
 }
 
 body[data-theme="vellum"] .zs-btn-primary {
   background: #0D1014;
   border-color: #0D1014;
   color: #FAF8F2;
+  box-shadow: 0 2px 6px rgba(13, 16, 20, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 body[data-theme="vellum"] .zs-btn-primary:hover {
   background: #181F28;
   border-color: #181F28;
   color: #FAF8F2;
+  box-shadow: 0 6px 16px -4px rgba(13, 16, 20, 0.26);
 }
 
 .zs-btn-ghost {
-  background: rgba(236, 232, 220, 0.04);
-  border-color: var(--zs-rule-strong);
+  background: rgba(244, 241, 232, 0.04);
+  border-color: rgba(244, 241, 232, 0.24);
   color: var(--zs-ink);
 }
 
 body[data-theme="vellum"] .zs-btn-ghost {
   background: #FAF8F2;
-  border-color: rgba(13, 16, 20, 0.19);
+  border-color: rgba(13, 16, 20, 0.24);
   color: #0D1014;
 }
 
 .zs-btn-ghost:hover {
-  background: rgba(236, 232, 220, 0.09);
+  background: rgba(244, 241, 232, 0.10);
+  border-color: rgba(114, 199, 227, 0.48);
+  color: #FFFFFF;
 }
 
 body[data-theme="vellum"] .zs-btn-ghost:hover {
   background: #EFECE1;
+  border-color: #15485A;
+  color: #0D1014;
+}
+
+.zs-btn.zs-btn-secondary {
+  background: #121720;
+  border-color: rgba(236, 232, 220, 0.22);
+  color: #F4F1E8;
+}
+
+.zs-btn.zs-btn-secondary:hover {
+  background: #18212E;
+  border-color: rgba(114, 199, 227, 0.56);
+  color: #FFFFFF;
+}
+
+body[data-theme="vellum"] .zs-btn.zs-btn-secondary {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.24);
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .zs-btn.zs-btn-secondary:hover {
+  background: #EFECE1;
+  border-color: #15485A;
+  color: #0D1014;
 }
 
 .zs-btn-quiet {
   background: transparent;
-  border-color: var(--zs-rule-strong);
+  border-color: rgba(236, 232, 220, 0.18);
   color: var(--zs-ink-soft);
 }
 
 .zs-btn-quiet:hover {
   color: var(--zs-ink);
-  border-color: rgba(114, 199, 227, 0.42);
+  border-color: rgba(114, 199, 227, 0.44);
   background: rgba(46, 110, 134, 0.14);
 }
 
@@ -358,12 +428,134 @@ body[data-theme="vellum"] .home-invariants-strip .zs-inv-pill {
 }
 
 /* ==========================================================================
+   CALM EDITORIAL ARCHIVAL LICENSING & CHECKSUMS BAND (.zs-licensing-band)
+   ========================================================================== */
+.zs-licensing-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: 28px 0 0;
+  padding: 20px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--zs-rule-strong, rgba(236, 232, 220, 0.18));
+  background: var(--zs-surface, #12171E);
+  color: var(--zs-ink, #ECE8DC);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
+}
+
+.zs-licensing-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  width: 100%;
+}
+
+.zs-licensing-copy-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.zs-licensing-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--zs-rule-strong, rgba(236, 232, 220, 0.20));
+  background: rgba(236, 232, 220, 0.04);
+  color: var(--zs-ink, #ECE8DC);
+  font-family: var(--zs-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.zs-licensing-copy {
+  margin: 0;
+  flex: 1 1 360px;
+  max-width: 64ch;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--zs-ink-soft, #C5C0B2);
+}
+
+.zs-licensing-copy > strong {
+  display: block;
+  color: var(--zs-ink, #ECE8DC);
+  font-weight: 620;
+  margin-bottom: 2px;
+}
+
+.zs-licensing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.zs-licensing-band a {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.zs-licensing-band a:not(.zs-btn):not(.zs-btn-secondary) {
+  display: inline-flex;
+  align-items: center;
+  color: var(--zs-teal-text, #72C7E3);
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body[data-theme="vellum"] .zs-licensing-band {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.20);
+  color: #0D1014;
+  box-shadow:
+    inset 0 0 0 3px #FAF8F2,
+    inset 0 0 0 4px rgba(13, 16, 20, 0.12),
+    0 2px 10px rgba(13, 16, 20, 0.04);
+}
+
+body[data-theme="vellum"] .zs-licensing-badge {
+  background: #F4F1E8;
+  border-color: rgba(13, 16, 20, 0.22);
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .zs-licensing-copy {
+  color: #1F252C;
+}
+
+body[data-theme="vellum"] .zs-licensing-copy > strong {
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .zs-licensing-band a:not(.zs-btn):not(.zs-btn-secondary) {
+  color: #15485A;
+}
+
+/* ==========================================================================
    ORTHOGONAL DUAL-ELLIPSE ORBITAL VERIFICATION SEAL (.zs-orbit-seal)
    ========================================================================== */
 .zs-orbit-seal {
   flex-shrink: 0;
   display: block;
   color: var(--zs-ink);
+  shape-rendering: geometricPrecision;
+}
+
+.zs-hero-gem,
+.zs-section svg {
+  shape-rendering: geometricPrecision;
 }
 
 .zs-seal-ring {
@@ -1437,6 +1629,19 @@ body[data-theme="vellum"] .zs-colophon code {
     margin-bottom: 32px;
     padding: 14px 0 16px;
   }
+  .zs-licensing-band {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+  .zs-licensing-actions {
+    width: 100%;
+  }
+  .zs-licensing-actions > a,
+  .zs-licensing-actions > .zs-btn,
+  .zs-licensing-band > a.zs-btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 520px) {
@@ -1472,5 +1677,26 @@ body[data-theme="vellum"] .zs-colophon code {
   #zoeStudioPlayground .zr-apply-row .zs-btn {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zs-card,
+  .zs-btn,
+  .zs-inline-nav,
+  .zs-split-btn,
+  .zs-seg-btn,
+  .zs-preset-btn,
+  .zs-tab-btn,
+  .zs-chip,
+  .zs-footer-grid a {
+    transition: none !important;
+  }
+  .zs-card:hover,
+  .zs-btn:hover {
+    transform: none !important;
+  }
+  .zs-star-canvas {
+    display: none;
   }
 }

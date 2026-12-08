@@ -1,8 +1,8 @@
 {
   "contract": "nuclide.search_index.v16",
   "generated_at": "2026-12-07T19:20:00Z",
-  "html_page_count": 32,
-  "entry_count": 62,
+  "html_page_count": 33,
+  "entry_count": 65,
   "entries": [
     {
       "wing": "left",
@@ -10,7 +10,7 @@
       "sub": "Nuclide Research front door with 3-tab interactive verification stage (Ablation 37+ ISA, Zoe Answer/Ask/Abstain, 0-ULP Silicon), three flagship product doors, Zero-Trust governance, open editions, and founder spotlight.",
       "badge": "OVERVIEW",
       "href": "index.html",
-      "keywords": "home overview nuclide research zoe ablation gem autonomy binary proof offline 32 routes github 1008 repositories tools",
+      "keywords": "home overview nuclide research zoe ablation gem autonomy binary proof offline 33 routes github 1009 repositories tools downloads",
       "section": "Home"
     },
     {
@@ -214,10 +214,10 @@
     {
       "wing": "left",
       "title": "Unified Architecture Hub",
-      "sub": "Three public front doors, 32-page route inventory, five-embodiment simulator, read-only hardware specification index, static delivery map, and launch checklist.",
+      "sub": "Three public front doors, 33-page route inventory, five-embodiment simulator, read-only hardware specification index, static delivery map, and launch checklist.",
       "badge": "ARCHITECTURE \u00b7 5 EMBODIMENTS",
       "href": "unified-architecture/index.html",
-      "keywords": "unified architecture hub front doors 32 routes 21 legacy consolidation embodiments hardware mz-01 aza read-only browser preview checklist",
+      "keywords": "unified architecture hub front doors 33 routes 21 legacy consolidation embodiments hardware mz-01 aza read-only browser preview checklist",
       "section": "Autonomy Lab"
     },
     {
@@ -384,11 +384,11 @@
     },
     {
       "wing": "right",
-      "title": "All 1,008 Repositories and Tools",
-      "sub": "Search and filter all 1,008 Nuclide repositories, browser studios, standalone systems, monorepo components, technical papers, CLI utilities, GEM 3.0 modules, Ablation analyzers, and verification suites offline (36 items per page).",
-      "badge": "1,008 ITEMS",
+      "title": "All 1,009 Repositories and Tools",
+      "sub": "Search and filter all 1,009 Nuclide repositories, browser studios, standalone systems, monorepo components, technical papers, CLI utilities, GEM 3.0 modules, Ablation analyzers, and verification suites offline (36 items per page).",
+      "badge": "1,009 ITEMS",
       "href": "labs/index.html#complete-arsenal",
-      "keywords": "all 1008 repositories and tools 30 public github repos interactive studios standalone systems monorepo components monographs cli gem 3.0 modules ablation analyzers verification suites",
+      "keywords": "all 1009 repositories and tools 30 public github repos interactive studios standalone systems monorepo components monographs cli gem 3.0 modules ablation analyzers verification suites",
       "section": "Engineering Labs"
     },
     {
@@ -561,6 +561,33 @@
       "href": "collected-poems/index.html",
       "keywords": "collected poems books i xv 1017 poems 93904 words 9242 types amaranthine copper wire sarajevo savio bice hamada ziba",
       "section": "Creative Atelier"
+    },
+    {
+      "wing": "left",
+      "title": "Downloads: Offline Apps, Books, Papers & Source Archives",
+      "sub": "One-click downloads for standalone offline HTML tools, Collected Poems (Books I-XV, 1,017 poems), 12 technical papers with BibTeX citations, all 30 public GitHub source tarballs, 9 slide decks, and SHA-384 site checksums.",
+      "badge": "DOWNLOADS",
+      "href": "downloads/index.html",
+      "keywords": "downloads offline html apps word uniqueness safeconvert collected poems 1017 poems 12 papers bibtex 30 github tar.gz archives checksums",
+      "section": "Downloads"
+    },
+    {
+      "wing": "right",
+      "title": "Download Collected Poems (Books I-XV, 1,017 Poems)",
+      "sub": "Download all 15 notebooks together as a single-file offline HTML reader, Markdown, plain text, or JSON, or save any individual notebook separately.",
+      "badge": "BOOKS I-XV",
+      "href": "downloads/index.html#books-downloads",
+      "keywords": "download collected poems books i xv 1017 poems offline html markdown plain text json sarajevo",
+      "section": "Downloads"
+    },
+    {
+      "wing": "left",
+      "title": "Download All 30 Public GitHub Repositories (.tar.gz & Clone Script)",
+      "sub": "Search and filter all 30 public Nuclide Research GitHub repositories to download main.tar.gz source archives or clone-all-30-repos.sh.",
+      "badge": "30 REPOS",
+      "href": "downloads/index.html#repos-downloads",
+      "keywords": "download 30 public github repositories tar.gz git clone script ablation zoe safeconvert fieldglass kevlar",
+      "section": "Downloads"
     }
   ]
 }

@@ -114,6 +114,7 @@ body.am1-body.ns-split-ready {
   align-items: center;
   justify-content: space-between;
   gap: 14px 20px;
+  margin-top: 20px;
   padding: 18px 22px;
   border-radius: 12px;
   border: 1px solid var(--zs-rule-strong);

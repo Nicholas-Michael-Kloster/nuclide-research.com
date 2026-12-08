@@ -271,7 +271,7 @@ body[data-theme="vellum"] .ru-plaque-icon-wrap {
    ========================================================================== */
 .zs-licensing-band {
   width: min(1172px, calc(100% - 48px));
-  margin: 24px auto 0;
+  margin: 28px auto 36px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -488,28 +488,32 @@ body[data-theme="vellum"] .ru-plaque-icon-wrap {
 }
 
 .zs-btn-primary {
-  background: #ECE8DC;
-  border-color: #ECE8DC;
-  color: #090B0E;
-  font-weight: 620;
+  background: #F4F1E8;
+  border-color: #F4F1E8;
+  color: #09090B;
+  font-weight: 640;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .zs-btn-primary:hover {
-  background: #FAF8F2;
-  border-color: #FAF8F2;
-  color: #090B0E;
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #09090B;
+  box-shadow: 0 6px 16px -4px rgba(244, 241, 232, 0.24);
 }
 
 body[data-theme="vellum"] .zs-btn-primary {
   background: #0D1014;
   border-color: #0D1014;
   color: #FAF8F2;
+  box-shadow: 0 2px 6px rgba(13, 16, 20, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 body[data-theme="vellum"] .zs-btn-primary:hover {
   background: #181F28;
   border-color: #181F28;
   color: #FAF8F2;
+  box-shadow: 0 6px 16px -4px rgba(13, 16, 20, 0.26);
 }
 
 .zs-btn-ghost {
