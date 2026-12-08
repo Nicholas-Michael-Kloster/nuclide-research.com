@@ -152,10 +152,10 @@ a {
   background: rgba(255, 255, 255, 0.45);
 }
 
-/* Monumental Arrival Hero */
+/* Monumental Arrival Hero (Billboard Above-the-Fold Composition) */
 .hero {
-  padding-top: clamp(5.5rem, 11vw, 9.5rem);
-  padding-bottom: clamp(4.5rem, 9vw, 8rem);
+  padding-top: clamp(4.25rem, 8vw, 7rem);
+  padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
 }
 
 .hero-inner {
@@ -303,7 +303,7 @@ a {
   border-top: 0;
 }
 
-/* Subtle Architectural Pulse (Respects Reduced Motion) */
+/* Subtle Architectural Micro-Motion (Zero JS, Respects Reduced Motion) */
 @keyframes pulseSoft {
   0%, 100% {
     opacity: 0.45;
@@ -313,14 +313,35 @@ a {
   }
 }
 
+@keyframes flowTrace {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .svg-pulse {
   animation: pulseSoft 4.2s ease-in-out infinite;
 }
 
+.svg-flow {
+  stroke-dasharray: 12 168;
+  animation: flowTrace 7.5s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .svg-pulse {
+  .svg-pulse,
+  .svg-flow {
     animation: none;
+  }
+  .svg-pulse {
     opacity: 0.8;
+  }
+  .svg-flow {
+    stroke-dasharray: none;
+    opacity: 0.45;
   }
   .stage-frame--interactive,
   .nav-link,
