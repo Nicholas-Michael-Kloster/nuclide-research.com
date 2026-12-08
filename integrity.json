@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-08T15:12:55Z",
+  "generated_at": "2026-12-08T15:13:46Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 13,
-  "merkle_root_sha384": "ae256983661cb789895e54cedc7375b56ffd6b656efb4fc6bb465e8c8250f9bda70666d687c612d3cb183170b6f37c63",
+  "file_count": 18,
+  "merkle_root_sha384": "36588c8ddd30912cf39c136598c897e747d95e6b1649643c70ae68b5d44eb150c235c6ba65c88f60b8e9e90d24a463fc",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
