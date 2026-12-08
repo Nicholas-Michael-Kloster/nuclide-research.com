@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless Chromium QA verifier for the 4-page Nuclide Research dark luxury showcase."""
+"""Headless Chromium QA verifier for the 4-page 100% ABL∀TION commercial sales website."""
 
 from __future__ import annotations
 
@@ -14,10 +14,10 @@ import threading
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ROUTES = [
-    ("home", "/"),
-    ("zoe", "/zoe/"),
-    ("ablation", "/ablation/"),
-    ("gem-os", "/gem-os/"),
+    ("overview", "/"),
+    ("capabilities", "/capabilities/"),
+    ("pricing", "/pricing/"),
+    ("download", "/download/"),
 ]
 VIEWPORTS = [
     ("desktop", 1440, 900),
@@ -45,7 +45,7 @@ def main() -> int:
         print(f"Playwright unavailable: {exc}", file=sys.stderr)
         return 2
 
-    out_dir = Path("/home/cowboy/.gemini/antigravity-cli/brain/e3085dc5-307c-49b7-8fa4-41352b117ad7/scratch/qa_shots")
+    out_dir = Path("/home/cowboy/.gemini/antigravity-cli/brain/e3085dc5-307c-49b7-8fa4-41352b117ad7/scratch/qa_shots_ablation")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     httpd, port = start_server(REPO_ROOT)
@@ -68,6 +68,20 @@ def main() -> int:
                     page.on("pageerror", lambda e: console_errors.append(str(e)))
                     page.goto(url, wait_until="networkidle")
 
+                    # Exercise interactive checkout builder on pricing desktop
+                    checkout_verified = True
+                    if slug == "pricing" and vp_name == "desktop":
+                        page.click('[data-tier="pro"]')
+                        pro_total = page.locator("#sum-total").inner_text().strip()
+                        page.click('[data-tier="team"]')
+                        page.click('#seat-inc')
+                        page.click('#seat-inc')
+                        team_total = page.locator("#sum-total").inner_text().strip()
+                        # 5 seats * $1950 * 0.90 (10% volume) = $8,775
+                        checkout_verified = (pro_total == "$790" and team_total == "$8,775")
+                        # Reset to default 3 seats for clean screenshot
+                        page.goto(url, wait_until="networkidle")
+
                     metrics = page.evaluate("""() => {
                         const htmlStyle = getComputedStyle(document.documentElement);
                         const bodyStyle = getComputedStyle(document.body);
@@ -80,20 +94,8 @@ def main() -> int:
                         }).length;
 
                         const navLinks = [...document.querySelectorAll('nav a')].map(a => a.innerText.trim());
-                        const clone = document.body.cloneNode(true);
-                        clone.querySelectorAll('nav, svg, script, style, .skip-link').forEach(n => n.remove());
-                        const visibleWords = (clone.innerText || '')
-                            .match(/[A-Za-z0-9\\u2200]+(?:[-'][A-Za-z0-9\\u2200]+)*/g) || [];
-
                         const allVisibleText = document.body.innerText || '';
-                        const textNodes = [...document.querySelectorAll('h1, h2, p, .stage-cta')];
-                        const totalPageArea = window.innerWidth * Math.max(document.documentElement.scrollHeight, window.innerHeight);
-                        let textBoxArea = 0;
-                        for (const el of textNodes) {
-                            const r = el.getBoundingClientRect();
-                            textBoxArea += Math.max(0, r.width * r.height);
-                        }
-                        const visualAndNegativePct = Number(((1 - (textBoxArea / totalPageArea)) * 100).toFixed(1));
+                        const targetTopLinks = document.querySelectorAll('a[target="_top"]').length;
 
                         return {
                             htmlBg: htmlStyle.backgroundColor,
@@ -104,12 +106,9 @@ def main() -> int:
                             scrollHeight: document.documentElement.scrollHeight,
                             nestedScrollables,
                             navLinks,
-                            bodyWordCount: visibleWords.length,
-                            visualAndNegativePct,
-                            has1009: /1,009|1009/.test(allVisibleText),
-                            hasBrowserTools: /Browser Tools/i.test(allVisibleText),
+                            targetTopLinks,
+                            hasEmDash: /\\u2014/.test(allVisibleText),
                             hasNuClide: /NuClide/.test(allVisibleText),
-                            hasGemsOs: /GEMS OS/i.test(allVisibleText),
                             hasThemeToggle: !!document.querySelector('[data-theme-toggle], #themeToggle')
                         };
                     }""")
@@ -121,10 +120,10 @@ def main() -> int:
                         "canvas_070709": metrics["htmlBg"] == "rgb(7, 7, 9)" and metrics["bodyBg"] == "rgb(7, 7, 9)",
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
-                        "exact_4_nav": metrics["navLinks"] == ["Nuclide Research", "Zoe", "ABL\u2200TION", "GEM OS"],
-                        "words_le_100": metrics["bodyWordCount"] <= 100,
-                        "visual_ge_70": metrics["visualAndNegativePct"] >= 70.0,
-                        "clean_text": not (metrics["has1009"] or metrics["hasBrowserTools"] or metrics["hasNuClide"] or metrics["hasGemsOs"] or metrics["hasThemeToggle"]),
+                        "exact_4_nav": metrics["navLinks"] == ["Overview", "Capabilities", "Pricing", "Download"],
+                        "no_target_top": metrics["targetTopLinks"] == 0,
+                        "clean_text": not (metrics["hasEmDash"] or metrics["hasNuClide"] or metrics["hasThemeToggle"]),
+                        "checkout_verified": checkout_verified,
                         "no_page_errors": len(console_errors) == 0,
                     }
                     ok = all(checks.values())

@@ -9,13 +9,13 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const GWS_PORTALS = "/home/cowboy/teamwork_projects/google_sites_workspace/nuclide_google_sites_portals";
 
 const EXPECTED_HTML_PAGES = [
-  "ablation/index.html",
-  "gem-os/index.html",
+  "capabilities/index.html",
+  "download/index.html",
   "index.html",
-  "zoe/index.html"
+  "pricing/index.html"
 ];
 
-const EXPECTED_NAV = ["Nuclide Research", "Zoe", "ABL\u2200TION", "GEM OS"];
+const EXPECTED_NAV = ["Overview", "Capabilities", "Pricing", "Download"];
 
 const REQUIRED_CONSTITUTIONAL =
   "advisory_only=True; clinical_action_authorized=False; cure_claim=False; " +
@@ -50,19 +50,21 @@ function countWords(text) {
   return matches ? matches.length : 0;
 }
 
-test("Strict 4-page scope: ONLY Nuclide Research, Zoe, ABL∀TION, and GEM OS HTML pages exist", () => {
+test("Strict 4-page 100% ABL∀TION commercial scope: ONLY Overview, Capabilities, Pricing, and Download exist", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
     .sort();
   assert.deepEqual(htmlFiles, EXPECTED_HTML_PAGES);
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "CNAME")), false, "GitHub Pages CNAME must be removed");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, ".nojekyll")), false, "GitHub Pages .nojekyll must be removed");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "labs")), false, "labs/ (1,009 repos & Browser Tools) must be deleted");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "gem1986")), false, "legacy gem1986/ must be deleted");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "CNAME")), false, "GitHub Pages CNAME must not exist");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, ".nojekyll")), false, "GitHub Pages .nojekyll must not exist");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "zoe")), false, "legacy zoe/ page must be removed");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "gem-os")), false, "legacy gem-os/ page must be removed");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "ablation")), false, "legacy ablation/ duplicate page must be removed");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "labs")), false, "labs/ must be deleted");
 });
 
-test("Global purge: zero 1,009 repos, Browser Tools, NuClide, GEMS OS, light mode, toggles, or em dashes", () => {
+test("Global hygiene: zero NuClide, GEMS OS, 1,009 repos, Browser Tools, light mode, toggles, target=_top, or em dashes", () => {
   const forbidden = [
     ["1,009 / 1009", /1,009|1009/],
     ["Browser Tools", /Browser Tools/i],
@@ -71,6 +73,7 @@ test("Global purge: zero 1,009 repos, Browser Tools, NuClide, GEMS OS, light mod
     ["prefers-color-scheme", /prefers-color-scheme/i],
     ["theme toggle / dual theme", /themeToggle|data-theme-toggle|data-theme\b|vellum/i],
     ["localStorage", /\blocalStorage\b/],
+    ["target=_top sandbox bug", /target=["']_top["']/i],
     ["em dash", /\u2014|&mdash;|&#8212;|&#x2014;/i]
   ];
 
@@ -86,7 +89,7 @@ test("Global purge: zero 1,009 repos, Browser Tools, NuClide, GEMS OS, light mod
   }
 });
 
-test("All 4 pages satisfy 4-item nav, dark-only canvas #070709, word ceilings, and constitutional metadata", () => {
+test("All 4 commercial pages satisfy dark canvas, 4-item nav, grounded facts, pricing/download anchors, and constitutional metadata", () => {
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.ok(htmlStr.includes('name="color-scheme" content="dark"'), `${rel} missing dark-only color-scheme`);
@@ -98,50 +101,53 @@ test("All 4 pages satisfy 4-item nav, dark-only canvas #070709, word ceilings, a
     const navLabels = [...navMatch[1].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((m) =>
       m[1].replace(/<[^>]+>/g, "").trim()
     );
-    assert.deepEqual(navLabels, EXPECTED_NAV, `${rel} global nav must contain ONLY the 4 items`);
+    assert.deepEqual(navLabels, EXPECTED_NAV, `${rel} global nav must contain ONLY the 4 commercial items`);
 
     const bodyMatch = htmlStr.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
     assert.ok(bodyMatch, `${rel} missing <body>`);
     const bodyWords = countWords(stripTags(bodyMatch[1]));
-    assert.ok(bodyWords <= 100, `${rel} body word count ${bodyWords} exceeds 100 max`);
-    assert.ok(bodyWords <= 90, `${rel} body word count ${bodyWords} exceeds 90 target`);
+    assert.ok(bodyWords >= 120 && bodyWords <= 750, `${rel} body word count ${bodyWords} outside [120, 750]`);
+    assert.ok(htmlStr.includes("<svg "), `${rel} missing bespoke inline SVG`);
+  }
 
-    const h1Match = htmlStr.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-    assert.ok(h1Match, `${rel} missing <h1>`);
-    const h1Words = countWords(h1Match[1].replace(/<[^>]+>/g, ""));
-    assert.ok(h1Words >= 3 && h1Words <= 7, `${rel} hero headline has ${h1Words} words (expected 3-7)`);
+  // Verify grounded proof on Overview
+  const overview = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  for (const cve of ["CVE-2026-76420", "CVE-2026-76412", "CVE-2026-76413", "CVE-2026-76447"]) {
+    assert.ok(overview.includes(cve), `Overview missing verified Cisco advisory ${cve}`);
+  }
 
-    const subMatch = htmlStr.match(/<p\s+class="hero-sub">([\s\S]*?)<\/p>/i);
-    assert.ok(subMatch, `${rel} missing .hero-sub`);
-    const subWords = countWords(subMatch[1].replace(/<[^>]+>/g, ""));
-    assert.ok(subWords <= 18, `${rel} hero subheadline has ${subWords} words (max 18)`);
+  // Verify approved Precision Value Wedge prices & checkout builder on Pricing
+  const pricing = fs.readFileSync(path.join(REPO_ROOT, "pricing/index.html"), "utf8");
+  for (const token of ["$790", "$1,950", "$14.5k", "Perpetual Fallback", "ablation-checkout", "ablation@nuclide-research.com"]) {
+    assert.ok(pricing.includes(token), `Pricing missing required commercial element: ${token}`);
+  }
 
-    const stages = [...htmlStr.matchAll(/<section\s+class="stage-section[^"]*"[\s\S]*?<\/section>/gi)];
-    assert.ok(stages.length >= 1 && stages.length <= 3, `${rel} has ${stages.length} visual stages (max 3)`);
-
-    for (const [idx, stageMatch] of stages.entries()) {
-      const st = stageMatch[0];
-      assert.ok(st.includes("<svg "), `${rel} stage ${idx + 1} missing centerpiece SVG`);
-      const tMatch = st.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
-      assert.ok(tMatch, `${rel} stage ${idx + 1} missing title`);
-      const tWords = countWords(tMatch[1].replace(/<[^>]+>/g, ""));
-      assert.ok(tWords >= 1 && tWords <= 4, `${rel} stage ${idx + 1} title has ${tWords} words (max 4)`);
-      const cMatch = st.match(/<p\s+class="stage-caption">([\s\S]*?)<\/p>/i);
-      assert.ok(cMatch, `${rel} stage ${idx + 1} missing caption`);
-      const cWords = countWords(cMatch[1].replace(/<[^>]+>/g, ""));
-      assert.ok(cWords <= 18, `${rel} stage ${idx + 1} caption has ${cWords} words (max 18)`);
-    }
+  // Verify live v2.95.0 release downloads on Download
+  const download = fs.readFileSync(path.join(REPO_ROOT, "download/index.html"), "utf8");
+  for (const asset of [
+    "GEM-Linux.zip",
+    "GEM-Windows-Native.zip",
+    "GEM-macOS.zip",
+    "forall.py",
+    "ablation_tool-2.95.0-py3-none-any.whl",
+    "ablation-2.95.0.tar.gz",
+    "SHA256SUMS.txt"
+  ]) {
+    assert.ok(download.includes(asset), `Download page missing verified v2.95.0 asset: ${asset}`);
   }
 });
 
-test("Google Sites single-file embeds exist, have zero external dependencies, and match the 4 pages", () => {
+test("Google Sites single-file embeds exist, have zero external dependencies, and use target=_blank safely", () => {
   if (!fs.existsSync(GWS_PORTALS)) return;
-  for (const slug of ["home", "zoe", "ablation", "gem-os"]) {
-    const fp = path.join(GWS_PORTALS, "pages", `${slug}.html`);
-    assert.ok(fs.existsSync(fp), `Missing Google Sites embed pages/${slug}.html`);
-    const raw = fs.readFileSync(fp, "utf8");
-    assert.ok(raw.includes("<style>"), `pages/${slug}.html must inline <style> for Google Sites`);
-    assert.equal(/<(?:script|link)\b[^>]*(?:src|href)\s*=\s*["']https?:\/\//i.test(raw), false, `pages/${slug}.html has external link/script`);
-    assert.ok(raw.includes("background: #070709;"), `pages/${slug}.html missing #070709 canvas`);
+  for (const slug of ["overview", "capabilities", "pricing", "download"]) {
+    for (const subdir of ["pages", "google-sites-fullpage"]) {
+      const fp = path.join(GWS_PORTALS, subdir, `${slug}.html`);
+      assert.ok(fs.existsSync(fp), `Missing Google Sites embed ${subdir}/${slug}.html`);
+      const raw = fs.readFileSync(fp, "utf8");
+      assert.ok(raw.includes("<style>"), `${subdir}/${slug}.html must inline <style>`);
+      assert.equal(/<(?:script|link)\b(?![^>]*rel=["']canonical["'])[^>]*(?:src|href)\s*=\s*["']https?:\/\//i.test(raw), false, `${subdir}/${slug}.html has external link/script`);
+      assert.equal(/target=["']_top["']/i.test(raw), false, `${subdir}/${slug}.html must never use target=_top`);
+      assert.ok(raw.includes("background: #070709;"), `${subdir}/${slug}.html missing #070709 canvas`);
+    }
   }
 });

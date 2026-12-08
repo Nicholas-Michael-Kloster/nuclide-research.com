@@ -1,23 +1,20 @@
-# Nuclide Research (`nuclide-research.com`)
+# ABL∀TION Commercial Site Source (`nuclide-research.com`)
 
-`nuclide-research.com` is an ultra-minimalist, single-theme dark luxury (`#070709`) **Google Sites** flagship product showcase.
+Canonical zero-CDN dark luxury HTML/CSS/JS source repository for the **ABL∀TION** commercial sales website hosted live on **Google Sites** at `https://www.nuclide-research.com/` (GitHub Pages is disabled).
 
-Nothing is hosted on GitHub Pages (`CNAME`, `.nojekyll`, and GitHub Pages serving have been retired). Source templates and self-contained Google Sites bundles are maintained locally and synchronized to Google Drive (`Google-Sites-Portals/nuclide-research/latest/`) for native Google Sites assembly and custom domain serving.
+## Pages
+- `index.html` (`Overview`): Product positioning, Cisco PSIRT adoption, 4 published Cisco CVEs, GUIAI schematic, competitor benchmark
+- `capabilities/index.html` (`Capabilities`): 37+ CPUs, automotive ECUs, VMs, Z3 taint solver, 29/29 NIST SP 800-218 SSDF / CISA / MIL-HDBK-115C standards
+- `pricing/index.html` (`Pricing`): Dual-licensed Precision Value Wedge (`$0` Community GPLv3, `$790/yr` Pro, `$1,950/seat/yr` Team with Perpetual Fallback, `$14,500+/yr` Enterprise) + interactive seat/PO/checkout calculator (`assets/checkout.js`)
+- `download/index.html` (`Download`): Direct SHA-256 verified `v2.95.0` release downloads (`GEM-Linux.zip`, `GEM-Windows-Native.zip`, `GEM-macOS.zip`, `forall.py`, wheel, `SHA256SUMS.txt`)
 
-## Strict 4-Page Showcase Scope
-1. **Nuclide Research** (`/`)
-2. **Zoe** (`/zoe/`)
-3. **ABL∀TION** (`/ablation/`)
-4. **GEM OS** (`/gem-os/`)
-
-## Verification Commands
+## Verification & Integrity
 ```bash
 python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/build_nuclide_google_sites_bundle.py
-python3 /media/cowboy/research/nuclide-research.com/reseal.py
-cd /media/cowboy/research/nuclide-research.com && sha256sum -c SHA256SUMS.site
-node --test /media/cowboy/research/nuclide-research.com/tests/luxury-showcase-audit.test.mjs /media/cowboy/research/nuclide-research.com/tests/secret-sauce-ip-lock.test.mjs
-python3 /media/cowboy/research/nuclide-research.com/tests/playwright_audit.py
+python3 reseal.py
+sha256sum -c SHA256SUMS.site
+node --test tests/secret-sauce-ip-lock.test.mjs tests/luxury-showcase-audit.test.mjs
+python3 tests/playwright_audit.py
 ```
 
-## Constitutional Guardrails
-Non-clinical computational research showcase only: `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`.
+Procurement & commercial licensing contact: `ablation@nuclide-research.com`
