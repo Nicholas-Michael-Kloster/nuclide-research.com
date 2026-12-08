@@ -5,707 +5,257 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="robots" content="index, follow">
   <meta name="application-name" content="Nuclide Research">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#09090B">
-  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070709">
   <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False">
-  <title>Who is Zoe | Creative Intelligence | Nuclide Research</title>
-  <meta name="description" content="Zoe Creative Intelligence runs five offline multi-turn research threads, an Answer, Ask, or Abstain strictness gate, five capability lenses, GEM Spatial IR previews, and constitutional refusal boundaries.">
+  <title>Zoe | Nuclide Research</title>
+  <meta name="description" content="Zoe is a Creative Intelligence system for token-free collaborative intelligence, movement autonomy, and offline verification.">
   <link rel="canonical" href="https://nuclide-research.com/zoe/">
-  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Nuclide Research">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Who is Zoe | Creative Intelligence | Nuclide Research">
-  <meta property="og:description" content="Test Zoe Creative Intelligence offline across five multi-turn research threads, the Answer, Ask, or Abstain decision gate, GEM Spatial IR, and non-clinical constitutional boundaries.">
-  <meta property="og:url" content="https://nuclide-research.com/zoe/">
-  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1116">
-  <meta property="og:image:height" content="2000">
-  <meta property="og:image:alt" content="Who is Zoe offline conversation room at Nuclide Research">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@nuclideresearch">
-  <meta name="twitter:url" content="https://nuclide-research.com/zoe/">
-  <meta name="twitter:title" content="Who is Zoe | Creative Intelligence | Nuclide Research">
-  <meta name="twitter:description" content="Test Zoe Creative Intelligence offline across five multi-turn research threads, the Answer, Ask, or Abstain decision gate, GEM Spatial IR, and non-clinical constitutional boundaries.">
-  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
-  <meta name="twitter:image:alt" content="Who is Zoe offline conversation room at Nuclide Research">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="../styles.css?v=zoe64">
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe64">
-  <link rel="stylesheet" href="../split-system.css?v=zoe64">
-  <link rel="stylesheet" href="./zoe-room.css?v=zoe64">
+  <link rel="stylesheet" href="../luxury.css">
 </head>
-<body class="zs-page-body zr-body" data-theme="nocturnal" data-aura="aqua">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="nav-brand" href="../"><span class="nav-brand-dot" aria-hidden="true"></span>Nuclide Research</a>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="./" aria-current="page">Zoe</a></li>
+          <li><a class="nav-link" href="../ablation/">ABL∀TION</a></li>
+          <li><a class="nav-link" href="../gem-os/">GEM OS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
   <main id="main-content" tabindex="-1">
-    <!-- Offline Browser Demo Open Book Spread Hero -->
-    <section class="zr-hero" aria-labelledby="zoeRoomTitle">
-      <div class="zs-shell">
-        <div class="zr-hero-card zr-folio-spread">
-          <div class="zr-folio-page zr-hero-copy">
-            <div class="zr-badge-row">
-              <img class="zr-emblem" src="../assets/zoe-gem.svg" width="22" height="22" alt="Nuclide Research GEM Emblem">
-              <span class="zs-kicker">LOCAL AI ASSISTANT &middot; DESKTOP &amp; ANDROID</span>
-            </div>
-            <h1 id="zoeRoomTitle">Zoe</h1>
-            <p class="zr-subtitle">Local AI assistant for research, writing, and technical work.</p>
-            <p class="zr-lead">
-              Download Zoe for Linux, Windows, macOS, or Android below, or test Zoe right in your browser. Zoe runs locally on your own hardware, separates facts from guesses, and says when evidence is missing instead of making things up.
-            </p>
-            <div class="zr-hero-actions" role="group" aria-label="Download Zoe packages">
-              <a class="zs-btn zs-btn-primary" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/download/v0.9.6-beta/zoe-desktop-v0.9.6-linux.tar.gz" rel="noopener noreferrer">Download Linux (.tar.gz)</a>
-              <a class="zs-btn zs-btn-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/download/v0.9.6-beta/zoe-desktop-v0.9.6-windows-x64.zip" rel="noopener noreferrer">Windows (.zip)</a>
-              <a class="zs-btn zs-btn-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/download/v0.9.6-beta/zoe-desktop-v0.9.6-macos.zip" rel="noopener noreferrer">macOS (.zip)</a>
-              <a class="zs-btn zs-btn-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/download/v0.9.6-beta/zoe-beta-v0.9.6-android.apk" rel="noopener noreferrer">Android (.apk)</a>
-            </div>
-            <nav class="zr-hero-wayfinding" aria-label="Zoe downloads and workspace links">
-              <a class="zr-wayfinding-link" href="#zoeWorkspace">Try Browser Demo Below &darr;</a>
-              <a class="zr-wayfinding-link" href="../downloads/index.html#dl-zoe-desktop">All Packages &amp; SHA-256</a>
-              <a class="zr-wayfinding-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe" rel="noopener noreferrer">GitHub Repository &nearr;</a>
-            </nav>
-          </div>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="shell">
+        <div class="hero-inner">
+          <h1 class="hero-title" id="hero-heading">Zoe. Token-free collaborative intelligence.</h1>
+          <p class="hero-sub">Zoe is a Creative Intelligence system for token-free collaboration, movement autonomy, and offline verification.</p>
+        </div>
+      </div>
+    </section>
 
-          <div class="zr-folio-spine" aria-hidden="true">
-            <span class="zr-spine-label">ZOE FOLIO</span>
-          </div>
+    <section class="stage-section stage-section--hero-visual" id="zoe-stage-1-interface" aria-labelledby="zoe-stage-1-interface-title">
+      <div class="shell">
+        <div class="stage-frame">
+          <svg class="stage-svg" viewBox="0 0 1120 600" role="img" aria-label="Zoe live collaborative interface in motion" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="zs1Glow" cx="56%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#D8E4F2" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zs1Wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8A8A94" stop-opacity="0.22"/>
+      <stop offset="52%" stop-color="#F5F5F7" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#D8E4F2" stop-opacity="0.55"/>
+    </linearGradient>
+    <pattern id="zs1Grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="600" fill="#0A0A0E"/>
+  <rect width="1120" height="600" fill="url(#zs1Grid)"/>
+  <rect width="1120" height="600" fill="url(#zs1Glow)"/>
 
-          <div class="zr-folio-page zr-hero-plate-wrap">
-            <figure class="zr-hero-fig">
-              <img src="../assets/zoe-official-portrait.jpg" width="680" height="820" alt="Zoe, Creative Intelligence">
-              <figcaption>
-                <span class="zr-fig-title">Zoe &middot; Creative Intelligence</span>
-                <span class="zr-fig-meta">Advisory-only research workspace &middot; Zero external actions</span>
-              </figcaption>
-            </figure>
+  <!-- Live Workspace Frame -->
+  <rect x="52" y="48" width="1016" height="504" rx="16" fill="#0E0E13" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <line x1="53" y1="48.5" x2="1067" y2="48.5" stroke="rgba(255,255,255,0.24)" stroke-width="1"/>
+  <line x1="52" y1="104" x2="1068" y2="104" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+
+  <!-- Top Chrome -->
+  <circle cx="84" cy="76" r="4" fill="#F5F5F7" class="svg-pulse"/>
+  <text x="102" y="80" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">ZOE · LIVE INTERFACE</text>
+  <text x="560" y="80" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">COLLABORATE   ·   MOVE   ·   VERIFY</text>
+  <rect x="912" y="63" width="128" height="26" rx="13" fill="#070709" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+  <text x="976" y="80" text-anchor="middle" fill="#D8E4F2" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">LOCAL ONLY</text>
+
+  <!-- Left Rail: Active Tracks -->
+  <line x1="252" y1="104" x2="252" y2="552" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <g font-family="ui-monospace, monospace">
+    <text x="80" y="144" fill="#8A8A94" font-size="10" letter-spacing="1.8">ACTIVE TRACKS</text>
+    <rect x="80" y="164" width="144" height="54" rx="8" fill="#14141C" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <circle cx="98" cy="191" r="3" fill="#F5F5F7"/>
+    <text x="112" y="195" fill="#F5F5F7" font-size="10.5" letter-spacing="1.2">HUMAN INTENT</text>
+
+    <rect x="80" y="234" width="144" height="54" rx="8" fill="#0B0B10" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <circle cx="98" cy="261" r="3" fill="#8A8A94"/>
+    <text x="112" y="265" fill="#C8C8D0" font-size="10.5" letter-spacing="1.2">ZOE RESPONSE</text>
+
+    <rect x="80" y="304" width="144" height="54" rx="8" fill="#0B0B10" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <circle cx="98" cy="331" r="3" fill="#8A8A94"/>
+    <text x="112" y="335" fill="#C8C8D0" font-size="10.5" letter-spacing="1.2">MOTION ARC</text>
+
+    <rect x="80" y="446" width="144" height="72" rx="8" fill="#070709" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <text x="98" y="474" fill="#8A8A94" font-size="9.5" letter-spacing="1.4">TOKEN LOOP</text>
+    <text x="98" y="500" fill="#F5F5F7" font-size="15" font-weight="500">0 TOKENS</text>
+  </g>
+
+  <!-- Right Telemetry Column -->
+  <line x1="860" y1="104" x2="860" y2="552" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <g font-family="ui-monospace, monospace">
+    <text x="886" y="144" fill="#8A8A94" font-size="10" letter-spacing="1.8">VERIFICATION</text>
+    <circle cx="964" cy="252" r="56" fill="#070709" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    <circle cx="964" cy="252" r="38" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.3" stroke-dasharray="180 60"/>
+    <path d="M 950 252 L 960 262 L 980 242" fill="none" stroke="#F5F5F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="964" y="338" text-anchor="middle" fill="#F5F5F7" font-size="10.5" letter-spacing="1.6">STATE VERIFIED</text>
+    <text x="964" y="360" text-anchor="middle" fill="#8A8A94" font-size="9.5" letter-spacing="1.4">OFFLINE CHECK</text>
+
+    <rect x="886" y="446" width="156" height="72" rx="8" fill="#070709" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <text x="904" y="474" fill="#8A8A94" font-size="9.5" letter-spacing="1.4">SYNC MODE</text>
+    <text x="904" y="500" fill="#F5F5F7" font-size="14" font-weight="500">CONTINUOUS</text>
+  </g>
+
+  <!-- Central Motion & Alignment Canvas -->
+  <line x1="292" y1="328" x2="820" y2="328" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="3 6"/>
+  <path d="M 292 404 C 378 446, 442 204, 554 270 C 652 328, 728 312, 820 328" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"/>
+  <path d="M 292 252 C 384 210, 448 410, 554 352 C 654 298, 730 342, 820 328" fill="none" stroke="url(#zs1Wave)" stroke-width="2.4"/>
+
+  <circle cx="292" cy="252" r="4.5" fill="#F5F5F7"/>
+  <circle cx="554" cy="352" r="5" fill="#0E0E13" stroke="#F5F5F7" stroke-width="1.6"/>
+  <circle cx="820" cy="328" r="7" fill="#0E0E13" stroke="#F5F5F7" stroke-width="1.8" class="svg-pulse"/>
+  <circle cx="820" cy="328" r="2.5" fill="#F5F5F7"/>
+  <text x="556" y="504" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">PHASE-LOCKED COLLABORATIVE TRAJECTORY</text>
+</svg>
+        </div>
+        <div class="stage-meta">
+          <div class="stage-copy">
+            <h2 class="stage-title" id="zoe-stage-1-interface-title">Live Collaborative Interface</h2>
+            <p class="stage-caption">Continuous state alignment guides shared creative work and movement without cloud token loops.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Conversational Research Workspace -->
-    <section class="zs-section zs-section-alt zr-workspace-sec" id="zoeWorkspace" aria-labelledby="workspaceHeading">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio zr-workspace-head">
-          <span class="zs-kicker">Example Sessions &middot; Multi-Turn Research Showcase</span>
-          <h2 id="workspaceHeading">Conversational Research Workspace</h2>
-          <p class="zs-lead">
-            Test five multi-turn research threads, switch capability lenses, and add follow-up challenges. Toggle the evidence bar on the right rail or send your own offline prompt.
-          </p>
-        </header>
+    <section class="stage-section" id="zoe-stage-2-verification" aria-labelledby="zoe-stage-2-verification-title">
+      <div class="shell">
+        <div class="stage-frame">
+          <svg class="stage-svg" viewBox="0 0 1120 460" role="img" aria-label="Zoe continuous token-free state and offline verification diagram" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="zs2Grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="460" fill="#0A0A0E"/>
+  <rect width="1120" height="460" fill="url(#zs2Grid)"/>
 
-        <div class="zr-workspace">
-          <!-- Left Sidebar: Capability Lenses & Curated Research Threads -->
-          <aside class="zr-sidebar" aria-label="Research threads and capability lenses">
-            <div class="zr-side-block">
-              <h3 class="zr-side-heading">Capability Lenses</h3>
-              <div class="zr-cap-tabs" id="zoeCapabilityTabs" role="tablist" aria-label="Filter by Zoe capability lens"></div>
-              <div class="zr-cap-card" id="zoeCapabilityCard" aria-live="polite"></div>
-            </div>
+  <!-- Connecting Hairline Conduits -->
+  <g stroke="rgba(255,255,255,0.28)" stroke-width="1.3" fill="none">
+    <line x1="274" y1="208" x2="328" y2="208"/>
+    <line x1="532" y1="208" x2="586" y2="208"/>
+    <line x1="790" y1="208" x2="844" y2="208"/>
+    <path d="M 946 286 L 946 374 L 172 374 L 172 286" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 6"/>
+  </g>
 
-            <div class="zr-side-block">
-              <h3 class="zr-side-heading">Curated Multi-Turn Threads</h3>
-              <div class="zr-thread-list" id="zoeThreadList" role="tablist" aria-label="Select curated multi-turn research thread"></div>
-            </div>
-          </aside>
+  <!-- Node 1: Local Signal -->
+  <rect x="70" y="130" width="204" height="156" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <text x="94" y="164" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">01 · INPUT</text>
+  <path d="M 98 220 Q 124 186, 150 220 T 202 220 T 246 220" fill="none" stroke="#C8C8D0" stroke-width="1.6"/>
+  <text x="94" y="264" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="500">Local Signal</text>
 
-          <!-- Center Canvas: Transcript, Follow-Up Chips & Offline Composer -->
-          <div class="zr-canvas">
-            <div class="zr-canvas-top">
-              <div class="zr-canvas-title-wrap">
-                <span class="zs-kicker" id="zoeActiveThreadKicker">Thread 01 &middot; Hypothesis Critique</span>
-                <h3 id="zoeActiveThreadTitle">Hypothesis Critique &amp; Confounder Audit</h3>
-              </div>
-              <div class="zr-canvas-controls">
-                <span class="zr-mode-pill">Offline Deterministic</span>
-                <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeResetBtn">Reset Thread</button>
-              </div>
-            </div>
+  <!-- Node 2: Continuous State -->
+  <rect x="328" y="130" width="204" height="156" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <text x="352" y="164" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">02 · TOKEN-FREE</text>
+  <circle cx="430" cy="212" r="24" fill="none" stroke="#F5F5F7" stroke-width="1.4"/>
+  <circle cx="430" cy="212" r="10" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+  <text x="352" y="264" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="500">Continuous State</text>
 
-            <div class="zr-transcript" id="zoeTranscript" role="region" aria-label="Multi-turn research conversation transcript" aria-live="polite"></div>
+  <!-- Node 3: Offline Verifier -->
+  <rect x="586" y="130" width="204" height="156" rx="14" fill="#12121A" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+  <text x="610" y="164" fill="#D8E4F2" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">03 · AIR-GAPPED</text>
+  <polygon points="688,184 712,198 712,226 688,240 664,226 664,198" fill="#070709" stroke="#F5F5F7" stroke-width="1.4"/>
+  <path d="M 679 212 L 686 219 L 699 205" fill="none" stroke="#F5F5F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="610" y="264" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="500">Offline Verifier</text>
 
-            <div class="zr-followup-wrap">
-              <span class="zr-followup-label">Suggested follow-up challenges</span>
-              <div class="zr-followup-row" id="zoeFollowupRow" role="group" aria-label="Suggested follow-up prompts"></div>
-            </div>
+  <!-- Node 4: Autonomous Action -->
+  <rect x="844" y="130" width="204" height="156" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <text x="868" y="164" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">04 · OUTPUT</text>
+  <line x1="876" y1="224" x2="1008" y2="200" stroke="#F5F5F7" stroke-width="1.6"/>
+  <circle cx="1008" cy="200" r="4.5" fill="#F5F5F7" class="svg-pulse"/>
+  <text x="868" y="264" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="500">Verified Action</text>
 
-            <div class="zr-quick-wrap">
-              <span class="zr-followup-label">Quick-challenge architecture checks</span>
-              <div class="zr-quick-row" id="zoeQuickPromptRow" role="group" aria-label="Quick-challenge offline prompts">
-                <button type="button" class="zr-quick-chip" data-quick-prompt="Audit Dual-Model Consensus Bridge">Audit Dual-Model Consensus Bridge</button>
-                <button type="button" class="zr-quick-chip" data-quick-prompt="Check Single-File Embed CSP">Check Single-File Embed CSP</button>
-                <button type="button" class="zr-quick-chip" data-quick-prompt="Trace 9-Sister Council Route">Trace 9-Sister Council Route</button>
-              </div>
-            </div>
-
-            <form class="zr-composer" id="zoeChatForm" aria-label="Offline Zoe prompt composer">
-              <label class="sr-only" for="zoeChatInput">Ask Zoe a research, GEM, Ablation, or constitutional question</label>
-              <input
-                id="zoeChatInput"
-                class="zr-chat-input"
-                type="text"
-                maxlength="360"
-                autocomplete="off"
-                placeholder="Ask about negative controls, Answer/Ask/Abstain, GEM IR, Ablation Alt+M, open editions, or test a clinical refusal..."
-              >
-              <button type="submit" class="zs-btn zs-btn-primary zs-btn-compact" id="zoeChatSubmitBtn">Send Offline</button>
-            </form>
-            <p class="zr-composer-note">
-              Deterministic browser runtime only. Clinical/diagnostic requests trigger an explicit Constitutional Refusal; out-of-scope live factual lookups trigger honest <code>ABSTAIN</code>.
-            </p>
-
-            <div class="zr-digest-box" id="zoeDigestBox" aria-labelledby="zoeDigestHeading" role="region">
-              <div class="zr-digest-head">
-                <div>
-                  <h4 class="zr-group-title" id="zoeDigestHeading">Plain-Text Session Digest &amp; Provenance</h4>
-                  <p class="zr-digest-note">Auditable plain-text transcript summary for peer review. Zero file downloads or external uploads.</p>
-                </div>
-                <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeCopyDigestBtn" data-copy-target="zoeDigestOut">Copy Digest</button>
-              </div>
-              <pre class="zr-code-well zr-digest-pre" id="zoeDigestOut" tabindex="0" role="region" aria-label="Plain-text session digest output" aria-live="polite"></pre>
-            </div>
-          </div>
-
-          <!-- Right Rail: Live Decision Gate & Strictness Tabs -->
-          <aside class="zr-telemetry" aria-label="Live decision gate telemetry">
-            <div class="zr-tele-card">
-              <div class="zr-tele-head">
-                <h3 class="zr-side-heading">Decision Gate</h3>
-                <span class="zs-regime-badge is-act" id="zoeAtauBadge">ANSWER</span>
-              </div>
-              <p class="zr-tele-copy">
-                Only explanations above the evidence bar stay in play: one yields <strong>Answer</strong>, two or more yields <strong>Ask</strong>, and zero yields <strong>Abstain</strong>.
-              </p>
-
-              <div class="zr-slider-box">
-                <div class="zr-slider-row">
-                  <span class="zr-strict-label">Evidence bar</span>
-                  <strong id="zoeStrictnessVal" class="zr-strict-val">Standard (balanced)</strong>
-                </div>
-                <div id="zoeStrictnessTabs" class="zr-cap-tabs zr-strict-tabs" role="tablist" aria-label="Evidence bar strictness">
-                  <button type="button" role="tab" class="zr-cap-btn zr-strict-btn" data-strictness="lenient" aria-selected="false" tabindex="-1">Lenient</button>
-                  <button type="button" role="tab" class="zr-cap-btn zr-strict-btn is-active" data-strictness="standard" aria-selected="true" tabindex="0">Standard</button>
-                  <button type="button" role="tab" class="zr-cap-btn zr-strict-btn" data-strictness="strict" aria-selected="false" tabindex="-1">Strict</button>
-                </div>
-                <p class="zr-slider-hint">Switch between Lenient, Standard, or Strict to see which explanations clear the bar.</p>
-              </div>
-
-              <div class="zr-tele-metrics" id="zoeTeleSummary" aria-label="Decision gate evidence summary" role="group"></div>
-
-              <div class="zr-candidates" id="zoeCandidateList" aria-live="polite"></div>
-            </div>
-
-            <div class="zr-tele-card">
-              <h3 class="zr-side-heading">Epistemic Firewall</h3>
-              <p class="zr-firewall-eq"><code class="code-wrap">measurement != evidence != belief update != action</code></p>
-              <p class="zr-tele-copy">
-                Observations stay separated from candidate explanations. No confidence readout or conversation turn triggers external side effects.
-              </p>
-              <div class="zr-tele-flags">
-                <code>external_actions=0</code>
-                <code>offline_deterministic=True</code>
-                <code>advisory_only=True</code>
-              </div>
-            </div>
-          </aside>
+  <text x="560" y="406" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.2">CLOSED-LOOP CONTINUOUS FEEDBACK</text>
+</svg>
         </div>
-      </div>
-    </section>
-
-    <!-- Zoe Creative Renaissance Studio Storyboard Playground & Aesthetics Extractor -->
-    <section class="zs-section zr-studio-sec" id="zoeStudioPlayground" aria-labelledby="zoeStudioHeading">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio zr-studio-head">
-          <span class="zs-kicker">Creative Renaissance Studio &middot; 100% Local Browser Canvas</span>
-          <h2 id="zoeStudioHeading">Zoe Storyboard Playground &amp; Aesthetics Extractor</h2>
-          <p class="zs-lead zr-studio-lead">
-            Compose three-shot storyboards on book and cinema grids inside a local browser canvas. Extract color palettes, WCAG contrast ratios, symmetry scores, and page margins with zero network uploads.
-          </p>
-        </header>
-
-        <div class="zr-studio-stage" id="zoeStudioStage" data-studio-mood="ruby-folio">
-          <div class="zr-studio-stage-bar">
-            <div class="zr-studio-stage-meta">
-              <span class="zr-mood-badge" id="zoeMoodBadge">Mood: Nocturnal Ruby Folio</span>
-              <span class="zr-privacy-badge">0 bytes uploaded &middot; 100% local browser &lt;canvas&gt;</span>
-            </div>
-            <div class="zr-studio-stage-actions">
-              <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioAudioBtn">Play Shot Chime Cue</button>
-              <a class="zs-inline-nav" href="../buy/index.html?tier=tier-zoe-atelier">Zoe Atelier Open Edition &rarr;</a>
-            </div>
-          </div>
-
-          <div class="zr-studio-grid">
-            <!-- Pane 1: Interactive Storyboard Playground -->
-            <div class="zr-studio-panel zr-storyboard-panel">
-              <div class="zr-panel-head">
-                <h3>Interactive Storyboard Playground</h3>
-                <span class="zr-panel-tag" id="zoeActiveShotBadge">Shot 01 of 03</span>
-              </div>
-
-              <div class="zr-control-group">
-                <h4 class="zr-group-title">Style Ingredients</h4>
-                <div class="zr-pill-row" id="zoeStudioIngredients" role="tablist" aria-label="Select Style Ingredient preset">
-                  <button type="button" role="tab" class="zr-cap-btn is-active" data-ingredient="ruby-folio" aria-selected="true">Nocturnal Ruby Folio</button>
-                  <button type="button" role="tab" class="zr-cap-btn" data-ingredient="botanical-vellum" aria-selected="false">Daylight Botanical Vellum</button>
-                  <button type="button" role="tab" class="zr-cap-btn" data-ingredient="gem-teal" aria-selected="false">GEM Teal Spatial</button>
-                  <button type="button" role="tab" class="zr-cap-btn" data-ingredient="gold-atelier" aria-selected="false">Warm Brass Atelier</button>
-                  <button type="button" role="tab" class="zr-cap-btn" id="zoeIngredientExtractedBtn" data-ingredient="extracted-card" aria-selected="false" disabled>Extracted Card</button>
-                </div>
-              </div>
-
-              <div class="zr-control-group" id="zoeStudioFraming">
-                <h4 class="zr-group-title">Camera &amp; Book Framing</h4>
-                <div class="zr-framing-rows">
-                  <div class="zr-pill-row" id="zoeFramingTabs" role="tablist" aria-label="Camera and book framing preset">
-                    <button type="button" role="tab" class="zr-cap-btn is-active" data-framing="folio-spread" aria-selected="true">Folio Spread (2-Page)</button>
-                    <button type="button" role="tab" class="zr-cap-btn" data-framing="cinema-16x9" aria-selected="false">16:9 Cinema Frame</button>
-                    <button type="button" role="tab" class="zr-cap-btn" data-framing="archival-4x3" aria-selected="false">4:3 Archival Plate</button>
-                    <button type="button" role="tab" class="zr-cap-btn" data-framing="crest-1x1" aria-selected="false">1:1 Crest</button>
-                  </div>
-                  <div class="zr-framing-subrow">
-                    <div class="zr-pill-row" id="zoeMarginTabs" role="tablist" aria-label="Book margin ratio">
-                      <button type="button" role="tab" class="zr-cap-btn" data-margin="narrow" aria-selected="false">Narrow</button>
-                      <button type="button" role="tab" class="zr-cap-btn is-active" data-margin="classic" aria-selected="true">Classic Book</button>
-                      <button type="button" role="tab" class="zr-cap-btn" data-margin="museum" aria-selected="false">Museum Wide</button>
-                    </div>
-                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeGemOverlayToggle" aria-pressed="true">GEM Grid Overlay: On</button>
-                  </div>
-                </div>
-                <p class="zr-gem-readout" id="zoeGemCoordsReadout">gem state -&gt; gem begin -&gt; gem emit | spread(760x440) | margins(0.11, 0.13, 0.10, 0.12)</p>
-              </div>
-
-              <div class="zr-canvas-frame-wrap">
-                <canvas id="zoeStoryboardCanvas" width="760" height="440" aria-label="Live storyboard composition canvas"></canvas>
-              </div>
-
-              <div class="zr-control-group">
-                <div class="zr-timeline-head">
-                  <h4 class="zr-group-title">3-Shot Continuity Timeline</h4>
-                  <div class="zr-timeline-controls">
-                    <label class="zr-lock-label" for="zoePaletteLockToggle">
-                      <input type="checkbox" id="zoePaletteLockToggle" checked>
-                      <span class="zr-lock-text">Lock Palette Across Shots</span>
-                    </label>
-                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioPlayBtn">Play Sequence</button>
-                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioNextBtn">Next Shot</button>
-                  </div>
-                </div>
-
-                <div class="zr-timeline-strip" id="zoeStudioTimeline" role="tablist" aria-label="Three-shot continuity timeline"></div>
-
-                <div class="zr-shot-editor">
-                  <div class="zr-editor-field">
-                    <label for="zoeShotTitleInput">Shot Title</label>
-                    <input type="text" id="zoeShotTitleInput" class="zr-studio-input" maxlength="64" autocomplete="off">
-                  </div>
-                  <div class="zr-editor-field">
-                    <label for="zoeShotMotifSelect">Focal Motif</label>
-                    <select id="zoeShotMotifSelect" class="zr-studio-select">
-                      <option value="portrait-plate">Portrait Plate</option>
-                      <option value="gem-crest">GEM Vector Crest</option>
-                      <option value="folio-spread">Folio Spread</option>
-                    </select>
-                  </div>
-                  <div class="zr-editor-field zr-editor-wide">
-                    <label for="zoeShotCaptionInput">Shot Caption / Research Beat</label>
-                    <input type="text" id="zoeShotCaptionInput" class="zr-studio-input" maxlength="140" autocomplete="off">
-                  </div>
-                </div>
-              </div>
-
-              <div class="zr-control-group zr-director-box" id="zoeDirectorReview" aria-live="polite">
-                <div class="zr-director-head">
-                  <h4 class="zr-group-title">Zoe Creative Director Review</h4>
-                  <span class="zr-director-score" id="zoeDirectorScore">Director Score: 92 / 100</span>
-                </div>
-                <p class="zr-director-summary" id="zoeDirectorSummary">Evaluating active style card, framing margins, and shot clarity across five Zoe Creative Intelligence design laws.</p>
-
-                <div class="zr-director-stage-bar">
-                  <div class="zr-editor-field">
-                    <label for="zoeDirectorGoalInput">Part 1 &middot; Goals &amp; Metrics</label>
-                    <input type="text" id="zoeDirectorGoalInput" class="zr-studio-input" maxlength="80" autocomplete="off" value="Clear folio composition &amp; legible hierarchy">
-                  </div>
-                  <div class="zr-editor-field">
-                    <span class="zr-stage-field-label">Critique Stage</span>
-                    <div class="zr-pill-row" id="zoeDirectorStageTabs" role="tablist" aria-label="Critique stage fidelity">
-                      <button type="button" role="tab" class="zr-cap-btn" data-dir-stage="concept" aria-selected="false">concept</button>
-                      <button type="button" role="tab" class="zr-cap-btn is-active" data-dir-stage="draft" aria-selected="true">draft</button>
-                      <button type="button" role="tab" class="zr-cap-btn" data-dir-stage="polish" aria-selected="false">polish</button>
-                    </div>
-                  </div>
-                  <div class="zr-editor-field">
-                    <label for="zoeDirectorAudienceInput">Audience &amp; Friction</label>
-                    <input type="text" id="zoeDirectorAudienceInput" class="zr-studio-input" maxlength="80" autocomplete="off" value="Research reviewers scanning multi-shot evidence">
-                  </div>
-                  <div class="zr-editor-field">
-                    <label for="zoeDirectorConstraintsInput">Constraints &amp; Scope</label>
-                    <input type="text" id="zoeDirectorConstraintsInput" class="zr-studio-input" maxlength="80" autocomplete="off" value="Strict CSP, 58ch-68ch measure, Nocturnal/Vellum AA">
-                  </div>
-                  <div class="zr-editor-field">
-                    <span class="zr-stage-field-label">Density Dial</span>
-                    <div class="zr-pill-row" id="zoeDensityTabs" role="tablist" aria-label="Copy density mode">
-                      <button type="button" role="tab" class="zr-cap-btn is-active" data-density="luxury" aria-selected="true">luxury</button>
-                      <button type="button" role="tab" class="zr-cap-btn" data-density="editorial" aria-selected="false">editorial</button>
-                      <button type="button" role="tab" class="zr-cap-btn" data-density="utility" aria-selected="false">utility</button>
-                    </div>
-                  </div>
-                  <div class="zr-editor-field">
-                    <label for="zoeSectionTypeSelect">Section Type</label>
-                    <select id="zoeSectionTypeSelect" class="zr-studio-select">
-                      <option value="screen" selected>screen</option>
-                      <option value="hero">hero</option>
-                      <option value="story">story</option>
-                      <option value="features">features</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="zr-budget-bar" id="zoeDirectorBudgetReadout"></div>
-
-                <div class="zr-director-critique" id="zoeDirectorCritique" aria-label="Part 2 What Why How Critique" role="group"></div>
-
-                <div class="zr-director-triage" id="zoeDirectorTriage" aria-label="Part 3 Three-Column Triage Matrix" role="group"></div>
-
-                <div class="zr-director-laws" id="zoeDirectorLaws"></div>
-
-                <div class="zr-director-decision" id="zoeDirectorDecisionLog"></div>
-              </div>
-
-              <div class="zr-control-group">
-                <div class="zr-export-head">
-                  <h4 class="zr-group-title">Style Ingredient Card (JSON + CSS)</h4>
-                  <div class="zr-export-actions">
-                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioExportJsonBtn">Download JSON Card</button>
-                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioDownloadCssBtn">Download CSS Tokens</button>
-                    <button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="zoeStudioDownloadMdBtn">Download Critique Markdown</button>
-                  </div>
-                </div>
-                <pre class="zr-code-well zr-card-pre" id="zoeStudioCardOut" aria-live="polite"></pre>
-              </div>
-            </div>
-
-            <!-- Pane 2: 100% Client-Side <canvas> Aesthetics Extractor -->
-            <aside class="zr-studio-panel zr-extractor-panel" id="zoeAestheticsExtractor" aria-labelledby="zoeExtractorHeading">
-              <div class="zr-panel-head">
-                <h3 id="zoeExtractorHeading">Local Aesthetics Extractor</h3>
-                <span class="zr-panel-tag" id="zoeExtractorSourceTag">zoe-portrait</span>
-              </div>
-              <p class="zr-extractor-note">
-                Sample any built-in study plate or drop a local PNG, JPEG, WEBP, or GIF image. Pixel clustering, WCAG contrast math, symmetry, and margins execute strictly inside your browser.
-              </p>
-
-              <div class="zr-control-group">
-                <h4 class="zr-group-title">Built-in Study Plates &amp; Local Image</h4>
-                <div class="zr-plate-grid" id="zoePlatePicker" role="tablist" aria-label="Built-in study plates">
-                  <button type="button" role="tab" class="zr-plate-btn is-active" data-plate="zoe-portrait" aria-selected="true">
-                    <img class="zr-plate-thumb" src="../assets/zoe-official-portrait.jpg" width="45" height="80" alt="Zoe Official Portrait study plate">
-                    <span class="zr-plate-meta">
-                      <strong>Zoe Official Portrait</strong>
-                      <span>Embedded raster buffer</span>
-                    </span>
-                  </button>
-                  <button type="button" role="tab" class="zr-plate-btn" data-plate="gem-crest" aria-selected="false">
-                    <span class="zr-plate-badge">GEM</span>
-                    <span class="zr-plate-meta">
-                      <strong>GEM Spatial Crest</strong>
-                      <span>Canvas 2D vector plate</span>
-                    </span>
-                  </button>
-                  <button type="button" role="tab" class="zr-plate-btn" data-plate="ruby-sprout" aria-selected="false">
-                    <span class="zr-plate-badge">RUBY</span>
-                    <span class="zr-plate-meta">
-                      <strong>Ruby-Sprout Atelier Emblem</strong>
-                      <span>Canvas 2D vector plate</span>
-                    </span>
-                  </button>
-                  <button type="button" role="tab" class="zr-plate-btn" data-plate="folio-spread" aria-selected="false">
-                    <span class="zr-plate-badge">FOLIO</span>
-                    <span class="zr-plate-meta">
-                      <strong>Illuminated Folio Study</strong>
-                      <span>Canvas 2D vector plate</span>
-                    </span>
-                  </button>
-                </div>
-
-                <label class="zr-dropzone" id="zoeImageDropZone" for="zoeImageFileInput">
-                  <input type="file" id="zoeImageFileInput" class="zr-file-input" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Drop or choose a local PNG, JPEG, WEBP, or GIF image file to sample in browser">
-                  <span class="zr-dropzone-title">Drop local image or click to sample</span>
-                  <span class="zr-dropzone-sub">FileReader data URL &middot; zero network upload</span>
-                </label>
-                <p class="zr-extractor-status" id="zoeExtractorStatus" aria-live="polite">Deterministic plate buffer ready.</p>
-              </div>
-
-              <div class="zr-extractor-preview-wrap">
-                <canvas id="zoeExtractorCanvas" width="320" height="240" aria-label="Aesthetics extractor sampled frame"></canvas>
-              </div>
-
-              <div class="zr-control-group">
-                <h4 class="zr-group-title">Extracted Palette &amp; WCAG Contrast</h4>
-                <div class="zr-swatch-list" id="zoeExtractedSwatches" aria-live="polite"></div>
-              </div>
-
-              <div class="zr-control-group">
-                <h4 class="zr-group-title">Symmetry, Margins &amp; Rhythm</h4>
-                <div class="zr-metrics-grid" id="zoeExtractedMetrics" aria-live="polite"></div>
-              </div>
-
-              <div class="zr-apply-row">
-                <button type="button" class="zs-btn zs-btn-primary zs-btn-compact" id="zoeApplyExtractedBtn">Apply Extracted Palette to Storyboard</button>
-              </div>
-            </aside>
+        <div class="stage-meta">
+          <div class="stage-copy">
+            <h2 class="stage-title" id="zoe-stage-2-verification-title">Continuous Offline Verification</h2>
+            <p class="stage-caption">Every transition clears deterministic local verification before authorizing autonomous movement or creative output.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Featured Verified Interactive Labs (#zoeInteractiveLabs) -->
-    <section class="zs-section zs-section-alt zr-labs-sec" id="zoeInteractiveLabs" aria-labelledby="zoeInteractiveLabsHeading">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio zr-labs-head">
-          <span class="zs-kicker">Verified Interactive Labs &middot; Plain-English Workbenches</span>
-          <h2 id="zoeInteractiveLabsHeading">Explore the Thirteen Interactive Research Labs</h2>
-          <p class="zs-lead">
-            Thirteen offline browser tools extend Zoe's workspace across benchmarking, creative scoring, biomechanics, and hardware inspection. Run the Tomography Arena, Line Cadence &amp; Meter Analyzer, GAM-1 Biomechanics bench, AM-1 Vessel, and C64 VM. You can also inspect the 6-runtime 0-ULP kernel, GEM (1986) desktop, and AZA Studio v3.0.
-          </p>
-        </header>
+    <section class="stage-section" id="zoe-stage-3-embodiments" aria-labelledby="zoe-stage-3-embodiments-title">
+      <div class="shell">
+        <div class="stage-frame">
+          <svg class="stage-svg" viewBox="0 0 1120 540" role="img" aria-label="Zoe Studio and Zoe AZA real-world embodiments" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="zs3Grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="540" fill="#0A0A0E"/>
+  <rect width="1120" height="540" fill="url(#zs3Grid)"/>
 
-        <div class="zr-labs-grid">
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabTomographyTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">53/53 pytest</span>
-              <span class="zr-lab-parity">&lt; 1e-12 parity</span>
-            </div>
-            <h3 id="zoeLabTomographyTitle">Tomography Arena</h3>
-            <p class="zr-lab-copy">
-              Step through the 6-world master ruler, formal theorem verifiers, 8-axis character trait lab, playable 8x8 dual-evolving draughts arena, and resonance bandpass.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../tomography-arena/index.html">Open Tomography Arena &rarr;</a>
-            </div>
-          </article>
+  <!-- Left Bay: Zoe Studio -->
+  <rect x="52" y="52" width="492" height="436" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <line x1="53" y1="52.5" x2="543" y2="52.5" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <text x="84" y="92" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">DESKTOP EMBODIMENT</text>
+  <text x="84" y="124" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="22" font-weight="500">Zoe Studio</text>
 
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabResonanceTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">Gate 1 7/7 + 16/16 JS + 12/12 Rust</span>
-              <span class="zr-lab-parity">&lt; 1e-12 parity</span>
-            </div>
-            <h3 id="zoeLabResonanceTitle">Line Cadence &amp; Meter Analyzer</h3>
-            <p class="zr-lab-copy">
-              Experiment with bandpass creativity scoring, balance surprise against craft thresholds, and measure editorial copy clarity without hype.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../poetic-resonance/index.html">Open Line Cadence &amp; Meter &rarr;</a>
-            </div>
-          </article>
+  <!-- Minimalist Desktop Display Wireframe -->
+  <rect x="92" y="160" width="412" height="236" rx="10" fill="#070709" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+  <line x1="92" y1="192" x2="504" y2="192" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <line x1="202" y1="192" x2="202" y2="396" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect x="112" y="212" width="70" height="8" rx="4" fill="rgba(255,255,255,0.22)"/>
+  <rect x="112" y="234" width="54" height="6" rx="3" fill="rgba(255,255,255,0.09)"/>
+  <rect x="112" y="252" width="62" height="6" rx="3" fill="rgba(255,255,255,0.09)"/>
+  <rect x="226" y="214" width="252" height="114" rx="8" fill="#0E0E13" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <path d="M 248 292 C 294 236, 366 306, 456 254" fill="none" stroke="#F5F5F7" stroke-width="1.6"/>
+  <rect x="226" y="344" width="118" height="32" rx="6" fill="#0E0E13" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <rect x="360" y="344" width="118" height="32" rx="6" fill="#0E0E13" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <line x1="256" y1="396" x2="340" y2="396" stroke="rgba(255,255,255,0.24)" stroke-width="3"/>
+  <line x1="224" y1="430" x2="372" y2="430" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <line x1="298" y1="396" x2="298" y2="430" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
 
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabBiomechanicsTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">88/88 pytest + ASan/UBSan</span>
-              <span class="zr-lab-parity">&lt; 1e-12 parity</span>
-            </div>
-            <h3 id="zoeLabBiomechanicsTitle">GAM-1 Biomechanics</h3>
-            <p class="zr-lab-copy">
-              Inspect deterministic spatial kinematics, structural boundary checks, and sanitizer-verified telemetry trajectories across test suites.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../gam1-biomechanics/index.html">Open GAM-1 Biomechanics &rarr;</a>
-            </div>
-          </article>
+  <!-- Right Bay: Zoe AZA -->
+  <rect x="576" y="52" width="492" height="436" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <line x1="577" y1="52.5" x2="1067" y2="52.5" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <text x="608" y="92" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">MOVEMENT EMBODIMENT</text>
+  <text x="608" y="124" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="22" font-weight="500">Zoe AZA</text>
 
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabEdgeStackTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">36/36 pytest + 13/13 Rust</span>
-              <span class="zr-lab-parity">&lt; 1e-12 parity</span>
-            </div>
-            <h3 id="zoeLabEdgeStackTitle">C++/C99/Rust Edge Stack</h3>
-            <p class="zr-lab-copy">
-              Review native C++, C99, and Rust reference libraries running offline with deterministic execution and bit-exact numeric parity.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../edge-stack/index.html">Open Edge Stack &rarr;</a>
-            </div>
-          </article>
-
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabAm1VesselTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">4/4 CTest</span>
-              <span class="zr-lab-parity">&lt; 1e-12 parity</span>
-            </div>
-            <h3 id="zoeLabAm1VesselTitle">AM-1 Physical Vessel Studio</h3>
-            <p class="zr-lab-copy">
-              Inspect the five-tab AM-1 physical vessel studio with front-panel LEDs, 300s FDR rewind, Therapy Arcade bar, Universal Dock presets, and CAD/CAN decoder.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../am1-vessel/index.html">Open AM-1 Vessel &rarr;</a>
-            </div>
-          </article>
-
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabAutonomy64Title">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">61/61 pytest + .D64</span>
-              <span class="zr-lab-parity">&lt; 1e-12 parity</span>
-            </div>
-            <h3 id="zoeLabAutonomy64Title">Autonomy Console 64 Studio</h3>
-            <p class="zr-lab-copy">
-              Run the 40x25 PETSCII CRT, live $C000 6502 bytecode VM stepper, Universal Dock manifest inspector, and Serial Bridge replay.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../autonomy64/index.html">Open Autonomy 64 &rarr;</a>
-            </div>
-          </article>
-
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabUniversalKernelTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">18/18 pytest + 6-runtime 0-ULP</span>
-              <span class="zr-lab-parity">0-ULP parity</span>
-            </div>
-            <h3 id="zoeLabUniversalKernelTitle">Universal Kernel 4-Device Lockstep</h3>
-            <p class="zr-lab-copy">
-              Step through the iPhone-to-C64 four-device lockstep studio demonstrating 0-ULP bit-exact parity across C99, C++17, Rust, JVM, JavaScript, and Python.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../universal-kernel/index.html">Open Universal Kernel &rarr;</a>
-            </div>
-          </article>
-
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabGem1986Title">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">25/25 pytest + ASan/UBSan + 116 fuzz</span>
-              <span class="zr-lab-parity">&lt; 1e-12 parity</span>
-            </div>
-            <h3 id="zoeLabGem1986Title">DRI GEM (1986) Autonomy Workstation</h3>
-            <p class="zr-lab-copy">
-              Explore the zero-CDN Digital Research GEM (1986) desktop with 2x2 dither, Atari SM124 mono and GEM color themes, draggable AES windows, and subj07 telemetry.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../gem1986/index.html">Open GEM (1986) &rarr;</a>
-            </div>
-          </article>
-
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabBlueprintTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">26/26 pytest</span>
-              <span class="zr-lab-parity">Static Verified</span>
-            </div>
-            <h3 id="zoeLabBlueprintTitle">Collaborative Blueprint &amp; 4-Form Architecture</h3>
-            <p class="zr-lab-copy">
-              Explore the master editorial blueprint unifying Zoe Box, Zoe Studio, Zoe Kernel, and Zoe 64 with a reflection generator and five-category constitutional linter.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../blueprint/index.html">Open Blueprint &rarr;</a>
-            </div>
-          </article>
-
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabZoeIdentityTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">CTest 0-warn + 10/10 pytest</span>
-              <span class="zr-lab-parity">Deterministic</span>
-            </div>
-            <h3 id="zoeLabZoeIdentityTitle">Her Name Is Zoe Identity Guide</h3>
-            <p class="zr-lab-copy">
-              Browse the identity and language guide with its three-concentric-circles explorer, Day-One verification replay, and compact cartridge layout inspector.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../zoe-identity/index.html">Open Identity Guide &rarr;</a>
-            </div>
-          </article>
-
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabUnifiedArchTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">21-Route IA + 5 Embodiments</span>
-              <span class="zr-lab-parity">Read-Only Browser Scope</span>
-            </div>
-            <h3 id="zoeLabUnifiedArchTitle">Unified Architecture Hub</h3>
-            <p class="zr-lab-copy">
-              Explore three public entry points, the 21-route consolidation explorer, five-embodiment studio, read-only hardware previews, and launch checklist.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../unified-architecture/index.html">Open Unified Architecture &rarr;</a>
-            </div>
-          </article>
-
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabResearchUniverseTitle">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">24 Monographs · 8 Domains</span>
-              <span class="zr-lab-parity">9 Sisters + 8 Areas</span>
-            </div>
-            <h3 id="zoeLabResearchUniverseTitle">Zoe Research Universe Archive</h3>
-            <p class="zr-lab-copy">
-              Browse the filterable 24-monograph archive, 8-domain digest, Answer/Ask/Abstain explorer, 9 Sisters Honeycomb, Fieldglass overview, and 10-Article Constitution.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../research-universe/index.html">Open Research Universe &rarr;</a>
-            </div>
-          </article>
-
-          <article class="zs-card zr-lab-card" aria-labelledby="zoeLabAzaStudioV3Title">
-            <div class="zr-lab-meta">
-              <span class="zr-lab-badge">7-Tab Studio · 8-Check Gauntlet</span>
-              <span class="zr-lab-parity">Zero-CDN CSP</span>
-            </div>
-            <h3 id="zoeLabAzaStudioV3Title">Zoe AZA Unified Studio v3.0</h3>
-            <p class="zr-lab-copy">
-              Explore the seven-tab studio with qualitative Answer/Ask/Abstain dialogue, Poetic Atelier, 8x8 Draughts, GAM-1/AM-1 lockstep, GEM Spatial IR, and local PTY shell.
-            </p>
-            <div class="zr-lab-foot">
-              <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../aza-studio-v3/index.html">Open AZA Studio v3.0 &rarr;</a>
-            </div>
-          </article>
+  <!-- Minimalist Kinematic Arc & Embodied Frame -->
+  <rect x="616" y="160" width="412" height="270" rx="10" fill="#070709" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <path d="M 672 372 A 150 150 0 0 1 972 372" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1" stroke-dasharray="4 6"/>
+  <path d="M 702 368 A 120 120 0 0 1 936 274" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.6"/>
+  <line x1="744" y1="386" x2="824" y2="306" stroke="#C8C8D0" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="824" y1="306" x2="936" y2="274" stroke="#F5F5F7" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="744" cy="386" r="10" fill="#0E0E13" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <circle cx="824" cy="306" r="8" fill="#0E0E13" stroke="#F5F5F7" stroke-width="1.5"/>
+  <circle cx="936" cy="274" r="6" fill="#F5F5F7" class="svg-pulse"/>
+  <text x="822" y="408" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">REAL-TIME KINEMATICS</text>
+</svg>
         </div>
-
-        <div class="zr-labs-actions">
-          <a class="zs-btn zs-btn-primary" href="../autonomy-lab/index.html">Open Full Autonomy Lab &rarr;</a>
-          <a class="zs-btn zs-btn-quiet" href="../buy/index.html?track=autonomy">Autonomy Instrumentation &amp; Kits &rarr;</a>
+        <div class="stage-meta">
+          <div class="stage-copy">
+            <h2 class="stage-title" id="zoe-stage-3-embodiments-title">Real-World Embodiments</h2>
+            <p class="stage-caption">One Creative Intelligence engine powers Zoe Studio desktops and Zoe AZA embodied systems.</p>
+          </div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <footer class="zs-footer" aria-label="Site colophon and primary routes">
-    <div class="zs-shell">
-      <div class="zs-footer-grid">
-        <div>
-          <h3>Software &amp; OS</h3>
-          <ul>
-            <li><a href="../index.html">Home &amp; Direct Downloads</a></li>
-            <li><a href="../downloads/index.html">All Downloads &amp; Installers</a></li>
-            <li><a href="../ablation/index.html">Ablation + GEM Workbench</a></li>
-            <li><a href="../gem1986/index.html">Zoe-GEM UEFI OS</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Tools &amp; Papers</h3>
-          <ul>
-            <li><a href="../labs/index.html">20 Browser Tools</a></li>
-            <li><a href="../papers/index.html">12 Research Papers</a></li>
-            <li><a href="../portfolio/index.html">About Nicholas Michael Kloster</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Safety &amp; Verification</h3>
-          <ul>
-            <li><a href="../values/index.html">Safety Rules &amp; Values</a></li>
-            <li><a href="../buy/index.html">SHA-384 Checksums</a></li>
-            <li><a href="https://github.com/Nicholas-Michael-Kloster/Zoe" rel="noopener noreferrer">github.com/Nicholas-Michael-Kloster/Zoe</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="zs-colophon">
-        Nuclide Research &middot; Zoe &amp; Ablation + GEM &middot; Zero-CDN local software &middot; Non-clinical research software only: <code>advisory_only=True</code> &middot; <code class="code-hash">clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot; <code class="code-hash">wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code>.
-      </p>
+  <footer class="site-footer" aria-label="Nuclide Research">
+    <div class="shell">
+      <p class="footer-line">Nuclide Research · Non-clinical computational research · Advisory only.</p>
     </div>
   </footer>
-
-  <script src="../chrome.js?v=zoe64" defer></script>
-  <script src="../split-system.js?v=zoe64" defer></script>
-  <script src="./zoe-room.js?v=zoe64" defer></script>
-  <script src="./zoe-studio-playground.js?v=zoe64" defer></script>
 </body>
 </html>

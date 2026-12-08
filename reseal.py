@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
-EXCLUDED_DIRS = {".git", "tests", "node_modules", "__pycache__"}
+EXCLUDED_DIRS = {".git", ".agents", "tests", "node_modules", "__pycache__"}
 EXCLUDED_FILES = {"integrity.json", "SHA256SUMS.site"}
 TEXT_AUDIT_EXTS = {".html", ".css", ".js", ".mjs", ".json", ".svg", ".xml", ".py", ".md", ".txt"}
 

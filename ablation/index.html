@@ -5,810 +5,283 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="robots" content="index, follow">
   <meta name="application-name" content="Nuclide Research">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#09090B">
-  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070709">
   <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False">
-  <title>Ablation v3.0 + GEM | 37+ ISA Binary Analysis &amp; Decompilation Workbench | Nuclide Research</title>
-  <meta name="description" content="Ablation v3.0 + GEM analyzes stripped binaries across 37+ ISAs with SSA decompilation, CellGemma CFG min-cut, an Alt+M AST module builder, GEM Spatial IR, and ZoeSafetyNet.">
+  <title>ABL∀TION | Nuclide Research</title>
+  <meta name="description" content="ABL∀TION is an AI-assisted binary reverse engineering framework identifying what stripped functions do across CPU architectures.">
   <link rel="canonical" href="https://nuclide-research.com/ablation/">
-  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Nuclide Research">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Ablation v3.0 + GEM | 37+ ISA Binary Analysis &amp; Decompilation Workbench | Nuclide Research">
-  <meta property="og:description" content="Analyze and lift stripped binaries across 37+ ISAs with SSA decompilation, CellGemma CFG min-cut, Alt+M AST module generation, GEM Spatial IR, and ZoeSafetyNet.">
-  <meta property="og:url" content="https://nuclide-research.com/ablation/">
-  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1116">
-  <meta property="og:image:height" content="2000">
-  <meta property="og:image:alt" content="Ablation v3.0 + GEM 37+ ISA binary analysis workbench by Nuclide Research">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@nuclideresearch">
-  <meta name="twitter:url" content="https://nuclide-research.com/ablation/">
-  <meta name="twitter:title" content="Ablation v3.0 + GEM | 37+ ISA Binary Analysis &amp; Decompilation Workbench | Nuclide Research">
-  <meta name="twitter:description" content="Analyze and lift stripped binaries across 37+ ISAs with SSA decompilation, CellGemma CFG min-cut, Alt+M AST module generation, GEM Spatial IR, and ZoeSafetyNet.">
-  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
-  <meta name="twitter:image:alt" content="Ablation v3.0 + GEM 37+ ISA binary analysis workbench by Nuclide Research">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="../styles.css?v=zoe64">
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe64">
-  <link rel="stylesheet" href="../split-system.css?v=zoe64">
-  <link rel="stylesheet" href="./ablation.css?v=zoe64">
+  <link rel="stylesheet" href="../luxury.css">
 </head>
-<body class="zs-page-body" data-theme="nocturnal" data-aura="aqua">
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="nav-brand" href="../"><span class="nav-brand-dot" aria-hidden="true"></span>Nuclide Research</a>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../zoe/">Zoe</a></li>
+          <li><a class="nav-link" href="./" aria-current="page">ABL∀TION</a></li>
+          <li><a class="nav-link" href="../gem-os/">GEM OS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
   <main id="main-content" tabindex="-1">
-    <section id="top" class="ab-modern-hero">
-      <div class="zs-shell">
-        <div class="ab-hero-center">
-          <a class="ab-hero-pill" href="../downloads/index.html#dl-ablation-gem">
-            <img src="../assets/zoe-gem.svg" alt="Ablation GEM icon" width="18" height="18" class="ab-pill-icon">
-            <span>ABLATION + GEM &middot; LINUX, WINDOWS, MACOS &amp; PYTHON</span>
-          </a>
-
-          <h1 class="ab-hero-h1">
-            Ablation + GEM.<br>
-            <span class="ab-hero-muted">Offline binary analysis across 37+ CPU architectures.</span>
-          </h1>
-
-          <p class="ab-hero-lead">
-            Disassemble, decompile, and find bugs in stripped firmware and native binaries with Z3 symbolic execution. Download your OS package below or run the one-line universal installer (<code>forall.py</code>).
-          </p>
-
-          <div class="ab-hero-ctas">
-            <a class="zs-btn zs-btn-primary" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/GEM-Linux.zip" rel="noopener noreferrer">Download Linux (.zip)</a>
-            <a class="zs-btn zs-btn-ghost" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/GEM-Windows-Native.zip" rel="noopener noreferrer">Windows (.zip)</a>
-            <a class="zs-btn zs-btn-ghost" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/GEM-macOS.zip" rel="noopener noreferrer">macOS (.zip)</a>
-            <a class="zs-btn zs-btn-ghost" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/forall.py" rel="noopener noreferrer">Universal Installer (forall.py)</a>
-            <a class="zs-btn zs-btn-ghost" href="../ablation-v3/index.html">Interactive Browser Demo &rarr;</a>
-          </div>
-
-          <nav class="ab-quick-links ab-jump-pill-bar" aria-label="Ablation sections">
-            <a class="ab-jump-pill" href="#workbench-preview">3-Pane RE Bench</a>
-            <a class="ab-jump-pill" href="#all-capabilities">135 Capabilities</a>
-            <a class="ab-jump-pill" href="#documentation">620 Module Docs</a>
-            <a class="ab-jump-pill" href="#why-different">Comparison Matrix</a>
-            <a class="ab-jump-pill" href="#security">ZOE &amp; Safety Net</a>
-            <a class="ab-jump-pill" href="#universal-setup">OS Setup</a>
-            <button type="button" id="heroZoomChip" class="ab-jump-pill" aria-haspopup="dialog" aria-controls="plateLightbox" aria-label="Open Spatial IR vector crest preview">Inspect GEM Crest Plate</button>
-            <a class="ab-jump-pill ab-jump-pill-accent" href="../zoe/index.html">Enter Zoe's Room &rarr;</a>
-          </nav>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="shell">
+        <div class="hero-inner">
+          <h1 class="hero-title" id="hero-heading">ABL∀TION. Binary clarity across architectures.</h1>
+          <p class="hero-sub">ABL∀TION is an AI-assisted binary reverse engineering framework identifying what stripped functions do across CPU architectures.</p>
         </div>
+      </div>
+    </section>
 
-        <div class="ab-kpi-strip" aria-label="Ablation Verified Inventory Metrics" role="group">
-          <div class="ab-kpi-cell">
-            <span class="ab-kpi-index">01 &middot; INVENTORY</span>
-            <strong class="ab-kpi-num">135 / 402</strong>
-            <span class="ab-kpi-label">Curated / Audited Caps</span>
-          </div>
-          <div class="ab-kpi-cell">
-            <span class="ab-kpi-index">02 &middot; ANALYZERS</span>
-            <strong class="ab-kpi-num">343</strong>
-            <span class="ab-kpi-label">Static Analyzers (.py)</span>
-          </div>
-          <div class="ab-kpi-cell">
-            <span class="ab-kpi-index">03 &middot; MODULES</span>
-            <strong class="ab-kpi-num">102 / 14</strong>
-            <span class="ab-kpi-label">Modules / Sweeps</span>
-          </div>
-          <div class="ab-kpi-cell">
-            <span class="ab-kpi-index">04 &middot; TARGETS</span>
-            <strong class="ab-kpi-num">37+ ISAs</strong>
-            <span class="ab-kpi-label">CPUs, ECUs, FPGA &amp; VMs</span>
-          </div>
-          <div class="ab-kpi-cell">
-            <span class="ab-kpi-index">05 &middot; CORPUS</span>
-            <strong class="ab-kpi-num">620 Docs</strong>
-            <span class="ab-kpi-label">21 Anomalies &middot; 9 Playbooks</span>
-          </div>
-          <div class="ab-kpi-cell">
-            <span class="ab-kpi-index">06 &middot; STANDARDS</span>
-            <strong class="ab-kpi-num">32 / 32 MET</strong>
-            <span class="ab-kpi-label">8 Standards Frameworks</span>
+    <section class="stage-section stage-section--hero-visual" id="ablation-stage-1-resolution" aria-labelledby="ablation-stage-1-resolution-title">
+      <div class="shell">
+        <div class="stage-frame">
+          <svg class="stage-svg" viewBox="0 0 1120 600" role="img" aria-label="Stripped multi-architecture binaries resolving into unified behavioral identities" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="as1Glow" cx="64%" cy="50%" r="46%">
+      <stop offset="0%" stop-color="#D8E4F2" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="as1Grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="600" fill="#0A0A0E"/>
+  <rect width="1120" height="600" fill="url(#as1Grid)"/>
+  <rect width="1120" height="600" fill="url(#as1Glow)"/>
+
+  <!-- Left Stripped ISA Stack -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="68" y="72" fill="#8A8A94" font-size="10" letter-spacing="2">STRIPPED BINARIES</text>
+
+    <rect x="68" y="96" width="268" height="92" rx="10" fill="#0E0E13" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+    <text x="90" y="128" fill="#F5F5F7" font-size="11.5" letter-spacing="1.8">X86_64</text>
+    <text x="314" y="128" text-anchor="end" fill="#8A8A94" font-size="10">sub_4018a0</text>
+    <rect x="90" y="146" width="144" height="5" rx="2.5" fill="rgba(255,255,255,0.24)"/>
+    <rect x="90" y="160" width="194" height="5" rx="2.5" fill="rgba(255,255,255,0.10)"/>
+
+    <rect x="68" y="210" width="268" height="92" rx="10" fill="#0E0E13" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+    <text x="90" y="242" fill="#F5F5F7" font-size="11.5" letter-spacing="1.8">ARM64</text>
+    <text x="314" y="242" text-anchor="end" fill="#8A8A94" font-size="10">sub_0048c0</text>
+    <rect x="90" y="260" width="170" height="5" rx="2.5" fill="rgba(255,255,255,0.24)"/>
+    <rect x="90" y="274" width="128" height="5" rx="2.5" fill="rgba(255,255,255,0.10)"/>
+
+    <rect x="68" y="324" width="268" height="92" rx="10" fill="#0E0E13" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+    <text x="90" y="356" fill="#F5F5F7" font-size="11.5" letter-spacing="1.8">MIPS</text>
+    <text x="314" y="356" text-anchor="end" fill="#8A8A94" font-size="10">sub_8002f4</text>
+    <rect x="90" y="374" width="122" height="5" rx="2.5" fill="rgba(255,255,255,0.24)"/>
+    <rect x="90" y="388" width="182" height="5" rx="2.5" fill="rgba(255,255,255,0.10)"/>
+
+    <rect x="68" y="438" width="268" height="92" rx="10" fill="#0E0E13" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+    <text x="90" y="470" fill="#F5F5F7" font-size="11.5" letter-spacing="1.8">RISC-V</text>
+    <text x="314" y="470" text-anchor="end" fill="#8A8A94" font-size="10">sub_0104e0</text>
+    <rect x="90" y="488" width="154" height="5" rx="2.5" fill="rgba(255,255,255,0.24)"/>
+    <rect x="90" y="502" width="166" height="5" rx="2.5" fill="rgba(255,255,255,0.10)"/>
+  </g>
+
+  <!-- Convergence Conduits -->
+  <g fill="none" stroke-width="1.4">
+    <path d="M 336 142 C 454 142, 474 300, 566 300" stroke="rgba(255,255,255,0.25)"/>
+    <path d="M 336 256 C 440 256, 474 300, 566 300" stroke="rgba(255,255,255,0.46)"/>
+    <path d="M 336 370 C 440 370, 474 300, 566 300" stroke="rgba(255,255,255,0.46)"/>
+    <path d="M 336 484 C 454 484, 474 300, 566 300" stroke="rgba(255,255,255,0.25)"/>
+  </g>
+
+  <!-- Center Resolver Diamond -->
+  <polygon points="614,244 666,300 614,356 562,300" fill="#12121A" stroke="rgba(255,255,255,0.34)" stroke-width="1.4"/>
+  <text x="614" y="304" text-anchor="middle" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.4">∀</text>
+  <line x1="666" y1="300" x2="724" y2="300" stroke="#F5F5F7" stroke-width="1.5"/>
+
+  <!-- Right Unified Behavioral Identity Panel -->
+  <rect x="724" y="140" width="328" height="320" rx="16" fill="#0E0E13" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+  <line x1="725" y1="140.5" x2="1051" y2="140.5" stroke="rgba(255,255,255,0.30)" stroke-width="1"/>
+  <text x="754" y="182" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">BEHAVIORAL IDENTITY</text>
+  <text x="754" y="218" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="19" font-weight="500">verify_session_mac</text>
+
+  <!-- Unified Structural Graph -->
+  <g stroke="rgba(255,255,255,0.32)" stroke-width="1.25" fill="#070709">
+    <line x1="888" y1="264" x2="824" y2="316"/>
+    <line x1="888" y1="264" x2="952" y2="316"/>
+    <line x1="824" y1="316" x2="888" y2="368"/>
+    <line x1="952" y1="316" x2="888" y2="368"/>
+    <rect x="860" y="250" width="56" height="24" rx="6"/>
+    <rect x="796" y="304" width="56" height="24" rx="6"/>
+    <rect x="924" y="304" width="56" height="24" rx="6"/>
+    <rect x="860" y="356" width="56" height="24" rx="6" stroke="#F5F5F7"/>
+  </g>
+  <rect x="754" y="406" width="268" height="30" rx="8" fill="#070709" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <circle cx="774" cy="421" r="3" fill="#F5F5F7" class="svg-pulse"/>
+  <text x="788" y="425" fill="#C8C8D0" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4">EQUIVALENT ACROSS 4 ISAS</text>
+</svg>
+        </div>
+        <div class="stage-meta">
+          <div class="stage-copy">
+            <h2 class="stage-title" id="ablation-stage-1-resolution-title">Multi-Architecture Resolution</h2>
+            <p class="stage-caption">Stripped binaries from four processor families resolve into one verified behavioral function identity.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="overview" class="zs-section zs-section-alt">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker zs-kicker-teal">ARCHITECTURE &amp; 5-STAGE PIPELINE</span>
-          <h2>Five-stage static pipeline &amp; GEM Unified Memory.</h2>
-          <p class="zs-lead">
-            Ablation lifts machine bytes into typed SSA IR, runs Z3 taint checks, and subtracts libc boilerplate with CellGemma. GEM (Graphics Environment Manager) renders Spatial IR (<code class="code-wrap">gem state -&gt; gem begin -&gt; gem emit</code>) without scraping screenshots.
-          </p>
-        </header>
+    <section class="stage-section" id="ablation-stage-2-pipeline" aria-labelledby="ablation-stage-2-pipeline-title">
+      <div class="shell">
+        <div class="stage-frame">
+          <svg class="stage-svg" viewBox="0 0 1120 460" role="img" aria-label="Semantic behavioral fingerprinting and structural matching pipeline" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="as2Grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="460" fill="#0A0A0E"/>
+  <rect width="1120" height="460" fill="url(#as2Grid)"/>
 
-        <div class="pipeline-grid" aria-label="Five-Stage Ablation Pipeline" role="group">
-          <article class="pipeline-card">
-            <span class="pipe-step">01</span>
-            <h3>BinaryContext</h3>
-            <p>SHA-256 summary (&lt;200 ms reload), CFG recovery, and typed SSA lifting.</p>
-          </article>
+  <g stroke="rgba(255,255,255,0.28)" stroke-width="1.3">
+    <line x1="274" y1="214" x2="328" y2="214"/>
+    <line x1="532" y1="214" x2="586" y2="214"/>
+    <line x1="790" y1="214" x2="844" y2="214"/>
+  </g>
 
-          <article class="pipeline-card">
-            <span class="pipe-step">02</span>
-            <h3>Taint &amp; Modules</h3>
-            <p>16-ISA interprocedural CFG taint, crypto audit, and AST-gated <code>Alt+M</code> modules.</p>
-          </article>
+  <!-- Step 1: Stripped Binary -->
+  <rect x="70" y="130" width="204" height="168" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <text x="94" y="164" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">01 · INGEST</text>
+  <g fill="rgba(255,255,255,0.16)">
+    <rect x="94" y="188" width="44" height="6" rx="3"/>
+    <rect x="148" y="188" width="76" height="6" rx="3"/>
+    <rect x="94" y="206" width="96" height="6" rx="3"/>
+    <rect x="94" y="224" width="64" height="6" rx="3"/>
+  </g>
+  <text x="94" y="274" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="500">Stripped Binary</text>
 
-          <article class="pipeline-card">
-            <span class="pipe-step">03</span>
-            <h3>Zoe Safety Net</h3>
-            <p>Local offline triage by default or provider-agnostic BYO runtime behind DLP fencing.</p>
-          </article>
+  <!-- Step 2: Semantic Graph -->
+  <rect x="328" y="130" width="204" height="168" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+  <text x="352" y="164" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">02 · LIFT</text>
+  <g stroke="rgba(255,255,255,0.45)" stroke-width="1.3" fill="#070709">
+    <line x1="430" y1="190" x2="396" y2="222"/>
+    <line x1="430" y1="190" x2="464" y2="222"/>
+    <line x1="396" y1="222" x2="430" y2="246"/>
+    <circle cx="430" cy="190" r="6"/>
+    <circle cx="396" cy="222" r="6"/>
+    <circle cx="464" cy="222" r="6"/>
+    <circle cx="430" cy="246" r="6"/>
+  </g>
+  <text x="352" y="274" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="500">Semantic Graph</text>
 
-          <article class="pipeline-card">
-            <span class="pipe-step">04</span>
-            <h3>GEM Spatial IR</h3>
-            <p>Accessible GTK3/Tk/macOS UI, VDI geometry replay, and deterministic state protocol.</p>
-          </article>
+  <!-- Step 3: Behavioral Fingerprint -->
+  <rect x="586" y="130" width="204" height="168" rx="14" fill="#12121A" stroke="rgba(255,255,255,0.26)" stroke-width="1.2"/>
+  <text x="610" y="164" fill="#D8E4F2" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">03 · ENCODE</text>
+  <circle cx="688" cy="214" r="26" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+  <polygon points="688,192 708,214 688,236 668,214" fill="#070709" stroke="#F5F5F7" stroke-width="1.4"/>
+  <circle cx="688" cy="214" r="4" fill="#F5F5F7" class="svg-pulse"/>
+  <text x="610" y="274" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="500">Fingerprint</text>
 
-          <article class="pipeline-card">
-            <span class="pipe-step">05</span>
-            <h3>SARIF &amp; Merkle</h3>
-            <p>SARIF 2.1.0, CycloneDX SBOMs, YARA rules, and 96-hex SHA-384 Merkle receipts.</p>
-          </article>
+  <!-- Step 4: Structural Match -->
+  <rect x="844" y="130" width="204" height="168" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+  <text x="868" y="164" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">04 · RESOLVE</text>
+  <rect x="896" y="192" width="38" height="38" rx="8" fill="#070709" stroke="rgba(255,255,255,0.30)" stroke-width="1.2"/>
+  <rect x="958" y="192" width="38" height="38" rx="8" fill="#070709" stroke="#F5F5F7" stroke-width="1.3"/>
+  <line x1="934" y1="211" x2="958" y2="211" stroke="#F5F5F7" stroke-width="1.5"/>
+  <text x="868" y="274" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="500">Structural Match</text>
+
+  <text x="560" y="382" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.2">COMPILER-AGNOSTIC SEMANTIC EQUIVALENCE</text>
+</svg>
         </div>
-
-        <aside class="zoe-ci-callout" aria-label="Zoe Creative Intelligence and GEM Architecture">
-          <div class="zoe-ci-avatar-wrap">
-            <img
-              src="../assets/zoe-official-avatar-512.png"
-              alt="Zoe, Creative Intelligence emblem"
-              width="88"
-              height="88"
-              class="zoe-ci-avatar"
-              loading="eager"
-            >
-          </div>
-          <div class="zoe-ci-body">
-            <span class="zs-kicker">LOCAL AI TRIAGE &middot; GEM DESKTOP</span>
-            <h3>Pair Ablation binary analysis with Zoe offline triage.</h3>
-            <p>
-              <strong>Zoe</strong> runs alongside <strong>Ablation + GEM</strong> to summarize disassembled functions without sending untrusted binary bytes to external clouds. Launch standalone desktop mode with <code>gem launch --no-agent</code>, try <a href="../zoe/index.html">Zoe</a>, or browse all installers on <a href="../downloads/index.html">Downloads</a>.
-            </p>
-          </div>
-        </aside>
-
-        <div id="workbench-preview" class="ab-bench-wrap" aria-labelledby="abBenchHeading" role="region">
-          <div class="ab-bench-head">
-            <div>
-              <span class="zs-kicker zs-kicker-teal">INTERACTIVE 3-PANE RE BENCH</span>
-              <h3 id="abBenchHeading">Inspect BinaryContext, CellGemma Min-Cut &amp; GEM Spatial IR</h3>
-            </div>
-            <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact" data-copy-target="abBenchOut">Copy Trace</button>
-          </div>
-
-          <div class="zs-bench-3pane">
-            <div class="zs-bench-pane">
-              <div class="zs-pane-label-row">
-                <h3>1. Target Binary</h3>
-                <span class="zs-chassis-code">SHA-256 CACHE</span>
-              </div>
-              <div id="abBenchSamples" class="zs-preset-stack" role="tablist" aria-label="Select binary target sample"></div>
-            </div>
-
-            <div class="zs-bench-pane">
-              <div class="zs-pane-label-row">
-                <h3>2. Inspection Stage</h3>
-                <span id="abBenchTitle" class="zs-chassis-code">ARM64 ELF64</span>
-              </div>
-              <div id="abBenchTabs" class="zs-tab-row" role="tablist" aria-label="Select inspection stage"></div>
-              <pre id="abBenchOut" class="zs-disasm-trace" aria-live="polite"></pre>
-            </div>
-
-            <div class="zs-bench-pane">
-              <div class="zs-pane-label-row">
-                <h3>3. Safety &amp; Decision Gate</h3>
-                <span id="abBenchRegime" class="zs-regime-badge is-act">ANSWER</span>
-              </div>
-              <p id="abBenchSummary" class="ab-bench-summary"></p>
-              <div class="ab-bench-meta">
-                <div class="ab-bench-kv">
-                  <span>Decision Gate</span>
-                  <strong id="abBenchAtau">ANSWER (1 focused sink path)</strong>
-                </div>
-                <div class="ab-bench-kv">
-                  <span>Safety Gate</span>
-                  <strong id="abBenchFence">[UNTRUSTED_BINARY_CONTEXT] Fenced</strong>
-                </div>
-                <div class="ab-bench-kv">
-                  <span>Receipt</span>
-                  <strong id="abBenchReceipt">SHA-384 Merkle · shell=False</strong>
-                </div>
-              </div>
-            </div>
+        <div class="stage-meta">
+          <div class="stage-copy">
+            <h2 class="stage-title" id="ablation-stage-2-pipeline-title">Behavioral Fingerprinting Pipeline</h2>
+            <p class="stage-caption">Semantic fingerprinting matches function behavior by structure rather than fragile compiler byte patterns.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="all-capabilities" class="zs-section" aria-labelledby="abAllCapsHeading">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker">COMPLETE REPOSITORY INVENTORY &middot; 10 DOMAINS &middot; 135 CURATED CAPABILITIES</span>
-          <h2 id="abAllCapsHeading">Every Capability Shipped in Ablation</h2>
-          <p class="zs-lead">
-            Ablation groups <strong>135 curated capabilities</strong> into 10 technical domains below. Those entries map to <strong>402 audited records</strong> across 407 source files in <code class="code-hash">docs/capability-audit/SUMMARY.md</code> (343 analyzers, 102 modules, and 14 sweeps).
-          </p>
-        </header>
+    <section class="stage-section" id="ablation-stage-3-taint" aria-labelledby="ablation-stage-3-taint-title">
+      <div class="shell">
+        <div class="stage-frame">
+          <svg class="stage-svg" viewBox="0 0 1120 560" role="img" aria-label="ABL∀TION analyst interface and cross-binary taint tracking" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="as3Grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="560" fill="#0A0A0E"/>
+  <rect width="1120" height="560" fill="url(#as3Grid)"/>
 
-        <div class="ab-catalog-box">
-          <div class="ab-catalog-controls">
-            <div class="ab-search-field">
-              <label for="abCapSearch" class="ab-search-label">Filter 135 Capabilities</label>
-              <div class="ab-catalog-search-row">
-                <input id="abCapSearch" type="search" class="ab-search-input" placeholder="Filter by ISA, analyzer, protocol, or file path (e.g., arm64, taint, sarif)..." autocomplete="off">
-                <button type="button" id="abCapResetBtn" class="zs-btn zs-btn-ghost zs-btn-compact" hidden>Reset Filter</button>
-              </div>
-            </div>
-            <span class="ab-catalog-ledger-pill">135 Curated &middot; 402 Audited Records</span>
-          </div>
-          <div id="abCapTabs" class="ab-tab-strip" role="tablist" aria-label="Ablation Capability Domains"></div>
-          <p id="abCapStatus" class="isa-status-note" aria-live="polite">Loading 10 capability domains...</p>
-          <div id="abCapGrid" class="ab-cap-grid"></div>
+  <!-- Analyst Interface Monolith -->
+  <rect x="52" y="48" width="1016" height="464" rx="16" fill="#0E0E13" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <line x1="53" y1="48.5" x2="1067" y2="48.5" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <line x1="52" y1="102" x2="1068" y2="102" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="82" y="79" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">ABL∀TION · ANALYST STAGE</text>
+  <text x="1036" y="79" text-anchor="end" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">CROSS-BINARY TAINT</text>
+
+  <!-- Left Module Outline -->
+  <line x1="278" y1="102" x2="278" y2="512" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <g font-family="ui-monospace, monospace">
+    <text x="82" y="142" fill="#8A8A94" font-size="10" letter-spacing="1.8">LINKED MODULES</text>
+    <rect x="82" y="162" width="168" height="52" rx="8" fill="#14141C" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <text x="100" y="192" fill="#F5F5F7" font-size="11">libnet_parse.so</text>
+
+    <rect x="82" y="228" width="168" height="52" rx="8" fill="#14141C" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <text x="100" y="258" fill="#F5F5F7" font-size="11">auth_daemon.bin</text>
+
+    <rect x="82" y="294" width="168" height="52" rx="8" fill="#0B0B10" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    <text x="100" y="324" fill="#8A8A94" font-size="11">crypto_core.so</text>
+  </g>
+
+  <!-- Right Cross-Binary Taint Canvas -->
+  <!-- Binary A Zone -->
+  <rect x="316" y="142" width="318" height="328" rx="12" fill="#09090D" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+  <text x="340" y="174" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">BINARY A · PARSER</text>
+
+  <!-- Binary B Zone -->
+  <rect x="712" y="142" width="318" height="328" rx="12" fill="#09090D" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+  <text x="736" y="174" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">BINARY B · DAEMON</text>
+
+  <!-- IPC Boundary Line -->
+  <line x1="673" y1="142" x2="673" y2="470" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="4 6"/>
+  <text x="673" y="492" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.6">BOUNDARY</text>
+
+  <!-- Taint Path Nodes -->
+  <rect x="348" y="218" width="144" height="52" rx="8" fill="#0E0E13" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+  <text x="420" y="248" text-anchor="middle" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="10.5">TAINT SOURCE</text>
+
+  <rect x="462" y="346" width="144" height="52" rx="8" fill="#0E0E13" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+  <text x="534" y="376" text-anchor="middle" fill="#C8C8D0" font-family="ui-monospace, monospace" font-size="10.5">IPC DISPATCH</text>
+
+  <rect x="744" y="256" width="144" height="52" rx="8" fill="#0E0E13" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+  <text x="816" y="286" text-anchor="middle" fill="#C8C8D0" font-family="ui-monospace, monospace" font-size="10.5">HANDOFF NODE</text>
+
+  <rect x="854" y="366" width="144" height="52" rx="8" fill="#14141D" stroke="#F5F5F7" stroke-width="1.5"/>
+  <text x="926" y="396" text-anchor="middle" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="10.5">CRITICAL SINK</text>
+
+  <!-- Illuminated Taint Flow Conduit -->
+  <path d="M 420 270 C 420 326, 462 372, 462 372" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.8"/>
+  <path d="M 606 372 C 674 372, 678 282, 744 282" fill="none" stroke="#F5F5F7" stroke-width="2.2"/>
+  <path d="M 816 308 C 816 350, 854 392, 854 392" fill="none" stroke="#F5F5F7" stroke-width="2.2"/>
+  <circle cx="984" cy="378" r="4" fill="#F5F5F7" class="svg-pulse"/>
+</svg>
         </div>
-      </div>
-    </section>
-
-    <section id="why-different" class="zs-section zs-section-alt" aria-labelledby="abWhyHeading">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker zs-kicker-teal">WHY ABLATION IS RADICALLY DIFFERENT</span>
-          <h2 id="abWhyHeading">Why Analysts Choose Ablation Over Passive Suites</h2>
-        </header>
-
-        <div id="abWhyGrid" class="ab-why-grid"></div>
-
-        <div class="ab-table-scroll-cue" aria-hidden="true">
-          <span>COMPARISON MATRIX &middot; 4 COLUMNS</span>
-          <span>Scroll horizontally &rarr;</span>
-        </div>
-        <div class="ab-compare-wrap" role="region" tabindex="0" aria-label="Feature comparison between Ablation, proprietary legacy suites, and open-source viewers">
-          <table class="ab-compare-table">
-            <thead>
-              <tr>
-                <th scope="col">Capability &amp; Architecture</th>
-                <th scope="col" class="is-ablation-col">Ablation v3.0 + GEM (Open Suite)</th>
-                <th scope="col">Proprietary Legacy Suites</th>
-                <th scope="col">Open-Source Viewers</th>
-              </tr>
-            </thead>
-            <tbody id="abCompareBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="documentation" class="zs-section" aria-labelledby="abDocsHeading">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker">COMPLETE DOCUMENTATION HUB &middot; 10 GUIDES &middot; 620 MODULE REFERENCES</span>
-          <h2 id="abDocsHeading">Ablation Documentation Center</h2>
-        </header>
-
-        <div class="ab-docs-shell">
-          <div id="abDocTabs" class="ab-tab-strip" role="tablist" aria-label="Ablation Documentation Guides"></div>
-          <article id="abDocReader" class="ab-doc-reader" aria-live="polite"></article>
-
-          <div class="ab-ref-explorer" aria-labelledby="abRefHeading" role="region">
-            <div class="ab-ref-head">
-              <div>
-                <span class="zs-kicker zs-kicker-teal">FULL MODULE REFERENCE CATALOG</span>
-                <h3 id="abRefHeading">Search All 620 Module Reference Documents</h3>
-              </div>
-              <div class="ab-ref-search-wrap ab-search-field">
-                <label for="abRefSearch" class="ab-search-label">Filter 620 Module Docs</label>
-                <div class="ab-ref-search-row">
-                  <input id="abRefSearch" type="search" class="ab-search-input" placeholder="Search 620 module docs (e.g., taint, xcoff, elf, z3, yara, tricore)..." autocomplete="off">
-                  <button type="button" id="abRefResetBtn" class="zs-btn zs-btn-ghost zs-btn-compact" hidden>Clear Search</button>
-                </div>
-              </div>
-            </div>
-            <p id="abRefStatus" class="isa-status-note" aria-live="polite">Loading 620 module reference documents...</p>
-            <div id="abRefGrid" class="ab-ref-grid"></div>
-            <div class="ab-ref-more-wrap">
-              <button type="button" id="abRefMoreBtn" class="zs-btn zs-btn-ghost" hidden>Show More Module Docs</button>
-            </div>
+        <div class="stage-meta">
+          <div class="stage-copy">
+            <h2 class="stage-title" id="ablation-stage-3-taint-title">Cross-Binary Taint Tracking</h2>
+            <p class="stage-caption">Analysts trace untrusted inputs across module boundaries inside one restrained inspection surface.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="dual-mode" class="zs-section zs-section-alt">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker zs-kicker-teal">EXECUTION &amp; RUNTIME ROUTING</span>
-          <h2>Offline Safety Default &amp; Provider-Agnostic BYO Runtime</h2>
-          <p class="zs-lead">
-            Ablation runs offline with Zoe Safety Net and Gear-1 by default. You can also connect a loopback server or external CLI behind DLP redaction and <code>[UNTRUSTED_BINARY_CONTEXT]</code> fences.
-          </p>
-        </header>
-
-        <div class="book-spread">
-          <div class="spread-page spread-left">
-            <div class="spread-folio-bar">
-              <span>FOLIO I &middot; EXECUTION ROUTING</span>
-              <span class="spread-folio-num">P. 01</span>
-            </div>
-            <div class="mode-group-label">Zoe Offline Safety Default</div>
-            <div id="ablationModeTabsFree" class="mode-tab-list" role="tablist" aria-label="Zoe Offline Safety Execution Modes"></div>
-
-            <div class="mode-group-label">BYO Any LLM &amp; External Agent</div>
-            <div id="ablationModeTabsByo" class="mode-tab-list" role="tablist" aria-label="BYO Runtime and External CLI Modes"></div>
-
-            <div class="quickstart-box">
-              <div class="qs-head">Grounded Ablation + GEM CLI Entrypoints</div>
-              <div class="qs-pills">
-                <code class="code-wrap">ablation gui &lt;binary&gt;</code>
-                <code>ablation zoe --repl</code>
-                <code class="code-wrap">ablation module create &lt;name&gt; --binary &lt;bin&gt; --register</code>
-                <code class="code-wrap">ablation safety --prompt "..." --json</code>
-                <code class="code-wrap">ablation super-re &lt;binary&gt; --json</code>
-                <code class="code-wrap">ablation headless &lt;bin...&gt; --sarif out.sarif</code>
-                <code>ablation tiers</code>
-                <code class="code-wrap">ablation --accessible --no-color tiers</code>
-                <code>gem launch --no-agent</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="spread-gutter" aria-hidden="true"></div>
-
-          <div class="spread-page spread-right" aria-live="polite">
-            <div class="spread-folio-bar">
-              <span>FOLIO II &middot; RUNTIME TELEMETRY</span>
-              <span class="spread-folio-num">P. 02</span>
-            </div>
-            <div class="velvet-terminal">
-              <div class="term-chrome">
-                <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                <span class="term-title" id="modeTermBar">ABLATION &middot; ZOE SAFETY DEFAULT</span>
-                <span class="term-badge" id="modeBadge">ZOE DEFAULT</span>
-              </div>
-              <div class="term-content">
-                <h3 id="modeTitle">ZOE Offline Auto Mode (Default Safety Net)</h3>
-                <div class="code-copy-block term-cmd-wrap">
-                  <pre><span class="term-prompt">$ </span><code id="modeCmd">ablation gui firmware.bin</code></pre>
-                  <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact" data-copy-target="modeCmd">Copy</button>
-                </div>
-
-                <div class="term-specs">
-                  <div class="spec-row">
-                    <span>Runtime</span>
-                    <strong id="modeProvider">Zoe Safety Net (local deterministic runtime + Gear-1 safe-mode fallback)</strong>
-                  </div>
-                  <div class="spec-row">
-                    <span>Execution</span>
-                    <strong id="modeTokens">Local offline by default</strong>
-                  </div>
-                  <div class="spec-row">
-                    <span>Safety Gate</span>
-                    <strong id="modeGate">ZoeSafetyNet DLP + Answer / Ask / Abstain Gate</strong>
-                  </div>
-                </div>
-
-                <p class="term-desc" id="modeSummary"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="isas" class="zs-section">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker">37+ SUPPORTED TARGETS</span>
-          <h2>CPUs, ECUs, Silicon &amp; VMs</h2>
-        </header>
-
-        <details class="folio-details" open>
-          <summary>Browse All 37 Supported CPUs, ECUs, FPGAs &amp; VMs</summary>
-          <div>
-            <div id="isaFilterBar" class="filter-pills centered-pills" role="tablist" aria-label="Filter ISA and Target Categories">
-              <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-isa-filter="all">All (37)</button>
-              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="native">CPUs (21)</button>
-              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="automotive">ECUs (6)</button>
-              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="fpga">FPGA (2)</button>
-              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-isa-filter="vm">VMs (8)</button>
-            </div>
-
-            <div id="isaCountStatus" class="isa-status-note" aria-live="polite">37 of 37 targets</div>
-            <div id="isaMatrixGrid" class="isa-grid"></div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section id="screenshots" class="zs-section zs-section-alt">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker zs-kicker-teal">WORKBENCH VECTOR PLATES</span>
-          <h2>GEM &amp; Ablation Vector Crests</h2>
-        </header>
-
-        <div id="ablationGalleryGrid" class="gallery-grid ablation-gallery-grid"></div>
-      </div>
-    </section>
-
-    <section id="security" class="zs-section">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker">SAFETY, ZOE HUB &amp; ACCESSIBILITY</span>
-          <h2>Zoe Safety Net, ZOE Hub, Custom Modules &amp; Accessibility</h2>
-        </header>
-
-        <div class="capability-grid ablation-security-grid">
-          <article class="zs-card">
-            <span class="zs-kicker">ZOE SAFETY NET &middot; ablation/zoe_stem/safety_net.py</span>
-            <h3>Zoe Stability &amp; Security Firewall</h3>
-            <p>Runs the Answer / Ask / Abstain gate and scrubs secrets before NFKD homoglyph checks. Fences binary strings inside <code>[UNTRUSTED_BINARY_CONTEXT]</code>, enforces <code>external_actions=0</code> and <code>user_agent_own_risk</code> notices, and signs 96-hex SHA-384 Merkle receipts.</p>
-          </article>
-
-          <article id="module-builder" class="zs-card">
-            <span class="zs-kicker">LIVE CUSTOM MODULE BUILDER &middot; ablation/module_builder.py</span>
-            <h3>Build Modules While Reverse Engineering</h3>
-            <p>Scaffold <code>scanner</code>, <code>parser</code>, <code>taint</code>, and <code>analyzer</code> templates via <code>ablation module create</code> or GEM Lab <code>Alt+M</code>, backed by two-pass AST static validation, <code>fcntl.flock</code> locking, and fail-closed SHA-256 registry pinning.</p>
-          </article>
-
-          <article class="zs-card">
-            <span class="zs-kicker">BOILERPLATE SUBTRACTION &amp; HEADLESS &middot; cellgemma_re.py &amp; headless.py</span>
-            <h3>CellGemma Residual RE &amp; Headless SARIF</h3>
-            <p><code>CellGemmaResidualAnalyzer</code> runs CRT/libc boilerplate mean-shift subtraction, Cooper-Harvey-Kennedy CFG dominators, and Edmonds-Karp min-cut; <code>HeadlessEngine</code> emits batch JSON, SARIF 2.1.0, and SHA-384 receipts.</p>
-          </article>
-
-          <article id="accessibility" class="zs-card">
-            <span class="zs-kicker">WCAG AA/AAA &middot; a11y_cli.py, emblem.py &amp; gem-lab/</span>
-            <h3>Full Accessibility for Disabilities</h3>
-            <p>Supports <code>--accessible</code>, <code>--no-color</code>, <code>NO_COLOR</code>, <code>--json</code>, screen-reader terminal ruby-sprout emblem rendering (<code>ablation/emblem.py</code>), WCAG AAA contrast, colorblind palettes, 85%-200% zoom, reduced motion, and full keyboard navigation.</p>
-          </article>
-        </div>
-
-        <div id="zoe-hub" class="ab-zoe-hub-grid" aria-label="Embedded ZOE allgems Hub and 9 Locked Components" role="group">
-          <article class="ab-cap-card">
-            <span class="zs-kicker zs-kicker-teal">ablation/zoe/guiai-lab/</span>
-            <h3>ZOE allgems Orbital Shell</h3>
-            <p>Unified Cognitive Field, Bayesian memory, and replayable SHA-256 knowledge graph linking host <code>ablation/</code> and <code>gem-lab/</code> via <code>ZOE_ABLATION_ROOT</code> with zero automatic model downloads.</p>
-          </article>
-          <article class="ab-cap-card">
-            <span class="zs-kicker zs-kicker-teal">ablation/zoe/components.lock.json</span>
-            <h3>9 Locked GEM &amp; Security Components</h3>
-            <p>Locks <code class="code-hash">graphics-environment-manager</code>, <code>gem-helen</code>, <code>brain-gem</code>, <code>cerotto</code>, <code>next-token-predictability</code>, <code>kevlar</code> (tool-proxy firewall &amp; content disarm), <code>pdf-signature-toolkit</code>, <code>Chalkboard</code>, and <code>ablation</code>.</p>
-          </article>
-          <article class="ab-cap-card">
-            <span class="zs-kicker zs-kicker-teal">ablation/zoe/paper/zoe-for-everyone.pdf</span>
-            <h3>Decision Gate &amp; Proof Packets</h3>
-            <p>Includes <code>zoe.pdf</code> and <code>zoe-for-everyone.pdf</code> documenting the Answer / Ask / Abstain decision gate alongside reproducible verification packets and <a href="../values/index.html">Zoe's Constitution</a>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="verification" class="zs-section zs-section-alt">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker zs-kicker-teal">VERIFIED SUITES &amp; STANDARDS</span>
-          <h2>Test Counts &amp; Standards</h2>
-        </header>
-
-        <details class="folio-details" open>
-          <summary>Inspect Verification Matrix &amp; Standards (2,999 Pytest &middot; 32/32 MET Controls)</summary>
-          <div class="velvet-plate verification-plate">
-            <div class="verif-head">
-              <div>
-                <span class="pill-emerald">DIRECTLY EXECUTED</span>
-                <h3>Verification Matrix</h3>
-              </div>
-              <span class="verif-py">Python 3.10+ &middot; 3.14.4</span>
-            </div>
-
-            <div class="verif-kpi-grid">
-              <div class="verif-kpi">
-                <span class="verif-label">Pytest Corpus</span>
-                <strong class="verif-num">2,999</strong>
-                <small>Static &amp; taint suites</small>
-              </div>
-              <div class="verif-kpi">
-                <span class="verif-label">CellGemma &amp; Stem</span>
-                <strong class="verif-num">65 / 65</strong>
-                <small>58 subtests + CellGemma CFG</small>
-              </div>
-              <div class="verif-kpi">
-                <span class="verif-label">ISO 26262 TCL3</span>
-                <strong class="verif-num">93 / 93</strong>
-                <small>16 taint engines &middot; 85.29% coverage gate</small>
-              </div>
-              <div class="verif-kpi">
-                <span class="verif-label">Conformance &amp; APK</span>
-                <strong class="verif-num">120 PASS</strong>
-                <small>ABI &amp; DEX/JNI (2 skip)</small>
-              </div>
-              <div class="verif-kpi">
-                <span class="verif-label">GEM &amp; Spatial IR</span>
-                <strong class="verif-num">13/13 + 35/35</strong>
-                <small>58 subtests + Xephyr</small>
-              </div>
-              <div class="verif-kpi">
-                <span class="verif-label">Zoe Safety &amp; Defense</span>
-                <strong class="verif-num">26/26 PASS</strong>
-                <small>DLP, Merkle &amp; service gates</small>
-              </div>
-            </div>
-
-            <div class="standards-strip" aria-label="Standards and Compliance Frameworks" role="group">
-              <article class="std-card">
-                <span class="zs-kicker zs-kicker-teal">AUTOMOTIVE</span>
-                <h3>ISO 26262 TCL3</h3>
-                <p>85.29% coverage gate with 21 known-anomaly catalogs.</p>
-              </article>
-              <article class="std-card">
-                <span class="zs-kicker zs-kicker-teal">SUPPLY CHAIN</span>
-                <h3>NIST SP 800-218</h3>
-                <p>32/32 MET control rows across 8 frameworks + SARIF 2.1.0.</p>
-              </article>
-              <article class="std-card">
-                <span class="zs-kicker zs-kicker-teal">DEFENSE</span>
-                <h3>CISA &amp; MIL-HDBK-115C</h3>
-                <p>Loopback URLs and <code>shell=False</code> execution.</p>
-              </article>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section id="editions" class="zs-section">
-      <div class="zs-shell">
-        <header class="zs-head zs-head-folio">
-          <span class="zs-kicker">OPEN WORKSTATION &amp; FLEET EDITIONS</span>
-          <h2>Workstation, Symbolic Z3 &amp; CI/CD Fleet Profiles.</h2>
-          <p class="zs-lead">
-            Inspect any open Ablation profile below, pair it with Zoe Research Partner editions, or clone directly from <a href="https://github.com/Nicholas-Michael-Kloster">GitHub</a> and verify checksums in <a href="../buy/index.html">Editions &amp; Integrity</a>.
-          </p>
-        </header>
-
-        <div id="ablationTiersGrid" class="tiers-grid tiers-4col"></div>
-
-        <div class="ab-open-access-banner" aria-label="Ablation Collaboration Modules Statement" role="group">
-          <span class="zs-kicker zs-kicker-teal">COLLABORATION &amp; DISTRIBUTED LAB MODULES</span>
-          <h3>Teams Collaboration &middot; Distributed Lab Coordinator</h3>
-          <p>
-            Teams running <strong>Ablation Expert</strong> or <strong>Ablation Ultimate</strong> profiles can enable Git-backed <strong>Teams Collaboration</strong> annotation bundles and on-premise <strong>Distributed Lab Coordinator</strong> worker pools.
-          </p>
-        </div>
-
-        <div id="universal-setup" class="ab-setup-box" aria-labelledby="abSetupHeading" role="region">
-          <div class="ab-setup-head">
-            <div>
-              <span class="zs-kicker zs-kicker-teal">UNIVERSAL OS INSTALLER &amp; GEM WORKBENCH CONFIGURATOR</span>
-              <h3 id="abSetupHeading">Choose Target OS &amp; Install Profile: 1. Ablation + GEM vs 2. CLI Only</h3>
-            </div>
-            <span id="abSetupRuntimeBadge" class="pill-emerald">CHECKSUM-VERIFIED BOOTSTRAP</span>
-          </div>
-          <p class="ab-setup-lead">
-            Every edition includes the cross-platform <code>forall.py</code> setup script and offline wheelhouse checks for Linux, Windows x64, and macOS. Select an operating system and profile to view the install commands and GEM workspace handshake.
-          </p>
-
-          <div class="ab-os-cards-grid" aria-label="Air-gapped host operating system installation profiles" role="group">
-            <article class="ab-os-card is-active" data-os-card="linux">
-              <div class="ab-os-card-top">
-                <span class="ab-os-tag">LINUX &middot; GTK3 / WAYLAND / X11</span>
-                <span class="ab-os-airgap-pill">AIR-GAPPED</span>
-              </div>
-              <h4>Linux Workstation &amp; Build Fleets</h4>
-              <p>300-DPI GTK3/Cairo visual workbench plus zero-display headless container CLI verified via offline SHA-384 wheelhouse.</p>
-              <div class="ab-os-card-meta">
-                <span class="ab-os-wheel">x86_64 &amp; ARM64 &middot; shell=False</span>
-                <button type="button" class="ab-os-select-btn" data-select-os="linux" aria-pressed="true">Selected OS</button>
-              </div>
-            </article>
-
-            <article class="ab-os-card" data-os-card="windows">
-              <div class="ab-os-card-top">
-                <span class="ab-os-tag">WINDOWS 10/11 X64 &middot; TCL/TK</span>
-                <span class="ab-os-airgap-pill">AIR-GAPPED</span>
-              </div>
-              <h4>Windows x64 Desktop &amp; PowerShell</h4>
-              <p>Self-contained Tcl/Tk + VDI desktop bench with native PE/COFF/SEH, kernel IOCTL taint, and zero external runtime downloads.</p>
-              <div class="ab-os-card-meta">
-                <span class="ab-os-wheel">PE64 / WDK &middot; DLP Fenced</span>
-                <button type="button" class="ab-os-select-btn" data-select-os="windows" aria-pressed="false">Select Windows</button>
-              </div>
-            </article>
-
-            <article class="ab-os-card" data-os-card="macos">
-              <div class="ab-os-card-top">
-                <span class="ab-os-tag">MACOS &middot; GEM.APP BUNDLE</span>
-                <span class="ab-os-airgap-pill">AIR-GAPPED</span>
-              </div>
-              <h4>macOS Universal Retina Bundle</h4>
-              <p>Local <code>GEM.app</code> bundle builder for ARM64 &amp; x86_64 with Universal Mach-O PAC/BTI lifting and zero cloud egress.</p>
-              <div class="ab-os-card-meta">
-                <span class="ab-os-wheel">ARM64 &amp; x86_64 &middot; Mach-O</span>
-                <button type="button" class="ab-os-select-btn" data-select-os="macos" aria-pressed="false">Select macOS</button>
-              </div>
-            </article>
-          </div>
-
-          <div class="ab-setup-controls">
-            <div class="ab-setup-group">
-              <span class="ab-setup-lbl">Host Operating System:</span>
-              <div id="abSetupOsTabs" class="ab-tab-strip" role="tablist" aria-label="Select host operating system">
-                <button type="button" class="ab-tab-btn is-active" role="tab" aria-selected="true" data-setup-os="linux">Linux (GTK3 / Cairo / Wayland)</button>
-                <button type="button" class="ab-tab-btn" role="tab" aria-selected="false" data-setup-os="windows">Windows 10/11 x64 (Tcl/Tk)</button>
-                <button type="button" class="ab-tab-btn" role="tab" aria-selected="false" data-setup-os="macos">macOS (GEM.app Bundle)</button>
-              </div>
-            </div>
-
-            <div class="ab-setup-group">
-              <span class="ab-setup-lbl">Deployment Mode:</span>
-              <div id="abSetupModeTabs" class="ab-tab-strip" role="tablist" aria-label="Select Ablation installation profile">
-                <button type="button" class="ab-tab-btn is-active" role="tab" aria-selected="true" data-setup-mode="gem">1. GEM: Ablation + GEM Workbench (Default)</button>
-                <button type="button" class="ab-tab-btn" role="tab" aria-selected="false" data-setup-mode="cli">2. CLI Only (Headless &amp; CI/CD)</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="ab-setup-terminal" aria-live="polite">
-            <div class="ab-setup-term-bar">
-              <strong id="abSetupTitle">Linux Workstation :: 1. GEM (Ablation + GEM Visual Workbench)</strong>
-              <button type="button" class="zs-btn zs-btn-ghost zs-btn-compact" data-copy-target="abSetupCmdOut">Copy Commands</button>
-            </div>
-            <pre class="ab-doc-code"><code id="abSetupCmdOut">python3 forall.py --profile gem --verify-sha384
-gem launch --no-agent &amp;&amp; gem state
-ablation gui firmware.bin   # Left: Ablation Lab | Right: Zoe Stability &amp; Security</code></pre>
-            <ul id="abSetupChecks" class="ab-setup-checks"></ul>
-          </div>
-        </div>
-
-        <div id="open-access" class="ablation-access-plate" aria-labelledby="ablationAccessHeading" role="region">
-          <span class="zs-kicker">OPEN EDITIONS, INTEGRITY MANIFEST &amp; VALUES</span>
-          <h3 id="ablationAccessHeading">Verify Checksums Locally &amp; Export Environment Manifests</h3>
-          <p class="tier-cadence">Home &middot; Essential &middot; Expert &middot; Ultimate &middot; Teams Collaboration &middot; Distributed Lab Coordinator.</p>
-
-          <div class="ablation-access-steps">
-            <div class="ablation-access-step">
-              <strong>1. Inspect Capabilities &amp; Docs</strong>
-              <p>Browse all 10 capability domains, 32/32 MET standards, 21 known anomalies, 9 playbooks, and 620 module reference documents directly on this page.</p>
-            </div>
-            <div class="ablation-access-step">
-              <strong>2. Configure Environment &amp; Checksums</strong>
-              <p>Build a deterministic environment manifest and verify SHA-256 / SHA-384 integrity checksums in <a href="../buy/index.html">Editions &amp; Integrity</a>.</p>
-            </div>
-            <div class="ablation-access-step">
-              <strong>3. Explore Zoe &amp; Values</strong>
-              <p>Try multi-turn offline research partner conversations in <a href="../zoe/index.html">Zoe's Room</a> or read our <a href="../values/index.html">No-Deception Values &amp; Constitution</a>.</p>
-            </div>
-          </div>
-
-          <div class="ablation-access-actions">
-            <a class="zs-btn zs-btn-primary" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/forall.py" rel="noopener noreferrer">Download Universal Installer (forall.py)</a>
-            <a class="zs-btn zs-btn-ghost" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/GEM-Linux.zip" rel="noopener noreferrer">GEM Linux (.zip)</a>
-            <a class="zs-btn zs-btn-ghost" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/GEM-macOS.zip" rel="noopener noreferrer">GEM macOS (.zip)</a>
-            <a class="zs-btn zs-btn-ghost" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/GEM-Windows-Native.zip" rel="noopener noreferrer">GEM Windows (.zip)</a>
-            <a class="zs-btn zs-btn-ghost" href="../downloads/index.html#dl-ablation-gem">All Packages &amp; GEM OS ISOs &rarr;</a>
-            <a class="zs-btn zs-btn-quiet" href="../buy/index.html">SHA-384 Checksums</a>
-            <button type="button" class="zs-btn zs-btn-quiet" data-copy-target="ablationContactEmail">Copy Contact Email</button>
-          </div>
-          <p class="tier-cadence">Technical &amp; research inquiries: <code class="code-hash" id="ablationContactEmail">ablation@nuclide-research.com</code> &middot; <a href="mailto:ablation@nuclide-research.com">Send Email</a> &middot; Zoe inquiries: <a href="mailto:zoe@nuclide-research.com">zoe@nuclide-research.com</a></p>
-        </div>
-
-        <div id="byo-runtime" class="capability-grid ablation-security-grid">
-          <article class="zs-card">
-            <span class="zs-kicker zs-kicker-teal">OFFLINE SAFETY DEFAULT</span>
-            <h3>Local Offline Runtime &amp; Gear-1</h3>
-            <p>Runs locally with zero external network calls by default: deterministic Gear-1 static triage paired with local offline safety fencing and Answer / Ask / Abstain decision telemetry.</p>
-          </article>
-          <article class="zs-card">
-            <span class="zs-kicker zs-kicker-teal">WORKSTATION LOOPBACK</span>
-            <h3>Loopback Workstation Server</h3>
-            <p>Connect any local workstation inference process on <code>127.0.0.1</code> behind Ablation's loopback-only SSRF guard and ordered outbound DLP redaction.</p>
-          </article>
-          <article id="headless" class="zs-card">
-            <span class="zs-kicker">CI/CD &amp; FLEETS</span>
-            <h3>Ablation Headless CLI</h3>
-            <p><code class="code-wrap">ablation headless *.elf --sarif out.sarif</code> + <code>HeadlessEngine</code> Python API included in the <strong>Ablation Ultimate</strong> profile for CI/CD fleets.</p>
-          </article>
-          <article class="zs-card">
-            <span class="zs-kicker">RESIDUAL CFG ENGINE</span>
-            <h3>CellGemma CFG Min-Cut</h3>
-            <p><code>ablation super-re fw.bin</code> for CRT/libc boilerplate subtraction, Cooper-Harvey-Kennedy CFG dominators, and Edmonds-Karp min-cut.</p>
-          </article>
-        </div>
-
-        <details class="folio-details">
-          <summary>Edition Profiles &amp; Epistemic Scope Note</summary>
-          <div>
-            <p class="license-footnote">
-              Ablation includes four open workstation profiles: Home, Essential (2 lifter packs + SARIF 2.1.0), Expert (6 Z3 taint packs + CellGemma), and Ultimate (all 37+ ISAs + Headless CI/CD). Teams Collaboration and Distributed Lab Coordinator modules extend Expert and Ultimate nodes, while Zoe's Answer / Ask / Abstain gate supplies bounded diagnostic guidance only.
-            </p>
-          </div>
-        </details>
       </div>
     </section>
   </main>
 
-  <footer class="zs-footer" aria-label="Nuclide Research footer">
-    <div class="zs-shell">
-      <div class="zs-footer-grid">
-        <div>
-          <h3>Nuclide Research</h3>
-          <ul>
-            <li><a href="../index.html">Home (Zoe | Ablation)</a></li>
-            <li><a href="../zoe/index.html">Zoe Conversation Room</a></li>
-            <li><a href="./index.html">Ablation v3.0 + GEM</a></li>
-            <li><a href="../ablation-v3/index.html">Ablation v3.0 + GEM Master Portal</a></li>
-            <li><a href="../downloads/index.html">Downloads Center</a></li>
-            <li><a href="../buy/index.html">Open Editions &amp; Integrity</a></li>
-            <li><a href="../values/index.html">Values &amp; Constitution</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Ablation + GEM Workbench</h3>
-          <ul>
-            <li><a href="#workbench-preview">3-Pane RE Bench</a></li>
-            <li><a href="#all-capabilities">135 Capabilities</a></li>
-            <li><a href="#documentation">620 Module Docs</a></li>
-            <li><a href="#universal-setup">Universal OS Setup</a></li>
-            <li><a href="#editions">Open Editions &amp; Profiles</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Integrity &amp; Public GitHub</h3>
-          <ul>
-            <li><a href="https://github.com/Nicholas-Michael-Kloster">github.com/Nicholas-Michael-Kloster</a></li>
-            <li><a href="../buy/index.html#downloads">SHA-256 / SHA-384 Manifest</a></li>
-            <li><a href="../values/index.html#epistemic-firewall">Epistemic Firewall</a></li>
-            <li><a href="mailto:ablation@nuclide-research.com">ablation@nuclide-research.com</a></li>
-            <li><a href="mailto:zoe@nuclide-research.com">zoe@nuclide-research.com</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="zs-invariants-bar" aria-label="Constitutional Invariants" role="group">
-        <span class="zs-inv-pill">advisory_only=True</span>
-        <span class="zs-inv-pill">clinical_action_authorized=False</span>
-        <span class="zs-inv-pill">cure_claim=False</span>
-        <span class="zs-inv-pill">wet_lab_validation_required=True</span>
-        <span class="zs-inv-pill">sentience_claimed=False</span>
-        <span class="zs-inv-pill">zoe_clone_claimed=False</span>
-        <span class="zs-inv-pill">l5_agi_qualified=False</span>
-      </div>
-
-      <p class="zs-colophon">
-        Ablation v3.0 + GEM and Zoe (Creative Intelligence) by Nuclide Research. Computational research and binary verification software only; zero external CDNs, zero covert telemetry, and strict No-Deception boundaries.
-      </p>
+  <footer class="site-footer" aria-label="Nuclide Research">
+    <div class="shell">
+      <p class="footer-line">Nuclide Research · Computational binary research · Advisory only.</p>
     </div>
   </footer>
-
-  <div id="plateLightbox" class="plate-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-describedby="lightboxCaption" hidden>
-    <div class="lightbox-dialog">
-      <div class="lightbox-bar">
-        <span id="lightboxTag" class="hub-tag"></span>
-        <button type="button" id="lightboxClose" class="zs-btn zs-btn-ghost zs-btn-compact" aria-label="Close vector crest preview">Close (Esc)</button>
-      </div>
-      <div class="lightbox-body">
-        <img id="lightboxImg" src="../assets/zoe-gem.svg" alt="GEM vector crest preview" width="640" height="480" decoding="async" class="lightbox-img">
-        <div id="lightboxPlateNav" class="lightbox-plate-nav" role="group" aria-label="Select vector crest plate"></div>
-        <h3 id="lightboxTitle">GEM &amp; Ablation Vector Crest</h3>
-        <p id="lightboxCaption"></p>
-        <a id="lightboxLink" class="card-link" href="#screenshots">Back to Vector Crests &rarr;</a>
-      </div>
-    </div>
-  </div>
-
-  <script src="../chrome.js?v=zoe64" defer></script>
-  <script src="../split-system.js?v=zoe64" defer></script>
-  <script src="./ablation-docs-data.js?v=zoe64" defer></script>
-  <script src="./ablation.js?v=zoe64" defer></script>
 </body>
 </html>
