@@ -641,17 +641,20 @@ test("Unified Architecture sections, SVG polygon-before-text DOM order, Enter/Sp
   }
 });
 
-test("Home (#firewallStepper, #interactive-labs, aura-synced reticle) and Zoe Room (5 threads, 5 lenses, 3 quick challenges, VM sandbox & honest digest)", () => {
+test("Home (1-click downloads, #interactive-labs, aura-synced reticle) and Zoe Room (5 threads, 5 lenses, 3 quick challenges, VM sandbox & honest digest)", () => {
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const zoeToysJs = fs.readFileSync(path.join(REPO_ROOT, "zoe-toys.js"), "utf8");
   const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe", "index.html"), "utf8");
   const zoeRoomJs = fs.readFileSync(path.join(REPO_ROOT, "zoe", "zoe-room.js"), "utf8");
 
-  // 1. Home #values -> #firewallStepper without .zs-btn-primary
-  const valuesSection = extractElementOuterHtmlById(homeHtml, "values");
-  assert.ok(valuesSection.includes('id="firewallStepper"'), "index.html #values must contain id=\"firewallStepper\"");
-  const stepperHtml = extractElementOuterHtmlById(valuesSection, "firewallStepper");
-  assert.equal(/zs-btn-primary/.test(stepperHtml), false, "#firewallStepper must NOT contain .zs-btn-primary (Rule-of-One)");
+  // 1. Home #downloads exposes all 4 flagship 1-click product cards
+  for (const cardId of ["dl-zoe", "dl-ablation", "dl-gem-os", "dl-frontier-os"]) {
+    assert.ok(homeHtml.includes(`id="${cardId}"`), `index.html must contain id="${cardId}"`);
+  }
+  assert.ok(
+    zoeHtml.includes("https://github.com/Nicholas-Michael-Kloster/Zoe/releases/download/v0.9.6-beta/zoe-desktop-v0.9.6-linux.tar.gz"),
+    "zoe/index.html hero must include direct 1-click Zoe Desktop download link"
+  );
 
   // 2. Home #interactive-labs links to ./unified-architecture/index.html#honeycomb-council
   const labsSection = extractElementOuterHtmlById(homeHtml, "interactive-labs");
@@ -817,8 +820,10 @@ test("Search Index & split-system.js Contract: 30 html_page_count, entry_count p
   const requiredTargets = [
     "unified-architecture/index.html#honeycomb-council",
     "unified-architecture/index.html#consensus-bridge",
-    "index.html#firewallStepper",
-    "index.html#decisionDemo",
+    "index.html#dl-zoe",
+    "index.html#dl-ablation",
+    "index.html#dl-gem-os",
+    "index.html#dl-frontier-os",
     "zoe/index.html#zoeDirectorReview",
     "autonomy-lab/index.html",
     "autonomy-lab/index.html#tomography-title",
@@ -871,7 +876,7 @@ test("Search Index & split-system.js Contract: 30 html_page_count, entry_count p
   assert.ok(splitJs.includes("word-uniqueness/index.html"), "split-system.js missing word-uniqueness/index.html");
   assert.ok(splitJs.includes("collected-poems/index.html"), "split-system.js missing collected-poems/index.html");
   assert.ok(splitJs.includes("downloads/index.html"), "split-system.js missing downloads/index.html");
-  assert.ok(splitJs.includes('label: "Checksums"'), "split-system.js DESKTOP_NAV_ITEMS must rename buy label to Checksums");
+  assert.ok(splitJs.includes('label: "Download"') && splitJs.includes("isDownload: true"), "split-system.js DESKTOP_NAV_ITEMS must include prominent Download pill");
 });
 
 test("Labs #complete-arsenal (All 1,009 Repositories and Tools): 36-per-page memory filter, 10 type tabs, 6 domain tabs, cross-links, and zero innerHTML", () => {

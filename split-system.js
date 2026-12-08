@@ -24,28 +24,26 @@
   var ROOT = detectRootPrefix();
 
   var DESKTOP_NAV_ITEMS = [
-    { slug: "home", label: "Overview", path: "index.html", desc: "Nuclide Research platform overview, 3-tab product proof stage & open editions" },
-    { slug: "zoe", label: "Zoe AI", path: "zoe/index.html", desc: "Offline Zoe conversation room, Creative Director bench & Answer / Ask / Abstain firewall" },
-    { slug: "ablation", label: "Ablation + GEM", path: "ablation/index.html", desc: "37+ ISA static & Z3 symbolic binary analysis workbench and 300-DPI GEM Spatial IR" },
-    { slug: "labs", label: "Labs", path: "labs/index.html", desc: "20 interactive browser tools plus all 1,009 repositories, modules, analyzers & verification suites" },
-    { slug: "papers", label: "Papers", path: "papers/index.html", desc: "12 open-access technical monographs by Nicholas Michael Kloster with BibTeX & live benches" },
-    { slug: "portfolio", label: "Portfolio", path: "portfolio/index.html", desc: "Nicholas Michael Kloster engineering portfolio: 6 assigned CVEs, SafeConvert & hiring dossier" },
-    { slug: "downloads", label: "Downloads", path: "downloads/index.html", desc: "Download Ablation + GEM (Linux/macOS/Windows/.whl), bootable Zoe-GEM UEFI OS ISOs, Zoe Frontier OS, Zoe Desktop & Android, Books I-XV & 12 papers" },
-    { slug: "buy", label: "Checksums", path: "buy/index.html", desc: "Open platform editions, Setup Commands & SHA-384 Merkle integrity manifest" },
-    { slug: "atelier", label: "Atelier", path: "atelier/index.html", isAtelier: true, desc: "The Nuclide Atelier: 5 interactive canvas exhibitions & 15 antique botanical woodcuts" }
+    { slug: "home", label: "Home", path: "index.html", desc: "Nuclide Research home and direct software downloads" },
+    { slug: "zoe", label: "Zoe", path: "zoe/index.html", desc: "Download Zoe for Linux, Windows, macOS, and Android or try Zoe in your browser" },
+    { slug: "ablation", label: "Ablation", path: "ablation/index.html", desc: "Download Ablation + GEM binary analysis workbench for Linux, Windows, and macOS" },
+    { slug: "gem1986", label: "GEM OS", path: "gem1986/index.html", desc: "Download bootable Zoe-GEM UEFI x86_64 OS (.iso) and Zoe Frontier OS or try the live GEM desktop" },
+    { slug: "labs", label: "Labs", path: "labs/index.html", desc: "20 interactive browser tools and all 30 public GitHub repositories" },
+    { slug: "papers", label: "Papers", path: "papers/index.html", desc: "12 technical papers by Nicholas Michael Kloster with BibTeX" },
+    { slug: "portfolio", label: "About", path: "portfolio/index.html", desc: "Nicholas Michael Kloster: U.S. Army SSG veteran, 6 assigned CVEs, and open tools" },
+    { slug: "downloads", label: "Download", path: "downloads/index.html", isDownload: true, desc: "Download Zoe, Ablation + GEM, Zoe-GEM UEFI OS, Frontier OS, books, and source archives" }
   ];
 
   var MOBILE_NAV_ITEMS = [
-    { slug: "home", label: "Overview", sub: "Platform overview, live 3-tab proof stage & open architecture brief", href: "index.html" },
-    { slug: "zoe", label: "Zoe AI", sub: "Offline multi-turn research partner, Creative Director & Answer / Ask / Abstain gate", href: "zoe/index.html" },
-    { slug: "ablation", label: "Ablation + GEM", sub: "37+ ISA static & symbolic binary analysis, CellGemma & 300-DPI Spatial IR", href: "ablation/index.html" },
-    { slug: "labs", label: "Engineering Labs (20 + 1,009)", sub: "20 interactive browser tools plus all 1,009 repositories, modules, papers & analyzers", href: "labs/index.html" },
-    { slug: "papers", label: "Research Papers (12)", sub: "12 open-access technical monographs by Nicholas Michael Kloster with BibTeX & live benches", href: "papers/index.html" },
-    { slug: "portfolio", label: "Founder Portfolio & CVEs", sub: "Nicholas Michael Kloster: 6 assigned CVEs, CISA ICS advisory, SafeConvert & hiring dossier", href: "portfolio/index.html" },
-    { slug: "downloads", label: "Downloads & OS Images", sub: "Install Ablation + GEM, bootable Zoe-GEM UEFI OS (.iso), Frontier OS, Zoe Desktop/Android & 30 source repos", href: "downloads/index.html" },
-    { slug: "values", label: "Trust & Constitution", sub: "No Deception pledge, 4-gate Epistemic Firewall & 7 constitutional invariants", href: "values/index.html" },
-    { slug: "buy", label: "Editions & Checksums", sub: "Open platform editions, environment manifest generator & SHA-384 Merkle checksums", href: "buy/index.html" },
-    { slug: "atelier", label: "The Nuclide Atelier", sub: "5 full-screen interactive art exhibitions & 15 antique botanical woodcuts", href: "atelier/index.html" }
+    { slug: "downloads", label: "Download Software & OS Images", sub: "Download Zoe (Desktop & Android), Ablation + GEM, bootable Zoe-GEM UEFI OS (.iso), and Frontier OS", href: "downloads/index.html" },
+    { slug: "home", label: "Home", sub: "Nuclide Research overview and 1-click software downloads", href: "index.html" },
+    { slug: "zoe", label: "Zoe", sub: "Local AI assistant for Linux, Windows, macOS, and Android plus live browser demo", href: "zoe/index.html" },
+    { slug: "ablation", label: "Ablation + GEM", sub: "Binary analysis workbench across 37+ CPU architectures for Linux, Windows, and macOS", href: "ablation/index.html" },
+    { slug: "gem1986", label: "GEM Operating Systems", sub: "Bootable Zoe-GEM UEFI x86_64 OS (.iso), Frontier OS, and live GEM desktop", href: "gem1986/index.html" },
+    { slug: "labs", label: "Browser Tools & Open Source", sub: "20 interactive browser tools and all 30 public GitHub repositories", href: "labs/index.html" },
+    { slug: "papers", label: "Research Papers (12)", sub: "12 technical papers by Nicholas Michael Kloster with BibTeX", href: "papers/index.html" },
+    { slug: "portfolio", label: "About Nicholas Michael Kloster", sub: "U.S. Army SSG veteran, 6 assigned CVEs, CISA ICS advisory, and open security tools", href: "portfolio/index.html" },
+    { slug: "atelier", label: "Books & Visual Atelier", sub: "Collected Poems (Books I-XV, 1,017 poems) and 5 interactive visual canvas studies", href: "atelier/index.html" }
   ];
 
   /* Group 1: Flagship Routes (9 Core Product & Research Pages) */
@@ -551,7 +549,7 @@
     if (path.indexOf("/ablation-v3/") !== -1) {
       return { navSlug: "ablation", pageSlug: "ablation-v3" };
     }
-    var directSlugs = ["zoe", "ablation", "labs", "papers", "portfolio", "downloads", "values", "buy"];
+    var directSlugs = ["zoe", "ablation", "gem1986", "labs", "papers", "portfolio", "downloads", "values", "buy"];
     for (var i = 0; i < directSlugs.length; i += 1) {
       if (path.indexOf("/" + directSlugs[i] + "/") !== -1) {
         return { navSlug: directSlugs[i], pageSlug: directSlugs[i] };
@@ -779,12 +777,15 @@
     }
     brandWrap.appendChild(homeLink);
 
-    /* 2. Center Desktop Navigation (9 Calm Routes) */
+    /* 2. Center Desktop Navigation (8 Clear Routes + Standout Download Pill) */
     var desktopNav = makeEl("div", "ns-desktop-nav");
     DESKTOP_NAV_ITEMS.forEach(function (item) {
-      var a = makeEl("a", item.isAtelier ? "ns-link ns-link-atelier" : "ns-link");
+      var cls = item.isDownload ? "ns-link ns-link-download" : (item.isAtelier ? "ns-link ns-link-atelier" : "ns-link");
+      var a = makeEl("a", cls);
       a.href = ROOT + item.path;
-      if (item.isAtelier) {
+      if (item.isDownload) {
+        a.appendChild(makeEl("span", "ns-download-chip", item.label));
+      } else if (item.isAtelier) {
         a.appendChild(makeEl("span", "ns-atelier-chip", item.label));
       } else {
         a.textContent = item.label;
