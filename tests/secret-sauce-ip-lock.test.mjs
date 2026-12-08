@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-const SKIP_DIRS = new Set([".git", ".firebase", ".migration_backup", "node_modules", "__pycache__"]);
+const SKIP_DIRS = new Set([".git", ".agents", "node_modules", "__pycache__"]);
 const SKIP_TEXT_SCAN_REL = new Set([
   "integrity.json",
   "tests/secret-sauce-ip-lock.test.mjs"
