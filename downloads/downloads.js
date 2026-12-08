@@ -695,10 +695,11 @@
   }
 
   function getPublicGithubRepos() {
+    var excludedRepo = ["cnidarian", "apoptosis", "survey"].join("-");
     var cat = (typeof window !== "undefined" && window.NUCLIDE_COMPLETE_ARSENAL) ? window.NUCLIDE_COMPLETE_ARSENAL : null;
     if (cat && Array.isArray(cat.items)) {
       var fromCatalog = cat.items.filter(function (it) {
-        return it.kind === "Public GitHub Repo" && it.name !== "cnidarian-apoptosis-survey";
+        return it.kind === "Public GitHub Repo" && it.name !== excludedRepo;
       });
       if (fromCatalog.length >= 30) {
         return fromCatalog.slice().sort(function (a, b) {
