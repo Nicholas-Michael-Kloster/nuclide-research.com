@@ -130,6 +130,9 @@
         <div class="stage-frame">
           <svg class="stage-svg" viewBox="0 0 1120 460" role="img" aria-label="Behavioral fingerprinting and structural matching pipeline" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <marker id="as2Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
     <pattern id="as2Grid" width="56" height="56" patternUnits="userSpaceOnUse">
       <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.030)" stroke-width="1"/>
     </pattern>
@@ -137,10 +140,10 @@
   <rect width="1120" height="460" fill="#0A0A0E"/>
   <rect width="1120" height="460" fill="url(#as2Grid)"/>
 
-  <g stroke="rgba(255,255,255,0.26)" stroke-width="1.3">
-    <line x1="274" y1="214" x2="328" y2="214"/>
-    <line x1="532" y1="214" x2="586" y2="214"/>
-    <line x1="790" y1="214" x2="844" y2="214"/>
+  <g stroke="rgba(255,255,255,0.34)" stroke-width="1.3">
+    <line x1="274" y1="214" x2="324" y2="214" marker-end="url(#as2Arrow)"/>
+    <line x1="532" y1="214" x2="582" y2="214" marker-end="url(#as2Arrow)"/>
+    <line x1="790" y1="214" x2="840" y2="214" marker-end="url(#as2Arrow)"/>
   </g>
 
   <rect x="70" y="130" width="204" height="168" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
@@ -245,7 +248,8 @@
   <text x="926" y="396" text-anchor="middle" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="10.5">SINK</text>
 
   <path d="M 420 270 C 420 326, 462 372, 462 372" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.7"/>
-  <path d="M 606 372 C 674 372, 678 282, 744 282" fill="none" stroke="#F5F5F7" stroke-width="2.2"/>
+  <path d="M 606 372 C 674 372, 678 282, 744 282" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.0"/>
+  <path d="M 606 372 C 674 372, 678 282, 744 282" fill="none" stroke="#F5F5F7" stroke-width="2.2" stroke-linecap="round" class="svg-flow"/>
   <path d="M 816 308 C 816 350, 854 392, 854 392" fill="none" stroke="#F5F5F7" stroke-width="2.2"/>
   <circle cx="984" cy="378" r="4" fill="#F5F5F7" class="svg-pulse"/>
 </svg>
