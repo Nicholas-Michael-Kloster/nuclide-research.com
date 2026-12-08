@@ -329,6 +329,91 @@ body[data-theme="vellum"] .dl-card-desc {
   min-width: 44px;
 }
 
+.dl-flagship-card {
+  gap: 14px;
+  border-color: rgba(114, 199, 227, 0.28);
+}
+
+body[data-theme="vellum"] .dl-flagship-card {
+  border-color: rgba(21, 72, 90, 0.26);
+}
+
+.dl-btn-install {
+  border-color: rgba(114, 199, 227, 0.46);
+  background: rgba(28, 70, 88, 0.34);
+  color: #F4F1E8;
+  font-weight: 620;
+}
+
+.dl-btn-install:hover {
+  border-color: #72C7E3;
+  background: rgba(36, 91, 112, 0.56);
+  color: #FFFFFF;
+}
+
+body[data-theme="vellum"] .dl-btn-install {
+  background: #E8F2F6;
+  border-color: #15485A;
+  color: #092530;
+}
+
+body[data-theme="vellum"] .dl-btn-install:hover {
+  background: #D6E8F0;
+  border-color: #0D3240;
+  color: #061A22;
+}
+
+.dl-cmd-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #090C11;
+  border: 1px solid rgba(236, 232, 220, 0.14);
+}
+
+body[data-theme="vellum"] .dl-cmd-box {
+  background: #F4F1E8;
+  border-color: rgba(13, 16, 20, 0.16);
+}
+
+.dl-cmd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #C5C0B2;
+}
+
+body[data-theme="vellum"] .dl-cmd-head {
+  color: #2B3138;
+}
+
+.dl-cmd-pre {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #05070A;
+  border: 1px solid rgba(236, 232, 220, 0.10);
+  color: #9EE0F5;
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.80rem;
+  line-height: 1.48;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+body[data-theme="vellum"] .dl-cmd-pre {
+  background: #FAF8F2;
+  border-color: rgba(13, 16, 20, 0.15);
+  color: #0E3B4A;
+}
+
 /* Individual Notebook Selector */
 .dl-field-group {
   display: flex;

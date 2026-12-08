@@ -2,7 +2,7 @@
   "contract": "nuclide.search_index.v16",
   "generated_at": "2026-12-07T19:20:00Z",
   "html_page_count": 33,
-  "entry_count": 65,
+  "entry_count": 66,
   "entries": [
     {
       "wing": "left",
@@ -564,11 +564,20 @@
     },
     {
       "wing": "left",
-      "title": "Downloads: Offline Apps, Books, Papers & Source Archives",
-      "sub": "One-click downloads for standalone offline HTML tools, Collected Poems (Books I-XV, 1,017 poems), 12 technical papers with BibTeX citations, all 30 public GitHub source tarballs, 9 slide decks, and SHA-384 site checksums.",
+      "title": "Downloads: Ablation + GEM, Bootable GEM Operating Systems & Zoe Desktop",
+      "sub": "Download pre-built Ablation v2.95.0 + GEM packages (Linux, macOS, Windows, Python wheel, forall.py), bootable Zoe-GEM UEFI x86_64 OS ISOs, Zoe Frontier OS, Zoe Desktop & Android, Books I-XV, 12 papers, and all 30 source repositories.",
       "badge": "DOWNLOADS",
       "href": "downloads/index.html",
-      "keywords": "downloads offline html apps word uniqueness safeconvert collected poems 1017 poems 12 papers bibtex 30 github tar.gz archives checksums",
+      "keywords": "downloads installers ablation gem linux macos windows wheel forall.py zoe-gem-os iso uefi frontier os geos64 zoe desktop android apk collected poems 12 papers",
+      "section": "Downloads"
+    },
+    {
+      "wing": "left",
+      "title": "Install Ablation + GEM, Bootable Zoe-GEM UEFI OS (.iso) & Zoe Frontier OS",
+      "sub": "One-click downloads for GEM-Linux.zip, GEM-macOS.zip, GEM-Windows-Native.zip, forall.py, zoe-gem-os.iso (92 MB UEFI/KVM), zoe-gem-os-lts.iso (105 MB real-PC LTS), zoe-frontier-os-v1.0.0.tar.gz, and Zoe Desktop / Android.",
+      "badge": "OS & INSTALLERS",
+      "href": "downloads/index.html#flagship-installers",
+      "keywords": "download ablation gem operating system zoe-gem-os.iso zoe-gem-os-lts.iso zoe-frontier-os geos64 d64 zoe desktop linux windows macos android apk",
       "section": "Downloads"
     },
     {

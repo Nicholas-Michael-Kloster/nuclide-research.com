@@ -30,7 +30,7 @@
     { slug: "labs", label: "Labs", path: "labs/index.html", desc: "20 interactive browser tools plus all 1,009 repositories, modules, analyzers & verification suites" },
     { slug: "papers", label: "Papers", path: "papers/index.html", desc: "12 open-access technical monographs by Nicholas Michael Kloster with BibTeX & live benches" },
     { slug: "portfolio", label: "Portfolio", path: "portfolio/index.html", desc: "Nicholas Michael Kloster engineering portfolio: 6 assigned CVEs, SafeConvert & hiring dossier" },
-    { slug: "downloads", label: "Downloads", path: "downloads/index.html", desc: "Download standalone offline HTML apps, Collected Poems (Books I-XV), 12 papers, 30 GitHub source archives & checksums" },
+    { slug: "downloads", label: "Downloads", path: "downloads/index.html", desc: "Download Ablation + GEM (Linux/macOS/Windows/.whl), bootable Zoe-GEM UEFI OS ISOs, Zoe Frontier OS, Zoe Desktop & Android, Books I-XV & 12 papers" },
     { slug: "buy", label: "Checksums", path: "buy/index.html", desc: "Open platform editions, Setup Commands & SHA-384 Merkle integrity manifest" },
     { slug: "atelier", label: "Atelier", path: "atelier/index.html", isAtelier: true, desc: "The Nuclide Atelier: 5 interactive canvas exhibitions & 15 antique botanical woodcuts" }
   ];
@@ -42,7 +42,7 @@
     { slug: "labs", label: "Engineering Labs (20 + 1,009)", sub: "20 interactive browser tools plus all 1,009 repositories, modules, papers & analyzers", href: "labs/index.html" },
     { slug: "papers", label: "Research Papers (12)", sub: "12 open-access technical monographs by Nicholas Michael Kloster with BibTeX & live benches", href: "papers/index.html" },
     { slug: "portfolio", label: "Founder Portfolio & CVEs", sub: "Nicholas Michael Kloster: 6 assigned CVEs, CISA ICS advisory, SafeConvert & hiring dossier", href: "portfolio/index.html" },
-    { slug: "downloads", label: "Downloads", sub: "Download offline HTML apps, Collected Poems (Books I-XV), 12 papers & all 30 GitHub source archives", href: "downloads/index.html" },
+    { slug: "downloads", label: "Downloads & OS Images", sub: "Install Ablation + GEM, bootable Zoe-GEM UEFI OS (.iso), Frontier OS, Zoe Desktop/Android & 30 source repos", href: "downloads/index.html" },
     { slug: "values", label: "Trust & Constitution", sub: "No Deception pledge, 4-gate Epistemic Firewall & 7 constitutional invariants", href: "values/index.html" },
     { slug: "buy", label: "Editions & Checksums", sub: "Open platform editions, environment manifest generator & SHA-384 Merkle checksums", href: "buy/index.html" },
     { slug: "atelier", label: "The Nuclide Atelier", sub: "5 full-screen interactive art exhibitions & 15 antique botanical woodcuts", href: "atelier/index.html" }
@@ -107,11 +107,11 @@
     {
       slug: "downloads",
       routeKey: "downloads/index.html",
-      title: "Downloads Center",
-      sub: "Download standalone offline HTML apps, Collected Poems (Books I-XV, 1,017 poems), 12 technical papers, all 30 GitHub source archives & SHA-384 checksums",
-      badge: "DOWNLOADS",
+      title: "Downloads: Ablation + GEM, GEM Operating Systems & Zoe",
+      sub: "Install Ablation + GEM (Linux/macOS/Win/.whl), bootable Zoe-GEM UEFI x86_64 OS (.iso), Zoe Frontier OS, Zoe Desktop & Android, Books I-XV & 12 papers",
+      badge: "INSTALL & OS",
       href: "downloads/index.html",
-      keywords: "downloads offline html apps word uniqueness safeconvert collected poems books i xv 1017 poems 12 papers bibtex 30 github tar.gz archives checksums"
+      keywords: "downloads installers ablation gem linux macos windows wheel forall.py zoe-gem-os iso uefi lts frontier os geos64 d64 zoe desktop android apk collected poems 12 papers 30 github"
     },
     {
       slug: "values",
@@ -474,11 +474,11 @@
       keywords: "all 1009 repositories and tools 30 public github repos gem 3.0 modules ablation analyzers verification suites"
     },
     {
-      title: "Downloads: Offline Apps, Collected Poems, 12 Papers & 30 GitHub Repositories",
-      sub: "One-click downloads for standalone offline HTML tools, Collected Poems (Books I-XV, 1,017 poems), 12 papers + BibTeX, all 30 GitHub .tar.gz archives, and SHA-384 checksums",
-      badge: "DOWNLOADS",
-      href: "downloads/index.html",
-      keywords: "downloads offline html word uniqueness safeconvert collected poems 1017 poems 12 papers bibtex 30 github tar.gz clone script checksums"
+      title: "Downloads: Ablation + GEM, Bootable GEM Operating Systems & Zoe Desktop",
+      sub: "One-click installers for Ablation v2.95.0 + GEM, bootable Zoe-GEM UEFI OS (.iso), Zoe Frontier OS, Zoe Desktop & Android, Books I-XV, and 12 technical papers",
+      badge: "INSTALL & OS",
+      href: "downloads/index.html#flagship-installers",
+      keywords: "downloads ablation gem forall.py zoe-gem-os.iso zoe-gem-os-lts.iso frontier os geos64 zoe desktop android apk"
     },
     {
       title: "Word Uniqueness Calculator",
