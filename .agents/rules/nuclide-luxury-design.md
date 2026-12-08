@@ -37,7 +37,7 @@ Strictly prohibited anywhere in pages, navigation, metadata, or bundles:
 
 ## 5. Copy Ceilings, 70/30 Visual Ratio & 3-Second Clarity
 - **Total Body Copy Per Page:** 90 words target / 100 words absolute maximum (excluding nav links and short 1-3 word SVG diagram labels).
-- **Hero Headline:** 3 to 7 words max (`clamp(2.4rem, 5vw, 4.5rem)`, `letter-spacing: -0.03em`, `font-weight: 500-600`).
+- **Hero Headline:** 3 to 7 words max (`clamp(2.4rem, 5vw, 4.5rem)`, `letter-spacing: -0.03em`, `font-weight: 500-600`). Plain, timeless luxury English only; NEVER put implementation jargon or buzzwords (such as "token-free", "0 tokens", "zero-bloat", "air-gapped", "deterministic", or "ephemeral") inside headlines or prominent visual badges.
 - **Hero Subheadline:** 1 plain-English sentence (max 18 words).
 - **Visual Showcase Sections:** Max 3 sections per page. Each section has ONE large centerpiece visual/SVG diagram, a 2-4 word title, and ONE single-sentence caption (max 18 words, `max-width: 56ch`).
 - **Visual-to-Text Ratio:** At least 70% of every viewport must be bespoke visuals and architectural negative space (`120px-160px` desktop vertical rhythm).
