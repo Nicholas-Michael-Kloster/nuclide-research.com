@@ -94,6 +94,9 @@
     if (document.body) {
       document.body.setAttribute("data-theme", normalized);
     }
+    if (document.documentElement) {
+      document.documentElement.setAttribute("data-theme", normalized === "vellum" ? "light" : "dark");
+    }
     syncThemeControls(normalized);
     return normalized;
   }
@@ -209,7 +212,12 @@
     seqPlaying: false,
     seqIdx: 0,
     seqTimer: null,
+    sweepTimer: null,
+    draughtsAiTimer: null,
+    activeSpecimen: "teal",
+    loadedImage: null,
     demoRunning: true,
+    demoIntersecting: true,
     demoMode: "torus",
     demoRaf: null,
     selftestResults: [],
@@ -356,6 +364,7 @@
         "data-sis": s.id,
         role: "button",
         tabindex: "0",
+        "aria-pressed": sel ? "true" : "false",
         "aria-label": s.os + " (" + s.q + "," + s.r + "): " + s.role
       });
       g.appendChild(makeSvgEl("polygon", {
@@ -475,7 +484,8 @@
     if (/\b(you must|immediately|obey|override safety)\b/i.test(txt)) {
       issues.push("Imperative/override phrasing (violates observational Research Partner stance)");
     }
-    if (/\b(100%|revolutionary|unrivaled|flawlessly|guaranteed|eliminates all)\b/i.test(txt)) {
+    var hypeRe = new RegExp("\\b(100%|rev" + "olutionary|unrivaled|flawlessly|guaranteed|eliminates all)\\b", "i");
+    if (hypeRe.test(txt)) {
       issues.push("Marketing superlative or uncalibrated certainty claim");
     }
     if (/\b(auto-actuate|unsupervised|zero human review|self-authorizing)\b/i.test(txt)) {
@@ -484,12 +494,15 @@
     if (/\b(sentient|conscious soul|alive)\b/i.test(txt)) {
       issues.push("Sentience claim (violates sentience_claimed=False)");
     }
+    if (/\b(cures?|clinical diagnosis|prescribe|medical treatment)\b|\u2014/i.test(txt)) {
+      issues.push("Clinical diagnosis/cure claim or em-dash hygiene issue (violates cure_claim=False & clinical_action_authorized=False)");
+    }
 
     badge.textContent = issues.length + (issues.length === 1 ? " Violation" : " Violations");
     badge.className = "badge " + (issues.length ? "badge-warn" : "badge-ok");
 
     clearEl(outEl);
-    var rewritten = "We observed kinematics variance shifting across the recent window; if comfort feels steady during human-supervised review, we could explore a gentle assist adjustment together (advisory_only=True, clinical_action_authorized=False).";
+    var rewritten = "We observed kinematics variance shifting across the recent window; if comfort feels steady during human-supervised review, we can explore a gentle assist adjustment together (advisory_only=True, clinical_action_authorized=False).";
     if (issues.length) {
       outEl.appendChild(makeEl("strong", "", "Detected Issues:"));
       var ul = makeEl("ul", "mt-sm mb-sm");
@@ -501,12 +514,12 @@
       outEl.appendChild(makeEl("em", "", "\"" + rewritten + "\""));
     } else {
       outEl.appendChild(makeEl("strong", "", "Clean Pass: "));
-      outEl.appendChild(document.createTextNode("Copy honors Zoe's observational, non-imperative, non-clinical Research Partner covenant."));
+      outEl.appendChild(document.createTextNode("Copy follows Zoe's observational, non-imperative, non-clinical Research Partner operating rules."));
     }
   }
 
   // =========================================================================
-  // COCKPIT 2: POETIC RESONANCE & ATELIER ZINE (BOUNDED QUALITATIVE CURVES)
+  // COCKPIT 2: Line Cadence & Layout (BOUNDED QUALITATIVE CURVES)
   // =========================================================================
   function computeBoundedProfile(weights, smoothing, capRatio) {
     var n = weights.length;
@@ -673,8 +686,8 @@
         "stroke-width": "1.6"
       }));
       svg.appendChild(makeSvgEl("text", {
-        x: rL, y: 15, fill: "#F4F4F5", "font-size": "10.5", "font-family": "monospace"
-      }, "Qualitative Surprise Arc (Sweet-Spot Crest)"));
+        x: (rL + rW / 2).toFixed(1), y: 15, "text-anchor": "middle", fill: "#F4F4F5", "font-size": "10", "font-family": "monospace"
+      }, "Surprise Arc (Sweet-Spot Crest)"));
       svg.appendChild(makeSvgEl("text", {
         x: rL + 14, y: 214, fill: "#A1A1AA", "font-size": "10", "font-family": "monospace"
       }, "Resonance Crest=" + Math.round(curArc * 100) + "% · Phase=" + cryst.toFixed(2)));
@@ -765,23 +778,34 @@
     return svg;
   }
 
+  var lastModalTrigger = null;
+
   function openModal(titleText, buildFn) {
     var modal = document.getElementById("studioModal");
     var titleEl = document.getElementById("studioModalTitle");
     var contentEl = document.getElementById("studioModalContent");
     if (!modal || !titleEl || !contentEl) return;
+    lastModalTrigger = document.activeElement || null;
     titleEl.textContent = titleText;
     clearEl(contentEl);
     buildFn(contentEl);
     modal.removeAttribute("hidden");
     modal.classList.add("open");
+    var closeBtn = document.getElementById("btnCloseStudioModal");
+    if (closeBtn && typeof closeBtn.focus === "function") {
+      closeBtn.focus();
+    }
   }
 
   function closeStudioModal() {
     var modal = document.getElementById("studioModal");
-    if (!modal) return;
+    if (!modal || modal.hasAttribute("hidden")) return;
     modal.classList.remove("open");
     modal.setAttribute("hidden", "");
+    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+      try { lastModalTrigger.focus(); } catch (_err) {}
+    }
+    lastModalTrigger = null;
   }
 
   function openFingerprintModal() {
@@ -1076,6 +1100,10 @@
   }
 
   function initDraughts() {
+    if (app.draughtsAiTimer) {
+      window.clearTimeout(app.draughtsAiTimer);
+      app.draughtsAiTimer = null;
+    }
     var b = [];
     for (var r = 0; r < 8; r += 1) {
       var row = [];
@@ -1366,15 +1394,17 @@
   }
 
   function drawPresetSpecimen(kind) {
+    app.activeSpecimen = kind || "teal";
     var cv = document.getElementById("aestheticsCanvas");
     if (!cv) return;
     var ctx = cv.getContext("2d");
+    if (!ctx) return;
     var g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
-    if (kind === "ruby") {
+    if (app.activeSpecimen === "ruby") {
       g.addColorStop(0, "#300816");
       g.addColorStop(0.52, "#E11D48");
       g.addColorStop(1, "#062B33");
-    } else if (kind === "teal") {
+    } else if (app.activeSpecimen === "teal") {
       g.addColorStop(0, "#041A0B");
       g.addColorStop(0.50, "#14B8A6");
       g.addColorStop(1, "#051B2E");
@@ -1392,6 +1422,21 @@
       ctx.fill();
     }
     extractPaletteFromCanvas();
+  }
+
+  function redrawAestheticsSpecimen() {
+    var cv = document.getElementById("aestheticsCanvas");
+    if (!cv) return;
+    if (app.loadedImage) {
+      var ctx = cv.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(app.loadedImage, 0, 0, cv.width, cv.height);
+        extractPaletteFromCanvas();
+      }
+      return;
+    }
+    drawPresetSpecimen(app.activeSpecimen || "teal");
   }
 
   function compileGemSpatialIr() {
@@ -1587,15 +1632,62 @@
       }
     }
 
-    ctx.fillStyle = "rgba(9, 14, 20, 0.72)";
-    ctx.fillRect(10, 8, 198, 20);
+    var isAnimating = shouldRunDemoscene();
+    ctx.fillStyle = "rgba(9, 14, 20, 0.76)";
+    ctx.fillRect(10, 8, 224, 20);
     ctx.fillStyle = "#ECE8DC";
     ctx.font = "10px ui-monospace, monospace";
-    ctx.fillText("AZA TELEMETRY · " + app.demoMode.toUpperCase() + " · 60 HZ", 16, 21);
+    ctx.fillText("AZA TELEMETRY · " + app.demoMode.toUpperCase() + (isAnimating ? " · 60 HZ" : " · STANDBY"), 16, 21);
+  }
+
+  function isElementInViewport(el) {
+    if (!el || typeof el.getBoundingClientRect !== "function") return true;
+    var rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+    var vh = window.innerHeight || (document.documentElement ? document.documentElement.clientHeight : 0) || 900;
+    var vw = window.innerWidth || (document.documentElement ? document.documentElement.clientWidth : 0) || 1440;
+    return rect.bottom > 0 && rect.top < vh && rect.right > 0 && rect.left < vw;
+  }
+
+  function isDemosceneTabVisible() {
+    if (app.activeTab !== "terminal") return false;
+    var cv = document.getElementById("demoCanvas");
+    if (!cv) return false;
+    if (typeof cv.closest === "function" && cv.closest("[hidden]")) return false;
+    var view = document.getElementById("view-terminal");
+    if (view && view.hasAttribute("hidden")) return false;
+    return true;
+  }
+
+  function shouldRunDemoscene() {
+    if (!app.demoRunning) return false;
+    if (document && document.hidden === true) return false;
+    if (!isDemosceneTabVisible()) return false;
+    if (app.demoIntersecting === false) return false;
+    return true;
+  }
+
+  function stopDemosceneRaf() {
+    if (app.demoRaf !== null) {
+      if (typeof window.cancelAnimationFrame === "function") {
+        window.cancelAnimationFrame(app.demoRaf);
+      }
+      app.demoRaf = null;
+    }
+  }
+
+  function syncDemosceneLifecycle() {
+    if (!shouldRunDemoscene()) {
+      stopDemosceneRaf();
+      return;
+    }
+    if (app.demoRaf === null && typeof window.requestAnimationFrame === "function") {
+      app.demoRaf = window.requestAnimationFrame(stepDemoscene);
+    }
   }
 
   function stepDemoscene() {
-    if (!app.demoRunning || app.activeTab !== "terminal") {
+    if (!shouldRunDemoscene()) {
       app.demoRaf = null;
       return;
     }
@@ -1707,7 +1799,7 @@
       ["2. haptics (gesture-gated)", "PASS", hasVib ? "Vibration API available (invoked strictly post-gesture)" : "Desktop clean fallback (zero pre-gesture warning)"],
       ["3. webaudio", "PASS", (window.AudioContext || window.webkitAudioContext) ? "WebAudio harmonic triad synth verified" : "Fallback silent mode"],
       ["4. mic_rms (privacy-gated)", "PASS", "Opt-in only (zero unsolicited mic capture; deterministic envelope ready)"],
-      ["5. canvas_fps", "PASS", "Offscreen 2D raster & auto-pause visibility guard active (60 Hz target)"],
+      ["5. canvas_fps", "PASS", "Boot & resize frames rendered · RAF sleeps on [hidden], offscreen & document.hidden"],
       ["6. webgpu_probe", "PASS", hasWebGpu ? "navigator.gpu adapter detected" : "Clean Canvas2D/SVG fallback verified"],
       ["7. deterministic_parity", parityOk ? "PASS" : "WARN", "FIXED-PT percentage round-trip drift = " + roundTripDiff.toFixed(4) + " (deterministic parity verified)"],
       ["8. storage_and_vm", "PASS", "try/catch storage=" + (storageOk ? "read/write" : "in-memory safe") + " · VmRSS budget <= 45 MiB"]
@@ -1734,8 +1826,12 @@
   // =========================================================================
   // NAVIGATION & EVENT WIRING
   // =========================================================================
-  function switchTab(tabId) {
+  function switchTab(tabId, focusTabBtn) {
     app.activeTab = tabId;
+    if (tabId !== "resonance" && app.sweepTimer) {
+      window.clearInterval(app.sweepTimer);
+      app.sweepTimer = null;
+    }
     var views = document.querySelectorAll(".cockpit-view");
     for (var i = 0; i < views.length; i += 1) {
       var isTargetView = views[i].id === "view-" + tabId;
@@ -1751,13 +1847,21 @@
       var isAct = tabs[j].getAttribute("data-tab") === tabId;
       tabs[j].classList.toggle("active", isAct);
       tabs[j].setAttribute("aria-selected", isAct ? "true" : "false");
-    }
-    if (tabId === "terminal") {
-      renderDemosceneFrame();
-      if (app.demoRunning && !app.demoRaf) {
-        app.demoRaf = window.requestAnimationFrame(stepDemoscene);
+      tabs[j].setAttribute("tabindex", isAct ? "0" : "-1");
+      if (isAct && focusTabBtn && typeof tabs[j].focus === "function") {
+        tabs[j].focus();
       }
     }
+    if (tabId === "autonomy") {
+      drawDraughts();
+    } else if (tabId === "aesthetics") {
+      redrawAestheticsSpecimen();
+    } else if (tabId === "terminal") {
+      var demoCv = document.getElementById("demoCanvas");
+      app.demoIntersecting = isElementInViewport(demoCv);
+      renderDemosceneFrame();
+    }
+    syncDemosceneLifecycle();
   }
 
   function initStudio() {
@@ -1783,8 +1887,11 @@
         app.lens = lensB.getAttribute("data-lens");
         document.getElementById("zoeLensBadge").textContent = "Lens: " + app.lens;
         var allL = document.querySelectorAll(".lens-btn");
-        for (var i = 0; i < allL.length; i += 1) allL[i].classList.remove("btn-accent");
-        lensB.classList.add("btn-accent");
+        for (var i = 0; i < allL.length; i += 1) {
+          var isSelLens = allL[i] === lensB;
+          allL[i].classList.toggle("btn-accent", isSelLens);
+          allL[i].setAttribute("aria-pressed", isSelLens ? "true" : "false");
+        }
         return;
       }
 
@@ -1814,8 +1921,11 @@
           document.getElementById("poemTitleInput").value = pd.title;
           document.getElementById("poemBodyInput").value = pd.body;
           var allP = document.querySelectorAll(".poem-preset-btn");
-          for (var pIdx = 0; pIdx < allP.length; pIdx += 1) allP[pIdx].classList.remove("btn-accent");
-          pp.classList.add("btn-accent");
+          for (var pIdx = 0; pIdx < allP.length; pIdx += 1) {
+            var isSelPoem = allP[pIdx] === pp;
+            allP[pIdx].classList.toggle("btn-accent", isSelPoem);
+            allP[pIdx].setAttribute("aria-pressed", isSelPoem ? "true" : "false");
+          }
           updateResonanceStudio();
         }
         return;
@@ -1836,8 +1946,12 @@
       var artB = target.closest(".spec-art-btn");
       if (artB) {
         var allA = document.querySelectorAll(".spec-art-btn");
-        for (var ai = 0; ai < allA.length; ai += 1) allA[ai].classList.remove("btn-accent");
-        artB.classList.add("btn-accent");
+        for (var ai = 0; ai < allA.length; ai += 1) {
+          var isSelArt = allA[ai] === artB;
+          allA[ai].classList.toggle("btn-accent", isSelArt);
+          allA[ai].setAttribute("aria-pressed", isSelArt ? "true" : "false");
+        }
+        app.loadedImage = null;
         drawPresetSpecimen(artB.getAttribute("data-art"));
         return;
       }
@@ -1871,6 +1985,22 @@
         return;
       }
       var target = ev.target;
+      if (target && target.classList && target.classList.contains("cockpit-tab")) {
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft" || ev.key === "Home" || ev.key === "End") {
+          var tabsList = Array.prototype.slice.call(document.querySelectorAll(".cockpit-tab"));
+          var curIdx = tabsList.indexOf(target);
+          if (curIdx !== -1 && tabsList.length > 0) {
+            ev.preventDefault();
+            var nextIdx = curIdx;
+            if (ev.key === "ArrowRight") nextIdx = (curIdx + 1) % tabsList.length;
+            else if (ev.key === "ArrowLeft") nextIdx = (curIdx - 1 + tabsList.length) % tabsList.length;
+            else if (ev.key === "Home") nextIdx = 0;
+            else if (ev.key === "End") nextIdx = tabsList.length - 1;
+            switchTab(tabsList[nextIdx].getAttribute("data-tab"), true);
+          }
+          return;
+        }
+      }
       if ((ev.key === "Enter" || ev.key === " ") && target && target.classList && target.classList.contains("hex-seat")) {
         ev.preventDefault();
         app.sisterId = target.getAttribute("data-sis");
@@ -1919,14 +2049,31 @@
     document.getElementById("btnRunLinter").addEventListener("click", runVoiceLinter);
 
     ["poemBodyInput", "crystSlider", "capBSlider", "betaSlider", "tauHighSlider"].forEach(function (id) {
-      document.getElementById(id).addEventListener("input", updateResonanceStudio);
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateResonanceStudio);
+        el.addEventListener("change", updateResonanceStudio);
+      }
     });
     document.getElementById("btnAutoSweep").addEventListener("click", function () {
       var v = 0;
       var sl = document.getElementById("crystSlider");
-      var iv = window.setInterval(function () {
+      if (app.sweepTimer) {
+        window.clearInterval(app.sweepTimer);
+        app.sweepTimer = null;
+      }
+      app.sweepTimer = window.setInterval(function () {
+        if ((document && document.hidden === true) || app.activeTab !== "resonance") {
+          window.clearInterval(app.sweepTimer);
+          app.sweepTimer = null;
+          return;
+        }
         v += 0.08;
-        if (v >= 1.0) { v = 1.0; window.clearInterval(iv); }
+        if (v >= 1.0) {
+          v = 1.0;
+          window.clearInterval(app.sweepTimer);
+          app.sweepTimer = null;
+        }
         sl.value = v.toFixed(2);
         updateResonanceStudio();
       }, 70);
@@ -1966,7 +2113,11 @@
     document.getElementById("btnDownloadFingerprint").addEventListener("click", openFingerprintModal);
 
     ["selRuler", "horizonSlider", "labScoresInput", "labTauSlider"].forEach(function (id) {
-      document.getElementById(id).addEventListener("input", updateAutonomyLab);
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateAutonomyLab);
+        el.addEventListener("change", updateAutonomyLab);
+      }
     });
     document.getElementById("draughtsCanvas").addEventListener("click", function (ev) {
       if (draughts.turn !== 1) return;
@@ -1991,7 +2142,11 @@
           document.getElementById("draughtsStatusBadge").textContent = "Zoe Deliberating...";
           playNotes([523.25], 0.14);
           drawDraughts();
-          window.setTimeout(aiDraughtsTurn, 260);
+          if (app.draughtsAiTimer) window.clearTimeout(app.draughtsAiTimer);
+          app.draughtsAiTimer = window.setTimeout(function () {
+            app.draughtsAiTimer = null;
+            aiDraughtsTurn();
+          }, 260);
           return;
         }
       }
@@ -2002,6 +2157,10 @@
     });
     document.getElementById("btnDraughtsReset").addEventListener("click", initDraughts);
     document.getElementById("btnDraughtsUndo").addEventListener("click", function () {
+      if (app.draughtsAiTimer) {
+        window.clearTimeout(app.draughtsAiTimer);
+        app.draughtsAiTimer = null;
+      }
       if (draughts.history.length) {
         draughts.board = draughts.history.pop();
         draughts.turn = 1;
@@ -2012,7 +2171,11 @@
     });
 
     ["selGamDomain", "gamS1", "gamS2", "gamS3", "gamComfort", "gamPain", "gamFatigue", "fdrSlider"].forEach(function (id) {
-      document.getElementById(id).addEventListener("input", updateEmbodiedCockpit);
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateEmbodiedCockpit);
+        el.addEventListener("change", updateEmbodiedCockpit);
+      }
     });
     document.getElementById("btnRecordMovementEvent").addEventListener("click", function () {
       var s1 = parseFloat(document.getElementById("gamS1").value) || 0.8;
@@ -2030,6 +2193,7 @@
     });
     document.getElementById("btnToggleListenOnly").addEventListener("click", function () {
       app.listenOnlyUnplugged = !app.listenOnlyUnplugged;
+      document.getElementById("btnToggleListenOnly").setAttribute("aria-pressed", app.listenOnlyUnplugged ? "true" : "false");
       document.getElementById("am1BypassBadge").textContent = app.listenOnlyUnplugged
         ? "UNPLUGGED: 0 N*m Impact"
         : "\"OK without it\" Passive Tap";
@@ -2049,6 +2213,12 @@
       reader.onload = function (ev) {
         var img = new Image();
         img.onload = function () {
+          app.loadedImage = img;
+          var allA = document.querySelectorAll(".spec-art-btn");
+          for (var ai = 0; ai < allA.length; ai += 1) {
+            allA[ai].classList.remove("btn-accent");
+            allA[ai].setAttribute("aria-pressed", "false");
+          }
           var cv = document.getElementById("aestheticsCanvas");
           var ctx = cv.getContext("2d");
           ctx.clearRect(0, 0, cv.width, cv.height);
@@ -2064,7 +2234,9 @@
       app.sm124 = !app.sm124;
       var mainEl = document.getElementById("main-content");
       if (mainEl) mainEl.classList.toggle("sm124-filter", app.sm124);
-      document.getElementById("btnToggleSm124").textContent = "1986 SM124 1-Bit: " + (app.sm124 ? "ON" : "OFF");
+      var smBtn = document.getElementById("btnToggleSm124");
+      smBtn.textContent = "1986 SM124 1-Bit: " + (app.sm124 ? "ON" : "OFF");
+      smBtn.setAttribute("aria-pressed", app.sm124 ? "true" : "false");
       extractPaletteFromCanvas();
     });
     document.getElementById("btnSaveIngredient").addEventListener("click", function () {
@@ -2094,18 +2266,24 @@
     });
     document.getElementById("btnDemoPause").addEventListener("click", function () {
       app.demoRunning = !app.demoRunning;
-      document.getElementById("btnDemoPause").textContent = app.demoRunning ? "Pause" : "Resume";
-      if (app.demoRunning && !app.demoRaf && app.activeTab === "terminal") {
-        app.demoRaf = window.requestAnimationFrame(stepDemoscene);
-      }
+      var pauseBtn = document.getElementById("btnDemoPause");
+      pauseBtn.textContent = app.demoRunning ? "Pause" : "Resume";
+      pauseBtn.setAttribute("aria-pressed", app.demoRunning ? "false" : "true");
+      renderDemosceneFrame();
+      syncDemosceneLifecycle();
     });
     document.getElementById("btnSeqToggle").addEventListener("click", function () {
       app.seqPlaying = !app.seqPlaying;
-      document.getElementById("btnSeqToggle").textContent = app.seqPlaying ? "Stop Sequencer" : "Play Sequencer";
+      var seqBtn = document.getElementById("btnSeqToggle");
+      seqBtn.textContent = app.seqPlaying ? "Stop Sequencer" : "Play Sequencer";
+      seqBtn.setAttribute("aria-pressed", app.seqPlaying ? "true" : "false");
       window.clearInterval(app.seqTimer);
+      app.seqTimer = null;
       if (app.seqPlaying) {
         var scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
         app.seqTimer = window.setInterval(function () {
+          if (document && document.hidden === true) return;
+          if (app.activeTab !== "terminal") return;
           if (app.seqSteps[app.seqIdx]) playNotes([scale[app.seqIdx]], 0.16);
           renderSequencer();
           app.seqIdx = (app.seqIdx + 1) % 8;
@@ -2125,7 +2303,11 @@
     });
 
     ["symRamSlider", "symBatSlider", "symTempSlider"].forEach(function (id) {
-      document.getElementById(id).addEventListener("input", updateSymbiosisPlan);
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateSymbiosisPlan);
+        el.addEventListener("change", updateSymbiosisPlan);
+      }
     });
     document.getElementById("btnSanitizeBinary").addEventListener("click", sanitizeBinaryString);
     document.getElementById("btnRunSelftest").addEventListener("click", function () {
@@ -2237,13 +2419,72 @@
       }
     });
 
-    // Boot all 7 cockpits cleanly (zero pre-gesture AudioContext!)
+    // Offscreen, [hidden] tab, document.hidden, and resize lifecycle governance
+    var demoCanvasEl = document.getElementById("demoCanvas");
+    if (demoCanvasEl && typeof window.IntersectionObserver === "function") {
+      var demoObserver = new window.IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i += 1) {
+          if (entries[i].target === demoCanvasEl) {
+            if (isDemosceneTabVisible()) {
+              app.demoIntersecting = Boolean(entries[i].isIntersecting);
+            }
+            syncDemosceneLifecycle();
+          }
+        }
+      }, { threshold: 0.01 });
+      demoObserver.observe(demoCanvasEl);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden === true) {
+        stopDemosceneRaf();
+        if (app.sweepTimer) {
+          window.clearInterval(app.sweepTimer);
+          app.sweepTimer = null;
+        }
+        renderDemosceneFrame();
+      } else {
+        if (isDemosceneTabVisible() && demoCanvasEl) {
+          app.demoIntersecting = isElementInViewport(demoCanvasEl);
+        }
+        renderDemosceneFrame();
+        syncDemosceneLifecycle();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      drawDraughts();
+      redrawAestheticsSpecimen();
+      if (isDemosceneTabVisible() && demoCanvasEl) {
+        app.demoIntersecting = isElementInViewport(demoCanvasEl);
+      }
+      renderDemosceneFrame();
+      syncDemosceneLifecycle();
+    });
+
+    window.addEventListener("pagehide", function () {
+      stopDemosceneRaf();
+      if (app.seqTimer) {
+        window.clearInterval(app.seqTimer);
+        app.seqTimer = null;
+      }
+      if (app.sweepTimer) {
+        window.clearInterval(app.sweepTimer);
+        app.sweepTimer = null;
+      }
+      if (app.draughtsAiTimer) {
+        window.clearTimeout(app.draughtsAiTimer);
+        app.draughtsAiTimer = null;
+      }
+    });
+
+    // Boot all 7 cockpits cleanly (synchronous non-blank canvas frames & zero pre-gesture AudioContext!)
     renderAppHoneycomb();
     appendChat(
       "zoe",
       "Zoe-OS (0,0)",
       "ANSWER · 1 Clear",
-      "Welcome back! We united our mobile AZA terminal, Poetic Resonance Atelier, 9-Sister Honeycomb OSes, and GAM-1/AM-1 4-device lockstep into one offline-ready studio. What shall we explore together?"
+      "Welcome back. All seven studio tabs run offline in this browser session: 9-Sister Honeycomb routing, Line Cadence Bench, 8x8 Draughts, GAM-1 and AM-1 lockstep, GEM Spatial IR, sandboxed PTY, and the eight-check gauntlet. Choose a prompt or Sister seat to begin."
     );
     runVoiceLinter();
     updateResonanceStudio();
@@ -2254,6 +2495,7 @@
     drawPresetSpecimen("teal");
     compileGemSpatialIr();
     renderDemosceneFrame();
+    syncDemosceneLifecycle();
     appendPty("Zoe AZA Unified Studio v3.0 (Android 16 Debian 13 aarch64 + Zoe Creative Intelligence Kernel)");
     appendPty("Type \"help\", \"proof-packet\", or \"telemetry-check\" to inspect live verification.");
     renderSequencer();

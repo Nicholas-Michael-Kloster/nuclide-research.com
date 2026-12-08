@@ -26,6 +26,10 @@ ROUTES = [
     "ablation/index.html",
     "ablation-v3/index.html",
     "labs/index.html",
+    "papers/index.html",
+    "portfolio/index.html",
+    "word-uniqueness/index.html",
+    "collected-poems/index.html",
     "slides/index.html",
     "autonomy-lab/index.html",
     "tomography-arena/index.html",
@@ -53,6 +57,8 @@ ROUTES = [
 
 JARGON_SKIP_ROUTES = {
     "autonomy-lab/index.html",
+    "papers/index.html",
+    "portfolio/index.html",
     "tomography-arena/index.html",
     "poetic-resonance/index.html",
     "gam1-biomechanics/index.html",
@@ -545,7 +551,9 @@ def check_ux_craft_and_rule_of_one(page, route: str, vp_name: str, failures: lis
                 '.zr-director-summary, .zr-extractor-note, .home-door-copy, .home-ex-bubble p, .home-msg-text, ' +
                 '.val-covenant-note, .val-firewall-why, .val-inspector-body, .buy-notice-banner p, .buy-tier-desc, ' +
                 '.pipeline-card p, .ab-bench-summary, .ab-cap-card p, .ab-why-card p, .ab-ref-card p, .term-desc, .ablation-access-step p, ' +
-                '.prose-lead, .prose-body, .prose-muted, .ruler-caption'
+                '.prose-lead, .prose-body, .prose-muted, .ruler-caption, ' +
+                '.pf-lead, .pf-role-line, .pf-record-card p, .pf-sys-card p, .pf-repo-policy p, .pf-safe-status, ' +
+                '.pp-lead, .pp-card-desc, .pp-reader-section p, .pp-pipeline-caption'
             );
             for (const el of proseNodes) {
                 const st = getComputedStyle(el);
@@ -734,15 +742,15 @@ def audit_zoe_studio_widgets(page, route: str, vp_name: str, failures: list[str]
     if sec_select.count() < 1:
         failures.append(f"[{vp_name}] {route}: missing #zoeSectionTypeSelect")
     else:
-        sec_select.select_option("pricing")
+        sec_select.select_option("features")
         page.wait_for_timeout(60)
-        pricing_budget = (page.locator("#zoeDirectorBudgetReadout").inner_text() or "").strip().lower()
-        if "pricing" not in pricing_budget:
-            failures.append(f"[{vp_name}] {route}: section type 'pricing' not reflected in #zoeDirectorBudgetReadout (got {pricing_budget!r})")
+        features_budget = (page.locator("#zoeDirectorBudgetReadout").inner_text() or "").strip().lower()
+        if "features" not in features_budget:
+            failures.append(f"[{vp_name}] {route}: section type 'features' not reflected in #zoeDirectorBudgetReadout (got {features_budget!r})")
         sec_select.select_option("screen")
         page.wait_for_timeout(60)
         screen_budget = (page.locator("#zoeDirectorBudgetReadout").inner_text() or "").strip().lower()
-        if "screen" not in screen_budget or screen_budget == pricing_budget:
+        if "screen" not in screen_budget or screen_budget == features_budget:
             failures.append(f"[{vp_name}] {route}: section type 'screen' did not update #zoeDirectorBudgetReadout (got {screen_budget!r})")
 
 
@@ -1054,7 +1062,7 @@ def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures
                 theme,
                 failures,
                 root_selector="#buy",
-                context_label="home-bone-procurement",
+                context_label="home-bone-editions",
             )
 
         elif route == "zoe/index.html":
@@ -1161,6 +1169,55 @@ def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures
                         page.wait_for_timeout(100)
                 else:
                     failures.append(f"[{vp_name}] {route} ({theme}): #artModal failed to open")
+        elif route == "portfolio/index.html":
+            reset_btn = page.locator("#pfSafeQuickExitBtn").first
+            if reset_btn.count() > 0 and reset_btn.is_visible():
+                reset_btn.click()
+                page.wait_for_timeout(60)
+                check_wcag_contrast(
+                    page,
+                    route,
+                    vp_name,
+                    theme,
+                    failures,
+                    root_selector="#safeconvert-bench",
+                    context_label="safeconvert-reset",
+                )
+            fmt_sel = page.locator("#pfPacketFormat").first
+            if fmt_sel.count() > 0 and fmt_sel.is_visible():
+                fmt_sel.select_option("json")
+                page.wait_for_timeout(60)
+                check_wcag_contrast(
+                    page,
+                    route,
+                    vp_name,
+                    theme,
+                    failures,
+                    root_selector="#hiring-packet",
+                    context_label="hiring-packet-json",
+                )
+                fmt_sel.select_option("text")
+                page.wait_for_timeout(60)
+        elif route == "papers/index.html":
+            for pid, domain_key in (
+                ("NR-2026-03", "binary"),
+                ("NR-2026-07", "systems"),
+                ("NR-2026-12", "embodied"),
+                ("NR-2026-01", "epistemic"),
+            ):
+                open_btn = page.locator(f"#ppCatalogList [data-open-paper='{pid}']").first
+                if open_btn.count() > 0 and open_btn.is_visible():
+                    open_btn.click()
+                    page.wait_for_timeout(60)
+                    check_wcag_contrast(
+                        page,
+                        route,
+                        vp_name,
+                        theme,
+                        failures,
+                        root_selector="#paperReaderPanel",
+                        context_label=f"paperReaderPanel:{domain_key}",
+                    )
 
     apply_theme(page, "nocturnal")
 
@@ -1373,7 +1430,7 @@ def audit_autonomy_lab_widgets(page, route: str, vp_name: str, failures: list[st
 def audit_licensing_banner(page, route: str, vp_name: str, failures: list[str]) -> None:
     banner_cta = page.locator(".zs-licensing-band a[href*='buy/index.html?track=autonomy']").first
     if banner_cta.count() < 1 or not banner_cta.is_visible():
-        failures.append(f"[{vp_name}] {route}: missing visible Commercial IP Lock CTA in .zs-licensing-band")
+        failures.append(f"[{vp_name}] {route}: missing visible licensing notice CTA in .zs-licensing-band")
 
 
 def audit_tomography_arena_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
@@ -2988,6 +3045,59 @@ def audit_labs_widgets(page, route: str, vp_name: str, failures: list[str]) -> N
         if restored != 20:
             failures.append(f"[{vp_name}] {route}: clearing search expected 20 rows, got {restored}")
 
+    # Exercise #complete-arsenal (All 1,008 Repositories and Tools, 36-per-page memory filter)
+    arsenal_sec = page.locator("#complete-arsenal").first
+    if arsenal_sec.count() != 1:
+        failures.append(f"[{vp_name}] {route}: missing #complete-arsenal section")
+        return
+    kind_cnt = page.locator("#arsenalKindTabs [data-arsenal-kind]").count()
+    cat_cnt = page.locator("#arsenalCategoryTabs [data-arsenal-cat]").count()
+    if kind_cnt != 10:
+        failures.append(f"[{vp_name}] {route}: expected 10 #arsenalKindTabs buttons, got {kind_cnt}")
+    if cat_cnt != 6:
+        failures.append(f"[{vp_name}] {route}: expected 6 #arsenalCategoryTabs buttons, got {cat_cnt}")
+
+    bad_arsenal_heights = page.evaluate(
+        """() => {
+            const bad = [];
+            for (const el of document.querySelectorAll('#arsenalKindTabs button, #arsenalCategoryTabs button, #arsenalLoadMoreBtn')) {
+                const st = getComputedStyle(el);
+                if (st.display === 'none' || st.visibility === 'hidden' || el.hidden) continue;
+                const h = el.getBoundingClientRect().height;
+                if (h < 43.5) bad.push({ text: (el.innerText || '').trim().slice(0, 28), h: Number(h.toFixed(1)) });
+            }
+            return bad;
+        }"""
+    )
+    if bad_arsenal_heights:
+        failures.append(f"[{vp_name}] {route}: #complete-arsenal controls < 44px height: {bad_arsenal_heights[:4]}")
+
+    status_txt = (page.locator("#arsenalCountStatus").inner_text() or "").strip()
+    cards_cnt = page.locator("#arsenalCardsGrid .arsenal-card").count()
+    if status_txt != "Showing 36 of 1008 items" or cards_cnt != 36:
+        failures.append(f"[{vp_name}] {route}: expected 'Showing 36 of 1008 items' and 36 cards, got '{status_txt}' ({cards_cnt} cards)")
+
+    more_btn = page.locator("#arsenalLoadMoreBtn").first
+    if more_btn.count() == 1 and more_btn.is_visible():
+        more_btn.click()
+        page.wait_for_timeout(40)
+        after_more = page.locator("#arsenalCardsGrid .arsenal-card").count()
+        if after_more != 72:
+            failures.append(f"[{vp_name}] {route}: clicking #arsenalLoadMoreBtn expected 72 cards, got {after_more}")
+
+    gh_btn = page.locator("#arsenalKindTabs [data-arsenal-kind='Public GitHub Repo']").first
+    if gh_btn.count() == 1:
+        gh_btn.click()
+        page.wait_for_timeout(40)
+        gh_cards = page.locator("#arsenalCardsGrid .arsenal-card").count()
+        if gh_cards != 30 or more_btn.is_visible():
+            failures.append(f"[{vp_name}] {route}: Public GitHub Repo filter expected 30 cards and hidden load-more, got {gh_cards}")
+
+    all_kind_btn = page.locator("#arsenalKindTabs [data-arsenal-kind='all']").first
+    if all_kind_btn.count() == 1:
+        all_kind_btn.click()
+        page.wait_for_timeout(40)
+
 
 def audit_atelier_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
     """Exercise all 6 /atelier* exhibitions and verify non-blank <canvas> rendering."""
@@ -3137,6 +3247,232 @@ def audit_atelier_widgets(page, route: str, vp_name: str, failures: list[str]) -
             if folder1.count() > 0 and folder1.is_visible():
                 folder1.click()
                 page.wait_for_timeout(50)
+
+
+def audit_portfolio_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /portfolio/ CVE filter tabs, SafeConvert bench + Quick Reset/Escape zeroization, and Hiring Dossier builder."""
+    for req_sel in (
+        "#pfCveTabs",
+        "#pfCveCount",
+        "#pfCveBody",
+        "#pfSafeCategory",
+        "#pfSafeInput",
+        "#pfSafeQuickExitBtn",
+        "#pfSafeResults",
+        "#pfSafeStatus",
+        "#pfRoleTrack",
+        "#pfPacketFormat",
+        "#pfHiringOrg",
+        "#pfPreviewBadge",
+        "#pfPacketOut",
+        "#pfMailtoBtn",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+            return
+
+    expected_cve_filters = (
+        ("critical-high", 4),
+        ("auth-bypass", 2),
+        ("hardening", 4),
+        ("all", 10),
+    )
+    for cat_key, expected_rows in expected_cve_filters:
+        tab_btn = page.locator(f"#pfCveTabs [data-cve-filter='{cat_key}']").first
+        if tab_btn.count() < 1 or not tab_btn.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing or hidden #pfCveTabs [data-cve-filter='{cat_key}']")
+            continue
+        tab_btn.click()
+        page.wait_for_timeout(50)
+        if tab_btn.get_attribute("aria-selected") != "true" or "is-active" not in (tab_btn.get_attribute("class") or ""):
+            failures.append(f"[{vp_name}] {route}: CVE filter tab '{cat_key}' did not set aria-selected='true' / .is-active")
+        vis_rows = page.locator("#pfCveBody .pf-cve-row:not([hidden])").count()
+        if vis_rows != expected_rows:
+            failures.append(f"[{vp_name}] {route}: CVE filter '{cat_key}' expected {expected_rows} visible rows, got {vis_rows}")
+        count_txt = (page.locator("#pfCveCount").inner_text() or "").strip()
+        if f"Showing {expected_rows} of 10" not in count_txt:
+            failures.append(f"[{vp_name}] {route}: #pfCveCount mismatch for '{cat_key}': {count_txt!r}")
+
+    safe_cat = page.locator("#pfSafeCategory").first
+    safe_in = page.locator("#pfSafeInput").first
+    reset_btn = page.locator("#pfSafeQuickExitBtn").first
+    if safe_cat.is_visible() and safe_in.is_visible() and reset_btn.is_visible():
+        safe_cat.select_option("temp")
+        safe_in.fill("0")
+        safe_in.dispatch_event("input")
+        page.wait_for_timeout(50)
+        conv_txt = (page.locator("#pfSafeResults").inner_text() or "").strip()
+        if "32 deg F" not in conv_txt or "273.15 K" not in conv_txt:
+            failures.append(f"[{vp_name}] {route}: SafeConvert 0 deg C conversion mismatch ({conv_txt!r})")
+        reset_btn.click()
+        page.wait_for_timeout(50)
+        if safe_in.input_value() != "100" or safe_cat.input_value() != "length":
+            failures.append(
+                f"[{vp_name}] {route}: SafeConvert Quick Reset did not restore length/100 "
+                f"(cat={safe_cat.input_value()!r}, val={safe_in.input_value()!r})"
+            )
+        status_txt = (page.locator("#pfSafeStatus").inner_text() or "").strip()
+        if "Quick Reset complete" not in status_txt:
+            failures.append(f"[{vp_name}] {route}: #pfSafeStatus did not confirm Quick Reset ({status_txt!r})")
+
+        # Verify Escape key single-keystroke zeroization
+        safe_cat.select_option("data")
+        safe_in.fill("2048")
+        safe_in.dispatch_event("input")
+        page.wait_for_timeout(40)
+        safe_in.press("Escape")
+        page.wait_for_timeout(50)
+        if safe_in.input_value() != "100" or safe_cat.input_value() != "length":
+            failures.append(f"[{vp_name}] {route}: SafeConvert Escape key did not zeroize back to length/100")
+
+    track_sel = page.locator("#pfRoleTrack").first
+    fmt_sel = page.locator("#pfPacketFormat").first
+    org_in = page.locator("#pfHiringOrg").first
+    if track_sel.is_visible() and fmt_sel.is_visible() and org_in.is_visible():
+        track_sel.select_option("vuln")
+        org_in.fill("Security Architecture Committee")
+        org_in.dispatch_event("input")
+        fmt_sel.select_option("json")
+        page.wait_for_timeout(60)
+        raw_json = (page.locator("#pfPacketOut").inner_text() or "").strip()
+        try:
+            parsed = json.loads(raw_json)
+            if (
+                parsed.get("candidate") != "Nicholas Michael Kloster"
+                or parsed.get("prepared_for") != "Security Architecture Committee"
+                or "Vulnerability Researcher" not in (parsed.get("target_track") or "")
+                or len(parsed.get("assigned_cves", [])) != 6
+                or len(parsed.get("vendor_hardening_credits", [])) != 4
+            ):
+                failures.append(f"[{vp_name}] {route}: Hiring Dossier JSON manifest schema mismatch")
+        except json.JSONDecodeError as exc:
+            failures.append(f"[{vp_name}] {route}: Hiring Dossier invalid JSON: {exc}")
+
+        mailto_href = page.locator("#pfMailtoBtn").first.get_attribute("href") or ""
+        if "Security%20Architecture%20Committee" not in mailto_href:
+            failures.append(f"[{vp_name}] {route}: #pfMailtoBtn href did not encode #pfHiringOrg ({mailto_href!r})")
+
+        track_sel.select_option("ai")
+        org_in.fill("")
+        org_in.dispatch_event("input")
+        fmt_sel.select_option("text")
+        page.wait_for_timeout(60)
+        raw_txt = (page.locator("#pfPacketOut").inner_text() or "").strip()
+        for expected_token in (
+            "CANDIDATE BRIEF: NICHOLAS MICHAEL KLOSTER",
+            "AI Safety",
+            "EXECUTIVE SUMMARY",
+            "NO-DECEPTION PUBLIC RECORD DISCLOSURE",
+        ):
+            if expected_token not in raw_txt:
+                failures.append(f"[{vp_name}] {route}: Hiring Dossier text output missing {expected_token!r}")
+
+        track_sel.select_option("all")
+        page.wait_for_timeout(40)
+
+
+def audit_papers_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    """Exercise /papers/ 12-monograph domain tabs, search filter, reader selection, domain SVG pipeline, and BibTeX generation."""
+    for req_sel in (
+        "#ppDomainTabs",
+        "#ppMatchCount",
+        "#ppSearchInput",
+        "#ppCatalogList",
+        "#paperReaderPanel",
+        "#ppReaderCode",
+        "#ppReaderTitle",
+        "#ppPipelineSvg",
+        "#ppPipelineDomainBadge",
+        "#ppBibtexOut",
+        "#ppReaderBenchLink",
+    ):
+        if page.locator(req_sel).count() < 1:
+            failures.append(f"[{vp_name}] {route}: missing {req_sel}")
+            return
+
+    if page.locator("#ppCatalogList .pp-paper-card").count() != 12:
+        failures.append(f"[{vp_name}] {route}: expected 12 monograph cards in #ppCatalogList")
+
+    expected_domains = (
+        ("binary", 5, "BINARY & SYMBOLIC"),
+        ("epistemic", 4, "EPISTEMIC & AI SAFETY"),
+        ("systems", 2, "CONCURRENCY & CRYPTO"),
+        ("embodied", 1, "HARDWARE & OPTICS"),
+        ("all", 12, None),
+    )
+    for cat_key, expected_cnt, expected_badge in expected_domains:
+        tab_btn = page.locator(f"#ppDomainTabs [data-paper-cat='{cat_key}']").first
+        if tab_btn.count() < 1 or not tab_btn.is_visible():
+            failures.append(f"[{vp_name}] {route}: missing or hidden #ppDomainTabs [data-paper-cat='{cat_key}']")
+            continue
+        tab_btn.click()
+        page.wait_for_timeout(50)
+        if tab_btn.get_attribute("aria-selected") != "true" or "is-active" not in (tab_btn.get_attribute("class") or ""):
+            failures.append(f"[{vp_name}] {route}: domain tab '{cat_key}' did not activate")
+        vis_cnt = page.locator("#ppCatalogList .pp-paper-card:not([hidden])").count()
+        if vis_cnt != expected_cnt:
+            failures.append(f"[{vp_name}] {route}: domain '{cat_key}' expected {expected_cnt} visible monographs, got {vis_cnt}")
+        match_txt = (page.locator("#ppMatchCount").inner_text() or "").strip()
+        if f"Showing {expected_cnt} of 12" not in match_txt:
+            failures.append(f"[{vp_name}] {route}: #ppMatchCount mismatch for '{cat_key}': {match_txt!r}")
+        if expected_badge is not None:
+            pipe_dom = page.locator("#ppPipelineSvg").first.get_attribute("data-pipe-domain")
+            badge_txt = (page.locator("#ppPipelineDomainBadge").inner_text() or "").strip()
+            if pipe_dom != cat_key or expected_badge not in badge_txt:
+                failures.append(
+                    f"[{vp_name}] {route}: domain '{cat_key}' did not update #ppPipelineSvg "
+                    f"(data-pipe-domain={pipe_dom!r}, badge={badge_txt!r})"
+                )
+
+    # Search filter + clear button
+    search_in = page.locator("#ppSearchInput").first
+    clear_btn = page.locator("#ppClearBtn").first
+    if search_in.is_visible():
+        search_in.fill("BEAM IFF")
+        search_in.dispatch_event("input")
+        page.wait_for_timeout(50)
+        vis_search = page.locator("#ppCatalogList .pp-paper-card:not([hidden])").count()
+        if vis_search != 1:
+            failures.append(f"[{vp_name}] {route}: search 'BEAM IFF' expected 1 visible monograph, got {vis_search}")
+        if clear_btn.count() > 0 and clear_btn.is_visible():
+            clear_btn.click()
+        else:
+            search_in.fill("")
+            search_in.dispatch_event("input")
+        page.wait_for_timeout(50)
+        if page.locator("#ppCatalogList .pp-paper-card:not([hidden])").count() != 12:
+            failures.append(f"[{vp_name}] {route}: clearing search did not restore 12 monographs")
+
+    # Select NR-2026-07 (Lock-Free CAS) and verify Reader Title, BibTeX, Paired Workbench & Pipeline SVG
+    cas_btn = page.locator("#ppCatalogList [data-open-paper='NR-2026-07']").first
+    if cas_btn.count() < 1 or not cas_btn.is_visible():
+        failures.append(f"[{vp_name}] {route}: missing or hidden [data-open-paper='NR-2026-07']")
+    else:
+        cas_btn.click()
+        page.wait_for_timeout(60)
+        reader_code = (page.locator("#ppReaderCode").inner_text() or "").strip()
+        reader_title = (page.locator("#ppReaderTitle").inner_text() or "").strip()
+        bib_txt = (page.locator("#ppBibtexOut").inner_text() or "").strip()
+        bench_href = page.locator("#ppReaderBenchLink").first.get_attribute("href") or ""
+        pipe_dom = page.locator("#ppPipelineSvg").first.get_attribute("data-pipe-domain")
+        if (
+            "NR-2026-07" not in reader_code
+            or "Two-Layer Lock-Free Probabilistic + Atomic CAS Deduplication at Scale" not in reader_title
+            or "kloster2026lockfree" not in bib_txt
+            or "NR-2026-07" not in bib_txt
+            or "edge-stack/index.html" not in bench_href
+            or pipe_dom != "systems"
+        ):
+            failures.append(
+                f"[{vp_name}] {route}: selecting NR-2026-07 did not update reader/BibTeX/pipeline "
+                f"(title={reader_title!r}, pipe={pipe_dom!r})"
+            )
+
+    # Restore default NR-2026-01 selection
+    first_btn = page.locator("#ppCatalogList [data-open-paper='NR-2026-01']").first
+    if first_btn.count() > 0 and first_btn.is_visible():
+        first_btn.click()
+        page.wait_for_timeout(50)
 
 
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
@@ -3294,9 +3630,10 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
         audit_ablation_v3_widgets(page, route, vp_name, failures)
 
     elif route == "buy/index.html":
+        expected_status = "OPEN ACCESS \u00b7 SHA-384 VERIFIED"
         initial_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
-        if initial_total != "$24,248 / yr":
-            failures.append(f"[{vp_name}] {route}: expected default #buyTotalOut '$24,248 / yr', got '{initial_total}'")
+        if initial_total != expected_status:
+            failures.append(f"[{vp_name}] {route}: expected default #buyTotalOut {expected_status!r}, got {initial_total!r}")
         seats_input = page.locator("#buySeatsInput").first
         if seats_input.count() < 1 or not seats_input.is_visible():
             failures.append(f"[{vp_name}] {route}: missing or hidden #buySeatsInput")
@@ -3305,29 +3642,30 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
             seats_input.dispatch_event("input")
             page.wait_for_timeout(80)
             updated_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
-            if updated_total != "$48,496 / yr":
-                failures.append(f"[{vp_name}] {route}: expected 2-seat total '$48,496 / yr', got '{updated_total}'")
+            if updated_total != expected_status:
+                failures.append(f"[{vp_name}] {route}: expected #buyTotalOut {expected_status!r}, got {updated_total!r}")
             order_text = page.locator("#buyOrderJsonOut").inner_text()
+            if "$" in order_text:
+                failures.append(f"[{vp_name}] {route}: #buyOrderJsonOut must contain zero '$' price strings")
             try:
                 parsed = json.loads(order_text)
-                if parsed.get("pricing_usd", {}).get("annual_total") != 48496:
-                    failures.append(f"[{vp_name}] {route}: #buyOrderJsonOut annual_total mismatch")
+                if parsed.get("contract") != "nuclide-open-environment-manifest/v1":
+                    failures.append(f"[{vp_name}] {route}: #buyOrderJsonOut contract mismatch: {parsed.get('contract')!r}")
+                if parsed.get("nodes") != 2 or "pricing_usd" in parsed:
+                    failures.append(f"[{vp_name}] {route}: #buyOrderJsonOut expected nodes=2 and zero pricing_usd")
             except json.JSONDecodeError as exc:
                 failures.append(f"[{vp_name}] {route}: #buyOrderJsonOut invalid JSON: {exc}")
 
-            # Verify Zoe Atelier 1-seat flat pricing inside 2-seat bundle ($41,697 / yr)
+            # Verify Zoe Atelier 1-node dedicated topology inside 2-node unified setup
             atelier_btn = page.locator("#buyZoeGrid [data-zoe-tier='tier-zoe-atelier']").first
             if atelier_btn.count() < 1 or not atelier_btn.is_visible():
                 failures.append(f"[{vp_name}] {route}: missing or hidden [data-zoe-tier='tier-zoe-atelier']")
             else:
                 atelier_btn.click()
                 page.wait_for_timeout(60)
-                atelier_bundle_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
-                if atelier_bundle_total != "$41,697 / yr":
-                    failures.append(f"[{vp_name}] {route}: expected 2-seat Expert + Zoe Atelier total '$41,697 / yr', got '{atelier_bundle_total}'")
                 summary_text = (page.locator("#buySummaryList").inner_text() or "").strip()
-                if "Zoe Atelier (1 seat)" not in summary_text:
-                    failures.append(f"[{vp_name}] {route}: #buySummaryList missing 'Zoe Atelier (1 seat)'")
+                if "Zoe Atelier (1 node)" not in summary_text:
+                    failures.append(f"[{vp_name}] {route}: #buySummaryList missing 'Zoe Atelier (1 node)'")
                 pro_btn = page.locator("#buyZoeGrid [data-zoe-tier='tier-zoe-partner-pro']").first
                 if pro_btn.count() < 1:
                     failures.append(f"[{vp_name}] {route}: missing [data-zoe-tier='tier-zoe-partner-pro']")
@@ -3341,7 +3679,7 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
 
         check_tab_group(page, "#buyTrackTabs button[role='tab']", route, vp_name, "buyTrackTabs", failures)
 
-        # Exercise 4th Autonomy Instrumentation & Hardware Partner Kits track
+        # Exercise 4th Autonomy Instrumentation & Kits track
         au_tab = page.locator("#buyTrackTabs button[data-track='autonomy']").first
         if au_tab.count() < 1 or not au_tab.is_visible():
             failures.append(f"[{vp_name}] {route}: missing or hidden #buyTrackTabs [data-track='autonomy']")
@@ -3351,16 +3689,14 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
             if not page.locator("#buyAutonomyPanel").is_visible():
                 failures.append(f"[{vp_name}] {route}: #buyAutonomyPanel failed to display on autonomy track")
             au_total = (page.locator("#buyTotalOut").inner_text() or "").strip()
-            if au_total != "$18,500 / yr":
-                failures.append(f"[{vp_name}] {route}: expected autonomy default #buyTotalOut '$18,500 / yr', got {au_total!r}")
+            if au_total != expected_status:
+                failures.append(f"[{vp_name}] {route}: expected autonomy #buyTotalOut {expected_status!r}, got {au_total!r}")
             lab_btn = page.locator("#buyAutonomyGrid [data-autonomy-tier='tier-autonomy-lab']").first
             if lab_btn.count() < 1 or not lab_btn.is_visible():
                 failures.append(f"[{vp_name}] {route}: missing [data-autonomy-tier='tier-autonomy-lab']")
             else:
                 lab_btn.click()
                 page.wait_for_timeout(60)
-                if (page.locator("#buyTotalOut").inner_text() or "").strip() != "$7,500 / yr":
-                    failures.append(f"[{vp_name}] {route}: expected tier-autonomy-lab total '$7,500 / yr'")
                 if not page.locator("#buySeatsInput").first.is_disabled():
                     failures.append(f"[{vp_name}] {route}: tier-autonomy-lab must lock #buySeatsInput")
             edge_btn = page.locator("#buyAutonomyGrid [data-autonomy-tier='tier-autonomy-edge-pro']").first
@@ -3392,8 +3728,56 @@ def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[st
     elif route == "labs/index.html":
         audit_labs_widgets(page, route, vp_name, failures)
 
+    elif route == "portfolio/index.html":
+        audit_portfolio_widgets(page, route, vp_name, failures)
+
+    elif route == "papers/index.html":
+        audit_papers_widgets(page, route, vp_name, failures)
+
+    elif route == "word-uniqueness/index.html":
+        audit_word_uniqueness_widgets(page, route, vp_name, failures)
+
+    elif route == "collected-poems/index.html":
+        audit_collected_poems_widgets(page, route, vp_name, failures)
+
     elif route.startswith("atelier"):
         audit_atelier_widgets(page, route, vp_name, failures)
+
+
+def audit_word_uniqueness_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    score_txt = (page.locator("#wuScoreOut").inner_text() or "").strip()
+    if not score_txt.isdigit() or int(score_txt) <= 0:
+        failures.append(f"[{vp_name}] {route}: expected positive #wuScoreOut on boot, got {score_txt!r}")
+    metrics_btn = page.locator("#wuModeMetrics")
+    if metrics_btn.count() > 0:
+        metrics_btn.click()
+        page.wait_for_timeout(50)
+        if page.locator("#wuMetricsTbody tr").count() < 8:
+            failures.append(f"[{vp_name}] {route}: expected >= 8 rows in #wuMetricsTbody")
+    cmp_btn = page.locator("#wuCompareBtn")
+    if cmp_btn.count() > 0:
+        cmp_btn.click()
+        page.wait_for_timeout(50)
+        cmp_out = (page.locator("#wuCompareSummary").inner_text() or "").strip()
+        if "Draft A:" not in cmp_out or "Draft B:" not in cmp_out:
+            failures.append(f"[{vp_name}] {route}: #wuCompareSummary did not render A/B delta: {cmp_out!r}")
+
+
+def audit_collected_poems_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    book_rows = page.locator("#cpBooksTbody tr").count()
+    if book_rows != 15:
+        failures.append(f"[{vp_name}] {route}: expected 15 rows in #cpBooksTbody, got {book_rows}")
+    poem_body = (page.locator("#cpActivePoemBody").inner_text() or "").strip()
+    if len(poem_body) < 20:
+        failures.append(f"[{vp_name}] {route}: #cpActivePoemBody failed to render poem text")
+    next_btn = page.locator("#cpNextPoemBtn")
+    if next_btn.count() > 0:
+        t1 = (page.locator("#cpActiveTitle").inner_text() or "").strip()
+        next_btn.click()
+        page.wait_for_timeout(50)
+        t2 = (page.locator("#cpActiveTitle").inner_text() or "").strip()
+        if not t2 or t2 == t1:
+            failures.append(f"[{vp_name}] {route}: #cpNextPoemBtn did not advance active poem ({t1!r} -> {t2!r})")
 
 
 def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screenshots_dir: Path | None = None) -> list[str]:
@@ -3515,8 +3899,9 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     const hasAtelierLink = document.querySelectorAll('a[href*="./atelier/index.html"]').length > 0;
                     return {
                         hasCalmH1: h1Text.length >= 20,
-                        hasCoreCopy: bodyText.includes("Creative Intelligence") && bodyText.includes("Creative Director") && bodyText.includes("37+ ISA") && bodyText.includes("No Deception"),
-                        hasPersonalName: /Zoe Ruth Kloster|Nicholas|Kloster/i.test(bodyText),
+                        hasCoreCopy: bodyText.includes("Creative Intelligence") && bodyText.includes("Creative Director") && bodyText.includes("37+ ISA") && bodyText.includes("No Deception") && bodyText.includes("Nicholas Michael Kloster"),
+                        hasPriceTag: /\\$[0-9]/.test(bodyText),
+                        hasPersonalName: /zoe\\s+ruth\\s+kloster|nicholaskloster2|n15647931|github\\.com\\/Nicholas-Kloster\\b|Kloster-Cubed\\.docx|\\/home\\/cowboy\\/poetry-archive/i.test(bodyText),
                         hasAtelierPlates,
                         hasLabsLink,
                         hasAtelierLink,
@@ -3528,7 +3913,9 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
             if not home_check["hasCalmH1"]:
                 failures.append(f"[{vp_name}] {route}: <h1>#heroHeading missing or empty")
             if not home_check["hasCoreCopy"]:
-                failures.append(f"[{vp_name}] {route}: missing Creative Intelligence / Creative Director / 37+ ISA / No Deception copy")
+                failures.append(f"[{vp_name}] {route}: missing Creative Intelligence / Creative Director / 37+ ISA / No Deception / Founder copy")
+            if home_check["hasPriceTag"]:
+                failures.append(f"[{vp_name}] {route}: '$' price tag detected in visible homepage text")
             if home_check["hasPersonalName"]:
                 failures.append(f"[{vp_name}] {route}: personal name detected in visible text")
             if home_check["hasAtelierPlates"]:
@@ -3995,6 +4382,10 @@ def main() -> int:
                     ("ablation/index.html", audit_ablation_widgets),
                     ("ablation-v3/index.html", audit_ablation_v3_widgets),
                     ("labs/index.html", audit_labs_widgets),
+                    ("papers/index.html", audit_papers_widgets),
+                    ("portfolio/index.html", audit_portfolio_widgets),
+                    ("word-uniqueness/index.html", audit_word_uniqueness_widgets),
+                    ("collected-poems/index.html", audit_collected_poems_widgets),
                     ("atelier/index.html", audit_atelier_widgets),
                     ("atelier-sovereign/index.html", audit_atelier_widgets),
                     ("atelier-lens/index.html", audit_atelier_widgets),

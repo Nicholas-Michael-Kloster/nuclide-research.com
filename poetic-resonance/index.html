@@ -4,20 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False">
-  <title>Zoe Swellmark Poetic Resonance Studio | NuClide Research</title>
-  <meta name="description" content="Zero-CDN static browser edition of Zoe Swellmark Poetic Resonance Studio: Proprietary Bandpass Creativity and Prosodic Resonance Engine powered by pre-computed verified trajectories.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Nuclide Research">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#09090B">
+  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False">
+  <title>Line Cadence &amp; Meter Analyzer | Nuclide Research</title>
+  <meta name="description" content="Line Cadence &amp; Meter Analyzer evaluates prosodic cadence, creative bandpass balance, and verified trajectory presets offline in a zero-CDN browser workbench.">
+  <link rel="canonical" href="https://nuclide-research.com/poetic-resonance/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nuclide Research">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Line Cadence &amp; Meter Analyzer | Nuclide Research">
+  <meta property="og:description" content="Inspect pre-computed prosodic cadence profiles and creative bandpass trajectories offline in Line Cadence &amp; Meter Analyzer.">
+  <meta property="og:url" content="https://nuclide-research.com/poetic-resonance/">
+  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1116">
+  <meta property="og:image:height" content="2000">
+  <meta property="og:image:alt" content="Line Cadence &amp; Meter Analyzer by Nuclide Research">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@nuclideresearch">
+  <meta name="twitter:url" content="https://nuclide-research.com/poetic-resonance/">
+  <meta name="twitter:title" content="Line Cadence &amp; Meter Analyzer | Nuclide Research">
+  <meta name="twitter:description" content="Inspect pre-computed prosodic cadence profiles and creative bandpass trajectories offline in Line Cadence &amp; Meter Analyzer.">
+  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta name="twitter:image:alt" content="Line Cadence &amp; Meter Analyzer by Nuclide Research">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png">
-  <link rel="stylesheet" href="../styles.css?v=zoe63">
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63">
-  <link rel="stylesheet" href="../split-system.css?v=zoe63">
-  <link rel="stylesheet" href="../poetic-resonance/styles.css?v=zoe63">
-  <script defer src="../chrome.js?v=zoe63"></script>
-  <script defer src="../split-system.js?v=zoe63"></script>
-  <script defer src="../poetic-resonance/presets.js?v=zoe63"></script>
-  <script defer src="../poetic-resonance/app.js?v=zoe63"></script>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../styles.css?v=zoe64">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe64">
+  <link rel="stylesheet" href="../split-system.css?v=zoe64">
+  <link rel="stylesheet" href="./styles.css?v=zoe64">
+  <script defer src="../chrome.js?v=zoe64"></script>
+  <script defer src="../split-system.js?v=zoe64"></script>
+  <script defer src="./presets.js?v=zoe64"></script>
+  <script defer src="./app.js?v=zoe64"></script>
+  <script defer src="./word-uniqueness.js?v=zoe64"></script>
 </head>
 <body class="zs-page-body pr-body" data-theme="nocturnal" data-aura="aqua">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -25,8 +51,8 @@
   <div class="studio-shell pr-shell">
     <header class="pr_topbar card-header">
       <div class="brand-block">
-        <h1 class="brand-title">Zoe Swellmark Poetic Resonance Studio</h1>
-        <p class="brand-sub editorial-note">Zero-CDN static browser edition - Proprietary Bandpass Creativity &amp; Prosodic Resonance Engine (pre-computed verified trajectories)</p>
+        <h1 class="brand-title">Line Cadence &amp; Meter Analyzer</h1>
+        <p class="brand-sub editorial-note">Zero-CDN static browser edition - Bandpass creativity and prosodic meter analyzer over pre-computed trajectories</p>
       </div>
       <div class="row-wrap">
         <button id="prThemeToggle" type="button" class="btn" aria-pressed="false">Theme: Dark Nocturnal</button>
@@ -35,13 +61,13 @@
     </header>
 
     <main class="grid-main" id="main-content" tabindex="-1">
-      <section class="zs-licensing-band" aria-label="Commercial Licensing">
+      <section class="zs-licensing-band" aria-label="Offline Browser Demo and Open Editions">
         <div class="zs-licensing-copy">
-          <span class="pill">Commercial IP Lock</span>
-          <p class="prose-body">Interactive Evaluation Sandbox - Proprietary Mathematical Specifications, Calibration Kernels &amp; Production C++/C99/Rust SDKs Available Under NDA / Commercial License</p>
+          <span class="pill">Offline Browser Demo</span>
+          <p class="prose-body">Offline Browser Demo - Runs locally in your browser with zero network calls. Open editions, public repositories, and SHA-384 checksums appear on the Editions &amp; Checksums page.</p>
         </div>
         <div class="zs-licensing-actions">
-          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
+          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums &rarr;</a>
           <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../autonomy-lab/index.html">Back to Autonomy Lab</a>
         </div>
       </section>
@@ -62,8 +88,10 @@
               <option value="nocturne">3. Internal-Rhyme Nocturne (High Prosodic Lock)</option>
               <option value="prose">4. Flat Prose Baseline (Control)</option>
             </select>
-            <div class="row-wrap">
-              <button id="btnPlay" type="button" class="btn btn-accent">Start Pacer</button>
+            <div class="row-wrap pacer-actions">
+              <button id="btnPrevWord" type="button" class="btn" aria-label="Previous word">&larr; Prev</button>
+              <button id="btnPlay" type="button" class="btn btn-accent" aria-pressed="false">Start Pacer</button>
+              <button id="btnNextWord" type="button" class="btn" aria-label="Next word">Next &rarr;</button>
               <button id="btnTap" type="button" class="btn">Tap Beat [Space]</button>
               <button id="btnReset" type="button" class="btn">Reset</button>
             </div>
@@ -76,12 +104,19 @@
 
           <div id="poemStage" class="verse-stage" aria-live="polite"></div>
 
+          <div class="stage-legend" aria-label="Word-chip telemetry legend" role="group">
+            <span class="legend-item"><span class="legend-swatch swatch-chill" aria-hidden="true"></span>Peak Cadence</span>
+            <span class="legend-item"><span class="legend-swatch swatch-novel" aria-hidden="true"></span>Poetic Turn</span>
+            <span class="legend-item"><span class="legend-swatch swatch-sweet" aria-hidden="true"></span>High Resonance</span>
+            <span class="legend-item"><span class="legend-swatch swatch-normal" aria-hidden="true"></span>Baseline Cadence</span>
+          </div>
+
           <div class="telemetry-panel">
             <div class="row-wrap">
               <div class="row-wrap">
                 <span class="label-caps">ACTIVE TOKEN</span>
                 <strong id="activeWordLabel" class="active-word">-</strong>
-                <span id="chillBadge" class="pill pill-chill" hidden>Chill Peak</span>
+                <span id="chillBadge" class="pill pill-chill" hidden>Peak Cadence</span>
               </div>
               <span id="phasePill" class="pill pill-emerald">Diverge</span>
             </div>
@@ -101,7 +136,7 @@
               </div>
               <div class="kpi-cell">
                 <div class="kpi-label">Mastery Breadth</div>
-                <div id="valRTau" class="kpi-val val-purple">0.00</div>
+                <div id="valBreadth" class="kpi-val val-purple">0.00</div>
               </div>
             </div>
 
@@ -125,10 +160,10 @@
         <section class="card" aria-labelledby="prosodyHeading">
           <div class="row-wrap section-bar">
             <h2 id="prosodyHeading" class="section-title">Acoustic Prosody &amp; Custom Stanza</h2>
-            <button id="btnMic" type="button" class="btn">Live Mic Pitch</button>
+            <button id="btnMic" type="button" class="btn" aria-pressed="false">Live Mic Pitch</button>
           </div>
           <div class="row-wrap meta-row">
-            <span id="yinReadout" class="pill">F0: -- Hz | Meter Regularity: 0.22b | Lock: 0.80</span>
+            <span id="pitchReadout" class="pill">F0: -- Hz | Meter Regularity: 0.22b | Lock: 0.80</span>
             <span id="micStatusNote" class="muted-note">Spacebar beat-tap works offline with zero permissions.</span>
           </div>
           <div class="wave-wrap">
@@ -156,15 +191,15 @@
           <div class="kpi-grid">
             <div class="kpi-cell">
               <div class="kpi-label">Active Support</div>
-              <div id="valA0" class="kpi-val val-emerald">0</div>
+              <div id="valActiveSupport" class="kpi-val val-emerald">0</div>
             </div>
             <div class="kpi-cell">
               <div class="kpi-label">Quality Band Count</div>
-              <div id="valATau" class="kpi-val val-blue">0</div>
+              <div id="valBandCount" class="kpi-val val-blue">0</div>
             </div>
             <div class="kpi-cell">
               <div class="kpi-label">Bandpass Mastery</div>
-              <div id="valKBand" class="kpi-val val-purple">0.000</div>
+              <div id="valBandMastery" class="kpi-val val-purple">0.000</div>
             </div>
             <div class="kpi-cell">
               <div class="kpi-label">Baseline Tail Leak</div>
@@ -172,19 +207,35 @@
             </div>
           </div>
 
-          <svg id="staircaseSvg" class="staircase-svg" viewBox="0 0 420 156" role="img" aria-label="Bandpass policy vs baseline distribution and multi-tier quality coverage staircase">
-            <line class="svg-axis" x1="28" y1="18" x2="28" y2="122"></line>
-            <line class="svg-axis" x1="28" y1="122" x2="196" y2="122"></line>
-            <line id="tauMaxLine" class="svg-cap-line" x1="28" y1="68" x2="196" y2="68"></line>
-            <g id="barsGroup"></g>
-            <text class="svg-label" x="112" y="142" text-anchor="middle">Top states: Bandpass vs Baseline</text>
+          <div class="chart-legend" aria-label="Bandpass vs Baseline chart legend" role="group">
+            <span class="legend-item"><span class="legend-swatch swatch-bandpass" aria-hidden="true"></span>Bandpass Policy</span>
+            <span class="legend-item"><span class="legend-swatch swatch-baseline" aria-hidden="true"></span>Baseline Distribution</span>
+            <span class="legend-item"><span class="legend-swatch swatch-cap" aria-hidden="true"></span>Monopoly Cap Ceiling</span>
+          </div>
 
-            <line class="svg-axis" x1="232" y1="18" x2="232" y2="122"></line>
-            <line class="svg-axis" x1="232" y1="122" x2="406" y2="122"></line>
+          <svg id="staircaseSvg" class="staircase-svg" viewBox="0 0 440 168" role="img" aria-label="Bandpass policy vs baseline distribution and multi-tier quality coverage staircase">
+            <line class="svg-grid-line" x1="32" y1="22" x2="204" y2="22"></line>
+            <line class="svg-grid-line" x1="32" y1="74" x2="204" y2="74"></line>
+            <line class="svg-axis" x1="32" y1="18" x2="32" y2="128"></line>
+            <line class="svg-axis" x1="32" y1="128" x2="204" y2="128"></line>
+            <line id="capCeilingLine" class="svg-cap-line" x1="32" y1="70" x2="204" y2="70"></line>
+            <text id="capAxisLabel" class="svg-tick" x="28" y="73" text-anchor="end">Cap</text>
+            <text class="svg-tick" x="28" y="131" text-anchor="end">0</text>
+            <g id="barsGroup"></g>
+            <text class="svg-label" x="118" y="150" text-anchor="middle">Top States: Bandpass vs Baseline</text>
+
+            <line class="svg-divider" x1="220" y1="14" x2="220" y2="156"></line>
+
+            <line class="svg-grid-line" x1="246" y1="22" x2="424" y2="22"></line>
+            <line class="svg-grid-line" x1="246" y1="74" x2="424" y2="74"></line>
+            <line class="svg-axis" x1="246" y1="18" x2="246" y2="128"></line>
+            <line class="svg-axis" x1="246" y1="128" x2="424" y2="128"></line>
+            <text id="stairTopTick" class="svg-tick" x="242" y="26" text-anchor="end">6</text>
+            <text class="svg-tick" x="242" y="131" text-anchor="end">0</text>
             <path id="stairSm" class="svg-stair-sm" d=""></path>
             <path id="stairArea" class="svg-stair-area" d=""></path>
             <path id="stairStar" class="svg-stair-star" d=""></path>
-            <text class="svg-label" x="319" y="142" text-anchor="middle">Coverage Staircase: Bandpass vs Baseline</text>
+            <text class="svg-label" x="335" y="150" text-anchor="middle">Coverage Staircase: Bandpass vs Baseline</text>
           </svg>
 
           <div class="slider-grid">
@@ -214,10 +265,10 @@
 
           <div class="slider-cell">
             <p id="outcomeProfileNote" class="muted-note">
-              Proprietary Bandpass Creativity &amp; Prosodic Resonance Engine: filters sub-floor noise and cliche dominance into calibrated Acceptable, Good, and High Mastery creative tiers.
+              Bandpass creativity and meter scorer: filters sub-floor noise and cliche repetition into Acceptable, Good, and High Mastery creative tiers.
             </p>
-            <p class="muted-note">
-              <a href="../buy/index.html?track=autonomy">Proprietary Mathematical Specifications, Calibration Kernels &amp; Production SDKs Available Under NDA / Commercial License &rarr;</a>
+            <p class="muted-note license-note-row">
+              <a class="inline-license-link" href="../buy/index.html?track=autonomy">Open Editions &amp; SHA-384 Checksums &rarr;</a>
             </p>
           </div>
         </section>
@@ -225,16 +276,108 @@
         <section class="card" aria-labelledby="traceHeading">
           <div class="row-wrap section-bar">
             <h2 id="traceHeading" class="section-title">Stanza Resonance &amp; Coverage Trace</h2>
-            <span id="chillSummary" class="pill pill-amber">Chills: 0 | Crossovers: 0</span>
+            <span id="chillSummary" class="pill pill-amber">Peaks: 0 | Crossovers: 0</span>
+          </div>
+          <div class="chart-legend" aria-label="Resonance trace series legend" role="group">
+            <span class="legend-item"><span class="legend-swatch swatch-bandpass" aria-hidden="true"></span>Resonance (0-100)</span>
+            <span class="legend-item"><span class="legend-swatch swatch-surprise" aria-hidden="true"></span>Surprise (x8)</span>
+            <span class="legend-item"><span class="legend-swatch swatch-breadth" aria-hidden="true"></span>Breadth (scaled)</span>
           </div>
           <div class="chart-wrap">
-            <canvas id="traceCanvas" class="full-canvas" width="560" height="210" aria-label="Stanza poetic resonance trace"></canvas>
+            <canvas id="traceCanvas" class="full-canvas" width="560" height="210" aria-label="Line cadence and coverage trace"></canvas>
           </div>
           <div id="anthologySummary" class="muted-note">
             Mean Resonance: 0.00 | Mean Index: 0.0 | Cumulative Breadth: 0.00
           </div>
+          <div id="lineBreakdownGrid" class="line-breakdown-grid" aria-label="Per-line stanza cadence summary" role="group"></div>
         </section>
       </div>
+
+      
+      <section class="card wc-section" id="wordUniquenessSection" aria-labelledby="wordUniquenessHeading">
+        <div class="row-wrap section-bar">
+          <h2 id="wordUniquenessHeading" class="section-title">Word Uniqueness Calculator</h2>
+          <span id="wcGatePill" class="pill pill-emerald">CONFIDENT_SAMPLE</span>
+        </div>
+        <p class="editorial-note footer-text">
+          Paste or write any text to measure vocabulary breadth, surprise balance, first-to-second half progression, line cadence, and sample confidence locally in your browser. Open the standalone calculator for A/B draft comparisons and the Books I-XV (1,017 poems) benchmark.
+        </p>
+        <div class="row-wrap control-bar">
+          <a class="btn btn-accent" href="../word-uniqueness/index.html">Open Standalone Word Uniqueness Page &rarr;</a>
+          <a class="btn" href="../collected-poems/index.html">Read Collected Poems (Books I-XV &middot; 1,017 Poems) &rarr;</a>
+        </div>
+
+        <div class="wc-grid">
+          <div class="col-stack">
+            <div class="row-wrap control-bar">
+              <button type="button" class="btn" data-wc-preset="diner">Example: Diner Draft</button>
+              <button type="button" class="btn" data-wc-preset="porch">Example: Porch Draft</button>
+              <button type="button" class="btn" data-wc-preset="autopilot">Example: Repetitive Text</button>
+              <button type="button" class="btn" data-wc-preset="clear">Clear</button>
+            </div>
+
+            <label for="wcInput" class="section-subtitle">Input Text</label>
+            <textarea id="wcInput" rows="6" class="text-ctrl" placeholder="Type or paste text here..."></textarea>
+
+            <div class="row-wrap control-bar">
+              <button id="wcBtnDice" type="button" class="btn btn-accent">Load Writing Prompt</button>
+              <button id="wcBtnFlow" type="button" class="btn btn-emerald" aria-pressed="false">60s No-Backspace Timer</button>
+              <span id="wcFlowStatus" class="muted-note">Optional 60-second unedited draft timer.</span>
+            </div>
+
+            <div id="wcSparkBanner" class="wc-coach-card" hidden>
+              <h3 id="wcSparkTitle" class="wc-coach-title">Prompt</h3>
+              <p id="wcSparkBody" class="wc-coach-body"></p>
+            </div>
+
+            <div id="wcTokenCloud" class="wc-token-cloud" aria-label="Annotated word tokens" role="group"></div>
+          </div>
+
+          <div class="col-stack">
+            <div class="wc-hero">
+              <svg class="wc-compass-svg" viewBox="0 0 124 124" role="img" aria-label="Four-axis radar plot">
+                <circle class="wc-compass-bg" cx="62" cy="62" r="54"></circle>
+                <circle class="wc-compass-ring" cx="62" cy="62" r="38"></circle>
+                <line class="wc-compass-axis" x1="62" y1="10" x2="62" y2="114"></line>
+                <line class="wc-compass-axis" x1="10" y1="62" x2="114" y2="62"></line>
+                <polygon id="wcCompassPoly" class="wc-compass-poly" points="62,22 98,62 62,98 26,62"></polygon>
+                <circle class="wc-compass-dot" cx="62" cy="62" r="4.5"></circle>
+              </svg>
+              <div>
+                <div class="kpi-label">Word Uniqueness Score</div>
+                <div id="wcScoreVal" class="kpi-val val-amber">0/100</div>
+                <p id="wcVerdict" class="editorial-note footer-text">Above-Average Uniqueness</p>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-cell">
+                <div class="kpi-label">Vocabulary Breadth</div>
+                <div id="wcFreshVal" class="kpi-val val-emerald">0/100</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Surprise Balance</div>
+                <div id="wcSparkVal" class="kpi-val val-amber">0/100</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Half-to-Half Progression</div>
+                <div id="wcArcVal" class="kpi-val val-blue">0/100</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Line Cadence &amp; Sound</div>
+                <div id="wcVoiceVal" class="kpi-val val-purple">0/100</div>
+              </div>
+            </div>
+
+            <div id="wcCoachList" class="wc-coach-list"></div>
+
+            <div>
+              <div class="kpi-label">Threshold Distribution Plot</div>
+              <pre id="wcBrailleCrest" class="wc-braille-crest"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="card constitutional-card" aria-labelledby="prConstHeading">
         <div class="row-wrap">
@@ -252,25 +395,25 @@
     </main>
   </div>
 
-  <footer class="zs-footer" aria-label="NuClide Research footer">
+  <footer class="zs-footer" aria-label="Nuclide Research footer">
     <div class="zs-shell">
       <div class="zs-footer-grid">
         <div>
-          <h3>NuClide Research</h3>
+          <h3>Nuclide Research</h3>
           <ul>
             <li><a href="../index.html">Home (Zoe | Ablation)</a></li>
             <li><a href="../zoe/index.html">Zoe Conversation Room</a></li>
-            <li><a href="../slides/index.html">Research Slides Digest</a></li>
+            <li><a href="../slides/index.html">9 Slide Decks</a></li>
             <li><a href="../autonomy-lab/index.html">Autonomy Lab &amp; Tomography</a></li>
           </ul>
         </div>
         <div>
-          <h3>Platforms &amp; Licensing</h3>
+          <h3>Tools &amp; Checksums</h3>
           <ul>
             <li><a href="../ablation/index.html">Ablation v3.0 + GEM Workbench</a></li>
-            <li><a href="../buy/index.html?track=autonomy">Buy &amp; Pricing Configurator</a></li>
+            <li><a href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums</a></li>
             <li><a href="../values/index.html">Values &amp; Constitution</a></li>
-            <li><a href="../poetic-resonance/index.html" aria-current="page">Poetic Resonance Studio</a></li>
+            <li><a href="./index.html" aria-current="page">Line Cadence &amp; Meter Analyzer</a></li>
           </ul>
         </div>
         <div>
@@ -283,7 +426,7 @@
         </div>
       </div>
 
-      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants">
+      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants" role="group">
         <span class="zs-inv-pill">advisory_only=True</span>
         <span class="zs-inv-pill">clinical_action_authorized=False</span>
         <span class="zs-inv-pill">cure_claim=False</span>
@@ -294,7 +437,7 @@
       </div>
 
       <p class="zs-colophon">
-        NuClide Research &middot; Zoe Swellmark Poetic Resonance Studio &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Zero external CDNs &middot; Computational creative optimization sandbox only.
+        Nuclide Research &middot; Line Cadence & Meter Analyzer &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Zero external CDNs &middot; Computational creative optimization sandbox only.
       </p>
     </div>
   </footer>

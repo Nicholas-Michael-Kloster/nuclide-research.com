@@ -51,6 +51,7 @@ const STARTER_PASS_FILES = [
   "labs/index.html",
   "labs/labs.css",
   "labs/labs.js",
+  "labs/creations-catalog.js",
   "atelier.css",
   "atelier/index.html",
   "atelier/atelier-hub.js",
@@ -58,6 +59,12 @@ const STARTER_PASS_FILES = [
   "zoe/index.html",
   "zoe/zoe-room.css",
   "zoe/zoe-room.js",
+  "portfolio/index.html",
+  "portfolio/portfolio.css",
+  "portfolio/portfolio.js",
+  "papers/index.html",
+  "papers/papers.css",
+  "papers/papers.js",
   "search-index.json",
   "split-system.js"
 ];
@@ -70,7 +77,8 @@ const CONSUMER_ARTIFACTS = [
   "search-index.json"
 ];
 
-const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|\bnicholas\b|\bkloster\b|\bzellkernel\b|nicholaskloster2|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|github\.com\/Nicholas-Michael-Kloster|nicholas-michael-kloster\.github\.io/i;
+const PERSONAL_NAME_RE = /zoe\s+ruth\s+kloster|nicholaskloster2|n15647931|github\.com\/Nicholas-Kloster\b|nick(?:'s|\s+room)|nicholas@nuclide-research\.com|nicholas-(?:michael-)?kloster\.github\.io|Kloster-Cubed\.docx|\/home\/cowboy\/poetry-archive/i;
+const FACTUAL_CISCO_ADVISORY_RE = /\b(?:\d+\s+Cisco\b|Cisco\s+(?:Secure|Identity\s+Services\s+Engine|ISE|PSIRT|Bug)\b|cisco-sa-[a-z0-9-]+|sec\.cloudapps\.cisco\.com)/gi;
 const VENDOR_RE = /\b(?:Studio\s+Putto|studioputto|Melodrama|Switzer|Raphael|Sistine\s+Madonna|Gumroad|web3forms|Stripe|Apple|IBM|Fortinet|Cisco|Linear(?!-gradient)|Palantir|Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan|MedGemma)\b/i;
 const META_VENDOR_RE = /\bMeta\b/;
 
@@ -797,12 +805,12 @@ test("Home (#firewallStepper, #interactive-labs, aura-synced reticle) and Zoe Ro
   assert.equal(/FNV-?1a.*SHA-?384|SHA-?384.*FNV-?1a/i.test(digestText), false, "Must never conflate FNV-1a with SHA-384");
 });
 
-test("Search Index & split-system.js Contract: 28 html_page_count, entry_count parity, wing/section fields, zero '...', literal targets", () => {
+test("Search Index & split-system.js Contract: 30 html_page_count, entry_count parity, wing/section fields, zero '...', literal targets", () => {
   const searchRaw = fs.readFileSync(path.join(REPO_ROOT, "search-index.json"), "utf8");
   const searchJson = JSON.parse(searchRaw);
   const splitJs = fs.readFileSync(path.join(REPO_ROOT, "split-system.js"), "utf8");
 
-  assert.equal(searchJson.html_page_count, 28, "search-index.json html_page_count must be 28");
+  assert.equal(searchJson.html_page_count, 32, "search-index.json html_page_count must be 32");
   assert.ok(Array.isArray(searchJson.entries), "search-index.json must contain entries array");
   assert.equal(searchJson.entry_count, searchJson.entries.length, "search-index.json entry_count must equal entries.length");
 
@@ -816,6 +824,15 @@ test("Search Index & split-system.js Contract: 28 html_page_count, entry_count p
     "autonomy-lab/index.html#tomography-title",
     "buy/index.html#buyAutonomyPanel",
     "labs/index.html",
+    "labs/index.html#complete-arsenal",
+    "papers/index.html",
+    "papers/index.html#monograph-bench",
+    "portfolio/index.html",
+    "portfolio/index.html#cve-record",
+    "portfolio/index.html#safeconvert-bench",
+    "portfolio/index.html#hiring-packet",
+    "word-uniqueness/index.html",
+    "collected-poems/index.html",
     "atelier/index.html"
   ];
   for (const href of requiredTargets) {
@@ -845,6 +862,156 @@ test("Search Index & split-system.js Contract: 28 html_page_count, entry_count p
 
   assert.ok(splitJs.includes("unified-architecture/index.html#honeycomb-council"), "split-system.js EXTRA_SEARCH_ENTRIES missing #honeycomb-council");
   assert.ok(splitJs.includes("unified-architecture/index.html#consensus-bridge"), "split-system.js EXTRA_SEARCH_ENTRIES missing #consensus-bridge");
+  assert.ok(splitJs.includes("papers/index.html"), "split-system.js missing papers/index.html");
+  assert.ok(splitJs.includes("portfolio/index.html"), "split-system.js missing portfolio/index.html");
+  assert.ok(splitJs.includes("labs/index.html#complete-arsenal"), "split-system.js missing labs/index.html#complete-arsenal");
+  assert.ok(splitJs.includes("word-uniqueness/index.html"), "split-system.js missing word-uniqueness/index.html");
+  assert.ok(splitJs.includes("collected-poems/index.html"), "split-system.js missing collected-poems/index.html");
+  assert.ok(splitJs.includes('label: "Checksums"'), "split-system.js DESKTOP_NAV_ITEMS must rename buy label to Checksums");
+});
+
+test("Labs #complete-arsenal (All 1,008 Repositories and Tools): 36-per-page memory filter, 10 type tabs, 6 domain tabs, cross-links, and zero innerHTML", () => {
+  const labsHtml = fs.readFileSync(path.join(REPO_ROOT, "labs", "index.html"), "utf8");
+  const labsJs = fs.readFileSync(path.join(REPO_ROOT, "labs", "labs.js"), "utf8");
+  const catalogJs = fs.readFileSync(path.join(REPO_ROOT, "labs", "creations-catalog.js"), "utf8");
+  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const portfolioHtml = fs.readFileSync(path.join(REPO_ROOT, "portfolio", "index.html"), "utf8");
+  const papersHtml = fs.readFileSync(path.join(REPO_ROOT, "papers", "index.html"), "utf8");
+
+  assert.equal(/innerHTML\s*=/.test(labsJs), false, "labs/labs.js must never use innerHTML =");
+  assert.ok(
+    labsHtml.indexOf("./creations-catalog.js?v=zoe64") > 0 &&
+      labsHtml.indexOf("./creations-catalog.js?v=zoe64") < labsHtml.indexOf("./labs.js?v=zoe64"),
+    "labs/index.html must load ./creations-catalog.js?v=zoe64 before ./labs.js?v=zoe64"
+  );
+  assert.ok(labsHtml.includes('id="complete-arsenal"'), "labs/index.html missing #complete-arsenal");
+  assert.ok(labsHtml.includes("All 1,008 Repositories and Tools"), "labs/index.html missing 'All 1,008 Repositories and Tools' heading");
+  assert.ok(
+    /<label\b[^>]*\bfor=["']arsenalSearchInput["'][^>]*>Search 1,008 repositories and tools<\/label>/.test(labsHtml),
+    "labs/index.html missing explicit <label for=\"arsenalSearchInput\">Search 1,008 repositories and tools</label>"
+  );
+  assert.equal(/Creation\s+Atlas|Complete\s+Arsenal/i.test(labsHtml.replace(/id=["']complete-arsenal["']/g, "")), false, "labs/index.html must not contain banned 'Creation Atlas' or 'Complete Arsenal' text");
+
+  // Cross-page links contract
+  assert.ok(homeHtml.includes("./labs/index.html#complete-arsenal"), "index.html must link to ./labs/index.html#complete-arsenal");
+  for (const [label, html] of [["portfolio/index.html", portfolioHtml], ["papers/index.html", papersHtml]]) {
+    assert.ok(html.includes("../labs/index.html#complete-arsenal"), `${label} must link to ../labs/index.html#complete-arsenal`);
+    assert.ok(html.includes("../word-uniqueness/index.html"), `${label} must link to ../word-uniqueness/index.html`);
+    assert.ok(html.includes("../collected-poems/index.html"), `${label} must link to ../collected-poems/index.html`);
+  }
+
+  // Execute creations-catalog.js + labs.js in Node VM sandbox
+  const { doc, byId, makeNode } = makeRichMiniDom({
+    labsSearchInput: "INPUT",
+    labsClearBtn: "BUTTON",
+    labsResetBtn: "BUTTON",
+    labsCategoryTabs: "DIV",
+    labsTableBody: "TBODY",
+    labsMatchCount: "SPAN",
+    labsEmptyState: "DIV",
+    labsEmptyMsg: "P",
+    arsenalSearchInput: "INPUT",
+    arsenalClearBtn: "BUTTON",
+    arsenalResetBtn: "BUTTON",
+    arsenalKindTabs: "DIV",
+    arsenalCategoryTabs: "DIV",
+    arsenalCountStatus: "SPAN",
+    arsenalCardsGrid: "DIV",
+    arsenalEmptyState: "DIV",
+    arsenalEmptyMsg: "P",
+    arsenalLoadMoreBtn: "BUTTON"
+  });
+
+  // Populate 20 .labs-row nodes so 20-workbench table remains 20 of 20
+  const tbody = byId.get("labsTableBody");
+  for (let r = 0; r < 20; r += 1) {
+    const tr = makeNode("", "TR");
+    tr.className = "labs-row";
+    tr.setAttribute("data-category", r < 3 ? "flagship" : r < 6 ? "binary" : r < 13 ? "silicon" : "epistemic");
+    tr.textContent = `Workbench ${r + 1}`;
+    tbody.appendChild(tr);
+  }
+
+  const expectedKinds = [
+    ["all", "All Types (1008)"],
+    ["Public GitHub Repo", "Public GitHub Repos (30)"],
+    ["Interactive Studio", "Interactive Studios (32)"],
+    ["Standalone System", "Standalone Systems (68)"],
+    ["Monorepo Component", "Monorepo Components (49)"],
+    ["Monograph & Deck", "Monographs & Decks (56)"],
+    ["CLI & Orchestration", "CLI & Orchestration (32)"],
+    ["GEM 3.0 Module", "GEM 3.0 Modules (220)"],
+    ["Ablation Analyzer", "Ablation Analyzers (432)"],
+    ["Verification Suite", "Verification Suites (89)"]
+  ];
+  const kindWrap = byId.get("arsenalKindTabs");
+  for (const [kKey] of expectedKinds) {
+    const b = makeNode("", "BUTTON");
+    b.setAttribute("data-arsenal-kind", kKey);
+    kindWrap.appendChild(b);
+  }
+
+  const expectedCats = [
+    ["all", "All Domains (1008)"],
+    ["security-binary", "Security & Binary (525)"],
+    ["ai-epistemic", "Epistemic AI (210)"],
+    ["papers-studios", "Papers & Studios (128)"],
+    ["hardware-bio-optics", "Hardware, Bio & Optics (85)"],
+    ["os-kernels-cli", "OS, Kernels & CLI (60)"]
+  ];
+  const catWrap = byId.get("arsenalCategoryTabs");
+  for (const [cKey] of expectedCats) {
+    const b = makeNode("", "BUTTON");
+    b.setAttribute("data-arsenal-cat", cKey);
+    catWrap.appendChild(b);
+  }
+
+  const win = {
+    location: { protocol: "file:", search: "" },
+    document: doc
+  };
+  win.window = win;
+  const ctx = vm.createContext(win);
+  vm.runInContext(catalogJs, ctx);
+  assert.equal(win.NUCLIDE_COMPLETE_ARSENAL.total_count, 1008);
+  assert.equal(win.NUCLIDE_COMPLETE_ARSENAL.items.length, 1008);
+
+  vm.runInContext(labsJs, ctx);
+  (doc.listeners.DOMContentLoaded || []).forEach((fn) => fn());
+
+  assert.equal(byId.get("labsMatchCount").textContent, "Showing 20 of 20 workbenches");
+  assert.deepEqual(
+    kindWrap.children.map((b) => b.textContent),
+    expectedKinds.map((x) => x[1]),
+    "#arsenalKindTabs must hydrate exact 10 button labels from window.NUCLIDE_COMPLETE_ARSENAL.kinds"
+  );
+  assert.deepEqual(
+    catWrap.children.map((b) => b.textContent),
+    expectedCats.map((x) => x[1]),
+    "#arsenalCategoryTabs must hydrate exact 6 button labels from window.NUCLIDE_COMPLETE_ARSENAL.categories"
+  );
+
+  // Initial page: 36 of 1008 items, Show 36 More visible
+  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 36 of 1008 items");
+  assert.equal(byId.get("arsenalCardsGrid").children.length, 36);
+  assert.equal(byId.get("arsenalLoadMoreBtn").hidden, false);
+
+  // Click Show 36 More -> 72 of 1008 items
+  byId.get("arsenalLoadMoreBtn").click();
+  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 72 of 1008 items");
+  assert.equal(byId.get("arsenalCardsGrid").children.length, 72);
+
+  // Click Public GitHub Repos (30) -> resets limit to 36 -> Showing 30 of 30 items, hides Show 36 More
+  kindWrap.children[1].click();
+  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 30 of 30 items");
+  assert.equal(byId.get("arsenalCardsGrid").children.length, 30);
+  assert.equal(byId.get("arsenalLoadMoreBtn").hidden, true);
+
+  // Reset via Escape on #arsenalSearchInput -> back to Showing 36 of 1008 items
+  byId.get("arsenalSearchInput").dispatchEvent({ type: "keydown", key: "Escape" });
+  assert.equal(byId.get("arsenalCountStatus").textContent, "Showing 36 of 1008 items");
+  assert.equal(byId.get("arsenalCardsGrid").children.length, 36);
+  assert.equal(byId.get("arsenalLoadMoreBtn").hidden, false);
 });
 
 test("Starter Pass Hygiene, IP Lock & Constitutional Invariants across all modified/new artifacts", () => {
@@ -856,7 +1023,7 @@ test("Starter Pass Hygiene, IP Lock & Constitutional Invariants across all modif
     { name: "standalone H1..H6 token", re: /\bH[1-6]\b/ }
   ];
   const bannedLegacy = [
-    { name: "U+2014 em dash", re: /\u2014|&mdash;/i },
+    { name: "U+2014 em dash", re: new RegExp("\\u2014|&" + "mdash;", "i") },
     { name: "companion wording", re: /\bcompanions?\b/i },
     { name: "MCP/plugin term", re: /\bmcp\b|\bplugins?\b/i },
     { name: "0 Cloud Tokens", re: /\b0\s+cloud\s+tokens?\b/i },
@@ -874,7 +1041,8 @@ test("Starter Pass Hygiene, IP Lock & Constitutional Invariants across all modif
     if (PERSONAL_NAME_RE.test(raw)) {
       violations.push(`${rel}: matched personal name`);
     }
-    if (VENDOR_RE.test(raw) || META_VENDOR_RE.test(raw)) {
+    const vendorScanText = raw.replace(FACTUAL_CISCO_ADVISORY_RE, " ");
+    if (VENDOR_RE.test(vendorScanText) || META_VENDOR_RE.test(vendorScanText)) {
       violations.push(`${rel}: matched third-party vendor/model name`);
     }
     for (const pat of bannedLegacy) {

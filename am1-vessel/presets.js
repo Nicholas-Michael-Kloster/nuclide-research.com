@@ -1,5 +1,5 @@
 /* Zoe Swellmark AM-1 Autonomy Monitor - Verified Telemetry Snapshots, CAD Envelope & BOM Manifest
- * Creative Intelligence | Commercial IP Lock Edition (zero raw CAD source or proprietary formulas)
+ * Creative Intelligence | Read-Only Browser Preview (zero raw CAD source or proprietary formulas)
  * Non-clinical computational research instrumentation only.
  */
 (function (root, factory) {
@@ -371,29 +371,29 @@
       rear_rj45: { x: 88.5, z: 19.0, w: 17.0, h: 14.5 },
       floor_cart_slots: { centers: [[45.0, 45.0], [155.0, 45.0]], size: [20.0, 6.0] }
     },
-    commercial_note: "Full parametric OpenSCAD/STEP/STL manufacturing files available under Commercial Hardware Integration Licensing (/buy/?track=autonomy)."
+    preview_note: "Read-only browser preview of mechanical envelope dimensions. Open editions and SHA-384 checksums appear on /buy/?track=autonomy."
   };
 
   var BOM_ITEMS = [
-    { item_id: "AM1-01", subsystem: "Compute", part_name: "Raspberry Pi 4 Model B 4GB", qty: 1, ext_usd: "55.00", interface_pinout: "40-pin GPIO + GbE RJ45 + USB 3.0", notes: "Rotated 90 deg on 6 mm M2.5 standoffs; short edge at rear RJ45 cutout" },
-    { item_id: "AM1-02", subsystem: "Compute", part_name: "Industrial microSD Card 32GB (OS/Root)", qty: 1, ext_usd: "14.00", interface_pinout: "microSD Slot", notes: "Read-mostly rootfs with local telemetry spool" },
-    { item_id: "AM1-03", subsystem: "CAN Interface", part_name: "RS485 CAN HAT (MCP2515)", qty: 1, ext_usd: "16.50", interface_pinout: "SPI0 (CE0/GPIO8, INT GPIO25); 120 Ohm jumper", notes: "Configured strictly listen-only at 500 kbps CAN 2.0A" },
-    { item_id: "AM1-04", subsystem: "Power", part_name: "DC/DC Buck Converter 5V 3A", qty: 1, ext_usd: "8.50", interface_pinout: "Vin 12-24V DC -> +5V/GND", notes: "Mounted X in [125,160], Y in [85,107], Z in [3,24]" },
-    { item_id: "AM1-05", subsystem: "Power", part_name: "Medical-Grade AC/DC PSU 19V 60W (Option)", qty: 1, ext_usd: "34.00", interface_pinout: "5.5 x 2.1 mm DC Barrel Plug", notes: "IEC 60601-1 2xMOPP isolation for cart evaluation" },
-    { item_id: "AM1-06", subsystem: "Power", part_name: "Panel-Mount DC Barrel Jack Receptacle", qty: 1, ext_usd: "3.20", interface_pinout: "Center +V (12-24V DC), Sleeve GND", notes: "Fits 12.2 mm front cutout at X=174.0, Z=28.0" },
-    { item_id: "AM1-07", subsystem: "Storage", part_name: "Panel-Mount USB-A Pigtail Cable (0.3 m)", qty: 1, ext_usd: "6.50", interface_pinout: "USB 3.0 Blue Port -> Front Panel", notes: "Fits 15.5 x 8.0 mm front cutout at X=104.0, Z=28.0" },
-    { item_id: "AM1-08", subsystem: "Storage", part_name: "Autonomy Cartridge USB 3.0 Drive 32GB", qty: 2, ext_usd: "24.00", interface_pinout: "USB-A Front Receptacle (AM1_CART)", notes: "One active cartridge + one spare swap unit" },
-    { item_id: "AM1-09", subsystem: "CAN Interface", part_name: "Panel-Mount DB9 Female CAN Receptacle", qty: 1, ext_usd: "4.80", interface_pinout: "CiA 303-1: Pin 2 CAN_L, Pin 3 GND, Pin 7 CAN_H", notes: "Fits 31.0 x 12.5 mm front cutout at X=140.0, Z=28.0" },
-    { item_id: "AM1-10", subsystem: "CAN Interface", part_name: "120 Ohm CAN Termination Resistor Pack", qty: 2, ext_usd: "0.80", interface_pinout: "CAN_H <-> CAN_L bus end", notes: "Enable only when AM-1 sits at physical bus end" },
-    { item_id: "AM1-11", subsystem: "Front Panel UI", part_name: "16 mm IP67 Momentary Pushbutton", qty: 1, ext_usd: "6.90", interface_pinout: "GPIO5 (active-low to GND)", notes: "Fits 16.2 mm front cutout at X=28.0, Z=28.0" },
-    { item_id: "AM1-12", subsystem: "Front Panel UI", part_name: "5 mm Diffused Status LEDs + Bezels", qty: 3, ext_usd: "2.70", interface_pinout: "GPIO17 POWER, GPIO27 LOG, GPIO22 CART", notes: "Fits 3x 5.2 mm cutouts at X=52, 64, 76, Z=28.0" },
-    { item_id: "AM1-13", subsystem: "Front Panel UI", part_name: "Current-Limiting Resistors (470 Ohm)", qty: 5, ext_usd: "0.50", interface_pinout: "Series on GPIO17/27/22 LED anodes", notes: "Limits GPIO current to ~3-5 mA at 3.3V" },
-    { item_id: "AM1-14", subsystem: "Front Panel UI", part_name: "GPIO 6-Conductor Ribbon Harness", qty: 1, ext_usd: "3.50", interface_pinout: "Pin11/13/15/29 + GND", notes: "Keyed harness from compute header to front panel" },
-    { item_id: "AM1-15", subsystem: "Network", part_name: "Rear Panel RJ45 Cat6 Coupler", qty: 1, ext_usd: "4.20", interface_pinout: "GbE RJ45 -> Rear Cutout (X=88.5, Z=19.0)", notes: "Local VLAN arm-robot UDP port 45000" },
-    { item_id: "AM1-16", subsystem: "Aux Sensors", part_name: "Bilateral Foot IMU Pods (Pair)", qty: 1, ext_usd: "110.00", interface_pinout: "BLE 5.0 GATT (100 Hz stream)", notes: "Optional gait phase / impact redundancy" },
-    { item_id: "AM1-17", subsystem: "Aux Sensors", part_name: "Optical/Chest Heart-Rate Strap", qty: 1, ext_usd: "89.00", interface_pinout: "BLE HR Profile 0x180D", notes: "Optional effort telemetry; fallback HR=70 bpm" },
-    { item_id: "AM1-18", subsystem: "Enclosure", part_name: "AM-1 Rev A Enclosure (Body + Lid)", qty: 1, ext_usd: "18.00", interface_pinout: "Body Z=[0,57], Lid Z=[57,60], Lip Z=[54,57]", notes: "PETG-CF or ABS (200 x 150 x 60 mm, 3 mm wall)" },
-    { item_id: "AM1-19", subsystem: "Mechanical", part_name: "Fastener & Cart-Mount Hardware Kit", qty: 1, ext_usd: "6.50", interface_pinout: "4x M3 + 4x M2.5 + 2x M5 Cart Bolts", notes: "Floor slots at (45,45) & (155,45) clear compute by 11 mm" }
+    { item_id: "AM1-01", subsystem: "Compute", part_name: "Raspberry Pi 4 Model B 4GB", qty: 1, pkg_spec: "SBC 85x56 mm", interface_pinout: "40-pin GPIO + GbE RJ45 + USB 3.0", notes: "Rotated 90 deg on 6 mm M2.5 standoffs; short edge at rear RJ45 cutout" },
+    { item_id: "AM1-02", subsystem: "Compute", part_name: "Industrial microSD Card 32GB (OS/Root)", qty: 1, pkg_spec: "microSDHC", interface_pinout: "microSD Slot", notes: "Read-mostly rootfs with local telemetry spool" },
+    { item_id: "AM1-03", subsystem: "CAN Interface", part_name: "RS485 CAN HAT (MCP2515)", qty: 1, pkg_spec: "HAT 65x30 mm", interface_pinout: "SPI0 (CE0/GPIO8, INT GPIO25); 120 Ohm jumper", notes: "Configured strictly listen-only at 500 kbps CAN 2.0A" },
+    { item_id: "AM1-04", subsystem: "Power", part_name: "DC/DC Buck Converter 5V 3A", qty: 1, pkg_spec: "Buck Module", interface_pinout: "Vin 12-24V DC -> +5V/GND", notes: "Mounted X in [125,160], Y in [85,107], Z in [3,24]" },
+    { item_id: "AM1-05", subsystem: "Power", part_name: "Medical-Grade AC/DC PSU 19V 60W (Option)", qty: 1, pkg_spec: "IEC 60601-1", interface_pinout: "5.5 x 2.1 mm DC Barrel Plug", notes: "IEC 60601-1 2xMOPP isolation for cart evaluation" },
+    { item_id: "AM1-06", subsystem: "Power", part_name: "Panel-Mount DC Barrel Jack Receptacle", qty: 1, pkg_spec: "Panel 12.2 mm", interface_pinout: "Center +V (12-24V DC), Sleeve GND", notes: "Fits 12.2 mm front cutout at X=174.0, Z=28.0" },
+    { item_id: "AM1-07", subsystem: "Storage", part_name: "Panel-Mount USB-A Pigtail Cable (0.3 m)", qty: 1, pkg_spec: "USB-A 0.3 m", interface_pinout: "USB 3.0 Blue Port -> Front Panel", notes: "Fits 15.5 x 8.0 mm front cutout at X=104.0, Z=28.0" },
+    { item_id: "AM1-08", subsystem: "Storage", part_name: "Autonomy Cartridge USB 3.0 Drive 32GB", qty: 2, pkg_spec: "USB 3.0 Key", interface_pinout: "USB-A Front Receptacle (AM1_CART)", notes: "One active cartridge + one spare swap unit" },
+    { item_id: "AM1-09", subsystem: "CAN Interface", part_name: "Panel-Mount DB9 Female CAN Receptacle", qty: 1, pkg_spec: "DB9 Female", interface_pinout: "CiA 303-1: Pin 2 CAN_L, Pin 3 GND, Pin 7 CAN_H", notes: "Fits 31.0 x 12.5 mm front cutout at X=140.0, Z=28.0" },
+    { item_id: "AM1-10", subsystem: "CAN Interface", part_name: "120 Ohm CAN Termination Resistor Pack", qty: 2, pkg_spec: "Axial 120 Ohm", interface_pinout: "CAN_H <-> CAN_L bus end", notes: "Enable only when AM-1 sits at physical bus end" },
+    { item_id: "AM1-11", subsystem: "Front Panel UI", part_name: "16 mm IP67 Momentary Pushbutton", qty: 1, pkg_spec: "IP67 16 mm", interface_pinout: "GPIO5 (active-low to GND)", notes: "Fits 16.2 mm front cutout at X=28.0, Z=28.0" },
+    { item_id: "AM1-12", subsystem: "Front Panel UI", part_name: "5 mm Diffused Status LEDs + Bezels", qty: 3, pkg_spec: "T-1 3/4 5 mm", interface_pinout: "GPIO17 POWER, GPIO27 LOG, GPIO22 CART", notes: "Fits 3x 5.2 mm cutouts at X=52, 64, 76, Z=28.0" },
+    { item_id: "AM1-13", subsystem: "Front Panel UI", part_name: "Current-Limiting Resistors (470 Ohm)", qty: 5, pkg_spec: "1/4W 470 Ohm", interface_pinout: "Series on GPIO17/27/22 LED anodes", notes: "Limits GPIO current to ~3-5 mA at 3.3V" },
+    { item_id: "AM1-14", subsystem: "Front Panel UI", part_name: "GPIO 6-Conductor Ribbon Harness", qty: 1, pkg_spec: "2.54 mm 6-Pin", interface_pinout: "Pin11/13/15/29 + GND", notes: "Keyed harness from compute header to front panel" },
+    { item_id: "AM1-15", subsystem: "Network", part_name: "Rear Panel RJ45 Cat6 Coupler", qty: 1, pkg_spec: "Keystone RJ45", interface_pinout: "GbE RJ45 -> Rear Cutout (X=88.5, Z=19.0)", notes: "Local VLAN arm-robot UDP port 45000" },
+    { item_id: "AM1-16", subsystem: "Aux Sensors", part_name: "Bilateral Foot IMU Pods (Pair)", qty: 1, pkg_spec: "IMU Pod Pair", interface_pinout: "BLE 5.0 GATT (100 Hz stream)", notes: "Optional gait phase / impact redundancy" },
+    { item_id: "AM1-17", subsystem: "Aux Sensors", part_name: "Optical/Chest Heart-Rate Strap", qty: 1, pkg_spec: "BLE/ANT+ Strap", interface_pinout: "BLE HR Profile 0x180D", notes: "Optional effort telemetry; fallback HR=70 bpm" },
+    { item_id: "AM1-18", subsystem: "Enclosure", part_name: "AM-1 Rev A Enclosure (Body + Lid)", qty: 1, pkg_spec: "200x150x60 mm", interface_pinout: "Body Z=[0,57], Lid Z=[57,60], Lip Z=[54,57]", notes: "PETG-CF or ABS (200 x 150 x 60 mm, 3 mm wall)" },
+    { item_id: "AM1-19", subsystem: "Mechanical", part_name: "Fastener & Cart-Mount Hardware Kit", qty: 1, pkg_spec: "M2.5 / M3 / M5", interface_pinout: "4x M3 + 4x M2.5 + 2x M5 Cart Bolts", notes: "Floor slots at (45,45) & (155,45) clear compute by 11 mm" }
   ];
 
   return {

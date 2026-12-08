@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NuClide Research Slides Digest - Zero-CDN Fine-Press Stylesheet
+   Nuclide Research Slides Digest - Zero-CDN Fine-Press Stylesheet
    Integrated with nuclide-research.com (styles.css + zoe-studio.css + split-system.css)
    Nocturnal Obsidian (default) + Daylight Vellum + 6 Sister Auras
    WCAG AA/AAA Contrast | >= 44px Touch Targets | 45-75ch Measure | 1.6 Line Height
@@ -440,6 +440,13 @@ body.sd-body[data-theme="vellum"] .sd-note-text {
   margin-bottom: 20px;
 }
 
+.sd-stage-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .sd-deck-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -458,9 +465,12 @@ body.sd-body[data-theme="vellum"] .sd-note-text {
 
 body.sd-body[data-theme="vellum"] .sd-slide-card {
   background: #FAF8F2;
-  border-color: rgba(13, 16, 20, 0.22);
+  border-color: rgba(13, 16, 20, 0.24);
   border-top: 3px solid var(--sd-accent);
-  box-shadow: 0 20px 48px -20px rgba(13, 16, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 48px -20px rgba(13, 16, 20, 0.16),
+    0 2px 8px rgba(13, 16, 20, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 .sd-slide-meta-bar {
@@ -611,6 +621,22 @@ body.sd-body[data-theme="vellum"] .sd-progress-seg.is-current {
   margin-bottom: 12px;
 }
 
+.sd-reveal-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sd-reveal-title-group .sd-kicker {
+  margin-bottom: 0;
+}
+
+.sd-reveal-pill {
+  font-size: 0.72rem;
+  padding: 3px 9px;
+}
+
 .sd-reveal-controls {
   display: flex;
   flex-wrap: wrap;
@@ -637,6 +663,19 @@ body.sd-body[data-theme="vellum"] .sd-progress-seg.is-current {
 .sd-reveal-item.is-locked {
   color: var(--sd-ink-muted);
   border-style: dashed;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.sd-reveal-item.is-locked:hover,
+.sd-reveal-item.is-locked:focus-visible {
+  border-color: var(--sd-accent);
+  color: var(--sd-ink);
+}
+
+.sd-reveal-item.is-locked:focus-visible {
+  outline: 2px solid var(--sd-accent-text);
+  outline-offset: 2px;
 }
 
 .sd-metrics-col {
@@ -845,6 +884,139 @@ body.sd-body[data-theme="vellum"] .sd-progress-seg.is-current {
   min-height: 44px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sd-notes-kbd {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--sd-rule-strong);
+  background: var(--sd-surface);
+  color: var(--sd-ink-soft);
+  font-family: var(--sd-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.sd-notes-body {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sd-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sd-notes-body .sd-note-text {
+  margin-bottom: 0;
+  font-family: var(--sd-font-mono);
+  font-size: 0.78rem;
+  color: var(--sd-ink-muted);
+  max-width: 72ch;
+}
+
+.sd-provenance-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sd-prov-group {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--sd-rule);
+  background: var(--sd-surface);
+  min-width: 0;
+}
+
+.sd-prov-group-wide {
+  grid-column: 1 / -1;
+}
+
+.sd-prov-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--sd-font-mono);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sd-accent-text);
+}
+
+.sd-prov-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sd-prov-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--sd-rule-strong);
+  background: var(--sd-surface-2);
+  color: var(--sd-ink);
+  font-family: var(--sd-font-mono);
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.sd-prov-nc-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--sd-ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
+.sd-prov-nc-list li {
+  max-width: 68ch;
+  margin-bottom: 6px;
+}
+
+.sd-prov-nc-list li:last-child {
+  margin-bottom: 0;
+}
+
+.sd-prov-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sd-open-papers-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--sd-rule-strong);
+  border-left: 4px solid var(--sd-accent);
+  background: var(--sd-surface);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
+}
+
+.sd-open-papers-copy h3 {
+  margin-bottom: 8px;
+}
+
+.sd-open-papers-copy .sd-prose {
+  margin-bottom: 0;
+}
+
+.sd-open-papers-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .sd-download-grid {
@@ -902,31 +1074,92 @@ body.sd-body[data-theme="vellum"] .sd-bullets,
 body.sd-body[data-theme="vellum"] .sd-metric-card,
 body.sd-body[data-theme="vellum"] .sd-diagram-panel {
   background: #EFECE1;
-  border-color: rgba(13, 16, 20, 0.16);
+  border-color: rgba(13, 16, 20, 0.18);
+}
+
+body.sd-body[data-theme="vellum"] .sd-pill {
+  background: #EFECE1;
+  border-color: rgba(13, 16, 20, 0.24);
+  color: #0D1014;
+}
+
+body.sd-body[data-theme="vellum"] .sd-pill-stage {
+  background: var(--sd-accent-tint);
+  border-color: var(--sd-accent);
+  color: #0D1014;
 }
 
 body.sd-body[data-theme="vellum"] .sd-metric-card {
   border-left: 4px solid var(--sd-accent);
 }
 
+body.sd-body[data-theme="vellum"] .sd-svg-bg {
+  fill: #FAF8F2;
+  stroke: rgba(13, 16, 20, 0.22);
+}
+
+body.sd-body[data-theme="vellum"] .sd-svg-track {
+  fill: #EAE5D7;
+  stroke: rgba(13, 16, 20, 0.18);
+}
+
+body.sd-body[data-theme="vellum"] .sd-svg-node {
+  fill: #FAF8F2;
+  stroke: rgba(13, 16, 20, 0.28);
+}
+
+body.sd-body[data-theme="vellum"] .sd-svg-bar-muted {
+  fill: #646E7C;
+}
+
 body.sd-body[data-theme="vellum"] .sd-reveal-box,
 body.sd-body[data-theme="vellum"] .sd-notes-drawer {
   background: #F4F1E8;
-  border-color: rgba(13, 16, 20, 0.16);
+  border-color: rgba(13, 16, 20, 0.18);
 }
 
-body.sd-body[data-theme="vellum"] .sd-reveal-item {
+body.sd-body[data-theme="vellum"] .sd-reveal-item,
+body.sd-body[data-theme="vellum"] .sd-prov-group,
+body.sd-body[data-theme="vellum"] .sd-open-papers-callout,
+body.sd-body[data-theme="vellum"] .sd-download-card {
   background: #FAF8F2;
-  border-color: rgba(13, 16, 20, 0.16);
+  border-color: rgba(13, 16, 20, 0.20);
+}
+
+body.sd-body[data-theme="vellum"] .sd-open-papers-callout {
+  border-left: 4px solid var(--sd-accent);
+}
+
+body.sd-body .zs-footer .zs-btn-compact {
+  min-height: 44px;
+  min-width: 44px;
 }
 
 @media (max-width: 960px) {
   .sd-hero-grid,
-  .sd-slide-body-grid {
+  .sd-slide-body-grid,
+  .sd-open-papers-callout,
+  .sd-provenance-ledger {
     grid-template-columns: 1fr;
   }
   .sd-download-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .sd-deck-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sd-deck-tabs .sd-tab-btn:first-child {
+    grid-column: 1 / -1;
+  }
+  .sd-tab-btn {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
   }
 }
 
@@ -944,10 +1177,37 @@ body.sd-body[data-theme="vellum"] .sd-reveal-item {
   .sd-slide-card {
     padding: 18px 16px;
   }
-  .sd-tab-btn {
+  .sd-deck-tabs {
+    grid-template-columns: 1fr;
+  }
+  .sd-stage-downloads {
     width: 100%;
-    justify-content: flex-start;
-    text-align: left;
+  }
+  .sd-nav-buttons {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sd-reveal-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sd-reveal-controls .sd-btn {
+    padding: 8px 10px;
+  }
+  .sd-open-papers-callout {
+    padding: 18px 16px;
+  }
+  .sd-open-papers-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sd-open-papers-actions .sd-btn {
+    width: 100%;
   }
   .sd-download-grid {
     grid-template-columns: 1fr;

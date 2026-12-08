@@ -1,4 +1,4 @@
-/* Zoe Swellmark Behavioral Tomography & Draughts Arena - Quiet Sovereign Luxury Stylesheet */
+/* Zoe Swellmark Behavioral Tomography & Draughts Arena - Nuclide Research Stylesheet */
 
 body.ta-body,
 body.ta-body[data-theme="nocturnal"],
@@ -26,10 +26,16 @@ html[data-theme="dark"] body.ta-body:not([data-theme="vellum"]) {
   --svg-grid: #222B38;
   --svg-axis: #7B8898;
   --svg-label-ink: #D8D3C5;
-  --board-light: #2E3848;
-  --board-dark: #141A24;
-  --piece-a: #D99B26;
-  --piece-b: #ECE8DC;
+  --board-frame: #0D1219;
+  --board-light: #2C3647;
+  --board-dark: #131923;
+  --piece-a: #EAA938;
+  --piece-a-rim: #12151A;
+  --piece-a-ink: #12151A;
+  --piece-b: #F0ECE1;
+  --piece-b-rim: #15485A;
+  --piece-b-ink: #0E2A36;
+  --sq-last-stroke: #72C7E3;
 }
 
 html[data-theme="light"] body.ta-body:not([data-theme="nocturnal"]),
@@ -58,10 +64,16 @@ body.ta-body[data-theme="vellum"] {
   --svg-grid: #D5CEBC;
   --svg-axis: #3E4652;
   --svg-label-ink: #181D24;
-  --board-light: #E8DEC8;
-  --board-dark: #5C4E3C;
-  --piece-a: #D99B26;
+  --board-frame: #E5DEC9;
+  --board-light: #F2EAD9;
+  --board-dark: #3E3224;
+  --piece-a: #E6A632;
+  --piece-a-rim: #181410;
+  --piece-a-ink: #181410;
   --piece-b: #FAF8F2;
+  --piece-b-rim: #15485A;
+  --piece-b-ink: #0D2632;
+  --sq-last-stroke: #F0BC5E;
 }
 
 *,
@@ -93,7 +105,7 @@ body.ta-body.ns-split-ready {
   padding-top: 56px;
 }
 
-/* Commercial IP Lock Banner */
+/* Offline Browser Demo Banner */
 .ta-shell .zs-licensing-band {
   display: flex;
   flex-wrap: wrap;
@@ -189,6 +201,7 @@ body.ta-body.ns-split-ready {
 .ta-shell .prose-muted {
   max-width: 64ch;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .ta-shell .prose-muted {
@@ -198,6 +211,9 @@ body.ta-body.ns-split-ready {
 }
 
 .ta-shell .ta-inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--accent-primary);
   font-weight: 600;
   text-decoration: underline;
@@ -565,6 +581,113 @@ body.ta-body[data-theme="vellum"] .ta-shell .badge-danger {
   gap: 12px;
 }
 
+.ta-shell .hidden-block,
+.ta-shell .draughts-controls-bar.hidden-block {
+  display: none;
+}
+
+.ta-shell .draughts-material-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ta-shell .material-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ta-shell .piece-chip-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.ta-shell .piece-chip-a {
+  background-color: var(--piece-a);
+  border: 2px solid var(--piece-a-rim);
+}
+
+.ta-shell .piece-chip-b {
+  background-color: var(--piece-b);
+  border: 2px solid var(--piece-b-rim);
+}
+
+.ta-shell .debate-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ta-shell .debate-pair-grid > * {
+  min-width: 0;
+}
+
+.ta-shell .debate-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left-width: 3px;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ta-shell .debate-card-judge {
+  border-left-color: var(--accent-primary);
+}
+
+.ta-shell .debate-card-referee {
+  border-left-color: var(--accent-secondary);
+}
+
+.ta-shell .debate-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ta-shell .debate-role-title {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.ta-shell .debate-metrics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ta-shell .debate-copy {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 64ch;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
 .ta-shell .bio-trend-box {
   background-color: var(--bg-nested);
   border-left: 3px solid var(--accent-primary);
@@ -592,8 +715,14 @@ body.ta-body[data-theme="vellum"] .ta-shell .badge-danger {
   display: block;
 }
 
+.ta-shell .draughts-board-wrap {
+  overflow: hidden;
+}
+
 .ta-shell .draughts-board-wrap svg {
-  max-width: 440px;
+  width: 100%;
+  max-width: 436px;
+  aspect-ratio: 1 / 1;
   margin: 0 auto;
 }
 
@@ -674,6 +803,27 @@ body.ta-body[data-theme="vellum"] .ta-shell .badge-danger {
 }
 
 /* Draughts Board SVG Classes */
+.ta-shell .svg-board-frame {
+  fill: var(--board-frame);
+  stroke: var(--ta-border-strong);
+  stroke-width: 1.5;
+}
+
+.ta-shell .svg-board-inner-border {
+  fill: none;
+  stroke: var(--ta-border-strong);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.ta-shell .svg-board-coord {
+  fill: var(--svg-label-ink);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 11px;
+  font-weight: 650;
+  pointer-events: none;
+}
+
 .ta-shell .svg-sq-light {
   fill: var(--board-light);
 }
@@ -683,36 +833,102 @@ body.ta-body[data-theme="vellum"] .ta-shell .badge-danger {
   cursor: pointer;
 }
 
+.ta-shell .svg-sq-last-from {
+  fill: var(--board-dark);
+  stroke: var(--sq-last-stroke);
+  stroke-width: 2.2;
+  stroke-dasharray: 4 3;
+  cursor: pointer;
+}
+
+.ta-shell .svg-sq-last-to {
+  fill: var(--board-dark);
+  stroke: var(--sq-last-stroke);
+  stroke-width: 2.8;
+  cursor: pointer;
+}
+
 .ta-shell .svg-sq-selected {
   fill: var(--board-dark);
   stroke: var(--accent-primary);
-  stroke-width: 3;
+  stroke-width: 3.2;
 }
 
 .ta-shell .svg-sq-target {
   fill: var(--board-dark);
   stroke: var(--accent-tertiary);
-  stroke-width: 3;
+  stroke-width: 3.2;
+  cursor: pointer;
+}
+
+.ta-shell .svg-move-vector {
+  stroke: var(--sq-last-stroke);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.78;
+  fill: none;
+  pointer-events: none;
 }
 
 .ta-shell .svg-piece-a {
   fill: var(--piece-a);
-  stroke: #1B1E24;
-  stroke-width: 2;
+  stroke: var(--piece-a-rim);
+  stroke-width: 2.2;
   cursor: pointer;
 }
 
 .ta-shell .svg-piece-b {
   fill: var(--piece-b);
-  stroke: #1B1E24;
-  stroke-width: 2;
+  stroke: var(--piece-b-rim);
+  stroke-width: 2.4;
   cursor: pointer;
+}
+
+.ta-shell .svg-piece-groove-a {
+  fill: none;
+  stroke: var(--piece-a-rim);
+  stroke-opacity: 0.45;
+  stroke-width: 1.3;
+  pointer-events: none;
+}
+
+.ta-shell .svg-piece-groove-b {
+  fill: none;
+  stroke: var(--piece-b-rim);
+  stroke-opacity: 0.55;
+  stroke-width: 1.3;
+  pointer-events: none;
+}
+
+.ta-shell .svg-piece-label-a {
+  fill: var(--piece-a-ink);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 11px;
+  font-weight: 750;
+  pointer-events: none;
+}
+
+.ta-shell .svg-piece-label-b {
+  fill: var(--piece-b-ink);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 11px;
+  font-weight: 750;
+  pointer-events: none;
 }
 
 .ta-shell .svg-piece-king-ring {
   fill: none;
-  stroke: var(--accent-secondary);
-  stroke-width: 2.5;
+  stroke: var(--piece-a-rim);
+  stroke-width: 2.2;
+  stroke-dasharray: 3 2;
+  pointer-events: none;
+}
+
+.ta-shell .svg-piece-king-ring-b {
+  fill: none;
+  stroke: var(--piece-b-rim);
+  stroke-width: 2.2;
+  stroke-dasharray: 3 2;
   pointer-events: none;
 }
 
@@ -781,20 +997,26 @@ body.ta-body[data-theme="vellum"] .ta-shell .badge-danger {
 .ta-shell .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
 
 .ta-shell .data-table th,
 .ta-shell .data-table td {
-  padding: 9px 11px;
+  padding: 8px 9px;
   text-align: left;
   border-bottom: 1px solid var(--border-subtle);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
+  vertical-align: top;
 }
 
 .ta-shell .data-table tbody tr:last-child td {
   border-bottom: none;
+}
+
+.ta-shell .data-table tbody tr.is-active-row {
+  background-color: var(--bg-elevated);
 }
 
 .ta-shell .data-table th {
@@ -803,14 +1025,49 @@ body.ta-body[data-theme="vellum"] .ta-shell .badge-danger {
   background-color: var(--bg-surface);
 }
 
+.ta-shell .data-table th.num {
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+
 .ta-shell .data-table td.num {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ta-shell .data-table td.id-cell {
+  font-weight: 600;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.ta-shell .data-table td.decision-cell {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.76rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.ta-shell .two-col-grid .data-table {
+  font-size: 0.8125rem;
+}
+
+.ta-shell .two-col-grid .data-table th,
+.ta-shell .two-col-grid .data-table td {
+  padding: 7px 6px;
 }
 
 .ta-shell .data-table td.wrap-cell {
   white-space: normal;
-  min-width: 180px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.ta-shell .diagnostic-grid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
 }
 
 .ta-shell .delta-pos {
@@ -838,6 +1095,7 @@ body.ta-body[data-theme="vellum"] .ta-shell .badge-danger {
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 0.875rem;
+  overflow-wrap: anywhere;
 }
 
 /* Constitutional & Council Scope */
@@ -880,31 +1138,115 @@ body.ta-body[data-theme="vellum"] .ta-shell .badge-danger {
   gap: 8px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .ta-shell .hero-grid,
   .ta-shell .two-col-grid,
+  .ta-shell .debate-pair-grid,
   .ta-shell .resonance-inputs-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 640px) {
-  .ta-shell #worlds-matrix-table th:first-child,
-  .ta-shell #worlds-matrix-table td:first-child {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    background-color: var(--bg-surface);
-    box-shadow: 1px 0 0 var(--border-subtle);
-    max-width: 138px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+@media (max-width: 860px) {
+  .ta-shell .kpi-six-grid,
+  .ta-shell .kpi-mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .ta-shell .table-scroll {
+    overflow-x: visible;
+    border: none;
+    background-color: transparent;
+  }
+
+  .ta-shell .data-table,
+  .ta-shell .data-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .ta-shell .data-table thead {
+    display: none;
+  }
+
+  .ta-shell .data-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ta-shell .data-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+
+  .ta-shell .data-table tbody tr.is-active-row {
+    border-color: var(--accent-primary);
+  }
+
+  .ta-shell .data-table tbody td {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    min-width: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .ta-shell .data-table tbody td.id-cell,
+  .ta-shell .data-table tbody td.decision-cell,
+  .ta-shell .data-table tbody td.num {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .ta-shell .data-table tbody td.wrap-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .ta-shell .data-table tbody tr td:last-child {
+    border-bottom: none;
+  }
+
+  .ta-shell .data-table tbody td::before {
+    content: attr(data-label);
+    font-family: var(--font-sans, system-ui, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--text-muted);
+    text-align: left;
+    flex: 0 0 auto;
+    max-width: 52%;
+  }
+
+  .ta-shell .data-table tbody td.wrap-cell::before {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
   .ta-shell .pair-selectors,
   .ta-shell .select-wrap,
   .ta-shell .control-select {
     width: 100%;
+  }
+
+  .ta-shell .draughts-controls-bar .control-btn {
+    flex: 1 1 auto;
   }
 }
 

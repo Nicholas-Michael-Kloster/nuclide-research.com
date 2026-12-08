@@ -1,6 +1,6 @@
 /* ==========================================================================
    nuclide-research.com/atelier/atelier-hub.js
-   The NuClide Atelier Hub Controller:
+   The Nuclide Atelier Hub Controller:
    - 4,800-particle interactive point-cloud sculpture morphing across
      Porcelain Roses, Zoe Official Portrait, and Botanical Twin Wreaths (4100)
      with Mineral Teal / Saffron core glow and constellation filaments
@@ -8,6 +8,7 @@
    - Optional WebAudio Gmaj7 warm harmonic pulse toggle
    - Line Reveal IntersectionObserver curatorial typography
    - 5 Live-Animated 16:10 miniature exhibition canvas portals with Play/Pause
+   - IntersectionObserver + visibilitychange offscreen RAF lifecycle governance
    100% Vanilla JS | Strict CSP 'self' | Zero innerHTML | Zero Inline Styles
    ========================================================================== */
 (function () {
@@ -35,6 +36,161 @@
   var holdLabel = document.getElementById("atelierHoldLabel");
   var soundBtn = document.getElementById("atelierSoundBtn");
   var subjectBtns = document.querySelectorAll("[data-hero-subject]");
+
+  function isElementInViewport(el) {
+    if (!el || typeof el.getBoundingClientRect !== "function") return true;
+    var r = el.getBoundingClientRect();
+    if (!r.width && !r.height) return false;
+    var vh =
+      window.innerHeight ||
+      (document.documentElement && document.documentElement.clientHeight) ||
+      800;
+    var vw =
+      window.innerWidth ||
+      (document.documentElement && document.documentElement.clientWidth) ||
+      1280;
+    return r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw;
+  }
+
+  /* ------------------------------------------------------------------------
+     0. DETERMINISTIC PAPER-GRAIN TEXTURE & BEZIER WAVE CONTOURS
+     Palette: #2E6E86, #58B8C4, #D97A38, #F0BC5E, #07080A + #72C7E3 / #1D4E6B
+     ------------------------------------------------------------------------ */
+  var grainTileCache = {
+    noir: null,
+    mineral: null,
+    rag: null
+  };
+
+  function buildGrainTile(mode) {
+    if (grainTileCache[mode]) return grainTileCache[mode];
+    try {
+      var tile = document.createElement("canvas");
+      var size = 96;
+      tile.width = size;
+      tile.height = size;
+      var tctx = tile.getContext("2d");
+      if (!tctx || typeof tctx.createImageData !== "function") return null;
+      var imgData = tctx.createImageData(size, size);
+      var buf = imgData.data;
+      /* Exact Atelier palette RGB tuples: #2E6E86, #58B8C4, #D97A38, #F0BC5E, #07080A */
+      var pigments = [
+        [46, 110, 134],
+        [88, 184, 196],
+        [217, 122, 56],
+        [240, 188, 94],
+        [7, 8, 10]
+      ];
+      for (var y = 0; y < size; y += 1) {
+        for (var x = 0; x < size; x += 1) {
+          var idx = (y * size + x) * 4;
+          var h = ((x * 374761393) ^ (y * 668265263) ^ 0x5bf03635) >>> 0;
+          h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+          var pick = h & 31;
+          var alpha = 0;
+          var rgb = pigments[4];
+          if (mode === "noir") {
+            if (pick === 0) {
+              rgb = pigments[1];
+              alpha = 15;
+            } else if (pick === 1 || pick === 2) {
+              rgb = pigments[0];
+              alpha = 18;
+            } else if (pick === 3) {
+              rgb = pigments[3];
+              alpha = 12;
+            } else if (pick === 4) {
+              rgb = pigments[2];
+              alpha = 11;
+            } else if ((pick & 3) === 0) {
+              rgb = pigments[4];
+              alpha = 20;
+            }
+          } else if (mode === "mineral") {
+            if (pick === 0 || pick === 1) {
+              rgb = pigments[1];
+              alpha = 18;
+            } else if (pick === 2) {
+              rgb = pigments[3];
+              alpha = 15;
+            } else if (pick === 3) {
+              rgb = pigments[2];
+              alpha = 13;
+            } else if ((pick & 3) === 0) {
+              rgb = pigments[4];
+              alpha = 18;
+            }
+          } else {
+            if (pick === 0) {
+              rgb = pigments[0];
+              alpha = 14;
+            } else if (pick === 1) {
+              rgb = pigments[2];
+              alpha = 12;
+            } else if ((pick & 7) === 0) {
+              rgb = pigments[4];
+              alpha = 11;
+            }
+          }
+          buf[idx] = rgb[0];
+          buf[idx + 1] = rgb[1];
+          buf[idx + 2] = rgb[2];
+          buf[idx + 3] = alpha;
+        }
+      }
+      tctx.putImageData(imgData, 0, 0);
+      grainTileCache[mode] = tile;
+      return tile;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function applyPaperGrain(c, w, h, mode) {
+    if (!c || typeof c.createPattern !== "function") return;
+    var tile = buildGrainTile(mode);
+    if (!tile) return;
+    try {
+      var pat = c.createPattern(tile, "repeat");
+      if (pat) {
+        c.fillStyle = pat;
+        c.fillRect(0, 0, w, h);
+      }
+    } catch (_err) {
+      /* Ignore pattern creation constraints in headless mocks */
+    }
+  }
+
+  function drawMineralWaveContours(c, w, h, phase, ox, oy, opacityScale) {
+    var scaleA = typeof opacityScale === "number" ? opacityScale : 1;
+    var count = 5;
+    c.save();
+    for (var wi = 0; wi < count; wi += 1) {
+      var ratio = (wi + 1) / (count + 1);
+      var baseY = h * (0.16 + ratio * 0.68) + oy * (0.18 + wi * 0.05);
+      var amp = (14 + wi * 5) * (w >= 720 ? 1.15 : 0.78);
+      var drift = Math.sin(phase * 0.65 + wi * 1.12) * amp;
+      var counter = Math.cos(phase * 0.48 + wi * 0.86) * amp * 0.82;
+      var isCyan = wi % 2 === 1;
+      var alpha = (isCyan ? 0.14 : 0.24) * scaleA;
+      c.strokeStyle = isCyan
+        ? "rgba(114, 199, 227, " + alpha.toFixed(3) + ")"
+        : "rgba(29, 78, 107, " + alpha.toFixed(3) + ")";
+      c.lineWidth = isCyan ? 1.05 : 1.35;
+      c.beginPath();
+      c.moveTo(-12, baseY + drift * 0.45);
+      c.bezierCurveTo(
+        w * 0.28 + ox * 0.25,
+        baseY - drift - 16,
+        w * 0.68 - ox * 0.25,
+        baseY + counter + 16,
+        w + 12,
+        baseY - counter * 0.4
+      );
+      c.stroke();
+    }
+    c.restore();
+  }
 
   /* ------------------------------------------------------------------------
      1. LINE REVEAL CURATORIAL NOTE
@@ -483,6 +639,25 @@
       }
     }
 
+    var heroTargetEl = heroStage || heroCanvas;
+    var heroRafId = null;
+    var heroInView = isElementInViewport(heroTargetEl);
+
+    function shouldAnimateHero() {
+      return !prefersReducedMotion && heroInView && !document.hidden;
+    }
+
+    function snapHeroParticlesToTarget() {
+      for (var p = 0; p < PARTICLE_COUNT; p += 1) {
+        particles[p].x = particles[p].tx;
+        particles[p].y = particles[p].ty;
+        particles[p].z = particles[p].tz;
+        particles[p].r = particles[p].tr;
+        particles[p].g = particles[p].tg;
+        particles[p].b = particles[p].tb;
+      }
+    }
+
     /* Load real image plates asynchronously from NUCLIDE_ATELIER_PLATES */
     function loadSubjectPlate(key, srcUri) {
       if (!srcUri || typeof window.Image !== "function") return;
@@ -493,16 +668,9 @@
           clouds[key] = sampled;
           if (activeSubject === key) {
             applyTargetSubject(key);
-            if (prefersReducedMotion) {
-              /* Snap immediately when reduced motion is enabled */
-              for (var p = 0; p < PARTICLE_COUNT; p += 1) {
-                particles[p].x = particles[p].tx;
-                particles[p].y = particles[p].ty;
-                particles[p].z = particles[p].tz;
-                particles[p].r = particles[p].tr;
-                particles[p].g = particles[p].tg;
-                particles[p].b = particles[p].tb;
-              }
+            if (!shouldAnimateHero()) {
+              /* Keep offscreen or reduced-motion canvas synchronously up to date */
+              snapHeroParticlesToTarget();
               drawHeroScene();
             }
           }
@@ -594,18 +762,12 @@
         }
       }
       applyTargetSubject(key);
-      if (prefersReducedMotion) {
-        for (var p = 0; p < PARTICLE_COUNT; p += 1) {
-          particles[p].x = particles[p].tx;
-          particles[p].y = particles[p].ty;
-          particles[p].z = particles[p].tz;
-          particles[p].r = particles[p].tr;
-          particles[p].g = particles[p].tg;
-          particles[p].b = particles[p].tb;
-        }
+      if (!shouldAnimateHero()) {
+        snapHeroParticlesToTarget();
         drawHeroScene();
       } else {
         velTiltY += 0.015;
+        startHeroLoop();
       }
     }
 
@@ -753,22 +915,24 @@
     }
 
     function drawHeroScene() {
-      ctx.fillStyle = "#050608";
+      ctx.fillStyle = "#07080A";
       ctx.fillRect(0, 0, width, height);
+      applyPaperGrain(ctx, width, height, "noir");
+      drawMineralWaveContours(ctx, width, height, clock, -shiftX * 0.5, -shiftY * 0.5, 1.0);
 
-      /* Position sculpture right of the 470px title card on desktop, centered on mobile */
+      /* Position sculpture right of the 470px title card on desktop, and in the clear upper window on tablet/mobile */
       var isDesktop = width >= 960;
       var cx = isDesktop ? width * 0.65 : width * 0.50;
-      var cy = isDesktop ? height * 0.50 : height * 0.54;
-      var scale = Math.min(width, height) * (isDesktop ? 0.44 : 0.38);
+      var cy = isDesktop ? height * 0.50 : height * 0.35;
+      var scale = Math.min(width, height) * (isDesktop ? 0.44 : 0.34);
 
       /* Multi-plane parallax ambient Mineral Teal & Saffron core glow */
       var glowX = cx + shiftX * 0.34;
       var glowY = cy + shiftY * 0.34;
       var outerGlow = ctx.createRadialGradient(glowX, glowY, scale * 0.05, glowX, glowY, scale * 1.42);
       outerGlow.addColorStop(0, "rgba(46, 110, 134, 0.32)");
-      outerGlow.addColorStop(0.46, "rgba(18, 52, 70, 0.16)");
-      outerGlow.addColorStop(1, "rgba(5, 6, 8, 0)");
+      outerGlow.addColorStop(0.46, "rgba(29, 78, 107, 0.18)");
+      outerGlow.addColorStop(1, "rgba(7, 8, 10, 0)");
       ctx.fillStyle = outerGlow;
       ctx.fillRect(0, 0, width, height);
 
@@ -777,7 +941,7 @@
       var coreGlow = ctx.createRadialGradient(coreX, coreY, 4, coreX, coreY, scale * 0.74);
       coreGlow.addColorStop(0, "rgba(240, 188, 94, 0.19)");
       coreGlow.addColorStop(0.48, "rgba(184, 41, 94, 0.08)");
-      coreGlow.addColorStop(1, "rgba(5, 6, 8, 0)");
+      coreGlow.addColorStop(1, "rgba(7, 8, 10, 0)");
       ctx.fillStyle = coreGlow;
       ctx.fillRect(0, 0, width, height);
 
@@ -925,22 +1089,33 @@
 
     function resizeHero() {
       var rect = heroCanvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      var measuredW = rect && rect.width ? rect.width : heroCanvas.width || 1280;
+      var measuredH = rect && rect.height ? rect.height : heroCanvas.height || 680;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(320, Math.round(rect.width));
-      height = Math.max(420, Math.round(rect.height));
+      width = Math.max(300, Math.round(measuredW));
+      height = Math.max(420, Math.round(measuredH));
       heroCanvas.width = Math.round(width * dpr);
       heroCanvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawHeroScene();
     }
-    resizeHero();
-    window.addEventListener("resize", resizeHero);
+
+    function stopHeroLoop() {
+      if (heroRafId !== null) {
+        window.cancelAnimationFrame(heroRafId);
+        heroRafId = null;
+      }
+    }
 
     function renderHeroFrame() {
-      clock += prefersReducedMotion ? 0.004 : 0.014;
+      heroRafId = null;
+      if (!shouldAnimateHero()) {
+        return;
+      }
 
-      if (!prefersReducedMotion && Date.now() - lastManualSwitch > 9500 && Math.floor(clock * 100) % 620 === 0) {
+      clock += 0.014;
+
+      if (Date.now() - lastManualSwitch > 9500 && Math.floor(clock * 100) % 620 === 0) {
         orderIdx = (orderIdx + 1) % order.length;
         applyTargetSubject(order[orderIdx]);
       }
@@ -949,7 +1124,7 @@
       burstLevel += (desiredBurst - burstLevel) * 0.08;
       modulateHarmonicBurst(burstLevel);
 
-      /* Hooke's-law spring-damper integration for silky 3D cursor glide parallax */
+      /* Hooke's-law spring-damper integration for 3D cursor glide parallax */
       velTiltX = (velTiltX + (parallaxTargetX - tiltX) * SPRING_K) * SPRING_DAMP;
       tiltX += velTiltX;
       velTiltY = (velTiltY + (parallaxTargetY - tiltY) * SPRING_K) * SPRING_DAMP;
@@ -969,12 +1144,68 @@
 
       drawHeroScene();
 
-      if (!prefersReducedMotion) {
-        window.requestAnimationFrame(renderHeroFrame);
+      if (shouldAnimateHero()) {
+        heroRafId = window.requestAnimationFrame(renderHeroFrame);
       }
     }
 
-    renderHeroFrame();
+    function startHeroLoop() {
+      if (heroRafId !== null || !shouldAnimateHero()) return;
+      heroRafId = window.requestAnimationFrame(renderHeroFrame);
+    }
+
+    function syncHeroLifecycle() {
+      if (shouldAnimateHero()) {
+        startHeroLoop();
+      } else {
+        stopHeroLoop();
+      }
+    }
+
+    /* Always render synchronous initial frame on boot and resize */
+    resizeHero();
+    window.addEventListener("resize", function () {
+      resizeHero();
+      if (typeof window.IntersectionObserver !== "function") {
+        heroInView = isElementInViewport(heroTargetEl);
+      }
+      syncHeroLifecycle();
+    });
+    window.addEventListener("zoe-theme-change", function () {
+      window.requestAnimationFrame(resizeHero);
+    });
+
+    if (typeof window.IntersectionObserver === "function" && heroTargetEl) {
+      var heroObserver = new window.IntersectionObserver(
+        function (entries) {
+          for (var ei = 0; ei < entries.length; ei += 1) {
+            if (entries[ei].target === heroTargetEl) {
+              heroInView = Boolean(entries[ei].isIntersecting);
+            }
+          }
+          syncHeroLifecycle();
+        },
+        { rootMargin: "48px 0px", threshold: 0.01 }
+      );
+      heroObserver.observe(heroTargetEl);
+    } else {
+      window.addEventListener(
+        "scroll",
+        function () {
+          heroInView = isElementInViewport(heroTargetEl);
+          syncHeroLifecycle();
+        },
+        { passive: true }
+      );
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        heroInView = isElementInViewport(heroTargetEl);
+      }
+      syncHeroLifecycle();
+    });
+    syncHeroLifecycle();
   }
 
   /* ------------------------------------------------------------------------
@@ -1014,6 +1245,7 @@
             cardRef.addEventListener("pointerenter", function () {
               stRef.hovered = true;
               cardRef.classList.add("is-hovered");
+              syncPortalsLifecycle();
             });
             cardRef.addEventListener("pointermove", function (e) {
               var vr = stRef.canvas.getBoundingClientRect();
@@ -1021,6 +1253,7 @@
               stRef.hovered = true;
               stRef.targetPx = Math.max(0.06, Math.min(0.94, (e.clientX - vr.left) / vr.width));
               stRef.targetPy = Math.max(0.08, Math.min(0.92, (e.clientY - vr.top) / vr.height));
+              syncPortalsLifecycle();
             });
             cardRef.addEventListener("pointerleave", function () {
               stRef.hovered = false;
@@ -1049,8 +1282,10 @@
               states[s].playing = !states[s].playing;
               btn.textContent = states[s].playing ? "Pause" : "Play";
               btn.setAttribute("aria-pressed", states[s].playing ? "true" : "false");
+              drawPortal(states[s], states[s].playing ? t : 0.45);
             }
           }
+          syncPortalsLifecycle();
         });
       })(toggleBtns[b]);
     }
@@ -1083,11 +1318,13 @@
       if (st.index === 0) {
         /* No. 01 The Sovereign: chiaroscuro radial sculpture + gold-rimmed tear exposing CAD wireframe splines */
         var grad = c.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, "#0F2B3B");
+        grad.addColorStop(0, "#1D4E6B");
         grad.addColorStop(0.55, "#2E6E86");
         grad.addColorStop(1, "#0B1E2B");
         c.fillStyle = grad;
         c.fillRect(0, 0, w, h);
+        applyPaperGrain(c, w, h, "mineral");
+        drawMineralWaveContours(c, w, h, time, (hpx - 0.5) * 16 * hm, (hpy - 0.5) * 10 * hm, 0.95);
 
         /* Chiaroscuro radial sculpture relief on upper veil */
         var scX = w * 0.52 + (hpx - 0.5) * 18 * hm;
@@ -1146,9 +1383,10 @@
         /* Punched Obsidian CAD blueprint interior */
         c.save();
         traceTearPath(0);
-        c.fillStyle = "#070A0E";
+        c.fillStyle = "#07080A";
         c.fill();
         c.clip();
+        applyPaperGrain(c, w, h, "noir");
 
         c.strokeStyle = "rgba(114, 199, 227, 0.16)";
         c.lineWidth = 1;
@@ -1239,6 +1477,8 @@
         /* No. 02 The Lens: Mineral Teal halftone + Vernier ticks + cursor-choreographed optical loupe */
         c.fillStyle = "#2E6E86";
         c.fillRect(0, 0, w, h);
+        applyPaperGrain(c, w, h, "mineral");
+        drawMineralWaveContours(c, w, h, time * 0.85, (hpx - 0.5) * 14 * hm, 0, 0.9);
         var autoLx = w * 0.52 + Math.cos(time * 0.85) * 108;
         var autoLy = h * 0.54 + Math.sin(time * 1.05) * 52;
         var lx = autoLx * (1 - hm) + (hpx * w) * hm;
@@ -1314,8 +1554,10 @@
         c.stroke();
       } else if (st.index === 2) {
         /* No. 03 Five Forms: sculpted concentric prism relief morphing capsules & crystal mesh */
-        c.fillStyle = "#07090D";
+        c.fillStyle = "#07080A";
         c.fillRect(0, 0, w, h);
+        applyPaperGrain(c, w, h, "noir");
+        drawMineralWaveContours(c, w, h, time * 0.9, (hpx - 0.5) * 18 * hm, (hpy - 0.5) * 12 * hm, 0.95);
 
         /* Corner reticle brackets */
         c.strokeStyle = "rgba(240, 188, 94, 0.72)";
@@ -1384,8 +1626,10 @@
         }
       } else if (st.index === 3) {
         /* No. 04 The Vigil: full 9-Sister hexagonal constellation lines + warm flickering candle halo */
-        c.fillStyle = "#05070A";
+        c.fillStyle = "#07080A";
         c.fillRect(0, 0, w, h);
+        applyPaperGrain(c, w, h, "noir");
+        drawMineralWaveContours(c, w, h, time * 0.6, 0, 0, 0.78);
 
         /* Subtle background field stars */
         c.fillStyle = "rgba(236, 232, 220, 0.34)";
@@ -1487,6 +1731,7 @@
 
         c.fillStyle = "#F2EDE0";
         c.fillRect(0, 0, w, h);
+        applyPaperGrain(c, w, h, "rag");
 
         /* Laid rag paper horizontal chain lines */
         c.strokeStyle = "rgba(14, 16, 18, 0.06)";
@@ -1498,13 +1743,31 @@
           c.stroke();
         }
 
-        /* Double engraved copperplate plate-mark border rules */
+        /* Double engraved copperplate plate-mark border rules (outer 1px + 4px inset 1px rule) */
         c.strokeStyle = "#15485A";
-        c.lineWidth = 1.6;
+        c.lineWidth = 1.4;
         c.strokeRect(18, 56, w - 36, h - 74);
         c.strokeStyle = "rgba(14, 16, 18, 0.34)";
-        c.lineWidth = 0.9;
-        c.strokeRect(24, 62, w - 48, h - 86);
+        c.lineWidth = 1.0;
+        c.strokeRect(22, 60, w - 44, h - 82);
+
+        /* Dual-ellipse orbital copperplate signet in bottom-left plaque corner */
+        c.save();
+        c.translate(44, h - 40);
+        c.strokeStyle = "#15485A";
+        c.lineWidth = 1.05;
+        c.beginPath();
+        c.ellipse(0, 0, 12, 5.2, 0.52, 0, Math.PI * 2);
+        c.stroke();
+        c.strokeStyle = "#8F1845";
+        c.beginPath();
+        c.ellipse(0, 0, 12, 5.2, -0.52, 0, Math.PI * 2);
+        c.stroke();
+        c.fillStyle = "#0E1012";
+        c.beginPath();
+        c.arc(0, 0, 2, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
 
         /* Multi-petal engraved copperplate botanical rosette */
         var petalsOuter = 16;
@@ -1570,11 +1833,13 @@
         c.clip();
 
         var rightGrad = c.createLinearGradient(0, 0, w, h);
-        rightGrad.addColorStop(0, "#0D1F29");
-        rightGrad.addColorStop(0.6, "#102836");
-        rightGrad.addColorStop(1, "#071117");
+        rightGrad.addColorStop(0, "#1D4E6B");
+        rightGrad.addColorStop(0.55, "#0D1F29");
+        rightGrad.addColorStop(1, "#07080A");
         c.fillStyle = rightGrad;
         c.fillRect(0, 0, w, h);
+        applyPaperGrain(c, w, h, "noir");
+        drawMineralWaveContours(c, w, h, time * 0.75, 0, 0, 0.85);
 
         c.strokeStyle = "rgba(114, 199, 227, 0.12)";
         c.lineWidth = 1;
@@ -1598,12 +1863,14 @@
             var sx5 = cx5 + Math.cos(angS) * radS * petalMod;
             var sy5 = cy5 + Math.sin(angS) * (radS * 0.9) * petalMod;
             var dotR = 2.2 + (1 - srIdx / stippleRings.length) * 2.4 + Math.sin(angS * 4 + time) * 0.6;
-            if ((sp + srIdx) % 3 === 0) {
+            if ((sp + srIdx) % 4 === 0) {
+              c.fillStyle = "#D97A38";
+            } else if ((sp + srIdx) % 3 === 0) {
               c.fillStyle = "#F284AE";
             } else if ((sp + srIdx) % 2 === 0) {
               c.fillStyle = "#F0BC5E";
             } else {
-              c.fillStyle = "#72C7E3";
+              c.fillStyle = "#58B8C4";
             }
             c.beginPath();
             c.arc(sx5, sy5, Math.max(1.6, dotR), 0, Math.PI * 2);
@@ -1646,38 +1913,120 @@
       }
     }
 
-    function refreshAllPortals() {
-      for (var j = 0; j < states.length; j += 1) {
-        syncPortalBacking(states[j]);
-        drawPortal(states[j], t);
+    var portalsSection =
+      document.querySelector(".at-portals-section") ||
+      document.getElementById("exhibitions") ||
+      states[0].canvas;
+    var portalsRafId = null;
+    var portalsInView = isElementInViewport(portalsSection);
+
+    function hasActivePortalMotion() {
+      for (var s = 0; s < states.length; s += 1) {
+        if (states[s].playing || states[s].hovered || states[s].hoverMix > 0.005) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function shouldAnimatePortals() {
+      return !prefersReducedMotion && portalsInView && !document.hidden && hasActivePortalMotion();
+    }
+
+    function stopPortalsLoop() {
+      if (portalsRafId !== null) {
+        window.cancelAnimationFrame(portalsRafId);
+        portalsRafId = null;
       }
     }
 
-    refreshAllPortals();
-    window.addEventListener("resize", refreshAllPortals);
+    function refreshAllPortals() {
+      for (var j = 0; j < states.length; j += 1) {
+        syncPortalBacking(states[j]);
+        drawPortal(states[j], states[j].playing ? t : 0.45);
+      }
+    }
 
     function stepPortals() {
+      portalsRafId = null;
+      if (!shouldAnimatePortals()) {
+        return;
+      }
+
       t += 0.022;
-      var anyPlaying = false;
       for (var s = 0; s < states.length; s += 1) {
         var stItem = states[s];
         var desiredHover = stItem.hovered && !prefersReducedMotion ? 1 : 0;
         stItem.hoverMix += (desiredHover - stItem.hoverMix) * 0.11;
+        if (stItem.hoverMix < 0.001 && !stItem.hovered) {
+          stItem.hoverMix = 0;
+        }
         stItem.px += (stItem.targetPx - stItem.px) * 0.13;
         stItem.py += (stItem.targetPy - stItem.py) * 0.13;
-        if (stItem.playing || stItem.hoverMix > 0.005) {
-          anyPlaying = true;
+        if (stItem.playing || stItem.hovered || stItem.hoverMix > 0) {
           drawPortal(stItem, stItem.playing ? t : 0.45);
         }
       }
-      if (anyPlaying || !prefersReducedMotion) {
-        window.requestAnimationFrame(stepPortals);
+
+      if (shouldAnimatePortals()) {
+        portalsRafId = window.requestAnimationFrame(stepPortals);
       }
     }
 
-    if (!prefersReducedMotion) {
-      window.requestAnimationFrame(stepPortals);
+    function startPortalsLoop() {
+      if (portalsRafId !== null || !shouldAnimatePortals()) return;
+      portalsRafId = window.requestAnimationFrame(stepPortals);
     }
+
+    function syncPortalsLifecycle() {
+      if (shouldAnimatePortals()) {
+        startPortalsLoop();
+      } else {
+        stopPortalsLoop();
+      }
+    }
+
+    /* Always render synchronous initial frame for all 5 portals on boot and resize */
+    refreshAllPortals();
+    window.addEventListener("resize", function () {
+      refreshAllPortals();
+      if (typeof window.IntersectionObserver !== "function") {
+        portalsInView = isElementInViewport(portalsSection);
+      }
+      syncPortalsLifecycle();
+    });
+
+    if (typeof window.IntersectionObserver === "function" && portalsSection) {
+      var portalsObserver = new window.IntersectionObserver(
+        function (entries) {
+          for (var pi = 0; pi < entries.length; pi += 1) {
+            if (entries[pi].target === portalsSection) {
+              portalsInView = Boolean(entries[pi].isIntersecting);
+            }
+          }
+          syncPortalsLifecycle();
+        },
+        { rootMargin: "64px 0px", threshold: 0.01 }
+      );
+      portalsObserver.observe(portalsSection);
+    } else {
+      window.addEventListener(
+        "scroll",
+        function () {
+          portalsInView = isElementInViewport(portalsSection);
+          syncPortalsLifecycle();
+        },
+        { passive: true }
+      );
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        portalsInView = isElementInViewport(portalsSection);
+      }
+      syncPortalsLifecycle();
+    });
+    syncPortalsLifecycle();
   }
 
   initLineReveal();

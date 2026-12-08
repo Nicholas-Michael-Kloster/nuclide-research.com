@@ -1,4 +1,4 @@
-/* Zoe Swellmark Autonomy Lab - Quiet Sovereign Luxury Stylesheet (Zero CDN, WCAG AA/AAA) */
+/* Zoe Swellmark Autonomy Lab - Nuclide Research Stylesheet (Zero CDN, WCAG AA/AAA) */
 
 body.al-body,
 body.al-body[data-theme="nocturnal"],
@@ -31,8 +31,8 @@ body.al-body[data-theme="vellum"] {
   --text-primary: #0D1014;
   --text-muted: #222830;
   --accent-primary: #15485A;
-  --accent-secondary: #8F5B08;
-  --accent-tertiary: #065F46;
+  --accent-secondary: #78350F;
+  --accent-tertiary: #064E3B;
   --accent-danger: #78350F;
   --accent-contrast-text: #FAF8F2;
   --svg-grid: #D5CEBC;
@@ -528,15 +528,45 @@ body.al-body .main-stack code {
   rx: 4;
 }
 
+.svg-hm-legend-rect {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  rx: 3;
+}
+
+.svg-active-band {
+  fill: var(--accent-primary);
+  fill-opacity: 0.09;
+  stroke: var(--accent-primary);
+  stroke-opacity: 0.26;
+  stroke-width: 1;
+}
+
+.svg-dot-lc {
+  fill: none;
+  stroke: var(--accent-secondary);
+  stroke-width: 1.5;
+  stroke-dasharray: 2.5 2;
+}
+
+.legend-ring-lc {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--accent-secondary);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
 .svg-hm-text-light {
-  fill: #F2F4F8;
+  fill: #FFFFFF;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11px;
   font-weight: 700;
 }
 
 .svg-hm-text-dark {
-  fill: #1B1E24;
+  fill: #0D1014;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11px;
   font-weight: 700;
@@ -652,10 +682,37 @@ body.al-body .main-stack code {
   padding: 10px 12px;
   font-size: 0.875rem;
   overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .diagnostic-item strong {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.diag-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.diag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.diag-chip-warn {
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
 }
 
 /* Constitutional Scope & 9-Sister Honeycomb Council */
@@ -787,6 +844,68 @@ body.al-body .main-stack code {
   }
 }
 
+@media (max-width: 900px) {
+  .two-col-grid,
+  .three-col-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kpi-arena-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-arena-grid > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  #kphi-timeseries-chart svg,
+  #slice-trajectory-chart svg,
+  #coverage-staircase-chart svg,
+  #tomography-heatmap-svg svg {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  #behavioral-radar-svg svg {
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  #domain-matrix-table {
+    font-size: 0.8125rem;
+  }
+
+  #domain-matrix-table th,
+  #domain-matrix-table td {
+    padding: 7px 7px;
+  }
+
+  #domain-matrix-table th {
+    white-space: normal;
+    line-height: 1.25;
+    vertical-align: bottom;
+  }
+
+  .pair-selectors {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: end;
+  }
+
+  .pair-selectors .select-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .pair-selectors .control-select {
+    width: 100%;
+  }
+}
+
 @media (max-width: 640px) {
   .page-shell {
     padding: 16px 12px 36px;
@@ -805,6 +924,11 @@ body.al-body .main-stack code {
   }
 
   .pair-selectors {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .al-swap-btn {
     width: 100%;
   }
 

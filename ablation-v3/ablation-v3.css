@@ -106,6 +106,7 @@ body[data-theme="vellum"] .ab3-topbar-label {
   justify-content: center;
   height: 52px;
   min-height: 44px;
+  min-width: 44px;
   padding: 0 9px;
   border-radius: 0;
   border: 0;
@@ -115,11 +116,11 @@ body[data-theme="vellum"] .ab3-topbar-label {
   font-weight: 540;
   color: #C5C0B2;
   white-space: nowrap;
-  transition: color 0.14s ease, border-color 0.14s ease;
+  transition: border-color 0.14s ease;
 }
 
 body[data-theme="vellum"] .ab3-topbar .ab3-jump-link {
-  color: #2B3138;
+  color: #1E242B;
 }
 
 .ab3-topbar .ab3-jump-link:hover {
@@ -252,6 +253,7 @@ body[data-theme="vellum"] .ab-hero-pill:hover {
   border-color: #15485A;
 }
 
+.btn.is-active,
 .chip-btn.is-active,
 .tab-btn.is-active,
 .filter-btn.is-active,
@@ -262,12 +264,13 @@ body[data-theme="vellum"] .ab-hero-pill:hover {
   color: #ECE8DC;
 }
 
+body[data-theme="vellum"] .btn.is-active,
 body[data-theme="vellum"] .chip-btn.is-active,
 body[data-theme="vellum"] .tab-btn.is-active,
 body[data-theme="vellum"] .filter-btn.is-active,
 body[data-theme="vellum"] .stage-btn.is-active,
 body[data-theme="vellum"] .funnel-step.is-active {
-  background: rgba(21, 72, 90, 0.09);
+  background: rgba(21, 72, 90, 0.10);
   border-color: #15485A;
   color: #0D1014;
 }
@@ -547,14 +550,152 @@ body[data-theme="vellum"] .pipe-node-text {
   font-weight: 560;
 }
 
-/* Modals in Vellum & Nocturnal */
+/* Modals, Attached Telemetry Wells, ISA Cards & Quote Ledger in Vellum & Nocturnal */
+body[data-theme="vellum"] .well-head {
+  background: #E2DDD0;
+  border-color: rgba(21, 72, 90, 0.28);
+}
+
+body[data-theme="vellum"] .isa-card {
+  background: #F5F2E8;
+  border-color: rgba(21, 72, 90, 0.22);
+  border-left-width: 3px;
+  border-left-color: #15485A;
+}
+
+body[data-theme="vellum"] .isa-card[data-isa-cat="automotive"] {
+  border-left-color: #92400E;
+}
+
+body[data-theme="vellum"] .isa-card[data-isa-cat="fpga"] {
+  border-left-color: #065F46;
+}
+
+body[data-theme="vellum"] .isa-card[data-isa-cat="vm"] {
+  border-left-color: #5B21B6;
+}
+
+body[data-theme="vellum"] .isa-card[data-isa-cat="vm"] .isa-cat-tag {
+  color: #4C1D95;
+}
+
+body[data-theme="vellum"] .isa-card .isa-detail {
+  color: #2B3138;
+}
+
+body[data-theme="vellum"] .quote-ledger {
+  background: #FAF8F2;
+  border-color: rgba(21, 72, 90, 0.30);
+}
+
+body[data-theme="vellum"] .quote-ledger-head,
+body[data-theme="vellum"] .quote-ledger-foot {
+  background: #EAE5D7;
+  color: #1E242B;
+  border-color: rgba(21, 72, 90, 0.20);
+}
+
+body[data-theme="vellum"] .quote-table thead th {
+  background: #F2EFE5;
+  color: #2B3138;
+  border-bottom-color: rgba(21, 72, 90, 0.20);
+}
+
+body[data-theme="vellum"] .quote-table td {
+  color: #0D1014;
+  border-bottom-color: rgba(21, 72, 90, 0.14);
+}
+
+body[data-theme="vellum"] .quote-item-sub {
+  color: #37414B;
+}
+
+body[data-theme="vellum"] .quote-table td.quote-num.is-muted-val {
+  color: #4A525D;
+}
+
+body[data-theme="vellum"] .quote-table td.quote-num.is-credit-val {
+  color: #064E3B;
+}
+
+body[data-theme="vellum"] .quote-table tfoot th,
+body[data-theme="vellum"] .quote-table tfoot td {
+  background: #DCECF2;
+  color: #0D1014;
+}
+
 body[data-theme="vellum"] .modal-backdrop {
-  background: rgba(13, 16, 20, 0.56);
+  background: rgba(13, 16, 20, 0.62);
 }
 
 body[data-theme="vellum"] .modal-card {
-  background: #FAF8F2;
-  border: 1px solid rgba(21, 72, 90, 0.30);
+  background: #F6F3EA;
+  border: 1.5px solid rgba(21, 72, 90, 0.38);
+  box-shadow: 0 24px 60px -16px rgba(13, 16, 20, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+body[data-theme="vellum"] .modal-card > .modal-head {
+  border-bottom-color: rgba(21, 72, 90, 0.22);
+}
+
+body[data-theme="vellum"] .modal-card .text-input {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(21, 72, 90, 0.46);
+  color: #0D1014;
+  box-shadow: inset 0 1px 2px rgba(13, 16, 20, 0.06);
+}
+
+body[data-theme="vellum"] .modal-card .text-input::placeholder {
+  color: #3D444E;
+}
+
+body[data-theme="vellum"] .modal-card .text-input:focus-visible {
+  border-color: #15485A;
+  outline: 2px solid #15485A;
+  outline-offset: 2px;
+}
+
+body[data-theme="vellum"] .modal-card .chip-btn {
+  background: #FFFFFF;
+  border-color: rgba(21, 72, 90, 0.28);
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .modal-card .chip-btn.is-active,
+body[data-theme="vellum"] .modal-card .chip-btn:hover {
+  background: #DCECF2;
+  border-color: #15485A;
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .search-hit {
+  background: #FFFFFF;
+  border: 1px solid rgba(21, 72, 90, 0.32);
+  border-left: 3px solid #15485A;
+  color: #0D1014;
+  box-shadow: 0 1px 3px rgba(13, 16, 20, 0.05);
+}
+
+body[data-theme="vellum"] .search-hit:hover {
+  background: #EEF5F8;
+  border-color: #15485A;
+}
+
+body[data-theme="vellum"] .search-hit strong {
+  color: #0D1014;
+}
+
+body[data-theme="vellum"] .search-hit small {
+  color: #2B3138;
+}
+
+body[data-theme="vellum"] .search-hit-slug {
+  color: #3D444E;
+}
+
+body[data-theme="vellum"] #artModal .art-stage {
+  background: #0D1116;
+  border: 1.5px solid rgba(21, 72, 90, 0.42);
 }
 
 body[data-theme="vellum"] .funnel-svg-frame,
@@ -603,8 +744,55 @@ body[data-theme="vellum"] .art-stage {
   fill: #D99B26;
 }
 
+@media (max-width: 1120px) {
+  .zs-nav-bar.ab3-topbar {
+    height: auto;
+    min-height: 52px;
+  }
+  .ab3-topbar .ab3-topbar-inner {
+    height: auto;
+    min-height: 52px;
+    padding: 8px 20px;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 6px;
+  }
+  .ab3-topbar-label {
+    height: 44px;
+    min-height: 44px;
+  }
+  .ab3-topbar .ab3-topbar-actions {
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .ab3-topbar .ab3-jump-links {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(236, 232, 220, 0.10);
+  }
+  body[data-theme="vellum"] .ab3-topbar .ab3-jump-links {
+    border-top-color: rgba(21, 72, 90, 0.16);
+  }
+  .ab3-topbar .ab3-jump-link {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+}
+
 @media (max-width: 680px) {
   .ab3-topbar .ab3-topbar-inner {
-    padding: 0 16px;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ab3-topbar .ab3-topbar-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
   }
 }

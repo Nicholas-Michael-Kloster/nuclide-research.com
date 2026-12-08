@@ -1,5 +1,5 @@
 /* Zoe Swellmark Autonomy Console 64 - Interactive Browser Studio Controller
- * Creative Intelligence | Commercial IP Lock Edition
+ * Creative Intelligence | Read-Only Browser Scope Edition
  * Zero external CDNs, zero inline styles, pure DOM textContent updates, zero file downloads.
  */
 (function () {
@@ -30,6 +30,8 @@
     el.hidden = Boolean(shouldHide);
   }
 
+  var isInternalThemeSync = false;
+
   // ---- Theme Switcher (c64 / nocturnal / vellum on html[data-theme], nocturnal / vellum on body[data-theme]) ----
   function syncThemeButtons(htmlTheme) {
     var btns = document.querySelectorAll('[data-theme-select]');
@@ -46,9 +48,18 @@
     document.documentElement.setAttribute('data-theme', theme);
     syncThemeButtons(theme);
 
-    if (syncFolio && window.ZoeTheme && typeof window.ZoeTheme.apply === 'function') {
+    if (syncFolio) {
       var folioTarget = theme === 'vellum' ? 'vellum' : 'nocturnal';
-      window.ZoeTheme.apply(folioTarget, true);
+      isInternalThemeSync = true;
+      try {
+        if (window.ZoeTheme && typeof window.ZoeTheme.apply === 'function') {
+          window.ZoeTheme.apply(folioTarget, false);
+        } else if (document.body) {
+          document.body.setAttribute('data-theme', folioTarget);
+        }
+      } finally {
+        isInternalThemeSync = false;
+      }
     }
   }
 
@@ -62,6 +73,7 @@
     }
 
     window.addEventListener('zoe-theme-change', function (ev) {
+      if (isInternalThemeSync) return;
       var folioTheme = ev && ev.detail && ev.detail.theme ? ev.detail.theme : 'nocturnal';
       var targetHtml = folioTheme === 'vellum' ? 'vellum' : 'nocturnal';
       document.documentElement.setAttribute('data-theme', targetHtml);
@@ -70,6 +82,7 @@
 
     if (typeof MutationObserver === 'function' && document.body) {
       var bodyObs = new MutationObserver(function () {
+        if (isInternalThemeSync) return;
         var bTheme = document.body.getAttribute('data-theme');
         if (bTheme === 'vellum' && document.documentElement.getAttribute('data-theme') !== 'vellum') {
           document.documentElement.setAttribute('data-theme', 'vellum');
@@ -92,7 +105,7 @@
     }
   }
 
-  // ---- ARIA Tabs ----
+  // ---- ARIA Tabs (ArrowLeft / ArrowRight / Home / End Roving Tabindex) ----
   function activateTab(tabBtn) {
     var tabs = document.querySelectorAll('.a64-shell > .studio-main > .tab-bar [role="tab"]');
     for (var i = 0; i < tabs.length; i++) {
@@ -121,6 +134,10 @@
             next = (idx + 1) % tabs.length;
           } else if (ev.key === 'ArrowLeft') {
             next = (idx - 1 + tabs.length) % tabs.length;
+          } else if (ev.key === 'Home') {
+            next = 0;
+          } else if (ev.key === 'End') {
+            next = tabs.length - 1;
           }
           if (next >= 0) {
             ev.preventDefault();
@@ -165,6 +182,7 @@
     var expectedMode = program === 'AUTO8FULL' ? 'auto8full' : 'autosmall';
     var decoded = Engine.decodeP8File(state.activeRawBytes, expectedMode);
     if (!decoded.ok) {
+      valBanner.classList.remove('is-info');
       valBanner.textContent = 'Validation Error: ' + decoded.error;
       setHidden(valBanner, false);
       statusLeft.textContent = program + '.PRG | VALIDATION HALT';
@@ -181,6 +199,7 @@
       return;
     }
 
+    valBanner.classList.remove('is-info');
     setHidden(valBanner, true);
     valBanner.textContent = '';
     var metrics = Engine.summarizeBufferMetrics(decoded.pBytes);
@@ -217,10 +236,23 @@
     }
     renderConsoleTab();
     updateVmBufferLabel();
+    run6502Vm();
   }
 
   function initConsoleTab() {
     $('console-program').addEventListener('change', function () {
+      var prog = $('console-program').value;
+      if (state.activePresetId !== 'CUSTOM') {
+        var currentPreset = Presets.P8_PRESETS[state.activePresetId];
+        if (prog === 'AUTO8FULL' && (!currentPreset || currentPreset.format !== 'P8AF')) {
+          loadPreset('KNEEW3D2.P8', false);
+          return;
+        }
+        if (prog === 'AUTOSMALL' && (!currentPreset || currentPreset.format !== 'AUTOSMALL')) {
+          loadPreset('PTEST.P8', false);
+          return;
+        }
+      }
       renderConsoleTab();
     });
 
@@ -343,6 +375,7 @@
     $('vm-kpct').textContent = String(res.masteryPct) + '%';
 
     var tbody = $('vm-ftable-body');
+    var fHeaders = ['k', 'Normalized Tier', 'THRESH', 'F_k (0..255)'];
     tbody.textContent = '';
     for (var k = 0; k < 11; k++) {
       var tr = document.createElement('tr');
@@ -354,6 +387,7 @@
       ];
       for (var c = 0; c < cells.length; c++) {
         var td = document.createElement('td');
+        td.setAttribute('data-label', fHeaders[c]);
         td.textContent = cells[c];
         tr.appendChild(td);
       }
@@ -414,9 +448,14 @@
     var decoded = Engine.decodeP8File(bytes, 'auto');
 
     var tabBtns = document.querySelectorAll('#p8InspectTabGroup button[data-p8-tab]');
+    var activeTabId = 'p8-tab-p8af';
     for (var i = 0; i < tabBtns.length; i++) {
       var active = tabBtns[i].getAttribute('data-p8-tab') === state.inspectFormat;
       tabBtns[i].setAttribute('aria-selected', active ? 'true' : 'false');
+      tabBtns[i].setAttribute('tabindex', active ? '0' : '-1');
+      if (active && tabBtns[i].id) {
+        activeTabId = tabBtns[i].id;
+      }
     }
 
     var metaEl = $('p8InspectMeta');
@@ -424,7 +463,9 @@
       ? ('Format: ' + decoded.format + ' | Samples N=' + decoded.n + ' | Total Bytes=' + bytes.length + ' | Read-Only Sandbox (Zero File Downloads)')
       : 'Buffer Inspection';
 
-    $('p8InspectPre').textContent = Engine.formatHexDump(bytes, 0x0400);
+    var preEl = $('p8InspectPre');
+    preEl.setAttribute('aria-labelledby', activeTabId);
+    preEl.textContent = Engine.formatHexDump(bytes, 0x0400);
   }
 
   function renderD64Manifest() {
@@ -436,6 +477,7 @@
       ' | ' + m.totalBytes.toLocaleString('en-US') + ' bytes (' + m.tracks + ' tracks, ' + m.totalSectors + ' sectors)';
 
     var tbody = $('d64-manifest-body');
+    var mHeaders = ['Filename', 'Type', 'Track / Sector', 'Sectors', 'Bytes'];
     tbody.textContent = '';
     for (var i = 0; i < m.files.length; i++) {
       var f = m.files[i];
@@ -449,6 +491,7 @@
       ];
       for (var c = 0; c < cols.length; c++) {
         var td = document.createElement('td');
+        td.setAttribute('data-label', mHeaders[c]);
         td.textContent = cols[c];
         tr.appendChild(td);
       }
@@ -506,15 +549,34 @@
       renderConsoleTab();
       updateVmBufferLabel();
       run6502Vm();
-      activateTab($('tab-btn-console'));
+      var consoleTabBtn = $('tab-btn-console');
+      activateTab(consoleTabBtn);
+      if (consoleTabBtn && typeof consoleTabBtn.focus === 'function') {
+        consoleTabBtn.focus();
+      }
     });
 
-    // Read-Only .P8 Header & Hex Modal (Commercial IP Lock)
+    // Read-Only .P8 Header & Hex Modal (Read-Only Browser Scope)
     var modal = $('p8InspectModal');
     var btnP8af = $('inspect-p8af-btn');
     var btnSmall = $('inspect-autosmall-btn');
     var btnClose = $('closeP8InspectModal');
     var lastFocused = null;
+
+    function getModalFocusables() {
+      var panel = modal ? modal.querySelector('.modal-panel') : null;
+      if (!panel) return [];
+      var nodes = panel.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      var out = [];
+      for (var i = 0; i < nodes.length; i++) {
+        if (!nodes[i].hidden && nodes[i].offsetParent !== null) {
+          out.push(nodes[i]);
+        }
+      }
+      return out;
+    }
 
     function openP8Modal(fmt, triggerEl) {
       lastFocused = triggerEl || document.activeElement;
@@ -547,17 +609,59 @@
       if (ev.target === modal) closeP8Modal();
     });
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && !modal.hidden) {
+      if (modal.hidden) return;
+      if (ev.key === 'Escape') {
         ev.preventDefault();
         closeP8Modal();
+        return;
+      }
+      if (ev.key === 'Tab') {
+        var focusables = getModalFocusables();
+        if (!focusables.length) return;
+        var firstEl = focusables[0];
+        var lastEl = focusables[focusables.length - 1];
+        var activeEl = document.activeElement;
+        if (ev.shiftKey) {
+          if (activeEl === firstEl || !modal.contains(activeEl)) {
+            ev.preventDefault();
+            lastEl.focus();
+          }
+        } else if (activeEl === lastEl || !modal.contains(activeEl)) {
+          ev.preventDefault();
+          firstEl.focus();
+        }
       }
     });
-    document.querySelectorAll('#p8InspectTabGroup button[data-p8-tab]').forEach(function (tabBtn) {
-      tabBtn.addEventListener('click', function () {
-        state.inspectFormat = tabBtn.getAttribute('data-p8-tab') || 'p8af';
-        renderP8InspectModal();
-      });
-    });
+
+    var p8ModalTabs = Array.prototype.slice.call(document.querySelectorAll('#p8InspectTabGroup button[data-p8-tab]'));
+    for (var pt = 0; pt < p8ModalTabs.length; pt++) {
+      (function (tIdx) {
+        var tabBtn = p8ModalTabs[tIdx];
+        tabBtn.addEventListener('click', function () {
+          state.inspectFormat = tabBtn.getAttribute('data-p8-tab') || 'p8af';
+          renderP8InspectModal();
+        });
+        tabBtn.addEventListener('keydown', function (ev) {
+          var nextIdx = -1;
+          if (ev.key === 'ArrowRight') {
+            nextIdx = (tIdx + 1) % p8ModalTabs.length;
+          } else if (ev.key === 'ArrowLeft') {
+            nextIdx = (tIdx - 1 + p8ModalTabs.length) % p8ModalTabs.length;
+          } else if (ev.key === 'Home') {
+            nextIdx = 0;
+          } else if (ev.key === 'End') {
+            nextIdx = p8ModalTabs.length - 1;
+          }
+          if (nextIdx >= 0) {
+            ev.preventDefault();
+            var nextBtn = p8ModalTabs[nextIdx];
+            state.inspectFormat = nextBtn.getAttribute('data-p8-tab') || 'p8af';
+            renderP8InspectModal();
+            nextBtn.focus();
+          }
+        });
+      })(pt);
+    }
 
     renderD64Manifest();
   }
@@ -629,6 +733,20 @@
     $('bridge-send-btn').addEventListener('click', function () {
       processBridgeLine($('bridge-custom-input').value);
     });
+
+    $('bridge-custom-input').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        processBridgeLine($('bridge-custom-input').value);
+      }
+    });
+
+    window.addEventListener('pagehide', function () {
+      if (state.bridgeTimer !== null) {
+        window.clearInterval(state.bridgeTimer);
+        state.bridgeTimer = null;
+      }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -640,6 +758,5 @@
     initBridgeTab();
 
     loadPreset('PTEST.P8', true);
-    run6502Vm();
   });
 })();

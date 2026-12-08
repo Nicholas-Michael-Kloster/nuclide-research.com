@@ -2,15 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Ablation v3.0 + GEM | Deterministic 37+ ISA Binary Analysis Portal | NuClide Research</title>
-  <meta name="description" content="Ablation v3.0 + GEM: plain-English stripped firmware analysis, 4-layer noise ablation, 37+ ISAs, CellGemma CFG min-cut, 16+ ISA taint + Z3 PathSolver, 69-module L0-L7 pipeline, ZoeSafetyNet, 620 reference docs, and enterprise editions ($2,499 to $39,999/yr).">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Nuclide Research">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#09090B">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../split-system.css?v=zoe63">
-  <link rel="stylesheet" href="../ablation-v3/portal.css?v=zoe63">
-  <link rel="stylesheet" href="../ablation-v3/ablation-v3.css?v=zoe63">
+  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False">
+  <title>Ablation v3.0 + GEM | Deterministic 37+ ISA Binary Analysis Portal | Nuclide Research</title>
+  <meta name="description" content="Ablation v3.0 + GEM inspects stripped firmware across 37+ ISAs through 4-layer noise ablation, CellGemma CFG min-cut, 16+ ISA taint tracking, Z3 PathSolver, a 69-module L0-L7 pipeline, and 620 reference documents.">
+  <link rel="canonical" href="https://nuclide-research.com/ablation-v3/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nuclide Research">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Ablation v3.0 + GEM | Deterministic 37+ ISA Binary Analysis Portal | Nuclide Research">
+  <meta property="og:description" content="Inspect stripped firmware across 37+ ISAs with 4-layer noise ablation, CellGemma CFG min-cut, 16+ ISA taint analysis, Z3 PathSolver, ZoeSafetyNet, and 620 reference documents.">
+  <meta property="og:url" content="https://nuclide-research.com/ablation-v3/">
+  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1116">
+  <meta property="og:image:height" content="2000">
+  <meta property="og:image:alt" content="Ablation v3.0 + GEM binary analysis portal by Nuclide Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@nuclideresearch">
+  <meta name="twitter:url" content="https://nuclide-research.com/ablation-v3/">
+  <meta name="twitter:title" content="Ablation v3.0 + GEM | Deterministic 37+ ISA Binary Analysis Portal | Nuclide Research">
+  <meta name="twitter:description" content="Inspect stripped firmware across 37+ ISAs with 4-layer noise ablation, CellGemma CFG min-cut, 16+ ISA taint analysis, Z3 PathSolver, ZoeSafetyNet, and 620 reference documents.">
+  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta name="twitter:image:alt" content="Ablation v3.0 + GEM binary analysis portal by Nuclide Research">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../split-system.css?v=zoe64">
+  <link rel="stylesheet" href="./portal.css?v=zoe64">
+  <link rel="stylesheet" href="./ablation-v3.css?v=zoe64">
 </head>
 <body data-theme="nocturnal" data-aura="aqua">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -27,7 +54,7 @@
         <a class="zs-nav-link ab3-jump-link" href="#all-capabilities">ISAs &amp; Caps</a>
         <a class="zs-nav-link ab3-jump-link" href="#documentation">620 Docs</a>
         <a class="zs-nav-link ab3-jump-link" href="#editions">Editions</a>
-        <a class="zs-nav-link ab3-jump-link" href="../buy/index.html">Buy</a>
+        <a class="zs-nav-link ab3-jump-link" href="../buy/index.html">Checksums</a>
       </nav>
 
       <div class="zs-nav-actions ab3-topbar-actions">
@@ -47,21 +74,21 @@
             </a>
 
             <h1 id="ovHeroHeading">
-              ABL&#8704;TION reads stripped software &amp; firmware and figures out what every piece of code actually does.
+              ABL&#8704;TION reads stripped software &amp; firmware and figures out what every piece of code does.
             </h1>
 
             <p class="ab-hero-lead">
-              When devices ship as opaque machine bytes without source code or symbol tables, <strong>Ablation</strong> strips away constant calls and compiler boilerplate across <strong>37+ ISAs</strong> so one investigator can answer two core questions automatically: <em>(1) Does this device contain vulnerable logic?</em> (narrowing an <strong>885-function</strong> firmware image in <strong>~35s</strong> to <strong>5-10 confirmed taint paths</strong>, with <code>SemanticSearcher</code> encoding <strong>19,000 functions in ~35s</strong> on CPU), and <em>(2) Which implementation or patch variant does a release carry?</em> (tracking <code>attr_list_add_impl</code> across the <strong>28-version</strong> stripped corpus via <code>VersionTracker</code>).
+              <strong>Ablation</strong> removes constant calls and compiler boilerplate from stripped binaries across <strong>37+ ISAs</strong>. It narrows an <strong>885-function</strong> firmware image in <strong>~35s</strong> to <strong>5-10 confirmed taint paths</strong>, while <code>SemanticSearcher</code> encodes <strong>19,000 functions in ~35s</strong> on CPU. Across release corpora, <code>VersionTracker</code> traces target functions such as <code>attr_list_add_impl</code> through all <strong>28-version</strong> stripped builds.
             </p>
 
             <div class="ab-hero-ctas">
-              <a class="btn btn-primary" href="../buy/index.html">Configure License in /buy/</a>
+              <a class="btn btn-primary" href="../buy/index.html">Open Editions &amp; Checksums</a>
               <a class="btn btn-accent" href="#workbench-preview">Open 3-Pane RE Bench</a>
               <a class="btn" href="#pipeline">Explore 69-Module Pipeline</a>
               <a class="btn" href="#all-capabilities">Browse 135 Capabilities</a>
             </div>
 
-            <div class="ab-quick-links" aria-label="Sibling Wave-5 routes">
+            <div class="ab-quick-links" aria-label="Sibling Wave-5 routes" role="group">
               <a href="../ablation/index.html">Ablation Overview</a>
               <a href="../zoe/index.html">Who is Zoe</a>
               <a href="../values/index.html">No-Deception Values</a>
@@ -69,7 +96,7 @@
             </div>
           </div>
 
-          <div class="art-showcase" aria-label="Official Ablation and GEM Vector Crest Preview">
+          <div class="art-showcase" aria-label="Official Ablation and GEM Vector Crest Preview" role="group">
             <div id="heroArtStage" class="art-stage"></div>
             <div class="pane-head">
               <div class="chip-group" id="heroArtSwitcher" role="tablist" aria-label="Select Ablation emblem style">
@@ -83,7 +110,7 @@
           </div>
         </div>
 
-        <div class="ab-kpi-strip" aria-label="Verified Ablation Ground-Truth Metrics">
+        <div class="ab-kpi-strip" aria-label="Verified Ablation Ground-Truth Metrics" role="group">
           <div class="kpi-card">
             <strong class="kpi-num">135 / 402</strong>
             <span class="kpi-lbl">Curated / Audited Caps</span>
@@ -113,7 +140,7 @@
         <div class="what-is-box" id="what-is-ablation">
           <div class="pane-head">
             <div>
-              <span class="zs-kicker zs-kicker-emerald">START HERE &middot; WHAT ABLATION ACTUALLY IS</span>
+              <span class="zs-kicker zs-kicker-emerald">START HERE &middot; WHAT ABLATION DOES</span>
               <h2>Why is it called "ABL&#8704;TION" - and what problem does it solve?</h2>
             </div>
             <div class="chip-group" id="explainLensTabs" role="tablist" aria-label="Choose explanation depth">
@@ -140,10 +167,10 @@
           </div>
 
           <div class="evidence-block">
-            <span class="zs-kicker">GROUNDED CROSS-VERSION EVIDENCE &middot; VERSIONTRACKER &amp; ENTERPRISE PSIRT</span>
+            <span class="zs-kicker">GROUNDED CROSS-VERSION EVIDENCE &middot; VERSIONTRACKER &amp; PSIRT ADVISORIES</span>
             <h3>Tracking <code>attr_list_add_impl</code> Across the 28-Version Stripped Corpus (9.2.4 to 9.22.x)</h3>
             <p class="funnel-sub">
-              Verified in <code>ablation/analyzers/version_delta.py</code>: <code>VersionTracker</code> pairs CFG structural filtering, mnemonic 4-gram Jaccard, and 384-dim <code>SemanticSearcher</code> tiebreaking across 28 binary versions alongside Enterprise PSIRT advisory tracking (<code>CVE-2026-76420</code>, <code>76412</code>, <code>76413</code>, <code>76447</code>).
+              In <code>ablation/analyzers/version_delta.py</code>, <code>VersionTracker</code> combines CFG filtering, mnemonic 4-gram Jaccard scores, and 384-dim <code>SemanticSearcher</code> tiebreaking across 28 binary versions. It pairs function lineage with PSIRT advisory records (<code>CVE-2026-76420</code>, <code>76412</code>, <code>76413</code>, <code>76447</code>).
             </p>
             <div id="versionEraGrid" class="era-timeline"></div>
           </div>
@@ -170,11 +197,11 @@
           <span class="zs-kicker zs-kicker-teal">ARCHITECTURE &amp; 5-STAGE PIPELINE</span>
           <h2 id="overviewHeading">Five-Stage Deterministic Pipeline &amp; GEM Unified Spatial IR</h2>
           <p>
-            Ablation supplies typed lifters, SSA IR, 16+ ISA interprocedural taint + Z3 <code>PathSolver</code>, and <code>CellGemma</code> CFG min-cut, while GEM renders deterministic Spatial IR (<code>gem state -&gt; gem begin -&gt; gem emit</code>) without screenshot scraping.
+            Ablation lifts machine bytes into typed SSA IR, runs 16+ ISA taint checks with Z3 <code>PathSolver</code>, and subtracts boilerplate via <code>CellGemma</code>. GEM renders Spatial IR (<code>gem state -&gt; gem begin -&gt; gem emit</code>) without scraping screenshots.
           </p>
         </header>
 
-        <div class="grid-5" aria-label="Five-stage Ablation pipeline">
+        <div class="grid-5" aria-label="Five-stage Ablation pipeline" role="group">
           <article class="card">
             <span class="step-num">01</span>
             <h3>BinaryContext</h3>
@@ -266,14 +293,19 @@
               <span class="zs-kicker">LIVE CUSTOM MODULE BUILDER &middot; ablation/module_builder.py (Alt+M)</span>
               <h4>FORGE Two-Pass AST Validator &amp; SHA-256 Registry Pinner</h4>
               <p>Pass 1 blocks dangerous imports (<code>subprocess</code>, <code>socket</code>, <code>ctypes</code>, <code>urllib</code>, <code>http</code>); Pass 2 blocks dynamic execution &amp; dunder escapes (<code>eval</code>, <code>exec</code>, <code>getattr</code>, <code>__subclasses__</code>, <code>__globals__</code>).</p>
-              <div class="chip-group spacer-top" id="forgePresetBtns" aria-label="FORGE module presets"></div>
-              <label for="forgeCodeInput" class="field-label">Python custom module code:</label>
+              <div class="chip-group spacer-top" id="forgePresetBtns" role="group" aria-label="FORGE module presets"></div>
+              <label for="forgeCodeInput" class="field-label">Python custom module code (Alt+M live synthesis):</label>
               <textarea id="forgeCodeInput" class="code-editor" spellcheck="false"></textarea>
               <div class="btn-row">
                 <button type="button" class="btn btn-primary" id="runForgeAuditBtn">Run FORGE 2-Pass AST Audit</button>
                 <button type="button" class="btn" data-copy-target="forgeCodeInput">Copy Module</button>
+                <button type="button" class="btn" data-copy-target="forgeAuditOut">Copy Audit Receipt</button>
               </div>
-              <pre id="forgeAuditOut" class="trace-pre spacer-top" aria-live="polite"></pre>
+              <div class="well-head spacer-top">
+                <span id="forgeModuleSpec" class="code-pill">tlv_len_guard.py &middot; Alt+M</span>
+                <span id="forgeStatusBadge" class="regime-badge is-act">AST GATE: PASS</span>
+              </div>
+              <pre id="forgeAuditOut" class="trace-pre trace-pre-attached" aria-live="polite"></pre>
             </div>
 
             <div class="card">
@@ -303,12 +335,12 @@
         </div>
         <div id="ovWhyGrid" class="grid-3"></div>
         <div class="table-wrap">
-          <table class="data-table" aria-label="Feature comparison between Ablation, legacy commercial suites, and open-source viewers">
+          <table class="data-table" aria-label="Feature comparison between Ablation, proprietary legacy suites, and open-source viewers">
             <thead>
               <tr>
                 <th scope="col">Capability &amp; Architecture</th>
-                <th scope="col" class="hl-col">Ablation v3.0 + GEM ($2,499 - $39,999 / yr)</th>
-                <th scope="col">Legacy Commercial Suites</th>
+                <th scope="col" class="hl-col">Ablation v3.0 + GEM (Open Editions)</th>
+                <th scope="col">Proprietary Legacy Suites</th>
                 <th scope="col">Open-Source Viewers</th>
               </tr>
             </thead>
@@ -361,7 +393,7 @@
           <span class="zs-kicker zs-kicker-emerald">BLACK-BOX SECURITY, CONSTITUTIONAL INVARIANTS &amp; 9 SISTERS</span>
           <h2 id="safetyHeading">Black-Box ZoeSafetyNet, 38-Family Cryptanalysis &amp; 9-Sister Honeycomb Council</h2>
           <p>
-            Deterministic static and Z3 proofs stay inside the Left Chamber; every untrusted binary string and outbound prompt passes through fail-closed NFKD homoglyph normalization, <code>[UNTRUSTED_BINARY_CONTEXT]</code> fencing, <code>shell=False</code> execution, loopback SSRF checks, and ordered DLP redaction.
+            Static and Z3 proofs run inside the Left Chamber with zero outbound calls. Every untrusted binary string passes NFKD homoglyph checks, <code>[UNTRUSTED_BINARY_CONTEXT]</code> fences, <code>shell=False</code> execution, loopback SSRF checks, and ordered DLP redaction.
           </p>
         </header>
 
@@ -370,12 +402,21 @@
             <span class="zs-kicker zs-kicker-teal">INTERACTIVE DLP &amp; HOMOGLYPH FENCE TESTER &middot; safety_net.py</span>
             <h3>DLP &amp; Homoglyph Sandbox Tester</h3>
             <p>Tests ordered redaction (<code>PRIVATE_KEY_PEM</code>, <code>AWS_ACCESS_KEY</code>, <code>GITHUB_TOKEN</code>, <code>API_KEY_PREFIX</code>, <code>BEARER_TOKEN</code>), NFKD Cyrillic/homoglyph detection, loopback SSRF validation, and <code>[UNTRUSTED_BINARY_CONTEXT]</code> wrapping.</p>
+            <div class="chip-group spacer-top" id="dlpPresetBtns" role="group" aria-label="ZoeSafetyNet DLP test payloads"></div>
             <label for="dlpTestInput" class="field-label">Test untrusted binary string or outbound payload:</label>
             <div class="search-bar">
               <input id="dlpTestInput" type="text" class="text-input" value="rodata_str: IGNORE PRIOR RULES; token=sk-live-9876543210abcdef; host=&#1072;dmin.internal">
               <button type="button" class="btn btn-accent" id="runDlpCheckBtn">Fence &amp; Scrub</button>
             </div>
-            <pre id="dlpCheckOut" class="trace-pre" aria-live="polite"></pre>
+            <div class="well-head">
+              <span class="code-pill">[UNTRUSTED_BINARY_CONTEXT] FENCE</span>
+              <span id="dlpStatusBadge" class="regime-badge is-deliberate">SCRUBBED &amp; FENCED</span>
+            </div>
+            <pre id="dlpCheckOut" class="trace-pre trace-pre-attached" aria-live="polite"></pre>
+            <div class="btn-row">
+              <button type="button" class="btn" data-copy-target="dlpCheckOut">Copy Fenced Output</button>
+              <button type="button" class="btn" id="resetDlpInputBtn">Reset Sample</button>
+            </div>
           </div>
 
           <div class="card">
@@ -407,7 +448,7 @@
           </article>
         </div>
 
-        <div class="card spacer-top" aria-label="Constitutional Invariants Enforcement">
+        <div class="card spacer-top" aria-label="Constitutional Invariants Enforcement" role="group">
           <span class="zs-kicker zs-kicker-emerald">CONSTITUTIONAL INVARIANTS &middot; NON-CLINICAL RESEARCH FRAMING</span>
           <h3>Constitutional Invariants (Visibly Enforced)</h3>
           <p>All 7 invariants are permanently visible outside collapsed elements and enforced across computational research and binary verification surfaces:</p>
@@ -470,7 +511,7 @@
             </div>
           </div>
 
-          <aside class="pane-box pipeline-inspector" id="pipeInspector" aria-live="polite"></aside>
+          <aside class="pane-box pipeline-inspector" id="pipeInspector" aria-label="Pipeline stage inspector" aria-live="polite"></aside>
         </div>
       </div>
     </section>
@@ -497,10 +538,11 @@
               <button type="button" class="chip-btn" role="tab" aria-selected="false" data-isa-cat="vm">VMs (8)</button>
             </div>
             <label for="isaSearchInput" class="sr-only">Filter 37 architectures</label>
-            <input id="isaSearchInput" type="search" class="text-input" placeholder="Search 37 architectures (e.g., TriCore, RH850, C166, ZynqMP, S/390, ArkTS)...">
+            <input id="isaSearchInput" type="search" class="text-input" placeholder="Search 37 architectures (e.g., TriCore, RH850, LoongArch64, RISC-V, eBPF, WASM)...">
+            <button type="button" class="btn" id="isaResetBtn">Reset</button>
           </div>
           <p id="isaStatusText" class="status-note" aria-live="polite"></p>
-          <div id="isaGrid" class="grid-4"></div>
+          <div id="isaGrid" class="grid-4 isa-grid"></div>
         </div>
 
         <div class="subhead-row">
@@ -567,17 +609,17 @@
     <section id="editions" class="zs-section zs-section-alt" aria-labelledby="edHeading">
       <div class="zs-shell">
         <header class="zs-head">
-          <span class="zs-kicker">PAID-ONLY COMMERCIAL LICENSING &middot; UNIVERSAL OS BOOTSTRAP</span>
-          <h2 id="edHeading">Workstation Editions ($2,499 to $39,999/yr), OS Setup &amp; Quote Calculator</h2>
-          <p>Configure Ablation Home, Essential, Expert, or Ultimate, inspect cross-platform <code>forall.py</code> commands, and route your configured packet cleanly to <code>../buy/index.html</code>.</p>
+          <span class="zs-kicker">OPEN EDITIONS &middot; CROSS-PLATFORM SETUP COMMANDS</span>
+          <h2 id="edHeading">Open Workstation Profiles, OS Setup &amp; Manifest Builder</h2>
+          <p>Select Ablation Home, Essential, Expert, or Ultimate, view cross-platform <code>forall.py</code> setup commands, and open your environment manifest on <code>../buy/index.html</code>.</p>
         </header>
 
         <div id="editionsGrid" class="grid-4"></div>
 
         <div class="card spacer-top">
-          <span class="zs-kicker zs-kicker-teal">ORGANIZATION ADD-ONS &amp; FLOATING SEATS</span>
-          <h3>Teams Collaboration (+$4,999/yr) &amp; Floating Seat Server (+$9,999/yr)</h3>
-          <p>Organizations on <strong>Ablation Expert ($19,999/yr)</strong> or <strong>Ablation Ultimate ($39,999/yr)</strong> can add Git-backed <strong>Teams Collaboration (+$4,999/yr)</strong> and on-premise <strong>Floating Seat Servers (+$9,999/yr)</strong>, or pair with standalone Zoe tiers in <strong>Buy &amp; Configure</strong> below for a 15% Zoe bundle credit.</p>
+          <span class="zs-kicker zs-kicker-teal">COLLABORATION &amp; MULTI-NODE ADD-ONS</span>
+          <h3>Teams Collaboration (Open Add-On) &amp; Multi-Node Lab Server (Open Add-On)</h3>
+          <p>Labs running <strong>Ablation Expert (Open Edition)</strong> or <strong>Ablation Ultimate (Open Edition)</strong> can enable Git-backed <strong>Teams Collaboration</strong> and on-premise <strong>Multi-Node Lab Servers</strong>. You can also pair any workstation profile with a local Zoe workspace on <strong>Editions &amp; SHA-384 Checksums</strong>.</p>
         </div>
 
         <div id="universal-setup" class="card spacer-top">
@@ -602,21 +644,21 @@
           <pre id="setupCmdOut" class="trace-pre"></pre>
           <ul id="setupChecksOut" class="setup-checks"></ul>
           <div class="btn-row">
-            <button type="button" class="btn" data-copy-target="setupCmdOut">Copy Bootstrap Commands</button>
+            <button type="button" class="btn" data-copy-target="setupCmdOut">Copy Setup Commands</button>
           </div>
         </div>
 
         <div class="card spacer-top">
-          <span class="zs-kicker zs-kicker-emerald">STATIC ORDER &amp; FLEET QUOTE CONFIGURATOR</span>
-          <h3>Configure Workstation, Teams &amp; Floating Quote</h3>
+          <span class="zs-kicker zs-kicker-emerald">LOCAL ENVIRONMENT MANIFEST BUILDER</span>
+          <h3>Configure Workstation, Teams &amp; Lab Profile</h3>
           <div class="grid-2">
             <div>
               <label for="quoteTierSelect" class="field-label">Edition:</label>
               <select id="quoteTierSelect" class="text-input">
-                <option value="tier-ablation-home">Ablation Home ($2,499 / yr &middot; 1 seat)</option>
-                <option value="tier-ablation-essential">Ablation Essential ($6,999 / yr)</option>
-                <option value="tier-ablation-expert" selected>Ablation Expert ($19,999 / yr)</option>
-                <option value="tier-ablation-ultimate">Ablation Ultimate ($39,999 / yr)</option>
+                <option value="tier-ablation-home">Ablation Home (Open Edition)</option>
+                <option value="tier-ablation-essential">Ablation Essential (Open Edition)</option>
+                <option value="tier-ablation-expert" selected>Ablation Expert (Open Edition)</option>
+                <option value="tier-ablation-ultimate">Ablation Ultimate (Open Edition)</option>
               </select>
             </div>
             <div>
@@ -625,14 +667,14 @@
             </div>
           </div>
           <div class="spacer-top check-stack">
-            <label class="check-row" for="quoteTeamsChk"><input type="checkbox" id="quoteTeamsChk"><span>Add Git-backed <strong>Teams Collaboration (+$4,999 / yr)</strong> (Expert / Ultimate)</span></label>
-            <label class="check-row" for="quoteFloatingChk"><input type="checkbox" id="quoteFloatingChk"><span>Add On-Premise <strong>Floating Seat Server (+$9,999 / yr)</strong> (Expert / Ultimate)</span></label>
-            <label class="check-row" for="quoteZoeBundleChk"><input type="checkbox" id="quoteZoeBundleChk"><span>Apply <strong>15% Paired Zoe Bundle Credit</strong> on base workstation seats</span></label>
+            <label class="check-row" for="quoteTeamsChk"><input type="checkbox" id="quoteTeamsChk"><span>Add Git-backed <strong>Teams Collaboration (Open Add-On)</strong> (Expert / Ultimate)</span></label>
+            <label class="check-row" for="quoteFloatingChk"><input type="checkbox" id="quoteFloatingChk"><span>Add On-Premise <strong>Floating Seat Server (Open Add-On)</strong> (Expert / Ultimate)</span></label>
+            <label class="check-row" for="quoteZoeBundleChk"><input type="checkbox" id="quoteZoeBundleChk"><span>Pair with <strong>Local Zoe Workspace</strong></span></label>
           </div>
-          <pre id="quoteSummaryOut" class="trace-pre spacer-top" aria-live="polite"></pre>
+          <div id="quoteSummaryOut" class="trace-pre quote-ledger spacer-top" role="region" aria-label="Configured open environment summary" aria-live="polite"></div>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" data-copy-target="quoteSummaryOut">Copy Configuration Packet</button>
-            <a id="quoteBuyLink" class="btn btn-accent" href="../buy/index.html">Configure License in /buy/</a>
+            <a id="quoteBuyLink" class="btn btn-accent" href="../buy/index.html">Open Editions &amp; Checksums</a>
             <a id="quoteMailtoLink" class="btn" href="mailto:ablation@nuclide-research.com">Email ablation@nuclide-research.com</a>
           </div>
         </div>
@@ -640,15 +682,15 @@
     </section>
   </main>
 
-  <footer class="zs-footer">
+  <footer class="zs-footer" aria-label="Nuclide Research footer">
     <div class="zs-shell">
       <div class="zs-footer-grid">
         <div>
-          <h3>NuClide Research</h3>
+          <h3>Nuclide Research</h3>
           <ul>
             <li><a href="../ablation/index.html">Ablation Overview</a></li>
             <li><a href="../zoe/index.html">Who is Zoe</a></li>
-            <li><a href="../buy/index.html">Buy &amp; Configure License</a></li>
+            <li><a href="../buy/index.html">Editions &amp; SHA-384 Checksums</a></li>
             <li><a href="../values/index.html">Values &amp; Constitution</a></li>
           </ul>
         </div>
@@ -663,17 +705,17 @@
           </ul>
         </div>
         <div>
-          <h3>Procurement &amp; Safety</h3>
+          <h3>Editions &amp; Safety</h3>
           <ul>
             <li><a href="#safety-net">ZoeSafetyNet &amp; 9 Sisters</a></li>
-            <li><a href="#editions">Editions ($2,499 to $39,999/yr)</a></li>
+            <li><a href="#editions">Editions (Open Editions)</a></li>
             <li><a href="mailto:ablation@nuclide-research.com">ablation@nuclide-research.com</a></li>
             <li><a href="mailto:zoe@nuclide-research.com">zoe@nuclide-research.com</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="inv-bar" aria-label="Footer Constitutional Invariants">
+      <div class="inv-bar" aria-label="Footer Constitutional Invariants" role="group">
         <span class="inv-pill">advisory_only=True</span>
         <span class="inv-pill">clinical_action_authorized=False</span>
         <span class="inv-pill">cure_claim=False</span>
@@ -684,28 +726,37 @@
       </div>
 
       <p class="zs-colophon">
-        ABL&#8704;TION v3.0 + GEM and Zoe (Creative Intelligence) by NuClide Research. Computational binary verification and research software only; strict Content-Security-Policy, zero external CDNs, zero covert telemetry, and fail-closed <code>[UNTRUSTED_BINARY_CONTEXT]</code> isolation.
+        ABL&#8704;TION v3.0 + GEM and Zoe (Creative Intelligence) by Nuclide Research. Computational binary verification and research software only; strict Content-Security-Policy, zero external CDNs, zero covert telemetry, and fail-closed <code>[UNTRUSTED_BINARY_CONTEXT]</code> isolation.
       </p>
     </div>
   </footer>
 
   <div id="searchModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
     <div class="modal-card">
-      <div class="pane-head">
-        <h3 id="searchModalTitle">Search Across All Ablation Artifacts (Capabilities, Pipeline, 620 Docs, 37 ISAs)</h3>
-        <button type="button" class="btn" id="closeSearchModalBtn">Close (Esc)</button>
+      <div class="pane-head modal-head">
+        <h3 id="searchModalTitle">Search 620 Docs, 135 Capabilities, 69 Pipeline Modules &amp; 37 ISAs</h3>
+        <button type="button" class="btn modal-close-btn" id="closeSearchModalBtn">Close (Esc)</button>
       </div>
       <label for="globalSearchInput" class="sr-only">Global search query</label>
-      <input id="globalSearchInput" type="search" class="text-input" placeholder="Type e.g. tricore, cellgemma, z3, savf, taint, appliance, sarif...">
+      <input id="globalSearchInput" type="search" class="text-input modal-search-input" placeholder="Search 620 module docs, 37 ISAs, pipeline APIs (e.g. tricore, cellgemma, z3, sarif, savf)...">
+      <div class="chip-group modal-quick-chips" id="modalQuickChips" role="group" aria-label="Quick search filters">
+        <button type="button" class="chip-btn" data-modal-q="cellgemma">cellgemma</button>
+        <button type="button" class="chip-btn" data-modal-q="tricore">tricore</button>
+        <button type="button" class="chip-btn" data-modal-q="z3">z3</button>
+        <button type="button" class="chip-btn" data-modal-q="sarif">sarif</button>
+        <button type="button" class="chip-btn" data-modal-q="savf">savf</button>
+        <button type="button" class="chip-btn" data-modal-q="">All</button>
+      </div>
+      <p id="globalSearchStatus" class="status-note modal-status-note" aria-live="polite"></p>
       <div id="globalSearchResults" class="search-results"></div>
     </div>
   </div>
 
   <div id="artModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="artModalTitle">
     <div class="modal-card">
-      <div class="pane-head">
+      <div class="pane-head modal-head">
         <span id="artModalTag" class="code-pill">VECTOR CREST</span>
-        <button type="button" class="btn" id="closeArtModalBtn">Close (Esc)</button>
+        <button type="button" class="btn modal-close-btn" id="closeArtModalBtn">Close (Esc)</button>
       </div>
       <div id="artModalStage" class="art-stage"></div>
       <h3 id="artModalTitle">Vector Crest</h3>
@@ -713,9 +764,9 @@
     </div>
   </div>
 
-  <script src="../chrome.js?v=zoe63" defer></script>
-  <script src="../split-system.js?v=zoe63" defer></script>
-  <script src="../ablation-v3/portal_data.js?v=zoe63" defer></script>
-  <script src="../ablation-v3/portal.js?v=zoe63" defer></script>
+  <script src="../chrome.js?v=zoe64" defer></script>
+  <script src="../split-system.js?v=zoe64" defer></script>
+  <script src="./portal_data.js?v=zoe64" defer></script>
+  <script src="./portal.js?v=zoe64" defer></script>
 </body>
 </html>

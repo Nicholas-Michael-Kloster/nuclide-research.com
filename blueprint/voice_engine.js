@@ -41,10 +41,15 @@
   var NAME_TOKEN_1 = codesToWord([107, 108, 111, 115, 116, 101, 114]);
   var NAME_TOKEN_2 = codesToWord([110, 109, 107]);
   var NAME_TOKEN_3 = codesToWord([110, 105, 99, 104, 111, 108, 97, 115]);
+  var EM_DASH_CHAR = codesToWord([8212]);
+  var EM_DASH_ENTITY_NAMED = codesToWord([38, 109, 100, 97, 115, 104, 59]);
+  var EM_DASH_ENTITY_DEC = codesToWord([38, 35, 56, 50, 49, 50, 59]);
+  var EM_DASH_ENTITY_HEX = codesToWord([38, 35, 120, 50, 48, 49, 52, 59]);
 
   var LINT_RULES = [
     {
       category: "imperative_coercion",
+      label: "Imperative Coercion",
       message: "Avoid commanding or coercive directives; use collaborative 'we'/'together' phrasing.",
       patterns: [
         "\\byou must\\b",
@@ -60,6 +65,7 @@
     },
     {
       category: "sentience_overclaim",
+      label: "Sentience Overclaim",
       message: "Avoid sentience, consciousness, or emotional-agency claims; Zoe is non-sentient computational software.",
       patterns: [
         "\\bi am alive\\b",
@@ -76,6 +82,7 @@
     },
     {
       category: "unqualified_clinical_claim",
+      label: "Unqualified Clinical Claim",
       message: "Avoid unqualified clinical, prescribing, cure, or regulatory-clearance claims; Zoe is advisory-only research software.",
       patterns: [
         "\\bcures?\\s+(?:stroke|paralysis|brain injury|neuropathy|disease)\\b",
@@ -89,13 +96,18 @@
     },
     {
       category: "em_dash",
+      label: "Em-Dash Hygiene",
       message: "Avoid U+2014 em dashes; use commas, colons, parentheses, or hyphens instead.",
       patterns: [
-        "\\u2014"
+        EM_DASH_CHAR,
+        EM_DASH_ENTITY_NAMED,
+        EM_DASH_ENTITY_DEC,
+        EM_DASH_ENTITY_HEX
       ]
     },
     {
       category: "forbidden_personal_name",
+      label: "Personal-Name Lock",
       message: "Avoid personal creator names in Zoe / Creative Intelligence surfaces.",
       patterns: [
         "\\b" + NAME_TOKEN_1 + "\\b",
@@ -142,15 +154,16 @@
     return scaled.toFixed(2);
   }
 
-  function domainNoun(domain) {
+  function domainNoun(domain, count) {
     var key = domain === null || domain === undefined ? "gait" : String(domain).trim().toLowerCase();
     if (!key) {
       key = "gait";
     }
+    var isSingular = count === 1;
     if (Object.prototype.hasOwnProperty.call(DOMAIN_NOUNS, key)) {
-      return DOMAIN_NOUNS[key][1];
+      return DOMAIN_NOUNS[key][isSingular ? 0 : 1];
     }
-    return "movements";
+    return isSingular ? "movement" : "movements";
   }
 
   function normalizePhase(phase) {
@@ -184,7 +197,7 @@
   function wrapPetscii40(text, width) {
     var maxWidth = width === undefined || width === null ? 40 : Math.max(1, Math.trunc(Number(width)));
     var raw = text === null || text === undefined ? "" : String(text);
-    var upper = raw.toUpperCase().replace(/\u2014/g, "-");
+    var upper = raw.toUpperCase().split(EM_DASH_CHAR).join("-");
 
     var chars = [];
     for (var i = 0; i < upper.length; i++) {
@@ -263,6 +276,7 @@
     var prevA70 = prevVal !== null ? clamp01(prevVal) : null;
 
     var noun = domainNoun(summary.domain);
+    var countNoun = domainNoun(summary.domain, n);
     var phaseNorm = normalizePhase(summary.phase);
     var missing = normalizeChannels(summary.missing_channels);
 
@@ -278,7 +292,7 @@
         "I observed 0 calibrated " + noun + " in this session, so no quality tier percentages are available yet.";
     } else {
       describe =
-        "I observed " + n + " calibrated " + noun + " today: " + pct50 + "% met the Acceptable baseline, " +
+        "I observed " + n + " calibrated " + countNoun + " today: " + pct50 + "% met the Acceptable baseline, " +
         pct70 + "% landed in the Good zone, and " + pct85 +
         "% reached High Mastery, with " + phaseNorm + "-phase Mastery Index = " + kStr + ".";
     }
@@ -391,7 +405,7 @@
       iosSummary = "I observed 0 " + noun + " so far. Let's check sensor connections together when ready.";
     } else {
       iosSummary =
-        "I observed " + pct70 + "% Good " + noun + " (" + pct85 + "% High Mastery) across " + n + " " + noun +
+        "I observed " + pct70 + "% Good " + noun + " (" + pct85 + "% High Mastery) across " + n + " " + countNoun +
         ". Advisory summary only; let's review how that felt.";
       if (missing.length > 0) {
         iosSummary += " Note: " + missing.join(", ") + " data missing.";
@@ -438,9 +452,11 @@
     var source = text === null || text === undefined ? "" : String(text);
     var seen = Object.create(null);
     var violations = [];
+    var countsByCategory = Object.create(null);
 
     for (var r = 0; r < LINT_RULES.length; r++) {
       var rule = LINT_RULES[r];
+      countsByCategory[rule.category] = 0;
       for (var p = 0; p < rule.patterns.length; p++) {
         var rx = new RegExp(rule.patterns[p], "gi");
         var m;
@@ -450,8 +466,10 @@
           var key = rule.category + ":" + start + ":" + end;
           if (!seen[key]) {
             seen[key] = true;
+            countsByCategory[rule.category] += 1;
             violations.push({
               category: rule.category,
+              label: rule.label || rule.category,
               match: m[0],
               message: rule.message,
               span: [start, end]
@@ -480,9 +498,27 @@
       return 0;
     });
 
+    var categories = [];
+    for (var c = 0; c < LINT_RULES.length; c++) {
+      var catRule = LINT_RULES[c];
+      var hitCount = countsByCategory[catRule.category] || 0;
+      categories.push({
+        category: catRule.category,
+        label: catRule.label || catRule.category,
+        ok: hitCount === 0,
+        count: hitCount
+      });
+    }
+
+    var trimmed = source.trim();
+    var wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
+
     return {
       ok: violations.length === 0,
-      violations: violations
+      violations: violations,
+      categories: categories,
+      word_count: wordCount,
+      char_count: source.length
     };
   }
 

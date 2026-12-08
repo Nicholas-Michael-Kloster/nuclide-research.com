@@ -13,9 +13,9 @@
   /* __FALLBACK_DATA_START__ */
   var FALLBACK_DATA = {
     "contract": "nuclide-unified-architecture/v1",
-    "title": "NuClide Research & Zoe Unified Architecture Hub",
-    "subtitle": "Three Public Front Doors, 21-Route Consolidation Explorer, Qualitative Embodiment Studio, Option A IP-Locked Systems Index, and Dual-Host Static Ecosystem",
-    "updated_at": "2026-12-06T23:38:00Z",
+    "title": "Nuclide Research & Zoe Unified Architecture Hub",
+    "subtitle": "Three Public Front Doors, 32-Page Route Inventory, Five-Embodiment Simulator, Hardware Specification Index, 9-Sister Honeycomb Router, and Static Delivery Map",
+    "updated_at": "2026-12-07T19:20:00Z",
     "constitutional": {
       "advisory_only": true,
       "clinical_action_authorized": false,
@@ -28,7 +28,7 @@
     },
     "council": [
       {
-        "role": "Coordinator",
+        "role": "Central Hub",
         "sister": "Zoe",
         "coords": "(0, 0)",
         "mandate": "Non-clinical constitutional governance & unified 3-door ecosystem synthesis"
@@ -49,7 +49,7 @@
         "role": "Verifier",
         "sister": "Sage",
         "coords": "(-1, 1)",
-        "mandate": "21-route inventory reconciliation, offline parity & multi-viewport audit gates"
+        "mandate": "32-route inventory reconciliation, offline file:// parity & multi-viewport audit gates"
       }
     ],
     "front_doors": [
@@ -57,8 +57,8 @@
         "id": "door-security-lab",
         "kicker": "Front Door 01 · Security & Verification",
         "title": "AI Infrastructure Security Lab",
-        "brand": "NuClide Research · nuclide-research.com",
-        "summary": "Five top-level security pillars (Findings, Research, Disclosures, Tools, Map & Lab) unifying the DEADBUG tool-bus boundary protocol, Kevlar defense hardening, ABLATION 37+ ISA verification, CEROTTO, SafeConvert, Fieldglass Observatory, NuClide Atlas, and the 6D Behavioral Color Framework.",
+        "brand": "Nuclide Research · nuclide-research.com",
+        "summary": "Five top-level security pillars (Findings, Research, Disclosures, Tools, Map & Lab) unifying the DEADBUG tool-bus boundary protocol, Kevlar defense hardening, ABLATION 37+ ISA verification, CEROTTO, SafeConvert, Fieldglass Observatory, Nuclide Atlas, and the 6D Behavioral Color Framework.",
         "highlights": [
           "Five canonical navigation pillars with zero orphaned routes",
           "DEADBUG agent tool-bus security & Kevlar fail-closed proxy",
@@ -70,7 +70,7 @@
       {
         "id": "door-zoe-suite",
         "kicker": "Front Door 02 · Creative Intelligence",
-        "title": "Creative Intelligence / Zoe Commercial Suite",
+        "title": "Creative Intelligence / Zoe Research Suite",
         "brand": "Zoe Swellmark · Five Unified Embodiments",
         "summary": "One deterministic research partner across five hardware and software scales: Zoe Box (AM-1 / GAM-1), Zoe Studio, Zoe Kernel, Zoe 64, and Zoe AZA. Combines Allan Variance IMU sensor-drift honesty with qualitative early-safety and late-mastery recovery lenses.",
         "highlights": [
@@ -85,14 +85,14 @@
         "id": "door-assistive-hardware",
         "kicker": "Front Door 03 · Anatomical Index 00-09",
         "title": "Assistive & Open-Hardware Systems",
-        "brand": "Option A IP-Locked Architecture Index",
-        "summary": "Precision assistive hardware and ergonomic instrumentation spanning MZ-01 through MZ-09 and UCC-01. Published strictly under Option A IP Lock: technical specifications, safety bounds, and commercial integration kits without raw CAD, binary, or formula exports.",
+        "brand": "Read-Only Browser Hardware Index",
+        "summary": "Assistive hardware and ergonomic specifications spanning MZ-01 through MZ-09 and UCC-01. Each entry runs as a Read-Only Browser Preview showing dimensions, safety bounds, and open workbench profiles without raw CAD, binary, or formula files.",
         "highlights": [
           "Anatomical Index MZ-01, MZ-03, MZ-04, MZ-A4, UCC-01, MZ-09",
-          "Option A IP Lock: zero raw CAD, mesh, or APK downloads",
-          "Paid commercial licensing from $1,999 to $45,000/yr"
+          "Read-Only Browser Preview: zero raw CAD, mesh, or APK downloads",
+          "Open editions & partner integration manifests via /buy/"
         ],
-        "cta_label": "Configure Commercial Licensing",
+        "cta_label": "Open Editions & Checksums",
         "cta_href": "../buy/index.html?track=autonomy"
       }
     ],
@@ -125,7 +125,7 @@
         "consolidated_target": "values/index.html",
         "public_route": "values/index.html",
         "status": "Active Pillar",
-        "notes": "No-Deception covenant, Epistemic Firewall, and 10 Articles."
+        "notes": "No-Deception pledge, Epistemic Firewall, and 10 Constitutional Articles."
       },
       {
         "id": "R04",
@@ -170,12 +170,12 @@
       {
         "id": "R08",
         "legacy_route": "/licensing/",
-        "title": "Commercial Licensing & Pricing",
+        "title": "Direct Research & Engineering Contact",
         "group": "Footer",
         "consolidated_target": "buy/index.html?track=autonomy",
         "public_route": "buy/index.html",
         "status": "Footer Consolidated",
-        "notes": "Paid annual commercial licensing ($1,999 to $45,000/yr)."
+        "notes": "Open editions, environment manifests, and hardware specs."
       },
       {
         "id": "R09",
@@ -225,7 +225,7 @@
         "consolidated_target": "slides/index.html",
         "public_route": "slides/index.html",
         "status": "Merged to Research",
-        "notes": "Reconciled into the 9-deck Research Slides Digest."
+        "notes": "Reconciled into 9 Slide Decks Across 8 Research Areas."
       },
       {
         "id": "R14",
@@ -285,7 +285,7 @@
         "consolidated_target": "poetic-resonance/index.html",
         "public_route": "poetic-resonance/index.html",
         "status": "Merged to Resonance",
-        "notes": "Reconciled into the Poetic Resonance & Creative Director studio."
+        "notes": "Reconciled into the Line Cadence & Meter & Creative Director studio."
       },
       {
         "id": "R20",
@@ -305,7 +305,7 @@
         "consolidated_target": "search-index.json",
         "public_route": "search-index.json",
         "status": "System Manifest",
-        "notes": "21-page offline directory, sitemap.xml, and SHA-384 Merkle tree."
+        "notes": "32-route offline directory, 32-route sitemap.xml, and SHA-384 Merkle tree."
       }
     ],
     "embodiments": [
@@ -435,8 +435,8 @@
         "code": "MZ-01",
         "name": "Spinal Titanium Corset",
         "domain": "Anatomical Index 01 · Thoracic & Lumbar Support",
-        "spec_summary": "Option A IP-Locked structural lattice architecture, load-distribution bounds, and clinical fit checkpoints.",
-        "license_tier": "$18,500 / yr Bench SDK",
+        "spec_summary": "Read-Only Browser Preview of structural lattice dimensions, load-distribution bounds, and clinical fit checkpoints.",
+        "license_tier": "6-RUNTIME 0-ULP SDK · Open Edition",
         "buy_href": "../buy/index.html?track=autonomy"
       },
       {
@@ -444,7 +444,7 @@
         "name": "Kinetic Calibration Cuff",
         "domain": "Anatomical Index 03 · Forearm & Wrist Telemetry",
         "spec_summary": "Dual-IMU strap geometry with Allan Variance bias floor calibration and quick-release ergonomic latch.",
-        "license_tier": "$18,500 / yr Bench SDK",
+        "license_tier": "6-RUNTIME 0-ULP SDK · Open Edition",
         "buy_href": "../buy/index.html?track=autonomy"
       },
       {
@@ -452,7 +452,7 @@
         "name": "Phalanx Stabilizer Rings",
         "domain": "Anatomical Index 04 · Fine Grip & Finger Alignment",
         "spec_summary": "Low-profile articulated ring kinematics engineered for tremor damping and neutral joint tracking.",
-        "license_tier": "$7,500 / yr Lab License",
+        "license_tier": "TOMOGRAPHY BENCH · Open Edition",
         "buy_href": "../buy/index.html?track=autonomy"
       },
       {
@@ -460,7 +460,7 @@
         "name": "D'Manus-5 Hand",
         "domain": "Anatomical Index A4 · Five-Digit Tendon Assembly",
         "spec_summary": "Compliant five-finger assistive actuator reference spec with non-backdrivable safety stops and force telemetry.",
-        "license_tier": "$45,000 / yr Site Kit",
+        "license_tier": "VESSEL & HARDWARE KIT · Open Edition",
         "buy_href": "../buy/index.html?track=autonomy"
       },
       {
@@ -468,7 +468,7 @@
         "name": "Universal Core Capsule & Assistive Jewelry",
         "domain": "Anatomical Index 00 · Wearable Sensor Enclosure",
         "spec_summary": "Sub-18g sealed IMU/BLE capsule housed inside discreet everyday wearable forms for longitudinal observation.",
-        "license_tier": "$18,500 / yr Bench SDK",
+        "license_tier": "6-RUNTIME 0-ULP SDK · Open Edition",
         "buy_href": "../buy/index.html?track=autonomy"
       },
       {
@@ -476,7 +476,7 @@
         "name": "Prosthetic Eye Collection",
         "domain": "Anatomical Index 09 · Orbital & Gaze Aesthetics",
         "spec_summary": "Biocompatible scleral form specifications and ambient gaze-alignment calibration protocol.",
-        "license_tier": "$45,000 / yr Site Kit",
+        "license_tier": "VESSEL & HARDWARE KIT · Open Edition",
         "buy_href": "../buy/index.html?track=autonomy"
       }
     ],
@@ -499,7 +499,7 @@
         "id": "SEC-03",
         "system": "Behavioral Tomography & 6D Color Framework",
         "scope": "Non-Invasive Black-Box Evaluation",
-        "detail": "Multi-world behavioral slicing paired with the 6D Behavioral Color Framework and NuClide Atlas signature profiles.",
+        "detail": "Multi-world behavioral slicing paired with the 6D Behavioral Color Framework and Nuclide Atlas signature profiles.",
         "buy_href": "../buy/index.html?track=autonomy"
       },
       {
@@ -522,24 +522,24 @@
         "layer": "Layer 1 · Static Edge Hosting",
         "role": "Primary Public Canonical Origin (nuclide-research.com)",
         "controls": "Strict CSP 'self', HSTS preload, X-Content-Type-Options nosniff, SHA-384 Merkle manifest, zero external CDNs.",
-        "routes": "All 21 public static routes & JSON manifests"
+        "routes": "All 32 HTML routes & JSON manifests"
       },
       {
         "layer": "Layer 2 · Collaborative Workspace Full-Page Embeds",
         "role": "Sandboxed Single-File Interactive Portals",
-        "controls": "21 deterministic self-contained HTML embeds with inline fallback parity, cross-window top-navigation links, and zero remote fetches.",
-        "routes": "21 embeds (8 top-level + 13 Autonomy Lab showcases)"
+        "controls": "32 deterministic static HTML routes and self-contained workspace embeds with inline fallback parity, cross-window top-navigation links, and zero remote fetches.",
+        "routes": "32 HTML routes (overview, labs, papers, portfolio, word uniqueness, poems & showcases)"
       },
       {
-        "layer": "Layer 3 · Option A IP-Locked Commercial Licensing",
-        "role": "Protected Hardware & SDK Distribution",
-        "controls": "Zero raw CAD/STL/APK/formula downloads; deterministic client-side order packets ($1,999 to $45,000/yr).",
+        "layer": "Layer 3 · Open Editions & Checksums",
+        "role": "Open Editions, Setup Commands & SHA-384 Checksums",
+        "controls": "Client-side environment manifests, SHA-384 Merkle checksums, and read-only browser previews with zero raw CAD, STL, APK, or formula files.",
         "routes": "buy/index.html?track=autonomy"
       },
       {
         "layer": "Layer 4 · DNS, Verification & Constitutional Guardrails",
         "role": "Domain Provenance & Epistemic Firewall",
-        "controls": "Canonical DNS records, robots.txt, 21-route sitemap.xml, and 7 visible constitutional invariants on every page.",
+        "controls": "Canonical DNS records, robots.txt, 32-route sitemap.xml, and 7 visible constitutional invariants on every page.",
         "routes": "sitemap.xml + integrity.json + SHA256SUMS.site"
       }
     ],
@@ -547,17 +547,17 @@
       {
         "id": "chk-csp",
         "title": "Strict 'self' Content Security Policy Verified",
-        "detail": "Confirm zero external CDNs, zero inline <style> blocks, zero style= attributes, and zero on*= handlers across all 21 HTML routes."
+        "detail": "Confirm zero external CDNs, zero inline <style> blocks, zero style= attributes, and zero on*= handlers across all 32 HTML routes."
       },
       {
         "id": "chk-ip-lock",
-        "title": "Option A IP Lock & Paid-Only Licensing Confirmed",
-        "detail": "Verify zero raw CAD/STL/APK/formula exports and all commercial links route cleanly to /buy/ ($1,999 to $45,000/yr)."
+        "title": "Read-Only Browser Preview & Open Editions Manifest Confirmed",
+        "detail": "Verify zero raw CAD/STL/APK/formula exports and confirm all edition and partner links route cleanly to /buy/."
       },
       {
         "id": "chk-routes",
-        "title": "21-Route Inventory Reconciled to 21 Live Pages",
-        "detail": "Confirm zero orphaned legacy paths, synchronized search-index.json (21 routes), and complete sitemap.xml coverage."
+        "title": "32-Route Inventory Reconciled Across 32 HTML Routes",
+        "detail": "Confirm zero orphaned legacy paths, synchronized search-index.json (32 HTML routes), and complete 32-route sitemap.xml coverage."
       },
       {
         "id": "chk-offline",
@@ -680,7 +680,7 @@
         ],
         "ring": 2,
         "role": "SM124 1-Bit Formal Verifier, SHA-384 Receipts & Firewall",
-        "mandate": "Enforces strict 'self' CSP boundaries, Option A & Secret-Sauce IP locks, SHA-384 Merkle receipts, and fail-closed safety gates.",
+        "mandate": "Enforces strict 'self' CSP boundaries, Read-Only Browser Previews, solver output boundaries, SHA-384 Merkle receipts, and fail-closed safety gates across every release.",
         "triad_hz": [
           440.0,
           523.25,
@@ -756,7 +756,7 @@
         ],
         "ring": 2,
         "role": "Botanical Neuro-Oncology Screens & Negative Controls",
-        "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, and CellGemma / Fieldglass non-clinical monographs.",
+        "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, bio-bert sequence homologs, and CellGemma / Fieldglass non-clinical workflows.",
         "triad_hz": [
           392.0,
           523.25,
@@ -782,7 +782,7 @@
           987.77
         ],
         "route": "poetic-resonance/index.html",
-        "route_label": "Open Poetic Resonance Lab"
+        "route_label": "Open Line Cadence & Meter Analyzer"
       }
     ],
     "council_presets": [
@@ -792,7 +792,7 @@
         "lead": "sage",
         "support": "gemma",
         "verifier": "mono",
-        "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 21 static routes."
+        "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 32 static routes."
       },
       {
         "id": "dual-model-consensus-bridge",
@@ -966,6 +966,33 @@
         "executed": false,
         "external_actions": 0
       }
+    },
+    "site_update_2026_12_07": {
+      "date": "2026-12-07",
+      "active_html_routes": 32,
+      "repositories_and_tools_route": "labs/index.html#complete-arsenal",
+      "repositories_and_tools_count": 1008,
+      "repositories_and_tools_page_size": 36,
+      "public_github_repositories": 30,
+      "word_uniqueness_route": "word-uniqueness/index.html",
+      "collected_poems_route": "collected-poems/index.html",
+      "collected_poems_books": "Books I-XV",
+      "collected_poems_count": 1017,
+      "collected_poems_words": 93904,
+      "portfolio_route": "portfolio/index.html",
+      "papers_route": "papers/index.html",
+      "papers_count": 12,
+      "atelier_offscreen_canvas_pause": true,
+      "summary": "Records the 2026-12-07 32-route site update: adds all 1,008 repositories and tools on /labs/#complete-arsenal (36 cards per page, including 30 public GitHub repositories), /word-uniqueness/, /collected-poems/ (Books I-XV, 1,017 poems, 93,904 words), /portfolio/, /papers/, and off-screen canvas animation pause across /atelier*.",
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
     }
   };
   /* __FALLBACK_DATA_END__ */
@@ -1132,14 +1159,14 @@
     });
 
     if (countBadge) {
-      countBadge.textContent = filtered.length + " of " + allRoutes.length + " routes";
+      countBadge.textContent = filtered.length + " of " + allRoutes.length + " legacy paths -> 32 HTML routes";
     }
     if (!tbody) return;
     clearNode(tbody);
 
     if (filtered.length === 0) {
       var emptyTr = el("tr");
-      var emptyTd = el("td", "", "No routes match the current filter. Clear search or choose All (21).");
+      var emptyTd = el("td", "", "No legacy routes match the current filter. Clear search or choose All (21).");
       emptyTd.setAttribute("colspan", "6");
       emptyTr.appendChild(emptyTd);
       tbody.appendChild(emptyTr);
@@ -1148,16 +1175,33 @@
 
     filtered.forEach(function (row) {
       var tr = el("tr");
-      tr.appendChild(el("td", "ua-mono", row.id));
-      tr.appendChild(el("td", "ua-mono", row.legacy_route));
-      tr.appendChild(el("td", "", row.title));
-      tr.appendChild(el("td", "", row.group));
+      var tdId = el("td", "ua-mono", row.id);
+      tdId.setAttribute("data-label", "ID");
+      tr.appendChild(tdId);
+
+      var tdLegacy = el("td", "ua-mono", row.legacy_route);
+      tdLegacy.setAttribute("data-label", "Legacy Path");
+      tr.appendChild(tdLegacy);
+
+      var tdTitle = el("td", "", row.title);
+      tdTitle.setAttribute("data-label", "Surface Title");
+      tr.appendChild(tdTitle);
+
+      var tdGroup = el("td", "", row.group);
+      tdGroup.setAttribute("data-label", "Group");
+      tr.appendChild(tdGroup);
+
       var targetTd = el("td");
+      targetTd.setAttribute("data-label", "Live Target");
       var targetLink = el("a", "ua-table-link", row.consolidated_target);
       targetLink.href = "../" + row.consolidated_target;
       targetTd.appendChild(targetLink);
       tr.appendChild(targetTd);
-      tr.appendChild(el("td", "", row.status + " - " + row.notes));
+
+      var tdNotes = el("td", "", row.status + " - " + row.notes);
+      tdNotes.setAttribute("data-label", "Consolidation Status");
+      tr.appendChild(tdNotes);
+
       tbody.appendChild(tr);
     });
   }
@@ -1412,14 +1456,27 @@
       clearNode(hwBody);
       (state.data.hardware_systems || []).forEach(function (item) {
         var tr = el("tr");
-        tr.appendChild(el("td", "ua-mono", item.code));
-        tr.appendChild(el("td", "", item.name));
-        tr.appendChild(el("td", "", item.domain));
-        tr.appendChild(el("td", "", item.spec_summary));
+        var tdCode = el("td", "ua-mono", item.code);
+        tdCode.setAttribute("data-label", "Code");
+        tr.appendChild(tdCode);
+
+        var tdName = el("td", "", item.name);
+        tdName.setAttribute("data-label", "System Name");
+        tr.appendChild(tdName);
+
+        var tdDomain = el("td", "", item.domain);
+        tdDomain.setAttribute("data-label", "Anatomical Domain");
+        tr.appendChild(tdDomain);
+
+        var tdScope = el("td", "", item.spec_summary);
+        tdScope.setAttribute("data-label", "Technical Scope");
+        tr.appendChild(tdScope);
+
         var licTd = el("td");
+        licTd.setAttribute("data-label", "Edition Profile");
         var licStack = el("div", "ua-license-cell");
         licStack.appendChild(el("span", "ua-mono", item.license_tier));
-        var licLink = el("a", "ua-license-cta", "Configure Enterprise License \u2192");
+        var licLink = el("a", "ua-license-cta", "Open Editions & Checksums \u2192");
         licLink.href = item.buy_href;
         licStack.appendChild(licLink);
         licTd.appendChild(licStack);
@@ -1436,7 +1493,7 @@
         card.appendChild(el("span", "zs-kicker zs-kicker-teal", sec.id + " · " + sec.scope));
         card.appendChild(el("h3", "", sec.system));
         card.appendChild(el("p", "", sec.detail));
-        var a = el("a", "ua-license-cta", "Configure Enterprise License \u2192");
+        var a = el("a", "ua-license-cta", "Open Editions & Checksums \u2192");
         a.href = sec.buy_href;
         card.appendChild(a);
         secGrid.appendChild(card);
@@ -1450,10 +1507,22 @@
       clearNode(tbody);
       (state.data.dual_host_layers || []).forEach(function (layer) {
         var tr = el("tr");
-        tr.appendChild(el("td", "", layer.layer));
-        tr.appendChild(el("td", "", layer.role));
-        tr.appendChild(el("td", "", layer.controls));
-        tr.appendChild(el("td", "ua-mono", layer.routes));
+        var tdLayer = el("td", "", layer.layer);
+        tdLayer.setAttribute("data-label", "Layer");
+        tr.appendChild(tdLayer);
+
+        var tdRole = el("td", "", layer.role);
+        tdRole.setAttribute("data-label", "Architectural Role");
+        tr.appendChild(tdRole);
+
+        var tdControls = el("td", "", layer.controls);
+        tdControls.setAttribute("data-label", "Security & Integrity");
+        tr.appendChild(tdControls);
+
+        var tdRoutes = el("td", "ua-mono", layer.routes);
+        tdRoutes.setAttribute("data-label", "Scope");
+        tr.appendChild(tdRoutes);
+
         tbody.appendChild(tr);
       });
     }
@@ -1462,11 +1531,14 @@
     if (!svg) return;
     clearNode(svg);
 
+    svg.appendChild(svgEl("ellipse", { cx: 410, cy: 82, rx: 368, ry: 72, class: "ua-svg-topo-ring" }));
+    svg.appendChild(svgEl("ellipse", { cx: 410, cy: 82, rx: 224, ry: 58, class: "ua-svg-topo-ring-warm" }));
+
     var boxes = [
-      { x: 18, y: 24, w: 175, h: 112, title: "Layer 1: Static Edge", sub1: "nuclide-research.com", sub2: "CSP 'self' + HSTS", accent: true },
-      { x: 222, y: 24, w: 175, h: 112, title: "Layer 2: Workspace Embeds", sub1: "28 Routes & Embeds", sub2: "Offline Fallback Parity", accent: false },
-      { x: 426, y: 24, w: 175, h: 112, title: "Layer 3: Option A IP Lock", sub1: "Commercial /buy/ Track", sub2: "$1,999 to $45,000/yr", accent: false },
-      { x: 630, y: 24, w: 172, h: 112, title: "Layer 4: DNS & Merkle", sub1: "SHA-384 integrity.json", sub2: "7 Invariants + Sitemap", accent: true }
+      { x: 18, y: 26, w: 175, h: 112, title: "Layer 1: Static Edge", sub1: "nuclide-research.com", sub2: "CSP 'self' + HSTS", accent: true },
+      { x: 222, y: 26, w: 175, h: 112, title: "Layer 2: Workspace Embeds", sub1: "30 HTML Routes", sub2: "Offline Fallback Parity", accent: false },
+      { x: 426, y: 26, w: 175, h: 112, title: "Layer 3: Read-Only Browser Scope", sub1: "Open Editions /buy/", sub2: "Zero Raw CAD/Formula", accent: false },
+      { x: 630, y: 26, w: 172, h: 112, title: "Layer 4: DNS & Merkle", sub1: "SHA-384 integrity.json", sub2: "30-Route Sitemap", accent: true }
     ];
     for (var i = 0; i < boxes.length; i += 1) {
       var b = boxes[i];
@@ -1478,9 +1550,15 @@
       svg.appendChild(svgEl("text", { x: b.x + 12, y: b.y + 60, class: "ua-svg-tick" }, b.sub1));
       svg.appendChild(svgEl("text", { x: b.x + 12, y: b.y + 84, class: "ua-svg-tick" }, b.sub2));
       if (i < boxes.length - 1) {
+        var midY = b.y + b.h / 2;
+        var nextX = boxes[i + 1].x;
         svg.appendChild(svgEl("line", {
-          x1: b.x + b.w, y1: b.y + b.h / 2, x2: boxes[i + 1].x, y2: boxes[i + 1].y + boxes[i + 1].h / 2,
+          x1: b.x + b.w, y1: midY, x2: nextX - 6, y2: midY,
           class: "ua-svg-wire"
+        }));
+        svg.appendChild(svgEl("polygon", {
+          points: nextX + "," + midY + " " + (nextX - 8) + "," + (midY - 4.5) + " " + (nextX - 8) + "," + (midY + 4.5),
+          class: "ua-svg-arrow"
         }));
       }
     }
@@ -1562,9 +1640,9 @@
   ];
 
   function axialToPixel(q, r) {
-    var spacing = 58;
-    var cx0 = 300;
-    var cy0 = 190;
+    var spacing = 61;
+    var cx0 = 270;
+    var cy0 = 180;
     return {
       x: cx0 + spacing * 1.56 * q,
       y: cy0 + spacing * 1.78 * (r + q * 0.5)
@@ -1738,7 +1816,13 @@
     if (svg) {
       clearNode(svg);
       svg.appendChild(svgEl("rect", {
-        x: 0, y: 0, width: 600, height: 380, rx: 12, class: "ua-hex-bg"
+        x: 0, y: 0, width: 540, height: 360, rx: 12, class: "ua-hex-bg"
+      }));
+      svg.appendChild(svgEl("ellipse", {
+        cx: 270, cy: 180, rx: 112, ry: 108, class: "ua-svg-topo-ring"
+      }));
+      svg.appendChild(svgEl("ellipse", {
+        cx: 270, cy: 180, rx: 218, ry: 156, class: "ua-svg-topo-ring-warm"
       }));
 
       var drawnEdges = Object.create(null);
@@ -1823,7 +1907,7 @@
         });
 
         g.appendChild(svgEl("polygon", {
-          points: hexPolygonPoints(pos.x, pos.y, 52),
+          points: hexPolygonPoints(pos.x, pos.y, 55),
           "class": polyClasses.join(" ")
         }));
 
@@ -1855,11 +1939,27 @@
         };
         g.addEventListener("click", activateSister);
         g.addEventListener("keydown", function (ev) {
-          if (ev && (ev.key === "Enter" || ev.key === " ")) {
+          if (ev && (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar")) {
             if (typeof ev.preventDefault === "function") {
               ev.preventDefault();
             }
             activateSister();
+          } else if (ev && (ev.key === "ArrowRight" || ev.key === "ArrowDown" || ev.key === "ArrowLeft" || ev.key === "ArrowUp")) {
+            if (typeof ev.preventDefault === "function") {
+              ev.preventDefault();
+            }
+            var curIdx = sisters.indexOf(sisNode);
+            var delta = (ev.key === "ArrowRight" || ev.key === "ArrowDown") ? 1 : -1;
+            var nextIdx = (curIdx + delta + sisters.length) % sisters.length;
+            var nextSis = sisters[nextIdx];
+            if (nextSis) {
+              state.selectedSisterId = nextSis.id;
+              renderHoneycombCouncil();
+              var nextBtn = svg.querySelector('[data-sister-id="' + nextSis.id + '"]');
+              if (nextBtn && typeof nextBtn.focus === "function") {
+                nextBtn.focus();
+              }
+            }
           }
         });
 
@@ -2026,11 +2126,29 @@
         var on = idx === activeIdx;
         var btn = el("button", "ua-btn" + (on ? " is-active" : ""), surf.label);
         btn.type = "button";
+        btn.id = "uaBridgeTab-" + idx;
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.setAttribute("aria-controls", "uaBridgeInterfacePanel");
+        btn.setAttribute("tabindex", on ? "0" : "-1");
         btn.addEventListener("click", function () {
           state.bridgeInterfaceIdx = idx;
           renderConsensusBridge();
+        });
+        btn.addEventListener("keydown", function (ev) {
+          if (ev && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) {
+            if (typeof ev.preventDefault === "function") {
+              ev.preventDefault();
+            }
+            var step = ev.key === "ArrowRight" ? 1 : -1;
+            var nextTabIdx = (idx + step + surfaces.length) % surfaces.length;
+            state.bridgeInterfaceIdx = nextTabIdx;
+            renderConsensusBridge();
+            var nextTab = document.getElementById("uaBridgeTab-" + nextTabIdx);
+            if (nextTab && typeof nextTab.focus === "function") {
+              nextTab.focus();
+            }
+          }
         });
         interfaceTabs.appendChild(btn);
       });
@@ -2038,6 +2156,7 @@
 
     if (interfacePanel) {
       clearNode(interfacePanel);
+      interfacePanel.setAttribute("aria-labelledby", "uaBridgeTab-" + activeIdx);
       var activeSurf = surfaces[activeIdx];
       interfacePanel.appendChild(el("h4", "", activeSurf.heading));
       interfacePanel.appendChild(el("p", "", activeSurf.detail));
@@ -2099,7 +2218,7 @@
       var rowCsp = el("div", "ua-readiness-row");
       rowCsp.appendChild(el("h4", "", "Strict 'self' vs. Embeddable CSP Split"));
       rowCsp.appendChild(el("p", "",
-        "Commercial and constitutional routes (" +
+        "Isolated routes (" +
         (readiness.strict_self_isolated_routes || ["/buy/**", "/values/**"]).join(", ") +
         ") stay locked to frame-ancestors 'self', while showcase portals inherit strict 'self' script/connect isolation."
       ));

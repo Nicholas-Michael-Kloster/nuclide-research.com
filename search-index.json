@@ -1,16 +1,16 @@
 {
-  "contract": "nuclide.search_index.v15",
-  "generated_at": "2026-12-07T10:35:00Z",
-  "html_page_count": 28,
-  "entry_count": 51,
+  "contract": "nuclide.search_index.v16",
+  "generated_at": "2026-12-07T19:20:00Z",
+  "html_page_count": 32,
+  "entry_count": 62,
   "entries": [
     {
       "wing": "left",
       "title": "Overview: Software and Hardware That Prove What They Know",
-      "sub": "Quiet Sovereign enterprise front door with 3-tab interactive verification stage (Ablation 37+ ISA, Zoe Answer/Ask/Abstain, 0-ULP Silicon), three flagship product doors, Zero-Trust governance, and executive licensing.",
+      "sub": "Nuclide Research front door with 3-tab interactive verification stage (Ablation 37+ ISA, Zoe Answer/Ask/Abstain, 0-ULP Silicon), three flagship product doors, Zero-Trust governance, open editions, and founder spotlight.",
       "badge": "OVERVIEW",
       "href": "index.html",
-      "keywords": "home overview nuclide research zoe ablation gem autonomy binary proof offline 28 routes",
+      "keywords": "home overview nuclide research zoe ablation gem autonomy binary proof offline 32 routes github 1008 repositories tools",
       "section": "Home"
     },
     {
@@ -24,11 +24,11 @@
     },
     {
       "wing": "right",
-      "title": "30-Second Offline Executive Procurement Brief Builder",
-      "sub": "Client-side plain-text and JSON executive procurement brief generator across Combined Bundle (15% credit), Ablation, Zoe, and Autonomy tracks with zero external form calls.",
-      "badge": "EXECUTIVE BRIEF",
+      "title": "30-Second Offline Architecture Brief Builder",
+      "sub": "Client-side plain-text and JSON architecture brief generator across Combined Platform, Ablation, Zoe, and Autonomy tracks with zero external form calls.",
+      "badge": "ARCHITECTURE BRIEF",
       "href": "index.html#homeBriefForm",
-      "keywords": "executive brief procurement form offline json bundle credit licensing quote",
+      "keywords": "architecture brief form offline json editions environment manifest",
       "section": "Home"
     },
     {
@@ -51,7 +51,7 @@
     },
     {
       "wing": "left",
-      "title": "Who is Zoe: Conversation Room (Show, Don't Tell)",
+      "title": "Who is Zoe: Conversation Room (Example Sessions)",
       "sub": "100% offline deterministic Creative Intelligence multi-turn research partner showcase across hypothesis critique, math decomposition, cross-domain synthesis, honest refusal, and architecture.",
       "badge": "ZOE \u00b7 CREATIVE INTELLIGENCE",
       "href": "zoe/index.html",
@@ -61,10 +61,10 @@
     {
       "wing": "left",
       "title": "Zoe Swellmark: Bandpass Optimization, Resonance & Creative Director",
-      "sub": "99/99 verified tests (52/52 global + 47/47 core), 1.510e-14 quadrature precision, 0/277 variational KKT failures, 0/30 SLSQP overrides, Zipfian Pareto win (0.0% tail leak, E[Q]=1.4470, bandpass window 0.8920), proprietary poetic resonance scoring, 10 Design Laws, 4-Part Critique Template, 3-Mode Density Dial, Honeycomb Council (Zoe (0,0), Sage (-1,1), Mono (2,-1)), and reference commit 7b7ba8711946af2c642e451a04ed5ede285d6b15.",
+      "sub": "99/99 verified tests (52/52 global + 47/47 core), 1.510e-14 quadrature precision, 0/277 variational KKT failures, 0/30 SLSQP overrides, Zipfian Pareto win (0.0% tail leak, E[Q]=1.4470, bandpass window 0.8920), line cadence and word uniqueness scoring, 10 Design Laws, 4-Part Critique Template, 3-Mode Density Dial, Honeycomb Council (Zoe (0,0), Sage (-1,1), Mono (2,-1)), and reference commit 7b7ba8711946af2c642e451a04ed5ede285d6b15.",
       "badge": "SWELLMARK \u00b7 99/99",
       "href": "zoe/index.html#zoeDirectorReview",
-      "keywords": "zoe swellmark bandpass optimization kkt slsqp zipfian pareto poetic resonance creative director 10 design laws critique density dial honeycomb council",
+      "keywords": "zoe swellmark bandpass optimization kkt slsqp zipfian pareto Line Cadence & Meter creative director 10 design laws critique density dial honeycomb council",
       "section": "Zoe"
     },
     {
@@ -78,11 +78,11 @@
     },
     {
       "wing": "left",
-      "title": "Research Slides Digest: Nine Verified Decks",
-      "sub": "Interactive zero-CDN fine-press slide viewer across eight scientific and computing domains with progressive reveal, SVG diagrams, and NDA technical deck requests.",
+      "title": "Research Slides: Nine Decks Across Eight Research Areas",
+      "sub": "Nine interactive 16:9 slide decks and 60 slides across eight research areas with progressive reveal, SVG diagrams, speaker notes, and paired technical papers.",
       "badge": "9 DECKS \u00b7 60 SLIDES",
       "href": "slides/index.html",
-      "keywords": "slides digest nda research domains algorithms calibration systems formal verification biology geometry optics design",
+      "keywords": "slides decks research areas algorithms calibration systems formal verification biology geometry optics design",
       "section": "Slides"
     },
     {
@@ -96,11 +96,11 @@
     },
     {
       "wing": "left",
-      "title": "Full Technical Research Decks Available Under NDA",
-      "sub": "Request full 16:9 widescreen technical research decks with grounded metrics, speaker notes, provenance contracts, and constitutional footers under NDA.",
-      "badge": "NDA DECKS",
+      "title": "Nine Technical Slide Decks & Paired Papers",
+      "sub": "Browse summaries for all nine 16:9 slide decks with verified metrics, speaker notes, negative controls, and links to 12 technical papers.",
+      "badge": "9 DECKS",
       "href": "slides/index.html#deckDownloads",
-      "keywords": "nda decks widescreen presentations master overview eight research domains",
+      "keywords": "slide decks widescreen presentations master overview eight research areas",
       "section": "Slides"
     },
     {
@@ -132,11 +132,11 @@
     },
     {
       "wing": "left",
-      "title": "Poetic Resonance & Bandpass Lab",
+      "title": "Line Cadence & Meter Analyzer",
       "sub": "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified browser studio for proprietary bandpass creativity optimization and clean-room prosodic resonance scoring.",
       "badge": "GATE 1 + RUST",
       "href": "poetic-resonance/index.html",
-      "keywords": "poetic resonance bandpass swellmark gate 1 js rust prosody",
+      "keywords": "Line Cadence & Meter bandpass swellmark gate 1 js rust prosody",
       "section": "Autonomy Lab"
     },
     {
@@ -214,10 +214,10 @@
     {
       "wing": "left",
       "title": "Unified Architecture Hub",
-      "sub": "Three public front doors, interactive 28-route consolidation explorer, qualitative five-embodiment studio, Option A IP-locked anatomical hardware index, dual-host static architecture, and launch checklist.",
+      "sub": "Three public front doors, 32-page route inventory, five-embodiment simulator, read-only hardware specification index, static delivery map, and launch checklist.",
       "badge": "ARCHITECTURE \u00b7 5 EMBODIMENTS",
       "href": "unified-architecture/index.html",
-      "keywords": "unified architecture hub front doors 28 routes 21 legacy consolidation embodiments hardware mz-01 aza option a ip lock checklist",
+      "keywords": "unified architecture hub front doors 32 routes 21 legacy consolidation embodiments hardware mz-01 aza read-only browser preview checklist",
       "section": "Autonomy Lab"
     },
     {
@@ -241,10 +241,10 @@
     {
       "wing": "left",
       "title": "Zoe Research Universe & Complete Papers Archive",
-      "sub": "Filterable 24-monograph archive, 8 scientific domains, Answer/Ask/Abstain explorer, 9 Sisters Honeycomb, Option A IP-locked hardware summaries, Fieldglass & 3D Brain overview, and 10-Article Zoe Constitution.",
+      "sub": "Filterable 24-monograph archive, 8 research areas, Answer/Ask/Abstain explorer, 9 Sisters Honeycomb, read-only hardware summaries, Fieldglass & 3D Brain overview, and 10-Article Zoe Constitution.",
       "badge": "RESEARCH UNIVERSE",
       "href": "research-universe/index.html",
-      "keywords": "research universe papers archive 24 monographs 8 domains 9 sisters honeycomb answer ask abstain option a ip lock constitution",
+      "keywords": "research universe papers archive 24 monographs 8 domains 9 sisters honeycomb answer ask abstain read-only browser preview constitution",
       "section": "Autonomy Lab"
     },
     {
@@ -286,7 +286,7 @@
     {
       "wing": "right",
       "title": "Ablation v3.0 + GEM Interactive Portal",
-      "sub": "Plain-English stripped firmware walkthrough, 4-layer noise-ablation funnel, 37+ ISAs (21+6+2+8), 69-module L0-L7 pipeline atlas, 135 curated capabilities, 620 reference docs, black-box ZoeSafetyNet DLP tester, and workstation editions ($2,499 to $39,999/yr).",
+      "sub": "Plain-English stripped firmware walkthrough, 4-layer noise-ablation funnel, 37+ ISAs (21+6+2+8), 69-module L0-L7 pipeline atlas, 135 curated capabilities, 620 reference docs, black-box ZoeSafetyNet DLP tester, and open workstation editions.",
       "badge": "ABLATION V3 + GEM",
       "href": "ablation-v3/index.html",
       "keywords": "ablation v3 gem 37 isa cellgemma min-cut z3 pathsolver versiontracker attr_list_add_impl zoesafetynet dlp sarif sha-384 merkle 69 pipeline modules 620 docs",
@@ -312,30 +312,30 @@
     },
     {
       "wing": "right",
-      "title": "Buy, Download & Pricing Configurator",
-      "sub": "Interactive configurator for Ablation Home ($2,499), Essential ($6,999), Expert ($19,999), Ultimate ($39,999), Teams/Floating, Zoe tiers ($1,999, $4,999, $19,999), and Autonomy Instrumentation & Kits ($7,500, $18,500, $45,000).",
-      "badge": "BUY & PRICING",
+      "title": "Open Editions, Setup Commands & SHA-384 Checksums",
+      "sub": "Interactive open edition selector across Ablation Home, Essential, Expert, and Ultimate, Zoe Atelier, Partner Pro, and Research Lab, and Autonomy Instrumentation & Kits with deterministic environment manifest export.",
+      "badge": "OPEN EDITIONS",
       "href": "buy/index.html",
-      "keywords": "buy pricing ablation home essential expert ultimate zoe atelier partner pro lab teams floating autonomy sdk kit",
-      "section": "Buy & Download"
+      "keywords": "editions setup manifest ablation home essential expert ultimate zoe atelier partner pro lab teams coordinator autonomy sdk kit github",
+      "section": "Editions & Integrity"
     },
     {
       "wing": "right",
-      "title": "Autonomy Instrumentation & Kits Licensing",
-      "sub": "Commercial licensing for Swellmark Autonomy Lab ($7,500/yr), GAM-1 Edge SDK C++/C99/Rust ($18,500/yr per bench seat), and Hardware Partner Site Integration Kit ($45,000/yr).",
+      "title": "Autonomy Instrumentation & Kits Open Profiles",
+      "sub": "Open architectural profiles for Swellmark Autonomy Lab Tomography Bench, GAM-1 Edge SDK C++/C99/Rust 0-ULP Suite, and Hardware & Site Integration Kit.",
       "badge": "AUTONOMY KITS",
       "href": "buy/index.html#buyAutonomyPanel",
-      "keywords": "autonomy licensing swellmark lab gam-1 edge sdk cpp c99 rust hardware partner site kit 7500 18500 45000",
-      "section": "Buy & Download"
+      "keywords": "autonomy editions swellmark lab gam-1 edge sdk cpp c99 rust hardware site integration kit 0-ulp",
+      "section": "Editions & Integrity"
     },
     {
       "wing": "right",
-      "title": "Static Order Packet & Integrity Manifest Checksums",
-      "sub": "Client-side JSON/email procurement handoff with zero hidden payment trackers, plus live SHA-256 and SHA-384 Merkle manifest verification.",
-      "badge": "DOWNLOADS",
+      "title": "Deterministic Environment Manifest & SHA-384 Merkle Checksums",
+      "sub": "Client-side environment manifest JSON export with zero telemetry, cross-platform forall.py setup commands, and live SHA-256 and SHA-384 Merkle checksum verification.",
+      "badge": "CHECKSUMS",
       "href": "buy/index.html#downloads",
-      "keywords": "downloads checksums sha256 sha384 integrity manifest forall.py order packet",
-      "section": "Buy & Download"
+      "keywords": "downloads checksums sha256 sha384 integrity manifest forall.py environment manifest github",
+      "section": "Editions & Integrity"
     },
     {
       "wing": "left",
@@ -358,7 +358,7 @@
     {
       "wing": "left",
       "title": "Zoe's 10 Constitutional Articles",
-      "sub": "Design covenant governing human agency, honesty, reversibility, deployment boundaries, source stewardship, shared credit, and Zoe's place.",
+      "sub": "Operating Rules governing human agency, honesty, reversibility, deployment boundaries, source stewardship, shared credit, and Zoe's place.",
       "badge": "CONSTITUTION",
       "href": "values/index.html#constitutionArticles",
       "keywords": "constitution articles human agency dignity reversibility safety deployment boundaries",
@@ -375,16 +375,25 @@
     },
     {
       "wing": "right",
-      "title": "Engineering Labs Directory: All 20 Verified Workbenches",
-      "sub": "Unified searchable and category-filterable matrix indexing all 20 NuClide engineering studios across Flagship Products (3), Binary & Security (3), Biomechanics & Silicon (7), and Epistemic & Architecture (7).",
+      "title": "20 Interactive Browser Tools (Engineering Labs)",
+      "sub": "Searchable and category-filterable table of all 20 Nuclide browser tools across Flagship Products (3), Binary & Security (3), Biomechanics & Silicon (7), and Epistemic & Architecture (7).",
       "badge": "20 WORKBENCHES",
       "href": "labs/index.html",
       "keywords": "labs directory 20 workbenches engineering studios search filter binary silicon biomechanics monographs",
       "section": "Engineering Labs"
     },
     {
+      "wing": "right",
+      "title": "All 1,008 Repositories and Tools",
+      "sub": "Search and filter all 1,008 Nuclide repositories, browser studios, standalone systems, monorepo components, technical papers, CLI utilities, GEM 3.0 modules, Ablation analyzers, and verification suites offline (36 items per page).",
+      "badge": "1,008 ITEMS",
+      "href": "labs/index.html#complete-arsenal",
+      "keywords": "all 1008 repositories and tools 30 public github repos interactive studios standalone systems monorepo components monographs cli gem 3.0 modules ablation analyzers verification suites",
+      "section": "Engineering Labs"
+    },
+    {
       "wing": "left",
-      "title": "The NuClide Atelier: Point-Cloud Cinema & Five Interactive Exhibitions",
+      "title": "The Nuclide Atelier: Point-Cloud Cinema & Five Interactive Exhibitions",
       "sub": "Dedicated visual mathematics and printmaking gallery featuring a 4,800-particle morphing point-cloud sculpture, WebAudio harmonic pad, curatorial line reveal, and five live 16:10 canvas exhibition portals.",
       "badge": "ATELIER HUB",
       "href": "atelier/index.html",
@@ -461,6 +470,96 @@
       "badge": "PLATES 4039-4100",
       "href": "atelier-woodcuts/index.html#woodcut-vault",
       "keywords": "woodcut vault 15 antique botanical plates 4039 4100 engravings stipple burst gallery",
+      "section": "Creative Atelier"
+    },
+    {
+      "wing": "right",
+      "title": "Nicholas Michael Kloster: Principal Security, Binary Verification & AI Systems Portfolio",
+      "sub": "Engineering portfolio and hiring dossier of Nicholas Michael Kloster: Founder of Nuclide Research, discoverer of 6 assigned CVEs (up to CVSS 9.0 Critical) and CISA ICS Advisory ICSA-25-140-11, U.S. Army Staff Sergeant combat veteran, and creator of Ablation v3.0 + GEM, Zoe, and SafeConvert.",
+      "badge": "PORTFOLIO \u00b7 6 CVES",
+      "href": "portfolio/index.html",
+      "keywords": "nicholas michael kloster portfolio founder principal security researcher binary verification ssg combat veteran github @nicholasplus @zellkernel @nuclideresearch @creative.intel",
+      "section": "Portfolio"
+    },
+    {
+      "wing": "right",
+      "title": "6 Assigned CVEs, CISA ICS Advisory & 4 Vendor Hardening Credits",
+      "sub": "Coordinated vulnerability disclosures including CVE-2026-76420 (CVSS 9.0 Critical, Cisco Secure FMC), CVE-2025-4364 (ICSA-25-140-11, CVSS 8.7 High), CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241, and 4 Cisco ISE hardening credits.",
+      "badge": "CVE LEDGER",
+      "href": "portfolio/index.html#cve-record",
+      "keywords": "cve-2026-76420 cve-2025-4364 icsa-25-140-11 cve-2026-76412 cve-2026-76413 cve-2026-76447 cve-2026-20241 cisco secure fmc cisco ise cisco psirt cisa ics",
+      "section": "Portfolio"
+    },
+    {
+      "wing": "right",
+      "title": "SafeConvert: Zero-Footprint Cover Converter & Instant-Wipe Safety Architecture",
+      "sub": "Offline zero-telemetry personal safety resource and WebCrypto PBKDF2-SHA256 + AES-256-GCM vault disguised behind a precision unit converter with single-keystroke Escape zeroization.",
+      "badge": "SAFECONVERT",
+      "href": "portfolio/index.html#safeconvert-bench",
+      "keywords": "safeconvert personal safety unit converter webcrypto pbkdf2 aes-256-gcm quick reset zeroize humanitarian security",
+      "section": "Portfolio"
+    },
+    {
+      "wing": "right",
+      "title": "No Deception: Public Legal Disclosure & Published Medium Security Studies",
+      "sub": "Proactive upfront disclosure of U.S. Department of Justice public record alongside published Medium security architecture essays (@zellkernel) and verified social channels.",
+      "badge": "PUBLIC RECORD",
+      "href": "portfolio/index.html#public-record",
+      "keywords": "no deception radical candor public legal record justice.gov medium @zellkernel @nicholasplus authorization-first",
+      "section": "Portfolio"
+    },
+    {
+      "wing": "right",
+      "title": "1-Click Recruiter & Hiring Committee CV / JSON Dossier Builder",
+      "sub": "Zero-telemetry client-side generator assembling tailored plain-text CV briefs and structured JSON capability manifests across Vulnerability Research, AI Safety, Systems, and ICS/OT tracks.",
+      "badge": "HIRING DOSSIER",
+      "href": "portfolio/index.html#hiring-packet",
+      "keywords": "hiring dossier packet recruiter cv resume json interview principal staff engineer nicholas michael kloster",
+      "section": "Portfolio"
+    },
+    {
+      "wing": "left",
+      "title": "Research Papers & Technical Monographs (12 Open-Access Papers)",
+      "sub": "Twelve open-access architecture whitepapers and technical monographs (NR-2026-01 to NR-2026-12) by Nicholas Michael Kloster with empirical benchmarks, preserved negative controls, BibTeX citations, and paired live workbenches.",
+      "badge": "12 PAPERS",
+      "href": "papers/index.html",
+      "keywords": "research papers technical monographs 12 open access nicholas michael kloster nr-2026-01 nr-2026-12 bibtex negative controls",
+      "section": "Research Papers"
+    },
+    {
+      "wing": "left",
+      "title": "Interactive 12-Monograph Filter, Archival Reader & BibTeX Citation Desk",
+      "sub": "Search and read full technical papers spanning spectral filtration, anytime U-statistic sequential stopping, bounded binary analysis, stripped PIE symbolic execution, vectorized displacement scanning, BEAM IFF bytecode forensics, lock-free CAS deduplication, trajectory drift circuit breakers, context isolation, verification asymmetry, CNSA 2.0 CBOM, and 0-ULP kernels.",
+      "badge": "MONOGRAPH READER",
+      "href": "papers/index.html#monograph-bench",
+      "keywords": "monograph bench reader bibtex spectral filtration sequential stopping stripped pie symbolic beam iff lock-free cas compliance cascade context isolation verification asymmetry cnsa 2.0 cbom 0-ulp scheimpflug",
+      "section": "Research Papers"
+    },
+    {
+      "wing": "left",
+      "title": "Word Uniqueness Calculator",
+      "sub": "Score any draft from 0 to 100 across vocabulary breadth, surprise balance, progression, line cadence, and A/B draft differences.",
+      "badge": "WORD UNIQUENESS",
+      "href": "word-uniqueness/index.html",
+      "keywords": "word uniqueness calculator lexical variety surprise progression cadence ab draft comparison 93904 words",
+      "section": "Labs"
+    },
+    {
+      "wing": "left",
+      "title": "Word Uniqueness Panel (Line Cadence & Meter)",
+      "sub": "Inline word uniqueness and 60-second unedited draft scorer inside Line Cadence & Meter Analyzer.",
+      "badge": "INLINE SCORER",
+      "href": "poetic-resonance/index.html#wordUniquenessSection",
+      "keywords": "word uniqueness inline panel Line Cadence & Meter 60s timer token cloud",
+      "section": "Labs"
+    },
+    {
+      "wing": "right",
+      "title": "Collected Poems (Books I-XV, 1,017 Poems)",
+      "sub": "Complete 2010-2016 notebook archive (15 books, 1,017 poems, 93,904 words, 9,242 unique word types) with verbatim spacing and lexical stats.",
+      "badge": "1,017 POEMS",
+      "href": "collected-poems/index.html",
+      "keywords": "collected poems books i xv 1017 poems 93904 words 9242 types amaranthine copper wire sarajevo savio bice hamada ziba",
       "section": "Creative Atelier"
     }
   ]

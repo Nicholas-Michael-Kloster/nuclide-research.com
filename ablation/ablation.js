@@ -66,15 +66,13 @@
     "ablation_tiers": [
       {
         "id": "tier-ablation-home",
-        "badge": "INDIVIDUAL · NON-COMMERCIAL",
+        "badge": "WORKSTATION PROFILE",
         "name": "Ablation Home",
-        "tagline": "Private non-commercial workstation license for independent binary verification.",
-        "price": "$2,499 / yr",
-        "price_usd": 2499,
-        "access": "$2,499 / yr",
-        "billing": "Annual named-computer license · Non-commercial individual research",
-        "unit": "per year",
-        "cadence": "Named individual workstation (1 seat locked) · Linux, Windows & macOS GEM Workbench",
+        "tagline": "Single-workstation profile for independent deterministic binary verification.",
+        "price": "Open Edition",
+        "access": "Available Online & on GitHub",
+        "availability": "OPEN & AVAILABLE",
+        "cadence": "Single dedicated workstation node (1 node locked) · Linux, Windows & macOS GEM Workbench",
         "highlight": false,
         "non_commercial": true,
         "seats_locked": 1,
@@ -85,45 +83,41 @@
           "Local offline ZoeSafetyNet with [UNTRUSTED_BINARY_CONTEXT] binary fencing",
           "Live Alt+M AST-validated Custom Module Builder"
         ],
-        "cta_label": "Configure Ablation Home ($2,499)",
-        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Home%20License%20(%242%2C499%2Fyr)",
+        "cta_label": "Configure Ablation Home",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Home%20Open%20Edition",
         "buy_path": "buy/index.html?tier=tier-ablation-home"
       },
       {
         "id": "tier-ablation-essential",
-        "badge": "COMMERCIAL · NAMED SEAT",
+        "badge": "2-PACK LIFTER PROFILE",
         "name": "Ablation Essential",
-        "tagline": "Commercial workstation license with 2 local decompiler & taint packs.",
-        "price": "$6,999 / yr",
-        "price_usd": 6999,
-        "access": "$6,999 / yr",
-        "billing": "Annual named-user commercial license · 2 architecture-family lifter packs",
-        "unit": "per seat / yr",
-        "cadence": "Named commercial workstation · Includes 2 local decompiler & taint packs",
+        "tagline": "Focused multi-node workstation profile with 2 local decompiler & taint packs.",
+        "price": "Open Edition",
+        "access": "Available Online & on GitHub",
+        "availability": "OPEN & AVAILABLE",
+        "cadence": "Multi-node workstation profile · Includes 2 architecture-family decompiler & taint packs",
         "highlight": false,
         "non_commercial": false,
         "details_label": "Included in Ablation Essential",
         "features": [
-          "Commercial 37+ ISA disassemblers plus 2 decompiler packs",
+          "37+ ISA disassemblers plus 2 architecture-family decompiler packs",
           "Shared 300-DPI GEM Visual Workbench across three OSes",
           "BYO endpoint routing behind DLP & SHA-384 receipts",
           "SARIF 2.1.0, YARA generation & WCAG --accessible CLI"
         ],
-        "cta_label": "Configure Essential ($6,999)",
-        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Essential%20License%20(%246%2C999%2Fyr)",
+        "cta_label": "Configure Ablation Essential",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Essential%20Open%20Edition",
         "buy_path": "buy/index.html?tier=tier-ablation-essential"
       },
       {
         "id": "tier-ablation-expert",
-        "badge": "MOST POPULAR · AIR-GAPPED PRO",
+        "badge": "SYMBOLIC Z3 PROFILE",
         "name": "Ablation Expert",
-        "tagline": "Air-gapped commercial workstation with 6 local decompiler, ECU & Z3 taint packs.",
-        "price": "$19,999 / yr",
-        "price_usd": 19999,
-        "access": "$19,999 / yr",
-        "billing": "Annual commercial local workstation · 6 local architecture & ECU packs",
-        "unit": "per seat / yr",
-        "cadence": "100% local air-gapped execution · Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
+        "tagline": "Air-gapped symbolic profile with 6 local decompiler, ECU & Z3 taint packs.",
+        "price": "Open Edition",
+        "access": "Available Online & on GitHub",
+        "availability": "OPEN & AVAILABLE",
+        "cadence": "100% local air-gapped execution · Supports Teams Collaboration & Distributed Lab modules",
         "highlight": true,
         "non_commercial": false,
         "details_label": "Included in Ablation Expert",
@@ -133,32 +127,30 @@
           "Automotive XDF/A2L, CAN DBC & ISO 26262 TCL3",
           "FORGE two-pass AST modules with SHA-256 registry pinning"
         ],
-        "cta_label": "Configure Expert ($19,999)",
-        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Expert%20License%20(%2419%2C999%2Fyr)",
+        "cta_label": "Configure Ablation Expert",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Expert%20Open%20Edition",
         "buy_path": "buy/index.html?tier=tier-ablation-expert"
       },
       {
         "id": "tier-ablation-ultimate",
-        "badge": "ALL 37+ ISAS & FLEET CI/CD",
+        "badge": "FULL 37+ ISA SUITE",
         "name": "Ablation Ultimate",
-        "tagline": "All 37+ local ISA lifters unlocked plus unrestricted Headless SARIF CI/CD automation.",
-        "price": "$39,999 / yr",
-        "price_usd": 39999,
-        "access": "$39,999 / yr",
-        "billing": "Annual unrestricted commercial license · Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
-        "unit": "per seat / yr",
-        "cadence": "All 37+ local ISAs unlocked · HeadlessEngine CI/CD · Teams & Floating eligible",
+        "tagline": "All 37+ local ISA lifters plus Headless SARIF CI/CD fleet automation.",
+        "price": "Open Edition",
+        "access": "Available Online & on GitHub",
+        "availability": "OPEN & AVAILABLE",
+        "cadence": "All 37+ local ISAs · HeadlessEngine CI/CD · Teams & Distributed Lab modules",
         "highlight": false,
         "non_commercial": false,
         "details_label": "Included in Ablation Ultimate",
         "features": [
-          "All 37+ local ISA lifters unlocked across architectures",
-          "Unrestricted HeadlessEngine Python API & CI/CD batch CLI",
+          "All 37+ local ISA lifters across CPUs, ECUs, FPGAs & VMs",
+          "HeadlessEngine Python API & CI/CD batch CLI",
           "NIST SP 800-218 SSDF, MIL-HDBK-115C & CycloneDX SBOM",
-          "Teams (+$4,999/yr) & Floating Server (+$9,999/yr) eligible"
+          "Teams Collaboration & Distributed Lab Coordinator modules"
         ],
-        "cta_label": "Configure Ultimate ($39,999)",
-        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Ultimate%20License%20(%2439%2C999%2Fyr)",
+        "cta_label": "Configure Ablation Ultimate",
+        "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Ultimate%20Open%20Edition",
         "buy_path": "buy/index.html?tier=tier-ablation-ultimate"
       }
     ]
@@ -326,6 +318,7 @@
     activeIsaFilter: "all",
     activeBenchSample: BENCH_SAMPLES[0].id,
     activeBenchStage: "taint",
+    activePlateIdx: 0,
     lastFocusedEl: null
   };
 
@@ -416,7 +409,9 @@
         type: "button",
         className: "zs-preset-btn" + (on ? " is-active" : ""),
         role: "tab",
-        "aria-selected": on ? "true" : "false"
+        "aria-selected": on ? "true" : "false",
+        "aria-controls": "abBenchOut",
+        tabindex: on ? "0" : "-1"
       });
       btn.appendChild(el("strong", null, s.name));
       btn.appendChild(el("span", null, s.meta));
@@ -434,7 +429,9 @@
         type: "button",
         className: "zs-tab-btn" + (on ? " is-active" : ""),
         role: "tab",
-        "aria-selected": on ? "true" : "false"
+        "aria-selected": on ? "true" : "false",
+        "aria-controls": "abBenchOut",
+        tabindex: on ? "0" : "-1"
       }, st.label);
       btn.addEventListener("click", function () {
         state.activeBenchStage = st.key;
@@ -482,7 +479,9 @@
         type: "button",
         className: "mode-tab-btn" + (isSel ? " is-active" : ""),
         role: "tab",
-        "aria-selected": isSel ? "true" : "false"
+        "aria-selected": isSel ? "true" : "false",
+        "aria-controls": "modeCmd",
+        tabindex: isSel ? "0" : "-1"
       }, m.badge);
       btn.addEventListener("click", function () {
         state.activeMode = m.key;
@@ -539,14 +538,15 @@
     grid.appendChild(frag);
   }
 
-  function openLightbox(plate) {
-    var box = document.getElementById("plateLightbox");
-    if (!box) { return; }
-    state.lastFocusedEl = document.activeElement;
+  function syncLightboxPlate(idx) {
+    var safeIdx = (typeof idx === "number" && idx >= 0 && idx < ABLATION_PLATES.length) ? idx : 0;
+    state.activePlateIdx = safeIdx;
+    var plate = ABLATION_PLATES[safeIdx];
     var tagEl = document.getElementById("lightboxTag");
     var imgEl = document.getElementById("lightboxImg");
     var titleEl = document.getElementById("lightboxTitle");
     var capEl = document.getElementById("lightboxCaption");
+    var navEl = document.getElementById("lightboxPlateNav");
     if (tagEl) { tagEl.textContent = plate.tag; }
     if (imgEl) {
       imgEl.src = plate.src;
@@ -554,17 +554,63 @@
     }
     if (titleEl) { titleEl.textContent = plate.title; }
     if (capEl) { capEl.textContent = plate.caption; }
+    if (navEl) {
+      navEl.textContent = "";
+      ABLATION_PLATES.forEach(function (pl, pIdx) {
+        var isOn = pIdx === safeIdx;
+        var chip = el("button", {
+          type: "button",
+          className: "lightbox-plate-chip" + (isOn ? " is-active" : ""),
+          "aria-pressed": isOn ? "true" : "false"
+        }, pl.tag);
+        chip.addEventListener("click", function () {
+          syncLightboxPlate(pIdx);
+        });
+        navEl.appendChild(chip);
+      });
+    }
+  }
+
+  function openLightbox(plateOrIdx, triggerEl) {
+    var box = document.getElementById("plateLightbox");
+    if (!box) { return; }
+    if (box.hidden) {
+      state.lastFocusedEl = triggerEl || document.activeElement;
+    }
+    var idx = 0;
+    if (typeof plateOrIdx === "number") {
+      idx = plateOrIdx;
+    } else if (plateOrIdx) {
+      for (var i = 0; i < ABLATION_PLATES.length; i += 1) {
+        if (ABLATION_PLATES[i] === plateOrIdx || ABLATION_PLATES[i].src === plateOrIdx.src) {
+          idx = i;
+          break;
+        }
+      }
+    }
+    syncLightboxPlate(idx);
     box.hidden = false;
+    if (document.documentElement && document.documentElement.classList) {
+      document.documentElement.classList.add("ns-modal-open");
+    }
     var closeBtn = document.getElementById("lightboxClose");
-    if (closeBtn) { closeBtn.focus(); }
+    if (closeBtn && typeof closeBtn.focus === "function") { closeBtn.focus(); }
   }
 
   function closeLightbox() {
     var box = document.getElementById("plateLightbox");
     if (!box || box.hidden) { return; }
     box.hidden = true;
-    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
-      state.lastFocusedEl.focus();
+    if (document.documentElement && document.documentElement.classList) {
+      document.documentElement.classList.remove("ns-modal-open");
+    }
+    var restoreTarget = state.lastFocusedEl;
+    if (!restoreTarget || restoreTarget.isConnected === false || typeof restoreTarget.focus !== "function") {
+      restoreTarget = document.getElementById("heroZoomChip");
+    }
+    state.lastFocusedEl = null;
+    if (restoreTarget && typeof restoreTarget.focus === "function") {
+      restoreTarget.focus();
     }
   }
 
@@ -574,15 +620,17 @@
     grid.textContent = "";
 
     var frag = document.createDocumentFragment();
-    ABLATION_PLATES.forEach(function (pl) {
+    ABLATION_PLATES.forEach(function (pl, idx) {
       var card = el("article", { className: "plate-card" });
       var thumbBtn = el("button", {
         type: "button",
         className: "plate-thumb-btn",
+        "aria-haspopup": "dialog",
+        "aria-controls": "plateLightbox",
         "aria-label": "Zoom " + pl.title
       });
       thumbBtn.appendChild(el("img", { src: pl.src, alt: pl.alt, loading: "eager" }));
-      thumbBtn.addEventListener("click", function () { openLightbox(pl); });
+      thumbBtn.addEventListener("click", function () { openLightbox(idx, thumbBtn); });
       card.appendChild(thumbBtn);
 
       var meta = el("div", { className: "plate-meta" });
@@ -619,7 +667,7 @@
     var card = el("article", { className: "tier-card" + (t.highlight ? " is-featured" : "") });
     card.appendChild(el("span", { className: "tier-badge" }, t.badge));
     card.appendChild(el("h3", null, t.name));
-    card.appendChild(el("div", { className: "tier-price" }, t.price || t.access || "$2,499 - $39,999 / yr"));
+    card.appendChild(el("div", { className: "tier-price" }, t.price || t.access || "Open Edition"));
     card.appendChild(el("p", { className: "tier-cadence" }, t.cadence));
     if (t.tagline || t.summary) { card.appendChild(el("p", { className: "tier-cadence" }, t.tagline || t.summary)); }
     var details = el("details", { className: "tier-details", open: "" });
@@ -649,25 +697,31 @@
     var isaBar = document.getElementById("isaFilterBar");
     bindTablistKeyboard(isaBar);
     document.querySelectorAll("[data-isa-filter]").forEach(function (btn) {
+      var initOn = btn.getAttribute("aria-selected") === "true";
+      btn.setAttribute("tabindex", initOn ? "0" : "-1");
       btn.addEventListener("click", function () {
         state.activeIsaFilter = btn.getAttribute("data-isa-filter");
         document.querySelectorAll("[data-isa-filter]").forEach(function (b) {
           var on = b === btn;
           b.classList.toggle("is-active", on);
           b.setAttribute("aria-selected", on ? "true" : "false");
+          b.setAttribute("tabindex", on ? "0" : "-1");
         });
         renderIsaMatrix();
       });
     });
 
     // Hero preview button -> open primary GEM crest plate in lightbox
-    var openHeroPlate = function () { openLightbox(ABLATION_PLATES[0]); };
     var heroPreviewBtn = document.getElementById("heroPreviewBtn");
     var heroZoomChip = document.getElementById("heroZoomChip");
-    if (heroPreviewBtn) { heroPreviewBtn.addEventListener("click", openHeroPlate); }
-    if (heroZoomChip) { heroZoomChip.addEventListener("click", openHeroPlate); }
+    if (heroPreviewBtn) {
+      heroPreviewBtn.addEventListener("click", function () { openLightbox(0, heroPreviewBtn); });
+    }
+    if (heroZoomChip) {
+      heroZoomChip.addEventListener("click", function () { openLightbox(0, heroZoomChip); });
+    }
 
-    // Lightbox controls
+    // Lightbox controls + Tab focus trap + Escape close
     var closeBtn = document.getElementById("lightboxClose");
     if (closeBtn) { closeBtn.addEventListener("click", closeLightbox); }
     var box = document.getElementById("plateLightbox");
@@ -678,11 +732,62 @@
     }
     var lightboxLink = document.getElementById("lightboxLink");
     if (lightboxLink) {
-      lightboxLink.addEventListener("click", function () { closeLightbox(); });
+      lightboxLink.addEventListener("click", function () {
+        state.lastFocusedEl = null;
+        closeLightbox();
+      });
     }
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") { closeLightbox(); }
+      if (!box || box.hidden) { return; }
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        closeLightbox();
+        return;
+      }
+      if (ev.key === "Tab") {
+        var focusables = box.querySelectorAll("button:not([hidden]):not([disabled]), a[href]:not([hidden])");
+        if (!focusables || !focusables.length) { return; }
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
     });
+  }
+
+  function buildEmptyState(kicker, heading, detail, suggestions, onPick, onReset, resetLabel) {
+    var wrap = el("div", { className: "ab-empty-state", role: "status" });
+    wrap.appendChild(el("span", { className: "zs-kicker zs-kicker-teal" }, kicker));
+    wrap.appendChild(el("h4", { className: "ab-empty-title" }, heading));
+    wrap.appendChild(el("p", { className: "ab-empty-copy" }, detail));
+    if (suggestions && suggestions.length) {
+      var chipRow = el("div", { className: "ab-empty-chips", role: "group", "aria-label": "Suggested filter terms" });
+      suggestions.forEach(function (term) {
+        var chip = el("button", {
+          type: "button",
+          className: "ab-suggest-chip"
+        }, term);
+        chip.addEventListener("click", function () {
+          onPick(term);
+        });
+        chipRow.appendChild(chip);
+      });
+      wrap.appendChild(chipRow);
+    }
+    var actions = el("div", { className: "ab-empty-actions" });
+    var clearBtn = el("button", {
+      type: "button",
+      className: "zs-btn zs-btn-ghost zs-btn-compact"
+    }, resetLabel || "Clear Search");
+    clearBtn.addEventListener("click", onReset);
+    actions.appendChild(clearBtn);
+    wrap.appendChild(actions);
+    return wrap;
   }
 
   function renderCapabilitiesAndDocs() {
@@ -708,8 +813,18 @@
         return "#" + num;
       };
 
+      var resetCapFilter = function (focusInput) {
+        if (capSearch) { capSearch.value = ""; }
+        state.activeCapDomain = defaultDomainKey;
+        drawCaps();
+        if (focusInput && capSearch && typeof capSearch.focus === "function") {
+          capSearch.focus();
+        }
+      };
+
       var drawCaps = function () {
-        var q = capSearch ? (capSearch.value || "").trim().toLowerCase() : "";
+        var rawQuery = capSearch ? (capSearch.value || "").trim() : "";
+        var q = rawQuery.toLowerCase();
         capTabs.textContent = "";
         var totalAll = 0;
         domains.forEach(function (d) { totalAll += (d.items || []).length; });
@@ -724,7 +839,9 @@
             type: "button",
             className: "ab-tab-btn ab-filter-chip" + (active ? " is-active" : ""),
             role: "tab",
-            "aria-selected": active ? "true" : "false"
+            "aria-selected": active ? "true" : "false",
+            "aria-controls": "abCapGrid",
+            tabindex: active ? "0" : "-1"
           }, label + " (" + count + ")");
           btn.addEventListener("click", function () {
             if (capSearch) { capSearch.value = ""; }
@@ -757,7 +874,7 @@
 
         if (capStatus) {
           if (q) {
-            capStatus.textContent = "Showing " + matches.length + " matching capabilities across all " + domains.length + " domains for \"" + q + "\".";
+            capStatus.textContent = "Showing " + matches.length + " matching capabilities across all " + domains.length + " domains for \"" + rawQuery + "\".";
           } else if (state.activeCapDomain === "all") {
             capStatus.textContent = "Showing all " + matches.length + " verified capabilities across " + domains.length + " domains.";
           } else {
@@ -786,7 +903,21 @@
           frag.appendChild(card);
         });
         if (!matches.length) {
-          capGrid.appendChild(el("p", { className: "isa-status-note" }, "No capabilities matched that search term."));
+          capGrid.appendChild(buildEmptyState(
+            "ZERO MATCHES IN 135-CAPABILITY INVENTORY",
+            "No capabilities matched \"" + rawQuery + "\".",
+            "Try an architecture, taint engine, output schema, or module path below, or reset the filter to browse all " + totalAll + " curated capabilities.",
+            ["arm64", "taint", "cellgemma", "sarif", "tricore", "z3"],
+            function (term) {
+              if (capSearch) {
+                capSearch.value = term;
+                drawCaps();
+                if (typeof capSearch.focus === "function") { capSearch.focus(); }
+              }
+            },
+            function () { resetCapFilter(true); },
+            "Reset Capability Filter"
+          ));
         } else {
           capGrid.appendChild(frag);
         }
@@ -795,13 +926,18 @@
       if (capSearch && capSearch.getAttribute("data-bound") !== "1") {
         capSearch.setAttribute("data-bound", "1");
         capSearch.addEventListener("input", drawCaps);
+        capSearch.addEventListener("keydown", function (ev) {
+          var lb = document.getElementById("plateLightbox");
+          if (ev.key === "Escape" && (!lb || lb.hidden) && capSearch.value) {
+            ev.preventDefault();
+            resetCapFilter(true);
+          }
+        });
       }
       if (capReset && capReset.getAttribute("data-bound") !== "1") {
         capReset.setAttribute("data-bound", "1");
         capReset.addEventListener("click", function () {
-          if (capSearch) { capSearch.value = ""; }
-          state.activeCapDomain = defaultDomainKey;
-          drawCaps();
+          resetCapFilter(true);
         });
       }
       drawCaps();
@@ -828,10 +964,10 @@
       var cFrag = document.createDocumentFragment();
       (catalog.comparison_rows || []).forEach(function (row) {
         var tr = el("tr");
-        tr.appendChild(el("td", null, row.dimension));
-        tr.appendChild(el("td", { className: "is-ablation-col" }, row.ablation));
-        tr.appendChild(el("td", null, row.legacy));
-        tr.appendChild(el("td", null, row.oss));
+        tr.appendChild(el("td", { "data-col": "Capability & Architecture" }, row.dimension));
+        tr.appendChild(el("td", { className: "is-ablation-col", "data-col": "Ablation v3.0 + GEM" }, row.ablation));
+        tr.appendChild(el("td", { "data-col": "Proprietary Legacy Suites" }, row.legacy));
+        tr.appendChild(el("td", { "data-col": "Open-Source Viewers" }, row.oss));
         cFrag.appendChild(tr);
       });
       cmpBody.appendChild(cFrag);
@@ -856,7 +992,9 @@
             type: "button",
             className: "ab-tab-btn" + (isOn ? " is-active" : ""),
             role: "tab",
-            "aria-selected": isOn ? "true" : "false"
+            "aria-selected": isOn ? "true" : "false",
+            "aria-controls": "abDocReader",
+            tabindex: isOn ? "0" : "-1"
           }, g.title);
           btn.addEventListener("click", function () {
             state.activeDocKey = g.key;
@@ -903,11 +1041,11 @@
           var tbody = el("tbody");
           activeGuide.standards_rows.forEach(function (r) {
             var tr = el("tr");
-            tr.appendChild(el("td", null, r.id));
-            tr.appendChild(el("td", null, r.requirement));
-            tr.appendChild(el("td", null, r.source));
-            tr.appendChild(el("td", null, r.practice));
-            tr.appendChild(el("td", { className: "is-ablation-col" }, r.status));
+            tr.appendChild(el("td", { "data-col": "ID" }, r.id));
+            tr.appendChild(el("td", { "data-col": "Requirement" }, r.requirement));
+            tr.appendChild(el("td", { "data-col": "Framework" }, r.source));
+            tr.appendChild(el("td", { "data-col": "Ablation Implementation" }, r.practice));
+            tr.appendChild(el("td", { className: "is-ablation-col", "data-col": "Status" }, r.status));
             tbody.appendChild(tr);
           });
           tbl.appendChild(tbody);
@@ -945,6 +1083,7 @@
 
     // 4. Searchable 620-Module Reference Catalog
     var refSearch = document.getElementById("abRefSearch");
+    var refReset = document.getElementById("abRefResetBtn");
     var refStatus = document.getElementById("abRefStatus");
     var refGrid = document.getElementById("abRefGrid");
     var refMoreBtn = document.getElementById("abRefMoreBtn");
@@ -952,8 +1091,21 @@
       var allRefs = catalog.reference_modules || [];
       if (!state.refLimit) { state.refLimit = 24; }
 
+      var resetRefFilter = function (focusInput) {
+        if (refSearch) { refSearch.value = ""; }
+        state.refLimit = 24;
+        drawRefs();
+        if (focusInput && refSearch && typeof refSearch.focus === "function") {
+          refSearch.focus();
+        }
+      };
+
       var drawRefs = function () {
-        var q = refSearch ? (refSearch.value || "").trim().toLowerCase() : "";
+        var rawQuery = refSearch ? (refSearch.value || "").trim() : "";
+        var q = rawQuery.toLowerCase();
+        if (refReset) {
+          refReset.hidden = !q;
+        }
         var filtered = allRefs.filter(function (m) {
           if (!q) { return true; }
           return (m.title + " " + m.slug + " " + m.summary).toLowerCase().indexOf(q) !== -1;
@@ -962,7 +1114,7 @@
         var cap = Math.min(filtered.length, state.refLimit);
         if (refStatus) {
           refStatus.textContent = q
-            ? ("Showing " + cap + " of " + filtered.length + " matching module reference docs (out of " + allRefs.length + " total).")
+            ? ("Showing " + cap + " of " + filtered.length + " matching module reference docs for \"" + rawQuery + "\" (out of " + allRefs.length + " total).")
             : ("Showing " + cap + " of " + allRefs.length + " module reference docs. Search above to filter instantaneously.");
         }
 
@@ -977,7 +1129,22 @@
           rFrag.appendChild(card);
         }
         if (!filtered.length) {
-          refGrid.appendChild(el("p", { className: "isa-status-note" }, "No module reference docs matched your query."));
+          refGrid.appendChild(buildEmptyState(
+            "ZERO MATCHES IN 620-MODULE REFERENCE CATALOG",
+            "No module reference documents matched \"" + rawQuery + "\".",
+            "Try an analyzer slug, binary container, solver, or ECU architecture below, or clear the search filter to browse all " + allRefs.length + " module reference documents.",
+            ["taint", "tricore", "xcoff", "z3", "yara", "elf"],
+            function (term) {
+              if (refSearch) {
+                refSearch.value = term;
+                state.refLimit = 24;
+                drawRefs();
+                if (typeof refSearch.focus === "function") { refSearch.focus(); }
+              }
+            },
+            function () { resetRefFilter(true); },
+            "Clear Module Search"
+          ));
         } else {
           refGrid.appendChild(rFrag);
         }
@@ -997,6 +1164,19 @@
         refSearch.addEventListener("input", function () {
           state.refLimit = 24;
           drawRefs();
+        });
+        refSearch.addEventListener("keydown", function (ev) {
+          var lb = document.getElementById("plateLightbox");
+          if (ev.key === "Escape" && (!lb || lb.hidden) && refSearch.value) {
+            ev.preventDefault();
+            resetRefFilter(true);
+          }
+        });
+      }
+      if (refReset && refReset.getAttribute("data-bound") !== "1") {
+        refReset.setAttribute("data-bound", "1");
+        refReset.addEventListener("click", function () {
+          resetRefFilter(true);
         });
       }
       if (refMoreBtn && refMoreBtn.getAttribute("data-bound") !== "1") {
@@ -1038,7 +1218,7 @@
         checks: [
           "Zero display-server dependencies: runs cleanly in air-gapped Linux build containers and fleets.",
           "Emits deterministic SARIF 2.1.0, CycloneDX SBOMs, YARA signatures, and 96-hex SHA-384 Merkle receipts.",
-          "All 37+ ISA lifters, Z3 PathSolver, and HeadlessEngine Python API unlocked in Ablation Ultimate ($39,999/yr) for CI/CD fleets.",
+          "All 37+ ISA lifters, Z3 PathSolver, and HeadlessEngine Python API included in the Ablation Ultimate profile for CI/CD fleets.",
           "WCAG screen-reader terminal output supported via --accessible --no-color."
         ]
       }
@@ -1056,7 +1236,7 @@
           "Self-contained Windows x64 Tcl/Tk + VDI desktop workbench with Ruby-sprout GEM menu.",
           "Deep Windows PE/COFF/SEH, C++ vtable, COM/RPC/ETW, and kernel IOCTL taint analysis built in.",
           "Hostile binary strings isolated inside [UNTRUSTED_BINARY_CONTEXT] with shell=False subprocess policy.",
-          "Licensed across Home ($2,499/yr), Essential ($6,999/yr), Expert ($19,999/yr), and Ultimate ($39,999/yr)."
+          "Available across Home, Essential, Expert, and Ultimate open workstation profiles."
         ]
       },
       cli: {
@@ -1088,7 +1268,7 @@
           "Builds and verifies native macOS GEM.app bundle wired directly to the Ablation v3.0 engine.",
           "Retina vector VDI rendering for CFG dominators, Edmonds-Karp min-cuts, and cross-layer APK/JNI.",
           "Includes Ruby-diamond-with-sprout menu: a11y Optimization, Zoe Safety Net, and Alt+M Module Builder.",
-          "Available in Named Workstation, Teams (+$4,999/yr), and Floating (+$9,999/yr) commercial licenses."
+          "Supports single-workstation, Teams Collaboration, and Distributed Lab Coordinator profiles."
         ]
       },
       cli: {
@@ -1103,7 +1283,7 @@
           "Lightweight command-line installation for macOS terminals and local build agents.",
           "Full CellGemma CRT/libc boilerplate subtraction and 16-ISA interprocedural taint.",
           "Zero telemetry, zero cloud lock-in, and cryptographic SHA-384 Merkle audit trails.",
-          "Seamless upgrade to full GEM visual workbench anytime via forall.py --profile gem."
+          "Switch to the full GEM visual workbench anytime via forall.py --profile gem."
         ]
       }
     }
@@ -1140,6 +1320,7 @@
         var onOs = osBtns[i].getAttribute("data-setup-os") === activeOs;
         osBtns[i].classList.toggle("is-active", onOs);
         osBtns[i].setAttribute("aria-selected", onOs ? "true" : "false");
+        osBtns[i].setAttribute("tabindex", onOs ? "0" : "-1");
       }
       for (var c = 0; c < osCards.length; c += 1) {
         var cardOs = osCards[c].getAttribute("data-os-card") === activeOs;
@@ -1155,6 +1336,7 @@
         var onMode = modeBtns[j].getAttribute("data-setup-mode") === activeMode;
         modeBtns[j].classList.toggle("is-active", onMode);
         modeBtns[j].setAttribute("aria-selected", onMode ? "true" : "false");
+        modeBtns[j].setAttribute("tabindex", onMode ? "0" : "-1");
       }
       if (titleEl) { titleEl.textContent = spec.title; }
       if (badgeEl) { badgeEl.textContent = spec.badge; }

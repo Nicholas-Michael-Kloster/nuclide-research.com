@@ -1,5 +1,5 @@
 /* Zoe Swellmark Autonomy Console 64 - Embedded Archival Presets, Verified Dock Snapshots & .D64 Manifest
- * Creative Intelligence | Commercial IP Lock Edition
+ * Creative Intelligence | Offline Browser Demo
  * Non-clinical computational research, archival, and educational instrumentation only.
  */
 (function (global) {

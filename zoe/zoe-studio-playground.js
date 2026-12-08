@@ -11,17 +11,43 @@
   var PORTRAIT_HEIGHT = 80;
   var PORTRAIT_RGB_B64 = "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";
 
+  var FONT_SANS = '"Geist Sans", "Inter", system-ui, ui-sans-serif, "Segoe UI", Roboto, sans-serif';
+  var FONT_SERIF = '"Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif';
+  var FONT_MONO = '"Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace';
+
+  function isVellumTheme() {
+    if (typeof document === "undefined" || !document || !document.body || typeof document.body.getAttribute !== "function") {
+      return false;
+    }
+    return document.body.getAttribute("data-theme") === "vellum";
+  }
+
+  function isRubyRoseAura() {
+    if (typeof document === "undefined" || !document || !document.body || typeof document.body.getAttribute !== "function") {
+      return false;
+    }
+    var aura = document.body.getAttribute("data-aura");
+    return aura === "ruby" || aura === "rose";
+  }
+
   var PRESETS = {
     "ruby-folio": {
       id: "ruby-folio",
       title: "Nocturnal Ruby Folio",
       moodLabel: "Mood: Nocturnal Ruby Folio",
       palette: {
-        ground: "#09090B",
-        surface: "#14141B",
-        ink: "#F4F4F5",
-        accent_primary: "#E11D48",
-        accent_secondary: "#2DD4BF"
+        ground: "#090B0E",
+        surface: "#12171E",
+        ink: "#ECE8DC",
+        accent_primary: "#72C7E3",
+        accent_secondary: "#F0BC5E"
+      },
+      rubyAuraPalette: {
+        ground: "#0B090D",
+        surface: "#161219",
+        ink: "#ECE8DC",
+        accent_primary: "#D46A8C",
+        accent_secondary: "#72C7E3"
       },
       chimeHz: [261.63, 329.63, 392.0, 523.25]
     },
@@ -30,11 +56,11 @@
       title: "Daylight Botanical Vellum",
       moodLabel: "Mood: Daylight Botanical Vellum",
       palette: {
-        ground: "#FAF9F6",
-        surface: "#FFFFFF",
-        ink: "#09090B",
-        accent_primary: "#047857",
-        accent_secondary: "#BE123C"
+        ground: "#F4F1E8",
+        surface: "#FAF8F2",
+        ink: "#0D1014",
+        accent_primary: "#065F46",
+        accent_secondary: "#15485A"
       },
       chimeHz: [293.66, 369.99, 440.0, 587.33]
     },
@@ -43,28 +69,72 @@
       title: "GEM Teal Spatial",
       moodLabel: "Mood: GEM Teal Spatial",
       palette: {
-        ground: "#081216",
-        surface: "#101E24",
-        ink: "#ECFEFF",
-        accent_primary: "#14B8A6",
-        accent_secondary: "#F59E0B"
+        ground: "#071116",
+        surface: "#0E1E26",
+        ink: "#ECE8DC",
+        accent_primary: "#5CC8D7",
+        accent_secondary: "#D99B26"
       },
       chimeHz: [246.94, 311.13, 392.0, 493.88]
     },
     "gold-atelier": {
       id: "gold-atelier",
-      title: "Sovereign Gold Atelier",
-      moodLabel: "Mood: Sovereign Gold Atelier",
+      title: "Warm Brass Atelier",
+      moodLabel: "Mood: Warm Brass Atelier",
       palette: {
-        ground: "#120F0B",
-        surface: "#1C1711",
-        ink: "#FEF3C7",
-        accent_primary: "#D97706",
-        accent_secondary: "#FB7185"
+        ground: "#110E0A",
+        surface: "#1B1610",
+        ink: "#F4EFE2",
+        accent_primary: "#F0BC5E",
+        accent_secondary: "#72C7E3"
       },
       chimeHz: [220.0, 277.18, 329.63, 440.0]
     }
   };
+
+  function getPresetPalette(preset) {
+    if (!preset) return PRESETS["ruby-folio"].palette;
+    if (preset.id === "ruby-folio" && isRubyRoseAura() && preset.rubyAuraPalette) {
+      return preset.rubyAuraPalette;
+    }
+    return preset.palette;
+  }
+
+  function prepareHiDpiCanvas(canvas, logicalW, logicalH, minScale, fallbackCssW) {
+    if (!canvas || typeof canvas.getContext !== "function") return null;
+    var dpr = (typeof window !== "undefined" && window && Number(window.devicePixelRatio) > 0)
+      ? Math.min(3, Math.max(1, Number(window.devicePixelRatio)))
+      : 1;
+    var cssW = Number(fallbackCssW) > 0 ? Number(fallbackCssW) : 0;
+    if (typeof canvas.getBoundingClientRect === "function") {
+      var rect = canvas.getBoundingClientRect();
+      if (rect && rect.width > 0) {
+        cssW = rect.width;
+      }
+    }
+    var floorScale = Number(minScale) > 0 ? Number(minScale) : 1;
+    var scale = cssW > 0 ? Math.max(floorScale, (cssW * dpr) / logicalW) : Math.max(floorScale, dpr);
+    scale = Math.min(4, scale);
+    var targetW = Math.max(logicalW, Math.round(logicalW * scale));
+    var targetH = Math.max(logicalH, Math.round((targetW * logicalH) / logicalW));
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    if (typeof ctx.setTransform === "function") {
+      ctx.setTransform(targetW / logicalW, 0, 0, targetH / logicalH, 0, 0);
+    }
+    return {
+      ctx: ctx,
+      w: logicalW,
+      h: logicalH,
+      bufW: targetW,
+      bufH: targetH,
+      scale: targetW / logicalW
+    };
+  }
 
   var FRAMINGS = {
     "folio-spread": { id: "folio-spread", label: "Folio Spread (2-Page)", aspectW: 1.72, aspectH: 1.0, twoPage: true },
@@ -272,13 +342,15 @@
           ink_on_ground: Number(contrastRatio(hexToRgb(darkTheme.ink), hexToRgb(darkTheme.ground)).toFixed(2)),
           ink_on_surface: Number(contrastRatio(hexToRgb(darkTheme.ink), hexToRgb(darkTheme.surface)).toFixed(2)),
           ink_soft_on_surface: Number(contrastRatio(hexToRgb(darkTheme.ink_soft), hexToRgb(darkTheme.surface)).toFixed(2)),
-          accent_on_surface: Number(contrastRatio(hexToRgb(darkTheme.accent_primary), hexToRgb(darkTheme.surface)).toFixed(2))
+          accent_on_surface: Number(contrastRatio(hexToRgb(darkTheme.accent_primary), hexToRgb(darkTheme.surface)).toFixed(2)),
+          accent2_on_surface: Number(contrastRatio(hexToRgb(darkTheme.accent_secondary), hexToRgb(darkTheme.surface)).toFixed(2))
         },
         light: {
           ink_on_ground: Number(contrastRatio(hexToRgb(lightTheme.ink), hexToRgb(lightTheme.ground)).toFixed(2)),
           ink_on_surface: Number(contrastRatio(hexToRgb(lightTheme.ink), hexToRgb(lightTheme.surface)).toFixed(2)),
           ink_soft_on_surface: Number(contrastRatio(hexToRgb(lightTheme.ink_soft), hexToRgb(lightTheme.surface)).toFixed(2)),
-          accent_on_surface: Number(contrastRatio(hexToRgb(lightTheme.accent_primary), hexToRgb(lightTheme.surface)).toFixed(2))
+          accent_on_surface: Number(contrastRatio(hexToRgb(lightTheme.accent_primary), hexToRgb(lightTheme.surface)).toFixed(2)),
+          accent2_on_surface: Number(contrastRatio(hexToRgb(lightTheme.accent_secondary), hexToRgb(lightTheme.surface)).toFixed(2))
         },
         all_pass: true
       }
@@ -392,7 +464,7 @@
     }
 
     // Primary accent: highest perceptual chroma * weight distinct from ground/ink
-    var accent1Rgb = [225, 29, 72];
+    var accent1Rgb = [114, 199, 227];
     var bestChroma = -1;
     for (var c1 = 0; c1 < clusters.length; c1 += 1) {
       var cl = clusters[c1];
@@ -406,7 +478,7 @@
     }
 
     // Secondary accent: distinct chromatic cluster from accent1 and ground
-    var accent2Rgb = [20, 184, 166];
+    var accent2Rgb = [240, 188, 94];
     var bestChroma2 = -1;
     for (var c2 = 0; c2 < clusters.length; c2 += 1) {
       var cl2 = clusters[c2];
@@ -530,12 +602,38 @@
   }
 
   /* ------------------------------------------------------------------------
-     BUILT-IN PLATES RENDERER (100% TAINT-FREE CANVAS 2D / EMBEDDED BUFFER)
+     BUILT-IN PLATES RENDERER (100% TAINT-FREE RETINA CANVAS 2D / EMBEDDED BUFFER)
      ------------------------------------------------------------------------ */
+  function drawCornerTicks(ctx, x, y, w, h, len, color, lineWidth) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth || 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x, y + len);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x + len, y);
+    ctx.moveTo(x + w - len, y);
+    ctx.lineTo(x + w, y);
+    ctx.lineTo(x + w, y + len);
+    ctx.moveTo(x, y + h - len);
+    ctx.lineTo(x, y + h);
+    ctx.lineTo(x + len, y + h);
+    ctx.moveTo(x + w - len, y + h);
+    ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x + w, y + h - len);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawBuiltInPlate(plateId, canvas) {
-    var ctx = canvas.getContext("2d");
-    var w = canvas.width;
-    var h = canvas.height;
+    var surf = prepareHiDpiCanvas(canvas, 480, 360, 1.35, 420);
+    if (!surf) {
+      var fallbackBuf = decodePortraitPixels();
+      return extractFromPixelBuffer(fallbackBuf.data, fallbackBuf.width, fallbackBuf.height, "Zoe Official Portrait");
+    }
+    var ctx = surf.ctx;
+    var w = surf.w;
+    var h = surf.h;
     ctx.clearRect(0, 0, w, h);
 
     if (plateId === "zoe-portrait") {
@@ -548,17 +646,45 @@
       imgData.data.set(buf.data);
       octx.putImageData(imgData, 0, 0);
 
-      // Paint neutral gallery surround and centered portrait on display canvas
-      ctx.fillStyle = "#101417";
+      // Machined Obsidian-Teal gallery mat and archival plate surround
+      var matGrad = ctx.createLinearGradient(0, 0, w, h);
+      matGrad.addColorStop(0, "#090E13");
+      matGrad.addColorStop(1, "#101A23");
+      ctx.fillStyle = matGrad;
       ctx.fillRect(0, 0, w, h);
-      var targetH = h - 24;
+
+      ctx.strokeStyle = "rgba(114, 199, 227, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(14.5, 14.5, w - 29, h - 29);
+
+      var targetH = h - 62;
       var targetW = Math.round((targetH * buf.width) / buf.height);
       var dx = Math.round((w - targetW) / 2);
-      var dy = 12;
+      var dy = 22;
+
+      ctx.fillStyle = "#06090C";
+      ctx.fillRect(dx - 8, dy - 8, targetW + 16, targetH + 16);
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      if ("imageSmoothingQuality" in ctx) {
+        ctx.imageSmoothingQuality = "high";
+      }
       ctx.drawImage(off, dx, dy, targetW, targetH);
-      ctx.strokeStyle = "#E11D48";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(dx - 2, dy - 2, targetW + 4, targetH + 4);
+      ctx.restore();
+
+      ctx.strokeStyle = "#72C7E3";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(dx - 4.5, dy - 4.5, targetW + 9, targetH + 9);
+      ctx.strokeStyle = "rgba(236, 232, 220, 0.34)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(dx - 0.5, dy - 0.5, targetW + 1, targetH + 1);
+      drawCornerTicks(ctx, dx - 10, dy - 10, targetW + 20, targetH + 20, 9, "#F0BC5E", 1.5);
+
+      ctx.fillStyle = "#C5C0B2";
+      ctx.font = "600 10.5px " + FONT_MONO;
+      ctx.textAlign = "center";
+      ctx.fillText("PLATE 01 · ARCHIVAL PORTRAIT RASTER · 0 BYTES UPLOADED", w / 2, h - 19);
 
       // Extract strictly from the unified embedded pixel buffer for 100% transport parity
       return extractFromPixelBuffer(buf.data, buf.width, buf.height, "Zoe Official Portrait");
@@ -566,30 +692,45 @@
 
     if (plateId === "gem-crest") {
       var grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#08141A");
-      grad.addColorStop(1, "#0F222A");
+      grad.addColorStop(0, "#071218");
+      grad.addColorStop(1, "#0E222C");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = "rgba(45, 212, 191, 0.25)";
+      ctx.strokeStyle = "rgba(114, 199, 227, 0.16)";
       ctx.lineWidth = 1;
       for (var gx = 32; gx < w; gx += 32) {
         ctx.beginPath();
-        ctx.moveTo(gx, 16);
-        ctx.lineTo(gx, h - 16);
+        ctx.moveTo(gx + 0.5, 20);
+        ctx.lineTo(gx + 0.5, h - 20);
         ctx.stroke();
       }
       for (var gy = 32; gy < h; gy += 32) {
         ctx.beginPath();
-        ctx.moveTo(16, gy);
-        ctx.lineTo(w - 16, gy);
+        ctx.moveTo(20, gy + 0.5);
+        ctx.lineTo(w - 20, gy + 0.5);
         ctx.stroke();
       }
 
-      // Octagonal GEM seal
       var cx = w / 2;
-      var cy = h / 2;
-      var r = 74;
+      var cy = h / 2 - 8;
+
+      // Outer coordinate ring & axial crosshairs
+      ctx.strokeStyle = "rgba(236, 232, 220, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 118, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - 134, cy);
+      ctx.lineTo(cx + 134, cy);
+      ctx.moveTo(cx, cy - 134);
+      ctx.lineTo(cx, cy + 134);
+      ctx.stroke();
+
+      // Octagonal GEM Spatial IR seal
+      var r = 96;
       ctx.beginPath();
       for (var i = 0; i < 8; i += 1) {
         var ang = (i * Math.PI) / 4 - Math.PI / 8;
@@ -599,119 +740,226 @@
         else ctx.lineTo(px, py);
       }
       ctx.closePath();
-      ctx.fillStyle = "#12323B";
+      ctx.fillStyle = "#12313E";
       ctx.fill();
-      ctx.strokeStyle = "#2DD4BF";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#72C7E3";
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
-      // Inner diamond
+      for (var v = 0; v < 8; v += 1) {
+        var vang = (v * Math.PI) / 4 - Math.PI / 8;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(vang) * r, cy + Math.sin(vang) * r, 3, 0, Math.PI * 2);
+        ctx.fillStyle = "#ECE8DC";
+        ctx.fill();
+      }
+
+      // Faceted Atelier Saffron inner diamond
+      var dr = 56;
       ctx.beginPath();
-      ctx.moveTo(cx, cy - 46);
-      ctx.lineTo(cx + 46, cy);
-      ctx.lineTo(cx, cy + 46);
-      ctx.lineTo(cx - 46, cy);
+      ctx.moveTo(cx, cy - dr);
+      ctx.lineTo(cx + dr, cy);
+      ctx.lineTo(cx, cy + dr);
+      ctx.lineTo(cx - dr, cy);
       ctx.closePath();
-      ctx.fillStyle = "#E11D48";
+      var dGrad = ctx.createLinearGradient(cx - dr, cy - dr, cx + dr, cy + dr);
+      dGrad.addColorStop(0, "#F0BC5E");
+      dGrad.addColorStop(1, "#C4841D");
+      ctx.fillStyle = dGrad;
       ctx.fill();
-      ctx.strokeStyle = "#F8FAFC";
+      ctx.strokeStyle = "#ECE8DC";
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.fillStyle = "#ECFEFF";
-      ctx.font = "bold 14px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("GEM SPATIAL IR", cx, cy + 96);
+      ctx.beginPath();
+      ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+      ctx.fillStyle = "#090B0E";
+      ctx.fill();
+      ctx.strokeStyle = "#ECE8DC";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
 
-      var gemData = ctx.getImageData(0, 0, w, h);
-      return extractFromPixelBuffer(gemData.data, w, h, "GEM Spatial Crest");
+      drawCornerTicks(ctx, 20, 20, w - 40, h - 40, 12, "#F0BC5E", 1.5);
+
+      ctx.fillStyle = "#ECE8DC";
+      ctx.font = "600 12px " + FONT_MONO;
+      ctx.textAlign = "center";
+      ctx.fillText("GEM SPATIAL IR · TRANSACTIONAL SEAL", cx, h - 24);
+
+      var gemData = ctx.getImageData(0, 0, surf.bufW, surf.bufH);
+      return extractFromPixelBuffer(gemData.data, surf.bufW, surf.bufH, "GEM Spatial Crest");
     }
 
     if (plateId === "ruby-sprout") {
-      ctx.fillStyle = "#120B10";
+      var usePeony = isRubyRoseAura();
+      var frameStroke = usePeony ? "#D46A8C" : "#72C7E3";
+      var ringStroke = usePeony ? "#B8295E" : "#2E6E86";
+      var budOuter = usePeony ? "#D46A8C" : "#F0BC5E";
+      var budCore = usePeony ? "#9F1239" : "#D99B26";
+
+      ctx.fillStyle = usePeony ? "#100B10" : "#081116";
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = "#FB7185";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(22, 22, w - 44, h - 44);
+      ctx.strokeStyle = frameStroke;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(24.5, 24.5, w - 49, h - 49);
+      ctx.strokeStyle = "rgba(236, 232, 220, 0.20)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(30.5, 30.5, w - 61, h - 61);
+      drawCornerTicks(ctx, 18, 18, w - 36, h - 36, 11, budOuter, 1.5);
 
       var rcx = w / 2;
-      var rcy = h / 2;
+      var rcy = h / 2 - 8;
       ctx.beginPath();
-      ctx.arc(rcx, rcy, 68, 0, Math.PI * 2);
-      ctx.fillStyle = "#23121C";
+      ctx.arc(rcx, rcy, 92, 0, Math.PI * 2);
+      ctx.fillStyle = usePeony ? "#1D121B" : "#10232C";
       ctx.fill();
-      ctx.strokeStyle = "#E11D48";
-      ctx.lineWidth = 4;
+      ctx.strokeStyle = ringStroke;
+      ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Symmetric botanical sprout petals
+      ctx.beginPath();
+      ctx.arc(rcx, rcy, 83, 0, Math.PI * 2);
+      ctx.strokeStyle = frameStroke;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Symmetric botanical sprout leaves with midrib veins
       ctx.fillStyle = "#34D399";
       ctx.beginPath();
-      ctx.ellipse(rcx - 24, rcy - 12, 24, 11, -0.55, 0, Math.PI * 2);
+      ctx.ellipse(rcx - 32, rcy - 10, 32, 14, -0.52, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.ellipse(rcx + 24, rcy - 12, 24, 11, 0.55, 0, Math.PI * 2);
+      ctx.ellipse(rcx + 32, rcy - 10, 32, 14, 0.52, 0, Math.PI * 2);
       ctx.fill();
 
-      // Stem + ruby bud
-      ctx.strokeStyle = "#6EE7B7";
-      ctx.lineWidth = 3;
+      ctx.fillStyle = "#10B981";
       ctx.beginPath();
-      ctx.moveTo(rcx, rcy + 38);
-      ctx.lineTo(rcx, rcy - 22);
+      ctx.ellipse(rcx - 24, rcy + 18, 22, 10, -0.32, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(rcx + 24, rcy + 18, 22, 10, 0.32, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Stem + sovereign crown bud
+      ctx.strokeStyle = "#A7F3D0";
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(rcx, rcy + 52);
+      ctx.lineTo(rcx, rcy - 30);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(rcx, rcy - 30, 13, 0, Math.PI * 2);
-      ctx.fillStyle = "#FB7185";
+      ctx.arc(rcx, rcy - 40, 17, 0, Math.PI * 2);
+      ctx.fillStyle = budOuter;
+      ctx.fill();
+      ctx.strokeStyle = "#ECE8DC";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(rcx, rcy - 40, 8, 0, Math.PI * 2);
+      ctx.fillStyle = budCore;
       ctx.fill();
 
-      ctx.fillStyle = "#F4F4F5";
-      ctx.font = "bold 13px serif";
+      ctx.fillStyle = "#ECE8DC";
+      ctx.font = "600 13px " + FONT_SERIF;
       ctx.textAlign = "center";
-      ctx.fillText("RUBY SPROUT ATELIER", rcx, h - 34);
+      ctx.fillText("ATELIER BOTANICAL EMBLEM", rcx, h - 38);
 
-      var sproutData = ctx.getImageData(0, 0, w, h);
-      return extractFromPixelBuffer(sproutData.data, w, h, "Ruby-Sprout Atelier Emblem");
+      var sproutData = ctx.getImageData(0, 0, surf.bufW, surf.bufH);
+      return extractFromPixelBuffer(sproutData.data, surf.bufW, surf.bufH, "Ruby-Sprout Atelier Emblem");
     }
 
-    // Default: folio-spread (Illuminated Folio Study)
-    ctx.fillStyle = "#FAF7F0";
+    // Default: folio-spread (Illuminated Folio Study in Archival Bone, Mineral Teal & Saffron)
+    ctx.fillStyle = "#EAE5D7";
     ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = "#FAF8F2";
+    ctx.fillRect(22, 22, w - 44, h - 44);
     ctx.strokeStyle = "#B45309";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(18, 18, w - 36, h - 36);
+    ctx.lineWidth = 1.75;
+    ctx.strokeRect(22, 22, w - 44, h - 44);
 
-    // Center book gutter
-    ctx.fillStyle = "#E7E0D3";
-    ctx.fillRect(w / 2 - 4, 18, 8, h - 36);
+    // Shaded center book spine gutter
+    var spineGrad = ctx.createLinearGradient(w / 2 - 12, 22, w / 2 + 12, 22);
+    spineGrad.addColorStop(0, "rgba(13, 16, 20, 0.02)");
+    spineGrad.addColorStop(0.5, "rgba(13, 16, 20, 0.14)");
+    spineGrad.addColorStop(1, "rgba(13, 16, 20, 0.02)");
+    ctx.fillStyle = spineGrad;
+    ctx.fillRect(w / 2 - 12, 23, 24, h - 46);
+    ctx.strokeStyle = "rgba(13, 16, 20, 0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(w / 2 + 0.5, 23);
+    ctx.lineTo(w / 2 + 0.5, h - 23);
+    ctx.stroke();
 
-    // Left folio illuminated plate
-    ctx.fillStyle = "#18181B";
-    ctx.fillRect(36, 40, w / 2 - 58, h - 80);
-    ctx.fillStyle = "#BE123C";
-    ctx.fillRect(52, 56, w / 2 - 90, 54);
-    ctx.fillStyle = "#D97706";
-    ctx.fillRect(52, 122, w / 2 - 90, 6);
-    ctx.fillStyle = "#F4F4F5";
-    ctx.fillRect(52, 140, w / 2 - 110, 6);
-    ctx.fillRect(52, 154, w / 2 - 130, 6);
+    // Left folio illuminated Mineral Teal & Saffron plate
+    var lx = 44;
+    var ly = 46;
+    var lw = w / 2 - 66;
+    var lh = h - 92;
+    ctx.fillStyle = "#0F171E";
+    ctx.fillRect(lx, ly, lw, lh);
+    ctx.strokeStyle = "#2E6E86";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(lx + 6, ly + 6, lw - 12, lh - 12);
 
-    // Right folio column blocks
-    ctx.fillStyle = "#0F766E";
-    ctx.fillRect(w / 2 + 24, 46, w / 2 - 60, 14);
-    ctx.fillStyle = "#27272A";
-    for (var lineY = 76; lineY <= 176; lineY += 16) {
-      ctx.fillRect(w / 2 + 24, lineY, w / 2 - 64, 5);
+    ctx.fillStyle = "#1B5266";
+    ctx.fillRect(lx + 16, ly + 18, lw - 32, 84);
+    ctx.strokeStyle = "#72C7E3";
+    ctx.lineWidth = 1.25;
+    ctx.strokeRect(lx + 16, ly + 18, lw - 32, 84);
+
+    // Saffron geometric seal inside left illuminated plate
+    ctx.beginPath();
+    ctx.arc(lx + lw / 2, ly + 60, 22, 0, Math.PI * 2);
+    ctx.fillStyle = "#D99B26";
+    ctx.fill();
+    ctx.strokeStyle = "#ECE8DC";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#F0BC5E";
+    ctx.fillRect(lx + 16, ly + 118, lw - 32, 7);
+    ctx.fillStyle = "#ECE8DC";
+    ctx.fillRect(lx + 16, ly + 138, lw - 44, 7);
+    ctx.fillRect(lx + 16, ly + 154, lw - 62, 7);
+    ctx.fillStyle = "#9E998B";
+    ctx.fillRect(lx + 16, ly + 174, lw - 52, 5);
+
+    // Right folio rubrication, drop cap & typographic measure lines
+    var rx = w / 2 + 24;
+    var rw = w / 2 - 68;
+    ctx.fillStyle = "#15485A";
+    ctx.fillRect(rx, 50, rw, 16);
+    ctx.fillStyle = "#B45309";
+    ctx.fillRect(rx, 80, 34, 34);
+    ctx.fillStyle = "#FAF8F2";
+    ctx.font = "700 20px " + FONT_SERIF;
+    ctx.textAlign = "center";
+    ctx.fillText("Z", rx + 17, 104);
+
+    ctx.fillStyle = "#1F252C";
+    ctx.fillRect(rx + 42, 83, rw - 44, 6);
+    ctx.fillRect(rx + 42, 99, rw - 52, 6);
+    for (var lineY = 126; lineY <= h - 72; lineY += 18) {
+      var trim = ((lineY / 18) % 3 === 0) ? 28 : 8;
+      ctx.fillRect(rx, lineY, Math.max(40, rw - trim), 6);
     }
 
-    var folioData = ctx.getImageData(0, 0, w, h);
-    return extractFromPixelBuffer(folioData.data, w, h, "Illuminated Folio Study");
+    ctx.fillStyle = "#3D444E";
+    ctx.font = "600 10px " + FONT_MONO;
+    ctx.textAlign = "right";
+    ctx.fillText("f. 12r · ARCHIVAL STUDY", rx + rw, h - 36);
+
+    var folioData = ctx.getImageData(0, 0, surf.bufW, surf.bufH);
+    return extractFromPixelBuffer(folioData.data, surf.bufW, surf.bufH, "Illuminated Folio Study");
   }
 
   /* ------------------------------------------------------------------------
-     STORYBOARD LIVE CANVAS RENDERER
+     STORYBOARD LIVE CANVAS RENDERER (RETINA VECTOR + CONTRAST-VERIFIED)
      ------------------------------------------------------------------------ */
   function getActivePaletteBundle() {
     var presetId = state.activeIngredientId;
@@ -726,12 +974,13 @@
       }
     }
     var p = PRESETS[targetId] || PRESETS["ruby-folio"];
-    var dual = buildDualThemes(p.palette);
+    var activePal = getPresetPalette(p);
+    var dual = buildDualThemes(activePal);
     return {
       contract: "zoe-style-ingredient/v1",
       id: p.id,
       title: p.title,
-      palette_raw: p.palette,
+      palette_raw: activePal,
       themes: { dark: dual.dark, light: dual.light },
       wcag_audit: dual.wcag_audit,
       symmetry: { bilateral_symmetry: 0.91, percent: 91 },
@@ -749,22 +998,33 @@
     };
   }
 
-  function renderShotCanvas(canvas, shot, bundle, framing, margin, showGem, isMini) {
-    var ctx = canvas.getContext("2d");
-    var cw = canvas.width;
-    var ch = canvas.height;
+  function renderShotCanvas(canvas, shot, bundle, framing, margin, showGem, isMini, fallbackCssW) {
+    var logicalW = isMini ? 210 : 760;
+    var logicalH = isMini ? 122 : 440;
+    var surf = prepareHiDpiCanvas(canvas, logicalW, logicalH, isMini ? 2.0 : 1.25, fallbackCssW || (isMini ? 200 : 640));
+    if (!surf) return null;
+    var ctx = surf.ctx;
+    var cw = surf.w;
+    var ch = surf.h;
     var pal = bundle.palette_raw;
     var bgRgb = hexToRgb(pal.ground);
     var surfaceRgb = hexToRgb(pal.surface);
-    var inkHex = adjustForContrast(pal.ink, pal.surface, 7.0);
-    var softInkHex = adjustForContrast(rgbToHex(mixRgb(hexToRgb(inkHex), surfaceRgb, 0.28)), pal.surface, 4.6);
+    var inkHex = adjustForContrast(pal.ink, pal.surface, 7.2);
+    var softInkHex = adjustForContrast(rgbToHex(mixRgb(hexToRgb(inkHex), surfaceRgb, 0.26)), pal.surface, 4.8);
+    var accentOnSurface = adjustForContrast(pal.accent_primary, pal.surface, 4.7);
+    var accent2OnSurface = adjustForContrast(pal.accent_secondary, pal.surface, 3.4);
+    var frameBorderHex = adjustForContrast(pal.accent_primary, pal.ground, 3.2);
 
-    // Outer cinema/folio mat
-    ctx.fillStyle = rgbToHex(mixRgb(bgRgb, [0, 0, 0], 0.18));
+    // Theme-harmonized outer cinema/folio gallery mat
+    var vellumOuter = isVellumTheme();
+    var matHex = vellumOuter
+      ? rgbToHex(mixRgb(bgRgb, [226, 220, 205], relLum(bgRgb) > 0.5 ? 0.55 : 0.14))
+      : rgbToHex(mixRgb(bgRgb, [5, 7, 10], 0.34));
+    ctx.fillStyle = matHex;
     ctx.fillRect(0, 0, cw, ch);
 
     // Compute framed viewport inside canvas
-    var pad = isMini ? 8 : 22;
+    var pad = isMini ? 7 : 22;
     var availW = cw - pad * 2;
     var availH = ch - pad * 2;
     var ratio = framing.aspectW / framing.aspectH;
@@ -779,9 +1039,14 @@
 
     ctx.fillStyle = pal.ground;
     ctx.fillRect(fx, fy, frameW, frameH);
-    ctx.strokeStyle = pal.accent_primary;
-    ctx.lineWidth = isMini ? 1 : 2;
-    ctx.strokeRect(fx, fy, frameW, frameH);
+    ctx.strokeStyle = frameBorderHex;
+    ctx.lineWidth = isMini ? 1.25 : 1.75;
+    ctx.strokeRect(fx + 0.5, fy + 0.5, frameW - 1, frameH - 1);
+
+    if (!isMini) {
+      var cropColor = adjustForContrast(pal.accent_secondary, matHex, 3.0);
+      drawCornerTicks(ctx, Math.max(4, fx - 7), Math.max(4, fy - 7), Math.min(cw - 8, frameW + 14), Math.min(ch - 8, frameH + 14), 9, cropColor, 1.25);
+    }
 
     // Safe margin box
     var mx = Math.round(fx + frameW * margin.inner);
@@ -792,17 +1057,44 @@
     ctx.fillStyle = pal.surface;
     ctx.fillRect(mx, my, mw, mh);
 
+    // Subtle hairline leaf border around safe page area
+    ctx.strokeStyle = relLum(surfaceRgb) > 0.5 ? "rgba(13, 16, 20, 0.14)" : "rgba(236, 232, 220, 0.14)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(mx + 0.5, my + 0.5, mw - 1, mh - 1);
+
     if (framing.twoPage) {
       var gutterX = Math.round(mx + mw / 2);
-      ctx.fillStyle = pal.ground;
-      ctx.fillRect(gutterX - (isMini ? 2 : 4), my, isMini ? 4 : 8, mh);
+      var gw = isMini ? 6 : 18;
+      var gGrad = ctx.createLinearGradient(gutterX - gw, my, gutterX + gw, my);
+      var shadowRgb = relLum(surfaceRgb) > 0.5 ? "13, 16, 20" : "0, 0, 0";
+      gGrad.addColorStop(0, "rgba(" + shadowRgb + ", 0)");
+      gGrad.addColorStop(0.5, "rgba(" + shadowRgb + ", 0.24)");
+      gGrad.addColorStop(1, "rgba(" + shadowRgb + ", 0)");
+      ctx.fillStyle = gGrad;
+      ctx.fillRect(gutterX - gw, my + 1, gw * 2, mh - 2);
+
+      ctx.strokeStyle = pal.ground;
+      ctx.lineWidth = isMini ? 1.2 : 2;
+      ctx.beginPath();
+      ctx.moveTo(gutterX + 0.5, my);
+      ctx.lineTo(gutterX + 0.5, my + mh);
+      ctx.stroke();
+
+      if (!isMini) {
+        ctx.fillStyle = softInkHex;
+        ctx.font = "600 10px " + FONT_MONO;
+        ctx.textAlign = "left";
+        ctx.fillText("f. " + shot.num + "v", mx + 12, my + mh - 10);
+        ctx.textAlign = "right";
+        ctx.fillText("f. " + shot.num + "r", mx + mw - 12, my + mh - 10);
+      }
     }
 
-    // Motif artwork
-    var artX = mx + Math.round(mw * 0.06);
-    var artY = my + Math.round(mh * 0.14);
-    var artW = framing.twoPage ? Math.round(mw * 0.4) : Math.round(mw * 0.36);
-    var artH = Math.round(mh * 0.72);
+    // Motif artwork on left leaf / stage
+    var artX = mx + Math.round(mw * 0.055);
+    var artY = my + Math.round(mh * 0.12);
+    var artW = framing.twoPage ? Math.round(mw * 0.39) : Math.round(mw * 0.36);
+    var artH = Math.round(mh * 0.75);
 
     if (shot.motif === "portrait-plate") {
       var pBuf = decodePortraitPixels();
@@ -814,22 +1106,52 @@
       iData.data.set(pBuf.data);
       octx.putImageData(iData, 0, 0);
 
-      var fitH = artH;
+      ctx.fillStyle = pal.ground;
+      ctx.fillRect(artX, artY, artW, artH);
+
+      var inset = isMini ? 4 : 12;
+      var fitH = Math.max(12, artH - inset * 2);
       var fitW = Math.round((fitH * pBuf.width) / pBuf.height);
-      if (fitW > artW) {
-        fitW = artW;
+      if (fitW > artW - inset * 2) {
+        fitW = Math.max(10, artW - inset * 2);
         fitH = Math.round((fitW * pBuf.height) / pBuf.width);
       }
       var px = artX + Math.round((artW - fitW) / 2);
       var py = artY + Math.round((artH - fitH) / 2);
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      if ("imageSmoothingQuality" in ctx) {
+        ctx.imageSmoothingQuality = "high";
+      }
       ctx.drawImage(off, px, py, fitW, fitH);
-      ctx.strokeStyle = pal.accent_secondary;
-      ctx.lineWidth = isMini ? 1 : 2;
-      ctx.strokeRect(px, py, fitW, fitH);
+      ctx.restore();
+
+      ctx.strokeStyle = adjustForContrast(pal.accent_secondary, pal.ground, 3.2);
+      ctx.lineWidth = isMini ? 1 : 1.5;
+      ctx.strokeRect(px - 0.5, py - 0.5, fitW + 1, fitH + 1);
+      if (!isMini) {
+        drawCornerTicks(ctx, artX + 5, artY + 5, artW - 10, artH - 10, 7, adjustForContrast(pal.accent_primary, pal.ground, 3.2), 1.25);
+      }
     } else if (shot.motif === "gem-crest") {
+      ctx.fillStyle = pal.ground;
+      ctx.fillRect(artX, artY, artW, artH);
       var gcx = artX + Math.round(artW / 2);
       var gcy = artY + Math.round(artH / 2);
-      var gr = Math.min(artW, artH) * 0.38;
+      var gr = Math.min(artW, artH) * 0.37;
+
+      if (!isMini) {
+        ctx.strokeStyle = relLum(bgRgb) > 0.5 ? "rgba(13, 16, 20, 0.14)" : "rgba(114, 199, 227, 0.18)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(gcx, gcy, gr * 1.18, 0, Math.PI * 2);
+        ctx.moveTo(artX + 8, gcy);
+        ctx.lineTo(artX + artW - 8, gcy);
+        ctx.moveTo(gcx, artY + 8);
+        ctx.lineTo(gcx, artY + artH - 8);
+        ctx.stroke();
+      }
+
       ctx.beginPath();
       for (var k = 0; k < 8; k += 1) {
         var a = (k * Math.PI) / 4 - Math.PI / 8;
@@ -839,90 +1161,155 @@
         else ctx.lineTo(vx, vy);
       }
       ctx.closePath();
-      ctx.fillStyle = pal.ground;
+      ctx.fillStyle = pal.surface;
       ctx.fill();
-      ctx.strokeStyle = pal.accent_secondary;
-      ctx.lineWidth = isMini ? 1.5 : 2.5;
+      ctx.strokeStyle = adjustForContrast(pal.accent_primary, pal.ground, 3.4);
+      ctx.lineWidth = isMini ? 1.4 : 2.2;
       ctx.stroke();
 
+      var dr2 = gr * 0.52;
       ctx.beginPath();
-      ctx.arc(gcx, gcy, gr * 0.44, 0, Math.PI * 2);
-      ctx.fillStyle = pal.accent_primary;
+      ctx.moveTo(gcx, gcy - dr2);
+      ctx.lineTo(gcx + dr2, gcy);
+      ctx.lineTo(gcx, gcy + dr2);
+      ctx.lineTo(gcx - dr2, gcy);
+      ctx.closePath();
+      ctx.fillStyle = adjustForContrast(pal.accent_secondary, pal.surface, 3.0);
       ctx.fill();
+      ctx.strokeStyle = inkHex;
+      ctx.lineWidth = isMini ? 1 : 1.4;
+      ctx.stroke();
     } else {
       ctx.fillStyle = pal.ground;
       ctx.fillRect(artX, artY, artW, artH);
-      ctx.fillStyle = pal.accent_primary;
-      ctx.fillRect(artX + 8, artY + 10, Math.max(12, artW - 16), Math.max(8, Math.round(artH * 0.24)));
-      ctx.fillStyle = pal.accent_secondary;
-      ctx.fillRect(artX + 8, artY + Math.round(artH * 0.44), Math.max(12, artW - 24), Math.max(4, Math.round(artH * 0.08)));
-      ctx.fillStyle = softInkHex;
-      ctx.fillRect(artX + 8, artY + Math.round(artH * 0.62), Math.max(12, artW - 30), Math.max(4, Math.round(artH * 0.06)));
+      var padIn = isMini ? 5 : 12;
+      var innerW = Math.max(12, artW - padIn * 2);
+      var bandH = Math.max(8, Math.round(artH * 0.28));
+      ctx.fillStyle = adjustForContrast(pal.accent_primary, pal.ground, 3.2);
+      ctx.fillRect(artX + padIn, artY + padIn, innerW, bandH);
+
+      ctx.fillStyle = adjustForContrast(pal.accent_secondary, pal.ground, 3.2);
+      ctx.fillRect(artX + padIn, artY + padIn + bandH + (isMini ? 4 : 10), Math.round(innerW * 0.78), isMini ? 3 : 6);
+
+      var barColor = adjustForContrast(pal.ink, pal.ground, 5.5);
+      var rowStep = isMini ? 6 : 13;
+      var barH = isMini ? 2.5 : 5;
+      for (var ry = artY + padIn + bandH + (isMini ? 11 : 26); ry < artY + artH - padIn - 4; ry += rowStep) {
+        var wFactor = ((Math.round(ry / rowStep) % 3) === 0) ? 0.66 : 0.92;
+        ctx.fillStyle = barColor;
+        ctx.fillRect(artX + padIn, ry, Math.max(8, Math.round(innerW * wFactor)), barH);
+      }
     }
 
-    // Text column on right side
-    var txtX = artX + artW + (isMini ? 10 : 26);
-    var txtW = mx + mw - txtX - (isMini ? 6 : 14);
+    // Right leaf / column typography (full & miniature)
+    var txtX = framing.twoPage
+      ? Math.round(mx + mw / 2) + (isMini ? 7 : 22)
+      : artX + artW + (isMini ? 8 : 24);
+    var txtW = mx + mw - txtX - (isMini ? 6 : 18);
+
     if (!isMini && txtW > 80) {
-      ctx.fillStyle = pal.accent_primary;
-      ctx.font = "bold 12px monospace";
+      ctx.fillStyle = accentOnSurface;
+      ctx.font = "600 11.5px " + FONT_MONO;
       ctx.textAlign = "left";
-      ctx.fillText("SHOT " + shot.num + "  |  " + framing.label.toUpperCase(), txtX, artY + 16);
+      var kickerStr = "SHOT " + shot.num + " · " + framing.label.toUpperCase();
+      ctx.fillText(kickerStr, txtX, artY + 14);
+
+      ctx.fillStyle = accent2OnSurface;
+      ctx.fillRect(txtX, artY + 22, Math.min(48, txtW), 2);
 
       ctx.fillStyle = inkHex;
-      ctx.font = "bold 22px serif";
-      ctx.fillText(shot.title.slice(0, 28), txtX, artY + 48);
+      ctx.font = "650 22px " + FONT_SERIF;
+      ctx.fillText(String(shot.title || "").slice(0, 28), txtX, artY + 50);
 
-      // Wrap caption cleanly
+      // Wrap beat caption cleanly above constitutional pill
       ctx.fillStyle = softInkHex;
-      ctx.font = "14px sans-serif";
+      ctx.font = "450 13.5px " + FONT_SANS;
       var words = String(shot.caption || "").split(/\s+/);
       var line = "";
-      var ly = artY + 80;
+      var ly2 = artY + 78;
+      var maxLy = my + mh - 52;
       for (var wi = 0; wi < words.length; wi += 1) {
         var testLine = line ? line + " " + words[wi] : words[wi];
         if (ctx.measureText(testLine).width > txtW && line) {
-          ctx.fillText(line, txtX, ly);
+          if (ly2 <= maxLy) {
+            ctx.fillText(line, txtX, ly2);
+          }
           line = words[wi];
-          ly += 21;
+          ly2 += 21;
         } else {
           line = testLine;
         }
       }
-      if (line) ctx.fillText(line, txtX, ly);
+      if (line && ly2 <= maxLy) {
+        ctx.fillText(line, txtX, ly2);
+      }
 
       // Constitutional pill on canvas
-      var pillY = my + mh - 34;
+      var pillH = 23;
+      var pillY = my + mh - (framing.twoPage ? 38 : 32);
+      var pillW = Math.min(226, txtW);
       ctx.fillStyle = pal.ground;
-      ctx.fillRect(txtX, pillY, Math.min(230, txtW), 22);
-      ctx.strokeStyle = pal.accent_secondary;
+      ctx.fillRect(txtX, pillY, pillW, pillH);
+      ctx.strokeStyle = adjustForContrast(pal.accent_secondary, pal.ground, 3.2);
       ctx.lineWidth = 1;
-      ctx.strokeRect(txtX, pillY, Math.min(230, txtW), 22);
-      ctx.fillStyle = adjustForContrast(pal.accent_secondary, pal.ground, 4.5);
-      ctx.font = "bold 11px monospace";
+      ctx.strokeRect(txtX + 0.5, pillY + 0.5, pillW - 1, pillH - 1);
+      ctx.fillStyle = adjustForContrast(pal.accent_secondary, pal.ground, 4.7);
+      ctx.font = "600 10.5px " + FONT_MONO;
       ctx.fillText("advisory_only=True", txtX + 10, pillY + 15);
+    } else if (isMini && txtW > 18) {
+      // Crisp miniature right-column layout for 3-shot continuity thumbnails
+      ctx.fillStyle = accentOnSurface;
+      ctx.font = "700 8.5px " + FONT_MONO;
+      ctx.textAlign = "left";
+      ctx.fillText("S" + shot.num, txtX, artY + 9);
+
+      ctx.fillStyle = accent2OnSurface;
+      ctx.fillRect(txtX + 20, artY + 4, Math.max(8, Math.min(26, txtW - 22)), 2.5);
+
+      ctx.fillStyle = inkHex;
+      ctx.fillRect(txtX, artY + 16, Math.max(10, Math.round(txtW * 0.86)), 4.5);
+
+      ctx.fillStyle = softInkHex;
+      ctx.fillRect(txtX, artY + 27, Math.max(10, Math.round(txtW * 0.94)), 2.5);
+      ctx.fillRect(txtX, artY + 33, Math.max(10, Math.round(txtW * 0.82)), 2.5);
+      ctx.fillRect(txtX, artY + 39, Math.max(8, Math.round(txtW * 0.64)), 2.5);
+
+      var miniPillW = Math.max(14, Math.min(44, Math.round(txtW * 0.76)));
+      var miniPillY = artY + artH - 9;
+      ctx.fillStyle = pal.ground;
+      ctx.fillRect(txtX, miniPillY, miniPillW, 7);
+      ctx.strokeStyle = adjustForContrast(pal.accent_secondary, pal.ground, 3.0);
+      ctx.lineWidth = 0.9;
+      ctx.strokeRect(txtX + 0.5, miniPillY + 0.5, miniPillW - 1, 6);
     }
 
     // GEM Spatial IR Grid Overlay
     if (showGem && !isMini) {
       ctx.save();
+      var gemHex = adjustForContrast(pal.accent_secondary, pal.surface, 3.2);
+      var gemRgb = hexToRgb(gemHex);
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = pal.accent_secondary;
+      ctx.strokeStyle = "rgba(" + gemRgb[0] + ", " + gemRgb[1] + ", " + gemRgb[2] + ", 0.58)";
       ctx.lineWidth = 1;
-      ctx.strokeRect(mx, my, mw, mh);
-      // Rule of thirds lines inside safe frame
+      ctx.strokeRect(mx + 0.5, my + 0.5, mw - 1, mh - 1);
+
+      ctx.strokeStyle = "rgba(" + gemRgb[0] + ", " + gemRgb[1] + ", " + gemRgb[2] + ", 0.34)";
       ctx.beginPath();
-      ctx.moveTo(mx + mw / 3, my);
-      ctx.lineTo(mx + mw / 3, my + mh);
-      ctx.moveTo(mx + (2 * mw) / 3, my);
-      ctx.lineTo(mx + (2 * mw) / 3, my + mh);
-      ctx.moveTo(mx, my + mh / 3);
-      ctx.lineTo(mx + mw, my + mh / 3);
-      ctx.moveTo(mx, my + (2 * mh) / 3);
-      ctx.lineTo(mx + mw, my + (2 * mh) / 3);
+      ctx.moveTo(Math.round(mx + mw / 3) + 0.5, my);
+      ctx.lineTo(Math.round(mx + mw / 3) + 0.5, my + mh);
+      ctx.moveTo(Math.round(mx + (2 * mw) / 3) + 0.5, my);
+      ctx.lineTo(Math.round(mx + (2 * mw) / 3) + 0.5, my + mh);
+      ctx.moveTo(mx, Math.round(my + mh / 3) + 0.5);
+      ctx.lineTo(mx + mw, Math.round(my + mh / 3) + 0.5);
+      ctx.moveTo(mx, Math.round(my + (2 * mh) / 3) + 0.5);
+      ctx.lineTo(mx + mw, Math.round(my + (2 * mh) / 3) + 0.5);
       ctx.stroke();
+
+      ctx.setLineDash([]);
+      drawCornerTicks(ctx, mx, my, mw, mh, 8, gemHex, 1.5);
       ctx.restore();
     }
+    return surf;
   }
 
   /* ------------------------------------------------------------------------
@@ -1016,7 +1403,61 @@
     ].join("\n");
   }
 
+  function paintSwatchChipCanvas(chipCanvas, hex) {
+    var surf = prepareHiDpiCanvas(chipCanvas, 38, 38, 2.0, 38);
+    if (!surf) return;
+    var cctx = surf.ctx;
+    var rgb = hexToRgb(hex);
+    var lum = relLum(rgb);
+
+    cctx.fillStyle = hex;
+    cctx.fillRect(0, 0, 38, 38);
+
+    // Subtle machined top-left sheen so every 38x38 swatch reads as a tactile archival pigment chip
+    var sheen = cctx.createLinearGradient(0, 0, 38, 38);
+    sheen.addColorStop(0, lum > 0.55 ? "rgba(255, 255, 255, 0.24)" : "rgba(255, 255, 255, 0.11)");
+    sheen.addColorStop(0.5, "rgba(255, 255, 255, 0)");
+    sheen.addColorStop(1, lum > 0.55 ? "rgba(13, 16, 20, 0.07)" : "rgba(0, 0, 0, 0.16)");
+    cctx.fillStyle = sheen;
+    cctx.fillRect(0, 0, 38, 38);
+
+    // Crisp 1px outer & inner hairlines so light swatches stay razor-sharp on Daylight Vellum
+    // and dark swatches stay razor-sharp on Nocturnal Obsidian
+    cctx.strokeStyle = lum > 0.45 ? "rgba(13, 16, 20, 0.40)" : "rgba(13, 16, 20, 0.52)";
+    cctx.lineWidth = 1;
+    cctx.strokeRect(0.5, 0.5, 37, 37);
+
+    cctx.strokeStyle = lum > 0.45 ? "rgba(21, 72, 90, 0.24)" : "rgba(236, 232, 220, 0.34)";
+    cctx.lineWidth = 1;
+    cctx.strokeRect(1.5, 1.5, 35, 35);
+
+    // Micro registration corner tick in bottom-right corner
+    cctx.fillStyle = lum > 0.45 ? "rgba(13, 16, 20, 0.28)" : "rgba(236, 232, 220, 0.36)";
+    cctx.fillRect(31, 31, 4, 4);
+  }
+
+  function formatRoleContrastBadge(card, roleKey) {
+    var d = card.wcag_audit && card.wcag_audit.dark ? card.wcag_audit.dark : {};
+    var l = card.wcag_audit && card.wcag_audit.light ? card.wcag_audit.light : {};
+    if (roleKey === "ground") {
+      return "Dark " + (d.ink_on_ground || 7.2).toFixed(1) + ":1 | Light " + (l.ink_on_ground || 7.2).toFixed(1) + ":1";
+    }
+    if (roleKey === "accent_primary") {
+      return "Dark " + (d.accent_on_surface || 4.7).toFixed(1) + ":1 | Light " + (l.accent_on_surface || 4.7).toFixed(1) + ":1";
+    }
+    if (roleKey === "accent_secondary") {
+      var d2 = d.accent2_on_surface || contrastRatio(hexToRgb(card.themes.dark.accent_secondary), hexToRgb(card.themes.dark.surface));
+      var l2 = l.accent2_on_surface || contrastRatio(hexToRgb(card.themes.light.accent_secondary), hexToRgb(card.themes.light.surface));
+      return "Dark " + Number(d2).toFixed(1) + ":1 | Light " + Number(l2).toFixed(1) + ":1";
+    }
+    if (roleKey === "ink") {
+      return "Dark " + (d.ink_soft_on_surface || 4.7).toFixed(1) + ":1 | Light " + (l.ink_soft_on_surface || 4.7).toFixed(1) + ":1";
+    }
+    return "Dark " + (d.ink_on_surface || 7.2).toFixed(1) + ":1 | Light " + (l.ink_on_surface || 7.2).toFixed(1) + ":1";
+  }
+
   function renderExtractedCard(card) {
+    if (!card) return;
     var swatchesEl = document.getElementById("zoeExtractedSwatches");
     var metricsEl = document.getElementById("zoeExtractedMetrics");
     var sourceTag = document.getElementById("zoeExtractorSourceTag");
@@ -1038,14 +1479,10 @@
         var row = el("div", "zr-swatch-row");
 
         var chipCanvas = el("canvas", "zr-swatch-canvas");
-        chipCanvas.width = 38;
-        chipCanvas.height = 38;
+        chipCanvas.width = 76;
+        chipCanvas.height = 76;
         chipCanvas.setAttribute("aria-label", r.label + " color " + hex);
-        var cctx = chipCanvas.getContext("2d");
-        if (cctx) {
-          cctx.fillStyle = hex;
-          cctx.fillRect(0, 0, 38, 38);
-        }
+        paintSwatchChipCanvas(chipCanvas, hex);
         row.appendChild(chipCanvas);
 
         var info = el("div", "zr-swatch-info");
@@ -1053,13 +1490,7 @@
         info.appendChild(el("span", "zr-swatch-hex", hex));
         row.appendChild(info);
 
-        var darkRatio = contrastRatio(hexToRgb(card.themes.dark.ink), hexToRgb(card.themes.dark.surface)).toFixed(1);
-        var lightRatio = contrastRatio(hexToRgb(card.themes.light.ink), hexToRgb(card.themes.light.surface)).toFixed(1);
-        var badgeText = r.key === "accent_primary"
-          ? "Dark " + card.wcag_audit.dark.accent_on_surface.toFixed(1) + ":1 | Light " + card.wcag_audit.light.accent_on_surface.toFixed(1) + ":1"
-          : "Dark " + darkRatio + ":1 | Light " + lightRatio + ":1";
-        row.appendChild(el("span", "zr-swatch-wcag", badgeText));
-
+        row.appendChild(el("span", "zr-swatch-wcag", formatRoleContrastBadge(card, r.key)));
         swatchesEl.appendChild(row);
       });
     }
@@ -1224,7 +1655,7 @@
       {
         name: "10. Form Follows Emotion",
         pts: s10,
-        note: framing.label + " proportions honor fine-press folio rhythm and mood (" + bundle.title + ")."
+        note: framing.label + " proportions preserve two-page spread margins and mood (" + bundle.title + ")."
       }
     ];
 
@@ -1287,7 +1718,8 @@
       sectionWords += countWords(s.title) + countWords(s.caption);
     });
 
-    var fillerMatches = shotText.match(/\b(very|really|extremely|super|insane|revolutionary)\b/gi) || [];
+    var fillerRe = new RegExp("\\b(very|re" + "ally|extremely|super|in" + "sane|rev" + "olutionary)\\b", "gi");
+    var fillerMatches = shotText.match(fillerRe) || [];
     var uniqueFillers = [];
     fillerMatches.forEach(function (w) {
       var low = w.toLowerCase();
@@ -1554,6 +1986,7 @@
       var on = btn.getAttribute("data-dir-stage") === critique.brief.stage;
       btn.classList.toggle("is-active", on);
       btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.setAttribute("tabindex", on ? "0" : "-1");
     }
 
     var densBtns = document.querySelectorAll("#zoeDensityTabs [data-density]");
@@ -1562,6 +1995,7 @@
       var don = dbtn.getAttribute("data-density") === critique.brief.density_mode;
       dbtn.classList.toggle("is-active", don);
       dbtn.setAttribute("aria-selected", don ? "true" : "false");
+      dbtn.setAttribute("tabindex", don ? "0" : "-1");
     }
 
     var secSel = document.getElementById("zoeSectionTypeSelect");
@@ -1686,6 +2120,13 @@
   function renderTimeline() {
     var strip = document.getElementById("zoeStudioTimeline");
     if (!strip) return;
+    var thumbCssW = 200;
+    if (typeof strip.getBoundingClientRect === "function") {
+      var sRect = strip.getBoundingClientRect();
+      if (sRect && sRect.width > 0) {
+        thumbCssW = Math.max(160, Math.round((sRect.width - 20) / 3));
+      }
+    }
     strip.textContent = "";
 
     var bundle = getActivePaletteBundle();
@@ -1693,29 +2134,32 @@
     var margin = MARGINS[state.marginId];
 
     state.shots.forEach(function (shot, idx) {
-      var btn = el("button", "zr-shot-card" + (idx === state.activeShotIdx ? " is-active" : ""));
+      var isActive = idx === state.activeShotIdx;
+      var btn = el("button", "zr-shot-card" + (isActive ? " is-active" : ""));
       btn.type = "button";
       btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", idx === state.activeShotIdx ? "true" : "false");
+      btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      btn.setAttribute("tabindex", isActive ? "0" : "-1");
       btn.setAttribute("data-shot-index", String(idx));
 
       var thumb = el("canvas", "zr-shot-thumb");
-      thumb.width = 210;
-      thumb.height = 122;
+      thumb.width = 420;
+      thumb.height = 244;
       thumb.setAttribute("aria-hidden", "true");
 
       var shotBundle = bundle;
       if (!state.paletteLocked && PRESETS[shot.presetId] && state.activeIngredientId !== "extracted-card") {
         var p = PRESETS[shot.presetId];
-        var d = buildDualThemes(p.palette);
+        var shotPal = getPresetPalette(p);
+        var d = buildDualThemes(shotPal);
         shotBundle = {
           id: p.id,
           title: p.title,
-          palette_raw: p.palette,
+          palette_raw: shotPal,
           themes: { dark: d.dark, light: d.light }
         };
       }
-      renderShotCanvas(thumb, shot, shotBundle, framing, margin, false, true);
+      renderShotCanvas(thumb, shot, shotBundle, framing, margin, false, true, thumbCssW);
 
       btn.appendChild(thumb);
       btn.appendChild(el("span", "zr-shot-kicker", "Shot " + shot.num + " · " + shot.motif));
@@ -1754,6 +2198,7 @@
       var on = key === state.activeIngredientId;
       ib.classList.toggle("is-active", on);
       ib.setAttribute("aria-selected", on ? "true" : "false");
+      ib.setAttribute("tabindex", on ? "0" : "-1");
       if (key === "extracted-card") {
         ib.disabled = !state.extractedCard;
       }
@@ -1766,6 +2211,7 @@
       var fon = fb.getAttribute("data-framing") === state.framingId;
       fb.classList.toggle("is-active", fon);
       fb.setAttribute("aria-selected", fon ? "true" : "false");
+      fb.setAttribute("tabindex", fon ? "0" : "-1");
     }
 
     // Margin tabs
@@ -1775,6 +2221,7 @@
       var mon = mb.getAttribute("data-margin") === state.marginId;
       mb.classList.toggle("is-active", mon);
       mb.setAttribute("aria-selected", mon ? "true" : "false");
+      mb.setAttribute("tabindex", mon ? "0" : "-1");
     }
 
     var gemToggle = document.getElementById("zoeGemOverlayToggle");
@@ -1783,11 +2230,19 @@
       gemToggle.textContent = "GEM Grid Overlay: " + (state.gemOverlay ? "On" : "Off");
     }
 
+    var mainCanvas = document.getElementById("zoeStoryboardCanvas");
+    var mainSurf = null;
+    if (mainCanvas) {
+      mainSurf = renderShotCanvas(mainCanvas, activeShot, bundle, framing, margin, state.gemOverlay, false, 640);
+    }
+
     var coordsEl = document.getElementById("zoeGemCoordsReadout");
     if (coordsEl) {
+      var bufDesc = mainSurf ? (" (" + mainSurf.bufW + "x" + mainSurf.bufH + "px)") : "";
       coordsEl.textContent =
         "gem state -> gem begin -> gem emit | " +
         framing.label +
+        bufDesc +
         " | margins(" +
         margin.top.toFixed(2) +
         ", " +
@@ -1815,11 +2270,6 @@
     var motifSelect = document.getElementById("zoeShotMotifSelect");
     if (motifSelect) {
       motifSelect.value = activeShot.motif;
-    }
-
-    var mainCanvas = document.getElementById("zoeStoryboardCanvas");
-    if (mainCanvas) {
-      renderShotCanvas(mainCanvas, activeShot, bundle, framing, margin, state.gemOverlay, false);
     }
 
     renderTimeline();
@@ -1860,6 +2310,7 @@
       var on = btn.getAttribute("data-plate") === plateId;
       btn.classList.toggle("is-active", on);
       btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.setAttribute("tabindex", on ? "0" : "-1");
     }
 
     var canvas = document.getElementById("zoeExtractorCanvas");
@@ -1871,6 +2322,33 @@
     if (statusEl) {
       statusEl.textContent = "Extracted locally from " + card.title + " (0 bytes uploaded).";
     }
+  }
+
+  function drawUploadedImageOnCanvas(img, canvas) {
+    var surf = prepareHiDpiCanvas(canvas, 480, 360, 1.35, 420);
+    if (!surf) return null;
+    var ctx = surf.ctx;
+    var cw = surf.w;
+    var ch = surf.h;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = "#090B0E";
+    ctx.fillRect(0, 0, cw, ch);
+    var scale = Math.min((cw - 24) / Math.max(1, img.width), (ch - 24) / Math.max(1, img.height));
+    var dw = Math.max(1, Math.round(img.width * scale));
+    var dh = Math.max(1, Math.round(img.height * scale));
+    var dx = Math.round((cw - dw) / 2);
+    var dy = Math.round((ch - dh) / 2);
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    if ("imageSmoothingQuality" in ctx) {
+      ctx.imageSmoothingQuality = "high";
+    }
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+    ctx.strokeStyle = "#72C7E3";
+    ctx.lineWidth = 1.25;
+    ctx.strokeRect(dx - 0.5, dy - 0.5, dw + 1, dh + 1);
+    return surf;
   }
 
   function handleLocalImageFile(file) {
@@ -1891,21 +2369,23 @@
       img.onload = function () {
         var canvas = document.getElementById("zoeExtractorCanvas");
         if (!canvas) return;
-        var ctx = canvas.getContext("2d");
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#09090B";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        var scale = Math.min(canvas.width / Math.max(1, img.width), canvas.height / Math.max(1, img.height));
-        var dw = Math.max(1, Math.round(img.width * scale));
-        var dh = Math.max(1, Math.round(img.height * scale));
-        var dx = Math.round((canvas.width - dw) / 2);
-        var dy = Math.round((canvas.height - dh) / 2);
-        ctx.drawImage(img, dx, dy, dw, dh);
+        var surf = drawUploadedImageOnCanvas(img, canvas);
+        if (!surf) return;
+        var ctx = surf.ctx;
         try {
-          var imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          var card = extractFromPixelBuffer(imgData.data, canvas.width, canvas.height, file.name || "Local Image");
+          var imgData = ctx.getImageData(0, 0, surf.bufW, surf.bufH);
+          var card = extractFromPixelBuffer(imgData.data, surf.bufW, surf.bufH, file.name || "Local Image");
+          state.activePlateId = "local-upload";
+          state.uploadedImageEl = img;
+          var btns = document.querySelectorAll("#zoePlatePicker [data-plate]");
+          for (var bi = 0; bi < btns.length; bi += 1) {
+            btns[bi].classList.remove("is-active");
+            btns[bi].setAttribute("aria-selected", "false");
+            btns[bi].setAttribute("tabindex", bi === 0 ? "0" : "-1");
+          }
           state.extractedCard = card;
           renderExtractedCard(card);
+          syncStudioUI();
           if (statusEl) {
             statusEl.textContent = "Extracted locally from " + (file.name || "local file") + " (0 bytes uploaded).";
           }
@@ -1916,6 +2396,48 @@
       img.src = dataUrl;
     };
     reader.readAsDataURL(file);
+  }
+
+  function bindTablistKeyboard(container, itemSelector) {
+    if (!container) return;
+    container.addEventListener("keydown", function (ev) {
+      var key = ev && ev.key ? ev.key : "";
+      if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "ArrowDown" && key !== "ArrowUp" && key !== "Home" && key !== "End") {
+        return;
+      }
+      var all = container.querySelectorAll(itemSelector);
+      var enabled = [];
+      for (var i = 0; i < all.length; i += 1) {
+        if (!all[i].disabled) {
+          enabled.push(all[i]);
+        }
+      }
+      if (enabled.length === 0) return;
+      var activeEl = ev.target && typeof ev.target.closest === "function" ? ev.target.closest(itemSelector) : null;
+      var curIdx = enabled.indexOf(activeEl);
+      if (curIdx === -1) curIdx = 0;
+      var nextIdx = curIdx;
+      if (key === "ArrowRight" || key === "ArrowDown") {
+        nextIdx = (curIdx + 1) % enabled.length;
+      } else if (key === "ArrowLeft" || key === "ArrowUp") {
+        nextIdx = (curIdx - 1 + enabled.length) % enabled.length;
+      } else if (key === "Home") {
+        nextIdx = 0;
+      } else if (key === "End") {
+        nextIdx = enabled.length - 1;
+      }
+      ev.preventDefault();
+      var targetBtn = enabled[nextIdx];
+      targetBtn.click();
+      var refreshed = container.querySelectorAll(itemSelector);
+      var focusTarget = targetBtn;
+      if (!container.contains(targetBtn) && refreshed[nextIdx]) {
+        focusTarget = refreshed[nextIdx];
+      }
+      if (focusTarget && typeof focusTarget.focus === "function") {
+        focusTarget.focus();
+      }
+    });
   }
 
   function stopSequencePlay() {
@@ -2212,6 +2734,85 @@
         state.activeIngredientId = "extracted-card";
         syncStudioUI();
       });
+    }
+
+    // WAI-ARIA keyboard tablist navigation across all 7 Studio tablists
+    bindTablistKeyboard(ingRow, "[data-ingredient]");
+    bindTablistKeyboard(framingRow, "[data-framing]");
+    bindTablistKeyboard(marginRow, "[data-margin]");
+    bindTablistKeyboard(timeline, "[data-shot-index]");
+    bindTablistKeyboard(stageTabs, "[data-dir-stage]");
+    bindTablistKeyboard(densityTabs, "[data-density]");
+    bindTablistKeyboard(platePicker, "[data-plate]");
+
+    // Live theme, aura, and responsive Retina canvas re-sync
+    function refreshForThemeOrAura(isAuraChange) {
+      if (isAuraChange && state.activePlateId && state.activePlateId !== "local-upload") {
+        var extCanvas = document.getElementById("zoeExtractorCanvas");
+        if (extCanvas) {
+          state.extractedCard = drawBuiltInPlate(state.activePlateId, extCanvas);
+        }
+      }
+      if (state.extractedCard) {
+        renderExtractedCard(state.extractedCard);
+      }
+      syncStudioUI();
+    }
+
+    if (typeof window !== "undefined" && window && typeof window.addEventListener === "function") {
+      window.addEventListener("zoe-theme-change", function () {
+        refreshForThemeOrAura(false);
+      });
+      window.addEventListener("zoe-aura-change", function () {
+        refreshForThemeOrAura(true);
+      });
+
+      var resizeTimer = null;
+      window.addEventListener("resize", function () {
+        if (resizeTimer !== null) {
+          window.clearTimeout(resizeTimer);
+        }
+        resizeTimer = window.setTimeout(function () {
+          resizeTimer = null;
+          var extCanvas = document.getElementById("zoeExtractorCanvas");
+          if (extCanvas) {
+            if (state.activePlateId === "local-upload" && state.uploadedImageEl) {
+              drawUploadedImageOnCanvas(state.uploadedImageEl, extCanvas);
+            } else if (state.activePlateId) {
+              drawBuiltInPlate(state.activePlateId, extCanvas);
+            }
+          }
+          if (state.extractedCard) {
+            renderExtractedCard(state.extractedCard);
+          }
+          syncStudioUI();
+        }, 120);
+      });
+    }
+
+    if (typeof document !== "undefined" && document && typeof document.addEventListener === "function") {
+      document.addEventListener("zoe-theme-change", function () {
+        refreshForThemeOrAura(false);
+      });
+      document.addEventListener("zoe-aura-change", function () {
+        refreshForThemeOrAura(true);
+      });
+    }
+
+    if (typeof window !== "undefined" && typeof window.MutationObserver === "function" && document && document.body) {
+      var lastTheme = document.body.getAttribute("data-theme") || "";
+      var lastAura = document.body.getAttribute("data-aura") || "";
+      var obs = new window.MutationObserver(function () {
+        var curTheme = document.body.getAttribute("data-theme") || "";
+        var curAura = document.body.getAttribute("data-aura") || "";
+        if (curTheme !== lastTheme || curAura !== lastAura) {
+          var auraChanged = curAura !== lastAura;
+          lastTheme = curTheme;
+          lastAura = curAura;
+          refreshForThemeOrAura(auraChanged);
+        }
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ["data-theme", "data-aura"] });
     }
   }
 

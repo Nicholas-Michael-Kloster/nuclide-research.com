@@ -1,5 +1,5 @@
 /**
- * Zoe Swellmark Poetic Resonance Studio -- Zero-CDN Static Module
+ * Line Cadence & Meter Analyzer -- Zero-CDN Static Module
  * Canonical Poetry & Baseline Control Presets.
  * Dual-export UMD/IIFE for local file, HTTP, and Node.
  */
@@ -48,11 +48,11 @@
     },
     prose: {
       title: "Flat Prose Baseline (Control)",
-      subtitle: "Informational paraphrase - Irregular rhythm and predictable words suppress chills",
+      subtitle: "Informational paraphrase - Irregular rhythm and predictable words lower cadence scores",
       isMetered: false,
       text: [
         "In the late afternoon some small animals moved quickly across the wet rocks near the field.",
-        "They stayed very quiet for a while until a bell rang once in the distance."
+        "They stayed still for an hour until a single bell rang in the distance."
       ].join("\n")
     }
   };

@@ -210,43 +210,141 @@
     return { values };
   }
 
-  function initThemeToggle() {
-    const btn = document.getElementById("theme-toggle");
-    const root = document.documentElement;
+  function syncGlobalChromeButtons(normalized) {
+    const isNocturnal = normalized === "nocturnal";
+    const nextActionText = isNocturnal ? "Light" : "Dark";
+    const nextAriaLabel = isNocturnal
+      ? "Switch to Daylight Vellum theme"
+      : "Switch to Nocturnal Obsidian theme";
 
-    function applyLocalTheme(siteTheme) {
-      const next = siteTheme === "vellum" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      if (btn) {
-        btn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
-        btn.textContent =
-          next === "dark" ? "Light Theme: Botanical Sage" : "Dark Theme: Deep Pine";
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", isNocturnal ? "#09090B" : "#FAF9F6");
+    }
+
+    const globalIds = ["themeToggle", "nsThemeBtn"];
+    for (let i = 0; i < globalIds.length; i += 1) {
+      const gBtn = document.getElementById(globalIds[i]);
+      if (!gBtn) continue;
+      gBtn.setAttribute("aria-pressed", isNocturnal ? "true" : "false");
+      gBtn.setAttribute("aria-label", nextAriaLabel);
+      const innerLabel = gBtn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
+      if (innerLabel) {
+        innerLabel.textContent = nextActionText;
+      } else {
+        gBtn.textContent = nextActionText;
       }
     }
 
-    const initialSite = window.ZoeTheme && typeof window.ZoeTheme.get === "function"
-      ? window.ZoeTheme.get()
-      : (document.body.getAttribute("data-theme") || "nocturnal");
-    applyLocalTheme(initialSite);
+    const footerLabel = document.getElementById("themeToggleLabel");
+    if (footerLabel) {
+      footerLabel.textContent = nextActionText;
+    }
+
+    const allGlobalToggles = document.querySelectorAll("[data-theme-toggle]");
+    for (let j = 0; j < allGlobalToggles.length; j += 1) {
+      const tBtn = allGlobalToggles[j];
+      tBtn.setAttribute("aria-pressed", isNocturnal ? "true" : "false");
+      tBtn.setAttribute("aria-label", nextAriaLabel);
+      const inner = tBtn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
+      if (inner) {
+        inner.textContent = nextActionText;
+      } else {
+        tBtn.textContent = nextActionText;
+      }
+    }
+  }
+
+  function initThemeToggle() {
+    const btn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    let lastSyncedTheme = null;
+
+    function applyLocalTheme(siteTheme, syncGlobalChrome) {
+      const normalized = siteTheme === "vellum" ? "vellum" : "nocturnal";
+      const isNocturnal = normalized === "nocturnal";
+      const htmlMode = isNocturnal ? "dark" : "light";
+
+      if (root.getAttribute("data-theme") !== htmlMode) {
+        root.setAttribute("data-theme", htmlMode);
+      }
+
+      if (document.body && document.body.getAttribute("data-theme") !== normalized) {
+        document.body.setAttribute("data-theme", normalized);
+      }
+
+      if (btn) {
+        btn.setAttribute("aria-pressed", isNocturnal ? "true" : "false");
+        btn.setAttribute(
+          "aria-label",
+          isNocturnal
+            ? "Switch to Daylight Vellum theme"
+            : "Switch to Nocturnal Obsidian theme"
+        );
+        btn.textContent = isNocturnal
+          ? "Theme: Nocturnal Obsidian"
+          : "Theme: Daylight Vellum";
+      }
+
+      if (syncGlobalChrome && lastSyncedTheme !== normalized) {
+        lastSyncedTheme = normalized;
+        if (window.ZoeTheme && typeof window.ZoeTheme.sync === "function") {
+          window.ZoeTheme.sync(normalized);
+        } else {
+          syncGlobalChromeButtons(normalized);
+        }
+      } else {
+        lastSyncedTheme = normalized;
+      }
+    }
+
+    const bodyAttr = document.body ? document.body.getAttribute("data-theme") : null;
+    const initialSite =
+      bodyAttr === "vellum" || bodyAttr === "nocturnal"
+        ? bodyAttr
+        : (window.ZoeTheme && typeof window.ZoeTheme.get === "function"
+            ? window.ZoeTheme.get()
+            : "nocturnal");
+
+    applyLocalTheme(initialSite, false);
 
     window.addEventListener("zoe-theme-change", (ev) => {
       const next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
       if (next === "nocturnal" || next === "vellum") {
-        applyLocalTheme(next);
+        applyLocalTheme(next, false);
       }
     });
 
+    if (typeof MutationObserver === "function" && document.body) {
+      const bodyObserver = new MutationObserver(() => {
+        const bTheme = document.body.getAttribute("data-theme");
+        if ((bTheme === "nocturnal" || bTheme === "vellum") && bTheme !== lastSyncedTheme) {
+          applyLocalTheme(bTheme, true);
+        }
+      });
+      bodyObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+    }
+
     if (btn) {
       btn.addEventListener("click", () => {
-        const curSite = window.ZoeTheme && typeof window.ZoeTheme.get === "function"
-          ? window.ZoeTheme.get()
-          : (document.body.getAttribute("data-theme") || "nocturnal");
+        const curSite =
+          document.body && document.body.getAttribute("data-theme") === "vellum"
+            ? "vellum"
+            : (window.ZoeTheme && typeof window.ZoeTheme.get === "function"
+                ? window.ZoeTheme.get()
+                : "nocturnal");
         const nextSite = curSite === "nocturnal" ? "vellum" : "nocturnal";
         if (window.ZoeTheme && typeof window.ZoeTheme.apply === "function") {
           window.ZoeTheme.apply(nextSite);
+          applyLocalTheme(nextSite, false);
         } else {
-          document.body.setAttribute("data-theme", nextSite);
-          applyLocalTheme(nextSite);
+          if (document.body) {
+            document.body.setAttribute("data-theme", nextSite);
+          }
+          applyLocalTheme(nextSite, true);
         }
       });
     }
@@ -256,6 +354,9 @@
     const tabs = Array.from(document.querySelectorAll('[role="tab"][data-circle]'));
     const panels = Array.from(document.querySelectorAll('[role="tabpanel"][data-circle-panel]'));
     const rings = Array.from(document.querySelectorAll(".ring-shape[data-ring]"));
+    const ringPills = Array.from(document.querySelectorAll(".ring-label-bg[data-ring-pill]"));
+    const ringLabels = Array.from(document.querySelectorAll(".ring-label[data-ring-label]"));
+    const ringBadges = Array.from(document.querySelectorAll(".ring-badge[data-ring-target]"));
     if (tabs.length === 0 || panels.length === 0) return;
 
     function activateTab(targetKey, moveFocus) {
@@ -270,20 +371,22 @@
 
       panels.forEach((panel) => {
         const isActive = panel.getAttribute("data-circle-panel") === targetKey;
-        if (isActive) {
-          panel.classList.remove("is-hidden");
-        } else {
-          panel.classList.add("is-hidden");
-        }
+        panel.classList.toggle("is-hidden", !isActive);
       });
 
       rings.forEach((ring) => {
         const isActive = ring.getAttribute("data-ring") === targetKey;
-        if (isActive) {
-          ring.classList.add("is-active");
-        } else {
-          ring.classList.remove("is-active");
-        }
+        ring.classList.toggle("is-active", isActive);
+      });
+
+      ringPills.forEach((pill) => {
+        const isActive = pill.getAttribute("data-ring-pill") === targetKey;
+        pill.classList.toggle("is-active", isActive);
+      });
+
+      ringLabels.forEach((lbl) => {
+        const isActive = lbl.getAttribute("data-ring-label") === targetKey;
+        lbl.classList.toggle("is-active", isActive);
       });
     }
 
@@ -310,7 +413,55 @@
       });
     });
 
+    rings.forEach((ring) => {
+      ring.addEventListener("click", () => {
+        const key = ring.getAttribute("data-ring");
+        if (key) activateTab(key, false);
+      });
+    });
+
+    ringBadges.forEach((badge) => {
+      badge.addEventListener("click", () => {
+        const key = badge.getAttribute("data-ring-target");
+        if (key) activateTab(key, false);
+      });
+    });
+
     activateTab("mind", false);
+  }
+
+  function buildAsciiBar(pctNum) {
+    const filled = Math.max(0, Math.min(16, Math.round((pctNum / 100) * 16)));
+    return "#".repeat(filled) + ".".repeat(16 - filled);
+  }
+
+  function initVoiceSurfaceSwitcher() {
+    const buttons = Array.from(document.querySelectorAll(".surface-btn[data-voice-surface]"));
+    const views = {
+      studio: document.getElementById("voice-view-studio"),
+      zoe64: document.getElementById("voice-view-zoe64"),
+      audit: document.getElementById("voice-view-audit")
+    };
+    if (buttons.length === 0) return;
+
+    function selectSurface(surfaceKey) {
+      buttons.forEach((btn) => {
+        const active = btn.getAttribute("data-voice-surface") === surfaceKey;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      Object.keys(views).forEach((k) => {
+        if (views[k]) {
+          views[k].classList.toggle("is-hidden", k !== surfaceKey);
+        }
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-voice-surface");
+        if (key) selectSurface(key);
+      });
+    });
   }
 
   function initP8Verifier() {
@@ -341,6 +492,8 @@
     const beatObserve = document.getElementById("beat-observe");
     const beatInterpret = document.getElementById("beat-interpret");
     const beatInvite = document.getElementById("beat-invite");
+    const outC64Preview = document.getElementById("out-c64-preview");
+    const outAuditPreview = document.getElementById("out-audit-preview");
 
     if (!form || !input || !status) return;
 
@@ -444,6 +597,32 @@
       beatInvite.textContent =
         "How did that block feel on your side: would we like to keep this pace, add a short rest, or compare against another gait sample together?";
 
+      if (outC64Preview) {
+        outC64Preview.textContent =
+          "CREATIVE INTELLIGENCE - ZOE 64 (.P8)\n" +
+          "BYTES: " + cohortRes.byteCount + " | EPISODES: " + cohortRes.n + "\n" +
+          "ACCEPT [" + buildAsciiBar(safePctNum) + "] " + safePctNum.toFixed(0) + "%\n" +
+          "GOOD   [" + buildAsciiBar(goodPctNum) + "] " + goodPctNum.toFixed(0) + "%\n" +
+          "MASTER [" + buildAsciiBar(veryGoodPctNum) + "] " + veryGoodPctNum.toFixed(0) + "%\n\n" +
+          "ZOE: WE CLEARED " + safePctNum.toFixed(0) + "% ACCEPTABLE AND\n" +
+          "     " + goodPctNum.toFixed(0) + "% GOOD (INDEX " + formatMetric(cohortRes.masteryIndex, 3, 3) + ").\n" +
+          "ZOE: HOW DID THAT PACE FEEL TOGETHER?\n" +
+          "READY.";
+      }
+
+      if (outAuditPreview) {
+        outAuditPreview.textContent =
+          "sample_label      : " + label + "\n" +
+          "p8_wire_bytes     : " + cohortRes.byteCount + " (" + cohortRes.hex + ")\n" +
+          "float_tiers       : acceptable=" + formatMetric(cohortRes.acceptable, 2, 4) +
+          " | good=" + formatMetric(cohortRes.good, 2, 4) +
+          " | high_mastery=" + formatMetric(cohortRes.mastery, 2, 4) + "\n" +
+          "p8_readback_tiers : acceptable=" + formatMetric(quantRes.acceptable, 2, 4) +
+          " | good=" + formatMetric(quantRes.good, 2, 4) +
+          " | high_mastery=" + formatMetric(quantRes.mastery, 2, 4) + "\n" +
+          "constitutional    : advisory_only=True; clinical_action_authorized=False; sentience_claimed=False";
+      }
+
       setSuccess(
         "Verified " +
           cohortRes.n +
@@ -489,9 +668,16 @@
     renderAnalysis(CANONICAL_TEXT, "Canonical 10-Sample Study");
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function boot() {
     initThemeToggle();
     initCirclesExplorer();
+    initVoiceSurfaceSwitcher();
     initP8Verifier();
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();

@@ -1,18 +1,44 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
-  <title>Zoe Swellmark AM-1 Autonomy Monitor Studio | NuClide Research</title>
-  <meta name="description" content="Zoe Swellmark Creative Intelligence AM-1 Autonomy Monitor Studio: hardware LED bezel simulator, 300s FDR rewind, Therapy Arcade, Universal Dock comparison, read-only CAD/BOM inspector, and CAN/UDP packet decoder." />
-  <meta name="theme-color" content="#09090B" />
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="icon" type="image/png" href="../assets/zoe-official-avatar-512.png" />
-  <link rel="stylesheet" href="../styles.css?v=zoe63" />
-  <link rel="stylesheet" href="../zoe-studio.css?v=zoe63" />
-  <link rel="stylesheet" href="../split-system.css?v=zoe63" />
-  <link rel="stylesheet" href="../am1-vessel/styles.css?v=zoe63" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Nuclide Research">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#09090B">
+  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False; ok_without_it=True">
+  <title>Zoe Swellmark AM-1 Autonomy Monitor Studio | Nuclide Research</title>
+  <meta name="description" content="Zoe Swellmark AM-1 Autonomy Monitor Studio simulates a receive-only hardware LED bezel, 300-second flight-data rewind, Therapy Arcade Green-Time gauge, Universal Dock comparison, Rev A CAD/BOM tables, and CAN 2.0A / UDP packet decoding.">
+  <link rel="canonical" href="https://nuclide-research.com/am1-vessel/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nuclide Research">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Zoe Swellmark AM-1 Autonomy Monitor Studio | Nuclide Research">
+  <meta property="og:description" content="Simulate the receive-only AM-1 monitor bezel, 300-second flight-data rewind, Green-Time gauge, Universal Dock transfer metrics, Rev A CAD/BOM tables, and CAN 2.0A / UDP packet decoding.">
+  <meta property="og:url" content="https://nuclide-research.com/am1-vessel/">
+  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1116">
+  <meta property="og:image:height" content="2000">
+  <meta property="og:image:alt" content="Zoe Swellmark AM-1 Autonomy Monitor Studio by Nuclide Research">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@nuclideresearch">
+  <meta name="twitter:url" content="https://nuclide-research.com/am1-vessel/">
+  <meta name="twitter:title" content="Zoe Swellmark AM-1 Autonomy Monitor Studio | Nuclide Research">
+  <meta name="twitter:description" content="Simulate the receive-only AM-1 monitor bezel, 300-second flight-data rewind, Green-Time gauge, Universal Dock transfer metrics, Rev A CAD/BOM tables, and CAN 2.0A / UDP packet decoding.">
+  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta name="twitter:image:alt" content="Zoe Swellmark AM-1 Autonomy Monitor Studio by Nuclide Research">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../styles.css?v=zoe64">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe64">
+  <link rel="stylesheet" href="../split-system.css?v=zoe64">
+  <link rel="stylesheet" href="./styles.css?v=zoe64">
 </head>
 <body class="zs-page-body am1-body" data-theme="nocturnal" data-aura="ruby">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -29,9 +55,20 @@
       <div class="header-actions">
         <span class="status-pill" id="subject-pill">SUBJ001 / S_DEMO</span>
         <span class="status-pill status-pill--safe" id="invariant-pill">OK Without It: Non-Blocking</span>
-        <button type="button" class="btn btn--secondary" id="theme-toggle" aria-pressed="false">Light Daylight Vellum</button>
+        <button type="button" class="btn btn--secondary" id="theme-toggle" aria-pressed="false" aria-label="Switch between Nocturnal Obsidian and Daylight Vellum themes">Light Daylight Vellum</button>
       </div>
     </header>
+
+    <div class="instrument-bridge" role="region" aria-label="Dual-Instrument Epistemic Bridge">
+      <div class="bridge-harmony">
+        <span class="bridge-pole bridge-pole--human">Human Insight (0-10 Block Feedback)</span>
+        <span class="bridge-sep" aria-hidden="true">&harr;</span>
+        <span class="bridge-lens">GEM Orbital Lens (Listen-Only CAN/UDP)</span>
+        <span class="bridge-sep" aria-hidden="true">&harr;</span>
+        <span class="bridge-pole bridge-pole--geom">Inspectable Geometry (300s FDR &amp; Rev A Vessel)</span>
+      </div>
+      <span class="bridge-cycle">QUESTION &rarr; EXPLORE &rarr; VERIFY &rarr; human judgment</span>
+    </div>
 
     <aside class="constitution-banner" role="note" aria-label="Constitutional Non-Clinical Notice">
       <strong>Research Prototype Notice:</strong>
@@ -39,54 +76,54 @@
       <span>Rev A CAN/UDP interfaces are strictly listen-only; standard therapy proceeds unobstructed (&ldquo;OK without it&rdquo;).</span>
     </aside>
 
-    <nav class="tab-bar" role="tablist" aria-label="AM-1 Studio Views">
-      <button type="button" class="tab-btn is-active" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="tab-panel-1" data-tab="1">1. Panel &amp; Demo</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="tab-panel-2" data-tab="2">2. Black Box FDR</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="tab-panel-3" data-tab="3">3. Therapy Arcade</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="tab-panel-4" data-tab="4">4. Universal Dock</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="tab-panel-5" data-tab="5">5. CAD, BOM &amp; Decoder</button>
-    </nav>
-
     <main id="main-content" class="main-content" tabindex="-1">
-      <section class="zs-licensing-band" aria-label="Commercial Licensing">
+      <div class="tab-bar" role="tablist" aria-label="AM-1 Studio Views" aria-orientation="horizontal">
+        <button type="button" class="tab-btn is-active" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="tab-panel-1" tabindex="0" data-tab="1">1. Panel &amp; Demo</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="tab-panel-2" tabindex="-1" data-tab="2">2. Black Box FDR</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="tab-panel-3" tabindex="-1" data-tab="3">3. Therapy Arcade</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="tab-panel-4" tabindex="-1" data-tab="4">4. Universal Dock</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="tab-panel-5" tabindex="-1" data-tab="5">5. CAD, BOM &amp; Decoder</button>
+      </div>
+
+      <section class="zs-licensing-band" aria-label="Offline Browser Demo and Open Editions">
         <div class="zs-licensing-copy-wrap">
-          <span class="zs-kicker">Commercial Evaluation Sandbox</span>
+          <span class="zs-kicker">Offline Browser Demo</span>
           <p class="zs-licensing-copy">
-            Interactive Evaluation Sandbox - Proprietary Mathematical Specifications, Calibration Kernels, Parametric CAD/BOM &amp; Production SDKs Available Under NDA / Commercial License
+            Offline Browser Demo - Runs locally in your browser with zero network calls. Read-only Rev A hardware summaries appear below, and open software editions with SHA-384 checksums appear on the Editions &amp; Checksums page.
           </p>
         </div>
         <div class="zs-licensing-actions">
-          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Configure Enterprise License &rarr;</a>
+          <a class="zs-btn zs-btn-primary zs-btn-compact" href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums &rarr;</a>
           <a class="zs-btn zs-btn-ghost zs-btn-compact" href="../autonomy-lab/index.html">Back to Autonomy Lab</a>
         </div>
       </section>
 
       <!-- TAB 1: AM-1 PHYSICAL FRONT PANEL & DEMO MODE -->
-      <section id="tab-panel-1" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-1">
+      <section id="tab-panel-1" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
         <div class="panel-grid">
-          <article class="card bezel-card">
+          <article class="card bezel-card card-specimen">
             <div class="card-header">
               <h2>AM-1 Physical Front Panel Bezel</h2>
               <span class="badge" id="panel-state-badge">STANDBY</span>
             </div>
-            <div class="bezel-plate" aria-label="AM-1 Enclosure Front Faceplate">
+            <div class="bezel-plate" role="group" aria-label="AM-1 Enclosure Front Faceplate">
               <div class="bezel-port">
                 <button type="button" class="hw-pushbutton" id="hw-power-btn" aria-label="16mm Power Pushbutton">PWR</button>
                 <span class="port-label">16mm IP67 Button (GPIO5)</span>
               </div>
               <div class="led-bank">
                 <div class="led-unit">
-                  <span class="led led--green" id="led-power" aria-label="POWER LED"></span>
+                  <span class="led led--green" id="led-power" role="img" aria-label="POWER LED"></span>
                   <span class="led-label">POWER</span>
                   <span class="led-state" id="led-power-text">GREEN</span>
                 </div>
                 <div class="led-unit">
-                  <span class="led led--off" id="led-log" aria-label="LOG LED"></span>
+                  <span class="led led--off" id="led-log" role="img" aria-label="LOG LED"></span>
                   <span class="led-label">LOG</span>
                   <span class="led-state" id="led-log-text">OFF</span>
                 </div>
                 <div class="led-unit">
-                  <span class="led led--green" id="led-cart" aria-label="CART LED"></span>
+                  <span class="led led--green" id="led-cart" role="img" aria-label="CART LED"></span>
                   <span class="led-label">CART</span>
                   <span class="led-state" id="led-cart-text">GREEN</span>
                 </div>
@@ -216,12 +253,13 @@
       </section>
 
       <!-- TAB 2: REHAB BLACK BOX FDR REWIND -->
-      <section id="tab-panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" hidden>
-        <div class="card">
+      <section id="tab-panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" tabindex="0" hidden>
+        <div class="card card-specimen">
           <div class="card-header">
             <h2>Black Box FDR Rewind (5-Minute Circular Buffer)</h2>
             <span class="badge" id="fdr-time-badge">t = 0 s / 300 s</span>
           </div>
+          <p class="helper-text">Scrub with the slider, play the 5-minute circular buffer, or tap directly on the timeline trace to inspect stride telemetry and root-cause markers.</p>
 
           <div class="scrubber-bar">
             <button type="button" class="btn btn--primary" id="fdr-play-btn">Play Rewind</button>
@@ -230,7 +268,7 @@
             <input type="range" id="fdr-scrubber" class="range-slider" min="0" max="300" step="2" value="0" />
           </div>
 
-          <div class="canvas-wrap">
+          <div class="canvas-wrap canvas-wrap--fdr">
             <canvas id="fdr-canvas" width="960" height="320" aria-label="Black Box FDR autonomy quality and rolling tier timeline chart"></canvas>
           </div>
 
@@ -284,9 +322,9 @@
       </section>
 
       <!-- TAB 3: THERAPY ARCADE (GREEN TIME BAR & SESSION BADGES) -->
-      <section id="tab-panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" hidden>
+      <section id="tab-panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" tabindex="0" hidden>
         <div class="panel-grid">
-          <article class="card">
+          <article class="card card-specimen">
             <div class="card-header">
               <h2>Therapy Arcade: Live Green-Time Gauge (Good Tier)</h2>
               <span class="badge" id="arcade-zone-badge">ZONE</span>
@@ -298,8 +336,8 @@
                 <p class="helper-text" id="arcade-zone-label">Steady High-Autonomy Zone (&gt;= 70% Good-tier coverage)</p>
               </div>
             </div>
-            <div class="canvas-wrap">
-              <canvas id="arcade-gauge-canvas" width="640" height="110" aria-label="Horizontal Green Time Good-tier gauge"></canvas>
+            <div class="canvas-wrap canvas-wrap--gauge">
+              <canvas id="arcade-gauge-canvas" width="640" height="124" aria-label="Horizontal Green Time Good-tier gauge"></canvas>
             </div>
             <div class="zone-legend">
               <span class="legend-chip legend-chip--red">Cloudy / Red (&lt; 40%)</span>
@@ -345,12 +383,12 @@
       </section>
 
       <!-- TAB 4: UNIVERSAL DOCK (ASSISTED VS UNASSISTED TRANSFER) -->
-      <section id="tab-panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" hidden>
+      <section id="tab-panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0" hidden>
         <article class="card">
           <div class="card-header">
             <div>
               <h2>Universal Dock Pre-Computed Verified Scenario Selector</h2>
-              <p class="helper-text">Proprietary Autonomy Scoring Engine snapshots across Sit-to-Stand and Unassisted Gait (specifications available under NDA).</p>
+              <p class="helper-text">Proprietary Autonomy Scoring Engine snapshots across Sit-to-Stand and Unassisted Gait (offline browser snapshot).</p>
             </div>
             <label class="field-inline" for="dock-scenario-select">
               <span>Verified Cohort Scenario:</span>
@@ -384,7 +422,7 @@
           </article>
         </div>
 
-        <article class="card">
+        <article class="card card-specimen">
           <div class="card-header">
             <h2>Assisted vs. Unassisted Transfer Trajectory &amp; Delta</h2>
             <span class="badge" id="transfer-retention-badge">Retention --%</span>
@@ -407,15 +445,15 @@
               <strong class="kpi-value" id="dock-retention-ratio">--</strong>
             </div>
           </div>
-          <div class="canvas-wrap">
-            <canvas id="dock-trajectory-canvas" width="960" height="280" aria-label="Assisted vs Unassisted multi-session trajectory"></canvas>
+          <div class="canvas-wrap canvas-wrap--dock">
+            <canvas id="dock-trajectory-canvas" width="960" height="288" aria-label="Assisted vs Unassisted multi-session trajectory"></canvas>
           </div>
         </article>
       </section>
 
       <!-- TAB 5: REV A CAD BLUEPRINT, BOM & CAN/UDP PACKET DECODER -->
-      <section id="tab-panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" hidden>
-        <article class="card">
+      <section id="tab-panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" tabindex="0" hidden>
+        <article class="card card-specimen">
           <div class="card-header">
             <h2>Rev A Parametric Enclosure Blueprint (200 x 150 x 60 mm)</h2>
             <div class="action-row action-row--tight">
@@ -482,9 +520,11 @@
                 <text x="48" y="430" class="svg-label-left">Pin 2: CAN_L (Dominant Low)</text>
                 <text x="48" y="452" class="svg-label-left">Pin 7: CAN_H (Dominant High)</text>
                 <text x="48" y="474" class="svg-label-left">Pin 3: CAN_GND (120 Ohm Switchable)</text>
-                <text x="460" y="430" class="svg-label-left">Envelope: 200 x 150 x 60 mm (Z=0..57 Body, Z=57..60 Lid)</text>
-                <text x="460" y="452" class="svg-label-left">Cart Slots: (45,45) &amp; (155,45), 20x6 mm (11 mm clear)</text>
-                <text x="460" y="474" class="svg-label-left">Buck Clearances: &gt;= 26 mm RPi, &gt;= 20 mm Front Wall</text>
+                <text x="460" y="388" class="svg-title">MECHANICAL ENVELOPE &amp; CLEARANCE INVARIANTS</text>
+                <rect x="460" y="404" width="490" height="84" rx="6" class="svg-inner" />
+                <text x="476" y="430" class="svg-label-left">Envelope: 200 x 150 x 60 mm (Z=0..57 Body, Z=57..60 Lid)</text>
+                <text x="476" y="452" class="svg-label-left">Cart Slots: (45,45) &amp; (155,45), 20x6 mm (11 mm clear)</text>
+                <text x="476" y="474" class="svg-label-left">Buck Clearances: &gt;= 26 mm RPi, &gt;= 20 mm Front Wall</text>
               </g>
             </svg>
           </div>
@@ -505,11 +545,12 @@
             </div>
             <label class="field" for="can-hex-input">
               <span>CAN Frame Hex</span>
-              <input type="text" id="can-hex-input" class="text-input mono-input" placeholder="e.g. E204000000010400D912F22B00000000" />
+              <input type="text" id="can-hex-input" class="text-input mono-input" spellcheck="false" autocomplete="off" placeholder="e.g. E204000000010400D912F22B00000000" />
             </label>
             <div class="action-row">
-              <button type="button" class="btn btn--primary" id="btn-decode-can">Decode CAN Frame</button>
+              <button type="button" class="btn btn--action" id="btn-decode-can">Decode CAN Frame</button>
             </div>
+            <div class="hex-inspector" id="can-byte-map" aria-label="CAN 2.0A binary frame hex dump" role="group"></div>
             <pre class="code-output" id="can-decode-output">Ready to decode CAN 2.0A frames (0x100, 0x101, 0x102, 0x103, 0x10F, 0x1FF).</pre>
           </article>
 
@@ -525,11 +566,12 @@
             </div>
             <label class="field" for="udp-hex-input">
               <span>UDP Packet Hex</span>
-              <input type="text" id="udp-hex-input" class="text-input mono-input" placeholder="Paste 64 or 96 hex characters..." />
+              <input type="text" id="udp-hex-input" class="text-input mono-input" spellcheck="false" autocomplete="off" placeholder="Paste 64 or 96 hex characters..." />
             </label>
             <div class="action-row">
-              <button type="button" class="btn btn--primary" id="btn-decode-udp">Decode UDP Packet</button>
+              <button type="button" class="btn btn--action" id="btn-decode-udp">Decode UDP Packet</button>
             </div>
+            <div class="hex-inspector" id="udp-byte-map" aria-label="UDP binary packet hex dump" role="group"></div>
             <pre class="code-output" id="udp-decode-output">Ready to decode RobotStreamPacket (48B) and RobotEventPacket (32B).</pre>
           </article>
         </div>
@@ -547,7 +589,7 @@
                   <th>Subsystem</th>
                   <th>Part Name</th>
                   <th>Qty</th>
-                  <th>Ext USD</th>
+                  <th>Package</th>
                   <th>Interface / Pinout</th>
                 </tr>
               </thead>
@@ -558,25 +600,25 @@
       </section>
     </main>
 
-    <!-- Read-Only Commercial IP Inspection Modal -->
-    <div id="ipInspectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ipInspectTitle" aria-hidden="true">
+    <!-- Read-Only Browser Preview Modal -->
+    <div id="ipInspectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ipInspectTitle" aria-hidden="true" hidden>
       <div class="modal-panel">
         <div class="card-header">
           <div>
             <h2 id="ipInspectTitle">Read-Only AM-1 Rev A Hardware Inspection</h2>
-            <p class="helper-text">Commercial IP Lock sandbox: inspect dimensional envelope keep-outs and structured Rev A BOM without file downloads.</p>
+            <p class="helper-text">Read-only browser preview: inspect dimensional envelope keep-outs and structured Rev A BOM without file downloads.</p>
           </div>
           <button type="button" id="btnCloseIpModal" class="btn btn--secondary">Close</button>
         </div>
-        <div class="pill-group" role="tablist" aria-label="Inspection Format Tabs" id="ipInspectTabGroup">
-          <button type="button" role="tab" aria-selected="true" data-inspect-tab="cad" class="inspect-tab is-active">CAD Envelope Manifest</button>
-          <button type="button" role="tab" aria-selected="false" data-inspect-tab="bom" class="inspect-tab">Structured Rev A BOM</button>
+        <div class="pill-group" role="tablist" aria-label="Inspection Format Tabs" aria-orientation="horizontal" id="ipInspectTabGroup">
+          <button type="button" role="tab" id="ip-tab-cad" aria-selected="true" aria-controls="ipInspectCadWrap" tabindex="0" data-inspect-tab="cad" class="inspect-tab is-active">CAD Envelope Manifest</button>
+          <button type="button" role="tab" id="ip-tab-bom" aria-selected="false" aria-controls="ipInspectBomWrap" tabindex="-1" data-inspect-tab="bom" class="inspect-tab">Structured Rev A BOM</button>
         </div>
         <div id="ipInspectMetaBar" class="modal-meta-row"></div>
-        <div id="ipInspectCadWrap">
+        <div id="ipInspectCadWrap" role="tabpanel" aria-labelledby="ip-tab-cad" tabindex="0">
           <pre id="ipInspectPre" class="modal-pre" tabindex="0" aria-label="Read-only CAD envelope summary"></pre>
         </div>
-        <div id="ipInspectBomWrap" class="table-wrap is-hidden">
+        <div id="ipInspectBomWrap" class="table-wrap is-hidden" role="tabpanel" aria-labelledby="ip-tab-bom" tabindex="0" hidden>
           <table class="data-table">
             <thead>
               <tr>
@@ -584,7 +626,7 @@
                 <th>Subsystem</th>
                 <th>Part Name</th>
                 <th>Qty</th>
-                <th>Ext USD</th>
+                <th>Package</th>
                 <th>Mechanical / Interface Notes</th>
               </tr>
             </thead>
@@ -592,7 +634,7 @@
           </table>
         </div>
         <div class="action-row">
-          <a class="btn btn--primary" href="../buy/index.html?track=autonomy">License Full CAD &amp; Manufacturing Pack &rarr;</a>
+          <a class="btn btn--primary" href="../buy/index.html?track=autonomy">Open Editions &amp; SHA-384 Checksums &rarr;</a>
         </div>
       </div>
     </div>
@@ -603,23 +645,23 @@
     </div>
   </div>
 
-  <footer class="zs-footer" aria-label="NuClide Research footer">
+  <footer class="zs-footer" aria-label="Nuclide Research footer">
     <div class="zs-shell">
       <div class="zs-footer-grid">
         <div>
-          <h3>NuClide Research</h3>
+          <h3>Nuclide Research</h3>
           <ul>
             <li><a href="../index.html">Home (Zoe | Ablation)</a></li>
             <li><a href="../zoe/index.html">Zoe Conversation Room</a></li>
-            <li><a href="../slides/index.html">Research Slides Digest</a></li>
+            <li><a href="../slides/index.html">9 Slide Decks</a></li>
             <li><a href="../autonomy-lab/index.html">Autonomy Lab &amp; Tomography</a></li>
           </ul>
         </div>
         <div>
-          <h3>Platforms &amp; Licensing</h3>
+          <h3>Tools &amp; Checksums</h3>
           <ul>
             <li><a href="../ablation/index.html">Ablation v3.0 + GEM Workbench</a></li>
-            <li><a href="../buy/index.html?track=autonomy">Buy &amp; Pricing Configurator</a></li>
+            <li><a href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums</a></li>
             <li><a href="../values/index.html">Values &amp; Constitution</a></li>
             <li><a href="../edge-stack/index.html">GAM-1 Edge Autonomy Studio</a></li>
           </ul>
@@ -634,7 +676,7 @@
         </div>
       </div>
 
-      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants">
+      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants" role="group">
         <span class="zs-inv-pill">advisory_only=True</span>
         <span class="zs-inv-pill">clinical_action_authorized=False</span>
         <span class="zs-inv-pill">cure_claim=False</span>
@@ -645,15 +687,15 @@
       </div>
 
       <p class="zs-colophon">
-        NuClide Research &middot; Zoe Swellmark &middot; Creative Intelligence &middot; AM-1 Autonomy Monitor Studio &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Non-clinical computational research instrumentation only.
+        Nuclide Research &middot; Zoe Swellmark &middot; Creative Intelligence &middot; AM-1 Autonomy Monitor Studio &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Non-clinical computational research instrumentation only.
       </p>
     </div>
   </footer>
 
-  <script src="../chrome.js?v=zoe63" defer></script>
-  <script src="../split-system.js?v=zoe63" defer></script>
-  <script src="../am1-vessel/am1_engine.js?v=zoe63" defer></script>
-  <script src="../am1-vessel/presets.js?v=zoe63" defer></script>
-  <script src="../am1-vessel/app.js?v=zoe63" defer></script>
+  <script src="../chrome.js?v=zoe64" defer></script>
+  <script src="../split-system.js?v=zoe64" defer></script>
+  <script src="./am1_engine.js?v=zoe64" defer></script>
+  <script src="./presets.js?v=zoe64" defer></script>
+  <script src="./app.js?v=zoe64" defer></script>
 </body>
 </html>

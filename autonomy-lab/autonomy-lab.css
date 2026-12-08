@@ -17,6 +17,9 @@ body.al-body[data-theme="vellum"] {
 }
 
 body.al-body .al-inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--accent-primary);
   font-weight: 600;
   text-decoration: underline;
@@ -141,6 +144,36 @@ body.al-body .kpi-card {
 body.al-body .explainer-card:hover,
 body.al-body .kpi-card:hover {
   border-color: var(--border-strong);
+}
+
+body.al-body .al-swap-btn {
+  white-space: nowrap;
+  font-family: var(--font-mono, "Geist Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace);
+  font-size: 0.8125rem;
+}
+
+body.al-body #slice-trajectory-legend {
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+body.al-body #kphi-timeseries-legend,
+body.al-body #coverage-legend,
+body.al-body #radar-legend {
+  margin-top: 8px;
+}
+
+html body.al-body[data-theme="vellum"] .svg-active-band,
+body.al-body[data-theme="vellum"] .svg-active-band {
+  fill: #15485A;
+  fill-opacity: 0.08;
+  stroke: #15485A;
+  stroke-opacity: 0.30;
+}
+
+body.al-body .zs-footer .zs-btn-compact {
+  min-height: 44px;
+  min-width: 44px;
 }
 
 @media (max-width: 780px) {

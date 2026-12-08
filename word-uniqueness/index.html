@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Nuclide Research">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#09090B">
+  <meta name="author" content="Nicholas Michael Kloster">
+  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False">
+  <title>Word Uniqueness Calculator | Lexical Breadth, Progression &amp; Cadence | Nuclide Research</title>
+  <meta name="description" content="Score any text from 0 to 100 across vocabulary breadth, surprise balance, half-to-half progression, line cadence, and sample confidence locally in your browser.">
+  <link rel="canonical" href="https://nuclide-research.com/word-uniqueness/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nuclide Research">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Word Uniqueness Calculator | Lexical Breadth, Progression &amp; Cadence | Nuclide Research">
+  <meta property="og:description" content="Word Uniqueness Calculator scores drafts from 0 to 100 across vocabulary breadth, surprise balance, progression, line cadence, and A/B deltas against the 93,904-word Books I-XV corpus.">
+  <meta property="og:url" content="https://nuclide-research.com/word-uniqueness/">
+  <meta property="og:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1116">
+  <meta property="og:image:height" content="2000">
+  <meta property="og:image:alt" content="Word Uniqueness Calculator at Nuclide Research">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@nuclideresearch">
+  <meta name="twitter:url" content="https://nuclide-research.com/word-uniqueness/">
+  <meta name="twitter:title" content="Word Uniqueness Calculator | Lexical Breadth, Progression &amp; Cadence | Nuclide Research">
+  <meta name="twitter:description" content="Word Uniqueness Calculator scores drafts from 0 to 100 across vocabulary breadth, surprise balance, progression, line cadence, and A/B deltas against the 93,904-word Books I-XV corpus.">
+  <meta name="twitter:image" content="https://nuclide-research.com/assets/zoe-official-portrait.jpg">
+  <meta name="twitter:image:alt" content="Word Uniqueness Calculator at Nuclide Research">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/zoe-official-avatar-512.png">
+  <link rel="stylesheet" href="../styles.css?v=zoe64">
+  <link rel="stylesheet" href="../zoe-studio.css?v=zoe64">
+  <link rel="stylesheet" href="../split-system.css?v=zoe64">
+  <link rel="stylesheet" href="./word-uniqueness.css?v=zoe64">
+  <script src="../chrome.js?v=zoe64" defer></script>
+  <script src="../split-system.js?v=zoe64" defer></script>
+  <script src="./app.js?v=zoe64" defer></script>
+</head>
+<body class="zs-page-body wu-body" data-theme="nocturnal" data-aura="aqua">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="wu-main" tabindex="-1">
+    <div class="zs-licensing-band" role="region" aria-label="Execution scope and checksums">
+      <div class="zs-licensing-inner">
+        <span class="zs-licensing-badge">Offline Browser Tool</span>
+        <p class="zs-licensing-copy">
+          Runs locally in your browser with zero network calls. CLI package (<code>bin/word-uniqueness</code>) and SHA-384 file digests are listed on Checksums.
+        </p>
+        <div class="zs-licensing-actions">
+          <a class="zs-btn-secondary" href="../buy/index.html?track=autonomy">Editions &amp; SHA-384 Checksums &rarr;</a>
+          <a class="zs-btn-secondary" href="../collected-poems/index.html">Collected Poems (1,017) &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="wu-hero" aria-labelledby="wuHeroHeading">
+      <div class="wu-kicker-row">
+        <span class="wu-pill">WORD UNIQUENESS CALCULATOR</span>
+        <span class="wu-pill">0 NETWORK CALLS</span>
+        <span class="wu-pill">BENCHMARKED ON 1,017 POEMS (93,904 WORDS)</span>
+      </div>
+      <h1 id="wuHeroHeading" class="wu-h1">Word Uniqueness Calculator</h1>
+      <p class="wu-lead">
+        Scores any draft from 0 to 100 across vocabulary breadth, surprise balance, opening-to-closing progression, line cadence, and sample confidence. Switch between Simple, Detailed, and Metrics views or compare two drafts side by side.
+      </p>
+      <div class="wu-hero-actions">
+        <div class="wu-mode-group" role="group" aria-label="Calculator detail level">
+          <button type="button" id="wuModeSimple" class="wu-mode-btn" data-wu-mode="simple" aria-pressed="false">Simple</button>
+          <button type="button" id="wuModeDetailed" class="wu-mode-btn" data-wu-mode="detailed" aria-pressed="true">Detailed</button>
+          <button type="button" id="wuModeMetrics" class="wu-mode-btn" data-wu-mode="metrics" aria-pressed="false">Metrics</button>
+        </div>
+        <a class="wu-link-btn" href="../collected-poems/index.html">Browse All 1,017 Poems (Books I-XV) &rarr;</a>
+        <a class="wu-link-btn" href="../poetic-resonance/index.html">Line Cadence & Meter Analyzer &rarr;</a>
+      </div>
+    </header>
+
+    <section class="wu-workbench" aria-labelledby="wuBenchHeading">
+      <h2 id="wuBenchHeading" class="wu-sr-only">Text Scoring Workbench</h2>
+      <div class="wu-grid">
+        <div class="wu-card">
+          <div class="wu-preset-bar" role="group" aria-label="Sample texts">
+            <button type="button" class="wu-chip" data-wu-preset="diner">Example: Diner Draft</button>
+            <button type="button" class="wu-chip" data-wu-preset="porch">Example: Porch Draft</button>
+            <button type="button" class="wu-chip" data-wu-preset="book1_p1">Book I, Poem 1 (12/31/2010)</button>
+            <button type="button" class="wu-chip" data-wu-preset="autopilot">Example: Repetitive Text</button>
+            <button type="button" class="wu-chip" data-wu-preset="clear">Clear</button>
+          </div>
+
+          <label for="wuInput" class="wu-label">Input Text</label>
+          <textarea id="wuInput" class="wu-textarea" rows="10" placeholder="Type or paste a poem, paragraph, song verse, or unedited first draft..."></textarea>
+
+          <div class="wu-toolbar">
+            <button type="button" id="wuPromptBtn" class="zs-btn-primary wu-btn">Load Writing Prompt</button>
+            <button type="button" id="wuTimerBtn" class="wu-btn" aria-pressed="false">60s No-Backspace Timer</button>
+            <button type="button" id="wuCopyJsonBtn" class="wu-btn">Copy JSON Report</button>
+            <span id="wuTimerStatus" class="wu-muted" role="status" aria-live="polite">Ready for live scoring.</span>
+          </div>
+
+          <div id="wuPromptBox" class="wu-prompt-box" hidden>
+            <h3 id="wuPromptTitle" class="wu-prompt-title">Writing Prompt</h3>
+            <p id="wuPromptBody" class="wu-prompt-body"></p>
+          </div>
+
+          <div id="wuTokenPanel" class="wu-subpanel">
+            <div class="wu-subhead">
+              <h3 class="wu-h3">Annotated Word Map</h3>
+              <span class="wu-legend">Amber = distinct turn &middot; Coral = repeated/filler &middot; Slate = bridge</span>
+            </div>
+            <div id="wuTokenCloud" class="wu-token-cloud" aria-label="Annotated word tokens" role="group"></div>
+          </div>
+        </div>
+
+        <div class="wu-card">
+          <div class="wu-score-header">
+            <svg class="wu-radar-svg" viewBox="0 0 132 132" role="img" aria-label="Four-axis uniqueness radar plot">
+              <circle class="wu-radar-bg" cx="66" cy="66" r="56"></circle>
+              <circle class="wu-radar-ring" cx="66" cy="66" r="38"></circle>
+              <circle class="wu-radar-ring" cx="66" cy="66" r="20"></circle>
+              <line class="wu-radar-axis" x1="66" y1="10" x2="66" y2="122"></line>
+              <line class="wu-radar-axis" x1="10" y1="66" x2="122" y2="66"></line>
+              <polygon id="wuRadarPoly" class="wu-radar-poly" points="66,26 106,66 66,106 26,66"></polygon>
+              <circle class="wu-radar-center" cx="66" cy="66" r="4"></circle>
+            </svg>
+            <div class="wu-score-copy">
+              <span id="wuGateBadge" class="wu-gate-badge">CONFIDENT_SAMPLE</span>
+              <div class="wu-score-row">
+                <span id="wuScoreOut" class="wu-score-num">0</span>
+                <span class="wu-score-denom">/ 100</span>
+              </div>
+              <p id="wuVerdictOut" class="wu-verdict">Paste or write text to compute uniqueness.</p>
+              <p id="wuSourceBadge" class="wu-muted">Compared against Books I-XV first-draft mean (65.31 / 100).</p>
+            </div>
+          </div>
+
+          <div class="wu-axes">
+            <div class="wu-axis-row">
+              <div class="wu-axis-top"><span>Vocabulary Breadth (30%)</span><strong id="wuBreadthVal">0 / 100</strong></div>
+              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect id="wuBreadthRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
+            </div>
+            <div class="wu-axis-row">
+              <div class="wu-axis-top"><span>Surprise Balance (30%)</span><strong id="wuSurpriseVal">0 / 100</strong></div>
+              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect id="wuSurpriseRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
+            </div>
+            <div class="wu-axis-row">
+              <div class="wu-axis-top"><span>Half-to-Half Progression (20%)</span><strong id="wuArcVal">0 / 100</strong></div>
+              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect id="wuArcRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
+            </div>
+            <div class="wu-axis-row">
+              <div class="wu-axis-top"><span>Line Cadence &amp; Sound (20%)</span><strong id="wuVoiceVal">0 / 100</strong></div>
+              <div class="wu-bar-track"><svg class="wu-bar-svg" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect id="wuVoiceRect" class="wu-bar-fill" x="0" y="0" width="0" height="6" rx="3"></rect></svg></div>
+            </div>
+          </div>
+
+          <div id="wuSuggestionsList" class="wu-suggestions"></div>
+
+          <div id="wuBraillePanel" class="wu-subpanel">
+            <h3 class="wu-h3">Threshold Distribution Contour</h3>
+            <pre id="wuBrailleOut" class="wu-braille"></pre>
+          </div>
+
+          <div id="wuMetricsPanel" class="wu-subpanel" hidden>
+            <h3 class="wu-h3">Statistical Breakdown &amp; Books I-XV Comparison</h3>
+            <div class="wu-table-wrap">
+              <table class="wu-table">
+                <thead>
+                  <tr><th>Metric</th><th>Current Text</th><th>Books I-XV Mean (1,017 Poems)</th></tr>
+                </thead>
+                <tbody id="wuMetricsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wuCompareSection" class="wu-section" aria-labelledby="wuCompareHeading">
+      <div class="wu-sec-head">
+        <h2 id="wuCompareHeading" class="wu-h2">A/B Draft Comparison</h2>
+        <p class="wu-muted">Compare two drafts or revisions side by side to measure exact changes in score, breadth, surprise, progression, and cadence.</p>
+      </div>
+      <div class="wu-compare-grid">
+        <div class="wu-card">
+          <label for="wuDraftA" class="wu-label">Draft A (Baseline)</label>
+          <textarea id="wuDraftA" class="wu-textarea" rows="5"></textarea>
+        </div>
+        <div class="wu-card">
+          <label for="wuDraftB" class="wu-label">Draft B (Revision)</label>
+          <textarea id="wuDraftB" class="wu-textarea" rows="5"></textarea>
+        </div>
+      </div>
+      <div class="wu-toolbar">
+        <button type="button" id="wuCompareBtn" class="zs-btn-primary wu-btn">Compare Draft A vs Draft B</button>
+        <span id="wuCompareSummary" class="wu-compare-out" role="status" aria-live="polite">Click Compare to compute A/B deltas.</span>
+      </div>
+    </section>
+
+    <section id="books-benchmark" class="wu-section" aria-labelledby="wuCorpusHeading">
+      <div class="wu-sec-head">
+        <h2 id="wuCorpusHeading" class="wu-h2">Books I-XV Corpus Summary (1,017 Poems, 93,904 Words)</h2>
+        <p class="wu-muted">
+          Measured across all 15 chronological notebooks written by Nicholas Michael Kloster (2010-2016) before revision. Every notebook and poem is readable in full on <a href="../collected-poems/index.html">Collected Poems (Books I-XV)</a>.
+        </p>
+      </div>
+      <div class="wu-stat-cards">
+        <article class="wu-stat-card">
+          <span class="wu-stat-kicker">CORPUS VOLUME</span>
+          <strong class="wu-stat-big">1,017 Poems</strong>
+          <p class="wu-muted">93,904 total words and 9,242 unique word types across Books I-XV (55.2% use staggered 2D line indentation; 3.89 mean words/line).</p>
+        </article>
+        <article class="wu-stat-card">
+          <span class="wu-stat-kicker">TRANSITION RANK SPLIT</span>
+          <strong class="wu-stat-big">5.73% Top-1</strong>
+          <p class="wu-muted">5.73% highest-probability word choices, 29.45% syntactic bridges (ranks 1-4), 26.69% mid-band turns (ranks 5-50), and 38.13% rare-tail jumps (&gt;50).</p>
+        </article>
+        <article class="wu-stat-card">
+          <span class="wu-stat-kicker">SINGLE-PASS PROGRESSION</span>
+          <strong class="wu-stat-big">13.77 &rarr; 13.86 &rarr; 13.37</strong>
+          <p class="wu-muted">Accessible vocabulary breadth expands from opening to middle third before settling in the closing third (8.105 &rarr; 8.101 &rarr; 7.908 bits).</p>
+        </article>
+        <article class="wu-stat-card">
+          <span class="wu-stat-kicker">CORPUS MEAN SCORE</span>
+          <strong class="wu-stat-big">65.31 / 100</strong>
+          <p class="wu-muted">Confidence-weighted mean uniqueness across all 1,017 poems (80.36 / 100 raw quality mean; 26.22 prosodic cadence index).</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zs-invariants-bar wu-footer" aria-label="Constitutional invariants">
+    <p class="wu-muted">
+      Nuclide Research &middot; Local CLI: <code>bin/word-uniqueness</code> (<code>score</code>, <code>compare</code>, <code>prompt</code>, <code>prove</code>, <code>serve</code>) &middot;
+      <code>advisory_only=True</code> &middot; <code>clinical_action_authorized=False</code> &middot; <code>cure_claim=False</code> &middot;
+      <code>wet_lab_validation_required=True</code> &middot; <code>sentience_claimed=False</code> &middot; <code>zoe_clone_claimed=False</code> &middot; <code>l5_agi_qualified=False</code>
+    </p>
+  </footer>
+</body>
+</html>

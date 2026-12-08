@@ -1,6 +1,6 @@
 {
   "contract": "nuclide-research-zoe-ablation/v5.0",
-  "updated_at": "2026-12-07T10:35:00Z",
+  "updated_at": "2026-12-07T19:20:00Z",
   "profile": {
     "name": "Zoe",
     "subtitle": "Creative Intelligence",
@@ -87,15 +87,13 @@
   "ablation_tiers": [
     {
       "id": "tier-ablation-home",
-      "badge": "INDIVIDUAL \u00b7 NON-COMMERCIAL",
+      "badge": "WORKSTATION PROFILE",
       "name": "Ablation Home",
-      "tagline": "Private non-commercial workstation license for independent binary verification.",
-      "price": "$2,499 / yr",
-      "price_usd": 2499,
-      "access": "$2,499 / yr",
-      "billing": "Annual named-computer license \u00b7 Non-commercial individual research",
-      "unit": "per year",
-      "cadence": "Named individual workstation (1 seat locked) \u00b7 Linux, Windows & macOS GEM Workbench",
+      "tagline": "Single-workstation profile for independent deterministic binary verification.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "Single dedicated workstation node (1 node locked) · Linux, Windows & macOS GEM Workbench",
       "highlight": false,
       "non_commercial": true,
       "seats_locked": 1,
@@ -106,45 +104,41 @@
         "Local offline ZoeSafetyNet with [UNTRUSTED_BINARY_CONTEXT] binary fencing",
         "Live Alt+M AST-validated Custom Module Builder"
       ],
-      "cta_label": "Configure Ablation Home ($2,499)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Home%20License%20(%242%2C499%2Fyr)",
+      "cta_label": "Configure Ablation Home",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Home%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-ablation-home"
     },
     {
       "id": "tier-ablation-essential",
-      "badge": "COMMERCIAL \u00b7 NAMED SEAT",
+      "badge": "2-PACK LIFTER PROFILE",
       "name": "Ablation Essential",
-      "tagline": "Commercial workstation license with 2 local decompiler & taint packs.",
-      "price": "$6,999 / yr",
-      "price_usd": 6999,
-      "access": "$6,999 / yr",
-      "billing": "Annual named-user commercial license \u00b7 2 architecture-family lifter packs",
-      "unit": "per seat / yr",
-      "cadence": "Named commercial workstation \u00b7 Includes 2 local decompiler & taint packs",
+      "tagline": "Focused multi-node workstation profile with 2 local decompiler & taint packs.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "Multi-node workstation profile · Includes 2 architecture-family decompiler & taint packs",
       "highlight": false,
       "non_commercial": false,
       "details_label": "Included in Ablation Essential",
       "features": [
-        "Commercial 37+ ISA disassemblers plus 2 decompiler packs",
+        "37+ ISA disassemblers plus 2 architecture-family decompiler packs",
         "Shared 300-DPI GEM Visual Workbench across three OSes",
         "BYO endpoint routing behind DLP & SHA-384 receipts",
         "SARIF 2.1.0, YARA generation & WCAG --accessible CLI"
       ],
-      "cta_label": "Configure Essential ($6,999)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Essential%20License%20(%246%2C999%2Fyr)",
+      "cta_label": "Configure Ablation Essential",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Essential%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-ablation-essential"
     },
     {
       "id": "tier-ablation-expert",
-      "badge": "MOST POPULAR \u00b7 AIR-GAPPED PRO",
+      "badge": "SYMBOLIC Z3 PROFILE",
       "name": "Ablation Expert",
-      "tagline": "Air-gapped commercial workstation with 6 local decompiler, ECU & Z3 taint packs.",
-      "price": "$19,999 / yr",
-      "price_usd": 19999,
-      "access": "$19,999 / yr",
-      "billing": "Annual commercial local workstation \u00b7 6 local architecture & ECU packs",
-      "unit": "per seat / yr",
-      "cadence": "100% local air-gapped execution \u00b7 Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
+      "tagline": "Air-gapped symbolic profile with 6 local decompiler, ECU & Z3 taint packs.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "100% local air-gapped execution · Supports Teams Collaboration & Distributed Lab modules",
       "highlight": true,
       "non_commercial": false,
       "details_label": "Included in Ablation Expert",
@@ -154,47 +148,43 @@
         "Automotive XDF/A2L, CAN DBC & ISO 26262 TCL3",
         "FORGE two-pass AST modules with SHA-256 registry pinning"
       ],
-      "cta_label": "Configure Expert ($19,999)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Expert%20License%20(%2419%2C999%2Fyr)",
+      "cta_label": "Configure Ablation Expert",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Expert%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-ablation-expert"
     },
     {
       "id": "tier-ablation-ultimate",
-      "badge": "ALL 37+ ISAS & FLEET CI/CD",
+      "badge": "FULL 37+ ISA SUITE",
       "name": "Ablation Ultimate",
-      "tagline": "All 37+ local ISA lifters unlocked plus unrestricted Headless SARIF CI/CD automation.",
-      "price": "$39,999 / yr",
-      "price_usd": 39999,
-      "access": "$39,999 / yr",
-      "billing": "Annual unrestricted commercial license \u00b7 Eligible for Teams (+$4,999/yr) & Floating (+$9,999/yr)",
-      "unit": "per seat / yr",
-      "cadence": "All 37+ local ISAs unlocked \u00b7 HeadlessEngine CI/CD \u00b7 Teams & Floating eligible",
+      "tagline": "All 37+ local ISA lifters plus Headless SARIF CI/CD fleet automation.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "All 37+ local ISAs · HeadlessEngine CI/CD · Teams & Distributed Lab modules",
       "highlight": false,
       "non_commercial": false,
       "details_label": "Included in Ablation Ultimate",
       "features": [
-        "All 37+ local ISA lifters unlocked across architectures",
-        "Unrestricted HeadlessEngine Python API & CI/CD batch CLI",
+        "All 37+ local ISA lifters across CPUs, ECUs, FPGAs & VMs",
+        "HeadlessEngine Python API & CI/CD batch CLI",
         "NIST SP 800-218 SSDF, MIL-HDBK-115C & CycloneDX SBOM",
-        "Teams (+$4,999/yr) & Floating Server (+$9,999/yr) eligible"
+        "Teams Collaboration & Distributed Lab Coordinator modules"
       ],
-      "cta_label": "Configure Ultimate ($39,999)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Ultimate%20License%20(%2439%2C999%2Fyr)",
+      "cta_label": "Configure Ablation Ultimate",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=Ablation%20Ultimate%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-ablation-ultimate"
     }
   ],
   "zoe_tiers": [
     {
       "id": "tier-zoe-atelier",
-      "badge": "PRIVATE \u00b7 1 SEAT",
+      "badge": "OFFLINE STUDIO",
       "name": "Zoe Atelier",
-      "tagline": "Private workstation license for deterministic Gear-1 research and Creative Director review.",
-      "price": "$1,999 / yr",
-      "price_usd": 1999,
-      "access": "$1,999 / yr",
-      "billing": "Private individual license (1 seat locked) \u00b7 15% bundle credit with paid Ablation",
-      "unit": "per year",
-      "cadence": "1 private seat \u00b7 Offline deterministic Gear-1 runtime \u00b7 Answer / Ask / Abstain gate",
+      "tagline": "Single-node offline Gear-1 workspace with Aesthetics Extractor and Creative Director review.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "1 dedicated studio node · Offline deterministic Gear-1 runtime · Answer / Ask / Abstain gate",
       "highlight": false,
       "non_commercial": true,
       "seats_locked": 1,
@@ -205,21 +195,19 @@
         "Full Epistemic Firewall enforcement across every session",
         "Aesthetics Extractor, 10-law Creative Director & 10 Articles"
       ],
-      "cta_label": "Select Zoe Atelier ($1,999)",
-      "cta_href": "mailto:zoe@nuclide-research.com?subject=Zoe%20Atelier%20(%241%2C999%2Fyr)",
+      "cta_label": "Select Zoe Atelier",
+      "cta_href": "mailto:zoe@nuclide-research.com?subject=Zoe%20Atelier%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-zoe-atelier"
     },
     {
       "id": "tier-zoe-partner-pro",
-      "badge": "COMMERCIAL \u00b7 INDIVIDUAL RESEARCHER",
+      "badge": "DUAL-PEER RESEARCH",
       "name": "Zoe Partner Pro",
-      "tagline": "Individual commercial research partner seat with GEM Spatial IR & negative-control ledger.",
-      "price": "$4,999 / yr",
-      "price_usd": 4999,
-      "access": "$4,999 / yr",
-      "billing": "Annual commercial seat ($4,999 * seats) \u00b7 15% bundle credit with paid Ablation",
-      "unit": "per seat / yr",
-      "cadence": "Individual commercial researcher seat \u00b7 Full local multi-turn workspace",
+      "tagline": "Multi-node research partner profile with GEM Spatial IR & negative-control ledger.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "Multi-node researcher workspace · Loopback DLP guard & GEM Spatial IR",
       "highlight": true,
       "non_commercial": false,
       "details_label": "Included in Zoe Partner Pro",
@@ -227,23 +215,21 @@
         "Local multi-turn workspace with negative-control hypothesis ledger",
         "GEM Spatial IR bridge for synchronized research artifacts",
         "Loopback local runtime behind ZoeSafetyNet DLP fencing",
-        "15% bundle credit paired with any Ablation edition"
+        "Direct pairing with Ablation v3.0 + GEM binary verification"
       ],
-      "cta_label": "Select Zoe Partner Pro ($4,999)",
-      "cta_href": "mailto:zoe@nuclide-research.com?subject=Zoe%20Partner%20Pro%20(%244%2C999%2Fyr)",
+      "cta_label": "Select Zoe Partner Pro",
+      "cta_href": "mailto:zoe@nuclide-research.com?subject=Zoe%20Partner%20Pro%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-zoe-partner-pro"
     },
     {
       "id": "tier-zoe-research-lab",
-      "badge": "TEAM \u00b7 5-SEAT PACK",
+      "badge": "9-SISTER LAB SUITE",
       "name": "Zoe Research Lab",
-      "tagline": "Shared team research license priced per 5-seat pack with reproducible SHA-384 session receipts.",
-      "price": "$19,999 / yr",
-      "price_usd": 19999,
-      "access": "$19,999 / yr per 5-seat pack",
-      "billing": "Annual team pack (Math.ceil(seats / 5) * $19,999) \u00b7 15% bundle credit with paid Ablation",
-      "unit": "per 5-seat pack / yr",
-      "cadence": "Up to 5 seats per pack \u00b7 Shared epistemic blackboard & counterexample tracker",
+      "tagline": "5-node lab cluster suite with shared epistemic blackboard and SHA-384 session receipts.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "Up to 5 nodes per lab cluster · Shared epistemic blackboard & counterexample tracker",
       "highlight": false,
       "non_commercial": false,
       "seats_per_pack": 5,
@@ -252,10 +238,10 @@
         "Shared epistemic blackboard separating observations and hypotheses",
         "Multi-perspective deliberation & automated counterexample confounder tracker",
         "Reproducible SHA-384 session receipts for auditable peer review",
-        "15% bundle credit paired with commercial Ablation editions"
+        "Unified integration with multi-node Ablation verification profiles"
       ],
-      "cta_label": "Select Zoe Research Lab ($19,999)",
-      "cta_href": "mailto:zoe@nuclide-research.com?subject=Zoe%20Research%20Lab%20(%2419%2C999%2Fyr)",
+      "cta_label": "Select Zoe Research Lab",
+      "cta_href": "mailto:zoe@nuclide-research.com?subject=Zoe%20Research%20Lab%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-zoe-research-lab"
     }
   ],
@@ -264,9 +250,8 @@
       "id": "addon-teams",
       "key": "teams",
       "name": "Teams Collaboration",
-      "price": "+$4,999 / yr",
-      "price_usd": 4999,
-      "billing": "Flat annual organization add-on",
+      "price": "Open Module",
+      "availability": "OPEN & AVAILABLE",
       "eligible_tiers": [
         "tier-ablation-expert",
         "tier-ablation-ultimate"
@@ -276,15 +261,14 @@
     {
       "id": "addon-floating",
       "key": "floating",
-      "name": "Floating Seat Server",
-      "price": "+$9,999 / yr",
-      "price_usd": 9999,
-      "billing": "Flat annual organization add-on",
+      "name": "Distributed Lab Coordinator",
+      "price": "Open Module",
+      "availability": "OPEN & AVAILABLE",
       "eligible_tiers": [
         "tier-ablation-expert",
         "tier-ablation-ultimate"
       ],
-      "description": "Air-gapped concurrent license lease manager for distributed labs and CI worker pools."
+      "description": "Air-gapped concurrent workspace coordinator for distributed labs and CI worker pools."
     }
   ],
   "values_constitution": {
@@ -359,7 +343,7 @@
       {
         "n": "IX",
         "title": "Amendment and review",
-        "summary": "Amend the covenant only through explicit source review with updated tests and documentation. Never weaken a principle to make a failing experiment appear successful."
+        "summary": "Amend these operating rules only through explicit source review with updated tests and documentation. Never weaken a principle to make a failing experiment appear successful."
       },
       {
         "n": "X",
@@ -488,15 +472,13 @@
   "autonomy_tiers": [
     {
       "id": "tier-autonomy-lab",
-      "badge": "COMMERCIAL \u00b7 1 SEAT",
-      "name": "Swellmark Autonomy Lab License",
-      "tagline": "Single-seat workstation license for normalized layer-cake evaluation rulers, Behavioral Tomography, and multi-backend arena audits.",
-      "price": "$7,500 / yr",
-      "price_usd": 7500,
-      "access": "$7,500 / yr",
-      "billing": "Annual commercial single-seat license (1 seat locked)",
-      "unit": "per year",
-      "cadence": "1 seat locked \u00b7 5 normalized layer-cake rulers & Behavioral Tomography suite",
+      "badge": "TOMOGRAPHY BENCH",
+      "name": "Swellmark Autonomy Lab Edition",
+      "tagline": "Single-workstation evaluation bench for normalized layer-cake evaluation rulers, Behavioral Tomography, and multi-backend arena audits.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "1 dedicated bench node · 5 normalized layer-cake rulers & Behavioral Tomography suite",
       "highlight": false,
       "non_commercial": false,
       "seats_locked": 1,
@@ -504,49 +486,45 @@
       "features": [
         "All 5 normalized layer-cake evaluation rulers with < 1e-12 parity",
         "Primary Judge and Skeptical Referee disagreement audit logs",
-        "6-domain x 4-difficulty Behavioral Tomography heatmaps and radar exports",
+        "6-domain x 4-difficulty Behavioral Tomography radar and matrix views",
         "100% offline deterministic verification with zero external telemetry"
       ],
-      "cta_label": "Select Autonomy Lab ($7,500)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Swellmark%20Autonomy%20Lab%20License%20(%247%2C500%2Fyr)",
+      "cta_label": "Select Autonomy Lab",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=Swellmark%20Autonomy%20Lab%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-autonomy-lab"
     },
     {
       "id": "tier-autonomy-edge-pro",
-      "badge": "MOST POPULAR \u00b7 PER BENCH SEAT",
-      "name": "GAM-1 Edge SDK & C++/C99/Rust License",
-      "tagline": "Commercial bench seat for deterministic biomechanics, bandpass kernels, and cross-language C++/C99/Rust parity libraries.",
-      "price": "$18,500 / yr",
-      "price_usd": 18500,
-      "access": "$18,500 / yr per bench seat",
-      "billing": "Annual commercial bench seat ($18,500 * seats)",
-      "unit": "per bench seat / yr",
-      "cadence": "Scales per bench seat \u00b7 C99/C++17/Rust parity libraries (< 1e-12)",
+      "badge": "6-RUNTIME 0-ULP SDK",
+      "name": "GAM-1 Edge SDK & C++/C99/Rust Suite",
+      "tagline": "Multi-node deterministic biomechanics, 6-runtime 0-ULP lockstep kernels, and cross-language C++/C99/Rust parity libraries.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "Scales across bench nodes · C99/C++17/Rust/WASM/Python/JS parity (< 1e-12 & 0-ULP)",
       "highlight": true,
       "non_commercial": false,
       "seats_locked": null,
       "pack_type": null,
       "features": [
-        "Production C99/C++17/Rust crates with < 1e-12 cross-language parity",
+        "C99/C++17/Rust reference kernels with < 1e-12 & 0-ULP cross-language parity",
         "ASan/UBSan-verified GAM-1 spatial biomechanics and kinematics kernels",
         "Proprietary bandpass optimizer and clean-room prosodic resonance module",
         "Deterministic offline execution with zero hidden network endpoints"
       ],
-      "cta_label": "Select GAM-1 Edge SDK ($18,500)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=GAM-1%20Edge%20SDK%20License%20(%2418%2C500%2Fyr)",
+      "cta_label": "Select GAM-1 Edge SDK",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=GAM-1%20Edge%20SDK%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-autonomy-edge-pro"
     },
     {
       "id": "tier-autonomy-hardware-partner",
-      "badge": "SITE KIT \u00b7 1 SITE LICENSE",
-      "name": "Hardware Partner & Site Integration Kit",
-      "tagline": "Site-wide integration kit with native C99/Rust ABI bindings, tomography testbed templates, and SHA-384 provenance receipts.",
-      "price": "$45,000 / yr",
-      "price_usd": 45000,
-      "access": "$45,000 / yr",
-      "billing": "Annual site integration license (1 site locked)",
-      "unit": "per site / yr",
-      "cadence": "1 site license locked \u00b7 Native ABI bindings, tomography harness & SHA-384 receipts",
+      "badge": "VESSEL & HARDWARE KIT",
+      "name": "Hardware & Site Integration Kit",
+      "tagline": "Site integration profile with native C99/Rust ABI bindings, AM-1 vessel 300s FDR telemetry, and SHA-384 provenance receipts.",
+      "price": "Open Edition",
+      "access": "Available Online & on GitHub",
+      "availability": "OPEN & AVAILABLE",
+      "cadence": "1 unified site testbed · Native ABI bindings, tomography harness & SHA-384 receipts",
       "highlight": false,
       "non_commercial": false,
       "seats_locked": 1,
@@ -557,8 +535,8 @@
         "SHA-384 provenance receipts and reproducible offline audit archives",
         "Non-clinical computational research boundaries enforced at every layer"
       ],
-      "cta_label": "Select Partner Site Kit ($45,000)",
-      "cta_href": "mailto:ablation@nuclide-research.com?subject=Hardware%20Partner%20Site%20Integration%20Kit%20(%2445%2C000%2Fyr)",
+      "cta_label": "Select Site Integration Kit",
+      "cta_href": "mailto:ablation@nuclide-research.com?subject=Hardware%20Site%20Integration%20Kit%20Open%20Edition",
       "buy_path": "buy/index.html?tier=tier-autonomy-hardware-partner"
     }
   ],
@@ -574,7 +552,7 @@
     },
     {
       "id": "poetic-resonance",
-      "title": "Poetic Resonance & Bandpass Lab",
+      "title": "Line Cadence & Meter Analyzer",
       "route": "poetic-resonance/index.html",
       "verified_tests": "Gate 1 7/7 + 16/16 JS + 12/12 Rust",
       "parity": "< 1e-12",
@@ -661,12 +639,12 @@
     "route": "unified-architecture/index.html",
     "front_doors": 3,
     "consolidated_routes": 21,
-    "active_public_routes": 28,
+    "active_public_routes": 32,
     "embodiments": 5,
     "domains": 5,
     "hardware_systems": 6,
     "security_upgrades": 5,
-    "ip_lock": "Option A IP Lock ($1,999 to $45,000/yr, zero raw CAD/binary/formula exports)",
+    "ip_lock": "Read-Only Browser Scope (verified browser workbenches, zero raw CAD/binary/formula exports)",
     "buy_path": "buy/index.html?track=autonomy",
     "constitutional": {
       "advisory_only": true,
@@ -685,7 +663,7 @@
     "paper_count": 24,
     "domains_count": 8,
     "sisters_count": 9,
-    "ip_lock": "Option A IP Lock ($1,999 to $45,000/yr, zero raw CAD/STL/formula/Drive leaks)",
+    "ip_lock": "Read-Only Browser Scope (verified browser workbenches, zero raw CAD/STL/formula/Drive leaks)",
     "buy_path": "buy/index.html?track=autonomy"
   },
   "aza_studio_v3": {
@@ -885,39 +863,43 @@
       {
         "id": "tier-ablation-home",
         "name": "Ablation Home",
-        "price": "$2,499 / yr",
-        "price_usd": 2499,
+        "profile_badge": "WORKSTATION PROFILE",
+        "price": "Open Edition",
+        "availability": "OPEN & AVAILABLE",
         "non_commercial": true,
         "seats_locked": 1
       },
       {
         "id": "tier-ablation-essential",
         "name": "Ablation Essential",
-        "price": "$6,999 / yr",
-        "price_usd": 6999,
+        "profile_badge": "2-PACK LIFTER PROFILE",
+        "price": "Open Edition",
+        "availability": "OPEN & AVAILABLE",
         "non_commercial": false
       },
       {
         "id": "tier-ablation-expert",
         "name": "Ablation Expert",
-        "price": "$19,999 / yr",
-        "price_usd": 19999,
+        "profile_badge": "SYMBOLIC Z3 PROFILE",
+        "price": "Open Edition",
+        "availability": "OPEN & AVAILABLE",
         "non_commercial": false,
         "addons_eligible": true
       },
       {
         "id": "tier-ablation-ultimate",
         "name": "Ablation Ultimate",
-        "price": "$39,999 / yr",
-        "price_usd": 39999,
+        "profile_badge": "FULL 37+ ISA SUITE",
+        "price": "Open Edition",
+        "availability": "OPEN & AVAILABLE",
         "non_commercial": false,
         "addons_eligible": true
       }
     ],
     "addons": {
-      "teams_collaboration_usd": 4999,
-      "floating_seat_server_usd": 9999,
-      "paired_zoe_bundle_credit_pct": 15
+      "teams_collaboration": "Open Module",
+      "distributed_lab_coordinator": "Open Module",
+      "paired_zoe_integration": "Unified Open Environment"
     },
     "nine_sisters_council": [
       {
@@ -1046,7 +1028,7 @@
       ],
       "ring": 2,
       "role": "SM124 1-Bit Formal Verifier, SHA-384 Receipts & Firewall",
-      "mandate": "Enforces strict 'self' CSP boundaries, Option A & Secret-Sauce IP locks, SHA-384 Merkle receipts, and fail-closed safety gates.",
+      "mandate": "Enforces strict 'self' CSP boundaries, Read-Only Browser Previews, solver output boundaries, SHA-384 Merkle receipts, and fail-closed safety gates across every release.",
       "triad_hz": [
         440.0,
         523.25,
@@ -1122,7 +1104,7 @@
       ],
       "ring": 2,
       "role": "Botanical Neuro-Oncology Screens & Negative Controls",
-      "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, and CellGemma / Fieldglass non-clinical monographs.",
+      "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, bio-bert sequence homologs, and CellGemma / Fieldglass non-clinical workflows.",
       "triad_hz": [
         392.0,
         523.25,
@@ -1148,7 +1130,7 @@
         987.77
       ],
       "route": "poetic-resonance/index.html",
-      "route_label": "Open Poetic Resonance Lab"
+      "route_label": "Open Line Cadence & Meter Analyzer"
     }
   ],
   "council_presets": [
@@ -1158,7 +1140,7 @@
       "lead": "sage",
       "support": "gemma",
       "verifier": "mono",
-      "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 21 static routes."
+      "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 32 static routes."
     },
     {
       "id": "dual-model-consensus-bridge",
@@ -1274,13 +1256,72 @@
   },
   "releases": [
     {
+      "id": "rel-32-route-site-and-1008-tools",
+      "date": "2026-12-07",
+      "category": "32-Route Site & 1,008-Item Directory",
+      "title": "32-Route Site Update: All 1,008 Repositories and Tools, Papers, Portfolio, Word Uniqueness & Collected Poems",
+      "source_commit": "92d04e89eaf2a4c8a771de62398e1d427fe0d343",
+      "verified_tests": "32/32 strict-CSP HTML routes + 28/28 Node suites + 0 White Bronco prose violations",
+      "summary": "Expands nuclide-research.com to 32 static HTML routes with offline file:// fallback parity. Adds all 1,008 repositories and tools on /labs/#complete-arsenal (36 cards per page across 9 types and 5 domains, including 30 public GitHub repositories), 12 technical papers on /papers/, the founder security portfolio on /portfolio/, the Word Uniqueness Calculator on /word-uniqueness/, all 15 notebooks of Collected Poems on /collected-poems/ (Books I-XV, 1,017 poems, 93,904 words), and off-screen canvas animation pause across /atelier*.",
+      "links": [
+        {
+          "label": "Browse All 1,008 Repositories and Tools",
+          "href": "./labs/index.html#complete-arsenal"
+        },
+        {
+          "label": "Open Word Uniqueness Calculator",
+          "href": "./word-uniqueness/index.html"
+        },
+        {
+          "label": "Read Collected Poems (1,017)",
+          "href": "./collected-poems/index.html"
+        },
+        {
+          "label": "Open Founder Portfolio",
+          "href": "./portfolio/index.html"
+        },
+        {
+          "label": "Read 12 Technical Papers",
+          "href": "./papers/index.html"
+        }
+      ],
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
+    },
+    {
+      "id": "rel-word-uniqueness-and-collected-poems",
+      "date": "2026-12-07",
+      "category": "Lexical Statistics & Literary Archive",
+      "title": "Word Uniqueness Calculator & Complete Collected Poems Archive (Books I-XV, 1,017 Poems)",
+      "source_commit": "92d04e89eaf2a4c8a771de62398e1d427fe0d343",
+      "verified_tests": "5/5 word-uniqueness unit & SymPy tests + 32/32 strict-CSP HTML routes + 27/27 Node suites",
+      "summary": "Standalone Word Uniqueness Calculator (/word-uniqueness/) with Simple, Detailed, Metrics, and A/B Draft Comparison modes calibrated against the full 15-book, 1,017-poem, 93,904-word Collected Poems archive (/collected-poems/).",
+      "links": [
+        {
+          "label": "Open Word Uniqueness Calculator",
+          "href": "./word-uniqueness/index.html"
+        },
+        {
+          "label": "Read Collected Poems (1,017)",
+          "href": "./collected-poems/index.html"
+        }
+      ]
+    },
+    {
       "id": "rel-sovereign-20cycle-elevation",
       "date": "2026-12-07",
-      "category": "Grand Final 28-Route Sovereign Elevation",
-      "title": "20-Cycle Sovereign Enterprise Elevation, 3-Tab Verification Stage, 20-Workbench Labs Matrix & 6-Route Atelier Cinema",
+      "category": "32-Page Static Site Update",
+      "title": "20-Cycle Site Update: 3-Tab Verification Stage, 20 Browser Tools & 6-Page Art Wing",
       "source_commit": "ce7e85505ba5dcc77e5ae6b273bf3e4541859373",
       "verified_tests": "28/28 strict-CSP HTML routes + 27/27 Node regression suites + WCAG 2.1 AA/AAA dual-theme parity",
-      "summary": "Completes the 20-cycle architectural and visual elevation across all 28 active public routes: upgrades the 3-tab interactive proof stage, 4-gate Epistemic Firewall stepper, and 30-second client-side Executive Brief builder on index.html, refines the searchable 20-workbench Engineering Labs directory, elevates all 6 NuClide Atelier canvas exhibitions and 15 de-bleeded botanical woodcuts, and seals offline JSON/JS fallback parity with SHA-384 Merkle provenance.",
+      "summary": "Updates all active HTML routes across Nuclide Research: adds the 3-tab verification stage, 4-gate Epistemic Firewall stepper, and 30-second offline brief builder on index.html, organizes 20 browser tools in /labs/, refines 6 canvas exhibitions and 15 botanical woodcuts in /atelier/, and seals offline JSON/JS parity with SHA-384 Merkle checksums.",
       "constitutional": {
         "advisory_only": true,
         "clinical_action_authorized": false,
@@ -1295,10 +1336,10 @@
       "id": "rel-quiet-sovereign-flagship-atelier",
       "date": "2026-12-06",
       "category": "Flagship Architecture & Creative Wing",
-      "title": "28-Route Quiet Sovereign Flagship, 20-Workbench Labs Directory & 6-Route Atelier Wing",
+      "title": "28-Route Nuclide Research Flagship, 20-Workbench Labs Directory & 6-Route Atelier Wing",
       "source_commit": "ce7e85505ba5dcc77e5ae6b273bf3e4541859373",
       "verified_tests": "28/28 CSP-self HTML routes + 20/20 Labs + 6/6 Atelier exhibitions + WCAG 2.1 AA/AAA",
-      "summary": "Separates the calm 4-screen Machined Obsidian, Mineral Teal (#2E6E86), and Warm Archival Bone (#ECE8DC) enterprise front door and 20-workbench Engineering Labs directory from the dedicated 6-route NuClide Atelier interactive cinema and 15-plate botanical woodcut wing.",
+      "summary": "Separates the 4-screen Machined Obsidian, Mineral Teal (#2E6E86), and Warm Archival Bone (#ECE8DC) homepage and 20-tool Engineering Labs directory from the 6-page Nuclide Atelier canvas and 15-plate botanical woodcut wing.",
       "constitutional": {
         "advisory_only": true,
         "clinical_action_authorized": false,
@@ -1313,7 +1354,7 @@
       "id": "rel-mineral-edition-design-system",
       "date": "2026-12-06",
       "category": "Design System & Web Architecture",
-      "title": "Mineral Edition Web Design System & Procedural Halftone Studio (Edition N\u00b0 14)",
+      "title": "Mineral Edition Web Design System & Procedural Halftone Studio (Edition N° 14)",
       "source_commit": "1013f415f8be3ae9de4dbd1a79fa3db070818051",
       "verified_tests": "All 21 routes + 4 palette modes + WCAG 2.1 AA/AAA",
       "summary": "Establishes the triadic 60/30/10 Mineral Teal (#2E6E86), Archival Bone (#ECE8DC), Machined Obsidian (#090B0E), and Daylight Vellum (#F4F1E8) palette alongside local system typography, 920-particle stipple bursts, and the 960x600 procedural halftone studio.",
@@ -1420,16 +1461,16 @@
   ],
   "quiet_sovereign_design_system": {
     "contract": "nuclide-quiet-sovereign-design-system/v1",
-    "title": "Quiet Sovereign Luxury Enterprise Chassis & Creative Atelier Separation",
+    "title": "Nuclide Research Web Layout & Creative Atelier Separation",
     "enterprise_front_door": "index.html",
     "labs_directory_route": "labs/index.html",
     "atelier_hub_route": "atelier/index.html",
-    "active_html_routes": 28,
-    "flagship_core_routes": 6,
+    "active_html_routes": 32,
+    "flagship_core_routes": 8,
     "labs_workbench_count": 20,
-    "atelier_route_count": 6,
-    "node_regression_suites_passed": "27/27",
-    "updated_at": "2026-12-07T10:35:00Z",
+    "atelier_route_count": 7,
+    "node_regression_suites_passed": "28/28",
+    "updated_at": "2026-12-07T19:20:00Z",
     "pigments": {
       "machined_obsidian": "#090B0E",
       "mineral_teal": "#2E6E86",
@@ -1461,14 +1502,17 @@
       "sentience_claimed": false,
       "zoe_clone_claimed": false,
       "l5_agi_qualified": false
-    }
+    },
+    "repositories_and_tools_count": 1008,
+    "public_github_repos_count": 30,
+    "offscreen_canvas_pause": true
   },
   "atelier_exhibitions": {
     "contract": "nuclide-atelier-wing/v1",
     "hub_route": "atelier/index.html",
-    "title": "The NuClide Atelier: Point-Cloud Cinema, Five Canvas Exhibitions & 15 Woodcuts",
-    "updated_at": "2026-12-07T10:35:00Z",
-    "total_atelier_routes": 6,
+    "title": "The Nuclide Atelier: Point-Cloud Cinema, Five Canvas Exhibitions & 15 Woodcuts",
+    "updated_at": "2026-12-07T19:20:00Z",
+    "total_atelier_routes": 7,
     "particle_sculpture_count": 4800,
     "exhibition_count": 5,
     "woodcut_count": 15,
@@ -1523,13 +1567,18 @@
       "sentience_claimed": false,
       "zoe_clone_claimed": false,
       "l5_agi_qualified": false
-    }
+    },
+    "offscreen_canvas_pause": true,
+    "collected_poems_route": "collected-poems/index.html",
+    "collected_poems_books": "Books I-XV",
+    "collected_poems_count": 1017,
+    "collected_poems_words": 93904
   },
   "labs_directory": {
     "contract": "nuclide-labs-directory/v1",
     "route": "labs/index.html",
     "title": "Engineering Labs Directory (20 Verified Workbenches)",
-    "updated_at": "2026-12-07T10:35:00Z",
+    "updated_at": "2026-12-07T19:20:00Z",
     "workbench_count": 20,
     "category_counts": {
       "flagship": 3,
@@ -1576,7 +1625,7 @@
       {
         "idx": "06",
         "category": "binary",
-        "title": "Enterprise Licensing & SHA-384 Manifest",
+        "title": "Open Editions, Setup & SHA-384 Checksums",
         "route": "buy/index.html",
         "verified_suite": "SHA-384 Binary Merkle Tree"
       },
@@ -1632,7 +1681,7 @@
       {
         "idx": "14",
         "category": "epistemic",
-        "title": "Poetic Resonance & Bandpass Lab",
+        "title": "Line Cadence & Meter Analyzer",
         "route": "poetic-resonance/index.html",
         "verified_suite": "Gate 1 7/7 + 16/16 JS + 12/12 Rust"
       },
@@ -1667,7 +1716,7 @@
       {
         "idx": "19",
         "category": "epistemic",
-        "title": "Research Slides Digest (9 Briefing Decks)",
+        "title": "9 Slide Decks Across 8 Research Areas",
         "route": "slides/index.html",
         "verified_suite": "9 Decks & 60 Slides"
       },
@@ -1687,6 +1736,28 @@
       "sentience_claimed": false,
       "zoe_clone_claimed": false,
       "l5_agi_qualified": false
+    },
+    "repositories_and_tools_route": "labs/index.html#complete-arsenal",
+    "repositories_and_tools_count": 1008,
+    "public_github_repos_count": 30,
+    "page_size": 36,
+    "type_counts": {
+      "Public GitHub Repo": 30,
+      "Interactive Studio": 32,
+      "Standalone System": 68,
+      "Monorepo Component": 49,
+      "Monograph & Deck": 56,
+      "CLI & Orchestration": 32,
+      "GEM 3.0 Module": 220,
+      "Ablation Analyzer": 432,
+      "Verification Suite": 89
+    },
+    "domain_counts": {
+      "security-binary": 525,
+      "ai-epistemic": 210,
+      "papers-studios": 128,
+      "hardware-bio-optics": 85,
+      "os-kernels-cli": 60
     }
   }
 }
