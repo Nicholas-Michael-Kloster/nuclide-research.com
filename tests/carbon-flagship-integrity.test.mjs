@@ -686,7 +686,7 @@ test("zero personal names, zero third-party model/company names in Zoe & product
   assert.equal(legacyHits.length, 0, `Legacy clutter/U+2014/banned terms found:\n${legacyHits.join("\n")}`);
 });
 
-test("index.html enforces 4-screen Calm Enterprise Homepage + separated /labs/ directory (20 workbenches) and /atelier/ wing (zero woodcut clutter on /)", () => {
+test("index.html enforces clean product & 1-click download homepage + separated /labs/ directory (20 workbenches) and /atelier/ wing (zero woodcut clutter on /)", () => {
   const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const labsHtml = fs.readFileSync(path.join(REPO_ROOT, "labs", "index.html"), "utf8");
   const atelierHtml = fs.readFileSync(path.join(REPO_ROOT, "atelier", "index.html"), "utf8");
@@ -706,58 +706,36 @@ test("index.html enforces 4-screen Calm Enterprise Homepage + separated /labs/ d
   for (const idAttr of [
     'id="top"',
     'id="heroHeading"',
-    'id="productStage"',
-    'id="stageProductTabs"',
-    'id="stageTabBinary"',
-    'id="stageTabZoe"',
-    'id="stageTabAutonomy"',
-    'id="stagePaneBinary"',
-    'id="decisionDemo"',
-    'id="decisionDemoBtns"',
-    'id="decisionVisual"',
-    'id="decisionBadge"',
-    'id="decisionTakeaway"',
-    'id="stagePaneAutonomy"',
     'id="products"',
+    'id="downloads"',
+    'id="dl-zoe"',
+    'id="dl-ablation"',
+    'id="dl-gem-os"',
+    'id="dl-frontier-os"',
     'id="interactive-labs"',
-    'id="values"',
-    'id="firewallStepper"',
-    'id="invariantsGrid"',
-    'id="buy"',
-    'id="homeBriefForm"'
+    'id="founderSpotlight"'
   ]) {
     assert.ok(home.includes(idAttr), `index.html missing contract element ${idAttr}`);
   }
 
-  for (const decisionKey of ['data-decision="answer"', 'data-decision="ask"', 'data-decision="abstain"']) {
-    assert.ok(home.includes(decisionKey), `index.html #decisionDemoBtns missing ${decisionKey}`);
+  for (const removedId of ['id="atauSandbox"', 'id="atauBarCanvas"', 'id="atauTau"', 'id="mineral-edition"', 'id="productStage"', 'id="firewallStepper"', 'id="homeBriefForm"']) {
+    assert.equal(home.includes(removedId), false, `index.html must NOT contain textbook/legacy widget ${removedId}`);
   }
 
-  for (const removedId of ['id="atauSandbox"', 'id="atauBarCanvas"', 'id="atauTau"', 'id="mineral-edition"']) {
-    assert.equal(home.includes(removedId), false, `index.html must NOT contain legacy ${removedId}`);
-  }
-
-  for (const reqText of [
-    "Zoe",
-    "Creative Intelligence",
-    "Creative Director",
-    "GRAPHICS ENVIRONMENT MANAGER",
-    "gem state",
-    "gem begin",
-    "gem emit",
-    "Ablation",
-    "37+ ISA",
-    "CellGemma",
-    "ZoeSafetyNet",
-    "Alt+M",
-    "0-ULP",
-    "Open Editions, Public GitHub Repositories &amp; Architecture Brief",
-    "Open Edition",
-    "Nicholas Michael Kloster",
-    "No Deception",
-    "measurement != evidence != belief update != action"
+  for (const directDownloadHref of [
+    "https://github.com/Nicholas-Michael-Kloster/Zoe/releases/download/v0.9.6-beta/zoe-desktop-v0.9.6-linux.tar.gz",
+    "https://github.com/Nicholas-Michael-Kloster/Zoe/releases/download/v0.9.6-beta/zoe-desktop-v0.9.6-windows-x64.zip",
+    "https://github.com/Nicholas-Michael-Kloster/Zoe/releases/download/v0.9.6-beta/zoe-desktop-v0.9.6-macos.zip",
+    "https://github.com/Nicholas-Michael-Kloster/Zoe/releases/download/v0.9.6-beta/zoe-beta-v0.9.6-android.apk",
+    "https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/GEM-Linux.zip",
+    "https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/GEM-Windows-Native.zip",
+    "https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/GEM-macOS.zip",
+    "https://github.com/Nicholas-Michael-Kloster/ablation/releases/download/v2.95.0/forall.py",
+    "https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager/releases/download/v1.0.0/zoe-gem-os.iso",
+    "https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager/releases/download/v1.0.0/zoe-gem-os-lts.iso",
+    "https://github.com/Nicholas-Michael-Kloster/zoe-frontier-os/releases/download/v1.0.0/zoe-frontier-os-v1.0.0.tar.gz"
   ]) {
-    assert.ok(home.includes(reqText), `index.html missing required copy: ${reqText}`);
+    assert.ok(home.includes(directDownloadHref), `index.html missing 1-click download link: ${directDownloadHref}`);
   }
 
   const priceTagRe = /\$[0-9][0-9,]*(?:\s*\/\s*yr)?/;
@@ -992,11 +970,6 @@ test("autonomy-lab/data.json == autonomy-lab/app.js FALLBACK_DATA parity and sis
   const integrityManifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "integrity.json"), "utf8"));
   assert.equal(integrityManifest.security_audit.passed, true, "integrity.json security_audit.passed must be true");
   assert.equal(integrityManifest.security_audit.csp_checked_pages.length, 33, "integrity.json must report 33 CSP-checked pages");
-  const homeRaw = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
-  assert.ok(
-    homeRaw.includes(`${integrityManifest.file_count} Sealed Static Artifacts`),
-    `index.html proof ribbon must match integrity.json file_count (${integrityManifest.file_count} Sealed Static Artifacts)`
-  );
 
   const portfolioHtml = fs.readFileSync(path.join(REPO_ROOT, "portfolio", "index.html"), "utf8");
   for (const cveId of ["CVE-2026-76420", "CVE-2025-4364", "CVE-2026-76412", "CVE-2026-76413", "CVE-2026-76447", "CVE-2026-20241"]) {

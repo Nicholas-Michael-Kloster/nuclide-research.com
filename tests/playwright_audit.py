@@ -525,6 +525,19 @@ def check_ux_craft_and_rule_of_one(page, route: str, vp_name: str, failures: lis
             const ruleViolations = [];
             const sections = [...document.querySelectorAll('main > section, main > header')];
             for (const sec of sections) {
+                const productCards = [...sec.querySelectorAll('.home-product-card, .dl-flagship-card')];
+                if (productCards.length > 0) {
+                    for (const card of productCards) {
+                        const cardPrimaries = [...card.querySelectorAll('.zs-btn-primary')].filter((b) => {
+                            const st = getComputedStyle(b);
+                            return st.display !== 'none' && st.visibility !== 'hidden' && !b.closest('[hidden]');
+                        });
+                        if (cardPrimaries.length > 1) {
+                            ruleViolations.push(`${routeName}#${card.id || 'card'} has ${cardPrimaries.length} visible .zs-btn-primary`);
+                        }
+                    }
+                    continue;
+                }
                 const visiblePrimaries = [...sec.querySelectorAll('.zs-btn-primary')].filter((b) => {
                     const st = getComputedStyle(b);
                     return st.display !== 'none' && st.visibility !== 'hidden' && !b.closest('[hidden]');
@@ -1017,54 +1030,20 @@ def audit_toggled_panels_in_both_themes(page, route: str, vp_name: str, failures
                 failures.append(f"[{vp_name}] {route} ({theme}): #nuclideSplitDrawer failed to open")
 
         if route == "index.html":
-            # Tab 01 (Binary Proof) + GEM Spatial IR SVG contrast
-            bin_tab = page.locator("#stageTabBinary").first
-            zoe_tab = page.locator("#stageTabZoe").first
-            au_tab = page.locator("#stageTabAutonomy").first
-            if bin_tab.count() > 0 and bin_tab.is_visible():
-                bin_tab.click()
-                page.wait_for_timeout(120)
-                check_wcag_contrast(
-                    page,
-                    route,
-                    vp_name,
-                    theme,
-                    failures,
-                    root_selector="#stagePaneBinary",
-                    context_label="stagePaneBinary",
-                )
-            # Tab 02 (Zoe Answer / Ask / Abstain Gate)
-            if zoe_tab.count() > 0 and zoe_tab.is_visible():
-                zoe_tab.click()
-                page.wait_for_timeout(140)
-                audit_decision_demo(page, route, vp_name, theme, failures)
-            else:
-                failures.append(f"[{vp_name}] {route} ({theme}): missing or hidden #stageTabZoe")
-            # Tab 03 (Autonomy & 0-ULP Silicon)
-            if au_tab.count() > 0 and au_tab.is_visible():
-                au_tab.click()
-                page.wait_for_timeout(120)
-                check_wcag_contrast(
-                    page,
-                    route,
-                    vp_name,
-                    theme,
-                    failures,
-                    root_selector="#stagePaneAutonomy",
-                    context_label="stagePaneAutonomy",
-                )
-            if bin_tab.count() > 0 and bin_tab.is_visible():
-                bin_tab.click()
-                page.wait_for_timeout(100)
-            check_wcag_contrast(
-                page,
-                route,
-                vp_name,
-                theme,
-                failures,
-                root_selector="#buy",
-                context_label="home-bone-editions",
-            )
+            for sec_sel, sec_lbl in (
+                ("#products", "home-products-downloads"),
+                ("#interactive-labs", "home-explore-labs"),
+            ):
+                if page.locator(sec_sel).count() > 0:
+                    check_wcag_contrast(
+                        page,
+                        route,
+                        vp_name,
+                        theme,
+                        failures,
+                        root_selector=sec_sel,
+                        context_label=sec_lbl,
+                    )
 
         elif route == "zoe/index.html":
             check_wcag_contrast(
@@ -3480,56 +3459,18 @@ def audit_papers_widgets(page, route: str, vp_name: str, failures: list[str]) ->
 def audit_desktop_interactions(page, route: str, vp_name: str, failures: list[str]) -> None:
     if route == "index.html":
         for req_id in (
-            "#top", "#heroHeading", "#productStage", "#stageProductTabs",
-            "#stagePaneBinary", "#decisionDemo", "#decisionDemoBtns",
-            "#decisionVisual", "#decisionBadge", "#decisionTakeaway",
-            "#stagePaneAutonomy", "#products", "#interactive-labs",
-            "#values", "#firewallStepper", "#invariantsGrid", "#buy", "#homeBriefForm",
+            "#top", "#heroHeading", "#products", "#downloads",
+            "#dl-zoe", "#dl-ablation", "#dl-gem-os", "#dl-frontier-os",
+            "#interactive-labs", "#founderSpotlight",
         ):
             if page.locator(req_id).count() < 1:
                 failures.append(f"[{vp_name}] {route}: missing {req_id}")
-        for legacy_id in ("#atauSandbox", "#atauBarCanvas", "#atauTau", "#mineral-edition"):
+        for legacy_id in ("#atauSandbox", "#atauBarCanvas", "#atauTau", "#mineral-edition", "#productStage", "#firewallStepper", "#homeBriefForm"):
             if page.locator(legacy_id).count() > 0:
-                failures.append(f"[{vp_name}] {route}: legacy element {legacy_id} must be removed")
-
-        # Exercise 3-tab Verification Stage (#stageProductTabs)
-        bin_tab = page.locator("#stageTabBinary").first
-        zoe_tab = page.locator("#stageTabZoe").first
-        au_tab = page.locator("#stageTabAutonomy").first
-        check_tab_group(page, "#stageBinaryTargets button[role='tab']", route, vp_name, "stageBinaryTargets", failures)
-        check_tab_group(page, "#stageGemSteps button[role='tab']", route, vp_name, "stageGemSteps", failures)
-
-        if zoe_tab.is_visible() and au_tab.is_visible() and bin_tab.is_visible():
-            zoe_tab.click()
-            page.wait_for_timeout(80)
-            if not page.locator("#decisionDemo").is_visible() or page.locator("#stagePaneBinary").is_visible():
-                failures.append(f"[{vp_name}] {route}: #stageTabZoe did not activate #decisionDemo")
-            au_tab.click()
-            page.wait_for_timeout(80)
-            if not page.locator("#stagePaneAutonomy").is_visible() or page.locator("#decisionDemo").is_visible():
-                failures.append(f"[{vp_name}] {route}: #stageTabAutonomy did not activate #stagePaneAutonomy")
-            check_tab_group(page, "#stageKernelVectors button[role='tab']", route, vp_name, "stageKernelVectors", failures)
-            bin_tab.click()
-            page.wait_for_timeout(80)
-            if not page.locator("#stagePaneBinary").is_visible():
-                failures.append(f"[{vp_name}] {route}: #stageTabBinary did not restore #stagePaneBinary")
-
-        # Exercise 4-Gate Epistemic Firewall stepper (#firewallStepperTabs)
-        check_tab_group(page, "#firewallStepperTabs button[role='tab']", route, vp_name, "firewallStepperTabs", failures)
-        m_gate = page.locator("#firewallStepperTabs [data-firewall-gate='measure']").first
-        if m_gate.count() > 0 and m_gate.is_visible():
-            m_gate.click()
-            page.wait_for_timeout(50)
-
-        # Exercise 30-second offline Executive Brief builder (#homeBriefForm)
-        brief_submit = page.locator("#homeBriefForm button[type='submit']").first
-        if brief_submit.count() > 0 and brief_submit.is_visible():
-            brief_submit.click()
-            page.wait_for_timeout(80)
-            if not page.locator("#homeBriefOutputWrap").is_visible():
-                failures.append(f"[{vp_name}] {route}: submitting #homeBriefForm did not reveal #homeBriefOutputWrap")
-            elif len((page.locator("#homeBriefOut").inner_text() or "").strip()) < 40:
-                failures.append(f"[{vp_name}] {route}: #homeBriefOut empty after submitting #homeBriefForm")
+                failures.append(f"[{vp_name}] {route}: legacy/textbook element {legacy_id} must be removed")
+        dl_links = page.locator("#downloads a[href*='github.com/Nicholas-Michael-Kloster/'][href*='/releases/download/']")
+        if dl_links.count() < 11:
+            failures.append(f"[{vp_name}] {route}: expected >= 11 direct 1-click release download links on homepage, found {dl_links.count()}")
 
     elif route == "zoe/index.html":
         if page.locator("#zoeTauRange").count() > 0:
@@ -3954,7 +3895,7 @@ def audit_route(page, base_url: str, route: str, vp_name: str, vp_w: int, screen
                     const hasAtelierLink = document.querySelectorAll('a[href*="./atelier/index.html"]').length > 0;
                     return {
                         hasCalmH1: h1Text.length >= 20,
-                        hasCoreCopy: bodyText.includes("Creative Intelligence") && bodyText.includes("Creative Director") && bodyText.includes("37+ ISA") && bodyText.includes("No Deception") && bodyText.includes("Nicholas Michael Kloster"),
+                        hasCoreCopy: bodyText.includes("Zoe") && bodyText.includes("Ablation") && bodyText.includes("Zoe-GEM") && bodyText.includes("Frontier OS") && bodyText.includes("Nicholas Michael Kloster"),
                         hasPriceTag: /\\$[0-9]/.test(bodyText),
                         hasPersonalName: /zoe\\s+ruth\\s+kloster|nicholaskloster2|n15647931|github\\.com\\/Nicholas-Kloster\\b|Kloster-Cubed\\.docx|\\/home\\/cowboy\\/poetry-archive/i.test(bodyText),
                         hasAtelierPlates,

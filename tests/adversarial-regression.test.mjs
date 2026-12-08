@@ -201,8 +201,8 @@ test("search-index.json and sitemap.xml cover all 30 active routes cleanly with 
     "search-index.json must include Autonomy Instrumentation entry linking to buy/index.html#buyAutonomyPanel"
   );
   assert.ok(
-    searchJson.entries.some((e) => e.href === "index.html#decisionDemo"),
-    "search-index.json must point to index.html#decisionDemo"
+    searchJson.entries.some((e) => e.href === "index.html#dl-zoe"),
+    "search-index.json must point to index.html#dl-zoe"
   );
   assert.ok(
     searchJson.entries.some(

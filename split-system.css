@@ -606,6 +606,47 @@ body[data-theme="vellum"] .ns-link-atelier.is-current .ns-atelier-chip {
   background: rgba(27, 82, 102, 0.11);
 }
 
+/* Standout High-Contrast Download Pill in Masthead (>= 15:1 AAA) */
+.ns-link-download {
+  padding: 0 6px;
+}
+
+.ns-link-download.is-current::after {
+  display: none;
+}
+
+.ns-download-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #ECE8DC;
+  color: #090B0E;
+  font-size: 0.81rem;
+  font-weight: 660;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.ns-link-download:hover .ns-download-chip,
+.ns-link-download.is-current .ns-download-chip {
+  background: #FFFFFF;
+  color: #090B0E;
+}
+
+body[data-theme="vellum"] .ns-download-chip {
+  background: #0D1014;
+  color: #FAF8F2;
+}
+
+body[data-theme="vellum"] .ns-link-download:hover .ns-download-chip,
+body[data-theme="vellum"] .ns-link-download.is-current .ns-download-chip {
+  background: #15485A;
+  color: #FFFFFF;
+}
+
 /* Right: Strictly 2 Quiet Utility Controls (Search · Cmd+K + Theme Switch) */
 .ns-actions-wrap {
   display: flex;
