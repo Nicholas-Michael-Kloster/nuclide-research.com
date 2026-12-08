@@ -1911,7 +1911,8 @@ def audit_autonomy64_widgets(page, route: str, vp_name: str, failures: list[str]
     audit_licensing_banner(page, route, vp_name, failures)
     for forbidden_sel in (
         "#download-p8af", "#download-autosmall", "a[download]",
-        "a[href^='data:application/octet-stream']", "a[href*='.p8']", "a[href*='.d64']",
+        "a[href^='data:application/octet-stream']", "a[href*='.p8']",
+        "a[href*='.d64']:not([href^='https://github.com/Nicholas-Michael-Kloster/'])",
     ):
         if page.locator(forbidden_sel).count() > 0:
             failures.append(f"[{vp_name}] {route}: IP-locked selector {forbidden_sel} must be removed")
@@ -3785,6 +3786,17 @@ def audit_collected_poems_widgets(page, route: str, vp_name: str, failures: list
 
 
 def audit_downloads_widgets(page, route: str, vp_name: str, failures: list[str]) -> None:
+    for card_sel, asset_sub in (
+        ("#dl-ablation-gem", "releases/download/v2.95.0/forall.py"),
+        ("#dl-zoe-gem-os", "releases/download/v1.0.0/zoe-gem-os.iso"),
+        ("#dl-frontier-os", "releases/download/v1.0.0/zoe-frontier-os-v1.0.0.tar.gz"),
+        ("#dl-zoe-desktop", "releases/download/v0.9.6-beta/zoe-desktop-v0.9.6-linux.tar.gz"),
+    ):
+        if page.locator(card_sel).count() != 1:
+            failures.append(f"[{vp_name}] {route}: missing flagship installer card {card_sel}")
+        if page.locator(f"{card_sel} a[href*='{asset_sub}']").count() < 1:
+            failures.append(f"[{vp_name}] {route}: {card_sel} missing release link containing {asset_sub}")
+
     book_opts = page.locator("#dlBookSelect option").count()
     if book_opts != 15:
         failures.append(f"[{vp_name}] {route}: expected 15 book options in #dlBookSelect, got {book_opts}")

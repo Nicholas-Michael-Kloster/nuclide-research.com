@@ -1267,10 +1267,10 @@
         "id": "rel-downloads-center-and-33-routes",
         "date": "2026-12-07",
         "category": "Downloads Center & 33-Route Site",
-        "title": "Downloads Center (/downloads/): Offline HTML Tools, Collected Poems (Books I-XV), 12 Papers & All 30 GitHub Source Archives",
+        "title": "Downloads Center (/downloads/): Ablation + GEM Installers, Bootable Zoe-GEM UEFI OS ISOs, Zoe Frontier OS & Zoe Desktop",
         "source_commit": "3b0d1cd4aea45b5c65f63007f4acfe076c76564c",
         "verified_tests": "33/33 strict-CSP HTML routes + 29/29 Node suites + 0 White Bronco prose violations",
-        "summary": "Adds a dedicated Downloads page (/downloads/) providing one-click local downloads for standalone offline HTML5 applications (Word Uniqueness Calculator, SafeConvert, Line Cadence & Meter Analyzer), Collected Poems (Books I-XV, 1,017 poems in Offline HTML, Markdown, plain text, and JSON), all 12 technical papers with BibTeX citations, main.tar.gz source archives for all 30 public GitHub repositories, 9 slide decks, and SHA-384 site checksums.",
+        "summary": "Places ready-to-run desktop packages and bootable operating systems at the top of /downloads/ and across the front doors: Ablation v2.95.0 + GEM (Linux, macOS, Windows, Python wheel, forall.py), bootable Zoe-GEM UEFI x86_64 OS ISOs (92 MB KVM & 105 MB real-PC LTS), Zoe Frontier OS v1.0.0, GEOS64 GEM, Zoe Desktop & Android, standalone offline HTML tools, Books I-XV (1,017 poems), 12 papers, and all 30 source repositories.",
         "links": [
           {
             "label": "Open Downloads Center",
