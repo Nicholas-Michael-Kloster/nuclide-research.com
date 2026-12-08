@@ -1,7 +1,7 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-08T15:26:45Z",
+  "generated_at": "2026-12-08T15:42:38Z",
   "hash_algorithm": "SHA-384",
   "file_count": 13,
   "merkle_root_sha384": "47cd3e16730967bb0ec43ba9a65aa457ca986ac8f9b2a2ff74b7fdc4a46b3959cfeda4c0fe7214ac724d69eb6a209356",
