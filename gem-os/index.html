@@ -47,57 +47,76 @@
           <svg class="stage-svg" viewBox="0 0 1120 620" role="img" aria-label="GEM OS real-time runtime on ARM64 mobile hardware" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <radialGradient id="gs1Glow" cx="50%" cy="48%" r="44%">
-      <stop offset="0%" stop-color="#D8E4F2" stop-opacity="0.11"/>
+      <stop offset="0%" stop-color="#DCE6F5" stop-opacity="0.14"/>
+      <stop offset="58%" stop-color="#B8C8E0" stop-opacity="0.035"/>
       <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="gs1Bezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1E29"/>
+      <stop offset="45%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#09090F"/>
+    </linearGradient>
+    <filter id="gs1Shadow" x="-14%" y="-10%" width="128%" height="126%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000000" flood-opacity="0.80"/>
+    </filter>
     <pattern id="gs1Grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.030)" stroke-width="1"/>
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.028)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="1120" height="620" fill="#0A0A0E"/>
+  <rect width="1120" height="620" fill="#08080C"/>
   <rect width="1120" height="620" fill="url(#gs1Grid)"/>
   <rect width="1120" height="620" fill="url(#gs1Glow)"/>
 
-  <!-- Single Focal Handset Monolith -->
-  <rect x="420" y="64" width="280" height="492" rx="40" fill="#0E0E13" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
-  <rect x="436" y="82" width="248" height="456" rx="28" fill="#070709" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-  <rect x="528" y="98" width="64" height="5" rx="2.5" fill="rgba(255,255,255,0.18)"/>
+  <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+    <path d="M 28 34 L 28 22 M 22 28 L 34 28"/>
+    <path d="M 1092 34 L 1092 22 M 1086 28 L 1098 28"/>
+    <path d="M 28 598 L 28 586 M 22 592 L 34 592"/>
+    <path d="M 1092 598 L 1092 586 M 1086 592 L 1098 592"/>
+  </g>
 
-  <text x="462" y="138" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">GEM OS</text>
+  <!-- Single Preattentive Focal Handset Monolith -->
+  <g filter="url(#gs1Shadow)">
+    <rect x="418" y="62" width="284" height="496" rx="42" fill="url(#gs1Bezel)" stroke="rgba(255,255,255,0.30)" stroke-width="1.5"/>
+  </g>
+  <rect x="434" y="80" width="252" height="460" rx="29" fill="#050508" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+  <rect x="526" y="96" width="68" height="5" rx="2.5" fill="rgba(255,255,255,0.22)"/>
+
+  <text x="462" y="138" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2.2">GEM OS</text>
   <text x="658" y="138" text-anchor="end" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10">ARM64</text>
   <line x1="462" y1="154" x2="658" y2="154" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
 
-  <rect x="462" y="176" width="196" height="162" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.20)" stroke-width="1.1"/>
-  <circle cx="484" cy="202" r="3.5" fill="#F5F5F7" class="svg-pulse"/>
-  <text x="498" y="206" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">ON-DEMAND APP</text>
-  <path d="M 484 268 L 516 268 L 530 242 L 548 286 L 566 254 L 584 268 L 636 268" fill="none" stroke="#F5F5F7" stroke-width="1.6"/>
-  <text x="484" y="316" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.4">ISOLATED</text>
+  <rect x="462" y="176" width="196" height="162" rx="14" fill="#101018" stroke="rgba(255,255,255,0.22)" stroke-width="1.1"/>
+  <circle cx="484" cy="202" r="3.5" fill="#FFFFFF" class="svg-pulse"/>
+  <text x="498" y="206" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">ON-DEMAND APP</text>
+  <path d="M 484 268 L 516 268 L 530 242 L 548 286 L 566 254 L 584 268 L 636 268" fill="none" stroke="rgba(255,255,255,0.46)" stroke-width="1.6"/>
+  <path d="M 484 268 L 516 268 L 530 242 L 548 286 L 566 254 L 584 268 L 636 268" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" class="svg-flow"/>
+  <text x="484" y="316" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="1.6">ISOLATED</text>
 
-  <rect x="462" y="358" width="196" height="68" rx="12" fill="#12121A" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
-  <text x="482" y="386" fill="#C8C8D0" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.4">SUPERVISOR</text>
+  <rect x="462" y="358" width="196" height="68" rx="12" fill="#14141E" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <text x="482" y="386" fill="#D4D4DC" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.5">SUPERVISOR</text>
   <rect x="482" y="402" width="156" height="4" rx="2" fill="rgba(255,255,255,0.10)"/>
-  <rect x="482" y="402" width="104" height="4" rx="2" fill="#F5F5F7"/>
+  <rect x="482" y="402" width="108" height="4" rx="2" fill="#FFFFFF"/>
 
-  <rect x="462" y="444" width="196" height="62" rx="12" fill="#0B0B10" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-  <text x="560" y="480" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">REAL-TIME CORE</text>
+  <rect x="462" y="444" width="196" height="62" rx="12" fill="#0A0A10" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+  <text x="560" y="480" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">REAL-TIME CORE</text>
 
-  <!-- Clean Single-Line Callouts -->
-  <g stroke="rgba(255,255,255,0.16)" stroke-width="1" font-family="ui-monospace, monospace">
-    <line x1="296" y1="238" x2="420" y2="238"/>
-    <circle cx="296" cy="238" r="3" fill="#F5F5F7"/>
-    <text x="278" y="242" text-anchor="end" fill="#F5F5F7" font-size="10.5" letter-spacing="1.8">ON-DEMAND APPS</text>
+  <!-- Industrial Drafting Callouts -->
+  <g stroke="rgba(255,255,255,0.20)" stroke-width="1" font-family="ui-monospace, monospace">
+    <line x1="296" y1="238" x2="418" y2="238"/>
+    <circle cx="296" cy="238" r="3" fill="#FFFFFF"/>
+    <text x="278" y="242" text-anchor="end" fill="#FFFFFF" font-size="10.5" letter-spacing="1.8">ON-DEMAND APPS</text>
 
-    <line x1="296" y1="392" x2="420" y2="392"/>
+    <line x1="296" y1="392" x2="418" y2="392"/>
     <circle cx="296" cy="392" r="3" fill="#8A8A94"/>
-    <text x="278" y="396" text-anchor="end" fill="#C8C8D0" font-size="10.5" letter-spacing="1.8">CONTINUOUS SUPERVISOR</text>
+    <text x="278" y="396" text-anchor="end" fill="#C8C8D2" font-size="10.5" letter-spacing="1.8">CONTINUOUS SUPERVISOR</text>
 
-    <line x1="700" y1="268" x2="824" y2="268"/>
-    <circle cx="824" cy="268" r="3" fill="#F5F5F7"/>
-    <text x="842" y="272" fill="#F5F5F7" font-size="10.5" letter-spacing="1.8">REAL-TIME SCHEDULING</text>
+    <line x1="702" y1="268" x2="824" y2="268"/>
+    <circle cx="824" cy="268" r="3" fill="#FFFFFF"/>
+    <text x="842" y="272" fill="#FFFFFF" font-size="10.5" letter-spacing="1.8">REAL-TIME SCHEDULING</text>
 
-    <line x1="700" y1="474" x2="824" y2="474"/>
+    <line x1="702" y1="474" x2="824" y2="474"/>
     <circle cx="824" cy="474" r="3" fill="#8A8A94"/>
-    <text x="842" y="478" fill="#C8C8D0" font-size="10.5" letter-spacing="1.8">ARM64 SILICON</text>
+    <text x="842" y="478" fill="#C8C8D2" font-size="10.5" letter-spacing="1.8">ARM64 SILICON</text>
   </g>
 </svg>
         </div>
@@ -115,44 +134,75 @@
         <div class="stage-frame">
           <svg class="stage-svg" viewBox="0 0 1120 520" role="img" aria-label="GEM OS layered architecture: ARM64 Hardware, Continuous Supervisor, On-Demand App Sandboxes" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <radialGradient id="gs2Glow" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#DCE6F5" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gs2Plane" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14141D"/>
+      <stop offset="100%" stop-color="#0C0C12"/>
+    </linearGradient>
+    <linearGradient id="gs2Focal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A1A26"/>
+      <stop offset="100%" stop-color="#101019"/>
+    </linearGradient>
+    <linearGradient id="gs2Spec" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="gs2Shadow" x="-6%" y="-12%" width="112%" height="136%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
     <pattern id="gs2Grid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.030)" stroke-width="1"/>
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.028)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="1120" height="520" fill="#0A0A0E"/>
+  <rect width="1120" height="520" fill="#08080C"/>
   <rect width="1120" height="520" fill="url(#gs2Grid)"/>
+  <rect width="1120" height="520" fill="url(#gs2Glow)"/>
 
-  <g stroke="rgba(255,255,255,0.24)" stroke-width="1.3">
+  <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+    <path d="M 28 34 L 28 22 M 22 28 L 34 28"/>
+    <path d="M 1092 34 L 1092 22 M 1086 28 L 1098 28"/>
+    <path d="M 28 498 L 28 486 M 22 492 L 34 492"/>
+    <path d="M 1092 498 L 1092 486 M 1086 492 L 1098 492"/>
+  </g>
+
+  <g stroke="rgba(255,255,255,0.28)" stroke-width="1.35">
     <line x1="274" y1="194" x2="274" y2="232"/>
     <line x1="560" y1="194" x2="560" y2="232"/>
     <line x1="846" y1="194" x2="846" y2="232"/>
-    <line x1="360" y1="332" x2="360" y2="370"/>
-    <line x1="560" y1="332" x2="560" y2="370"/>
-    <line x1="760" y1="332" x2="760" y2="370"/>
+    <line x1="360" y1="334" x2="360" y2="372"/>
+    <line x1="560" y1="334" x2="560" y2="372"/>
+    <line x1="760" y1="334" x2="760" y2="372"/>
   </g>
 
-  <rect x="88" y="56" width="944" height="138" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.14)" stroke-width="1.1"/>
-  <line x1="89" y1="56.5" x2="1031" y2="56.5" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-  <text x="120" y="92" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">ON-DEMAND APP SANDBOXES</text>
+  <rect x="88" y="54" width="944" height="140" rx="14" fill="url(#gs2Plane)" stroke="rgba(255,255,255,0.15)" stroke-width="1.1"/>
+  <line x1="160" y1="54.5" x2="960" y2="54.5" stroke="url(#gs2Spec)" stroke-width="1"/>
+  <text x="120" y="90" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2.2">ON-DEMAND APP SANDBOXES</text>
 
-  <rect x="120" y="112" width="276" height="58" rx="10" fill="#070709" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-  <circle cx="142" cy="141" r="3.5" fill="#F5F5F7" class="svg-pulse"/>
-  <text x="158" y="145" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="1.4">SANDBOX A</text>
+  <rect x="120" y="110" width="276" height="60" rx="10" fill="#06060A" stroke="rgba(255,255,255,0.28)" stroke-width="1.1"/>
+  <circle cx="142" cy="140" r="3.5" fill="#FFFFFF" class="svg-pulse"/>
+  <text x="158" y="144" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="1.6">SANDBOX A</text>
 
-  <rect x="422" y="112" width="276" height="58" rx="10" fill="#070709" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-  <text x="560" y="145" text-anchor="middle" fill="#C8C8D0" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="1.4">SANDBOX B</text>
+  <rect x="422" y="110" width="276" height="60" rx="10" fill="#06060A" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <text x="560" y="144" text-anchor="middle" fill="#D4D4DC" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="1.6">SANDBOX B</text>
 
-  <rect x="724" y="112" width="276" height="58" rx="10" fill="#070709" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 5"/>
-  <text x="862" y="145" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="1.4">STANDBY</text>
+  <rect x="724" y="110" width="276" height="60" rx="10" fill="#06060A" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="862" y="144" text-anchor="middle" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="1.6">STANDBY</text>
 
-  <!-- Single Focal Supervisor Plane -->
-  <rect x="88" y="232" width="944" height="100" rx="14" fill="#13131C" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
-  <text x="120" y="272" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2.2">CONTINUOUS SUPERVISOR</text>
-  <text x="120" y="302" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">REAL-TIME SCHEDULER   ·   SANDBOX ISOLATION   ·   LIFECYCLE</text>
+  <!-- Single Preattentive Focal Supervisor Plane -->
+  <g filter="url(#gs2Shadow)">
+    <rect x="88" y="232" width="944" height="102" rx="14" fill="url(#gs2Focal)" stroke="rgba(255,255,255,0.34)" stroke-width="1.35"/>
+  </g>
+  <line x1="160" y1="232.5" x2="960" y2="232.5" stroke="url(#gs2Spec)" stroke-width="1"/>
+  <text x="120" y="274" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2.4">CONTINUOUS SUPERVISOR</text>
+  <text x="120" y="304" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">REAL-TIME SCHEDULER   ·   SANDBOX ISOLATION   ·   LIFECYCLE</text>
 
-  <rect x="88" y="370" width="944" height="94" rx="14" fill="#0B0B10" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
-  <text x="120" y="410" fill="#C8C8D0" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2.2">ARM64 HARDWARE</text>
-  <text x="120" y="438" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">CORES   ·   MEMORY   ·   SENSORS</text>
+  <rect x="88" y="372" width="944" height="94" rx="14" fill="#0A0A10" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+  <text x="120" y="412" fill="#D4D4DC" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2.4">ARM64 HARDWARE</text>
+  <text x="120" y="440" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">CORES   ·   MEMORY   ·   SENSORS</text>
 </svg>
         </div>
         <div class="stage-meta">
@@ -169,52 +219,78 @@
         <div class="stage-frame">
           <svg class="stage-svg" viewBox="0 0 1120 480" role="img" aria-label="GEM OS on-demand capability creation and clean teardown lifecycle" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <radialGradient id="gs3Glow" cx="61%" cy="32%" r="38%">
+      <stop offset="0%" stop-color="#DCE6F5" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gs3Plate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14141C"/>
+      <stop offset="100%" stop-color="#0C0C12"/>
+    </linearGradient>
+    <linearGradient id="gs3Focal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A1A27"/>
+      <stop offset="100%" stop-color="#0F0F17"/>
+    </linearGradient>
     <marker id="gs3Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
     <linearGradient id="gs3Fill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F5F5F7" stop-opacity="0.16"/>
+      <stop offset="0%" stop-color="#DCE6F5" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
     </linearGradient>
+    <filter id="gs3Shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
     <pattern id="gs3Grid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.030)" stroke-width="1"/>
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.028)" stroke-width="1"/>
     </pattern>
   </defs>
-  <rect width="1120" height="480" fill="#0A0A0E"/>
+  <rect width="1120" height="480" fill="#08080C"/>
   <rect width="1120" height="480" fill="url(#gs3Grid)"/>
+  <rect width="1120" height="480" fill="url(#gs3Glow)"/>
 
-  <g stroke="rgba(255,255,255,0.34)" stroke-width="1.3">
-    <line x1="274" y1="138" x2="324" y2="138" marker-end="url(#gs3Arrow)"/>
-    <line x1="532" y1="138" x2="582" y2="138" marker-end="url(#gs3Arrow)"/>
-    <line x1="790" y1="138" x2="840" y2="138" marker-end="url(#gs3Arrow)"/>
+  <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+    <path d="M 28 34 L 28 22 M 22 28 L 34 28"/>
+    <path d="M 1092 34 L 1092 22 M 1086 28 L 1098 28"/>
+    <path d="M 28 458 L 28 446 M 22 452 L 34 452"/>
+    <path d="M 1092 458 L 1092 446 M 1086 452 L 1098 452"/>
   </g>
 
-  <rect x="70" y="76" width="204" height="124" rx="12" fill="#0E0E13" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+  <g stroke="rgba(255,255,255,0.38)" stroke-width="1.35">
+    <line x1="274" y1="138" x2="322" y2="138" marker-end="url(#gs3Arrow)"/>
+    <line x1="532" y1="138" x2="580" y2="138" marker-end="url(#gs3Arrow)"/>
+    <line x1="790" y1="138" x2="838" y2="138" marker-end="url(#gs3Arrow)"/>
+  </g>
+
+  <rect x="70" y="76" width="204" height="124" rx="12" fill="url(#gs3Plate)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
   <text x="94" y="114" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">01</text>
   <text x="94" y="156" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="16" font-weight="500">Intent</text>
 
-  <rect x="328" y="76" width="204" height="124" rx="12" fill="#0E0E13" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+  <rect x="328" y="76" width="204" height="124" rx="12" fill="url(#gs3Plate)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
   <text x="352" y="114" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">02</text>
   <text x="352" y="156" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="16" font-weight="500">Create</text>
 
-  <!-- Single Focal Execution Phase -->
-  <rect x="586" y="76" width="204" height="124" rx="12" fill="#13131C" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
-  <text x="610" y="114" fill="#D8E4F2" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">03</text>
-  <text x="610" y="156" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="16" font-weight="500">Run</text>
+  <!-- Single Preattentive Focal Execution Phase -->
+  <g filter="url(#gs3Shadow)">
+    <rect x="586" y="72" width="204" height="132" rx="12" fill="url(#gs3Focal)" stroke="rgba(255,255,255,0.34)" stroke-width="1.35"/>
+  </g>
+  <line x1="612" y1="72.5" x2="764" y2="72.5" stroke="rgba(255,255,255,0.48)" stroke-width="1"/>
+  <text x="610" y="112" fill="#DCE6F5" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">03</text>
+  <text x="610" y="156" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="500">Run</text>
 
-  <rect x="844" y="76" width="204" height="124" rx="12" fill="#0E0E13" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <rect x="844" y="76" width="204" height="124" rx="12" fill="url(#gs3Plate)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
   <text x="868" y="114" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">04</text>
   <text x="868" y="156" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="16" font-weight="500">Release</text>
 
-  <rect x="70" y="246" width="978" height="168" rx="14" fill="#0E0E13" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-  <text x="102" y="282" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">MEMORY FOOTPRINT</text>
-  <text x="1016" y="282" text-anchor="end" fill="#F5F5F7" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.6">BASELINE IDLE</text>
+  <rect x="70" y="244" width="978" height="172" rx="14" fill="#06060A" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <text x="102" y="280" fill="#8A8A94" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">MEMORY FOOTPRINT</text>
+  <text x="1016" y="280" text-anchor="end" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.8">BASELINE IDLE</text>
 
   <line x1="102" y1="382" x2="1016" y2="382" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
   <path d="M 102 382 L 320 382 C 378 382, 392 308, 446 308 L 764 308 C 814 308, 826 382, 876 382 L 1016 382 Z" fill="url(#gs3Fill)"/>
-  <path d="M 102 382 L 320 382 C 378 382, 392 308, 446 308 L 764 308 C 814 308, 826 382, 876 382 L 1016 382" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.8"/>
-  <path d="M 102 382 L 320 382 C 378 382, 392 308, 446 308 L 764 308 C 814 308, 826 382, 876 382 L 1016 382" fill="none" stroke="#F5F5F7" stroke-width="2.1" stroke-linecap="round" class="svg-flow"/>
-  <circle cx="876" cy="382" r="4.5" fill="#F5F5F7" class="svg-pulse"/>
+  <path d="M 102 382 L 320 382 C 378 382, 392 308, 446 308 L 764 308 C 814 308, 826 382, 876 382 L 1016 382" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="1.8"/>
+  <path d="M 102 382 L 320 382 C 378 382, 392 308, 446 308 L 764 308 C 814 308, 826 382, 876 382 L 1016 382" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" class="svg-flow"/>
+  <circle cx="876" cy="382" r="4.5" fill="#FFFFFF" class="svg-pulse"/>
 </svg>
         </div>
         <div class="stage-meta">
