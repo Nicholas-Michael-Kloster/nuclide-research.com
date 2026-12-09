@@ -151,3 +151,39 @@ test("Google Sites single-file embeds exist, have zero external dependencies, an
     }
   }
 });
+
+test("Official Nuclide Research parametric astroidal caustic logo, favicons, OG image, and vector brand kit are present", () => {
+  const requiredRootBrandFiles = [
+    "favicon.ico",
+    "favicon.svg",
+    "apple-touch-icon.png",
+    "android-chrome-192x192.png",
+    "android-chrome-512x512.png",
+    "maskable-icon-512x512.png",
+    "og-image-1200x630.png",
+    "site.webmanifest",
+    "assets/brand/nuclide-mark-16curve-obsidian.svg",
+    "assets/brand/nuclide-mark-16curve-bone.svg",
+    "assets/brand/nuclide-mark-16curve-caustic.svg",
+    "assets/brand/nuclide-icon-8curve-bone.svg",
+    "assets/brand/nuclide-icon-5curve-bone.svg",
+    "assets/brand/nuclide-lockup-horizontal-dark.svg",
+    "assets/brand/nuclide-lockup-horizontal-bone.svg"
+  ];
+  for (const rel of requiredRootBrandFiles) {
+    assert.ok(fs.existsSync(path.join(REPO_ROOT, rel)), `Missing official Nuclide Research brand asset: ${rel}`);
+  }
+
+  const favSvg = fs.readFileSync(path.join(REPO_ROOT, "favicon.svg"), "utf8");
+  assert.ok(favSvg.includes('viewBox="0 0 1000 1000"'), "favicon.svg must use parametric 1000x1000 astroidal caustic geometry");
+  assert.equal((favSvg.match(/<ellipse\b/g) || []).length, 5, "favicon.svg must use the 5-curve optical favicon cut");
+
+  for (const rel of EXPECTED_HTML_PAGES) {
+    const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.ok(htmlStr.includes('class="brand-emblem"'), `${rel} missing header Nuclide Research brand emblem`);
+    assert.ok(htmlStr.includes('class="footer-emblem"'), `${rel} missing footer Nuclide Research brand emblem`);
+    assert.ok(htmlStr.includes('rel="apple-touch-icon"'), `${rel} missing apple-touch-icon link`);
+    assert.ok(htmlStr.includes('rel="manifest"'), `${rel} missing site.webmanifest link`);
+    assert.ok(htmlStr.includes('property="og:image" content="https://nuclide-research.com/og-image-1200x630.png"'), `${rel} missing official OG image`);
+  }
+});

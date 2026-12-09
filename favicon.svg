@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#070709"/>
-  <polygon points="32,8 52,20 52,44 32,56 12,44 12,20" fill="#0E0E13" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-  <path d="M22 22 L32 45 L42 22 M25.5 31.5 L38.5 31.5" fill="none" stroke="#F5F5F7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="64" height="64" fill="none" role="img" aria-label="Nuclide Research">
+  <title>Nuclide Research</title>
+  <rect width="1000" height="1000" rx="220" fill="#0E1012"/>
+  <g transform="translate(100, 100) scale(0.80)" stroke="#E9E3D3" stroke-width="32">
+    <ellipse cx="500" cy="500" rx="456.00" ry="176.00"/>
+    <ellipse cx="500" cy="500" rx="386.00" ry="246.00"/>
+    <ellipse cx="500" cy="500" rx="316.00" ry="316.00"/>
+    <ellipse cx="500" cy="500" rx="246.00" ry="386.00"/>
+    <ellipse cx="500" cy="500" rx="176.00" ry="456.00"/>
+  </g>
 </svg>
