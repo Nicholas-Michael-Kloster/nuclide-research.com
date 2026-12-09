@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-09T19:36:34Z",
+  "generated_at": "2026-12-09T19:48:48Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 38,
-  "merkle_root_sha384": "992694d494a84ccb705ef61933c1edbc731c6553aa26712e69e01fab104abe1eb24534ed1f69ac40374b4b16ad25c147",
+  "file_count": 35,
+  "merkle_root_sha384": "2bc240a9eae546fb8feb51e1fd4360e887493f057cebfa9f945c406b28571c70e4f9721495af8bfd91815dffbe8e4d6c",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -31,10 +31,10 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 2327,
-      "sha256": "81a7343685cd1e39440cfa878a6530ddc83777b33b78ebed3544812d0c64d561",
-      "sha384": "9c9ce3c9aa7c2c7fc0f5b4bdd4d2be8394c448d8e86d09f275c7dd61c4000282ae94962413f901c0f519491ea3872935",
-      "sri": "sha384-nJzjyap8LH/A9bS91NK+g5TESNjobQnydcfdYcQAAoKulJYkE/kBwPUZSR6jhyk1"
+      "size_bytes": 2227,
+      "sha256": "4d8524bed3a058b0d0b8c42bb7e70352c9f58b4c3f70309eba8f6fda470cfe42",
+      "sha384": "5735549e4071f2c3b9fef2899226c9aa30e443bf6d544b99b01df4676b880d061b9d447f2d220c9543a800344607b32f",
+      "sri": "sha384-VzVUnkBx8sO5/vKJkibJqjDkQ79tVEuZsB30Z2uIDQYbnUR/LSIMlUOoADRGB7Mv"
     },
     {
       "path": "android-chrome-192x192.png",
@@ -58,39 +58,18 @@
       "sri": "sha384-ozBUatfmeeo/RxzCkKsd0bpf0t8SJDe2kHqi+Elqt07dxYxwsf8mFrODoMakDwNB"
     },
     {
-      "path": "assets/brand/ablation-icon-6strata-caustic.svg",
-      "size_bytes": 1340,
-      "sha256": "a77a7918914cb6e409b1e7214b5aabdb02f557ff27a46fceba82334c4d6ee8c5",
-      "sha384": "83f93590cbc6e010dc45481bf47d2b2be76901d67761e30201bd91cdc84689d7965d221d7e4e2a2f409b0e4fbddc7ed8",
-      "sri": "sha384-g/k1kMvG4BDcRUgb9H0rK+dpAdZ3YeMCAb2RzchGideWXSIdfk4qL0CbDk+93H7Y"
-    },
-    {
       "path": "assets/brand/ablation-lockup-horizontal-bone.svg",
-      "size_bytes": 15286,
-      "sha256": "ca982b593397b2baab33482094fea7d58422e3807728b4f986b519d82712f941",
-      "sha384": "f69502d1a133ab3ae6b1c64d9e4e6c4dddb80004eff2548453768b760c2305b38769852444beff8ecd5dfb8aed01b027",
-      "sri": "sha384-9pUC0aEzqzrmscZNnk5sTd24AATv8lSEU3aLdgwjBbOHaYUkRL7/js1d+4rtAbAn"
+      "size_bytes": 14367,
+      "sha256": "ad2761cf273ba6d8b3c9f4aa8c309926652bf3fade9bf76150b7d042b02d5abf",
+      "sha384": "995d578601634bce4062d5272c0e4e4924d09c165357530a9100b4237b71a50821a5c1f54896dd7ce88075b3f2e68059",
+      "sri": "sha384-mV1XhgFjS85AYtUnLA5OSSTQnBZTV1MKkQC0I3txpQghpcH1SJbdfOiAdbPy5oBZ"
     },
     {
       "path": "assets/brand/ablation-lockup-horizontal-dark.svg",
-      "size_bytes": 15345,
-      "sha256": "b838aa68e6d322d2ad0edb6722f0107aafc11ed66ccc003f0ba00079f37c5072",
-      "sha384": "8457bef66142a54531326bf4d9bcc500041393546b6cb6376f6c54450ec9aff7403b607c404412e71bda4f37ede19c31",
-      "sri": "sha384-hFe+9mFCpUUxMmv02bzFAAQTk1RrbLY3b2xURQ7Jr/dAO2B8QEQS5xvaTzft4Zwx"
-    },
-    {
-      "path": "assets/brand/ablation-mark-12strata-caustic.svg",
-      "size_bytes": 2434,
-      "sha256": "b89dd4fa7518e728186504c2bbc39fa1743aa4fbca08734954a19c41c4abd1b9",
-      "sha384": "3038c8d86cf6dc4dd9f16b508fa80a633d3e4a9c0c1aec7cf8387c469b3f77590f6e733babd9708a0b5a77aebc9f913c",
-      "sri": "sha384-MDjI2Gz23E3Z8WtQj6gKYz0+SpwMGux8+Dh8Rps/d1kPbnM7q9lwigtad668n5E8"
-    },
-    {
-      "path": "assets/brand/ablation-tile-dark-caustic.svg",
-      "size_bytes": 2512,
-      "sha256": "3fd3d38f61f2295a323242ac4ebc2b7d00d41b2550f725d8c47dd7c60b71ed35",
-      "sha384": "e2469d9f6c73525be421a567426de86eeeb6eb240306fdd1f5a2d290b397ee9c2a1c156306d9b367818df334fbc30ca8",
-      "sri": "sha384-4kadn2xzUlvkIaVnQm3obu626yQDBv3R9aLSkLOX7pwqHBVjBtmzZ4GN8zT7wwyo"
+      "size_bytes": 14426,
+      "sha256": "ad95b96dd11c6b1017cf673ca712c93bc3043f1f66af0c7de74673d9398114c7",
+      "sha384": "a99a688da4be05872abc77867bc936a1e9c634856649bd8a27ed9d7bab17b475d44facffc504f2f4266f8ae3033481d6",
+      "sri": "sha384-qZpojaS+BYcqvHeGe8k2oenGNIVmSb2KJ+2de6sXtHXUT6z/xQTy9CZviuMDNIHW"
     },
     {
       "path": "assets/brand/nuclide-icon-5curve-bone.svg",
@@ -227,10 +206,10 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 20869,
-      "sha256": "a680c2ecd66f301bab4b39196a97fdc4fd5fb3cef315dea9c7c91cb33edfcea6",
-      "sha384": "f9e6f4cfec12e552004a3827cafaac411edb073f8cb6b570d3205ad6acfd37a2229f8b1ccee12a46da85f2598fd49e4d",
-      "sri": "sha384-+eb0z+wS5VIASjgnyvqsQR7bBz+MtrVw0yBa1qz9N6Iin4sczuEqRtqF8lmP1J5N"
+      "size_bytes": 20873,
+      "sha256": "60af58f99677ca8e7257422cbc77862c1e69cf821bd5d748d5d4d89df1df62b9",
+      "sha384": "5222ac7f475cd15a2f396422e12e212206f3e8f2dd4a7752b1a44872f3781dcc45ba9d3f19ec91fb2a0a04694847f3eb",
+      "sri": "sha384-UiKsf0dc0VovOWQi4S4hIgbz6PLdSndSsaRIcvN4HcxFup0/GeyR+yoKBGlIR/Pr"
     },
     {
       "path": "luxury.css",

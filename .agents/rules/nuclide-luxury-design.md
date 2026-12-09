@@ -51,9 +51,8 @@ Strictly prohibited anywhere in pages, navigation, metadata, or bundles:
 - Preserve all 7 constitutional invariants in `<meta name="zoe-constitutional">`: `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`.
 
 ## 7. Official Obsidian + Caustic Logo & Icon System (Nuclide Research & ABL∀TION)
-- **Canonical Master Brand Kits:** `/home/cowboy/nuclide-brand-kit/` (Nuclide Research) and `/home/cowboy/ablation-brand-kit/` (ABL∀TION), both sealed via `SHA256SUMS.brand`.
+- **Canonical Master Brand Kits:** `/home/cowboy/nuclide-brand-kit/` and `/home/cowboy/ablation-brand-kit/`, both built directly from the user-supplied `nuclide-logo-brand-kit.zip` and sealed via `SHA256SUMS.brand`.
 - **Signature Colorway:** **Obsidian + Caustic** (`#0E1012` Obsidian squircle + `#2E6E86` Mineral Teal through `#53A4C2` Mid-Cyan to `#E9E3D3` Archival Bone).
-- **Nuclide Research Mark:** Parametric 16-Ellipse Astroidal Caustic Mark (`viewBox="0 0 1000 1000"`, `16-curve` hero / `8-curve` navbar & footer / `5-curve` favicon).
-- **ABL∀TION Flagship Mark:** Parametric 12-Strata Universal Quantifier (`∀`) Mark (`viewBox="0 0 1000 1000"`, `12-strata` desktop & hero / `6-strata` UI & toolbar / `4-strata` favicon).
+- **Unified Mark (Nuclide Research & ABL∀TION):** Parametric 16-Ellipse Astroidal Caustic Mark (`viewBox="0 0 1000 1000"`, `16-curve` hero & desktop / `8-curve` navbar, footer & UI / `5-curve` favicon). Never substitute a different symbol for ABL∀TION's icon.
 - **Dark-Only Web Favicon Rule:** Hosted `favicon.svg` and Google Sites embedded `FAVICON_DATA_URI` MUST use the hardcoded dark Obsidian (`#0E1012`) rounded squircle (`rx="220"`) with the `5-curve` Obsidian + Caustic optical cut and ZERO `prefers-color-scheme` CSS rules.
-- **Web Assets:** Keep `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, `maskable-icon-512x512.png`, `og-image-1200x630.png`, `site.webmanifest`, and `assets/brand/*.svg` synchronized in unified **Obsidian + Caustic**.
+- **Web & Google Sites Assets:** Keep `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, `maskable-icon-512x512.png`, `og-image-1200x630.png`, `site.webmanifest`, Google Sites PNG header logos (`google-sites-logo-*.png`), and `assets/brand/*.svg` synchronized in unified **Obsidian + Caustic**.

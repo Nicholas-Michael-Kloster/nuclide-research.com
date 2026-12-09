@@ -3,10 +3,9 @@
 Canonical zero-CDN dark luxury HTML/CSS/JS source repository for the **ABL∀TION** commercial sales website hosted live on **Google Sites** at `https://www.nuclide-research.com/` (GitHub Pages is disabled).
 
 ## Official Obsidian + Caustic Brand System (Nuclide Research & ABL∀TION)
-- **Nuclide Research Mark:** Parametric 16-Ellipse Astroidal Caustic Mark (`#0E1012` Obsidian + `#2E6E86 -> #E9E3D3` Caustic), with `16-curve`, `8-curve` (navbar/footer), and `5-curve` (favicon) optical cuts.
-- **ABL∀TION Mark:** Parametric 12-Strata Quantifier (`∀`) Mark in matching Obsidian + Caustic (`12-strata` desktop/hero, `6-strata` UI/toolbar, `4-strata` favicon).
+- **Unified Mark:** Parametric 16-Ellipse Astroidal Caustic Mark (`#0E1012` Obsidian + `#2E6E86 -> #E9E3D3` Caustic), with `16-curve` (hero/desktop), `8-curve` (navbar/footer/UI), and `5-curve` (favicon) optical cuts used across both Nuclide Research and ABL∀TION.
 - **Root Web Icons & Social Metadata (Obsidian + Caustic):** `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, `maskable-icon-512x512.png`, `og-image-1200x630.png`, and `site.webmanifest`.
-- **Lightweight Vector Marks & Lockups:** `assets/brand/*.svg` (both Nuclide Research and ABL∀TION Obsidian + Caustic SVGs, lockups, and tiles).
+- **Lightweight Vector Marks & Lockups:** `assets/brand/*.svg` (Nuclide Research and ABL∀TION elliptical-curve Obsidian + Caustic SVGs, lockups, and tiles).
 
 ## Pages
 - `index.html` (`Overview`): Product positioning, Cisco PSIRT adoption, 4 published Cisco CVEs, GUIAI schematic, competitor benchmark

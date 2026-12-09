@@ -169,10 +169,8 @@ test("Official Nuclide Research parametric astroidal caustic logo, favicons, OG 
     "assets/brand/nuclide-icon-5curve-bone.svg",
     "assets/brand/nuclide-lockup-horizontal-dark.svg",
     "assets/brand/nuclide-lockup-horizontal-bone.svg",
-    "assets/brand/ablation-mark-12strata-caustic.svg",
-    "assets/brand/ablation-icon-6strata-caustic.svg",
-    "assets/brand/ablation-tile-dark-caustic.svg",
-    "assets/brand/ablation-lockup-horizontal-dark.svg"
+    "assets/brand/ablation-lockup-horizontal-dark.svg",
+    "assets/brand/ablation-lockup-horizontal-bone.svg"
   ];
   for (const rel of requiredRootBrandFiles) {
     assert.ok(fs.existsSync(path.join(REPO_ROOT, rel)), `Missing official Nuclide Research brand asset: ${rel}`);
