@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-08T21:52:51Z",
+  "generated_at": "2026-12-09T00:31:42Z",
   "hash_algorithm": "SHA-384",
   "file_count": 13,
-  "merkle_root_sha384": "ff702ac24e7aa545ddda9de8b0ac0da96981b79057843eb5c80954277555c0d534549e6ec4b41ea3774efa7b8836afbd",
+  "merkle_root_sha384": "cc068c3158093b6920649df5e37b2f5e677ad7b18898a1ef34423488f93a35a730a7b88d34d598aabcb8f5bab3bc5d04",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -45,17 +45,17 @@
     },
     {
       "path": "capabilities/index.html",
-      "size_bytes": 12550,
-      "sha256": "2bb3c868a726108d03b77e25ce1f0da0dda10578e958237633a967c189e18ba9",
-      "sha384": "5211b24b49adf54cf301495ee6cd14c6f9a0960389df46b63945b579ef846b196f1bf37eec99eb27311de79fa786c0c2",
-      "sri": "sha384-UhGyS0mt9UzzAUle5s0UxvmglgOJ30a2OUW1ee+EaxlvG/N+7JnrJzEd55+nhsDC"
+      "size_bytes": 13139,
+      "sha256": "578e72b06391d0db40b2f95d007ff4a0b52192a05a3dbb821d187814a254fc4c",
+      "sha384": "52ec5eaddee91987f75c7b226e21cb40be438916d3f67a26a0445e7915d2f91a05ba370d913ce87f1f2698c036e62c72",
+      "sri": "sha384-Uuxerd7pGYf3XHsibiHLQL5DiRbT9nomoEReeRXS+RoFujcNkTzofx8mmMA25ixy"
     },
     {
       "path": "download/index.html",
-      "size_bytes": 15782,
-      "sha256": "ca2d6bf3b45b90ae497f958db5efeeaac6aafc42bfb4db54d68079398bb44894",
-      "sha384": "db931a91f84fac8aff5017493473cedc1444f778b09ab27ee289f6e723d5bcec002f1b7f16115525c10b410af5baa979",
-      "sri": "sha384-25MakfhPrIr/UBdJNHPO3BRE93iwmrJ+4on25yPVvOwALxt/FhFVJcELQQr1uql5"
+      "size_bytes": 17237,
+      "sha256": "012be5d16484db1f4feb09d2e638ca389bc6c21951c3cadd1b52c3b63eec5384",
+      "sha384": "4dfe534575c8f490b34ec1bf6dfe791b97d8fb8b4ca7513bcd26c02183e211689a262df422fa76988ab8221eab45b2cd",
+      "sri": "sha384-Tf5TRXXI9JCzTsG/bf55G5fY+4tMp1E7zSbAIYPiEWiaJi30Ivp2mIq4Ih6rRbLN"
     },
     {
       "path": "favicon.ico",
