@@ -168,7 +168,11 @@ test("Official Nuclide Research parametric astroidal caustic logo, favicons, OG 
     "assets/brand/nuclide-icon-8curve-bone.svg",
     "assets/brand/nuclide-icon-5curve-bone.svg",
     "assets/brand/nuclide-lockup-horizontal-dark.svg",
-    "assets/brand/nuclide-lockup-horizontal-bone.svg"
+    "assets/brand/nuclide-lockup-horizontal-bone.svg",
+    "assets/brand/ablation-mark-12strata-caustic.svg",
+    "assets/brand/ablation-icon-6strata-caustic.svg",
+    "assets/brand/ablation-tile-dark-caustic.svg",
+    "assets/brand/ablation-lockup-horizontal-dark.svg"
   ];
   for (const rel of requiredRootBrandFiles) {
     assert.ok(fs.existsSync(path.join(REPO_ROOT, rel)), `Missing official Nuclide Research brand asset: ${rel}`);
@@ -176,6 +180,7 @@ test("Official Nuclide Research parametric astroidal caustic logo, favicons, OG 
 
   const favSvg = fs.readFileSync(path.join(REPO_ROOT, "favicon.svg"), "utf8");
   assert.ok(favSvg.includes('viewBox="0 0 1000 1000"'), "favicon.svg must use parametric 1000x1000 astroidal caustic geometry");
+  assert.ok(favSvg.includes("#0E1012") && favSvg.includes("#2E6E86") && favSvg.includes("#E9E3D3"), "favicon.svg must use Obsidian + Caustic palette");
   assert.equal((favSvg.match(/<ellipse\b/g) || []).length, 5, "favicon.svg must use the 5-curve optical favicon cut");
 
   for (const rel of EXPECTED_HTML_PAGES) {

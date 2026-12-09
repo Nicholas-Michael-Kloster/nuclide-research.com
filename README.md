@@ -2,10 +2,11 @@
 
 Canonical zero-CDN dark luxury HTML/CSS/JS source repository for the **ABL∀TION** commercial sales website hosted live on **Google Sites** at `https://www.nuclide-research.com/` (GitHub Pages is disabled).
 
-## Official Nuclide Research Logo & Icon System
-- **Mark:** Parametric 16-Ellipse Astroidal Caustic Mark (`viewBox="0 0 1000 1000"`), with responsive `16-curve`, `8-curve` (navbar/UI), and `5-curve` (favicon) optical cuts.
-- **Root Web Icons & Social Metadata:** `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, `maskable-icon-512x512.png`, `og-image-1200x630.png`, and `site.webmanifest`.
-- **Lightweight Vector Marks & Lockups:** `assets/brand/*.svg` (Obsidian Ink, Archival Bone, Mineral-to-Bone Caustic, `currentColor`, dark/light horizontal & stacked wordmark lockups, and squircle app badges).
+## Official Obsidian + Caustic Brand System (Nuclide Research & ABL∀TION)
+- **Nuclide Research Mark:** Parametric 16-Ellipse Astroidal Caustic Mark (`#0E1012` Obsidian + `#2E6E86 -> #E9E3D3` Caustic), with `16-curve`, `8-curve` (navbar/footer), and `5-curve` (favicon) optical cuts.
+- **ABL∀TION Mark:** Parametric 12-Strata Quantifier (`∀`) Mark in matching Obsidian + Caustic (`12-strata` desktop/hero, `6-strata` UI/toolbar, `4-strata` favicon).
+- **Root Web Icons & Social Metadata (Obsidian + Caustic):** `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, `maskable-icon-512x512.png`, `og-image-1200x630.png`, and `site.webmanifest`.
+- **Lightweight Vector Marks & Lockups:** `assets/brand/*.svg` (both Nuclide Research and ABL∀TION Obsidian + Caustic SVGs, lockups, and tiles).
 
 ## Pages
 - `index.html` (`Overview`): Product positioning, Cisco PSIRT adoption, 4 published Cisco CVEs, GUIAI schematic, competitor benchmark
