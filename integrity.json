@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-11T22:13:33Z",
+  "generated_at": "2026-12-11T22:42:30Z",
   "hash_algorithm": "SHA-384",
   "file_count": 36,
-  "merkle_root_sha384": "ca2048c562b95961a759168de94effb78cc274bb380e48fa159fdf1e3b369194e6f3ec9b1b844344b7196668dd40d37b",
+  "merkle_root_sha384": "53f1765e2a5bfa0a284417ac559206e899374e48e8bfe6d86c539ec4955854411114f0b86ba887782066f4c740845529",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -242,10 +242,10 @@
     },
     {
       "path": "research/index.html",
-      "size_bytes": 16510,
-      "sha256": "bf1a009ca9ab331dbac4af50add6f7505a2926713ef20ff7d4466e93c3614244",
-      "sha384": "b0959203809ac366bef597df0fa26f568e208a3175e228f509d1006382205f9669654bbd2eb6d7042c27b989c2d701a7",
-      "sri": "sha384-sJWSA4Caw2a+9ZffD6JvVo4gijF14ij1CdEAY4IgX5ZpZUu9LrbXBCwnuYnC1wGn"
+      "size_bytes": 16477,
+      "sha256": "223876dc8b3fc11da0197a562dec7c9423c9897a9443c83b3c9588c82a2b7b15",
+      "sha384": "762028fb34dc0da80da965e10de30b8df0045761af31434c962e38591d132d4f3bacdf14d638791d5ab32a6683f772fa",
+      "sri": "sha384-diAo+zTcDagNqWXhDeMLjfAEV2GvMUNMli44WR0TLU87rN8U1jh5HVqzKmaD93L6"
     },
     {
       "path": "robots.txt",
@@ -270,10 +270,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 36516,
-      "sha256": "4db0cb6c52816a3776fbe17014a11b8434d30115a79c98060b74bfa3edf715b6",
-      "sha384": "e6c08d89f5563725bfb2262d2c264c0e5a264643739418a3f96c705efa5d4b52ab821f3b12258ea869d31715e30df7af",
-      "sri": "sha384-5sCNifVWNyW/siYtLCZMDlomRkNzlBij+WxwXvpdS1Krgh87EiWOqGnTFxXjDfev"
+      "size_bytes": 36483,
+      "sha256": "6a936c839d575a9fdf8b3b447936a61cd180002a83f9f43cb9f8633151f68d6a",
+      "sha384": "e0192a849294eb777c651ee6b168ccdbba787d5dedb31f9edbf5e92c70a5b9fad427aabb0e18bc505397886d2ace6d5e",
+      "sri": "sha384-4BkqhJKU63d8ZR7msWjM27p4fV3tsx+e2/XpLHClufrUJ6q7Dhi8UFOXiG0qzm1e"
     }
   ]
 }
