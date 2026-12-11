@@ -2,26 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nuclide-research.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/capabilities/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://nuclide-research.com/research/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/pricing/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://nuclide-research.com/projects/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/download/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://nuclide-research.com/evidence/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/about/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
 </urlset>

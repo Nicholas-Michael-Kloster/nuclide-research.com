@@ -1,25 +1,40 @@
-# ABL∀TION Commercial Site Source (`nuclide-research.com`)
+# Nuclide Research Site Source (`nuclide-research.com`)
 
-Canonical zero-CDN dark luxury HTML/CSS/JS source repository for the **ABL∀TION** commercial sales website hosted live on **Google Sites** at `https://www.nuclide-research.com/` (GitHub Pages is disabled).
+Source for the **Nuclide Research** public research site, hosted live on **Google Sites** at `https://www.nuclide-research.com/` (GitHub Pages is disabled). This repository holds the canonical HTML/CSS, the generator, and the tests. The Google Sites pages are single-file embeds produced by the same generator.
 
-## Official Obsidian + Caustic Brand System (Nuclide Research & ABL∀TION)
-- **Unified Mark:** Parametric 16-Ellipse Astroidal Caustic Mark (`#0E1012` Obsidian + `#2E6E86 -> #E9E3D3` Caustic), with `16-curve` (hero/desktop), `8-curve` (navbar/footer/UI), and `5-curve` (favicon) optical cuts used across both Nuclide Research and ABL∀TION.
-- **Root Web Icons & Social Metadata (Obsidian + Caustic):** `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, `maskable-icon-512x512.png`, `og-image-1200x630.png`, and `site.webmanifest`.
-- **Lightweight Vector Marks & Lockups:** `assets/brand/*.svg` (Nuclide Research and ABL∀TION elliptical-curve Obsidian + Caustic SVGs, lockups, and tiles).
+Since 2026-12-11 the site is a research site. ABL∀TION is now a free side project (GPL-3.0-or-later); existing commercial license holders keep their original terms. The retired commercial pages (`pricing/`, `download/`, `capabilities/`, `assets/checkout.js`) remain available in git history.
 
 ## Pages
-- `index.html` (`Overview`): Product positioning, Cisco PSIRT adoption, 4 published Cisco CVEs, GUIAI schematic, competitor benchmark
-- `capabilities/index.html` (`Capabilities`): 37+ CPUs, automotive ECUs, VMs, Z3 taint solver, Fieldglass mobile-to-workstation bridge, 29/29 NIST SP 800-218 SSDF / CISA / MIL-HDBK-115C standards
-- `pricing/index.html` (`Pricing`): Dual-licensed Precision Value Wedge (`$0` Community GPLv3, `$790/yr` Pro, `$1,950/seat/yr` Team with Perpetual Fallback, `$14,500+/yr` Enterprise) + interactive seat/PO/checkout calculator (`assets/checkout.js`)
-- `download/index.html` (`Download`): Direct SHA-256 verified `v2.95.0` release downloads (`GEM-Linux.zip`, `GEM-Windows-Native.zip`, `GEM-macOS.zip`, `forall.py`, wheel, `SHA256SUMS.txt`) + Fieldglass bridge repositories
+| Page | File | Content |
+| :--- | :--- | :--- |
+| Home | `index.html` | Lab mission, latest measured result (Zoe metacognition gate), research areas, 4 published Cisco CVEs |
+| Research | `research/index.html` | All 21 papers in 4 groups, each linking to its PDF in `research-papers`, with scope notes |
+| Projects | `projects/index.html` | 9 public repositories, including ABL∀TION v2.95.0 (now free) and the Zoe metacognition gate |
+| Evidence | `evidence/index.html` | Gate benchmark, speculative decoding, 100-prompt routing benchmark, 6 live traces (2 failures), `sha256sum -c` instructions |
+| About | `about/index.html` | Principles, boundaries, contact |
 
-## Verification & Integrity
+Every metric is taken from a file in a public repository; the generator lists the source file beside each data block. Mathematics is described in words only (enforced by `tests/secret-sauce-ip-lock.test.mjs`).
+
+## Build
 ```bash
-python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/build_nuclide_google_sites_bundle.py
+python3 tools/build_research_site.py              # repo pages + Google Sites embeds
+python3 tools/build_research_site.py --repo-only  # repo pages only
+python3 tools/build_research_site.py --portals DIR
+```
+Embeds are written to `/home/cowboy/teamwork_projects/google_sites_workspace/nuclide_google_sites_portals/`:
+- `google-sites-fullpage/<slug>.html`: nav-free, inline CSS, zero scripts. Paste into Google Sites (Insert, Embed, Embed code).
+- `pages/<slug>.html`: same content with header and footer, for standalone preview.
+- Retired commercial embeds are moved to `archive-commercial-<date>/`, not deleted.
+
+## Verify
+```bash
 python3 reseal.py
 sha256sum -c SHA256SUMS.site
-node --test tests/secret-sauce-ip-lock.test.mjs tests/luxury-showcase-audit.test.mjs
-python3 tests/playwright_audit.py
+node --test tests/*.mjs
+python3 tests/playwright_audit.py   # desktop 1440x900 and mobile 390x844 layout checks
 ```
 
-Procurement & commercial licensing contact: `ablation@nuclide-research.com`
+## Brand system
+Parametric astroidal caustic mark (`#0E1012` obsidian with the `#2E6E86` to `#E9E3D3` caustic ramp). Root icons, `og-image-1200x630.png`, `site.webmanifest`, and `assets/brand/*.svg` lockups for Nuclide Research and ABL∀TION.
+
+Contact: `ablation@nuclide-research.com`

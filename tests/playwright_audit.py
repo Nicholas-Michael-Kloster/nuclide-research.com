@@ -14,10 +14,11 @@ import threading
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ROUTES = [
-    ("overview", "/"),
-    ("capabilities", "/capabilities/"),
-    ("pricing", "/pricing/"),
-    ("download", "/download/"),
+    ("home", "/"),
+    ("research", "/research/"),
+    ("projects", "/projects/"),
+    ("evidence", "/evidence/"),
+    ("about", "/about/"),
 ]
 VIEWPORTS = [
     ("desktop", 1440, 900),
@@ -68,20 +69,6 @@ def main() -> int:
                     page.on("pageerror", lambda e: console_errors.append(str(e)))
                     page.goto(url, wait_until="networkidle")
 
-                    # Exercise interactive checkout builder on pricing desktop
-                    checkout_verified = True
-                    if slug == "pricing" and vp_name == "desktop":
-                        page.click('[data-tier="pro"]')
-                        pro_total = page.locator("#sum-total").inner_text().strip()
-                        page.click('[data-tier="team"]')
-                        page.click('#seat-inc')
-                        page.click('#seat-inc')
-                        team_total = page.locator("#sum-total").inner_text().strip()
-                        # 5 seats * $1950 * 0.90 (10% volume) = $8,775
-                        checkout_verified = (pro_total == "$790" and team_total == "$8,775")
-                        # Reset to default 3 seats for clean screenshot
-                        page.goto(url, wait_until="networkidle")
-
                     metrics = page.evaluate("""() => {
                         const htmlStyle = getComputedStyle(document.documentElement);
                         const bodyStyle = getComputedStyle(document.body);
@@ -120,10 +107,9 @@ def main() -> int:
                         "canvas_070709": metrics["htmlBg"] == "rgb(7, 7, 9)" and metrics["bodyBg"] == "rgb(7, 7, 9)",
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
-                        "exact_4_nav": metrics["navLinks"] == ["Overview", "Capabilities", "Pricing", "Download"],
+                        "exact_5_nav": metrics["navLinks"] == ["Home", "Research", "Projects", "Evidence", "About"],
                         "no_target_top": metrics["targetTopLinks"] == 0,
                         "clean_text": not (metrics["hasEmDash"] or metrics["hasNuClide"] or metrics["hasThemeToggle"]),
-                        "checkout_verified": checkout_verified,
                         "no_page_errors": len(console_errors) == 0,
                     }
                     ok = all(checks.values())
