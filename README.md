@@ -1,5 +1,7 @@
 # Nuclide Research Site Source (`nuclide-research.com`)
 
+![](https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey)
+
 Source for the **Nuclide Research** public research site, hosted live on **Google Sites** at `https://www.nuclide-research.com/` (GitHub Pages is disabled). This repository holds the canonical HTML/CSS, the generator, and the tests. The Google Sites pages are single-file embeds produced by the same generator.
 
 Since 2026-12-11 the site is a research site. ABL∀TION is now a free side project (GPL-3.0-or-later); existing commercial license holders keep their original terms. The retired commercial pages (`pricing/`, `download/`, `capabilities/`, `assets/checkout.js`) remain available in git history.
