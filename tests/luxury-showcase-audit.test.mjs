@@ -143,6 +143,14 @@ test("Google Sites single-file embeds exist, inline CSS/JS/39-paper corpus, cont
       assert.equal(/<(?:script|link)\b(?![^>]*rel=["']canonical["'])[^>]*(?:src|href)\s*=\s*["']https?:\/\//i.test(raw), false, `${subdir}/${slug}.html has external link/script`);
       assert.equal(/target=["']_top["']/i.test(raw), false, `${subdir}/${slug}.html must never use target=_top`);
       assert.ok(raw.includes("background: #070709;"), `${subdir}/${slug}.html missing #070709 canvas`);
+      assert.ok(raw.includes('data-nuclide-brand="nuclide-lockup-16curve"'), `${subdir}/${slug}.html must render official 16-curve Nuclide Research lockup in hero/footer`);
+      assert.ok(raw.includes('rx="440.67" ry="189.33" stroke="#33768F"'), `${subdir}/${slug}.html must inline authentic 16-curve Astroidal Caustic ellipse geometry`);
+      if (slug === "ablation" || slug === "store") {
+        assert.ok(raw.includes('data-nuclide-brand="ablation-lockup-16curve"'), `${subdir}/${slug}.html must render official ABLATION 16-curve vector lockup`);
+      }
+      if (slug === "about") {
+        assert.ok(raw.includes('id="sec-about-branding"'), `${subdir}/about.html must include Official Brand & Visual Identity Kit`);
+      }
       if (slug === "research") {
         assert.ok(raw.includes("NUCLIDE_CORPUS_GZ_B64"), `${subdir}/research.html must inline 39-paper gzip corpus`);
       }

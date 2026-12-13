@@ -1573,3 +1573,162 @@ h2 {
 .mt-14 {
   margin-top: 14px;
 }
+
+/* v34 Official 16-Curve Astroidal Caustic Branding & Identity Kit */
+.hero-brand-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.brand-lockup-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px 8px 10px;
+  border-radius: 14px;
+  background: #0E1012;
+  border: 1px solid rgba(135, 188, 202, 0.24);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+.brand-lockup-pill-accent {
+  border-color: rgba(83, 164, 194, 0.44);
+}
+
+.hero-lockup-svg {
+  display: block;
+  height: 52px;
+  width: auto;
+  max-width: 100%;
+}
+
+.brand-caustic-caption {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #87BCCA;
+}
+
+.product-brand-strip {
+  margin: 4px 0 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #0B0D10;
+  border: 1px solid rgba(83, 164, 194, 0.24);
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+}
+
+.product-ablation-svg {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+}
+
+.product-brand-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #9BC4CC;
+}
+
+.product-mini-emblem {
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.footer-lockup-svg {
+  display: block;
+  height: 38px;
+  width: auto;
+}
+
+.footer-contact-sep {
+  color: #9A9AA6;
+  font-size: 14px;
+}
+
+.brand-kit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand-preview-stage {
+  background: #0A0C0E;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  min-height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-stage-svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.brand-stage-square {
+  max-width: 138px;
+}
+
+.brand-stage-stacked {
+  max-width: 168px;
+}
+
+.brand-palette-strip {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.swatch-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0E1012;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.swatch-chip strong {
+  display: block;
+  font-size: 13px;
+  color: #F5F5F7;
+}
+
+.swatch-chip code {
+  font-size: 12px;
+  color: #9BC4CC;
+}
+
+.swatch-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.swatch-obsidian { background: #070709; }
+.swatch-slate { background: #0E1012; }
+.swatch-deep { background: #2E6E86; }
+.swatch-cyan { background: #53A4C2; }
+.swatch-bone { background: #E9E3D3; }
