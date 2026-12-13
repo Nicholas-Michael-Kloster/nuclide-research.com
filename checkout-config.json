@@ -1,0 +1,85 @@
+{
+  "contract": "nuclide-store-checkout/v2",
+  "sales_email": "ablation@nuclide-research.com",
+  "stripe_account_id": "acct_1UiPEa2MZSYvNNCq",
+  "price_usd": 200,
+  "stripe_payment_link": "",
+  "stripe_links": {
+    "ablation": "",
+    "cerotto": "",
+    "cryptogate": "",
+    "kevlar": "",
+    "frontier-os": "",
+    "fieldglass": "",
+    "bundle-security": "",
+    "bundle-vault": ""
+  },
+  "catalog": [
+    {
+      "id": "ablation",
+      "name": "ABL∀TION + GEM",
+      "price_usd": 200,
+      "repo": "Nicholas-Michael-Kloster/ablation"
+    },
+    {
+      "id": "cerotto",
+      "name": "CEROTTO + GEM",
+      "price_usd": 149,
+      "repo": "Nicholas-Michael-Kloster/cerotto"
+    },
+    {
+      "id": "cryptogate",
+      "name": "Nuclide CryptoGate Pro + PQC Lab Kit",
+      "price_usd": 99,
+      "repo": "Nicholas-Michael-Kloster/nuclide-cryptogate"
+    },
+    {
+      "id": "kevlar",
+      "name": "KEVLAR MCP Firewall",
+      "price_usd": 79,
+      "repo": "Nicholas-Michael-Kloster/kevlar"
+    },
+    {
+      "id": "frontier-os",
+      "name": "Zoe Frontier OS + Cyberdeck CAD Kit",
+      "price_usd": 59,
+      "repo": "Nicholas-Michael-Kloster/zoe-frontier-os"
+    },
+    {
+      "id": "fieldglass",
+      "name": "Fieldglass 4K Optical Studio",
+      "price_usd": 39,
+      "repo": "Nicholas-Michael-Kloster/fieldglass"
+    }
+  ],
+  "bundles": [
+    {
+      "id": "bundle-security",
+      "name": "Security & AI Defense Suite (4 Products)",
+      "items": [
+        "ablation",
+        "cerotto",
+        "cryptogate",
+        "kevlar"
+      ],
+      "price_usd": 399,
+      "list_usd": 527,
+      "savings_usd": 128
+    },
+    {
+      "id": "bundle-vault",
+      "name": "Nuclide Complete All-Access Vault (All 6 Products)",
+      "items": [
+        "ablation",
+        "cerotto",
+        "cryptogate",
+        "kevlar",
+        "frontier-os",
+        "fieldglass"
+      ],
+      "price_usd": 449,
+      "list_usd": 625,
+      "savings_usd": 176
+    }
+  ]
+}
