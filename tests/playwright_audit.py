@@ -108,7 +108,7 @@ def main() -> int:
                         "canvas_070709": metrics["htmlBg"] == "rgb(7, 7, 9)" and metrics["bodyBg"] == "rgb(7, 7, 9)",
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
-                        "exact_5_nav": metrics["navLinks"] == ["Home", "Store", "Research", "Zoe (Free)", "About"],
+                        "exact_5_nav": metrics["navLinks"] == ["Home", "Store", "Research", "Zoe", "About"],
                         "no_target_top": metrics["targetTopLinks"] == 0,
                         "clean_text": not (metrics["hasEmDash"] or metrics["hasNuClide"] or metrics["hasThemeToggle"]),
                         "no_page_errors": len(console_errors) == 0,
