@@ -39,19 +39,20 @@ function walkFiles(dir, out = []) {
   return out;
 }
 
-test("Complete 6-product Store + 39-paper Research + Free Zoe & Mobile Apps architecture on Google Sites", () => {
+test("Complete 6-product Store + 39-paper On-Site Reader + Free Zoe & Live SafeConvert on Google Sites", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
     .sort();
   assert.deepEqual(htmlFiles, EXPECTED_HTML_PAGES);
   assert.ok(fs.existsSync(path.join(REPO_ROOT, "assets/nuclide-app.js")), "Missing interactive store & Zoe chat JS");
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, "assets/papers-corpus.js")), "Missing on-site 39-paper compressed corpus JS");
   assert.ok(fs.existsSync(path.join(REPO_ROOT, "checkout-config.json")), "Missing checkout-config.json");
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "CNAME")), false, "GitHub Pages CNAME must not exist (site is on Google Sites)");
   assert.equal(fs.existsSync(path.join(REPO_ROOT, ".nojekyll")), false, "GitHub Pages .nojekyll must not exist (site is on Google Sites)");
 });
 
-test("Global hygiene: zero NuClide, GEMS OS, 1,009 repos, Browser Tools, light mode, localStorage, target=_top, em dashes, or private-repo 404 URLs", () => {
+test("Global hygiene & zero-GitHub-redirect policy: zero off-site GitHub links in HTML, zero NuClide, GEMS OS, localStorage, target=_top, or em dashes", () => {
   const forbidden = [
     ["1,009 / 1009", /1,009|1009/],
     ["Browser Tools", /Browser Tools/i],
@@ -62,7 +63,7 @@ test("Global hygiene: zero NuClide, GEMS OS, 1,009 repos, Browser Tools, light m
     ["localStorage", /\blocalStorage\b/],
     ["target=_top sandbox bug", /target=["']_top["']/i],
     ["em dash", /\u2014|&mdash;|&#8212;|&#x2014;/i],
-    ["private commercial GitHub 404 link", /github\.com\/(?:Nicholas-Michael-Kloster|Ablation-Tool)\/(?:ablation|cerotto|kevlar|nuclide-cryptogate|zoe-frontier-os|fieldglass)\b/i]
+    ["off-site github.com / github.io URL", /https?:\/\/(?:[a-z0-9-]+\.)?(?:github\.com|github\.io)\b/i]
   ];
 
   const textExts = new Set([".html", ".css", ".js", ".svg", ".xml", ".txt", ".md", ".json"]);
@@ -77,13 +78,15 @@ test("Global hygiene: zero NuClide, GEMS OS, 1,009 repos, Browser Tools, light m
   }
 });
 
-test("All pages satisfy dark canvas, 5-item nav, 6-product + 2-bundle Storefront, 39 Research papers, and Free Zoe & Mobile downloads", () => {
+test("All pages satisfy dark canvas, 5-item nav, Store previews & ROI calculator, 39 On-Site papers, and live SafeConvert + direct downloads", () => {
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.ok(htmlStr.includes('name="color-scheme" content="dark"'), `${rel} missing dark-only color-scheme`);
     assert.ok(htmlStr.includes('name="theme-color" content="#070709"'), `${rel} missing #070709 theme-color`);
     assert.ok(htmlStr.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing 7 constitutional invariants`);
     assert.ok(htmlStr.includes("assets/nuclide-app.js"), `${rel} missing nuclide-app.js script`);
+    assert.ok(htmlStr.includes('id="nuclide-paper-reader"'), `${rel} missing On-Site Manuscript Reader modal`);
+    assert.ok(htmlStr.includes('id="nuclide-inspector-modal"'), `${rel} missing On-Site Inspector modal`);
 
     const navMatch = htmlStr.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i);
     assert.ok(navMatch, `${rel} missing <nav>`);
@@ -96,40 +99,39 @@ test("All pages satisfy dark canvas, 5-item nav, 6-product + 2-bundle Storefront
   for (const storeRel of ["store/index.html", "ablation/index.html", "pricing/index.html"]) {
     const storeHtml = fs.readFileSync(path.join(REPO_ROOT, storeRel), "utf8");
     assert.ok(storeHtml.includes('id="ablation-store-checkout"'), `${storeRel} missing checkout builder`);
+    assert.ok(storeHtml.includes('id="nuclide-roi-calculator"'), `${storeRel} missing ROI savings calculator`);
     for (const priceTag of ["$200", "$149", "$99", "$79", "$59", "$39", "$399", "$449"]) {
       assert.ok(storeHtml.includes(priceTag), `${storeRel} missing commercial price ${priceTag}`);
     }
     for (const pid of ["ablation", "cerotto", "cryptogate", "kevlar", "frontier-os", "fieldglass"]) {
       assert.ok(storeHtml.includes(`data-select-product="${pid}"`), `${storeRel} missing product selector ${pid}`);
+      assert.ok(storeHtml.includes(`data-preview-product="${pid}"`), `${storeRel} missing live output preview trigger ${pid}`);
       assert.ok(storeHtml.includes(`data-cart-toggle="${pid}"`), `${storeRel} missing cart chip ${pid}`);
     }
-    assert.ok(storeHtml.includes('id="btn-buy-ablation"'), `${storeRel} missing purchase CTA button`);
-    assert.ok(storeHtml.includes('id="buyer-email"'), `${storeRel} missing buyer email input`);
-    assert.ok(storeHtml.includes('id="buyer-github"'), `${storeRel} missing buyer GitHub handle input`);
   }
 
   const research = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
-  const paperLinks = research.match(/research-papers\/blob\/main\/papers\/\d{2}-[a-z0-9-]+\.pdf/g) || [];
-  assert.equal(new Set(paperLinks).size, 39, `Research page must link all 39 paper PDFs (found ${new Set(paperLinks).size})`);
-  assert.ok(research.includes("26-qwen4-whitebox-equation-partitioning.pdf"), "Research missing Paper #26");
+  assert.ok(research.includes("assets/papers-corpus.js"), "Research page must load on-site 39-paper corpus");
+  assert.ok(research.includes('id="paper-search-input"'), "Research page missing live search filter");
+  const paperTriggers = research.match(/data-open-paper="(\d+)"/g) || [];
+  const distinctPapers = new Set(paperTriggers.map((s) => s.match(/\d+/)[0]));
+  assert.equal(distinctPapers.size, 39, `Research page must expose all 39 papers on-site (found ${distinctPapers.size})`);
   assert.ok(research.includes("Not a validated defense"), "AFL Defuser scope note missing");
-  assert.ok(research.includes("maison-zoe-hardware"), "Consolidated Maison Zoe Hardware repo missing");
 
   const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe/index.html"), "utf8");
   assert.ok(zoeHtml.includes('id="zoe-chat-studio"'), "Zoe page missing interactive chat studio");
-  assert.ok(zoeHtml.includes('id="zoe-chat-input"'), "Zoe page missing chat input");
-  assert.ok(zoeHtml.includes('id="zoe-chat-send"'), "Zoe page missing chat send button");
-  assert.ok(zoeHtml.includes("Zoe/archive/refs/heads/main.zip"), "Zoe page missing direct free .zip download");
-  assert.ok(zoeHtml.includes("Zoe Mobile Companion"), "Zoe page missing Zoe Mobile 23-Zapp showcase");
+  assert.ok(zoeHtml.includes('id="sc-demo-value"'), "Zoe page missing live SafeConvert on-site widget");
+  assert.ok(zoeHtml.includes('data-direct-download="metacog-py"'), "Zoe page missing direct on-site Gate .py download");
+  assert.ok(zoeHtml.includes('data-direct-download="safeconvert-html"'), "Zoe page missing direct on-site SafeConvert .html download");
   assert.ok(zoeHtml.includes("$0.00"), "Zoe page must explicitly state $0.00 free");
 
   const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   for (const cve of ["CVE-2026-76420", "CVE-2026-76412", "CVE-2026-76413", "CVE-2026-76447"]) {
-    assert.ok(home.includes(cve), `Home missing Cisco advisory ${cve}`);
+    assert.ok(home.includes(`data-open-cve="${cve}"`), `Home missing on-site Cisco advisory trigger ${cve}`);
   }
 });
 
-test("Google Sites single-file embeds exist, inline CSS and interactive JS, and use target=_blank safely", () => {
+test("Google Sites single-file embeds exist, inline CSS/JS/39-paper corpus, contain zero github.com URLs, and stay within Google Sites embed budget", () => {
   if (!fs.existsSync(GWS_PORTALS)) return;
   for (const slug of ["home", "store", "ablation", "research", "zoe", "evidence", "about"]) {
     for (const subdir of ["pages", "google-sites-fullpage"]) {
@@ -137,9 +139,13 @@ test("Google Sites single-file embeds exist, inline CSS and interactive JS, and 
       assert.ok(fs.existsSync(fp), `Missing Google Sites embed ${subdir}/${slug}.html`);
       const raw = fs.readFileSync(fp, "utf8");
       assert.ok(raw.includes("<style>") && raw.includes("<script>"), `${subdir}/${slug}.html must inline <style> and <script>`);
+      assert.equal(/https?:\/\/(?:[a-z0-9-]+\.)?(?:github\.com|github\.io)\b/i.test(raw), false, `${subdir}/${slug}.html must contain zero github.com/github.io links`);
       assert.equal(/<(?:script|link)\b(?![^>]*rel=["']canonical["'])[^>]*(?:src|href)\s*=\s*["']https?:\/\//i.test(raw), false, `${subdir}/${slug}.html has external link/script`);
       assert.equal(/target=["']_top["']/i.test(raw), false, `${subdir}/${slug}.html must never use target=_top`);
       assert.ok(raw.includes("background: #070709;"), `${subdir}/${slug}.html missing #070709 canvas`);
+      if (slug === "research") {
+        assert.ok(raw.includes("NUCLIDE_CORPUS_GZ_B64"), `${subdir}/research.html must inline 39-paper gzip corpus`);
+      }
     }
   }
 });
