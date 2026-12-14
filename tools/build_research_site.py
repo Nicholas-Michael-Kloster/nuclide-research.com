@@ -71,12 +71,17 @@ PAGES = [
      "About",
      "Nuclide Research contact and track record."),
     ("capabilities", "capabilities/index.html", "about",
-     "About",
-     "Nuclide Research contact and track record."),
+     "Technical Case Studies · Nuclide Research",
+     "Four flagship cyber-physical reverse-engineering case studies across SCADA and PLC, 0x8765 wire forensics, ZynqMP AXI/UIO and Wupper PCIe DMA, and 4-SLR Versal ACAP silicon."),
     ("evidence", "evidence/index.html", "about",
-     "About",
-     "Nuclide Research contact and track record."),
+     "Technical Case Studies · Nuclide Research",
+     "Four flagship cyber-physical reverse-engineering case studies across SCADA and PLC, 0x8765 wire forensics, ZynqMP AXI/UIO and Wupper PCIe DMA, and 4-SLR Versal ACAP silicon."),
 ]
+
+MONO_NON_AFFILIATION_NOTICE = (
+    "Independent reverse-engineering validation performed on publicly archived open detector "
+    "and accelerator artifacts; not affiliated with, sponsored by, or endorsed by CERN."
+)
 
 EMBLEM_PATHS = (
     '<rect width="1000" height="1000" rx="220" fill="#0E1012" stroke="rgba(255,255,255,0.12)" stroke-width="22"/>'
@@ -650,6 +655,12 @@ def body_store(ctx: Ctx) -> str:
 
     return "\n".join([
         top,
+        band(
+            "Interactive 6-Layer Cyber-Physical Stack Explorer",
+            "Static pure-stdlib analysis from supervisory Windows PE heaps and S7-300 MC7 bytecode down to 4-SLR Versal ACAP stacked silicon. Select any layer to inspect the architecture, CLI command, and verified JSON receipt.",
+            render_cyber_physical_explorer(ctx),
+            "cyber-physical-showcase",
+        ),
         band("What You Get", "", included_shots, "store-screenshots"),
         band("On-Site Setup", "", sprint_card, "store-sprint"),
         band("Checkout", "", checkout_html, "store-checkout"),
@@ -804,54 +815,607 @@ def body_about(ctx: Ctx) -> str:
     return "\n".join([top, band("Company", "", cards, "about-info")])
 
 
+def _cp_svg_box(x: int, y: int, w: int, h: int, title: str, l1: str, l2: str, accent: str = "#2E6E86") -> str:
+    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    sans = "-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif"
+    return (
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#1D1F24" stroke="{accent}" stroke-width="1.6"/>'
+        f'<text x="{x + 16}" y="{y + 28}" fill="#53A4C2" font-family="{mono}" font-size="11" font-weight="600">{esc(title)}</text>'
+        f'<text x="{x + 16}" y="{y + 54}" fill="#F8FAFC" font-family="{sans}" font-size="13.5" font-weight="600">{esc(l1)}</text>'
+        f'<text x="{x + 16}" y="{y + 78}" fill="#A1A8B3" font-family="{mono}" font-size="11.5">{esc(l2)}</text>'
+    )
+
+
+def _cp_svg_arrow(x1: int, y1: int, x2: int, y2: int, label: str = "") -> str:
+    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    mx = (x1 + x2) // 2
+    lbl = (
+        f'<text x="{mx}" y="{y1 - 10}" text-anchor="middle" fill="#8CD3B5" font-family="{mono}" font-size="10.5" font-weight="600">{esc(label)}</text>'
+        if label else ""
+    )
+    return (
+        f'<line x1="{x1}" y1="{y1}" x2="{x2 - 7}" y2="{y2}" stroke="#53A4C2" stroke-width="1.8"/>'
+        f'<polygon points="{x2},{y2} {x2 - 9},{y2 - 5} {x2 - 9},{y2 + 5}" fill="#53A4C2"/>'
+        + lbl
+    )
+
+
+def _cp_svg_wrap(title: str, header_left: str, header_right: str, inner: str, footer_text: str) -> str:
+    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    return (
+        '<svg class="cp-arch-svg" viewBox="0 0 880 226" width="880" height="226" role="img" '
+        f'aria-label="{esc(title)}" xmlns="http://www.w3.org/2000/svg">'
+        f'<title>{esc(title)}</title>'
+        '<rect x="1" y="1" width="878" height="224" rx="12" fill="#141518" stroke="#2B2E36" stroke-width="1.5"/>'
+        f'<text x="22" y="28" fill="#53A4C2" font-family="{mono}" font-size="11.5" font-weight="600">{esc(header_left)}</text>'
+        f'<text x="858" y="28" text-anchor="end" fill="#A1A8B3" font-family="{mono}" font-size="11">{esc(header_right)}</text>'
+        '<line x1="20" y1="40" x2="860" y2="40" stroke="#262932" stroke-width="1"/>'
+        + inner
+        + '<line x1="20" y1="190" x2="860" y2="190" stroke="#262932" stroke-width="1"/>'
+        f'<text x="22" y="210" fill="#D4D4D8" font-family="{mono}" font-size="11">{esc(footer_text)}</text>'
+        '</svg>'
+    )
+
+
+CP_STACK_LAYERS: list[dict[str, object]] = [
+    {
+        "key": "ics",
+        "kicker": "Layer 1 · OT / Control",
+        "label": "SCADA & PLC",
+        "heading": "Supervisory LabVIEW 8.2 PE Heaps to Siemens S7-300 MC7 Bytecode",
+        "summary": (
+            "Unpacks compiled LabVIEW 8.2 Windows PE executables (LVAR resource forks and zlib-compressed DFDS default data heaps) "
+            "without executing VICD machine code, extracts TCP/102 RFC 1006 COTP CR plus Siemens S5 FETCH/WRITE telegrams (DB10/DB20), "
+            "and joins STEP 7 dBase III/IV tables to disassemble S7-300 OB1 -> UC FC 1 MC7 bytecode mapping PIW 272..286 and 13-bit BCD RF words on PQW 10."
+        ),
+        "cmd": "ablation labview ISCOOL.exe --json && ablation step7 hrs_slit_s7.zip --json",
+        "case_anchor": "case-study-1",
+        "metrics": [
+            ("18 VIs + PE", "LVAR DFDS zlib heaps decoded"),
+            ("TCP/102 TSAP", "RFC 1006 CR + S5 DB10 / DB20"),
+            ("19 S7 Blocks", "30 symbols · 12 MC7 call edges"),
+            ("118 / 118", "Unit tests · commit aa21afef01a0"),
+        ],
+        "svg": _cp_svg_wrap(
+            "SCADA and PLC cross-layer control-flow diagram",
+            "LAYER 1 // ABLATION LABVIEW + ABLATION STEP7",
+            "READ-ONLY STATIC PARSE · 0 EXEC",
+            _cp_svg_box(22, 58, 250, 114, "1. LABVIEW 8.2 PE (.EXE)", "RSRC LVAR -> DFDS Heap", "zlib <=64MiB · BDPW MD5 check")
+            + _cp_svg_arrow(272, 115, 316, 115, "TCP/102")
+            + _cp_svg_box(316, 58, 248, 114, "2. RFC 1006 + S5 PDU", "COTP CR + FETCH / WRITE", "Targets DB10 (Cmd) & DB20 (Stat)", "#53A4C2")
+            + _cp_svg_arrow(564, 115, 608, 115, "MC7")
+            + _cp_svg_box(608, 58, 250, 114, "3. SIEMENS S7-300 CPU", "OB1 -> UC FC 1 Disassembly", "PIW 272..286 <-> PQW 10 (13b BCD)", "#8CD3B5"),
+            "Verified: ISCOOL (065ecdf289c3) + HRS Slit Control (009556219900) · automatic creator-name redaction",
+        ),
+        "json": (
+            '{\n'
+            '  "analyzers": ["ablation labview", "ablation step7"],\n'
+            '  "pe_container": {"magic": "RSRC", "archive": "LVAR", "heap": "DFDS", "vis_recovered": 18},\n'
+            '  "wire_telegrams": {"port": 102, "transport": "RFC1006_COTP_CR", "s5_ops": ["FETCH DB20", "WRITE DB10"]},\n'
+            '  "plc_mc7": {"entry": "OB1 -> UC FC 1", "analog_in": "PIW 272..286", "rf_bcd_out": "PQW 10 (13-bit)"},\n'
+            '  "verified_tests": "118/118 PASS (aa21afef01a0)"\n'
+            '}'
+        ),
+    },
+    {
+        "key": "wire",
+        "kicker": "Layer 2 · L2 Ethernet",
+        "label": "Wire Forensics",
+        "heading": "EtherType 0x8765 Packet-5740 Race & 212,418-Frame GMII Byte-Slip Dissection",
+        "summary": (
+            "Solves the 2,001-frame EtherType 0x8765 capture (slice 4000..6000) via the exact sequence invariant "
+            "N_orig = hsio_seq + host_seq + 1 (mapping saved packet #1741 to live Frame 5740), isolating a 77 us FPGA 0xd000 pre-ACK FIFO flush race "
+            "that shifts Stream 0x01 +1 event ahead across 15 bursts, while streaming 212,418 strobe_delay frames to catch 6 GMII byte-slips."
+        ),
+        "cmd": "ablation daq wireshark_funny_packet_5740.pcap --json && ablation daq strobe_delay.txt.gz --max-packets 128 --json",
+        "case_anchor": "case-study-2",
+        "metrics": [
+            ("Frame 5740", "Saved #1741 · 77 us 0xd000 race"),
+            ("Stream 0x01 +1", "Event skew across 15 bursts"),
+            ("212,418 Frames", "6 GMII 0x6501 / 0x87ee slips"),
+            ("83 / 83", "Unit tests · commit 62ebc564eca6"),
+        ],
+        "svg": _cp_svg_wrap(
+            "EtherType 0x8765 packet race and GMII byte-slip diagram",
+            "LAYER 2 // ABLATION DAQ (ETHERTYPE 0x8765)",
+            "CRC-16 CCITT 0x1021 (SEED 0x8765) · 100% VALID",
+            _cp_svg_box(22, 58, 250, 114, "1. SEQUENCE INVARIANT", "N_orig = hsio_seq + host_seq + 1", "2,001 frames · #1741 == Frame 5740")
+            + _cp_svg_arrow(272, 115, 316, 115, "+77 us")
+            + _cp_svg_box(316, 58, 248, 114, "2. 0xD000 FIFO FLUSH RACE", "Unsolicited Pre-ACK Flush", "Stream 0x01 shifted +1 (15 bursts)", "#F59E0B")
+            + _cp_svg_arrow(564, 115, 608, 115, "212.4k")
+            + _cp_svg_box(608, 58, 250, 114, "3. GMII & ASIC BITSTREAM", "6x 0x6501/0x87ee Byte-Slips", "ABCN/BCC 11,434 FET -> ABC130+HCC", "#53A4C2"),
+            "Verified: wireshark_funny_packet_5740.pcap (d5242173f9bf) + strobe_delay.txt.gz (44 SCTDAQ runs)",
+        ),
+        "json": (
+            '{\n'
+            '  "analyzer": "ablation daq",\n'
+            '  "ethertype": "0x8765",\n'
+            '  "invariant": "N_orig = hsio_seq + host_seq + 1",\n'
+            '  "root_cause": {"saved_idx": 1741, "live_frame": 5740, "delta_us": 77, "opcode": "0xd000", "stream_01_skew": "+1"},\n'
+            '  "strobe_stream": {"frames": 212418, "gmii_byte_slips": 6, "ethertypes_seen": ["0x6501", "0x87ee"]}\n'
+            '}'
+        ),
+    },
+    {
+        "key": "rootfs",
+        "kicker": "Layer 3 · Embedded Linux",
+        "label": "ZynqMP Rootfs & Boot",
+        "heading": "Zero-Unpack 4.32 GB ZynqMP Rootfs Streaming, XCZU4EG PL Diff & I2C Bus Recovery",
+        "summary": (
+            "Streams a 4.32 GB (122,813-entry) Zynq UltraScale+ rootfs tar archive in bounded memory without disk extraction, "
+            "verifies a 2,090,907-byte raw XCZU4EG programmable-logic payload diff between BOOT.BIN and hot-loaded .bit.bin, "
+            "audits unsigned U-Boot FIT images, and recovers /dev/i2c-13 Si5345 clock and /dev/i2c-5 SFP+ optical bus topologies."
+        ),
+        "cmd": "ablation rootfs emp_rootfs.tar --inventory --json && ablation fit image.ub --json && ablation hwmap usr/local/bin/emp-tool --json",
+        "case_anchor": "case-study-3",
+        "metrics": [
+            ("4.32 GB Tar", "122,813 entries · 0 disk unpack"),
+            ("2,090,907 B", "Raw XCZU4EG PL BOOT.BIN diff"),
+            ("Unsigned FIT", "U-Boot FDT / DTBO boot audit"),
+            ("I2C-13 & I2C-5", "Si5345 clock + SFP+ optics"),
+        ],
+        "svg": _cp_svg_wrap(
+            "ZynqMP streaming rootfs, PL bitstream diff, and I2C bus recovery diagram",
+            "LAYER 3 // ABLATION ROOTFS + ABLATION FIT + ABLATION HWMAP",
+            "BOUNDED MEMORY STREAM · ZERO TEMP UNPACK",
+            _cp_svg_box(22, 58, 250, 114, "1. STREAMING ROOTFS TAR", "4.32 GB · 122,813 Entries", "383 inventory + 39 userland ELFs")
+            + _cp_svg_arrow(272, 115, 316, 115, "PL Diff")
+            + _cp_svg_box(316, 58, 248, 114, "2. XCZU4EG BOOT & FIT", "2,090,907 B Bitstream Diff", "BOOT.BIN vs .bit.bin · Unsigned FIT", "#53A4C2")
+            + _cp_svg_arrow(564, 115, 608, 115, "ioctl")
+            + _cp_svg_box(608, 58, 250, 114, "3. HW BUS TOPOLOGY", "/dev/i2c-13 & /dev/i2c-5", "Si5345 PLL + SFP+ Optical Transceiver", "#8CD3B5"),
+            "Verified: ZynqMP XCZU4EG TE0807 · 3-way FPGA Manager hot-load + HwBusMapper ioctl/mmap recovery",
+        ),
+        "json": (
+            '{\n'
+            '  "analyzers": ["ablation rootfs", "ablation fit", "ablation hwmap"],\n'
+            '  "rootfs_stream": {"bytes_gb": 4.32, "tar_entries": 122813, "disk_unpack_bytes": 0, "elf_total": 422},\n'
+            '  "pl_bitstream_diff": {"part": "XCZU4EG", "raw_payload_bytes": 2090907, "fit_signed": false},\n'
+            '  "i2c_buses": {"/dev/i2c-13": "Si5345 jitter attenuator", "/dev/i2c-5": "SFP+ transceiver monitor"}\n'
+            '}'
+        ),
+    },
+    {
+        "key": "axi",
+        "kicker": "Layer 4 · Hardware / DTBO",
+        "label": "4-Layer AXI & UIO",
+        "heading": "Exact 13/13 Four-Layer Vivado BD, VHDL Regmap, DTBO generic-uio & ELF Reconciliation",
+        "summary": (
+            "Cross-checks Vivado .bd JSON and Tcl address segments against IEEE 1685 IP-XACT / VHDL register packages, "
+            "Linux .dtbo generic-uio overlays (0xA0000000..0xA00C0000, GIC SPI 89..108), and 422 rootfs ARM64 ELFs "
+            "(libuio.so, AMAC_Test, PeekPokeUio, endeavourTest), catching /root/s-EMPT chmod go+rw /dev/uio* world-writable MMIO."
+        ),
+        "cmd": "ablation aximap emp_rootfs.tar --prefix home/dummyuser/emp-firmware --dtbo emp_TE0807.dtbo --json",
+        "case_anchor": "case-study-3",
+        "metrics": [
+            ("13 / 13 UIO", "0 unmapped · 13/13 GIC SPI match"),
+            ("0xA000..A00C", "12x emp_lpgbt + 1x itkspp2 MMIO"),
+            ("422 ARM64 ELFs", "383 inventory + 39 UIO consumers"),
+            ("93 / 93", "Unit tests · commit ca6282b49133"),
+        ],
+        "svg": _cp_svg_wrap(
+            "Four-layer AXI, VHDL register map, Linux DTBO generic-uio, and ARM64 ELF correlation diagram",
+            "LAYER 4 // ABLATION AXIMAP (4-LAYER RECONCILIATION)",
+            "13/13 APERTURES · 13/13 GIC SPI 89..108",
+            _cp_svg_box(22, 58, 250, 114, "1. VIVADO .BD + VHDL REGS", "M_AXI_HPM0_FPD + airhdl", "0xA0000000..0xA00C0000 (12x GTHE4)")
+            + _cp_svg_arrow(272, 115, 316, 115, "13/13")
+            + _cp_svg_box(316, 58, 248, 114, "2. LINUX .DTBO OVERLAY", "generic-uio + GIC SPI 89..108", "12 emp_lpgbt + emp_itkspp2_interface", "#53A4C2")
+            + _cp_svg_arrow(564, 115, 608, 115, "mmap")
+            + _cp_svg_box(608, 58, 250, 114, "3. 422 ELFS & /ROOT/S-EMPT", "libuio.so · PeekPokeUio", "chmod go+rw /dev/uio* (0666 MMIO)", "#F59E0B"),
+            "Verified: 0 aperture truncations · 0 unmapped DTBO nodes · 10.24 Gbps lpGBT channels reconciled",
+        ),
+        "json": (
+            '{\n'
+            '  "analyzer": "ablation aximap",\n'
+            '  "apertures": {"range": "0xA0000000..0xA00C0000", "matched_dtbo_uio": "13/13", "gic_spi": "89..96, 104..108"},\n'
+            '  "elf_consumers": ["libuio.so", "AMAC_Test", "PeekPokeUio", "endeavourTest"],\n'
+            '  "finding": {"severity": "HIGH", "source": "/root/s-EMPT", "rule": "chmod go+rw /dev/uio0..12"},\n'
+            '  "verified_tests": "93/93 PASS (ca6282b49133)"\n'
+            '}'
+        ),
+    },
+    {
+        "key": "pcie",
+        "kicker": "Layer 5 · Ring-0 & Debug",
+        "label": "PCIe DMA & Debug Hubs",
+        "heading": "Wupper PCIe BAR Register Maps, Unchecked remap_pfn_range() & Versal LTX VIO Injection",
+        "summary": (
+            "Parses FELIX/Wupper YAML schemas without PyYAML (v5.5: 1,412 BAR0/1/2 registers, 4,924 bitfields), flags wupper_mmap() "
+            "unvalidated remap_pfn_range() (/dev/mem equivalent) and 0666 /dev/wupper + /dev/cmem_rcc nodes, and audits 35 Track 4 "
+            ".ltx/.cdc debug manifests exposing 8,684 internal RTL bits plus 40 runtime-writable AXIS_VIO_V1 injection nets at 0x000003FFC0000000."
+        ),
+        "cmd": "ablation daq felix-wupper-tree --json && ablation ltx fpga_manifests_dir --json",
+        "case_anchor": "case-study-3",
+        "metrics": [
+            ("1,412 BAR Regs", "4,924 bitfields across 37 schemas"),
+            ("0666 + PFN mmap", "Unchecked remap_pfn_range()"),
+            ("35 LTX / CDC", "8,684 RTL bits · 40 writable VIO"),
+            ("163 / 163", "LTX fleet tests · d9ba018d2d44"),
+        ],
+        "svg": _cp_svg_wrap(
+            "Wupper PCIe DMA ring-0 mmap audit and Versal NoC debug hub VIO injection diagram",
+            "LAYER 5 // ABLATION DAQ (WUPPER) + ABLATION LTX",
+            "870 HDL FILES · 1,294 ITSDAQ .BIT · 492 HSIO PROM/BIT",
+            _cp_svg_box(22, 58, 250, 114, "1. FELIX REGMAP v5.5 YAML", "1,412 BAR0/1/2 Registers", "4,924 bitfields · 37 schema versions")
+            + _cp_svg_arrow(272, 115, 316, 115, "Ring-0")
+            + _cp_svg_box(316, 58, 248, 114, "2. WUPPER & CMEM_RCC KO", "Unchecked remap_pfn_range()", "0666 /dev/wupper · cross-PID DMA", "#EF4444")
+            + _cp_svg_arrow(564, 115, 608, 115, "NoC Hub")
+            + _cp_svg_box(608, 58, 250, 114, "3. 35 .LTX / .CDC PROBES", "8,684 Tapped RTL Bits", "40 AXIS_VIO_V1 @ 0x000003FFC0000000", "#F59E0B"),
+            "Verified: 22 kernel driver findings + 40.079679 MHz LHC clock + 100% Virtex-4 PROM bit-reversal parity",
+        ),
+        "json": (
+            '{\n'
+            '  "analyzers": ["ablation daq", "ablation ltx"],\n'
+            '  "wupper_regmap_v5_5": {"bar_registers": 1412, "bitfields": 4924, "driver_findings": 22},\n'
+            '  "critical_finding": "DAQ-DRV-ARBITRARY-PHYS-MMAP (wupper_mmap unchecked remap_pfn_range on 0666 node)",\n'
+            '  "debug_fabric": {"manifests": 35, "rtl_bits": 8684, "writable_vio_nets": 40, "noc_hub": "0x000003FFC0000000"}\n'
+            '}'
+        ),
+    },
+    {
+        "key": "silicon",
+        "kicker": "Layer 6 · Stacked Silicon",
+        "label": "4-SLR Versal Silicon",
+        "heading": "4-SLR Versal xcvp1802 XSA, 21 SsitSyncSlaves Barriers & Dual MicroBlaze PLM/PSM CFG",
+        "summary": (
+            "Dissects 4-SLR xcvp1802 system.xsa archives across 31,256 CDO v2.0 commands and 21 SsitSyncSlaves inter-die barriers, "
+            "tracks IPbus scaling from 0x201_0000_0000 (2 SLR0 RAMB36) to 4-SLR ipb_axi_slr0..3 (410 Core1990 RAMB36 in .mmi), "
+            "and recovers dual EM_MICROBLAZE CFGs across plm.elf (99.88% .text, 366 CFG funcs) and psm_fw.elf (100.00% .text, 187 CFG funcs)."
+        ),
+        "cmd": "ablation xsa project-spec.tar.gz --json && ablation xsa gcm4_xcvp1802.xsa --json",
+        "case_anchor": "case-study-4",
+        "metrics": [
+            ("31,256 CDO Cmds", "21 SsitSyncSlaves 4-SLR barriers"),
+            ("2 -> 410 RAMB36", "4x per-SLR ipb_axi_slr0..3 NoC"),
+            ("99.88% / 100%", "plm.elf + psm_fw.elf CFG decode"),
+            ("189 / 189", "Unit tests · commit 85de4c23b839"),
+        ],
+        "svg": _cp_svg_wrap(
+            "4-SLR Versal xcvp1802 stacked silicon CDO barriers, NoC IPbus scaling, and MicroBlaze PLM/PSM CFG diagram",
+            "LAYER 6 // ABLATION XSA (4-SLR VERSAL XCVP1802 SSIT)",
+            "XXE-SAFE XSA/HWH/BDA/MMI · PURE-PYTHON EM_MICROBLAZE",
+            _cp_svg_box(22, 58, 250, 114, "1. 4-SLR PDI & CDO v2.0", "31,256 Commands Parsed", "21 SsitSyncSlaves across SLR0..SLR3")
+            + _cp_svg_arrow(272, 115, 316, 115, "NoC/MMI")
+            + _cp_svg_box(316, 58, 248, 114, "2. NOC IPBUS & BRAM MMI", "0x201_0000_0000 -> 4x SLR", "2 -> 410 RAMB36 (SLR0 / SLR2 / SLR3)", "#53A4C2")
+            + _cp_svg_arrow(564, 115, 608, 115, "ELF32")
+            + _cp_svg_box(608, 58, 250, 114, "3. DUAL MICROBLAZE CFG", "plm.elf 99.88% · psm 100%", "722 syms · 366+187 CFG · 63 crypto", "#8CD3B5"),
+            "Verified: VPK180 project-spec.tar.gz (ccbec5f2a75c) + 4x Vivado 2025.2 gcm4_*.xsa (948.51 MB)",
+        ),
+        "json": (
+            '{\n'
+            '  "analyzer": "ablation xsa",\n'
+            '  "device": "xcvp1802 (4-SLR SSIT)",\n'
+            '  "cdo_stream": {"commands": 31256, "ssit_sync_barriers": 21, "ipbus_scaling": "0x20100000000 -> ipb_axi_slr0..3"},\n'
+            '  "mmi_bram": {"vpk180_ramb36": 2, "gcm4_ramb36": 410},\n'
+            '  "microblaze_cfg": {"plm_elf": "99.88% (366 funcs)", "psm_fw_elf": "100.00% (187 funcs)"}\n'
+            '}'
+        ),
+    },
+]
+
+
+def render_cyber_physical_explorer(ctx: Ctx) -> str:
+    tabs_html: list[str] = []
+    panels_html: list[str] = []
+    for idx, layer in enumerate(CP_STACK_LAYERS):
+        key = str(layer["key"])
+        is_first = idx == 0
+        act_cls = "cp-tab-btn is-active" if is_first else "cp-tab-btn"
+        aria_sel = "true" if is_first else "false"
+        tab_idx = "0" if is_first else "-1"
+        tabs_html.append(
+            f'<button type="button" role="tab" id="cp-tab-{esc(key)}" class="{act_cls}" '
+            f'data-cp-tab="{esc(key)}" aria-controls="cp-panel-{esc(key)}" '
+            f'aria-selected="{aria_sel}" tabindex="{tab_idx}">'
+            f'<span class="cp-tab-kicker">{esc(str(layer["kicker"]))}</span>'
+            f'<span class="cp-tab-label">{esc(str(layer["label"]))}</span>'
+            '</button>'
+        )
+
+        metrics_tiles = "".join(
+            f'<div class="cp-metric-tile"><strong>{esc(m_val)}</strong><span>{esc(m_lbl)}</span></div>'
+            for m_val, m_lbl in layer["metrics"]  # type: ignore[index]
+        )
+        cmd_str = str(layer["cmd"])
+        anchor = str(layer["case_anchor"])
+        ev_href = f'{ctx.page("evidence")}#sec-{anchor}'
+        panel_cls = "cp-panel" if is_first else "cp-panel is-hidden"
+        hidden_attr = "" if is_first else " hidden"
+
+        panels_html.append(
+            f'<div id="cp-panel-{esc(key)}" class="{panel_cls}" role="tabpanel" '
+            f'aria-labelledby="cp-tab-{esc(key)}" data-cp-panel="{esc(key)}"{hidden_attr}>'
+            f'<div class="cp-diagram-frame">{layer["svg"]}</div>'
+            f'<div class="cp-cmd-bar">'
+            f'<code class="cp-cmd-code">$ {esc(cmd_str)}</code>'
+            f'<button type="button" class="btn btn-secondary cp-copy-btn" data-copy-cmd="{esc(cmd_str)}">Copy Command</button>'
+            '</div>'
+            '<div class="cp-detail-grid">'
+            '<div class="cp-summary-card">'
+            f'<h3>{esc(str(layer["heading"]))}</h3>'
+            f'<p>{esc(str(layer["summary"]))}</p>'
+            f'<div class="cp-metric-grid">{metrics_tiles}</div>'
+            f'<a class="editorial-link" href="{ev_href}"{ctx.internal_attrs()}>Read Full Case-Study Writeup {ARROW}</a>'
+            '</div>'
+            '<div class="cp-json-card">'
+            '<div class="cp-json-head"><span>VERIFIED JSON RECEIPT</span><span>PURE PYTHON STDLIB</span></div>'
+            f'<pre class="cp-json-box"><code>{esc(str(layer["json"]))}</code></pre>'
+            '</div>'
+            '</div>'
+            '</div>'
+        )
+
+    return (
+        '<div id="cyber-physical-stack-explorer" class="cp-explorer">'
+        '<div class="cp-tablist" role="tablist" aria-label="Six-layer cyber-physical stack explorer">'
+        + "".join(tabs_html)
+        + '</div>'
+        + "".join(panels_html)
+        + f'<div class="mono-disclaimer-banner">{esc(MONO_NON_AFFILIATION_NOTICE)}</div>'
+        + '</div>'
+    )
+
+
+def _render_case_table(headers: list[str], rows: list[list[tuple[str, bool]]]) -> str:
+    th_html = "".join(f'<th scope="col">{esc(h)}</th>' for h in headers)
+    tr_list: list[str] = []
+    for row in rows:
+        tds = "".join(
+            f'<td class="mono-cell">{esc(val)}</td>' if is_mono else f'<td>{esc(val)}</td>'
+            for val, is_mono in row
+        )
+        tr_list.append(f"<tr>{tds}</tr>")
+    return (
+        '<div class="table-wrap"><table class="cmp-table stack-table">'
+        f"<thead><tr>{th_html}</tr></thead>"
+        f'<tbody>{"".join(tr_list)}</tbody>'
+        "</table></div>"
+    )
+
+
+def _render_case_study(
+    badges: list[str],
+    p1: str,
+    p2: str,
+    table_html: str,
+    cmd_str: str,
+    receipt_title: str,
+    receipt_text: str,
+) -> str:
+    pills = "".join(f'<span class="module-meta-pill">{esc(b)}</span>' for b in badges)
+    return (
+        '<article class="case-study-block">'
+        f'<div class="case-study-meta-row">{pills}</div>'
+        f'<div class="case-study-prose"><p>{esc(p1)}</p><p>{esc(p2)}</p></div>'
+        f"{table_html}"
+        '<div class="cp-cmd-bar">'
+        f'<code class="cp-cmd-code">$ {esc(cmd_str)}</code>'
+        f'<button type="button" class="btn btn-secondary cp-copy-btn" data-copy-cmd="{esc(cmd_str)}">Copy Command</button>'
+        '</div>'
+        '<div class="cp-json-card">'
+        f'<div class="cp-json-head"><span>{esc(receipt_title)}</span><span>READ-ONLY STATIC RECEIPT</span></div>'
+        f'<pre class="cp-json-box"><code>{esc(receipt_text)}</code></pre>'
+        '</div>'
+        '</article>'
+    )
+
+
 def body_evidence(ctx: Ctx) -> str:
-    ics_cards = '<div class="grid-3">' + "".join([
-        card("Siemens STEP 7 & MC7 (ablation step7)",
-             "Pure-Python dBase III/IV (.DBF/.DBT) and bounded S7-300/400 MC7 bytecode analyzer recovering symbols, inter-block call graphs, peripheral I/O, NetPro TSAPs, WinCC HMI surfaces, and online/offline container drift."),
-        card("NI LabVIEW RSRC & PE (ablation labview)",
-             "Pure-Python big-endian RSRC (.vi/.ctl/.llb) and standalone Windows PE LVAR executable analyzer with bounded zlib heap decompression, BDPW lock checks, subVI dependency graphs, and RFC 1006 frame extraction."),
-        card("CERN ISOLDE Archive Verification",
-             "Verified read-only across HRS slit control (009556219900, 19 blocks, 30 symbols, 12 MC7 call edges) and ISCOOL RFQ control (065ecdf289c3, 18 VIs, TCP/102 RFC 1006 FETCH/WRITE to DB10/DB20; Ablation commit aa21afef01a0, 118/118 tests passing)."),
+    top = (
+        '<section class="page-top">'
+        f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Technical Case Studies</h1></div>'
+        '<p>Four deep-dive cyber-physical reverse-engineering case studies spanning supervisory Windows PE binaries, '
+        'Siemens S7-300 MC7 PLC bytecode, EtherType 0x8765 packet captures, ZynqMP 13-UIO AXI maps, ring-0 PCIe DMA kernel modules, '
+        'and 4-SLR Versal ACAP stacked silicon.</p>'
+        f'<div class="mono-disclaimer-banner mb-20">{esc(MONO_NON_AFFILIATION_NOTICE)}</div>'
+        f'<div class="cta-row">{btn(ctx, "ablation", "Explore Interactive 6-Layer Stack", "btn-primary")}<a class="btn btn-secondary" href="mailto:{CONTACT}">Request Custom Audit</a></div>'
+        '<div class="quick-jump" role="navigation" aria-label="Case study sections">'
+        '<span class="quick-jump-label">Jump to</span>'
+        '<a class="jump-pill" href="#sec-case-study-1">1. SCADA &amp; S7-300 MC7</a>'
+        '<a class="jump-pill" href="#sec-case-study-2">2. 0x8765 Packet-5740 Race</a>'
+        '<a class="jump-pill" href="#sec-case-study-3">3. ZynqMP UIO, Wupper &amp; LTX</a>'
+        '<a class="jump-pill" href="#sec-case-study-4">4. 4-SLR Versal &amp; MicroBlaze</a>'
+        '<a class="jump-pill" href="#sec-five-track-matrix">5-Track Matrix</a>'
+        '</div>'
+        '</section>'
+    )
+
+    cs1 = _render_case_study(
+        [
+            "CASE STUDY 01 · OT / SCADA & PLC",
+            "ARCHIVES 065ecdf289c3 & 009556219900",
+            "ABLATION LABVIEW + STEP7",
+            "118 / 118 TESTS PASS · aa21afef01a0",
+        ],
+        (
+            "Compiled National Instruments LabVIEW 8.2 Windows PE executables formed by Application Builder strip graphical BDHb block-diagram heaps "
+            "while embedding an LVAR resource archive inside the PE overlay. Using bounded zlib stream decompression (64 MiB ceiling, zero VICD native execution), "
+            "ablation labview unpacks 18 embedded VIs from ISCOOL.exe (065ecdf289c3), verifies 48-byte BDPW lock records against MD5(''), and recovers constant "
+            "ISO-on-TCP RFC 1006 TPKT/COTP Connection Request TSAP frames paired with Siemens S5 FETCH and WRITE telegrams targeting DB10 and DB20 directly from DFDS heaps."
+        ),
+        (
+            "On the PLC side, ablation step7 joins dBase III/IV relational tables (SYMLIST.DBF, SUBBLK.DBF/.DBT 0x8B memo streams, and BSTCNTOF.DBF vs BSTCNTON.DBF "
+            "online/offline block containers) in memory without disk extraction while redacting engineer creator names automatically. Across HRS slit control "
+            "(009556219900, 19 blocks, 30 symbols, 12 MC7 call edges), bounded S7-300 MC7 disassembly traces OB1 -> UC FC 1 across 70 0B area-pointer descriptors, "
+            "reconciling analog position channels PIW 272..286 and 13-bit BCD RF frequency words written to PQW 10 alongside passive TCP/102 TSAP listeners and minimal OB86/OB122 fault handlers."
+        ),
+        _render_case_table(
+            ["Artifact / Layer", "Container / Section", "Recovered Structure or Opcode", "Verified Target / I/O Mapping"],
+            [
+                [("ISCOOL.exe (LabVIEW 8.2 PE)", True), ("PE .rsrc / LVAR -> DFDS", True), ("Bounded zlib heap + BDPW MD5 check", False), ("18 VIs recovered; 0 native bytes executed", False)],
+                [("Open_RFC1006.vi -> DFDS", True), ("TCP/102 TPKT + COTP CR", True), ("03 00 00 16 ... E0 (TSAP handshake)", True), ("Passive ISO-on-TCP PLC session setup", False)],
+                [("S5_FetchWrite.vi -> DFDS", True), ("Siemens S5-on-TCP PDU", True), ("Opcode 0x03 WRITE / 0x05 FETCH", True), ("DB10 setpoint writes; DB20 readback", True)],
+                [("SUBBLK.DBF / SUBBLK.DBT", True), ("dBase IV 0x8B MC7 Memo", True), ("OB1 -> UC FC 1 (skip 70 0B ptrs)", True), ("19 blocks, 30 symbols, 12 call edges", False)],
+                [("FC 1 Peripheral I/O & Drift", True), ("S7-300 Process / Periph", True), ("L PIW 272..286 / T PQW 10", True), ("13-bit BCD RF frequency + BSTCNTON drift", False)],
+            ],
+        ),
+        "ablation labview ISCOOL.exe --json && ablation step7 hrs_slit_s7.zip --json",
+        "CASE STUDY 01 CLI VERIFICATION RECEIPT (COMMIT aa21afef01a0)",
+        (
+            '{\n'
+            '  "case_study": "01_scada_labview_to_step7_mc7",\n'
+            '  "labview_pe": {"archive_prefix": "065ecdf289c3", "vis": 18, "heaps": ["LVAR", "UCRF", "DFDS", "BDPW"], "tcp_102_pdus": ["COTP_CR", "S5_WRITE_DB10", "S5_FETCH_DB20"]},\n'
+            '  "step7_plc": {"archive_prefix": "009556219900", "blocks": 19, "symbols": 30, "mc7_edges": 12, "call_chain": "OB1 -> UC FC 1", "io": {"inputs": "PIW 272..286", "rf_bcd_output": "PQW 10"}},\n'
+            '  "privacy_redaction": {"redact_names": true, "leaked_personal_names": 0},\n'
+            '  "unit_tests": "118/118 PASS"\n'
+            '}'
+        ),
+    )
+
+    cs2 = _render_case_study(
+        [
+            "CASE STUDY 02 · LAYER-2 WIRE FORENSICS",
+            "CAPTURE d5242173f9bf · 2,001 & 212,418 FRAMES",
+            "ABLATION DAQ (ETHERTYPE 0x8765)",
+            "83 / 83 TESTS PASS · 62ebc564eca6",
+        ],
+        (
+            "Custom detector readout benches transmit raw Ethernet II frames using EtherType 0x8765 between FPGA MAC e0:dd:cc:bb:aa:00 and host NICs without TCP/IP headers. "
+            "When dissecting wireshark_funny_packet_5740.pcap (d5242173f9bf, 2,001 frames sliced from live capture indices 4000..6000), ablation daq establishes the exact "
+            "bidirectional counter invariant N_orig = hsio_seq + host_seq + 1, proving saved packet #1741 corresponds to live Frame 5740."
+        ),
+        (
+            "Every frame in the capture passes CCITT 0x1021 CRC-16 verification (seeded with 0x8765), eliminating physical bit errors. Sub-record timing isolation proves "
+            "that Frame 5740 arrives 77 us early as the sole unsolicited 0xd000 pre-ACK FPGA FIFO flush, shifting Stream 0x01 +1 event ahead of sibling streams across all "
+            "15 subsequent readout bursts. Across the companion 212,418-frame strobe_delay.txt.gz capture (44 SCTDAQ runs), streaming dissection decodes 16-bit ABCN/BCC "
+            "command bitstreams (11,434-MOSFET ABCN/BCC to 130nm ABC130+HCC) and isolates 6 physical GMII 0x6501 / 0x87ee byte-slips."
+        ),
+        _render_case_table(
+            ["Capture / Frame", "Wire Header & Sequence", "CRC-16 / Opcode State", "Forensic Root Cause & Impact"],
+            [
+                [("Slice #1..#1740 (Live 4000..5739)", True), ("EtherType 0x8765 · lockstep", True), ("CCITT 0x1021 CRC OK", True), ("N_orig = hsio_seq + host_seq + 1 holds exactly", False)],
+                [("Saved #1741 (Live Frame 5740)", True), ("e0:dd:cc:bb:aa:00 -> Host", True), ("0xd000 UNSOLICITED_PRE_ACK", True), ("77 us FPGA FIFO flush race before host ACK", False)],
+                [("Saved #1742..#2001 (15 Bursts)", True), ("Stream 0x01 vs Sibling Streams", True), ("CCITT 0x1021 CRC OK", True), ("Stream 0x01 permanently shifted +1 event ahead", False)],
+                [("strobe_delay.txt.gz (212,418 frms)", True), ("6 frames w/ 0x6501 or 0x87ee", True), ("GMII_MAC_ETHERTYPE_SLIP", True), ("1-byte physical GMII RX clock-domain byte-slip", False)],
+                [("ABCN / BCC Serialized Stream", True), ("110 L1A · 101 0111 Slow Write", True), ("Calib_StrobeDelay / Threshold", True), ("44 runs · 11,434-FET ABCN/BCC -> 130nm ABC130+HCC", False)],
+            ],
+        ),
+        "ablation daq wireshark_funny_packet_5740.pcap --json && ablation daq strobe_delay.txt.gz --max-packets 128 --json",
+        "CASE STUDY 02 CLI VERIFICATION RECEIPT (COMMIT 62ebc564eca6)",
+        (
+            '{\n'
+            '  "case_study": "02_hsio_0x8765_packet_5740_and_gmii_slips",\n'
+            '  "pcap_digest": "d5242173f9bf",\n'
+            '  "frames_analyzed": 2001,\n'
+            '  "sequence_formula": "N_orig = hsio_seq + host_seq + 1",\n'
+            '  "anomalous_frame": {"saved_packet": 1741, "live_frame": 5740, "inter_frame_us": 77, "opcode": "0xd000", "anomaly": "UNSOLICITED_PRE_ACK_DATA", "stream_01_offset": "+1 across 15 bursts"},\n'
+            '  "strobe_delay_stream": {"total_frames": 212418, "gmii_slips": 6, "slipped_ethertypes": ["0x6501", "0x87ee"]},\n'
+            '  "unit_tests": "83/83 PASS"\n'
+            '}'
+        ),
+    )
+
+    cs3 = _render_case_study(
+        [
+            "CASE STUDY 03 · ZYNQMP, AXI/UIO & RING-0 PCIE DMA",
+            "4.32 GB ROOTFS · 13/13 UIO · 1,412 BAR REGS · 35 LTX",
+            "FIT + ROOTFS + HWMAP + AXIMAP + DAQ + LTX",
+            "93/93 & 163/163 TESTS PASS",
+        ],
+        (
+            "Across the Zynq UltraScale+ XCZU4EG EMP TE0807 embedded Linux stack, ablation rootfs, fit, and hwmap stream a 4.32 GB (122,813-entry) rootfs tar archive "
+            "without unpacking to disk, isolating a 2,090,907-byte raw PL bitstream payload delta between BOOT.BIN and hot-loaded .bit.bin, flagging unsigned U-Boot FIT "
+            "configurations, and recovering /dev/i2c-13 (Si5345 clock) and /dev/i2c-5 (SFP+ transceiver) buses. Four-layer ablation aximap correlation reconciles 13/13 "
+            "Linux .dtbo generic-uio nodes (12 emp_lpgbt 10.24 Gbps GTHE4 links at 0xA0000000..0xA00B0000 + emp_itkspp2_interface at 0xA00C0000, GIC SPI 89..108) against "
+            "Vivado .bd JSON, VHDL register banks, 422 rootfs ELFs, and /root/s-EMPT executing chmod go+rw /dev/uio*."
+        ),
+        (
+            "Extending into host PCIe readout and silicon debug fabrics, ablation daq parses 37 FELIX regmap YAML schemas without PyYAML (v5.5: 1,412 BAR0/1/2 registers, "
+            "4,924 bitfields across 870 HDL files) and audits wupper / cmem_rcc Linux kernel drivers, uncovering unvalidated remap_pfn_range() physical PFN mapping in "
+            "wupper_mmap() (a ring-0 /dev/mem equivalent on world-writable 0666 device nodes) plus cross-PID DMA pool access and KASLR pointer leaks. In parallel, "
+            "ablation ltx audits 35 Track 4 Vivado/ChipScope .ltx/.cdc manifests (41 fleet-wide), recovering 8,684 internal RTL bits (40.079679 MHz LHC clock) and "
+            "40 runtime-writable AXIS_VIO_V1 injection nets mapped at Versal NoC debug hub 0x000003FFC0000000."
+        ),
+        _render_case_table(
+            ["Subsystem / Target", "Physical Aperture or Bus", "Scale / Verified Count", "Security or Architectural Finding"],
+            [
+                [("ZynqMP Rootfs & XCZU4EG PL", True), ("BOOT.BIN vs .bit.bin + FIT", True), ("4.32 GB · 122,813 entries", True), ("2,090,907-byte raw PL diff; unsigned FIT image.ub", False)],
+                [("EMP I2C Hardware Buses", True), ("/dev/i2c-13 & /dev/i2c-5", True), ("422 ARM64 ELFs scanned", True), ("Si5345 PLL clock tree + SFP+ optical monitoring", False)],
+                [("12x emp_lpgbt + itkspp2", True), ("0xA0000000..0xA00C0000", True), ("13/13 DTBO UIO & GIC 89..108", True), ("/root/s-EMPT runs chmod go+rw /dev/uio* (0666)", False)],
+                [("FELIX / Wupper Regmap v5.5", True), ("PCIe BAR0 / BAR1 / BAR2", True), ("1,412 regs · 4,924 bitfields", True), ("37 YAML schemas + 870 HDL files audited in stdlib", False)],
+                [("wupper.ko & cmem_rcc.ko", True), ("/dev/wupper & /dev/cmem_rcc", True), ("22 kernel driver findings", True), ("Unchecked remap_pfn_range() on 0666 nodes + KASLR leak", False)],
+                [("Vivado LTX & ChipScope CDC", True), ("0x000003FFC0000000 NoC Hub", True), ("35 manifests · 8,684 RTL bits", True), ("40 runtime-writable AXIS_VIO_V1 control injection nets", False)],
+            ],
+        ),
+        "ablation aximap emp_rootfs.tar --prefix home/dummyuser/emp-firmware --json && ablation daq felix-source --json && ablation ltx fpga_dir --json",
+        "CASE STUDY 03 CLI VERIFICATION RECEIPT (COMMITS ca6282b49133, d9ba018d2d44, 62ebc564eca6)",
+        (
+            '{\n'
+            '  "case_study": "03_zynqmp_uio_wupper_dma_and_ltx_debug_hubs",\n'
+            '  "zynqmp_rootfs": {"tar_gb": 4.32, "entries": 122813, "pl_diff_bytes": 2090907, "i2c": ["/dev/i2c-13 (Si5345)", "/dev/i2c-5 (SFP+)"]},\n'
+            '  "axi_uio_reconciliation": {"matched": "13/13", "unmapped": 0, "range": "0xA0000000..0xA00C0000", "gic_spi": "89..108", "elfs": 422, "uio_mode": "0666 via /root/s-EMPT"},\n'
+            '  "wupper_pcie_dma": {"bar_registers": 1412, "bitfields": 4924, "findings": 22, "critical": "DAQ-DRV-ARBITRARY-PHYS-MMAP"},\n'
+            '  "ltx_debug_probes": {"track4_manifests": 35, "rtl_bits": 8684, "writable_vio_nets": 40, "noc_debug_hub": "0x000003FFC0000000"}\n'
+            '}'
+        ),
+    )
+
+    cs4 = _render_case_study(
+        [
+            "CASE STUDY 04 · 4-SLR VERSAL ACAP SILICON",
+            "VPK180 ccbec5f2a75c & 4x GCM4 XSA (948.51 MB)",
+            "ABLATION XSA (XCVP1802 SSIT + MICROBLAZE)",
+            "189 / 189 TESTS PASS · 85de4c23b839",
+        ],
+        (
+            "Versal Premium xcvp1802 ACAP designs distribute programmable logic, NoC routers, and GTM transceivers across four Stacked Silicon Interconnect (SSIT) "
+            "Super Logic Regions (SLR0..SLR3). Streaming VPK180 project-spec.tar.gz (ccbec5f2a75c, 92.15 MB, 147 files, xcvp1802-lsvc4072) and four Vivado 2025.2 "
+            "production gcm4_*.xsa containers (948.51 MB uncompressed, xcvp1802-vsva5601) with DTD/XXE-safe XML parsers, ablation xsa reconciles 31,256 CDO v2.0 "
+            "configuration commands and 21 SsitSyncSlaves master-to-slave die synchronization barriers."
+        ),
+        (
+            "Comparing hardware handoffs reveals exact architectural scaling from single-SLR bring-up (64 KiB ipb_axi at 0x201_0000_0000 and 2 SLR0 RAMB36 blocks at "
+            "X2Y48..49) to full 4-SLR production readout (4x per-SLR ipb_axi_slr0..3 endpoints at 0x202_0000_0000..0x203_0000_0000 and 410 Core1990 240-link RAMB36 "
+            "FIFOs placed across SLR0, SLR2, and SLR3 in dual-schema .mmi maps). Because Capstone 5 lacks MicroBlaze support, ablation xsa includes a pure-stdlib "
+            "EM_MICROBLAZE decoder and recursive-descent CFG builder, recovering 99.88% of plm.elf .text (0xF0200000, 722 symbols, 366 CFG functions, 21 SSIT + 63 "
+            "hardware crypto routines) and 100.00% of psm_fw.elf .text (0xFFC00000, 187 CFG functions), alongside 6 PetaLinux boot and rootfs findings."
+        ),
+        _render_case_table(
+            ["Versal Layer / Artifact", "Target Address or Die", "VPK180 Baseline (ccbec5f2a75c)", "Production 4x GCM4 Scaling / Audit"],
+            [
+                [("Silicon & SSIT CDO v2.0", True), ("SLR0..SLR3 (xcvp1802)", True), ("31,256 CDO cmds · 21 SsitSyncSlaves", True), ("4x Vivado 2025.2 XSA (948.51 MB uncompressed)", False)],
+                [("64-Bit NoC IPbus Apertures", True), ("0x201_0000_0000 -> 0x203_...", True), ("1x 64 KiB ipb_axi @ 0x20100000000", True), ("4x ipb_axi_slr0..3 @ 0x20200000000..0x20300000000", True)],
+                [("Dual-Schema .mmi BRAM Map", True), ("RAMB36 Tile Coordinates", True), ("2 RAMB36 in SLR0 (X2Y48..X2Y49)", True), ("410 Core1990 240-link RAMB36 across SLR0/2/3", False)],
+                [("PMC PLM Firmware (plm.elf)", True), ("0xF0200000 (EM_MICROBLAZE)", True), ("99.88% .text · 722 syms · 366 CFG", True), ("21 XPlmi_Ssit* barriers + 63 XSecure_* routines", False)],
+                [("FPD PSM Firmware (psm_fw.elf)", True), ("0xFFC00000 (EM_MICROBLAZE)", True), ("100.00% .text decode · 187 CFG funcs", True), ("Complete power/domain IPI handler CFG recovery", False)],
+                [("PetaLinux project-spec Audit", True), ("BIF / inetd / U-Boot env", True), ("6 static boot & rootfs findings", True), ("Unauth BIF, root telnetd/ftpd -w, sysmon override", False)],
+            ],
+        ),
+        "ablation xsa project-spec.tar.gz --json && ablation xsa gcm4_xcvp1802.xsa --json",
+        "CASE STUDY 04 CLI VERIFICATION RECEIPT (COMMIT 85de4c23b839)",
+        (
+            '{\n'
+            '  "case_study": "04_versal_4slr_xcvp1802_ssit_and_microblaze_plm_psm",\n'
+            '  "vpk180_archive": {"digest": "ccbec5f2a75c", "size_mb": 92.15, "files": 147, "cdo_commands": 31256, "ssit_sync_slaves": 21},\n'
+            '  "noc_and_mmi_scaling": {"vpk180": "1x ipb_axi @ 0x20100000000 (2 RAMB36)", "gcm4_fleet": "4x ipb_axi_slr0..3 @ 0x20200000000..0x20300000000 (410 RAMB36)"},\n'
+            '  "microblaze_firmware": {"plm_elf": {"ram": "0xF0200000", "decode_pct": 99.88, "symbols": 722, "cfg_funcs": 366}, "psm_fw_elf": {"ram": "0xFFC00000", "decode_pct": 100.0, "cfg_funcs": 187}},\n'
+            '  "petalinux_findings": 6,\n'
+            '  "unit_tests": "189/189 PASS"\n'
+            '}'
+        ),
+    )
+
+    matrix_cards = '<div class="grid-3">' + "".join([
+        card("Track 1 · Versal 4-SLR XSA & PLM (ablation xsa)",
+             "4-SLR xcvp1802 system.xsa, 31,256 CDO v2.0 commands, 21 SsitSyncSlaves barriers, 2 -> 410 RAMB36 .mmi placement, and dual MicroBlaze plm.elf (99.88%) + psm_fw.elf (100%) CFG recovery (189/189 tests)."),
+        card("Track 2 · SCADA LabVIEW & STEP 7 (ablation step7 / labview)",
+             "LabVIEW 8.2 PE LVAR/DFDS zlib heap recovery -> TCP/102 RFC 1006 CR + S5 FETCH/WRITE (DB10/DB20) -> S7-300 OB1 -> UC FC 1 MC7 disassembly across PIW 272..286 and PQW 10 (118/118 tests)."),
+        card("Track 3 · ZynqMP 13-UIO AXI & 4.32 GB Rootfs (ablation aximap)",
+             "Zero-unpack 122,813-entry rootfs tar audit, 2,090,907-byte XCZU4EG PL diff, /dev/i2c-13 & /dev/i2c-5 recovery, and 13/13 DTBO generic-uio reconciliation across 422 ARM64 ELFs (93/93 tests)."),
+        card("Track 4 · FPGA Fleets & LTX Debug Fabric (ablation ltx)",
+             "41/41 Vivado .ltx and ChipScope .cdc manifests (8,684 Track 4 RTL bits, 40 writable VIO nets at 0x000003FFC0000000), 1,294 ITSDAQ bitstreams, and 492-file Virtex-4 PROM equivalence (163/163 tests)."),
+        card("Track 5 · 0x8765 Wire & Wupper PCIe DMA (ablation daq)",
+             "Frame 5740 77 us 0xd000 pre-ACK FIFO race (Stream 0x01 +1 skew), 212,418-frame GMII byte-slip audit, 1,412 Wupper BAR registers, and ring-0 remap_pfn_range() driver audit (83/83 tests)."),
+        card("Scope & Independence Notice",
+             MONO_NON_AFFILIATION_NOTICE),
     ]) + "</div>"
-    fpga_cards = '<div class="grid-3">' + "".join([
-        card("Xilinx LTX & ChipScope CDC (ablation ltx)",
-             "Pure-Python Vivado JSON/XML .ltx and ISE ChipScope .cdc debug-probe analyzer recovering RTL bus slices, 64-bit Versal AXI_DEBUG_HUB_V1 NoC MMIO windows, runtime-writable VIO control injection nets, reference clock domains, and sibling .bit/.pdi correlations."),
-        card("ITSDAQ & GEP Versal Fleet Audit",
-             "Verified read-only across 41/41 debug-probe manifests (0 errors, 8,684 Track 4 RTL bits, 40 writable VIO probes at 0x3FFC0000000, 40.079679 MHz LHC clock), 1,294 ITSDAQ bitstreams + 22 .mcs PROMs (3 flash bus modes), and 85 GEP Versal tarballs, 19 PDIs, and 12 streamed .wic.gz images."),
-        card("HSIO Virtex-4 Streaming Verification",
-             "Bounded streaming verification of hsio_all.tar.gz (ec27b926fbc0, 492 files: 309 .bit + 183 .mcs, 2.20 GB) across Virtex-4 XC4VFX60 (0x01EB4093) and XC4VFX100 (0x01EE4093) with 100% bit-reversed PROM equivalence (Ablation commit d9ba018d2d44, 163/163 tests passing)."),
-    ]) + "</div>"
-    axi_cards = '<div class="grid-3">' + "".join([
-        card("Xilinx AXI & DTBO UIO (ablation aximap)",
-             "Pure-Python Vivado .bd JSON/XML, .tcl address-segment, IEEE 1685 IP-XACT component.xml, VHDL/Verilog AXI-Lite register-package, and Linux .dtbo generic-uio correlator with userland ELF consumer linkage."),
-        card("EMP TE0807 13-UIO AXI Reconciliation",
-             "Verified read-only across 13/13 DTBO generic-uio apertures (0 unmapped, 13/13 GIC SPI matches: 12 emp_lpgbt channels at 0xA0000000..0xA00B0000 on 12 GTHE4 10.24 Gbps links + emp_itkspp2_interface at 0xA00C0000) and 3-way XCZU4EG FPGA Manager hot-load."),
-        card("422-ELF Rootfs & Custom ARM64 Audit",
-             "Partitioned 383 inventory ELFs (290 vendor agent + 90 device blobs + 3 /usr/local/bin) plus 39 userland ELFs across libuio.so, AMAC_Test, PeekPokeUio, and endeavourTest, flagging world-writable /dev/uio0..12 MMIO (Ablation commit ca6282b49133, 93/93 tests passing)."),
-    ]) + "</div>"
-    daq_cards = '<div class="grid-3">' + "".join([
-        card("HSIO 0x8765 & Wupper DAQ (ablation daq)",
-             "Pure-Python CERN HSIO EtherType 0x8765 PCAP and Wireshark .txt/.txt.gz dissector with CCITT 0x1021 CRC-16 and ABCN/BCC bitstream decoding, paired with a pure-stdlib FELIX regmap YAML and Linux PCIe/DMA driver ioctl/mmap auditor."),
-        card("Wire Capture & GMII FIFO Forensics",
-             "Solved wireshark_funny_packet_5740.pcap (d5242173f9bf, 2,001 frames, slice 4000..6000: saved #1741 = live Frame 5740, sole unsolicited 0xd000 pre-ACK flush shifting Stream 1 +1 across 15 bursts) and 212,418-frame strobe_delay.txt.gz (6 GMII 0x6501/0x87ee byte-slips)."),
-        card("FELIX/Wupper DMA & Strip ASIC Lineage",
-             "Audited 37 regmap schemas (v5.5: 1,412 BAR0/1/2 regs, 4,924 bitfields), 870 HDL files, and 22 wupper/cmem_rcc findings (unchecked remap_pfn_range and 0666 DMA/XVC nodes), plus 44 ABCNx* SCTDAQ runs and ABCN/BCC (11,434 MOSFETs) to 130nm ABC130+HCC (Ablation commit 62ebc564eca6, 83/83 tests passing)."),
-    ]) + "</div>"
-    xsa_cards = '<div class="grid-3">' + "".join([
-        card("Versal XSA, MMI & PLM/PSM (ablation xsa)",
-             "Pure-Python DTD/XXE-safe Xilinx .xsa/.hwh/.bda NoC/AXI mapper, dual-schema .mmi BRAM placer, little/big-endian EM_MICROBLAZE plm.elf and psm_fw.elf CFG analyzer, 4-SLR SSIT PDI/CDO/RNPI/RCDO reconciler, and PetaLinux project-spec security auditor."),
-        card("VPK180 4-SLR SSI & MicroBlaze Audit",
-             "Verified read-only across project-spec.tar.gz (ccbec5f2a75c, 92.15 MB, 147 files, xcvp1802-lsvc4072, 64 KiB ipb_axi at 0x20100000000, 2 SLR0 RAMB36 at X2Y48..49, 31,256 CDO commands with 21 SsitSyncSlaves barriers), plm.elf (722 funcs, 366 CFG funcs, 21 SSIT + 63 crypto routines), psm_fw.elf (100% decode, 187 CFG funcs), and 6 PetaLinux findings."),
-        card("GEP GCM4 Fleet & 5-Track Completion",
-             "Compared VPK180 against 4 Vivado 2025.2 gcm4_*.xsa archives (948.51 MB uncompressed, xcvp1802-vsva5601, 4x per-SLR ipb_axi_slr0..3 at 0x20200000000..0x20300000000, 410 Core1990 240-link RAMB36 FIFOs across SLR0/2/3), completing all 5 sequential tracks and 6 pure-stdlib CLI analyzers (Ablation commit 85de4c23b839, 189/189 tests passing)."),
-    ]) + "</div>"
+
     return "\n".join([
-        body_about(ctx),
-        band("Industrial Control & Archive Verification", "Static PLC and supervisory binary verification with automatic personal-name redaction.", ics_cards, "ics-verification"),
-        band("FPGA Debug-Probe & Fleet Verification", "Read-only bitstream, Versal PDI, U-Boot FIT, and debug-fabric auditing across multi-generation detector electronics.", fpga_cards, "fpga-verification"),
-        band("ZynqMP AXI UIO & Rootfs Verification", "Four-layer Vivado Block Design, IP-XACT/VHDL register map, DTBO overlay, and custom ARM64 ELF correlation.", axi_cards, "axi-uio-verification"),
-        band("HSIO Wire Protocol, Wupper PCIe DMA & Strip ASIC Verification", "Layer-2 0x8765 Ethernet capture forensics, ring-0 PCIe DMA kernel-driver auditing, and front-end silicon evolution.", daq_cards, "hsio-wupper-verification"),
-        band("Versal 4-SLR XSA, MicroBlaze PLM/PSM & 5-Track Campaign Verification", "Multi-SLR hardware-handoff reconciliation, MicroBlaze platform-management CFG recovery, and full five-track campaign sign-off.", xsa_cards, "versal-xsa-verification"),
+        top,
+        band("Case Study 1: Supervisory LabVIEW 8.2 PE Heaps to Siemens S7-300 MC7 Bytecode", "End-to-end control-plane reconstruction from stripped Windows PE runtime heaps to PLC peripheral I/O.", cs1, "case-study-1"),
+        band("Case Study 2: EtherType 0x8765 Frame-5740 FIFO Race & 212,418-Frame GMII Forensics", "Mathematical sequence invariant derivation and microsecond FPGA FIFO flush isolation on raw layer-2 detector Ethernet.", cs2, "case-study-2"),
+        band("Case Study 3: ZynqMP 4.32 GB Rootfs, 13/13 UIO AXI Map & Ring-0 Wupper/LTX Audit", "Zero-unpack embedded Linux streaming, 4-layer FPGA-to-ELF MMIO correlation, PCIe BAR/mmap auditing, and silicon VIO injection.", cs3, "case-study-3"),
+        band("Case Study 4: 4-SLR Versal xcvp1802 SSIT Silicon & Dual MicroBlaze PLM/PSM CFG Recovery", "Multi-die CDO barrier synchronization, 64-bit NoC IPbus & BRAM scaling, and pure-Python MicroBlaze firmware control-flow recovery.", cs4, "case-study-4"),
+        band("Five-Track Campaign Verification Summary", "646/646 cumulative pure-stdlib unit tests passing across all six deterministic CLI analyzers.", matrix_cards, "five-track-matrix"),
     ])
 
 
@@ -956,18 +1520,26 @@ def compact_js_for_embed(js: str) -> str:
     return safe_inline_script("\n".join(out_lines))
 
 
+def sanitize_embed_data_uris(html_doc: str) -> str:
+    def _fix(match: re.Match[str]) -> str:
+        return re.sub(r"1//(?=[A-Za-z0-9_-]{20,})", "1/\n/", match.group(0))
+
+    return re.sub(r"data:image/webp;base64,[A-Za-z0-9+/=]+", _fix, html_doc)
+
+
 def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, app_js: str, with_nav: bool) -> str:
     ctx = Ctx("embed", 0)
     nav = header(ctx, active_nav) + "\n" if with_nav else ""
     foot = footer(ctx)
     canon = f"{LIVE_BASE}/" if slug == "home" else f"{LIVE_BASE}/{slug}"
+    body_html = sanitize_embed_data_uris(BODIES[slug](ctx))
     return (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n'
         + head_common(title, desc, EMBED_CSP)
-        + f'  <link rel="canonical" href="{canon}">\n'
+        + f'  <meta name="nuclide-canonical" content="{canon}">\n'
         + f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
         + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v48">\n'
-        + BODIES[slug](ctx)
+        + body_html
         + f"\n  </main>\n{foot}\n  <script>{safe_inline_script(app_js)}</script>\n</body>\n</html>\n"
     )
 

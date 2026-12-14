@@ -549,11 +549,86 @@
     }
   }
 
+  /* 5. Interactive 6-Layer Cyber-Physical Stack Explorer & CLI Copy Buttons */
+  function initCyberPhysicalExplorer() {
+    var root = document.getElementById("cyber-physical-stack-explorer");
+    if (root) {
+      var tabs = root.querySelectorAll("[data-cp-tab]");
+      var panels = root.querySelectorAll("[data-cp-panel]");
+
+      function activateTab(key, focusTab) {
+        for (var i = 0; i < tabs.length; i += 1) {
+          var tKey = tabs[i].getAttribute("data-cp-tab") || "";
+          var isSel = tKey === key;
+          tabs[i].classList.toggle("is-active", isSel);
+          tabs[i].setAttribute("aria-selected", isSel ? "true" : "false");
+          tabs[i].setAttribute("tabindex", isSel ? "0" : "-1");
+          if (isSel && focusTab) {
+            tabs[i].focus();
+          }
+        }
+        for (var j = 0; j < panels.length; j += 1) {
+          var pKey = panels[j].getAttribute("data-cp-panel") || "";
+          var isMatch = pKey === key;
+          panels[j].classList.toggle("is-hidden", !isMatch);
+          if (isMatch) {
+            panels[j].removeAttribute("hidden");
+          } else {
+            panels[j].setAttribute("hidden", "");
+          }
+        }
+      }
+
+      for (var k = 0; k < tabs.length; k += 1) {
+        (function (tab, idx) {
+          tab.addEventListener("click", function () {
+            activateTab(tab.getAttribute("data-cp-tab") || "ics", false);
+          });
+          tab.addEventListener("keydown", function (ev) {
+            var nextIdx = -1;
+            if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+              nextIdx = (idx + 1) % tabs.length;
+            } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+              nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            } else if (ev.key === "Home") {
+              nextIdx = 0;
+            } else if (ev.key === "End") {
+              nextIdx = tabs.length - 1;
+            }
+            if (nextIdx !== -1) {
+              ev.preventDefault();
+              var nextKey = tabs[nextIdx].getAttribute("data-cp-tab") || "ics";
+              activateTab(nextKey, true);
+            }
+          });
+        })(tabs[k], k);
+      }
+    }
+
+    var copyBtns = document.querySelectorAll("[data-copy-cmd]");
+    for (var c = 0; c < copyBtns.length; c += 1) {
+      (function (btn) {
+        var defaultLabel = (btn.textContent || "Copy Command").trim();
+        btn.addEventListener("click", function () {
+          var cmd = btn.getAttribute("data-copy-cmd") || "";
+          if (!cmd) return;
+          copyToClipboard(cmd, function (ok) {
+            btn.textContent = ok ? "Copied Command" : "Copy Failed";
+            window.setTimeout(function () {
+              btn.textContent = defaultLabel;
+            }, 1800);
+          });
+        });
+      })(copyBtns[c]);
+    }
+  }
+
   function bootAll() {
     initStoreCheckout();
     initLabHandoffDemo();
     initGalleryFilter();
     initShotLightbox();
+    initCyberPhysicalExplorer();
   }
 
   if (document.readyState === "loading") {

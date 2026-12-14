@@ -8,9 +8,9 @@ Static website builder and Google Sites embed compiler for **[www.nuclide-resear
 | :--- | :--- | :--- |
 | **Home** | `/` | Overview of Nuclide Workbench, 11 product views, and Cisco PSIRT track record. |
 | **Features** | `/projects` | Filterable 16-card overview of Workbench, CLI, ABLATION, and Zoe Desktop and Mobile with click-to-zoom lightbox. |
-| **Pricing** | `/ablation` (aliases `/store`, `/pricing`, `/download`) | Individual Pro (`$299`), Team / Lab (`$1,995/yr`), Enterprise (`$6,000/yr`), 6 product previews, On-Site Setup Sprint (`$5,000 - $15,000`), and live Stripe Checkout. |
+| **Pricing** | `/ablation` (aliases `/store`, `/pricing`, `/download`) | Individual Pro (`$299`), Team / Lab (`$1,995/yr`), Enterprise (`$6,000/yr`), Interactive 6-Layer Cyber-Physical Stack Explorer, 6 product previews, On-Site Setup Sprint (`$5,000 - $15,000`), and live Stripe Checkout. |
 | **Zoe for Labs** | `/zoe` (alias `/research`) | Private local AI for research labs, Lab Vault and 3D Brain Observatory previews, plus interactive browser redaction demo. |
-| **About** | `/about` (aliases `/capabilities`, `/evidence`) | Company background, Cisco PSIRT track record, and direct sales contact (`ablation@nuclide-research.com`). |
+| **About** | `/about` (aliases `/capabilities`, `/evidence`) | Company background, Cisco PSIRT track record, 4 flagship cyber-physical reverse-engineering case-study writeups on `/evidence`, and direct sales contact (`ablation@nuclide-research.com`). |
 
 ## Commands
 
