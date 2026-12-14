@@ -423,6 +423,12 @@ def body_home(ctx: Ctx) -> str:
     return "\n".join([
         top,
         band("Inside Nuclide Workbench", "One desktop app and CLI.", shots_grid, "home-shots"),
+        band(
+            "Cyber-Physical Reverse Engineering & Case Studies",
+            "Pure-stdlib static verification from SCADA Windows PE heaps and S7-300 MC7 PLC bytecode down to ZynqMP AXI overlays, PCIe DMA drivers, and 4-SLR Versal stacked silicon.",
+            render_case_study_overview_cards(ctx, show_explorer_cta=True),
+            "home-case-studies",
+        ),
         band("Command Line & Included Zoe Apps", "CLI, 3D Brain Observatory, desktop, and mobile apps included with your license.", extra_grid, "home-zoe-apps"),
         band("Cisco PSIRT Disclosures", "Six vulnerabilities reported and coordinated; adopted internally by Cisco PSIRT.", proofs, "home-trust"),
     ])
@@ -530,6 +536,18 @@ def body_screenshots(ctx: Ctx) -> str:
     return "\n".join([
         top,
         band("Nuclide Workbench, CLI & Zoe Apps", "", filter_bar + grid, "gallery-workbench"),
+        band(
+            "Interactive 6-Layer Cyber-Physical Stack Explorer",
+            "Static pure-stdlib analysis from supervisory Windows PE heaps and S7-300 MC7 bytecode down to 4-SLR Versal ACAP stacked silicon. Select any layer to inspect the architecture, CLI command, and verified JSON receipt.",
+            render_cyber_physical_explorer(ctx),
+            "features-cyber-physical",
+        ),
+        band(
+            "Flagship Technical Case Studies",
+            "Four end-to-end hardware, OT/SCADA, packet-capture, and multi-die FPGA investigations executed with zero vendor EDA or PLC SDKs.",
+            render_case_study_overview_cards(ctx, show_explorer_cta=False),
+            "features-case-studies",
+        ),
         band("Research & 3D Brain Suite", "", more_card, "gallery-more"),
     ])
 
@@ -1152,6 +1170,60 @@ def render_cyber_physical_explorer(ctx: Ctx) -> str:
         + "".join(panels_html)
         + f'<div class="mono-disclaimer-banner">{esc(MONO_NON_AFFILIATION_NOTICE)}</div>'
         + '</div>'
+    )
+
+
+def render_case_study_overview_cards(ctx: Ctx, show_explorer_cta: bool = False) -> str:
+    items = [
+        (
+            "OT / SCADA & PLC · ABLATION LABVIEW + STEP7",
+            "1. Unpacking LabVIEW PE Heaps & Matching TCP/102 to S7-300 MC7",
+            "Extracts 18 embedded VIs from compiled ISCOOL.exe LVAR overlays, recovers ISO-on-TCP RFC 1006 TSAP and Siemens S5 FETCH/WRITE DB10/DB20 frames, and verifies OB1 -> UC FC 1 PIW 272..286 and PQW 10 BCD I/O across dBase IV MC7 blocks.",
+            "sec-case-study-1",
+        ),
+        (
+            "WIRE FORENSICS · ABLATION DAQ (ETHERTYPE 0x8765)",
+            "2. Solving Packet-5740: A 77-Microsecond FPGA FIFO Flush Race",
+            "Proves the dual-sequence invariant N_orig = hsio_seq + host_seq + 1 across 2,001 raw Ethernet frames to isolate an unsolicited 0xd000 pre-ACK flush shifting Stream 0x01 +1 event ahead, plus 6 GMII byte-slips across 212,418 frames.",
+            "sec-case-study-2",
+        ),
+        (
+            "EMBEDDED & PCIE DMA · AXIMAP + ROOTFS + LTX",
+            "3. 4-Layer ZynqMP 13-UIO AXI Reconciliation & Wupper BAR Audit",
+            "Streams a 4.32 GB rootfs tar without disk unpack, matches 13/13 DTBO generic-uio apertures (0xA0000000..0xA00C0000) to Vivado .bd and 422 ELFs, flags unchecked wupper_mmap remap_pfn_range on 0666 nodes, and maps 40 writable AXIS_VIO_V1 nets.",
+            "sec-case-study-3",
+        ),
+        (
+            "4-SLR STACKED SILICON · ABLATION XSA + MICROBLAZE",
+            "4. 4-SLR Versal xcvp1802 Boot CDOs, MMI Tiles & Dual MicroBlaze PLM/PSM",
+            "Audits 31,256 CDO v2.0 commands with 21 SsitSyncSlaves barriers, 4-SLR IPbus NoC scaling (0x201_0000_0000 to ipb_axi_slr0..3), 2-to-410 RAMB36 MMI tile maps, and MicroBlaze plm.elf (99.88% .text) + psm_fw.elf (100.00% .text) CFGs.",
+            "sec-case-study-4",
+        ),
+    ]
+    cards = []
+    for kicker, title, desc, anchor in items:
+        href = f'{ctx.page("evidence")}#{anchor}'
+        cards.append(
+            '<div class="card">'
+            f'<div class="proof-kicker"><span>{esc(kicker)}</span></div>'
+            f'<h3>{esc(title)}</h3>'
+            f'<p>{esc(desc)}</p>'
+            f'<a class="editorial-link" href="{href}"{ctx.internal_attrs()}>Read Full Case Study {ARROW}</a>'
+            '</div>'
+        )
+    ctas = (
+        f'{btn(ctx, "projects", "Interactive 6-Layer Explorer", "btn-primary")}'
+        f'{btn(ctx, "evidence", "Read All 4 Case Studies", "btn-secondary")}'
+        if show_explorer_cta
+        else f'{btn(ctx, "evidence", "Read All 4 Technical Case Studies", "btn-primary")}'
+             f'{btn(ctx, "ablation", "View Pricing & Checkout", "btn-secondary")}'
+    )
+    return (
+        '<div class="grid-2">'
+        + "".join(cards)
+        + '</div>'
+        + f'<div class="mono-disclaimer-banner mt-20">{esc(MONO_NON_AFFILIATION_NOTICE)}</div>'
+        + f'<div class="cta-row mt-20">{ctas}</div>'
     )
 
 
