@@ -1,19 +1,18 @@
-/* ABL∀TION by Nuclide Research - v37 Obsidian Press & Optical Precision Design System
- * Synthesized from 100 cover-to-cover Web Design/Typography/CSS/UX books (Batch 4)
- * + 92 Frontend/SVG/D3 books (Batch 2) + 11 Open-Access Design/WCAG 2.2 Canons.
- * Canvas: #070709 | Surface: #0C0D12 | Elevated: #13151E | Accent: #53A4C2 | Bone: #E9E3D3
- * Zero light mode, zero toggles, zero external CDNs, zero inline styles, zero nested scrollbars.
+/* ABL∀TION by Nuclide Research - v38 Restrained Modernist Dark Design System
+ * Single grotesque sans voice + tabular monospace for code/data only.
+ * Zero mixed serif italics, zero fake terminal chrome, zero grid wallpaper, zero CDNs.
+ * Canvas: #070709 | Surface: #0E0F14 | Elevated: #14161E | Accent: #53A4C2 | Bone: #E9E3D3
  */
 
 :root {
   --bg-canvas: #070709;
   --bg-deep: #0A0B0F;
-  --bg-surface: #0D0E14;
-  --bg-elevated: #141620;
+  --bg-surface: #0D0E13;
+  --bg-elevated: #14151D;
   --ink-primary: #F5F5F7;
   --ink-bone: #E9E3D3;
-  --ink-secondary: #A9ABB8;
-  --ink-muted: #8E909E;
+  --ink-secondary: #A6A8B4;
+  --ink-muted: #8C8E9B;
   --caustic-deep: #2E6E86;
   --caustic-mid: #53A4C2;
   --caustic-light: #87BCCA;
@@ -21,15 +20,14 @@
   --signal-amber: #E5B96F;
   --signal-crit: #F28B82;
   --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.22);
-  --caustic-border: rgba(83, 164, 194, 0.36);
-  --specular-top: inset 0 1px 0 rgba(233, 227, 211, 0.12);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
+  --caustic-border: rgba(83, 164, 194, 0.3);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -201,37 +199,10 @@ select {
   padding: 0 32px;
 }
 
-/* v37 Editorial Hero System with Architectural Drafting Field */
+/* v38 Clean Restrained Hero (Zero Grid Wallpaper, Zero Glow Clutter) */
 .hero {
-  padding: 58px 0 42px;
+  padding: 64px 0 44px;
   position: relative;
-  isolation: isolate;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: -12px -48px 0 -48px;
-  background-image:
-    linear-gradient(to right, rgba(135, 188, 202, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(135, 188, 202, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 76% 88% at 62% 38%, #000 18%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 76% 88% at 62% 38%, #000 18%, transparent 78%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  top: -36px;
-  right: -20px;
-  width: 620px;
-  height: 400px;
-  background: radial-gradient(ellipse at center, rgba(83, 164, 194, 0.135) 0%, rgba(46, 110, 134, 0.045) 45%, transparent 72%);
-  pointer-events: none;
-  z-index: -1;
 }
 
 .hero-embed {
@@ -239,56 +210,35 @@ select {
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 0 10px 0;
-  border-radius: 0;
+  display: block;
+  padding: 0;
+  margin: 0 0 18px;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(83, 164, 194, 0.34);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--caustic-light);
-  margin-bottom: 22px;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: var(--caustic-mid);
-  box-shadow: 0 0 10px rgba(83, 164, 194, 0.85);
-  transform: rotate(45deg);
-  flex: none;
 }
 
 h1 {
   margin: 0 0 20px;
-  font-size: clamp(2.55rem, 4.7vw, 4.15rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: clamp(2.45rem, 4.4vw, 3.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.036em;
+  font-weight: 500;
   color: #F5F5F7;
   max-width: 17ch;
   text-wrap: balance;
 }
 
-.serif-em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--ink-bone);
-}
-
 .hero-sub {
   margin: 0 0 32px;
-  font-size: clamp(1.04rem, 1.35vw, 1.18rem);
-  line-height: 1.64;
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+  line-height: 1.62;
   color: var(--ink-secondary);
   max-width: 54ch;
   text-wrap: pretty;
@@ -326,15 +276,13 @@ h1 {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #F4EFE3 0%, #E6DFCE 100%);
+  background: #F5F5F7;
   color: #070709;
   font-weight: 600;
-  box-shadow: 0 8px 24px rgba(233, 227, 211, 0.14);
 }
 
 .btn-primary:hover {
   background: #FFFFFF;
-  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.2);
 }
 
 .btn-secondary {
@@ -2453,77 +2401,27 @@ h2 {
   line-height: 1.35;
 }
 
-/* 1. Home: Open Optical Caustic Observatory Specimen (Zero Heavy Box) */
+/* 1. Home: Pure Unframed Astroidal Caustic Emblem (Zero Brackets, Zero Crosshairs) */
 .caustic-observatory {
-  position: relative;
-  padding: 28px 24px 24px;
-  min-height: 360px;
+  padding: 20px;
+  min-height: 320px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  background:
-    radial-gradient(circle at 50% 48%, rgba(83, 164, 194, 0.16) 0%, rgba(46, 110, 134, 0.05) 42%, transparent 70%);
-  border: 1px solid rgba(135, 188, 202, 0.22);
-  border-radius: 4px;
-}
-
-.caustic-observatory::before,
-.caustic-observatory::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-}
-
-.caustic-observatory::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--caustic-light);
-  border-left: 2px solid var(--caustic-light);
-}
-
-.caustic-observatory::after {
-  right: -1px;
-  bottom: -1px;
-  border-right: 2px solid var(--ink-bone);
-  border-bottom: 2px solid var(--ink-bone);
-}
-
-.obs-meta-row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--caustic-light);
-}
-
-.obs-meta-bottom {
-  color: var(--ink-muted);
-  padding-top: 12px;
-  border-top: 1px solid var(--hairline);
+  justify-content: center;
 }
 
 .obs-svg-stage {
   width: 100%;
-  max-width: 280px;
+  max-width: 300px;
   height: auto;
-  margin: 10px 0;
-  filter: drop-shadow(0 0 36px rgba(83, 164, 194, 0.28));
 }
 
-/* 2. Store: Live-Style Terminal Specimen Window */
+/* 2. Store: Plain Unadorned Output Trace Panel (Zero Fake Traffic-Light Dots) */
 .terminal-specimen {
-  border-radius: 12px;
-  background: linear-gradient(180deg, #0D1017 0%, #08090D 100%);
-  border: 1px solid rgba(135, 188, 202, 0.28);
-  box-shadow: var(--specular-top), 0 28px 68px rgba(0, 0, 0, 0.62);
+  border-radius: 10px;
+  background: #0B0C11;
+  border: 1px solid var(--hairline-strong);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -2535,30 +2433,13 @@ h2 {
   justify-content: space-between;
   gap: 12px;
   padding: 11px 16px;
-  background: rgba(255, 255, 255, 0.03);
+  background: #101219;
   border-bottom: 1px solid var(--hairline);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-secondary);
-}
-
-.terminal-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.terminal-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.terminal-dot-live {
-  background: var(--signal-mint);
 }
 
 .terminal-body {
@@ -2572,7 +2453,7 @@ h2 {
   word-break: break-word;
 }
 
-.t-cmd { color: var(--ink-bone); font-weight: 600; }
+.t-cmd { color: #F5F5F7; font-weight: 600; }
 .t-tag { color: var(--caustic-light); font-weight: 600; }
 .t-ok { color: var(--signal-mint); font-weight: 600; }
 .t-warn { color: var(--signal-amber); font-weight: 600; }
@@ -2586,21 +2467,19 @@ h2 {
   gap: 10px;
   padding: 12px 16px;
   border-top: 1px solid var(--hairline);
-  background: rgba(7, 7, 9, 0.72);
+  background: #090A0E;
 }
 
 .terminal-foot-note {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-muted);
 }
 
-/* 3. Research, Zoe, Evidence & About: Inline SVG Quantitative / Schematic Plates */
+/* 3. Research, Zoe & Evidence: Clean Data-Ink SVG Plates */
 .viz-plate {
-  border-radius: 12px;
-  background: linear-gradient(180deg, #0E1017 0%, #090A0F 100%);
-  border: 1px solid rgba(135, 188, 202, 0.26);
-  box-shadow: var(--specular-top), 0 24px 60px rgba(0, 0, 0, 0.54);
+  border-radius: 10px;
+  background: #0B0C11;
+  border: 1px solid var(--hairline-strong);
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
@@ -2614,11 +2493,9 @@ h2 {
   gap: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--caustic-light);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
 }
 
 .viz-plate-svg {
@@ -2639,18 +2516,15 @@ h2 {
   color: var(--ink-secondary);
 }
 
-/* About: Masthead Optical Specimen Plate */
+/* About: Clean Horizontal Masthead Showcase */
 .identity-specimen-plate {
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at 24% 40%, rgba(83, 164, 194, 0.14), transparent 58%),
-    linear-gradient(180deg, #0F1117 0%, #090A0E 100%);
-  border: 1px solid rgba(135, 188, 202, 0.26);
-  box-shadow: var(--specular-top), 0 24px 60px rgba(0, 0, 0, 0.56);
+  border-radius: 10px;
+  background: #0B0C11;
+  border: 1px solid var(--hairline-strong);
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .identity-masthead-svg {
@@ -2663,10 +2537,10 @@ h2 {
 .identity-spectrum-bar {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  height: 8px;
+  height: 6px;
   border-radius: 999px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .spec-seg-1 { background: #070709; }
@@ -2684,7 +2558,7 @@ h2 {
 .identity-note-cell {
   padding: 10px 12px;
   border-radius: 8px;
-  background: rgba(7, 7, 9, 0.72);
+  background: #070709;
   border: 1px solid var(--hairline);
 }
 
@@ -2692,7 +2566,7 @@ h2 {
   display: block;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-bone);
+  color: var(--ink-primary);
 }
 
 .identity-note-cell span {
@@ -2700,7 +2574,7 @@ h2 {
   color: var(--ink-muted);
 }
 
-/* Swiss Editorial 3-Column Triptych (Replaces Flat Uniform Boxes on Home) */
+/* Clean 3-Column Swiss Hairline Index */
 .editorial-triptych {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2709,7 +2583,7 @@ h2 {
 }
 
 .triptych-col {
-  padding: 32px 28px 30px;
+  padding: 30px 28px 28px;
   border-right: 1px solid var(--hairline);
   display: flex;
   flex-direction: column;
@@ -2726,22 +2600,22 @@ h2 {
 }
 
 .triptych-col:hover {
-  background: rgba(83, 164, 194, 0.035);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .triptych-num {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 2.1rem;
-  line-height: 1;
-  color: var(--caustic-mid);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--caustic-light);
   margin-bottom: 14px;
 }
 
 .triptych-col h3 {
   margin: 0 0 10px;
   font-size: 19px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
 }
@@ -2749,7 +2623,7 @@ h2 {
 .triptych-col p {
   margin: 0 0 22px;
   font-size: 14.5px;
-  line-height: 1.62;
+  line-height: 1.6;
   color: var(--ink-secondary);
 }
 
@@ -2759,13 +2633,10 @@ h2 {
   align-items: center;
   gap: 8px;
   min-height: 40px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-bone);
-  border-bottom: 1px solid rgba(233, 227, 211, 0.34);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
   align-self: flex-start;
   transition: color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), gap 0.16s var(--ease-out);
 }
@@ -2773,10 +2644,10 @@ h2 {
 .editorial-link:hover {
   color: var(--caustic-light);
   border-color: var(--caustic-light);
-  gap: 12px;
+  gap: 11px;
 }
 
-/* Asymmetric Spotlight Bento Grid (Home Systems & Research Essential Reads) */
+/* Asymmetric Spotlight Bento Grid (Restrained Flat Surface) */
 .bento-asymmetric {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
@@ -2791,24 +2662,20 @@ h2 {
 }
 
 .bento-hero-card {
-  background:
-    radial-gradient(circle at 88% 12%, rgba(83, 164, 194, 0.16), transparent 52%),
-    linear-gradient(180deg, #131620 0%, #0C0D13 100%);
-  border: 1px solid rgba(135, 188, 202, 0.34);
-  border-top: 2px solid var(--caustic-mid);
+  background: #0E0F15;
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-md);
   padding: 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
-  box-shadow: var(--specular-top), 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 
 .bento-hero-card h3 {
   margin: 0;
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  font-weight: 600;
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+  font-weight: 500;
   letter-spacing: -0.025em;
   color: var(--ink-primary);
 }
