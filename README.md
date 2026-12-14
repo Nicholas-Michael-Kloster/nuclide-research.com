@@ -3,10 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-v36-53A4C2?style=flat-square&labelColor=0E1012" alt="Release v36">
-  <img src="https://img.shields.io/badge/routes-11%20static%20%2B%2022%20embeds-E9E3D3?style=flat-square&labelColor=0E1012" alt="11 static routes and 22 Google Sites embeds">
-  <img src="https://img.shields.io/badge/integrity-SHA--384%20Merkle-53A4C2?style=flat-square&labelColor=0E1012" alt="SHA-384 Merkle integrity">
-  <img src="https://img.shields.io/badge/external%20CDNs-0-2E6E86?style=flat-square&labelColor=0E1012" alt="Zero external CDNs">
+  <img src="https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey" alt="Profile views">
 </p>
 
 # nuclide-research.com
