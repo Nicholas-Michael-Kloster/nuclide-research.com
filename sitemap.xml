@@ -7,19 +7,7 @@
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/store/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
-  </url>
-  <url>
     <loc>https://nuclide-research.com/ablation/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/research/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
@@ -31,15 +19,15 @@
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/evidence/</loc>
+    <loc>https://nuclide-research.com/download/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>1.00</priority>
   </url>
   <url>
     <loc>https://nuclide-research.com/about/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.85</priority>
   </url>
 </urlset>
