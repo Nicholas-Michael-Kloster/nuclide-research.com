@@ -241,6 +241,33 @@
   var ALL_IDS = ["ablation", "cerotto", "cryptogate", "kevlar", "frontier-os", "fieldglass"];
   var SEC_IDS = ["ablation", "cerotto", "cryptogate", "kevlar"];
   var decodedCorpusCache = null;
+  var lastModalTrigger = null;
+
+  function openAccessibleModal(modalEl, focusTargetEl) {
+    if (!modalEl) return;
+    if (document.activeElement && document.activeElement !== document.body) {
+      lastModalTrigger = document.activeElement;
+    }
+    modalEl.classList.add("is-open");
+    document.body.classList.add("modal-open");
+    var target = focusTargetEl || modalEl.querySelector("button, input, [href], [tabindex]:not([tabindex='-1'])");
+    if (target && typeof target.focus === "function") {
+      window.setTimeout(function () { target.focus(); }, 20);
+    }
+  }
+
+  function closeAccessibleModal(modalEl) {
+    if (!modalEl || !modalEl.classList.contains("is-open")) return;
+    modalEl.classList.remove("is-open");
+    var anyOpen = document.querySelector(".nuclide-modal.is-open");
+    if (!anyOpen) {
+      document.body.classList.remove("modal-open");
+      if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+        lastModalTrigger.focus();
+      }
+      lastModalTrigger = null;
+    }
+  }
 
   function copyToClipboard(text, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -371,7 +398,7 @@
         addBtn.classList.remove("is-hidden");
         addBtn.textContent = "Select " + CATALOG[opts.productId].shortName + " ($" + CATALOG[opts.productId].price + ")";
         addBtn.onclick = function () {
-          modal.classList.remove("is-open");
+          closeAccessibleModal(modal);
           var targetBtn = document.querySelector('[data-select-product="' + opts.productId + '"]');
           if (targetBtn) targetBtn.click();
         };
@@ -390,16 +417,16 @@
       };
     }
 
-    modal.classList.add("is-open");
+    openAccessibleModal(modal, document.getElementById("inspector-close-btn"));
   }
 
   function initInspectorTriggers() {
     var modal = document.getElementById("nuclide-inspector-modal");
     var closeBtn = document.getElementById("inspector-close-btn");
     if (closeBtn && modal) {
-      closeBtn.addEventListener("click", function () { modal.classList.remove("is-open"); });
+      closeBtn.addEventListener("click", function () { closeAccessibleModal(modal); });
       modal.addEventListener("click", function (ev) {
-        if (ev.target === modal) modal.classList.remove("is-open");
+        if (ev.target === modal) closeAccessibleModal(modal);
       });
     }
 
@@ -607,6 +634,14 @@
         rBody.appendChild(card);
       }
       rBody.scrollTop = 0;
+      var progFill = document.getElementById("reader-progress-fill");
+      if (progFill) {
+        if (singlePageMode && curPages.length > 0) {
+          progFill.style.width = Math.round(((pageIdx + 1) / curPages.length) * 100) + "%";
+        } else {
+          progFill.style.width = curPages.length <= 1 ? "100%" : "0%";
+        }
+      }
     }
 
     function openPaperByNumber(numStr, titleFallback, dateFallback, noteFallback) {
@@ -646,8 +681,18 @@
         if (rTitle) rTitle.textContent = curPaper.title;
         if (rMeta) rMeta.textContent = "Author: Nicholas Michael Kloster · PDF SHA-256: " + sha;
         renderReaderPages();
-        readerModal.classList.add("is-open");
+        openAccessibleModal(readerModal, rCloseBtn);
       });
+    }
+
+    if (rBody) {
+      rBody.addEventListener("scroll", function () {
+        var progFill = document.getElementById("reader-progress-fill");
+        if (!progFill || singlePageMode) return;
+        var maxScroll = rBody.scrollHeight - rBody.clientHeight;
+        var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (rBody.scrollTop / maxScroll) * 100)) : 100;
+        progFill.style.width = pct.toFixed(1) + "%";
+      }, { passive: true });
     }
 
     var openBtns = document.querySelectorAll("[data-open-paper]");
@@ -741,17 +786,61 @@
       });
     }
     if (rCloseBtn) {
-      rCloseBtn.addEventListener("click", function () { readerModal.classList.remove("is-open"); });
+      rCloseBtn.addEventListener("click", function () { closeAccessibleModal(readerModal); });
       readerModal.addEventListener("click", function (ev) {
-        if (ev.target === readerModal) readerModal.classList.remove("is-open");
+        if (ev.target === readerModal) closeAccessibleModal(readerModal);
       });
     }
 
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        readerModal.classList.remove("is-open");
+      var openModal = document.querySelector(".nuclide-modal.is-open");
+      if (ev.key === "Escape" && openModal) {
+        closeAccessibleModal(readerModal);
         var insp = document.getElementById("nuclide-inspector-modal");
-        if (insp) insp.classList.remove("is-open");
+        if (insp) closeAccessibleModal(insp);
+        return;
+      }
+      if (openModal && ev.key === "Tab") {
+        var focusables = Array.prototype.slice.call(
+          openModal.querySelectorAll('button:not(.is-hidden):not([disabled]), input:not(.is-hidden):not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) { return el.offsetParent !== null; });
+        if (focusables.length > 0) {
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (ev.shiftKey && document.activeElement === first) {
+            ev.preventDefault();
+            last.focus();
+          } else if (!ev.shiftKey && document.activeElement === last) {
+            ev.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
+      if (readerModal.classList.contains("is-open") && singlePageMode) {
+        var tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (tag !== "INPUT" && tag !== "TEXTAREA") {
+          if (ev.key === "ArrowLeft" && pageIdx > 0) {
+            ev.preventDefault();
+            pageIdx -= 1;
+            renderReaderPages();
+          } else if (ev.key === "ArrowRight" && pageIdx + 1 < curPages.length) {
+            ev.preventDefault();
+            pageIdx += 1;
+            renderReaderPages();
+          }
+        }
+        return;
+      }
+      if (!openModal && ev.key === "/" && searchInp) {
+        var activeTag = (document.activeElement && document.activeElement.tagName) || "";
+        if (activeTag !== "INPUT" && activeTag !== "TEXTAREA" && activeTag !== "SELECT") {
+          ev.preventDefault();
+          searchInp.focus();
+          if (searchInp.scrollIntoView) {
+            searchInp.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
       }
     });
   }
@@ -1482,6 +1571,73 @@
     }
   }
 
+  /* 6. Reading Progress Bar, Scroll-Spy Wayfinding & Back-to-Top */
+  function initWayfindingAndProgress() {
+    var progressBar = document.getElementById("nuclide-read-progress");
+    var topBtn = document.getElementById("nuclide-back-to-top");
+    var rafPending = false;
+
+    function updateScrollChrome() {
+      rafPending = false;
+      var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progressBar) {
+        var pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      if (topBtn) {
+        if (scrollTop > 680) topBtn.classList.add("is-visible");
+        else topBtn.classList.remove("is-visible");
+      }
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(updateScrollChrome);
+      }
+    }, { passive: true });
+    updateScrollChrome();
+
+    if (topBtn) {
+      topBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    var jumpLinks = document.querySelectorAll('.quick-jump a[href^="#"]');
+    if (jumpLinks.length && typeof window.IntersectionObserver === "function") {
+      var sectionMap = {};
+      var targets = [];
+      for (var i = 0; i < jumpLinks.length; i += 1) {
+        var href = jumpLinks[i].getAttribute("href") || "";
+        var target = href.length > 1 ? document.getElementById(href.slice(1)) : null;
+        if (target) {
+          sectionMap[target.id] = jumpLinks[i];
+          targets.push(target);
+        }
+      }
+      if (targets.length) {
+        var observer = new window.IntersectionObserver(function (entries) {
+          for (var j = 0; j < entries.length; j += 1) {
+            if (entries[j].isIntersecting) {
+              var activeLink = sectionMap[entries[j].target.id];
+              if (activeLink) {
+                for (var k = 0; k < jumpLinks.length; k += 1) {
+                  jumpLinks[k].classList.remove("is-active");
+                }
+                activeLink.classList.add("is-active");
+              }
+            }
+          }
+        }, { rootMargin: "-22% 0px -65% 0px", threshold: 0.01 });
+        for (var m = 0; m < targets.length; m += 1) {
+          observer.observe(targets[m]);
+        }
+      }
+    }
+  }
+
   function bootAll() {
     initCopyButtons();
     initInspectorTriggers();
@@ -1490,6 +1646,7 @@
     initStoreCheckout();
     initSafeConvertAndDirectDownloads();
     initZoeChat();
+    initWayfindingAndProgress();
   }
 
   if (document.readyState === "loading") {

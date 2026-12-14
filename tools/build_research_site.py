@@ -437,18 +437,52 @@ def table(headers: list[str], rows: list[list[str]], label: str, stack: bool = T
             f"<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>")
 
 
+def render_hero_stage(
+    kicker_left: str,
+    kicker_right: str,
+    stats: list[tuple[str, str]],
+    visual_kind: str = "emblem",
+) -> str:
+    visual = (
+        ablation_lockup_svg("hero-stage-lockup", 76)
+        if visual_kind == "ablation"
+        else f'<svg class="hero-stage-emblem" viewBox="0 0 1000 1000" width="156" height="156" fill="none" aria-hidden="true" data-nuclide-brand="16curve-caustic" xmlns="http://www.w3.org/2000/svg">{MARK_16CURVE_INNER}</svg>'
+    )
+    stat_cards = "".join(
+        f'<div class="hero-stat"><span class="hero-stat-val">{val}</span><span class="hero-stat-lbl">{lbl}</span></div>'
+        for val, lbl in stats
+    )
+    return (
+        '<aside class="hero-stage" aria-label="Verified architecture summary">'
+        f'<div class="hero-stage-kicker"><span>{kicker_left}</span><span>{kicker_right}</span></div>'
+        f'{visual}'
+        f'<div class="hero-stage-stats">{stat_cards}</div>'
+        '</aside>'
+    )
+
+
 def hero(
     eyebrow: str,
     h1: str,
     sub: str,
     ctas: str = "",
     jump_pills: list[tuple[str, str]] | None = None,
+    stage_html: str = "",
 ) -> str:
     row = f'<div class="cta-row">{ctas}</div>' if ctas else ""
     jumps = ""
     if jump_pills:
         pills = "".join(f'<a class="jump-pill" href="{href}">{lbl}</a>' for href, lbl in jump_pills)
         jumps = f'<div class="quick-jump" role="navigation" aria-label="Section navigation"><span class="quick-jump-label">Sections</span>{pills}</div>'
+    if stage_html:
+        return (
+            '<section class="hero">'
+            '<div class="hero-split">'
+            f'<div class="hero-copy"><div class="eyebrow"><span class="status-dot"></span>{eyebrow}</div>'
+            f'<h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}</div>'
+            f'{stage_html}'
+            f'</div>{jumps}</section>'
+        )
     return (f'<section class="hero"><div class="eyebrow"><span class="status-dot"></span>{eyebrow}</div>'
             f'<h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}{jumps}</section>')
 
@@ -507,9 +541,11 @@ def render_modals_html() -> str:
           <button type="button" id="reader-print-btn" class="btn-inline-sm">Print / Save PDF</button>
         </div>
       </div>
+      <div class="reader-progress" aria-hidden="true"><div id="reader-progress-fill" class="reader-progress-fill"></div></div>
       <div id="reader-pages-container" class="modal-body"></div>
     </div>
-  </div>"""
+  </div>
+  <button type="button" id="nuclide-back-to-top" class="back-to-top" aria-label="Scroll back to top">Top &uarr;</button>"""
 
 
 def render_store_product_card(item: dict[str, object]) -> str:
@@ -544,6 +580,16 @@ def render_store_product_card(item: dict[str, object]) -> str:
 # ---------------------------------------------------------------------------
 
 def body_home(ctx: Ctx) -> str:
+    home_stage = render_hero_stage(
+        "ASTROIDAL CAUSTIC",
+        "VERIFIED 2026",
+        [
+            ("39", "Sealed Monographs"),
+            ("91.26%", "Paid Token Cut"),
+            ("6 CVEs", "Cisco PSIRT Advisories"),
+            ("$0", "Cloud Telemetry"),
+        ],
+    )
     out = [hero(
         "Perpetual Systems &middot; Operational Metacognition &middot; Local Intelligence",
         "Deterministic software. Verifiable intelligence.",
@@ -551,6 +597,7 @@ def body_home(ctx: Ctx) -> str:
         btn(ctx, "ablation", "Explore Store", "btn-primary")
         + btn(ctx, "research", "Read the Research", "btn-secondary")
         + btn(ctx, "zoe", "Meet Zoe", "btn-quiet"),
+        stage_html=home_stage,
     )]
 
     pillars = '<div class="grid-3">' + "".join([
@@ -622,6 +669,17 @@ def body_store(ctx: Ctx) -> str:
         else f"Generates an Order Reference + Stripe checkout dispatch and signed offline archive delivery via {esc(sales_email)}."
     )
 
+    store_stage = render_hero_stage(
+        "PERPETUAL OWNERSHIP",
+        "ZERO RENEWALS",
+        [
+            ("$39-$200", "Individual Releases"),
+            ("$449", "All-6 Vault Cap"),
+            ("Unlimited", "Internal Team Seats"),
+            ("SHA-256", "Signed Offline Archives"),
+        ],
+        visual_kind="ablation",
+    )
     out = [hero(
         "Perpetual Licenses &middot; Zero Subscriptions &middot; Zero Telemetry",
         "Tools you buy once and keep.",
@@ -636,6 +694,7 @@ def body_store(ctx: Ctx) -> str:
             ("#sec-store-roi", "Savings Calculator"),
             ("#ablation-store-checkout", "Checkout"),
         ],
+        stage_html=store_stage,
     )]
 
     bundles_html = '<div class="grid-2">' + "".join([
@@ -719,7 +778,7 @@ def body_store(ctx: Ctx) -> str:
       </div>
     </div>
   </div>
-  <div class="quote-summary">
+  <div class="quote-summary" aria-live="polite">
     <span class="modal-kicker">ESTIMATED YEAR-1 NET SAVINGS</span>
     <div id="roi-year1-savings" class="roi-figure">$30,874 saved in Year 1</div>
     <p id="roi-breakdown-text" class="proof-meta">Replaces $25,797/yr in per-seat rentals (3 seats) + saves ~$5,476/yr in cloud AI tokens (91.26% min-cut reduction) for one flat $399 team license.</p>
@@ -818,6 +877,16 @@ def _paper_open_button(n: int, label_html: str, cls: str) -> str:
 
 
 def body_research(ctx: Ctx) -> str:
+    res_stage = render_hero_stage(
+        "MONOGRAPH CORPUS",
+        "SHA-384 MERKLE",
+        [
+            ("#01-#39", "Published Papers"),
+            ("91.26%", "Binary RE Token Cut"),
+            ("2.57x", "Faster Local Cascade"),
+            ("0", "Wrong Commits"),
+        ],
+    )
     out = [hero(
         "39 Monographs &middot; SHA-256 Sealed &middot; Reproducible Benchmarks",
         "Operational Metacognition and systems proofs.",
@@ -831,6 +900,7 @@ def body_research(ctx: Ctx) -> str:
             ("#sec-research-repos", "System Architectures"),
             ("#sec-research-evidence", "Benchmarks & Failure Logs"),
         ],
+        stage_html=res_stage,
     )]
 
     starters = '<div class="grid-3">' + "".join([
@@ -849,8 +919,8 @@ def body_research(ctx: Ctx) -> str:
 
     filter_html = """<div class="filter-bar" role="search" aria-label="Search and filter all 39 papers">
   <div class="filter-top">
-    <input id="paper-search-input" class="text-input" type="search" placeholder="Search 39 papers by title, number (#27), or topic (Shannon, NISTIR, forensics, binary, CellGemma)...">
-    <span id="paper-filter-count" class="filter-count">Showing 39 of 39 papers</span>
+    <input id="paper-search-input" class="text-input" type="search" aria-label="Search all 39 papers" placeholder="Press / to search 39 papers by title, number (#27), or topic (Shannon, NISTIR, forensics, binary)...">
+    <span id="paper-filter-count" class="filter-count" role="status" aria-live="polite">Showing 39 of 39 papers</span>
   </div>
   <div class="seg-group" role="group" aria-label="Filter papers by discipline">
     <button type="button" class="seg-btn is-active" data-paper-cat="all">All 39 Papers</button>
@@ -929,6 +999,16 @@ def body_research(ctx: Ctx) -> str:
 # ---------------------------------------------------------------------------
 
 def body_zoe(ctx: Ctx) -> str:
+    zoe_stage = render_hero_stage(
+        "LOCAL WORKSTATION",
+        "GPL-3.0 OPEN",
+        [
+            ("32 Models", "Pure-Stdlib Router"),
+            (":8088", "Qwen4-35B-A3B Local"),
+            ("23 Zapps", "Android & Swift 6 iOS"),
+            ("0 Trackers", "Zero Network Ads"),
+        ],
+    )
     out = [hero(
         "32-Model Local Router &middot; White-Box Tomography &middot; Zero Telemetry",
         "Local intelligence that knows when it knows.",
@@ -936,6 +1016,7 @@ def body_zoe(ctx: Ctx) -> str:
         '<a class="btn btn-primary" href="#zoe-chat-studio">Ask Zoe ' + ARROW + "</a>"
         + '<a class="btn btn-secondary" href="#sec-zoe-safeconvert-live">Try SafeConvert</a>'
         + '<button type="button" class="btn btn-quiet" data-direct-download="metacog-py">Download Metacognition Gate (.py)</button>',
+        stage_html=zoe_stage,
     )]
 
     chat_html = """<div id="zoe-chat-studio" class="chat-studio" role="region" aria-label="Chat with Zoe">
@@ -1050,6 +1131,16 @@ def body_zoe(ctx: Ctx) -> str:
 # ---------------------------------------------------------------------------
 
 def body_evidence(ctx: Ctx) -> str:
+    ev_stage = render_hero_stage(
+        "EMPIRICAL RECORD",
+        "RAW LOGS KEPT",
+        [
+            ("30 Tasks", "Stripped Binaries"),
+            ("100 Prompts", "Routing Benchmark"),
+            ("6 Logs", "2 Failures Retained"),
+            ("SHA-384", "Cryptographic Seals"),
+        ],
+    )
     out = [hero(
         "SHA-256 &amp; SHA-384 Sealed &middot; Negative Results Retained",
         "Raw benchmarks and failure logs.",
@@ -1057,6 +1148,7 @@ def body_evidence(ctx: Ctx) -> str:
         '<button type="button" class="btn btn-primary" data-open-dataset="paper26_30task_partition_summary.json">Inspect Paper #26 Dataset</button>'
         + '<button type="button" class="btn btn-secondary" data-open-dataset="bench_after.json">Inspect Gate Benchmark JSON</button>'
         + btn(ctx, "research", "Browse All 39 Papers", "btn-quiet"),
+        stage_html=ev_stage,
     )]
 
     part_tbl = table(["Benchmark Slice", "Unpartitioned Cloud Baseline", "Zoe + Min-Cut Partition", "Verified Outcome"],
@@ -1099,6 +1191,16 @@ def body_evidence(ctx: Ctx) -> str:
 
 
 def body_about(ctx: Ctx) -> str:
+    about_stage = render_hero_stage(
+        "OPTICAL IDENTITY",
+        "16-CURVE SYSTEM",
+        [
+            ("#070709", "Obsidian Canvas"),
+            ("#53A4C2", "Spectral Cyan"),
+            ("#E9E3D3", "Archival Bone"),
+            ("Advisory", "Strict Boundary"),
+        ],
+    )
     out = [hero(
         "Independent Research &amp; Systems Engineering",
         "Built for engineers who read the source and check the math.",
@@ -1106,6 +1208,7 @@ def body_about(ctx: Ctx) -> str:
         btn(ctx, "ablation", "Explore Store", "btn-primary")
         + btn(ctx, "research", "Browse 39 Monographs", "btn-secondary")
         + btn(ctx, "zoe", "Open Zoe", "btn-quiet"),
+        stage_html=about_stage,
     )]
     principles = '<div class="grid-2">' + "".join([
         card("Perpetual software ownership", "Commercial tools (ABL∀TION + GEM, CEROTTO + GEM, CryptoGate Pro, KEVLAR, Zoe Frontier OS, and Fieldglass Studio) are licensed once ($39 to $200, or $449 for all six) and delivered as signed offline archives."),
@@ -1201,7 +1304,8 @@ def header(ctx: Ctx, active_nav: str) -> str:
     return ('<header class="site-header">\n  <div class="header-inner">\n'
             f'    <a class="brand-mark" href="{ctx.page("home")}"{ctx.internal_attrs()}>{emblem("brand-emblem", 30)}'
             '<span>Nuclide Research</span></a>\n'
-            '    <nav class="site-nav" aria-label="Primary">\n' + "\n".join(links) + "\n    </nav>\n  </div>\n</header>")
+            '    <nav class="site-nav" aria-label="Primary">\n' + "\n".join(links) + '\n    </nav>\n  </div>\n'
+            '  <div class="read-progress" aria-hidden="true"><div id="nuclide-read-progress" class="read-progress-fill"></div></div>\n</header>')
 
 
 def footer(ctx: Ctx) -> str:
