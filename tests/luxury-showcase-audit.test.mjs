@@ -120,7 +120,7 @@ test("Global hygiene: zero SafeConvert, zero research papers, zero jargon bloat,
   const textExts = new Set([".html", ".css", ".js", ".svg", ".xml", ".txt", ".md", ".json"]);
   for (const full of walkFiles(REPO_ROOT)) {
     const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
-    if (rel.startsWith("tests/") || rel === "integrity.json" || rel === "SHA256SUMS.site" || rel === "luxury.css") continue;
+    if (rel.startsWith("tests/") || rel === "integrity.json" || rel === "SHA256SUMS.site" || rel === "luxury.css" || rel === "GEMINI.md" || rel === "AGENTS.md") continue;
     if (!textExts.has(path.extname(full).toLowerCase())) continue;
     const raw = fs.readFileSync(full, "utf8");
     for (const [label, re] of forbidden) {

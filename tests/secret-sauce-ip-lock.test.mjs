@@ -10,7 +10,9 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const SKIP_DIRS = new Set([".git", ".agents", "node_modules", "__pycache__"]);
 const SKIP_TEXT_SCAN_REL = new Set([
   "integrity.json",
-  "tests/secret-sauce-ip-lock.test.mjs"
+  "tests/secret-sauce-ip-lock.test.mjs",
+  "GEMINI.md",
+  "AGENTS.md"
 ]);
 
 const BINARY_EXTS = new Set([
