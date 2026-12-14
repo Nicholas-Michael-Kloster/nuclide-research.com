@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-14T04:01:48Z",
+  "generated_at": "2026-12-14T04:39:06Z",
   "hash_algorithm": "SHA-384",
   "file_count": 64,
-  "merkle_root_sha384": "acf456ec4b75b8ec30bb233da35e831d4b9cf31b9cf9dcdab2165c227bde0c460f4037ff5bc62a1d2c754aedfb5afaad",
+  "merkle_root_sha384": "38682ed3f7e78a2ae6989212f09eeb6353d15084fb698a688b3cdd8d05f64d6c349be48f612534f2f22a744c629bac95",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -311,10 +311,10 @@
     },
     {
       "path": "assets/nuclide-app.js",
-      "size_bytes": 126766,
-      "sha256": "3dae825ab65098dab349ab27f9a898f60153af7e703cab8f5056d7de2d8ddb68",
-      "sha384": "bac866d02e3f8373eed9c93f0f2c1bf9c4f7c0d3292adc102349258efaab003aa4f1ff1c3b8ceaab950690f0f690a895",
-      "sri": "sha384-ushm0C4/g3Pu2ck/Dywb+cT3wNMpKtwQI0kljvqrADqk8f8cO4zqq5UGkPD2kKiV"
+      "size_bytes": 128554,
+      "sha256": "839426ba4f717dee8e27ffde64da78921b1465900efd35e8c235ab14dd1b5294",
+      "sha384": "813cd8048ab4ee07ac7dab98c8132645cbea52897c06f3b762d7093e9830813aaf6e4b1710b469813d773fc4668c4f28",
+      "sri": "sha384-gTzYBIq07gesfauYyBMmRcvqUol8BvO3YtcJPpgwgTqvbksXELRpgT13P8RmjE8o"
     },
     {
       "path": "assets/papers-corpus.js",
@@ -465,10 +465,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 161983,
-      "sha256": "c83735c69ea0fca7ecacd092c8a949dfabced566c3e8c657be07b00d06486a02",
-      "sha384": "d26b2d98f9c43f794890a8cdd4fe035d58cb5ea0e8005355531b2d17985b47253e1a1cae938de3ec4b1ed93da9daa4a0",
-      "sri": "sha384-0mstmPnEP3lIkKjN1P4DXVjLXqDoAFNVUxstF5hbRyU+Ghyuk43j7Ese2T2p2qSg"
+      "size_bytes": 161859,
+      "sha256": "596b7e707bb2b1be006c6752a249158488b0a3c5cddc2335111b3ad907a04885",
+      "sha384": "11294816fd38f933f7b944dceee49e6593abdb7d980be12eb6b13403ce5d34eeb57fd88d689e606d4f044e830bdf0e36",
+      "sri": "sha384-ESlIFv04+TP3uUTc7uSeZZOr232YC+EutrE0A85dNO61f9iNaJ5gbU8EToML3w42"
     },
     {
       "path": "zoe/index.html",

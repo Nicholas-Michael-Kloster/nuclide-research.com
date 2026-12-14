@@ -173,6 +173,8 @@ test("Google Sites single-file embeds have balanced <script> tags, zero JS leaks
       assertBalancedHtmlScripts(raw, `${subdir}/${slug}.html`);
       assert.ok(raw.includes("<style>") && raw.includes("<script>"), `${subdir}/${slug}.html must inline <style> and <script>`);
       assert.equal(/https?:\/\/(?:[a-z0-9-]+\.)?(?:github\.com|github\.io)\b/i.test(raw), false, `${subdir}/${slug}.html must contain zero github.com/github.io links`);
+      assert.equal(/https?:\/\/(?:www\.)?nuclide-research\.com\/assets\//i.test(raw), false, `${subdir}/${slug}.html must contain zero 404-prone nuclide-research.com/assets/ URLs`);
+      assert.equal(/(?:href|src)=["'](?:\.\.\/)?assets\/(?:docs|brand)\//i.test(raw), false, `${subdir}/${slug}.html must contain zero relative assets/docs or assets/brand links`);
       assert.equal(/<(?:script|link)\b(?![^>]*rel=["']canonical["'])[^>]*(?:src|href)\s*=\s*["']https?:\/\//i.test(raw), false, `${subdir}/${slug}.html has external link/script`);
       assert.equal(/target=["']_top["']/i.test(raw), false, `${subdir}/${slug}.html must never use target=_top`);
       assert.equal(/Zoe\s*\(Free\)/i.test(raw), false, `${subdir}/${slug}.html must never contain Zoe (Free)`);

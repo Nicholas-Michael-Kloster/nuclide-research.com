@@ -698,20 +698,20 @@ def render_ablation_docs_section(ctx: Ctx) -> str:
         pdf_cards = '<div class="grid-2 mb-20">' + "".join([
             card(
                 "Evaluator Brief (Offline HTML Download)",
-                "Save a self-contained single-file HTML summary of all 10 architecture slides, benchmarks, and CLI workflows for offline procurement or security review.",
+                "Save a self-contained single-file HTML summary of the 37+ ISA architecture, benchmarks, and CLI workflows for offline procurement or security review.",
                 '<div class="tag-list"><span class="tag">Zero Network Calls &middot; Self-Contained HTML</span></div>'
                 '<div class="card-foot mt-20">'
                 '<button type="button" class="btn btn-primary" data-direct-download="ablation-brief-html">Download Evaluator Brief (.html)</button>'
-                f'<a class="btn btn-secondary" href="{LIVE_BASE}/assets/docs/ablation-evaluator-guide.pdf" target="_blank" rel="noopener noreferrer">Open 6-Page PDF Guide</a>'
+                '<button type="button" class="btn btn-secondary" data-preview-product="ablation">Preview Workbench Trace</button>'
                 '</div>',
                 featured=True,
             ),
             card(
-                "10-Slide Architecture PDF &amp; Deck",
-                "Inspect the interactive 10-slide architecture summary directly below, or open the full 10-slide PDF deck in a new browser tab.",
+                "10-Slide Architecture Deck &amp; Summary",
+                "Step through all 10 architecture slides interactively below, or export the complete 10-slide visual briefing as an offline HTML deck.",
                 '<div class="tag-list"><span class="tag">10 Slides &middot; Option-A Verified</span></div>'
                 '<div class="card-foot mt-20">'
-                f'<a class="btn btn-secondary" href="{LIVE_BASE}/assets/docs/ablation-architecture-deck.pdf" target="_blank" rel="noopener noreferrer">Open 10-Slide PDF Deck</a>'
+                '<button type="button" class="btn btn-secondary" data-direct-download="ablation-deck-brief-html">Download 10-Slide Brief (.html)</button>'
                 '<a class="btn btn-quiet" href="#ablation-deck-viewer">Browse Interactive Slides</a>'
                 '</div>',
                 featured=True,
@@ -1426,11 +1426,11 @@ def body_about(ctx: Ctx) -> str:
             '<div class="brand-kit-footer-strip">'
             '<div class="brand-avatar-pair">'
             f'<svg class="brand-avatar-img" viewBox="0 0 1000 1000" width="96" height="96" fill="none" aria-hidden="true" focusable="false">{EMBLEM_PATHS}</svg>'
-            '<div><h3>Print Outlines &amp; Social Avatar Kit</h3><p class="band-desc">Self-contained vector download above; open the live canonical archive for the 800 &times; 800 raster avatar and expanded CNC print SVG.</p></div>'
+            '<div><h3>Print Outlines &amp; Monochrome Vector Kit</h3><p class="band-desc">Export self-contained 16-curve caustic and archival-bone SVG masters locally (zero external file dependencies).</p></div>'
             '</div>'
             '<div class="cta-row">'
-            '<button type="button" class="btn btn-secondary" data-direct-download="brand-mark-caustic">Download Vector Emblem (.svg)</button>'
-            f'<a class="btn btn-quiet" href="{LIVE_BASE}/assets/brand/logo-master-16curve-outlined-print.svg" target="_blank" rel="noopener noreferrer">Outlined Print (.svg)</a>'
+            '<button type="button" class="btn btn-secondary" data-direct-download="brand-mark-caustic">Download Caustic Mark (.svg)</button>'
+            '<button type="button" class="btn btn-quiet" data-direct-download="brand-mark-bone">Download Archival Bone (.svg)</button>'
             '</div></div>'
         )
     brand_cards += (
