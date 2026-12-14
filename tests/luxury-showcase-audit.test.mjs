@@ -22,7 +22,7 @@ const EXPECTED_HTML_PAGES = [
   "zoe/index.html"
 ];
 
-const EXPECTED_NAV = ["Home", "Screenshots", "Pricing", "Zoe for Labs", "About"];
+const EXPECTED_NAV = ["Home", "Features", "Pricing", "Zoe for Labs", "About"];
 
 const REQUIRED_CONSTITUTIONAL =
   "advisory_only=True; clinical_action_authorized=False; cure_claim=False; " +
@@ -140,7 +140,7 @@ test("All 11 pages match v43 light canvas, 4-item commercial nav, pricing, and Z
     assert.ok(htmlStr.includes('name="theme-color" content="#FFFFFF"'), `${rel} missing #FFFFFF theme-color`);
     assert.ok(htmlStr.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing constitutional invariants`);
     assert.ok(htmlStr.includes("assets/nuclide-app.js"), `${rel} missing nuclide-app.js`);
-    assert.ok(htmlStr.includes('data-nuclide-build="v47"'), `${rel} missing v47 build stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-build="v48"'), `${rel} missing v48 build stamp`);
     assert.ok(htmlStr.includes('data-nuclide-brand="16curve-caustic"'), `${rel} missing Nuclide emblem`);
 
     const navMatch = htmlStr.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i);
@@ -197,7 +197,7 @@ test("Google Sites single-file embeds are self-contained v43 builds with zero ex
       const raw = fs.readFileSync(fp, "utf8");
       assertBalancedHtmlScripts(raw, `${subdir}/${slug}.html`);
       assert.ok(raw.includes("<style>") && raw.includes("<script>"), `${subdir}/${slug}.html missing inline CSS/JS`);
-      assert.ok(raw.includes('data-nuclide-build="v47"'), `${subdir}/${slug}.html missing v47 build stamp`);
+      assert.ok(raw.includes('data-nuclide-build="v48"'), `${subdir}/${slug}.html missing v48 build stamp`);
       assert.ok(raw.includes('data-nuclide-brand="16curve-caustic"'), `${subdir}/${slug}.html missing Nuclide emblem`);
       assert.equal(/SafeConvert/i.test(raw), false, `${subdir}/${slug}.html must not contain SafeConvert`);
       assert.equal(/https?:\/\/(?:[a-z0-9-]+\.)?(?:github\.com|github\.io)\b/i.test(raw), false);

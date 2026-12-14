@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build the v47 commercial website and Google Sites Full-Page Embeds.
+"""Build the v48 commercial website and Google Sites Full-Page Embeds.
 
-Pure Python 3 standard library. Nuclide emblem, 26 real product screenshots across Home,
-Screenshots, Pricing, and Zoe for Labs, click-to-zoom lightbox, immediate pricing, and
-interactive local redaction demo.
+Pure Python 3 standard library. Nuclide emblem, 26 product images across Home, Features,
+Pricing, and Zoe for Labs, live Stripe Checkout, click-to-zoom lightbox, and local redaction demo.
 """
 
 from __future__ import annotations
@@ -37,7 +36,7 @@ EMBED_CSP = (
 
 NAV_ITEMS = [
     ("home", "Home"),
-    ("projects", "Screenshots"),
+    ("projects", "Features"),
     ("ablation", "Pricing"),
     ("zoe", "Zoe for Labs"),
     ("about", "About"),
@@ -48,8 +47,8 @@ PAGES = [
      "Nuclide Research",
      "Nuclide Workbench: local security analysis and private local AI for engineering teams and research labs."),
     ("projects", "projects/index.html", "projects",
-     "Screenshots",
-     "Product screenshots of Nuclide Workbench, CLI, ABLATION, KEVLAR, CEROTTO, CryptoGate, Zoe Lab Vault, and Zoe Mobile."),
+     "Features",
+     "Nuclide Workbench desktop tools, CLI, ABLATION binary explorer, KEVLAR MCP firewall, CEROTTO forensics, CryptoGate, and Zoe apps."),
     ("ablation", "ablation/index.html", "ablation",
      "Pricing",
      "Nuclide Workbench pricing: $299 Pro, $1,995/yr Team / Lab (5 seats), $6,000/yr Enterprise (25 seats)."),
@@ -335,7 +334,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="home-top-copy">'
         '<h1>Nuclide Workbench</h1>'
         '<p>Local security analysis and private lab AI that runs on your own hardware.</p>'
-        f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}{btn(ctx, "projects", "Screenshots (26)", "btn-secondary")}{btn(ctx, "zoe", "Zoe for Labs", "btn-secondary")}</div>'
+        f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}{btn(ctx, "projects", "Features", "btn-secondary")}{btn(ctx, "zoe", "Zoe for Labs", "btn-secondary")}</div>'
         '</div>'
         f'<div class="home-emblem-wrap">{emblem_light("home-emblem-svg", 196)}</div>'
         '</div>'
@@ -405,9 +404,9 @@ def body_home(ctx: Ctx) -> str:
             shot_zoe_mob, 720, 447,
             "Zoe mobile app on Google Pixel showing 3D brain, MNI152 MRI slices, Q&A, and video gallery",
             "Zoe Mobile (Android & iOS)",
-            "Live mobile captures showing the 3D cortex, MNI152 MRI slices, offline Q&A, and video gallery.",
+            "3D cortex, MNI152 MRI slices, offline Q&A, and research videos on Android and iOS.",
         ),
-    ]) + f'</div><div class="cta-row mt-20">{btn(ctx, "projects", "View All 26 Screenshots", "btn-primary")}{btn(ctx, "ablation", "See Pricing", "btn-secondary")}</div>'
+    ]) + f'</div><div class="cta-row mt-20">{btn(ctx, "projects", "Explore All Features", "btn-primary")}{btn(ctx, "ablation", "Pricing", "btn-secondary")}</div>'
 
     proofs = '<div class="proof-strip" aria-label="Published Cisco security advisories">' + "".join(
         f'<div class="proof-card {"proof-card-crit" if crit else "proof-card-high"}">'
@@ -418,7 +417,7 @@ def body_home(ctx: Ctx) -> str:
 
     return "\n".join([
         top,
-        band("Inside Nuclide Workbench", "One desktop app and CLI. Click any screenshot to enlarge.", shots_grid, "home-shots"),
+        band("Inside Nuclide Workbench", "One desktop app and CLI.", shots_grid, "home-shots"),
         band("Command Line & Included Zoe Apps", "CLI, 3D Brain Observatory, desktop, and mobile apps included with your license.", extra_grid, "home-zoe-apps"),
         band("Cisco PSIRT Disclosures", "Six vulnerabilities reported and coordinated; adopted internally by Cisco PSIRT.", proofs, "home-trust"),
     ])
@@ -481,7 +480,7 @@ def body_screenshots(ctx: Ctx) -> str:
         ("zoe", "zoe-mobile-showcase.webp", 720, 447,
          "Zoe Mobile 4-screen showcase on Google Pixel showing 3D brain, MRI, Q&A, and videos",
          "Zoe Mobile: 3D Brain & Research Partner",
-         "Live Google Pixel captures of the 3D cortex, MNI152 MRI strip, Q&A, and offline videos."),
+         "3D cortex, MNI152 MRI strip, offline Q&A, and research videos on mobile."),
         ("zoe", "zoe-mobile-suite.webp", 720, 306,
          "Zoe Mobile 4-screen suite showing Zoe Explore, Chat, Creative Studio, and Privacy Vault",
          "Zoe Mobile: Explore, Chat, Studio & Vault",
@@ -493,12 +492,12 @@ def body_screenshots(ctx: Ctx) -> str:
     ]
 
     filter_bar = (
-        '<div class="gallery-filter-bar" data-gallery-bar="all-screenshots-grid" role="group" aria-label="Filter product screenshots">'
-        '<button type="button" class="filter-pill is-active" data-gallery-filter="all" aria-pressed="true">All (16)</button>'
-        '<button type="button" class="filter-pill" data-gallery-filter="workbench" aria-pressed="false">Workbench GUI (7)</button>'
-        '<button type="button" class="filter-pill" data-gallery-filter="cli" aria-pressed="false">CLI (3)</button>'
-        '<button type="button" class="filter-pill" data-gallery-filter="ablation" aria-pressed="false">Binary Explorer (2)</button>'
-        '<button type="button" class="filter-pill" data-gallery-filter="zoe" aria-pressed="false">Zoe Desktop &amp; Mobile (4)</button>'
+        '<div class="gallery-filter-bar" data-gallery-bar="all-screenshots-grid" role="group" aria-label="Filter product features">'
+        '<button type="button" class="filter-pill is-active" data-gallery-filter="all" aria-pressed="true">All</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="workbench" aria-pressed="false">Workbench</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="cli" aria-pressed="false">CLI</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="ablation" aria-pressed="false">Binary Explorer</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="zoe" aria-pressed="false">Zoe Apps</button>'
         '</div>'
     )
 
@@ -509,24 +508,24 @@ def body_screenshots(ctx: Ctx) -> str:
 
     top = (
         '<section class="page-top">'
-        f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Screenshots</h1></div>'
-        '<p>Real captures from Nuclide Workbench v1.1.0, CLI, ABLATION, and Zoe Desktop and Mobile. Click any screenshot to view full size.</p>'
-        f'<div class="cta-row">{btn(ctx, "ablation", "Pricing ($299+)", "btn-primary")}{btn(ctx, "zoe", "10 More 3D Brain & Lab Screenshots", "btn-secondary")}</div>'
+        f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Features</h1></div>'
+        '<p>Desktop workbench, command-line tools, binary explorer, and Zoe desktop and mobile apps.</p>'
+        f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}{btn(ctx, "zoe", "Zoe for Labs", "btn-secondary")}</div>'
         '</section>'
     )
 
     more_card = (
         '<div class="card">'
-        '<h3>Looking for the 3D Brain Observatory &amp; Lab Vault captures?</h3>'
-        '<p>Zoe for Labs includes 10 additional live screenshots covering the 3D cortex, Glass X-Ray deep nuclei, live MNI152 MRI slicing, Language Loop circuits, Connectome Neon, CAD Wireframe, anatomical plates, 52 Brodmann areas, and the live redaction demo.</p>'
-        f'<div class="cta-row">{btn(ctx, "zoe", "Open Zoe for Labs (11 Screenshots)", "btn-primary")}{btn(ctx, "ablation", "Buy Nuclide Workbench", "btn-secondary")}</div>'
+        '<h3>3D Brain Observatory &amp; Private Lab Vault</h3>'
+        '<p>Explore the ICBM152 3D cortex, Glass X-Ray deep nuclei, live MNI152 MRI slicing, neural circuits, anatomical plates, 52 Brodmann areas, and the local redaction demo.</p>'
+        f'<div class="cta-row">{btn(ctx, "zoe", "Zoe for Labs", "btn-primary")}{btn(ctx, "ablation", "Pricing", "btn-secondary")}</div>'
         '</div>'
     )
 
     return "\n".join([
         top,
-        band("Workbench, CLI, Binary Explorer & Mobile", "", filter_bar + grid, "gallery-workbench"),
-        band("3D Brain & Lab Observatory", "", more_card, "gallery-more"),
+        band("Nuclide Workbench, CLI & Zoe Apps", "", filter_bar + grid, "gallery-workbench"),
+        band("Research & 3D Brain Suite", "", more_card, "gallery-more"),
     ])
 
 
@@ -647,11 +646,11 @@ def body_store(ctx: Ctx) -> str:
             "Zoe Desktop & Mobile",
             "Private local lab AI plus Zoe desktop, 3D brain atlas, and mobile apps included.",
         ),
-    ]) + f'</div><div class="cta-row mt-20">{btn(ctx, "projects", "See All 26 Screenshots", "btn-secondary")}</div>'
+    ]) + f'</div><div class="cta-row mt-20">{btn(ctx, "projects", "Explore All Features", "btn-secondary")}</div>'
 
     return "\n".join([
         top,
-        band("What You Get", "Click any screenshot to enlarge.", included_shots, "store-screenshots"),
+        band("What You Get", "", included_shots, "store-screenshots"),
         band("On-Site Setup", "", sprint_card, "store-sprint"),
         band("Checkout", "", checkout_html, "store-checkout"),
     ])
@@ -664,7 +663,7 @@ def body_zoe_labs(ctx: Ctx) -> str:
         '<section class="page-top">'
         f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Zoe for Labs</h1></div>'
         '<p>Give every scientist in your lab a local AI workspace. Keep unpublished data in-house, and redact sensitive terms before sharing anything with Anthropic, Google, or OpenAI.</p>'
-        f'<div class="cta-row"><a class="btn btn-primary" href="#lab-handoff-demo">Try Redaction Demo {ARROW}</a>{btn(ctx, "ablation", "Lab Pricing ($1,995/yr)", "btn-secondary")}{btn(ctx, "projects", "More Workbench Screenshots", "btn-secondary")}</div>'
+        f'<div class="cta-row"><a class="btn btn-primary" href="#lab-handoff-demo">Try Redaction Demo {ARROW}</a>{btn(ctx, "ablation", "Lab Pricing ($1,995/yr)", "btn-secondary")}</div>'
         f'<div class="app-shot-frame"><img src="{shot_lab}" width="860" height="551" alt="Zoe Lab Vault running locally inside Nuclide Workbench"></div>'
         '</section>'
     )
@@ -713,11 +712,11 @@ def body_zoe_labs(ctx: Ctx) -> str:
     ]
 
     zoe_filter = (
-        '<div class="gallery-filter-bar" data-gallery-bar="zoe-screenshots-grid" role="group" aria-label="Filter Zoe screenshots">'
-        '<button type="button" class="filter-pill is-active" data-gallery-filter="all" aria-pressed="true">All (10)</button>'
-        '<button type="button" class="filter-pill" data-gallery-filter="3d" aria-pressed="false">3D Brain Modes (6)</button>'
-        '<button type="button" class="filter-pill" data-gallery-filter="atlas" aria-pressed="false">Plates &amp; Atlas (2)</button>'
-        '<button type="button" class="filter-pill" data-gallery-filter="qa" aria-pressed="false">Ask Zoe &amp; Mobile (2)</button>'
+        '<div class="gallery-filter-bar" data-gallery-bar="zoe-screenshots-grid" role="group" aria-label="Filter Zoe features">'
+        '<button type="button" class="filter-pill is-active" data-gallery-filter="all" aria-pressed="true">All</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="3d" aria-pressed="false">3D Brain</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="atlas" aria-pressed="false">Plates &amp; Atlas</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="qa" aria-pressed="false">Ask Zoe &amp; Mobile</button>'
         '</div>'
     )
 
@@ -779,7 +778,7 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
 
     return "\n".join([
         top,
-        band("3D Brain Observatory & Research Apps", "Click any screenshot to enlarge.", zoe_gallery, "zoe-apps"),
+        band("3D Brain Observatory & Research Apps", "", zoe_gallery, "zoe-apps"),
         band("How It Works", "", steps + lab_demo_html, "zoe-lab-vault"),
         band("Lab Plans", "", cta_cards, "zoe-lab-pricing"),
     ])
@@ -932,7 +931,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         head
         + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n'
         + header(ctx, active_nav)
-        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v47">\n'
+        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v48">\n'
         + BODIES[slug](ctx)
         + "\n  </main>\n"
         + footer(ctx)
@@ -967,7 +966,7 @@ def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, ap
         + head_common(title, desc, EMBED_CSP)
         + f'  <link rel="canonical" href="{canon}">\n'
         + f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
-        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v47">\n'
+        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v48">\n'
         + BODIES[slug](ctx)
         + f"\n  </main>\n{foot}\n  <script>{safe_inline_script(app_js)}</script>\n</body>\n</html>\n"
     )
