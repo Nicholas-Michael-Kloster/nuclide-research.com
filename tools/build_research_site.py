@@ -62,7 +62,7 @@ PAGES = [
      "Explore Zoe's 32-model local router, Qwen4-35B-A3B white-box tomography, Dorothy 3D Brain Observatory, 23-instrument mobile companion, and SafeConvert."),
     ("evidence", "evidence/index.html", "research",
      "Evidence · Benchmarks, Datasets & Failure Logs",
-     "Inspect raw benchmark JSON datasets, 30-task stripped-binary token-slicing records, IBM AS/400 OPM TIMI verification, and unedited execution and failure traces."),
+     "Inspect raw benchmark JSON datasets, 30-task stripped-binary token-slicing records, IBM AS/400 OPM TIMI verification, CERN EMP 7-part firmware re-verification, and unedited execution and failure traces."),
     ("about", "about/index.html", "about",
      "About · Principles, Disclosures & Visual Identity",
      "Independent research and systems engineering founded by Nicholas Michael Kloster: offline security software, verifiable benchmarks, and the 16-curve Astroidal Caustic identity."),
@@ -391,6 +391,40 @@ TIMI_ROWS = [
     ("02-QZRDPDSPCL (OPM CL)", "122 ODT entries &middot; 879 / 879 OES bytes (100%)", "78 / 78 instructions (550 / 550 bytes, ends on END)", "0 out-of-range targets; CPF0000 -&gt; insn 35, CPF9999 -&gt; insn 68"),
     ("04-QZRDPEXTCL (OPM CL)", "118 ODT entries &middot; 1,254 / 1,254 OES bytes (100%)", "49 / 49 instructions (352 / 352 bytes, ends on END)", "0 out-of-range targets; CPF9999 -&gt; insn 41"),
     ("Universal Coding-Agent Layer", "AGENTS.md, GEMINI.md, CLAUDE.md, Copilot instructions, FORGE, CLI doctor", "8 CLI agents detected (agy, claude, codex, opencode, gemini, kimi, hermes, aider)", "29/29 tests passing; 6/6 FORGE audits; 0 U+2014 em dashes"),
+]
+CERN_EMP_ROWS = [
+    ("R1a / R1b / R1c: ARM64 Taint, Scoped Sweep &amp; JFFS2 Filter (pll_cmd_line)",
+     "262,144 B ARM64 ELF &middot; 119 exports &middot; 50 PLT &middot; 109 func_starts",
+     "0 TypeError; 109 starts scanned (0 taint paths); 109 scoped funcs swept in 15.945s; 0 [HIGH] JFFS2 false positives (100 [LOW] sigs: ELF 1, LZMA 98, gzip 1; max entropy 5.35 at 0x1800)",
+     "SHA-256 d7355cae00e5a8f024a72ad87d142bacbfcdaea93fbc7b043958c738c25173f7"),
+    ("R1a / R1b / R1c: ARM64 Taint, Scoped Sweep &amp; JFFS2 Filter (sfp_cmd_line)",
+     "587,768 B ARM64 ELF &middot; 433 exports &middot; 52 PLT &middot; 353 func_starts",
+     "0 TypeError; 353 starts scanned (0 taint paths); 353 scoped funcs swept in 71.966s; 0 [HIGH] JFFS2 false positives (77 [LOW] sigs: ELF 1, LZMA 75, gzip 1; max entropy 5.49 at 0x1800)",
+     "SHA-256 ad70c01eec85efa3068666f660324db5c7a041f357d47bbeb68b0ba398c754ff"),
+    ("R2: U-Boot Legacy Script (boot.scr)",
+     "2,007 B legacy_script (magic 0x27051956, 2023-05-25T10:33:12Z, arm/linux)",
+     "header_crc_valid=True (0xefa697ff); data_crc_valid=True (0xb548374e); 1,943 B script payload &amp; 18 boot_targets extracted; 1 [INFO]",
+     "SHA-256 276f2270319d1764d4e292727c3cc061999f7e11044e58f6da4b4463ae647099"),
+    ("R2: U-Boot FIT Container (image.ub)",
+     "8,164,300 B FIT FDT v17 (2023-07-17T16:08:50Z, PetaLinux 5.4 zynqmp-generic)",
+     "kernel@1 (8,123,425 B gzip, load=entry=0x00080000) &amp; fdt@system-top.dtb (38,967 B) hash@1 sha256 valid=True; signature_nodes=[] -&gt; 1 [MEDIUM] VERIFIED_BOOT",
+     "SHA-256 31c148fb2d88bb71133f9c3bdba2b6b5de1a1290f9dba612c10bed37c5d244de"),
+    ("R2: FPGA Device Tree Overlay (emp_firmware_TE0807_wrapper.dtbo)",
+     "6,866 B DTBO FDT v17 &middot; 3 fragments &middot; 18 __symbols__ &middot; 5 __fixups__",
+     "Resolves fpga_full firmware emp_firmware_TE0807_wrapper.bit.bin + 13 generic-uio MMIO nodes (0xa00c0000/0x10000 + emp_lpgbt_0..11 at 0xa0000000..a00b0000/0x4000); 2 [INFO]",
+     "SHA-256 680b3b3ee7ca68caf8f30930aeb526c251adfffcdb6145aaffddef94bcfb877d"),
+    ("R3: Streaming Rootfs Audit (emp_sdcard_rootfs_updated.tar)",
+     "4,323,686,400 B tar &middot; 122,813 entries &middot; auto-stripped run/media/warren/ROOTFSPART",
+     "9.212s stream; CentOS Stream 8 (pprempt); 61 findings (1 HIGH PermitRootLogin, 1 MEDIUM PasswordAuth+PAM, 2 LOW, 57 INFO); 20,436 inventory entries (383 ELFs, 2 FPGA payloads)",
+     "qemu-aarch64-static (10,530,064 B) SHA-256 ad99eac2a78524b99b2af164055fde54675dafe6fbe303aa35d8e1718508b41c"),
+    ("R4a: Raw ZynqMP Bitstream Diff (BOOT.BIN PL vs Rootfs PL)",
+     "01-emp_firmware_TE0807_wrapper.bit.0.bin (7,797,692 B) vs emp_firmware_TE0807_wrapper.bit.bin (7,807,932 B)",
+     "Both word-swapped IDCODE 0x04A47093 (XCZU4CG/XCZU4EG/XCZU4EV); bootgen_wrapped False vs True (sync 0x50 vs 0x2850); common_len 7,797,612 B; 2,090,907 differing bytes (919,282 words, first at 0xe93)",
+     "Post-sync SHA-256 1531669189273228f86805270aa5e598f68429ef21aab8a81d27eb3358a50ad0 vs 1302087111ed8383fc48f3ee6bd021acc1ad3778e902ed42dace096f254bc54c"),
+    ("R4b: Hardware Bus &amp; IOCTL Recovery (ablation hwmap)",
+     "pll_cmd_line &amp; sfp_cmd_line (ARM64 C++ ELFs)",
+     "/dev/i2c-13 -&gt; Si5345 (I2C_SLAVE 0x703 at 0x404978, struct_field(+0x8)); /dev/i2c-5 -&gt; SFP+ (I2C_SLAVE 0x703 at 0x408c50, struct_field(+0x8)); 3 [INFO] each",
+     "265 passed, 4 skipped in 37.91s (14 pytest modules) &middot; GEM-2.95.0 editable venv"),
 ]
 TRACES = [
     ("01_first_live_smoke_test_qwen05.log", "Initial live pass. A benign question about a shell command tripped the input filter; rules were refined to allow explanations while blocking exfiltration."),
@@ -1580,6 +1614,13 @@ def body_evidence(ctx: Ctx) -> str:
                     "100% OES and linear TIMI disassembly on IBM AS/400 OPM CL objects, plus agent-agnostic Ablation support.",
                     "Dependency-free Python standard-library ODV+OES parser and 15-opcode IBM SC41-8226-02 compound-operand decoder verified across both OPM CL programs in qzrdu0mm.sav, plus universal AGENTS.md / GEMINI.md / CLAUDE.md / Copilot context files, agent-agnostic FORGE gates, and 8-CLI doctor detection (29/29 unit and compliance tests passing; 6/6 FORGE module audits with 0 source findings; static non-clinical research only).",
                     timi_tbl, "ev-timi"))
+
+    cern_tbl = table(["Upgrade &amp; Target Surface", "Scope / Input Artifact", "Measured Outcome", "Cryptographic &amp; Gate Verification"],
+                     [list(r) for r in CERN_EMP_ROWS], "CERN EMP 7-part Ablation re-verification evidence")
+    out.append(band("CERN EMP Firmware Suite &middot; 7-Part Ablation Upgrade &middot; 2026-12-14",
+                    "Live re-verification across CERN EMP ZynqMP boot, rootfs, bitstreams, and ARM64 binaries.",
+                    "Seven targeted Ablation upgrades verified live against the read-only CERN EMP SD-card backup and extracted rootfs artifacts: ARM64 taint resolution and stripped-binary coverage, BinaryContext-scoped semantic sweeps, JFFS2 12-byte node/CRC and ELF-section false-positive filtering, U-Boot legacy/FIT/DTBO verification, streaming 4.32 GB rootfs tar auditing, 32-bit word-swapped ZynqMP raw bitfile decoding and payload diffing, and ARM64 I2C ioctl/IC hardware bus mapping (14 core upgrade &amp; regression pytest modules: 265 passed, 4 skipped in 37.91s; static non-clinical computational research only: advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+                    cern_tbl, "ev-cern-emp"))
 
     gate = table(["Measure", "Before", "After", "Note"], [list(r) for r in GATE_ROWS], "Metacognition gate benchmark")
     out.append(band("Metacognition Gate &middot; 2026-12-11", "Eight fixed prompts, before and after two-gear gating.",

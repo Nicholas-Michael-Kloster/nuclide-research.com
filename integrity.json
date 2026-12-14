@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-14T15:43:21Z",
+  "generated_at": "2026-12-14T15:56:37Z",
   "hash_algorithm": "SHA-384",
   "file_count": 65,
-  "merkle_root_sha384": "4fc4c27d176962a3b2a58d40a5e25f3d385830109055eb239a91b2f69f5c969f033321ae8123bea613cda93cbe07483f",
+  "merkle_root_sha384": "6957e68cd22571a8540e94e552c7b6f039eee222a126a37990d396cb5d3ce6ecb821b1dee062c578d2161db8ec84d704",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -346,10 +346,10 @@
     },
     {
       "path": "evidence/index.html",
-      "size_bytes": 20283,
-      "sha256": "bb7bbd099ef386d21c40d1734246ca4e92d227e86ea42f3614c348e9e380eb8b",
-      "sha384": "6bcf9e06c020e803c166a46d3ddfbc82ae629cd24c7f659327471b751b4ea05acb050cd91075b9104b9537b3d2fd9f28",
-      "sri": "sha384-a8+eBsAg6APBZqRtPd+8gq5inNJMf2WTJ0cbdRtOoFrLBQzZEHW5EEuVN7PS/Z8o"
+      "size_bytes": 25399,
+      "sha256": "90ae99a4583b13e2ee64db37ff42710a8c41dcbd5c2daef684c303a4c39031f3",
+      "sha384": "73dfc213d717da129270a6d65e0548b2103ced2fe32e992056c1806ae53661ad8cd846c16ca37b0aee1225727816cd43",
+      "sri": "sha384-c9/CE9cX2hKScKbWXgVIshA87S/jLpkgVsGAauU2Ya2M2EbBbKN7Cu4SJXJ4Fs1D"
     },
     {
       "path": "favicon-16x16.png",
@@ -465,10 +465,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 185311,
-      "sha256": "97ecc92c39cf8f812b62d6182bed3e949e582b2347c340ff762adf6e9cedae46",
-      "sha384": "ce2b53a8962e2d8c978826c2a247a1f56918ae56bd20786cefbaf2f3d568e097d929fb104d1c0d57b641d2b814131114",
-      "sri": "sha384-zitTqJYuLYyXiCbCokeh9WkYrla9IHhs77ry89Vo4JfZKfsQTRwNV7ZB0rgUExEU"
+      "size_bytes": 190156,
+      "sha256": "79e1f9d6e5b8658ef59526eb3c1dc824a6edf05df897afac5d5999c7ef645e72",
+      "sha384": "0a2f97f2e54c9efa89018ecd6afc44617f17320780698db3aba449c432f0fcd43acf5e75a01b51fb57630bfa09edea26",
+      "sri": "sha384-Ci+X8uVMnvqJAY7NavxEYX8XMgeAaY2zq6RJxDLw/NQ6z151oBtR+1djC/oJ7eom"
     },
     {
       "path": "tools/set_stripe_links.py",
