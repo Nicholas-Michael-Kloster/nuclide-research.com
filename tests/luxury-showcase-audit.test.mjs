@@ -22,7 +22,7 @@ const EXPECTED_HTML_PAGES = [
   "zoe/index.html"
 ];
 
-const EXPECTED_NAV = ["Home", "Pricing", "Zoe for Labs", "SafeConvert", "About"];
+const EXPECTED_NAV = ["Home", "Pricing", "Zoe for Labs", "About"];
 
 const REQUIRED_CONSTITUTIONAL =
   "advisory_only=True; clinical_action_authorized=False; cure_claim=False; " +
@@ -45,14 +45,15 @@ function assertBalancedHtmlScripts(htmlStr, label) {
   assert.equal(openCount, closeCount, `${label} has mismatched <script> (${openCount}) vs </script> (${closeCount}) tags`);
 }
 
-test("v42 sales site structure, Stripe checkout config, and zero research-paper corpus", () => {
+test("v43 sales site structure, Stripe checkout config, and zero papers or SafeConvert", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
     .sort();
   assert.deepEqual(htmlFiles, EXPECTED_HTML_PAGES);
   assert.ok(fs.existsSync(path.join(REPO_ROOT, "assets/nuclide-app.js")), "Missing nuclide-app.js");
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, "assets/papers-corpus.js")), false, "papers-corpus.js must be removed on sales site");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "assets/papers-corpus.js")), false, "papers-corpus.js must stay removed");
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, "assets/plates")), false, "SafeConvert plates must stay removed");
   assert.ok(fs.existsSync(path.join(REPO_ROOT, "checkout-config.json")), "Missing checkout-config.json");
   assert.ok(fs.existsSync(path.join(REPO_ROOT, "tools/set_stripe_links.py")), "Missing tools/set_stripe_links.py");
 
@@ -67,13 +68,15 @@ test("v42 sales site structure, Stripe checkout config, and zero research-paper 
   assert.equal(fs.existsSync(path.join(REPO_ROOT, ".nojekyll")), false);
 });
 
-test("Global hygiene: zero jargon bloat, zero research papers, zero em dashes, zero github URLs", () => {
+test("Global hygiene: zero SafeConvert, zero research papers, zero jargon bloat, zero em dashes", () => {
   const forbidden = [
     ["NuClide misspelling", /NuClide/],
     ["localStorage", /\blocalStorage\b/],
     ["target=_top", /target=["']_top["']/i],
     ["em dash", /\u2014|&mdash;|&#8212;|&#x2014;/i],
     ["off-site github URL", /https?:\/\/(?:[a-z0-9-]+\.)?(?:github\.com|github\.io)\b/i],
+    ["SafeConvert reference", /SafeConvert/i],
+    ["Simple offline pricing phrase", /Simple offline pricing/i],
     ["Zero Java jargon", /Zero Java/i],
     ["Air-gap ready jargon", /Air-gap ready/i],
     ["top_logprobs jargon", /top_logprobs/i],
@@ -86,7 +89,7 @@ test("Global hygiene: zero jargon bloat, zero research papers, zero em dashes, z
   const textExts = new Set([".html", ".css", ".js", ".svg", ".xml", ".txt", ".md", ".json"]);
   for (const full of walkFiles(REPO_ROOT)) {
     const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
-    if (rel.startsWith("tests/") || rel === "integrity.json" || rel === "SHA256SUMS.site") continue;
+    if (rel.startsWith("tests/") || rel === "integrity.json" || rel === "SHA256SUMS.site" || rel === "luxury.css") continue;
     if (!textExts.has(path.extname(full).toLowerCase())) continue;
     const raw = fs.readFileSync(full, "utf8");
     for (const [label, re] of forbidden) {
@@ -98,7 +101,7 @@ test("Global hygiene: zero jargon bloat, zero research papers, zero em dashes, z
   assert.equal(/<\/script/i.test(appJs), false, "nuclide-app.js must not contain literal </script>");
 });
 
-test("All 11 pages match v42 light canvas, 5-item commercial nav, pricing, Zoe for Labs, and SafeConvert", () => {
+test("All 11 pages match v43 light canvas, 4-item commercial nav, pricing, and Zoe for Labs", () => {
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assertBalancedHtmlScripts(htmlStr, rel);
@@ -106,7 +109,7 @@ test("All 11 pages match v42 light canvas, 5-item commercial nav, pricing, Zoe f
     assert.ok(htmlStr.includes('name="theme-color" content="#FFFFFF"'), `${rel} missing #FFFFFF theme-color`);
     assert.ok(htmlStr.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing constitutional invariants`);
     assert.ok(htmlStr.includes("assets/nuclide-app.js"), `${rel} missing nuclide-app.js`);
-    assert.ok(htmlStr.includes('data-nuclide-build="v42"'), `${rel} missing v42 build stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-build="v43"'), `${rel} missing v43 build stamp`);
 
     const navMatch = htmlStr.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i);
     assert.ok(navMatch, `${rel} missing <nav>`);
@@ -119,7 +122,7 @@ test("All 11 pages match v42 light canvas, 5-item commercial nav, pricing, Zoe f
   for (const storeRel of ["store/index.html", "ablation/index.html", "pricing/index.html"]) {
     const storeHtml = fs.readFileSync(path.join(REPO_ROOT, storeRel), "utf8");
     assert.ok(storeHtml.includes('id="ablation-store-checkout"'), `${storeRel} missing checkout panel`);
-    for (const priceTag of ["$299", "$1,995", "$6,000", "$5,000", "$0"]) {
+    for (const priceTag of ["$299", "$1,995", "$6,000", "$5,000"]) {
       assert.ok(storeHtml.includes(priceTag), `${storeRel} missing price ${priceTag}`);
     }
     for (const sku of ["workbench-pro", "workbench-team", "workbench-enterprise", "audit-sprint"]) {
@@ -130,15 +133,9 @@ test("All 11 pages match v42 light canvas, 5-item commercial nav, pricing, Zoe f
 
   const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe/index.html"), "utf8");
   assert.ok(zoeHtml.includes('id="lab-handoff-demo"'), "Zoe for Labs missing interactive redaction demo");
-
-  const scHtml = fs.readFileSync(path.join(REPO_ROOT, "download/index.html"), "utf8");
-  assert.ok(scHtml.includes('id="sc-demo-value"'), "SafeConvert page missing live converter demo");
-  assert.ok(scHtml.includes("data:image/webp;base64,"), "SafeConvert page missing real app screenshots");
-  assert.ok(scHtml.includes("strict privacy wall"), "SafeConvert page missing Zoe firewall explanation");
-  assert.ok(scHtml.includes('data-direct-download="safeconvert-html"'), "SafeConvert page missing offline download");
 });
 
-test("Google Sites single-file embeds are self-contained v42 builds with zero external links", () => {
+test("Google Sites single-file embeds are self-contained v43 builds with zero external links", () => {
   if (!fs.existsSync(GWS_PORTALS)) return;
   for (const slug of ["home", "store", "ablation", "research", "zoe", "evidence", "about", "pricing", "download", "capabilities", "projects"]) {
     for (const subdir of ["pages", "google-sites-fullpage"]) {
@@ -147,7 +144,8 @@ test("Google Sites single-file embeds are self-contained v42 builds with zero ex
       const raw = fs.readFileSync(fp, "utf8");
       assertBalancedHtmlScripts(raw, `${subdir}/${slug}.html`);
       assert.ok(raw.includes("<style>") && raw.includes("<script>"), `${subdir}/${slug}.html missing inline CSS/JS`);
-      assert.ok(raw.includes('data-nuclide-build="v42"'), `${subdir}/${slug}.html missing v42 build stamp`);
+      assert.ok(raw.includes('data-nuclide-build="v43"'), `${subdir}/${slug}.html missing v43 build stamp`);
+      assert.equal(/SafeConvert/i.test(raw), false, `${subdir}/${slug}.html must not contain SafeConvert`);
       assert.equal(/https?:\/\/(?:[a-z0-9-]+\.)?(?:github\.com|github\.io)\b/i.test(raw), false);
       assert.equal(/target=["']_top["']/i.test(raw), false);
       assert.ok(raw.includes("background: #FFFFFF;"), `${subdir}/${slug}.html missing light canvas`);

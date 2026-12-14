@@ -1,16 +1,15 @@
 # nuclide-research.com
 
-Static website builder and Google Sites embed compiler for **[www.nuclide-research.com](https://www.nuclide-research.com/)** (`v42`, zero CDNs, zero external tracking).
+Static website builder and Google Sites embed compiler for **[www.nuclide-research.com](https://www.nuclide-research.com/)** (`v43`, zero CDNs, zero external tracking).
 
 ## Pages
 
 | Nav Tab | Route | Focus |
 | :--- | :--- | :--- |
-| **Home** | `/` | Overview of Nuclide Workbench, Zoe for Labs, SafeConvert, and Cisco PSIRT track record. |
-| **Pricing** | `/ablation` (aliases `/store`, `/pricing`) | Individual Pro (`$299`), Team / Lab (`$1,995/yr`), Enterprise (`$6,000/yr`), On-Site Setup Sprint (`$5,000 - $15,000`), and checkout / quote builder. |
-| **Zoe for Labs** | `/zoe` | Private local AI for research labs plus interactive browser redaction and local re-hydration demo. |
-| **SafeConvert** | `/download` | SafeConvert two-layer screenshots, Zoe Mobile privacy wall, live converter demo, and offline HTML download. |
-| **About** | `/about` | Company background, Cisco PSIRT track record, and direct sales contact (`ablation@nuclide-research.com`). |
+| **Home** | `/` | Overview of Nuclide Workbench, Zoe for Labs, pricing summary, and Cisco PSIRT track record. |
+| **Pricing** | `/ablation` (aliases `/store`, `/pricing`, `/download`, `/projects`) | Individual Pro (`$299`), Team / Lab (`$1,995/yr`), Enterprise (`$6,000/yr`), On-Site Setup Sprint (`$5,000 - $15,000`), and checkout / invoice form. |
+| **Zoe for Labs** | `/zoe` (alias `/research`) | Private local AI for research labs plus interactive browser redaction and local re-hydration demo. |
+| **About** | `/about` (aliases `/capabilities`, `/evidence`) | Company background, Cisco PSIRT track record, and direct sales contact (`ablation@nuclide-research.com`). |
 
 ## Commands
 

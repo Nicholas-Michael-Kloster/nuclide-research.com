@@ -117,10 +117,10 @@ def main() -> int:
 
                     checks = {
                         "canvas_light_ffffff": metrics["htmlBg"] == "rgb(255, 255, 255)" and metrics["bodyBg"] == "rgb(255, 255, 255)",
-                        "v42_build": metrics["buildAttr"] == "v42",
+                        "v43_build": metrics["buildAttr"] == "v43",
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
-                        "exact_5_nav": metrics["navLinks"] == ["Home", "Pricing", "Zoe for Labs", "SafeConvert", "About"],
+                        "exact_4_nav": metrics["navLinks"] == ["Home", "Pricing", "Zoe for Labs", "About"],
                         "no_target_top": metrics["targetTopLinks"] == 0,
                         "clean_text": not (metrics["hasEmDash"] or metrics["hasNuClide"]),
                         "zero_broken_images": metrics["brokenImages"] == 0,

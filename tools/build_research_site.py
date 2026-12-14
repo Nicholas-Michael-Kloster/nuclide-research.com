@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Build the v42 commercial website and Google Sites Full-Page Embeds.
+"""Build the v43 commercial website and Google Sites Full-Page Embeds.
 
-Pure Python 3 standard library. Plain-English sales focus: Nuclide Workbench,
-Zoe for Research Labs (with live local redaction demo), and SafeConvert + Zoe.
-Zero research papers, zero CDNs, zero em dashes.
+Pure Python 3 standard library. Plain-English sales focus: Nuclide Workbench and
+Zoe for Research Labs. Zero research papers, zero SafeConvert, zero CDNs, zero em dashes.
 """
 
 from __future__ import annotations
 
 import argparse
-import base64
 import datetime
 import html
 import json
@@ -39,41 +37,40 @@ NAV_ITEMS = [
     ("home", "Home"),
     ("ablation", "Pricing"),
     ("zoe", "Zoe for Labs"),
-    ("download", "SafeConvert"),
     ("about", "About"),
 ]
 
 PAGES = [
     ("home", "index.html", "home",
      "Nuclide Research",
-     "Private local AI for research labs, offline security tools for engineering teams, and SafeConvert."),
+     "Private local AI for research labs and security software for engineering teams."),
     ("ablation", "ablation/index.html", "ablation",
      "Pricing · Nuclide Workbench",
-     "License Nuclide Workbench: $299 Individual Pro, $1,995/yr Team or Lab (5 seats), $6,000/yr Enterprise (25 seats), or book a setup sprint."),
+     "License Nuclide Workbench: $299 Individual Pro, $1,995/yr Team or Lab (5 seats), $6,000/yr Enterprise (25 seats), or book an on-site setup."),
     ("store", "store/index.html", "ablation",
      "Pricing · Nuclide Workbench",
      "Buy Nuclide Workbench Pro ($299), Team/Lab ($1,995/yr), Enterprise ($6,000/yr), or On-Site Setup Sprint."),
     ("pricing", "pricing/index.html", "ablation",
      "Pricing · Nuclide Workbench",
      "Compare Individual Pro ($299), Team/Lab ($1,995/yr), and Enterprise ($6,000/yr) plans."),
+    ("download", "download/index.html", "ablation",
+     "Pricing · Nuclide Workbench",
+     "License and download Nuclide Workbench for your workstation, team, or research lab."),
+    ("projects", "projects/index.html", "ablation",
+     "Pricing · Nuclide Workbench",
+     "Nuclide Workbench plans for individual engineers, 5-seat teams or labs, and 25-seat enterprise sites."),
     ("zoe", "zoe/index.html", "zoe",
      "Zoe for Labs · Private Local AI",
      "Use AI in your research lab without uploading unpublished work to cloud AI providers. Local workspaces plus selective redaction."),
-    ("download", "download/index.html", "download",
-     "SafeConvert · Offline Unit Converter & Safety App",
-     "Everyday unit converter on the surface, offline safety companion underneath. Standalone or built into Zoe Mobile."),
+    ("research", "research/index.html", "zoe",
+     "Zoe for Labs · Private Local AI",
+     "Private local AI for research labs with isolated per-researcher workspaces and selective redaction."),
     ("about", "about/index.html", "about",
      "About & Contact",
      "Independent software studio building local-first AI for labs and offline security tools."),
     ("capabilities", "capabilities/index.html", "about",
      "About & Contact",
      "Independent software studio building local-first AI for labs and offline security tools."),
-    ("research", "research/index.html", "zoe",
-     "Zoe for Labs · Private Local AI",
-     "Private local AI for research labs with isolated per-researcher workspaces and selective redaction."),
-    ("projects", "projects/index.html", "ablation",
-     "Pricing · Nuclide Workbench",
-     "Nuclide Workbench plans for individual engineers, 5-seat teams or labs, and 25-seat enterprise sites."),
     ("evidence", "evidence/index.html", "about",
      "About & Contact",
      "Track record, Cisco PSIRT disclosures, and direct purchasing contact."),
@@ -123,16 +120,16 @@ WORKBENCH_TIERS = [
         "price_display": "$299",
         "unit": "one-time",
         "note": "Includes 1 year of updates + Zoe extras",
-        "hook": "For solo engineers and researchers who want the complete offline suite.",
+        "hook": "For solo engineers and researchers who want the complete local suite.",
         "dark": False,
         "featured": True,
         "cta_label": "Buy Pro · $299",
         "stripe_cta_label": "Checkout · $299",
         "secondary_label": "Configure Order",
         "bullets": [
-            "All 5 tools: Binary Analysis, AI Tool Firewall, Agent Forensics, Encryption Auditor, and Private Lab Vault.",
+            "All 6 tools: Binary Analysis, AI Tool Firewall, Agent Forensics, Encryption Auditor, Private Lab Vault, and Zoe Local Assistant.",
             "Includes Zoe mobile and desktop extras.",
-            "Works completely offline on Linux, macOS, and Windows.",
+            "Runs locally on Linux, macOS, and Windows with no internet required.",
             "1 seat with 12 months of updates.",
         ],
     },
@@ -154,7 +151,7 @@ WORKBENCH_TIERS = [
             "5 seats for Nuclide Workbench desktop and command-line tools.",
             "5 isolated Zoe Lab Vault workspaces with local redaction and audit logs.",
             "Automated security and encryption checks for your build pipeline.",
-            "Priority email support and offline team packages.",
+            "Priority email support and team release packages.",
         ],
     },
     {
@@ -182,7 +179,7 @@ WORKBENCH_TIERS = [
 
 WORKBENCH_MODULES = [
     ("01", "Binary Analysis (ABLATION)",
-     "Inspect firmware and compiled programs offline to locate security bugs and lower cloud AI review costs."),
+     "Inspect firmware and compiled programs locally to locate security bugs and lower cloud AI review costs."),
     ("02", "AI Tool Firewall (KEVLAR)",
      "Sits between your AI assistant and third-party tools to block prompt injections and stop credential leaks."),
     ("03", "Agent & Host Forensics (CEROTTO)",
@@ -227,13 +224,6 @@ def load_checkout_config() -> dict[str, object]:
     if cfg_p.is_file():
         return json.loads(cfg_p.read_text(encoding="utf-8"))
     return {"stripe_payment_link": "", "stripe_links": {}, "sales_email": CONTACT}
-
-
-def load_plate_data_uri(filename: str) -> str:
-    raw = (REPO_ROOT / "assets" / "plates" / filename).read_bytes()
-    b64 = base64.b64encode(raw).decode("ascii")
-    mime = "image/webp" if filename.endswith(".webp") else "image/png"
-    return f"data:{mime};base64,{b64}"
 
 
 def emblem(cls: str, size: int) -> str:
@@ -306,16 +296,15 @@ def render_tier_card(tier: dict[str, object], stripe_links: dict[str, str], work
 def render_home_price_card(ctx: Ctx) -> str:
     return (
         '<aside class="store-spec-card" aria-label="Plans at a glance">'
-        '<div class="store-spec-head"><strong>Plans</strong><span>Offline Software</span></div>'
+        '<div class="store-spec-head"><strong>Plans</strong><span>Pricing</span></div>'
         '<ul class="store-spec-list">'
         '<li><span class="store-spec-k">Pro (1 Seat)</span><span class="store-spec-v">$299 one-time</span></li>'
         '<li><span class="store-spec-k">Team / Lab (5 Seats)</span><span class="store-spec-v">$1,995 / year</span></li>'
         '<li><span class="store-spec-k">Enterprise (25 Seats)</span><span class="store-spec-v">$6,000 / year</span></li>'
         '<li><span class="store-spec-k">On-Site Setup</span><span class="store-spec-v">$5,000 - $15,000</span></li>'
-        '<li><span class="store-spec-k">SafeConvert</span><span class="store-spec-v">Free</span></li>'
         '</ul>'
         '<div class="store-spec-foot">'
-        '<span>No cloud lock-in or tracking</span>'
+        '<span>Runs locally on your machine</span>'
         f'<a class="btn-inline-sm" href="{ctx.page("ablation")}"{ctx.internal_attrs()}>Compare Plans</a>'
         '</div></aside>'
     )
@@ -323,37 +312,25 @@ def render_home_price_card(ctx: Ctx) -> str:
 
 def body_home(ctx: Ctx) -> str:
     out = [hero(
-        "Local-First AI &amp; Offline Security Software",
+        "Local-First AI &amp; Security Software",
         "Keep sensitive work on your own machines.",
-        "Nuclide Workbench gives security teams offline analysis tools and gives research labs private local AI with controlled redaction before using external AI.",
+        "Nuclide Workbench gives security teams local analysis tools and gives research labs private local AI with controlled redaction before using external AI.",
         btn(ctx, "ablation", "See Pricing", "btn-primary")
         + btn(ctx, "zoe", "Zoe for Labs", "btn-secondary"),
         stage_html=render_home_price_card(ctx),
     )]
 
-    products = (
-        '<div class="editorial-triptych">'
-        '<div class="triptych-col">'
-        '<div class="triptych-num">01</div>'
-        '<h3>Nuclide Workbench</h3>'
-        '<p>Binary analysis, AI tool firewall, agent forensics, encryption auditing, and private lab workspaces in one offline package. Starts at $299.</p>'
-        f'<a class="editorial-link" href="{ctx.page("ablation")}"{ctx.internal_attrs()}>View Pricing &amp; Buy &rarr;</a>'
-        '</div>'
-        '<div class="triptych-col">'
-        '<div class="triptych-num">02</div>'
-        '<h3>Zoe for Research Labs</h3>'
-        '<p>Let every scientist in the lab use local AI without handing unpublished research to Anthropic, Google, or OpenAI. Redact sensitive terms before sharing anything outside.</p>'
-        f'<a class="editorial-link" href="{ctx.page("zoe")}"{ctx.internal_attrs()}>Try Lab Redaction Demo &rarr;</a>'
-        '</div>'
-        '<div class="triptych-col">'
-        '<div class="triptych-num">03</div>'
-        '<h3>SafeConvert</h3>'
-        '<p>An everyday unit converter on the surface and a hidden offline safety companion underneath. Works standalone or built into Zoe Mobile with strict privacy isolation.</p>'
-        f'<a class="editorial-link" href="{ctx.page("download")}"{ctx.internal_attrs()}>See How SafeConvert Works &rarr;</a>'
-        '</div>'
-        '</div>'
-    )
-    out.append(band("Products", "Three clear tools. Zero tracking.", "", products, "home-products"))
+    products = '<div class="grid-2">' + "".join([
+        card("Nuclide Workbench",
+             "Binary analysis, AI tool firewall, agent forensics, encryption auditing, and private lab workspaces in one local package. Starts at $299.",
+             f'<div class="card-foot">{btn(ctx, "ablation", "View Pricing & Buy", "btn-primary")}</div>',
+             featured=True),
+        card("Zoe for Research Labs",
+             "Let every scientist in the lab use local AI without handing unpublished research to Anthropic, Google, or OpenAI. Redact sensitive terms before sharing anything outside.",
+             f'<div class="card-foot">{btn(ctx, "zoe", "Try Lab Redaction Demo", "btn-secondary")}</div>',
+             featured=True),
+    ]) + "</div>"
+    out.append(band("Products", "What we build.", "", products, "home-products"))
 
     proofs = '<div class="proof-strip" aria-label="Published Cisco security advisories">' + "".join(
         f'<div class="proof-card {"proof-card-crit" if crit else "proof-card-high"}">'
@@ -388,16 +365,16 @@ def body_store(ctx: Ctx) -> str:
 
     out = [hero(
         "Nuclide Workbench",
-        "Simple offline pricing.",
-        "Every plan includes all five tools, offline installation, and zero cloud tracking.",
+        "Buy once for yourself, or license your team.",
+        "Every plan includes all six local tools with no tracking or cloud lock-in.",
         '<a class="btn btn-primary" href="#sec-store-pricing">Choose a Plan ' + ARROW + "</a>"
-        + '<a class="btn btn-secondary" href="#ablation-store-checkout">Order / Net-30 Quote</a>',
+        + '<a class="btn btn-secondary" href="#ablation-store-checkout">Request Invoice</a>',
     )]
 
     pricing_cards = '<div class="grid-3 pricing-ladder">' + "".join(
         render_tier_card(tier, stripe_links, worker_url) for tier in WORKBENCH_TIERS
     ) + "</div>"
-    out.append(band("Pricing", "Pick the tier that fits your team or lab.", "", pricing_cards, "store-pricing"))
+    out.append(band("Pricing", "Plans.", "", pricing_cards, "store-pricing"))
 
     mod_cards = '<div class="grid-2">' + "".join(
         f'<div class="card"><span class="tier-badge">TOOL {num}</span><h3>{title}</h3><p>{desc}</p></div>'
@@ -408,7 +385,7 @@ def body_store(ctx: Ctx) -> str:
     sprint_link = stripe_links.get("audit-sprint", "")
     sprint_live = sprint_link.startswith("https://") or worker_url.startswith("https://")
     sprint_cta = "Pay $5,000 Deposit" if sprint_live else "Book Setup Sprint ($5,000 Deposit)"
-    extras = '<div class="grid-2">' + "".join([
+    sprint_card = (
         '<div class="card product-card card-featured" id="tier-audit-sprint" data-tier-card="audit-sprint">'
         '<div class="product-top"><span class="tier-badge tier-badge-accent">HANDS-ON SETUP</span><span class="platform-pill">1-2 Weeks</span></div>'
         '<h3>On-Site Setup Sprint</h3>'
@@ -422,18 +399,9 @@ def body_store(ctx: Ctx) -> str:
         '<div class="card-foot">'
         f'<button type="button" class="btn btn-primary" data-checkout-sku="audit-sprint">{esc(sprint_cta)} {ARROW}</button>'
         '<button type="button" class="btn btn-secondary" data-select-tier="audit-sprint">Request Quote</button>'
-        '</div></div>',
-
-        '<div class="card product-card">'
-        '<div class="product-top"><span class="tier-badge">FREE</span><span class="platform-pill">Android · Apple · Web</span></div>'
-        '<h3>SafeConvert</h3>'
-        '<div class="price-line"><span class="price-num">$0</span><span class="price-unit">free personal safety app</span></div>'
-        '<p class="why-hook">An everyday unit converter with a hidden offline safety companion. Free forever, no ads, no tracking.</p>'
-        '<div class="card-foot">'
-        f'{btn(ctx, "download", "See How SafeConvert Works", "btn-secondary")}'
-        '</div></div>',
-    ]) + "</div>"
-    out.append(band("Setup &amp; Free App", "Need direct setup help?", "", extras, "store-sprint"))
+        '</div></div>'
+    )
+    out.append(band("Direct Setup", "Hands-on installation.", "", sprint_card, "store-sprint"))
 
     tier_chips_html = "".join([
         '<button type="button" class="cart-chip is-active" data-tier-toggle="workbench-pro" aria-pressed="true"><span>Pro (1 Seat)</span><span class="cart-chip-price">$299</span></button>',
@@ -464,7 +432,7 @@ def body_store(ctx: Ctx) -> str:
   </div>
   <div class="quote-summary" aria-label="Order summary">
     <div class="summary-row"><span>Plan</span><strong id="summary-product">Nuclide Workbench Pro</strong></div>
-    <div class="summary-row"><span>Includes</span><strong id="summary-scope">1 seat · Security tools + Private Lab Vault + Zoe extras</strong></div>
+    <div class="summary-row"><span>Includes</span><strong id="summary-scope">1 seat · All 6 tools + Zoe extras</strong></div>
     <div class="summary-total"><span id="summary-total-label">One-Time Total</span><span id="summary-total-amount" class="total-amount">$299 USD</span></div>
     <button type="button" id="btn-buy-ablation" class="btn btn-primary">Buy Pro &middot; $299 {ARROW}</button>
     <button type="button" id="btn-copy-ablation-quote" class="btn btn-secondary">Copy $299 Quote / PO</button>
@@ -487,7 +455,7 @@ def body_zoe_labs(ctx: Ctx) -> str:
 
     steps = '<div class="grid-3">' + "".join([
         card("1. Private Workspace Per Person",
-             "Every scientist works locally with Zoe and 9 specialized helpers covering sequences, 3D imaging, math, optics, privacy checks, figures, and offline notes. Nothing uploads silently."),
+             "Every scientist works locally with Zoe and 9 specialized helpers covering sequences, 3D imaging, math, optics, privacy checks, figures, and local notes. Nothing uploads silently."),
         card("2. Share Only With Chosen Teammates",
              "Combine selected summaries into a shared lab meeting view when collaborating, then split back to private notebooks with no data bleed."),
         card("3. Redact Before Using External AI",
@@ -542,102 +510,10 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
     return "\n".join(out)
 
 
-def body_safeconvert(ctx: Ctx) -> str:
-    p1_uri = load_plate_data_uri("safeconvert-layer1-cover.webp")
-    p2_uri = load_plate_data_uri("safeconvert-layer2-companion.webp")
-    p3_uri = load_plate_data_uri("safeconvert-layer2-lower.webp")
-
-    out = [hero(
-        "SafeConvert &middot; Free App",
-        "Unit converter on the surface. Offline safety app underneath.",
-        "Looks and works like an ordinary unit converter with zero ads or tracking. Typing 911 opens a private offline safety companion. Runs standalone or built directly inside Zoe Mobile.",
-        '<button type="button" class="btn btn-primary" data-direct-download="safeconvert-html">Download Offline File ' + ARROW + "</button>"
-        + '<a class="btn btn-secondary" href="#sec-safeconvert-demo">Try Live Demo</a>',
-    )]
-
-    sc_plates = (
-        '<div class="sc-plate-grid" aria-label="SafeConvert screenshots">'
-        '<div class="sc-plate-card">'
-        '<span class="sc-plate-step">Step 1 &middot; Everyday Cover</span>'
-        f'<div class="sc-phone-frame"><img src="{p1_uri}" width="360" height="737" alt="SafeConvert everyday unit converter cover screen"></div>'
-        '<h3>Ordinary Unit Converter</h3>'
-        '<p>Converts length, weight, temperature, volume, speed, area, data, and time. Normal numbers never trigger the safety layer.</p>'
-        '</div>'
-        '<div class="sc-plate-card">'
-        '<span class="sc-plate-step">Step 2 &middot; Type 911</span>'
-        f'<div class="sc-phone-frame"><img src="{p2_uri}" width="360" height="737" alt="SafeConvert hidden safety companion after entering 911"></div>'
-        '<h3>Hidden Safety Companion</h3>'
-        '<p>Typing 911 (or 991, 119, 999, 111, or 9.11) opens local emergency guides for 8 regions in 5 languages, private trusted contacts, Kids Mode, and calming tools.</p>'
-        '</div>'
-        '<div class="sc-plate-card">'
-        '<span class="sc-plate-step">Step 3 &middot; Private Vault &amp; Instant Exit</span>'
-        f'<div class="sc-phone-frame"><img src="{p3_uri}" width="360" height="737" alt="SafeConvert private proof vault, offline Bluetooth help beacon, and exit guidance"></div>'
-        '<h3>Vault, Bluetooth Alert &amp; Instant Exit</h3>'
-        '<p>Password-locked private notes and recordings (never saved to your camera roll), short-range offline Bluetooth help beacon, and instant return to converter on EXIT, Back, or app switch.</p>'
-        '</div>'
-        '</div>'
-    )
-    out.append(band("What It Does", "See both layers in action.", "", sc_plates, "safeconvert-screens"))
-
-    zoe_bridge = '<div class="grid-3">' + "".join([
-        card("Works Standalone or Inside Zoe",
-             "Use SafeConvert on its own (Android, Apple, or single offline HTML file) or open it with one tap from Zoe Mobile's home screen and Safety tab."),
-        card("Strictly Blocked From Syncing",
-             "Inside Zoe Mobile, a strict privacy wall blocks SafeConvert notes, contacts, and logs from ever leaving the phone or syncing to desktop or cloud."),
-        card("Zero Internet Permission &amp; Screen Shield",
-             "The Android app requests zero internet permission, disables cloud backup, and blocks screenshots and app-switcher previews whenever the safety layer is open."),
-    ]) + "</div>"
-    out.append(band("SafeConvert + Zoe", "How it works with Zoe.", "", zoe_bridge, "safeconvert-zoe"))
-
-    sc_demo_html = """<div class="sc-demo-box" aria-label="Interactive SafeConvert Demo">
-  <div>
-    <span class="tier-badge tier-badge-accent">LIVE PREVIEW &middot; ZERO NETWORK ACTIVITY</span>
-    <h3>Try It Right Here</h3>
-    <p class="band-desc mb-20">Convert any number, or enter <strong>911</strong> (or <strong>9.11</strong>) to test the hidden layer. Tap <strong>EXIT</strong> or press <strong>ESC</strong> to snap back.</p>
-    <div class="field-group">
-      <label class="field-label" for="sc-demo-value">Value (Try 100, or type 911)</label>
-      <input id="sc-demo-value" class="text-input" type="text" value="100">
-    </div>
-    <div class="field-group">
-      <label class="field-label" for="sc-demo-unit">Units</label>
-      <select id="sc-demo-unit" class="text-input">
-        <option value="in-cm">Inches to Centimeters</option>
-        <option value="km-mi">Kilometers to Miles</option>
-        <option value="kg-lb">Kilograms to Pounds</option>
-        <option value="c-f">Celsius to Fahrenheit</option>
-        <option value="l-gal">Liters to Gallons</option>
-        <option value="kmh-ms">km/h to m/s</option>
-        <option value="b-kib">Bytes to KiB</option>
-        <option value="hr-min">Hours to Minutes</option>
-      </select>
-    </div>
-    <p id="sc-demo-result" class="price-note sc-result-line">100 in = 254.0000 cm</p>
-    <button type="button" class="btn btn-primary" data-direct-download="safeconvert-html">Download SafeConvert-Offline.html</button>
-  </div>
-  <div>
-    <div id="sc-demo-safety-pane" class="sc-safety-layer is-hidden">
-      <span class="modal-kicker">SAFETY LAYER OPEN LOCALLY</span>
-      <h3 class="sc-safety-title">Discreet Safety Companion</h3>
-      <ul class="feature-list">
-        <li><span><strong>8 Regions / 5 Languages:</strong> US (911), EU (112), UK (999), Canada, Australia, LATAM, India, Global.</span></li>
-        <li><span><strong>Private Storage:</strong> Notes, contacts, and logs stay strictly on device and never sync to Zoe desktop.</span></li>
-      </ul>
-      <button type="button" id="sc-demo-quick-exit" class="btn btn-secondary">EXIT</button>
-    </div>
-    <div class="card mt-14">
-      <h3>No Account or App-Store Trail</h3>
-      <p>Saves as a single offline HTML file that opens in any phone or laptop browser with zero logins and zero tracking.</p>
-    </div>
-  </div>
-</div>"""
-    out.append(band("Try SafeConvert", "Test the unit converter and 911 trigger.", "", sc_demo_html, "safeconvert-demo"))
-    return "\n".join(out)
-
-
 def body_about(ctx: Ctx) -> str:
     out = [hero(
         "About",
-        "Private AI and offline security software.",
+        "Private AI and security software.",
         "Founded by Nicholas Michael Kloster. We build practical local-first tools for security engineers and independent research labs.",
         btn(ctx, "ablation", "See Pricing", "btn-primary")
         + f'<a class="btn btn-secondary" href="mailto:{CONTACT}">Email Sales</a>',
@@ -649,7 +525,7 @@ def body_about(ctx: Ctx) -> str:
         card("Direct Sales &amp; Invoices",
              f'Questions, Net-30 purchase orders, and on-site lab setup requests: <a href="mailto:{CONTACT}">{CONTACT}</a>.'),
         card("Clear Boundaries",
-             "Advisory software only. Not medical, clinical, legal, or emergency dispatch advice. Biological models require independent lab validation."),
+             "Advisory software only. Not medical, clinical, or legal advice. Biological models require independent lab validation."),
     ]) + "</div>"
     out.append(band("Company", "Straightforward software, direct support.", "", cards, "about-info"))
     return "\n".join(out)
@@ -660,10 +536,10 @@ BODIES = {
     "ablation": body_store,
     "store": body_store,
     "pricing": body_store,
+    "download": body_store,
     "projects": body_store,
     "zoe": body_zoe_labs,
     "research": body_zoe_labs,
-    "download": body_safeconvert,
     "about": body_about,
     "capabilities": body_about,
     "evidence": body_about,
@@ -731,7 +607,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         head
         + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n'
         + header(ctx, active_nav)
-        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v42">\n'
+        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v43">\n'
         + BODIES[slug](ctx)
         + "\n  </main>\n"
         + footer(ctx)
@@ -766,18 +642,18 @@ def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, ap
         + head_common(title, desc, EMBED_CSP)
         + f'  <link rel="canonical" href="{canon}">\n'
         + f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
-        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v42">\n'
+        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v43">\n'
         + BODIES[slug](ctx)
         + f"\n  </main>\n{foot}\n  <script>{safe_inline_script(app_js)}</script>\n</body>\n</html>\n"
     )
 
 
 def write_sitemap(today: str) -> None:
-    primary_slugs = ["home", "ablation", "zoe", "download", "about"]
+    primary_slugs = ["home", "ablation", "zoe", "about"]
     urls = []
     for slug in primary_slugs:
         loc = "https://nuclide-research.com/" + ("" if slug == "home" else f"{slug}/")
-        pri = "1.00" if slug in {"home", "ablation", "zoe", "download"} else "0.85"
+        pri = "1.00" if slug in {"home", "ablation", "zoe"} else "0.85"
         urls.append(
             f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n"
             f"    <changefreq>weekly</changefreq>\n    <priority>{pri}</priority>\n  </url>"

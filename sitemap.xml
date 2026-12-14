@@ -19,12 +19,6 @@
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/download/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
-  </url>
-  <url>
     <loc>https://nuclide-research.com/about/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>

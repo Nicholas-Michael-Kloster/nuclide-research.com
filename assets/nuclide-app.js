@@ -1,4 +1,4 @@
-/* v42 Sales Checkout, Lab Redaction Demo & SafeConvert Interactive Preview */
+/* v43 Sales Checkout & Local Lab Redaction Demo */
 (function () {
   "use strict";
 
@@ -11,8 +11,8 @@
       priceWithUnit: "$299 USD",
       billingLabel: "One-time payment (v1.x)",
       totalLabel: "One-Time Total",
-      scopeLabel: "1 seat · Security tools + Private Lab Vault + Zoe extras",
-      fulfillment: "Offline download + license key file",
+      scopeLabel: "1 seat · All 6 tools + Zoe extras",
+      fulfillment: "Local download package + license key file",
       ctaDefault: "Buy Pro · $299",
       ctaStripe: "Checkout · $299"
     },
@@ -25,7 +25,7 @@
       billingLabel: "Annual license (5 seats)",
       totalLabel: "Annual Total",
       scopeLabel: "5 seats · Security team or 5-person research lab",
-      fulfillment: "Offline team builds + 5-seat license file",
+      fulfillment: "Team download package + 5-seat license file",
       ctaDefault: "Buy Team · $1,995/yr",
       ctaStripe: "Subscribe · $1,995/yr"
     },
@@ -57,8 +57,6 @@
     }
   };
 
-  var TIER_IDS = ["workbench-pro", "workbench-team", "workbench-enterprise", "audit-sprint"];
-
   function copyToClipboard(text, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
@@ -78,18 +76,6 @@
     try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
     document.body.removeChild(ta);
     done(ok);
-  }
-
-  function triggerBlobDownload(filename, mime, content) {
-    var blob = new Blob([content], { type: mime });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
   }
 
   /* 1. Store Checkout & Order Builder */
@@ -441,103 +427,9 @@
     runScan();
   }
 
-  /* 3. Interactive SafeConvert Demo & Direct Download */
-  function initSafeConvert() {
-    var valInp = document.getElementById("sc-demo-value");
-    var modeSel = document.getElementById("sc-demo-unit");
-    var outRes = document.getElementById("sc-demo-result");
-    var safetyPane = document.getElementById("sc-demo-safety-pane");
-    var hideBtn = document.getElementById("sc-demo-quick-exit");
-    var CODES = { "911": 1, "991": 1, "919": 1, "199": 1, "119": 1, "191": 1, "999": 1, "111": 1 };
-
-    function isEmergencyCode(raw) {
-      var digits = raw.replace(/[^0-9]/g, "").replace(/^0+/, "");
-      return !!(CODES[raw] || CODES[digits]);
-    }
-
-    function updateConverter() {
-      if (!valInp || !outRes) return;
-      var raw = valInp.value.trim();
-      if (isEmergencyCode(raw)) {
-        if (safetyPane) safetyPane.classList.remove("is-hidden");
-        outRes.textContent = "Safety layer open locally. Tap EXIT or press ESC to return.";
-        return;
-      }
-      var num = parseFloat(raw);
-      if (isNaN(num)) {
-        outRes.textContent = "Enter a number above, or type 911 to test the hidden layer.";
-        return;
-      }
-      var unit = modeSel ? modeSel.value : "in-cm";
-      var res = "";
-      if (unit === "in-cm") res = num + " in = " + (num * 2.54).toFixed(4) + " cm";
-      else if (unit === "km-mi") res = num + " km = " + (num * 0.621371).toFixed(4) + " miles";
-      else if (unit === "kg-lb") res = num + " kg = " + (num * 2.20462).toFixed(4) + " lbs";
-      else if (unit === "c-f") res = num + " °C = " + ((num * 9 / 5) + 32).toFixed(2) + " °F";
-      else if (unit === "l-gal") res = num + " L = " + (num * 0.264172).toFixed(4) + " US gal";
-      else if (unit === "kmh-ms") res = num + " km/h = " + (num / 3.6).toFixed(4) + " m/s";
-      else if (unit === "b-kib") res = num + " Bytes = " + (num / 1024).toFixed(4) + " KiB";
-      else res = num + " hr = " + (num * 60).toFixed(2) + " min";
-      outRes.textContent = res;
-    }
-
-    if (valInp) valInp.addEventListener("input", updateConverter);
-    if (modeSel) modeSel.addEventListener("change", updateConverter);
-    if (hideBtn) {
-      hideBtn.addEventListener("click", function () {
-        if (safetyPane) safetyPane.classList.add("is-hidden");
-        if (valInp) valInp.value = "100";
-        updateConverter();
-      });
-    }
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && safetyPane && !safetyPane.classList.contains("is-hidden")) {
-        safetyPane.classList.add("is-hidden");
-        if (valInp) valInp.value = "100";
-        updateConverter();
-      }
-    });
-
-    var closeTag = function (name) { return "<" + "/" + name + ">"; };
-    var dlBtns = document.querySelectorAll("[data-direct-download]");
-    for (var i = 0; i < dlBtns.length; i += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          var kind = btn.getAttribute("data-direct-download") || "";
-          if (kind === "safeconvert-html") {
-            var scHtml = [
-              "<" + "!DOCTYPE html><" + "html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
-              "<title>SafeConvert Unit Converter" + closeTag("title"),
-              "<style>body{background:#FFFFFF;color:#141416;font-family:system-ui,sans-serif;max-width:560px;margin:32px auto;padding:0 18px}",
-              ".card{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:22px;margin-bottom:16px}",
-              "input,select,button{font:inherit;padding:11px 14px;border-radius:8px;border:1px solid #D1D5DB;background:#FFFFFF;color:#141416;width:100%;box-sizing:border-box;margin-top:8px}",
-              "button{background:#141416;color:#FFFFFF;border-color:#141416;font-weight:600;cursor:pointer}.hide{display:none}" + closeTag("style") + closeTag("head") + "<body>",
-              "<div class='card'><h2>Unit Converter" + closeTag("h2"),
-              "<label>Value<input id='v' type='text' value='100'>" + closeTag("label"),
-              "<label>Units<select id='u'><option value='in'>Inches to Centimeters" + closeTag("option") + "<option value='km'>Kilometers to Miles" + closeTag("option") + "<option value='kg'>Kilograms to Pounds" + closeTag("option") + "<option value='c'>Celsius to Fahrenheit" + closeTag("option") + "<option value='l'>Liters to Gallons" + closeTag("option") + closeTag("select") + closeTag("label"),
-              "<p id='out' style='color:#1F6E4A;font-weight:600'>100 in = 254.0000 cm" + closeTag("p") + closeTag("div"),
-              "<div id='safe' class='card hide'><h3>Safety Companion (Offline)" + closeTag("h3"),
-              "<p>Zero network activity. Emergency lines: US/Canada 911 · UK 999 · EU 112 · AU 000." + closeTag("p"),
-              "<ul><li>Keep important notes and contacts in private storage." + closeTag("li") + "<li>Use an unmonitored phone whenever possible." + closeTag("li") + closeTag("ul"),
-              "<button id='exit' type='button'>EXIT" + closeTag("button") + closeTag("div"),
-              "<" + "script>var v=document.getElementById('v'),u=document.getElementById('u'),o=document.getElementById('out'),s=document.getElementById('safe');",
-              "var c={'911':1,'991':1,'919':1,'199':1,'119':1,'191':1,'999':1,'111':1};",
-              "function run(){var t=v.value.trim(),d=t.replace(/[^0-9]/g,'').replace(/^0+/,'');if(c[t]||c[d]){s.classList.remove('hide');o.textContent='Ready';return;}",
-              "var n=parseFloat(t);if(isNaN(n)){o.textContent='Enter a value';return;}",
-              "o.textContent=u.value==='in'?(n+' in = '+(n*2.54).toFixed(4)+' cm'):u.value==='km'?(n+' km = '+(n*0.621371).toFixed(4)+' mi'):u.value==='kg'?(n+' kg = '+(n*2.20462).toFixed(4)+' lb'):u.value==='c'?(n+' C = '+((n*9/5)+32).toFixed(2)+' F'):(n+' L = '+(n*0.264172).toFixed(4)+' gal');}",
-              "v.oninput=run;u.onchange=run;document.getElementById('exit').onclick=function(){s.classList.add('hide');v.value='100';run();};" + closeTag("script") + closeTag("body") + closeTag("html")
-            ].join("\n");
-            triggerBlobDownload("SafeConvert-Offline.html", "text/html;charset=utf-8", scHtml);
-          }
-        });
-      })(dlBtns[i]);
-    }
-  }
-
   function bootAll() {
     initStoreCheckout();
     initLabHandoffDemo();
-    initSafeConvert();
   }
 
   if (document.readyState === "loading") {
