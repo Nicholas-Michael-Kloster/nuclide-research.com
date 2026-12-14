@@ -814,9 +814,18 @@ def body_evidence(ctx: Ctx) -> str:
         card("CERN ISOLDE Archive Verification",
              "Verified read-only across HRS slit control (009556219900, 19 blocks, 30 symbols, 12 MC7 call edges) and ISCOOL RFQ control (065ecdf289c3, 18 VIs, TCP/102 RFC 1006 FETCH/WRITE to DB10/DB20; Ablation commit aa21afef01a0, 118/118 tests passing)."),
     ]) + "</div>"
+    fpga_cards = '<div class="grid-3">' + "".join([
+        card("Xilinx LTX & ChipScope CDC (ablation ltx)",
+             "Pure-Python Vivado JSON/XML .ltx and ISE ChipScope .cdc debug-probe analyzer recovering RTL bus slices, 64-bit Versal AXI_DEBUG_HUB_V1 NoC MMIO windows, runtime-writable VIO control injection nets, reference clock domains, and sibling .bit/.pdi correlations."),
+        card("ITSDAQ & GEP Versal Fleet Audit",
+             "Verified read-only across 41/41 debug-probe manifests (0 errors, 8,684 Track 4 RTL bits, 40 writable VIO probes at 0x3FFC0000000, 40.079679 MHz LHC clock), 1,294 ITSDAQ bitstreams + 22 .mcs PROMs (3 flash bus modes), and 85 GEP Versal tarballs, 19 PDIs, and 12 streamed .wic.gz images."),
+        card("HSIO Virtex-4 Streaming Verification",
+             "Bounded streaming verification of hsio_all.tar.gz (ec27b926fbc0, 492 files: 309 .bit + 183 .mcs, 2.20 GB) across Virtex-4 XC4VFX60 (0x01EB4093) and XC4VFX100 (0x01EE4093) with 100% bit-reversed PROM equivalence (Ablation commit d9ba018d2d44, 163/163 tests passing)."),
+    ]) + "</div>"
     return "\n".join([
         body_about(ctx),
         band("Industrial Control & Archive Verification", "Static PLC and supervisory binary verification with automatic personal-name redaction.", ics_cards, "ics-verification"),
+        band("FPGA Debug-Probe & Fleet Verification", "Read-only bitstream, Versal PDI, U-Boot FIT, and debug-fabric auditing across multi-generation detector electronics.", fpga_cards, "fpga-verification"),
     ])
 
 
