@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the v35 website and Google Sites Full-Page Embeds.
+"""Build the v39 Hex-Rays-inspired website and Google Sites Full-Page Embeds.
 
-Pure Python 3 standard library. Zero external CDNs, zero premature </script> token hazards,
-zero tacky '(Free)' nav suffixes, and zero self-referential website/domain repetition in titles.
+Pure Python 3 standard library. Crisp light canvas with selective dark contrast bands,
+zero external CDNs, zero fake terminal chrome, zero mixed serif italics, zero em dashes.
 """
 
 from __future__ import annotations
@@ -80,6 +80,7 @@ PAGES = [
 ]
 
 MARK_16CURVE_INNER = '<g stroke-width="8.8"><ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#2E6E86"/><ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#33768F"/><ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#397D97"/><ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#3E85A0"/><ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#438DA8"/><ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#4995B1"/><ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#4E9CB9"/><ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#53A4C2"/><ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#60ACC7"/><ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#73B4C9"/><ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#87BCCA"/><ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#9BC4CC"/><ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#AECBCE"/><ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#C2D3D0"/><ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#D5DBD1"/><ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#E9E3D3"/></g>'
+MARK_16CURVE_LIGHT_INNER = '<g stroke-width="8.8"><ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#0E1012"/><ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#12181E"/><ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#15212A"/><ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#182A36"/><ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#1B3342"/><ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#1E3C4E"/><ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#21465A"/><ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#245066"/><ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#275A72"/><ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#2B647C"/><ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#2E6E86"/><ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#367992"/><ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#40859F"/><ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#4991AC"/><ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#53A4C2"/><ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#2E6E86"/></g>'
 EMBLEM_PATHS = (
     '<rect width="1000" height="1000" rx="220" fill="#0E1012" stroke="rgba(255,255,255,0.12)" stroke-width="22"/>'
     '<g transform="translate(90, 90) scale(0.82)"><g stroke-width="13.5"><ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#2E6E86"/><ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#33768F"/><ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#397D97"/><ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#3E85A0"/><ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#438DA8"/><ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#4995B1"/><ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#4E9CB9"/><ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#53A4C2"/><ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#60ACC7"/><ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#73B4C9"/><ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#87BCCA"/><ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#9BC4CC"/><ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#AECBCE"/><ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#C2D3D0"/><ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#D5DBD1"/><ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#E9E3D3"/></g></g>'
@@ -403,12 +404,49 @@ def emblem(cls: str, size: int) -> str:
             f'aria-hidden="true" focusable="false" data-nuclide-brand="16curve-caustic" xmlns="http://www.w3.org/2000/svg">{EMBLEM_PATHS}</svg>')
 
 
+def ablation_lockup_light_inner() -> str:
+    """Adapt the official 16-curve ABLATION vector lockup for light surfaces."""
+    s = ABLATION_LOCKUP_TRANSPARENT_INNER
+    s = s.replace('fill="#E9E3D3"', 'fill="#141416"')
+    s = s.replace('fill="#53A4C2"', 'fill="#2E6E86"')
+    s = s.replace('fill="#7CC4D8"', 'fill="#4B5563"')
+    for light_hex, dark_hex in (
+        ("#E9E3D3", "#0E1012"),
+        ("#D5DBD1", "#141D24"),
+        ("#C2D3D0", "#192A36"),
+        ("#AECBCE", "#1E3848"),
+        ("#9BC4CC", "#24475B"),
+        ("#87BCCA", "#29566D"),
+        ("#73B4C9", "#2E6E86"),
+    ):
+        s = s.replace(f'stroke="{light_hex}"', f'stroke="{dark_hex}"')
+    return s
+
+
+def nuclide_lockup_light_card_inner() -> str:
+    """Official light-canvas horizontal Nuclide Research lockup (obsidian + mineral teal)."""
+    s = NUCLIDE_LOCKUP_CARD_INNER.replace('fill="#0E1012"', 'fill="#FFFFFF"', 1)
+    s = s.replace('fill="#E9E3D3"', 'fill="#0E1012"')
+    s = s.replace('fill="#7CC4D8"', 'fill="#2E6E86"')
+    for light_hex, dark_hex in (
+        ("#E9E3D3", "#0E1012"),
+        ("#D5DBD1", "#141D24"),
+        ("#C2D3D0", "#192A36"),
+        ("#AECBCE", "#1E3848"),
+        ("#9BC4CC", "#24475B"),
+        ("#87BCCA", "#29566D"),
+        ("#73B4C9", "#2E6E86"),
+    ):
+        s = s.replace(f'stroke="{light_hex}"', f'stroke="{dark_hex}"')
+    return s
+
+
 def ablation_lockup_svg(cls: str = "product-ablation-svg", height: int = 40) -> str:
-    width = int(round(height * (1480 / 420)))
+    width = int(round(height * (1020 / 336)))
     return (
-        f'<svg class="{cls}" viewBox="0 0 1480 420" width="{width}" height="{height}" preserveAspectRatio="xMidYMid meet" fill="none" '
+        f'<svg class="{cls}" viewBox="62 42 1020 336" width="{width}" height="{height}" preserveAspectRatio="xMidYMid meet" fill="none" '
         f'role="img" aria-label="ABLATION 16-Curve Vector Lockup" '
-        f'data-nuclide-brand="ablation-lockup-16curve" xmlns="http://www.w3.org/2000/svg">{ABLATION_LOCKUP_TRANSPARENT_INNER}</svg>'
+        f'data-nuclide-brand="ablation-lockup-16curve" xmlns="http://www.w3.org/2000/svg">{ablation_lockup_light_inner()}</svg>'
     )
 
 
@@ -439,49 +477,47 @@ def table(headers: list[str], rows: list[list[str]], label: str, stack: bool = T
             f"<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>")
 
 
-def render_hero_ledger(items: list[tuple[str, str, str]]) -> str:
+def render_stat_strip(items: list[tuple[str, str, str]]) -> str:
     cells = "".join(
-        f'<div class="hero-ledger-cell">'
-        f'<span class="hero-ledger-val">{val}</span>'
-        f'<span class="hero-ledger-lbl">{lbl}</span>'
-        f'<span class="hero-ledger-note">{note}</span>'
+        f'<div class="stat-cell">'
+        f'<span class="stat-val">{val}</span>'
+        f'<span class="stat-lbl">{lbl}</span>'
+        f'<span class="stat-note">{note}</span>'
         f'</div>'
         for val, lbl, note in items
     )
-    return f'<div class="hero-ledger" role="region" aria-label="Verified architecture metrics">{cells}</div>'
+    return f'<div class="stat-strip" role="region" aria-label="Verified architecture metrics">{cells}</div>'
 
 
 def render_home_observatory_stage() -> str:
     return (
         '<aside class="caustic-observatory" aria-label="16-Curve Astroidal Caustic emblem">'
-        '<svg class="obs-svg-stage" viewBox="0 0 1000 1000" width="300" height="300" preserveAspectRatio="xMidYMid meet" fill="none" '
+        '<svg class="obs-svg-stage" viewBox="0 0 1000 1000" width="268" height="268" preserveAspectRatio="xMidYMid meet" fill="none" '
         'role="img" aria-label="16-Curve Astroidal Caustic emblem" data-nuclide-brand="16curve-caustic" xmlns="http://www.w3.org/2000/svg">'
         '<title>16-Curve Astroidal Caustic</title>'
-        f'{MARK_16CURVE_INNER}'
+        f'{MARK_16CURVE_LIGHT_INNER}'
         '</svg>'
         '</aside>'
     )
 
 
-def render_store_terminal_stage() -> str:
+def render_store_spec_card() -> str:
     return (
-        '<aside class="terminal-specimen" aria-label="ABLATION offline workbench trace sample">'
-        '<div class="terminal-chrome">'
-        '<span>ABL&forall;TION + GEM &middot; Offline Output</span>'
-        '<span>142.8 ms</span>'
+        '<aside class="store-spec-card" aria-label="ABLATION flagship engineering specifications">'
+        '<div class="store-spec-head">'
+        '<strong>ABL&forall;TION + GEM</strong>'
+        '<span>$200 Perpetual</span>'
         '</div>'
-        '<pre class="terminal-body">'
-        '<span class="t-cmd">$ ablation analyze ./ecu_tricore.elf --taint --slice-gate</span>\n'
-        '<span class="t-tag">[CACHE]</span> 50.4 MB ARM64/TriCore image loaded in 142.8 ms\n'
-        '<span class="t-tag">[ARCH ]</span> 37+ ISAs (21 CPUs, 6 ECUs, 2 FPGAs, 8 VMs)\n'
-        '<span class="t-tag">[TAINT]</span> can_rx_pdu (0x80041a20) -&gt; memcpy_dma\n'
-        '<span class="t-warn">[Z3   ]</span> SAT: dlc_len=0x0104 overflows 128B frame\n'
-        '<span class="t-ok">[SLICE]</span> Min-cut CFG: 618 -&gt; 51 crux (91.7% cut)\n'
-        '<span class="t-dim">[SEAL ]</span> SHA-384: 4b174fa33735b8eb37e5ee3b76145102...\n'
-        '</pre>'
-        '<div class="terminal-foot">'
-        '<span class="terminal-foot-note">Zero Java &middot; Zero cloud calls &middot; Zero renewals</span>'
-        '<button type="button" class="btn-inline-sm" data-preview-product="ablation">Inspect Full Trace</button>'
+        '<ul class="store-spec-list">'
+        '<li><span class="store-spec-k">Target ISAs</span><span class="store-spec-v">37+ (21 CPUs, 6 ECUs, 2 FPGAs, 8 VMs)</span></li>'
+        '<li><span class="store-spec-k">50.4 MB ARM64 Reload</span><span class="store-spec-v">142.8 ms cached lift</span></li>'
+        '<li><span class="store-spec-k">AI Token Partitioning</span><span class="store-spec-v">91.26% cut (Edmonds-Karp min-cut)</span></li>'
+        '<li><span class="store-spec-k">Verification Output</span><span class="store-spec-v">Z3 SAT witness &amp; SHA-384 receipt</span></li>'
+        '<li><span class="store-spec-k">Licensing Model</span><span class="store-spec-v">Unlimited internal seats &middot; $0 renewals</span></li>'
+        '</ul>'
+        '<div class="store-spec-foot">'
+        '<span>Zero Java &middot; Zero cloud calls</span>'
+        '<button type="button" class="btn-inline-sm" data-preview-product="ablation">Preview Output &amp; Specs</button>'
         '</div>'
         '</aside>'
     )
@@ -493,25 +529,25 @@ def render_research_benchmark_plate() -> str:
         '<div class="viz-plate-head"><span>Empirical Benchmarks</span><span>SHA-384 Verified</span></div>'
         '<svg class="viz-plate-svg" viewBox="0 0 540 278" width="540" height="278" role="img" aria-label="Bar chart comparing 16,255 raw cloud tokens vs 1,217 partitioned tokens and 17 percent vs 79 percent local routing" xmlns="http://www.w3.org/2000/svg">'
         '<title>Empirical Benchmark Comparison</title>'
-        '<rect x="0" y="0" width="540" height="278" rx="6" fill="#070709"/>'
-        '<text x="20" y="28" fill="#87BCCA" font-family="system-ui, sans-serif" font-size="11.5" font-weight="500">Paid Cloud Tokens (30 Stripped Binaries · Paper #26)</text>'
-        '<text x="20" y="54" fill="#A6A8B4" font-family="system-ui, sans-serif" font-size="12">Unpartitioned Cloud</text>'
-        '<rect x="166" y="42" width="286" height="16" rx="3" fill="#1F2430"/>'
-        '<text x="462" y="54" fill="#A6A8B4" font-family="ui-monospace, Menlo, monospace" font-size="12">16,255</text>'
-        '<text x="20" y="84" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Zoe + Min-Cut Slice</text>'
-        '<rect x="166" y="72" width="22" height="16" rx="3" fill="#53A4C2"/>'
-        '<text x="200" y="84" fill="#7EE2B8" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">1,217 (-91.26%)</text>'
-        '<line x1="20" y1="112" x2="520" y2="112" stroke="#222532" stroke-width="1"/>'
-        '<text x="20" y="138" fill="#87BCCA" font-family="system-ui, sans-serif" font-size="11.5" font-weight="500">Accurate Local Routing (100-Prompt Benchmark)</text>'
-        '<text x="20" y="164" fill="#A6A8B4" font-family="system-ui, sans-serif" font-size="12">Raw Entropy Gate</text>'
-        '<rect x="166" y="152" width="52" height="16" rx="3" fill="#2A2D3B"/>'
-        '<text x="228" y="164" fill="#A6A8B4" font-family="ui-monospace, Menlo, monospace" font-size="12">17% local</text>'
-        '<text x="20" y="194" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Closed-Loop Gate</text>'
-        '<rect x="166" y="182" width="242" height="16" rx="3" fill="#E9E3D3"/>'
-        '<text x="418" y="194" fill="#E9E3D3" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">79% local</text>'
-        '<line x1="20" y1="222" x2="520" y2="222" stroke="#222532" stroke-width="1"/>'
-        '<text x="20" y="250" fill="#F5F5F7" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">2.57x faster cascade</text>'
-        '<text x="206" y="250" fill="#A6A8B4" font-family="ui-monospace, Menlo, monospace" font-size="11.5">355.7s -&gt; 138.2s · 0 wrong commits</text>'
+        '<rect x="0" y="0" width="540" height="278" rx="6" fill="#FFFFFF"/>'
+        '<text x="16" y="26" fill="#2E6E86" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Paid Cloud Tokens (30 Stripped Binaries · Paper #26)</text>'
+        '<text x="16" y="54" fill="#4B5563" font-family="system-ui, sans-serif" font-size="12">Unpartitioned Cloud</text>'
+        '<rect x="164" y="42" width="286" height="16" rx="3" fill="#E5E7EB"/>'
+        '<text x="460" y="54" fill="#4B5563" font-family="ui-monospace, Menlo, monospace" font-size="12">16,255</text>'
+        '<text x="16" y="84" fill="#141416" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Zoe + Min-Cut Slice</text>'
+        '<rect x="164" y="72" width="22" height="16" rx="3" fill="#2E6E86"/>'
+        '<text x="196" y="84" fill="#1F6E4A" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">1,217 (-91.26%)</text>'
+        '<line x1="16" y1="112" x2="524" y2="112" stroke="#E5E7EB" stroke-width="1"/>'
+        '<text x="16" y="138" fill="#2E6E86" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Accurate Local Routing (100-Prompt Benchmark)</text>'
+        '<text x="16" y="164" fill="#4B5563" font-family="system-ui, sans-serif" font-size="12">Raw Entropy Gate</text>'
+        '<rect x="164" y="152" width="52" height="16" rx="3" fill="#D1D5DB"/>'
+        '<text x="226" y="164" fill="#4B5563" font-family="ui-monospace, Menlo, monospace" font-size="12">17% local</text>'
+        '<text x="16" y="194" fill="#141416" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Closed-Loop Gate</text>'
+        '<rect x="164" y="182" width="242" height="16" rx="3" fill="#141416"/>'
+        '<text x="416" y="194" fill="#141416" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">79% local</text>'
+        '<line x1="16" y1="222" x2="524" y2="222" stroke="#E5E7EB" stroke-width="1"/>'
+        '<text x="16" y="250" fill="#141416" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">2.57x faster cascade</text>'
+        '<text x="198" y="250" fill="#4B5563" font-family="ui-monospace, Menlo, monospace" font-size="11.5">355.7s -&gt; 138.2s · 0 wrong commits</text>'
         '</svg>'
         '<div class="viz-plate-foot">'
         '<span>Retained negative results &amp; raw JSON logs included</span>'
@@ -527,35 +563,35 @@ def render_zoe_cascade_plate() -> str:
         '<div class="viz-plate-head"><span>Local Verification Pipeline</span><span>127.0.0.1:8088</span></div>'
         '<svg class="viz-plate-svg" viewBox="0 0 540 264" width="540" height="264" role="img" aria-label="Architecture flow from local Qwen4 daemon through operational metacognition gate and cross-family verifier to commit or honest abstention" xmlns="http://www.w3.org/2000/svg">'
         '<title>Zoe Local Verification Pipeline</title>'
-        '<rect x="0" y="0" width="540" height="264" rx="6" fill="#070709"/>'
-        '<rect x="20" y="26" width="152" height="72" rx="6" fill="#101218" stroke="#2E6E86" stroke-width="1"/>'
-        '<text x="34" y="49" fill="#87BCCA" font-family="ui-monospace, Menlo, monospace" font-size="10">01 Local Engine</text>'
-        '<text x="34" y="69" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Qwen4-35B-A3B</text>'
-        '<text x="34" y="86" fill="#A6A8B4" font-family="ui-monospace, Menlo, monospace" font-size="10">top_logprobs=16</text>'
-        '<line x1="172" y1="62" x2="196" y2="62" stroke="#53A4C2" stroke-width="1.2"/>'
-        '<polygon points="196,58 203,62 196,66" fill="#53A4C2"/>'
-        '<rect x="204" y="26" width="148" height="72" rx="6" fill="#101218" stroke="#53A4C2" stroke-width="1"/>'
-        '<text x="218" y="49" fill="#87BCCA" font-family="ui-monospace, Menlo, monospace" font-size="10">02 Breadth Gate</text>'
-        '<text x="218" y="69" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Two-Gear Control</text>'
-        '<text x="218" y="86" fill="#A6A8B4" font-family="ui-monospace, Menlo, monospace" font-size="10">18.96x faster check</text>'
-        '<line x1="352" y1="62" x2="376" y2="62" stroke="#53A4C2" stroke-width="1.2"/>'
-        '<polygon points="376,58 383,62 376,66" fill="#53A4C2"/>'
-        '<rect x="384" y="26" width="136" height="72" rx="6" fill="#101218" stroke="#3B3F52" stroke-width="1"/>'
-        '<text x="398" y="49" fill="#E9E3D3" font-family="ui-monospace, Menlo, monospace" font-size="10">03 Referee</text>'
-        '<text x="398" y="69" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Cross-Family</text>'
-        '<text x="398" y="86" fill="#A6A8B4" font-family="ui-monospace, Menlo, monospace" font-size="10">Gemma-4 Local</text>'
-        '<line x1="452" y1="98" x2="452" y2="128" stroke="#7EE2B8" stroke-width="1.2"/>'
-        '<polygon points="448,128 452,135 456,128" fill="#7EE2B8"/>'
-        '<rect x="20" y="138" width="244" height="100" rx="6" fill="#0E1016" stroke="#282B38" stroke-width="1"/>'
-        '<text x="34" y="161" fill="#87BCCA" font-family="ui-monospace, Menlo, monospace" font-size="10">Gist + Verbatim Drawer</text>'
-        '<text x="34" y="183" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13" font-weight="500">NISTIR 8367 Fuzzy-Trace</text>'
-        '<text x="34" y="203" fill="#A6A8B4" font-family="system-ui, sans-serif" font-size="11.5">Bottom-line gist upfront with</text>'
-        '<text x="34" y="219" fill="#A6A8B4" font-family="system-ui, sans-serif" font-size="11.5">expandable proof receipt drawer.</text>'
-        '<rect x="280" y="138" width="240" height="100" rx="6" fill="#0E1214" stroke="#366259" stroke-width="1"/>'
-        '<text x="294" y="161" fill="#7EE2B8" font-family="ui-monospace, Menlo, monospace" font-size="10">Verified Outcome</text>'
-        '<text x="294" y="183" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Commit or Honest Abstain</text>'
-        '<text x="294" y="203" fill="#A6A8B4" font-family="ui-monospace, Menlo, monospace" font-size="11">0 wrong commits · 32 models</text>'
-        '<text x="294" y="219" fill="#A6A8B4" font-family="ui-monospace, Menlo, monospace" font-size="11">advisory_only=True · $0 cloud</text>'
+        '<rect x="0" y="0" width="540" height="264" rx="6" fill="#FFFFFF"/>'
+        '<rect x="16" y="22" width="154" height="74" rx="6" fill="#F6F7F9" stroke="#D1D5DB" stroke-width="1"/>'
+        '<text x="30" y="45" fill="#2E6E86" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600">01 Local Engine</text>'
+        '<text x="30" y="66" fill="#141416" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Qwen4-35B-A3B</text>'
+        '<text x="30" y="84" fill="#4B5563" font-family="ui-monospace, Menlo, monospace" font-size="10">top_logprobs=16</text>'
+        '<line x1="170" y1="59" x2="194" y2="59" stroke="#2E6E86" stroke-width="1.3"/>'
+        '<polygon points="194,55 201,59 194,63" fill="#2E6E86"/>'
+        '<rect x="202" y="22" width="150" height="74" rx="6" fill="#EEF6F9" stroke="#2E6E86" stroke-width="1"/>'
+        '<text x="216" y="45" fill="#1E5468" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600">02 Breadth Gate</text>'
+        '<text x="216" y="66" fill="#141416" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Two-Gear Control</text>'
+        '<text x="216" y="84" fill="#4B5563" font-family="ui-monospace, Menlo, monospace" font-size="10">18.96x faster check</text>'
+        '<line x1="352" y1="59" x2="376" y2="59" stroke="#2E6E86" stroke-width="1.3"/>'
+        '<polygon points="376,55 383,59 376,63" fill="#2E6E86"/>'
+        '<rect x="384" y="22" width="140" height="74" rx="6" fill="#F6F7F9" stroke="#D1D5DB" stroke-width="1"/>'
+        '<text x="398" y="45" fill="#2E6E86" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600">03 Referee</text>'
+        '<text x="398" y="66" fill="#141416" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Cross-Family</text>'
+        '<text x="398" y="84" fill="#4B5563" font-family="ui-monospace, Menlo, monospace" font-size="10">Gemma-4 Local</text>'
+        '<line x1="454" y1="96" x2="454" y2="128" stroke="#1F6E4A" stroke-width="1.3"/>'
+        '<polygon points="450,128 454,135 458,128" fill="#1F6E4A"/>'
+        '<rect x="16" y="138" width="248" height="104" rx="6" fill="#F6F7F9" stroke="#E5E7EB" stroke-width="1"/>'
+        '<text x="30" y="161" fill="#2E6E86" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600">Gist + Verbatim Drawer</text>'
+        '<text x="30" y="183" fill="#141416" font-family="system-ui, sans-serif" font-size="13" font-weight="600">NISTIR 8367 Fuzzy-Trace</text>'
+        '<text x="30" y="204" fill="#4B5563" font-family="system-ui, sans-serif" font-size="11.5">Bottom-line gist upfront with</text>'
+        '<text x="30" y="221" fill="#4B5563" font-family="system-ui, sans-serif" font-size="11.5">expandable proof receipt drawer.</text>'
+        '<rect x="280" y="138" width="244" height="104" rx="6" fill="#ECF8F2" stroke="#BFE4D1" stroke-width="1"/>'
+        '<text x="294" y="161" fill="#1F6E4A" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600">Verified Outcome</text>'
+        '<text x="294" y="183" fill="#141416" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Commit or Honest Abstain</text>'
+        '<text x="294" y="204" fill="#4B5563" font-family="ui-monospace, Menlo, monospace" font-size="11">0 wrong commits · 32 models</text>'
+        '<text x="294" y="221" fill="#4B5563" font-family="ui-monospace, Menlo, monospace" font-size="11">advisory_only=True · $0 cloud</text>'
         '</svg>'
         '<div class="viz-plate-foot">'
         '<span>Standalone zero-dependency gate module (GPL-3.0)</span>'
@@ -572,13 +608,13 @@ def render_about_masthead_plate() -> str:
         '<svg class="identity-masthead-svg" viewBox="0 0 1400 420" width="540" height="162" preserveAspectRatio="xMidYMid meet" fill="none" '
         'role="img" aria-label="Nuclide Research Primary Horizontal Lockup" xmlns="http://www.w3.org/2000/svg">'
         '<title>Nuclide Research Horizontal Lockup</title>'
-        f'{NUCLIDE_LOCKUP_CARD_INNER}'
+        f'{nuclide_lockup_light_card_inner()}'
         '</svg>'
         '<div class="identity-spectrum-bar" aria-hidden="true">'
         '<span class="spec-seg-1"></span><span class="spec-seg-2"></span><span class="spec-seg-3"></span><span class="spec-seg-4"></span><span class="spec-seg-5"></span>'
         '</div>'
         '<div class="identity-annotations">'
-        '<div class="identity-note-cell"><strong>#070709 &middot; #53A4C2 &middot; #E9E3D3</strong><span>Obsidian, Spectral Cyan &amp; Archival Bone</span></div>'
+        '<div class="identity-note-cell"><strong>#FFFFFF &middot; #141416 &middot; #2E6E86</strong><span>Paper Canvas, Obsidian Ink &amp; Mineral Teal</span></div>'
         '<div class="identity-note-cell"><strong>16 / 8 / 5 Curve Cuts</strong><span>Optical weights across print, UI &amp; favicon</span></div>'
         '</div>'
         '</aside>'
@@ -594,24 +630,36 @@ def hero(
     stage_html: str = "",
     ledger_items: list[tuple[str, str, str]] | None = None,
     lead_visual: str = "",
+    banner_html: str = "",
+    framed: bool = True,
 ) -> str:
     row = f'<div class="cta-row">{ctas}</div>' if ctas else ""
-    ledger = render_hero_ledger(ledger_items) if ledger_items else ""
+    ledger = render_stat_strip(ledger_items) if ledger_items else ""
     jumps = ""
     if jump_pills:
         pills = "".join(f'<a class="jump-pill" href="{href}">{lbl}</a>' for href, lbl in jump_pills)
         jumps = f'<div class="quick-jump" role="navigation" aria-label="Section navigation"><span class="quick-jump-label">Sections</span>{pills}</div>'
-    if stage_html:
-        return (
-            '<section class="hero">'
-            '<div class="hero-split">'
-            f'<div class="hero-copy">{lead_visual}<p class="eyebrow">{eyebrow}</p>'
-            f'<h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}</div>'
-            f'{stage_html}'
-            f'</div>{ledger}{jumps}</section>'
+    if not framed:
+        inner = (
+            f'<div class="hero-split"><div class="hero-copy">{lead_visual}<p class="eyebrow">{eyebrow}</p>'
+            f'<h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}</div>{stage_html}</div>'
+            if stage_html
+            else f'{lead_visual}<p class="eyebrow">{eyebrow}</p><h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}'
         )
-    return (f'<section class="hero">{lead_visual}<p class="eyebrow">{eyebrow}</p>'
-            f'<h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}{ledger}{jumps}</section>')
+        return f'<section class="hero hero-minimal">{inner}{ledger}{jumps}</section>'
+    inner = (
+        f'<div class="hero-split"><div class="hero-copy">{lead_visual}<p class="eyebrow">{eyebrow}</p>'
+        f'<h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}</div>{stage_html}</div>'
+        if stage_html
+        else f'{lead_visual}<p class="eyebrow">{eyebrow}</p><h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}'
+    )
+    return (
+        '<section class="hero">'
+        '<div class="hero-frame">'
+        f'<div class="hero-frame-main">{inner}</div>'
+        f'{banner_html}'
+        f'</div>{ledger}{jumps}</section>'
+    )
 
 
 def btn(ctx: Ctx, slug: str, text: str, kind: str) -> str:
@@ -707,17 +755,38 @@ def render_store_product_card(item: dict[str, object]) -> str:
 # ---------------------------------------------------------------------------
 
 def body_home(ctx: Ctx) -> str:
+    release_banner = (
+        '<div class="release-banner" aria-label="Flagship release overview">'
+        '<div>'
+        '<h2>ABL&forall;TION + GEM</h2>'
+        '<p>Static binary verification, Z3 symbolic path solving, and 91.26% Edmonds-Karp AI token compression in one $200 perpetual team license.</p>'
+        '<div class="cta-row">'
+        f'<a class="btn btn-on-dark" href="{ctx.page("ablation")}"{ctx.internal_attrs()}>View Store {ARROW}</a>'
+        '<button type="button" class="btn btn-on-dark-outline" data-preview-product="ablation">Preview Output</button>'
+        '</div>'
+        '</div>'
+        '<ul class="release-list">'
+        f'<li>{CHECK}<span>37+ ISAs across 21 CPUs, 6 automotive ECUs, 2 FPGAs, and 8 VMs</span></li>'
+        f'<li>{CHECK}<span>142.8 ms cached reload on 50.4 MB ARM64 binaries with zero Java runtime</span></li>'
+        f'<li>{CHECK}<span>91.26% fewer paid cloud tokens verified across 30 stripped binaries</span></li>'
+        f'<li>{CHECK}<span>Adopted internally by Cisco PSIRT across 6 published CVEs</span></li>'
+        f'<li>{CHECK}<span>Unlimited internal team seats with SHA-256 signed offline archives</span></li>'
+        '</ul>'
+        '</div>'
+    )
+
     out = [hero(
         "Perpetual Systems &middot; Operational Metacognition &middot; Local Intelligence",
         "Deterministic software. Verifiable intelligence.",
-        "Offline engines for binary reverse engineering, AI-agent digital forensics, MCP runtime defense, post-quantum cryptography, and creative computing - alongside 39 research monographs and Zoe.",
-        btn(ctx, "ablation", "Explore Perpetual Store", "btn-primary")
+        "Offline engines for binary reverse engineering, AI-agent forensics, MCP runtime defense, post-quantum cryptography, and creative computing, alongside 39 research monographs and Zoe.",
+        btn(ctx, "ablation", "Explore Store", "btn-primary")
         + btn(ctx, "research", "Read 39 Monographs", "btn-secondary"),
         stage_html=render_home_observatory_stage(),
+        banner_html=release_banner,
         ledger_items=[
-            ("39", "Sealed Monographs", "Full-text reader + SHA-256 receipts"),
-            ("91.26%", "Paid Token Cut", "16,255 -> 1,217 across 30 binaries"),
-            ("6 CVEs", "Cisco PSIRT Advisories", "Adopted internally by Cisco PSIRT"),
+            ("39", "Sealed Monographs", "Full-text reader &amp; SHA-256 receipts"),
+            ("91.26%", "Paid Token Cut", "16,255 to 1,217 across 30 binaries"),
+            ("6 CVEs", "Cisco PSIRT", "Adopted internally by Cisco PSIRT"),
             ("$0", "Cloud Telemetry", "Offline-first perpetual architecture"),
         ],
     )]
@@ -744,34 +813,42 @@ def body_home(ctx: Ctx) -> str:
         '</div>'
         '</div>'
     )
-    out.append(band("Architecture", "Three disciplines, built from first principles.", "", pillars, "home-pillars"))
+    out.append(band("Architecture", "Three disciplines, built from first principles.", "", pillars, "home-pillars", extra_attrs=''))
 
-    lineup = (
-        '<div class="bento-asymmetric">'
-        '<div class="bento-hero-card">'
-        f'<div>{ablation_lockup_svg("hero-lockup-inline", 42)}</div>'
-        '<div>'
-        '<h3>ABL&forall;TION + GEM Flagship Engine</h3>'
-        '<p>Static binary lifting and Z3 symbolic path verification across 37+ CPUs and 6 automotive ECUs in milliseconds, paired with 91.26% Edmonds-Karp control-flow min-cut AI token compression.</p>'
+    dark_products = [
+        ("01", "Binary Reverse Engineering", "$200", "ablation", "ABL&forall;TION + GEM",
+         "37+ ISA static lifting, Z3 symbolic path verification, native GEM desktop, and 91.26% min-cut token compression."),
+        ("02", "AI-Agent &amp; Host Forensics", "$149", "cerotto", "CEROTTO + GEM",
+         "1.18 MB handwritten C11 forensic engine unifying prompts, MCP calls, Linux auditd, and unmounted E01 disk images."),
+        ("03", "Post-Quantum &amp; CNSA 2.0", "$99", "cryptogate", "CryptoGate Pro",
+         "Offline CycloneDX 1.5 CBOM, active proof-of-weakness verifiers, PKCS #7 PDF checks, and an 8-lab workbook."),
+        ("04", "MCP Runtime Firewall", "$79", "kevlar", "KEVLAR",
+         "43.6 us inline stdio proxy firewall with prompt-injection CDR, handshake tool locking, and outbound Egress DLP."),
+        ("05", "Creative OS &amp; 3D CAD", "$59", "frontier-os", "Zoe Frontier OS",
+         "Pure-Python GEM 3.1 desktop OS, 9-voice MOS 6581 SID synthesizer, ZoeMono font, and 13 printable cyberdeck STLs."),
+        ("06", "4K Optical Pipeline", "$39", "fieldglass", "Fieldglass Studio",
+         "Offline handheld 4K video segmentation into sharpest-frame plates, vector SVGs, and 2x4 tactile Braille broadsides."),
+    ]
+    dark_cells = "".join(
+        '<div class="dark-cell">'
+        f'<div class="dark-cell-top"><span>{num} &middot; {cat}</span><span class="dark-cell-price">{price}</span></div>'
+        f'<h3>{name}</h3>'
+        f'<p>{desc}</p>'
+        f'<button type="button" class="dark-link" data-preview-product="{pid}">Preview specifications &rarr;</button>'
         '</div>'
-        '<div class="bento-spec-strip">'
-        '<div class="bento-spec-item"><strong>37+ ISAs</strong><span>CPU &middot; ECU &middot; FPGA &middot; VM</span></div>'
-        '<div class="bento-spec-item"><strong>&lt; 200 ms</strong><span>50 MB ARM64 Reload</span></div>'
-        '<div class="bento-spec-item"><strong>$200</strong><span>Perpetual &middot; Unlimited Seats</span></div>'
-        '</div>'
-        f'<div class="bento-actions">{btn(ctx, "ablation", "Inspect &amp; License", "btn-primary")}'
-        '<button type="button" class="btn btn-secondary" data-preview-product="ablation">Preview Output Trace</button></div>'
-        '</div>'
-        '<div class="bento-stack">'
-        + card("CEROTTO + GEM &amp; KEVLAR",
-               "Pair KEVLAR's 43.6 us inline MCP prompt-injection firewall with CEROTTO's 1.18 MB handwritten C11 forensic timeline engine for AI agents and Linux hosts.",
-               f'<div class="tag-list"><span class="tag">MCP Defense &middot; $79</span><span class="tag">C11 DFIR &middot; $149</span></div><div class="card-foot mt-20">{btn(ctx, "ablation", "View Security Suite", "btn-secondary")}</div>')
-        + card("Zoe Frontier OS &amp; Fieldglass Studio",
-               "Boot a pure-Python GEM 3.1 desktop OS with a 9-voice SID synthesizer and 13-part cyberdeck CAD kit ($59), or turn handheld 4K video into vector SVGs ($39).",
-               f'<div class="tag-list"><span class="tag">GEM 3.1 OS &middot; $59</span><span class="tag">4K Optics &middot; $39</span></div><div class="card-foot mt-20">{btn(ctx, "ablation", "View Creative Systems", "btn-secondary")}</div>')
-        + '</div></div>'
+        for num, cat, price, pid, name, desc in dark_products
     )
-    out.append(band("Systems", "Engineered from scratch. Offline by default.", "", lineup, "home-lineup"))
+    out.append(
+        '<section class="dark-band" id="sec-home-lineup" aria-labelledby="home-lineup">'
+        '<div class="band-head">'
+        '<p class="band-label">Software Catalog</p>'
+        '<h2 id="home-lineup">Six offline systems. Owned outright.</h2>'
+        '<p class="band-desc">Every commercial system is a single flat license with unlimited internal team seats, zero cloud dependencies, and an automatic $449 all-six ceiling.</p>'
+        '</div>'
+        f'<div class="dark-grid">{dark_cells}</div>'
+        f'<div class="cta-row mt-20"><a class="btn btn-on-dark" href="{ctx.page("ablation")}"{ctx.internal_attrs()}>Configure License in Store {ARROW}</a></div>'
+        '</section>'
+    )
 
     telemetry = (
         '<div class="telemetry-showcase">'
@@ -871,11 +948,11 @@ def render_ablation_docs_section(ctx: Ctx) -> str:
             '<div class="deck-embed-card">'
             '<div class="deck-embed-head">'
             '<div>'
-            '<div id="ablation-deck-embed-kicker" class="deck-counter">00 | EXECUTIVE OVERVIEW</div>'
+            '<div id="ablation-deck-embed-kicker" class="deck-counter">Executive Overview</div>'
             '<h3 id="ablation-deck-embed-title" class="deck-embed-title">Deterministic Binary Verification &amp; 91.26% AI Token Reduction</h3>'
             '<p id="ablation-deck-embed-summary" class="deck-embed-summary">37+ ISA static lifting, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing, and native GEM spatial investigation in a $200 perpetual offline license.</p>'
             '</div>'
-            f'<svg width="56" height="56" viewBox="0 0 1000 1000" fill="none" aria-hidden="true" focusable="false">{MARK_16CURVE_INNER}</svg>'
+            f'<svg width="56" height="56" viewBox="0 0 1000 1000" fill="none" aria-hidden="true" focusable="false">{MARK_16CURVE_LIGHT_INNER}</svg>'
             '</div>'
             '<div id="ablation-deck-embed-metrics" class="deck-embed-metrics">'
             '<div class="deck-embed-metric"><strong>37+ ISAs</strong><span>21 CPUs, 6 ECUs, 2 FPGAs, 8 VMs</span></div>'
@@ -895,7 +972,7 @@ def render_ablation_docs_section(ctx: Ctx) -> str:
         '</div></div>'
         f'{stage}'
         '<div class="deck-caption-bar">'
-        '<p id="ablation-deck-caption" class="deck-caption-text">00 | EXECUTIVE OVERVIEW - Deterministic Binary Verification &amp; 91.26% AI Token Reduction</p>'
+        '<p id="ablation-deck-caption" class="deck-caption-text">Executive Overview - Deterministic Binary Verification &amp; 91.26% AI Token Reduction</p>'
         f'<div class="deck-pills" role="group" aria-label="Select slide 1 through 10">{pills}</div>'
         '</div></div>'
     )
@@ -911,11 +988,14 @@ def render_ablation_docs_section(ctx: Ctx) -> str:
 def body_store(ctx: Ctx) -> str:
     cfg = load_checkout_config()
     stripe_url = str(cfg.get("stripe_payment_link") or "").strip()
+    worker_url = str(cfg.get("checkout_worker_url") or "").strip()
     stripe_links = cfg.get("stripe_links") if isinstance(cfg.get("stripe_links"), dict) else {}
     stripe_links_json = json.dumps(stripe_links)
     sales_email = str(cfg.get("sales_email") or CONTACT).strip()
-    has_any_stripe = stripe_url.startswith(("http://", "https://")) or any(
-        str(v).startswith(("http://", "https://")) for v in (stripe_links or {}).values()  # type: ignore[union-attr]
+    has_any_stripe = (
+        stripe_url.startswith(("http://", "https://"))
+        or worker_url.startswith(("http://", "https://"))
+        or any(str(v).startswith(("http://", "https://")) for v in (stripe_links or {}).values())  # type: ignore[union-attr]
     )
     mode_note = (
         "Instant card checkout via Stripe Hosted Checkout; signed offline release archive delivered directly to your email."
@@ -930,14 +1010,14 @@ def body_store(ctx: Ctx) -> str:
         '<a class="btn btn-primary" href="#ablation-store-checkout">Configure License ' + ARROW + "</a>"
         + '<a class="btn btn-secondary" href="#sec-ablation-docs">10-Slide Architecture Deck</a>',
         jump_pills=[
-            ("#sec-ablation-docs", "Evaluator Guide & Deck"),
             ("#sec-store-bundles", "Suites"),
             ("#sec-store-security", "Security & Forensics"),
             ("#sec-store-os-apps", "Creative OS & Optics"),
+            ("#sec-ablation-docs", "Evaluator Guide & Deck"),
             ("#sec-store-roi", "Savings Calculator"),
             ("#ablation-store-checkout", "Checkout"),
         ],
-        stage_html=render_store_terminal_stage(),
+        stage_html=render_store_spec_card(),
         ledger_items=[
             ("$39-$200", "Individual Releases", "Six standalone perpetual systems"),
             ("$449", "All-6 Vault Cap", "Automatic checkout ceiling (save $176)"),
@@ -946,9 +1026,6 @@ def body_store(ctx: Ctx) -> str:
         ],
         lead_visual=f'<div class="hero-lockup-banner">{ablation_lockup_svg("hero-lockup-inline", 46)}</div>',
     )]
-
-    # Promote Option-A Evaluator Guide & Interactive 10-Slide Deck right below the hero
-    out.append(render_ablation_docs_section(ctx))
 
     bundles_html = '<div class="grid-2">' + "".join([
         '<div class="card product-card card-featured">'
@@ -967,8 +1044,8 @@ def body_store(ctx: Ctx) -> str:
         '<div class="card-foot"><button type="button" class="btn btn-primary" data-select-bundle="bundle-security">Select Security Suite ($399)</button></div>'
         '</div>',
 
-        '<div class="card product-card card-featured">'
-        '<div class="product-top"><span class="tier-badge tier-badge-accent">ALL 6 SYSTEMS &middot; SAVE $176</span>'
+        '<div class="card product-card card-featured-dark">'
+        '<div class="product-top"><span class="tier-badge">ALL 6 SYSTEMS &middot; SAVE $176</span>'
         '<span class="platform-pill">Security + OS + 3D CAD + Optics</span></div>'
         '<h3>Complete All-Access Vault</h3>'
         '<div class="price-line"><span class="price-num">$449</span><span class="price-strike">$625</span><span class="price-unit">perpetual license</span></div>'
@@ -980,7 +1057,7 @@ def body_store(ctx: Ctx) -> str:
         f'<li>{CHECK}<span><strong>Fieldglass Studio ($39):</strong> Handheld 4K video to vector SVGs, Braille plates &amp; optical telemetry.</span></li>'
         f'<li>{CHECK}<span><strong>Automatic Vault Cap:</strong> Any combination totaling over $449 is automatically capped at $449.</span></li>'
         '</ul>'
-        '<div class="card-foot"><button type="button" class="btn btn-primary" data-select-bundle="bundle-vault">Select Complete Vault ($449)</button></div>'
+        '<div class="card-foot"><button type="button" class="btn btn-on-dark" data-select-bundle="bundle-vault">Select Complete Vault ($449)</button></div>'
         '</div>',
     ]) + "</div>"
     out.append(band("Suites", "Bundle the stack and save up to $176.",
@@ -989,7 +1066,7 @@ def body_store(ctx: Ctx) -> str:
 
     sec_cards = '<div class="grid-2">' + "".join(render_store_product_card(p) for p in STORE_SECURITY_PRODUCTS) + "</div>"
     out.append(band("Security &amp; Forensics", "Four offline engines for binaries, agents, cryptography, and MCP.",
-                    "Select 'Preview Output & Specs' on any system below to inspect real terminal output before licensing.",
+                    "Select 'Preview Output & Specs' on any system below to inspect real CLI output before licensing.",
                     sec_cards, "store-security"))
 
     os_paid_cards = '<div class="grid-2">' + "".join(render_store_product_card(p) for p in STORE_OS_APP_PRODUCTS) + "</div>"
@@ -1006,6 +1083,8 @@ def body_store(ctx: Ctx) -> str:
     out.append(band("Creative Computing &amp; Optics", "Desktop operating system, 3D cyberdeck CAD, and 4K optical capture.",
                     "Commercial creative tools sit alongside our open mobile and humanitarian safety releases.",
                     os_paid_cards + companion_strip, "store-os-apps"))
+
+    out.append(render_ablation_docs_section(ctx))
 
     roi_html = """<div id="nuclide-roi-calculator" class="roi-panel" aria-label="Team and token ROI calculator">
   <div>
@@ -1033,12 +1112,12 @@ def body_store(ctx: Ctx) -> str:
     <div class="tco-visual-box">
       <p class="tco-visual-title">3-Seat Year-1 Ownership Comparison (Perpetual vs Legacy Rental)</p>
       <svg class="viz-plate-svg" viewBox="0 0 460 94" width="460" height="94" role="img" aria-label="Comparison bar showing 25,797 dollars annual per-seat rental versus 449 dollars perpetual Complete Vault" xmlns="http://www.w3.org/2000/svg">
-        <text x="0" y="18" fill="#A9ABB8" font-family="system-ui, sans-serif" font-size="11.5">Legacy Disassembler (3 seats/yr)</text>
-        <rect x="0" y="26" width="374" height="14" rx="3" fill="#2A2D3B"/>
-        <text x="384" y="37" fill="#A9ABB8" font-family="ui-monospace, Menlo, monospace" font-size="11.5">$25,797/yr</text>
-        <text x="0" y="64" fill="#F5F5F7" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Complete All-6 Vault (Unlimited Seats)</text>
-        <rect x="0" y="72" width="12" height="14" rx="3" fill="#7EE2B8"/>
-        <text x="22" y="83" fill="#7EE2B8" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">$449 once · $0 renewals</text>
+        <text x="0" y="18" fill="#4B5563" font-family="system-ui, sans-serif" font-size="11.5">Legacy Disassembler (3 seats/yr)</text>
+        <rect x="0" y="26" width="374" height="14" rx="3" fill="#D1D5DB"/>
+        <text x="384" y="37" fill="#4B5563" font-family="ui-monospace, Menlo, monospace" font-size="11.5">$25,797/yr</text>
+        <text x="0" y="64" fill="#141416" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Complete All-6 Vault (Unlimited Seats)</text>
+        <rect x="0" y="72" width="12" height="14" rx="3" fill="#1F6E4A"/>
+        <text x="22" y="83" fill="#1F6E4A" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">$449 once · $0 renewals</text>
       </svg>
     </div>
   </div>
@@ -1058,7 +1137,7 @@ def body_store(ctx: Ctx) -> str:
         for p in (STORE_SECURITY_PRODUCTS + STORE_OS_APP_PRODUCTS)
     )
 
-    checkout_html = f"""<div id="ablation-store-checkout" class="checkout-panel" data-stripe-url="{esc(stripe_url)}" data-stripe-links="{esc(stripe_links_json)}" data-sales-email="{esc(sales_email)}">
+    checkout_html = f"""<div id="ablation-store-checkout" class="checkout-panel" data-stripe-url="{esc(stripe_url)}" data-worker-url="{esc(worker_url)}" data-stripe-links="{esc(stripe_links_json)}" data-sales-email="{esc(sales_email)}">
   <div>
     <span class="tier-badge tier-badge-accent">ORDER BUILDER &middot; SIGNED OFFLINE DELIVERY</span>
     <h3>Configure Your Perpetual License</h3>
@@ -1153,37 +1232,37 @@ def body_research(ctx: Ctx) -> str:
             ("#sec-research-repos", "System Architectures"),
             ("#sec-research-evidence", "Benchmarks & Failure Logs"),
         ],
-        stage_html=render_research_benchmark_plate(),
         ledger_items=[
             ("#01-#39", "Published Monographs", "Search, cite BibTeX, or export HTML"),
             ("91.26%", "Binary RE Token Cut", "SHA-384 Merkle verified (Paper #26)"),
             ("2.57x", "Faster Local Cascade", "Commodity 4-model local routing"),
-            ("0", "Wrong Commits", "Negative results & failure logs kept"),
+            ("0", "Wrong Commits", "Negative results &amp; failure logs kept"),
         ],
+        framed=False,
     )]
 
     starters = (
-        '<div class="bento-asymmetric">'
-        '<div class="bento-hero-card">'
-        '<span class="tier-badge tier-badge-accent">FLAGSHIP EMPIRICAL PROOF &middot; PAPER #26</span>'
-        '<h3>91.26% Fewer Paid Tokens on Binary Reverse Engineering</h3>'
-        '<p>Local white-box triage paired with Edmonds-Karp control-flow min-cut slicing reduces paid cloud tokens from 16,255 down to 1,217 across 30 stripped x86-64, ARM64, and automotive ECU binaries with SHA-384 Merkle verification.</p>'
-        '<div class="bento-spec-strip">'
-        '<div class="bento-spec-item"><strong>16,255 &rarr; 1,217</strong><span>Paid Tokens</span></div>'
-        '<div class="bento-spec-item"><strong>24 / 30</strong><span>Solved Locally ($0)</span></div>'
-        '<div class="bento-spec-item"><strong>70.1%</strong><span>Escalated Slice Cut</span></div>'
+        '<div class="editorial-triptych">'
+        '<div class="triptych-col">'
+        '<div class="triptych-num">Paper #26</div>'
+        '<h3>91.26% Fewer Paid Tokens on Binary RE</h3>'
+        '<p>Local white-box triage paired with Edmonds-Karp control-flow min-cut slicing reduces paid cloud tokens from 16,255 down to 1,217 across 30 stripped binaries.</p>'
+        f'<div class="cta-row mt-14">{_paper_open_button(26, "Open Paper #26", "btn-inline-sm")}'
+        '<button type="button" class="btn-inline-sm" data-open-dataset="paper26_30task_partition_summary.json">30-Task JSON</button></div>'
         '</div>'
-        f'<div class="bento-actions">{_paper_open_button(26, f"Open Paper #26 {ARROW}", "btn btn-primary")}'
-        '<button type="button" class="btn btn-secondary" data-open-dataset="paper26_30task_partition_summary.json">Inspect 30-Task Dataset</button></div>'
+        '<div class="triptych-col">'
+        '<div class="triptych-num">Paper #27</div>'
+        '<h3>NISTIR 8367 Grey-Box Control</h3>'
+        '<p>Mathematical resolution of NISTIR 8367 verbatim-versus-gist Fuzzy-Trace interpretability, category quotient projection, and tail-safe calibration.</p>'
+        f'<div class="cta-row mt-14">{_paper_open_button(27, "Open Paper #27", "btn-inline-sm")}</div>'
         '</div>'
-        '<div class="bento-stack">'
-        + card("Paper #27 &middot; NISTIR 8367 Grey-Box Control",
-               "Mathematical resolution of NISTIR 8367 verbatim-versus-gist Fuzzy-Trace interpretability, category quotient projection, and tail-safe calibration.",
-               f'<div class="card-foot">{_paper_open_button(27, "Open Paper #27", "btn btn-secondary")}</div>')
-        + card("Paper #23 &middot; 150,000-Token Entropy Inversion",
-               "Three-page visual brief proving why low-probability vocabulary tails corrupt raw Shannon entropy and how closed-loop gating raises local routing from 17% to 79%.",
-               f'<div class="card-foot">{_paper_open_button(23, "Open 3-Page Visual Brief", "btn btn-secondary")}</div>')
-        + '</div></div>'
+        '<div class="triptych-col">'
+        '<div class="triptych-num">Paper #23</div>'
+        '<h3>150,000-Token Entropy Inversion</h3>'
+        '<p>Three-page visual brief proving why low-probability vocabulary tails corrupt raw Shannon entropy and how closed-loop gating raises local routing from 17% to 79%.</p>'
+        f'<div class="cta-row mt-14">{_paper_open_button(23, "Open 3-Page Brief", "btn-inline-sm")}</div>'
+        '</div>'
+        '</div>'
     )
     out.append(band("Essential Reads", "Three papers that anchor the research program.", "", starters, "research-start"))
 
@@ -1402,13 +1481,13 @@ def body_evidence(ctx: Ctx) -> str:
         "Every quantitative claim is backed by inspectable JSON summaries and unedited execution logs, including negative results and reverted experiments.",
         '<button type="button" class="btn btn-primary" data-open-dataset="paper26_30task_partition_summary.json">Inspect Paper #26 Dataset</button>'
         + btn(ctx, "research", "Browse All 39 Papers", "btn-secondary"),
-        stage_html=render_research_benchmark_plate(),
         ledger_items=[
-            ("30 Tasks", "Stripped Binaries", "x86-64, ARM64 & automotive ECU"),
+            ("30 Tasks", "Stripped Binaries", "x86-64, ARM64 &amp; automotive ECU"),
             ("100 Prompts", "Routing Benchmark", "79% local vs 17% raw entropy"),
-            ("6 Logs", "2 Failures Retained", "Unedited traces & reverted tests"),
+            ("6 Logs", "2 Failures Retained", "Unedited traces &amp; reverted tests"),
             ("SHA-384", "Cryptographic Seals", "Verifiable local digest checks"),
         ],
+        framed=False,
     )]
 
     part_tbl = table(["Benchmark Slice", "Unpartitioned Cloud Baseline", "Zoe + Min-Cut Partition", "Verified Outcome"],
@@ -1459,9 +1538,9 @@ def body_about(ctx: Ctx) -> str:
         + btn(ctx, "research", "Browse 39 Monographs", "btn-secondary"),
         stage_html=render_about_masthead_plate(),
         ledger_items=[
-            ("#070709", "Obsidian Canvas", "Zero light-mode glare or visual noise"),
-            ("#53A4C2", "Spectral Cyan", "Primary optical caustic accent"),
-            ("#E9E3D3", "Archival Bone", "High-legibility editorial ink"),
+            ("#FFFFFF", "Paper Canvas", "Calm daylight legibility"),
+            ("#141416", "Obsidian Ink", "High-contrast typography &amp; panels"),
+            ("#2E6E86", "Mineral Teal", "Primary optical caustic accent"),
             ("Advisory", "Strict Boundary", "Zero clinical or sentience claims"),
         ],
     )]
@@ -1476,7 +1555,7 @@ def body_about(ctx: Ctx) -> str:
     brand_cards = (
         '<div class="grid-2">'
         '<div class="card brand-kit-card card-featured">'
-        '<div class="brand-preview-stage">'
+        '<div class="brand-preview-stage brand-preview-stage-dark">'
         '<svg class="brand-stage-svg brand-stage-square" viewBox="0 0 1000 1000" width="138" height="138" role="img" aria-label="16-Curve Astroidal Caustic Emblem"><title>16-Curve Astroidal Caustic Emblem</title>'
         + NUCLIDE_TILE_CARD_INNER +
         '</svg></div>'
@@ -1488,15 +1567,15 @@ def body_about(ctx: Ctx) -> str:
         '<div class="card brand-kit-card card-featured">'
         '<div class="brand-preview-stage">'
         '<svg class="brand-stage-svg" viewBox="0 0 1400 420" width="340" height="102" role="img" aria-label="Primary Horizontal Vector Lockup"><title>Primary Horizontal Lockup</title>'
-        + NUCLIDE_LOCKUP_CARD_INNER +
+        + nuclide_lockup_light_card_inner() +
         '</svg></div>'
         '<h3>Primary Horizontal Lockup</h3>'
-        '<p>Laboratory masthead pairing the 16-curve Astroidal Caustic mark with custom vector wordmark geometry in archival bone (<code>#E9E3D3</code>) and spectral cyan (<code>#7CC4D8</code>).</p>'
+        '<p>Laboratory masthead pairing the 16-curve Astroidal Caustic mark with custom vector wordmark geometry in obsidian ink (<code>#0E1012</code>) and mineral teal (<code>#2E6E86</code>).</p>'
         '<div class="card-foot"><button type="button" class="btn btn-secondary" data-direct-download="brand-lockup-horizontal">Download Horizontal Lockup (.svg)</button></div>'
         '</div>'
 
         '<div class="card brand-kit-card">'
-        '<div class="brand-preview-stage">'
+        '<div class="brand-preview-stage brand-preview-stage-dark">'
         '<svg class="brand-stage-svg brand-stage-stacked" viewBox="0 0 900 820" width="168" height="153" role="img" aria-label="Monograph Stacked Vector Lockup"><title>Monograph Stacked Lockup</title>'
         + NUCLIDE_STACKED_CARD_INNER +
         '</svg></div>'
@@ -1506,12 +1585,12 @@ def body_about(ctx: Ctx) -> str:
         '</div>'
 
         '<div class="card brand-kit-card">'
-        '<div class="brand-preview-stage">'
+        '<div class="brand-preview-stage brand-preview-stage-dark">'
         '<svg class="brand-stage-svg" viewBox="0 0 1480 420" width="340" height="96" role="img" aria-label="ABLATION Flagship Product Lockup"><title>ABLATION Product Lockup</title>'
         + ABLATION_LOCKUP_CARD_INNER +
         '</svg></div>'
         '<h3>ABL&forall;TION Product Lockup</h3>'
-        '<p>Flagship product identity featuring the spectral-cyan universal quantifier (<code>&forall;</code> in <code>#53A4C2</code>) anchored by the 16-curve caustic mark.</p>'
+        '<p>Flagship product identity featuring the mineral-cyan universal quantifier (<code>&forall;</code> in <code>#53A4C2</code>) anchored by the 16-curve caustic mark.</p>'
         '<div class="card-foot"><button type="button" class="btn btn-secondary" data-direct-download="brand-lockup-ablation">Download ABL&forall;TION Lockup (.svg)</button></div>'
         '</div>'
         '</div>'
@@ -1525,7 +1604,7 @@ def body_about(ctx: Ctx) -> str:
 
         '<div class="brand-colorway-grid" aria-label="Caustic colorway editions">'
         '<div class="card brand-kit-card">'
-        '<div class="brand-preview-stage">'
+        '<div class="brand-preview-stage brand-preview-stage-dark">'
         '<svg class="brand-stage-svg brand-stage-square" viewBox="0 0 1000 1000" width="118" height="118" fill="none" role="img" aria-label="Caustic Mineral to Bone Colorway"><title>Caustic Mineral to Bone</title>'
         + MARK_16CURVE_INNER +
         '</svg></div>'
@@ -1535,7 +1614,7 @@ def body_about(ctx: Ctx) -> str:
         '</div>'
 
         '<div class="card brand-kit-card">'
-        '<div class="brand-preview-stage">'
+        '<div class="brand-preview-stage brand-preview-stage-dark">'
         '<svg class="brand-stage-svg brand-stage-square" viewBox="0 0 1000 1000" width="118" height="118" fill="none" role="img" aria-label="Caustic Mineral to Saffron Colorway"><title>Caustic Mineral to Saffron</title>'
         + MARK_16CURVE_SAFFRON_INNER +
         '</svg></div>'
@@ -1583,9 +1662,9 @@ def body_about(ctx: Ctx) -> str:
     brand_cards += (
         brand_kit_footer +
         '<div class="brand-palette-strip" aria-label="Color tokens">'
-        '<div class="swatch-chip"><span class="swatch-dot swatch-obsidian"></span><div><strong>Obsidian Canvas</strong><code>#070709</code></div></div>'
-        '<div class="swatch-chip"><span class="swatch-dot swatch-slate"></span><div><strong>Surface Slate</strong><code>#0E1012</code></div></div>'
-        '<div class="swatch-chip"><span class="swatch-dot swatch-deep"></span><div><strong>Deep Mineral Caustic</strong><code>#2E6E86</code></div></div>'
+        '<div class="swatch-chip"><span class="swatch-dot swatch-paper"></span><div><strong>Paper Canvas</strong><code>#FFFFFF</code></div></div>'
+        '<div class="swatch-chip"><span class="swatch-dot swatch-obsidian"></span><div><strong>Obsidian Ink</strong><code>#141416</code></div></div>'
+        '<div class="swatch-chip"><span class="swatch-dot swatch-deep"></span><div><strong>Mineral Teal</strong><code>#2E6E86</code></div></div>'
         '<div class="swatch-chip"><span class="swatch-dot swatch-cyan"></span><div><strong>Spectral Cyan</strong><code>#53A4C2</code></div></div>'
         '<div class="swatch-chip"><span class="swatch-dot swatch-bone"></span><div><strong>Archival Bone</strong><code>#E9E3D3</code></div></div>'
         '</div>'
@@ -1641,7 +1720,7 @@ def footer(ctx: Ctx) -> str:
 
 def head_common(title: str, desc: str, csp: str) -> str:
     return ('  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#070709">\n'
+            '  <meta name="color-scheme" content="light">\n  <meta name="theme-color" content="#FFFFFF">\n'
             f'  <meta http-equiv="Content-Security-Policy" content="{csp}">\n'
             f'  <meta name="zoe-constitutional" content="{CONSTITUTIONAL}">\n'
             f'  <meta name="description" content="{esc(desc)}">\n  <title>{esc(title)}</title>\n')
@@ -1672,14 +1751,14 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
             + corpus_tag +
             f'  <script src="{up}assets/nuclide-app.js" defer></script>\n</head>\n')
     return (head + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n' + header(ctx, active_nav) +
-            '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v38">\n' + BODIES[slug](ctx) + "\n  </main>\n" + footer(ctx) + render_modals_html() + "\n</body>\n</html>\n")
+            '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v39">\n' + BODIES[slug](ctx) + "\n  </main>\n" + footer(ctx) + render_modals_html() + "\n</body>\n</html>\n")
 
 
 def minify_css(css: str) -> str:
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{};:,>])\s*", r"\1", css)
-    return css.replace("background:#070709;", "background: #070709;").strip()
+    return css.replace("background:#FFFFFF;", "background: #FFFFFF;").strip()
 
 
 def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, app_js: str, corpus_js: str, with_nav: bool) -> str:
@@ -1693,7 +1772,7 @@ def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, ap
     return ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n" + head_common(title, desc, EMBED_CSP) +
             f'  <link rel="canonical" href="{canon}">\n'
             f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
-            '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v38">\n' + BODIES[slug](ctx) + f"\n  </main>\n{foot}{render_modals_html()}\n"
+            '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v39">\n' + BODIES[slug](ctx) + f"\n  </main>\n{foot}{render_modals_html()}\n"
             + inline_corpus + f"  <script>{safe_app}</script>\n</body>\n</html>\n")
 
 

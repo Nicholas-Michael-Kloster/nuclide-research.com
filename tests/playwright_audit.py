@@ -113,6 +113,13 @@ def main() -> int:
                         const allVisibleText = document.body.innerText || '';
                         const targetTopLinks = document.querySelectorAll('a[target="_top"]').length;
 
+                        const hasFakeTerminal = !!document.querySelector('.terminal-chrome, .terminal-specimen');
+                        const hasSerifItalicHeading = [...document.querySelectorAll('h1, h2')].some(h => {
+                            const cs = getComputedStyle(h);
+                            return cs.fontStyle === 'italic' || /serif/i.test(cs.fontFamily) && !/sans-serif/i.test(cs.fontFamily);
+                        });
+                        const brokenImages = [...document.querySelectorAll('img')].filter(img => img.complete && img.naturalWidth === 0).length;
+
                         return {
                             htmlBg: htmlStyle.backgroundColor,
                             bodyBg: bodyStyle.backgroundColor,
@@ -127,7 +134,10 @@ def main() -> int:
                             targetTopLinks,
                             hasEmDash: /\\u2014/.test(allVisibleText),
                             hasNuClide: /NuClide/.test(allVisibleText),
-                            hasThemeToggle: !!document.querySelector('[data-theme-toggle], #themeToggle')
+                            hasThemeToggle: !!document.querySelector('[data-theme-toggle], #themeToggle'),
+                            hasFakeTerminal,
+                            hasSerifItalicHeading,
+                            brokenImages
                         };
                     }""")
 
@@ -135,13 +145,15 @@ def main() -> int:
                     page.screenshot(path=str(shot_path), full_page=True)
 
                     checks = {
-                        "canvas_070709": metrics["htmlBg"] == "rgb(7, 7, 9)" and metrics["bodyBg"] == "rgb(7, 7, 9)",
-                        "v35_release_v38_build": metrics["releaseAttr"] == "v35" and metrics["buildAttr"] == "v38",
+                        "canvas_light_ffffff": metrics["htmlBg"] == "rgb(255, 255, 255)" and metrics["bodyBg"] == "rgb(255, 255, 255)",
+                        "v35_release_v39_build": metrics["releaseAttr"] == "v35" and metrics["buildAttr"] == "v39",
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
                         "exact_5_nav": metrics["navLinks"] == ["Home", "Store", "Research", "Zoe", "About"],
                         "no_target_top": metrics["targetTopLinks"] == 0,
                         "clean_text": not (metrics["hasEmDash"] or metrics["hasNuClide"] or metrics["hasThemeToggle"]),
+                        "anti_cliche_clean": not (metrics["hasFakeTerminal"] or metrics["hasSerifItalicHeading"]),
+                        "zero_broken_images": metrics["brokenImages"] == 0,
                         "deck_interactive": deck_ok,
                         "no_page_errors": len(console_errors) == 0,
                     }

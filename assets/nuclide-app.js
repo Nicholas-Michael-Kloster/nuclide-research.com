@@ -1,4 +1,4 @@
-/* v35 Interactive Manuscript Reader, Output Inspector, Savings Calculator, SafeConvert & Zoe Co-Pilot */
+/* v39 Interactive Manuscript Reader, Output Inspector, Savings Calculator, SafeConvert & Zoe Co-Pilot */
 (function () {
   "use strict";
 
@@ -762,16 +762,16 @@
         var padN = curPaper.num < 10 ? "0" + curPaper.num : String(curPaper.num);
         var blocks = curPages.map(function (p, idx) {
           var safeP = p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-          return "<section style='margin:24px 0;padding:24px;border:1px solid #262630;border-radius:12px;background:#0E0E13'>" +
-            "<div style='font-size:12px;color:#87BCCA;margin-bottom:10px;font-weight:600'>PAGE " + (idx + 1) + " OF " + curPages.length + "<" + "/div>" +
-            "<pre style='white-space:pre-wrap;font-family:system-ui,sans-serif;font-size:15px;line-height:1.65;margin:0;color:#F5F5F7'>" + safeP + "<" + "/pre><" + "/section>";
+          return "<section style='margin:24px 0;padding:24px;border:1px solid #E5E7EB;border-radius:10px;background:#F9FAFB'>" +
+            "<div style='font-size:12px;color:#2E6E86;margin-bottom:10px;font-weight:600'>PAGE " + (idx + 1) + " OF " + curPages.length + "<" + "/div>" +
+            "<pre style='white-space:pre-wrap;font-family:system-ui,sans-serif;font-size:15px;line-height:1.65;margin:0;color:#141416'>" + safeP + "<" + "/pre><" + "/section>";
         }).join("\n");
         var safeT = curPaper.title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         var docHtml = "<" + "!DOCTYPE html><" + "html lang='en'><head><meta charset='utf-8'><title>Paper #" + padN + " - " + safeT + "<" + "/title><" + "/head>" +
-          "<body style='max-width:880px;margin:40px auto;padding:0 24px;background:#070709;color:#F5F5F7;font-family:system-ui,sans-serif'>" +
-          "<p style='color:#7EE2B8;font-size:12px;letter-spacing:0.08em;text-transform:uppercase'>Monograph #" + padN + " · " + curPaper.date + "<" + "/p>" +
-          "<h1 style='font-size:28px;line-height:1.2'>" + safeT + "<" + "/h1>" +
-          "<p style='color:#9A9AA6;font-size:13px;font-family:monospace'>Author: Nicholas Michael Kloster · PDF SHA-256: " + curPaper.sha256 + "<" + "/p>" +
+          "<body style='max-width:860px;margin:40px auto;padding:0 24px;background:#FFFFFF;color:#141416;font-family:system-ui,sans-serif'>" +
+          "<p style='color:#2E6E86;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600'>Monograph #" + padN + " · " + curPaper.date + "<" + "/p>" +
+          "<h1 style='font-size:28px;line-height:1.2;color:#141416'>" + safeT + "<" + "/h1>" +
+          "<p style='color:#4B5563;font-size:13px;font-family:monospace'>Author: Nicholas Michael Kloster · PDF SHA-256: " + curPaper.sha256 + "<" + "/p>" +
           blocks + "<" + "/body><" + "/html>";
         triggerBlobDownload("Paper-" + padN + ".html", "text/html;charset=utf-8", docHtml);
       });
@@ -991,6 +991,7 @@
     if (!box) return;
 
     var defaultStripeUrl = (box.getAttribute("data-stripe-url") || "").trim();
+    var checkoutWorkerUrl = (box.getAttribute("data-worker-url") || "").trim();
     var stripeLinksJson = box.getAttribute("data-stripe-links") || "{}";
     var stripeLinks = {};
     try { stripeLinks = JSON.parse(stripeLinksJson) || {}; } catch (e) { stripeLinks = {}; }
@@ -1201,6 +1202,25 @@
           return;
         }
 
+        if (checkoutWorkerUrl && (checkoutWorkerUrl.indexOf("https://") === 0 || checkoutWorkerUrl.indexOf("http://") === 0)) {
+          var wSep = checkoutWorkerUrl.indexOf("?") === -1 ? "?" : "&";
+          var wParams = [
+            "sku=" + encodeURIComponent(pricing.skuKey),
+            "items=" + encodeURIComponent(pricing.chosen.map(function (c) { return c.id; }).join(",")),
+            "scope=" + encodeURIComponent(scope),
+            "total=" + encodeURIComponent(String(pricing.finalTotal)),
+            "ref=" + encodeURIComponent(orderId)
+          ];
+          if (email) wParams.push("email=" + encodeURIComponent(email));
+          if (gh) wParams.push("handle=" + encodeURIComponent(gh));
+          var wDest = checkoutWorkerUrl + wSep + wParams.join("&");
+          if (statusEl) {
+            statusEl.textContent = "Opening Hosted Checkout for $" + pricing.finalTotal + " (" + orderId + ")...";
+          }
+          window.open(wDest, "_blank", "noopener,noreferrer");
+          return;
+        }
+
         copyToClipboard(manifest, function () {
           var subj = encodeURIComponent("Software License Order: " + pricing.label + " ($" + pricing.finalTotal + ") [" + orderId + "]");
           var body = encodeURIComponent(manifest + "\n\nPlease send the $" + pricing.finalTotal + " Stripe checkout link (or PDF invoice) and signed offline release archive.");
@@ -1321,14 +1341,14 @@
             var scHtml = [
               "<" + "!DOCTYPE html><" + "html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
               "<title>SafeConvert Offline Unit Converter" + closeTag("title"),
-              "<style>body{background:#070709;color:#F5F5F7;font-family:system-ui,sans-serif;max-width:560px;margin:36px auto;padding:0 18px}",
-              ".card{background:#0E0E13;border:1px solid #282834;border-radius:14px;padding:22px;margin-bottom:16px}",
-              "input,select,button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid #323242;background:#070709;color:#F5F5F7;width:100%;box-sizing:border-box;margin-top:8px}",
-              "button{background:#F5F5F7;color:#070709;font-weight:600;cursor:pointer}.hide{display:none}" + closeTag("style") + closeTag("head") + "<body>",
+              "<style>body{background:#FFFFFF;color:#141416;font-family:system-ui,sans-serif;max-width:560px;margin:36px auto;padding:0 18px}",
+              ".card{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:22px;margin-bottom:16px}",
+              "input,select,button{font:inherit;padding:11px 14px;border-radius:8px;border:1px solid #D1D5DB;background:#FFFFFF;color:#141416;width:100%;box-sizing:border-box;margin-top:8px}",
+              "button{background:#141416;color:#FFFFFF;border-color:#141416;font-weight:600;cursor:pointer}.hide{display:none}" + closeTag("style") + closeTag("head") + "<body>",
               "<div class='card'><h2>SafeConvert · Offline Unit Converter" + closeTag("h2"),
               "<label>Measurement Value<input id='v' type='text' value='10'>" + closeTag("label"),
               "<label>Conversion<select id='u'><option value='km'>Kilometers to Miles" + closeTag("option") + "<option value='kg'>Kilograms to Pounds" + closeTag("option") + "<option value='c'>Celsius to Fahrenheit" + closeTag("option") + closeTag("select") + closeTag("label"),
-              "<p id='out' style='color:#7EE2B8;font-weight:600'>10 km = 6.2137 miles" + closeTag("p") + closeTag("div"),
+              "<p id='out' style='color:#1F6E4A;font-weight:600'>10 km = 6.2137 miles" + closeTag("p") + closeTag("div"),
               "<div id='safe' class='card hide'><h3>Discreet Personal Safety Companion (100% Offline)" + closeTag("h3"),
               "<p>Zero network requests are made by this file. If you are in immediate danger, use a safe phone to contact local emergency services (US/Canada 911 · UK 999 · EU 112 · AU 000)." + closeTag("p"),
               "<ul><li>Preserve physical and digital evidence without confronting an abuser." + closeTag("li") + "<li>Identify a trusted neighbor, shelter, or safe room exit path." + closeTag("li") + closeTag("ul"),
@@ -1378,21 +1398,21 @@
             var isDeckBrief = kind === "ablation-deck-brief-html";
             var briefSlides = ABLATION_DECK_SLIDES.map(function (s, idx) {
               var num = idx < 9 ? ("0" + (idx + 1)) : String(idx + 1);
-              return "<section style='margin:20px 0;padding:22px;border:1px solid #282834;border-radius:14px;background:#0E0E13'>" +
-                "<div style='font-size:11.5px;color:#87BCCA;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px'>SLIDE " + num + " / 10 &middot; " + s.kicker + "<" + "/div>" +
-                "<h2 style='margin:0 0 8px;font-size:20px;color:#F5F5F7'>" + s.title + "<" + "/h2>" +
-                "<p style='margin:0 0 12px;color:#B4B4BE;line-height:1.55'>" + s.summary + "<" + "/p>" +
-                "<p style='margin:0;color:#7EE2B8;font-size:13px;font-family:monospace'>" + s.metrics.map(function (m) { return m[0] + " (" + m[1] + ")"; }).join(" &middot; ") + "<" + "/p><" + "/section>";
+              return "<section style='margin:20px 0;padding:22px;border:1px solid #E5E7EB;border-radius:10px;background:#F9FAFB'>" +
+                "<div style='font-size:11.5px;color:#2E6E86;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;margin-bottom:6px'>Slide " + num + " / 10 &middot; " + s.kicker + "<" + "/div>" +
+                "<h2 style='margin:0 0 8px;font-size:20px;color:#141416'>" + s.title + "<" + "/h2>" +
+                "<p style='margin:0 0 12px;color:#4B5563;line-height:1.55'>" + s.summary + "<" + "/p>" +
+                "<p style='margin:0;color:#1F6E4A;font-size:13px;font-family:monospace'>" + s.metrics.map(function (m) { return m[0] + " (" + m[1] + ")"; }).join(" &middot; ") + "<" + "/p><" + "/section>";
             }).join("\n");
             var briefHtml = [
               "<" + "!DOCTYPE html><" + "html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
               "<title>" + (isDeckBrief ? "ABLATION + GEM 10-Slide Architecture Brief" : "ABLATION + GEM Evaluator & Architecture Brief") + closeTag("title"),
-              "<style>body{background:#070709;color:#F5F5F7;font-family:system-ui,sans-serif;max-width:860px;margin:36px auto;padding:0 22px;line-height:1.55}" + closeTag("style") + closeTag("head") + "<body>",
-              "<p style='color:#87BCCA;font-size:12px;letter-spacing:0.08em;text-transform:uppercase'>OPTION-A PUBLIC EVALUATOR BRIEF &middot; NUCLIDE RESEARCH" + closeTag("p"),
-              "<h1 style='font-size:30px;margin:6px 0 10px'>" + (isDeckBrief ? "ABL&forall;TION + GEM 10-Slide Architecture Deck" : "ABL&forall;TION + GEM Architecture &amp; Evaluator Guide") + closeTag("h1"),
-              "<p style='color:#A6A6B2'>Deterministic binary verification across 37+ ISAs, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing (91.26% token reduction), and native GEM spatial desktop in a $200 perpetual license." + closeTag("p"),
+              "<style>body{background:#FFFFFF;color:#141416;font-family:system-ui,sans-serif;max-width:860px;margin:36px auto;padding:0 22px;line-height:1.55}" + closeTag("style") + closeTag("head") + "<body>",
+              "<p style='color:#2E6E86;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600'>Option-A Public Evaluator Brief &middot; Nuclide Research" + closeTag("p"),
+              "<h1 style='font-size:30px;margin:6px 0 10px;color:#141416'>" + (isDeckBrief ? "ABL&forall;TION + GEM 10-Slide Architecture Deck" : "ABL&forall;TION + GEM Architecture &amp; Evaluator Guide") + closeTag("h1"),
+              "<p style='color:#4B5563'>Deterministic binary verification across 37+ ISAs, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing (91.26% token reduction), and native GEM spatial desktop in a $200 perpetual license." + closeTag("p"),
               briefSlides,
-              "<p style='color:#90909E;font-size:12.5px;margin-top:26px'>advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False. Licensing: ablation@nuclide-research.com" + closeTag("p"),
+              "<p style='color:#667085;font-size:12.5px;margin-top:26px'>advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False. Licensing: ablation@nuclide-research.com" + closeTag("p"),
               closeTag("body") + closeTag("html")
             ].join("\n");
             triggerBlobDownload(isDeckBrief ? "ABLATION-Architecture-Deck-Brief.html" : "ABLATION-Evaluator-Brief.html", "text/html;charset=utf-8", briefHtml);
@@ -1668,61 +1688,61 @@
 
   var ABLATION_DECK_SLIDES = [
     {
-      kicker: "00 | EXECUTIVE OVERVIEW",
+      kicker: "Executive Overview",
       title: "Deterministic Binary Verification & 91.26% AI Token Reduction",
       summary: "37+ ISA static lifting, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing, and native GEM spatial investigation in a $200 perpetual offline license.",
       metrics: [["37+ ISAs", "21 CPUs, 6 ECUs, 2 FPGAs, 8 VMs"], ["< 200 ms", "50 MB ARM64 context reload"], ["91.26%", "Paper #26 paid token cut"]]
     },
     {
-      kicker: "01 | ENGINEERING MOTIVATION",
+      kicker: "Engineering Motivation",
       title: "Replacing Per-Seat Rentals & Raw Cloud Token Waste",
       summary: "Eliminates $8,599/yr per-seat disassembler rentals, heavy JVM runtimes, and unpartitioned cloud CFG prompts with one flat $200 team license.",
       metrics: [["$200 Flat", "Unlimited internal team seats"], ["Zero Java", "Native static lifter + Z3"], ["SHA-384", "Merkle receipts & SAT witness"]]
     },
     {
-      kicker: "02 | MULTI-ARCHITECTURE COVERAGE",
+      kicker: "Multi-Architecture Coverage",
       title: "37+ Static ISA Lifters Across CPUs, ECUs, VMs & FPGAs",
       summary: "Lifts heterogeneous firmware bundles (x86-64, ARM64, RISC-V, TriCore TC1.6.2P, C166, RH850, PowerPC/VLE, FPGA bitstreams, and 8 VMs) into a unified IR.",
       metrics: [["21 CPUs", "x86-64, ARM64, ARMv7, RISC-V"], ["6 ECUs", "TriCore, C166, RH850, VLE"], ["142.8 ms", "50.4 MB cache reload measured"]]
     },
     {
-      kicker: "03 | SYMBOLIC ENGINE & WORKBENCH",
+      kicker: "Symbolic Engine & Workbench",
       title: "Z3 Constraint Solving, ISO 26262 TCL3 Gate & Native GEM UI",
       summary: "Traces untrusted CAN PDUs and network packets into DMA/memcpy sinks, emitting concrete Z3 SAT overflow witnesses and SARIF 2.1.0 CI reports.",
       metrics: [["85.29%", "ISO 26262 TCL3 taint gate"], ["Z3 SAT", "Concrete reachability witness"], ["SARIF 2.1", "GTK3 GEM + headless CI"]]
     },
     {
-      kicker: "04 | EMPIRICAL EVIDENCE (PAPER #26)",
+      kicker: "Empirical Evidence (Paper #26)",
       title: "91.26% Fewer Paid Cloud Tokens (30 Stripped Binaries)",
       summary: "24/30 single-sink tasks resolved locally by Zoe at $0.00 cloud spend; 6/30 ambiguous multi-sink cruxes compressed 70.1% via Edmonds-Karp min-cut.",
       metrics: [["16,255 -> 1,217", "Paid cloud tokens (91.26% cut)"], ["24 / 30", "Local deterministic triage"], ["70.1%", "Ambiguous crux compression"]]
     },
     {
-      kicker: "05 | MIN-CUT PARTITIONING ARCHITECTURE",
+      kicker: "Min-Cut Partitioning",
       title: "Closed-Loop Triage & Edmonds-Karp Control-Flow Slicing",
       summary: "Four-stage pipeline: SHA-256 binary lift (< 200 ms), deterministic local triage, Edmonds-Karp bottleneck slicing, and Z3 + SARIF receipt generation.",
       metrics: [["Stage 1-2", "Cache lift + local triage"], ["Stage 3", "618 -> 51 crux tokens (91.7%)"], ["Stage 4", "Z3 SAT + SHA-384 Merkle"]]
     },
     {
-      kicker: "06 | COORDINATED ENTERPRISE DISCLOSURES",
+      kicker: "Coordinated Disclosures",
       title: "6 Published CVEs & Internal Adoption by Cisco PSIRT",
       summary: "Static discovery of CVE-2026-76420 (CVSS 9.0 Critical), CVE-2026-76412/13 (CVSS 8.5 High), and CVE-2026-76447 (CVSS 5.3 Medium) without live exploit execution.",
       metrics: [["6 CVEs", "Cisco Secure FMC & ISE"], ["CVSS 9.0", "Critical peer impersonation"], ["PSIRT", "Adopted internally by Cisco"]]
     },
     {
-      kicker: "07 | EVALUATOR CLI & INTEGRITY",
+      kicker: "Evaluator CLI & Integrity",
       title: "Representative Execution Trace & Air-Gapped Verification",
       summary: "Runs offline with zero license servers or cloud telemetry; verify release archives locally with sha256sum -c SHA256SUMS prior to air-gapped CI deployment.",
       metrics: [["ablation analyze", "--taint --slice-gate --sarif"], ["0 Beacons", "Zero external telemetry"], ["SHA-256", "Signed offline archives"]]
     },
     {
-      kicker: "08 | PERPETUAL LICENSING & TCO",
+      kicker: "Perpetual Licensing & TCO",
       title: "Single Flat Payment With Unlimited Internal Team Seats",
       summary: "Individual ABLATION + GEM ($200), 4-system Security & AI Defense Suite ($399, save $128), or Complete All-Access Vault ($449 for all 6 systems, save $176).",
       metrics: [["$30,874", "Est. Year-1 savings (3 seats)"], ["$399 Suite", "4 security & DFIR engines"], ["$449 Vault", "All 6 commercial systems"]]
     },
     {
-      kicker: "09 | PROCUREMENT & CONSTITUTIONAL BOUNDARY",
+      kicker: "Procurement & Scope Boundary",
       title: "Evaluator Onboarding, Caustic Identity & Scope Floor",
       summary: "Configure licenses below, export an instant PO quote, or email ablation@nuclide-research.com. Outputs remain strictly advisory computational diagnostics.",
       metrics: [["advisory_only", "True (non-clinical scope)"], ["6p Guide", "LaTeX Evaluator Guide PDF"], ["10 Slides", "Interactive Architecture Deck"]]

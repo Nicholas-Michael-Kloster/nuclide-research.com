@@ -78,7 +78,11 @@ test("Global hygiene, zero-GitHub-redirect, zero Zoe (Free), and zero self-refer
     ["tacky Zoe (Free) label", /Zoe\s*\(Free\)/i],
     ["redundant 'here on nuclide' copy", /(?:right\s+here\s+on|here\s+on)\s+nuclide/i],
     ["redundant 'directly from this site' copy", /directly\s+from\s+this\s+site/i],
-    ["redundant 'Nuclide Research Engineered' filler", /Nuclide\s+Research\s+Engineered/i]
+    ["redundant 'Nuclide Research Engineered' filler", /Nuclide\s+Research\s+Engineered/i],
+    ["mixed bold-sans + italic-serif trope", /serif-em/i],
+    ["fake terminal chrome", /terminal-chrome|terminal-specimen/i],
+    ["fake catalog/figure/arch labels", /\b(?:CATALOG\s+0\d|FIG\.\s*0\d|ARCH\.\s*0\d)\b/],
+    ["glowing status dot clutter", /glow-dot|pulse-dot/i]
   ];
 
   const textExts = new Set([".html", ".css", ".js", ".svg", ".xml", ".txt", ".md", ".json"]);
@@ -97,17 +101,18 @@ test("Global hygiene, zero-GitHub-redirect, zero Zoe (Free), and zero self-refer
   assert.equal(/<\/script/i.test(appJs), false, "assets/nuclide-app.js must never contain literal </script>");
 });
 
-test("All pages satisfy dark canvas, clean 5-item nav (Zoe without Free), non-redundant titles, Store previews, 39 papers, and SafeConvert", () => {
+test("All pages satisfy Hex-Rays light canvas, clean 5-item nav (Zoe without Free), non-redundant titles, Store previews, 39 papers, and SafeConvert", () => {
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assertBalancedHtmlScripts(htmlStr, rel);
-    assert.ok(htmlStr.includes('name="color-scheme" content="dark"'), `${rel} missing dark-only color-scheme`);
-    assert.ok(htmlStr.includes('name="theme-color" content="#070709"'), `${rel} missing #070709 theme-color`);
+    assert.ok(htmlStr.includes('name="color-scheme" content="light"'), `${rel} missing light color-scheme`);
+    assert.ok(htmlStr.includes('name="theme-color" content="#FFFFFF"'), `${rel} missing #FFFFFF theme-color`);
     assert.ok(htmlStr.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing 7 constitutional invariants`);
     assert.ok(htmlStr.includes("assets/nuclide-app.js"), `${rel} missing nuclide-app.js script`);
     assert.ok(htmlStr.includes('id="nuclide-paper-reader"'), `${rel} missing Manuscript Reader modal`);
     assert.ok(htmlStr.includes('id="nuclide-inspector-modal"'), `${rel} missing Inspector modal`);
     assert.ok(htmlStr.includes('data-nuclide-release="v35"'), `${rel} missing v35 release stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-build="v39"'), `${rel} missing v39 build stamp`);
 
     // Subpage <title> tags and all <h1>/<h2> headings must never redundantly repeat the website name or domain
     const titleMatch = htmlStr.match(/<title>([\s\S]*?)<\/title>/i);
@@ -178,7 +183,8 @@ test("Google Sites single-file embeds have balanced <script> tags, zero JS leaks
       assert.equal(/<(?:script|link)\b(?![^>]*rel=["']canonical["'])[^>]*(?:src|href)\s*=\s*["']https?:\/\//i.test(raw), false, `${subdir}/${slug}.html has external link/script`);
       assert.equal(/target=["']_top["']/i.test(raw), false, `${subdir}/${slug}.html must never use target=_top`);
       assert.equal(/Zoe\s*\(Free\)/i.test(raw), false, `${subdir}/${slug}.html must never contain Zoe (Free)`);
-      assert.ok(raw.includes("background: #070709;"), `${subdir}/${slug}.html missing #070709 canvas`);
+      assert.ok(raw.includes("background: #FFFFFF;"), `${subdir}/${slug}.html missing #FFFFFF light canvas`);
+      assert.ok(raw.includes('data-nuclide-build="v39"'), `${subdir}/${slug}.html missing v39 build stamp`);
       assert.ok(raw.includes('data-nuclide-brand="16curve-caustic"'), `${subdir}/${slug}.html must render 16-curve caustic emblem`);
       assert.ok(raw.includes('rx="440.67" ry="189.33" stroke="#33768F"'), `${subdir}/${slug}.html must inline 16-curve Astroidal Caustic geometry`);
       assert.equal(raw.includes('Bone"><g'), false, `${subdir}/${slug}.html must not contain stray Bone"> SVG text artifact`);

@@ -3,6 +3,7 @@
   "sales_email": "ablation@nuclide-research.com",
   "stripe_account_id": "acct_1UiPEa2MZSYvNNCq",
   "price_usd": 200,
+  "checkout_worker_url": "",
   "stripe_payment_link": "",
   "stripe_links": {
     "ablation": "",

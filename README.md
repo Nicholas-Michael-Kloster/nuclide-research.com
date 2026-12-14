@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/nuclide-lockup-horizontal-dark.svg" width="520" alt="Nuclide Research Astroidal Caustic Lockup">
+  <img src="assets/brand/nuclide-lockup-horizontal-light.svg" width="520" alt="Nuclide Research Astroidal Caustic Lockup">
 </p>
 
 <p align="center">
@@ -8,7 +8,7 @@
 
 # nuclide-research.com
 
-Zero-dependency static web generator, Option-A public documentation publisher, and cryptographic SHA-384 Merkle sealer powering **[www.nuclide-research.com](https://www.nuclide-research.com/)** on Google Sites (`#070709` dark-only Obsidian & Archival Bone canvas, `0` external CDNs, stateless client interaction).
+Zero-dependency static web generator, Option-A public documentation publisher, and cryptographic SHA-384 Merkle sealer powering **[www.nuclide-research.com](https://www.nuclide-research.com/)** on Google Sites (v39 Hex-Rays-inspired `#FFFFFF` light canvas with selective `#141518` dark contrast bands, `0` external CDNs, stateless client interaction).
 
 ---
 
@@ -72,7 +72,7 @@ assets/
   docs/                   Option-A evaluator guide PDF, architecture deck PDF, and 10 slide PNGs
   nuclide-app.js          Zero-CDN client interactions, checkout math, paper reader, SafeConvert demo
   papers-corpus.js        Compressed 39-monograph abstract and citation dataset
-luxury.css                Dark-only #070709 Obsidian & #E9E3D3 Archival Bone design system
+luxury.css                v39 Hex-Rays-inspired #FFFFFF light canvas + #141518 dark contrast bands & #2E6E86 Mineral Teal system
 reseal.py                 Deterministic SHA-384 Merkle manifest generator and CSP/hygiene gate
 tools/                    Static + Google Sites single-file embed compiler (build_research_site.py)
 tests/                    IP-lock test, showcase audit suite, and 11-route Playwright audit
