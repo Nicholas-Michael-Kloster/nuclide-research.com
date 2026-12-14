@@ -120,7 +120,7 @@ test("All pages satisfy Hex-Rays light canvas, clean 5-item nav (Zoe without Fre
     assert.ok(htmlStr.includes('id="nuclide-paper-reader"'), `${rel} missing Manuscript Reader modal`);
     assert.ok(htmlStr.includes('id="nuclide-inspector-modal"'), `${rel} missing Inspector modal`);
     assert.ok(htmlStr.includes('data-nuclide-release="v35"'), `${rel} missing v35 release stamp`);
-    assert.ok(htmlStr.includes('data-nuclide-build="v40"'), `${rel} missing v40 build stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-build="v41"'), `${rel} missing v41 build stamp`);
 
     // Subpage <title> tags and all <h1>/<h2> headings must never redundantly repeat the website name or domain
     const titleMatch = htmlStr.match(/<title>([\s\S]*?)<\/title>/i);
@@ -144,7 +144,7 @@ test("All pages satisfy Hex-Rays light canvas, clean 5-item nav (Zoe without Fre
 
   for (const storeRel of ["store/index.html", "ablation/index.html", "pricing/index.html"]) {
     const storeHtml = fs.readFileSync(path.join(REPO_ROOT, storeRel), "utf8");
-    assert.ok(storeHtml.includes("Nuclide Workbench v1.0.0"), `${storeRel} missing Nuclide Workbench v1.0.0`);
+    assert.ok(storeHtml.includes("Nuclide Workbench v1.1.0"), `${storeRel} missing Nuclide Workbench v1.1.0`);
     assert.ok(storeHtml.includes('id="ablation-store-checkout"'), `${storeRel} missing checkout builder`);
     assert.ok(storeHtml.includes('id="nuclide-roi-calculator"'), `${storeRel} missing ROI savings calculator`);
     for (const priceTag of ["$299", "$1,995", "$6,000", "$5,000", "$0"]) {
@@ -155,7 +155,7 @@ test("All pages satisfy Hex-Rays light canvas, clean 5-item nav (Zoe without Fre
       assert.ok(storeHtml.includes(`data-select-tier="${sku}"`), `${storeRel} missing tier selector ${sku}`);
       assert.ok(storeHtml.includes(`data-tier-toggle="${sku}"`), `${storeRel} missing order builder chip ${sku}`);
     }
-    for (const mid of ["ablation", "kevlar", "cerotto", "cryptogate", "frontier-os", "fieldglass"]) {
+    for (const mid of ["ablation", "kevlar", "cerotto", "cryptogate", "lab-vault", "frontier-os", "fieldglass"]) {
       assert.ok(storeHtml.includes(`data-preview-product="${mid}"`), `${storeRel} missing module preview trigger ${mid}`);
     }
   }
@@ -174,12 +174,15 @@ test("All pages satisfy Hex-Rays light canvas, clean 5-item nav (Zoe without Fre
 
   const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe/index.html"), "utf8");
   assert.ok(zoeHtml.includes('id="zoe-chat-studio"'), "Zoe page missing interactive chat studio");
+  assert.ok(zoeHtml.includes('id="lab-handoff-demo"'), "Zoe page missing Lab Vault redaction demo");
   assert.ok(zoeHtml.includes('id="sc-demo-value"'), "Zoe page missing live SafeConvert widget");
+  assert.ok(zoeHtml.includes('data:image/webp;base64,'), "Zoe page missing inline SafeConvert visual plates");
+  assert.ok(zoeHtml.includes('safeconvert_excluded=true'), "Zoe page missing Zoe SafeConvert firewall spec");
   assert.ok(zoeHtml.includes('data-direct-download="metacog-py"'), "Zoe page missing Gate .py download");
   assert.ok(zoeHtml.includes('data-direct-download="safeconvert-html"'), "Zoe page missing SafeConvert .html download");
 
   const home = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
-  assert.ok(home.includes("Nuclide Workbench v1.0.0"), "Home missing Nuclide Workbench v1.0.0 flagship banner");
+  assert.ok(home.includes("Nuclide Workbench v1.1.0"), "Home missing Nuclide Workbench v1.1.0 flagship banner");
   for (const cve of ["CVE-2026-76420", "CVE-2026-76412", "CVE-2026-76413", "CVE-2026-76447"]) {
     assert.ok(home.includes(`data-open-cve="${cve}"`), `Home missing Cisco advisory trigger ${cve}`);
   }
@@ -201,7 +204,7 @@ test("Google Sites single-file embeds have balanced <script> tags, zero JS leaks
       assert.equal(/target=["']_top["']/i.test(raw), false, `${subdir}/${slug}.html must never use target=_top`);
       assert.equal(/Zoe\s*\(Free\)/i.test(raw), false, `${subdir}/${slug}.html must never contain Zoe (Free)`);
       assert.ok(raw.includes("background: #FFFFFF;"), `${subdir}/${slug}.html missing #FFFFFF light canvas`);
-      assert.ok(raw.includes('data-nuclide-build="v40"'), `${subdir}/${slug}.html missing v40 build stamp`);
+      assert.ok(raw.includes('data-nuclide-build="v41"'), `${subdir}/${slug}.html missing v41 build stamp`);
       assert.ok(raw.includes('data-nuclide-brand="16curve-caustic"'), `${subdir}/${slug}.html must render 16-curve caustic emblem`);
       assert.ok(raw.includes('rx="440.67" ry="189.33" stroke="#33768F"'), `${subdir}/${slug}.html must inline 16-curve Astroidal Caustic geometry`);
       assert.equal(raw.includes('Bone"><g'), false, `${subdir}/${slug}.html must not contain stray Bone"> SVG text artifact`);

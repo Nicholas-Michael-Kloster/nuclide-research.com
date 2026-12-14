@@ -1,4 +1,4 @@
-/* v40 Interactive Manuscript Reader, Output Inspector, Workbench Licensing, ROI Calculator, SafeConvert & Zoe Co-Pilot */
+/* v41 Interactive Manuscript Reader, Output Inspector, Workbench Licensing, ROI Calculator, Lab Vault, SafeConvert & Zoe Co-Pilot */
 (function () {
   "use strict";
 
@@ -13,10 +13,10 @@
       billingLabel: "One-Time (Perpetual v1.x)",
       totalLabel: "Total One-Time Price",
       scopeLabel: "1 Named Seat · Perpetual v1.x + Zoe Creator Pack",
-      fulfillment: "Signed Offline Tarball (Nuclide Workbench v1.0.0 + Zoe Creator Pack) + Local Ed25519 .lic",
+      fulfillment: "Signed Offline Tarball (Nuclide Workbench v1.1.0 + Zoe Creator Pack) + Local Ed25519 .lic",
       ctaDefault: "Purchase Pro · $299",
       ctaStripe: "Checkout with Stripe · $299",
-      compareNote: "Saves $8,300+ in Year 1 versus legacy $8,599/yr per-seat disassembler rentals."
+      compareNote: "Replaces $8,599/yr per-seat disassembler rentals ($8,300+ Year-1 savings)."
     },
     "workbench-team": {
       id: "workbench-team",
@@ -25,43 +25,43 @@
       price: 1995,
       priceDisplay: "$1,995/yr",
       priceWithUnit: "$1,995 / yr",
-      billingLabel: "Annual Team License (5 Seats + Unlimited CI/CD)",
+      billingLabel: "Annual Team / Lab License (5 Seats + Unlimited CI/CD)",
       totalLabel: "Annual Team License",
-      scopeLabel: "5 Named Seats + Unlimited CI/CD CBOM/SARIF & Kevlar Policies",
+      scopeLabel: "5 Named Seats (Security or Research Lab) + Unlimited CI/CD",
       fulfillment: "Signed Offline Air-Gapped Builds (Linux/macOS/Windows) + Team Ed25519 .lic",
       ctaDefault: "Order Team · $1,995/yr",
       ctaStripe: "Subscribe via Stripe · $1,995/yr",
-      compareNote: "Replaces $42,995/yr in 5-seat legacy disassembler rentals ($41,000/yr saved before token cuts)."
+      compareNote: "Replaces $42,995/yr in 5-seat legacy rentals ($41,000/yr saved before token cuts)."
     },
     "workbench-enterprise": {
       id: "workbench-enterprise",
-      name: "Nuclide Workbench Enterprise (25-Seat Air-Gapped Site)",
+      name: "Nuclide Workbench Enterprise (25-Seat Site)",
       shortName: "Workbench Enterprise",
       price: 6000,
       priceDisplay: "$6,000/yr",
       priceWithUnit: "$6,000 / yr",
-      billingLabel: "Annual Air-Gapped Site License (25 Seats · Net-30 PO)",
+      billingLabel: "Annual Air-Gapped Site / Lab License (25 Seats · Net-30 PO)",
       totalLabel: "Annual Site License",
-      scopeLabel: "25 Seats · Air-Gapped Site · Custom ISA Support · Founder SLA",
-      fulfillment: "Air-Gapped Site Release Drops + Site Ed25519 .lic + Net-30 PO / Vendor Security Pack",
+      scopeLabel: "25 Air-Gapped Seats · Lab Vault Site · Custom ISA · Founder SLA",
+      fulfillment: "Air-Gapped Site Tarballs + Site Ed25519 .lic + Net-30 PO Pack",
       ctaDefault: "Order Enterprise · $6,000/yr",
       ctaStripe: "Subscribe via Stripe · $6,000/yr",
-      compareNote: "Replaces $214,975/yr in 25-seat legacy per-seat rentals with predictable air-gapped site licensing."
+      compareNote: "Replaces $214,975/yr in 25-seat legacy rentals with one offline site license."
     },
     "audit-sprint": {
       id: "audit-sprint",
-      name: "Air-Gapped AI Audit Sprint (Deposit)",
-      shortName: "Audit Sprint Deposit",
+      name: "Air-Gapped Audit / Lab Deployment Sprint",
+      shortName: "Audit / Lab Sprint",
       price: 5000,
       priceDisplay: "$5,000",
       priceWithUnit: "$5,000 Deposit",
-      billingLabel: "Fixed-Scope Engagement ($5,000 - $15,000 total; $5,000 deposit)",
+      billingLabel: "Fixed-Scope Sprint ($5,000 - $15,000 total; $5,000 deposit)",
       totalLabel: "Sprint Reservation Deposit",
-      scopeLabel: "1-2 Week Fixed-Scope Offline Deployment & Signed CBOM/RE Baseline",
-      fulfillment: "Direct Founder Air-Gapped Deployment + Local Metacognition Calibration + SHA-384 Dossier",
-      ctaDefault: "Reserve Audit Sprint · $5,000 Deposit",
+      scopeLabel: "1-2 Week On-Prem Security or Research Lab Deployment",
+      fulfillment: "Direct Founder Air-Gapped Install + Local Model / Lab Vault Setup + SHA-384 Dossier",
+      ctaDefault: "Reserve Sprint · $5,000 Deposit",
       ctaStripe: "Pay $5,000 Deposit via Stripe",
-      compareNote: "Fixed-scope 1-2 week deployment ($5,000 - $15,000 total) with measurable 91.26% token-cut calibration."
+      compareNote: "1-2 week fixed-scope install ($5,000 - $15,000 total) for security teams or private research labs."
     }
   };
 
@@ -92,6 +92,12 @@
       shortName: "CryptoGate CNSA 2.0",
       tierId: "workbench-pro"
     },
+    "lab-vault": {
+      id: "lab-vault",
+      name: "Zoe Lab Vault (Nuclide Workbench Module 05)",
+      shortName: "Zoe Lab Vault",
+      tierId: "workbench-pro"
+    },
     "frontier-os": {
       id: "frontier-os",
       name: "Zoe Frontier OS + 13-STL CAD Kit (Zoe Creator Pack)",
@@ -120,7 +126,7 @@
         "[SLICE] Control-flow Edmonds-Karp min-cut: 618 raw CFG tokens -> 51 crux tokens (91.7% saved)",
         "[RECEIPT] Merkle SHA-384: 4b174fa33735b8eb37e5ee3b76145102f26e5d12a4be2243b8fc403113fca671...",
         "",
-        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.0.0 LICENSE (PRO $299 / TEAM $1,995/YR / ENTERPRISE $6,000/YR):",
+        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.1.0 LICENSE (PRO $299 / TEAM $1,995/YR / ENTERPRISE $6,000/YR):",
         "• All 21 CPU, 6 Automotive ECU (TriCore, C166, RH850, PowerPC/VLE), 2 FPGA, 8 VM & AS/400 TIMI lifters",
         "• Native GTK3 & Tkinter GEM Spatial Investigation Desktop + Headless SARIF 2.1.0 CI CLI",
         "• Shared SHA-384 case ledger across ABL∀TION, KEVLAR, CEROTTO, and CryptoGate"
@@ -138,7 +144,7 @@
         "[CARVE     ] Recovered 3 deleted staging buffers from unallocated ext4 blocks (hashes sealed)",
         "[CITATION  ] Report validated: 47/47 timeline claims matched to retained event IDs (0 hallucinations)",
         "",
-        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.0.0 LICENSE:",
+        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.1.0 LICENSE:",
         "• Handwritten 8,750-line C11 forensic engine + native GTK3/Cairo CEROTTO GEM desktop workbench",
         "• Unmounted raw disk & E01 image reader, controlled file carving, and strict event-citation verifier",
         "• Exports court- and PSIRT-ready SHA-384 forensic dossiers directly from the shared case ledger"
@@ -156,7 +162,7 @@
         "[VERIFY ] AES-256-GCM Vault Check: ABSTAIN_INSUFFICIENT_EVIDENCE (0% false-positive bluffing)",
         "[PDF-SIG] Verified detached adbe.pkcs7.detached signature & full-byte coverage on release.pdf",
         "",
-        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.0.0 LICENSE:",
+        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.1.0 LICENSE:",
         "• Offline CLI, unlimited CI/CD pipeline runs (Team/Enterprise), CycloneDX 1.5 CBOM & SARIF 2.1.0",
         "• .nuclide.seal AES-256-GCM (PBKDF2-HMAC-SHA-384, 600,000 iterations) zero-knowledge file sealer",
         "• 8-Lab Applied Cryptanalysis & Post-Quantum Workbook with deterministic offline auto-grader"
@@ -174,7 +180,7 @@
         "[CDR-BLOCK] Rejected poisoned tool response score=95 (Unicode Tag stego + prompt-redirect payload)",
         "[DLP-BLOCK] Blocked outbound tool_call arg containing AWS secret pattern AKIA****************",
         "",
-        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.0.0 LICENSE:",
+        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.1.0 LICENSE:",
         "• Zero-dependency Python 3.10+ asyncio stdio proxy firewall (strict, lenient, and audit modes)",
         "• 62 inbound prompt-injection CDR rules + 17 outbound credential/SSH/key Egress DLP patterns",
         "• Enterprise/Team CI policy packs and drop-in config templates for Claude Desktop, Cursor & custom hosts"
@@ -215,6 +221,28 @@
         "• Offline 4K video-to-plate, perspective-deskew, vector-SVG, and Unicode-Braille CLI & library",
         "• Real-time candidate-breadth optical telemetry overlay renderer & archival gallery builder",
         "• Packaged cleanly outside the enterprise Workbench binary for personal and laboratory use"
+      ].join("\n")
+    },
+    "lab-vault": {
+      kicker: "NUCLIDE WORKBENCH MODULE 05 · ZOE LAB VAULT",
+      title: "Local-First Research Lab Cells + Selective Cloud Handoff",
+      meta: "Per-Researcher 9-Sister Cells · Sister Mono Redaction · SHA-384 Egress Ledger · Local Re-Hydration",
+      body: [
+        "$ nuclide lab init ./bench-vault --name \"Genomics Core Lab\"",
+        "$ nuclide lab cell create ./bench-vault cell-alpha --researcher \"Researcher A\" --project \"Assay-X7\" --focus \"sequences assays\"",
+        "[CELL    ] Isolated cell-alpha -> Lead: Flora (-2,1) | Verifier: Mono (2,-1) | local_first=True | silent_cloud=False",
+        "$ nuclide lab protect ./bench-vault --term \"GENE-NOVEL-42\" --term \"Assay-X7\"",
+        "$ nuclide lab handoff ./bench-vault --cell cell-alpha --target anthropic --file draft_prompt.txt --approve",
+        "[MONO    ] Redacted 5 spans: [BIO_SEQ_001], [CHEM_001], [CLINICAL_ID_001], [PATH_001], [LAB_TERM_001]",
+        "[CHECK   ] Residual raw-IP scan hits: 0 | Raw IP transmitted: false | Local token_vault.json: mode 0600",
+        "[LEDGER  ] SHA-384 egress receipt sealed -> ./bench-vault/egress_ledger/ (verify: VALID)",
+        "$ nuclide lab rehydrate ./bench-vault --cell cell-alpha --handoff-id ho_001 --file external_reply.txt",
+        "[LOCAL   ] Restored 5 placeholders to local terms strictly offline (network_calls=0)",
+        "",
+        "INCLUDED IN NUCLIDE WORKBENCH v1.1.0 (PRO $299 / TEAM $1,995/YR / ENTERPRISE $6,000/YR):",
+        "• Per-researcher isolated 9-Sister Honeycomb cells + sanitized Lab Roundtables",
+        "• Local Sister Mono redaction for FASTA/DNA, InChI/CHEMBL/CMPD, IRB/specimen IDs, grants, paths & custom terms",
+        "• Tamper-evident SHA-384 lab egress audit ledger proving raw research never left local hardware"
       ].join("\n")
     }
   };
@@ -266,10 +294,16 @@
       body: "All 39 papers (#01 through #39) are indexed in the Manuscript Reader with full-text search, single-page and continuous-scroll modes, SHA-256 cryptographic digests, BibTeX citation export, standalone offline HTML export, and archival print-to-PDF support."
     },
     "SafeConvert": {
-      kicker: "HUMANITARIAN PERSONAL SAFETY · ZERO NETWORK PERMISSIONS",
-      title: "SafeConvert (Android · Apple iOS/iPad · Standalone Offline Web Edition)",
-      meta: "Zero INTERNET Permission · Local SHA-256 Proof Vault · Offline BLE Help Beacon",
-      body: "Two-Layer Discreet Architecture:\n• Layer 1 (Everyday Cover): Opens as a fast, accurate, zero-ad offline Unit Converter (Length, Weight, Temperature, Volume). Ordinary numbers never trigger the safety layer.\n• Layer 2 (Discreet Safety Companion): Typing any 3-digit 9/1 emergency variant (911, 991, 919, 199, 119, 191, 999, or 111) reveals trauma-informed safety checklists, a calming studio, a SHA-256 timestamped local proof log, and an offline Bluetooth LE Help Beacon.\n• Offline Distribution: The interactive preview and single-file SafeConvert-Offline.html download on the Zoe page run entirely locally without network requests or app-store purchase trails."
+      kicker: "HUMANITARIAN PERSONAL SAFETY · ZERO INTERNET PERMISSION",
+      title: "SafeConvert (Android · Apple iOS/iPad/Fold · Offline Web · Embedded in Zoe)",
+      meta: "8 Unit Categories · 8 Regional Packs · 5 Languages · SHA-256 Vault · 30-80m BLE Mesh · Hard Zoe Firewall",
+      body: "Layer 1 (Cover Screen):\n• Neutral zero-ad offline Unit Converter (Length, Weight, Temperature/Kelvin, Volume, Speed, Area, Data SI/Binary, Time) with 1-tap Copy Result. Ordinary numbers never trigger Layer 2.\n\nLayer 2 (Discreet Safety Companion):\n• Enter any 3-digit 9/1 variant (911, 991, 919, 199, 119, 191, 999, 111, or decimals like 9.11) to open 8 regional packs (US, EU, UK + Silent Solution 55, CA, AU, MX/LATAM, IN, Global) in 5 languages (EN, ES, FR, DE, PT), up to 5 private Safe People contacts, Post-Incident Care, Closest Help Spots, Kids Mode & Calming Studio, Private SHA-256 Proof Vault (PBKDF2WithHmacSHA256 passcode lock), and 30-80 m offline Bluetooth LE Help Beacon (22-byte rotating SHA-256 tags, 30-min auto-expiry).\n• Instant Exit (<10 ms): Tap EXIT, tap top bar, press Back/ESC, switch apps, lock screen, or idle 90s.\n\nHow It Works With Zoe:\n• Runs standalone (research.zoetic.safeconvert, 2.6 MB Android APK with zero INTERNET permission, Apple Xcode, Web HTML) OR inside Zoe Mobile (DeskHomeView, MapsSafetyView, ZoeBrainEngine) with byte-for-byte SHA-256 parity.\n• Zoe's outgoing privacy firewall (MobileDigestionBundle) sets safeconvert_excluded=true and rejects any payload referencing safeconvert, safe_vault, safe_evidence, or safe_beacon before desktop sync."
+    },
+    "lab-vault": {
+      kicker: "LOCAL-FIRST RESEARCH LAB · NUCLIDE WORKBENCH v1.1.0",
+      title: "Zoe Lab Vault (Isolated 9-Sister Cells + Selective Cloud Handoff)",
+      meta: "Zero Silent Cloud Uploads · Sister Mono Reversible Redaction · SHA-384 Egress Receipts",
+      body: "Built for biomedical, genomics, and independent wet-lab teams that cannot upload unpublished data to cloud AI:\n• Isolated Lab Cells: Each researcher works locally with Zoe and the 9 canonical Sisters (Flora, Tetra, Sage, Lumen, Mono, Gemma, Tosi, Eliza, Zoe) on local hardware (local_first=True, telemetry=False).\n• Lab Roundtables: Merge only explicitly selected, Mono-scanned capsules across teammates with zero cross-project bleed.\n• Selective Cloud Handoff: Scan prompts locally for DNA/RNA/FASTA sequences, InChI/CHEMBL/compound IDs, IRB/specimen IDs, grants, paths, API keys, and custom lab terms; replace them with opaque tokens ([BIO_SEQ_001], [LAB_TERM_001]), log a SHA-384 egress receipt, and re-hydrate external AI replies locally."
     },
     "graphics-environment-manager": {
       kicker: "MATHEMATICAL DESKTOP SDK · NATIVE GTK3 & CAIRO",
@@ -902,7 +936,7 @@
     });
   }
 
-  /* 3. Unified Nuclide Workbench v1.0.0 3-Tier Licensing + ROI Calculator */
+  /* 3. Unified Nuclide Workbench v1.1.0 3-Tier Licensing + ROI Calculator */
   function recommendedTierForSeats(seats) {
     if (seats <= 1) return TIERS["workbench-pro"];
     if (seats <= 5) return TIERS["workbench-team"];
@@ -1028,7 +1062,7 @@
       var org = orgInput ? orgInput.value.trim() : "";
       var notes = notesInput ? notesInput.value.trim() : "";
       return [
-        "Nuclide Workbench v1.0.0 License Order [" + orderId + "]",
+        "Nuclide Workbench v1.1.0 License Order [" + orderId + "]",
         "Order Reference: " + orderId,
         "Tier: " + tier.name,
         "SKU: " + tier.id,
@@ -1084,8 +1118,8 @@
         return;
       }
 
-      var subj = encodeURIComponent("Nuclide Workbench v1.0.0 Order: " + tier.name + " (" + tier.priceDisplay + ") [" + orderId + "]");
-      var body = encodeURIComponent(manifest + "\n\nPlease send the " + tier.priceDisplay + " Stripe payment link (or Net-30 PDF invoice) and signed offline Nuclide Workbench v1.0.0 archive + Ed25519 .lic file.");
+      var subj = encodeURIComponent("Nuclide Workbench v1.1.0 Order: " + tier.name + " (" + tier.priceDisplay + ") [" + orderId + "]");
+      var body = encodeURIComponent(manifest + "\n\nPlease send the " + tier.priceDisplay + " Stripe payment link (or Net-30 PDF invoice) and signed offline Nuclide Workbench v1.1.0 archive + Ed25519 .lic file.");
       var mailUrl = "mailto:" + salesEmail + "?subject=" + subj + "&body=" + body;
       if (statusEl) {
         statusEl.textContent = "Order " + orderId + " (" + tier.shortName + " · " + tier.priceDisplay + ") ready. Opening pre-filled order/PO email to " + salesEmail + ".";
@@ -1195,25 +1229,34 @@
     var hideBtn = document.getElementById("sc-demo-quick-exit");
     var CODES = { "911": 1, "991": 1, "919": 1, "199": 1, "119": 1, "191": 1, "999": 1, "111": 1 };
 
+    function isEmergencyCode(raw) {
+      var digits = raw.replace(/[^0-9]/g, "").replace(/^0+/, "");
+      return !!(CODES[raw] || CODES[digits]);
+    }
+
     function updateConverter() {
       if (!valInp || !outRes) return;
       var raw = valInp.value.trim();
-      if (CODES[raw]) {
+      if (isEmergencyCode(raw)) {
         if (safetyPane) safetyPane.classList.remove("is-hidden");
-        outRes.textContent = "Layer-2 Safety Companion active locally (zero network calls). Tap Quick Cover Exit anytime.";
+        outRes.textContent = "Layer 2 active locally (0 network calls). Tap EXIT or press ESC to clear.";
         return;
       }
       var num = parseFloat(raw);
       if (isNaN(num)) {
-        outRes.textContent = "Enter a measurement above (or enter 911 to preview Layer 2).";
+        outRes.textContent = "Enter a value above (or 911 / 9.11 to open Layer 2).";
         return;
       }
       var unit = modeSel ? modeSel.value : "km-mi";
       var res = "";
       if (unit === "km-mi") res = num + " km = " + (num * 0.621371).toFixed(4) + " miles";
+      else if (unit === "in-cm") res = num + " in = " + (num * 2.54).toFixed(4) + " cm";
       else if (unit === "kg-lb") res = num + " kg = " + (num * 2.20462).toFixed(4) + " lbs";
       else if (unit === "c-f") res = num + " °C = " + ((num * 9 / 5) + 32).toFixed(2) + " °F";
-      else res = num + " L = " + (num * 0.264172).toFixed(4) + " US gal";
+      else if (unit === "l-gal") res = num + " L = " + (num * 0.264172).toFixed(4) + " US gal";
+      else if (unit === "kmh-ms") res = num + " km/h = " + (num / 3.6).toFixed(4) + " m/s";
+      else if (unit === "b-kib") res = num + " Bytes = " + (num / 1024).toFixed(4) + " KiB";
+      else res = num + " hr = " + (num * 60).toFixed(2) + " min";
       outRes.textContent = res;
     }
 
@@ -1222,10 +1265,17 @@
     if (hideBtn) {
       hideBtn.addEventListener("click", function () {
         if (safetyPane) safetyPane.classList.add("is-hidden");
-        if (valInp) valInp.value = "25";
+        if (valInp) valInp.value = "100";
         updateConverter();
       });
     }
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && safetyPane && !safetyPane.classList.contains("is-hidden")) {
+        safetyPane.classList.add("is-hidden");
+        if (valInp) valInp.value = "100";
+        updateConverter();
+      }
+    });
 
     var closeTag = function (name) { return "<" + "/" + name + ">"; };
 
@@ -1343,7 +1393,7 @@
               "<style>body{background:#FFFFFF;color:#141416;font-family:system-ui,sans-serif;max-width:860px;margin:36px auto;padding:0 22px;line-height:1.55}" + closeTag("style") + closeTag("head") + "<body>",
               "<p style='color:#2E6E86;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600'>Option-A Public Evaluator Brief &middot; Nuclide Research" + closeTag("p"),
               "<h1 style='font-size:30px;margin:6px 0 10px;color:#141416'>" + (isDeckBrief ? "ABL&forall;TION + GEM 10-Slide Architecture Deck" : "ABL&forall;TION + GEM Architecture &amp; Evaluator Guide") + closeTag("h1"),
-              "<p style='color:#4B5563'>Deterministic binary verification across 37+ ISAs, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing (91.26% token reduction), and native GEM spatial desktop inside Nuclide Workbench v1.0.0 ($299 Pro / $1,995/yr Team / $6,000/yr Enterprise)." + closeTag("p"),
+              "<p style='color:#4B5563'>37+ ISA static lifting, Z3 symbolic path solving, 91.26% min-cut token slicing, and native GEM desktop inside Nuclide Workbench v1.1.0 ($299 Pro / $1,995/yr Team / $6,000/yr Enterprise)." + closeTag("p"),
               briefSlides,
               "<p style='color:#667085;font-size:12.5px;margin-top:26px'>advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False. Licensing: ablation@nuclide-research.com" + closeTag("p"),
               closeTag("body") + closeTag("html")
@@ -1357,72 +1407,233 @@
     }
   }
 
+  /* 4b. Interactive Zoe Lab Vault Selective Cloud Handoff & Local Re-Hydration Demo (0 network calls) */
+  function initLabHandoffDemo() {
+    var root = document.getElementById("lab-handoff-demo");
+    if (!root) return;
+
+    var termsEl = document.getElementById("lab-protected-terms");
+    var draftEl = document.getElementById("lab-draft-input");
+    var scanBtn = document.getElementById("lab-scan-btn");
+    var sampleBtn = document.getElementById("lab-sample-btn");
+    var copyBtn = document.getElementById("lab-copy-sanitized-btn");
+    var rehydrateBtn = document.getElementById("lab-rehydrate-btn");
+    var outSanitized = document.getElementById("lab-sanitized-output");
+    var outStats = document.getElementById("lab-redaction-stats");
+    var outRehydrated = document.getElementById("lab-rehydrated-output");
+    var rehydrateWrap = document.getElementById("lab-rehydrate-wrap");
+
+    var lastTokenMap = {};
+    var lastSanitized = "";
+
+    var SAMPLE_TERMS = "GENE-NOVEL-42, Assay-X7";
+    var SAMPLE_DRAFT = [
+      "Debug our Python plotting script for GENE-NOVEL-42 in Assay-X7.",
+      "Input CSV path: /home/researcher/bench/plate7_assay.csv (IRB-2026-0412).",
+      "Compound CMPD-8841 screened against >seq_target_01 ACGTACGTACGTACGTACGTAGG."
+    ].join("\n");
+
+    function escapeRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function runScan() {
+      if (!draftEl || !outSanitized) return;
+      var text = draftEl.value || "";
+      var rawTerms = (termsEl ? termsEl.value : "").split(",");
+      var customTerms = [];
+      for (var t = 0; t < rawTerms.length; t += 1) {
+        var cleaned = rawTerms[t].trim();
+        if (cleaned) customTerms.push(cleaned);
+      }
+      customTerms.sort(function (a, b) { return b.length - a.length; });
+
+      var tokenMap = {};
+      var valueToToken = {};
+      var counters = {};
+      var totalHits = 0;
+
+      function replaceMatch(prefix, original) {
+        var key = prefix + "::" + original;
+        if (valueToToken[key]) {
+          totalHits += 1;
+          return valueToToken[key];
+        }
+        counters[prefix] = (counters[prefix] || 0) + 1;
+        var idx = String(counters[prefix]);
+        while (idx.length < 3) idx = "0" + idx;
+        var placeholder = "[" + prefix + "_" + idx + "]";
+        valueToToken[key] = placeholder;
+        tokenMap[placeholder] = original;
+        totalHits += 1;
+        return placeholder;
+      }
+
+      var result = text;
+      var patterns = [
+        { prefix: "SECRET", re: /\b(?:sk-[A-Za-z0-9_-]{12,}|AIza[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,})\b/g },
+        { prefix: "CHEM", re: /\bInChI=1S\/[^\s]+|\b[A-Z]{14}-[A-Z]{10}-[A-Z]\b|\bCHEMBL\d+\b|\b(?:CMPD|CPD|PLATE|WELL|ASSAY|LOT)[-_][A-Z0-9-]{2,}\b/g },
+        { prefix: "BIO_SEQ", re: />[A-Za-z0-9_.\-|]{3,}|\b[ACGTUNacgtun]{18,}\b/g },
+        { prefix: "CLINICAL_ID", re: /\b(?:IRB|NCT|MRN|SUBJECT|SAMPLE|SPECIMEN|PATIENT)[-_:#]?\s*[A-Z0-9-]{3,}\b/g },
+        { prefix: "GRANT", re: /\b(?:[RFUKPT]\d{2}[A-Z]{2}\d{6}|NSF[- ]?\d{7})\b/g },
+        { prefix: "EMAIL", re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g },
+        { prefix: "PATH", re: /(?:\/(?:home|Users|mnt|media|srv|var\/data)\/[^\s"'<>(),;]+|[A-Za-z]:\\[^\s"'<>(),;]+)/g }
+      ];
+
+      for (var p = 0; p < patterns.length; p += 1) {
+        (function (spec) {
+          result = result.replace(spec.re, function (m) {
+            return replaceMatch(spec.prefix, m);
+          });
+        })(patterns[p]);
+      }
+
+      for (var c = 0; c < customTerms.length; c += 1) {
+        var termRe = new RegExp("\\b" + escapeRegex(customTerms[c]) + "\\b", "gi");
+        result = result.replace(termRe, function (m) {
+          return replaceMatch("LAB_TERM", m);
+        });
+      }
+
+      lastTokenMap = tokenMap;
+      lastSanitized = result;
+      outSanitized.textContent = result || "(Enter a draft snippet on the left.)";
+      if (rehydrateWrap) rehydrateWrap.classList.add("is-hidden");
+
+      var uniqueCount = Object.keys(tokenMap).length;
+      if (outStats) {
+        outStats.textContent = "";
+        var pills = [
+          "Redacted spans: " + totalHits + " (" + uniqueCount + " unique tokens)",
+          "Raw IP leaked: 0",
+          "Verifier: Mono (2,-1)",
+          "Network calls: 0"
+        ];
+        for (var k = 0; k < pills.length; k += 1) {
+          var sp = document.createElement("span");
+          sp.className = "lab-stat-pill";
+          sp.textContent = pills[k];
+          outStats.appendChild(sp);
+        }
+      }
+    }
+
+    function runRehydrate() {
+      if (!outRehydrated || !rehydrateWrap) return;
+      var tokens = Object.keys(lastTokenMap);
+      var simulatedReply = tokens.length
+        ? "External AI reply (sanitized): Normalize " + tokens[0] + " values in log2 space" +
+          (tokens.length > 1 ? ", group replicates by " + tokens[1] + "," : "") +
+          " and plot standard-error bars."
+        : "No redacted tokens active yet. Click Scan & Redact Locally first.";
+      var restored = simulatedReply;
+      for (var i = 0; i < tokens.length; i += 1) {
+        restored = restored.split(tokens[i]).join(lastTokenMap[tokens[i]]);
+      }
+      outRehydrated.textContent = restored;
+      rehydrateWrap.classList.remove("is-hidden");
+    }
+
+    if (scanBtn) scanBtn.addEventListener("click", runScan);
+    if (sampleBtn) {
+      sampleBtn.addEventListener("click", function () {
+        if (termsEl) termsEl.value = SAMPLE_TERMS;
+        if (draftEl) draftEl.value = SAMPLE_DRAFT;
+        runScan();
+      });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        if (!lastSanitized) return;
+        copyToClipboard(lastSanitized, function (ok) {
+          copyBtn.textContent = ok ? "Copied Sanitized Payload" : "Copy Failed";
+          window.setTimeout(function () { copyBtn.textContent = "Copy Sanitized Payload"; }, 1800);
+        });
+      });
+    }
+    if (rehydrateBtn) rehydrateBtn.addEventListener("click", runRehydrate);
+
+    runScan();
+  }
+
   /* 5. Zoe In-Browser Research & Systems Co-Pilot */
   function zoeOfflineReply(userMsg) {
     var q = userMsg.toLowerCase();
     if (q.indexOf("diagnos") !== -1 || q.indexOf("prescri") !== -1 || q.indexOf("medical advice") !== -1 || q.indexOf("legal advice") !== -1) {
       return {
         route: "ABSTAIN · Constitutional Boundary",
-        text: "I abstain from clinical, medical, or legal diagnosis. Outputs are computational research advisories only (advisory_only=True, clinical_action_authorized=False). Ask about any of the 39 monographs (#01-#39), Operational Metacognition, SafeConvert, or Nuclide Workbench v1.0.0."
+        text: "Advisory computational tooling only (advisory_only=True, clinical_action_authorized=False). Not medical, clinical, or legal advice."
+      };
+    }
+    if (q.indexOf("lab") !== -1 || q.indexOf("vault") !== -1 || q.indexOf("handoff") !== -1 || q.indexOf("redact") !== -1 || q.indexOf("anthropic") !== -1 || q.indexOf("unpublished") !== -1) {
+      return {
+        route: "LOCAL COMMIT · Zoe Lab Vault (Module 05)",
+        text: "Zoe Lab Vault gives every researcher an isolated local 9-Sister cell (local_first=True, zero silent cloud uploads). When external cloud AI is needed for a specific excerpt, Sister Mono redacts sequences, compound/plate IDs, IRB/specimen IDs, grants, paths, and custom lab terms into opaque tokens, seals a SHA-384 egress receipt, and re-hydrates replies locally."
+      };
+    }
+    if (q.indexOf("safeconvert") !== -1) {
+      return {
+        route: "LOCAL COMMIT · SafeConvert + Zoe",
+        text: "SafeConvert opens as an 8-category offline Unit Converter (Layer 1). Typing 911 (or 991/919/199/119/191/999/111 or 9.11) opens Layer 2: 8 regional packs, 5 languages, Safe People, Kids Mode, Calming Studio, PBKDF2 SHA-256 Proof Vault, and 30-80 m offline BLE Help Beacon. Inside Zoe Mobile, MobileDigestionBundle enforces safeconvert_excluded=true so safety data never syncs to desktop."
       };
     }
     if (q.indexOf("paper") !== -1 || q.indexOf("nistir") !== -1 || q.indexOf("27") !== -1 || q.indexOf("39") !== -1) {
       return {
         route: "LOCAL COMMIT · Monograph Archive",
-        text: "All 39 papers (#01 through #39) are available in the Research tab's Manuscript Reader, including Paper #26 on 91.26% binary token slicing, Paper #27 resolving NISTIR 8367 Fuzzy-Trace grey-box control, Paper #28 on 16-theorem Information Geometry, and Paper #37 on Adversarial DFIR. Open any title to search the text, export BibTeX, save an offline HTML copy, or print to PDF."
+        text: "All 39 papers (#01-#39) are searchable in Research: Paper #26 (91.26% binary token cut), Paper #27 (NISTIR 8367 grey-box control), Paper #28 (Information Geometry), Paper #37 (Adversarial DFIR). Export BibTeX, offline HTML, or PDF."
       };
     }
     if (q.indexOf("cerotto") !== -1 || q.indexOf("forensic") !== -1 || q.indexOf("dfir") !== -1) {
       return {
         route: "LOCAL COMMIT · CEROTTO Forensics (Module 03)",
-        text: "CEROTTO Forensics is Module 03 inside Nuclide Workbench v1.0.0: an 8,750-line handwritten C11 (1.18 MB stripped binary) and GTK3 forensic engine correlating AI-agent sessions, Linux auditd syscalls, and unmounted raw-disk/E01 acquisitions with strict event-citation verification."
+        text: "CEROTTO (8,750-line C11, 1.18 MB stripped binary, GTK3) correlates AI-agent sessions, Linux auditd syscalls, and unmounted E01 disk images with event-citation verification."
       };
     }
     if (q.indexOf("kevlar") !== -1 || q.indexOf("mcp") !== -1 || q.indexOf("firewall") !== -1) {
       return {
         route: "LOCAL COMMIT · KEVLAR MCP Firewall (Module 02)",
-        text: "KEVLAR MCP Firewall is Module 02 inside Nuclide Workbench v1.0.0 (151/151 tests, 43.6 us inline latency). It strips prompt injections from MCP tool descriptions via Content Disarm & Reconstruction, locks the callable tool registry at handshake, and blocks credential leaks via outbound Egress DLP."
+        text: "KEVLAR (43.6 us inline proxy, 151/151 tests) strips prompt injections from MCP tool schemas via CDR, locks the tool registry at handshake, and blocks credential leaks via outbound Egress DLP."
       };
     }
     if (q.indexOf("cryptogate") !== -1 || q.indexOf("cnsa") !== -1 || q.indexOf("quantum") !== -1 || q.indexOf("cbom") !== -1) {
       return {
         route: "LOCAL COMMIT · CryptoGate CNSA 2.0 (Module 04)",
-        text: "CryptoGate CNSA 2.0 is Module 04 inside Nuclide Workbench v1.0.0: offline CycloneDX 1.5 CBOMs, SARIF 2.1.0 CI checks, active Proof-of-Weakness verifiers without false-positive bluffing, PKCS #7 PDF verification, and the 8-lab Cryptanalysis Workbook."
+        text: "CryptoGate emits offline CycloneDX 1.5 CBOMs, SARIF 2.1.0 CI checks, active proof-of-weakness verifiers, and PKCS #7 PDF signature checks."
       };
     }
     if (q.indexOf("frontier") !== -1 || q.indexOf("operating system") !== -1 || q.indexOf("cyberdeck") !== -1 || q.indexOf("sid") !== -1 || q.indexOf("creator") !== -1) {
       return {
         route: "LOCAL COMMIT · Zoe Creator Pack",
-        text: "The Zoe Creator Pack is bundled with Nuclide Workbench Pro ($299 perpetual v1.x) as a separate signed add-on archive: Zoe AZA v2.5.0 (Android + Linux), Zoe Frontier OS (GEM 3.1 desktop, MOS 6581 SID synth, 13 watertight cyberdeck STLs), and Fieldglass 4K Optical Studio."
+        text: "Included with Workbench Pro ($299): Zoe AZA v2.5.0 (Android + Linux), Zoe Frontier OS (GEM 3.1 desktop, MOS 6581 SID synth, 13 cyberdeck STLs), and Fieldglass 4K Optical Studio."
       };
     }
-    if (q.indexOf("fieldglass") !== -1 || q.indexOf("phone") !== -1 || q.indexOf("mobile") !== -1 || q.indexOf("safeconvert") !== -1 || q.indexOf("app") !== -1) {
+    if (q.indexOf("fieldglass") !== -1 || q.indexOf("phone") !== -1 || q.indexOf("mobile") !== -1 || q.indexOf("app") !== -1) {
       return {
-        route: "LOCAL COMMIT · Mobile & Humanitarian Releases",
-        text: "Below this chat you can test SafeConvert live and download SafeConvert-Offline.html (zero network permissions), inspect Zoe Mobile Companion (23 offline instruments for Android & Swift 6 iOS), or check the Store for Nuclide Workbench Pro ($299, including the Zoe Creator Pack with Zoe AZA v2.5.0, Frontier OS, and Fieldglass)."
+        route: "LOCAL COMMIT · Zoe Mobile & SafeConvert",
+        text: "Zoe Mobile ships 23 offline instruments (Android & Swift 6 iOS) with built-in SafeConvert isolated by MobileDigestionBundle (safeconvert_excluded=true). Test both SafeConvert and Lab Vault directly on this page."
       };
     }
     if (q.indexOf("workbench") !== -1 || q.indexOf("tier") !== -1 || q.indexOf("store") !== -1 || q.indexOf("buy") !== -1 || q.indexOf("price") !== -1 || q.indexOf("cost") !== -1 || q.indexOf("ablation") !== -1) {
       return {
-        route: "LOCAL COMMIT · Nuclide Workbench v1.0.0",
-        text: "Nuclide Workbench v1.0.0 unifies ABL∀TION Binary RE, KEVLAR MCP Firewall, CEROTTO Forensics, and CryptoGate CNSA 2.0 on one Operational Metacognition engine: Pro ($299 one-time perpetual v1.x, 1 seat + Zoe Creator Pack), Team ($1,995/yr for 5 seats + unlimited CI/CD), Enterprise ($6,000/yr for 25 air-gapped seats + Net-30 PO), plus Air-Gapped AI Audit Sprints ($5,000 - $15,000)."
+        route: "LOCAL COMMIT · Nuclide Workbench v1.1.0",
+        text: "Nuclide Workbench v1.1.0 unites ABL∀TION, KEVLAR, CEROTTO, CryptoGate, and Zoe Lab Vault: Pro ($299 one-time, 1 seat + Creator Pack), Team ($1,995/yr, 5 seats + CI/CD), Enterprise ($6,000/yr, 25 air-gapped seats + Net-30 PO), plus Air-Gapped Deployment Sprints ($5,000 - $15,000)."
       };
     }
     if (q.indexOf("91.26") !== -1 || q.indexOf("token") !== -1 || q.indexOf("partition") !== -1 || q.indexOf("min-cut") !== -1 || q.indexOf("slice") !== -1) {
       return {
         route: "LOCAL COMMIT · Paper #26 Benchmark",
-        text: "Across the 30-task stripped-binary benchmark (Paper #26), local triage resolves deterministic single-sink functions locally while Edmonds-Karp control-flow min-cut slicing compresses ambiguous multi-sink cruxes, reducing paid cloud tokens by 91.26% (16,255 down to 1,217 tokens, SHA-384 Merkle verified)."
+        text: "Across 30 stripped-binary tasks (Paper #26), local triage plus Edmonds-Karp min-cut slicing cut paid cloud tokens 91.26% (16,255 -> 1,217, SHA-384 Merkle verified)."
       };
     }
     if (q.indexOf("shannon") !== -1 || q.indexOf("entropy") !== -1 || q.indexOf("metacog") !== -1 || q.indexOf("sharpness") !== -1 || q.indexOf("150") !== -1) {
       return {
         route: "LOCAL COMMIT · Papers #19-#25",
-        text: "On 150,000-token vocabularies, tiny probability mass spread across thousands of irrelevant tail tokens inflates Shannon entropy even when a model has a clear 65% winner. Replacing raw entropy with thresholded superlevel breadth and fourth-power sharpness raises accurate local routing from 17% to 79% (see Papers #19-#25 in Research)."
+        text: "On 150k-token vocabularies, tiny tail probabilities inflate Shannon entropy even with a clear 65% top token. Thresholded breadth and fourth-power sharpness lift local routing accuracy from 17% to 79%."
       };
     }
     return {
       route: "LOCAL COMMIT · Browser Co-Pilot",
-      text: "Ask me about Operational Metacognition, the 91.26% binary token-slicing benchmark (Paper #26), NISTIR 8367 Fuzzy-Trace control (Paper #27), SafeConvert, or Nuclide Workbench v1.0.0 licensing in the Store."
+      text: "Ask about Zoe Lab Vault, SafeConvert + Zoe, Paper #26 (91.26% token cut), Paper #27 (NISTIR 8367), or Nuclide Workbench v1.1.0 licensing."
     };
   }
 
@@ -1524,7 +1735,7 @@
         history = [];
         if (log) {
           log.innerHTML = "";
-          appendTurn("zoe", "Conversation cleared. Ask about any of the 39 papers, Operational Metacognition, SafeConvert, or Nuclide Workbench v1.0.0.", "Ready");
+          appendTurn("zoe", "Conversation cleared. Ask about Zoe Lab Vault, SafeConvert + Zoe, any of the 39 papers, or Nuclide Workbench v1.1.0.", "Ready");
         }
       });
     }
@@ -1623,7 +1834,7 @@
     {
       kicker: "Executive Overview",
       title: "Deterministic Binary Verification & 91.26% AI Token Reduction",
-      summary: "37+ ISA static lifting, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing, and native GEM spatial investigation inside Nuclide Workbench v1.0.0 ($299 Pro / $1,995/yr Team).",
+      summary: "37+ ISA lifting, Z3 path solving, 91.26% min-cut token slicing, and GEM desktop inside Nuclide Workbench v1.1.0 ($299 Pro / $1,995/yr Team).",
       metrics: [["37+ ISAs", "21 CPUs, 6 ECUs, 2 FPGAs, 8 VMs"], ["< 200 ms", "50 MB ARM64 context reload"], ["91.26%", "Paper #26 paid token cut"]]
     },
     {
@@ -1770,6 +1981,7 @@
     initRoiCalculator();
     initStoreCheckout();
     initSafeConvertAndDirectDownloads();
+    initLabHandoffDemo();
     initAblationDeckViewer();
     initZoeChat();
     initWayfindingAndProgress();

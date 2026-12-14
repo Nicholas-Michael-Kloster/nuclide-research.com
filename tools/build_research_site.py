@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build the v40 Hex-Rays-inspired website and Google Sites Full-Page Embeds.
+"""Build the v41 website and Google Sites Full-Page Embeds.
 
-Pure Python 3 standard library. Crisp light canvas with selective dark contrast bands,
-unified Nuclide Workbench v1.0.0 3-tier B2B Store, zero external CDNs, zero fake
-terminal chrome, zero mixed serif italics, and zero em dashes.
+Pure Python 3 standard library. Light canvas, Nuclide Workbench v1.1.0 (security +
+Zoe Lab Vault), real-plate SafeConvert + Zoe walkthrough, zero CDNs, zero em dashes.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime
 import html
 import json
@@ -47,37 +47,37 @@ CORPUS_SLUGS = {"research", "projects", "evidence"}
 PAGES = [
     ("home", "index.html", "home",
      "Nuclide Research",
-     "Unified offline security workbench (Nuclide Workbench v1.0.0), 39 published research monographs, and Zoe local-first intelligence."),
+     "Nuclide Workbench v1.1.0 (binary RE, MCP firewall, DFIR, PQC, Zoe Lab Vault), 39 monographs, Zoe local-first AI, and SafeConvert."),
     ("store", "store/index.html", "ablation",
-     "Store · Unified Security Workbench v1.0.0",
-     "License Nuclide Workbench v1.0.0 ($299 Pro perpetual v1.x, $1,995/yr Team 5 seats + CI/CD, $6,000/yr Enterprise 25-seat air-gapped site) uniting ABLATION, KEVLAR, CEROTTO, and CryptoGate."),
+     "Store · Unified Workbench v1.1.0",
+     "License Nuclide Workbench v1.1.0 ($299 Pro, $1,995/yr Team 5 seats, $6,000/yr Enterprise 25 air-gapped seats) uniting ABLATION, KEVLAR, CEROTTO, CryptoGate, and Zoe Lab Vault."),
     ("ablation", "ablation/index.html", "ablation",
-     "Store · Unified Security Workbench v1.0.0",
-     "Preview CLI output and license Nuclide Workbench v1.0.0 across Pro ($299), Team ($1,995/yr), Enterprise ($6,000/yr), and fixed-scope Air-Gapped AI Audit Sprints."),
+     "Store · Unified Workbench v1.1.0",
+     "Preview CLI output and license Nuclide Workbench v1.1.0 across Pro ($299), Team ($1,995/yr), Enterprise ($6,000/yr), and Air-Gapped Deployment Sprints."),
     ("research", "research/index.html", "research",
-     "Research · Monographs, Proofs & Empirical Benchmarks",
-     "Read, search, cite, and export all 39 research monographs (#01-#39) alongside SHA-256/SHA-384 benchmark datasets and retained failure logs."),
+     "Research · Monographs, Proofs & Benchmarks",
+     "Read, search, cite, and export 39 monographs (#01-#39) with SHA-256/SHA-384 datasets and retained failure logs."),
     ("zoe", "zoe/index.html", "zoe",
-     "Zoe · Local-First Collaborative Intelligence",
-     "Explore Zoe's 32-model local router, Qwen4-35B-A3B white-box tomography, Dorothy 3D Brain Observatory, 23-instrument mobile companion, and SafeConvert."),
+     "Zoe · Local-First Research Lab & SafeConvert",
+     "Local-first 9-Sister lab cells with selective redacted cloud AI handoff, 32-model workstation router, and SafeConvert offline safety companion."),
     ("evidence", "evidence/index.html", "research",
-     "Evidence · Benchmarks, Datasets & Failure Logs",
-     "Inspect raw benchmark JSON datasets, 30-task stripped-binary token-slicing records, IBM AS/400 OPM TIMI verification, CERN EMP 7-part firmware re-verification, and unedited execution and failure traces."),
+     "Evidence · Benchmarks, Datasets & Logs",
+     "Raw benchmark JSON datasets, 30-task stripped-binary token records, IBM AS/400 TIMI verification, CERN EMP 7-part firmware re-verification, and retained logs."),
     ("about", "about/index.html", "about",
-     "About · Principles, Disclosures & Visual Identity",
-     "Independent research and systems engineering founded by Nicholas Michael Kloster: offline security software, verifiable benchmarks, and the 16-curve Astroidal Caustic identity."),
+     "About · Principles, Disclosures & Identity",
+     "Independent research and systems engineering: offline security software, local-first lab AI, verifiable benchmarks, and vector identity."),
     ("pricing", "pricing/index.html", "ablation",
-     "Pricing & Licensing · Unified Workbench v1.0.0",
-     "Compare Nuclide Workbench Pro ($299), Team ($1,995/yr), Enterprise ($6,000/yr), and Air-Gapped AI Audit Sprints against annual per-seat rentals."),
+     "Pricing & Licensing · Workbench v1.1.0",
+     "Compare Nuclide Workbench Pro ($299), Team ($1,995/yr), Enterprise ($6,000/yr), and Air-Gapped Sprints against per-seat rentals."),
     ("download", "download/index.html", "zoe",
-     "Open Releases · Zoe, Metacognition Gate & SafeConvert",
-     "Download standalone zero-dependency modules for the Operational Metacognition Gate, Zoe quick-start verifier, and SafeConvert offline safety converter."),
+     "Open Releases · Zoe, Lab Vault & SafeConvert",
+     "Test Zoe Lab Vault redaction and SafeConvert offline two-layer safety, and download standalone zero-dependency modules."),
     ("projects", "projects/index.html", "research",
-     "System Architectures & Research Monographs",
-     "Technical specifications across Zoe, Operational Metacognition Gate, SafeConvert, Graphics Environment Manager SDK, Maison Zoe Open Hardware, and 39 monographs."),
+     "System Architectures & Monographs",
+     "Specifications across Zoe, Lab Vault, Operational Metacognition Gate, SafeConvert, GEM SDK, Maison Zoe Open Hardware, and 39 papers."),
     ("capabilities", "capabilities/index.html", "about",
-     "Capabilities & Coordinated Security Advisories",
-     "Binary verification, AI-agent digital forensics, MCP runtime defense, post-quantum auditing, and six coordinated Cisco PSIRT vulnerability disclosures."),
+     "Capabilities & Security Advisories",
+     "Binary verification, AI-agent forensics, MCP firewall, post-quantum CBOM auditing, local-first lab vaults, and 6 Cisco PSIRT CVEs."),
 ]
 
 MARK_16CURVE_INNER = '<g stroke-width="8.8"><ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#2E6E86"/><ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#33768F"/><ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#397D97"/><ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#3E85A0"/><ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#438DA8"/><ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#4995B1"/><ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#4E9CB9"/><ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#53A4C2"/><ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#60ACC7"/><ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#73B4C9"/><ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#87BCCA"/><ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#9BC4CC"/><ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#AECBCE"/><ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#C2D3D0"/><ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#D5DBD1"/><ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#E9E3D3"/></g>'
@@ -111,18 +111,18 @@ WORKBENCH_TIERS = [
         "subtitle": "Individual Perpetual v1.x",
         "price_display": "$299",
         "unit": "one-time · v1.x",
-        "note": "1 year v1.x updates + Zoe Creator Pack",
-        "hook": "Complete offline security workbench for independent reverse engineers, bug-bounty researchers, and local AI builders.",
+        "note": "1 yr v1.x updates + Zoe Creator Pack",
+        "hook": "Offline security + local research workbench for solo engineers and bench researchers.",
         "dark": False,
         "featured": True,
         "cta_label": "Purchase Pro · $299",
         "stripe_cta_label": "Checkout with Stripe · $299",
         "secondary_label": "Configure in Order Builder",
         "bullets": [
-            "All 4 unified security modules: ABL∀TION Binary RE, KEVLAR MCP Firewall, CEROTTO Forensics, and CryptoGate CNSA 2.0.",
-            "Includes Zoe Creator Pack: Zoe AZA v2.5.0 (Android & Linux), Zoe Frontier OS + 13-STL CAD kit, and Fieldglass Studio.",
-            "SHA-256 signed offline release tarball + local Ed25519 .lic file with zero phone-home telemetry.",
-            "1 named seat with 12 months of v1.x updates across Linux, macOS, and Windows.",
+            "All 5 modules: ABL∀TION Binary RE, KEVLAR MCP Firewall, CEROTTO DFIR, CryptoGate CNSA 2.0, and Zoe Lab Vault.",
+            "Includes Zoe Creator Pack: Zoe AZA v2.5.0 (Android & Linux), Zoe Frontier OS + 13 STLs, and Fieldglass Studio.",
+            "SHA-256 offline tarball + local Ed25519 .lic verification (0 telemetry).",
+            "1 seat across Linux, macOS, and Windows.",
         ],
     },
     {
@@ -133,18 +133,18 @@ WORKBENCH_TIERS = [
         "subtitle": "5 Seats + Unlimited CI/CD",
         "price_display": "$1,995",
         "unit": "/ year",
-        "note": "Replaces $42,995/yr in 5-seat legacy rentals",
-        "hook": "Built for PSIRT, AppSec, DFIR, and AI platform teams enforcing automated offline security gates in CI/CD.",
+        "note": "Replaces $42,995/yr in 5-seat rentals",
+        "hook": "For 5-person security teams or wet-lab research groups running local AI and CI gates.",
         "dark": True,
         "featured": True,
         "cta_label": "Order Team · $1,995/yr",
         "stripe_cta_label": "Subscribe via Stripe · $1,995/yr",
         "secondary_label": "Configure Team / Copy PO",
         "bullets": [
-            "5 named engineering seats for unified Nuclide Workbench v1.0.0 desktop & CLI (nuclide).",
-            "Unlimited CI/CD CryptoGate CNSA 2.0 CBOM/SARIF scans and Kevlar MCP runtime policy packs.",
-            "Commercial audit rights for internal product security and client assessment deliverables.",
-            "Signed offline air-gapped release builds (Linux, macOS, Windows) + priority email support.",
+            "5 named seats for Nuclide Workbench v1.1.0 desktop & CLI (nuclide), including 5 isolated Zoe Lab Vault cells.",
+            "Unlimited CI/CD CryptoGate CBOM/SARIF scans and Kevlar MCP policies.",
+            "Commercial audit rights + SHA-384 egress compliance ledgers.",
+            "Signed offline tarballs (Linux, macOS, Windows) + priority email support.",
         ],
     },
     {
@@ -155,18 +155,18 @@ WORKBENCH_TIERS = [
         "subtitle": "25-Seat Air-Gapped Site",
         "price_display": "$6,000",
         "unit": "/ year",
-        "note": "Custom ISA support · Founder SLA",
-        "hook": "For defense, automotive ECU, semiconductor, telecom, and regulated teams operating strictly offline.",
+        "note": "Lab & site drops · Founder SLA",
+        "hook": "For biomedical institutes, defense, automotive ECU, and telecom teams operating offline.",
         "dark": False,
         "featured": False,
         "cta_label": "Order Enterprise · $6,000/yr",
         "stripe_cta_label": "Subscribe via Stripe · $6,000/yr",
         "secondary_label": "Generate Net-30 PO Quote",
         "bullets": [
-            "Up to 25 seats (custom site scaling available) with site-wide air-gapped release tarballs.",
-            "Priority custom ISA, ECU firmware, and proprietary binary format parser support.",
-            "Dedicated founder onboarding SLA plus signed vendor security questionnaire.",
-            "Net-30 purchase orders, corporate invoicing, wire transfer, or Stripe card checkout.",
+            "25 air-gapped seats (scalable) for security or multi-lab Zoe Lab Vault deployments.",
+            "Custom ISA/ECU parsers and custom institutional protected-term redaction packs.",
+            "Founder onboarding SLA + signed vendor security questionnaire.",
+            "Net-30 PO, corporate invoice, wire, or Stripe checkout.",
         ],
     },
 ]
@@ -176,56 +176,70 @@ WORKBENCH_MODULES = [
         "id": "ablation",
         "badge": "MODULE 01 · BINARY RE",
         "accent": True,
-        "platform": "37+ ISAs · Z3 Solver · GEM",
-        "spec": "142.8 ms 50.4 MB ARM64 Reload · 91.26% Token Cut · Cisco PSIRT",
+        "platform": "37+ ISAs · Z3 · GEM",
+        "spec": "142.8 ms ARM64 Reload · 91.26% Token Cut · Cisco PSIRT",
         "title": "ABL∀TION Binary RE",
-        "hook": "Static binary verification and decompilation across 37+ architectures with Z3 symbolic path solving and Edmonds-Karp min-cut token slicing.",
+        "hook": "Static lifting and Z3 taint verification across 37+ architectures with 91.26% min-cut token slicing.",
         "bullets": [
-            "37+ ISAs (21 CPUs, 6 automotive ECUs including TriCore/C166/RH850, 2 FPGAs, 8 VMs, plus IBM AS/400 OPM TIMI) with zero Java runtime.",
-            "Sub-200 ms 50 MB ARM64 cached lift, Z3 SAT reachability witnesses, and native GEM spatial investigation workspace.",
-            "85.29% ISO 26262 TCL3 taint gate; adopted internally by Cisco PSIRT across 6 published CVEs (up to CVSS 9.0 Critical).",
+            "21 CPUs, 6 automotive ECUs (TriCore/C166/RH850), 2 FPGAs, 8 VMs, and IBM AS/400 OPM TIMI; zero Java.",
+            "142.8 ms 50.4 MB ARM64 reload, Z3 SAT reachability witnesses, and native GEM workspace.",
+            "85.29% ISO 26262 TCL3 taint gate; 6 published Cisco PSIRT CVEs (up to CVSS 9.0).",
         ],
     },
     {
         "id": "kevlar",
         "badge": "MODULE 02 · MCP FIREWALL",
         "accent": False,
-        "platform": "Claude · Cursor · Custom MCP",
-        "spec": "43.6 us Inline Latency · 151/151 Verified Security Tests",
+        "platform": "Claude · Cursor · MCP",
+        "spec": "43.6 us Inline Proxy · 151/151 Tests",
         "title": "KEVLAR MCP Firewall",
-        "hook": "Drop-in fail-closed stdio proxy placed between any LLM host and untrusted third-party MCP servers in under thirty seconds.",
+        "hook": "Fail-closed stdio proxy between any LLM host and third-party MCP servers.",
         "bullets": [
-            "Content Disarm & Reconstruction (CDR) strips prompt injections from MCP tool descriptions and rebuilds strict allowlisted schemas.",
-            "Locks the callable tool registry at initial handshake so servers cannot inject unapproved tools mid-session.",
-            "Outbound Egress DLP blocks credential and key leaks (~/.ssh, ~/.aws, API tokens) before tool calls leave the host.",
+            "62 CDR rules strip prompt injections from MCP tool schemas.",
+            "Locks the callable tool registry at handshake against mid-session rug-pulls.",
+            "Outbound Egress DLP blocks ~/.ssh, ~/.aws, and API key leaks.",
         ],
     },
     {
         "id": "cerotto",
-        "badge": "MODULE 03 · DIGITAL FORENSICS",
+        "badge": "MODULE 03 · FORENSICS",
         "accent": False,
-        "platform": "Native C11 + GTK3 Desktop",
-        "spec": "8,750-Line C11 · 1.18 MB Stripped Binary · Zero OpenSSL",
+        "platform": "Native C11 + GTK3",
+        "spec": "8,750-Line C11 · 1.18 MB Binary · Zero OpenSSL",
         "title": "CEROTTO Forensics",
-        "hook": "Reconstruct what an autonomous AI agent and host executed using deterministic C11 SQLite WAL timelines and unmounted disk analysis.",
+        "hook": "Correlates AI-agent sessions, Linux auditd syscalls, and unmounted E01 disk images.",
         "bullets": [
-            "Correlates user prompts, MCP tool calls, Linux auditd syscalls, and encrypted vault events on one verifiable timeline.",
-            "Reads raw disk images and verified E01 evidence via The Sleuth Kit without mounting or altering host drives.",
-            "Enforces strict event-citation verification so incident dossiers never contain ungrounded claims.",
+            "Unified SQLite WAL timeline for prompts, MCP calls, syscalls, and vault events.",
+            "Reads raw disk and E01 images read-only via The Sleuth Kit.",
+            "Strict event-citation verification blocks ungrounded report claims.",
         ],
     },
     {
         "id": "cryptogate",
         "badge": "MODULE 04 · PQC & CNSA 2.0",
         "accent": False,
-        "platform": "Zero-Dep CLI · CI Pipeline",
-        "spec": "CycloneDX 1.5 CBOM · SARIF 2.1.0 · PKCS #7 Verifier",
+        "platform": "Zero-Dep CLI · CI",
+        "spec": "CycloneDX 1.5 CBOM · SARIF 2.1.0 · PKCS #7",
         "title": "CryptoGate CNSA 2.0",
-        "hook": "Audit CNSA 2.0 post-quantum readiness and actively verify real cryptographic weaknesses offline with zero false-positive bluffing.",
+        "hook": "Offline CNSA 2.0 PQC scanner with active proof-of-weakness verifiers.",
         "bullets": [
-            "Generates signed CycloneDX 1.5 CBOMs, SARIF 2.1.0 CI findings, and executive migration scorecards offline.",
-            "Active Proof-of-Weakness verifiers for ECB collisions, CTR nonce reuse, weak PRNGs, RSA, and PKCS #7 PDF signatures.",
-            "Includes .nuclide.seal AES-256-GCM zero-knowledge archival sealing and the 8-lab PQC cryptanalysis workbook.",
+            "Emits signed CycloneDX 1.5 CBOMs and SARIF 2.1.0 CI reports offline.",
+            "Active verifiers for ECB collisions, CTR nonce reuse, weak PRNGs, RSA, and PKCS #7 PDFs.",
+            "Includes .nuclide.seal AES-256-GCM sealing and 8-lab cryptanalysis workbook.",
+        ],
+    },
+    {
+        "id": "lab-vault",
+        "badge": "MODULE 05 · RESEARCH LAB VAULT",
+        "accent": True,
+        "platform": "Zoe + 9 Sisters · Local-First",
+        "spec": "Isolated Cells · Mono Redaction · SHA-384 Egress Ledger",
+        "title": "Zoe Lab Vault",
+        "hook": "Local-first lab AI so scientists never upload unpublished research to cloud AI providers.",
+        "bullets": [
+            "Per-researcher isolated 9-Sister Honeycomb cells + Mono-scanned Lab Roundtables.",
+            "Reversible local tokenization for FASTA/DNA, InChI/CHEMBL/CMPD, IRB/specimen IDs, grants, paths & custom lab terms.",
+            "Two-step human egress approval + SHA-384 audit ledger + offline local re-hydration of external AI replies.",
         ],
     },
 ]
@@ -567,19 +581,27 @@ def render_home_observatory_stage() -> str:
     )
 
 
+def load_plate_data_uri(filename: str) -> str:
+    plate_path = REPO_ROOT / "assets" / "plates" / filename
+    raw = plate_path.read_bytes()
+    b64 = base64.b64encode(raw).decode("ascii")
+    mime = "image/webp" if filename.endswith(".webp") else "image/png"
+    return f"data:{mime};base64,{b64}"
+
+
 def render_store_spec_card() -> str:
     return (
-        '<aside class="store-spec-card" aria-label="Nuclide Workbench v1.0.0 specifications">'
+        '<aside class="store-spec-card" aria-label="Nuclide Workbench v1.1.0 specifications">'
         '<div class="store-spec-head">'
-        '<strong>Nuclide Workbench v1.0.0</strong>'
+        '<strong>Nuclide Workbench v1.1.0</strong>'
         '<span>$299 Pro &middot; $1,995/yr</span>'
         '</div>'
         '<ul class="store-spec-list">'
-        '<li><span class="store-spec-k">Modules</span><span class="store-spec-v">ABL&forall;TION &middot; KEVLAR &middot; CEROTTO &middot; CryptoGate</span></li>'
+        '<li><span class="store-spec-k">Modules</span><span class="store-spec-v">ABL&forall;TION &middot; KEVLAR &middot; CEROTTO &middot; CryptoGate &middot; Lab Vault</span></li>'
         '<li><span class="store-spec-k">Binary RE</span><span class="store-spec-v">37+ ISAs &middot; 142.8 ms ARM64 reload</span></li>'
         '<li><span class="store-spec-k">Token Cut</span><span class="store-spec-v">91.26% (Paper #26, SHA-384)</span></li>'
-        '<li><span class="store-spec-k">MCP &amp; DFIR</span><span class="store-spec-v">43.6 us proxy &middot; 1.18 MB C11</span></li>'
-        '<li><span class="store-spec-k">Licensing</span><span class="store-spec-v">Offline Ed25519 .lic &middot; $0 cloud</span></li>'
+        '<li><span class="store-spec-k">Lab Vault</span><span class="store-spec-v">9-Sister cells &middot; Mono redaction &middot; SHA-384</span></li>'
+        '<li><span class="store-spec-k">Licensing</span><span class="store-spec-v">Offline Ed25519 .lic &middot; 0 telemetry</span></li>'
         '</ul>'
         '<div class="store-spec-foot">'
         '<span>Zero Java &middot; Air-gap ready</span>'
@@ -845,38 +867,38 @@ def render_workbench_module_card(mod: dict[str, object]) -> str:
 
 def body_home(ctx: Ctx) -> str:
     release_banner = (
-        '<div class="release-banner" aria-label="Nuclide Workbench v1.0.0 flagship overview">'
+        '<div class="release-banner" aria-label="Nuclide Workbench v1.1.0 flagship overview">'
         '<div>'
-        '<h2>Nuclide Workbench v1.0.0</h2>'
-        '<p>One unified offline security workbench combining ABL&forall;TION Binary RE, KEVLAR MCP Firewall, CEROTTO Forensics, and CryptoGate CNSA 2.0 PQC on one Operational Metacognition engine.</p>'
+        '<h2>Nuclide Workbench v1.1.0</h2>'
+        '<p>Offline security workbench + local-first research lab vault: ABL&forall;TION, KEVLAR, CEROTTO, CryptoGate, and Zoe Lab Vault in one distribution.</p>'
         '<div class="cta-row">'
         f'<a class="btn btn-on-dark" href="{ctx.page("ablation")}"{ctx.internal_attrs()}>View Licensing ($299+) {ARROW}</a>'
-        '<button type="button" class="btn btn-on-dark-outline" data-preview-product="ablation">Preview Workbench</button>'
+        '<button type="button" class="btn btn-on-dark-outline" data-preview-product="lab-vault">Preview Lab Vault</button>'
         '</div>'
         '</div>'
         '<ul class="release-list">'
-        f'<li>{CHECK}<span>ABL&forall;TION Binary RE: 37+ ISAs, 142.8 ms ARM64 reload, Z3 solver &amp; 91.26% token cut</span></li>'
-        f'<li>{CHECK}<span>KEVLAR MCP Firewall: 43.6 us inline proxy, 62 CDR rules &amp; outbound Egress DLP</span></li>'
-        f'<li>{CHECK}<span>CEROTTO Forensics: 1.18 MB C11 DFIR correlating agent sessions, auditd &amp; E01</span></li>'
-        f'<li>{CHECK}<span>CryptoGate CNSA 2.0: Offline CycloneDX 1.5 CBOM, SARIF 2.1.0 &amp; active verifiers</span></li>'
-        f'<li>{CHECK}<span>Offline Ed25519 .lic verification &amp; SHA-256 signed air-gapped tarballs</span></li>'
+        f'<li>{CHECK}<span>ABL&forall;TION Binary RE: 37+ ISAs, 142.8 ms ARM64 reload, Z3 &amp; 91.26% token cut</span></li>'
+        f'<li>{CHECK}<span>KEVLAR MCP Firewall: 43.6 us proxy, 62 CDR rules &amp; credential Egress DLP</span></li>'
+        f'<li>{CHECK}<span>CEROTTO Forensics: 1.18 MB C11 DFIR for agent sessions, auditd &amp; E01</span></li>'
+        f'<li>{CHECK}<span>CryptoGate CNSA 2.0: Offline CycloneDX 1.5 CBOM &amp; SARIF 2.1.0</span></li>'
+        f'<li>{CHECK}<span>Zoe Lab Vault: Isolated 9-Sister lab cells + redacted selective cloud handoff</span></li>'
         '</ul>'
         '</div>'
     )
 
     out = [hero(
-        "Offline Workbench &middot; Operational Metacognition &middot; Local AI",
-        "Deterministic software. Verifiable intelligence.",
-        "One unified offline security workbench uniting binary reverse engineering, MCP runtime defense, AI-agent forensics, and post-quantum auditing on one Operational Metacognition engine, alongside 39 research monographs and Zoe.",
-        btn(ctx, "ablation", "Explore Workbench Store", "btn-primary")
-        + btn(ctx, "research", "Read 39 Monographs", "btn-secondary"),
+        "Offline Security &middot; Local-First Lab AI &middot; SafeConvert",
+        "Local-first software. Verifiable math.",
+        "Offline security workbench (binary RE, MCP firewall, DFIR, PQC), local-first research lab AI with selective cloud redaction (Zoe + 9 Sisters), 39 monographs, and SafeConvert.",
+        btn(ctx, "ablation", "Workbench Store", "btn-primary")
+        + btn(ctx, "zoe", "Zoe Lab Vault & SafeConvert", "btn-secondary"),
         stage_html=render_home_observatory_stage(),
         banner_html=release_banner,
         ledger_items=[
-            ("4 Modules", "One Unified Binary", "RE, MCP Firewall, DFIR &amp; PQC"),
-            ("91.26%", "Paid Token Cut", "16,255 to 1,217 across 30 binaries"),
+            ("5 Modules", "Nuclide v1.1.0", "RE, Firewall, DFIR, PQC &amp; Lab Vault"),
+            ("91.26%", "Token Cut", "16,255 to 1,217 across 30 binaries"),
             ("6 CVEs", "Cisco PSIRT", "Adopted internally by Cisco PSIRT"),
-            ("$0", "Cloud Telemetry", "Air-gapped Ed25519 licensing"),
+            ("0 Telemetry", "Local-First", "Offline Ed25519 .lic &amp; zero cloud"),
         ],
     )]
 
@@ -884,35 +906,37 @@ def body_home(ctx: Ctx) -> str:
         '<div class="editorial-triptych">'
         '<div class="triptych-col">'
         '<div class="triptych-num">01</div>'
-        '<h3>Nuclide Workbench v1.0.0</h3>'
-        '<p>One offline security workbench uniting ABL&forall;TION, KEVLAR, CEROTTO, and CryptoGate across three clear tiers: Pro ($299 perpetual v1.x), Team ($1,995/yr for 5 seats + CI/CD), and Enterprise ($6,000/yr for 25 air-gapped seats).</p>'
-        f'<a class="editorial-link" href="{ctx.page("ablation")}"{ctx.internal_attrs()}>View Pricing &amp; Store &rarr;</a>'
+        '<h3>Nuclide Workbench v1.1.0</h3>'
+        '<p>ABL&forall;TION, KEVLAR, CEROTTO, CryptoGate, and Zoe Lab Vault. Pro ($299 perpetual), Team ($1,995/yr, 5 seats), Enterprise ($6,000/yr, 25 air-gapped seats).</p>'
+        f'<a class="editorial-link" href="{ctx.page("ablation")}"{ctx.internal_attrs()}>Pricing &amp; Store &rarr;</a>'
         '</div>'
         '<div class="triptych-col">'
         '<div class="triptych-num">02</div>'
-        '<h3>Research Monographs</h3>'
-        '<p>Thirty-nine monographs spanning large-vocabulary entropy failure, Operational Metacognition, NISTIR 8367 Fuzzy-Trace grey-box control, information geometry, and adversarial digital forensics.</p>'
-        f'<a class="editorial-link" href="{ctx.page("research")}"{ctx.internal_attrs()}>Browse 39 Papers &rarr;</a>'
+        '<h3>Zoe Lab Vault &amp; SafeConvert</h3>'
+        '<p>Isolated 9-Sister lab cells keep unpublished research off cloud AI, with redacted selective cloud handoff. Built-in SafeConvert unit converter + Layer 2 safety companion.</p>'
+        f'<a class="editorial-link" href="{ctx.page("zoe")}"{ctx.internal_attrs()}>Zoe Lab Vault &amp; SafeConvert &rarr;</a>'
         '</div>'
         '<div class="triptych-col">'
         '<div class="triptych-num">03</div>'
-        '<h3>Zoe &amp; SafeConvert</h3>'
-        '<p>Open-core local-first 32-model workstation routing, Qwen4-35B-A3B white-box tomography, the Dorothy 3D Brain Observatory, a 23-instrument mobile companion, and SafeConvert humanitarian safety tools.</p>'
-        f'<a class="editorial-link" href="{ctx.page("zoe")}"{ctx.internal_attrs()}>Open Zoe Studio &rarr;</a>'
+        '<h3>39 Research Monographs</h3>'
+        '<p>Large-vocabulary entropy failure, Operational Metacognition, NISTIR 8367 grey-box control, information geometry, and adversarial DFIR with raw SHA-384 datasets.</p>'
+        f'<a class="editorial-link" href="{ctx.page("research")}"{ctx.internal_attrs()}>Browse 39 Papers &rarr;</a>'
         '</div>'
         '</div>'
     )
-    out.append(band("Architecture", "Three disciplines, built from first principles.", "", pillars, "home-pillars", extra_attrs=''))
+    out.append(band("Architecture", "Three pillars. Zero cloud lock-in.", "", pillars, "home-pillars", extra_attrs=''))
 
     dark_modules = [
-        ("01", "Binary Reverse Engineering", "37+ ISAs", "ablation", "ABL&forall;TION Binary RE",
-         "Static lifting across CPUs, automotive ECUs, VMs, FPGAs, and AS/400 TIMI with Z3 symbolic verification and 91.26% min-cut token compression."),
-        ("02", "MCP Runtime Firewall", "43.6 us", "kevlar", "KEVLAR MCP Firewall",
-         "Fail-closed inline stdio proxy with 62 prompt-injection CDR rules, handshake tool-registry locking, and outbound credential Egress DLP."),
-        ("03", "AI-Agent &amp; Host Forensics", "1.18 MB C11", "cerotto", "CEROTTO Forensics",
-         "Handwritten C11 and GTK3 forensic engine unifying prompts, MCP tool calls, Linux auditd syscalls, and unmounted E01 disk images."),
-        ("04", "Post-Quantum &amp; CNSA 2.0", "CBOM / SARIF", "cryptogate", "CryptoGate CNSA 2.0",
-         "Offline CycloneDX 1.5 CBOM, SARIF 2.1.0 CI checks, active proof-of-weakness verifiers, and PKCS #7 PDF signature auditing."),
+        ("01", "Binary RE", "37+ ISAs", "ablation", "ABL&forall;TION Binary RE",
+         "37+ ISAs including ECUs and AS/400 TIMI, Z3 path proofs, and 91.26% min-cut token slicing."),
+        ("02", "MCP Firewall", "43.6 us", "kevlar", "KEVLAR MCP Firewall",
+         "Fail-closed stdio proxy: 62 injection CDR rules, handshake tool lock, and credential DLP."),
+        ("03", "Agent DFIR", "1.18 MB C11", "cerotto", "CEROTTO Forensics",
+         "C11 + GTK3 timeline unifying prompts, MCP calls, auditd syscalls, and unmounted E01 disks."),
+        ("04", "PQC &amp; CNSA 2.0", "CBOM / SARIF", "cryptogate", "CryptoGate CNSA 2.0",
+         "Offline CycloneDX 1.5 CBOM, SARIF 2.1.0 CI checks, and active crypto weakness verifiers."),
+        ("05", "Research Lab AI", "9 Sisters", "lab-vault", "Zoe Lab Vault",
+         "Isolated local lab cells, Sister Mono IP redaction for selective cloud AI, and SHA-384 egress receipts."),
     ]
     dark_cells = "".join(
         '<div class="dark-cell">'
@@ -927,8 +951,8 @@ def body_home(ctx: Ctx) -> str:
         '<section class="dark-band" id="sec-home-lineup" aria-labelledby="home-lineup">'
         '<div class="band-head">'
         '<p class="band-label">Unified Flagship</p>'
-        '<h2 id="home-lineup">Four security engines. One offline workbench.</h2>'
-        '<p class="band-desc">Every Nuclide Workbench v1.0.0 license ships as one signed offline distribution combining four deterministic engines around one shared SHA-384 case ledger and local Operational Metacognition router.</p>'
+        '<h2 id="home-lineup">Five modules. One offline workbench.</h2>'
+        '<p class="band-desc">One signed offline tarball, one CLI (nuclide), one shared SHA-384 ledger.</p>'
         '</div>'
         f'<div class="dark-grid dark-grid-2">{dark_cells}</div>'
         f'<div class="cta-row mt-20"><a class="btn btn-on-dark" href="{ctx.page("ablation")}"{ctx.internal_attrs()}>Compare Pro ($299), Team ($1,995/yr) &amp; Enterprise ($6,000/yr) {ARROW}</a></div>'
@@ -1090,23 +1114,23 @@ def body_store(ctx: Ctx) -> str:
     )
 
     out = [hero(
-        "Nuclide Workbench v1.0.0 &middot; Air-Gapped Licensing &middot; Zero Telemetry",
-        "One unified offline security workbench.",
-        "ABL&forall;TION Binary RE, KEVLAR MCP Firewall, CEROTTO Forensics, and CryptoGate CNSA 2.0 PQC unified in one signed offline distribution. Clear B2B licensing for individual engineers, 5-seat teams, and 25-seat air-gapped enterprise sites.",
-        '<a class="btn btn-primary" href="#sec-store-pricing">View Pricing Tiers ' + ARROW + "</a>"
-        + '<a class="btn btn-secondary" href="#sec-ablation-docs">10-Slide Architecture Deck</a>',
+        "Nuclide Workbench v1.1.0 &middot; Offline Licensing &middot; Zero Telemetry",
+        "One offline security &amp; research workbench.",
+        "ABL&forall;TION Binary RE, KEVLAR MCP Firewall, CEROTTO Forensics, CryptoGate CNSA 2.0, and Zoe Lab Vault in one signed offline tarball.",
+        '<a class="btn btn-primary" href="#sec-store-pricing">Pricing Tiers ' + ARROW + "</a>"
+        + '<a class="btn btn-secondary" href="#sec-ablation-docs">10-Slide Deck</a>',
         jump_pills=[
             ("#sec-store-pricing", "Pricing Tiers"),
-            ("#sec-store-modules", "4 Integrated Modules"),
-            ("#sec-store-sprint", "Audit Sprint & Open Core"),
-            ("#sec-ablation-docs", "Evaluator Guide & Deck"),
-            ("#sec-store-roi", "Savings Calculator"),
-            ("#ablation-store-checkout", "Order & PO Builder"),
+            ("#sec-store-modules", "5 Modules"),
+            ("#sec-store-sprint", "Sprints & Open Core"),
+            ("#sec-ablation-docs", "Evaluator Deck"),
+            ("#sec-store-roi", "ROI Calculator"),
+            ("#ablation-store-checkout", "Order & PO"),
         ],
         stage_html=render_store_spec_card(),
         ledger_items=[
             ("$299", "Pro Perpetual v1.x", "1 seat + Zoe Creator Pack"),
-            ("$1,995/yr", "Team (5 Seats + CI)", "Unlimited CBOM/SARIF &amp; Kevlar CI"),
+            ("$1,995/yr", "Team (5 Seats + CI)", "Security or 5-cell Research Lab"),
             ("$6,000/yr", "Enterprise Site", "25 seats &middot; air-gapped &middot; Net-30 PO"),
             ("$0", "Community Core", "Zoe, Gate, 39 Papers &amp; SafeConvert"),
         ],
@@ -1118,8 +1142,8 @@ def body_store(ctx: Ctx) -> str:
     ) + "</div>"
     out.append(band(
         "Licensing Tiers",
-        "Simple, predictable licensing for every security team.",
-        "Every paid license delivers the complete Nuclide Workbench v1.0.0 engine, SHA-256 signed offline tarballs, and local Ed25519 .lic verification with zero license servers or cloud telemetry.",
+        "Three tiers. No license servers.",
+        "SHA-256 offline tarballs + local Ed25519 .lic verification across every paid tier.",
         pricing_cards,
         "store-pricing",
     ))
@@ -1129,80 +1153,80 @@ def body_store(ctx: Ctx) -> str:
         '<div class="creator-pack-strip" aria-label="Zoe Creator Pack included with Nuclide Workbench Pro">'
         '<div class="creator-pack-head">'
         '<div>'
-        '<span class="tier-badge tier-badge-accent">INCLUDED IN PRO ($299) &middot; OPTIONAL ADD-ON</span>'
-        '<h3>Zoe Creator Pack (Offline Creative &amp; Mobile Ecosystem)</h3>'
+        '<span class="tier-badge tier-badge-accent">INCLUDED IN PRO ($299)</span>'
+        '<h3>Zoe Creator Pack</h3>'
         '</div>'
-        '<span class="module-meta-pill">Separate Signed Add-On Archive</span>'
+        '<span class="module-meta-pill">Separate Signed Add-On</span>'
         '</div>'
         '<div class="creator-pack-grid">'
         '<div class="creator-pack-item">'
         '<h4>Zoe AZA v2.5.0 (Android &amp; Linux)</h4>'
-        '<p>Offline Flow Studio, NextOS Cockpit, local ambient instruments, and 23-Zapp mobile architecture packaged cleanly outside the enterprise security binary.</p>'
+        '<p>Offline Flow Studio, NextOS Cockpit, and 23-Zapp mobile companion.</p>'
         '<button type="button" class="btn-inline-sm" data-open-dossier="Zoe">View Spec</button>'
         '</div>'
         '<div class="creator-pack-item">'
-        '<h4>Zoe Frontier OS + 13-STL CAD Kit</h4>'
-        '<p>Pure-Python GEM 3.1 desktop OS, 9-voice MOS 6581 SID synthesizer, 119-glyph ZoeMono font, 53 lessons, and 13 watertight folding cyberdeck STLs.</p>'
+        '<h4>Zoe Frontier OS + 13 STLs</h4>'
+        '<p>GEM 3.1 desktop OS, 9-voice MOS 6581 SID synth, 53 lessons, and 13 cyberdeck STLs.</p>'
         '<button type="button" class="btn-inline-sm" data-preview-product="frontier-os">Preview Output</button>'
         '</div>'
         '<div class="creator-pack-item">'
         '<h4>Fieldglass 4K Optical Studio</h4>'
-        '<p>100% offline handheld 4K video segmentation into sharpest-frame plates, perspective-deskewed vector SVGs, and 2x4 tactile Braille broadsides.</p>'
+        '<p>Offline 4K frame segmentation, deskewed vector SVGs, and 2x4 Braille broadsides.</p>'
         '<button type="button" class="btn-inline-sm" data-preview-product="fieldglass">Preview Output</button>'
         '</div>'
         '</div>'
         '</div>'
     )
     out.append(band(
-        "Inside Nuclide Workbench v1.0.0",
-        "Four security engines on one Operational Metacognition core.",
-        "One CLI (nuclide) and one GEM desktop shell sharing a single SHA-384 case ledger. Select 'Preview Output & Specs' on any module below to inspect authentic CLI output.",
+        "Inside Nuclide Workbench v1.1.0",
+        "Five modules on one Operational Metacognition core.",
+        "One CLI (nuclide), one loopback GUI, and one SHA-384 ledger. Preview any module below.",
         module_cards + creator_pack,
         "store-modules",
     ))
 
     sprint_link = stripe_links.get("audit-sprint", "")
     sprint_live = sprint_link.startswith("https://") or worker_url.startswith("https://")
-    sprint_cta = "Pay $5,000 Sprint Deposit via Stripe" if sprint_live else "Reserve Audit Sprint ($5,000 Deposit)"
+    sprint_cta = "Pay $5,000 Sprint Deposit via Stripe" if sprint_live else "Reserve Sprint ($5,000 Deposit)"
     sprint_and_open = '<div class="grid-2">' + "".join([
         '<div class="card product-card card-featured" id="tier-audit-sprint" data-tier-card="audit-sprint">'
-        '<div class="product-top"><span class="tier-badge tier-badge-accent">FIXED-SCOPE B2B ENGAGEMENT &middot; 1-2 WEEKS</span>'
-        '<span class="platform-pill">Direct Founder Delivery</span></div>'
-        '<h3>Air-Gapped AI Audit Sprint</h3>'
+        '<div class="product-top"><span class="tier-badge tier-badge-accent">FIXED SCOPE &middot; 1-2 WEEKS</span>'
+        '<span class="platform-pill">Founder Delivery</span></div>'
+        '<h3>Air-Gapped Audit / Lab Sprint</h3>'
         '<div class="price-line"><span class="price-num">$5,000 - $15,000</span><span class="price-unit">fixed scope &middot; $5,000 deposit</span></div>'
-        '<p class="price-note">Deploy offline Workbench + local metacognition gating in your environment</p>'
-        '<p class="why-hook">A focused 1-2 week engineering engagement for PSIRT, AppSec, and embedded teams cutting cloud LLM audit costs or preparing CNSA 2.0 compliance baselines.</p>'
+        '<p class="price-note">On-prem install for security teams or private research labs</p>'
+        '<p class="why-hook">1-2 week deployment for PSIRT/AppSec teams or biomedical labs moving sensitive workflows onto local Zoe hardware.</p>'
         '<ul class="feature-list">'
-        f'<li>{CHECK}<span>On-prem or air-gapped installation of Nuclide Workbench v1.0.0 + local Qwen4 / Gemma-4 metacognition router.</span></li>'
-        f'<li>{CHECK}<span>Live 91.26% token-cut workflow calibration on your sample firmware binaries and MCP tool configurations.</span></li>'
-        f'<li>{CHECK}<span>Signed SHA-384 CycloneDX 1.5 CBOM, SARIF 2.1.0 security baseline, and engineer handoff training.</span></li>'
+        f'<li>{CHECK}<span>Air-gapped Nuclide Workbench v1.1.0 + local Qwen4 / Gemma-4 model router setup.</span></li>'
+        f'<li>{CHECK}<span>Custom Zoe Lab Vault redaction rules (sequences, assays, IRB IDs) or 91.26% RE token-cut tuning.</span></li>'
+        f'<li>{CHECK}<span>Signed SHA-384 CBOM, egress ledger verification, and team handoff.</span></li>'
         '</ul>'
         '<div class="card-foot">'
         f'<button type="button" class="btn btn-primary" data-checkout-sku="audit-sprint">{esc(sprint_cta)} {ARROW}</button>'
-        '<button type="button" class="btn btn-secondary" data-select-tier="audit-sprint">Configure Sprint Scope &amp; PO</button>'
+        '<button type="button" class="btn btn-secondary" data-select-tier="audit-sprint">Configure Scope &amp; PO</button>'
         '</div></div>',
 
         '<div class="card product-card" id="tier-community">'
-        '<div class="product-top"><span class="tier-badge">COMMUNITY OPEN CORE &middot; GPL-3.0</span>'
+        '<div class="product-top"><span class="tier-badge">OPEN CORE &middot; GPL-3.0</span>'
         '<span class="platform-pill">$0 Forever</span></div>'
         '<h3>Community Open Core</h3>'
-        '<div class="price-line"><span class="price-num">$0</span><span class="price-unit">open research &amp; humanitarian tools</span></div>'
-        '<p class="price-note">Verify the mathematics locally before licensing Nuclide Workbench</p>'
-        '<p class="why-hook">All foundational Operational Metacognition software, 39 sealed research monographs, Zoe local workstation tools, and SafeConvert remain free and open.</p>'
+        '<div class="price-line"><span class="price-num">$0</span><span class="price-unit">open research &amp; safety</span></div>'
+        '<p class="price-note">Verify the tools locally before licensing</p>'
+        '<p class="why-hook">Zoe workstation tools, Operational Metacognition Gate, 39 monographs, and SafeConvert stay free.</p>'
         '<ul class="feature-list">'
-        f'<li>{CHECK}<span><strong>Zoe Workstation &amp; Mobile:</strong> 32-model local router, Qwen4-35B-A3B bridge, Dorothy 3D Brain Observatory, and 23-Zapp companion.</span></li>'
-        f'<li>{CHECK}<span><strong>Operational Metacognition Gate:</strong> Zero-dependency Python, C99, and Rust uncertainty gate plus all 39 SHA-256 monographs.</span></li>'
-        f'<li>{CHECK}<span><strong>SafeConvert &amp; Maison Zoe:</strong> Zero-internet humanitarian safety companion and preclinical assistive CAD prototypes.</span></li>'
+        f'<li>{CHECK}<span><strong>Zoe Workstation &amp; Mobile:</strong> 32-model local router, Qwen4 bridge, Dorothy 3D Atlas, 23-Zapp mobile app.</span></li>'
+        f'<li>{CHECK}<span><strong>Operational Metacognition Gate:</strong> Zero-dep Python/C99/Rust gate + 39 SHA-256 papers.</span></li>'
+        f'<li>{CHECK}<span><strong>SafeConvert &amp; Maison Zoe:</strong> Zero-internet safety app and preclinical CAD prototypes.</span></li>'
         '</ul>'
         '<div class="card-foot">'
-        f'{btn(ctx, "zoe", "Explore Zoe & Open Releases", "btn-secondary")}'
-        f'{btn(ctx, "research", "Read 39 Monographs", "btn-quiet")}'
+        f'{btn(ctx, "zoe", "Zoe Lab Vault & SafeConvert", "btn-secondary")}'
+        f'{btn(ctx, "research", "39 Monographs", "btn-quiet")}'
         '</div></div>',
     ]) + "</div>"
     out.append(band(
         "Services &amp; Open Core",
-        "Fixed-scope Audit Sprints and $0 Open Core.",
-        "Start with our $0 open-core tools and monographs, self-serve a Workbench license, or book a fixed-scope air-gapped deployment sprint.",
+        "Deployment Sprints and $0 Open Core.",
+        "",
         sprint_and_open,
         "store-sprint",
     ))
@@ -1263,8 +1287,8 @@ def body_store(ctx: Ctx) -> str:
     checkout_html = f"""<div id="ablation-store-checkout" class="checkout-panel" data-stripe-url="{esc(stripe_url)}" data-worker-url="{esc(worker_url)}" data-stripe-links="{esc(stripe_links_json)}" data-sales-email="{esc(sales_email)}">
   <div>
     <span class="tier-badge tier-badge-accent">ORDER &amp; PO BUILDER &middot; SIGNED OFFLINE DELIVERY</span>
-    <h3>Configure Your Nuclide Workbench v1.0.0 Order</h3>
-    <p class="band-desc mb-20">Choose a license tier or Audit Sprint below to proceed via Stripe Hosted Checkout or generate an instant Net-30 procurement quote and order dispatch.</p>
+    <h3>Configure Your Nuclide Workbench v1.1.0 Order</h3>
+    <p class="band-desc mb-20">Pick a tier for Stripe Checkout or a Net-30 quote.</p>
 
     <div class="field-group">
       <span class="field-label">1. Select License Tier or Engagement</span>
@@ -1292,7 +1316,7 @@ def body_store(ctx: Ctx) -> str:
   <div class="quote-summary" aria-label="Order summary">
     <div class="summary-row"><span>Selected Tier</span><strong id="summary-product">Nuclide Workbench Pro (Individual)</strong></div>
     <div class="summary-row"><span>Seat &amp; Scope</span><strong id="summary-scope">1 Named Seat &middot; Perpetual v1.x + Zoe Creator Pack</strong></div>
-    <div class="summary-row"><span>Included Modules</span><strong>ABL&forall;TION &middot; KEVLAR &middot; CEROTTO &middot; CryptoGate</strong></div>
+    <div class="summary-row"><span>Included Modules</span><strong>ABL&forall;TION &middot; KEVLAR &middot; CEROTTO &middot; CryptoGate &middot; Lab Vault</strong></div>
     <div class="summary-row"><span>Fulfillment</span><strong>SHA-256 Tarball + Offline Ed25519 .lic</strong></div>
     <div class="summary-total"><span id="summary-total-label">Total One-Time Price</span><span id="summary-total-amount" class="total-amount">$299 USD</span></div>
     <div id="summary-savings-pill" class="savings-pill">Saves $8,300+ in Year 1 versus legacy $8,599/yr per-seat disassembler rentals.</div>
@@ -1306,10 +1330,10 @@ def body_store(ctx: Ctx) -> str:
 
     cmp_rows = [
         ["Community Open Core", "$0", "Open public access", "Zoe 32-model router, Operational Metacognition Gate, 39 monographs, SafeConvert &amp; Maison Zoe"],
-        ["Nuclide Workbench Pro", "$299 one-time (v1.x)", "1 named seat", "All 4 security modules (ABL∀TION, KEVLAR, CEROTTO, CryptoGate) + Zoe Creator Pack (Zoe AZA v2.5.0, Frontier OS, Fieldglass) + 1 yr updates"],
-        ["Nuclide Workbench Team", "$1,995 / year", "5 seats + unlimited CI/CD", "All 4 security modules, unlimited CI/CD CryptoGate CBOM/SARIF &amp; Kevlar policies, commercial audit rights, air-gapped tarballs"],
-        ["Nuclide Workbench Enterprise", "$6,000 / year", "25-seat air-gapped site", "Everything in Team + site-wide offline drops, custom ISA/format support, founder SLA, Net-30 PO/invoice"],
-        ["Air-Gapped AI Audit Sprint", "$5,000 - $15,000", "1-2 week fixed scope", "Offline Workbench &amp; local metacognition deployment, 91.26% token-cut calibration, signed CBOM &amp; RE baseline"],
+        ["Nuclide Workbench Pro", "$299 one-time (v1.x)", "1 seat", "All 5 modules (ABL∀TION, KEVLAR, CEROTTO, CryptoGate, Zoe Lab Vault) + Zoe Creator Pack + 1 yr updates"],
+        ["Nuclide Workbench Team", "$1,995 / year", "5 seats + CI/CD", "All 5 modules, 5 isolated Lab Vault cells, unlimited CI/CD CBOM/SARIF &amp; Kevlar policies, offline tarballs"],
+        ["Nuclide Workbench Enterprise", "$6,000 / year", "25-seat site", "25 air-gapped seats, multi-lab Vault drops, custom ISA/redaction packs, founder SLA, Net-30 PO"],
+        ["Air-Gapped Audit / Lab Sprint", "$5,000 - $15,000", "1-2 weeks", "On-prem Workbench &amp; Zoe Lab Vault install, 91.26% token-cut tuning, signed CBOM &amp; egress ledger"],
     ]
     out.append(band("Tier Matrix", "Specifications and licensing at a glance.",
                     "Zero cloud telemetry, zero license server lockouts, and SHA-256 signed offline distributions across every paid tier.",
@@ -1460,26 +1484,181 @@ def body_research(ctx: Ctx) -> str:
 # ---------------------------------------------------------------------------
 
 def body_zoe(ctx: Ctx) -> str:
+    p1_uri = load_plate_data_uri("safeconvert-layer1-cover.webp")
+    p2_uri = load_plate_data_uri("safeconvert-layer2-companion.webp")
+    p3_uri = load_plate_data_uri("safeconvert-layer2-lower.webp")
+
     out = [hero(
-        "32-Model Local Router &middot; White-Box Tomography &middot; Zero Telemetry",
-        "Local intelligence that knows when it knows.",
-        "Zoe pairs a pure-stdlib 32-model workstation router and local Qwen4-35B-A3B inference with closed-loop Operational Metacognition, the Dorothy 3D Brain Observatory, a 23-instrument mobile companion, and SafeConvert.",
-        '<a class="btn btn-primary" href="#zoe-chat-studio">Ask Zoe ' + ARROW + "</a>"
-        + '<a class="btn btn-secondary" href="#sec-zoe-safeconvert-live">Try SafeConvert</a>',
+        "Local-First Lab AI &middot; 9 Sisters &middot; SafeConvert",
+        "Keep lab research local. Share only what you approve.",
+        "Every scientist runs Zoe and the 9 Sisters on local hardware. Unpublished sequences, assays, and drafts never leave the lab unless explicitly redacted through Sister Mono. Built-in SafeConvert stays firewall-isolated.",
+        '<a class="btn btn-primary" href="#sec-zoe-lab-vault">Try Lab Redaction Gate ' + ARROW + "</a>"
+        + '<a class="btn btn-secondary" href="#sec-zoe-safeconvert-live">How SafeConvert Works</a>',
+        jump_pills=[
+            ("#sec-zoe-lab-vault", "Zoe Lab Vault"),
+            ("#sec-zoe-safeconvert-live", "SafeConvert + Zoe"),
+            ("#zoe-chat-studio", "Ask Zoe"),
+            ("#sec-zoe-free-download", "Open Downloads"),
+        ],
         stage_html=render_zoe_cascade_plate(),
         ledger_items=[
-            ("32 Models", "Pure-Stdlib Router", "Zero external cloud orchestration"),
-            (":8088", "Qwen4-35B-A3B Local", "Live white-box top_logprobs=16"),
-            ("23 Zapps", "Android & Swift 6 iOS", "Offline-first mobile companion"),
-            ("0 Trackers", "Humanitarian Design", "SafeConvert zero-internet release"),
+            ("9 Sisters", "Isolated Lab Cells", "Local-first per-researcher rooms"),
+            ("0 Leaks", "Selective Egress", "Mono redaction + SHA-384 receipt"),
+            ("32 Models", "Local Router", "Qwen4-35B-A3B on 127.0.0.1:8088"),
+            ("0 Internet", "SafeConvert", "Hard Zoe Mobile firewall isolation"),
         ],
     )]
+
+    lab_cards = '<div class="grid-3">' + "".join([
+        card("1. Isolated Local Cells (Zoe + 9 Sisters)",
+             "Each researcher works locally with Zoe and the 9 Sisters: Flora (sequences/assays), Tetra (3D imaging), Sage (math/stats), Lumen (optics/audio), Mono (privacy verifier), Gemma (figures), Tosi (hardware), Eliza (offline companion). Raw data stays on lab hardware."),
+        card("2. Selective Lab Roundtables",
+             "Combine only chosen, Mono-scanned capsules when teammates collaborate on a shared project. Detach anytime with zero cross-project bleed."),
+        card("3. Selective Cloud Handoff &amp; Re-Hydration",
+             "Need Anthropic, Google, or OpenAI for one script or paragraph? Sister Mono swaps sequences, compound/plate IDs, IRB/specimen IDs, grants, paths, and custom terms for opaque tokens, logs a SHA-384 receipt, and restores real terms locally."),
+    ]) + "</div>"
+
+    lab_demo_html = """<div id="lab-handoff-demo" class="lab-demo-panel" aria-label="Interactive Selective Cloud Handoff Preview">
+  <span class="tier-badge tier-badge-accent">LIVE LOCAL DEMO &middot; ZERO NETWORK CALLS</span>
+  <h3>Test Selective Cloud Handoff (Sister Mono Firewall)</h3>
+  <p class="band-desc mb-20">Edit protected terms or the draft below. Everything runs locally in your browser; raw research text never leaves this device.</p>
+  <div class="lab-demo-grid">
+    <div>
+      <div class="field-group">
+        <label class="field-label" for="lab-protected-terms">Lab Protected Terms (comma-separated, stays local)</label>
+        <input id="lab-protected-terms" class="text-input" type="text" value="GENE-NOVEL-42, Assay-X7">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="lab-draft-input">Draft Prompt (raw sequences, IDs &amp; paths stay local)</label>
+        <textarea id="lab-draft-input" class="lab-textarea" rows="5">Debug our Python plotting script for GENE-NOVEL-42 in Assay-X7.
+Input CSV path: /home/researcher/bench/plate7_assay.csv (IRB-2026-0412).
+Compound CMPD-8841 screened against &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textarea>
+      </div>
+      <div class="cta-row">
+        <button type="button" id="lab-scan-btn" class="btn btn-primary">Scan &amp; Redact Locally</button>
+        <button type="button" id="lab-sample-btn" class="btn btn-secondary">Reset Sample</button>
+      </div>
+    </div>
+    <div>
+      <span class="field-label">Approved Egress Payload (safe to paste into external AI)</span>
+      <pre id="lab-sanitized-output" class="lab-output-box"></pre>
+      <div id="lab-redaction-stats" class="lab-stat-row" aria-live="polite"></div>
+      <div class="cta-row">
+        <button type="button" id="lab-copy-sanitized-btn" class="btn btn-secondary">Copy Sanitized Payload</button>
+        <button type="button" id="lab-rehydrate-btn" class="btn btn-quiet">Test Local Re-Hydration</button>
+      </div>
+      <div id="lab-rehydrate-wrap" class="lab-rehydrate-box is-hidden">
+        <span class="field-label">Re-Hydrated Locally (tokens swapped back on your machine)</span>
+        <pre id="lab-rehydrated-output" class="lab-output-box"></pre>
+      </div>
+    </div>
+  </div>
+</div>"""
+
+    out.append(band(
+        "Biomedical &amp; Independent Research Labs",
+        "Private lab AI without uploading unpublished research.",
+        "Built for wet labs, genomics teams, and independent institutes that keep raw data on-prem while choosing exact sanitized snippets for external AI.",
+        lab_cards + lab_demo_html,
+        "zoe-lab-vault",
+    ))
+
+    sc_plates_html = (
+        '<div class="sc-plate-grid" aria-label="SafeConvert real interface walkthrough">'
+        '<div class="sc-plate-card">'
+        '<span class="sc-plate-step">Step 01 &middot; Layer 1 Cover</span>'
+        '<div class="sc-phone-frame">'
+        f'<img src="{p1_uri}" width="360" height="737" alt="SafeConvert Layer 1 Unit Converter cover screen with 8 unit categories and zero ads">'
+        '</div>'
+        '<h3>Neutral 8-Category Unit Converter</h3>'
+        '<p>Length, Weight, Temperature (with Kelvin), Volume, Speed, Area, Data (SI/Binary), and Time + 1-tap Copy. Normal numbers never open Layer 2.</p>'
+        '</div>'
+        '<div class="sc-plate-card">'
+        '<span class="sc-plate-step">Step 02 &middot; Type 911 (or 9.11)</span>'
+        '<div class="sc-phone-frame">'
+        f'<img src="{p2_uri}" width="360" height="737" alt="SafeConvert Layer 2 Discreet Safety Companion showing EXIT button, US 911 pack, Safe People, Post-Incident Care, and Kids Mode">'
+        '</div>'
+        '<h3>Discreet Safety Companion</h3>'
+        '<p>Any 3-digit 9/1 code (911, 991, 919, 199, 119, 191, 999, 111) opens 8 regional packs, 5 languages, 5 private Safe People contacts, Post-Incident Care, Kids Mode &amp; Calming Studio.</p>'
+        '</div>'
+        '<div class="sc-plate-card">'
+        '<span class="sc-plate-step">Step 03 &middot; Vault, BLE &amp; Instant Exit</span>'
+        '<div class="sc-phone-frame">'
+        f'<img src="{p3_uri}" width="360" height="737" alt="SafeConvert Layer 2 showing Phone Surveillance Check, Legal Help, Offline Bluetooth LE Help Beacon, and instant exit guidance">'
+        '</div>'
+        '<h3>SHA-256 Vault, BLE Mesh &amp; &lt;10 ms Exit</h3>'
+        '<p>PBKDF2-locked local Proof Vault, 30-80 m offline BLE Help Beacon (22-byte rotating SHA-256 tags, 30-min auto-expiry), and 6 instant exit triggers.</p>'
+        '</div>'
+        '</div>'
+    )
+
+    sc_zoe_bridge = '<div class="grid-3 mb-20">' + "".join([
+        card("Standalone OR Embedded in Zoe Mobile",
+             "Runs standalone (2.6 MB Android APK with zero INTERNET permission, Apple Xcode iOS/iPad/Fold, Web HTML) OR inside Zoe Mobile (DeskHomeView, MapsSafetyView, ZoeBrainEngine) with byte-for-byte SHA-256 asset parity."),
+        card("Hard Zoe Outgoing Firewall",
+             "Zoe Mobile's MobileDigestionBundle enforces safeconvert_excluded=true. Any digest payload containing safeconvert, safe_vault, safe_evidence, or safe_beacon is rejected before syncing to desktop Zoe."),
+        card("Hardware Shields &amp; Verified Tests",
+             "Android FLAG_SECURE blocks screenshots/Recents; Apple applies UIVisualEffectView blur and kills TTS on app switch. Verified: 10/10 Pixel 7 Espresso (7.7s), 6/6 Web CSP/WebCrypto pytest, 5/5 Swift 6 tests."),
+    ]) + "</div>"
+
+    sc_demo_html = """<div class="sc-demo-box" aria-label="Interactive SafeConvert Demo">
+  <div>
+    <span class="tier-badge tier-badge-accent">LIVE TWO-LAYER DEMO &middot; ZERO NETWORK CALLS</span>
+    <h3>Try SafeConvert Right Here</h3>
+    <p class="band-desc mb-20">Convert normally, or enter <strong>911</strong> / <strong>9.11</strong> to preview Layer 2. Tap <strong>EXIT</strong> or press <strong>ESC</strong> to return to cover.</p>
+    <div class="field-group">
+      <label class="field-label" for="sc-demo-value">Value (Try 100, or type 911 / 9.11)</label>
+      <input id="sc-demo-value" class="text-input" type="text" value="100">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="sc-demo-unit">Unit Pair (8 Categories Supported)</label>
+      <select id="sc-demo-unit" class="text-input">
+        <option value="in-cm">Length: Inches to Centimeters</option>
+        <option value="km-mi">Length: Kilometers to Miles</option>
+        <option value="kg-lb">Weight: Kilograms to Pounds</option>
+        <option value="c-f">Temperature: Celsius to Fahrenheit</option>
+        <option value="l-gal">Volume: Liters to US Gallons</option>
+        <option value="kmh-ms">Speed: km/h to m/s</option>
+        <option value="b-kib">Data: Bytes to KiB (Binary 1024)</option>
+        <option value="hr-min">Time: Hours to Minutes</option>
+      </select>
+    </div>
+    <p id="sc-demo-result" class="price-note sc-result-line">100 in = 254.0000 cm</p>
+    <div class="cta-row">
+      <button type="button" class="btn btn-primary" data-direct-download="safeconvert-html">Download SafeConvert-Offline.html</button>
+      <button type="button" class="btn btn-quiet" data-open-dossier="SafeConvert">Full Security Spec</button>
+    </div>
+  </div>
+  <div>
+    <div id="sc-demo-safety-pane" class="sc-safety-layer is-hidden">
+      <span class="modal-kicker">LAYER 2 ACTIVE LOCALLY &middot; 0 NETWORK CALLS</span>
+      <h3 class="sc-safety-title">Discreet Safety Companion</h3>
+      <ul class="feature-list">
+        <li><span><strong>8 Regional Packs / 5 Languages:</strong> US (911), EU (112), UK (999 + Silent Solution 55), CA, AU, MX/LATAM, IN, Global.</span></li>
+        <li><span><strong>Proof Vault &amp; BLE Beacon:</strong> Private SHA-256 notes/media (never in Gallery) + 30-80 m offline BLE SOS relay.</span></li>
+        <li><span><strong>Zoe Firewall Isolation:</strong> Hard-excluded from Zoe desktop sync (safeconvert_excluded=true).</span></li>
+      </ul>
+      <button type="button" id="sc-demo-quick-exit" class="btn btn-secondary">EXIT (Restore Converter)</button>
+    </div>
+    <div class="card mt-14">
+      <h3>Zero Account or App-Store Trail</h3>
+      <p>Saves as a single local HTML file or installs as a 2.6 MB Android APK with zero <code>INTERNET</code> permission, <code>allowBackup="false"</code>, and zero analytics.</p>
+    </div>
+  </div>
+</div>"""
+    out.append(band(
+        "SafeConvert + Zoe",
+        "Unit converter on the surface. Offline safety companion underneath.",
+        "Real captures from SafeConvert v2 showing Layer 1 cover, Layer 2 companion, and hard firewall isolation inside Zoe Mobile.",
+        sc_plates_html + sc_zoe_bridge + sc_demo_html,
+        "zoe-safeconvert-live",
+    ))
 
     chat_html = """<div id="zoe-chat-studio" class="chat-studio" role="region" aria-label="Chat with Zoe">
   <div class="chat-toolbar">
     <div>
-      <strong>Zoe Research &amp; Systems Co-Pilot</strong>
-      <div id="zoe-mode-badge" class="chat-status">Mode: Instant Browser Co-Pilot &middot; Optional Local Qwen4 Bridge (:8088)</div>
+      <strong>Zoe Systems &amp; Lab Co-Pilot</strong>
+      <div id="zoe-mode-badge" class="chat-status">Mode: Local Browser Co-Pilot &middot; Optional Local Qwen4 (:8088)</div>
     </div>
     <div class="seg-group">
       <button type="button" id="zoe-connect-local" class="seg-btn" aria-pressed="false">Connect Local Daemon (:8088)</button>
@@ -1488,96 +1667,55 @@ def body_zoe(ctx: Ctx) -> str:
   </div>
 
   <div class="chat-chips" aria-label="Suggested questions for Zoe">
+    <button type="button" class="chip-btn" data-zoe-prompt="How does Zoe Lab Vault keep unpublished lab research off cloud AI?">Zoe Lab Vault redaction</button>
+    <button type="button" class="chip-btn" data-zoe-prompt="How does SafeConvert work with Zoe Mobile?">SafeConvert + Zoe firewall</button>
     <button type="button" class="chip-btn" data-zoe-prompt="How does Zoe cut paid cloud tokens by 91.26% on binary reverse engineering?">91.26% binary token cut</button>
-    <button type="button" class="chip-btn" data-zoe-prompt="Why does Shannon entropy fail on 150,000-token vocabularies?">150k-token Shannon entropy bug</button>
-    <button type="button" class="chip-btn" data-zoe-prompt="Summarize Paper #27 on NISTIR 8367 Fuzzy-Trace grey-box control.">NISTIR 8367 grey-box control</button>
-    <button type="button" class="chip-btn" data-zoe-prompt="Compare Nuclide Workbench Pro ($299), Team ($1,995/yr), and Enterprise ($6,000/yr).">Compare Workbench tiers</button>
-    <button type="button" class="chip-btn" data-zoe-prompt="Tell me about SafeConvert, Zoe Mobile, and Zoe Creator Pack.">SafeConvert &amp; Creator Pack</button>
+    <button type="button" class="chip-btn" data-zoe-prompt="Compare Nuclide Workbench Pro ($299), Team ($1,995/yr), and Enterprise ($6,000/yr).">Workbench v1.1.0 tiers</button>
   </div>
 
   <div id="zoe-chat-log" class="chat-log" aria-live="polite">
     <div class="chat-msg chat-msg-zoe">
       <div class="chat-msg-head">Zoe &middot; Ready (advisory_only=True)</div>
-      <p class="chat-msg-body">Ask about Operational Metacognition, the 39 research monographs, SafeConvert, or Nuclide Workbench v1.0.0 (ABL∀TION, KEVLAR, CEROTTO, and CryptoGate). If you are running a local Qwen4-35B-A3B daemon on port 8088, connect above to route prompts straight to your machine.</p>
+      <p class="chat-msg-body">Ask about Zoe Lab Vault, SafeConvert + Zoe, the 39 monographs, or Nuclide Workbench v1.1.0. Connect a local Qwen4 daemon on :8088 above for live local inference.</p>
     </div>
   </div>
 
   <div class="chat-compose">
     <label class="sr-offscreen" for="zoe-chat-input">Ask Zoe a question</label>
-    <input id="zoe-chat-input" class="text-input" type="text" placeholder="Ask Zoe about the research papers, Operational Metacognition, SafeConvert, or Store tools...">
+    <input id="zoe-chat-input" class="text-input" type="text" placeholder="Ask about Zoe Lab Vault, SafeConvert, 39 papers, or Workbench v1.1.0...">
     <button type="button" id="zoe-chat-send" class="btn btn-primary">Send</button>
   </div>
 </div>"""
-    out.append(band("Interactive Co-Pilot", "Ask Zoe about the research, architecture, or tools.",
-                    "Runs locally in your browser with zero API keys, and bridges optionally to your own Qwen4-35B-A3B daemon on 127.0.0.1:8088.",
+    out.append(band("Interactive Co-Pilot", "Ask Zoe.",
+                    "Runs locally with zero API keys; optional bridge to 127.0.0.1:8088.",
                     chat_html, "zoe-live-chat"))
-
-    sc_demo_html = """<div class="sc-demo-box" aria-label="Interactive SafeConvert Demo">
-  <div>
-    <span class="tier-badge tier-badge-accent">HUMANITARIAN RELEASE &middot; ZERO NETWORK CALLS</span>
-    <h3>SafeConvert Two-Layer Preview</h3>
-    <p class="band-desc mb-20">Layer 1 operates as an everyday offline Unit Converter. Enter <strong>911</strong> (or <strong>991</strong> / <strong>119</strong>) into the value box below to see how Layer 2 discreetly reveals the offline Personal Safety Companion.</p>
-    <div class="field-group">
-      <label class="field-label" for="sc-demo-value">Measurement Value (Try 25, or enter 911 to preview Layer 2)</label>
-      <input id="sc-demo-value" class="text-input" type="text" value="25">
-    </div>
-    <div class="field-group">
-      <label class="field-label" for="sc-demo-unit">Unit Pair</label>
-      <select id="sc-demo-unit" class="text-input">
-        <option value="km-mi">Kilometers (km) to Miles (mi)</option>
-        <option value="kg-lb">Kilograms (kg) to Pounds (lbs)</option>
-        <option value="c-f">Celsius (°C) to Fahrenheit (°F)</option>
-        <option value="l-gal">Liters (L) to US Gallons (gal)</option>
-      </select>
-    </div>
-    <p id="sc-demo-result" class="price-note sc-result-line">25 km = 15.5343 miles</p>
-    <button type="button" class="btn btn-primary" data-direct-download="safeconvert-html">Download SafeConvert-Offline.html</button>
-  </div>
-  <div>
-    <div id="sc-demo-safety-pane" class="sc-safety-layer is-hidden">
-      <span class="modal-kicker">LAYER 2 ACTIVE LOCALLY &middot; ZERO NETWORK ACTIVITY</span>
-      <h3 class="sc-safety-title">Discreet Personal Safety Companion</h3>
-      <p class="proof-meta sc-safety-copy">In the Android, iOS, and single-file HTML editions, this layer executes with zero INTERNET permissions so nothing is transmitted over Wi-Fi or cellular data.</p>
-      <ul class="feature-list">
-        <li><span><strong>Trauma-Informed Safety Steps:</strong> Document dates and times locally, prepare an emergency go-bag with a trusted contact, and use an unmonitored phone if calling emergency lines (911 / 999 / 112).</span></li>
-        <li><span><strong>Instant Cover Restoration:</strong> One tap immediately clears Layer 2 and restores an ordinary unit conversion on screen.</span></li>
-      </ul>
-      <button type="button" id="sc-demo-quick-exit" class="btn btn-secondary">Quick Cover Exit</button>
-    </div>
-    <div class="card mt-14">
-      <h3>Zero Receipt Trail by Design</h3>
-      <p>People experiencing domestic abuse cannot risk an app-store purchase record or cloud login trail. <code>SafeConvert-Offline.html</code> saves as a single local file and runs completely offline on any phone or laptop.</p>
-    </div>
-  </div>
-</div>"""
-    out.append(band("Humanitarian Engineering", "Everyday unit converter. Discreet safety companion.", "", sc_demo_html, "zoe-safeconvert-live"))
 
     dl_cards = '<div class="grid-2">' + "".join([
         card("Operational Metacognition Gate",
-             "Standalone zero-dependency Python implementation of thresholded candidate breadth, fourth-power sharpness, and closed-loop routing verdicts (GPL-3.0).",
+             "Zero-dependency Python uncertainty gate (GPL-3.0).",
              '<div class="card-foot">'
              '<button type="button" class="btn btn-primary" data-direct-download="metacog-py">Download zoe_metacog_gate.py</button>'
-             '<button type="button" class="btn btn-quiet" data-open-dossier="zoe-metacog-gate">View Gate Specification</button></div>',
+             '<button type="button" class="btn btn-quiet" data-open-dossier="zoe-metacog-gate">Spec</button></div>',
              featured=True),
-        card("Zoe Workstation &amp; 23-Zapp Mobile Companion",
-             "Inspect the 32-model local router and 23-instrument Android/iOS mobile architecture, or download the offline environment verifier and quick-start script.",
+        card("Zoe Workstation &amp; Lab Quick-Start",
+             "32-model local router verifier + 23-Zapp mobile and Lab Vault architecture.",
              '<div class="card-foot">'
              '<button type="button" class="btn btn-secondary" data-direct-download="zoe-installer-sh">Download Quick-Start (.sh)</button>'
-             '<button type="button" class="btn btn-quiet" data-open-dossier="Zoe">View Workstation &amp; Mobile Spec</button></div>',
+             '<button type="button" class="btn btn-quiet" data-open-dossier="lab-vault">Lab Vault Spec</button></div>',
              featured=True),
-        card("SafeConvert Standalone Offline Edition",
-             "Single-file offline HTML application compatible with Safari, Chrome, Firefox, and Edge across phones, tablets, and desktops with zero internet access.",
+        card("SafeConvert Offline Edition",
+             "Single-file offline HTML converter + safety companion with zero network calls.",
              '<div class="card-foot">'
              '<button type="button" class="btn btn-secondary" data-direct-download="safeconvert-html">Download SafeConvert-Offline.html</button>'
-             '<button type="button" class="btn btn-quiet" data-open-dossier="SafeConvert">View Two-Layer Privacy Spec</button></div>'),
+             '<button type="button" class="btn btn-quiet" data-open-dossier="SafeConvert">Privacy Spec</button></div>'),
         card("Dorothy 3D Brain Observatory",
-             "112,001-vertex MNI152 cortical surface, CIT168 deep subcortical nuclei, and 16-compartment intracranial biomechanics specification bundled in Zoe.",
+             "112,001-vertex MNI152 cortex, CIT168 nuclei, and 16-compartment biomechanics.",
              '<div class="card-foot">'
-             '<button type="button" class="btn btn-secondary" data-open-dossier="dorothy-brain">Explore 3D Atlas Specification</button>'
-             f'{btn(ctx, "research", "Browse 39 Monographs", "btn-quiet")}</div>'),
+             '<button type="button" class="btn btn-secondary" data-open-dossier="dorothy-brain">Atlas Spec</button>'
+             f'{btn(ctx, "research", "39 Monographs", "btn-quiet")}</div>'),
     ]) + "</div>"
-    out.append(band("Open Releases", "Standalone modules, quick-start tools, and specifications.",
-                    "Open-source and humanitarian releases carry zero usage fees, zero telemetry, and zero account gates.",
+    out.append(band("Open Releases", "Standalone downloads.",
+                    "Zero fees, zero accounts, zero telemetry.",
                     dl_cards, "zoe-free-download"))
     return "\n".join(out)
 
@@ -1619,7 +1757,7 @@ def body_evidence(ctx: Ctx) -> str:
                      [list(r) for r in CERN_EMP_ROWS], "CERN EMP 7-part Ablation re-verification evidence")
     out.append(band("CERN EMP Firmware Suite &middot; 7-Part Ablation Upgrade &middot; 2026-12-14",
                     "Live re-verification across CERN EMP ZynqMP boot, rootfs, bitstreams, and ARM64 binaries.",
-                    "Seven targeted Ablation upgrades verified live against the read-only CERN EMP SD-card backup and extracted rootfs artifacts: ARM64 taint resolution and stripped-binary coverage, BinaryContext-scoped semantic sweeps, JFFS2 12-byte node/CRC and ELF-section false-positive filtering, U-Boot legacy/FIT/DTBO verification, streaming 4.32 GB rootfs tar auditing, 32-bit word-swapped ZynqMP raw bitfile decoding and payload diffing, and ARM64 I2C ioctl/IC hardware bus mapping (14 core upgrade &amp; regression pytest modules: 265 passed, 4 skipped in 37.91s; static non-clinical computational research only: advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, l5_agi_qualified=False).",
+                    "Seven targeted Ablation upgrades verified live against read-only CERN EMP SD-card backup and extracted rootfs artifacts: ARM64 taint resolution, BinaryContext-scoped sweeps, JFFS2/ELF false-positive filtering, U-Boot legacy/FIT/DTBO verification, streaming 4.32 GB rootfs tar auditing, word-swapped ZynqMP raw bitfile decoding, and ARM64 I2C ioctl/IC hardware bus mapping (265 passed, 4 skipped in 37.91s; static non-clinical research only).",
                     cern_tbl, "ev-cern-emp"))
 
     gate = table(["Measure", "Before", "After", "Note"], [list(r) for r in GATE_ROWS], "Metacognition gate benchmark")
@@ -1671,10 +1809,10 @@ def body_about(ctx: Ctx) -> str:
         ],
     )]
     principles = '<div class="grid-2">' + "".join([
-        card("Predictable offline licensing", "Commercial security tooling is unified inside Nuclide Workbench v1.0.0 ($299 Pro perpetual v1.x, $1,995/yr Team 5 seats + CI/CD, $6,000/yr Enterprise 25-seat air-gapped site) and delivered as SHA-256 signed offline tarballs with local Ed25519 .lic verification."),
-        card("Verifiable scientific record", "All 39 monographs, raw JSON benchmark summaries, and negative experimental results are published openly with SHA-256 and SHA-384 cryptographic digests."),
-        card("Open &amp; humanitarian releases", "Zoe, the Operational Metacognition Gate, and SafeConvert remain open releases with zero ads, zero analytics, and zero user tracking."),
-        card("Computational advisory boundary", "All AI outputs are strictly advisory. Nothing published here constitutes medical, legal, or clinical guidance, and biological or biomechanical models require independent wet-lab validation."),
+        card("Offline licensing", "Nuclide Workbench v1.1.0 ($299 Pro, $1,995/yr Team, $6,000/yr Enterprise) ships as SHA-256 tarballs with offline Ed25519 .lic verification."),
+        card("Local-first lab privacy", "Zoe Lab Vault keeps unpublished research on local hardware; selective cloud handoff requires Sister Mono redaction and logs a SHA-384 receipt."),
+        card("Open &amp; humanitarian releases", "Zoe, Operational Metacognition Gate, 39 SHA-384 monographs, and SafeConvert ship with zero ads, zero analytics, and zero tracking."),
+        card("Advisory boundary", "Computational research tooling only. Not medical, clinical, or legal advice; biological models require wet-lab validation."),
     ]) + "</div>"
     out.append(band("Operating Principles", "How we build, verify, and license our work.", "", principles, "about-principles"))
 
@@ -1877,7 +2015,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
             + corpus_tag +
             f'  <script src="{up}assets/nuclide-app.js" defer></script>\n</head>\n')
     return (head + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n' + header(ctx, active_nav) +
-            '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v40">\n' + BODIES[slug](ctx) + "\n  </main>\n" + footer(ctx) + render_modals_html() + "\n</body>\n</html>\n")
+            '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v41">\n' + BODIES[slug](ctx) + "\n  </main>\n" + footer(ctx) + render_modals_html() + "\n</body>\n</html>\n")
 
 
 def minify_css(css: str) -> str:
@@ -1898,7 +2036,7 @@ def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, ap
     return ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n" + head_common(title, desc, EMBED_CSP) +
             f'  <link rel="canonical" href="{canon}">\n'
             f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
-            '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v40">\n' + BODIES[slug](ctx) + f"\n  </main>\n{foot}{render_modals_html()}\n"
+            '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v41">\n' + BODIES[slug](ctx) + f"\n  </main>\n{foot}{render_modals_html()}\n"
             + inline_corpus + f"  <script>{safe_app}</script>\n</body>\n</html>\n")
 
 
