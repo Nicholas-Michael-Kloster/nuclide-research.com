@@ -5,12 +5,12 @@
   "stripe_account_id": "acct_1UiPEa2MZSYvNNCq",
   "price_usd": 299,
   "checkout_worker_url": "",
-  "stripe_payment_link": "",
+  "stripe_payment_link": "https://buy.stripe.com/7sY9AM7DNgNafUfaT1gEg00",
   "stripe_links": {
-    "workbench-pro": "",
-    "workbench-team": "",
-    "workbench-enterprise": "",
-    "audit-sprint": ""
+    "workbench-pro": "https://buy.stripe.com/7sY9AM7DNgNafUfaT1gEg00",
+    "workbench-team": "https://buy.stripe.com/bJe5kw1fp8gE23pbX5gEg01",
+    "workbench-enterprise": "https://buy.stripe.com/bJedR24rBfJ69vRd19gEg02",
+    "audit-sprint": "https://buy.stripe.com/eVqcMY6zJbsQ23p1irgEg03"
   },
   "tiers": [
     {

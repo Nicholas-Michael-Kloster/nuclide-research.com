@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-14T21:17:01Z",
+  "generated_at": "2026-12-14T21:28:43Z",
   "hash_algorithm": "SHA-384",
   "file_count": 90,
-  "merkle_root_sha384": "c04f56ac14e51cfd2fe284305c147c7429173adbae18a3abb77f44d6a205e10eabe0a02ab388ba90eb8ebba156026270",
+  "merkle_root_sha384": "8b5e632a4e44965863babb932e912b105f68a7802ac28e921dcebb00a53d1631af2498a27474e96a258212965c11994c",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -45,10 +45,10 @@
     },
     {
       "path": "ablation/index.html",
-      "size_bytes": 156497,
-      "sha256": "ed4f757630c37965869212057984defd4aa4efdb74f3c53d28eb3eb854313449",
-      "sha384": "faf35e5f48047a12003427b312dad048161feb0890a5d0f4e702206d50de238b3dd46bfa58c70626dd9868300ac463c3",
-      "sri": "sha384-+vNeX0gEehIANCezEtrQSBYf6wiQpdD05wIgbVDeI4s91Gv6WMcGJt2YaDAKxGPD"
+      "size_bytes": 156657,
+      "sha256": "dff01e522d37fc9fd255d3cbdc0b7e8b42de30fabe2cb52cbb3f72cbf7aa945b",
+      "sha384": "9675007a2e65eea1ac5ddf837b58d46049737539df9c40c367d8060e801c88dca7bccf6b91ad31402f1c58361c3f2fbd",
+      "sri": "sha384-lnUAei5l7qGsXd+De1jUYElzdTnfnEDDZ9gGDoAciNynvM9rka0xQC8cWDYcPy+9"
     },
     {
       "path": "about/index.html",
@@ -507,17 +507,17 @@
     },
     {
       "path": "checkout-config.json",
-      "size_bytes": 2685,
-      "sha256": "19c621b71210f62757fb3f905a902140dd3c74eb7f69fed61725fb2fee4b43a5",
-      "sha384": "4bd4b188749135415043da8566f7487ec6bd92dd6f5ba6bc3d4989b934d68c6479e11b5f0259e69b2661f1db51d75d85",
-      "sri": "sha384-S9SxiHSRNUFQQ9qFZvdIfsa9kt1vW6a8PUmJuTTWjGR54RtfAlnmmyZh8dtR112F"
+      "size_bytes": 2915,
+      "sha256": "2a2d285e6f53b756dca3c7a4db971f9ffc51a0de18d80ac54e493c66f749b544",
+      "sha384": "4d4ba99ffcee18a20f98f6bd2bc4a9947521d0d44c82920809e46263248026e66aa21b6e892ab765e87b9fa67b57605d",
+      "sri": "sha384-TUupn/zuGKIPmPa9K8SplHUh0NRMgpIICeRiYySAJuZqohtuiSq3Zeh7n6Z7V2Bd"
     },
     {
       "path": "download/index.html",
-      "size_bytes": 156369,
-      "sha256": "726879eaad43841229b761d52bcb7b90b6049b77ae60e65c63cf4714c4ac3eba",
-      "sha384": "280e18857597b2b66a786a1c9d4db98144043555e33b55fcb277eaee1456ca95ed28910c6a567a21365b26d899ee72e8",
-      "sri": "sha384-KA4YhXWXsrZqeGocnU25gUQENVXjO1X8snfq7hRWypXtKJEMalZ6ITZbJtiZ7nLo"
+      "size_bytes": 156529,
+      "sha256": "692276a783adf2e1601cd9058e142cdff42412ec2ad9b2def949d6751e90cd50",
+      "sha384": "3573c9e54924dc6e1dc85ab16d0eaed0d433fdefdd66dfc033b1ceed127f405caf8d30e54e23527940c249739cad1eb8",
+      "sri": "sha384-NXPJ5Ukk3G4dyFqxbQ6u0NQz/e/dZt/AM7HO7RJ/QFyvjTDlTiNSeUDCSXOcrR64"
     },
     {
       "path": "evidence/index.html",
@@ -584,10 +584,10 @@
     },
     {
       "path": "pricing/index.html",
-      "size_bytes": 156453,
-      "sha256": "89af1d49f5c128ca8935ac2cf744a0ef236366e395e621325c40b6f93399c336",
-      "sha384": "7972784a956b6a5aff100a56d4a3803cff68c2851495f27201195b68d65fe0e69b9b6be7bf0685e7352401b2320f0fde",
-      "sri": "sha384-eXJ4SpVralr/EApW1KOAPP9owoUUlfJyARlbaNZf4Oabm2vnvwaF5zUkAbIyDw/e"
+      "size_bytes": 156613,
+      "sha256": "7719352be164739568208404e47ffe579600fd9bd9e7842cd40c1ac2dff0ca05",
+      "sha384": "0fb7d9c41348b37b710356b39e606d682fdef80838f5204147156623f928e63d630ed6086cdd2d981b0656a0d039dc37",
+      "sri": "sha384-D7fZxBNIs3txA1aznmBtaC/e+Ag49SBBRxVmI/ko5j1jDtYIbN0tmBsGVqDQOdw3"
     },
     {
       "path": "projects/index.html",
@@ -633,10 +633,10 @@
     },
     {
       "path": "store/index.html",
-      "size_bytes": 156449,
-      "sha256": "50bd8d7517176450b244144f357ed8a36f6196bc2fe284a0e7a853943ac859a8",
-      "sha384": "96f0ad965813e5155eeae89e2486ed72f5363e7fcd50d82db649c7cc9bb5723eda4ca591010232ca00993744fbfc916f",
-      "sri": "sha384-lvCtllgT5RVe6uieJIbtcvU2Pn/NUNgttknHzJu1cj7aTKWRAQIyygCZN0T7/JFv"
+      "size_bytes": 156609,
+      "sha256": "39e05490e3720e23def7c3efbd2691d60b066af1a900feee62ac080276d6f0e9",
+      "sha384": "5577eaa3a4db23ffaa5f651df5f0b6d4c8745944730354ef7ebc67e93d090711aa06e45d7216945d6a9740217930c649",
+      "sri": "sha384-VXfqo6TbI/+qX2Ud9fC21Mh0WURzA1Tvfrxn6T0JBxGqBuRdchaUXWqXQCF5MMZJ"
     },
     {
       "path": "tools/build_research_site.py",
