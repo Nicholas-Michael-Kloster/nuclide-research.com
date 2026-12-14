@@ -1,4 +1,4 @@
-/* Nuclide Research - v39 Hex-Rays-Inspired Calm Engineering Design System
+/* Nuclide Research - v40 Hex-Rays-Inspired Calm Engineering Design System
  * Pure light canvas (#FFFFFF), restrained neutral surfaces (#F6F7F9),
  * selective dark contrast bands (#141518), and Mineral Teal (#2E6E86) caustic accent.
  * Single grotesque sans voice + tabular monospace for data/code only.
@@ -566,6 +566,7 @@ h3 {
   font-size: 15px;
   font-weight: 600;
   color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .store-spec-head span {
@@ -573,6 +574,7 @@ h3 {
   font-size: 12px;
   color: var(--caustic-deep);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .store-spec-list {
@@ -777,6 +779,10 @@ h3 {
   border-left: 1px solid var(--hairline-dark);
 }
 
+.dark-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .dark-cell {
   padding: 28px 26px;
   border-right: 1px solid var(--hairline-dark);
@@ -897,6 +903,97 @@ h3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.pricing-ladder {
+  align-items: stretch;
+}
+
+.pricing-ladder .card {
+  padding: 28px 24px;
+}
+
+.pricing-ladder .product-top {
+  gap: 8px;
+}
+
+.pricing-ladder .tier-badge,
+.pricing-ladder .platform-pill {
+  white-space: nowrap;
+}
+
+.pricing-ladder .price-num {
+  font-size: 36px;
+}
+
+.module-meta-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--caustic-deep);
+  background: var(--caustic-tint);
+  border: 1px solid var(--caustic-border);
+  border-radius: 6px;
+  padding: 3px 9px;
+}
+
+.creator-pack-strip {
+  margin-top: 22px;
+  padding: 24px 26px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.creator-pack-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.creator-pack-head h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.creator-pack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.creator-pack-item {
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.creator-pack-item h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.creator-pack-item p {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.creator-pack-item .btn-inline-sm {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 .grid-4 {
@@ -2478,7 +2575,11 @@ h3 {
   .triptych-col:last-child {
     border-bottom: none;
   }
-  .brand-colorway-grid {
+  .brand-colorway-grid,
+  .creator-pack-grid {
+    grid-template-columns: 1fr;
+  }
+  .pricing-ladder {
     grid-template-columns: 1fr;
   }
   .checkout-panel .quote-summary {
@@ -2520,6 +2621,7 @@ h3 {
     padding: 36px 22px;
   }
   .dark-grid,
+  .dark-grid-2,
   .grid-2,
   .grid-3,
   .grid-4,

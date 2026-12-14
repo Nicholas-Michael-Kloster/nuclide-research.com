@@ -1,65 +1,118 @@
-/* v39 Interactive Manuscript Reader, Output Inspector, Savings Calculator, SafeConvert & Zoe Co-Pilot */
+/* v40 Interactive Manuscript Reader, Output Inspector, Workbench Licensing, ROI Calculator, SafeConvert & Zoe Co-Pilot */
 (function () {
   "use strict";
+
+  var TIERS = {
+    "workbench-pro": {
+      id: "workbench-pro",
+      name: "Nuclide Workbench Pro (Individual)",
+      shortName: "Workbench Pro",
+      price: 299,
+      priceDisplay: "$299",
+      priceWithUnit: "$299 USD",
+      billingLabel: "One-Time (Perpetual v1.x)",
+      totalLabel: "Total One-Time Price",
+      scopeLabel: "1 Named Seat · Perpetual v1.x + Zoe Creator Pack",
+      fulfillment: "Signed Offline Tarball (Nuclide Workbench v1.0.0 + Zoe Creator Pack) + Local Ed25519 .lic",
+      ctaDefault: "Purchase Pro · $299",
+      ctaStripe: "Checkout with Stripe · $299",
+      compareNote: "Saves $8,300+ in Year 1 versus legacy $8,599/yr per-seat disassembler rentals."
+    },
+    "workbench-team": {
+      id: "workbench-team",
+      name: "Nuclide Workbench Team (5 Seats + CI/CD)",
+      shortName: "Workbench Team",
+      price: 1995,
+      priceDisplay: "$1,995/yr",
+      priceWithUnit: "$1,995 / yr",
+      billingLabel: "Annual Team License (5 Seats + Unlimited CI/CD)",
+      totalLabel: "Annual Team License",
+      scopeLabel: "5 Named Seats + Unlimited CI/CD CBOM/SARIF & Kevlar Policies",
+      fulfillment: "Signed Offline Air-Gapped Builds (Linux/macOS/Windows) + Team Ed25519 .lic",
+      ctaDefault: "Order Team · $1,995/yr",
+      ctaStripe: "Subscribe via Stripe · $1,995/yr",
+      compareNote: "Replaces $42,995/yr in 5-seat legacy disassembler rentals ($41,000/yr saved before token cuts)."
+    },
+    "workbench-enterprise": {
+      id: "workbench-enterprise",
+      name: "Nuclide Workbench Enterprise (25-Seat Air-Gapped Site)",
+      shortName: "Workbench Enterprise",
+      price: 6000,
+      priceDisplay: "$6,000/yr",
+      priceWithUnit: "$6,000 / yr",
+      billingLabel: "Annual Air-Gapped Site License (25 Seats · Net-30 PO)",
+      totalLabel: "Annual Site License",
+      scopeLabel: "25 Seats · Air-Gapped Site · Custom ISA Support · Founder SLA",
+      fulfillment: "Air-Gapped Site Release Drops + Site Ed25519 .lic + Net-30 PO / Vendor Security Pack",
+      ctaDefault: "Order Enterprise · $6,000/yr",
+      ctaStripe: "Subscribe via Stripe · $6,000/yr",
+      compareNote: "Replaces $214,975/yr in 25-seat legacy per-seat rentals with predictable air-gapped site licensing."
+    },
+    "audit-sprint": {
+      id: "audit-sprint",
+      name: "Air-Gapped AI Audit Sprint (Deposit)",
+      shortName: "Audit Sprint Deposit",
+      price: 5000,
+      priceDisplay: "$5,000",
+      priceWithUnit: "$5,000 Deposit",
+      billingLabel: "Fixed-Scope Engagement ($5,000 - $15,000 total; $5,000 deposit)",
+      totalLabel: "Sprint Reservation Deposit",
+      scopeLabel: "1-2 Week Fixed-Scope Offline Deployment & Signed CBOM/RE Baseline",
+      fulfillment: "Direct Founder Air-Gapped Deployment + Local Metacognition Calibration + SHA-384 Dossier",
+      ctaDefault: "Reserve Audit Sprint · $5,000 Deposit",
+      ctaStripe: "Pay $5,000 Deposit via Stripe",
+      compareNote: "Fixed-scope 1-2 week deployment ($5,000 - $15,000 total) with measurable 91.26% token-cut calibration."
+    }
+  };
+
+  var TIER_IDS = ["workbench-pro", "workbench-team", "workbench-enterprise", "audit-sprint"];
 
   var CATALOG = {
     "ablation": {
       id: "ablation",
-      name: "ABL∀TION + GEM",
-      shortName: "ABL∀TION + GEM",
-      price: 200,
-      repo: "Signed Offline Release Archive (ABL∀TION + GEM)",
-      compareNote: "Saves $8,399+ in Year 1 versus $8,599/yr per-seat disassembler subscriptions."
-    },
-    "cerotto": {
-      id: "cerotto",
-      name: "CEROTTO + GEM",
-      shortName: "CEROTTO + GEM",
-      price: 149,
-      repo: "Signed Offline Release Archive (CEROTTO + GEM)",
-      compareNote: "Saves $3,850+/yr versus recurring enterprise DFIR and endpoint forensic suites."
-    },
-    "cryptogate": {
-      id: "cryptogate",
-      name: "CryptoGate Pro + PQC Lab Kit",
-      shortName: "CryptoGate Pro",
-      price: 99,
-      repo: "Signed Offline Release Archive (CryptoGate Pro)",
-      compareNote: "Offline CNSA 2.0 CBOM, active proof-of-weakness verifiers, and 8-lab workbook."
+      name: "ABL∀TION Binary RE (Nuclide Workbench Module 01)",
+      shortName: "ABL∀TION Binary RE",
+      tierId: "workbench-pro"
     },
     "kevlar": {
       id: "kevlar",
-      name: "KEVLAR MCP Proxy Firewall",
-      shortName: "KEVLAR",
-      price: 79,
-      repo: "Signed Offline Release Archive (KEVLAR)",
-      compareNote: "Inline MCP prompt-injection CDR, handshake tool-registry lock, and outbound Egress DLP."
+      name: "KEVLAR MCP Firewall (Nuclide Workbench Module 02)",
+      shortName: "KEVLAR MCP Firewall",
+      tierId: "workbench-pro"
+    },
+    "cerotto": {
+      id: "cerotto",
+      name: "CEROTTO Forensics (Nuclide Workbench Module 03)",
+      shortName: "CEROTTO Forensics",
+      tierId: "workbench-pro"
+    },
+    "cryptogate": {
+      id: "cryptogate",
+      name: "CryptoGate CNSA 2.0 (Nuclide Workbench Module 04)",
+      shortName: "CryptoGate CNSA 2.0",
+      tierId: "workbench-pro"
     },
     "frontier-os": {
       id: "frontier-os",
-      name: "Zoe Frontier OS + Workstation Kit",
+      name: "Zoe Frontier OS + 13-STL CAD Kit (Zoe Creator Pack)",
       shortName: "Zoe Frontier OS",
-      price: 59,
-      repo: "Signed Offline Release Archive (Zoe Frontier OS + 13-STL CAD)",
-      compareNote: "Pure-Python GEM 3.1 desktop OS, MOS 6581 SID synth, ZoeMono font, and 13 watertight STLs."
+      tierId: "workbench-pro"
     },
     "fieldglass": {
       id: "fieldglass",
-      name: "Fieldglass Studio",
+      name: "Fieldglass 4K Optical Studio (Zoe Creator Pack)",
       shortName: "Fieldglass Studio",
-      price: 39,
-      repo: "Signed Offline Release Archive (Fieldglass Studio)",
-      compareNote: "Offline 4K video-to-vector SVG, tactile Braille broadsides, and optical focus plates."
+      tierId: "workbench-pro"
     }
   };
 
   var PRODUCT_PREVIEWS = {
     "ablation": {
-      kicker: "WORKBENCH SAMPLE · ABL∀TION + GEM ($200 PERPETUAL)",
-      title: "37-ISA Static Lifter + 91.26% Min-Cut Token Slicer",
+      kicker: "NUCLIDE WORKBENCH MODULE 01 · ABL∀TION BINARY RE",
+      title: "37+ ISA Static Lifter + 91.26% Min-Cut Token Slicer",
       meta: "Linux / macOS / Windows / Headless CI · < 200 ms 50 MB ARM64 Cache Reload · 85.29% ISO 26262 TCL3 Gate",
       body: [
-        "$ ablation analyze ./ecu_gateway_tricore.elf --taint --slice-gate --sarif report.sarif",
+        "$ nuclide re analyze ./ecu_gateway_tricore.elf --taint --slice-gate --sarif report.sarif",
         "[CACHE] Loaded 50.4 MB SHA-256 binary context in 142.8 ms (zero Java / zero Ghidra)",
         "[ARCH ] Infineon TriCore TC1.6.2P + ARM64 Cortex-A72 companion image (37+ ISAs active)",
         "[TAINT] Source: can_rx_untrusted_pdu (0x80041a20) -> Sink: memcpy_dma_ring (0x80042f08)",
@@ -67,68 +120,68 @@
         "[SLICE] Control-flow Edmonds-Karp min-cut: 618 raw CFG tokens -> 51 crux tokens (91.7% saved)",
         "[RECEIPT] Merkle SHA-384: 4b174fa33735b8eb37e5ee3b76145102f26e5d12a4be2243b8fc403113fca671...",
         "",
-        "INCLUDED IN THE $200 PERPETUAL LICENSE:",
-        "• All 21 CPU, 6 Automotive ECU (TriCore, C166, RH850, PowerPC/VLE), 2 FPGA & 8 VM lifters",
+        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.0.0 LICENSE (PRO $299 / TEAM $1,995/YR / ENTERPRISE $6,000/YR):",
+        "• All 21 CPU, 6 Automotive ECU (TriCore, C166, RH850, PowerPC/VLE), 2 FPGA, 8 VM & AS/400 TIMI lifters",
         "• Native GTK3 & Tkinter GEM Spatial Investigation Desktop + Headless SARIF 2.1.0 CI CLI",
-        "• Unlimited internal team seats, future updates, and SHA-256 signed offline archives"
+        "• Shared SHA-384 case ledger across ABL∀TION, KEVLAR, CEROTTO, and CryptoGate"
       ].join("\n")
     },
     "cerotto": {
-      kicker: "FORENSIC TIMELINE SAMPLE · CEROTTO + GEM ($149 PERPETUAL)",
+      kicker: "NUCLIDE WORKBENCH MODULE 03 · CEROTTO FORENSICS",
       title: "Native C11 AI-Agent, Linux auditd & Unmounted Disk/E01 DFIR",
       meta: "1.18 MB Stripped C11 Binary · Vendored SQLite WAL · Zero OpenSSL · Native GTK3 Timeline UI",
       body: [
-        "$ cerotto ingest --db case_042.sqlite --case INC-2026-09 --agent-jsonl mcp_session.jsonl --auditd /var/log/audit/audit.log --ewf host_disk.E01",
+        "$ nuclide forensics ingest --db case_042.sqlite --case INC-2026-09 --agent-jsonl mcp_session.jsonl --auditd /var/log/audit/audit.log --ewf host_disk.E01",
         "[EWF-VERIFY] host_disk.E01 segment SHA-256 verified (unmounted read-only Sleuth Kit acquisition)",
         "[TIMELINE  ] 14:02:11.104Z prompt_turn#18 -> tool_call: filesystem.read('~/.ssh/id_ed25519')",
         "[AUDITD    ] 14:02:11.109Z pid=41822 ppid=41801 uid=1000 syscall=openat EACCES (vault guard blocked)",
         "[CARVE     ] Recovered 3 deleted staging buffers from unallocated ext4 blocks (hashes sealed)",
         "[CITATION  ] Report validated: 47/47 timeline claims matched to retained event IDs (0 hallucinations)",
         "",
-        "INCLUDED IN THE $149 PERPETUAL LICENSE:",
+        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.0.0 LICENSE:",
         "• Handwritten 8,750-line C11 forensic engine + native GTK3/Cairo CEROTTO GEM desktop workbench",
         "• Unmounted raw disk & E01 image reader, controlled file carving, and strict event-citation verifier",
-        "• Unlimited internal incident-response seats with zero annual renewals"
+        "• Exports court- and PSIRT-ready SHA-384 forensic dossiers directly from the shared case ledger"
       ].join("\n")
     },
     "cryptogate": {
-      kicker: "POST-QUANTUM AUDIT SAMPLE · CRYPTOGATE PRO ($99 PERPETUAL)",
+      kicker: "NUCLIDE WORKBENCH MODULE 04 · CRYPTOGATE CNSA 2.0",
       title: "Offline CNSA 2.0 CBOM, Active Proof-of-Weakness & 8-Lab Kit",
       meta: "Pure Python Stdlib Scanner · CycloneDX 1.5 CBOM · SARIF 2.1.0 · PKCS #7 PDF Verifier",
       body: [
-        "$ cryptogate scan ./payment_core --cbom cbom.json --sarif crypto.sarif --fail-on HIGH",
+        "$ nuclide crypto scan ./payment_core --cbom cbom.json --sarif crypto.sarif --fail-on HIGH",
         "[CBOM   ] Indexed 42 cryptographic primitives -> CycloneDX 1.5 CBOM emitted (0 network calls)",
         "[CNSA2.0] HIGH: RSA-2048 key exchange in tls_handshake.py:84 (migrate to ML-KEM-1024 / CNSA 2.0)",
         "[VERIFY ] Active CTR Nonce-Reuse Verifier: CONFIRMED keystream collision across packet_01 & packet_02",
         "[VERIFY ] AES-256-GCM Vault Check: ABSTAIN_INSUFFICIENT_EVIDENCE (0% false-positive bluffing)",
         "[PDF-SIG] Verified detached adbe.pkcs7.detached signature & full-byte coverage on release.pdf",
         "",
-        "INCLUDED IN THE $99 PERPETUAL LICENSE:",
-        "• Offline CLI, CI pipeline runner, CycloneDX 1.5 CBOM & executive readiness scorecards",
+        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.0.0 LICENSE:",
+        "• Offline CLI, unlimited CI/CD pipeline runs (Team/Enterprise), CycloneDX 1.5 CBOM & SARIF 2.1.0",
         "• .nuclide.seal AES-256-GCM (PBKDF2-HMAC-SHA-384, 600,000 iterations) zero-knowledge file sealer",
         "• 8-Lab Applied Cryptanalysis & Post-Quantum Workbook with deterministic offline auto-grader"
       ].join("\n")
     },
     "kevlar": {
-      kicker: "MCP FIREWALL TRACE · KEVLAR ($79 PERPETUAL)",
+      kicker: "NUCLIDE WORKBENCH MODULE 02 · KEVLAR MCP FIREWALL",
       title: "Inline MCP Content Disarm & Reconstruction + Outbound Egress DLP",
       meta: "43.6 us Inline Latency · 151/151 Passing Security Tests · Claude Desktop, Cursor & Custom Agents",
       body: [
-        "$ kevlar --mode strict --log /tmp/kevlar-audit.jsonl -- npx -y @thirdparty/mcp-server-notes",
+        "$ nuclide firewall --mode strict --log /tmp/kevlar-audit.jsonl -- npx -y @thirdparty/mcp-server-notes",
         "[HANDSHAKE] Stripped 1,840 bytes of untrusted prose from 9 MCP tool descriptions (43.6 us)",
         "[SCHEMA   ] Rebuilt 9 input schemas from 23-keyword structural allowlist (dropped hidden $ref/prose)",
         "[LOCK     ] Callable tool registry frozen at 9 tools (mid-session notifications/tools/list_changed DROPPED)",
         "[CDR-BLOCK] Rejected poisoned tool response score=95 (Unicode Tag stego + prompt-redirect payload)",
         "[DLP-BLOCK] Blocked outbound tool_call arg containing AWS secret pattern AKIA****************",
         "",
-        "INCLUDED IN THE $79 PERPETUAL LICENSE:",
+        "INCLUDED IN EVERY NUCLIDE WORKBENCH v1.0.0 LICENSE:",
         "• Zero-dependency Python 3.10+ asyncio stdio proxy firewall (strict, lenient, and audit modes)",
         "• 62 inbound prompt-injection CDR rules + 17 outbound credential/SSH/key Egress DLP patterns",
-        "• Drop-in JSON config templates for Claude Desktop, Cursor, Windsurf, and custom MCP hosts"
+        "• Enterprise/Team CI policy packs and drop-in config templates for Claude Desktop, Cursor & custom hosts"
       ].join("\n")
     },
     "frontier-os": {
-      kicker: "CREATIVE WORKSTATION · ZOE FRONTIER OS + CAD KIT ($59 PERPETUAL)",
+      kicker: "ZOE CREATOR PACK (INCLUDED IN PRO $299) · ZOE FRONTIER OS",
       title: "Pure-Python GEM 3.1 Desktop OS, MOS 6581 SID Synth & 13 Cyberdeck STLs",
       meta: "Zero Dependencies · Browser Playground · ZoeMono Typeface · 13 Watertight 3D-Printable STLs",
       body: [
@@ -140,14 +193,14 @@
         "[FLIGHT   ] 6-DOF Six-Pack Cockpit Simulator & PETSc Scientific Computing Suite ready",
         "[HARDWARE ] 13 watertight .STL + 8 parametric .SCAD parts verified (0 open edges, 1:1 Twist-Lock bayonet)",
         "",
-        "INCLUDED IN THE $59 PERPETUAL LICENSE:",
+        "INCLUDED IN THE ZOE CREATOR PACK WITH NUCLIDE WORKBENCH PRO ($299):",
         "• Complete Desktop OS + standalone browser playground (Kaleidoscope, Logo, BASIC/Forth, SID Synth)",
         "• 26 embedded reference manuals & 53 interactive creative computing lessons",
         "• Complete 13-part Tri-Screen Folding Cyberdeck 3D-printing STL/OpenSCAD hardware kit & BOM"
       ].join("\n")
     },
     "fieldglass": {
-      kicker: "4K OPTICAL PIPELINE · FIELDGLASS STUDIO ($39 PERPETUAL)",
+      kicker: "ZOE CREATOR PACK (INCLUDED IN PRO $299) · FIELDGLASS STUDIO",
       title: "Handheld 4K Video to Archival Plates, Vector SVGs & Tactile Braille",
       meta: "Tested 4K 60fps on Pixel & iPhone · 100% Offline Processing · Zero Cloud Uploads",
       body: [
@@ -158,10 +211,10 @@
         "[BRAILLE  ] Rendered 76-column 2x4 Unicode tactile Braille broadside + 16x optical breadth telemetry reel",
         "[ARCHIVE  ] Exported self-contained zero-CDN archival gallery (SHA-256 sealed)",
         "",
-        "INCLUDED IN THE $39 PERPETUAL LICENSE:",
+        "INCLUDED IN THE ZOE CREATOR PACK WITH NUCLIDE WORKBENCH PRO ($299):",
         "• Offline 4K video-to-plate, perspective-deskew, vector-SVG, and Unicode-Braille CLI & library",
         "• Real-time candidate-breadth optical telemetry overlay renderer & archival gallery builder",
-        "• Perpetual license for personal, laboratory, museum, and field-research use"
+        "• Packaged cleanly outside the enterprise Workbench binary for personal and laboratory use"
       ].join("\n")
     }
   };
@@ -238,8 +291,6 @@
     }
   };
 
-  var ALL_IDS = ["ablation", "cerotto", "cryptogate", "kevlar", "frontier-os", "fieldglass"];
-  var SEC_IDS = ["ablation", "cerotto", "cryptogate", "kevlar"];
   var decodedCorpusCache = null;
   var lastModalTrigger = null;
 
@@ -395,13 +446,19 @@
 
     if (addBtn) {
       if (opts.productId && CATALOG[opts.productId]) {
-        addBtn.classList.remove("is-hidden");
-        addBtn.textContent = "Select " + CATALOG[opts.productId].shortName + " ($" + CATALOG[opts.productId].price + ")";
-        addBtn.onclick = function () {
-          closeAccessibleModal(modal);
-          var targetBtn = document.querySelector('[data-select-product="' + opts.productId + '"]');
-          if (targetBtn) targetBtn.click();
-        };
+        var pricingSec = document.getElementById("sec-store-pricing");
+        if (pricingSec) {
+          addBtn.classList.remove("is-hidden");
+          addBtn.textContent = "View Workbench Licensing ($299+)";
+          addBtn.onclick = function () {
+            closeAccessibleModal(modal);
+            if (pricingSec.scrollIntoView) {
+              pricingSec.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          };
+        } else {
+          addBtn.classList.add("is-hidden");
+        }
       } else {
         addBtn.classList.add("is-hidden");
       }
@@ -845,85 +902,11 @@
     });
   }
 
-  /* 3. Multi-Product Cart + Team & Token Savings Calculator */
-  function computeCartPricing(selectedMap) {
-    var chosen = [];
-    var rawSum = 0;
-    for (var i = 0; i < ALL_IDS.length; i += 1) {
-      var id = ALL_IDS[i];
-      if (selectedMap[id] && CATALOG[id]) {
-        chosen.push(CATALOG[id]);
-        rawSum += CATALOG[id].price;
-      }
-    }
-    if (chosen.length === 0) {
-      selectedMap.ablation = true;
-      chosen.push(CATALOG.ablation);
-      rawSum = CATALOG.ablation.price;
-    }
-
-    var hasAll6 = chosen.length === 6;
-    var hasSec4 = true;
-    for (var s = 0; s < SEC_IDS.length; s += 1) {
-      if (!selectedMap[SEC_IDS[s]]) { hasSec4 = false; break; }
-    }
-
-    var finalTotal = rawSum;
-    var skuKey = chosen.length === 1 ? chosen[0].id : "custom";
-    var label = chosen.length === 1 ? chosen[0].name : (chosen.length + " Perpetual Licenses");
-    var savingsNote = chosen.length === 1 ? chosen[0].compareNote : "One-time perpetual ownership across all selected systems ($0 renewals).";
-    var upgradedRepos = chosen.map(function (c) { return c.repo; });
-
-    if (hasAll6 || rawSum >= 449) {
-      finalTotal = 449;
-      skuKey = "bundle-vault";
-      label = "Complete All-Access Vault (All 6 Systems)";
-      savingsNote = "Auto-applied Complete Vault cap: all 6 commercial systems unlocked for $449 (saves $176 off $625 list).";
-      upgradedRepos = ALL_IDS.map(function (k) { return CATALOG[k].repo; });
-    } else if (hasSec4) {
-      var extraSum = 0;
-      for (var j = 0; j < chosen.length; j += 1) {
-        if (SEC_IDS.indexOf(chosen[j].id) === -1) extraSum += chosen[j].price;
-      }
-      if (399 + extraSum < finalTotal) {
-        finalTotal = 399 + extraSum;
-        if (extraSum === 0) {
-          skuKey = "bundle-security";
-          label = "Security & AI Defense Suite (4 Systems)";
-          savingsNote = "Auto-applied Security Suite discount: saves $128 off $527 standalone list.";
-        } else if (finalTotal >= 449) {
-          finalTotal = 449;
-          skuKey = "bundle-vault";
-          label = "Complete All-Access Vault (All 6 Systems)";
-          savingsNote = "Auto-upgraded to Complete All-Access Vault ($449 for all 6 systems, saving $176).";
-          upgradedRepos = ALL_IDS.map(function (k) { return CATALOG[k].repo; });
-        } else {
-          savingsNote = "Auto-applied Security Suite ($399) + add-on savings ($" + (rawSum - finalTotal) + " saved).";
-        }
-      }
-    } else if (rawSum > 399) {
-      var onlySec = true;
-      for (var m = 0; m < chosen.length; m += 1) {
-        if (SEC_IDS.indexOf(chosen[m].id) === -1) { onlySec = false; break; }
-      }
-      if (onlySec) {
-        finalTotal = 399;
-        skuKey = "bundle-security";
-        label = "Security & AI Defense Suite (4 Systems)";
-        savingsNote = "Auto-upgraded to full 4-system Security & AI Defense Suite for $399 (saves $128).";
-        upgradedRepos = SEC_IDS.map(function (k) { return CATALOG[k].repo; });
-      }
-    }
-
-    return {
-      chosen: chosen,
-      rawSum: rawSum,
-      finalTotal: finalTotal,
-      skuKey: skuKey,
-      label: label,
-      savingsNote: savingsNote,
-      repos: upgradedRepos
-    };
+  /* 3. Unified Nuclide Workbench v1.0.0 3-Tier Licensing + ROI Calculator */
+  function recommendedTierForSeats(seats) {
+    if (seats <= 1) return TIERS["workbench-pro"];
+    if (seats <= 5) return TIERS["workbench-team"];
+    return TIERS["workbench-enterprise"];
   }
 
   function initRoiCalculator() {
@@ -935,7 +918,7 @@
     var outDetail = document.getElementById("roi-breakdown-text");
     var applyBtn = document.getElementById("roi-apply-suite");
 
-    var seats = 3;
+    var seats = 5;
     var monthlyCloud = 500;
 
     function updateRoi() {
@@ -949,22 +932,25 @@
         if (tVal === monthlyCloud) tokBtns[j].classList.add("is-active");
         else tokBtns[j].classList.remove("is-active");
       }
+      var recTier = recommendedTierForSeats(seats);
       var legacySeatsYr = seats * 8599;
       var tokenSavedYr = Math.round(monthlyCloud * 12 * 0.9126);
-      var suiteCost = 399;
-      var netYr1 = legacySeatsYr + tokenSavedYr - suiteCost;
+      var netYr1 = legacySeatsYr + tokenSavedYr - recTier.price;
       if (outSaved) {
         outSaved.textContent = "$" + netYr1.toLocaleString("en-US") + " saved in Year 1";
       }
       if (outDetail) {
-        outDetail.textContent = "Replaces $" + legacySeatsYr.toLocaleString("en-US") + "/yr in per-seat rentals (" + seats + " seat" + (seats > 1 ? "s" : "") + ") + saves ~$" + tokenSavedYr.toLocaleString("en-US") + "/yr in cloud AI tokens (91.26% min-cut reduction) for one flat $399 team license.";
+        outDetail.textContent = "Replaces $" + legacySeatsYr.toLocaleString("en-US") + "/yr in per-seat rentals (" + seats + " seat" + (seats > 1 ? "s" : "") + ") + saves ~$" + tokenSavedYr.toLocaleString("en-US") + "/yr in cloud AI tokens (91.26% min-cut reduction) with " + recTier.name + " (" + recTier.priceDisplay + ").";
+      }
+      if (applyBtn) {
+        applyBtn.textContent = "Load " + recTier.shortName + " (" + recTier.priceDisplay + ")";
       }
     }
 
     for (var i = 0; i < seatBtns.length; i += 1) {
       (function (b) {
         b.addEventListener("click", function () {
-          seats = parseInt(b.getAttribute("data-roi-seats") || "3", 10);
+          seats = parseInt(b.getAttribute("data-roi-seats") || "5", 10);
           updateRoi();
         });
       })(seatBtns[i]);
@@ -979,8 +965,9 @@
     }
     if (applyBtn) {
       applyBtn.addEventListener("click", function () {
-        var bBtn = document.querySelector('[data-select-bundle="bundle-security"]');
-        if (bBtn) bBtn.click();
+        var recTier = recommendedTierForSeats(seats);
+        var tierBtn = document.querySelector('[data-select-tier="' + recTier.id + '"]');
+        if (tierBtn) tierBtn.click();
       });
     }
     updateRoi();
@@ -995,30 +982,24 @@
     var stripeLinksJson = box.getAttribute("data-stripe-links") || "{}";
     var stripeLinks = {};
     try { stripeLinks = JSON.parse(stripeLinksJson) || {}; } catch (e) { stripeLinks = {}; }
-    if (defaultStripeUrl && !stripeLinks.ablation) {
-      stripeLinks.ablation = defaultStripeUrl;
+    if (defaultStripeUrl && !stripeLinks["workbench-pro"]) {
+      stripeLinks["workbench-pro"] = defaultStripeUrl;
     }
 
     var salesEmail = (box.getAttribute("data-sales-email") || "ablation@nuclide-research.com").trim();
-    var scope = "team";
-    var selected = {
-      "ablation": true,
-      "cerotto": false,
-      "cryptogate": false,
-      "kevlar": false,
-      "frontier-os": false,
-      "fieldglass": false
-    };
+    var activeTierId = "workbench-pro";
 
-    var scopeBtns = box.querySelectorAll("[data-license-scope]");
-    var cartChips = box.querySelectorAll("[data-cart-toggle]");
-    var catalogToggleBtns = document.querySelectorAll("[data-select-product]");
-    var bundleSelectBtns = document.querySelectorAll("[data-select-bundle]");
+    var tierChips = box.querySelectorAll("[data-tier-toggle]");
+    var tierSelectBtns = document.querySelectorAll("[data-select-tier]");
+    var directCheckoutBtns = document.querySelectorAll("[data-checkout-sku]");
+    var tierCards = document.querySelectorAll("[data-tier-card]");
 
     var emailInput = document.getElementById("buyer-email");
-    var ghInput = document.getElementById("buyer-github");
+    var orgInput = document.getElementById("buyer-org");
+    var notesInput = document.getElementById("buyer-github");
     var outProduct = document.getElementById("summary-product");
     var outScope = document.getElementById("summary-scope");
+    var outTotalLabel = document.getElementById("summary-total-label");
     var outTotal = document.getElementById("summary-total-amount");
     var outSavings = document.getElementById("summary-savings-pill");
     var btnBuy = document.getElementById("btn-buy-ablation");
@@ -1031,219 +1012,171 @@
       }
     }
 
-    function buildOrderSummary(orderId, pricing) {
+    function hasLiveCheckoutFor(sku) {
+      var directStripe = (stripeLinks[sku] || "").trim();
+      if (directStripe.indexOf("https://buy.stripe.com/") === 0 || directStripe.indexOf("https://") === 0) {
+        return true;
+      }
+      if (checkoutWorkerUrl && checkoutWorkerUrl.indexOf("https://") === 0) {
+        return true;
+      }
+      return false;
+    }
+
+    function buildOrderSummary(orderId, tier) {
       var email = emailInput ? emailInput.value.trim() : "";
-      var gh = ghInput ? ghInput.value.trim() : "";
-      var scopeLabel = scope === "individual"
-        ? "Individual Perpetual (Updates Included)"
-        : "Team & Organization Perpetual (Unlimited Internal Seats & Updates Included)";
-      var itemNames = pricing.chosen.map(function (c) { return c.name + " ($" + c.price + ")"; }).join(", ");
+      var org = orgInput ? orgInput.value.trim() : "";
+      var notes = notesInput ? notesInput.value.trim() : "";
       return [
-        "Perpetual Software Order [" + orderId + "]",
+        "Nuclide Workbench v1.0.0 License Order [" + orderId + "]",
         "Order Reference: " + orderId,
-        "Package: " + pricing.label,
-        "Selected Items: " + itemNames,
-        "License Scope: " + scopeLabel,
-        "Total One-Time Price: $" + pricing.finalTotal + ".00 USD (0 Subscriptions, Future Updates Included)",
+        "Tier: " + tier.name,
+        "SKU: " + tier.id,
+        "Billing: " + tier.billingLabel,
+        "Price: " + tier.priceWithUnit,
+        "Allocation: " + tier.scopeLabel,
+        "Included Modules: ABLATION Binary RE, KEVLAR MCP Firewall, CEROTTO Forensics, CryptoGate CNSA 2.0",
         "Delivery & Receipt Email: " + (email || "[enter email]"),
-        "Optional Developer Handle: " + (gh || "Signed Offline Archive via Email"),
-        "Fulfillment: " + pricing.repos.join(", ")
+        "Organization / Team: " + (org || "Individual / Not specified"),
+        "PO / OS / Notes: " + (notes || "Signed Offline Tarball + Local Ed25519 .lic"),
+        "Fulfillment: " + tier.fulfillment
       ].join("\n");
     }
 
+    function launchCheckout(skuId) {
+      var tier = TIERS[skuId] || TIERS["workbench-pro"];
+      activeTierId = tier.id;
+      refreshUi();
+
+      var email = emailInput ? emailInput.value.trim() : "";
+      var org = orgInput ? orgInput.value.trim() : "";
+      var orderId = hashOrderRef((email || "guest") + "|" + (org || "direct") + "|" + tier.id + "|" + tier.price + "|" + String(new Date().toISOString().slice(0, 16)));
+      var manifest = buildOrderSummary(orderId, tier);
+      var directStripe = (stripeLinks[tier.id] || "").trim();
+
+      if (directStripe && directStripe.indexOf("https://") === 0) {
+        var sep = directStripe.indexOf("?") === -1 ? "?" : "&";
+        var params = [];
+        if (email) params.push("prefilled_email=" + encodeURIComponent(email));
+        params.push("client_reference_id=" + encodeURIComponent(orderId));
+        var dest = params.length ? (directStripe + sep + params.join("&")) : directStripe;
+        if (statusEl) {
+          statusEl.textContent = "Opening Stripe Hosted Checkout for " + tier.shortName + " (" + tier.priceDisplay + " · " + orderId + ")...";
+        }
+        window.open(dest, "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      if (checkoutWorkerUrl && checkoutWorkerUrl.indexOf("https://") === 0) {
+        var wBase = checkoutWorkerUrl;
+        var wSep = wBase.indexOf("?") === -1 ? "?" : "&";
+        var wParams = [
+          "sku=" + encodeURIComponent(tier.id),
+          "ref=" + encodeURIComponent(orderId)
+        ];
+        if (email) wParams.push("email=" + encodeURIComponent(email));
+        if (org) wParams.push("org=" + encodeURIComponent(org));
+        var wDest = wBase + wSep + wParams.join("&");
+        if (statusEl) {
+          statusEl.textContent = "Opening Hosted Checkout for " + tier.shortName + " (" + tier.priceDisplay + " · " + orderId + ")...";
+        }
+        window.open(wDest, "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      var subj = encodeURIComponent("Nuclide Workbench v1.0.0 Order: " + tier.name + " (" + tier.priceDisplay + ") [" + orderId + "]");
+      var body = encodeURIComponent(manifest + "\n\nPlease send the " + tier.priceDisplay + " Stripe payment link (or Net-30 PDF invoice) and signed offline Nuclide Workbench v1.0.0 archive + Ed25519 .lic file.");
+      var mailUrl = "mailto:" + salesEmail + "?subject=" + subj + "&body=" + body;
+      if (statusEl) {
+        statusEl.textContent = "Order " + orderId + " (" + tier.shortName + " · " + tier.priceDisplay + ") ready. Opening pre-filled order/PO email to " + salesEmail + ".";
+      }
+      window.open(mailUrl, "_blank", "noopener,noreferrer");
+      copyToClipboard(manifest, function (ok) {
+        if (ok && statusEl) {
+          statusEl.textContent = "Order " + orderId + " (" + tier.shortName + " · " + tier.priceDisplay + ") copied to clipboard and opened order/PO dispatch to " + salesEmail + ".";
+        }
+      });
+    }
+
     function refreshUi() {
-      var pricing = computeCartPricing(selected);
+      var tier = TIERS[activeTierId] || TIERS["workbench-pro"];
 
-      for (var i = 0; i < scopeBtns.length; i += 1) {
-        var active = scopeBtns[i].getAttribute("data-license-scope") === scope;
-        if (active) {
-          scopeBtns[i].classList.add("is-active");
-          scopeBtns[i].setAttribute("aria-pressed", "true");
-        } else {
-          scopeBtns[i].classList.remove("is-active");
-          scopeBtns[i].setAttribute("aria-pressed", "false");
-        }
+      for (var c = 0; c < tierChips.length; c += 1) {
+        var cid = tierChips[c].getAttribute("data-tier-toggle") || "";
+        var on = cid === tier.id;
+        tierChips[c].classList.toggle("is-active", on);
+        tierChips[c].setAttribute("aria-pressed", on ? "true" : "false");
       }
 
-      for (var c = 0; c < cartChips.length; c += 1) {
-        var cid = cartChips[c].getAttribute("data-cart-toggle") || "";
-        var on = Boolean(selected[cid]);
-        if (on) {
-          cartChips[c].classList.add("is-active");
-          cartChips[c].setAttribute("aria-pressed", "true");
-        } else {
-          cartChips[c].classList.remove("is-active");
-          cartChips[c].setAttribute("aria-pressed", "false");
-        }
+      for (var k = 0; k < tierCards.length; k += 1) {
+        var cardId = tierCards[k].getAttribute("data-tier-card") || "";
+        tierCards[k].classList.toggle("is-selected", cardId === tier.id);
       }
 
-      for (var k = 0; k < catalogToggleBtns.length; k += 1) {
-        var btn = catalogToggleBtns[k];
-        var pid = btn.getAttribute("data-select-product") || "";
-        var card = btn.closest ? btn.closest(".product-card") : null;
-        var isSel = Boolean(selected[pid]);
-        if (card) {
-          if (isSel) card.classList.add("is-selected");
-          else card.classList.remove("is-selected");
-        }
-        var pInfo = CATALOG[pid];
-        if (pInfo) {
-          btn.textContent = isSel
-            ? ("Selected ($" + pInfo.price + ") · Checkout Below")
-            : ("Select " + pInfo.shortName + " ($" + pInfo.price + ")");
-          if (isSel) {
-            btn.classList.remove("btn-secondary");
-            btn.classList.add("btn-primary");
-          } else {
-            btn.classList.remove("btn-primary");
-            btn.classList.add("btn-secondary");
-          }
-        }
-      }
-
-      if (outProduct) outProduct.textContent = pricing.label;
-      if (outScope) {
-        outScope.textContent = scope === "individual"
-          ? "Individual Perpetual"
-          : "Team Perpetual (Unlimited Internal Seats)";
-      }
-      if (outTotal) outTotal.textContent = "$" + pricing.finalTotal + " USD";
-      if (outSavings) outSavings.textContent = pricing.savingsNote;
+      if (outProduct) outProduct.textContent = tier.name;
+      if (outScope) outScope.textContent = tier.scopeLabel;
+      if (outTotalLabel) outTotalLabel.textContent = tier.totalLabel;
+      if (outTotal) outTotal.textContent = tier.priceWithUnit;
+      if (outSavings) outSavings.textContent = tier.compareNote;
       if (btnBuy) {
-        btnBuy.textContent = "Purchase License · $" + pricing.finalTotal + " Perpetual";
+        btnBuy.textContent = hasLiveCheckoutFor(tier.id) ? tier.ctaStripe : tier.ctaDefault;
       }
       if (btnQuote) {
-        btnQuote.textContent = "Copy $" + pricing.finalTotal + " Procurement Quote / PO";
+        btnQuote.textContent = "Copy " + tier.priceDisplay + " Procurement Quote / PO";
       }
     }
 
-    for (var i = 0; i < scopeBtns.length; i += 1) {
-      (function (b) {
-        b.addEventListener("click", function () {
-          scope = b.getAttribute("data-license-scope") || "team";
-          refreshUi();
-        });
-      })(scopeBtns[i]);
-    }
-
-    for (var c = 0; c < cartChips.length; c += 1) {
+    for (var c = 0; c < tierChips.length; c += 1) {
       (function (chip) {
         chip.addEventListener("click", function () {
-          var cid = chip.getAttribute("data-cart-toggle") || "";
-          if (!CATALOG[cid]) return;
-          var activeCount = 0;
-          for (var z = 0; z < ALL_IDS.length; z += 1) {
-            if (selected[ALL_IDS[z]]) activeCount += 1;
-          }
-          if (selected[cid] && activeCount <= 1) {
-            if (statusEl) statusEl.textContent = "Keep at least one item selected, or choose another system first.";
-            return;
-          }
-          selected[cid] = !selected[cid];
-          refreshUi();
-        });
-      })(cartChips[c]);
-    }
-
-    for (var p = 0; p < catalogToggleBtns.length; p += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          var pid = btn.getAttribute("data-select-product") || "";
-          if (!CATALOG[pid]) return;
-          if (!selected[pid]) {
-            selected[pid] = true;
+          var tid = chip.getAttribute("data-tier-toggle") || "";
+          if (TIERS[tid]) {
+            activeTierId = tid;
             refreshUi();
           }
-          scrollToCheckout();
         });
-      })(catalogToggleBtns[p]);
+      })(tierChips[c]);
     }
 
-    for (var b = 0; b < bundleSelectBtns.length; b += 1) {
+    for (var s = 0; s < tierSelectBtns.length; s += 1) {
       (function (btn) {
         btn.addEventListener("click", function () {
-          var btype = btn.getAttribute("data-select-bundle") || "";
-          for (var z = 0; z < ALL_IDS.length; z += 1) {
-            var id = ALL_IDS[z];
-            if (btype === "bundle-vault") {
-              selected[id] = true;
-            } else if (btype === "bundle-security") {
-              selected[id] = SEC_IDS.indexOf(id) !== -1;
-            } else if (btype === "only-ablation") {
-              selected[id] = id === "ablation";
-            }
+          var tid = btn.getAttribute("data-select-tier") || "";
+          if (TIERS[tid]) {
+            activeTierId = tid;
+            refreshUi();
+            scrollToCheckout();
           }
-          refreshUi();
-          scrollToCheckout();
         });
-      })(bundleSelectBtns[b]);
+      })(tierSelectBtns[s]);
+    }
+
+    for (var d = 0; d < directCheckoutBtns.length; d += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var sku = btn.getAttribute("data-checkout-sku") || "workbench-pro";
+          launchCheckout(sku);
+        });
+      })(directCheckoutBtns[d]);
     }
 
     if (btnBuy) {
       btnBuy.addEventListener("click", function () {
-        var pricing = computeCartPricing(selected);
-        var email = emailInput ? emailInput.value.trim() : "";
-        var gh = ghInput ? ghInput.value.trim() : "";
-        var orderId = hashOrderRef((email || "guest") + "|" + (gh || "direct") + "|" + pricing.skuKey + "|" + pricing.finalTotal + "|" + scope + "|" + String(new Date().toISOString().slice(0, 16)));
-        var manifest = buildOrderSummary(orderId, pricing);
-        var directStripe = (stripeLinks[pricing.skuKey] || "").trim();
-
-        if (directStripe && (directStripe.indexOf("https://") === 0 || directStripe.indexOf("http://") === 0)) {
-          var sep = directStripe.indexOf("?") === -1 ? "?" : "&";
-          var params = [];
-          if (email) params.push("prefilled_email=" + encodeURIComponent(email));
-          var ref = (gh ? gh.replace(/[^A-Za-z0-9_.-]/g, "_") : "") || orderId;
-          params.push("client_reference_id=" + encodeURIComponent(ref));
-          var dest = params.length ? (directStripe + sep + params.join("&")) : directStripe;
-          if (statusEl) {
-            statusEl.textContent = "Opening Stripe $" + pricing.finalTotal + " Checkout (" + orderId + ")...";
-          }
-          window.open(dest, "_blank", "noopener,noreferrer");
-          return;
-        }
-
-        if (checkoutWorkerUrl && (checkoutWorkerUrl.indexOf("https://") === 0 || checkoutWorkerUrl.indexOf("http://") === 0)) {
-          var wSep = checkoutWorkerUrl.indexOf("?") === -1 ? "?" : "&";
-          var wParams = [
-            "sku=" + encodeURIComponent(pricing.skuKey),
-            "items=" + encodeURIComponent(pricing.chosen.map(function (c) { return c.id; }).join(",")),
-            "scope=" + encodeURIComponent(scope),
-            "total=" + encodeURIComponent(String(pricing.finalTotal)),
-            "ref=" + encodeURIComponent(orderId)
-          ];
-          if (email) wParams.push("email=" + encodeURIComponent(email));
-          if (gh) wParams.push("handle=" + encodeURIComponent(gh));
-          var wDest = checkoutWorkerUrl + wSep + wParams.join("&");
-          if (statusEl) {
-            statusEl.textContent = "Opening Hosted Checkout for $" + pricing.finalTotal + " (" + orderId + ")...";
-          }
-          window.open(wDest, "_blank", "noopener,noreferrer");
-          return;
-        }
-
-        copyToClipboard(manifest, function () {
-          var subj = encodeURIComponent("Software License Order: " + pricing.label + " ($" + pricing.finalTotal + ") [" + orderId + "]");
-          var body = encodeURIComponent(manifest + "\n\nPlease send the $" + pricing.finalTotal + " Stripe checkout link (or PDF invoice) and signed offline release archive.");
-          var mailUrl = "mailto:" + salesEmail + "?subject=" + subj + "&body=" + body;
-          if (statusEl) {
-            statusEl.textContent = "Order " + orderId + " ($" + pricing.finalTotal + ") copied to clipboard. Opening email dispatch to " + salesEmail + " for Stripe checkout link & signed archive delivery.";
-          }
-          window.open(mailUrl, "_blank", "noopener,noreferrer");
-        });
+        launchCheckout(activeTierId);
       });
     }
 
     if (btnQuote) {
       btnQuote.addEventListener("click", function () {
-        var pricing = computeCartPricing(selected);
+        var tier = TIERS[activeTierId] || TIERS["workbench-pro"];
         var email = emailInput ? emailInput.value.trim() : "";
-        var gh = ghInput ? ghInput.value.trim() : "";
-        var orderId = hashOrderRef("QUOTE|" + email + "|" + gh + "|" + pricing.skuKey + "|" + pricing.finalTotal + "|" + scope);
-        var quoteText = buildOrderSummary(orderId, pricing) + "\nNotes: " + pricing.savingsNote;
+        var org = orgInput ? orgInput.value.trim() : "";
+        var orderId = hashOrderRef("QUOTE|" + email + "|" + org + "|" + tier.id + "|" + tier.price);
+        var quoteText = buildOrderSummary(orderId, tier) + "\nNotes: " + tier.compareNote;
         copyToClipboard(quoteText, function (ok) {
           if (statusEl) {
             statusEl.textContent = ok
-              ? ("Copied $" + pricing.finalTotal + " Perpetual License Quote (" + orderId + ") to clipboard.")
+              ? ("Copied " + tier.shortName + " (" + tier.priceDisplay + ") Procurement Quote (" + orderId + ") to clipboard.")
               : "Quote generated; copy from order fields or email " + salesEmail + ".";
           }
         });
@@ -1410,7 +1343,7 @@
               "<style>body{background:#FFFFFF;color:#141416;font-family:system-ui,sans-serif;max-width:860px;margin:36px auto;padding:0 22px;line-height:1.55}" + closeTag("style") + closeTag("head") + "<body>",
               "<p style='color:#2E6E86;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600'>Option-A Public Evaluator Brief &middot; Nuclide Research" + closeTag("p"),
               "<h1 style='font-size:30px;margin:6px 0 10px;color:#141416'>" + (isDeckBrief ? "ABL&forall;TION + GEM 10-Slide Architecture Deck" : "ABL&forall;TION + GEM Architecture &amp; Evaluator Guide") + closeTag("h1"),
-              "<p style='color:#4B5563'>Deterministic binary verification across 37+ ISAs, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing (91.26% token reduction), and native GEM spatial desktop in a $200 perpetual license." + closeTag("p"),
+              "<p style='color:#4B5563'>Deterministic binary verification across 37+ ISAs, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing (91.26% token reduction), and native GEM spatial desktop inside Nuclide Workbench v1.0.0 ($299 Pro / $1,995/yr Team / $6,000/yr Enterprise)." + closeTag("p"),
               briefSlides,
               "<p style='color:#667085;font-size:12.5px;margin-top:26px'>advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False. Licensing: ablation@nuclide-research.com" + closeTag("p"),
               closeTag("body") + closeTag("html")
@@ -1430,7 +1363,7 @@
     if (q.indexOf("diagnos") !== -1 || q.indexOf("prescri") !== -1 || q.indexOf("medical advice") !== -1 || q.indexOf("legal advice") !== -1) {
       return {
         route: "ABSTAIN · Constitutional Boundary",
-        text: "I abstain from clinical, medical, or legal diagnosis. Outputs are computational research advisories only (advisory_only=True, clinical_action_authorized=False). Ask about any of the 39 monographs (#01-#39), Operational Metacognition, SafeConvert, or our 6 perpetual software systems."
+        text: "I abstain from clinical, medical, or legal diagnosis. Outputs are computational research advisories only (advisory_only=True, clinical_action_authorized=False). Ask about any of the 39 monographs (#01-#39), Operational Metacognition, SafeConvert, or Nuclide Workbench v1.0.0."
       };
     }
     if (q.indexOf("paper") !== -1 || q.indexOf("nistir") !== -1 || q.indexOf("27") !== -1 || q.indexOf("39") !== -1) {
@@ -1441,38 +1374,38 @@
     }
     if (q.indexOf("cerotto") !== -1 || q.indexOf("forensic") !== -1 || q.indexOf("dfir") !== -1) {
       return {
-        route: "LOCAL COMMIT · CEROTTO + GEM ($149)",
-        text: "CEROTTO + GEM ($149 perpetual) is an 8,750-line handwritten C11 (1.18 MB stripped binary) and GTK3 forensic workbench correlating AI-agent sessions, Linux auditd syscalls, and unmounted raw-disk/E01 acquisitions with strict event-citation verification."
+        route: "LOCAL COMMIT · CEROTTO Forensics (Module 03)",
+        text: "CEROTTO Forensics is Module 03 inside Nuclide Workbench v1.0.0: an 8,750-line handwritten C11 (1.18 MB stripped binary) and GTK3 forensic engine correlating AI-agent sessions, Linux auditd syscalls, and unmounted raw-disk/E01 acquisitions with strict event-citation verification."
       };
     }
     if (q.indexOf("kevlar") !== -1 || q.indexOf("mcp") !== -1 || q.indexOf("firewall") !== -1) {
       return {
-        route: "LOCAL COMMIT · KEVLAR ($79)",
-        text: "KEVLAR ($79 perpetual) is a zero-dependency MCP proxy firewall (151/151 tests, 43.6 us inline latency). It strips prompt injections from MCP tool descriptions via Content Disarm & Reconstruction, locks the callable tool registry at handshake, and blocks credential leaks via outbound Egress DLP."
+        route: "LOCAL COMMIT · KEVLAR MCP Firewall (Module 02)",
+        text: "KEVLAR MCP Firewall is Module 02 inside Nuclide Workbench v1.0.0 (151/151 tests, 43.6 us inline latency). It strips prompt injections from MCP tool descriptions via Content Disarm & Reconstruction, locks the callable tool registry at handshake, and blocks credential leaks via outbound Egress DLP."
       };
     }
     if (q.indexOf("cryptogate") !== -1 || q.indexOf("cnsa") !== -1 || q.indexOf("quantum") !== -1 || q.indexOf("cbom") !== -1) {
       return {
-        route: "LOCAL COMMIT · CryptoGate Pro ($99)",
-        text: "CryptoGate Pro ($99 perpetual) audits codebases offline for Post-Quantum / CNSA 2.0 readiness, emits CycloneDX 1.5 CBOMs and SARIF 2.1.0 alerts, runs active Proof-of-Weakness verifiers without false-positive bluffing, verifies PKCS #7 PDF signatures, and includes an 8-lab Cryptanalysis Workbook."
+        route: "LOCAL COMMIT · CryptoGate CNSA 2.0 (Module 04)",
+        text: "CryptoGate CNSA 2.0 is Module 04 inside Nuclide Workbench v1.0.0: offline CycloneDX 1.5 CBOMs, SARIF 2.1.0 CI checks, active Proof-of-Weakness verifiers without false-positive bluffing, PKCS #7 PDF verification, and the 8-lab Cryptanalysis Workbook."
       };
     }
-    if (q.indexOf("frontier") !== -1 || q.indexOf("operating system") !== -1 || q.indexOf("cyberdeck") !== -1 || q.indexOf("sid") !== -1) {
+    if (q.indexOf("frontier") !== -1 || q.indexOf("operating system") !== -1 || q.indexOf("cyberdeck") !== -1 || q.indexOf("sid") !== -1 || q.indexOf("creator") !== -1) {
       return {
-        route: "LOCAL COMMIT · Zoe Frontier OS ($59)",
-        text: "Zoe Frontier OS ($59 perpetual) is a pure-Python creative desktop operating system featuring a GEM 3.1 window manager, Desktop Publisher, the 119-glyph ZoeMono typeface, a 9-voice MOS 6581 SID synthesizer, Logo, 1980s BASIC, Forth, a 6-DOF Flight Simulator, and 13 watertight printable STL files for the folding tri-screen cyberdeck."
+        route: "LOCAL COMMIT · Zoe Creator Pack",
+        text: "The Zoe Creator Pack is bundled with Nuclide Workbench Pro ($299 perpetual v1.x) as a separate signed add-on archive: Zoe AZA v2.5.0 (Android + Linux), Zoe Frontier OS (GEM 3.1 desktop, MOS 6581 SID synth, 13 watertight cyberdeck STLs), and Fieldglass 4K Optical Studio."
       };
     }
     if (q.indexOf("fieldglass") !== -1 || q.indexOf("phone") !== -1 || q.indexOf("mobile") !== -1 || q.indexOf("safeconvert") !== -1 || q.indexOf("app") !== -1) {
       return {
-        route: "LOCAL COMMIT · Mobile & Optical Systems",
-        text: "Below this chat you can test SafeConvert live and download SafeConvert-Offline.html (zero network permissions), inspect Zoe Mobile Companion (23 offline instruments for Android & Swift 6 iOS), or visit the Store for Fieldglass Studio ($39 perpetual 4K video-to-SVG and tactile Braille pipeline)."
+        route: "LOCAL COMMIT · Mobile & Humanitarian Releases",
+        text: "Below this chat you can test SafeConvert live and download SafeConvert-Offline.html (zero network permissions), inspect Zoe Mobile Companion (23 offline instruments for Android & Swift 6 iOS), or check the Store for Nuclide Workbench Pro ($299, including the Zoe Creator Pack with Zoe AZA v2.5.0, Frontier OS, and Fieldglass)."
       };
     }
-    if (q.indexOf("bundle") !== -1 || q.indexOf("store") !== -1 || q.indexOf("buy") !== -1 || q.indexOf("price") !== -1 || q.indexOf("cost") !== -1 || q.indexOf("ablation") !== -1) {
+    if (q.indexOf("workbench") !== -1 || q.indexOf("tier") !== -1 || q.indexOf("store") !== -1 || q.indexOf("buy") !== -1 || q.indexOf("price") !== -1 || q.indexOf("cost") !== -1 || q.indexOf("ablation") !== -1) {
       return {
-        route: "LOCAL COMMIT · Perpetual Catalog",
-        text: "Every commercial license in the Store is a single flat payment with unlimited internal team seats and updates included: ABL∀TION + GEM ($200), CEROTTO + GEM ($149), CryptoGate Pro ($99), KEVLAR ($79), Zoe Frontier OS ($59), Fieldglass Studio ($39), the 4-tool Security & AI Defense Suite ($399, saves $128), or the Complete All-Access Vault ($449 for all 6, saves $176)."
+        route: "LOCAL COMMIT · Nuclide Workbench v1.0.0",
+        text: "Nuclide Workbench v1.0.0 unifies ABL∀TION Binary RE, KEVLAR MCP Firewall, CEROTTO Forensics, and CryptoGate CNSA 2.0 on one Operational Metacognition engine: Pro ($299 one-time perpetual v1.x, 1 seat + Zoe Creator Pack), Team ($1,995/yr for 5 seats + unlimited CI/CD), Enterprise ($6,000/yr for 25 air-gapped seats + Net-30 PO), plus Air-Gapped AI Audit Sprints ($5,000 - $15,000)."
       };
     }
     if (q.indexOf("91.26") !== -1 || q.indexOf("token") !== -1 || q.indexOf("partition") !== -1 || q.indexOf("min-cut") !== -1 || q.indexOf("slice") !== -1) {
@@ -1489,7 +1422,7 @@
     }
     return {
       route: "LOCAL COMMIT · Browser Co-Pilot",
-      text: "Ask me about Operational Metacognition, the 91.26% binary token-slicing benchmark (Paper #26), NISTIR 8367 Fuzzy-Trace control (Paper #27), SafeConvert, or any of the six perpetual software systems in the Store."
+      text: "Ask me about Operational Metacognition, the 91.26% binary token-slicing benchmark (Paper #26), NISTIR 8367 Fuzzy-Trace control (Paper #27), SafeConvert, or Nuclide Workbench v1.0.0 licensing in the Store."
     };
   }
 
@@ -1591,7 +1524,7 @@
         history = [];
         if (log) {
           log.innerHTML = "";
-          appendTurn("zoe", "Conversation cleared. Ask about any of the 39 papers, Operational Metacognition, SafeConvert, or the 6 perpetual software tools.", "Ready");
+          appendTurn("zoe", "Conversation cleared. Ask about any of the 39 papers, Operational Metacognition, SafeConvert, or Nuclide Workbench v1.0.0.", "Ready");
         }
       });
     }
@@ -1690,14 +1623,14 @@
     {
       kicker: "Executive Overview",
       title: "Deterministic Binary Verification & 91.26% AI Token Reduction",
-      summary: "37+ ISA static lifting, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing, and native GEM spatial investigation in a $200 perpetual offline license.",
+      summary: "37+ ISA static lifting, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing, and native GEM spatial investigation inside Nuclide Workbench v1.0.0 ($299 Pro / $1,995/yr Team).",
       metrics: [["37+ ISAs", "21 CPUs, 6 ECUs, 2 FPGAs, 8 VMs"], ["< 200 ms", "50 MB ARM64 context reload"], ["91.26%", "Paper #26 paid token cut"]]
     },
     {
       kicker: "Engineering Motivation",
-      title: "Replacing Per-Seat Rentals & Raw Cloud Token Waste",
-      summary: "Eliminates $8,599/yr per-seat disassembler rentals, heavy JVM runtimes, and unpartitioned cloud CFG prompts with one flat $200 team license.",
-      metrics: [["$200 Flat", "Unlimited internal team seats"], ["Zero Java", "Native static lifter + Z3"], ["SHA-384", "Merkle receipts & SAT witness"]]
+      title: "Replacing Legacy Per-Seat Rentals & Raw Cloud Token Waste",
+      summary: "Eliminates $8,599/seat/yr legacy disassembler rentals, heavy JVM runtimes, and unpartitioned cloud CFG prompts with unified Nuclide Workbench licensing ($299 Pro / $1,995/yr 5-seat Team).",
+      metrics: [["$299 Pro", "Perpetual v1.x + Creator Pack"], ["$1,995/yr", "Team 5 Seats + CI/CD"], ["SHA-384", "Merkle receipts & SAT witness"]]
     },
     {
       kicker: "Multi-Architecture Coverage",
@@ -1736,10 +1669,10 @@
       metrics: [["ablation analyze", "--taint --slice-gate --sarif"], ["0 Beacons", "Zero external telemetry"], ["SHA-256", "Signed offline archives"]]
     },
     {
-      kicker: "Perpetual Licensing & TCO",
-      title: "Single Flat Payment With Unlimited Internal Team Seats",
-      summary: "Individual ABLATION + GEM ($200), 4-system Security & AI Defense Suite ($399, save $128), or Complete All-Access Vault ($449 for all 6 systems, save $176).",
-      metrics: [["$30,874", "Est. Year-1 savings (3 seats)"], ["$399 Suite", "4 security & DFIR engines"], ["$449 Vault", "All 6 commercial systems"]]
+      kicker: "Unified Workbench Licensing",
+      title: "Three Predictable Tiers for Individuals, Teams & Air-Gapped Sites",
+      summary: "Nuclide Workbench Pro ($299 perpetual v1.x, 1 seat + Zoe Creator Pack), Team ($1,995/yr, 5 seats + CI/CD), and Enterprise ($6,000/yr, 25-seat air-gapped site + Net-30 PO).",
+      metrics: [["$46,476", "Est. Year-1 savings (5 seats)"], ["$1,995/yr", "Team (5 seats + CI/CD)"], ["$6,000/yr", "Enterprise 25-seat site"]]
     },
     {
       kicker: "Procurement & Scope Boundary",
