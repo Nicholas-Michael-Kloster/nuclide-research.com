@@ -1,14 +1,15 @@
 # nuclide-research.com
 
-Static website builder and Google Sites embed compiler for **[www.nuclide-research.com](https://www.nuclide-research.com/)** (`v46`, Nuclide emblem, 9 real Nuclide Workbench and Zoe product screenshots, zero CDNs, zero external tracking).
+Static website builder and Google Sites embed compiler for **[www.nuclide-research.com](https://www.nuclide-research.com/)** (`v47`, Nuclide emblem, 26 real Nuclide Workbench, CLI, ABLATION, 3D Brain Observatory, and Zoe Mobile screenshots with click-to-zoom lightbox, zero CDNs, zero external tracking).
 
 ## Pages
 
 | Nav Tab | Route | Focus |
 | :--- | :--- | :--- |
-| **Home** | `/` | Overview of Nuclide Workbench, Zoe for Labs, pricing summary, and Cisco PSIRT track record. |
-| **Pricing** | `/ablation` (aliases `/store`, `/pricing`, `/download`, `/projects`) | Individual Pro (`$299`), Team / Lab (`$1,995/yr`), Enterprise (`$6,000/yr`), On-Site Setup Sprint (`$5,000 - $15,000`), and checkout / invoice form. |
-| **Zoe for Labs** | `/zoe` (alias `/research`) | Private local AI for research labs plus interactive browser redaction and local re-hydration demo. |
+| **Home** | `/` | Overview of Nuclide Workbench, 11 product screenshots, and Cisco PSIRT track record. |
+| **Screenshots** | `/projects` | Filterable 16-screenshot gallery of Workbench GUI, CLI, ABLATION, and Zoe Desktop and Mobile with click-to-zoom lightbox. |
+| **Pricing** | `/ablation` (aliases `/store`, `/pricing`, `/download`) | Individual Pro (`$299`), Team / Lab (`$1,995/yr`), Enterprise (`$6,000/yr`), 6 product screenshots, On-Site Setup Sprint (`$5,000 - $15,000`), and checkout / invoice form. |
+| **Zoe for Labs** | `/zoe` (alias `/research`) | Private local AI for research labs, 11 Lab Vault and 3D Brain Observatory screenshots, plus interactive browser redaction demo. |
 | **About** | `/about` (aliases `/capabilities`, `/evidence`) | Company background, Cisco PSIRT track record, and direct sales contact (`ablation@nuclide-research.com`). |
 
 ## Commands

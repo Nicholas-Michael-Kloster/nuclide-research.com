@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build the v46 commercial website and Google Sites Full-Page Embeds.
+"""Build the v47 commercial website and Google Sites Full-Page Embeds.
 
-Pure Python 3 standard library. Nuclide emblem, 9 real product screenshots across Home,
-Pricing, and Zoe for Labs, immediate pricing, interactive local redaction demo.
+Pure Python 3 standard library. Nuclide emblem, 26 real product screenshots across Home,
+Screenshots, Pricing, and Zoe for Labs, click-to-zoom lightbox, immediate pricing, and
+interactive local redaction demo.
 """
 
 from __future__ import annotations
@@ -36,6 +37,7 @@ EMBED_CSP = (
 
 NAV_ITEMS = [
     ("home", "Home"),
+    ("projects", "Screenshots"),
     ("ablation", "Pricing"),
     ("zoe", "Zoe for Labs"),
     ("about", "About"),
@@ -45,6 +47,9 @@ PAGES = [
     ("home", "index.html", "home",
      "Nuclide Research",
      "Nuclide Workbench: local security analysis and private local AI for engineering teams and research labs."),
+    ("projects", "projects/index.html", "projects",
+     "Screenshots",
+     "Product screenshots of Nuclide Workbench, CLI, ABLATION, KEVLAR, CEROTTO, CryptoGate, Zoe Lab Vault, and Zoe Mobile."),
     ("ablation", "ablation/index.html", "ablation",
      "Pricing",
      "Nuclide Workbench pricing: $299 Pro, $1,995/yr Team / Lab (5 seats), $6,000/yr Enterprise (25 seats)."),
@@ -55,9 +60,6 @@ PAGES = [
      "Pricing",
      "Nuclide Workbench pricing: $299 Pro, $1,995/yr Team / Lab, $6,000/yr Enterprise."),
     ("download", "download/index.html", "ablation",
-     "Pricing",
-     "Nuclide Workbench plans and ordering."),
-    ("projects", "projects/index.html", "ablation",
      "Pricing",
      "Nuclide Workbench plans and ordering."),
     ("zoe", "zoe/index.html", "zoe",
@@ -303,9 +305,10 @@ def render_tier_card(tier: dict[str, object], stripe_links: dict[str, str], work
     )
 
 
-def shot_card(src: str, width: int, height: int, alt: str, title: str, desc: str) -> str:
+def shot_card(src: str, width: int, height: int, alt: str, title: str, desc: str, cat: str = "") -> str:
+    cat_attr = f' data-shot-cat="{esc(cat)}"' if cat else ""
     return (
-        '<div class="shot-card">'
+        f'<div class="shot-card"{cat_attr}>'
         f'<div class="app-shot-frame"><img src="{src}" width="{width}" height="{height}" alt="{esc(alt)}"></div>'
         f'<h3>{esc(title)}</h3>'
         f'<p>{esc(desc)}</p>'
@@ -317,10 +320,12 @@ def body_home(ctx: Ctx) -> str:
     shot_triage = load_shot_data_uri("workbench-binary-triage.webp")
     shot_ring = load_shot_data_uri("workbench-binary-explorer.webp")
     shot_tree = load_shot_data_uri("workbench-binary-treemap.webp")
-    shot_fw = load_shot_data_uri("workbench-firewall.webp")
+    shot_fw_crit = load_shot_data_uri("workbench-firewall-critical.webp")
     shot_dfir = load_shot_data_uri("workbench-forensics.webp")
     shot_crypto = load_shot_data_uri("workbench-crypto.webp")
     shot_lab = load_shot_data_uri("workbench-lab-vault.webp")
+    shot_cli_re = load_shot_data_uri("cli-security-triage.webp")
+    shot_3d = load_shot_data_uri("dorothy-3d-tissue.webp")
     shot_zoe_desk = load_shot_data_uri("zoe-desktop-home.webp")
     shot_zoe_mob = load_shot_data_uri("zoe-mobile-showcase.webp")
 
@@ -330,7 +335,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="home-top-copy">'
         '<h1>Nuclide Workbench</h1>'
         '<p>Local security analysis and private lab AI that runs on your own hardware.</p>'
-        f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}{btn(ctx, "zoe", "Zoe for Labs", "btn-secondary")}</div>'
+        f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}{btn(ctx, "projects", "Screenshots (26)", "btn-secondary")}{btn(ctx, "zoe", "Zoe for Labs", "btn-secondary")}</div>'
         '</div>'
         f'<div class="home-emblem-wrap">{emblem_light("home-emblem-svg", 196)}</div>'
         '</div>'
@@ -340,57 +345,69 @@ def body_home(ctx: Ctx) -> str:
 
     shots_grid = '<div class="grid-2">' + "".join([
         shot_card(
-            shot_ring, 920, 479,
+            shot_ring, 760, 396,
             "ABLATION desktop ring graph showing binary and codebase structure",
             "Binary Explorer: Ring Map (ABLATION)",
             "Interactive ring map for navigating firmware and codebases locally.",
         ),
         shot_card(
-            shot_tree, 920, 479,
+            shot_tree, 760, 396,
             "ABLATION desktop treemap showing repository modules and review status",
             "Binary Explorer: Treemap (ABLATION)",
             "Subtree treemap showing module layout and review status across a project.",
         ),
         shot_card(
-            shot_fw, 920, 589,
-            "KEVLAR MCP Firewall auditing JSON server config and flagging unpinned package execution",
+            shot_fw_crit, 700, 448,
+            "KEVLAR MCP Firewall flagging critical shell wrapper, root mount, and unpinned package calls",
             "AI Tool Firewall (KEVLAR)",
-            "Audit MCP server configs, block prompt injections, and wrap tool calls locally.",
+            "Catch hardcoded credentials, shell wrappers, broad filesystem mounts, and unpinned MCP tool calls.",
         ),
         shot_card(
-            shot_dfir, 920, 589,
+            shot_dfir, 700, 448,
             "CEROTTO Forensic Case Ledger showing verified hash-chained investigation timeline",
             "Forensic Case Ledger (CEROTTO)",
             "Tamper-evident investigation timeline uniting binary triage, firewall audits, and notes.",
         ),
         shot_card(
-            shot_crypto, 920, 589,
+            shot_crypto, 700, 448,
             "CryptoGate CNSA 2.0 Encryption Auditor flagging MD5 and legacy TLS with CBOM output",
             "Encryption Auditor (CryptoGate)",
             "Scan source code and TLS configs for weak ciphers, post-quantum gaps, CBOM, and SARIF.",
         ),
         shot_card(
-            shot_lab, 920, 589,
+            shot_lab, 860, 551,
             "Zoe Lab Vault redacting gene targets, compound IDs, and sequences locally before cloud AI",
             "Private Lab Vault (Zoe)",
             "Redact sequences, compound IDs, IRB codes, and paths locally before using external AI.",
         ),
     ]) + '</div>'
 
-    zoe_apps_grid = '<div class="grid-2">' + "".join([
+    extra_grid = '<div class="grid-2">' + "".join([
         shot_card(
-            shot_zoe_desk, 920, 590,
-            "Zoe desktop application showing Dorothy 3D Brain and offline research tools",
-            "Zoe Desktop",
-            "Local desktop interface with the Dorothy 3D Brain atlas, offline reference plates, and Q&A.",
+            shot_cli_re, 700, 448,
+            "Nuclide CLI running nuclide status across all 6 local engines and static binary triage",
+            "Nuclide CLI",
+            "Every desktop capability also ships as a scriptable local CLI for pipelines and terminal workflows.",
         ),
         shot_card(
-            shot_zoe_mob, 920, 572,
+            shot_3d, 640, 410,
+            "Dorothy 3D Brain Observatory displaying 240,376-triangle ICBM152 cortex with synchronized MNI152 T1-MRI slices",
+            "Dorothy 3D Brain Observatory",
+            "Offline 3D brain explorer with synchronized MNI152 T1-MRI slices, deep nuclei X-ray, and neural circuits.",
+        ),
+        shot_card(
+            shot_zoe_desk, 720, 462,
+            "Zoe desktop application showing Dorothy 3D Brain and offline research tools",
+            "Zoe Desktop",
+            "Local desktop interface with the 3D Brain atlas, offline reference plates, and research Q&A.",
+        ),
+        shot_card(
+            shot_zoe_mob, 720, 447,
             "Zoe mobile app on Google Pixel showing 3D brain, MNI152 MRI slices, Q&A, and video gallery",
             "Zoe Mobile (Android & iOS)",
             "Live mobile captures showing the 3D cortex, MNI152 MRI slices, offline Q&A, and video gallery.",
         ),
-    ]) + '</div>'
+    ]) + f'</div><div class="cta-row mt-20">{btn(ctx, "projects", "View All 26 Screenshots", "btn-primary")}{btn(ctx, "ablation", "See Pricing", "btn-secondary")}</div>'
 
     proofs = '<div class="proof-strip" aria-label="Published Cisco security advisories">' + "".join(
         f'<div class="proof-card {"proof-card-crit" if crit else "proof-card-high"}">'
@@ -401,9 +418,115 @@ def body_home(ctx: Ctx) -> str:
 
     return "\n".join([
         top,
-        band("Inside Nuclide Workbench", "One desktop app and CLI. Starts at $299.", shots_grid, "home-shots"),
-        band("Included Zoe Apps", "Desktop and mobile extras included with Pro, Team, and Enterprise.", zoe_apps_grid, "home-zoe-apps"),
+        band("Inside Nuclide Workbench", "One desktop app and CLI. Click any screenshot to enlarge.", shots_grid, "home-shots"),
+        band("Command Line & Included Zoe Apps", "CLI, 3D Brain Observatory, desktop, and mobile apps included with your license.", extra_grid, "home-zoe-apps"),
         band("Cisco PSIRT Disclosures", "Six vulnerabilities reported and coordinated; adopted internally by Cisco PSIRT.", proofs, "home-trust"),
+    ])
+
+
+def body_screenshots(ctx: Ctx) -> str:
+    shots = [
+        ("workbench", "workbench-binary-triage.webp", 920, 589,
+         "Nuclide Workbench Tab 1 inspecting ELF64 x86_64 binary headers and entropy",
+         "Binary Static Triage (ELF64)",
+         "Read-only ELF header, SHA-256, SHA-384, and entropy triage without executing the target."),
+        ("workbench", "workbench-binary-pe.webp", 700, 448,
+         "Nuclide Workbench Tab 1 inspecting Windows PE32+ executable headers",
+         "Multi-Format Triage (Windows PE32+)",
+         "Inspect ELF, Windows PE/PE32+, Mach-O, WASM, and DEX binaries from one local tab."),
+        ("workbench", "workbench-firewall.webp", 700, 448,
+         "KEVLAR MCP Firewall auditing single-server npx MCP JSON configuration",
+         "MCP Firewall: Unpinned Package Audit",
+         "Flags unpinned npx/uvx commands and provides exact KEVLAR strict proxy wrap commands."),
+        ("workbench", "workbench-firewall-critical.webp", 700, 448,
+         "KEVLAR MCP Firewall flagging critical shell wrapper, root mount, and wildcard auto-approve",
+         "MCP Firewall: Critical Multi-Server Audit",
+         "Catches shell wrappers, 0.0.0.0 network binds, broad root mounts, and wildcard tool approvals."),
+        ("workbench", "workbench-forensics.webp", 700, 448,
+         "CEROTTO Forensic Case Ledger showing verified 4-entry SHA-384 hash chain",
+         "Forensic Case Ledger (CEROTTO)",
+         "Append-only SHA-384 chained timeline recording triage, firewall audits, crypto scans, and notes."),
+        ("workbench", "workbench-crypto.webp", 700, 448,
+         "CryptoGate CNSA 2.0 Encryption Auditor flagging MD5 and legacy TLS with CycloneDX CBOM",
+         "Encryption & PQC Auditor (CryptoGate)",
+         "Grades CNSA 2.0 readiness and outputs CycloneDX 1.5 CBOM plus SARIF 2.1.0 security reports."),
+        ("workbench", "workbench-lab-vault.webp", 860, 551,
+         "Zoe Lab Vault redacting gene targets, compound IDs, IRB codes, and sequences locally",
+         "Private Lab Vault & Cloud Handoff",
+         "Scans and redacts unpublished research locally, then restores real names on your machine."),
+        ("cli", "cli-security-triage.webp", 700, 448,
+         "Nuclide CLI running nuclide status across 6 local engines and nuclide re triage",
+         "CLI: Engine Status & Binary Triage",
+         "Verify all 6 local engines and run read-only ELF/PE/Mach-O header triage from the terminal."),
+        ("cli", "cli-lab-vault.webp", 700, 448,
+         "Nuclide CLI creating isolated researcher cell and generating redacted cloud handoff",
+         "CLI: Lab Vault & Redacted Handoff",
+         "Create per-researcher vault cells and generate zero-leak redacted prompts from scripts."),
+        ("cli", "cli-ci-gate.webp", 700, 448,
+         "Nuclide CLI running CNSA 2.0 crypto scan and KEVLAR MCP firewall audit in CI",
+         "CLI: Automated CI Security Gate",
+         "Fail builds automatically on weak cryptography, legacy TLS, or unsafe MCP server configs."),
+        ("ablation", "workbench-binary-explorer.webp", 760, 396,
+         "ABLATION desktop dark interface showing interactive radial ring map",
+         "ABLATION: Interactive Ring Map",
+         "Native GTK3 radial hierarchy explorer for inspecting firmware and codebases."),
+        ("ablation", "workbench-binary-treemap.webp", 760, 396,
+         "ABLATION desktop dark interface showing color-coded subtree treemap",
+         "ABLATION: Subtree Treemap View",
+         "Visualizes repository layout, subtree density, and per-node review status."),
+        ("zoe", "zoe-desktop-home.webp", 720, 462,
+         "Zoe Desktop home interface with Dorothy 3D Brain and offline research tools",
+         "Zoe Desktop Workspace",
+         "Local desktop interface linking the 3D Brain atlas, verified plates, and offline Q&A."),
+        ("zoe", "zoe-mobile-showcase.webp", 720, 447,
+         "Zoe Mobile 4-screen showcase on Google Pixel showing 3D brain, MRI, Q&A, and videos",
+         "Zoe Mobile: 3D Brain & Research Partner",
+         "Live Google Pixel captures of the 3D cortex, MNI152 MRI strip, Q&A, and offline videos."),
+        ("zoe", "zoe-mobile-suite.webp", 720, 306,
+         "Zoe Mobile 4-screen suite showing Zoe Explore, Chat, Creative Studio, and Privacy Vault",
+         "Zoe Mobile: Explore, Chat, Studio & Vault",
+         "Hands-free voice explore, hybrid local/web chat, offline studio, and encrypted vault."),
+        ("zoe", "zoe-mobile-chat-vault.webp", 720, 461,
+         "Zoe Mobile side-by-side Local/Web Chat with citations and Hardware AES-256-GCM Privacy Vault",
+         "Zoe Mobile: Hybrid Chat & AES-256-GCM Vault",
+         "On-device local model chat paired with hardware-backed AES-256-GCM encrypted note sealing."),
+    ]
+
+    filter_bar = (
+        '<div class="gallery-filter-bar" data-gallery-bar="all-screenshots-grid" role="group" aria-label="Filter product screenshots">'
+        '<button type="button" class="filter-pill is-active" data-gallery-filter="all" aria-pressed="true">All (16)</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="workbench" aria-pressed="false">Workbench GUI (7)</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="cli" aria-pressed="false">CLI (3)</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="ablation" aria-pressed="false">Binary Explorer (2)</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="zoe" aria-pressed="false">Zoe Desktop &amp; Mobile (4)</button>'
+        '</div>'
+    )
+
+    grid = '<div id="all-screenshots-grid" class="grid-2">' + "".join(
+        shot_card(load_shot_data_uri(fn), w, h, alt, title, desc, cat=cat)
+        for cat, fn, w, h, alt, title, desc in shots
+    ) + '</div>'
+
+    top = (
+        '<section class="page-top">'
+        f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Screenshots</h1></div>'
+        '<p>Real captures from Nuclide Workbench v1.1.0, CLI, ABLATION, and Zoe Desktop and Mobile. Click any screenshot to view full size.</p>'
+        f'<div class="cta-row">{btn(ctx, "ablation", "Pricing ($299+)", "btn-primary")}{btn(ctx, "zoe", "10 More 3D Brain & Lab Screenshots", "btn-secondary")}</div>'
+        '</section>'
+    )
+
+    more_card = (
+        '<div class="card">'
+        '<h3>Looking for the 3D Brain Observatory &amp; Lab Vault captures?</h3>'
+        '<p>Zoe for Labs includes 10 additional live screenshots covering the 3D cortex, Glass X-Ray deep nuclei, live MNI152 MRI slicing, Language Loop circuits, Connectome Neon, CAD Wireframe, anatomical plates, 52 Brodmann areas, and the live redaction demo.</p>'
+        f'<div class="cta-row">{btn(ctx, "zoe", "Open Zoe for Labs (11 Screenshots)", "btn-primary")}{btn(ctx, "ablation", "Buy Nuclide Workbench", "btn-secondary")}</div>'
+        '</div>'
+    )
+
+    return "\n".join([
+        top,
+        band("Workbench, CLI, Binary Explorer & Mobile", "", filter_bar + grid, "gallery-workbench"),
+        band("3D Brain & Lab Observatory", "", more_card, "gallery-more"),
     ])
 
 
@@ -487,33 +610,48 @@ def body_store(ctx: Ctx) -> str:
   </div>
 </div>"""
 
-    shot_triage = load_shot_data_uri("workbench-binary-triage.webp")
-    shot_tree = load_shot_data_uri("workbench-binary-treemap.webp")
-    shot_zoe_mob = load_shot_data_uri("zoe-mobile-showcase.webp")
     included_shots = '<div class="grid-3">' + "".join([
         shot_card(
-            shot_triage, 920, 589,
-            "Nuclide Workbench desktop app with Binary RE, MCP Firewall, Forensics, Encryption, and Lab Vault tabs",
+            load_shot_data_uri("workbench-binary-triage.webp"), 920, 589,
+            "Nuclide Workbench desktop app running static binary triage",
             "Nuclide Workbench Desktop",
             "Binary triage, MCP firewall, forensic ledger, encryption scanner, and lab vault in one local app.",
         ),
         shot_card(
-            shot_tree, 920, 479,
+            load_shot_data_uri("workbench-firewall-critical.webp"), 700, 448,
+            "KEVLAR MCP Firewall flagging critical shell wrapper and root mount",
+            "AI Tool Firewall (KEVLAR)",
+            "Audit MCP configs for hardcoded secrets, shell wrappers, and unpinned commands.",
+        ),
+        shot_card(
+            load_shot_data_uri("workbench-crypto.webp"), 700, 448,
+            "CryptoGate CNSA 2.0 Encryption Auditor generating CBOM and SARIF reports",
+            "Encryption Auditor (CryptoGate)",
+            "CNSA 2.0 post-quantum readiness grades, CycloneDX 1.5 CBOM, and SARIF 2.1.0.",
+        ),
+        shot_card(
+            load_shot_data_uri("workbench-binary-treemap.webp"), 760, 396,
             "ABLATION desktop treemap view showing repository modules and status",
             "ABLATION Visual Explorer",
             "Native treemap and ring explorer for inspecting large codebases and firmware locally.",
         ),
         shot_card(
-            shot_zoe_mob, 920, 572,
-            "Zoe mobile app showing 3D brain, MNI152 MRI slices, offline Q&A, and video gallery",
-            "Zoe Desktop & Mobile",
-            "Private lab vault plus Zoe desktop and mobile extras included with every license.",
+            load_shot_data_uri("cli-lab-vault.webp"), 700, 448,
+            "Nuclide CLI creating isolated researcher cell and redacting prompts locally",
+            "Nuclide CLI & Lab Vault",
+            "Scriptable command line for CI checks, isolated lab cells, and redacted handoffs.",
         ),
-    ]) + '</div>'
+        shot_card(
+            load_shot_data_uri("zoe-mobile-suite.webp"), 720, 306,
+            "Zoe mobile app showing Zoe Explore, Chat, Creative Studio, and Privacy Vault",
+            "Zoe Desktop & Mobile",
+            "Private local lab AI plus Zoe desktop, 3D brain atlas, and mobile apps included.",
+        ),
+    ]) + f'</div><div class="cta-row mt-20">{btn(ctx, "projects", "See All 26 Screenshots", "btn-secondary")}</div>'
 
     return "\n".join([
         top,
-        band("What You Get", "", included_shots, "store-screenshots"),
+        band("What You Get", "Click any screenshot to enlarge.", included_shots, "store-screenshots"),
         band("On-Site Setup", "", sprint_card, "store-sprint"),
         band("Checkout", "", checkout_html, "store-checkout"),
     ])
@@ -521,32 +659,72 @@ def body_store(ctx: Ctx) -> str:
 
 def body_zoe_labs(ctx: Ctx) -> str:
     shot_lab = load_shot_data_uri("workbench-lab-vault.webp")
-    shot_zoe_desk = load_shot_data_uri("zoe-desktop-home.webp")
-    shot_zoe_mob = load_shot_data_uri("zoe-mobile-showcase.webp")
 
     top = (
         '<section class="page-top">'
         f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Zoe for Labs</h1></div>'
         '<p>Give every scientist in your lab a local AI workspace. Keep unpublished data in-house, and redact sensitive terms before sharing anything with Anthropic, Google, or OpenAI.</p>'
-        f'<div class="cta-row"><a class="btn btn-primary" href="#lab-handoff-demo">Try Redaction Demo {ARROW}</a>{btn(ctx, "ablation", "Lab Pricing ($1,995/yr)", "btn-secondary")}</div>'
-        f'<div class="app-shot-frame"><img src="{shot_lab}" width="920" height="589" alt="Zoe Lab Vault running locally inside Nuclide Workbench"></div>'
+        f'<div class="cta-row"><a class="btn btn-primary" href="#lab-handoff-demo">Try Redaction Demo {ARROW}</a>{btn(ctx, "ablation", "Lab Pricing ($1,995/yr)", "btn-secondary")}{btn(ctx, "projects", "More Workbench Screenshots", "btn-secondary")}</div>'
+        f'<div class="app-shot-frame"><img src="{shot_lab}" width="860" height="551" alt="Zoe Lab Vault running locally inside Nuclide Workbench"></div>'
         '</section>'
     )
 
-    zoe_gallery = '<div class="grid-2">' + "".join([
-        shot_card(
-            shot_zoe_desk, 920, 590,
-            "Zoe desktop workspace showing Dorothy 3D Brain and offline research tools",
-            "Zoe Desktop",
-            "Local desktop workspace with the Dorothy 3D Brain atlas, offline reference plates, and research Q&A.",
-        ),
-        shot_card(
-            shot_zoe_mob, 920, 572,
-            "Zoe mobile app on Google Pixel showing 3D brain, live MNI152 MRI slices, Q&A, and video gallery",
-            "Zoe Mobile",
-            "Offline 3D brain, live MNI152 MRI slices, local Q&A, and video gallery on Android and iOS.",
-        ),
-    ]) + '</div>'
+    zoe_shots = [
+        ("3d", "dorothy-3d-tissue.webp", 640, 410,
+         "Dorothy 3D Brain Observatory rendering ICBM152 cortex with synchronized MNI152 T1-MRI slices",
+         "3D Cortex & Live MNI152 MRI",
+         "240,376-triangle ICBM152 human cortex synced with axial, coronal, and sagittal T1-MRI slices."),
+        ("3d", "dorothy-xray-nuclei.webp", 640, 410,
+         "Glass X-Ray cortical shader revealing CIT168 deep subcortical nuclei and DTI white-matter tracts",
+         "Glass X-Ray: Deep Nuclei & Tracts",
+         "Translucent cortical view inspecting basal ganglia, thalamus, hippocampus, ventricles, and DTI tracts."),
+        ("3d", "dorothy-3d-mri-slice.webp", 640, 410,
+         "Interactive 3D axial MNI152 T1-MRI clipping plane slicing live through the 3D cortex",
+         "Live 3D MRI Clipping Planes",
+         "Slice through the 3D brain in real time along axial, coronal, or sagittal MNI152 coordinates."),
+        ("3d", "dorothy-language-circuit.webp", 640, 410,
+         "Functional neural circuit view highlighting the Language Loop pathway in 3D",
+         "Functional Neural Circuits",
+         "Trace Language Loop, Visual Pathway, Motor/BG Loop, and Papez Memory pathways in 3D."),
+        ("3d", "dorothy-connectome-neon.webp", 640, 410,
+         "Connectome Neon rendering mode highlighting white-matter tractography and subcortical pathways",
+         "Connectome Neon Tractography",
+         "High-contrast neural tract visualization paired with stereotaxic coordinate lookup."),
+        ("3d", "dorothy-cad-wireframe.webp", 640, 410,
+         "CAD Engineering Wireframe mode inspecting underlying brain surface mesh geometry",
+         "CAD Engineering Mesh Wireframe",
+         "Inspect surface topology directly alongside .OBJ, .PLY, .STL, and Blender 4/5 mesh exports."),
+        ("atlas", "dorothy-plates-atlas.webp", 640, 410,
+         "Verified anatomical illustration plates and 4800x3200 printable human brain wall chart",
+         "Verified Anatomical Plates & Wall Chart",
+         "Public-domain and audited vector neuroanatomy plates with printable 4800x3200 reference poster."),
+        ("atlas", "dorothy-neuro-atlas.webp", 640, 410,
+         "Complete 52 Brodmann cytoarchitectonic area reference table with MNI coordinates and Fly to 3D buttons",
+         "52 Brodmann Areas Reference Atlas",
+         "Searchable MNI152 coordinates for every Brodmann area with one-click Fly to 3D navigation."),
+        ("qa", "dorothy-ask-zoe.webp", 700, 448,
+         "Ask Zoe local neuroanatomy Q&A interface with one-click region prompts",
+         "Ask Zoe: Local Research Q&A",
+         "Query brain structures, Brodmann areas, cranial nerves, and circuits locally with zero cloud uploads."),
+        ("qa", "zoe-mobile-brain-qa.webp", 720, 461,
+         "Zoe mobile app on Google Pixel showing 3D brain cortex with MNI152 MRI and local Broca's Area Q&A",
+         "Zoe Mobile: 3D Brain & Local Q&A",
+         "Run the 3D brain, live MRI slices, and offline Q&A directly on Android and iOS devices."),
+    ]
+
+    zoe_filter = (
+        '<div class="gallery-filter-bar" data-gallery-bar="zoe-screenshots-grid" role="group" aria-label="Filter Zoe screenshots">'
+        '<button type="button" class="filter-pill is-active" data-gallery-filter="all" aria-pressed="true">All (10)</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="3d" aria-pressed="false">3D Brain Modes (6)</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="atlas" aria-pressed="false">Plates &amp; Atlas (2)</button>'
+        '<button type="button" class="filter-pill" data-gallery-filter="qa" aria-pressed="false">Ask Zoe &amp; Mobile (2)</button>'
+        '</div>'
+    )
+
+    zoe_gallery = zoe_filter + '<div id="zoe-screenshots-grid" class="grid-2">' + "".join(
+        shot_card(load_shot_data_uri(fn), w, h, alt, title, desc, cat=cat)
+        for cat, fn, w, h, alt, title, desc in zoe_shots
+    ) + '</div>'
 
     steps = '<div class="grid-3">' + "".join([
         card("1. Isolated Local Workspaces",
@@ -601,7 +779,7 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
 
     return "\n".join([
         top,
-        band("Zoe Desktop & Mobile", "", zoe_gallery, "zoe-apps"),
+        band("3D Brain Observatory & Research Apps", "Click any screenshot to enlarge.", zoe_gallery, "zoe-apps"),
         band("How It Works", "", steps + lab_demo_html, "zoe-lab-vault"),
         band("Lab Plans", "", cta_cards, "zoe-lab-pricing"),
     ])
@@ -644,11 +822,11 @@ def body_evidence(ctx: Ctx) -> str:
 
 BODIES = {
     "home": body_home,
+    "projects": body_screenshots,
     "ablation": body_store,
     "store": body_store,
     "pricing": body_store,
     "download": body_store,
-    "projects": body_store,
     "zoe": body_zoe_labs,
     "research": body_zoe_labs,
     "about": body_about,
@@ -718,7 +896,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         head
         + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n'
         + header(ctx, active_nav)
-        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v46">\n'
+        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v47">\n'
         + BODIES[slug](ctx)
         + "\n  </main>\n"
         + footer(ctx)
@@ -753,14 +931,14 @@ def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, ap
         + head_common(title, desc, EMBED_CSP)
         + f'  <link rel="canonical" href="{canon}">\n'
         + f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
-        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v46">\n'
+        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v47">\n'
         + BODIES[slug](ctx)
         + f"\n  </main>\n{foot}\n  <script>{safe_inline_script(app_js)}</script>\n</body>\n</html>\n"
     )
 
 
 def write_sitemap(today: str) -> None:
-    primary_slugs = ["home", "ablation", "zoe", "about"]
+    primary_slugs = ["home", "projects", "ablation", "zoe", "about"]
     urls = []
     for slug in primary_slugs:
         loc = "https://nuclide-research.com/" + ("" if slug == "home" else f"{slug}/")

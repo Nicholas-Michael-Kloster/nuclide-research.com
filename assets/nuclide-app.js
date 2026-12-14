@@ -427,9 +427,133 @@
     runScan();
   }
 
+  /* 3. Screenshot Gallery Category Filters */
+  function initGalleryFilter() {
+    var bars = document.querySelectorAll("[data-gallery-bar]");
+    for (var b = 0; b < bars.length; b += 1) {
+      (function (bar) {
+        var gridId = bar.getAttribute("data-gallery-bar") || "";
+        var grid = gridId ? document.getElementById(gridId) : null;
+        if (!grid) return;
+        var buttons = bar.querySelectorAll("[data-gallery-filter]");
+        var cards = grid.querySelectorAll("[data-shot-cat]");
+
+        function applyFilter(cat) {
+          for (var i = 0; i < buttons.length; i += 1) {
+            var isMatch = buttons[i].getAttribute("data-gallery-filter") === cat;
+            buttons[i].classList.toggle("is-active", isMatch);
+            buttons[i].setAttribute("aria-pressed", isMatch ? "true" : "false");
+          }
+          for (var j = 0; j < cards.length; j += 1) {
+            var cardCat = cards[j].getAttribute("data-shot-cat") || "";
+            var show = cat === "all" || cardCat === cat;
+            cards[j].classList.toggle("is-hidden", !show);
+          }
+        }
+
+        for (var k = 0; k < buttons.length; k += 1) {
+          (function (btn) {
+            btn.addEventListener("click", function () {
+              applyFilter(btn.getAttribute("data-gallery-filter") || "all");
+            });
+          })(buttons[k]);
+        }
+      })(bars[b]);
+    }
+  }
+
+  /* 4. Zero-Dependency Click-to-Zoom Screenshot Lightbox */
+  function initShotLightbox() {
+    var imgs = document.querySelectorAll(".app-shot-frame img");
+    if (!imgs.length) return;
+
+    var overlay = null;
+    var captionEl = null;
+    var closeBtn = null;
+    var zoomImg = null;
+
+    function closeBox() {
+      if (!overlay) return;
+      overlay.classList.add("is-hidden");
+      document.body.classList.remove("modal-open");
+    }
+
+    function ensureOverlay() {
+      if (overlay) return;
+      overlay = document.createElement("div");
+      overlay.className = "shot-lightbox is-hidden";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-label", "Expanded product screenshot");
+
+      var inner = document.createElement("div");
+      inner.className = "shot-lightbox-inner";
+
+      var topRow = document.createElement("div");
+      topRow.className = "shot-lightbox-bar";
+      captionEl = document.createElement("span");
+      captionEl.className = "shot-lightbox-caption";
+      closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "btn btn-on-dark shot-lightbox-close";
+      closeBtn.textContent = "Close";
+      topRow.appendChild(captionEl);
+      topRow.appendChild(closeBtn);
+
+      zoomImg = document.createElement("img");
+      zoomImg.className = "shot-lightbox-img";
+      zoomImg.alt = "";
+
+      inner.appendChild(topRow);
+      inner.appendChild(zoomImg);
+      overlay.appendChild(inner);
+      document.body.appendChild(overlay);
+
+      closeBtn.addEventListener("click", closeBox);
+      overlay.addEventListener("click", function (ev) {
+        if (ev.target === overlay) closeBox();
+      });
+    }
+
+    function openBox(src, title) {
+      ensureOverlay();
+      zoomImg.src = src;
+      zoomImg.alt = title;
+      captionEl.textContent = title;
+      overlay.classList.remove("is-hidden");
+      document.body.classList.add("modal-open");
+      closeBtn.focus();
+    }
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && overlay && !overlay.classList.contains("is-hidden")) {
+        closeBox();
+      }
+    });
+
+    for (var i = 0; i < imgs.length; i += 1) {
+      (function (img) {
+        img.setAttribute("tabindex", "0");
+        img.setAttribute("title", "Click to enlarge");
+        var card = img.closest(".shot-card");
+        var h3 = card ? card.querySelector("h3") : null;
+        var label = (h3 && h3.textContent) ? h3.textContent.trim() : (img.alt || "Product screenshot");
+        img.addEventListener("click", function () { openBox(img.src, label); });
+        img.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openBox(img.src, label);
+          }
+        });
+      })(imgs[i]);
+    }
+  }
+
   function bootAll() {
     initStoreCheckout();
     initLabHandoffDemo();
+    initGalleryFilter();
+    initShotLightbox();
   }
 
   if (document.readyState === "loading") {
