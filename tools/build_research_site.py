@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the v44 commercial website and Google Sites Full-Page Embeds.
+"""Build the v45 commercial website and Google Sites Full-Page Embeds.
 
-Pure Python 3 standard library. Direct product screenshots, immediate pricing,
-Zoe for Labs redaction demo. Zero filler titles, zero papers, zero SafeConvert, zero CDNs.
+Pure Python 3 standard library. Nuclide emblem, real product screenshots, immediate
+pricing, Zoe for Labs redaction demo. Zero filler titles, zero papers, zero SafeConvert.
 """
 
 from __future__ import annotations
@@ -97,6 +97,27 @@ EMBLEM_PATHS = (
     '<ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#D5DBD1"/>'
     '<ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#E9E3D3"/>'
     '</g></g>'
+)
+
+MARK_16CURVE_LIGHT_INNER = (
+    '<g stroke-width="8.8">'
+    '<ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#0E1012"/>'
+    '<ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#12181E"/>'
+    '<ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#15212A"/>'
+    '<ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#182A36"/>'
+    '<ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#1B3342"/>'
+    '<ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#1E3C4E"/>'
+    '<ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#21465A"/>'
+    '<ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#245066"/>'
+    '<ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#275A72"/>'
+    '<ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#2B647C"/>'
+    '<ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#2E6E86"/>'
+    '<ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#367992"/>'
+    '<ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#40859F"/>'
+    '<ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#4991AC"/>'
+    '<ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#53A4C2"/>'
+    '<ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#2E6E86"/>'
+    '</g>'
 )
 
 ARROW = (
@@ -226,6 +247,14 @@ def emblem(cls: str, size: int) -> str:
     )
 
 
+def emblem_light(cls: str, size: int) -> str:
+    return (
+        f'<svg class="{cls}" viewBox="0 0 1000 1000" width="{size}" height="{size}" fill="none" '
+        f'role="img" aria-label="Nuclide emblem" data-nuclide-brand="16curve-caustic" '
+        f'xmlns="http://www.w3.org/2000/svg"><title>Nuclide</title>{MARK_16CURVE_LIGHT_INNER}</svg>'
+    )
+
+
 def btn(ctx: Ctx, slug: str, text: str, kind: str) -> str:
     icon = f" {ARROW}" if kind == "btn-primary" else ""
     return f'<a class="btn {kind}" href="{ctx.page(slug)}"{ctx.internal_attrs()}>{text}{icon}</a>'
@@ -282,9 +311,14 @@ def body_home(ctx: Ctx) -> str:
 
     top = (
         '<section class="page-top">'
+        '<div class="home-top-row">'
+        '<div class="home-top-copy">'
         '<h1>Nuclide Workbench</h1>'
         '<p>Local security analysis and private lab AI that runs on your own hardware.</p>'
         f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}{btn(ctx, "zoe", "Zoe for Labs", "btn-secondary")}</div>'
+        '</div>'
+        f'<div class="home-emblem-wrap">{emblem_light("home-emblem-svg", 196)}</div>'
+        '</div>'
         f'<div class="app-shot-frame"><img src="{shot_lab}" width="960" height="614" alt="Nuclide Workbench desktop interface showing Lab Vault local redaction and re-hydration"></div>'
         '</section>'
     )
@@ -349,7 +383,7 @@ def body_store(ctx: Ctx) -> str:
 
     top = (
         '<section class="page-top" id="sec-store-pricing">'
-        '<h1>Pricing</h1>'
+        f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Pricing</h1></div>'
         '<p>Every plan includes all Nuclide Workbench tools and runs locally on your machines.</p>'
         f'{pricing_cards}'
         '</section>'
@@ -420,7 +454,7 @@ def body_zoe_labs(ctx: Ctx) -> str:
 
     top = (
         '<section class="page-top">'
-        '<h1>Zoe for Labs</h1>'
+        f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Zoe for Labs</h1></div>'
         '<p>Give every scientist in your lab a local AI workspace. Keep unpublished data in-house, and redact sensitive terms before sharing anything with Anthropic, Google, or OpenAI.</p>'
         f'<div class="cta-row"><a class="btn btn-primary" href="#lab-handoff-demo">Try Redaction Demo {ARROW}</a>{btn(ctx, "ablation", "Lab Pricing ($1,995/yr)", "btn-secondary")}</div>'
         f'<div class="app-shot-frame"><img src="{shot_lab}" width="960" height="614" alt="Zoe Lab Vault running locally inside Nuclide Workbench"></div>'
@@ -488,7 +522,7 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
 def body_about(ctx: Ctx) -> str:
     top = (
         '<section class="page-top">'
-        '<h1>About</h1>'
+        f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>About</h1></div>'
         '<p>Founded by Nicholas Michael Kloster. Local security analysis and private lab AI software.</p>'
         f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}<a class="btn btn-secondary" href="mailto:{CONTACT}">Email Sales</a></div>'
         '</section>'
@@ -581,7 +615,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         head
         + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n'
         + header(ctx, active_nav)
-        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v44">\n'
+        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v45">\n'
         + BODIES[slug](ctx)
         + "\n  </main>\n"
         + footer(ctx)
@@ -616,7 +650,7 @@ def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, ap
         + head_common(title, desc, EMBED_CSP)
         + f'  <link rel="canonical" href="{canon}">\n'
         + f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
-        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v44">\n'
+        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v45">\n'
         + BODIES[slug](ctx)
         + f"\n  </main>\n{foot}\n  <script>{safe_inline_script(app_js)}</script>\n</body>\n</html>\n"
     )

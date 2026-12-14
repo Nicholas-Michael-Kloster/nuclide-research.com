@@ -112,7 +112,8 @@ test("All 11 pages match v43 light canvas, 4-item commercial nav, pricing, and Z
     assert.ok(htmlStr.includes('name="theme-color" content="#FFFFFF"'), `${rel} missing #FFFFFF theme-color`);
     assert.ok(htmlStr.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing constitutional invariants`);
     assert.ok(htmlStr.includes("assets/nuclide-app.js"), `${rel} missing nuclide-app.js`);
-    assert.ok(htmlStr.includes('data-nuclide-build="v44"'), `${rel} missing v44 build stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-build="v45"'), `${rel} missing v45 build stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-brand="16curve-caustic"'), `${rel} missing Nuclide emblem`);
 
     const navMatch = htmlStr.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i);
     assert.ok(navMatch, `${rel} missing <nav>`);
@@ -151,7 +152,8 @@ test("Google Sites single-file embeds are self-contained v43 builds with zero ex
       const raw = fs.readFileSync(fp, "utf8");
       assertBalancedHtmlScripts(raw, `${subdir}/${slug}.html`);
       assert.ok(raw.includes("<style>") && raw.includes("<script>"), `${subdir}/${slug}.html missing inline CSS/JS`);
-      assert.ok(raw.includes('data-nuclide-build="v44"'), `${subdir}/${slug}.html missing v44 build stamp`);
+      assert.ok(raw.includes('data-nuclide-build="v45"'), `${subdir}/${slug}.html missing v45 build stamp`);
+      assert.ok(raw.includes('data-nuclide-brand="16curve-caustic"'), `${subdir}/${slug}.html missing Nuclide emblem`);
       assert.equal(/SafeConvert/i.test(raw), false, `${subdir}/${slug}.html must not contain SafeConvert`);
       assert.equal(/https?:\/\/(?:[a-z0-9-]+\.)?(?:github\.com|github\.io)\b/i.test(raw), false);
       assert.equal(/target=["']_top["']/i.test(raw), false);

@@ -2828,6 +2828,56 @@ h3 {
   letter-spacing: -0.03em;
 }
 
+.home-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.home-top-copy {
+  flex: 1 1 420px;
+}
+
+.home-emblem-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-emblem-svg {
+  display: block;
+  width: 196px;
+  height: 196px;
+}
+
+.page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.page-title-row h1 {
+  margin: 0;
+}
+
+.page-title-emblem {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .home-emblem-svg {
+    width: 128px;
+    height: 128px;
+  }
+}
+
 .page-top p {
   margin: 0 0 20px;
   font-size: 16.5px;

@@ -1,6 +1,6 @@
 # nuclide-research.com
 
-Static website builder and Google Sites embed compiler for **[www.nuclide-research.com](https://www.nuclide-research.com/)** (`v44`, real Nuclide Workbench screenshots, zero CDNs, zero external tracking).
+Static website builder and Google Sites embed compiler for **[www.nuclide-research.com](https://www.nuclide-research.com/)** (`v45`, Nuclide emblem, real Nuclide Workbench screenshots, zero CDNs, zero external tracking).
 
 ## Pages
 
