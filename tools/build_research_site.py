@@ -830,11 +830,20 @@ def body_evidence(ctx: Ctx) -> str:
         card("422-ELF Rootfs & Custom ARM64 Audit",
              "Partitioned 383 inventory ELFs (290 vendor agent + 90 device blobs + 3 /usr/local/bin) plus 39 userland ELFs across libuio.so, AMAC_Test, PeekPokeUio, and endeavourTest, flagging world-writable /dev/uio0..12 MMIO (Ablation commit ca6282b49133, 93/93 tests passing)."),
     ]) + "</div>"
+    daq_cards = '<div class="grid-3">' + "".join([
+        card("HSIO 0x8765 & Wupper DAQ (ablation daq)",
+             "Pure-Python CERN HSIO EtherType 0x8765 PCAP and Wireshark .txt/.txt.gz dissector with CCITT 0x1021 CRC-16 and ABCN/BCC bitstream decoding, paired with a pure-stdlib FELIX regmap YAML and Linux PCIe/DMA driver ioctl/mmap auditor."),
+        card("Wire Capture & GMII FIFO Forensics",
+             "Solved wireshark_funny_packet_5740.pcap (d5242173f9bf, 2,001 frames, slice 4000..6000: saved #1741 = live Frame 5740, sole unsolicited 0xd000 pre-ACK flush shifting Stream 1 +1 across 15 bursts) and 212,418-frame strobe_delay.txt.gz (6 GMII 0x6501/0x87ee byte-slips)."),
+        card("FELIX/Wupper DMA & Strip ASIC Lineage",
+             "Audited 37 regmap schemas (v5.5: 1,412 BAR0/1/2 regs, 4,924 bitfields), 870 HDL files, and 22 wupper/cmem_rcc findings (unchecked remap_pfn_range and 0666 DMA/XVC nodes), plus 44 ABCNx* SCTDAQ runs and ABCN/BCC (11,434 MOSFETs) to 130nm ABC130+HCC (Ablation commit 62ebc564eca6, 83/83 tests passing)."),
+    ]) + "</div>"
     return "\n".join([
         body_about(ctx),
         band("Industrial Control & Archive Verification", "Static PLC and supervisory binary verification with automatic personal-name redaction.", ics_cards, "ics-verification"),
         band("FPGA Debug-Probe & Fleet Verification", "Read-only bitstream, Versal PDI, U-Boot FIT, and debug-fabric auditing across multi-generation detector electronics.", fpga_cards, "fpga-verification"),
         band("ZynqMP AXI UIO & Rootfs Verification", "Four-layer Vivado Block Design, IP-XACT/VHDL register map, DTBO overlay, and custom ARM64 ELF correlation.", axi_cards, "axi-uio-verification"),
+        band("HSIO Wire Protocol, Wupper PCIe DMA & Strip ASIC Verification", "Layer-2 0x8765 Ethernet capture forensics, ring-0 PCIe DMA kernel-driver auditing, and front-end silicon evolution.", daq_cards, "hsio-wupper-verification"),
     ])
 
 
