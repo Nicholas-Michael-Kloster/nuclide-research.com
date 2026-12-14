@@ -117,7 +117,7 @@ def main() -> int:
 
                     checks = {
                         "canvas_light_ffffff": metrics["htmlBg"] == "rgb(255, 255, 255)" and metrics["bodyBg"] == "rgb(255, 255, 255)",
-                        "v43_build": metrics["buildAttr"] == "v43",
+                        "v44_build": metrics["buildAttr"] == "v44",
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
                         "exact_4_nav": metrics["navLinks"] == ["Home", "Pricing", "Zoe for Labs", "About"],

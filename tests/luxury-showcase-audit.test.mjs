@@ -45,7 +45,7 @@ function assertBalancedHtmlScripts(htmlStr, label) {
   assert.equal(openCount, closeCount, `${label} has mismatched <script> (${openCount}) vs </script> (${closeCount}) tags`);
 }
 
-test("v43 sales site structure, Stripe checkout config, and zero papers or SafeConvert", () => {
+test("v44 sales site structure, product screenshots, Stripe checkout config, and zero papers or SafeConvert", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
@@ -54,6 +54,9 @@ test("v43 sales site structure, Stripe checkout config, and zero papers or SafeC
   assert.ok(fs.existsSync(path.join(REPO_ROOT, "assets/nuclide-app.js")), "Missing nuclide-app.js");
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "assets/papers-corpus.js")), false, "papers-corpus.js must stay removed");
   assert.equal(fs.existsSync(path.join(REPO_ROOT, "assets/plates")), false, "SafeConvert plates must stay removed");
+  for (const shot of ["workbench-lab-vault.webp", "workbench-binary-explorer.webp", "workbench-firewall.webp", "workbench-forensics.webp"]) {
+    assert.ok(fs.existsSync(path.join(REPO_ROOT, "assets/screenshots", shot)), `Missing product screenshot ${shot}`);
+  }
   assert.ok(fs.existsSync(path.join(REPO_ROOT, "checkout-config.json")), "Missing checkout-config.json");
   assert.ok(fs.existsSync(path.join(REPO_ROOT, "tools/set_stripe_links.py")), "Missing tools/set_stripe_links.py");
 
@@ -109,7 +112,7 @@ test("All 11 pages match v43 light canvas, 4-item commercial nav, pricing, and Z
     assert.ok(htmlStr.includes('name="theme-color" content="#FFFFFF"'), `${rel} missing #FFFFFF theme-color`);
     assert.ok(htmlStr.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing constitutional invariants`);
     assert.ok(htmlStr.includes("assets/nuclide-app.js"), `${rel} missing nuclide-app.js`);
-    assert.ok(htmlStr.includes('data-nuclide-build="v43"'), `${rel} missing v43 build stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-build="v44"'), `${rel} missing v44 build stamp`);
 
     const navMatch = htmlStr.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i);
     assert.ok(navMatch, `${rel} missing <nav>`);
@@ -131,8 +134,12 @@ test("All 11 pages match v43 light canvas, 4-item commercial nav, pricing, and Z
     }
   }
 
+  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  assert.ok(homeHtml.includes("data:image/webp;base64,"), "Home page must include real product screenshots");
+
   const zoeHtml = fs.readFileSync(path.join(REPO_ROOT, "zoe/index.html"), "utf8");
   assert.ok(zoeHtml.includes('id="lab-handoff-demo"'), "Zoe for Labs missing interactive redaction demo");
+  assert.ok(zoeHtml.includes("data:image/webp;base64,"), "Zoe for Labs must include real Lab Vault screenshot");
 });
 
 test("Google Sites single-file embeds are self-contained v43 builds with zero external links", () => {
@@ -144,7 +151,7 @@ test("Google Sites single-file embeds are self-contained v43 builds with zero ex
       const raw = fs.readFileSync(fp, "utf8");
       assertBalancedHtmlScripts(raw, `${subdir}/${slug}.html`);
       assert.ok(raw.includes("<style>") && raw.includes("<script>"), `${subdir}/${slug}.html missing inline CSS/JS`);
-      assert.ok(raw.includes('data-nuclide-build="v43"'), `${subdir}/${slug}.html missing v43 build stamp`);
+      assert.ok(raw.includes('data-nuclide-build="v44"'), `${subdir}/${slug}.html missing v44 build stamp`);
       assert.equal(/SafeConvert/i.test(raw), false, `${subdir}/${slug}.html must not contain SafeConvert`);
       assert.equal(/https?:\/\/(?:[a-z0-9-]+\.)?(?:github\.com|github\.io)\b/i.test(raw), false);
       assert.equal(/target=["']_top["']/i.test(raw), false);

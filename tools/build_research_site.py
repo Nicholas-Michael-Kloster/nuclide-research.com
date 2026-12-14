@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Build the v43 commercial website and Google Sites Full-Page Embeds.
+"""Build the v44 commercial website and Google Sites Full-Page Embeds.
 
-Pure Python 3 standard library. Plain-English sales focus: Nuclide Workbench and
-Zoe for Research Labs. Zero research papers, zero SafeConvert, zero CDNs, zero em dashes.
+Pure Python 3 standard library. Direct product screenshots, immediate pricing,
+Zoe for Labs redaction demo. Zero filler titles, zero papers, zero SafeConvert, zero CDNs.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime
 import html
 import json
@@ -43,37 +44,37 @@ NAV_ITEMS = [
 PAGES = [
     ("home", "index.html", "home",
      "Nuclide Research",
-     "Private local AI for research labs and security software for engineering teams."),
+     "Nuclide Workbench: local security analysis and private local AI for engineering teams and research labs."),
     ("ablation", "ablation/index.html", "ablation",
-     "Pricing · Nuclide Workbench",
-     "License Nuclide Workbench: $299 Individual Pro, $1,995/yr Team or Lab (5 seats), $6,000/yr Enterprise (25 seats), or book an on-site setup."),
+     "Pricing",
+     "Nuclide Workbench pricing: $299 Pro, $1,995/yr Team / Lab (5 seats), $6,000/yr Enterprise (25 seats)."),
     ("store", "store/index.html", "ablation",
-     "Pricing · Nuclide Workbench",
-     "Buy Nuclide Workbench Pro ($299), Team/Lab ($1,995/yr), Enterprise ($6,000/yr), or On-Site Setup Sprint."),
+     "Pricing",
+     "Nuclide Workbench pricing: $299 Pro, $1,995/yr Team / Lab, $6,000/yr Enterprise."),
     ("pricing", "pricing/index.html", "ablation",
-     "Pricing · Nuclide Workbench",
-     "Compare Individual Pro ($299), Team/Lab ($1,995/yr), and Enterprise ($6,000/yr) plans."),
+     "Pricing",
+     "Nuclide Workbench pricing: $299 Pro, $1,995/yr Team / Lab, $6,000/yr Enterprise."),
     ("download", "download/index.html", "ablation",
-     "Pricing · Nuclide Workbench",
-     "License and download Nuclide Workbench for your workstation, team, or research lab."),
+     "Pricing",
+     "Nuclide Workbench plans and ordering."),
     ("projects", "projects/index.html", "ablation",
-     "Pricing · Nuclide Workbench",
-     "Nuclide Workbench plans for individual engineers, 5-seat teams or labs, and 25-seat enterprise sites."),
+     "Pricing",
+     "Nuclide Workbench plans and ordering."),
     ("zoe", "zoe/index.html", "zoe",
-     "Zoe for Labs · Private Local AI",
-     "Use AI in your research lab without uploading unpublished work to cloud AI providers. Local workspaces plus selective redaction."),
+     "Zoe for Labs",
+     "Run AI locally across your lab and redact sensitive terms before sharing anything with external AI."),
     ("research", "research/index.html", "zoe",
-     "Zoe for Labs · Private Local AI",
-     "Private local AI for research labs with isolated per-researcher workspaces and selective redaction."),
+     "Zoe for Labs",
+     "Run AI locally across your lab and redact sensitive terms before sharing anything with external AI."),
     ("about", "about/index.html", "about",
-     "About & Contact",
-     "Independent software studio building local-first AI for labs and offline security tools."),
+     "About",
+     "Nuclide Research contact and track record."),
     ("capabilities", "capabilities/index.html", "about",
-     "About & Contact",
-     "Independent software studio building local-first AI for labs and offline security tools."),
+     "About",
+     "Nuclide Research contact and track record."),
     ("evidence", "evidence/index.html", "about",
-     "About & Contact",
-     "Track record, Cisco PSIRT disclosures, and direct purchasing contact."),
+     "About",
+     "Nuclide Research contact and track record."),
 ]
 
 EMBLEM_PATHS = (
@@ -116,80 +117,65 @@ WORKBENCH_TIERS = [
         "id": "workbench-pro",
         "badge": "INDIVIDUAL",
         "platform": "1 Seat",
-        "title": "Nuclide Workbench Pro",
+        "title": "Pro",
         "price_display": "$299",
         "unit": "one-time",
-        "note": "Includes 1 year of updates + Zoe extras",
-        "hook": "For solo engineers and researchers who want the complete local suite.",
+        "note": "1 year of updates included",
+        "hook": "Complete Nuclide Workbench for one engineer or researcher.",
         "dark": False,
         "featured": True,
         "cta_label": "Buy Pro · $299",
         "stripe_cta_label": "Checkout · $299",
         "secondary_label": "Configure Order",
         "bullets": [
-            "All 6 tools: Binary Analysis, AI Tool Firewall, Agent Forensics, Encryption Auditor, Private Lab Vault, and Zoe Local Assistant.",
-            "Includes Zoe mobile and desktop extras.",
-            "Runs locally on Linux, macOS, and Windows with no internet required.",
-            "1 seat with 12 months of updates.",
+            "Binary Analysis, AI Tool Firewall, Forensics Ledger, Encryption Auditor, and Private Lab Vault.",
+            "Includes Zoe desktop and mobile extras.",
+            "Runs locally on Linux, macOS, and Windows.",
+            "1 seat.",
         ],
     },
     {
         "id": "workbench-team",
         "badge": "MOST POPULAR",
         "platform": "5 Seats",
-        "title": "Team / Research Lab",
+        "title": "Team / Lab",
         "price_display": "$1,995",
         "unit": "/ year",
-        "note": "For security teams or 5-person research labs",
-        "hook": "Give 5 team members or lab scientists private local tools and shared security checks.",
+        "note": "Security team or 5-person lab",
+        "hook": "5 seats with isolated lab workspaces, redaction audit logs, and CI checks.",
         "dark": True,
         "featured": True,
-        "cta_label": "Order Team · $1,995/yr",
+        "cta_label": "Buy Team · $1,995/yr",
         "stripe_cta_label": "Subscribe · $1,995/yr",
-        "secondary_label": "Configure / Copy Quote",
+        "secondary_label": "Request Quote",
         "bullets": [
-            "5 seats for Nuclide Workbench desktop and command-line tools.",
-            "5 isolated Zoe Lab Vault workspaces with local redaction and audit logs.",
-            "Automated security and encryption checks for your build pipeline.",
-            "Priority email support and team release packages.",
+            "5 seats for Nuclide Workbench desktop and CLI.",
+            "5 isolated Zoe Lab Vault workspaces with local redaction.",
+            "Automated security and encryption scans in CI.",
+            "Priority email support.",
         ],
     },
     {
         "id": "workbench-enterprise",
         "badge": "SITE LICENSE",
         "platform": "25 Seats",
-        "title": "Enterprise / Institute",
+        "title": "Enterprise",
         "price_display": "$6,000",
         "unit": "/ year",
-        "note": "Net-30 invoicing & direct onboarding",
-        "hook": "For research institutes and security organizations deploying strictly on-premises.",
+        "note": "Net-30 invoice or card",
+        "hook": "25 on-premises seats with custom redaction lists and direct onboarding.",
         "dark": False,
         "featured": False,
         "cta_label": "Order Enterprise · $6,000/yr",
         "stripe_cta_label": "Subscribe · $6,000/yr",
-        "secondary_label": "Generate Net-30 Quote",
+        "secondary_label": "Net-30 Quote",
         "bullets": [
-            "Up to 25 seats (expandable) for security teams or multi-lab institutes.",
-            "Custom redaction wordlists and custom file-format support.",
-            "Direct onboarding support and vendor security documentation.",
-            "Pay by Net-30 purchase order, invoice, wire, or card.",
+            "25 seats (expandable) for organizations and research institutes.",
+            "Custom redaction wordlists and file-format support.",
+            "Direct onboarding and vendor security docs.",
+            "Net-30 PO, invoice, wire, or card.",
         ],
     },
-]
-
-WORKBENCH_MODULES = [
-    ("01", "Binary Analysis (ABLATION)",
-     "Inspect firmware and compiled programs locally to locate security bugs and lower cloud AI review costs."),
-    ("02", "AI Tool Firewall (KEVLAR)",
-     "Sits between your AI assistant and third-party tools to block prompt injections and stop credential leaks."),
-    ("03", "Agent & Host Forensics (CEROTTO)",
-     "Shows what an AI agent and computer actually ran on one clear, verifiable timeline."),
-    ("04", "Encryption Auditor (CryptoGate)",
-     "Finds weak or outdated encryption across code and documents before compliance audits."),
-    ("05", "Private Lab Vault (Zoe Lab Vault)",
-     "Local workspaces for every scientist in the lab, plus local redaction before sharing selected text with external AI."),
-    ("06", "Zoe Local Assistant",
-     "Run local AI workflows on your own machines with no cloud accounts, no per-seat cloud fees, and zero telemetry."),
 ]
 
 CVES = [
@@ -226,6 +212,12 @@ def load_checkout_config() -> dict[str, object]:
     return {"stripe_payment_link": "", "stripe_links": {}, "sales_email": CONTACT}
 
 
+def load_shot_data_uri(filename: str) -> str:
+    raw = (REPO_ROOT / "assets" / "screenshots" / filename).read_bytes()
+    b64 = base64.b64encode(raw).decode("ascii")
+    return f"data:image/webp;base64,{b64}"
+
+
 def emblem(cls: str, size: int) -> str:
     return (
         f'<svg class="{cls}" viewBox="0 0 1000 1000" width="{size}" height="{size}" fill="none" '
@@ -244,24 +236,13 @@ def card(title: str, body: str, extra: str = "", featured: bool = False) -> str:
     return f'<div class="{cls}"><h3>{title}</h3><p>{body}</p>{extra}</div>'
 
 
-def band(label: str, heading: str, desc: str, inner: str, hid: str) -> str:
+def band(heading: str, desc: str, inner: str, hid: str) -> str:
     d = f'<p class="band-desc">{desc}</p>' if desc else ""
     return (
         f'<section class="band" id="sec-{hid}" aria-labelledby="{hid}">'
-        f'<div class="band-head"><p class="band-label">{label}</p><h2 id="{hid}">{heading}</h2>{d}</div>'
+        f'<div class="band-head"><h2 id="{hid}">{heading}</h2>{d}</div>'
         f'{inner}</section>'
     )
-
-
-def hero(eyebrow: str, h1: str, sub: str, ctas: str = "", stage_html: str = "") -> str:
-    row = f'<div class="cta-row">{ctas}</div>' if ctas else ""
-    inner = (
-        f'<div class="hero-split"><div class="hero-copy"><p class="eyebrow">{eyebrow}</p>'
-        f'<h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}</div>{stage_html}</div>'
-        if stage_html
-        else f'<p class="eyebrow">{eyebrow}</p><h1>{h1}</h1><p class="hero-sub">{sub}</p>{row}'
-    )
-    return f'<section class="hero"><div class="hero-frame"><div class="hero-frame-main">{inner}</div></div></section>'
 
 
 def render_tier_card(tier: dict[str, object], stripe_links: dict[str, str], worker_url: str) -> str:
@@ -293,44 +274,45 @@ def render_tier_card(tier: dict[str, object], stripe_links: dict[str, str], work
     )
 
 
-def render_home_price_card(ctx: Ctx) -> str:
-    return (
-        '<aside class="store-spec-card" aria-label="Plans at a glance">'
-        '<div class="store-spec-head"><strong>Plans</strong><span>Pricing</span></div>'
-        '<ul class="store-spec-list">'
-        '<li><span class="store-spec-k">Pro (1 Seat)</span><span class="store-spec-v">$299 one-time</span></li>'
-        '<li><span class="store-spec-k">Team / Lab (5 Seats)</span><span class="store-spec-v">$1,995 / year</span></li>'
-        '<li><span class="store-spec-k">Enterprise (25 Seats)</span><span class="store-spec-v">$6,000 / year</span></li>'
-        '<li><span class="store-spec-k">On-Site Setup</span><span class="store-spec-v">$5,000 - $15,000</span></li>'
-        '</ul>'
-        '<div class="store-spec-foot">'
-        '<span>Runs locally on your machine</span>'
-        f'<a class="btn-inline-sm" href="{ctx.page("ablation")}"{ctx.internal_attrs()}>Compare Plans</a>'
-        '</div></aside>'
+def body_home(ctx: Ctx) -> str:
+    shot_lab = load_shot_data_uri("workbench-lab-vault.webp")
+    shot_bin = load_shot_data_uri("workbench-binary-explorer.webp")
+    shot_fw = load_shot_data_uri("workbench-firewall.webp")
+    shot_dfir = load_shot_data_uri("workbench-forensics.webp")
+
+    top = (
+        '<section class="page-top">'
+        '<h1>Nuclide Workbench</h1>'
+        '<p>Local security analysis and private lab AI that runs on your own hardware.</p>'
+        f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}{btn(ctx, "zoe", "Zoe for Labs", "btn-secondary")}</div>'
+        f'<div class="app-shot-frame"><img src="{shot_lab}" width="960" height="614" alt="Nuclide Workbench desktop interface showing Lab Vault local redaction and re-hydration"></div>'
+        '</section>'
     )
 
-
-def body_home(ctx: Ctx) -> str:
-    out = [hero(
-        "Local-First AI &amp; Security Software",
-        "Keep sensitive work on your own machines.",
-        "Nuclide Workbench gives security teams local analysis tools and gives research labs private local AI with controlled redaction before using external AI.",
-        btn(ctx, "ablation", "See Pricing", "btn-primary")
-        + btn(ctx, "zoe", "Zoe for Labs", "btn-secondary"),
-        stage_html=render_home_price_card(ctx),
-    )]
-
-    products = '<div class="grid-2">' + "".join([
-        card("Nuclide Workbench",
-             "Binary analysis, AI tool firewall, agent forensics, encryption auditing, and private lab workspaces in one local package. Starts at $299.",
-             f'<div class="card-foot">{btn(ctx, "ablation", "View Pricing & Buy", "btn-primary")}</div>',
-             featured=True),
-        card("Zoe for Research Labs",
-             "Let every scientist in the lab use local AI without handing unpublished research to Anthropic, Google, or OpenAI. Redact sensitive terms before sharing anything outside.",
-             f'<div class="card-foot">{btn(ctx, "zoe", "Try Lab Redaction Demo", "btn-secondary")}</div>',
-             featured=True),
-    ]) + "</div>"
-    out.append(band("Products", "What we build.", "", products, "home-products"))
+    shots_grid = (
+        '<div class="grid-2">'
+        '<div class="shot-card">'
+        f'<div class="app-shot-frame"><img src="{shot_bin}" width="960" height="500" alt="Nuclide Binary Explorer showing project tree and interactive ring graph"></div>'
+        '<h3>Binary Analysis (ABLATION)</h3>'
+        '<p>Inspect firmware and binaries locally to locate security bugs and lower cloud AI costs.</p>'
+        '</div>'
+        '<div class="shot-card">'
+        f'<div class="app-shot-frame"><img src="{shot_fw}" width="960" height="614" alt="Nuclide MCP Firewall auditing JSON server config and flagging unpinned package execution"></div>'
+        '<h3>AI Tool Firewall (KEVLAR)</h3>'
+        '<p>Audit MCP server configs, block prompt injections, and stop credential leaks before tool calls run.</p>'
+        '</div>'
+        '<div class="shot-card">'
+        f'<div class="app-shot-frame"><img src="{shot_dfir}" width="960" height="614" alt="Nuclide Forensic Case Ledger showing verified hash-chained investigation timeline"></div>'
+        '<h3>Forensic Ledger (CEROTTO)</h3>'
+        '<p>Tamper-evident investigation timeline uniting agent activity, tool calls, and host events.</p>'
+        '</div>'
+        '<div class="shot-card">'
+        f'<div class="app-shot-frame"><img src="{shot_lab}" width="960" height="614" alt="Nuclide Lab Vault redacting synthetic gene targets, compound IDs, and sequences locally"></div>'
+        '<h3>Private Lab Vault (Zoe)</h3>'
+        '<p>Keep unpublished lab data local. Redact sequences, IDs, and project names before using external AI.</p>'
+        '</div>'
+        '</div>'
+    )
 
     proofs = '<div class="proof-strip" aria-label="Published Cisco security advisories">' + "".join(
         f'<div class="proof-card {"proof-card-crit" if crit else "proof-card-high"}">'
@@ -338,14 +320,12 @@ def body_home(ctx: Ctx) -> str:
         f'<p class="proof-title">{product}</p><p class="proof-meta">{what}</p></div>'
         for cve, sev, crit, product, what in CVES
     ) + "</div>"
-    out.append(band(
-        "Track Record",
-        "Adopted internally by Cisco PSIRT.",
-        "Six security vulnerabilities found with our tools and coordinated with Cisco PSIRT.",
-        proofs,
-        "home-trust",
-    ))
-    return "\n".join(out)
+
+    return "\n".join([
+        top,
+        band("Inside Nuclide Workbench", "One desktop app and CLI. Starts at $299.", shots_grid, "home-shots"),
+        band("Cisco PSIRT Disclosures", "Six vulnerabilities reported and coordinated; adopted internally by Cisco PSIRT.", proofs, "home-trust"),
+    ])
 
 
 def body_store(ctx: Ctx) -> str:
@@ -358,56 +338,43 @@ def body_store(ctx: Ctx) -> str:
     stripe_links_json = json.dumps(stripe_links, separators=(",", ":"))
     has_online = any(v.startswith("https://") for v in stripe_links.values()) or worker_url.startswith("https://")
     mode_note = (
-        "Opens Stripe Checkout for immediate card payment."
+        "Opens Stripe Checkout for card payment."
         if has_online
-        else f"Opens a pre-filled order email to {esc(sales_email)} for Stripe invoice or Net-30 billing."
+        else f"Opens a pre-filled email to {esc(sales_email)} for Stripe invoice or Net-30 billing."
     )
-
-    out = [hero(
-        "Nuclide Workbench",
-        "Buy once for yourself, or license your team.",
-        "Every plan includes all six local tools with no tracking or cloud lock-in.",
-        '<a class="btn btn-primary" href="#sec-store-pricing">Choose a Plan ' + ARROW + "</a>"
-        + '<a class="btn btn-secondary" href="#ablation-store-checkout">Request Invoice</a>',
-    )]
 
     pricing_cards = '<div class="grid-3 pricing-ladder">' + "".join(
         render_tier_card(tier, stripe_links, worker_url) for tier in WORKBENCH_TIERS
     ) + "</div>"
-    out.append(band("Pricing", "Plans.", "", pricing_cards, "store-pricing"))
 
-    mod_cards = '<div class="grid-2">' + "".join(
-        f'<div class="card"><span class="tier-badge">TOOL {num}</span><h3>{title}</h3><p>{desc}</p></div>'
-        for num, title, desc in WORKBENCH_MODULES
-    ) + "</div>"
-    out.append(band("Included in Every Plan", "Six tools in one package.", "", mod_cards, "store-modules"))
+    top = (
+        '<section class="page-top" id="sec-store-pricing">'
+        '<h1>Pricing</h1>'
+        '<p>Every plan includes all Nuclide Workbench tools and runs locally on your machines.</p>'
+        f'{pricing_cards}'
+        '</section>'
+    )
 
     sprint_link = stripe_links.get("audit-sprint", "")
     sprint_live = sprint_link.startswith("https://") or worker_url.startswith("https://")
-    sprint_cta = "Pay $5,000 Deposit" if sprint_live else "Book Setup Sprint ($5,000 Deposit)"
+    sprint_cta = "Pay $5,000 Deposit" if sprint_live else "Book Setup ($5,000 Deposit)"
     sprint_card = (
         '<div class="card product-card card-featured" id="tier-audit-sprint" data-tier-card="audit-sprint">'
-        '<div class="product-top"><span class="tier-badge tier-badge-accent">HANDS-ON SETUP</span><span class="platform-pill">1-2 Weeks</span></div>'
+        '<div class="product-top"><span class="tier-badge tier-badge-accent">DIRECT INSTALLATION</span><span class="platform-pill">1-2 Weeks</span></div>'
         '<h3>On-Site Setup Sprint</h3>'
         '<div class="price-line"><span class="price-num">$5,000 - $15,000</span><span class="price-unit">fixed scope</span></div>'
-        '<p class="why-hook">Direct installation for security teams or research labs moving sensitive AI work onto local hardware.</p>'
-        '<ul class="feature-list">'
-        f'<li>{CHECK}<span>Install Nuclide Workbench and local AI models on your machines.</span></li>'
-        f'<li>{CHECK}<span>Configure custom redaction wordlists for your lab or security workflow.</span></li>'
-        f'<li>{CHECK}<span>Hands-on training and full handoff for your team.</span></li>'
-        '</ul>'
+        '<p class="why-hook">Hands-on installation of Nuclide Workbench, local AI models, and custom lab redaction lists on your hardware.</p>'
         '<div class="card-foot">'
         f'<button type="button" class="btn btn-primary" data-checkout-sku="audit-sprint">{esc(sprint_cta)} {ARROW}</button>'
         '<button type="button" class="btn btn-secondary" data-select-tier="audit-sprint">Request Quote</button>'
         '</div></div>'
     )
-    out.append(band("Direct Setup", "Hands-on installation.", "", sprint_card, "store-sprint"))
 
     tier_chips_html = "".join([
         '<button type="button" class="cart-chip is-active" data-tier-toggle="workbench-pro" aria-pressed="true"><span>Pro (1 Seat)</span><span class="cart-chip-price">$299</span></button>',
         '<button type="button" class="cart-chip" data-tier-toggle="workbench-team" aria-pressed="false"><span>Team / Lab (5 Seats)</span><span class="cart-chip-price">$1,995/yr</span></button>',
         '<button type="button" class="cart-chip" data-tier-toggle="workbench-enterprise" aria-pressed="false"><span>Enterprise (25 Seats)</span><span class="cart-chip-price">$6,000/yr</span></button>',
-        '<button type="button" class="cart-chip" data-tier-toggle="audit-sprint" aria-pressed="false"><span>Setup Sprint (Deposit)</span><span class="cart-chip-price">$5,000</span></button>',
+        '<button type="button" class="cart-chip" data-tier-toggle="audit-sprint" aria-pressed="false"><span>On-Site Setup (Deposit)</span><span class="cart-chip-price">$5,000</span></button>',
     ])
 
     checkout_html = f"""<div id="ablation-store-checkout" class="checkout-panel" data-stripe-url="{esc(stripe_url)}" data-worker-url="{esc(worker_url)}" data-stripe-links="{esc(stripe_links_json)}" data-sales-email="{esc(sales_email)}">
@@ -440,40 +407,46 @@ def body_store(ctx: Ctx) -> str:
     <div id="store-checkout-status" class="copy-feedback" role="status" aria-live="polite"></div>
   </div>
 </div>"""
-    out.append(band("Checkout", "Buy online or request a Net-30 invoice.", "", checkout_html, "store-checkout"))
-    return "\n".join(out)
+
+    return "\n".join([
+        top,
+        band("On-Site Setup", "", sprint_card, "store-sprint"),
+        band("Checkout", "", checkout_html, "store-checkout"),
+    ])
 
 
 def body_zoe_labs(ctx: Ctx) -> str:
-    out = [hero(
-        "Zoe for Research Labs",
-        "Use AI in your lab without uploading unpublished research.",
-        "Give every person in the lab a private local AI workspace powered by Zoe and the 9 Sisters. Keep raw data on lab hardware, and redact sensitive terms locally before sharing only selected parts with external AI.",
-        '<a class="btn btn-primary" href="#sec-zoe-lab-vault">Try Redaction Demo ' + ARROW + "</a>"
-        + btn(ctx, "ablation", "Lab Pricing ($1,995/yr)", "btn-secondary"),
-    )]
+    shot_lab = load_shot_data_uri("workbench-lab-vault.webp")
+
+    top = (
+        '<section class="page-top">'
+        '<h1>Zoe for Labs</h1>'
+        '<p>Give every scientist in your lab a local AI workspace. Keep unpublished data in-house, and redact sensitive terms before sharing anything with Anthropic, Google, or OpenAI.</p>'
+        f'<div class="cta-row"><a class="btn btn-primary" href="#lab-handoff-demo">Try Redaction Demo {ARROW}</a>{btn(ctx, "ablation", "Lab Pricing ($1,995/yr)", "btn-secondary")}</div>'
+        f'<div class="app-shot-frame"><img src="{shot_lab}" width="960" height="614" alt="Zoe Lab Vault running locally inside Nuclide Workbench"></div>'
+        '</section>'
+    )
 
     steps = '<div class="grid-3">' + "".join([
-        card("1. Private Workspace Per Person",
-             "Every scientist works locally with Zoe and 9 specialized helpers covering sequences, 3D imaging, math, optics, privacy checks, figures, and local notes. Nothing uploads silently."),
-        card("2. Share Only With Chosen Teammates",
-             "Combine selected summaries into a shared lab meeting view when collaborating, then split back to private notebooks with no data bleed."),
-        card("3. Redact Before Using External AI",
-             "Need Anthropic, Google, or OpenAI to fix a script or edit a paragraph? Redact sequences, compound IDs, sample IDs, file paths, and custom lab names locally first, copy only the clean prompt, then swap your real names back locally."),
+        card("1. Isolated Local Workspaces",
+             "Every person in the lab runs Zoe and 9 specialized helpers locally for sequences, 3D imaging, math, optics, privacy checks, figures, and notes."),
+        card("2. Controlled Teammate Sharing",
+             "Combine chosen summaries for shared lab meetings without mixing individual notebooks."),
+        card("3. Redact Before Cloud AI",
+             "Replace sequences, compound IDs, sample IDs, file paths, and custom lab names with placeholders locally, then swap real names back locally when the reply returns."),
     ]) + "</div>"
 
     lab_demo_html = """<div id="lab-handoff-demo" class="lab-demo-panel" aria-label="Interactive Lab Redaction Demo">
-  <span class="tier-badge tier-badge-accent">LIVE DEMO &middot; RUNS LOCALLY IN YOUR BROWSER</span>
-  <h3>Test Local Redaction &amp; Re-Hydration</h3>
-  <p class="band-desc mb-20">Edit the protected words or draft text on the left. Nothing leaves your computer.</p>
+  <span class="tier-badge tier-badge-accent">LIVE BROWSER DEMO &middot; ZERO NETWORK CALLS</span>
+  <h3>Test Local Redaction</h3>
   <div class="lab-demo-grid">
     <div>
       <div class="field-group">
-        <label class="field-label" for="lab-protected-terms">Lab Protected Words (comma-separated)</label>
+        <label class="field-label" for="lab-protected-terms">Protected Words (comma-separated)</label>
         <input id="lab-protected-terms" class="text-input" type="text" value="GENE-NOVEL-42, Assay-X7">
       </div>
       <div class="field-group">
-        <label class="field-label" for="lab-draft-input">Your Raw Draft (stays on your machine)</label>
+        <label class="field-label" for="lab-draft-input">Raw Draft (stays local)</label>
         <textarea id="lab-draft-input" class="lab-textarea" rows="5">Fix our Python chart script for GENE-NOVEL-42 in Assay-X7.
 Data file: /home/researcher/bench/plate7_assay.csv (IRB-2026-0412).
 Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textarea>
@@ -484,7 +457,7 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
       </div>
     </div>
     <div>
-      <span class="field-label">Clean Version (safe to paste into external AI)</span>
+      <span class="field-label">Clean Prompt (safe for external AI)</span>
       <pre id="lab-sanitized-output" class="lab-output-box"></pre>
       <div id="lab-redaction-stats" class="lab-stat-row" aria-live="polite"></div>
       <div class="cta-row">
@@ -492,43 +465,44 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
         <button type="button" id="lab-rehydrate-btn" class="btn btn-quiet">Restore Real Names Locally</button>
       </div>
       <div id="lab-rehydrate-wrap" class="lab-rehydrate-box is-hidden">
-        <span class="field-label">Restored Reply (tokens swapped back locally)</span>
+        <span class="field-label">Restored Reply</span>
         <pre id="lab-rehydrated-output" class="lab-output-box"></pre>
       </div>
     </div>
   </div>
 </div>"""
 
-    out.append(band("How It Works", "Local-first by default. External AI only when you approve.", "", steps + lab_demo_html, "zoe-lab-vault"))
-
     cta_cards = '<div class="grid-3">' + "".join([
-        card("Individual Pro ($299)", "1 researcher seat, one-time payment.", f'<div class="card-foot">{btn(ctx, "ablation", "Buy Pro", "btn-secondary")}</div>'),
-        card("Research Lab Team ($1,995/yr)", "5 isolated researcher seats + audit logs.", f'<div class="card-foot">{btn(ctx, "ablation", "Order Team", "btn-primary")}</div>', featured=True),
-        card("Institute Site ($6,000/yr)", "25 on-prem seats + custom redaction lists + Net-30 PO.", f'<div class="card-foot">{btn(ctx, "ablation", "Order Site", "btn-secondary")}</div>'),
+        card("Pro ($299)", "1 seat, one-time.", f'<div class="card-foot">{btn(ctx, "ablation", "Buy Pro", "btn-secondary")}</div>'),
+        card("Team / Lab ($1,995/yr)", "5 lab seats + audit logs.", f'<div class="card-foot">{btn(ctx, "ablation", "Buy Team", "btn-primary")}</div>', featured=True),
+        card("Enterprise ($6,000/yr)", "25 seats + custom redaction lists + Net-30 PO.", f'<div class="card-foot">{btn(ctx, "ablation", "Order Site", "btn-secondary")}</div>'),
     ]) + "</div>"
-    out.append(band("Lab Licensing", "Bring Zoe to your lab.", "", cta_cards, "zoe-lab-pricing"))
-    return "\n".join(out)
+
+    return "\n".join([
+        top,
+        band("How It Works", "", steps + lab_demo_html, "zoe-lab-vault"),
+        band("Lab Plans", "", cta_cards, "zoe-lab-pricing"),
+    ])
 
 
 def body_about(ctx: Ctx) -> str:
-    out = [hero(
-        "About",
-        "Private AI and security software.",
-        "Founded by Nicholas Michael Kloster. We build practical local-first tools for security engineers and independent research labs.",
-        btn(ctx, "ablation", "See Pricing", "btn-primary")
-        + f'<a class="btn btn-secondary" href="mailto:{CONTACT}">Email Sales</a>',
-    )]
+    top = (
+        '<section class="page-top">'
+        '<h1>About</h1>'
+        '<p>Founded by Nicholas Michael Kloster. Local security analysis and private lab AI software.</p>'
+        f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}<a class="btn btn-secondary" href="mailto:{CONTACT}">Email Sales</a></div>'
+        '</section>'
+    )
 
     cards = '<div class="grid-3">' + "".join([
-        card("Security Track Record",
+        card("Track Record",
              "Reported 6 vulnerabilities to Cisco PSIRT (including Critical flaws), followed by internal adoption by Cisco PSIRT."),
-        card("Direct Sales &amp; Invoices",
-             f'Questions, Net-30 purchase orders, and on-site lab setup requests: <a href="mailto:{CONTACT}">{CONTACT}</a>.'),
-        card("Clear Boundaries",
+        card("Contact",
+             f'Licensing, Net-30 purchase orders, and on-site setup: <a href="mailto:{CONTACT}">{CONTACT}</a>.'),
+        card("Scope",
              "Advisory software only. Not medical, clinical, or legal advice. Biological models require independent lab validation."),
     ]) + "</div>"
-    out.append(band("Company", "Straightforward software, direct support.", "", cards, "about-info"))
-    return "\n".join(out)
+    return "\n".join([top, band("Company", "", cards, "about-info")])
 
 
 BODIES = {
@@ -607,7 +581,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         head
         + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n'
         + header(ctx, active_nav)
-        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v43">\n'
+        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v44">\n'
         + BODIES[slug](ctx)
         + "\n  </main>\n"
         + footer(ctx)
@@ -642,7 +616,7 @@ def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, ap
         + head_common(title, desc, EMBED_CSP)
         + f'  <link rel="canonical" href="{canon}">\n'
         + f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
-        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v43">\n'
+        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v44">\n'
         + BODIES[slug](ctx)
         + f"\n  </main>\n{foot}\n  <script>{safe_inline_script(app_js)}</script>\n</body>\n</html>\n"
     )

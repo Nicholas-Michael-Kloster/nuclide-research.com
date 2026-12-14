@@ -2814,6 +2814,71 @@ h3 {
   }
 }
 
+/* =========================================================================
+ * Product Screenshots & Direct Commercial Page Header (v44)
+ * ========================================================================= */
+.page-top {
+  padding: 40px 0 28px;
+}
+
+.page-top h1 {
+  margin: 0 0 10px;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.page-top p {
+  margin: 0 0 20px;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+}
+
+.app-shot-frame {
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(14, 16, 18, 0.08);
+  margin-top: 22px;
+}
+
+.app-shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shot-card .app-shot-frame {
+  margin-top: 0;
+  box-shadow: 0 4px 14px rgba(14, 16, 18, 0.06);
+}
+
+.shot-card h3 {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.shot-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
 @media (max-width: 640px) {
   .stack-table thead {
     display: none;
