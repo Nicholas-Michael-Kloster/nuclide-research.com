@@ -2753,7 +2753,7 @@ h3 {
 
 .lab-textarea {
   width: 100%;
-  min-height: 132px;
+  min-height: 188px;
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid var(--hairline);
@@ -2763,6 +2763,7 @@ h3 {
   font-size: 12.5px;
   line-height: 1.5;
   resize: none;
+  overflow: visible;
   box-sizing: border-box;
 }
 

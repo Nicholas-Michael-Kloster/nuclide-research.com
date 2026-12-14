@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the v45 commercial website and Google Sites Full-Page Embeds.
+"""Build the v46 commercial website and Google Sites Full-Page Embeds.
 
-Pure Python 3 standard library. Nuclide emblem, real product screenshots, immediate
-pricing, Zoe for Labs redaction demo. Zero filler titles, zero papers, zero SafeConvert.
+Pure Python 3 standard library. Nuclide emblem, 9 real product screenshots across Home,
+Pricing, and Zoe for Labs, immediate pricing, interactive local redaction demo.
 """
 
 from __future__ import annotations
@@ -303,11 +303,26 @@ def render_tier_card(tier: dict[str, object], stripe_links: dict[str, str], work
     )
 
 
+def shot_card(src: str, width: int, height: int, alt: str, title: str, desc: str) -> str:
+    return (
+        '<div class="shot-card">'
+        f'<div class="app-shot-frame"><img src="{src}" width="{width}" height="{height}" alt="{esc(alt)}"></div>'
+        f'<h3>{esc(title)}</h3>'
+        f'<p>{esc(desc)}</p>'
+        '</div>'
+    )
+
+
 def body_home(ctx: Ctx) -> str:
-    shot_lab = load_shot_data_uri("workbench-lab-vault.webp")
-    shot_bin = load_shot_data_uri("workbench-binary-explorer.webp")
+    shot_triage = load_shot_data_uri("workbench-binary-triage.webp")
+    shot_ring = load_shot_data_uri("workbench-binary-explorer.webp")
+    shot_tree = load_shot_data_uri("workbench-binary-treemap.webp")
     shot_fw = load_shot_data_uri("workbench-firewall.webp")
     shot_dfir = load_shot_data_uri("workbench-forensics.webp")
+    shot_crypto = load_shot_data_uri("workbench-crypto.webp")
+    shot_lab = load_shot_data_uri("workbench-lab-vault.webp")
+    shot_zoe_desk = load_shot_data_uri("zoe-desktop-home.webp")
+    shot_zoe_mob = load_shot_data_uri("zoe-mobile-showcase.webp")
 
     top = (
         '<section class="page-top">'
@@ -319,34 +334,63 @@ def body_home(ctx: Ctx) -> str:
         '</div>'
         f'<div class="home-emblem-wrap">{emblem_light("home-emblem-svg", 196)}</div>'
         '</div>'
-        f'<div class="app-shot-frame"><img src="{shot_lab}" width="960" height="614" alt="Nuclide Workbench desktop interface showing Lab Vault local redaction and re-hydration"></div>'
+        f'<div class="app-shot-frame"><img src="{shot_triage}" width="920" height="589" alt="Nuclide Workbench v1.1.0 desktop app running read-only binary static triage"></div>'
         '</section>'
     )
 
-    shots_grid = (
-        '<div class="grid-2">'
-        '<div class="shot-card">'
-        f'<div class="app-shot-frame"><img src="{shot_bin}" width="960" height="500" alt="Nuclide Binary Explorer showing project tree and interactive ring graph"></div>'
-        '<h3>Binary Analysis (ABLATION)</h3>'
-        '<p>Inspect firmware and binaries locally to locate security bugs and lower cloud AI costs.</p>'
-        '</div>'
-        '<div class="shot-card">'
-        f'<div class="app-shot-frame"><img src="{shot_fw}" width="960" height="614" alt="Nuclide MCP Firewall auditing JSON server config and flagging unpinned package execution"></div>'
-        '<h3>AI Tool Firewall (KEVLAR)</h3>'
-        '<p>Audit MCP server configs, block prompt injections, and stop credential leaks before tool calls run.</p>'
-        '</div>'
-        '<div class="shot-card">'
-        f'<div class="app-shot-frame"><img src="{shot_dfir}" width="960" height="614" alt="Nuclide Forensic Case Ledger showing verified hash-chained investigation timeline"></div>'
-        '<h3>Forensic Ledger (CEROTTO)</h3>'
-        '<p>Tamper-evident investigation timeline uniting agent activity, tool calls, and host events.</p>'
-        '</div>'
-        '<div class="shot-card">'
-        f'<div class="app-shot-frame"><img src="{shot_lab}" width="960" height="614" alt="Nuclide Lab Vault redacting synthetic gene targets, compound IDs, and sequences locally"></div>'
-        '<h3>Private Lab Vault (Zoe)</h3>'
-        '<p>Keep unpublished lab data local. Redact sequences, IDs, and project names before using external AI.</p>'
-        '</div>'
-        '</div>'
-    )
+    shots_grid = '<div class="grid-2">' + "".join([
+        shot_card(
+            shot_ring, 920, 479,
+            "ABLATION desktop ring graph showing binary and codebase structure",
+            "Binary Explorer: Ring Map (ABLATION)",
+            "Interactive ring map for navigating firmware and codebases locally.",
+        ),
+        shot_card(
+            shot_tree, 920, 479,
+            "ABLATION desktop treemap showing repository modules and review status",
+            "Binary Explorer: Treemap (ABLATION)",
+            "Subtree treemap showing module layout and review status across a project.",
+        ),
+        shot_card(
+            shot_fw, 920, 589,
+            "KEVLAR MCP Firewall auditing JSON server config and flagging unpinned package execution",
+            "AI Tool Firewall (KEVLAR)",
+            "Audit MCP server configs, block prompt injections, and wrap tool calls locally.",
+        ),
+        shot_card(
+            shot_dfir, 920, 589,
+            "CEROTTO Forensic Case Ledger showing verified hash-chained investigation timeline",
+            "Forensic Case Ledger (CEROTTO)",
+            "Tamper-evident investigation timeline uniting binary triage, firewall audits, and notes.",
+        ),
+        shot_card(
+            shot_crypto, 920, 589,
+            "CryptoGate CNSA 2.0 Encryption Auditor flagging MD5 and legacy TLS with CBOM output",
+            "Encryption Auditor (CryptoGate)",
+            "Scan source code and TLS configs for weak ciphers, post-quantum gaps, CBOM, and SARIF.",
+        ),
+        shot_card(
+            shot_lab, 920, 589,
+            "Zoe Lab Vault redacting gene targets, compound IDs, and sequences locally before cloud AI",
+            "Private Lab Vault (Zoe)",
+            "Redact sequences, compound IDs, IRB codes, and paths locally before using external AI.",
+        ),
+    ]) + '</div>'
+
+    zoe_apps_grid = '<div class="grid-2">' + "".join([
+        shot_card(
+            shot_zoe_desk, 920, 590,
+            "Zoe desktop application showing Dorothy 3D Brain and offline research tools",
+            "Zoe Desktop",
+            "Local desktop interface with the Dorothy 3D Brain atlas, offline reference plates, and Q&A.",
+        ),
+        shot_card(
+            shot_zoe_mob, 920, 572,
+            "Zoe mobile app on Google Pixel showing 3D brain, MNI152 MRI slices, Q&A, and video gallery",
+            "Zoe Mobile (Android & iOS)",
+            "Live mobile captures showing the 3D cortex, MNI152 MRI slices, offline Q&A, and video gallery.",
+        ),
+    ]) + '</div>'
 
     proofs = '<div class="proof-strip" aria-label="Published Cisco security advisories">' + "".join(
         f'<div class="proof-card {"proof-card-crit" if crit else "proof-card-high"}">'
@@ -358,6 +402,7 @@ def body_home(ctx: Ctx) -> str:
     return "\n".join([
         top,
         band("Inside Nuclide Workbench", "One desktop app and CLI. Starts at $299.", shots_grid, "home-shots"),
+        band("Included Zoe Apps", "Desktop and mobile extras included with Pro, Team, and Enterprise.", zoe_apps_grid, "home-zoe-apps"),
         band("Cisco PSIRT Disclosures", "Six vulnerabilities reported and coordinated; adopted internally by Cisco PSIRT.", proofs, "home-trust"),
     ])
 
@@ -442,8 +487,33 @@ def body_store(ctx: Ctx) -> str:
   </div>
 </div>"""
 
+    shot_triage = load_shot_data_uri("workbench-binary-triage.webp")
+    shot_tree = load_shot_data_uri("workbench-binary-treemap.webp")
+    shot_zoe_mob = load_shot_data_uri("zoe-mobile-showcase.webp")
+    included_shots = '<div class="grid-3">' + "".join([
+        shot_card(
+            shot_triage, 920, 589,
+            "Nuclide Workbench desktop app with Binary RE, MCP Firewall, Forensics, Encryption, and Lab Vault tabs",
+            "Nuclide Workbench Desktop",
+            "Binary triage, MCP firewall, forensic ledger, encryption scanner, and lab vault in one local app.",
+        ),
+        shot_card(
+            shot_tree, 920, 479,
+            "ABLATION desktop treemap view showing repository modules and status",
+            "ABLATION Visual Explorer",
+            "Native treemap and ring explorer for inspecting large codebases and firmware locally.",
+        ),
+        shot_card(
+            shot_zoe_mob, 920, 572,
+            "Zoe mobile app showing 3D brain, MNI152 MRI slices, offline Q&A, and video gallery",
+            "Zoe Desktop & Mobile",
+            "Private lab vault plus Zoe desktop and mobile extras included with every license.",
+        ),
+    ]) + '</div>'
+
     return "\n".join([
         top,
+        band("What You Get", "", included_shots, "store-screenshots"),
         band("On-Site Setup", "", sprint_card, "store-sprint"),
         band("Checkout", "", checkout_html, "store-checkout"),
     ])
@@ -451,15 +521,32 @@ def body_store(ctx: Ctx) -> str:
 
 def body_zoe_labs(ctx: Ctx) -> str:
     shot_lab = load_shot_data_uri("workbench-lab-vault.webp")
+    shot_zoe_desk = load_shot_data_uri("zoe-desktop-home.webp")
+    shot_zoe_mob = load_shot_data_uri("zoe-mobile-showcase.webp")
 
     top = (
         '<section class="page-top">'
         f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Zoe for Labs</h1></div>'
         '<p>Give every scientist in your lab a local AI workspace. Keep unpublished data in-house, and redact sensitive terms before sharing anything with Anthropic, Google, or OpenAI.</p>'
         f'<div class="cta-row"><a class="btn btn-primary" href="#lab-handoff-demo">Try Redaction Demo {ARROW}</a>{btn(ctx, "ablation", "Lab Pricing ($1,995/yr)", "btn-secondary")}</div>'
-        f'<div class="app-shot-frame"><img src="{shot_lab}" width="960" height="614" alt="Zoe Lab Vault running locally inside Nuclide Workbench"></div>'
+        f'<div class="app-shot-frame"><img src="{shot_lab}" width="920" height="589" alt="Zoe Lab Vault running locally inside Nuclide Workbench"></div>'
         '</section>'
     )
+
+    zoe_gallery = '<div class="grid-2">' + "".join([
+        shot_card(
+            shot_zoe_desk, 920, 590,
+            "Zoe desktop workspace showing Dorothy 3D Brain and offline research tools",
+            "Zoe Desktop",
+            "Local desktop workspace with the Dorothy 3D Brain atlas, offline reference plates, and research Q&A.",
+        ),
+        shot_card(
+            shot_zoe_mob, 920, 572,
+            "Zoe mobile app on Google Pixel showing 3D brain, live MNI152 MRI slices, Q&A, and video gallery",
+            "Zoe Mobile",
+            "Offline 3D brain, live MNI152 MRI slices, local Q&A, and video gallery on Android and iOS.",
+        ),
+    ]) + '</div>'
 
     steps = '<div class="grid-3">' + "".join([
         card("1. Isolated Local Workspaces",
@@ -514,6 +601,7 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
 
     return "\n".join([
         top,
+        band("Zoe Desktop & Mobile", "", zoe_gallery, "zoe-apps"),
         band("How It Works", "", steps + lab_demo_html, "zoe-lab-vault"),
         band("Lab Plans", "", cta_cards, "zoe-lab-pricing"),
     ])
@@ -615,7 +703,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         head
         + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n'
         + header(ctx, active_nav)
-        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v45">\n'
+        + '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v46">\n'
         + BODIES[slug](ctx)
         + "\n  </main>\n"
         + footer(ctx)
@@ -650,7 +738,7 @@ def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, ap
         + head_common(title, desc, EMBED_CSP)
         + f'  <link rel="canonical" href="{canon}">\n'
         + f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
-        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v45">\n'
+        + '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v46">\n'
         + BODIES[slug](ctx)
         + f"\n  </main>\n{foot}\n  <script>{safe_inline_script(app_js)}</script>\n</body>\n</html>\n"
     )
