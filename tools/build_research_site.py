@@ -90,11 +90,13 @@ NUCLIDE_LOCKUP_CARD_INNER = '<rect width="1400" height="420" rx="24" fill="#0E10
 NUCLIDE_STACKED_CARD_INNER = '<rect width="900" height="820" rx="28" fill="#0E1012"/><g transform="translate(230.00, 55.00) scale(0.44)"><g stroke-width="9.5"><ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#2E6E86"/><ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#33768F"/><ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#397D97"/><ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#3E85A0"/><ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#438DA8"/><ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#4995B1"/><ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#4E9CB9"/><ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#53A4C2"/><ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#60ACC7"/><ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#73B4C9"/><ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#87BCCA"/><ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#9BC4CC"/><ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#AECBCE"/><ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#C2D3D0"/><ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#D5DBD1"/><ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#E9E3D3"/></g></g><path d="M 5.37 -0.00 L 21.04 -0.00 L 21.04 -60.03 L 21.26 -60.03 L 60.33 -0.00 L 76.05 -0.00 L 76.05 -84.81 L 60.38 -84.81 L 60.38 -24.89 L 60.16 -24.89 L 21.09 -84.81 L 5.37 -84.81 L 5.37 -0.00 Z M 127.86 -26.22 C 127.86 -16.37 122.09 -11.76 114.55 -11.76 C 106.76 -11.76 101.80 -16.48 101.80 -25.30 L 101.80 -60.84 L 86.78 -60.84 L 86.78 -22.99 C 86.78 -7.78 96.68 0.92 109.42 0.92 C 118.91 0.92 125.31 -3.93 128.08 -10.66 L 128.32 -10.66 L 128.32 -0.00 L 142.83 -0.00 L 142.83 -60.84 L 127.86 -60.84 L 127.86 -26.22 Z M 180.35 0.92 C 196.94 0.92 206.44 -9.62 207.03 -22.36 L 192.55 -22.36 C 192.09 -15.73 186.91 -11.30 180.40 -11.30 C 171.99 -11.30 166.33 -18.68 166.33 -30.37 C 166.33 -42.18 171.81 -49.67 180.35 -49.67 C 187.61 -49.67 191.81 -44.71 192.85 -38.61 L 207.03 -38.61 C 206.62 -50.41 196.94 -61.77 180.24 -61.77 C 162.59 -61.77 151.12 -48.86 151.12 -30.37 C 151.12 -11.93 162.72 0.92 180.35 0.92 Z M 230.35 -84.81 L 215.32 -84.81 L 215.32 -0.00 L 230.35 -0.00 L 230.35 -84.81 Z M 240.96 -0.00 L 255.99 -0.00 L 255.99 -60.84 L 240.96 -60.84 L 240.96 -0.00 Z M 248.45 -70.17 C 253.28 -70.17 257.21 -73.99 257.21 -78.65 C 257.21 -83.32 253.28 -87.12 248.45 -87.12 C 243.60 -87.12 239.69 -83.32 239.69 -78.65 C 239.69 -73.99 243.60 -70.17 248.45 -70.17 Z M 289.41 0.92 C 297.60 0.92 304.05 -2.77 307.63 -9.51 L 307.85 -9.51 L 307.85 -0.00 L 322.76 -0.00 L 322.76 -84.81 L 307.74 -84.81 L 307.74 -51.27 L 307.50 -51.27 C 304.27 -57.86 297.60 -61.77 289.36 -61.77 C 275.12 -61.77 264.30 -50.65 264.23 -30.48 C 264.30 -10.71 274.77 0.92 289.41 0.92 Z M 293.73 -11.30 C 285.15 -11.30 279.38 -18.03 279.38 -30.48 C 279.38 -42.87 285.15 -49.49 293.73 -49.49 C 302.72 -49.49 308.42 -42.18 308.42 -30.48 C 308.42 -18.79 302.78 -11.30 293.73 -11.30 Z M 360.45 0.92 C 375.03 0.92 385.58 -6.91 387.76 -18.95 L 373.93 -18.95 C 372.32 -13.77 366.90 -10.55 360.64 -10.49 C 351.29 -10.55 345.76 -17.68 345.81 -26.57 L 345.81 -26.79 L 388.40 -26.79 L 388.40 -30.42 C 388.40 -49.21 377.62 -61.77 360.17 -61.77 C 342.47 -61.77 331.06 -48.91 331.06 -30.37 C 331.06 -11.47 342.47 0.92 360.45 0.92 Z M 345.89 -36.52 C 346.35 -43.90 351.80 -50.35 360.17 -50.35 C 368.07 -50.35 374.11 -44.71 374.39 -36.52 L 345.89 -36.52 Z" transform="translate(255.80, 625)" fill="#E9E3D3"/><path d="M 3.53 -0.00 L 7.04 -0.00 L 7.04 -11.36 L 13.41 -11.36 C 13.66 -11.36 13.91 -11.36 14.15 -11.38 L 20.29 -0.00 L 24.38 -0.00 L 17.80 -12.02 C 21.51 -13.28 23.24 -16.31 23.24 -20.17 C 23.24 -25.31 20.17 -29.09 13.35 -29.09 L 3.53 -29.09 L 3.53 -0.00 Z M 7.04 -14.54 L 7.04 -25.97 L 13.24 -25.97 C 17.96 -25.97 19.78 -23.66 19.78 -20.17 C 19.78 -16.68 17.96 -14.54 13.29 -14.54 L 7.04 -14.54 Z M 29.09 -0.00 L 46.87 -0.00 L 46.87 -3.12 L 32.61 -3.12 L 32.61 -13.01 L 45.74 -13.01 L 45.74 -16.14 L 32.61 -16.14 L 32.61 -25.97 L 46.65 -25.97 L 46.65 -29.09 L 29.09 -29.09 L 29.09 -0.00 Z M 68.92 -21.82 L 72.33 -21.82 C 72.18 -26.21 68.13 -29.49 62.50 -29.49 C 56.93 -29.49 52.56 -26.25 52.56 -21.36 C 52.56 -17.44 55.40 -15.11 59.94 -13.81 L 63.53 -12.78 C 66.59 -11.93 69.32 -10.85 69.32 -7.96 C 69.32 -4.78 66.25 -2.67 62.21 -2.67 C 58.75 -2.67 55.68 -4.21 55.40 -7.50 L 51.76 -7.50 C 52.10 -2.73 55.96 0.51 62.21 0.51 C 68.92 0.51 72.73 -3.18 72.73 -7.90 C 72.73 -13.35 67.56 -15.11 64.54 -15.91 L 61.59 -16.71 C 59.43 -17.28 55.96 -18.41 55.96 -21.53 C 55.96 -24.32 58.53 -26.36 62.39 -26.36 C 65.91 -26.36 68.58 -24.69 68.92 -21.82 Z M 78.53 -0.00 L 96.31 -0.00 L 96.31 -3.12 L 82.04 -3.12 L 82.04 -13.01 L 95.17 -13.01 L 95.17 -16.14 L 82.04 -16.14 L 82.04 -25.97 L 96.08 -25.97 L 96.08 -29.09 L 78.53 -29.09 L 78.53 -0.00 Z M 103.64 -0.00 L 106.56 -8.24 L 118.33 -8.24 L 121.25 -0.00 L 124.95 -0.00 L 114.26 -29.09 L 110.63 -29.09 L 99.95 -0.00 L 103.64 -0.00 Z M 107.67 -11.36 L 112.33 -24.49 L 112.56 -24.49 L 117.21 -11.36 L 107.67 -11.36 Z M 129.49 -0.00 L 133.01 -0.00 L 133.01 -11.36 L 139.38 -11.36 C 139.63 -11.36 139.87 -11.36 140.12 -11.38 L 146.25 -0.00 L 150.34 -0.00 L 143.77 -12.02 C 147.47 -13.28 149.20 -16.31 149.20 -20.17 C 149.20 -25.31 146.13 -29.09 139.32 -29.09 L 129.49 -29.09 L 129.49 -0.00 Z M 133.01 -14.54 L 133.01 -25.97 L 139.20 -25.97 C 143.92 -25.97 145.74 -23.66 145.74 -20.17 C 145.74 -16.68 143.92 -14.54 139.26 -14.54 L 133.01 -14.54 Z M 178.47 -20.00 C 177.38 -25.97 172.62 -29.49 166.76 -29.49 C 159.32 -29.49 153.92 -23.75 153.92 -14.54 C 153.92 -5.34 159.32 0.40 166.76 0.40 C 172.62 0.40 177.38 -3.12 178.47 -9.09 L 174.95 -9.09 C 174.09 -5.06 170.63 -2.90 166.76 -2.90 C 161.48 -2.90 157.33 -6.99 157.33 -14.54 C 157.33 -22.10 161.48 -26.19 166.76 -26.19 C 170.63 -26.19 174.09 -24.03 174.95 -20.00 L 178.47 -20.00 Z M 184.15 -0.00 L 187.67 -0.00 L 187.67 -13.01 L 203.18 -13.01 L 203.18 -0.00 L 206.71 -0.00 L 206.71 -29.09 L 203.18 -29.09 L 203.18 -16.14 L 187.67 -16.14 L 187.67 -29.09 L 184.15 -29.09 L 184.15 -0.00 Z" transform="translate(346.65, 692)" fill="#7CC4D8"/>'
 ABLATION_LOCKUP_CARD_INNER = '<rect width="1480" height="420" rx="28" fill="#0E1012"/><g transform="translate(70.0, 50.0) scale(0.32)"><g stroke-width="10.5"><ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#2E6E86"/><ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#33768F"/><ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#397D97"/><ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#3E85A0"/><ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#438DA8"/><ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#4995B1"/><ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#4E9CB9"/><ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#53A4C2"/><ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#60ACC7"/><ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#73B4C9"/><ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#87BCCA"/><ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#9BC4CC"/><ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#AECBCE"/><ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#C2D3D0"/><ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#D5DBD1"/><ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#E9E3D3"/></g></g><path d="M57.53515625 0.0 51.1875 -18.28125H23.91796875L17.5703125 0.0H2.58984375L28.69140625 -71.55078125H46.36328125L72.36328125 0.0ZM37.52734375 -60.53125 37.22265625 -59.4140625Q36.71484375 -57.5859375 36.00390625 -55.25Q35.29296875 -52.9140625 27.26953125 -29.5546875H47.8359375L40.77734375 -50.12109375L38.59375 -57.02734375Z M151.48828125 -20.4140625Q151.48828125 -10.6640625 144.17578125 -5.33203125Q136.86328125 0.0 123.86328125 0.0H88.0625V-71.55078125H120.81640625Q133.91796875 -71.55078125 140.646484375 -67.005859375Q147.375 -62.4609375 147.375 -53.57421875Q147.375 -47.48046875 143.998046875 -43.291015625Q140.62109375 -39.1015625 133.71484375 -37.62890625Q142.3984375 -36.61328125 146.943359375 -32.169921875Q151.48828125 -27.7265625 151.48828125 -20.4140625ZM132.29296875 -51.54296875Q132.29296875 -56.3671875 129.220703125 -58.3984375Q126.1484375 -60.4296875 120.10546875 -60.4296875H103.04296875V-42.70703125H120.20703125Q126.5546875 -42.70703125 129.423828125 -44.916015625Q132.29296875 -47.125 132.29296875 -51.54296875ZM136.45703125 -21.58203125Q136.45703125 -31.63671875 122.03515625 -31.63671875H103.04296875V-11.12109375H122.59375Q129.8046875 -11.12109375 133.130859375 -13.736328125Q136.45703125 -16.3515625 136.45703125 -21.58203125Z M169.16796875 0.0V-71.55078125H184.1484375V-11.578125H222.5390625V0.0Z" transform="translate(450.00, 212.00)" fill="#E9E3D3"/><path d="M57.53515625 -71.55078125 51.1875 -53.26953125H23.91796875L17.5703125 -71.55078125H2.58984375L28.69140625 0.0H46.36328125L72.36328125 -71.55078125ZM37.52734375 -11.01953125 37.22265625 -12.13671875Q36.71484375 -13.96484375 36.00390625 -16.30078125Q35.29296875 -18.63671875 27.26953125 -41.99609375H47.8359375L40.77734375 -21.4296875L38.59375 -14.5234375Z" transform="translate(681.74, 212.00)" fill="#53A4C2"/><path d="M39.25390625 -59.97265625V0.0H24.2734375V-59.97265625H1.16796875V-71.55078125H62.41015625V-59.97265625Z M76.484375 0.0V-71.55078125H91.46484375V0.0Z M180.94921875 -36.10546875Q180.94921875 -24.93359375 176.53125 -16.453125Q172.11328125 -7.97265625 163.88671875 -3.478515625Q155.66015625 1.015625 144.69140625 1.015625Q127.83203125 1.015625 118.259765625 -8.912109375Q108.6875 -18.83984375 108.6875 -36.10546875Q108.6875 -53.3203125 118.234375 -62.96875Q127.78125 -72.6171875 144.79296875 -72.6171875Q161.8046875 -72.6171875 171.376953125 -62.8671875Q180.94921875 -53.1171875 180.94921875 -36.10546875ZM165.6640625 -36.10546875Q165.6640625 -47.68359375 160.1796875 -54.259765625Q154.6953125 -60.8359375 144.79296875 -60.8359375Q134.73828125 -60.8359375 129.25390625 -54.310546875Q123.76953125 -47.78515625 123.76953125 -36.10546875Q123.76953125 -24.32421875 129.380859375 -17.544921875Q134.9921875 -10.765625 144.69140625 -10.765625Q154.74609375 -10.765625 160.205078125 -17.3671875Q165.6640625 -23.96875 165.6640625 -36.10546875Z M241.84375 0.0 210.6640625 -55.09765625Q211.578125 -47.07421875 211.578125 -42.19921875V0.0H198.2734375V-71.55078125H215.38671875L247.0234375 -15.99609375Q246.109375 -23.6640625 246.109375 -29.9609375V-71.55078125H259.4140625V0.0Z" transform="translate(762.84, 212.00)" fill="#E9E3D3"/><path d="M16.5849609375 -5.23388671875Q16.5849609375 -2.75537109375 14.77880859375 -1.377685546875Q12.97265625 0.0 9.755859375 0.0H2.21484375V-18.57568359375H8.96484375Q15.50390625 -18.57568359375 15.50390625 -14.06689453125Q15.50390625 -12.4189453125 14.5810546875 -11.29833984375Q13.658203125 -10.177734375 11.970703125 -9.79541015625Q14.185546875 -9.53173828125 15.38525390625 -8.312255859375Q16.5849609375 -7.0927734375 16.5849609375 -5.23388671875ZM12.97265625 -13.763671875Q12.97265625 -15.2666015625 11.9443359375 -15.91259765625Q10.916015625 -16.55859375 8.96484375 -16.55859375H4.73291015625V-10.6787109375H8.96484375Q10.98193359375 -10.6787109375 11.977294921875 -11.436767578125Q12.97265625 -12.19482421875 12.97265625 -13.763671875ZM14.04052734375 -5.431640625Q14.04052734375 -8.71435546875 9.42626953125 -8.71435546875H4.73291015625V-2.01708984375H9.6240234375Q11.93115234375 -2.01708984375 12.98583984375 -2.8740234375Q14.04052734375 -3.73095703125 14.04052734375 -5.431640625Z M34.75244140625 -7.69921875V0.0H32.24755859375V-7.69921875L25.10205078125 -18.57568359375H27.87060546875L33.5263671875 -9.7294921875L39.15576171875 -18.57568359375H41.92431640625Z M77.28369140625 0.0 67.34326171875 -15.8203125 67.4091796875 -14.54150390625 67.47509765625 -12.33984375V0.0H65.23388671875V-18.57568359375H68.16064453125L78.20654296875 -2.64990234375Q78.04833984375 -5.23388671875 78.04833984375 -6.39404296875V-18.57568359375H80.31591796875V0.0Z M98.65478515625 0.263671875Q96.3740234375 0.263671875 94.67333984375 -0.56689453125Q92.97265625 -1.3974609375 92.03662109375 -2.9794921875Q91.1005859375 -4.5615234375 91.1005859375 -6.75V-18.57568359375H93.61865234375V-6.9609375Q93.61865234375 -4.41650390625 94.91064453125 -3.09814453125Q96.20263671875 -1.77978515625 98.6416015625 -1.77978515625Q101.146484375 -1.77978515625 102.537353515625 -3.144287109375Q103.92822265625 -4.5087890625 103.92822265625 -7.13232421875V-18.57568359375H106.43310546875V-6.9873046875Q106.43310546875 -4.73291015625 105.477294921875 -3.09814453125Q104.521484375 -1.46337890625 102.774658203125 -0.599853515625Q101.02783203125 0.263671875 98.65478515625 0.263671875Z M125.45751953125 -16.7958984375Q122.37255859375 -16.7958984375 120.65869140625 -14.811767578125Q118.94482421875 -12.82763671875 118.94482421875 -9.37353515625Q118.94482421875 -5.958984375 120.731201171875 -3.882568359375Q122.517578125 -1.80615234375 125.56298828125 -1.80615234375Q129.46533203125 -1.80615234375 131.4296875 -5.6689453125L133.486328125 -4.640625Q132.33935546875 -2.2412109375 130.262939453125 -0.98876953125Q128.1865234375 0.263671875 125.4443359375 0.263671875Q122.63623046875 0.263671875 120.586181640625 -0.903076171875Q118.5361328125 -2.06982421875 117.461669921875 -4.238525390625Q116.38720703125 -6.4072265625 116.38720703125 -9.37353515625Q116.38720703125 -13.81640625 118.78662109375 -16.33447265625Q121.18603515625 -18.8525390625 125.43115234375 -18.8525390625Q128.3974609375 -18.8525390625 130.38818359375 -17.6923828125Q132.37890625 -16.5322265625 133.31494140625 -14.25146484375L130.9287109375 -13.46044921875Q130.28271484375 -15.08203125 128.852294921875 -15.93896484375Q127.421875 -16.7958984375 125.45751953125 -16.7958984375Z M143.2294921875 0.0V-18.57568359375H145.74755859375V-2.056640625H155.13427734375V0.0Z M165.0224609375 0.0V-18.57568359375H167.54052734375V0.0Z M194.73876953125 -9.47900390625Q194.73876953125 -6.60498046875 193.6181640625 -4.449462890625Q192.49755859375 -2.2939453125 190.44091796875 -1.14697265625Q188.38427734375 0.0 185.69482421875 0.0H178.7470703125V-18.57568359375H184.890625Q189.6103515625 -18.57568359375 192.174560546875 -16.209228515625Q194.73876953125 -13.8427734375 194.73876953125 -9.47900390625ZM192.20751953125 -9.47900390625Q192.20751953125 -12.93310546875 190.315673828125 -14.745849609375Q188.423828125 -16.55859375 184.837890625 -16.55859375H181.26513671875V-2.01708984375H185.40478515625Q187.4482421875 -2.01708984375 188.997314453125 -2.91357421875Q190.54638671875 -3.81005859375 191.376953125 -5.49755859375Q192.20751953125 -7.18505859375 192.20751953125 -9.47900390625Z M204.74560546875 0.0V-18.57568359375H218.8388671875V-16.51904296875H207.263671875V-10.56005859375H218.0478515625V-8.52978515625H207.263671875V-2.056640625H219.37939453125V0.0Z M256.38671875 0.0 251.5615234375 -7.71240234375H245.77392578125V0.0H243.255859375V-18.57568359375H251.99658203125Q255.13427734375 -18.57568359375 256.841552734375 -17.171630859375Q258.548828125 -15.767578125 258.548828125 -13.2626953125Q258.548828125 -11.19287109375 257.342529296875 -9.7822265625Q256.13623046875 -8.37158203125 254.013671875 -8.00244140625L259.287109375 0.0ZM256.017578125 -13.236328125Q256.017578125 -14.85791015625 254.916748046875 -15.708251953125Q253.81591796875 -16.55859375 251.74609375 -16.55859375H245.77392578125V-9.703125H251.8515625Q253.84228515625 -9.703125 254.929931640625 -10.632568359375Q256.017578125 -11.56201171875 256.017578125 -13.236328125Z M269.25439453125 0.0V-18.57568359375H283.34765625V-16.51904296875H271.7724609375V-10.56005859375H282.556640625V-8.52978515625H271.7724609375V-2.056640625H283.88818359375V0.0Z M308.31787109375 -5.12841796875Q308.31787109375 -2.5576171875 306.307373046875 -1.14697265625Q304.296875 0.263671875 300.64501953125 0.263671875Q293.85546875 0.263671875 292.7744140625 -4.4560546875L295.21337890625 -4.94384765625Q295.63525390625 -3.26953125 297.00634765625 -2.485107421875Q298.37744140625 -1.70068359375 300.7373046875 -1.70068359375Q303.17626953125 -1.70068359375 304.501220703125 -2.537841796875Q305.826171875 -3.375 305.826171875 -4.99658203125Q305.826171875 -5.90625 305.410888671875 -6.47314453125Q304.99560546875 -7.0400390625 304.244140625 -7.4091796875Q303.49267578125 -7.7783203125 302.451171875 -8.02880859375Q301.40966796875 -8.279296875 300.14404296875 -8.5693359375Q297.9423828125 -9.05712890625 296.802001953125 -9.544921875Q295.66162109375 -10.03271484375 295.00244140625 -10.632568359375Q294.34326171875 -11.232421875 293.993896484375 -12.03662109375Q293.64453125 -12.8408203125 293.64453125 -13.88232421875Q293.64453125 -16.2685546875 295.470458984375 -17.560546875Q297.29638671875 -18.8525390625 300.69775390625 -18.8525390625Q303.86181640625 -18.8525390625 305.5361328125 -17.883544921875Q307.21044921875 -16.91455078125 307.8828125 -14.5810546875L305.404296875 -14.14599609375Q304.99560546875 -15.62255859375 303.8486328125 -16.288330078125Q302.70166015625 -16.9541015625 300.67138671875 -16.9541015625Q298.443359375 -16.9541015625 297.27001953125 -16.2158203125Q296.0966796875 -15.4775390625 296.0966796875 -14.01416015625Q296.0966796875 -13.1572265625 296.551513671875 -12.596923828125Q297.00634765625 -12.03662109375 297.86328125 -11.647705078125Q298.72021484375 -11.2587890625 301.27783203125 -10.69189453125Q302.134765625 -10.494140625 302.985107421875 -10.289794921875Q303.83544921875 -10.08544921875 304.61328125 -9.802001953125Q305.39111328125 -9.5185546875 306.070068359375 -9.13623046875Q306.7490234375 -8.75390625 307.25 -8.2001953125Q307.7509765625 -7.646484375 308.034423828125 -6.89501953125Q308.31787109375 -6.1435546875 308.31787109375 -5.12841796875Z M318.27197265625 0.0V-18.57568359375H332.365234375V-16.51904296875H320.7900390625V-10.56005859375H331.57421875V-8.52978515625H320.7900390625V-2.056640625H332.90576171875V0.0Z M355.951171875 0.0 353.82861328125 -5.431640625H345.36474609375L343.22900390625 0.0H340.61865234375L348.19921875 -18.57568359375H351.06005859375L358.52197265625 0.0ZM349.5966796875 -16.67724609375 349.47802734375 -16.30810546875Q349.1484375 -15.2138671875 348.50244140625 -13.5L346.12939453125 -7.39599609375H353.0771484375L350.69091796875 -13.5263671875Q350.32177734375 -14.43603515625 349.95263671875 -15.5830078125Z M380.42041015625 0.0 375.59521484375 -7.71240234375H369.8076171875V0.0H367.28955078125V-18.57568359375H376.0302734375Q379.16796875 -18.57568359375 380.875244140625 -17.171630859375Q382.58251953125 -15.767578125 382.58251953125 -13.2626953125Q382.58251953125 -11.19287109375 381.376220703125 -9.7822265625Q380.169921875 -8.37158203125 378.04736328125 -8.00244140625L383.32080078125 0.0ZM380.05126953125 -13.236328125Q380.05126953125 -14.85791015625 378.950439453125 -15.708251953125Q377.849609375 -16.55859375 375.77978515625 -16.55859375H369.8076171875V-9.703125H375.88525390625Q377.8759765625 -9.703125 378.963623046875 -10.632568359375Q380.05126953125 -11.56201171875 380.05126953125 -13.236328125Z M401.5146484375 -16.7958984375Q398.4296875 -16.7958984375 396.7158203125 -14.811767578125Q395.001953125 -12.82763671875 395.001953125 -9.37353515625Q395.001953125 -5.958984375 396.788330078125 -3.882568359375Q398.57470703125 -1.80615234375 401.6201171875 -1.80615234375Q405.5224609375 -1.80615234375 407.48681640625 -5.6689453125L409.54345703125 -4.640625Q408.396484375 -2.2412109375 406.320068359375 -0.98876953125Q404.24365234375 0.263671875 401.50146484375 0.263671875Q398.693359375 0.263671875 396.643310546875 -0.903076171875Q394.59326171875 -2.06982421875 393.518798828125 -4.238525390625Q392.4443359375 -6.4072265625 392.4443359375 -9.37353515625Q392.4443359375 -13.81640625 394.84375 -16.33447265625Q397.2431640625 -18.8525390625 401.48828125 -18.8525390625Q404.45458984375 -18.8525390625 406.4453125 -17.6923828125Q408.43603515625 -16.5322265625 409.3720703125 -14.25146484375L406.98583984375 -13.46044921875Q406.33984375 -15.08203125 404.909423828125 -15.93896484375Q403.47900390625 -16.7958984375 401.5146484375 -16.7958984375Z M431.8505859375 0.0V-8.60888671875H421.8046875V0.0H419.28662109375V-18.57568359375H421.8046875V-10.71826171875H431.8505859375V-18.57568359375H434.36865234375V0.0Z" transform="translate(454.00, 272.00)" fill="#7CC4D8"/>'
 NUCLIDE_TILE_CARD_INNER = '<rect width="1000" height="1000" rx="220" fill="#0E1012"/><g transform="translate(110, 110) scale(0.78)"><g stroke-width="9.5"><ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#2E6E86"/><ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#33768F"/><ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#397D97"/><ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#3E85A0"/><ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#438DA8"/><ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#4995B1"/><ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#4E9CB9"/><ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#53A4C2"/><ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#60ACC7"/><ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#73B4C9"/><ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#87BCCA"/><ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#9BC4CC"/><ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#AECBCE"/><ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#C2D3D0"/><ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#D5DBD1"/><ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#E9E3D3"/></g></g>'
+MARK_16CURVE_SAFFRON_INNER = '<g stroke-width="8.8"><ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#2E6E86"/><ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#307182"/><ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#32757F"/><ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#34787B"/><ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#377C78"/><ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#397F74"/><ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#3B8370"/><ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#3D866D"/><ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#488966"/><ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#5D8C5D"/><ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#728E54"/><ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#86914B"/><ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#9B9342"/><ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#B09638"/><ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#C4982F"/><ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#D99B26"/></g>'
+MARK_16CURVE_COBALT_INNER = '<g stroke-width="8.8"><ellipse cx="500" cy="500" rx="460.00" ry="170.00" stroke="#2563EB"/><ellipse cx="500" cy="500" rx="440.67" ry="189.33" stroke="#315EEB"/><ellipse cx="500" cy="500" rx="421.33" ry="208.67" stroke="#3C58EC"/><ellipse cx="500" cy="500" rx="402.00" ry="228.00" stroke="#4853EC"/><ellipse cx="500" cy="500" rx="382.67" ry="247.33" stroke="#534DEC"/><ellipse cx="500" cy="500" rx="363.33" ry="266.67" stroke="#5F48EC"/><ellipse cx="500" cy="500" rx="344.00" ry="286.00" stroke="#6B42ED"/><ellipse cx="500" cy="500" rx="324.67" ry="305.33" stroke="#763DED"/><ellipse cx="500" cy="500" rx="305.33" ry="324.67" stroke="#8039E3"/><ellipse cx="500" cy="500" rx="286.00" ry="344.00" stroke="#8837D0"/><ellipse cx="500" cy="500" rx="266.67" ry="363.33" stroke="#9034BD"/><ellipse cx="500" cy="500" rx="247.33" ry="382.67" stroke="#9832AA"/><ellipse cx="500" cy="500" rx="228.00" ry="402.00" stroke="#A03097"/><ellipse cx="500" cy="500" rx="208.67" ry="421.33" stroke="#A82E84"/><ellipse cx="500" cy="500" rx="189.33" ry="440.67" stroke="#B02B71"/><ellipse cx="500" cy="500" rx="170.00" ry="460.00" stroke="#B8295E"/></g>'
 
-ARROW = ('<svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+ARROW = ('<svg class="btn-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
          '<path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.5" '
          'stroke-linecap="round" stroke-linejoin="round"/></svg>')
-CHECK = ('<svg class="chk-icon" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+CHECK = ('<svg class="chk-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
          '<path d="M3 8.5 6.4 12 13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" '
          'stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
@@ -398,13 +400,13 @@ def load_checkout_config() -> dict[str, object]:
 
 def emblem(cls: str, size: int) -> str:
     return (f'<svg class="{cls}" viewBox="0 0 1000 1000" width="{size}" height="{size}" fill="none" '
-            f'aria-hidden="true" data-nuclide-brand="16curve-caustic" xmlns="http://www.w3.org/2000/svg">{EMBLEM_PATHS}</svg>')
+            f'aria-hidden="true" focusable="false" data-nuclide-brand="16curve-caustic" xmlns="http://www.w3.org/2000/svg">{EMBLEM_PATHS}</svg>')
 
 
 def ablation_lockup_svg(cls: str = "product-ablation-svg", height: int = 40) -> str:
     width = int(round(height * (1480 / 420)))
     return (
-        f'<svg class="{cls}" viewBox="0 0 1480 420" width="{width}" height="{height}" fill="none" '
+        f'<svg class="{cls}" viewBox="0 0 1480 420" width="{width}" height="{height}" preserveAspectRatio="xMidYMid meet" fill="none" '
         f'role="img" aria-label="ABLATION 16-Curve Vector Lockup" '
         f'data-nuclide-brand="ablation-lockup-16curve" xmlns="http://www.w3.org/2000/svg">{ABLATION_LOCKUP_TRANSPARENT_INNER}</svg>'
     )
@@ -446,7 +448,7 @@ def render_hero_stage(
     visual = (
         ablation_lockup_svg("hero-stage-lockup", 76)
         if visual_kind == "ablation"
-        else f'<svg class="hero-stage-emblem" viewBox="0 0 1000 1000" width="156" height="156" fill="none" aria-hidden="true" data-nuclide-brand="16curve-caustic" xmlns="http://www.w3.org/2000/svg">{MARK_16CURVE_INNER}</svg>'
+        else f'<svg class="hero-stage-emblem" viewBox="0 0 1000 1000" width="156" height="156" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true" focusable="false" data-nuclide-brand="16curve-caustic" xmlns="http://www.w3.org/2000/svg">{MARK_16CURVE_INNER}</svg>'
     )
     stat_cards = "".join(
         f'<div class="hero-stat"><span class="hero-stat-val">{val}</span><span class="hero-stat-lbl">{lbl}</span></div>'
@@ -654,6 +656,109 @@ def body_home(ctx: Ctx) -> str:
 # 2. Store (/ablation, /store, /pricing)
 # ---------------------------------------------------------------------------
 
+def render_ablation_docs_section(ctx: Ctx) -> str:
+    pills = "".join(
+        f'<button type="button" class="deck-pill{" is-active" if i == 0 else ""}" '
+        f'data-deck-slide="{i}" aria-pressed="{"true" if i == 0 else "false"}">{i + 1:02d}</button>'
+        for i in range(10)
+    )
+    if ctx.mode == "repo":
+        up = "../" * ctx.depth or "./"
+        pdf_cards = '<div class="grid-2 mb-20">' + "".join([
+            card(
+                "Product &amp; Evaluator Guide (6-Page PDF)",
+                "LaTeX-compiled technical brief covering 37+ ISA lifting, Z3 symbolic path solving, Edmonds-Karp min-cut partitioning, Cisco PSIRT disclosures, and air-gapped verification.",
+                f'<div class="tag-list"><span class="tag">6 Pages &middot; LaTeX Vector PDF &middot; 245 KB</span></div>'
+                f'<div class="card-foot mt-20">'
+                f'<a class="btn btn-primary" href="{up}assets/docs/ablation-evaluator-guide.pdf" target="_blank" rel="noopener noreferrer">Open Guide PDF {ARROW}</a>'
+                f'<a class="btn btn-secondary" href="{up}assets/docs/ablation-evaluator-guide.pdf" download="ablation-evaluator-guide.pdf">Download Guide (.pdf)</a>'
+                f'</div>',
+                featured=True,
+            ),
+            card(
+                "Architecture Slide Deck (10-Slide PDF)",
+                "Executive visual briefing walking through static binary coverage, 91.26% token reduction (Paper #26), CLI workflow, perpetual TCO, and constitutional scope boundaries.",
+                f'<div class="tag-list"><span class="tag">10 Slides &middot; 16:9 Vector Deck &middot; 827 KB</span></div>'
+                f'<div class="card-foot mt-20">'
+                f'<a class="btn btn-primary" href="{up}assets/docs/ablation-architecture-deck.pdf" target="_blank" rel="noopener noreferrer">Open Deck PDF {ARROW}</a>'
+                f'<a class="btn btn-secondary" href="{up}assets/docs/ablation-architecture-deck.pdf" download="ablation-architecture-deck.pdf">Download Deck (.pdf)</a>'
+                f'</div>',
+                featured=True,
+            ),
+        ]) + "</div>"
+        stage = (
+            f'<div class="deck-stage">'
+            f'<img id="ablation-deck-img" class="deck-slide-img" src="{up}assets/docs/slides/slide-01.png" '
+            f'width="2000" height="1125" loading="lazy" '
+            f'alt="Slide 01 of 10: Deterministic Binary Verification and 91.26% AI Token Reduction">'
+            f'</div>'
+        )
+        viewer_attrs = f'data-deck-mode="repo" data-slide-prefix="{up}assets/docs/slides/"'
+    else:
+        pdf_cards = '<div class="grid-2 mb-20">' + "".join([
+            card(
+                "Evaluator Brief (Offline HTML Download)",
+                "Save a self-contained single-file HTML summary of all 10 architecture slides, benchmarks, and CLI workflows for offline procurement or security review.",
+                '<div class="tag-list"><span class="tag">Zero Network Calls &middot; Self-Contained HTML</span></div>'
+                '<div class="card-foot mt-20">'
+                '<button type="button" class="btn btn-primary" data-direct-download="ablation-brief-html">Download Evaluator Brief (.html)</button>'
+                f'<a class="btn btn-secondary" href="{LIVE_BASE}/assets/docs/ablation-evaluator-guide.pdf" target="_blank" rel="noopener noreferrer">Open 6-Page PDF Guide</a>'
+                '</div>',
+                featured=True,
+            ),
+            card(
+                "10-Slide Architecture PDF &amp; Deck",
+                "Inspect the interactive 10-slide architecture summary directly below, or open the full 10-slide PDF deck in a new browser tab.",
+                '<div class="tag-list"><span class="tag">10 Slides &middot; Option-A Verified</span></div>'
+                '<div class="card-foot mt-20">'
+                f'<a class="btn btn-secondary" href="{LIVE_BASE}/assets/docs/ablation-architecture-deck.pdf" target="_blank" rel="noopener noreferrer">Open 10-Slide PDF Deck</a>'
+                '<a class="btn btn-quiet" href="#ablation-deck-viewer">Browse Interactive Slides</a>'
+                '</div>',
+                featured=True,
+            ),
+        ]) + "</div>"
+        stage = (
+            '<div class="deck-stage">'
+            '<div class="deck-embed-card">'
+            '<div class="deck-embed-head">'
+            '<div>'
+            '<div id="ablation-deck-embed-kicker" class="deck-counter">00 | EXECUTIVE OVERVIEW</div>'
+            '<h3 id="ablation-deck-embed-title" class="deck-embed-title">Deterministic Binary Verification &amp; 91.26% AI Token Reduction</h3>'
+            '<p id="ablation-deck-embed-summary" class="deck-embed-summary">37+ ISA static lifting, Z3 symbolic path solving, Edmonds-Karp control-flow min-cut slicing, and native GEM spatial investigation in a $200 perpetual offline license.</p>'
+            '</div>'
+            f'<svg width="56" height="56" viewBox="0 0 1000 1000" fill="none" aria-hidden="true" focusable="false">{MARK_16CURVE_INNER}</svg>'
+            '</div>'
+            '<div id="ablation-deck-embed-metrics" class="deck-embed-metrics">'
+            '<div class="deck-embed-metric"><strong>37+ ISAs</strong><span>21 CPUs, 6 ECUs, 2 FPGAs, 8 VMs</span></div>'
+            '<div class="deck-embed-metric"><strong>&lt; 200 ms</strong><span>50 MB ARM64 context reload</span></div>'
+            '<div class="deck-embed-metric"><strong>91.26%</strong><span>Paper #26 paid token cut</span></div>'
+            '</div></div></div>'
+        )
+        viewer_attrs = 'data-deck-mode="embed"'
+
+    viewer = (
+        f'<div id="ablation-deck-viewer" class="deck-viewer" {viewer_attrs} tabindex="0" role="region" aria-label="ABLATION 10-slide architecture deck viewer">'
+        '<div class="deck-toolbar">'
+        '<div><span id="ablation-deck-counter" class="deck-counter">Slide 01 / 10</span></div>'
+        '<div class="deck-nav-group">'
+        '<button type="button" id="ablation-deck-prev" class="seg-btn" aria-label="Previous slide">&larr; Prev</button>'
+        '<button type="button" id="ablation-deck-next" class="seg-btn" aria-label="Next slide">Next &rarr;</button>'
+        '</div></div>'
+        f'{stage}'
+        '<div class="deck-caption-bar">'
+        '<p id="ablation-deck-caption" class="deck-caption-text">00 | EXECUTIVE OVERVIEW - Deterministic Binary Verification &amp; 91.26% AI Token Reduction</p>'
+        f'<div class="deck-pills" role="group" aria-label="Select slide 1 through 10">{pills}</div>'
+        '</div></div>'
+    )
+    return band(
+        "Evaluator Documentation",
+        "Product guide and 10-slide architecture deck.",
+        "Review the Option-A public evaluator guide and interactive 10-slide architecture briefing before licensing. Use ArrowLeft or ArrowRight keys when focused on the viewer.",
+        pdf_cards + viewer,
+        "ablation-docs",
+    )
+
+
 def body_store(ctx: Ctx) -> str:
     cfg = load_checkout_config()
     stripe_url = str(cfg.get("stripe_payment_link") or "").strip()
@@ -690,6 +795,7 @@ def body_store(ctx: Ctx) -> str:
         jump_pills=[
             ("#sec-store-bundles", "Suites"),
             ("#sec-store-security", "Security & Forensics"),
+            ("#sec-ablation-docs", "Evaluator Docs & Deck"),
             ("#sec-store-os-apps", "Creative OS & Optics"),
             ("#sec-store-roi", "Savings Calculator"),
             ("#ablation-store-checkout", "Checkout"),
@@ -738,6 +844,8 @@ def body_store(ctx: Ctx) -> str:
     out.append(band("Security &amp; Forensics", "Four offline engines for binaries, agents, cryptography, and MCP.",
                     "Select 'Preview Output & Specs' on any system below to inspect real terminal output before licensing.",
                     sec_cards, "store-security"))
+
+    out.append(render_ablation_docs_section(ctx))
 
     os_paid_cards = '<div class="grid-2">' + "".join(render_store_product_card(p) for p in STORE_OS_APP_PRODUCTS) + "</div>"
     companion_strip = '<div class="grid-2 mt-20">' + "".join([
@@ -1222,7 +1330,7 @@ def body_about(ctx: Ctx) -> str:
         '<div class="grid-2">'
         '<div class="card brand-kit-card card-featured">'
         '<div class="brand-preview-stage">'
-        '<svg class="brand-stage-svg brand-stage-square" viewBox="0 0 1000 1000" role="img" aria-label="16-Curve Astroidal Caustic Emblem">'
+        '<svg class="brand-stage-svg brand-stage-square" viewBox="0 0 1000 1000" width="138" height="138" role="img" aria-label="16-Curve Astroidal Caustic Emblem"><title>16-Curve Astroidal Caustic Emblem</title>'
         + NUCLIDE_TILE_CARD_INNER +
         '</svg></div>'
         '<h3>16-Curve Astroidal Caustic Emblem</h3>'
@@ -1232,7 +1340,7 @@ def body_about(ctx: Ctx) -> str:
 
         '<div class="card brand-kit-card card-featured">'
         '<div class="brand-preview-stage">'
-        '<svg class="brand-stage-svg" viewBox="0 0 1400 420" role="img" aria-label="Primary Horizontal Vector Lockup">'
+        '<svg class="brand-stage-svg" viewBox="0 0 1400 420" width="340" height="102" role="img" aria-label="Primary Horizontal Vector Lockup"><title>Primary Horizontal Lockup</title>'
         + NUCLIDE_LOCKUP_CARD_INNER +
         '</svg></div>'
         '<h3>Primary Horizontal Lockup</h3>'
@@ -1242,7 +1350,7 @@ def body_about(ctx: Ctx) -> str:
 
         '<div class="card brand-kit-card">'
         '<div class="brand-preview-stage">'
-        '<svg class="brand-stage-svg brand-stage-stacked" viewBox="0 0 900 820" role="img" aria-label="Monograph Stacked Vector Lockup">'
+        '<svg class="brand-stage-svg brand-stage-stacked" viewBox="0 0 900 820" width="168" height="153" role="img" aria-label="Monograph Stacked Vector Lockup"><title>Monograph Stacked Lockup</title>'
         + NUCLIDE_STACKED_CARD_INNER +
         '</svg></div>'
         '<h3>Monograph Stacked Lockup</h3>'
@@ -1252,7 +1360,7 @@ def body_about(ctx: Ctx) -> str:
 
         '<div class="card brand-kit-card">'
         '<div class="brand-preview-stage">'
-        '<svg class="brand-stage-svg" viewBox="0 0 1480 420" role="img" aria-label="ABLATION Flagship Product Lockup">'
+        '<svg class="brand-stage-svg" viewBox="0 0 1480 420" width="340" height="96" role="img" aria-label="ABLATION Flagship Product Lockup"><title>ABLATION Product Lockup</title>'
         + ABLATION_LOCKUP_CARD_INNER +
         '</svg></div>'
         '<h3>ABL&forall;TION Product Lockup</h3>'
@@ -1260,6 +1368,73 @@ def body_about(ctx: Ctx) -> str:
         '<div class="card-foot"><button type="button" class="btn btn-secondary" data-direct-download="brand-lockup-ablation">Download ABL&forall;TION Lockup (.svg)</button></div>'
         '</div>'
         '</div>'
+
+        '<div class="brand-spec-grid" aria-label="Responsive optical cuts">'
+        '<div class="brand-spec-tile"><code>128px+ &middot; stroke-width 8.8</code><h3>16-Curve Master</h3><p>Full-precision astroidal caustic envelope for hero headers, print plates, decks, and signage with a 340 &times; 340 clear inner window.</p></div>'
+        '<div class="brand-spec-tile"><code>32-128px &middot; stroke-width 18.5</code><h3>8-Curve UI &amp; App</h3><p>Optical weight step tuned for navigation bars, software tiles, and 800 &times; 800 circular-safe social avatars.</p></div>'
+        '<div class="brand-spec-tile"><code>16-32px &middot; stroke-width 32</code><h3>5-Curve Favicon</h3><p>High-contrast micro-geometry engineered for browser tabs, pinned bookmarks, and status bars.</p></div>'
+        '<div class="brand-spec-tile"><code>Zero-Stroke Cubic Beziers</code><h3>Outlined Print</h3><p>Expanded compound paths for offset press, laser engraving, vinyl cut, and CNC hardware plates.</p></div>'
+        '</div>'
+
+        '<div class="brand-colorway-grid" aria-label="Caustic colorway editions">'
+        '<div class="card brand-kit-card">'
+        '<div class="brand-preview-stage">'
+        '<svg class="brand-stage-svg brand-stage-square" viewBox="0 0 1000 1000" width="118" height="118" fill="none" role="img" aria-label="Caustic Mineral to Bone Colorway"><title>Caustic Mineral to Bone</title>'
+        + MARK_16CURVE_INNER +
+        '</svg></div>'
+        '<h3>Mineral &rarr; Bone</h3>'
+        '<p>Primary laboratory spectrum stepping from <code>#2E6E86</code> through <code>#53A4C2</code> to <code>#E9E3D3</code>.</p>'
+        '<div class="card-foot"><button type="button" class="btn btn-quiet" data-direct-download="brand-mark-caustic">Download Mineral &rarr; Bone (.svg)</button></div>'
+        '</div>'
+
+        '<div class="card brand-kit-card">'
+        '<div class="brand-preview-stage">'
+        '<svg class="brand-stage-svg brand-stage-square" viewBox="0 0 1000 1000" width="118" height="118" fill="none" role="img" aria-label="Caustic Mineral to Saffron Colorway"><title>Caustic Mineral to Saffron</title>'
+        + MARK_16CURVE_SAFFRON_INNER +
+        '</svg></div>'
+        '<h3>Mineral &rarr; Saffron</h3>'
+        '<p>Warm instrument edition stepping from <code>#2E6E86</code> mineral teal to <code>#D99B26</code> saffron gold.</p>'
+        '<div class="card-foot"><button type="button" class="btn btn-quiet" data-direct-download="brand-mark-saffron">Download Mineral &rarr; Saffron (.svg)</button></div>'
+        '</div>'
+
+        '<div class="card brand-kit-card">'
+        '<div class="brand-preview-stage">'
+        '<svg class="brand-stage-svg brand-stage-square" viewBox="0 0 1000 1000" width="118" height="118" fill="none" role="img" aria-label="Caustic Cobalt to Carmine Colorway"><title>Caustic Cobalt to Carmine</title>'
+        + MARK_16CURVE_COBALT_INNER +
+        '</svg></div>'
+        '<h3>Cobalt &rarr; Carmine</h3>'
+        '<p>High-chroma spectrum stepping from <code>#2563EB</code> royal cobalt to <code>#B8295E</code> carmine peony.</p>'
+        '<div class="card-foot"><button type="button" class="btn btn-quiet" data-direct-download="brand-mark-cobalt-carmine">Download Cobalt &rarr; Carmine (.svg)</button></div>'
+        '</div>'
+        '</div>'
+    )
+    if ctx.mode == "repo":
+        up = "../" * ctx.depth or "./"
+        brand_kit_footer = (
+            '<div class="brand-kit-footer-strip">'
+            '<div class="brand-avatar-pair">'
+            f'<img class="brand-avatar-img" src="{up}assets/brand/avatar-dark-caustic-mineral-800.png" width="96" height="96" loading="lazy" alt="Circular Dark Caustic Mineral Avatar (800x800)">'
+            '<div><h3>Print Outlines &amp; Social Avatar Kit</h3><p class="band-desc">Download the expanded zero-stroke print master SVG or the 800 &times; 800 circular-crop-safe caustic mineral PNG avatar.</p></div>'
+            '</div>'
+            '<div class="cta-row">'
+            f'<a class="btn btn-secondary" href="{up}assets/brand/logo-master-16curve-outlined-print.svg" download="logo-master-16curve-outlined-print.svg">Outlined Print (.svg)</a>'
+            f'<a class="btn btn-quiet" href="{up}assets/brand/avatar-dark-caustic-mineral-800.png" download="avatar-dark-caustic-mineral-800.png">Avatar 800px (.png)</a>'
+            '</div></div>'
+        )
+    else:
+        brand_kit_footer = (
+            '<div class="brand-kit-footer-strip">'
+            '<div class="brand-avatar-pair">'
+            f'<svg class="brand-avatar-img" viewBox="0 0 1000 1000" width="96" height="96" fill="none" aria-hidden="true" focusable="false">{EMBLEM_PATHS}</svg>'
+            '<div><h3>Print Outlines &amp; Social Avatar Kit</h3><p class="band-desc">Self-contained vector download above; open the live canonical archive for the 800 &times; 800 raster avatar and expanded CNC print SVG.</p></div>'
+            '</div>'
+            '<div class="cta-row">'
+            '<button type="button" class="btn btn-secondary" data-direct-download="brand-mark-caustic">Download Vector Emblem (.svg)</button>'
+            f'<a class="btn btn-quiet" href="{LIVE_BASE}/assets/brand/logo-master-16curve-outlined-print.svg" target="_blank" rel="noopener noreferrer">Outlined Print (.svg)</a>'
+            '</div></div>'
+        )
+    brand_cards += (
+        brand_kit_footer +
         '<div class="brand-palette-strip" aria-label="Color tokens">'
         '<div class="swatch-chip"><span class="swatch-dot swatch-obsidian"></span><div><strong>Obsidian Canvas</strong><code>#070709</code></div></div>'
         '<div class="swatch-chip"><span class="swatch-dot swatch-slate"></span><div><strong>Surface Slate</strong><code>#0E1012</code></div></div>'
@@ -1344,13 +1519,13 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
             '  <meta property="og:image" content="https://nuclide-research.com/og-image-1200x630.png">\n'
             '  <meta name="twitter:card" content="summary_large_image">\n'
             '  <meta name="twitter:image" content="https://nuclide-research.com/og-image-1200x630.png">\n'
-            f'  <link rel="icon" href="{up}favicon.ico" sizes="48x48">\n  <link rel="icon" type="image/svg+xml" href="{up}favicon.svg">\n'
+            f'  <link rel="icon" href="{up}favicon.ico" sizes="48x48">\n  <link rel="icon" type="image/png" sizes="32x32" href="{up}favicon-32x32.png">\n  <link rel="icon" type="image/png" sizes="16x16" href="{up}favicon-16x16.png">\n  <link rel="icon" type="image/svg+xml" href="{up}favicon.svg">\n'
             f'  <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">\n  <link rel="manifest" href="{up}site.webmanifest">\n'
             f'  <link rel="stylesheet" href="{up}luxury.css">\n'
             + corpus_tag +
             f'  <script src="{up}assets/nuclide-app.js" defer></script>\n</head>\n')
     return (head + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n' + header(ctx, active_nav) +
-            '\n  <main id="main" class="page-shell" data-nuclide-release="v35">\n' + BODIES[slug](ctx) + "\n  </main>\n" + footer(ctx) + render_modals_html() + "\n</body>\n</html>\n")
+            '\n  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v36">\n' + BODIES[slug](ctx) + "\n  </main>\n" + footer(ctx) + render_modals_html() + "\n</body>\n</html>\n")
 
 
 def minify_css(css: str) -> str:
@@ -1371,7 +1546,7 @@ def render_embed(slug: str, active_nav: str, title: str, desc: str, css: str, ap
     return ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n" + head_common(title, desc, EMBED_CSP) +
             f'  <link rel="canonical" href="{canon}">\n'
             f"  <style>{css}</style>\n</head>\n<body>\n{nav}"
-            '  <main id="main" class="page-shell" data-nuclide-release="v35">\n' + BODIES[slug](ctx) + f"\n  </main>\n{foot}{render_modals_html()}\n"
+            '  <main id="main" class="page-shell" data-nuclide-release="v35" data-nuclide-build="v36">\n' + BODIES[slug](ctx) + f"\n  </main>\n{foot}{render_modals_html()}\n"
             + inline_corpus + f"  <script>{safe_app}</script>\n</body>\n</html>\n")
 
 

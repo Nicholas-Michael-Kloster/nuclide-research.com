@@ -35,6 +35,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 html,
@@ -502,6 +503,7 @@ h2 {
   margin: 0 0 14px;
   font-size: 14.5px;
   color: var(--ink-secondary);
+  max-width: 65ch;
   text-wrap: pretty;
 }
 
@@ -1533,6 +1535,7 @@ h2 {
 
 .reader-prose {
   margin: 0;
+  max-width: 68ch;
   white-space: pre-wrap;
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
   font-size: 15.5px;
@@ -2076,5 +2079,270 @@ h2 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* v36 212-Book O'Reilly & Open-Access UX: Evaluator Docs Deck & Brand Colorways */
+.deck-viewer {
+  background: var(--bg-surface);
+  border: 1px solid var(--caustic-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--specular-top), 0 18px 48px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.deck-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.deck-counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--caustic-light);
+}
+
+.deck-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-stage {
+  background: #070709;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deck-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.deck-embed-card {
+  width: 100%;
+  height: 100%;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background: radial-gradient(circle at top right, rgba(83, 164, 194, 0.14), transparent 55%), #090A0F;
+}
+
+.deck-embed-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.deck-embed-title {
+  margin: 4px 0 6px;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  line-height: 1.18;
+  font-weight: 600;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.deck-embed-summary {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 62ch;
+}
+
+.deck-embed-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.deck-embed-metric {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #0E0E13;
+  border: 1px solid var(--hairline);
+}
+
+.deck-embed-metric strong {
+  display: block;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-bone);
+}
+
+.deck-embed-metric span {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.deck-caption-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.deck-caption-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  max-width: 66ch;
+}
+
+.deck-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.deck-pill {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #070709;
+  color: var(--ink-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+
+.deck-pill:hover {
+  border-color: var(--caustic-border);
+  color: #F5F5F7;
+}
+
+.deck-pill.is-active {
+  background: #F5F5F7;
+  color: #070709;
+  border-color: #F5F5F7;
+}
+
+.brand-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.brand-spec-tile {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--specular-top);
+}
+
+.brand-spec-tile code {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  color: var(--caustic-light);
+}
+
+.brand-spec-tile h3 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.brand-spec-tile p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.brand-colorway-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.brand-avatar-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  border: 1px solid var(--caustic-border);
+  flex: none;
+}
+
+.brand-kit-footer-strip {
+  margin-top: 18px;
+  padding: 20px 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand-avatar-pair {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .brand-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand-colorway-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .deck-viewer {
+    padding: 16px;
+  }
+  .deck-stage {
+    aspect-ratio: auto;
+    min-height: 210px;
+  }
+  .deck-embed-card {
+    padding: 18px;
+  }
+  .deck-embed-metrics {
+    grid-template-columns: 1fr;
+  }
+  .brand-spec-grid {
+    grid-template-columns: 1fr;
+  }
+  .deck-pill {
+    min-height: 44px;
   }
 }
