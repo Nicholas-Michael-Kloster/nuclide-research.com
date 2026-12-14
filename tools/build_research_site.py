@@ -838,12 +838,21 @@ def body_evidence(ctx: Ctx) -> str:
         card("FELIX/Wupper DMA & Strip ASIC Lineage",
              "Audited 37 regmap schemas (v5.5: 1,412 BAR0/1/2 regs, 4,924 bitfields), 870 HDL files, and 22 wupper/cmem_rcc findings (unchecked remap_pfn_range and 0666 DMA/XVC nodes), plus 44 ABCNx* SCTDAQ runs and ABCN/BCC (11,434 MOSFETs) to 130nm ABC130+HCC (Ablation commit 62ebc564eca6, 83/83 tests passing)."),
     ]) + "</div>"
+    xsa_cards = '<div class="grid-3">' + "".join([
+        card("Versal XSA, MMI & PLM/PSM (ablation xsa)",
+             "Pure-Python DTD/XXE-safe Xilinx .xsa/.hwh/.bda NoC/AXI mapper, dual-schema .mmi BRAM placer, little/big-endian EM_MICROBLAZE plm.elf and psm_fw.elf CFG analyzer, 4-SLR SSIT PDI/CDO/RNPI/RCDO reconciler, and PetaLinux project-spec security auditor."),
+        card("VPK180 4-SLR SSI & MicroBlaze Audit",
+             "Verified read-only across project-spec.tar.gz (ccbec5f2a75c, 92.15 MB, 147 files, xcvp1802-lsvc4072, 64 KiB ipb_axi at 0x20100000000, 2 SLR0 RAMB36 at X2Y48..49, 31,256 CDO commands with 21 SsitSyncSlaves barriers), plm.elf (722 funcs, 366 CFG funcs, 21 SSIT + 63 crypto routines), psm_fw.elf (100% decode, 187 CFG funcs), and 6 PetaLinux findings."),
+        card("GEP GCM4 Fleet & 5-Track Completion",
+             "Compared VPK180 against 4 Vivado 2025.2 gcm4_*.xsa archives (948.51 MB uncompressed, xcvp1802-vsva5601, 4x per-SLR ipb_axi_slr0..3 at 0x20200000000..0x20300000000, 410 Core1990 240-link RAMB36 FIFOs across SLR0/2/3), completing all 5 sequential tracks and 6 pure-stdlib CLI analyzers (Ablation commit 85de4c23b839, 189/189 tests passing)."),
+    ]) + "</div>"
     return "\n".join([
         body_about(ctx),
         band("Industrial Control & Archive Verification", "Static PLC and supervisory binary verification with automatic personal-name redaction.", ics_cards, "ics-verification"),
         band("FPGA Debug-Probe & Fleet Verification", "Read-only bitstream, Versal PDI, U-Boot FIT, and debug-fabric auditing across multi-generation detector electronics.", fpga_cards, "fpga-verification"),
         band("ZynqMP AXI UIO & Rootfs Verification", "Four-layer Vivado Block Design, IP-XACT/VHDL register map, DTBO overlay, and custom ARM64 ELF correlation.", axi_cards, "axi-uio-verification"),
         band("HSIO Wire Protocol, Wupper PCIe DMA & Strip ASIC Verification", "Layer-2 0x8765 Ethernet capture forensics, ring-0 PCIe DMA kernel-driver auditing, and front-end silicon evolution.", daq_cards, "hsio-wupper-verification"),
+        band("Versal 4-SLR XSA, MicroBlaze PLM/PSM & 5-Track Campaign Verification", "Multi-SLR hardware-handoff reconciliation, MicroBlaze platform-management CFG recovery, and full five-track campaign sign-off.", xsa_cards, "versal-xsa-verification"),
     ])
 
 
