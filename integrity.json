@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-14T19:13:03Z",
+  "generated_at": "2026-12-14T19:31:24Z",
   "hash_algorithm": "SHA-384",
   "file_count": 73,
-  "merkle_root_sha384": "1c6ec8a072896b7fa432a1090742ba2d453d721b0a2ae47336cc02de59630dfab2beee3080f58984405ee2274c145b48",
+  "merkle_root_sha384": "83f3bbaab2f8fd9b345b550efdfa58ab0d22c3fc34eb006b121bdadf118cf009a3ec245d8cb1a04cd13242af29866b3a",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -381,10 +381,10 @@
     },
     {
       "path": "capabilities/index.html",
-      "size_bytes": 8633,
-      "sha256": "70329ca745ea26e1840c112bb50b3ddfca9945503b2521b4dc0e8a8266d67fa1",
-      "sha384": "aa3d4cba618b943d5de5b18b06dbc7265e755c9afb977a3b15a06e10b99a40c38b33ba5fecffdd886c8eea72a4981b93",
-      "sri": "sha384-qj1MumGLlD1d5bGLBtvHJl51XJr7l3o7FaBuELmaQMOLM7pf7P/diGyO6nKkmBuT"
+      "size_bytes": 9853,
+      "sha256": "678eaf75098ab72d31a0f471483ae786140f6e9405a71ac2c33a25d82549fe28",
+      "sha384": "573aa767ffc7778e4b58eea89df20af3d9ec4d4611079914554cf496e7211d5b7852e2119dc37fbc80d47232c498ee76",
+      "sri": "sha384-VzqnZ//Hd45LWO6onfIK89nsTUYRB5kUVUz0luchHVt4UuIRncN/vIDUcjLEmO52"
     },
     {
       "path": "checkout-config.json",
@@ -402,10 +402,10 @@
     },
     {
       "path": "evidence/index.html",
-      "size_bytes": 8625,
-      "sha256": "8e659c08796e41a3de35f6793d6d2f588810f16eff4a8671c83ec53bfd976083",
-      "sha384": "337cb77db7357e4be33c29d59f5fef96cf4b3bc8d27356b1790e0dabfe4456273e8fab344e7c8934b7889d70b579ca45",
-      "sri": "sha384-M3y3fbc1fkvjPCnVn1/vls9LO8jSc1axeQ4Nq/5EVic+j6s0TnyJNLeInXC1ecpF"
+      "size_bytes": 9845,
+      "sha256": "a354800d7252a14e977db54bb7b22dca8fd1d71056db0379b4d18424085a1dca",
+      "sha384": "47f066d0fff7034efa59b71fde8e6f9a3d84cff1ec4f4f1b9ffd7819515291a2c2062bab74e7f4d8d2fc324567cdfc37",
+      "sri": "sha384-R/Bm0P/3A076Wbcf3o5vmj2Ez/HsT08bn/14GVFSkaLCBiurdOf02NL8MkVnzfw3"
     },
     {
       "path": "favicon-16x16.png",
@@ -521,10 +521,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 39111,
-      "sha256": "b1a7137c87f009ca3d1ff475d3e718fe9ccd1543e363627af7a9b8a4fe8709a9",
-      "sha384": "1e15312ec842e67f00ae11c171c2652e1e798e858c68634e2c8ff986ba333200921d3526a900116c664828dec17d3a7c",
-      "sri": "sha384-HhUxLshC5n8ArhHBccJlLh55joWMaGNOLI/5hrozMgCSHTUmqQARbGZIKN7BfTp8"
+      "size_bytes": 40332,
+      "sha256": "b90e40207e618de7c3964d3ada05b60f0ee2ad6ea3527ab12ce3ee8c95b12a7b",
+      "sha384": "7b6254306d817380c314c60e596446a85676cbf0406cad9a1082fc9c45e0daa563e40164822703b4793d1d4c7757ef5c",
+      "sri": "sha384-e2JUMG2Bc4DDFMYOWWRGqFZ2y/BAbK2aEIL8nEXg2qVj5AFkgicDtHk9HUx3V+9c"
     },
     {
       "path": "tools/set_stripe_links.py",

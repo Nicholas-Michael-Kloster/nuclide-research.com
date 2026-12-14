@@ -627,6 +627,21 @@ def body_about(ctx: Ctx) -> str:
     return "\n".join([top, band("Company", "", cards, "about-info")])
 
 
+def body_evidence(ctx: Ctx) -> str:
+    ics_cards = '<div class="grid-3">' + "".join([
+        card("Siemens STEP 7 & MC7 (ablation step7)",
+             "Pure-Python dBase III/IV (.DBF/.DBT) and bounded S7-300/400 MC7 bytecode analyzer recovering symbols, inter-block call graphs, peripheral I/O, NetPro TSAPs, WinCC HMI surfaces, and online/offline container drift."),
+        card("NI LabVIEW RSRC & PE (ablation labview)",
+             "Pure-Python big-endian RSRC (.vi/.ctl/.llb) and standalone Windows PE LVAR executable analyzer with bounded zlib heap decompression, BDPW lock checks, subVI dependency graphs, and RFC 1006 frame extraction."),
+        card("CERN ISOLDE Archive Verification",
+             "Verified read-only across HRS slit control (009556219900, 19 blocks, 30 symbols, 12 MC7 call edges) and ISCOOL RFQ control (065ecdf289c3, 18 VIs, TCP/102 RFC 1006 FETCH/WRITE to DB10/DB20; Ablation commit aa21afef01a0, 118/118 tests passing)."),
+    ]) + "</div>"
+    return "\n".join([
+        body_about(ctx),
+        band("Industrial Control & Archive Verification", "Static PLC and supervisory binary verification with automatic personal-name redaction.", ics_cards, "ics-verification"),
+    ])
+
+
 BODIES = {
     "home": body_home,
     "ablation": body_store,
@@ -637,8 +652,8 @@ BODIES = {
     "zoe": body_zoe_labs,
     "research": body_zoe_labs,
     "about": body_about,
-    "capabilities": body_about,
-    "evidence": body_about,
+    "capabilities": body_evidence,
+    "evidence": body_evidence,
 }
 
 
