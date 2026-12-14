@@ -822,10 +822,19 @@ def body_evidence(ctx: Ctx) -> str:
         card("HSIO Virtex-4 Streaming Verification",
              "Bounded streaming verification of hsio_all.tar.gz (ec27b926fbc0, 492 files: 309 .bit + 183 .mcs, 2.20 GB) across Virtex-4 XC4VFX60 (0x01EB4093) and XC4VFX100 (0x01EE4093) with 100% bit-reversed PROM equivalence (Ablation commit d9ba018d2d44, 163/163 tests passing)."),
     ]) + "</div>"
+    axi_cards = '<div class="grid-3">' + "".join([
+        card("Xilinx AXI & DTBO UIO (ablation aximap)",
+             "Pure-Python Vivado .bd JSON/XML, .tcl address-segment, IEEE 1685 IP-XACT component.xml, VHDL/Verilog AXI-Lite register-package, and Linux .dtbo generic-uio correlator with userland ELF consumer linkage."),
+        card("EMP TE0807 13-UIO AXI Reconciliation",
+             "Verified read-only across 13/13 DTBO generic-uio apertures (0 unmapped, 13/13 GIC SPI matches: 12 emp_lpgbt channels at 0xA0000000..0xA00B0000 on 12 GTHE4 10.24 Gbps links + emp_itkspp2_interface at 0xA00C0000) and 3-way XCZU4EG FPGA Manager hot-load."),
+        card("422-ELF Rootfs & Custom ARM64 Audit",
+             "Partitioned 383 inventory ELFs (290 vendor agent + 90 device blobs + 3 /usr/local/bin) plus 39 userland ELFs across libuio.so, AMAC_Test, PeekPokeUio, and endeavourTest, flagging world-writable /dev/uio0..12 MMIO (Ablation commit ca6282b49133, 93/93 tests passing)."),
+    ]) + "</div>"
     return "\n".join([
         body_about(ctx),
         band("Industrial Control & Archive Verification", "Static PLC and supervisory binary verification with automatic personal-name redaction.", ics_cards, "ics-verification"),
         band("FPGA Debug-Probe & Fleet Verification", "Read-only bitstream, Versal PDI, U-Boot FIT, and debug-fabric auditing across multi-generation detector electronics.", fpga_cards, "fpga-verification"),
+        band("ZynqMP AXI UIO & Rootfs Verification", "Four-layer Vivado Block Design, IP-XACT/VHDL register map, DTBO overlay, and custom ARM64 ELF correlation.", axi_cards, "axi-uio-verification"),
     ])
 
 
