@@ -136,7 +136,7 @@ def main() -> int:
 
                     checks = {
                         "canvas_070709": metrics["htmlBg"] == "rgb(7, 7, 9)" and metrics["bodyBg"] == "rgb(7, 7, 9)",
-                        "v35_release_v36_build": metrics["releaseAttr"] == "v35" and metrics["buildAttr"] == "v36",
+                        "v35_release_v37_build": metrics["releaseAttr"] == "v35" and metrics["buildAttr"] == "v37",
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
                         "exact_5_nav": metrics["navLinks"] == ["Home", "Store", "Research", "Zoe", "About"],
