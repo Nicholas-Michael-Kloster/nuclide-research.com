@@ -45,22 +45,22 @@ NAV_ITEMS = [
 PAGES = [
     ("home", "index.html", "home",
      "Nuclide Research",
-     "Nuclide Workbench: local security analysis and private local AI for engineering teams and research labs."),
+     "Nuclide Workbench: side-by-side Security Operating System combining GEM OS, Zoe (91.26% lower cloud AI token spend), ABLATION, CEROTTO, KEVLAR, and BYO-AI."),
     ("projects", "projects/index.html", "projects",
      "Features",
-     "Nuclide Workbench desktop tools, CLI, ABLATION binary explorer, KEVLAR MCP firewall, CEROTTO forensics, CryptoGate, and Zoe apps."),
+     "Nuclide Workbench side-by-side Security OS: GEM OS isolation plane, Zoe local AI, ABLATION binary explorer, KEVLAR MCP firewall, CEROTTO forensics, CryptoGate, and BYO-AI."),
     ("ablation", "ablation/index.html", "ablation",
      "Pricing",
-     "Nuclide Workbench pricing: $299 Pro, $1,995/yr Team / Lab (5 seats), $6,000/yr Enterprise (25 seats)."),
+     "Nuclide Workbench Security OS pricing: $299 Pro, $1,995/yr Team / Lab (5 seats), $6,000/yr Enterprise (25 seats)."),
     ("store", "store/index.html", "ablation",
      "Pricing",
-     "Nuclide Workbench pricing: $299 Pro, $1,995/yr Team / Lab, $6,000/yr Enterprise."),
+     "Nuclide Workbench Security OS pricing: $299 Pro, $1,995/yr Team / Lab, $6,000/yr Enterprise."),
     ("pricing", "pricing/index.html", "ablation",
      "Pricing",
-     "Nuclide Workbench pricing: $299 Pro, $1,995/yr Team / Lab, $6,000/yr Enterprise."),
+     "Nuclide Workbench Security OS pricing: $299 Pro, $1,995/yr Team / Lab, $6,000/yr Enterprise."),
     ("download", "download/index.html", "ablation",
      "Pricing",
-     "Nuclide Workbench plans and ordering."),
+     "Nuclide Workbench Security OS plans and ordering."),
     ("zoe", "zoe/index.html", "zoe",
      "Zoe for Labs",
      "Run AI locally across your lab and redact sensitive terms before sharing anything with external AI."),
@@ -148,16 +148,16 @@ WORKBENCH_TIERS = [
         "price_display": "$299",
         "unit": "one-time",
         "note": "1 year of updates included",
-        "hook": "Complete Nuclide Workbench for one engineer or researcher.",
+        "hook": "Complete Side-by-Side Security OS and Nuclide Workbench for one engineer or researcher.",
         "dark": False,
         "featured": True,
         "cta_label": "Buy Pro · $299",
         "stripe_cta_label": "Checkout · $299",
         "secondary_label": "Configure Order",
         "bullets": [
-            "Binary Analysis, AI Tool Firewall, Forensics Ledger, Encryption Auditor, and Private Lab Vault.",
-            "Includes Zoe desktop and mobile extras.",
-            "Runs locally on Linux, macOS, and Windows.",
+            "Side-by-side Security OS: GEM OS (UEFI/KVM + shared-memory airlock), ABLATION, KEVLAR, CEROTTO, CryptoGate, and Private Lab Vault.",
+            "Zoe local AI intelligence cuts paid cloud AI token usage by 91.26% and works alongside any BYO AI (Claude, OpenAI, Gemini, Codex, Bedrock, Ollama).",
+            "Runs locally beside Linux, macOS, and Windows.",
             "1 seat.",
         ],
     },
@@ -169,16 +169,16 @@ WORKBENCH_TIERS = [
         "price_display": "$1,995",
         "unit": "/ year",
         "note": "Security team or 5-person lab",
-        "hook": "5 seats with isolated lab workspaces, redaction audit logs, and CI checks.",
+        "hook": "5 seats with Side-by-Side Security OS, isolated lab workspaces, redaction logs, and CI checks.",
         "dark": True,
         "featured": True,
         "cta_label": "Buy Team · $1,995/yr",
         "stripe_cta_label": "Subscribe · $1,995/yr",
         "secondary_label": "Request Quote",
         "bullets": [
-            "5 seats for Nuclide Workbench desktop and CLI.",
-            "5 isolated Zoe Lab Vault workspaces with local redaction.",
-            "Automated security and encryption scans in CI.",
+            "5 seats for the full Side-by-Side Security OS (GEM OS, ABLATION, KEVLAR, CEROTTO, CryptoGate, Zoe).",
+            "5 isolated Zoe Lab Vault workspaces with local redaction and 91.26% lower cloud token usage.",
+            "Automated security, MCP firewall, and encryption scans in CI.",
             "Priority email support.",
         ],
     },
@@ -190,15 +190,15 @@ WORKBENCH_TIERS = [
         "price_display": "$6,000",
         "unit": "/ year",
         "note": "Net-30 invoice or card",
-        "hook": "25 on-premises seats with custom redaction lists and direct onboarding.",
+        "hook": "25 on-premises Security OS seats with custom redaction lists, KEVLAR policy packs, and direct onboarding.",
         "dark": False,
         "featured": False,
         "cta_label": "Order Enterprise · $6,000/yr",
         "stripe_cta_label": "Subscribe · $6,000/yr",
         "secondary_label": "Net-30 Quote",
         "bullets": [
-            "25 seats (expandable) for organizations and research institutes.",
-            "Custom redaction wordlists and file-format support.",
+            "25 seats (expandable) for organizations and research institutes running Side-by-Side Security OS on-premises.",
+            "Custom redaction wordlists, KEVLAR MCP policy packs, and file-format support.",
             "Direct onboarding and vendor security docs.",
             "Net-30 PO, invoice, wire, or card.",
         ],
@@ -320,6 +320,37 @@ def shot_card(src: str, width: int, height: int, alt: str, title: str, desc: str
     )
 
 
+def render_security_os_cards() -> str:
+    return '<div class="grid-3">' + "".join([
+        card(
+            "GEM OS · Side-by-Side Isolation",
+            "Bootable UEFI/KVM security workspace running beside your host OS over an audited 4 MB shared-memory airlock, paired with native host GEM OS and Frontier OS.",
+            featured=True,
+        ),
+        card(
+            "Zoe Intelligence · 91.26% Lower Token Spend",
+            "Handles routine binary and forensic reasoning locally at zero cloud cost, forwarding only the minimal ambiguous slice to your chosen AI.",
+            featured=True,
+        ),
+        card(
+            "ABLATION + GEM · Unified Workbench",
+            "37-ISA reverse engineering tree, Spatial IR/VDI views, Zoe terminal, live voice and camera tab, and Security OS control plane in one native window.",
+        ),
+        card(
+            "CEROTTO + GEM · Forensic Flight Recorder",
+            "C11 SQLite case ledger linking AI tool calls, Linux audit logs, encrypted vault sensors, and SHA-256 origin verification into one replayable timeline.",
+        ),
+        card(
+            "KEVLAR · Zero-Trust MCP Firewall",
+            "Fail-closed Content Disarm &amp; Reconstruction and egress DLP proxy sitting between Zoe or any BYO AI and every downstream MCP tool server.",
+        ),
+        card(
+            "Bring Your Own AI · BYO-AI Ready",
+            "Connect Claude, OpenAI, Gemini, Codex, Bedrock, Antigravity, or local Ollama behind KEVLAR protection and Zoe local token partitioning.",
+        ),
+    ]) + "</div>"
+
+
 def body_home(ctx: Ctx) -> str:
     shot_triage = load_shot_data_uri("workbench-binary-triage.webp")
     shot_ring = load_shot_data_uri("workbench-binary-explorer.webp")
@@ -338,7 +369,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="home-top-row">'
         '<div class="home-top-copy">'
         '<h1>Nuclide Workbench</h1>'
-        '<p>Local security analysis and private lab AI that runs on your own hardware.</p>'
+        '<p>Side-by-side Security Operating System and private local AI workbench: GEM OS, Zoe (91.26% lower cloud token spend), ABLATION, CEROTTO forensics, and KEVLAR tool firewall on your own hardware.</p>'
         f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}{btn(ctx, "projects", "Features", "btn-secondary")}{btn(ctx, "zoe", "Zoe for Labs", "btn-secondary")}</div>'
         '</div>'
         f'<div class="home-emblem-wrap">{emblem_light("home-emblem-svg", 196)}</div>'
@@ -422,6 +453,12 @@ def body_home(ctx: Ctx) -> str:
 
     return "\n".join([
         top,
+        band(
+            "Side-by-Side Security Operating System",
+            "Sits alongside your existing Linux, macOS, or Windows desktop. Combine Zoe with any AI you already use while keeping 91.26% of token usage local.",
+            render_security_os_cards(),
+            "home-security-os",
+        ),
         band("Inside Nuclide Workbench", "One desktop app and CLI.", shots_grid, "home-shots"),
         band(
             "Cyber-Physical Reverse Engineering & Case Studies",
@@ -520,7 +557,7 @@ def body_screenshots(ctx: Ctx) -> str:
     top = (
         '<section class="page-top">'
         f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Features</h1></div>'
-        '<p>Desktop workbench, command-line tools, binary explorer, and Zoe desktop and mobile apps.</p>'
+        '<p>Side-by-side Security Operating System: GEM OS isolation, Zoe local AI (91.26% lower cloud token spend), ABLATION binary explorer, CEROTTO forensics, KEVLAR MCP firewall, and BYO-AI support.</p>'
         f'<div class="cta-row">{btn(ctx, "ablation", "Pricing", "btn-primary")}{btn(ctx, "zoe", "Zoe for Labs", "btn-secondary")}</div>'
         '</section>'
     )
@@ -535,6 +572,12 @@ def body_screenshots(ctx: Ctx) -> str:
 
     return "\n".join([
         top,
+        band(
+            "Side-by-Side Security Operating System",
+            "Five local planes working together in one native window alongside your existing OS and preferred AI models.",
+            render_security_os_cards(),
+            "features-security-os",
+        ),
         band("Nuclide Workbench, CLI & Zoe Apps", "", filter_bar + grid, "gallery-workbench"),
         band(
             "Interactive 6-Layer Cyber-Physical Stack Explorer",
@@ -574,7 +617,7 @@ def body_store(ctx: Ctx) -> str:
     top = (
         '<section class="page-top" id="sec-store-pricing">'
         f'<div class="page-title-row">{emblem("page-title-emblem", 42)}<h1>Pricing</h1></div>'
-        '<p>Every plan includes all Nuclide Workbench tools and runs locally on your machines.</p>'
+        '<p>Every plan includes the complete Side-by-Side Security OS (GEM OS, Zoe 91.26% local token partitioning, ABLATION, CEROTTO, KEVLAR, CryptoGate, and BYO-AI support) running locally on your hardware.</p>'
         f'{pricing_cards}'
         '</section>'
     )
@@ -623,7 +666,7 @@ def body_store(ctx: Ctx) -> str:
   </div>
   <div class="quote-summary" aria-label="Order summary">
     <div class="summary-row"><span>Plan</span><strong id="summary-product">Nuclide Workbench Pro</strong></div>
-    <div class="summary-row"><span>Includes</span><strong id="summary-scope">1 seat · All 6 tools + Zoe extras</strong></div>
+    <div class="summary-row"><span>Includes</span><strong id="summary-scope">1 seat · Security OS (GEM OS, Zoe, ABLATION, CEROTTO, KEVLAR, CryptoGate)</strong></div>
     <div class="summary-total"><span id="summary-total-label">One-Time Total</span><span id="summary-total-amount" class="total-amount">$299 USD</span></div>
     <button type="button" id="btn-buy-ablation" class="btn btn-primary">Buy Pro &middot; $299 {ARROW}</button>
     <button type="button" id="btn-copy-ablation-quote" class="btn btn-secondary">Copy $299 Quote / PO</button>

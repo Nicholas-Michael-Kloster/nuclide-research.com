@@ -24,7 +24,9 @@
         "ablation",
         "kevlar",
         "cerotto",
-        "cryptogate"
+        "cryptogate",
+        "gem-os",
+        "zoe-security-os"
       ],
       "includes_addons": [
         "zoe-aza-v2.5.0",
@@ -44,7 +46,9 @@
         "ablation",
         "kevlar",
         "cerotto",
-        "cryptogate"
+        "cryptogate",
+        "gem-os",
+        "zoe-security-os"
       ],
       "includes_addons": [
         "ci-cbom-sarif",
@@ -64,7 +68,9 @@
         "ablation",
         "kevlar",
         "cerotto",
-        "cryptogate"
+        "cryptogate",
+        "gem-os",
+        "zoe-security-os"
       ],
       "includes_addons": [
         "custom-isa-format-support",
@@ -85,7 +91,9 @@
         "ablation",
         "kevlar",
         "cerotto",
-        "cryptogate"
+        "cryptogate",
+        "gem-os",
+        "zoe-security-os"
       ],
       "includes_addons": [
         "air-gapped-deployment",
