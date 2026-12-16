@@ -799,7 +799,7 @@ def body_zoe_labs(ctx: Ctx) -> str:
 
     steps = '<div class="grid-3">' + "".join([
         card("1. Isolated Local Workspaces",
-             "Every person in the lab runs Zoe and 9 specialized helpers locally for sequences, 3D imaging, math, optics, privacy checks, figures, and notes, with built-in workstation health checks that verify local storage, mounts, and desktop responsiveness in under a second, plus structural inverse-reasoning pre-compression (up to 96.28% local token savings), static parallel effect isolation, fault-tolerant verification, and causal SHA-384 receipts."),
+             "Every person in the lab runs Zoe and 9 specialized helpers locally for sequences, 3D imaging, math, optics, privacy checks, figures, and notes, with built-in workstation health checks that verify local storage, mounts, and desktop responsiveness in under a second, plus structural inverse-reasoning pre-compression (up to 96.28% local token savings), logarithmic-depth straight-line folding, multi-rate pipeline retiming, erasure-coded fault-tolerant dispersal, static parallel effect isolation, and causal SHA-384 receipts."),
         card("2. Controlled Teammate Sharing",
              "Combine chosen summaries for shared lab meetings without mixing individual notebooks."),
         card("3. Redact Before Cloud AI",
