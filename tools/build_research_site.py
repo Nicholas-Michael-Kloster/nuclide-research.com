@@ -334,7 +334,7 @@ def render_security_os_cards() -> str:
         ),
         card(
             "ABLATION + GEM · Unified Workbench",
-            "38-ISA reverse engineering tree (including DEC VAX and OpenVMS EIHD/IHD/PCSI/BACKUP), Spatial IR/VDI views, Zoe terminal, live voice and camera tab, and Security OS control plane in one native window.",
+            "39-ISA + container parity reverse engineering tree (including DEC VAX and OpenVMS EIHD/IHD/PCSI/BACKUP; Sequent DYNIX/ptx pure-stdlib Unix .Z LZW, 0o70707/newc/crc cpio, and i386 SVR3 COFF 0x0154 + PT_SEQUENT 10001 ELF across 656 items, 6/6 COFFs, and 612 ELFs; and IBM 4690 / FlexOS .286 x86_16 across 737/737 modules and 62,111 fixups, streamed .DAT 0x98765432/0x98765AA5 across 120/120 archives and 25,719 members including 462.27 MiB ADXASM.DAT, and .386 PE32 with 115 imports across 13 ISOs and 879 classified items with 0 errors), Spatial IR/VDI views, Zoe terminal, live voice and camera tab, and Security OS control plane in one native window.",
         ),
         card(
             "CEROTTO + GEM · Forensic Flight Recorder",
@@ -480,7 +480,7 @@ def body_screenshots(ctx: Ctx) -> str:
         ("workbench", "workbench-binary-pe.webp", 700, 448,
          "Nuclide Workbench Tab 1 inspecting Windows PE32+ executable headers",
          "Multi-Format Triage (Windows PE32+)",
-         "Inspect ELF, Windows PE/PE32+, Mach-O, OpenVMS EIHD/IHD, WASM, and DEX binaries from one local tab."),
+         "Inspect ELF, Windows PE/PE32+, Mach-O, OpenVMS EIHD/IHD, Sequent DYNIX/ptx i386 SVR3 COFF (0x0154) and .Z/cpio, IBM 4690 / FlexOS .286 (x86_16), .386 PE32, and .DAT (0x98765432/0x98765AA5), WASM, and DEX binaries from one local tab."),
         ("workbench", "workbench-firewall.webp", 700, 448,
          "KEVLAR MCP Firewall auditing single-server npx MCP JSON configuration",
          "MCP Firewall: Unpinned Package Audit",
