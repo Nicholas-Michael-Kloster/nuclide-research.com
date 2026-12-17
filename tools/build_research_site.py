@@ -367,8 +367,8 @@ ISA_MATRIX = [
       "x86-16 Reset-Vector ROMs", "PCI / PnP Option ROMs", "IBM 4690 / FlexOS (.286/.386/.DAT)"]),
     ("Mainframe, Midrange & NonStop",
      ["OpenVMS EIHD/IHD/PCSI/BACKUP & DEC VAX", "Sequent DYNIX/ptx (.Z/cpio/COFF)",
-      "IBM POWER UI3/LID/STB/pSeries", "IBM Z OMF & IBMSecEx (P-521)",
-      "Tandem NonStop PAK + Code 100/700 MIPS32-BE", "AIX BFF 60011/60012 Huffman (113/113 VIOS)"]),
+      "IBM POWER UI3/LID/STB/CHRP/pSeries", "IBM Z OMF, DB2 DBRM & IBMSecEx (P-521)",
+      "Tandem NonStop PAK + TNS Code 100/700", "AIX BFF 60011/60012 Huffman & XCOFF64"]),
     ("Apple, Web & Mobile Containers",
      ["Mach-O Universal Fat", "Apple XAR .pkg w/ Nested CPIO", "WebAssembly (WASM)",
       "Android DEX", "U-Boot FIT / DTBO Overlays"]),
@@ -1132,7 +1132,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="atlas-card card-featured is-hidden" role="tabpanel" data-atlas-panel="ablation" hidden>'
         '<span class="atlas-code">ATLAS // ABL&#8704;TION CYBER-PHYSICAL STACK</span>'
         '<h3>39-ISA Static Parity, Edmonds-Karp CFG Min-Cut &amp; 646/646 Tests</h3>'
-        '<p>Deterministic pure-stdlib analyzers cover x86/ARM/RISC-V/MIPS/MicroBlaze ELFs, Windows PE/NT Alpha, OpenVMS, Sequent DYNIX/ptx, IBM 4690/POWER/Z, Tandem NonStop PAK + Code 100/700, structural AIX BFF 60011/60012 Huffman (113/113 VIOS), Apple XAR .pkg, and 4-SLR Versal xcvp1802 XSA silicon.</p>'
+        '<p>Deterministic pure-stdlib analyzers cover x86/ARM/RISC-V/MIPS/MicroBlaze ELFs, Windows PE/NT Alpha, OpenVMS, Sequent DYNIX/ptx, IBM 4690, POWER UI3/CHRP (1,524 FIPSFS/ROOTFS tarball files + 37.55 MB AIX64 kernel), IBM Z OMF/DB2 DBRM (22/22 DBRMs, 721 SQL stmts, 2,470 host vars), Tandem NonStop PAK + TNS Code 100 Binder (1,211/1,211 PEP-verified procs) &amp; Code 700, structural AIX BFF 60011/60012 Huffman + XCOFF64 ldsym_64, Apple XAR .pkg, and 4-SLR Versal xcvp1802 XSA silicon.</p>'
         f'<div class="cta-row mt-14">{btn(ctx, "ablation", "Open 6-Layer Stack Explorer", "btn-primary")}{btn(ctx, "capabilities", "View Full 39-ISA Matrix", "btn-secondary")}</div>'
         '</div>'
         '<div class="atlas-card card-featured is-hidden" role="tabpanel" data-atlas-panel="zoe" hidden>'
@@ -1281,7 +1281,7 @@ def body_ablation(ctx: Ctx) -> str:
 
     highlights = '<div class="grid-3">' + "".join([
         card("39-ISA & Container Parity Tree",
-             "Covers ELF, PE/PE32+ (including Windows NT Alpha 0x0184), Mach-O, OpenVMS EIHD/IHD/PCSI/BACKUP and DEC VAX, Sequent DYNIX/ptx .Z/cpio/COFF, IBM 4690/FlexOS .286/.386/.DAT, IBM POWER UI3/LID/STB/pSeries, IBM Z OMF/IBMSecEx P-521, Tandem NonStop PAK + Code 100/700 MIPS32-BE ELF across 2.85M words, PCI/PnP and x86-16 reset-vector ROMs, structural AIX BFF 60011/60012 Huffman across 113/113 VIOS packages, Apple XAR .pkg with nested CPIO, and z/OS multi-CSECT S/390 OMF static link-editing.",
+             "Covers ELF, PE/PE32+ (including Windows NT Alpha 0x0184), Mach-O, OpenVMS EIHD/IHD/PCSI/BACKUP and DEC VAX, Sequent DYNIX/ptx .Z/cpio/COFF, IBM 4690/FlexOS .286/.386/.DAT, IBM POWER UI3/LID/STB/pSeries + CHRP bosboot LZW AIX64 kernel &amp; 1,524-file FIPSFS/ROOTFS tarball inventory, IBM Z OMF/IBMSecEx P-521 + DB2 DBRM SQL/host-variable decoding (22/22 DBRMs, 721 statements, 2,470 host vars), Tandem NonStop PAK + Code 100 TNS Binder (7 code spaces, 1,211/1,211 PEP-verified procedures) and Code 700 MIPS32-BE ELF across 2.85M words, PCI/PnP and x86-16 reset-vector ROMs wired into BinaryContext, structural AIX BFF 60011/60012 Huffman + XCOFF64 ldsym_64/syment_64, Apple XAR .pkg with nested CPIO, and z/OS multi-CSECT S/390 OMF static link-editing.",
              featured=True, code="PARITY TREE"),
         card("Edmonds-Karp CFG Min-Cut Slicing",
              "Partitions stripped control-flow graphs into minimal semantic slices gated by Equation-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16), achieving 80.0% zero-paid-call resolution and cutting billed tokens by 91.26% (16,255 -> 1,217 across 30 benchmark tasks).",
