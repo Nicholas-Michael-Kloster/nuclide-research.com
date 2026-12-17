@@ -334,7 +334,7 @@ def render_security_os_cards() -> str:
         ),
         card(
             "ABLATION + GEM · Unified Workbench",
-            "39-ISA + container parity reverse engineering tree (including DEC VAX and OpenVMS EIHD/IHD/PCSI/BACKUP; Sequent DYNIX/ptx .Z LZW, cpio, and i386 SVR3 COFF 0x0154 + PT_SEQUENT 10001 ELF; IBM 4690 / FlexOS .286 x86_16, streamed .DAT, and .386 PE32; IBM POWER UI3/LID MPEG-2 CRC-32 and OpenPOWER STB/MSTCONT SHA-512 verification across 156/156 LIDs plus pSeries PPS Microcode and PReP .6xe; IBM Z IBMSecEx P-521 Ultravisor headers; and Windows NT Alpha PE32 0x0184 decoding 816,920/816,920 Alpha AXP instructions across 65/65 binaries), Spatial IR/VDI views, Zoe terminal, live voice and camera tab, and Security OS control plane in one native window.",
+            "39-ISA + container parity reverse engineering tree (including OpenVMS EIHD/IHD/PCSI/BACKUP and DEC VAX; Sequent DYNIX/ptx .Z/cpio/COFF; IBM 4690 / FlexOS .286/.DAT/.386; IBM POWER UI3/LID/STB/pSeries and IBM Z IBMSecEx P-521; Windows NT Alpha PE32 0x0184; Tandem NonStop PAK + Code 100/700 MIPS32-BE ELF across 2.85M words; PCI/PnP Option ROMs and x86-16 reset-vector ROMs; structural AIX BFF 60011/60012 Huffman across 113/113 VIOS packages; Apple XAR .pkg with nested CPIO; and z/OS multi-CSECT S/390 OMF static link-editing), Spatial IR/VDI views, Zoe terminal, live voice and camera tab, and Security OS control plane in one native window.",
         ),
         card(
             "CEROTTO + GEM · Forensic Flight Recorder",
@@ -480,7 +480,7 @@ def body_screenshots(ctx: Ctx) -> str:
         ("workbench", "workbench-binary-pe.webp", 700, 448,
          "Nuclide Workbench Tab 1 inspecting Windows PE32+ executable headers",
          "Multi-Format Triage (Windows PE32+)",
-         "Inspect ELF, Windows PE/PE32+ (including Windows NT Alpha 0x0184), Mach-O, OpenVMS EIHD/IHD, Sequent DYNIX/ptx i386 SVR3 COFF (0x0154) and .Z/cpio, IBM 4690 / FlexOS .286 (x86_16), .386 PE32, and .DAT, IBM POWER UI3/STB/pSeries firmware, IBM Z IBMSecEx headers, WASM, and DEX binaries from one local tab."),
+         "Inspect ELF, Windows PE/PE32+ (including Windows NT Alpha 0x0184), Mach-O, OpenVMS EIHD/IHD, Sequent DYNIX/ptx COFF/.Z/cpio, IBM 4690 / FlexOS .286/.386/.DAT, IBM POWER UI3/STB/pSeries, IBM Z OMF/IBMSecEx, Tandem NonStop PAK/Code 700, structural AIX BFF, Apple XAR .pkg, PCI/PnP and x86-16 ROMs, WASM, and DEX binaries from one local tab."),
         ("workbench", "workbench-firewall.webp", 700, 448,
          "KEVLAR MCP Firewall auditing single-server npx MCP JSON configuration",
          "MCP Firewall: Unpinned Package Audit",

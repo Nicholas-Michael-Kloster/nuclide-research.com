@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-17T21:02:21Z",
+  "generated_at": "2026-12-17T21:18:56Z",
   "hash_algorithm": "SHA-384",
   "file_count": 90,
-  "merkle_root_sha384": "718cb343427fceec7d6033f43c081dad5b53b725e872b53716d9150e6956368595fa09ab7a171e7aede48bc169c4baf1",
+  "merkle_root_sha384": "b3bb61d6aebb66907f27ff4ac3c525497a7c62c7f9a0f3e3882758882b9040ab6b2c20fb11f3a37ac51f524d3dd0a551",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -556,10 +556,10 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 291258,
-      "sha256": "0834e0262d7d73cba046bbcf2c9ab78d2c07f2714cf52fa4b3fafd260b43130d",
-      "sha384": "806d939df74cee67bd05f64452dc45c500b077835067be05c9a352bdbad09f19645bf7a2bdbd1e4096185dc4091645dd",
-      "sri": "sha384-gG2TnfdM7me9BfZEUtxFxQCwd4NQZ74FyaNSvbrQnxlkW/eivb0eQJYYXcQJFkXd"
+      "size_bytes": 291253,
+      "sha256": "a1dfbf20e683780b0a2d1e615b7dddedef5fae1307be2935af5fb9353c583550",
+      "sha384": "fb71fba23d4fb2b550b9fe224567db715ff01118f4a780e96cf20fbf68b6ca0daaea7c3523e2854d935bf2ef0d3d6692",
+      "sri": "sha384-+3H7oj1PsrVQuf4iRWfbcV/wERj0p4DpbPIPv2i2yg2q6nw1I+KFTZNb8u8NPWaS"
     },
     {
       "path": "luxury.css",
@@ -591,10 +591,10 @@
     },
     {
       "path": "projects/index.html",
-      "size_bytes": 447028,
-      "sha256": "5a2b2a54a55ba6ec43138d6199ca2ab14a2e1e4364adcb4c80a7ea136225d3ad",
-      "sha384": "625535d91980fd4d8080349b780ddf0f427c5e96e0cd67269f8d345d9189f525dcde5800712fa45fc7c58dd48da6c8ee",
-      "sri": "sha384-YlU12RmA/U2AgDSbeA3fD0J8XpbgzWcmn400XZGJ9SXc3lgAcS+kX8fFjdSNpsju"
+      "size_bytes": 447057,
+      "sha256": "d7436fdc87c8d25d4ef7956fd3cf59e94156dd6b2c34af502a0475652f8fd604",
+      "sha384": "ff3cc7ceb12f6fc25b8ab993d37baa0183ab45b94d15d803845ed4402ca239d5cd8a4179cefd0e19f520572ef17d3633",
+      "sri": "sha384-/zzHzrEvb8JbirmT03uqAYOrRblNFdgDhF7UQCyiOdXNikF5zv0OGfUgVy7xfTYz"
     },
     {
       "path": "reseal.py",
@@ -640,10 +640,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 103258,
-      "sha256": "eb2fc4558b965222066aa59eaf42d0d282c9b8acfbfe8d1a740fb1b30910e057",
-      "sha384": "be9c58c9a4b769ea990e7a8702fff0d61e4e80396b03ee9f9a0f802126322a4acc6a6f0305b942816aff573fe434e894",
-      "sri": "sha384-vpxYyaS3aeqZDnqHAv/w1h5OgDlrA+6fmg+AISYyKkrMam8DBblCgWr/Vz/kNOiU"
+      "size_bytes": 103287,
+      "sha256": "5d1e32ab5cd467edfab4a97bccd215713158e8df7a51b5828697e2e57c95cb39",
+      "sha384": "9d84e341d1f3ea9fabb744f8cf303e55d005296da7d83cd9b3358aa347a5fca846c04fa1f8868a8696dda5566d38b43f",
+      "sri": "sha384-nYTjQdHz6p+rt0T4zzA+VdAFKW2n2DzZszWKo0el/KhGwE+h+IaKhpbdpVZtOLQ/"
     },
     {
       "path": "tools/set_stripe_links.py",
