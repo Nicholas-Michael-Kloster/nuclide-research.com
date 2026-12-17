@@ -11,10 +11,12 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const EXPECTED_HTML_PAGES = [
   "ablation/index.html",
   "about/index.html",
+  "ai-infra/index.html",
   "capabilities/index.html",
   "equations/index.html",
   "evidence/index.html",
   "index.html",
+  "portfolio/index.html",
   "projects/index.html",
   "research/index.html",
   "zoe/index.html"
@@ -26,15 +28,42 @@ const DELETED_COMMERCIAL_PATHS = [
   "download",
   "checkout-config.json",
   "tools/set_stripe_links.py",
-  "assets/docs"
+  "assets/docs",
+  "CNAME",
+  ".nojekyll"
 ];
 
-const EXPECTED_NAV = ["Home", "Systems", "Equations", "Research", "Zoe", "About"];
+const EXPECTED_NAV = [
+  "Desktop",
+  "Portfolio",
+  "Repos & Drive",
+  "AI/LLM Infra",
+  "Ablation",
+  "Zoe",
+  "39 Papers",
+  "17 Equations",
+  "Social & About"
+];
 
 const REQUIRED_CONSTITUTIONAL =
   "advisory_only=True; clinical_action_authorized=False; cure_claim=False; " +
   "wet_lab_validation_required=True; sentience_claimed=False; " +
   "zoe_clone_claimed=False; l5_agi_qualified=False";
+
+const EXPECTED_GEM_FONTS = [
+  "gem-system-8x16.woff2",
+  "gem-sanserif.woff2",
+  "gem-roman.woff2",
+  "gem-viewmax.woff2"
+];
+
+const EXPECTED_SOCIAL_URLS = [
+  "https://github.com/Nicholas-Michael-Kloster",
+  "https://x.com/nicholasplus",
+  "https://medium.com/@zellkernel",
+  "https://www.instagram.com/nuclideresearch/",
+  "https://www.tiktok.com/@creative.intel"
+];
 
 const EXPECTED_SHOTS = [
   "workbench-binary-triage.webp",
@@ -66,18 +95,46 @@ const EXPECTED_SHOTS = [
 ];
 
 const ALLOWED_PUBLIC_REPOS = [
+  "ablation",
   "Zoe",
   "research-papers",
   "zoe-metacog-gate",
+  "graphics-environment-manager",
+  "cerotto",
+  "kevlar",
+  "nuclide-cryptogate",
+  "nuclide-workbench",
+  "zoe-frontier-os",
   "SafeConvert",
   "maison-zoe-hardware",
-  "nuclide-research.com"
+  "fieldglass",
+  "zoe-aza",
+  "nuclide-research.com",
+  "Nicholas-Michael-Kloster",
+  "Zoe-Autonomy",
+  "next-token-predictability",
+  "brain-gem",
+  "gem-helen",
+  "Zoe-Swellmark-Suite",
+  "zoe-visual-archive",
+  "zoe-creative-6pack",
+  "zoe-frontier-cinema",
+  "zoe-voice",
+  "zoe-acoustic-bridge",
+  "pdf-signature-toolkit",
+  "zoe-gentle-arm",
+  "zoe-gentle-stride",
+  "zoe-binocular-eye",
+  "zoe-jewelry-case",
+  "zoe-smart-textiles",
+  "Ablation-Tool",
+  "Chalkboard"
 ];
 
 const ALLOWED_GITHUB_URL_RE = new RegExp(
-  `^https://github\\.com/Nicholas-Michael-Kloster/(?:${ALLOWED_PUBLIC_REPOS.map((r) =>
+  `^https://github\\.com/Nicholas-Michael-Kloster(?:/?$|/(?:${ALLOWED_PUBLIC_REPOS.map((r) =>
     r.replace(/\./g, "\\.")
-  ).join("|")})(?:/|[?#]|$)`
+  ).join("|")})(?:/|[?#]|$))`
 );
 
 function walkFiles(dir, out = []) {
@@ -96,7 +153,7 @@ function assertBalancedHtmlScripts(htmlStr, label) {
   assert.equal(openCount, closeCount, `${label} has mismatched <script> (${openCount}) vs </script> (${closeCount}) tags`);
 }
 
-test("v50 observatory structure: exact 9 HTML routes, zero commercial files, valid JS corpus, and 26 screenshots", () => {
+test("v51 GEM OS structure: exact 11 HTML routes, zero commercial/GitHub-Pages files, real DRI GEM WOFF2 fonts, valid JS corpus, and 26 screenshots", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
@@ -107,11 +164,23 @@ test("v50 observatory structure: exact 9 HTML routes, zero commercial files, val
     assert.equal(
       fs.existsSync(path.join(REPO_ROOT, deletedRel)),
       false,
-      `Deleted commercial artifact still present: ${deletedRel}`
+      `Deleted commercial or GitHub Pages artifact still present: ${deletedRel}`
     );
   }
 
-  for (const jsRel of ["assets/nuclide-data.js", "assets/nuclide-app.js"]) {
+  for (const fontFile of EXPECTED_GEM_FONTS) {
+    const fontPath = path.join(REPO_ROOT, "assets/fonts", fontFile);
+    assert.ok(fs.existsSync(fontPath), `Missing extracted DRI GEM font ${fontFile}`);
+    const st = fs.statSync(fontPath);
+    assert.ok(st.size > 2000, `GEM font ${fontFile} is unexpectedly small (${st.size} B)`);
+  }
+
+  for (const jsRel of [
+    "assets/nuclide-data.js",
+    "assets/nuclide-repos-catalog.js",
+    "assets/nuclide-ai-infra.js",
+    "assets/nuclide-app.js"
+  ]) {
     const jsPath = path.join(REPO_ROOT, jsRel);
     assert.ok(fs.existsSync(jsPath), `Missing ${jsRel}`);
     const jsRaw = fs.readFileSync(jsPath, "utf8");
@@ -127,7 +196,7 @@ test("v50 observatory structure: exact 9 HTML routes, zero commercial files, val
   }
 });
 
-test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 6-repo GitHub allowlist", () => {
+test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 34-repo public Nicholas-Michael-Kloster GitHub allowlist", () => {
   const salesForbidden = [
     ["buy.stripe.com", /buy\.stripe\.com/i],
     ["stripe", /\bstripe\b/i],
@@ -157,6 +226,7 @@ test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 6
     const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
     if (rel.startsWith("tests/") || skipRel.has(rel)) continue;
     const ext = path.extname(full).toLowerCase();
+    if (!salesExts.has(ext) && !hygieneExts.has(ext) && !githubCheckExts.has(ext)) continue;
     const raw = fs.readFileSync(full, "utf8");
 
     if (salesExts.has(ext)) {
@@ -183,10 +253,22 @@ test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 6
   }
 });
 
-test("All 39 monographs (#01..#39) and all 17 equations (eq01..eq17) exist in nuclide-data.js and built HTML", () => {
+test("All 39 monographs (#01..#39), 17 equations (eq01..eq17), 130 repos, 515 AI/LLM findings, and 5 social channels exist", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
+  const reposJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-repos-catalog.js"), "utf8");
+  const aiInfraJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-ai-infra.js"), "utf8");
   const researchHtml = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
   const equationsHtml = fs.readFileSync(path.join(REPO_ROOT, "equations/index.html"), "utf8");
+  const portfolioHtml = fs.readFileSync(path.join(REPO_ROOT, "portfolio/index.html"), "utf8");
+
+  assert.ok(reposJs.includes('"total_repos_and_suites":130'), "nuclide-repos-catalog.js missing 130 total repos");
+  assert.ok(reposJs.includes('"github_public_total":34'), "nuclide-repos-catalog.js missing 34 GitHub public repos");
+  assert.ok(aiInfraJs.includes('"posts": 515') || aiInfraJs.includes('"posts":515'), "nuclide-ai-infra.js missing 515 field reports");
+  assert.ok(aiInfraJs.includes('"wires": 12') || aiInfraJs.includes('"wires":12'), "nuclide-ai-infra.js missing 12 Wires");
+
+  for (const socUrl of EXPECTED_SOCIAL_URLS) {
+    assert.ok(portfolioHtml.includes(socUrl), `portfolio/index.html missing social URL ${socUrl}`);
+  }
 
   for (let i = 1; i <= 39; i += 1) {
     const pad = String(i).padStart(2, "0");
@@ -207,18 +289,22 @@ test("All 39 monographs (#01..#39) and all 17 equations (eq01..eq17) exist in nu
   }
 });
 
-test("All 9 HTML pages satisfy dark observatory theme, strict CSP, zero inline code, and 6-item primary nav", () => {
+test("All 11 HTML pages satisfy GEM OS 3-monitor desktop theme, strict CSP, zero inline code, and 9-item primary nav", () => {
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assertBalancedHtmlScripts(htmlStr, rel);
 
     assert.ok(
-      /<meta\b[^>]*name=["']color-scheme["'][^>]*content=["']dark["']/i.test(htmlStr),
-      `${rel} missing dark color-scheme meta`
+      /<html\b[^>]*data-gem-monitor=["']teal["'][^>]*data-gem-font=["']hybrid["']/i.test(htmlStr),
+      `${rel} missing default data-gem-monitor="teal" data-gem-font="hybrid" attributes`
     );
     assert.ok(
-      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#0B0D11["']/i.test(htmlStr),
-      `${rel} missing #0B0D11 theme-color meta`
+      /<meta\b[^>]*name=["']color-scheme["'][^>]*content=["']light dark["']/i.test(htmlStr),
+      `${rel} missing light dark color-scheme meta`
+    );
+    assert.ok(
+      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#007878["']/i.test(htmlStr),
+      `${rel} missing #007878 GEM/3 teal theme-color meta`
     );
 
     const cspMatch = htmlStr.match(/<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*content=(?:"([^"]+)"|'([^']+)')/i);
@@ -227,11 +313,15 @@ test("All 9 HTML pages satisfy dark observatory theme, strict CSP, zero inline c
     assert.ok(cspContent.includes("default-src 'self'"), `${rel} CSP missing default-src 'self'`);
     assert.ok(cspContent.includes("script-src 'self'"), `${rel} CSP missing script-src 'self'`);
     assert.ok(cspContent.includes("style-src 'self'"), `${rel} CSP missing style-src 'self'`);
+    assert.ok(cspContent.includes("font-src 'self' data:"), `${rel} CSP missing font-src 'self' data:`);
 
     assert.ok(htmlStr.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing constitutional invariants`);
-    assert.ok(htmlStr.includes('data-nuclide-build="v50"'), `${rel} missing v50 build stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-build="v51"'), `${rel} missing v51 build stamp`);
     assert.ok(htmlStr.includes("assets/nuclide-data.js"), `${rel} missing nuclide-data.js`);
     assert.ok(htmlStr.includes("assets/nuclide-app.js"), `${rel} missing nuclide-app.js`);
+    assert.ok(htmlStr.includes('data-set-monitor="teal"'), `${rel} missing GEM/3 Teal monitor switch`);
+    assert.ok(htmlStr.includes('data-set-monitor="sm124"'), `${rel} missing Atari SM124 monitor switch`);
+    assert.ok(htmlStr.includes('data-set-monitor="crt"'), `${rel} missing Phosphor CRT Dark monitor switch`);
 
     assert.equal(/<style\b/i.test(htmlStr), false, `${rel} must not contain inline <style> tags`);
     assert.equal(/<[^>]*\sstyle\s*=/i.test(htmlStr), false, `${rel} must not contain inline style= attributes`);
@@ -249,7 +339,7 @@ test("All 9 HTML pages satisfy dark observatory theme, strict CSP, zero inline c
       htmlStr.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i);
     assert.ok(navMatch, `${rel} missing primary <nav>`);
     const navLabels = [...navMatch[1].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((m) =>
-      m[1].replace(/<[^>]+>/g, "").trim()
+      m[1].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim()
     );
     assert.deepEqual(navLabels, EXPECTED_NAV, `${rel} nav mismatch`);
   }

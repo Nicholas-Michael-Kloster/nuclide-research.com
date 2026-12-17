@@ -1,48 +1,54 @@
 # nuclide-research.com
 
-Static zero-CDN research observatory and field atlas (`v50`) for **[nuclide-research.com](https://nuclide-research.com/)**. Unites AI/LLM operational metacognition, `ABLATION` cyber-physical reverse engineering, the `Zoe` 9-Sisters ecosystem, 17 interactive equations, and 39 open research monographs (`#01`-`#39`) with nothing for sale.
+Zero-CDN Digital Research GEM OS Master Portfolio and Research Observatory (`v51`) for **Nicholas Michael Kloster** at **[www.nuclide-research.com](https://www.nuclide-research.com/)** (hosted on **New Google Sites** via single-file zero-CDN full-page embeds; GitHub Pages permanently disabled, zero items for sale).
 
-## 9 Static Routes
+Built directly with real extracted 1985 Digital Research GEM `.woff2` webfonts (`gem-system-8x16.woff2`, `gem-sanserif.woff2`, `gem-roman.woff2`, `gem-viewmax.woff2`), authentic `DESKHI.ICN` 32x32 1-bit pixel icons, a live **3-Way Hardware Monitor Switcher** (`1: GEM/3 EGA Teal`, `2: Atari ST SM124 1-Bit Mono`, `3: Phosphor CRT Dark`), and a **4-Mode GEM Font Switcher**.
 
-| Nav Tab | Route | Focus |
+## 11 GEM OS Routes (`GEM:\` + Drives `A:` through `J:`)
+
+| GEM Drive | Route | Focus |
 | :--- | :--- | :--- |
-| **Home** | `/` | Observatory hero with 16-curve caustic geometry, 4-layer architecture, live verified metrics, interactive Quick-Atlas switcher, featured instruments, and public repositories. |
-| **Systems** | `/projects/` | 12-server loopback inference and voice stack, `zoe-metacog-gate` cascade benchmarks, bare-metal `edge_core/` (`C99`/`C++17`/`Rust`), and filterable 26-screenshot gallery with lightbox. |
-| **Systems** | `/ablation/` | `ABLATION` 39-ISA and container parity tree, Edmonds-Karp CFG min-cut slicing (`91.26%` paid token cut), interactive 6-layer cyber-physical stack explorer, and `646/646` unit tests. |
-| **Systems** | `/capabilities/` | Complete 39-ISA and binary container matrix alongside `SafeConvert` and `maison-zoe-hardware` open assistive CAD capabilities. |
-| **Equations** | `/equations/` | Interactive Equation Lab (`#equation-lab`) covering all 17 unified equations (`eq01`-`eq17`) with live client-side Volume/Quartic Sharpness, Capped-Tsallis Bandpass KKT, Poetic Resonance, Theorem 15 Consensus, and 6D Color Coupling evaluators. |
-| **Research** | `/research/` | Searchable archive of all 39 monographs (`#01`-`#39`) with topic filters, expandable summaries, BibTeX citation copy, and direct PDF links. |
-| **Research** | `/evidence/` | Four flagship cyber-physical reverse-engineering case studies, 5-track matrix (`646/646`), AI/LLM gate benchmarks with preserved negative controls, and SHA-384 integrity verification commands. |
-| **Zoe** | `/zoe/` | Interactive 9-Sister Honeycomb SVG hex map, ecosystem plane overviews, Dorothy 3D Brain Observatory gallery (10 screenshots), and zero-network client-side lab redaction demo. |
-| **About** | `/about/` | Nuclide Research overview, founder Nicholas Michael Kloster, Cisco PSIRT coordinated disclosures (`CVE-2026-76420`, `76412`, `76413`, `76447`), 6 public GitHub repositories, 9 private research system overviews, and constitutional scope. |
+| `GEM:\DESKTOP.SYS` | `/` | Master GEM OS Desktop, 3-Monitor & 4-Font hardware switchers, AES pull-down menus, verified social strip, and Quick-Preview tabs. |
+| `A:\PORTFOLIO.APP` | `/portfolio/` | Nicholas Michael Kloster Principal Portfolio: 6 assigned CVEs (up to CVSS 9.0 Critical) + CISA ICS `ICSA-25-140-11` + 4 Cisco ISE credits, U.S. Army SSG (`11B3O`) combat record, 145+ DoD/CISA/FEMA cyber courses, upfront No-Deception DOJ public-record disclosure, SafeConvert `<1 ms` zeroization bench, and 1-click Hiring Dossier builder. |
+| `B:\ALL_REPOS.DIR` | `/projects/` | Complete 130-Repository & Suite Explorer (34 Public GitHub repositories + 96 Google Drive & Workstation vaults, 1,009 indexed creations), Unified 5-Plane Side-by-Side Security OS (`91.26%` CFG min-cut simulator), 12-server loopback table, and 26-screenshot gallery. |
+| `C:\AI_INFRA.APP` | `/ai-infra/` | AI & LLM Infrastructure Exposure Atlas: 33 categories, 111 surveyed platforms, 12 full-length Nuclide Wires deep dives, and 515 searchable field reports. |
+| `D:\ABLATION.PRG` | `/ablation/` | `ABLATION` v3.0 + GEM 39-ISA static/symbolic dissector, interactive 6-layer cyber-physical stack explorer, and `646/646` unit tests. |
+| `E:\ZOE_9SIS.APP` | `/zoe/` | Interactive 9-Sister Honeycomb SVG hex map & 0-token task router, Dorothy 3D Brain Observatory, and client-side Lab Vault redaction demo. |
+| `F:\39_PAPERS.DIR` | `/research/` | Searchable open archive of all 39 Nuclide Research monographs (`#01`-`#39`) with topic filters, BibTeX copy, and direct PDF links. |
+| `G:\17_EQUAT.PRG` | `/equations/` | Interactive Equation Lab (`#equation-lab`) covering all 17 unified equations (`eq01`-`eq17`) with 5 live solvers and dynamic SVG waterline plots. |
+| `H:\EVIDENCE.DOC` | `/evidence/` | Four flagship cyber-physical case studies, AI/LLM gate benchmarks with preserved negative controls, and SHA-384 Merkle verification commands. |
+| `I:\39_ISA_HW.SYS` | `/capabilities/` | Complete 39-ISA and binary container matrix alongside `SafeConvert` and `maison-zoe-hardware` open assistive CAD kits (`109/109` tests). |
+| `J:\SOCIALS.ACC` | `/about/` | All 5 verified social media channels (`GitHub`, `X`, `Medium`, `Instagram`, `TikTok`), direct emails, GEM archival provenance, and constitutional scope. |
 
-## Public GitHub Repositories
+## Verified Social Channels & Public GitHub Profile
 
-- `https://github.com/Nicholas-Michael-Kloster/Zoe`
-- `https://github.com/Nicholas-Michael-Kloster/research-papers`
-- `https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate`
-- `https://github.com/Nicholas-Michael-Kloster/SafeConvert`
-- `https://github.com/Nicholas-Michael-Kloster/maison-zoe-hardware`
-- `https://github.com/Nicholas-Michael-Kloster/nuclide-research.com`
+- **GitHub (All 34 Public Repositories):** `https://github.com/Nicholas-Michael-Kloster`
+- **X (Twitter):** `https://x.com/nicholasplus`
+- **Medium:** `https://medium.com/@zellkernel`
+- **Instagram:** `https://www.instagram.com/nuclideresearch/`
+- **TikTok:** `https://www.tiktok.com/@creative.intel`
+- **Direct Emails:** `ablation@nuclide-research.com` and `zoe@nuclide-research.com`
 
-## Build, Seal & Verification Commands
+## Build, Seal, Audit & Google Sites Publish Commands
 
 ```bash
-# Rebuild all 9 static HTML pages and sitemap.xml
+# 1. Extract real DRI GEM WOFF2 fonts, DESKHI.ICN icons, and 130-repo / 515-report catalogs
+/home/cowboy/security-tools/bin/python3 tools/extract_gem_assets.py
+python3 tools/build_repos_catalog.py
+
+# 2. Rebuild all 11 static GEM OS HTML routes and sitemap.xml
 python3 tools/build_research_site.py
 
-# Validate JS syntax
-node --check assets/nuclide-data.js assets/nuclide-app.js
-
-# Audit CSP/hygiene and reseal SHA256SUMS.site + integrity.json
+# 3. Validate JS syntax, reseal SHA-384 Merkle manifest, and run Node + Playwright QA suites
+node --check assets/nuclide-data.js assets/nuclide-repos-catalog.js assets/nuclide-ai-infra.js assets/nuclide-app.js
 python3 reseal.py
 sha256sum -c SHA256SUMS.site
-
-# Run security/privacy lock and showcase audit suites
 node --test tests/secret-sauce-ip-lock.test.mjs tests/luxury-showcase-audit.test.mjs
+/home/cowboy/security-tools/bin/python3 tests/playwright_audit.py
 
-# Run headless Chromium desktop (1440x900) and mobile (390x844) QA
-python3 tests/playwright_audit.py
+# 4. Compile & seal single-file (< 485 KB) Google Sites embeds and publish live via Brave CDP (:9222)
+/home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/build_v51_google_sites_embeds.py
+/home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/publish_nuclide_google_sites.py
 ```
 
 ## Constitutional Boundaries

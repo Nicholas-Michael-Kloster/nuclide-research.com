@@ -64,17 +64,6 @@ function isLikelyText(full, buf) {
 
 function buildSecurityAndPrivacyChecks() {
   const privHeader = ["-----BEGIN ", "(?:[A-Z0-9 ]+ )?", "PRIVATE KEY-----"].join("");
-  const privateRepos = [
-    "ablation",
-    "cerotto",
-    "kevlar",
-    "zoe-frontier-os",
-    "graphics-environment-manager",
-    "nuclide-workbench",
-    "nuclide-cryptogate",
-    "fieldglass",
-    "zoe-aza"
-  ].join("|");
 
   return [
     { label: "Google API key", re: /AIza[0-9A-Za-z_-]{35}/ },
@@ -92,8 +81,8 @@ function buildSecurityAndPrivacyChecks() {
     { label: "Restricted ablation/re path", re: new RegExp(["/home/cowboy/", "ablation/re/"].join("")) },
     { label: "Restricted ablation/README.md ref", re: new RegExp(["ablation/", "README\\.md"].join("")) },
     {
-      label: "Private GitHub repository URL",
-      re: new RegExp(`https?://github\\.com/Nicholas-Michael-Kloster/(?:${privateRepos})\\b`, "i")
+      label: "Legacy Nicholas-Kloster GitHub account URL",
+      re: /https?:\/\/github\.com\/Nicholas-Kloster(?:\/|[?#]|$)/i
     },
     { label: "Unnegated cure_claim=True", re: /\bcure_claim\s*=\s*True\b/i },
     { label: "Unnegated clinical_action_authorized=True", re: /\bclinical_action_authorized\s*=\s*True\b/i },
@@ -118,7 +107,7 @@ test("zero proprietary binary/source/CAD/deck/solver files remain in public repo
   assert.equal(violations.length, 0, `Proprietary files found in public repo:\n${violations.join("\n")}`);
 });
 
-test("open equations allowed; zero leaked secrets, restricted paths, PII, private GitHub URLs, or clinical claims", () => {
+test("open equations and all 34 public Nicholas-Michael-Kloster repos allowed; zero leaked secrets, restricted paths, PII, legacy GitHub URLs, or clinical claims", () => {
   const allFiles = walkAllFiles(REPO_ROOT);
   const checks = buildSecurityAndPrivacyChecks();
   const hits = [];

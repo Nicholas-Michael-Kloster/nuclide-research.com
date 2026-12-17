@@ -7,10 +7,22 @@
     <priority>1.00</priority>
   </url>
   <url>
+    <loc>https://nuclide-research.com/portfolio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.00</priority>
+  </url>
+  <url>
     <loc>https://nuclide-research.com/projects/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/ai-infra/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.00</priority>
   </url>
   <url>
     <loc>https://nuclide-research.com/ablation/</loc>
@@ -19,13 +31,7 @@
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/capabilities/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/equations/</loc>
+    <loc>https://nuclide-research.com/zoe/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
@@ -37,21 +43,27 @@
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://nuclide-research.com/evidence/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://nuclide-research.com/zoe/</loc>
+    <loc>https://nuclide-research.com/equations/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
+    <loc>https://nuclide-research.com/evidence/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://nuclide-research.com/capabilities/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://nuclide-research.com/about/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
   </url>
 </urlset>
