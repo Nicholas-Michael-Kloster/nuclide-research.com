@@ -2255,6 +2255,23 @@ def body_research(ctx: Ctx) -> str:
         band("Searchable 39-Paper Monograph Index",
              "Search live by title or theorem keyword, filter by era or domain, copy formatted BibTeX, or open the PDF directly on GitHub.",
              archive, "research-archive", label="MONOGRAPHS #01-#39", win_path="F:\\MONOGRAPH_INDEX_39.DB"),
+        band("Plain-English Executive PowerPoint Decks (Open GitHub Access)",
+             "Downloadable 16:9 PowerPoint briefings generated directly from SHA-384 sealed proofs and verified against zero em dashes and constitutional boundaries.",
+             '<div class="grid-3">' + "".join([
+                 card("8-Book Inverse Spine & Zero-Token Proof (10 Slides)",
+                      "Plain-English walkthrough of forward compilers vs. inverse preimage volume A_tau(p), the 5-layer Zero-Token pipeline, 96.28% corpus savings (16,255 -> 604 tokens), 5,774x MRK speedup, and live SQLite/JSONL SHA-384 logging.",
+                      f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_8book_inverse_spine_proof.pptx" target="_blank" rel="noopener noreferrer">Open Inverse-Spine PPTX on GitHub {ARROW}</a>',
+                      featured=True, code="NEW DECK // PPTX"),
+                 card("7-Equation Behavioral Tomography Live Proof",
+                      "Visual 10-slide guide showing white-box layer tomography across Qwen2.5-0.5B, SmolLM2-135M, and ESM-2-8M with real selective abstention charts.",
+                      f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_behavioral_tomography_7eq_proof.pptx" target="_blank" rel="noopener noreferrer">Open 7-Eq Proof PPTX on GitHub {ARROW}</a>',
+                      featured=True, code="TOMOGRAPHY // PPTX"),
+                 card("Logging, Proof & Publication Pipeline Spec",
+                      "Permanent 5-stage operational workflow ensuring runtime SQLite/JSONL SHA-384 logging, cross-ISA crux caching, PowerPoint validation, GitHub sync, and Google Sites updates.",
+                      f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/LOGGING_AND_PUBLICATION_PIPELINE.md" target="_blank" rel="noopener noreferrer">Read Operational Plan on GitHub {ARROW}</a>',
+                      featured=True, code="PIPELINE SPEC // MD"),
+             ]) + '</div>',
+             "research-decks", label="PRESENTATIONS", win_path="F:\\EXECUTIVE_DECKS.DIR"),
     ])
 
 
@@ -2494,6 +2511,7 @@ def body_evidence(ctx: Ctx) -> str:
         f'{btn(ctx, "research", "Browse 39 Monographs (F:)", "btn-quiet")}</div>'
         + render_drive_jump_bar([
             ("sec-ev-metacog", "Benchmarks & 7/7 Proofs"),
+            ("sec-ev-decks", "PowerPoint Decks & Plan"),
             ("sec-case-study-1", "Case 1: SCADA / MC7"),
             ("sec-case-study-2", "Case 2: 0x8765 Race"),
             ("sec-case-study-3", "Case 3: ZynqMP / DMA"),
@@ -2585,9 +2603,37 @@ def body_evidence(ctx: Ctx) -> str:
         '<tr><td><strong>Speculative Decoding (Positive vs Negative)</strong></td><td class="mono-cell">1.27x - 1.48x on Vulkan code</td><td>Preserved negative control: 0.85x slowdown on open-ended prose</td></tr>'
         '<tr><td><strong>3,000-Trial Six-Tier Noisy Ablation (Paper #21)</strong></td><td class="mono-cell">31.20% -&gt; 93.20% routing accuracy</td><td>Unsafe blind commits reduced from 42.20% to 4.00%</td></tr>'
         '<tr><td><strong>SymPy 1.14.0 &amp; Theorem 15 Calibration</strong></td><td class="mono-cell">16/16 proofs; algebraic residual = 0</td><td>Brier diversity D_K verified to 3.33e-16 across 1,920 HELEN observations</td></tr>'
-        '<tr><td><strong>6-Engine Deterministic Inverse Spine (7/7 Live Proofs)</strong></td><td class="mono-cell">5,774x-7,249x MRK fold; 72.02% CFG cut (59.4 ms)</td><td>81.25% sparse-support reduction (0 err), 84.38% automaton fold, 256-proc OTIS &amp; 2.45-3.10 ms erasure recovery (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">SHA-384 Proof Report</a>)</td></tr>'
+        '<tr><td><strong>6-Engine Deterministic Inverse Spine (7/7 Live Proofs)</strong></td><td class="mono-cell">5,774x MRK fold; 72.02% live CFG cut (59.4 ms)</td><td>81.25% sparse-support reduction (0 err), 84.38% automaton fold, 256-proc OTIS &amp; 3.10 ms erasure recovery (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">SHA-384 Proof Report</a>)</td></tr>'
+        '<tr><td><strong>Inverse-Spine Partition Benchmark &amp; Live Ledger</strong></td><td class="mono-cell">96.28% paid token cut (16,255 -&gt; 604 tok)</td><td>50.37% extra cut below v1 min-cut (1,217 -&gt; 604 tok); 54 primes collapsed; cross-ISA RuntimePrimeCruxCache + SQLite/JSONL SHA-384 receipts (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/LOGGING_AND_PUBLICATION_PIPELINE.md" target="_blank" rel="noopener noreferrer">Pipeline Plan</a>)</td></tr>'
         '</tbody></table></div>'
     )
+
+    decks_grid = '<div class="grid-3">' + "".join([
+        card("8-Book Inverse Spine & Zero-Token Proof (10 Slides)",
+             "Plain-English walkthrough of the 5-layer Zero-Token pipeline, 96.28% Merkle token savings, 5,774x MRK speedup, and cross-ISA logging.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_8book_inverse_spine_proof.pptx" target="_blank" rel="noopener noreferrer">Open Inverse-Spine PPTX {ARROW}</a>',
+             featured=True, code="DECK 01 // PPTX"),
+        card("Behavioral Tomography 7-Equation Proof",
+             "10-slide visual presentation covering causal attention severing, 60-prompt blind AUROC, and selective abstention across 3 neural families.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_behavioral_tomography_7eq_proof.pptx" target="_blank" rel="noopener noreferrer">Open 7-Eq Proof PPTX {ARROW}</a>',
+             featured=True, code="DECK 02 // PPTX"),
+        card("Progressive Math & Tool Trajectory Decks",
+             "Companion slide briefings on the progressive 7-equation staircase and metacognition tool trajectory.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_progressive_math_7eq_exploration.pptx" target="_blank" rel="noopener noreferrer">Progressive Math PPTX {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_metacognition_tool_gaps_and_trajectory.pptx" target="_blank" rel="noopener noreferrer">Trajectory PPTX {ARROW}</a>',
+             code="DECKS 03-04 // PPTX"),
+        card("Cryptographic & Forensics Observatory Decks",
+             "Executive slides on the Cryptanalysis Observatory expansion and room verification architecture.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/nuclide_crypto_room_executive_summary.pptx" target="_blank" rel="noopener noreferrer">Crypto Room PPTX {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_cryptanalysis_observatory_expansion.pptx" target="_blank" rel="noopener noreferrer">Observatory PPTX {ARROW}</a>',
+             code="DECKS 05-06 // PPTX"),
+        card("Permanent Logging & Publication Plan",
+             "5-stage protocol guaranteeing SQLite + JSONL SHA-384 receipts, PowerPoint validation, GitHub sync, and Google Sites deployment.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/LOGGING_AND_PUBLICATION_PIPELINE.md" target="_blank" rel="noopener noreferrer">Read Operational Plan {ARROW}</a>',
+             code="PIPELINE SPEC"),
+        card("30-Task Inverse-Spine & Multi-ISA Corpus",
+             "Inspect raw SHA-384 sealed corpus records, QLoRA/GRPO tuples, and benchmark CSVs directly on GitHub.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/tree/main/evidence/ablation-inverse-corpus" target="_blank" rel="noopener noreferrer">Multi-ISA Corpus {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/tree/main/evidence/qwen4-partition-benchmark" target="_blank" rel="noopener noreferrer">Benchmark Proofs {ARROW}</a>',
+             code="RAW ARTIFACTS"),
+    ]) + '</div>'
 
     verify_cmd = (
         '<div class="cp-cmd-bar">'
@@ -2602,6 +2648,9 @@ def body_evidence(ctx: Ctx) -> str:
         band("AI/LLM Metacognition Benchmarks & Preserved Negative Controls",
              "Measured speedups, token reductions, and explicitly preserved negative controls.",
              metacog_table, "ev-metacog", label="METACOGNITION", win_path="H:\\METACOG_BENCHMARKS.TBL"),
+        band("Plain-English Executive PowerPoint Decks & Operational Logging Plan",
+             "Accessible 16:9 slide briefings built directly from SHA-384 sealed JSON proofs and hosted openly on GitHub.",
+             decks_grid, "ev-decks", label="EXECUTIVE DECKS", win_path="H:\\EXECUTIVE_DECKS.DIR"),
         band("Case Study 1: SCADA LabVIEW 8.2 PE to Siemens S7-300 MC7",
              "End-to-end control-plane reconstruction from stripped Windows PE runtime heaps to PLC peripheral I/O.",
              cs1, "case-study-1", label="CASE STUDY 01", win_path="H:\\CASE_01_SCADA_MC7.DOC"),
