@@ -7,7 +7,7 @@ Generates all 11 static HTML routes and `sitemap.xml` with:
   - Real DRI GEM WOFF2 fonts (`8X16.FUL`, `sanserif.psf`, `roman.psf`, `viewmax.psf`)
   - 3-way live GEM Hardware Monitor switcher (PC GEM/3 EGA Teal, Atari ST SM124 1-Bit Mono, Phosphor CRT Dark)
   - Complete Principal Portfolio of Nicholas Michael Kloster + all 5 social media accounts
-  - All 130 repositories & suites (34 public GitHub repos + 96 Google Drive & workstation vaults)
+  - All 129 repositories & suites (34 public GitHub repos + 95 Google Drive & workstation vaults)
   - Complete AI & LLM Infrastructure Exposure Atlas (33 categories, 111 platforms, 12 full Wires, 515 field reports)
   - All 39 monographs (#01-#39), 17 equations + live evaluators + SVG waterlines, ABLATION 39-ISA + 6-layer stack,
     Zoe + 9-Sister live Honeycomb router + Dorothy 3D Brain + Lab Redaction, and 26 screenshots.
@@ -61,7 +61,7 @@ NAV_ITEMS = [
 GEM_DRIVES = [
     ("home", "GEM:\\", "DESKTOP.SYS", "hdd", "Master Desktop"),
     ("portfolio", "A:\\", "PORTFOLIO.APP", "floppy35", "CV & 6 CVEs"),
-    ("projects", "B:\\", "ALL_REPOS.DIR", "folder_docs", "130 Repos & OS"),
+    ("projects", "B:\\", "ALL_REPOS.DIR", "folder_docs", "129 Repos & OS"),
     ("ai-infra", "C:\\", "AI_INFRA.APP", "terminal", "515 Findings"),
     ("ablation", "D:\\", "ABLATION.PRG", "cfg", "39-ISA & 6-Layer"),
     ("zoe", "E:\\", "ZOE_9SIS.APP", "draw", "9 Sisters & Brain"),
@@ -78,7 +78,7 @@ PAGES = [
         "index.html",
         "home",
         "Nicholas Michael Kloster | GEM OS Master Portfolio | Nuclide Research",
-        "Digital Research GEM OS Master Portfolio of Nicholas Michael Kloster: 6 CVEs, CISA ICS advisory, 130 GitHub and Google Drive repositories, 515 AI/LLM infrastructure findings, ABLATION, Zoe, 39 monographs, and 17 equations.",
+        "Digital Research GEM OS Master Portfolio of Nicholas Michael Kloster: 6 CVEs, CISA ICS advisory, 129 GitHub and Google Drive repositories, 515 AI/LLM infrastructure findings, ABLATION, Zoe, 39 monographs, and 17 equations.",
     ),
     (
         "portfolio",
@@ -91,8 +91,8 @@ PAGES = [
         "projects",
         "projects/index.html",
         "projects",
-        "All 130 GitHub & Google Drive Repositories, Security OS & Gallery | Nuclide Research",
-        "Searchable catalog of all 34 public GitHub repositories and 96 Google Drive research repositories, Unified Side-by-Side Security OS 91.26% token-cut simulator, 12-server stack, and 26 screenshots.",
+        "All 129 GitHub & Google Drive Repositories, Security OS & Gallery | Nuclide Research",
+        "Searchable catalog of all 34 public GitHub repositories and 95 Google Drive research repositories, Unified Side-by-Side Security OS 91.26% token-cut simulator, 12-server stack, and 26 screenshots.",
     ),
     (
         "ai-infra",
@@ -773,7 +773,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<button type="button" data-gem-about-trigger="1"><span>About GEM Portfolio...</span><span>[i]</span></button>'
         '<div class="gem-menu-sep"></div>'
         f'<a href="{ctx.page("portfolio")}"><span>Nicholas Kloster CV</span><span>A:</span></a>'
-        f'<a href="{ctx.page("projects")}"><span>130 Repos (GitHub+Drive)</span><span>B:</span></a>'
+        f'<a href="{ctx.page("projects")}"><span>129 Repos (GitHub+Drive)</span><span>B:</span></a>'
         f'<a href="{ctx.page("ai-infra")}"><span>515 AI/LLM Findings</span><span>C:</span></a>'
         '</div></div>'
         '<div class="gem-menu-item">'
@@ -1269,10 +1269,10 @@ def body_home(ctx: Ctx) -> str:
         '<h1><span class="display-serif">Nicholas Michael Kloster</span>: Security, AI Infrastructure &amp; Open Equations</h1>'
         '<p class="hero-sub">Welcome to the complete GEM OS Master Portfolio of Nicholas Michael Kloster - Founder of Nuclide Research, '
         'U.S. Army Combat Veteran (SSG, 11B3O), discoverer of 6 assigned CVEs (up to CVSS 9.0 Critical) and CISA ICS Advisory ICSA-25-140-11, '
-        'and creator of ABL&#8704;TION + GEM, Zoe &amp; the 9 Sisters, 130 GitHub &amp; Google Drive repositories, 515 AI/LLM infrastructure findings, '
+        'and creator of ABL&#8704;TION + GEM, Zoe &amp; the 9 Sisters, 129 GitHub &amp; Google Drive repositories, 515 AI/LLM infrastructure findings, '
         '39 open monographs, and 17 unified equations. Nothing is for sale; everything is open to inspect.</p>'
         f'<div class="cta-row">{btn(ctx, "portfolio", "Open Principal Portfolio (A:)", "btn-primary")}'
-        f'{btn(ctx, "projects", "All 130 GitHub & Drive Repos (B:)", "btn-secondary")}'
+        f'{btn(ctx, "projects", "All 129 GitHub & Drive Repos (B:)", "btn-secondary")}'
         f'{btn(ctx, "ai-infra", "515 AI/LLM Infra Stories (C:)", "btn-secondary")}'
         f'{btn(ctx, "equations", "17-Equation Math Lab (G:)", "btn-quiet")}</div>'
         + render_social_chips()
@@ -1283,12 +1283,12 @@ def body_home(ctx: Ctx) -> str:
         '</div>'
         '</div>'
         '<div class="metric-strip" aria-label="Master portfolio verified counters">'
-        '<div class="metric-cell"><span class="metric-val">130</span><span class="metric-lbl">Repos &amp; Suites</span><span class="metric-note">34 Public GitHub + 96 Google Drive vaults</span></div>'
+        '<div class="metric-cell"><span class="metric-val">129</span><span class="metric-lbl">Repos &amp; Suites</span><span class="metric-note">34 Public GitHub + 95 Google Drive vaults</span></div>'
         '<div class="metric-cell"><span class="metric-val">515</span><span class="metric-lbl">AI/LLM Findings</span><span class="metric-note">33 categories, 111 platforms &amp; 12 Wires</span></div>'
         '<div class="metric-cell"><span class="metric-val">6 + 4</span><span class="metric-lbl">CVEs &amp; Credits</span><span class="metric-note">Up to CVSS 9.0 Crit + CISA ICSA-25-140-11</span></div>'
         '<div class="metric-cell"><span class="metric-val">39</span><span class="metric-lbl">Monographs</span><span class="metric-note">Complete open archive (#01-#39)</span></div>'
         '<div class="metric-cell"><span class="metric-val">17</span><span class="metric-lbl">Equations</span><span class="metric-note">Live JS/SVG solvers &amp; 91.26% token cut</span></div>'
-        '<div class="metric-cell"><span class="metric-val">1,009</span><span class="metric-lbl">Indexed Tools</span><span class="metric-note">432 Ablation passes + 220 GEM modules</span></div>'
+        '<div class="metric-cell"><span class="metric-val">1,008</span><span class="metric-lbl">Indexed Tools</span><span class="metric-note">432 Ablation passes + 220 GEM modules</span></div>'
         '</div>'
     )
 
@@ -1296,7 +1296,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="filter-bar">'
         '<div class="filter-pills" role="tablist" aria-label="GEM Master Portfolio quick preview">'
         '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" tabindex="0" data-atlas-tab="portfolio">A: Principal Portfolio &amp; CVEs</button>'
-        '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="repos">B: 130 GitHub &amp; Drive Repos</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="repos">B: 129 GitHub &amp; Drive Repos</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="aiinfra">C: 515 AI/LLM Infra Stories</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="ablation">D: Ablation + GEM Security OS</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="zoe">E: Zoe, 9 Sisters &amp; 39 Papers</button>'
@@ -1310,9 +1310,9 @@ def body_home(ctx: Ctx) -> str:
         '</div>'
         '<div class="atlas-card card-featured is-hidden" role="tabpanel" data-atlas-panel="repos" hidden>'
         '<span class="atlas-code">DRIVE B:\\ALL_REPOS.DIR</span>'
-        '<h3>Every Repository Ever Built: 34 Public GitHub Repos + 96 Google Drive Vaults</h3>'
-        '<p>Search across all 16 active public GitHub repositories, 18 public reference archives, and 96 Google Drive research repositories (Visor Suite, AI-LLM-Infrastructure-OSINT, Digital Research GEM 1986 Archive, llama-cpp-frontier, prompt-oracle, CoolClaude, FlatLine, Luminor, SafeConvert, maison-zoe-hardware, and 1,009 indexed modules).</p>'
-        f'<div class="cta-row mt-14">{btn(ctx, "projects", "Search All 130 Repositories", "btn-primary")}{btn(ctx, "capabilities", "39-ISA & Hardware Matrix", "btn-secondary")}</div>'
+        '<h3>Every Repository Ever Built: 34 Public GitHub Repos + 95 Google Drive Vaults</h3>'
+        '<p>Search across all 16 active public GitHub repositories, 18 public reference archives, and 95 Google Drive research repositories (Visor Suite, AI-LLM-Infrastructure-OSINT, Digital Research GEM 1986 Archive, llama-cpp-frontier, prompt-oracle, CoolClaude, FlatLine, Luminor, SafeConvert, maison-zoe-hardware, and 1,008 indexed modules).</p>'
+        f'<div class="cta-row mt-14">{btn(ctx, "projects", "Search All 129 Repositories", "btn-primary")}{btn(ctx, "capabilities", "39-ISA & Hardware Matrix", "btn-secondary")}</div>'
         '</div>'
         '<div class="atlas-card card-featured is-hidden" role="tabpanel" data-atlas-panel="aiinfra" hidden>'
         '<span class="atlas-code">DRIVE C:\\AI_INFRA.APP</span>'
@@ -1363,13 +1363,13 @@ def body_home(ctx: Ctx) -> str:
 
     return "\n".join([
         render_gem_drive_dock(ctx, "home"),
-        page_hero_window("GEM:\\DESKTOP\\NICHOLAS_KLOSTER_MASTER_PORTFOLIO.PRG", "11 Mounted Drives (A:..J:) | 130 Repos | 515 AI/LLM Reports | 39 Papers | 0 Sales", hero_inner, cls="hero-observatory"),
+        page_hero_window("GEM:\\DESKTOP\\NICHOLAS_KLOSTER_MASTER_PORTFOLIO.PRG", "11 Mounted Drives (A:..J:) | 129 Repos | 515 AI/LLM Reports | 39 Papers | 0 Sales", hero_inner, cls="hero-observatory"),
         band("Interactive GEM Drive Quick-Preview",
              "Switch across the five core wings of Nicholas Michael Kloster's engineering archive or double-click any drive icon above.",
              atlas_tabs, "home-atlas", label="GEM DESKTOP", win_path="GEM:\\DESKTOP\\QUICK_PREVIEW.ACC"),
         band("All 16 Active Public GitHub Flagships",
-             "Every active repository below is public on github.com/Nicholas-Michael-Kloster (plus 18 public reference archives and 96 Google Drive vaults on Drive B:).",
-             render_active_public_repos_grid() + f'<div class="cta-row mt-20">{btn(ctx, "projects", "Explore All 130 GitHub + Google Drive Repositories", "btn-primary")}</div>',
+             "Every active repository below is public on github.com/Nicholas-Michael-Kloster (plus 18 public reference archives and 95 Google Drive vaults on Drive B:).",
+             render_active_public_repos_grid() + f'<div class="cta-row mt-20">{btn(ctx, "projects", "Explore All 129 GitHub + Google Drive Repositories", "btn-primary")}</div>',
              "home-public-repos", label="PUBLIC CODE", win_path="B:\\GITHUB_ACTIVE_16.DIR"),
         band("Featured Workstation & Mobile Instruments",
              "Click any plate to enlarge inside the keyboard-accessible GEM image viewer.",
@@ -1387,7 +1387,7 @@ def body_portfolio(ctx: Ctx) -> str:
         f'<a class="btn btn-primary" href="mailto:{CONTACT}?subject=Principal%20Engineering%20Inquiry%20-%20Nicholas%20Michael%20Kloster">Request Technical Interview {ARROW}</a>'
         '<a class="btn btn-secondary" href="#sec-pf-dossier">Generate CV &amp; Hiring Dossier</a>'
         '<a class="btn btn-secondary" href="#sec-pf-record">No-Deception Public Record</a>'
-        f'{btn(ctx, "projects", "Browse All 130 Repos", "btn-quiet")}</div>'
+        f'{btn(ctx, "projects", "Browse All 129 Repos", "btn-quiet")}</div>'
         + render_social_chips()
         + '<div class="metric-strip">'
         '<div class="metric-cell"><span class="metric-val">6 CVEs</span><span class="metric-lbl">Up to CVSS 9.0</span><span class="metric-note">Plus CISA ICSA-25-140-11 &amp; 4 Cisco credits</span></div>'
@@ -1548,11 +1548,11 @@ def body_portfolio(ctx: Ctx) -> str:
 def body_projects(ctx: Ctx) -> str:
     top_inner = (
         '<span class="eyebrow">COMPLETE REPOSITORY VAULT (GITHUB + GOOGLE DRIVE) &amp; LOCAL STACK</span>'
-        '<h1>All 130 Repositories, Unified Security OS &amp; 26-Screenshot Gallery</h1>'
+        '<h1>All 129 Repositories, Unified Security OS &amp; 26-Screenshot Gallery</h1>'
         '<p class="hero-sub">Every repository, research vault, and workstation tool we have ever built: all 34 public GitHub repositories '
-        '(16 active + 18 reference archives), 96 Google Drive and research-drive repositories (Visor Suite, AI/LLM Infrastructure OSINT, '
+        '(16 active + 18 reference archives), 95 Google Drive and research-drive repositories (Visor Suite, AI/LLM Infrastructure OSINT, '
         'Digital Research GEM 1986 Archive, llama-cpp-frontier, prompt-oracle, CoolClaude, FlatLine, Luminor, and more), '
-        'our 1,009-module arsenal breakdown, the 5-plane Unified Security OS simulator, 12-server loopback table, and 26 screenshots.</p>'
+        'our 1,008-module arsenal breakdown, the 5-plane Unified Security OS simulator, 12-server loopback table, and 26 screenshots.</p>'
         f'<div class="cta-row">{btn(ctx, "ai-infra", "515 AI/LLM Infra Stories (C:)", "btn-primary")}'
         f'{btn(ctx, "ablation", "Ablation 6-Layer Stack (D:)", "btn-secondary")}'
         f'{btn(ctx, "portfolio", "Nicholas Kloster Portfolio (A:)", "btn-quiet")}</div>'
@@ -1562,22 +1562,22 @@ def body_projects(ctx: Ctx) -> str:
         '<div id="master-repos-explorer">'
         '<div class="metric-strip mb-20">'
         '<div class="metric-cell"><span class="metric-val">34</span><span class="metric-lbl">Public GitHub Repos</span><span class="metric-note">16 Active + 18 Reference Archives</span></div>'
-        '<div class="metric-cell"><span class="metric-val">96</span><span class="metric-lbl">Google Drive &amp; Vault</span><span class="metric-note">Visor Suite, AI-OSINT, GEM 1986, Studios</span></div>'
+        '<div class="metric-cell"><span class="metric-val">95</span><span class="metric-lbl">Google Drive &amp; Vault</span><span class="metric-note">Visor Suite, AI-OSINT, GEM 1986, Studios</span></div>'
         '<div class="metric-cell"><span class="metric-val">432</span><span class="metric-lbl">Ablation Analyzers</span><span class="metric-note">39+ ISAs, taint, Z3 &amp; silicon passes</span></div>'
         '<div class="metric-cell"><span class="metric-val">220</span><span class="metric-lbl">GEM 3.0 Modules</span><span class="metric-note">Spatial IR, VDI metafiles &amp; verifiers</span></div>'
-        '<div class="metric-cell"><span class="metric-val">1,009</span><span class="metric-lbl">Total Creations</span><span class="metric-note">Repos, modules, kernels, papers &amp; suites</span></div>'
+        '<div class="metric-cell"><span class="metric-val">1,008</span><span class="metric-lbl">Total Creations</span><span class="metric-note">Repos, modules, kernels, papers &amp; suites</span></div>'
         '</div>'
         '<div class="filter-bar">'
         '<div class="filter-top">'
-        '<label class="sr-only" for="repos-search-input">Search all 130 GitHub and Google Drive repositories</label>'
-        '<input id="repos-search-input" class="text-input" type="search" placeholder="Search 130 GitHub &amp; Google Drive repos (e.g. Visor, GEM, Ablation, MCP, Weaviate, Atari, SafeConvert)...">'
-        '<span id="repos-count-label" class="filter-count" aria-live="polite">Showing 130 of 130 repositories &amp; suites</span>'
+        '<label class="sr-only" for="repos-search-input">Search all 129 GitHub and Google Drive repositories</label>'
+        '<input id="repos-search-input" class="text-input" type="search" placeholder="Search 129 GitHub &amp; Google Drive repos (e.g. Visor, GEM, Ablation, MCP, Weaviate, Atari, SafeConvert)...">'
+        '<span id="repos-count-label" class="filter-count" aria-live="polite">Showing 129 of 129 repositories &amp; suites</span>'
         '</div>'
         '<div class="filter-pills" role="group" aria-label="Filter repositories by vault or domain">'
-        '<button type="button" class="filter-pill is-active" data-repo-filter="all" aria-pressed="true">All Repos (130)</button>'
+        '<button type="button" class="filter-pill is-active" data-repo-filter="all" aria-pressed="true">All Repos (129)</button>'
         '<button type="button" class="filter-pill" data-repo-filter="github-active" aria-pressed="false">GitHub Active (16)</button>'
         '<button type="button" class="filter-pill" data-repo-filter="github-archive" aria-pressed="false">GitHub Archives (18)</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="drive-vault" aria-pressed="false">Google Drive &amp; Vaults (96)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="drive-vault" aria-pressed="false">Google Drive &amp; Vaults (95)</button>'
         '<button type="button" class="filter-pill" data-repo-filter="security" aria-pressed="false">Security &amp; RE</button>'
         '<button type="button" class="filter-pill" data-repo-filter="ai-infra" aria-pressed="false">AI Infra &amp; Visor</button>'
         '<button type="button" class="filter-pill" data-repo-filter="ai" aria-pressed="false">AI &amp; Metacog</button>'
@@ -1614,8 +1614,8 @@ def body_projects(ctx: Ctx) -> str:
 
     return "\n".join([
         render_gem_drive_dock(ctx, "projects"),
-        page_hero_window("B:\\COMPLETE_GITHUB_AND_GOOGLE_DRIVE_REPOS.DIR", "34 Public GitHub Repos + 96 Google Drive Vaults + 1,009 Creations", top_inner),
-        band("Searchable Master Catalog: All 130 GitHub & Google Drive Repositories",
+        page_hero_window("B:\\COMPLETE_GITHUB_AND_GOOGLE_DRIVE_REPOS.DIR", "34 Public GitHub Repos + 95 Google Drive Vaults + 1,008 Creations", top_inner),
+        band("Searchable Master Catalog: All 129 GitHub & Google Drive Repositories",
              "Filter across live public GitHub repositories, historical archives, Google Drive Visor/OSINT/GEM vaults, and workstation suites.",
              repos_explorer, "proj-repos", label="MASTER ARSENAL", win_path="B:\\ARSENAL_130.DB"),
         band("Unified Side-by-Side Security OS & 91.26% Token-Cut Lab",
@@ -1755,7 +1755,7 @@ def body_capabilities(ctx: Ctx) -> str:
         '(C99, C++17, Rust, Python, JS, WASM + MOS 6502 &amp; DRI GEM 1986), GAM-1 biomechanics, AM-1 flight recorder, '
         'maison-zoe-hardware assistive CAD kits, and SafeConvert.</p>'
         f'<div class="cta-row">{btn(ctx, "ablation", "Back to Ablation Explorer (D:)", "btn-primary")}'
-        f'{btn(ctx, "projects", "All 130 Repositories (B:)", "btn-secondary")}</div>'
+        f'{btn(ctx, "projects", "All 129 Repositories (B:)", "btn-secondary")}</div>'
     )
 
     isa_cards = '<div class="grid-2">' + "".join(
@@ -2368,7 +2368,7 @@ def body_about(ctx: Ctx) -> str:
         'design principles, or browse all 34 public GitHub repositories. Zero sales surfaces, zero telemetry.</p>'
         f'<div class="cta-row"><a class="btn btn-primary" href="mailto:{CONTACT}">Email {CONTACT} {ARROW}</a>'
         f'{btn(ctx, "portfolio", "Principal Portfolio & CV (A:)", "btn-secondary")}'
-        f'{btn(ctx, "projects", "All 130 Repositories (B:)", "btn-quiet")}</div>'
+        f'{btn(ctx, "projects", "All 129 Repositories (B:)", "btn-quiet")}</div>'
         + render_social_chips()
     )
 
@@ -2425,7 +2425,7 @@ def body_about(ctx: Ctx) -> str:
              "Why Nuclide Research uses GEM AES/VDI and bounded Spatial IR as both our desktop runtime and public web interface.",
              gem_philosophy + specimen, "about-scope", label="GEM ARCHITECTURE", win_path="J:\\GEM_VISION_AND_SCOPE.DOC"),
         band("All 16 Active Public GitHub Repositories",
-             "Browse all 16 active repositories below, or open Drive B: to search all 130 GitHub and Google Drive repositories.",
+             "Browse all 16 active repositories below, or open Drive B: to search all 129 GitHub and Google Drive repositories.",
              render_active_public_repos_grid(), "about-public-repos", label="PUBLIC GITHUB", win_path="J:\\GITHUB_FLAGSHIPS_16.DIR"),
     ])
 

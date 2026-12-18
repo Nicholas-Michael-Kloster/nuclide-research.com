@@ -1627,8 +1627,8 @@
             repositories: {
               github_public_total: 34,
               github_active: 16,
-              google_drive_and_workstation: 96,
-              indexed_creations_total: 1009,
+              google_drive_and_workstation: 95,
+              indexed_creations_total: 1008,
               github_profile: "https://github.com/Nicholas-Michael-Kloster"
             },
             social_accounts: {
@@ -1662,7 +1662,7 @@
           "Target Track : " + info.headline,
           "Prepared For : " + (org || "Engineering Leadership & Hiring Committee"),
           "Master Site  : https://www.nuclide-research.com/portfolio",
-          "GitHub (34)  : https://github.com/Nicholas-Michael-Kloster (+ 96 Google Drive Vault Repos)",
+          "GitHub (34)  : https://github.com/Nicholas-Michael-Kloster (+ 95 Google Drive Vault Repos)",
           "Social Feeds : X @nicholasplus | Medium @zellkernel | IG @nuclideresearch | TikTok @creative.intel",
           "Direct Email : ablation@nuclide-research.com | zoe@nuclide-research.com",
           "========================================================================",
@@ -1698,7 +1698,7 @@
     }
   }
 
-  /* 9. Complete 130-Repository GitHub + Google Drive Arsenal Explorer (/projects/) */
+  /* 9. Complete 129-Repository GitHub + Google Drive Arsenal Explorer (/projects/) */
   function initReposArsenal() {
     var root = document.getElementById("master-repos-explorer");
     var catData = window.NUCLIDE_REPOS_CATALOG;

@@ -120,7 +120,6 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("debug-snake", "gem", "Google Drive // repos/", "Python / Interactive", " Cycle-accurate retro terminal game and live memory/register inspector teaching binary state machines."),
     ("dBA", "hardware", "Google Drive // repos/", "Python / PipeWire DSP", "Real-time A-weighted acoustic decibel meter and spectral band monitor for local microphone calibration."),
     ("atcg", "bio", "Google Drive // repos/", "Python / Sequence Bench", "Non-clinical nucleotide k-mer entropy, GC-content, and sequence motif visualization toolkit."),
-    ("cnidarian-apoptosis-survey", "bio", "Google Drive // repos/", "Jupyter / Bioinformatics", "Non-clinical comparative evolutionary genomics notebook series studying Hydractinia & cnidarian signaling homologs."),
     ("epistasis", "bio", "Google Drive // repos/", "Python / Statistical Math", "Pairwise and higher-order mutational interaction curvature analyzer (strictly non-clinical research)."),
     ("AXIS", "papers", "Google Drive // 01 - Nuclide", "Python / Geometry", "Coordinate-frame transformation and Procrustes landmark alignment math suite."),
     ("algorithm-field-guide", "papers", "Google Drive // 01 - Nuclide", "Markdown / Python", "Illustrated reference of graph min-cut, KKT bisection, quadrature, and zero-allocation C99 data structures."),
@@ -246,7 +245,7 @@ def main() -> int:
             "github_active": len(GITHUB_ACTIVE),
             "github_archives": len(GITHUB_ARCHIVES),
             "google_drive_and_workstation": len(DRIVE_AND_LOCAL_REPOS),
-            "indexed_modules_and_tools_total": 1009,
+            "indexed_modules_and_tools_total": 1008,
         },
         "arsenal_breakdown": [
             {"label": "ABLATION Static & Symbolic Analyzers", "count": 432},
@@ -263,7 +262,7 @@ def main() -> int:
 
     out_js = REPO_ROOT / "assets" / "nuclide-repos-catalog.js"
     js_str = (
-        "/* Nuclide Research v51 - Complete GitHub (34) + Google Drive & Workstation (96) Repositories Catalog */\n"
+        f"/* Nuclide Research v51 - Complete GitHub ({len(GITHUB_ACTIVE) + len(GITHUB_ARCHIVES)}) + Google Drive & Workstation ({len(DRIVE_AND_LOCAL_REPOS)}) Repositories Catalog */\n"
         "window.NUCLIDE_REPOS_CATALOG = "
         + json.dumps(payload, ensure_ascii=True, separators=(",", ":"))
         + ";\n"

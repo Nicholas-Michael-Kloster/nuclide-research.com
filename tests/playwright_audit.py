@@ -128,7 +128,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "safe_zeroized": "ZEROIZED" in safe_out,
     }
 
-    # 2. /projects/: 130-Repo GitHub + Google Drive Explorer + 91.26% Security OS Simulator + Lightbox
+    # 2. /projects/: 129-Repo GitHub + Google Drive Explorer + 91.26% Security OS Simulator + Lightbox
     page.goto(f"{base_url}/projects/", wait_until="networkidle")
     repos_initial = page.locator("#repos-count-label").inner_text().strip()
     page.locator('[data-repo-filter="drive-vault"]').click()
@@ -164,9 +164,9 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     closed_ok = not lightbox.is_visible()
     checks["projects_130repos_secos_and_lightbox"] = {
         "passed": (
-            "130 of 130" in repos_initial
-            and "96 of 130" in repos_drive
-            and "1 of 130" in repos_search
+            "129 of 129" in repos_initial
+            and "95 of 129" in repos_drive
+            and "1 of 129" in repos_search
             and secos_after != secos_before
             and filter_ok
             and opened_ok
