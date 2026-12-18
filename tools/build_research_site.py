@@ -1940,19 +1940,19 @@ def body_ablation(ctx: Ctx) -> str:
         f'{btn(ctx, "evidence", "Read All 4 Case Studies (H:)", "btn-secondary")}'
         f'{btn(ctx, "capabilities", "39-ISA & Hardware Matrix (I:)", "btn-quiet")}</div>'
         + render_drive_jump_bar([
-            ("sec-ablation-highlights", "Session 99 Static Parity"),
+            ("sec-ablation-highlights", "Session 101 Zoe x Ablation"),
             ("sec-ablation-explorer", "6-Layer Cyber-Physical Stack"),
             ("sec-ablation-suite", "Public Security Repos"),
         ])
     )
 
     highlights = '<div class="grid-3">' + "".join([
-        card("39-ISA & Container Parity Tree (Session 99)",
-             "Pure-stdlib static analysis verified across 78 pinned Session 99 targets (2.70 GB, 0 stderr, dual-pass diff=0): Linux s390x XL C/C++ (64.72 MB compiler .text, 7.859x z13 SIMD MASS expansion), Encina 3-way PA-RISC SOM vs Solaris 4.2/4.3 SPARC Rosetta (otsadmin 6.15x shared-lib cut), DataExplorer 24-archive 7-ISA RISC Rosetta (47,546 funcs / 427,678 calls incl. Motorola m88k AViiON, Alpha ECOFF, PA-RISC SOM, XCOFF32, MIPS32, SPARC), IBM storage 31/31 census (357x/TS3400/LTO 0xA1700Dxx, TS2900 JACK sh2_be diff, 3583 PTIMGHDR vxWorks, 3995 optical + BFF drivers, non-mounting TS7510/icat4tape ISOs, TSM NETDATA 1,398 members) + ImagePlus 13/13 <aiaff> XCOFF32 (1,905 funcs), z/OS TASID NETDATA load modules + 168 ISPF panels, nested MSCF->ISc( SFX (NetworkStation/Cryptolope/DB2-OS2), and 4/4 CM/2 OMF .LIBs (286 imports / 16 DLLs).",
+        card("39-ISA & Container Parity Tree (Sessions 99-101)",
+             "Pure-stdlib static analysis verified across 108 pinned IBM-RE targets (Sessions 99 & 101, dual-pass diff=0): Linux s390x XL C/C++ (64.72 MB .text, 7.859x z13 SIMD MASS), OpenPOWER ppc64le IPL SDK (POWER7->8->9 simulators 45.6->85.7 MB .text, fdprpro, pthread-mon), DB2 Everyplace 5-ISA mobile (PalmOS 68k QBE.prc 117.7 KB code, WinCE ARM32/x86/MIPS/SH3 Rosetta, 15 Linux ARM32 ELFs, 8,709-entry Clients.zip), CommServer 6.4 (z/OS Compiled REXX 4.0 nfilter, SYSTCPDA EZBPTFM4 load module 112 ESDs, CS-LINUX 51 SNA ELFs + Linux 2.4 drivers, 1:1 PA-RISC/SPARC Publisher parity), Informix U2 Tru64 Alpha ECOFF & UnixWare 7 (212 ELFs), Rational Apex LynxOS PowerPC RTOS (33 .a / 4,740 PPC objs), DataExplorer 7-ISA Rosetta (47,546 funcs incl. m88k), Encina PA-RISC/SPARC, storage 31/31, ImagePlus 13/13 <aiaff>, z/OS TASID, and CM/2 OMF .LIBs.",
              featured=True, code="PARITY TREE"),
-        card("Edmonds-Karp CFG Min-Cut Slicing (Session 100)",
-             "Partitions stripped control-flow graphs into minimal semantic slices gated by Equation-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16) and Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434). Across 30 benchmark tasks: 80.0% zero-paid-call resolution and 91.26% token cut (16,255 -> 1,217). Live Session 100 6-ISA IBM-RE study (s390x, ppc32, sparc, ppc64, m88k, x86_32 LX): 76.44%-89.6% prompt cut, 4.46x local speedup, 85.04% cloud token savings, 100% (4/4) local-commit precision, 100% (3/3) error catch rate, and 8/9 blind function names recovered.",
-             featured=True, code="91.26% / 85.04% CUT"),
+        card("Edmonds-Karp CFG Min-Cut + Zoe Gate (Sessions 100-101)",
+             "Partitions stripped CFGs into minimal slices gated by Eq-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16) and Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434). Across 30 benchmark tasks: 80.0% zero-paid-call resolution and 91.26% token cut (16,255 -> 1,217). Across live Sessions 100-101 (22 unseen functions across 8 ISAs: s390x, ppc32, ppc64le, arm32, wince-arm32, sparc, alpha, m88k, x86_32): 73.0%-89.6% slice cut, 4.46x speedup, 85.04% cloud savings, 100.0% (7/7) cumulative zero-cloud local-commit precision, 100% error catch rate, and SHA-384 Merkle receipts.",
+             featured=True, code="100% LOCAL PRECISION"),
         card("Six-Layer Cyber-Physical Analyzers",
              "Pure-Python stdlib analyzers spanning LabVIEW 8.2 PE LVAR/DFDS heaps, Siemens S7-300 MC7, EtherType 0x8765 L2 captures, zero-unpack 4.32 GB ZynqMP rootfs tars, 4-layer Vivado AXI/DTBO/ELF mapping, PCIe Wupper DMA, and 4-SLR Versal xcvp1802 XSA + MicroBlaze CFGs (646/646 tests).",
              featured=True, code="646 / 646 TESTS"),
