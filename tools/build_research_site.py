@@ -2259,9 +2259,9 @@ def body_research(ctx: Ctx) -> str:
              "Downloadable 16:9 PowerPoint briefings generated directly from SHA-384 sealed proofs and verified against zero em dashes and constitutional boundaries.",
              '<div class="grid-3">' + "".join([
                  card("8-Book Inverse Spine & Zero-Token Proof (10 Slides)",
-                      "Plain-English walkthrough of forward compilers vs. inverse preimage volume A_tau(p), the 5-layer Zero-Token pipeline, 96.28% corpus savings (16,255 -> 604 tokens), 5,774x MRK speedup, and live SQLite/JSONL SHA-384 logging.",
+                      "Plain-English walkthrough of Books #1-#6 (7/7 engines, Nielson rPO 14.73x dominators & 86.53% SCC worklist cut), 96.28% corpus savings (16,255 -> 604 tokens), 7,701x MRK speedup, and live SQLite/JSONL SHA-384 logging.",
                       f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_8book_inverse_spine_proof.pptx" target="_blank" rel="noopener noreferrer">Open Inverse-Spine PPTX on GitHub {ARROW}</a>',
-                      featured=True, code="NEW DECK // PPTX"),
+                      featured=True, code="UPDATED DECK // PPTX"),
                  card("7-Equation Behavioral Tomography Live Proof",
                       "Visual 10-slide guide showing white-box layer tomography across Qwen2.5-0.5B, SmolLM2-135M, and ESM-2-8M with real selective abstention charts.",
                       f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_behavioral_tomography_7eq_proof.pptx" target="_blank" rel="noopener noreferrer">Open 7-Eq Proof PPTX on GitHub {ARROW}</a>',
@@ -2324,7 +2324,7 @@ def body_zoe(ctx: Ctx) -> str:
         f'{btn(ctx, "equations", "Inspect Zoe Equations (G:)", "btn-quiet")}</div>'
         + render_drive_jump_bar([
             ("sec-zoe-honeycomb", "9-Sister Council Router"),
-            ("sec-zoe-ecosystem", "6-Engine Proofs & Repos"),
+            ("sec-zoe-ecosystem", "7-Engine Proofs & Repos"),
             ("sec-zoe-dorothy", "Dorothy 3D Brain (10 Views)"),
             ("sec-zoe-lab-demo", "Local Lab Redaction"),
         ])
@@ -2367,10 +2367,10 @@ def body_zoe(ctx: Ctx) -> str:
     )
 
     ecosystem_cards = '<div class="grid-3">' + "".join([
-        card("Zoe Frontier OS & 6-Engine Inverse Spine",
-             "Side-by-side security workstation environment paired with our SHA-384 sealed 6-engine deterministic inverse spine: 7/7 live proofs, 5,774x-7,249x MRK folding at 0 tokens, 72.02% stripped firmware CFG cut in 59.4 ms, 81.25% sparse-support logprobs compression at 0 error, and 2.45-3.10 ms erasure-coded recovery.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">Inspect 6-Engine Live Proof Report {ARROW}</a>',
-             featured=True, code="7/7 LIVE PROOFS"),
+        card("Zoe Frontier OS & 7-Engine Inverse Spine",
+             "Side-by-side security workstation environment paired with our SHA-384 sealed 7-engine deterministic inverse spine (Books #1-#6 including Nielson 1999 Ch. 1-6 + App. A-C): 8/8 live proofs, 7,701x MRK folding at 0 tokens, 72.02% stripped firmware CFG cut, 14.73x rPostorder dominator speedup, 86.53% 3-Queue SCC worklist reduction, and 2.46 ms erasure recovery.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">Inspect 7-Engine Live Proof Report {ARROW}</a>',
+             featured=True, code="8/8 LIVE PROOFS"),
         card("Graphics Environment Manager (GEM)", "Modernized GEM Spatial IR, Cairo/GTK workbench, and signed VDI metafile verifier over an audited 4 MB shared-memory airlock.",
              f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager" target="_blank" rel="noopener noreferrer">View GEM Repo {ARROW}</a>',
              featured=True, code="PUBLIC REPO"),
@@ -2603,14 +2603,15 @@ def body_evidence(ctx: Ctx) -> str:
         '<tr><td><strong>Speculative Decoding (Positive vs Negative)</strong></td><td class="mono-cell">1.27x - 1.48x on Vulkan code</td><td>Preserved negative control: 0.85x slowdown on open-ended prose</td></tr>'
         '<tr><td><strong>3,000-Trial Six-Tier Noisy Ablation (Paper #21)</strong></td><td class="mono-cell">31.20% -&gt; 93.20% routing accuracy</td><td>Unsafe blind commits reduced from 42.20% to 4.00%</td></tr>'
         '<tr><td><strong>SymPy 1.14.0 &amp; Theorem 15 Calibration</strong></td><td class="mono-cell">16/16 proofs; algebraic residual = 0</td><td>Brier diversity D_K verified to 3.33e-16 across 1,920 HELEN observations</td></tr>'
-        '<tr><td><strong>6-Engine Deterministic Inverse Spine (7/7 Live Proofs)</strong></td><td class="mono-cell">5,774x MRK fold; 72.02% live CFG cut (59.4 ms)</td><td>81.25% sparse-support reduction (0 err), 84.38% automaton fold, 256-proc OTIS &amp; 3.10 ms erasure recovery (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">SHA-384 Proof Report</a>)</td></tr>'
-        '<tr><td><strong>Inverse-Spine Partition Benchmark &amp; Live Ledger</strong></td><td class="mono-cell">96.28% paid token cut (16,255 -&gt; 604 tok)</td><td>50.37% extra cut below v1 min-cut (1,217 -&gt; 604 tok); 54 primes collapsed; cross-ISA RuntimePrimeCruxCache + SQLite/JSONL SHA-384 receipts (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/LOGGING_AND_PUBLICATION_PIPELINE.md" target="_blank" rel="noopener noreferrer">Pipeline Plan</a>)</td></tr>'
+        '<tr><td><strong>7-Engine Deterministic Inverse Spine (8/8 Live Proofs)</strong></td><td class="mono-cell">7,701x MRK fold; 72.02% live CFG cut (89.8 ms)</td><td>Books #1-#6 wired (6/6 live :8770 drawers in 52.4 ms); 81.25% sparse-support cut, 84.38% FOOL fold, 256-proc OTIS &amp; 2.46 ms erasure recovery (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">SHA-384 Proof Report</a>)</td></tr>'
+        '<tr><td><strong>Book #6 Nielson (1999) CFG &amp; Program Analysis A/B</strong></td><td class="mono-cell">14.73x rPO dominators; 86.53% fewer SCC iters</td><td>301-block CFG dominators 4.87 -&gt; 0.33 ms (exact parity); 121-block worklist 1,255 -&gt; 169 iters; 1-CFA -50% callees; Galois/rho_SIP/Causal kernel (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/nielson-ch1-6-improvements/IMPROVEMENT_BENCHMARK.md" target="_blank" rel="noopener noreferrer">A/B Benchmark</a>)</td></tr>'
+        '<tr><td><strong>Inverse-Spine Partition Benchmark &amp; Live Ledger</strong></td><td class="mono-cell">96.28% paid token cut (16,255 -&gt; 604 tok)</td><td>50.37% extra cut below v1 min-cut (1,217 -&gt; 604 tok); 54 primes collapsed; cross-ISA 7/7 RuntimePrimeCruxCache + SQLite/JSONL SHA-384 receipts (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/LOGGING_AND_PUBLICATION_PIPELINE.md" target="_blank" rel="noopener noreferrer">Pipeline Plan</a>)</td></tr>'
         '</tbody></table></div>'
     )
 
     decks_grid = '<div class="grid-3">' + "".join([
         card("8-Book Inverse Spine & Zero-Token Proof (10 Slides)",
-             "Plain-English walkthrough of the 5-layer Zero-Token pipeline, 96.28% Merkle token savings, 5,774x MRK speedup, and cross-ISA logging.",
+             "Plain-English walkthrough of Books #1-#6 (7/7 engines, Nielson 14.73x dominator speedup & 86.53% worklist cut), 96.28% Merkle token savings, and cross-ISA logging.",
              f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_8book_inverse_spine_proof.pptx" target="_blank" rel="noopener noreferrer">Open Inverse-Spine PPTX {ARROW}</a>',
              featured=True, code="DECK 01 // PPTX"),
         card("Behavioral Tomography 7-Equation Proof",
