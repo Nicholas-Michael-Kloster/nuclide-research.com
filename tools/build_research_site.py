@@ -1940,19 +1940,19 @@ def body_ablation(ctx: Ctx) -> str:
         f'{btn(ctx, "evidence", "Read All 4 Case Studies (H:)", "btn-secondary")}'
         f'{btn(ctx, "capabilities", "39-ISA & Hardware Matrix (I:)", "btn-quiet")}</div>'
         + render_drive_jump_bar([
-            ("sec-ablation-highlights", "Session 102 Zoe x Ablation"),
+            ("sec-ablation-highlights", "Sessions 102-103 Zoe x Ablation"),
             ("sec-ablation-explorer", "6-Layer Cyber-Physical Stack"),
             ("sec-ablation-suite", "Public Security Repos"),
         ])
     )
 
     highlights = '<div class="grid-3">' + "".join([
-        card("39-ISA & Container Parity Tree (Sessions 99-102)",
-             "Pure-stdlib static analysis verified across 120 pinned IBM-RE targets (Sessions 99, 101 & 102, dual-pass diff=0, 0 stderr bytes): SunOS 4 SPARC dynamic ZMAGIC a.out 0x8103010b (19,324 funcs / 284,577 edges across DataExplorer builder/dxexec/dxui), WinCE MIPS 0x0166 (216 funcs / 1,964 edges) & SuperH SH3 0x01A2 (293 funcs / 1,912 edges) PE with Capstone disasm, PalmOS 68k .prc (ablation prc: QBE.prc 73 recs / 117,682 B M68K code), z/OS Compiled REXX 4.0 (ablation ibm-zos rexx-info: nfilter LVL PK04822, S/390 disasm, 693 EBCDIC strings), IBM Tucson 0xA1700Dxx tape FW (6/6 TS3400/TS2240/TS2350) & 3583 PTIMGHDRFILE_IMG (vxWorks.st elf32_ppc_be), LIEF LEVEL.OFF zero-stderr hygiene (CS-LINUX 6.0.1.1), Linux s390x XLC, OpenPOWER ppc64le IPL SDK, Informix U2 Tru64/UnixWare, LynxOS PPC RTOS, and 95/95 passing regression tests (commit 0aa1eb86).",
-             featured=True, code="SESSION 102 PARITY"),
+        card("39-ISA & Container Parity Tree (Sessions 99-103)",
+             "Pure-stdlib static analysis verified across 142 pinned IBM-RE targets (Sessions 99, 101, 102 & 103, dual-pass diff=0, 0 stderr bytes): Session 103 audited 22 untouched IBM binaries across 7 vintage ISAs (HP-UX PA-RISC SOM mod_ibm_ldap.so, Lotus Notes OS/2 NE 16-bit & LX 32-bit, LUM HP-UX vs SGI MIPS 606 shared symbols + PA-RISC plabel dispatch vectors ifor_svr_shlib_slv/lmd_shlib_slv, and 3-ISA DataExplorer Alpha/m88k/SunOS4 SPARC ZMAGIC) with 40/40 7-engine parity, -89.44% Book #6 Nielson 3-Queue SCC worklist cut (27,058 -> 2,856 iters, 6 real irreducible CFGs), 2.30x real-IBM rPostorder dominator speedup (100% exact idom parity), and -80.23% avg crux slice cut, building on Session 102's SunOS 4 ZMAGIC, WinCE MIPS/SH3, PalmOS PRC, z/OS Compiled REXX 4.0, Tucson/3583 storage FW, and 95/95 passing tests (commit 2ae18d2d).",
+             featured=True, code="SESSION 103 PARITY"),
         card("Edmonds-Karp CFG Min-Cut + Zoe Gate (ablation zoe-re)",
-             "Reusable multi-ISA pipeline (ablation zoe-re) unifying CellGemma enterprise trace-wrapper filtering (CmnLogFunc, trace_preload*, OutputDebugString), Edmonds-Karp CFG min-cut slicing, BPE multi-subword prefix alignment (DI->DIAGNOSTIC_LOG, CR->CRYPTO_AUTH), Eq-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16), and Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434). Across 30 benchmark tasks: 80.0% zero-paid-call resolution and 91.26% token cut (16,255 -> 1,217). Across live Sessions 100-102 (23 unseen functions across 9 ISAs incl. WinCE MIPS Qbe_PPCMIPSRel.exe D_K=0.001269): 57.5%-89.6% slice cut, 4.46x speedup, 85.04% cloud savings, 100.0% (8/8) cumulative zero-cloud local-commit precision, and SHA-384 Merkle receipts.",
-             featured=True, code="100% LOCAL PRECISION"),
+             "Reusable multi-ISA pipeline (ablation zoe-re) unifying CellGemma enterprise trace-wrapper filtering, Edmonds-Karp CFG min-cut slicing, 7/7 deterministic inverse-spine engines (Books #1-#6), BPE multi-subword prefix alignment, Eq-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16), and Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434). Across 30 benchmark tasks: 96.28% paid token cut (16,255 -> 604 tok). Across live Sessions 100-103 (36 unseen multi-ISA IBM functions incl. Session 103's 13 live functions across 5 ISAs: 10/13 LOCAL_COMMIT, 3/13 automatic ESCALATE_CRUX catching D_K=0.509..0.858, 34,611 baseline tokens saved at 0 cloud tokens): 57.5%-89.6% slice cut, 4.46x speedup, and SHA-384 Merkle + SQLite/JSONL receipts.",
+             featured=True, code="7/7 LIVE VERIFIED"),
         card("Six-Layer Cyber-Physical Analyzers",
              "Pure-Python stdlib analyzers spanning LabVIEW 8.2 PE LVAR/DFDS heaps, Siemens S7-300 MC7, EtherType 0x8765 L2 captures, zero-unpack 4.32 GB ZynqMP rootfs tars, 4-layer Vivado AXI/DTBO/ELF mapping, PCIe Wupper DMA, and 4-SLR Versal xcvp1802 XSA + MicroBlaze CFGs (646/646 tests).",
              featured=True, code="646 / 646 TESTS"),
@@ -2605,6 +2605,7 @@ def body_evidence(ctx: Ctx) -> str:
         '<tr><td><strong>SymPy 1.14.0 &amp; Theorem 15 Calibration</strong></td><td class="mono-cell">16/16 proofs; algebraic residual = 0</td><td>Brier diversity D_K verified to 3.33e-16 across 1,920 HELEN observations</td></tr>'
         '<tr><td><strong>7-Engine Deterministic Inverse Spine (8/8 Live Proofs)</strong></td><td class="mono-cell">7,701x MRK fold; 72.02% live CFG cut (89.8 ms)</td><td>Books #1-#6 wired (6/6 live :8770 drawers in 52.4 ms); 81.25% sparse-support cut, 84.38% FOOL fold, 256-proc OTIS &amp; 2.46 ms erasure recovery (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">SHA-384 Proof Report</a>)</td></tr>'
         '<tr><td><strong>Book #6 Nielson (1999) CFG &amp; Program Analysis A/B</strong></td><td class="mono-cell">14.73x rPO dominators; 86.53% fewer SCC iters</td><td>301-block CFG dominators 4.87 -&gt; 0.33 ms (exact parity); 121-block worklist 1,255 -&gt; 169 iters; 1-CFA -50% callees; Galois/rho_SIP/Causal kernel (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/nielson-ch1-6-improvements/IMPROVEMENT_BENCHMARK.md" target="_blank" rel="noopener noreferrer">A/B Benchmark</a>)</td></tr>'
+        '<tr><td><strong>IBM-RE Session 103 (7/7 Multi-ISA Real-Code Proof)</strong></td><td class="mono-cell">-89.44% SCC iters; 2.30x real dominators; -80.23% slice</td><td>22 untouched IBM binaries across 7 vintage ISAs (40/40 7-engine parity, 27,058 -&gt; 2,856 iters, 6 real irreducible CFGs, LUM-001 PA-RISC plabel proof, 13/13 live Qwen4+Gemma4 loopback triage at 0 cloud tok, dual-pass diff=0) (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/ibm-re-session103/SESSION103_REPORT.md" target="_blank" rel="noopener noreferrer">Session 103 Report</a>)</td></tr>'
         '<tr><td><strong>Inverse-Spine Partition Benchmark &amp; Live Ledger</strong></td><td class="mono-cell">96.28% paid token cut (16,255 -&gt; 604 tok)</td><td>50.37% extra cut below v1 min-cut (1,217 -&gt; 604 tok); 54 primes collapsed; cross-ISA 7/7 RuntimePrimeCruxCache + SQLite/JSONL SHA-384 receipts (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/LOGGING_AND_PUBLICATION_PIPELINE.md" target="_blank" rel="noopener noreferrer">Pipeline Plan</a>)</td></tr>'
         '</tbody></table></div>'
     )
@@ -2614,14 +2615,14 @@ def body_evidence(ctx: Ctx) -> str:
              "Plain-English walkthrough of Books #1-#6 (7/7 engines, Nielson 14.73x dominator speedup & 86.53% worklist cut), 96.28% Merkle token savings, and cross-ISA logging.",
              f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_8book_inverse_spine_proof.pptx" target="_blank" rel="noopener noreferrer">Open Inverse-Spine PPTX {ARROW}</a>',
              featured=True, code="DECK 01 // PPTX"),
-        card("Behavioral Tomography 7-Equation Proof",
-             "10-slide visual presentation covering causal attention severing, 60-prompt blind AUROC, and selective abstention across 3 neural families.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_behavioral_tomography_7eq_proof.pptx" target="_blank" rel="noopener noreferrer">Open 7-Eq Proof PPTX {ARROW}</a>',
+        card("IBM-RE Session 103 Multi-ISA Proof (8 Slides)",
+             "22 untouched IBM binaries across 7 vintage ISAs: -89.44% Book #6 worklist cut, 2.30x real-IBM dominators, LUM-001 PA-RISC plabel proof, and 13/13 live Qwen4+Gemma4 triage.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_ibm_re_session103_proof.pptx" target="_blank" rel="noopener noreferrer">Open Session 103 PPTX {ARROW}</a>',
              featured=True, code="DECK 02 // PPTX"),
-        card("Progressive Math & Tool Trajectory Decks",
-             "Companion slide briefings on the progressive 7-equation staircase and metacognition tool trajectory.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_progressive_math_7eq_exploration.pptx" target="_blank" rel="noopener noreferrer">Progressive Math PPTX {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_metacognition_tool_gaps_and_trajectory.pptx" target="_blank" rel="noopener noreferrer">Trajectory PPTX {ARROW}</a>',
-             code="DECKS 03-04 // PPTX"),
+        card("Behavioral Tomography & Math Proof Decks",
+             "Visual briefings covering causal attention severing, 60-prompt blind AUROC, progressive 7-equation math, and metacognition tool trajectory.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_behavioral_tomography_7eq_proof.pptx" target="_blank" rel="noopener noreferrer">7-Eq Proof PPTX {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_progressive_math_7eq_exploration.pptx" target="_blank" rel="noopener noreferrer">Progressive Math {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_metacognition_tool_gaps_and_trajectory.pptx" target="_blank" rel="noopener noreferrer">Trajectory {ARROW}</a>',
+             code="DECKS 03-05 // PPTX"),
         card("Cryptographic & Forensics Observatory Decks",
              "Executive slides on the Cryptanalysis Observatory expansion and room verification architecture.",
              f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/nuclide_crypto_room_executive_summary.pptx" target="_blank" rel="noopener noreferrer">Crypto Room PPTX {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_cryptanalysis_observatory_expansion.pptx" target="_blank" rel="noopener noreferrer">Observatory PPTX {ARROW}</a>',
