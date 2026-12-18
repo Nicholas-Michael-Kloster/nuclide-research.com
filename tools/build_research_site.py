@@ -1940,18 +1940,18 @@ def body_ablation(ctx: Ctx) -> str:
         f'{btn(ctx, "evidence", "Read All 4 Case Studies (H:)", "btn-secondary")}'
         f'{btn(ctx, "capabilities", "39-ISA & Hardware Matrix (I:)", "btn-quiet")}</div>'
         + render_drive_jump_bar([
-            ("sec-ablation-highlights", "Session 101 Zoe x Ablation"),
+            ("sec-ablation-highlights", "Session 102 Zoe x Ablation"),
             ("sec-ablation-explorer", "6-Layer Cyber-Physical Stack"),
             ("sec-ablation-suite", "Public Security Repos"),
         ])
     )
 
     highlights = '<div class="grid-3">' + "".join([
-        card("39-ISA & Container Parity Tree (Sessions 99-101)",
-             "Pure-stdlib static analysis verified across 108 pinned IBM-RE targets (Sessions 99 & 101, dual-pass diff=0): Linux s390x XL C/C++ (64.72 MB .text, 7.859x z13 SIMD MASS), OpenPOWER ppc64le IPL SDK (POWER7->8->9 simulators 45.6->85.7 MB .text, fdprpro, pthread-mon), DB2 Everyplace 5-ISA mobile (PalmOS 68k QBE.prc 117.7 KB code, WinCE ARM32/x86/MIPS/SH3 Rosetta, 15 Linux ARM32 ELFs, 8,709-entry Clients.zip), CommServer 6.4 (z/OS Compiled REXX 4.0 nfilter, SYSTCPDA EZBPTFM4 load module 112 ESDs, CS-LINUX 51 SNA ELFs + Linux 2.4 drivers, 1:1 PA-RISC/SPARC Publisher parity), Informix U2 Tru64 Alpha ECOFF & UnixWare 7 (212 ELFs), Rational Apex LynxOS PowerPC RTOS (33 .a / 4,740 PPC objs), DataExplorer 7-ISA Rosetta (47,546 funcs incl. m88k), Encina PA-RISC/SPARC, storage 31/31, ImagePlus 13/13 <aiaff>, z/OS TASID, and CM/2 OMF .LIBs.",
-             featured=True, code="PARITY TREE"),
-        card("Edmonds-Karp CFG Min-Cut + Zoe Gate (Sessions 100-101)",
-             "Partitions stripped CFGs into minimal slices gated by Eq-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16) and Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434). Across 30 benchmark tasks: 80.0% zero-paid-call resolution and 91.26% token cut (16,255 -> 1,217). Across live Sessions 100-101 (22 unseen functions across 8 ISAs: s390x, ppc32, ppc64le, arm32, wince-arm32, sparc, alpha, m88k, x86_32): 73.0%-89.6% slice cut, 4.46x speedup, 85.04% cloud savings, 100.0% (7/7) cumulative zero-cloud local-commit precision, 100% error catch rate, and SHA-384 Merkle receipts.",
+        card("39-ISA & Container Parity Tree (Sessions 99-102)",
+             "Pure-stdlib static analysis verified across 120 pinned IBM-RE targets (Sessions 99, 101 & 102, dual-pass diff=0, 0 stderr bytes): SunOS 4 SPARC dynamic ZMAGIC a.out 0x8103010b (19,324 funcs / 284,577 edges across DataExplorer builder/dxexec/dxui), WinCE MIPS 0x0166 (216 funcs / 1,964 edges) & SuperH SH3 0x01A2 (293 funcs / 1,912 edges) PE with Capstone disasm, PalmOS 68k .prc (ablation prc: QBE.prc 73 recs / 117,682 B M68K code), z/OS Compiled REXX 4.0 (ablation ibm-zos rexx-info: nfilter LVL PK04822, S/390 disasm, 693 EBCDIC strings), IBM Tucson 0xA1700Dxx tape FW (6/6 TS3400/TS2240/TS2350) & 3583 PTIMGHDRFILE_IMG (vxWorks.st elf32_ppc_be), LIEF LEVEL.OFF zero-stderr hygiene (CS-LINUX 6.0.1.1), Linux s390x XLC, OpenPOWER ppc64le IPL SDK, Informix U2 Tru64/UnixWare, LynxOS PPC RTOS, and 95/95 passing regression tests (commit 0aa1eb86).",
+             featured=True, code="SESSION 102 PARITY"),
+        card("Edmonds-Karp CFG Min-Cut + Zoe Gate (ablation zoe-re)",
+             "Reusable multi-ISA pipeline (ablation zoe-re) unifying CellGemma enterprise trace-wrapper filtering (CmnLogFunc, trace_preload*, OutputDebugString), Edmonds-Karp CFG min-cut slicing, BPE multi-subword prefix alignment (DI->DIAGNOSTIC_LOG, CR->CRYPTO_AUTH), Eq-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16), and Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434). Across 30 benchmark tasks: 80.0% zero-paid-call resolution and 91.26% token cut (16,255 -> 1,217). Across live Sessions 100-102 (23 unseen functions across 9 ISAs incl. WinCE MIPS Qbe_PPCMIPSRel.exe D_K=0.001269): 57.5%-89.6% slice cut, 4.46x speedup, 85.04% cloud savings, 100.0% (8/8) cumulative zero-cloud local-commit precision, and SHA-384 Merkle receipts.",
              featured=True, code="100% LOCAL PRECISION"),
         card("Six-Layer Cyber-Physical Analyzers",
              "Pure-Python stdlib analyzers spanning LabVIEW 8.2 PE LVAR/DFDS heaps, Siemens S7-300 MC7, EtherType 0x8765 L2 captures, zero-unpack 4.32 GB ZynqMP rootfs tars, 4-layer Vivado AXI/DTBO/ELF mapping, PCIe Wupper DMA, and 4-SLR Versal xcvp1802 XSA + MicroBlaze CFGs (646/646 tests).",
