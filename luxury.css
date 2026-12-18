@@ -42,11 +42,11 @@
 :root,
 html[data-gem-monitor="teal"] {
   --gem-desk-a: #007878;
-  --gem-desk-b: #006161;
+  --gem-desk-b: #006B6B;
   --gem-win-bg: #FAF9F4;
   --gem-card-bg: #FFFFFF;
-  --gem-card-alt: #F1EFE7;
-  --gem-inset-bg: #E9E6DC;
+  --gem-card-alt: #F3F1EA;
+  --gem-inset-bg: #EAE7DE;
   --gem-menubar-bg: #FFFFFF;
   --gem-menubar-ink: #000000;
   --gem-title-bg: #000080;
@@ -58,8 +58,9 @@ html[data-gem-monitor="teal"] {
   --gem-ink-sec: #222934;
   --gem-ink-muted: #434D5B;
   --gem-frame: #000000;
-  --gem-border-soft: #8A887E;
+  --gem-border-soft: #969387;
   --gem-shadow: #000000;
+  --gem-shadow-soft: rgba(0, 0, 0, 0.22);
   --gem-accent: #000080;
   --gem-accent-ink: #FFFFFF;
   --gem-accent-2: #005A5A;
@@ -85,11 +86,11 @@ html[data-gem-monitor="teal"] {
 
 html[data-gem-monitor="sm124"] {
   --gem-desk-a: #E4E4E0;
-  --gem-desk-b: #B6B6B0;
+  --gem-desk-b: #C8C8C2;
   --gem-win-bg: #FFFFFF;
   --gem-card-bg: #FFFFFF;
-  --gem-card-alt: #F3F3F1;
-  --gem-inset-bg: #EAEAE6;
+  --gem-card-alt: #F4F4F2;
+  --gem-inset-bg: #ECECE8;
   --gem-menubar-bg: #FFFFFF;
   --gem-menubar-ink: #000000;
   --gem-title-bg: #000000;
@@ -103,6 +104,7 @@ html[data-gem-monitor="sm124"] {
   --gem-frame: #000000;
   --gem-border-soft: #555555;
   --gem-shadow: #000000;
+  --gem-shadow-soft: rgba(0, 0, 0, 0.28);
   --gem-accent: #000000;
   --gem-accent-ink: #FFFFFF;
   --gem-accent-2: #000000;
@@ -146,6 +148,7 @@ html[data-gem-monitor="crt"] {
   --gem-frame: #4E8CA9;
   --gem-border-soft: #2C4357;
   --gem-shadow: #000000;
+  --gem-shadow-soft: rgba(0, 0, 0, 0.45);
   --gem-accent: #53C1DF;
   --gem-accent-ink: #071017;
   --gem-accent-2: #8CD3B5;
@@ -222,12 +225,20 @@ body {
 body {
   font-family: var(--font-body);
   font-size: 15.5px;
-  line-height: 1.58;
+  line-height: 1.62;
   color: var(--gem-ink);
   background-color: var(--gem-desk-a);
   background-image: repeating-conic-gradient(var(--gem-desk-a) 0% 25%, var(--gem-desk-b) 0% 50%);
   background-size: 4px 4px;
   min-height: 100vh;
+}
+
+.metric-val,
+.mono-cell,
+.cmp-table td,
+.eq-output,
+.arsenal-row-top strong {
+  font-variant-numeric: tabular-nums;
 }
 
 body.modal-open {
@@ -615,6 +626,70 @@ pre,
   border: 2px solid transparent;
   cursor: pointer;
   min-height: 74px;
+  transition: transform 90ms ease;
+}
+
+.gem-drive-icon:hover {
+  transform: translateY(-1px);
+}
+
+/* Compact 1-Row GEM Application Drive Ribbon on inner pages (A:..J:)
+ * Honors Hick's Law & Beaird Ch 1 ("Content is king"): keeps all 11 drives 1 click away
+ * on a single desktop ribbon while pulling the active app window ~130px higher above the fold. */
+.gem-dock-compact .gem-drive-dock {
+  background: var(--gem-card-alt);
+  border: 2px solid var(--gem-frame);
+  box-shadow: 3px 3px 0 var(--gem-shadow);
+  padding: 4px 6px;
+  gap: 4px;
+  justify-content: center;
+}
+
+.gem-dock-compact .gem-drive-icon {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 5px;
+  gap: 4px;
+  border: 1px solid transparent;
+  color: var(--gem-ink);
+}
+
+.gem-dock-compact .gem-drive-icon:hover,
+.gem-dock-compact .gem-drive-icon.is-current {
+  border-color: var(--gem-frame);
+  background: var(--gem-title-bg);
+  color: var(--gem-title-ink);
+  transform: none;
+}
+
+.gem-dock-compact .gem-icon-svg {
+  width: 15px;
+  height: 15px;
+  filter: none;
+  flex-shrink: 0;
+}
+
+.gem-dock-compact .gem-drive-tag {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gem-dock-compact .gem-drive-icon:hover .gem-drive-tag,
+.gem-dock-compact .gem-drive-icon.is-current .gem-drive-tag {
+  background: transparent;
+  color: var(--gem-title-ink);
+}
+
+.gem-dock-compact .gem-drive-sub {
+  display: none;
 }
 
 .gem-drive-icon:hover,
@@ -678,7 +753,7 @@ pre,
   color: var(--gem-ink);
   border: 2px solid var(--gem-frame);
   box-shadow: 5px 5px 0 var(--gem-shadow);
-  margin-bottom: 24px;
+  margin-bottom: 28px;
   padding: 0;
 }
 
@@ -797,7 +872,7 @@ pre,
 }
 
 .gem-win-body {
-  padding: 20px 22px 24px;
+  padding: 24px 28px 28px;
 }
 
 /* Fallback padding when a band has direct children */
@@ -807,9 +882,9 @@ pre,
 }
 
 .band-head {
-  margin-bottom: 18px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--gem-border-soft);
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--gem-border-soft);
 }
 
 .eyebrow,
@@ -856,15 +931,20 @@ p {
 }
 
 .display-serif {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  color: var(--gem-accent);
+}
+
+html[data-gem-monitor="sm124"] .display-serif {
+  color: var(--gem-ink);
+  background: var(--gem-inset-bg);
+  padding: 0 6px;
+  border-bottom: 3px solid var(--gem-frame);
 }
 
 .hero-split {
   display: grid;
   grid-template-columns: 1fr 240px;
-  gap: 24px;
+  gap: 28px;
   align-items: center;
 }
 
@@ -872,7 +952,95 @@ p {
 .band-desc {
   font-size: 1rem;
   color: var(--gem-ink-sec);
-  max-width: 78ch;
+  max-width: 66ch;
+}
+
+/* In-Page "On This Drive" Section Jump Strip (Miller's Law + Doherty Threshold) */
+.drive-jump-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gem-border-soft);
+}
+
+.drive-jump-lbl {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gem-ink-muted);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+.drive-jump-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  min-height: 30px;
+  background: var(--gem-card-alt);
+  color: var(--gem-ink);
+  border: 1px solid var(--gem-border-soft);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.drive-jump-link:hover {
+  background: var(--gem-title-bg);
+  color: var(--gem-title-ink);
+  border-color: var(--gem-frame);
+}
+
+/* Peak-End Rule Wayfinder Card Strip */
+.gem-wayfinder {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wayfinder-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--gem-card-bg);
+  color: var(--gem-ink);
+  border: 2px solid var(--gem-frame);
+  box-shadow: 2px 2px 0 var(--gem-shadow-soft);
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.wayfinder-card:hover {
+  background: var(--gem-badge-bg);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--gem-shadow);
+}
+
+.wayfinder-card-next {
+  border-top: 5px solid var(--gem-title-bg);
+}
+
+.wayfinder-dir {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gem-ink-muted);
+  text-transform: uppercase;
+}
+
+.wayfinder-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gem-ink);
+}
+
+.wayfinder-desc {
+  font-size: 13.5px;
+  color: var(--gem-ink-sec);
 }
 
 .caustic-observatory {
@@ -900,7 +1068,7 @@ html[data-gem-monitor="sm124"] .footer-emblem {
 }
 
 html[data-gem-monitor="crt"] .obs-svg-stage {
-  filter: hue-rotate(-32deg) saturate(1.15) brightness(0.95);
+  filter: invert(1) hue-rotate(155deg) brightness(0.92) contrast(1.1);
   border: 1px solid var(--gem-frame);
 }
 
@@ -927,31 +1095,35 @@ html[data-gem-monitor="crt"] .obs-svg-stage {
   justify-content: center;
   gap: 7px;
   min-height: 44px;
-  padding: 7px 14px;
+  padding: 7px 15px;
   font-family: var(--font-ui);
   font-size: 13.5px;
   font-weight: 700;
   border: 2px solid var(--gem-frame);
   background: var(--gem-card-bg);
   color: var(--gem-ink);
-  box-shadow: 3px 3px 0 var(--gem-shadow);
+  box-shadow: 2px 2px 0 var(--gem-shadow-soft);
   cursor: pointer;
-  transition: transform 80ms linear;
+  transition: transform 80ms linear, box-shadow 80ms linear;
 }
 
 .btn:hover {
   background: var(--gem-badge-bg);
   color: var(--gem-badge-ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--gem-shadow);
 }
 
 .btn:active {
-  transform: translate(2px, 2px);
+  transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 var(--gem-shadow);
 }
 
+/* Von Restorff Focal Primary Action: crisp elevation + double inner GEM bevel */
 .btn-primary {
   background: var(--gem-accent);
   color: var(--gem-accent-ink);
+  box-shadow: 3px 3px 0 var(--gem-shadow);
   outline: 1px solid var(--gem-frame);
   outline-offset: -5px;
 }
@@ -959,6 +1131,7 @@ html[data-gem-monitor="crt"] .obs-svg-stage {
 .btn-primary:hover {
   background: var(--gem-frame);
   color: var(--gem-menubar-bg);
+  box-shadow: 4px 4px 0 var(--gem-shadow);
 }
 
 .btn-secondary {
@@ -969,6 +1142,12 @@ html[data-gem-monitor="crt"] .obs-svg-stage {
 .btn-quiet {
   background: var(--gem-card-alt);
   color: var(--gem-ink-sec);
+  border-color: var(--gem-border-soft);
+  box-shadow: none;
+}
+
+.btn-quiet:hover {
+  border-color: var(--gem-frame);
 }
 
 .btn-on-dark {
@@ -1006,35 +1185,35 @@ html[data-gem-monitor="crt"] .obs-svg-stage {
   color: var(--gem-title-ink);
 }
 
-/* Social Media Chips Strip */
+/* Social Media Chips Strip (Tier-3 Quiet Surface: zero shadow competition with Hero CTAs) */
 .social-strip {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px dashed var(--gem-frame);
+  border-top: 1px solid var(--gem-border-soft);
 }
 
 .social-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
-  min-height: 34px;
-  background: var(--gem-card-bg);
+  padding: 4px 10px;
+  min-height: 32px;
+  background: var(--gem-card-alt);
   color: var(--gem-ink);
-  border: 2px solid var(--gem-frame);
-  box-shadow: 2px 2px 0 var(--gem-shadow);
+  border: 1px solid var(--gem-border-soft);
   font-family: var(--font-ui);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .social-chip:hover {
   background: var(--gem-title-bg);
   color: var(--gem-title-ink);
+  border-color: var(--gem-frame);
 }
 
 .social-chip svg {
@@ -1043,7 +1222,7 @@ html[data-gem-monitor="crt"] .obs-svg-stage {
   flex-shrink: 0;
 }
 
-/* Metric Strip */
+/* Metric Strip (Clean Inset Telemetry Cells: lets numbers breathe without black-box clutter) */
 .metric-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
@@ -1053,8 +1232,8 @@ html[data-gem-monitor="crt"] .obs-svg-stage {
 
 .metric-cell {
   background: var(--gem-card-bg);
-  border: 2px solid var(--gem-frame);
-  box-shadow: 3px 3px 0 var(--gem-shadow);
+  border: 1px solid var(--gem-border-soft);
+  border-left: 4px solid var(--gem-title-bg);
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -1117,15 +1296,24 @@ html[data-gem-monitor="crt"] .metric-val {
   background: var(--gem-card-bg);
   color: var(--gem-ink);
   border: 2px solid var(--gem-frame);
-  box-shadow: 3px 3px 0 var(--gem-shadow);
-  padding: 16px;
+  box-shadow: 2px 2px 0 var(--gem-shadow-soft);
+  padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.repo-card:hover,
+.paper-card:hover,
+.eq-card:hover,
+.shot-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--gem-shadow);
 }
 
 .card-featured {
-  border-top: 6px solid var(--gem-title-bg);
+  border-top: 5px solid var(--gem-title-bg);
 }
 
 .editorial-link {
@@ -1279,10 +1467,9 @@ html[data-gem-monitor="crt"] .editorial-link {
 .filter-pill {
   background: var(--gem-card-bg);
   color: var(--gem-ink);
-  border: 2px solid var(--gem-frame);
-  box-shadow: 2px 2px 0 var(--gem-shadow);
+  border: 1px solid var(--gem-frame);
   padding: 5px 11px;
-  min-height: 34px;
+  min-height: 36px;
   font-family: var(--font-ui);
   font-size: 12.5px;
   font-weight: 700;
@@ -1298,6 +1485,7 @@ html[data-gem-monitor="crt"] .editorial-link {
 .filter-pill[aria-selected="true"] {
   background: var(--gem-title-bg);
   color: var(--gem-title-ink);
+  box-shadow: 2px 2px 0 var(--gem-shadow);
 }
 
 .field-group {
@@ -1797,10 +1985,32 @@ html[data-gem-monitor="crt"] .arsenal-fill {
  * Screenshots, Lightbox, Wire Reader & Pagination
  * ========================================================================= */
 .app-shot-frame {
+  position: relative;
   border: 2px solid var(--gem-frame);
   background: #0B0D11;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   overflow: hidden;
+}
+
+.app-shot-frame::after {
+  content: "ZOOM [+]";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  background: rgba(11, 14, 20, 0.88);
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0.86;
+}
+
+.shot-card:hover .app-shot-frame::after {
+  background: var(--gem-title-bg);
+  opacity: 1;
 }
 
 .app-shot-frame img {
@@ -2052,8 +2262,16 @@ html[data-gem-monitor="crt"] summary {
   .shot-gallery,
   .eq-metric-grid,
   .cp-metric-grid,
-  .arsenal-bars-grid {
+  .arsenal-bars-grid,
+  .gem-wayfinder {
     grid-template-columns: 1fr;
+  }
+  .gem-dock-compact .gem-drive-dock {
+    padding: 6px;
+    gap: 6px;
+  }
+  .gem-dock-compact .gem-drive-icon {
+    justify-content: flex-start;
   }
   .cp-tablist {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2064,6 +2282,19 @@ html[data-gem-monitor="crt"] summary {
   .gem-win-title-plaque {
     font-size: 12px;
     padding: 1px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

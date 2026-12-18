@@ -888,8 +888,9 @@ def render_gem_drive_dock(ctx: Ctx, current_slug: str) -> str:
             + f'<span class="gem-drive-sub">{esc(d_short)}</span>'
             + '</a>'
         )
+    wrap_cls = "gem-dock-wrap" if current_slug == "home" else "gem-dock-wrap gem-dock-compact"
     return (
-        '<div class="gem-dock-wrap">'
+        f'<div class="{wrap_cls}">'
         '<button type="button" id="gem-dock-mobile-toggle" class="gem-dock-mobile-toggle" aria-expanded="false" aria-controls="gem-drive-dock-nav">'
         f'<span>MOUNTED DRIVES (11) &middot; {esc(cur_drive[1])}{esc(cur_drive[2])}</span>'
         '<span class="gem-dock-toggle-pill">SHOW DRIVES &#9660;</span>'
@@ -897,6 +898,49 @@ def render_gem_drive_dock(ctx: Ctx, current_slug: str) -> str:
         '<nav id="gem-drive-dock-nav" class="gem-drive-dock" aria-label="GEM Desktop Disk Drives and Applications">'
         + "".join(cells)
         + '</nav></div>'
+    )
+
+
+def render_drive_jump_bar(jumps: list[tuple[str, str]]) -> str:
+    if not jumps:
+        return ""
+    links = "".join(
+        f'<a class="drive-jump-link" href="#{esc(anchor)}">{esc(lbl)}</a>'
+        for anchor, lbl in jumps
+    )
+    return (
+        '<nav class="drive-jump-bar" aria-label="Jump to sections on this drive">'
+        '<span class="drive-jump-lbl">On This Drive:</span>'
+        + links
+        + '</nav>'
+    )
+
+
+def render_wayfinder_band(ctx: Ctx, current_slug: str) -> str:
+    idx = next((i for i, d in enumerate(GEM_DRIVES) if d[0] == current_slug), 0)
+    prev_d = GEM_DRIVES[(idx - 1) % len(GEM_DRIVES)]
+    next_d = GEM_DRIVES[(idx + 1) % len(GEM_DRIVES)]
+    inner = (
+        '<div class="gem-wayfinder">'
+        f'<a class="wayfinder-card" href="{ctx.page(prev_d[0])}">'
+        f'<span class="wayfinder-dir">&larr; Previous Drive ({esc(prev_d[1])}{esc(prev_d[2])})</span>'
+        f'<span class="wayfinder-title">{esc(prev_d[4])}</span>'
+        '<span class="wayfinder-desc">Return to the previous wing of the GEM OS Master Portfolio.</span>'
+        '</a>'
+        f'<a class="wayfinder-card wayfinder-card-next" href="{ctx.page(next_d[0])}">'
+        f'<span class="wayfinder-dir">Next Recommended Drive ({esc(next_d[1])}{esc(next_d[2])}) &rarr;</span>'
+        f'<span class="wayfinder-title">{esc(next_d[4])}</span>'
+        '<span class="wayfinder-desc">Continue exploring the verified Nuclide Research architecture.</span>'
+        '</a>'
+        '</div>'
+    )
+    return band(
+        "Continue Exploring the GEM OS Archive",
+        "Move cleanly to the next mounted drive or return to the Master Desktop.",
+        inner,
+        f"wayfinder-{current_slug}",
+        label="NEXT DRIVE",
+        win_path=f"GEM:\\WAYFINDER\\NEXT_FROM_{current_slug.upper().replace('-', '_')}.NAV",
     )
 
 
@@ -1448,6 +1492,13 @@ def body_portfolio(ctx: Ctx) -> str:
         '<div class="metric-cell"><span class="metric-val">145+</span><span class="metric-lbl">Cyber Courses</span><span class="metric-note">109 DoD DC3, 14 CISA ICS, 22 FEMA EMI</span></div>'
         '<div class="metric-cell"><span class="metric-val">39+ ISAs</span><span class="metric-lbl">Binary Parity</span><span class="metric-note">646/646 cyber-physical tests, 91.26% cut</span></div>'
         '</div>'
+        + render_drive_jump_bar([
+            ("sec-pf-cves", "10 Disclosures & CVEs"),
+            ("sec-pf-service", "Army SSG & 145+ Courses"),
+            ("sec-pf-record", "No-Deception Record"),
+            ("sec-pf-safeconvert", "SafeConvert Demo"),
+            ("sec-pf-dossier", "Hiring Dossier Builder"),
+        ])
     )
 
     cve_rows = []
@@ -1609,6 +1660,12 @@ def body_projects(ctx: Ctx) -> str:
         f'<div class="cta-row">{btn(ctx, "ai-infra", "515 AI/LLM Infra Stories (C:)", "btn-primary")}'
         f'{btn(ctx, "ablation", "Ablation 6-Layer Stack (D:)", "btn-secondary")}'
         f'{btn(ctx, "portfolio", "Nicholas Kloster Portfolio (A:)", "btn-quiet")}</div>'
+        + render_drive_jump_bar([
+            ("sec-proj-repos", "129 Repos & 1,008 Bars"),
+            ("sec-proj-secos", "91.26% Security OS Sim"),
+            ("sec-proj-servers", "12 Loopback Servers"),
+            ("sec-proj-gallery", "26 Screenshots"),
+        ])
     )
 
     repos_explorer = (
@@ -1702,6 +1759,12 @@ def body_ai_infra(ctx: Ctx) -> str:
         f'<div class="cta-row"><a class="btn btn-primary" href="#sec-ai-wires">Read All 12 Nuclide Wires {ARROW}</a>'
         '<a class="btn btn-secondary" href="#sec-ai-posts">Search All 515 Field Reports</a>'
         f'{btn(ctx, "projects", "AI-Infra Repos on Drive (B:)", "btn-quiet")}</div>'
+        + render_drive_jump_bar([
+            ("sec-ai-wires", "12 Nuclide Wires"),
+            ("sec-ai-posts", "515 Field Reports"),
+            ("sec-ai-platforms", "111 Platforms Table"),
+            ("sec-ai-categories", "33 Interactive Categories"),
+        ])
     )
 
     wires_section = (
@@ -1781,6 +1844,11 @@ def body_ablation(ctx: Ctx) -> str:
         f'<a class="btn btn-primary" href="https://github.com/Nicholas-Michael-Kloster/ablation" target="_blank" rel="noopener noreferrer">Open ABLATION on GitHub {ARROW}</a>'
         f'{btn(ctx, "evidence", "Read All 4 Case Studies (H:)", "btn-secondary")}'
         f'{btn(ctx, "capabilities", "39-ISA & Hardware Matrix (I:)", "btn-quiet")}</div>'
+        + render_drive_jump_bar([
+            ("sec-ablation-highlights", "Session 98 Static Parity"),
+            ("sec-ablation-explorer", "6-Layer Cyber-Physical Stack"),
+            ("sec-ablation-suite", "Public Security Repos"),
+        ])
     )
 
     highlights = '<div class="grid-3">' + "".join([
@@ -1872,6 +1940,10 @@ def body_equations(ctx: Ctx) -> str:
         'paired with pure client-side evaluators and live SVG waterline plots.</p>'
         f'<div class="cta-row">{btn(ctx, "research", "Read 39 Monographs (F:)", "btn-primary")}'
         f'{btn(ctx, "evidence", "Gate & Proof Benchmarks (H:)", "btn-secondary")}</div>'
+        + render_drive_jump_bar([
+            ("sec-eq-evaluators", "5 Live SVG Solvers"),
+            ("sec-eq-catalog", "17-Equation Catalog"),
+        ])
     )
 
     eq_cards_html = []
@@ -1921,6 +1993,7 @@ def body_equations(ctx: Ctx) -> str:
         '<label for="eq-vol-tau"><span>Threshold tau</span><strong id="eq-vol-tau-val">0.16</strong></label>'
         '<input id="eq-vol-tau" class="eq-range" type="range" min="0.01" max="0.50" step="0.01" value="0.16">'
         '</div>'
+        '<div class="cta-row mb-14"><button type="button" id="eq-vol-reset" class="btn-inline-sm">Reset Lab 01 Defaults</button></div>'
         '<svg id="eq-vol-svg" class="eq-svg-plot" viewBox="0 0 420 132" width="420" height="132" role="img" aria-label="Live probability bars vs tau threshold waterline"></svg>'
         '</div>'
         '<pre id="eq-vol-out" class="eq-output" aria-live="polite">Computing...</pre>'
@@ -1942,6 +2015,7 @@ def body_equations(ctx: Ctx) -> str:
         '<input id="eq-band-tmax" class="eq-range" type="range" min="0.17" max="0.90" step="0.01" value="0.35"></div>'
         '<div class="eq-control"><label for="eq-band-lam"><span>Regularization lambda</span><strong id="eq-band-lam-val">0.35</strong></label>'
         '<input id="eq-band-lam" class="eq-range" type="range" min="0.05" max="2.0" step="0.05" value="0.35"></div>'
+        '<div class="cta-row mb-14"><button type="button" id="eq-band-reset" class="btn-inline-sm">Reset Lab 02 Defaults</button></div>'
         '<svg id="eq-band-svg" class="eq-svg-plot" viewBox="0 0 420 132" width="420" height="132" role="img" aria-label="Live Capped-Tsallis bandpass allocation plot"></svg>'
         '</div>'
         '<pre id="eq-band-out" class="eq-output" aria-live="polite">Computing...</pre>'
@@ -2136,6 +2210,12 @@ def body_zoe(ctx: Ctx) -> str:
         f'<div class="cta-row"><a class="btn btn-primary" href="#lab-handoff-demo">Try Local Redaction Demo {ARROW}</a>'
         '<a class="btn btn-secondary" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Monorepo on GitHub</a>'
         f'{btn(ctx, "equations", "Inspect Zoe Equations (G:)", "btn-quiet")}</div>'
+        + render_drive_jump_bar([
+            ("sec-zoe-honeycomb", "9-Sister Council Router"),
+            ("sec-zoe-ecosystem", "6-Engine Proofs & Repos"),
+            ("sec-zoe-dorothy", "Dorothy 3D Brain (10 Views)"),
+            ("sec-zoe-lab-demo", "Local Lab Redaction"),
+        ])
     )
 
     router_controls = (
@@ -2317,6 +2397,14 @@ def body_evidence(ctx: Ctx) -> str:
         f'<div class="cta-row">{btn(ctx, "ablation", "Interactive 6-Layer Stack (D:)", "btn-primary")}'
         f'{btn(ctx, "ai-infra", "515 AI/LLM Infra Reports (C:)", "btn-secondary")}'
         f'{btn(ctx, "research", "Browse 39 Monographs (F:)", "btn-quiet")}</div>'
+        + render_drive_jump_bar([
+            ("sec-ev-metacog", "Benchmarks & 7/7 Proofs"),
+            ("sec-case-study-1", "Case 1: SCADA / MC7"),
+            ("sec-case-study-2", "Case 2: 0x8765 Race"),
+            ("sec-case-study-3", "Case 3: ZynqMP / DMA"),
+            ("sec-case-study-4", "Case 4: 4-SLR Versal"),
+            ("sec-ev-verify", "SHA-384 Seal"),
+        ])
     )
 
     cs1 = _render_case_study(
@@ -2615,6 +2703,8 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         + render_gem_aes_bar(ctx, slug)
         + "\n"
         + BODIES[slug](ctx)
+        + "\n"
+        + render_wayfinder_band(ctx, slug)
         + "\n  </main>\n"
         + footer(ctx)
         + "\n</body>\n</html>\n"

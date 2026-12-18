@@ -386,7 +386,7 @@
       }
     });
 
-    // Embed-safe smooth #hash scrolling inside sandboxed Google Sites iframes
+    // Embed-safe smooth #hash scrolling inside sandboxed Google Sites iframes (auto-unshades target GEM windows)
     var hashLinks = document.querySelectorAll('a[href^="#"]');
     for (var h = 0; h < hashLinks.length; h += 1) {
       (function (lnk) {
@@ -397,11 +397,31 @@
             if (targetEl) {
               ev.preventDefault();
               closeAllMenus();
+              var parentBand = targetEl.classList.contains("band") ? targetEl : targetEl.closest(".band");
+              if (parentBand && parentBand.classList.contains("is-shaded")) {
+                setWindowShaded(parentBand, parentBand.querySelector("[data-win-shade]"), false);
+              }
               targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
             }
           }
         });
       })(hashLinks[h]);
+    }
+
+    // Postel's Law: pressing Escape inside any search input clears the query immediately
+    var searchInputs = document.querySelectorAll('input[type="search"]');
+    for (var sq = 0; sq < searchInputs.length; sq += 1) {
+      (function (inp) {
+        inp.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && inp.value) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            inp.value = "";
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            showToast("SEARCH CLEARED");
+          }
+        });
+      })(searchInputs[sq]);
     }
   }
 
@@ -658,6 +678,14 @@
       volTau.addEventListener("input", updateVolumeLab);
       volTau.addEventListener("change", updateVolumeLab);
     }
+    var volReset = document.getElementById("eq-vol-reset");
+    if (volReset) {
+      volReset.addEventListener("click", function () {
+        if (volPreset) volPreset.value = "focused";
+        if (volTau) volTau.value = "0.16";
+        updateVolumeLab();
+      });
+    }
     updateVolumeLab();
 
     /* 2c. Capped-Tsallis Bandpass KKT Solver (Eq 08) */
@@ -805,6 +833,16 @@
         bandInputs[bi].addEventListener("input", updateBandpassLab);
         bandInputs[bi].addEventListener("change", updateBandpassLab);
       }
+    }
+    var bandReset = document.getElementById("eq-band-reset");
+    if (bandReset) {
+      bandReset.addEventListener("click", function () {
+        if (bandAlpha) bandAlpha.value = "1.75";
+        if (bandTmin) bandTmin.value = "0.020";
+        if (bandTmax) bandTmax.value = "0.35";
+        if (bandLam) bandLam.value = "0.35";
+        updateBandpassLab();
+      });
     }
     updateBandpassLab();
 
