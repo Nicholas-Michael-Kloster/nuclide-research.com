@@ -44,7 +44,7 @@ REPO_CSP = (
     "font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
 )
 
-# 8 primary visible navigation tabs matching Google Sites top navigation
+# 9 primary visible navigation tabs matching Google Sites top navigation
 NAV_ITEMS = [
     ("home", "Desktop"),
     ("portfolio", "Portfolio"),
@@ -57,7 +57,7 @@ NAV_ITEMS = [
     ("about", "Social & About"),
 ]
 
-# All 11 GEM Desktop Drives (A: through K:)
+# All 11 GEM Desktop Drives (GEM:\ plus A: through J:)
 GEM_DRIVES = [
     ("home", "GEM:\\", "DESKTOP.SYS", "hdd", "Master Desktop"),
     ("portfolio", "A:\\", "PORTFOLIO.APP", "floppy35", "CV & 6 CVEs"),
@@ -461,17 +461,23 @@ ALL_10_DISCLOSURES = [
 ISA_MATRIX = [
     ("Unix / POSIX ELF & Mach-O",
      ["x86", "x86_64", "ARM32", "ARM64 (AArch64)", "RISC-V 32/64", "MIPS32/64 (LE/BE)",
-      "PowerPC 32/64", "SPARC / UltraSPARC", "s390x", "m68k", "SuperH", "MicroBlaze (EM_MICROBLAZE)"]),
-    ("Windows & Legacy PC",
-     ["PE / PE32+", "Windows NT Alpha (0x0184)", "OS/2 1.x NE & 2.x LX/LE + 16-bit DOS MZ",
-      "LabVIEW 8.2 PE (LVAR/DFDS)", "x86-16 Reset-Vector & PCI/PnP ROMs",
-      "UEFI PI _FVH / BoMC .uxz/.upd & FAT/El Torito", "IBM 4690 / FlexOS (.286/.386/.DAT)",
-      "MSCF CAB (MSZIP) & LHA -lh5-"]),
+      "PowerPC 32/64", "SPARC / UltraSPARC (32/64)", "HP-UX PA-RISC64 (21,766-edge)",
+      "Linux s390x (LARL xref)", "SCO i386 / SGI IRIX / SunOS a.out", "m68k / SuperH / MicroBlaze"]),
+    ("Windows, OS/2, DOS & Firmware Packages",
+     ["PE / PE32+ & WinCE ARM32/ARM64 (.pdata)", "Windows NT Alpha (0x0184)",
+      "OS/2 1.x NE, 2.x LX/LE & Intel OMF .LIB", "16-bit DOS MZ & Chained .SYS Drivers",
+      "LabVIEW 8.2 PE (LVAR/DFDS)", "x86-16 Reset-Vector & PCI/PnP Option ROMs",
+      "UEFI PI _FVH / BoMC .uxz/.upd (87/87 FVs) & FAT/El Torito", "IBM 4690 / FlexOS (.286/.386/.DAT)",
+      "MSCF CAB (NONE/MSZIP/LZX) & LHA (-lh0-/-lh5-/-lh6-/-lh7-)",
+      "RPM / DEB / zstd / HP-UX shar & Sparse-Tar Bomb Guard", "IBM ZZ0100 / ISc( / OS/2 PACK2 & SFX Carver"]),
     ("Mainframe, Midrange & NonStop",
      ["OpenVMS EIHD/IHD/PCSI/BACKUP & DEC VAX", "Sequent DYNIX/ptx (.Z/cpio/COFF)",
-      "IBM POWER UI3/LID/STB/CHRP/pSeries", "IBM Z S/390, OMF, DB2 DBRM & IBMSecEx",
-      "IBM i TIMI OPM CL & PowerPC AS", "Tandem NonStop PAK + TNS/16 & Code 700",
-      "AIX BFF 60011/60012, <bigaf> & XCOFF64"]),
+      "IBM POWER UI3/LID/STB/CHRP/pSeries & PReP SMS (23 mods)",
+      "IBM 357x .fmrz / TS2900 JACK SuperH .fmg / 3995 Storage FW",
+      "IBM Z S/390, OMF (122 NFS PTFs / 276K mods), DB2 DBRM, RMDS PLS-III & IBMSecEx",
+      "IBM i TIMI OPM CL, PowerPC AS & PASE (314 XCOFF64)",
+      "Tandem NonStop PAK + TNS/16 & Code 100/700 MIPS32-BE",
+      "AIX BFF 60011/60012, <bigaf>, <aiaff> & XCOFF64 0x01EF"]),
     ("Apple, Web & Mobile Containers",
      ["Mach-O Universal Fat", "Apple XAR .pkg w/ Nested CPIO", "WebAssembly (WASM)",
       "Android DEX", "U-Boot FIT / DTBO Overlays"]),
@@ -694,14 +700,42 @@ def gem_icon_svg(icon_key: str) -> str:
     )
 
 
-def gem_window_chrome(win_title: str, info_left: str, info_right: str = "0 Bytes Telemetry | Strict 'self' CSP") -> str:
+def gem_window_chrome(
+    win_title: str,
+    info_left: str,
+    info_right: str = "0 Bytes Telemetry | Strict 'self' CSP",
+    anchor_id: str = "",
+    shadeable: bool = True,
+) -> str:
+    if anchor_id:
+        box_btn = (
+            f'<button type="button" class="gem-win-box gem-win-action" data-win-copy-link="{esc(anchor_id)}" '
+            f'title="Copy link to #{esc(anchor_id)}" aria-label="Copy link to section {esc(anchor_id)}">&#9632;</button>'
+        )
+    else:
+        box_btn = (
+            '<button type="button" class="gem-win-box gem-win-action" data-win-top="1" '
+            'title="Scroll to GEM Desktop top" aria-label="Scroll to GEM Desktop top">&#9632;</button>'
+        )
+    if shadeable:
+        shade_btn = (
+            '<button type="button" class="gem-win-ctrl-btn" data-win-shade="1" '
+            'aria-expanded="true" title="Window Shade (collapse or expand window)" '
+            'aria-label="Collapse or expand GEM window">&#9650;</button>'
+        )
+    else:
+        shade_btn = '<span class="gem-win-ctrl-static" aria-hidden="true">&#9650;</span>'
+    top_btn = (
+        '<button type="button" class="gem-win-ctrl-btn" data-win-top="1" '
+        'title="Jump to top of GEM Desktop" aria-label="Jump to top of GEM Desktop">&#9703;</button>'
+    )
     return (
-        '<div class="gem-win-chrome" aria-hidden="true">'
-        '<span class="gem-win-box">&#9632;</span>'
-        f'<div class="gem-win-titlebar"><span class="gem-win-title-plaque">{esc(win_title)}</span></div>'
-        '<div class="gem-win-controls"><span>&#9650;</span><span>&#9703;</span></div>'
-        '</div>'
-        f'<div class="gem-win-infobar"><span>{esc(info_left)}</span><span>{esc(info_right)}</span></div>'
+        '<div class="gem-win-chrome">'
+        + box_btn
+        + f'<div class="gem-win-titlebar"><span class="gem-win-title-plaque">{esc(win_title)}</span></div>'
+        + f'<div class="gem-win-controls">{shade_btn}{top_btn}</div>'
+        + '</div>'
+        + f'<div class="gem-win-infobar"><span>{esc(info_left)}</span><span>{esc(info_right)}</span></div>'
     )
 
 
@@ -711,7 +745,7 @@ def band(heading: str, desc: str, inner: str, hid: str, label: str = "", win_pat
     w_title = win_path or f"GEM:\\{label or 'WINDOW'}\\{hid.upper()}.APP"
     return (
         f'<section class="band" id="sec-{esc(hid)}" aria-labelledby="{esc(hid)}">'
-        + gem_window_chrome(w_title, f"Object: #{hid} | Verified Read-Only")
+        + gem_window_chrome(w_title, f"Object: #{hid} | Verified Read-Only", anchor_id=f"sec-{hid}", shadeable=True)
         + '<div class="gem-win-body">'
         + f'<div class="band-head">{lbl_html}<h2 id="{esc(hid)}">{heading}</h2>{d_html}</div>'
         + f"{inner}</div></section>"
@@ -742,17 +776,24 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
     diamond_src = ctx.asset("assets/brand/gem-woven-diamond.svg")
 
     about_modal = (
-        '<div id="gem-about-alert" class="band is-hidden" role="dialog" aria-modal="false" aria-label="About GEM Master Portfolio" hidden>'
-        + gem_window_chrome("DESK:\\ABOUT_GEM_PORTFOLIO.PRG", "Digital Research GEM (1985/1986) Inspired Master Desktop")
+        '<div id="gem-about-alert" class="band is-hidden" role="dialog" aria-modal="false" aria-label="About GEM Master Portfolio and Keyboard Shortcuts" hidden>'
+        + gem_window_chrome("DESK:\\ABOUT_GEM_PORTFOLIO.PRG", "Digital Research GEM (1985/1986) Inspired Master Desktop", shadeable=False)
         + '<div class="gem-win-body">'
         '<div class="hero-split">'
         '<div>'
         '<span class="eyebrow">DIGITAL RESEARCH GEM AES / VDI DESKTOP</span>'
         '<h3>Nicholas Michael Kloster - Master Engineering &amp; Research Portfolio</h3>'
         '<p>Built directly with real extracted 1985 Digital Research GEM 8x16 System, Swiss, Roman, and ViewMAX WOFF2 fonts '
-        'plus authentic DESKHI.ICN 1-bit pixel icons from our local GEM research archive. Zero items for sale, zero external CDNs, '
+        'plus authentic DESKHI.ICN 1-bit pixel icons for New Google Sites embeds. Zero items for sale, zero external CDNs, '
         'and 100% client-side execution.</p>'
-        '<button type="button" id="gem-about-close" class="btn btn-primary">OK [RETURN TO DESKTOP]</button>'
+        '<div class="gem-kbd-grid" aria-label="GEM Desktop keyboard shortcuts">'
+        '<span class="tag-badge"><strong>1 / 2 / 3</strong> Switch Monitor (Teal / SM124 / CRT)</span>'
+        '<span class="tag-badge"><strong>/</strong> Focus Active Search Bar</span>'
+        '<span class="tag-badge"><strong>?</strong> Toggle Desk Info &amp; Shortcuts</span>'
+        '<span class="tag-badge"><strong>ESC</strong> Close Menus, Dialogs &amp; Lightbox</span>'
+        '<span class="tag-badge"><strong>&#9650;</strong> Shade Any GEM Window</span>'
+        '</div>'
+        '<div class="cta-row mt-14"><button type="button" id="gem-about-close" class="btn btn-primary">OK [RETURN TO DESKTOP]</button></div>'
         '</div>'
         '<div class="caustic-observatory">'
         f'<img class="obs-svg-stage" src="{esc(diamond_src)}" width="128" height="128" alt="GEM Woven Diamond emblem">'
@@ -770,7 +811,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<div class="gem-menu-item">'
         '<button type="button" class="gem-menu-btn" aria-expanded="false">Desk</button>'
         '<div class="gem-dropdown is-hidden" hidden>'
-        '<button type="button" data-gem-about-trigger="1"><span>About GEM Portfolio...</span><span>[i]</span></button>'
+        '<button type="button" data-gem-about-trigger="1"><span>About GEM &amp; Shortcuts...</span><span>[?]</span></button>'
         '<div class="gem-menu-sep"></div>'
         f'<a href="{ctx.page("portfolio")}"><span>Nicholas Kloster CV</span><span>A:</span></a>'
         f'<a href="{ctx.page("projects")}"><span>129 Repos (GitHub+Drive)</span><span>B:</span></a>'
@@ -782,6 +823,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         f'<a href="{ctx.page("portfolio")}#sec-pf-dossier"><span>Generate Hiring Dossier</span><span>CV</span></a>'
         f'<a href="{ctx.page("research")}"><span>Browse 39 Monographs</span><span>PDF</span></a>'
         f'<a href="{ctx.page("evidence")}#sec-ev-verify"><span>Verify SHA-384 Merkle</span><span>OK</span></a>'
+        '<button type="button" data-win-shade-all="toggle"><span>Shade / Expand All Windows</span><span>&#9650;</span></button>'
         '<div class="gem-menu-sep"></div>'
         f'<a href="mailto:{CONTACT}"><span>Email Nicholas Kloster</span><span>Mail</span></a>'
         '</div></div>'
@@ -791,9 +833,9 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<div class="gem-menu-item">'
         '<button type="button" class="gem-menu-btn" aria-expanded="false">Monitor</button>'
         '<div class="gem-dropdown is-hidden" hidden>'
-        '<button type="button" data-set-monitor="teal" class="is-active" aria-pressed="true"><span>PC GEM/3 EGA Teal</span><span>#1</span></button>'
-        '<button type="button" data-set-monitor="sm124" aria-pressed="false"><span>Atari ST SM124 Mono</span><span>#2</span></button>'
-        '<button type="button" data-set-monitor="crt" aria-pressed="false"><span>Phosphor CRT Dark</span><span>#3</span></button>'
+        '<button type="button" data-set-monitor="teal" class="is-active" aria-pressed="true"><span>PC GEM/3 EGA Teal</span><span>[1]</span></button>'
+        '<button type="button" data-set-monitor="sm124" aria-pressed="false"><span>Atari ST SM124 Mono</span><span>[2]</span></button>'
+        '<button type="button" data-set-monitor="crt" aria-pressed="false"><span>Phosphor CRT Dark</span><span>[3]</span></button>'
         '</div></div>'
         '<div class="gem-menu-item">'
         '<button type="button" class="gem-menu-btn" aria-expanded="false">Font</button>'
@@ -819,7 +861,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '</div>'
         '</div>'
         '<div class="gem-aes-status">'
-        f'<span>ACTIVE DRIVE: <strong>{esc(cur_drive[1])}{esc(cur_drive[2])}</strong> &middot; <span id="gem-active-monitor-readout">GEM/3 EGA TEAL (640x350)</span></span>'
+        f'<span>ACTIVE DRIVE: <strong>{esc(cur_drive[1])}{esc(cur_drive[2])}</strong> &middot; <span id="gem-active-monitor-readout">GEM/3 EGA TEAL (640x350)</span> <span id="gem-status-toast" class="gem-status-toast" aria-live="polite"></span></span>'
         '<div class="gem-social-mini">'
         '<a href="https://github.com/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub</a>'
         '<a href="https://x.com/nicholasplus" target="_blank" rel="noopener noreferrer">X @nicholasplus</a>'
@@ -834,17 +876,28 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
 
 
 def render_gem_drive_dock(ctx: Ctx, current_slug: str) -> str:
+    cur_drive = next((d for d in GEM_DRIVES if d[0] == current_slug), GEM_DRIVES[0])
     cells = []
     for d_slug, d_let, d_file, ico_key, d_short in GEM_DRIVES:
         cls = "gem-drive-icon is-current" if d_slug == current_slug else "gem-drive-icon"
+        cur_attr = ' aria-current="page"' if d_slug == current_slug else ""
         cells.append(
-            f'<a class="{cls}" href="{ctx.page(d_slug)}">'
+            f'<a class="{cls}" href="{ctx.page(d_slug)}"{cur_attr}>'
             + gem_icon_svg(ico_key)
             + f'<span class="gem-drive-tag">{esc(d_let)}{esc(d_file)}</span>'
             + f'<span class="gem-drive-sub">{esc(d_short)}</span>'
             + '</a>'
         )
-    return '<nav class="gem-drive-dock" aria-label="GEM Desktop Disk Drives and Applications">' + "".join(cells) + '</nav>'
+    return (
+        '<div class="gem-dock-wrap">'
+        '<button type="button" id="gem-dock-mobile-toggle" class="gem-dock-mobile-toggle" aria-expanded="false" aria-controls="gem-drive-dock-nav">'
+        f'<span>MOUNTED DRIVES (11) &middot; {esc(cur_drive[1])}{esc(cur_drive[2])}</span>'
+        '<span class="gem-dock-toggle-pill">SHOW DRIVES &#9660;</span>'
+        '</button>'
+        '<nav id="gem-drive-dock-nav" class="gem-drive-dock" aria-label="GEM Desktop Disk Drives and Applications">'
+        + "".join(cells)
+        + '</nav></div>'
+    )
 
 
 def shot_card(ctx: Ctx, fn: str, width: int, height: int, alt: str, title: str, desc: str, cat: str = "") -> str:
@@ -852,7 +905,7 @@ def shot_card(ctx: Ctx, fn: str, width: int, height: int, alt: str, title: str, 
     src = ctx.asset(f"assets/screenshots/{fn}")
     return (
         f'<article class="shot-card"{cat_attr}>'
-        f'<div class="app-shot-frame"><img src="{esc(src)}" width="{width}" height="{height}" alt="{esc(alt)}"></div>'
+        f'<div class="app-shot-frame"><img src="{esc(src)}" width="{width}" height="{height}" decoding="async" alt="{esc(alt)}"></div>'
         f'<h3>{esc(title)}</h3>'
         f'<p>{esc(desc)}</p>'
         '</article>'
@@ -934,7 +987,7 @@ CP_STACK_LAYERS: list[dict[str, object]] = [
         "json": (
             '{\n'
             '  "analyzers": ["ablation labview", "ablation step7"],\n'
-            '  "pe_container": {"magic": "RSRC", "archive": "LVAR", "heap": "DFDS", "vis_recovered": 18},\n'
+            '  "pe_container": {"file_signature": "RSRC", "archive": "LVAR", "heap": "DFDS", "vis_recovered": 18},\n'
             '  "wire_telegrams": {"port": 102, "transport": "RFC1006_COTP_CR", "s5_ops": ["FETCH DB20", "WRITE DB10"]},\n'
             '  "plc_mc7": {"entry": "OB1 -> UC FC 1", "analog_in": "PIW 272..286", "rf_bcd_out": "PQW 10 (13-bit)"},\n'
             '  "verified_tests": "118/118 PASS (aa21afef01a0)"\n'
@@ -1254,7 +1307,7 @@ def render_security_os_simulator() -> str:
 def page_hero_window(win_title: str, info_left: str, inner_html: str, cls: str = "page-top") -> str:
     return (
         f'<section class="{cls}">'
-        + gem_window_chrome(win_title, info_left)
+        + gem_window_chrome(win_title, info_left, shadeable=False)
         + f'<div class="gem-win-body">{inner_html}</div>'
         + '</section>'
     )
@@ -1271,10 +1324,10 @@ def body_home(ctx: Ctx) -> str:
         'U.S. Army Combat Veteran (SSG, 11B3O), discoverer of 6 assigned CVEs (up to CVSS 9.0 Critical) and CISA ICS Advisory ICSA-25-140-11, '
         'and creator of ABL&#8704;TION + GEM, Zoe &amp; the 9 Sisters, 129 GitHub &amp; Google Drive repositories, 515 AI/LLM infrastructure findings, '
         '39 open monographs, and 17 unified equations. Nothing is for sale; everything is open to inspect.</p>'
-        f'<div class="cta-row">{btn(ctx, "portfolio", "Open Principal Portfolio (A:)", "btn-primary")}'
-        f'{btn(ctx, "projects", "All 129 GitHub & Drive Repos (B:)", "btn-secondary")}'
-        f'{btn(ctx, "ai-infra", "515 AI/LLM Infra Stories (C:)", "btn-secondary")}'
-        f'{btn(ctx, "equations", "17-Equation Math Lab (G:)", "btn-quiet")}</div>'
+        f'<div class="cta-row">{btn(ctx, "portfolio", "Principal Portfolio (A:)", "btn-primary")}'
+        f'{btn(ctx, "projects", "All 129 Repos (B:)", "btn-secondary")}'
+        f'{btn(ctx, "ai-infra", "515 AI/LLM Stories (C:)", "btn-secondary")}'
+        f'{btn(ctx, "equations", "17-Equation Lab (G:)", "btn-quiet")}</div>'
         + render_social_chips()
         + '</div>'
         '<div class="caustic-observatory">'
@@ -1567,10 +1620,18 @@ def body_projects(ctx: Ctx) -> str:
         '<div class="metric-cell"><span class="metric-val">220</span><span class="metric-lbl">GEM 3.0 Modules</span><span class="metric-note">Spatial IR, VDI metafiles &amp; verifiers</span></div>'
         '<div class="metric-cell"><span class="metric-val">1,008</span><span class="metric-lbl">Total Creations</span><span class="metric-note">Repos, modules, kernels, papers &amp; suites</span></div>'
         '</div>'
+        '<div id="repos-arsenal-bars" class="arsenal-bars mb-20" aria-label="1,008-Module Nuclide Arsenal Breakdown"></div>'
         '<div class="filter-bar">'
         '<div class="filter-top">'
         '<label class="sr-only" for="repos-search-input">Search all 129 GitHub and Google Drive repositories</label>'
-        '<input id="repos-search-input" class="text-input" type="search" placeholder="Search 129 GitHub &amp; Google Drive repos (e.g. Visor, GEM, Ablation, MCP, Weaviate, Atari, SafeConvert)...">'
+        '<input id="repos-search-input" class="text-input" type="search" placeholder="Search 129 GitHub &amp; Google Drive repos (press / to focus)...">'
+        '<label class="sr-only" for="repos-sort-select">Sort repositories</label>'
+        '<select id="repos-sort-select" class="select-input filter-select-sm">'
+        '<option value="featured">Sort: Featured &amp; Vault</option>'
+        '<option value="alpha">Sort: Name (A-Z)</option>'
+        '<option value="stack">Sort: Tech Stack</option>'
+        '</select>'
+        '<button type="button" id="repos-reset-btn" class="btn-inline-sm">Reset</button>'
         '<span id="repos-count-label" class="filter-count" aria-live="polite">Showing 129 of 129 repositories &amp; suites</span>'
         '</div>'
         '<div class="filter-pills" role="group" aria-label="Filter repositories by vault or domain">'
@@ -1617,7 +1678,7 @@ def body_projects(ctx: Ctx) -> str:
         page_hero_window("B:\\COMPLETE_GITHUB_AND_GOOGLE_DRIVE_REPOS.DIR", "34 Public GitHub Repos + 95 Google Drive Vaults + 1,008 Creations", top_inner),
         band("Searchable Master Catalog: All 129 GitHub & Google Drive Repositories",
              "Filter across live public GitHub repositories, historical archives, Google Drive Visor/OSINT/GEM vaults, and workstation suites.",
-             repos_explorer, "proj-repos", label="MASTER ARSENAL", win_path="B:\\ARSENAL_130.DB"),
+             repos_explorer, "proj-repos", label="MASTER ARSENAL", win_path="B:\\ARSENAL_129.DB"),
         band("Unified Side-by-Side Security OS & 91.26% Token-Cut Lab",
              "Interactive architectural simulator uniting ABLATION, Zoe, GEM OS 4 MB UMA Airlock, KEVLAR, and CEROTTO.",
              render_security_os_simulator(), "proj-secos", label="SECURITY OS", win_path="B:\\ZOE_SECURITY_OS.PRG"),
@@ -1650,10 +1711,14 @@ def body_ai_infra(ctx: Ctx) -> str:
 
     posts_section = (
         '<div id="ai-posts-archive">'
+        '<div id="ai-active-cat-banner" class="gem-cat-banner is-hidden" hidden>'
+        '<span id="ai-active-cat-label">Filtered by category</span>'
+        '<button type="button" id="ai-clear-cat-btn" class="btn-inline-sm">Clear Category Filter</button>'
+        '</div>'
         '<div class="filter-bar">'
         '<div class="filter-top">'
         '<label class="sr-only" for="ai-posts-search">Search 515 AI and LLM infrastructure field reports</label>'
-        '<input id="ai-posts-search" class="text-input" type="search" placeholder="Search 515 findings by platform, CVE, vector DB, RAG, MCP, ShadowRay, Langfuse, Weaviate...">'
+        '<input id="ai-posts-search" class="text-input" type="search" placeholder="Search 515 findings by platform, CVE, vector DB, RAG, MCP, ShadowRay (press /)...">'
         '<span id="ai-posts-count" class="filter-count" aria-live="polite">Loading 515 field reports...</span>'
         '</div>'
         '<div class="filter-pills" role="group" aria-label="Filter field reports by report type">'
@@ -1700,7 +1765,7 @@ def body_ai_infra(ctx: Ctx) -> str:
              "Empirical authentication posture, confirmed population counts, and default exposure signals across 111 platforms.",
              platforms_section, "ai-platforms", label="111 PLATFORMS", win_path="C:\\PLATFORMS_111.TBL"),
         band("33 AI & LLM Infrastructure Categories",
-             "Taxonomy spanning orchestration UIs, vector databases, model serving, MLOps registries, gateways, RAG stacks, and MCP servers.",
+             "Click any category card below to cross-filter both the 111 Platforms ledger and the 515 Field Reports archive.",
              cats_section, "ai-categories", label="33 CATEGORIES", win_path="C:\\ATLAS_CATEGORIES_33.DIR"),
     ])
 
@@ -1820,7 +1885,7 @@ def body_equations(ctx: Ctx) -> str:
             f'<h3>{esc(name)}</h3>'
             f'<div class="eq-formula">{esc(formula)}</div>'
             f'<p>{esc(summary)}</p>'
-            f'<div class="tag-list">{ref_badges}</div>'
+            f'<div class="tag-list">{ref_badges}<button type="button" class="btn-inline-sm eq-copy-btn" data-copy-eq="{esc(formula)}">Copy Formula</button></div>'
             '</article>'
         )
 
@@ -1896,6 +1961,7 @@ def body_equations(ctx: Ctx) -> str:
         '<input id="eq-res-hmeter" class="eq-range" type="range" min="0.0" max="4.0" step="0.05" value="0.85"></div>'
         '<div class="eq-control"><label for="eq-res-dh"><span>Semantic Shift DeltaH_sem</span><strong id="eq-res-dh-val">0.78</strong></label>'
         '<input id="eq-res-dh" class="eq-range" type="range" min="0.05" max="2.0" step="0.05" value="0.78"></div>'
+        '<svg id="eq-res-svg" class="eq-svg-plot" viewBox="0 0 420 132" width="420" height="132" role="img" aria-label="Goldilocks surprisal curve with live Chill Peak marker"></svg>'
         '</div>'
         '<pre id="eq-res-out" class="eq-output" aria-live="polite">Computing...</pre>'
         '</div></div>'
@@ -1915,6 +1981,7 @@ def body_equations(ctx: Ctx) -> str:
         '<option value="echo">Echo Chamber Collapse (Identical Priors, D_K = 0)</option>'
         '<option value="divergent">High-Conflict Split Ensemble</option>'
         '</select></div>'
+        '<svg id="eq-cons-svg" class="eq-svg-plot" viewBox="0 0 420 116" width="420" height="116" role="img" aria-label="Theorem 15 Brier decomposition stacked bar chart"></svg>'
         '<p class="band-desc mb-0">Verifies the exact identity M2_bar = M2(p_bar) + D_K without needing ground-truth labels.</p>'
         '</div>'
         '<pre id="eq-cons-out" class="eq-output" aria-live="polite">Computing...</pre>'
@@ -1979,7 +2046,8 @@ def body_research(ctx: Ctx) -> str:
         '<div class="filter-bar">'
         '<div class="filter-top">'
         '<label class="sr-only" for="monograph-search">Search 39 monographs</label>'
-        '<input id="monograph-search" class="text-input" type="search" placeholder="Search 39 monographs by title, number, theorem, or domain...">'
+        '<input id="monograph-search" class="text-input" type="search" placeholder="Search 39 monographs by title, number, theorem, or domain (press /)...">'
+        '<button type="button" id="monograph-sort-btn" class="btn-inline-sm" data-sort-dir="asc">Order: #01 -&gt; #39</button>'
         '<span id="monograph-count" class="filter-count" aria-live="polite">Showing 39 of 39 monographs</span>'
         '</div>'
         '<div class="filter-pills" role="group" aria-label="Filter monographs by topic">'
@@ -2091,7 +2159,14 @@ def body_zoe(ctx: Ctx) -> str:
     honeycomb_html = (
         router_controls
         + '<div id="sisters-honeycomb" class="honeycomb-wrap">'
+        + '<div class="honeycomb-stage">'
         + render_sisters_honeycomb_svg()
+        + '<div class="honeycomb-legend" aria-label="Honeycomb council highlight legend">'
+        + '<span class="hc-leg hc-leg-lead">Lead Chair</span>'
+        + '<span class="hc-leg hc-leg-support">Support Chair</span>'
+        + '<span class="hc-leg hc-leg-verifier">Verifier Chair</span>'
+        + '<span class="hc-leg hc-leg-active">Selected Seat</span>'
+        + '</div></div>'
         + '<div id="sister-detail-panel" class="sister-detail" aria-live="polite">'
         '<span class="atlas-code">ZOE-OS // SLOT 1 (0, 0)</span>'
         '<h3>Zoe - CENTER</h3>'
@@ -2100,9 +2175,10 @@ def body_zoe(ctx: Ctx) -> str:
     )
 
     ecosystem_cards = '<div class="grid-3">' + "".join([
-        card("Zoe Frontier OS", "Side-by-side security workstation environment pairing deterministic host tooling with local white-box telemetry.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/zoe-frontier-os" target="_blank" rel="noopener noreferrer">View zoe-frontier-os Repo {ARROW}</a>',
-             featured=True, code="PUBLIC REPO"),
+        card("Zoe Frontier OS & 6-Engine Inverse Spine",
+             "Side-by-side security workstation environment paired with our SHA-384 sealed 6-engine deterministic inverse spine: 7/7 live proofs, 5,774x-7,249x MRK folding at 0 tokens, 72.02% stripped firmware CFG cut in 59.4 ms, 81.25% sparse-support logprobs compression at 0 error, and 2.45-3.10 ms erasure-coded recovery.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">Inspect 6-Engine Live Proof Report {ARROW}</a>',
+             featured=True, code="7/7 LIVE PROOFS"),
         card("Graphics Environment Manager (GEM)", "Modernized GEM Spatial IR, Cairo/GTK workbench, and signed VDI metafile verifier over an audited 4 MB shared-memory airlock.",
              f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager" target="_blank" rel="noopener noreferrer">View GEM Repo {ARROW}</a>',
              featured=True, code="PUBLIC REPO"),
@@ -2326,6 +2402,7 @@ def body_evidence(ctx: Ctx) -> str:
         '<tr><td><strong>Speculative Decoding (Positive vs Negative)</strong></td><td class="mono-cell">1.27x - 1.48x on Vulkan code</td><td>Preserved negative control: 0.85x slowdown on open-ended prose</td></tr>'
         '<tr><td><strong>3,000-Trial Six-Tier Noisy Ablation (Paper #21)</strong></td><td class="mono-cell">31.20% -&gt; 93.20% routing accuracy</td><td>Unsafe blind commits reduced from 42.20% to 4.00%</td></tr>'
         '<tr><td><strong>SymPy 1.14.0 &amp; Theorem 15 Calibration</strong></td><td class="mono-cell">16/16 proofs; algebraic residual = 0</td><td>Brier diversity D_K verified to 3.33e-16 across 1,920 HELEN observations</td></tr>'
+        '<tr><td><strong>6-Engine Deterministic Inverse Spine (7/7 Live Proofs)</strong></td><td class="mono-cell">5,774x-7,249x MRK fold; 72.02% CFG cut (59.4 ms)</td><td>81.25% sparse-support reduction (0 err), 84.38% automaton fold, 256-proc OTIS &amp; 2.45-3.10 ms erasure recovery (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">SHA-384 Proof Report</a>)</td></tr>'
         '</tbody></table></div>'
     )
 

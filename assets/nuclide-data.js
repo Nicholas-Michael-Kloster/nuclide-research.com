@@ -1,4 +1,4 @@
-/* Nuclide Research v50 - Grounded Data Corpus
+/* Nuclide Research v51 - Grounded Data Corpus
  * Pure static JS data on window.NUCLIDE_DATA.
  * Zero external CDNs, zero persistent browser storage, zero sales surfaces, zero em dashes.
  */
@@ -639,10 +639,16 @@
 
   var PUBLIC_REPOS = [
     {
+      slug: "ablation",
+      name: "ablation",
+      url: "https://github.com/Nicholas-Michael-Kloster/ablation",
+      scope: "ABLATION v3.0 + GEM static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), and 91.26% CFG min-cut slicing."
+    },
+    {
       slug: "Zoe",
       name: "Zoe",
       url: "https://github.com/Nicholas-Michael-Kloster/Zoe",
-      scope: "Unified research workstation, Dorothy 3D Brain Observatory, 9-Sisters OS, bare-metal C99/Rust edge_core, and 17-equation metacognitive core."
+      scope: "Unified research workstation, Dorothy 3D Brain Observatory, 9-Sisters OS, 6-engine inverse spine (7/7 SHA-384 live proofs), bare-metal C99/Rust edge_core, and 17-equation metacognitive core."
     },
     {
       slug: "research-papers",
@@ -654,13 +660,49 @@
       slug: "zoe-metacog-gate",
       name: "zoe-metacog-gate",
       url: "https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate",
-      scope: "Zero-cost-first 4-tier local metacognition cascade and white-box Schur-convex Top-K gate (Python / C99 / Rust)."
+      scope: "Zero-cost-first 4-tier local metacognition cascade and white-box Schur-convex Top-K gate (Python / C99 / Rust, 18.96x speedup)."
+    },
+    {
+      slug: "graphics-environment-manager",
+      name: "graphics-environment-manager",
+      url: "https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager",
+      scope: "Modernized GEM Spatial IR and signed little-endian VDI metafile graphical execution SDK (gem_stress 65/65, gtk_stress 36/36)."
+    },
+    {
+      slug: "cerotto",
+      name: "cerotto",
+      url: "https://github.com/Nicholas-Michael-Kloster/cerotto",
+      scope: "Read-only digital forensics (DFIR) artifact carver and append-only SHA-384 Merkle evidence ledger integrated with GEM."
+    },
+    {
+      slug: "kevlar",
+      name: "kevlar",
+      url: "https://github.com/Nicholas-Michael-Kloster/kevlar",
+      scope: "Fail-closed zero-trust Model Context Protocol (MCP) firewall, Content Disarm & Reconstruction (CDR), and DLP tool-bus proxy."
+    },
+    {
+      slug: "nuclide-cryptogate",
+      name: "nuclide-cryptogate",
+      url: "https://github.com/Nicholas-Michael-Kloster/nuclide-cryptogate",
+      scope: "Offline CNSA 2.0 post-quantum cryptography readiness auditor emitting CycloneDX 1.5 CBOM and SARIF 2.1.0 security reports."
+    },
+    {
+      slug: "nuclide-workbench",
+      name: "nuclide-workbench",
+      url: "https://github.com/Nicholas-Michael-Kloster/nuclide-workbench",
+      scope: "Unified desktop and CI security workbench orchestrating binary triage, KEVLAR audits, CEROTTO ledgers, CryptoGate, and Lab Vault."
+    },
+    {
+      slug: "zoe-frontier-os",
+      name: "zoe-frontier-os",
+      url: "https://github.com/Nicholas-Michael-Kloster/zoe-frontier-os",
+      scope: "Side-by-side security workstation operating environment pairing deterministic host forensics with 4 MB UMA airlock."
     },
     {
       slug: "SafeConvert",
       name: "SafeConvert",
       url: "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
-      scope: "Offline zero-network document sanitation and personal safety utility."
+      scope: "Offline zero-network humanitarian personal-safety utility with AES-256-GCM vault and <1 ms Escape zeroization."
     },
     {
       slug: "maison-zoe-hardware",
@@ -669,74 +711,37 @@
       scope: "Open-hardware assistive CAD kits (.DXF, .SCAD, .STL) with 109/109 verified geometry checks."
     },
     {
+      slug: "fieldglass",
+      name: "fieldglass",
+      url: "https://github.com/Nicholas-Michael-Kloster/fieldglass",
+      scope: "GPS-scrubbed optical specimen and focus-stacking tomography instrument with 4K vector plates and 2x4 tactile Braille."
+    },
+    {
+      slug: "zoe-aza",
+      name: "zoe-aza",
+      url: "https://github.com/Nicholas-Michael-Kloster/zoe-aza",
+      scope: "Synchronized local acoustic telemetry, vector layout, and operational metacognition studio."
+    },
+    {
       slug: "nuclide-research.com",
       name: "nuclide-research.com",
       url: "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com",
-      scope: "Static zero-CDN research observatory, SHA-384 Merkle manifest, and Playwright audit suite."
+      scope: "Zero-CDN Digital Research GEM OS Master Portfolio, SHA-384 Merkle manifest, and Playwright audit suite."
+    },
+    {
+      slug: "Nicholas-Michael-Kloster",
+      name: "Nicholas-Michael-Kloster",
+      url: "https://github.com/Nicholas-Michael-Kloster/Nicholas-Michael-Kloster",
+      scope: "Declarative zero-beacon GitHub Profile Hub and 16-curve Astroidal Caustic vector architecture cards."
     }
   ];
 
-  var PRIVATE_SYSTEMS = [
-    {
-      id: "ablation",
-      name: "ABL∀TION",
-      domain: "Static Binary & Cyber-Physical Analysis",
-      summary: "39-ISA and binary container parity tree, Edmonds-Karp CFG min-cut slicing, and 6-layer cyber-physical static analyzers (646/646 tests)."
-    },
-    {
-      id: "cerotto",
-      name: "CEROTTO",
-      domain: "Forensic Case Timeline",
-      summary: "Append-only SHA-384 hash-chained forensic ledger unifying static triage, tool audits, and investigator notes into a replayable timeline."
-    },
-    {
-      id: "kevlar",
-      name: "KEVLAR",
-      domain: "Zero-Trust MCP Firewall",
-      summary: "Fail-closed Content Disarm & Reconstruction and egress DLP boundary mediating local or external AI model tool invocations."
-    },
-    {
-      id: "zoe-frontier-os",
-      name: "Zoe Frontier OS",
-      domain: "Isolated Workstation Plane",
-      summary: "Side-by-side security workstation environment pairing deterministic host tooling with local white-box telemetry."
-    },
-    {
-      id: "graphics-environment-manager",
-      name: "GEM OS",
-      domain: "Deterministic Window & Vector Plane",
-      summary: "Modernized Digital Research GEM AES/VDI runtime and 4 MB shared-memory airlock architecture."
-    },
-    {
-      id: "nuclide-workbench",
-      name: "Nuclide Workbench",
-      domain: "Unified Desktop & CLI Suite",
-      summary: "Integrated desktop and terminal control plane uniting binary triage, MCP firewalling, forensic logs, CNSA 2.0 audits, and local lab redaction."
-    },
-    {
-      id: "nuclide-cryptogate",
-      name: "Nuclide CryptoGate",
-      domain: "Cryptographic & PQC Auditing",
-      summary: "Static cipher and TLS scanner generating CycloneDX 1.5 CBOM and SARIF 2.1.0 CNSA 2.0 readiness reports."
-    },
-    {
-      id: "fieldglass",
-      name: "Fieldglass",
-      domain: "Optical & Telemetry Field Bridge",
-      summary: "GPS-scrubbed capture pipeline producing archival vector SVGs, 2x4 Unicode Braille broadsides, and SHA-256 sealed telemetry."
-    },
-    {
-      id: "zoe-aza",
-      name: "Zoe AZA",
-      domain: "Experimental Telemetry Studio",
-      summary: "Private studio prototype exploring synchronized local audio, vector layout, and operational metacognition workflows."
-    }
-  ];
+  var PRIVATE_SYSTEMS = [];
 
   var ISA_MATRIX = [
-    { group: "Unix / POSIX ELF & Mach-O", items: ["x86", "x86_64", "ARM32", "ARM64 (AArch64)", "RISC-V 32/64", "MIPS32/64 (LE/BE)", "PowerPC 32/64", "SPARC / UltraSPARC", "s390x", "m68k", "SuperH", "MicroBlaze (EM_MICROBLAZE)"] },
-    { group: "Windows & Legacy PC", items: ["PE / PE32+", "Windows NT Alpha (0x0184)", "LabVIEW 8.2 PE (LVAR/DFDS)", "x86-16 Reset-Vector ROMs", "PCI / PnP Option ROMs", "IBM 4690 / FlexOS (.286/.386/.DAT)"] },
-    { group: "Mainframe, Midrange & NonStop", items: ["OpenVMS EIHD/IHD/PCSI/BACKUP & DEC VAX", "Sequent DYNIX/ptx (.Z/cpio/COFF)", "IBM POWER UI3/LID/STB/pSeries", "IBM Z OMF & IBMSecEx (P-521)", "Tandem NonStop PAK + Code 100/700 MIPS32-BE", "AIX BFF 60011/60012 Huffman (113/113 VIOS)"] },
+    { group: "Unix / POSIX ELF & Mach-O", items: ["x86", "x86_64", "ARM32", "ARM64 (AArch64)", "RISC-V 32/64", "MIPS32/64 (LE/BE)", "PowerPC 32/64", "SPARC / UltraSPARC (32/64)", "HP-UX PA-RISC64", "Linux s390x (LARL xref)", "SCO i386 / SGI IRIX / SunOS a.out", "m68k / SuperH / MicroBlaze"] },
+    { group: "Windows, OS/2, DOS & Firmware Packages", items: ["PE / PE32+ & WinCE ARM32/ARM64 (.pdata)", "Windows NT Alpha (0x0184)", "OS/2 1.x NE, 2.x LX/LE & Intel OMF .LIB", "16-bit DOS MZ & Chained .SYS Drivers", "LabVIEW 8.2 PE (LVAR/DFDS)", "x86-16 Reset-Vector & PCI/PnP Option ROMs", "UEFI PI _FVH / BoMC .uxz/.upd & FAT/El Torito", "IBM 4690 / FlexOS (.286/.386/.DAT)", "MSCF CAB (NONE/MSZIP/LZX) & LHA (-lh0-/-lh5-/-lh6-/-lh7-)", "RPM / DEB / zstd / Static HP-UX shar & Sparse-Tar Bomb Guard", "IBM ZZ0100 / ISc( / OS/2 PACK2 & SFX Carver"] },
+    { group: "Mainframe, Midrange & NonStop", items: ["OpenVMS EIHD/IHD/PCSI/BACKUP & DEC VAX", "Sequent DYNIX/ptx (.Z/cpio/COFF)", "IBM POWER UI3/LID/STB/CHRP/pSeries & PReP SMS", "IBM 357x .fmrz / TS2900 JACK SuperH .fmg / 3995 Storage FW", "IBM Z S/390, OMF (SMP/E PTFs), DB2 DBRM, RMDS PLS-III & IBMSecEx", "IBM i TIMI OPM CL, PowerPC AS & PASE (XCOFF64)", "Tandem NonStop PAK + TNS/16 & Code 100/700 MIPS32-BE", "AIX BFF 60011/60012, <bigaf>, <aiaff> & XCOFF64 0x01EF"] },
     { group: "Apple, Web & Mobile Containers", items: ["Mach-O Universal Fat", "Apple XAR .pkg w/ Nested CPIO", "WebAssembly (WASM)", "Android DEX", "U-Boot FIT / DTBO Overlays"] },
     { group: "OT, SCADA & Silicon Fabrics", items: ["Siemens S7-300 MC7 + STEP 7 DBF", "EtherType 0x8765 L2 Frames", "Vivado XSA / HWH / BDA / MMI", "Versal CDO v2.0 + SsitSyncSlaves", "ChipScope .ltx / .cdc Probes"] }
   ];
@@ -754,7 +759,7 @@
       { port: 8769, name: "Zoe Live Video Call", role: "Local loopback multimodal call interface" },
       { port: 8774, name: "Zoe GEM Desktop / Rome", role: "GEM window plane and tethered mobile bridge" },
       { port: 8780, name: "Zoe Frontier OS Workbench", role: "Isolated host workstation interface" },
-      { port: 8781, name: "Native Browser Pilot Relay", role: "Local browser automation relay" }
+      { port: 8781, name: "Native Browser Pilot Relay", role: "Local browser automation relay (v1.2.1)" }
     ],
     benchmarks: {
       paidTokenReductionPct: 91.26,
@@ -767,19 +772,22 @@
       speculativeDecodingCodeSpeedup: "1.48x",
       localRouter100Prompts: "17.0% -> 79.0%",
       cyberPhysicalTests: "646/646",
-      edgeCoreParity: "< 1e-12 IEEE-754",
+      inverseSpineProofs: "7/7 SHA-384 live proofs (5,774x-7,249x MRK fold, 72.02% CFG cut in 59.4 ms, 81.25% sparse-support compression)",
+      edgeCoreParity: "< 1e-12 / 0-ULP IEEE-754",
       edgeCoreMemoryCapMiB: 45
     },
     cves: [
-      { id: "CVE-2026-76420", severity: "Critical", product: "Cisco Secure FMC", summary: "Peer impersonation" },
-      { id: "CVE-2026-76412", severity: "High", product: "Cisco Secure FMC", summary: "Privilege escalation" },
-      { id: "CVE-2026-76413", severity: "High", product: "Cisco Secure FMC", summary: "SSO token forgery" },
-      { id: "CVE-2026-76447", severity: "Medium", product: "Cisco ISE", summary: "Authentication bypass" }
+      { id: "CVE-2026-76420", severity: "Critical (9.0)", product: "Cisco Secure FMC", summary: "Peer impersonation and improper authorization" },
+      { id: "CVE-2025-4364", severity: "High (8.7)", product: "Assured Telematics (CISA ICSA-25-140-11)", summary: "ICS critical infrastructure information exposure" },
+      { id: "CVE-2026-76412", severity: "High (8.5)", product: "Cisco Secure FMC", summary: "Multistage root privilege escalation" },
+      { id: "CVE-2026-76413", severity: "High (8.5)", product: "Cisco Secure FMC", summary: "SSO token forgery" },
+      { id: "CVE-2026-76447", severity: "Medium (5.3)", product: "Cisco ISE", summary: "OCSP revocation and authentication bypass" },
+      { id: "CVE-2026-20241", severity: "Medium (5.3)", product: "Cisco ISE & ISE-PIC", summary: "Certificate authorization bypass" }
     ]
   };
 
   globalScope.NUCLIDE_DATA = {
-    version: "v50",
+    version: "v51",
     constitutional: {
       advisory_only: true,
       clinical_action_authorized: false,

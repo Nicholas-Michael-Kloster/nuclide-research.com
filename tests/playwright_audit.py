@@ -81,10 +81,23 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     page.locator('[data-set-font="pixel"]').click()
     attr_font = page.evaluate("() => document.documentElement.getAttribute('data-gem-font')")
 
-    # Restore default teal + hybrid
+    # Restore default teal + hybrid, and verify keyboard shortcuts (2 -> sm124, 3 -> crt, 1 -> teal) + Window Shade
     page.locator('.gem-monitor-strip [data-set-monitor="teal"]').click()
     font_btn.click()
     page.locator('[data-set-font="hybrid"]').click()
+
+    page.keyboard.press("2")
+    kbd_sm124 = page.evaluate("() => document.documentElement.getAttribute('data-gem-monitor')")
+    page.keyboard.press("3")
+    kbd_crt = page.evaluate("() => document.documentElement.getAttribute('data-gem-monitor')")
+    page.keyboard.press("1")
+    kbd_teal = page.evaluate("() => document.documentElement.getAttribute('data-gem-monitor')")
+
+    first_shade = page.locator("[data-win-shade]").first
+    first_shade.click()
+    shaded_ok = first_shade.get_attribute("aria-expanded") == "false"
+    first_shade.click()
+    unshaded_ok = first_shade.get_attribute("aria-expanded") == "true"
 
     checks["gem_3monitor_and_font_switcher"] = {
         "passed": (
@@ -94,11 +107,18 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and attr_sm124 == "sm124"
             and attr_crt == "crt"
             and attr_font == "pixel"
+            and kbd_sm124 == "sm124"
+            and kbd_crt == "crt"
+            and kbd_teal == "teal"
+            and shaded_ok
+            and unshaded_ok
         ),
         "bg_teal": bg_teal,
         "bg_sm124": bg_sm124,
         "bg_crt": bg_crt,
         "attr_font": attr_font,
+        "kbd_shortcuts": [kbd_sm124, kbd_crt, kbd_teal],
+        "window_shade": shaded_ok and unshaded_ok,
     }
 
     # 1. /portfolio/: 10-CVE Filter + SafeConvert <1 ms Escape Zeroization + Recruiter Dossier JSON/Text Builder
@@ -128,15 +148,17 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "safe_zeroized": "ZEROIZED" in safe_out,
     }
 
-    # 2. /projects/: 129-Repo GitHub + Google Drive Explorer + 91.26% Security OS Simulator + Lightbox
+    # 2. /projects/: 129-Repo GitHub + Google Drive Explorer + 1,008 Arsenal Bars + 91.26% Security OS Simulator + Lightbox
     page.goto(f"{base_url}/projects/", wait_until="networkidle")
+    arsenal_bars = page.locator("#repos-arsenal-bars svg rect").count()
     repos_initial = page.locator("#repos-count-label").inner_text().strip()
     page.locator('[data-repo-filter="drive-vault"]').click()
     repos_drive = page.locator("#repos-count-label").inner_text().strip()
     page.locator('[data-repo-filter="all"]').click()
     page.fill("#repos-search-input", "VisorGraph")
     repos_search = page.locator("#repos-count-label").inner_text().strip()
-    page.fill("#repos-search-input", "")
+    page.locator("#repos-reset-btn").click()
+    repos_reset = page.locator("#repos-count-label").inner_text().strip()
 
     secos_before = page.locator("#secos-output").inner_text().strip()
     page.select_option("#secos-target", "versal")
@@ -164,15 +186,18 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     closed_ok = not lightbox.is_visible()
     checks["projects_130repos_secos_and_lightbox"] = {
         "passed": (
-            "129 of 129" in repos_initial
+            arsenal_bars == 8
+            and "129 of 129" in repos_initial
             and "95 of 129" in repos_drive
             and "1 of 129" in repos_search
+            and "129 of 129" in repos_reset
             and secos_after != secos_before
             and filter_ok
             and opened_ok
             and bool(close_btn_style.get("ok"))
             and closed_ok
         ),
+        "arsenal_bars": arsenal_bars,
         "repos_initial": repos_initial,
         "repos_drive": repos_drive,
         "repos_search": repos_search,
@@ -192,6 +217,11 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     page_two = page.locator("#ai-posts-page-info").inner_text().strip()
     page.fill("#ai-posts-search", "Ollama")
     posts_ollama = page.locator("#ai-posts-count").inner_text().strip()
+    page.fill("#ai-posts-search", "")
+    page.locator("#ai-atlas-cat-grid [data-cat-num]").first.click()
+    cat_banner_vis = page.locator("#ai-active-cat-banner").is_visible()
+    page.locator("#ai-clear-cat-btn").click()
+    cat_banner_cleared = not page.locator("#ai-active-cat-banner").is_visible()
     checks["ai_infra_33cat_12wires_515posts"] = {
         "passed": (
             cat_count == 33
@@ -202,12 +232,15 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and "Page 2 of" in page_two
             and "of 515" in posts_ollama
             and not posts_ollama.startswith("Matching 515")
+            and cat_banner_vis
+            and cat_banner_cleared
         ),
         "cat_count": cat_count,
         "plat_txt": plat_txt,
         "wire_switched": wire_after != wire_before,
         "posts_initial": posts_initial,
         "posts_ollama": posts_ollama,
+        "cat_cross_filter": cat_banner_vis and cat_banner_cleared,
     }
 
     # 4. /equations/: preset -> tie3 + tau slider -> #eq-vol-out updates + dynamic SVG waterline rendered
@@ -223,13 +256,18 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     )
     after_vol = page.locator("#eq-vol-out").inner_text().strip()
     svg_bars = page.locator("#eq-vol-svg rect").count()
+    res_curve = page.locator("#eq-res-svg polyline").count()
+    res_dot = page.locator("#eq-res-svg circle").count()
+    cons_bars = page.locator("#eq-cons-svg rect").count()
     checks["equations_volume_lab_and_svg"] = {
-        "passed": bool(after_vol) and after_vol != before_vol and svg_bars >= 4,
+        "passed": bool(after_vol) and after_vol != before_vol and svg_bars >= 4 and res_curve == 1 and res_dot == 1 and cons_bars >= 4,
         "svg_rects": svg_bars,
+        "res_curve_and_dot": [res_curve, res_dot],
+        "cons_bars": cons_bars,
         "after": after_vol[:120],
     }
 
-    # 5. /research/: search "Shannon" drops count < 39; reset returns to 39
+    # 5. /research/: search "Shannon" drops count < 39; reset returns to 39; sort flips #01 <-> #39
     page.goto(f"{base_url}/research/", wait_until="networkidle")
     page.fill("#monograph-search", "Shannon")
     filtered_text = page.locator("#monograph-count").inner_text().strip()
@@ -240,10 +278,13 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     reset_text = page.locator("#monograph-count").inner_text().strip()
     m_reset = re.search(r"\d+", reset_text)
     reset_num = int(m_reset.group(0)) if m_reset else -1
+    page.locator("#monograph-sort-btn").click()
+    first_id_desc = page.locator("#monograph-grid [data-paper-id]").first.get_attribute("data-paper-id")
     checks["research_monograph_filter"] = {
-        "passed": (0 < filtered_num < 39) and (reset_num == 39),
+        "passed": (0 < filtered_num < 39) and (reset_num == 39) and first_id_desc == "39",
         "filtered_text": filtered_text,
         "reset_text": reset_text,
+        "first_id_desc": first_id_desc,
     }
 
     # 6. /ablation/: click non-default [data-cp-tab] -> aria-selected="true" and panel switches

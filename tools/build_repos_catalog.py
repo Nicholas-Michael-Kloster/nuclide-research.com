@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate `assets/nuclide-repos-catalog.js` uniting all 34 Public GitHub Repositories
-and 96 Google Drive / Research Drive / Workstation Repositories & Studios (130 total repos/suites,
-plus the 1,009-item Nuclide Creations & Modules breakdown) for Nicholas Michael Kloster's GEM OS Master Portfolio.
+and 95 Google Drive / Research Drive / Workstation Repositories & Studios (129 total repos/suites,
+plus the 1,008-item Nuclide Creations & Modules breakdown) for Nicholas Michael Kloster's GEM OS Master Portfolio.
 """
 
 from __future__ import annotations
@@ -54,7 +54,7 @@ GITHUB_ARCHIVES: list[tuple[str, str, str, str]] = [
     ("Chalkboard", "papers", "Markdown / Templates", "Open engineering specifications, research prompts, and architectural templates."),
 ]
 
-# 3. Google Drive & Research Drive Vault Repositories & Local Workstation Suites (96 repositories/suites)
+# 3. Google Drive & Research Drive Vault Repositories & Local Workstation Suites (95 repositories/suites)
 DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     # (name, category, source_vault, stack, summary)
     ("AI-LLM-Infrastructure-OSINT", "ai-infra", "Google Drive // repos/", "Python / Censys / Atlas", "33-category, 111-platform global AI & LLM infrastructure exposure survey engine, posture classifiers, and 515 redacted field reports."),
@@ -117,7 +117,7 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("colophon", "papers", "Google Drive // repos/", "Python / LaTeX / Typography", "Automated fine-press monograph typesetter, SVG figure embedder, and BibTeX/SHA-256 colophon generator."),
     ("artisan", "gem", "Google Drive // repos/", "Python / Vector Craft", "Parametric diagram, technical plate, and precision grid layout generator."),
     ("allium", "security", "Google Drive // repos/", "Python / Layer Unpacker", "Recursive multi-layer archive, installer, and encoded-blob peeler with zip-bomb memory ceilings."),
-    ("debug-snake", "gem", "Google Drive // repos/", "Python / Interactive", " Cycle-accurate retro terminal game and live memory/register inspector teaching binary state machines."),
+    ("debug-snake", "gem", "Google Drive // repos/", "Python / Interactive", "Cycle-accurate retro terminal game and live memory/register inspector teaching binary state machines."),
     ("dBA", "hardware", "Google Drive // repos/", "Python / PipeWire DSP", "Real-time A-weighted acoustic decibel meter and spectral band monitor for local microphone calibration."),
     ("atcg", "bio", "Google Drive // repos/", "Python / Sequence Bench", "Non-clinical nucleotide k-mer entropy, GC-content, and sequence motif visualization toolkit."),
     ("epistasis", "bio", "Google Drive // repos/", "Python / Statistical Math", "Pairwise and higher-order mutational interaction curvature analyzer (strictly non-clinical research)."),
@@ -128,7 +128,7 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("nuclide-trust-token", "security", "Google Drive // 01 - Nuclide", "Python / HMAC / Ed25519", "Stateless capability token experiments for loopback service-to-service authentication."),
     ("Empirical Defense & Paper Bundle", "papers", "Google Drive // 01 - Nuclide", "Python / LaTeX / Plots", "Reproducible empirical scripts, 3,000-trial noisy ablations, and referee verification figures."),
     ("wardrobe", "gem", "Google Drive // 02 - Zoe", "Python / JSON Atoms", "Combinatorial outfit and color-harmony cataloger built on atomic textile attributes."),
-    ("Atari-ST-MIDI", "hardware", "Research Drive // Atari-ST-MIDI", "C / 68000 / MIDI", "Cycle-accurate Atari ST 31.25 kbaud MIDI protocol timing andYM2149 chip synthesis notes."),
+    ("Atari-ST-MIDI", "hardware", "Research Drive // Atari-ST-MIDI", "C / 68000 / MIDI", "Cycle-accurate Atari ST 31.25 kbaud MIDI protocol timing and YM2149 chip synthesis notes."),
     ("Auto-ECU-RE", "security", "Research Drive // Auto-ECU-RE", "Python / TriCore / CAN", "Read-only automotive ECU firmware architecture notes, CAN bus frame tables, and ISO 26262 TCL3 verification."),
     ("zoe-os", "os", "Workstation // /home/cowboy/zoe-os", "C / UEFI / Linux", "Bare-metal UEFI boot plane, Linux systemd daemons, and PipeWire hardware gates (Sister Tosi 1,-1)."),
     ("zoe-phone", "hardware", "Workstation // /home/cowboy/zoe-phone", "Kotlin / Swift 6 / ARM64", "Pixel 7 Debian 13 aarch64 VM & mobile companion running Dorothy 3D Brain, offline Q&A, and AES-256-GCM vault."),

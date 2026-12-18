@@ -102,12 +102,14 @@
     }
   }
 
-  /* 0. Digital Research GEM AES Menu Bar, 3-Monitor Hardware Switcher & Font Switcher */
+  /* 0. Digital Research GEM AES Menu Bar, 3-Monitor Hardware Switcher, Window Chrome & Shortcuts */
   function initGemAesDesktop() {
     var monBtns = document.querySelectorAll("[data-set-monitor]");
     var fontBtns = document.querySelectorAll("[data-set-font]");
     var menuRoots = document.querySelectorAll(".gem-menu-item");
     var monitorReadout = document.getElementById("gem-active-monitor-readout");
+    var toastEl = document.getElementById("gem-status-toast");
+    var toastTimer = null;
 
     var monitorLabels = {
       teal: "GEM/3 EGA TEAL (640x350)",
@@ -115,7 +117,16 @@
       crt: "PHOSPHOR CRT DARK (NOCTURNAL)"
     };
 
-    function setMonitor(mode) {
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        toastEl.textContent = "";
+      }, 2400);
+    }
+
+    function setMonitor(mode, announce) {
       var valid = (mode === "sm124" || mode === "crt") ? mode : "teal";
       document.documentElement.setAttribute("data-gem-monitor", valid);
       for (var i = 0; i < monBtns.length; i += 1) {
@@ -126,16 +137,22 @@
       if (monitorReadout) {
         monitorReadout.textContent = monitorLabels[valid] || monitorLabels.teal;
       }
+      if (announce) {
+        showToast("MONITOR: " + (monitorLabels[valid] || valid).toUpperCase());
+      }
       closeAllMenus();
     }
 
-    function setFontMode(fmode) {
+    function setFontMode(fmode, announce) {
       var valid = (fmode === "pixel" || fmode === "swiss" || fmode === "roman") ? fmode : "hybrid";
       document.documentElement.setAttribute("data-gem-font", valid);
       for (var i = 0; i < fontBtns.length; i += 1) {
         var active = fontBtns[i].getAttribute("data-set-font") === valid;
         fontBtns[i].classList.toggle("is-active", active);
         fontBtns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+      if (announce) {
+        showToast("FONT: " + valid.toUpperCase());
       }
       closeAllMenus();
     }
@@ -194,7 +211,7 @@
     for (var b = 0; b < monBtns.length; b += 1) {
       (function (btn) {
         btn.addEventListener("click", function () {
-          setMonitor(btn.getAttribute("data-set-monitor") || "teal");
+          setMonitor(btn.getAttribute("data-set-monitor") || "teal", true);
         });
       })(monBtns[b]);
     }
@@ -202,28 +219,124 @@
     for (var f = 0; f < fontBtns.length; f += 1) {
       (function (btn) {
         btn.addEventListener("click", function () {
-          setFontMode(btn.getAttribute("data-set-font") || "hybrid");
+          setFontMode(btn.getAttribute("data-set-font") || "hybrid", true);
         });
       })(fontBtns[f]);
+    }
+
+    // Optional URL query monitor/font selection (?mon=sm124&font=pixel) with zero browser storage
+    try {
+      var qs = new URLSearchParams(window.location.search || "");
+      var qMon = qs.get("mon");
+      var qFont = qs.get("font");
+      if (qMon === "sm124" || qMon === "crt" || qMon === "teal") setMonitor(qMon, false);
+      if (qFont === "pixel" || qFont === "swiss" || qFont === "roman" || qFont === "hybrid") setFontMode(qFont, false);
+    } catch (e) {}
+
+    // Mobile collapsible GEM Drive Dock toggle
+    var dockToggle = document.getElementById("gem-dock-mobile-toggle");
+    var dockNav = document.getElementById("gem-drive-dock-nav");
+    if (dockToggle && dockNav) {
+      dockToggle.addEventListener("click", function () {
+        var isOpen = dockNav.classList.toggle("is-mobile-open");
+        dockToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        var pill = dockToggle.querySelector(".gem-dock-toggle-pill");
+        if (pill) pill.textContent = isOpen ? "HIDE DRIVES \u25B2" : "SHOW DRIVES \u25BC";
+      });
+    }
+
+    // Real Interactive GEM Window Controls (Shade, Jump-to-Top, Copy Window Anchor)
+    var shadeBtns = document.querySelectorAll("[data-win-shade]");
+    function setWindowShaded(bandEl, btn, shaded) {
+      if (!bandEl) return;
+      bandEl.classList.toggle("is-shaded", shaded);
+      if (btn) {
+        btn.setAttribute("aria-expanded", shaded ? "false" : "true");
+        btn.textContent = shaded ? "\u25BC" : "\u25B2";
+      }
+    }
+    for (var s = 0; s < shadeBtns.length; s += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var bandEl = btn.closest(".band");
+          if (!bandEl) return;
+          var nextShaded = !bandEl.classList.contains("is-shaded");
+          setWindowShaded(bandEl, btn, nextShaded);
+          showToast(nextShaded ? "WINDOW SHADED" : "WINDOW EXPANDED");
+        });
+      })(shadeBtns[s]);
+    }
+
+    var shadeAllBtns = document.querySelectorAll("[data-win-shade-all]");
+    for (var sa = 0; sa < shadeAllBtns.length; sa += 1) {
+      shadeAllBtns[sa].addEventListener("click", function () {
+        var anyOpen = false;
+        for (var i = 0; i < shadeBtns.length; i += 1) {
+          var bEl = shadeBtns[i].closest(".band");
+          if (bEl && !bEl.classList.contains("is-shaded")) {
+            anyOpen = true;
+            break;
+          }
+        }
+        for (var j = 0; j < shadeBtns.length; j += 1) {
+          setWindowShaded(shadeBtns[j].closest(".band"), shadeBtns[j], anyOpen);
+        }
+        closeAllMenus();
+        showToast(anyOpen ? "ALL WINDOWS SHADED" : "ALL WINDOWS EXPANDED");
+      });
+    }
+
+    var topBtns = document.querySelectorAll("[data-win-top]");
+    for (var tb = 0; tb < topBtns.length; tb += 1) {
+      topBtns[tb].addEventListener("click", function () {
+        var mainEl = document.getElementById("main");
+        if (mainEl && mainEl.scrollIntoView) {
+          mainEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        showToast("DESKTOP TOP");
+      });
+    }
+
+    var copyLinkBtns = document.querySelectorAll("[data-win-copy-link]");
+    for (var cl = 0; cl < copyLinkBtns.length; cl += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var anchor = btn.getAttribute("data-win-copy-link") || "";
+          if (!anchor) return;
+          var href = (window.location && window.location.protocol && window.location.protocol.indexOf("http") === 0)
+            ? (window.location.origin + window.location.pathname + "#" + anchor)
+            : ("#" + anchor);
+          copyToClipboard(href, function (ok) {
+            showToast(ok ? ("COPIED #" + anchor.toUpperCase()) : "COPY FAILED");
+          });
+        });
+      })(copyLinkBtns[cl]);
     }
 
     var aboutBtns = document.querySelectorAll("[data-gem-about-trigger]");
     var aboutBox = document.getElementById("gem-about-alert");
     var aboutClose = document.getElementById("gem-about-close");
+    function toggleAbout(forceShow) {
+      if (!aboutBox) return;
+      var show = forceShow !== undefined ? forceShow : aboutBox.classList.contains("is-hidden");
+      closeAllMenus();
+      if (show) {
+        aboutBox.classList.remove("is-hidden");
+        aboutBox.removeAttribute("hidden");
+        if (aboutClose) aboutClose.focus();
+      } else {
+        aboutBox.classList.add("is-hidden");
+        aboutBox.setAttribute("hidden", "");
+      }
+    }
     if (aboutBox) {
       for (var a = 0; a < aboutBtns.length; a += 1) {
-        aboutBtns[a].addEventListener("click", function () {
-          closeAllMenus();
-          aboutBox.classList.remove("is-hidden");
-          aboutBox.removeAttribute("hidden");
-          if (aboutClose) aboutClose.focus();
-        });
+        aboutBtns[a].addEventListener("click", function () { toggleAbout(true); });
       }
       if (aboutClose) {
-        aboutClose.addEventListener("click", function () {
-          aboutBox.classList.add("is-hidden");
-          aboutBox.setAttribute("hidden", "");
-        });
+        aboutClose.addEventListener("click", function () { toggleAbout(false); });
       }
     }
 
@@ -233,12 +346,42 @@
       }
     });
 
+    function isEditableTarget(el) {
+      if (!el || !el.tagName) return false;
+      var t = el.tagName.toUpperCase();
+      return t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || el.isContentEditable;
+    }
+
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") {
         closeAllMenus();
         if (aboutBox && !aboutBox.classList.contains("is-hidden")) {
-          aboutBox.classList.add("is-hidden");
-          aboutBox.setAttribute("hidden", "");
+          toggleAbout(false);
+        }
+        return;
+      }
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || isEditableTarget(ev.target)) return;
+      if (ev.key === "1") {
+        setMonitor("teal", true);
+      } else if (ev.key === "2") {
+        setMonitor("sm124", true);
+      } else if (ev.key === "3") {
+        setMonitor("crt", true);
+      } else if (ev.key === "?") {
+        ev.preventDefault();
+        toggleAbout();
+      } else if (ev.key === "/") {
+        var searchEl =
+          document.getElementById("repos-search-input") ||
+          document.getElementById("ai-posts-search") ||
+          document.getElementById("monograph-search") ||
+          document.getElementById("sister-route-input") ||
+          document.getElementById("ai-plat-search");
+        if (searchEl) {
+          ev.preventDefault();
+          searchEl.focus();
+          if (searchEl.scrollIntoView) searchEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          showToast("SEARCH FOCUSED");
         }
       }
     });
@@ -665,11 +808,61 @@
     }
     updateBandpassLab();
 
-    /* 2d. Poetic Resonance & Goldilocks Surprisal (Eq 09) */
+    /* 2d. Poetic Resonance & Goldilocks Surprisal (Eq 09) + Live Curve SVG */
     var resS = document.getElementById("eq-res-s");
     var resHmeter = document.getElementById("eq-res-hmeter");
     var resDh = document.getElementById("eq-res-dh");
     var resOut = document.getElementById("eq-res-out");
+    var resSvg = document.getElementById("eq-res-svg");
+
+    function drawGoldilocksSvg(svgEl, sCur, sStar) {
+      if (!svgEl) return;
+      clearNode(svgEl);
+      var W = 420, H = 132, padL = 34, padR = 14, padT = 14, padB = 22;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#0C1118" }));
+
+      function sx(s) { return padL + ((s - 0.5) / 14.5) * plotW; }
+      function sy(g) { return padT + plotH * (1 - clamp(g, 0, 1)); }
+
+      // Shaded Chill Peak band [4.2, 9.2]
+      svgEl.appendChild(makeSvgEl("rect", {
+        x: sx(4.2).toFixed(1), y: padT,
+        width: (sx(9.2) - sx(4.2)).toFixed(1), height: plotH,
+        fill: "rgba(140, 211, 181, 0.16)"
+      }));
+
+      // Goldilocks curve polyline
+      var pts = [];
+      for (var i = 0; i <= 58; i += 1) {
+        var sv = 0.5 + (14.5 * i) / 58;
+        var gv = (sv / sStar) * Math.exp(1 - sv / sStar);
+        pts.push(sx(sv).toFixed(1) + "," + sy(gv).toFixed(1));
+      }
+      svgEl.appendChild(makeSvgEl("polyline", {
+        points: pts.join(" "), fill: "none", stroke: "#53C1DF", "stroke-width": 2.2
+      }));
+
+      // Peak S* = 6.8 vertical dashed line
+      svgEl.appendChild(makeSvgEl("line", {
+        x1: sx(sStar).toFixed(1), y1: padT, x2: sx(sStar).toFixed(1), y2: padT + plotH,
+        stroke: "#8CD3B5", "stroke-width": 1.3, "stroke-dasharray": "3,3"
+      }));
+
+      // Current marker dot
+      var gCur = (sCur / sStar) * Math.exp(1 - sCur / sStar);
+      var cx = sx(sCur), cy = sy(gCur);
+      svgEl.appendChild(makeSvgEl("circle", {
+        cx: cx.toFixed(1), cy: cy.toFixed(1), r: 5, fill: "#FCD34D", stroke: "#0C1118", "stroke-width": 1.5
+      }));
+
+      var pLbl = makeSvgEl("text", { x: sx(sStar).toFixed(1), y: H - 6, "text-anchor": "middle", fill: "#8CD3B5", "font-size": "9.5", "font-family": "monospace" });
+      pLbl.textContent = "S*=6.8";
+      svgEl.appendChild(pLbl);
+      var cLbl = makeSvgEl("text", { x: 6, y: 14, fill: "#FCD34D", "font-size": "9.5", "font-family": "monospace" });
+      cLbl.textContent = "S=" + sCur.toFixed(1) + " (" + (gCur * 100).toFixed(0) + "%)";
+      svgEl.appendChild(cLbl);
+    }
 
     function updateResonanceLab() {
       if (!resOut) return;
@@ -696,6 +889,8 @@
         ? "CLICHE_UNDER_SURPRISAL"
         : (sVal <= 9.2 && goldilocksNorm >= 0.82 ? "CHILL_PEAK_BAND" : "HIGH_SURPRISAL_DRIFT");
 
+      drawGoldilocksSvg(resSvg, sVal, sStar);
+
       renderMetricsOutput(
         resOut,
         [
@@ -717,9 +912,36 @@
     }
     updateResonanceLab();
 
-    /* 2e. Theorem 15 Cross-Family Brier Consensus (Eq 07) */
+    /* 2e. Theorem 15 Cross-Family Brier Consensus (Eq 07) + Stacked Decomposition SVG */
     var consMode = document.getElementById("eq-cons-mode");
     var consOut = document.getElementById("eq-cons-out");
+    var consSvg = document.getElementById("eq-cons-svg");
+
+    function drawConsensusSvg(svgEl, m2Mean, m2Bar, dk) {
+      if (!svgEl) return;
+      clearNode(svgEl);
+      var W = 420, H = 116, padL = 92, barMaxW = 304;
+      svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#0C1118" }));
+
+      var rows = [
+        { lbl: "M2_bar (Mean)", y: 20, w1: clamp(m2Mean, 0, 1) * barMaxW, c1: "#53C1DF", w2: 0, c2: "" },
+        { lbl: "M2(p) + D_K", y: 60, w1: clamp(m2Bar, 0, 1) * barMaxW, c1: "#8CD3B5", w2: clamp(dk, 0, 1) * barMaxW, c2: "#FCD34D" }
+      ];
+      for (var i = 0; i < rows.length; i += 1) {
+        var r = rows[i];
+        var t = makeSvgEl("text", { x: 8, y: r.y + 15, fill: "#CBD6E3", "font-size": "10", "font-family": "monospace" });
+        t.textContent = r.lbl;
+        svgEl.appendChild(t);
+        svgEl.appendChild(makeSvgEl("rect", { x: padL, y: r.y, width: barMaxW, height: 22, fill: "#182230", stroke: "#334155", "stroke-width": 1 }));
+        svgEl.appendChild(makeSvgEl("rect", { x: padL, y: r.y, width: Math.max(2, r.w1).toFixed(1), height: 22, fill: r.c1 }));
+        if (r.w2 > 0.5) {
+          svgEl.appendChild(makeSvgEl("rect", { x: (padL + r.w1).toFixed(1), y: r.y, width: Math.max(2, r.w2).toFixed(1), height: 22, fill: r.c2 }));
+        }
+      }
+      var leg = makeSvgEl("text", { x: 8, y: H - 10, fill: "#98A7B9", "font-size": "9.5", "font-family": "monospace" });
+      leg.textContent = "Green=Consensus M2(p_bar) " + m2Bar.toFixed(3) + " | Gold=Disagreement D_K " + dk.toFixed(3);
+      svgEl.appendChild(leg);
+    }
 
     function updateConsensusLab() {
       if (!consOut) return;
@@ -771,6 +993,8 @@
         ? "ECHO_CHAMBER_WARNING (D_K = 0)"
         : (m2Bar >= 0.22 ? "COORDINATE_CONSENSUS" : "DIVERSE_EXPLORATION");
 
+      drawConsensusSvg(consSvg, m2Mean, m2Bar, dk);
+
       renderMetricsOutput(
         consOut,
         [
@@ -786,6 +1010,22 @@
 
     if (consMode) consMode.addEventListener("change", updateConsensusLab);
     updateConsensusLab();
+
+    // 1-click Copy Equation Formula buttons across all 17 equation cards
+    var eqCopyBtns = root.querySelectorAll("[data-copy-eq]");
+    for (var ec = 0; ec < eqCopyBtns.length; ec += 1) {
+      (function (btn) {
+        var origLabel = (btn.textContent || "Copy Formula").trim();
+        btn.addEventListener("click", function () {
+          var formula = btn.getAttribute("data-copy-eq") || "";
+          if (!formula) return;
+          copyToClipboard(formula, function (ok) {
+            btn.textContent = ok ? "Copied" : "Copy Failed";
+            window.setTimeout(function () { btn.textContent = origLabel; }, 1600);
+          });
+        });
+      })(eqCopyBtns[ec]);
+    }
 
     /* 2f. 6D Behavioral Color Coupling M * x (Eq 15) */
     var colorSlidersRoot = document.getElementById("eq-color-sliders");
@@ -891,10 +1131,26 @@
     if (!root) return;
 
     var searchEl = document.getElementById("monograph-search");
+    var sortBtn = document.getElementById("monograph-sort-btn");
     var filterBtns = root.querySelectorAll("[data-paper-filter]");
     var countEl = document.getElementById("monograph-count");
     var grid = document.getElementById("monograph-grid");
     var cards = grid ? grid.querySelectorAll("[data-paper-id]") : root.querySelectorAll("[data-paper-id]");
+
+    if (sortBtn && grid) {
+      sortBtn.addEventListener("click", function () {
+        var cur = sortBtn.getAttribute("data-sort-dir") === "desc" ? "asc" : "desc";
+        sortBtn.setAttribute("data-sort-dir", cur);
+        sortBtn.textContent = cur === "desc" ? "Order: #39 -> #01" : "Order: #01 -> #39";
+        var list = Array.prototype.slice.call(grid.querySelectorAll("[data-paper-id]"));
+        list.sort(function (a, b) {
+          var ia = parseInt(a.getAttribute("data-paper-id") || "0", 10);
+          var ib = parseInt(b.getAttribute("data-paper-id") || "0", 10);
+          return cur === "desc" ? (ib - ia) : (ia - ib);
+        });
+        for (var s = 0; s < list.length; s += 1) grid.appendChild(list[s]);
+      });
+    }
 
     var activeGroup = "all";
     var monographsById = {};
@@ -1577,7 +1833,7 @@
           bullets: [
             "6 assigned CVEs (CVE-2026-76420 CVSS 9.0 Critical, CVE-2025-4364 CISA ICS CVSS 8.7, CVE-2026-76412 CVSS 8.5, CVE-2026-76413 CVSS 8.5, CVE-2026-76447, CVE-2026-20241) + 4 Cisco ISE hardening credits.",
             "Architected ABLATION v3.0 + GEM + Side-by-Side Security OS: 39+ ISAs & containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut + Qwen4 white-box gate (91.26% token reduction).",
-            "Architected Zoe & 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 17 unified equations, 39 open monographs (#01-#39), and Dorothy 240,376-triangle 3D Brain Observatory.",
+            "Architected Zoe & 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 5,774x-7,249x MRK folding, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 39 open monographs (#01-#39), and Dorothy 240,376-triangle 3D Brain Observatory.",
             "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 deep-dive Nuclide Wires and 515 redacted field reports.",
             "U.S. Army Staff Sergeant combat veteran (11B3O, 2015-2023, 2x Afghanistan deployments, ARCOM w/ Combat C Device), former Louisiana GETS/WPS Administrator, and 145+ DoD DC3 / CISA ICS / FEMA courses."
           ]
@@ -1597,7 +1853,7 @@
           focus: "Replaces tail-sensitive runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis bandpass slating, selective abstention gates, and zero-telemetry local inference.",
           bullets: [
             "Authored 39 open monographs (#01-#39) and 16 SymPy machine-checked theorems resolving the 4.26x runtime Shannon entropy tail inversion across 142,456+ observations.",
-            "Built zoe-metacog-gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing) and Qwen4-35B-A3B (:8088, top_logprobs=16) CFG min-cut gate (91.26% token reduction).",
+            "Built zoe-metacog-gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing), Qwen4-35B-A3B (:8088, top_logprobs=16) CFG min-cut gate (91.26% token reduction), and the 6-engine inverse spine (7/7 SHA-384 live proofs, 81.25% sparse-support compression at 0 error).",
             "Mapped 33 AI/LLM infrastructure categories across 111 platforms (515 field reports + 12 Wires covering MLflow RCE, RAG multitenancy, slopsquatting, sleeper weights, and GPU Operator isolation)."
           ]
         },
@@ -1705,14 +1961,49 @@
     if (!root || !catData || !catData.items) return;
 
     var searchEl = document.getElementById("repos-search-input");
+    var sortEl = document.getElementById("repos-sort-select");
+    var resetBtn = document.getElementById("repos-reset-btn");
     var countEl = document.getElementById("repos-count-label");
     var gridEl = document.getElementById("repos-cards-grid");
+    var barsRoot = document.getElementById("repos-arsenal-bars");
     var filterBtns = root.querySelectorAll("[data-repo-filter]");
     var activeFilter = "all";
+
+    // Render 1,008-Module Arsenal Breakdown using CSP-pure SVG bars (zero inline style attributes)
+    if (barsRoot && catData.arsenal_breakdown && catData.arsenal_breakdown.length) {
+      clearNode(barsRoot);
+      var head = makeEl("div", "arsenal-bars-head");
+      head.appendChild(makeEl("span", "", "NUCLIDE 1,008-CREATION ARSENAL BREAKDOWN"));
+      head.appendChild(makeEl("span", "tag-badge tag-badge-emerald", "129 REPOS & SUITES + 879 MODULES"));
+      barsRoot.appendChild(head);
+
+      var maxCnt = 1;
+      for (var m = 0; m < catData.arsenal_breakdown.length; m += 1) {
+        if (catData.arsenal_breakdown[m].count > maxCnt) maxCnt = catData.arsenal_breakdown[m].count;
+      }
+      var bGrid = makeEl("div", "arsenal-bars-grid");
+      for (var bi = 0; bi < catData.arsenal_breakdown.length; bi += 1) {
+        var seg = catData.arsenal_breakdown[bi];
+        var row = makeEl("div", "arsenal-row");
+        var topRow = makeEl("div", "arsenal-row-top");
+        topRow.appendChild(makeEl("span", "", seg.label));
+        topRow.appendChild(makeEl("strong", "", String(seg.count)));
+        row.appendChild(topRow);
+        var track = makeEl("div", "arsenal-track");
+        var fillW = Math.max(6, Math.round((seg.count / maxCnt) * 200));
+        var svgBar = makeSvgEl("svg", { viewBox: "0 0 200 10", width: "200", height: "10", preserveAspectRatio: "none", "aria-hidden": "true" });
+        svgBar.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: fillW, height: 10, "class": "arsenal-fill" }));
+        track.appendChild(svgBar);
+        row.appendChild(track);
+        bGrid.appendChild(row);
+      }
+      barsRoot.appendChild(bGrid);
+    }
 
     function renderRepos() {
       if (!gridEl) return;
       var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
+      var sortMode = sortEl ? (sortEl.value || "featured") : "featured";
       var matched = [];
       for (var i = 0; i < catData.items.length; i += 1) {
         var it = catData.items[i];
@@ -1733,6 +2024,12 @@
         matched.push(it);
       }
 
+      if (sortMode === "alpha") {
+        matched.sort(function (a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
+      } else if (sortMode === "stack") {
+        matched.sort(function (a, b) { return a.stack.toLowerCase().localeCompare(b.stack.toLowerCase()) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
+      }
+
       for (var b = 0; b < filterBtns.length; b += 1) {
         var on = filterBtns[b].getAttribute("data-repo-filter") === activeFilter;
         filterBtns[b].classList.toggle("is-active", on);
@@ -1744,6 +2041,13 @@
       }
 
       clearNode(gridEl);
+      if (!matched.length) {
+        var empty = makeEl("article", "atlas-card");
+        empty.appendChild(makeEl("h3", "", "No repositories matched your filter"));
+        empty.appendChild(makeEl("p", "", "Try clearing the search query or switching back to All Repos (129)."));
+        gridEl.appendChild(empty);
+        return;
+      }
       for (var j = 0; j < matched.length; j += 1) {
         var r = matched[j];
         var card = makeEl("article", r.origin === "github-active" ? "repo-card card-featured" : "repo-card");
@@ -1768,6 +2072,15 @@
     }
 
     if (searchEl) searchEl.addEventListener("input", renderRepos);
+    if (sortEl) sortEl.addEventListener("change", renderRepos);
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        activeFilter = "all";
+        if (searchEl) searchEl.value = "";
+        if (sortEl) sortEl.value = "featured";
+        renderRepos();
+      });
+    }
     for (var k = 0; k < filterBtns.length; k += 1) {
       (function (btn) {
         btn.addEventListener("click", function () {
@@ -1844,37 +2157,90 @@
     var infra = window.NUCLIDE_AI_INFRA;
     if (!infra) return;
 
-    // 11a. 33-Category & 111-Platform Filter
+    // 11a. 33-Category Interactive Cross-Filter & 111-Platform Filter
     var catGrid = document.getElementById("ai-atlas-cat-grid");
     var platBody = document.getElementById("ai-atlas-plat-body");
     var platSearch = document.getElementById("ai-plat-search");
     var platCount = document.getElementById("ai-plat-count");
+    var catBanner = document.getElementById("ai-active-cat-banner");
+    var catBannerLbl = document.getElementById("ai-active-cat-label");
+    var clearCatBtn = document.getElementById("ai-clear-cat-btn");
+    var selectedCatNum = "";
+    var renderPostsRef = null;
+
+    function applyCategorySelection(catNum, catName, scrollToArchive) {
+      selectedCatNum = (selectedCatNum === String(catNum)) ? "" : String(catNum || "");
+      if (catGrid) {
+        var catCards = catGrid.querySelectorAll("[data-cat-num]");
+        for (var i = 0; i < catCards.length; i += 1) {
+          var isSel = selectedCatNum && catCards[i].getAttribute("data-cat-num") === selectedCatNum;
+          catCards[i].classList.toggle("is-selected-cat", Boolean(isSel));
+          catCards[i].setAttribute("aria-pressed", isSel ? "true" : "false");
+        }
+      }
+      if (catBanner && catBannerLbl) {
+        if (selectedCatNum) {
+          catBannerLbl.textContent = "Active Category Filter: CAT-" + selectedCatNum + (catName ? (" (" + catName + ")") : "");
+          catBanner.classList.remove("is-hidden");
+          catBanner.removeAttribute("hidden");
+        } else {
+          catBanner.classList.add("is-hidden");
+          catBanner.setAttribute("hidden", "");
+        }
+      }
+      renderPlatforms();
+      if (renderPostsRef) renderPostsRef(true);
+      if (scrollToArchive && selectedCatNum) {
+        var target = document.getElementById("sec-ai-posts");
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    if (clearCatBtn) {
+      clearCatBtn.addEventListener("click", function () {
+        selectedCatNum = "";
+        applyCategorySelection("", "", false);
+      });
+    }
 
     if (catGrid && infra.categories) {
       clearNode(catGrid);
       for (var c = 0; c < infra.categories.length; c += 1) {
-        var cat = infra.categories[c];
-        var card = makeEl("article", "atlas-card");
-        var top = makeEl("div", "proof-kicker");
-        top.appendChild(makeEl("span", "atlas-code", "CAT-" + cat.n));
-        var rateTxt = (cat.unauthRate !== null && cat.unauthRate !== undefined)
-          ? (String(cat.unauthRate) + "% unauth")
-          : (cat.status || "surveyed");
-        var bCls = (typeof cat.unauthRate === "number" && cat.unauthRate >= 75)
-          ? "tag-badge tag-badge-crit"
-          : "tag-badge tag-badge-emerald";
-        top.appendChild(makeEl("span", bCls, rateTxt));
-        card.appendChild(top);
-        card.appendChild(makeEl("h3", "", cat.name));
-        card.appendChild(makeEl("p", "", cat.note || ("Platforms: " + (cat.platforms || []).join(", "))));
-        if (cat.platforms && cat.platforms.length) {
-          var tl = makeEl("div", "tag-list");
-          for (var p = 0; p < Math.min(6, cat.platforms.length); p += 1) {
-            tl.appendChild(makeEl("span", "tag-badge", cat.platforms[p]));
+        (function (cat) {
+          var card = makeEl("article", "atlas-card atlas-card-clickable");
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-pressed", "false");
+          card.setAttribute("data-cat-num", String(cat.n));
+          card.setAttribute("title", "Click to filter Platforms and Field Reports by CAT-" + cat.n);
+          var top = makeEl("div", "proof-kicker");
+          top.appendChild(makeEl("span", "atlas-code", "CAT-" + cat.n));
+          var rateTxt = (cat.unauthRate !== null && cat.unauthRate !== undefined)
+            ? (String(cat.unauthRate) + "% unauth")
+            : (cat.status || "surveyed");
+          var bCls = (typeof cat.unauthRate === "number" && cat.unauthRate >= 75)
+            ? "tag-badge tag-badge-crit"
+            : "tag-badge tag-badge-emerald";
+          top.appendChild(makeEl("span", bCls, rateTxt));
+          card.appendChild(top);
+          card.appendChild(makeEl("h3", "", cat.name));
+          card.appendChild(makeEl("p", "", cat.note || ("Platforms: " + (cat.platforms || []).join(", "))));
+          if (cat.platforms && cat.platforms.length) {
+            var tl = makeEl("div", "tag-list");
+            for (var p = 0; p < Math.min(6, cat.platforms.length); p += 1) {
+              tl.appendChild(makeEl("span", "tag-badge", cat.platforms[p]));
+            }
+            card.appendChild(tl);
           }
-          card.appendChild(tl);
-        }
-        catGrid.appendChild(card);
+          card.addEventListener("click", function () { applyCategorySelection(cat.n, cat.name, true); });
+          card.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              applyCategorySelection(cat.n, cat.name, true);
+            }
+          });
+          catGrid.appendChild(card);
+        })(infra.categories[c]);
       }
     }
 
@@ -1885,6 +2251,7 @@
       var shown = 0;
       for (var i = 0; i < infra.platforms.length; i += 1) {
         var pl = infra.platforms[i];
+        if (selectedCatNum && String(pl.cat || "") !== selectedCatNum) continue;
         if (q && (pl.name + " " + pl.cat + " " + pl.sig + " " + pl.status).toLowerCase().indexOf(q) === -1) {
           continue;
         }
@@ -1900,22 +2267,24 @@
         tr.appendChild(makeEl("td", "", pl.sig || pl.status || "surveyed"));
         platBody.appendChild(tr);
       }
-      if (platCount) platCount.textContent = "Showing " + shown + " of " + infra.platforms.length + " surveyed AI/LLM platforms";
+      if (platCount) platCount.textContent = "Showing " + shown + " of " + infra.platforms.length + " surveyed AI/LLM platforms" + (selectedCatNum ? (" (CAT-" + selectedCatNum + ")") : "");
     }
     if (platSearch) platSearch.addEventListener("input", renderPlatforms);
     renderPlatforms();
 
-    // 11b. 12 Full Nuclide Wires Deep-Dive Architecture Stories
+    // 11b. 12 Full Nuclide Wires Deep-Dive Architecture Stories (Keyboard + Copy Brief)
     var wiresTabs = document.getElementById("ai-wires-tabs");
     var wireReader = document.getElementById("ai-wire-reader");
     if (wiresTabs && wireReader && infra.wires && infra.wires.length) {
-      function selectWire(idx) {
+      function selectWire(idx, focusTab) {
         var w = infra.wires[idx] || infra.wires[0];
         var btns = wiresTabs.querySelectorAll("button");
         for (var b = 0; b < btns.length; b += 1) {
           var on = b === idx;
           btns[b].classList.toggle("is-active", on);
           btns[b].setAttribute("aria-selected", on ? "true" : "false");
+          btns[b].setAttribute("tabindex", on ? "0" : "-1");
+          if (on && focusTab) btns[b].focus();
         }
         clearNode(wireReader);
         var meta = makeEl("div", "proof-kicker");
@@ -1927,6 +2296,18 @@
         wireReader.appendChild(makeEl("p", "", w.excerpt));
         var fullBox = makeEl("div", "eq-output mt-10", w.body);
         wireReader.appendChild(fullBox);
+        var copyRow = makeEl("div", "cta-row mt-14");
+        var copyBtn = makeEl("button", "btn-inline-sm", "Copy Nuclide Wire Brief");
+        copyBtn.type = "button";
+        copyBtn.addEventListener("click", function () {
+          var brief = "NUCLIDE WIRE (" + w.date + ") - " + w.title + "\n" + w.dek + "\n\n" + w.body + "\n\nSource: https://www.nuclide-research.com/ai-infra";
+          copyToClipboard(brief, function (ok) {
+            copyBtn.textContent = ok ? "Copied Wire Brief" : "Copy Failed";
+            window.setTimeout(function () { copyBtn.textContent = "Copy Nuclide Wire Brief"; }, 1800);
+          });
+        });
+        copyRow.appendChild(copyBtn);
+        wireReader.appendChild(copyRow);
       }
 
       clearNode(wiresTabs);
@@ -1936,11 +2317,23 @@
           btn.type = "button";
           btn.setAttribute("role", "tab");
           btn.setAttribute("aria-selected", index === 0 ? "true" : "false");
-          btn.addEventListener("click", function () { selectWire(index); });
+          btn.setAttribute("tabindex", index === 0 ? "0" : "-1");
+          btn.addEventListener("click", function () { selectWire(index, false); });
+          btn.addEventListener("keydown", function (ev) {
+            var nxt = -1;
+            if (ev.key === "ArrowRight" || ev.key === "ArrowDown") nxt = (index + 1) % infra.wires.length;
+            else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") nxt = (index - 1 + infra.wires.length) % infra.wires.length;
+            else if (ev.key === "Home") nxt = 0;
+            else if (ev.key === "End") nxt = infra.wires.length - 1;
+            if (nxt !== -1) {
+              ev.preventDefault();
+              selectWire(nxt, true);
+            }
+          });
           wiresTabs.appendChild(btn);
         })(wIdx, infra.wires[wIdx]);
       }
-      selectWire(0);
+      selectWire(0, false);
     }
 
     // 11c. Searchable & Paginated 515 Field Reports Archive
@@ -1958,11 +2351,13 @@
       var curPage = 0;
       var PAGE_SIZE = 24;
 
-      function renderPosts() {
+      function renderPosts(resetPage) {
+        if (resetPage) curPage = 0;
         var q = postsSearch ? (postsSearch.value || "").trim().toLowerCase() : "";
         var filtered = [];
         for (var i = 0; i < infra.posts.length; i += 1) {
           var pt = infra.posts[i];
+          if (selectedCatNum && String(pt.c || "") !== selectedCatNum) continue;
           if (activeKind !== "all" && pt.k !== activeKind) continue;
           if (q && (pt.t + " " + pt.x + " " + pt.c + " " + pt.s + " " + pt.d).toLowerCase().indexOf(q) === -1) {
             continue;
@@ -2007,19 +2402,18 @@
           postsGrid.appendChild(card);
         }
       }
+      renderPostsRef = renderPosts;
 
       if (postsSearch) {
         postsSearch.addEventListener("input", function () {
-          curPage = 0;
-          renderPosts();
+          renderPosts(true);
         });
       }
       for (var kb = 0; kb < kindBtns.length; kb += 1) {
         (function (btn) {
           btn.addEventListener("click", function () {
             activeKind = btn.getAttribute("data-post-kind") || "all";
-            curPage = 0;
-            renderPosts();
+            renderPosts(true);
           });
         })(kindBtns[kb]);
       }
@@ -2027,17 +2421,17 @@
         prevBtn.addEventListener("click", function () {
           if (curPage > 0) {
             curPage -= 1;
-            renderPosts();
+            renderPosts(false);
           }
         });
       }
       if (nextBtn) {
         nextBtn.addEventListener("click", function () {
           curPage += 1;
-          renderPosts();
+          renderPosts(false);
         });
       }
-      renderPosts();
+      renderPosts(false);
     }
   }
 
