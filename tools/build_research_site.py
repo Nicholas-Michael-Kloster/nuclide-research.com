@@ -1940,15 +1940,15 @@ def body_ablation(ctx: Ctx) -> str:
         f'{btn(ctx, "evidence", "Read All 4 Case Studies (H:)", "btn-secondary")}'
         f'{btn(ctx, "capabilities", "39-ISA & Hardware Matrix (I:)", "btn-quiet")}</div>'
         + render_drive_jump_bar([
-            ("sec-ablation-highlights", "Session 98 Static Parity"),
+            ("sec-ablation-highlights", "Session 99 Static Parity"),
             ("sec-ablation-explorer", "6-Layer Cyber-Physical Stack"),
             ("sec-ablation-suite", "Public Security Repos"),
         ])
     )
 
     highlights = '<div class="grid-3">' + "".join([
-        card("39-ISA & Container Parity Tree",
-             "Covers ELF (Solaris SPARC32/64, HP-UX PA-RISC64 21,766-edge & Linux s390x 7,613-edge/632-LARL-xref, SCO i386, SGI IRIX MIPS & SunOS a.out), PE/PE32+ (WinNT Alpha 0x0184 & WinCE ARM32/ARM64 .pdata/BL/LDR-pool), OS/2 NE/LX + Intel OMF .LIB (48 modules/13 DLLs), DOS MZ & chained .SYS drivers, Mach-O, OpenVMS EIHD/IHD/PCSI/BACKUP & DEC VAX, Sequent DYNIX/ptx, IBM 4690/FlexOS, POWER UI3/CHRP, 23-module PReP SMS scan & IBM 357x .fmrz/TS2900 JACK SuperH .fmg/3995 storage FW, IBM Z S/390/OMF/DB2 DBRM/IBMSecEx (122/122 OS/390 NFS PTFs = 276K OMF mods / 220.7 MB + RMDS PLS-III), IBM i TIMI & PASE (314 XCOFF64), Tandem NonStop PAK + TNS/16 & Code 700, UEFI PI _FVH/BoMC (87/87 FVs / 15.57 GB), FAT12/16 & El Torito, pure-stdlib RPM/DEB/zstd/static HP-UX shar (86.2 MB SD-UX depot) & sparse-tar bomb guard (75 GiB SDMC), CAB NONE/MSZIP/LZX, LHA -lh0-/-lh5-/-lh6-/-lh7-, IBM ZZ0100/ISc(/OS2 PACK2/SFX carver, AIX BFF/<bigaf>/<aiaff>/XCOFF64 0x01EF (17,271 calls), and Apple XAR .pkg.",
+        card("39-ISA & Container Parity Tree (Session 99)",
+             "Pure-stdlib static analysis verified across 78 pinned Session 99 targets (2.70 GB, 0 stderr, dual-pass diff=0): Linux s390x XL C/C++ (64.72 MB compiler .text, 7.859x z13 SIMD MASS expansion), Encina 3-way PA-RISC SOM vs Solaris 4.2/4.3 SPARC Rosetta (otsadmin 6.15x shared-lib cut), DataExplorer 24-archive 7-ISA RISC Rosetta (47,546 funcs / 427,678 calls incl. Motorola m88k AViiON, Alpha ECOFF, PA-RISC SOM, XCOFF32, MIPS32, SPARC), IBM storage 31/31 census (357x/TS3400/LTO 0xA1700Dxx, TS2900 JACK sh2_be diff, 3583 PTIMGHDR vxWorks, 3995 optical + BFF drivers, non-mounting TS7510/icat4tape ISOs, TSM NETDATA 1,398 members) + ImagePlus 13/13 <aiaff> XCOFF32 (1,905 funcs), z/OS TASID NETDATA load modules + 168 ISPF panels, nested MSCF->ISc( SFX (NetworkStation/Cryptolope/DB2-OS2), and 4/4 CM/2 OMF .LIBs (286 imports / 16 DLLs).",
              featured=True, code="PARITY TREE"),
         card("Edmonds-Karp CFG Min-Cut Slicing",
              "Partitions stripped control-flow graphs into minimal semantic slices gated by Equation-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16), achieving 80.0% zero-paid-call resolution and cutting billed tokens by 91.26% (16,255 -> 1,217 across 30 benchmark tasks).",
