@@ -89,13 +89,23 @@ def build_woff2_from_8x16(glyph_rows: list[list[int]], family_name: str, out_pat
         cmap[code] = gname
         char_to_rows[gname] = glyph_rows[code]
 
-    # Useful GEM UI symbols from low control range (arrows, checkmark, diamond, close box)
+    # Useful GEM UI symbols from low control range (scroll arrows, close/size/full boxes, check, clock/bell/note, triangles)
     extra_low = {
-        0x01: 0x2191,  # up arrow in GEM font
-        0x02: 0x2193,  # down arrow in GEM font
-        0x03: 0x2192,  # right arrow
-        0x04: 0x2190,  # left arrow
-        0x08: 0x2713,  # checkmark
+        0x01: 0x2191,  # up scroll arrow in DRI GEM font
+        0x02: 0x2193,  # down scroll arrow in DRI GEM font
+        0x03: 0x2192,  # right scroll arrow
+        0x04: 0x2190,  # left scroll arrow
+        0x05: 0x25A0,  # GEM 1.0 close box solid square
+        0x06: 0x2922,  # GEM AES SIZER corner box + diagonal arrow
+        0x07: 0x25C6,  # GEM AES FULLER diamond & menu Alt shortcut diamond
+        0x08: 0x2713,  # GEM AES CHECKED menu checkmark
+        0x09: 0x23F0,  # GEM Clock desk accessory dial
+        0x0A: 0x237E,  # GEM Clock alarm bell
+        0x0B: 0x266A,  # GEM Clock musical chime note
+        0x0C: 0x25B2,  # GEM small solid up triangle
+        0x0D: 0x25BC,  # GEM small solid down triangle
+        0x0E: 0x25BA,  # GEM small solid right triangle
+        0x0F: 0x25C4,  # GEM small solid left triangle
     }
     for low_idx, uni_cp in extra_low.items():
         if uni_cp not in cmap:

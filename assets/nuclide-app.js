@@ -315,6 +315,94 @@
       })(copyLinkBtns[cl]);
     }
 
+    // Authentic GEM Active Window Focus Switching (Prochnow p. 13: textured titlebar = active window)
+    var gemWindows = Array.prototype.slice.call(
+      document.querySelectorAll("main > section.hero-observatory, main > section.page-top, main > section.band")
+    );
+    function activateGemWindow(winEl) {
+      if (!winEl) return;
+      for (var w = 0; w < gemWindows.length; w += 1) {
+        gemWindows[w].classList.toggle("is-active-win", gemWindows[w] === winEl);
+      }
+    }
+    for (var gw = 0; gw < gemWindows.length; gw += 1) {
+      (function (winEl) {
+        winEl.addEventListener("pointerdown", function () {
+          activateGemWindow(winEl);
+        });
+      })(gemWindows[gw]);
+    }
+
+    // Authentic GEM Full Box (diamond) & Size Box controls + Vertical/Horizontal Rail Prev/Next Window Nav
+    var fullerBtns = document.querySelectorAll("[data-win-fuller], [data-win-sizer]");
+    for (var fb = 0; fb < fullerBtns.length; fb += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var winEl = btn.closest("section.hero-observatory, section.page-top, section.band");
+          if (!winEl) return;
+          activateGemWindow(winEl);
+          var nowFocused = winEl.classList.toggle("is-focused-win");
+          for (var w = 0; w < gemWindows.length; w += 1) {
+            if (gemWindows[w] !== winEl) gemWindows[w].classList.remove("is-focused-win");
+          }
+          if (nowFocused && winEl.scrollIntoView) {
+            winEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          showToast(nowFocused ? "WINDOW FOCUSED" : "WINDOW RESTORED");
+        });
+      })(fullerBtns[fb]);
+    }
+
+    var railNavBtns = document.querySelectorAll("[data-win-nav]");
+    for (var rn = 0; rn < railNavBtns.length; rn += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var winEl = btn.closest("section.hero-observatory, section.page-top, section.band");
+          var curIdx = gemWindows.indexOf(winEl);
+          if (curIdx < 0 || !gemWindows.length) return;
+          var dir = btn.getAttribute("data-win-nav") === "prev" ? -1 : 1;
+          var targetIdx = (curIdx + dir + gemWindows.length) % gemWindows.length;
+          var targetWin = gemWindows[targetIdx];
+          if (targetWin) {
+            if (targetWin.classList.contains("is-shaded")) {
+              setWindowShaded(targetWin, targetWin.querySelector("[data-win-shade]"), false);
+            }
+            activateGemWindow(targetWin);
+            if (targetWin.scrollIntoView) {
+              targetWin.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            var titleEl = targetWin.querySelector(".gem-win-title-plaque");
+            showToast(titleEl ? ("ACTIVE: " + titleEl.textContent) : "WINDOW SWITCHED");
+          }
+        });
+      })(railNavBtns[rn]);
+    }
+
+    // Authentic GEM View Menu: Show as Icons vs Show as Text (Prochnow p. 18)
+    var dockWrap = document.querySelector(".gem-dock-wrap");
+    var dockViewBtns = document.querySelectorAll("[data-set-dock-view]");
+    function setDockView(mode, announce) {
+      var isText = mode === "text";
+      if (dockWrap) {
+        dockWrap.classList.toggle("gem-dock-text-mode", isText);
+      }
+      for (var i = 0; i < dockViewBtns.length; i += 1) {
+        var active = (dockViewBtns[i].getAttribute("data-set-dock-view") === (isText ? "text" : "icons"));
+        dockViewBtns[i].classList.toggle("is-active", active);
+        dockViewBtns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+      if (announce) showToast(isText ? "VIEW: SHOW AS TEXT" : "VIEW: SHOW AS ICONS");
+      closeAllMenus();
+    }
+    for (var dv = 0; dv < dockViewBtns.length; dv += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          setDockView(btn.getAttribute("data-set-dock-view") || "icons", true);
+        });
+      })(dockViewBtns[dv]);
+    }
+
+    // GEM Desktop Info & Disk Information OUTLINED Dialog Boxes
     var aboutBtns = document.querySelectorAll("[data-gem-about-trigger]");
     var aboutBox = document.getElementById("gem-about-alert");
     var aboutClose = document.getElementById("gem-about-close");
@@ -340,6 +428,214 @@
       }
     }
 
+    var diskInfoBtns = document.querySelectorAll("[data-gem-diskinfo-trigger]");
+    var diskInfoBox = document.getElementById("gem-diskinfo-dialog");
+    var diskInfoClose = document.getElementById("gem-diskinfo-close");
+    function toggleDiskInfo(forceShow) {
+      if (!diskInfoBox) return;
+      var show = forceShow !== undefined ? forceShow : diskInfoBox.classList.contains("is-hidden");
+      closeAllMenus();
+      if (show) {
+        diskInfoBox.classList.remove("is-hidden");
+        diskInfoBox.removeAttribute("hidden");
+        if (diskInfoClose) diskInfoClose.focus();
+        showToast("DISK INFORMATION");
+      } else {
+        diskInfoBox.classList.add("is-hidden");
+        diskInfoBox.setAttribute("hidden", "");
+      }
+    }
+    if (diskInfoBox) {
+      for (var di = 0; di < diskInfoBtns.length; di += 1) {
+        diskInfoBtns[di].addEventListener("click", function () { toggleDiskInfo(true); });
+      }
+      if (diskInfoClose) {
+        diskInfoClose.addEventListener("click", function () { toggleDiskInfo(false); });
+      }
+    }
+
+    // Authentic GEM Desk Accessories: CALC.ACC & CLOCK.ACC (Prochnow Fig. 1-14; GEM/3 pp. 7-11..7-13)
+    var calcWin = document.getElementById("gem-acc-calc");
+    var calcDisplay = document.getElementById("gem-calc-display");
+    var calcKeysHost = document.getElementById("gem-calc-keys");
+    var clockWin = document.getElementById("gem-acc-clock");
+    var clockTimeEl = document.getElementById("gem-clock-time");
+    var clockDateEl = document.getElementById("gem-clock-date");
+    var clockModeBtn = document.getElementById("gem-clock-mode");
+    var clockTzBtn = document.getElementById("gem-clock-tz");
+    var clockTimer = null;
+    var clock24 = false;
+    var clockUtc = false;
+
+    function updateAccPills() {
+      var pills = document.querySelectorAll(".gem-acc-pill[data-acc-toggle]");
+      for (var i = 0; i < pills.length; i += 1) {
+        var k = pills[i].getAttribute("data-acc-toggle");
+        var wEl = k === "calc" ? calcWin : clockWin;
+        pills[i].classList.toggle("is-active", Boolean(wEl && !wEl.classList.contains("is-hidden")));
+      }
+    }
+
+    function renderClock() {
+      if (!clockTimeEl || !clockDateEl) return;
+      var now = new Date();
+      var hh = clockUtc ? now.getUTCHours() : now.getHours();
+      var mm = clockUtc ? now.getUTCMinutes() : now.getMinutes();
+      var ss = clockUtc ? now.getUTCSeconds() : now.getSeconds();
+      var mo = (clockUtc ? now.getUTCMonth() : now.getMonth()) + 1;
+      var dd = clockUtc ? now.getUTCDate() : now.getDate();
+      var yr = clockUtc ? now.getUTCFullYear() : now.getFullYear();
+      var pad = function (n) { return n < 10 ? ("0" + n) : String(n); };
+      if (clock24) {
+        clockTimeEl.textContent = pad(hh) + " : " + pad(mm) + " : " + pad(ss) + (clockUtc ? " UTC" : "");
+      } else {
+        var ap = hh >= 12 ? "pm" : "am";
+        var h12 = hh % 12 || 12;
+        clockTimeEl.textContent = pad(h12) + " : " + pad(mm) + " " + ap + (clockUtc ? " UTC" : "");
+      }
+      clockDateEl.textContent = pad(mo) + " / " + pad(dd) + " / " + String(yr);
+    }
+
+    function toggleAccessory(kind, forceShow) {
+      var target = kind === "calc" ? calcWin : clockWin;
+      if (!target) return;
+      var show = forceShow !== undefined ? forceShow : target.classList.contains("is-hidden");
+      closeAllMenus();
+      if (show) {
+        target.classList.remove("is-hidden");
+        target.removeAttribute("hidden");
+        if (kind === "clock") {
+          renderClock();
+          if (!clockTimer) clockTimer = window.setInterval(renderClock, 1000);
+        }
+        showToast(kind === "calc" ? "CALC.ACC OPENED" : "CLOCK.ACC OPENED");
+      } else {
+        target.classList.add("is-hidden");
+        target.setAttribute("hidden", "");
+        if (kind === "clock" && clockTimer) {
+          window.clearInterval(clockTimer);
+          clockTimer = null;
+        }
+      }
+      updateAccPills();
+    }
+
+    if (clockModeBtn) {
+      clockModeBtn.addEventListener("click", function () {
+        clock24 = !clock24;
+        renderClock();
+        showToast(clock24 ? "CLOCK: 24-HOUR" : "CLOCK: 12-HOUR");
+      });
+    }
+    if (clockTzBtn) {
+      clockTzBtn.addEventListener("click", function () {
+        clockUtc = !clockUtc;
+        clockTzBtn.classList.toggle("is-utc", clockUtc);
+        renderClock();
+        showToast(clockUtc ? "CLOCK: UTC TIME" : "CLOCK: LOCAL TIME");
+      });
+    }
+
+    if (calcKeysHost && calcDisplay) {
+      var cState = { cur: "0", acc: null, op: null, fresh: true, mem: 0 };
+      var fmtCalc = function (v) {
+        if (!Number.isFinite(v)) return "ERR";
+        var s = String(Number(v.toPrecision(10)));
+        return s.length > 13 ? v.toExponential(6) : s;
+      };
+      var applyCalcOp = function (a, b, op) {
+        if (op === "+") return a + b;
+        if (op === "-") return a - b;
+        if (op === "*") return a * b;
+        if (op === "/") return b === 0 ? NaN : (a / b);
+        return b;
+      };
+      var pressCalc = function (k) {
+        if (/^[0-9]$/.test(k)) {
+          if (cState.fresh || cState.cur === "0" || cState.cur === "ERR") {
+            cState.cur = k;
+            cState.fresh = false;
+          } else if (cState.cur.length < 13) {
+            cState.cur += k;
+          }
+        } else if (k === ".") {
+          if (cState.fresh) { cState.cur = "0."; cState.fresh = false; }
+          else if (cState.cur.indexOf(".") < 0) cState.cur += ".";
+        } else if (k === "EC") {
+          cState.cur = "0"; cState.fresh = true;
+        } else if (k === "C") {
+          cState.cur = "0"; cState.acc = null; cState.op = null; cState.fresh = true;
+        } else if (k === "+/-") {
+          var nv = -(parseFloat(cState.cur) || 0);
+          cState.cur = fmtCalc(nv);
+        } else if (k === "%") {
+          var pv = parseFloat(cState.cur) || 0;
+          cState.cur = fmtCalc(cState.acc !== null ? (cState.acc * pv / 100) : (pv / 100));
+          cState.fresh = true;
+        } else if (k === "MC") {
+          cState.mem = 0; showToast("CALC MEM CLEARED");
+        } else if (k === "MR") {
+          cState.cur = fmtCalc(cState.mem); cState.fresh = true;
+        } else if (k === "M+") {
+          cState.mem += (parseFloat(cState.cur) || 0); cState.fresh = true;
+        } else if (k === "M-") {
+          cState.mem -= (parseFloat(cState.cur) || 0); cState.fresh = true;
+        } else if (k === "+" || k === "-" || k === "*" || k === "/") {
+          var val = parseFloat(cState.cur) || 0;
+          if (cState.acc !== null && cState.op && !cState.fresh) {
+            cState.acc = applyCalcOp(cState.acc, val, cState.op);
+            cState.cur = fmtCalc(cState.acc);
+          } else {
+            cState.acc = val;
+          }
+          cState.op = k;
+          cState.fresh = true;
+        } else if (k === "=") {
+          if (cState.acc !== null && cState.op) {
+            var rhs = parseFloat(cState.cur) || 0;
+            cState.cur = fmtCalc(applyCalcOp(cState.acc, rhs, cState.op));
+            cState.acc = null;
+            cState.op = null;
+            cState.fresh = true;
+          }
+        }
+        calcDisplay.textContent = cState.cur;
+      };
+      var gemKeySpecs = [
+        "EC", "C", "+/-", "*",
+        "MC", "7", "8", "9", "/",
+        "MR", "4", "5", "6", "+",
+        "M+", "1", "2", "3", "-",
+        "M-", "0", ".", "%", "="
+      ];
+      clearNode(calcKeysHost);
+      for (var gk = 0; gk < gemKeySpecs.length; gk += 1) {
+        (function (label) {
+          var b = makeEl("button", label === "+/-" ? "gem-calc-key gem-calc-key-wide" : "gem-calc-key", label);
+          b.type = "button";
+          b.addEventListener("click", function () { pressCalc(label); });
+          calcKeysHost.appendChild(b);
+        })(gemKeySpecs[gk]);
+      }
+    }
+
+    var accToggles = document.querySelectorAll("[data-acc-toggle]");
+    for (var at = 0; at < accToggles.length; at += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          toggleAccessory(btn.getAttribute("data-acc-toggle") || "calc");
+        });
+      })(accToggles[at]);
+    }
+    var accClosers = document.querySelectorAll("[data-acc-close]");
+    for (var ac = 0; ac < accClosers.length; ac += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          toggleAccessory(btn.getAttribute("data-acc-close") || "calc", false);
+        });
+      })(accClosers[ac]);
+    }
+
     document.addEventListener("click", function (ev) {
       if (!ev.target || !ev.target.closest || !ev.target.closest(".gem-menu-item")) {
         closeAllMenus();
@@ -355,9 +651,10 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") {
         closeAllMenus();
-        if (aboutBox && !aboutBox.classList.contains("is-hidden")) {
-          toggleAbout(false);
-        }
+        if (aboutBox && !aboutBox.classList.contains("is-hidden")) toggleAbout(false);
+        if (diskInfoBox && !diskInfoBox.classList.contains("is-hidden")) toggleDiskInfo(false);
+        if (calcWin && !calcWin.classList.contains("is-hidden")) toggleAccessory("calc", false);
+        if (clockWin && !clockWin.classList.contains("is-hidden")) toggleAccessory("clock", false);
         return;
       }
       if (ev.ctrlKey || ev.metaKey || ev.altKey || isEditableTarget(ev.target)) return;
@@ -370,6 +667,15 @@
       } else if (ev.key === "?") {
         ev.preventDefault();
         toggleAbout();
+      } else if (ev.key === "i" || ev.key === "I") {
+        ev.preventDefault();
+        toggleDiskInfo();
+      } else if (ev.key === "c" || ev.key === "C") {
+        ev.preventDefault();
+        toggleAccessory("calc");
+      } else if (ev.key === "t" || ev.key === "T") {
+        ev.preventDefault();
+        toggleAccessory("clock");
       } else if (ev.key === "/") {
         var searchEl =
           document.getElementById("repos-search-input") ||
@@ -386,7 +692,7 @@
       }
     });
 
-    // Embed-safe smooth #hash scrolling inside sandboxed Google Sites iframes (auto-unshades target GEM windows)
+    // Embed-safe smooth #hash scrolling inside sandboxed Google Sites iframes (auto-unshades & activates target GEM windows)
     var hashLinks = document.querySelectorAll('a[href^="#"]');
     for (var h = 0; h < hashLinks.length; h += 1) {
       (function (lnk) {
@@ -398,8 +704,11 @@
               ev.preventDefault();
               closeAllMenus();
               var parentBand = targetEl.classList.contains("band") ? targetEl : targetEl.closest(".band");
-              if (parentBand && parentBand.classList.contains("is-shaded")) {
-                setWindowShaded(parentBand, parentBand.querySelector("[data-win-shade]"), false);
+              if (parentBand) {
+                if (parentBand.classList.contains("is-shaded")) {
+                  setWindowShaded(parentBand, parentBand.querySelector("[data-win-shade]"), false);
+                }
+                activateGemWindow(parentBand);
               }
               targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
             }

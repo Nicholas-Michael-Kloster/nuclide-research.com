@@ -700,6 +700,13 @@ def gem_icon_svg(icon_key: str) -> str:
     )
 
 
+GEM_CLOSE_SVG = (
+    '<svg class="gem-close-ico" viewBox="0 0 10 10" width="10" height="10" '
+    'shape-rendering="crispEdges" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M1 1v8l4-4-4-4zm8 0v8L5 5l4-4z"/></svg>'
+)
+
+
 def gem_window_chrome(
     win_title: str,
     info_left: str,
@@ -710,12 +717,12 @@ def gem_window_chrome(
     if anchor_id:
         box_btn = (
             f'<button type="button" class="gem-win-box gem-win-action" data-win-copy-link="{esc(anchor_id)}" '
-            f'title="Copy link to #{esc(anchor_id)}" aria-label="Copy link to section {esc(anchor_id)}">&#9632;</button>'
+            f'title="GEM Close/Link Box: copy #{esc(anchor_id)}" aria-label="Copy link to section {esc(anchor_id)}">{GEM_CLOSE_SVG}</button>'
         )
     else:
         box_btn = (
-            '<button type="button" class="gem-win-box gem-win-action" data-win-top="1" '
-            'title="Scroll to GEM Desktop top" aria-label="Scroll to GEM Desktop top">&#9632;</button>'
+            f'<button type="button" class="gem-win-box gem-win-action" data-win-top="1" '
+            f'title="GEM Close/Top Box: return to Desktop top" aria-label="Return to GEM Desktop top">{GEM_CLOSE_SVG}</button>'
         )
     if shadeable:
         shade_btn = (
@@ -725,17 +732,36 @@ def gem_window_chrome(
         )
     else:
         shade_btn = '<span class="gem-win-ctrl-static" aria-hidden="true">&#9650;</span>'
-    top_btn = (
-        '<button type="button" class="gem-win-ctrl-btn" data-win-top="1" '
-        'title="Jump to top of GEM Desktop" aria-label="Jump to top of GEM Desktop">&#9703;</button>'
+    full_btn = (
+        '<button type="button" class="gem-win-ctrl-btn gem-win-fuller" data-win-fuller="1" '
+        'title="GEM Full Box (focus or restore window)" aria-label="Focus or restore GEM window">&#9670;</button>'
     )
     return (
         '<div class="gem-win-chrome">'
         + box_btn
         + f'<div class="gem-win-titlebar"><span class="gem-win-title-plaque">{esc(win_title)}</span></div>'
-        + f'<div class="gem-win-controls">{shade_btn}{top_btn}</div>'
+        + f'<div class="gem-win-controls">{shade_btn}{full_btn}</div>'
         + '</div>'
         + f'<div class="gem-win-infobar"><span>{esc(info_left)}</span><span>{esc(info_right)}</span></div>'
+    )
+
+
+def gem_window_rails(inner_body_html: str) -> str:
+    return (
+        '<div class="gem-win-frame">'
+        + f'<div class="gem-win-body">{inner_body_html}</div>'
+        + '<div class="gem-win-vrail">'
+        '<button type="button" class="gem-rail-btn" data-win-nav="prev" title="Previous GEM Window" aria-label="Previous GEM Window">&#8593;</button>'
+        '<div class="gem-rail-track gem-rail-vtrack" aria-hidden="true"><span class="gem-rail-thumb gem-rail-vthumb"></span></div>'
+        '<button type="button" class="gem-rail-btn" data-win-nav="next" title="Next GEM Window" aria-label="Next GEM Window">&#8595;</button>'
+        '</div>'
+        + '</div>'
+        + '<div class="gem-win-hrail">'
+        '<button type="button" class="gem-rail-btn" data-win-top="1" title="Top of GEM Desktop" aria-label="Top of GEM Desktop">&#8592;</button>'
+        '<div class="gem-rail-track gem-rail-htrack" aria-hidden="true"><span class="gem-rail-thumb gem-rail-hthumb"></span></div>'
+        '<button type="button" class="gem-rail-btn" data-win-nav="next" title="Next GEM Window" aria-label="Next GEM Window">&#8594;</button>'
+        '<button type="button" class="gem-rail-btn gem-sizer-btn" data-win-sizer="1" title="GEM Size Box (toggle window focus width)" aria-label="Toggle GEM window size">&#10530;</button>'
+        '</div>'
     )
 
 
@@ -746,9 +772,8 @@ def band(heading: str, desc: str, inner: str, hid: str, label: str = "", win_pat
     return (
         f'<section class="band" id="sec-{esc(hid)}" aria-labelledby="{esc(hid)}">'
         + gem_window_chrome(w_title, f"Object: #{hid} | Verified Read-Only", anchor_id=f"sec-{hid}", shadeable=True)
-        + '<div class="gem-win-body">'
-        + f'<div class="band-head">{lbl_html}<h2 id="{esc(hid)}">{heading}</h2>{d_html}</div>'
-        + f"{inner}</div></section>"
+        + gem_window_rails(f'<div class="band-head">{lbl_html}<h2 id="{esc(hid)}">{heading}</h2>{d_html}</div>{inner}')
+        + '</section>'
     )
 
 
@@ -775,25 +800,27 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
     )
     diamond_src = ctx.asset("assets/brand/gem-woven-diamond.svg")
 
+    cur_drive = next((d for d in GEM_DRIVES if d[0] == current_slug), GEM_DRIVES[0])
+
     about_modal = (
-        '<div id="gem-about-alert" class="band is-hidden" role="dialog" aria-modal="false" aria-label="About GEM Master Portfolio and Keyboard Shortcuts" hidden>'
-        + gem_window_chrome("DESK:\\ABOUT_GEM_PORTFOLIO.PRG", "Digital Research GEM (1985/1986) Inspired Master Desktop", shadeable=False)
+        '<div id="gem-about-alert" class="band gem-aes-dialog is-active-win is-hidden" role="dialog" aria-modal="false" aria-label="Desktop Info and GEM Keyboard Shortcuts" hidden>'
+        + gem_window_chrome("DESK:\\DESKTOP_INFO.PRG", "Digital Research GEM (1985-1988) AES/VDI Desktop Environment", shadeable=False)
         + '<div class="gem-win-body">'
         '<div class="hero-split">'
         '<div>'
         '<span class="eyebrow">DIGITAL RESEARCH GEM AES / VDI DESKTOP</span>'
-        '<h3>Nicholas Michael Kloster - Master Engineering &amp; Research Portfolio</h3>'
-        '<p>Built directly with real extracted 1985 Digital Research GEM 8x16 System, Swiss, Roman, and ViewMAX WOFF2 fonts '
-        'plus authentic DESKHI.ICN 1-bit pixel icons for New Google Sites embeds. Zero items for sale, zero external CDNs, '
-        'and 100% client-side execution.</p>'
+        '<h3>Nicholas Michael Kloster - GEM OS Master Portfolio</h3>'
+        '<p>Built directly from the Digital Research GEM AES/VDI handbooks with real extracted 1985 GEM 8x16 System, Swiss, '
+        'Roman, and ViewMAX WOFF2 fonts plus authentic DESKHI.ICN 1-bit icons for New Google Sites embeds. Zero items for sale, '
+        'zero external CDNs, and 100% client-side execution.</p>'
         '<div class="gem-kbd-grid" aria-label="GEM Desktop keyboard shortcuts">'
         '<span class="tag-badge"><strong>1 / 2 / 3</strong> Switch Monitor (Teal / SM124 / CRT)</span>'
         '<span class="tag-badge"><strong>/</strong> Focus Active Search Bar</span>'
-        '<span class="tag-badge"><strong>?</strong> Toggle Desk Info &amp; Shortcuts</span>'
-        '<span class="tag-badge"><strong>ESC</strong> Close Menus, Dialogs &amp; Lightbox</span>'
-        '<span class="tag-badge"><strong>&#9650;</strong> Shade Any GEM Window</span>'
+        '<span class="tag-badge"><strong>c / t / i</strong> Toggle Calc / Clock / Disk Info</span>'
+        '<span class="tag-badge"><strong>?</strong> Toggle Desktop Info</span>'
+        '<span class="tag-badge"><strong>ESC</strong> Close Menus, Accessories &amp; Lightbox</span>'
         '</div>'
-        '<div class="cta-row mt-14"><button type="button" id="gem-about-close" class="btn btn-primary">OK [RETURN TO DESKTOP]</button></div>'
+        '<div class="cta-row mt-14"><button type="button" id="gem-about-close" class="btn btn-primary gem-default-btn">OK</button></div>'
         '</div>'
         '<div class="caustic-observatory">'
         f'<img class="obs-svg-stage" src="{esc(diamond_src)}" width="128" height="128" alt="GEM Woven Diamond emblem">'
@@ -802,7 +829,55 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '</div></div></div>'
     )
 
-    cur_drive = next((d for d in GEM_DRIVES if d[0] == current_slug), GEM_DRIVES[0])
+    diskinfo_modal = (
+        '<div id="gem-diskinfo-dialog" class="gem-aes-dialog gem-diskinfo is-hidden" role="dialog" aria-modal="false" aria-label="GEM Disk Information" hidden>'
+        '<div class="gem-dialog-title">DISK INFORMATION</div>'
+        '<div class="gem-ted-grid">'
+        f'<span class="gem-ted-lbl">Drive identifier:</span><span class="gem-ted-val">{esc(cur_drive[1])}</span>'
+        f'<span class="gem-ted-lbl">Active object:</span><span class="gem-ted-val">{esc(cur_drive[2])}</span>'
+        '<span class="gem-ted-lbl">Disk label:</span><span class="gem-ted-val">NUCLIDE GEM V51</span>'
+        '<span class="gem-ted-lbl">Mounted drives:</span><span class="gem-ted-val">____11</span>'
+        '<span class="gem-ted-lbl">Repos &amp; suites:</span><span class="gem-ted-val">___129</span>'
+        '<span class="gem-ted-lbl">AI field reports:</span><span class="gem-ted-val">___515</span>'
+        '<span class="gem-ted-lbl">Papers / Equations:</span><span class="gem-ted-val">39 / 17</span>'
+        '<span class="gem-ted-lbl">Commercial items:</span><span class="gem-ted-val">_____0</span>'
+        '<span class="gem-ted-lbl">Telemetry bytes:</span><span class="gem-ted-val">_____0</span>'
+        '</div>'
+        '<div class="gem-dialog-actions">'
+        '<button type="button" id="gem-diskinfo-close" class="btn btn-primary gem-default-btn">OK</button>'
+        '</div>'
+        '</div>'
+    )
+
+    calc_acc = (
+        '<aside id="gem-acc-calc" class="gem-acc-win gem-acc-calc is-hidden" role="dialog" aria-label="GEM Desktop Calculator Accessory" hidden>'
+        '<div class="gem-acc-bar">'
+        f'<button type="button" class="gem-acc-close" data-acc-close="calc" title="Close Calculator" aria-label="Close Calculator">{GEM_CLOSE_SVG}</button>'
+        '<span class="gem-acc-title">Calculator</span>'
+        '</div>'
+        '<div class="gem-calc-body">'
+        '<div id="gem-calc-display" class="gem-calc-lcd" aria-live="polite">0</div>'
+        '<div id="gem-calc-keys" class="gem-calc-keys" role="group" aria-label="GEM Calculator Keypad"></div>'
+        '</div>'
+        '</aside>'
+    )
+
+    clock_acc = (
+        '<aside id="gem-acc-clock" class="gem-acc-win gem-acc-clock is-hidden" role="dialog" aria-label="GEM Desktop Clock Accessory" hidden>'
+        '<div class="gem-acc-bar">'
+        f'<button type="button" class="gem-acc-close" data-acc-close="clock" title="Close Clock" aria-label="Close Clock">{GEM_CLOSE_SVG}</button>'
+        '<span class="gem-acc-title">Clock</span>'
+        '</div>'
+        '<div class="gem-clock-body">'
+        '<div class="gem-clock-row">'
+        '<button type="button" id="gem-clock-mode" class="gem-clock-icon" title="Toggle 12h / 24h clock mode" aria-label="Toggle 12h or 24h mode">&#9200;</button>'
+        '<span id="gem-clock-time" class="gem-clock-time">-- : -- am</span>'
+        '<button type="button" id="gem-clock-tz" class="gem-clock-note" title="Toggle Local / UTC time" aria-label="Toggle Local or UTC time">&#9834;</button>'
+        '</div>'
+        '<div id="gem-clock-date" class="gem-clock-date">-- / -- / ----</div>'
+        '</div>'
+        '</aside>'
+    )
 
     return (
         '<div class="gem-aes-bar" role="region" aria-label="GEM AES Menu and Hardware Monitor Controls">'
@@ -811,7 +886,11 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<div class="gem-menu-item">'
         '<button type="button" class="gem-menu-btn" aria-expanded="false">Desk</button>'
         '<div class="gem-dropdown is-hidden" hidden>'
-        '<button type="button" data-gem-about-trigger="1"><span>About GEM &amp; Shortcuts...</span><span>[?]</span></button>'
+        '<button type="button" data-gem-about-trigger="1"><span>Desktop Info...</span><span>&#9670;?</span></button>'
+        '<button type="button" data-gem-diskinfo-trigger="1"><span>Disk Information...</span><span>&#9670;I</span></button>'
+        '<div class="gem-menu-sep"></div>'
+        '<button type="button" data-acc-toggle="calc"><span>Calculator</span><span>&#9670;C</span></button>'
+        '<button type="button" data-acc-toggle="clock"><span>Clock / Calendar</span><span>&#9670;T</span></button>'
         '<div class="gem-menu-sep"></div>'
         f'<a href="{ctx.page("portfolio")}"><span>Nicholas Kloster CV</span><span>A:</span></a>'
         f'<a href="{ctx.page("projects")}"><span>129 Repos (GitHub+Drive)</span><span>B:</span></a>'
@@ -820,12 +899,20 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<div class="gem-menu-item">'
         '<button type="button" class="gem-menu-btn" aria-expanded="false">File</button>'
         '<div class="gem-dropdown is-hidden" hidden>'
+        '<button type="button" data-gem-diskinfo-trigger="1"><span>Show Info...</span><span>&#9670;I</span></button>'
         f'<a href="{ctx.page("portfolio")}#sec-pf-dossier"><span>Generate Hiring Dossier</span><span>CV</span></a>'
         f'<a href="{ctx.page("research")}"><span>Browse 39 Monographs</span><span>PDF</span></a>'
         f'<a href="{ctx.page("evidence")}#sec-ev-verify"><span>Verify SHA-384 Merkle</span><span>OK</span></a>'
-        '<button type="button" data-win-shade-all="toggle"><span>Shade / Expand All Windows</span><span>&#9650;</span></button>'
         '<div class="gem-menu-sep"></div>'
         f'<a href="mailto:{CONTACT}"><span>Email Nicholas Kloster</span><span>Mail</span></a>'
+        '</div></div>'
+        '<div class="gem-menu-item">'
+        '<button type="button" class="gem-menu-btn" aria-expanded="false">View</button>'
+        '<div class="gem-dropdown is-hidden" hidden>'
+        '<button type="button" data-set-dock-view="icons" class="is-active" aria-pressed="true"><span class="gem-menu-lbl"><span class="gem-chk" aria-hidden="true">&#10003;</span>Show as Icons</span><span>ICN</span></button>'
+        '<button type="button" data-set-dock-view="text" aria-pressed="false"><span class="gem-menu-lbl"><span class="gem-chk" aria-hidden="true">&#10003;</span>Show as Text</span><span>TXT</span></button>'
+        '<div class="gem-menu-sep"></div>'
+        '<button type="button" data-win-shade-all="toggle"><span>Shade / Expand Windows</span><span>&#9650;</span></button>'
         '</div></div>'
         '<div class="gem-menu-item">'
         '<button type="button" class="gem-menu-btn" aria-expanded="false">Drives</button>'
@@ -833,17 +920,17 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<div class="gem-menu-item">'
         '<button type="button" class="gem-menu-btn" aria-expanded="false">Monitor</button>'
         '<div class="gem-dropdown is-hidden" hidden>'
-        '<button type="button" data-set-monitor="teal" class="is-active" aria-pressed="true"><span>PC GEM/3 EGA Teal</span><span>[1]</span></button>'
-        '<button type="button" data-set-monitor="sm124" aria-pressed="false"><span>Atari ST SM124 Mono</span><span>[2]</span></button>'
-        '<button type="button" data-set-monitor="crt" aria-pressed="false"><span>Phosphor CRT Dark</span><span>[3]</span></button>'
+        '<button type="button" data-set-monitor="teal" class="is-active" aria-pressed="true"><span class="gem-menu-lbl"><span class="gem-chk" aria-hidden="true">&#10003;</span>PC GEM/3 EGA Teal</span><span>&#9670;1</span></button>'
+        '<button type="button" data-set-monitor="sm124" aria-pressed="false"><span class="gem-menu-lbl"><span class="gem-chk" aria-hidden="true">&#10003;</span>Atari ST SM124 Mono</span><span>&#9670;2</span></button>'
+        '<button type="button" data-set-monitor="crt" aria-pressed="false"><span class="gem-menu-lbl"><span class="gem-chk" aria-hidden="true">&#10003;</span>Phosphor CRT Dark</span><span>&#9670;3</span></button>'
         '</div></div>'
         '<div class="gem-menu-item">'
         '<button type="button" class="gem-menu-btn" aria-expanded="false">Font</button>'
         '<div class="gem-dropdown is-hidden" hidden>'
-        '<button type="button" data-set-font="hybrid" class="is-active" aria-pressed="true"><span>GEM 8x16 + Clean Prose</span><span>Def</span></button>'
-        '<button type="button" data-set-font="pixel" aria-pressed="false"><span>Full Pixel DRI GEM 8x16</span><span>8x16</span></button>'
-        '<button type="button" data-set-font="swiss" aria-pressed="false"><span>DRI GEM Swiss (1986)</span><span>Sans</span></button>'
-        '<button type="button" data-set-font="roman" aria-pressed="false"><span>DRI GEM Dutch Roman</span><span>Serif</span></button>'
+        '<button type="button" data-set-font="hybrid" class="is-active" aria-pressed="true"><span class="gem-menu-lbl"><span class="gem-chk" aria-hidden="true">&#10003;</span>GEM 8x16 + Clean Prose</span><span>Def</span></button>'
+        '<button type="button" data-set-font="pixel" aria-pressed="false"><span class="gem-menu-lbl"><span class="gem-chk" aria-hidden="true">&#10003;</span>Full Pixel DRI GEM 8x16</span><span>8x16</span></button>'
+        '<button type="button" data-set-font="swiss" aria-pressed="false"><span class="gem-menu-lbl"><span class="gem-chk" aria-hidden="true">&#10003;</span>DRI GEM Swiss (1986)</span><span>Sans</span></button>'
+        '<button type="button" data-set-font="roman" aria-pressed="false"><span class="gem-menu-lbl"><span class="gem-chk" aria-hidden="true">&#10003;</span>DRI GEM Dutch Roman</span><span>Serif</span></button>'
         '</div></div>'
         '<div class="gem-menu-item">'
         '<button type="button" class="gem-menu-btn" aria-expanded="false">Social</button>'
@@ -861,7 +948,12 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '</div>'
         '</div>'
         '<div class="gem-aes-status">'
-        f'<span>ACTIVE DRIVE: <strong>{esc(cur_drive[1])}{esc(cur_drive[2])}</strong> &middot; <span id="gem-active-monitor-readout">GEM/3 EGA TEAL (640x350)</span> <span id="gem-status-toast" class="gem-status-toast" aria-live="polite"></span></span>'
+        f'<span>ACTIVE: <strong>{esc(cur_drive[1])}{esc(cur_drive[2])}</strong> &middot; <span id="gem-active-monitor-readout">GEM/3 EGA TEAL (640x350)</span> <span id="gem-status-toast" class="gem-status-toast" aria-live="polite"></span></span>'
+        '<div class="gem-acc-launch" role="group" aria-label="GEM Desk Accessories">'
+        '<button type="button" class="gem-acc-pill" data-acc-toggle="calc">CALC.ACC</button>'
+        '<button type="button" class="gem-acc-pill" data-acc-toggle="clock">CLOCK.ACC</button>'
+        '<button type="button" class="gem-acc-pill" data-gem-diskinfo-trigger="1">DISK INFO</button>'
+        '</div>'
         '<div class="gem-social-mini">'
         '<a href="https://github.com/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub</a>'
         '<a href="https://x.com/nicholasplus" target="_blank" rel="noopener noreferrer">X @nicholasplus</a>'
@@ -872,6 +964,9 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '</div>'
         '</div>'
         + about_modal
+        + diskinfo_modal
+        + calc_acc
+        + clock_acc
     )
 
 
@@ -1350,9 +1445,9 @@ def render_security_os_simulator() -> str:
 
 def page_hero_window(win_title: str, info_left: str, inner_html: str, cls: str = "page-top") -> str:
     return (
-        f'<section class="{cls}">'
+        f'<section class="{cls} is-active-win">'
         + gem_window_chrome(win_title, info_left, shadeable=False)
-        + f'<div class="gem-win-body">{inner_html}</div>'
+        + gem_window_rails(inner_html)
         + '</section>'
     )
 
