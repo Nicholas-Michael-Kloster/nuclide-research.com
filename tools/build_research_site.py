@@ -798,7 +798,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer"><span>{esc(plat)}</span><span>{esc(handle)}</span></a>'
         for plat, handle, url, _d in SOCIAL_PROFILES
     )
-    mark_src = ctx.asset("assets/brand/nuclide-mark-16curve-caustic.svg")
+    diamond_src = ctx.asset("assets/brand/gem-woven-diamond.svg")
 
     cur_drive = next((d for d in GEM_DRIVES if d[0] == current_slug), GEM_DRIVES[0])
 
@@ -823,8 +823,8 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<div class="cta-row mt-14"><button type="button" id="gem-about-close" class="btn btn-primary gem-default-btn">OK</button></div>'
         '</div>'
         '<div class="caustic-observatory">'
-        f'<img class="obs-svg-stage" src="{esc(mark_src)}" width="128" height="128" alt="Nuclide 16-curve astroidal caustic observatory mark">'
-        '<span class="gem-stamp-caption">16-CURVE CAUSTIC &middot; GEM v51</span>'
+        f'<img class="obs-svg-stage" src="{esc(diamond_src)}" width="128" height="128" alt="GEM Woven Diamond emblem">'
+        '<span class="gem-stamp-caption">GEM VDI / AES v51</span>'
         '</div>'
         '</div></div></div>'
     )
@@ -1453,7 +1453,7 @@ def page_hero_window(win_title: str, info_left: str, inner_html: str, cls: str =
 
 
 def body_home(ctx: Ctx) -> str:
-    mark_src = ctx.asset("assets/brand/nuclide-mark-16curve-caustic.svg")
+    diamond_src = ctx.asset("assets/brand/gem-woven-diamond.svg")
     hero_inner = (
         '<div class="hero-split">'
         '<div class="hero-copy">'
@@ -1470,8 +1470,8 @@ def body_home(ctx: Ctx) -> str:
         + render_social_chips()
         + '</div>'
         '<div class="caustic-observatory">'
-        f'<img class="obs-svg-stage" src="{esc(mark_src)}" width="176" height="176" alt="Nuclide 16-curve astroidal caustic observatory mark">'
-        '<span class="gem-stamp-caption">16-CURVE CAUSTIC &middot; DRI GEM v51</span>'
+        f'<img class="obs-svg-stage" src="{esc(diamond_src)}" width="176" height="176" alt="Digital Research GEM Woven Diamond emblem">'
+        '<span class="gem-stamp-caption">REAL DRI GEM 8x16 WOFF2 + DESKHI.ICN</span>'
         '</div>'
         '</div>'
         '<div class="metric-strip" aria-label="Master portfolio verified counters">'
@@ -2763,11 +2763,11 @@ def header(ctx: Ctx, active_nav: str) -> str:
     for nav_slug, label in NAV_ITEMS:
         cur = ' aria-current="page"' if nav_slug == active_nav else ""
         links.append(f'      <a href="{ctx.page(nav_slug)}"{cur}>{esc(label)}</a>')
-    mark_src = ctx.asset("assets/brand/nuclide-tile-dark-caustic.svg")
+    mark_src = ctx.asset("assets/brand/gem-woven-diamond.svg")
     return (
         '<header class="site-header">\n  <div class="header-inner">\n'
         f'    <a class="brand-mark" href="{ctx.page("home")}">'
-        f'<img class="brand-emblem" src="{esc(mark_src)}" width="24" height="24" alt="" aria-hidden="true">'
+        f'<img class="brand-emblem" src="{esc(mark_src)}" width="22" height="22" alt="" aria-hidden="true">'
         '<span>GEM // Nicholas Michael Kloster</span></a>\n'
         '    <nav class="site-nav" aria-label="Primary">\n' + "\n".join(links) + '\n    </nav>\n  </div>\n'
         '</header>'
@@ -2784,10 +2784,10 @@ def footer(ctx: Ctx) -> str:
         f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(plat)} ({esc(handle)})</a>'
         for plat, handle, url, _d in SOCIAL_PROFILES
     )
-    mark_src = ctx.asset("assets/brand/nuclide-tile-dark-caustic.svg")
+    mark_src = ctx.asset("assets/brand/gem-woven-diamond.svg")
     return (
         '<footer class="site-footer">\n  <div class="page-shell">\n    <div class="footer-inner">\n'
-        f'      <div class="footer-brand"><img class="footer-emblem" src="{esc(mark_src)}" width="24" height="24" alt="" aria-hidden="true">'
+        f'      <div class="footer-brand"><img class="footer-emblem" src="{esc(mark_src)}" width="22" height="22" alt="" aria-hidden="true">'
         f'<span>Nicholas Michael Kloster &middot; Nuclide Research &middot;</span> <a class="footer-mail" href="mailto:{CONTACT}">{CONTACT}</a></div>\n'
         f'      <div class="footer-links">{links}{extra_links}</div>\n    </div>\n'
         f'    <div class="footer-links mt-10" aria-label="Footer social media links">{social_links}</div>\n'

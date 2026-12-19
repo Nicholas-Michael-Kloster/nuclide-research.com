@@ -163,11 +163,13 @@ def compress_woven_diamond_svg() -> None:
     m = re.search(r'<path fill="#ffffff" d="([^"]+)"/>', raw)
     if not m:
         return
-    # Parse M{x} {y}h{w}v1h-{w}z segments into row->runs dict
-    seg_re = re.compile(r"M(\d+) (\d+)h(\d+)v1h-\d+z")
+    # Parse M{x} {y}h{w}v{h}h-{w}z segments (idempotent for both v1 and already-merged v>1 rects!)
+    seg_re = re.compile(r"M(\d+) (\d+)h(\d+)v(\d+)h-\d+z")
     rows: dict[int, list[tuple[int, int]]] = {}
-    for xm, ym, wm in seg_re.findall(m.group(1)):
-        rows.setdefault(int(ym), []).append((int(xm), int(wm)))
+    for xm, ym, wm, hm in seg_re.findall(m.group(1)):
+        x0, y0, w0, h0 = int(xm), int(ym), int(wm), int(hm)
+        for yy in range(y0, y0 + h0):
+            rows.setdefault(yy, []).append((x0, w0))
     # Merge vertical rectangles with identical (x, w) across consecutive y!
     active: dict[tuple[int, int], tuple[int, int]] = {}  # (x, w) -> (y_start, height)
     rects: list[tuple[int, int, int, int]] = []
@@ -186,7 +188,7 @@ def compress_woven_diamond_svg() -> None:
     rects.sort(key=lambda t: (t[1], t[0]))
     new_d = "".join(f"M{x} {y}h{w}v{h}h-{w}z" for x, y, w, h in rects)
     compact = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 256 256" shape-rendering="crispEdges">'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">'
         '<title>GEM Woven Diamond</title>'
         '<rect width="256" height="256" fill="#000080"/>'
         f'<path fill="#ffffff" d="{new_d}"/>'
