@@ -357,9 +357,9 @@ pre,
 }
 
 .brand-emblem {
-  width: 22px;
-  height: 22px;
-  image-rendering: pixelated;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--gem-frame);
 }
 
 .site-nav {
@@ -1510,17 +1510,22 @@ html[data-gem-monitor="sm124"] .display-serif {
 .obs-svg-stage {
   width: 176px;
   height: 176px;
-  image-rendering: pixelated;
+  padding: 14px;
+  background: #0E1012;
+  border: 2px solid var(--gem-frame);
+  display: block;
 }
 
 html[data-gem-monitor="sm124"] .obs-svg-stage,
 html[data-gem-monitor="sm124"] .brand-emblem,
 html[data-gem-monitor="sm124"] .footer-emblem {
-  filter: grayscale(1) contrast(3.2) brightness(0.84);
+  background: #000000;
+  filter: grayscale(1) contrast(2.2) brightness(1.15);
 }
 
 html[data-gem-monitor="crt"] .obs-svg-stage {
-  filter: invert(1) hue-rotate(155deg) brightness(0.92) contrast(1.1);
+  background: #090C11;
+  filter: none;
   border: 1px solid var(--gem-frame);
 }
 
@@ -2612,8 +2617,9 @@ html[data-gem-monitor="crt"] summary {
 }
 
 .footer-emblem {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--gem-frame);
 }
 
 .footer-mail {
