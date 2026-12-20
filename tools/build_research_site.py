@@ -48,7 +48,7 @@ REPO_CSP = (
 NAV_ITEMS = [
     ("home", "Desktop"),
     ("portfolio", "Portfolio"),
-    ("projects", "Repos & Drive"),
+    ("projects", "Software"),
     ("ai-infra", "AI/LLM Infra"),
     ("ablation", "Ablation"),
     ("zoe", "Zoe"),
@@ -61,16 +61,18 @@ NAV_ITEMS = [
 GEM_DRIVES = [
     ("home", "GEM:\\", "DESKTOP.SYS", "hdd", "Master Desktop"),
     ("portfolio", "A:\\", "PORTFOLIO.APP", "floppy35", "CV & 6 CVEs"),
-    ("projects", "B:\\", "ALL_REPOS.DIR", "folder_docs", "129 Repos & OS"),
+    ("projects", "B:\\", "SOFTWARE.DIR", "folder_docs", "144 Programs"),
     ("ai-infra", "C:\\", "AI_INFRA.APP", "terminal", "515 Findings"),
-    ("ablation", "D:\\", "ABLATION.PRG", "cfg", "39-ISA & 6-Layer"),
+    ("ablation", "D:\\", "ABLATION.PRG", "cfg", "39-ISA & Updates"),
     ("zoe", "E:\\", "ZOE_9SIS.APP", "draw", "9 Sisters & Brain"),
     ("research", "F:\\", "39_PAPERS.DIR", "library", "39 Monographs"),
     ("equations", "G:\\", "17_EQUAT.PRG", "idea", "Live Math Lab"),
-    ("evidence", "H:\\", "EVIDENCE.DOC", "sheet", "4 Case Studies"),
+    ("evidence", "H:\\", "EVIDENCE.DOC", "sheet", "Proofs & Decks"),
     ("capabilities", "I:\\", "39_ISA_HW.SYS", "matrix", "ISA & Open CAD"),
     ("about", "J:\\", "SOCIALS.ACC", "comms", "Social & GEM"),
 ]
+
+DRIVE_PUBLIC_FOLDER_URL = "https://drive.google.com/drive/folders/1picqXkwdvml-lIQcMLUF9YvK36YWiglH"
 
 PAGES = [
     (
@@ -78,7 +80,7 @@ PAGES = [
         "index.html",
         "home",
         "Nicholas Michael Kloster | GEM OS Master Portfolio | Nuclide Research",
-        "Digital Research GEM OS Master Portfolio of Nicholas Michael Kloster: 6 CVEs, CISA ICS advisory, 129 GitHub and Google Drive repositories, 515 AI/LLM infrastructure findings, ABLATION, Zoe, 39 monographs, and 17 equations.",
+        "Digital Research GEM OS Master Portfolio of Nicholas Michael Kloster: 6 CVEs, CISA ICS advisory, 144 downloadable Programs & Software (including BARE, aimap, ABLATION, Zoe), dated Ablation Updates, 515 AI/LLM findings, 39 monographs, and 17 equations.",
     ),
     (
         "portfolio",
@@ -91,8 +93,8 @@ PAGES = [
         "projects",
         "projects/index.html",
         "projects",
-        "All 129 GitHub & Google Drive Repositories, Security OS & Gallery | Nuclide Research",
-        "Searchable catalog of all 34 public GitHub repositories and 95 Google Drive research repositories, Unified Side-by-Side Security OS 91.26% token-cut simulator, 12-server stack, and 26 screenshots.",
+        "All 144 Programs & Software (Direct Google Drive Downloads) | Nuclide Research",
+        "Searchable Programs & Software directory with on-site inspection and direct Google Drive .zip downloads across all 144 Nuclide Research programs (including BARE, aimap, ABLATION, Zoe, KEVLAR, CEROTTO, Visor Suite), Security OS simulator, and 26 screenshots.",
     ),
     (
         "ai-infra",
@@ -379,39 +381,43 @@ SISTERS = [
      "470-940 nm spectral optics, OKLab calibration, 5-band voice EQ, cymatics, and local Whisper/Kokoro audio."),
 ]
 
-# All 16 Active Public GitHub Repositories (verified HTTP 200 public)
+# Flagship Nuclide Programs & Software (inspectable on-site & downloadable via Google Drive)
 ACTIVE_PUBLIC_REPOS = [
-    ("ablation", "https://github.com/Nicholas-Michael-Kloster/ablation", "Python / C / Z3 / GEM",
-     "ABLATION v3.0 + GEM static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), and 91.26% CFG min-cut slicing."),
-    ("Zoe", "https://github.com/Nicholas-Michael-Kloster/Zoe", "Python / C99 / Rust / WebGL2",
-     "Unified research workstation, Dorothy 3D Brain Observatory, 9-Sisters OS, bare-metal C99/Rust edge_core, and 17-equation metacognitive core."),
-    ("research-papers", "https://github.com/Nicholas-Michael-Kloster/research-papers", "LaTeX / PDF",
+    ("ablation", "ablation", "Python / C / Z3 / GEM",
+     "ABLATION v2.98.0 + GEM static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), 7/7 inverse spine, and 96.28% CFG min-cut slicing."),
+    ("Zoe", "zoe", "Python / C99 / Rust / WebGL2",
+     "Unified research workstation, Dorothy 3D Brain Observatory, 9-Sisters OS, bare-metal C99/Rust edge_core, 27-model multi-family local constellation, and 17-equation metacognitive core."),
+    ("BARE", "bare", "Rust / SSDF / Binary Engine",
+     "Memory-safe Rust binary analysis and structured binary format engine aligned with NIST SP 800-218 SSDF and dual MIT/Apache-2.0 licensing."),
+    ("aimap", "aimap", "Go / AI Infra Scanner",
+     "Fast Go vulnerability and exposure scanner for AI and machine-learning infrastructure (Ollama, vLLM, BentoML, vector DBs, MCP endpoints)."),
+    ("research-papers", "research-papers", "LaTeX / PDF",
      "Complete open archive of all 39 monographs (#01-#39), LaTeX sources, visual editions, and SHA-256 checksums."),
-    ("zoe-metacog-gate", "https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate", "Python / C99 / Rust",
+    ("zoe-metacog-gate", "zoe-metacog-gate", "Python / C99 / Rust",
      "Zero-cost-first 4-tier local metacognition cascade and white-box Schur-convex Top-K gate (18.96x Two-Gear speedup)."),
-    ("graphics-environment-manager", "https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager", "Python / Cairo / GTK / VDI",
+    ("graphics-environment-manager", "graphics-environment-manager", "Python / Cairo / GTK / VDI",
      "Modernized GEM Spatial IR and signed little-endian VDI metafile graphical execution SDK (gem_stress 65/65, gtk_stress 36/36)."),
-    ("cerotto", "https://github.com/Nicholas-Michael-Kloster/cerotto", "C11 / Python / SHA-384",
+    ("cerotto", "cerotto", "C11 / Python / SHA-384",
      "Read-only digital forensics (DFIR) artifact carver and append-only SHA-384 Merkle evidence ledger integrated with GEM."),
-    ("kevlar", "https://github.com/Nicholas-Michael-Kloster/kevlar", "Python / MCP Proxy",
+    ("kevlar", "kevlar", "Python / MCP Proxy",
      "Fail-closed zero-trust Model Context Protocol (MCP) firewall, Content Disarm & Reconstruction, and DLP guard."),
-    ("nuclide-cryptogate", "https://github.com/Nicholas-Michael-Kloster/nuclide-cryptogate", "Python / CBOM / SARIF",
+    ("nuclide-cryptogate", "nuclide-cryptogate", "Python / CBOM / SARIF",
      "Offline CNSA 2.0 post-quantum cryptography readiness auditor emitting CycloneDX 1.5 CBOM and SARIF 2.1.0 reports."),
-    ("nuclide-workbench", "https://github.com/Nicholas-Michael-Kloster/nuclide-workbench", "Python / Desktop / CLI",
+    ("nuclide-workbench", "nuclide-workbench", "Python / Desktop / CLI",
      "Unified desktop and CI security workbench orchestrating binary triage, KEVLAR audits, CEROTTO ledgers, CryptoGate, and Lab Vault."),
-    ("zoe-frontier-os", "https://github.com/Nicholas-Michael-Kloster/zoe-frontier-os", "Linux / UEFI / KVM",
+    ("zoe-frontier-os", "zoe-frontier-os", "Linux / UEFI / KVM",
      "Side-by-side security workstation operating environment pairing deterministic host forensics with 4 MB UMA airlock."),
-    ("SafeConvert", "https://github.com/Nicholas-Michael-Kloster/SafeConvert", "PWA / Android / Swift 6",
+    ("SafeConvert", "safeconvert", "PWA / Android / Swift 6",
      "Humanitarian zero-network personal-safety utility disguised as a precision offline unit converter with <1 ms Escape zeroization."),
-    ("maison-zoe-hardware", "https://github.com/Nicholas-Michael-Kloster/maison-zoe-hardware", "OpenSCAD / STL / DXF",
+    ("maison-zoe-hardware", "maison-zoe-hardware", "OpenSCAD / STL / DXF",
      "Five open-hardware assistive CAD kits (exoskeletons, binocular optics, smart textiles, enclosures) passing 109/109 geometry checks."),
-    ("fieldglass", "https://github.com/Nicholas-Michael-Kloster/fieldglass", "Python / Optics / Braille",
+    ("fieldglass", "fieldglass", "Python / Optics / Braille",
      "GPS-scrubbed optical specimen and focus-stacking tomography instrument with vector SVG plates and 2x4 tactile Braille."),
-    ("zoe-aza", "https://github.com/Nicholas-Michael-Kloster/zoe-aza", "Python / Audio DSP / GEM",
+    ("zoe-aza", "zoe-aza", "Python / Audio DSP / GEM",
      "Synchronized local acoustic telemetry, vector layout, and operational metacognition studio."),
-    ("nuclide-research.com", "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com", "HTML / CSS / JS / GEM Fonts",
+    ("nuclide-research.com", "nuclide-research.com", "HTML / CSS / JS / GEM Fonts",
      "Zero-CDN Digital Research GEM OS Master Portfolio with real DRI GEM WOFF2 fonts, DESKHI.ICN icons, and SHA-384 Merkle seal."),
-    ("Nicholas-Michael-Kloster", "https://github.com/Nicholas-Michael-Kloster/Nicholas-Michael-Kloster", "SVG / Profile Hub",
+    ("Nicholas-Michael-Kloster", "nicholas-michael-kloster", "SVG / Profile Hub",
      "Declarative zero-beacon GitHub Profile Hub and 16-curve Astroidal Caustic vector architecture cards."),
 ]
 
@@ -837,7 +843,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         f'<span class="gem-ted-lbl">Active object:</span><span class="gem-ted-val">{esc(cur_drive[2])}</span>'
         '<span class="gem-ted-lbl">Disk label:</span><span class="gem-ted-val">NUCLIDE GEM V51</span>'
         '<span class="gem-ted-lbl">Mounted drives:</span><span class="gem-ted-val">____11</span>'
-        '<span class="gem-ted-lbl">Repos &amp; suites:</span><span class="gem-ted-val">___129</span>'
+        '<span class="gem-ted-lbl">Programs &amp; suites:</span><span class="gem-ted-val">___144</span>'
         '<span class="gem-ted-lbl">AI field reports:</span><span class="gem-ted-val">___515</span>'
         '<span class="gem-ted-lbl">Papers / Equations:</span><span class="gem-ted-val">39 / 17</span>'
         '<span class="gem-ted-lbl">Commercial items:</span><span class="gem-ted-val">_____0</span>'
@@ -893,7 +899,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<button type="button" data-acc-toggle="clock"><span>Clock / Calendar</span><span>&#9670;T</span></button>'
         '<div class="gem-menu-sep"></div>'
         f'<a href="{ctx.page("portfolio")}"><span>Nicholas Kloster CV</span><span>A:</span></a>'
-        f'<a href="{ctx.page("projects")}"><span>129 Repos (GitHub+Drive)</span><span>B:</span></a>'
+        f'<a href="{ctx.page("projects")}"><span>144 Programs &amp; Software</span><span>B:</span></a>'
         f'<a href="{ctx.page("ai-infra")}"><span>515 AI/LLM Findings</span><span>C:</span></a>'
         '</div></div>'
         '<div class="gem-menu-item">'
@@ -1391,16 +1397,17 @@ def render_cyber_physical_explorer(ctx: Ctx) -> str:
     )
 
 
-def render_active_public_repos_grid(limit: int | None = None) -> str:
+def render_active_public_repos_grid(ctx: Ctx, limit: int | None = None) -> str:
     subset = ACTIVE_PUBLIC_REPOS if limit is None else ACTIVE_PUBLIC_REPOS[:limit]
     cards = []
-    for name, url, lang, scope in subset:
+    for name, slug, lang, scope in subset:
+        prog_href = f'{ctx.page("projects")}?program={esc(slug)}'
         cards.append(
             '<article class="repo-card card-featured">'
-            f'<div class="proof-kicker"><span>PUBLIC GITHUB REPO</span><span class="tag-badge tag-badge-emerald">{esc(lang)}</span></div>'
+            f'<div class="proof-kicker"><span>NUCLIDE SOFTWARE</span><span class="tag-badge tag-badge-emerald">{esc(lang)}</span></div>'
             f'<h3>{esc(name)}</h3>'
             f'<p>{esc(scope)}</p>'
-            f'<a class="editorial-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer">Open on GitHub {ARROW}</a>'
+            f'<a class="editorial-link" href="{prog_href}">Inspect &amp; Download Program {ARROW}</a>'
             '</article>'
         )
     return '<div class="repo-grid">' + "".join(cards) + '</div>'
@@ -1461,11 +1468,11 @@ def body_home(ctx: Ctx) -> str:
         '<h1><span class="display-serif">Nicholas Michael Kloster</span>: Security, AI Infrastructure &amp; Open Equations</h1>'
         '<p class="hero-sub">Welcome to the complete GEM OS Master Portfolio of Nicholas Michael Kloster - Founder of Nuclide Research, '
         'U.S. Army Combat Veteran (SSG, 11B3O), discoverer of 6 assigned CVEs (up to CVSS 9.0 Critical) and CISA ICS Advisory ICSA-25-140-11, '
-        'and creator of ABL&#8704;TION + GEM, Zoe &amp; the 9 Sisters, 129 GitHub &amp; Google Drive repositories, 515 AI/LLM infrastructure findings, '
-        '39 open monographs, and 17 unified equations. Nothing is for sale; everything is open to inspect.</p>'
+        'and creator of ABL&#8704;TION + GEM, Zoe &amp; the 9 Sisters, 144 downloadable Programs &amp; Software (including BARE, aimap, KEVLAR, CEROTTO, and the Visor Suite), '
+        '515 AI/LLM infrastructure findings, 39 open monographs, and 17 unified equations. Nothing is for sale; inspect on-site or download directly via Google Drive.</p>'
         f'<div class="cta-row">{btn(ctx, "portfolio", "Principal Portfolio (A:)", "btn-primary")}'
-        f'{btn(ctx, "projects", "All 129 Repos (B:)", "btn-secondary")}'
-        f'{btn(ctx, "ai-infra", "515 AI/LLM Stories (C:)", "btn-secondary")}'
+        f'{btn(ctx, "projects", "144 Programs & Software (B:)", "btn-secondary")}'
+        f'{btn(ctx, "ablation", "Ablation Updates (D:)", "btn-secondary")}'
         f'{btn(ctx, "equations", "17-Equation Lab (G:)", "btn-quiet")}</div>'
         + render_social_chips()
         + '</div>'
@@ -1475,12 +1482,12 @@ def body_home(ctx: Ctx) -> str:
         '</div>'
         '</div>'
         '<div class="metric-strip" aria-label="Master portfolio verified counters">'
-        '<div class="metric-cell"><span class="metric-val">129</span><span class="metric-lbl">Repos &amp; Suites</span><span class="metric-note">34 Public GitHub + 95 Google Drive vaults</span></div>'
+        '<div class="metric-cell"><span class="metric-val">144</span><span class="metric-lbl">Programs &amp; Software</span><span class="metric-note">On-site inspector + direct Drive .zip downloads</span></div>'
         '<div class="metric-cell"><span class="metric-val">515</span><span class="metric-lbl">AI/LLM Findings</span><span class="metric-note">33 categories, 111 platforms &amp; 12 Wires</span></div>'
         '<div class="metric-cell"><span class="metric-val">6 + 4</span><span class="metric-lbl">CVEs &amp; Credits</span><span class="metric-note">Up to CVSS 9.0 Crit + CISA ICSA-25-140-11</span></div>'
         '<div class="metric-cell"><span class="metric-val">39</span><span class="metric-lbl">Monographs</span><span class="metric-note">Complete open archive (#01-#39)</span></div>'
-        '<div class="metric-cell"><span class="metric-val">17</span><span class="metric-lbl">Equations</span><span class="metric-note">Live JS/SVG solvers &amp; 91.26% token cut</span></div>'
-        '<div class="metric-cell"><span class="metric-val">1,008</span><span class="metric-lbl">Indexed Tools</span><span class="metric-note">432 Ablation passes + 220 GEM modules</span></div>'
+        '<div class="metric-cell"><span class="metric-val">17</span><span class="metric-lbl">Equations</span><span class="metric-note">Live JS/SVG solvers &amp; 96.28% token cut</span></div>'
+        '<div class="metric-cell"><span class="metric-val">1,008+</span><span class="metric-lbl">Indexed Modules</span><span class="metric-note">432 Ablation passes + 27 local AI models</span></div>'
         '</div>'
     )
 
@@ -1488,7 +1495,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="filter-bar">'
         '<div class="filter-pills" role="tablist" aria-label="GEM Master Portfolio quick preview">'
         '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" tabindex="0" data-atlas-tab="portfolio">A: Principal Portfolio &amp; CVEs</button>'
-        '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="repos">B: 129 GitHub &amp; Drive Repos</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="repos">B: 144 Programs &amp; Software</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="aiinfra">C: 515 AI/LLM Infra Stories</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="ablation">D: Ablation + GEM Security OS</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" tabindex="-1" data-atlas-tab="zoe">E: Zoe, 9 Sisters &amp; 39 Papers</button>'
@@ -1501,10 +1508,10 @@ def body_home(ctx: Ctx) -> str:
         f'<div class="cta-row mt-14">{btn(ctx, "portfolio", "Open Full Portfolio & CV Builder", "btn-primary")}{btn(ctx, "about", "All Social Media Accounts", "btn-secondary")}</div>'
         '</div>'
         '<div class="atlas-card card-featured is-hidden" role="tabpanel" data-atlas-panel="repos" hidden>'
-        '<span class="atlas-code">DRIVE B:\\ALL_REPOS.DIR</span>'
-        '<h3>Every Repository Ever Built: 34 Public GitHub Repos + 95 Google Drive Vaults</h3>'
-        '<p>Search across all 16 active public GitHub repositories, 18 public reference archives, and 95 Google Drive research repositories (Visor Suite, AI-LLM-Infrastructure-OSINT, Digital Research GEM 1986 Archive, llama-cpp-frontier, prompt-oracle, CoolClaude, FlatLine, Luminor, SafeConvert, maison-zoe-hardware, and 1,008 indexed modules).</p>'
-        f'<div class="cta-row mt-14">{btn(ctx, "projects", "Search All 129 Repositories", "btn-primary")}{btn(ctx, "capabilities", "39-ISA & Hardware Matrix", "btn-secondary")}</div>'
+        '<span class="atlas-code">DRIVE B:\\SOFTWARE.DIR</span>'
+        '<h3>Every Program &amp; Software Package Built: 144 Programs With Direct Google Drive Downloads</h3>'
+        '<p>Inspect and download clean, secret-audited, SHA-384-sealed software packages directly on-site via Google Drive: BARE (Rust binary engine), aimap (Go AI infra scanner), ABLATION v2.98.0, Zoe, KEVLAR, CEROTTO, SafeConvert, metrix, fieldwork, det, white-bronco, guiai-lab, the Visor Suite, and Digital Research GEM 1986 Archive.</p>'
+        f'<div class="cta-row mt-14">{btn(ctx, "projects", "Open All 144 Programs & Software", "btn-primary")}{btn(ctx, "capabilities", "39-ISA & Hardware Matrix", "btn-secondary")}</div>'
         '</div>'
         '<div class="atlas-card card-featured is-hidden" role="tabpanel" data-atlas-panel="aiinfra" hidden>'
         '<span class="atlas-code">DRIVE C:\\AI_INFRA.APP</span>'
@@ -1553,16 +1560,25 @@ def body_home(ctx: Ctx) -> str:
                   "Offline 3D neuroanatomy, hybrid local/web chat, and AES-256-GCM hardware vault."),
     ]) + f'</div><div class="cta-row mt-20">{btn(ctx, "projects", "Open Complete 26-Screenshot Gallery", "btn-primary")}{btn(ctx, "zoe", "Open 3D Brain Gallery", "btn-secondary")}</div>'
 
+    ablation_ticker_html = (
+        f'<div data-ablation-ticker data-updates-href="{ctx.page("ablation")}#sec-ablation-updates"></div>'
+        f'<div class="cta-row mt-14">{btn(ctx, "ablation", "Open Full Dated Ablation Updates Stream (D:)", "btn-primary")}'
+        f'{btn(ctx, "evidence", "Session 106 Proof & PPTX Decks (H:)", "btn-secondary")}</div>'
+    )
+
     return "\n".join([
         render_gem_drive_dock(ctx, "home"),
-        page_hero_window("GEM:\\DESKTOP\\NICHOLAS_KLOSTER_MASTER_PORTFOLIO.PRG", "11 Mounted Drives (A:..J:) | 129 Repos | 515 AI/LLM Reports | 39 Papers | 0 Sales", hero_inner, cls="hero-observatory"),
+        page_hero_window("GEM:\\DESKTOP\\NICHOLAS_KLOSTER_MASTER_PORTFOLIO.PRG", "11 Mounted Drives (A:..J:) | 144 Programs | Dated Ablation Updates | Zoe Agent | 0 Sales", hero_inner, cls="hero-observatory"),
+        band("Live Scrolling Ablation Updates (Dated & Timed Engineering Feed)",
+             "Every new ABLATION module, ISA decoder, tool-gap closure, and multi-model milestone is logged with exact date, time, commit SHA, and verified proof.",
+             ablation_ticker_html, "home-ablation-updates", label="ABLATION UPDATES", win_path="D:\\ABLATION_UPDATES.LOG"),
         band("Interactive GEM Drive Quick-Preview",
              "Switch across the five core wings of Nicholas Michael Kloster's engineering archive or double-click any drive icon above.",
              atlas_tabs, "home-atlas", label="GEM DESKTOP", win_path="GEM:\\DESKTOP\\QUICK_PREVIEW.ACC"),
-        band("All 16 Active Public GitHub Flagships",
-             "Every active repository below is public on github.com/Nicholas-Michael-Kloster (plus 18 public reference archives and 95 Google Drive vaults on Drive B:).",
-             render_active_public_repos_grid() + f'<div class="cta-row mt-20">{btn(ctx, "projects", "Explore All 129 GitHub + Google Drive Repositories", "btn-primary")}</div>',
-             "home-public-repos", label="PUBLIC CODE", win_path="B:\\GITHUB_ACTIVE_16.DIR"),
+        band("Flagship Programs & Software (On-Site Inspector + Direct Downloads)",
+             "Click any program below to inspect package details and download audited .zip archives directly via Google Drive on Drive B: (including BARE and aimap).",
+             render_active_public_repos_grid(ctx) + f'<div class="cta-row mt-20">{btn(ctx, "projects", "Explore All 144 Programs & Software", "btn-primary")}</div>',
+             "home-public-repos", label="FLAGSHIP SOFTWARE", win_path="B:\\FLAGSHIP_SOFTWARE_18.DIR"),
         band("Featured Workstation & Mobile Instruments",
              "Click any plate to enlarge inside the keyboard-accessible GEM image viewer.",
              featured_shots, "home-shots", label="INSTRUMENTS", win_path="GEM:\\VIEWER\\INSTRUMENTS_6.IMG"),
@@ -1579,7 +1595,7 @@ def body_portfolio(ctx: Ctx) -> str:
         f'<a class="btn btn-primary" href="mailto:{CONTACT}?subject=Principal%20Engineering%20Inquiry%20-%20Nicholas%20Michael%20Kloster">Request Technical Interview {ARROW}</a>'
         '<a class="btn btn-secondary" href="#sec-pf-dossier">Generate CV &amp; Hiring Dossier</a>'
         '<a class="btn btn-secondary" href="#sec-pf-record">No-Deception Public Record</a>'
-        f'{btn(ctx, "projects", "Browse All 129 Repos", "btn-quiet")}</div>'
+        f'{btn(ctx, "projects", "Browse All 144 Programs", "btn-quiet")}</div>'
         + render_social_chips()
         + '<div class="metric-strip">'
         '<div class="metric-cell"><span class="metric-val">6 CVEs</span><span class="metric-lbl">Up to CVSS 9.0</span><span class="metric-note">Plus CISA ICSA-25-140-11 &amp; 4 Cisco credits</span></div>'
@@ -1746,17 +1762,17 @@ def body_portfolio(ctx: Ctx) -> str:
 
 def body_projects(ctx: Ctx) -> str:
     top_inner = (
-        '<span class="eyebrow">COMPLETE REPOSITORY VAULT (GITHUB + GOOGLE DRIVE) &amp; LOCAL STACK</span>'
-        '<h1>All 129 Repositories, Unified Security OS &amp; 26-Screenshot Gallery</h1>'
-        '<p class="hero-sub">Every repository, research vault, and workstation tool we have ever built: all 34 public GitHub repositories '
-        '(16 active + 18 reference archives), 95 Google Drive and research-drive repositories (Visor Suite, AI/LLM Infrastructure OSINT, '
-        'Digital Research GEM 1986 Archive, llama-cpp-frontier, prompt-oracle, CoolClaude, FlatLine, Luminor, and more), '
-        'our 1,008-module arsenal breakdown, the 5-plane Unified Security OS simulator, 12-server loopback table, and 26 screenshots.</p>'
-        f'<div class="cta-row">{btn(ctx, "ai-infra", "515 AI/LLM Infra Stories (C:)", "btn-primary")}'
-        f'{btn(ctx, "ablation", "Ablation 6-Layer Stack (D:)", "btn-secondary")}'
-        f'{btn(ctx, "portfolio", "Nicholas Kloster Portfolio (A:)", "btn-quiet")}</div>'
+        '<span class="eyebrow">NUCLIDE PROGRAMS &amp; SOFTWARE DIRECTORY (DIRECT GOOGLE DRIVE DOWNLOADS)</span>'
+        '<h1>All 144 Programs &amp; Software, Unified Security OS &amp; 26-Screenshot Gallery</h1>'
+        '<p class="hero-sub">Browse, inspect on-site, and download every open research program and software package we build - '
+        'including BARE (Rust binary engine), aimap (Go AI/LLM scanner), ABL&#8704;TION v2.98.0, Zoe &amp; the 9 Sisters, KEVLAR, CEROTTO, '
+        'SafeConvert, metrix, fieldwork, det, white-bronco, guiai-lab, the Visor Suite, and the Digital Research GEM 1986 Archive. '
+        'Each downloadable package is secret-audited, SHA-384 sealed, and hosted directly on Google Drive with zero items for sale.</p>'
+        f'<div class="cta-row"><a class="btn btn-primary" href="{DRIVE_PUBLIC_FOLDER_URL}" target="_blank" rel="noopener noreferrer">Open Google Drive Software Folder {ARROW}</a>'
+        f'{btn(ctx, "ablation", "Ablation Updates Log (D:)", "btn-secondary")}'
+        f'{btn(ctx, "ai-infra", "515 AI/LLM Infra Stories (C:)", "btn-quiet")}</div>'
         + render_drive_jump_bar([
-            ("sec-proj-repos", "129 Repos & 1,008 Bars"),
+            ("sec-proj-repos", "144 Programs & Downloads"),
             ("sec-proj-secos", "91.26% Security OS Sim"),
             ("sec-proj-servers", "12 Loopback Servers"),
             ("sec-proj-gallery", "26 Screenshots"),
@@ -1766,37 +1782,40 @@ def body_projects(ctx: Ctx) -> str:
     repos_explorer = (
         '<div id="master-repos-explorer">'
         '<div class="metric-strip mb-20">'
-        '<div class="metric-cell"><span class="metric-val">34</span><span class="metric-lbl">Public GitHub Repos</span><span class="metric-note">16 Active + 18 Reference Archives</span></div>'
-        '<div class="metric-cell"><span class="metric-val">95</span><span class="metric-lbl">Google Drive &amp; Vault</span><span class="metric-note">Visor Suite, AI-OSINT, GEM 1986, Studios</span></div>'
+        '<div class="metric-cell"><span class="metric-val">144</span><span class="metric-lbl">Programs &amp; Software</span><span class="metric-note">Includes BARE, aimap, ABLATION, Zoe &amp; Visor</span></div>'
+        '<div class="metric-cell"><span class="metric-val">Drive</span><span class="metric-lbl">Direct .zip Releases</span><span class="metric-note">Secret-audited &amp; SHA-384 sealed bundles</span></div>'
         '<div class="metric-cell"><span class="metric-val">432</span><span class="metric-lbl">Ablation Analyzers</span><span class="metric-note">39+ ISAs, taint, Z3 &amp; silicon passes</span></div>'
         '<div class="metric-cell"><span class="metric-val">220</span><span class="metric-lbl">GEM 3.0 Modules</span><span class="metric-note">Spatial IR, VDI metafiles &amp; verifiers</span></div>'
-        '<div class="metric-cell"><span class="metric-val">1,008</span><span class="metric-lbl">Total Creations</span><span class="metric-note">Repos, modules, kernels, papers &amp; suites</span></div>'
+        '<div class="metric-cell"><span class="metric-val">1,008+</span><span class="metric-lbl">Total Creations</span><span class="metric-note">Software, modules, kernels, papers &amp; suites</span></div>'
         '</div>'
-        '<div id="repos-arsenal-bars" class="arsenal-bars mb-20" aria-label="1,008-Module Nuclide Arsenal Breakdown"></div>'
+        '<div id="repos-arsenal-bars" class="arsenal-bars mb-20" aria-label="1,008-Module Nuclide Software Arsenal Breakdown"></div>'
         '<div class="filter-bar">'
         '<div class="filter-top">'
-        '<label class="sr-only" for="repos-search-input">Search all 129 GitHub and Google Drive repositories</label>'
-        '<input id="repos-search-input" class="text-input" type="search" placeholder="Search 129 GitHub &amp; Google Drive repos (press / to focus)...">'
-        '<label class="sr-only" for="repos-sort-select">Sort repositories</label>'
+        '<label class="sr-only" for="repos-search-input">Search all 144 Nuclide Programs and Software</label>'
+        '<input id="repos-search-input" class="text-input" type="search" placeholder="Search 144 programs (e.g. BARE, aimap, ablation, zoe, kevlar, VisorGraph; press /)...">'
+        '<label class="sr-only" for="repos-sort-select">Sort programs</label>'
         '<select id="repos-sort-select" class="select-input filter-select-sm">'
-        '<option value="featured">Sort: Featured &amp; Vault</option>'
+        '<option value="featured">Sort: Featured Software</option>'
+        '<option value="downloadable">Sort: Direct Downloads First</option>'
         '<option value="alpha">Sort: Name (A-Z)</option>'
         '<option value="stack">Sort: Tech Stack</option>'
         '</select>'
         '<button type="button" id="repos-reset-btn" class="btn-inline-sm">Reset</button>'
-        '<span id="repos-count-label" class="filter-count" aria-live="polite">Showing 129 of 129 repositories &amp; suites</span>'
+        '<span id="repos-count-label" class="filter-count" aria-live="polite">Showing 144 of 144 programs &amp; software</span>'
         '</div>'
-        '<div class="filter-pills" role="group" aria-label="Filter repositories by vault or domain">'
-        '<button type="button" class="filter-pill is-active" data-repo-filter="all" aria-pressed="true">All Repos (129)</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="github-active" aria-pressed="false">GitHub Active (16)</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="github-archive" aria-pressed="false">GitHub Archives (18)</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="drive-vault" aria-pressed="false">Google Drive &amp; Vaults (95)</button>'
+        '<div class="filter-pills" role="group" aria-label="Filter programs and software by category">'
+        '<button type="button" class="filter-pill is-active" data-repo-filter="all" aria-pressed="true">All Software (144)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="downloadable" aria-pressed="false">Direct Downloads (.zip)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="flagship" aria-pressed="false">Flagship Software (16)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="archive" aria-pressed="false">Reference Software (18)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="drive-vault" aria-pressed="false">Google Drive Vaults (110)</button>'
         '<button type="button" class="filter-pill" data-repo-filter="security" aria-pressed="false">Security &amp; RE</button>'
         '<button type="button" class="filter-pill" data-repo-filter="ai-infra" aria-pressed="false">AI Infra &amp; Visor</button>'
         '<button type="button" class="filter-pill" data-repo-filter="ai" aria-pressed="false">AI &amp; Metacog</button>'
         '<button type="button" class="filter-pill" data-repo-filter="gem" aria-pressed="false">GEM &amp; Studios</button>'
         '<button type="button" class="filter-pill" data-repo-filter="hardware" aria-pressed="false">OS, Hardware &amp; Bio</button>'
         '</div></div>'
+        '<div id="software-viewer-panel" class="software-viewer-panel" hidden></div>'
         '<div id="repos-cards-grid" class="repo-grid"></div>'
         '</div>'
     )
@@ -1827,10 +1846,10 @@ def body_projects(ctx: Ctx) -> str:
 
     return "\n".join([
         render_gem_drive_dock(ctx, "projects"),
-        page_hero_window("B:\\COMPLETE_GITHUB_AND_GOOGLE_DRIVE_REPOS.DIR", "34 Public GitHub Repos + 95 Google Drive Vaults + 1,008 Creations", top_inner),
-        band("Searchable Master Catalog: All 129 GitHub & Google Drive Repositories",
-             "Filter across live public GitHub repositories, historical archives, Google Drive Visor/OSINT/GEM vaults, and workstation suites.",
-             repos_explorer, "proj-repos", label="MASTER ARSENAL", win_path="B:\\ARSENAL_129.DB"),
+        page_hero_window("B:\\PROGRAMS_AND_SOFTWARE_DIRECTORY.DIR", "144 Programs & Software | Direct Google Drive Downloads | On-Site Inspector", top_inner),
+        band("Programs & Software Directory (Inspect On-Site & Download via Google Drive)",
+             "Click Inspect Program on any card to view verified package contents, README preview, and SHA-384 digest, or click Download (.zip) for direct Google Drive download.",
+             repos_explorer, "proj-repos", label="SOFTWARE DIRECTORY", win_path="B:\\SOFTWARE_144.DB"),
         band("Unified Side-by-Side Security OS & 91.26% Token-Cut Lab",
              "Interactive architectural simulator uniting ABLATION, Zoe, GEM OS 4 MB UMA Airlock, KEVLAR, and CEROTTO.",
              render_security_os_simulator(), "proj-secos", label="SECURITY OS", win_path="B:\\ZOE_SECURITY_OS.PRG"),
@@ -1853,7 +1872,7 @@ def body_ai_infra(ctx: Ctx) -> str:
         'All sensitive host identifiers are strictly redacted.</p>'
         f'<div class="cta-row"><a class="btn btn-primary" href="#sec-ai-wires">Read All 12 Nuclide Wires {ARROW}</a>'
         '<a class="btn btn-secondary" href="#sec-ai-posts">Search All 515 Field Reports</a>'
-        f'{btn(ctx, "projects", "AI-Infra Repos on Drive (B:)", "btn-quiet")}</div>'
+        f'{btn(ctx, "projects", "AI-Infra Software on Drive (B:)", "btn-quiet")}</div>'
         + render_drive_jump_bar([
             ("sec-ai-wires", "12 Nuclide Wires"),
             ("sec-ai-posts", "515 Field Reports"),
@@ -1930,49 +1949,75 @@ def body_ai_infra(ctx: Ctx) -> str:
 
 def body_ablation(ctx: Ctx) -> str:
     top_inner = (
-        '<span class="eyebrow">CYBER-PHYSICAL &amp; BINARY REVERSE ENGINEERING (PUBLIC GPL-3.0-OR-LATER)</span>'
-        '<h1>ABL&#8704;TION v3.0 + GEM: 39-ISA Static Parity &amp; CFG Min-Cut</h1>'
+        '<span class="eyebrow">CYBER-PHYSICAL &amp; BINARY REVERSE ENGINEERING (ABLATION v2.98.0 + GEM)</span>'
+        '<h1>ABL&#8704;TION v2.98.0 + GEM: 39-ISA Static Parity, Updates &amp; CFG Min-Cut</h1>'
         '<p class="hero-sub">Standalone static and symbolic reverse-engineering framework paired with our modernized Digital Research GEM '
         'graphical execution environment: pure-stdlib binary dissection across 39+ ISAs and containers, Edmonds-Karp CFG min-cut slicing '
-        'with Qwen4-35B-A3B white-box gating (91.26% fewer tokens), and 646/646 passing 5-track cyber-physical unit tests.</p>'
+        'with our 27-model / 10-vendor local constellation (96.28% fewer paid tokens), 110/110 Session 106 tests, and 646/646 cyber-physical tests.</p>'
         '<div class="cta-row">'
-        f'<a class="btn btn-primary" href="https://github.com/Nicholas-Michael-Kloster/ablation" target="_blank" rel="noopener noreferrer">Open ABLATION on GitHub {ARROW}</a>'
-        f'{btn(ctx, "evidence", "Read All 4 Case Studies (H:)", "btn-secondary")}'
+        '<a class="btn btn-primary" href="#sec-ablation-updates">Live Dated Ablation Updates</a>'
+        f'<a class="btn btn-secondary" href="{ctx.page("projects")}?program=ablation">Inspect &amp; Download ABLATION (.zip)</a>'
+        f'{btn(ctx, "evidence", "Proofs & PPTX Decks (H:)", "btn-secondary")}'
         f'{btn(ctx, "capabilities", "39-ISA & Hardware Matrix (I:)", "btn-quiet")}</div>'
         + render_drive_jump_bar([
-            ("sec-ablation-highlights", "Sessions 102-105 Zoe x Ablation"),
+            ("sec-ablation-updates", "Ablation Updates (Dated Log)"),
+            ("sec-ablation-highlights", "Session 106 v2.98.0 Proof"),
             ("sec-ablation-explorer", "6-Layer Cyber-Physical Stack"),
-            ("sec-ablation-suite", "Public Security Repos"),
+            ("sec-ablation-suite", "Flagship Security Software"),
         ])
     )
 
+    updates_section = (
+        '<div data-ablation-ticker data-updates-href="#sec-ablation-updates"></div>'
+        '<div id="ablation-updates-stream" class="mt-20">'
+        '<div class="filter-bar">'
+        '<div class="filter-top">'
+        '<label class="sr-only" for="ablation-updates-search">Search dated Ablation updates</label>'
+        '<input id="ablation-updates-search" class="text-input" type="search" placeholder="Search dated Ablation updates by version, ISA, module, or commit SHA...">'
+        '<span id="ablation-updates-count" class="filter-count" aria-live="polite">Loading dated Ablation updates...</span>'
+        '</div>'
+        '<div class="filter-pills" role="group" aria-label="Filter Ablation updates by category">'
+        '<button type="button" class="filter-pill is-active" data-upd-cat="all" aria-pressed="true">All Updates</button>'
+        '<button type="button" class="filter-pill" data-upd-cat="tool-gaps" aria-pressed="false">Tool Gap Closures</button>'
+        '<button type="button" class="filter-pill" data-upd-cat="modules" aria-pressed="false">New Modules &amp; Spine</button>'
+        '<button type="button" class="filter-pill" data-upd-cat="models-ai" aria-pressed="false">Models &amp; AI Gate</button>'
+        '<button type="button" class="filter-pill" data-upd-cat="isa-formats" aria-pressed="false">ISA &amp; Format Decoders</button>'
+        '<button type="button" class="filter-pill" data-upd-cat="benchmarks" aria-pressed="false">Verified Benchmarks</button>'
+        '</div></div>'
+        '<div id="ablation-updates-list" class="ablation-updates-list"></div>'
+        '</div>'
+    )
+
     highlights = '<div class="grid-3">' + "".join([
-        card("39-ISA & Container Parity Tree (Sessions 99-105)",
-             "Pure-stdlib static analysis verified across 164 pinned IBM-RE targets (Sessions 99-105, dual-pass diff=0, 0 stderr bytes): Session 105 audited 22 untouched IBM binaries across 5 CPU ISAs (TWS 8.3.0-FP0008 3-ISA Rosetta Stone [IRIX MIPS-IV N32 / Tru64 Alpha ECOFF / DYNIX/ptx i386, 4,504-4,747 shared symbols, OpenSSL 0.9.8j], Net.Data v7.2 NUMA-Q CGI gateway, 4-rev IBM 7526 NEC V25 + 7527 + Madge $PnP x86-16 ROMs, and cd7200 CHRP + 1997 RS/6000 XCOFF IPLROM) with 44/45 7-engine parity, -90.13% Book #6 worklist cut (36,583 -> 3,610 iters; -94.76% on bare-metal ROMs), 2.12x real-IBM dominator speedup (peak 3.93x on MIPS-IV N32, 2.29x on irreducible d=8 PPC32), and 3 irreducible bare-metal CFGs (up to d=11), building on Session 104's 4 tool-gap closures (v2.97.0, commit eac96b82, 85 passed).",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_ibm_re_session105_proof.pptx" target="_blank" rel="noopener noreferrer">Session 105 PPTX {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/ablation/blob/main/docs/reference-modules/session104-tool-gap-closures.md" target="_blank" rel="noopener noreferrer">Ablation Docs {ARROW}</a>',
-             featured=True, code="SESSION 105 PARITY"),
-        card("Edmonds-Karp CFG Min-Cut + Zoe Gate (ablation zoe-re)",
-             "Reusable multi-ISA pipeline (ablation zoe-re) unifying CellGemma enterprise trace-wrapper filtering, Edmonds-Karp CFG min-cut slicing, 7/7 deterministic inverse-spine engines (Books #1-#6), HP-UX SOM $DEBUG$ & OS/2 NE/LX ordinal enrichment, sparse-evidence & label-permutation anti-bias guards, BPE multi-subword prefix alignment, Eq-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16), and Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434). Across 30 benchmark tasks: 96.28% paid token cut (16,255 -> 604 tok). Across live Sessions 100-105 (56 unseen multi-ISA IBM functions; 69 SHA-384 SQLite/JSONL ledger rows; 94,541 baseline tokens saved at 0 cloud tokens): Session 105 logged 14/14 live triages (5 clean LOCAL_COMMITs incl. process_stored_procedure DATABASE_SQL and IPLROM do_bootp/init_tftp_read NET_IPC_RPC, plus 3/3 stripped bare-metal CRYPTO_AUTH collapses caught live by sparse_evidence_guard -> ESCALATE_CRUX).",
-             featured=True, code="7/7 LIVE VERIFIED"),
+        card("Session 106 Tool Gap Closures (v2.98.0, 110 Passed)",
+             "Closed all 4 Session 105 gaps in commit 89b5f02d (dual-pass DIFF_RC=0, 0 stderr bytes): Tru64 Alpha ECOFF .got symbol resolution jumped 19,982 -> 69,379 (+49,397, 3.47x; TWS_SSL_connect 0 -> 8 OpenSSL callees); XCOFF32 .text/.data strings jumped 1 -> 3,362 (3,362x, exact BinaryContext == WindowAnalyzer parity); x86_16 ROM trampoline + inline cs: switch tables lifted rom_madge 0 -> 88 edges (7/7 engines, -87.05% wl) and 7526b323::sub_aa32 1/4 -> 25/25 blocks (100%); and re_pipeline string recovery fixed silent drops while keeping 2/2 stripped-firmware sparse_evidence_guard catches.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/ablation_session106_tool_gaps_creation_proof.pptx" target="_blank" rel="noopener noreferrer">Session 106 PPTX (10 Slides) {ARROW}</a> &middot; <a class="editorial-link" href="{ctx.page("projects")}?program=ablation">Download ABLATION {ARROW}</a>',
+             featured=True, code="SESSION 106 // v2.98.0"),
+        card("27-Model Constellation + Edmonds-Karp Gate (ablation zoe-re)",
+             "Reusable multi-ISA pipeline unifying CellGemma filtering, Edmonds-Karp CFG min-cut slicing, 7/7 deterministic inverse-spine engines (Books #1-#6), Eq-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16), Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434), and our 2026 27-model / 10-vendor local constellation (Google Gemma 4 26B-A4B MoE/12B/E4B/E2B, MedGemma 2, FunctionGemma, ShieldGemma, Alibaba Qwen4/Qwen3-Coder 30B/Qwen3.5, NVIDIA Nemotron-3.5-Decision, OpenAI GPT-OSS-20B, IBM Granite 4, Mistral Ministral 3, Recursive Flint 1.1). Across live Sessions 100-106: 79 SHA-384 SQLite/JSONL ledger rows and 96.28% corpus token cut at zero cloud tokens.",
+             featured=True, code="27 LOCAL MODELS"),
         card("Six-Layer Cyber-Physical Analyzers",
              "Pure-Python stdlib analyzers spanning LabVIEW 8.2 PE LVAR/DFDS heaps, Siemens S7-300 MC7, EtherType 0x8765 L2 captures, zero-unpack 4.32 GB ZynqMP rootfs tars, 4-layer Vivado AXI/DTBO/ELF mapping, PCIe Wupper DMA, and 4-SLR Versal xcvp1802 XSA + MicroBlaze CFGs (646/646 tests).",
              featured=True, code="646 / 646 TESTS"),
     ]) + '</div>'
 
-    sec_repos = render_active_public_repos_grid(limit=10)
+    sec_repos = render_active_public_repos_grid(ctx, limit=12)
 
     return "\n".join([
         render_gem_drive_dock(ctx, "ablation"),
-        page_hero_window("D:\\ABLATION_V3_AND_GEM_WORKBENCH.PRG", "39+ ISAs | 343+ Passes | 646/646 Cyber-Physical Tests | Public GitHub", top_inner),
+        page_hero_window("D:\\ABLATION_V298_AND_GEM_WORKBENCH.PRG", "v2.98.0 | Dated Updates Stream | 39+ ISAs | 27 Local Models | 110 + 646 Tests", top_inner),
+        band("Ablation Updates: Dated & Timed Engineering Stream",
+             "Follow every release, tool-gap closure, ISA decoder, and model upgrade as it ships. Updated automatically via tools/log_ablation_update.py with exact CST timestamps and commit SHAs.",
+             updates_section, "ablation-updates", label="LIVE UPDATES LOG", win_path="D:\\ABLATION_UPDATES_STREAM.LOG"),
         band("Core Static & Symbolic Analysis Capabilities",
              "Deterministic parsing with zero native target execution and strict bounded-memory guarantees.",
              highlights, "ablation-highlights", label="ARCHITECTURE", win_path="D:\\STATIC_PARITY.SYS"),
         band("Interactive 6-Layer Cyber-Physical Stack Explorer",
              "Select any layer from SCADA/PLC down to 4-SLR Versal stacked silicon to inspect diagrams, CLI invocations, and verified JSON receipts.",
              render_cyber_physical_explorer(ctx), "ablation-explorer", label="STACK EXPLORER", win_path="D:\\CYBER_PHYSICAL_6LAYER.APP"),
-        band("Public Security, GEM & Workstation Repositories",
-             "Direct links to our open-source security, forensic, firewall, and GEM repositories on GitHub.",
-             sec_repos, "ablation-suite", label="PUBLIC REPOS", win_path="D:\\SECURITY_SUITE_REPOS.DIR"),
+        band("Flagship Security, RE & GEM Software (Direct Downloads)",
+             "Click any program to inspect verified package contents and download audited .zip releases directly via Google Drive on Drive B:.",
+             sec_repos, "ablation-suite", label="SECURITY SOFTWARE", win_path="D:\\SECURITY_SUITE_SOFTWARE.DIR"),
     ])
 
 
@@ -1984,7 +2029,7 @@ def body_capabilities(ctx: Ctx) -> str:
         '(C99, C++17, Rust, Python, JS, WASM + MOS 6502 &amp; DRI GEM 1986), GAM-1 biomechanics, AM-1 flight recorder, '
         'maison-zoe-hardware assistive CAD kits, and SafeConvert.</p>'
         f'<div class="cta-row">{btn(ctx, "ablation", "Back to Ablation Explorer (D:)", "btn-primary")}'
-        f'{btn(ctx, "projects", "All 129 Repositories (B:)", "btn-secondary")}</div>'
+        f'{btn(ctx, "projects", "All 144 Programs & Software (B:)", "btn-secondary")}</div>'
     )
 
     isa_cards = '<div class="grid-2">' + "".join(
@@ -2608,20 +2653,21 @@ def body_evidence(ctx: Ctx) -> str:
         '<tr><td><strong>Book #6 Nielson (1999) CFG &amp; Program Analysis A/B</strong></td><td class="mono-cell">14.73x rPO dominators; 86.53% fewer SCC iters</td><td>301-block CFG dominators 4.87 -&gt; 0.33 ms (exact parity); 121-block worklist 1,255 -&gt; 169 iters; 1-CFA -50% callees; Galois/rho_SIP/Causal kernel (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/nielson-ch1-6-improvements/IMPROVEMENT_BENCHMARK.md" target="_blank" rel="noopener noreferrer">A/B Benchmark</a>)</td></tr>'
         '<tr><td><strong>IBM-RE Session 103 (7/7 Multi-ISA Real-Code Proof)</strong></td><td class="mono-cell">-89.44% SCC iters; 2.30x real dominators; -80.23% slice</td><td>22 untouched IBM binaries across 7 vintage ISAs (40/40 7-engine parity, 27,058 -&gt; 2,856 iters, 6 real irreducible CFGs, LUM-001 PA-RISC plabel proof, 13/13 live Qwen4+Gemma4 loopback triage at 0 cloud tok, dual-pass diff=0) (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/ibm-re-session103/SESSION103_REPORT.md" target="_blank" rel="noopener noreferrer">Session 103 Report</a>)</td></tr>'
         '<tr><td><strong>IBM-RE Session 104 (4 Tool Gaps Closed &amp; Verified)</strong></td><td class="mono-cell">-91.19% SCC iters; 1 -&gt; 107 PA-RISC blocks; 2.22x dom</td><td>Closed MIPS-IV N32 (1 -&gt; 384 lines), m88k M88kDecoder (0 -&gt; 192 insns), PA-RISC b,l/cmpb/SOM stub (ldap_init 1 -&gt; 107 blocks, 3.64x dom, -96.4% wl), and SOM $DEBUG$/OS2 enrichment + live sparse-evidence guard catch on stripped SPARC 0x6ff8 (16/16 7-engine parity, 85 tests, dual-pass diff=0, commit eac96b82) (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/ablation-session104-tool-gaps/SESSION104_REPORT.md" target="_blank" rel="noopener noreferrer">Session 104 Report</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/ablation/blob/main/docs/reference-modules/session104-tool-gap-closures.md" target="_blank" rel="noopener noreferrer">Ablation Docs</a>)</td></tr>'
+        '<tr><td><strong>IBM-RE Session 106 (4 Tool Gaps Closed + 27-Model Hub)</strong></td><td class="mono-cell">+49,397 Alpha syms; 3,362x XCOFF strings; 45/45 7-eng</td><td>Closed Tru64 Alpha ECOFF .got (19,982 -&gt; 69,379; TWS_SSL_connect 0 -&gt; 8), XCOFF32 .text/.data strings (1 -&gt; 3,362, exact parity), x86_16 ROM trampoline + cs: switch tables (rom_madge 0 -&gt; 88 edges, 7526b323::sub_aa32 1/4 -&gt; 25/25), and re_pipeline string recovery + 27-model / 10-vendor constellation (ablation v2.98.0, 110 tests, 8/8 live triages, ledger 79 rows, dual-pass diff=0, commit 89b5f02d) (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/ablation-session106/SESSION106_TOOL_GAPS_REPORT.md" target="_blank" rel="noopener noreferrer">Session 106 Report</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/ablation/blob/main/docs/reference-modules/session106-tool-gap-closures.md" target="_blank" rel="noopener noreferrer">Ablation Docs</a>)</td></tr>'
         '<tr><td><strong>IBM-RE Session 105 (6-Format TWS, Net.Data, ROMs &amp; PPC)</strong></td><td class="mono-cell">-90.13% SCC iters; 3.93x peak dom; 3/3 guard catches</td><td>22 untouched IBM binaries across 5 ISAs (45 dual-pass funcs, 36,583 -&gt; 3,610 iters, -94.76% on x86-16 ROMs, 3 irreducible bare-metal CFGs up to d=11 on cd7200, 4-rev 7526 diff, 14/14 live Qwen4+Gemma4 triages saving 44,873 tok at 0 cloud tok, ledger 55 -&gt; 69, dual-pass diff=0) (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/ibm-re-session105/SESSION105_REPORT.md" target="_blank" rel="noopener noreferrer">Session 105 Report</a>)</td></tr>'
         '<tr><td><strong>Inverse-Spine Partition Benchmark &amp; Live Ledger</strong></td><td class="mono-cell">96.28% paid token cut (16,255 -&gt; 604 tok)</td><td>50.37% extra cut below v1 min-cut (1,217 -&gt; 604 tok); 54 primes collapsed; cross-ISA 7/7 RuntimePrimeCruxCache + SQLite/JSONL SHA-384 receipts (<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/LOGGING_AND_PUBLICATION_PIPELINE.md" target="_blank" rel="noopener noreferrer">Pipeline Plan</a>)</td></tr>'
         '</tbody></table></div>'
     )
 
     decks_grid = '<div class="grid-3">' + "".join([
-        card("IBM-RE Session 105 6-Format Proof (10 Slides)",
-             "22 untouched IBM binaries across 5 ISAs: TWS 3-ISA Rosetta, Net.Data CGI, x86-16 ROM 4-rev diff (-94.76% wl), PowerPC d=11 & IPLROM BOOTP/TFTP, 3.93x peak dom, and 3/3 live guard catches.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_ibm_re_session105_proof.pptx" target="_blank" rel="noopener noreferrer">Open Session 105 PPTX {ARROW}</a>',
+        card("Session 106 Tool Gap Creations Proof (10 Slides)",
+             "All 4 v2.98.0 tool-gap creations verified on untouched IBM binaries: Alpha ECOFF .got (+49,397 syms), XCOFF32 strings (3,362x), x86_16 ROM trampolines & cs: switch tables (0 -> 88 edges), re_pipeline string recovery, and 27-model constellation.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/ablation_session106_tool_gaps_creation_proof.pptx" target="_blank" rel="noopener noreferrer">Open Session 106 PPTX {ARROW}</a>',
              featured=True, code="DECK 01 // PPTX"),
-        card("Session 104 Tool Gap Creations Proof (10 Slides)",
-             "Plain-English & engineering walkthrough of all 4 Ablation tool-gap creations: MIPS-IV N32 (1 -> 384), m88k M88kDecoder (0 -> 192), PA-RISC CFGs (1 -> 107, 3.64x dom), and live sparse-evidence guard proof (-91.19% worklist cut).",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/ablation_session104_tool_gaps_creation_proof.pptx" target="_blank" rel="noopener noreferrer">Open Session 104 PPTX {ARROW}</a>',
-             featured=True, code="DECK 02 // PPTX"),
+        card("IBM-RE Session 105 & Session 104 Proof Decks (20 Slides)",
+             "Session 105 6-format IBM proof (22 binaries, -90.13% wl, 3.93x dom) and Session 104 4-gap closure deck (MIPS-IV N32, m88k, PA-RISC CFGs, sparse-evidence guard).",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_ibm_re_session105_proof.pptx" target="_blank" rel="noopener noreferrer">Session 105 PPTX {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/ablation_session104_tool_gaps_creation_proof.pptx" target="_blank" rel="noopener noreferrer">Session 104 PPTX {ARROW}</a>',
+             featured=True, code="DECKS 02-03 // PPTX"),
         card("Session 103 & 8-Book Inverse Spine Decks",
              "Session 103 22-binary 7-ISA proof (-89.44% wl, LUM-001 plabel) and 8-Book Inverse Spine 10-slide walkthrough (14.73x dominators, 96.28% Merkle token cut).",
              f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_ibm_re_session103_proof.pptx" target="_blank" rel="noopener noreferrer">Session 103 PPTX {ARROW}</a> &middot; <a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_8book_inverse_spine_proof.pptx" target="_blank" rel="noopener noreferrer">Inverse-Spine PPTX {ARROW}</a>',
@@ -2682,7 +2728,7 @@ def body_about(ctx: Ctx) -> str:
         'design principles, or browse all 34 public GitHub repositories. Zero sales surfaces, zero telemetry.</p>'
         f'<div class="cta-row"><a class="btn btn-primary" href="mailto:{CONTACT}">Email {CONTACT} {ARROW}</a>'
         f'{btn(ctx, "portfolio", "Principal Portfolio & CV (A:)", "btn-secondary")}'
-        f'{btn(ctx, "projects", "All 129 Repositories (B:)", "btn-quiet")}</div>'
+        f'{btn(ctx, "projects", "All 144 Programs & Software (B:)", "btn-quiet")}</div>'
         + render_social_chips()
     )
 
@@ -2738,9 +2784,9 @@ def body_about(ctx: Ctx) -> str:
         band("Digital Research GEM Philosophy & Constitutional Governance",
              "Why Nuclide Research uses GEM AES/VDI and bounded Spatial IR as both our desktop runtime and public web interface.",
              gem_philosophy + specimen, "about-scope", label="GEM ARCHITECTURE", win_path="J:\\GEM_VISION_AND_SCOPE.DOC"),
-        band("All 16 Active Public GitHub Repositories",
-             "Browse all 16 active repositories below, or open Drive B: to search all 129 GitHub and Google Drive repositories.",
-             render_active_public_repos_grid(), "about-public-repos", label="PUBLIC GITHUB", win_path="J:\\GITHUB_FLAGSHIPS_16.DIR"),
+        band("Flagship Programs & Software (Inspect & Download on Drive B:)",
+             "Browse all 18 flagship programs below, or open Drive B: to inspect and download all 144 Nuclide Research programs directly via Google Drive.",
+             render_active_public_repos_grid(ctx), "about-public-repos", label="FLAGSHIP SOFTWARE", win_path="J:\\FLAGSHIP_SOFTWARE_18.DIR"),
     ])
 
 
@@ -2840,6 +2886,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         + f'  <link rel="manifest" href="{up}site.webmanifest">\n'
         + f'  <link rel="stylesheet" href="{up}luxury.css">\n'
         + f'  <script src="{up}assets/nuclide-data.js" defer></script>\n'
+        + f'  <script src="{up}assets/nuclide-ablation-updates.js" defer></script>\n'
         + extra_scripts
         + f'  <script src="{up}assets/nuclide-app.js" defer></script>\n'
         + '</head>\n'

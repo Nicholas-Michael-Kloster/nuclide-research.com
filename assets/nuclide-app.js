@@ -2301,11 +2301,21 @@
     }
   }
 
-  /* 9. Complete 129-Repository GitHub + Google Drive Arsenal Explorer (/projects/) */
+  /* 9. Complete Programs & Software Directory + On-Site GEM Program Viewer (/projects/) */
   function initReposArsenal() {
     var root = document.getElementById("master-repos-explorer");
     var catData = window.NUCLIDE_REPOS_CATALOG;
     if (!root || !catData || !catData.items) return;
+    var folderFallback = catData.drive_folder_url || "https://drive.google.com/drive/folders/1picqXkwdvml-lIQcMLUF9YvK36YWiglH";
+    for (var hi = 0; hi < catData.items.length; hi += 1) {
+      var hItem = catData.items[hi];
+      if (hItem.did && !hItem.drive_dl) {
+        hItem.drive_dl = "https://drive.google.com/uc?export=download&id=" + hItem.did;
+        hItem.drive_view = "https://drive.google.com/file/d/" + hItem.did + "/view";
+      } else if (!hItem.drive_view) {
+        hItem.drive_view = folderFallback;
+      }
+    }
 
     var searchEl = document.getElementById("repos-search-input");
     var sortEl = document.getElementById("repos-sort-select");
@@ -2313,15 +2323,92 @@
     var countEl = document.getElementById("repos-count-label");
     var gridEl = document.getElementById("repos-cards-grid");
     var barsRoot = document.getElementById("repos-arsenal-bars");
+    var viewerRoot = document.getElementById("software-viewer-panel");
     var filterBtns = root.querySelectorAll("[data-repo-filter]");
     var activeFilter = "all";
 
-    // Render 1,008-Module Arsenal Breakdown using CSP-pure SVG bars (zero inline style attributes)
+    function openProgramViewer(prog) {
+      if (!viewerRoot || !prog) return;
+      clearNode(viewerRoot);
+      viewerRoot.hidden = false;
+
+      var bar = makeEl("div", "software-viewer-bar");
+      bar.appendChild(makeEl("span", "", "GEM SOFTWARE INSPECTOR // " + prog.name.toUpperCase()));
+      var closeBtn = makeEl("button", "software-viewer-close", "[X] Close");
+      closeBtn.type = "button";
+      closeBtn.addEventListener("click", function () {
+        viewerRoot.hidden = true;
+      });
+      bar.appendChild(closeBtn);
+      viewerRoot.appendChild(bar);
+
+      var body = makeEl("div", "software-viewer-body");
+      var metaRow = makeEl("div", "ablation-update-meta");
+      metaRow.appendChild(makeEl("span", "tag-badge tag-badge-emerald", prog.stack));
+      metaRow.appendChild(makeEl("span", "tag-badge", prog.vault));
+      if (prog.files > 0) {
+        metaRow.appendChild(makeEl("span", "tag-badge tag-badge-amber", prog.files + " files | " + prog.size_kb + " KB (.zip)"));
+      }
+      if (prog.sha384) {
+        metaRow.appendChild(makeEl("span", "tag-badge", "SHA-384: " + prog.sha384 + "..."));
+      }
+      body.appendChild(metaRow);
+
+      body.appendChild(makeEl("h3", "", prog.name));
+      body.appendChild(makeEl("p", "", prog.summary));
+      if (prog.readme) {
+        var rBox = makeEl("div", "ablation-update-metrics", "README Preview: " + prog.readme);
+        body.appendChild(rBox);
+      }
+
+      if (prog.sample_files && prog.sample_files.length) {
+        var fWrap = makeEl("div", "software-viewer-files");
+        fWrap.appendChild(makeEl("span", "tag-badge", "Verified Package Contents:"));
+        for (var fi = 0; fi < prog.sample_files.length; fi += 1) {
+          fWrap.appendChild(makeEl("span", "tag-badge", prog.sample_files[fi]));
+        }
+        body.appendChild(fWrap);
+      }
+
+      var actRow = makeEl("div", "software-card-actions");
+      if (prog.drive_dl) {
+        var dlA = makeEl("a", "software-dl-btn", "Download Program (.zip via Google Drive)");
+        dlA.href = prog.drive_dl;
+        dlA.target = "_blank";
+        dlA.rel = "noopener noreferrer";
+        actRow.appendChild(dlA);
+      }
+      if (prog.drive_view) {
+        var vwA = makeEl("a", "software-inspect-btn", prog.drive_dl ? "Inspect Archive on Google Drive ->" : "Open Nuclide Google Drive Software Folder ->");
+        vwA.href = prog.drive_view;
+        vwA.target = "_blank";
+        vwA.rel = "noopener noreferrer";
+        actRow.appendChild(vwA);
+      }
+      body.appendChild(actRow);
+      body.appendChild(
+        makeEl(
+          "p",
+          "zoe-popup-foot",
+          "Audited open-source research release (secrets/PII stripped, SHA-384 sealed inside archive). Zero items for sale; advisory_only=True."
+        )
+      );
+      viewerRoot.appendChild(body);
+      viewerRoot.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // Render Arsenal Breakdown using CSP-pure SVG bars (zero inline style attributes)
     if (barsRoot && catData.arsenal_breakdown && catData.arsenal_breakdown.length) {
       clearNode(barsRoot);
       var head = makeEl("div", "arsenal-bars-head");
-      head.appendChild(makeEl("span", "", "NUCLIDE 1,008-CREATION ARSENAL BREAKDOWN"));
-      head.appendChild(makeEl("span", "tag-badge tag-badge-emerald", "129 REPOS & SUITES + 879 MODULES"));
+      head.appendChild(makeEl("span", "", "NUCLIDE SOFTWARE & MODULE ARSENAL BREAKDOWN"));
+      head.appendChild(
+        makeEl(
+          "span",
+          "tag-badge tag-badge-emerald",
+          catData.items.length + " PROGRAMS & SUITES + " + (catData.counts.downloadable_on_drive || 0) + " DIRECT DRIVE DOWNLOADS"
+        )
+      );
       barsRoot.appendChild(head);
 
       var maxCnt = 1;
@@ -2356,8 +2443,9 @@
         var it = catData.items[i];
         var fOk = false;
         if (activeFilter === "all") fOk = true;
-        else if (activeFilter === "github-active") fOk = it.origin === "github-active";
-        else if (activeFilter === "github-archive") fOk = it.origin === "github-archive";
+        else if (activeFilter === "downloadable") fOk = Boolean(it.drive_dl);
+        else if (activeFilter === "flagship" || activeFilter === "github-active") fOk = (it.origin === "flagship" || it.origin === "github-active");
+        else if (activeFilter === "archive" || activeFilter === "github-archive") fOk = (it.origin === "archive" || it.origin === "github-archive");
         else if (activeFilter === "drive-vault") fOk = it.origin === "drive-vault";
         else if (activeFilter === "ai-infra") fOk = (it.cat === "ai-infra" || it.cat === "visor");
         else if (activeFilter === "hardware") fOk = (it.cat === "hardware" || it.cat === "os" || it.cat === "bio" || it.cat === "safety");
@@ -2365,7 +2453,7 @@
 
         if (!fOk) continue;
         if (q) {
-          var hay = (it.name + " " + it.vault + " " + it.stack + " " + it.summary).toLowerCase();
+          var hay = (it.name + " " + it.vault + " " + it.stack + " " + it.summary + " " + (it.readme || "")).toLowerCase();
           if (hay.indexOf(q) === -1) continue;
         }
         matched.push(it);
@@ -2375,6 +2463,8 @@
         matched.sort(function (a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
       } else if (sortMode === "stack") {
         matched.sort(function (a, b) { return a.stack.toLowerCase().localeCompare(b.stack.toLowerCase()) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
+      } else if (sortMode === "downloadable") {
+        matched.sort(function (a, b) { return (b.drive_dl ? 1 : 0) - (a.drive_dl ? 1 : 0) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
       }
 
       for (var b = 0; b < filterBtns.length; b += 1) {
@@ -2384,37 +2474,54 @@
       }
 
       if (countEl) {
-        countEl.textContent = "Showing " + matched.length + " of " + catData.items.length + " repositories & suites";
+        countEl.textContent = "Showing " + matched.length + " of " + catData.items.length + " programs & software";
       }
 
       clearNode(gridEl);
       if (!matched.length) {
         var empty = makeEl("article", "atlas-card");
-        empty.appendChild(makeEl("h3", "", "No repositories matched your filter"));
-        empty.appendChild(makeEl("p", "", "Try clearing the search query or switching back to All Repos (129)."));
+        empty.appendChild(makeEl("h3", "", "No programs matched your filter"));
+        empty.appendChild(makeEl("p", "", "Try clearing the search query or switching back to All Software."));
         gridEl.appendChild(empty);
         return;
       }
       for (var j = 0; j < matched.length; j += 1) {
-        var r = matched[j];
-        var card = makeEl("article", r.origin === "github-active" ? "repo-card card-featured" : "repo-card");
-        var top = makeEl("div", "proof-kicker");
-        top.appendChild(makeEl("span", "", r.vault));
-        var badgeCls = r.origin === "drive-vault" ? "tag-badge tag-badge-amber" : "tag-badge tag-badge-emerald";
-        top.appendChild(makeEl("span", badgeCls, r.stack));
-        card.appendChild(top);
-        card.appendChild(makeEl("h3", "", r.name));
-        card.appendChild(makeEl("p", "", r.summary));
-        if (r.url) {
-          var a = makeEl("a", "editorial-link", "Open Public GitHub Repository ->");
-          a.href = r.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          card.appendChild(a);
-        } else {
-          card.appendChild(makeEl("span", "tag-badge", "Preserved in Google Drive / Research Vault"));
-        }
-        gridEl.appendChild(card);
+        (function (r) {
+          var card = makeEl("article", r.origin === "flagship" ? "repo-card card-featured" : "repo-card");
+          var top = makeEl("div", "proof-kicker");
+          top.appendChild(makeEl("span", "", r.drive_dl ? "GOOGLE DRIVE DOWNLOAD" : r.vault));
+          var badgeCls = r.drive_dl ? "tag-badge tag-badge-emerald" : "tag-badge tag-badge-amber";
+          top.appendChild(makeEl("span", badgeCls, r.stack));
+          card.appendChild(top);
+          card.appendChild(makeEl("h3", "", r.name));
+          card.appendChild(makeEl("p", "", r.summary));
+          if (r.files > 0) {
+            card.appendChild(makeEl("span", "tag-badge", r.files + " files | " + r.size_kb + " KB .zip"));
+          }
+          var actions = makeEl("div", "software-card-actions");
+          var inspectBtn = makeEl("button", "software-inspect-btn", "Inspect Program");
+          inspectBtn.type = "button";
+          inspectBtn.addEventListener("click", function () {
+            openProgramViewer(r);
+          });
+          actions.appendChild(inspectBtn);
+
+          if (r.drive_dl) {
+            var dlLink = makeEl("a", "software-dl-btn", "Download (.zip)");
+            dlLink.href = r.drive_dl;
+            dlLink.target = "_blank";
+            dlLink.rel = "noopener noreferrer";
+            actions.appendChild(dlLink);
+          } else if (r.drive_view) {
+            var drvLink = makeEl("a", "software-inspect-btn", "Open Drive Vault ->");
+            drvLink.href = r.drive_view;
+            drvLink.target = "_blank";
+            drvLink.rel = "noopener noreferrer";
+            actions.appendChild(drvLink);
+          }
+          card.appendChild(actions);
+          gridEl.appendChild(card);
+        })(matched[j]);
       }
     }
 
@@ -2437,6 +2544,23 @@
       })(filterBtns[k]);
     }
     renderRepos();
+
+    // Auto-open a specific program if linked via ?program=<slug>
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var reqProg = (params.get("program") || "").trim().toLowerCase();
+      if (reqProg) {
+        for (var pi = 0; pi < catData.items.length; pi += 1) {
+          var cand = catData.items[pi];
+          if ((cand.slug || "").toLowerCase() === reqProg || cand.name.toLowerCase() === reqProg) {
+            openProgramViewer(cand);
+            break;
+          }
+        }
+      }
+    } catch (_e) {
+      // Ignore malformed query string
+    }
   }
 
   /* 10. Interactive Unified Side-by-Side Security OS & 91.26% CFG Min-Cut Simulator (/projects/) */
@@ -2782,6 +2906,503 @@
     }
   }
 
+  /* 12. Dated & Timed Scrolling ABLATION Updates Feed (/ & /ablation/) */
+  function initAblationUpdates() {
+    var upd = window.NUCLIDE_ABLATION_UPDATES;
+    if (!upd || !upd.items || !upd.items.length) return;
+
+    // A. Smooth Auto-Scrolling Dated & Timed Ticker (zero overflow-y:scroll)
+    var tickers = document.querySelectorAll("[data-ablation-ticker]");
+    for (var t = 0; t < tickers.length; t += 1) {
+      (function (mount) {
+        clearNode(mount);
+        var targetHref = mount.getAttribute("data-updates-href") || "#sec-ablation-updates";
+        var shell = makeEl("div", "ablation-ticker-shell");
+        var head = makeEl("div", "ablation-ticker-head");
+        head.appendChild(
+          makeEl(
+            "span",
+            "",
+            "LIVE ABLATION UPDATES STREAM // " + upd.latest_version + " (" + upd.count + " DATED RELEASES)"
+          )
+        );
+        var ctrls = makeEl("div", "ablation-ticker-controls");
+        var pauseBtn = makeEl("button", "ablation-ticker-btn", "Pause Scroll");
+        pauseBtn.type = "button";
+        ctrls.appendChild(pauseBtn);
+        head.appendChild(ctrls);
+        shell.appendChild(head);
+
+        var viewport = makeEl("div", "ablation-ticker-viewport");
+        var track = makeEl("div", "ablation-ticker-track");
+        // Render items twice for seamless continuous horizontal scroll
+        for (var pass = 0; pass < 2; pass += 1) {
+          for (var i = 0; i < upd.items.length; i += 1) {
+            var it = upd.items[i];
+            var link = makeEl("a", "ablation-ticker-item", "");
+            link.href = targetHref;
+            link.appendChild(makeEl("span", "tag-badge tag-badge-emerald", it.date + " " + it.time_cst));
+            link.appendChild(makeEl("strong", "", "[" + it.version + " / " + it.session + "]"));
+            link.appendChild(makeEl("span", "", it.title));
+            track.appendChild(link);
+          }
+        }
+        pauseBtn.addEventListener("click", function () {
+          var paused = track.classList.toggle("is-paused");
+          pauseBtn.textContent = paused ? "Resume Scroll" : "Pause Scroll";
+        });
+        viewport.appendChild(track);
+        shell.appendChild(viewport);
+        mount.appendChild(shell);
+      })(tickers[t]);
+    }
+
+    // B. Full Filterable Dated & Timed Updates Stream (/ablation/)
+    var streamRoot = document.getElementById("ablation-updates-stream");
+    if (!streamRoot) return;
+    var listEl = document.getElementById("ablation-updates-list");
+    var searchEl = document.getElementById("ablation-updates-search");
+    var countEl = document.getElementById("ablation-updates-count");
+    var catBtns = streamRoot.querySelectorAll("[data-upd-cat]");
+    var activeCat = "all";
+
+    function renderStream() {
+      if (!listEl) return;
+      var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
+      var matched = [];
+      for (var i = 0; i < upd.items.length; i += 1) {
+        var it = upd.items[i];
+        if (activeCat !== "all" && it.category !== activeCat) continue;
+        if (q) {
+          var hay = (it.title + " " + it.summary + " " + it.version + " " + it.session + " " + it.metrics + " " + (it.modules || []).join(" ")).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
+        matched.push(it);
+      }
+      for (var b = 0; b < catBtns.length; b += 1) {
+        var on = catBtns[b].getAttribute("data-upd-cat") === activeCat;
+        catBtns[b].classList.toggle("is-active", on);
+        catBtns[b].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      if (countEl) {
+        countEl.textContent = "Showing " + matched.length + " of " + upd.items.length + " dated updates";
+      }
+      clearNode(listEl);
+      for (var j = 0; j < matched.length; j += 1) {
+        var u = matched[j];
+        var card = makeEl("article", "ablation-update-card");
+        var meta = makeEl("div", "ablation-update-meta");
+        meta.appendChild(makeEl("span", "tag-badge tag-badge-emerald", u.date + " | " + u.time_cst));
+        meta.appendChild(makeEl("span", "tag-badge tag-badge-amber", u.version + " (" + u.session + ")"));
+        if (u.commit) {
+          meta.appendChild(makeEl("span", "tag-badge", "SHA " + u.commit));
+        }
+        card.appendChild(meta);
+        card.appendChild(makeEl("h3", "", u.title));
+        card.appendChild(makeEl("p", "", u.summary));
+        if (u.metrics) {
+          card.appendChild(makeEl("div", "ablation-update-metrics", "Verified Proof: " + u.metrics));
+        }
+        if (u.modules && u.modules.length) {
+          var mRow = makeEl("div", "software-viewer-files");
+          for (var mi = 0; mi < u.modules.length; mi += 1) {
+            mRow.appendChild(makeEl("span", "tag-badge", u.modules[mi]));
+          }
+          card.appendChild(mRow);
+        }
+        listEl.appendChild(card);
+      }
+    }
+
+    if (searchEl) searchEl.addEventListener("input", renderStream);
+    for (var k = 0; k < catBtns.length; k += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activeCat = btn.getAttribute("data-upd-cat") || "all";
+          renderStream();
+        });
+      })(catBtns[k]);
+    }
+    renderStream();
+  }
+
+  /* 13. Floating GEM OS ZOE Pop-Up Site Navigation & Research Agent (All 11 Pages) */
+  function initZoePopupAgent() {
+    if (document.getElementById("zoe-popup-fab")) return;
+
+    var navMap = {};
+    var navLinks = document.querySelectorAll("nav.site-nav a, .gem-drive-dock a");
+    for (var n = 0; n < navLinks.length; n += 1) {
+      var a = navLinks[n];
+      var href = a.getAttribute("href") || "";
+      var txt = (a.textContent || "").toLowerCase();
+      if (href.indexOf("projects") !== -1 || txt.indexOf("software") !== -1) navMap.software = href;
+      else if (href.indexOf("ablation") !== -1) navMap.ablation = href;
+      else if (href.indexOf("ai-infra") !== -1) navMap.aiinfra = href;
+      else if (href.indexOf("portfolio") !== -1) navMap.portfolio = href;
+      else if (href.indexOf("research") !== -1) navMap.research = href;
+      else if (href.indexOf("equations") !== -1) navMap.equations = href;
+      else if (href.indexOf("evidence") !== -1) navMap.evidence = href;
+      else if (href.indexOf("capabilities") !== -1) navMap.capabilities = href;
+      else if (href.indexOf("about") !== -1) navMap.about = href;
+      else if (href.indexOf("zoe") !== -1) navMap.zoe = href;
+      else if (txt.indexOf("desktop") !== -1) navMap.home = href;
+    }
+    var isExternalNav = function (u) {
+      return Boolean(u && (u.indexOf("https://") === 0 || u.indexOf("http://") === 0));
+    };
+
+    var corePrograms = [
+      { name: "BARE", slug: "bare", desc: "Memory-safe Rust binary analysis and structured binary format engine (MIT/Apache, NIST SP 800-218 SSDF)." },
+      { name: "aimap", slug: "aimap", desc: "Fast Go vulnerability and exposure scanner for AI and machine-learning infrastructure." },
+      { name: "ablation", slug: "ablation", desc: "ABLATION v3.0 (v2.98.0) + GEM static and symbolic RE platform across 39+ ISAs, 343+ passes, and 7/7 inverse spine." },
+      { name: "Zoe", slug: "zoe", desc: "Unified local-first white-box cognitive workstation, 9-Sister Honeycomb OS, 17 equations, and 27-model local constellation." },
+      { name: "kevlar", slug: "kevlar", desc: "Fail-closed zero-trust Model Context Protocol (MCP) firewall and Content Disarm & Reconstruction proxy." },
+      { name: "cerotto", slug: "cerotto", desc: "Read-only DFIR forensic artifact carver and SHA-384 Merkle evidence ledger." },
+      { name: "SafeConvert", slug: "safeconvert", desc: "Zero-network humanitarian personal-safety converter with AES-256-GCM vault." },
+      { name: "metrix", slug: "metrix", desc: "Evidence-first inventory and navigation tool for large reverse-engineering directories." },
+      { name: "fieldwork", slug: "fieldwork", desc: "CLI research portfolio and problem-matcher across Nuclide Research systems." },
+      { name: "det", slug: "det", desc: "Download Everything Tool multi-accelerator archival media wrapper." },
+      { name: "white-bronco", slug: "white-bronco", desc: "Coordinated vulnerability disclosure (CVD) field guide and PSIRT submission helper." },
+      { name: "guiai-lab", slug: "guiai-lab", desc: "Native GEM/GTK workbench for agent-guided reverse-engineering sessions." }
+    ];
+
+    var sisters = [
+      { name: "Zoe (0,0)", kw: ["zoe", "council", "architecture", "synthesis", "overview"], role: "Central Coordinator & Constitutional Lead" },
+      { name: "Gemma (0,-1)", kw: ["gem", "ui", "design", "svg", "font", "layout", "vector"], role: "GEM 3.0 VDI Vectors & Layout" },
+      { name: "Tosi (1,-1)", kw: ["linux", "os", "uefi", "daemon", "ablation", "pipeline", "binary", "bare"], role: "Systems, UEFI OS & Binary Pipelines" },
+      { name: "Mono (2,-1)", kw: ["security", "audit", "firewall", "kevlar", "cerotto", "verify", "sha", "safety"], role: "1-Bit Formal Verifier & Safety Firewall" },
+      { name: "Tetra (1,0)", kw: ["3d", "cad", "mri", "brain", "hardware", "isa", "ibm", "aimap"], role: "3D Biomechanics, CAD & Multi-ISA Lattice" },
+      { name: "Eliza (0,1)", kw: ["offline", "fast", "edge", "fallback", "zero", "eliza"], role: "Gear-1 Offline Safe-Mode Companion" },
+      { name: "Sage (-1,1)", kw: ["math", "equation", "proof", "kloster", "paper", "theorem", "model"], role: "Exact Symbolic Math & Calibration" },
+      { name: "Flora (-2,1)", kw: ["bio", "botanical", "protein", "medgemma", "glioma", "sequence"], role: "Preclinical Computational Biology (Advisory Only)" },
+      { name: "Lumen (-1,0)", kw: ["voice", "audio", "optics", "fieldglass", "whisper", "midi"], role: "Spectral Optics & Local Audio Studio" }
+    ];
+
+    var fab = makeEl("button", "zoe-popup-fab", "(o_o) ASK ZOE");
+    fab.id = "zoe-popup-fab";
+    fab.type = "button";
+    fab.setAttribute("aria-expanded", "false");
+    fab.setAttribute("aria-controls", "zoe-popup-win");
+    fab.textContent = "ZOE (\u25e0 \u25e1 \u25e0) NAVIGATE";
+
+    var win = makeEl("aside", "zoe-popup-win");
+    win.id = "zoe-popup-win";
+    win.setAttribute("aria-label", "Zoe Website Navigation and Research Agent");
+    win.hidden = true;
+
+    var bar = makeEl("div", "zoe-popup-bar");
+    bar.appendChild(makeEl("span", "", "ZOE (\u25e0 \u25e1 \u25e0) SITE AGENT // 0-CLOUD-TOKEN"));
+    var closeBtn = makeEl("button", "zoe-popup-close", "[X]");
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Close Zoe Agent Popup");
+    bar.appendChild(closeBtn);
+    win.appendChild(bar);
+
+    var body = makeEl("div", "zoe-popup-body");
+    var chips = makeEl("div", "zoe-popup-chips");
+    var quickPrompts = [
+      ["Ablation Updates", "Show latest Ablation updates"],
+      ["BARE & aimap", "Find BARE and aimap software downloads"],
+      ["Software", "Open the Programs and Software library"],
+      ["17 Equations", "Explain Equation 16 and Accessible Volume"],
+      ["Switch SM124", "Switch monitor to Atari SM124"],
+      ["2026 Models", "List new Google and Alibaba local models"]
+    ];
+    for (var qi = 0; qi < quickPrompts.length; qi += 1) {
+      (function (label, promptText) {
+        var cbtn = makeEl("button", "zoe-popup-chip", label);
+        cbtn.type = "button";
+        cbtn.addEventListener("click", function () {
+          handleQuery(promptText);
+        });
+        chips.appendChild(cbtn);
+      })(quickPrompts[qi][0], quickPrompts[qi][1]);
+    }
+    body.appendChild(chips);
+
+    var feed = makeEl("div", "zoe-popup-feed");
+    feed.setAttribute("aria-live", "polite");
+    body.appendChild(feed);
+
+    var form = makeEl("form", "zoe-popup-form");
+    var inp = makeEl("input", "zoe-popup-input");
+    inp.type = "text";
+    inp.placeholder = "Ask Zoe to navigate, find software, or explain...";
+    inp.setAttribute("aria-label", "Ask Zoe");
+    var sendBtn = makeEl("button", "software-dl-btn", "Ask");
+    sendBtn.type = "submit";
+    form.appendChild(inp);
+    form.appendChild(sendBtn);
+    body.appendChild(form);
+
+    body.appendChild(
+      makeEl(
+        "div",
+        "zoe-popup-foot",
+        "Built-in Gear-1 Site Agent (0 external calls) | advisory_only=True | clinical_action_authorized=False | cure_claim=False"
+      )
+    );
+    win.appendChild(body);
+    document.body.appendChild(fab);
+    document.body.appendChild(win);
+
+    var history = [
+      {
+        role: "zoe",
+        text: "Hi! I am Zoe (Gear-1 Built-In Site Navigator). Ask me to find downloadable programs like BARE or aimap, check dated Ablation updates, explain any of the 17 equations or 39 monographs, consult the 9 Sisters, or switch your GEM OS monitor theme.",
+        actions: []
+      }
+    ];
+
+    function renderFeed() {
+      clearNode(feed);
+      var slice = history.slice(-3);
+      for (var i = 0; i < slice.length; i += 1) {
+        var m = slice[i];
+        var box = makeEl("div", "zoe-popup-msg " + (m.role === "user" ? "zoe-popup-msg-user" : "zoe-popup-msg-zoe"));
+        box.appendChild(makeEl("div", "", (m.role === "user" ? "YOU > " : "ZOE > ") + m.text));
+        if (m.actions && m.actions.length) {
+          var aRow = makeEl("div", "zoe-popup-actions");
+          for (var ai = 0; ai < m.actions.length; ai += 1) {
+            var act = m.actions[ai];
+            if (act.href) {
+              var lk = makeEl("a", act.primary ? "software-dl-btn" : "software-inspect-btn", act.label);
+              lk.href = act.href;
+              if (act.external || isExternalNav(act.href)) {
+                lk.target = "_blank";
+                lk.rel = "noopener noreferrer";
+              }
+              aRow.appendChild(lk);
+            } else if (act.onClick) {
+              var b = makeEl("button", "software-inspect-btn", act.label);
+              b.type = "button";
+              b.addEventListener("click", act.onClick);
+              aRow.appendChild(b);
+            }
+          }
+          box.appendChild(aRow);
+        }
+        feed.appendChild(box);
+      }
+    }
+
+    function switchMonitor(mode) {
+      var btn = document.querySelector('[data-set-monitor="' + mode + '"]');
+      if (btn) btn.click();
+    }
+
+    function programHref(slug) {
+      var base = navMap.software || "projects/index.html";
+      return base + (base.indexOf("?") === -1 ? "?program=" : "&program=") + encodeURIComponent(slug);
+    }
+
+    function buildReply(rawQ) {
+      var q = (rawQ || "").trim();
+      var ql = q.toLowerCase();
+      var actions = [];
+
+      // Constitutional clinical safety guard
+      if (/\b(diagnos|prescrib|dosage|treat my|cure my|should i take|medical advice)\b/i.test(ql)) {
+        return {
+          text: "Constitutional Guardrail: Zoe provides open computational research and site navigation only (advisory_only=True, clinical_action_authorized=False, cure_claim=False). Please consult a qualified clinician for medical guidance.",
+          actions: navMap.zoe ? [{ label: "Open Zoe Research Architecture ->", href: navMap.zoe }] : []
+        };
+      }
+
+      // Live GEM OS monitor switching
+      if (/\b(sm124|atari|monochrome|mono)\b/.test(ql)) {
+        switchMonitor("sm124");
+        return {
+          text: "Switched your live GEM OS display to Atari SM124 high-contrast 1-bit monochrome!",
+          actions: [
+            { label: "Switch Back to GEM/3 Teal", onClick: function () { switchMonitor("teal"); } },
+            { label: "Try Phosphor CRT Dark", onClick: function () { switchMonitor("crt"); } }
+          ]
+        };
+      }
+      if (/\b(crt|dark mode|phosphor|night)\b/.test(ql)) {
+        switchMonitor("crt");
+        return {
+          text: "Switched your live GEM OS display to Phosphor CRT Dark mode!",
+          actions: [
+            { label: "Switch to GEM/3 Teal", onClick: function () { switchMonitor("teal"); } },
+            { label: "Switch to Atari SM124", onClick: function () { switchMonitor("sm124"); } }
+          ]
+        };
+      }
+      if (/\b(teal|gem\/3|light mode|default monitor)\b/.test(ql)) {
+        switchMonitor("teal");
+        return {
+          text: "Restored your live GEM OS display to authentic 1986 Digital Research GEM/3 EGA Teal (#007878)!",
+          actions: []
+        };
+      }
+
+      // Dated & Timed Ablation Updates
+      if (/\b(update|changelog|release|what'?s new|latest|v2\.98|session 106|tool gap)\b/.test(ql)) {
+        var upd = window.NUCLIDE_ABLATION_UPDATES;
+        if (upd && upd.items && upd.items.length) {
+          var top = upd.items[0];
+          var second = upd.items[1];
+          var txt = "Latest ABLATION Update (" + top.date + " " + top.time_cst + ", " + top.version + "): " + top.title + ". " + top.metrics + ".";
+          if (second) {
+            txt += " Prior: [" + second.date + " " + second.time_cst + "] " + second.title + ".";
+          }
+          if (navMap.ablation) {
+            actions.push({ label: "Open Ablation Updates Stream ->", href: navMap.ablation + "#sec-ablation-updates", primary: true });
+          }
+          return { text: txt, actions: actions };
+        }
+      }
+
+      // 2026 Multi-Family Local Models
+      if (/\b(model|gemma|qwen|ollama|medgemma|nemotron|gpt-oss|constellation)\b/.test(ql)) {
+        if (navMap.zoe) actions.push({ label: "Open Zoe Constellation ->", href: navMap.zoe, primary: true });
+        if (navMap.ablation) actions.push({ label: "Ablation Updates ->", href: navMap.ablation + "#sec-ablation-updates" });
+        return {
+          text: "Zoe & ABLATION v2.98.0 wire 27 local open-weight models across 10 vendors at zero cloud cost: Google (Gemma 4 26B-A4B MoE/12B/E4B/E2B, MedGemma 2, EmbeddingGemma-Biomed, FunctionGemma, ShieldGemma), Alibaba (Qwen4-35B-A3B MTP, Qwen3-Coder 30B-A3B, Qwen3.5, Qwen3-Embedding), NVIDIA (Nemotron-3.5-Decision, Nemotron-3-Nano), OpenAI (GPT-OSS-20B), IBM Granite 4, Mistral Ministral 3, and Recursive Flint 1.1.",
+          actions: actions
+        };
+      }
+
+      // Program & Software Search (including BARE, aimap, etc.)
+      var catItems = (window.NUCLIDE_REPOS_CATALOG && window.NUCLIDE_REPOS_CATALOG.items) ? window.NUCLIDE_REPOS_CATALOG.items : null;
+      var hits = [];
+      var pool = catItems || corePrograms;
+      for (var i = 0; i < pool.length; i += 1) {
+        var it = pool[i];
+        var nm = it.name.toLowerCase();
+        if (ql.indexOf(nm) !== -1 && nm.length >= 3) {
+          hits.push(it);
+        }
+      }
+      if (hits.length) {
+        var lead = hits[0];
+        var desc = lead.summary || lead.desc || "";
+        var replyTxt = "Found " + hits.length + " program(s): " + lead.name + " - " + desc;
+        if (hits.length > 1) {
+          replyTxt += " Also matched: " + hits[1].name + ".";
+        }
+        var dlUrl = lead.drive_dl || (lead.did ? ("https://drive.google.com/uc?export=download&id=" + lead.did) : "");
+        if (dlUrl) {
+          actions.push({ label: "Download " + lead.name + " (.zip)", href: dlUrl, external: true, primary: true });
+        }
+        actions.push({ label: "Inspect " + lead.name + " ->", href: programHref(lead.slug || lead.name.toLowerCase()), primary: !dlUrl });
+        if (hits.length > 1) {
+          actions.push({ label: "Inspect " + hits[1].name + " ->", href: programHref(hits[1].slug || hits[1].name.toLowerCase()) });
+        }
+        return { text: replyTxt, actions: actions };
+      }
+
+      if (/\b(software|program|download|drive|app|repo|tool)\b/.test(ql)) {
+        if (navMap.software) actions.push({ label: "Open Software & Programs Library ->", href: navMap.software, primary: true });
+        actions.push({ label: "Open Google Drive Folder ->", href: "https://drive.google.com/drive/folders/1picqXkwdvml-lIQcMLUF9YvK36YWiglH", external: true });
+        return {
+          text: "Browse all 144 Nuclide Research Programs & Software (including BARE, aimap, ABLATION, Zoe, KEVLAR, CEROTTO, SafeConvert, metrix, fieldwork, and the Visor Suite) with on-site inspection and direct Google Drive .zip downloads.",
+          actions: actions
+        };
+      }
+
+      // 17 Equations & 39 Monographs
+      var data = window.NUCLIDE_DATA;
+      if (/\b(eq|equation|accessible volume|a_tau|kloster|theorem 15|shannon|tsallis|swellmark|lyapunov)\b/.test(ql)) {
+        var eqTxt = "Nuclide Research publishes 17 verified equations anchored on Accessible Volume A_tau(p) = |{x : p(x) > tau}|, Layer-Cake K_phi(p), Eq. 16/17 White-Box Control Gate, and Theorem 15 cross-family Brier diversity D_K.";
+        if (data && data.equations && data.equations.length) {
+          var numM = ql.match(/\b(?:eq|equation)\s*#?(\d{1,2})\b/);
+          if (numM) {
+            var idx = parseInt(numM[1], 10) - 1;
+            if (idx >= 0 && idx < data.equations.length) {
+              var eq = data.equations[idx];
+              eqTxt = eq.code + " (" + eq.title + "): " + (eq.formula || eq.ascii || "") + " - " + (eq.summary || "");
+            }
+          }
+        }
+        if (navMap.equations) actions.push({ label: "Open 17 Live Equations ->", href: navMap.equations, primary: true });
+        return { text: eqTxt, actions: actions };
+      }
+
+      if (/\b(paper|monograph|research|pdf|publication)\b/.test(ql)) {
+        if (navMap.research) actions.push({ label: "Browse All 39 Monographs ->", href: navMap.research, primary: true });
+        return {
+          text: "All 39 Nuclide Research monographs (#01 through #39) are indexed on the 39 Papers drive with SymPy proofs, visual editions, and cryptographic checksums.",
+          actions: actions
+        };
+      }
+
+      if (/\b(cve|portfolio|resume|cv|army|cisco|cisa)\b/.test(ql)) {
+        if (navMap.portfolio) actions.push({ label: "Open Principal Portfolio ->", href: navMap.portfolio, primary: true });
+        return {
+          text: "Nicholas Michael Kloster's Principal Portfolio documents 6 assigned CVEs (up to CVSS 9.0 Critical), CISA ICSA-25-140-11, 4 Cisco hardening credits, U.S. Army SSG record, and a client-side CV/Dossier generator.",
+          actions: actions
+        };
+      }
+
+      if (/\b(infra|515|wires|osint|ollama|vllm|vector|mcp)\b/.test(ql)) {
+        if (navMap.aiinfra) actions.push({ label: "Open 515 AI/LLM Infra Atlas ->", href: navMap.aiinfra, primary: true });
+        return {
+          text: "The AI/LLM Infrastructure Atlas covers 33 categories, 111 platforms, 12 full Nuclide Wires stories, and 515 searchable field reports.",
+          actions: actions
+        };
+      }
+
+      // Default: 9-Sister Honeycomb Routing + Site Navigation
+      var scored = [];
+      for (var si = 0; si < sisters.length; si += 1) {
+        var sc = 0;
+        for (var ki = 0; ki < sisters[si].kw.length; ki += 1) {
+          if (ql.indexOf(sisters[si].kw[ki]) !== -1) sc += 1;
+        }
+        if (sc > 0) scored.push({ s: sisters[si], sc: sc });
+      }
+      scored.sort(function (a, b) { return b.sc - a.sc; });
+      var leadSis = scored.length ? scored[0].s : sisters[0];
+      if (navMap.software) actions.push({ label: "Software Library ->", href: navMap.software, primary: true });
+      if (navMap.ablation) actions.push({ label: "Ablation Updates ->", href: navMap.ablation + "#sec-ablation-updates" });
+      if (navMap.zoe) actions.push({ label: "Zoe & 9 Sisters ->", href: navMap.zoe });
+      return {
+        text: "9-Sister Council routed your query to " + leadSis.name + " (" + leadSis.role + "). Try asking for a specific program (BARE, aimap, ABLATION, KEVLAR), 'Ablation updates', 'Equation 16', '39 papers', or 'Switch to Atari SM124'.",
+        actions: actions
+      };
+    }
+
+    function handleQuery(rawText) {
+      var q = (rawText || "").trim();
+      if (!q) return;
+      history.push({ role: "user", text: q, actions: [] });
+      var ans = buildReply(q);
+      history.push({ role: "zoe", text: ans.text, actions: ans.actions || [] });
+      renderFeed();
+    }
+
+    fab.addEventListener("click", function () {
+      var willOpen = win.hidden;
+      win.hidden = !willOpen;
+      fab.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (willOpen) {
+        renderFeed();
+        inp.focus();
+      }
+    });
+    closeBtn.addEventListener("click", function () {
+      win.hidden = true;
+      fab.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !win.hidden) {
+        win.hidden = true;
+        fab.setAttribute("aria-expanded", "false");
+      }
+    });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var val = inp.value;
+      inp.value = "";
+      handleQuery(val);
+    });
+    renderFeed();
+  }
+
   function bootAll() {
     initGemAesDesktop();
     initAtlasSwitcher();
@@ -2796,6 +3417,8 @@
     initReposArsenal();
     initSecurityOsSimulator();
     initAiInfraAtlas();
+    initAblationUpdates();
+    initZoePopupAgent();
   }
 
   if (document.readyState === "loading") {

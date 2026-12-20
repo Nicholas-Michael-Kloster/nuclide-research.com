@@ -36,7 +36,7 @@ const DELETED_COMMERCIAL_PATHS = [
 const EXPECTED_NAV = [
   "Desktop",
   "Portfolio",
-  "Repos & Drive",
+  "Software",
   "AI/LLM Infra",
   "Ablation",
   "Zoe",
@@ -177,6 +177,7 @@ test("v51 GEM OS structure: exact 11 HTML routes, zero commercial/GitHub-Pages f
 
   for (const jsRel of [
     "assets/nuclide-data.js",
+    "assets/nuclide-ablation-updates.js",
     "assets/nuclide-repos-catalog.js",
     "assets/nuclide-ai-infra.js",
     "assets/nuclide-app.js"
@@ -253,15 +254,19 @@ test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 3
   }
 });
 
-test("All 39 monographs (#01..#39), 17 equations (eq01..eq17), 129 repos, 515 AI/LLM findings, and 5 social channels exist", () => {
+test("All 39 monographs (#01..#39), 17 equations (eq01..eq17), 144 programs (incl. BARE & aimap), dated Ablation updates, 515 AI/LLM findings, and 5 social channels exist", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const reposJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-repos-catalog.js"), "utf8");
+  const updatesJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-ablation-updates.js"), "utf8");
   const aiInfraJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-ai-infra.js"), "utf8");
   const researchHtml = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
   const equationsHtml = fs.readFileSync(path.join(REPO_ROOT, "equations/index.html"), "utf8");
   const portfolioHtml = fs.readFileSync(path.join(REPO_ROOT, "portfolio/index.html"), "utf8");
 
-  assert.ok(reposJs.includes('"total_repos_and_suites":129'), "nuclide-repos-catalog.js missing 129 total repos");
+  assert.ok(reposJs.includes('"total_repos_and_suites":144'), "nuclide-repos-catalog.js missing 144 total programs");
+  assert.ok(reposJs.includes('"name":"BARE"'), "nuclide-repos-catalog.js missing BARE program");
+  assert.ok(reposJs.includes('"name":"aimap"'), "nuclide-repos-catalog.js missing aimap program");
+  assert.ok(updatesJs.includes("NUCLIDE_ABLATION_UPDATES"), "nuclide-ablation-updates.js missing global payload");
   assert.ok(reposJs.includes('"github_public_total":34'), "nuclide-repos-catalog.js missing 34 GitHub public repos");
   assert.equal(/cnidarian-apoptosis/i.test(reposJs), false, "cnidarian-apoptosis-survey must remain removed from catalog");
   assert.ok(aiInfraJs.includes('"posts": 515') || aiInfraJs.includes('"posts":515'), "nuclide-ai-infra.js missing 515 field reports");

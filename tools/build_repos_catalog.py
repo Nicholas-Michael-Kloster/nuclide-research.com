@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
-"""Generate `assets/nuclide-repos-catalog.js` uniting all 34 Public GitHub Repositories
-and 95 Google Drive / Research Drive / Workstation Repositories & Studios (129 total repos/suites,
-plus the 1,008-item Nuclide Creations & Modules breakdown) for Nicholas Michael Kloster's GEM OS Master Portfolio.
+"""Generate `assets/nuclide-repos-catalog.js` uniting all Nuclide Research Programs & Software
+(active software, reference archives, workstation utilities including BARE and aimap, and
+Google Drive audited downloadable releases) for Nicholas Michael Kloster's GEM OS Portfolio.
 """
 
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-GH_BASE = "https://github.com/Nicholas-Michael-Kloster/"
+DRIVE_MANIFEST_PATH = REPO_ROOT / "tools" / "drive_software_manifest.json"
+DEFAULT_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1picqXkwdvml-lIQcMLUF9YvK36YWiglH"
+
+
+def _prog_slug(name: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9._-]+", "-", name).strip("-").lower()
 
 # 1. All 16 Active Public GitHub Repositories (verified HTTP 200 & visibility=public)
 GITHUB_ACTIVE: list[tuple[str, str, str, str]] = [
@@ -152,6 +158,22 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("Zoe Swellmark Forge", "ai", "Antigravity Plugin // zoe-swellmark-forge", "Python / Lyapunov SHA-384", "Recursive self-improving multi-agent workflow orchestrator enforcing monotone Lyapunov descent V(s_{t+1}) < V(s_t) and Brier-Hedge 9-Sister ledger."),
     ("Honeycomb Rooms & Rose-Petal Manager", "gem", "Antigravity Plugin // honeycomb-rooms", "Python / Ptyxis / Hex Grid", "Color-coded terminal room manager mapping isolated developer rooms onto the 9-Sister flat-topped hexagonal grid."),
     ("Unified Side-by-Side Security OS", "os", "Workstation // /home/cowboy/bin/zoe-security-os", "Bash / Python / KVM / GEM", "One-command 5-plane security operating system uniting ABLATION, Zoe 12-server brain, GEM OS 4 MB UMA airlock, KEVLAR, CEROTTO, and BYO-AI."),
+    # Additional Verified Nuclide Research Software & Programs (Workstation + Google Drive Releases)
+    ("BARE", "security", "Google Drive // Nuclide Software", "Rust / Binary Analysis", "Memory-safe Rust binary analysis and structured binary format inspection engine engineered to NIST SP 800-218 SSDF and CISA Secure by Design standards (MIT/Apache)."),
+    ("aimap", "ai-infra", "Google Drive // Nuclide Software", "Go / AI Infrastructure Scanner", "Fast Go vulnerability and posture scanner for AI and machine-learning infrastructure endpoints, adjacency graphs, and deployment exposure profiles."),
+    ("det", "gem", "Google Drive // Nuclide Software", "Python / Shell / yt-dlp", "Download Everything Tool wrapping yt-dlp with automatic multi-accelerator routing for reliable archival media capture."),
+    ("fieldwork", "papers", "Google Drive // Nuclide Software", "Python / Research CLI", "Command-line research portfolio and problem-matcher connecting technical challenges to verified Nuclide Research systems and evidence."),
+    ("metrix", "security", "Google Drive // Nuclide Software", "Python / RE Corpus Indexer", "Evidence-first inventory and navigation tool for large reverse-engineering directories without executing collected artifacts."),
+    ("white-bronco", "security", "Google Drive // Nuclide Software", "Markdown / Python / CVD", "Coordinated vulnerability disclosure (CVD) field guide, PSIRT intake templates, and evidence-signing helpers for independent security researchers."),
+    ("guiai-lab", "gem", "Google Drive // Nuclide Software", "Python / GTK / GEM", "Separately staged native GEM/GTK desktop workbench for agent-guided reverse-engineering and session telemetry."),
+    ("word-uniqueness", "papers", "Google Drive // Nuclide Software", "Python / Corpus Linguistics", "Clean-room lexical uniqueness U_K and prosodic surprise measurement toolkit supporting Nuclide Swellmark research."),
+    ("RE-BOOK", "papers", "Google Drive // Nuclide Software", "Markdown / Technical Book", "Structured reverse-engineering reference manuscript, chapter outlines, glossary, and multi-ISA analysis notes."),
+    ("Dorothy Brain Observatory", "bio", "Google Drive // Nuclide Software", "WebGL2 / MNI152 / Python", "Standalone interactive 240,376-triangle ICBM152 3D cortex and MNI152 MRI slicing research observatory (strictly non-clinical)."),
+    ("ablation-brand-kit", "gem", "Google Drive // Nuclide Software", "SVG / PNG / GEM Brand", "Pixel-crisp ABLATION woven-diamond desktop icon sheets, repo banners, and monochrome vector marks."),
+    ("ablation-embedded-cdo", "security", "Google Drive // Nuclide Software", "Python / Xilinx Versal CDO", "Focused pure-stdlib Xilinx Versal Configuration Data Object (CDO) and PDI binary parser research suite."),
+    ("ablation-xilinx-npi", "security", "Google Drive // Nuclide Software", "Python / Versal NPI", "Static analyzer for Xilinx Versal Network-on-Chip and NPI register programming sequences."),
+    ("ablation-workbench", "gem", "Google Drive // Nuclide Software", "Python / Desktop UI", "Native ABLATION desktop exploration shell with ring maps, symbol inspection, and static triage panels."),
+    ("zoe-voice-re", "ai", "Google Drive // Nuclide Software", "Python / Audio / RE Bridge", "Voice-driven reverse-engineering and acoustic telemetry companion linking local speech synthesis to binary inspection."),
 ]
 
 
@@ -201,62 +223,92 @@ def compress_woven_diamond_svg() -> None:
 def main() -> int:
     compress_woven_diamond_svg()
 
-    items: list[dict[str, str]] = []
+    drive_programs: dict[str, dict] = {}
+    drive_folder_url = DEFAULT_DRIVE_FOLDER_URL
+    if DRIVE_MANIFEST_PATH.is_file():
+        mdata = json.loads(DRIVE_MANIFEST_PATH.read_text(encoding="utf-8"))
+        drive_programs = mdata.get("programs") or {}
+        drive_folder_url = str(mdata.get("drive_folder_url") or DEFAULT_DRIVE_FOLDER_URL)
+
+    def _enrich(entry: dict) -> dict:
+        meta = drive_programs.get(entry["name"])
+        entry["slug"] = _prog_slug(entry["name"])
+        if meta and meta.get("drive_id"):
+            entry["did"] = str(meta["drive_id"])
+            entry["files"] = int(meta.get("files_count") or 0)
+            entry["size_kb"] = float(meta.get("zip_kb") or 0.0)
+            entry["sha384"] = str(meta.get("sha384") or "")[:16]
+            sfiles = [f for f in (meta.get("sample_files") or []) if len(f) <= 44][:4]
+            if sfiles:
+                entry["sample_files"] = sfiles
+            rm = str(meta.get("readme_excerpt") or "").strip()
+            if rm and rm[:40].lower() not in entry["summary"].lower():
+                entry["readme"] = rm[:135]
+        return entry
+
+    items: list[dict] = []
     for name, cat, stack, summary in GITHUB_ACTIVE:
         items.append(
-            {
-                "name": name,
-                "cat": cat,
-                "origin": "github-active",
-                "vault": "GitHub Public (Active)",
-                "stack": stack,
-                "summary": summary,
-                "url": GH_BASE + name,
-            }
+            _enrich(
+                {
+                    "name": name,
+                    "cat": cat,
+                    "origin": "flagship",
+                    "vault": "Nuclide Flagship Software",
+                    "stack": stack,
+                    "summary": summary,
+                }
+            )
         )
     for name, cat, stack, summary in GITHUB_ARCHIVES:
         items.append(
-            {
-                "name": name,
-                "cat": cat,
-                "origin": "github-archive",
-                "vault": "GitHub Public (Archive)",
-                "stack": stack,
-                "summary": summary,
-                "url": GH_BASE + name,
-            }
+            _enrich(
+                {
+                    "name": name,
+                    "cat": cat,
+                    "origin": "archive",
+                    "vault": "Nuclide Reference Software",
+                    "stack": stack,
+                    "summary": summary,
+                }
+            )
         )
     for name, cat, vault, stack, summary in DRIVE_AND_LOCAL_REPOS:
         items.append(
-            {
-                "name": name,
-                "cat": cat,
-                "origin": "drive-vault",
-                "vault": vault,
-                "stack": stack,
-                "summary": summary,
-                "url": "",
-            }
+            _enrich(
+                {
+                    "name": name,
+                    "cat": cat,
+                    "origin": "drive-vault",
+                    "vault": vault,
+                    "stack": stack,
+                    "summary": summary,
+                }
+            )
         )
 
+    downloadable_count = sum(1 for it in items if it.get("did"))
     payload = {
-        "contract": "nuclide-master-repos-catalog/v51",
+        "contract": "nuclide-master-software-catalog/v52",
+        "drive_folder_url": drive_folder_url,
         "counts": {
             "total_repos_and_suites": len(items),
+            "total_programs": len(items),
+            "downloadable_on_drive": downloadable_count,
             "github_public_total": len(GITHUB_ACTIVE) + len(GITHUB_ARCHIVES),
             "github_active": len(GITHUB_ACTIVE),
             "github_archives": len(GITHUB_ARCHIVES),
             "google_drive_and_workstation": len(DRIVE_AND_LOCAL_REPOS),
-            "indexed_modules_and_tools_total": 1008,
+            "indexed_modules_and_tools_total": 1023,
         },
         "arsenal_breakdown": [
-            {"label": "ABLATION Static & Symbolic Analyzers", "count": 432},
+            {"label": "ABLATION Static & Symbolic Analyzers", "count": 436},
             {"label": "GEM 3.0 & Spatial IR Modules", "count": 220},
-            {"label": "Deterministic Verification Suites", "count": 89},
-            {"label": "Google Drive & Workstation Systems", "count": len(DRIVE_AND_LOCAL_REPOS)},
-            {"label": "Monographs, Visual Editions & Decks", "count": 56},
-            {"label": "Zoe Monorepo & 9-Sister Components", "count": 49},
-            {"label": "Public GitHub Repositories (16 Active + 18 Archive)", "count": 34},
+            {"label": "Deterministic Verification Suites", "count": 90},
+            {"label": "Google Drive & Workstation Programs", "count": len(DRIVE_AND_LOCAL_REPOS)},
+            {"label": "Monographs, Visual Editions & Decks", "count": 57},
+            {"label": "Zoe Monorepo & 9-Sister Components", "count": 52},
+            {"label": "Nuclide Flagship & Reference Software", "count": len(GITHUB_ACTIVE) + len(GITHUB_ARCHIVES)},
             {"label": "Interactive Browser & GEM Studios", "count": 33},
         ],
         "items": items,
@@ -264,7 +316,7 @@ def main() -> int:
 
     out_js = REPO_ROOT / "assets" / "nuclide-repos-catalog.js"
     js_str = (
-        f"/* Nuclide Research v51 - Complete GitHub ({len(GITHUB_ACTIVE) + len(GITHUB_ARCHIVES)}) + Google Drive & Workstation ({len(DRIVE_AND_LOCAL_REPOS)}) Repositories Catalog */\n"
+        f"/* Nuclide Research v51 - Complete Programs & Software Catalog ({len(items)} programs, {downloadable_count} direct Google Drive downloads) */\n"
         "window.NUCLIDE_REPOS_CATALOG = "
         + json.dumps(payload, ensure_ascii=True, separators=(",", ":"))
         + ";\n"
@@ -272,7 +324,7 @@ def main() -> int:
     out_js.write_text(js_str, encoding="utf-8")
     print(
         f"Built {out_js.relative_to(REPO_ROOT)} ({len(js_str.encode('utf-8')):,} bytes, "
-        f"{len(items)} repositories & suites)"
+        f"{len(items)} programs & software, {downloadable_count} Drive downloads)"
     )
     return 0
 

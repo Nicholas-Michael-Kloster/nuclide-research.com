@@ -2752,6 +2752,378 @@ html[data-gem-monitor="crt"] summary {
   }
 }
 
+/* =====================================================================
+   ABLATION DATED & TIMED SCROLLING UPDATES + SOFTWARE VIEWER + ZOE POPUP
+   Zero overflow-y:auto/scroll (no nested scrollables) | 3-Monitor GEM OS
+   ===================================================================== */
+.ablation-ticker-shell {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--border);
+  margin-bottom: 18px;
+}
+
+.ablation-ticker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ablation-ticker-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ablation-ticker-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ablation-ticker-viewport {
+  overflow: hidden;
+  padding: 10px 0;
+  background: var(--bg-soft, var(--surface));
+}
+
+.ablation-ticker-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  align-items: center;
+  animation: ablationTickerScroll 48s linear infinite;
+}
+
+.ablation-ticker-viewport:hover .ablation-ticker-track,
+.ablation-ticker-track.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes ablationTickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ablation-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.ablation-ticker-item:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ablation-updates-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.ablation-update-card {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  padding: 16px;
+  box-shadow: 3px 3px 0 var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ablation-update-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.ablation-update-metrics {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 7px 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-alt, var(--bg-soft));
+  color: var(--ink);
+}
+
+/* On-Site GEM OS Software Program Viewer Modal */
+.software-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.software-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 2px solid var(--border);
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.software-dl-btn:hover {
+  filter: brightness(1.08);
+}
+
+.software-inspect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.software-inspect-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.software-viewer-panel {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--border);
+  margin: 18px 0 22px;
+}
+
+.software-viewer-panel[hidden] {
+  display: none;
+}
+
+.software-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.software-viewer-body {
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.software-viewer-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.software-viewer-close {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Floating GEM OS ZOE Pop-Up Agent (All 11 Pages) */
+.zoe-popup-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 2px solid var(--border);
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--border);
+  cursor: pointer;
+}
+
+.zoe-popup-fab:hover {
+  filter: brightness(1.08);
+}
+
+.zoe-popup-win {
+  position: fixed;
+  right: 16px;
+  bottom: 66px;
+  width: min(410px, calc(100vw - 24px));
+  z-index: 960;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--border);
+}
+
+.zoe-popup-win[hidden] {
+  display: none;
+}
+
+.zoe-popup-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.zoe-popup-close {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 1px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.zoe-popup-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zoe-popup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.zoe-popup-chip {
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt, var(--bg-soft));
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.zoe-popup-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.zoe-popup-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.zoe-popup-msg {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt, var(--bg-soft));
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.zoe-popup-msg-user {
+  border-left: 3px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.zoe-popup-msg-zoe {
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.zoe-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.zoe-popup-form {
+  display: flex;
+  gap: 6px;
+}
+
+.zoe-popup-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.zoe-popup-foot {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted, var(--ink));
+  opacity: 0.85;
+}
+
+@media print {
+  .zoe-popup-fab,
+  .zoe-popup-win {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -32,7 +32,7 @@ ROUTES = [
 EXPECTED_NAV = [
     "Desktop",
     "Portfolio",
-    "Repos & Drive",
+    "Software",
     "AI/LLM Infra",
     "Ablation",
     "Zoe",
@@ -148,13 +148,17 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "safe_zeroized": "ZEROIZED" in safe_out,
     }
 
-    # 2. /projects/: 129-Repo GitHub + Google Drive Explorer + 1,008 Arsenal Bars + 91.26% Security OS Simulator + Lightbox
+    # 2. /projects/: 144-Program Software Directory (incl. BARE & aimap) + On-Site Viewer + Drive Downloads + Security OS + Lightbox
     page.goto(f"{base_url}/projects/", wait_until="networkidle")
     arsenal_bars = page.locator("#repos-arsenal-bars svg rect").count()
     repos_initial = page.locator("#repos-count-label").inner_text().strip()
     page.locator('[data-repo-filter="drive-vault"]').click()
     repos_drive = page.locator("#repos-count-label").inner_text().strip()
     page.locator('[data-repo-filter="all"]').click()
+    page.fill("#repos-search-input", "BARE")
+    repos_bare = page.locator("#repos-count-label").inner_text().strip()
+    page.locator(".software-inspect-btn").first.click()
+    viewer_vis = page.locator("#software-viewer-panel").is_visible()
     page.fill("#repos-search-input", "VisorGraph")
     repos_search = page.locator("#repos-count-label").inner_text().strip()
     page.locator("#repos-reset-btn").click()
@@ -184,13 +188,15 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     }""")
     page.keyboard.press("Escape")
     closed_ok = not lightbox.is_visible()
-    checks["projects_130repos_secos_and_lightbox"] = {
+    checks["projects_144software_secos_and_lightbox"] = {
         "passed": (
             arsenal_bars == 8
-            and "129 of 129" in repos_initial
-            and "95 of 129" in repos_drive
-            and "1 of 129" in repos_search
-            and "129 of 129" in repos_reset
+            and "144 of 144" in repos_initial
+            and "110 of 144" in repos_drive
+            and "1 of 144" in repos_search
+            and "144 of 144" in repos_reset
+            and ("1 of 144" in repos_bare or "2 of 144" in repos_bare or "3 of 144" in repos_bare)
+            and viewer_vis
             and secos_after != secos_before
             and filter_ok
             and opened_ok
@@ -200,6 +206,8 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "arsenal_bars": arsenal_bars,
         "repos_initial": repos_initial,
         "repos_drive": repos_drive,
+        "repos_bare": repos_bare,
+        "viewer_vis": viewer_vis,
         "repos_search": repos_search,
         "lightbox_ok": opened_ok and closed_ok,
     }
@@ -287,8 +295,19 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "first_id_desc": first_id_desc,
     }
 
-    # 6. /ablation/: click non-default [data-cp-tab] -> aria-selected="true" and panel switches
+    # 6. /ablation/: dated Ablation Updates stream + non-default [data-cp-tab] + Zoe Pop-Up Agent
     page.goto(f"{base_url}/ablation/", wait_until="networkidle")
+    upd_cards = page.locator("#ablation-updates-list .ablation-update-card").count()
+    ticker_items = page.locator(".ablation-ticker-item").count()
+    page.locator("#zoe-popup-fab").click()
+    zoe_popup_vis = page.locator("#zoe-popup-win").is_visible()
+    page.fill(".zoe-popup-input", "Find BARE and aimap")
+    page.locator(".zoe-popup-form button[type='submit']").click()
+    zoe_reply_txt = page.locator(".zoe-popup-feed").inner_text()
+    zoe_found_bare = "BARE" in zoe_reply_txt
+    page.locator(".zoe-popup-close").click()
+    zoe_closed = not page.locator("#zoe-popup-win").is_visible()
+
     tabs = page.locator("[data-cp-tab]")
     target_tab = None
     target_key = ""
@@ -305,9 +324,12 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         cp_ok = is_selected and panel.is_visible() and (panel.get_attribute("hidden") is None)
     else:
         cp_ok = False
-    checks["ablation_cyber_physical_tabs"] = {
-        "passed": cp_ok,
+    checks["ablation_updates_zoe_popup_and_tabs"] = {
+        "passed": cp_ok and upd_cards >= 5 and ticker_items >= 10 and zoe_popup_vis and zoe_found_bare and zoe_closed,
         "selected_key": target_key,
+        "upd_cards": upd_cards,
+        "ticker_items": ticker_items,
+        "zoe_popup_ok": zoe_popup_vis and zoe_found_bare and zoe_closed,
     }
 
     # 7. /zoe/: click [data-sister-key="sage"] + 0-token router + Lab Redaction
