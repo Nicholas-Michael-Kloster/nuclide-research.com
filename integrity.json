@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-20T03:01:29Z",
+  "generated_at": "2026-12-20T03:10:24Z",
   "hash_algorithm": "SHA-384",
   "file_count": 99,
-  "merkle_root_sha384": "e8b9cd05af4421fdc9a738d43a7d03ed11543e9101fc929c8b7be012c07e1ba5113fbd88fa1b40811b144ac732d6944c",
+  "merkle_root_sha384": "0d85d57e2ff38d0e1a0054b7106f3ec0533da82997b7d27b523084acde620c1837881f95eaf32f40994b3057b4e31c40",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -353,10 +353,10 @@
     },
     {
       "path": "assets/nuclide-y2k-ads.js",
-      "size_bytes": 70940,
-      "sha256": "1d44fe88218143b992efacf69c67a3f4b6ba56c7cd76fc77bd197e6f1c820e73",
-      "sha384": "5a18baaf31f9154dc3ef3999987b3f96bc2f216d70869c69ace71bcc7c3a436101b30c813c49972e28354a03a3eb6235",
-      "sri": "sha384-Whi6rzH5FU3D7zmZmHs/lrwvIW1whpxprOcbzHw6Q2EBswyBPEmXLig1SgOj62I1"
+      "size_bytes": 70804,
+      "sha256": "359843b00f0a0fde4dae98df231b4434ba7263f0f6fe10aded9f346d026ac0b8",
+      "sha384": "b0f4d79f0e09f71e80b8a6504b8a3f8375f16ccb6ee708c289ab16e28edea761d96754067ec7d2ed387ff0607425231a",
+      "sri": "sha384-sPTXnw4J9x6AuKZQS4o/g3XxbMtu5wjCiasW4o7ep2HZZ1QGfsfS7Th/8GB0JSMa"
     },
     {
       "path": "assets/screenshots/cli-ci-gate.webp",
@@ -598,10 +598,10 @@
     },
     {
       "path": "luxury.css",
-      "size_bytes": 98924,
-      "sha256": "09e3a3917b785c868113474c1a97ad0e561d8a3dbdc2bdb1dcbaf5ef8caae224",
-      "sha384": "abab0dd51c513c731e6b7351b7527897dea6402dbe1ce0be1a98bac074e7133c30afeb16db077beecf53afc8095d19df",
-      "sri": "sha384-q6sN1RxRPHMea3NRt1J4l96mQC2+HOC+Gpi6wHTnEzwwr+sW2wd77s9Tr8gJXRnf"
+      "size_bytes": 98996,
+      "sha256": "66c18b32797698396dc86412eecf2bb93c2873b6694bd1161285fb19c9852c73",
+      "sha384": "5182b1bd4848c9203448586c6bea8c26e109bc181278d045d78c27adadcc932a23db36d705ae4aae1f7daa7ac460b661",
+      "sri": "sha384-UYKxvUhIySA0SFhsa+qMJuEJvBgSeNBF14wnra3Mkyoj2zbXBa5Krh99qnrEYLZh"
     },
     {
       "path": "maskable-icon-512x512.png",

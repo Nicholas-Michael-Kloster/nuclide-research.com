@@ -1202,7 +1202,7 @@
       }
     });
     root.appendChild(inp);
-    root.appendChild(makeEl("div", "y2k-el-fine", "*100% SATIRE (ADVISORY ONLY)"));
+    root.appendChild(makeEl("div", "y2k-el-fine", "*1966 MAINFRAME DEMO (ADVISORY ONLY)"));
     return root;
   }
 
@@ -1222,28 +1222,28 @@
     { id: "tarot-cd", label: "TAROT + CD-ROM", teaser: "FREE* 9,000 HOURS OF HYPER-NET CD-ROM + MADAME ZORA Y2K TAROT!!", build: buildTarotPlusCdAd }
   ];
 
-  function createFakePopupModal(initialIdx, onHideAll) {
+  function createPopupModal(initialIdx, onHideAll) {
     var modalIdx = ((initialIdx % AD_SLOTS.length) + AD_SLOTS.length) % AD_SLOTS.length;
 
     var backdrop = makeEl("div", "y2k-pop-backdrop");
-    backdrop.id = "y2k-fake-popup-modal";
+    backdrop.id = "y2k-popup-modal";
     backdrop.setAttribute("role", "dialog");
     backdrop.setAttribute("aria-modal", "true");
-    backdrop.setAttribute("aria-label", "Retro 1999 Fake Y2K Parody Pop-Up Advertisement");
+    backdrop.setAttribute("aria-label", "Retro 1999 Y2K Pop-Up Window");
     backdrop.hidden = true;
 
     var win = makeEl("div", "y2k-pop-win");
 
     var tbar = makeEl("div", "y2k-pop-tbar");
-    var titleEl = makeEl("span", "y2k-pop-title", "NETSCAPE '99 FAKE POP-UP // " + AD_SLOTS[modalIdx].label);
+    var titleEl = makeEl("span", "y2k-pop-title", "HYPERBANNER '99 // " + AD_SLOTS[modalIdx].label);
     var closeX = makeEl("button", "y2k-pop-x", "[X]");
     closeX.type = "button";
-    closeX.setAttribute("aria-label", "Close fake Y2K pop-up ad");
+    closeX.setAttribute("aria-label", "Close Y2K pop-up window");
     tbar.appendChild(titleEl);
     tbar.appendChild(closeX);
     win.appendChild(tbar);
 
-    var notice = makeEl("div", "y2k-pop-notice", "100% FAKE Y2K PARODY AD - INTERACTIVE ART - NOTHING FOR SALE");
+    var notice = makeEl("div", "y2k-pop-notice", "NETSCAPE NAVIGATOR 4.7 // 56K DIAL-UP // INTERACTIVE '99 WEB ART");
     win.appendChild(notice);
 
     var stageWrap = makeEl("div", "y2k-pop-stagewrap");
@@ -1254,7 +1254,7 @@
     var foot = makeEl("div", "y2k-pop-foot");
     var prevBtn = makeEl("button", "y2k-pop-ctl", "<< PREV");
     prevBtn.type = "button";
-    var nextBtn = makeEl("button", "y2k-pop-ctl y2k-pop-ctl-hot", "NEXT FAKE AD >>");
+    var nextBtn = makeEl("button", "y2k-pop-ctl y2k-pop-ctl-hot", "NEXT AD >>");
     nextBtn.type = "button";
     var hideBtn = makeEl("button", "y2k-pop-ctl", "HIDE ADS");
     hideBtn.type = "button";
@@ -1273,7 +1273,7 @@
       modalIdx = ((i % AD_SLOTS.length) + AD_SLOTS.length) % AD_SLOTS.length;
       clearNode(stage);
       stage.appendChild(AD_SLOTS[modalIdx].build());
-      titleEl.textContent = "FAKE POP-UP (" + (modalIdx + 1) + "/" + AD_SLOTS.length + ") // " + AD_SLOTS[modalIdx].label;
+      titleEl.textContent = "HYPERBANNER '99 (" + (modalIdx + 1) + "/" + AD_SLOTS.length + ") // " + AD_SLOTS[modalIdx].label;
     }
 
     function openModal(i) {
@@ -1309,14 +1309,14 @@
     var idx = ((initialIdx % AD_SLOTS.length) + AD_SLOTS.length) % AD_SLOTS.length;
     var strip = makeEl("aside", "y2k-mobile-banner");
     strip.id = "y2k-mobile-banner";
-    strip.setAttribute("aria-label", "Mobile Retro 1999 Fake Y2K Parody Pop-Up Banner");
+    strip.setAttribute("aria-label", "Mobile Retro 1999 Y2K Web Banner");
 
     var topBar = makeEl("div", "y2k-mob-tbar");
-    topBar.appendChild(makeEl("span", "y2k-mob-tag", "FAKE '99 POP-UP AD (PARODY - FREE)"));
+    topBar.appendChild(makeEl("span", "y2k-mob-tag", "HYPERBANNER '99 // 56K EDITION"));
     var dismissClicks = 0;
     var topClose = makeEl("button", "y2k-mob-x", "x");
     topClose.type = "button";
-    topClose.setAttribute("aria-label", "Dismiss mobile fake Y2K banner");
+    topClose.setAttribute("aria-label", "Dismiss mobile Y2K banner");
     topBar.appendChild(topClose);
     strip.appendChild(topBar);
 
@@ -1324,7 +1324,7 @@
     var badge = makeEl("div", "y2k-mob-badge", "99!");
     var copy = makeEl("div", "y2k-mob-copy");
     var headline = makeEl("div", "y2k-mob-hl", "");
-    var sub = makeEl("div", "y2k-mob-sub", "Tap OPEN POP-UP for all 10 interactive fake 1999 Y2K ads on mobile!");
+    var sub = makeEl("div", "y2k-mob-sub", "Tap CLICK HERE for interactive 1999 Y2K Web Classics!");
     copy.appendChild(headline);
     copy.appendChild(sub);
     row.appendChild(badge);
@@ -1332,7 +1332,7 @@
     strip.appendChild(row);
 
     var actRow = makeEl("div", "y2k-mob-acts");
-    var openBtn = makeEl("button", "y2k-mob-open", "OPEN FAKE POP-UP!!");
+    var openBtn = makeEl("button", "y2k-mob-open", "CLICK HERE!!");
     openBtn.type = "button";
     var nextBtn = makeEl("button", "y2k-mob-next", "NEXT AD >>");
     nextBtn.type = "button";
@@ -1356,7 +1356,7 @@
     topClose.addEventListener("click", function () {
       dismissClicks += 1;
       if (dismissClicks === 1) {
-        sub.textContent = "NICE TRY, NETIZEN! Tap [x] once more to actually hide fake Y2K ads.";
+        sub.textContent = "NICE TRY, NETIZEN! Tap [HIDE] once more to disable Y2K ads.";
         topClose.textContent = "HIDE";
       } else {
         if (onDisableAll) onDisableAll();
@@ -1370,17 +1370,17 @@
   function createRail(side, initialIdx, onOpenPopup) {
     var idx = ((initialIdx % AD_SLOTS.length) + AD_SLOTS.length) % AD_SLOTS.length;
     var aside = makeEl("aside", "y2k-side-rail y2k-rail-" + side);
-    aside.setAttribute("aria-label", "Retro 1999 parody side-panel advertisement (" + side + ")");
+    aside.setAttribute("aria-label", "Retro 1999 Y2K side-panel banner (" + side + ")");
 
     var chrome = makeEl("div", "y2k-rail-bar");
     var titleSpan = makeEl("span", "", "HyperBanner '99");
     var btns = makeEl("div", "y2k-rail-btns");
     var popBtn = makeEl("button", "y2k-rail-btn", "Pop");
     popBtn.type = "button";
-    popBtn.title = "Open centered fake 1999 pop-up ad window";
+    popBtn.title = "Open centered 1999 pop-up window";
     var nextBtn = makeEl("button", "y2k-rail-btn", "Next");
     nextBtn.type = "button";
-    nextBtn.title = "Serve next retro 1999 parody ad";
+    nextBtn.title = "Serve next retro 1999 banner";
     var closeBtn = makeEl("button", "y2k-rail-btn", "x");
     closeBtn.type = "button";
     closeBtn.title = "Try closing ad (or use Y2K ADS in GEM bar)";
@@ -1423,7 +1423,7 @@
   function initY2kSidePanels() {
     if (document.querySelector(".y2k-side-rail")) return;
 
-    // Deterministic route seed so each wing of the site starts with a fresh pair of parody ads
+    // Deterministic route seed so each wing of the site starts with a fresh pair of 1999 banners
     var seed = 0;
     var p = (window.location.pathname || "/") + (document.title || "");
     for (var i = 0; i < p.length; i += 1) seed = (seed * 31 + p.charCodeAt(i)) % 997;
@@ -1451,7 +1451,7 @@
       }
     }
 
-    modal = createFakePopupModal(leftIdx, function () {
+    modal = createPopupModal(leftIdx, function () {
       enabled = false;
       syncState();
     });
@@ -1461,7 +1461,7 @@
     document.body.appendChild(leftRail);
     document.body.appendChild(rightRail);
 
-    // Mobile-native inline retro fake Y2K banner strip (visible on phones & tablets < 1360px)
+    // Mobile-native inline retro 1999 Y2K banner strip (visible on phones & tablets < 1360px)
     mobileBanner = createMobileBanner(
       leftIdx,
       function (i) { modal.open(i); },
@@ -1477,11 +1477,11 @@
       mainEl.appendChild(mobileBanner);
     }
 
-    // Bottom-left retro fake Y2K pop-up launcher (opposite bottom-right Zoe Talk FAB)
-    popFab = makeEl("button", "y2k-pop-fab", "99 FAKE AD!");
+    // Bottom-left retro 1999 pop-up launcher for mobile & tablet viewports
+    popFab = makeEl("button", "y2k-pop-fab", "99 POP-UP!");
     popFab.id = "y2k-pop-fab";
     popFab.type = "button";
-    popFab.title = "Launch interactive fake 1999 Y2K retro pop-up ad (parody art)";
+    popFab.title = "Open interactive 1999 Y2K pop-up window";
     popFab.addEventListener("click", function () {
       modal.open((modal.getIdx() + 1) % AD_SLOTS.length);
     });

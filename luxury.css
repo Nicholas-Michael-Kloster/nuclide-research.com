@@ -4745,6 +4745,12 @@ html[data-gem-monitor="crt"] summary {
   color: #001a00;
 }
 
+@media (min-width: 1360px) {
+  .y2k-pop-fab {
+    display: none;
+  }
+}
+
 @media (max-width: 520px) {
   .y2k-pop-fab {
     left: 8px;

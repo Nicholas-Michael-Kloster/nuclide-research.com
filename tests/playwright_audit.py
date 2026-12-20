@@ -516,14 +516,14 @@ def main() -> int:
                     mob_banner_vis = page.locator("#y2k-mobile-banner").is_visible()
                     mob_fab_vis = page.locator("#y2k-pop-fab").is_visible()
                     page.locator(".y2k-mob-open").click()
-                    mob_modal_vis = page.locator("#y2k-fake-popup-modal").is_visible()
+                    mob_modal_vis = page.locator("#y2k-popup-modal").is_visible()
                     title_before = page.locator(".y2k-pop-title").inner_text().strip()
                     page.screenshot(path=str(out_dir / "mobile_y2k_popup_390x844.png"), full_page=False)
                     page.locator(".y2k-pop-ctl-hot").click()
                     title_after = page.locator(".y2k-pop-title").inner_text().strip()
                     mob_overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
                     page.locator(".y2k-pop-x").click()
-                    mob_modal_closed = not page.locator("#y2k-fake-popup-modal").is_visible()
+                    mob_modal_closed = not page.locator("#y2k-popup-modal").is_visible()
                     mob_ok = (
                         mob_banner_vis
                         and mob_fab_vis
