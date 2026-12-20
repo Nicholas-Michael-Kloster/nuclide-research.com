@@ -1,5 +1,28 @@
 [
   {
+    "id": "upd-2026-12-20-1404",
+    "date": "2026-12-20",
+    "time_cst": "08:04 CST",
+    "timestamp_utc": "2026-12-20T14:04Z",
+    "version": "v2.99.0",
+    "session": "Session 108",
+    "category": "tool-gaps",
+    "title": "Closed All 4 Session 107 Multi-ISA Tool Gaps + CPU RAM Peer Budget (HP-UX SOM, AIX XCOFF32 Glink, OpenVMS VAX Shareables & Alpha NT PE32 Xrefs)",
+    "summary": "Pure-stdlib closures across 4 vintage enterprise architectures and CPU-budgeted constellation routing: (1) HP-UX PA-RISC SOM unpinned shlib PLT fallback, code symbol propagation & 24B export-stub aliasing lifted PLT 116 -> 603, exports 547 -> 4,201 (7.68x), and gs_hp stub callees 0 -> 86 / 26 while preserving 123_motif; (2) AIX XCOFF32 .loader .debug 0xFFFFFFFF guard (gs_aix_xcoff32 imports 0 -> 126) + resolve_glink_plt() recovered 0 -> 371 glink PLTs and 32,192 named call edges (4/4 WindowAnalyzer parity); (3) OpenVMS VAX FIXUP 0x0C header fix, shareable section_type=3 code promotion & VAX CFG mnemonics lifted MQML.EXE PLT 0 -> 180 (99.97% named) and shareable MQMCS_R.EXE 171 -> 837 funcs, 0 -> 174 PLT, 0 -> 5,172 call edges (XCSFFST__body 1.74x Book #6 dom speedup); (4) DEC Alpha NT PE32 ldah+lda string xrefs jumped 0 -> 84 across 27 funcs (live LOCAL_COMMIT DIAGNOSTIC_LOG) and --peer-max-total-b auto-selected ministral-3:8b (29-50s/call) across 8/8 live triages (ledger 102 -> 110 runs, 151,508 cumulative tokens saved, 0 cloud tokens, 10-slide proof deck published).",
+    "modules": [
+      "ablation/core/xcoff_parser.py",
+      "ablation/vms/image.py",
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/zoe_stem/model_constellation.py",
+      "ablation/zoe_stem/re_pipeline.py",
+      "ablation/cli.py",
+      "tests/test_session108_tool_gaps.py"
+    ],
+    "metrics": "SOM PLT 116->603 & 7.68x exports | XCOFF32 glink 0->371 (32,192 edges) | VAX MQMCS_R 0->5,172 edges (1.74x dom) | Alpha PE32 0->84 xrefs | 119 passed | DIFF_RC=0 | 110 ledger runs (0 cloud tokens)",
+    "commit": "168f7533"
+  },
+  {
     "id": "upd-2026-12-20-0353",
     "date": "2026-12-19",
     "time_cst": "21:53 CST",
