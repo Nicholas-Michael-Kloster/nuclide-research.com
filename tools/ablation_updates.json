@@ -1,5 +1,28 @@
 [
   {
+    "id": "upd-2026-12-20-1934",
+    "date": "2026-12-20",
+    "time_cst": "13:34 CST",
+    "timestamp_utc": "2026-12-20T19:34Z",
+    "version": "v3.1.0",
+    "session": "Session 112",
+    "category": "isa-formats",
+    "title": "10-ISA Read-Only Field Audit of v3.1.0 (RationalTools 7-ISA Rosetta, IBM-iAccess-ODBC macOS Fat Mach-O + Linux RPMs, PowerFuncSim P8-P10, XL-Compiler s390x, LUM Solaris/AIX, Java-OS2)",
+    "summary": "Dual-pass deterministic read-only audit of ablation v3.1.0 (ba623d24) across 32 pinned untouched archival IBM inputs and 52 functions spanning 10 CPU ISAs (alpha, arm64, ia64, mips32, pa-risc, ppc32, ppc64, s390x, sparc, x86_64; DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle SHA-384 96d2d764): matched 1,075 shared perl 5.6.1 exports (4 UNIX ISAs), 141 shared gtar exports (5 ISAs), and 554 shared libcwbodbc exports across macOS XAR Universal Fat Mach-O (45 XAR / 432 BOM entries) + Linux x86_64/ppc64le/ppc64, plus IBM Mambo systemsim-pegasus (13,750 funcs) vs systemsim-p10 (11,416 funcs / 125,659 edges), XL-Compiler s390x (libcwapi.so.1 2,007 funcs / 733 PLT), and LUM-Solaris vs LUM-AIX (36,362 vs 40,746 edges). Verified 48/48 exact fixpoint parity & Lemma C.9 rPostorder, -86.99% Book #6 3-Queue SCC worklist reduction (18,470 -> 2,403 = 7.69x; peak -93.94% on Apple Silicon macos_arm64_libcwbodbc::SQLExecDirect), 7 irreducible real CFGs (d=1..3), 10/10 live 0-cloud-token 9-ISA triages (Qwen4-35B-A3B + CPU-budgeted ministral-3:8b: 10/10 Qwen4 semantic precision, 9/10 cross-family agreement, 6/10 clean LOCAL_COMMIT across 6 ISAs, +20,114 baseline tokens saved, persistent ledger 130 -> 140 runs / 190,172 cumulative tokens saved), and 8/8 exact 8-ISA Book #6 dominators (1.11x mean, peak 1.86x MIPS32 Perl_yyparse), while surfacing 5 byte-verified read-only field gaps (HP-UX 11i IA-64 EM_IA_64=50, static PA-RISC SOM gtar_hp, Linux PPC64 BE ELFv1 .opd/.plt drop, pure-stdlib PKZIP Method 6 Implode on Java-OS2, and AIX 3.2/4.1 low-VA XCOFF32 .debug overwrite on gtar_aix).",
+    "modules": [
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/analyzers/macho_loader.py",
+      "ablation/hpux/som.py",
+      "ablation/parsers/xar.py",
+      "ablation/parsers/pkg_archives.py",
+      "ablation/zoe_stem/re_pipeline.py",
+      "ablation/zoe_stem/partition_wrapper.py"
+    ],
+    "metrics": "32 inputs | 10 ISAs | 52 funcs | -86.99% wl cut (peak -93.94% arm64) | 7 irred CFGs | DIFF_RC=0 | 6/10 live LOCAL_COMMIT (9 ISAs) | 140 ledger runs (190,172 tokens saved, 0 cloud) | 5 read-only gaps surfaced",
+    "commit": "ba623d24"
+  },
+  {
     "id": "upd-2026-12-20-1830",
     "date": "2026-12-20",
     "time_cst": "12:30 CST",
