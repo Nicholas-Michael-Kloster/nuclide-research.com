@@ -959,6 +959,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<button type="button" class="gem-acc-pill" data-acc-toggle="calc">CALC.ACC</button>'
         '<button type="button" class="gem-acc-pill" data-acc-toggle="clock">CLOCK.ACC</button>'
         '<button type="button" class="gem-acc-pill" data-gem-diskinfo-trigger="1">DISK INFO</button>'
+        '<button type="button" class="gem-acc-pill" data-y2k-toggle="1" aria-pressed="true">Y2K ADS: ON</button>'
         '</div>'
         '<div class="gem-social-mini">'
         '<a href="https://github.com/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub</a>'
@@ -1450,6 +1451,19 @@ def render_security_os_simulator() -> str:
     )
 
 
+def hero_emblem_split(ctx: Ctx, copy_html: str, asset_rel: str, caption: str, alt: str) -> str:
+    src = ctx.asset(asset_rel)
+    return (
+        '<div class="hero-split">'
+        f'<div class="hero-copy">{copy_html}</div>'
+        '<div class="caustic-observatory">'
+        f'<img class="obs-svg-stage" src="{esc(src)}" width="176" height="176" alt="{esc(alt)}">'
+        f'<span class="gem-stamp-caption">{esc(caption)}</span>'
+        '</div>'
+        '</div>'
+    )
+
+
 def page_hero_window(win_title: str, info_left: str, inner_html: str, cls: str = "page-top") -> str:
     return (
         f'<section class="{cls} is-active-win">'
@@ -1586,7 +1600,7 @@ def body_home(ctx: Ctx) -> str:
 
 
 def body_portfolio(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">FOUNDER &amp; PRINCIPAL ARCHITECT &middot; U.S. ARMY COMBAT VETERAN (SSG, 11B3O)</span>'
         '<h1>Nicholas Michael Kloster</h1>'
         '<p class="hero-sub">Vulnerability Researcher &middot; 39-ISA Binary &amp; Symbolic Analysis Author (ABL&#8704;TION + GEM) &middot; '
@@ -1597,6 +1611,13 @@ def body_portfolio(ctx: Ctx) -> str:
         '<a class="btn btn-secondary" href="#sec-pf-record">No-Deception Public Record</a>'
         f'{btn(ctx, "projects", "Browse All 144 Programs", "btn-quiet")}</div>'
         + render_social_chips()
+    )
+    top_inner = (
+        hero_emblem_split(
+            ctx, top_copy, "assets/brand/gem-hyper.png",
+            "REAL DRI GEM 8x16 WOFF2 + HYPER.ICN",
+            "Digital Research GEM 1-bit Hyperbolic Caustic emblem",
+        )
         + '<div class="metric-strip">'
         '<div class="metric-cell"><span class="metric-val">6 CVEs</span><span class="metric-lbl">Up to CVSS 9.0</span><span class="metric-note">Plus CISA ICSA-25-140-11 &amp; 4 Cisco credits</span></div>'
         '<div class="metric-cell"><span class="metric-val">8+ Yrs</span><span class="metric-lbl">U.S. Army SSG</span><span class="metric-note">11B3O, 2x Afghanistan, ARCOM w/ C Device</span></div>'
@@ -1761,7 +1782,7 @@ def body_portfolio(ctx: Ctx) -> str:
 
 
 def body_projects(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">NUCLIDE PROGRAMS &amp; SOFTWARE DIRECTORY (DIRECT GOOGLE DRIVE DOWNLOADS)</span>'
         '<h1>All 144 Programs &amp; Software, Unified Security OS &amp; 26-Screenshot Gallery</h1>'
         '<p class="hero-sub">Browse, inspect on-site, and download every open research program and software package we build - '
@@ -1771,6 +1792,13 @@ def body_projects(ctx: Ctx) -> str:
         f'<div class="cta-row"><a class="btn btn-primary" href="{DRIVE_PUBLIC_FOLDER_URL}" target="_blank" rel="noopener noreferrer">Open Google Drive Software Folder {ARROW}</a>'
         f'{btn(ctx, "ablation", "Ablation Updates Log (D:)", "btn-secondary")}'
         f'{btn(ctx, "ai-infra", "515 AI/LLM Infra Stories (C:)", "btn-quiet")}</div>'
+    )
+    top_inner = (
+        hero_emblem_split(
+            ctx, top_copy, "assets/brand/gem-hyper.png",
+            "REAL DRI GEM 8x16 WOFF2 + HYPER.ICN",
+            "Digital Research GEM 1-bit Hyperbolic Software emblem",
+        )
         + render_drive_jump_bar([
             ("sec-proj-repos", "144 Programs & Downloads"),
             ("sec-proj-secos", "91.26% Security OS Sim"),
@@ -1863,7 +1891,7 @@ def body_projects(ctx: Ctx) -> str:
 
 
 def body_ai_infra(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">AI &amp; LLM INFRASTRUCTURE EXPOSURE ATLAS &amp; STORIES</span>'
         '<h1>33 Categories, 111 Platforms, 12 Nuclide Wires &amp; 515 Field Reports</h1>'
         '<p class="hero-sub">Our complete empirical investigation into real-world AI and LLM infrastructure posture: '
@@ -1873,6 +1901,13 @@ def body_ai_infra(ctx: Ctx) -> str:
         f'<div class="cta-row"><a class="btn btn-primary" href="#sec-ai-wires">Read All 12 Nuclide Wires {ARROW}</a>'
         '<a class="btn btn-secondary" href="#sec-ai-posts">Search All 515 Field Reports</a>'
         f'{btn(ctx, "projects", "AI-Infra Software on Drive (B:)", "btn-quiet")}</div>'
+    )
+    top_inner = (
+        hero_emblem_split(
+            ctx, top_copy, "assets/brand/gem-sphere.png",
+            "REAL DRI GEM 8x16 WOFF2 + SPHERE.ICN",
+            "Digital Research GEM 1-bit Wireframe Sphere emblem",
+        )
         + render_drive_jump_bar([
             ("sec-ai-wires", "12 Nuclide Wires"),
             ("sec-ai-posts", "515 Field Reports"),
@@ -1948,7 +1983,7 @@ def body_ai_infra(ctx: Ctx) -> str:
 
 
 def body_ablation(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">CYBER-PHYSICAL &amp; BINARY REVERSE ENGINEERING (ABLATION v2.98.0 + GEM)</span>'
         '<h1>ABL&#8704;TION v2.98.0 + GEM: 39-ISA Static Parity, Updates &amp; CFG Min-Cut</h1>'
         '<p class="hero-sub">Standalone static and symbolic reverse-engineering framework paired with our modernized Digital Research GEM '
@@ -1959,6 +1994,13 @@ def body_ablation(ctx: Ctx) -> str:
         f'<a class="btn btn-secondary" href="{ctx.page("projects")}?program=ablation">Inspect &amp; Download ABLATION (.zip)</a>'
         f'{btn(ctx, "evidence", "Proofs & PPTX Decks (H:)", "btn-secondary")}'
         f'{btn(ctx, "capabilities", "39-ISA & Hardware Matrix (I:)", "btn-quiet")}</div>'
+    )
+    top_inner = (
+        hero_emblem_split(
+            ctx, top_copy, "assets/brand/gem-dipole.png",
+            "REAL DRI GEM 8x16 WOFF2 + DIPOLE.ICN",
+            "Digital Research GEM 1-bit Magnetic Dipole emblem",
+        )
         + render_drive_jump_bar([
             ("sec-ablation-updates", "Ablation Updates (Dated Log)"),
             ("sec-ablation-highlights", "Session 106 v2.98.0 Proof"),
@@ -2022,7 +2064,7 @@ def body_ablation(ctx: Ctx) -> str:
 
 
 def body_capabilities(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">39-ISA MATRIX, 0-ULP KERNELS &amp; OPEN HARDWARE CAD</span>'
         '<h1>39-ISA Binary Matrix, 6-Runtime 0-ULP Kernels &amp; Open Hardware</h1>'
         '<p class="hero-sub">Complete binary format coverage alongside our 0.000e+00 ULP six-runtime reference kernels '
@@ -2030,6 +2072,11 @@ def body_capabilities(ctx: Ctx) -> str:
         'maison-zoe-hardware assistive CAD kits, and SafeConvert.</p>'
         f'<div class="cta-row">{btn(ctx, "ablation", "Back to Ablation Explorer (D:)", "btn-primary")}'
         f'{btn(ctx, "projects", "All 144 Programs & Software (B:)", "btn-secondary")}</div>'
+    )
+    top_inner = hero_emblem_split(
+        ctx, top_copy, "assets/brand/gem-dipole.png",
+        "REAL DRI GEM 8x16 WOFF2 + DIPOLE.ICN",
+        "Digital Research GEM 1-bit Magnetic Dipole Hardware emblem",
     )
 
     isa_cards = '<div class="grid-2">' + "".join(
@@ -2073,7 +2120,7 @@ def body_capabilities(ctx: Ctx) -> str:
 
 
 def body_equations(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">OPEN MATHEMATICAL OBSERVATORY</span>'
         '<h1>17 Unified Equations &amp; Interactive GEM Math Lab</h1>'
         '<p class="hero-sub">Every core equation from Accessible Volume A_tau(p) and Layer-Cake Spectral Filtration '
@@ -2081,6 +2128,13 @@ def body_equations(ctx: Ctx) -> str:
         'paired with pure client-side evaluators and live SVG waterline plots.</p>'
         f'<div class="cta-row">{btn(ctx, "research", "Read 39 Monographs (F:)", "btn-primary")}'
         f'{btn(ctx, "evidence", "Gate & Proof Benchmarks (H:)", "btn-secondary")}</div>'
+    )
+    top_inner = (
+        hero_emblem_split(
+            ctx, top_copy, "assets/brand/gem-fresnel.png",
+            "REAL DRI GEM 8x16 WOFF2 + FRESNEL.ICN",
+            "Digital Research GEM 1-bit Fresnel Interference Zone Plate emblem",
+        )
         + render_drive_jump_bar([
             ("sec-eq-evaluators", "5 Live SVG Solvers"),
             ("sec-eq-catalog", "17-Equation Catalog"),
@@ -2246,7 +2300,7 @@ def body_equations(ctx: Ctx) -> str:
 
 
 def body_research(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">COMPLETE MONOGRAPH ARCHIVE (#01-#39)</span>'
         '<h1>39 Open Research Monographs</h1>'
         '<p class="hero-sub">All 39 papers authored by Nicholas Michael Kloster from the public research-papers repository, spanning March 2026 '
@@ -2255,6 +2309,11 @@ def body_research(ctx: Ctx) -> str:
         f'<div class="cta-row"><a class="btn btn-primary" href="https://github.com/Nicholas-Michael-Kloster/research-papers" target="_blank" rel="noopener noreferrer">Open research-papers on GitHub {ARROW}</a>'
         f'{btn(ctx, "equations", "Interactive Equation Lab (G:)", "btn-secondary")}'
         f'{btn(ctx, "ai-infra", "515 AI/LLM Infra Reports (C:)", "btn-quiet")}</div>'
+    )
+    top_inner = hero_emblem_split(
+        ctx, top_copy, "assets/brand/gem-phase.png",
+        "REAL DRI GEM 8x16 WOFF2 + PHASE.ICN",
+        "Digital Research GEM 1-bit Lissajous Phase Interference emblem",
     )
 
     controls = (
@@ -2354,7 +2413,7 @@ def render_sisters_honeycomb_svg() -> str:
 
 
 def body_zoe(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">ZOE ECOSYSTEM, 9-SISTER HONEYCOMB &amp; DOROTHY 3D BRAIN</span>'
         '<h1>Zoe, Live 9-Sister Honeycomb Router &amp; 3D Brain</h1>'
         '<p class="hero-sub">Independent hexagonal workstation partitions, live 0-token Honeycomb council mission router, '
@@ -2368,6 +2427,13 @@ def body_zoe(ctx: Ctx) -> str:
         f'<div class="cta-row"><a class="btn btn-primary" href="#lab-handoff-demo">Try Local Redaction Demo {ARROW}</a>'
         '<a class="btn btn-secondary" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Monorepo on GitHub</a>'
         f'{btn(ctx, "equations", "Inspect Zoe Equations (G:)", "btn-quiet")}</div>'
+    )
+    top_inner = (
+        hero_emblem_split(
+            ctx, top_copy, "assets/brand/gem-torus.png",
+            "REAL DRI GEM 8x16 WOFF2 + TORUS.ICN",
+            "Digital Research GEM 1-bit Wireframe Torus emblem",
+        )
         + render_drive_jump_bar([
             ("sec-zoe-honeycomb", "9-Sister Council Router"),
             ("sec-zoe-ecosystem", "7-Engine Proofs & Repos"),
@@ -2546,7 +2612,7 @@ def _render_case_study(
 
 
 def body_evidence(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">VERIFIED EMPIRICAL EVIDENCE &amp; NEGATIVE CONTROLS</span>'
         '<h1>4 Flagship Silicon/OT Case Studies &amp; Gate Benchmarks</h1>'
         '<p class="hero-sub">Four deep-dive cyber-physical reverse-engineering case studies (646/646 cumulative tests), '
@@ -2555,6 +2621,13 @@ def body_evidence(ctx: Ctx) -> str:
         f'<div class="cta-row">{btn(ctx, "ablation", "Interactive 6-Layer Stack (D:)", "btn-primary")}'
         f'{btn(ctx, "ai-infra", "515 AI/LLM Infra Reports (C:)", "btn-secondary")}'
         f'{btn(ctx, "research", "Browse 39 Monographs (F:)", "btn-quiet")}</div>'
+    )
+    top_inner = (
+        hero_emblem_split(
+            ctx, top_copy, "assets/brand/gem-phase.png",
+            "REAL DRI GEM 8x16 WOFF2 + PHASE.ICN",
+            "Digital Research GEM 1-bit Lissajous Phase Verification emblem",
+        )
         + render_drive_jump_bar([
             ("sec-ev-metacog", "Benchmarks & 7/7 Proofs"),
             ("sec-ev-decks", "PowerPoint Decks & Plan"),
@@ -2721,15 +2794,20 @@ def body_evidence(ctx: Ctx) -> str:
 
 
 def body_about(ctx: Ctx) -> str:
-    top_inner = (
+    top_copy = (
         '<span class="eyebrow">SOCIAL MEDIA ACCOUNTS, GEM VDI ARCHITECTURE &amp; GOVERNANCE</span>'
         '<h1>Nicholas Michael Kloster &middot; Social Channels &amp; GEM Philosophy</h1>'
         '<p class="hero-sub">Connect across all verified social media accounts, inspect our Digital Research GEM Spatial IR and VDI '
-        'design principles, or browse all 34 public GitHub repositories. Zero sales surfaces, zero telemetry.</p>'
+        'design principles, or browse all 144 open research programs. Zero sales surfaces, zero telemetry.</p>'
         f'<div class="cta-row"><a class="btn btn-primary" href="mailto:{CONTACT}">Email {CONTACT} {ARROW}</a>'
         f'{btn(ctx, "portfolio", "Principal Portfolio & CV (A:)", "btn-secondary")}'
         f'{btn(ctx, "projects", "All 144 Programs & Software (B:)", "btn-quiet")}</div>'
         + render_social_chips()
+    )
+    top_inner = hero_emblem_split(
+        ctx, top_copy, "assets/brand/gem-sphere.png",
+        "REAL DRI GEM 8x16 WOFF2 + SPHERE.ICN",
+        "Digital Research GEM 1-bit Wireframe Sphere emblem",
     )
 
     social_cards = '<div class="grid-3">' + "".join(
@@ -2889,6 +2967,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         + f'  <script src="{up}assets/nuclide-ablation-updates.js" defer></script>\n'
         + extra_scripts
         + f'  <script src="{up}assets/nuclide-app.js" defer></script>\n'
+        + f'  <script src="{up}assets/nuclide-y2k-ads.js" defer></script>\n'
         + '</head>\n'
     )
     return (

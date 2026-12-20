@@ -180,7 +180,8 @@ test("v51 GEM OS structure: exact 11 HTML routes, zero commercial/GitHub-Pages f
     "assets/nuclide-ablation-updates.js",
     "assets/nuclide-repos-catalog.js",
     "assets/nuclide-ai-infra.js",
-    "assets/nuclide-app.js"
+    "assets/nuclide-app.js",
+    "assets/nuclide-y2k-ads.js"
   ]) {
     const jsPath = path.join(REPO_ROOT, jsRel);
     assert.ok(fs.existsSync(jsPath), `Missing ${jsRel}`);
