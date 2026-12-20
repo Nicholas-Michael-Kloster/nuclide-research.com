@@ -1,5 +1,27 @@
 [
   {
+    "id": "upd-2026-12-20-1744",
+    "date": "2026-12-20",
+    "time_cst": "11:44 CST",
+    "timestamp_utc": "2026-12-20T17:44Z",
+    "version": "v2.99.0",
+    "session": "Session 109",
+    "category": "isa-formats",
+    "title": "8-ISA / 11-Format Field Audit of v2.99.0 (BuildForge 5-Platform Rosetta, MQSeries 7-Platform Exotic UNIX & NonStop, PowerVM-LX86 PPC64, Firewall-AIX 32/64, DCE SPARC & DYNIX)",
+    "summary": "Dual-pass deterministic audit of committed ablation v2.99.0 (168f7533) across 19 pinned untouched archival IBM inputs and 52 unseen functions spanning 8 CPU ISAs (alpha, mips32, pa-risc, ppc32, ppc64, s390x, sparc, x86_32) and 11 formats: BuildForge-Agents 5-platform Rosetta Stone (818 exact 4-ISA bfcrypt.dll shared exports; hpux11_bfagent SOM PLT matched Solaris 9 SPARC 181 == 181), MQSeries-UNIX 7-platform Rosetta Stone (685 exact / 832 CI shared libmqml exports across OpenVMS Alpha 99 EXEs, HP-UX 9 & 11 SOM, Siemens SINIX-MIPS, NCR MP-RAS i386, Solaris x86, plus Tandem NonStop PAK Code 100/700), PowerVM-LX86 PPC64 binary translator (3.02x growth 4,870 -> 14,691 funcs), and Firewall-AIX 32/64-bit libc.fix + OSF DCE 3.2 SPARC secd + Sequent DYNIX smbd. Verified 50/50 exact fixpoint parity & Lemma C.9 rPostorder, -75.34% Book #6 worklist cut (peak -86.83% on AIX 32/64 loginrestrictions), 6 irreducible CFGs, 10/10 live 0-cloud-token Qwen4 + CPU-budgeted ministral-3:8b triages (6/10 clean LOCAL_COMMIT across 6 ISAs, +10,342 tokens saved, persistent ledger 121 runs / 161,885 cumulative tokens saved), and 8/8 exact 8-ISA Book #6 dominators (1.12x mean, peak 1.49x PPC32 / 1.46x PPC64), while surfacing 4 read-only field gaps including a critical edmonds_karp_min_cut source==sink loop.",
+    "modules": [
+      "ablation/analyzers/binary_context.py",
+      "ablation/core/xcoff_parser.py",
+      "ablation/hpux/som.py",
+      "ablation/vms/pcsi.py",
+      "ablation/tandem/pak.py",
+      "ablation/zoe_stem/re_pipeline.py",
+      "ablation/zoe_stem/partition_wrapper.py"
+    ],
+    "metrics": "19 inputs | 8 ISAs | 52 funcs | -75.34% wl cut (peak -86.83%) | DIFF_RC=0 | 6/10 live LOCAL_COMMIT (6 ISAs) | 121 ledger runs (161,885 tokens saved, 0 cloud)",
+    "commit": "168f7533"
+  },
+  {
     "id": "upd-2026-12-20-1404",
     "date": "2026-12-20",
     "time_cst": "08:04 CST",
