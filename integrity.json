@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-20T19:34:33Z",
+  "generated_at": "2026-12-20T20:05:33Z",
   "hash_algorithm": "SHA-384",
   "file_count": 99,
-  "merkle_root_sha384": "cb1d642b1b0b1504545cdbbeb9aa2d51b0c2458855bd79240cc540da372680b08fb19748fdb0000d56c73da7bd3a4bc8",
+  "merkle_root_sha384": "fa28e97f80ac839e9160ea1bdca3362183ada850b4bdf22cce3b3f73c2cd1d02dbb653fbc2c02785f1ac9fb421ee15e0",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -318,10 +318,10 @@
     },
     {
       "path": "assets/nuclide-ablation-updates.js",
-      "size_bytes": 20048,
-      "sha256": "09f42b42e4c905c7cbc5caa17a6d83084b04cd08440c85d542ca13df1af8c9ae",
-      "sha384": "b91165c81a9831de7ebda1f0b68e186f54bf168d82970afa17efb0f61f094e387ab37723a250015fb5d6326a293efc8d",
-      "sri": "sha384-uRFlyBqYMd5+vaHwto4Yb1S/Fo2Clwr6F++w9h8JTjh6s3cjolABX7XWMmopPvyN"
+      "size_bytes": 22996,
+      "sha256": "92f6e1bee1424063608b2950856e27ceabffab27b8f1350bcb30f076e80ced46",
+      "sha384": "ce6388e670d1ed8894b1347fd22c8d7183958c12fe742abda65bed7cc1a13daaf411ef9dc4e4a186ba9e7a15ab504627",
+      "sri": "sha384-zmOI5nDR7YiUsTR/0iyNcYOVjBL+dCq9plvtfMGhPar0Ee+dxOShhrqeehWrUEYn"
     },
     {
       "path": "assets/nuclide-ai-infra.js",
@@ -668,10 +668,10 @@
     },
     {
       "path": "tools/ablation_updates.json",
-      "size_bytes": 21406,
-      "sha256": "650f2797d40a33bbec94720de781a5506b644b1d84a4a955ad0dd44c3f86357c",
-      "sha384": "c3bfeb7a4b27eb7987617ba8d8b39689e604b247bfdbaf316e756ed80efaf0d5da02fd761d3b5e2463d1f75fa9139aee",
-      "sri": "sha384-w7/reksn63mHYXuo2LOWieYEske/268xbnVu2A768NXaAv12HTteJGPR91+pE5ru"
+      "size_bytes": 24493,
+      "sha256": "8efa3c7db7a85ece9b61b5183138c97449bf1c55c3087b07c7fb2c4c9809db8b",
+      "sha384": "1a781e27b576e09df44d98c2aa8241b3b9b8e5faf1478d3136c06043d77bf00be90f84a73c683a495a51c3cc39818861",
+      "sri": "sha384-GngeJ7V24J30TZjCqoJBs7m45frxR40xNsBgQ9d78AvpD4SnPGg6SVpRw8w5gYhh"
     },
     {
       "path": "tools/build_repos_catalog.py",

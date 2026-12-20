@@ -1,5 +1,28 @@
 [
   {
+    "id": "upd-2026-12-20-2005",
+    "date": "2026-12-20",
+    "time_cst": "14:05 CST",
+    "timestamp_utc": "2026-12-20T20:05Z",
+    "version": "v3.2.0",
+    "session": "Session 113",
+    "category": "tool-gaps",
+    "title": "Closed All 5 Session 112 IBM-RE Tool Gaps: Intel Itanium IA-64 Bundle Decoder, Static PA-RISC SOM, PPC64 BE ELFv1 .opd + Lazy PLT, PKZIP Method 6 Implode & AIX XCOFF32 .debug Guard",
+    "summary": "Pure-stdlib and core-analyzer closures validated via isolated dual-pass deterministic proof (DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle SHA-384 db2697a5, 15/15 newly unlocked functions 7/7 engines, -87.23% Book #6 SCC worklist cut 4,567 -> 583), 88/88 regression tests (9/9 new Session 113 tests), 10-slide validated PowerPoint deck (Zoe e1639ecb), and live 0-cloud-token verification (8/8 triages across 5 ISAs via Qwen4-35B-A3B + CPU-budgeted ministral-3:8b, 3/8 LOCAL_COMMIT, 5/5 exact Book #6 idom parity, ledger 140 -> 148 runs / 204,175 cumulative baseline tokens saved, 0 cloud tokens, 0 binaries executed): (S112-GAP-1) built pure-stdlib 128-bit Intel Itanium IA-64 bundle decoder and ELF32-BE/ELF64 parser insn_ia64.py decoding .IA_64.unwind, .rela.plt/.bortext PLT, and br.call/brl.call edges without pyelftools SHT_HASH sh_link=0 crashes (hp11_ia64 perl 5.002 + 5.6.1 PLT 0 -> 750, edges 0 -> 18,165, live LOCAL_COMMIT PARSER 2/2); (S112-GAP-2) added static HP-UX PA-RISC 1.1 SOM support retaining $, 3,280 SOM symbols & 221 CUs while strictly rejecting corrupted dynamic headers (gtar_hp CRASH -> 1,528 funcs, 1,453 exports, 9,367 edges, 758 strings); (S112-GAP-3) added GNU ld 7/9-insn PPC64 BE ELFv1 lazy PLT stub matching, .opd -> .text dereferencing, and WindowAnalyzer._build_plt_ppc64be_elfv1() (ppc64_libcwbodbc.so funcs 546 -> 1,176, PLT 0 -> 581 BC==WA, edges 7 -> 7,428 = 1,061.14x, SQLConnect 1.90x dom, SQLExecDirect live LOCAL_COMMIT DATABASE_SQL); (S112-GAP-4) built pure-stdlib APPNOTE 5.2 PKZIP Method 6 Implode/Explode decompressor + ablation pkg zip-info/zip-extract (Java-OS2/javaos2.zip 10/10 Method-6 CRC-32 OK, 39/39 = 4.61 MB extracted, unlocking OS/2 LX install.exe 335 funcs / 817 edges / 1.10x dom); (S112-GAP-5) guarded WindowAnalyzer._load_xcoff() against non-loadable .pad/.loader/.debug and overlapping vaddr=0 .data clobbering low-VA .text (gtar_aix::extract_archive 2 -> 256 PPC32 insns, 1 -> 26 blocks, 0/7 -> 7/7 engines, -85.25% wl cut).",
+    "modules": [
+      "ablation/analyzers/insn_ia64.py",
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/hpux/som.py",
+      "ablation/parsers/pkg_archives.py",
+      "ablation/cli.py",
+      "ablation/zoe_stem/re_pipeline.py",
+      "tests/test_session113_tool_gaps.py"
+    ],
+    "metrics": "5/5 gaps closed | IA-64 0->18,165 edges | Static SOM CRASH->9,367 edges | PPC64 BE 7->7,428 edges (1,061x, 581 PLT BC==WA) | PKZIP Method 6 10/10 CRC-32 OK | AIX XCOFF32 2->256 lines | 88/88 pytest | -87.23% wl cut | 148 ledger runs (204,175 tokens saved, 0 cloud)",
+    "commit": "1f70d920"
+  },
+  {
     "id": "upd-2026-12-20-1934",
     "date": "2026-12-20",
     "time_cst": "13:34 CST",
