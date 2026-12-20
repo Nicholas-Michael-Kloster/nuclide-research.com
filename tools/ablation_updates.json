@@ -1,5 +1,29 @@
 [
   {
+    "id": "upd-2026-12-20-1802",
+    "date": "2026-12-20",
+    "time_cst": "12:02 CST",
+    "timestamp_utc": "2026-12-20T18:02Z",
+    "version": "v3.0.0",
+    "session": "Session 110",
+    "category": "tool-gaps",
+    "title": "Closed All 6 Multi-Platform PaloAlto Tool Gaps: Universal Mach-O & CodeSign, Pure-Stdlib OLE2/MSI & CAB, Apple BOMStore/X.509/pbzx, ARM32 Thumb-2 .ARM.exidx/PIE, AArch64 ADRP+ADD & C++ STL Filtering",
+    "summary": "Pure-stdlib and core-analyzer closures validated across 16 pinned multi-platform installers (2019-2026) spanning Linux ELF (x86_64/aarch64/arm32), macOS XAR .pkg + Universal/Thin Mach-O, and Windows OLE2 .msi + PE (x64/ARM64/x86) with 0 binaries executed and 0 cloud tokens: (P1) built macho_loader.py wired into BinaryContext, WindowAnalyzer, zoe-re, and ablation macho (macOS Fat PanGPS arm64 0 -> 12,836 funcs, 0 -> 81,820 edges, 0 -> 11,550 string xrefs, Team ID PXPZ95SK77, hardened_runtime=True; 9 macOS slices = 51,147 funcs / 335,428 edges); (P2) added ARM32 .ARM.exidx PREL31 + vectorized Thumb-2 BL/BLX + PIE LDR+ADD PC string xrefs + WindowAnalyzer Thumb-2 auto-mode (Linux ARM32 PanGPS 5 -> 4,516 funcs [903.2x], 375 -> 43,949 edges [117.2x], 1 -> 9,317 string xrefs); (P3) shared vectorized non-adjacent AArch64 ADRP+ADD (gap 1..8) lifted Linux AArch64 string xrefs 1,875 -> 9,367 (5.0x) and Windows ARM64 PanGPS.exe to 12,928; (P4) built pure-stdlib OLE2/CFBF msi_ole2.py + ablation msi decoding 7/7 MSIs (SummaryInfo, schema-driven column-major tables, DigiCert Authenticode chains, fragment-safe CAB extraction); (P5) added XAR XMLDSig/CMS X.509 cert chains, Apple BOMStore Paths B-tree diffing (435 -> 438 entries without 196 MB payload inflation), and pbzx chunked payload support; (P6) added C++ STL/CRT boilerplate filtering, pure-stdlib Itanium basic demangler, strided full-binary candidate sampling, and O(1) BinaryContext._va_to_export lookup. Verified dual-pass static RE (174,117 funcs / 616,578 edges / 77,170 string xrefs across 5 ISAs, DIFF_RC=0, STDERR=0+0) and 12/12 live loopback 6-ISA Qwen4 + Gemma4 zoe-re triages (-59.68% mean CFG slice cut, peak -72.07% Thumb-2, 5/12 LOCAL_COMMIT across 5 ISAs, 0 cloud tokens).",
+    "modules": [
+      "ablation/analyzers/macho_loader.py",
+      "ablation/parsers/msi_ole2.py",
+      "ablation/parsers/xar.py",
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/zoe_stem/cellgemma_re.py",
+      "ablation/zoe_stem/re_pipeline.py",
+      "ablation/cli.py",
+      "tests/test_paloalto_session110_gaps.py"
+    ],
+    "metrics": "Mach-O 0->51,147 funcs (9 slices) | ARM32 5->4,516 funcs & 1->9,317 xrefs | AArch64 1,875->9,367 xrefs | 7/7 MSIs pure-stdlib | 16/16 pinned DUAL_PASS_DIFF=0 | 12/12 live 6-ISA zoe-re (-59.68% slice cut, 0 cloud tokens) | 68 passed",
+    "commit": "a2bcb8e5"
+  },
+  {
     "id": "upd-2026-12-20-1744",
     "date": "2026-12-20",
     "time_cst": "11:44 CST",
