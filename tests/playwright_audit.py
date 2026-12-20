@@ -511,6 +511,39 @@ def main() -> int:
                     if not all(v.get("passed", False) for v in interactive_results.values()):
                         passed = False
 
+                if vp_name == "mobile":
+                    page.goto(f"{base_url}/", wait_until="networkidle")
+                    mob_banner_vis = page.locator("#y2k-mobile-banner").is_visible()
+                    mob_fab_vis = page.locator("#y2k-pop-fab").is_visible()
+                    page.locator(".y2k-mob-open").click()
+                    mob_modal_vis = page.locator("#y2k-fake-popup-modal").is_visible()
+                    title_before = page.locator(".y2k-pop-title").inner_text().strip()
+                    page.screenshot(path=str(out_dir / "mobile_y2k_popup_390x844.png"), full_page=False)
+                    page.locator(".y2k-pop-ctl-hot").click()
+                    title_after = page.locator(".y2k-pop-title").inner_text().strip()
+                    mob_overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
+                    page.locator(".y2k-pop-x").click()
+                    mob_modal_closed = not page.locator("#y2k-fake-popup-modal").is_visible()
+                    mob_ok = (
+                        mob_banner_vis
+                        and mob_fab_vis
+                        and mob_modal_vis
+                        and title_after != title_before
+                        and (not mob_overflow)
+                        and mob_modal_closed
+                    )
+                    interactive_results["mobile_y2k_fake_popup"] = {
+                        "passed": mob_ok,
+                        "banner_visible": mob_banner_vis,
+                        "fab_visible": mob_fab_vis,
+                        "modal_opened": mob_modal_vis,
+                        "cycled_ad": [title_before, title_after],
+                        "no_overflow_x": not mob_overflow,
+                        "modal_closed": mob_modal_closed,
+                    }
+                    if not mob_ok:
+                        passed = False
+
                 ctx.close()
             browser.close()
     finally:

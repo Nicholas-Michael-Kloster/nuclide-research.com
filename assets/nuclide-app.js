@@ -3026,9 +3026,22 @@
     renderStream();
   }
 
-  /* 13. Floating GEM OS ZOE Pop-Up Site Navigation & Research Agent (All 11 Pages) */
+  /* 13. Floating GEM OS ZOE Pop-Up Live LLM, Kokoro Voice & Site Agent (All 11 Pages) */
   function initZoePopupAgent() {
     if (document.getElementById("zoe-popup-fab")) return;
+
+    var ZOE_BEACON_URL = "https://api.github.com/gists/471c228fc5f607938b750c9240af8108";
+    var isLiveOrigin = window.location.protocol === "https:";
+    var liveState = {
+      status: "idle", // idle | connecting | online | offline
+      baseUrl: "",
+      voiceUrl: "",
+      model: "",
+      voiceReady: false,
+      busy: false,
+      voiceAuto: false,
+      activeAudio: null
+    };
 
     var navMap = {};
     var navLinks = document.querySelectorAll("nav.site-nav a, .gem-drive-dock a");
@@ -3079,32 +3092,58 @@
       { name: "Lumen (-1,0)", kw: ["voice", "audio", "optics", "fieldglass", "whisper", "midi"], role: "Spectral Optics & Local Audio Studio" }
     ];
 
-    var fab = makeEl("button", "zoe-popup-fab", "(o_o) ASK ZOE");
+    var fab = makeEl("button", "zoe-popup-fab", "ZOE (\u25e0 \u25e1 \u25e0) TALK");
     fab.id = "zoe-popup-fab";
     fab.type = "button";
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-controls", "zoe-popup-win");
-    fab.textContent = "ZOE (\u25e0 \u25e1 \u25e0) NAVIGATE";
 
     var win = makeEl("aside", "zoe-popup-win");
     win.id = "zoe-popup-win";
-    win.setAttribute("aria-label", "Zoe Website Navigation and Research Agent");
+    win.setAttribute("aria-label", "Talk to Zoe Live LLM and Site Navigation Agent");
     win.hidden = true;
 
     var bar = makeEl("div", "zoe-popup-bar");
-    bar.appendChild(makeEl("span", "", "ZOE (\u25e0 \u25e1 \u25e0) SITE AGENT // 0-CLOUD-TOKEN"));
+    var barTitleWrap = makeEl("span", "zoe-popup-title");
+    var statusLed = makeEl("span", "zoe-popup-led", "");
+    var barTitleTxt = makeEl("span", "", "ZOE (\u25e0 \u25e1 \u25e0) TALK");
+    barTitleWrap.appendChild(statusLed);
+    barTitleWrap.appendChild(barTitleTxt);
+
+    var barControls = makeEl("div", "zoe-popup-bar-btns");
+    var voiceBtn = makeEl("button", "zoe-popup-ctl", "VOICE: OFF");
+    voiceBtn.type = "button";
+    voiceBtn.title = "Toggle spoken Zoe voice replies (Kokoro neural voice or browser speech)";
+
+    var callLink = makeEl("a", "zoe-popup-ctl zoe-popup-call", "MIC CALL");
+    callLink.target = "_blank";
+    callLink.rel = "noopener noreferrer";
+    callLink.title = "Open Fullscreen Live Microphone + Kokoro Voice Call with Zoe";
+    callLink.hidden = true;
+
+    var liveBtn = makeEl("button", "zoe-popup-ctl", "LIVE");
+    liveBtn.type = "button";
+    liveBtn.title = "Connect to Live Zoe Gemma 4 + Kokoro Voice gateway";
+    liveBtn.hidden = isLiveOrigin;
+
     var closeBtn = makeEl("button", "zoe-popup-close", "[X]");
     closeBtn.type = "button";
     closeBtn.setAttribute("aria-label", "Close Zoe Agent Popup");
-    bar.appendChild(closeBtn);
+
+    barControls.appendChild(voiceBtn);
+    barControls.appendChild(callLink);
+    barControls.appendChild(liveBtn);
+    barControls.appendChild(closeBtn);
+    bar.appendChild(barTitleWrap);
+    bar.appendChild(barControls);
     win.appendChild(bar);
 
     var body = makeEl("div", "zoe-popup-body");
     var chips = makeEl("div", "zoe-popup-chips");
     var quickPrompts = [
+      ["Say Hi to Zoe", "Hey Zoe! Introduce yourself and tell me what Nuclide Research builds."],
       ["Ablation Updates", "Show latest Ablation updates"],
       ["BARE & aimap", "Find BARE and aimap software downloads"],
-      ["Software", "Open the Programs and Software library"],
       ["17 Equations", "Explain Equation 16 and Accessible Volume"],
       ["Switch SM124", "Switch monitor to Atari SM124"],
       ["2026 Models", "List new Google and Alibaba local models"]
@@ -3128,21 +3167,21 @@
     var form = makeEl("form", "zoe-popup-form");
     var inp = makeEl("input", "zoe-popup-input");
     inp.type = "text";
-    inp.placeholder = "Ask Zoe to navigate, find software, or explain...";
-    inp.setAttribute("aria-label", "Ask Zoe");
-    var sendBtn = makeEl("button", "software-dl-btn", "Ask");
+    inp.maxLength = 600;
+    inp.placeholder = "Talk to Zoe - ask anything, navigate, or find downloads...";
+    inp.setAttribute("aria-label", "Talk to Zoe");
+    var sendBtn = makeEl("button", "software-dl-btn", "Send");
     sendBtn.type = "submit";
     form.appendChild(inp);
     form.appendChild(sendBtn);
     body.appendChild(form);
 
-    body.appendChild(
-      makeEl(
-        "div",
-        "zoe-popup-foot",
-        "Built-in Gear-1 Site Agent (0 external calls) | advisory_only=True | clinical_action_authorized=False | cure_claim=False"
-      )
+    var foot = makeEl(
+      "div",
+      "zoe-popup-foot",
+      "Zoe Gear-1 ready (auto-connects Live Gemma 4 + Kokoro on https) | advisory_only=True | clinical_action_authorized=False | cure_claim=False"
     );
+    body.appendChild(foot);
     win.appendChild(body);
     document.body.appendChild(fab);
     document.body.appendChild(win);
@@ -3150,41 +3189,152 @@
     var history = [
       {
         role: "zoe",
-        text: "Hi! I am Zoe (Gear-1 Built-In Site Navigator). Ask me to find downloadable programs like BARE or aimap, check dated Ablation updates, explain any of the 17 equations or 39 monographs, consult the 9 Sisters, or switch your GEM OS monitor theme.",
+        text: "Hi! I am Zoe. Talk to me naturally about Nuclide Research, ask me to find downloadable software like BARE or aimap, check Ablation updates, explain any of the 17 equations, or switch your GEM OS monitor!",
+        meta: "Zoe (0,0)",
         actions: []
       }
     ];
 
-    function renderFeed() {
-      clearNode(feed);
-      var slice = history.slice(-3);
-      for (var i = 0; i < slice.length; i += 1) {
-        var m = slice[i];
-        var box = makeEl("div", "zoe-popup-msg " + (m.role === "user" ? "zoe-popup-msg-user" : "zoe-popup-msg-zoe"));
-        box.appendChild(makeEl("div", "", (m.role === "user" ? "YOU > " : "ZOE > ") + m.text));
-        if (m.actions && m.actions.length) {
-          var aRow = makeEl("div", "zoe-popup-actions");
-          for (var ai = 0; ai < m.actions.length; ai += 1) {
-            var act = m.actions[ai];
-            if (act.href) {
-              var lk = makeEl("a", act.primary ? "software-dl-btn" : "software-inspect-btn", act.label);
-              lk.href = act.href;
-              if (act.external || isExternalNav(act.href)) {
-                lk.target = "_blank";
-                lk.rel = "noopener noreferrer";
-              }
-              aRow.appendChild(lk);
-            } else if (act.onClick) {
-              var b = makeEl("button", "software-inspect-btn", act.label);
-              b.type = "button";
-              b.addEventListener("click", act.onClick);
-              aRow.appendChild(b);
-            }
-          }
-          box.appendChild(aRow);
-        }
-        feed.appendChild(box);
+    function updateStatusUI() {
+      statusLed.classList.remove("is-online", "is-connecting");
+      if (liveState.status === "online") {
+        statusLed.classList.add("is-online");
+        barTitleTxt.textContent = "ZOE (\u25e0 \u25e1 \u25e0) LIVE LLM";
+        callLink.href = liveState.voiceUrl || (liveState.baseUrl + "/voice");
+        callLink.hidden = false;
+        liveBtn.hidden = true;
+        foot.textContent =
+          "LIVE " + (liveState.model || "Gemma 4") + (liveState.voiceReady ? " + Kokoro Voice" : "") +
+          " | advisory_only=True | clinical_action_authorized=False | cure_claim=False";
+      } else if (liveState.status === "connecting") {
+        statusLed.classList.add("is-connecting");
+        barTitleTxt.textContent = "ZOE (\u25e0 \u25e1 \u25e0) CONNECTING...";
+        foot.textContent = "Connecting to live Zoe LLM + Kokoro Voice (Gear-1 ready)...";
+      } else {
+        barTitleTxt.textContent = "ZOE (\u25e0 \u25e1 \u25e0) GEAR-1";
+        callLink.hidden = true;
+        liveBtn.hidden = false;
+        liveBtn.textContent = "RETRY LIVE";
+        foot.textContent =
+          "Gear-1 Offline-Safe Site Agent | advisory_only=True | clinical_action_authorized=False | cure_claim=False";
       }
+    }
+
+    function stopSpeech() {
+      if (liveState.activeAudio) {
+        try { liveState.activeAudio.pause(); } catch (e) {}
+        liveState.activeAudio = null;
+      }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakBrowserFallback(text) {
+      if (!window.speechSynthesis || !text) return;
+      try {
+        var u = new SpeechSynthesisUtterance(text.slice(0, 320));
+        u.rate = 1.03;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function speakReply(text) {
+      stopSpeech();
+      if (!text) return;
+      if (liveState.status === "online" && liveState.voiceReady && liveState.baseUrl) {
+        fetch(liveState.baseUrl + "/api/public/zoe-speak", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: text.slice(0, 350) })
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error("tts " + r.status);
+            return r.blob();
+          })
+          .then(function (blob) {
+            var url = URL.createObjectURL(blob);
+            var au = new Audio(url);
+            liveState.activeAudio = au;
+            au.onended = function () { URL.revokeObjectURL(url); };
+            au.onerror = function () { URL.revokeObjectURL(url); speakBrowserFallback(text); };
+            return au.play();
+          })
+          .catch(function () {
+            speakBrowserFallback(text);
+          });
+      } else {
+        speakBrowserFallback(text);
+      }
+    }
+
+    function fetchWithTimeout(url, opts, ms) {
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        var timer = setTimeout(function () {
+          if (!done) {
+            done = true;
+            reject(new Error("timeout"));
+          }
+        }, ms);
+        fetch(url, opts || {})
+          .then(function (r) {
+            if (!done) {
+              done = true;
+              clearTimeout(timer);
+              resolve(r);
+            }
+          })
+          .catch(function (err) {
+            if (!done) {
+              done = true;
+              clearTimeout(timer);
+              reject(err);
+            }
+          });
+      });
+    }
+
+    function connectLiveZoe() {
+      if (liveState.status === "connecting" || liveState.status === "online") {
+        return Promise.resolve(liveState.status === "online");
+      }
+      liveState.status = "connecting";
+      updateStatusUI();
+
+      return fetchWithTimeout(ZOE_BEACON_URL, { headers: { Accept: "application/vnd.github+json" } }, 4000)
+        .then(function (r) {
+          if (!r.ok) throw new Error("beacon " + r.status);
+          return r.json();
+        })
+        .then(function (gist) {
+          var f = gist && gist.files && gist.files["zoe-live-beacon.json"];
+          if (!f || !f.content) throw new Error("no beacon content");
+          var b = JSON.parse(f.content);
+          if (!b || !b.live_url || b.online === false) throw new Error("beacon offline");
+          var candidate = String(b.live_url).replace(/\/+$/, "");
+          if (candidate.indexOf("https://") !== 0) throw new Error("non-https beacon");
+          return fetchWithTimeout(candidate + "/api/public/health", {}, 4000)
+            .then(function (hr) {
+              if (!hr.ok) throw new Error("health " + hr.status);
+              return hr.json();
+            })
+            .then(function (h) {
+              if (!h || !h.ok) throw new Error("ollama not ready");
+              liveState.baseUrl = candidate;
+              liveState.voiceUrl = b.voice_url || (candidate + "/voice");
+              liveState.model = h.model || "gemma4";
+              liveState.voiceReady = Boolean(h.voice_ready);
+              liveState.status = "online";
+              updateStatusUI();
+              return true;
+            });
+        })
+        .catch(function () {
+          liveState.status = "offline";
+          updateStatusUI();
+          return false;
+        });
     }
 
     function switchMonitor(mode) {
@@ -3197,24 +3347,89 @@
       return base + (base.indexOf("?") === -1 ? "?program=" : "&program=") + encodeURIComponent(slug);
     }
 
-    function buildReply(rawQ) {
+    function mapServerActions(rawActions) {
+      var out = [];
+      if (!rawActions || !rawActions.length) return out;
+      for (var i = 0; i < rawActions.length; i += 1) {
+        var a = rawActions[i];
+        if (!a || !a.label) continue;
+        if (a.monitor) {
+          (function (mode, lbl, isPri) {
+            out.push({ label: lbl, primary: isPri, onClick: function () { switchMonitor(mode); } });
+          })(a.monitor, a.label, Boolean(a.primary));
+        } else if (a.href) {
+          out.push({ label: a.label, href: a.href, external: Boolean(a.external), primary: Boolean(a.primary) });
+        } else if (a.page) {
+          var href = a.program ? programHref(a.program) : (navMap[a.page] || navMap.home || "index.html");
+          if (a.hash && href.indexOf("#") === -1) href += a.hash;
+          out.push({ label: a.label, href: href, external: isExternalNav(href), primary: Boolean(a.primary) });
+        }
+      }
+      return out;
+    }
+
+    function renderFeed() {
+      clearNode(feed);
+      var slice = history.slice(-3);
+      for (var i = 0; i < slice.length; i += 1) {
+        var m = slice[i];
+        var box = makeEl("div", "zoe-popup-msg " + (m.role === "user" ? "zoe-popup-msg-user" : "zoe-popup-msg-zoe"));
+        var prefix = m.role === "user" ? "YOU > " : ("ZOE" + (m.meta ? " [" + m.meta + "]" : "") + " > ");
+        box.appendChild(makeEl("div", "", prefix + m.text));
+
+        if (m.role !== "user" && !m.pending) {
+          var aRow = makeEl("div", "zoe-popup-actions");
+          (function (spokenText) {
+            var spk = makeEl("button", "software-inspect-btn", "Speak");
+            spk.type = "button";
+            spk.title = "Hear Zoe speak this reply";
+            spk.addEventListener("click", function () { speakReply(spokenText); });
+            aRow.appendChild(spk);
+          })(m.text);
+
+          if (m.actions && m.actions.length) {
+            for (var ai = 0; ai < m.actions.length; ai += 1) {
+              var act = m.actions[ai];
+              if (act.href) {
+                var lk = makeEl("a", act.primary ? "software-dl-btn" : "software-inspect-btn", act.label);
+                lk.href = act.href;
+                if (act.external || isExternalNav(act.href)) {
+                  lk.target = "_blank";
+                  lk.rel = "noopener noreferrer";
+                }
+                aRow.appendChild(lk);
+              } else if (act.onClick) {
+                var b = makeEl("button", act.primary ? "software-dl-btn" : "software-inspect-btn", act.label);
+                b.type = "button";
+                b.addEventListener("click", act.onClick);
+                aRow.appendChild(b);
+              }
+            }
+          }
+          box.appendChild(aRow);
+        }
+        feed.appendChild(box);
+      }
+    }
+
+    function buildGear1Reply(rawQ) {
       var q = (rawQ || "").trim();
       var ql = q.toLowerCase();
       var actions = [];
 
-      // Constitutional clinical safety guard
       if (/\b(diagnos|prescrib|dosage|treat my|cure my|should i take|medical advice)\b/i.test(ql)) {
         return {
           text: "Constitutional Guardrail: Zoe provides open computational research and site navigation only (advisory_only=True, clinical_action_authorized=False, cure_claim=False). Please consult a qualified clinician for medical guidance.",
+          meta: "Guard",
           actions: navMap.zoe ? [{ label: "Open Zoe Research Architecture ->", href: navMap.zoe }] : []
         };
       }
 
-      // Live GEM OS monitor switching
       if (/\b(sm124|atari|monochrome|mono)\b/.test(ql)) {
         switchMonitor("sm124");
         return {
           text: "Switched your live GEM OS display to Atari SM124 high-contrast 1-bit monochrome!",
+          meta: "Gemma (0,-1)",
           actions: [
             { label: "Switch Back to GEM/3 Teal", onClick: function () { switchMonitor("teal"); } },
             { label: "Try Phosphor CRT Dark", onClick: function () { switchMonitor("crt"); } }
@@ -3225,6 +3440,7 @@
         switchMonitor("crt");
         return {
           text: "Switched your live GEM OS display to Phosphor CRT Dark mode!",
+          meta: "Gemma (0,-1)",
           actions: [
             { label: "Switch to GEM/3 Teal", onClick: function () { switchMonitor("teal"); } },
             { label: "Switch to Atari SM124", onClick: function () { switchMonitor("sm124"); } }
@@ -3235,76 +3451,65 @@
         switchMonitor("teal");
         return {
           text: "Restored your live GEM OS display to authentic 1986 Digital Research GEM/3 EGA Teal (#007878)!",
+          meta: "Gemma (0,-1)",
           actions: []
         };
       }
 
-      // Dated & Timed Ablation Updates
       if (/\b(update|changelog|release|what'?s new|latest|v2\.98|session 106|tool gap)\b/.test(ql)) {
         var upd = window.NUCLIDE_ABLATION_UPDATES;
         if (upd && upd.items && upd.items.length) {
           var top = upd.items[0];
           var second = upd.items[1];
           var txt = "Latest ABLATION Update (" + top.date + " " + top.time_cst + ", " + top.version + "): " + top.title + ". " + top.metrics + ".";
-          if (second) {
-            txt += " Prior: [" + second.date + " " + second.time_cst + "] " + second.title + ".";
-          }
-          if (navMap.ablation) {
-            actions.push({ label: "Open Ablation Updates Stream ->", href: navMap.ablation + "#sec-ablation-updates", primary: true });
-          }
-          return { text: txt, actions: actions };
+          if (second) txt += " Prior: [" + second.date + " " + second.time_cst + "] " + second.title + ".";
+          if (navMap.ablation) actions.push({ label: "Open Ablation Updates ->", href: navMap.ablation + "#sec-ablation-updates", primary: true });
+          return { text: txt, meta: "Tosi (1,-1)", actions: actions };
         }
       }
 
-      // 2026 Multi-Family Local Models
       if (/\b(model|gemma|qwen|ollama|medgemma|nemotron|gpt-oss|constellation)\b/.test(ql)) {
         if (navMap.zoe) actions.push({ label: "Open Zoe Constellation ->", href: navMap.zoe, primary: true });
         if (navMap.ablation) actions.push({ label: "Ablation Updates ->", href: navMap.ablation + "#sec-ablation-updates" });
         return {
-          text: "Zoe & ABLATION v2.98.0 wire 27 local open-weight models across 10 vendors at zero cloud cost: Google (Gemma 4 26B-A4B MoE/12B/E4B/E2B, MedGemma 2, EmbeddingGemma-Biomed, FunctionGemma, ShieldGemma), Alibaba (Qwen4-35B-A3B MTP, Qwen3-Coder 30B-A3B, Qwen3.5, Qwen3-Embedding), NVIDIA (Nemotron-3.5-Decision, Nemotron-3-Nano), OpenAI (GPT-OSS-20B), IBM Granite 4, Mistral Ministral 3, and Recursive Flint 1.1.",
+          text: "Zoe & ABLATION v2.98.0 wire 27 local open-weight models across 10 vendors at zero cloud cost: Google (Gemma 4 26B/12B/E4B/E2B, MedGemma 2, FunctionGemma, ShieldGemma), Alibaba (Qwen4-35B-A3B, Qwen3-Coder 30B, Qwen3.5), NVIDIA Nemotron, OpenAI GPT-OSS-20B, IBM Granite 4, Mistral Ministral 3, and Recursive Flint 1.1.",
+          meta: "Sage (-1,1)",
           actions: actions
         };
       }
 
-      // Program & Software Search (including BARE, aimap, etc.)
       var catItems = (window.NUCLIDE_REPOS_CATALOG && window.NUCLIDE_REPOS_CATALOG.items) ? window.NUCLIDE_REPOS_CATALOG.items : null;
       var hits = [];
       var pool = catItems || corePrograms;
+      var qlNoGreet = ql.replace(/\b(?:hey|hi|hello|ask)\s+zoe\b[!,?.:\s]*/g, " ");
       for (var i = 0; i < pool.length; i += 1) {
         var it = pool[i];
         var nm = it.name.toLowerCase();
-        if (ql.indexOf(nm) !== -1 && nm.length >= 3) {
-          hits.push(it);
-        }
+        var targetQ = nm === "zoe" ? qlNoGreet : ql;
+        if (targetQ.indexOf(nm) !== -1 && nm.length >= 3) hits.push(it);
       }
       if (hits.length) {
         var lead = hits[0];
         var desc = lead.summary || lead.desc || "";
         var replyTxt = "Found " + hits.length + " program(s): " + lead.name + " - " + desc;
-        if (hits.length > 1) {
-          replyTxt += " Also matched: " + hits[1].name + ".";
-        }
+        if (hits.length > 1) replyTxt += " Also matched: " + hits[1].name + ".";
         var dlUrl = lead.drive_dl || (lead.did ? ("https://drive.google.com/uc?export=download&id=" + lead.did) : "");
-        if (dlUrl) {
-          actions.push({ label: "Download " + lead.name + " (.zip)", href: dlUrl, external: true, primary: true });
-        }
+        if (dlUrl) actions.push({ label: "Download " + lead.name + " (.zip)", href: dlUrl, external: true, primary: true });
         actions.push({ label: "Inspect " + lead.name + " ->", href: programHref(lead.slug || lead.name.toLowerCase()), primary: !dlUrl });
-        if (hits.length > 1) {
-          actions.push({ label: "Inspect " + hits[1].name + " ->", href: programHref(hits[1].slug || hits[1].name.toLowerCase()) });
-        }
-        return { text: replyTxt, actions: actions };
+        if (hits.length > 1) actions.push({ label: "Inspect " + hits[1].name + " ->", href: programHref(hits[1].slug || hits[1].name.toLowerCase()) });
+        return { text: replyTxt, meta: "Tosi (1,-1)", actions: actions };
       }
 
       if (/\b(software|program|download|drive|app|repo|tool)\b/.test(ql)) {
-        if (navMap.software) actions.push({ label: "Open Software & Programs Library ->", href: navMap.software, primary: true });
-        actions.push({ label: "Open Google Drive Folder ->", href: "https://drive.google.com/drive/folders/1picqXkwdvml-lIQcMLUF9YvK36YWiglH", external: true });
+        if (navMap.software) actions.push({ label: "Open Software Library ->", href: navMap.software, primary: true });
+        actions.push({ label: "Open Google Drive Vault ->", href: "https://drive.google.com/drive/folders/1picqXkwdvml-lIQcMLUF9YvK36YWiglH", external: true });
         return {
-          text: "Browse all 144 Nuclide Research Programs & Software (including BARE, aimap, ABLATION, Zoe, KEVLAR, CEROTTO, SafeConvert, metrix, fieldwork, and the Visor Suite) with on-site inspection and direct Google Drive .zip downloads.",
+          text: "Browse all 144 Nuclide Research Programs & Software (including BARE, aimap, ABLATION, Zoe, KEVLAR, CEROTTO, SafeConvert) with on-site inspection and direct Google Drive .zip downloads.",
+          meta: "Zoe (0,0)",
           actions: actions
         };
       }
 
-      // 17 Equations & 39 Monographs
       var data = window.NUCLIDE_DATA;
       if (/\b(eq|equation|accessible volume|a_tau|kloster|theorem 15|shannon|tsallis|swellmark|lyapunov)\b/.test(ql)) {
         var eqTxt = "Nuclide Research publishes 17 verified equations anchored on Accessible Volume A_tau(p) = |{x : p(x) > tau}|, Layer-Cake K_phi(p), Eq. 16/17 White-Box Control Gate, and Theorem 15 cross-family Brier diversity D_K.";
@@ -3314,39 +3519,29 @@
             var idx = parseInt(numM[1], 10) - 1;
             if (idx >= 0 && idx < data.equations.length) {
               var eq = data.equations[idx];
-              eqTxt = eq.code + " (" + eq.title + "): " + (eq.formula || eq.ascii || "") + " - " + (eq.summary || "");
+              eqTxt = (eq.id || ("eq" + numM[1])).toUpperCase() + " (" + (eq.name || eq.title || "") + "): " + (eq.formulaAscii || eq.formula || "") + " - " + (eq.summary || "");
             }
           }
         }
         if (navMap.equations) actions.push({ label: "Open 17 Live Equations ->", href: navMap.equations, primary: true });
-        return { text: eqTxt, actions: actions };
+        return { text: eqTxt, meta: "Sage (-1,1)", actions: actions };
       }
 
       if (/\b(paper|monograph|research|pdf|publication)\b/.test(ql)) {
-        if (navMap.research) actions.push({ label: "Browse All 39 Monographs ->", href: navMap.research, primary: true });
-        return {
-          text: "All 39 Nuclide Research monographs (#01 through #39) are indexed on the 39 Papers drive with SymPy proofs, visual editions, and cryptographic checksums.",
-          actions: actions
-        };
+        if (navMap.research) actions.push({ label: "Browse All 39 Papers ->", href: navMap.research, primary: true });
+        return { text: "All 39 Nuclide Research monographs (#01 through #39) are indexed on the 39 Papers page with SymPy proofs and checksums.", meta: "Sage (-1,1)", actions: actions };
       }
 
       if (/\b(cve|portfolio|resume|cv|army|cisco|cisa)\b/.test(ql)) {
-        if (navMap.portfolio) actions.push({ label: "Open Principal Portfolio ->", href: navMap.portfolio, primary: true });
-        return {
-          text: "Nicholas Michael Kloster's Principal Portfolio documents 6 assigned CVEs (up to CVSS 9.0 Critical), CISA ICSA-25-140-11, 4 Cisco hardening credits, U.S. Army SSG record, and a client-side CV/Dossier generator.",
-          actions: actions
-        };
+        if (navMap.portfolio) actions.push({ label: "Open Portfolio ->", href: navMap.portfolio, primary: true });
+        return { text: "Nicholas Michael Kloster's Portfolio documents 6 assigned CVEs (up to CVSS 9.0 Critical), CISA ICSA-25-140-11, 4 Cisco hardening credits, and a U.S. Army SSG record.", meta: "Mono (2,-1)", actions: actions };
       }
 
-      if (/\b(infra|515|wires|osint|ollama|vllm|vector|mcp)\b/.test(ql)) {
-        if (navMap.aiinfra) actions.push({ label: "Open 515 AI/LLM Infra Atlas ->", href: navMap.aiinfra, primary: true });
-        return {
-          text: "The AI/LLM Infrastructure Atlas covers 33 categories, 111 platforms, 12 full Nuclide Wires stories, and 515 searchable field reports.",
-          actions: actions
-        };
+      if (/\b(infra|515|wires|osint|vllm|vector|mcp)\b/.test(ql)) {
+        if (navMap.aiinfra) actions.push({ label: "Open 515 AI/LLM Atlas ->", href: navMap.aiinfra, primary: true });
+        return { text: "The AI/LLM Infrastructure Atlas covers 33 categories, 111 platforms, 12 Nuclide Wires stories, and 515 searchable field reports.", meta: "Tetra (1,0)", actions: actions };
       }
 
-      // Default: 9-Sister Honeycomb Routing + Site Navigation
       var scored = [];
       for (var si = 0; si < sisters.length; si += 1) {
         var sc = 0;
@@ -3361,19 +3556,101 @@
       if (navMap.ablation) actions.push({ label: "Ablation Updates ->", href: navMap.ablation + "#sec-ablation-updates" });
       if (navMap.zoe) actions.push({ label: "Zoe & 9 Sisters ->", href: navMap.zoe });
       return {
-        text: "9-Sister Council routed your query to " + leadSis.name + " (" + leadSis.role + "). Try asking for a specific program (BARE, aimap, ABLATION, KEVLAR), 'Ablation updates', 'Equation 16', '39 papers', or 'Switch to Atari SM124'.",
+        text: "Routed via " + leadSis.name + " (" + leadSis.role + "). Ask me about any program (BARE, aimap, ABLATION, KEVLAR), Ablation updates, Equation 16, 39 papers, or switch your monitor to Atari SM124.",
+        meta: leadSis.name,
         actions: actions
       };
     }
 
     function handleQuery(rawText) {
       var q = (rawText || "").trim();
-      if (!q) return;
+      if (!q || liveState.busy) return;
       history.push({ role: "user", text: q, actions: [] });
-      var ans = buildReply(q);
-      history.push({ role: "zoe", text: ans.text, actions: ans.actions || [] });
+
+      // Fast local GEM monitor switches execute immediately even when Live LLM is online
+      var ql = q.toLowerCase();
+      if (/\bswitch\b.*\b(sm124|atari|monochrome)\b/.test(ql)) switchMonitor("sm124");
+      else if (/\bswitch\b.*\b(crt|phosphor|dark)\b/.test(ql)) switchMonitor("crt");
+      else if (/\bswitch\b.*\b(teal|gem\/3|default)\b/.test(ql)) switchMonitor("teal");
+
+      var canUseLive = liveState.status === "online" || (isLiveOrigin && liveState.status === "idle");
+      if (!canUseLive) {
+        var g1 = buildGear1Reply(q);
+        history.push({ role: "zoe", text: g1.text, meta: g1.meta || "Gear-1", actions: g1.actions || [] });
+        renderFeed();
+        if (liveState.voiceAuto) speakReply(g1.text);
+        return;
+      }
+
+      liveState.busy = true;
+      var pendingMsg = { role: "zoe", text: "Zoe is thinking...", meta: "LIVE", pending: true, actions: [] };
+      history.push(pendingMsg);
       renderFeed();
+
+      var reqHistory = [];
+      for (var hi = Math.max(0, history.length - 8); hi < history.length - 2; hi += 1) {
+        var hm = history[hi];
+        if (!hm.pending) reqHistory.push({ role: hm.role === "user" ? "user" : "assistant", text: hm.text });
+      }
+
+      var readyPromise = liveState.status === "online" ? Promise.resolve(true) : connectLiveZoe();
+      readyPromise
+        .then(function (ok) {
+          if (!ok || !liveState.baseUrl) throw new Error("offline");
+          return fetchWithTimeout(
+            liveState.baseUrl + "/api/public/zoe-chat",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                message: q,
+                history: reqHistory,
+                page: document.title || window.location.pathname || "/"
+              })
+            },
+            25000
+          );
+        })
+        .then(function (r) {
+          return r.json().then(function (d) { return { ok: r.ok, d: d }; });
+        })
+        .then(function (res) {
+          liveState.busy = false;
+          var idx = history.indexOf(pendingMsg);
+          if (idx !== -1) history.splice(idx, 1);
+          if (!res.ok || !res.d || !res.d.reply) throw new Error("bad reply");
+          var acts = mapServerActions(res.d.actions || []);
+          var metaTxt = (res.d.sister || "Zoe (0,0)") + " / " + (res.d.model || "live");
+          history.push({ role: "zoe", text: res.d.reply, meta: metaTxt, actions: acts });
+          renderFeed();
+          if (liveState.voiceAuto) speakReply(res.d.reply);
+        })
+        .catch(function () {
+          liveState.busy = false;
+          var idx = history.indexOf(pendingMsg);
+          if (idx !== -1) history.splice(idx, 1);
+          if (liveState.status === "online") {
+            liveState.status = "offline";
+            updateStatusUI();
+          }
+          var fallback = buildGear1Reply(q);
+          history.push({ role: "zoe", text: fallback.text, meta: fallback.meta || "Gear-1", actions: fallback.actions || [] });
+          renderFeed();
+          if (liveState.voiceAuto) speakReply(fallback.text);
+        });
     }
+
+    voiceBtn.addEventListener("click", function () {
+      liveState.voiceAuto = !liveState.voiceAuto;
+      if (!liveState.voiceAuto) stopSpeech();
+      voiceBtn.textContent = liveState.voiceAuto ? "VOICE: ON" : "VOICE: OFF";
+      voiceBtn.classList.toggle("is-active", liveState.voiceAuto);
+    });
+
+    liveBtn.addEventListener("click", function () {
+      liveState.status = "idle";
+      connectLiveZoe();
+    });
 
     fab.addEventListener("click", function () {
       var willOpen = win.hidden;
@@ -3382,14 +3659,19 @@
       if (willOpen) {
         renderFeed();
         inp.focus();
+        if (isLiveOrigin && liveState.status === "idle") {
+          connectLiveZoe();
+        }
       }
     });
     closeBtn.addEventListener("click", function () {
+      stopSpeech();
       win.hidden = true;
       fab.setAttribute("aria-expanded", "false");
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && !win.hidden) {
+        stopSpeech();
         win.hidden = true;
         fab.setAttribute("aria-expanded", "false");
       }

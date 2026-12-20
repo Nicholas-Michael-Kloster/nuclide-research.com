@@ -132,9 +132,9 @@ const ALLOWED_PUBLIC_REPOS = [
 ];
 
 const ALLOWED_GITHUB_URL_RE = new RegExp(
-  `^https://github\\.com/Nicholas-Michael-Kloster(?:/?$|/(?:${ALLOWED_PUBLIC_REPOS.map((r) =>
+  `^(?:https://github\\.com/Nicholas-Michael-Kloster(?:/?$|/(?:${ALLOWED_PUBLIC_REPOS.map((r) =>
     r.replace(/\./g, "\\.")
-  ).join("|")})(?:/|[?#]|$))`
+  ).join("|")})(?:/|[?#]|$))|https://api\\.github\\.com(?:/gists/471c228fc5f607938b750c9240af8108)?$)`
 );
 
 function walkFiles(dir, out = []) {

@@ -41,7 +41,9 @@ CONSTITUTIONAL = (
 )
 REPO_CSP = (
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-    "font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+    "font-src 'self' data:; media-src 'self' blob: data: https://*.trycloudflare.com https://zoe-api.nuclide-research.com; "
+    "connect-src 'self' https://api.github.com https://*.trycloudflare.com https://zoe-api.nuclide-research.com; "
+    "object-src 'none'; base-uri 'self'; form-action 'self';"
 )
 
 # 9 primary visible navigation tabs matching Google Sites top navigation
