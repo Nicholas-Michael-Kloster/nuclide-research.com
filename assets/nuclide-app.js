@@ -1560,7 +1560,7 @@
           var titleEl = card ? card.querySelector("h3") : null;
           var title = rec ? rec.title : (titleEl ? titleEl.textContent.trim() : "Nuclide Monograph " + pid);
           var dateStr = rec ? rec.date : "2026";
-          var urlStr = rec ? rec.pdfUrl : "https://github.com/Nicholas-Michael-Kloster/research-papers";
+          var urlStr = rec ? rec.pdfUrl : "https://www.nuclide-research.com/research/";
           var bib = [
             "@misc{kloster2026_monograph_" + pid + ",",
             "  author = {Kloster, Nicholas Michael},",

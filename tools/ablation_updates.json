@@ -1,5 +1,28 @@
 [
   {
+    "id": "upd-2026-12-20-1830",
+    "date": "2026-12-20",
+    "time_cst": "12:30 CST",
+    "timestamp_utc": "2026-12-20T18:30Z",
+    "version": "v3.1.0",
+    "session": "Session 111",
+    "category": "tool-gaps",
+    "title": "Closed All 4 Session 109 IBM-RE Tool Gaps: Edmonds-Karp/CFG Sink Safety, SVR4/MIPS Strings, Tandem Code 700 SRL Parser, PPC32 BSS-PLT & SVR4 Datastream",
+    "summary": "Pure-stdlib and core-analyzer closures validated via isolated dual-pass deterministic proof (DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle SHA-384 e8fbc60f) and live 0-cloud-token loopback verification (8/8 triages via Qwen4-35B-A3B + CPU-budgeted ministral-3:8b, 3/8 LOCAL_COMMIT across PA-RISC/x86_32/Tandem MIPS32-BE, 5/5 exact Book #6 idom parity, ledger 122 -> 130 runs / 170,058 cumulative baseline tokens saved, 0 binaries executed): (GAP-1 CRITICAL) fixed CFGMinCutDominatorEngine.edmonds_karp_min_cut() infinite loop on source==sink + build_intra_function_cfg() reachable non-entry sink selection (5/5 Session 109 hang triggers terminate in <3ms; BN_mod_exp_mont & reply_trans achieve live LOCAL_COMMIT); (GAP-2) added SVR4 .rodata1/.data1 and MIPS .rdata string scanning in BinaryContext and WindowAnalyzer (40 -> 26,847 strings = 671.17x across Solaris SPARC dce_sparc_secd 3 -> 10,618, DYNIX smbd 21 -> 11,996, SINIX-MIPS libmqmcs_r.so 16 -> 4,233); (GAP-3) built pure-stdlib Tandem NonStop Code 700 .tandem_ginfo v4 & .entry.vector SRL parser + zero-warning LIEF scope (MQSRLLIB.elf 0 -> 3,191 funcs, 0 -> 3,079 exports with 100% entry-vector match, 0 -> 3,425 PLT [346 imports + 3,079 entry vectors], 0 -> 43,906 direct jal edges [99.26% named], 3 -> 0 warnings, live yyparse LOCAL_COMMIT PARSER); (GAP-4) added direct Linux PPC32 BSS-PLT R_PPC_JMP_SLOT r_offset mapping (makeHostidFile.ppc 0 -> 5 PLT with exact BC==WA parity, 2 -> 10 named edges) and pure-stdlib SVR4 '# PaCkAgE DaTaStReAm' parser/extractor (ablation pkg svr4-info / svr4-extract: 4/4 Session 109 archives, 2,314 payload entries, 205 ELF members).",
+    "modules": [
+      "ablation/zoe_stem/cellgemma_re.py",
+      "ablation/zoe_stem/re_pipeline.py",
+      "ablation/tandem/tns.py",
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/parsers/pkg_archives.py",
+      "ablation/cli.py",
+      "tests/test_session111_tool_gaps.py"
+    ],
+    "metrics": "4/4 gaps closed; 5/5 hang triggers <3ms; 40 -> 26,847 SVR4/MIPS strings (671.17x); Tandem SRL 0 -> 3,191 funcs / 3,079 exports / 43,906 edges (99.26% named); PPC32 0 -> 5 BSS-PLT; 4/4 SVR4 datastreams (2,314 entries / 205 ELFs); 8/8 live 0-cloud triages (ledger 130 runs / 170,058 tokens saved)",
+    "commit": "ba623d24"
+  },
+  {
     "id": "upd-2026-12-20-1802",
     "date": "2026-12-20",
     "time_cst": "12:02 CST",
