@@ -1,5 +1,27 @@
 [
   {
+    "id": "upd-2026-12-21-1312",
+    "date": "2026-12-21",
+    "time_cst": "07:12 CST",
+    "timestamp_utc": "2026-12-21T13:12Z",
+    "version": "v3.4.0",
+    "session": "Session 118",
+    "category": "isa-formats",
+    "title": "10-ISA / 12-Format Read-Only Field Audit of v3.4.0 (EdgeServer-LB-7.0 6-ISA Rosetta, TestRT s390x, OS2-CM2, RoseRT 34-RTOS, BlueGene GPFS, SolidDB, MedSpeak & Pacbase)",
+    "summary": "Dual-pass deterministic read-only audit of ablation v3.4.0 (68ae3951) across 24 pinned archival IBM inputs, 53 staged artifacts, 49 binaries, and 73 unseen functions spanning 10 active CPU ISAs (ia64, pa-risc, ppc32, ppc64, s390 31-bit, s390x 64-bit, sparc, x86_16, x86_32, x86_64; DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle 82440659): 69/73 7/7 engines, 69/69 exact fixpoint & Lemma C.9 rPostorder, -85.24% Book #6 SCC cut (17,349 -> 2,560 = 6.78x; peak -95.66% ChorusOS PPC603), 7 irreducible CFGs (d=1..4), field-verified all 4 v3.4.0 closures (SPARC ET_REL 138/138 100% named, MedSpeak PE32 1,270 funcs / 9,538 edges, 11/11 OS/2 LX & NE BC==WA PLT parity), 142/85 6-ISA EdgeServer-LB & 52 4-RTOS RoseRT shared exports, 10/10 OS2-CM2 Method-6 CRC-32 OK, and Pacbase MSI + z/OS NETDATA INMR01. Live 0-cloud proof (Merkle 069e479e): 10/10 10-ISA triages (+21,591 tokens saved, ledger 180 -> 190 runs / 102 local / 294,565 tokens saved at $0 cloud), 10/10 exact Book #6 dom parity (1.22x mean, peak 1.66x OS/2 NE), surfacing 5 read-only gaps (31-bit s390, PPC32/IA-64 ET_REL, SPARC DT_TEXTREL, OS/2 LX EXEPACK2 + PKZIP Shrink, m68040/SH-3/QNX4 RTOS objects).",
+    "modules": [
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/os2/lx.py",
+      "ablation/os2/ne.py",
+      "ablation/parsers/pkg_archives.py",
+      "ablation/parsers/msi_ole2.py",
+      "ablation/ibm_zos/netdata.py"
+    ],
+    "metrics": "24 inputs / 49 bins | 10 ISAs / 12 formats | 73 funcs | -85.24% wl cut (peak -95.66%) | 7 irred CFGs | DIFF_RC=0 | 10/10 live 10-ISA & dom 1.22x | 190 ledger runs (294,565 tokens saved, 0 cloud) | 5 gaps surfaced",
+    "commit": "68ae3951"
+  },
+  {
     "id": "upd-2026-12-21-1135",
     "date": "2026-12-21",
     "time_cst": "05:35 CST",
