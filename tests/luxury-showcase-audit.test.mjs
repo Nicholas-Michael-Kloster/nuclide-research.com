@@ -13,6 +13,7 @@ const EXPECTED_HTML_PAGES = [
   "about/index.html",
   "ai-infra/index.html",
   "capabilities/index.html",
+  "certifications/index.html",
   "equations/index.html",
   "evidence/index.html",
   "index.html",
@@ -128,7 +129,8 @@ const ALLOWED_PUBLIC_REPOS = [
   "zoe-jewelry-case",
   "zoe-smart-textiles",
   "Ablation-Tool",
-  "Chalkboard"
+  "Chalkboard",
+  "papers-nuclide-research"
 ];
 
 const ALLOWED_GITHUB_URL_RE = new RegExp(
@@ -153,7 +155,7 @@ function assertBalancedHtmlScripts(htmlStr, label) {
   assert.equal(openCount, closeCount, `${label} has mismatched <script> (${openCount}) vs </script> (${closeCount}) tags`);
 }
 
-test("v51 GEM OS structure: exact 11 HTML routes, zero commercial/GitHub-Pages files, real DRI GEM WOFF2 fonts, valid JS corpus, and 26 screenshots", () => {
+test("v51 GEM OS structure: exact 12 HTML routes, zero commercial/GitHub-Pages files, real DRI GEM WOFF2 fonts, valid JS corpus, and 26 screenshots", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
@@ -180,6 +182,7 @@ test("v51 GEM OS structure: exact 11 HTML routes, zero commercial/GitHub-Pages f
     "assets/nuclide-ablation-updates.js",
     "assets/nuclide-repos-catalog.js",
     "assets/nuclide-ai-infra.js",
+    "assets/nuclide-certifications.js",
     "assets/nuclide-app.js",
     "assets/nuclide-y2k-ads.js"
   ]) {
@@ -216,7 +219,8 @@ test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 3
     ["localStorage", /\blocalStorage\b/],
     ["target=_top", /target=["']_top["']/i],
     ["em dash", /\u2014|&mdash;|&#8212;|&#x2014;/i],
-    ["external CDN reference", /(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)/i]
+    ["external CDN reference", /(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)/i],
+    ["personal transcript student/member ID leak", /\b(?:1505393089|6656172|1984890|10152708|uvmbu2zw5D)\b/i]
   ];
 
   const salesExts = new Set([".html", ".js", ".mjs", ".css", ".json", ".xml", ".md"]);
@@ -260,9 +264,18 @@ test("All 39 monographs (#01..#39), 17 equations (eq01..eq17), 144 programs (inc
   const reposJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-repos-catalog.js"), "utf8");
   const updatesJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-ablation-updates.js"), "utf8");
   const aiInfraJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-ai-infra.js"), "utf8");
+  const certsJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-certifications.js"), "utf8");
   const researchHtml = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
+  const certsHtml = fs.readFileSync(path.join(REPO_ROOT, "certifications/index.html"), "utf8");
   const equationsHtml = fs.readFileSync(path.join(REPO_ROOT, "equations/index.html"), "utf8");
   const portfolioHtml = fs.readFileSync(path.join(REPO_ROOT, "portfolio/index.html"), "utf8");
+
+  assert.ok(certsJs.includes("NUCLIDE_CERTIFICATIONS"), "nuclide-certifications.js missing global payload");
+  assert.ok(certsJs.includes('"completedTotal": 126') || certsJs.includes('"completedTotal":126'), "nuclide-certifications.js missing 126 verified completed count");
+  assert.ok(certsJs.includes('"dc3TranscriptRows": 109') || certsJs.includes('"dc3TranscriptRows":109'), "nuclide-certifications.js missing 109 DC3 transcript rows");
+  assert.ok(certsHtml.includes("assets/nuclide-certifications.js"), "certifications/index.html missing nuclide-certifications.js");
+  assert.ok(researchHtml.includes("https://papers.nuclide-research.com/"), "research/index.html missing papers.nuclide-research.com link");
+  assert.ok(researchHtml.includes("https://www.nuclide-research.com/papers/"), "research/index.html missing native www.nuclide-research.com/papers/ links");
 
   assert.ok(reposJs.includes('"total_repos_and_suites":144'), "nuclide-repos-catalog.js missing 144 total programs");
   assert.ok(reposJs.includes('"name":"BARE"'), "nuclide-repos-catalog.js missing BARE program");
@@ -296,7 +309,7 @@ test("All 39 monographs (#01..#39), 17 equations (eq01..eq17), 144 programs (inc
   }
 });
 
-test("All 11 HTML pages satisfy GEM OS 3-monitor desktop theme, strict CSP, zero inline code, and 9-item primary nav", () => {
+test("All 12 HTML pages satisfy GEM OS 3-monitor desktop theme, strict CSP, zero inline code, and 9-item primary nav", () => {
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assertBalancedHtmlScripts(htmlStr, rel);

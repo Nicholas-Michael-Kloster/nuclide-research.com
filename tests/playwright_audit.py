@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless Chromium QA verifier for all 11 GEM OS routes, 3 hardware monitor modes, 4 font modes, and interactive labs of nuclide-research.com (v51)."""
+"""Headless Chromium QA verifier for all 12 GEM OS routes, 3 hardware monitor modes, 4 font modes, and interactive labs of nuclide-research.com (v51)."""
 
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ ROUTES = [
     ("evidence", "/evidence/"),
     ("capabilities", "/capabilities/"),
     ("about", "/about/"),
+    ("certifications", "/certifications/"),
 ]
 EXPECTED_NAV = [
     "Desktop",
@@ -358,6 +359,40 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "raw_leaked": raw_leaked,
     }
 
+    # 8. /certifications/: 126 verified completed -> DC3 filter (62) -> In-Progress toggle (168) -> Search CYB203 -> Reset + zero PII IDs
+    page.goto(f"{base_url}/certifications/", wait_until="networkidle")
+    certs_init = page.locator("#certs-count").inner_text().strip()
+    page.screenshot(path=str(out_dir / "certifications_desktop_1440x900.png"), full_page=False)
+    page.locator('[data-cert-agency="dc3"]').click()
+    certs_dc3 = page.locator("#certs-count").inner_text().strip()
+    page.locator('[data-cert-agency="all"]').click()
+    page.locator("#certs-status-toggle").click()
+    certs_all_168 = page.locator("#certs-count").inner_text().strip()
+    page.fill("#certs-search", "CYB203")
+    certs_cyb = page.locator("#certs-count").inner_text().strip()
+    page.locator("#certs-reset").click()
+    certs_reset = page.locator("#certs-count").inner_text().strip()
+    certs_dom_txt = page.locator("body").inner_text()
+    certs_pii_leaks = [tok for tok in ("1505393089", "6656172", "1984890", "10152708", "uvmbu2zw5D") if tok.lower() in certs_dom_txt.lower()]
+    dc3_track_cards = page.locator("#certs-dc3-domains .atlas-card").count()
+    checks["certifications_ledger_and_privacy"] = {
+        "passed": (
+            "126 of 126" in certs_init
+            and "62 of 126" in certs_dc3
+            and "168 of 168" in certs_all_168
+            and "1 of 168" in certs_cyb
+            and "126 of 126" in certs_reset
+            and dc3_track_cards == 11
+            and len(certs_pii_leaks) == 0
+        ),
+        "init": certs_init,
+        "dc3": certs_dc3,
+        "all_168": certs_all_168,
+        "cyb203": certs_cyb,
+        "dc3_tracks": dc3_track_cards,
+        "pii_leaks": certs_pii_leaks,
+    }
+
     return checks
 
 
@@ -388,6 +423,8 @@ def main() -> int:
                 or shutil.which("google-chrome-stable")
                 or shutil.which("chromium")
                 or shutil.which("brave-browser")
+                or shutil.which("brave")
+                or ("/snap/bin/brave" if Path("/snap/bin/brave").is_file() else None)
             )
             launch_kwargs = {"headless": True}
             if chrome_bin:

@@ -2,7 +2,7 @@
 """Build the v51 Nuclide Research - Digital Research GEM OS Master Portfolio of Nicholas Michael Kloster.
 
 Pure Python 3 standard library (+ auto-extracted `gem_icons_data.py`).
-Generates all 11 static HTML routes and `sitemap.xml` with:
+Generates all 12 static HTML routes and `sitemap.xml` with:
   - Authentic 1985-1988 Digital Research GEM AES/VDI window chrome, pull-down menus, and DESKHI.ICN icons
   - Real DRI GEM WOFF2 fonts (`8X16.FUL`, `sanserif.psf`, `roman.psf`, `viewmax.psf`)
   - 3-way live GEM Hardware Monitor switcher (PC GEM/3 EGA Teal, Atari ST SM124 1-Bit Mono, Phosphor CRT Dark)
@@ -59,7 +59,7 @@ NAV_ITEMS = [
     ("about", "Social & About"),
 ]
 
-# All 11 GEM Desktop Drives (GEM:\ plus A: through J:)
+# All 12 GEM Desktop Drives (GEM:\ plus A: through K:)
 GEM_DRIVES = [
     ("home", "GEM:\\", "DESKTOP.SYS", "hdd", "Master Desktop"),
     ("portfolio", "A:\\", "PORTFOLIO.APP", "floppy35", "CV & 6 CVEs"),
@@ -72,6 +72,7 @@ GEM_DRIVES = [
     ("evidence", "H:\\", "EVIDENCE.DOC", "sheet", "Proofs & Decks"),
     ("capabilities", "I:\\", "39_ISA_HW.SYS", "matrix", "ISA & Open CAD"),
     ("about", "J:\\", "SOCIALS.ACC", "comms", "Social & GEM"),
+    ("certifications", "K:\\", "CERTS.DIR", "library", "126+ Certs & DC3"),
 ]
 
 DRIVE_PUBLIC_FOLDER_URL = "https://drive.google.com/drive/folders/1picqXkwdvml-lIQcMLUF9YvK36YWiglH"
@@ -153,6 +154,13 @@ PAGES = [
         "about",
         "Social Media Accounts, Public Repositories & GEM Philosophy | Nuclide Research",
         "Verified social media accounts of Nicholas Michael Kloster (@Nicholas-Michael-Kloster, @nicholasplus, @zellkernel, @nuclideresearch, @creative.intel), all 34 public GitHub repos, and GEM VDI governance.",
+    ),
+    (
+        "certifications",
+        "certifications/index.html",
+        "portfolio",
+        "Certifications, DoD DC3, CISA, FEMA EMI & TEEX Archive | Nicholas Michael Kloster | Nuclide Research",
+        "Complete verified credentials archive of Nicholas Michael Kloster: 62 completed DoD DC3 courses (109 transcript rows, 56 scored 100), 17 CISA/INL ICS, 22 FEMA EMI (6.90 CEUs), 6 certified TEEX, DCSA/CDSE, DAU, CompTIA Network+, and U.S. Army SSG military education.",
     ),
 ]
 
@@ -844,7 +852,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         f'<span class="gem-ted-lbl">Drive identifier:</span><span class="gem-ted-val">{esc(cur_drive[1])}</span>'
         f'<span class="gem-ted-lbl">Active object:</span><span class="gem-ted-val">{esc(cur_drive[2])}</span>'
         '<span class="gem-ted-lbl">Disk label:</span><span class="gem-ted-val">NUCLIDE GEM V51</span>'
-        '<span class="gem-ted-lbl">Mounted drives:</span><span class="gem-ted-val">____11</span>'
+        '<span class="gem-ted-lbl">Mounted drives:</span><span class="gem-ted-val">____12</span>'
         '<span class="gem-ted-lbl">Programs &amp; suites:</span><span class="gem-ted-val">___144</span>'
         '<span class="gem-ted-lbl">AI field reports:</span><span class="gem-ted-val">___515</span>'
         '<span class="gem-ted-lbl">Papers / Equations:</span><span class="gem-ted-val">39 / 17</span>'
@@ -901,6 +909,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<button type="button" data-acc-toggle="clock"><span>Clock / Calendar</span><span>&#9670;T</span></button>'
         '<div class="gem-menu-sep"></div>'
         f'<a href="{ctx.page("portfolio")}"><span>Nicholas Kloster CV</span><span>A:</span></a>'
+        f'<a href="{ctx.page("certifications")}"><span>126+ Certs &amp; DC3</span><span>K:</span></a>'
         f'<a href="{ctx.page("projects")}"><span>144 Programs &amp; Software</span><span>B:</span></a>'
         f'<a href="{ctx.page("ai-infra")}"><span>515 AI/LLM Findings</span><span>C:</span></a>'
         '</div></div>'
@@ -909,6 +918,7 @@ def render_gem_aes_bar(ctx: Ctx, current_slug: str) -> str:
         '<div class="gem-dropdown is-hidden" hidden>'
         '<button type="button" data-gem-diskinfo-trigger="1"><span>Show Info...</span><span>&#9670;I</span></button>'
         f'<a href="{ctx.page("portfolio")}#sec-pf-dossier"><span>Generate Hiring Dossier</span><span>CV</span></a>'
+        f'<a href="{ctx.page("certifications")}"><span>Certifications &amp; DC3 Ledger</span><span>K:</span></a>'
         f'<a href="{ctx.page("research")}"><span>Browse 39 Monographs</span><span>PDF</span></a>'
         f'<a href="{ctx.page("evidence")}#sec-ev-verify"><span>Verify SHA-384 Merkle</span><span>OK</span></a>'
         '<div class="gem-menu-sep"></div>'
@@ -996,7 +1006,7 @@ def render_gem_drive_dock(ctx: Ctx, current_slug: str) -> str:
     return (
         f'<div class="{wrap_cls}">'
         '<button type="button" id="gem-dock-mobile-toggle" class="gem-dock-mobile-toggle" aria-expanded="false" aria-controls="gem-drive-dock-nav">'
-        f'<span>MOUNTED DRIVES (11) &middot; {esc(cur_drive[1])}{esc(cur_drive[2])}</span>'
+        f'<span>MOUNTED DRIVES (12) &middot; {esc(cur_drive[1])}{esc(cur_drive[2])}</span>'
         '<span class="gem-dock-toggle-pill">SHOW DRIVES &#9660;</span>'
         '</button>'
         '<nav id="gem-drive-dock-nav" class="gem-drive-dock" aria-label="GEM Desktop Disk Drives and Applications">'
@@ -1520,8 +1530,8 @@ def body_home(ctx: Ctx) -> str:
         '<div class="atlas-card card-featured" role="tabpanel" data-atlas-panel="portfolio">'
         '<span class="atlas-code">DRIVE A:\\PORTFOLIO.APP</span>'
         '<h3>6 Assigned CVEs, CISA ICS Advisory, U.S. Army SSG Record &amp; 1-Click Hiring Dossier</h3>'
-        '<p>Independent discoverer of CVE-2026-76420 (CVSS 9.0 Critical), CVE-2025-4364 (CISA ICS ICSA-25-140-11, CVSS 8.7), CVE-2026-76412 (8.5), CVE-2026-76413 (8.5), CVE-2026-76447, CVE-2026-20241, and 4 Cisco ISE hardening credits. Former U.S. Army Staff Sergeant (11B3O, 2x Afghanistan combat deployments, ARCOM with C Device), Louisiana GETS/WPS Administrator, and graduate of 145+ DoD DC3, CISA ICS, and FEMA cyber courses.</p>'
-        f'<div class="cta-row mt-14">{btn(ctx, "portfolio", "Open Full Portfolio & CV Builder", "btn-primary")}{btn(ctx, "about", "All Social Media Accounts", "btn-secondary")}</div>'
+        '<p>Independent discoverer of CVE-2026-76420 (CVSS 9.0 Critical), CVE-2025-4364 (CISA ICS ICSA-25-140-11, CVSS 8.7), CVE-2026-76412 (8.5), CVE-2026-76413 (8.5), CVE-2026-76447, CVE-2026-20241, and 4 Cisco ISE hardening credits. Former U.S. Army Staff Sergeant (11B3O, 2x Afghanistan combat deployments, ARCOM with C Device), Louisiana GETS/WPS Administrator, and holder of 126 verified credentials across DoD DC3 (62 completed / 109 enrolled rows), CISA/INL ICS (17), FEMA EMI (22, 6.90 CEUs), TEEX (6 certified), DCSA/CDSE, DAU, and CompTIA Network+.</p>'
+        f'<div class="cta-row mt-14">{btn(ctx, "portfolio", "Open Full Portfolio & CV Builder", "btn-primary")}{btn(ctx, "certifications", "126+ Certs & DC3 Archive (K:)", "btn-secondary")}{btn(ctx, "about", "All Social Media Accounts", "btn-quiet")}</div>'
         '</div>'
         '<div class="atlas-card card-featured is-hidden" role="tabpanel" data-atlas-panel="repos" hidden>'
         '<span class="atlas-code">DRIVE B:\\SOFTWARE.DIR</span>'
@@ -1584,7 +1594,7 @@ def body_home(ctx: Ctx) -> str:
 
     return "\n".join([
         render_gem_drive_dock(ctx, "home"),
-        page_hero_window("GEM:\\DESKTOP\\NICHOLAS_KLOSTER_MASTER_PORTFOLIO.PRG", "11 Mounted Drives (A:..J:) | 144 Programs | Dated Ablation Updates | Zoe Agent | 0 Sales", hero_inner, cls="hero-observatory"),
+        page_hero_window("GEM:\\DESKTOP\\NICHOLAS_KLOSTER_MASTER_PORTFOLIO.PRG", "12 Mounted Drives (A:..K:) | 144 Programs | 126 Verified Certs | Dated Ablation Updates | Zoe Agent | 0 Sales", hero_inner, cls="hero-observatory"),
         band("Ablation Engineering Updates Bulletin (Dated & Timed)",
              "Browse the newest ABLATION releases, CERN and IBM reverse-engineering milestones, and tool-gap closures calmly at your own pace, or open the full searchable ledger on Drive D:.",
              ablation_ticker_html, "home-ablation-updates", label="ABLATION UPDATES", win_path="D:\\ABLATION_UPDATES.LOG"),
@@ -1610,6 +1620,7 @@ def body_portfolio(ctx: Ctx) -> str:
         '<div class="cta-row">'
         f'<a class="btn btn-primary" href="mailto:{CONTACT}?subject=Principal%20Engineering%20Inquiry%20-%20Nicholas%20Michael%20Kloster">Request Technical Interview {ARROW}</a>'
         '<a class="btn btn-secondary" href="#sec-pf-dossier">Generate CV &amp; Hiring Dossier</a>'
+        f'{btn(ctx, "certifications", "126+ Certs & DC3 Archive (K:)", "btn-secondary")}'
         '<a class="btn btn-secondary" href="#sec-pf-record">No-Deception Public Record</a>'
         f'{btn(ctx, "projects", "Browse All 144 Programs", "btn-quiet")}</div>'
         + render_social_chips()
@@ -1623,12 +1634,12 @@ def body_portfolio(ctx: Ctx) -> str:
         + '<div class="metric-strip">'
         '<div class="metric-cell"><span class="metric-val">6 CVEs</span><span class="metric-lbl">Up to CVSS 9.0</span><span class="metric-note">Plus CISA ICSA-25-140-11 &amp; 4 Cisco credits</span></div>'
         '<div class="metric-cell"><span class="metric-val">8+ Yrs</span><span class="metric-lbl">U.S. Army SSG</span><span class="metric-note">11B3O, 2x Afghanistan, ARCOM w/ C Device</span></div>'
-        '<div class="metric-cell"><span class="metric-val">145+</span><span class="metric-lbl">Cyber Courses</span><span class="metric-note">109 DoD DC3, 14 CISA ICS, 22 FEMA EMI</span></div>'
+        '<div class="metric-cell"><span class="metric-val">126+</span><span class="metric-lbl">Verified Certs</span><span class="metric-note">62 DC3 (109 rows), 17 CISA, 22 FEMA, 6 TEEX</span></div>'
         '<div class="metric-cell"><span class="metric-val">39+ ISAs</span><span class="metric-lbl">Binary Parity</span><span class="metric-note">646/646 cyber-physical tests, 91.26% cut</span></div>'
         '</div>'
         + render_drive_jump_bar([
             ("sec-pf-cves", "10 Disclosures & CVEs"),
-            ("sec-pf-service", "Army SSG & 145+ Courses"),
+            ("sec-pf-service", "Army SSG & 126+ Certs"),
             ("sec-pf-record", "No-Deception Record"),
             ("sec-pf-safeconvert", "SafeConvert Demo"),
             ("sec-pf-dossier", "Hiring Dossier Builder"),
@@ -1671,10 +1682,10 @@ def body_portfolio(ctx: Ctx) -> str:
         card("Emergency Telecom & ICS Stewardship",
              "Louisiana GETS / WPS Program Administrator (2021-2023) managing Government Emergency Telecommunications Service and Wireless Priority Service crisis readiness. ITDRC Disaster Recovery Volunteer (2020-2024) restoring emergency network infrastructure. NFPA Member; former FBI InfraGard Member (Kansas City Chapter, 2024).",
              featured=True, code="CRITICAL INFRASTRUCTURE"),
-        card("145+ Federal Cyber Academy Courses & Certs",
-             "CompTIA Network+ (N10-007, U.S. Army CECOM) and Control Systems Security Master Professional. Completed 109 DoD Cyber Crime Center (DC3) reverse-engineering, exploit-analysis, DFIR, and crypto courses, 14 CISA / INL ICS courses (100W-401), 22 FEMA EMI courses, TEEX Water/Wastewater ICS, and DAU CENG 003 & CCYB 002A.",
+        card("126 Verified Credentials & Transcript Archive",
+             "CompTIA Network+ (N10-007, U.S. Army CECOM), Control Systems Security Master Professional, DCSA / CDSE Industrial Security Basics, EC-Council EHE, 62 completed DoD DC3 courses across 109 transcript rows (56 scored 100; +27 enrolled in progress), 17 CISA / INL ICS courses, 22 FEMA EMI courses (6.90 CEUs), 6 certified TEEX courses (+15 enrolled), and 3 DAU courses.",
              featured=True, code="CERTIFICATIONS & DC3"),
-    ]) + '</div>'
+    ]) + f'</div><div class="cta-row mt-20">{btn(ctx, "certifications", "Browse Complete 126+ Certifications & DC3 / CISA / FEMA / TEEX Ledger (K:)", "btn-primary")}</div>'
 
     record_grid = (
         '<div class="grid-2">'
@@ -1768,7 +1779,7 @@ def body_portfolio(ctx: Ctx) -> str:
         band("6 Assigned CVEs, CISA ICS Advisory & 4 Cisco Hardening Credits",
              "Every vulnerability below was discovered independently and coordinated through vendor PSIRTs and CISA prior to disclosure.",
              cve_section, "pf-cves", label="DISCLOSURES", win_path="A:\\DISCLOSURES_10.DB"),
-        band("U.S. Army Combat Leadership, Emergency Telecom & 145+ Cyber Courses",
+        band("U.S. Army Combat Leadership, Emergency Telecom & 126 Verified Credentials",
              "Operational leadership under high-consequence conditions paired with deep binary, ICS/OT, and forensic training.",
              service_grid, "pf-service", label="SERVICE & CREDENTIALS", win_path="A:\\MILITARY_AND_DC3.DOC"),
         band("No-Deception Public Legal Record, Medium Studies & Social Feeds",
@@ -2304,14 +2315,18 @@ def body_equations(ctx: Ctx) -> str:
 
 def body_research(ctx: Ctx) -> str:
     top_copy = (
-        '<span class="eyebrow">COMPLETE MONOGRAPH ARCHIVE (#01-#39)</span>'
-        '<h1>39 Open Research Monographs</h1>'
-        '<p class="hero-sub">All 39 papers authored by Nicholas Michael Kloster from the public research-papers repository, spanning March 2026 '
-        'alignment foundations (#01-#03, #39), security disclosures (#11-#14, #38), November 2026 autonomy &amp; GEM architecture (#04-#10, #15-#18), '
-        'and December 2026 spectral filtration, operational metacognition, and Pan-CNS unification (#19-#37).</p>'
-        f'<div class="cta-row"><a class="btn btn-primary" href="https://github.com/Nicholas-Michael-Kloster/research-papers" target="_blank" rel="noopener noreferrer">Open research-papers on GitHub {ARROW}</a>'
+        '<span class="eyebrow">COMPLETE MONOGRAPH ARCHIVE (#01-#39 + CTM)</span>'
+        '<h1>39 Open Research Monographs &amp; Google Scholar Archive</h1>'
+        '<p class="hero-sub">All 39 unique papers authored by Nicholas Michael Kloster spanning March 2026 '
+        'alignment foundations (#01-#03, #39), security disclosures (#11-#14, #38, CTM), November 2026 autonomy &amp; GEM architecture (#04-#10, #15-#18), '
+        'and December 2026 spectral filtration, operational metacognition, and Pan-CNS unification (#19-#37). '
+        'Every paper is housed both natively on www.nuclide-research.com/papers/ (plain crawlable HTML) and on papers.nuclide-research.com '
+        '(Highwire Press citation_* tags, Schema.org ScholarlyArticle JSON-LD, and direct searchable &lt;5 MB PDFs).</p>'
+        '<div class="cta-row">'
+        f'<a class="btn btn-primary" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Google Scholar Archive (papers.nuclide-research.com) {ARROW}</a>'
+        f'<a class="btn btn-secondary" href="https://www.nuclide-research.com/papers" target="_blank" rel="noopener noreferrer">Native HTML Papers Index {ARROW}</a>'
         f'{btn(ctx, "equations", "Interactive Equation Lab (G:)", "btn-secondary")}'
-        f'{btn(ctx, "ai-infra", "515 AI/LLM Infra Reports (C:)", "btn-quiet")}</div>'
+        f'{btn(ctx, "certifications", "126+ Certs & DC3 (K:)", "btn-quiet")}</div>'
     )
     top_inner = hero_emblem_split(
         ctx, top_copy, "assets/brand/gem-phase.png",
@@ -2338,31 +2353,51 @@ def body_research(ctx: Ctx) -> str:
 
     cards = []
     for pid, title, date_str, group, summary, pdf_slug in MONOGRAPHS:
-        pdf_url = PAPERS_BASE + pdf_slug
+        clean_slug = "zoe-one-autonomy-system" if pid == "08" else pdf_slug.removesuffix(".pdf").split("-", 1)[1]
+        native_url = f"https://www.nuclide-research.com/papers/{clean_slug}"
+        scholar_url = f"https://papers.nuclide-research.com/{clean_slug}/"
+        direct_pdf_url = f"https://papers.nuclide-research.com/pdf/{clean_slug}.pdf"
+        gh_pdf_url = PAPERS_BASE + pdf_slug
         cards.append(
             f'<article class="paper-card" data-paper-id="{esc(pid)}" data-paper-group="{esc(group)}">'
             f'<div class="paper-meta"><span>MONOGRAPH #{esc(pid)} - {esc(date_str)}</span>'
             f'<span class="tag-badge tag-badge-emerald">{esc(group.upper())}</span></div>'
             f'<h3>{esc(title)}</h3>'
             f'<p class="paper-summary">{esc(summary)}</p>'
-            '<details><summary>Archive Slug &amp; SHA-256 Provenance</summary>'
-            f'<p class="paper-summary mt-10">Repository archive path: <code>papers/{esc(pdf_slug)}</code>. '
-            'Verified against Nicholas-Michael-Kloster/research-papers README and SHA-256 checksums.</p>'
+            '<details><summary>Archive Slug, Direct PDF &amp; SHA-256 Provenance</summary>'
+            f'<p class="paper-summary mt-10">Canonical slug: <code>{esc(clean_slug)}</code> &middot; '
+            f'GitHub archival PDF: <a class="editorial-link" href="{esc(gh_pdf_url)}" target="_blank" rel="noopener noreferrer"><code>papers/{esc(pdf_slug)}</code></a>. '
+            'Verified against Nicholas-Michael-Kloster/research-papers SHA-256 checksums and papers.nuclide-research.com Highwire citation metadata.</p>'
             '</details>'
             '<div class="paper-actions">'
-            f'<a class="btn-inline-sm" href="{esc(pdf_url)}" target="_blank" rel="noopener noreferrer">Read PDF {ARROW}</a>'
+            f'<a class="btn-inline-sm" href="{esc(native_url)}" target="_blank" rel="noopener noreferrer">Read on Site {ARROW}</a>'
+            f'<a class="btn-inline-sm" href="{esc(scholar_url)}" target="_blank" rel="noopener noreferrer">Scholar Page</a>'
+            f'<a class="btn-inline-sm" href="{esc(direct_pdf_url)}" target="_blank" rel="noopener noreferrer">Direct PDF</a>'
             f'<button type="button" class="btn-inline-sm" data-copy-bib="{esc(pid)}">Copy BibTeX</button>'
             '</div></article>'
         )
 
-    archive = '<div id="monograph-archive">' + controls + '<div id="monograph-grid" class="monograph-grid">' + "".join(cards) + '</div></div>'
+    ctm_companion = (
+        '<div class="atlas-card card-featured mt-20">'
+        '<span class="atlas-code">COMPANION TECHNICAL REPORT // NR-TR-2026-CTM (39TH UNIQUE PAPER)</span>'
+        '<h3>Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking &amp; Geometric Bounds</h3>'
+        '<p>Standalone companion research paper paired with the 38 unique research-papers monographs (note: #08 and #09 are byte-identical in the archival repository, making 39 unique papers total across the Nuclide Research corpus).</p>'
+        '<div class="paper-actions">'
+        f'<a class="btn-inline-sm" href="https://www.nuclide-research.com/papers/ctm-conversational-trajectory-manipulation" target="_blank" rel="noopener noreferrer">Read on Site {ARROW}</a>'
+        '<a class="btn-inline-sm" href="https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/" target="_blank" rel="noopener noreferrer">Scholar Page</a>'
+        '<a class="btn-inline-sm" href="https://papers.nuclide-research.com/pdf/ctm-conversational-trajectory-manipulation.pdf" target="_blank" rel="noopener noreferrer">Direct PDF</a>'
+        '<a class="btn-inline-sm" href="https://www.nuclide-research.com/papers" target="_blank" rel="noopener noreferrer">Native 39-Paper Directory</a>'
+        '</div></div>'
+    )
+
+    archive = '<div id="monograph-archive">' + controls + '<div id="monograph-grid" class="monograph-grid">' + "".join(cards) + '</div>' + ctm_companion + '</div>'
 
     return "\n".join([
         render_gem_drive_dock(ctx, "research"),
-        page_hero_window("F:\\39_RESEARCH_MONOGRAPHS.DIR", "Papers #01-#39 | BibTeX Export | Direct GitHub PDFs", top_inner),
+        page_hero_window("F:\\39_RESEARCH_MONOGRAPHS.DIR", "39 Unique Papers | Native Site Pages | Google Scholar Subdomain | Direct <5 MB PDFs", top_inner),
         band("Searchable 39-Paper Monograph Index",
-             "Search live by title or theorem keyword, filter by era or domain, copy formatted BibTeX, or open the PDF directly on GitHub.",
-             archive, "research-archive", label="MONOGRAPHS #01-#39", win_path="F:\\MONOGRAPH_INDEX_39.DB"),
+             "Search live by title or theorem keyword, read any paper natively on www.nuclide-research.com/papers/, open its Google Scholar page or direct PDF on papers.nuclide-research.com, or copy formatted BibTeX.",
+             archive, "research-archive", label="MONOGRAPHS #01-#39 + CTM", win_path="F:\\MONOGRAPH_INDEX_39.DB"),
         band("Plain-English Executive PowerPoint Decks (Open GitHub Access)",
              "Downloadable 16:9 PowerPoint briefings generated directly from SHA-384 sealed proofs and verified against zero em dashes and constitutional boundaries.",
              '<div class="grid-3">' + "".join([
@@ -2871,6 +2906,195 @@ def body_about(ctx: Ctx) -> str:
     ])
 
 
+def body_certifications(ctx: Ctx) -> str:
+    top_copy = (
+        '<span class="eyebrow">CENTRAL CREDENTIALS ARCHIVE &middot; NICHOLAS MICHAEL KLOSTER &middot; DRIVE K:\\CERTS.DIR</span>'
+        '<h1>Certifications, DoD DC3, CISA, FEMA EMI, TEEX &amp; Military Education</h1>'
+        '<p class="hero-sub">Complete, transcript-verified credentials ledger for Nicholas Michael Kloster spanning the '
+        'DoD Cyber Crime Center (DC3) Cyber Training Academy (62 unique completed courses across 109 enrolled transcript rows, 56 scored 100), '
+        'DHS / CISA / INL Industrial Control Systems (17 courses), FEMA Emergency Management Institute (22 courses, 6.90 CEUs), '
+        'TEEX / DHS / FEMA (6 passed certificates + 15 enrolled partial courses), DCSA / CDSE, Defense Acquisition University (DAU), '
+        'CompTIA Network+ (U.S. Army CECOM), EC-Council EHE, and U.S. Army SSG military education. '
+        'Strict No-Deception status separation: Completed / Certified rows (126) are separated from Enrolled / In-Progress rows (42), '
+        'and all personal student, participant, and member IDs are permanently scrubbed.</p>'
+        '<div class="cta-row">'
+        '<a class="btn btn-primary" href="#sec-certs-explorer">Search All 168 Transcript Rows</a>'
+        f'{btn(ctx, "portfolio", "Principal Portfolio & 6 CVEs (A:)", "btn-secondary")}'
+        '<a class="btn btn-secondary" href="#sec-certs-dc3">11 DC3 Tracks</a>'
+        '<a class="btn btn-quiet" href="#sec-certs-export">Copy Credentials Brief</a>'
+        '</div>'
+        + render_social_chips()
+    )
+    top_inner = (
+        hero_emblem_split(
+            ctx, top_copy, "assets/brand/gem-hyper.png",
+            "REAL DRI GEM 8x16 WOFF2 + K:\\CERTS.DIR",
+            "Digital Research GEM 1-bit Hyperbolic Credentials emblem",
+        )
+        + '<div class="metric-strip" aria-label="Verified certifications summary metrics">'
+        '<div class="metric-cell"><span class="metric-val">62</span><span class="metric-lbl">DC3 Completed</span><span class="metric-note">109 rows; 56 scored 100; +27 in progress</span></div>'
+        '<div class="metric-cell"><span class="metric-val">17</span><span class="metric-lbl">CISA / INL ICS</span><span class="metric-note">14 INL ICS 100W-401 + CPGs + ICSJWG + CIP</span></div>'
+        '<div class="metric-cell"><span class="metric-val">22</span><span class="metric-lbl">FEMA EMI</span><span class="metric-note">6.90 total CEUs (IS-100.c through IS-922)</span></div>'
+        '<div class="metric-cell"><span class="metric-val">6</span><span class="metric-lbl">TEEX Certified</span><span class="metric-note">23 hrs / 1.9 CEUs certified; +15 enrolled</span></div>'
+        '<div class="metric-cell"><span class="metric-val">7</span><span class="metric-lbl">DoD &amp; Industry</span><span class="metric-note">Network+ N10-007, DCSA/CDSE, DAU, EHE, CSSMP</span></div>'
+        '<div class="metric-cell"><span class="metric-val">12</span><span class="metric-lbl">Army &amp; Roles</span><span class="metric-note">SSG 11B3O, NWTC SQI E, GETS/WPS, ITDRC</span></div>'
+        '</div>'
+        + render_drive_jump_bar([
+            ("sec-certs-explorer", "Interactive Ledger (168)"),
+            ("sec-certs-dc3", "DC3 11 Tracks"),
+            ("sec-certs-agencies", "Issuing Authorities"),
+            ("sec-certs-army", "Army Service & Awards"),
+            ("sec-certs-export", "Copy Credentials Brief"),
+        ])
+    )
+
+    explorer_html = (
+        '<div id="certs-explorer-app">'
+        '<div class="filter-bar">'
+        '<div class="filter-top">'
+        '<label class="sr-only" for="certs-search">Search certifications, course codes, agencies, and domains</label>'
+        '<input id="certs-search" class="text-input" type="search" placeholder="Search code, title, agency, or domain (e.g. DC3, IS-00200, CYB203, Wireshark, DCSA, Network+; press /)...">'
+        '<button type="button" id="certs-status-toggle" class="btn-inline-sm" aria-pressed="false">Show In-Progress Rows (+42)</button>'
+        '<button type="button" id="certs-reset" class="btn-inline-sm">Reset</button>'
+        '<span id="certs-count" class="filter-count" aria-live="polite">Loading 126 verified completed credentials...</span>'
+        '</div>'
+        '<div class="filter-pills" role="group" aria-label="Filter credentials by issuing authority">'
+        '<button type="button" class="filter-pill is-active" data-cert-agency="all" aria-pressed="true">All Authorities (126)</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="dc3" aria-pressed="false">DoD DC3 CTA (62)</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="cisa" aria-pressed="false">CISA / INL ICS (17)</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="fema" aria-pressed="false">FEMA EMI (22)</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="teex" aria-pressed="false">TEEX / DHS (6)</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="dod-industry" aria-pressed="false">DoD / DCSA / DAU / Industry (7)</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="military" aria-pressed="false">U.S. Army &amp; Affiliations (12)</button>'
+        '</div>'
+        '<div id="certs-domain-banner" class="mt-10 is-hidden" hidden>'
+        '<span id="certs-domain-label" class="tag-badge tag-badge-amber"></span> '
+        '<button type="button" id="certs-clear-domain" class="btn-inline-sm">Clear Domain Filter</button>'
+        '</div>'
+        '</div>'
+        '<div class="table-wrap"><table class="cmp-table">'
+        '<thead><tr>'
+        '<th scope="col">Code</th>'
+        '<th scope="col">Credential / Course Title</th>'
+        '<th scope="col">Issuing Authority</th>'
+        '<th scope="col">Domain</th>'
+        '<th scope="col">Date</th>'
+        '<th scope="col">Hours / Score / CEU</th>'
+        '<th scope="col">Status</th>'
+        '</tr></thead>'
+        '<tbody id="certs-tbody">'
+        '<tr><td colspan="7">Loading verified credentials ledger...</td></tr>'
+        '</tbody></table></div>'
+        '</div>'
+    )
+
+    dc3_tracks_html = (
+        '<p class="band-desc">Click any of the 11 DoD Cyber Crime Center (DC3) Cyber Training Academy tracks below to cross-filter the main ledger above. '
+        'The official DC3 transcript documents 109 enrolled rows spanning 89 unique courses: 62 unique completed courses (56 with a verified score of 100) '
+        'plus 27 unique additional in-progress courses inspectable via the status toggle.</p>'
+        '<div id="certs-dc3-domains" class="grid-3"></div>'
+    )
+
+    authorities_grid = '<div class="grid-3">' + "".join([
+        card("DoD Cyber Crime Center (DC3) CTA",
+             "109 enrolled transcript rows covering 89 unique courses across exploit development, malware triage, Volatility memory forensics, EnCase/FTK/AXIOM/Autopsy DFIR, Linux binary logs, Zeek/Snort/Wireshark/Security Onion, Red Teaming, ICS/SCADA, STIG/SCAP, and Cryptography. 62 unique courses Completed (56 scored 100) + 27 unique In Progress.",
+             featured=True, code="62 COMPLETED / 109 ROWS"),
+        card("DHS / CISA / Idaho National Laboratory (INL)",
+             "17 verified completed courses including the full CISA/INL ICS curriculum (100W, FRE2115, 210W-01 through 210W-11, and 401), Cross-Sector Cybersecurity Performance Goals (May 2024, 3 hrs / 0.3 CEU), ICSJWG Session 2 (Feb 2023, 1 hr / 0.1 CEU), and Critical Infrastructure Protection (Feb 3, 2022, 2 hrs).",
+             featured=True, code="17 VERIFIED COURSES"),
+        card("FEMA Emergency Management Institute (EMI)",
+             "22 verified Independent Study courses totaling 6.90 CEUs across Incident Command System (IS-00100.c, IS-00200.c), IPAWS Alert Originator & Administrator (IS-00247.b, IS-00251.a), Hazardous Materials (IS-00005.a), Supply Chain Resilience (IS-00075), GIS (IS-00922), Continuity, and Military Resources in Emergency Management.",
+             featured=True, code="22 COURSES / 6.90 CEUS"),
+        card("TEEX (Texas A&M / DHS / FEMA)",
+             "6 verified passed certificates (23 hrs / 1.9 CEUs): Water/Wastewater Disaster Awareness (EU AWR419, Mar 2026), Water/Wastewater Cybersecurity (EC CYB203, Feb 2026), ISAO Cybersecurity (EC AWR398), Network Security (EC AWR396), Detecting & Responding to Cyber Attack (EC AWR399), and Secure Software (EC AWR178), plus 15 enrolled partial courses transparently separated.",
+             featured=True, code="6 CERTIFIED / +15 ENROLLED"),
+        card("DoD, DCSA / CDSE, DAU & Industry Certs",
+             "CompTIA Network+ (N10-007, 80 hrs, U.S. Army CECOM / USCYBERCOM Augusta, GA, DA Form 87), Control Systems Security Master Professional (CSSMP), Defense Counterintelligence and Security Agency (DCSA / CDSE) Industrial Security Basics (Jan 2024), EC-Council Ethical Hacking Essentials (EHE), and Defense Acquisition University (DAU) CENG 003, CCYB 002A, and Software Cost Estimation.",
+             featured=True, code="7 VERIFIED CREDENTIALS"),
+        card("No-Deception & Privacy Scrubbing Standard",
+             "Every entry on this page maps directly to verified transcripts and certificate PDFs. Completed/Certified rows (126) are strictly separated from Enrolled/In-Progress transcript rows (42) so nothing is overstated. All personal student, participant, and member IDs plus private verification codes are permanently excluded.",
+             featured=True, code="MONO VERIFIER GATE"),
+    ]) + '</div>'
+
+    army_grid = (
+        '<div class="grid-2">'
+        '<div class="atlas-card card-featured">'
+        '<span class="atlas-code">U.S. ARMY ACTIVE DUTY // SSG (E-6, 11B3O) 2015-2023</span>'
+        '<h3>Military Education, Qualifications &amp; Decorations</h3>'
+        '<p>8 years 3 months active-duty Light Infantry Non-Commissioned Officer with two combat deployments to Afghanistan (2016 and 2018) and Honorable Discharge:</p>'
+        '<ul class="clean-list">'
+        '<li><strong>Advanced Leader Course (ALC, 2021)</strong> - 5-week NCO tactical operations and training management school.</li>'
+        '<li><strong>Basic Military Mountaineer (SQI E, 2020)</strong> - Northern Warfare Training Center (NWTC), Black Rapids, Alaska (Top Graduate / CO Coin).</li>'
+        '<li><strong>Basic Leader Course (BLC, 2018)</strong> - 4-week foundation NCO leadership academy.</li>'
+        '<li><strong>Master Resilience Trainer (ASI 8R)</strong> - Certified squad and platoon resilience instructor.</li>'
+        '<li><strong>Infantry OSUT (11B10, 2015)</strong> - Fort Benning, GA (8 ACE semester hours) + Combat Lifesavers Course (CLS).</li>'
+        '</ul>'
+        '<div class="tag-list mt-14">'
+        '<span class="tag-badge tag-badge-emerald">ARCOM w/ Combat &ldquo;C&rdquo; Device</span>'
+        '<span class="tag-badge tag-badge-emerald">2nd ARCOM</span>'
+        '<span class="tag-badge">Army Achievement Medal (AAM)</span>'
+        '<span class="tag-badge">2nd Good Conduct Medal</span>'
+        '<span class="tag-badge">Afghanistan Campaign w/ Star</span>'
+        '<span class="tag-badge">NATO Medal</span>'
+        '</div>'
+        '</div>'
+        '<div class="atlas-card card-featured">'
+        '<span class="atlas-code">EMERGENCY TELECOM &amp; CRITICAL INFRASTRUCTURE AFFILIATIONS</span>'
+        '<h3>Public-Safety Stewardship &amp; Professional Memberships</h3>'
+        '<ul class="clean-list">'
+        '<li><strong>Louisiana GETS / WPS Program Administrator (2021-2023)</strong> - Managed Government Emergency Telecommunications Service and Wireless Priority Service crisis-communications readiness across Louisiana military personnel.</li>'
+        '<li><strong>ITDRC Disaster Recovery Volunteer (2020-2024)</strong> - Deployed emergency communications and network infrastructure restoration with the Information Technology Disaster Resource Center (CISA disaster-response authorization concluded 2024).</li>'
+        '<li><strong>National Fire Protection Association (NFPA)</strong> - Recognized Member in good standing (Nov 2024).</li>'
+        '<li><strong>Former FBI InfraGard Member (Kansas City Chapter, 2024)</strong> - Public-private critical infrastructure security partnership.</li>'
+        '<li><strong>Registered FEMA SID Holder</strong> - Verified Student Identification for EMI and Center for Domestic Preparedness curricula.</li>'
+        '</ul>'
+        f'<div class="cta-row mt-14">{btn(ctx, "portfolio", "View 6 CVEs & CISA ICSA-25-140-11 (A:)", "btn-primary")}{btn(ctx, "research", "Browse 39 Monographs (F:)", "btn-secondary")}</div>'
+        '</div>'
+        '</div>'
+    )
+
+    export_html = (
+        '<div class="eq-calc-panel">'
+        '<div class="eq-card-head"><span class="atlas-code">ZERO-TELEMETRY CREDENTIALS BRIEF EXPORTER</span>'
+        '<span class="eq-verdict">PLAIN-TEXT OR JSON</span></div>'
+        '<h3>1-Click Copy Verified Certifications &amp; Transcript Summary</h3>'
+        '<div class="eq-calc-grid">'
+        '<div>'
+        '<div class="field-group">'
+        '<label class="field-label" for="certs-export-format">Export Format</label>'
+        '<select id="certs-export-format" class="select-input">'
+        '<option value="text">Executive Plain-Text Credentials Summary (126 Verified)</option>'
+        '<option value="json">Structured JSON Credentials Manifest (Filtered View)</option>'
+        '</select></div>'
+        '<div class="cta-row">'
+        '<button type="button" id="certs-export-copy" class="btn btn-primary">Copy Credentials Brief</button>'
+        f'<a class="btn btn-secondary" href="mailto:{CONTACT}?subject=Credentials%20Verification%20-%20Nicholas%20Michael%20Kloster">Request Transcript Verification</a>'
+        '</div></div>'
+        '<pre id="certs-export-out" class="eq-output" aria-live="polite">Generating credentials summary...</pre>'
+        '</div></div>'
+    )
+
+    return "\n".join([
+        render_gem_drive_dock(ctx, "certifications"),
+        page_hero_window("K:\\CERTIFICATIONS_AND_TRANSCRIPTS.DIR", "126 Verified Completed Credentials | +42 Enrolled Rows | Zero Personal IDs", top_inner),
+        band("Searchable Credentials & Federal Cyber Academy Ledger",
+             "Defaults to 126 verified Completed / Certified credentials. Toggle the In-Progress control to inspect all 168 transcript rows including 27 DC3 In-Progress and 15 TEEX Enrolled courses.",
+             explorer_html, "certs-explorer", label="CREDENTIALS LEDGER", win_path="K:\\VERIFIED_CREDENTIALS_168.DB"),
+        band("DoD DC3 Cyber Training Academy: 11 Specialized Tracks",
+             "Click any track card below to filter the ledger to that exact DC3 discipline.",
+             dc3_tracks_html, "certs-dc3", label="DOD DC3 CTA", win_path="K:\\DC3_TRACKS_11.DIR"),
+        band("Issuing Authorities & Grounded Verification Policy",
+             "Every authority below is backed by official transcripts, DA Form 87 certificates, or direct PDF certificate inspection.",
+             authorities_grid, "certs-agencies", label="AUTHORITIES", win_path="K:\\ISSUING_AUTHORITIES_6.DOC"),
+        band("U.S. Army Combat Leadership, Decorations & Emergency Telecom",
+             "Eight years of active-duty infantry NCO leadership paired with statewide emergency communications and disaster-recovery stewardship.",
+             army_grid, "certs-army", label="MILITARY & PUBLIC SAFETY", win_path="K:\\US_ARMY_AND_AFFILIATIONS.DOC"),
+        band("Export Verified Credentials Summary (Zero Telemetry)",
+             "Runs 100% locally in your browser for recruiting, federal BAA/grant bios, or technical committee review.",
+             export_html, "certs-export", label="EXPORT BRIEF", win_path="K:\\EXPORT_CREDENTIALS.APP"),
+    ])
+
+
 BODIES = {
     "home": body_home,
     "portfolio": body_portfolio,
@@ -2883,6 +3107,7 @@ BODIES = {
     "evidence": body_evidence,
     "zoe": body_zoe,
     "about": body_about,
+    "certifications": body_certifications,
 }
 
 
@@ -2905,6 +3130,9 @@ def header(ctx: Ctx, active_nav: str) -> str:
 def footer(ctx: Ctx) -> str:
     links = "".join(f'<a href="{ctx.page(s)}">{esc(l)}</a>' for s, l in NAV_ITEMS)
     extra_links = (
+        f'<a href="{ctx.page("certifications")}">Certifications (K:)</a>'
+        '<a href="https://www.nuclide-research.com/papers" target="_blank" rel="noopener noreferrer">Native Papers Index</a>'
+        '<a href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Google Scholar Archive</a>'
         f'<a href="{ctx.page("capabilities")}">39-ISA &amp; CAD</a>'
         f'<a href="{ctx.page("evidence")}">4 Case Studies</a>'
     )
@@ -2948,6 +3176,8 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         extra_scripts = f'  <script src="{up}assets/nuclide-repos-catalog.js" defer></script>\n'
     elif slug == "ai-infra":
         extra_scripts = f'  <script src="{up}assets/nuclide-ai-infra.js" defer></script>\n'
+    elif slug == "certifications":
+        extra_scripts = f'  <script src="{up}assets/nuclide-certifications.js" defer></script>\n'
 
     head = (
         '<!DOCTYPE html>\n<html lang="en" data-gem-monitor="teal" data-gem-font="hybrid">\n<head>\n'
@@ -2993,7 +3223,7 @@ def write_sitemap(today: str) -> None:
     urls = []
     for slug, _path, _nav, _title, _desc in PAGES:
         loc = f"{LIVE_BASE}/" + ("" if slug == "home" else f"{slug}/")
-        pri = "1.00" if slug in {"home", "portfolio", "projects", "ai-infra", "equations", "research", "ablation", "zoe"} else "0.90"
+        pri = "1.00" if slug in {"home", "portfolio", "certifications", "projects", "ai-infra", "equations", "research", "ablation", "zoe"} else "0.90"
         urls.append(
             f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n"
             f"    <changefreq>weekly</changefreq>\n    <priority>{pri}</priority>\n  </url>"

@@ -2182,7 +2182,7 @@
             "Architected ABLATION v3.0 + GEM + Side-by-Side Security OS: 39+ ISAs & containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut + Qwen4 white-box gate (91.26% token reduction).",
             "Architected Zoe & 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 5,774x-7,249x MRK folding, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 39 open monographs (#01-#39), and Dorothy 240,376-triangle 3D Brain Observatory.",
             "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 deep-dive Nuclide Wires and 515 redacted field reports.",
-            "U.S. Army Staff Sergeant combat veteran (11B3O, 2015-2023, 2x Afghanistan deployments, ARCOM w/ Combat C Device), former Louisiana GETS/WPS Administrator, and 145+ DoD DC3 / CISA ICS / FEMA courses."
+            "U.S. Army Staff Sergeant combat veteran (11B3O, 2015-2023, 2x Afghanistan deployments, ARCOM w/ Combat C Device), former Louisiana GETS/WPS Administrator, and 126 verified credentials across DoD DC3 (62 completed / 109 enrolled rows), CISA/INL ICS (17), FEMA EMI (22, 6.90 CEUs), TEEX (6 certified), DCSA/CDSE, DAU, and CompTIA Network+."
           ]
         },
         vuln: {
@@ -2227,6 +2227,7 @@
             prepared_for: org || "Engineering Leadership & Technical Hiring Committee",
             role_track: info.headline,
             website: "https://www.nuclide-research.com/portfolio",
+            certifications_archive: "https://www.nuclide-research.com/certifications",
             repositories: {
               github_public_total: 34,
               github_active: 16,
@@ -2265,6 +2266,7 @@
           "Target Track : " + info.headline,
           "Prepared For : " + (org || "Engineering Leadership & Hiring Committee"),
           "Master Site  : https://www.nuclide-research.com/portfolio",
+          "Certs Archive: https://www.nuclide-research.com/certifications (126 Verified | 168 Transcript Rows)",
           "GitHub (34)  : https://github.com/Nicholas-Michael-Kloster (+ 95 Google Drive Vault Repos)",
           "Social Feeds : X @nicholasplus | Medium @zellkernel | IG @nuclideresearch | TikTok @creative.intel",
           "Direct Email : ablation@nuclide-research.com | zoe@nuclide-research.com",
@@ -3169,6 +3171,7 @@
       else if (href.indexOf("ablation") !== -1) navMap.ablation = href;
       else if (href.indexOf("ai-infra") !== -1) navMap.aiinfra = href;
       else if (href.indexOf("portfolio") !== -1) navMap.portfolio = href;
+      else if (href.indexOf("certifications") !== -1) navMap.certifications = href;
       else if (href.indexOf("research") !== -1) navMap.research = href;
       else if (href.indexOf("equations") !== -1) navMap.equations = href;
       else if (href.indexOf("evidence") !== -1) navMap.evidence = href;
@@ -3648,6 +3651,16 @@
         return { text: "All 39 Nuclide Research monographs (#01 through #39) are indexed on the 39 Papers page with SymPy proofs and checksums.", meta: "Sage (-1,1)", actions: actions };
       }
 
+      if (/\b(cert|certif|dc3|fema|teex|dcsa|dau|comptia|network\+|transcript|infragard|gets|wps|cssmp|ehe)\b/.test(ql)) {
+        if (navMap.certifications) actions.push({ label: "Open 126+ Certifications (K:) ->", href: navMap.certifications, primary: true });
+        if (navMap.portfolio) actions.push({ label: "Open Portfolio & CVEs ->", href: navMap.portfolio });
+        return {
+          text: "Drive K:\\CERTS.DIR archives 126 verified completed credentials (+42 transparently badged enrolled/in-progress rows): 62 completed DoD DC3 courses (109 rows, 56 scored 100), 17 CISA/INL ICS, 22 FEMA EMI (6.90 CEUs), 6 certified TEEX (+15 enrolled), DCSA/CDSE, DAU, CompTIA Network+ N10-007, EC-Council EHE, and U.S. Army SSG military education.",
+          meta: "Mono (2,-1)",
+          actions: actions
+        };
+      }
+
       if (/\b(cve|portfolio|resume|cv|army|cisco|cisa)\b/.test(ql)) {
         if (navMap.portfolio) actions.push({ label: "Open Portfolio ->", href: navMap.portfolio, primary: true });
         return { text: "Nicholas Michael Kloster's Portfolio documents 6 assigned CVEs (up to CVSS 9.0 Critical), CISA ICSA-25-140-11, 4 Cisco hardening credits, and a U.S. Army SSG record.", meta: "Mono (2,-1)", actions: actions };
@@ -3801,6 +3814,280 @@
     renderFeed();
   }
 
+  /* 14. Dedicated Certifications & Transcripts Explorer (/certifications/) */
+  function initCertificationsExplorer() {
+    var root = document.getElementById("certs-explorer-app");
+    var certData = window.NUCLIDE_CERTIFICATIONS;
+    if (!root || !certData || !certData.records) return;
+
+    var searchEl = document.getElementById("certs-search");
+    var toggleBtn = document.getElementById("certs-status-toggle");
+    var resetBtn = document.getElementById("certs-reset");
+    var countEl = document.getElementById("certs-count");
+    var tbody = document.getElementById("certs-tbody");
+    var pillBtns = root.querySelectorAll("[data-cert-agency]");
+    var domBanner = document.getElementById("certs-domain-banner");
+    var domLabel = document.getElementById("certs-domain-label");
+    var clearDomBtn = document.getElementById("certs-clear-domain");
+    var dc3DomGrid = document.getElementById("certs-dc3-domains");
+    var expFmt = document.getElementById("certs-export-format");
+    var expOut = document.getElementById("certs-export-out");
+    var expCopy = document.getElementById("certs-export-copy");
+
+    var activeAgency = "all";
+    var activeDomain = "";
+    var includeInProgress = false;
+    var allRecords = certData.records || [];
+    var summary = certData.summary || {};
+
+    var AGENCY_LABELS = {
+      all: "All Authorities",
+      dc3: "DoD DC3 CTA",
+      cisa: "CISA / INL ICS",
+      fema: "FEMA EMI",
+      teex: "TEEX / DHS",
+      "dod-industry": "DoD / DCSA / DAU / Industry",
+      military: "U.S. Army & Affiliations"
+    };
+
+    function getBasePool() {
+      var pool = [];
+      for (var i = 0; i < allRecords.length; i += 1) {
+        if (includeInProgress || allRecords[i].status === "completed") {
+          pool.push(allRecords[i]);
+        }
+      }
+      return pool;
+    }
+
+    function updatePillCounts(pool) {
+      var counts = { all: pool.length };
+      for (var i = 0; i < pool.length; i += 1) {
+        var ag = pool[i].agency;
+        counts[ag] = (counts[ag] || 0) + 1;
+      }
+      for (var j = 0; j < pillBtns.length; j += 1) {
+        var btn = pillBtns[j];
+        var key = btn.getAttribute("data-cert-agency") || "all";
+        var lbl = AGENCY_LABELS[key] || key;
+        var n = counts[key] || 0;
+        btn.textContent = lbl + " (" + n + ")";
+        var isAct = key === activeAgency;
+        btn.classList.toggle("is-active", isAct);
+        btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+      }
+    }
+
+    function filterRecords() {
+      var pool = getBasePool();
+      updatePillCounts(pool);
+      var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
+      var matched = [];
+      for (var i = 0; i < pool.length; i += 1) {
+        var r = pool[i];
+        if (activeAgency !== "all" && r.agency !== activeAgency) continue;
+        if (activeDomain && r.domain !== activeDomain) continue;
+        if (q) {
+          var hay = (
+            (r.code || "") + " " +
+            (r.title || "") + " " +
+            (r.agencyLabel || "") + " " +
+            (r.domain || "") + " " +
+            (r.date || "") + " " +
+            (r.hoursCeu || "") + " " +
+            (r.statusLabel || "")
+          ).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
+        matched.push(r);
+      }
+      return { pool: pool, matched: matched };
+    }
+
+    function renderExport(matched) {
+      if (!expOut || !expFmt) return;
+      if (expFmt.value === "json") {
+        expOut.textContent = JSON.stringify({
+          owner: certData.owner || "Nicholas Michael Kloster",
+          archive_url: "https://www.nuclide-research.com/certifications",
+          status_mode: includeInProgress ? "completed_and_in_progress" : "completed_certified_only",
+          summary: summary,
+          filtered_count: matched.length,
+          decorations: certData.decorations || [],
+          records: matched
+        }, null, 2);
+        return;
+      }
+      var lines = [
+        "VERIFIED CREDENTIALS & TRANSCRIPT BRIEF: NICHOLAS MICHAEL KLOSTER",
+        "Central Hub  : https://www.nuclide-research.com/certifications",
+        "Portfolio    : https://www.nuclide-research.com/portfolio",
+        "========================================================================",
+        "GROUNDED SUMMARY (NO-DECEPTION STATUS SEPARATION)",
+        "  - Verified Completed / Certified Credentials : " + (summary.completedTotal || 126),
+        "  - Enrolled / In-Progress Transcript Rows     : " + (summary.inProgressTotal || 42) + " (27 DC3 + 15 TEEX, transparently separated)",
+        "  - DoD Cyber Crime Center (DC3) CTA           : " + (summary.dc3CompletedUnique || 62) + " unique Completed (" + (summary.dc3Scored100Unique || 56) + " scored 100) across " + (summary.dc3TranscriptRows || 109) + " transcript rows",
+        "  - DHS / CISA / INL ICS & CIP                 : " + (summary.cisaInlCount || 17) + " completed courses (100W-401, CPGs, ICSJWG, CIP)",
+        "  - FEMA Emergency Management Institute (EMI)  : " + (summary.femaEmiCount || 22) + " completed Independent Study courses (" + (summary.femaTotalCeus || "6.90") + " CEUs)",
+        "  - TEEX / DHS / FEMA                          : " + (summary.teexCertifiedCount || 6) + " passed certificates (23 hrs / 1.9 CEUs) + " + (summary.teexEnrolledCount || 15) + " enrolled",
+        "  - DoD / DCSA / DAU / Industry Credentials    : CompTIA Network+ (N10-007, U.S. Army CECOM), CSSMP, DCSA/CDSE Industrial Security Basics, EC-Council EHE, DAU (CENG 003, CCYB 002A, Software Cost Estimation)",
+        "  - U.S. Army Service                          : Active Duty SSG (11B3O, 2015-2023), 2x Afghanistan, ALC, BLC, NWTC Mountaineer SQI E (Top Grad), MRT ASI 8R, ARCOM w/ Combat 'C' Device",
+        "  - Emergency Telecom & Affiliations           : Louisiana GETS/WPS Program Admin (2021-2023), ITDRC Volunteer (2020-2024), NFPA Member, Former FBI InfraGard KC Chapter Member",
+        "",
+        "ACTIVE VIEW (" + matched.length + " matching rows)"
+      ];
+      var previewCap = Math.min(matched.length, 30);
+      for (var i = 0; i < previewCap; i += 1) {
+        var rec = matched[i];
+        lines.push("  [" + rec.statusLabel + "] " + rec.code + " | " + rec.title + " (" + rec.agencyLabel + ", " + rec.date + ")");
+      }
+      if (matched.length > previewCap) {
+        lines.push("  ... and " + (matched.length - previewCap) + " more rows (select JSON format for full list).");
+      }
+      expOut.textContent = lines.join("\n");
+    }
+
+    function renderTable() {
+      var res = filterRecords();
+      var pool = res.pool;
+      var matched = res.matched;
+
+      if (countEl) {
+        var modeLbl = includeInProgress ? "all transcript rows (incl. enrolled)" : "verified completed credentials";
+        countEl.textContent = "Showing " + matched.length + " of " + pool.length + " " + modeLbl;
+      }
+
+      if (domBanner && domLabel) {
+        if (activeDomain) {
+          domLabel.textContent = "Active DC3 Track Filter: " + activeDomain;
+          domBanner.classList.remove("is-hidden");
+          domBanner.hidden = false;
+        } else {
+          domBanner.classList.add("is-hidden");
+          domBanner.hidden = true;
+        }
+      }
+
+      if (tbody) {
+        clearNode(tbody);
+        if (!matched.length) {
+          var trEmpty = makeEl("tr");
+          var tdEmpty = makeEl("td", "", "No credentials match the current filter. Click Reset to view all verified credentials.");
+          tdEmpty.colSpan = 7;
+          trEmpty.appendChild(tdEmpty);
+          tbody.appendChild(trEmpty);
+        } else {
+          var frag = document.createDocumentFragment();
+          for (var i = 0; i < matched.length; i += 1) {
+            var r = matched[i];
+            var tr = makeEl("tr");
+            tr.setAttribute("data-cert-row-agency", r.agency || "");
+            tr.setAttribute("data-cert-row-status", r.status || "");
+
+            var tdCode = makeEl("td", "mono-cell");
+            tdCode.appendChild(makeEl("strong", "", r.code || "-"));
+            tr.appendChild(tdCode);
+
+            var tdTitle = makeEl("td");
+            tdTitle.appendChild(makeEl("strong", "", r.title || ""));
+            tr.appendChild(tdTitle);
+
+            tr.appendChild(makeEl("td", "", r.agencyLabel || ""));
+            tr.appendChild(makeEl("td", "", r.domain || ""));
+            tr.appendChild(makeEl("td", "mono-cell", r.date || ""));
+            tr.appendChild(makeEl("td", "mono-cell", r.hoursCeu || ""));
+
+            var tdStat = makeEl("td");
+            var badgeCls = r.status === "completed" ? "tag-badge tag-badge-emerald" : "tag-badge tag-badge-amber";
+            tdStat.appendChild(makeEl("span", badgeCls, r.statusLabel || r.status || ""));
+            tr.appendChild(tdStat);
+
+            frag.appendChild(tr);
+          }
+          tbody.appendChild(frag);
+        }
+      }
+
+      renderExport(matched);
+    }
+
+    if (dc3DomGrid && certData.dc3Domains && certData.dc3Domains.length) {
+      clearNode(dc3DomGrid);
+      for (var d = 0; d < certData.dc3Domains.length; d += 1) {
+        (function (item) {
+          var cardEl = makeEl("div", "atlas-card card-featured");
+          cardEl.appendChild(makeEl("span", "atlas-code", "DC3 TRACK // " + item.completed + " COMPLETED"));
+          cardEl.appendChild(makeEl("h3", "", item.domain));
+          var btn = makeEl("button", "btn-inline-sm mt-10", "Filter Ledger to Track ->");
+          btn.type = "button";
+          btn.setAttribute("data-dc3-domain", item.domain);
+          btn.addEventListener("click", function () {
+            activeAgency = "dc3";
+            activeDomain = item.domain;
+            renderTable();
+            root.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          cardEl.appendChild(btn);
+          dc3DomGrid.appendChild(cardEl);
+        })(certData.dc3Domains[d]);
+      }
+    }
+
+    for (var p = 0; p < pillBtns.length; p += 1) {
+      pillBtns[p].addEventListener("click", function () {
+        activeAgency = this.getAttribute("data-cert-agency") || "all";
+        if (activeAgency !== "dc3") activeDomain = "";
+        renderTable();
+      });
+    }
+
+    if (searchEl) {
+      searchEl.addEventListener("input", renderTable);
+    }
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        includeInProgress = !includeInProgress;
+        toggleBtn.setAttribute("aria-pressed", includeInProgress ? "true" : "false");
+        toggleBtn.classList.toggle("is-active", includeInProgress);
+        toggleBtn.textContent = includeInProgress ? "Showing All 168 Rows (Hide In-Progress)" : "Show In-Progress Rows (+42)";
+        renderTable();
+      });
+    }
+    if (clearDomBtn) {
+      clearDomBtn.addEventListener("click", function () {
+        activeDomain = "";
+        renderTable();
+      });
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        activeAgency = "all";
+        activeDomain = "";
+        includeInProgress = false;
+        if (searchEl) searchEl.value = "";
+        if (toggleBtn) {
+          toggleBtn.setAttribute("aria-pressed", "false");
+          toggleBtn.classList.remove("is-active");
+          toggleBtn.textContent = "Show In-Progress Rows (+42)";
+        }
+        renderTable();
+      });
+    }
+    if (expFmt) {
+      expFmt.addEventListener("change", renderTable);
+    }
+    if (expCopy && expOut) {
+      expCopy.addEventListener("click", function () {
+        copyToClipboard(expOut.textContent || "", function (ok) {
+          expCopy.textContent = ok ? "Copied Brief" : "Copy Failed";
+          window.setTimeout(function () { expCopy.textContent = "Copy Credentials Brief"; }, 1800);
+        });
+      });
+    }
+
+    renderTable();
+  }
+
   function bootAll() {
     initGemAesDesktop();
     initAtlasSwitcher();
@@ -3816,6 +4103,7 @@
     initSecurityOsSimulator();
     initAiInfraAtlas();
     initAblationUpdates();
+    initCertificationsExplorer();
     initZoePopupAgent();
   }
 
