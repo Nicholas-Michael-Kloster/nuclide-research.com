@@ -1,5 +1,28 @@
 [
   {
+    "id": "upd-2026-12-21-0059",
+    "date": "2026-12-20",
+    "time_cst": "18:59 CST",
+    "timestamp_utc": "2026-12-21T00:59Z",
+    "version": "v3.2.0",
+    "session": "Session 114",
+    "category": "isa-formats",
+    "title": "8-ISA Read-Only Field Audit of v3.2.0 (DB2-HPU 6-ABI Rosetta, DOORS 3-ISA + FIPS libcrypto, DCV PPC32/PPC64 BE, CommServer i386/z/OS REXX, Encina shar & ContentManager)",
+    "summary": "Dual-pass deterministic read-only audit of ablation v3.2.0 (1f70d920) across 22 pinned untouched archival IBM inputs and 56 functions spanning 8 CPU ISAs (ia64 ELF64-BE, pa-risc SOM, ppc32 AIX/ELF, ppc64 XCOFF64/ELFv1 BE, s390 Compiled REXX, sparc, sparc64, x86_32; DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle SHA-384 ec3aea65): matched 438 shared db2hpudm64 exports across 4 64-bit UNIX ISAs and 2,322 shared C97C_* FIPS OpenSSL 0.9.7 exports across 3 ISAs; field-validated v3.2.0 on unseen 64-bit ELF64-BE IA-64 (hpu_ia64_db2hpum64 6,217 funcs / 506 PLT / 29,006 edges 94.77% named), 5/5 PPC64 BE ELFv1 BC==WA exact PLT parity, z/OS Compiled REXX 4.0 nfilter (LVL PK04822), and HP-UX shar SD-UX depot (86.2 MB tar, 0 shell exec). Verified 51/51 exact fixpoint parity & Lemma C.9 rPostorder, -88.20% Book #6 3-Queue SCC worklist reduction (15,404 -> 1,817 = 8.48x; peak -95.10% SPARC / -94.62% SPARC64), 5 irreducible real CFGs (d=1..9, incl. dcv_ppc32_dspmsg d=9 -93.42%), 10/10 live 0-cloud-token 7-ISA triages (Qwen4-35B-A3B + CPU-budgeted ministral-3:8b: 4/10 clean LOCAL_COMMIT across ia64/sparc64/x86_32/sparc, +19,946 tokens saved, persistent ledger 148 -> 158 runs / 224,121 cumulative tokens saved), and 7/7 exact 7-ISA Book #6 dominators (1.73x mean, peak 2.60x PA-RISC / 2.59x SPARC64 / 2.00x irred d=9 PPC32), while surfacing 4 byte-verified read-only field gaps (ET_REL .rel.text R_386_PC32 kernel-module call edges, i386 PIC ff a3 .plt in WindowAnalyzer, z/OS AMATERSE .TRS & SMP/E ++ APAR parsers, and BinaryContext .data string extraction).",
+    "modules": [
+      "ablation/analyzers/insn_ia64.py",
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/hpux/som.py",
+      "ablation/ibm_zos/rexx.py",
+      "ablation/parsers/shar.py",
+      "ablation/zoe_stem/re_pipeline.py",
+      "ablation/zoe_stem/partition_wrapper.py"
+    ],
+    "metrics": "22 inputs | 8 ISAs | 56 funcs | -88.20% wl cut (peak -95.10%) | 5 irred CFGs (max d=9) | DIFF_RC=0 | 4/10 live LOCAL_COMMIT (7 ISAs) | 7/7 dom 1.73x (peak 2.60x) | 158 ledger runs (224,121 tokens saved, 0 cloud) | 4 read-only gaps surfaced",
+    "commit": "1f70d920"
+  },
+  {
     "id": "upd-2026-12-20-2005",
     "date": "2026-12-20",
     "time_cst": "14:05 CST",
