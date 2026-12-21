@@ -410,7 +410,7 @@ SISTERS = [
 # Flagship Nuclide Programs & Software (inspectable on-site & downloadable via Google Drive)
 ACTIVE_PUBLIC_REPOS = [
     ("ablation", "ablation", "Python / C / Z3 / GEM",
-     "ABLATION v2.98.0 + GEM static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), 7/7 inverse spine, and 96.28% CFG min-cut slicing."),
+     "ABLATION v3.11.0 + GEM open-source (GPL-3.0) local-first static and symbolic reverse-engineering platform across 39+ ISAs, zero-mount WIC/ext4 & FELIX/ROOT/aria2 parsers, 6-layer cyber-physical stack (646/646 tests), 7/7 inverse spine, and 91.26% zoe-partition CFG min-cut slicing."),
     ("Zoe", "zoe", "Python / C99 / Rust / WebGL2",
      "Unified research workstation, Dorothy 3D Brain Observatory, 9-Sisters OS, bare-metal C99/Rust edge_core, 27-model multi-family local constellation, and 17-equation metacognitive core."),
     ("BARE", "bare", "Rust / SSDF / Binary Engine",
@@ -2014,15 +2014,15 @@ def body_ai_infra(ctx: Ctx) -> str:
 
 def body_ablation(ctx: Ctx) -> str:
     top_copy = (
-        '<span class="eyebrow">CYBER-PHYSICAL &amp; BINARY REVERSE ENGINEERING (ABLATION v2.98.0 + GEM)</span>'
-        '<h1>ABL&#8704;TION v2.98.0 + GEM: 39-ISA Static Parity, Updates &amp; CFG Min-Cut</h1>'
-        '<p class="hero-sub">Standalone static and symbolic reverse-engineering framework paired with our modernized Digital Research GEM '
-        'graphical execution environment: pure-stdlib binary dissection across 39+ ISAs and containers, Edmonds-Karp CFG min-cut slicing '
-        'with our 27-model / 10-vendor local constellation (96.28% fewer paid tokens), 110/110 Session 106 tests, and 646/646 cyber-physical tests.</p>'
+        '<span class="eyebrow">OPEN-SOURCE GPL-3.0 LOCAL-FIRST BINARY &amp; FIRMWARE ANALYSIS (v3.11.0 + GEM)</span>'
+        '<h1>ABL&#8704;TION v3.11.0 + GEM: Local-First 39-ISA Analysis &amp; CFG Min-Cut</h1>'
+        '<p class="hero-sub">Open-source (GPL-3.0, $0) static and symbolic binary &amp; firmware reverse-engineering platform '
+        'public on GitHub since 2026-09-23 (86e6b6b8). Runs 100% offline across 39+ ISAs and containers with zero cloud uploads, '
+        'paired with zoe-partition Edmonds-Karp CFG min-cut slicing (91.26% fewer paid cloud tokens, Paper #26) and 646/646 cyber-physical tests.</p>'
         '<div class="cta-row">'
-        '<a class="btn btn-primary" href="#sec-ablation-updates">Live Dated Ablation Updates</a>'
-        f'<a class="btn btn-secondary" href="{ctx.page("projects")}?program=ablation">Inspect &amp; Download ABLATION (.zip)</a>'
-        f'{btn(ctx, "evidence", "Proofs & PPTX Decks (H:)", "btn-secondary")}'
+        f'<a class="btn btn-primary" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/tag/v3.11.0" target="_blank" rel="noopener noreferrer">Download GitHub Release v3.11.0 (GPL-3.0) {ARROW}</a>'
+        '<a class="btn btn-secondary" href="#sec-ablation-updates">Live Dated Ablation Updates</a>'
+        f'<a class="btn btn-secondary" href="{ctx.page("projects")}?program=ablation">Inspect Software Suite (B:)</a>'
         f'{btn(ctx, "capabilities", "39-ISA & Hardware Matrix (I:)", "btn-quiet")}</div>'
     )
     top_inner = (
@@ -2033,7 +2033,7 @@ def body_ablation(ctx: Ctx) -> str:
         )
         + render_drive_jump_bar([
             ("sec-ablation-updates", "Ablation Updates (Dated Log)"),
-            ("sec-ablation-highlights", "Session 106 v2.98.0 Proof"),
+            ("sec-ablation-highlights", "v3.11.0 Local-First Architecture"),
             ("sec-ablation-explorer", "6-Layer Cyber-Physical Stack"),
             ("sec-ablation-suite", "Flagship Security Software"),
         ])
@@ -2062,15 +2062,16 @@ def body_ablation(ctx: Ctx) -> str:
     )
 
     highlights = '<div class="grid-3">' + "".join([
-        card("Session 106 Tool Gap Closures (v2.98.0, 110 Passed)",
-             "Closed all 4 Session 105 gaps in commit 89b5f02d (dual-pass DIFF_RC=0, 0 stderr bytes): Tru64 Alpha ECOFF .got symbol resolution jumped 19,982 -> 69,379 (+49,397, 3.47x; TWS_SSL_connect 0 -> 8 OpenSSL callees); XCOFF32 .text/.data strings jumped 1 -> 3,362 (3,362x, exact BinaryContext == WindowAnalyzer parity); x86_16 ROM trampoline + inline cs: switch tables lifted rom_madge 0 -> 88 edges (7/7 engines, -87.05% wl) and 7526b323::sub_aa32 1/4 -> 25/25 blocks (100%); and re_pipeline string recovery fixed silent drops while keeping 2/2 stripped-firmware sparse_evidence_guard catches.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/ablation_session106_tool_gaps_creation_proof.pptx" target="_blank" rel="noopener noreferrer">Session 106 PPTX (10 Slides) {ARROW}</a> &middot; <a class="editorial-link" href="{ctx.page("projects")}?program=ablation">Download ABLATION {ARROW}</a>',
-             featured=True, code="SESSION 106 // v2.98.0"),
-        card("27-Model Constellation + Edmonds-Karp Gate (ablation zoe-re)",
-             "Reusable multi-ISA pipeline unifying CellGemma filtering, Edmonds-Karp CFG min-cut slicing, 7/7 deterministic inverse-spine engines (Books #1-#6), Eq-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16), Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434), and our 2026 27-model / 10-vendor local constellation (Google Gemma 4 26B-A4B MoE/12B/E4B/E2B, MedGemma 2, FunctionGemma, ShieldGemma, Alibaba Qwen4/Qwen3-Coder 30B/Qwen3.5, NVIDIA Nemotron-3.5-Decision, OpenAI GPT-OSS-20B, IBM Granite 4, Mistral Ministral 3, Recursive Flint 1.1). Across live Sessions 100-106: 79 SHA-384 SQLite/JSONL ledger rows and 96.28% corpus token cut at zero cloud tokens.",
-             featured=True, code="27 LOCAL MODELS"),
+        card("Local-First GPL-3.0 vs Closed Cloud Scanners (v3.11.0)",
+             "Public on GitHub since 2026-09-23 (86e6b6b8) and open-source under GPL-3.0 ($0): unlike vetted-org cloud binary scanners requiring proprietary firmware uploads and brute-force frontier inference, ABLATION v3.11.0 (92 commits since v2.95.0, b75c3028) runs deterministic static/symbolic passes locally across 39+ ISAs plus zero-mount WIC/ext4, FELIX FPGA fleet, CERN ROOT, and aria2 analyzers, validated across 6 assigned CVEs (up to CVSS 9.0 Critical) and CISA ICSA-25-140-11.",
+             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/tag/v3.11.0" target="_blank" rel="noopener noreferrer">GitHub Release v3.11.0 {ARROW}</a> &middot; <a class="editorial-link" href="{ctx.page("projects")}?program=ablation">Software Suite {ARROW}</a>',
+             featured=True, code="RELEASE // v3.11.0"),
+        card("zoe-partition + 27-Model Local Constellation (91.26% Cut)",
+             "Committed 2026-12-12 (9ede4f77 / d3a72116): couples deterministic Edmonds-Karp CFG min-cut slicing, 7/7 inverse-spine engines (Books #1-#6 incl. Nielson rPostorder dominators & 3-Queue SCC), Eq-16/17 white-box Qwen4-35B-A3B (:8088, top_logprobs=16), and Theorem 15 cross-family D_K vs Ollama gemma4:e4b (:11434) to resolve 80.0% of RE tasks offline at $0 and cut paid cloud token burn by 91.26% (Paper #26).",
+             f'<a class="editorial-link" href="https://papers.nuclide-research.com/qwen4-whitebox-equation-partitioning/" target="_blank" rel="noopener noreferrer">Read Paper #26 (91.26% Cut) {ARROW}</a>',
+             featured=True, code="91.26% TOKEN CUT"),
         card("Six-Layer Cyber-Physical Analyzers",
-             "Pure-Python stdlib analyzers spanning LabVIEW 8.2 PE LVAR/DFDS heaps, Siemens S7-300 MC7, EtherType 0x8765 L2 captures, zero-unpack 4.32 GB ZynqMP rootfs tars, 4-layer Vivado AXI/DTBO/ELF mapping, PCIe Wupper DMA, and 4-SLR Versal xcvp1802 XSA + MicroBlaze CFGs (646/646 tests).",
+             "Pure-Python stdlib analyzers spanning LabVIEW 8.2 PE LVAR/DFDS heaps, Siemens S7-300 MC7, EtherType 0x8765 L2 captures, zero-unpack 4.32 GB ZynqMP rootfs tars & UG1085 BOOT.BIN PMUFW+FSBL splits, 4-layer Vivado AXI/DTBO/ELF mapping, PCIe Wupper DMA, and 4-SLR Versal xcvp1802 XSA + MicroBlaze CFGs (646/646 tests).",
              featured=True, code="646 / 646 TESTS"),
     ]) + '</div>'
 
@@ -2078,7 +2079,7 @@ def body_ablation(ctx: Ctx) -> str:
 
     return "\n".join([
         render_gem_drive_dock(ctx, "ablation"),
-        page_hero_window("D:\\ABLATION_V298_AND_GEM_WORKBENCH.PRG", "v2.98.0 | Dated Updates Stream | 39+ ISAs | 27 Local Models | 110 + 646 Tests", top_inner),
+        page_hero_window("D:\\ABLATION_V311_AND_GEM_WORKBENCH.PRG", "v3.11.0 GPL-3.0 | 92 Commits Since v2.95.0 | 39+ ISAs | 91.26% Token Cut | 646 Tests", top_inner),
         band("Ablation Updates: Single-Format Chronological Release Ledger",
              "Every release, CERN/IBM reverse-engineering wave, tool-gap closure, ISA decoder, and model upgrade in one calm, searchable, paginated ledger with exact CST timestamps and verified proof receipts.",
              updates_section, "ablation-updates", label="UPDATES LEDGER", win_path="D:\\ABLATION_UPDATES_LEDGER.LOG"),

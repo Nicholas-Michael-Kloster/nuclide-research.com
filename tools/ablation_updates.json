@@ -1,5 +1,26 @@
 [
   {
+    "id": "upd-2026-12-21-2344",
+    "date": "2026-12-21",
+    "time_cst": "17:44 CST",
+    "timestamp_utc": "2026-12-21T23:44Z",
+    "version": "v3.11.0",
+    "session": "Release v3.11.0",
+    "category": "modules",
+    "title": "GitHub Release v3.11.0: Local-First GPL-3.0 Binary & Firmware Analysis (92 Commits Since v2.95.0, Zero-Mount WIC/ext4, FELIX Fleet, CERN ROOT & aria2)",
+    "summary": "Published Ablation v3.11.0 on GitHub (b75c3028, GPL-3.0, bash, 8 SHA-256 verified release assets incl. wheel, sdist, source tarball, forall.py, and GEM Linux/macOS/Windows bundles) consolidating 92 commits since v2.95.0 (2026-11-04). Adds four pure-stdlib zero-mount analyzers (ablation wic for MBR/GPT + FAT32 + ext2/3/4 .wic/.wic.gz images, ablation felix-fleet for CERN FELIX FLX712/FLX182/FLX155 FPGA fleets, ablation root for ROOT v5/v6 TFile containers, and ablation aria2 for .aria2 control bitfields; 42/42 targeted pytest passing). Public on GitHub since 2026-09-23 (86e6b6b8) with zoe-partition local white-box CFG min-cut (9ede4f77 / d3a72116, 91.26% fewer paid cloud tokens) as a free offline alternative to closed vetted-org cloud binary scanners.",
+    "modules": [
+      "ablation/parsers/wic_ext4.py",
+      "ablation/analyzers/felix_fleet.py",
+      "ablation/parsers/cern_root.py",
+      "ablation/parsers/aria2_control.py",
+      "ablation/cli.py",
+      "docs/releases/v3.11.0.md"
+    ],
+    "metrics": "92 commits since v2.95.0 | 42/42 pytest PASS | 8 SHA-256 release assets | GPL-3.0 (bash) | 39+ ISAs | 91.26% token cut",
+    "commit": "b75c3028"
+  },
+  {
     "id": "upd-2026-12-21-2032",
     "date": "2026-12-21",
     "time_cst": "14:32 CST",
