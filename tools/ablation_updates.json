@@ -1,5 +1,27 @@
 [
   {
+    "id": "upd-2026-12-21-0135",
+    "date": "2026-12-20",
+    "time_cst": "19:35 CST",
+    "timestamp_utc": "2026-12-21T01:35Z",
+    "version": "v3.3.0",
+    "session": "Session 115",
+    "category": "tool-gaps",
+    "title": "Closed All 4 Session 114 IBM-RE Tool Gaps: ELF ET_REL Kernel Call Graphs, i386 PIC PLT, z/OS AMATERSE + GIMDTS & ELF .data Strings",
+    "summary": "Pure-stdlib and core-analyzer closures validated by 102/102 tests (10/10 new Session 115 tests, 44 subtests), isolated dual-pass deterministic proof (DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle ed631314, 10/10 7/7 engines, -80.34% Book #6 SCC cut 2,492 -> 490), 9-slide validated PowerPoint deck (Zoe 0e99de4a), and live 0-cloud-token verification (6/6 triages via Qwen4-35B-A3B + ministral-3:8b, 3/6 LOCAL_COMMIT, 4/4 exact Book #6 idom parity, ledger 158 -> 164 runs / 238,259 cumulative tokens saved, 0 cloud tokens, 0 binaries executed): (S114-GAP-1) added BinaryContext._build_call_graph_et_rel() resolving .rel.text/.rela.text PC32/PLT32 relocations + synthetic external kernel PLTs (CommServer cs_i386_Driver.o 1 -> 28,962 named edges = 28,962x, 0 -> 48 ext kernel PLTs, nlm_action_sec_sscp_fsm live LOCAL_COMMIT CRYPTO_AUTH); (S114-GAP-2) upgraded WindowAnalyzer._build_plt_x86_32() with DT_PLTGOT/.got.plt/.got + endbr32 + PIC ff a3 [ebx+disp32] decoding (DOORS doors_linux_libcrypto.so 0 -> 78 WA PLTs BC==WA, live LOCAL_COMMIT CRYPTO_AUTH 2/2); (S114-GAP-3) built pure-stdlib z/OS AMATERSE/TRSMAIN (.TRS 0x01/0x02/0x05/0x07/0x09) decoder terse.py + ablation ibm-zos terse-info/terse-extract (PACKRM41.TRS PACK_PDS LRECL=1024 BLK=6144) and SMP/E GIMDTS F80 decoder + smpe-extract --decode-gimdts (H28F832.AK06101 43/43 exact, 15/15 CRC-32 JARs / 6,732 entries + 1 ustar TAR); (S114-GAP-4) added non-clobbering ELF .data string scanning to BinaryContext._extract_strings() (encina_sol_enconsole 7,289 -> 13,866 BC==WA, cs_i386_Driver.o 6,324 -> 6,639).",
+    "modules": [
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/ibm_zos/terse.py",
+      "ablation/ibm_zos/smpe.py",
+      "ablation/ibm_zos/cli.py",
+      "ablation/cli.py",
+      "tests/test_session115_tool_gaps.py"
+    ],
+    "metrics": "4/4 gaps closed | ET_REL 1->28,962 edges (48 ext PLTs) | i386 PIC PLT 0->78 BC==WA | z/OS AMATERSE 5 modes + GIMDTS 43/43 (15 CRC-32 JARs) | ELF .data 7,289->13,866 | 102/102 pytest | 164 ledger runs (238,259 tokens saved, 0 cloud)",
+    "commit": "7dac0797"
+  },
+  {
     "id": "upd-2026-12-21-0059",
     "date": "2026-12-20",
     "time_cst": "18:59 CST",
