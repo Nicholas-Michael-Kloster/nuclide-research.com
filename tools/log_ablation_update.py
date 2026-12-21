@@ -47,7 +47,7 @@ def main() -> int:
     ap.add_argument("--build-only", action="store_true")
     ap.add_argument("--version", default="v2.98.0")
     ap.add_argument("--session", default="")
-    ap.add_argument("--category", default="modules", choices=("tool-gaps", "modules", "models-ai", "isa-formats", "benchmarks"))
+    ap.add_argument("--category", default="modules", choices=("tool-gaps", "cern-re", "security-audit", "modules", "models-ai", "isa-formats", "benchmarks"))
     ap.add_argument("--title", default="")
     ap.add_argument("--summary", default="")
     ap.add_argument("--modules", default="")

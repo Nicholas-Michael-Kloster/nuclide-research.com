@@ -2906,58 +2906,101 @@
     }
   }
 
-  /* 12. Dated & Timed Scrolling ABLATION Updates Feed (/ & /ablation/) */
+  /* 12. Calm Single-Format Dated & Timed ABLATION Updates Ledger (/ & /ablation/) */
   function initAblationUpdates() {
     var upd = window.NUCLIDE_ABLATION_UPDATES;
     if (!upd || !upd.items || !upd.items.length) return;
 
-    // A. Smooth Auto-Scrolling Dated & Timed Ticker (zero overflow-y:scroll)
+    var CAT_LABELS = {
+      "cern-re": "CERN RE",
+      "tool-gaps": "Tool Gaps",
+      "security-audit": "Security Audit",
+      "modules": "Modules & Spine",
+      "models-ai": "Models & AI",
+      "isa-formats": "ISA & Formats",
+      "benchmarks": "Benchmarks"
+    };
+
+    // A. Calm Stationary Paginated Latest Updates Bulletin (3 per page, zero auto-scroll marquee)
     var tickers = document.querySelectorAll("[data-ablation-ticker]");
     for (var t = 0; t < tickers.length; t += 1) {
       (function (mount) {
         clearNode(mount);
         var targetHref = mount.getAttribute("data-updates-href") || "#sec-ablation-updates";
+        var perPage = 3;
+        var pageIdx = 0;
+        var totalPages = Math.max(1, Math.ceil(upd.items.length / perPage));
+
         var shell = makeEl("div", "ablation-ticker-shell");
         var head = makeEl("div", "ablation-ticker-head");
         head.appendChild(
           makeEl(
             "span",
             "",
-            "LIVE ABLATION UPDATES STREAM // " + upd.latest_version + " (" + upd.count + " DATED RELEASES)"
+            "ABLATION UPDATES BULLETIN // " + upd.latest_version + " (" + upd.count + " DATED RELEASES)"
           )
         );
         var ctrls = makeEl("div", "ablation-ticker-controls");
-        var pauseBtn = makeEl("button", "ablation-ticker-btn", "Pause Scroll");
-        pauseBtn.type = "button";
-        ctrls.appendChild(pauseBtn);
+        var pageLbl = makeEl("span", "ablation-ticker-page", "");
+        var prevBtn = makeEl("button", "ablation-ticker-btn", "Prev");
+        prevBtn.type = "button";
+        var nextBtn = makeEl("button", "ablation-ticker-btn", "Next");
+        nextBtn.type = "button";
+        ctrls.appendChild(pageLbl);
+        ctrls.appendChild(prevBtn);
+        ctrls.appendChild(nextBtn);
         head.appendChild(ctrls);
         shell.appendChild(head);
 
         var viewport = makeEl("div", "ablation-ticker-viewport");
         var track = makeEl("div", "ablation-ticker-track");
-        // Render items twice for seamless continuous horizontal scroll
-        for (var pass = 0; pass < 2; pass += 1) {
-          for (var i = 0; i < upd.items.length; i += 1) {
-            var it = upd.items[i];
-            var link = makeEl("a", "ablation-ticker-item", "");
-            link.href = targetHref;
-            link.appendChild(makeEl("span", "tag-badge tag-badge-emerald", it.date + " " + it.time_cst));
-            link.appendChild(makeEl("strong", "", "[" + it.version + " / " + it.session + "]"));
-            link.appendChild(makeEl("span", "", it.title));
-            track.appendChild(link);
-          }
-        }
-        pauseBtn.addEventListener("click", function () {
-          var paused = track.classList.toggle("is-paused");
-          pauseBtn.textContent = paused ? "Resume Scroll" : "Pause Scroll";
-        });
         viewport.appendChild(track);
         shell.appendChild(viewport);
         mount.appendChild(shell);
+
+        function renderBulletinPage() {
+          clearNode(track);
+          var start = pageIdx * perPage;
+          var end = Math.min(upd.items.length, start + perPage);
+          pageLbl.textContent = "Showing " + (start + 1) + "-" + end + " of " + upd.items.length;
+          prevBtn.disabled = pageIdx <= 0;
+          nextBtn.disabled = pageIdx >= totalPages - 1;
+          for (var i = start; i < end; i += 1) {
+            var it = upd.items[i];
+            var link = makeEl("a", "ablation-ticker-item", "");
+            link.href = targetHref + (targetHref.indexOf("#") === -1 ? "#sec-ablation-updates" : "");
+            var rowMeta = makeEl("div", "ablation-ticker-row-meta");
+            rowMeta.appendChild(makeEl("span", "tag-badge tag-badge-emerald", it.date + " | " + it.time_cst));
+            rowMeta.appendChild(makeEl("span", "tag-badge tag-badge-amber", it.version + " / " + it.session));
+            if (it.category) {
+              rowMeta.appendChild(makeEl("span", "tag-badge", CAT_LABELS[it.category] || it.category));
+            }
+            link.appendChild(rowMeta);
+            link.appendChild(makeEl("div", "ablation-ticker-row-title", it.title));
+            if (it.metrics) {
+              link.appendChild(makeEl("div", "ablation-ticker-row-metrics", it.metrics));
+            }
+            track.appendChild(link);
+          }
+        }
+
+        prevBtn.addEventListener("click", function () {
+          if (pageIdx > 0) {
+            pageIdx -= 1;
+            renderBulletinPage();
+          }
+        });
+        nextBtn.addEventListener("click", function () {
+          if (pageIdx < totalPages - 1) {
+            pageIdx += 1;
+            renderBulletinPage();
+          }
+        });
+        renderBulletinPage();
       })(tickers[t]);
     }
 
-    // B. Full Filterable Dated & Timed Updates Stream (/ablation/)
+    // B. Full Single-Format Chronological Updates Ledger (/ablation/)
     var streamRoot = document.getElementById("ablation-updates-stream");
     if (!streamRoot) return;
     var listEl = document.getElementById("ablation-updates-list");
@@ -2965,6 +3008,58 @@
     var countEl = document.getElementById("ablation-updates-count");
     var catBtns = streamRoot.querySelectorAll("[data-upd-cat]");
     var activeCat = "all";
+    var pageSize = 8;
+    var currentPage = 0;
+    var showAll = false;
+
+    var topPager = makeEl("div", "ablation-updates-pager");
+    var bottomPager = makeEl("div", "ablation-updates-pager");
+    if (listEl && listEl.parentNode) {
+      listEl.parentNode.insertBefore(topPager, listEl);
+      listEl.parentNode.appendChild(bottomPager);
+    }
+
+    function fillPager(pagerEl, totalMatched, startIdx, endIdx, totalPages) {
+      clearNode(pagerEl);
+      var statusTxt = totalMatched === 0
+        ? "No matching updates"
+        : (showAll
+          ? "Showing all " + totalMatched + " matching updates (newest first)"
+          : "Entries " + (startIdx + 1) + "-" + endIdx + " of " + totalMatched + " (Page " + (currentPage + 1) + " / " + totalPages + ")");
+      pagerEl.appendChild(makeEl("span", "", statusTxt));
+      var btns = makeEl("div", "ablation-updates-pager-btns");
+
+      var prevB = makeEl("button", "ablation-ticker-btn", "Prev Page");
+      prevB.type = "button";
+      prevB.disabled = showAll || currentPage <= 0;
+      prevB.addEventListener("click", function () {
+        if (currentPage > 0) {
+          currentPage -= 1;
+          renderStream();
+        }
+      });
+      var nextB = makeEl("button", "ablation-ticker-btn", "Next Page");
+      nextB.type = "button";
+      nextB.disabled = showAll || currentPage >= totalPages - 1;
+      nextB.addEventListener("click", function () {
+        if (currentPage < totalPages - 1) {
+          currentPage += 1;
+          renderStream();
+        }
+      });
+      var allB = makeEl("button", "ablation-ticker-btn", showAll ? "Paginate (8/page)" : "Show All (" + totalMatched + ")");
+      allB.type = "button";
+      allB.addEventListener("click", function () {
+        showAll = !showAll;
+        currentPage = 0;
+        renderStream();
+      });
+
+      btns.appendChild(prevB);
+      btns.appendChild(nextB);
+      btns.appendChild(allB);
+      pagerEl.appendChild(btns);
+    }
 
     function renderStream() {
       if (!listEl) return;
@@ -2974,7 +3069,7 @@
         var it = upd.items[i];
         if (activeCat !== "all" && it.category !== activeCat) continue;
         if (q) {
-          var hay = (it.title + " " + it.summary + " " + it.version + " " + it.session + " " + it.metrics + " " + (it.modules || []).join(" ")).toLowerCase();
+          var hay = (it.title + " " + it.summary + " " + it.version + " " + it.session + " " + it.metrics + " " + (it.category || "") + " " + (it.modules || []).join(" ")).toLowerCase();
           if (hay.indexOf(q) === -1) continue;
         }
         matched.push(it);
@@ -2984,16 +3079,28 @@
         catBtns[b].classList.toggle("is-active", on);
         catBtns[b].setAttribute("aria-pressed", on ? "true" : "false");
       }
+      var totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+      if (currentPage >= totalPages) currentPage = totalPages - 1;
+      if (currentPage < 0) currentPage = 0;
+      var startIdx = showAll ? 0 : currentPage * pageSize;
+      var endIdx = showAll ? matched.length : Math.min(matched.length, startIdx + pageSize);
+
       if (countEl) {
-        countEl.textContent = "Showing " + matched.length + " of " + upd.items.length + " dated updates";
+        countEl.textContent = "Showing " + (matched.length ? (startIdx + 1) + "-" + endIdx + " of " : "0 of ") + matched.length + " matching (" + upd.items.length + " total)";
       }
+      fillPager(topPager, matched.length, startIdx, endIdx, totalPages);
+      fillPager(bottomPager, matched.length, startIdx, endIdx, totalPages);
+
       clearNode(listEl);
-      for (var j = 0; j < matched.length; j += 1) {
+      for (var j = startIdx; j < endIdx; j += 1) {
         var u = matched[j];
         var card = makeEl("article", "ablation-update-card");
         var meta = makeEl("div", "ablation-update-meta");
         meta.appendChild(makeEl("span", "tag-badge tag-badge-emerald", u.date + " | " + u.time_cst));
         meta.appendChild(makeEl("span", "tag-badge tag-badge-amber", u.version + " (" + u.session + ")"));
+        if (u.category) {
+          meta.appendChild(makeEl("span", "tag-badge", CAT_LABELS[u.category] || u.category));
+        }
         if (u.commit) {
           meta.appendChild(makeEl("span", "tag-badge", "SHA " + u.commit));
         }
@@ -3004,21 +3111,30 @@
           card.appendChild(makeEl("div", "ablation-update-metrics", "Verified Proof: " + u.metrics));
         }
         if (u.modules && u.modules.length) {
+          var det = makeEl("details", "ablation-update-details");
+          det.appendChild(makeEl("summary", "", "Modified Modules & Files (" + u.modules.length + ")"));
           var mRow = makeEl("div", "software-viewer-files");
           for (var mi = 0; mi < u.modules.length; mi += 1) {
             mRow.appendChild(makeEl("span", "tag-badge", u.modules[mi]));
           }
-          card.appendChild(mRow);
+          det.appendChild(mRow);
+          card.appendChild(det);
         }
         listEl.appendChild(card);
       }
     }
 
-    if (searchEl) searchEl.addEventListener("input", renderStream);
+    if (searchEl) {
+      searchEl.addEventListener("input", function () {
+        currentPage = 0;
+        renderStream();
+      });
+    }
     for (var k = 0; k < catBtns.length; k += 1) {
       (function (btn) {
         btn.addEventListener("click", function () {
           activeCat = btn.getAttribute("data-upd-cat") || "all";
+          currentPage = 0;
           renderStream();
         });
       })(catBtns[k]);

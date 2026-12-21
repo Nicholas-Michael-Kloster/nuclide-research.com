@@ -1578,15 +1578,15 @@ def body_home(ctx: Ctx) -> str:
 
     ablation_ticker_html = (
         f'<div data-ablation-ticker data-updates-href="{ctx.page("ablation")}#sec-ablation-updates"></div>'
-        f'<div class="cta-row mt-14">{btn(ctx, "ablation", "Open Full Dated Ablation Updates Stream (D:)", "btn-primary")}'
-        f'{btn(ctx, "evidence", "Session 106 Proof & PPTX Decks (H:)", "btn-secondary")}</div>'
+        f'<div class="cta-row mt-14">{btn(ctx, "ablation", "Open Full Single-Format Updates Ledger (D:)", "btn-primary")}'
+        f'{btn(ctx, "evidence", "Verified Proofs & PPTX Decks (H:)", "btn-secondary")}</div>'
     )
 
     return "\n".join([
         render_gem_drive_dock(ctx, "home"),
         page_hero_window("GEM:\\DESKTOP\\NICHOLAS_KLOSTER_MASTER_PORTFOLIO.PRG", "11 Mounted Drives (A:..J:) | 144 Programs | Dated Ablation Updates | Zoe Agent | 0 Sales", hero_inner, cls="hero-observatory"),
-        band("Live Scrolling Ablation Updates (Dated & Timed Engineering Feed)",
-             "Every new ABLATION module, ISA decoder, tool-gap closure, and multi-model milestone is logged with exact date, time, commit SHA, and verified proof.",
+        band("Ablation Engineering Updates Bulletin (Dated & Timed)",
+             "Browse the newest ABLATION releases, CERN and IBM reverse-engineering milestones, and tool-gap closures calmly at your own pace, or open the full searchable ledger on Drive D:.",
              ablation_ticker_html, "home-ablation-updates", label="ABLATION UPDATES", win_path="D:\\ABLATION_UPDATES.LOG"),
         band("Interactive GEM Drive Quick-Preview",
              "Switch across the five core wings of Nicholas Michael Kloster's engineering archive or double-click any drive icon above.",
@@ -2012,17 +2012,18 @@ def body_ablation(ctx: Ctx) -> str:
     )
 
     updates_section = (
-        '<div data-ablation-ticker data-updates-href="#sec-ablation-updates"></div>'
-        '<div id="ablation-updates-stream" class="mt-20">'
+        '<div id="ablation-updates-stream">'
         '<div class="filter-bar">'
         '<div class="filter-top">'
         '<label class="sr-only" for="ablation-updates-search">Search dated Ablation updates</label>'
-        '<input id="ablation-updates-search" class="text-input" type="search" placeholder="Search dated Ablation updates by version, ISA, module, or commit SHA...">'
+        '<input id="ablation-updates-search" class="text-input" type="search" placeholder="Search dated Ablation updates by version, CERN/IBM target, ISA, module, or commit SHA...">'
         '<span id="ablation-updates-count" class="filter-count" aria-live="polite">Loading dated Ablation updates...</span>'
         '</div>'
         '<div class="filter-pills" role="group" aria-label="Filter Ablation updates by category">'
         '<button type="button" class="filter-pill is-active" data-upd-cat="all" aria-pressed="true">All Updates</button>'
+        '<button type="button" class="filter-pill" data-upd-cat="cern-re" aria-pressed="false">CERN RE</button>'
         '<button type="button" class="filter-pill" data-upd-cat="tool-gaps" aria-pressed="false">Tool Gap Closures</button>'
+        '<button type="button" class="filter-pill" data-upd-cat="security-audit" aria-pressed="false">Security Audits</button>'
         '<button type="button" class="filter-pill" data-upd-cat="modules" aria-pressed="false">New Modules &amp; Spine</button>'
         '<button type="button" class="filter-pill" data-upd-cat="models-ai" aria-pressed="false">Models &amp; AI Gate</button>'
         '<button type="button" class="filter-pill" data-upd-cat="isa-formats" aria-pressed="false">ISA &amp; Format Decoders</button>'
@@ -2050,9 +2051,9 @@ def body_ablation(ctx: Ctx) -> str:
     return "\n".join([
         render_gem_drive_dock(ctx, "ablation"),
         page_hero_window("D:\\ABLATION_V298_AND_GEM_WORKBENCH.PRG", "v2.98.0 | Dated Updates Stream | 39+ ISAs | 27 Local Models | 110 + 646 Tests", top_inner),
-        band("Ablation Updates: Dated & Timed Engineering Stream",
-             "Follow every release, tool-gap closure, ISA decoder, and model upgrade as it ships. Updated automatically via tools/log_ablation_update.py with exact CST timestamps and commit SHAs.",
-             updates_section, "ablation-updates", label="LIVE UPDATES LOG", win_path="D:\\ABLATION_UPDATES_STREAM.LOG"),
+        band("Ablation Updates: Single-Format Chronological Release Ledger",
+             "Every release, CERN/IBM reverse-engineering wave, tool-gap closure, ISA decoder, and model upgrade in one calm, searchable, paginated ledger with exact CST timestamps and verified proof receipts.",
+             updates_section, "ablation-updates", label="UPDATES LEDGER", win_path="D:\\ABLATION_UPDATES_LEDGER.LOG"),
         band("Core Static & Symbolic Analysis Capabilities",
              "Deterministic parsing with zero native target execution and strict bounded-memory guarantees.",
              highlights, "ablation-highlights", label="ARCHITECTURE", win_path="D:\\STATIC_PARITY.SYS"),

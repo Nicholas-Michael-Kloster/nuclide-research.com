@@ -295,10 +295,13 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "first_id_desc": first_id_desc,
     }
 
-    # 6. /ablation/: dated Ablation Updates stream + non-default [data-cp-tab] + Zoe Pop-Up Agent
+    # 6. /ablation/: calm single-format Ablation Updates ledger + non-default [data-cp-tab] + Zoe Pop-Up Agent
+    page.goto(f"{base_url}/", wait_until="networkidle")
+    home_bulletin_items = page.locator(".ablation-ticker-item").count()
+    marquee_anim = page.eval_on_selector(".ablation-ticker-track", "el => getComputedStyle(el).animationName")
     page.goto(f"{base_url}/ablation/", wait_until="networkidle")
     upd_cards = page.locator("#ablation-updates-list .ablation-update-card").count()
-    ticker_items = page.locator(".ablation-ticker-item").count()
+    pager_count = page.locator(".ablation-updates-pager").count()
     page.locator("#zoe-popup-fab").click()
     zoe_popup_vis = page.locator("#zoe-popup-win").is_visible()
     page.fill(".zoe-popup-input", "Find BARE and aimap")
@@ -325,10 +328,12 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     else:
         cp_ok = False
     checks["ablation_updates_zoe_popup_and_tabs"] = {
-        "passed": cp_ok and upd_cards >= 5 and ticker_items >= 10 and zoe_popup_vis and zoe_found_bare and zoe_closed,
+        "passed": cp_ok and upd_cards >= 5 and home_bulletin_items == 3 and marquee_anim == "none" and pager_count >= 2 and zoe_popup_vis and zoe_found_bare and zoe_closed,
         "selected_key": target_key,
         "upd_cards": upd_cards,
-        "ticker_items": ticker_items,
+        "home_bulletin_items": home_bulletin_items,
+        "marquee_anim": marquee_anim,
+        "pager_count": pager_count,
         "zoe_popup_ok": zoe_popup_vis and zoe_found_bare and zoe_closed,
     }
 

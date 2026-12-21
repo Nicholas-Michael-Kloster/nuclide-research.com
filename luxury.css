@@ -2753,8 +2753,9 @@ html[data-gem-monitor="crt"] summary {
 }
 
 /* =====================================================================
-   ABLATION DATED & TIMED SCROLLING UPDATES + SOFTWARE VIEWER + ZOE POPUP
-   Zero overflow-y:auto/scroll (no nested scrollables) | 3-Monitor GEM OS
+   ABLATION DATED & TIMED UPDATES LEDGER + SOFTWARE VIEWER + ZOE POPUP
+   Calm single-format chronological bulletin (zero runaway marquee,
+   zero overflow-y:auto/scroll) | 3-Monitor GEM OS
    ===================================================================== */
 .ablation-ticker-shell {
   border: 2px solid var(--gem-frame);
@@ -2769,7 +2770,7 @@ html[data-gem-monitor="crt"] summary {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  padding: 6px 12px;
+  padding: 8px 12px;
   background: var(--gem-title-bg);
   color: var(--gem-title-ink);
   font-family: var(--font-ui);
@@ -2782,58 +2783,60 @@ html[data-gem-monitor="crt"] summary {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ablation-ticker-page {
+  font-family: var(--font-clean-mono);
+  font-size: 0.74rem;
+  opacity: 0.92;
 }
 
 .ablation-ticker-btn {
   background: var(--gem-card-bg);
   color: var(--gem-ink);
   border: 1px solid var(--gem-frame);
-  padding: 2px 8px;
+  padding: 3px 10px;
   font-family: var(--font-ui);
   font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
 }
 
+.ablation-ticker-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ablation-ticker-btn:hover:not(:disabled) {
+  border-color: var(--gem-accent);
+  color: var(--gem-accent);
+}
+
 .ablation-ticker-viewport {
-  overflow: hidden;
-  padding: 10px 0;
+  padding: 12px;
   background: var(--gem-card-alt);
 }
 
 .ablation-ticker-track {
   display: flex;
-  gap: 28px;
-  width: max-content;
-  align-items: center;
-  animation: ablationTickerScroll 48s linear infinite;
-}
-
-.ablation-ticker-viewport:hover .ablation-ticker-track,
-.ablation-ticker-track.is-paused {
-  animation-play-state: paused;
-}
-
-@keyframes ablationTickerScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  animation: none;
 }
 
 .ablation-ticker-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
   font-family: var(--font-clean-mono);
   font-size: 0.82rem;
   color: var(--gem-ink);
   text-decoration: none;
-  padding: 4px 10px;
+  padding: 10px 12px;
   border: 1px solid var(--gem-frame);
+  border-left: 4px solid var(--gem-accent);
   background: var(--gem-card-bg);
 }
 
@@ -2842,20 +2845,76 @@ html[data-gem-monitor="crt"] summary {
   color: var(--gem-accent);
 }
 
+.ablation-ticker-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.ablation-ticker-row-title {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gem-ink);
+  line-height: 1.35;
+}
+
+.ablation-ticker-row-metrics {
+  font-size: 0.76rem;
+  color: var(--gem-muted);
+  line-height: 1.4;
+}
+
+.ablation-updates-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 8px 12px;
+  border: 2px solid var(--gem-frame);
+  background: var(--gem-card-alt);
+  font-family: var(--font-clean-mono);
+  font-size: 0.78rem;
+}
+
+.ablation-updates-pager-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .ablation-updates-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .ablation-update-card {
   border: 2px solid var(--gem-frame);
+  border-left: 5px solid var(--gem-title-bg);
   background: var(--gem-card-bg);
-  padding: 16px;
+  padding: 16px 18px;
   box-shadow: 3px 3px 0 var(--gem-shadow);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+}
+
+.ablation-update-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.ablation-update-card p {
+  margin: 0;
+  line-height: 1.58;
+  max-width: 82ch;
 }
 
 .ablation-update-meta {
@@ -2870,10 +2929,27 @@ html[data-gem-monitor="crt"] summary {
 .ablation-update-metrics {
   font-family: var(--font-clean-mono);
   font-size: 0.78rem;
-  padding: 7px 10px;
+  padding: 8px 12px;
   border-left: 3px solid var(--gem-accent);
   background: var(--gem-card-alt);
   color: var(--gem-ink);
+  line-height: 1.45;
+}
+
+.ablation-update-details {
+  font-family: var(--font-clean-mono);
+  font-size: 0.76rem;
+}
+
+.ablation-update-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--gem-accent);
+  padding: 2px 0;
+}
+
+.ablation-update-details[open] summary {
+  margin-bottom: 8px;
 }
 
 /* On-Site GEM OS Software Program Viewer Modal */
