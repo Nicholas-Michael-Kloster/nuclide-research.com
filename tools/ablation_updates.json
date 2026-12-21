@@ -1,5 +1,28 @@
 [
   {
+    "id": "upd-2026-12-21-1110",
+    "date": "2026-12-21",
+    "time_cst": "05:10 CST",
+    "timestamp_utc": "2026-12-21T11:10Z",
+    "version": "v3.3.0",
+    "session": "Session 116",
+    "category": "isa-formats",
+    "title": "8-ISA / 10-Format Read-Only Field Audit of v3.3.0 (Informix-U2 Alpha/UnixWare 7/AIX, IPLSDK POWER7-P9 + FDPR-Pro, OnDemand 4-OS Depot, IBMLibs, MQ-Runtime & Rational-Apex)",
+    "summary": "Dual-pass deterministic read-only audit of ablation v3.3.0 (7dac0797) across 14 pinned archival IBM inputs, 35 staged native binaries, and 61 functions spanning 8 CPU ISAs (alpha, pa-risc, ppc32, ppc64, sparc, x86_16, x86_32, x86_64; DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle 6aeb5e04): verified 57/57 exact fixpoint parity & Lemma C.9 rPostorder, -85.47% Book #6 3-Queue SCC cut (18,946 -> 2,752 = 6.88x; peak -94.36% UnixWare 7 u2_uw7_sql::main), -37.54% mean crux pruning, and 8 irreducible real CFGs (d=1..6, incl. PPC64LE libfdprinst64 d=6 -89.37% & identical 32/64-bit AIX libc res_send/gethostbyname). Field-validated v3.3.0 across Informix-U2 (12/12 BC==WA string parity, 4/4 UnixWare 7 100% named edges / 143,113 edges, 65 shared udsrvd/uvsrvd exports, AIX ODC cpio), IPLSDK (POWER7-P9 100% .eh_frame FDE parity + raw-LZMA ppc64le fdprpro 54,283 funcs / 106,381 edges), IBMLibs <bigaf> (4,867 libc & 632 libcurses 32/64 shared exports), MQ-Runtime (713 BFF / <aiaff> members), and 1999 OnDemand-HPUX 4-OS depot (PA-RISC SOM + OS/2 LX + Win16 NE + Win32 PE32). Live 0-cloud-token proof (SHA384SUMS.live OK, Merkle 57d293af): 10/10 7-ISA triages (Qwen4-35B-A3B + ministral-3:8b, 3/10 LOCAL_COMMIT across x86_32/pa-risc/ppc64 incl. D_K=0.0 on yyparse, +19,176 tokens saved, ledger 164 -> 174 runs / 100 local settlements / 257,435 cumulative tokens saved at $0 cloud cost) & 8/8 exact ALL-8-ISA Book #6 dominators (1.66x mean, peak 2.14x UnixWare 7 & 1.74x Win16 NE 100bb), surfacing 4 byte-verified gaps (SPARC ET_REL R_SPARC_WPLT30, MSVC -Oy FPO Win32 PE32, OS/2 LX WA PLT/fixups, Win16 NE relocs).",
+    "modules": [
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/analyzers/aix_big_ar_extractor.py",
+      "ablation/aix/bff.py",
+      "ablation/os2/lx.py",
+      "ablation/os2/ne.py",
+      "ablation/parsers/pkg_archives.py",
+      "ablation/zoe_stem/re_pipeline.py"
+    ],
+    "metrics": "14 inputs / 35 bins | 8 ISAs / 10 formats | 61 funcs | -85.47% wl cut (peak -94.36%) | 8 irred CFGs | DIFF_RC=0 | 3/10 live LOCAL_COMMIT | 8/8 dom 1.66x | 174 ledger runs (100 local / 257,435 tokens saved, 0 cloud) | 4 gaps surfaced",
+    "commit": "7dac0797"
+  },
+  {
     "id": "upd-2026-12-21-0135",
     "date": "2026-12-20",
     "time_cst": "19:35 CST",
