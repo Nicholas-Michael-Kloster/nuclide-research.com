@@ -1,5 +1,29 @@
 [
   {
+    "id": "upd-2026-12-21-1343",
+    "date": "2026-12-21",
+    "time_cst": "07:43 CST",
+    "timestamp_utc": "2026-12-21T13:43Z",
+    "version": "v3.5.0",
+    "session": "Session 119",
+    "category": "tool-gaps",
+    "title": "Closed All 5 Session 118 Tool Gaps: 31-bit S/390 Literal-Pool Calls, PPC32/IA-64 ET_REL & SPARC DT_TEXTREL, OS/2 LX EXEPACK2 + PKZIP Method-1 Unshrink & VxWorks m68040 / WinCE SH-3 / QNX4 OMF",
+    "summary": "Pure-stdlib and core-analyzer closures validated by 116/116 cross-session tests (8/8 new Session 119 tests), isolated dual-pass deterministic proof (20/20 pinned inputs OK, DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle 0e72d7f6, 12/12 7/7 engines across 7 unlocked ISAs, -80.62% Book #6 SCC worklist cut 2,776 -> 538 = 5.16x), 10-slide validated PPTX proof deck (Zoe ae60523a), and live 0-cloud-token verification (6/6 triages via Qwen4-35B-A3B + ministral-3:8b, 3/6 clean LOCAL_COMMIT across PPC32 .ko / IA-64 kmod / OS/2 EXEPACK2, 6/6 exact Book #6 idom parity 1.05x mean / peak 1.67x EXEPACK2, ledger 190 -> 196 runs / 105 local settlements / 306,457 cumulative baseline tokens saved crossing 300K+ at bash cloud cost): (S118-GAP-1) 31-bit Linux s390 stm prologue + bras %r13 literal-pool BASR/BAS call graph & ELF32 12B .rela.plt WA parity (libCMNExecutorInterface WA PLT 0 -> 70 BC==WA, edges 0 -> 1,221 89.52% named; libCMNsnmpDPIinterface 0 -> 99 100% named; libuexc 7 -> 344 funcs, 0 -> 2,536 edges); (S118-GAP-2) PPC32 ET_REL R_PPC_REL24 & IA-64 ET_REL R_IA64_PCREL21B relocations + external PLTs (BlueGene mmfs26 0 -> 8,569 100% named / 192 PLTs; mmfslinux 0 -> 995 / 121 PLTs; ChorusOS PPC603 0 -> 138 100%; IA-64 ibmlb_kmod 0% -> 100% 3,483/3,483 / 35 PLTs); (S118-GAP-3) non-PIC Solaris SPARC ET_DYN DT_TEXTREL .rela.text calls (libCMNExecutorInterface PLT 3 -> 52, named 0.2% -> 89.46%, starts 1,255 -> 163; snmpDPIinterface PLT 3 -> 42, named 0.4% -> 77.90%); (S118-GAP-4) pure-stdlib OS/2 LX EXEPACK2/ITERDATA1 decompression + OBJALIAS16 x86_16 + PKZIP Method-1 Shrink (21,737 strings BC==WA & 2,492 funcs across 4 OS2-CM2 binaries: CMCONFIG 1 -> 8,479 strings, FMTTRACE 0 -> 5,854; b05.zip SYSLEVEL.AFA CRC-32 OK 165/165 B); (S118-GAP-5) pure-stdlib rtos_objects.py + Capstone CS_MODE_M68K_040 + ablation pkg omf-info (VxWorks m68040 55 funcs / 97 100% named edges / 124 strings; WinCE SH-3 18 funcs / 12 edges / 54 strings; QNX4 OMF .lib 632 modules / 776 publics / 3,192 externals).",
+    "modules": [
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/analyzers/insn_ia64.py",
+      "ablation/analyzers/rtos_objects.py",
+      "ablation/os2/lx.py",
+      "ablation/parsers/pkg_archives.py",
+      "ablation/zoe_stem/re_pipeline.py",
+      "ablation/cli.py",
+      "tests/test_session119_tool_gaps.py"
+    ],
+    "metrics": "5/5 gaps closed | S/390 0->3,856 edges & 145 WA PLTs | PPC32/IA-64 ET_REL 0->13,220 (100% named) | SPARC DT_TEXTREL 0.2%->89.5% | OS/2 EXEPACK2 21,737 strings & Method-1 CRC OK | m68040/SH-3/QNX4 632 mods | 116/116 pytest | 196 ledger runs (306,457 tokens saved, 0 cloud)",
+    "commit": "1759b3a2"
+  },
+  {
     "id": "upd-2026-12-21-1312",
     "date": "2026-12-21",
     "time_cst": "07:12 CST",
