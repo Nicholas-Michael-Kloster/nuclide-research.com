@@ -1,5 +1,24 @@
 [
   {
+    "id": "upd-2026-12-21-1135",
+    "date": "2026-12-21",
+    "time_cst": "05:35 CST",
+    "timestamp_utc": "2026-12-21T11:35Z",
+    "version": "v3.4.0",
+    "session": "Session 117",
+    "category": "tool-gaps",
+    "title": "Closed All 4 Session 116 Tool Gaps: SPARC ET_REL Call Graphs, MSVC -Oy FPO Win32 PE32 & FF 15 IAT, OS/2 LX Fixups & Win16 NE Reloc PLTs",
+    "summary": "Core-analyzer closures validated by 100/100 cross-session tests (7/7 new Session 117 tests), isolated dual-pass deterministic proof (DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle 3242393d, 12/12 7/7 engines, -91.20% Book #6 SCC worklist cut 6,508 -> 573 = 11.36x), 9-slide validated PPTX proof deck, and live 0-cloud-token verification (6/6 triages via Qwen4-35B-A3B + ministral-3:8b, 4/4 exact Book #6 idom parity 1.66x mean / peak 2.74x FPO PE32 & 2.07x SPARC ET_REL, ledger 174 -> 180 runs / 101 local settlements / 272,974 cumulative tokens saved at $0 cloud cost): (S116-GAP-1) extended _build_call_graph_sparc() for ET_REL .rela.text R_SPARC_WPLT30/WDISP30 (Rational-Apex xlib.2.o 0 -> 713 100% named edges, 0 -> 216 ext PLTs, starts cleaned 1,045 -> 332); (S116-GAP-2) added vectorized E8 call-target discovery & FF 15/25 IAT calls for stripped MSVC -Oy FPO Win32 PE32 (arsadm32.exe 16 -> 2,296 funcs / 20 -> 26,324 edges = 1,316x / 3,573 named Win32 APIs; arsgui32.exe 23 -> 1,991 funcs / 14,866 edges; arspdf.dll 591 -> 3,475 funcs / 19,047 edges); (S116-GAP-3) added OS/2 LX fixup call-graph attribution & WindowAnalyzer PLT parity (od_lx_arsgui.exe WA PLT 0 -> 234 BC==WA, 0 -> 4,656 named OS/2 API edges); (S116-GAP-4) fixed Win16 NE rel.target_type dead-code bug + added INTERNALREF far calls & WA PLT parity (od_ne_arsgui.exe PLT 0 -> 451 BC==WA, 0 -> 1,008 named Win16 API edges 65.50%).",
+    "modules": [
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/__init__.py",
+      "tests/test_session117_tool_gaps.py"
+    ],
+    "metrics": "4/4 gaps closed | SPARC ET_REL 0->713 (100% named) | FPO PE32 20->26,324 edges (1,316x) | OS/2 LX 0->234 WA PLT & 4,656 named | Win16 NE 0->451 PLT & 1,008 named | 100/100 pytest | -91.20% wl cut | 180 ledger runs (272,974 tokens saved, 0 cloud)",
+    "commit": "68ae3951"
+  },
+  {
     "id": "upd-2026-12-21-1110",
     "date": "2026-12-21",
     "time_cst": "05:10 CST",
