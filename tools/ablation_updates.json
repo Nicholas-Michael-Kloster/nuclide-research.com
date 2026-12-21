@@ -1,5 +1,27 @@
 [
   {
+    "id": "upd-2026-12-21-1403",
+    "date": "2026-12-21",
+    "time_cst": "08:03 CST",
+    "timestamp_utc": "2026-12-21T14:03Z",
+    "version": "v3.5.0",
+    "session": "Session 120",
+    "category": "isa-formats",
+    "title": "8-ISA / 10-Format Read-Only Field Audit of v3.5.0 (ClearCase 6-ISA Rosetta, RMC i386/PPC32, xCAT 3-OS, LoadLeveler, Modern AMD ROCm 7.14 ppc64le + KPAK v1, Tau 4.2, ViaVoice & TPNS)",
+    "summary": "Dual-pass deterministic read-only audit of ablation v3.5.0 (1759b3a2) across 26 pinned untouched archival IBM inputs, 51 staged artifacts, 49 native binaries, and 74 unseen functions spanning 8 active CPU ISAs (ia64, pa-risc, ppc32, ppc64, ppc64le, s390, sparc, x86_32; DIFF_RC=0, STDERR_BYTES=0+0, results.sha256 5/5 OK, Merkle f6467655): 72/74 7/7 engines, 72/72 exact fixpoint & Lemma C.9 rPostorder, -84.10% Book #6 SCC cut (17,407 -> 2,767 = 6.29x; peak -94.59% AIX xCAT), 7 irreducible CFGs (d=1..6, peak d=6 xcat_ppc64), field-validated v3.5.0 31-bit S/390 on unseen ClearCase (17,753 edges 99.93% named, 1,339/1,339 100% BC==WA PLT parity), matched 606 6-ISA ClearCase libatriadbrpc & 418/418 (100%) 2-ISA RMC exports, unpacked ViaVoice AIX BFF (33 members / 19.96 MB), TPNS EBCDIC (1,183 records), and inspected ROCm 7.14.0 KPAK v1 (16.16 MB, gfx90a HSACO MessagePack TOC + Zstd). Live 0-cloud proof (Merkle 0d569a27): 8/8 8-ISA triages (+16,243 tokens saved, ledger crossed 200+ runs: 196 -> 204 runs / 107 local / 322,700 tokens saved at bash cloud; ClearCase db_connect_db LOCAL_COMMIT DATABASE_SQL on IA-64 & AIX POWER + S/390 match), 8/8 exact Book #6 dom parity (1.05x mean, peak 1.95x AIX POWER), surfacing 5 byte-verified read-only gaps (ROCm ppc64le ELFv2 WA PLT 677->0, PPC32 Secure-PLT ET_DYN, non-PIC i386 DT_TEXTREL, ROCm KPAK v1 + IA-64 32B veneers, large-RPM header-only/streaming).",
+    "modules": [
+      "ablation/analyzers/binary_context.py",
+      "ablation/analyzers/window_analyzer.py",
+      "ablation/analyzers/insn_ia64.py",
+      "ablation/aix/bff.py",
+      "ablation/parsers/pkg_archives.py",
+      "ablation/zoe_stem/re_pipeline.py",
+      "ablation/zoe_stem/partition_wrapper.py"
+    ],
+    "metrics": "26 inputs / 49 bins | 8 ISAs / 10 formats | 17,753 unseen S/390 edges (99.9%) | -84.10% wl cut (7 irred d<=6) | DIFF_RC=0 | 8/8 live 8-ISA & dom 1.95x peak | 204 ledger runs (322,700 tokens saved, 0 cloud) | 5 gaps surfaced",
+    "commit": "1759b3a2"
+  },
+  {
     "id": "upd-2026-12-21-1343",
     "date": "2026-12-21",
     "time_cst": "07:43 CST",
