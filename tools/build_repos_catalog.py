@@ -20,7 +20,7 @@ def _prog_slug(name: str) -> str:
 
 # 1. All 16 Active Public GitHub Repositories (verified HTTP 200 & visibility=public)
 GITHUB_ACTIVE: list[tuple[str, str, str, str]] = [
-    ("ablation", "security", "Python / C / Z3 / GEM", "ABLATION v3.0 + GEM static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), and 91.26% Edmonds-Karp CFG min-cut slicing."),
+    ("ablation", "security", "Python / C / Z3 / GEM", "ABLATION + GEM static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), and 91.26% Edmonds-Karp CFG min-cut slicing."),
     ("Zoe", "ai", "Python / C99 / Rust / WebGL2", "Unified local-first white-box cognitive workstation, 9-Sister Honeycomb OS partitions, 17 Kloster equations, 6-engine inverse spine, Dorothy 3D Brain Observatory, and bare-metal edge_core."),
     ("research-papers", "papers", "LaTeX / PDF / SHA-256", "Complete open archive of all 39 Nuclide Research monographs (#01-#39), visual Shannon entropy editions, SymPy proofs, and cryptographic checksums."),
     ("zoe-metacog-gate", "ai", "Python / C99 / Rust", "Zero-cost-first 4-tier operational metacognition cascade and Schur-convex white-box Top-K gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing)."),

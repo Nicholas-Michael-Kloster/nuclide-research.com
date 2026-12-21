@@ -2179,7 +2179,7 @@
           focus: "Discovers enterprise authentication and privilege-escalation flaws (6 assigned CVEs up to CVSS 9.0 Critical + CISA ICS ICSA-25-140-11 + 4 Cisco hardening credits) and builds 39-ISA static/symbolic binary dissectors, offline white-box AI gates, 515-finding AI/LLM infrastructure surveys, and C99/C++17/Rust 0-ULP kernels.",
           bullets: [
             "6 assigned CVEs (CVE-2026-76420 CVSS 9.0 Critical, CVE-2025-4364 CISA ICS CVSS 8.7, CVE-2026-76412 CVSS 8.5, CVE-2026-76413 CVSS 8.5, CVE-2026-76447, CVE-2026-20241) + 4 Cisco ISE hardening credits.",
-            "Architected ABLATION v3.0 + GEM + Side-by-Side Security OS: 39+ ISAs & containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut + Qwen4 white-box gate (91.26% token reduction).",
+            "Architected ABLATION + GEM + Side-by-Side Security OS: 39+ ISAs & containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut + Qwen4 white-box gate (91.26% token reduction).",
             "Architected Zoe & 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 5,774x-7,249x MRK folding, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 39 open monographs (#01-#39), and Dorothy 240,376-triangle 3D Brain Observatory.",
             "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 deep-dive Nuclide Wires and 515 redacted field reports.",
             "U.S. Army Staff Sergeant combat veteran (11B3O, 2015-2023, 2x Afghanistan deployments, ARCOM w/ Combat C Device), former Louisiana GETS/WPS Administrator, and 126 verified credentials across DoD DC3 (62 completed / 109 enrolled rows), CISA/INL ICS (17), FEMA EMI (22, 6.90 CEUs), TEEX (6 certified), DCSA/CDSE, DAU, and CompTIA Network+."
@@ -3187,7 +3187,7 @@
     var corePrograms = [
       { name: "BARE", slug: "bare", desc: "Memory-safe Rust binary analysis and structured binary format engine (MIT/Apache, NIST SP 800-218 SSDF)." },
       { name: "aimap", slug: "aimap", desc: "Fast Go vulnerability and exposure scanner for AI and machine-learning infrastructure." },
-      { name: "ablation", slug: "ablation", desc: "ABLATION v3.0 (v2.98.0) + GEM static and symbolic RE platform across 39+ ISAs, 343+ passes, and 7/7 inverse spine." },
+      { name: "ablation", slug: "ablation", desc: "ABLATION + GEM static and symbolic RE platform across 39+ ISAs, 343+ passes, and 7/7 inverse spine." },
       { name: "Zoe", slug: "zoe", desc: "Unified local-first white-box cognitive workstation, 9-Sister Honeycomb OS, 17 equations, and 27-model local constellation." },
       { name: "kevlar", slug: "kevlar", desc: "Fail-closed zero-trust Model Context Protocol (MCP) firewall and Content Disarm & Reconstruction proxy." },
       { name: "cerotto", slug: "cerotto", desc: "Read-only DFIR forensic artifact carver and SHA-384 Merkle evidence ledger." },

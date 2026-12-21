@@ -347,12 +347,22 @@ test("All 12 HTML pages satisfy GEM OS 3-monitor desktop theme, strict CSP, zero
     assert.equal(/<[^>]*\sstyle\s*=/i.test(htmlStr), false, `${rel} must not contain inline style= attributes`);
     assert.equal(/<[^>]*\son[a-z]+\s*=/i.test(htmlStr), false, `${rel} must not contain inline on*= event handlers`);
 
+    let jsonLdCount = 0;
     for (const m of htmlStr.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
       const attrs = m[1] || "";
       const body = (m[2] || "").trim();
-      assert.ok(/\bsrc\s*=\s*["'][^"']+["']/i.test(attrs), `${rel} has <script> without src=`);
-      assert.equal(body, "", `${rel} has non-empty inline <script> body`);
+      if (/\btype\s*=\s*["']application\/ld\+json["']/i.test(attrs)) {
+        assert.ok(body.length > 10, `${rel} has empty JSON-LD script block`);
+        assert.equal(/<\/script/i.test(body), false, `${rel} JSON-LD contains unescaped </script`);
+        const parsed = JSON.parse(body);
+        assert.equal(parsed["@context"], "https://schema.org", `${rel} JSON-LD missing Schema.org @context`);
+        jsonLdCount += 1;
+      } else {
+        assert.ok(/\bsrc\s*=\s*["'][^"']+["']/i.test(attrs), `${rel} has executable <script> without src=`);
+        assert.equal(body, "", `${rel} has non-empty inline executable <script> body`);
+      }
     }
+    assert.ok(jsonLdCount >= 1, `${rel} missing Schema.org JSON-LD block`);
 
     const navMatch =
       htmlStr.match(/<nav\b[^>]*class=["'][^"']*\bsite-nav\b[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i) ||
@@ -362,5 +372,54 @@ test("All 12 HTML pages satisfy GEM OS 3-monitor desktop theme, strict CSP, zero
       m[1].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim()
     );
     assert.deepEqual(navLabels, EXPECTED_NAV, `${rel} nav mismatch`);
+    assert.ok(
+      /<link\b[^>]*rel=["']alternate["'][^>]*llms\.txt/i.test(htmlStr),
+      `${rel} missing <link rel="alternate" ... llms.txt>`
+    );
+    assert.equal(
+      /\bABL(?:A|\u2200)TION\s+v3\.0\b|\bSuper\s+ABL(?:A|\u2200)TION\b/i.test(htmlStr),
+      false,
+      `${rel} contains deprecated ABLATION naming (v3.0 or Super)`
+    );
   }
+});
+
+test("LLM SEO, GEO & AI Visibility assets: llms.txt, llms-full.txt, 9-AI-bot robots.txt, IndexNow key, Cloudflare Worker, and audit scripts", () => {
+  for (const rel of [
+    "llms.txt",
+    "llms-full.txt",
+    "robots.txt",
+    "sitemap.xml",
+    "nuclide-indexnow-2026-4a9c7e1b8f0d.txt",
+    "workers/ai_visibility_edge.js",
+    "workers/wrangler.toml",
+    "scripts/audit_llm_visibility.py",
+    "scripts/ping_indexnow.py"
+  ]) {
+    const fp = path.join(REPO_ROOT, rel);
+    assert.ok(fs.existsSync(fp), `Missing LLM visibility artifact: ${rel}`);
+    assert.ok(fs.statSync(fp).size > 20, `LLM visibility artifact unexpectedly small: ${rel}`);
+  }
+
+  const robotsTxt = fs.readFileSync(path.join(REPO_ROOT, "robots.txt"), "utf8");
+  for (const bot of [
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "PerplexityBot",
+    "Google-Extended",
+    "Googlebot",
+    "Applebot-Extended"
+  ]) {
+    assert.ok(robotsTxt.includes(`User-agent: ${bot}`), `robots.txt missing AI crawler stanza for ${bot}`);
+  }
+
+  execFileSync(process.execPath, ["--check", path.join(REPO_ROOT, "workers/ai_visibility_edge.js")], {
+    stdio: "pipe"
+  });
+  execFileSync("python3", ["-m", "py_compile", path.join(REPO_ROOT, "scripts/audit_llm_visibility.py"), path.join(REPO_ROOT, "scripts/ping_indexnow.py")], {
+    stdio: "pipe"
+  });
 });

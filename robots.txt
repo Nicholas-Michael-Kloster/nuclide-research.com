@@ -1,4 +1,47 @@
+# Nuclide Research - AI Crawler & Search Access Policy
+# Last Updated: 2026-12-21
+# AI Discovery Index: https://papers.nuclide-research.com/llms.txt
+# Full LLM Context:   https://papers.nuclide-research.com/llms-full.txt
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /tools/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /tools/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /tools/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /tools/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /tools/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /tools/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /tools/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /tools/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /tools/
+
 User-agent: *
 Allow: /
 Disallow: /tools/
+
 Sitemap: https://nuclide-research.com/sitemap.xml
+Sitemap: https://papers.nuclide-research.com/sitemap.xml

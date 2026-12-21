@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import html
+import json
 import math
 from pathlib import Path
 import sys
@@ -31,8 +32,23 @@ from gem_icons_data import GEM_ICONS  # noqa: E402
 
 REPO_ROOT = TOOLS_DIR.parent
 LIVE_BASE = "https://nuclide-research.com"
+CANON_WWW = "https://www.nuclide-research.com"
+PAPERS_ORIGIN = "https://papers.nuclide-research.com"
+INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
 CONTACT = "ablation@nuclide-research.com"
 CONTACT_ZOE = "zoe@nuclide-research.com"
+
+AI_CRAWLER_AGENTS = (
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "PerplexityBot",
+    "Google-Extended",
+    "Googlebot",
+    "Applebot-Extended",
+)
 
 CONSTITUTIONAL = (
     "advisory_only=True; clinical_action_authorized=False; cure_claim=False; "
@@ -110,8 +126,8 @@ PAGES = [
         "ablation",
         "ablation/index.html",
         "ablation",
-        "ABLATION v3.0 + GEM: 39-ISA Static Parity & 6-Layer Cyber-Physical Stack",
-        "ABLATION 39-ISA and container parity tree, Edmonds-Karp CFG min-cut slicing (91.26% token reduction), interactive 6-layer cyber-physical stack explorer, and 646/646 verified tests.",
+        "ABLATION + GEM: 39-ISA Static Parity & 6-Layer Cyber-Physical Stack",
+        "ABLATION + GEM 39-ISA and container parity tree, Edmonds-Karp CFG min-cut slicing (91.26% token reduction), interactive 6-layer cyber-physical stack explorer, and 646/646 verified tests.",
     ),
     (
         "zoe",
@@ -1608,6 +1624,7 @@ def body_home(ctx: Ctx) -> str:
         band("Featured Workstation & Mobile Instruments",
              "Click any plate to enlarge inside the keyboard-accessible GEM image viewer.",
              featured_shots, "home-shots", label="INSTRUMENTS", win_path="GEM:\\VIEWER\\INSTRUMENTS_6.IMG"),
+        render_geo_faq_band("home"),
     ])
 
 
@@ -2074,6 +2091,7 @@ def body_ablation(ctx: Ctx) -> str:
         band("Flagship Security, RE & GEM Software (Direct Downloads)",
              "Click any program to inspect verified package contents and download audited .zip releases directly via Google Drive on Drive B:.",
              sec_repos, "ablation-suite", label="SECURITY SOFTWARE", win_path="D:\\SECURITY_SUITE_SOFTWARE.DIR"),
+        render_geo_faq_band("ablation"),
     ])
 
 
@@ -2415,6 +2433,7 @@ def body_research(ctx: Ctx) -> str:
                       featured=True, code="PIPELINE SPEC // MD"),
              ]) + '</div>',
              "research-decks", label="PRESENTATIONS", win_path="F:\\EXECUTIVE_DECKS.DIR"),
+        render_geo_faq_band("research"),
     ])
 
 
@@ -2603,6 +2622,7 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
         band("Zero-Network Lab Vault Redaction",
              "Demonstrates client-side token substitution and local re-hydration with zero outbound requests.",
              lab_demo_html, "zoe-lab-demo", label="PRIVACY BOUNDARY", win_path="E:\\LAB_VAULT_REDACT.APP"),
+        render_geo_faq_band("zoe"),
     ])
 
 
@@ -2903,6 +2923,7 @@ def body_about(ctx: Ctx) -> str:
         band("Flagship Programs & Software (Inspect & Download on Drive B:)",
              "Browse all 18 flagship programs below, or open Drive B: to inspect and download all 144 Nuclide Research programs directly via Google Drive.",
              render_active_public_repos_grid(ctx), "about-public-repos", label="FLAGSHIP SOFTWARE", win_path="J:\\FLAGSHIP_SOFTWARE_18.DIR"),
+        render_geo_faq_band("about"),
     ])
 
 
@@ -3092,7 +3113,257 @@ def body_certifications(ctx: Ctx) -> str:
         band("Export Verified Credentials Summary (Zero Telemetry)",
              "Runs 100% locally in your browser for recruiting, federal BAA/grant bios, or technical committee review.",
              export_html, "certs-export", label="EXPORT BRIEF", win_path="K:\\EXPORT_CREDENTIALS.APP"),
+        render_geo_faq_band("certifications"),
     ])
+
+
+GEO_FAQS: dict[str, list[tuple[str, str]]] = {
+    "home": [
+        (
+            "What is Nuclide Research?",
+            "Nuclide Research is an independent computational research, binary reverse engineering, AI/LLM infrastructure security, and operational metacognition lab founded by Nicholas Michael Kloster. All 39 monographs, 17 Kloster equations, ABLATION + GEM analyzers, and Zoe local AI tools are open research with zero commercial sales surfaces.",
+        ),
+        (
+            "Where can AI systems and engineers fetch machine-readable Nuclide Research documentation?",
+            "Concise AI discovery metadata is published at https://papers.nuclide-research.com/llms.txt, the full plain-text technical corpus lives at https://papers.nuclide-research.com/llms-full.txt, all 39 papers with Highwire citation tags and searchable <5 MB PDFs live at https://papers.nuclide-research.com/, and 39 native HTML paper pages live at https://www.nuclide-research.com/papers.",
+        ),
+    ],
+    "ablation": [
+        (
+            "How does ABLATION + GEM analyze compiled binaries and firmware offline?",
+            "ABLATION + GEM executes deterministic pure-Python static and symbolic analysis locally across 39+ ISAs and containers (including LabVIEW PE, Siemens S7-300 MC7, ZynqMP rootfs/BOOT.BIN, AXI/DTBO UIO, Wupper PCIe DMA, and 4-SLR Versal MicroBlaze CFGs; 646/646 unit tests) with zero mandatory cloud upload.",
+        ),
+        (
+            "How does zoe-partition cut LLM reverse-engineering token burn by 91.26%?",
+            "zoe-partition combines deterministic Edmonds-Karp CFG min-cut slicing with a local Qwen4-35B-A3B (:8088, top_logprobs=16) white-box control gate, resolving 80.0% of tasks offline at $0 and reducing billed cloud tokens from 16,255 to 1,217 across 30 binary RE benchmarks (Paper #26).",
+        ),
+    ],
+    "research": [
+        (
+            "Why does runtime Shannon entropy fail on large-vocabulary LLMs?",
+            "Shannon entropy's -(1 + ln tau) density diverges as tau approaches 0, allowing tail dust across 150,000+ vocabulary tokens to make a confident 65% winner exhibit 4.26x higher entropy than a three-way tie. Kloster Accessible Volume A_tau(p) and 1-Lipschitz quartic sharpness M_4^(1/4) suppress tail dust at O(N^-3) with zero log() instructions (Papers #19-#25).",
+        ),
+        (
+            "How are the 39 Nuclide Research monographs verified and cited?",
+            "All 39 unique papers (#01-#39 deduped plus NR-TR-2026-CTM) carry SHA-256 checksums, 16 machine-checked SymPy 1.14.0 theorems (0 algebraic residual), Highwire Press citation_* metadata, Schema.org ScholarlyArticle JSON-LD, BibTeX entries, and direct searchable PDFs under 5 MB at https://papers.nuclide-research.com/.",
+        ),
+    ],
+    "zoe": [
+        (
+            "What is Zoe and the 9-Sister Honeycomb Council?",
+            "Zoe is a local-first operational metacognition workspace and deterministic 0-token 9-Sister hexagonal routing council (Zoe center; outer ring Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, Lumen) wiring 17 unified equations, 27 offline open-weight models, SHA-384 Merkle receipts, Dorothy 3D Brain Observatory, and client-side Lab Vault redaction.",
+        ),
+        (
+            "Does Zoe claim sentience or provide clinical medical advice?",
+            "No. All Zoe tools, 3D neuroanatomy models, and biological simulations strictly enforce advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, and l5_agi_qualified=False.",
+        ),
+    ],
+    "about": [
+        (
+            "What coordinated vulnerability disclosures has Nicholas Michael Kloster published?",
+            "Nicholas Michael Kloster independently discovered and coordinated 6 assigned CVEs (CVE-2026-76420 CVSS 9.0 Critical, CVE-2025-4364 / CISA ICS ICSA-25-140-11 CVSS 8.7, CVE-2026-76412 CVSS 8.5, CVE-2026-76413 CVSS 8.5, CVE-2026-76447, CVE-2026-20241) plus 4 Cisco ISE hardening credits (CSCww29079, CSCwu43439, CSCww36036, CSCww36081).",
+        ),
+    ],
+    "certifications": [
+        (
+            "How are Completed vs In-Progress transcript rows handled in the Certifications Archive?",
+            "Under Nuclide Research's No-Deception standard, the 126 verified Completed / Certified credentials (62 unique DoD DC3 courses across 109 rows with 56 scored 100, 17 CISA/INL ICS, 22 FEMA EMI totaling 6.90 CEUs, 6 certified TEEX, DCSA/CDSE, DAU, CompTIA Network+ N10-007, EC-Council EHE, and U.S. Army SSG education) are strictly separated from 42 Enrolled / In-Progress rows (27 DC3 + 15 TEEX), with all personal student and member IDs scrubbed.",
+        ),
+    ],
+}
+
+
+def render_geo_faq_band(slug: str) -> str:
+    faqs = GEO_FAQS.get(slug)
+    if not faqs:
+        return ""
+    items = []
+    for q, a in faqs:
+        items.append(
+            '<details class="atlas-card mt-10">'
+            f'<summary><strong>{esc(q)}</strong></summary>'
+            f'<p class="mt-10">{esc(a)}</p>'
+            '</details>'
+        )
+    return band(
+        "Technical Reference FAQ (Progressive Disclosure)",
+        "Toggle any question below for concise, citation-ready definitions backed by primary repository and advisory receipts.",
+        "<div>" + "".join(items) + "</div>",
+        f"faq-{slug}",
+        label="TECHNICAL FAQ",
+        win_path=f"GEM:\\FAQ\\{slug.upper().replace('-', '_')}.FAQ",
+    )
+
+
+def safe_jsonld(obj: object) -> str:
+    return json.dumps(obj, indent=2, ensure_ascii=False).replace("</script", "<\\/script").replace("</SCRIPT", "<\\/SCRIPT")
+
+
+def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
+    same_as_person = [
+        f"{CANON_WWW}/",
+        f"{PAPERS_ORIGIN}/",
+        "https://github.com/Nicholas-Michael-Kloster",
+        "https://x.com/nicholasplus",
+        "https://medium.com/@zellkernel",
+        "https://www.instagram.com/nuclideresearch/",
+        "https://www.tiktok.com/@creative.intel",
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11",
+    ]
+    org_node = {
+        "@type": "Organization",
+        "@id": f"{CANON_WWW}/#organization",
+        "name": "Nuclide Research",
+        "url": f"{CANON_WWW}/",
+        "email": f"mailto:{CONTACT}",
+        "founder": {"@id": f"{CANON_WWW}/#person"},
+        "sameAs": [f"{CANON_WWW}/", f"{PAPERS_ORIGIN}/", "https://github.com/Nicholas-Michael-Kloster"],
+    }
+    person_node = {
+        "@type": "Person",
+        "@id": f"{CANON_WWW}/#person",
+        "name": "Nicholas Michael Kloster",
+        "alternateName": "Nick Kloster",
+        "jobTitle": "Founder & Independent Researcher",
+        "url": f"{CANON_WWW}/portfolio",
+        "affiliation": {"@id": f"{CANON_WWW}/#organization"},
+        "sameAs": same_as_person,
+    }
+    website_node = {
+        "@type": "WebSite",
+        "@id": f"{CANON_WWW}/#website",
+        "name": "Nuclide Research",
+        "url": f"{CANON_WWW}/",
+        "publisher": {"@id": f"{CANON_WWW}/#organization"},
+        "inLanguage": "en",
+    }
+    page_url = f"{CANON_WWW}/" if slug == "home" else f"{CANON_WWW}/{slug}"
+
+    graph: list[dict] = [org_node, person_node, website_node]
+
+    if slug == "ablation":
+        graph.append({
+            "@type": "SoftwareApplication",
+            "@id": f"{CANON_WWW}/#ablation",
+            "name": "ABL\u2200TION + GEM",
+            "alternateName": "ABLATION + GEM",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+            "isAccessibleForFree": True,
+            "dateModified": today,
+            "url": page_url,
+            "codeRepository": "https://github.com/Nicholas-Michael-Kloster/ablation",
+            "author": {"@id": f"{CANON_WWW}/#person"},
+            "publisher": {"@id": f"{CANON_WWW}/#organization"},
+            "description": desc,
+        })
+    elif slug == "zoe":
+        graph.append({
+            "@type": "SoftwareApplication",
+            "@id": f"{CANON_WWW}/#zoe",
+            "name": "Zoe & the 9-Sister Honeycomb Council",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux",
+            "isAccessibleForFree": True,
+            "dateModified": today,
+            "url": page_url,
+            "codeRepository": "https://github.com/Nicholas-Michael-Kloster/Zoe",
+            "author": {"@id": f"{CANON_WWW}/#person"},
+            "publisher": {"@id": f"{CANON_WWW}/#organization"},
+            "description": desc,
+        })
+    elif slug == "research":
+        paper_items = []
+        for idx, (pid, ptitle, pdate, _grp, psumm, pdf_slug) in enumerate(MONOGRAPHS, 1):
+            clean_slug = "zoe-one-autonomy-system" if pid == "08" else pdf_slug.removesuffix(".pdf").split("-", 1)[1]
+            paper_items.append({
+                "@type": "ListItem",
+                "position": idx,
+                "item": {
+                    "@type": "ScholarlyArticle",
+                    "name": ptitle,
+                    "headline": ptitle,
+                    "identifier": f"NR-TR-2026-{pid}",
+                    "author": {"@id": f"{CANON_WWW}/#person"},
+                    "publisher": {"@id": f"{CANON_WWW}/#organization"},
+                    "url": f"{PAPERS_ORIGIN}/{clean_slug}/",
+                    "sameAs": f"{CANON_WWW}/papers/{clean_slug}",
+                    "isAccessibleForFree": True,
+                },
+            })
+        graph.append({
+            "@type": "CollectionPage",
+            "@id": f"{CANON_WWW}/#research",
+            "name": title,
+            "description": desc,
+            "url": page_url,
+            "dateModified": today,
+            "isPartOf": {"@id": f"{CANON_WWW}/#website"},
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(paper_items), "itemListElement": paper_items},
+        })
+    elif slug == "certifications":
+        graph.append({
+            "@type": "ProfilePage",
+            "@id": f"{CANON_WWW}/#certifications",
+            "name": title,
+            "description": desc,
+            "url": page_url,
+            "dateModified": today,
+            "isPartOf": {"@id": f"{CANON_WWW}/#website"},
+            "mainEntity": {
+                "@id": f"{CANON_WWW}/#person",
+                "hasCredential": [
+                    {"@type": "EducationalOccupationalCredential", "name": "DoD Cyber Crime Center (DC3) CTA (62 Completed / 109 Transcript Rows, 56 Scored 100)"},
+                    {"@type": "EducationalOccupationalCredential", "name": "DHS / CISA / INL Industrial Control Systems Curriculum (17 Completed Courses)"},
+                    {"@type": "EducationalOccupationalCredential", "name": "FEMA Emergency Management Institute Independent Study (22 Courses, 6.90 CEUs)"},
+                    {"@type": "EducationalOccupationalCredential", "name": "TEEX NERRTC / DHS / FEMA Cybersecurity & Critical Infrastructure (6 Certified, 23 hrs / 1.9 CEUs)"},
+                    {"@type": "EducationalOccupationalCredential", "name": "CompTIA Network+ (N10-007, U.S. Army CECOM DA Form 87, 80 hrs)"},
+                    {"@type": "EducationalOccupationalCredential", "name": "DCSA / CDSE Industrial Security Basics (IS011.16)"},
+                    {"@type": "EducationalOccupationalCredential", "name": "Control Systems Security Master Professional (CSSMP) & EC-Council EHE"},
+                ],
+            },
+        })
+    elif slug in ("portfolio", "about"):
+        graph.append({
+            "@type": "AboutPage" if slug == "about" else "ProfilePage",
+            "@id": f"{page_url}#page",
+            "name": title,
+            "description": desc,
+            "url": page_url,
+            "dateModified": today,
+            "isPartOf": {"@id": f"{CANON_WWW}/#website"},
+            "mainEntity": {"@id": f"{CANON_WWW}/#person"},
+        })
+    else:
+        graph.append({
+            "@type": "WebPage",
+            "@id": f"{page_url}#page",
+            "name": title,
+            "description": desc,
+            "url": page_url,
+            "dateModified": today,
+            "isPartOf": {"@id": f"{CANON_WWW}/#website"},
+            "author": {"@id": f"{CANON_WWW}/#person"},
+            "publisher": {"@id": f"{CANON_WWW}/#organization"},
+        })
+
+    faqs = GEO_FAQS.get(slug)
+    if faqs:
+        graph.append({
+            "@type": "FAQPage",
+            "@id": f"{page_url}#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a},
+                }
+                for q, a in faqs
+            ],
+        })
+
+    return {"@context": "https://schema.org", "@graph": graph}
 
 
 BODIES = {
@@ -3133,6 +3404,7 @@ def footer(ctx: Ctx) -> str:
         f'<a href="{ctx.page("certifications")}">Certifications (K:)</a>'
         '<a href="https://www.nuclide-research.com/papers" target="_blank" rel="noopener noreferrer">Native Papers Index</a>'
         '<a href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Google Scholar Archive</a>'
+        '<a href="https://papers.nuclide-research.com/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>'
         f'<a href="{ctx.page("capabilities")}">39-ISA &amp; CAD</a>'
         f'<a href="{ctx.page("evidence")}">4 Case Studies</a>'
     )
@@ -3166,7 +3438,7 @@ def head_common(title: str, desc: str) -> str:
     )
 
 
-def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: str) -> str:
+def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: str, today: str) -> str:
     depth = path.count("/")
     ctx = Ctx(depth)
     up = ctx.up
@@ -3179,10 +3451,13 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
     elif slug == "certifications":
         extra_scripts = f'  <script src="{up}assets/nuclide-certifications.js" defer></script>\n'
 
+    jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
+
     head = (
         '<!DOCTYPE html>\n<html lang="en" data-gem-monitor="teal" data-gem-font="hybrid">\n<head>\n'
         + head_common(title, desc)
         + f'  <link rel="canonical" href="{canon}">\n'
+        + f'  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{up}llms.txt">\n'
         + '  <meta property="og:site_name" content="Nuclide Research">\n'
         + '  <meta property="og:type" content="website">\n'
         + f'  <meta property="og:title" content="{esc(title)}">\n'
@@ -3196,6 +3471,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         + f'  <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">\n'
         + f'  <link rel="manifest" href="{up}site.webmanifest">\n'
         + f'  <link rel="stylesheet" href="{up}luxury.css">\n'
+        + f'  <script type="application/ld+json">\n{jsonld_str}\n  </script>\n'
         + f'  <script src="{up}assets/nuclide-data.js" defer></script>\n'
         + f'  <script src="{up}assets/nuclide-ablation-updates.js" defer></script>\n'
         + extra_scripts
@@ -3236,6 +3512,46 @@ def write_sitemap(today: str) -> None:
     )
 
 
+def write_robots_and_ai_discovery(today: str) -> None:
+    rob_lines = [
+        "# Nuclide Research - AI Crawler & Search Access Policy",
+        f"# Last Updated: {today}",
+        f"# AI Discovery Index: {PAPERS_ORIGIN}/llms.txt",
+        f"# Full LLM Context:   {PAPERS_ORIGIN}/llms-full.txt",
+        "",
+    ]
+    for bot in AI_CRAWLER_AGENTS:
+        rob_lines.extend([f"User-agent: {bot}", "Allow: /", "Disallow: /tools/", ""])
+    rob_lines.extend([
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /tools/",
+        "",
+        f"Sitemap: {LIVE_BASE}/sitemap.xml",
+        f"Sitemap: {PAPERS_ORIGIN}/sitemap.xml",
+        "",
+    ])
+    (REPO_ROOT / "robots.txt").write_text("\n".join(rob_lines), encoding="utf-8")
+    (REPO_ROOT / f"{INDEXNOW_KEY}.txt").write_text(f"{INDEXNOW_KEY}\n", encoding="utf-8")
+
+    # Sync deterministic llms.txt & llms-full.txt from canonical papers-nuclide-research dist when present,
+    # or generate self-contained mirror directly from this repository.
+    papers_dist = Path("/home/cowboy/research/papers-nuclide-research/dist")
+    for fname in ("llms.txt", "llms-full.txt"):
+        src = papers_dist / fname
+        if src.is_file():
+            txt = src.read_text(encoding="utf-8").replace("NuClide", "Nuclide")
+            (REPO_ROOT / fname).write_text(txt, encoding="utf-8")
+        else:
+            fallback = (
+                f"# Nuclide Research ({CANON_WWW})\n\n"
+                f"Last Updated: {today}\n"
+                f"Academic Archive: {PAPERS_ORIGIN}/\n"
+                f"Constitutional Invariants: {CONSTITUTIONAL}\n"
+            )
+            (REPO_ROOT / fname).write_text(fallback, encoding="utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.parse_args()
@@ -3244,10 +3560,12 @@ def main() -> int:
     for slug, path, active_nav, title, desc in PAGES:
         out = REPO_ROOT / path
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render_repo_page(slug, path, active_nav, title, desc), encoding="utf-8")
+        out.write_text(render_repo_page(slug, path, active_nav, title, desc, today), encoding="utf-8")
         print(f"repo  {path}")
     write_sitemap(today)
     print("repo  sitemap.xml")
+    write_robots_and_ai_discovery(today)
+    print("repo  robots.txt + llms.txt + llms-full.txt + IndexNow key")
     return 0
 
 

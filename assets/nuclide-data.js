@@ -642,7 +642,7 @@
       slug: "ablation",
       name: "ablation",
       url: "https://github.com/Nicholas-Michael-Kloster/ablation",
-      scope: "ABLATION v3.0 + GEM static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), and 91.26% CFG min-cut slicing."
+      scope: "ABLATION + GEM static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), and 91.26% CFG min-cut slicing."
     },
     {
       slug: "Zoe",

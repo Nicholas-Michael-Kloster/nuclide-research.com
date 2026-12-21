@@ -1,0 +1,18 @@
+# Cloudflare Worker configuration for Nuclide Research AI Visibility Edge Layer
+# Deploy only when www.nuclide-research.com is proxied through Cloudflare DNS:
+#   npx wrangler deploy --config workers/wrangler.toml
+
+name = "nuclide-ai-visibility-edge"
+main = "ai_visibility_edge.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ENABLE_BOT_PRE_RENDER = "true"
+INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
+SITEMAP_LASTMOD = "2026-12-21"
+STATIC_MIRROR_ORIGIN = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main"
+
+# Uncomment after onboarding nuclide-research.com DNS onto Cloudflare (Orange-Cloud proxied):
+# routes = [
+#   { pattern = "www.nuclide-research.com/*", zone_name = "nuclide-research.com" }
+# ]
