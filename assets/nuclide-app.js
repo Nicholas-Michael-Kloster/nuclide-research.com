@@ -437,6 +437,39 @@
       syncScroll();
     }
 
+    function initMobileNavDrawer() {
+      var headerEl = document.querySelector("header.site-header");
+      var toggleBtn = headerEl ? headerEl.querySelector("[data-nav-toggle]") : null;
+      var panelEl = headerEl ? headerEl.querySelector("#site-nav-panel") : null;
+      if (!headerEl || !toggleBtn || !panelEl) return;
+
+      function setOpen(open) {
+        headerEl.classList.toggle("is-menu-open", open);
+        toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        setOpen(!headerEl.classList.contains("is-menu-open"));
+      });
+
+      panelEl.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest("a")) setOpen(false);
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && headerEl.classList.contains("is-menu-open")) {
+          setOpen(false);
+          toggleBtn.focus();
+        }
+      });
+
+      document.addEventListener("click", function (ev) {
+        if (headerEl.classList.contains("is-menu-open") && !headerEl.contains(ev.target)) {
+          setOpen(false);
+        }
+      });
+    }
+
     function initHomeProofBench() {
       var root = document.querySelector("[data-dm-proof-bench]");
       if (!root) return;
@@ -686,6 +719,7 @@
     }
 
     initHomeScrollHeader();
+    initMobileNavDrawer();
     initDeepMindCarousel();
     initDeepMindLabTabs();
     initDeepMindThemeToggle();
@@ -2184,7 +2218,7 @@
       addSeat("is-verifier", "Verifier Chair", nVer, "(" + cVer[0] + ", " + cVer[1] + ") \u00b7 d_hex = " + hexDist(cLead, cVer));
       var guard = makeEl("div", "hc-seat-guard");
       guard.appendChild(makeEl("strong", "", "0 cloud tokens"));
-      guard.appendChild(makeEl("span", "", "advisory_only=True"));
+      guard.appendChild(makeEl("span", "", "Advisory only"));
       routeOut.appendChild(guard);
     }
 
@@ -2851,7 +2885,7 @@
         makeEl(
           "p",
           "zoe-popup-foot",
-          "Audited open-source research release (secrets/PII stripped, SHA-384 sealed inside archive). Zero items for sale; advisory_only=True."
+          "Audited open-source research release (SHA-384 sealed archive, non-clinical advisory software)."
         )
       );
       viewerRoot.appendChild(body);

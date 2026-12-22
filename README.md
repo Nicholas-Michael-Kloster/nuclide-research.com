@@ -1,12 +1,12 @@
 # nuclide-research.com
 
-Zero-CDN static research archive and computational engineering portfolio (`v52-editorial`, styled in a Nature Portfolio scientific journal layout with `#FFFFFF` canvas, `#F7F7F7` secondary bands, `#1A1A1A` ink, `#003B5C`/`#006699` accents, and `3px` section rules) for **Nicholas Michael Kloster** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**. Hosted on **New Google Sites** using single-file HTML5 embeds under 485 KB, with GitHub Pages permanently disabled and zero items for sale.
+Zero-CDN standalone static research site (`v52-editorial`, permanent obsidian dark `#0D0E12` with edge-to-edge `100dvh` luminous caustic hero, minimal floating transparent overlay header, zero footer boilerplate, and zero items for sale) for **Nuclide Research** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**. Ready for direct static hosting on **GitHub Pages** (`.github/workflows/deploy-pages.yml`), **Cloudflare Pages** (`_headers`), or **Vercel** (`vercel.json`), eliminating Google Sites parent chrome and iframe wrappers.
 
 ## 12 Editorial Routes
 
 | Route | Title | Focus |
 | :--- | :--- | :--- |
-| `/` | Nicholas Michael Kloster | Research overview, metric summary, Ablation release bulletin, flagship repositories, and interface previews. |
+| `/` | Operational Metacognition | Edge-to-edge hero, Accessible Volume formulas, practical LLM fixes, breakthroughs, latest monographs, and interactive proof switcher. |
 | `/portfolio/` | Security and AI Systems Portfolio | Six assigned CVEs (up to CVSS 9.0 Critical), CISA ICS advisory `ICSA-25-140-11`, four Cisco hardening credits, U.S. Army SSG record, public legal record, SafeConvert converter, and hiring dossier builder. |
 | `/projects/` | Open Software Directory | Searchable directory of 144 open programs (34 public GitHub repositories and 110 Google Drive archives), Security OS CFG min-cut simulator, 12 loopback endpoints, and 26 interface screenshots. |
 | `/ai-infra/` | AI Infrastructure Exposure Atlas | Empirical posture atlas covering 33 categories, 111 surveyed platforms, 12 Nuclide Wires technical analyses, and 515 redacted field reports. |
@@ -17,7 +17,13 @@ Zero-CDN static research archive and computational engineering portfolio (`v52-e
 | `/evidence/` | Cyber-Physical Case Studies and Benchmarks | Four cyber-physical reverse-engineering case studies (646 tests), AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification. |
 | `/capabilities/` | Binary Format Matrix and Open Hardware | 39-ISA binary container matrix, 0-ULP six-runtime reference kernels, SafeConvert offline safety tool, and `maison-zoe-hardware` assistive CAD kits. |
 | `/about/` | Channels, Governance, and Contact | Five verified public channels, direct email addresses, editorial architecture notes, and non-clinical scope boundaries. |
-| `/certifications/` | Certifications and Training Archive | 126 verified credentials across DoD DC3 (62), CISA/INL ICS (17), FEMA EMI (22), TEEX (6), DCSA/CDSE, DAU, CompTIA Network+, and U.S. Army education, with personal IDs excluded. |
+| `/certifications/` | Certifications and Training Archive | 126 verified credentials across federal cyber academies, emergency management institutes, and the United States Army, with personal IDs excluded. |
+
+## Standalone Static Deployment
+
+- **GitHub Pages (Actions):** `.github/workflows/deploy-pages.yml` stages the static web root and deploys via `actions/deploy-pages@v4`.
+- **Cloudflare Pages:** Connect the repository with build output directory `.` (uses `_headers` for strict CSP, cache control, and `text/plain` discovery MIME types).
+- **Vercel:** Connect the repository directly (`vercel.json` enforces `cleanUrls`, `trailingSlash`, strict headers, and apex-to-`www` redirect).
 
 ## Public Channels
 

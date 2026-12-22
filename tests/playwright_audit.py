@@ -580,11 +580,16 @@ def main() -> int:
                             return (oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 2;
                         }).length;
                         const navContainer = document.querySelector('nav.site-nav') || document.querySelector('header nav');
-                        const navLinks = navContainer ? [...navContainer.querySelectorAll('a')].map(a => a.innerText.trim()) : [];
+                        const navLinks = navContainer ? [...navContainer.querySelectorAll('a')].map(a => (a.innerText || a.textContent || '').trim()) : [];
                         const allVisibleText = document.body.innerText || '';
                         const targetTopLinks = document.querySelectorAll('a[target="_top"]').length;
                         const brokenImages = [...document.querySelectorAll('img')].filter(img => !img.complete || img.naturalWidth === 0).length;
-                        const unwantedChrome = document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock').length;
+                        const unwantedChrome = document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock, footer, .site-footer, .legal-note, [jscontroller="j1RDQb"], [jsname="bN97Pc"]').length;
+                        const hasFooterOrBadgeText = /Report abuse|Page details|advisory_only=True|l5_agi_qualified=False/i.test(allVisibleText);
+                        const headerEl = document.querySelector('header.site-header');
+                        const headerRect = headerEl ? headerEl.getBoundingClientRect() : null;
+                        const heroEl = document.querySelector('.dm-hero-fullbleed');
+                        const heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
 
                         return {
                             theme: document.documentElement.getAttribute('data-theme'),
@@ -598,6 +603,10 @@ def main() -> int:
                             targetTopLinks,
                             hasEmDash: /\\u2014/.test(allVisibleText),
                             hasNuClide: /NuClide/.test(allVisibleText),
+                            hasFooterOrBadgeText,
+                            headerHeight: headerRect ? Math.round(headerRect.height) : 0,
+                            headerBg: headerEl ? getComputedStyle(headerEl).backgroundColor : '',
+                            heroTop: heroRect ? Math.round(heroRect.top) : null,
                             brokenImages,
                             unwantedChrome
                         };
@@ -616,7 +625,14 @@ def main() -> int:
                             and metrics["bodyBg"] == expected_bg
                         ),
                         "v52_build": metrics["buildAttr"] == "v52-editorial",
-                        "zero_popups_and_retro_chrome": metrics["unwantedChrome"] == 0,
+                        "zero_popups_footer_and_google_chrome": metrics["unwantedChrome"] == 0 and not metrics["hasFooterOrBadgeText"],
+                        "edge_to_edge_home_hero": (
+                            True if slug != "home" else (
+                                metrics["heroTop"] == 0
+                                and metrics["headerBg"] == "rgba(0, 0, 0, 0)"
+                                and metrics["headerHeight"] <= 68
+                            )
+                        ),
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
                         "exact_8_nav": metrics["navLinks"] == EXPECTED_NAV,

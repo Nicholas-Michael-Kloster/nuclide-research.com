@@ -1393,36 +1393,7 @@ def _nuclide_caustic_svg(cls: str = "brand-mark-svg caustic-mark", size: int = 2
 
 
 def _nuclide_brand_svg(cls: str = "brand-mark-svg caustic-mark") -> str:
-    return _nuclide_caustic_svg(cls, 28)
-
-
-def _footer_social_svg(platform: str) -> str:
-    paths = {
-        "GitHub": '<path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>',
-        "X (Twitter)": '<path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/>',
-        "Medium": '<path fill="currentColor" d="M3 7.5a4.5 4.5 0 1 0 9 0 4.5 4.5 0 0 0-9 0Zm10.5 0c0 2.34 1.01 4.24 2.25 4.24S18 9.84 18 7.5s-1.01-4.24-2.25-4.24-2.25 1.9-2.25 4.24Zm5.25 0c0 2.1.34 3.8.75 3.8s.75-1.7.75-3.8-.34-3.8-.75-3.8-.75 1.7-.75 3.8Z" transform="translate(0 4.5)"/>',
-        "Instagram": '<rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>',
-        "TikTok": '<path fill="currentColor" d="M14.5 3h2.4a4.6 4.6 0 0 0 3.6 3.5v2.4a7 7 0 0 1-3.6-1.1v6.4a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v2.5a3 3 0 1 0 2.1 2.8V3Z"/>',
-    }
-    return (
-        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" '
-        f'xmlns="http://www.w3.org/2000/svg">{paths.get(platform, "")}</svg>'
-    )
-
-
-def _footer_sys_svg(kind: str) -> str:
-    glyphs = {
-        "ablation": '<path d="M5 17 12 4l7 13H5Zm3.4-2.5h7.2L12 8.2l-3.6 6.3Z" fill="currentColor"/>',
-        "zoe": '<polygon points="12,3 19,7.5 19,16.5 12,21 5,16.5 5,7.5" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>',
-        "equations": '<path d="M5 6h14M5 12h10M5 18h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-        "ai-infra": '<circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="12" rx="3.4" ry="7.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4.5 12h15" stroke="currentColor" stroke-width="1.5"/>',
-        "projects": '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/>',
-    }
-    return (
-        '<span class="footer-icon-tile" aria-hidden="true">'
-        '<svg viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg">'
-        f'{glyphs.get(kind, glyphs["equations"])}</svg></span>'
-    )
+    return _nuclide_caustic_svg(cls, 24)
 
 
 def _dm_orbital_backdrop_svg() -> str:
@@ -4003,73 +3974,25 @@ def header(ctx: Ctx, active_nav: str, is_dark: bool = True) -> str:
     for nav_slug, label in NAV_ITEMS:
         cur = ' aria-current="page"' if nav_slug == active_nav else ""
         links.append(f'      <a href="{ctx.page(nav_slug)}"{cur}>{esc(label)}</a>')
+    toggle_svg = (
+        '<svg class="nav-toggle-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" '
+        'aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+        '<line class="nav-line nav-line-top" x1="4" y1="8.5" x2="20" y2="8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+        '<line class="nav-line nav-line-bot" x1="4" y1="15.5" x2="20" y2="15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+        '</svg>'
+    )
     return (
         '<header class="site-header">\n  <div class="header-inner">\n'
-        '    <div class="header-left">\n'
-        f'      <a class="brand-mark" href="{ctx.page("home")}">{_nuclide_caustic_svg("brand-mark-svg caustic-mark", 28)}<span>Nuclide Research</span></a>\n'
+        f'    <a class="brand-mark" href="{ctx.page("home")}">{_nuclide_caustic_svg("brand-mark-svg caustic-mark", 24)}<span class="brand-wordmark">Nuclide Research</span></a>\n'
+        f'    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav-panel" aria-label="Toggle navigation">{toggle_svg}</button>\n'
+        '    <div class="header-panel" id="site-nav-panel">\n'
         '      <nav class="site-nav" aria-label="Primary">\n' + "\n".join(links) + '\n      </nav>\n'
-        '    </div>\n'
-        '    <div class="header-ctas">\n'
-        f'      <a class="pill-btn" href="{ctx.page("research")}">Explore Papers</a>\n'
-        f'      <a class="pill-btn pill-btn-caustic" href="{ctx.page("equations")}">{_nuclide_caustic_svg("pill-caustic-ico caustic-mark", 16)}<span>Math Labs</span></a>\n'
+        '      <div class="header-ctas">\n'
+        f'        <a class="pill-btn" href="{ctx.page("research")}">Explore Papers</a>\n'
+        f'        <a class="pill-btn pill-btn-caustic" href="{ctx.page("equations")}">{_nuclide_caustic_svg("pill-caustic-ico caustic-mark", 16)}<span>Math Labs</span></a>\n'
+        '      </div>\n'
         '    </div>\n  </div>\n'
         '</header>'
-    )
-
-
-def footer(ctx: Ctx) -> str:
-    follow_links = "".join(
-        f'<a class="footer-social-ico" href="{esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="{esc(plat)}">{_footer_social_svg(plat)}</a>'
-        for plat, _handle, url, _desc in SOCIAL_PROFILES
-    )
-    col_sys = (
-        f'<a href="{ctx.page("ablation")}">{_footer_sys_svg("ablation")}<span>ABL&#8704;TION + GEM</span></a>'
-        f'<a href="{ctx.page("zoe")}">{_footer_sys_svg("zoe")}<span>Zoe &amp; 9 Sisters</span></a>'
-        f'<a href="{ctx.page("equations")}">{_footer_sys_svg("equations")}<span>Unified Equations</span></a>'
-        f'<a href="{ctx.page("ai-infra")}">{_footer_sys_svg("ai-infra")}<span>AI Infra Atlas</span></a>'
-        f'<a href="{ctx.page("projects")}">{_footer_sys_svg("projects")}<span>Open Software (144)</span></a>'
-    )
-    col_res = (
-        f'<a href="{ctx.page("home")}">Research</a>'
-        f'<a href="{ctx.page("research")}">Open Monographs (40)</a>'
-        '<a href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar Archive</a>'
-        '<a href="https://www.nuclide-research.com/papers" target="_blank" rel="noopener noreferrer">HTML Papers Directory</a>'
-        f'<a href="{ctx.page("evidence")}">Evidence &amp; Benchmarks</a>'
-        f'<a href="{ctx.page("capabilities")}">Capabilities &amp; CAD</a>'
-    )
-    col_more = (
-        f'<a href="{ctx.page("about")}">About</a>'
-        f'<a href="{ctx.page("certifications")}">Certifications</a>'
-        '<a href="https://github.com/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub</a>'
-        '<a href="https://www.nuclide-research.com/llms.txt" target="_blank" rel="noopener noreferrer">Root llms.txt</a>'
-        '<a href="https://papers.nuclide-research.com/llms.txt" target="_blank" rel="noopener noreferrer">Papers llms.txt</a>'
-        f'<a href="{ctx.page("portfolio")}">Portfolio</a>'
-    )
-    return (
-        '<footer class="site-footer">\n'
-        '  <div class="dm-container">\n'
-        '    <div class="footer-follow">\n'
-        '      <span class="footer-follow-lbl">Follow us</span>\n'
-        f'      <div class="footer-follow-icons">{follow_links}</div>\n'
-        '    </div>\n'
-        '    <div class="footer-grid">\n'
-        '      <div>\n'
-        f'        <div class="footer-mission-head">{_nuclide_caustic_svg("footer-caustic-mark caustic-mark", 34)}<span class="footer-brand-name">Nuclide Research</span></div>\n'
-        '        <p class="footer-mission">Build reliable AI through open mathematics</p>\n'
-        '        <div class="footer-mail-row">\n'
-        f'          <a class="footer-mail" href="mailto:{CONTACT_NICHOLAS}">{CONTACT_NICHOLAS}</a>\n'
-        f'          <a class="footer-mail" href="mailto:{CONTACT}">{CONTACT}</a>\n'
-        '        </div>\n'
-        '      </div>\n'
-        f'      <div><p class="footer-col-title">Systems</p><nav class="footer-col-links" aria-label="Footer systems">{col_sys}</nav></div>\n'
-        f'      <div><p class="footer-col-title">Research</p><nav class="footer-col-links" aria-label="Footer research">{col_res}</nav></div>\n'
-        f'      <div><p class="footer-col-title">Learn more</p><nav class="footer-col-links" aria-label="Footer learn more">{col_more}</nav></div>\n'
-        '    </div>\n'
-        '    <div class="footer-bottom">\n'
-        '      <span class="footer-wordmark">Nuclide Research</span>\n'
-        '      <p class="legal-note">&copy; 2026 Nuclide Research</p>\n'
-        '    </div>\n'
-        '  </div>\n</footer>'
     )
 
 
@@ -4139,9 +4062,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         + BODIES[slug](ctx)
         + "\n"
         + render_wayfinder_band(ctx, slug)
-        + "\n  </main>\n"
-        + footer(ctx)
-        + "\n</body>\n</html>\n"
+        + "\n  </main>\n</body>\n</html>\n"
     )
 
 
