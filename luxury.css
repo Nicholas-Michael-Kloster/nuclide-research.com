@@ -836,7 +836,7 @@ p {
 }
 
 body.gsites-embed .dm-hero-fullbleed {
-  min-height: clamp(640px, 94vh, 860px);
+  min-height: 100vh;
 }
 
 .dm-hero-caustic-ring {

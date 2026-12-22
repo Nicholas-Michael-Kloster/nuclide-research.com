@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-22T04:09:22Z",
+  "generated_at": "2026-12-22T04:14:52Z",
   "hash_algorithm": "SHA-384",
   "file_count": 122,
-  "merkle_root_sha384": "2536db5c9e21fb2c74cb87f11e78c200c5edaa1e39edbe5c97e89ae8ad78df8a7ad34a017fb467e97bb3fdce8e2ac433",
+  "merkle_root_sha384": "049638ed20cb6a9d88f6e99c5553d20d840b8e83c516fce543241a02965d8660738434feb629df5ef6225263510400ec",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -312,17 +312,17 @@
     },
     {
       "path": "assets/dm-bt-bandpass.webp",
-      "size_bytes": 8272,
-      "sha256": "8737d9c816e176b56c620d20c66952bbc1c77b2f1b90dba3bd3a0ae74e1f2466",
-      "sha384": "222c93cfeab0799bf5770a730c318632664a08645dd16f1e37eb9f925d526cf69aac25e0a6d561f5170ffdf16841bb5a",
-      "sri": "sha384-IiyTz+qweZv1dwpzDDGGMmZKCGRd0W8eN+ufkl1SbPaarCXgptVh9RcP/fFoQbta"
+      "size_bytes": 5510,
+      "sha256": "39ef1e2029ac37aada77c72293529fb7aa546e0a9f5450488e92852461dc63c6",
+      "sha384": "eb54a8e6910523935d43c6bcf1b65d1f667e6ae399ed1f799c8eb68f09389268a36ed862d1c73cab2edbffd9869737f0",
+      "sri": "sha384-61So5pEFI5NdQ8a88bZdH2Z+auOZ7R95nI62jwk4kmijbthi0cc8qy7b/9mGlzfw"
     },
     {
       "path": "assets/dm-bt-gate.webp",
-      "size_bytes": 16918,
-      "sha256": "6e170dea823809e51debb01c8acd008e044193fb6e1b82381eff7fb8771afb4e",
-      "sha384": "062a2968c7495e4f2f28c8b1d21475052149e62f8b95d59b5bc80cd7134bb99fc1e25a09b6ea10bbeba4b8fb4902ae37",
-      "sri": "sha384-BiopaMdJXk8vKMix0hR1BSFJ5i+LldWbW8gM1xNLuZ/B4loJtuoQu+ukuPtJAq43"
+      "size_bytes": 10646,
+      "sha256": "2028256d881933c3ec5bb40df48014455f4da473e20292b87fe94c91d7f38c8f",
+      "sha384": "47ffa4729d5f7898d3b96365071fe17eefc6eded0f59a05763dab42c666ee7c44f800939d6486900c393da81a005f5bb",
+      "sri": "sha384-R/+kcp1feJjTuWNlBx/hfu/G7e0PWaBXY9q0LGZu58RPgAk51khpAMOT2oGgBfW7"
     },
     {
       "path": "assets/dm-bt-metacog.webp",
@@ -340,10 +340,10 @@
     },
     {
       "path": "assets/dm-news-collapse-glow.webp",
-      "size_bytes": 28814,
-      "sha256": "0f09b88470da9671af996c4e8edbb66802f0480c46e364074bf091ffe6fd6285",
-      "sha384": "c1bad0fc2aa350d9b9240f6c4eb1d73dcfd33eb63a747991f1c548b55a4b9aac90d2d47f1ecfcd4cb43605cb278f02c4",
-      "sri": "sha384-wbrQ/CqjUNm5JA9sTrHXPc/TPrY6dHmR8cVItVpLmqyQ0tR/Hs/NTLQ2BcsnjwLE"
+      "size_bytes": 16190,
+      "sha256": "f9f0fc1d32776875b5b4eb41aa81e0fdefce70ebd4f8e0042decd2526f50425c",
+      "sha384": "b0be1ca74837de96d331b7942a9a0e800ee95469cb445330880302c547d3514467fe39c81cc69c2c15225dec5edb9a3e",
+      "sri": "sha384-sL4cp0g33pbTMbeUKpoOgA7pVGnLRFMwiAMCxUfTUURn/jnIHMacLBUiXexe25o+"
     },
     {
       "path": "assets/dm-news-collapse.webp",
@@ -718,10 +718,10 @@
     },
     {
       "path": "luxury.css",
-      "size_bytes": 97939,
-      "sha256": "1c5a63b6910d2d43ef8c099325e563ec39da2405d50a1f96b1ed5d7f62851539",
-      "sha384": "38226a4210f24ff02427619ffd62684caef639813f2b744ef57252883f1eabffdbee389ee2fcfb315e66dd587e874504",
-      "sri": "sha384-OCJqQhDyT/AkJ2Gf/WJoTK72OYE/K3RO9XJSiD8eq//b7jie4vz7MV5m3Vh+h0UE"
+      "size_bytes": 97919,
+      "sha256": "73498cf9ae7487decd879b51ae4cc22918b2750eff23ae0d70cd3572736e1b28",
+      "sha384": "3aafc10f67a0760fa0a1465bf8c698ad816ab807503685421b0d783062980eeca1eedca7becaab824d3f5b556ae79306",
+      "sri": "sha384-Oq/BD2egdg+goUZb+MaYrYFquAdQNoVCGw14MGKYDuyh7tynvsqrgk0/W1Vq55MG"
     },
     {
       "path": "maskable-icon-512x512.png",
