@@ -946,10 +946,43 @@ p {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background-color: #0B0B0D;
+  background-color: var(--caustic-bg-b);
   background-image:
-    radial-gradient(ellipse 96% 74% at 50% 58%, #6A0B42 0%, #32051F 46%, #0B0B0D 84%);
+    radial-gradient(ellipse 92% 92% at 50% 49%, var(--caustic-bg-a) 0%, rgba(46, 5, 26, 0.78) 54%, var(--caustic-bg-b) 88%, #0B0B0D 100%);
   color: #FFFFFF;
+  transition: background-color 650ms ease;
+}
+
+.dm-hero-caustic-ring {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dm-hero-caustic-ring::after {
+  content: "";
+  position: absolute;
+  width: clamp(280px, 56vw, 620px);
+  height: clamp(220px, 38vh, 380px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(16, 2, 10, 0.70) 0%, rgba(16, 2, 10, 0.30) 48%, transparent 74%);
+  pointer-events: none;
+}
+
+.dm-hero-caustic-ring .dm-caustic-luminous {
+  width: clamp(370px, min(96vw, 70vh), 640px);
+  max-height: 74vh;
+  height: auto;
+  filter:
+    drop-shadow(0 0 12px rgba(255, 255, 255, 0.50))
+    drop-shadow(0 0 36px var(--caustic-glow))
+    drop-shadow(0 0 88px var(--caustic-glow));
+  animation: causticBreath 12s ease-in-out infinite;
+  opacity: 0.94;
 }
 
 .dm-hero-media {

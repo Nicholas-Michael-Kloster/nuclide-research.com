@@ -70,13 +70,14 @@ def start_server(directory: Path):
 def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[str, dict[str, object]]:
     checks: dict[str, dict[str, object]] = {}
 
-    # 0. / (Exact deepmind.google Video Hero, Floating Switcher, 4-Row Drawer, Swipeable Systems, 1:1 Research, Clean Footer)
+    # 0. / (Exact deepmind.google Original 16-Ellipse Caustic Hero, Floating Switcher, 4-Row Drawer, Swipeable Systems, 1:1 Research, Clean Footer)
     page.goto(f"{base_url}/", wait_until="networkidle")
     page.wait_for_timeout(400)
     home_state = page.evaluate("""() => {
         const cs = getComputedStyle(document.body);
         const h1 = document.querySelector('main h1');
-        const vid = document.querySelector('video.dm-hero-video');
+        const heroEllipses = document.querySelectorAll('.dm-hero-caustic-ring ellipse').length;
+        const cardEllipses = document.querySelectorAll('.dm-poster-caustic ellipse').length;
         const heroParas = [...document.querySelectorAll('.dm-hero-fullbleed p')].length;
         const sysTaglines = [...document.querySelectorAll('.dm-sys-tagline')].map(p => (p.innerText || '').trim().split(/\\s+/).length);
         const resTitles = [...document.querySelectorAll('.dm-res-title')].map(h => (h.innerText || '').trim().split(/\\s+/).length);
@@ -91,10 +92,8 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             brandText: (document.querySelector('header .brand-mark')?.innerText || '').trim(),
             h1Text: (h1?.innerText || '').trim(),
             heroParas,
-            videoFound: Boolean(vid),
-            videoAutoplay: vid ? Boolean(vid.autoplay && vid.loop && vid.muted && vid.playsInline && !vid.controls) : false,
-            videoReady: vid ? vid.readyState : 0,
-            videoPaused: vid ? vid.paused : true,
+            heroEllipses,
+            cardEllipses,
             systemsCount: document.querySelectorAll('.dm-systems-track .dm-sys-card').length,
             sysMaxWords: sysTaglines.length ? Math.max(...sysTaglines) : 99,
             researchCount: document.querySelectorAll('.dm-research-feed .dm-res-card').length,
@@ -124,7 +123,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     # Unified Obsidian Dark enforcement (zero light-mode toggles anywhere)
     theme_toggle_count = page.locator("[data-dm-theme-toggle]").count()
 
-    checks["deepmind_home_video_switcher_drawer_and_cards"] = {
+    checks["deepmind_home_caustic_switcher_drawer_and_cards"] = {
         "passed": (
             home_state["theme"] == "editorial"
             and home_state["htmlSurface"] == "gemma-dark"
@@ -136,10 +135,8 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and home_state["brandText"] == "Nuclide Research"
             and home_state["h1Text"] == "Operational Metacognition"
             and home_state["heroParas"] == 0
-            and home_state["videoFound"]
-            and home_state["videoAutoplay"]
-            and home_state["videoReady"] >= 2
-            and not home_state["videoPaused"]
+            and home_state["heroEllipses"] == 16
+            and home_state["cardEllipses"] == 16
             and home_state["systemsCount"] == 4
             and home_state["sysMaxWords"] <= 7
             and home_state["researchCount"] == 3

@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-22T06:35:03Z",
+  "generated_at": "2026-12-22T06:42:42Z",
   "hash_algorithm": "SHA-384",
   "file_count": 128,
-  "merkle_root_sha384": "afcb532612ac7c8e312a4d16aed44b47c0cdc867aebc7c5c84fd205729cdb094c29e59b831873a1ea1c23deceb4afe4f",
+  "merkle_root_sha384": "b701cc2c9a0bb86bfc3b39c0f8c1a809cd55979225fe5a33d5922b0819e49d67d755f9561475ca9efee85d1f73f1c3ee",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -725,10 +725,10 @@
     },
     {
       "path": "index.html",
-      "size_bytes": 37073,
-      "sha256": "15c6d15e566b9099310cf2aad0063a607ae1c7c735627726afdaba967d9e7fd8",
-      "sha384": "da0997b09d1a707d665d55faed30e1eb5115d84c28cc34161ce64a5630c356633e0631fc2a1cb48ff958fa31a5c30896",
-      "sri": "sha384-2gmXsJ0acH1mXVX67TDh61EV2EwozDQWHOZKVjDDVmM+BjH8Khy0j/lY+jGlwwiW"
+      "size_bytes": 39234,
+      "sha256": "1827c8b709e40dc9533eb1b0180f7ebd7b034111f9e0396c38fed926c0db262c",
+      "sha384": "512f1f3ce52ae4e7c88575a4714befadbb7874869915d8271ed8bef8472b797d0c21726ddd70909c0c3c50d78e68fdd9",
+      "sri": "sha384-US8fPOUq5OfIhXWkcUvvrbt4dIaZFdgnHti++EcreX0MIXJt3XCQnAw8UNeOaP3Z"
     },
     {
       "path": "llms-full.txt",
@@ -746,10 +746,10 @@
     },
     {
       "path": "luxury.css",
-      "size_bytes": 110379,
-      "sha256": "609d4b08d92c74b3bb23e07866dbf72db3c13a25e3d6f4e45215ded69c21661c",
-      "sha384": "2f3e976056cca6bca28a1933247f9f6932a1e6217568a8a733434e52365852ac764599e4edc20feacf66d0d00b7a4b00",
-      "sri": "sha384-Lz6XYFbMpryiihkzJH+faTKh5iF1aKinM0NOUjZYUqx2RZnk7cIP6s9m0NALeksA"
+      "size_bytes": 111318,
+      "sha256": "0f7c7b53525c2b6bec2bdf23888d3e596ddf0fd61b60e9fd72ce098b194eb4c3",
+      "sha384": "970e02fbc68cd0709ccdb63c08a257ab74db675e838b1a43eb195ff4c431fe2b5bbfa9740df12d4d4cf23e276e5df0d3",
+      "sri": "sha384-lw4C+8aM0HCczbY8CKJXq3TbZ16DixpD6xlf9MQx/itbv6l0DfEtTUzyPiduXfDT"
     },
     {
       "path": "maskable-icon-512x512.png",
@@ -865,10 +865,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 286923,
-      "sha256": "b52922efad2243671969ea51bb2bee47dc842325d6d6f774f00fa26bc09f3a40",
-      "sha384": "e71087b2f9c86b2cc5dac7bda0ebda730600144d2c4eb2840382f727294794e862c39f3422f21785436b8cad3d88dd48",
-      "sri": "sha384-5xCHsvnIayzF2se9oOvacwYAFE0sTrKEA4L3JylHlOhiw580IvIXhUNrjK09iN1I"
+      "size_bytes": 287752,
+      "sha256": "1f5ee05b086de1c84c1d5b11c6be239c5bddcc0a3c0c22ee2fd826662259f066",
+      "sha384": "e7e1b8d3342a119a5b81ea3f195aecc987b4a7ce89c15be40beeb2015ed6a584e7904b041a016a724e167982cf7a4f10",
+      "sri": "sha384-5+G40zQqEZpbgeo/GVrsyYe0p86JwVvkC+6yAV7WpYTnkEsEGgFqck4WeYLPek8Q"
     },
     {
       "path": "tools/drive_software_manifest.json",

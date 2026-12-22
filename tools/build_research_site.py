@@ -1928,24 +1928,32 @@ def _ultra_media_slot_html(
 
 
 def body_home(ctx: Ctx) -> str:
-    # 1. Exact deepmind.google Gemini Helium 1:1 Hero: Full-Bleed Ambient Video Ring, 2-Word Title, Zero Subtitle
-    hero_media = _ultra_media_slot_html(
-        ctx,
-        "hero-ring",
-        "Operational Metacognition luminous magenta ring",
-        1200,
-        1200,
-        "dm-hero-video",
-        "dm-hero-video",
-        eager=True,
-    )
+    # 1. Exact deepmind.google Hero with Nuclide's original living 16-ellipse woven caustic logo
+    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 860)
+    card_caustic = _nuclide_caustic_svg("dm-poster-caustic-svg dm-caustic-luminous", 460)
+    raw_flow_hero = (REPO_ROOT / "assets" / "raw" / "hero-ring.mp4").is_file()
+    if raw_flow_hero:
+        hero_backdrop = (
+            '<div class="dm-hero-media" aria-hidden="true">'
+            + _ultra_media_slot_html(
+                ctx,
+                "hero-ring",
+                "Operational Metacognition luminous woven caustic emblem",
+                1200,
+                1200,
+                "dm-hero-video",
+                "dm-hero-video",
+                eager=True,
+            )
+            + '<div class="dm-hero-vignette"></div></div>'
+        )
+    else:
+        hero_backdrop = f'<div class="dm-hero-caustic-ring" aria-hidden="true">{hero_caustic}</div>'
+
     lead_paper_url = f"{PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/"
     hero_stage = (
         '<section class="dm-hero-fullbleed" aria-label="Operational Metacognition">'
-        '<div class="dm-hero-media" aria-hidden="true">'
-        f"{hero_media}"
-        '<div class="dm-hero-vignette"></div>'
-        "</div>"
+        f"{hero_backdrop}"
         '<div class="dm-hero-inner">'
         '<h1 class="dm-hero-title">Operational Metacognition</h1>'
         '<div class="dm-hero-actions">'
@@ -1968,17 +1976,19 @@ def body_home(ctx: Ctx) -> str:
             "https://github.com/Nicholas-Michael-Kloster/ablation",
             "GitHub",
             True,
+            False,
         ),
         (
             "sys-zoe",
             "Zoe",
             "Local-first creative intelligence",
-            "Diffused luminous magenta and lavender organic halo",
+            "Living 16-ellipse woven caustic emblem",
             ctx.page("zoe"),
             "Learn more",
             ctx.page("equations"),
             "Explore",
             False,
+            True,
         ),
         (
             "sys-gemos",
@@ -1989,6 +1999,7 @@ def body_home(ctx: Ctx) -> str:
             "Learn more",
             ctx.page("capabilities"),
             "Explore",
+            False,
             False,
         ),
         (
@@ -2001,16 +2012,22 @@ def body_home(ctx: Ctx) -> str:
             "https://github.com/Nicholas-Michael-Kloster/kevlar",
             "GitHub",
             True,
+            False,
         ),
     ]
     sys_cards_html: list[str] = []
-    for slot, title, tagline, alt, pri_href, pri_lbl, sec_href, sec_lbl, sec_ext in systems_specs:
-        media_el = _ultra_media_slot_html(ctx, slot, alt, 1200, 1500, "dm-sys-media", "dm-sys-media")
+    for slot, title, tagline, alt, pri_href, pri_lbl, sec_href, sec_lbl, sec_ext, use_caustic in systems_specs:
         ext_attrs = ' target="_blank" rel="noopener noreferrer"' if sec_ext else ""
+        if use_caustic:
+            media_block = f'<div class="dm-poster-caustic-art" aria-hidden="true">{card_caustic}</div>'
+            card_cls = "dm-sys-card dm-poster-caustic"
+        else:
+            media_el = _ultra_media_slot_html(ctx, slot, alt, 1200, 1500, "dm-sys-media", "dm-sys-media")
+            media_block = f'{media_el}<div class="dm-sys-scrim" aria-hidden="true"></div>'
+            card_cls = "dm-sys-card"
         sys_cards_html.append(
-            f'<article class="dm-sys-card" data-media-slot="{esc(slot)}">'
-            f"{media_el}"
-            '<div class="dm-sys-scrim" aria-hidden="true"></div>'
+            f'<article class="{card_cls}" data-media-slot="{esc(slot)}">'
+            f"{media_block}"
             '<div class="dm-sys-top">'
             f'<h3 class="dm-sys-title">{esc(title)}</h3>'
             f'<p class="dm-sys-tagline">{esc(tagline)}</p>'
