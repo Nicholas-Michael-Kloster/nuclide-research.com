@@ -858,7 +858,7 @@ def render_drive_jump_bar(jumps: list[tuple[str, str]]) -> str:
 
 
 def render_wayfinder_band(ctx: Ctx, current_slug: str) -> str:
-    if current_slug == "home":
+    if current_slug in ("home", "research", "ai-infra"):
         return ""
     idx = next((i for i, d in enumerate(GEM_DRIVES) if d[0] == current_slug), 0)
     prev_d = GEM_DRIVES[(idx - 1) % len(GEM_DRIVES)]
@@ -2384,40 +2384,78 @@ def body_projects(ctx: Ctx) -> str:
 
 
 def body_ai_infra(ctx: Ctx) -> str:
-    hero = page_visual_hero(
-        ctx,
-        "AI Infrastructure Exposure Atlas",
-        "Empirical exposure across 33 categories, 111 platforms, and 515 field reports.",
-        "",
-        '<a class="dm-pill-white" href="#sec-ai-wires">12 Nuclide Wires</a>'
-        '<a class="dm-pill-ghost" href="#sec-ai-posts">515 Field Reports</a>',
+    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg", 480)
+    hero = (
+        '<section class="dm-ed-hero" aria-label="AI Infrastructure">'
+        f'<div class="dm-ed-hero-caustic" aria-hidden="true">{hero_caustic}</div>'
+        '<div class="dm-ed-hero-inner">'
+        '<span class="dm-ed-eyebrow">AI Infrastructure</span>'
+        '<h1 class="dm-ed-title">Empirical security across modern AI infrastructure</h1>'
+        '<div class="dm-ed-jump-links">'
+        '<a class="dm-outline-pill" href="#sec-ai-wires">12 Essays</a>'
+        '<a class="dm-outline-pill" href="#sec-ai-posts">515 Field Reports</a>'
+        '<a class="dm-outline-pill" href="#sec-ai-platforms">111 Platforms</a>'
+        '<a class="dm-outline-pill" href="#sec-ai-categories">33 Categories</a>'
+        '</div>'
+        '</div>'
+        '</section>'
     )
 
+    # Exact DeepMind Institute 2-Column Editorial Essay Reader: Sticky Left Contents Rail + 680px Reading Pane + Mobile Sticky Bottom Contents
     wires_section = (
-        '<div class="filter-bar wire-selector-bar"><div id="ai-wires-tabs" class="wire-selector-grid" role="tablist" aria-label="Select Nuclide Wire"></div></div>'
-        '<article id="ai-wire-reader" class="atlas-card card-featured" aria-live="polite">Loading Nuclide Wires...</article>'
+        '<section class="dm-band dm-ed-band" id="sec-ai-wires" aria-labelledby="ai-wires-h">'
+        '<div class="dm-container">'
+        '<div class="dm-inst-shell">'
+        '<aside class="dm-inst-sidebar" aria-label="Nuclide Wires contents">'
+        '<p class="dm-inst-toc-label">Contents</p>'
+        '<div id="ai-wires-tabs" class="dm-inst-toc-list" role="tablist" aria-label="Select Nuclide Wire essay"></div>'
+        '</aside>'
+        '<div class="dm-inst-main">'
+        '<h2 id="ai-wires-h" class="sr-only">Nuclide Wires Long-Form Analyses</h2>'
+        '<article id="ai-wire-reader" class="dm-essay-article" aria-live="polite">Loading Nuclide Wires...</article>'
+        '</div>'
+        '</div>'
+        '</div>'
+        '<button type="button" class="dm-mobile-toc-bar" id="ai-mobile-toc-trigger" aria-expanded="false" aria-controls="ai-mobile-toc-sheet">'
+        '<span id="ai-mobile-toc-current">01. Nuclide Wires</span>'
+        '<span aria-hidden="true">&#8963;</span>'
+        '</button>'
+        '<div class="dm-mobile-toc-sheet" id="ai-mobile-toc-sheet" hidden>'
+        '<div class="dm-mobile-toc-panel" role="dialog" aria-label="Nuclide Wires contents">'
+        '<div class="dm-mobile-toc-head">'
+        '<strong>Contents (12 Essays)</strong>'
+        '<button type="button" class="dm-mobile-toc-close" id="ai-mobile-toc-close">Close</button>'
+        '</div>'
+        '<div id="ai-mobile-toc-list" class="dm-mobile-toc-list"></div>'
+        '</div>'
+        '</div>'
+        '</section>'
     )
 
     posts_section = (
+        '<section class="dm-band dm-ed-band dm-ed-band-rule" id="sec-ai-posts" aria-labelledby="ai-posts-h">'
+        '<div class="dm-container">'
         '<div id="ai-posts-archive">'
+        '<div class="dm-pub-head">'
+        '<h2 id="ai-posts-h" class="dm-sec-title">Field reports</h2>'
+        '<div class="dm-pub-search-row">'
+        '<label class="sr-only" for="ai-posts-search">Search 515 AI infrastructure field reports</label>'
+        '<input id="ai-posts-search" class="dm-clean-search" type="search" placeholder="Search 515 reports (Ollama, vLLM, MCP, Ray)...">'
+        '<span id="ai-posts-count" class="dm-quiet-count" aria-live="polite">515 of 515 reports</span>'
+        '</div>'
+        '</div>'
         '<div id="ai-active-cat-banner" class="gem-cat-banner is-hidden" hidden>'
         '<span id="ai-active-cat-label">Filtered by category</span>'
         '<button type="button" id="ai-clear-cat-btn" class="btn-inline-sm">Clear Filter</button>'
         '</div>'
-        '<div class="filter-bar">'
-        '<div class="filter-top">'
-        '<label class="sr-only" for="ai-posts-search">Search 515 AI infrastructure field reports</label>'
-        '<input id="ai-posts-search" class="text-input" type="search" placeholder="Search 515 reports (Ollama, vLLM, MCP, Ray, RAG)...">'
-        '<span id="ai-posts-count" class="filter-count" aria-live="polite">Loading 515 field reports...</span>'
-        '</div>'
-        '<div class="filter-pills" role="group" aria-label="Filter field reports by type">'
+        '<div class="dm-pill-strip" role="group" aria-label="Filter field reports by type">'
         '<button type="button" class="filter-pill is-active" data-post-kind="all" aria-pressed="true">All (515)</button>'
         '<button type="button" class="filter-pill" data-post-kind="case-study" aria-pressed="false">Case Studies (208)</button>'
         '<button type="button" class="filter-pill" data-post-kind="survey" aria-pressed="false">Surveys (135)</button>'
         '<button type="button" class="filter-pill" data-post-kind="insight" aria-pressed="false">Insights (100)</button>'
         '<button type="button" class="filter-pill" data-post-kind="analysis" aria-pressed="false">Analyses (69)</button>'
         '<button type="button" class="filter-pill" data-post-kind="article" aria-pressed="false">Articles (3)</button>'
-        '</div></div>'
+        '</div>'
         '<div id="ai-posts-grid" class="monograph-grid"></div>'
         '<div class="pager-bar">'
         '<button type="button" id="ai-posts-prev" class="btn btn-secondary">&larr; Previous</button>'
@@ -2425,41 +2463,47 @@ def body_ai_infra(ctx: Ctx) -> str:
         '<button type="button" id="ai-posts-next" class="btn btn-primary">Next &rarr;</button>'
         '</div>'
         '</div>'
+        '</div>'
+        '</section>'
     )
 
     platforms_section = (
-        '<div class="filter-bar">'
-        '<div class="filter-top">'
+        '<section class="dm-band dm-ed-band dm-ed-band-rule" id="sec-ai-platforms" aria-labelledby="ai-plat-h">'
+        '<div class="dm-container">'
+        '<div class="dm-pub-head">'
+        '<h2 id="ai-plat-h" class="dm-sec-title">Surveyed platforms</h2>'
+        '<div class="dm-pub-search-row">'
         '<label class="sr-only" for="ai-plat-search">Filter 111 surveyed AI/LLM platforms</label>'
-        '<input id="ai-plat-search" class="text-input" type="search" placeholder="Filter 111 platforms...">'
-        '<span id="ai-plat-count" class="filter-count" aria-live="polite">111 surveyed platforms</span>'
-        '</div></div>'
+        '<input id="ai-plat-search" class="dm-clean-search" type="search" placeholder="Filter 111 platforms...">'
+        '<span id="ai-plat-count" class="dm-quiet-count" aria-live="polite">111 surveyed platforms</span>'
+        '</div>'
+        '</div>'
         '<div class="table-wrap"><table class="cmp-table">'
         '<thead><tr><th scope="col">Cat</th><th scope="col">Platform</th><th scope="col">Tier</th><th scope="col">Hosts</th><th scope="col">Unauth</th><th scope="col">Signal</th></tr></thead>'
         '<tbody id="ai-atlas-plat-body"></tbody></table></div>'
+        '</div>'
+        '</section>'
     )
 
-    cats_section = '<div id="ai-atlas-cat-grid" class="grid-3"></div>'
+    cats_section = (
+        '<section class="dm-band dm-ed-band dm-ed-band-rule" id="sec-ai-categories" aria-labelledby="ai-cat-h">'
+        '<div class="dm-container">'
+        '<div class="dm-pub-head">'
+        '<h2 id="ai-cat-h" class="dm-sec-title">Infrastructure categories</h2>'
+        '<span class="dm-quiet-count">33 empirical domains</span>'
+        '</div>'
+        '<div id="ai-atlas-cat-grid" class="grid-3"></div>'
+        '</div>'
+        '</section>'
+    )
 
-    inner_html = "\n".join([
+    return "\n".join([
         hero,
-        band("12 Nuclide Wires", "", wires_section, "ai-wires"),
-        band("515 Field Reports", "", posts_section, "ai-posts"),
-        band("111 Surveyed Platforms", "", platforms_section, "ai-platforms"),
-        band("33 Infrastructure Categories", "", cats_section, "ai-categories"),
+        wires_section,
+        posts_section,
+        platforms_section,
+        cats_section,
     ])
-    return _wrap_docs_shell(
-        ctx,
-        "ai-infra",
-        "AI Infrastructure Atlas",
-        [
-            ("sec-ai-wires", "12 Wires"),
-            ("sec-ai-posts", "515 Reports"),
-            ("sec-ai-platforms", "111 Platforms"),
-            ("sec-ai-categories", "33 Categories"),
-        ],
-        inner_html,
-    )
 
 
 def body_ablation(ctx: Ctx) -> str:
@@ -2851,169 +2895,156 @@ def body_equations(ctx: Ctx) -> str:
 
 
 def body_research(ctx: Ctx) -> str:
-    hero = page_visual_hero(
+    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg", 480)
+    hero = (
+        '<section class="dm-ed-hero" aria-label="Research">'
+        f'<div class="dm-ed-hero-caustic" aria-hidden="true">{hero_caustic}</div>'
+        '<div class="dm-ed-hero-inner">'
+        '<span class="dm-ed-eyebrow">Research</span>'
+        '<h1 class="dm-ed-title">Verifiable mathematics for reliable autonomous systems</h1>'
+        '</div>'
+        '</section>'
+    )
+
+    # Exact DeepMind Institute 50/50 Lead Feature Split Card + 3-Column Breakthroughs Strip
+    lead_url = f"{PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/"
+    lead_media = _ultra_media_slot_html(
         ctx,
-        "Open Research Monographs",
-        "Forty technical reports on Operational Metacognition, Accessible Volume, and binary verification with Highwire citation tags and searchable PDFs.",
-        "",
-        '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Read Semantic Collapse</a>'
-        '<a class="dm-pill-ghost" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar Archive</a>',
+        "res-collapse",
+        "Resolving multi-LLM semantic collapse in skill agents",
+        1200,
+        1200,
+        "dm-lead-img",
+        "dm-lead-img",
+        eager=True,
+    )
+    lead_feature = (
+        '<section class="dm-band dm-ed-band" aria-labelledby="dm-lead-h">'
+        '<div class="dm-container">'
+        '<article class="dm-lead-split">'
+        f'<a class="dm-lead-media" href="{esc(lead_url)}" target="_blank" rel="noopener noreferrer">{lead_media}</a>'
+        '<div class="dm-lead-copy">'
+        '<span class="dm-lead-tag">Featured monograph</span>'
+        f'<h2 id="dm-lead-h"><a href="{esc(lead_url)}" target="_blank" rel="noopener noreferrer">Resolving multi-LLM semantic collapse in skill agents</a></h2>'
+        '<p class="dm-lead-dek">Cluster-quotiented bandpass control holds tail leak at 0.00%, halts saturated closed loops early, and eliminates homogeneous debugger blind spots.</p>'
+        '<div class="dm-lead-foot">'
+        '<span>December 2026</span>'
+        f'<a class="dm-res-more" href="{esc(lead_url)}" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">&rsaquo;</span></a>'
+        '</div>'
+        '</div>'
+        '</article>'
+        '</div>'
+        '</section>'
     )
 
-    helium_meta = (
-        '<div class="dm-helium-meta">'
-        '<span>December 2026 &middot; Operational Metacognition &middot; 4 SymPy Proofs</span>'
-        '<button type="button" class="btn-inline-sm" data-copy-link="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/">Copy Monograph Link</button>'
-        '</div>'
-    )
-
-    helium_summary = (
-        '<div class="dm-helium-summary" data-helium-summary aria-label="Interactive paper summary">'
-        '<div class="dm-helium-summary-head">'
-        '<span class="dm-helium-summary-title">Read summary: Resolving Multi-LLM Semantic Collapse</span>'
-        '<div class="dm-helium-pills" role="tablist" aria-label="Summary format">'
-        '<button type="button" class="dm-helium-pill is-active" role="tab" data-helium-summary-tab="general" aria-selected="true">General summary</button>'
-        '<button type="button" class="dm-helium-pill" role="tab" data-helium-summary-tab="bullets" aria-selected="false">Bullet points</button>'
-        '<button type="button" class="dm-helium-pill" role="tab" data-helium-summary-tab="basic" aria-selected="false">Basic explainer</button>'
-        '</div></div>'
-        '<div class="dm-helium-panel is-active" data-helium-summary-panel="general" aria-hidden="false">'
-        '<p>This monograph brackets Nature Machine Intelligence Vol. 8 papers by Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926). '
-        'Projecting Capped-Tsallis Bandpass KKT (EQ-09) onto Fuzzy-Trace gist clusters (EQ-15) holds tail leak at 0.00%, guarantees Vendi diversity >= 1/tau_max, '
-        'halts dead closed loops via EQ-05 (96.3% rounds saved), and closes open-loop clone blind spots proved in Theorem 4.</p>'
-        '</div>'
-        '<div class="dm-helium-panel" data-helium-summary-panel="bullets" aria-hidden="true">'
-        '<ul>'
-        '<li><strong>Theorem 1:</strong> Token caps still collapse to Vendi = 1.000 under synonym-splitting.</li>'
-        '<li><strong>Theorem 2:</strong> Cluster Bandpass KKT enforces 0.00% tail leak and Vendi 5.855 vs. 0.370 softmax.</li>'
-        '<li><strong>Theorem 3:</strong> Bicameral Gate halts dead self-talk early (96.3% rounds cut) for external retrieval.</li>'
-        '<li><strong>Theorem 4:</strong> Same-backbone 3-voter debuggers amplify systematic error p &gt; 0.5 by p(1-p)(2p-1) (70.0% to 78.4%).</li>'
-        '</ul>'
-        '</div>'
-        '<div class="dm-helium-panel" data-helium-summary-panel="basic" aria-hidden="true">'
-        '<p>When AI agents talk only to themselves, they reuse old ideas with new words until diversity dies. '
-        'Cranking up temperature injects gibberish. Cluster-Quotiented Bandpass KKT groups synonyms into real ideas first, caps dominant cliches cleanly, '
-        'stops wasted self-talk automatically, and verifies external tools with orthogonal models and Kevlar isolation.</p>'
-        '</div>'
-        '</div>'
-    )
-
-    helium_chart = (
-        '<div class="dm-chart-card">'
-        '<svg class="dm-bench-svg" viewBox="0 0 680 172" width="680" height="172" role="img" '
-        'aria-label="Multi-LLM semantic collapse 300-round Vendi diversity comparison: Softmax 0.370 vs Cluster KKT 5.855 vs Bicameral 6.818" '
-        'xmlns="http://www.w3.org/2000/svg">'
-        '<defs>'
-        '<linearGradient id="res-g-warn" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#FB7185"/></linearGradient>'
-        '<linearGradient id="res-g-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient>'
-        '<linearGradient id="res-g-em" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34D399"/></linearGradient>'
-        '</defs>'
-        '<text x="0" y="20" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="450">Softmax Closed Loop (T = 1.0)</text>'
-        '<text x="680" y="20" text-anchor="end" fill="#FDA4AF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Vendi 0.370 &middot; 45.85% leak</text>'
-        '<rect x="0" y="30" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
-        '<rect x="0" y="30" width="38" height="12" rx="6" fill="url(#res-g-warn)"/>'
-        '<text x="0" y="76" fill="#F8F9FA" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Cluster-Quotiented Bandpass KKT</text>'
-        '<text x="680" y="76" text-anchor="end" fill="#93C5FD" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Vendi 5.855 &middot; 0.00% leak</text>'
-        '<rect x="0" y="86" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
-        '<rect x="0" y="86" width="568" height="12" rx="6" fill="url(#res-g-blue)"/>'
-        '<text x="0" y="132" fill="#FFFFFF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Bicameral Open-Loop Control</text>'
-        '<text x="680" y="132" text-anchor="end" fill="#6EE7B7" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Vendi 6.818 &middot; 96.3% rounds cut</text>'
-        '<rect x="0" y="142" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
-        '<rect x="0" y="142" width="664" height="12" rx="6" fill="url(#res-g-em)"/>'
-        '</svg>'
-        '</div>'
-        '<div class="dm-theorem-grid" id="sec-research-theorems">'
-        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 1 &middot; SymPy Verified</span><h3>Synonym-Splitting Bypass</h3><p>Token caps collapse to Vendi = 1.000 across paraphrases.</p></article>'
-        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 2 &middot; SymPy Verified</span><h3>Cluster Bandpass Floor</h3><p>0.00% tail leak and Vendi &ge; 1 / &tau;<sub>max</sub>.</p></article>'
-        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 3 &middot; SymPy Verified</span><h3>Bicameral Loop-Breaking</h3><p>Halts saturated self-talk; triggers counterfactual retrieval.</p></article>'
-        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 4 &middot; SymPy Verified</span><h3>Clone Majority Amplification</h3><p>3-voter clones push 70.0% blind spots to 78.4%.</p></article>'
-        '</div>'
-    )
-
-    controls = (
-        '<div class="filter-bar">'
-        '<div class="filter-top">'
-        '<label class="sr-only" for="monograph-search">Search 40 monographs</label>'
-        '<input id="monograph-search" class="text-input" type="search" placeholder="Search 40 papers...">'
-        '<button type="button" id="monograph-sort-btn" class="btn-inline-sm" data-sort-dir="asc">Order: #01 -&gt; #40</button>'
-        '<span id="monograph-count" class="filter-count" aria-live="polite">Showing 40 of 40 monographs</span>'
-        '</div>'
-        '<div class="filter-pills" role="group" aria-label="Filter monographs by topic">'
-        '<button type="button" class="filter-pill is-active" data-paper-filter="all" aria-pressed="true">All (40)</button>'
-        '<button type="button" class="filter-pill" data-paper-filter="spectral" aria-pressed="false">Spectral (14)</button>'
-        '<button type="button" class="filter-pill" data-paper-filter="foundations" aria-pressed="false">Foundations (11)</button>'
-        '<button type="button" class="filter-pill" data-paper-filter="disclosures" aria-pressed="false">Disclosures (5)</button>'
-        '<button type="button" class="filter-pill" data-paper-filter="systems" aria-pressed="false">Systems (10)</button>'
-        '</div></div>'
-    )
-
-    cards = []
-    for pid, title, date_str, group, summary, pdf_slug in MONOGRAPHS:
-        clean_slug = "zoe-one-autonomy-system" if pid == "08" else pdf_slug.removesuffix(".pdf").split("-", 1)[1]
-        native_url = f"https://www.nuclide-research.com/papers/{clean_slug}"
-        scholar_url = f"https://papers.nuclide-research.com/{clean_slug}/"
-        direct_pdf_url = f"https://papers.nuclide-research.com/pdf/{clean_slug}.pdf"
-        gh_pdf_url = research_paper_source_url(pid)
-        cards.append(
-            f'<article class="dm-paper-row" data-paper-id="{esc(pid)}" data-paper-group="{esc(group)}">'
-            f'<div class="dm-paper-row-top"><span>#{esc(pid)} &middot; {esc(date_str)}</span></div>'
-            f'<h3><a href="{esc(scholar_url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h3>'
-            '<div class="dm-paper-row-links">'
-            f'<a href="{esc(native_url)}" target="_blank" rel="noopener noreferrer">Read &rsaquo;</a>'
-            f'<a href="{esc(scholar_url)}" target="_blank" rel="noopener noreferrer">Scholar</a>'
-            f'<a href="{esc(direct_pdf_url)}" target="_blank" rel="noopener noreferrer">PDF</a>'
-            f'<a href="{esc(gh_pdf_url)}" target="_blank" rel="noopener noreferrer">Source</a>'
-            f'<button type="button" class="dm-link-btn" data-copy-bib="{esc(pid)}">BibTeX</button>'
+    feat_specs = [
+        (
+            "res-volume",
+            "Kloster Information Geometry",
+            "Sixteen verified theorems and multi-horizon phase transitions.",
+            "November 2026",
+            f"{PAPERS_ORIGIN}/kloster-information-geometry-and-phase-transitions/",
+            "Kloster Information Geometry and Accessible Volume",
+        ),
+        (
+            "res-entropy",
+            "Beyond runtime Shannon entropy",
+            "Quartic sharpness replacing unstable large-vocabulary tail entropy.",
+            "December 2026",
+            f"{PAPERS_ORIGIN}/beyond-the-open-loop-scaling-frontier/",
+            "Beyond neural scaling limits and runtime Shannon entropy",
+        ),
+        (
+            "sys-ablation",
+            "Equation-gated binary partitioning",
+            "Edmonds-Karp CFG slicing cutting billed cloud tokens by 91.26%.",
+            "December 2026",
+            f"{PAPERS_ORIGIN}/qwen4-whitebox-equation-partitioning/",
+            "Equation-gated Edmonds-Karp CFG partitioning",
+        ),
+    ]
+    feat_cards = []
+    for slot, title, dek, date_str, href, alt in feat_specs:
+        media_el = _ultra_media_slot_html(ctx, slot, alt, 1200, 1200, "dm-feat-img", "dm-feat-img")
+        feat_cards.append(
+            '<article class="dm-feat-card">'
+            f'<a class="dm-feat-media" href="{esc(href)}" target="_blank" rel="noopener noreferrer">{media_el}</a>'
+            f'<h3><a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h3>'
+            f'<p>{esc(dek)}</p>'
+            '<div class="dm-feat-meta">'
+            f'<span>{esc(date_str)}</span>'
+            f'<a class="dm-res-more" href="{esc(href)}" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">&rsaquo;</span></a>'
             '</div>'
-            '<details class="dm-abstract-toggle"><summary>Abstract</summary>'
-            f'<p>{esc(summary)}</p></details>'
             '</article>'
         )
 
-    ctm_body = (
-        '<p><strong>NR-TR-2026-CTM:</strong> Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking &amp; Geometric Bounds.</p>'
-        '<div class="dm-paper-row-links">'
-        '<a href="https://www.nuclide-research.com/papers/ctm-conversational-trajectory-manipulation" target="_blank" rel="noopener noreferrer">Read &rsaquo;</a>'
-        '<a href="https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/" target="_blank" rel="noopener noreferrer">Scholar</a>'
-        '<a href="https://papers.nuclide-research.com/pdf/ctm-conversational-trajectory-manipulation.pdf" target="_blank" rel="noopener noreferrer">PDF</a>'
+    featured_strip = (
+        '<section class="dm-band dm-ed-band" aria-labelledby="dm-feat-h">'
+        '<div class="dm-container">'
+        '<div class="dm-sec-head">'
+        '<h2 id="dm-feat-h" class="dm-sec-title">Breakthroughs</h2>'
+        '<div class="dm-sec-actions">'
+        f'<a class="dm-outline-pill" href="{PAPERS_ORIGIN}/" target="_blank" rel="noopener noreferrer">Scholar archive</a>'
+        '<a class="dm-outline-pill" href="https://www.nuclide-research.com/papers/" target="_blank" rel="noopener noreferrer">HTML directory</a>'
         '</div>'
+        '</div>'
+        '<div class="dm-feat-grid">'
+        + "".join(feat_cards)
+        + '</div>'
+        '</div>'
+        '</section>'
     )
 
-    decks_body = (
-        '<div class="grid-2">' + "".join([
-            card("Inverse Spine & Zero-Token Proof (10 Slides)",
-                 "Seven inverse-spine engines and 96.28% corpus token reduction.",
-                 f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_ablation_8book_inverse_spine_proof.pptx" target="_blank" rel="noopener noreferrer">PPTX on GitHub {ARROW}</a>',
-                 code="Deck"),
-            card("7-Equation Behavioral Tomography Proof",
-                 "White-box layer tomography across Qwen2.5-0.5B, SmolLM2-135M, and ESM-2-8M.",
-                 f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/docs/zoe_behavioral_tomography_7eq_proof.pptx" target="_blank" rel="noopener noreferrer">PPTX on GitHub {ARROW}</a>',
-                 code="Deck"),
-        ]) + '</div>'
+    # Clean DeepMind 2-Column Hairline Publications Directory (every link opens inline PDF reader, zero forced downloads)
+    cards = []
+    for pid, title, date_str, group, _summary, pdf_slug in MONOGRAPHS:
+        clean_slug = "zoe-one-autonomy-system" if pid == "08" else pdf_slug.removesuffix(".pdf").split("-", 1)[1]
+        scholar_url = f"{PAPERS_ORIGIN}/{clean_slug}/"
+        cards.append(
+            f'<article class="dm-pub-row" data-paper-id="{esc(pid)}" data-paper-group="{esc(group)}">'
+            f'<h3><a href="{esc(scholar_url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h3>'
+            '<div class="dm-pub-row-meta">'
+            f'<span>{esc(date_str)}</span>'
+            f'<a class="dm-res-more" href="{esc(scholar_url)}" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">&rsaquo;</span></a>'
+            f'<button type="button" class="dm-link-btn" data-copy-bib="{esc(pid)}">Cite</button>'
+            '</div>'
+            '</article>'
+        )
+
+    publications_section = (
+        '<section class="dm-band dm-ed-band dm-ed-band-rule" id="sec-research-archive" aria-labelledby="dm-pubs-h">'
+        '<div class="dm-container">'
+        '<div id="monograph-archive">'
+        '<div class="dm-pub-head">'
+        '<h2 id="dm-pubs-h" class="dm-sec-title">Publications</h2>'
+        '<div class="dm-pub-search-row">'
+        '<label class="sr-only" for="monograph-search">Search 40 monographs</label>'
+        '<input id="monograph-search" class="dm-clean-search" type="search" placeholder="Search 40 papers...">'
+        '<button type="button" id="monograph-sort-btn" class="dm-outline-pill dm-sort-pill" data-sort-dir="asc">Order: #01 -&gt; #40</button>'
+        '<span id="monograph-count" class="dm-quiet-count" aria-live="polite">Showing 40 of 40 monographs</span>'
+        '</div>'
+        '</div>'
+        '<div class="dm-pill-strip" role="group" aria-label="Filter monographs by topic">'
+        '<button type="button" class="filter-pill is-active" data-paper-filter="all" aria-pressed="true">All (40)</button>'
+        '<button type="button" class="filter-pill" data-paper-filter="spectral" aria-pressed="false">Operational Metacognition (14)</button>'
+        '<button type="button" class="filter-pill" data-paper-filter="foundations" aria-pressed="false">Foundations (11)</button>'
+        '<button type="button" class="filter-pill" data-paper-filter="systems" aria-pressed="false">Systems (10)</button>'
+        '<button type="button" class="filter-pill" data-paper-filter="disclosures" aria-pressed="false">AI Safety &amp; Forensics (5)</button>'
+        '</div>'
+        '<div id="monograph-grid" class="dm-paper-list">'
+        + "".join(cards)
+        + '</div>'
+        '</div>'
+        '</div>'
+        '</section>'
     )
 
-    archive = '<div id="monograph-archive">' + controls + '<div id="monograph-grid" class="dm-paper-list">' + "".join(cards) + '</div></div>'
-
-    inner_html = "\n".join([
+    return "\n".join([
         hero,
-        helium_meta,
-        helium_summary,
-        helium_chart,
-        band("Publications", "", archive, "research-archive"),
-        dm_drawer("Companion Report: NR-TR-2026-CTM", ctm_body, meta="CTM", hid="research-ctm"),
-        dm_drawer("Technical Briefing Decks", decks_body, meta="2 PPTX decks", hid="research-decks"),
-        render_geo_faq_band("research"),
+        lead_feature,
+        featured_strip,
+        publications_section,
     ])
-    return _wrap_docs_shell(
-        ctx,
-        "research",
-        "Papers",
-        [
-            ("sec-research-theorems", "Semantic Collapse Proofs"),
-            ("sec-research-archive", "40 Monographs"),
-            ("sec-research-decks", "Briefing Decks"),
-        ],
-        inner_html,
-    )
 
 
 def _rounded_hex_path(cx: float, cy: float, radius: float, corner: float = 8.0) -> str:

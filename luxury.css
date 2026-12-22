@@ -797,7 +797,9 @@ html[data-page="home"].is-scrolled .site-header {
   padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 48px) 56px;
 }
 
-.page-shell.page-home {
+.page-shell.page-home,
+.page-shell.page-research,
+.page-shell.page-ai-infra {
   max-width: none;
   padding: 0 0 48px;
 }
@@ -5129,11 +5131,606 @@ details.dm-abstract-toggle > p {
   }
 }
 
+/* =========================================================================
+ * Google Research + DeepMind Institute Editorial Layout (/research/, /ai-infra/)
+ * Obsidian Dark (#0B0B0D) Canvas, Living 16-Ellipse Caustic Hero, 50/50 Lead Split,
+ * 3-Column Breakthroughs, Hairline Publications & Sticky Contents Essay Reader
+ * ========================================================================= */
+.dm-ed-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 9vw, 112px) clamp(20px, 4vw, 48px) clamp(48px, 6vw, 76px);
+  text-align: center;
+  background-color: #0B0B0D;
+  background-image: radial-gradient(ellipse 68% 76% at 50% 42%, var(--caustic-bg-a) 0%, rgba(11, 11, 13, 0) 76%);
+}
+
+.dm-ed-hero-caustic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dm-ed-hero-caustic .dm-caustic-hero-svg {
+  width: clamp(260px, 42vw, 430px);
+  height: auto;
+  opacity: 0.34;
+  filter: drop-shadow(0 0 36px var(--caustic-glow));
+  animation: causticBreath 13s ease-in-out infinite;
+}
+
+.dm-ed-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dm-ed-eyebrow {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #9AA0A6;
+  margin-bottom: 14px;
+}
+
+.dm-ed-title {
+  font-size: clamp(2.15rem, 4.8vw, 3.65rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  color: #FFFFFF;
+  max-width: 19ch;
+  margin: 0;
+}
+
+.dm-ed-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.dm-ed-band {
+  padding-top: clamp(44px, 6vw, 72px);
+}
+
+.dm-ed-band-rule {
+  margin-top: clamp(48px, 6vw, 80px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dm-sec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* DeepMind Institute 50/50 Lead Feature Split Card */
+.dm-lead-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 28px;
+  background: #12141A;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.dm-lead-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0B0B0D;
+}
+
+.dm-lead-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 360ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dm-lead-media:hover .dm-lead-img {
+  transform: scale(1.03);
+}
+
+.dm-lead-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dm-lead-tag {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #8AB4F8;
+}
+
+.dm-lead-copy h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-weight: 450;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.dm-lead-copy h2 a:hover { color: #8AB4F8; }
+
+.dm-lead-dek {
+  font-size: 1.02rem;
+  line-height: 1.56;
+  color: #C4C7CE;
+  margin: 0;
+  max-width: 48ch;
+}
+
+.dm-lead-foot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.88rem;
+  color: #9AA0A6;
+  margin-top: 4px;
+}
+
+/* 3-Column Breakthroughs Visual Strip */
+.dm-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.dm-feat-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.dm-feat-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #12141A;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 16px;
+}
+
+.dm-feat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 340ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dm-feat-media:hover .dm-feat-img {
+  transform: scale(1.03);
+}
+
+.dm-feat-card h3 {
+  font-size: 1.18rem;
+  font-weight: 450;
+  line-height: 1.28;
+  letter-spacing: -0.014em;
+  color: #FFFFFF;
+  margin: 0 0 8px;
+}
+
+.dm-feat-card h3 a:hover { color: #8AB4F8; }
+
+.dm-feat-card p {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #9AA0A6;
+  margin: 0 0 14px;
+}
+
+.dm-feat-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: #9AA0A6;
+  margin-top: auto;
+}
+
+/* Clean Minimal Publications Controls & Hairline Rows (Zero Heavy Filter Box) */
+.dm-pub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+}
+
+.dm-pub-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.dm-clean-search {
+  width: min(300px, 100%);
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.dm-clean-search:focus {
+  border-color: #8AB4F8;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.dm-clean-search::placeholder { color: #9AA0A6; }
+
+.dm-sort-pill {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.dm-quiet-count {
+  font-size: 0.84rem;
+  color: #9AA0A6;
+  white-space: nowrap;
+}
+
+.dm-pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.dm-pub-row {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dm-pub-row h3 {
+  font-size: 1.12rem;
+  font-weight: 450;
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+  color: #F8F9FA;
+  margin: 0;
+}
+
+.dm-pub-row h3 a:hover { color: #8AB4F8; }
+
+.dm-pub-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-size: 0.86rem;
+  color: #9AA0A6;
+}
+
+/* DeepMind Institute Sticky Left Contents Rail + Google Blog Essay Reader (/ai-infra/) */
+.dm-inst-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.dm-inst-sidebar {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+}
+
+.dm-inst-toc-label {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin: 0 0 14px;
+  letter-spacing: -0.012em;
+}
+
+.dm-inst-toc-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dm-inst-toc-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: #9AA0A6;
+  transition: color 150ms ease;
+}
+
+.dm-inst-toc-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1.5px;
+  width: 0%;
+  background: #8AB4F8;
+  transition: width 220ms ease;
+}
+
+.dm-inst-toc-btn:hover { color: #FFFFFF; }
+.dm-inst-toc-btn.is-active { color: #FFFFFF; }
+.dm-inst-toc-btn.is-active::after { width: 100%; }
+
+.dm-inst-toc-topic {
+  font-size: 0.76rem;
+  color: #9AA0A6;
+  font-weight: 450;
+}
+
+.dm-inst-toc-btn.is-active .dm-inst-toc-topic { color: #8AB4F8; }
+
+.dm-inst-toc-name {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  font-weight: 450;
+}
+
+.dm-inst-main {
+  min-width: 0;
+  max-width: 680px;
+}
+
+.dm-essay-breadcrumb {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #8AB4F8;
+  margin: 0 0 18px;
+}
+
+.dm-essay-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  color: #FFFFFF;
+  margin: 0 0 24px;
+}
+
+.dm-essay-lead-grid {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 12px 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.dm-essay-date-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  color: #9AA0A6;
+  padding-top: 3px;
+}
+
+.dm-essay-dek {
+  font-size: 1.15rem;
+  line-height: 1.48;
+  color: #D2D5DC;
+  margin: 0;
+}
+
+.dm-essay-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  margin-bottom: 28px;
+}
+
+.dm-essay-author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dm-essay-author strong {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.dm-essay-author span {
+  font-size: 0.84rem;
+  color: #9AA0A6;
+}
+
+.dm-essay-btn {
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.dm-essay-prose p {
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: #D2D5DC;
+  margin: 0 0 20px;
+  max-width: 64ch;
+}
+
+.dm-essay-lead-p {
+  color: #F8F9FA;
+  font-weight: 450;
+}
+
+.dm-essay-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* Mobile Sticky Bottom Contents Bar & Sheet (/ai-infra/) */
+.dm-mobile-toc-bar {
+  display: none;
+}
+
+.dm-mobile-toc-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(11, 11, 13, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.dm-mobile-toc-sheet[hidden] { display: none; }
+
+.dm-mobile-toc-panel {
+  background: #12141A;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px 24px 0 0;
+  padding: 20px 20px 28px;
+  max-height: 76dvh;
+  overflow-y: auto;
+}
+
+.dm-mobile-toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.dm-mobile-toc-head strong { font-size: 1rem; color: #FFFFFF; font-weight: 500; }
+
+.dm-mobile-toc-close {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.dm-mobile-toc-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dm-mobile-toc-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: transparent;
+  text-align: left;
+  color: #C4C7CE;
+  cursor: pointer;
+}
+
+.dm-mobile-toc-item.is-active { color: #FFFFFF; }
+.dm-mobile-toc-item.is-active .dm-inst-toc-topic { color: #8AB4F8; }
+
+@media (max-width: 960px) {
+  .dm-lead-split { grid-template-columns: 1fr; }
+  .dm-feat-grid { grid-template-columns: 1fr; gap: 36px; }
+  .dm-inst-shell { grid-template-columns: 1fr; gap: 0; }
+  .dm-inst-sidebar { display: none; }
+  .dm-inst-main { max-width: 100%; }
+  .dm-mobile-toc-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: rgba(18, 20, 26, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 0.92rem;
+    font-weight: 450;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+  .dm-mobile-toc-bar span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .page-shell.page-ai-infra { padding-bottom: 84px; }
+}
+
+@media (max-width: 680px) {
+  .dm-essay-lead-grid { grid-template-columns: 1fr; gap: 10px; }
+  .dm-essay-date-col { flex-direction: row; gap: 12px; padding-top: 0; }
+  .dm-pub-search-row { width: 100%; }
+  .dm-clean-search { width: 100%; }
+}
+
 @media (max-width: 680px) {
   .page-shell {
     padding: 16px 16px 36px;
   }
-  .page-shell.page-home {
+  .page-shell.page-home,
+  .page-shell.page-research,
+  .page-shell.page-ai-infra {
     padding: 0 0 32px;
   }
   .dm-container {

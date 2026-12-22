@@ -3310,12 +3310,24 @@
     if (platSearch) platSearch.addEventListener("input", renderPlatforms);
     renderPlatforms();
 
-    // 11b. 12 Full Nuclide Wires Deep-Dive Architecture Stories (Keyboard + Copy Brief)
+    // 11b. 12 Full Nuclide Wires Deep-Dive Essays (DeepMind Institute Contents Rail + Google Blog Reading Column)
     var wiresTabs = document.getElementById("ai-wires-tabs");
     var wireReader = document.getElementById("ai-wire-reader");
+    var mobTocTrigger = document.getElementById("ai-mobile-toc-trigger");
+    var mobTocCurrent = document.getElementById("ai-mobile-toc-current");
+    var mobTocSheet = document.getElementById("ai-mobile-toc-sheet");
+    var mobTocClose = document.getElementById("ai-mobile-toc-close");
+    var mobTocList = document.getElementById("ai-mobile-toc-list");
+
+    function closeMobToc() {
+      if (mobTocSheet) mobTocSheet.hidden = true;
+      if (mobTocTrigger) mobTocTrigger.setAttribute("aria-expanded", "false");
+    }
+
     if (wiresTabs && wireReader && infra.wires && infra.wires.length) {
-      function selectWire(idx, focusTab) {
+      function selectWire(idx, focusTab, scrollToArticle) {
         var w = infra.wires[idx] || infra.wires[0];
+        var totalWires = infra.wires.length;
         setCausticMood("wire-" + (idx % 4));
         var btns = wiresTabs.querySelectorAll("button");
         for (var b = 0; b < btns.length; b += 1) {
@@ -3325,44 +3337,109 @@
           btns[b].setAttribute("tabindex", on ? "0" : "-1");
           if (on && focusTab) btns[b].focus();
         }
+        if (mobTocList) {
+          var mBtns = mobTocList.querySelectorAll("button");
+          for (var mb = 0; mb < mBtns.length; mb += 1) {
+            mBtns[mb].classList.toggle("is-active", mb === idx);
+          }
+        }
+        if (mobTocCurrent) {
+          mobTocCurrent.textContent = String(idx + 1).padStart(2, "0") + ". " + w.title;
+        }
+
         clearNode(wireReader);
-        var meta = makeEl("div", "proof-kicker");
-        meta.appendChild(makeEl("span", "atlas-code", "Nuclide Wire: " + w.topic));
-        meta.appendChild(makeEl("span", "tag-badge tag-badge-emerald", w.date));
-        wireReader.appendChild(meta);
-        wireReader.appendChild(makeEl("h3", "", w.title));
-        wireReader.appendChild(makeEl("p", "proof-title", w.dek));
-        wireReader.appendChild(makeEl("p", "", w.excerpt));
-        var fullBox = makeEl("div", "eq-output mt-10", w.body);
-        wireReader.appendChild(fullBox);
-        var copyRow = makeEl("div", "cta-row mt-14");
-        var copyBtn = makeEl("button", "btn-inline-sm", "Copy Nuclide Wire Brief");
+
+        // Google Blog Breadcrumb + Display Heading
+        var bc = makeEl("p", "dm-essay-breadcrumb", "AI Infrastructure \u203A " + w.topic + " \u203A Essay " + String(idx + 1).padStart(2, "0"));
+        wireReader.appendChild(bc);
+        wireReader.appendChild(makeEl("h3", "dm-essay-title", w.title));
+
+        // Google Blog 2-Column Date + Lead Split
+        var wordEst = String(w.body || "").trim().split(/\s+/).filter(Boolean).length;
+        var mins = Math.max(2, Math.round(wordEst / 210));
+        var leadGrid = makeEl("div", "dm-essay-lead-grid");
+        var dateCol = makeEl("div", "dm-essay-date-col");
+        dateCol.appendChild(makeEl("span", "", w.date));
+        dateCol.appendChild(makeEl("span", "", String(mins) + " min read"));
+        leadGrid.appendChild(dateCol);
+        leadGrid.appendChild(makeEl("p", "dm-essay-dek", w.dek));
+        wireReader.appendChild(leadGrid);
+
+        // Hairline Author & Actions Strip
+        var byline = makeEl("div", "dm-essay-byline");
+        var auth = makeEl("div", "dm-essay-author");
+        auth.appendChild(makeEl("strong", "", "Nicholas Michael Kloster"));
+        auth.appendChild(makeEl("span", "", "Nuclide Research"));
+        byline.appendChild(auth);
+
+        var actRow = makeEl("div", "dm-essay-actions");
+        var copyBtn = makeEl("button", "dm-outline-pill dm-essay-btn", "Copy brief");
         copyBtn.type = "button";
         copyBtn.addEventListener("click", function () {
           var brief = "Nuclide Wire (" + w.date + ") - " + w.title + "\n" + w.dek + "\n\n" + w.body + "\n\nSource: https://www.nuclide-research.com/ai-infra";
           copyToClipboard(brief, function (ok) {
-            copyBtn.textContent = ok ? "Copied Wire Brief" : "Copy Failed";
-            window.setTimeout(function () { copyBtn.textContent = "Copy Nuclide Wire Brief"; }, 1800);
+            copyBtn.textContent = ok ? "Copied" : "Copy failed";
+            window.setTimeout(function () { copyBtn.textContent = "Copy brief"; }, 1800);
           });
         });
-        copyRow.appendChild(copyBtn);
-        wireReader.appendChild(copyRow);
+        actRow.appendChild(copyBtn);
+        byline.appendChild(actRow);
+        wireReader.appendChild(byline);
+
+        // Clean Google Blog Editorial Prose Paragraphs (Zero Monospace Box Wall)
+        var prose = makeEl("div", "dm-essay-prose");
+        if (w.excerpt && String(w.excerpt).trim()) {
+          prose.appendChild(makeEl("p", "dm-essay-lead-p", w.excerpt));
+        }
+        var rawBody = String(w.body || "").trim();
+        var chunks = rawBody.split(/\n{2,}/).map(function (s) { return s.trim(); }).filter(Boolean);
+        if (chunks.length <= 1 && rawBody.length > 360) {
+          // Split long single-block analyses into clean 3-sentence readable paragraphs
+          var sents = rawBody.match(/[^.!?]+[.!?]+(?:\s+|$)/g) || [rawBody];
+          chunks = [];
+          for (var si = 0; si < sents.length; si += 3) {
+            chunks.push(sents.slice(si, si + 3).join("").trim());
+          }
+        }
+        for (var pi = 0; pi < chunks.length; pi += 1) {
+          prose.appendChild(makeEl("p", "", chunks[pi]));
+        }
+        wireReader.appendChild(prose);
+
+        // Clean Prev / Next Essay Navigation
+        var pager = makeEl("div", "dm-essay-pager");
+        if (idx > 0) {
+          var prevW = makeEl("button", "dm-outline-pill dm-essay-btn", "\u2190 " + String(idx).padStart(2, "0") + ". Previous essay");
+          prevW.type = "button";
+          prevW.addEventListener("click", function () { selectWire(idx - 1, false, true); });
+          pager.appendChild(prevW);
+        }
+        if (idx < totalWires - 1) {
+          var nextW = makeEl("button", "dm-outline-pill dm-essay-btn", String(idx + 2).padStart(2, "0") + ". Next essay \u2192");
+          nextW.type = "button";
+          nextW.addEventListener("click", function () { selectWire(idx + 1, false, true); });
+          pager.appendChild(nextW);
+        }
+        wireReader.appendChild(pager);
+
+        if (scrollToArticle && wireReader.scrollIntoView) {
+          wireReader.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
 
       clearNode(wiresTabs);
+      if (mobTocList) clearNode(mobTocList);
       for (var wIdx = 0; wIdx < infra.wires.length; wIdx += 1) {
         (function (index, wObj) {
-          var btn = makeEl("button", index === 0 ? "wire-selector-btn is-active" : "wire-selector-btn");
+          var numStr = String(index + 1).padStart(2, "0");
+          var btn = makeEl("button", index === 0 ? "dm-inst-toc-btn is-active" : "dm-inst-toc-btn");
           btn.type = "button";
           btn.setAttribute("role", "tab");
           btn.setAttribute("aria-selected", index === 0 ? "true" : "false");
           btn.setAttribute("tabindex", index === 0 ? "0" : "-1");
-          btn.appendChild(makeEl("span", "wire-selector-num", String(index + 1).padStart(2, "0")));
-          var meta = makeEl("span", "wire-selector-meta");
-          meta.appendChild(makeEl("span", "wire-selector-topic", wObj.topic));
-          meta.appendChild(makeEl("span", "wire-selector-title", wObj.title));
-          btn.appendChild(meta);
-          btn.addEventListener("click", function () { selectWire(index, false); });
+          btn.appendChild(makeEl("span", "dm-inst-toc-topic", numStr + " \u00B7 " + wObj.topic));
+          btn.appendChild(makeEl("span", "dm-inst-toc-name", wObj.title));
+          btn.addEventListener("click", function () { selectWire(index, false, false); });
           btn.addEventListener("keydown", function (ev) {
             var nxt = -1;
             if (ev.key === "ArrowRight" || ev.key === "ArrowDown") nxt = (index + 1) % infra.wires.length;
@@ -3371,13 +3448,38 @@
             else if (ev.key === "End") nxt = infra.wires.length - 1;
             if (nxt !== -1) {
               ev.preventDefault();
-              selectWire(nxt, true);
+              selectWire(nxt, true, false);
             }
           });
           wiresTabs.appendChild(btn);
+
+          if (mobTocList) {
+            var mBtn = makeEl("button", index === 0 ? "dm-mobile-toc-item is-active" : "dm-mobile-toc-item");
+            mBtn.type = "button";
+            mBtn.appendChild(makeEl("span", "dm-inst-toc-topic", numStr + " \u00B7 " + wObj.topic));
+            mBtn.appendChild(makeEl("span", "dm-inst-toc-name", wObj.title));
+            mBtn.addEventListener("click", function () {
+              closeMobToc();
+              selectWire(index, false, true);
+            });
+            mobTocList.appendChild(mBtn);
+          }
         })(wIdx, infra.wires[wIdx]);
       }
-      selectWire(0, false);
+
+      if (mobTocTrigger && mobTocSheet) {
+        mobTocTrigger.addEventListener("click", function () {
+          var open = mobTocSheet.hidden;
+          mobTocSheet.hidden = !open;
+          mobTocTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        if (mobTocClose) mobTocClose.addEventListener("click", closeMobToc);
+        mobTocSheet.addEventListener("click", function (ev) {
+          if (ev.target === mobTocSheet) closeMobToc();
+        });
+      }
+
+      selectWire(0, false, false);
     }
 
     // 11c. Searchable & Paginated 515 Field Reports Archive
