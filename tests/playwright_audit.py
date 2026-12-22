@@ -40,7 +40,10 @@ EXPECTED_NAV = [
     "Evidence",
     "About",
 ]
-DARK_SURFACES = {"zoe", "ablation", "equations", "projects"}
+DARK_SURFACES = {
+    "home", "portfolio", "projects", "ai-infra", "ablation", "zoe",
+    "research", "equations", "evidence", "capabilities", "about", "certifications",
+}
 CERT_BARE_ACRONYM_RE = re.compile(
     r"\b(?:DC3|CISA|INL|FEMA|EMI|TEEX|NERRTC|DHS|DCSA|CDSE|DAU|NWTC|ITDRC|NFPA|FBI)\b"
 )
@@ -111,28 +114,16 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     }""")
     page.locator('[data-dm-lab-tab="papers"]').click()
 
-    # Light/Dark toggle [data-dm-theme-toggle]
-    page.locator("header [data-dm-theme-toggle]").click()
-    dark_toggled = page.evaluate("""() => ({
-        htmlSurface: document.documentElement.getAttribute('data-surface'),
-        mainSurface: document.getElementById('main')?.getAttribute('data-surface'),
-        bodyBg: getComputedStyle(document.body).backgroundColor,
-        pressed: document.querySelector('header [data-dm-theme-toggle]')?.getAttribute('aria-pressed'),
-    })""")
-    page.locator("header [data-dm-theme-toggle]").click()
-    light_restored = page.evaluate("""() => ({
-        htmlSurface: document.documentElement.getAttribute('data-surface'),
-        mainSurface: document.getElementById('main')?.getAttribute('data-surface'),
-        bodyBg: getComputedStyle(document.body).backgroundColor,
-        pressed: document.querySelector('header [data-dm-theme-toggle]')?.getAttribute('aria-pressed'),
-    })""")
+    # Unified Obsidian Dark enforcement (zero light-mode toggles anywhere)
+    theme_toggle_count = page.locator("[data-dm-theme-toggle]").count()
 
     checks["deepmind_home_carousel_tabs_and_theme"] = {
         "passed": (
             home_state["theme"] == "editorial"
-            and home_state["htmlSurface"] == "light"
-            and home_state["mainSurface"] == "light"
-            and home_state["bodyBg"] == "rgb(255, 255, 255)"
+            and home_state["htmlSurface"] == "gemma-dark"
+            and home_state["mainSurface"] == "gemma-dark"
+            and home_state["bodyBg"] == "rgb(13, 14, 18)"
+            and theme_toggle_count == 0
             and home_state["headerVisible"]
             and "Nuclide Research" in home_state["brandText"]
             and "Nicholas Michael Kloster" not in home_state["h1Text"]
@@ -148,18 +139,11 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and counter_after_prev == "1 / 4"
             and lab_tabs_present
             and eq_tab_active
-            and dark_toggled["htmlSurface"] == "gemma-dark"
-            and dark_toggled["mainSurface"] == "gemma-dark"
-            and dark_toggled["bodyBg"] == "rgb(13, 14, 18)"
-            and light_restored["htmlSurface"] == "light"
-            and light_restored["mainSurface"] == "light"
-            and light_restored["bodyBg"] == "rgb(255, 255, 255)"
         ),
         "state": home_state,
         "carousel": [counter_init, counter_after_next, slide1_active, counter_after_prev],
         "eq_tab_active": eq_tab_active,
-        "dark_toggled": dark_toggled,
-        "light_restored": light_restored,
+        "theme_toggle_count": theme_toggle_count,
     }
 
     # 1. /portfolio/: 10-CVE Filter + SafeConvert <1 ms Escape Zeroization + Recruiter Dossier JSON/Text Builder

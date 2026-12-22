@@ -46,12 +46,7 @@ const EXPECTED_NAV = [
   "About"
 ];
 
-const DARK_SURFACE_PAGES = new Set([
-  "ablation/index.html",
-  "equations/index.html",
-  "projects/index.html",
-  "zoe/index.html"
-]);
+const DARK_SURFACE_PAGES = new Set(EXPECTED_HTML_PAGES);
 
 const REQUIRED_CONSTITUTIONAL =
   "advisory_only=True; clinical_action_authorized=False; cure_claim=False; " +
@@ -315,10 +310,9 @@ test("All 12 HTML pages satisfy DeepMind Research + Gemma v52 design system, zer
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assertBalancedHtmlScripts(htmlStr, rel);
 
-    const isDarkSurface = DARK_SURFACE_PAGES.has(rel);
-    const expectedSurface = isDarkSurface ? "gemma-dark" : "light";
-    const expectedColorScheme = isDarkSurface ? "dark light" : "light";
-    const expectedThemeColor = isDarkSurface ? "#0D0E12" : "#FFFFFF";
+    const expectedSurface = "gemma-dark";
+    const expectedColorScheme = "dark";
+    const expectedThemeColor = "#0D0E12";
 
     assert.ok(
       /<html\b[^>]*data-theme=["']editorial["']/i.test(htmlStr),
@@ -516,7 +510,6 @@ test("Homepage / delivers DeepMind Research + Gemma showcase, Operational Metaco
   for (const requiredToken of [
     "data-dm-carousel",
     "data-dm-lab-tabs",
-    "data-dm-theme-toggle",
     "data-dm-prev",
     "data-dm-next",
     "dm-breakthroughs",

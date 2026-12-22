@@ -65,7 +65,10 @@ REPO_CSP = (
     "object-src 'none'; base-uri 'self'; form-action 'self';"
 )
 
-DARK_SURFACES = {"zoe", "ablation", "equations", "projects"}
+DARK_SURFACES = {
+    "home", "portfolio", "projects", "ai-infra", "ablation", "zoe",
+    "research", "equations", "evidence", "capabilities", "about", "certifications",
+}
 
 # 8 primary navigation tabs matching Google DeepMind Research header
 NAV_ITEMS = [
@@ -3995,21 +3998,11 @@ BODIES = {
 }
 
 
-def header(ctx: Ctx, active_nav: str, is_dark: bool = False) -> str:
+def header(ctx: Ctx, active_nav: str, is_dark: bool = True) -> str:
     links = []
     for nav_slug, label in NAV_ITEMS:
         cur = ' aria-current="page"' if nav_slug == active_nav else ""
         links.append(f'      <a href="{ctx.page(nav_slug)}"{cur}>{esc(label)}</a>')
-    pressed = "true" if is_dark else "false"
-    theme_btn = (
-        f'<button type="button" class="dm-theme-toggle" data-dm-theme-toggle aria-label="Toggle light or dark theme" aria-pressed="{pressed}">'
-        '<svg class="dm-icon-moon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">'
-        '<path d="M16.5 12.2A6.8 6.8 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
-        '<svg class="dm-icon-sun" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">'
-        '<circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>'
-        '<path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
-        '</button>'
-    )
     return (
         '<header class="site-header">\n  <div class="header-inner">\n'
         '    <div class="header-left">\n'
@@ -4019,7 +4012,6 @@ def header(ctx: Ctx, active_nav: str, is_dark: bool = False) -> str:
         '    <div class="header-ctas">\n'
         f'      <a class="pill-btn" href="{ctx.page("research")}">Explore Papers</a>\n'
         f'      <a class="pill-btn pill-btn-caustic" href="{ctx.page("equations")}">{_nuclide_caustic_svg("pill-caustic-ico caustic-mark", 16)}<span>Math Labs</span></a>\n'
-        f'      {theme_btn}\n'
         '    </div>\n  </div>\n'
         '</header>'
     )
@@ -4082,9 +4074,9 @@ def footer(ctx: Ctx) -> str:
     )
 
 
-def head_common(title: str, desc: str, is_dark: bool = False) -> str:
-    scheme = "dark light" if is_dark else "light"
-    theme_hex = "#0D0E12" if is_dark else "#FFFFFF"
+def head_common(title: str, desc: str, is_dark: bool = True) -> str:
+    scheme = "dark"
+    theme_hex = "#0D0E12"
     return (
         '  <meta charset="utf-8">\n'
         '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
