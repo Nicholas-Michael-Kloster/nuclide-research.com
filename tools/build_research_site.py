@@ -1649,8 +1649,9 @@ def _wrap_studio_shell(
 
 
 def body_home(ctx: Ctx) -> str:
-    # 1. Exact deepmind.google Full-Bleed Edge-to-Edge Luminous Caustic Hero Carousel
-    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 620)
+    # 1. Exact deepmind.google 100vh Full-Bleed Edge-to-Edge Luminous Caustic Hero Carousel
+    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 700)
+    card_caustic = _nuclide_caustic_svg("dm-poster-caustic-svg dm-caustic-luminous", 320)
     hero_stage = (
         '<section class="dm-hero-fullbleed" data-dm-carousel aria-label="Operational Metacognition and Accessible Volume showcase">'
         f'<div class="dm-hero-caustic-ring" aria-hidden="true">{hero_caustic}</div>'
@@ -1714,166 +1715,42 @@ def body_home(ctx: Ctx) -> str:
         '</div></div></section>'
     )
 
-    # 2. Core Formulas Strip (4 closed-form operators measured before token sampling)
-    formulas_section = (
-        '<section class="dm-section dm-section-first dm-formulas" aria-labelledby="dm-formulas-h">'
-        '<div class="dm-container">'
-        '<div class="dm-section-head">'
-        '<div class="dm-section-head-copy">'
-        '<h2 id="dm-formulas-h">The formulas<span class="dm-h2-sub">Four closed-form operators measured before a token is sampled</span></h2>'
-        '</div>'
-        f'<a class="dm-outline-pill" href="{ctx.page("equations")}">Launch 6 live solvers</a>'
-        '</div>'
-        '<div class="dm-formula-grid">'
-        '<article class="dm-formula-card">'
-        '<span class="dm-formula-tag">EQ-01 &middot; Pre-Selection Breadth</span>'
-        '<h3>Accessible Volume</h3>'
-        '<code class="dm-formula-eq">A<sub>&tau;</sub>(p) = &sum; 1[p(x) &gt; &tau;] &le; &lceil;1/&tau;&rceil; &minus; 1</code>'
-        '<p>Counts viable hypotheses above floor &tau; with zero log() calls and exact Top-K pigeonhole bounds.</p>'
-        '</article>'
-        '<article class="dm-formula-card">'
-        '<span class="dm-formula-tag">EQ-06 &middot; Layer-Cake Filtration</span>'
-        '<h3>Quartic Sharpness</h3>'
-        '<code class="dm-formula-eq">K<sub>&phi;</sub>(p) = &int;<sub>0</sub><sup>1</sup> &phi;&prime;(&tau;) A<sub>&tau;</sub>(p) d&tau;, &nbsp;M<sub>4</sub><sup>1/4</sup> = &#8214;p&#8214;<sub>4</sub></code>'
-        '<p>Suppresses 150,000-token tail dust at O(N<sup>&minus;3</sup>) with 1-Lipschitz stability across every vocabulary size.</p>'
-        '</article>'
-        '<article class="dm-formula-card">'
-        '<span class="dm-formula-tag">EQ-09 &#8728; EQ-15 &middot; Semantic Slating</span>'
-        '<h3>Cluster Bandpass KKT</h3>'
-        '<code class="dm-formula-eq">P*(C<sub>c</sub>) = clip([(&alpha;&minus;1)(Q<sub>c</sub>&minus;&mu;*)/(&alpha;&lambda;)]<sub>+</sub><sup>1/(&alpha;&minus;1)</sup>, 0, &tau;<sub>max</sub>)</code>'
-        '<p>Quotients paraphrases via Laplacian heat trace V<sub>&tau;,t</sub> and caps dominant cliches at 0.00% tail leak.</p>'
-        '</article>'
-        '<article class="dm-formula-card">'
-        '<span class="dm-formula-tag">EQ-05 &amp; THM-15 &middot; Closed-Loop Gate</span>'
-        '<h3>Bicameral &amp; Consensus Gate</h3>'
-        '<code class="dm-formula-eq">B<sub>&tau;*</sub>(S) = &sum; 1[p &gt; &tau;*]1[Allow], &nbsp;D<sub>K</sub> = M&#772;<sub>2</sub> &minus; M<sub>2</sub>(p&#772;)</code>'
-        '<p>Halts stalled loops at Bayes floor &tau;*, enforces counterfactual retrieval, and flags clone echo chambers.</p>'
-        '</article>'
-        '</div></div></section>'
-    )
-
-    # 3. Practical LLM Fixes (Interactive Before vs. After Proof Bench + 6 failure-mode cards)
-    proof_bench = (
-        '<div class="dm-proof-bench" data-dm-proof-bench aria-label="Interactive before and after formula comparison">'
-        '<div class="dm-proof-head">'
-        '<div class="dm-proof-tabs" role="tablist" aria-label="Measured LLM failure regimes">'
-        '<button type="button" class="dm-proof-tab is-active" role="tab" data-dm-proof="entropy" aria-selected="true">150k Entropy Inversion</button>'
-        '<button type="button" class="dm-proof-tab" role="tab" data-dm-proof="collapse" aria-selected="false">Multi-LLM Semantic Collapse</button>'
-        '<button type="button" class="dm-proof-tab" role="tab" data-dm-proof="clones" aria-selected="false">Clone Blind-Spot Amplification</button>'
-        '</div>'
-        f'<a class="dm-outline-pill" href="{ctx.page("equations")}">Open full 6-solver lab</a>'
-        '</div>'
-        '<div class="dm-proof-grid">'
-        '<div class="dm-proof-svg-wrap">'
-        '<svg id="dm-proof-svg" class="dm-proof-svg" viewBox="0 0 560 154" width="560" height="154" role="img" '
-        'aria-label="Comparison chart showing baseline LLM failure versus Operational Metacognition formula fix" '
-        'xmlns="http://www.w3.org/2000/svg">'
-        '<text x="0" y="22" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11">Shannon H(p) on 65% winner (N=151,936)</text>'
-        '<rect x="0" y="32" width="440" height="20" rx="10" fill="#F28B82"/>'
-        '<text x="452" y="46" fill="#F28B82" font-family="ui-monospace,monospace" font-size="12" font-weight="600">6.96 bits (4.39x)</text>'
-        '<text x="0" y="88" fill="#E8EAED" font-family="ui-monospace,monospace" font-size="11">Accessible Volume A_0.05 &amp; Quartic M_4^(1/4)</text>'
-        '<rect x="0" y="98" width="118" height="20" rx="10" fill="#4285F4"/>'
-        '<text x="130" y="112" fill="#8AB4F8" font-family="ui-monospace,monospace" font-size="12" font-weight="600">A = 1 | Phi_4 = 0.6500 (LOCAL COMMIT)</text>'
-        '<text x="0" y="144" fill="#80868B" font-family="ui-monospace,monospace" font-size="10">3-way tie H = 1.585 bits; Shannon panics 4.39x while M4^(1/4) stays invariant.</text>'
-        '</svg>'
-        '</div>'
-        '<div>'
-        '<div class="dm-proof-kpis" id="dm-proof-kpis">'
-        '<div class="dm-proof-kpi"><span class="dm-proof-kpi-val">4.39x</span><span class="dm-proof-kpi-lbl">Shannon false panic</span></div>'
-        '<div class="dm-proof-kpi"><span class="dm-proof-kpi-val">17% &rarr; 79%</span><span class="dm-proof-kpi-lbl">Zero-cost local routing</span></div>'
-        '<div class="dm-proof-kpi"><span class="dm-proof-kpi-val">19 models</span><span class="dm-proof-kpi-lbl">30 to 250,002 tokens</span></div>'
-        '</div>'
-        '<p class="dm-proof-note" id="dm-proof-note">Across 19 public models in next-token-predictability, tail mass inflates Shannon entropy on confident winners. Quartic sharpness M<sub>4</sub><sup>1/4</sup> suppresses tail dust at O(N<sup>&minus;3</sup>) with zero log() calls.</p>'
-        '</div></div></div>'
-    )
-
-    fixes_section = (
-        '<section class="dm-section dm-fixes" aria-labelledby="dm-fixes-h">'
-        '<div class="dm-container">'
-        '<div class="dm-section-head">'
-        '<div class="dm-section-head-copy">'
-        '<h2 id="dm-fixes-h">Practical LLM fixes<span class="dm-h2-sub">How these formulas resolve six active failure modes in production models</span></h2>'
-        '</div>'
-        f'<a class="dm-outline-pill" href="{ctx.page("evidence")}">View benchmarks</a>'
-        '</div>'
-        + proof_bench
-        + '<div class="dm-fixes-grid">'
-        '<article class="dm-fix-card">'
-        '<div class="dm-fix-head"><span class="dm-fix-num">01</span><span class="dm-fix-op">A<sub>&tau;</sub> &middot; M<sub>4</sub><sup>1/4</sup></span></div>'
-        '<h3>150k-Token Entropy Inversion</h3>'
-        '<p class="dm-fix-problem">Shannon entropy makes a 65% winner read 4.26x to 4.39x more uncertain than a three-way tie.</p>'
-        '<p class="dm-fix-result"><strong>Measured fix:</strong> Lifts zero-cost local routing from 17% to 79% across 19 public models with zero log() instructions.</p>'
-        '</article>'
-        '<article class="dm-fix-card">'
-        '<div class="dm-fix-head"><span class="dm-fix-num">02</span><span class="dm-fix-op">EQ-09 &#8728; EQ-15</span></div>'
-        '<h3>Multi-LLM Semantic Collapse</h3>'
-        '<p class="dm-fix-problem">Closed multi-agent loops stall at 0.192 cosine distance while high temperature leaks 45.9% to 88.2% tail gibberish.</p>'
-        '<p class="dm-fix-result"><strong>Measured fix:</strong> Cluster Bandpass KKT holds tail leak at 0.00% and sustains 5.855 coherent Vendi diversity.</p>'
-        '</article>'
-        '<article class="dm-fix-card">'
-        '<div class="dm-fix-head"><span class="dm-fix-num">03</span><span class="dm-fix-op">EQ-05 &middot; EQ-17</span></div>'
-        '<h3>Blind Hallucination &amp; Unsafe Commits</h3>'
-        '<p class="dm-fix-problem">Autoregressive models commit confidently on ambiguous inputs instead of clarifying or abstaining before execution.</p>'
-        '<p class="dm-fix-result"><strong>Measured fix:</strong> Raises six-tier routing accuracy from 31.20% to 93.20% and cuts unsafe commits from 42.20% to 4.00%.</p>'
-        '</article>'
-        '<article class="dm-fix-card">'
-        '<div class="dm-fix-head"><span class="dm-fix-num">04</span><span class="dm-fix-op">THM-15 &middot; Thm. 4</span></div>'
-        '<h3>Same-Backbone Clone Blind Spots</h3>'
-        '<p class="dm-fix-problem">Three parallel debuggers on one backbone amplify 70.0% shared misconceptions into 78.4% majority consensus error.</p>'
-        '<p class="dm-fix-result"><strong>Measured fix:</strong> Cross-family disagreement <span class="dm-math">D<sub>K</sub></span> and cluster slating break correlated mode collapse before selection.</p>'
-        '</article>'
-        '<article class="dm-fix-card">'
-        '<div class="dm-fix-head"><span class="dm-fix-num">05</span><span class="dm-fix-op">EQ-01 &middot; Min-Cut</span></div>'
-        '<h3>Runaway Cloud Token Burn</h3>'
-        '<p class="dm-fix-problem">Sending raw binaries and stalled agent chatter to frontier APIs wastes over 90% of billed tokens.</p>'
-        '<p class="dm-fix-result"><strong>Measured fix:</strong> zoe-partition cuts billed tokens 91.26% (80.0% solved locally) and halts 96.3% of dead self-talk rounds.</p>'
-        '</article>'
-        '<article class="dm-fix-card">'
-        '<div class="dm-fix-head"><span class="dm-fix-num">06</span><span class="dm-fix-op">EQ-16 &middot; Kevlar</span></div>'
-        '<h3>Unfirewalled Tool &amp; Memory Poisoning</h3>'
-        '<p class="dm-fix-problem">Web-scrape-to-shell agents and oracle-free skill memories run injected commands and persist corrupted priors.</p>'
-        '<p class="dm-fix-result"><strong>Measured fix:</strong> Counterfactual citation gating (<span class="dm-math">&Delta;V<sub>cite</sub> &ne; 0</span>) and Kevlar CDR isolate measurements from shell execution.</p>'
-        '</article>'
-        '</div></div></section>'
-    )
-
-    # 4. Exact deepmind.google "Breakthroughs": Tall Full-Bleed Portrait Cards
+    # 2. Exact deepmind.google Band 2 ("Latest models"): 3 Tall Full-Bleed Portrait Cards immediately under Hero
     breakthroughs = (
-        '<section class="dm-section dm-breakthroughs" aria-labelledby="dm-breakthroughs-h">'
+        '<section class="dm-section dm-section-first dm-breakthroughs" aria-labelledby="dm-breakthroughs-h">'
         '<div class="dm-container">'
         '<div class="dm-section-head">'
         '<div class="dm-section-head-copy">'
-        '<h2 id="dm-breakthroughs-h">Breakthroughs<span class="dm-h2-sub">Reproducible proofs, 19-model benchmarks, and local systems</span></h2>'
+        '<h2 id="dm-breakthroughs-h">Core frameworks<span class="dm-h2-sub">Build with our open mathematical and verification systems</span></h2>'
         '</div>'
-        f'<a class="dm-outline-pill" href="{ctx.page("research")}">View breakthroughs</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("equations")}">View formulas</a>'
         '</div>'
         '<div class="dm-cards-3">'
+        '<article class="dm-card dm-poster-card dm-poster-dark dm-poster-caustic">'
+        f'<div class="dm-poster-caustic-art" aria-hidden="true">{card_caustic}</div>'
+        '<div class="dm-poster-top">'
+        '<h3 class="dm-card-title">Accessible Volume</h3>'
+        '<p class="dm-card-desc">1-Lipschitz quartic sharpness across 19 public models</p>'
+        '</div>'
+        '<div class="dm-poster-actions">'
+        f'<a class="dm-poster-btn-solid" href="{ctx.page("equations")}">Learn more</a>'
+        f'<a class="dm-poster-btn-glass" href="{PREDICTABILITY_REPO}" target="_blank" rel="noopener noreferrer">19 models</a>'
+        '</div>'
+        '</article>'
         '<article class="dm-card dm-poster-card dm-poster-light">'
         f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Sculptural frosted glass caustic wave ribbons" width="640" height="400">'
         '<div class="dm-poster-scrim"></div>'
         '<div class="dm-poster-top">'
-        '<h3 class="dm-card-title">Semantic Collapse</h3>'
-        '<p class="dm-card-desc">Cluster Bandpass KKT with 0.00% tail leak</p>'
+        '<h3 class="dm-card-title">Cluster Bandpass KKT</h3>'
+        '<p class="dm-card-desc">Zero tail leak across closed and open multi-agent loops</p>'
         '</div>'
         '<div class="dm-poster-actions">'
-        f'<a class="dm-poster-btn-solid" href="{SEMANTIC_COLLAPSE_REPO}" target="_blank" rel="noopener noreferrer">Proof repo</a>'
-        f'<a class="dm-poster-btn-glass" href="{ctx.page("equations")}#lab-volume">Simulate</a>'
+        f'<a class="dm-poster-btn-solid" href="{SEMANTIC_COLLAPSE_REPO}" target="_blank" rel="noopener noreferrer">Learn more</a>'
+        f'<a class="dm-poster-btn-glass" href="{ctx.page("equations")}#lab-volume">Try</a>'
         '</div>'
         '</article>'
         '<article class="dm-card dm-poster-card dm-poster-dark">'
         f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="Translucent cobalt glass hexagonal prisms inside orbital rings" width="640" height="400">'
-        '<div class="dm-poster-scrim"></div>'
-        '<div class="dm-poster-top">'
-        '<h3 class="dm-card-title">Pre-Selection Geometry</h3>'
-        '<p class="dm-card-desc">19 public models spanning 5 orders of vocabulary scale</p>'
-        '</div>'
-        '<div class="dm-poster-actions">'
-        f'<a class="dm-poster-btn-solid" href="{PREDICTABILITY_REPO}" target="_blank" rel="noopener noreferrer">Benchmark</a>'
-        f'<a class="dm-poster-btn-glass" href="{ctx.page("equations")}">Solvers</a>'
-        '</div>'
-        '</article>'
-        '<article class="dm-card dm-poster-card dm-poster-light">'
-        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Stacked architectural ceramic circuit plates with optical conduits" width="640" height="400">'
         '<div class="dm-poster-scrim"></div>'
         '<div class="dm-poster-top">'
         '<h3 class="dm-card-title">ABL&#8704;TION + Zoe</h3>'
@@ -1887,7 +1764,70 @@ def body_home(ctx: Ctx) -> str:
         '</div></div></section>'
     )
 
-    # 5. Exact deepmind.google "Latest research": Sticky Left Feature + Right Hairline List
+    # 3. Exact deepmind.google Split Showcase (dm_live_4.png rhythm): Hairline Accordion + Interactive Dark Stage
+    fixes_stage = (
+        '<section class="dm-section dm-fixes" aria-labelledby="dm-fixes-h">'
+        '<div class="dm-container">'
+        '<div class="dm-section-head">'
+        '<div class="dm-section-head-copy">'
+        '<h2 id="dm-fixes-h">Practical LLM fixes<span class="dm-h2-sub">Four closed-form operators resolving six active LLM failure modes</span></h2>'
+        '</div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("equations")}">Launch 6 live solvers</a>'
+        '</div>'
+        '<div class="dm-split-stage" data-dm-proof-bench aria-label="Interactive Operational Metacognition failure-mode fixes">'
+        '<div class="dm-acc-list" role="tablist" aria-label="Six LLM failure modes resolved by Accessible Volume">'
+        '<button type="button" class="dm-acc-btn is-active" role="tab" data-dm-proof="entropy" aria-selected="true">'
+        '<span class="dm-acc-top"><span class="dm-acc-title">150k-Token Entropy Inversion</span><span class="dm-acc-op dm-math">A<sub>&tau;</sub> &middot; M<sub>4</sub><sup>1/4</sup></span></span>'
+        '<span class="dm-acc-desc">A 65% winner reads 4.39x more uncertain than a 3-way tie under Shannon entropy. Quartic sharpness lifts zero-cost local routing from 17% to 79% across 19 public models.</span>'
+        '</button>'
+        '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="collapse" aria-selected="false">'
+        '<span class="dm-acc-top"><span class="dm-acc-title">Multi-LLM Semantic Collapse</span><span class="dm-acc-op">EQ-09 &#8728; EQ-15</span></span>'
+        '<span class="dm-acc-desc">Sealed loops stall at 0.192 cosine distance while high temperature leaks 45.9% to 88.2% tail gibberish. Cluster Bandpass KKT holds 0.00% leak and 5.855 coherent Vendi diversity.</span>'
+        '</button>'
+        '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="hallucination" aria-selected="false">'
+        '<span class="dm-acc-top"><span class="dm-acc-title">Blind Hallucination &amp; Unsafe Commits</span><span class="dm-acc-op">EQ-05 &middot; EQ-17</span></span>'
+        '<span class="dm-acc-desc">Autoregressive models commit blindly on ambiguous prompts. Bicameral gating raises six-tier routing accuracy from 31.20% to 93.20% and cuts unsafe commits from 42.20% to 4.00%.</span>'
+        '</button>'
+        '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="clones" aria-selected="false">'
+        '<span class="dm-acc-top"><span class="dm-acc-title">Same-Backbone Clone Blind Spots</span><span class="dm-acc-op dm-math">THM-15 &middot; D<sub>K</sub></span></span>'
+        '<span class="dm-acc-desc">Three parallel debuggers on one backbone amplify 70.0% shared misconceptions to 78.4% majority error. Cross-family disagreement and cluster slating break mode collapse before selection.</span>'
+        '</button>'
+        '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="tokens" aria-selected="false">'
+        '<span class="dm-acc-top"><span class="dm-acc-title">Runaway Cloud Token Burn</span><span class="dm-acc-op">EQ-01 &middot; Min-Cut</span></span>'
+        '<span class="dm-acc-desc">Sending raw binaries and stalled chatter to frontier APIs wastes over 90% of billed tokens. zoe-partition cuts paid tokens 91.26% (80.0% solved locally) and halts 96.3% of dead rounds.</span>'
+        '</button>'
+        '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="poisoning" aria-selected="false">'
+        '<span class="dm-acc-top"><span class="dm-acc-title">Unfirewalled Tool &amp; Memory Poisoning</span><span class="dm-acc-op">EQ-16 &middot; Kevlar</span></span>'
+        '<span class="dm-acc-desc">Web-scrape-to-shell agents run injected commands and persist corrupted priors. Counterfactual citation gating (&Delta;V<sub>cite</sub> &ne; 0) and Kevlar CDR isolate measurements from shell execution.</span>'
+        '</button>'
+        '</div>'
+        '<div class="dm-stage-panel" aria-live="polite">'
+        '<div class="dm-stage-panel-head">'
+        '<span class="dm-stage-panel-tag" id="dm-proof-tag">EQ-01 &amp; EQ-06 &middot; Accessible Volume &amp; Quartic Sharpness</span>'
+        f'<a class="dm-stage-panel-link" id="dm-proof-link" href="{ctx.page("equations")}">Try interactive solver &rsaquo;</a>'
+        '</div>'
+        '<p class="dm-stage-panel-eq" id="dm-proof-eq">A<sub>&tau;</sub>(p) = &sum; 1[p(x) &gt; &tau;] &nbsp;&middot;&nbsp; M<sub>4</sub><sup>1/4</sup>(p) = &#8214;p&#8214;<sub>4</sub></p>'
+        '<svg id="dm-proof-svg" class="dm-proof-svg" viewBox="0 0 560 154" width="560" height="154" role="img" '
+        'aria-label="Comparison chart showing baseline LLM failure versus Operational Metacognition formula fix" '
+        'xmlns="http://www.w3.org/2000/svg">'
+        '<text x="0" y="22" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11">Shannon H(p) on 65% winner (N=151,936)</text>'
+        '<rect x="0" y="32" width="380" height="20" rx="10" fill="#F28B82"/>'
+        '<text x="392" y="46" fill="#F28B82" font-family="ui-monospace,monospace" font-size="11.5" font-weight="600">6.96 bits (4.39x)</text>'
+        '<text x="0" y="88" fill="#E8EAED" font-family="ui-monospace,monospace" font-size="11">Accessible Volume A_0.05 &amp; Quartic Sharpness</text>'
+        '<rect x="0" y="98" width="118" height="20" rx="10" fill="#4285F4"/>'
+        '<text x="130" y="112" fill="#E8EAED" font-family="ui-monospace,monospace" font-size="11.5" font-weight="600">A = 1 | Phi_4 = 0.6500 (LOCAL COMMIT)</text>'
+        '<text x="0" y="144" fill="#80868B" font-family="ui-monospace,monospace" font-size="10">3-way tie H = 1.585 bits; Shannon panics 4.39x while quartic stays invariant.</text>'
+        '</svg>'
+        '<div class="dm-stage-panel-kpis" id="dm-proof-kpis">'
+        '<div><span class="dm-stage-kpi-val">4.39x</span><span class="dm-stage-kpi-lbl">Shannon false panic</span></div>'
+        '<div><span class="dm-stage-kpi-val">17% &rarr; 79%</span><span class="dm-stage-kpi-lbl">Zero-cost local routing</span></div>'
+        '<div><span class="dm-stage-kpi-val">19 models</span><span class="dm-stage-kpi-lbl">30 to 250,002 tokens</span></div>'
+        '</div>'
+        '</div>'
+        '</div></div></section>'
+    )
+
+    # 4. Exact deepmind.google "Latest news": Sticky Left Feature + 5 Right Hairline Rows
     lead_scholar = f"{PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/"
     latest_rows = "".join([
         _dm_latest_row(
@@ -1923,6 +1863,14 @@ def body_home(ctx: Ctx) -> str:
             ctx.asset("assets/dm-bt-metacog.webp"),
             "Frosted glass caustic wave sculpture on limestone plinth",
         ),
+        _dm_latest_row(
+            "Kloster Information Geometry and Partial-Observability Causal Identifiability",
+            "November 2026",
+            "Research",
+            "kloster-information-geometry-and-phase-transitions",
+            ctx.asset("assets/dm-bt-ablation.webp"),
+            "Stacked architectural ceramic circuit plates with optical conduits",
+        ),
     ])
 
     latest_section = (
@@ -1945,14 +1893,14 @@ def body_home(ctx: Ctx) -> str:
         '</div></div></section>'
     )
 
-    # 6. Exact deepmind.google/research/ "Publications": 2-Column Clean Hairline Grid
+    # 5. Exact deepmind.google/research/ "Publications": 2-Column Clean Hairline Grid
     pub_rows = "".join([
-        _dm_pub_row("Kloster Information Geometry and Partial-Observability Causal Identifiability", "kloster-information-geometry-and-phase-transitions"),
         _dm_pub_row("Decoupled Accessible Volume and Bandpass Variational Slating", "accessible-volume-bandpass-slating"),
         _dm_pub_row("From Open-Loop Shannon Entropy to Closed-Loop Operational Metacognition", "closed-loop-operational-metacognition"),
         _dm_pub_row("Why LLMs Panic When They Know the Answer: The 150,000-Token Entropy Bug", "shannon-entropy-ai-edition"),
         _dm_pub_row("79% Fewer Cloud AI Calls With Zero log() Instructions on Commodity Laptops", "shannon-entropy-technology-edition"),
         _dm_pub_row("The Bicameral Operating System: Semantic Coprocessor Architecture", "bicameral-operating-system-accessible-volume"),
+        _dm_pub_row("The Nuclide Color Framework v2: Centered Lyapunov Geometry for Model States", "nuclide-color-framework-v2"),
     ])
 
     publications_section = (
@@ -1968,7 +1916,7 @@ def body_home(ctx: Ctx) -> str:
         '</div></section>'
     )
 
-    # 7. Exact deepmind.google/models/gemma/ Floating Pill Switcher + 2-Column Clean Cards
+    # 6. Exact deepmind.google/models/gemma/ Floating Pill Switcher + 2-Column Clean Cards
     lab_tabs = (
         '<section class="dm-section dm-lab-tabs-wrap" aria-labelledby="dm-lab-h">'
         '<div class="dm-container">'
@@ -2028,7 +1976,7 @@ def body_home(ctx: Ctx) -> str:
         '</div></section>'
     )
 
-    # 8. Single quiet collapsed provenance hairline
+    # 7. Single quiet collapsed provenance hairline
     provenance_body = (
         '<p><strong>NR-TR-2026-40:</strong> Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents '
         '(<a class="editorial-link" href="https://doi.org/10.1038/s42256-026-01345-2" target="_blank" rel="noopener noreferrer">10.1038/s42256-026-01345-2</a>, '
@@ -2055,9 +2003,8 @@ def body_home(ctx: Ctx) -> str:
 
     return "\n".join([
         hero_stage,
-        formulas_section,
-        fixes_section,
         breakthroughs,
+        fixes_stage,
         latest_section,
         publications_section,
         lab_tabs,

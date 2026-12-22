@@ -427,18 +427,45 @@
       }
     }
 
+    function initHomeScrollHeader() {
+      if ((document.documentElement.getAttribute("data-page") || "") !== "home") return;
+      function syncScroll() {
+        document.documentElement.classList.toggle("is-scrolled", window.scrollY > 56);
+      }
+      window.addEventListener("scroll", syncScroll, { passive: true });
+      syncScroll();
+    }
+
     function initHomeProofBench() {
       var root = document.querySelector("[data-dm-proof-bench]");
       if (!root) return;
       var tabs = root.querySelectorAll("[data-dm-proof]");
       var svgEl = document.getElementById("dm-proof-svg");
       var kpisEl = document.getElementById("dm-proof-kpis");
-      var noteEl = document.getElementById("dm-proof-note");
-      if (!tabs.length || !svgEl || !kpisEl || !noteEl) return;
+      var tagEl = document.getElementById("dm-proof-tag");
+      var eqEl = document.getElementById("dm-proof-eq");
+      if (!tabs.length || !svgEl || !kpisEl) return;
+
+      function renderMathTokens(el, tokens) {
+        if (!el) return;
+        clearNode(el);
+        for (var i = 0; i < tokens.length; i += 1) {
+          var tk = tokens[i];
+          if (typeof tk === "string") {
+            el.appendChild(document.createTextNode(tk));
+          } else if (tk && tk.sub) {
+            el.appendChild(makeEl("sub", "", tk.sub));
+          } else if (tk && tk.sup) {
+            el.appendChild(makeEl("sup", "", tk.sup));
+          }
+        }
+      }
 
       var MODES = {
         entropy: {
           mood: "slide-1",
+          tag: "EQ-01 & EQ-06 \u00b7 Accessible Volume & Quartic Sharpness",
+          eq: ["A", { sub: "\u03c4" }, "(p) = \u2211 1[p(x) > \u03c4]   \u00b7   M", { sub: "4" }, { sup: "1/4" }, "(p) = \u2016p\u2016", { sub: "4" }],
           row1Label: "Shannon H(p) on 65% winner (N=151,936)",
           row1W: 380,
           row1Color: "#F28B82",
@@ -452,11 +479,12 @@
             { v: "4.39x", l: "Shannon false panic" },
             { v: "17% \u2192 79%", l: "Zero-cost local routing" },
             { v: "19 models", l: "30 to 250,002 tokens" }
-          ],
-          note: "Across 19 public models in next-token-predictability, tail mass inflates Shannon entropy on confident winners. Quartic sharpness suppresses tail dust at O(N^-3) with zero log() calls."
+          ]
         },
         collapse: {
           mood: "slide-2",
+          tag: "EQ-09 \u2218 EQ-15 \u00b7 Cluster-Quotiented Bandpass KKT",
+          eq: ["P*(C", { sub: "c" }, ") = clip([(\u03b1\u22121)(Q", { sub: "c" }, "\u2212\u03bc*)/(\u03b1\u03bb)]", { sub: "+" }, { sup: "1/(\u03b1\u22121)" }, ", 0, \u03c4", { sub: "max" }, ")"],
           row1Label: "Softmax Closed Loop (T=1.0, 300 rounds)",
           row1W: 34,
           row1Color: "#F28B82",
@@ -470,11 +498,31 @@
             { v: "0.00%", l: "Sub-floor tail leak" },
             { v: "5.855", l: "Coherent Vendi score" },
             { v: "96.3%", l: "Dead rounds halted" }
-          ],
-          note: "Projecting Capped-Tsallis Bandpass KKT onto active-subgraph Laplacian heat-trace clusters stops synonym-splitting collapse and eliminates high-temperature tail gibberish."
+          ]
+        },
+        hallucination: {
+          mood: "slide-0",
+          tag: "EQ-05 & EQ-17 \u00b7 Bicameral Uncertainty Gate",
+          eq: ["B", { sub: "\u03c4*" }, "(S) = \u2211 1[p(x) > \u03c4*]\u00b71[Allow(x)],   \u03c4* = c", { sub: "o" }, " / (R", { sub: "c" }, " + C", { sub: "m" }, ")"],
+          row1Label: "Open-Loop Autoregressive Baseline (3,000 trials)",
+          row1W: 310,
+          row1Color: "#F28B82",
+          row1Val: "42.2% unsafe | 31.2% acc",
+          row2Label: "Closed-Loop Operational Metacognition Gate",
+          row2W: 38,
+          row2Color: "#34A853",
+          row2Val: "4.0% unsafe | 93.2% acc",
+          foot: "Separates measurement, evidence, belief update, and action before commit.",
+          kpis: [
+            { v: "93.20%", l: "Six-tier routing accuracy" },
+            { v: "42.2% \u2192 4.0%", l: "Unsafe commits cut 10x" },
+            { v: "3,000", l: "Verified ablation trials" }
+          ]
         },
         clones: {
           mood: "slide-3",
+          tag: "THM-15 & Theorem 4 \u00b7 Kloster-Jensen Consensus",
+          eq: ["D", { sub: "K" }, " = M\u0304", { sub: "2" }, " \u2212 M", { sub: "2" }, "(p\u0304),   P", { sub: "maj" }, "(err) \u2212 p = p(1\u2212p)(2p\u22121) > 0"],
           row1Label: "3 Same-Backbone Debug Clones (p=0.70, D_3=0)",
           row1W: 310,
           row1Color: "#F28B82",
@@ -488,8 +536,45 @@
             { v: "70% \u2192 78.4%", l: "Clone error amplification" },
             { v: "D_K > 0", l: "Cross-family tension" },
             { v: "4 / 4", l: "SymPy zero-residual proofs" }
-          ],
-          note: "Running parallel debuggers on one backbone reinforces shared blind spots. Kloster-Jensen disagreement D_K, EQ-16 counterfactual checks, and Kevlar isolation close all three open-loop gaps."
+          ]
+        },
+        tokens: {
+          mood: "lab-ablation",
+          tag: "EQ-01 & Min-Cut \u00b7 zoe-partition CFG Slicing",
+          eq: ["min-cut(CFG) + Qwen4-35B-A3B top_logprobs=16  (A", { sub: "0.16" }, " = 1, \u03a6", { sub: "4" }, " \u2265 0.60)"],
+          row1Label: "Frontier Cloud Baseline (30 binary RE tasks)",
+          row1W: 380,
+          row1Color: "#F28B82",
+          row1Val: "16,255 billed tokens",
+          row2Label: "zoe-partition Local Gate + Edmonds-Karp Slice",
+          row2W: 36,
+          row2Color: "#34A853",
+          row2Val: "1,217 billed tokens (91.26% cut)",
+          foot: "80.0% of binary reverse-engineering tasks resolved locally at zero cloud cost.",
+          kpis: [
+            { v: "91.26%", l: "Paid token reduction" },
+            { v: "80.0%", l: "Zero paid cloud calls" },
+            { v: "18.96x", l: "Two-Gear local speedup" }
+          ]
+        },
+        poisoning: {
+          mood: "lab-zoe",
+          tag: "EQ-16 & Kevlar \u00b7 Counterfactual Memory & MCP Firewall",
+          eq: ["\u0394V", { sub: "cite" }, "(d) = V", { sub: "\u03c4*,t" }, "(p | d) \u2212 V", { sub: "\u03c4*,t" }, "(p) \u2260 0   +   Kevlar CDR"],
+          row1Label: "Unfirewalled Web-Scrape-to-Shell MCP Agent",
+          row1W: 290,
+          row1Color: "#F28B82",
+          row1Val: "Unverified shell + writes",
+          row2Label: "EQ-16 Counterfactual Audit + Kevlar Proxy",
+          row2W: 92,
+          row2Color: "#4285F4",
+          row2Val: "Fail-closed CDR + verified writes",
+          foot: "Gates skill-memory mutations and isolates untrusted MCP tool payloads.",
+          kpis: [
+            { v: "\u0394V_cite \u2260 0", l: "Oracle-free memory gate" },
+            { v: "Fail-closed", l: "Kevlar MCP CDR proxy" },
+            { v: "0 bytes", l: "Untrusted target execution" }
+          ]
         }
       };
 
@@ -500,12 +585,14 @@
           tabs[i].classList.toggle("is-active", isAct);
           tabs[i].setAttribute("aria-selected", isAct ? "true" : "false");
         }
+        if (tagEl) tagEl.textContent = m.tag;
+        if (eqEl) renderMathTokens(eqEl, m.eq);
         clearNode(svgEl);
         var t1 = makeSvgEl("text", { x: 0, y: 22, fill: "#9AA0A6", "font-family": "ui-monospace,monospace", "font-size": 11 });
         t1.textContent = m.row1Label;
         svgEl.appendChild(t1);
         svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 32, width: m.row1W, height: 20, rx: 10, fill: m.row1Color }));
-        var v1 = makeSvgEl("text", { x: Math.min(416, m.row1W + 12), y: 46, fill: m.row1Color, "font-family": "ui-monospace,monospace", "font-size": 11.5, "font-weight": 600 });
+        var v1 = makeSvgEl("text", { x: Math.min(392, m.row1W + 12), y: 46, fill: m.row1Color, "font-family": "ui-monospace,monospace", "font-size": 11.5, "font-weight": 600 });
         v1.textContent = m.row1Val;
         svgEl.appendChild(v1);
 
@@ -513,7 +600,7 @@
         t2.textContent = m.row2Label;
         svgEl.appendChild(t2);
         svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 98, width: m.row2W, height: 20, rx: 10, fill: m.row2Color }));
-        var v2 = makeSvgEl("text", { x: Math.min(344, m.row2W + 12), y: 112, fill: "#E8EAED", "font-family": "ui-monospace,monospace", "font-size": 11.5, "font-weight": 600 });
+        var v2 = makeSvgEl("text", { x: Math.min(340, m.row2W + 12), y: 112, fill: "#E8EAED", "font-family": "ui-monospace,monospace", "font-size": 11.5, "font-weight": 600 });
         v2.textContent = m.row2Val;
         svgEl.appendChild(v2);
 
@@ -523,12 +610,11 @@
 
         clearNode(kpisEl);
         for (var k = 0; k < m.kpis.length; k += 1) {
-          var box = makeEl("div", "dm-proof-kpi");
-          box.appendChild(makeEl("span", "dm-proof-kpi-val", m.kpis[k].v));
-          box.appendChild(makeEl("span", "dm-proof-kpi-lbl", m.kpis[k].l));
+          var box = makeEl("div", "");
+          box.appendChild(makeEl("span", "dm-stage-kpi-val", m.kpis[k].v));
+          box.appendChild(makeEl("span", "dm-stage-kpi-lbl", m.kpis[k].l));
           kpisEl.appendChild(box);
         }
-        noteEl.textContent = m.note;
         if (shiftMood && m.mood) setCausticMood(m.mood);
       }
 
@@ -542,6 +628,7 @@
       renderProofMode("entropy", false);
     }
 
+    initHomeScrollHeader();
     initDeepMindCarousel();
     initDeepMindLabTabs();
     initDeepMindThemeToggle();
