@@ -153,21 +153,44 @@
       }
     });
 
+    function openDetailsForTarget(targetEl) {
+      if (!targetEl) return;
+      var cur = targetEl;
+      while (cur && cur !== document.body) {
+        if (cur.tagName && cur.tagName.toUpperCase() === "DETAILS") {
+          cur.open = true;
+        }
+        cur = cur.parentElement;
+      }
+    }
+
+    function jumpToHash(rawHash, smooth) {
+      if (!rawHash || rawHash.length <= 1) return false;
+      var targetEl = document.getElementById(rawHash.slice(1));
+      if (!targetEl) return false;
+      openDetailsForTarget(targetEl);
+      targetEl.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      return true;
+    }
+
     var hashLinks = document.querySelectorAll('a[href^="#"]');
     for (var h = 0; h < hashLinks.length; h += 1) {
       (function (lnk) {
         lnk.addEventListener("click", function (ev) {
           var rawHref = lnk.getAttribute("href") || "";
-          if (rawHref.length > 1) {
-            var targetEl = document.getElementById(rawHref.slice(1));
-            if (targetEl) {
-              ev.preventDefault();
-              targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
+          if (rawHref.length > 1 && jumpToHash(rawHref, true)) {
+            ev.preventDefault();
           }
         });
       })(hashLinks[h]);
     }
+
+    if (window.location.hash && window.location.hash.length > 1) {
+      window.setTimeout(function () { jumpToHash(window.location.hash, false); }, 60);
+    }
+    window.addEventListener("hashchange", function () {
+      jumpToHash(window.location.hash, true);
+    });
 
     var searchInputs = document.querySelectorAll('input[type="search"]');
     for (var sq = 0; sq < searchInputs.length; sq += 1) {
@@ -2436,7 +2459,7 @@
         if (!lastSanitized) return;
         copyToClipboard(lastSanitized, function (ok) {
           copyBtn.textContent = ok ? "Copied" : "Copy Failed";
-          window.setTimeout(function () { copyBtn.textContent = "Copy Redacted Prompt"; }, 1800);
+          window.setTimeout(function () { copyBtn.textContent = "Copy Redacted"; }, 1800);
         });
       });
     }
@@ -2614,7 +2637,7 @@
     for (var i = 0; i < imgs.length; i += 1) {
       (function (img) {
         img.setAttribute("tabindex", "0");
-        img.setAttribute("title", "Click to enlarge in GEM viewer");
+        img.setAttribute("title", "Click to enlarge");
         var card = img.closest(".shot-card");
         var h3 = card ? card.querySelector("h3") : null;
         var label = (h3 && h3.textContent) ? h3.textContent.trim() : (img.alt || "GEM screenshot");

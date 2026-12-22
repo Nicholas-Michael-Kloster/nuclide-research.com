@@ -895,21 +895,21 @@ def shot_card(ctx: Ctx, fn: str, width: int, height: int, alt: str, title: str, 
 def page_visual_hero(
     ctx: Ctx,
     title: str,
-    subtitle: str,
+    subtitle: str = "",
     img_rel: str = "",
     actions_html: str = "",
     note: str = "",
 ) -> str:
+    del ctx, subtitle, img_rel, note  # DeepMind restraint: zero prose/eyebrow/note clutter over hero artwork
     act_block = f'<div class="dm-gemma-hero-actions">{actions_html}</div>' if actions_html else ""
-    note_block = f'<p class="dm-scope-note">{esc(note)}</p>' if note else ""
     return (
-        '<section class="dm-gemma-hero">'
-        '<div class="dm-gemma-hero-dots" aria-hidden="true"></div>'
-        f'<div class="dm-gemma-hero-caustic" aria-hidden="true">{_nuclide_caustic_svg("dm-caustic-hero-svg", 560)}</div>'
+        f'<section class="dm-gemma-hero" aria-label="{esc(title)}">'
+        '<div class="dm-gemma-hero-caustic" aria-hidden="true">'
+        f'{_nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 640)}'
+        '</div>'
         '<div class="dm-gemma-hero-inner">'
-        f'<h1>{esc(title)}</h1>'
-        f'<p class="dm-gemma-hero-sub">{esc(subtitle)}</p>'
-        f'{act_block}{note_block}'
+        f'<div class="dm-gemma-hero-stage"><h1>{esc(title)}</h1></div>'
+        f'{act_block}'
         '</div></section>'
     )
 
@@ -926,7 +926,7 @@ def dm_drawer(summary: str, body_html: str, meta: str = "", hid: str = "", is_op
     )
 
 
-def _cp_svg_box(x: int, y: int, w: int, h: int, title: str, l1: str, l2: str, accent: str = "#60A5FA") -> str:
+def _cp_svg_box(x: int, y: int, w: int, h: int, title: str, l1: str, l2: str, accent: str = "#60A5FA", uid: str = "ics") -> str:
     # Map legacy 3-column x coords (22, 316, 608) onto airy studio slots with 68px connector gaps
     slot_map = {22: (22, 234), 316: (323, 234), 608: (624, 234)}
     if x in slot_map:
@@ -937,7 +937,7 @@ def _cp_svg_box(x: int, y: int, w: int, h: int, title: str, l1: str, l2: str, ac
     step_title = title.split(".", 1)[1].strip() if "." in title else title
     return (
         f'<g>'
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="url(#cp-card-grad)" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="url(#cp-card-grad-{uid})" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>'
         f'<rect x="{x + 1}" y="{y + 18}" width="3.5" height="{h - 36}" rx="1.75" fill="{accent}"/>'
         f'<rect x="{x + 16}" y="{y + 16}" width="26" height="19" rx="9.5" fill="rgba(255,255,255,0.07)" stroke="{accent}" stroke-opacity="0.45" stroke-width="0.9"/>'
         f'<text x="{x + 29}" y="{y + 29}" text-anchor="middle" fill="{accent}" font-family="{sans}" font-size="10.5" font-weight="500">{esc(step_num)}</text>'
@@ -948,7 +948,7 @@ def _cp_svg_box(x: int, y: int, w: int, h: int, title: str, l1: str, l2: str, ac
     )
 
 
-def _cp_svg_arrow(x1: int, y1: int, x2: int, y2: int, label: str = "") -> str:
+def _cp_svg_arrow(x1: int, y1: int, x2: int, y2: int, label: str = "", uid: str = "ics") -> str:
     gap_map = {272: (256, 323), 564: (557, 624)}
     if x1 in gap_map:
         x1, x2 = gap_map[x1]
@@ -961,44 +961,45 @@ def _cp_svg_arrow(x1: int, y1: int, x2: int, y2: int, label: str = "") -> str:
         if label else ""
     )
     return (
-        f'<line x1="{x1 + 5}" y1="{y1}" x2="{x2 - 9}" y2="{y2}" stroke="url(#cp-beam-grad)" stroke-width="1.8" stroke-linecap="round"/>'
+        f'<line x1="{x1 + 5}" y1="{y1}" x2="{x2 - 9}" y2="{y2}" stroke="url(#cp-beam-grad-{uid})" stroke-width="1.8" stroke-linecap="round"/>'
         f'<path d="M{x2 - 11} {y2 - 4.5} L{x2 - 4} {y2} L{x2 - 11} {y2 + 4.5}" fill="none" stroke="#8AB4F8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
         + lbl
     )
 
 
-def _cp_svg_wrap(title: str, header_left: str, header_right: str, inner: str, footer_text: str) -> str:
+def _cp_svg_wrap(title: str, header_left: str, header_right: str, inner: str, footer_text: str, uid: str = "ics") -> str:
     sans = "Google Sans Flex, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
     badge_w = max(140, min(296, len(header_right) * 6 + 24))
+    scoped_inner = inner.replace("url(#cp-card-grad-ics)", f"url(#cp-card-grad-{uid})").replace("url(#cp-beam-grad-ics)", f"url(#cp-beam-grad-{uid})")
     return (
         '<svg class="cp-arch-svg" viewBox="0 0 880 242" width="880" height="242" role="img" '
         f'aria-label="{esc(title)}" xmlns="http://www.w3.org/2000/svg">'
         f'<title>{esc(title)}</title>'
         '<defs>'
-        '<radialGradient id="cp-bg-glow" cx="50%" cy="0%" r="85%">'
+        f'<radialGradient id="cp-bg-glow-{uid}" cx="50%" cy="0%" r="85%">'
         '<stop offset="0%" stop-color="#17223B" stop-opacity="0.72"/>'
         '<stop offset="65%" stop-color="#0D1019" stop-opacity="0.96"/>'
         '<stop offset="100%" stop-color="#090B11"/>'
         '</radialGradient>'
-        '<linearGradient id="cp-card-grad" x1="0" y1="0" x2="0" y2="1">'
+        f'<linearGradient id="cp-card-grad-{uid}" x1="0" y1="0" x2="0" y2="1">'
         '<stop offset="0%" stop-color="#1B2233" stop-opacity="0.92"/>'
         '<stop offset="100%" stop-color="#101420" stop-opacity="0.98"/>'
         '</linearGradient>'
-        '<linearGradient id="cp-beam-grad" x1="0" y1="0" x2="1" y2="0">'
+        f'<linearGradient id="cp-beam-grad-{uid}" x1="0" y1="0" x2="1" y2="0">'
         '<stop offset="0%" stop-color="#4285F4" stop-opacity="0.45"/>'
         '<stop offset="100%" stop-color="#8AB4F8" stop-opacity="0.95"/>'
         '</linearGradient>'
-        '<pattern id="cp-dots" width="22" height="22" patternUnits="userSpaceOnUse">'
+        f'<pattern id="cp-dots-{uid}" width="22" height="22" patternUnits="userSpaceOnUse">'
         '<circle cx="2" cy="2" r="0.9" fill="#8AB4F8" fill-opacity="0.10"/>'
         '</pattern>'
         '</defs>'
-        '<rect x="1" y="1" width="878" height="240" rx="20" fill="url(#cp-bg-glow)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>'
-        '<rect x="1" y="1" width="878" height="240" rx="20" fill="url(#cp-dots)"/>'
+        f'<rect x="1" y="1" width="878" height="240" rx="20" fill="url(#cp-bg-glow-{uid})" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>'
+        f'<rect x="1" y="1" width="878" height="240" rx="20" fill="url(#cp-dots-{uid})"/>'
         f'<text x="24" y="31" fill="#F8F9FA" font-family="{sans}" font-size="13" font-weight="500">{esc(header_left)}</text>'
         f'<rect x="{856 - badge_w}" y="15" width="{badge_w}" height="24" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.10)" stroke-width="0.9"/>'
         f'<text x="{856 - badge_w // 2}" y="30.5" text-anchor="middle" fill="#A8B3C5" font-family="{sans}" font-size="10.5" font-weight="450">{esc(header_right)}</text>'
         '<line x1="22" y1="48" x2="858" y2="48" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>'
-        + inner
+        + scoped_inner
         + '<line x1="22" y1="198" x2="858" y2="198" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>'
         f'<text x="24" y="222" fill="#8E99AD" font-family="{sans}" font-size="11.5" font-weight="400">{esc(footer_text)}</text>'
         '</svg>'
@@ -1033,6 +1034,7 @@ CP_STACK_LAYERS: list[dict[str, object]] = [
             + _cp_svg_arrow(564, 115, 608, 115, "MC7")
             + _cp_svg_box(608, 58, 250, 114, "3. Siemens S7-300 CPU", "OB1 -> UC FC 1 disassembly", "PIW 272..286 <-> PQW 10 (13b BCD)", "#8CD3B5"),
             "Samples: ISCOOL (065ecdf289c3) and HRS slit control (009556219900) with creator names redacted",
+            uid="ics",
         ),
         "json": (
             '{\n'
@@ -1072,6 +1074,7 @@ CP_STACK_LAYERS: list[dict[str, object]] = [
             + _cp_svg_arrow(564, 115, 608, 115, "212.4k")
             + _cp_svg_box(608, 58, 250, 114, "3. GMII & ASIC bitstream", "6x 0x6501/0x87ee byte-slips", "ABCN/BCC 11,434 FET -> ABC130+HCC", "#53A4C2"),
             "Samples: wireshark_funny_packet_5740.pcap (d5242173f9bf) and strobe_delay.txt.gz (44 SCTDAQ runs)",
+            uid="wire",
         ),
         "json": (
             '{\n'
@@ -1110,6 +1113,7 @@ CP_STACK_LAYERS: list[dict[str, object]] = [
             + _cp_svg_arrow(564, 115, 608, 115, "ioctl")
             + _cp_svg_box(608, 58, 250, 114, "3. Hardware bus topology", "/dev/i2c-13 & /dev/i2c-5", "Si5345 PLL + SFP+ transceiver", "#8CD3B5"),
             "Target: ZynqMP XCZU4EG TE0807 with FPGA Manager hot-load and HwBusMapper ioctl/mmap recovery",
+            uid="rootfs",
         ),
         "json": (
             '{\n'
@@ -1148,6 +1152,7 @@ CP_STACK_LAYERS: list[dict[str, object]] = [
             + _cp_svg_arrow(564, 115, 608, 115, "mmap")
             + _cp_svg_box(608, 58, 250, 114, "3. 422 ELFs & /root/s-EMPT", "libuio.so and PeekPokeUio", "chmod go+rw /dev/uio* (0666 MMIO)", "#F59E0B"),
             "Verified: 0 aperture truncations, 0 unmapped DTBO nodes, 10.24 Gbps lpGBT channels reconciled",
+            uid="axi",
         ),
         "json": (
             '{\n'
@@ -1186,6 +1191,7 @@ CP_STACK_LAYERS: list[dict[str, object]] = [
             + _cp_svg_arrow(564, 115, 608, 115, "NoC hub")
             + _cp_svg_box(608, 58, 250, 114, "3. 35 .ltx / .cdc probes", "8,684 tapped RTL bits", "40 AXIS_VIO_V1 @ 0x000003FFC0000000", "#F59E0B"),
             "Verified: 22 kernel driver findings, 40.079679 MHz LHC clock, Virtex-4 PROM bit-reversal parity",
+            uid="pcie",
         ),
         "json": (
             '{\n'
@@ -1223,6 +1229,7 @@ CP_STACK_LAYERS: list[dict[str, object]] = [
             + _cp_svg_arrow(564, 115, 608, 115, "ELF32")
             + _cp_svg_box(608, 58, 250, 114, "3. Dual MicroBlaze CFG", "plm.elf 99.88% / psm 100%", "722 syms, 366+187 CFG, 63 crypto", "#8CD3B5"),
             "Samples: VPK180 project-spec.tar.gz (ccbec5f2a75c) and 4x Vivado 2025.2 gcm4_*.xsa (948.51 MB)",
+            uid="silicon",
         ),
         "json": (
             '{\n'
@@ -1853,12 +1860,6 @@ def _wrap_deepmind_subpage(
         '</div>'
     ) if toc_items else ""
 
-    # Inject clean DeepMind centered eyebrow inside .dm-gemma-hero-inner (replacing cluttered top breadcrumb/llms pill bar)
-    eyebrow = f'<span class="dm-gemma-eyebrow">{esc(page_label)}</span>'
-    inner_marker = '<div class="dm-gemma-hero-inner">'
-    if inner_marker in inner_html:
-        inner_html = inner_html.replace(inner_marker, inner_marker + eyebrow, 1)
-
     # Insert the floating Gemma section pill bar directly after the Hero section when present
     hero_marker = "</section>"
     pos = inner_html.find(hero_marker)
@@ -2124,12 +2125,11 @@ def body_home(ctx: Ctx) -> str:
 def body_portfolio(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
-        "Security and AI Systems Portfolio",
-        "Coordinated disclosures, military service record, and engineering credentials of Nicholas Michael Kloster.",
+        "Portfolio",
+        "",
         "",
         f'<a class="dm-pill-white" href="mailto:{CONTACT}?subject=Engineering%20Inquiry%20-%20Nicholas%20Michael%20Kloster">Contact</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("certifications")}">Certifications (126)</a>'
-        '<a class="dm-pill-ghost" href="#sec-pf-dossier">Hiring Dossier</a>',
+        f'<a class="dm-pill-ghost" href="{ctx.page("certifications")}">Certifications</a>',
     )
     kpi_strip = (
         '<div class="dm-kpi-strip" aria-label="Portfolio highlights">'
@@ -2269,7 +2269,7 @@ def body_portfolio(ctx: Ctx) -> str:
         band("Coordinated Vulnerability Disclosures", "", cve_section, "pf-cves"),
         band("Service & Credentials", "", service_grid, "pf-service"),
         dm_drawer("Public Legal Record & External Accounts", record_grid, meta="DOJ / Medium / Social", hid="pf-record"),
-        band("SafeConvert", "Offline personal-safety converter with sub-millisecond Escape zeroization.", safeconvert_bench, "pf-safeconvert"),
+        band("SafeConvert", "", safeconvert_bench, "pf-safeconvert"),
         band("Hiring Dossier Builder", "", dossier_builder, "pf-dossier"),
     ])
     return _wrap_docs_shell(
@@ -2288,21 +2288,13 @@ def body_portfolio(ctx: Ctx) -> str:
 
 
 def body_projects(ctx: Ctx) -> str:
-    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg", 480)
-    hero = (
-        '<section class="dm-ed-hero" aria-label="Tools and Open Downloads">'
-        f'<div class="dm-ed-hero-caustic" aria-hidden="true">{hero_caustic}</div>'
-        '<div class="dm-ed-hero-inner">'
-        '<span class="dm-ed-eyebrow">Tools &amp; Downloads</span>'
-        '<h1 class="dm-ed-title">Open security and AI toolchain</h1>'
-        '<p class="dm-ed-lead">180 research tools and 148 SHA-384 verified source archives ready for direct download across AI attack surface management, binary analysis, and operational metacognition.</p>'
-        '<div class="dm-ed-jump-links">'
-        f'<a class="dm-pill-white" href="{DRIVE_PUBLIC_FOLDER_URL}" target="_blank" rel="noopener noreferrer">Download All (.zip Folder)</a>'
-        f'<a class="dm-outline-pill" href="{ctx.page("ai-infra")}#sec-ai-tools">AI Security Toolchain</a>'
-        f'<a class="dm-outline-pill" href="{ctx.page("ablation")}">Explore Ablation</a>'
-        '</div>'
-        '</div>'
-        '</section>'
+    hero = page_visual_hero(
+        ctx,
+        "Open Tools",
+        "",
+        "",
+        f'<a class="dm-pill-white" href="{DRIVE_PUBLIC_FOLDER_URL}" target="_blank" rel="noopener noreferrer">Download All</a>'
+        '<a class="dm-pill-ghost" href="#sec-proj-repos">Browse 180</a>',
     )
 
     repos_explorer = (
@@ -2392,23 +2384,27 @@ def body_projects(ctx: Ctx) -> str:
 
 
 def body_ai_infra(ctx: Ctx) -> str:
-    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg", 480)
+    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 640)
     hero = (
-        '<section class="dm-ed-hero" aria-label="AI Security and Attack Surface Management">'
+        '<section class="dm-ed-hero" aria-label="AI Security">'
         f'<div class="dm-ed-hero-caustic" aria-hidden="true">{hero_caustic}</div>'
         '<div class="dm-ed-hero-inner">'
-        '<span class="dm-ed-eyebrow">AI Security &middot; Attack Surface Management</span>'
-        '<h1 class="dm-ed-title">AI Attack Surface Management</h1>'
-        '<p class="dm-ed-lead">External discovery, protocol fingerprinting, and defensive verification across exposed AI systems, driven by 37 custom Nuclide scanners, Visor engines, and policy firewalls.</p>'
+        '<div class="dm-ed-hero-stage"><h1 class="dm-ed-title">AI Security</h1></div>'
         '<div class="dm-ed-jump-links">'
-        '<a class="dm-outline-pill" href="#sec-ai-tools">37 Discovery Tools</a>'
-        '<a class="dm-outline-pill" href="#sec-ai-wires">12 Threat Briefs</a>'
-        '<a class="dm-outline-pill" href="#sec-ai-posts">537 Field Reports</a>'
-        '<a class="dm-outline-pill" href="#sec-ai-platforms">111 Platforms</a>'
-        '<a class="dm-outline-pill" href="#sec-ai-categories">33 Domains</a>'
+        '<a class="dm-pill-white" href="#sec-ai-tools">37 Tools</a>'
+        '<a class="dm-pill-ghost" href="#sec-ai-wires">Threat Briefs</a>'
         '</div>'
         '</div>'
         '</section>'
+        '<div class="dm-sub-pills-wrap">'
+        '<nav class="dm-sub-pills" aria-label="AI Security sections">'
+        '<a class="dm-sub-pill is-active" href="#sec-ai-tools">37 Tools</a>'
+        '<a class="dm-sub-pill" href="#sec-ai-wires">12 Threat Briefs</a>'
+        '<a class="dm-sub-pill" href="#sec-ai-posts">537 Reports</a>'
+        '<a class="dm-sub-pill" href="#sec-ai-platforms">111 Platforms</a>'
+        '<a class="dm-sub-pill" href="#sec-ai-categories">33 Domains</a>'
+        '</nav>'
+        '</div>'
     )
 
     tools_section = (
@@ -2417,10 +2413,9 @@ def body_ai_infra(ctx: Ctx) -> str:
         '<div class="dm-pub-head">'
         '<h2 id="ai-tools-h" class="dm-sec-title">Discovery &amp; hardening toolchain</h2>'
         '<div class="dm-sec-actions">'
-        f'<a class="dm-outline-pill" href="{ctx.page("projects")}">All 148 Tool Downloads &rsaquo;</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("projects")}">All 148 Downloads &rsaquo;</a>'
         '</div>'
         '</div>'
-        '<p class="ai-tools-intro">Every survey, threat brief, and redacted field report on this page was collected and verified with custom open tools built by Nuclide Research. Filter by assessment stage to download SHA-384 verified source archives directly.</p>'
         '<div class="dm-pill-strip" id="ai-tools-stages" role="group" aria-label="Filter AI security tools by pipeline stage">'
         '<button type="button" class="filter-pill is-active" data-tool-stage="all" aria-pressed="true">All (37)</button>'
         '<button type="button" class="filter-pill" data-tool-stage="discover" aria-pressed="false">01 Discover (6)</button>'
@@ -2550,11 +2545,11 @@ def body_ai_infra(ctx: Ctx) -> str:
 def body_ablation(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
-        "ABL\u2200TION + GEM",
-        "Static and symbolic analysis across 39+ architectures with 91.26% token reduction.",
+        "ABL\u2200TION",
         "",
-        '<a class="dm-pill-white" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/tag/v3.11.0" target="_blank" rel="noopener noreferrer">Download v3.11.0</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("projects")}?program=ablation">Inspect Directory</a>',
+        "",
+        '<a class="dm-pill-white" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/tag/v3.11.0" target="_blank" rel="noopener noreferrer">Download</a>'
+        '<a class="dm-pill-ghost" href="#sec-ablation-explorer">6-Layer Stack</a>',
     )
 
     kpi_strip = (
@@ -2678,11 +2673,11 @@ def body_ablation(ctx: Ctx) -> str:
 def body_capabilities(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
-        "Binary Format Matrix and Open Hardware",
-        "39-ISA container coverage, 0-ULP kernels, and parametric assistive CAD.",
+        "Capabilities",
         "",
-        f'<a class="dm-pill-white" href="{ctx.page("ablation")}">Explore Ablation</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("projects")}">Software Directory</a>',
+        "",
+        f'<a class="dm-pill-white" href="{ctx.page("ablation")}">Ablation</a>'
+        f'<a class="dm-pill-ghost" href="{ctx.page("projects")}">Open Tools</a>',
     )
 
     isa_cards = '<div class="grid-2">' + "".join(
@@ -2732,11 +2727,11 @@ def body_capabilities(ctx: Ctx) -> str:
 def body_equations(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
-        "Unified Equations and Math Labs",
-        "Seventeen operational metacognition formulations and six live client-side solvers.",
+        "Equations",
         "",
-        f'<a class="dm-pill-white" href="{ctx.page("research")}">Read Papers</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("evidence")}">View Benchmarks</a>',
+        "",
+        '<a class="dm-pill-white" href="#sec-eq-evaluators">Run Solvers</a>'
+        f'<a class="dm-pill-ghost" href="{ctx.page("research")}">Read Papers</a>',
     )
 
     eq_cards_html = []
@@ -2936,19 +2931,22 @@ def body_equations(ctx: Ctx) -> str:
 
 
 def body_research(ctx: Ctx) -> str:
-    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg", 480)
+    lead_url = f"{PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/"
+    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 640)
     hero = (
         '<section class="dm-ed-hero" aria-label="Research">'
         f'<div class="dm-ed-hero-caustic" aria-hidden="true">{hero_caustic}</div>'
         '<div class="dm-ed-hero-inner">'
-        '<span class="dm-ed-eyebrow">Research</span>'
-        '<h1 class="dm-ed-title">Verifiable mathematics for reliable autonomous systems</h1>'
+        '<div class="dm-ed-hero-stage"><h1 class="dm-ed-title">Research</h1></div>'
+        '<div class="dm-ed-jump-links">'
+        f'<a class="dm-pill-white" href="{esc(lead_url)}" target="_blank" rel="noopener noreferrer">Read paper</a>'
+        '<a class="dm-pill-ghost" href="#sec-research-archive">40 Papers</a>'
+        '</div>'
         '</div>'
         '</section>'
     )
 
     # Exact DeepMind Institute 50/50 Lead Feature Split Card + 3-Column Breakthroughs Strip
-    lead_url = f"{PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/"
     lead_media = _ultra_media_slot_html(
         ctx,
         "res-collapse",
@@ -3210,11 +3208,10 @@ def body_zoe(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
         "Zoe",
-        "Local operational metacognition, 9-Sister routing, and 3D neuroanatomy.",
         "",
-        '<a class="dm-pill-white" href="#lab-handoff-demo">Lab Vault Demo</a>'
+        "",
+        '<a class="dm-pill-white" href="#sec-zoe-honeycomb">9-Sister Router</a>'
         '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub</a>',
-        note="Computational research instruments only; non-clinical advisory scope.",
     )
 
     zoe_kpis = (
@@ -3445,12 +3442,11 @@ def _render_case_study(
 def body_evidence(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
-        "Cyber-Physical Case Studies and Benchmarks",
-        "646 cyber-physical tests, preserved negative controls, and SHA-384 verification receipts.",
+        "Benchmarks",
         "",
-        f'<a class="dm-pill-white" href="{ctx.page("ablation")}">Explore Ablation</a>'
+        "",
+        '<a class="dm-pill-white" href="#sec-ev-cases">Case Studies</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("research")}">Read Papers</a>',
-        note=MONO_NON_AFFILIATION_NOTICE,
     )
 
     cs1 = _render_case_study(
@@ -3570,12 +3566,13 @@ def body_evidence(ctx: Ctx) -> str:
         band("Metacognition Benchmarks & Negative Controls", "", metacog_table, "ev-metacog"),
         band(
             "Cyber-Physical Case Studies",
-            "Expand any study below for tables, CLI invocations, and static JSON receipts.",
+            "",
             "\n".join([
                 dm_drawer("Case 01: LabVIEW 8.2 PE to Siemens S7-300 MC7", cs1, meta="118 / 118 tests", hid="case-study-1"),
                 dm_drawer("Case 02: EtherType 0x8765 Frame-5740 Race & GMII", cs2, meta="83 / 83 tests", hid="case-study-2"),
                 dm_drawer("Case 03: ZynqMP 4.32 GB Rootfs, 13/13 UIO & PCIe DMA", cs3, meta="256 / 256 tests", hid="case-study-3"),
                 dm_drawer("Case 04: 4-SLR Versal xcvp1802 & MicroBlaze PLM/PSM", cs4, meta="189 / 189 tests", hid="case-study-4"),
+                f'<div class="mono-disclaimer-banner">{esc(MONO_NON_AFFILIATION_NOTICE)}</div>',
             ]),
             "ev-cases",
         ),
@@ -3599,11 +3596,11 @@ def body_evidence(ctx: Ctx) -> str:
 def body_about(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
-        "Channels, Governance, and Contact",
-        "Verified public accounts, direct email, and non-clinical computational research boundaries.",
+        "About",
         "",
-        f'<a class="dm-pill-white" href="mailto:{CONTACT}">Email {CONTACT}</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("projects")}">180 Open Tools</a>',
+        "",
+        f'<a class="dm-pill-white" href="mailto:{CONTACT}">Contact</a>'
+        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub</a>',
     )
 
     channel_rows = "".join(
@@ -3661,11 +3658,11 @@ def body_about(ctx: Ctx) -> str:
 def body_certifications(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
-        "Certifications and Training Archive",
-        "126 earned certifications across federal cyber academies, emergency management institutes, and the United States Army.",
+        "Certifications",
         "",
-        '<a class="dm-pill-white" href="#sec-certs-explorer">Browse 126 Credentials</a>'
-        '<a class="dm-pill-ghost" href="#sec-certs-export">Export Summary</a>',
+        "",
+        '<a class="dm-pill-white" href="#sec-certs-explorer">Browse 126</a>'
+        '<a class="dm-pill-ghost" href="#sec-certs-export">Export Brief</a>',
     )
 
     explorer_html = (
