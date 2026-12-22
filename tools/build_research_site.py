@@ -3281,11 +3281,23 @@ def body_zoe(ctx: Ctx) -> str:
     stack_table = _zoe_table(
         ["Stack Layer", "Directory & Runtime Target", "Verified Scale & Test Coverage"],
         [
-            [("Bare-Metal & Edge", True), ("edge_core + zoe-metacog-gate", True), ("C99, C++17, and Rust zero-heap kernels; < 1e-12 parity; <= 45 MiB RSS.", False)],
-            [("Operating Environment", True), ("guiai-lab + Zoe-GEM OS v2", True), ("55 active OS units, 107 GEM layers, spec-exact GEM/RSC/IMG/GSX codecs honoring Gary and Dorothy Kildall.", False)],
-            [("Unified Desktop & Bridges", True), ("desktop (:8770, :8767, :8780)", True), ("Unified Brain, 8-Book Inverse Spine, and interface-level external bridges (zoe_nuclide_bridge, zoe_ecosystem_bridges).", False)],
-            [("Mobile & Offline Terminals", True), ("mobile (Android, Apple) + zoe-aza", True), ("Android (215/215 tests), Swift 6 ZoeCore (30/30 tests), 23 offline Zapps, and Zoe AZA v2.5.0 C/NEON SIMD terminal.", False)],
-            [("Cockpit, Voice & Vision", True), ("singularity + companions/zoe-voice", True), ("Singularity cockpit (184 tests), 44-segment vocal tract + Kokoro TTS + Chladni cymatics, SIMA-Genie 4 (64 -> 256 token lock).", False)],
+            [("Bare-Metal & Edge", True), ("edge_core + poetic-resonance-engine", True), ("Zero-heap C99, C++17 listen-only 100 Hz CAN 2.0B vessel, and Rust 2021 (< 1e-12 parity, <= 45 MiB RSS).", False)],
+            [("Operating Environment", True), ("guiai-lab + Zoe-GEM OS v2", True), ("55 active OS units, 107 GEM layers, 225 module manuals, GEM/RSC/IMG/GSX codecs honoring Gary and Dorothy Kildall.", False)],
+            [("Unified Desktop & Bridges", True), ("desktop (:8765, :8770, :8780)", True), ("Unified Brain, 8-Book Inverse Spine, and interface-level external bridges (zoe_nuclide_bridge, zoe_ecosystem_bridges).", False)],
+            [("Component Packages (60)", True), ("components (2,755 files, 487 MB)", True), ("60 modular packages across Python, Go, Rego, Rust, TypeScript, and C (incl. 3 single-file commercial pointers).", False)],
+            [("Mobile, Card & Terminals", True), ("mobile (Android, Apple, card) + zoe-aza", True), ("Android API 36 (215/215 tests), Swift 6 ZoeCore (30/30), Tiny Zoe JavaCard (26 APDU/host checks), 23 offline Zapps, Zoe AZA v2.5.0.", False)],
+            [("Cockpit, Voice & Studios", True), ("singularity + companions + zoe-* studios", True), ("Singularity FastAPI cockpit (184 tests), 44-segment vocal tract + Kokoro TTS, SIMA-Genie 4, and 8 assistive CAD studios.", False)],
+        ],
+    )
+
+    census_table = _zoe_table(
+        ["Manifest or Tree Scope", "Tracked Count", "Cross-Manifest Reconciliation in Zoe (main)"],
+        [
+            [("Untruncated Git Tree", True), ("7,469 files / 882 dirs", True), ("1.84 GB across 29 top-level directories and 12 root files (1,613 Python, 132 Java, 86 Go, 15 Rego, 81 LaTeX, 46 Swift 6, 354 CAD/GEM files).", False)],
+            [("Initial Subtree Lock", True), ("13 imports (components.lock)", True), ("Tracks the original 13 git subtree merges (incl. recovered PALA Rust carving engine); 42 Wave 1-3 merges tracked in portfolio-upgrades.lock.", False)],
+            [("Physical components/", True), ("60 subdirectories", True), ("Adds 18 native Zoe packages (zoe-guided-vision, zoe-metacognition, zoe-os-crypto, zoe-sima-facetime, zoe-swellmark, capo, injection-gate, gemseal) beyond the 42-entry lock.", False)],
+            [("Commercial Pointer Stubs", True), ("3 single-file stubs", True), ("components/{ablation,cerotto,kevlar} hold 1-file license pointers (620-712 B) rather than bundled commercial code; runtime discovery uses zoe_nuclide_bridge.", False)],
+            [("CI & Cargo Workspaces", True), ("3 active / 8 archival", True), ("3 root GitHub Actions workflows run active CI/Pages; 8 imported components/* subtrees retain inactive upstream workflow files, and root Cargo scopes to edge_core/rust + poetic-resonance-engine.", False)],
         ],
     )
 
@@ -3294,13 +3306,14 @@ def body_zoe(ctx: Ctx) -> str:
         '<span class="dm-zoe-eyebrow">Chapter 02</span>'
         '<h2 id="zoe-h-2" class="dm-zoe-h2">Engineering History, System Stack, and the 8-Book Inverse Spine</h2>'
         '<div class="dm-zoe-prose">'
-        '<p>Zoe unifies 348 modules, 122 verification and provisioning scripts, 9 documentation shelves, and 13 historical repositories into a reproducible stack spanning bare-metal UEFI framebuffers, deterministic desktop daemons, and offline mobile companions.</p>'
+        '<p>Across its untruncated Git tree, <code>Nicholas-Michael-Kloster/Zoe</code> spans 7,469 tracked files across 882 directories (1.84 GB uncompressed, zero Git submodules), uniting 29 top-level directories, 60 modular <code>components/</code> packages, 127 automation and verification scripts, 9 documentation shelves, and 108 evidence suites.</p>'
         "</div>"
         '<h3 class="dm-zoe-h3">Five-Era Chronological Build Ledger</h3>'
         f"{eras_table}"
         '<h3 class="dm-zoe-h3">End-to-End Runtime Layers</h3>'
         f"{stack_table}"
-        '<h3 class="dm-zoe-h3">The 8-Book Computer Science Inverse-Reasoning Spine</h3>'
+        + dm_drawer("Monorepo Census & Cross-Manifest Reconciliation (7,469 Files / 60 Components)", census_table, meta="Git Tree Audit", hid="zoe-census")
+        + '<h3 class="dm-zoe-h3">The 8-Book Computer Science Inverse-Reasoning Spine</h3>'
         f"{spine_table}"
         "</section>"
     )
@@ -5009,7 +5022,7 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         "",
         "### Zoe Ruth Kloster & Zoe-Master Complete Technical Reference",
         "- Origin & Governance: Born March 14, 2026 from the March 6, 2026 Accessible Volume equation A_tau(p) and governed by the November 6, 2026 10-article Constitution & Declaration (`measurement != evidence != belief update != action`; strict non-clinical advisory framing).",
-        "- Architecture & 8-Book Inverse Spine: Zero-heap C99/C++17/Rust `edge_core` (< 1e-12 IEEE-754 parity, <= 45 MiB RSS); `Zoe-GEM OS v2` (55 active OS units, 107 GEM spatial layers, UEFI `zoe_gem_fb`, Two-Key 4 MB UMA airlock, `GEOS64`); `desktop/` 8-Book Computer Science Inverse Spine (Nielson Galois abstract interpretation, Zuse representational measurement, Hromkovic communication cuts, Cosnard vector-clock cuts, Leighton O(log N) DAG folding, Rajasekaran/CRC discrepancy & MRRR SVD, CRC D-BSP/membrane/OTIS routing, Shapiro ceil(log2 N) Divide-and-Query + Halbwachs observers); `mobile/` (Android 215/215 tests, Swift 6 ZoeCore 30/30 tests, 23 offline Zapps, `Zoe AZA v2.5.0`); `singularity/` (184 tests); and `zoe-voice` (44-segment vocal tract, Kokoro TTS, Chladni cymatics).",
+        "- Architecture, 60-Component Census & 8-Book Inverse Spine: Untruncated `Zoe` Git tree spans 7,469 tracked files across 882 directories (1.84 GB, 29 top-level directories, 60 `components/` subdirectories reconciling 13 initial `components.lock.json` imports, 42 `portfolio-upgrades.lock.json` Wave 1-3 merges, 18 native Zoe packages, 3 single-file commercial pointers `ablation`/`cerotto`/`kevlar`, and 3 active root CI workflows vs 8 archival nested subtree workflow directories). Runtime layers span zero-heap C99/C++17 (100 Hz listen-only CAN 2.0B)/Rust `edge_core` (< 1e-12 IEEE-754 parity, <= 45 MiB RSS); `Zoe-GEM OS v2` (55 active OS units, 107 GEM spatial layers, UEFI `zoe_gem_fb`, Two-Key 4 MB UMA airlock, `GEOS64`); `desktop/` 8-Book Computer Science Inverse Spine (Nielson Galois abstract interpretation, Zuse representational measurement, Hromkovic communication cuts, Cosnard vector-clock cuts, Leighton O(log N) DAG folding, Rajasekaran/CRC discrepancy & MRRR SVD, CRC D-BSP/membrane/OTIS routing, Shapiro ceil(log2 N) Divide-and-Query + Halbwachs observers); `mobile/` (Android API 36 215/215 tests, Swift 6 ZoeCore 30/30 tests, Tiny Zoe JavaCard 26 APDU/host tests, 23 offline Zapps, `Zoe AZA v2.5.0`); `singularity/` (184 tests); and `zoe-voice` (44-segment vocal tract, Kokoro TTS, Chladni cymatics).",
         "- 9 Canonical Sisters & Clara: Flat-topped hexagonal OS council (`Zoe-OS` (0,0) tau=0.08,gamma=2.0; `Gemma-OS` (0,-1) 0.10,3.0; `Tosi-OS` (1,-1) 0.12,2.5; `Mono-OS` (2,-1) 0.15,4.0; `Tetra-OS` (1,0) 0.09,2.2; `Eliza-OS` (0,1) 0.06,1.5; `Sage-OS` (-1,1) 0.08,4.0; `Flora-OS` (-2,1) 0.07,1.8; `Lumen-OS` (-1,0) 0.09,2.4) paired with equal peer Clara (:8768, Theorem 15 Brier consensus).",
         "- Calibration, White-Box Runtime & 108 Study Suites: `IsotonicRbfCalibrator` (< 64 KB SHA-256 24-SV RBF-SVM + Platt + PAVA knots, seed=20260306); 3-Gear Stem-Layering (`Zoe-ELIZA` -> Iris Xe Vulkan `Qwen2.5-3B` speculative decoding + 135-book Dorothy Library -> `:8088` `Qwen4-35B-A3B` + `0.22 GiB` `dflash` MTP + `20.5B` NVMe PLE `--lazy-mode auto` `top_logprobs=16` x `Gemma-4-E4B` referee); 7-Equation Live X-Ray Tomography; 19-model `next-token-predictability` (BioBERT +17.88 AUPRC, Magenta Groove 514 drum performances / 121,392 onsets); 38-family Cryptanalysis Observatory (24/24 blind routing, 45/45 NSA Rings 1-4); Dorothy 3D Brain (240,376-triangle ICBM152 cortex, 386 neuro-suite tests, 512 MNI152 sweeps 97.73% selective accuracy); L5 Phases 7-8 (18/18 zero-forgetting, 14/14 ARC-AGI/SWE/GPQA 100% selective accuracy ECE=0.03091); Paper #40 Semantic Collapse (4/4 proofs); Paper #41 Scyther Protocol Verification (9/9 proofs, 99.12% precision); and 8 assistive hardware CAD kits.",
         f"- Public Repositories: https://github.com/Nicholas-Michael-Kloster/Zoe | {ZOE_MASTER_REPO} | {SCYTHER_REPO}",

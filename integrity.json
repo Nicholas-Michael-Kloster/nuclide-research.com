@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-22T10:16:41Z",
+  "generated_at": "2026-12-22T10:38:34Z",
   "hash_algorithm": "SHA-384",
   "file_count": 128,
-  "merkle_root_sha384": "8664762b487d85eafe9d81b45d11397add0926b5f25a47a22aca1eb6b3399f9c30aa14e61a73cf71f809aca29c9aa582",
+  "merkle_root_sha384": "49f4dd6555139c9c4fb0f3bda720014a0fa2c70f0510c86b60e515e053b26941fee321ca58fb4e780d9dbbdfcf53565b",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -732,10 +732,10 @@
     },
     {
       "path": "llms-full.txt",
-      "size_bytes": 87898,
-      "sha256": "de52eb6a857b06a572a5f236b96d22e0e3fba4ec4b41de89a5803c45bb5796a1",
-      "sha384": "79f6f3f8b905858e815f20f5f3fc5929f87a1c308e8d45812014c412c5f2a8f55b4cde35870d046820a23a7707bd4c57",
-      "sri": "sha384-efbz+LkFhY6BXyD18/xZKfh6HDCOjUWBIBTEEsXyqPVbTN41hw0EaCCiOncHvUxX"
+      "size_bytes": 88436,
+      "sha256": "2c6e98b353a7c696ea52ca9b50f5ca53aeeae8f37edbf585f0bd72b7c2a8c35f",
+      "sha384": "0f5373aa693ddc64bbc91a720cf0485ed0e01641510660cffdb277d7640dfe91d14389ccc4f493c732820e27ddb4a4a2",
+      "sri": "sha384-D1Nzqmk93GS7yRpyDPBIXtDgFkFRBmDP/bJ312QN/pHRQ4nMxPSTxzKCDifdtKSi"
     },
     {
       "path": "llms.txt",
@@ -865,10 +865,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 316910,
-      "sha256": "3070d1b0326daba85509418a477c5370eea56cfed412854b861c98341c72d305",
-      "sha384": "f9900e2b59767e4d7ed4c4ff35eaa06f348868a34375a182c6e142a5d6f91557ce17920848f80b804777b7f10ff08280",
-      "sri": "sha384-+ZAOK1l2fk1+1MT/NeqgbzSIaKNDdaGCxuFCpdb5FVfOF5IISPgLgEd3t/EP8IKA"
+      "size_bytes": 319412,
+      "sha256": "c0aaf52969660be792020f472b9e046b85fcc1c4d99bb126132f966d0acde3ec",
+      "sha384": "75eced720b1f97b9f50b1ae79c96f910966df81100c4a58cec99ac252c0f925749b9d5b777082ef986b87c3440295a21",
+      "sri": "sha384-deztcgsfl7n1CxrnnJb5EJZt+BEAxKWM7JmsJSwPkldJudW3dwgu+Ya4fDRAKVoh"
     },
     {
       "path": "tools/drive_software_manifest.json",
@@ -921,10 +921,10 @@
     },
     {
       "path": "zoe/index.html",
-      "size_bytes": 133271,
-      "sha256": "f4fba7bcf9412a07fca17329d3b5fbe5f52c02cecf3ad8c5d9254ee1ac1a43b1",
-      "sha384": "895dbb11395f2c8fa4664d612cc50eea7ee45d4a642ffd6efc371b4890187ec3327e7a15fec4b1252728d58b59c3b19e",
-      "sri": "sha384-iV27ETlfLI+kZk1hLMUO6n7kXUpkL/1u/DcbSJAYfsMyfnoV/sSxJSco1YtZw7Ge"
+      "size_bytes": 135554,
+      "sha256": "3256f75f733fa5805abcdf04c4f31cc1b4e2408a4791888120f7c4b7fe8246b5",
+      "sha384": "32f3dacf19d3328e0f419038949a058ccb1e89c90d70b5eb5bb2fd18eca35276ecb09baaa7757fa748c5c75876e650ba",
+      "sri": "sha384-MvPazxnTMo4PQZA4lJoFjMseickNcLXrW7L9GOyjUnbssJuqp3V/p0jFx1h25lC6"
     }
   ]
 }
