@@ -219,7 +219,7 @@ test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 3
     ["target=_top", /target=["']_top["']/i],
     ["em dash", /\u2014|&mdash;|&#8212;|&#x2014;/i],
     ["external CDN reference", /(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)/i],
-    ["personal transcript student/member ID leak", /\b(?:1505393089|6656172|1984890|10152708|uvmbu2zw5D)\b/i]
+    ["personal transcript student/member ID leak", /\b(?:1505393089|6656172|1984890|10152708|uvmbu2zw5D|XXXXXX7892)\b/i]
   ];
 
   const salesExts = new Set([".html", ".js", ".mjs", ".css", ".json", ".xml", ".md"]);
@@ -270,7 +270,10 @@ test("All 40 papers (#01..#40), 17 equations (eq01..eq17), 180 tools (148 archiv
   const portfolioHtml = fs.readFileSync(path.join(REPO_ROOT, "portfolio/index.html"), "utf8");
 
   assert.ok(certsJs.includes("NUCLIDE_CERTIFICATIONS"), "nuclide-certifications.js missing global payload");
-  assert.ok(certsJs.includes('"completedTotal": 126') || certsJs.includes('"completedTotal":126'), "nuclide-certifications.js missing 126 verified completed count");
+  assert.ok(certsJs.includes('"completedTotal": 154') || certsJs.includes('"completedTotal":154'), "nuclide-certifications.js missing 154 verified completed count");
+  assert.ok(certsJs.includes('"femaEmiCount": 50') || certsJs.includes('"femaEmiCount":50'), "nuclide-certifications.js missing 50 FEMA EMI certifications count");
+  assert.ok(portfolioHtml.includes('id="pf-fema-app"'), "portfolio/index.html missing 50-course FEMA EMI explorer");
+  assert.equal((portfolioHtml.match(/data-fema-cat="/g) || []).length, 50, "portfolio/index.html must contain all 50 FEMA EMI course rows");
   assert.ok(certsJs.includes('"dc3TranscriptRows": 109') || certsJs.includes('"dc3TranscriptRows":109'), "nuclide-certifications.js missing 109 DC3 transcript rows");
   assert.ok(certsHtml.includes("assets/nuclide-certifications.js"), "certifications/index.html missing nuclide-certifications.js");
   assert.ok(researchHtml.includes("https://papers.nuclide-research.com/"), "research/index.html missing papers.nuclide-research.com link");
@@ -579,7 +582,7 @@ test("Certifications JS records and certifications/index.html visible text & cre
   const payloadMatch = certsJsRaw.match(/globalScope\.NUCLIDE_CERTIFICATIONS\s*=\s*(\{[\s\S]*?\n\s*\});/);
   assert.ok(payloadMatch, "assets/nuclide-certifications.js missing parseable NUCLIDE_CERTIFICATIONS JSON object");
   const certsPayload = JSON.parse(payloadMatch[1]);
-  assert.ok(Array.isArray(certsPayload.records) && certsPayload.records.length === 168, "Expected 168 records in NUCLIDE_CERTIFICATIONS.records");
+  assert.ok(Array.isArray(certsPayload.records) && certsPayload.records.length === 196, "Expected 196 records in NUCLIDE_CERTIFICATIONS.records");
 
   for (let i = 0; i < certsPayload.records.length; i += 1) {
     const rec = certsPayload.records[i];

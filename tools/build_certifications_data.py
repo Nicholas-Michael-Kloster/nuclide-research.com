@@ -25,6 +25,7 @@ FORBIDDEN_PII_TOKENS = (
     "1984890",
     "10152708",
     "uvmbu2zw5D",
+    "7892",
 )
 
 DC3_DOMAIN_RULES: list[tuple[str, tuple[str, ...]]] = [
@@ -81,6 +82,8 @@ def normalize_dc3_title(title: str) -> str:
         return "Industrial Control Systems and Supervisory Control and Data Acquisition Basics"
     if t == "IT Disaster Recovery Planning":
         return "Information Technology Disaster Recovery Planning"
+    if t == "Windows Forensic Artifacts: Evidence of Program Execution":
+        return "Windows Forensic Records: Evidence of Program Execution"
     return t
 
 
@@ -278,28 +281,56 @@ CISA_INL = [
 ]
 
 FEMA_EMI = [
-    ("IS-00245.b", "Introduction to the Federal Priorities and Allocations System", "2024-10-04", "0.10 CEU"),
+    ("IS-00005.a", "An Introduction to Hazardous Materials", "2024-02-06", "1.00 CEU"),
     ("IS-00018.24", "Equal Employment Opportunity Employee Course", "2024-02-15", "0.10 CEU"),
     ("IS-00021.24", "Civil Rights and Disaster Assistance", "2024-02-15", "0.10 CEU"),
-    ("IS-00037.24", "Managerial Safety and Health", "2024-02-15", "0.20 CEU"),
-    ("IS-00075", "Military Resources in Emergency Management", "2024-02-15", "0.20 CEU"),
-    ("IS-00240.c", "Leadership and Influence", "2024-02-15", "0.30 CEU"),
     ("IS-00029.a", "Public Information Officer Awareness", "2024-02-14", "0.70 CEU"),
-    ("IS-00241.c", "Decision Making and Problem Solving", "2024-02-14", "0.20 CEU"),
     ("IS-00036.a", "Preparedness for Child Care Providers", "2024-02-13", "0.20 CEU"),
-    ("IS-00005.a", "An Introduction to Hazardous Materials", "2024-02-06", "1.00 CEU"),
-    ("IS-00242.c", "Effective Communication", "2024-02-06", "0.80 CEU"),
-    ("IS-00315.a", "Community Emergency Response Team and Incident Command System", "2024-02-06", "0.20 CEU"),
-    ("IS-00144.a", "Telecommunicator Emergency Response Taskforce Basic Course", "2024-02-04", "0.30 CEU"),
+    ("IS-00037.24", "Managerial Safety and Health", "2024-02-15", "0.20 CEU"),
     ("IS-00042.a", "Social Media in Emergency Management", "2024-02-02", "0.30 CEU"),
+    ("IS-00075", "Military Resources in Emergency Management", "2024-02-15", "0.20 CEU"),
+    ("IS-00100.c", "Introduction to Incident Command System", "2023-02-14", "0.20 CEU"),
+    ("IS-00103", "Geospatial Information Systems Specialist", "2024-01-28", "0.20 CEU"),
+    ("IS-00144.a", "Telecommunicator Emergency Response Taskforce Basic Course", "2024-02-04", "0.30 CEU"),
+    ("IS-00200.c", "Basic Incident Command System for Initial Response", "2023-02-14", "0.40 CEU"),
+    ("IS-00230.e", "Fundamentals of Emergency Management", "2024-01-30", "0.60 CEU"),
     ("IS-00235.c", "Emergency Planning", "2024-02-02", "0.50 CEU"),
     ("IS-00238", "Critical Concepts of Supply Chain Flow and Resilience", "2024-02-02", "0.20 CEU"),
-    ("IS-00230.c", "Fundamentals of Emergency Management", "2024-01-30", "0.60 CEU"),
+    ("IS-00240.c", "Leadership and Influence", "2024-02-15", "0.30 CEU"),
+    ("IS-00241.c", "Decision Making and Problem Solving", "2024-02-14", "0.20 CEU"),
+    ("IS-00242.c", "Effective Communication", "2024-02-06", "0.80 CEU"),
+    ("IS-00245.b", "Introduction to the Federal Priorities and Allocations System", "2023-10-04", "0.10 CEU"),
     ("IS-00247.b", "Integrated Public Alert and Warning System for Alert Originators", "2024-01-30", "0.20 CEU"),
-    ("IS-00251.a", "Integrated Public Alert and Warning System for Administrators", "2024-01-30", "0.20 CEU"),
-    ("IS-00103", "Geospatial Information Systems Specialist", "2024-01-28", "0.20 CEU"),
-    ("IS-00100.c", "Introduction to Incident Command System", "2023-02-14", "0.20 CEU"),
-    ("IS-00200.c", "Basic Incident Command System for Initial Response", "2023-02-14", "0.40 CEU"),
+    ("IS-00251.a", "Integrated Public Alert and Warning System for Alerting Administrators", "2024-01-30", "0.20 CEU"),
+    ("IS-00315.a", "Community Emergency Response Team and Incident Command System", "2024-01-28", "0.20 CEU"),
+    ("IS-00317.a", "Introduction to Community Emergency Response Teams", "2024-01-28", "0.20 CEU"),
+    ("IS-00325", "Earthquake Basics: Science, Risk, and Mitigation", "2024-02-14", "0.10 CEU"),
+    ("IS-00329.a", "State Mitigation Planning Training", "2024-02-14", "0.40 CEU"),
+    ("IS-00363", "Introduction to Emergency Management for Higher Education", "2024-02-06", "0.30 CEU"),
+    ("IS-00453", "Introduction to Homeland Security Planning", "2024-01-26", "0.25 CEU"),
+    ("IS-00700.b", "An Introduction to the National Incident Management System", "2023-02-14", "0.40 CEU"),
+    ("IS-00800.d", "National Response Framework, An Introduction", "2023-02-14", "0.30 CEU"),
+    ("IS-00860.c", "The National Infrastructure Protection Plan, An Introduction", "2024-01-26", "0.20 CEU"),
+    ("IS-00870.a", "Dams Sector: Crisis Management", "2024-01-26", "0.20 CEU"),
+    ("IS-00871.a", "Dams Sector: Security Awareness", "2023-10-04", "0.20 CEU"),
+    ("IS-00872.a", "Dams Sector: Protective Measures", "2024-01-29", "0.20 CEU"),
+    ("IS-00908", "Emergency Management for Senior Officials", "2024-01-28", "0.10 CEU"),
+    ("IS-00913.a", "Critical Infrastructure Security and Resilience: Achieving Results Through Partnership and Collaboration", "2024-01-26", "0.20 CEU"),
+    ("IS-00915", "Protecting Critical Infrastructure Against Insider Threats", "2024-01-26", "0.10 CEU"),
+    ("IS-00916", "Critical Infrastructure Security: Theft and Diversion - What You Can Do", "2024-01-28", "0.10 CEU"),
+    ("IS-00922.a", "Applications of Geospatial Information Systems for Emergency Management", "2024-01-28", "0.30 CEU"),
+    ("IS-00951", "Department of Homeland Security Radio Interoperability", "2023-10-04", "Completed"),
+    ("IS-01024", "Water and Wastewater Treatment System Considerations", "2024-01-28", "0.30 CEU"),
+    ("IS-01103.a", "Elevation Certificate for Surveyors", "2024-11-06", "0.20 CEU"),
+    ("IS-01151", "Blue Campaign Disaster Responder Training", "2024-01-26", "0.00 CEU"),
+    ("IS-01200", "Telecommunicator Emergency Response Taskforce Team Leader Course", "2024-02-13", "0.40 CEU"),
+    ("IS-02200", "Basic Emergency Operations Center Functions", "2023-09-30", "0.40 CEU"),
+    ("IS-02500", "National Prevention Framework, An Introduction", "2024-02-06", "0.20 CEU"),
+    ("IS-02600", "National Protection Framework, An Introduction", "2024-02-06", "0.30 CEU"),
+    ("IS-02700", "National Mitigation Framework, An Introduction", "2024-02-06", "0.30 CEU"),
+    ("IS-02900.a", "National Disaster Recovery Framework Overview", "2024-01-29", "0.30 CEU"),
+    ("IS-02901", "Introduction to Community Lifelines", "2024-02-13", "0.10 CEU"),
+    ("IS-02905", "Coordinating Health and Social Services Recovery", "2024-02-13", "Completed"),
 ]
 
 TEEX_CERTIFIED = [
@@ -423,7 +454,7 @@ def main() -> int:
             "dc3InProgressUnique": dc3_stats["uniqueInProgressOnly"],
             "cisaInlCount": len(CISA_INL),
             "femaEmiCount": len(FEMA_EMI),
-            "femaTotalCeus": "6.90",
+            "femaTotalCeus": "13.25",
             "teexCertifiedCount": len(TEEX_CERTIFIED),
             "teexEnrolledCount": len(TEEX_ENROLLED_PARTIAL),
             "federalIndustryCount": len(FEDERAL_AND_INDUSTRY),

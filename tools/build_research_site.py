@@ -9,7 +9,7 @@ Pure Python 3 standard library. Generates all 12 static HTML routes, `sitemap.xm
   - AI Security (37 tools, 33 domains, 111 platforms, 12 Threat Briefs, 537 findings)
   - 40 research papers (#01-#40), 17 equations + 6 live solvers, Ablation 39-ISA stack,
     Zoe 9-Sister Honeycomb router + Dorothy 3D Brain + Lab Vault redaction,
-    126 verified credentials, and 26 interface views
+    154 verified credentials, and 26 interface views
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
     and all 7 constitutional invariants.
 """
@@ -115,7 +115,7 @@ PAGES = [
         "portfolio/index.html",
         "portfolio",
         "Portfolio | Nuclide Research",
-        "Security and AI systems portfolio of Nicholas Michael Kloster: 6 assigned CVEs, CISA ICSA-25-140-11, 4 Cisco hardening credits, military leadership record, and SafeConvert.",
+        "Security and AI systems portfolio of Nicholas Michael Kloster: 6 assigned CVEs, CISA ICSA-25-140-11, 4 Cisco hardening credits, 50 FEMA Emergency Management Institute certifications, military leadership record, and SafeConvert.",
     ),
     (
         "projects",
@@ -185,7 +185,7 @@ PAGES = [
         "certifications/index.html",
         "portfolio",
         "Certifications | Nuclide Research",
-        "126 earned certifications held by Nicholas Michael Kloster across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, and the United States Army.",
+        "154 earned certifications held by Nicholas Michael Kloster across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, and the United States Army.",
     ),
 ]
 
@@ -2129,6 +2129,69 @@ def body_home(ctx: Ctx) -> str:
     ])
 
 
+FEMA_DOMAIN_LABELS: dict[str, str] = {
+    "ics-nims": "ICS, NIMS & EOC",
+    "frameworks": "National Frameworks",
+    "infra": "Critical Infrastructure",
+    "comms-gis": "Comms, IPAWS & GIS",
+    "mitigation": "Mitigation & HazMat",
+    "leadership": "Leadership & Governance",
+}
+
+FEMA_EMI_50: list[tuple[str, str, str, str, str]] = [
+    ("IS-00005.a", "An Introduction to Hazardous Materials", "mitigation", "2/6/2024", "1.00"),
+    ("IS-00018.24", "FEMA EEO Employee Course 2024", "leadership", "2/15/2024", "0.10"),
+    ("IS-00021.24", "Civil Rights and FEMA Disaster Assistance 2024", "leadership", "2/15/2024", "0.10"),
+    ("IS-00029.a", "Public Information Officer Awareness", "comms-gis", "2/14/2024", "0.70"),
+    ("IS-00036.a", "Preparedness for Child Care Providers", "mitigation", "2/13/2024", "0.20"),
+    ("IS-00037.24", "Managerial Safety and Health 2024", "leadership", "2/15/2024", "0.20"),
+    ("IS-00042.a", "Social Media in Emergency Management", "comms-gis", "2/2/2024", "0.30"),
+    ("IS-00075", "Military Resources in Emergency Management", "leadership", "2/15/2024", "0.20"),
+    ("IS-00100.c", "Introduction to Incident Command System, ICS-100", "ics-nims", "2/14/2023", "0.20"),
+    ("IS-00103", "Geospatial Information Systems Specialist (GISS)", "comms-gis", "1/28/2024", "0.20"),
+    ("IS-00144.a", "TERT Basic Course", "comms-gis", "2/4/2024", "0.30"),
+    ("IS-00200.c", "Basic Incident Command System for Initial Response ICS-200", "ics-nims", "2/14/2023", "0.40"),
+    ("IS-00230.e", "Fundamentals of Emergency Management", "ics-nims", "1/30/2024", "0.60"),
+    ("IS-00235.c", "Emergency Planning", "frameworks", "2/2/2024", "0.50"),
+    ("IS-00238", "Critical Concepts of Supply Chain Flow and Resilience", "infra", "2/2/2024", "0.20"),
+    ("IS-00240.c", "Leadership and Influence", "leadership", "2/15/2024", "0.30"),
+    ("IS-00241.c", "Decision Making and Problem Solving", "leadership", "2/14/2024", "0.20"),
+    ("IS-00242.c", "Effective Communication", "leadership", "2/6/2024", "0.80"),
+    ("IS-00245.b", "Introduction to the Federal Priorities and Allocations System", "leadership", "10/4/2023", "0.10"),
+    ("IS-00247.b", "Integrated Public Alert and Warning System (IPAWS) for Alert Originators", "comms-gis", "1/30/2024", "0.20"),
+    ("IS-00251.a", "Integrated Public Alert and Warning System (IPAWS) for Alerting Administrators", "comms-gis", "1/30/2024", "0.20"),
+    ("IS-00315.a", "CERT and the Incident Command System (ICS)", "ics-nims", "1/28/2024", "0.20"),
+    ("IS-00317.a", "Introduction to Community Emergency Response Team (CERTs)", "ics-nims", "1/28/2024", "0.20"),
+    ("IS-00325", "Earthquake Basics: Science Risk and Mitigation", "mitigation", "2/14/2024", "0.10"),
+    ("IS-00329.a", "State Mitigation Planning Training", "mitigation", "2/14/2024", "0.40"),
+    ("IS-00363", "Introduction to Emergency Management for Higher Education", "mitigation", "2/6/2024", "0.30"),
+    ("IS-00453", "Introduction to Homeland Security Planning", "frameworks", "1/26/2024", "0.25"),
+    ("IS-00700.b", "An Introduction to the National Incident Management System", "ics-nims", "2/14/2023", "0.40"),
+    ("IS-00800.d", "National Response Framework, An Introduction", "frameworks", "2/14/2023", "0.30"),
+    ("IS-00860.c", "The National Infrastructure Protection Plan, An Introduction", "infra", "1/26/2024", "0.20"),
+    ("IS-00870.a", "Dams Sector: Crisis Management", "infra", "1/26/2024", "0.20"),
+    ("IS-00871.a", "Dams Sector: Security Awareness", "infra", "10/4/2023", "0.20"),
+    ("IS-00872.a", "Dams Sector: Protective Measures", "infra", "1/29/2024", "0.20"),
+    ("IS-00908", "Emergency Management for Senior Officials", "ics-nims", "1/28/2024", "0.10"),
+    ("IS-00913.a", "Critical Infrastructure Security and Resilience: Achieving Results through Partnership and Collaboration", "infra", "1/26/2024", "0.20"),
+    ("IS-00915", "Protecting Critical Infrastructure Against Insider Threats", "infra", "1/26/2024", "0.10"),
+    ("IS-00916", "Critical Infrastructure Security: Theft and Diversion - What You Can Do", "infra", "1/28/2024", "0.10"),
+    ("IS-00922.a", "Applications of GIS for Emergency Management", "comms-gis", "1/28/2024", "0.30"),
+    ("IS-00951", "DHS Radio Interoperability", "comms-gis", "10/4/2023", "Completed"),
+    ("IS-01024", "Water and Wastewater Treatment System Considerations", "infra", "1/28/2024", "0.30"),
+    ("IS-01103.a", "Elevation Certificate for Surveyors", "mitigation", "11/6/2024", "0.20"),
+    ("IS-01151", "Blue Campaign Disaster Responder Training", "mitigation", "1/26/2024", "0.00"),
+    ("IS-01200", "TERT Team Leader Course", "comms-gis", "2/13/2024", "0.40"),
+    ("IS-02200", "Basic Emergency Operations Center Functions", "ics-nims", "9/30/2023", "0.40"),
+    ("IS-02500", "National Prevention Framework, An Introduction", "frameworks", "2/6/2024", "0.20"),
+    ("IS-02600", "National Protection Framework, An Introduction", "frameworks", "2/6/2024", "0.30"),
+    ("IS-02700", "National Mitigation Framework, An Introduction", "frameworks", "2/6/2024", "0.30"),
+    ("IS-02900.a", "National Disaster Recovery Framework (NDRF) Overview", "frameworks", "1/29/2024", "0.30"),
+    ("IS-02901", "Introduction to Community Lifelines", "frameworks", "2/13/2024", "0.10"),
+    ("IS-02905", "Coordinating Health and Social Services Recovery", "mitigation", "2/13/2024", "Completed"),
+]
+
+
 def body_portfolio(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
@@ -2176,10 +2239,58 @@ def body_portfolio(ctx: Ctx) -> str:
              "Former Louisiana GETS/WPS Administrator, ITDRC volunteer, NFPA and former FBI InfraGard member.",
              featured=True, code="Infrastructure"),
         card("Verified Credentials",
-             "Completed 62 DoD Cyber Crime Center, 17 CISA/INL, 22 FEMA, 6 TEEX, CompTIA Network+, and Army courses.",
+             "Completed 62 DoD Cyber Crime Center, 50 FEMA EMI, 17 CISA/INL, 6 TEEX, CompTIA Network+, and Army courses (154 earned credentials).",
              f'{btn(ctx, "certifications", "Certifications", "btn-secondary")}',
              featured=True, code="Credentials"),
     ]) + '</div>'
+
+    fema_counts: dict[str, int] = {}
+    fema_rows = []
+    for idx, (code, ctitle, dkey, cdate, cceu) in enumerate(FEMA_EMI_50, 1):
+        fema_counts[dkey] = fema_counts.get(dkey, 0) + 1
+        dlbl = FEMA_DOMAIN_LABELS.get(dkey, dkey)
+        fema_rows.append(
+            f'<tr data-fema-cat="{esc(dkey)}">'
+            f'<td class="mono-cell"><strong>{esc(code)}</strong></td>'
+            f'<td><strong>{esc(ctitle)}</strong></td>'
+            f'<td><span class="tag-badge tag-badge-emerald">{esc(dlbl)}</span></td>'
+            f'<td class="mono-cell">{esc(cdate)}</td>'
+            f'<td class="mono-cell">{esc(cceu)}</td>'
+            '</tr>'
+        )
+
+    fema_pills = [
+        f'<button type="button" class="filter-pill is-active" data-fema-filter="all" aria-pressed="true">All ({len(FEMA_EMI_50)})</button>'
+    ]
+    for dkey, dlbl in FEMA_DOMAIN_LABELS.items():
+        fema_pills.append(
+            f'<button type="button" class="filter-pill" data-fema-filter="{esc(dkey)}" aria-pressed="false">{esc(dlbl)} ({fema_counts.get(dkey, 0)})</button>'
+        )
+
+    fema_section = (
+        '<div id="pf-fema-app">'
+        '<div class="filter-bar">'
+        '<div class="filter-top">'
+        '<label class="sr-only" for="pf-fema-search">Search FEMA course code, title, or domain</label>'
+        '<input id="pf-fema-search" class="text-input" type="search" placeholder="Search course code, title, or domain (e.g., IS-00870.a, IPAWS, Dams, NIMS)...">'
+        '<button type="button" id="pf-fema-reset" class="btn-inline-sm">Reset</button>'
+        '<span id="pf-fema-count" class="filter-count" aria-live="polite">50 of 50 FEMA EMI certifications (13.25+ CEUs)</span>'
+        '</div>'
+        '<div class="filter-pills" role="group" aria-label="Filter FEMA certifications by emergency management domain">'
+        + "".join(fema_pills)
+        + '</div></div>'
+        '<div class="table-wrap"><table class="cmp-table">'
+        '<thead><tr>'
+        '<th scope="col">Course Code</th>'
+        '<th scope="col">Course Title</th>'
+        '<th scope="col">Domain</th>'
+        '<th scope="col">Date Completed</th>'
+        '<th scope="col">CEU</th>'
+        '</tr></thead>'
+        f'<tbody id="pf-fema-body">{"".join(fema_rows)}</tbody></table></div>'
+        '<p class="eq-metric-note mt-10">U.S. Department of Homeland Security, FEMA Emergency Management Institute, Independent Study Program (Transcript Date: 11/11/2024; 50 completed courses; 13.25 documented CEUs across 48 entries, with CEU lines for IS-00951 and IS-02905 cropped on transcript capture; student identifier omitted).</p>'
+        '</div>'
+    )
 
     record_grid = (
         '<div class="grid-2">'
@@ -2262,6 +2373,7 @@ def body_portfolio(ctx: Ctx) -> str:
         hero,
         band("Disclosures", "", cve_section, "pf-cves"),
         band("Service & Credentials", "", service_grid, "pf-service"),
+        band("FEMA Emergency Management Institute", "", fema_section, "pf-fema"),
         dm_drawer("Record & Accounts", record_grid, meta="", hid="pf-record"),
         band("SafeConvert", "", safeconvert_bench, "pf-safeconvert"),
         band("Summary", "", dossier_builder, "pf-dossier"),
@@ -2273,6 +2385,7 @@ def body_portfolio(ctx: Ctx) -> str:
         [
             ("sec-pf-cves", "Disclosures"),
             ("sec-pf-service", "Service"),
+            ("sec-pf-fema", "FEMA (50)"),
             ("sec-pf-record", "Record"),
             ("sec-pf-safeconvert", "SafeConvert"),
             ("sec-pf-dossier", "Summary"),
@@ -4415,7 +4528,7 @@ def body_certifications(ctx: Ctx) -> str:
         '<label class="sr-only" for="certs-search">Search certification title or issuing authority</label>'
         '<input id="certs-search" class="text-input" type="search" placeholder="Search certification title or issuing authority...">'
         '<button type="button" id="certs-reset" class="btn-inline-sm">Reset</button>'
-        '<span id="certs-count" class="filter-count" aria-live="polite">126 of 126 credentials</span>'
+        '<span id="certs-count" class="filter-count" aria-live="polite">154 of 154 credentials</span>'
         '</div>'
         '<div class="filter-pills" role="group" aria-label="Filter credentials by issuing authority">'
         '<button type="button" class="filter-pill is-active" data-cert-agency="all" aria-pressed="true">All</button>'
@@ -4554,7 +4667,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "certifications": [
         (
             "What credentials are listed in Certifications?",
-            "The directory lists 126 earned certifications and training credentials held by Nicholas Michael Kloster across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, and the United States Army, with personal identifiers excluded.",
+            "The directory lists 154 earned certifications and training credentials held by Nicholas Michael Kloster across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, and the United States Army, with personal identifiers excluded.",
         ),
     ],
 }
@@ -4817,7 +4930,7 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
                 "hasCredential": [
                     {"@type": "EducationalOccupationalCredential", "name": "Department of Defense Cyber Crime Center, Cyber Training Academy (62 Certifications)"},
                     {"@type": "EducationalOccupationalCredential", "name": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory Industrial Control Systems Curriculum (17 Certifications)"},
-                    {"@type": "EducationalOccupationalCredential", "name": "Federal Emergency Management Agency, Emergency Management Institute Independent Study (22 Certifications)"},
+                    {"@type": "EducationalOccupationalCredential", "name": "Federal Emergency Management Agency, Emergency Management Institute Independent Study (50 Certifications)"},
                     {"@type": "EducationalOccupationalCredential", "name": "Texas A&M Engineering Extension Service Cybersecurity and Critical Infrastructure (6 Certifications)"},
                     {"@type": "EducationalOccupationalCredential", "name": "CompTIA Network+ through United States Army Communications-Electronics Command"},
                     {"@type": "EducationalOccupationalCredential", "name": "Defense Counterintelligence and Security Agency Industrial Security Basics"},
@@ -5317,7 +5430,7 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         "",
         "## Core Surfaces & Capabilities",
         f"- [Nuclide Research]({CANON_WWW}/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) alongside Resolving Multi-LLM Semantic Collapse, Scyther Protocol Verification, the 19-model next-token-predictability benchmark, Ablation, and Zoe.",
-        f"- [Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.",
+        f"- [Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088), four Cisco ISE hardening credits, and 50 Federal Emergency Management Institute Independent Study certifications.",
         f"- [Tools]({CANON_WWW}/projects): 180 security and AI research tools (public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.",
         f"- [AI Security]({CANON_WWW}/ai-infra): 37 integrated discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.",
         f"- [ABL\u2200TION]({CANON_WWW}/ablation): AI-assisted reverse engineering (AIARE) framework for compiled software and firmware across 39+ processor architectures, 6-layer cyber-physical stack (646/646 verified tests), security protocol checker, and built-in Zoe confidence gating (`ablation zoe-re` / `zoe-partition`, 91.26% to 95.04% token reduction). No separate Zoe install required.",
@@ -5327,7 +5440,7 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         f"- [Benchmarks]({CANON_WWW}/evidence): Four cyber-physical reverse-engineering case studies, AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification.",
         f"- [Capabilities]({CANON_WWW}/capabilities): 39-ISA container coverage, 0-ULP six-runtime reference kernels, SafeConvert, and maison-zoe-hardware CAD kits.",
         f"- [About]({CANON_WWW}/about): Public channels, direct email addresses, and non-clinical scope boundaries.",
-        f"- [Certifications]({CANON_WWW}/certifications): 126 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, International Council of E-Commerce Consultants, and the United States Army, with personal identifiers excluded.",
+        f"- [Certifications]({CANON_WWW}/certifications): 154 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, International Council of E-Commerce Consultants, and the United States Army, with personal identifiers excluded.",
         f"- [HTML Papers Index]({CANON_WWW}/papers): Plain-HTML index linking 42 crawlable paper pages.",
         "",
         "## All 42 Research Papers",
@@ -5429,7 +5542,7 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         "- Assigned CVEs (6): CVE-2026-76420 (CVSS 9.0 Critical, Cisco Secure FMC), CVE-2025-4364 (CVSS 8.7 High, CISA ICS Advisory ICSA-25-140-11), CVE-2026-76412 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76413 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76447 (CVSS 5.3, Cisco ISE), CVE-2026-20241 (CVSS 5.3, Cisco ISE).",
         "- Cisco ISE Hardening Credits (4): CSCww29079, CSCwu43439, CSCww36036, CSCww36081.",
         f"- AI Security: 37 discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports ({CANON_WWW}/ai-infra).",
-        f"- Verified Credentials & Military Education (126 Completed Credentials, {CANON_WWW}/certifications): 62 Department of Defense Cyber Crime Center courses, 17 Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory industrial control systems courses, 22 Federal Emergency Management Agency Emergency Management Institute courses, 6 Texas A&M Engineering Extension Service certificates, CompTIA Network+ through United States Army Communications-Electronics Command, Control Systems Security Master Professional, Defense Counterintelligence and Security Agency Industrial Security Basics, International Council of E-Commerce Consultants Ethical Hacking Essentials, 3 Defense Acquisition University courses, United States Army Staff Sergeant leadership education (two Afghanistan deployments, Army Commendation Medal with Combat C Device, Northern Warfare Training Center Basic Military Mountaineer Top Graduate, Master Resilience Trainer), Louisiana Government Emergency Telecommunications Service and Wireless Priority Service Program Administrator, and Information Technology Disaster Resource Center Volunteer.",
+        f"- Verified Credentials & Military Education (154 Completed Credentials, {CANON_WWW}/certifications): 62 Department of Defense Cyber Crime Center courses, 50 Federal Emergency Management Agency Emergency Management Institute courses, 17 Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory industrial control systems courses, 6 Texas A&M Engineering Extension Service certificates, CompTIA Network+ through United States Army Communications-Electronics Command, Control Systems Security Master Professional, Defense Counterintelligence and Security Agency Industrial Security Basics, International Council of E-Commerce Consultants Ethical Hacking Essentials, 3 Defense Acquisition University courses, United States Army Staff Sergeant leadership education (two Afghanistan deployments, Army Commendation Medal with Combat C Device, Northern Warfare Training Center Basic Military Mountaineer Top Graduate, Master Resilience Trainer), Louisiana Government Emergency Telecommunications Service and Wireless Priority Service Program Administrator, and Information Technology Disaster Resource Center Volunteer.",
         "- SafeConvert (Humanitarian Safety Utility): Zero-network offline unit converter with WebCrypto AES-256-GCM vault design and < 1 ms Escape zeroization (https://github.com/Nicholas-Michael-Kloster/SafeConvert).",
         "",
         "## 2. Frequently Asked Questions",
@@ -5440,7 +5553,7 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         "A: Shannon's -(1 + ln tau) density diverges as tau approaches 0, so residual probability mass across 150,000+ tail tokens inflates entropy and causes a confident 65% winner to score 4.26x higher entropy than a three-way tie. Accessible Volume A_tau(p) and 1-Lipschitz quartic sharpness M_4^(1/4) suppress tail noise at O(N^-3) with zero log() calls (Papers #19-#25).",
         "",
         "Q: Where are Nicholas Michael Kloster's research papers and verified credentials hosted?",
-        f"A: Nuclide Research hosts all 41 research papers with Highwire Press Google Scholar tags, Schema.org ScholarlyArticle JSON-LD, and searchable < 5 MB PDFs at {PAPERS_ORIGIN}/ and as 41 HTML pages at {CANON_WWW}/papers, consolidates the full Zoe reference in {ZOE_MASTER_REPO}, and archives all 126 verified credentials at {CANON_WWW}/certifications.",
+        f"A: Nuclide Research hosts all 41 research papers with Highwire Press Google Scholar tags, Schema.org ScholarlyArticle JSON-LD, and searchable < 5 MB PDFs at {PAPERS_ORIGIN}/ and as 41 HTML pages at {CANON_WWW}/papers, consolidates the full Zoe reference in {ZOE_MASTER_REPO}, and archives all 154 verified credentials at {CANON_WWW}/certifications.",
         "",
         "Q: Is Nuclide Research software clinical or commercial?",
         f"A: No. Zero items are for sale. All software enforces non-clinical invariants: {CONSTITUTIONAL}.",

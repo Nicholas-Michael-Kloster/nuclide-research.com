@@ -157,12 +157,20 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "drawer": [drawer_visible, drawer_rows, drawer_actions, drawer_sub_open, drawer_closed],
     }
 
-    # 1. /portfolio/: 10-CVE Filter + SafeConvert <1 ms Escape Zeroization + Recruiter Dossier JSON/Text Builder
+    # 1. /portfolio/: 10-CVE Filter + 50-Course FEMA EMI Filter/Search + SafeConvert <1 ms Escape Zeroization + Recruiter Dossier JSON/Text Builder
     page.goto(f"{base_url}/portfolio/", wait_until="networkidle")
     page.locator('[data-cve-filter="critical-high"]').click()
     cve_txt = page.locator("#pf-cve-count").inner_text().strip()
     page.locator('[data-cve-filter="all"]').click()
     cve_all_txt = page.locator("#pf-cve-count").inner_text().strip()
+
+    fema_total_rows = page.locator("#pf-fema-body tr").count()
+    page.locator('[data-fema-filter="infra"]').click()
+    fema_infra_txt = page.locator("#pf-fema-count").inner_text().strip()
+    page.fill("#pf-fema-search", "IS-00870.a")
+    fema_dams_txt = page.locator("#pf-fema-count").inner_text().strip()
+    page.locator("#pf-fema-reset").click()
+    fema_reset_txt = page.locator("#pf-fema-count").inner_text().strip()
 
     page.fill("#pf-safe-input", "4200")
     page.locator("#pf-safe-input").press("Escape")
@@ -175,12 +183,22 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "passed": (
             "4 of 10" in cve_txt
             and "10 of 10" in cve_all_txt
+            and fema_total_rows == 50
+            and "9 of 50" in fema_infra_txt
+            and "1 of 50" in fema_dams_txt
+            and "50 of 50" in fema_reset_txt
             and "ZEROIZED" in safe_out
             and dossier_parsed.get("candidate") == "Nicholas Michael Kloster"
+            and dossier_parsed.get("credentials", {}).get("fema_emi_independent_study") == 50
+            and dossier_parsed.get("credentials", {}).get("earned_total") == 154
             and dossier_parsed.get("repositories", {}).get("github_public_total") == 34
         ),
         "cve_crit_high": cve_txt,
         "cve_all": cve_all_txt,
+        "fema_total_rows": fema_total_rows,
+        "fema_infra": fema_infra_txt,
+        "fema_dams": fema_dams_txt,
+        "fema_reset": fema_reset_txt,
         "safe_zeroized": "ZEROIZED" in safe_out,
     }
 
@@ -468,7 +486,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "raw_leaked": raw_leaked,
     }
 
-    # 8. /certifications/: 126 earned credentials in 2 clean columns (Certification + full-name Issuing Authority, zero bare acronyms/codes/dates/hours/status) + zero PII IDs
+    # 8. /certifications/: 154 earned credentials in 2 clean columns (Certification + full-name Issuing Authority, zero bare acronyms/codes/dates/hours/status) + zero PII IDs
     page.goto(f"{base_url}/certifications/", wait_until="networkidle")
     certs_init = page.locator("#certs-count").inner_text().strip()
     certs_headers = [
@@ -483,25 +501,28 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     page.screenshot(path=str(out_dir / "certifications_table_1440x900.png"), full_page=False)
     page.locator('[data-cert-agency="dc3"]').click()
     certs_dc3 = page.locator("#certs-count").inner_text().strip()
+    page.locator('[data-cert-agency="fema"]').click()
+    certs_fema = page.locator("#certs-count").inner_text().strip()
     page.locator('[data-cert-agency="all"]').click()
     page.fill("#certs-search", "Water and Wastewater Systems")
     certs_cyb = page.locator("#certs-count").inner_text().strip()
     page.locator("#certs-reset").click()
     certs_reset = page.locator("#certs-count").inner_text().strip()
     certs_dom_txt = page.locator("body").inner_text()
-    certs_pii_leaks = [tok for tok in ("1505393089", "6656172", "1984890", "10152708", "uvmbu2zw5D") if tok.lower() in certs_dom_txt.lower()]
+    certs_pii_leaks = [tok for tok in ("1505393089", "6656172", "1984890", "10152708", "uvmbu2zw5D", "XXXXXX7892") if tok.lower() in certs_dom_txt.lower()]
     dc3_track_cards = page.locator("#certs-dc3-domains .atlas-card").count()
     checks["certifications_ledger_and_privacy"] = {
         "passed": (
             certs_headers == ["Certification", "Issuing Authority"]
             and certs_toggle_absent
-            and len(cert_cell_texts) == 252
+            and len(cert_cell_texts) == 308
             and len(cert_acronym_hits) == 0
             and len(cert_code_hits) == 0
-            and "126 of 126" in certs_init
-            and "62 of 126" in certs_dc3
-            and "1 of 126" in certs_cyb
-            and "126 of 126" in certs_reset
+            and "154 of 154" in certs_init
+            and "62 of 154" in certs_dc3
+            and "50 of 154" in certs_fema
+            and "1 of 154" in certs_cyb
+            and "154 of 154" in certs_reset
             and dc3_track_cards == 11
             and len(certs_pii_leaks) == 0
         ),
@@ -511,6 +532,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "code_hits": cert_code_hits[:5],
         "init": certs_init,
         "dc3": certs_dc3,
+        "fema": certs_fema,
         "cyb203": certs_cyb,
         "dc3_tracks": dc3_track_cards,
         "pii_leaks": certs_pii_leaks,

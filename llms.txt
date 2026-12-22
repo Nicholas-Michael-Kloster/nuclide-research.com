@@ -12,7 +12,7 @@
 
 ## Core Surfaces & Capabilities
 - [Nuclide Research](https://www.nuclide-research.com/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) alongside Resolving Multi-LLM Semantic Collapse, Scyther Protocol Verification, the 19-model next-token-predictability benchmark, Ablation, and Zoe.
-- [Portfolio](https://www.nuclide-research.com/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.
+- [Portfolio](https://www.nuclide-research.com/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088), four Cisco ISE hardening credits, and 50 Federal Emergency Management Institute Independent Study certifications.
 - [Tools](https://www.nuclide-research.com/projects): 180 security and AI research tools (public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.
 - [AI Security](https://www.nuclide-research.com/ai-infra): 37 integrated discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.
 - [ABL∀TION](https://www.nuclide-research.com/ablation): AI-assisted reverse engineering (AIARE) framework for compiled software and firmware across 39+ processor architectures, 6-layer cyber-physical stack (646/646 verified tests), security protocol checker, and built-in Zoe confidence gating (`ablation zoe-re` / `zoe-partition`, 91.26% to 95.04% token reduction). No separate Zoe install required.
@@ -22,7 +22,7 @@
 - [Benchmarks](https://www.nuclide-research.com/evidence): Four cyber-physical reverse-engineering case studies, AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification.
 - [Capabilities](https://www.nuclide-research.com/capabilities): 39-ISA container coverage, 0-ULP six-runtime reference kernels, SafeConvert, and maison-zoe-hardware CAD kits.
 - [About](https://www.nuclide-research.com/about): Public channels, direct email addresses, and non-clinical scope boundaries.
-- [Certifications](https://www.nuclide-research.com/certifications): 126 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, International Council of E-Commerce Consultants, and the United States Army, with personal identifiers excluded.
+- [Certifications](https://www.nuclide-research.com/certifications): 154 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, International Council of E-Commerce Consultants, and the United States Army, with personal identifiers excluded.
 - [HTML Papers Index](https://www.nuclide-research.com/papers): Plain-HTML index linking 42 crawlable paper pages.
 
 ## All 42 Research Papers

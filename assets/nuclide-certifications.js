@@ -8,16 +8,16 @@
   "version": "v52",
   "owner": "Nicholas Michael Kloster",
   "summary": {
-    "completedTotal": 126,
+    "completedTotal": 154,
     "inProgressTotal": 42,
-    "allRowsTotal": 168,
+    "allRowsTotal": 196,
     "dc3TranscriptRows": 109,
     "dc3CompletedUnique": 62,
     "dc3Scored100Unique": 56,
     "dc3InProgressUnique": 27,
     "cisaInlCount": 17,
-    "femaEmiCount": 22,
-    "femaTotalCeus": "6.90",
+    "femaEmiCount": 50,
+    "femaTotalCeus": "13.25",
     "teexCertifiedCount": 6,
     "teexEnrolledCount": 15,
     "federalIndustryCount": 7,
@@ -249,7 +249,7 @@
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Introduction to the Federal Priorities and Allocations System",
+      "title": "An Introduction to Hazardous Materials",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
@@ -270,35 +270,7 @@
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Managerial Safety and Health",
-      "domain": "Emergency Management & ICS",
-      "status": "completed"
-    },
-    {
-      "agency": "fema",
-      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Military Resources in Emergency Management",
-      "domain": "Emergency Management & ICS",
-      "status": "completed"
-    },
-    {
-      "agency": "fema",
-      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Leadership and Influence",
-      "domain": "Emergency Management & ICS",
-      "status": "completed"
-    },
-    {
-      "agency": "fema",
-      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Public Information Officer Awareness",
-      "domain": "Emergency Management & ICS",
-      "status": "completed"
-    },
-    {
-      "agency": "fema",
-      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Decision Making and Problem Solving",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
@@ -312,21 +284,35 @@
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "An Introduction to Hazardous Materials",
+      "title": "Managerial Safety and Health",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Effective Communication",
+      "title": "Social Media in Emergency Management",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Community Emergency Response Team and Incident Command System",
+      "title": "Military Resources in Emergency Management",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Introduction to Incident Command System",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Geospatial Information Systems Specialist",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
@@ -340,7 +326,14 @@
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Social Media in Emergency Management",
+      "title": "Basic Incident Command System for Initial Response",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Fundamentals of Emergency Management",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
@@ -361,7 +354,28 @@
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Fundamentals of Emergency Management",
+      "title": "Leadership and Influence",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Decision Making and Problem Solving",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Effective Communication",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Introduction to the Federal Priorities and Allocations System",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
@@ -375,28 +389,210 @@
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Integrated Public Alert and Warning System for Administrators",
+      "title": "Integrated Public Alert and Warning System for Alerting Administrators",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Geospatial Information Systems Specialist",
+      "title": "Community Emergency Response Team and Incident Command System",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Introduction to Incident Command System",
+      "title": "Introduction to Community Emergency Response Teams",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
     {
       "agency": "fema",
       "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
-      "title": "Basic Incident Command System for Initial Response",
+      "title": "Earthquake Basics: Science, Risk, and Mitigation",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "State Mitigation Planning Training",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Introduction to Emergency Management for Higher Education",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Introduction to Homeland Security Planning",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "An Introduction to the National Incident Management System",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "National Response Framework, An Introduction",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "The National Infrastructure Protection Plan, An Introduction",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Dams Sector: Crisis Management",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Dams Sector: Security Awareness",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Dams Sector: Protective Measures",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Emergency Management for Senior Officials",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Critical Infrastructure Security and Resilience: Achieving Results Through Partnership and Collaboration",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Protecting Critical Infrastructure Against Insider Threats",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Critical Infrastructure Security: Theft and Diversion - What You Can Do",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Applications of Geospatial Information Systems for Emergency Management",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Department of Homeland Security Radio Interoperability",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Water and Wastewater Treatment System Considerations",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Elevation Certificate for Surveyors",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Blue Campaign Disaster Responder Training",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Telecommunicator Emergency Response Taskforce Team Leader Course",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Basic Emergency Operations Center Functions",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "National Prevention Framework, An Introduction",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "National Protection Framework, An Introduction",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "National Mitigation Framework, An Introduction",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "National Disaster Recovery Framework Overview",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Introduction to Community Lifelines",
+      "domain": "Emergency Management & ICS",
+      "status": "completed"
+    },
+    {
+      "agency": "fema",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Coordinating Health and Social Services Recovery",
       "domain": "Emergency Management & ICS",
       "status": "completed"
     },
