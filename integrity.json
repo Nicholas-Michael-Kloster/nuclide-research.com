@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-22T10:38:34Z",
+  "generated_at": "2026-12-22T11:12:57Z",
   "hash_algorithm": "SHA-384",
   "file_count": 128,
-  "merkle_root_sha384": "49f4dd6555139c9c4fb0f3bda720014a0fa2c70f0510c86b60e515e053b26941fee321ca58fb4e780d9dbbdfcf53565b",
+  "merkle_root_sha384": "39cbec09f87fcafee752354d0df60900e3cbd767988d4017807df516b2c237759027a9da7ab2efbe5aa6169de9b8d950",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -865,10 +865,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 319412,
-      "sha256": "c0aaf52969660be792020f472b9e046b85fcc1c4d99bb126132f966d0acde3ec",
-      "sha384": "75eced720b1f97b9f50b1ae79c96f910966df81100c4a58cec99ac252c0f925749b9d5b777082ef986b87c3440295a21",
-      "sri": "sha384-deztcgsfl7n1CxrnnJb5EJZt+BEAxKWM7JmsJSwPkldJudW3dwgu+Ya4fDRAKVoh"
+      "size_bytes": 319445,
+      "sha256": "240f6a1533492c16ecb2daa2d875b48f695b0dddf4ebe0b70c1464d864b10fe6",
+      "sha384": "1b4f66dc8c5b47e622ad4775898e6945367fe8be40ef8f91493f7251c4fe0bf76852e24d5b03f6160bd981e5760d98a5",
+      "sri": "sha384-G09m3IxbR+YirUd1iY5pRTZ/6L5A74+RST9yUcT+C/doUuJNWwP2FgvZgeV2DZil"
     },
     {
       "path": "tools/drive_software_manifest.json",
@@ -921,10 +921,10 @@
     },
     {
       "path": "zoe/index.html",
-      "size_bytes": 135554,
-      "sha256": "3256f75f733fa5805abcdf04c4f31cc1b4e2408a4791888120f7c4b7fe8246b5",
-      "sha384": "32f3dacf19d3328e0f419038949a058ccb1e89c90d70b5eb5bb2fd18eca35276ecb09baaa7757fa748c5c75876e650ba",
-      "sri": "sha384-MvPazxnTMo4PQZA4lJoFjMseickNcLXrW7L9GOyjUnbssJuqp3V/p0jFx1h25lC6"
+      "size_bytes": 135587,
+      "sha256": "79923a4265023f6549a68c327b42c15679c1fa59ecdb545aecc950c9cc82303d",
+      "sha384": "884e0e2e7507151a67c005b82574cf629ba234201721ad328affd403c037e5e8b7e05bb1e39e41d3538ac9225013ea91",
+      "sri": "sha384-iE4OLnUHFRpnwAW4JXTPYpuiNCAXIa0yiv/UA8A35ei34Fux455B01OKySJQE+qR"
     }
   ]
 }

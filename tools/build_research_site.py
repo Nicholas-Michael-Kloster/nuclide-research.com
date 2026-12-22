@@ -3674,10 +3674,10 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
             code="Reference",
         ),
         card(
-            "Zoe Monorepo",
-            "Primary runtime housing Zoe-GEM OS v2, 8-Book Inverse Spine, Dorothy 3D Brain, neuro-suite, and 23 mobile Zapps.",
-            f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
-            code="Monorepo",
+            "Zoe v1.0.0",
+            "Installable Python CLI (`zoe gate`, `zoe sisters`, `zoe start`) and portable Linux, Windows, and macOS desktop bundles.",
+            f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Download v1.0.0 {ARROW}</a>',
+            code="Release",
         ),
         card(
             "zoe-metacog-gate",
