@@ -838,6 +838,12 @@
       scope: "Zoe AZA local acoustic signals, vector layout, and operational metacognition studio."
     },
     {
+      slug: "lume",
+      name: "Lume",
+      url: "https://github.com/Nicholas-Michael-Kloster/Lume",
+      scope: "Lume 1.0 low-latency neural voice reader, multi-format book player, 24 calibrated voices, and docked 5-band equalizer studio across Linux, Ubuntu, Windows, macOS, Android, and iOS."
+    },
+    {
       slug: "nuclide-research.com",
       name: "nuclide-research.com",
       url: "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com",

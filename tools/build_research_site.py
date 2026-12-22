@@ -526,6 +526,8 @@ ACTIVE_PUBLIC_REPOS = [
      "Fieldglass GPS-scrubbed optical focus-stacking tomography instrument producing vector SVG plates and 2x4 tactile Braille."),
     ("zoe-aza", "zoe-aza", "Python / Audio DSP / GEM",
      "Zoe AZA local acoustic DSP, vector layout, and operational metacognition studio."),
+    ("Lume", "lume", "Python / Swift 6 / Android / PWA",
+     "Lume 1.0 low-latency neural voice reader, book player, and docked 5-band equalizer studio across Linux, Ubuntu, Windows, macOS, Android, and iOS."),
     ("nuclide-research.com", "nuclide-research.com", "HTML / CSS / JS",
      "Zero-CDN static research site with interactive math solvers, Highwire citation tags, and SHA-384 Merkle manifest."),
     ("Nicholas-Michael-Kloster", "nicholas-michael-kloster", "Markdown / Profile",
