@@ -5586,6 +5586,10 @@ details.dm-abstract-toggle > p {
   cursor: pointer;
 }
 
+.dm-anchor-target {
+  scroll-margin-top: 76px;
+}
+
 .dm-essay-prose p {
   font-size: 1.0625rem;
   line-height: 1.72;
@@ -5594,9 +5598,98 @@ details.dm-abstract-toggle > p {
   max-width: 64ch;
 }
 
+.dm-essay-prose strong {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
 .dm-essay-lead-p {
   color: #F8F9FA;
   font-weight: 450;
+}
+
+.dm-essay-h2 {
+  font-size: clamp(1.32rem, 2.2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  color: #FFFFFF;
+  margin: 36px 0 14px;
+  max-width: 44ch;
+}
+
+.dm-essay-h3 {
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.32;
+  color: #F8F9FA;
+  margin: 26px 0 10px;
+}
+
+.dm-essay-code {
+  margin: 22px 0 26px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: #101218;
+  color: #E8EAED;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  line-height: 1.56;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: pre;
+  max-width: 100%;
+}
+
+.dm-essay-code code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.dm-inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8F9FA;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dm-essay-list {
+  margin: 0 0 22px;
+  padding-left: 22px;
+  max-width: 64ch;
+  color: #D2D5DC;
+  font-size: 1.03rem;
+  line-height: 1.68;
+}
+
+.dm-essay-list li {
+  margin-bottom: 8px;
+}
+
+.dm-essay-table-wrap {
+  margin: 24px 0 28px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: #101218;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.dm-essay-table {
+  font-size: 0.875rem;
+}
+
+.dm-essay-table th,
+.dm-essay-table td {
+  padding: 12px 14px;
+  line-height: 1.5;
 }
 
 .dm-essay-pager {
@@ -5610,52 +5703,147 @@ details.dm-abstract-toggle > p {
   border-top: 1px solid rgba(255, 255, 255, 0.10);
 }
 
-/* Mobile Sticky Bottom Contents Bar & Sheet (/ai-infra/) */
-.dm-mobile-toc-bar {
-  display: none;
+/* Field Report Card Alignment, Footer Pills (Never Stretch Full Width), Category Card Meta & Empty States */
+#ai-posts-grid .paper-card {
+  justify-content: flex-start;
+  gap: 8px;
 }
 
-.dm-mobile-toc-sheet {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  background: rgba(11, 11, 13, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+#ai-posts-grid .paper-card .paper-meta {
+  margin-bottom: 4px;
+}
+
+#ai-posts-grid .paper-card h3 {
+  margin: 0;
+}
+
+#ai-posts-grid .paper-card p {
+  margin: 0;
+}
+
+.paper-card-foot {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
 }
 
-.dm-mobile-toc-sheet[hidden] { display: none; }
-
-.dm-mobile-toc-panel {
-  background: #12141A;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px 24px 0 0;
-  padding: 20px 20px 28px;
-  max-height: 76dvh;
-  overflow-y: auto;
+.paper-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(138, 180, 248, 0.34);
+  background: rgba(138, 180, 248, 0.10);
+  color: #A8C7FA;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
-.dm-mobile-toc-head {
+.paper-cat-btn:hover {
+  border-color: #8AB4F8;
+  background: rgba(138, 180, 248, 0.20);
+  color: #FFFFFF;
+}
+
+.cat-card-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.8rem;
 }
 
-.dm-mobile-toc-head strong { font-size: 1rem; color: #FFFFFF; font-weight: 500; }
+.cat-card-counts {
+  color: #9AA0A6;
+}
 
-.dm-mobile-toc-close {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: #FFFFFF;
-  border-radius: 9999px;
-  height: 32px;
-  padding: 0 12px;
-  font-size: 0.82rem;
-  cursor: pointer;
+.cat-card-cta {
+  color: #8AB4F8;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.atlas-card-clickable.is-selected-cat {
+  border-color: #8AB4F8;
+  box-shadow: 0 0 0 1px rgba(138, 180, 248, 0.45);
+}
+
+.dm-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 36px 24px;
+  border-radius: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+  text-align: center;
+}
+
+.dm-empty-state p {
+  margin: 0;
+  color: #C4C7CE;
+  font-size: 0.96rem;
+}
+
+.dm-empty-span {
+  grid-column: 1 / -1;
+}
+
+.dm-empty-row td {
+  padding: 20px;
+  border: 0;
+}
+
+.dm-plat-table .mono-cell {
+  white-space: nowrap;
+}
+
+.dm-plat-table .is-rate-crit {
+  color: #FCA5A5;
+  font-weight: 500;
+}
+
+.dm-plat-table .is-rate-amber {
+  color: #FCD34D;
+  font-weight: 500;
+}
+
+.dm-plat-table .is-rate-good {
+  color: #6EE7B7;
+  font-weight: 500;
+}
+
+.dm-plat-pager {
+  margin-top: 18px;
+}
+
+/* Scoped Mobile Sticky Contents Switcher inside #sec-ai-wires (Zero Fixed Bottom Overlap) */
+.dm-mobile-toc-wrap {
+  display: none;
+}
+
+.dm-mobile-toc-dropdown {
+  margin-top: 8px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #12141A;
+  padding: 6px 16px;
+}
+
+.dm-mobile-toc-dropdown[hidden] {
+  display: none;
 }
 
 .dm-mobile-toc-list {
@@ -5670,11 +5858,15 @@ details.dm-abstract-toggle > p {
   width: 100%;
   padding: 12px 0;
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   background: transparent;
   text-align: left;
   color: #C4C7CE;
   cursor: pointer;
+}
+
+.dm-mobile-toc-item:last-child {
+  border-bottom: 0;
 }
 
 .dm-mobile-toc-item.is-active { color: #FFFFFF; }
@@ -5686,35 +5878,151 @@ details.dm-abstract-toggle > p {
   .dm-inst-shell { grid-template-columns: 1fr; gap: 0; }
   .dm-inst-sidebar { display: none; }
   .dm-inst-main { max-width: 100%; }
+  .dm-mobile-toc-wrap {
+    display: block;
+    position: sticky;
+    top: 64px;
+    z-index: 40;
+    margin: 0 0 24px;
+  }
   .dm-mobile-toc-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 70;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 20px;
-    background: rgba(18, 20, 26, 0.96);
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(18, 20, 26, 0.94);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
     color: #FFFFFF;
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 450;
-    width: 100%;
     text-align: left;
     cursor: pointer;
   }
-  .dm-mobile-toc-bar span:first-child {
+  .dm-mobile-toc-kicker {
+    flex: 0 0 auto;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8AB4F8;
+  }
+  .dm-mobile-toc-current {
+    flex: 1 1 auto;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .page-shell.page-ai-infra { padding-bottom: 84px; }
+  .dm-mobile-toc-chev {
+    flex: 0 0 auto;
+    color: #9AA0A6;
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform 160ms ease;
+  }
+  .dm-mobile-toc-bar[aria-expanded="true"] .dm-mobile-toc-chev {
+    transform: rotate(180deg);
+  }
+}
+
+/* Responsive Obsidian Stacked Cards for Surveyed Platforms & Essay Tables on Mobile (Zero Clipping) */
+@media (max-width: 760px) {
+  .dm-plat-table-wrap,
+  .dm-essay-table-wrap {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .dm-plat-table thead,
+  .dm-essay-table thead {
+    display: none;
+  }
+  .dm-plat-table,
+  .dm-plat-table tbody,
+  .dm-essay-table,
+  .dm-essay-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .dm-plat-table tr,
+  .dm-essay-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: #12141A;
+  }
+  .dm-plat-table tr.dm-empty-row,
+  .dm-essay-table tr.dm-empty-row {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .dm-plat-table tr:nth-child(even) td,
+  .dm-essay-table tr:nth-child(even) td {
+    background: transparent;
+  }
+  .dm-plat-table td,
+  .dm-essay-table td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+    word-break: break-word;
+    font-size: 0.88rem;
+  }
+  .dm-plat-table td::before,
+  .dm-essay-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #9AA0A6;
+    text-align: left;
+  }
+  .dm-plat-table td.plat-name-cell {
+    order: -1;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+    font-size: 1rem;
+  }
+  .dm-plat-table td.plat-name-cell::before {
+    display: none;
+  }
+  .dm-plat-table td.plat-sig-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: #C4C7CE;
+  }
+  .dm-essay-table td {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+  }
+  .dm-essay-code {
+    font-size: 0.76rem;
+    padding: 14px;
+  }
 }
 
 @media (max-width: 680px) {

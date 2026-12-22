@@ -2401,9 +2401,9 @@ def body_ai_infra(ctx: Ctx) -> str:
         '</section>'
     )
 
-    # Exact DeepMind Institute 2-Column Editorial Essay Reader: Sticky Left Contents Rail + 680px Reading Pane + Mobile Sticky Bottom Contents
+    # Exact DeepMind Institute 2-Column Editorial Essay Reader: Sticky Left Contents Rail + 680px Reading Pane + Scoped Mobile Contents Switcher
     wires_section = (
-        '<section class="dm-band dm-ed-band" id="sec-ai-wires" aria-labelledby="ai-wires-h">'
+        '<section class="dm-band dm-ed-band dm-anchor-target" id="sec-ai-wires" aria-labelledby="ai-wires-h">'
         '<div class="dm-container">'
         '<div class="dm-inst-shell">'
         '<aside class="dm-inst-sidebar" aria-label="Nuclide Wires contents">'
@@ -2411,29 +2411,26 @@ def body_ai_infra(ctx: Ctx) -> str:
         '<div id="ai-wires-tabs" class="dm-inst-toc-list" role="tablist" aria-label="Select Nuclide Wire essay"></div>'
         '</aside>'
         '<div class="dm-inst-main">'
+        '<div class="dm-mobile-toc-wrap">'
+        '<button type="button" class="dm-mobile-toc-bar" id="ai-mobile-toc-trigger" aria-expanded="false" aria-controls="ai-mobile-toc-panel">'
+        '<span class="dm-mobile-toc-kicker">Contents</span>'
+        '<span id="ai-mobile-toc-current" class="dm-mobile-toc-current">01. Nuclide Wires</span>'
+        '<span class="dm-mobile-toc-chev" aria-hidden="true">&#8964;</span>'
+        '</button>'
+        '<div class="dm-mobile-toc-dropdown" id="ai-mobile-toc-panel" hidden>'
+        '<div id="ai-mobile-toc-list" class="dm-mobile-toc-list"></div>'
+        '</div>'
+        '</div>'
         '<h2 id="ai-wires-h" class="sr-only">Nuclide Wires Long-Form Analyses</h2>'
         '<article id="ai-wire-reader" class="dm-essay-article" aria-live="polite">Loading Nuclide Wires...</article>'
         '</div>'
-        '</div>'
-        '</div>'
-        '<button type="button" class="dm-mobile-toc-bar" id="ai-mobile-toc-trigger" aria-expanded="false" aria-controls="ai-mobile-toc-sheet">'
-        '<span id="ai-mobile-toc-current">01. Nuclide Wires</span>'
-        '<span aria-hidden="true">&#8963;</span>'
-        '</button>'
-        '<div class="dm-mobile-toc-sheet" id="ai-mobile-toc-sheet" hidden>'
-        '<div class="dm-mobile-toc-panel" role="dialog" aria-label="Nuclide Wires contents">'
-        '<div class="dm-mobile-toc-head">'
-        '<strong>Contents (12 Essays)</strong>'
-        '<button type="button" class="dm-mobile-toc-close" id="ai-mobile-toc-close">Close</button>'
-        '</div>'
-        '<div id="ai-mobile-toc-list" class="dm-mobile-toc-list"></div>'
         '</div>'
         '</div>'
         '</section>'
     )
 
     posts_section = (
-        '<section class="dm-band dm-ed-band dm-ed-band-rule" id="sec-ai-posts" aria-labelledby="ai-posts-h">'
+        '<section class="dm-band dm-ed-band dm-ed-band-rule dm-anchor-target" id="sec-ai-posts" aria-labelledby="ai-posts-h">'
         '<div class="dm-container">'
         '<div id="ai-posts-archive">'
         '<div class="dm-pub-head">'
@@ -2468,7 +2465,7 @@ def body_ai_infra(ctx: Ctx) -> str:
     )
 
     platforms_section = (
-        '<section class="dm-band dm-ed-band dm-ed-band-rule" id="sec-ai-platforms" aria-labelledby="ai-plat-h">'
+        '<section class="dm-band dm-ed-band dm-ed-band-rule dm-anchor-target" id="sec-ai-platforms" aria-labelledby="ai-plat-h">'
         '<div class="dm-container">'
         '<div class="dm-pub-head">'
         '<h2 id="ai-plat-h" class="dm-sec-title">Surveyed platforms</h2>'
@@ -2478,15 +2475,21 @@ def body_ai_infra(ctx: Ctx) -> str:
         '<span id="ai-plat-count" class="dm-quiet-count" aria-live="polite">111 surveyed platforms</span>'
         '</div>'
         '</div>'
-        '<div class="table-wrap"><table class="cmp-table">'
+        '<div class="table-wrap dm-plat-table-wrap"><table class="cmp-table dm-plat-table">'
         '<thead><tr><th scope="col">Cat</th><th scope="col">Platform</th><th scope="col">Tier</th><th scope="col">Hosts</th><th scope="col">Unauth</th><th scope="col">Signal</th></tr></thead>'
         '<tbody id="ai-atlas-plat-body"></tbody></table></div>'
+        '<div class="pager-bar dm-plat-pager">'
+        '<button type="button" id="ai-plat-prev" class="btn btn-secondary">&larr; Previous</button>'
+        '<span id="ai-plat-page-info" class="filter-count">Page 1</span>'
+        '<button type="button" id="ai-plat-show-all" class="btn btn-quiet" aria-pressed="false">Show all</button>'
+        '<button type="button" id="ai-plat-next" class="btn btn-primary">Next &rarr;</button>'
+        '</div>'
         '</div>'
         '</section>'
     )
 
     cats_section = (
-        '<section class="dm-band dm-ed-band dm-ed-band-rule" id="sec-ai-categories" aria-labelledby="ai-cat-h">'
+        '<section class="dm-band dm-ed-band dm-ed-band-rule dm-anchor-target" id="sec-ai-categories" aria-labelledby="ai-cat-h">'
         '<div class="dm-container">'
         '<div class="dm-pub-head">'
         '<h2 id="ai-cat-h" class="dm-sec-title">Infrastructure categories</h2>'

@@ -3195,30 +3195,278 @@
     var infra = window.NUCLIDE_AI_INFRA;
     if (!infra) return;
 
-    // 11a. 33-Category Interactive Cross-Filter & 111-Platform Filter
+    var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var KIND_LABELS = {
+      "case-study": "Case Study",
+      "survey": "Survey",
+      "insight": "Insight",
+      "analysis": "Analysis",
+      "article": "Article"
+    };
+    var SECTOR_LABELS = {
+      "commercial": "Commercial",
+      "universities": "Higher Education",
+      "government": "Government",
+      "critical-infra": "Critical Infrastructure",
+      "methodology": "Methodology",
+      "k12": "K-12",
+      "research": "Research",
+      "ai-chatbot": "AI Chatbot",
+      "reports": "Field Report"
+    };
+    var STATUS_LABELS = {
+      "in progress": "In progress",
+      "surveyed": "Surveyed",
+      "queued": "Queued"
+    };
+
+    function formatIsoDate(raw) {
+      var s = String(raw || "").trim();
+      var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return s;
+      var mo = parseInt(m[2], 10);
+      var day = parseInt(m[3], 10);
+      if (mo >= 1 && mo <= 12) {
+        return MONTHS_SHORT[mo - 1] + " " + String(day) + ", " + m[1];
+      }
+      return s;
+    }
+
+    function appendInlineMarkdown(parent, text) {
+      var src = String(text || "");
+      var re = /(`[^`\n]+`|\*\*[^*\n]+\*\*)/g;
+      var last = 0;
+      var match;
+      while ((match = re.exec(src)) !== null) {
+        if (match.index > last) {
+          parent.appendChild(document.createTextNode(src.slice(last, match.index)));
+        }
+        var tok = match[0];
+        if (tok.charAt(0) === "`" && tok.charAt(tok.length - 1) === "`") {
+          parent.appendChild(makeEl("code", "dm-inline-code", tok.slice(1, -1)));
+        } else if (tok.slice(0, 2) === "**" && tok.slice(-2) === "**") {
+          parent.appendChild(makeEl("strong", "", tok.slice(2, -2)));
+        } else {
+          parent.appendChild(document.createTextNode(tok));
+        }
+        last = match.index + tok.length;
+      }
+      if (last < src.length) {
+        parent.appendChild(document.createTextNode(src.slice(last)));
+      }
+    }
+
+    function parsePipeCells(line) {
+      var trimmed = String(line || "").trim();
+      if (trimmed.charAt(0) === "|") trimmed = trimmed.slice(1);
+      if (trimmed.charAt(trimmed.length - 1) === "|") trimmed = trimmed.slice(0, -1);
+      return trimmed.split("|").map(function (c) { return c.trim(); });
+    }
+
+    function isTableSeparatorLine(line) {
+      var trimmed = String(line || "").trim();
+      return /^\|?[\s:\-|\u2013]+\|?$/.test(trimmed) && trimmed.indexOf("-") !== -1;
+    }
+
+    function renderEssayMarkdown(container, rawBody) {
+      var lines = String(rawBody || "").replace(/\r\n/g, "\n").split("\n");
+      var i = 0;
+      var n = lines.length;
+
+      function isSpecialStart(idx) {
+        if (idx >= n) return true;
+        var t = lines[idx].trim();
+        if (!t) return true;
+        if (t.indexOf("```") === 0) return true;
+        if (/^#{2,3}\s+/.test(t)) return true;
+        if (t.charAt(0) === "|" && idx + 1 < n && isTableSeparatorLine(lines[idx + 1])) return true;
+        if (/^(?:[-*]|\d+\.)\s+/.test(t)) return true;
+        return false;
+      }
+
+      while (i < n) {
+        var trimmed = lines[i].trim();
+        if (!trimmed) {
+          i += 1;
+          continue;
+        }
+
+        // 1. Fenced code block or architecture diagram
+        if (trimmed.indexOf("```") === 0) {
+          var lang = trimmed.slice(3).trim();
+          i += 1;
+          var codeLines = [];
+          while (i < n && lines[i].trim().indexOf("```") !== 0) {
+            codeLines.push(lines[i]);
+            i += 1;
+          }
+          if (i < n && lines[i].trim().indexOf("```") === 0) i += 1;
+          var pre = makeEl("pre", "dm-essay-code");
+          if (lang) pre.setAttribute("data-lang", lang);
+          var codeEl = document.createElement("code");
+          codeEl.textContent = codeLines.join("\n").replace(/^\n+|\n+$/g, "");
+          pre.appendChild(codeEl);
+          container.appendChild(pre);
+          continue;
+        }
+
+        // 2. Section subheadings (## -> h4, ### -> h5 so h3 stays uniquely the essay title)
+        var hMatch = trimmed.match(/^(#{2,3})\s+(.+)$/);
+        if (hMatch) {
+          var hTag = hMatch[1].length === 2 ? "h4" : "h5";
+          var hCls = hMatch[1].length === 2 ? "dm-essay-h2" : "dm-essay-h3";
+          var hEl = document.createElement(hTag);
+          hEl.className = hCls;
+          appendInlineMarkdown(hEl, hMatch[2].trim());
+          container.appendChild(hEl);
+          i += 1;
+          continue;
+        }
+
+        // 3. Markdown pipe table
+        if (trimmed.charAt(0) === "|" && i + 1 < n && isTableSeparatorLine(lines[i + 1])) {
+          var headers = parsePipeCells(lines[i]);
+          i += 2;
+          var rows = [];
+          while (i < n && lines[i].trim().charAt(0) === "|") {
+            rows.push(parsePipeCells(lines[i]));
+            i += 1;
+          }
+          var wrap = makeEl("div", "table-wrap dm-essay-table-wrap");
+          var tbl = makeEl("table", "cmp-table dm-essay-table");
+          var thead = document.createElement("thead");
+          var htr = document.createElement("tr");
+          for (var hc = 0; hc < headers.length; hc += 1) {
+            var th = document.createElement("th");
+            th.scope = "col";
+            appendInlineMarkdown(th, headers[hc]);
+            htr.appendChild(th);
+          }
+          thead.appendChild(htr);
+          tbl.appendChild(thead);
+          var tbody = document.createElement("tbody");
+          for (var rr = 0; rr < rows.length; rr += 1) {
+            var tr = document.createElement("tr");
+            for (var rc = 0; rc < headers.length; rc += 1) {
+              var td = document.createElement("td");
+              td.setAttribute("data-label", headers[rc] || ("Col " + String(rc + 1)));
+              appendInlineMarkdown(td, rows[rr][rc] || "");
+              tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+          }
+          tbl.appendChild(tbody);
+          wrap.appendChild(tbl);
+          container.appendChild(wrap);
+          continue;
+        }
+
+        // 4. Unordered or ordered list
+        var ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
+        var olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+        if (ulMatch || olMatch) {
+          var isOrdered = Boolean(olMatch);
+          var listEl = makeEl(isOrdered ? "ol" : "ul", "dm-essay-list");
+          var itemRe = isOrdered ? /^\d+\.\s+(.+)$/ : /^[-*]\s+(.+)$/;
+          while (i < n) {
+            var lt = lines[i].trim();
+            var im = lt.match(itemRe);
+            if (!im) break;
+            var itemText = im[1];
+            i += 1;
+            while (i < n && !isSpecialStart(i)) {
+              itemText += " " + lines[i].trim();
+              i += 1;
+            }
+            var li = document.createElement("li");
+            appendInlineMarkdown(li, itemText);
+            listEl.appendChild(li);
+          }
+          container.appendChild(listEl);
+          continue;
+        }
+
+        // 5. Standard prose paragraph (unwrap hard 80-col soft wraps into smooth lines)
+        var paraParts = [];
+        while (i < n && !isSpecialStart(i)) {
+          paraParts.push(lines[i].trim());
+          i += 1;
+        }
+        var pText = paraParts.join(" ").trim();
+        if (pText) {
+          var pEl = document.createElement("p");
+          appendInlineMarkdown(pEl, pText);
+          container.appendChild(pEl);
+        }
+      }
+    }
+
+    // Precompute exact per-category report and platform counts for rich category cards & lookups
+    var catNameByNum = {};
+    var catPostCounts = {};
+    var catPlatCounts = {};
+    if (infra.categories) {
+      for (var ci = 0; ci < infra.categories.length; ci += 1) {
+        var cObj = infra.categories[ci];
+        catNameByNum[String(cObj.n)] = cObj.name;
+      }
+    }
+    if (infra.posts) {
+      for (var pi = 0; pi < infra.posts.length; pi += 1) {
+        var pCat = String(infra.posts[pi].c || "");
+        if (pCat) catPostCounts[pCat] = (catPostCounts[pCat] || 0) + 1;
+      }
+    }
+    if (infra.platforms) {
+      for (var li = 0; li < infra.platforms.length; li += 1) {
+        var plCat = String(infra.platforms[li].cat || "");
+        if (plCat) catPlatCounts[plCat] = (catPlatCounts[plCat] || 0) + 1;
+      }
+    }
+
+    // 11a. 33-Category Interactive Cross-Filter & 111-Platform Paginated Responsive Directory
     var catGrid = document.getElementById("ai-atlas-cat-grid");
     var platBody = document.getElementById("ai-atlas-plat-body");
     var platSearch = document.getElementById("ai-plat-search");
     var platCount = document.getElementById("ai-plat-count");
+    var platPrev = document.getElementById("ai-plat-prev");
+    var platNext = document.getElementById("ai-plat-next");
+    var platPageInfo = document.getElementById("ai-plat-page-info");
+    var platShowAll = document.getElementById("ai-plat-show-all");
     var catBanner = document.getElementById("ai-active-cat-banner");
     var catBannerLbl = document.getElementById("ai-active-cat-label");
     var clearCatBtn = document.getElementById("ai-clear-cat-btn");
     var selectedCatNum = "";
+    var platPage = 0;
+    var PLAT_PAGE_SIZE = 20;
+    var platShowAllMode = false;
     var renderPostsRef = null;
 
+    function clearAllArchiveFilters() {
+      selectedCatNum = "";
+      if (platSearch) platSearch.value = "";
+      if (postsSearch) postsSearch.value = "";
+      activeKind = "all";
+      applyCategorySelection("", "", false);
+    }
+
     function applyCategorySelection(catNum, catName, scrollToArchive) {
-      selectedCatNum = (selectedCatNum === String(catNum)) ? "" : String(catNum || "");
+      var nextNum = String(catNum || "");
+      selectedCatNum = (nextNum && selectedCatNum === nextNum) ? "" : nextNum;
+      var resolvedName = catName || catNameByNum[selectedCatNum] || "";
       if (catGrid) {
         var catCards = catGrid.querySelectorAll("[data-cat-num]");
         for (var i = 0; i < catCards.length; i += 1) {
-          var isSel = selectedCatNum && catCards[i].getAttribute("data-cat-num") === selectedCatNum;
-          catCards[i].classList.toggle("is-selected-cat", Boolean(isSel));
+          var isSel = Boolean(selectedCatNum && catCards[i].getAttribute("data-cat-num") === selectedCatNum);
+          catCards[i].classList.toggle("is-selected-cat", isSel);
           catCards[i].setAttribute("aria-pressed", isSel ? "true" : "false");
+          var cta = catCards[i].querySelector(".cat-card-cta");
+          if (cta) cta.textContent = isSel ? "Active filter" : "Filter \u203A";
         }
       }
       if (catBanner && catBannerLbl) {
         if (selectedCatNum) {
-          catBannerLbl.textContent = "Active Category Filter: CAT-" + selectedCatNum + (catName ? (" (" + catName + ")") : "");
+          catBannerLbl.textContent = "Active Category Filter: CAT-" + selectedCatNum + (resolvedName ? (" (" + resolvedName + ")") : "");
           catBanner.classList.remove("is-hidden");
           catBanner.removeAttribute("hidden");
         } else {
@@ -3226,7 +3474,7 @@
           catBanner.setAttribute("hidden", "");
         }
       }
-      renderPlatforms();
+      renderPlatforms(true);
       if (renderPostsRef) renderPostsRef(true);
       if (scrollToArchive && selectedCatNum) {
         var target = document.getElementById("sec-ai-posts");
@@ -3245,22 +3493,29 @@
       clearNode(catGrid);
       for (var c = 0; c < infra.categories.length; c += 1) {
         (function (cat) {
+          var cKey = String(cat.n);
           var card = makeEl("article", "atlas-card atlas-card-clickable");
           card.setAttribute("role", "button");
           card.setAttribute("tabindex", "0");
           card.setAttribute("aria-pressed", "false");
-          card.setAttribute("data-cat-num", String(cat.n));
-          card.setAttribute("title", "Click to filter Platforms and Field Reports by CAT-" + cat.n);
+          card.setAttribute("data-cat-num", cKey);
+          card.setAttribute("title", "Click to filter Platforms and Field Reports by CAT-" + cKey);
+
           var top = makeEl("div", "proof-kicker");
-          top.appendChild(makeEl("span", "atlas-code", "CAT-" + cat.n));
-          var rateTxt = (cat.unauthRate !== null && cat.unauthRate !== undefined)
+          top.appendChild(makeEl("span", "atlas-code", "CAT-" + cKey));
+          var hasRate = (typeof cat.unauthRate === "number" && isFinite(cat.unauthRate));
+          var rateTxt = hasRate
             ? (String(cat.unauthRate) + "% unauth")
-            : (cat.status || "surveyed");
-          var bCls = (typeof cat.unauthRate === "number" && cat.unauthRate >= 75)
-            ? "tag-badge tag-badge-crit"
-            : "tag-badge tag-badge-emerald";
+            : (STATUS_LABELS[String(cat.status || "").toLowerCase()] || cat.status || "Surveyed");
+          var bCls = "tag-badge";
+          if (hasRate) {
+            if (cat.unauthRate >= 75) bCls = "tag-badge tag-badge-crit";
+            else if (cat.unauthRate > 0) bCls = "tag-badge tag-badge-amber";
+            else bCls = "tag-badge tag-badge-emerald";
+          }
           top.appendChild(makeEl("span", bCls, rateTxt));
           card.appendChild(top);
+
           card.appendChild(makeEl("h3", "", cat.name));
           card.appendChild(makeEl("p", "", cat.note || ("Platforms: " + (cat.platforms || []).join(", "))));
           if (cat.platforms && cat.platforms.length) {
@@ -3270,6 +3525,20 @@
             }
             card.appendChild(tl);
           }
+
+          var pCnt = catPostCounts[cKey] || 0;
+          var plCnt = catPlatCounts[cKey] || 0;
+          var foot = makeEl("div", "cat-card-foot");
+          foot.appendChild(
+            makeEl(
+              "span",
+              "cat-card-counts",
+              String(pCnt) + (pCnt === 1 ? " report" : " reports") + " \u00B7 " + String(plCnt) + (plCnt === 1 ? " platform" : " platforms")
+            )
+          );
+          foot.appendChild(makeEl("span", "cat-card-cta", "Filter \u203A"));
+          card.appendChild(foot);
+
           card.addEventListener("click", function () { applyCategorySelection(cat.n, cat.name, true); });
           card.addEventListener("keydown", function (ev) {
             if (ev.key === "Enter" || ev.key === " ") {
@@ -3282,50 +3551,155 @@
       }
     }
 
-    function renderPlatforms() {
+    function renderPlatforms(resetPage) {
       if (!platBody || !infra.platforms) return;
+      if (resetPage) platPage = 0;
       var q = platSearch ? (platSearch.value || "").trim().toLowerCase() : "";
-      clearNode(platBody);
-      var shown = 0;
+      var matched = [];
       for (var i = 0; i < infra.platforms.length; i += 1) {
         var pl = infra.platforms[i];
         if (selectedCatNum && String(pl.cat || "") !== selectedCatNum) continue;
-        if (q && (pl.name + " " + pl.cat + " " + pl.sig + " " + pl.status).toLowerCase().indexOf(q) === -1) {
+        if (q && (pl.name + " cat-" + pl.cat + " " + pl.cat + " " + (pl.tier || "") + " " + (pl.sig || "") + " " + (pl.status || "")).toLowerCase().indexOf(q) === -1) {
           continue;
         }
-        shown += 1;
-        var tr = document.createElement("tr");
-        tr.appendChild(makeEl("td", "mono-cell", "CAT-" + (pl.cat || "--")));
-        var tdName = document.createElement("td");
-        tdName.appendChild(makeEl("strong", "", pl.name));
-        tr.appendChild(tdName);
-        tr.appendChild(makeEl("td", "mono-cell", pl.tier || "-"));
-        tr.appendChild(makeEl("td", "mono-cell", (pl.n !== null && pl.n !== undefined) ? pl.n.toLocaleString("en-US") : "-"));
-        tr.appendChild(makeEl("td", "mono-cell", (pl.rate !== null && pl.rate !== undefined) ? (pl.rate + "%") : "-"));
-        tr.appendChild(makeEl("td", "", pl.sig || pl.status || "surveyed"));
-        platBody.appendChild(tr);
+        matched.push(pl);
       }
-      if (platCount) platCount.textContent = "Showing " + shown + " of " + infra.platforms.length + " surveyed AI/LLM platforms" + (selectedCatNum ? (" (CAT-" + selectedCatNum + ")") : "");
+
+      var totalPages = platShowAllMode ? 1 : Math.max(1, Math.ceil(matched.length / PLAT_PAGE_SIZE));
+      if (platPage >= totalPages) platPage = totalPages - 1;
+      if (platPage < 0) platPage = 0;
+      var start = platShowAllMode ? 0 : (platPage * PLAT_PAGE_SIZE);
+      var end = platShowAllMode ? matched.length : Math.min(matched.length, start + PLAT_PAGE_SIZE);
+
+      clearNode(platBody);
+      if (!matched.length) {
+        var emptyTr = makeEl("tr", "dm-empty-row");
+        var emptyTd = document.createElement("td");
+        emptyTd.colSpan = 6;
+        var emptyBox = makeEl("div", "dm-empty-state");
+        emptyBox.appendChild(makeEl("p", "", "No surveyed platforms match the current filter."));
+        var resetPlBtn = makeEl("button", "dm-outline-pill dm-essay-btn", "Reset filters");
+        resetPlBtn.type = "button";
+        resetPlBtn.addEventListener("click", clearAllArchiveFilters);
+        emptyBox.appendChild(resetPlBtn);
+        emptyTd.appendChild(emptyBox);
+        emptyTr.appendChild(emptyTd);
+        platBody.appendChild(emptyTr);
+      } else {
+        for (var j = start; j < end; j += 1) {
+          var row = matched[j];
+          var tr = document.createElement("tr");
+
+          var tdCat = makeEl("td", "mono-cell", "");
+          tdCat.setAttribute("data-label", "Category");
+          if (row.cat) {
+            var catPill = makeEl("button", "paper-cat-btn", "CAT-" + row.cat);
+            catPill.type = "button";
+            (function (cNum) {
+              catPill.addEventListener("click", function () {
+                applyCategorySelection(cNum, catNameByNum[cNum] || "", false);
+              });
+            })(String(row.cat));
+            tdCat.appendChild(catPill);
+          } else {
+            tdCat.textContent = "--";
+          }
+          tr.appendChild(tdCat);
+
+          var tdName = makeEl("td", "plat-name-cell", "");
+          tdName.setAttribute("data-label", "Platform");
+          tdName.appendChild(makeEl("strong", "", row.name));
+          tr.appendChild(tdName);
+
+          var tdTier = makeEl("td", "mono-cell", row.tier || "-");
+          tdTier.setAttribute("data-label", "Tier");
+          tr.appendChild(tdTier);
+
+          var tdHosts = makeEl("td", "mono-cell", (row.n !== null && row.n !== undefined) ? row.n.toLocaleString("en-US") : "-");
+          tdHosts.setAttribute("data-label", "Hosts");
+          tr.appendChild(tdHosts);
+
+          var hasRate = (row.rate !== null && row.rate !== undefined && isFinite(row.rate));
+          var rateCls = "mono-cell";
+          if (hasRate) {
+            if (row.rate >= 75) rateCls += " is-rate-crit";
+            else if (row.rate > 0) rateCls += " is-rate-amber";
+            else rateCls += " is-rate-good";
+          }
+          var tdRate = makeEl("td", rateCls, hasRate ? (row.rate + "%") : "-");
+          tdRate.setAttribute("data-label", "Unauth");
+          tr.appendChild(tdRate);
+
+          var tdSig = makeEl("td", "plat-sig-cell", row.sig || STATUS_LABELS[String(row.status || "").toLowerCase()] || row.status || "Surveyed");
+          tdSig.setAttribute("data-label", "Signal");
+          tr.appendChild(tdSig);
+
+          platBody.appendChild(tr);
+        }
+      }
+
+      if (platCount) {
+        var rangeTxt = matched.length ? (" (showing " + (start + 1) + "-" + end + ")") : "";
+        platCount.textContent = "Showing " + matched.length + " of " + infra.platforms.length + " surveyed AI/LLM platforms" + (selectedCatNum ? (" (CAT-" + selectedCatNum + ")") : "") + rangeTxt;
+      }
+      if (platPageInfo) {
+        platPageInfo.textContent = platShowAllMode
+          ? ("All " + matched.length + " shown")
+          : ("Page " + (platPage + 1) + " of " + totalPages);
+      }
+      if (platPrev) platPrev.disabled = platShowAllMode || platPage <= 0;
+      if (platNext) platNext.disabled = platShowAllMode || platPage >= totalPages - 1;
+      if (platShowAll) {
+        platShowAll.textContent = platShowAllMode ? "Paginate (20)" : ("Show all (" + matched.length + ")");
+        platShowAll.setAttribute("aria-pressed", platShowAllMode ? "true" : "false");
+        platShowAll.hidden = matched.length <= PLAT_PAGE_SIZE;
+      }
     }
-    if (platSearch) platSearch.addEventListener("input", renderPlatforms);
-    renderPlatforms();
+
+    if (platSearch) platSearch.addEventListener("input", function () { renderPlatforms(true); });
+    if (platPrev) {
+      platPrev.addEventListener("click", function () {
+        if (platPage > 0) {
+          platPage -= 1;
+          renderPlatforms(false);
+          var secPl = document.getElementById("sec-ai-platforms");
+          if (secPl && secPl.scrollIntoView) secPl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+    if (platNext) {
+      platNext.addEventListener("click", function () {
+        platPage += 1;
+        renderPlatforms(false);
+        var secPl = document.getElementById("sec-ai-platforms");
+        if (secPl && secPl.scrollIntoView) secPl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    if (platShowAll) {
+      platShowAll.addEventListener("click", function () {
+        platShowAllMode = !platShowAllMode;
+        platPage = 0;
+        renderPlatforms(false);
+      });
+    }
+    renderPlatforms(false);
 
     // 11b. 12 Full Nuclide Wires Deep-Dive Essays (DeepMind Institute Contents Rail + Google Blog Reading Column)
     var wiresTabs = document.getElementById("ai-wires-tabs");
     var wireReader = document.getElementById("ai-wire-reader");
+    var wiresSec = document.getElementById("sec-ai-wires");
     var mobTocTrigger = document.getElementById("ai-mobile-toc-trigger");
     var mobTocCurrent = document.getElementById("ai-mobile-toc-current");
-    var mobTocSheet = document.getElementById("ai-mobile-toc-sheet");
-    var mobTocClose = document.getElementById("ai-mobile-toc-close");
+    var mobTocPanel = document.getElementById("ai-mobile-toc-panel");
     var mobTocList = document.getElementById("ai-mobile-toc-list");
 
     function closeMobToc() {
-      if (mobTocSheet) mobTocSheet.hidden = true;
+      if (mobTocPanel) mobTocPanel.hidden = true;
       if (mobTocTrigger) mobTocTrigger.setAttribute("aria-expanded", "false");
     }
 
     if (wiresTabs && wireReader && infra.wires && infra.wires.length) {
-      function selectWire(idx, focusTab, scrollToArticle) {
+      function selectWire(idx, focusTab, scrollMode) {
         var w = infra.wires[idx] || infra.wires[0];
         var totalWires = infra.wires.length;
         setCausticMood("wire-" + (idx % 4));
@@ -3356,10 +3730,10 @@
 
         // Google Blog 2-Column Date + Lead Split
         var wordEst = String(w.body || "").trim().split(/\s+/).filter(Boolean).length;
-        var mins = Math.max(2, Math.round(wordEst / 210));
+        var mins = Math.max(1, Math.round(wordEst / 210));
         var leadGrid = makeEl("div", "dm-essay-lead-grid");
         var dateCol = makeEl("div", "dm-essay-date-col");
-        dateCol.appendChild(makeEl("span", "", w.date));
+        dateCol.appendChild(makeEl("span", "", formatIsoDate(w.date)));
         dateCol.appendChild(makeEl("span", "", String(mins) + " min read"));
         leadGrid.appendChild(dateCol);
         leadGrid.appendChild(makeEl("p", "dm-essay-dek", w.dek));
@@ -3386,24 +3760,18 @@
         byline.appendChild(actRow);
         wireReader.appendChild(byline);
 
-        // Clean Google Blog Editorial Prose Paragraphs (Zero Monospace Box Wall)
+        // Structured Google Blog / DeepMind Institute Prose + Code Blocks + Tables
         var prose = makeEl("div", "dm-essay-prose");
-        if (w.excerpt && String(w.excerpt).trim()) {
-          prose.appendChild(makeEl("p", "dm-essay-lead-p", w.excerpt));
-        }
         var rawBody = String(w.body || "").trim();
-        var chunks = rawBody.split(/\n{2,}/).map(function (s) { return s.trim(); }).filter(Boolean);
-        if (chunks.length <= 1 && rawBody.length > 360) {
-          // Split long single-block analyses into clean 3-sentence readable paragraphs
-          var sents = rawBody.match(/[^.!?]+[.!?]+(?:\s+|$)/g) || [rawBody];
-          chunks = [];
-          for (var si = 0; si < sents.length; si += 3) {
-            chunks.push(sents.slice(si, si + 3).join("").trim());
-          }
+        var rawExcerpt = String(w.excerpt || "").trim();
+        var normBody = rawBody.replace(/\s+/g, " ");
+        var normEx = rawExcerpt.replace(/\s+/g, " ");
+        if (rawExcerpt && normEx !== normBody && normBody.indexOf(normEx) !== 0) {
+          var leadP = makeEl("p", "dm-essay-lead-p", "");
+          appendInlineMarkdown(leadP, rawExcerpt);
+          prose.appendChild(leadP);
         }
-        for (var pi = 0; pi < chunks.length; pi += 1) {
-          prose.appendChild(makeEl("p", "", chunks[pi]));
-        }
+        renderEssayMarkdown(prose, rawBody);
         wireReader.appendChild(prose);
 
         // Clean Prev / Next Essay Navigation
@@ -3411,19 +3779,25 @@
         if (idx > 0) {
           var prevW = makeEl("button", "dm-outline-pill dm-essay-btn", "\u2190 " + String(idx).padStart(2, "0") + ". Previous essay");
           prevW.type = "button";
-          prevW.addEventListener("click", function () { selectWire(idx - 1, false, true); });
+          prevW.addEventListener("click", function () { selectWire(idx - 1, false, "always"); });
           pager.appendChild(prevW);
         }
         if (idx < totalWires - 1) {
           var nextW = makeEl("button", "dm-outline-pill dm-essay-btn", String(idx + 2).padStart(2, "0") + ". Next essay \u2192");
           nextW.type = "button";
-          nextW.addEventListener("click", function () { selectWire(idx + 1, false, true); });
+          nextW.addEventListener("click", function () { selectWire(idx + 1, false, "always"); });
           pager.appendChild(nextW);
         }
         wireReader.appendChild(pager);
 
-        if (scrollToArticle && wireReader.scrollIntoView) {
-          wireReader.scrollIntoView({ behavior: "smooth", block: "start" });
+        var scrollAnchor = wiresSec || wireReader;
+        if (scrollMode === "always" && scrollAnchor && scrollAnchor.scrollIntoView) {
+          scrollAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (scrollMode === "if-scrolled" && scrollAnchor && scrollAnchor.getBoundingClientRect) {
+          var topY = scrollAnchor.getBoundingClientRect().top;
+          if (topY < 48) {
+            scrollAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         }
       }
 
@@ -3439,7 +3813,7 @@
           btn.setAttribute("tabindex", index === 0 ? "0" : "-1");
           btn.appendChild(makeEl("span", "dm-inst-toc-topic", numStr + " \u00B7 " + wObj.topic));
           btn.appendChild(makeEl("span", "dm-inst-toc-name", wObj.title));
-          btn.addEventListener("click", function () { selectWire(index, false, false); });
+          btn.addEventListener("click", function () { selectWire(index, false, "if-scrolled"); });
           btn.addEventListener("keydown", function (ev) {
             var nxt = -1;
             if (ev.key === "ArrowRight" || ev.key === "ArrowDown") nxt = (index + 1) % infra.wires.length;
@@ -3448,7 +3822,7 @@
             else if (ev.key === "End") nxt = infra.wires.length - 1;
             if (nxt !== -1) {
               ev.preventDefault();
-              selectWire(nxt, true, false);
+              selectWire(nxt, true, "if-scrolled");
             }
           });
           wiresTabs.appendChild(btn);
@@ -3460,26 +3834,28 @@
             mBtn.appendChild(makeEl("span", "dm-inst-toc-name", wObj.title));
             mBtn.addEventListener("click", function () {
               closeMobToc();
-              selectWire(index, false, true);
+              selectWire(index, false, "always");
             });
             mobTocList.appendChild(mBtn);
           }
         })(wIdx, infra.wires[wIdx]);
       }
 
-      if (mobTocTrigger && mobTocSheet) {
+      if (mobTocTrigger && mobTocPanel) {
         mobTocTrigger.addEventListener("click", function () {
-          var open = mobTocSheet.hidden;
-          mobTocSheet.hidden = !open;
+          var open = mobTocPanel.hidden;
+          mobTocPanel.hidden = !open;
           mobTocTrigger.setAttribute("aria-expanded", open ? "true" : "false");
         });
-        if (mobTocClose) mobTocClose.addEventListener("click", closeMobToc);
-        mobTocSheet.addEventListener("click", function (ev) {
-          if (ev.target === mobTocSheet) closeMobToc();
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && !mobTocPanel.hidden) {
+            closeMobToc();
+            mobTocTrigger.focus();
+          }
         });
       }
 
-      selectWire(0, false, false);
+      selectWire(0, false, "none");
     }
 
     // 11c. Searchable & Paginated 515 Field Reports Archive
@@ -3490,10 +3866,10 @@
     var prevBtn = document.getElementById("ai-posts-prev");
     var nextBtn = document.getElementById("ai-posts-next");
     var pageInfo = document.getElementById("ai-posts-page-info");
+    var activeKind = "all";
 
     if (postsRoot && postsGrid && infra.posts) {
       var kindBtns = postsRoot.querySelectorAll("[data-post-kind]");
-      var activeKind = "all";
       var curPage = 0;
       var PAGE_SIZE = 24;
 
@@ -3505,7 +3881,7 @@
           var pt = infra.posts[i];
           if (selectedCatNum && String(pt.c || "") !== selectedCatNum) continue;
           if (activeKind !== "all" && pt.k !== activeKind) continue;
-          if (q && (pt.t + " " + pt.x + " " + pt.c + " " + pt.s + " " + pt.d).toLowerCase().indexOf(q) === -1) {
+          if (q && (pt.t + " " + pt.x + " cat-" + pt.c + " " + pt.c + " " + pt.s + " " + pt.d).toLowerCase().indexOf(q) === -1) {
             continue;
           }
           filtered.push(pt);
@@ -3533,17 +3909,45 @@
         if (nextBtn) nextBtn.disabled = curPage >= totalPages - 1;
 
         clearNode(postsGrid);
+        if (!filtered.length) {
+          var emptyCard = makeEl("div", "dm-empty-state dm-empty-span");
+          emptyCard.appendChild(makeEl("p", "", "No field reports match the current search or category filter."));
+          var resetBtn = makeEl("button", "dm-outline-pill dm-essay-btn", "Reset filters");
+          resetBtn.type = "button";
+          resetBtn.addEventListener("click", clearAllArchiveFilters);
+          emptyCard.appendChild(resetBtn);
+          postsGrid.appendChild(emptyCard);
+          return;
+        }
+
         for (var j = start; j < end; j += 1) {
           var rec = filtered[j];
           var card = makeEl("article", "paper-card");
           var meta = makeEl("div", "paper-meta");
-          meta.appendChild(makeEl("span", "", rec.d + (rec.c ? (" · CAT-" + rec.c) : "")));
-          meta.appendChild(makeEl("span", "tag-badge", rec.k));
+          meta.appendChild(makeEl("span", "", formatIsoDate(rec.d)));
+          meta.appendChild(makeEl("span", "tag-badge", KIND_LABELS[rec.k] || rec.k));
           card.appendChild(meta);
+
           card.appendChild(makeEl("h3", "", rec.t));
           card.appendChild(makeEl("p", "", rec.x || "Redacted AI/LLM infrastructure field report and methodology verification."));
-          if (rec.s) {
-            card.appendChild(makeEl("span", "tag-badge tag-badge-emerald", "Sector: " + rec.s));
+
+          var sectorLbl = SECTOR_LABELS[String(rec.s || "").toLowerCase()] || "";
+          if (rec.c || sectorLbl) {
+            var footRow = makeEl("div", "paper-card-foot");
+            if (rec.c) {
+              var catBtn = makeEl("button", "paper-cat-btn", "CAT-" + rec.c);
+              catBtn.type = "button";
+              (function (cNum) {
+                catBtn.addEventListener("click", function () {
+                  applyCategorySelection(cNum, catNameByNum[cNum] || "", false);
+                });
+              })(String(rec.c));
+              footRow.appendChild(catBtn);
+            }
+            if (sectorLbl) {
+              footRow.appendChild(makeEl("span", "tag-badge", sectorLbl));
+            }
+            card.appendChild(footRow);
           }
           postsGrid.appendChild(card);
         }
@@ -3568,6 +3972,8 @@
           if (curPage > 0) {
             curPage -= 1;
             renderPosts(false);
+            var secP = document.getElementById("sec-ai-posts");
+            if (secP && secP.scrollIntoView) secP.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         });
       }
@@ -3575,6 +3981,8 @@
         nextBtn.addEventListener("click", function () {
           curPage += 1;
           renderPosts(false);
+          var secP = document.getElementById("sec-ai-posts");
+          if (secP && secP.scrollIntoView) secP.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       }
       renderPosts(false);
