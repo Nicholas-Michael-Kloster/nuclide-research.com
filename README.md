@@ -7,7 +7,7 @@ Zero-CDN static research site (`v52-editorial`, permanent obsidian dark `#0B0B0D
 | Route | Title | Focus |
 | :--- | :--- | :--- |
 | `/` | Operational Metacognition | Edge-to-edge ambient video hero, swipeable `Latest systems` carousel (`ABLATION`, `Zoe`, `GEM OS`, `Kevlar & CEROTTO`), `1:1` `Latest research` editorial feed, and clean dark footer. |
-| `/portfolio/` | Security and AI Systems Portfolio | Six assigned CVEs (up to CVSS 9.0 Critical), CISA ICS advisory `ICSA-25-140-11`, four Cisco hardening credits, 50 FEMA Emergency Management Institute certifications, U.S. Army SSG record, public legal record, SafeConvert converter, and hiring dossier builder. |
+| `/portfolio/` | Security and AI Systems Portfolio | Six assigned CVEs (up to CVSS 9.0 Critical), CISA ICS advisory `ICSA-25-140-11`, four Cisco hardening credits, searchable 210-certification Master Certifications directory (`89` DoD DC3, `50` FEMA EMI, `46` CISA/INL, `6` TEEX, `7` DoD/Industry, `12` U.S. Army/Public Safety), public legal record, SafeConvert converter, and hiring dossier builder. |
 | `/projects/` | Tools | Searchable directory of 180 security and AI tools, Security OS CFG min-cut simulator, local services, and interface views. |
 | `/ai-infra/` | AI Security | AI Attack Surface Management uniting 37 discovery and defense tools with 12 Nuclide Wire threat briefings, 537 redacted field reports, 111 surveyed platforms, and 33 attack surface domains. |
 | `/ablation/` | Ablation | Ablation 39-ISA static and symbolic analyzer, release log, and interactive cyber-physical stack explorer. |
@@ -17,7 +17,7 @@ Zero-CDN static research site (`v52-editorial`, permanent obsidian dark `#0B0B0D
 | `/evidence/` | Benchmarks | Four cyber-physical reverse-engineering case studies (646 tests), AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification. |
 | `/capabilities/` | Capabilities | 39-ISA binary format matrix, 0-ULP six-runtime reference kernels, SafeConvert safety tool, and `maison-zoe-hardware` assistive CAD kits. |
 | `/about/` | Channels, Governance, and Contact | Five verified public channels, direct email addresses, editorial architecture notes, and non-clinical scope boundaries. |
-| `/certifications/` | Certifications and Training Archive | 154 verified credentials across federal cyber academies, emergency management institutes (50 FEMA EMI courses), and the United States Army, with personal IDs excluded. |
+| `/certifications/` | Certifications and Training Archive | 210 verified credentials across the DoD Cyber Crime Center (89), FEMA Emergency Management Institute (50), CISA and INL (46), TEEX, DCSA, DAU, CompTIA, and the United States Army, with personal IDs excluded. |
 
 ## Ultra Media Pipeline (`assets/raw/` -> `assets/ultra-media/`)
 

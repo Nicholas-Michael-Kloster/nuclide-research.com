@@ -3785,6 +3785,18 @@ main[data-surface="gemma-dark"] .btn-primary:hover {
   background: var(--surface-alt);
 }
 
+.cmp-table tr.cert-group-row th {
+  background: rgba(66, 133, 244, 0.14);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 11px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .constitutional-banner,
 .mono-disclaimer-banner {
   background: var(--gem-amber-bg);

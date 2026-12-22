@@ -142,7 +142,7 @@
           document.getElementById("ai-posts-search") ||
           document.getElementById("papers-search") ||
           document.getElementById("certs-search") ||
-          document.getElementById("pf-fema-search") ||
+          document.getElementById("pf-certs-search") ||
           document.getElementById("ablation-updates-search") ||
           document.getElementById("sister-route-input") ||
           document.getElementById("ai-plat-search");
@@ -406,7 +406,7 @@
           document.getElementById("ai-posts-search") ||
           document.getElementById("papers-search") ||
           document.getElementById("certs-search") ||
-          document.getElementById("pf-fema-search") ||
+          document.getElementById("pf-certs-search") ||
           document.getElementById("ablation-updates-search") ||
           document.getElementById("sister-route-input") ||
           document.getElementById("ai-plat-search") ||
@@ -2689,56 +2689,74 @@
       }
     }
 
-    // 8a-2. 50-Course FEMA Emergency Management Institute Filter & Search
-    var femaApp = document.getElementById("pf-fema-app");
-    var femaSearch = document.getElementById("pf-fema-search");
-    var femaReset = document.getElementById("pf-fema-reset");
-    var femaCount = document.getElementById("pf-fema-count");
-    var femaRows = document.querySelectorAll("#pf-fema-body [data-fema-cat]");
-    if (femaApp && femaRows.length) {
-      var femaBtns = femaApp.querySelectorAll("[data-fema-filter]");
-      var activeFemaCat = "all";
-      function applyFemaFilter() {
-        var q = femaSearch ? (femaSearch.value || "").trim().toLowerCase() : "";
+    // 8a-2. 210-Credential Master Certifications Directory Filter & Search (/portfolio/, grouped by Issuing Authority)
+    var pfCertsApp = document.getElementById("pf-certs-app");
+    var pfCertsSearch = document.getElementById("pf-certs-search");
+    var pfCertsReset = document.getElementById("pf-certs-reset");
+    var pfCertsCount = document.getElementById("pf-certs-count");
+    var pfCertsRows = document.querySelectorAll("#pf-certs-body [data-pf-cert-cat]");
+    var pfGroupRows = document.querySelectorAll("#pf-certs-body [data-pf-cert-group]");
+    if (pfCertsApp && pfCertsRows.length) {
+      var pfCertBtns = pfCertsApp.querySelectorAll("[data-pf-cert-filter]");
+      var activePfCertCat = "all";
+      function applyPfCertFilter() {
+        var q = pfCertsSearch ? (pfCertsSearch.value || "").trim().toLowerCase() : "";
         var shown = 0;
-        for (var i = 0; i < femaRows.length; i += 1) {
-          var row = femaRows[i];
-          var catOk = activeFemaCat === "all" || row.getAttribute("data-fema-cat") === activeFemaCat;
+        var authShownCounts = {};
+        for (var i = 0; i < pfCertsRows.length; i += 1) {
+          var row = pfCertsRows[i];
+          var catOk = activePfCertCat === "all" || row.getAttribute("data-pf-cert-cat") === activePfCertCat;
           var txtOk = !q || (row.textContent || "").toLowerCase().indexOf(q) !== -1;
           var match = catOk && txtOk;
           row.classList.toggle("is-hidden", !match);
           if (match) {
             row.removeAttribute("hidden");
             shown += 1;
+            var rAuth = row.getAttribute("data-pf-cert-auth") || "";
+            authShownCounts[rAuth] = (authShownCounts[rAuth] || 0) + 1;
           } else {
             row.setAttribute("hidden", "");
           }
         }
-        for (var b = 0; b < femaBtns.length; b += 1) {
-          var act = femaBtns[b].getAttribute("data-fema-filter") === activeFemaCat;
-          femaBtns[b].classList.toggle("is-active", act);
-          femaBtns[b].setAttribute("aria-pressed", act ? "true" : "false");
+        for (var g = 0; g < pfGroupRows.length; g += 1) {
+          var gRow = pfGroupRows[g];
+          var gAuth = gRow.getAttribute("data-pf-cert-group") || "";
+          var gCnt = authShownCounts[gAuth] || 0;
+          var gShow = gCnt > 0;
+          gRow.classList.toggle("is-hidden", !gShow);
+          if (gShow) {
+            gRow.removeAttribute("hidden");
+            var gTh = gRow.querySelector("th");
+            if (gTh) gTh.textContent = gAuth + " (" + gCnt + ")";
+          } else {
+            gRow.setAttribute("hidden", "");
+          }
         }
-        if (femaCount) {
-          femaCount.textContent = "Showing " + shown + " of " + femaRows.length + " FEMA EMI certifications (13.25+ CEUs)";
+        for (var b = 0; b < pfCertBtns.length; b += 1) {
+          var act = pfCertBtns[b].getAttribute("data-pf-cert-filter") === activePfCertCat;
+          pfCertBtns[b].classList.toggle("is-active", act);
+          pfCertBtns[b].setAttribute("aria-pressed", act ? "true" : "false");
+        }
+        if (pfCertsCount) {
+          pfCertsCount.textContent = "Showing " + shown + " of " + pfCertsRows.length + " certifications";
         }
       }
-      for (var fb = 0; fb < femaBtns.length; fb += 1) {
+      for (var fb = 0; fb < pfCertBtns.length; fb += 1) {
         (function (btn) {
           btn.addEventListener("click", function () {
-            activeFemaCat = btn.getAttribute("data-fema-filter") || "all";
-            applyFemaFilter();
+            activePfCertCat = btn.getAttribute("data-pf-cert-filter") || "all";
+            applyPfCertFilter();
           });
-        })(femaBtns[fb]);
+        })(pfCertBtns[fb]);
       }
-      if (femaSearch) {
-        femaSearch.addEventListener("input", applyFemaFilter);
+      if (pfCertsSearch) {
+        pfCertsSearch.addEventListener("input", applyPfCertFilter);
       }
-      if (femaReset) {
-        femaReset.addEventListener("click", function () {
-          activeFemaCat = "all";
-          if (femaSearch) femaSearch.value = "";
-          applyFemaFilter();
+      if (pfCertsReset) {
+        pfCertsReset.addEventListener("click", function () {
+          activePfCertCat = "all";
+          if (pfCertsSearch) pfCertsSearch.value = "";
+          applyPfCertFilter();
         });
       }
     }
@@ -2818,7 +2836,7 @@
             "Built Ablation + GEM + Side-by-Side Security OS: 39+ ISAs and containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut, and Qwen4 white-box gate (91.26% token reduction).",
             "Built Zoe and 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 40 research papers (#01-#40), and Dorothy 240,376-triangle 3D Brain Observatory.",
             "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 Threat Briefings and 537 redacted field reports.",
-            "U.S. Army Staff Sergeant combat veteran (11B3O, two Afghanistan deployments, ARCOM with Combat C Device), former Louisiana GETS/WPS Administrator, and 154 verified credentials across DoD DC3 (62), FEMA EMI (50), CISA/INL ICS (17), TEEX (6), DCSA/CDSE, DAU, and CompTIA Network+."
+            "U.S. Army Staff Sergeant combat veteran (11B3O, two Afghanistan deployments, ARCOM with Combat C Device), former Louisiana GETS/WPS Administrator, and 210 verified credentials across DoD DC3 (89), FEMA EMI (50), CISA/INL (46), TEEX (6), DCSA/CDSE, DAU, and CompTIA Network+."
           ]
         },
         vuln: {
@@ -2865,13 +2883,12 @@
             website: "https://www.nuclide-research.com/portfolio",
             certifications_archive: "https://www.nuclide-research.com/certifications",
             credentials: {
-              earned_total: 154,
-              dod_dc3_cyber_training_academy: 62,
-              fema_emi_independent_study: 50,
-              cisa_inl_ics: 17,
-              teex_certified: 6,
-              dod_and_industry: 7,
-              military_and_public_safety: 12
+              earned_total: 210,
+              dod_cyber_crime_center: 89,
+              fema: 56,
+              cisa: 47,
+              us_army: 7,
+              dod_industry_and_public_safety: 11
             },
             repositories: {
               github_public_total: 34,
@@ -2911,7 +2928,7 @@
           "Target Track : " + info.headline,
           "Prepared For : " + (org || "Engineering Leadership & Hiring Committee"),
           "Master Site  : https://www.nuclide-research.com/portfolio",
-          "Certs Archive: https://www.nuclide-research.com/certifications (154 Verified Credentials, incl. 50 FEMA EMI)",
+          "Certs Archive: https://www.nuclide-research.com/portfolio#sec-pf-certs (210 Verified Credentials: 89 DC3, 50 FEMA, 46 CISA/INL)",
           "GitHub (34)  : https://github.com/Nicholas-Michael-Kloster (+ 110 Google Drive Vaults)",
           "Social Feeds : X @nicholasplus | Medium @zellkernel | IG @nuclideresearch | TikTok @creative.intel",
           "Direct Email : ablation@nuclide-research.com | zoe@nuclide-research.com",
@@ -4380,11 +4397,10 @@
     var AGENCY_LABELS = {
       all: "All Issuing Authorities",
       dc3: "Department of Defense Cyber Crime Center",
-      cisa: "Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory",
-      fema: "Federal Emergency Management Agency",
-      teex: "Texas A&M Engineering Extension Service",
-      "dod-industry": "Department of Defense and Industry",
-      military: "United States Army and Public Safety"
+      fema: "FEMA",
+      cisa: "CISA",
+      military: "United States Army",
+      "dod-industry": "DoD, Industry & Public Safety"
     };
 
     function updatePillCounts(pool) {
@@ -4451,12 +4467,11 @@
         "Portfolio : https://www.nuclide-research.com/portfolio",
         "------------------------------------------------------------------------",
         "  - Total Earned Credentials : " + allRecords.length,
-        "  - Department of Defense Cyber Crime Center : " + (summary.dc3CompletedUnique || 62) + " certifications",
-        "  - Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory : " + (summary.cisaInlCount || 17) + " certifications",
-        "  - Federal Emergency Management Agency, Emergency Management Institute : " + (summary.femaEmiCount || 50) + " certifications",
-        "  - Texas A&M Engineering Extension Service : " + (summary.teexCertifiedCount || 6) + " certifications",
-        "  - Department of Defense and Industry : " + (summary.federalIndustryCount || 7) + " credentials",
-        "  - United States Army and Public Safety : " + (summary.militaryAffiliationsCount || 12) + " credentials",
+        "  - Department of Defense Cyber Crime Center : " + (summary.dc3CompletedUnique || 89) + " certifications",
+        "  - FEMA : " + (summary.femaEmiCount || 56) + " certifications",
+        "  - CISA : " + (summary.cisaInlCount || 47) + " certifications",
+        "  - United States Army : " + (summary.militaryAffiliationsCount || 7) + " credentials",
+        "  - DoD, Industry & Public Safety : " + (summary.federalIndustryCount || 11) + " credentials",
         "",
         "Active view (" + matched.length + " matching credentials)"
       ];

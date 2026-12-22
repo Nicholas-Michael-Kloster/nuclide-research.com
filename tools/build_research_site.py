@@ -9,7 +9,7 @@ Pure Python 3 standard library. Generates all 12 static HTML routes, `sitemap.xm
   - AI Security (37 tools, 33 domains, 111 platforms, 12 Threat Briefs, 537 findings)
   - 40 research papers (#01-#40), 17 equations + 6 live solvers, Ablation 39-ISA stack,
     Zoe 9-Sister Honeycomb router + Dorothy 3D Brain + Lab Vault redaction,
-    154 verified credentials, and 26 interface views
+    210 verified credentials, and 26 interface views
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
     and all 7 constitutional invariants.
 """
@@ -115,7 +115,7 @@ PAGES = [
         "portfolio/index.html",
         "portfolio",
         "Portfolio | Nuclide Research",
-        "Security and AI systems portfolio of Nicholas Michael Kloster: 6 assigned CVEs, CISA ICSA-25-140-11, 4 Cisco hardening credits, 50 FEMA Emergency Management Institute certifications, military leadership record, and SafeConvert.",
+        "Security and AI systems portfolio of Nicholas Michael Kloster: 6 assigned CVEs, CISA ICSA-25-140-11, 4 Cisco hardening credits, 210 verified certifications across DoD DC3 (89), FEMA EMI (50), CISA/INL (46), TEEX, CompTIA Network+, and U.S. Army service.",
     ),
     (
         "projects",
@@ -185,7 +185,7 @@ PAGES = [
         "certifications/index.html",
         "portfolio",
         "Certifications | Nuclide Research",
-        "154 earned certifications held by Nicholas Michael Kloster across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, and the United States Army.",
+        "210 earned certifications held by Nicholas Michael Kloster across the Department of Defense Cyber Crime Center (89), Federal Emergency Management Agency (50), Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory (46), Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, and the United States Army.",
     ),
 ]
 
@@ -2192,6 +2192,190 @@ FEMA_EMI_50: list[tuple[str, str, str, str, str]] = [
 ]
 
 
+PF_CERT_AGENCY_LABELS: dict[str, str] = {
+    "dc3": "Department of Defense Cyber Crime Center",
+    "fema": "FEMA",
+    "cisa": "CISA",
+    "military": "United States Army",
+    "dod-industry": "DoD, Industry & Public Safety",
+}
+
+CISA_MASTER_46: list[tuple[str, str]] = [
+    ("ICSJWG Session 1 - Industrial Control System (ICS) Basics", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 2 - Industrial Control System (ICS) Communication Basics", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 3 - Cybersecurity Differences within IT and ICS Domains", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 4 - Cyber Risks to Industrial Control Systems", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 5 - Critical Infrastructure Sector Dependencies", "Critical Infrastructure"),
+    ("ICSJWG Session 6 - Cyber Basics - Exploits in an ICS Infrastructure", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 7 - ICS Assessment/Evaluation", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 8 - Determine Critical Risk", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 9 - Analyze Previously Captured ICS Traffic to Discover Vulnerabilities", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 10 - Assessing Wireless Vulnerabilities in an ICS Environment", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 11 - Manipulate IDS Logs Using Elastic Stack", "ICS / OT Cybersecurity"),
+    ("ICSJWG Session 12 - Evaluate Security Weaknesses & Vulnerabilities of ICS at a Device Level", "ICS / OT Cybersecurity"),
+    ("100W: ICS Cybersecurity Practices (Operational Security for Control Systems)", "ICS / OT Cybersecurity"),
+    ("FRE2115: ICS Cybersecurity Landscape for Managers", "ICS / OT Cybersecurity"),
+    ("210W-01: Differences in Deployments of ICS", "ICS / OT Cybersecurity"),
+    ("210W-02: Influence of IT Components on ICS", "ICS / OT Cybersecurity"),
+    ("210W-03: Common ICS Components", "ICS / OT Cybersecurity"),
+    ("210W-04: Cybersecurity Within IT and ICS Domains", "ICS / OT Cybersecurity"),
+    ("210W-05: ICS Cybersecurity Risk", "ICS / OT Cybersecurity"),
+    ("210W-06: ICS Cybersecurity Threats", "ICS / OT Cybersecurity"),
+    ("210W-07: ICS Cybersecurity Vulnerabilities", "ICS / OT Cybersecurity"),
+    ("210W-08: ICS Cybersecurity Consequences", "ICS / OT Cybersecurity"),
+    ("210W-09: Attack Methodologies in IT & ICS", "ICS / OT Cybersecurity"),
+    ("210W-10: Mapping IT Defense-In-Depth Security Solutions to ICS - Part I", "ICS / OT Cybersecurity"),
+    ("210W-11: Mapping IT Defense-In-Depth Security Solutions to ICS - Part II", "ICS / OT Cybersecurity"),
+    ("101: Introduction to ICS Cybersecurity", "ICS / OT Cybersecurity"),
+    ("201: Intermediate Cybersecurity for Industrial Control Systems - Part 1", "ICS / OT Cybersecurity"),
+    ("202: Intermediate Cybersecurity for Industrial Control Systems - Part 2", "ICS / OT Cybersecurity"),
+    ("300: ICS Cybersecurity", "ICS / OT Cybersecurity"),
+    ("301: ICS Cybersecurity & RED-BLUE Exercise", "ICS / OT Cybersecurity"),
+    ("ICS310: Foundations of ICS Threat Detection in OT Environment", "ICS / OT Cybersecurity"),
+    ("311: ICS Detect the Attacker", "ICS / OT Cybersecurity"),
+    ("401: ICS Cybersecurity Evaluation", "ICS / OT Cybersecurity"),
+    ("CDM 141: Introduction to the CDM Agency Dashboard", "CDM & Federal Cyber"),
+    ("CDM 143: Vulnerability Management with the CDM Agency Dashboard", "CDM & Federal Cyber"),
+    ("CDM 201: Identity and Access Management Capabilities within the CDM Agency Dashboard", "CDM & Federal Cyber"),
+    ("CDM 202: Managing Configuration Settings with the CDM Agency Dashboards", "CDM & Federal Cyber"),
+    ("CDM 210: Introduction to CDM Enabled Threat Hunting (CETH) Using the CDM Agency Dashboard", "CDM & Federal Cyber"),
+    ("AWR-341: IED Awareness and Safety Procedures", "Physical & Bombing Prevention"),
+    ("AWR-348: Bombing Prevention Awareness", "Physical & Bombing Prevention"),
+    ("AWR-945: Bomb Threat Assessment for Decision Makers", "Physical & Bombing Prevention"),
+    ("MGT-451: Bomb Threat Management Planning", "Physical & Bombing Prevention"),
+    ("IS-00912: Retail Security Awareness: Understanding the Hidden Hazards", "Physical & Bombing Prevention"),
+    ("IS-00914: Surveillance Awareness: What You Can Do", "Physical & Bombing Prevention"),
+    ("Cross-Sector Cybersecurity Performance Goals (CPG)", "Critical Infrastructure"),
+    ("Critical Infrastructure Protection", "Critical Infrastructure"),
+    ("Louisiana Program Administrator, Government Emergency Telecommunications Service & Wireless Priority Service (GETS / WPS)", "Emergency Telecom"),
+]
+
+DC3_PORTFOLIO_89: list[tuple[str, str]] = [
+    ("A Brief History of Cryptography", "Cryptography"),
+    ("Advanced BASH Scripting Techniques", "Linux & Log Forensics"),
+    ("Advanced NTFS Analysis", "DFIR & Disk Forensics"),
+    ("Advanced Persistent Threats", "Red Teaming & Recon"),
+    ("Advanced Regular Expressions", "Systems & Automation"),
+    ("Aircrack Suite", "Red Teaming & Recon"),
+    ("Analyzing Binary Logs", "Linux & Log Forensics"),
+    ("Analyzing Commercial Spyware on Android Devices", "Mobile & Zero-Day"),
+    ("Analyzing Malware With Cuckoo", "Exploit Dev & Malware"),
+    ("Analyzing Memory With Volatility", "Exploit Dev & Malware"),
+    ("Anatomy and Static Analysis of a Windows Portable Executable", "Exploit Dev & Malware"),
+    ("Anatomy of a Buffer Overflow", "Exploit Dev & Malware"),
+    ("Android Acquisition", "Mobile & Zero-Day"),
+    ("Application Layer Protocol Analysis", "Network Security & IDS"),
+    ("Authorizing Official - On-Demand", "Threat Intel & Risk"),
+    ("Autopsy Basics", "DFIR & Disk Forensics"),
+    ("AWS Infrastructure", "Systems & Automation"),
+    ("Basic Configuration of Cisco Routers and Switches", "Systems & Automation"),
+    ("Basic YARA", "Exploit Dev & Malware"),
+    ("Behavior Analysis of Malicious Portable Executables", "Exploit Dev & Malware"),
+    ("Cellular Technology: GSM", "Mobile & Zero-Day"),
+    ("Cerberus Analysis in FTK", "DFIR & Disk Forensics"),
+    ("Collecting BitLocker-encrypted Data", "DFIR & Disk Forensics"),
+    ("Collecting System Information and Searching Data with PowerShell", "Systems & Automation"),
+    ("Command-line SSL Tricks", "Systems & Automation"),
+    ("Computer Anatomy 101 - Hardware Nuts and Bolts", "Systems & Automation"),
+    ("Cyber Fundamentals 100", "Threat Intel & Risk"),
+    ("Cyber Risk Management", "Threat Intel & Risk"),
+    ("Data Carving in Wireshark", "DFIR & Disk Forensics"),
+    ("Detecting Anti-Forensic Techniques", "DFIR & Disk Forensics"),
+    ("Detecting Zero-day Attacks with Sysinternals", "Mobile & Zero-Day"),
+    ("DISA STIG Overview", "ICS/SCADA & Vuln Mgmt"),
+    ("Domain Fronting", "Red Teaming & Recon"),
+    ("Exploiting Stack Buffer Overflow", "Exploit Dev & Malware"),
+    ("File Carving in EnCase", "DFIR & Disk Forensics"),
+    ("File Sharing With FreeNAS", "Systems & Automation"),
+    ("File Transfer for Threat Emulators", "Red Teaming & Recon"),
+    ("Google for Investigators", "Red Teaming & Recon"),
+    ("GUI Tools for Linux Computer Incident Response", "Linux & Log Forensics"),
+    ("HTTP in Burp Suite", "Red Teaming & Recon"),
+    ("ICS/SCADA Basics", "ICS/SCADA & Vuln Mgmt"),
+    ("Indicators of Compromise", "Threat Intel & Risk"),
+    ("Internet of Things in Forensics", "DFIR & Disk Forensics"),
+    ("Intro to i2 Analyst's Notebook", "Threat Intel & Risk"),
+    ("Introduction to ArcSight ESM", "SIEM & Packet Analysis"),
+    ("Introduction to Arduino", "Systems & Automation"),
+    ("Introduction to Axiom", "DFIR & Disk Forensics"),
+    ("Introduction to Digital Cryptography", "Cryptography"),
+    ("Introduction to EnCase Case Analyzer", "DFIR & Disk Forensics"),
+    ("Introduction to NetWitness Investigator", "SIEM & Packet Analysis"),
+    ("Introduction to Socat", "SIEM & Packet Analysis"),
+    ("Introduction to Windows 11", "Systems & Automation"),
+    ("iOS Security", "Mobile & Zero-Day"),
+    ("IT Disaster Recovery Planning", "DFIR & Disk Forensics"),
+    ("Linux Essentials (LXE)", "Linux & Log Forensics"),
+    ("Linux Essentials - On-Demand", "Linux & Log Forensics"),
+    ("Malicious Botnets", "Exploit Dev & Malware"),
+    ("Managing Digital Footprints", "Threat Intel & Risk"),
+    ("Managing Network Traffic Using Snort", "Network Security & IDS"),
+    ("Microsoft Windows Computer Management", "Systems & Automation"),
+    ("Netcat & Tcpdump", "SIEM & Packet Analysis"),
+    ("NetFlow Overview", "Network Security & IDS"),
+    ("Network Defense With Honeypots", "Network Security & IDS"),
+    ("Network Enumeration - Attacker Tactics", "Red Teaming & Recon"),
+    ("Network Intrusions Basics - On-Demand", "Network Security & IDS"),
+    ("Network Monitoring - Traffic Analysis", "Network Security & IDS"),
+    ("Network Security Monitoring Using Security Onion", "Network Security & IDS"),
+    ("Nmap Tool Suite", "Red Teaming & Recon"),
+    ("Open Source Tools for Incident Response", "SIEM & Packet Analysis"),
+    ("Packet Analysis With Wireshark", "Network Security & IDS"),
+    ("Protocol Analysis Basics", "Network Security & IDS"),
+    ("Ransomware Lifecycles, Mitigations, and Future", "Threat Intel & Risk"),
+    ("Real-time Large Data Acquisitions in Linux", "Linux & Log Forensics"),
+    ("Scanning With Zenmap", "Red Teaming & Recon"),
+    ("Security Content Automation Protocol", "ICS/SCADA & Vuln Mgmt"),
+    ("StormSystem 101", "Exploit Dev & Malware"),
+    ("Sysinternals Tools", "Mobile & Zero-Day"),
+    ("System Administration With Ansible", "Systems & Automation"),
+    ("Traffic Collection Basics", "Network Security & IDS"),
+    ("Using EnCase Forensic Imager", "DFIR & Disk Forensics"),
+    ("Using FTK Imager", "DFIR & Disk Forensics"),
+    ("Vulnerability Management", "ICS/SCADA & Vuln Mgmt"),
+    ("Vulnerability Scanning with Tenable Nessus", "ICS/SCADA & Vuln Mgmt"),
+    ("Windows Forensic Records: Evidence of Program Execution", "DFIR & Disk Forensics"),
+    ("Windows Log Analysis with Splunk", "SIEM & Packet Analysis"),
+    ("Windows Log Analysis with Splunk Part 1", "SIEM & Packet Analysis"),
+    ("Windows Management Instrumentation Command-line", "Systems & Automation"),
+    ("Windows PowerShell Essentials", "Systems & Automation"),
+    ("Zeek Integration into ELK", "SIEM & Packet Analysis"),
+]
+
+FEMA_PARTNER_PORTFOLIO_6: list[tuple[str, str]] = [
+    ("EC AWR178: Secure Software", "Application Security"),
+    ("EC AWR396: Network Security for Homes and Small Businesses", "Network Security"),
+    ("EC AWR398: Introduction to Information Sharing and Analysis Organizations", "Threat Intel & ISAO"),
+    ("EC AWR399: Detecting and Responding to a Cyber Attack", "Incident Response"),
+    ("EU AWR419: Disaster Awareness for Water and Wastewater Utilities, an Introduction", "Water / Wastewater OT"),
+    ("Registered Student Identification Holder (EMI & CDP)", "Emergency Management"),
+]
+
+US_ARMY_PORTFOLIO_7: list[tuple[str, str]] = [
+    ("Active Duty Light Infantry Staff Sergeant (11B3O, Honorable Discharge)", "Military Leadership"),
+    ("Advanced Leader Course (ALC)", "Military Education"),
+    ("Basic Leader Course (BLC)", "Military Education"),
+    ("Basic Military Mountaineer Course (SQI E, Top Graduate)", "Military Education"),
+    ("Combat Lifesavers Course (CLS)", "Military Medical"),
+    ("Infantry One Station Unit Training (11B10)", "Military Education"),
+    ("Master Resilience Trainer (ASI 8R)", "Military Qualification"),
+]
+
+OTHER_PORTFOLIO_11: list[tuple[str, str, str, str]] = [
+    ("dod-industry", "Artificial Intelligence Foundations for the Department of Defense", "Defense Acquisition University", "DoD AI Engineering"),
+    ("dod-industry", "Department of Defense Cybersecurity Workforce Overview", "Defense Acquisition University", "DoD Cyber Workforce"),
+    ("dod-industry", "Software Cost Estimation", "Defense Acquisition University", "DoD Systems Engineering"),
+    ("dod-industry", "CompTIA Network+", "CompTIA", "Networking & Cyber Operations"),
+    ("dod-industry", "Industrial Security Basics", "Defense Counterintelligence and Security Agency", "Federal Industrial Security"),
+    ("dod-industry", "Ethical Hacking Essentials (EHE)", "EC-Council", "Offensive & Defensive Security"),
+    ("dod-industry", "Control Systems Security Master Professional (CSSMP)", "Industrial Cybersecurity", "ICS / OT Security"),
+    ("dod-industry", "Disaster Recovery Volunteer", "Information Technology Disaster Resource Center", "Disaster Response"),
+    ("dod-industry", "Former Member, Critical Infrastructure Security Partnership", "InfraGard", "Critical Infrastructure"),
+    ("dod-industry", "Recognized Member in Good Standing", "National Fire Protection Association", "Public Safety"),
+    ("dod-industry", "EC CYB203: Introduction to Cybersecurity for Water and Wastewater Systems", "Texas A&M Engineering Extension Service", "Water / Wastewater OT"),
+]
+
+
 def body_portfolio(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
@@ -2239,56 +2423,111 @@ def body_portfolio(ctx: Ctx) -> str:
              "Former Louisiana GETS/WPS Administrator, ITDRC volunteer, NFPA and former FBI InfraGard member.",
              featured=True, code="Infrastructure"),
         card("Verified Credentials",
-             "Completed 62 DoD Cyber Crime Center, 50 FEMA EMI, 17 CISA/INL, 6 TEEX, CompTIA Network+, and Army courses (154 earned credentials).",
-             f'{btn(ctx, "certifications", "Certifications", "btn-secondary")}',
+             "Completed 89 Department of Defense Cyber Crime Center, 56 FEMA, 47 CISA, 7 United States Army, and 11 DoD, industry, and public-safety credentials (210 total).",
+             '<a class="btn btn-secondary" href="#sec-pf-certs">View All 210</a>',
              featured=True, code="Credentials"),
     ]) + '</div>'
 
-    fema_counts: dict[str, int] = {}
-    fema_rows = []
-    for idx, (code, ctitle, dkey, cdate, cceu) in enumerate(FEMA_EMI_50, 1):
-        fema_counts[dkey] = fema_counts.get(dkey, 0) + 1
+    # Strictly organized contiguously by Issuing Authority:
+    # 1. Department of Defense Cyber Crime Center (89)
+    # 2. FEMA (56)
+    # 3. CISA (47)
+    # 4. United States Army (7)
+    # 5. Defense Acquisition University (3) + Other Single Authorities A-Z (8)
+    pf_cert_items: list[tuple[str, str, str, str]] = []
+    for ctitle, cdom in DC3_PORTFOLIO_89:
+        pf_cert_items.append((
+            "dc3",
+            ctitle,
+            "Department of Defense Cyber Crime Center",
+            cdom,
+        ))
+    for code, ctitle, dkey, cdate, cceu in FEMA_EMI_50:
         dlbl = FEMA_DOMAIN_LABELS.get(dkey, dkey)
-        fema_rows.append(
-            f'<tr data-fema-cat="{esc(dkey)}">'
-            f'<td class="mono-cell"><strong>{esc(code)}</strong></td>'
+        ceu_lbl = f"{cceu} CEU" if cceu != "Completed" else "Completed"
+        pf_cert_items.append((
+            "fema",
+            f"{code}: {ctitle}",
+            "FEMA",
+            f"{dlbl} ({cdate}, {ceu_lbl})",
+        ))
+    for ctitle, cdom in FEMA_PARTNER_PORTFOLIO_6:
+        pf_cert_items.append((
+            "fema",
+            ctitle,
+            "FEMA",
+            cdom,
+        ))
+    for ctitle, cdom in CISA_MASTER_46:
+        pf_cert_items.append((
+            "cisa",
+            ctitle,
+            "CISA",
+            cdom,
+        ))
+    for ctitle, cdom in US_ARMY_PORTFOLIO_7:
+        pf_cert_items.append((
+            "military",
+            ctitle,
+            "United States Army",
+            cdom,
+        ))
+    pf_cert_items.extend(OTHER_PORTFOLIO_11)
+
+    pf_agency_counts: dict[str, int] = {}
+    pf_auth_counts: dict[str, int] = {}
+    for ag_key, _ct, cauth, _cd in pf_cert_items:
+        pf_agency_counts[ag_key] = pf_agency_counts.get(ag_key, 0) + 1
+        pf_auth_counts[cauth] = pf_auth_counts.get(cauth, 0) + 1
+
+    pf_cert_rows: list[str] = []
+    cur_auth = ""
+    for ag_key, ctitle, cauth, cdom in pf_cert_items:
+        if cauth != cur_auth:
+            cur_auth = cauth
+            acnt = pf_auth_counts[cauth]
+            pf_cert_rows.append(
+                f'<tr class="cert-group-row" data-pf-cert-group="{esc(cauth)}">'
+                f'<th colspan="3" scope="colgroup">{esc(cauth)} ({acnt})</th>'
+                '</tr>'
+            )
+        pf_cert_rows.append(
+            f'<tr data-pf-cert-cat="{esc(ag_key)}" data-pf-cert-auth="{esc(cauth)}">'
             f'<td><strong>{esc(ctitle)}</strong></td>'
-            f'<td><span class="tag-badge tag-badge-emerald">{esc(dlbl)}</span></td>'
-            f'<td class="mono-cell">{esc(cdate)}</td>'
-            f'<td class="mono-cell">{esc(cceu)}</td>'
+            f'<td>{esc(cauth)}</td>'
+            f'<td><span class="tag-badge tag-badge-emerald">{esc(cdom)}</span></td>'
             '</tr>'
         )
 
-    fema_pills = [
-        f'<button type="button" class="filter-pill is-active" data-fema-filter="all" aria-pressed="true">All ({len(FEMA_EMI_50)})</button>'
+    pf_cert_pills = [
+        f'<button type="button" class="filter-pill is-active" data-pf-cert-filter="all" aria-pressed="true">All ({len(pf_cert_items)})</button>'
     ]
-    for dkey, dlbl in FEMA_DOMAIN_LABELS.items():
-        fema_pills.append(
-            f'<button type="button" class="filter-pill" data-fema-filter="{esc(dkey)}" aria-pressed="false">{esc(dlbl)} ({fema_counts.get(dkey, 0)})</button>'
+    for ag_key in ("dc3", "fema", "cisa", "military", "dod-industry"):
+        ag_lbl = PF_CERT_AGENCY_LABELS[ag_key]
+        pf_cert_pills.append(
+            f'<button type="button" class="filter-pill" data-pf-cert-filter="{esc(ag_key)}" aria-pressed="false">{esc(ag_lbl)} ({pf_agency_counts.get(ag_key, 0)})</button>'
         )
 
-    fema_section = (
-        '<div id="pf-fema-app">'
+    master_certs_section = (
+        '<div id="pf-certs-app">'
         '<div class="filter-bar">'
         '<div class="filter-top">'
-        '<label class="sr-only" for="pf-fema-search">Search FEMA course code, title, or domain</label>'
-        '<input id="pf-fema-search" class="text-input" type="search" placeholder="Search course code, title, or domain (e.g., IS-00870.a, IPAWS, Dams, NIMS)...">'
-        '<button type="button" id="pf-fema-reset" class="btn-inline-sm">Reset</button>'
-        '<span id="pf-fema-count" class="filter-count" aria-live="polite">50 of 50 FEMA EMI certifications (13.25+ CEUs)</span>'
+        '<label class="sr-only" for="pf-certs-search">Search certification title, course code, issuing authority, or domain</label>'
+        '<input id="pf-certs-search" class="text-input" type="search" placeholder="Search 210 certifications by course, code, or issuing authority (e.g., FEMA, CISA, IS-00870.a, ICSJWG)...">'
+        '<button type="button" id="pf-certs-reset" class="btn-inline-sm">Reset</button>'
+        f'<span id="pf-certs-count" class="filter-count" aria-live="polite">{len(pf_cert_items)} of {len(pf_cert_items)} certifications</span>'
         '</div>'
-        '<div class="filter-pills" role="group" aria-label="Filter FEMA certifications by emergency management domain">'
-        + "".join(fema_pills)
+        '<div class="filter-pills" role="group" aria-label="Filter certifications by issuing authority">'
+        + "".join(pf_cert_pills)
         + '</div></div>'
         '<div class="table-wrap"><table class="cmp-table">'
         '<thead><tr>'
-        '<th scope="col">Course Code</th>'
-        '<th scope="col">Course Title</th>'
+        '<th scope="col">Certification Name</th>'
+        '<th scope="col">Issuing Authority</th>'
         '<th scope="col">Domain</th>'
-        '<th scope="col">Date Completed</th>'
-        '<th scope="col">CEU</th>'
         '</tr></thead>'
-        f'<tbody id="pf-fema-body">{"".join(fema_rows)}</tbody></table></div>'
-        '<p class="eq-metric-note mt-10">U.S. Department of Homeland Security, FEMA Emergency Management Institute, Independent Study Program (Transcript Date: 11/11/2024; 50 completed courses; 13.25 documented CEUs across 48 entries, with CEU lines for IS-00951 and IS-02905 cropped on transcript capture; student identifier omitted).</p>'
+        f'<tbody id="pf-certs-body">{"".join(pf_cert_rows)}</tbody></table></div>'
+        '<p class="eq-metric-note mt-10">Organized by Issuing Authority: Department of Defense Cyber Crime Center (89), FEMA (56, including 50 Independent Study courses with 13.25 documented CEUs across 48 entries; CEU lines for IS-00951 and IS-02905 cropped on transcript capture), CISA (47), United States Army (7), Defense Acquisition University (3), CompTIA, Defense Counterintelligence and Security Agency, EC-Council, Industrial Cybersecurity, Information Technology Disaster Resource Center, InfraGard, National Fire Protection Association, and Texas A&amp;M Engineering Extension Service. Personal student and member identifiers omitted.</p>'
         '</div>'
     )
 
@@ -2373,7 +2612,7 @@ def body_portfolio(ctx: Ctx) -> str:
         hero,
         band("Disclosures", "", cve_section, "pf-cves"),
         band("Service & Credentials", "", service_grid, "pf-service"),
-        band("FEMA Emergency Management Institute", "", fema_section, "pf-fema"),
+        band("Certifications", "", master_certs_section, "pf-certs"),
         dm_drawer("Record & Accounts", record_grid, meta="", hid="pf-record"),
         band("SafeConvert", "", safeconvert_bench, "pf-safeconvert"),
         band("Summary", "", dossier_builder, "pf-dossier"),
@@ -2385,7 +2624,7 @@ def body_portfolio(ctx: Ctx) -> str:
         [
             ("sec-pf-cves", "Disclosures"),
             ("sec-pf-service", "Service"),
-            ("sec-pf-fema", "FEMA (50)"),
+            ("sec-pf-certs", "Certifications (210)"),
             ("sec-pf-record", "Record"),
             ("sec-pf-safeconvert", "SafeConvert"),
             ("sec-pf-dossier", "Summary"),
@@ -4528,16 +4767,15 @@ def body_certifications(ctx: Ctx) -> str:
         '<label class="sr-only" for="certs-search">Search certification title or issuing authority</label>'
         '<input id="certs-search" class="text-input" type="search" placeholder="Search certification title or issuing authority...">'
         '<button type="button" id="certs-reset" class="btn-inline-sm">Reset</button>'
-        '<span id="certs-count" class="filter-count" aria-live="polite">154 of 154 credentials</span>'
+        '<span id="certs-count" class="filter-count" aria-live="polite">210 of 210 credentials</span>'
         '</div>'
         '<div class="filter-pills" role="group" aria-label="Filter credentials by issuing authority">'
         '<button type="button" class="filter-pill is-active" data-cert-agency="all" aria-pressed="true">All</button>'
         '<button type="button" class="filter-pill" data-cert-agency="dc3" aria-pressed="false">Department of Defense Cyber Crime Center</button>'
-        '<button type="button" class="filter-pill" data-cert-agency="cisa" aria-pressed="false">Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory</button>'
-        '<button type="button" class="filter-pill" data-cert-agency="fema" aria-pressed="false">Federal Emergency Management Agency</button>'
-        '<button type="button" class="filter-pill" data-cert-agency="teex" aria-pressed="false">Texas A&amp;M Engineering Extension Service</button>'
-        '<button type="button" class="filter-pill" data-cert-agency="dod-industry" aria-pressed="false">Department of Defense and Industry</button>'
-        '<button type="button" class="filter-pill" data-cert-agency="military" aria-pressed="false">United States Army and Public Safety</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="fema" aria-pressed="false">FEMA</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="cisa" aria-pressed="false">CISA</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="military" aria-pressed="false">United States Army</button>'
+        '<button type="button" class="filter-pill" data-cert-agency="dod-industry" aria-pressed="false">DoD, Industry &amp; Public Safety</button>'
         '</div>'
         '<div id="certs-domain-banner" class="mt-10 is-hidden" hidden>'
         '<span id="certs-domain-label" class="tag-badge tag-badge-amber"></span> '
@@ -4667,7 +4905,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "certifications": [
         (
             "What credentials are listed in Certifications?",
-            "The directory lists 154 earned certifications and training credentials held by Nicholas Michael Kloster across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, and the United States Army, with personal identifiers excluded.",
+            "The directory lists 210 earned certifications and training credentials held by Nicholas Michael Kloster across the Department of Defense Cyber Crime Center (89), Federal Emergency Management Agency (50), Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory (46), Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, and the United States Army, with personal identifiers excluded.",
         ),
     ],
 }
@@ -4928,8 +5166,8 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
             "mainEntity": {
                 "@id": f"{CANON_WWW}/#person",
                 "hasCredential": [
-                    {"@type": "EducationalOccupationalCredential", "name": "Department of Defense Cyber Crime Center, Cyber Training Academy (62 Certifications)"},
-                    {"@type": "EducationalOccupationalCredential", "name": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory Industrial Control Systems Curriculum (17 Certifications)"},
+                    {"@type": "EducationalOccupationalCredential", "name": "Department of Defense Cyber Crime Center, Cyber Training Academy (89 Certifications)"},
+                    {"@type": "EducationalOccupationalCredential", "name": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory Industrial Control Systems and Continuous Diagnostics Curriculum (46 Certifications)"},
                     {"@type": "EducationalOccupationalCredential", "name": "Federal Emergency Management Agency, Emergency Management Institute Independent Study (50 Certifications)"},
                     {"@type": "EducationalOccupationalCredential", "name": "Texas A&M Engineering Extension Service Cybersecurity and Critical Infrastructure (6 Certifications)"},
                     {"@type": "EducationalOccupationalCredential", "name": "CompTIA Network+ through United States Army Communications-Electronics Command"},
@@ -5430,7 +5668,7 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         "",
         "## Core Surfaces & Capabilities",
         f"- [Nuclide Research]({CANON_WWW}/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) alongside Resolving Multi-LLM Semantic Collapse, Scyther Protocol Verification, the 19-model next-token-predictability benchmark, Ablation, and Zoe.",
-        f"- [Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088), four Cisco ISE hardening credits, and 50 Federal Emergency Management Institute Independent Study certifications.",
+        f"- [Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088), four Cisco ISE hardening credits, and the searchable 210-certification Master Certifications directory (89 DoD DC3, 50 FEMA EMI, 46 CISA/INL, 6 TEEX, CompTIA Network+, DCSA, DAU, and U.S. Army).",
         f"- [Tools]({CANON_WWW}/projects): 180 security and AI research tools (public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.",
         f"- [AI Security]({CANON_WWW}/ai-infra): 37 integrated discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.",
         f"- [ABL\u2200TION]({CANON_WWW}/ablation): AI-assisted reverse engineering (AIARE) framework for compiled software and firmware across 39+ processor architectures, 6-layer cyber-physical stack (646/646 verified tests), security protocol checker, and built-in Zoe confidence gating (`ablation zoe-re` / `zoe-partition`, 91.26% to 95.04% token reduction). No separate Zoe install required.",
@@ -5440,7 +5678,7 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         f"- [Benchmarks]({CANON_WWW}/evidence): Four cyber-physical reverse-engineering case studies, AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification.",
         f"- [Capabilities]({CANON_WWW}/capabilities): 39-ISA container coverage, 0-ULP six-runtime reference kernels, SafeConvert, and maison-zoe-hardware CAD kits.",
         f"- [About]({CANON_WWW}/about): Public channels, direct email addresses, and non-clinical scope boundaries.",
-        f"- [Certifications]({CANON_WWW}/certifications): 154 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, International Council of E-Commerce Consultants, and the United States Army, with personal identifiers excluded.",
+        f"- [Certifications]({CANON_WWW}/certifications): 210 earned certifications across the Department of Defense Cyber Crime Center (89), Federal Emergency Management Agency (50), Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory (46), Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, International Council of E-Commerce Consultants, and the United States Army, with personal identifiers excluded.",
         f"- [HTML Papers Index]({CANON_WWW}/papers): Plain-HTML index linking 42 crawlable paper pages.",
         "",
         "## All 42 Research Papers",
@@ -5542,7 +5780,7 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         "- Assigned CVEs (6): CVE-2026-76420 (CVSS 9.0 Critical, Cisco Secure FMC), CVE-2025-4364 (CVSS 8.7 High, CISA ICS Advisory ICSA-25-140-11), CVE-2026-76412 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76413 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76447 (CVSS 5.3, Cisco ISE), CVE-2026-20241 (CVSS 5.3, Cisco ISE).",
         "- Cisco ISE Hardening Credits (4): CSCww29079, CSCwu43439, CSCww36036, CSCww36081.",
         f"- AI Security: 37 discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports ({CANON_WWW}/ai-infra).",
-        f"- Verified Credentials & Military Education (154 Completed Credentials, {CANON_WWW}/certifications): 62 Department of Defense Cyber Crime Center courses, 50 Federal Emergency Management Agency Emergency Management Institute courses, 17 Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory industrial control systems courses, 6 Texas A&M Engineering Extension Service certificates, CompTIA Network+ through United States Army Communications-Electronics Command, Control Systems Security Master Professional, Defense Counterintelligence and Security Agency Industrial Security Basics, International Council of E-Commerce Consultants Ethical Hacking Essentials, 3 Defense Acquisition University courses, United States Army Staff Sergeant leadership education (two Afghanistan deployments, Army Commendation Medal with Combat C Device, Northern Warfare Training Center Basic Military Mountaineer Top Graduate, Master Resilience Trainer), Louisiana Government Emergency Telecommunications Service and Wireless Priority Service Program Administrator, and Information Technology Disaster Resource Center Volunteer.",
+        f"- Verified Credentials & Military Education (210 Completed Credentials, {CANON_WWW}/portfolio and {CANON_WWW}/certifications): 89 Department of Defense Cyber Crime Center courses, 50 Federal Emergency Management Agency Emergency Management Institute courses, 46 Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory industrial control systems, continuous diagnostics, and infrastructure protection courses, 6 Texas A&M Engineering Extension Service certificates, CompTIA Network+ through United States Army Communications-Electronics Command, Control Systems Security Master Professional, Defense Counterintelligence and Security Agency Industrial Security Basics, International Council of E-Commerce Consultants Ethical Hacking Essentials, 3 Defense Acquisition University courses, United States Army Staff Sergeant leadership education (two Afghanistan deployments, Army Commendation Medal with Combat C Device, Northern Warfare Training Center Basic Military Mountaineer Top Graduate, Master Resilience Trainer), Louisiana Government Emergency Telecommunications Service and Wireless Priority Service Program Administrator, and Information Technology Disaster Resource Center Volunteer.",
         "- SafeConvert (Humanitarian Safety Utility): Zero-network offline unit converter with WebCrypto AES-256-GCM vault design and < 1 ms Escape zeroization (https://github.com/Nicholas-Michael-Kloster/SafeConvert).",
         "",
         "## 2. Frequently Asked Questions",
@@ -5553,7 +5791,7 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         "A: Shannon's -(1 + ln tau) density diverges as tau approaches 0, so residual probability mass across 150,000+ tail tokens inflates entropy and causes a confident 65% winner to score 4.26x higher entropy than a three-way tie. Accessible Volume A_tau(p) and 1-Lipschitz quartic sharpness M_4^(1/4) suppress tail noise at O(N^-3) with zero log() calls (Papers #19-#25).",
         "",
         "Q: Where are Nicholas Michael Kloster's research papers and verified credentials hosted?",
-        f"A: Nuclide Research hosts all 41 research papers with Highwire Press Google Scholar tags, Schema.org ScholarlyArticle JSON-LD, and searchable < 5 MB PDFs at {PAPERS_ORIGIN}/ and as 41 HTML pages at {CANON_WWW}/papers, consolidates the full Zoe reference in {ZOE_MASTER_REPO}, and archives all 154 verified credentials at {CANON_WWW}/certifications.",
+        f"A: Nuclide Research hosts all 41 research papers with Highwire Press Google Scholar tags, Schema.org ScholarlyArticle JSON-LD, and searchable < 5 MB PDFs at {PAPERS_ORIGIN}/ and as 41 HTML pages at {CANON_WWW}/papers, consolidates the full Zoe reference in {ZOE_MASTER_REPO}, and archives all 210 verified credentials on {CANON_WWW}/portfolio and {CANON_WWW}/certifications.",
         "",
         "Q: Is Nuclide Research software clinical or commercial?",
         f"A: No. Zero items are for sale. All software enforces non-clinical invariants: {CONSTITUTIONAL}.",

@@ -270,10 +270,23 @@ test("All 40 papers (#01..#40), 17 equations (eq01..eq17), 180 tools (148 archiv
   const portfolioHtml = fs.readFileSync(path.join(REPO_ROOT, "portfolio/index.html"), "utf8");
 
   assert.ok(certsJs.includes("NUCLIDE_CERTIFICATIONS"), "nuclide-certifications.js missing global payload");
-  assert.ok(certsJs.includes('"completedTotal": 154') || certsJs.includes('"completedTotal":154'), "nuclide-certifications.js missing 154 verified completed count");
-  assert.ok(certsJs.includes('"femaEmiCount": 50') || certsJs.includes('"femaEmiCount":50'), "nuclide-certifications.js missing 50 FEMA EMI certifications count");
-  assert.ok(portfolioHtml.includes('id="pf-fema-app"'), "portfolio/index.html missing 50-course FEMA EMI explorer");
-  assert.equal((portfolioHtml.match(/data-fema-cat="/g) || []).length, 50, "portfolio/index.html must contain all 50 FEMA EMI course rows");
+  assert.ok(certsJs.includes('"completedTotal": 210') || certsJs.includes('"completedTotal":210'), "nuclide-certifications.js missing 210 verified completed count");
+  assert.ok(certsJs.includes('"femaEmiCount": 56') || certsJs.includes('"femaEmiCount":56'), "nuclide-certifications.js missing 56 FEMA certifications count");
+  assert.ok(certsJs.includes('"cisaInlCount": 47') || certsJs.includes('"cisaInlCount":47'), "nuclide-certifications.js missing 47 CISA certifications count");
+  assert.ok(certsJs.includes('"dc3CompletedUnique": 89') || certsJs.includes('"dc3CompletedUnique":89'), "nuclide-certifications.js missing 89 Department of Defense Cyber Crime Center certifications count");
+  assert.ok(portfolioHtml.includes('id="pf-certs-app"'), "portfolio/index.html missing 210-credential Master Certifications explorer");
+  assert.equal((portfolioHtml.match(/data-pf-cert-cat="/g) || []).length, 210, "portfolio/index.html must contain all 210 Master Certification rows");
+  const pfAuthSeq = [...portfolioHtml.matchAll(/data-pf-cert-auth="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(pfAuthSeq.length, 210, "portfolio/index.html must tag all 210 rows with data-pf-cert-auth");
+  const seenPfAuths = new Set();
+  let prevPfAuth = "";
+  for (const a of pfAuthSeq) {
+    if (a !== prevPfAuth) {
+      assert.equal(seenPfAuths.has(a), false, `portfolio/index.html Issuing Authority '${a}' is scattered instead of contiguous`);
+      seenPfAuths.add(a);
+      prevPfAuth = a;
+    }
+  }
   assert.ok(certsJs.includes('"dc3TranscriptRows": 109') || certsJs.includes('"dc3TranscriptRows":109'), "nuclide-certifications.js missing 109 DC3 transcript rows");
   assert.ok(certsHtml.includes("assets/nuclide-certifications.js"), "certifications/index.html missing nuclide-certifications.js");
   assert.ok(researchHtml.includes("https://papers.nuclide-research.com/"), "research/index.html missing papers.nuclide-research.com link");
@@ -574,35 +587,40 @@ test("Homepage / delivers exact deepmind.google video hero, floating switcher/dr
   assert.ok(hasPaper40, "index.html ItemList missing Paper #40 (NR-TR-2026-40)");
 });
 
-test("Certifications JS records and certifications/index.html visible text & credentials JSON-LD contain zero bare authority acronyms and zero course codes", () => {
-  const bareAcronymRe = /\b(?:DC3|CISA|INL|FEMA|EMI|TEEX|NERRTC|DHS|DCSA|CDSE|DAU|NWTC|ITDRC|NFPA|FBI)\b/;
-  const courseCodeRe = /\b(?:ICS-100|ICS-200|ICSJWG)\b/i;
+test("Certifications JS records, portfolio/index.html, and certifications/index.html use 'Department of Defense Cyber Crime Center' for DC3 and single clean authorities ('FEMA', 'CISA') with zero multi-authority chains", () => {
+  const multiAuthForbiddenRe = /(?:Emergency Management Institute|Idaho National Laboratory|National Emergency Response and Recovery Training Center|Center for Development of Security Excellence|Communications-Electronics Command|The Department of Defense Cyber Crime Center|\(DC3\)|\(FEMA\)|\(CISA\))/;
 
   const certsJsRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-certifications.js"), "utf8");
   const payloadMatch = certsJsRaw.match(/globalScope\.NUCLIDE_CERTIFICATIONS\s*=\s*(\{[\s\S]*?\n\s*\});/);
   assert.ok(payloadMatch, "assets/nuclide-certifications.js missing parseable NUCLIDE_CERTIFICATIONS JSON object");
   const certsPayload = JSON.parse(payloadMatch[1]);
-  assert.ok(Array.isArray(certsPayload.records) && certsPayload.records.length === 196, "Expected 196 records in NUCLIDE_CERTIFICATIONS.records");
+  assert.ok(Array.isArray(certsPayload.records) && certsPayload.records.length === 225, "Expected 225 records in NUCLIDE_CERTIFICATIONS.records");
 
+  const seenCompletedAuths = new Set();
+  let prevCompletedAuth = "";
   for (let i = 0; i < certsPayload.records.length; i += 1) {
     const rec = certsPayload.records[i];
-    for (const field of ["title", "agencyLabel"]) {
-      const val = String(rec[field] || "");
-      assert.equal(bareAcronymRe.test(val), false, `nuclide-certifications.js record[${i}].${field} contains bare acronym: ${val}`);
-      assert.equal(courseCodeRe.test(val), false, `nuclide-certifications.js record[${i}].${field} contains course code: ${val}`);
+    const auth = String(rec.agencyLabel || "");
+    assert.equal(multiAuthForbiddenRe.test(auth), false, `nuclide-certifications.js record[${i}].agencyLabel has uncollapsed authority: ${auth}`);
+    if (rec.status === "completed" && auth !== prevCompletedAuth) {
+      assert.equal(seenCompletedAuths.has(auth), false, `nuclide-certifications.js completed authority '${auth}' is scattered instead of contiguous`);
+      seenCompletedAuths.add(auth);
+      prevCompletedAuth = auth;
+    }
+    if (rec.agency === "dc3") {
+      assert.equal(auth, "Department of Defense Cyber Crime Center", `DC3 record[${i}] must use exact 'Department of Defense Cyber Crime Center'`);
+    }
+    if (rec.agency === "fema") {
+      assert.equal(auth, "FEMA", `FEMA record[${i}] must use exact 'FEMA'`);
+    }
+    if (rec.agency === "cisa") {
+      assert.equal(auth, "CISA", `CISA record[${i}] must use exact 'CISA'`);
     }
   }
 
   const certsHtml = fs.readFileSync(path.join(REPO_ROOT, "certifications/index.html"), "utf8");
   const thMatches = [...certsHtml.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
   assert.deepEqual(thMatches, ["Certification", "Issuing Authority"], "certifications/index.html table must contain strictly 2 columns: Certification, Issuing Authority");
-
-  const htmlWithoutScripts = certsHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ");
-  const visibleText = htmlWithoutScripts
-    .replace(/<[^>]+>/g, " ")
-    .replace(/https?:\/\/\S+/gi, " ");
-  assert.equal(bareAcronymRe.test(visibleText), false, `certifications/index.html visible text contains bare acronym: ${visibleText.match(bareAcronymRe)?.[0]}`);
-  assert.equal(courseCodeRe.test(visibleText), false, `certifications/index.html visible text contains course code: ${visibleText.match(courseCodeRe)?.[0]}`);
 
   const ldMatch = certsHtml.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
   assert.ok(ldMatch, "certifications/index.html missing JSON-LD script block");
@@ -612,9 +630,6 @@ test("Certifications JS records and certifications/index.html visible text & cre
   assert.ok(profileNode && profileNode.mainEntity && Array.isArray(profileNode.mainEntity.hasCredential), "certifications/index.html JSON-LD missing hasCredential list");
   for (const cred of profileNode.mainEntity.hasCredential) {
     assert.equal(cred["@type"], "EducationalOccupationalCredential");
-    const name = String(cred.name || "");
-    assert.equal(bareAcronymRe.test(name), false, `certifications JSON-LD EducationalOccupationalCredential.name contains bare acronym: ${name}`);
-    assert.equal(courseCodeRe.test(name), false, `certifications JSON-LD EducationalOccupationalCredential.name contains course code: ${name}`);
   }
 });
 

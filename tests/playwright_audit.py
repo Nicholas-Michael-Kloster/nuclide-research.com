@@ -44,10 +44,9 @@ DARK_SURFACES = {
     "home", "portfolio", "projects", "ai-infra", "ablation", "zoe",
     "research", "equations", "evidence", "capabilities", "about", "certifications",
 }
-CERT_BARE_ACRONYM_RE = re.compile(
-    r"\b(?:DC3|CISA|INL|FEMA|EMI|TEEX|NERRTC|DHS|DCSA|CDSE|DAU|NWTC|ITDRC|NFPA|FBI)\b"
+CERT_MULTI_AUTH_FORBIDDEN_RE = re.compile(
+    r"(?:Emergency Management Institute|Idaho National Laboratory|National Emergency Response and Recovery Training Center|Center for Development of Security Excellence|Communications-Electronics Command|The Department of Defense Cyber Crime Center|\(DC3\)|\(FEMA\)|\(CISA\))"
 )
-CERT_COURSE_CODE_RE = re.compile(r"\b(?:ICS-100|ICS-200|ICSJWG)\b", re.IGNORECASE)
 VIEWPORTS = [
     ("desktop", 1440, 900),
     ("mobile", 390, 844),
@@ -157,20 +156,26 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "drawer": [drawer_visible, drawer_rows, drawer_actions, drawer_sub_open, drawer_closed],
     }
 
-    # 1. /portfolio/: 10-CVE Filter + 50-Course FEMA EMI Filter/Search + SafeConvert <1 ms Escape Zeroization + Recruiter Dossier JSON/Text Builder
+    # 1. /portfolio/: 10-CVE Filter + 210-Certification Master Directory Filter/Search + SafeConvert <1 ms Escape Zeroization + Recruiter Dossier JSON/Text Builder
     page.goto(f"{base_url}/portfolio/", wait_until="networkidle")
     page.locator('[data-cve-filter="critical-high"]').click()
     cve_txt = page.locator("#pf-cve-count").inner_text().strip()
     page.locator('[data-cve-filter="all"]').click()
     cve_all_txt = page.locator("#pf-cve-count").inner_text().strip()
 
-    fema_total_rows = page.locator("#pf-fema-body tr").count()
-    page.locator('[data-fema-filter="infra"]').click()
-    fema_infra_txt = page.locator("#pf-fema-count").inner_text().strip()
-    page.fill("#pf-fema-search", "IS-00870.a")
-    fema_dams_txt = page.locator("#pf-fema-count").inner_text().strip()
-    page.locator("#pf-fema-reset").click()
-    fema_reset_txt = page.locator("#pf-fema-count").inner_text().strip()
+    pf_certs_total_rows = page.locator("#pf-certs-body tr[data-pf-cert-cat]").count()
+    pf_certs_group_rows = page.locator("#pf-certs-body tr.cert-group-row").count()
+    page.locator('[data-pf-cert-filter="fema"]').click()
+    pf_fema_txt = page.locator("#pf-certs-count").inner_text().strip()
+    page.locator('[data-pf-cert-filter="cisa"]').click()
+    pf_cisa_txt = page.locator("#pf-certs-count").inner_text().strip()
+    page.locator('[data-pf-cert-filter="dc3"]').click()
+    pf_dc3_txt = page.locator("#pf-certs-count").inner_text().strip()
+    page.locator('[data-pf-cert-filter="all"]').click()
+    page.fill("#pf-certs-search", "ICSJWG Session 12")
+    pf_icsjwg_txt = page.locator("#pf-certs-count").inner_text().strip()
+    page.locator("#pf-certs-reset").click()
+    pf_reset_txt = page.locator("#pf-certs-count").inner_text().strip()
 
     page.fill("#pf-safe-input", "4200")
     page.locator("#pf-safe-input").press("Escape")
@@ -183,22 +188,29 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "passed": (
             "4 of 10" in cve_txt
             and "10 of 10" in cve_all_txt
-            and fema_total_rows == 50
-            and "9 of 50" in fema_infra_txt
-            and "1 of 50" in fema_dams_txt
-            and "50 of 50" in fema_reset_txt
+            and pf_certs_total_rows == 210
+            and pf_certs_group_rows == 13
+            and "56 of 210" in pf_fema_txt
+            and "47 of 210" in pf_cisa_txt
+            and "89 of 210" in pf_dc3_txt
+            and "1 of 210" in pf_icsjwg_txt
+            and "210 of 210" in pf_reset_txt
             and "ZEROIZED" in safe_out
             and dossier_parsed.get("candidate") == "Nicholas Michael Kloster"
-            and dossier_parsed.get("credentials", {}).get("fema_emi_independent_study") == 50
-            and dossier_parsed.get("credentials", {}).get("earned_total") == 154
+            and dossier_parsed.get("credentials", {}).get("fema") == 56
+            and dossier_parsed.get("credentials", {}).get("cisa") == 47
+            and dossier_parsed.get("credentials", {}).get("dod_cyber_crime_center") == 89
+            and dossier_parsed.get("credentials", {}).get("earned_total") == 210
             and dossier_parsed.get("repositories", {}).get("github_public_total") == 34
         ),
         "cve_crit_high": cve_txt,
         "cve_all": cve_all_txt,
-        "fema_total_rows": fema_total_rows,
-        "fema_infra": fema_infra_txt,
-        "fema_dams": fema_dams_txt,
-        "fema_reset": fema_reset_txt,
+        "pf_certs_total_rows": pf_certs_total_rows,
+        "pf_fema": pf_fema_txt,
+        "pf_cisa": pf_cisa_txt,
+        "pf_dc3": pf_dc3_txt,
+        "pf_icsjwg": pf_icsjwg_txt,
+        "pf_reset": pf_reset_txt,
         "safe_zeroized": "ZEROIZED" in safe_out,
     }
 
@@ -486,7 +498,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "raw_leaked": raw_leaked,
     }
 
-    # 8. /certifications/: 154 earned credentials in 2 clean columns (Certification + full-name Issuing Authority, zero bare acronyms/codes/dates/hours/status) + zero PII IDs
+    # 8. /certifications/: 210 earned credentials in 2 clean columns (Certification + clean single Issuing Authority: 'Department of Defense Cyber Crime Center', 'FEMA', 'CISA', etc.) + zero PII IDs
     page.goto(f"{base_url}/certifications/", wait_until="networkidle")
     certs_init = page.locator("#certs-count").inner_text().strip()
     certs_headers = [
@@ -495,12 +507,14 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     ]
     certs_toggle_absent = page.locator("#certs-status-toggle").count() == 0
     cert_cell_texts = page.evaluate("""() => [...document.querySelectorAll('#certs-tbody td')].map(td => td.innerText.trim())""")
-    cert_acronym_hits = [txt for txt in cert_cell_texts if CERT_BARE_ACRONYM_RE.search(txt)]
-    cert_code_hits = [txt for txt in cert_cell_texts if CERT_COURSE_CODE_RE.search(txt)]
+    cert_auth_texts = page.evaluate("""() => [...document.querySelectorAll('#certs-tbody tr td:nth-child(2)')].map(td => td.innerText.trim())""")
+    cert_multi_auth_hits = [txt for txt in cert_auth_texts if CERT_MULTI_AUTH_FORBIDDEN_RE.search(txt)]
     page.locator("#certs-explorer-app").scroll_into_view_if_needed()
     page.screenshot(path=str(out_dir / "certifications_table_1440x900.png"), full_page=False)
     page.locator('[data-cert-agency="dc3"]').click()
     certs_dc3 = page.locator("#certs-count").inner_text().strip()
+    page.locator('[data-cert-agency="cisa"]').click()
+    certs_cisa = page.locator("#certs-count").inner_text().strip()
     page.locator('[data-cert-agency="fema"]').click()
     certs_fema = page.locator("#certs-count").inner_text().strip()
     page.locator('[data-cert-agency="all"]').click()
@@ -515,23 +529,23 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "passed": (
             certs_headers == ["Certification", "Issuing Authority"]
             and certs_toggle_absent
-            and len(cert_cell_texts) == 308
-            and len(cert_acronym_hits) == 0
-            and len(cert_code_hits) == 0
-            and "154 of 154" in certs_init
-            and "62 of 154" in certs_dc3
-            and "50 of 154" in certs_fema
-            and "1 of 154" in certs_cyb
-            and "154 of 154" in certs_reset
+            and len(cert_cell_texts) == 420
+            and len(cert_multi_auth_hits) == 0
+            and "210 of 210" in certs_init
+            and "89 of 210" in certs_dc3
+            and "47 of 210" in certs_cisa
+            and "56 of 210" in certs_fema
+            and "1 of 210" in certs_cyb
+            and "210 of 210" in certs_reset
             and dc3_track_cards == 11
             and len(certs_pii_leaks) == 0
         ),
         "headers": certs_headers,
         "cell_count": len(cert_cell_texts),
-        "acronym_hits": cert_acronym_hits[:5],
-        "code_hits": cert_code_hits[:5],
+        "multi_auth_hits": cert_multi_auth_hits[:5],
         "init": certs_init,
         "dc3": certs_dc3,
+        "cisa": certs_cisa,
         "fema": certs_fema,
         "cyb203": certs_cyb,
         "dc3_tracks": dc3_track_cards,

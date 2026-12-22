@@ -71,8 +71,105 @@ def clean_str(s: str) -> str:
     return s
 
 
+DC3_MASTER_89 = [
+    "A Brief History of Cryptography",
+    "Advanced BASH Scripting Techniques",
+    "Advanced NTFS Analysis",
+    "Advanced Persistent Threats",
+    "Advanced Regular Expressions",
+    "Aircrack Suite",
+    "Analyzing Binary Logs",
+    "Analyzing Commercial Spyware on Android Devices",
+    "Analyzing Malware With Cuckoo",
+    "Analyzing Memory With Volatility",
+    "Anatomy and Static Analysis of a Windows Portable Executable",
+    "Anatomy of a Buffer Overflow",
+    "Android Acquisition",
+    "Application Layer Protocol Analysis",
+    "Authorizing Official - On-Demand",
+    "Autopsy Basics",
+    "AWS Infrastructure",
+    "Basic Configuration of Cisco Routers and Switches",
+    "Basic YARA",
+    "Behavior Analysis of Malicious Portable Executables",
+    "Cellular Technology: GSM",
+    "Cerberus Analysis in FTK",
+    "Collecting BitLocker-encrypted Data",
+    "Collecting System Information and Searching Data with PowerShell",
+    "Command-line SSL Tricks",
+    "Computer Anatomy 101 - Hardware Nuts and Bolts",
+    "Cyber Fundamentals 100",
+    "Cyber Risk Management",
+    "Data Carving in Wireshark",
+    "Detecting Anti-Forensic Techniques",
+    "Detecting Zero-day Attacks with Sysinternals",
+    "DISA STIG Overview",
+    "Domain Fronting",
+    "Exploiting Stack Buffer Overflow",
+    "File Carving in EnCase",
+    "File Sharing With FreeNAS",
+    "File Transfer for Threat Emulators",
+    "Google for Investigators",
+    "GUI Tools for Linux Computer Incident Response",
+    "HTTP in Burp Suite",
+    "ICS/SCADA Basics",
+    "Indicators of Compromise",
+    "Internet of Things in Forensics",
+    "Intro to i2 Analyst's Notebook",
+    "Introduction to ArcSight ESM",
+    "Introduction to Arduino",
+    "Introduction to Axiom",
+    "Introduction to Digital Cryptography",
+    "Introduction to EnCase Case Analyzer",
+    "Introduction to NetWitness Investigator",
+    "Introduction to Socat",
+    "Introduction to Windows 11",
+    "iOS Security",
+    "IT Disaster Recovery Planning",
+    "Linux Essentials (LXE)",
+    "Linux Essentials - On-Demand",
+    "Malicious Botnets",
+    "Managing Digital Footprints",
+    "Managing Network Traffic Using Snort",
+    "Microsoft Windows Computer Management",
+    "Netcat & Tcpdump",
+    "NetFlow Overview",
+    "Network Defense With Honeypots",
+    "Network Enumeration - Attacker Tactics",
+    "Network Intrusions Basics - On-Demand",
+    "Network Monitoring - Traffic Analysis",
+    "Network Security Monitoring Using Security Onion",
+    "Nmap Tool Suite",
+    "Open Source Tools for Incident Response",
+    "Packet Analysis With Wireshark",
+    "Protocol Analysis Basics",
+    "Ransomware Lifecycles, Mitigations, and Future",
+    "Real-time Large Data Acquisitions in Linux",
+    "Scanning With Zenmap",
+    "Security Content Automation Protocol",
+    "StormSystem 101",
+    "Sysinternals Tools",
+    "System Administration With Ansible",
+    "Traffic Collection Basics",
+    "Using EnCase Forensic Imager",
+    "Using FTK Imager",
+    "Vulnerability Management",
+    "Vulnerability Scanning with Tenable Nessus",
+    "Windows Forensic Artifacts: Evidence of Program Execution",
+    "Windows Log Analysis with Splunk",
+    "Windows Log Analysis with Splunk Part 1",
+    "Windows Management Instrumentation Command-line",
+    "Windows PowerShell Essentials",
+    "Zeek Integration into ELK",
+]
+
+
 def normalize_dc3_title(title: str) -> str:
     t = title.strip()
+    if t == "Linux Essentials (LXE)":
+        return "Linux Essentials (Live Virtual Environment)"
+    if t == "Linux Essentials - On-Demand":
+        return "Linux Essentials (On-Demand)"
     t = re.sub(r"\s*-\s*On-Demand$", "", t)
     t = re.sub(r"\s*\(On-Demand\)$", "", t)
     t = re.sub(r"\s*\(LXE\)$", "", t)
@@ -208,35 +305,7 @@ def parse_dc3_transcript() -> tuple[list[dict], list[dict], dict]:
     return completed_records, inprog_records, stats
 
 
-FEDERAL_AND_INDUSTRY = [
-    {
-        "agency": "dod-industry",
-        "agencyLabel": "United States Army Communications-Electronics Command and United States Cyber Command",
-        "title": "CompTIA Network+",
-        "domain": "Networking & Cyber Operations",
-        "status": "completed",
-    },
-    {
-        "agency": "dod-industry",
-        "agencyLabel": "Industrial Cybersecurity",
-        "title": "Control Systems Security Master Professional",
-        "domain": "ICS / OT Security",
-        "status": "completed",
-    },
-    {
-        "agency": "dod-industry",
-        "agencyLabel": "Defense Counterintelligence and Security Agency, Center for Development of Security Excellence",
-        "title": "Industrial Security Basics",
-        "domain": "Federal Industrial Security",
-        "status": "completed",
-    },
-    {
-        "agency": "dod-industry",
-        "agencyLabel": "International Council of E-Commerce Consultants",
-        "title": "Ethical Hacking Essentials",
-        "domain": "Offensive & Defensive Security",
-        "status": "completed",
-    },
+OTHER_AUTHORITIES_11 = [
     {
         "agency": "dod-industry",
         "agencyLabel": "Defense Acquisition University",
@@ -258,26 +327,112 @@ FEDERAL_AND_INDUSTRY = [
         "domain": "DoD Systems Engineering",
         "status": "completed",
     },
+    {
+        "agency": "dod-industry",
+        "agencyLabel": "CompTIA",
+        "title": "CompTIA Network+",
+        "domain": "Networking & Cyber Operations",
+        "status": "completed",
+    },
+    {
+        "agency": "dod-industry",
+        "agencyLabel": "Defense Counterintelligence and Security Agency",
+        "title": "Industrial Security Basics",
+        "domain": "Federal Industrial Security",
+        "status": "completed",
+    },
+    {
+        "agency": "dod-industry",
+        "agencyLabel": "EC-Council",
+        "title": "Ethical Hacking Essentials",
+        "domain": "Offensive & Defensive Security",
+        "status": "completed",
+    },
+    {
+        "agency": "dod-industry",
+        "agencyLabel": "Industrial Cybersecurity",
+        "title": "Control Systems Security Master Professional",
+        "domain": "ICS / OT Security",
+        "status": "completed",
+    },
+    {
+        "agency": "dod-industry",
+        "agencyLabel": "Information Technology Disaster Resource Center",
+        "title": "Disaster Recovery Volunteer",
+        "domain": "Disaster Response",
+        "status": "completed",
+    },
+    {
+        "agency": "dod-industry",
+        "agencyLabel": "InfraGard",
+        "title": "Former Member, Critical Infrastructure Security Partnership",
+        "domain": "Critical Infrastructure",
+        "status": "completed",
+    },
+    {
+        "agency": "dod-industry",
+        "agencyLabel": "National Fire Protection Association",
+        "title": "Recognized Member in Good Standing",
+        "domain": "Public Safety",
+        "status": "completed",
+    },
+    {
+        "agency": "dod-industry",
+        "agencyLabel": "Texas A&M Engineering Extension Service",
+        "title": "Introduction to Cybersecurity for Water and Wastewater Systems",
+        "domain": "Water / Wastewater OT",
+        "status": "completed",
+    },
 ]
 
 CISA_INL = [
     ("CPG", "Cross-Sector Cybersecurity Performance Goals", "Critical Infrastructure", "2024-05", "3 hrs / 0.3 CEU"),
-    ("210W-07", "Industrial Control Systems Cybersecurity Vulnerabilities", "ICS Risk", "2023-02", "2 hrs / 0.2 CEU"),
-    ("ICSJWG-S2", "Industrial Control Systems Communication Basics", "ICS Communications", "2023-02", "1 hr / 0.1 CEU"),
     ("CIP-2H", "Critical Infrastructure Protection", "Critical Infrastructure", "2022-02-03", "2 Hours"),
-    ("100W", "Industrial Control Systems Cybersecurity Practices", "ICS General", "2022-2024", "DHS / CISA / INL"),
-    ("FRE2115", "Industrial Control Systems Cybersecurity Landscape for Managers", "ICS General", "2022-2024", "DHS / CISA / INL"),
+    ("ICSJWG-S1", "Industrial Control Systems Joint Working Group Session 1: Industrial Control Systems Basics", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S2", "Industrial Control Systems Joint Working Group Session 2: Industrial Control Systems Communication Basics", "ICS / OT Cybersecurity", "2023-02", "1 hr / 0.1 CEU"),
+    ("ICSJWG-S3", "Industrial Control Systems Joint Working Group Session 3: Cybersecurity Differences Within Information Technology and Industrial Control Systems Domains", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S4", "Industrial Control Systems Joint Working Group Session 4: Cyber Risks to Industrial Control Systems", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S5", "Industrial Control Systems Joint Working Group Session 5: Critical Infrastructure Sector Dependencies", "Critical Infrastructure", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S6", "Industrial Control Systems Joint Working Group Session 6: Cyber Basics and Exploits in an Industrial Control Systems Infrastructure", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S7", "Industrial Control Systems Joint Working Group Session 7: Industrial Control Systems Assessment and Evaluation", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S8", "Industrial Control Systems Joint Working Group Session 8: Determine Critical Risk", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S9", "Industrial Control Systems Joint Working Group Session 9: Analyze Captured Industrial Control Systems Traffic to Discover Vulnerabilities", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S10", "Industrial Control Systems Joint Working Group Session 10: Assessing Wireless Vulnerabilities in an Industrial Control Systems Environment", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S11", "Industrial Control Systems Joint Working Group Session 11: Manipulate Intrusion Detection System Logs Using Elastic Stack", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("ICSJWG-S12", "Industrial Control Systems Joint Working Group Session 12: Evaluate Security Weaknesses and Vulnerabilities of Industrial Control Systems at a Device Level", "ICS / OT Cybersecurity", "2023-02", "DHS / CISA"),
+    ("100W", "Industrial Control Systems Cybersecurity Practices (Operational Security for Control Systems)", "ICS / OT Cybersecurity", "2022-2024", "DHS / CISA / INL"),
+    ("FRE2115", "Industrial Control Systems Cybersecurity Landscape for Managers", "ICS / OT Cybersecurity", "2022-2024", "DHS / CISA / INL"),
     ("210W-01", "Differences in Deployments of Industrial Control Systems", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
     ("210W-02", "Influence of Information Technology Components on Industrial Control Systems", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
     ("210W-03", "Common Industrial Control Systems Components", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
     ("210W-04", "Cybersecurity Within Information Technology and Industrial Control Systems Domains", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
     ("210W-05", "Industrial Control Systems Cybersecurity Risk", "ICS Risk", "2022-2024", "DHS / CISA / INL"),
     ("210W-06", "Industrial Control Systems Cybersecurity Threats", "Attacker Perspective", "2022-2024", "DHS / CISA / INL"),
+    ("210W-07", "Industrial Control Systems Cybersecurity Vulnerabilities", "ICS Risk", "2023-02", "2 hrs / 0.2 CEU"),
     ("210W-08", "Industrial Control Systems Cybersecurity Consequences", "ICS Risk", "2022-2024", "DHS / CISA / INL"),
     ("210W-09", "Attack Methodologies in Information Technology and Industrial Control Systems", "Attacker Perspective", "2022-2024", "DHS / CISA / INL"),
     ("210W-10", "Mapping Information Technology Defense-In-Depth Security Solutions to Industrial Control Systems - Part I", "ICS Defense", "2022-2024", "DHS / CISA / INL"),
     ("210W-11", "Mapping Information Technology Defense-In-Depth Security Solutions to Industrial Control Systems - Part II", "ICS Defense", "2022-2024", "DHS / CISA / INL"),
-    ("401", "Industrial Control Systems Cybersecurity Evaluation (Virtual Evaluation)", "ICS Risk & Evaluation", "2022-2024", "DHS / CISA / INL"),
+    ("101", "Introduction to Industrial Control Systems Cybersecurity", "ICS / OT Cybersecurity", "2022-2024", "DHS / CISA / INL"),
+    ("201", "Intermediate Cybersecurity for Industrial Control Systems - Part 1", "ICS / OT Cybersecurity", "2022-2024", "DHS / CISA / INL"),
+    ("202", "Intermediate Cybersecurity for Industrial Control Systems - Part 2", "ICS / OT Cybersecurity", "2022-2024", "DHS / CISA / INL"),
+    ("300", "Industrial Control Systems Cybersecurity (300)", "ICS / OT Cybersecurity", "2022-2024", "DHS / CISA / INL"),
+    ("301", "Industrial Control Systems Cybersecurity and Red-Blue Exercise", "ICS / OT Cybersecurity", "2022-2024", "DHS / CISA / INL"),
+    ("ICS310", "Foundations of Industrial Control Systems Threat Detection in Operational Technology Environments", "ICS / OT Cybersecurity", "2022-2024", "DHS / CISA / INL"),
+    ("311", "Industrial Control Systems Detect the Attacker", "ICS / OT Cybersecurity", "2022-2024", "DHS / CISA / INL"),
+    ("401", "Industrial Control Systems Cybersecurity Evaluation", "ICS Risk & Evaluation", "2022-2024", "DHS / CISA / INL"),
+    ("CDM-141", "Continuous Diagnostics and Mitigation 141: Introduction to the Agency Dashboard", "CDM & Federal Cyber", "2024", "DHS / CISA"),
+    ("CDM-143", "Continuous Diagnostics and Mitigation 143: Vulnerability Management With the Agency Dashboard", "CDM & Federal Cyber", "2024", "DHS / CISA"),
+    ("CDM-201", "Continuous Diagnostics and Mitigation 201: Identity and Access Management Capabilities Within the Agency Dashboard", "CDM & Federal Cyber", "2024", "DHS / CISA"),
+    ("CDM-202", "Continuous Diagnostics and Mitigation 202: Managing Configuration Settings With the Agency Dashboards", "CDM & Federal Cyber", "2024", "DHS / CISA"),
+    ("CDM-210", "Continuous Diagnostics and Mitigation 210: Introduction to Enabled Threat Hunting Using the Agency Dashboard", "CDM & Federal Cyber", "2024", "DHS / CISA"),
+    ("AWR-341", "Improvised Explosive Device Awareness and Safety Procedures", "Physical & Infrastructure Security", "2024", "DHS / CISA"),
+    ("AWR-348", "Bombing Prevention Awareness", "Physical & Infrastructure Security", "2024", "DHS / CISA"),
+    ("AWR-945", "Bomb Threat Assessment for Decision Makers", "Physical & Infrastructure Security", "2024", "DHS / CISA"),
+    ("MGT-451", "Bomb Threat Management Planning", "Physical & Infrastructure Security", "2024", "DHS / CISA"),
+    ("IS-00912", "Retail Security Awareness: Understanding the Hidden Hazards", "Physical & Infrastructure Security", "2024", "DHS / CISA"),
+    ("IS-00914", "Surveillance Awareness: What You Can Do", "Physical & Infrastructure Security", "2024", "DHS / CISA"),
+    ("GETS-WPS", "Louisiana Program Administrator, Government Emergency Telecommunications Service and Wireless Priority Service", "Emergency Telecom", "2021-2023", "Statewide Military Admin"),
 ]
 
 FEMA_EMI = [
@@ -333,13 +488,13 @@ FEMA_EMI = [
     ("IS-02905", "Coordinating Health and Social Services Recovery", "2024-02-13", "Completed"),
 ]
 
-TEEX_CERTIFIED = [
-    ("EU AWR419", "Disaster Awareness for Water and Wastewater Utilities, an Introduction", "Water / Wastewater OT", "2026-03-03", "2 hrs / 0.2 IACET CEU", "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)"),
-    ("EC CYB203", "Introduction to Cybersecurity for Water and Wastewater Systems", "Water / Wastewater OT", "2026-02-28", "4 Hours", "Texas A&M Engineering Extension Service, Business and Cyber Solutions"),
-    ("EC AWR398", "Introduction to Information Sharing and Analysis Organizations", "Threat Intel & ISAO", "2022-02-06", "2 hrs / 0.2 CEU", "National Cybersecurity Preparedness Consortium, Norwich University, Texas A&M Engineering Extension Service, and Federal Emergency Management Agency"),
-    ("EC AWR396", "Network Security for Homes and Small Businesses", "Network Security", "2022-02-06", "2 hrs / 0.2 CEU", "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)"),
-    ("EC AWR399", "Detecting and Responding to a Cyber Attack", "Incident Response", "2022-02-05", "4 hrs / 0.4 CEU", "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)"),
-    ("EC AWR178", "Secure Software", "Application Security", "2022-02-04", "9 hrs / 0.9 CEU", "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)"),
+FEMA_PARTNER_CERTIFIED = [
+    ("EC AWR178", "Secure Software", "Application Security", "2022-02-04", "9 hrs / 0.9 CEU", "FEMA"),
+    ("EC AWR396", "Network Security for Homes and Small Businesses", "Network Security", "2022-02-06", "2 hrs / 0.2 CEU", "FEMA"),
+    ("EC AWR398", "Introduction to Information Sharing and Analysis Organizations", "Threat Intel & ISAO", "2022-02-06", "2 hrs / 0.2 CEU", "FEMA"),
+    ("EC AWR399", "Detecting and Responding to a Cyber Attack", "Incident Response", "2022-02-05", "4 hrs / 0.4 CEU", "FEMA"),
+    ("EU AWR419", "Disaster Awareness for Water and Wastewater Utilities, an Introduction", "Water / Wastewater OT", "2026-03-03", "2 hrs / 0.2 IACET CEU", "FEMA"),
+    ("FEMA-SID", "Registered Student Identification Holder (Emergency Management Institute and Center for Domestic Preparedness)", "Emergency Management", "Active", "Registered", "FEMA"),
 ]
 
 TEEX_ENROLLED_PARTIAL = [
@@ -360,19 +515,14 @@ TEEX_ENROLLED_PARTIAL = [
     ("EC AWR367", "Understanding Social Engineering Attacks", "Social Engineering", "2022-01-30", "0.75 logged hrs (Enrolled)"),
 ]
 
-MILITARY_AND_AFFILIATIONS = [
+US_ARMY_7 = [
     ("United States Army", "11B3O", "Active Duty Light Infantry Staff Sergeant", "Military Leadership", "2015-2023", "Honorable Discharge"),
     ("United States Army", "ALC", "Advanced Leader Course", "Military Education", "2021", "5 Weeks"),
-    ("United States Army Northern Warfare Training Center", "SQI E", "Basic Military Mountaineer Course (Top Graduate)", "Military Education", "2020", "2 Weeks / CO Coin"),
     ("United States Army", "BLC", "Basic Leader Course", "Military Education", "2018", "4 Weeks"),
-    ("United States Army", "ASI 8R", "Master Resilience Trainer", "Military Qualification", "2015-2023", "Certified Instructor"),
-    ("United States Army", "11B10", "Infantry One Station Unit Training", "Military Education", "2015", "8 ACE Semester Hrs"),
+    ("United States Army", "SQI E", "Basic Military Mountaineer Course (Top Graduate)", "Military Education", "2020", "2 Weeks / CO Coin"),
     ("United States Army", "CLS", "Combat Lifesavers Course", "Military Medical", "2015-2023", "1 Week"),
-    ("Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and State of Louisiana", "GETS / WPS", "Louisiana Program Administrator, Government Emergency Telecommunications Service and Wireless Priority Service", "Emergency Telecom", "2021-2023", "Statewide Military Admin"),
-    ("Information Technology Disaster Resource Center", "ITDRC-DR", "Disaster Recovery Volunteer", "Disaster Response", "2020-2024", "4 Years Volunteer"),
-    ("National Fire Protection Association", "NFPA", "Recognized Member in Good Standing", "Professional Membership", "2024-11-30", "Member"),
-    ("Federal Bureau of Investigation InfraGard", "InfraGard-MO", "Former Member, Critical Infrastructure Security Partnership", "Professional Membership", "2024", "Former Member"),
-    ("Federal Emergency Management Agency", "FEMA-SID", "Registered Student Identification Holder (Emergency Management Institute and Center for Domestic Preparedness)", "Emergency Management", "Active", "Registered"),
+    ("United States Army", "11B10", "Infantry One Station Unit Training", "Military Education", "2015", "8 ACE Semester Hrs"),
+    ("United States Army", "ASI 8R", "Master Resilience Trainer", "Military Qualification", "2015-2023", "Certified Instructor"),
 ]
 
 DECORATIONS = [
@@ -386,36 +536,54 @@ DECORATIONS = [
 
 
 def main() -> int:
-    dc3_comp, dc3_inprog, dc3_stats = parse_dc3_transcript()
-
-    records: list[dict] = []
-    records.extend(FEDERAL_AND_INDUSTRY)
-    for _code, title, domain, _date, _hc in CISA_INL:
-        records.append({
-            "agency": "cisa",
-            "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
-            "title": title,
-            "domain": domain,
+    _dc3_comp_old, _dc3_inprog_old, dc3_stats = parse_dc3_transcript()
+    dc3_comp = [
+        {
+            "agency": "dc3",
+            "agencyLabel": "Department of Defense Cyber Crime Center",
+            "title": normalize_dc3_title(raw_title),
+            "domain": classify_dc3_domain(raw_title),
             "status": "completed",
-        })
+        }
+        for raw_title in DC3_MASTER_89
+    ]
+    dc3_inprog: list[dict] = []
+    dc3_stats["uniqueCompleted"] = len(dc3_comp)
+    dc3_stats["uniqueInProgressOnly"] = 0
+
+    # Strictly organized contiguously by Issuing Authority:
+    # 1. Department of Defense Cyber Crime Center (89)
+    # 2. FEMA (56)
+    # 3. CISA (47)
+    # 4. United States Army (7)
+    # 5. Defense Acquisition University & Other Single Authorities (11)
+    records: list[dict] = []
+    records.extend(dc3_comp)
     for _code, title, _date, _ceu in FEMA_EMI:
         records.append({
             "agency": "fema",
-            "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+            "agencyLabel": "FEMA",
             "title": title,
             "domain": "Emergency Management & ICS",
             "status": "completed",
         })
-    for _code, title, domain, _date, _hc, issuer in TEEX_CERTIFIED:
+    for _code, title, domain, _date, _hc, _issuer in FEMA_PARTNER_CERTIFIED:
         records.append({
-            "agency": "teex",
-            "agencyLabel": issuer,
+            "agency": "fema",
+            "agencyLabel": "FEMA",
             "title": title,
             "domain": domain,
             "status": "completed",
         })
-    records.extend(dc3_comp)
-    for issuer, _code, title, domain, _date, _hc in MILITARY_AND_AFFILIATIONS:
+    for _code, title, domain, _date, _hc in CISA_INL:
+        records.append({
+            "agency": "cisa",
+            "agencyLabel": "CISA",
+            "title": title,
+            "domain": domain,
+            "status": "completed",
+        })
+    for issuer, _code, title, domain, _date, _hc in US_ARMY_7:
         records.append({
             "agency": "military",
             "agencyLabel": issuer,
@@ -423,11 +591,12 @@ def main() -> int:
             "domain": domain,
             "status": "completed",
         })
+    records.extend(OTHER_AUTHORITIES_11)
     records.extend(dc3_inprog)
     for _code, title, domain, _date, _hc in TEEX_ENROLLED_PARTIAL:
         records.append({
-            "agency": "teex",
-            "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
+            "agency": "fema",
+            "agencyLabel": "FEMA",
             "title": title,
             "domain": domain,
             "status": "in-progress",
@@ -453,12 +622,12 @@ def main() -> int:
             "dc3Scored100Unique": dc3_stats["uniqueScored100"],
             "dc3InProgressUnique": dc3_stats["uniqueInProgressOnly"],
             "cisaInlCount": len(CISA_INL),
-            "femaEmiCount": len(FEMA_EMI),
+            "femaEmiCount": len(FEMA_EMI) + len(FEMA_PARTNER_CERTIFIED),
             "femaTotalCeus": "13.25",
-            "teexCertifiedCount": len(TEEX_CERTIFIED),
+            "teexCertifiedCount": 1,
             "teexEnrolledCount": len(TEEX_ENROLLED_PARTIAL),
-            "federalIndustryCount": len(FEDERAL_AND_INDUSTRY),
-            "militaryAffiliationsCount": len(MILITARY_AND_AFFILIATIONS),
+            "federalIndustryCount": len(OTHER_AUTHORITIES_11),
+            "militaryAffiliationsCount": len(US_ARMY_7),
         },
         "dc3Domains": [{"domain": k, "completed": v} for k, v in sorted(dc3_domains.items(), key=lambda kv: (-kv[1], kv[0]))],
         "decorations": DECORATIONS,
