@@ -335,6 +335,14 @@
       group: "disclosures",
       summary: "Audits 160 Scyther protocol benchmark cells across 20 protocols, exposing three BNF grammar defects, three false-OK Dolev-Yao counterexamples, and 29.82% per-run sibling leakage; resolves via Galois-kinded KeyTerm* rewriting, Top-16 bicameral gating, and four-family Kloster-Jensen refereeing (99.12% precision, 9/9 SymPy proofs).",
       pdfUrl: PAPERS_BASE + "scyther_protocol_verification/paper.pdf"
+    },
+    {
+      id: "42",
+      title: "Gauge Quotienting and Accessible Volume Resolve Log-Ratio Attribution Bottlenecks in Decision Uncertainty",
+      date: "December 2026",
+      group: "spectral",
+      summary: "Submitted to Nature Machine Intelligence as Matters Arising (NATMACHINTELL-MA26128042; arising from doi:10.1038/s42256-026-01340-7): 6 zero-residual SymPy proofs, exact Boltzmann log-ratio beta-invariance (1.11e-16 spread), KKT gauge quotienting (-42.5% RLHF value error; <1e-15 at d=7), Vector Simplex Parseval PCE eliminating 40.9% phantom tail Sobol' sensitivity, Bandpass KKT cutting best-of-16 overoptimization gap by 45.5%, and O(K) single-pass Buchwald-Hartwig recovery (r = +0.992).",
+      pdfUrl: "https://www.nuclide-research.com/research/"
     }
   ];
 

@@ -380,6 +380,9 @@ PAPERS = [
     ("41", "Closing Dolev-Yao Soundness, Grammar, and Claim-Coverage Gaps in LLM-Assisted Scyther Protocol Verification via Bicameral Operational Metacognition", "December 2026", "disclosures",
      "Audits 160 Scyther protocol benchmark cells across 20 protocols, exposing three BNF grammar defects, three false-OK Dolev-Yao counterexamples, and 29.82% per-run sibling leakage; resolves via Galois-kinded KeyTerm* rewriting, Top-16 bicameral gating, and four-family Kloster-Jensen refereeing (99.12% precision, 9/9 SymPy proofs).",
      "41-scyther-protocol-verification.pdf"),
+    ("42", "Gauge Quotienting and Accessible Volume Resolve Log-Ratio Attribution Bottlenecks in Decision Uncertainty", "December 2026", "spectral",
+     "Submitted to Nature Machine Intelligence as Matters Arising (NATMACHINTELL-MA26128042; arising from doi:10.1038/s42256-026-01340-7): 6 zero-residual SymPy proofs, exact Boltzmann log-ratio beta-invariance (1.11e-16 spread), KKT gauge quotienting (-42.5% RLHF value error; <1e-15 at d=7), Vector Simplex Parseval PCE eliminating 40.9% phantom tail Sobol' sensitivity, Bandpass KKT cutting best-of-16 overoptimization gap by 45.5%, and O(K) single-pass Buchwald-Hartwig recovery (r = +0.992).",
+     "42-nmi-matters-arising-pce-decision-uncertainty.pdf"),
 ]
 
 PAPER_GROUP_LABELS = {
@@ -4036,7 +4039,7 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
 
     papers_block = (
         '<div class="dm-pub-head">'
-        '<h3 class="dm-zoe-h3">Published Papers (#01 to #41)</h3>'
+        '<h3 class="dm-zoe-h3">Published Papers (#01 to #42)</h3>'
         '<div class="dm-pub-search-row">'
         '<label class="sr-only" for="zoe-papers-search">Search 41 papers</label>'
         '<input id="zoe-papers-search" class="dm-clean-search" type="search" placeholder="Search 41 papers...">'
@@ -4115,7 +4118,7 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
     ch8 = (
         '<section id="zoe-ch-8" class="dm-zoe-chapter" aria-labelledby="zoe-h-8">'
         '<span class="dm-zoe-eyebrow">Chapter 08</span>'
-        '<h2 id="zoe-h-8" class="dm-zoe-h2">Research Papers (#01 to #41) and Ecosystem Repositories</h2>'
+        '<h2 id="zoe-h-8" class="dm-zoe-h2">Research Papers (#01 to #42) and Ecosystem Repositories</h2>'
         '<div class="dm-zoe-prose">'
         '<p>All 41 technical papers, L5 Phase 1-8 autonomous transfer reports, and 26 active and historical Zoe provenance repositories cross-link directly into <code>Zoe-Master</code> and the Google Scholar archive.</p>'
         "</div>"
@@ -5286,6 +5289,13 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
                 f"GitHub: {SCYTHER_REPO})"
             )
             continue
+        if pid == "42":
+            paper_lines.append(
+                f"- [NR-TR-2026-42: {ptitle}]({CANON_WWW}/research) "
+                "(2026-12-22, Submitted to Nature Machine Intelligence Matters Arising: NATMACHINTELL-MA26128042, "
+                "arising from doi:10.1038/s42256-026-01340-7, Springer Nature Subscription route)"
+            )
+            continue
         clean_slug = "zoe-one-autonomy-system" if pid == "08" else pdf_slug.removesuffix(".pdf").split("-", 1)[1]
         paper_lines.append(
             f"- [NR-TR-2026-{pid}: {ptitle}]({PAPERS_ORIGIN}/{clean_slug}/) "
@@ -5295,7 +5305,7 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
     lines = [
         "# Nuclide Research (Nicholas Michael Kloster)",
         "",
-        "> Independent computational research, binary reverse engineering, AI infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster. Zero items for sale; Nicholas Michael Kloster publishes 41 research papers, 17 Kloster equations, Ablation analyzers, and Zoe local AI tools for offline inspection and verification.",
+        "> Independent computational research, binary reverse engineering, AI infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster. Zero items for sale; Nicholas Michael Kloster publishes 42 research papers, 17 Kloster equations, Ablation analyzers, and Zoe local AI tools for offline inspection and verification.",
         "",
         f"- Last Updated: {today}",
         f"- Canonical Hub: {CANON_WWW}/",
@@ -5312,15 +5322,15 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         f"- [AI Security]({CANON_WWW}/ai-infra): 37 integrated discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.",
         f"- [ABL\u2200TION]({CANON_WWW}/ablation): AI-assisted reverse engineering (AIARE) framework for compiled software and firmware across 39+ processor architectures, 6-layer cyber-physical stack (646/646 verified tests), security protocol checker, and built-in Zoe confidence gating (`ablation zoe-re` / `zoe-partition`, 91.26% to 95.04% token reduction). No separate Zoe install required.",
         f"- [Zoe]({CANON_WWW}/zoe): Standalone local AI desktop app and confidence checker (`zoe-ai 1.1.0`, `zoe gate`, `zoe bandpass`, `zoe verify-protocol`, `zoe spine`, `zoe sisters`, `zoe start`), Zoe-GEM OS v2 (55 units, 107 layers), built-in static program-analysis algorithms, 9-Sister router + Clara (:8768), 7-Equation Tomography, Qwen4-35B-A3B (:8088) confidence runtime, 108 study suites, Dorothy 3D Brain Observatory, Lab Vault redaction, assistive hardware CAD kits, and [Zoe-Master]({ZOE_MASTER_REPO}). Installs standalone or connects automatically with ABL\u2200TION.",
-        f"- [Papers]({CANON_WWW}/research): Searchable archive of 41 research papers (#01-#41 plus CTM) linking HTML paper pages, Scholar pages, and searchable PDFs under 5 MB.",
+        f"- [Papers]({CANON_WWW}/research): Searchable archive of 42 research papers (#01-#42 plus CTM) linking HTML paper pages, Scholar pages, and searchable PDFs under 5 MB.",
         f"- [Equations]({CANON_WWW}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
         f"- [Benchmarks]({CANON_WWW}/evidence): Four cyber-physical reverse-engineering case studies, AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification.",
         f"- [Capabilities]({CANON_WWW}/capabilities): 39-ISA container coverage, 0-ULP six-runtime reference kernels, SafeConvert, and maison-zoe-hardware CAD kits.",
         f"- [About]({CANON_WWW}/about): Public channels, direct email addresses, and non-clinical scope boundaries.",
         f"- [Certifications]({CANON_WWW}/certifications): 126 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, International Council of E-Commerce Consultants, and the United States Army, with personal identifiers excluded.",
-        f"- [HTML Papers Index]({CANON_WWW}/papers): Plain-HTML index linking 41 crawlable paper pages.",
+        f"- [HTML Papers Index]({CANON_WWW}/papers): Plain-HTML index linking 42 crawlable paper pages.",
         "",
-        "## All 41 Research Papers",
+        "## All 42 Research Papers",
         *paper_lines,
         "",
         "## Public Profiles & Provenance",

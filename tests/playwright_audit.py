@@ -363,7 +363,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "after": after_vol[:120],
     }
 
-    # 5. /research/: search "Shannon" drops count < 41; reset returns to 41; sort flips #01 <-> #41
+    # 5. /research/: search "Shannon" drops count < 42; reset returns to 42; sort flips #01 <-> #42
     page.goto(f"{base_url}/research/", wait_until="networkidle")
     page.fill("#papers-search", "Shannon")
     filtered_text = page.locator("#papers-count").inner_text().strip()
@@ -377,7 +377,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     page.locator("#papers-sort-btn").click()
     first_id_desc = page.locator("#papers-grid [data-paper-id]").first.get_attribute("data-paper-id")
     checks["research_papers_filter"] = {
-        "passed": (0 < filtered_num < 41) and (reset_num == 41) and first_id_desc == "41",
+        "passed": (0 < filtered_num < 42) and (reset_num == 42) and first_id_desc == "42",
         "filtered_text": filtered_text,
         "reset_text": reset_text,
         "first_id_desc": first_id_desc,
@@ -458,7 +458,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and sister_ok
             and lab_ok
             and zoe_chapters == 8
-            and zoe_p_count.startswith("1 of 41")
+            and zoe_p_count.startswith("1 of 42")
         ),
         "zoe_surface": zoe_surface,
         "sister_ok": sister_ok,
