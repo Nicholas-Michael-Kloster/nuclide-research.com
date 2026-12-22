@@ -1427,55 +1427,34 @@ def _dm_latest_row(
     date_str: str,
     cat_str: str,
     slug: str,
-    deck: str,
-    thumb_code: str,
-    thumb_metric: str,
-    extra_links: list[tuple[str, str]] | None = None,
+    img_rel: str,
+    img_alt: str,
 ) -> str:
     scholar = f"{PAPERS_ORIGIN}/{slug}/"
-    native = f"{CANON_WWW}/papers/{slug}"
-    pdf = f"{PAPERS_ORIGIN}/pdf/{slug}.pdf"
-    extras = "".join(
-        f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(lbl)}</a>'
-        for lbl, u in (extra_links or [])
-    )
     return (
         '<article class="dm-latest-row">'
-        '<div>'
+        '<div class="dm-latest-copy">'
         f'<h3 class="dm-latest-title"><a href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h3>'
         f'<div class="dm-latest-meta"><span>{esc(date_str)}</span><span>{esc(cat_str)}</span>'
-        f'<a class="dm-learn-more" href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">Learn more &gt;</a></div>'
-        f'<p class="dm-latest-desc">{esc(deck)}</p>'
-        '<div class="dm-latest-links">'
-        f'<a href="{esc(pdf)}" target="_blank" rel="noopener noreferrer">PDF</a>'
-        f'<a href="{esc(native)}" target="_blank" rel="noopener noreferrer">HTML Paper</a>'
-        + extras
-        + '</div></div>'
-        f'<div class="dm-latest-thumb">{_dm_latest_thumb_svg(thumb_code, thumb_metric)}</div>'
+        f'<a class="dm-learn-more" href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">Learn more &rsaquo;</a></div>'
+        '</div>'
+        f'<a class="dm-latest-thumb" href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">'
+        f'<img src="{esc(img_rel)}" alt="{esc(img_alt)}" width="360" height="360" loading="lazy">'
+        '</a>'
         '</article>'
     )
 
 
-def _dm_pub_row(title: str, meta: str, slug: str, extra_links: list[tuple[str, str]] | None = None) -> str:
+def _dm_pub_row(title: str, slug: str) -> str:
     scholar = f"{PAPERS_ORIGIN}/{slug}/"
     pdf = f"{PAPERS_ORIGIN}/pdf/{slug}.pdf"
-    native = f"{CANON_WWW}/papers/{slug}"
-    extras = "".join(
-        f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(lbl)}</a>'
-        for lbl, u in (extra_links or [])
-    )
     return (
         '<article class="dm-pub-item">'
-        '<div>'
         f'<h3 class="dm-pub-title"><a href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h3>'
-        f'<p class="dm-pub-meta">{esc(meta)}</p>'
-        '</div>'
         '<div class="dm-pub-links">'
-        f'<a href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">Learn more &gt;</a>'
+        f'<a href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">Learn more &rsaquo;</a>'
         f'<a href="{esc(pdf)}" target="_blank" rel="noopener noreferrer">PDF</a>'
-        f'<a href="{esc(native)}" target="_blank" rel="noopener noreferrer">Read on Site</a>'
-        + extras
-        + '</div></article>'
+        '</div></article>'
     )
 
 
@@ -1492,8 +1471,8 @@ def _wrap_docs_shell(
         ("evidence", "Cyber-Physical Case Studies"),
         ("capabilities", "Binary Format & CAD"),
         ("certifications", "Certifications Archive"),
-        ("portfolio", "Security Systems Portfolio"),
         ("about", "Channels & Governance"),
+        ("portfolio", "Security Systems Portfolio"),
     ]
     nav_links = "".join(
         f'<a href="{ctx.page(r_slug)}"' + (' class="is-current"' if r_slug == slug else "") + f'>{esc(r_lbl)}</a>'
@@ -1569,266 +1548,156 @@ def _wrap_studio_shell(
 
 
 def body_home(ctx: Ctx) -> str:
+    # 1. Pure-whitespace DeepMind Research centered hero (zero boxes, 11 words)
+    hero_intro = (
+        '<section class="dm-hero-minimal" aria-label="Research mission">'
+        '<span class="dm-hero-kicker">Research</span>'
+        '<h1>We work on mathematical control, binary verification, and provable AI</h1>'
+        '</section>'
+    )
+
+    # 2. Full-bleed DeepMind Gemma obsidian carousel with bespoke art-directed backdrops
     hero_stage = (
-        '<section class="dm-carousel-wrap" aria-label="Featured research showcase">'
-        '<div class="dm-carousel" data-dm-carousel>'
-        + _dm_orbital_backdrop_svg()
-        + '<div class="dm-hero-top">'
-        '<span class="dm-eyebrow">Research</span>'
-        '<h1>Resolving multi-agent collapse, binary verification, and operational metacognition</h1>'
-        '<p class="dm-hero-sub">Independent computational research publishing 40 open monographs, 17 unified equations, and 39-ISA binary verification tools.</p>'
-        f'<form class="dm-hero-search" data-dm-hero-search data-target="{ctx.page("research")}" action="{ctx.page("research")}">'
-        '<svg class="dm-search-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
-        '<input type="search" name="q" placeholder="Search 40 monographs, equations, or analyzers..." aria-label="Search monographs and research">'
-        '<span class="dm-kbd-badge">Ctrl+K</span>'
-        '<button type="submit" class="dm-search-submit">Explore</button>'
-        '</form>'
-        '</div>'
+        '<section class="dm-carousel-wrap" data-dm-carousel aria-label="Featured research showcase">'
+        '<div class="dm-carousel dm-gemma-stage">'
         # Slide 0: Paper #40
-        '<article class="dm-slide is-active" data-dm-slide="0" aria-hidden="false">'
-        '<div>'
-        '<span class="dm-slide-eyebrow">Featured Report // NR-TR-2026-40 // December 2026</span>'
-        '<h2 class="dm-slide-title">Resolving Multi-LLM Semantic Collapse &amp; Hardening Skill Agents</h2>'
-        '<p class="dm-slide-desc">Bracketing Nature Machine Intelligence Vol. 8 studies by Kong et al. (pp. 1901-1911, DOI 10.1038/s42256-026-01345-2, arXiv:2605.17193) and Huang et al. CASCADE (pp. 1912-1926, DOI 10.1038/s42256-026-01350-5) across 4 SymPy zero-residual proofs and Kevlar MCP firewall isolation.</p>'
-        '<div class="dm-slide-metrics">'
-        '<span class="dm-slide-pill-stat">4/4 SymPy proofs</span>'
-        '<span class="dm-slide-pill-stat">0.00% tail leak</span>'
-        '<span class="dm-slide-pill-stat">96.3% rounds halted</span>'
-        '<span class="dm-slide-pill-stat">Thm 4: 70.0% -&gt; 78.4%</span>'
-        '</div>'
+        '<article class="dm-slide dm-slide-fullbleed is-active" data-dm-slide="0" aria-hidden="false">'
+        f'<img class="dm-slide-bg" src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="" width="760" height="475">'
+        '<div class="dm-slide-scrim"></div>'
+        '<div class="dm-slide-center">'
+        '<h2 class="dm-stage-title">Paper #40</h2>'
+        '<p class="dm-stage-sub">Resolving multi-agent semantic collapse and skill-agent blind spots</p>'
         '<div class="dm-slide-actions">'
-        '<a class="dm-pill-white" href="https://papers.nuclide-research.com/pdf/cluster-bandpass-kkt-semantic-collapse.pdf" target="_blank" rel="noopener noreferrer">Read Paper #40</a>'
-        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse" target="_blank" rel="noopener noreferrer">Proof Repo</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("equations")}#lab-volume">Interactive Lab</a>'
-        '<a class="dm-pill-ghost" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Scholar Article</a>'
+        '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Learn more</a>'
+        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse" target="_blank" rel="noopener noreferrer">Proof repository</a>'
+        f'<a class="dm-pill-ghost" href="{ctx.page("equations")}#lab-volume">Interactive lab</a>'
         '</div></div>'
-        f'<div class="dm-slide-visual">{_dm_slide_svg_paper40()}</div>'
         '</article>'
-        # Slide 1: Operational Metacognition & 17 Unified Equations
-        '<article class="dm-slide" data-dm-slide="1" aria-hidden="true">'
-        '<div>'
-        '<span class="dm-slide-eyebrow">Mathematical Foundations // 17 Unified Equations</span>'
-        '<h2 class="dm-slide-title">Operational Metacognition &amp; Layer-Cake Spectral Filtration</h2>'
-        '<p class="dm-slide-desc">Accessible Volume A_tau(p), 1-Lipschitz quartic sharpness M_4^(1/4), and Cluster Bandpass KKT eliminate Shannon tail blowup across 151,936-token vocabularies, raising routing accuracy from 31.20% to 93.20%.</p>'
-        '<div class="dm-slide-metrics">'
-        '<span class="dm-slide-pill-stat">A_tau(p) + M_4^(1/4)</span>'
-        '<span class="dm-slide-pill-stat">0.00% tail leak</span>'
-        '<span class="dm-slide-pill-stat">96.3% rounds halted</span>'
-        '<span class="dm-slide-pill-stat">16 SymPy proofs</span>'
-        '</div>'
+        # Slide 1: Operational Metacognition
+        '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="1" aria-hidden="true">'
+        f'<img class="dm-slide-bg" src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="" width="760" height="475">'
+        '<div class="dm-slide-scrim"></div>'
+        '<div class="dm-slide-center">'
+        '<h2 class="dm-stage-title">Accessible Volume</h2>'
+        '<p class="dm-stage-sub">Seventeen unified equations replacing runtime Shannon entropy</p>'
         '<div class="dm-slide-actions">'
-        f'<a class="dm-pill-white" href="{ctx.page("equations")}">Open Math Labs</a>'
-        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate" target="_blank" rel="noopener noreferrer">Math Repo</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("evidence")}">Evidence</a>'
+        f'<a class="dm-pill-white" href="{ctx.page("equations")}">Explore equations</a>'
+        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate" target="_blank" rel="noopener noreferrer">Reference kernels</a>'
+        f'<a class="dm-pill-ghost" href="{ctx.page("research")}">Read monographs</a>'
         '</div></div>'
-        f'<div class="dm-slide-visual">{_dm_slide_svg_equations()}</div>'
         '</article>'
         # Slide 2: Ablation
-        '<article class="dm-slide" data-dm-slide="2" aria-hidden="true">'
-        '<div>'
-        '<span class="dm-slide-eyebrow">Static &amp; Symbolic Analysis // v3.11.0</span>'
-        '<h2 class="dm-slide-title">Ablation 39+ ISA Binary &amp; Cyber-Physical Firmware Dissector</h2>'
-        '<p class="dm-slide-desc">Six-layer deterministic static analysis spanning LabVIEW PE, Siemens S7-300 MC7, ZynqMP rootfs streaming, Wupper PCIe DMA, and 4-SLR Versal ACAP silicon, cutting cloud tokens by 91.26% via zoe-partition.</p>'
-        '<div class="dm-slide-metrics">'
-        '<span class="dm-slide-pill-stat">39+ ISAs</span>'
-        '<span class="dm-slide-pill-stat">6-layer stack</span>'
-        '<span class="dm-slide-pill-stat">646/646 tests</span>'
-        '<span class="dm-slide-pill-stat">91.26% token cut</span>'
-        '</div>'
+        '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="2" aria-hidden="true">'
+        f'<img class="dm-slide-bg" src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="" width="760" height="475">'
+        '<div class="dm-slide-scrim"></div>'
+        '<div class="dm-slide-center">'
+        '<h2 class="dm-stage-title">Ablation</h2>'
+        '<p class="dm-stage-sub">Deterministic binary and firmware verification across 39+ architectures</p>'
         '<div class="dm-slide-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("ablation")}">Explore Ablation</a>'
-        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/ablation" target="_blank" rel="noopener noreferrer">GitHub</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("evidence")}">Case Studies</a>'
+        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/ablation" target="_blank" rel="noopener noreferrer">View on GitHub</a>'
+        f'<a class="dm-pill-ghost" href="{ctx.page("evidence")}">Case studies</a>'
         '</div></div>'
-        f'<div class="dm-slide-visual">{_dm_slide_svg_ablation()}</div>'
         '</article>'
-        # Slide 3: Zoe & 9-Sister Honeycomb
-        '<article class="dm-slide" data-dm-slide="3" aria-hidden="true">'
-        '<div>'
-        '<span class="dm-slide-eyebrow">Local Workstation // 9-Sister Honeycomb Council</span>'
-        '<h2 class="dm-slide-title">Zoe Operational Metacognition &amp; White-Box Control Gates</h2>'
-        '<p class="dm-slide-desc">Coordinates a nine-role hexagonal council, Theorem 15 cross-family disagreement checks, the 240,376-triangle Dorothy 3D Brain Observatory, and zero-network Lab Vault redaction under non-clinical boundaries.</p>'
-        '<div class="dm-slide-metrics">'
-        '<span class="dm-slide-pill-stat">0-token router</span>'
-        '<span class="dm-slide-pill-stat">Theorem 15 D_K</span>'
-        '<span class="dm-slide-pill-stat">12 loopback nodes</span>'
-        '<span class="dm-slide-pill-stat">Non-clinical scope</span>'
-        '</div>'
+        # Slide 3: Zoe
+        '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="3" aria-hidden="true">'
+        f'<img class="dm-slide-bg" src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="" width="760" height="475">'
+        '<div class="dm-slide-scrim"></div>'
+        '<div class="dm-slide-center">'
+        '<h2 class="dm-stage-title">Zoe</h2>'
+        '<p class="dm-stage-sub">Local operational metacognition and cross-family verification</p>'
         '<div class="dm-slide-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("zoe")}">Explore Zoe</a>'
-        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("research")}">Papers</a>'
+        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">View on GitHub</a>'
+        f'<a class="dm-pill-ghost" href="{ctx.page("about")}">Research scope</a>'
         '</div></div>'
-        f'<div class="dm-slide-visual">{_dm_slide_svg_zoe()}</div>'
         '</article>'
-        '<div class="dm-carousel-controls">'
+        '</div>'
+        '<div class="dm-carousel-bar">'
         '<span class="dm-counter" data-dm-counter>1 / 4</span>'
         '<div class="dm-dots" role="tablist" aria-label="Featured research slides">'
         '<button type="button" class="dm-dot is-active" data-dm-dot="0" aria-label="Slide 1: Paper 40" aria-selected="true"></button>'
-        '<button type="button" class="dm-dot" data-dm-dot="1" aria-label="Slide 2: Equations" aria-selected="false"></button>'
+        '<button type="button" class="dm-dot" data-dm-dot="1" aria-label="Slide 2: Accessible Volume" aria-selected="false"></button>'
         '<button type="button" class="dm-dot" data-dm-dot="2" aria-label="Slide 3: Ablation" aria-selected="false"></button>'
         '<button type="button" class="dm-dot" data-dm-dot="3" aria-label="Slide 4: Zoe" aria-selected="false"></button>'
         '</div>'
         '<div class="dm-arrows">'
-        '<button type="button" class="dm-arrow-btn" data-dm-prev aria-label="Previous slide">&lt;</button>'
-        '<button type="button" class="dm-arrow-btn" data-dm-next aria-label="Next slide">&gt;</button>'
-        '</div></div></div></section>'
+        '<button type="button" class="dm-arrow-btn" data-dm-prev aria-label="Previous slide">&lsaquo;</button>'
+        '<button type="button" class="dm-arrow-btn" data-dm-next aria-label="Next slide">&rsaquo;</button>'
+        '</div></div></section>'
     )
 
-    lab_tabs = (
-        '<section class="dm-section dm-lab-tabs-wrap" aria-label="Research domains switcher">'
-        '<div class="dm-lab-tabbar-shell" data-dm-lab-tabs>'
-        '<div class="dm-lab-tablist" role="tablist" aria-label="Core research pillars">'
-        '<button type="button" class="dm-lab-tab is-active" role="tab" id="dm-tab-papers" data-dm-lab-tab="papers" aria-controls="dm-lab-panel-papers" aria-selected="true" tabindex="0">Papers</button>'
-        '<button type="button" class="dm-lab-tab" role="tab" id="dm-tab-equations" data-dm-lab-tab="equations" aria-controls="dm-lab-panel-equations" aria-selected="false" tabindex="-1">Equations</button>'
-        '<button type="button" class="dm-lab-tab" role="tab" id="dm-tab-ablation" data-dm-lab-tab="ablation" aria-controls="dm-lab-panel-ablation" aria-selected="false" tabindex="-1">Ablation</button>'
-        '<button type="button" class="dm-lab-tab" role="tab" id="dm-tab-zoe" data-dm-lab-tab="zoe" aria-controls="dm-lab-panel-zoe" aria-selected="false" tabindex="-1">Zoe</button>'
-        '</div></div>'
-        '<div id="dm-lab-panel-papers" class="dm-lab-panel is-active" role="tabpanel" data-dm-lab-panel="papers" aria-labelledby="dm-tab-papers" aria-hidden="false">'
-        '<div class="dm-gemma-card"><div><h3>40 Open Research Monographs</h3>'
-        '<p>Search technical reports (#01-#40 plus NR-TR-2026-CTM) with Highwire metadata, BibTeX export, and PDFs under 5 MB.</p></div>'
-        f'<div class="dm-gemma-card-art">{_dm_gemma_art_svg("papers")}</div>'
-        f'<div class="dm-latest-links"><a href="{ctx.page("research")}">Open Monographs Index &gt;</a><a href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar Archive</a></div></div>'
-        '<div class="dm-gemma-card"><div><h3>Paper #40: Multi-LLM Collapse</h3>'
-        '<p>Cluster-Quotiented Bandpass KKT and cross-family verification resolve closed-loop collapse and 3-clone error amplification.</p></div>'
-        f'<div class="dm-gemma-card-art">{_dm_gemma_art_svg("eq")}</div>'
-        '<div class="dm-latest-links"><a href="https://papers.nuclide-research.com/pdf/cluster-bandpass-kkt-semantic-collapse.pdf" target="_blank" rel="noopener noreferrer">Direct PDF &gt;</a><a href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse" target="_blank" rel="noopener noreferrer">Proof Repo</a></div></div>'
-        '</div>'
-        '<div id="dm-lab-panel-equations" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="equations" aria-labelledby="dm-tab-equations" aria-hidden="true">'
-        '<div class="dm-gemma-card"><div><h3>Six Client-Side Math Labs</h3>'
-        '<p>Evaluate Accessible Volume A_tau(p), Capped-Tsallis KKT p*(x), Poetic Resonance R(w), Theorem 15 consensus, and 300-round collapse trajectories.</p></div>'
-        f'<div class="dm-gemma-card-art">{_dm_gemma_art_svg("eq")}</div>'
-        f'<div class="dm-latest-links"><a href="{ctx.page("equations")}">Launch Math Labs &gt;</a><a href="{ctx.page("equations")}#lab-volume">Lab 06 Simulator</a></div></div>'
-        '<div class="dm-gemma-card"><div><h3>0-ULP Six-Runtime Kernels</h3>'
-        '<p>Reference implementations across C99, C++17, Rust, Python, JavaScript, and WebAssembly maintain zero-heap bounds under 45 MiB RAM.</p></div>'
-        f'<div class="dm-gemma-card-art">{_dm_gemma_art_svg("papers")}</div>'
-        f'<div class="dm-latest-links"><a href="{ctx.page("capabilities")}">Binary &amp; Kernel Matrix &gt;</a><a href="https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate" target="_blank" rel="noopener noreferrer">zoe-metacog-gate</a></div></div>'
-        '</div>'
-        '<div id="dm-lab-panel-ablation" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="ablation" aria-labelledby="dm-tab-ablation" aria-hidden="true">'
-        '<div class="dm-gemma-card"><div><h3>6-Layer Cyber-Physical Stack</h3>'
-        '<p>Standard-library parsers dissect LabVIEW PE, Siemens S7-300 MC7, 0x8765 captures, ZynqMP rootfs, Wupper PCIe DMA, and 4-SLR Versal XSA.</p></div>'
-        f'<div class="dm-gemma-card-art">{_dm_gemma_art_svg("ablation")}</div>'
-        f'<div class="dm-latest-links"><a href="{ctx.page("ablation")}">Open Ablation Workbench &gt;</a><a href="{ctx.page("evidence")}">Case Studies</a></div></div>'
-        '<div class="dm-gemma-card"><div><h3>AI Infrastructure Exposure Atlas</h3>'
-        '<p>Empirical posture measurements across 33 categories, 111 surveyed AI/LLM platforms, 12 Nuclide Wires analyses, and 515 field reports.</p></div>'
-        f'<div class="dm-gemma-card-art">{_dm_gemma_art_svg("papers")}</div>'
-        f'<div class="dm-latest-links"><a href="{ctx.page("ai-infra")}">Open Exposure Atlas &gt;</a><a href="{ctx.page("projects")}">144 Software Tools</a></div></div>'
-        '</div>'
-        '<div id="dm-lab-panel-zoe" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="zoe" aria-labelledby="dm-tab-zoe" aria-hidden="true">'
-        '<div class="dm-gemma-card"><div><h3>9-Sister Honeycomb Router</h3>'
-        '<p>Deterministic 0-token council routing maps tasks onto Lead, Support, and Verifier seats with SHA-384 Merkle receipts.</p></div>'
-        f'<div class="dm-gemma-card-art">{_dm_gemma_art_svg("zoe")}</div>'
-        f'<div class="dm-latest-links"><a href="{ctx.page("zoe")}">Open Zoe Workspace &gt;</a><a href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Monorepo</a></div></div>'
-        '<div class="dm-gemma-card"><div><h3>Dorothy 3D Brain &amp; Lab Vault</h3>'
-        '<p>Pairs a 240,376-triangle ICBM152 cortex with local browser-side identifier redaction under strict non-clinical boundaries.</p></div>'
-        f'<div class="dm-gemma-card-art">{_dm_gemma_art_svg("ablation")}</div>'
-        f'<div class="dm-latest-links"><a href="{ctx.page("zoe")}#lab-handoff-demo">Try Local Redaction &gt;</a><a href="{ctx.page("about")}">Governance Scope</a></div></div>'
-        '</div>'
-        '</section>'
-    )
-
+    # 3. Breakthroughs (exact deepmind.google/research/ 3-column borderless photo cards)
     breakthroughs = (
         '<section class="dm-section dm-breakthroughs" aria-labelledby="dm-breakthroughs-h">'
         '<div class="dm-section-head">'
         '<div class="dm-section-head-copy">'
         '<h2 id="dm-breakthroughs-h">Breakthroughs</h2>'
-        '<p class="dm-section-deck">Explore verified proofs and empirical benchmarks spanning multi-agent stability, spectral filtering, and binary slicing.</p>'
+        '<p class="dm-section-deck">Explore the mathematical frameworks and open systems behind our work.</p>'
         '</div>'
-        f'<a class="dm-outline-pill" href="{ctx.page("evidence")}">View breakthroughs</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("research")}">View breakthroughs</a>'
         '</div>'
         '<div class="dm-cards-3">'
         '<article class="dm-card">'
-        f'<div class="dm-card-media">{_dm_breakthrough_svg("PAPER #40 // KKT CONTROL", "0.00%", "Tail leak; 96.3% rounds halted", "#4285F4")}</div>'
-        '<div><h3 class="dm-card-title">Cluster-Quotiented Bandpass KKT</h3>'
-        '<p class="dm-card-desc">Resolves closed-loop multi-LLM semantic collapse and cuts 3-clone shared misconceptions across 300-round simulations.</p></div>'
-        f'<a class="dm-learn-more" href="{ctx.page("equations")}#lab-volume">Learn more &gt;</a>'
+        f'<a class="dm-card-media" href="{ctx.page("equations")}#lab-volume">'
+        f'<img src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Sculptural frosted glass caustic wave ribbons" width="760" height="475" loading="lazy">'
+        '</a>'
+        '<div><h3 class="dm-card-title">Cluster Bandpass KKT</h3>'
+        '<p class="dm-card-desc">Eliminating semantic collapse and tail noise in multi-agent loops.</p></div>'
+        f'<a class="dm-learn-more" href="{ctx.page("equations")}#lab-volume">Learn more &rsaquo;</a>'
         '</article>'
         '<article class="dm-card">'
-        f'<div class="dm-card-media">{_dm_breakthrough_svg("PAPERS #19-#25 // SPECTRAL", "93.20%", "Routing accuracy; O(N^-3) noise", "#669DF6")}</div>'
-        '<div><h3 class="dm-card-title">Quartic Spectral Filtration</h3>'
-        '<p class="dm-card-desc">Replaces singular runtime Shannon entropy with 1-Lipschitz quartic sharpness and zero-log() local gating.</p></div>'
-        f'<a class="dm-learn-more" href="{ctx.page("equations")}">Learn more &gt;</a>'
+        f'<a class="dm-card-media" href="{ctx.page("zoe")}">'
+        f'<img src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="Translucent cobalt glass hexagonal prisms inside orbital rings" width="760" height="475" loading="lazy">'
+        '</a>'
+        '<div><h3 class="dm-card-title">Zoe</h3>'
+        '<p class="dm-card-desc">Local operational metacognition and cross-family verification.</p></div>'
+        f'<a class="dm-learn-more" href="{ctx.page("zoe")}">Learn more &rsaquo;</a>'
         '</article>'
         '<article class="dm-card">'
-        f'<div class="dm-card-media">{_dm_breakthrough_svg("PAPER #26 // ZOE-PARTITION", "91.26%", "Token reduction (16,255 -> 1,217)", "#34A853")}</div>'
-        '<div><h3 class="dm-card-title">Equation-Gated CFG Min-Cut</h3>'
-        '<p class="dm-card-desc">Pairs Edmonds-Karp CFG slicing with local Qwen4 white-box logprobs to solve 80.0% of binary RE tasks offline.</p></div>'
-        f'<a class="dm-learn-more" href="{ctx.page("ablation")}">Learn more &gt;</a>'
+        f'<a class="dm-card-media" href="{ctx.page("ablation")}">'
+        f'<img src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Stacked architectural ceramic circuit plates with optical conduits" width="760" height="475" loading="lazy">'
+        '</a>'
+        '<div><h3 class="dm-card-title">Ablation</h3>'
+        '<p class="dm-card-desc">Deterministic static and symbolic analysis across 39+ architectures.</p></div>'
+        f'<a class="dm-learn-more" href="{ctx.page("ablation")}">Learn more &rsaquo;</a>'
         '</article>'
         '</div></section>'
     )
 
+    # 4. Latest Research (exact deepmind.google/research/ 2-column horizontal split rows)
     latest_rows = "".join([
         _dm_latest_row(
             "Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents",
             "December 2026",
-            "Paper #40 · Research",
+            "Research",
             "cluster-bandpass-kkt-semantic-collapse",
-            "Bracketing Nature Machine Intelligence Vol. 8 studies by Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926), four SymPy theorems deliver 0.00% tail leak, 96.3% stale halting, and Kevlar MCP isolation.",
-            "NR-TR-2026-40",
-            "4/4 Proofs",
-            [
-                ("DOI 10.1038/s42256-026-01345-2", "https://doi.org/10.1038/s42256-026-01345-2"),
-                ("arXiv:2605.17193", "https://arxiv.org/abs/2605.17193"),
-                ("DOI 10.1038/s42256-026-01350-5", "https://doi.org/10.1038/s42256-026-01350-5"),
-                ("GitHub Repo", "https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse"),
-            ],
+            ctx.asset("assets/dm-news-collapse.webp"),
+            "Translucent glass helical ribbon with geometric wireframe on stone plinth",
         ),
         _dm_latest_row(
             "Kloster Information Geometry and Partial-Observability Causal Identifiability",
             "November 2026",
-            "Paper #28 · Research",
+            "Research",
             "kloster-information-geometry-and-phase-transitions",
-            "Machine-checked SymPy 1.14.0 verification across 16 theorems establishes zero algebraic residual for Fenchel-Legendre layer-cake duality, Wasserstein transport metrics, and multi-horizon phase transitions under partial observability.",
-            "NR-TR-2026-28",
-            "16/16 Proofs",
-            [("Monographs Repo", "https://github.com/Nicholas-Michael-Kloster/research-papers")],
+            ctx.asset("assets/dm-news-equations.webp"),
+            "Five parallel frosted glass vertical panes with sapphire contour gradients",
         ),
         _dm_latest_row(
-            "Mathematical Foundations of Fuzzy-Trace Interpretability and Bicameral Grey-Box Control",
+            "Cutting Binary Analysis Token Burn with White-Box CFG Partitioning",
             "December 2026",
-            "Paper #27 · Research",
-            "nistir-8367-fuzzy-trace-operational-metacognition",
-            "Constructive superlevel proofs resolve open mathematical gaps in NISTIR 8367 Fuzzy-Trace Theory, separating verbatim token statistics from semantic gist classes and calibrating tail uncertainty under deterministic safety bounds.",
-            "NR-TR-2026-27",
-            "NISTIR 8367",
-            [("Gate Repo", "https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate")],
-        ),
-        _dm_latest_row(
-            "Decoupled Accessible Volume and Bandpass Variational Slating for Calibrated Feeds",
-            "December 2026",
-            "Paper #29 · Research",
-            "accessible-volume-bandpass-slating",
-            "Closed-form Capped-Tsallis KKT optimization eliminates sub-floor tail noise and dominant-item monopolies simultaneously, preserving probability calibration across 600 simulated user trajectories while decoupling exploration breadth.",
-            "NR-TR-2026-29",
-            "KKT Slate",
-            [],
-        ),
-        _dm_latest_row(
-            "91.26% Fewer Paid Tokens on Binary Reverse Engineering via CFG Partitioning",
-            "December 2026",
-            "Paper #26 · Research",
+            "Systems",
             "qwen4-whitebox-equation-partitioning",
-            "Pairing a local Qwen4-35B-A3B white-box gate (top_logprobs=16) with Edmonds-Karp control-flow min-cut slicing resolves 80.0% of binary reverse-engineering tasks offline across 30 benchmarks, cutting billed tokens from 16,255 to 1,217.",
-            "NR-TR-2026-26",
-            "-91.26%",
-            [
-                ("Ablation Repo", "https://github.com/Nicholas-Michael-Kloster/ablation"),
-                ("CISA ICSA-25-140-11", "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11"),
-            ],
+            ctx.asset("assets/dm-news-infra.webp"),
+            "Minimalist isometric ceramic architectural server model with cobalt light channels",
         ),
         _dm_latest_row(
-            "Beyond Neural Scaling Limits and Runtime Shannon Entropy: Closed-Loop Control",
+            "Mathematical Foundations of Fuzzy-Trace Interpretability and Grey-Box Control",
             "December 2026",
-            "Paper #19 · Research",
-            "beyond-the-open-loop-scaling-frontier",
-            "Across more than 142,456 observations spanning language models, attention maps, and biomedical phantoms, 1-Lipschitz quartic spectral filtration separates irreducible entropy floors from runtime Shannon tail blowup at O(N^-3) suppression.",
-            "NR-TR-2026-19",
-            "142,456+ Obs",
-            [
-                ("Gate Repo", "https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate"),
-                ("CERT/CC VU#805088", "https://www.kb.cert.org/vuls/id/805088"),
-            ],
+            "Research",
+            "nistir-8367-fuzzy-trace-operational-metacognition",
+            ctx.asset("assets/dm-bt-metacog.webp"),
+            "Frosted glass caustic wave sculpture on limestone plinth",
         ),
     ])
 
@@ -1837,7 +1706,6 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-section-head">'
         '<div class="dm-section-head-copy">'
         '<h2 id="dm-latest-h">Latest research</h2>'
-        '<p class="dm-section-deck">Selected monographs with machine-checked proofs, negative controls, and verifiable provenance.</p>'
         '</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">View research</a>'
         '</div>'
@@ -1845,41 +1713,14 @@ def body_home(ctx: Ctx) -> str:
         '</section>'
     )
 
+    # 5. Publications (exact deepmind.google/research/ 2-column ultra-clean hairline title list)
     pub_rows = "".join([
-        _dm_pub_row(
-            "From Open-Loop Shannon Entropy to Closed-Loop Operational Metacognition",
-            "Paper #21 · 31.20% -> 93.20% routing accuracy; unsafe commits cut 42.20% -> 4.00% across 3,000 trials",
-            "closed-loop-operational-metacognition",
-        ),
-        _dm_pub_row(
-            "Why LLMs Panic When They Know the Answer: The 150,000-Token Shannon Entropy Bug",
-            "Paper #23 · 151,936-token vocabularies; 4.26x Shannon inversion; 17% -> 79% local zero-cost routing",
-            "shannon-entropy-ai-edition",
-        ),
-        _dm_pub_row(
-            "The Nicholas Michael Kloster Equation: Unified Pan-CNS Master Formulation",
-            "Paper #32 · Duhamel-Ito SDEs, Green propagators, and superlevel duality (non-clinical scope)",
-            "nicholas-michael-kloster-equation",
-        ),
-        _dm_pub_row(
-            "The Bicameral Operating System: Semantic Coprocessor and Deterministic Environment",
-            "Paper #35 · Tracks turn-by-turn Accessible Volume A_tau(S) across a 963-token execution trace",
-            "bicameral-operating-system-accessible-volume",
-        ),
-        _dm_pub_row(
-            "Why Runtime Shannon Entropy Fails on Large Vocabularies: 1-Lipschitz Sharpness",
-            "Paper #20 · Proves logarithmic divergence against O(N^-3) quartic suppression on 256-patch attention",
-            "kloster-spectral-filtration-shannon",
-        ),
-        _dm_pub_row(
-            "79% Fewer Cloud AI Calls With Zero log() Instructions on Commodity Laptops",
-            "Paper #25 · 2.57x to 18.96x Two-Gear speedups and zero-heap C99/Rust edge kernels",
-            "shannon-entropy-technology-edition",
-            [
-                ("CISA ICSA-25-140-11", "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11"),
-                ("CERT/CC VU#805088", "https://www.kb.cert.org/vuls/id/805088"),
-            ],
-        ),
+        _dm_pub_row("Decoupled Accessible Volume and Bandpass Variational Slating", "accessible-volume-bandpass-slating"),
+        _dm_pub_row("Beyond Neural Scaling Limits and Runtime Shannon Entropy", "beyond-the-open-loop-scaling-frontier"),
+        _dm_pub_row("From Open-Loop Shannon Entropy to Closed-Loop Operational Metacognition", "closed-loop-operational-metacognition"),
+        _dm_pub_row("Why LLMs Panic When They Know the Answer: The 150,000-Token Entropy Bug", "shannon-entropy-ai-edition"),
+        _dm_pub_row("The Bicameral Operating System: Semantic Coprocessor Architecture", "bicameral-operating-system-accessible-volume"),
+        _dm_pub_row("79% Fewer Cloud AI Calls With Zero log() Instructions on Commodity Laptops", "shannon-entropy-technology-edition"),
     ])
 
     publications_section = (
@@ -1887,22 +1728,97 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-section-head">'
         '<div class="dm-section-head-copy">'
         '<h2 id="dm-pubs-h">Publications</h2>'
-        '<p class="dm-section-deck">All 40 monographs publish as crawlable HTML, Highwire-tagged Scholar articles, and PDFs under 5 MB.</p>'
         '</div>'
         '<div class="dm-section-actions">'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">View all publications</a>'
-        '<a class="dm-outline-pill" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar Archive</a>'
+        '<a class="dm-outline-pill" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar archive</a>'
         '</div></div>'
         f'<div class="dm-pub-grid">{pub_rows}</div>'
         '</section>'
     )
 
+    # 6. Gemma-style Segmented Pill Switcher (clean dark/light cards with real artwork, zero programmer boxes)
+    lab_tabs = (
+        '<section class="dm-section dm-lab-tabs-wrap" aria-label="Research domains">'
+        '<div class="dm-lab-tabbar-shell" data-dm-lab-tabs>'
+        '<div class="dm-lab-tablist" role="tablist" aria-label="Core research areas">'
+        '<button type="button" class="dm-lab-tab is-active" role="tab" id="dm-tab-papers" data-dm-lab-tab="papers" aria-controls="dm-lab-panel-papers" aria-selected="true" tabindex="0">Papers</button>'
+        '<button type="button" class="dm-lab-tab" role="tab" id="dm-tab-equations" data-dm-lab-tab="equations" aria-controls="dm-lab-panel-equations" aria-selected="false" tabindex="-1">Equations</button>'
+        '<button type="button" class="dm-lab-tab" role="tab" id="dm-tab-ablation" data-dm-lab-tab="ablation" aria-controls="dm-lab-panel-ablation" aria-selected="false" tabindex="-1">Ablation</button>'
+        '<button type="button" class="dm-lab-tab" role="tab" id="dm-tab-zoe" data-dm-lab-tab="zoe" aria-controls="dm-lab-panel-zoe" aria-selected="false" tabindex="-1">Zoe</button>'
+        '</div></div>'
+        '<div id="dm-lab-panel-papers" class="dm-lab-panel is-active" role="tabpanel" data-dm-lab-panel="papers" aria-labelledby="dm-tab-papers" aria-hidden="false">'
+        '<div class="dm-gemma-card"><div><h3>40 Open Monographs</h3>'
+        '<p>Searchable PDFs, Highwire Scholar tags, and BibTeX citations.</p></div>'
+        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-collapse.webp")}" alt="Sculptural glass helix" width="360" height="360" loading="lazy"></div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("research")}">Browse monographs</a></div>'
+        '<div class="dm-gemma-card"><div><h3>Paper #40 Proof Packet</h3>'
+        '<p>Four zero-residual SymPy proofs and offline 300-round ablation.</p></div>'
+        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Frosted glass wave ribbon" width="760" height="475" loading="lazy"></div>'
+        '<a class="dm-outline-pill" href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse" target="_blank" rel="noopener noreferrer">Open proof repo</a></div>'
+        '</div>'
+        '<div id="dm-lab-panel-equations" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="equations" aria-labelledby="dm-tab-equations" aria-hidden="true">'
+        '<div class="dm-gemma-card"><div><h3>Interactive Math Labs</h3>'
+        '<p>Run Accessible Volume, Bandpass KKT, and Theorem 15 locally in the browser.</p></div>'
+        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-equations.webp")}" alt="Frosted glass contour panes" width="360" height="360" loading="lazy"></div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("equations")}">Launch math labs</a></div>'
+        '<div class="dm-gemma-card"><div><h3>Reference Edge Kernels</h3>'
+        '<p>Zero-heap C99, Rust, and Python kernels with identical numerical outputs.</p></div>'
+        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Stacked architectural ceramic circuit plates" width="760" height="475" loading="lazy"></div>'
+        '<a class="dm-outline-pill" href="https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate" target="_blank" rel="noopener noreferrer">View kernels</a></div>'
+        '</div>'
+        '<div id="dm-lab-panel-ablation" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="ablation" aria-labelledby="dm-tab-ablation" aria-hidden="true">'
+        '<div class="dm-gemma-card"><div><h3>Binary &amp; Firmware Analysis</h3>'
+        '<p>Six-layer static analyzers spanning 39+ architectures and containers.</p></div>'
+        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Layered ceramic circuit architecture" width="760" height="475" loading="lazy"></div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("ablation")}">Explore Ablation</a></div>'
+        '<div class="dm-gemma-card"><div><h3>AI Infrastructure Atlas</h3>'
+        '<p>Empirical exposure measurements across 111 surveyed AI platforms.</p></div>'
+        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-infra.webp")}" alt="Isometric ceramic server architecture" width="360" height="360" loading="lazy"></div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("ai-infra")}">Open atlas</a></div>'
+        '</div>'
+        '<div id="dm-lab-panel-zoe" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="zoe" aria-labelledby="dm-tab-zoe" aria-hidden="true">'
+        '<div class="dm-gemma-card"><div><h3>9-Sister Honeycomb</h3>'
+        '<p>Deterministic routing and cryptographic receipts across specialized roles.</p></div>'
+        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="Cobalt glass hexagonal prisms" width="760" height="475" loading="lazy"></div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("zoe")}">Explore Zoe</a></div>'
+        '<div class="dm-gemma-card"><div><h3>Evidence &amp; Governance</h3>'
+        '<p>Reproducible benchmarks, negative controls, and non-clinical scope.</p></div>'
+        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-equations.webp")}" alt="Layered translucent glass panes" width="360" height="360" loading="lazy"></div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("evidence")}">View evidence</a></div>'
+        '</div>'
+        '</section>'
+    )
+
+    # 7. Progressive-disclosure provenance drawer (zero visible wall of text, 100% LLM & audit accessible)
+    provenance_drawer = (
+        '<section class="dm-section dm-provenance-quiet" aria-label="Citations and machine discovery">'
+        '<details class="geo-faq-item">'
+        '<summary>Primary citations, advisories, and machine-readable index</summary>'
+        '<div class="geo-faq-body">'
+        '<p><strong>Paper #40 (NR-TR-2026-40):</strong> Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents, bracketing '
+        '<a href="https://doi.org/10.1038/s42256-026-01345-2" target="_blank" rel="noopener noreferrer">DOI 10.1038/s42256-026-01345-2</a> '
+        '(<a href="https://arxiv.org/abs/2605.17193" target="_blank" rel="noopener noreferrer">arXiv:2605.17193</a>) and '
+        '<a href="https://doi.org/10.1038/s42256-026-01350-5" target="_blank" rel="noopener noreferrer">DOI 10.1038/s42256-026-01350-5</a>.</p>'
+        '<p><strong>Security Advisories:</strong> '
+        '<a href="https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11" target="_blank" rel="noopener noreferrer">CISA ICSA-25-140-11</a> &middot; '
+        '<a href="https://www.kb.cert.org/vuls/id/805088" target="_blank" rel="noopener noreferrer">CERT/CC VU#805088</a>.</p>'
+        '<p><strong>Machine Discovery:</strong> '
+        '<a href="https://www.nuclide-research.com/papers" target="_blank" rel="noopener noreferrer">/papers</a> &middot; '
+        '<a href="https://papers.nuclide-research.com/llms.txt" target="_blank" rel="noopener noreferrer">https://papers.nuclide-research.com/llms.txt</a> &middot; '
+        '<a href="https://papers.nuclide-research.com/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a></p>'
+        '</div></details>'
+        '</section>'
+    )
+
     return "\n".join([
+        hero_intro,
         hero_stage,
-        lab_tabs,
         breakthroughs,
         latest_section,
         publications_section,
+        lab_tabs,
+        provenance_drawer,
         render_geo_faq_band("home"),
     ])
 
@@ -3306,36 +3222,10 @@ def body_about(ctx: Ctx) -> str:
 
 def body_certifications(ctx: Ctx) -> str:
     top_copy = (
-        '<span class="eyebrow">Nicholas Michael Kloster</span>'
         '<h1>Certifications and Training Archive</h1>'
-        '<p class="hero-sub">Nicholas Michael Kloster holds 126 earned certifications across '
-        'federal cyber academies, emergency management institutes, and the United States Army, with personal identifiers excluded.</p>'
-        '<div class="cta-row">'
-        '<a class="btn btn-primary" href="#sec-certs-explorer">Search All 126 Credentials</a>'
-        f'{btn(ctx, "portfolio", "Security and AI Systems Portfolio", "btn-secondary")}'
-        '<a class="btn btn-secondary" href="#sec-certs-dc3">11 Cyber Training Academy Tracks</a>'
-        '<a class="btn btn-quiet" href="#sec-certs-export">Copy Credentials Brief</a>'
-        '</div>'
-        + render_social_chips()
+        '<p class="hero-sub">126 earned certifications across federal cyber academies, emergency management institutes, and the United States Army.</p>'
     )
-    top_inner = (
-        hero_emblem_split(ctx, top_copy, "assets/brand/gem-hyper.png", "Certifications", "Certifications")
-        + '<div class="metric-strip" aria-label="Certifications summary">'
-        '<div class="metric-cell"><span class="metric-val">62</span><span class="metric-lbl">Department of Defense Cyber Crime Center</span><span class="metric-note">Exploit development, malware, digital forensics, defense</span></div>'
-        '<div class="metric-cell"><span class="metric-val">17</span><span class="metric-lbl">Cybersecurity and Infrastructure Security Agency</span><span class="metric-note">Industrial control systems and critical infrastructure</span></div>'
-        '<div class="metric-cell"><span class="metric-val">22</span><span class="metric-lbl">Federal Emergency Management Agency</span><span class="metric-note">Incident command, public alerting, hazmat, continuity</span></div>'
-        '<div class="metric-cell"><span class="metric-val">6</span><span class="metric-lbl">Texas A&amp;M Engineering Extension Service</span><span class="metric-note">Water systems, network security, incident response, software</span></div>'
-        '<div class="metric-cell"><span class="metric-val">7</span><span class="metric-lbl">Department of Defense and Industry</span><span class="metric-note">Networking, control systems, industrial security, acquisition</span></div>'
-        '<div class="metric-cell"><span class="metric-val">12</span><span class="metric-lbl">United States Army and Public Safety</span><span class="metric-note">Non-Commissioned Officer education and emergency telecom</span></div>'
-        '</div>'
-        + render_drive_jump_bar([
-            ("sec-certs-explorer", "Credentials (126)"),
-            ("sec-certs-dc3", "Cyber Training Academy Tracks"),
-            ("sec-certs-agencies", "Issuing Authorities"),
-            ("sec-certs-army", "United States Army Education and Service"),
-            ("sec-certs-export", "Copy Brief"),
-        ])
-    )
+    top_inner = hero_emblem_split(ctx, top_copy, "assets/brand/gem-hyper.png", "Certifications", "Certifications")
 
     explorer_html = (
         '<div id="certs-explorer-app">'
@@ -3429,7 +3319,7 @@ def body_certifications(ctx: Ctx) -> str:
         '<li><strong>Former Federal Bureau of Investigation InfraGard Member</strong> - Kansas City Chapter critical infrastructure security partnership.</li>'
         '<li><strong>Federal Emergency Management Agency Student Identification Holder</strong> - Credentialed participant for Emergency Management Institute and Center for Domestic Preparedness curricula.</li>'
         '</ul>'
-        f'<div class="cta-row mt-14">{btn(ctx, "portfolio", "Security and AI Systems Portfolio", "btn-primary")}{btn(ctx, "research", "Open Research Monographs", "btn-secondary")}</div>'
+        f'<div class="cta-row mt-14">{btn(ctx, "research", "Open Research Monographs", "btn-secondary")}</div>'
         '</div>'
         '</div>'
     )
@@ -3908,11 +3798,11 @@ def footer(ctx: Ctx) -> str:
     )
     col3 = (
         f'<a href="{ctx.page("evidence")}">Evidence &amp; Case Studies</a>'
-        f'<a href="{ctx.page("portfolio")}">Portfolio &amp; CVEs</a>'
-        f'<a href="{ctx.page("certifications")}">Certifications (126)</a>'
         f'<a href="{ctx.page("about")}">About &amp; Governance</a>'
         '<a href="https://www.nuclide-research.com/llms.txt" target="_blank" rel="noopener noreferrer">Root llms.txt</a>'
         '<a href="https://papers.nuclide-research.com/llms.txt" target="_blank" rel="noopener noreferrer">Papers llms.txt</a>'
+        f'<a href="{ctx.page("certifications")}">Certifications</a>'
+        f'<a href="{ctx.page("portfolio")}">Portfolio</a>'
     )
     return (
         '<footer class="site-footer">\n  <div class="page-shell">\n    <div class="footer-grid">\n'

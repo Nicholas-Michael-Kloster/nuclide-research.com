@@ -272,7 +272,7 @@ pre,
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   color: var(--ink);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(18, 19, 23, 0.06);
 }
 
 .header-inner {
@@ -323,9 +323,9 @@ pre,
   align-items: center;
   min-height: 44px;
   font-family: var(--font-sans);
-  font-size: 0.8875rem;
-  font-weight: 500;
-  color: var(--ink-sec);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink-muted);
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   white-space: nowrap;
@@ -334,18 +334,19 @@ pre,
 
 .site-nav a:hover {
   color: var(--ink);
-  background: var(--surface-inset);
+  background: var(--surface-alt);
 }
 
 .site-nav a[aria-current="page"] {
-  color: var(--accent);
-  background: var(--accent-soft);
-  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  font-weight: 500;
 }
 
 html[data-surface="gemma-dark"] .site-nav a[aria-current="page"] {
-  color: #AECBFA;
-  background: rgba(66, 133, 244, 0.20);
+  color: #FFFFFF;
+  background: transparent;
+  font-weight: 500;
 }
 
 .header-ctas {
@@ -542,296 +543,169 @@ p {
 }
 
 /* =========================================================================
- * Homepage: Gemma.ai Light/Dark Orbital Stage + DeepMind Carousel & Sections
+ * Homepage: Pure DeepMind Research Minimal Hero + Full-Bleed Gemma Stage
  * ========================================================================= */
-.dm-carousel-wrap {
-  margin-bottom: 56px;
+.dm-hero-minimal {
+  text-align: center;
+  padding: clamp(28px, 4vw, 48px) 16px clamp(24px, 3.5vw, 38px);
+  max-width: 960px;
+  margin: 0 auto;
 }
 
-.dm-carousel {
-  position: relative;
-  background: var(--hero-bg);
+.dm-hero-kicker {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.dm-hero-minimal h1 {
+  font-size: clamp(2.35rem, 4.4vw, 3.45rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.028em;
   color: var(--ink);
-  border: 1px solid var(--hero-border);
-  border-radius: 24px;
-  padding: clamp(24px, 4vw, 48px);
-  overflow: hidden;
+  max-width: 24ch;
+  margin: 0 auto;
 }
 
-.dm-carousel-backdrop {
+.dm-carousel-wrap {
+  margin-bottom: 64px;
+}
+
+.dm-gemma-stage {
+  position: relative;
+  background: #0D0E12;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(18, 19, 23, 0.08);
+  min-height: clamp(340px, 38vw, 430px);
+}
+
+html[data-surface="gemma-dark"] .dm-gemma-stage,
+main[data-surface="gemma-dark"] .dm-gemma-stage {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dm-slide-fullbleed {
+  display: none;
+  position: relative;
+  min-height: clamp(340px, 38vw, 430px);
+  align-items: center;
+  justify-content: center;
+  padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 56px);
+  text-align: center;
+}
+
+.dm-slide-fullbleed.is-active {
+  display: flex;
+}
+
+.dm-slide-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
   pointer-events: none;
-  color: var(--hero-dot);
-  opacity: 0.72;
 }
 
-.dm-hero-top {
+.dm-slide-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(13, 14, 18, 0.48) 0%, rgba(13, 14, 18, 0.84) 80%);
+  pointer-events: none;
+}
+
+.dm-slide-center {
   position: relative;
   z-index: 2;
-  text-align: center;
-  max-width: 820px;
-  margin: 0 auto 28px;
-}
-
-.dm-hero-top h1 {
-  margin: 0 auto 12px;
-  max-width: 22ch;
-}
-
-.dm-eyebrow {
-  display: inline-block;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 14px;
-}
-
-.dm-hero-sub {
-  margin: 0 auto 22px;
-  font-size: 1.08rem;
-  line-height: 1.5;
-  color: var(--ink-sec);
-  max-width: 56ch;
-}
-
-/* Gemma.ai Floating White Pill Search (Ctrl+K) */
-.dm-hero-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 540px;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 6px 8px 6px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-}
-
-.dm-hero-search:focus-within {
-  border-color: var(--accent);
-}
-
-.dm-search-ico {
-  width: 18px;
-  height: 18px;
-  color: var(--ink-muted);
-  flex-shrink: 0;
-}
-
-.dm-hero-search input {
-  flex: 1 1 auto;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: 0.95rem;
-  padding: 8px 4px;
-  min-height: 40px;
-  outline: none;
-}
-
-.dm-hero-search input::placeholder {
-  color: var(--ink-muted);
-}
-
-.dm-kbd-badge {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 7px;
-  white-space: nowrap;
-}
-
-.dm-search-submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 6px 16px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: var(--surface-alt);
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.dm-search-submit:hover {
-  border-color: var(--accent);
-  color: var(--link);
-}
-
-/* Carousel Slides inside Unified Stage */
-.dm-slide {
-  display: none;
-  position: relative;
-  z-index: 2;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: clamp(20px, 3vw, 32px);
-}
-
-.dm-slide.is-active {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-  gap: 28px;
-  align-items: center;
-}
-
-.dm-slide-eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--accent);
-  margin-bottom: 10px;
-}
-
-.dm-slide-title {
-  color: var(--ink);
-  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
-  font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -0.02em;
-  margin: 0 0 12px;
-  max-width: 28ch;
-}
-
-.dm-slide-desc {
-  color: var(--ink-sec);
-  font-size: 0.98rem;
-  line-height: 1.54;
-  margin: 0 0 16px;
-  max-width: 56ch;
-}
-
-.dm-slide-metrics {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  flex-direction: column;
+  align-items: center;
 }
 
-.dm-slide-pill-stat {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--ink);
+.dm-stage-title {
+  color: #FFFFFF;
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+}
+
+.dm-stage-sub {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.45;
+  max-width: 44ch;
+  margin: 0 auto 30px;
 }
 
 .dm-slide-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
 }
 
-/* Primary solid pill: #121317 on light, #FFFFFF on dark */
-.dm-pill-white {
+.dm-gemma-stage .dm-pill-white {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   min-height: 44px;
-  padding: 10px 22px;
+  padding: 10px 24px;
   border-radius: var(--radius-pill);
-  background: #121317;
-  color: #FFFFFF;
-  border: 1px solid #121317;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  transition: background-color 140ms ease, border-color 140ms ease;
-}
-
-.dm-pill-white:hover {
-  background: #1967D2;
-  border-color: #1967D2;
-  color: #FFFFFF;
-}
-
-html[data-surface="gemma-dark"] .dm-pill-white,
-main[data-surface="gemma-dark"] .dm-pill-white {
   background: #FFFFFF;
   color: #121317;
-  border-color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-html[data-surface="gemma-dark"] .dm-pill-white:hover,
-main[data-surface="gemma-dark"] .dm-pill-white:hover {
+.dm-gemma-stage .dm-pill-white:hover {
   background: #E8F0FE;
   border-color: #E8F0FE;
   color: #121317;
 }
 
-.dm-pill-ghost {
+.dm-gemma-stage .dm-pill-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   min-height: 44px;
-  padding: 10px 18px;
+  padding: 10px 20px;
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   font-size: 0.9rem;
   font-weight: 500;
-  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-.dm-pill-ghost:hover {
-  background: var(--surface-alt);
-  border-color: var(--accent);
-  color: var(--link);
+.dm-gemma-stage .dm-pill-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
 }
 
-.dm-slide-visual {
-  border-radius: 16px;
-  border: 1px solid #23262F;
-  background: #111318;
-  overflow: hidden;
-  padding: 8px;
-}
-
-.dm-slide-visual svg {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-}
-
-.dm-carousel-controls {
-  position: relative;
-  z-index: 2;
+.dm-carousel-bar {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 14px;
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+  padding: 16px 4px 0;
 }
 
 .dm-counter {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--ink-muted);
-  margin-right: auto;
 }
 
 .dm-dots {
@@ -855,8 +729,8 @@ main[data-surface="gemma-dark"] .dm-pill-white:hover {
 
 .dm-dot::after {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: var(--radius-pill);
   background: var(--border-strong);
   transition: width 160ms ease, background-color 160ms ease;
@@ -864,8 +738,8 @@ main[data-surface="gemma-dark"] .dm-pill-white:hover {
 
 .dm-dot.is-active::after,
 .dm-dot[aria-selected="true"]::after {
-  width: 22px;
-  background: var(--accent);
+  width: 20px;
+  background: var(--ink);
 }
 
 .dm-arrows {
@@ -875,23 +749,23 @@ main[data-surface="gemma-dark"] .dm-pill-white:hover {
 }
 
 .dm-arrow-btn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
   color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .dm-arrow-btn:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--link);
+  border-color: var(--ink-muted);
+  background: var(--surface);
 }
 
 /* =========================================================================
@@ -973,17 +847,18 @@ main[data-surface="gemma-dark"] .dm-gemma-card {
   margin-bottom: 8px;
 }
 
-.dm-gemma-card-art {
+.dm-gemma-card-photo {
   border-radius: 16px;
-  border: 1px solid rgba(66, 133, 244, 0.22);
-  background: #0D0E12;
-  padding: 10px;
   overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--surface);
 }
 
-.dm-gemma-card-art svg {
+.dm-gemma-card-photo img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* =========================================================================
@@ -1055,15 +930,23 @@ main[data-surface="gemma-dark"] .dm-gemma-card {
 }
 
 .dm-card-media {
+  display: block;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: #111318;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-alt);
 }
 
-.dm-card-media svg {
+.dm-card-media img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 240ms ease;
+}
+
+.dm-card-media:hover img {
+  transform: scale(1.02);
 }
 
 .dm-card-title {
@@ -1106,19 +989,25 @@ main[data-surface="gemma-dark"] .dm-gemma-card {
 
 .dm-latest-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 172px;
-  gap: 20px;
-  align-items: start;
-  padding: 24px 0;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 0;
   border-bottom: 1px solid var(--border);
 }
 
+.dm-latest-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .dm-latest-title {
-  font-size: 1.22rem;
+  font-size: 1.35rem;
   font-weight: 500;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-  margin: 0 0 8px;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  margin: 0;
   color: var(--ink);
 }
 
@@ -1130,50 +1019,29 @@ main[data-surface="gemma-dark"] .dm-gemma-card {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  gap: 8px 16px;
   font-size: 0.875rem;
   color: var(--ink-muted);
-  margin-bottom: 10px;
-}
-
-.dm-latest-desc {
-  font-size: 0.94rem;
-  line-height: 1.52;
-  color: var(--ink-sec);
-  margin: 0 0 12px;
-}
-
-.dm-latest-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--link);
-}
-
-.dm-latest-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-}
-
-.dm-latest-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .dm-latest-thumb {
-  border-radius: 16px;
+  display: block;
+  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: #111318;
+  aspect-ratio: 1 / 1;
+  background: var(--surface-alt);
 }
 
-.dm-latest-thumb svg {
+.dm-latest-thumb img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dm-provenance-quiet {
+  padding-top: 24px;
+  margin-bottom: 32px;
 }
 
 /* Publications 2-Column Clean Hairline Grid */
@@ -1184,7 +1052,7 @@ main[data-surface="gemma-dark"] .dm-gemma-card {
 }
 
 .dm-pub-item {
-  padding: 22px 0;
+  padding: 28px 0;
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -1193,10 +1061,10 @@ main[data-surface="gemma-dark"] .dm-gemma-card {
 }
 
 .dm-pub-title {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 500;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
+  line-height: 1.26;
+  letter-spacing: -0.018em;
   color: var(--ink);
   margin: 0;
 }
