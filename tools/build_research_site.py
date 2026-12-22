@@ -843,15 +843,15 @@ def page_visual_hero(
     actions_html: str = "",
     note: str = "",
 ) -> str:
-    act_block = f'<div class="dm-page-banner-actions">{actions_html}</div>' if actions_html else ""
+    act_block = f'<div class="dm-gemma-hero-actions">{actions_html}</div>' if actions_html else ""
     note_block = f'<p class="dm-scope-note">{esc(note)}</p>' if note else ""
     return (
-        '<section class="dm-page-banner">'
-        f'<img class="dm-page-banner-bg" src="{esc(ctx.asset(img_rel))}" alt="" width="640" height="400">'
-        '<div class="dm-page-banner-scrim"></div>'
-        '<div class="dm-page-banner-inner">'
+        '<section class="dm-gemma-hero">'
+        '<div class="dm-gemma-hero-dots" aria-hidden="true"></div>'
+        f'<div class="dm-gemma-hero-caustic" aria-hidden="true">{_nuclide_caustic_svg("dm-caustic-hero-svg", 560)}</div>'
+        '<div class="dm-gemma-hero-inner">'
         f'<h1>{esc(title)}</h1>'
-        f'<p class="dm-page-banner-sub">{esc(subtitle)}</p>'
+        f'<p class="dm-gemma-hero-sub">{esc(subtitle)}</p>'
         f'{act_block}{note_block}'
         '</div></section>'
     )
@@ -1266,15 +1266,68 @@ def page_hero_window(win_title: str, info_left: str, inner_html: str, cls: str =
     return f'<section class="{cls}"><div class="section-inner">{inner_html}</div></section>'
 
 
-def _nuclide_brand_svg(cls: str = "brand-mark-svg") -> str:
+CAUSTIC_ELLIPSES: tuple[tuple[str, str], ...] = (
+    ("460.00", "170.00"),
+    ("440.67", "189.33"),
+    ("421.33", "208.67"),
+    ("402.00", "228.00"),
+    ("382.67", "247.33"),
+    ("363.33", "266.67"),
+    ("344.00", "286.00"),
+    ("324.67", "305.33"),
+    ("305.33", "324.67"),
+    ("286.00", "344.00"),
+    ("266.67", "363.33"),
+    ("247.33", "382.67"),
+    ("228.00", "402.00"),
+    ("208.67", "421.33"),
+    ("189.33", "440.67"),
+    ("170.00", "460.00"),
+)
+
+
+def _nuclide_caustic_svg(cls: str = "brand-mark-svg caustic-mark", size: int = 28) -> str:
+    rings = "".join(
+        f'<ellipse class="cr cr-{i}" cx="500" cy="500" rx="{rx}" ry="{ry}"/>'
+        for i, (rx, ry) in enumerate(CAUSTIC_ELLIPSES)
+    )
     return (
-        f'<svg class="{cls}" viewBox="0 0 64 64" width="24" height="24" fill="none" aria-hidden="true" focusable="false" '
-        'xmlns="http://www.w3.org/2000/svg">'
-        '<rect x="3" y="3" width="58" height="58" rx="14" fill="#111318" stroke="#4285F4" stroke-width="3"/>'
-        '<ellipse cx="32" cy="32" rx="22" ry="8.5" stroke="#669DF6" stroke-width="3.2"/>'
-        '<ellipse cx="32" cy="32" rx="15" ry="15" stroke="#4285F4" stroke-width="3"/>'
-        '<ellipse cx="32" cy="32" rx="8.5" ry="22" stroke="#F8F9FA" stroke-width="3"/>'
-        '</svg>'
+        f'<svg class="{cls}" viewBox="0 0 1000 1000" width="{size}" height="{size}" fill="none" '
+        'aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+        f'<g class="caustic-rings">{rings}</g></svg>'
+    )
+
+
+def _nuclide_brand_svg(cls: str = "brand-mark-svg caustic-mark") -> str:
+    return _nuclide_caustic_svg(cls, 28)
+
+
+def _footer_social_svg(platform: str) -> str:
+    paths = {
+        "GitHub": '<path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>',
+        "X (Twitter)": '<path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/>',
+        "Medium": '<path fill="currentColor" d="M3 7.5a4.5 4.5 0 1 0 9 0 4.5 4.5 0 0 0-9 0Zm10.5 0c0 2.34 1.01 4.24 2.25 4.24S18 9.84 18 7.5s-1.01-4.24-2.25-4.24-2.25 1.9-2.25 4.24Zm5.25 0c0 2.1.34 3.8.75 3.8s.75-1.7.75-3.8-.34-3.8-.75-3.8-.75 1.7-.75 3.8Z" transform="translate(0 4.5)"/>',
+        "Instagram": '<rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>',
+        "TikTok": '<path fill="currentColor" d="M14.5 3h2.4a4.6 4.6 0 0 0 3.6 3.5v2.4a7 7 0 0 1-3.6-1.1v6.4a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v2.5a3 3 0 1 0 2.1 2.8V3Z"/>',
+    }
+    return (
+        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" '
+        f'xmlns="http://www.w3.org/2000/svg">{paths.get(platform, "")}</svg>'
+    )
+
+
+def _footer_sys_svg(kind: str) -> str:
+    glyphs = {
+        "ablation": '<path d="M5 17 12 4l7 13H5Zm3.4-2.5h7.2L12 8.2l-3.6 6.3Z" fill="currentColor"/>',
+        "zoe": '<polygon points="12,3 19,7.5 19,16.5 12,21 5,16.5 5,7.5" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>',
+        "equations": '<path d="M5 6h14M5 12h10M5 18h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+        "ai-infra": '<circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="12" rx="3.4" ry="7.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4.5 12h15" stroke="currentColor" stroke-width="1.5"/>',
+        "projects": '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/>',
+    }
+    return (
+        '<span class="footer-icon-tile" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg">'
+        f'{glyphs.get(kind, glyphs["equations"])}</svg></span>'
     )
 
 
@@ -1480,6 +1533,45 @@ def _dm_pub_row(title: str, slug: str) -> str:
     )
 
 
+def _wrap_deepmind_subpage(
+    ctx: Ctx,
+    slug: str,
+    page_label: str,
+    toc_items: list[tuple[str, str]],
+    inner_html: str,
+) -> str:
+    md_href = f"{ctx.up}llms-full.txt"
+    pills = "".join(
+        f'<a class="dm-sub-pill' + (' is-active' if idx == 0 else "") + f'" href="#{esc(anchor)}">{esc(lbl)}</a>'
+        for idx, (anchor, lbl) in enumerate(toc_items)
+    )
+    pill_bar = (
+        '<div class="dm-sub-pills-wrap">'
+        f'<nav class="dm-sub-pills" aria-label="{esc(page_label)} sections">{pills}</nav>'
+        '</div>'
+    ) if toc_items else ""
+
+    # Insert the floating Gemma section pill bar directly after the Hero section when present
+    hero_marker = "</section>"
+    pos = inner_html.find(hero_marker)
+    if pos != -1 and pill_bar:
+        cut = pos + len(hero_marker)
+        assembled = inner_html[:cut] + "\n" + pill_bar + "\n" + inner_html[cut:]
+    else:
+        assembled = pill_bar + "\n" + inner_html
+
+    return (
+        '<div class="dm-subpage-shell">'
+        '<div class="dm-breadcrumb-row">'
+        f'<nav class="dm-breadcrumb" aria-label="Breadcrumb"><a href="{ctx.page("home")}">Research</a><span>&rsaquo;</span><span>{esc(page_label)}</span></nav>'
+        '<div class="dm-breadcrumb-actions">'
+        f'<a class="dm-markdown-pill" href="{esc(md_href)}" target="_blank" rel="noopener noreferrer">llms-full.txt</a>'
+        '</div></div>'
+        + assembled
+        + '</div>'
+    )
+
+
 def _wrap_docs_shell(
     ctx: Ctx,
     slug: str,
@@ -1487,40 +1579,7 @@ def _wrap_docs_shell(
     toc_items: list[tuple[str, str]],
     inner_html: str,
 ) -> str:
-    docs_routes = [
-        ("research", "Open Research Monographs"),
-        ("ai-infra", "AI Infrastructure Atlas"),
-        ("evidence", "Cyber-Physical Case Studies"),
-        ("capabilities", "Binary Format & CAD"),
-        ("certifications", "Certifications Archive"),
-        ("about", "Channels & Governance"),
-        ("portfolio", "Security Systems Portfolio"),
-    ]
-    nav_links = "".join(
-        f'<a href="{ctx.page(r_slug)}"' + (' class="is-current"' if r_slug == slug else "") + f'>{esc(r_lbl)}</a>'
-        for r_slug, r_lbl in docs_routes
-    )
-    toc_links = "".join(f'<a href="#{esc(anchor)}">{esc(lbl)}</a>' for anchor, lbl in toc_items)
-    md_href = f"{ctx.up}llms-full.txt"
-    return (
-        '<div class="dm-docs-shell">'
-        '<aside class="dm-docs-nav" aria-label="Archive navigation">'
-        '<p class="dm-rail-heading">Documentation</p>'
-        f'<nav class="dm-docs-nav-list">{nav_links}</nav>'
-        '</aside>'
-        '<div class="dm-docs-main">'
-        '<div class="dm-breadcrumb-row">'
-        f'<nav class="dm-breadcrumb" aria-label="Breadcrumb"><a href="{ctx.page("home")}">Research</a><span>&gt;</span><span>{esc(page_label)}</span></nav>'
-        f'<a class="dm-markdown-pill" href="{esc(md_href)}" target="_blank" rel="noopener noreferrer">View as markdown</a>'
-        '</div>'
-        + inner_html
-        + '</div>'
-        '<aside class="dm-docs-toc" aria-label="On this page">'
-        '<p class="dm-rail-heading">On this page</p>'
-        f'<nav class="dm-docs-toc-list">{toc_links}</nav>'
-        '</aside>'
-        '</div>'
-    )
+    return _wrap_deepmind_subpage(ctx, slug, page_label, toc_items, inner_html)
 
 
 def _wrap_studio_shell(
@@ -1531,103 +1590,58 @@ def _wrap_studio_shell(
     inspector_stats: list[tuple[str, str]],
     inner_html: str,
 ) -> str:
-    studio_routes = [
-        ("equations", "Equations & Labs"),
-        ("zoe", "Zoe & Honeycomb"),
-        ("ablation", "Ablation Analyzer"),
-        ("projects", "Open Software (144)"),
-    ]
-    nav_links = "".join(
-        f'<a href="{ctx.page(r_slug)}"' + (' class="is-current"' if r_slug == slug else "") + f'>{esc(r_lbl)}</a>'
-        for r_slug, r_lbl in studio_routes
-    )
-    toc_links = "".join(f'<a href="#{esc(anchor)}">{esc(lbl)}</a>' for anchor, lbl in toc_items)
-    stats_html = "".join(
-        f'<div class="dm-studio-stat"><span class="dm-studio-stat-lbl">{esc(k)}</span>'
-        f'<span class="dm-studio-stat-val">{esc(v)}</span></div>'
-        for k, v in inspector_stats
-    )
-    md_href = f"{ctx.up}llms-full.txt"
-    return (
-        '<div class="dm-studio-shell">'
-        '<aside class="dm-studio-nav" aria-label="Workbench navigation">'
-        '<p class="dm-rail-heading">Workbench</p>'
-        f'<nav class="dm-docs-nav-list mb-14">{nav_links}</nav>'
-        '<p class="dm-rail-heading">Sections</p>'
-        f'<nav class="dm-docs-toc-list">{toc_links}</nav>'
-        '</aside>'
-        f'<div class="dm-studio-main">{inner_html}</div>'
-        '<aside class="dm-studio-inspector" aria-label="Runtime inspector">'
-        f'<p class="dm-rail-heading">{esc(workbench_title)}</p>'
-        + stats_html
-        + '<div class="cta-row mt-14">'
-        f'<a class="dm-markdown-pill" href="{esc(md_href)}" target="_blank" rel="noopener noreferrer">View as markdown</a>'
-        '<button type="button" class="dm-markdown-pill" data-dm-theme-toggle aria-pressed="true">Switch surface</button>'
-        '</div>'
-        '</aside>'
-        '</div>'
-    )
+    return _wrap_deepmind_subpage(ctx, slug, workbench_title, toc_items, inner_html)
 
 
 def body_home(ctx: Ctx) -> str:
-    # 1. Pure-whitespace DeepMind Research centered hero (7 words)
-    hero_intro = (
-        '<section class="dm-hero-minimal" aria-label="Research mission">'
-        '<span class="dm-hero-kicker">Research</span>'
-        '<h1>Mathematical control, binary verification, and provable AI</h1>'
-        '</section>'
-    )
-
-    # 2. Full-bleed DeepMind Gemma obsidian carousel with studio photography
+    # 1. Exact deepmind.google Full-Bleed Edge-to-Edge Luminous Caustic Hero Carousel
+    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 620)
     hero_stage = (
-        '<section class="dm-carousel-wrap" data-dm-carousel aria-label="Featured research showcase">'
-        '<div class="dm-carousel dm-gemma-stage">'
+        '<section class="dm-hero-fullbleed" data-dm-carousel aria-label="Featured research showcase">'
+        f'<div class="dm-hero-caustic-ring" aria-hidden="true">{hero_caustic}</div>'
+        '<div class="dm-carousel dm-hero-slides">'
         '<article class="dm-slide dm-slide-fullbleed is-active" data-dm-slide="0" aria-hidden="false">'
-        f'<img class="dm-slide-bg" src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="" width="640" height="400">'
-        '<div class="dm-slide-scrim"></div>'
         '<div class="dm-slide-center">'
-        '<h2 class="dm-stage-title">Paper #40</h2>'
+        '<h1 class="dm-stage-title">Paper #40</h1>'
         '<p class="dm-stage-sub">Resolving multi-agent semantic collapse</p>'
+        '</div>'
         '<div class="dm-slide-actions">'
-        '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Learn more</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("equations")}#lab-volume">Interactive lab</a>'
-        '</div></div>'
+        '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Read paper</a>'
+        f'<a class="dm-pill-ghost" href="{ctx.page("equations")}#lab-volume">Learn more</a>'
+        '</div>'
         '</article>'
         '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="1" aria-hidden="true">'
-        f'<img class="dm-slide-bg" src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="" width="640" height="400">'
-        '<div class="dm-slide-scrim"></div>'
         '<div class="dm-slide-center">'
         '<h2 class="dm-stage-title">Accessible Volume</h2>'
         '<p class="dm-stage-sub">Seventeen equations replacing runtime Shannon entropy</p>'
+        '</div>'
         '<div class="dm-slide-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("equations")}">Explore equations</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("research")}">Read papers</a>'
-        '</div></div>'
+        '</div>'
         '</article>'
         '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="2" aria-hidden="true">'
-        f'<img class="dm-slide-bg" src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="" width="640" height="400">'
-        '<div class="dm-slide-scrim"></div>'
         '<div class="dm-slide-center">'
-        '<h2 class="dm-stage-title">Ablation</h2>'
+        '<h2 class="dm-stage-title">ABL&#8704;TION + GEM</h2>'
         '<p class="dm-stage-sub">Deterministic binary analysis across 39+ architectures</p>'
+        '</div>'
         '<div class="dm-slide-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("ablation")}">Explore Ablation</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("evidence")}">Case studies</a>'
-        '</div></div>'
+        '</div>'
         '</article>'
         '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="3" aria-hidden="true">'
-        f'<img class="dm-slide-bg" src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="" width="640" height="400">'
-        '<div class="dm-slide-scrim"></div>'
         '<div class="dm-slide-center">'
         '<h2 class="dm-stage-title">Zoe</h2>'
         '<p class="dm-stage-sub">Local operational metacognition and 9-Sister verification</p>'
+        '</div>'
         '<div class="dm-slide-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("zoe")}">Explore Zoe</a>'
         '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub</a>'
-        '</div></div>'
+        '</div>'
         '</article>'
         '</div>'
-        '<div class="dm-carousel-bar">'
+        '<div class="dm-hero-controls">'
         '<span class="dm-counter" data-dm-counter>1 / 4</span>'
         '<div class="dm-dots" role="tablist" aria-label="Featured research slides">'
         '<button type="button" class="dm-dot is-active" data-dm-dot="0" aria-label="Slide 1: Paper 40" aria-selected="true"></button>'
@@ -1641,54 +1655,59 @@ def body_home(ctx: Ctx) -> str:
         '</div></div></section>'
     )
 
-    # 3. Breakthroughs (3 studio photo cards, minimal 5-word captions)
+    # 2. Exact deepmind.google "Latest models / Breakthroughs": Tall Full-Bleed Portrait Cards
     breakthroughs = (
-        '<section class="dm-section dm-breakthroughs" aria-labelledby="dm-breakthroughs-h">'
+        '<section class="dm-section dm-section-first dm-breakthroughs" aria-labelledby="dm-breakthroughs-h">'
+        '<div class="dm-container">'
         '<div class="dm-section-head">'
-        '<h2 id="dm-breakthroughs-h">Breakthroughs</h2>'
+        '<div class="dm-section-head-copy">'
+        '<h2 id="dm-breakthroughs-h">Breakthroughs<span class="dm-h2-sub">Build with our open mathematical and security systems</span></h2>'
+        '</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">View breakthroughs</a>'
         '</div>'
         '<div class="dm-cards-3">'
-        '<article class="dm-card">'
-        f'<a class="dm-card-media" href="{ctx.page("equations")}#lab-volume">'
-        f'<img src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Sculptural frosted glass caustic wave ribbons" width="640" height="400">'
-        '</a>'
-        '<div><h3 class="dm-card-title">Cluster Bandpass KKT</h3>'
-        '<p class="dm-card-desc">Zero tail leak in multi-agent loops.</p></div>'
-        f'<div class="dm-card-foot"><a class="dm-learn-more" href="{ctx.page("equations")}#lab-volume">Learn more</a>'
-        f'<a class="dm-arrow-circle" href="{ctx.page("equations")}#lab-volume" aria-label="Open Cluster Bandpass KKT lab">&rarr;</a></div>'
+        '<article class="dm-card dm-poster-card dm-poster-light">'
+        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Sculptural frosted glass caustic wave ribbons" width="640" height="400">'
+        '<div class="dm-poster-scrim"></div>'
+        '<div class="dm-poster-top">'
+        '<h3 class="dm-card-title">Cluster Bandpass KKT</h3>'
+        '<p class="dm-card-desc">Zero tail leak in multi-agent loops</p>'
+        '</div>'
+        '<div class="dm-poster-actions">'
+        f'<a class="dm-poster-btn-solid" href="{ctx.page("equations")}#lab-volume">Learn more</a>'
+        f'<a class="dm-poster-btn-glass" href="{ctx.page("equations")}">Try</a>'
+        '</div>'
         '</article>'
-        '<article class="dm-card">'
-        f'<a class="dm-card-media" href="{ctx.page("zoe")}">'
-        f'<img src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="Translucent cobalt glass hexagonal prisms inside orbital rings" width="640" height="400">'
-        '</a>'
-        '<div><h3 class="dm-card-title">Zoe</h3>'
-        '<p class="dm-card-desc">Local metacognition and cross-family verification.</p></div>'
-        f'<div class="dm-card-foot"><a class="dm-learn-more" href="{ctx.page("zoe")}">Learn more</a>'
-        f'<a class="dm-arrow-circle" href="{ctx.page("zoe")}" aria-label="Open Zoe workspace">&rarr;</a></div>'
+        '<article class="dm-card dm-poster-card dm-poster-dark">'
+        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="Translucent cobalt glass hexagonal prisms inside orbital rings" width="640" height="400">'
+        '<div class="dm-poster-scrim"></div>'
+        '<div class="dm-poster-top">'
+        '<h3 class="dm-card-title">Zoe</h3>'
+        '<p class="dm-card-desc">Local metacognition and 9-Sister verification</p>'
+        '</div>'
+        '<div class="dm-poster-actions">'
+        f'<a class="dm-poster-btn-solid" href="{ctx.page("zoe")}">Learn more</a>'
+        f'<a class="dm-poster-btn-glass" href="{ctx.page("zoe")}#sec-zoe-honeycomb">Route</a>'
+        '</div>'
         '</article>'
-        '<article class="dm-card">'
-        f'<a class="dm-card-media" href="{ctx.page("ablation")}">'
-        f'<img src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Stacked architectural ceramic circuit plates with optical conduits" width="640" height="400">'
-        '</a>'
-        '<div><h3 class="dm-card-title">ABL&#8704;TION + GEM</h3>'
-        '<p class="dm-card-desc">Static analysis across 39+ architectures.</p></div>'
-        f'<div class="dm-card-foot"><a class="dm-learn-more" href="{ctx.page("ablation")}">Learn more</a>'
-        f'<a class="dm-arrow-circle" href="{ctx.page("ablation")}" aria-label="Open Ablation analyzer">&rarr;</a></div>'
+        '<article class="dm-card dm-poster-card dm-poster-light">'
+        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Stacked architectural ceramic circuit plates with optical conduits" width="640" height="400">'
+        '<div class="dm-poster-scrim"></div>'
+        '<div class="dm-poster-top">'
+        '<h3 class="dm-card-title">ABL&#8704;TION + GEM</h3>'
+        '<p class="dm-card-desc">Static firmware analysis across 39+ architectures</p>'
+        '</div>'
+        '<div class="dm-poster-actions">'
+        f'<a class="dm-poster-btn-solid" href="{ctx.page("ablation")}">Learn more</a>'
+        f'<a class="dm-poster-btn-glass" href="{ctx.page("evidence")}">Cases</a>'
+        '</div>'
         '</article>'
-        '</div></section>'
+        '</div></div></section>'
     )
 
-    # 4. Latest Research (4 square visual split rows, zero prose paragraphs)
+    # 3. Exact deepmind.google "Latest news": Sticky Left Feature + Right Hairline List
+    lead_scholar = f"{PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/"
     latest_rows = "".join([
-        _dm_latest_row(
-            "Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents",
-            "December 2026",
-            "Research",
-            "cluster-bandpass-kkt-semantic-collapse",
-            ctx.asset("assets/dm-news-collapse.webp"),
-            "Translucent glass helical ribbon with geometric wireframe on stone plinth",
-        ),
         _dm_latest_row(
             "Kloster Information Geometry and Partial-Observability Causal Identifiability",
             "November 2026",
@@ -1713,30 +1732,49 @@ def body_home(ctx: Ctx) -> str:
             ctx.asset("assets/dm-bt-metacog.webp"),
             "Frosted glass caustic wave sculpture on limestone plinth",
         ),
+        _dm_latest_row(
+            "Beyond Neural Scaling Limits and Runtime Shannon Entropy",
+            "December 2026",
+            "Research",
+            "beyond-the-open-loop-scaling-frontier",
+            ctx.asset("assets/dm-bt-zoe.webp"),
+            "Translucent cobalt glass hexagonal prisms inside orbital rings",
+        ),
     ])
 
     latest_section = (
         '<section class="dm-section dm-latest" aria-labelledby="dm-latest-h">'
+        '<div class="dm-container">'
         '<div class="dm-section-head">'
         '<h2 id="dm-latest-h">Latest research</h2>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">View research</a>'
         '</div>'
-        f'<div class="dm-latest-grid">{latest_rows}</div>'
-        '</section>'
+        '<div class="dm-news-split">'
+        '<article class="dm-news-lead">'
+        f'<h3><a href="{esc(lead_scholar)}" target="_blank" rel="noopener noreferrer">Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents</a></h3>'
+        '<div class="dm-latest-meta"><span>December 2026</span><span>Research</span>'
+        f'<a class="dm-learn-more" href="{esc(lead_scholar)}" target="_blank" rel="noopener noreferrer">Learn more &rsaquo;</a></div>'
+        f'<a class="dm-news-lead-media" href="{esc(lead_scholar)}" target="_blank" rel="noopener noreferrer">'
+        f'<img src="{ctx.asset("assets/dm-news-collapse.webp")}" alt="Translucent glass helical ribbon with geometric wireframe on stone plinth" width="640" height="640">'
+        '</a>'
+        '</article>'
+        f'<div class="dm-news-list">{latest_rows}</div>'
+        '</div></div></section>'
     )
 
-    # 5. Publications (6 crisp hairline title rows)
+    # 4. Exact deepmind.google/research/ "Publications": 2-Column Clean Hairline Grid
     pub_rows = "".join([
         _dm_pub_row("Decoupled Accessible Volume and Bandpass Variational Slating", "accessible-volume-bandpass-slating"),
-        _dm_pub_row("Beyond Neural Scaling Limits and Runtime Shannon Entropy", "beyond-the-open-loop-scaling-frontier"),
         _dm_pub_row("From Open-Loop Shannon Entropy to Closed-Loop Operational Metacognition", "closed-loop-operational-metacognition"),
         _dm_pub_row("Why LLMs Panic When They Know the Answer: The 150,000-Token Entropy Bug", "shannon-entropy-ai-edition"),
         _dm_pub_row("The Bicameral Operating System: Semantic Coprocessor Architecture", "bicameral-operating-system-accessible-volume"),
         _dm_pub_row("79% Fewer Cloud AI Calls With Zero log() Instructions on Commodity Laptops", "shannon-entropy-technology-edition"),
+        _dm_pub_row("The Nuclide Color Framework v2: Centered Lyapunov Geometry for Model States", "nuclide-color-framework-v2"),
     ])
 
     publications_section = (
         '<section class="dm-section dm-publications" aria-labelledby="dm-pubs-h">'
+        '<div class="dm-container">'
         '<div class="dm-section-head">'
         '<h2 id="dm-pubs-h">Publications</h2>'
         '<div class="dm-section-actions">'
@@ -1744,12 +1782,19 @@ def body_home(ctx: Ctx) -> str:
         '<a class="dm-outline-pill" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar archive</a>'
         '</div></div>'
         f'<div class="dm-pub-grid">{pub_rows}</div>'
-        '</section>'
+        '</div></section>'
     )
 
-    # 6. Dark Gemma Segmented Pill Switcher (exact deepmind.google/models/gemma/ look)
+    # 5. Exact deepmind.google/models/gemma/ Floating Pill Switcher + 2-Column Clean Cards
     lab_tabs = (
-        '<section class="dm-gemma-band dm-lab-tabs-wrap" aria-label="Research domains">'
+        '<section class="dm-section dm-lab-tabs-wrap" aria-labelledby="dm-lab-h">'
+        '<div class="dm-container">'
+        '<div class="dm-section-head">'
+        '<div class="dm-section-head-copy">'
+        '<h2 id="dm-lab-h">From the lab<span class="dm-h2-sub">Interactive solvers, proofs, and open architectures</span></h2>'
+        '</div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("projects")}">Open software</a>'
+        '</div>'
         '<div class="dm-lab-tabbar-shell" data-dm-lab-tabs>'
         '<div class="dm-lab-tablist" role="tablist" aria-label="Core research areas">'
         '<button type="button" class="dm-lab-tab is-active" role="tab" id="dm-tab-papers" data-dm-lab-tab="papers" aria-controls="dm-lab-panel-papers" aria-selected="true" tabindex="0">Papers</button>'
@@ -1758,49 +1803,49 @@ def body_home(ctx: Ctx) -> str:
         '<button type="button" class="dm-lab-tab" role="tab" id="dm-tab-zoe" data-dm-lab-tab="zoe" aria-controls="dm-lab-panel-zoe" aria-selected="false" tabindex="-1">Zoe</button>'
         '</div></div>'
         '<div id="dm-lab-panel-papers" class="dm-lab-panel is-active" role="tabpanel" data-dm-lab-panel="papers" aria-labelledby="dm-tab-papers" aria-hidden="false">'
-        '<div class="dm-gemma-card"><div><h3>40 Open Monographs</h3>'
-        '<p>Highwire Scholar archive and PDFs.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">#01 - #40</span><h3>40 Open Monographs</h3>'
+        '<p>Highwire Scholar archive and searchable PDFs.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-collapse.webp")}" alt="Sculptural glass helix" width="300" height="300"></div>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">Browse monographs</a></div>'
-        '<div class="dm-gemma-card"><div><h3>Paper #40 Proof Packet</h3>'
-        '<p>Four zero-residual SymPy proofs.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">NR-TR-2026-40</span><h3>Paper #40 Proof Packet</h3>'
+        '<p>Four zero-residual SymPy proofs and 300-round ablation.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Frosted glass wave ribbon" width="640" height="400"></div>'
         '<a class="dm-outline-pill" href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse" target="_blank" rel="noopener noreferrer">Proof repository</a></div>'
         '</div>'
         '<div id="dm-lab-panel-equations" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="equations" aria-labelledby="dm-tab-equations" aria-hidden="true">'
-        '<div class="dm-gemma-card"><div><h3>Interactive Math Labs</h3>'
-        '<p>Six local equation evaluators.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">EQ-01 .. EQ-17</span><h3>Interactive Math Labs</h3>'
+        '<p>Six client-side operational metacognition solvers.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-equations.webp")}" alt="Frosted glass contour panes" width="300" height="300"></div>'
         f'<a class="dm-outline-pill" href="{ctx.page("equations")}">Launch labs</a></div>'
-        '<div class="dm-gemma-card"><div><h3>Reference Edge Kernels</h3>'
-        '<p>Bit-exact C99, Rust, and Python.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">0-ULP</span><h3>Reference Edge Kernels</h3>'
+        '<p>Bit-exact C99, Rust, and Python with zero log() calls.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Stacked architectural ceramic circuit plates" width="640" height="400"></div>'
         '<a class="dm-outline-pill" href="https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate" target="_blank" rel="noopener noreferrer">View kernels</a></div>'
         '</div>'
         '<div id="dm-lab-panel-ablation" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="ablation" aria-labelledby="dm-tab-ablation" aria-hidden="true">'
-        '<div class="dm-gemma-card"><div><h3>Binary &amp; Firmware Analysis</h3>'
-        '<p>Six-layer static analyzers across 39+ ISAs.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">39+ ISAs</span><h3>Binary &amp; Firmware Analysis</h3>'
+        '<p>Six-layer static analyzers with 91.26% token reduction.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Layered ceramic circuit architecture" width="640" height="400"></div>'
         f'<a class="dm-outline-pill" href="{ctx.page("ablation")}">Explore Ablation</a></div>'
-        '<div class="dm-gemma-card"><div><h3>AI Infrastructure Atlas</h3>'
-        '<p>Exposure across 111 AI platforms.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">111 Platforms</span><h3>AI Infrastructure Atlas</h3>'
+        '<p>Empirical exposure across 33 categories and 515 reports.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-infra.webp")}" alt="Isometric ceramic server architecture" width="300" height="300"></div>'
         f'<a class="dm-outline-pill" href="{ctx.page("ai-infra")}">Open atlas</a></div>'
         '</div>'
         '<div id="dm-lab-panel-zoe" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="zoe" aria-labelledby="dm-tab-zoe" aria-hidden="true">'
-        '<div class="dm-gemma-card"><div><h3>9-Sister Honeycomb</h3>'
-        '<p>Deterministic routing and SHA-384 receipts.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">9 Sisters</span><h3>Honeycomb Council Router</h3>'
+        '<p>Zero-token hexagonal routing and SHA-384 receipts.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="Cobalt glass hexagonal prisms" width="640" height="400"></div>'
         f'<a class="dm-outline-pill" href="{ctx.page("zoe")}">Explore Zoe</a></div>'
-        '<div class="dm-gemma-card"><div><h3>Evidence &amp; Governance</h3>'
-        '<p>Case studies and negative controls.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">646 Tests</span><h3>Evidence &amp; Governance</h3>'
+        '<p>Cyber-physical case studies and preserved negative controls.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-equations.webp")}" alt="Layered translucent glass panes" width="300" height="300"></div>'
         f'<a class="dm-outline-pill" href="{ctx.page("evidence")}">View evidence</a></div>'
         '</div>'
-        '</section>'
+        '</div></section>'
     )
 
-    # 7. Single quiet collapsed provenance & discovery bar (zero visible prose clutter)
+    # 6. Single quiet collapsed provenance hairline
     provenance_body = (
         '<p><strong>Paper #40 (NR-TR-2026-40):</strong> Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents '
         '(<a class="editorial-link" href="https://doi.org/10.1038/s42256-026-01345-2" target="_blank" rel="noopener noreferrer">10.1038/s42256-026-01345-2</a>, '
@@ -1816,12 +1861,12 @@ def body_home(ctx: Ctx) -> str:
     )
     provenance_drawer = (
         '<section class="dm-provenance-quiet" aria-label="Citations and machine discovery">'
+        '<div class="dm-container">'
         + dm_drawer("Citations, advisories, and machine index", provenance_body, meta="llms.txt / DOIs")
-        + '</section>'
+        + '</div></section>'
     )
 
     return "\n".join([
-        hero_intro,
         hero_stage,
         breakthroughs,
         latest_section,
@@ -1832,21 +1877,21 @@ def body_home(ctx: Ctx) -> str:
 
 
 def body_portfolio(ctx: Ctx) -> str:
-    top_copy = (
-        '<h1>Security and AI Systems Portfolio</h1>'
-        '<p class="hero-sub">Coordinated disclosures, service record, and engineering credentials of Nicholas Michael Kloster.</p>'
-        '<div class="cta-row">'
-        f'<a class="btn btn-primary" href="mailto:{CONTACT}?subject=Engineering%20Inquiry%20-%20Nicholas%20Michael%20Kloster">Contact {ARROW}</a>'
-        f'{btn(ctx, "certifications", "Certifications (126)", "btn-secondary")}'
-        '<a class="btn btn-quiet" href="#sec-pf-dossier">Hiring Dossier</a></div>'
+    hero = page_visual_hero(
+        ctx,
+        "Security and AI Systems Portfolio",
+        "Coordinated disclosures, military service record, and engineering credentials of Nicholas Michael Kloster.",
+        "assets/dm-news-equations.webp",
+        f'<a class="dm-pill-white" href="mailto:{CONTACT}?subject=Engineering%20Inquiry%20-%20Nicholas%20Michael%20Kloster">Contact</a>'
+        f'<a class="dm-pill-ghost" href="{ctx.page("certifications")}">Certifications (126)</a>'
+        '<a class="dm-pill-ghost" href="#sec-pf-dossier">Hiring Dossier</a>',
     )
-    top_inner = (
-        hero_emblem_split(ctx, top_copy, "assets/brand/gem-hyper.png", "Portfolio", "Portfolio")
-        + '<div class="metric-strip">'
-        '<div class="metric-cell"><span class="metric-val">6 CVEs</span><span class="metric-lbl">Up to CVSS 9.0</span></div>'
-        '<div class="metric-cell"><span class="metric-val">Staff Sgt.</span><span class="metric-lbl">U.S. Army veteran</span></div>'
-        '<div class="metric-cell"><span class="metric-val">126</span><span class="metric-lbl">Certifications</span></div>'
-        '<div class="metric-cell"><span class="metric-val">39+ ISAs</span><span class="metric-lbl">Binary analysis</span></div>'
+    kpi_strip = (
+        '<div class="dm-kpi-strip" aria-label="Portfolio highlights">'
+        '<div class="dm-kpi-cell"><span class="dm-kpi-val">6 CVEs</span><span class="dm-kpi-lbl">Up to CVSS 9.0</span></div>'
+        '<div class="dm-kpi-cell"><span class="dm-kpi-val">Staff Sgt.</span><span class="dm-kpi-lbl">U.S. Army veteran</span></div>'
+        '<div class="dm-kpi-cell"><span class="dm-kpi-val">126</span><span class="dm-kpi-lbl">Certifications</span></div>'
+        '<div class="dm-kpi-cell"><span class="dm-kpi-val">39+ ISAs</span><span class="dm-kpi-lbl">Binary analysis</span></div>'
         '</div>'
     )
 
@@ -1974,7 +2019,8 @@ def body_portfolio(ctx: Ctx) -> str:
     )
 
     inner_html = "\n".join([
-        page_hero_window("Portfolio", "", top_inner),
+        hero,
+        kpi_strip,
         band("Coordinated Vulnerability Disclosures", "", cve_section, "pf-cves"),
         band("Service & Credentials", "", service_grid, "pf-service"),
         dm_drawer("Public Legal Record & External Accounts", record_grid, meta="DOJ / Medium / Social", hid="pf-record"),
@@ -2074,7 +2120,7 @@ def body_projects(ctx: Ctx) -> str:
     return _wrap_studio_shell(
         ctx,
         "projects",
-        "Software Inspector",
+        "Open Software",
         [
             ("sec-proj-repos", "144 Programs"),
             ("sec-proj-secos", "Security OS"),
@@ -2188,12 +2234,6 @@ def body_ablation(ctx: Ctx) -> str:
         '<div class="dm-kpi-cell"><span class="dm-kpi-val">646 / 646</span><span class="dm-kpi-lbl">Cyber-physical tests</span></div>'
         '<div class="dm-kpi-cell"><span class="dm-kpi-val">0 bytes</span><span class="dm-kpi-lbl">Target code executed</span></div>'
         '</div>'
-        '<nav class="dm-anchor-bar" aria-label="Ablation sections">'
-        '<a href="#sec-ablation-bench">Benchmarks</a>'
-        '<a href="#sec-ablation-highlights">Capabilities</a>'
-        '<a href="#sec-ablation-explorer">6-Layer Stack</a>'
-        '<a href="#sec-ablation-updates">Release Log</a>'
-        '</nav>'
     )
 
     bench_svg = (
@@ -2278,7 +2318,7 @@ def body_ablation(ctx: Ctx) -> str:
     return _wrap_studio_shell(
         ctx,
         "ablation",
-        "Ablation Inspector",
+        "Ablation",
         [
             ("sec-ablation-bench", "Benchmarks"),
             ("sec-ablation-highlights", "Architecture"),
@@ -2538,7 +2578,7 @@ def body_equations(ctx: Ctx) -> str:
     return _wrap_studio_shell(
         ctx,
         "equations",
-        "Solver Parameters",
+        "Equations",
         [
             ("sec-eq-evaluators", "6 Live Solvers"),
             ("lab-volume", "Lab 06: Paper #40"),
@@ -2763,12 +2803,6 @@ def body_zoe(ctx: Ctx) -> str:
         '<div class="dm-kpi-cell"><span class="dm-kpi-val">93.20%</span><span class="dm-kpi-lbl">Closed-loop routing</span></div>'
         '<div class="dm-kpi-cell"><span class="dm-kpi-val">240,376</span><span class="dm-kpi-lbl">Dorothy cortex tris</span></div>'
         '</div>'
-        '<nav class="dm-anchor-bar" aria-label="Zoe sections">'
-        '<a href="#sec-zoe-honeycomb">9-Sister Router</a>'
-        '<a href="#sec-zoe-bench">Benchmarks</a>'
-        '<a href="#sec-zoe-dorothy">Dorothy 3D Brain</a>'
-        '<a href="#sec-zoe-lab-demo">Lab Vault</a>'
-        '</nav>'
     )
 
     zoe_bench_card = (
@@ -2917,7 +2951,7 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
     return _wrap_studio_shell(
         ctx,
         "zoe",
-        "Zoe Runtime Inspector",
+        "Zoe",
         [
             ("sec-zoe-honeycomb", "9-Sister Router"),
             ("sec-zoe-bench", "Benchmarks"),
@@ -3192,11 +3226,14 @@ def body_about(ctx: Ctx) -> str:
 
 
 def body_certifications(ctx: Ctx) -> str:
-    top_copy = (
-        '<h1>Certifications and Training Archive</h1>'
-        '<p class="hero-sub">126 earned certifications across federal cyber academies, emergency management institutes, and the United States Army.</p>'
+    hero = page_visual_hero(
+        ctx,
+        "Certifications and Training Archive",
+        "126 earned certifications across federal cyber academies, emergency management institutes, and the United States Army.",
+        "assets/dm-news-equations.webp",
+        '<a class="dm-pill-white" href="#sec-certs-explorer">Browse 126 Credentials</a>'
+        '<a class="dm-pill-ghost" href="#sec-certs-export">Export Summary</a>',
     )
-    top_inner = hero_emblem_split(ctx, top_copy, "assets/brand/gem-hyper.png", "Certifications", "Certifications")
 
     explorer_html = (
         '<div id="certs-explorer-app">'
@@ -3269,7 +3306,7 @@ def body_certifications(ctx: Ctx) -> str:
     )
 
     inner_html = "\n".join([
-        page_hero_window("Certifications", "", top_inner),
+        hero,
         band("Earned Certifications", "", explorer_html, "certs-explorer"),
         dm_drawer("Department of Defense Cyber Crime Center: 11 Specialized Tracks", dc3_tracks_html, meta="11 tracks", hid="certs-dc3"),
         dm_drawer("United States Army & Public-Safety Service", army_grid, meta="Military & telecom", hid="certs-army"),
@@ -3671,53 +3708,70 @@ def header(ctx: Ctx, active_nav: str, is_dark: bool = False) -> str:
     )
     return (
         '<header class="site-header">\n  <div class="header-inner">\n'
-        f'    <a class="brand-mark" href="{ctx.page("home")}">{_nuclide_brand_svg()}<span>Nuclide Research</span></a>\n'
-        '    <nav class="site-nav" aria-label="Primary">\n' + "\n".join(links) + '\n    </nav>\n'
+        '    <div class="header-left">\n'
+        f'      <a class="brand-mark" href="{ctx.page("home")}">{_nuclide_caustic_svg("brand-mark-svg caustic-mark", 28)}<span>Nuclide Research</span></a>\n'
+        '      <nav class="site-nav" aria-label="Primary">\n' + "\n".join(links) + '\n      </nav>\n'
+        '    </div>\n'
         '    <div class="header-ctas">\n'
-        f'      {theme_btn}\n'
         f'      <a class="pill-btn" href="{ctx.page("research")}">Explore Papers</a>\n'
-        '      <a class="pill-btn" href="https://github.com/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub</a>\n'
+        f'      <a class="pill-btn pill-btn-caustic" href="{ctx.page("equations")}">{_nuclide_caustic_svg("pill-caustic-ico caustic-mark", 16)}<span>Math Labs</span></a>\n'
+        f'      {theme_btn}\n'
         '    </div>\n  </div>\n'
         '</header>'
     )
 
 
 def footer(ctx: Ctx) -> str:
-    col1 = (
-        f'<a href="{ctx.page("home")}">Research</a>'
-        f'<a href="{ctx.page("research")}">Papers (#01-#40)</a>'
-        f'<a href="{ctx.page("equations")}">Unified Equations</a>'
-        '<a href="https://www.nuclide-research.com/papers" target="_blank" rel="noopener noreferrer">HTML Papers Directory</a>'
-        '<a href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar Archive</a>'
+    follow_links = "".join(
+        f'<a class="footer-social-ico" href="{esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="{esc(plat)}">{_footer_social_svg(plat)}</a>'
+        for plat, _handle, url, _desc in SOCIAL_PROFILES
     )
-    col2 = (
-        f'<a href="{ctx.page("ablation")}">Ablation</a>'
-        f'<a href="{ctx.page("zoe")}">Zoe &amp; 9 Sisters</a>'
-        f'<a href="{ctx.page("ai-infra")}">AI Infrastructure Atlas</a>'
-        f'<a href="{ctx.page("projects")}">Open Software (144)</a>'
+    col_sys = (
+        f'<a href="{ctx.page("ablation")}">{_footer_sys_svg("ablation")}<span>ABL&#8704;TION + GEM</span></a>'
+        f'<a href="{ctx.page("zoe")}">{_footer_sys_svg("zoe")}<span>Zoe &amp; 9 Sisters</span></a>'
+        f'<a href="{ctx.page("equations")}">{_footer_sys_svg("equations")}<span>Unified Equations</span></a>'
+        f'<a href="{ctx.page("ai-infra")}">{_footer_sys_svg("ai-infra")}<span>AI Infra Atlas</span></a>'
+        f'<a href="{ctx.page("projects")}">{_footer_sys_svg("projects")}<span>Open Software (144)</span></a>'
+    )
+    col_res = (
+        f'<a href="{ctx.page("home")}">Research</a>'
+        f'<a href="{ctx.page("research")}">Publications (#01-#40)</a>'
+        '<a href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar Archive</a>'
+        '<a href="https://www.nuclide-research.com/papers" target="_blank" rel="noopener noreferrer">HTML Papers Directory</a>'
+        f'<a href="{ctx.page("evidence")}">Evidence &amp; Benchmarks</a>'
         f'<a href="{ctx.page("capabilities")}">Capabilities &amp; CAD</a>'
     )
-    col3 = (
-        f'<a href="{ctx.page("evidence")}">Evidence &amp; Case Studies</a>'
-        f'<a href="{ctx.page("about")}">About &amp; Governance</a>'
+    col_more = (
+        f'<a href="{ctx.page("about")}">About</a>'
+        f'<a href="{ctx.page("certifications")}">Certifications</a>'
+        '<a href="https://github.com/Nicholas-Michael-Kloster" target="_blank" rel="noopener noreferrer">GitHub</a>'
         '<a href="https://www.nuclide-research.com/llms.txt" target="_blank" rel="noopener noreferrer">Root llms.txt</a>'
         '<a href="https://papers.nuclide-research.com/llms.txt" target="_blank" rel="noopener noreferrer">Papers llms.txt</a>'
-        f'<a href="{ctx.page("certifications")}">Certifications</a>'
         f'<a href="{ctx.page("portfolio")}">Portfolio</a>'
     )
     return (
-        '<footer class="site-footer">\n  <div class="page-shell">\n    <div class="footer-grid">\n'
+        '<footer class="site-footer">\n'
+        '  <div class="dm-container">\n'
+        '    <div class="footer-follow">\n'
+        '      <span class="footer-follow-lbl">Follow us</span>\n'
+        f'      <div class="footer-follow-icons">{follow_links}</div>\n'
+        '    </div>\n'
+        '    <div class="footer-grid">\n'
         '      <div>\n'
-        f'        <div class="footer-mission-head">{_nuclide_brand_svg("brand-mark-svg")}<span class="footer-brand-name">Nuclide Research</span></div>\n'
-        '        <p class="footer-mission">Build verifiable computational research in the open</p>\n'
+        f'        <div class="footer-mission-head">{_nuclide_caustic_svg("footer-caustic-mark caustic-mark", 34)}<span class="footer-brand-name">Nuclide Research</span></div>\n'
+        '        <p class="footer-mission">Build verifiable mathematics and open security systems</p>\n'
         f'        <a class="footer-mail" href="mailto:{CONTACT}">{CONTACT}</a>\n'
         '      </div>\n'
-        f'      <div><p class="footer-col-title">Research</p><nav class="footer-col-links" aria-label="Footer research">{col1}</nav></div>\n'
-        f'      <div><p class="footer-col-title">Systems</p><nav class="footer-col-links" aria-label="Footer systems">{col2}</nav></div>\n'
-        f'      <div><p class="footer-col-title">Archive</p><nav class="footer-col-links" aria-label="Footer archive">{col3}</nav></div>\n'
+        f'      <div><p class="footer-col-title">Systems</p><nav class="footer-col-links" aria-label="Footer systems">{col_sys}</nav></div>\n'
+        f'      <div><p class="footer-col-title">Research</p><nav class="footer-col-links" aria-label="Footer research">{col_res}</nav></div>\n'
+        f'      <div><p class="footer-col-title">Learn more</p><nav class="footer-col-links" aria-label="Footer learn more">{col_more}</nav></div>\n'
         '    </div>\n'
-        '    <p class="legal-note">&copy; 2026 Nuclide Research &amp; Nicholas Michael Kloster. Open computational research archive; zero items for sale. '
-        f'Advisory research instruments only; not medical, clinical, or legal advice ({CONSTITUTIONAL}).</p>\n  </div>\n</footer>'
+        '    <div class="footer-bottom">\n'
+        '      <span class="footer-wordmark">Nuclide Research</span>\n'
+        '      <p class="legal-note">&copy; 2026 Nuclide Research &amp; Nicholas Michael Kloster. Open computational research archive; zero items for sale. '
+        f'Advisory research instruments only; not medical, clinical, or legal advice ({CONSTITUTIONAL}).</p>\n'
+        '    </div>\n'
+        '  </div>\n</footer>'
     )
 
 
@@ -3755,7 +3809,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
     jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
 
     head = (
-        f'<!DOCTYPE html>\n<html lang="en" data-theme="editorial" data-surface="{surface_attr}">\n<head>\n'
+        f'<!DOCTYPE html>\n<html lang="en" data-theme="editorial" data-surface="{surface_attr}" data-page="{esc(slug)}" data-caustic-mood="{esc(slug)}">\n<head>\n'
         + head_common(title, desc, is_dark=is_dark)
         + f'  <link rel="canonical" href="{canon}">\n'
         + f'  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{up}llms.txt">\n'
@@ -3783,7 +3837,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         head
         + '<body>\n  <a class="skip-link" href="#main">Skip to content</a>\n'
         + header(ctx, active_nav, is_dark=is_dark)
-        + f'\n  <main id="main" class="page-shell" data-nuclide-build="v52-editorial" data-surface="{surface_attr}">\n'
+        + f'\n  <main id="main" class="page-shell page-{esc(slug)}" data-nuclide-build="v52-editorial" data-surface="{surface_attr}">\n'
         + BODIES[slug](ctx)
         + "\n"
         + render_wayfinder_band(ctx, slug)

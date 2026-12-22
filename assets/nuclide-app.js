@@ -103,6 +103,29 @@
   }
 
   /* 0. Editorial Navigation Helpers: / Search Focus, Embed-Safe Hash Scroll, Escape-to-Clear */
+  function setCausticMood(mood) {
+    if (!mood) return;
+    document.documentElement.setAttribute("data-caustic-mood", String(mood));
+  }
+
+  function initSubpagePills() {
+    var bars = document.querySelectorAll(".dm-sub-pills");
+    for (var b = 0; b < bars.length; b += 1) {
+      (function (bar) {
+        var links = bar.querySelectorAll("a");
+        for (var i = 0; i < links.length; i += 1) {
+          (function (lnk) {
+            lnk.addEventListener("click", function () {
+              for (var j = 0; j < links.length; j += 1) {
+                links[j].classList.toggle("is-active", links[j] === lnk);
+              }
+            });
+          })(links[i]);
+        }
+      })(bars[b]);
+    }
+  }
+
   function initEditorialShortcuts() {
     function isEditableTarget(el) {
       if (!el || !el.tagName) return false;
@@ -197,6 +220,7 @@
             for (var k = 0; k < counters.length; k += 1) {
               counters[k].textContent = (activeIdx + 1) + " / " + slides.length;
             }
+            setCausticMood("slide-" + activeIdx);
           }
 
           for (var p = 0; p < prevBtns.length; p += 1) {
@@ -283,6 +307,10 @@
               panels[j].classList.toggle("is-active", show);
               panels[j].setAttribute("aria-hidden", show ? "false" : "true");
             }
+            if (tKey && focusTab !== undefined) {
+              var pageSlug = document.documentElement.getAttribute("data-page") || "";
+              if (pageSlug !== "home" || focusTab) setCausticMood("lab-" + tKey);
+            }
           }
 
           for (var k = 0; k < tabs.length; k += 1) {
@@ -290,6 +318,8 @@
               tab.addEventListener("click", function (ev) {
                 ev.preventDefault();
                 activateTab(idx, false);
+                var kName = tab.getAttribute("data-dm-lab-tab") || "";
+                if (kName) setCausticMood("lab-" + kName);
               });
               tab.addEventListener("keydown", function (ev) {
                 var nextIdx = -1;
@@ -1373,6 +1403,21 @@
       }
       updateKongCollapseLab();
     }
+
+    var eqLabRoot = document.getElementById("equation-lab");
+    if (eqLabRoot) {
+      var onEqInteract = function (ev) {
+        var tid = (ev.target && ev.target.id) ? ev.target.id : "";
+        if (tid.indexOf("eq-vol-") === 0) setCausticMood(volPreset && volPreset.value === "tie3" ? "eq-tie" : "eq-focused");
+        else if (tid.indexOf("eq-band-") === 0) setCausticMood("eq-bandpass");
+        else if (tid.indexOf("eq-res-") === 0) setCausticMood("eq-resonance");
+        else if (tid.indexOf("eq-cons-") === 0) setCausticMood("eq-consensus");
+        else if (tid.indexOf("eq-kong-") === 0) setCausticMood("eq-collapse");
+        else if (tid.indexOf("color-axis-") === 0) setCausticMood("sister-lumen");
+      };
+      eqLabRoot.addEventListener("input", onEqInteract);
+      eqLabRoot.addEventListener("change", onEqInteract);
+    }
   }
 
   /* 3. 40-Monograph Archive (/research/) */
@@ -1512,7 +1557,7 @@
       }
     }
 
-    function renderSister(key) {
+    function renderSister(key, updateMood) {
       var sister = sisterMap[key] || sisterMap.zoe;
       for (var i = 0; i < nodes.length; i += 1) {
         var nKey = nodes[i].getAttribute("data-sister-key") || "";
@@ -1521,6 +1566,7 @@
         nodes[i].setAttribute("aria-pressed", isOn ? "true" : "false");
       }
       if (!sister) return;
+      if (updateMood !== false) setCausticMood("sister-" + (sister.key || "zoe"));
 
       clearNode(detailPanel);
       var head = makeEl("div", "sister-detail-head");
@@ -1592,7 +1638,7 @@
       lumen: ["voice", "audio", "kokoro", "whisper", "spectral", "color", "optics", "eq", "cymatics"]
     };
 
-    function routeMission() {
+    function routeMission(silentMood) {
       if (!routeOut) return;
       var q = ((routeInput ? routeInput.value : "") || "").toLowerCase();
       var keys = Object.keys(signals);
@@ -1618,7 +1664,7 @@
         else if (nk === support) nodes[n].classList.add("is-council-support");
         else if (nk === verifier) nodes[n].classList.add("is-council-verifier");
       }
-      renderSister(lead);
+      renderSister(lead, silentMood !== true);
 
       var cLead = sisterMap[lead] ? sisterMap[lead].coords : [0, 0];
       var cSup = sisterMap[support] ? sisterMap[support].coords : [0, 0];
@@ -1633,17 +1679,17 @@
       ].join("\n");
     }
 
-    if (routeBtn) routeBtn.addEventListener("click", routeMission);
-    if (routeInput) routeInput.addEventListener("input", routeMission);
+    if (routeBtn) routeBtn.addEventListener("click", function () { routeMission(false); });
+    if (routeInput) routeInput.addEventListener("input", function () { routeMission(false); });
     for (var p = 0; p < presetBtns.length; p += 1) {
       (function (btn) {
         btn.addEventListener("click", function () {
           if (routeInput) routeInput.value = btn.getAttribute("data-sister-preset") || "";
-          routeMission();
+          routeMission(false);
         });
       })(presetBtns[p]);
     }
-    if (routeOut) routeMission();
+    if (routeOut) routeMission(true);
   }
 
   /* 5. Interactive Zoe Lab Redaction & Local Re-Hydration Demo */
@@ -1813,6 +1859,7 @@
           if (isMatch) panels[j].removeAttribute("hidden");
           else panels[j].setAttribute("hidden", "");
         }
+        setCausticMood("layer-" + key);
       }
 
       for (var k = 0; k < tabs.length; k += 1) {
@@ -2654,6 +2701,7 @@
     if (wiresTabs && wireReader && infra.wires && infra.wires.length) {
       function selectWire(idx, focusTab) {
         var w = infra.wires[idx] || infra.wires[0];
+        setCausticMood("wire-" + (idx % 4));
         var btns = wiresTabs.querySelectorAll("button");
         for (var b = 0; b < btns.length; b += 1) {
           var on = b === idx;
@@ -3295,6 +3343,7 @@
             panels[j].classList.toggle("is-active", show);
             panels[j].setAttribute("aria-hidden", show ? "false" : "true");
           }
+          setCausticMood("helium-" + key);
         }
         for (var k = 0; k < btns.length; k += 1) {
           (function (btn) {
@@ -3322,6 +3371,7 @@
   }
 
   function bootAll() {
+    initSubpagePills();
     initEditorialShortcuts();
     initHeliumArticleControls();
     initAtlasSwitcher();
