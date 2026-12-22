@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-22T21:41:04Z",
+  "generated_at": "2026-12-22T22:25:07Z",
   "hash_algorithm": "SHA-384",
   "file_count": 128,
-  "merkle_root_sha384": "7fbb3d0adf75e79840a4df8011091671e119797e7d95f2525fc6b1a115f6fff8fecadac5281df136dbfe535ba03c5c2f",
+  "merkle_root_sha384": "0f466dc186615396d19fb281ffc2d2d3769e58c42f38a8080e9a5db872751042e2296d47dcf89e799eb404d6f26af669",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -396,10 +396,10 @@
     },
     {
       "path": "assets/nuclide-repos-catalog.js",
-      "size_bytes": 77228,
-      "sha256": "295cad1b87f08e553ad902413ad00f59d40978a2df92f505c8f4df366f1e5ffb",
-      "sha384": "f80b576cc3e776b375b333d1f1a6d09e9cce1fb41c1d74b75939c2d27c44985798c1912e69dc1a79a950823d67198bad",
-      "sri": "sha384-+AtXbMPndrN1szPR8abQnpzOH7QcHXS3WTnC0nxEmFeYwZEuadwaealQgj1nGYut"
+      "size_bytes": 77310,
+      "sha256": "b08f77fbb88c226a17cce3b41d6fdaeceada2baad9d067f43dd788ac02dc15f3",
+      "sha384": "8e94f9efbc97119d91e40975aed1977808734f564ab2cab22da57bf5d0dd3839e3ffd98de57d1664b982d0321ee2518b",
+      "sri": "sha384-jpT577yXEZ2R5Al1rtGXeAhzT1ZKssqyLaV79dDdODnj/9mN5X0WZLmC0DIe4lGL"
     },
     {
       "path": "assets/screenshots/cli-ci-gate.webp",
@@ -858,10 +858,10 @@
     },
     {
       "path": "tools/build_repos_catalog.py",
-      "size_bytes": 47738,
-      "sha256": "2d1690eb388cdd8cc5bbe72bda33bb80f9b8d358d5dc61da6a9ac1d1c6c80887",
-      "sha384": "f6577dce1e7430905a0bd7dba0463495f4ebd4158598cf2e77b17884eae4b3e51e3a1a7e98aeb6f168d6827c6eb6dbe8",
-      "sri": "sha384-9ld9zh50MJBaC9fboEY0lfTr1BWFmM8ud7F4hOrks+UeOhp+mK628WjWgnxuttvo"
+      "size_bytes": 47820,
+      "sha256": "0b454c26610da5f256fdd6dc5df1cb06717c5a5cb66acbb182b3a7d5fafddedf",
+      "sha384": "d7101fc53f1b824593a6ff0ba54212ee75f54b7622e34fda7f6b43bd7479334e7210a10241502f49c2dfd8195240eec3",
+      "sri": "sha384-1xAfxT8bgkWTpv8LpUIS7nX1S3Yi40/af2tDvXR5M05yEKECQVAvScLf2BlSQO7D"
     },
     {
       "path": "tools/build_research_site.py",
