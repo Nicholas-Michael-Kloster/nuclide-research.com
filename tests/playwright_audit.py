@@ -33,11 +33,11 @@ ROUTES = [
 EXPECTED_NAV = [
     "Research",
     "Papers",
+    "Tools",
     "Equations",
     "Ablation",
     "Zoe",
-    "AI Infra",
-    "Evidence",
+    "AI Security",
     "About",
 ]
 DARK_SURFACES = {
@@ -144,7 +144,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and home_state["footerVisible"]
             and home_state["popups"] == 0
             and eco_visible
-            and eco_open_items == 5
+            and eco_open_items == 6
             and eco_closed
             and drawer_visible
             and drawer_rows == 4
@@ -184,10 +184,12 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "safe_zeroized": "ZEROIZED" in safe_out,
     }
 
-    # 2. /projects/: 144-Program Software Directory (incl. BARE & aimap) + On-Site Viewer + Drive Downloads + Security OS + Lightbox
+    # 2. /projects/: 180-Tool Open Directory (148 .zip downloads incl. BARE, aimap, allium, tiptoe) + On-Site Viewer + Security OS + Lightbox
     page.goto(f"{base_url}/projects/", wait_until="networkidle")
     arsenal_bars = page.locator("#repos-arsenal-bars svg rect").count()
     repos_initial = page.locator("#repos-count-label").inner_text().strip()
+    page.locator('[data-repo-filter="downloadable"]').click()
+    repos_dl = page.locator("#repos-count-label").inner_text().strip()
     page.locator('[data-repo-filter="drive-vault"]').click()
     repos_drive = page.locator("#repos-count-label").inner_text().strip()
     page.locator('[data-repo-filter="all"]').click()
@@ -224,14 +226,15 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     }""")
     page.keyboard.press("Escape")
     closed_ok = not lightbox.is_visible()
-    checks["projects_144software_secos_and_lightbox"] = {
+    checks["projects_180tools_secos_and_lightbox"] = {
         "passed": (
             arsenal_bars == 8
-            and "144 of 144" in repos_initial
-            and "110 of 144" in repos_drive
-            and "1 of 144" in repos_search
-            and "144 of 144" in repos_reset
-            and ("1 of 144" in repos_bare or "2 of 144" in repos_bare or "3 of 144" in repos_bare)
+            and "180 of 180" in repos_initial
+            and "148 of 180" in repos_dl
+            and "146 of 180" in repos_drive
+            and ("1 of 180" in repos_search or "2 of 180" in repos_search)
+            and "180 of 180" in repos_reset
+            and ("of 180" in repos_bare and not repos_bare.startswith("Showing 180") and not repos_bare.startswith("Showing 0"))
             and viewer_vis
             and secos_after != secos_before
             and filter_ok
@@ -241,6 +244,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         ),
         "arsenal_bars": arsenal_bars,
         "repos_initial": repos_initial,
+        "repos_dl": repos_dl,
         "repos_drive": repos_drive,
         "repos_bare": repos_bare,
         "viewer_vis": viewer_vis,
@@ -248,13 +252,20 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "lightbox_ok": opened_ok and closed_ok,
     }
 
-    # 3. /ai-infra/: 33 Categories, 111 Platforms, 12 Full Wires Switcher, and 515 Field Reports Search/Pagination
+    # 3. /ai-infra/: 37 Integrated Tools, 33 Domains, 111 Platforms, 12 Threat Briefs Switcher (Zero "Essay"), and 537 Field Reports Search/Pagination
     page.goto(f"{base_url}/ai-infra/", wait_until="networkidle")
+    tools_all_cnt = page.locator("#ai-tools-grid .ai-tool-card").count()
+    page.locator('#ai-tools-stages [data-tool-stage="discover"]').click()
+    tools_disc_cnt = page.locator("#ai-tools-grid .ai-tool-card").count()
+    page.locator('#ai-tools-stages [data-tool-stage="all"]').click()
     cat_count = page.locator("#ai-atlas-cat-grid .atlas-card").count()
     plat_txt = page.locator("#ai-plat-count").inner_text().strip()
     wire_before = page.locator("#ai-wire-reader h3").inner_text().strip()
+    brief_tool_chips = page.locator("#ai-wire-reader .dm-brief-tool-chip").count()
     page.locator("#ai-wires-tabs button").nth(2).click()
     wire_after = page.locator("#ai-wire-reader h3").inner_text().strip()
+    ai_body_txt = page.locator("main").inner_text()
+    no_essay_wording = not bool(re.search(r"\b(?:12\s+Essays|Essay\s+\d+|Previous\s+essay|Next\s+essay)\b", ai_body_txt, re.I))
 
     posts_initial = page.locator("#ai-posts-count").inner_text().strip()
     page.locator("#ai-posts-next").click()
@@ -266,19 +277,27 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     cat_banner_vis = page.locator("#ai-active-cat-banner").is_visible()
     page.locator("#ai-clear-cat-btn").click()
     cat_banner_cleared = not page.locator("#ai-active-cat-banner").is_visible()
-    checks["ai_infra_33cat_12wires_515posts"] = {
+    checks["ai_security_37tools_33dom_12briefs_537posts"] = {
         "passed": (
-            cat_count == 33
+            tools_all_cnt == 37
+            and tools_disc_cnt == 6
+            and brief_tool_chips >= 2
+            and no_essay_wording
+            and cat_count == 33
             and "111 of 111" in plat_txt
             and bool(wire_after)
             and wire_after != wire_before
-            and "515 of 515" in posts_initial
+            and "537 of 537" in posts_initial
             and "Page 2 of" in page_two
-            and "of 515" in posts_ollama
-            and not posts_ollama.startswith("Matching 515")
+            and "of 537" in posts_ollama
+            and not posts_ollama.startswith("Matching 537")
             and cat_banner_vis
             and cat_banner_cleared
         ),
+        "tools_all_cnt": tools_all_cnt,
+        "tools_disc_cnt": tools_disc_cnt,
+        "brief_tool_chips": brief_tool_chips,
+        "no_essay_wording": no_essay_wording,
         "cat_count": cat_count,
         "plat_txt": plat_txt,
         "wire_switched": wire_after != wire_before,

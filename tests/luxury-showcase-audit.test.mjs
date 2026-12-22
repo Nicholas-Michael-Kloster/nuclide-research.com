@@ -38,11 +38,11 @@ const DELETED_COMMERCIAL_PATHS = [
 const EXPECTED_NAV = [
   "Research",
   "Papers",
+  "Tools",
   "Equations",
   "Ablation",
   "Zoe",
-  "AI Infra",
-  "Evidence",
+  "AI Security",
   "About"
 ];
 
@@ -255,7 +255,7 @@ test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 3
   }
 });
 
-test("All 40 monographs (#01..#40), 17 equations (eq01..eq17), 144 programs (incl. BARE & aimap), dated Ablation updates, 515 AI/LLM findings, and 5 social channels exist", () => {
+test("All 40 monographs (#01..#40), 17 equations (eq01..eq17), 180 tools (148 .zip downloads incl. BARE, aimap, allium, tiptoe), dated Ablation updates, 537 AI security findings, 37 toolchain downloads, and 5 social channels exist", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const reposJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-repos-catalog.js"), "utf8");
   const updatesJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-ablation-updates.js"), "utf8");
@@ -273,14 +273,22 @@ test("All 40 monographs (#01..#40), 17 equations (eq01..eq17), 144 programs (inc
   assert.ok(researchHtml.includes("https://papers.nuclide-research.com/"), "research/index.html missing papers.nuclide-research.com link");
   assert.ok(researchHtml.includes("https://www.nuclide-research.com/papers/"), "research/index.html missing native www.nuclide-research.com/papers/ links");
 
-  assert.ok(reposJs.includes('"total_repos_and_suites":144'), "nuclide-repos-catalog.js missing 144 total programs");
+  assert.ok(reposJs.includes('"total_repos_and_suites":180'), "nuclide-repos-catalog.js missing 180 total tools");
+  assert.ok(reposJs.includes('"downloadable_on_drive":148'), "nuclide-repos-catalog.js missing 148 Drive downloads");
   assert.ok(reposJs.includes('"name":"BARE"'), "nuclide-repos-catalog.js missing BARE program");
   assert.ok(reposJs.includes('"name":"aimap"'), "nuclide-repos-catalog.js missing aimap program");
+  assert.ok(reposJs.includes('"name":"allium"'), "nuclide-repos-catalog.js missing allium tool");
+  assert.ok(reposJs.includes('"name":"tiptoe"'), "nuclide-repos-catalog.js missing tiptoe tool");
   assert.ok(updatesJs.includes("NUCLIDE_ABLATION_UPDATES"), "nuclide-ablation-updates.js missing global payload");
   assert.ok(reposJs.includes('"github_public_total":34'), "nuclide-repos-catalog.js missing 34 GitHub public repos");
   assert.equal(/cnidarian-apoptosis/i.test(reposJs), false, "cnidarian-apoptosis-survey must remain removed from catalog");
-  assert.ok(aiInfraJs.includes('"posts": 515') || aiInfraJs.includes('"posts":515'), "nuclide-ai-infra.js missing 515 field reports");
-  assert.ok(aiInfraJs.includes('"wires": 12') || aiInfraJs.includes('"wires":12'), "nuclide-ai-infra.js missing 12 Wires");
+  assert.ok(aiInfraJs.includes('"posts": 537') || aiInfraJs.includes('"posts":537'), "nuclide-ai-infra.js missing 537 field reports");
+  assert.ok(aiInfraJs.includes('"tools": 37') || aiInfraJs.includes('"tools":37'), "nuclide-ai-infra.js missing 37 integrated AI-ASM tools");
+  assert.ok(aiInfraJs.includes('"wires": 12') || aiInfraJs.includes('"wires":12'), "nuclide-ai-infra.js missing 12 Threat Briefs");
+  assert.equal(aiInfraJs.includes('"d":"2023-38-01"'), false, "Malformed Metabase date 2023-38-01 must remain fixed");
+
+  const aiHtml = fs.readFileSync(path.join(REPO_ROOT, "ai-infra/index.html"), "utf8");
+  assert.equal(/\b(?:12\s+Essays|Essay\s+\d+|Previous\s+essay|Next\s+essay|AI\s+Infra\b)/i.test(aiHtml), false, "ai-infra/index.html must not contain legacy Essay or AI Infra UI copy");
 
   for (const socUrl of EXPECTED_SOCIAL_URLS) {
     assert.ok(portfolioHtml.includes(socUrl), `portfolio/index.html missing social URL ${socUrl}`);

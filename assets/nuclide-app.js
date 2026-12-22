@@ -3015,6 +3015,7 @@
         else if (activeFilter === "archive" || activeFilter === "github-archive") fOk = (it.origin === "archive" || it.origin === "github-archive");
         else if (activeFilter === "drive-vault") fOk = it.origin === "drive-vault";
         else if (activeFilter === "ai-infra") fOk = (it.cat === "ai-infra" || it.cat === "visor");
+        else if (activeFilter === "visor") fOk = it.cat === "visor";
         else if (activeFilter === "hardware") fOk = (it.cat === "hardware" || it.cat === "os" || it.cat === "bio" || it.cat === "safety");
         else fOk = it.cat === activeFilter;
 
@@ -3041,7 +3042,7 @@
       }
 
       if (countEl) {
-        countEl.textContent = "Showing " + matched.length + " of " + catData.items.length + " programs";
+        countEl.textContent = "Showing " + matched.length + " of " + catData.items.length + " tools";
       }
 
       clearNode(gridEl);
@@ -3074,7 +3075,8 @@
           actions.appendChild(inspectBtn);
 
           if (r.drive_dl) {
-            var dlLink = makeEl("a", "software-dl-btn", "Download archive");
+            var dlLabel = r.size_kb ? ("Download .zip (" + r.size_kb + " KB)") : "Download .zip";
+            var dlLink = makeEl("a", "software-dl-btn", dlLabel);
             dlLink.href = r.drive_dl;
             dlLink.target = "_blank";
             dlLink.rel = "noopener noreferrer";
@@ -3401,6 +3403,96 @@
       }
     }
 
+    var STAGE_LABELS = {
+      "discover": "01 Discover",
+      "fingerprint": "02 Fingerprint",
+      "enumerate": "03 Enumerate",
+      "attribute": "04 Attribute & Filter",
+      "defend": "05 Audit & Defend",
+      "score": "06 Score & Monitor"
+    };
+    var isEmbed = document.body && document.body.classList.contains("gsites-embed");
+    function toolsPageHref(slug) {
+      var base = isEmbed ? "https://www.nuclide-research.com/projects" : "../projects/";
+      return slug ? (base + "?program=" + encodeURIComponent(slug)) : base;
+    }
+
+    var toolBySlug = {};
+    if (infra.toolchain) {
+      for (var ti = 0; ti < infra.toolchain.length; ti += 1) {
+        var tItem = infra.toolchain[ti];
+        toolBySlug[String(tItem.slug || "").toLowerCase()] = tItem;
+        toolBySlug[String(tItem.name || "").toLowerCase()] = tItem;
+      }
+    }
+
+    // 11.0 Interactive 6-Stage AI-ASM Discovery & Hardening Toolchain
+    var toolsGrid = document.getElementById("ai-tools-grid");
+    var toolsStageBar = document.getElementById("ai-tools-stages");
+    var activeToolStage = "all";
+
+    function renderAiToolchain() {
+      if (!toolsGrid || !infra.toolchain) return;
+      var stageBtns = toolsStageBar ? toolsStageBar.querySelectorAll("[data-tool-stage]") : [];
+      for (var sb = 0; sb < stageBtns.length; sb += 1) {
+        var isOn = stageBtns[sb].getAttribute("data-tool-stage") === activeToolStage;
+        stageBtns[sb].classList.toggle("is-active", isOn);
+        stageBtns[sb].setAttribute("aria-pressed", isOn ? "true" : "false");
+      }
+      clearNode(toolsGrid);
+      for (var i = 0; i < infra.toolchain.length; i += 1) {
+        var tl = infra.toolchain[i];
+        if (activeToolStage !== "all" && tl.stage !== activeToolStage) continue;
+        var card = makeEl("article", "ai-tool-card");
+        var topBlock = document.createElement("div");
+
+        var head = makeEl("div", "ai-tool-head");
+        head.appendChild(makeEl("span", "ai-tool-stage", STAGE_LABELS[tl.stage] || tl.stage));
+        head.appendChild(makeEl("span", "tag-badge tag-badge-emerald", tl.lang));
+        topBlock.appendChild(head);
+
+        topBlock.appendChild(makeEl("h3", "", tl.name));
+        topBlock.appendChild(makeEl("p", "", tl.role));
+
+        var meta = makeEl("div", "ai-tool-meta");
+        if (tl.metric) meta.appendChild(makeEl("span", "tag-badge", tl.metric));
+        if (tl.kb) meta.appendChild(makeEl("span", "tag-badge", tl.files + " files | " + tl.kb + " KB"));
+        topBlock.appendChild(meta);
+        card.appendChild(topBlock);
+
+        var actions = makeEl("div", "ai-tool-actions");
+        if (tl.did) {
+          var dlA = makeEl("a", "software-dl-btn", "Download .zip");
+          dlA.href = "https://drive.google.com/uc?export=download&id=" + tl.did;
+          dlA.target = "_blank";
+          dlA.rel = "noopener noreferrer";
+          actions.appendChild(dlA);
+        }
+        var insA = makeEl("a", "software-inspect-btn", "Inspect");
+        insA.href = toolsPageHref(tl.slug);
+        if (isEmbed) {
+          insA.target = "_blank";
+          insA.rel = "noopener noreferrer";
+        }
+        actions.appendChild(insA);
+        card.appendChild(actions);
+        toolsGrid.appendChild(card);
+      }
+    }
+
+    if (toolsStageBar && infra.toolchain) {
+      var stBtns = toolsStageBar.querySelectorAll("[data-tool-stage]");
+      for (var si = 0; si < stBtns.length; si += 1) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            activeToolStage = btn.getAttribute("data-tool-stage") || "all";
+            renderAiToolchain();
+          });
+        })(stBtns[si]);
+      }
+      renderAiToolchain();
+    }
+
     // Precompute exact per-category report and platform counts for rich category cards & lookups
     var catNameByNum = {};
     var catPostCounts = {};
@@ -3724,7 +3816,7 @@
         clearNode(wireReader);
 
         // Google Blog Breadcrumb + Display Heading
-        var bc = makeEl("p", "dm-essay-breadcrumb", "AI Infrastructure \u203A " + w.topic + " \u203A Essay " + String(idx + 1).padStart(2, "0"));
+        var bc = makeEl("p", "dm-essay-breadcrumb", "AI Security \u203A " + w.topic + " \u203A Brief " + String(idx + 1).padStart(2, "0"));
         wireReader.appendChild(bc);
         wireReader.appendChild(makeEl("h3", "dm-essay-title", w.title));
 
@@ -3750,7 +3842,7 @@
         var copyBtn = makeEl("button", "dm-outline-pill dm-essay-btn", "Copy brief");
         copyBtn.type = "button";
         copyBtn.addEventListener("click", function () {
-          var brief = "Nuclide Wire (" + w.date + ") - " + w.title + "\n" + w.dek + "\n\n" + w.body + "\n\nSource: https://www.nuclide-research.com/ai-infra";
+          var brief = "Nuclide Threat Brief (" + w.date + ") - " + w.title + "\n" + w.dek + "\n\n" + w.body + "\n\nSource: https://www.nuclide-research.com/ai-infra";
           copyToClipboard(brief, function (ok) {
             copyBtn.textContent = ok ? "Copied" : "Copy failed";
             window.setTimeout(function () { copyBtn.textContent = "Copy brief"; }, 1800);
@@ -3759,6 +3851,34 @@
         actRow.appendChild(copyBtn);
         byline.appendChild(actRow);
         wireReader.appendChild(byline);
+
+        // Discovery & Verification Toolchain Chips for this Threat Brief
+        if (w.tools && w.tools.length) {
+          var toolBar = makeEl("div", "dm-brief-tools");
+          toolBar.appendChild(makeEl("span", "dm-brief-tools-label", "Built & verified with:"));
+          for (var wt = 0; wt < w.tools.length; wt += 1) {
+            var tKey = String(w.tools[wt]);
+            var tInfo = toolBySlug[tKey.toLowerCase()];
+            var chip = makeEl("span", "dm-brief-tool-chip");
+            var tLink = makeEl("a", "", tInfo ? tInfo.name : tKey);
+            tLink.href = toolsPageHref(tInfo ? tInfo.slug : tKey.toLowerCase());
+            if (isEmbed) {
+              tLink.target = "_blank";
+              tLink.rel = "noopener noreferrer";
+            }
+            chip.appendChild(tLink);
+            if (tInfo && tInfo.did) {
+              var dlMini = makeEl("a", "dm-brief-tool-dl", ".zip");
+              dlMini.href = "https://drive.google.com/uc?export=download&id=" + tInfo.did;
+              dlMini.target = "_blank";
+              dlMini.rel = "noopener noreferrer";
+              dlMini.setAttribute("aria-label", "Download " + tInfo.name + " zip archive");
+              chip.appendChild(dlMini);
+            }
+            toolBar.appendChild(chip);
+          }
+          wireReader.appendChild(toolBar);
+        }
 
         // Structured Google Blog / DeepMind Institute Prose + Code Blocks + Tables
         var prose = makeEl("div", "dm-essay-prose");
@@ -3774,16 +3894,16 @@
         renderEssayMarkdown(prose, rawBody);
         wireReader.appendChild(prose);
 
-        // Clean Prev / Next Essay Navigation
+        // Clean Prev / Next Brief Navigation
         var pager = makeEl("div", "dm-essay-pager");
         if (idx > 0) {
-          var prevW = makeEl("button", "dm-outline-pill dm-essay-btn", "\u2190 " + String(idx).padStart(2, "0") + ". Previous essay");
+          var prevW = makeEl("button", "dm-outline-pill dm-essay-btn", "\u2190 " + String(idx).padStart(2, "0") + ". Previous brief");
           prevW.type = "button";
           prevW.addEventListener("click", function () { selectWire(idx - 1, false, "always"); });
           pager.appendChild(prevW);
         }
         if (idx < totalWires - 1) {
-          var nextW = makeEl("button", "dm-outline-pill dm-essay-btn", String(idx + 2).padStart(2, "0") + ". Next essay \u2192");
+          var nextW = makeEl("button", "dm-outline-pill dm-essay-btn", String(idx + 2).padStart(2, "0") + ". Next brief \u2192");
           nextW.type = "button";
           nextW.addEventListener("click", function () { selectWire(idx + 1, false, "always"); });
           pager.appendChild(nextW);

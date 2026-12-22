@@ -8,8 +8,8 @@ Zero-CDN static research site (`v52-editorial`, permanent obsidian dark `#0B0B0D
 | :--- | :--- | :--- |
 | `/` | Operational Metacognition | Edge-to-edge ambient video hero, swipeable `Latest systems` carousel (`ABLATION`, `Zoe`, `GEM OS`, `Kevlar & CEROTTO`), `1:1` `Latest research` editorial feed, and clean dark footer. |
 | `/portfolio/` | Security and AI Systems Portfolio | Six assigned CVEs (up to CVSS 9.0 Critical), CISA ICS advisory `ICSA-25-140-11`, four Cisco hardening credits, U.S. Army SSG record, public legal record, SafeConvert converter, and hiring dossier builder. |
-| `/projects/` | Open Software Directory | Searchable directory of 144 open programs (34 public GitHub repositories and 110 Google Drive archives), Security OS CFG min-cut simulator, 12 loopback endpoints, and 26 interface screenshots. |
-| `/ai-infra/` | AI Infrastructure Exposure Atlas | Empirical posture atlas covering 33 categories, 111 surveyed platforms, 12 Nuclide Wires technical analyses, and 515 redacted field reports. |
+| `/projects/` | Tools and Open Downloads | Searchable directory of 180 open security and AI tools (34 public GitHub repositories and 148 SHA-384 verified downloadable `.zip` archives), Security OS CFG min-cut simulator, 12 loopback endpoints, and 26 interface screenshots. |
+| `/ai-infra/` | AI Security & Attack Surface Management | AI Attack Surface Management (AI-ASM) uniting 37 integrated downloadable discovery and defense tools with 12 Nuclide Wire threat briefings, 537 redacted field reports, 111 surveyed platforms, and 33 attack surface domains. |
 | `/ablation/` | Ablation Binary and Firmware Analyzer | Ablation `v3.11.0` 39-ISA static and symbolic analyzer, release log, and interactive 6-layer cyber-physical stack explorer. |
 | `/zoe/` | Zoe Local Research Workspace | Interactive 9-Sister Honeycomb router, Dorothy 3D Brain Observatory gallery, open hardware repositories, and client-side Lab Vault redaction. |
 | `/research/` | Open Research Monographs | Searchable archive of 40 monographs (`#01`-`#40` plus `CTM`) linking to HTML paper pages, `papers.nuclide-research.com`, direct PDFs under 5 MB, and BibTeX citations. |

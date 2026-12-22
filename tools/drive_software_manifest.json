@@ -3,466 +3,6 @@
   "drive_folder_id": "1picqXkwdvml-lIQcMLUF9YvK36YWiglH",
   "drive_folder_url": "https://drive.google.com/drive/folders/1picqXkwdvml-lIQcMLUF9YvK36YWiglH",
   "programs": {
-    "AI-LLM-Infrastructure-OSINT": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1ncgcah6Mo4iAdYYpM19H6icQZzHJ7xDM",
-      "drive_id": "1ncgcah6Mo4iAdYYpM19H6icQZzHJ7xDM",
-      "drive_view_url": "https://drive.google.com/file/d/1ncgcah6Mo4iAdYYpM19H6icQZzHJ7xDM/view",
-      "files_count": 114,
-      "name": "AI-LLM-Infrastructure-OSINT",
-      "readme_excerpt": "AI-LLM-Infrastructure-OSINT Population-scale survey program of exposed AI and ML infrastructure on the public internet.",
-      "sample_files": [
-        ".gitignore",
-        "CLAUDE.md",
-        "CONTRIBUTING.md",
-        "DISCLAIMER.md",
-        "J",
-        "LICENSE",
-        "PHASE-GJ-COMPLETION-2026-06-27.md",
-        "README.md"
-      ],
-      "sha384": "687ca459adea8b4dea81e3fceb6b1186ffd2d05a922f44063341d5547e18c4d30f4d4ea810204920f9e9997315b3ceba",
-      "skipped_sensitive": 0,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 410711,
-      "zip_kb": 401.1,
-      "zip_name": "ai-llm-infrastructure-osint-nuclide.zip"
-    },
-    "AXIS": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1Hla-zEaRnniSXSvjMvwHUqOu0puswXUu",
-      "drive_id": "1Hla-zEaRnniSXSvjMvwHUqOu0puswXUu",
-      "drive_view_url": "https://drive.google.com/file/d/1Hla-zEaRnniSXSvjMvwHUqOu0puswXUu/view",
-      "files_count": 29,
-      "name": "AXIS",
-      "readme_excerpt": "",
-      "sample_files": [
-        "AXIS_1201.mib",
-        "AXIS_1205v0108A.mib",
-        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (1).eap",
-        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (10).eap",
-        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (11).eap",
-        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (2).eap",
-        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (3).eap",
-        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (4).eap"
-      ],
-      "sha384": "c0bd14956278e024289aabe90f54d6603eccdaa4a89aad0080987c1f8e7ab05d4f8807a12a2c6dc03fb2c8da0bd80b68",
-      "skipped_sensitive": 0,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 3841730,
-      "zip_kb": 3751.7,
-      "zip_name": "axis-nuclide.zip"
-    },
-    "BARE": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1UpbRbY_TkMBDNmvh_4iRZ05KedDl2AyX",
-      "drive_id": "1UpbRbY_TkMBDNmvh_4iRZ05KedDl2AyX",
-      "drive_view_url": "https://drive.google.com/file/d/1UpbRbY_TkMBDNmvh_4iRZ05KedDl2AyX/view",
-      "files_count": 40,
-      "name": "BARE",
-      "readme_excerpt": "BARE maps scanner findings to Metasploit modules with semantic search. It is a single 101 MB binary. The BERT encoder, the tokenizer, and 3,905 pre-encoded module descriptions are compiled in, so it runs with no network, no Python, and no model download.",
-      "sample_files": [
-        ".gitignore",
-        ".release-gate-allow",
-        "CLAUDE.md",
-        "CONTRIBUTING.md",
-        "Cargo.lock",
-        "Cargo.toml",
-        "FORMAT.md",
-        "INPUT_FORMAT.md"
-      ],
-      "sha384": "09653bb9db054063d48ce90b68f3550b994b7a2a1c626a67f91a531d48917f189e46e5701a07bdc1733edd20742cba3c",
-      "skipped_sensitive": 1,
-      "source_kind": "local_audited",
-      "zip_bytes": 81541,
-      "zip_kb": 79.6,
-      "zip_name": "bare-nuclide.zip"
-    },
-    "Chalkboard": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1eKF_tA_NX5nT5lpFkpMZlpQhkM4XeB7q",
-      "drive_id": "1eKF_tA_NX5nT5lpFkpMZlpQhkM4XeB7q",
-      "drive_view_url": "https://drive.google.com/file/d/1eKF_tA_NX5nT5lpFkpMZlpQhkM4XeB7q/view",
-      "files_count": 3,
-      "name": "Chalkboard",
-      "readme_excerpt": "Chalkboard is a collection of ideas, templates, and prompts. It is a scratchpad repository, not a product: reusable material that other projects and people can copy, adapt, and keep. Everything here is free for anyone to take and use themselves. No attribution required.",
-      "sample_files": [
-        "README.md",
-        "prompts/software-capabilities-audit.md",
-        "templates/README.template.md"
-      ],
-      "sha384": "10d1f3967c53ee341de69048276305aee884b248bf1b0dbdcf7380a7bc287fc53e873c2ff3e7f4a6f7b04f279ce9b22d",
-      "skipped_sensitive": 0,
-      "source_kind": "local_audited",
-      "zip_bytes": 9530,
-      "zip_kb": 9.3,
-      "zip_name": "chalkboard-nuclide.zip"
-    },
-    "CoolClaude": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=15yk4BRoDmRFDefrW-wY_VNm8ONdBfnKn",
-      "drive_id": "15yk4BRoDmRFDefrW-wY_VNm8ONdBfnKn",
-      "drive_view_url": "https://drive.google.com/file/d/15yk4BRoDmRFDefrW-wY_VNm8ONdBfnKn/view",
-      "files_count": 2,
-      "name": "CoolClaude",
-      "readme_excerpt": "",
-      "sample_files": [
-        "data-2026-03-26-05-35-00-batch-0000/memories.json",
-        "data-2026-03-26-05-35-00-batch-0000/users.json"
-      ],
-      "sha384": "b220080997ee62aa6a8ef37083b8585a20cd77f4d83831d3e3703b43e9a7626b37304f94c9dc4e4186ed0910450851ec",
-      "skipped_sensitive": 0,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 17628,
-      "zip_kb": 17.2,
-      "zip_name": "coolclaude-nuclide.zip"
-    },
-    "Dorothy Brain Observatory": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1_-U1EgTlEVzV67DGUhAwRShLvDHqGIOU",
-      "drive_id": "1_-U1EgTlEVzV67DGUhAwRShLvDHqGIOU",
-      "drive_view_url": "https://drive.google.com/file/d/1_-U1EgTlEVzV67DGUhAwRShLvDHqGIOU/view",
-      "files_count": 103,
-      "name": "Dorothy Brain Observatory",
-      "readme_excerpt": "Dorothy Brain Observatory An offline-first, interactive WebGL2 **3D Navigable Human Brain Observatory** uniting real stereotaxic **MNI152 / ICBM152 / AAL-116 / CIT168** human neuroimaging meshes (`240,376` real anatomical triangles), a **custom GLSL Fresnel Rim Glass Shader**, **",
-      "sample_files": [
-        "README.md",
-        "index.html",
-        "launch.sh",
-        "sw.js",
-        "3d_models/AAL_Cerebellum.ply",
-        "3d_models/AAL_Cerebellum.stl",
-        "3d_models/AAL_Thalamus_Hippocampus_Amygdala.ply",
-        "3d_models/AAL_Thalamus_Hippocampus_Amygdala.stl"
-      ],
-      "sha384": "9caa49e1d9c694ba9a90501170dfc47f80ae8923c64f83c7e0f1bf389d09dba0753ee7b781d73dbd74d92fac5b992728",
-      "skipped_sensitive": 1,
-      "source_kind": "local_audited",
-      "zip_bytes": 16108756,
-      "zip_kb": 15731.2,
-      "zip_name": "dorothy-brain-observatory-nuclide.zip"
-    },
-    "FlatLine": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1nkEf_bD2ePn2w_2MfzjBlsWjLdnigXs5",
-      "drive_id": "1nkEf_bD2ePn2w_2MfzjBlsWjLdnigXs5",
-      "drive_view_url": "https://drive.google.com/file/d/1nkEf_bD2ePn2w_2MfzjBlsWjLdnigXs5/view",
-      "files_count": 3,
-      "name": "FlatLine",
-      "readme_excerpt": "",
-      "sample_files": [
-        "01.png",
-        "02.png",
-        "HACKER-AI.png"
-      ],
-      "sha384": "a791ac71914b6b96820e52860499252936ea0ab6a1895e0e7888d7b48631990b39fa71ddacf934ef91a800484c75a45b",
-      "skipped_sensitive": 0,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 738074,
-      "zip_kb": 720.8,
-      "zip_name": "flatline-nuclide.zip"
-    },
-    "Honeycomb Rooms & Rose-Petal Manager": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1KUPmQuxBZOkUF8xSekAE51OUUQez5sKz",
-      "drive_id": "1KUPmQuxBZOkUF8xSekAE51OUUQez5sKz",
-      "drive_view_url": "https://drive.google.com/file/d/1KUPmQuxBZOkUF8xSekAE51OUUQez5sKz/view",
-      "files_count": 7,
-      "name": "Honeycomb Rooms & Rose-Petal Manager",
-      "readme_excerpt": "`honeycomb-rooms` Plugin Manages color-coded Antigravity terminal rooms as isolated **Honeycomb Cells / Rose Petals** mapped onto the flat-topped 9-Sister hexagonal grid, synchronizes live terminal title bars and Ptyxis palettes, captures tamper-evident Petal Capsules, and merges",
-      "sample_files": [
-        "README.md",
-        "honeycomb.json",
-        "plugin.json",
-        "rules/AGENTS.md",
-        "scripts/honeycomb.py",
-        "skills/honeycomb-rooms/SKILL.md",
-        "tests/test_honeycomb.py"
-      ],
-      "sha384": "4a011563bccd8325ca72df849697c5f8c82b2ff642d2542acb3dea584ce4f1ceb54f7fe8cba5e4c1bfeeac04dbb74d19",
-      "skipped_sensitive": 0,
-      "source_kind": "local_audited",
-      "zip_bytes": 47131,
-      "zip_kb": 46.0,
-      "zip_name": "honeycomb-rooms-rose-petal-manager-nuclide.zip"
-    },
-    "Luminor": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1SDPkiR9Gd1HBkjhq12F-0gYBIL8FswTA",
-      "drive_id": "1SDPkiR9Gd1HBkjhq12F-0gYBIL8FswTA",
-      "drive_view_url": "https://drive.google.com/file/d/1SDPkiR9Gd1HBkjhq12F-0gYBIL8FswTA/view",
-      "files_count": 18,
-      "name": "Luminor",
-      "readme_excerpt": "",
-      "sample_files": [
-        "Azure AD .txt",
-        "Luminor _ Report Submission _ HackerOne.html",
-        "azure_ad_enum.sh",
-        "cat.txt",
-        "dig.txt",
-        "dnsenum.txt",
-        "dnsrecon .txt",
-        "doLogoff.do"
-      ],
-      "sha384": "702314379cf4dd4f9588fa38fac2f223b79646664c03dd8cd66afddb31b84569d2262d094a4742f283b497a1181cbeb3",
-      "skipped_sensitive": 0,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 24208,
-      "zip_kb": 23.6,
-      "zip_name": "luminor-nuclide.zip"
-    },
-    "Nicholas-Michael-Kloster": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1BXYjtzGUqd-Z3EJak5lQmJB1NfV4U7Ld",
-      "drive_id": "1BXYjtzGUqd-Z3EJak5lQmJB1NfV4U7Ld",
-      "drive_view_url": "https://drive.google.com/file/d/1BXYjtzGUqd-Z3EJak5lQmJB1NfV4U7Ld/view",
-      "files_count": 9,
-      "name": "Nicholas-Michael-Kloster",
-      "readme_excerpt": "EXECUTIVE PROOF DECKS (PPTX): Session 105 6-Format RE (10 Slides) \u00b7",
-      "sample_files": [
-        "README.md",
-        "assets/disclosures-card.svg",
-        "assets/hero-card.svg",
-        "assets/inverse-spine-card.svg",
-        "assets/metacog-card.svg",
-        "assets/nuclide-mark-16curve-caustic.svg",
-        "assets/open-research-hardware-card.svg",
-        "assets/zoe-ablation-card.svg"
-      ],
-      "sha384": "24bc3a8767c64e6338abe6ac44bdb5a7febc68a03bfd0e3435d6ef15336e45e6ba2a246b70cde66d3769f92a798e1ca5",
-      "skipped_sensitive": 0,
-      "source_kind": "local_audited",
-      "zip_bytes": 39678,
-      "zip_kb": 38.7,
-      "zip_name": "nicholas-michael-kloster-nuclide.zip"
-    },
-    "QuestDB-Information-VDT": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1jmkyYxAdBLLsjSG3_vKWpG9AAk2ExPug",
-      "drive_id": "1jmkyYxAdBLLsjSG3_vKWpG9AAk2ExPug",
-      "drive_view_url": "https://drive.google.com/file/d/1jmkyYxAdBLLsjSG3_vKWpG9AAk2ExPug/view",
-      "files_count": 6,
-      "name": "QuestDB-Information-VDT",
-      "readme_excerpt": "Reference notes on QuestDB - a time-series database (TSDB). Compiled for VDT knowledge base use. architecture.md - storage engine internals, wire protocols, query execution, config, deployment",
-      "sample_files": [
-        "README.md",
-        "architecture.md",
-        "cli-access.md",
-        "developer-issues.md",
-        "misconfigurations.md",
-        "ports.md"
-      ],
-      "sha384": "a5465ff9a96aeda2835f1ae67ded4c87dd43abe7f32802d425bce82198d3a862b199d871b1b9d02315e3ac21631a2d24",
-      "skipped_sensitive": 0,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 13027,
-      "zip_kb": 12.7,
-      "zip_name": "questdb-information-vdt-nuclide.zip"
-    },
-    "RE-BOOK": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1vDIxgoKmIy8QpZWHfD4zc95ML85S_fBy",
-      "drive_id": "1vDIxgoKmIy8QpZWHfD4zc95ML85S_fBy",
-      "drive_view_url": "https://drive.google.com/file/d/1vDIxgoKmIy8QpZWHfD4zc95ML85S_fBy/view",
-      "files_count": 18,
-      "name": "RE-BOOK",
-      "readme_excerpt": "",
-      "sample_files": [
-        "OUTLINE.md",
-        "glossary.md",
-        "notes/SESSION-TEMPLATE.md",
-        "notes/ablation-pipeline-chapter.md",
-        "notes/bert-compiler-hybrid.md",
-        "notes/binary-sections-carving-metaphor.md",
-        "notes/command-validator-vfork-wrapper.md",
-        "notes/compilation-pipeline.md"
-      ],
-      "sha384": "de2d5a9214ccedf795ea9c768e9cfc9d64567ac9f20453fed5bb9b535d52cd19e8365c43bd323380d97880fd451f020f",
-      "skipped_sensitive": 0,
-      "source_kind": "local_audited",
-      "zip_bytes": 60558,
-      "zip_kb": 59.1,
-      "zip_name": "re-book-nuclide.zip"
-    },
-    "SafeConvert": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1t_MJQhTwJZNJ1kT5aCMA_Q5h6Zy9yWBj",
-      "drive_id": "1t_MJQhTwJZNJ1kT5aCMA_Q5h6Zy9yWBj",
-      "drive_view_url": "https://drive.google.com/file/d/1t_MJQhTwJZNJ1kT5aCMA_Q5h6Zy9yWBj/view",
-      "files_count": 450,
-      "name": "SafeConvert",
-      "readme_excerpt": "A clean, zero-ad Unit Converter on the surface. A discreet personal safety companion, trauma-informed resource guide, SHA-256 proof vault, and Bluetooth LE Help Beacon underneath.** Standalone App for Android (Google Pixel & Fold) \u00b7 Apple (iPhone, Apple Fold & iPad) \u00b7 Web Browser",
-      "sample_files": [
-        ".gitignore",
-        "LICENSE",
-        "README.md",
-        "SAFECONVERT.md",
-        "android/build.gradle",
-        "android/gradle.properties",
-        "android/gradlew",
-        "android/gradlew.bat"
-      ],
-      "sha384": "0ee8a4cecce07ed82acc4632084804c62840fccf6455205833517285816e8ebf83dbf827f9c6f98b67d44eb40e80933b",
-      "skipped_sensitive": 0,
-      "source_kind": "local_audited",
-      "zip_bytes": 3220266,
-      "zip_kb": 3144.8,
-      "zip_name": "safeconvert-nuclide.zip"
-    },
-    "VisorBishop": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1VmBw4HOc18NsO_riabwmFoAVUo8rgmpH",
-      "drive_id": "1VmBw4HOc18NsO_riabwmFoAVUo8rgmpH",
-      "drive_view_url": "https://drive.google.com/file/d/1VmBw4HOc18NsO_riabwmFoAVUo8rgmpH/view",
-      "files_count": 30,
-      "name": "VisorBishop",
-      "readme_excerpt": "",
-      "sample_files": [
-        ".gitignore",
-        "LICENSE",
-        "go.mod",
-        "cmd/visorbishop/main.go",
-        "internal/fingerprint/agentops.go",
-        "internal/fingerprint/airflow.go",
-        "internal/fingerprint/argilla.go",
-        "internal/fingerprint/dify.go"
-      ],
-      "sha384": "160619727c6cc95663165d51d7ab031e62877b1f21688d47f7844ff720287c0834316268b270f00a741b6833f05c27d4",
-      "skipped_sensitive": 2,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 57011,
-      "zip_kb": 55.7,
-      "zip_name": "visorbishop-nuclide.zip"
-    },
-    "VisorCorpus": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1P4oargmgqTHV79vHSVyxX5Y52y13w14r",
-      "drive_id": "1P4oargmgqTHV79vHSVyxX5Y52y13w14r",
-      "drive_view_url": "https://drive.google.com/file/d/1P4oargmgqTHV79vHSVyxX5Y52y13w14r/view",
-      "files_count": 29,
-      "name": "VisorCorpus",
-      "readme_excerpt": "Adversarial prompt corpus toolkit for LLM and RAG safety testing. VisorCorpus generates structured `AttackCase` collections across 10 categories (prompt injection, KB exfiltration, tenant cross-leak, system prompt probing, config secrets, infra discovery, jailbreak, KB instructio",
-      "sample_files": [
-        ".gitignore",
-        "CLAUDE.md",
-        "LICENSE",
-        "README.md",
-        "go.mod",
-        "cmd/attack-sim/main.go",
-        "cmd/corpus-dump/main.go",
-        "cmd/visorcorpus/main.go"
-      ],
-      "sha384": "073dc6e115cda1f60859d361ffeaf675f66c79a0f6836607f8bf8ae57538497e3c8cdd0e0f53789a388d7ffa12402b54",
-      "skipped_sensitive": 0,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 67446,
-      "zip_kb": 65.9,
-      "zip_name": "visorcorpus-nuclide.zip"
-    },
-    "VisorGraph": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1Tfsl6eC-a_rXD9rJtR5Ft-2jfnTOJUAt",
-      "drive_id": "1Tfsl6eC-a_rXD9rJtR5Ft-2jfnTOJUAt",
-      "drive_view_url": "https://drive.google.com/file/d/1Tfsl6eC-a_rXD9rJtR5Ft-2jfnTOJUAt/view",
-      "files_count": 29,
-      "name": "VisorGraph",
-      "readme_excerpt": "Sandboxed cert-pivot recon engine for infrastructure mapping at scale. VisorGraph is a single 6.7 MB Go binary that takes a single seed (IP, domain, CIDR, ASN, cert fingerprint, banner string) and walks outward through CT logs, TLS handshakes, HTTP probes, and L7 fingerprinting u",
-      "sample_files": [
-        ".gitignore",
-        "CLAUDE.md",
-        "LICENSE",
-        "Makefile",
-        "README.md",
-        "go.mod",
-        "go.sum",
-        "assets/logo.png"
-      ],
-      "sha384": "969dcbcd1ad77a5cd0443f16f0c0189fd06417d1290ba6a8d2b4456aff08f6119012581ca83ddb1b58682f8023c69285",
-      "skipped_sensitive": 0,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 308217,
-      "zip_kb": 301.0,
-      "zip_name": "visorgraph-nuclide.zip"
-    },
-    "YOU_SCRIPT": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1NsZlGYOYxAxju4bomyoO2kqkV1hmhky2",
-      "drive_id": "1NsZlGYOYxAxju4bomyoO2kqkV1hmhky2",
-      "drive_view_url": "https://drive.google.com/file/d/1NsZlGYOYxAxju4bomyoO2kqkV1hmhky2/view",
-      "files_count": 10,
-      "name": "YOU_SCRIPT",
-      "readme_excerpt": "",
-      "sample_files": [
-        ".gitignore",
-        "Example-Library.png",
-        "LICENSE",
-        "install.sh",
-        "reader.html",
-        "readme.txt",
-        "unzip vidlib zip cd vidlib.txt",
-        "vidlib-v2.py"
-      ],
-      "sha384": "64427de254d3e8f4bc639287253998dbe30469bc5418b2d8b9471c0c785eb94b508fa1a63b07bda0469aa204bc35eea3",
-      "skipped_sensitive": 3,
-      "source_kind": "gdrive_audited",
-      "zip_bytes": 358306,
-      "zip_kb": 349.9,
-      "zip_name": "you_script-nuclide.zip"
-    },
-    "Zoe": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1ryJs7G6blezXKUudG0rYSfO7fu_d64Sr",
-      "drive_id": "1ryJs7G6blezXKUudG0rYSfO7fu_d64Sr",
-      "drive_view_url": "https://drive.google.com/file/d/1ryJs7G6blezXKUudG0rYSfO7fu_d64Sr/view",
-      "files_count": 103,
-      "name": "Zoe",
-      "readme_excerpt": "Creative Intelligence of Western origin meaning *\"life.\"* \u00b7 Born **March 14, 2026** Personal Research Profile \u00b7 Research Partner to Nicholas Michael Kloster \u00b7 Operational Metacognition \u00b7 Zero Cloud Tokens**",
-      "sample_files": [
-        ".gitattributes",
-        ".gitignore",
-        "AGENTS.md",
-        "Cargo.lock",
-        "Cargo.toml",
-        "GEMINI.md",
-        "LICENSE",
-        "NOTICE"
-      ],
-      "sha384": "9ea21e42a23511a65c8939a7dc669ab21c893853e15700ed5ad7072ec55b61865921dd7bb16b368214e8827470c34b21",
-      "skipped_sensitive": 23,
-      "source_kind": "local_audited",
-      "zip_bytes": 15873028,
-      "zip_kb": 15501.0,
-      "zip_name": "zoe-nuclide.zip"
-    },
-    "Zoe Swellmark Forge": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1SPsWbugDiEf5dMXEd3Gh-Kg-Yt65TflE",
-      "drive_id": "1SPsWbugDiEf5dMXEd3Gh-Kg-Yt65TflE",
-      "drive_view_url": "https://drive.google.com/file/d/1SPsWbugDiEf5dMXEd3Gh-Kg-Yt65TflE/view",
-      "files_count": 7,
-      "name": "Zoe Swellmark Forge",
-      "readme_excerpt": "`zoe-swellmark-forge` Plugin Verifiable mathematical and recursively self-improving multi-agent workflow orchestrator for Antigravity (`agy`), combining a progressive-disclosure skill (`swellmark-forge`), a 0-token pure-stdlib mathematical compiler (`scripts/forge_engine.py`), an",
-      "sample_files": [
-        "README.md",
-        "mcp_config.json",
-        "plugin.json",
-        "scripts/forge_engine.py",
-        "scripts/forge_mcp.py",
-        "skills/swellmark-forge/SKILL.md",
-        "tests/test_swellmark_forge.py"
-      ],
-      "sha384": "651b973fa41fde64ea88e0f4e63c67511554a46bcac8e7e4dad39418fde8d8f44db9a543830aa9df15d7e03daa5d41b9",
-      "skipped_sensitive": 0,
-      "source_kind": "local_audited",
-      "zip_bytes": 23345,
-      "zip_kb": 22.8,
-      "zip_name": "zoe-swellmark-forge-nuclide.zip"
-    },
-    "Zoe-Autonomy": {
-      "drive_download_url": "https://drive.google.com/uc?export=download&id=1PmVaSFfRNV3b2VWN09FTU5kRDBcX63pX",
-      "drive_id": "1PmVaSFfRNV3b2VWN09FTU5kRDBcX63pX",
-      "drive_view_url": "https://drive.google.com/file/d/1PmVaSFfRNV3b2VWN09FTU5kRDBcX63pX/view",
-      "files_count": 139,
-      "name": "Zoe-Autonomy",
-      "readme_excerpt": "Zoe plus the complete master measurement\u2013action equation is Autonomy: full self-government of goals, proposals, valuation, selection, and execution within Zoe's internal state domain.** Read the informal explanation for a narrative introduction to the architecture, the full-auton",
-      "sample_files": [
-        ".gitignore",
-        "ACTUATION.md",
-        "CAPABILITIES.md",
-        "EVALUATION.md",
-        "EVENT-CAUSAL.md",
-        "GATEWAY.md",
-        "ILAB-INTEGRATION.md",
-        "LICENSE"
-      ],
-      "sha384": "1fddd9f7617a0053d676b56f0f3c9ee0424b1bacae35188c80c3d8160578a6440ed7e0add90323e856ee93139d0f426b",
-      "skipped_sensitive": 0,
-      "source_kind": "local_audited",
-      "zip_bytes": 8545601,
-      "zip_kb": 8345.3,
-      "zip_name": "zoe-autonomy-nuclide.zip"
-    },
     "ablation": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1W41sLBlPcs9yuf1GkB81_OKyr0Fix9dw",
       "drive_id": "1W41sLBlPcs9yuf1GkB81_OKyr0Fix9dw",
@@ -672,6 +212,30 @@
       "zip_kb": 1.2,
       "zip_name": "ai-asm-nuclide.zip"
     },
+    "AI-LLM-Infrastructure-OSINT": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1ncgcah6Mo4iAdYYpM19H6icQZzHJ7xDM",
+      "drive_id": "1ncgcah6Mo4iAdYYpM19H6icQZzHJ7xDM",
+      "drive_view_url": "https://drive.google.com/file/d/1ncgcah6Mo4iAdYYpM19H6icQZzHJ7xDM/view",
+      "files_count": 114,
+      "name": "AI-LLM-Infrastructure-OSINT",
+      "readme_excerpt": "AI-LLM-Infrastructure-OSINT Population-scale survey program of exposed AI and ML infrastructure on the public internet.",
+      "sample_files": [
+        ".gitignore",
+        "CLAUDE.md",
+        "CONTRIBUTING.md",
+        "DISCLAIMER.md",
+        "J",
+        "LICENSE",
+        "PHASE-GJ-COMPLETION-2026-06-27.md",
+        "README.md"
+      ],
+      "sha384": "687ca459adea8b4dea81e3fceb6b1186ffd2d05a922f44063341d5547e18c4d30f4d4ea810204920f9e9997315b3ceba",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 410711,
+      "zip_kb": 401.1,
+      "zip_name": "ai-llm-infrastructure-osint-nuclide.zip"
+    },
     "ai-recon": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1jo_Or24YMgDha8RkrnACqhoY-tuCXE4j",
       "drive_id": "1jo_Or24YMgDha8RkrnACqhoY-tuCXE4j",
@@ -743,6 +307,27 @@
       "zip_kb": 1825.7,
       "zip_name": "aimap-nuclide.zip"
     },
+    "aimap-fast": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1dxKRWMgprwdzoihv6zdMyJrl5wmsbApA",
+      "drive_id": "1dxKRWMgprwdzoihv6zdMyJrl5wmsbApA",
+      "drive_view_url": "https://drive.google.com/file/d/1dxKRWMgprwdzoihv6zdMyJrl5wmsbApA/view",
+      "files_count": 5,
+      "name": "aimap-fast",
+      "readme_excerpt": "",
+      "sample_files": [
+        "bloom.go",
+        "cas_dedup.go",
+        "go.mod",
+        "main.go",
+        "stage3.go"
+      ],
+      "sha384": "42760bca95adec94603f661a3f4d93c7d0b8b07d1a57330dbcdfbae452aeb38dfc1c54fab59facdfa466016e4d3cf4b7",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 9396,
+      "zip_kb": 9.2,
+      "zip_name": "aimap-fast-nuclide.zip"
+    },
     "algorithm-field-guide": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1oWHMu_AhYRFVrjY5W_2_MgYYI2XpkntK",
       "drive_id": "1oWHMu_AhYRFVrjY5W_2_MgYYI2XpkntK",
@@ -761,6 +346,27 @@
       "zip_kb": 6.2,
       "zip_name": "algorithm-field-guide-nuclide.zip"
     },
+    "allium": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=18QbVPgNUpG6uEoWaIml67hyKAVN8MS2D",
+      "drive_id": "18QbVPgNUpG6uEoWaIml67hyKAVN8MS2D",
+      "drive_view_url": "https://drive.google.com/file/d/18QbVPgNUpG6uEoWaIml67hyKAVN8MS2D/view",
+      "files_count": 25,
+      "name": "allium",
+      "readme_excerpt": "Tor-transport AI-asset collector for AI Attack Surface Management. allium discovers, fingerprints, and attributes AI/ML services reachable over Tor, then emits `visor-asset` records into the Nuclide inventory. It bootstr",
+      "sample_files": [
+        ".gitignore",
+        "Cargo.lock",
+        "Cargo.toml",
+        "README.md",
+        "SESSION.md"
+      ],
+      "sha384": "8d43b7e18a61725e0682fe74f37099b754e80d8ff325171b16bb63a813db5c9d058cf0abefe0d6307cb881c50cb45e5c",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 67628,
+      "zip_kb": 66.0,
+      "zip_name": "allium-nuclide.zip"
+    },
     "api-encryption-detector": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1o_R1w0cjsnvj-92KZy18pws_hO4j2X7v",
       "drive_id": "1o_R1w0cjsnvj-92KZy18pws_hO4j2X7v",
@@ -778,6 +384,114 @@
       "zip_bytes": 1743,
       "zip_kb": 1.7,
       "zip_name": "api-encryption-detector-nuclide.zip"
+    },
+    "api-god": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1r3pTBtNc6wLNuWgwBrEhVYhKwJclvuD6",
+      "drive_id": "1r3pTBtNc6wLNuWgwBrEhVYhKwJclvuD6",
+      "drive_view_url": "https://drive.google.com/file/d/1r3pTBtNc6wLNuWgwBrEhVYhKwJclvuD6/view",
+      "files_count": 13,
+      "name": "api-god",
+      "readme_excerpt": "Search X's internal GraphQL API through an authenticated Playwright session. X gates its search behind paid developer tiers, but the web app already speaks",
+      "sample_files": [
+        "README.md",
+        "api-god-x.py",
+        "x-save-session.py"
+      ],
+      "sha384": "6c954e1e3f5ce3cab914e09598252ce2c329a3bb66f622719a8b3ac88afec5a3ea3a44b005c5cc3a191321803d06d976",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 24863,
+      "zip_kb": 24.3,
+      "zip_name": "api-god-nuclide.zip"
+    },
+    "AvailGate": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1GJ3k88a6HUz04vbG3JZihXaYM2Z0w_8V",
+      "drive_id": "1GJ3k88a6HUz04vbG3JZihXaYM2Z0w_8V",
+      "drive_view_url": "https://drive.google.com/file/d/1GJ3k88a6HUz04vbG3JZihXaYM2Z0w_8V/view",
+      "files_count": 30,
+      "name": "AvailGate",
+      "readme_excerpt": "AvailGate is a standalone research CLI for coding agents. Ask Codex or Claude Code to use it; the agent searches, reads selected pages, and returns useful sources. Research sessions preserve source captures, notes, and o",
+      "sample_files": [
+        ".gitignore",
+        "AGENTS.md",
+        "MANIFEST.in",
+        "README.md",
+        "SAFE-CODE-AUDIT.md",
+        "forge-findings.json"
+      ],
+      "sha384": "ba1d84c0b397cf9f91678943c0e0ab4d14dc71c66c8dd2fe417e14338fc9b46f64019cf9e47831c822aba9cee952e572",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 82023,
+      "zip_kb": 80.1,
+      "zip_name": "availgate-nuclide.zip"
+    },
+    "AXIS": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1Hla-zEaRnniSXSvjMvwHUqOu0puswXUu",
+      "drive_id": "1Hla-zEaRnniSXSvjMvwHUqOu0puswXUu",
+      "drive_view_url": "https://drive.google.com/file/d/1Hla-zEaRnniSXSvjMvwHUqOu0puswXUu/view",
+      "files_count": 29,
+      "name": "AXIS",
+      "readme_excerpt": "",
+      "sample_files": [
+        "AXIS_1201.mib",
+        "AXIS_1205v0108A.mib",
+        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (1).eap",
+        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (10).eap",
+        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (11).eap",
+        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (2).eap",
+        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (3).eap",
+        "AXIS_Client_for_Unified_Communication_Systems_1_0_2 (4).eap"
+      ],
+      "sha384": "c0bd14956278e024289aabe90f54d6603eccdaa4a89aad0080987c1f8e7ab05d4f8807a12a2c6dc03fb2c8da0bd80b68",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 3841730,
+      "zip_kb": 3751.7,
+      "zip_name": "axis-nuclide.zip"
+    },
+    "BARE": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1UpbRbY_TkMBDNmvh_4iRZ05KedDl2AyX",
+      "drive_id": "1UpbRbY_TkMBDNmvh_4iRZ05KedDl2AyX",
+      "drive_view_url": "https://drive.google.com/file/d/1UpbRbY_TkMBDNmvh_4iRZ05KedDl2AyX/view",
+      "files_count": 40,
+      "name": "BARE",
+      "readme_excerpt": "BARE maps scanner findings to Metasploit modules with semantic search. It is a single 101 MB binary. The BERT encoder, the tokenizer, and 3,905 pre-encoded module descriptions are compiled in, so it runs with no network, no Python, and no model download.",
+      "sample_files": [
+        ".gitignore",
+        ".release-gate-allow",
+        "CLAUDE.md",
+        "CONTRIBUTING.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "FORMAT.md",
+        "INPUT_FORMAT.md"
+      ],
+      "sha384": "09653bb9db054063d48ce90b68f3550b994b7a2a1c626a67f91a531d48917f189e46e5701a07bdc1733edd20742cba3c",
+      "skipped_sensitive": 1,
+      "source_kind": "local_audited",
+      "zip_bytes": 81541,
+      "zip_kb": 79.6,
+      "zip_name": "bare-nuclide.zip"
+    },
+    "bio-bert": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1z7LbykVrCWq078xXmpv50_0sXl4Y2zoa",
+      "drive_id": "1z7LbykVrCWq078xXmpv50_0sXl4Y2zoa",
+      "drive_view_url": "https://drive.google.com/file/d/1z7LbykVrCWq078xXmpv50_0sXl4Y2zoa/view",
+      "files_count": 12,
+      "name": "bio-bert",
+      "readme_excerpt": "Find sequence homologs using k-gram structure and language model semantics.** Designed for cross-species work in non-model organisms where BLAST databases are shallow and annotation is sparse. Works on protein sequences,",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "pyproject.toml"
+      ],
+      "sha384": "91a8780395aa1aece637be7782b84b98ff1c88e4a4b642000240c9135a42e6ad5b4c9f1031fce41bd83d4f3e16676fad",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 19380,
+      "zip_kb": 18.9,
+      "zip_name": "bio-bert-nuclide.zip"
     },
     "bonzi-claude": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1TWzUyv8-cgyBv8BwvECtVrFISKFbNpz-",
@@ -802,6 +516,27 @@
       "zip_bytes": 20290,
       "zip_kb": 19.8,
       "zip_name": "bonzi-claude-nuclide.zip"
+    },
+    "capo": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1nb5wq4UHRJtydwT1ZqzxVrcj2XF_MZnl",
+      "drive_id": "1nb5wq4UHRJtydwT1ZqzxVrcj2XF_MZnl",
+      "drive_view_url": "https://drive.google.com/file/d/1nb5wq4UHRJtydwT1ZqzxVrcj2XF_MZnl/view",
+      "files_count": 5,
+      "name": "capo",
+      "readme_excerpt": "capo  -  CApability POlicy linter for LLM / agent stacks Config-time, zero-touch security linter for AI/agent tool wiring. It reads a",
+      "sample_files": [
+        "README.md",
+        "capo.py",
+        "example-fixed.json",
+        "example-policy.json",
+        "gamut.py"
+      ],
+      "sha384": "09840475734d078a90d5451f184a3939d0ccc3883591ea57501ead6765d0c83753e74d2572bae58de4916f20cbbaa9f4",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 13992,
+      "zip_kb": 13.7,
+      "zip_name": "capo-nuclide.zip"
     },
     "cascade": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1A0yT4QQr1jC1PG8lMaTeaaIzVCDE1w0t",
@@ -851,6 +586,25 @@
       "zip_kb": 9296.7,
       "zip_name": "cerotto-nuclide.zip"
     },
+    "Chalkboard": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1eKF_tA_NX5nT5lpFkpMZlpQhkM4XeB7q",
+      "drive_id": "1eKF_tA_NX5nT5lpFkpMZlpQhkM4XeB7q",
+      "drive_view_url": "https://drive.google.com/file/d/1eKF_tA_NX5nT5lpFkpMZlpQhkM4XeB7q/view",
+      "files_count": 3,
+      "name": "Chalkboard",
+      "readme_excerpt": "Chalkboard is a collection of ideas, templates, and prompts. It is a scratchpad repository, not a product: reusable material that other projects and people can copy, adapt, and keep. Everything here is free for anyone to take and use themselves. No attribution required.",
+      "sample_files": [
+        "README.md",
+        "prompts/software-capabilities-audit.md",
+        "templates/README.template.md"
+      ],
+      "sha384": "10d1f3967c53ee341de69048276305aee884b248bf1b0dbdcf7380a7bc287fc53e873c2ff3e7f4a6f7b04f279ce9b22d",
+      "skipped_sensitive": 0,
+      "source_kind": "local_audited",
+      "zip_bytes": 9530,
+      "zip_kb": 9.3,
+      "zip_name": "chalkboard-nuclide.zip"
+    },
     "chromascan": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1uRM6oITKG70L86gQFGtQYd-MUWqCfwy4",
       "drive_id": "1uRM6oITKG70L86gQFGtQYd-MUWqCfwy4",
@@ -892,6 +646,28 @@
       "zip_kb": 1.6,
       "zip_name": "cisco-asa-firmware-nuclide.zip"
     },
+    "Claude-Code-GHDB": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1lxwPU9LWUlcKRYNzc_VaBsxtt5Vbc4Yj",
+      "drive_id": "1lxwPU9LWUlcKRYNzc_VaBsxtt5Vbc4Yj",
+      "drive_view_url": "https://drive.google.com/file/d/1lxwPU9LWUlcKRYNzc_VaBsxtt5Vbc4Yj/view",
+      "files_count": 9,
+      "name": "Claude-Code-GHDB",
+      "readme_excerpt": "The complete Google Hacking Database, parsed and ready to use. All 7,944 dorks. Every category. Structured JSON, flat CSV, and a query-per-line txt.",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "custom_queries.json",
+        "ghdb_index_of_dorks.json",
+        "ghdb_index_of_dorks.txt",
+        "ghdb_query.py"
+      ],
+      "sha384": "308f6c303138b06148f87e41fc283f1c3636dd8e4ebaa2be56a4c04ee7ab439b2916075cacdfce470e51d5be91179fef",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 107136,
+      "zip_kb": 104.6,
+      "zip_name": "claude-code-ghdb-nuclide.zip"
+    },
     "colophon": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1xEnRcMX7mdkSjLxc3RiRc8RvOomrl3AW",
       "drive_id": "1xEnRcMX7mdkSjLxc3RiRc8RvOomrl3AW",
@@ -915,6 +691,24 @@
       "zip_bytes": 22097,
       "zip_kb": 21.6,
       "zip_name": "colophon-nuclide.zip"
+    },
+    "CoolClaude": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=15yk4BRoDmRFDefrW-wY_VNm8ONdBfnKn",
+      "drive_id": "15yk4BRoDmRFDefrW-wY_VNm8ONdBfnKn",
+      "drive_view_url": "https://drive.google.com/file/d/15yk4BRoDmRFDefrW-wY_VNm8ONdBfnKn/view",
+      "files_count": 2,
+      "name": "CoolClaude",
+      "readme_excerpt": "",
+      "sample_files": [
+        "data-2026-03-26-05-35-00-batch-0000/memories.json",
+        "data-2026-03-26-05-35-00-batch-0000/users.json"
+      ],
+      "sha384": "b220080997ee62aa6a8ef37083b8585a20cd77f4d83831d3e3703b43e9a7626b37304f94c9dc4e4186ed0910450851ec",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 17628,
+      "zip_kb": 17.2,
+      "zip_name": "coolclaude-nuclide.zip"
     },
     "cortex-framework": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1CowtylXHkMlT0l91Yvzpa5zL3mjZWdUI",
@@ -1008,6 +802,30 @@
       "zip_kb": 4.3,
       "zip_name": "det-nuclide.zip"
     },
+    "Dorothy Brain Observatory": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1_-U1EgTlEVzV67DGUhAwRShLvDHqGIOU",
+      "drive_id": "1_-U1EgTlEVzV67DGUhAwRShLvDHqGIOU",
+      "drive_view_url": "https://drive.google.com/file/d/1_-U1EgTlEVzV67DGUhAwRShLvDHqGIOU/view",
+      "files_count": 103,
+      "name": "Dorothy Brain Observatory",
+      "readme_excerpt": "Dorothy Brain Observatory An offline-first, interactive WebGL2 **3D Navigable Human Brain Observatory** uniting real stereotaxic **MNI152 / ICBM152 / AAL-116 / CIT168** human neuroimaging meshes (`240,376` real anatomical triangles), a **custom GLSL Fresnel Rim Glass Shader**, **",
+      "sample_files": [
+        "README.md",
+        "index.html",
+        "launch.sh",
+        "sw.js",
+        "3d_models/AAL_Cerebellum.ply",
+        "3d_models/AAL_Cerebellum.stl",
+        "3d_models/AAL_Thalamus_Hippocampus_Amygdala.ply",
+        "3d_models/AAL_Thalamus_Hippocampus_Amygdala.stl"
+      ],
+      "sha384": "9caa49e1d9c694ba9a90501170dfc47f80ae8923c64f83c7e0f1bf389d09dba0753ee7b781d73dbd74d92fac5b992728",
+      "skipped_sensitive": 1,
+      "source_kind": "local_audited",
+      "zip_bytes": 16108756,
+      "zip_kb": 15731.2,
+      "zip_name": "dorothy-brain-observatory-nuclide.zip"
+    },
     "epistasis": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1oYjL5IcALKThwFihZA_2_Oaz5O9Wc0KA",
       "drive_id": "1oYjL5IcALKThwFihZA_2_Oaz5O9Wc0KA",
@@ -1072,6 +890,65 @@
       "zip_bytes": 12761,
       "zip_kb": 12.5,
       "zip_name": "fieldwork-nuclide.zip"
+    },
+    "FlatLine": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1nkEf_bD2ePn2w_2MfzjBlsWjLdnigXs5",
+      "drive_id": "1nkEf_bD2ePn2w_2MfzjBlsWjLdnigXs5",
+      "drive_view_url": "https://drive.google.com/file/d/1nkEf_bD2ePn2w_2MfzjBlsWjLdnigXs5/view",
+      "files_count": 3,
+      "name": "FlatLine",
+      "readme_excerpt": "",
+      "sample_files": [
+        "01.png",
+        "02.png",
+        "HACKER-AI.png"
+      ],
+      "sha384": "a791ac71914b6b96820e52860499252936ea0ab6a1895e0e7888d7b48631990b39fa71ddacf934ef91a800484c75a45b",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 738074,
+      "zip_kb": 720.8,
+      "zip_name": "flatline-nuclide.zip"
+    },
+    "french-witchcraft": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1fOmnkB30i7OXV3naCF1MXZ1gdoc0UOej",
+      "drive_id": "1fOmnkB30i7OXV3naCF1MXZ1gdoc0UOej",
+      "drive_view_url": "https://drive.google.com/file/d/1fOmnkB30i7OXV3naCF1MXZ1gdoc0UOej/view",
+      "files_count": 5,
+      "name": "french-witchcraft",
+      "readme_excerpt": "30-phase autonomous API reverse engineering tool. Point it at any HTTP API. It maps the surface, extracts schema, and probes for vulnerabilities  -  no prior knowledge required.",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "pyproject.toml"
+      ],
+      "sha384": "0a37feaaa1fdf0468e8df08731bb15daa6098b9c1757e16c007bf6c8e011250532b8b4cf54f629533e40fd3e5c415492",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 34852,
+      "zip_kb": 34.0,
+      "zip_name": "french-witchcraft-nuclide.zip"
+    },
+    "galleria": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1h3HxoAkyjYlFddA6wXYAKOadijs8JLd9",
+      "drive_id": "1h3HxoAkyjYlFddA6wXYAKOadijs8JLd9",
+      "drive_view_url": "https://drive.google.com/file/d/1h3HxoAkyjYlFddA6wXYAKOadijs8JLd9/view",
+      "files_count": 16,
+      "name": "galleria",
+      "readme_excerpt": "Port Verification Blue Team Asset Also identifies 339 AI/ML platforms including:",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "go.mod",
+        "go.sum",
+        "main.go"
+      ],
+      "sha384": "6b4048b9453ac8fe4221d0daa5a353aec1d9720e75eb08af9bed53185dca3096f1317a172380dcfc589bdf2ba1328a90",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 57876,
+      "zip_kb": 56.5,
+      "zip_name": "galleria-nuclide.zip"
     },
     "garlic": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1FQ5jbMjh2DhJc_7g1ZVaCcaPHv9mQx8y",
@@ -1209,6 +1086,26 @@
       "zip_kb": 51.1,
       "zip_name": "hai-nuclide.zip"
     },
+    "herald": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1kKQtD3inyK1wad1r1S7gNRf8mqHgRtWf",
+      "drive_id": "1kKQtD3inyK1wad1r1S7gNRf8mqHgRtWf",
+      "drive_view_url": "https://drive.google.com/file/d/1kKQtD3inyK1wad1r1S7gNRf8mqHgRtWf/view",
+      "files_count": 4,
+      "name": "herald",
+      "readme_excerpt": "Declarative HTTP auth-probe tool for AI/LLM infrastructure. herald reads platform YAML configs, sweeps a list of IPs, and outputs NDJSON findings. It is the HTTP application-layer auth probe in the Nuclide chain: after a",
+      "sample_files": [
+        "README.md",
+        "go.mod",
+        "go.sum",
+        "main.go"
+      ],
+      "sha384": "43a321ee712d189ec9b6e0b96bb35fd83e9c13ca1e3b14183ec7c1af71046beb64a7ea442a67c39b8dd2f03d529082ae",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 7612,
+      "zip_kb": 7.4,
+      "zip_name": "herald-nuclide.zip"
+    },
     "hijoy-trace": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1ckGclYPOCgGx-BCJSkVnMH1-Ft_caMIl",
       "drive_id": "1ckGclYPOCgGx-BCJSkVnMH1-Ft_caMIl",
@@ -1230,6 +1127,49 @@
       "zip_kb": 300.4,
       "zip_name": "hijoy-trace-nuclide.zip"
     },
+    "Honeycomb Rooms & Rose-Petal Manager": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1KUPmQuxBZOkUF8xSekAE51OUUQez5sKz",
+      "drive_id": "1KUPmQuxBZOkUF8xSekAE51OUUQez5sKz",
+      "drive_view_url": "https://drive.google.com/file/d/1KUPmQuxBZOkUF8xSekAE51OUUQez5sKz/view",
+      "files_count": 7,
+      "name": "Honeycomb Rooms & Rose-Petal Manager",
+      "readme_excerpt": "`honeycomb-rooms` Plugin Manages color-coded Antigravity terminal rooms as isolated **Honeycomb Cells / Rose Petals** mapped onto the flat-topped 9-Sister hexagonal grid, synchronizes live terminal title bars and Ptyxis palettes, captures tamper-evident Petal Capsules, and merges",
+      "sample_files": [
+        "README.md",
+        "honeycomb.json",
+        "plugin.json",
+        "rules/AGENTS.md",
+        "scripts/honeycomb.py",
+        "skills/honeycomb-rooms/SKILL.md",
+        "tests/test_honeycomb.py"
+      ],
+      "sha384": "4a011563bccd8325ca72df849697c5f8c82b2ff642d2542acb3dea584ce4f1ceb54f7fe8cba5e4c1bfeeac04dbb74d19",
+      "skipped_sensitive": 0,
+      "source_kind": "local_audited",
+      "zip_bytes": 47131,
+      "zip_kb": 46.0,
+      "zip_name": "honeycomb-rooms-rose-petal-manager-nuclide.zip"
+    },
+    "injection-gate": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=197MFOeMNl1QUJjL7fTdFJkyNO0t4ReZL",
+      "drive_id": "197MFOeMNl1QUJjL7fTdFJkyNO0t4ReZL",
+      "drive_view_url": "https://drive.google.com/file/d/197MFOeMNl1QUJjL7fTdFJkyNO0t4ReZL/view",
+      "files_count": 19,
+      "name": "injection-gate",
+      "readme_excerpt": "A deterministic **proposal -> gate -> execute** enforcement layer that bounds the blast radius of (indirect) prompt injection in tool-using agents.",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "pyproject.toml"
+      ],
+      "sha384": "34868d3eb4f6546cad02265e7f28139877821924f72c697348445c44c77deb13d7a37c7a0ae2ee192c1db5ada2e87ca1",
+      "skipped_sensitive": 2,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 62122,
+      "zip_kb": 60.7,
+      "zip_name": "injection-gate-nuclide.zip"
+    },
     "jadepuffer": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1FViIyVuS_QFzNUZ-jktkYk9o6bF92BTu",
       "drive_id": "1FViIyVuS_QFzNUZ-jktkYk9o6bF92BTu",
@@ -1247,6 +1187,49 @@
       "zip_bytes": 6072,
       "zip_kb": 5.9,
       "zip_name": "jadepuffer-nuclide.zip"
+    },
+    "JAXEN": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1Uqyu4IqFnLw4de3W_KCKtiVKpLRPmlRZ",
+      "drive_id": "1Uqyu4IqFnLw4de3W_KCKtiVKpLRPmlRZ",
+      "drive_view_url": "https://drive.google.com/file/d/1Uqyu4IqFnLw4de3W_KCKtiVKpLRPmlRZ/view",
+      "files_count": 30,
+      "name": "JAXEN",
+      "readme_excerpt": "Stateful Shodan harvest platform for AI/ML infrastructure discovery. JAXEN is a single Go binary that harvests Shodan queries into a stateful SQLite asset database and drives AI/ML infrastructure discovery at scale. It i",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "banner.py",
+        "cmd_ai_hunt.go",
+        "cmd_aimap.go"
+      ],
+      "sha384": "2fb45db27332ecbca1f8e8df0c030a48b0f1f7f007dc2821e9e2074060d147ac189a64fbc8534ebfc24b1c6cd75804aa",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 62162,
+      "zip_kb": 60.7,
+      "zip_name": "jaxen-nuclide.zip"
+    },
+    "js-extractor": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=15-SMxSywm2yb5vWZPJLegFDNU1zcRIdc",
+      "drive_id": "15-SMxSywm2yb5vWZPJLegFDNU1zcRIdc",
+      "drive_view_url": "https://drive.google.com/file/d/15-SMxSywm2yb5vWZPJLegFDNU1zcRIdc/view",
+      "files_count": 5,
+      "name": "js-extractor",
+      "readme_excerpt": "SPA bundle harvester for population-scale OSINT. Hash-dedup, 26-rule secret catalog, NDJSON for the ledger. js-extractor harvests SPA bundles from a host list, deduplicates by SHA-256, and scans for baked secrets and har",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "js_extractor.py",
+        "requirements.txt"
+      ],
+      "sha384": "24fbee164b99020811ccdf985406cd76bd8bf88ed04c9cdaf1d3bca347888dc3ac5f3083928ee809ab1fdf881f38c4d1",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 9147,
+      "zip_kb": 8.9,
+      "zip_name": "js-extractor-nuclide.zip"
     },
     "kevlar": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1wd53QtXlcpm5It_MqMTqrW-SCavhtRUZ",
@@ -1296,6 +1279,30 @@
       "zip_kb": 1215.5,
       "zip_name": "llama-cpp-frontier-nuclide.zip"
     },
+    "Luminor": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1SDPkiR9Gd1HBkjhq12F-0gYBIL8FswTA",
+      "drive_id": "1SDPkiR9Gd1HBkjhq12F-0gYBIL8FswTA",
+      "drive_view_url": "https://drive.google.com/file/d/1SDPkiR9Gd1HBkjhq12F-0gYBIL8FswTA/view",
+      "files_count": 18,
+      "name": "Luminor",
+      "readme_excerpt": "",
+      "sample_files": [
+        "Azure AD .txt",
+        "Luminor _ Report Submission _ HackerOne.html",
+        "azure_ad_enum.sh",
+        "cat.txt",
+        "dig.txt",
+        "dnsenum.txt",
+        "dnsrecon .txt",
+        "doLogoff.do"
+      ],
+      "sha384": "702314379cf4dd4f9588fa38fac2f223b79646664c03dd8cd66afddb31b84569d2262d094a4742f283b497a1181cbeb3",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 24208,
+      "zip_kb": 23.6,
+      "zip_name": "luminor-nuclide.zip"
+    },
     "maison-zoe-hardware": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1Ubrx5oVVp70KTSfLmkhnTsWh3NZfo5VY",
       "drive_id": "1Ubrx5oVVp70KTSfLmkhnTsWh3NZfo5VY",
@@ -1343,6 +1350,28 @@
       "zip_bytes": 1775460,
       "zip_kb": 1733.8,
       "zip_name": "mcp-supply-chain-research-nuclide.zip"
+    },
+    "menlohunt": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1sPCDgQYGLco9LwmSX4Vya2nss6j3APHN",
+      "drive_id": "1sPCDgQYGLco9LwmSX4Vya2nss6j3APHN",
+      "drive_view_url": "https://drive.google.com/file/d/1sPCDgQYGLco9LwmSX4Vya2nss6j3APHN/view",
+      "files_count": 20,
+      "name": "menlohunt",
+      "readme_excerpt": "Zero-knowledge external attack surface scanner for Google Cloud Platform. menlohunt is a single Go binary that maps a GCP IP from the outside in. No IAM, no service account, no agent, no cloud console. One IP and fifteen",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "dashboard.go",
+        "gcp.go",
+        "go.mod"
+      ],
+      "sha384": "493f3f324fc2749e37bbfd9b85923fb52e6361d9ba8bbb714c5ebc1c1427ceb9a74141e5fb6f35540d83f1b9d4f559d3",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 32194,
+      "zip_kb": 31.4,
+      "zip_name": "menlohunt-nuclide.zip"
     },
     "metrix": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=19bAYOfW0h0rYL267FYtoRSICW2DCmF2Z",
@@ -1412,6 +1441,25 @@
       "zip_kb": 6.2,
       "zip_name": "mmtls-lab-nuclide.zip"
     },
+    "nash-recon": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1qExTqHCb9klHsFh2pEy5LkZra7nlRNZ_",
+      "drive_id": "1qExTqHCb9klHsFh2pEy5LkZra7nlRNZ_",
+      "drive_view_url": "https://drive.google.com/file/d/1qExTqHCb9klHsFh2pEy5LkZra7nlRNZ_/view",
+      "files_count": 8,
+      "name": "nash-recon",
+      "readme_excerpt": "Rank AI-infra hosts by deviation from the empirical population equilibrium of their platform's auth posture. Built on Nash's mass-action interpretation of equilibrium (Non-Cooperative Games, 1950, \u00a79). Read a CSV of `(ip",
+      "sample_files": [
+        "README.md",
+        "go.mod",
+        "main.go"
+      ],
+      "sha384": "9386840c395993ae927d42f60c8b3dbc3d95cf6e9ca7c0e0f405c7dadd6a842608a22f33ec1759c6ac1fd29407308ff1",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 8708,
+      "zip_kb": 8.5,
+      "zip_name": "nash-recon-nuclide.zip"
+    },
     "next-token-predictability": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1C1P0fqrGg7Uh7zd9j5h4BIOTAiYpTZpI",
       "drive_id": "1C1P0fqrGg7Uh7zd9j5h4BIOTAiYpTZpI",
@@ -1435,6 +1483,95 @@
       "zip_bytes": 15743957,
       "zip_kb": 15375.0,
       "zip_name": "next-token-predictability-nuclide.zip"
+    },
+    "Nicholas-Michael-Kloster": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1BXYjtzGUqd-Z3EJak5lQmJB1NfV4U7Ld",
+      "drive_id": "1BXYjtzGUqd-Z3EJak5lQmJB1NfV4U7Ld",
+      "drive_view_url": "https://drive.google.com/file/d/1BXYjtzGUqd-Z3EJak5lQmJB1NfV4U7Ld/view",
+      "files_count": 9,
+      "name": "Nicholas-Michael-Kloster",
+      "readme_excerpt": "EXECUTIVE PROOF DECKS (PPTX): Session 105 6-Format RE (10 Slides) \u00b7",
+      "sample_files": [
+        "README.md",
+        "assets/disclosures-card.svg",
+        "assets/hero-card.svg",
+        "assets/inverse-spine-card.svg",
+        "assets/metacog-card.svg",
+        "assets/nuclide-mark-16curve-caustic.svg",
+        "assets/open-research-hardware-card.svg",
+        "assets/zoe-ablation-card.svg"
+      ],
+      "sha384": "24bc3a8767c64e6338abe6ac44bdb5a7febc68a03bfd0e3435d6ef15336e45e6ba2a246b70cde66d3769f92a798e1ca5",
+      "skipped_sensitive": 0,
+      "source_kind": "local_audited",
+      "zip_bytes": 39678,
+      "zip_kb": 38.7,
+      "zip_name": "nicholas-michael-kloster-nuclide.zip"
+    },
+    "nu-recon": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1frIxm_2SkGlQhpmeoFyZKj8ZctUSufaX",
+      "drive_id": "1frIxm_2SkGlQhpmeoFyZKj8ZctUSufaX",
+      "drive_view_url": "https://drive.google.com/file/d/1frIxm_2SkGlQhpmeoFyZKj8ZctUSufaX/view",
+      "files_count": 10,
+      "name": "nu-recon",
+      "readme_excerpt": "Single-host passive reconnaissance: one IPv4 in, one JSON report out. nu-recon takes one IPv4 address and writes a JSON report. It queries four sources without sending an active scan: reverse DNS via `gethostbyaddr`, the",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "pyproject.toml",
+        "requirements-dev.txt",
+        "requirements.txt"
+      ],
+      "sha384": "1d883357e5b404ab66796e6ef1fd6c6e441cd3e63dee74c114a15591f0a0a196e718fc9e6bbfac44c3887b1bb49a383f",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 11039,
+      "zip_kb": 10.8,
+      "zip_name": "nu-recon-nuclide.zip"
+    },
+    "nuclide-asset-schema": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=17uQebcVt8grzXjZz241FdQTh9_S5HEqI",
+      "drive_id": "17uQebcVt8grzXjZz241FdQTh9_S5HEqI",
+      "drive_view_url": "https://drive.google.com/file/d/17uQebcVt8grzXjZz241FdQTh9_S5HEqI/view",
+      "files_count": 7,
+      "name": "nuclide-asset-schema",
+      "readme_excerpt": "nuclide-asset-schema JSON Schema interop contract for Nuclide Visor asset records.",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "test_schema.py",
+        "visor-asset.schema.json"
+      ],
+      "sha384": "cfa1eb9a4d0062e74efbd2404c909e22a9eeeb86b2aeb2d7ef820f5e7ba7b88b753abec18abbdd75879fac4b23a58635",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 9571,
+      "zip_kb": 9.3,
+      "zip_name": "nuclide-asset-schema-nuclide.zip"
+    },
+    "nuclide-atlas": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1hTqmUzZROFMZf1I5ZCfE1oLAWH0gD9Kq",
+      "drive_id": "1hTqmUzZROFMZf1I5ZCfE1oLAWH0gD9Kq",
+      "drive_view_url": "https://drive.google.com/file/d/1hTqmUzZROFMZf1I5ZCfE1oLAWH0gD9Kq/view",
+      "files_count": 58,
+      "name": "nuclide-atlas",
+      "readme_excerpt": "See any LLM stack as a graph. Discover, render, score risk, probe live. nuclide-atlas maps a running LLM stack as a typed graph. Models, deployments, endpoints, RAG pipelines, vector indexes, tools, agents, and safety po",
+      "sample_files": [
+        ".gitignore",
+        "CHANGELOG.md",
+        "LICENSE",
+        "Makefile",
+        "README.md",
+        "docker-compose.yml"
+      ],
+      "sha384": "75f2a96fa681c61288f135f7b1a674bc63ecc24fc39f9e66e371399b8ee6586463d33d484c8bea6475eea9e34625018d",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 862609,
+      "zip_kb": 842.4,
+      "zip_name": "nuclide-atlas-nuclide.zip"
     },
     "nuclide-brand-kit": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1ZdbUz5XzlqyCO8hjHLl-CgWLx00tRTS9",
@@ -1553,6 +1690,28 @@
       "zip_bytes": 16857,
       "zip_kb": 16.5,
       "zip_name": "nuclide-labs-nuclide.zip"
+    },
+    "nuclide-method": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1ixlgq2vqaXjFZGfeG4VRgK9z-Ipbm1_V",
+      "drive_id": "1ixlgq2vqaXjFZGfeG4VRgK9z-Ipbm1_V",
+      "drive_view_url": "https://drive.google.com/file/d/1ixlgq2vqaXjFZGfeG4VRgK9z-Ipbm1_V/view",
+      "files_count": 48,
+      "name": "nuclide-method",
+      "readme_excerpt": "\"A scanner produces candidates. Verification produces findings.\"* A reproducible, verification-first methodology for assessing exposed AI and ML infrastructure.",
+      "sample_files": [
+        ".gitignore",
+        "CHANGELOG.md",
+        "CITATION.cff",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "DISCLAIMER.md"
+      ],
+      "sha384": "fec618a118392f483876c06ed987097903c2929ec35a5a2b0bd9be4598766624046b968bc8a7abae82f04223d4c44acc",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 141414,
+      "zip_kb": 138.1,
+      "zip_name": "nuclide-method-nuclide.zip"
     },
     "nuclide-research.com": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=18XqH2TxPOZrq85Eb_A79C12X_mHD-rBd",
@@ -1674,6 +1833,71 @@
       "zip_kb": 529.3,
       "zip_name": "opus-nuclide.zip"
     },
+    "osint-platoon": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1pvcS8vxOebJ49MMUmBpZ-ksq0Qfyrgux",
+      "drive_id": "1pvcS8vxOebJ49MMUmBpZ-ksq0Qfyrgux",
+      "drive_view_url": "https://drive.google.com/file/d/1pvcS8vxOebJ49MMUmBpZ-ksq0Qfyrgux/view",
+      "files_count": 19,
+      "name": "osint-platoon",
+      "readme_excerpt": "Multi-agent OSINT framework on US Army ATP 3-21.8 reconnaissance doctrine. osint-platoon dispatches four squads (Alpha, Bravo, Charlie, Weapons) as parallel async agents. Each squad returns a SPOT report (Size, Activity,",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "cli.py",
+        "host-report.json",
+        "requirements.txt"
+      ],
+      "sha384": "da079d63f0c165c62dda3ace7000aba022e4c94d8e0c90c86bb10986e5a841c25403b237e773fa17b82bfd3e29eae9a2",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 30913,
+      "zip_kb": 30.2,
+      "zip_name": "osint-platoon-nuclide.zip"
+    },
+    "PALA": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1boC6sxHJ6NeH3jvSB-KsGt0QkWMBM12R",
+      "drive_id": "1boC6sxHJ6NeH3jvSB-KsGt0QkWMBM12R",
+      "drive_view_url": "https://drive.google.com/file/d/1boC6sxHJ6NeH3jvSB-KsGt0QkWMBM12R/view",
+      "files_count": 15,
+      "name": "PALA",
+      "readme_excerpt": "Automation & Operations List supported types",
+      "sample_files": [
+        ".gitignore",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "CONTRIBUTORS.md",
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
+      "sha384": "5df4b1e8b32aae0f7e991f6ac2a6efe50cb57ffc3575a897c11afe59f4d7014cd86721b35bdd67090fd39b2bc3dc2543",
+      "skipped_sensitive": 2,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 29907,
+      "zip_kb": 29.2,
+      "zip_name": "pala-nuclide.zip"
+    },
+    "pharos": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1Wy5JrhNVtF-PbJaNWJZUoNtTUJ_GjBlh",
+      "drive_id": "1Wy5JrhNVtF-PbJaNWJZUoNtTUJ_GjBlh",
+      "drive_view_url": "https://drive.google.com/file/d/1Wy5JrhNVtF-PbJaNWJZUoNtTUJ_GjBlh/view",
+      "files_count": 19,
+      "name": "pharos",
+      "readme_excerpt": "Autonomous two-layer offensive research agent for AI and ML infrastructure. pharos attacks the server and the AI system running on it, in one chained pass. Most recon stops at the service: fingerprint the port, confirm t",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "case_study.py",
+        "pharos.py",
+        "state.py",
+        "target_queue.py"
+      ],
+      "sha384": "07e2d3e02690ecff2d4ee049b662ab12cb820df446ddc2a1c74593a455ad13aeab84842bd8db3b5c534906b0dce2ea11",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 27578,
+      "zip_kb": 26.9,
+      "zip_name": "pharos-nuclide.zip"
+    },
     "productivity-suite-mcp": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1TFu3bmK-RSkS0MROQZYWP73Y18dhpt-K",
       "drive_id": "1TFu3bmK-RSkS0MROQZYWP73Y18dhpt-K",
@@ -1743,6 +1967,94 @@
       "zip_kb": 303.4,
       "zip_name": "prompt_architect-nuclide.zip"
     },
+    "qdrantscan": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1XCv-uxf0LKiUEu9pO7RyMEmLt-YjJBYI",
+      "drive_id": "1XCv-uxf0LKiUEu9pO7RyMEmLt-YjJBYI",
+      "drive_view_url": "https://drive.google.com/file/d/1XCv-uxf0LKiUEu9pO7RyMEmLt-YjJBYI/view",
+      "files_count": 16,
+      "name": "qdrantscan",
+      "readme_excerpt": "Qdrant unauth enumeration tool. Fingerprints, enumerates, and PII-scans exposed Qdrant vector-database instances with no credentials. Completes the Class-A vector-DB trio alongside chromascan and weavscan. nuclide-resear",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "go.mod",
+        "main.go"
+      ],
+      "sha384": "4a5f6ee840ddba4deba4ada6fb6730dd99914833409cd3b425fb9576f986aa7c0a5322e5133282f8dafc49481b2f7aff",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 19395,
+      "zip_kb": 18.9,
+      "zip_name": "qdrantscan-nuclide.zip"
+    },
+    "QuestDB-Information-VDT": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1jmkyYxAdBLLsjSG3_vKWpG9AAk2ExPug",
+      "drive_id": "1jmkyYxAdBLLsjSG3_vKWpG9AAk2ExPug",
+      "drive_view_url": "https://drive.google.com/file/d/1jmkyYxAdBLLsjSG3_vKWpG9AAk2ExPug/view",
+      "files_count": 6,
+      "name": "QuestDB-Information-VDT",
+      "readme_excerpt": "Reference notes on QuestDB - a time-series database (TSDB). Compiled for VDT knowledge base use. architecture.md - storage engine internals, wire protocols, query execution, config, deployment",
+      "sample_files": [
+        "README.md",
+        "architecture.md",
+        "cli-access.md",
+        "developer-issues.md",
+        "misconfigurations.md",
+        "ports.md"
+      ],
+      "sha384": "a5465ff9a96aeda2835f1ae67ded4c87dd43abe7f32802d425bce82198d3a862b199d871b1b9d02315e3ac21631a2d24",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 13027,
+      "zip_kb": 12.7,
+      "zip_name": "questdb-information-vdt-nuclide.zip"
+    },
+    "RE-BOOK": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1vDIxgoKmIy8QpZWHfD4zc95ML85S_fBy",
+      "drive_id": "1vDIxgoKmIy8QpZWHfD4zc95ML85S_fBy",
+      "drive_view_url": "https://drive.google.com/file/d/1vDIxgoKmIy8QpZWHfD4zc95ML85S_fBy/view",
+      "files_count": 18,
+      "name": "RE-BOOK",
+      "readme_excerpt": "",
+      "sample_files": [
+        "OUTLINE.md",
+        "glossary.md",
+        "notes/SESSION-TEMPLATE.md",
+        "notes/ablation-pipeline-chapter.md",
+        "notes/bert-compiler-hybrid.md",
+        "notes/binary-sections-carving-metaphor.md",
+        "notes/command-validator-vfork-wrapper.md",
+        "notes/compilation-pipeline.md"
+      ],
+      "sha384": "de2d5a9214ccedf795ea9c768e9cfc9d64567ac9f20453fed5bb9b535d52cd19e8365c43bd323380d97880fd451f020f",
+      "skipped_sensitive": 0,
+      "source_kind": "local_audited",
+      "zip_bytes": 60558,
+      "zip_kb": 59.1,
+      "zip_name": "re-book-nuclide.zip"
+    },
+    "recongraph": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1X0MqnXS9Tby7dtRyvb1S5851Sg5dspuh",
+      "drive_id": "1X0MqnXS9Tby7dtRyvb1S5851Sg5dspuh",
+      "drive_view_url": "https://drive.google.com/file/d/1X0MqnXS9Tby7dtRyvb1S5851Sg5dspuh/view",
+      "files_count": 21,
+      "name": "recongraph",
+      "readme_excerpt": "Seed-polymorphic reconnaissance engine: any seed in, a typed provenance graph out. recongraph accepts six seed types (IP, CIDR, Domain, ASN, CertFP, BannerString) and runs a fixed-point iteration of probes against them. ",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "live_test.py",
+        "smoke_test.py",
+        "test_ct_probe.py"
+      ],
+      "sha384": "cf0e1fd169ede037e328cc4b50170281e5036df67875e3c4bf965558cb0dc98e7725fe7637a5404c2e1c762fe61fbc32",
+      "skipped_sensitive": 2,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 36929,
+      "zip_kb": 36.1,
+      "zip_name": "recongraph-nuclide.zip"
+    },
     "research-papers": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1YUTTBcosP2YW0ET5gImGafNfIjMm5hdX",
       "drive_id": "1YUTTBcosP2YW0ET5gImGafNfIjMm5hdX",
@@ -1767,6 +2079,138 @@
       "zip_kb": 17309.0,
       "zip_name": "research-papers-nuclide.zip"
     },
+    "SafeConvert": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1t_MJQhTwJZNJ1kT5aCMA_Q5h6Zy9yWBj",
+      "drive_id": "1t_MJQhTwJZNJ1kT5aCMA_Q5h6Zy9yWBj",
+      "drive_view_url": "https://drive.google.com/file/d/1t_MJQhTwJZNJ1kT5aCMA_Q5h6Zy9yWBj/view",
+      "files_count": 450,
+      "name": "SafeConvert",
+      "readme_excerpt": "A clean, zero-ad Unit Converter on the surface. A discreet personal safety companion, trauma-informed resource guide, SHA-256 proof vault, and Bluetooth LE Help Beacon underneath.** Standalone App for Android (Google Pixel & Fold) \u00b7 Apple (iPhone, Apple Fold & iPad) \u00b7 Web Browser",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "SAFECONVERT.md",
+        "android/build.gradle",
+        "android/gradle.properties",
+        "android/gradlew",
+        "android/gradlew.bat"
+      ],
+      "sha384": "0ee8a4cecce07ed82acc4632084804c62840fccf6455205833517285816e8ebf83dbf827f9c6f98b67d44eb40e80933b",
+      "skipped_sensitive": 0,
+      "source_kind": "local_audited",
+      "zip_bytes": 3220266,
+      "zip_kb": 3144.8,
+      "zip_name": "safeconvert-nuclide.zip"
+    },
+    "safety-stream": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1YcygbpS5zZfD6W7nt1XC4aPUZKP82rRz",
+      "drive_id": "1YcygbpS5zZfD6W7nt1XC4aPUZKP82rRz",
+      "drive_view_url": "https://drive.google.com/file/d/1YcygbpS5zZfD6W7nt1XC4aPUZKP82rRz/view",
+      "files_count": 31,
+      "name": "safety-stream",
+      "readme_excerpt": "Live SSE feed and terminal dashboard streaming a model's layered safety reasoning, turn by turn. safety-stream surfaces a model's safety reasoning as it happens. A model that only says yes or no is opaque: you cannot tel",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "emit.sh",
+        "go.mod"
+      ],
+      "sha384": "d919d1595750dbc74177d40b3594b251a3b9b80e00a16b3db34dab10c06b86938564cb0918d50955c4a1ae6172e4cb47",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 855216,
+      "zip_kb": 835.2,
+      "zip_name": "safety-stream-nuclide.zip"
+    },
+    "scanner": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1Ko_oYyLh74KO7-OBnwWEDTMz7rUqs-Mh",
+      "drive_id": "1Ko_oYyLh74KO7-OBnwWEDTMz7rUqs-Mh",
+      "drive_view_url": "https://drive.google.com/file/d/1Ko_oYyLh74KO7-OBnwWEDTMz7rUqs-Mh/view",
+      "files_count": 16,
+      "name": "scanner",
+      "readme_excerpt": "Fast active-banner stage between passive discovery and deep enumeration. scanner takes a list of IPs from a passive discovery engine (Shodan, Censys, FOFA) and does a full TCP plus TLS handshake on each one. It reads the",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "api_server.go",
+        "bloom.go",
+        "bloom_test.go",
+        "cas_dedup.go"
+      ],
+      "sha384": "92d5fda66711459617a174eae86ba47c72d78e65c6bcd304d8f0831c4cff265b7a94ad997a2c3af3b4a9ff8bab3c336e",
+      "skipped_sensitive": 6,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 22213,
+      "zip_kb": 21.7,
+      "zip_name": "scanner-nuclide.zip"
+    },
+    "sentinel": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1BNgbxXNAYmOkI5zDkV4POmlOOYNcvnGv",
+      "drive_id": "1BNgbxXNAYmOkI5zDkV4POmlOOYNcvnGv",
+      "drive_view_url": "https://drive.google.com/file/d/1BNgbxXNAYmOkI5zDkV4POmlOOYNcvnGv/view",
+      "files_count": 5,
+      "name": "sentinel",
+      "readme_excerpt": "CVE-reactive exposure pipeline for AI and ML infrastructure. sentinel polls the CISA KEV feed and answers one question per new CVE: do we already see it on the internet, and do we already see it in our own surveyed hosts",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "corpus_query.py",
+        "sentinel.py",
+        "shodan_playwright.py"
+      ],
+      "sha384": "e37eace954cc15e13c64bf84c87f8d48c9f9939964fccfcbcf2e22d34ad2c31464a17cfd1a457d92eaf98d3404a57430",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 24358,
+      "zip_kb": 23.8,
+      "zip_name": "sentinel-nuclide.zip"
+    },
+    "spectral": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1N3uWYyA1HoYBpFnox8ujGkBTJE8cGuYj",
+      "drive_id": "1N3uWYyA1HoYBpFnox8ujGkBTJE8cGuYj",
+      "drive_view_url": "https://drive.google.com/file/d/1N3uWYyA1HoYBpFnox8ujGkBTJE8cGuYj/view",
+      "files_count": 40,
+      "name": "spectral",
+      "readme_excerpt": "AI artifact scanner. Detects indicators of AI/LLM activity the same way threat intel detects malware. Text classifiers tell you \"probably AI.\" Spectral tells you which model, which framework, and what it left behind.",
+      "sample_files": [
+        ".gitignore",
+        "CONTRIBUTING.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "README.md"
+      ],
+      "sha384": "29abb26ba36016fa591eba9a463c8c8d3abbf8665a1a633d393f77aa0d7cce5d9c3354360ebede1104240018f0c6ac6f",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 62534,
+      "zip_kb": 61.1,
+      "zip_name": "spectral-nuclide.zip"
+    },
+    "surreal-sentinel": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1IHP8-E7xHSm3PIwxRY2dBoEmLAGFXeti",
+      "drive_id": "1IHP8-E7xHSm3PIwxRY2dBoEmLAGFXeti",
+      "drive_view_url": "https://drive.google.com/file/d/1IHP8-E7xHSm3PIwxRY2dBoEmLAGFXeti/view",
+      "files_count": 28,
+      "name": "surreal-sentinel",
+      "readme_excerpt": "The hardening auditor for SurrealDB.** Point it at a host. Get back a graded, prioritized fix list. It proves *that* a SurrealDB instance is exposed and *what* posture it runs, then stops. It never reads a stored record.",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "advisory-drift-body.md",
+        "pyproject.toml",
+        "requirements.txt"
+      ],
+      "sha384": "5b81746c88eb2d8c26f173598f7307d186644b4eedea068c361415a51b31303b4468dbc8389c0def76d4531f5f490136",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 106935,
+      "zip_kb": 104.4,
+      "zip_name": "surreal-sentinel-nuclide.zip"
+    },
     "surrealdb-research": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1gLBloy0Xrg4wEUDKDcHllm-6ZXf64DB7",
       "drive_id": "1gLBloy0Xrg4wEUDKDcHllm-6ZXf64DB7",
@@ -1790,6 +2234,92 @@
       "zip_bytes": 27733,
       "zip_kb": 27.1,
       "zip_name": "surrealdb-research-nuclide.zip"
+    },
+    "throttlecheck": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1_cQqXcxB4ILK5emUXGkKR0YNPCrmwz52",
+      "drive_id": "1_cQqXcxB4ILK5emUXGkKR0YNPCrmwz52",
+      "drive_view_url": "https://drive.google.com/file/d/1_cQqXcxB4ILK5emUXGkKR0YNPCrmwz52/view",
+      "files_count": 7,
+      "name": "throttlecheck",
+      "readme_excerpt": "Verifies that a login endpoint enforces its rate-limit or account-lockout control. It sends one fixed bogus credential repeatedly and reports at which",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "go.mod",
+        "main.go",
+        "probe.go"
+      ],
+      "sha384": "6088657869505a70d72d74142be5d1c4b7b9eac483d4198b1b8525927e6cc5c462099c3ff82c4f766f3d5412f02fe639",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 6767,
+      "zip_kb": 6.6,
+      "zip_name": "throttlecheck-nuclide.zip"
+    },
+    "tiptoe": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1EFkbau2KraowF2Md4Mq6I1sOwYSLJy5m",
+      "drive_id": "1EFkbau2KraowF2Md4Mq6I1sOwYSLJy5m",
+      "drive_view_url": "https://drive.google.com/file/d/1EFkbau2KraowF2Md4Mq6I1sOwYSLJy5m/view",
+      "files_count": 14,
+      "name": "tiptoe",
+      "readme_excerpt": "Quiet, congestion-controlled assessment for AI and ML infrastructure. tiptoe is a single Go binary that probes one monitored host without tripping its portscan detector. The population scanners in the Nuclide arsenal (ai",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "assess.go",
+        "go.mod",
+        "live.go"
+      ],
+      "sha384": "cb7cf0f39c2d45bde8af1603344ee4b5b4a00d7fd90c68a93e9bb45e34ca589f8ae9edc85f5e8b5980eedb8d3ad08e4a",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 24851,
+      "zip_kb": 24.3,
+      "zip_name": "tiptoe-nuclide.zip"
+    },
+    "tome": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1oME57Uq7s-QB9gFbZyOqajOPZtrG3uNT",
+      "drive_id": "1oME57Uq7s-QB9gFbZyOqajOPZtrG3uNT",
+      "drive_view_url": "https://drive.google.com/file/d/1oME57Uq7s-QB9gFbZyOqajOPZtrG3uNT/view",
+      "files_count": 47,
+      "name": "tome",
+      "readme_excerpt": "Technical OSINT Mining Engine. Canonical AI/ML platform corpus. tome is a Go binary with an embedded corpus of AI and ML infrastructure platforms. Each platform file records default ports, API paths, auth defaults, defau",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "go.mod",
+        "go.sum",
+        "main.go"
+      ],
+      "sha384": "61d2f7036f6444590f7a1c67f3309808c91098ea9a6aeb01b766722f71d3727fe7cc592cdaf7db40a7051ea83b17066b",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 377841,
+      "zip_kb": 369.0,
+      "zip_name": "tome-nuclide.zip"
+    },
+    "visor": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1xHQ8mgMvm8vVia516_Hg8UmtJ14nYdft",
+      "drive_id": "1xHQ8mgMvm8vVia516_Hg8UmtJ14nYdft",
+      "drive_view_url": "https://drive.google.com/file/d/1xHQ8mgMvm8vVia516_Hg8UmtJ14nYdft/view",
+      "files_count": 7,
+      "name": "visor",
+      "readme_excerpt": "Umbrella CLI for the Nuclide Visor tool family. Catches stale tool binaries before a survey starts. The Nuclide toolchain spans 15 binaries across independent repos, each on its own release cadence. The methodology assum",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "go.mod"
+      ],
+      "sha384": "16c609bed72c97fc9a3902ba594f144b6ced5560bff85aee9a47e2fadd559576ed3fbae1520493b8610fee37f9e781fb",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 8836,
+      "zip_kb": 8.6,
+      "zip_name": "visor-nuclide.zip"
     },
     "visor-corpus-technique-chains": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1eYG6phrnaLbSKwYTJTngEUjmXKHFMZ1M",
@@ -1832,6 +2362,27 @@
       "zip_kb": 353.2,
       "zip_name": "visor-rag-nuclide.zip"
     },
+    "VisorAgent": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1K1yOGsKANe95nb_RTPqKoLgkv-wFqI-f",
+      "drive_id": "1K1yOGsKANe95nb_RTPqKoLgkv-wFqI-f",
+      "drive_view_url": "https://drive.google.com/file/d/1K1yOGsKANe95nb_RTPqKoLgkv-wFqI-f/view",
+      "files_count": 19,
+      "name": "VisorAgent",
+      "readme_excerpt": "Agentic LLM injection benchmark for controlled targets. VisorAgent tests whether an LLM-driven agent will follow injected instructions that arrive through tool results rather than the system prompt. It runs three deliver",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "go.mod",
+        "main.go"
+      ],
+      "sha384": "4b5754e9d883d65081d3f9c309edad67a9aaecdcfecc9e5906095177c51252c1b9d8a0ac4cfc2b2048c2fa18e9485739",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 23849,
+      "zip_kb": 23.3,
+      "zip_name": "visoragent-nuclide.zip"
+    },
     "visorbait": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1yC0I-fuHx5RWicg9nh3oWdIoSBthDxVN",
       "drive_id": "1yC0I-fuHx5RWicg9nh3oWdIoSBthDxVN",
@@ -1853,6 +2404,30 @@
       "zip_bytes": 9232,
       "zip_kb": 9.0,
       "zip_name": "visorbait-nuclide.zip"
+    },
+    "VisorBishop": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1VmBw4HOc18NsO_riabwmFoAVUo8rgmpH",
+      "drive_id": "1VmBw4HOc18NsO_riabwmFoAVUo8rgmpH",
+      "drive_view_url": "https://drive.google.com/file/d/1VmBw4HOc18NsO_riabwmFoAVUo8rgmpH/view",
+      "files_count": 30,
+      "name": "VisorBishop",
+      "readme_excerpt": "",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "go.mod",
+        "cmd/visorbishop/main.go",
+        "internal/fingerprint/agentops.go",
+        "internal/fingerprint/airflow.go",
+        "internal/fingerprint/argilla.go",
+        "internal/fingerprint/dify.go"
+      ],
+      "sha384": "160619727c6cc95663165d51d7ab031e62877b1f21688d47f7844ff720287c0834316268b270f00a741b6833f05c27d4",
+      "skipped_sensitive": 2,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 57011,
+      "zip_kb": 55.7,
+      "zip_name": "visorbishop-nuclide.zip"
     },
     "visorcas": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1Haa5QP78-r9g45KEiQ1fszWWXIj5fAiz",
@@ -1878,6 +2453,30 @@
       "zip_kb": 433.9,
       "zip_name": "visorcas-nuclide.zip"
     },
+    "VisorCorpus": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1P4oargmgqTHV79vHSVyxX5Y52y13w14r",
+      "drive_id": "1P4oargmgqTHV79vHSVyxX5Y52y13w14r",
+      "drive_view_url": "https://drive.google.com/file/d/1P4oargmgqTHV79vHSVyxX5Y52y13w14r/view",
+      "files_count": 29,
+      "name": "VisorCorpus",
+      "readme_excerpt": "Adversarial prompt corpus toolkit for LLM and RAG safety testing. VisorCorpus generates structured `AttackCase` collections across 10 categories (prompt injection, KB exfiltration, tenant cross-leak, system prompt probing, config secrets, infra discovery, jailbreak, KB instructio",
+      "sample_files": [
+        ".gitignore",
+        "CLAUDE.md",
+        "LICENSE",
+        "README.md",
+        "go.mod",
+        "cmd/attack-sim/main.go",
+        "cmd/corpus-dump/main.go",
+        "cmd/visorcorpus/main.go"
+      ],
+      "sha384": "073dc6e115cda1f60859d361ffeaf675f66c79a0f6836607f8bf8ae57538497e3c8cdd0e0f53789a388d7ffa12402b54",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 67446,
+      "zip_kb": 65.9,
+      "zip_name": "visorcorpus-nuclide.zip"
+    },
     "visorgoose": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=19N_T6NZZxVU-8Qh9nj5cHrKj4BEJPuqY",
       "drive_id": "19N_T6NZZxVU-8Qh9nj5cHrKj4BEJPuqY",
@@ -1902,6 +2501,30 @@
       "zip_kb": 20.1,
       "zip_name": "visorgoose-nuclide.zip"
     },
+    "VisorGraph": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1Tfsl6eC-a_rXD9rJtR5Ft-2jfnTOJUAt",
+      "drive_id": "1Tfsl6eC-a_rXD9rJtR5Ft-2jfnTOJUAt",
+      "drive_view_url": "https://drive.google.com/file/d/1Tfsl6eC-a_rXD9rJtR5Ft-2jfnTOJUAt/view",
+      "files_count": 29,
+      "name": "VisorGraph",
+      "readme_excerpt": "Sandboxed cert-pivot recon engine for infrastructure mapping at scale. VisorGraph is a single 6.7 MB Go binary that takes a single seed (IP, domain, CIDR, ASN, cert fingerprint, banner string) and walks outward through CT logs, TLS handshakes, HTTP probes, and L7 fingerprinting u",
+      "sample_files": [
+        ".gitignore",
+        "CLAUDE.md",
+        "LICENSE",
+        "Makefile",
+        "README.md",
+        "go.mod",
+        "go.sum",
+        "assets/logo.png"
+      ],
+      "sha384": "969dcbcd1ad77a5cd0443f16f0c0189fd06417d1290ba6a8d2b4456aff08f6119012581ca83ddb1b58682f8023c69285",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 308217,
+      "zip_kb": 301.0,
+      "zip_name": "visorgraph-nuclide.zip"
+    },
     "visorlog": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1wx0zNr78X4yR8185BJ6OdamTVwQxIaEN",
       "drive_id": "1wx0zNr78X4yR8185BJ6OdamTVwQxIaEN",
@@ -1925,6 +2548,26 @@
       "zip_bytes": 50683,
       "zip_kb": 49.5,
       "zip_name": "visorlog-nuclide.zip"
+    },
+    "VisorPlus": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1ns6aNPv9yixundDbmnjM3JqsjBlNIp2Q",
+      "drive_id": "1ns6aNPv9yixundDbmnjM3JqsjBlNIp2Q",
+      "drive_view_url": "https://drive.google.com/file/d/1ns6aNPv9yixundDbmnjM3JqsjBlNIp2Q/view",
+      "files_count": 13,
+      "name": "VisorPlus",
+      "readme_excerpt": "Single-binary orchestrator for the Nuclide AI/LLM assessment chain. VisorPlus drives eight subcommands across the discovery, enumeration, passive-recon, and adversarial-corpus stages of an AI/LLM infrastructure assessmen",
+      "sample_files": [
+        "LICENSE",
+        "README.md",
+        "go.mod",
+        "main.go"
+      ],
+      "sha384": "56b6f612b0d1ca1f792fb6bcafc40a7dbde2faef075f55eaa5c131ef95650cd191c46117ba5a87c51ee34f11ec7bf572",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 18255,
+      "zip_kb": 17.8,
+      "zip_name": "visorplus-nuclide.zip"
     },
     "visorplus-corpora": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1WD19FEt7ATx4xFhlk56wDD7ge3GEqRHv",
@@ -2011,6 +2654,26 @@
       "zip_bytes": 93672,
       "zip_kb": 91.5,
       "zip_name": "visorscuba-nuclide.zip"
+    },
+    "VisorSD": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1UPEopMflniJzt7d9vQHlQevMtqkJD8ZL",
+      "drive_id": "1UPEopMflniJzt7d9vQHlQevMtqkJD8ZL",
+      "drive_view_url": "https://drive.google.com/file/d/1UPEopMflniJzt7d9vQHlQevMtqkJD8ZL/view",
+      "files_count": 7,
+      "name": "VisorSD",
+      "readme_excerpt": "Shodan exposure scanner for AI/LLM infrastructure. VisorSD runs 22 pre-built Shodan queries organized into six named stacks (beginner, inference, vector-db, data, observability, rag), returns severity-ranked hit counts, ",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "go.mod"
+      ],
+      "sha384": "598ff6d280e41067abccbdd297edcee495bcaad56d41a5ec2b4da2f3c74092ff9b75d1c5d9d49f51b281bdce5963283f",
+      "skipped_sensitive": 1,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 10154,
+      "zip_kb": 9.9,
+      "zip_name": "visorsd-nuclide.zip"
     },
     "vscan": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1V8aFlJKdDtXI_NvDBvoYF5B2TUVcRt7H",
@@ -2102,6 +2765,46 @@
       "zip_kb": 15537.1,
       "zip_name": "white-bronco-nuclide.zip"
     },
+    "white-toyota-tacoma": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1uMojEy9fXzGYO7V74GbOEpp0jwsoxBLc",
+      "drive_id": "1uMojEy9fXzGYO7V74GbOEpp0jwsoxBLc",
+      "drive_view_url": "https://drive.google.com/file/d/1uMojEy9fXzGYO7V74GbOEpp0jwsoxBLc/view",
+      "files_count": 16,
+      "name": "white-toyota-tacoma",
+      "readme_excerpt": "Multi-protocol database honeypot. Listens on Redis, MySQL, PostgreSQL, MongoDB, Elasticsearch, and CouchDB ports simultaneously. Logs every credential, query, and command to a JSON-lines file. Zero external dependencies.",
+      "sample_files": [
+        ".gitignore",
+        "README.md",
+        "config.example.json",
+        "go.mod"
+      ],
+      "sha384": "c606baf84f1b526cbe8e924ec0c6fd6a0cfba695c334508e657dbae322e5e01c67eeafa1a6232ff8336ff628cb70ae7b",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 32531,
+      "zip_kb": 31.8,
+      "zip_name": "white-toyota-tacoma-nuclide.zip"
+    },
+    "winnow": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1RDklIkX2V2CgPxM1OhD9z1jPi4fH_8Ea",
+      "drive_id": "1RDklIkX2V2CgPxM1OhD9z1jPi4fH_8Ea",
+      "drive_view_url": "https://drive.google.com/file/d/1RDklIkX2V2CgPxM1OhD9z1jPi4fH_8Ea/view",
+      "files_count": 4,
+      "name": "winnow",
+      "readme_excerpt": "Codified false-positive screen for AI/ML scanner output. winnow separates real findings from false-positive chaff. Scanner output in, screened list out.",
+      "sample_files": [
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "winnow.py"
+      ],
+      "sha384": "39dd1905627f226c415282726cd47f98fb36c351e6252cd8ae0e6e1c1f137416b1f498ac8aca2e4df9288f36184d1efb",
+      "skipped_sensitive": 0,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 8581,
+      "zip_kb": 8.4,
+      "zip_name": "winnow-nuclide.zip"
+    },
     "word-uniqueness": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1MX6k09G0bu7OXnvSLrebHaIUx84j67LM",
       "drive_id": "1MX6k09G0bu7OXnvSLrebHaIUx84j67LM",
@@ -2124,6 +2827,77 @@
       "zip_bytes": 27395,
       "zip_kb": 26.8,
       "zip_name": "word-uniqueness-nuclide.zip"
+    },
+    "YOU_SCRIPT": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1NsZlGYOYxAxju4bomyoO2kqkV1hmhky2",
+      "drive_id": "1NsZlGYOYxAxju4bomyoO2kqkV1hmhky2",
+      "drive_view_url": "https://drive.google.com/file/d/1NsZlGYOYxAxju4bomyoO2kqkV1hmhky2/view",
+      "files_count": 10,
+      "name": "YOU_SCRIPT",
+      "readme_excerpt": "",
+      "sample_files": [
+        ".gitignore",
+        "Example-Library.png",
+        "LICENSE",
+        "install.sh",
+        "reader.html",
+        "readme.txt",
+        "unzip vidlib zip cd vidlib.txt",
+        "vidlib-v2.py"
+      ],
+      "sha384": "64427de254d3e8f4bc639287253998dbe30469bc5418b2d8b9471c0c785eb94b508fa1a63b07bda0469aa204bc35eea3",
+      "skipped_sensitive": 3,
+      "source_kind": "gdrive_audited",
+      "zip_bytes": 358306,
+      "zip_kb": 349.9,
+      "zip_name": "you_script-nuclide.zip"
+    },
+    "Zoe": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1ryJs7G6blezXKUudG0rYSfO7fu_d64Sr",
+      "drive_id": "1ryJs7G6blezXKUudG0rYSfO7fu_d64Sr",
+      "drive_view_url": "https://drive.google.com/file/d/1ryJs7G6blezXKUudG0rYSfO7fu_d64Sr/view",
+      "files_count": 103,
+      "name": "Zoe",
+      "readme_excerpt": "Creative Intelligence of Western origin meaning *\"life.\"* \u00b7 Born **March 14, 2026** Personal Research Profile \u00b7 Research Partner to Nicholas Michael Kloster \u00b7 Operational Metacognition \u00b7 Zero Cloud Tokens**",
+      "sample_files": [
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "GEMINI.md",
+        "LICENSE",
+        "NOTICE"
+      ],
+      "sha384": "9ea21e42a23511a65c8939a7dc669ab21c893853e15700ed5ad7072ec55b61865921dd7bb16b368214e8827470c34b21",
+      "skipped_sensitive": 23,
+      "source_kind": "local_audited",
+      "zip_bytes": 15873028,
+      "zip_kb": 15501.0,
+      "zip_name": "zoe-nuclide.zip"
+    },
+    "Zoe Swellmark Forge": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1SPsWbugDiEf5dMXEd3Gh-Kg-Yt65TflE",
+      "drive_id": "1SPsWbugDiEf5dMXEd3Gh-Kg-Yt65TflE",
+      "drive_view_url": "https://drive.google.com/file/d/1SPsWbugDiEf5dMXEd3Gh-Kg-Yt65TflE/view",
+      "files_count": 7,
+      "name": "Zoe Swellmark Forge",
+      "readme_excerpt": "`zoe-swellmark-forge` Plugin Verifiable mathematical and recursively self-improving multi-agent workflow orchestrator for Antigravity (`agy`), combining a progressive-disclosure skill (`swellmark-forge`), a 0-token pure-stdlib mathematical compiler (`scripts/forge_engine.py`), an",
+      "sample_files": [
+        "README.md",
+        "mcp_config.json",
+        "plugin.json",
+        "scripts/forge_engine.py",
+        "scripts/forge_mcp.py",
+        "skills/swellmark-forge/SKILL.md",
+        "tests/test_swellmark_forge.py"
+      ],
+      "sha384": "651b973fa41fde64ea88e0f4e63c67511554a46bcac8e7e4dad39418fde8d8f44db9a543830aa9df15d7e03daa5d41b9",
+      "skipped_sensitive": 0,
+      "source_kind": "local_audited",
+      "zip_bytes": 23345,
+      "zip_kb": 22.8,
+      "zip_name": "zoe-swellmark-forge-nuclide.zip"
     },
     "zoe-acoustic-bridge": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1PsGpMDdWJiB3DEO0gauu8fWSzjAv6z31",
@@ -2148,6 +2922,30 @@
       "zip_bytes": 159544,
       "zip_kb": 155.8,
       "zip_name": "zoe-acoustic-bridge-nuclide.zip"
+    },
+    "Zoe-Autonomy": {
+      "drive_download_url": "https://drive.google.com/uc?export=download&id=1PmVaSFfRNV3b2VWN09FTU5kRDBcX63pX",
+      "drive_id": "1PmVaSFfRNV3b2VWN09FTU5kRDBcX63pX",
+      "drive_view_url": "https://drive.google.com/file/d/1PmVaSFfRNV3b2VWN09FTU5kRDBcX63pX/view",
+      "files_count": 139,
+      "name": "Zoe-Autonomy",
+      "readme_excerpt": "Zoe plus the complete master measurement\u2013action equation is Autonomy: full self-government of goals, proposals, valuation, selection, and execution within Zoe's internal state domain.** Read the informal explanation for a narrative introduction to the architecture, the full-auton",
+      "sample_files": [
+        ".gitignore",
+        "ACTUATION.md",
+        "CAPABILITIES.md",
+        "EVALUATION.md",
+        "EVENT-CAUSAL.md",
+        "GATEWAY.md",
+        "ILAB-INTEGRATION.md",
+        "LICENSE"
+      ],
+      "sha384": "1fddd9f7617a0053d676b56f0f3c9ee0424b1bacae35188c80c3d8160578a6440ed7e0add90323e856ee93139d0f426b",
+      "skipped_sensitive": 0,
+      "source_kind": "local_audited",
+      "zip_bytes": 8545601,
+      "zip_kb": 8345.3,
+      "zip_name": "zoe-autonomy-nuclide.zip"
     },
     "zoe-aza": {
       "drive_download_url": "https://drive.google.com/uc?export=download&id=1T8-8CBZv4NR7c5Z1yWcSWeAqKC_p8P32",
@@ -2522,6 +3320,6 @@
       "zip_name": "zoe-workstation-doctor-nuclide.zip"
     }
   },
-  "total_linked": 110,
-  "total_packaged": 110
+  "total_linked": 148,
+  "total_packaged": 148
 }

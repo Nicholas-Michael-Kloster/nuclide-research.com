@@ -5,8 +5,8 @@ Pure Python 3 standard library. Generates all 12 static HTML routes, `sitemap.xm
 `llms.txt`, and `llms-full.txt` using the unified Google DeepMind Research + Gemma.ai + AI Studio design system:
   - Light Canvas (#FFFFFF / #F8F9FA / #F4F8FF / #121317 / #1967D2) + Gemma Obsidian Dark (#0D0E12 / #14161D / #F8F9FA / #4285F4)
   - Research-first homepage, Gemma.ai 3-column documentation pages, and AI Studio 3-pane dark workbenches
-  - 144 open programs and suites (34 public GitHub repos + 110 Google Drive archives)
-  - AI Infrastructure Exposure Atlas (33 categories, 111 platforms, 12 Wires, 515 findings)
+  - 180 open security and AI tools (34 public GitHub repos + 148 SHA-384 verified Google Drive .zip archives)
+  - AI Security & Attack Surface Management (37 tools, 33 domains, 111 platforms, 12 Threat Briefs, 537 findings)
   - 40 monographs (#01-#40), 17 equations + 6 live evaluators, Ablation 39-ISA stack,
     Zoe 9-Sister Honeycomb router + Dorothy 3D Brain + Lab Vault redaction,
     126 verified credentials, and 26 interface screenshots
@@ -74,11 +74,11 @@ DARK_SURFACES = {
 NAV_ITEMS = [
     ("home", "Research"),
     ("research", "Papers"),
+    ("projects", "Tools"),
     ("equations", "Equations"),
     ("ablation", "Ablation"),
     ("zoe", "Zoe"),
-    ("ai-infra", "AI Infra"),
-    ("evidence", "Evidence"),
+    ("ai-infra", "AI Security"),
     ("about", "About"),
 ]
 
@@ -86,12 +86,12 @@ NAV_ITEMS = [
 GEM_DRIVES = [
     ("home", "", "Nuclide Research", "hdd", "Research and open systems"),
     ("research", "", "Open Research Monographs", "library", "40 open monographs"),
+    ("projects", "", "Tools and Open Downloads", "folder_docs", "180 tools and 148 .zip archives"),
     ("equations", "", "Unified Equations and Math Labs", "idea", "17 equations and 6 solvers"),
     ("ablation", "", "Ablation Binary and Firmware Analyzer", "cfg", "39-ISA static analysis"),
     ("zoe", "", "Zoe Local Research Workspace", "draw", "9-Sister router and 3D brain"),
-    ("ai-infra", "", "AI Infrastructure Exposure Atlas", "terminal", "111 surveyed AI platforms"),
+    ("ai-infra", "", "AI Attack Surface Management", "terminal", "37 tools, 111 platforms, 537 reports"),
     ("evidence", "", "Cyber-Physical Case Studies and Benchmarks", "sheet", "Case studies and benchmarks"),
-    ("projects", "", "Open Software Directory", "folder_docs", "144 open research programs"),
     ("capabilities", "", "Binary Format Matrix and Open Hardware", "matrix", "39-ISA matrix and CAD kits"),
     ("certifications", "", "Certifications and Training Archive", "library", "126 earned credentials"),
     ("about", "", "Channels, Governance, and Contact", "comms", "Public accounts and governance"),
@@ -119,15 +119,15 @@ PAGES = [
         "projects",
         "projects/index.html",
         "projects",
-        "Open Software Directory | Nuclide Research",
-        "Searchable directory of 144 open research programs (including BARE, aimap, Ablation, Zoe, KEVLAR, CEROTTO, and the Visor Suite), Security OS simulator, and 26 interface screenshots.",
+        "Tools and Open Downloads | Nuclide Research",
+        "Downloadable catalog of 180 open security and AI research tools (148 SHA-384 verified .zip releases including aimap, tiptoe, allium, BARE, Ablation, Zoe, KEVLAR, CEROTTO, and the Visor Suite), Security OS simulator, and interface gallery.",
     ),
     (
         "ai-infra",
         "ai-infra/index.html",
         "ai-infra",
-        "AI Infrastructure Exposure Atlas | Nuclide Research",
-        "Empirical AI and LLM infrastructure exposure atlas spanning 33 categories, 111 surveyed platforms, 12 Nuclide Wires analyses, and 515 redacted field reports.",
+        "AI Security & Attack Surface Management | Nuclide Research",
+        "AI Attack Surface Management (AI-ASM) uniting 37 downloadable discovery and verification tools with 12 Threat Briefings, 537 redacted field reports, 111 surveyed platforms, and 33 attack surface domains.",
     ),
     (
         "ablation",
@@ -190,7 +190,7 @@ PAGES = [
 SOCIAL_PROFILES = [
     ("GitHub", "@Nicholas-Michael-Kloster", "https://github.com/Nicholas-Michael-Kloster", "34 public repositories (16 active tools and 18 reference archives)."),
     ("X (Twitter)", "@nicholasplus", "https://x.com/nicholasplus", "Vulnerability disclosures, binary analysis, and operational metacognition notes."),
-    ("Medium", "@zellkernel", "https://medium.com/@zellkernel", "Long-form essays on AI tool-protocol security and agent isolation."),
+    ("Medium", "@zellkernel", "https://medium.com/@zellkernel", "Technical briefings on AI tool-protocol security and agent isolation."),
     ("Instagram", "@nuclideresearch", "https://www.instagram.com/nuclideresearch/", "Anatomical plates, 3D neuroanatomy renders, hardware CAD, and typography."),
     ("TikTok", "@creative.intel", "https://www.tiktok.com/@creative.intel", "Short demonstrations of local voice tooling and retro workstation builds."),
 ]
@@ -489,10 +489,10 @@ ACTIVE_PUBLIC_REPOS = [
      "Ablation static and symbolic reverse-engineering toolkit spanning 39+ ISAs, zero-mount WIC/ext4 and FELIX/ROOT parsers, 646 cyber-physical tests, and 91.26% CFG min-cut slicing."),
     ("Zoe", "zoe", "Python / C99 / Rust / WebGL2",
      "Zoe research workstation uniting the Dorothy 3D Brain Observatory, 9-Sister Honeycomb router, C99/Rust edge kernels, and 17-equation metacognitive core."),
-    ("BARE", "bare", "Rust / Binary Engine",
-     "BARE memory-safe Rust binary analysis and structured format parser aligned with NIST SP 800-218 SSDF."),
-    ("aimap", "aimap", "Go / AI Infra Scanner",
-     "aimap fast Go vulnerability and exposure scanner targeting Ollama, vLLM, BentoML, vector databases, and MCP endpoints."),
+    ("BARE", "bare", "Rust / Offline Ranker",
+     "BARE air-gapped single-binary BERT ranker matching scanner findings to 3,904 embedded Metasploit modules."),
+    ("aimap", "aimap", "Go / AI-ASM Scanner",
+     "aimap fast Go vulnerability scanner with 258 service fingerprints across 27 categories, 71 deep enumerators, and 14 port profiles."),
     ("research-papers", "research-papers", "LaTeX / PDF",
      "Open archive housing 40 research monographs (#01-#40), LaTeX sources, visual editions, and SHA-256 checksums."),
     ("zoe-metacog-gate", "zoe-metacog-gate", "Python / C99 / Rust",
@@ -858,7 +858,7 @@ def render_drive_jump_bar(jumps: list[tuple[str, str]]) -> str:
 
 
 def render_wayfinder_band(ctx: Ctx, current_slug: str) -> str:
-    if current_slug in ("home", "research", "ai-infra"):
+    if current_slug in ("home", "research", "ai-infra", "projects"):
         return ""
     idx = next((i for i, d in enumerate(GEM_DRIVES) if d[0] == current_slug), 0)
     prev_d = GEM_DRIVES[(idx - 1) % len(GEM_DRIVES)]
@@ -2288,13 +2288,21 @@ def body_portfolio(ctx: Ctx) -> str:
 
 
 def body_projects(ctx: Ctx) -> str:
-    hero = page_visual_hero(
-        ctx,
-        "Open Software Directory",
-        "144 open research programs, Security OS simulator, and interface gallery.",
-        "",
-        f'<a class="dm-pill-white" href="{DRIVE_PUBLIC_FOLDER_URL}" target="_blank" rel="noopener noreferrer">Google Drive Folder</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("ablation")}">Explore Ablation</a>',
+    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg", 480)
+    hero = (
+        '<section class="dm-ed-hero" aria-label="Tools and Open Downloads">'
+        f'<div class="dm-ed-hero-caustic" aria-hidden="true">{hero_caustic}</div>'
+        '<div class="dm-ed-hero-inner">'
+        '<span class="dm-ed-eyebrow">Tools &amp; Downloads</span>'
+        '<h1 class="dm-ed-title">Open security and AI toolchain</h1>'
+        '<p class="dm-ed-lead">180 research tools and 148 SHA-384 verified source archives ready for direct download across AI attack surface management, binary analysis, and operational metacognition.</p>'
+        '<div class="dm-ed-jump-links">'
+        f'<a class="dm-pill-white" href="{DRIVE_PUBLIC_FOLDER_URL}" target="_blank" rel="noopener noreferrer">Download All (.zip Folder)</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("ai-infra")}#sec-ai-tools">AI Security Toolchain</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("ablation")}">Explore Ablation</a>'
+        '</div>'
+        '</div>'
+        '</section>'
     )
 
     repos_explorer = (
@@ -2302,29 +2310,29 @@ def body_projects(ctx: Ctx) -> str:
         '<div id="repos-arsenal-bars" class="arsenal-bars mb-20" aria-label="Software Arsenal Breakdown"></div>'
         '<div class="filter-bar">'
         '<div class="filter-top">'
-        '<label class="sr-only" for="repos-search-input">Search 144 open programs</label>'
-        '<input id="repos-search-input" class="text-input" type="search" placeholder="Search 144 programs (BARE, aimap, ablation, zoe, kevlar)...">'
-        '<label class="sr-only" for="repos-sort-select">Sort programs</label>'
+        '<label class="sr-only" for="repos-search-input">Search 180 open tools and programs</label>'
+        '<input id="repos-search-input" class="text-input" type="search" placeholder="Search 180 tools (aimap, tiptoe, allium, BARE, ablation, kevlar, visor)...">'
+        '<label class="sr-only" for="repos-sort-select">Sort tools</label>'
         '<select id="repos-sort-select" class="select-input filter-select-sm">'
         '<option value="featured">Featured</option>'
-        '<option value="downloadable">Direct downloads</option>'
+        '<option value="downloadable">Direct downloads (.zip)</option>'
         '<option value="alpha">Name (A-Z)</option>'
         '<option value="stack">Stack</option>'
         '</select>'
         '<button type="button" id="repos-reset-btn" class="btn-inline-sm">Reset</button>'
-        '<span id="repos-count-label" class="filter-count" aria-live="polite">Showing 144 of 144 programs</span>'
+        '<span id="repos-count-label" class="filter-count" aria-live="polite">Showing 180 of 180 tools</span>'
         '</div>'
-        '<div class="filter-pills" role="group" aria-label="Filter programs by category">'
-        '<button type="button" class="filter-pill is-active" data-repo-filter="all" aria-pressed="true">All (144)</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="downloadable" aria-pressed="false">Downloads (.zip)</button>'
+        '<div class="filter-pills" role="group" aria-label="Filter tools by category">'
+        '<button type="button" class="filter-pill is-active" data-repo-filter="all" aria-pressed="true">All (180)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="downloadable" aria-pressed="false">Direct Downloads (148)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="ai-infra" aria-pressed="false">AI Security (56)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="visor" aria-pressed="false">Visor Suite (19)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="security" aria-pressed="false">Security &amp; RE (36)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="ai" aria-pressed="false">Metacognition (21)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="gem" aria-pressed="false">GEM &amp; UI (30)</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="hardware" aria-pressed="false">Hardware &amp; Bio (25)</button>'
         '<button type="button" class="filter-pill" data-repo-filter="flagship" aria-pressed="false">Flagship (16)</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="archive" aria-pressed="false">Reference (18)</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="drive-vault" aria-pressed="false">Drive Vaults (110)</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="security" aria-pressed="false">Security</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="ai-infra" aria-pressed="false">AI Infra</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="ai" aria-pressed="false">Metacognition</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="gem" aria-pressed="false">GEM</button>'
-        '<button type="button" class="filter-pill" data-repo-filter="hardware" aria-pressed="false">Hardware &amp; Bio</button>'
+        '<button type="button" class="filter-pill" data-repo-filter="drive-vault" aria-pressed="false">Toolkit Archives (146)</button>'
         '</div></div>'
         '<div id="software-viewer-panel" class="software-viewer-panel" hidden></div>'
         '<div id="repos-cards-grid" class="repo-grid"></div>'
@@ -2357,7 +2365,7 @@ def body_projects(ctx: Ctx) -> str:
 
     inner_html = "\n".join([
         hero,
-        band("Software Directory", "", repos_explorer, "proj-repos"),
+        band("Downloadable Tools & Research Software", "", repos_explorer, "proj-repos"),
         band("Security OS Simulator", "", render_security_os_simulator(), "proj-secos"),
         band("Interface Gallery", "", filter_bar + gallery_grid, "proj-gallery"),
         dm_drawer("12-Server Local Loopback Stack", server_table, meta="127.0.0.1 only", hid="proj-servers"),
@@ -2365,17 +2373,17 @@ def body_projects(ctx: Ctx) -> str:
     return _wrap_studio_shell(
         ctx,
         "projects",
-        "Open Software",
+        "Tools & Downloads",
         [
-            ("sec-proj-repos", "144 Programs"),
+            ("sec-proj-repos", "180 Tools"),
             ("sec-proj-secos", "Security OS"),
             ("sec-proj-gallery", "26 Screenshots"),
             ("sec-proj-servers", "Loopback Stack"),
         ],
         [
-            ("Catalog", "144 programs"),
-            ("Ablation", "432 analyzers"),
-            ("GEM 3.0", "220 modules"),
+            ("Catalog", "180 tools"),
+            ("Downloads", "148 .zip"),
+            ("Ablation", "436 analyzers"),
             ("Loopback", "12 services"),
             ("CFG cut", "91.26% tokens"),
         ],
@@ -2386,43 +2394,72 @@ def body_projects(ctx: Ctx) -> str:
 def body_ai_infra(ctx: Ctx) -> str:
     hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg", 480)
     hero = (
-        '<section class="dm-ed-hero" aria-label="AI Infrastructure">'
+        '<section class="dm-ed-hero" aria-label="AI Security and Attack Surface Management">'
         f'<div class="dm-ed-hero-caustic" aria-hidden="true">{hero_caustic}</div>'
         '<div class="dm-ed-hero-inner">'
-        '<span class="dm-ed-eyebrow">AI Infrastructure</span>'
-        '<h1 class="dm-ed-title">Empirical security across modern AI infrastructure</h1>'
+        '<span class="dm-ed-eyebrow">AI Security &middot; Attack Surface Management</span>'
+        '<h1 class="dm-ed-title">AI Attack Surface Management</h1>'
+        '<p class="dm-ed-lead">External discovery, protocol fingerprinting, and defensive verification across exposed AI systems, driven by 37 custom Nuclide scanners, Visor engines, and policy firewalls.</p>'
         '<div class="dm-ed-jump-links">'
-        '<a class="dm-outline-pill" href="#sec-ai-wires">12 Essays</a>'
-        '<a class="dm-outline-pill" href="#sec-ai-posts">515 Field Reports</a>'
+        '<a class="dm-outline-pill" href="#sec-ai-tools">37 Discovery Tools</a>'
+        '<a class="dm-outline-pill" href="#sec-ai-wires">12 Threat Briefs</a>'
+        '<a class="dm-outline-pill" href="#sec-ai-posts">537 Field Reports</a>'
         '<a class="dm-outline-pill" href="#sec-ai-platforms">111 Platforms</a>'
-        '<a class="dm-outline-pill" href="#sec-ai-categories">33 Categories</a>'
+        '<a class="dm-outline-pill" href="#sec-ai-categories">33 Domains</a>'
         '</div>'
         '</div>'
         '</section>'
     )
 
-    # Exact DeepMind Institute 2-Column Editorial Essay Reader: Sticky Left Contents Rail + 680px Reading Pane + Scoped Mobile Contents Switcher
-    wires_section = (
-        '<section class="dm-band dm-ed-band dm-anchor-target" id="sec-ai-wires" aria-labelledby="ai-wires-h">'
+    tools_section = (
+        '<section class="dm-band dm-ed-band dm-anchor-target" id="sec-ai-tools" aria-labelledby="ai-tools-h">'
         '<div class="dm-container">'
+        '<div class="dm-pub-head">'
+        '<h2 id="ai-tools-h" class="dm-sec-title">Discovery &amp; hardening toolchain</h2>'
+        '<div class="dm-sec-actions">'
+        f'<a class="dm-outline-pill" href="{ctx.page("projects")}">All 148 Tool Downloads &rsaquo;</a>'
+        '</div>'
+        '</div>'
+        '<p class="ai-tools-intro">Every survey, threat brief, and redacted field report on this page was collected and verified with custom open tools built by Nuclide Research. Filter by assessment stage to download SHA-384 verified source archives directly.</p>'
+        '<div class="dm-pill-strip" id="ai-tools-stages" role="group" aria-label="Filter AI security tools by pipeline stage">'
+        '<button type="button" class="filter-pill is-active" data-tool-stage="all" aria-pressed="true">All (37)</button>'
+        '<button type="button" class="filter-pill" data-tool-stage="discover" aria-pressed="false">01 Discover (6)</button>'
+        '<button type="button" class="filter-pill" data-tool-stage="fingerprint" aria-pressed="false">02 Fingerprint (5)</button>'
+        '<button type="button" class="filter-pill" data-tool-stage="enumerate" aria-pressed="false">03 Enumerate (7)</button>'
+        '<button type="button" class="filter-pill" data-tool-stage="attribute" aria-pressed="false">04 Attribute &amp; Filter (5)</button>'
+        '<button type="button" class="filter-pill" data-tool-stage="defend" aria-pressed="false">05 Audit &amp; Defend (7)</button>'
+        '<button type="button" class="filter-pill" data-tool-stage="score" aria-pressed="false">06 Score &amp; Monitor (7)</button>'
+        '</div>'
+        '<div id="ai-tools-grid" class="ai-tools-grid"></div>'
+        '</div>'
+        '</section>'
+    )
+
+    # 2-Column Editorial Threat Briefings Reader: Sticky Left Contents Rail + 680px Reading Pane + Scoped Mobile Contents Switcher
+    wires_section = (
+        '<section class="dm-band dm-ed-band dm-ed-band-rule dm-anchor-target" id="sec-ai-wires" aria-labelledby="ai-wires-h">'
+        '<div class="dm-container">'
+        '<div class="dm-pub-head">'
+        '<h2 id="ai-wires-h" class="dm-sec-title">Threat briefings</h2>'
+        '<span class="dm-quiet-count">12 Nuclide Wire technical briefs</span>'
+        '</div>'
         '<div class="dm-inst-shell">'
-        '<aside class="dm-inst-sidebar" aria-label="Nuclide Wires contents">'
-        '<p class="dm-inst-toc-label">Contents</p>'
-        '<div id="ai-wires-tabs" class="dm-inst-toc-list" role="tablist" aria-label="Select Nuclide Wire essay"></div>'
+        '<aside class="dm-inst-sidebar" aria-label="Threat briefings contents">'
+        '<p class="dm-inst-toc-label">Briefings</p>'
+        '<div id="ai-wires-tabs" class="dm-inst-toc-list" role="tablist" aria-label="Select Nuclide Wire threat brief"></div>'
         '</aside>'
         '<div class="dm-inst-main">'
         '<div class="dm-mobile-toc-wrap">'
         '<button type="button" class="dm-mobile-toc-bar" id="ai-mobile-toc-trigger" aria-expanded="false" aria-controls="ai-mobile-toc-panel">'
-        '<span class="dm-mobile-toc-kicker">Contents</span>'
-        '<span id="ai-mobile-toc-current" class="dm-mobile-toc-current">01. Nuclide Wires</span>'
+        '<span class="dm-mobile-toc-kicker">Briefings</span>'
+        '<span id="ai-mobile-toc-current" class="dm-mobile-toc-current">01. Threat Briefings</span>'
         '<span class="dm-mobile-toc-chev" aria-hidden="true">&#8964;</span>'
         '</button>'
         '<div class="dm-mobile-toc-dropdown" id="ai-mobile-toc-panel" hidden>'
         '<div id="ai-mobile-toc-list" class="dm-mobile-toc-list"></div>'
         '</div>'
         '</div>'
-        '<h2 id="ai-wires-h" class="sr-only">Nuclide Wires Long-Form Analyses</h2>'
-        '<article id="ai-wire-reader" class="dm-essay-article" aria-live="polite">Loading Nuclide Wires...</article>'
+        '<article id="ai-wire-reader" class="dm-essay-article" aria-live="polite">Loading threat briefings...</article>'
         '</div>'
         '</div>'
         '</div>'
@@ -2434,24 +2471,24 @@ def body_ai_infra(ctx: Ctx) -> str:
         '<div class="dm-container">'
         '<div id="ai-posts-archive">'
         '<div class="dm-pub-head">'
-        '<h2 id="ai-posts-h" class="dm-sec-title">Field reports</h2>'
+        '<h2 id="ai-posts-h" class="dm-sec-title">Field reports &amp; insights</h2>'
         '<div class="dm-pub-search-row">'
-        '<label class="sr-only" for="ai-posts-search">Search 515 AI infrastructure field reports</label>'
-        '<input id="ai-posts-search" class="dm-clean-search" type="search" placeholder="Search 515 reports (Ollama, vLLM, MCP, Ray)...">'
-        '<span id="ai-posts-count" class="dm-quiet-count" aria-live="polite">515 of 515 reports</span>'
+        '<label class="sr-only" for="ai-posts-search">Search 537 AI security field reports</label>'
+        '<input id="ai-posts-search" class="dm-clean-search" type="search" placeholder="Search 537 reports (Ollama, vLLM, MCP, aimap, tiptoe)...">'
+        '<span id="ai-posts-count" class="dm-quiet-count" aria-live="polite">537 of 537 reports</span>'
         '</div>'
         '</div>'
         '<div id="ai-active-cat-banner" class="gem-cat-banner is-hidden" hidden>'
-        '<span id="ai-active-cat-label">Filtered by category</span>'
+        '<span id="ai-active-cat-label">Filtered by domain</span>'
         '<button type="button" id="ai-clear-cat-btn" class="btn-inline-sm">Clear Filter</button>'
         '</div>'
         '<div class="dm-pill-strip" role="group" aria-label="Filter field reports by type">'
-        '<button type="button" class="filter-pill is-active" data-post-kind="all" aria-pressed="true">All (515)</button>'
+        '<button type="button" class="filter-pill is-active" data-post-kind="all" aria-pressed="true">All (537)</button>'
         '<button type="button" class="filter-pill" data-post-kind="case-study" aria-pressed="false">Case Studies (208)</button>'
-        '<button type="button" class="filter-pill" data-post-kind="survey" aria-pressed="false">Surveys (135)</button>'
-        '<button type="button" class="filter-pill" data-post-kind="insight" aria-pressed="false">Insights (100)</button>'
+        '<button type="button" class="filter-pill" data-post-kind="survey" aria-pressed="false">Surveys (139)</button>'
+        '<button type="button" class="filter-pill" data-post-kind="insight" aria-pressed="false">Insights (117)</button>'
         '<button type="button" class="filter-pill" data-post-kind="analysis" aria-pressed="false">Analyses (69)</button>'
-        '<button type="button" class="filter-pill" data-post-kind="article" aria-pressed="false">Articles (3)</button>'
+        '<button type="button" class="filter-pill" data-post-kind="article" aria-pressed="false">Articles (4)</button>'
         '</div>'
         '<div id="ai-posts-grid" class="monograph-grid"></div>'
         '<div class="pager-bar">'
@@ -2492,8 +2529,8 @@ def body_ai_infra(ctx: Ctx) -> str:
         '<section class="dm-band dm-ed-band dm-ed-band-rule dm-anchor-target" id="sec-ai-categories" aria-labelledby="ai-cat-h">'
         '<div class="dm-container">'
         '<div class="dm-pub-head">'
-        '<h2 id="ai-cat-h" class="dm-sec-title">Infrastructure categories</h2>'
-        '<span class="dm-quiet-count">33 empirical domains</span>'
+        '<h2 id="ai-cat-h" class="dm-sec-title">Attack surface domains</h2>'
+        '<span class="dm-quiet-count">33 surveyed domains</span>'
         '</div>'
         '<div id="ai-atlas-cat-grid" class="grid-3"></div>'
         '</div>'
@@ -2502,6 +2539,7 @@ def body_ai_infra(ctx: Ctx) -> str:
 
     return "\n".join([
         hero,
+        tools_section,
         wires_section,
         posts_section,
         platforms_section,
@@ -3565,7 +3603,7 @@ def body_about(ctx: Ctx) -> str:
         "Verified public accounts, direct email, and non-clinical computational research boundaries.",
         "",
         f'<a class="dm-pill-white" href="mailto:{CONTACT}">Email {CONTACT}</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("projects")}">144 Open Programs</a>',
+        f'<a class="dm-pill-ghost" href="{ctx.page("projects")}">180 Open Tools</a>',
     )
 
     channel_rows = "".join(
@@ -4133,9 +4171,10 @@ def header(ctx: Ctx, active_nav: str, is_dark: bool = True) -> str:
 
     eco_items = [
         ("Nuclide Research", "Frontier AI & security research", ctx.page("home"), False),
+        ("Tools & Downloads", "180 tools & 148 verified .zip releases", ctx.page("projects"), False),
         ("ABL\u2200TION", "Multi-architecture AI reverse engineering", ctx.page("ablation"), False),
         ("Zoe", "Local creative intelligence", ctx.page("zoe"), False),
-        ("GEM OS", "Local-first operating environment", ctx.page("projects"), False),
+        ("AI Security", "AI attack surface management & 537 reports", ctx.page("ai-infra"), False),
         ("Scholar Archive", "Published monographs & papers", f"{PAPERS_ORIGIN}/", True),
     ]
     eco_html = "".join(
@@ -4148,11 +4187,11 @@ def header(ctx: Ctx, active_nav: str, is_dark: bool = True) -> str:
     drawer_groups = [
         (
             "systems",
-            "Systems",
+            "Systems & Tools",
             [
+                ("All 180 Tools (.zip)", ctx.page("projects"), False),
                 ("ABL\u2200TION", ctx.page("ablation"), False),
                 ("Zoe", ctx.page("zoe"), False),
-                ("GEM OS", ctx.page("projects"), False),
                 ("Kevlar & CEROTTO", f'{ctx.page("projects")}?program=kevlar', False),
             ],
         ),
@@ -4162,7 +4201,7 @@ def header(ctx: Ctx, active_nav: str, is_dark: bool = True) -> str:
             [
                 ("Operational Metacognition", ctx.page("equations"), False),
                 ("Open Monographs", ctx.page("research"), False),
-                ("Benchmarks", ctx.page("evidence"), False),
+                ("Benchmarks & Evidence", ctx.page("evidence"), False),
                 ("Scholar Archive", f"{PAPERS_ORIGIN}/", True),
             ],
         ),
@@ -4170,7 +4209,7 @@ def header(ctx: Ctx, active_nav: str, is_dark: bool = True) -> str:
             "security",
             "Security",
             [
-                ("AI Infrastructure Atlas", ctx.page("ai-infra"), False),
+                ("AI Security (AI-ASM)", ctx.page("ai-infra"), False),
                 ("Advisories", ctx.page("portfolio"), False),
                 ("Capabilities", ctx.page("capabilities"), False),
             ],
@@ -4244,6 +4283,7 @@ def footer(ctx: Ctx) -> str:
     res_links = [
         ("ring", "Operational Metacognition", ctx.page("equations"), False),
         ("doc", "Publications", ctx.page("research"), False),
+        ("radar", "AI Security (AI-ASM)", ctx.page("ai-infra"), False),
         ("bars", "Benchmarks", ctx.page("evidence"), False),
         ("alert", "Advisories", ctx.page("portfolio"), False),
     ]
@@ -4493,8 +4533,8 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         "## Core Surfaces & Capabilities",
         f"- [Nuclide Research Homepage]({CANON_WWW}/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) and six practical fixes for modern LLM failure modes, alongside Resolving Multi-LLM Semantic Collapse, the 19-model next-token-predictability benchmark, Ablation, and Zoe with zero sales surfaces.",
         f"- [Security and AI Systems Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.",
-        f"- [Open Software Directory]({CANON_WWW}/projects): 144 open programs (34 public GitHub repositories and 110 Google Drive archives), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface screenshots.",
-        f"- [AI Infrastructure Exposure Atlas]({CANON_WWW}/ai-infra): 33 categories, 111 surveyed platforms, 12 Nuclide Wires analyses, and 515 redacted field reports.",
+        f"- [Tools and Open Downloads]({CANON_WWW}/projects): 180 open security and AI research tools (34 public GitHub repositories and 148 SHA-384 verified downloadable .zip archives), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface screenshots.",
+        f"- [AI Security & Attack Surface Management]({CANON_WWW}/ai-infra): 37 integrated downloadable discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.",
         f"- [Ablation Binary and Firmware Analyzer]({CANON_WWW}/ablation): Local static and symbolic binary dissector spanning 39+ ISAs, a 6-layer cyber-physical stack (646/646 verified tests), and Edmonds-Karp CFG min-cut slicing (`zoe-partition`, 91.26% token reduction).",
         f"- [Zoe Local Research Workspace]({CANON_WWW}/zoe): 9-Sister Honeycomb router, 17 unified equations, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and client-side Lab Vault redaction.",
         f"- [Open Research Monographs]({CANON_WWW}/research): Searchable archive of 40 monographs (#01-#40 plus CTM) linking HTML paper pages, Scholar pages, and direct PDFs under 5 MB.",
@@ -4600,7 +4640,7 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         "### Coordinated Vulnerability Disclosures & Security Credentials",
         "- Assigned CVEs (6): CVE-2026-76420 (CVSS 9.0 Critical, Cisco Secure FMC), CVE-2025-4364 (CVSS 8.7 High, CISA ICS Advisory ICSA-25-140-11), CVE-2026-76412 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76413 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76447 (CVSS 5.3, Cisco ISE), CVE-2026-20241 (CVSS 5.3, Cisco ISE).",
         "- Cisco ISE Hardening Credits (4): CSCww29079, CSCwu43439, CSCww36036, CSCww36081.",
-        f"- AI Infrastructure Exposure Atlas: 33 categories, 111 surveyed platforms, 12 Nuclide Wires stories, and 515 redacted field reports ({CANON_WWW}/ai-infra).",
+        f"- AI Security & Attack Surface Management: 37 downloadable tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports ({CANON_WWW}/ai-infra).",
         f"- Verified Credentials & Military Education (126 Completed Credentials, {CANON_WWW}/certifications): 62 Department of Defense Cyber Crime Center courses, 17 Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory industrial control systems courses, 22 Federal Emergency Management Agency Emergency Management Institute courses, 6 Texas A&M Engineering Extension Service certificates, CompTIA Network+ through United States Army Communications-Electronics Command, Control Systems Security Master Professional, Defense Counterintelligence and Security Agency Industrial Security Basics, International Council of E-Commerce Consultants Ethical Hacking Essentials, 3 Defense Acquisition University courses, United States Army Staff Sergeant leadership education (two Afghanistan deployments, Army Commendation Medal with Combat C Device, Northern Warfare Training Center Basic Military Mountaineer Top Graduate, Master Resilience Trainer), Louisiana Government Emergency Telecommunications Service and Wireless Priority Service Program Administrator, and Information Technology Disaster Resource Center Volunteer.",
         "- SafeConvert (Humanitarian Safety Utility): Zero-network offline unit converter with WebCrypto AES-256-GCM vault design and < 1 ms Escape zeroization (https://github.com/Nicholas-Michael-Kloster/SafeConvert).",
         "",
