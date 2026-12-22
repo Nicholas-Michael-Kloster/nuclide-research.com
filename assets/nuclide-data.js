@@ -227,9 +227,9 @@
     {
       id: "28",
       title: "Kloster Information Geometry, Dynamic Multi-Horizon Phase Transitions, and Partial-Observability Causal Identifiability",
-      date: "November 2026",
+      date: "December 2026",
       group: "spectral",
-      summary: "Verifies 16 SymPy 1.14.0 theorems (zero algebraic residual), Fenchel-Legendre duality, and multi-horizon phase transitions.",
+      summary: "Submitted to JMLR (ID 26-4320): 16 SymPy 1.14.0 theorems (0 residual), Wasserstein-1/Pinsker duality, multi-horizon phase transitions, causal bounds, and 142,456+ empirical observations.",
       pdfUrl: PAPERS_BASE + "kloster_information_geometry/paper.pdf"
     },
     {
@@ -237,7 +237,7 @@
       title: "Decoupled Accessible Volume and Bandpass Variational Slating for Calibrated Recommendation Feeds",
       date: "December 2026",
       group: "spectral",
-      summary: "Derives closed-form Tsallis KKT floor-and-ceiling slates that preserve calibration across 600 simulated users.",
+      summary: "Submitted to JAIR (ID 26659): proves coupled score-calibration warp (ECE 0.0100 vs 0.0388 across 600 users) and BandpassSlate KKT slating with 0.00% tail leak and < 1e-12 cross-runtime parity.",
       pdfUrl: PAPERS_BASE + "accessible_volume_bandpass_slating/paper.pdf"
     },
     {
