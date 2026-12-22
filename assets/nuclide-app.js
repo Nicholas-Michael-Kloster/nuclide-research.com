@@ -1,4 +1,4 @@
-/* Nuclide Research v51 - Digital Research GEM OS Master Portfolio & Interactive Labs Runtime
+/* Nuclide Research v52 - Editorial Academic Press Interactive Runtime
  * Pure vanilla JS under strict CSP (script-src 'self').
  * Zero dynamic code execution, zero persistent browser storage, zero inline style attributes, zero network calls.
  */
@@ -102,546 +102,8 @@
     }
   }
 
-  /* 0. Digital Research GEM AES Menu Bar, 3-Monitor Hardware Switcher, Window Chrome & Shortcuts */
-  function initGemAesDesktop() {
-    var monBtns = document.querySelectorAll("[data-set-monitor]");
-    var fontBtns = document.querySelectorAll("[data-set-font]");
-    var menuRoots = document.querySelectorAll(".gem-menu-item");
-    var monitorReadout = document.getElementById("gem-active-monitor-readout");
-    var toastEl = document.getElementById("gem-status-toast");
-    var toastTimer = null;
-
-    var monitorLabels = {
-      teal: "GEM/3 EGA TEAL (640x350)",
-      sm124: "ATARI SM124 1-BIT MONO (640x400)",
-      crt: "PHOSPHOR CRT DARK (NOCTURNAL)"
-    };
-
-    function showToast(msg) {
-      if (!toastEl) return;
-      toastEl.textContent = msg;
-      if (toastTimer) window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(function () {
-        toastEl.textContent = "";
-      }, 2400);
-    }
-
-    function setMonitor(mode, announce) {
-      var valid = (mode === "sm124" || mode === "crt") ? mode : "teal";
-      document.documentElement.setAttribute("data-gem-monitor", valid);
-      for (var i = 0; i < monBtns.length; i += 1) {
-        var active = monBtns[i].getAttribute("data-set-monitor") === valid;
-        monBtns[i].classList.toggle("is-active", active);
-        monBtns[i].setAttribute("aria-pressed", active ? "true" : "false");
-      }
-      if (monitorReadout) {
-        monitorReadout.textContent = monitorLabels[valid] || monitorLabels.teal;
-      }
-      if (announce) {
-        showToast("MONITOR: " + (monitorLabels[valid] || valid).toUpperCase());
-      }
-      closeAllMenus();
-    }
-
-    function setFontMode(fmode, announce) {
-      var valid = (fmode === "pixel" || fmode === "swiss" || fmode === "roman") ? fmode : "hybrid";
-      document.documentElement.setAttribute("data-gem-font", valid);
-      for (var i = 0; i < fontBtns.length; i += 1) {
-        var active = fontBtns[i].getAttribute("data-set-font") === valid;
-        fontBtns[i].classList.toggle("is-active", active);
-        fontBtns[i].setAttribute("aria-pressed", active ? "true" : "false");
-      }
-      if (announce) {
-        showToast("FONT: " + valid.toUpperCase());
-      }
-      closeAllMenus();
-    }
-
-    function closeAllMenus() {
-      for (var i = 0; i < menuRoots.length; i += 1) {
-        var btn = menuRoots[i].querySelector(".gem-menu-btn");
-        var drop = menuRoots[i].querySelector(".gem-dropdown");
-        if (btn) btn.setAttribute("aria-expanded", "false");
-        if (drop) {
-          drop.classList.add("is-hidden");
-          drop.setAttribute("hidden", "");
-        }
-      }
-    }
-
-    function openMenu(rootItem) {
-      var anyOpen = false;
-      for (var i = 0; i < menuRoots.length; i += 1) {
-        var isTarget = menuRoots[i] === rootItem;
-        var btn = menuRoots[i].querySelector(".gem-menu-btn");
-        var drop = menuRoots[i].querySelector(".gem-dropdown");
-        if (btn) btn.setAttribute("aria-expanded", isTarget ? "true" : "false");
-        if (drop) {
-          drop.classList.toggle("is-hidden", !isTarget);
-          if (isTarget) {
-            drop.removeAttribute("hidden");
-            anyOpen = true;
-          } else {
-            drop.setAttribute("hidden", "");
-          }
-        }
-      }
-      return anyOpen;
-    }
-
-    for (var m = 0; m < menuRoots.length; m += 1) {
-      (function (item) {
-        var btn = item.querySelector(".gem-menu-btn");
-        if (!btn) return;
-        btn.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          var expanded = btn.getAttribute("aria-expanded") === "true";
-          if (expanded) closeAllMenus();
-          else openMenu(item);
-        });
-        item.addEventListener("mouseenter", function () {
-          var alreadyOpen = document.querySelector('.gem-menu-btn[aria-expanded="true"]');
-          if (alreadyOpen && alreadyOpen !== btn) {
-            openMenu(item);
-          }
-        });
-      })(menuRoots[m]);
-    }
-
-    for (var b = 0; b < monBtns.length; b += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          setMonitor(btn.getAttribute("data-set-monitor") || "teal", true);
-        });
-      })(monBtns[b]);
-    }
-
-    for (var f = 0; f < fontBtns.length; f += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          setFontMode(btn.getAttribute("data-set-font") || "hybrid", true);
-        });
-      })(fontBtns[f]);
-    }
-
-    // Optional URL query monitor/font selection (?mon=sm124&font=pixel) with zero browser storage
-    try {
-      var qs = new URLSearchParams(window.location.search || "");
-      var qMon = qs.get("mon");
-      var qFont = qs.get("font");
-      if (qMon === "sm124" || qMon === "crt" || qMon === "teal") setMonitor(qMon, false);
-      if (qFont === "pixel" || qFont === "swiss" || qFont === "roman" || qFont === "hybrid") setFontMode(qFont, false);
-    } catch (e) {}
-
-    // Mobile collapsible GEM Drive Dock toggle
-    var dockToggle = document.getElementById("gem-dock-mobile-toggle");
-    var dockNav = document.getElementById("gem-drive-dock-nav");
-    if (dockToggle && dockNav) {
-      dockToggle.addEventListener("click", function () {
-        var isOpen = dockNav.classList.toggle("is-mobile-open");
-        dockToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        var pill = dockToggle.querySelector(".gem-dock-toggle-pill");
-        if (pill) pill.textContent = isOpen ? "HIDE DRIVES \u25B2" : "SHOW DRIVES \u25BC";
-      });
-    }
-
-    // Real Interactive GEM Window Controls (Shade, Jump-to-Top, Copy Window Anchor)
-    var shadeBtns = document.querySelectorAll("[data-win-shade]");
-    function setWindowShaded(bandEl, btn, shaded) {
-      if (!bandEl) return;
-      bandEl.classList.toggle("is-shaded", shaded);
-      if (btn) {
-        btn.setAttribute("aria-expanded", shaded ? "false" : "true");
-        btn.textContent = shaded ? "\u25BC" : "\u25B2";
-      }
-    }
-    for (var s = 0; s < shadeBtns.length; s += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          var bandEl = btn.closest(".band");
-          if (!bandEl) return;
-          var nextShaded = !bandEl.classList.contains("is-shaded");
-          setWindowShaded(bandEl, btn, nextShaded);
-          showToast(nextShaded ? "WINDOW SHADED" : "WINDOW EXPANDED");
-        });
-      })(shadeBtns[s]);
-    }
-
-    var shadeAllBtns = document.querySelectorAll("[data-win-shade-all]");
-    for (var sa = 0; sa < shadeAllBtns.length; sa += 1) {
-      shadeAllBtns[sa].addEventListener("click", function () {
-        var anyOpen = false;
-        for (var i = 0; i < shadeBtns.length; i += 1) {
-          var bEl = shadeBtns[i].closest(".band");
-          if (bEl && !bEl.classList.contains("is-shaded")) {
-            anyOpen = true;
-            break;
-          }
-        }
-        for (var j = 0; j < shadeBtns.length; j += 1) {
-          setWindowShaded(shadeBtns[j].closest(".band"), shadeBtns[j], anyOpen);
-        }
-        closeAllMenus();
-        showToast(anyOpen ? "ALL WINDOWS SHADED" : "ALL WINDOWS EXPANDED");
-      });
-    }
-
-    var topBtns = document.querySelectorAll("[data-win-top]");
-    for (var tb = 0; tb < topBtns.length; tb += 1) {
-      topBtns[tb].addEventListener("click", function () {
-        var mainEl = document.getElementById("main");
-        if (mainEl && mainEl.scrollIntoView) {
-          mainEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        showToast("DESKTOP TOP");
-      });
-    }
-
-    var copyLinkBtns = document.querySelectorAll("[data-win-copy-link]");
-    for (var cl = 0; cl < copyLinkBtns.length; cl += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          var anchor = btn.getAttribute("data-win-copy-link") || "";
-          if (!anchor) return;
-          var href = (window.location && window.location.protocol && window.location.protocol.indexOf("http") === 0)
-            ? (window.location.origin + window.location.pathname + "#" + anchor)
-            : ("#" + anchor);
-          copyToClipboard(href, function (ok) {
-            showToast(ok ? ("COPIED #" + anchor.toUpperCase()) : "COPY FAILED");
-          });
-        });
-      })(copyLinkBtns[cl]);
-    }
-
-    // Authentic GEM Active Window Focus Switching (Prochnow p. 13: textured titlebar = active window)
-    var gemWindows = Array.prototype.slice.call(
-      document.querySelectorAll("main > section.hero-observatory, main > section.page-top, main > section.band")
-    );
-    function activateGemWindow(winEl) {
-      if (!winEl) return;
-      for (var w = 0; w < gemWindows.length; w += 1) {
-        gemWindows[w].classList.toggle("is-active-win", gemWindows[w] === winEl);
-      }
-    }
-    for (var gw = 0; gw < gemWindows.length; gw += 1) {
-      (function (winEl) {
-        winEl.addEventListener("pointerdown", function () {
-          activateGemWindow(winEl);
-        });
-      })(gemWindows[gw]);
-    }
-
-    // Authentic GEM Full Box (diamond) & Size Box controls + Vertical/Horizontal Rail Prev/Next Window Nav
-    var fullerBtns = document.querySelectorAll("[data-win-fuller], [data-win-sizer]");
-    for (var fb = 0; fb < fullerBtns.length; fb += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          var winEl = btn.closest("section.hero-observatory, section.page-top, section.band");
-          if (!winEl) return;
-          activateGemWindow(winEl);
-          var nowFocused = winEl.classList.toggle("is-focused-win");
-          for (var w = 0; w < gemWindows.length; w += 1) {
-            if (gemWindows[w] !== winEl) gemWindows[w].classList.remove("is-focused-win");
-          }
-          if (nowFocused && winEl.scrollIntoView) {
-            winEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-          showToast(nowFocused ? "WINDOW FOCUSED" : "WINDOW RESTORED");
-        });
-      })(fullerBtns[fb]);
-    }
-
-    var railNavBtns = document.querySelectorAll("[data-win-nav]");
-    for (var rn = 0; rn < railNavBtns.length; rn += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          var winEl = btn.closest("section.hero-observatory, section.page-top, section.band");
-          var curIdx = gemWindows.indexOf(winEl);
-          if (curIdx < 0 || !gemWindows.length) return;
-          var dir = btn.getAttribute("data-win-nav") === "prev" ? -1 : 1;
-          var targetIdx = (curIdx + dir + gemWindows.length) % gemWindows.length;
-          var targetWin = gemWindows[targetIdx];
-          if (targetWin) {
-            if (targetWin.classList.contains("is-shaded")) {
-              setWindowShaded(targetWin, targetWin.querySelector("[data-win-shade]"), false);
-            }
-            activateGemWindow(targetWin);
-            if (targetWin.scrollIntoView) {
-              targetWin.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-            var titleEl = targetWin.querySelector(".gem-win-title-plaque");
-            showToast(titleEl ? ("ACTIVE: " + titleEl.textContent) : "WINDOW SWITCHED");
-          }
-        });
-      })(railNavBtns[rn]);
-    }
-
-    // Authentic GEM View Menu: Show as Icons vs Show as Text (Prochnow p. 18)
-    var dockWrap = document.querySelector(".gem-dock-wrap");
-    var dockViewBtns = document.querySelectorAll("[data-set-dock-view]");
-    function setDockView(mode, announce) {
-      var isText = mode === "text";
-      if (dockWrap) {
-        dockWrap.classList.toggle("gem-dock-text-mode", isText);
-      }
-      for (var i = 0; i < dockViewBtns.length; i += 1) {
-        var active = (dockViewBtns[i].getAttribute("data-set-dock-view") === (isText ? "text" : "icons"));
-        dockViewBtns[i].classList.toggle("is-active", active);
-        dockViewBtns[i].setAttribute("aria-pressed", active ? "true" : "false");
-      }
-      if (announce) showToast(isText ? "VIEW: SHOW AS TEXT" : "VIEW: SHOW AS ICONS");
-      closeAllMenus();
-    }
-    for (var dv = 0; dv < dockViewBtns.length; dv += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          setDockView(btn.getAttribute("data-set-dock-view") || "icons", true);
-        });
-      })(dockViewBtns[dv]);
-    }
-
-    // GEM Desktop Info & Disk Information OUTLINED Dialog Boxes
-    var aboutBtns = document.querySelectorAll("[data-gem-about-trigger]");
-    var aboutBox = document.getElementById("gem-about-alert");
-    var aboutClose = document.getElementById("gem-about-close");
-    function toggleAbout(forceShow) {
-      if (!aboutBox) return;
-      var show = forceShow !== undefined ? forceShow : aboutBox.classList.contains("is-hidden");
-      closeAllMenus();
-      if (show) {
-        aboutBox.classList.remove("is-hidden");
-        aboutBox.removeAttribute("hidden");
-        if (aboutClose) aboutClose.focus();
-      } else {
-        aboutBox.classList.add("is-hidden");
-        aboutBox.setAttribute("hidden", "");
-      }
-    }
-    if (aboutBox) {
-      for (var a = 0; a < aboutBtns.length; a += 1) {
-        aboutBtns[a].addEventListener("click", function () { toggleAbout(true); });
-      }
-      if (aboutClose) {
-        aboutClose.addEventListener("click", function () { toggleAbout(false); });
-      }
-    }
-
-    var diskInfoBtns = document.querySelectorAll("[data-gem-diskinfo-trigger]");
-    var diskInfoBox = document.getElementById("gem-diskinfo-dialog");
-    var diskInfoClose = document.getElementById("gem-diskinfo-close");
-    function toggleDiskInfo(forceShow) {
-      if (!diskInfoBox) return;
-      var show = forceShow !== undefined ? forceShow : diskInfoBox.classList.contains("is-hidden");
-      closeAllMenus();
-      if (show) {
-        diskInfoBox.classList.remove("is-hidden");
-        diskInfoBox.removeAttribute("hidden");
-        if (diskInfoClose) diskInfoClose.focus();
-        showToast("DISK INFORMATION");
-      } else {
-        diskInfoBox.classList.add("is-hidden");
-        diskInfoBox.setAttribute("hidden", "");
-      }
-    }
-    if (diskInfoBox) {
-      for (var di = 0; di < diskInfoBtns.length; di += 1) {
-        diskInfoBtns[di].addEventListener("click", function () { toggleDiskInfo(true); });
-      }
-      if (diskInfoClose) {
-        diskInfoClose.addEventListener("click", function () { toggleDiskInfo(false); });
-      }
-    }
-
-    // Authentic GEM Desk Accessories: CALC.ACC & CLOCK.ACC (Prochnow Fig. 1-14; GEM/3 pp. 7-11..7-13)
-    var calcWin = document.getElementById("gem-acc-calc");
-    var calcDisplay = document.getElementById("gem-calc-display");
-    var calcKeysHost = document.getElementById("gem-calc-keys");
-    var clockWin = document.getElementById("gem-acc-clock");
-    var clockTimeEl = document.getElementById("gem-clock-time");
-    var clockDateEl = document.getElementById("gem-clock-date");
-    var clockModeBtn = document.getElementById("gem-clock-mode");
-    var clockTzBtn = document.getElementById("gem-clock-tz");
-    var clockTimer = null;
-    var clock24 = false;
-    var clockUtc = false;
-
-    function updateAccPills() {
-      var pills = document.querySelectorAll(".gem-acc-pill[data-acc-toggle]");
-      for (var i = 0; i < pills.length; i += 1) {
-        var k = pills[i].getAttribute("data-acc-toggle");
-        var wEl = k === "calc" ? calcWin : clockWin;
-        pills[i].classList.toggle("is-active", Boolean(wEl && !wEl.classList.contains("is-hidden")));
-      }
-    }
-
-    function renderClock() {
-      if (!clockTimeEl || !clockDateEl) return;
-      var now = new Date();
-      var hh = clockUtc ? now.getUTCHours() : now.getHours();
-      var mm = clockUtc ? now.getUTCMinutes() : now.getMinutes();
-      var ss = clockUtc ? now.getUTCSeconds() : now.getSeconds();
-      var mo = (clockUtc ? now.getUTCMonth() : now.getMonth()) + 1;
-      var dd = clockUtc ? now.getUTCDate() : now.getDate();
-      var yr = clockUtc ? now.getUTCFullYear() : now.getFullYear();
-      var pad = function (n) { return n < 10 ? ("0" + n) : String(n); };
-      if (clock24) {
-        clockTimeEl.textContent = pad(hh) + " : " + pad(mm) + " : " + pad(ss) + (clockUtc ? " UTC" : "");
-      } else {
-        var ap = hh >= 12 ? "pm" : "am";
-        var h12 = hh % 12 || 12;
-        clockTimeEl.textContent = pad(h12) + " : " + pad(mm) + " " + ap + (clockUtc ? " UTC" : "");
-      }
-      clockDateEl.textContent = pad(mo) + " / " + pad(dd) + " / " + String(yr);
-    }
-
-    function toggleAccessory(kind, forceShow) {
-      var target = kind === "calc" ? calcWin : clockWin;
-      if (!target) return;
-      var show = forceShow !== undefined ? forceShow : target.classList.contains("is-hidden");
-      closeAllMenus();
-      if (show) {
-        target.classList.remove("is-hidden");
-        target.removeAttribute("hidden");
-        if (kind === "clock") {
-          renderClock();
-          if (!clockTimer) clockTimer = window.setInterval(renderClock, 1000);
-        }
-        showToast(kind === "calc" ? "CALC.ACC OPENED" : "CLOCK.ACC OPENED");
-      } else {
-        target.classList.add("is-hidden");
-        target.setAttribute("hidden", "");
-        if (kind === "clock" && clockTimer) {
-          window.clearInterval(clockTimer);
-          clockTimer = null;
-        }
-      }
-      updateAccPills();
-    }
-
-    if (clockModeBtn) {
-      clockModeBtn.addEventListener("click", function () {
-        clock24 = !clock24;
-        renderClock();
-        showToast(clock24 ? "CLOCK: 24-HOUR" : "CLOCK: 12-HOUR");
-      });
-    }
-    if (clockTzBtn) {
-      clockTzBtn.addEventListener("click", function () {
-        clockUtc = !clockUtc;
-        clockTzBtn.classList.toggle("is-utc", clockUtc);
-        renderClock();
-        showToast(clockUtc ? "CLOCK: UTC TIME" : "CLOCK: LOCAL TIME");
-      });
-    }
-
-    if (calcKeysHost && calcDisplay) {
-      var cState = { cur: "0", acc: null, op: null, fresh: true, mem: 0 };
-      var fmtCalc = function (v) {
-        if (!Number.isFinite(v)) return "ERR";
-        var s = String(Number(v.toPrecision(10)));
-        return s.length > 13 ? v.toExponential(6) : s;
-      };
-      var applyCalcOp = function (a, b, op) {
-        if (op === "+") return a + b;
-        if (op === "-") return a - b;
-        if (op === "*") return a * b;
-        if (op === "/") return b === 0 ? NaN : (a / b);
-        return b;
-      };
-      var pressCalc = function (k) {
-        if (/^[0-9]$/.test(k)) {
-          if (cState.fresh || cState.cur === "0" || cState.cur === "ERR") {
-            cState.cur = k;
-            cState.fresh = false;
-          } else if (cState.cur.length < 13) {
-            cState.cur += k;
-          }
-        } else if (k === ".") {
-          if (cState.fresh) { cState.cur = "0."; cState.fresh = false; }
-          else if (cState.cur.indexOf(".") < 0) cState.cur += ".";
-        } else if (k === "EC") {
-          cState.cur = "0"; cState.fresh = true;
-        } else if (k === "C") {
-          cState.cur = "0"; cState.acc = null; cState.op = null; cState.fresh = true;
-        } else if (k === "+/-") {
-          var nv = -(parseFloat(cState.cur) || 0);
-          cState.cur = fmtCalc(nv);
-        } else if (k === "%") {
-          var pv = parseFloat(cState.cur) || 0;
-          cState.cur = fmtCalc(cState.acc !== null ? (cState.acc * pv / 100) : (pv / 100));
-          cState.fresh = true;
-        } else if (k === "MC") {
-          cState.mem = 0; showToast("CALC MEM CLEARED");
-        } else if (k === "MR") {
-          cState.cur = fmtCalc(cState.mem); cState.fresh = true;
-        } else if (k === "M+") {
-          cState.mem += (parseFloat(cState.cur) || 0); cState.fresh = true;
-        } else if (k === "M-") {
-          cState.mem -= (parseFloat(cState.cur) || 0); cState.fresh = true;
-        } else if (k === "+" || k === "-" || k === "*" || k === "/") {
-          var val = parseFloat(cState.cur) || 0;
-          if (cState.acc !== null && cState.op && !cState.fresh) {
-            cState.acc = applyCalcOp(cState.acc, val, cState.op);
-            cState.cur = fmtCalc(cState.acc);
-          } else {
-            cState.acc = val;
-          }
-          cState.op = k;
-          cState.fresh = true;
-        } else if (k === "=") {
-          if (cState.acc !== null && cState.op) {
-            var rhs = parseFloat(cState.cur) || 0;
-            cState.cur = fmtCalc(applyCalcOp(cState.acc, rhs, cState.op));
-            cState.acc = null;
-            cState.op = null;
-            cState.fresh = true;
-          }
-        }
-        calcDisplay.textContent = cState.cur;
-      };
-      var gemKeySpecs = [
-        "EC", "C", "+/-", "*",
-        "MC", "7", "8", "9", "/",
-        "MR", "4", "5", "6", "+",
-        "M+", "1", "2", "3", "-",
-        "M-", "0", ".", "%", "="
-      ];
-      clearNode(calcKeysHost);
-      for (var gk = 0; gk < gemKeySpecs.length; gk += 1) {
-        (function (label) {
-          var b = makeEl("button", label === "+/-" ? "gem-calc-key gem-calc-key-wide" : "gem-calc-key", label);
-          b.type = "button";
-          b.addEventListener("click", function () { pressCalc(label); });
-          calcKeysHost.appendChild(b);
-        })(gemKeySpecs[gk]);
-      }
-    }
-
-    var accToggles = document.querySelectorAll("[data-acc-toggle]");
-    for (var at = 0; at < accToggles.length; at += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          toggleAccessory(btn.getAttribute("data-acc-toggle") || "calc");
-        });
-      })(accToggles[at]);
-    }
-    var accClosers = document.querySelectorAll("[data-acc-close]");
-    for (var ac = 0; ac < accClosers.length; ac += 1) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          toggleAccessory(btn.getAttribute("data-acc-close") || "calc", false);
-        });
-      })(accClosers[ac]);
-    }
-
-    document.addEventListener("click", function (ev) {
-      if (!ev.target || !ev.target.closest || !ev.target.closest(".gem-menu-item")) {
-        closeAllMenus();
-      }
-    });
-
+  /* 0. Editorial Navigation Helpers: / Search Focus, Embed-Safe Hash Scroll, Escape-to-Clear */
+  function initEditorialShortcuts() {
     function isEditableTarget(el) {
       if (!el || !el.tagName) return false;
       var t = el.tagName.toUpperCase();
@@ -649,50 +111,24 @@
     }
 
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        closeAllMenus();
-        if (aboutBox && !aboutBox.classList.contains("is-hidden")) toggleAbout(false);
-        if (diskInfoBox && !diskInfoBox.classList.contains("is-hidden")) toggleDiskInfo(false);
-        if (calcWin && !calcWin.classList.contains("is-hidden")) toggleAccessory("calc", false);
-        if (clockWin && !clockWin.classList.contains("is-hidden")) toggleAccessory("clock", false);
-        return;
-      }
       if (ev.ctrlKey || ev.metaKey || ev.altKey || isEditableTarget(ev.target)) return;
-      if (ev.key === "1") {
-        setMonitor("teal", true);
-      } else if (ev.key === "2") {
-        setMonitor("sm124", true);
-      } else if (ev.key === "3") {
-        setMonitor("crt", true);
-      } else if (ev.key === "?") {
-        ev.preventDefault();
-        toggleAbout();
-      } else if (ev.key === "i" || ev.key === "I") {
-        ev.preventDefault();
-        toggleDiskInfo();
-      } else if (ev.key === "c" || ev.key === "C") {
-        ev.preventDefault();
-        toggleAccessory("calc");
-      } else if (ev.key === "t" || ev.key === "T") {
-        ev.preventDefault();
-        toggleAccessory("clock");
-      } else if (ev.key === "/") {
+      if (ev.key === "/") {
         var searchEl =
           document.getElementById("repos-search-input") ||
           document.getElementById("ai-posts-search") ||
           document.getElementById("monograph-search") ||
+          document.getElementById("certs-search") ||
+          document.getElementById("ablation-updates-search") ||
           document.getElementById("sister-route-input") ||
           document.getElementById("ai-plat-search");
         if (searchEl) {
           ev.preventDefault();
           searchEl.focus();
           if (searchEl.scrollIntoView) searchEl.scrollIntoView({ behavior: "smooth", block: "center" });
-          showToast("SEARCH FOCUSED");
         }
       }
     });
 
-    // Embed-safe smooth #hash scrolling inside sandboxed Google Sites iframes (auto-unshades & activates target GEM windows)
     var hashLinks = document.querySelectorAll('a[href^="#"]');
     for (var h = 0; h < hashLinks.length; h += 1) {
       (function (lnk) {
@@ -702,14 +138,6 @@
             var targetEl = document.getElementById(rawHref.slice(1));
             if (targetEl) {
               ev.preventDefault();
-              closeAllMenus();
-              var parentBand = targetEl.classList.contains("band") ? targetEl : targetEl.closest(".band");
-              if (parentBand) {
-                if (parentBand.classList.contains("is-shaded")) {
-                  setWindowShaded(parentBand, parentBand.querySelector("[data-win-shade]"), false);
-                }
-                activateGemWindow(parentBand);
-              }
               targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
             }
           }
@@ -717,7 +145,6 @@
       })(hashLinks[h]);
     }
 
-    // Postel's Law: pressing Escape inside any search input clears the query immediately
     var searchInputs = document.querySelectorAll('input[type="search"]');
     for (var sq = 0; sq < searchInputs.length; sq += 1) {
       (function (inp) {
@@ -727,7 +154,6 @@
             ev.stopPropagation();
             inp.value = "";
             inp.dispatchEvent(new Event("input", { bubbles: true }));
-            showToast("SEARCH CLEARED");
           }
         });
       })(searchInputs[sq]);
@@ -1470,6 +896,240 @@
       }
       updateColor6dLab();
     }
+
+    /* 2g. Lab 06: Multi-Agent Semantic Collapse Simulator (EQ-09 compose EQ-15 + Bicameral Gate) */
+    var kongTmax = document.getElementById("eq-kong-tmax");
+    var kongTemp = document.getElementById("eq-kong-temp");
+    var kongSyns = document.getElementById("eq-kong-syns");
+    var kongFloor = document.getElementById("eq-kong-floor");
+    var kongReset = document.getElementById("eq-kong-reset");
+    var kongOut = document.getElementById("eq-kong-out");
+    var kongSvg = document.getElementById("eq-kong-svg");
+
+    function updateKongCollapseLab() {
+      if (!kongTmax || !kongTemp || !kongSyns || !kongFloor) return;
+      var tmax = clamp(parseFloat(kongTmax.value || "0.20"), 0.10, 0.50);
+      var temp = clamp(parseFloat(kongTemp.value || "1.10"), 0.60, 2.00);
+      var syns = Math.max(2, Math.min(12, parseInt(kongSyns.value || "8", 10) || 8));
+      var vFloor = clamp(parseFloat(kongFloor.value || "1.30"), 1.05, 2.50);
+
+      var elTmaxV = document.getElementById("eq-kong-tmax-val");
+      var elTempV = document.getElementById("eq-kong-temp-val");
+      var elSynsV = document.getElementById("eq-kong-syns-val");
+      var elFloorV = document.getElementById("eq-kong-floor-val");
+      if (elTmaxV) elTmaxV.textContent = tmax.toFixed(2);
+      if (elTempV) elTempV.textContent = temp.toFixed(2);
+      if (elSynsV) elSynsV.textContent = String(syns);
+      if (elFloorV) elFloorV.textContent = vFloor.toFixed(2);
+
+      var nClusters = 24;
+      var nTokens = nClusters * syns;
+      var nRounds = 300;
+      var tauFloor = 0.02;
+      var diffT = 0.85;
+
+      function seededRand(seed) {
+        var s = seed >>> 0;
+        return function () {
+          s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      var baseQ = [];
+      var rInit = seededRand(20261221);
+      for (var c0 = 0; c0 < nClusters; c0 += 1) {
+        var cq0 = 3.2 - 1.35 * Math.log(1 + c0);
+        for (var s0 = 0; s0 < syns; s0 += 1) {
+          baseQ.push(cq0 + (rInit() - 0.5) * 0.28);
+        }
+      }
+
+      function heatTraceFromProbs(probs) {
+        var counts = {};
+        var tail = 0;
+        for (var i = 0; i < probs.length; i += 1) {
+          var p = probs[i];
+          if (p > tauFloor) {
+            var cl = Math.floor(i / syns);
+            counts[cl] = (counts[cl] || 0) + 1;
+          } else if (p > 0) {
+            tail += p;
+          }
+        }
+        var v = 0;
+        for (var k in counts) {
+          if (Object.prototype.hasOwnProperty.call(counts, k)) {
+            var kc = counts[k];
+            v += 1.0 + (kc - 1) * Math.exp(-diffT * kc);
+          }
+        }
+        return { v: v, tail: tail };
+      }
+
+      function simPolicy(mode, seed) {
+        var rand = seededRand(seed);
+        var cReinf = [];
+        var sRec = [];
+        for (var ci = 0; ci < nClusters; ci += 1) cReinf.push(0);
+        for (var ti = 0; ti < nTokens; ti += 1) sRec.push(0);
+        var vSeries = [];
+        var tailSumLate = 0;
+        var vSumLate = 0;
+        var seenTok = {};
+        var seenCount = 0;
+        var streak = 0;
+        var haltRound = null;
+
+        for (var r = 0; r < nRounds; r += 1) {
+          var qT = new Array(nTokens);
+          for (var i = 0; i < nTokens; i += 1) {
+            qT[i] = baseQ[i] + cReinf[Math.floor(i / syns)] - 0.55 * sRec[i];
+          }
+          var probs = new Array(nTokens);
+          if (mode === "softmax") {
+            var mx = -1e9;
+            for (var a = 0; a < nTokens; a += 1) {
+              var sc = qT[a] / temp;
+              if (sc > mx) mx = sc;
+            }
+            var sm = 0;
+            for (var b = 0; b < nTokens; b += 1) {
+              probs[b] = Math.exp(qT[b] / temp - mx);
+              sm += probs[b];
+            }
+            for (var d = 0; d < nTokens; d += 1) probs[d] /= sm;
+          } else if (mode === "token_kkt") {
+            var resT = solveCappedTsallis(qT, 2.0, 0.35, tauFloor, tmax);
+            probs = resT.probs;
+          } else {
+            var qCl = new Array(nClusters);
+            var bestSyn = new Array(nClusters);
+            for (var c = 0; c < nClusters; c += 1) {
+              var mxc = -1e9;
+              var bIdx = 0;
+              for (var s = 0; s < syns; s += 1) {
+                var qv = qT[c * syns + s];
+                if (qv > mxc) { mxc = qv; bIdx = s; }
+              }
+              var sumE = 0;
+              for (var s2 = 0; s2 < syns; s2 += 1) sumE += Math.exp(qT[c * syns + s2] - mxc);
+              qCl[c] = mxc + Math.log(sumE);
+              bestSyn[c] = bIdx;
+            }
+            var resC = solveCappedTsallis(qCl, 2.0, 0.35, tauFloor, tmax);
+            for (var z = 0; z < nTokens; z += 1) probs[z] = 0;
+            for (var c2 = 0; c2 < nClusters; c2 += 1) {
+              if (resC.probs[c2] > 0) probs[c2 * syns + bestSyn[c2]] = resC.probs[c2];
+            }
+          }
+
+          var ht = heatTraceFromProbs(probs);
+          vSeries.push(ht.v);
+          if (r >= nRounds - 50) {
+            vSumLate += ht.v;
+            tailSumLate += ht.tail;
+          }
+          if (ht.v <= vFloor) {
+            streak += 1;
+            if (haltRound === null && streak >= 4) haltRound = r + 1;
+          } else {
+            streak = 0;
+          }
+
+          var u = rand();
+          var acc = 0;
+          var picked = nTokens - 1;
+          for (var pIdx = 0; pIdx < nTokens; pIdx += 1) {
+            acc += probs[pIdx];
+            if (u <= acc) { picked = pIdx; break; }
+          }
+          if (!seenTok[picked]) { seenTok[picked] = 1; seenCount += 1; }
+          var pCl = Math.floor(picked / syns);
+          for (var c3 = 0; c3 < nClusters; c3 += 1) cReinf[c3] *= 0.92;
+          cReinf[pCl] += 0.34;
+          for (var t3 = 0; t3 < nTokens; t3 += 1) sRec[t3] *= 0.80;
+          sRec[picked] += 1.35;
+        }
+        return {
+          series: vSeries,
+          lateV: vSumLate / 50,
+          lateTailPct: 100 * (tailSumLate / 50),
+          lexPct: 100 * (seenCount / nTokens),
+          haltRound: haltRound
+        };
+      }
+
+      var simSoft = simPolicy("softmax", 20261221);
+      var simTok = simPolicy("token_kkt", 20261423);
+      var simClust = simPolicy("cluster_kkt", 20261524);
+      var savedPct = simSoft.haltRound ? (100 * (nRounds - simSoft.haltRound) / nRounds) : 0;
+
+      if (kongSvg) {
+        var maxV = Math.max(6.5, Math.ceil(1 / tmax) + 1.2);
+        function pathFor(arr) {
+          var pts = [];
+          for (var i = 0; i < arr.length; i += 3) {
+            var x = 16 + (i / (nRounds - 1)) * 392;
+            var y = 128 - clamp(arr[i] / maxV, 0, 1) * 108;
+            pts.push((i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1));
+          }
+          return pts.join(" ");
+        }
+        var floorY = 128 - clamp(vFloor / maxV, 0, 1) * 108;
+        var haltMark = "";
+        if (simSoft.haltRound) {
+          var hx = 16 + ((simSoft.haltRound - 1) / (nRounds - 1)) * 392;
+          haltMark =
+            '<line x1="' + hx.toFixed(1) + '" y1="18" x2="' + hx.toFixed(1) + '" y2="128" stroke="#53A4C2" stroke-width="1.3" stroke-dasharray="3 3"/>' +
+            '<text x="' + Math.min(315, hx + 4).toFixed(1) + '" y="30" fill="#53A4C2" font-size="9" font-family="ui-monospace,monospace">Halt R' + simSoft.haltRound + '</text>';
+        }
+        kongSvg.innerHTML =
+          '<rect x="0" y="0" width="420" height="146" fill="#0F131B"/>' +
+          '<line x1="16" y1="128" x2="408" y2="128" stroke="#334155" stroke-width="1"/>' +
+          '<line x1="16" y1="' + floorY.toFixed(1) + '" x2="408" y2="' + floorY.toFixed(1) + '" stroke="#B8295E" stroke-width="1" stroke-dasharray="4 3"/>' +
+          haltMark +
+          '<path d="' + pathFor(simSoft.series) + '" fill="none" stroke="#EF4444" stroke-width="1.6"/>' +
+          '<path d="' + pathFor(simTok.series) + '" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 2"/>' +
+          '<path d="' + pathFor(simClust.series) + '" fill="none" stroke="#4FD1C5" stroke-width="2.2"/>' +
+          '<text x="18" y="14" fill="#4FD1C5" font-size="9" font-family="ui-monospace,monospace">Teal: Cluster KKT | Amber: Token KKT | Red: Softmax</text>' +
+          '<text x="18" y="141" fill="#94A3B8" font-size="8.5" font-family="ui-monospace,monospace">Round 1 -> 300 (24 clusters x ' + syns + ' synonyms) | V_floor=' + vFloor.toFixed(2) + '</text>';
+      }
+
+      if (kongOut) {
+        renderMetricsOutput(
+          kongOut,
+          [
+            { label: "Cluster KKT Late V_{tau,t}", value: simClust.lateV.toFixed(2) + " clusters" },
+            { label: "Cluster KKT Tail Leak", value: simClust.lateTailPct.toFixed(2) + "%" },
+            { label: "Token KKT (Synonym Bypass)", value: simTok.lateV.toFixed(2) + " clusters" },
+            { label: "Softmax Late V_{tau,t}", value: simSoft.lateV.toFixed(2) + " clusters" },
+            { label: "Bicameral Gate Halt Round", value: simSoft.haltRound ? ("Round " + simSoft.haltRound + " / 300") : "No Halt" },
+            { label: "Wasted Loop Tokens Saved", value: savedPct.toFixed(1) + "%" }
+          ],
+          "Guaranteed meaning clusters >= ceil(1/tau_max) = " + Math.ceil(1 / tmax - 1e-9) +
+          ". Softmax lexical coverage reached " + simSoft.lexPct.toFixed(1) + "% despite semantic collapse."
+        );
+      }
+    }
+
+    if (kongTmax && kongTemp && kongSyns && kongFloor) {
+      var kongInputs = [kongTmax, kongTemp, kongSyns, kongFloor];
+      for (var ki = 0; ki < kongInputs.length; ki += 1) {
+        kongInputs[ki].addEventListener("input", updateKongCollapseLab);
+        kongInputs[ki].addEventListener("change", updateKongCollapseLab);
+      }
+      if (kongReset) {
+        kongReset.addEventListener("click", function () {
+          kongTmax.value = "0.20";
+          kongTemp.value = "1.10";
+          kongSyns.value = "8";
+          kongFloor.value = "1.30";
+          updateKongCollapseLab();
+        });
+      }
+      updateKongCollapseLab();
+    }
   }
 
   /* 3. 39-Monograph Archive (/research/) */
@@ -1488,7 +1148,7 @@
       sortBtn.addEventListener("click", function () {
         var cur = sortBtn.getAttribute("data-sort-dir") === "desc" ? "asc" : "desc";
         sortBtn.setAttribute("data-sort-dir", cur);
-        sortBtn.textContent = cur === "desc" ? "Order: #39 -> #01" : "Order: #01 -> #39";
+        sortBtn.textContent = cur === "desc" ? "Order: #40 -> #01" : "Order: #01 -> #40";
         var list = Array.prototype.slice.call(grid.querySelectorAll("[data-paper-id]"));
         list.sort(function (a, b) {
           var ia = parseInt(a.getAttribute("data-paper-id") || "0", 10);
@@ -2180,7 +1840,7 @@
           bullets: [
             "6 assigned CVEs (CVE-2026-76420 CVSS 9.0 Critical, CVE-2025-4364 CISA ICS CVSS 8.7, CVE-2026-76412 CVSS 8.5, CVE-2026-76413 CVSS 8.5, CVE-2026-76447, CVE-2026-20241) + 4 Cisco ISE hardening credits.",
             "Architected ABLATION + GEM + Side-by-Side Security OS: 39+ ISAs & containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut + Qwen4 white-box gate (91.26% token reduction).",
-            "Architected Zoe & 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 5,774x-7,249x MRK folding, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 39 open monographs (#01-#39), and Dorothy 240,376-triangle 3D Brain Observatory.",
+            "Architected Zoe & 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 5,774x-7,249x MRK folding, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 40 open monographs (#01-#40), and Dorothy 240,376-triangle 3D Brain Observatory.",
             "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 deep-dive Nuclide Wires and 515 redacted field reports.",
             "U.S. Army Staff Sergeant combat veteran (11B3O, 2015-2023, 2x Afghanistan deployments, ARCOM w/ Combat C Device), former Louisiana GETS/WPS Administrator, and 126 verified credentials across DoD DC3 (62 completed / 109 enrolled rows), CISA/INL ICS (17), FEMA EMI (22, 6.90 CEUs), TEEX (6 certified), DCSA/CDSE, DAU, and CompTIA Network+."
           ]
@@ -2199,7 +1859,7 @@
           headline: "Principal AI Safety, Operational Metacognition & Infrastructure Security Architect",
           focus: "Replaces tail-sensitive runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis bandpass slating, selective abstention gates, and zero-telemetry local inference.",
           bullets: [
-            "Authored 39 open monographs (#01-#39) and 16 SymPy machine-checked theorems resolving the 4.26x runtime Shannon entropy tail inversion across 142,456+ observations.",
+            "Authored 40 open monographs (#01-#40) and 20 SymPy machine-checked theorems resolving the 4.26x runtime Shannon entropy tail inversion and multi-LLM semantic collapse across 142,456+ observations.",
             "Built zoe-metacog-gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing), Qwen4-35B-A3B (:8088, top_logprobs=16) CFG min-cut gate (91.26% token reduction), and the 6-engine inverse spine (7/7 SHA-384 live proofs, 81.25% sparse-support compression at 0 error).",
             "Mapped 33 AI/LLM infrastructure categories across 111 platforms (515 field reports + 12 Wires covering MLflow RCE, RAG multitenancy, slopsquatting, sleeper weights, and GPU Operator isolation)."
           ]
@@ -2854,7 +2514,7 @@
           postsCount.textContent = "Matching " + filtered.length + " of " + infra.posts.length + " field reports (showing " + (filtered.length ? (start + 1) : 0) + "-" + end + ")";
         }
         if (pageInfo) {
-          pageInfo.textContent = "GEM Window Page " + (curPage + 1) + " of " + totalPages;
+          pageInfo.textContent = "Page " + (curPage + 1) + " of " + totalPages;
         }
         if (prevBtn) prevBtn.disabled = curPage <= 0;
         if (nextBtn) nextBtn.disabled = curPage >= totalPages - 1;
@@ -3144,677 +2804,7 @@
     renderStream();
   }
 
-  /* 13. Floating GEM OS ZOE Pop-Up Live LLM, Kokoro Voice & Site Agent (All 11 Pages) */
-  function initZoePopupAgent() {
-    if (document.getElementById("zoe-popup-fab")) return;
-
-    var ZOE_BEACON_URL = "https://api.github.com/gists/471c228fc5f607938b750c9240af8108";
-    var isLiveOrigin = window.location.protocol === "https:";
-    var liveState = {
-      status: "idle", // idle | connecting | online | offline
-      baseUrl: "",
-      voiceUrl: "",
-      model: "",
-      voiceReady: false,
-      busy: false,
-      voiceAuto: false,
-      activeAudio: null
-    };
-
-    var navMap = {};
-    var navLinks = document.querySelectorAll("nav.site-nav a, .gem-drive-dock a");
-    for (var n = 0; n < navLinks.length; n += 1) {
-      var a = navLinks[n];
-      var href = a.getAttribute("href") || "";
-      var txt = (a.textContent || "").toLowerCase();
-      if (href.indexOf("projects") !== -1 || txt.indexOf("software") !== -1) navMap.software = href;
-      else if (href.indexOf("ablation") !== -1) navMap.ablation = href;
-      else if (href.indexOf("ai-infra") !== -1) navMap.aiinfra = href;
-      else if (href.indexOf("portfolio") !== -1) navMap.portfolio = href;
-      else if (href.indexOf("certifications") !== -1) navMap.certifications = href;
-      else if (href.indexOf("research") !== -1) navMap.research = href;
-      else if (href.indexOf("equations") !== -1) navMap.equations = href;
-      else if (href.indexOf("evidence") !== -1) navMap.evidence = href;
-      else if (href.indexOf("capabilities") !== -1) navMap.capabilities = href;
-      else if (href.indexOf("about") !== -1) navMap.about = href;
-      else if (href.indexOf("zoe") !== -1) navMap.zoe = href;
-      else if (txt.indexOf("desktop") !== -1) navMap.home = href;
-    }
-    var isExternalNav = function (u) {
-      return Boolean(u && (u.indexOf("https://") === 0 || u.indexOf("http://") === 0));
-    };
-
-    var corePrograms = [
-      { name: "BARE", slug: "bare", desc: "Memory-safe Rust binary analysis and structured binary format engine (MIT/Apache, NIST SP 800-218 SSDF)." },
-      { name: "aimap", slug: "aimap", desc: "Fast Go vulnerability and exposure scanner for AI and machine-learning infrastructure." },
-      { name: "ablation", slug: "ablation", desc: "ABLATION + GEM static and symbolic RE platform across 39+ ISAs, 343+ passes, and 7/7 inverse spine." },
-      { name: "Zoe", slug: "zoe", desc: "Unified local-first white-box cognitive workstation, 9-Sister Honeycomb OS, 17 equations, and 27-model local constellation." },
-      { name: "kevlar", slug: "kevlar", desc: "Fail-closed zero-trust Model Context Protocol (MCP) firewall and Content Disarm & Reconstruction proxy." },
-      { name: "cerotto", slug: "cerotto", desc: "Read-only DFIR forensic artifact carver and SHA-384 Merkle evidence ledger." },
-      { name: "SafeConvert", slug: "safeconvert", desc: "Zero-network humanitarian personal-safety converter with AES-256-GCM vault." },
-      { name: "metrix", slug: "metrix", desc: "Evidence-first inventory and navigation tool for large reverse-engineering directories." },
-      { name: "fieldwork", slug: "fieldwork", desc: "CLI research portfolio and problem-matcher across Nuclide Research systems." },
-      { name: "det", slug: "det", desc: "Download Everything Tool multi-accelerator archival media wrapper." },
-      { name: "white-bronco", slug: "white-bronco", desc: "Coordinated vulnerability disclosure (CVD) field guide and PSIRT submission helper." },
-      { name: "guiai-lab", slug: "guiai-lab", desc: "Native GEM/GTK workbench for agent-guided reverse-engineering sessions." }
-    ];
-
-    var sisters = [
-      { name: "Zoe (0,0)", kw: ["zoe", "council", "architecture", "synthesis", "overview"], role: "Central Coordinator & Constitutional Lead" },
-      { name: "Gemma (0,-1)", kw: ["gem", "ui", "design", "svg", "font", "layout", "vector"], role: "GEM 3.0 VDI Vectors & Layout" },
-      { name: "Tosi (1,-1)", kw: ["linux", "os", "uefi", "daemon", "ablation", "pipeline", "binary", "bare"], role: "Systems, UEFI OS & Binary Pipelines" },
-      { name: "Mono (2,-1)", kw: ["security", "audit", "firewall", "kevlar", "cerotto", "verify", "sha", "safety"], role: "1-Bit Formal Verifier & Safety Firewall" },
-      { name: "Tetra (1,0)", kw: ["3d", "cad", "mri", "brain", "hardware", "isa", "ibm", "aimap"], role: "3D Biomechanics, CAD & Multi-ISA Lattice" },
-      { name: "Eliza (0,1)", kw: ["offline", "fast", "edge", "fallback", "zero", "eliza"], role: "Gear-1 Offline Safe-Mode Companion" },
-      { name: "Sage (-1,1)", kw: ["math", "equation", "proof", "kloster", "paper", "theorem", "model"], role: "Exact Symbolic Math & Calibration" },
-      { name: "Flora (-2,1)", kw: ["bio", "botanical", "protein", "medgemma", "glioma", "sequence"], role: "Preclinical Computational Biology (Advisory Only)" },
-      { name: "Lumen (-1,0)", kw: ["voice", "audio", "optics", "fieldglass", "whisper", "midi"], role: "Spectral Optics & Local Audio Studio" }
-    ];
-
-    var fab = makeEl("button", "zoe-popup-fab", "ZOE (\u25e0 \u25e1 \u25e0) TALK");
-    fab.id = "zoe-popup-fab";
-    fab.type = "button";
-    fab.setAttribute("aria-expanded", "false");
-    fab.setAttribute("aria-controls", "zoe-popup-win");
-
-    var win = makeEl("aside", "zoe-popup-win");
-    win.id = "zoe-popup-win";
-    win.setAttribute("aria-label", "Talk to Zoe Live LLM and Site Navigation Agent");
-    win.hidden = true;
-
-    var bar = makeEl("div", "zoe-popup-bar");
-    var barTitleWrap = makeEl("span", "zoe-popup-title");
-    var statusLed = makeEl("span", "zoe-popup-led", "");
-    var barTitleTxt = makeEl("span", "", "ZOE (\u25e0 \u25e1 \u25e0) TALK");
-    barTitleWrap.appendChild(statusLed);
-    barTitleWrap.appendChild(barTitleTxt);
-
-    var barControls = makeEl("div", "zoe-popup-bar-btns");
-    var voiceBtn = makeEl("button", "zoe-popup-ctl", "VOICE: OFF");
-    voiceBtn.type = "button";
-    voiceBtn.title = "Toggle spoken Zoe voice replies (Kokoro neural voice or browser speech)";
-
-    var callLink = makeEl("a", "zoe-popup-ctl zoe-popup-call", "MIC CALL");
-    callLink.target = "_blank";
-    callLink.rel = "noopener noreferrer";
-    callLink.title = "Open Fullscreen Live Microphone + Kokoro Voice Call with Zoe";
-    callLink.hidden = true;
-
-    var liveBtn = makeEl("button", "zoe-popup-ctl", "LIVE");
-    liveBtn.type = "button";
-    liveBtn.title = "Connect to Live Zoe Gemma 4 + Kokoro Voice gateway";
-    liveBtn.hidden = isLiveOrigin;
-
-    var closeBtn = makeEl("button", "zoe-popup-close", "[X]");
-    closeBtn.type = "button";
-    closeBtn.setAttribute("aria-label", "Close Zoe Agent Popup");
-
-    barControls.appendChild(voiceBtn);
-    barControls.appendChild(callLink);
-    barControls.appendChild(liveBtn);
-    barControls.appendChild(closeBtn);
-    bar.appendChild(barTitleWrap);
-    bar.appendChild(barControls);
-    win.appendChild(bar);
-
-    var body = makeEl("div", "zoe-popup-body");
-    var chips = makeEl("div", "zoe-popup-chips");
-    var quickPrompts = [
-      ["Say Hi to Zoe", "Hey Zoe! Introduce yourself and tell me what Nuclide Research builds."],
-      ["Ablation Updates", "Show latest Ablation updates"],
-      ["BARE & aimap", "Find BARE and aimap software downloads"],
-      ["17 Equations", "Explain Equation 16 and Accessible Volume"],
-      ["Switch SM124", "Switch monitor to Atari SM124"],
-      ["2026 Models", "List new Google and Alibaba local models"]
-    ];
-    for (var qi = 0; qi < quickPrompts.length; qi += 1) {
-      (function (label, promptText) {
-        var cbtn = makeEl("button", "zoe-popup-chip", label);
-        cbtn.type = "button";
-        cbtn.addEventListener("click", function () {
-          handleQuery(promptText);
-        });
-        chips.appendChild(cbtn);
-      })(quickPrompts[qi][0], quickPrompts[qi][1]);
-    }
-    body.appendChild(chips);
-
-    var feed = makeEl("div", "zoe-popup-feed");
-    feed.setAttribute("aria-live", "polite");
-    body.appendChild(feed);
-
-    var form = makeEl("form", "zoe-popup-form");
-    var inp = makeEl("input", "zoe-popup-input");
-    inp.type = "text";
-    inp.maxLength = 600;
-    inp.placeholder = "Talk to Zoe - ask anything, navigate, or find downloads...";
-    inp.setAttribute("aria-label", "Talk to Zoe");
-    var sendBtn = makeEl("button", "software-dl-btn", "Send");
-    sendBtn.type = "submit";
-    form.appendChild(inp);
-    form.appendChild(sendBtn);
-    body.appendChild(form);
-
-    var foot = makeEl(
-      "div",
-      "zoe-popup-foot",
-      "Zoe Gear-1 ready (auto-connects Live Gemma 4 + Kokoro on https) | advisory_only=True | clinical_action_authorized=False | cure_claim=False"
-    );
-    body.appendChild(foot);
-    win.appendChild(body);
-    document.body.appendChild(fab);
-    document.body.appendChild(win);
-
-    var history = [
-      {
-        role: "zoe",
-        text: "Hi! I am Zoe. Talk to me naturally about Nuclide Research, ask me to find downloadable software like BARE or aimap, check Ablation updates, explain any of the 17 equations, or switch your GEM OS monitor!",
-        meta: "Zoe (0,0)",
-        actions: []
-      }
-    ];
-
-    function updateStatusUI() {
-      statusLed.classList.remove("is-online", "is-connecting");
-      if (liveState.status === "online") {
-        statusLed.classList.add("is-online");
-        barTitleTxt.textContent = "ZOE (\u25e0 \u25e1 \u25e0) LIVE LLM";
-        callLink.href = liveState.voiceUrl || (liveState.baseUrl + "/voice");
-        callLink.hidden = false;
-        liveBtn.hidden = true;
-        foot.textContent =
-          "LIVE " + (liveState.model || "Gemma 4") + (liveState.voiceReady ? " + Kokoro Voice" : "") +
-          " | advisory_only=True | clinical_action_authorized=False | cure_claim=False";
-      } else if (liveState.status === "connecting") {
-        statusLed.classList.add("is-connecting");
-        barTitleTxt.textContent = "ZOE (\u25e0 \u25e1 \u25e0) CONNECTING...";
-        foot.textContent = "Connecting to live Zoe LLM + Kokoro Voice (Gear-1 ready)...";
-      } else {
-        barTitleTxt.textContent = "ZOE (\u25e0 \u25e1 \u25e0) GEAR-1";
-        callLink.hidden = true;
-        liveBtn.hidden = false;
-        liveBtn.textContent = "RETRY LIVE";
-        foot.textContent =
-          "Gear-1 Offline-Safe Site Agent | advisory_only=True | clinical_action_authorized=False | cure_claim=False";
-      }
-    }
-
-    function stopSpeech() {
-      if (liveState.activeAudio) {
-        try { liveState.activeAudio.pause(); } catch (e) {}
-        liveState.activeAudio = null;
-      }
-      if (window.speechSynthesis) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-    }
-
-    function speakBrowserFallback(text) {
-      if (!window.speechSynthesis || !text) return;
-      try {
-        var u = new SpeechSynthesisUtterance(text.slice(0, 320));
-        u.rate = 1.03;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    }
-
-    function speakReply(text) {
-      stopSpeech();
-      if (!text) return;
-      if (liveState.status === "online" && liveState.voiceReady && liveState.baseUrl) {
-        fetch(liveState.baseUrl + "/api/public/zoe-speak", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: text.slice(0, 350) })
-        })
-          .then(function (r) {
-            if (!r.ok) throw new Error("tts " + r.status);
-            return r.blob();
-          })
-          .then(function (blob) {
-            var url = URL.createObjectURL(blob);
-            var au = new Audio(url);
-            liveState.activeAudio = au;
-            au.onended = function () { URL.revokeObjectURL(url); };
-            au.onerror = function () { URL.revokeObjectURL(url); speakBrowserFallback(text); };
-            return au.play();
-          })
-          .catch(function () {
-            speakBrowserFallback(text);
-          });
-      } else {
-        speakBrowserFallback(text);
-      }
-    }
-
-    function fetchWithTimeout(url, opts, ms) {
-      return new Promise(function (resolve, reject) {
-        var done = false;
-        var timer = setTimeout(function () {
-          if (!done) {
-            done = true;
-            reject(new Error("timeout"));
-          }
-        }, ms);
-        fetch(url, opts || {})
-          .then(function (r) {
-            if (!done) {
-              done = true;
-              clearTimeout(timer);
-              resolve(r);
-            }
-          })
-          .catch(function (err) {
-            if (!done) {
-              done = true;
-              clearTimeout(timer);
-              reject(err);
-            }
-          });
-      });
-    }
-
-    function connectLiveZoe() {
-      if (liveState.status === "connecting" || liveState.status === "online") {
-        return Promise.resolve(liveState.status === "online");
-      }
-      liveState.status = "connecting";
-      updateStatusUI();
-
-      return fetchWithTimeout(ZOE_BEACON_URL, { headers: { Accept: "application/vnd.github+json" } }, 4000)
-        .then(function (r) {
-          if (!r.ok) throw new Error("beacon " + r.status);
-          return r.json();
-        })
-        .then(function (gist) {
-          var f = gist && gist.files && gist.files["zoe-live-beacon.json"];
-          if (!f || !f.content) throw new Error("no beacon content");
-          var b = JSON.parse(f.content);
-          if (!b || !b.live_url || b.online === false) throw new Error("beacon offline");
-          var candidate = String(b.live_url).replace(/\/+$/, "");
-          if (candidate.indexOf("https://") !== 0) throw new Error("non-https beacon");
-          return fetchWithTimeout(candidate + "/api/public/health", {}, 4000)
-            .then(function (hr) {
-              if (!hr.ok) throw new Error("health " + hr.status);
-              return hr.json();
-            })
-            .then(function (h) {
-              if (!h || !h.ok) throw new Error("ollama not ready");
-              liveState.baseUrl = candidate;
-              liveState.voiceUrl = b.voice_url || (candidate + "/voice");
-              liveState.model = h.model || "gemma4";
-              liveState.voiceReady = Boolean(h.voice_ready);
-              liveState.status = "online";
-              updateStatusUI();
-              return true;
-            });
-        })
-        .catch(function () {
-          liveState.status = "offline";
-          updateStatusUI();
-          return false;
-        });
-    }
-
-    function switchMonitor(mode) {
-      var btn = document.querySelector('[data-set-monitor="' + mode + '"]');
-      if (btn) btn.click();
-    }
-
-    function programHref(slug) {
-      var base = navMap.software || "projects/index.html";
-      return base + (base.indexOf("?") === -1 ? "?program=" : "&program=") + encodeURIComponent(slug);
-    }
-
-    function mapServerActions(rawActions) {
-      var out = [];
-      if (!rawActions || !rawActions.length) return out;
-      for (var i = 0; i < rawActions.length; i += 1) {
-        var a = rawActions[i];
-        if (!a || !a.label) continue;
-        if (a.monitor) {
-          (function (mode, lbl, isPri) {
-            out.push({ label: lbl, primary: isPri, onClick: function () { switchMonitor(mode); } });
-          })(a.monitor, a.label, Boolean(a.primary));
-        } else if (a.href) {
-          out.push({ label: a.label, href: a.href, external: Boolean(a.external), primary: Boolean(a.primary) });
-        } else if (a.page) {
-          var href = a.program ? programHref(a.program) : (navMap[a.page] || navMap.home || "index.html");
-          if (a.hash && href.indexOf("#") === -1) href += a.hash;
-          out.push({ label: a.label, href: href, external: isExternalNav(href), primary: Boolean(a.primary) });
-        }
-      }
-      return out;
-    }
-
-    function renderFeed() {
-      clearNode(feed);
-      var slice = history.slice(-3);
-      for (var i = 0; i < slice.length; i += 1) {
-        var m = slice[i];
-        var box = makeEl("div", "zoe-popup-msg " + (m.role === "user" ? "zoe-popup-msg-user" : "zoe-popup-msg-zoe"));
-        var prefix = m.role === "user" ? "YOU > " : ("ZOE" + (m.meta ? " [" + m.meta + "]" : "") + " > ");
-        box.appendChild(makeEl("div", "", prefix + m.text));
-
-        if (m.role !== "user" && !m.pending) {
-          var aRow = makeEl("div", "zoe-popup-actions");
-          (function (spokenText) {
-            var spk = makeEl("button", "software-inspect-btn", "Speak");
-            spk.type = "button";
-            spk.title = "Hear Zoe speak this reply";
-            spk.addEventListener("click", function () { speakReply(spokenText); });
-            aRow.appendChild(spk);
-          })(m.text);
-
-          if (m.actions && m.actions.length) {
-            for (var ai = 0; ai < m.actions.length; ai += 1) {
-              var act = m.actions[ai];
-              if (act.href) {
-                var lk = makeEl("a", act.primary ? "software-dl-btn" : "software-inspect-btn", act.label);
-                lk.href = act.href;
-                if (act.external || isExternalNav(act.href)) {
-                  lk.target = "_blank";
-                  lk.rel = "noopener noreferrer";
-                }
-                aRow.appendChild(lk);
-              } else if (act.onClick) {
-                var b = makeEl("button", act.primary ? "software-dl-btn" : "software-inspect-btn", act.label);
-                b.type = "button";
-                b.addEventListener("click", act.onClick);
-                aRow.appendChild(b);
-              }
-            }
-          }
-          box.appendChild(aRow);
-        }
-        feed.appendChild(box);
-      }
-    }
-
-    function buildGear1Reply(rawQ) {
-      var q = (rawQ || "").trim();
-      var ql = q.toLowerCase();
-      var actions = [];
-
-      if (/\b(diagnos|prescrib|dosage|treat my|cure my|should i take|medical advice)\b/i.test(ql)) {
-        return {
-          text: "Constitutional Guardrail: Zoe provides open computational research and site navigation only (advisory_only=True, clinical_action_authorized=False, cure_claim=False). Please consult a qualified clinician for medical guidance.",
-          meta: "Guard",
-          actions: navMap.zoe ? [{ label: "Open Zoe Research Architecture ->", href: navMap.zoe }] : []
-        };
-      }
-
-      if (/\b(sm124|atari|monochrome|mono)\b/.test(ql)) {
-        switchMonitor("sm124");
-        return {
-          text: "Switched your live GEM OS display to Atari SM124 high-contrast 1-bit monochrome!",
-          meta: "Gemma (0,-1)",
-          actions: [
-            { label: "Switch Back to GEM/3 Teal", onClick: function () { switchMonitor("teal"); } },
-            { label: "Try Phosphor CRT Dark", onClick: function () { switchMonitor("crt"); } }
-          ]
-        };
-      }
-      if (/\b(crt|dark mode|phosphor|night)\b/.test(ql)) {
-        switchMonitor("crt");
-        return {
-          text: "Switched your live GEM OS display to Phosphor CRT Dark mode!",
-          meta: "Gemma (0,-1)",
-          actions: [
-            { label: "Switch to GEM/3 Teal", onClick: function () { switchMonitor("teal"); } },
-            { label: "Switch to Atari SM124", onClick: function () { switchMonitor("sm124"); } }
-          ]
-        };
-      }
-      if (/\b(teal|gem\/3|light mode|default monitor)\b/.test(ql)) {
-        switchMonitor("teal");
-        return {
-          text: "Restored your live GEM OS display to authentic 1986 Digital Research GEM/3 EGA Teal (#007878)!",
-          meta: "Gemma (0,-1)",
-          actions: []
-        };
-      }
-
-      if (/\b(update|changelog|release|what'?s new|latest|v2\.98|session 106|tool gap)\b/.test(ql)) {
-        var upd = window.NUCLIDE_ABLATION_UPDATES;
-        if (upd && upd.items && upd.items.length) {
-          var top = upd.items[0];
-          var second = upd.items[1];
-          var txt = "Latest ABLATION Update (" + top.date + " " + top.time_cst + ", " + top.version + "): " + top.title + ". " + top.metrics + ".";
-          if (second) txt += " Prior: [" + second.date + " " + second.time_cst + "] " + second.title + ".";
-          if (navMap.ablation) actions.push({ label: "Open Ablation Updates ->", href: navMap.ablation + "#sec-ablation-updates", primary: true });
-          return { text: txt, meta: "Tosi (1,-1)", actions: actions };
-        }
-      }
-
-      if (/\b(model|gemma|qwen|ollama|medgemma|nemotron|gpt-oss|constellation)\b/.test(ql)) {
-        if (navMap.zoe) actions.push({ label: "Open Zoe Constellation ->", href: navMap.zoe, primary: true });
-        if (navMap.ablation) actions.push({ label: "Ablation Updates ->", href: navMap.ablation + "#sec-ablation-updates" });
-        return {
-          text: "Zoe & ABLATION v2.98.0 wire 27 local open-weight models across 10 vendors at zero cloud cost: Google (Gemma 4 26B/12B/E4B/E2B, MedGemma 2, FunctionGemma, ShieldGemma), Alibaba (Qwen4-35B-A3B, Qwen3-Coder 30B, Qwen3.5), NVIDIA Nemotron, OpenAI GPT-OSS-20B, IBM Granite 4, Mistral Ministral 3, and Recursive Flint 1.1.",
-          meta: "Sage (-1,1)",
-          actions: actions
-        };
-      }
-
-      var catItems = (window.NUCLIDE_REPOS_CATALOG && window.NUCLIDE_REPOS_CATALOG.items) ? window.NUCLIDE_REPOS_CATALOG.items : null;
-      var hits = [];
-      var pool = catItems || corePrograms;
-      var qlNoGreet = ql.replace(/\b(?:hey|hi|hello|ask)\s+zoe\b[!,?.:\s]*/g, " ");
-      for (var i = 0; i < pool.length; i += 1) {
-        var it = pool[i];
-        var nm = it.name.toLowerCase();
-        var targetQ = nm === "zoe" ? qlNoGreet : ql;
-        if (targetQ.indexOf(nm) !== -1 && nm.length >= 3) hits.push(it);
-      }
-      if (hits.length) {
-        var lead = hits[0];
-        var desc = lead.summary || lead.desc || "";
-        var replyTxt = "Found " + hits.length + " program(s): " + lead.name + " - " + desc;
-        if (hits.length > 1) replyTxt += " Also matched: " + hits[1].name + ".";
-        var dlUrl = lead.drive_dl || (lead.did ? ("https://drive.google.com/uc?export=download&id=" + lead.did) : "");
-        if (dlUrl) actions.push({ label: "Download " + lead.name + " (.zip)", href: dlUrl, external: true, primary: true });
-        actions.push({ label: "Inspect " + lead.name + " ->", href: programHref(lead.slug || lead.name.toLowerCase()), primary: !dlUrl });
-        if (hits.length > 1) actions.push({ label: "Inspect " + hits[1].name + " ->", href: programHref(hits[1].slug || hits[1].name.toLowerCase()) });
-        return { text: replyTxt, meta: "Tosi (1,-1)", actions: actions };
-      }
-
-      if (/\b(software|program|download|drive|app|repo|tool)\b/.test(ql)) {
-        if (navMap.software) actions.push({ label: "Open Software Library ->", href: navMap.software, primary: true });
-        actions.push({ label: "Open Google Drive Vault ->", href: "https://drive.google.com/drive/folders/1picqXkwdvml-lIQcMLUF9YvK36YWiglH", external: true });
-        return {
-          text: "Browse all 144 Nuclide Research Programs & Software (including BARE, aimap, ABLATION, Zoe, KEVLAR, CEROTTO, SafeConvert) with on-site inspection and direct Google Drive .zip downloads.",
-          meta: "Zoe (0,0)",
-          actions: actions
-        };
-      }
-
-      var data = window.NUCLIDE_DATA;
-      if (/\b(eq|equation|accessible volume|a_tau|kloster|theorem 15|shannon|tsallis|swellmark|lyapunov)\b/.test(ql)) {
-        var eqTxt = "Nuclide Research publishes 17 verified equations anchored on Accessible Volume A_tau(p) = |{x : p(x) > tau}|, Layer-Cake K_phi(p), Eq. 16/17 White-Box Control Gate, and Theorem 15 cross-family Brier diversity D_K.";
-        if (data && data.equations && data.equations.length) {
-          var numM = ql.match(/\b(?:eq|equation)\s*#?(\d{1,2})\b/);
-          if (numM) {
-            var idx = parseInt(numM[1], 10) - 1;
-            if (idx >= 0 && idx < data.equations.length) {
-              var eq = data.equations[idx];
-              eqTxt = (eq.id || ("eq" + numM[1])).toUpperCase() + " (" + (eq.name || eq.title || "") + "): " + (eq.formulaAscii || eq.formula || "") + " - " + (eq.summary || "");
-            }
-          }
-        }
-        if (navMap.equations) actions.push({ label: "Open 17 Live Equations ->", href: navMap.equations, primary: true });
-        return { text: eqTxt, meta: "Sage (-1,1)", actions: actions };
-      }
-
-      if (/\b(paper|monograph|research|pdf|publication)\b/.test(ql)) {
-        if (navMap.research) actions.push({ label: "Browse All 39 Papers ->", href: navMap.research, primary: true });
-        return { text: "All 39 Nuclide Research monographs (#01 through #39) are indexed on the 39 Papers page with SymPy proofs and checksums.", meta: "Sage (-1,1)", actions: actions };
-      }
-
-      if (/\b(cert|certif|dc3|fema|teex|dcsa|dau|comptia|network\+|transcript|infragard|gets|wps|cssmp|ehe)\b/.test(ql)) {
-        if (navMap.certifications) actions.push({ label: "Open 126+ Certifications (K:) ->", href: navMap.certifications, primary: true });
-        if (navMap.portfolio) actions.push({ label: "Open Portfolio & CVEs ->", href: navMap.portfolio });
-        return {
-          text: "Drive K:\\CERTS.DIR archives 126 verified completed credentials (+42 transparently badged enrolled/in-progress rows): 62 completed DoD DC3 courses (109 rows, 56 scored 100), 17 CISA/INL ICS, 22 FEMA EMI (6.90 CEUs), 6 certified TEEX (+15 enrolled), DCSA/CDSE, DAU, CompTIA Network+ N10-007, EC-Council EHE, and U.S. Army SSG military education.",
-          meta: "Mono (2,-1)",
-          actions: actions
-        };
-      }
-
-      if (/\b(cve|portfolio|resume|cv|army|cisco|cisa)\b/.test(ql)) {
-        if (navMap.portfolio) actions.push({ label: "Open Portfolio ->", href: navMap.portfolio, primary: true });
-        return { text: "Nicholas Michael Kloster's Portfolio documents 6 assigned CVEs (up to CVSS 9.0 Critical), CISA ICSA-25-140-11, 4 Cisco hardening credits, and a U.S. Army SSG record.", meta: "Mono (2,-1)", actions: actions };
-      }
-
-      if (/\b(infra|515|wires|osint|vllm|vector|mcp)\b/.test(ql)) {
-        if (navMap.aiinfra) actions.push({ label: "Open 515 AI/LLM Atlas ->", href: navMap.aiinfra, primary: true });
-        return { text: "The AI/LLM Infrastructure Atlas covers 33 categories, 111 platforms, 12 Nuclide Wires stories, and 515 searchable field reports.", meta: "Tetra (1,0)", actions: actions };
-      }
-
-      var scored = [];
-      for (var si = 0; si < sisters.length; si += 1) {
-        var sc = 0;
-        for (var ki = 0; ki < sisters[si].kw.length; ki += 1) {
-          if (ql.indexOf(sisters[si].kw[ki]) !== -1) sc += 1;
-        }
-        if (sc > 0) scored.push({ s: sisters[si], sc: sc });
-      }
-      scored.sort(function (a, b) { return b.sc - a.sc; });
-      var leadSis = scored.length ? scored[0].s : sisters[0];
-      if (navMap.software) actions.push({ label: "Software Library ->", href: navMap.software, primary: true });
-      if (navMap.ablation) actions.push({ label: "Ablation Updates ->", href: navMap.ablation + "#sec-ablation-updates" });
-      if (navMap.zoe) actions.push({ label: "Zoe & 9 Sisters ->", href: navMap.zoe });
-      return {
-        text: "Routed via " + leadSis.name + " (" + leadSis.role + "). Ask me about any program (BARE, aimap, ABLATION, KEVLAR), Ablation updates, Equation 16, 39 papers, or switch your monitor to Atari SM124.",
-        meta: leadSis.name,
-        actions: actions
-      };
-    }
-
-    function handleQuery(rawText) {
-      var q = (rawText || "").trim();
-      if (!q || liveState.busy) return;
-      history.push({ role: "user", text: q, actions: [] });
-
-      // Fast local GEM monitor switches execute immediately even when Live LLM is online
-      var ql = q.toLowerCase();
-      if (/\bswitch\b.*\b(sm124|atari|monochrome)\b/.test(ql)) switchMonitor("sm124");
-      else if (/\bswitch\b.*\b(crt|phosphor|dark)\b/.test(ql)) switchMonitor("crt");
-      else if (/\bswitch\b.*\b(teal|gem\/3|default)\b/.test(ql)) switchMonitor("teal");
-
-      var canUseLive = liveState.status === "online" || (isLiveOrigin && liveState.status === "idle");
-      if (!canUseLive) {
-        var g1 = buildGear1Reply(q);
-        history.push({ role: "zoe", text: g1.text, meta: g1.meta || "Gear-1", actions: g1.actions || [] });
-        renderFeed();
-        if (liveState.voiceAuto) speakReply(g1.text);
-        return;
-      }
-
-      liveState.busy = true;
-      var pendingMsg = { role: "zoe", text: "Zoe is thinking...", meta: "LIVE", pending: true, actions: [] };
-      history.push(pendingMsg);
-      renderFeed();
-
-      var reqHistory = [];
-      for (var hi = Math.max(0, history.length - 8); hi < history.length - 2; hi += 1) {
-        var hm = history[hi];
-        if (!hm.pending) reqHistory.push({ role: hm.role === "user" ? "user" : "assistant", text: hm.text });
-      }
-
-      var readyPromise = liveState.status === "online" ? Promise.resolve(true) : connectLiveZoe();
-      readyPromise
-        .then(function (ok) {
-          if (!ok || !liveState.baseUrl) throw new Error("offline");
-          return fetchWithTimeout(
-            liveState.baseUrl + "/api/public/zoe-chat",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                message: q,
-                history: reqHistory,
-                page: document.title || window.location.pathname || "/"
-              })
-            },
-            25000
-          );
-        })
-        .then(function (r) {
-          return r.json().then(function (d) { return { ok: r.ok, d: d }; });
-        })
-        .then(function (res) {
-          liveState.busy = false;
-          var idx = history.indexOf(pendingMsg);
-          if (idx !== -1) history.splice(idx, 1);
-          if (!res.ok || !res.d || !res.d.reply) throw new Error("bad reply");
-          var acts = mapServerActions(res.d.actions || []);
-          var metaTxt = (res.d.sister || "Zoe (0,0)") + " / " + (res.d.model || "live");
-          history.push({ role: "zoe", text: res.d.reply, meta: metaTxt, actions: acts });
-          renderFeed();
-          if (liveState.voiceAuto) speakReply(res.d.reply);
-        })
-        .catch(function () {
-          liveState.busy = false;
-          var idx = history.indexOf(pendingMsg);
-          if (idx !== -1) history.splice(idx, 1);
-          if (liveState.status === "online") {
-            liveState.status = "offline";
-            updateStatusUI();
-          }
-          var fallback = buildGear1Reply(q);
-          history.push({ role: "zoe", text: fallback.text, meta: fallback.meta || "Gear-1", actions: fallback.actions || [] });
-          renderFeed();
-          if (liveState.voiceAuto) speakReply(fallback.text);
-        });
-    }
-
-    voiceBtn.addEventListener("click", function () {
-      liveState.voiceAuto = !liveState.voiceAuto;
-      if (!liveState.voiceAuto) stopSpeech();
-      voiceBtn.textContent = liveState.voiceAuto ? "VOICE: ON" : "VOICE: OFF";
-      voiceBtn.classList.toggle("is-active", liveState.voiceAuto);
-    });
-
-    liveBtn.addEventListener("click", function () {
-      liveState.status = "idle";
-      connectLiveZoe();
-    });
-
-    fab.addEventListener("click", function () {
-      var willOpen = win.hidden;
-      win.hidden = !willOpen;
-      fab.setAttribute("aria-expanded", willOpen ? "true" : "false");
-      if (willOpen) {
-        renderFeed();
-        inp.focus();
-        if (isLiveOrigin && liveState.status === "idle") {
-          connectLiveZoe();
-        }
-      }
-    });
-    closeBtn.addEventListener("click", function () {
-      stopSpeech();
-      win.hidden = true;
-      fab.setAttribute("aria-expanded", "false");
-    });
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && !win.hidden) {
-        stopSpeech();
-        win.hidden = true;
-        fab.setAttribute("aria-expanded", "false");
-      }
-    });
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var val = inp.value;
-      inp.value = "";
-      handleQuery(val);
-    });
-    renderFeed();
-  }
-
-  /* 14. Dedicated Certifications & Transcripts Explorer (/certifications/) */
+  /* 13. Dedicated Certifications & Transcripts Explorer (/certifications/) */
   function initCertificationsExplorer() {
     var root = document.getElementById("certs-explorer-app");
     var certData = window.NUCLIDE_CERTIFICATIONS;
@@ -4089,7 +3079,7 @@
   }
 
   function bootAll() {
-    initGemAesDesktop();
+    initEditorialShortcuts();
     initAtlasSwitcher();
     initEquationLab();
     initMonographArchive();
@@ -4104,7 +3094,6 @@
     initAiInfraAtlas();
     initAblationUpdates();
     initCertificationsExplorer();
-    initZoePopupAgent();
   }
 
   if (document.readyState === "loading") {

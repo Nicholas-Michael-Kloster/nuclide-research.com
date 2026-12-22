@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless Chromium QA verifier for all 12 GEM OS routes, 3 hardware monitor modes, 4 font modes, and interactive labs of nuclide-research.com (v51)."""
+"""Headless Chromium QA verifier for all 12 Editorial Academic Press routes and interactive labs of nuclide-research.com (v52-editorial)."""
 
 from __future__ import annotations
 
@@ -31,15 +31,15 @@ ROUTES = [
     ("certifications", "/certifications/"),
 ]
 EXPECTED_NAV = [
-    "Desktop",
+    "Home",
     "Portfolio",
     "Software",
-    "AI/LLM Infra",
+    "AI Infra",
     "Ablation",
     "Zoe",
-    "39 Papers",
-    "17 Equations",
-    "Social & About",
+    "Papers",
+    "Equations",
+    "About",
 ]
 VIEWPORTS = [
     ("desktop", 1440, 900),
@@ -63,63 +63,28 @@ def start_server(directory: Path):
 def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[str, dict[str, object]]:
     checks: dict[str, dict[str, object]] = {}
 
-    # 0. / (GEM OS Desktop): 3-Way Hardware Monitor Switcher (teal -> sm124 -> crt -> teal) + 4-Mode Font Switcher + AES Menu
+    # 0. / (Editorial Home): Warm archival paper theme, clean typography, zero popups, and Atlas tab switcher
     page.goto(f"{base_url}/", wait_until="networkidle")
-    bg_teal = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
-    page.locator('.gem-monitor-strip [data-set-monitor="sm124"]').click()
-    bg_sm124 = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
-    attr_sm124 = page.evaluate("() => document.documentElement.getAttribute('data-gem-monitor')")
-    page.screenshot(path=str(out_dir / "home_sm124_1440x900.png"), full_page=False)
-
-    page.locator('.gem-monitor-strip [data-set-monitor="crt"]').click()
-    bg_crt = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
-    attr_crt = page.evaluate("() => document.documentElement.getAttribute('data-gem-monitor')")
-    page.screenshot(path=str(out_dir / "home_crt_1440x900.png"), full_page=False)
-
-    # Test AES Font pull-down menu -> Full Pixel DRI GEM 8x16
-    font_btn = page.locator(".gem-menu-btn", has_text="Font")
-    font_btn.click()
-    page.locator('[data-set-font="pixel"]').click()
-    attr_font = page.evaluate("() => document.documentElement.getAttribute('data-gem-font')")
-
-    # Restore default teal + hybrid, and verify keyboard shortcuts (2 -> sm124, 3 -> crt, 1 -> teal) + Window Shade
-    page.locator('.gem-monitor-strip [data-set-monitor="teal"]').click()
-    font_btn.click()
-    page.locator('[data-set-font="hybrid"]').click()
-
-    page.keyboard.press("2")
-    kbd_sm124 = page.evaluate("() => document.documentElement.getAttribute('data-gem-monitor')")
-    page.keyboard.press("3")
-    kbd_crt = page.evaluate("() => document.documentElement.getAttribute('data-gem-monitor')")
-    page.keyboard.press("1")
-    kbd_teal = page.evaluate("() => document.documentElement.getAttribute('data-gem-monitor')")
-
-    first_shade = page.locator("[data-win-shade]").first
-    first_shade.click()
-    shaded_ok = first_shade.get_attribute("aria-expanded") == "false"
-    first_shade.click()
-    unshaded_ok = first_shade.get_attribute("aria-expanded") == "true"
-
-    checks["gem_3monitor_and_font_switcher"] = {
+    home_state = page.evaluate("""() => {
+        const cs = getComputedStyle(document.body);
+        return {
+            theme: document.documentElement.getAttribute('data-theme'),
+            bodyBg: cs.backgroundColor,
+            popups: document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock').length,
+        };
+    }""")
+    page.locator('[data-atlas-tab="zoe"]').click()
+    zoe_panel_vis = page.locator('[data-atlas-panel="zoe"]').is_visible()
+    page.locator('[data-atlas-tab="portfolio"]').click()
+    checks["editorial_home_and_zero_popups"] = {
         "passed": (
-            bg_teal != bg_sm124
-            and bg_sm124 != bg_crt
-            and bg_teal != bg_crt
-            and attr_sm124 == "sm124"
-            and attr_crt == "crt"
-            and attr_font == "pixel"
-            and kbd_sm124 == "sm124"
-            and kbd_crt == "crt"
-            and kbd_teal == "teal"
-            and shaded_ok
-            and unshaded_ok
+            home_state["theme"] == "editorial"
+            and home_state["bodyBg"] == "rgb(250, 249, 245)"
+            and home_state["popups"] == 0
+            and zoe_panel_vis
         ),
-        "bg_teal": bg_teal,
-        "bg_sm124": bg_sm124,
-        "bg_crt": bg_crt,
-        "attr_font": attr_font,
-        "kbd_shortcuts": [kbd_sm124, kbd_crt, kbd_teal],
-        "window_shade": shaded_ok and unshaded_ok,
+        "state": home_state,
+        "zoe_panel_vis": zoe_panel_vis,
     }
 
     # 1. /portfolio/: 10-CVE Filter + SafeConvert <1 ms Escape Zeroization + Recruiter Dossier JSON/Text Builder
@@ -268,15 +233,36 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     res_curve = page.locator("#eq-res-svg polyline").count()
     res_dot = page.locator("#eq-res-svg circle").count()
     cons_bars = page.locator("#eq-cons-svg rect").count()
+    kong_before = page.locator("#eq-kong-out").inner_text().strip()
+    page.locator("#eq-kong-tmax").evaluate(
+        """el => {
+            el.value = '0.14';
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+        }"""
+    )
+    kong_after = page.locator("#eq-kong-out").inner_text().strip()
+    kong_paths = page.locator("#eq-kong-svg path").count()
     checks["equations_volume_lab_and_svg"] = {
-        "passed": bool(after_vol) and after_vol != before_vol and svg_bars >= 4 and res_curve == 1 and res_dot == 1 and cons_bars >= 4,
+        "passed": (
+            bool(after_vol)
+            and after_vol != before_vol
+            and svg_bars >= 4
+            and res_curve == 1
+            and res_dot == 1
+            and cons_bars >= 4
+            and bool(kong_after)
+            and kong_after != kong_before
+            and kong_paths >= 3
+        ),
         "svg_rects": svg_bars,
         "res_curve_and_dot": [res_curve, res_dot],
         "cons_bars": cons_bars,
+        "kong_paths": kong_paths,
         "after": after_vol[:120],
     }
 
-    # 5. /research/: search "Shannon" drops count < 39; reset returns to 39; sort flips #01 <-> #39
+    # 5. /research/: search "Shannon" drops count < 40; reset returns to 40; sort flips #01 <-> #40
     page.goto(f"{base_url}/research/", wait_until="networkidle")
     page.fill("#monograph-search", "Shannon")
     filtered_text = page.locator("#monograph-count").inner_text().strip()
@@ -290,27 +276,20 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     page.locator("#monograph-sort-btn").click()
     first_id_desc = page.locator("#monograph-grid [data-paper-id]").first.get_attribute("data-paper-id")
     checks["research_monograph_filter"] = {
-        "passed": (0 < filtered_num < 39) and (reset_num == 39) and first_id_desc == "39",
+        "passed": (0 < filtered_num < 40) and (reset_num == 40) and first_id_desc == "40",
         "filtered_text": filtered_text,
         "reset_text": reset_text,
         "first_id_desc": first_id_desc,
     }
 
-    # 6. /ablation/: calm single-format Ablation Updates ledger + non-default [data-cp-tab] + Zoe Pop-Up Agent
+    # 6. /ablation/: calm single-format Ablation Updates ledger + non-default [data-cp-tab] + zero floating popups
     page.goto(f"{base_url}/", wait_until="networkidle")
     home_bulletin_items = page.locator(".ablation-ticker-item").count()
     marquee_anim = page.eval_on_selector(".ablation-ticker-track", "el => getComputedStyle(el).animationName")
     page.goto(f"{base_url}/ablation/", wait_until="networkidle")
     upd_cards = page.locator("#ablation-updates-list .ablation-update-card").count()
     pager_count = page.locator(".ablation-updates-pager").count()
-    page.locator("#zoe-popup-fab").click()
-    zoe_popup_vis = page.locator("#zoe-popup-win").is_visible()
-    page.fill(".zoe-popup-input", "Find BARE and aimap")
-    page.locator(".zoe-popup-form button[type='submit']").click()
-    zoe_reply_txt = page.locator(".zoe-popup-feed").inner_text()
-    zoe_found_bare = "BARE" in zoe_reply_txt
-    page.locator(".zoe-popup-close").click()
-    zoe_closed = not page.locator("#zoe-popup-win").is_visible()
+    zero_popups = page.locator("#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner").count() == 0
 
     tabs = page.locator("[data-cp-tab]")
     target_tab = None
@@ -328,14 +307,14 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         cp_ok = is_selected and panel.is_visible() and (panel.get_attribute("hidden") is None)
     else:
         cp_ok = False
-    checks["ablation_updates_zoe_popup_and_tabs"] = {
-        "passed": cp_ok and upd_cards >= 5 and home_bulletin_items == 3 and marquee_anim == "none" and pager_count >= 2 and zoe_popup_vis and zoe_found_bare and zoe_closed,
+    checks["ablation_updates_and_tabs"] = {
+        "passed": cp_ok and upd_cards >= 5 and home_bulletin_items == 3 and marquee_anim == "none" and pager_count >= 2 and zero_popups,
         "selected_key": target_key,
         "upd_cards": upd_cards,
         "home_bulletin_items": home_bulletin_items,
         "marquee_anim": marquee_anim,
         "pager_count": pager_count,
-        "zoe_popup_ok": zoe_popup_vis and zoe_found_bare and zoe_closed,
+        "zero_popups": zero_popups,
     }
 
     # 7. /zoe/: click [data-sister-key="sage"] + 0-token router + Lab Redaction
@@ -482,10 +461,10 @@ def main() -> int:
                         const allVisibleText = document.body.innerText || '';
                         const targetTopLinks = document.querySelectorAll('a[target="_top"]').length;
                         const brokenImages = [...document.querySelectorAll('img')].filter(img => !img.complete || img.naturalWidth === 0).length;
-                        const monBtns = document.querySelectorAll('.gem-monitor-strip [data-set-monitor]').length;
+                        const unwantedChrome = document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock').length;
 
                         return {
-                            gemMonitor: document.documentElement.getAttribute('data-gem-monitor'),
+                            theme: document.documentElement.getAttribute('data-theme'),
                             bodyBg: bodyStyle.backgroundColor,
                             buildAttr: mainEl ? mainEl.getAttribute('data-nuclide-build') : null,
                             overflowX,
@@ -495,7 +474,7 @@ def main() -> int:
                             hasEmDash: /\\u2014/.test(allVisibleText),
                             hasNuClide: /NuClide/.test(allVisibleText),
                             brokenImages,
-                            monBtns
+                            unwantedChrome
                         };
                     }""")
 
@@ -503,12 +482,12 @@ def main() -> int:
                     page.screenshot(path=str(shot_path), full_page=False)
 
                     checks = {
-                        "gem_teal_default": (
-                            metrics["gemMonitor"] == "teal"
-                            and metrics["bodyBg"] == "rgb(0, 120, 120)"
+                        "editorial_paper_theme": (
+                            metrics["theme"] == "editorial"
+                            and metrics["bodyBg"] == "rgb(250, 249, 245)"
                         ),
-                        "v51_build": metrics["buildAttr"] == "v51",
-                        "three_monitor_buttons": metrics["monBtns"] == 3,
+                        "v52_build": metrics["buildAttr"] == "v52-editorial",
+                        "zero_popups_and_retro_chrome": metrics["unwantedChrome"] == 0,
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
                         "exact_9_nav": metrics["navLinks"] == EXPECTED_NAV,
@@ -555,33 +534,13 @@ def main() -> int:
 
                 if vp_name == "mobile":
                     page.goto(f"{base_url}/", wait_until="networkidle")
-                    mob_banner_vis = page.locator("#y2k-mobile-banner").is_visible()
-                    mob_fab_vis = page.locator("#y2k-pop-fab").is_visible()
-                    page.locator(".y2k-mob-open").click()
-                    mob_modal_vis = page.locator("#y2k-popup-modal").is_visible()
-                    title_before = page.locator(".y2k-pop-title").inner_text().strip()
-                    page.screenshot(path=str(out_dir / "mobile_y2k_popup_390x844.png"), full_page=False)
-                    page.locator(".y2k-pop-ctl-hot").click()
-                    title_after = page.locator(".y2k-pop-title").inner_text().strip()
+                    mob_popups = page.locator("#y2k-mobile-banner, #y2k-pop-fab, #y2k-popup-modal, #zoe-popup-fab").count()
                     mob_overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
-                    page.locator(".y2k-pop-x").click()
-                    mob_modal_closed = not page.locator("#y2k-popup-modal").is_visible()
-                    mob_ok = (
-                        mob_banner_vis
-                        and mob_fab_vis
-                        and mob_modal_vis
-                        and title_after != title_before
-                        and (not mob_overflow)
-                        and mob_modal_closed
-                    )
-                    interactive_results["mobile_y2k_fake_popup"] = {
+                    mob_ok = (mob_popups == 0) and (not mob_overflow)
+                    interactive_results["mobile_clean_zero_popups"] = {
                         "passed": mob_ok,
-                        "banner_visible": mob_banner_vis,
-                        "fab_visible": mob_fab_vis,
-                        "modal_opened": mob_modal_vis,
-                        "cycled_ad": [title_before, title_after],
+                        "popup_nodes": mob_popups,
                         "no_overflow_x": not mob_overflow,
-                        "modal_closed": mob_modal_closed,
                     }
                     if not mob_ok:
                         passed = False

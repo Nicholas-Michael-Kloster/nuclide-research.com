@@ -319,6 +319,14 @@
       group: "foundations",
       summary: "12-page extended March 2026 manuscript expanding Paper #01 with cascade dynamics, ambiguity front-loading formalism, and threshold trajectory proofs.",
       pdfUrl: PAPERS_BASE + "39-autonomy-framework-extended-march-2026.pdf"
+    },
+    {
+      id: "40",
+      title: "Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control",
+      date: "December 2026",
+      group: "spectral",
+      summary: "9-page technical response (NR-TR-2026-40) to Kong, Lai, Piao, and Evans (Nature Machine Intelligence, Dec 2026) proving Cluster-Quotiented Bandpass KKT (EQ-09 compose EQ-15) across 4 SymPy theorems, 300-round simulation (V=5.00, 0.00% tail leak, 85.0% baseline rounds halted), and live 3-vendor local LLMs (1.732x Vendi, 4.025x V_{tau,t}, 2.063x cosine excursion, 61.1% baseline rounds saved).",
+      pdfUrl: PAPERS_BASE + "40-cluster-bandpass-kkt-semantic-collapse.pdf"
     }
   ];
 
@@ -654,7 +662,7 @@
       slug: "research-papers",
       name: "research-papers",
       url: "https://github.com/Nicholas-Michael-Kloster/research-papers",
-      scope: "Complete archive of 39 monographs (#01-#39), LaTeX sources, visual galleries, and SHA-256 checksums."
+      scope: "Complete archive of 40 monographs (#01-#40), LaTeX sources, visual galleries, and SHA-256 checksums."
     },
     {
       slug: "zoe-metacog-gate",

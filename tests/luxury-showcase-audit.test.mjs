@@ -30,20 +30,21 @@ const DELETED_COMMERCIAL_PATHS = [
   "checkout-config.json",
   "tools/set_stripe_links.py",
   "assets/docs",
+  "assets/nuclide-y2k-ads.js",
   "CNAME",
   ".nojekyll"
 ];
 
 const EXPECTED_NAV = [
-  "Desktop",
+  "Home",
   "Portfolio",
   "Software",
-  "AI/LLM Infra",
+  "AI Infra",
   "Ablation",
   "Zoe",
-  "39 Papers",
-  "17 Equations",
-  "Social & About"
+  "Papers",
+  "Equations",
+  "About"
 ];
 
 const REQUIRED_CONSTITUTIONAL =
@@ -155,7 +156,7 @@ function assertBalancedHtmlScripts(htmlStr, label) {
   assert.equal(openCount, closeCount, `${label} has mismatched <script> (${openCount}) vs </script> (${closeCount}) tags`);
 }
 
-test("v51 GEM OS structure: exact 12 HTML routes, zero commercial/GitHub-Pages files, real DRI GEM WOFF2 fonts, valid JS corpus, and 26 screenshots", () => {
+test("v52 Editorial Press structure: exact 12 HTML routes, zero commercial/popup/GitHub-Pages files, valid JS corpus, and 26 screenshots", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
@@ -166,15 +167,8 @@ test("v51 GEM OS structure: exact 12 HTML routes, zero commercial/GitHub-Pages f
     assert.equal(
       fs.existsSync(path.join(REPO_ROOT, deletedRel)),
       false,
-      `Deleted commercial or GitHub Pages artifact still present: ${deletedRel}`
+      `Deleted commercial, popup, or GitHub Pages artifact still present: ${deletedRel}`
     );
-  }
-
-  for (const fontFile of EXPECTED_GEM_FONTS) {
-    const fontPath = path.join(REPO_ROOT, "assets/fonts", fontFile);
-    assert.ok(fs.existsSync(fontPath), `Missing extracted DRI GEM font ${fontFile}`);
-    const st = fs.statSync(fontPath);
-    assert.ok(st.size > 2000, `GEM font ${fontFile} is unexpectedly small (${st.size} B)`);
   }
 
   for (const jsRel of [
@@ -183,13 +177,13 @@ test("v51 GEM OS structure: exact 12 HTML routes, zero commercial/GitHub-Pages f
     "assets/nuclide-repos-catalog.js",
     "assets/nuclide-ai-infra.js",
     "assets/nuclide-certifications.js",
-    "assets/nuclide-app.js",
-    "assets/nuclide-y2k-ads.js"
+    "assets/nuclide-app.js"
   ]) {
     const jsPath = path.join(REPO_ROOT, jsRel);
     assert.ok(fs.existsSync(jsPath), `Missing ${jsRel}`);
     const jsRaw = fs.readFileSync(jsPath, "utf8");
     assert.equal(/<\/script/i.test(jsRaw), false, `${jsRel} must not contain literal </script`);
+    assert.equal(/zoe-popup-fab|y2k-popup-modal/i.test(jsRaw), false, `${jsRel} must not contain popup ad or floating chatbot hooks`);
     execFileSync(process.execPath, ["--check", jsPath], { stdio: "pipe" });
   }
 
@@ -259,7 +253,7 @@ test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 3
   }
 });
 
-test("All 39 monographs (#01..#39), 17 equations (eq01..eq17), 144 programs (incl. BARE & aimap), dated Ablation updates, 515 AI/LLM findings, and 5 social channels exist", () => {
+test("All 40 monographs (#01..#40), 17 equations (eq01..eq17), 144 programs (incl. BARE & aimap), dated Ablation updates, 515 AI/LLM findings, and 5 social channels exist", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const reposJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-repos-catalog.js"), "utf8");
   const updatesJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-ablation-updates.js"), "utf8");
@@ -290,7 +284,7 @@ test("All 39 monographs (#01..#39), 17 equations (eq01..eq17), 144 programs (inc
     assert.ok(portfolioHtml.includes(socUrl), `portfolio/index.html missing social URL ${socUrl}`);
   }
 
-  for (let i = 1; i <= 39; i += 1) {
+  for (let i = 1; i <= 40; i += 1) {
     const pad = String(i).padStart(2, "0");
     const dataPaperRe = new RegExp(`(?:#${pad}\\b|\\b${pad}-)`);
     assert.ok(dataPaperRe.test(dataJs), `assets/nuclide-data.js missing monograph #${pad}`);
@@ -309,22 +303,22 @@ test("All 39 monographs (#01..#39), 17 equations (eq01..eq17), 144 programs (inc
   }
 });
 
-test("All 12 HTML pages satisfy GEM OS 3-monitor desktop theme, strict CSP, zero inline code, and 9-item primary nav", () => {
+test("All 12 HTML pages satisfy Editorial Academic Press v52 theme, zero popups/retro chrome, strict CSP, zero inline code, and 9-item primary nav", () => {
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assertBalancedHtmlScripts(htmlStr, rel);
 
     assert.ok(
-      /<html\b[^>]*data-gem-monitor=["']teal["'][^>]*data-gem-font=["']hybrid["']/i.test(htmlStr),
-      `${rel} missing default data-gem-monitor="teal" data-gem-font="hybrid" attributes`
+      /<html\b[^>]*data-theme=["']editorial["']/i.test(htmlStr),
+      `${rel} missing data-theme="editorial" attribute`
     );
     assert.ok(
-      /<meta\b[^>]*name=["']color-scheme["'][^>]*content=["']light dark["']/i.test(htmlStr),
-      `${rel} missing light dark color-scheme meta`
+      /<meta\b[^>]*name=["']color-scheme["'][^>]*content=["']light["']/i.test(htmlStr),
+      `${rel} missing light color-scheme meta`
     );
     assert.ok(
-      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#007878["']/i.test(htmlStr),
-      `${rel} missing #007878 GEM/3 teal theme-color meta`
+      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#FAF9F5["']/i.test(htmlStr),
+      `${rel} missing #FAF9F5 archival paper theme-color meta`
     );
 
     const cspMatch = htmlStr.match(/<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*content=(?:"([^"]+)"|'([^']+)')/i);
@@ -336,12 +330,11 @@ test("All 12 HTML pages satisfy GEM OS 3-monitor desktop theme, strict CSP, zero
     assert.ok(cspContent.includes("font-src 'self' data:"), `${rel} CSP missing font-src 'self' data:`);
 
     assert.ok(htmlStr.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing constitutional invariants`);
-    assert.ok(htmlStr.includes('data-nuclide-build="v51"'), `${rel} missing v51 build stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-build="v52-editorial"'), `${rel} missing v52-editorial build stamp`);
     assert.ok(htmlStr.includes("assets/nuclide-data.js"), `${rel} missing nuclide-data.js`);
     assert.ok(htmlStr.includes("assets/nuclide-app.js"), `${rel} missing nuclide-app.js`);
-    assert.ok(htmlStr.includes('data-set-monitor="teal"'), `${rel} missing GEM/3 Teal monitor switch`);
-    assert.ok(htmlStr.includes('data-set-monitor="sm124"'), `${rel} missing Atari SM124 monitor switch`);
-    assert.ok(htmlStr.includes('data-set-monitor="crt"'), `${rel} missing Phosphor CRT Dark monitor switch`);
+    assert.equal(htmlStr.includes("nuclide-y2k-ads.js"), false, `${rel} must not load nuclide-y2k-ads.js`);
+    assert.equal(/gem-aes-bar|gem-drive-dock|zoe-popup-fab|y2k-popup/i.test(htmlStr), false, `${rel} must not contain legacy GEM chrome or popup overlays`);
 
     assert.equal(/<style\b/i.test(htmlStr), false, `${rel} must not contain inline <style> tags`);
     assert.equal(/<[^>]*\sstyle\s*=/i.test(htmlStr), false, `${rel} must not contain inline style= attributes`);
