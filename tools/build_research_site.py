@@ -3672,7 +3672,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
         ),
         (
             "Does Zoe claim sentience or provide clinical medical advice?",
-            "No. Zoe software, 3D neuroanatomy models, and biological simulations enforce advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False, zoe_clone_claimed=False, and l5_agi_qualified=False.",
+            "No. Zoe software, 3D neuroanatomy models, and biological simulations are non-clinical computational research tools only; every biological prediction requires wet-lab validation.",
         ),
     ],
     "about": [
@@ -4067,8 +4067,7 @@ def footer(ctx: Ctx) -> str:
         '    </div>\n'
         '    <div class="footer-bottom">\n'
         '      <span class="footer-wordmark">Nuclide Research</span>\n'
-        '      <p class="legal-note">&copy; 2026 Nuclide Research &amp; Nicholas Michael Kloster. Open computational research archive; zero items for sale. '
-        f'Advisory research instruments only; not medical, clinical, or legal advice ({CONSTITUTIONAL}).</p>\n'
+        '      <p class="legal-note">&copy; 2026 Nuclide Research</p>\n'
         '    </div>\n'
         '  </div>\n</footer>'
     )

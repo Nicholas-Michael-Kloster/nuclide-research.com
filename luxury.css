@@ -1029,9 +1029,9 @@ body.gsites-embed .dm-hero-slides {
   width: 100%;
   margin: 0 auto;
   padding: 0 clamp(20px, 4vw, 48px);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 14px;
   opacity: 0.54;
   transition: opacity 220ms ease;
@@ -1043,6 +1043,7 @@ body.gsites-embed .dm-hero-slides {
 }
 
 .dm-counter {
+  justify-self: start;
   font-size: 0.84rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.72);
@@ -1050,9 +1051,14 @@ body.gsites-embed .dm-hero-slides {
 }
 
 .dm-dots {
+  justify-self: center;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.dm-arrows {
+  justify-self: end;
 }
 
 .dm-dot {
@@ -4781,6 +4787,22 @@ details.dm-abstract-toggle > p {
   }
   .dm-hero-fullbleed {
     min-height: 520px;
+  }
+  body.gsites-embed .dm-hero-slides {
+    padding-bottom: 88px;
+  }
+  body.gsites-embed .dm-hero-controls {
+    padding: 0 16px;
+    gap: 8px;
+  }
+  body.gsites-embed .dm-counter {
+    padding-left: 52px;
+  }
+  body.gsites-embed .dm-dots {
+    gap: 2px;
+  }
+  body.gsites-embed .dm-dot {
+    width: 22px;
   }
   .dm-poster-card {
     min-height: 380px;
