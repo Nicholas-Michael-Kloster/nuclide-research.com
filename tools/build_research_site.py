@@ -136,14 +136,14 @@ PAGES = [
         "ablation/index.html",
         "ablation",
         "ABL\u2200TION | Nuclide Research",
-        "ABL\u2200TION is a standalone offline static and symbolic binary analyzer across 39+ ISAs with built-in Zoe white-box gating (ablation zoe-re), Edmonds-Karp CFG min-cut slicing, and 646 verified tests.",
+        "ABL\u2200TION is a standalone reverse-engineering tool for compiled software and firmware across 39+ processor architectures, with built-in code slicing, security protocol checking, and Zoe confidence gating (ablation zoe-re).",
     ),
     (
         "zoe",
         "zoe/index.html",
         "zoe",
         "Zoe | Nuclide Research",
-        "Zoe is a standalone local AI assistant, unified desktop workbench, and Operational Metacognition control engine powered by Accessible Volume A_tau(p), 9-Sister routing, 7-Equation Tomography, Dorothy 3D Brain, and 108 study suites.",
+        "Zoe is a standalone local AI desktop app and confidence checker that inspects model probabilities before replying, catches guesses and fake citations, and powers 9-Sister routing, 7-Equation Tomography, Dorothy 3D Brain, and 108 study suites.",
     ),
     (
         "research",
@@ -1974,7 +1974,7 @@ def body_home(ctx: Ctx) -> str:
         (
             "sys-ablation",
             "ABL\u2200TION",
-            "Standalone 39+ ISA binary analyzer",
+            "Reverse-engineering tool for software and firmware",
             "Diffused luminous cyan verification shield",
             ctx.page("ablation"),
             "Learn more",
@@ -1986,7 +1986,7 @@ def body_home(ctx: Ctx) -> str:
         (
             "sys-zoe",
             "Zoe",
-            "Standalone local AI assistant and math gate",
+            "Local AI desktop app and confidence checker",
             "Living 16-ellipse woven caustic emblem",
             ctx.page("zoe"),
             "Learn more",
@@ -1998,7 +1998,7 @@ def body_home(ctx: Ctx) -> str:
         (
             "sys-gemos",
             "GEM OS",
-            "Unified local desktop and mobile shell",
+            "Local desktop interface for tools and research",
             "Diffused luminous cobalt glass frame",
             ctx.page("projects"),
             "Learn more",
@@ -2010,7 +2010,7 @@ def body_home(ctx: Ctx) -> str:
         (
             "sys-kevlar",
             "Kevlar & CEROTTO",
-            "Zero-trust MCP firewall and agent forensics",
+            "Security firewall and audit log for AI agents",
             "Diffused luminous emerald double-arc barrier",
             f'{ctx.page("projects")}?program=kevlar',
             "Learn more",
@@ -2050,7 +2050,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
         '<h2 id="dm-systems-h" class="dm-sec-title">Latest systems'
-        '<span class="dm-sec-sub">Build and audit with white-box AI systems</span></h2>'
+        '<span class="dm-sec-sub">Reverse-engineering tools and local AI software</span></h2>'
         "</div>"
         f'<a class="dm-outline-pill" href="{ctx.page("projects")}">View systems</a>'
         "</div>"
@@ -2546,11 +2546,11 @@ def body_ablation(ctx: Ctx) -> str:
         '<text x="680" y="20" text-anchor="end" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">16,255 tokens</text>'
         '<rect x="0" y="30" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
         '<rect x="0" y="30" width="680" height="12" rx="6" fill="url(#ab-g-base)"/>'
-        '<text x="0" y="76" fill="#F8F9FA" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">ABL&#8704;TION + zoe-partition</text>'
+        '<text x="0" y="76" fill="#F8F9FA" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">ABL&#8704;TION + Zoe Confidence Gate</text>'
         '<text x="680" y="76" text-anchor="end" fill="#93C5FD" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">1,217 tokens</text>'
         '<rect x="0" y="86" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
         '<rect x="0" y="86" width="58" height="12" rx="6" fill="url(#ab-g-blue)"/>'
-        '<text x="0" y="132" fill="#FFFFFF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Inverse-Spine Partition</text>'
+        '<text x="0" y="132" fill="#FFFFFF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">ABL&#8704;TION + Static Code Slicing</text>'
         '<text x="680" y="132" text-anchor="end" fill="#6EE7B7" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">604 tokens</text>'
         '<rect x="0" y="142" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
         '<rect x="0" y="142" width="28" height="12" rx="6" fill="url(#ab-g-em)"/>'
@@ -2560,30 +2560,30 @@ def body_ablation(ctx: Ctx) -> str:
     bench_card = (
         '<div class="dm-bench-card">'
         '<div class="table-wrap"><table class="dm-bench-table">'
-        '<thead><tr><th scope="col">Evaluation</th><th scope="col">Cloud Baseline</th><th scope="col" class="dm-bench-lead">ABL\u2200TION + GEM</th></tr></thead>'
+        '<thead><tr><th scope="col">Test</th><th scope="col">Standard Cloud AI</th><th scope="col" class="dm-bench-lead">ABL\u2200TION</th></tr></thead>'
         '<tbody>'
-        '<tr><td>30-Task Binary RE Billed Tokens</td><td>16,255 tokens</td><td class="dm-bench-lead">1,217 tokens, 91.26% cut</td></tr>'
-        '<tr><td>Inverse-Spine Cross-ISA Benchmark</td><td>16,255 tokens</td><td class="dm-bench-lead">604 tokens, 96.28% cut</td></tr>'
-        '<tr><td>Zero-Cost Local Task Resolution</td><td>0.0%</td><td class="dm-bench-lead">80.0% local</td></tr>'
-        '<tr><td>Cyber-Physical Static Suite</td><td>N/A</td><td class="dm-bench-lead">646 / 646 passing</td></tr>'
+        '<tr><td>Paid AI tokens across 30 reverse-engineering tasks</td><td>16,255 tokens</td><td class="dm-bench-lead">1,217 tokens (91.26% less)</td></tr>'
+        '<tr><td>With built-in static code slicing enabled</td><td>16,255 tokens</td><td class="dm-bench-lead">604 tokens (96.28% less)</td></tr>'
+        '<tr><td>Functions solved locally for free</td><td>0.0%</td><td class="dm-bench-lead">80.0% solved locally</td></tr>'
+        '<tr><td>Automated hardware and security analyzer tests</td><td>N/A</td><td class="dm-bench-lead">646 / 646 passing</td></tr>'
         '</tbody></table></div>'
         + bench_svg
         + '</div>'
     )
 
     highlights = '<div class="grid-3">' + "".join([
-        card("39+ Architectures",
-             "Zero-mount WIC/ext4, FELIX FPGA, ROOT, and stripped firmware dissection with zero target execution.",
-             f'<a class="editorial-link" href="{ctx.page("capabilities")}">Capabilities {ARROW}</a>',
-             featured=True, code="Architecture"),
-        card("91.26% Token Cut",
-             "Edmonds-Karp CFG min-cut slicing paired with local Qwen4-35B-A3B white-box gating.",
-             f'<a class="editorial-link" href="https://papers.nuclide-research.com/qwen4-whitebox-equation-partitioning/" target="_blank" rel="noopener noreferrer">Read paper {ARROW}</a>',
-             featured=True, code="zoe-partition"),
-        card("646 Verified Tests",
-             "Six-layer static analyzers from LabVIEW PE and Siemens S7-300 MC7 down to 4-SLR Versal silicon.",
+        card("Inspect Compiled Code",
+             "Disassembles executables, libraries, mobile apps, and device firmware across 39+ chip architectures (x86, ARM, MIPS, PowerPC, RISC-V, automotive, and industrial controllers) without running untrusted code.",
+             f'<a class="editorial-link" href="{ctx.page("capabilities")}">Supported architectures {ARROW}</a>',
+             featured=True, code="Disassembly"),
+        card("Find Security & Protocol Bugs",
+             "Traces untrusted input through a program to spot memory bugs and risky calls, maps function graphs, and checks login or encryption handshakes for design flaws.",
              f'<a class="editorial-link" href="{ctx.page("evidence")}">Case studies {ARROW}</a>',
-             featured=True, code="Verification"),
+             featured=True, code="Security"),
+        card("AI Help at 91%+ Lower Cost",
+             "Trims huge disassembled functions down to just the lines that matter, lets a free local model handle routine functions, and only sends the hard parts to a larger AI.",
+             f'<a class="editorial-link" href="https://papers.nuclide-research.com/qwen4-whitebox-equation-partitioning/" target="_blank" rel="noopener noreferrer">Read paper {ARROW}</a>',
+             featured=True, code="Local AI"),
     ]) + '</div>'
 
     updates_section = (
@@ -2612,29 +2612,37 @@ def body_ablation(ctx: Ctx) -> str:
 
     overview_card = (
         '<div class="dm-zoe-prose">'
-        '<p><strong>ABL\u2200TION</strong> is a standalone offline static and symbolic binary analyzer for reverse engineering across 39+ CPU, ECU, and VM architectures. It runs locally without cloud uploads and includes <a href="'
+        '<p><strong>ABL\u2200TION</strong> is a reverse-engineering tool for Linux, macOS, and Windows. Point it at any compiled program, library, mobile app, or device firmware without the source code, and it breaks the file apart on your own computer so you can see how the code works, find security bugs, and test encryption protocols without uploading private files to the cloud.</p>'
+        '<p><strong>Standalone or with Zoe:</strong> You do not need to install <a href="'
         + ctx.page("zoe")
-        + '">Zoe</a>\'s Operational Metacognition white-box gate directly inside <code>ablation zoe-re</code>.</p>'
-        '<p><strong>Standalone or together:</strong> You do not need to install Zoe separately to use ABL\u2200TION. Install ABL\u2200TION alone for reverse engineering, install Zoe alone for local AI chat and desktop workflows, or install both on the same machine so they connect automatically.</p>'
+        + '">Zoe</a> separately. ABL\u2200TION runs completely on its own (with Zoe\'s AI confidence checker already built into <code>ablation zoe-re</code>). Install ABL\u2200TION alone for reverse engineering, install Zoe alone for local AI chat and desktop workflows, or install both on the same machine so they connect automatically.</p>'
         '</div>'
-        + _zoe_table(
-            ["Why This Is Different", "Proved & Measured Advantage"],
-            [
-                [("1. Fixes Shannon entropy failure", True), ("On 150,000+ token vocabularies, tail dust makes a confident 65% winner read 4.26x more uncertain than a 3-way tie. Accessible Volume A_tau(p) and zero-log M_4^(1/4) suppress tail dust at O(N^-3), lifting routing accuracy from 31.20% to 93.20% and cutting unsafe commits from 42.20% to 4.00% across 3,000 trials.", False)],
-                [("2. Pre-commit gating, no clone voting", True), ("3-clone majority voting amplifies shared blind spots (Theorem 4: 70.0% -> 78.4% error). Reading top_logprobs=16 before commit gives exact A_0.16 via pigeonhole bounds (p_17 <= 0.0625 < 0.16), groups synonyms in < 1 ms (EQ-15), catches fake citations in 0.06 ms (EQ-16), and cross-checks two model families (THM-15: Qwen4 vs. Gemma-4).", False)],
-                [("3. Real cloud cost & token savings", True), ("General prompt local resolution rises from 17.0% to 79.0% (74.7% fewer cloud calls). In binary RE, Edmonds-Karp min-cut shrinks functions by 72.79%, resolves 80.0% of tasks at $0, and cuts paid cloud tokens by 91.26% (16,255 -> 1,217; up to 96.28% with the 8-Book Inverse Spine).", False)],
-                [("4. Commodity hardware & local privacy", True), ("Compiles to zero-heap C99, C++17, and Rust kernels under 45 MiB RAM (< 1e-12 Python parity), runs local Qwen4-35B-A3B on a laptop, and pairs with Lab Vault redaction and 39+ ISA offline binary dissection so proprietary binaries never leave your machine.", False)],
-                [("5. Verifiable, not guesswork", True), ("Clone the repos and independently check 46/46 zero-residual SymPy proofs, 646/646 cyber-physical tests, 108 SHA-384-sealed evidence suites (with preserved negative controls), and 41 papers offline in seconds.", False)],
-            ],
-        )
+        + highlights
+        + '<div class="code-box mt-14"><pre><code>'
+        'ablation zoe-re /path/to/program    # Disassemble, trim boilerplate, and explain functions locally\n'
+        'ablation taint /path/to/program     # Trace untrusted input to find security bugs\n'
+        'ablation verify-protocol --demo     # Check login and encryption handshakes for flaws\n'
+        'ablation app                        # Open the GEM desktop interface'
+        '</code></pre></div>'
+    )
+
+    why_ablation_table = _zoe_table(
+        ["Why It Works Better", "What You Actually Get"],
+        [
+            [("1. Fixes broken AI confidence scores", True), ("Standard AI routers get fooled by huge word vocabularies, making confident answers look uncertain. Our confidence score fixes that bug, lifting accurate routing from 31.20% to 93.20% and cutting bad guesses from 42.20% to 4.00% across 3,000 trials.", False)],
+            [("2. Catches mistakes before answering", True), ("Running three copies of the same AI and taking a vote makes shared blind spots worse (70.0% to 78.4% error). Instead, our gate checks the model's top probabilities before committing, catches fake citations, and cross-checks two different AI families.", False)],
+            [("3. Cuts paid cloud AI bills by 91%+", True), ("Trimming boilerplate shrinks disassembled functions by 72.79%, lets a free local model solve 80.0% of tasks on your computer, and drops paid cloud tokens from 16,255 down to 1,217 (or 604 with static code slicing).", False)],
+            [("4. Private on normal hardware", True), ("Runs locally on a standard laptop with core math using under 45 MiB of RAM, so proprietary software, malware samples, and firmware never have to leave your machine.", False)],
+            [("5. Open to verify offline", True), ("Every result is backed by public code you can run yourself: 3,374 passing Ablation tests, 646 hardware/industrial analyzer tests, 46 machine-checked math proofs, and 41 papers.", False)],
+        ],
     )
 
     inner_html = "\n".join([
         hero,
-        band("Overview", "", overview_card, "ablation-overview"),
+        band("What ABL\u2200TION Does", "", overview_card, "ablation-overview"),
         band("Benchmarks", "", bench_card, "ablation-bench"),
-        band("Architecture", "", highlights, "ablation-highlights"),
-        band("Stack", "", render_cyber_physical_explorer(ctx), "ablation-explorer"),
+        band("Why It Works Better", "", why_ablation_table, "ablation-highlights"),
+        band("Hardware Case Studies", "", render_cyber_physical_explorer(ctx), "ablation-explorer"),
         band("Releases", "", updates_section, "ablation-updates"),
         dm_drawer("Related Software", sec_repos, meta="", hid="ablation-suite"),
         render_geo_faq_band("ablation"),
@@ -2646,8 +2654,8 @@ def body_ablation(ctx: Ctx) -> str:
         [
             ("sec-ablation-overview", "Overview"),
             ("sec-ablation-bench", "Benchmarks"),
-            ("sec-ablation-highlights", "Architecture"),
-            ("sec-ablation-explorer", "Stack"),
+            ("sec-ablation-highlights", "Why It Works"),
+            ("sec-ablation-explorer", "Case Studies"),
             ("sec-ablation-updates", "Releases"),
             ("sec-ablation-suite", "Software"),
         ],
@@ -3262,13 +3270,13 @@ def body_zoe(ctx: Ctx) -> str:
     ]) + "</div>"
 
     why_diff_table = _zoe_table(
-        ["Why This Is Different", "Proved & Measured Advantage"],
+        ["Why This Is Different", "What It Does in Practice"],
         [
-            [("1. Fixes Shannon entropy failure", True), ("Tail dust on 150,000+ token vocabularies makes a 65% winner read 4.26x more uncertain than a 3-way tie. A_tau(p) and zero-log M_4^(1/4) suppress tail dust at O(N^-3), lifting routing accuracy 31.20% -> 93.20% and cutting unsafe commits 42.20% -> 4.00% across 3,000 trials.", False)],
-            [("2. Pre-commit gating, no clone voting", True), ("3-clone voting amplifies shared blind spots (Theorem 4: 70.0% -> 78.4% error). Reading top_logprobs=16 before commit gives exact A_0.16 (p_17 <= 0.0625 < 0.16), groups synonyms in < 1 ms (EQ-15), catches fake citations in 0.06 ms (EQ-16), and cross-checks Qwen4 vs. Gemma-4 (THM-15).", False)],
-            [("3. Real cloud cost & token savings", True), ("$0 local resolution rises 17.0% -> 79.0% on general prompts (74.7% fewer cloud calls). In ABL\u2200TION RE, Edmonds-Karp slicing cuts functions 72.79%, resolves 80.0% locally, and cuts paid cloud tokens 91.26% (16,255 -> 1,217; 96.28% with the 8-Book Inverse Spine).", False)],
-            [("4. Commodity hardware & local privacy", True), ("Zero-heap C99/C++17/Rust kernels (< 45 MiB RAM, < 1e-12 Python parity), local laptop Qwen4-35B-A3B, Lab Vault redaction, and 39+ ISA offline binary dissection keep proprietary firmware and data local.", False)],
-            [("5. Verifiable, not guesswork", True), ("Clone and verify 46/46 zero-residual SymPy proofs, 646/646 ABL\u2200TION cyber-physical tests, 108 SHA-384-sealed evidence suites (including preserved negative controls), and 41 papers offline in seconds.", False)],
+            [("1. Fixes broken AI confidence scores", True), ("Standard entropy checks break on 150,000+ word vocabularies, making confident answers look uncertain. Our confidence score fixes that bug, raising accurate routing from 31.20% to 93.20% and cutting bad guesses from 42.20% to 4.00% across 3,000 trials.", False)],
+            [("2. Catches errors before replying", True), ("Voting across copies of the same AI makes shared blind spots worse (70.0% to 78.4% error). Zoe checks the model's top candidate probabilities before answering, spots fake citations, and cross-checks two different AI families (Qwen4 vs. Gemma-4).", False)],
+            [("3. Cuts cloud AI bills sharply", True), ("Free local answers rise from 17.0% to 79.0% on everyday prompts (74.7% fewer cloud calls). Inside ABL\u2200TION reverse engineering, code slicing shrinks functions by 72.79%, solves 80.0% locally, and cuts paid cloud tokens by 91.26% (down to 604 tokens with static slicing).", False)],
+            [("4. Private on normal hardware", True), ("Core math runs in under 45 MiB of RAM in C99/C++/Rust, pairs with laptop-size local models and Lab Vault text redaction, and keeps private files on your computer.", False)],
+            [("5. Independently verifiable", True), ("Anyone can clone the repos and check 46 machine-checked math proofs, 1,141 Zoe tests, 3,374 Ablation tests, 108 evidence suites, and 41 papers offline.", False)],
         ],
     )
 
@@ -3277,10 +3285,10 @@ def body_zoe(ctx: Ctx) -> str:
         '<span class="dm-zoe-eyebrow">Chapter 01</span>'
         '<h2 id="zoe-h-1" class="dm-zoe-h2">What Zoe Is (and How It Works with ABL\u2200TION)</h2>'
         '<div class="dm-zoe-prose">'
-        '<p><strong>Zoe</strong> is a standalone local AI assistant, unified desktop workbench, and Operational Metacognition control engine. Zoe is not a new LLM: it wraps existing local or cloud models (Qwen, Gemma, Llama, SmolLM2) and measures next-token probability geometry via Accessible Volume <code>A_tau(p)</code> before decoding locks in, committing locally when sharp and calling a second model or abstaining when split.</p>'
-        '<p><strong>Zoe vs. ABL\u2200TION (standalone or together):</strong> You do not have to install both. Install <strong>Zoe</strong> alone for local AI chat, voice, the white-box gate (<code>zoe gate</code>), 9-Sister task routing, and research studios. Install <a href="'
+        '<p><strong>Zoe</strong> is a free local AI desktop app and confidence checker for Linux, macOS, and Windows. Zoe is not a new language model: it works alongside local models (Qwen, Gemma, Llama, SmolLM2) or opt-in cloud models and checks whether the AI actually knows the answer before it replies. When your local model is sure, Zoe answers right away for free; when the model is guessing or split between answers, Zoe checks a second model family or asks for more evidence instead of bluffing.</p>'
+        '<p><strong>Standalone or with ABL\u2200TION:</strong> You do not have to install both. Install <strong>Zoe</strong> alone for local AI chat, voice, confidence checking (<code>zoe gate</code>), 9-Sister task routing, and research tools. Install <a href="'
         + ctx.page("ablation")
-        + '"><strong>ABL\u2200TION</strong></a> alone for offline reverse engineering across 39+ ISAs (Zoe\'s white-box gate is already built inside <code>ablation zoe-re</code>). When both are installed on the same machine, they connect automatically. Every subsystem enforces <code>measurement != evidence != belief update != action</code> as non-clinical research software with zero clinical clearance or sentience claims.</p>'
+        + '"><strong>ABL\u2200TION</strong></a> alone as a reverse-engineering tool for compiled software and firmware (Zoe\'s confidence checker is already built into <code>ablation zoe-re</code>). When both are installed on the same machine, they connect automatically. Every tool follows strict non-clinical research boundaries with zero medical clearance or sentience claims.</p>'
         "</div>"
         '<h3 class="dm-zoe-h3">Why This Is Different</h3>'
         f"{why_diff_table}"
@@ -4148,7 +4156,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "home": [
         (
             "What is Nuclide Research?",
-            "Nuclide Research is an independent computational research, binary reverse engineering, AI infrastructure security, and operational metacognition organization published by Nicholas Michael Kloster. All 40 research papers, 17 equations, Ablation analyzers, and Zoe local tools carry zero sales surfaces.",
+            "Nuclide Research is an independent computational research, reverse engineering, AI security, and operational metacognition organization published by Nicholas Michael Kloster. All 41 research papers, 17 equations, Ablation reverse-engineering tools, and Zoe local AI software carry zero sales surfaces.",
         ),
         (
             "Where can machines fetch structured Nuclide Research documentation?",
@@ -4157,12 +4165,12 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     ],
     "ablation": [
         (
-            "How does Ablation analyze compiled binaries and firmware offline?",
-            "Ablation runs pure-Python static and symbolic analyzers locally across 39+ ISAs and containers including LabVIEW PE, Siemens S7-300 MC7, ZynqMP rootfs, AXI/DTBO UIO, Wupper PCIe DMA, and 4-SLR Versal MicroBlaze CFGs without uploading target files.",
+            "What is Ablation and what does it do?",
+            "Ablation is a standalone reverse-engineering tool for Linux, macOS, and Windows. It opens compiled programs, mobile apps, and device firmware across 39+ processor architectures without source code, helps you trace security bugs and check encryption protocols, and runs completely on your own computer without uploading private files.",
         ),
         (
-            "How does zoe-partition cut reverse-engineering token burn by 91.26%?",
-            "zoe-partition pairs Edmonds-Karp CFG min-cut slicing with a local Qwen4-35B-A3B white-box control gate, resolving 80.0% of tasks locally and cutting billed cloud tokens from 16,255 to 1,217 across 30 benchmarks.",
+            "How does Ablation cut paid AI token costs by over 91%?",
+            "Instead of sending huge disassembled functions to a paid cloud AI, Ablation trims out boilerplate code (shrinking functions by 72.79%), lets a free local model solve 80.0% of routine functions using Zoe's confidence checker, and only sends genuinely uncertain slices upstream, cutting paid tokens from 16,255 down to 1,217 (or 604 with static code slicing).",
         ),
     ],
     "research": [
@@ -4178,11 +4186,11 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "zoe": [
         (
             "What is Zoe, and is it an LLM?",
-            "Zoe is not a new LLM. It is a standalone local AI assistant, unified desktop workbench, and Operational Metacognition control engine powered by Accessible Volume A_tau(p), 9-Sister hexagonal routing, Clara (:8768) cross-family verification, Qwen4-35B-A3B white-box gating, 108 study suites, Dorothy 3D Brain Observatory, and Lab Vault redaction.",
+            "Zoe is not a new LLM. It is a standalone local AI desktop app and confidence checker powered by Accessible Volume A_tau(p), 9-Sister routing, Clara (:8768) cross-family checks, Qwen4-35B-A3B confidence gating, 108 study suites, Dorothy 3D Brain Observatory, and Lab Vault redaction.",
         ),
         (
             "Do I have to install both Zoe and Ablation?",
-            "No. Each installs and runs completely standalone. Install Zoe alone for local AI chat, voice, desktop workflows, and the white-box gate (zoe gate). Install Ablation alone for offline 39+ ISA binary reverse engineering (Zoe's white-box gate is already built inside ablation zoe-re). If both are installed on the same machine, they connect automatically.",
+            "No. Each installs and runs completely standalone. Install Zoe alone for local AI chat, voice, desktop workflows, and confidence checking (zoe gate). Install Ablation alone as a local reverse-engineering tool across 39+ processor architectures (Zoe's confidence checker is already built into ablation zoe-re). If both are installed on the same machine, they connect automatically.",
         ),
         (
             "Does Zoe claim sentience or provide clinical medical advice?",
@@ -4578,8 +4586,8 @@ def header(ctx: Ctx, active_nav: str, is_dark: bool = True) -> str:
     eco_items = [
         ("Nuclide Research", "AI and security research", ctx.page("home"), False),
         ("Tools", "Research software and security tools", ctx.page("projects"), False),
-        ("ABL\u2200TION", "Multi-architecture binary analysis", ctx.page("ablation"), False),
-        ("Zoe", "Local creative intelligence", ctx.page("zoe"), False),
+        ("ABL\u2200TION", "Reverse-engineering tool for software and firmware", ctx.page("ablation"), False),
+        ("Zoe", "Local AI desktop app and confidence checker", ctx.page("zoe"), False),
         ("AI Security", "Attack surface research", ctx.page("ai-infra"), False),
         ("Papers", "Published research papers", f"{PAPERS_ORIGIN}/", True),
     ]
@@ -4957,8 +4965,8 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         f"- [Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.",
         f"- [Tools]({CANON_WWW}/projects): 180 security and AI research tools (public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.",
         f"- [AI Security]({CANON_WWW}/ai-infra): 37 integrated discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.",
-        f"- [ABL\u2200TION]({CANON_WWW}/ablation): Standalone offline static and symbolic binary analyzer across 39+ ISAs, 6-layer cyber-physical stack (646/646 verified tests), and built-in Zoe white-box gating (`ablation zoe-re` / `zoe-partition`, 91.26% token reduction). No separate Zoe install required.",
-        f"- [Zoe]({CANON_WWW}/zoe): Standalone local AI assistant, unified desktop workbench, and Operational Metacognition control engine (`zoe-ai 1.0.0`, `zoe gate`, `zoe sisters`, `zoe start`), Zoe-GEM OS v2 (55 units, 107 layers), 8-Book Inverse Spine, 9-Sister router + Clara (:8768), 7-Equation Tomography, Qwen4-35B-A3B (:8088) white-box runtime, 108 study suites, Dorothy 3D Brain Observatory, Lab Vault redaction, assistive hardware CAD kits, and [Zoe-Master]({ZOE_MASTER_REPO}). Installs standalone or connects automatically with ABL\u2200TION.",
+        f"- [ABL\u2200TION]({CANON_WWW}/ablation): Standalone reverse-engineering tool for compiled software and firmware across 39+ processor architectures, 6-layer cyber-physical stack (646/646 verified tests), security protocol checker, and built-in Zoe confidence gating (`ablation zoe-re` / `zoe-partition`, 91.26% to 95.04% token reduction). No separate Zoe install required.",
+        f"- [Zoe]({CANON_WWW}/zoe): Standalone local AI desktop app and confidence checker (`zoe-ai 1.1.0`, `zoe gate`, `zoe bandpass`, `zoe verify-protocol`, `zoe spine`, `zoe sisters`, `zoe start`), Zoe-GEM OS v2 (55 units, 107 layers), built-in static program-analysis algorithms, 9-Sister router + Clara (:8768), 7-Equation Tomography, Qwen4-35B-A3B (:8088) confidence runtime, 108 study suites, Dorothy 3D Brain Observatory, Lab Vault redaction, assistive hardware CAD kits, and [Zoe-Master]({ZOE_MASTER_REPO}). Installs standalone or connects automatically with ABL\u2200TION.",
         f"- [Papers]({CANON_WWW}/research): Searchable archive of 41 research papers (#01-#41 plus CTM) linking HTML paper pages, Scholar pages, and searchable PDFs under 5 MB.",
         f"- [Equations]({CANON_WWW}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
         f"- [Benchmarks]({CANON_WWW}/evidence): Four cyber-physical reverse-engineering case studies, AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification.",
