@@ -3198,7 +3198,7 @@ main[data-surface="gemma-dark"] .btn-primary:hover {
 .grid-3,
 .grid-4,
 .repo-grid,
-.monograph-grid,
+.papers-grid,
 .eq-grid,
 .shot-gallery {
   display: grid;
@@ -3208,7 +3208,7 @@ main[data-surface="gemma-dark"] .btn-primary:hover {
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-3, .repo-grid, .shot-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.monograph-grid, .eq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.papers-grid, .eq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .atlas-card,
 .repo-card,
@@ -4274,7 +4274,7 @@ main[data-surface="gemma-dark"] .btn-primary:hover {
 }
 
 /* =========================================================================
- * Screenshots, Lightbox, Wire Reader & Pagination
+ * Gallery, Lightbox, Wire Reader & Pagination
  * ========================================================================= */
 .app-shot-frame {
   position: relative;
@@ -4728,7 +4728,7 @@ details.dm-drawer > summary:hover {
   padding: 4px 4px 24px;
 }
 
-/* DeepMind clean 2-column hairline monograph rows (/research/) */
+/* DeepMind clean 2-column hairline publication rows (/research/) */
 .dm-paper-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6352,7 +6352,7 @@ details.dm-abstract-toggle > p {
   .grid-3,
   .grid-4,
   .repo-grid,
-  .monograph-grid,
+  .papers-grid,
   .eq-grid,
   .shot-gallery,
   .dm-formula-grid,

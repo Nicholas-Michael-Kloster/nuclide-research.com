@@ -184,9 +184,9 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "safe_zeroized": "ZEROIZED" in safe_out,
     }
 
-    # 2. /projects/: 180-Tool Open Directory (148 .zip downloads incl. BARE, aimap, allium, tiptoe) + On-Site Viewer + Security OS + Lightbox
+    # 2. /projects/: 180-Tool Directory (148 archive downloads incl. BARE, aimap, allium, tiptoe) + On-Site Viewer + Security OS + Lightbox
     page.goto(f"{base_url}/projects/", wait_until="networkidle")
-    arsenal_bars = page.locator("#repos-arsenal-bars svg rect").count()
+    arsenal_bars = page.locator("#repos-arsenal-bars").count()
     repos_initial = page.locator("#repos-count-label").inner_text().strip()
     page.locator('[data-repo-filter="downloadable"]').click()
     repos_dl = page.locator("#repos-count-label").inner_text().strip()
@@ -228,7 +228,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     closed_ok = not lightbox.is_visible()
     checks["projects_180tools_secos_and_lightbox"] = {
         "passed": (
-            arsenal_bars == 8
+            arsenal_bars == 0
             and "180 of 180" in repos_initial
             and "148 of 180" in repos_dl
             and "146 of 180" in repos_drive
@@ -365,18 +365,18 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
 
     # 5. /research/: search "Shannon" drops count < 40; reset returns to 40; sort flips #01 <-> #40
     page.goto(f"{base_url}/research/", wait_until="networkidle")
-    page.fill("#monograph-search", "Shannon")
-    filtered_text = page.locator("#monograph-count").inner_text().strip()
+    page.fill("#papers-search", "Shannon")
+    filtered_text = page.locator("#papers-count").inner_text().strip()
     m_filtered = re.search(r"\d+", filtered_text)
     filtered_num = int(m_filtered.group(0)) if m_filtered else -1
     page.locator('[data-paper-filter="all"]').click()
-    page.fill("#monograph-search", "")
-    reset_text = page.locator("#monograph-count").inner_text().strip()
+    page.fill("#papers-search", "")
+    reset_text = page.locator("#papers-count").inner_text().strip()
     m_reset = re.search(r"\d+", reset_text)
     reset_num = int(m_reset.group(0)) if m_reset else -1
-    page.locator("#monograph-sort-btn").click()
-    first_id_desc = page.locator("#monograph-grid [data-paper-id]").first.get_attribute("data-paper-id")
-    checks["research_monograph_filter"] = {
+    page.locator("#papers-sort-btn").click()
+    first_id_desc = page.locator("#papers-grid [data-paper-id]").first.get_attribute("data-paper-id")
+    checks["research_papers_filter"] = {
         "passed": (0 < filtered_num < 40) and (reset_num == 40) and first_id_desc == "40",
         "filtered_text": filtered_text,
         "reset_text": reset_text,
@@ -616,6 +616,7 @@ def main() -> int:
                         const brokenImages = [...document.querySelectorAll('img')].filter(img => !img.complete || img.naturalWidth === 0).length;
                         const unwantedChrome = document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock, .legal-note, .dm-provenance-quiet, [jscontroller="j1RDQb"], [jsname="bN97Pc"]').length;
                         const hasFooterOrBadgeText = /Report abuse|Page details|advisory_only=True|l5_agi_qualified=False|Citations, advisories, and machine index|llms\\.txt \\/ DOIs/i.test(allVisibleText);
+                        const hasForbiddenFluff = /\\bmonographs?\\b|\\.zip\\b|\\(free\\)|\\bopen\\s+(?:tools|papers|research|software)\\b|downloadable\\s+tools|gem\\s+3\\.0|\\bv3\\.0\\b|\\bscreenshots\\b|module\\s+inventory|direct\\s+downloads|\\bcompendium\\b|\\bcorpora?\\b|\\btreatise\\b|\\binventory\\b|\\btelemetry\\b|\\bartifacts?\\b/i.test(allVisibleText);
                         const stockCubeImgs = [...document.querySelectorAll('img')].filter(img => /dm-(?:bt|news)-.+\\.webp/i.test(img.getAttribute('src') || '')).length;
                         const latestMedia = [...document.querySelectorAll('.dm-res-media')].map(el => {
                             const r = el.getBoundingClientRect();
@@ -641,6 +642,7 @@ def main() -> int:
                             hasEmDash: /\\u2014/.test(allVisibleText),
                             hasNuClide: /NuClide/.test(allVisibleText),
                             hasFooterOrBadgeText,
+                            hasForbiddenFluff,
                             stockCubeImgs,
                             latestMedia,
                             heroVideoOk,
@@ -686,7 +688,7 @@ def main() -> int:
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
                         "exact_8_nav": metrics["navLinks"] == EXPECTED_NAV,
                         "no_target_top": metrics["targetTopLinks"] == 0,
-                        "clean_text": not (metrics["hasEmDash"] or metrics["hasNuClide"]),
+                        "clean_text": not (metrics["hasEmDash"] or metrics["hasNuClide"] or metrics["hasForbiddenFluff"]),
                         "zero_broken_images": metrics["brokenImages"] == 0,
                         "no_page_errors": len(page_errors) == 0,
                         "no_console_errors": len(console_errors) == 0,

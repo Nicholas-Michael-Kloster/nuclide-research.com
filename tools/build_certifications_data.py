@@ -435,7 +435,7 @@ def main() -> int:
     }
 
     js = (
-        "/* Nuclide Research v52 - Grounded Certifications, Federal Academies & Military Education Corpus\n"
+        "/* Nuclide Research v52 - Grounded Certifications, Federal Academies & Military Education Dataset\n"
         " * Generated deterministically by tools/build_certifications_data.py\n"
         " * Zero personal student/member IDs, zero U+2014 em dashes, explicit completed vs enrolled status separation.\n"
         " */\n"

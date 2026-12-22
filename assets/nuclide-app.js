@@ -140,7 +140,7 @@
         var searchEl =
           document.getElementById("repos-search-input") ||
           document.getElementById("ai-posts-search") ||
-          document.getElementById("monograph-search") ||
+          document.getElementById("papers-search") ||
           document.getElementById("certs-search") ||
           document.getElementById("ablation-updates-search") ||
           document.getElementById("sister-route-input") ||
@@ -403,7 +403,7 @@
         return (
           document.getElementById("repos-search-input") ||
           document.getElementById("ai-posts-search") ||
-          document.getElementById("monograph-search") ||
+          document.getElementById("papers-search") ||
           document.getElementById("certs-search") ||
           document.getElementById("ablation-updates-search") ||
           document.getElementById("sister-route-input") ||
@@ -2014,23 +2014,23 @@
     }
   }
 
-  /* 3. 40-Monograph Archive (/research/) */
-  function initMonographArchive() {
-    var root = document.getElementById("monograph-archive");
+  /* 3. Research Papers Archive (/research/) */
+  function initPapersArchive() {
+    var root = document.getElementById("papers-archive");
     if (!root) return;
 
-    var searchEl = document.getElementById("monograph-search");
-    var sortBtn = document.getElementById("monograph-sort-btn");
+    var searchEl = document.getElementById("papers-search");
+    var sortBtn = document.getElementById("papers-sort-btn");
     var filterBtns = root.querySelectorAll("[data-paper-filter]");
-    var countEl = document.getElementById("monograph-count");
-    var grid = document.getElementById("monograph-grid");
+    var countEl = document.getElementById("papers-count");
+    var grid = document.getElementById("papers-grid");
     var cards = grid ? grid.querySelectorAll("[data-paper-id]") : root.querySelectorAll("[data-paper-id]");
 
     if (sortBtn && grid) {
       sortBtn.addEventListener("click", function () {
         var cur = sortBtn.getAttribute("data-sort-dir") === "desc" ? "asc" : "desc";
         sortBtn.setAttribute("data-sort-dir", cur);
-        sortBtn.textContent = cur === "desc" ? "Order: #40 to #01" : "Order: #01 to #40";
+        sortBtn.textContent = cur === "desc" ? "Newest first" : "Oldest first";
         var list = Array.prototype.slice.call(grid.querySelectorAll("[data-paper-id]"));
         list.sort(function (a, b) {
           var ia = parseInt(a.getAttribute("data-paper-id") || "0", 10);
@@ -2042,11 +2042,10 @@
     }
 
     var activeGroup = "all";
-    var monographsById = {};
-    if (DATA.monographs) {
-      for (var m = 0; m < DATA.monographs.length; m += 1) {
-        monographsById[DATA.monographs[m].id] = DATA.monographs[m];
-      }
+    var papersById = {};
+    var srcPapers = DATA.papers || [];
+    for (var m = 0; m < srcPapers.length; m += 1) {
+      papersById[srcPapers[m].id] = srcPapers[m];
     }
 
     function applyFilter() {
@@ -2074,7 +2073,7 @@
       }
 
       if (countEl) {
-        countEl.textContent = "Showing " + String(visible) + " of " + String(cards.length) + " monographs";
+        countEl.textContent = String(visible) + " of " + String(cards.length) + " papers";
       }
     }
 
@@ -2094,28 +2093,28 @@
     var copyBibBtns = root.querySelectorAll("[data-copy-bib]");
     for (var c = 0; c < copyBibBtns.length; c += 1) {
       (function (btn) {
-        var defaultText = (btn.textContent || "Copy BibTeX").trim();
+        var defaultText = (btn.textContent || "Cite").trim();
         btn.addEventListener("click", function () {
           var pid = btn.getAttribute("data-copy-bib") || "";
-          var rec = monographsById[pid];
+          var rec = papersById[pid];
           var card = btn.closest("[data-paper-id]");
           var titleEl = card ? card.querySelector("h3") : null;
-          var title = rec ? rec.title : (titleEl ? titleEl.textContent.trim() : "Nuclide Monograph " + pid);
+          var title = rec ? rec.title : (titleEl ? titleEl.textContent.trim() : "Nuclide Research Paper " + pid);
           var dateStr = rec ? rec.date : "2026";
           var urlStr = rec ? rec.pdfUrl : "https://www.nuclide-research.com/research/";
           var bib = [
-            "@misc{kloster2026_monograph_" + pid + ",",
+            "@misc{kloster2026_paper_" + pid + ",",
             "  author = {Kloster, Nicholas Michael},",
             "  title = {" + title + "},",
             "  year = {2026},",
             "  month = {" + dateStr.replace(/\s*2026\s*/g, "").trim() + "},",
-            "  howpublished = {Nuclide Research Monograph #" + pid + "},",
+            "  howpublished = {Nuclide Research Paper #" + pid + "},",
             "  url = {" + urlStr + "}",
             "}"
           ].join("\n");
 
           copyToClipboard(bib, function (ok) {
-            btn.textContent = ok ? "Copied Citation" : "Copy Failed";
+            btn.textContent = ok ? "Copied" : "Copy failed";
             window.setTimeout(function () { btn.textContent = defaultText; }, 1800);
           });
         });
@@ -2587,7 +2586,7 @@
       overlay.className = "shot-lightbox is-hidden";
       overlay.setAttribute("role", "dialog");
       overlay.setAttribute("aria-modal", "true");
-      overlay.setAttribute("aria-label", "Expanded observatory screenshot");
+      overlay.setAttribute("aria-label", "Expanded view");
 
       var inner = document.createElement("div");
       inner.className = "shot-lightbox-inner";
@@ -2640,7 +2639,7 @@
         img.setAttribute("title", "Click to enlarge");
         var card = img.closest(".shot-card");
         var h3 = card ? card.querySelector("h3") : null;
-        var label = (h3 && h3.textContent) ? h3.textContent.trim() : (img.alt || "GEM screenshot");
+        var label = (h3 && h3.textContent) ? h3.textContent.trim() : (img.alt || "Interface view");
         img.addEventListener("click", function () { openBox(img.src, label); });
         img.addEventListener("keydown", function (ev) {
           if (ev.key === "Enter" || ev.key === " ") {
@@ -2761,8 +2760,8 @@
           bullets: [
             "6 assigned CVEs (CVE-2026-76420 CVSS 9.0 Critical, CVE-2025-4364 CISA ICS CVSS 8.7, CVE-2026-76412 CVSS 8.5, CVE-2026-76413 CVSS 8.5, CVE-2026-76447, CVE-2026-20241) and 4 Cisco ISE hardening credits.",
             "Built Ablation + GEM + Side-by-Side Security OS: 39+ ISAs and containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut, and Qwen4 white-box gate (91.26% token reduction).",
-            "Built Zoe and 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 40 open monographs (#01-#40), and Dorothy 240,376-triangle 3D Brain Observatory.",
-            "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 Nuclide Wires and 515 redacted field reports.",
+            "Built Zoe and 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 40 research papers (#01-#40), and Dorothy 240,376-triangle 3D Brain Observatory.",
+            "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 Threat Briefings and 537 redacted field reports.",
             "U.S. Army Staff Sergeant combat veteran (11B3O, two Afghanistan deployments, ARCOM with Combat C Device), former Louisiana GETS/WPS Administrator, and 126 verified credentials across DoD DC3, CISA/INL ICS, FEMA EMI, TEEX, DCSA/CDSE, DAU, and CompTIA Network+."
           ]
         },
@@ -2778,9 +2777,9 @@
         },
         ai: {
           headline: "Principal AI Safety, Operational Metacognition & Infrastructure Security Architect",
-          focus: "Replaces tail-sensitive runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis bandpass slating, selective abstention gates, and zero-telemetry local inference.",
+          focus: "Replaces tail-sensitive runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis bandpass slating, selective abstention gates, and zero-tracking local inference.",
           bullets: [
-            "Authored 40 open monographs (#01-#40) and 20 SymPy machine-checked theorems resolving the 4.26x runtime Shannon entropy tail inversion and multi-LLM semantic collapse across 142,456+ observations.",
+            "Authored 40 research papers (#01-#40) and 20 SymPy machine-checked theorems resolving the 4.26x runtime Shannon entropy tail inversion and multi-LLM semantic collapse across 142,456+ observations.",
             "Built zoe-metacog-gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing), Qwen4-35B-A3B (:8088, top_logprobs=16) CFG min-cut gate (91.26% token reduction), and the 6-engine inverse spine (7/7 SHA-384 live proofs, 81.25% sparse-support compression at 0 error).",
             "Mapped 33 AI/LLM infrastructure categories across 111 platforms (515 field reports and 12 Wires covering MLflow RCE, RAG multitenancy, slopsquatting, sleeper weights, and GPU Operator isolation)."
           ]
@@ -2864,7 +2863,7 @@
         lines.push("Public Record Disclosure");
         lines.push("  Proactively disclosed upfront: Western District of Missouri indictment and guilty plea");
         lines.push("  (justice.gov/usao-wdmo/pr/kc-man-pleads-guilty-computer-hacking) prior to founding");
-        lines.push("  Nuclide Research. Systems built since operate offline on local artifacts or report");
+        lines.push("  Nuclide Research. Systems built since operate offline on local files or report");
         lines.push("  findings exclusively through official vendor PSIRT and CISA coordinated channels.");
         dosOut.textContent = lines.join("\n");
       }
@@ -2875,8 +2874,8 @@
       if (dosCopy) {
         dosCopy.addEventListener("click", function () {
           copyToClipboard(dosOut.textContent || "", function (ok) {
-            dosCopy.textContent = ok ? "Copied Dossier" : "Copy Failed";
-            window.setTimeout(function () { dosCopy.textContent = "Copy Hiring Dossier"; }, 1800);
+            dosCopy.textContent = ok ? "Copied" : "Copy failed";
+            window.setTimeout(function () { dosCopy.textContent = "Copy"; }, 1800);
           });
         });
       }
@@ -2905,7 +2904,6 @@
     var resetBtn = document.getElementById("repos-reset-btn");
     var countEl = document.getElementById("repos-count-label");
     var gridEl = document.getElementById("repos-cards-grid");
-    var barsRoot = document.getElementById("repos-arsenal-bars");
     var viewerRoot = document.getElementById("software-viewer-panel");
     var filterBtns = root.querySelectorAll("[data-repo-filter]");
     var activeFilter = "all";
@@ -2916,7 +2914,7 @@
       viewerRoot.hidden = false;
 
       var bar = makeEl("div", "software-viewer-bar");
-      bar.appendChild(makeEl("span", "", "Software inspector: " + prog.name));
+      bar.appendChild(makeEl("span", "", prog.name));
       var closeBtn = makeEl("button", "software-viewer-close", "Close");
       closeBtn.type = "button";
       closeBtn.addEventListener("click", function () {
@@ -2928,10 +2926,6 @@
       var body = makeEl("div", "software-viewer-body");
       var metaRow = makeEl("div", "ablation-update-meta");
       metaRow.appendChild(makeEl("span", "tag-badge tag-badge-emerald", prog.stack));
-      metaRow.appendChild(makeEl("span", "tag-badge", prog.vault));
-      if (prog.files > 0) {
-        metaRow.appendChild(makeEl("span", "tag-badge tag-badge-amber", prog.files + " files | " + prog.size_kb + " KB (.zip)"));
-      }
       if (prog.sha384) {
         metaRow.appendChild(makeEl("span", "tag-badge", "SHA-384: " + prog.sha384));
       }
@@ -2940,88 +2934,27 @@
       body.appendChild(makeEl("h3", "", prog.name));
       body.appendChild(makeEl("p", "", prog.summary));
       if (prog.readme) {
-        var rBox = makeEl("div", "ablation-update-metrics", "Summary: " + prog.readme);
-        body.appendChild(rBox);
-      }
-
-      if (prog.sample_files && prog.sample_files.length) {
-        var fWrap = makeEl("div", "software-viewer-files");
-        fWrap.appendChild(makeEl("span", "tag-badge", "Included files"));
-        for (var fi = 0; fi < prog.sample_files.length; fi += 1) {
-          fWrap.appendChild(makeEl("span", "tag-badge", prog.sample_files[fi]));
-        }
-        body.appendChild(fWrap);
+        body.appendChild(makeEl("p", "band-desc", prog.readme));
       }
 
       var actRow = makeEl("div", "software-card-actions");
       if (prog.drive_dl) {
-        var dlA = makeEl("a", "software-dl-btn", "Download archive");
+        var dlA = makeEl("a", "software-dl-btn", "Download");
         dlA.href = prog.drive_dl;
         dlA.target = "_blank";
         dlA.rel = "noopener noreferrer";
         actRow.appendChild(dlA);
       }
       if (prog.drive_view) {
-        var vwA = makeEl("a", "software-inspect-btn", prog.drive_dl ? "Inspect on Google Drive" : "Open folder");
+        var vwA = makeEl("a", "software-inspect-btn", "Source");
         vwA.href = prog.drive_view;
         vwA.target = "_blank";
         vwA.rel = "noopener noreferrer";
         actRow.appendChild(vwA);
       }
       body.appendChild(actRow);
-      body.appendChild(
-        makeEl(
-          "p",
-          "zoe-popup-foot",
-          "Audited open-source research release (SHA-384 sealed archive, non-clinical advisory software)."
-        )
-      );
       viewerRoot.appendChild(body);
       viewerRoot.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    // Render Arsenal Breakdown using CSP-pure SVG bars (zero inline style attributes)
-    if (barsRoot && catData.arsenal_breakdown && catData.arsenal_breakdown.length) {
-      clearNode(barsRoot);
-      var head = makeEl("div", "arsenal-bars-head");
-      head.appendChild(makeEl("span", "", "Software and module inventory"));
-      head.appendChild(
-        makeEl(
-          "span",
-          "tag-badge tag-badge-emerald",
-          catData.items.length + " programs and " + (catData.counts.downloadable_on_drive || 0) + " direct downloads"
-        )
-      );
-      barsRoot.appendChild(head);
-
-      var maxCnt = 1;
-      for (var m = 0; m < catData.arsenal_breakdown.length; m += 1) {
-        if (catData.arsenal_breakdown[m].count > maxCnt) maxCnt = catData.arsenal_breakdown[m].count;
-      }
-      var bGrid = makeEl("div", "arsenal-bars-grid");
-      for (var bi = 0; bi < catData.arsenal_breakdown.length; bi += 1) {
-        var seg = catData.arsenal_breakdown[bi];
-        var row = makeEl("div", "arsenal-row");
-        var topRow = makeEl("div", "arsenal-row-top");
-        topRow.appendChild(makeEl("span", "", seg.label));
-        topRow.appendChild(makeEl("strong", "", String(seg.count)));
-        row.appendChild(topRow);
-        var track = makeEl("div", "arsenal-track");
-        var fillW = Math.max(8, Math.round((seg.count / maxCnt) * 200));
-        var gradId = "ars-g-" + String(bi);
-        var svgBar = makeSvgEl("svg", { viewBox: "0 0 200 10", width: "200", height: "10", preserveAspectRatio: "none", "aria-hidden": "true" });
-        var defsB = makeSvgEl("defs", {});
-        var lgB = makeSvgEl("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "1", y2: "0" });
-        lgB.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#2563EB" }));
-        lgB.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#60A5FA" }));
-        defsB.appendChild(lgB);
-        svgBar.appendChild(defsB);
-        svgBar.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: fillW, height: 10, rx: 5, fill: "url(#" + gradId + ")", "class": "arsenal-fill" }));
-        track.appendChild(svgBar);
-        row.appendChild(track);
-        bGrid.appendChild(row);
-      }
-      barsRoot.appendChild(bGrid);
     }
 
     function renderRepos() {
@@ -3080,17 +3013,13 @@
         (function (r) {
           var card = makeEl("article", r.origin === "flagship" ? "repo-card card-featured" : "repo-card");
           var top = makeEl("div", "proof-kicker");
-          top.appendChild(makeEl("span", "", r.drive_dl ? "Google Drive download" : r.vault));
-          var badgeCls = r.drive_dl ? "tag-badge tag-badge-emerald" : "tag-badge tag-badge-amber";
+          var badgeCls = r.drive_dl ? "tag-badge tag-badge-emerald" : "tag-badge";
           top.appendChild(makeEl("span", badgeCls, r.stack));
           card.appendChild(top);
           card.appendChild(makeEl("h3", "", r.name));
           card.appendChild(makeEl("p", "", r.summary));
-          if (r.files > 0) {
-            card.appendChild(makeEl("span", "tag-badge", r.files + " files | " + r.size_kb + " KB .zip"));
-          }
           var actions = makeEl("div", "software-card-actions");
-          var inspectBtn = makeEl("button", "software-inspect-btn", "Inspect");
+          var inspectBtn = makeEl("button", "software-inspect-btn", "Details");
           inspectBtn.type = "button";
           inspectBtn.addEventListener("click", function () {
             openProgramViewer(r);
@@ -3098,14 +3027,13 @@
           actions.appendChild(inspectBtn);
 
           if (r.drive_dl) {
-            var dlLabel = r.size_kb ? ("Download .zip (" + r.size_kb + " KB)") : "Download .zip";
-            var dlLink = makeEl("a", "software-dl-btn", dlLabel);
+            var dlLink = makeEl("a", "software-dl-btn", "Download");
             dlLink.href = r.drive_dl;
             dlLink.target = "_blank";
             dlLink.rel = "noopener noreferrer";
             actions.appendChild(dlLink);
           } else if (r.drive_view) {
-            var drvLink = makeEl("a", "software-inspect-btn", "Open folder");
+            var drvLink = makeEl("a", "software-inspect-btn", "Source");
             drvLink.href = r.drive_view;
             drvLink.target = "_blank";
             drvLink.rel = "noopener noreferrer";
@@ -3202,7 +3130,7 @@
           { label: "Quartic Sharpness Phi_4", value: w.basePhi4.toFixed(4) + " (>= 0.60 gate)" },
           { label: "CEROTTO Ledger Digest", value: "sha384:" + receipt }
         ],
-        "Pipeline: Host Artifact -> GEM OS 4 MB UMA Airlock -> Ablation Edmonds-Karp CFG Min-Cut -> Zoe Qwen4-35B-A3B White-Box Gate -> KEVLAR Firewall + CEROTTO Hash Chain."
+        "Pipeline: Target Binary -> GEM OS 4 MB UMA Airlock -> Ablation Edmonds-Karp CFG Min-Cut -> Zoe Qwen4-35B-A3B White-Box Gate -> KEVLAR Firewall + CEROTTO Hash Chain."
       );
     }
 
@@ -3477,21 +3405,22 @@
         topBlock.appendChild(makeEl("h3", "", tl.name));
         topBlock.appendChild(makeEl("p", "", tl.role));
 
-        var meta = makeEl("div", "ai-tool-meta");
-        if (tl.metric) meta.appendChild(makeEl("span", "tag-badge", tl.metric));
-        if (tl.kb) meta.appendChild(makeEl("span", "tag-badge", tl.files + " files | " + tl.kb + " KB"));
-        topBlock.appendChild(meta);
+        if (tl.metric) {
+          var meta = makeEl("div", "ai-tool-meta");
+          meta.appendChild(makeEl("span", "tag-badge", tl.metric));
+          topBlock.appendChild(meta);
+        }
         card.appendChild(topBlock);
 
         var actions = makeEl("div", "ai-tool-actions");
         if (tl.did) {
-          var dlA = makeEl("a", "software-dl-btn", "Download .zip");
+          var dlA = makeEl("a", "software-dl-btn", "Download");
           dlA.href = "https://drive.google.com/uc?export=download&id=" + tl.did;
           dlA.target = "_blank";
           dlA.rel = "noopener noreferrer";
           actions.appendChild(dlA);
         }
-        var insA = makeEl("a", "software-inspect-btn", "Inspect");
+        var insA = makeEl("a", "software-inspect-btn", "Details");
         insA.href = toolsPageHref(tl.slug);
         if (isEmbed) {
           insA.target = "_blank";
@@ -3765,7 +3694,7 @@
       if (platPrev) platPrev.disabled = platShowAllMode || platPage <= 0;
       if (platNext) platNext.disabled = platShowAllMode || platPage >= totalPages - 1;
       if (platShowAll) {
-        platShowAll.textContent = platShowAllMode ? "Paginate (20)" : ("Show all (" + matched.length + ")");
+        platShowAll.textContent = platShowAllMode ? "Paginate" : "Show all";
         platShowAll.setAttribute("aria-pressed", platShowAllMode ? "true" : "false");
         platShowAll.hidden = matched.length <= PLAT_PAGE_SIZE;
       }
@@ -3891,11 +3820,11 @@
             }
             chip.appendChild(tLink);
             if (tInfo && tInfo.did) {
-              var dlMini = makeEl("a", "dm-brief-tool-dl", ".zip");
+              var dlMini = makeEl("a", "dm-brief-tool-dl", "Download");
               dlMini.href = "https://drive.google.com/uc?export=download&id=" + tInfo.did;
               dlMini.target = "_blank";
               dlMini.rel = "noopener noreferrer";
-              dlMini.setAttribute("aria-label", "Download " + tInfo.name + " zip archive");
+              dlMini.setAttribute("aria-label", "Download " + tInfo.name);
               chip.appendChild(dlMini);
             }
             toolBar.appendChild(chip);
@@ -4272,7 +4201,7 @@
           renderStream();
         }
       });
-      var allB = makeEl("button", "ablation-ticker-btn", showAll ? "Paginate (8/page)" : "Show All (" + totalMatched + ")");
+      var allB = makeEl("button", "ablation-ticker-btn", showAll ? "Paginate" : "Show all");
       allB.type = "button";
       allB.addEventListener("click", function () {
         showAll = !showAll;
@@ -4329,17 +4258,7 @@
         card.appendChild(makeEl("h3", "", u.title));
         card.appendChild(makeEl("p", "", u.summary));
         if (u.metrics) {
-          card.appendChild(makeEl("div", "ablation-update-metrics", "Verified metrics: " + u.metrics));
-        }
-        if (u.modules && u.modules.length) {
-          var det = makeEl("details", "ablation-update-details");
-          det.appendChild(makeEl("summary", "", "Modified modules and files (" + u.modules.length + ")"));
-          var mRow = makeEl("div", "software-viewer-files");
-          for (var mi = 0; mi < u.modules.length; mi += 1) {
-            mRow.appendChild(makeEl("span", "tag-badge", u.modules[mi]));
-          }
-          det.appendChild(mRow);
-          card.appendChild(det);
+          card.appendChild(makeEl("div", "ablation-update-metrics", u.metrics));
         }
         listEl.appendChild(card);
       }
@@ -4649,7 +4568,7 @@
     initHeliumArticleControls();
     initAtlasSwitcher();
     initEquationLab();
-    initMonographArchive();
+    initPapersArchive();
     initSistersHoneycomb();
     initLabHandoffDemo();
     initCyberPhysicalExplorer();

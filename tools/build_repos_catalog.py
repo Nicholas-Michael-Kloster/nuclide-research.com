@@ -22,18 +22,18 @@ def _prog_slug(name: str) -> str:
 GITHUB_ACTIVE: list[tuple[str, str, str, str]] = [
     ("ablation", "security", "Python / C / Z3 / GEM", "Static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), and 91.26% Edmonds-Karp CFG min-cut slicing."),
     ("Zoe", "ai", "Python / C99 / Rust / WebGL2", "Unified local-first white-box cognitive workstation, 9-Sister Honeycomb OS partitions, 17 Kloster equations, 6-engine inverse spine, Dorothy 3D Brain Observatory, and bare-metal edge_core."),
-    ("research-papers", "papers", "LaTeX / PDF / SHA-256", "Open archive of all 40 Nuclide Research publications organized in per-project folders with LaTeX sources, SymPy proofs, and cryptographic checksums."),
+    ("research-papers", "papers", "LaTeX / PDF / SHA-256", "Archive of all 40 Nuclide Research publications organized in per-project folders with LaTeX sources, SymPy proofs, and cryptographic checksums."),
     ("zoe-metacog-gate", "ai", "Python / C99 / Rust", "Zero-cost-first 4-tier operational metacognition cascade and Schur-convex white-box Top-K gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing)."),
     ("graphics-environment-manager", "gem", "Python / Cairo / GTK / VDI", "Modernized GEM Spatial IR and signed little-endian VDI metafile graphical execution SDK with deterministic geometric verification (gem_stress 65/65, gtk_stress 36/36)."),
-    ("cerotto", "security", "C11 / Python / SHA-384", "Read-only digital forensics (DFIR) artifact carver, auditd monitor, and append-only SHA-384 Merkle evidence ledger integrated with GEM."),
+    ("cerotto", "security", "C11 / Python / SHA-384", "Read-only digital forensics (DFIR) record carver, auditd monitor, and append-only SHA-384 Merkle evidence ledger integrated with GEM."),
     ("kevlar", "security", "Python / MCP Proxy", "Fail-closed zero-trust Model Context Protocol (MCP) firewall, Content Disarm & Reconstruction (CDR), and DLP tool-bus proxy."),
     ("nuclide-cryptogate", "security", "Python / CycloneDX / SARIF", "Offline CNSA 2.0 post-quantum cryptography readiness auditor emitting CycloneDX 1.5 CBOM and SARIF 2.1.0 security reports (includes pdf-signature-toolkit)."),
     ("nuclide-workbench", "gem", "Python / Desktop / CLI", "Unified side-by-side desktop and CI security workbench orchestrating binary static triage, KEVLAR MCP audits, CEROTTO ledgers, CryptoGate scans, and Zoe Lab Vault redaction."),
-    ("zoe-frontier-os", "os", "Linux / UEFI / KVM / Python", "Side-by-side security workstation operating environment pairing isolated host forensics with 4 MB UMA shared-memory airlock and white-box telemetry."),
+    ("zoe-frontier-os", "os", "Linux / UEFI / KVM / Python", "Side-by-side security workstation operating environment pairing isolated host forensics with 4 MB UMA shared-memory airlock and white-box signals."),
     ("SafeConvert", "safety", "PWA / Android / Swift 6 / WebCrypto", "Humanitarian zero-network personal-safety utility disguised as a precision offline unit converter with PBKDF2-SHA256 AES-256-GCM vault and <1 ms Escape zeroization."),
-    ("maison-zoe-hardware", "hardware", "OpenSCAD / STL / DXF", "Consolidated open-hardware assistive CAD monorepo uniting 5 upper/lower-limb exoskeleton, binocular optics, smart-textile, and precision enclosure kits (109/109 geometry tests)."),
+    ("maison-zoe-hardware", "hardware", "OpenSCAD / STL / DXF", "Consolidated assistive assistive CAD monorepo uniting 5 upper/lower-limb exoskeleton, binocular optics, smart-textile, and precision enclosure kits (109/109 geometry tests)."),
     ("fieldglass", "hardware", "Python / Optics / SVG / Braille", "GPS-scrubbed optical specimen and focus-stacking tomography instrument driven by Kloster A_tau(p) focus curves, 4K vector plates, and 2x4 tactile Unicode Braille."),
-    ("zoe-aza", "gem", "Python / Audio DSP / Vector UI", "Synchronized local acoustic telemetry, vector layout, and operational metacognition studio."),
+    ("zoe-aza", "gem", "Python / Audio DSP / Vector UI", "Synchronized local acoustic signals, vector layout, and operational metacognition studio."),
     ("nuclide-research.com", "gem", "HTML5 / CSS3 / Vanilla JS / Python", "Zero-CDN Digital Research GEM OS Master Portfolio & Research Observatory with real DRI GEM WOFF2 fonts, DESKHI.ICN icons, and SHA-384 Merkle sealing."),
     ("Nicholas-Michael-Kloster", "gem", "SVG / Markdown", "Declarative zero-beacon GitHub Profile Hub and 16-curve Astroidal Caustic vector architecture cards."),
 ]
@@ -50,14 +50,14 @@ GITHUB_ARCHIVES: list[tuple[str, str, str, str]] = [
     ("zoe-frontier-cinema", "gem", "WebM / SVG / Audio", "Procedural vector cinema and sonification studies driven by live Kloster Accessible Volume trajectories."),
     ("zoe-voice", "ai", "Python / Kokoro / Whisper", "Offline local Kokoro TTS studio, 5-band spectral equalizer, faster-whisper ASR bridge, and Atari cymatics converter."),
     ("zoe-acoustic-bridge", "hardware", "Python / PipeWire / DSP", "Local zero-cloud acoustic, speech, and sign-language accessibility bridge."),
-    ("pdf-signature-toolkit", "security", "Python / PKCS#7 / X.509", "Offline detached PKCS#7 and cryptographic SHA-384 document sealing utility for monographs and advisories."),
-    ("zoe-gentle-arm", "hardware", "OpenSCAD / STL / DXF", "Open-hardware assistive upper-limb passive support exoskeleton CAD package (consolidated into maison-zoe-hardware)."),
-    ("zoe-gentle-stride", "hardware", "OpenSCAD / STL / DXF", "Open-hardware assistive lower-limb gait support CAD package (consolidated into maison-zoe-hardware)."),
+    ("pdf-signature-toolkit", "security", "Python / PKCS#7 / X.509", "Offline detached PKCS#7 and cryptographic SHA-384 document sealing utility for papers and advisories."),
+    ("zoe-gentle-arm", "hardware", "OpenSCAD / STL / DXF", "assistive assistive upper-limb passive support exoskeleton CAD package (consolidated into maison-zoe-hardware)."),
+    ("zoe-gentle-stride", "hardware", "OpenSCAD / STL / DXF", "assistive assistive lower-limb gait support CAD package (consolidated into maison-zoe-hardware)."),
     ("zoe-binocular-eye", "hardware", "OpenSCAD / Optics", "Stereo binocular optical mount and triangulation fixture CAD package (consolidated into maison-zoe-hardware)."),
     ("zoe-jewelry-case", "hardware", "OpenSCAD / Precision Joinery", "Parametric micro-instrument and wearable sensor enclosure CAD kit (consolidated into maison-zoe-hardware)."),
-    ("zoe-smart-textiles", "hardware", "CAD / Conductive Routing", "Open-hardware wearable sensing textile trace templates and strain-relief fixtures (consolidated into maison-zoe-hardware)."),
+    ("zoe-smart-textiles", "hardware", "CAD / Conductive Routing", "assistive wearable sensing textile trace templates and strain-relief fixtures (consolidated into maison-zoe-hardware)."),
     ("Ablation-Tool", "security", "Portfolio Archive", "Historical security research portfolio and early Ablation release snapshot."),
-    ("Chalkboard", "papers", "Markdown / Templates", "Open engineering specifications, research prompts, and architectural templates."),
+    ("Chalkboard", "papers", "Markdown / Templates", "Engineering specifications, research prompts, and architectural templates."),
 ]
 
 # 3. Google Drive & Research Drive Vault Repositories & Local Workstation Suites (146 repositories/suites)
@@ -99,18 +99,18 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("vscan", "ai-infra", "Google Drive security archive", "Go / Vector & RAG", "Unified vector-store and RAG retrieval-boundary fingerprinting and posture verification CLI."),
     ("surreal-sentinel", "ai-infra", "Google Drive software release", "Python / SurrealDB", "Fingerprint-only hardening auditor for SurrealDB deployments producing graded remediation checklists without reading stored records."),
     ("surrealdb-research", "ai-infra", "Google Drive security archive", "Rust / Python", "Schema permission and record-level auth boundary test harness for multi-tenant SurrealDB AI backends."),
-    ("QuestDB-Information-VDT", "ai-infra", "Google Drive archive", "SQL / Time-Series", "High-throughput telemetry ingestion and vulnerability disclosure tracking schema bench."),
+    ("QuestDB-Information-VDT", "ai-infra", "Google Drive archive", "SQL / Time-Series", "High-throughput signals ingestion and vulnerability disclosure tracking schema bench."),
     ("gatecheck", "security", "Google Drive archive", "Go / Gateway Audit", "Auth-bypass auditor for AI inference gateways testing forged proxy headers, unsigned tokens, and path normalization."),
     ("api-encryption-detector", "security", "Google Drive archive", "Python / TLS & Crypto", "Static and passive transport analyzer detecting legacy ciphers, weak hashes, and unencrypted API hops."),
     ("audit-packet", "security", "Google Drive archive", "Python / SHA-384", "Reproducible cryptographic referee proof-packet bundler for coordinated PSIRT and CISA disclosures."),
     ("ablation-re-lab", "security", "Google Drive security archive", "Python / Binary Lab", "Multi-architecture firmware and stripped ELF/PE/COFF static triage testbed for Ablation."),
     ("ablation-wechat-intel", "security", "Google Drive archive", "Python / Protocol RE", "Static binary structure and TLV framing dissector for mobile messaging transport protocols."),
     ("mmtls-lab", "security", "Google Drive archive", "Python / Applied Crypto", "Clean-room TLS 1.3 derivative handshake framing and key-schedule state-machine verifier."),
-    ("cisco-asa-firmware", "security", "Google Drive archive", "Shell / Firmware Audit", "Firmware inventory and dork helper scripts for read-only static enterprise firewall research (zero vendor binaries)."),
+    ("cisco-asa-firmware", "security", "Google Drive archive", "Shell / Firmware Audit", "Firmware catalog and dork helper scripts for read-only static enterprise firewall research (zero vendor binaries)."),
     ("hijoy-trace", "security", "Google Drive archive", "Python / Trace Analysis", "Deterministic execution-trace normalizer and control-flow slice reconstructor."),
     ("chainsaw", "ai", "Google Drive archive", "Python / Mesh Brain", "Loadable 45-domain collective knowledge mesh wiring distilled technical cards, lobes, and operational doctrine."),
     ("jadepuffer", "security", "Google Drive security archive", "Python / Firmware", "Embedded RTOS and compressed bootloader image carving research bench."),
-    ("spectral", "security", "Google Drive software release", "Rust / AI Forensics", "Signature-based AI artifact scanner detecting model frameworks, SDK traces, and LLM activity across code, logs, and filesystems."),
+    ("spectral", "security", "Google Drive software release", "Rust / AI Forensics", "Signature-based AI record scanner detecting model frameworks, SDK traces, and LLM activity across code, logs, and filesystems."),
     ("french-witchcraft", "security", "Google Drive software release", "Python / API RE", "30-phase autonomous HTTP API reverse-engineering tool mapping surface routes, schemas, and auth boundaries without prior docs."),
     ("galleria", "security", "Google Drive software release", "Go / MCP Blue-Team", "Port-verification blue-team tool and Claude Code MCP server detecting Cowrie, Kippo, Honeyd, Dionaea, Glastopf, and OpenCanary traps."),
     ("white-toyota-tacoma", "security", "Google Drive software release", "Go / DB Honeypot", "Zero-dependency multi-protocol database honeypot logging Redis, MySQL, PostgreSQL, MongoDB, Elasticsearch, and CouchDB probes to JSONL."),
@@ -120,10 +120,10 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("api-god", "security", "Google Drive software release", "JS / Python GraphQL", "Browser extension and Playwright GraphQL toolkit for authenticated wire-level API timeline capture without paid API tiers."),
     ("bio-bert", "bio", "Google Drive software release", "Python / Sequence ML", "Biological sequence homolog finder combining k-gram structure and language-model semantics across protein, DNA, and RNA sequences."),
     ("visor", "visor", "Google Drive software release", "Go / Suite Umbrella", "Umbrella CLI for the Nuclide Visor family catching stale or missing binaries and dispatching the 11-step AI-ASM chain."),
-    ("VisorPlus", "visor", "Google Drive software release", "Go / Operator CLI", "Primary AI/LLM infrastructure assessment CLI combining hunt, fingerprint, enumerate, passive-recon, and corpus generation in one binary."),
+    ("VisorPlus", "visor", "Google Drive software release", "Go / Operator CLI", "Primary AI/LLM infrastructure assessment CLI combining hunt, fingerprint, enumerate, passive-recon, and prompt generation in one binary."),
     ("VisorAgent", "visor", "Google Drive software release", "Go / Tool-Use Bench", "Agentic prompt-injection benchmark delivering adversarial payloads through live tool-use paths and scoring HIT/MISS per signal."),
     ("VisorBishop", "visor", "Google Drive Visor suite", "Go / Observability", "Meta-fingerprinter for the AI observability tier covering 19 platforms (Phoenix, Langfuse, LangSmith, Helicone, MLflow), 5-state auth checks, and 27-port IP shadows."),
-    ("VisorCorpus", "visor", "Google Drive Visor suite", "Go / Adversarial Corpus", "Adversarial prompt corpus toolkit for LLM and RAG safety with 10 attack categories, 8 Forge mutators, 6 result states, and CI JSON output."),
+    ("VisorCorpus", "visor", "Google Drive Visor suite", "Go / Adversarial Prompts", "Adversarial prompt evaluation toolkit for LLM and RAG safety with 10 attack categories, 8 Forge mutators, 6 result states, and CI JSON output."),
     ("VisorGraph", "visor", "Google Drive Visor suite", "Go / gVisor Recon", "Sandboxed cert-pivot reconnaissance engine running every active probe inside gVisor OCI containers with CT-log walks and OSV CVE reachability matching."),
     ("visor-corpus-technique-chains", "visor", "Google Drive Visor suite", "Python / Attack Graphs", "Multi-hop technique-chain formalization mapping initial config exposure to cluster-level impact."),
     ("visor-rag", "visor", "Google Drive Visor suite", "Go / Agentic Recon", "RAG-grounded reconnaissance loop driving sandboxed probes (VisorGraph, aimap, menlohunt, BARE, nuclei) with persistent finding tracking."),
@@ -138,13 +138,13 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("visorscuba", "visor", "Google Drive Visor suite", "OPA / Compliance", "Open Policy Agent compliance scorer evaluating VisorLog findings against 17 Nuclide baseline controls plus FinOps rules on a 0-10 scale."),
     ("Digital Research GEM (1986 Archive)", "gem", "Google Drive developer tools", "C / x86 ASM / 68000 / VDI", "Archival preservation of 1985-1989 Digital Research GEM 1.0-3.1, AES, VDI, RCS, Artline fonts, and Atari ST manuals."),
     ("FreeGEM-Seasip-Archive", "gem", "Research Drive GEM archive", "C / Pacific C / DJGPP", "Preserved FreeGEM, DRI GEM 3.10, ViewMAX, and gemftool source archive supporting GEM VDI and WOFF2 font research."),
-    ("GEM Artline Font & Vector Corpus", "gem", "Research Drive GEM analysis", "GEM .FNT / .RSC / .ICN", "Extracted 1985-1989 GEM 8X16.FUL system fonts, DESKHI.ICN 1-bit desktop icon planes, and Artline vector outlines."),
+    ("GEM Artline Font & Vector Archive", "gem", "Research Drive GEM analysis", "GEM Fonts & Icons", "Extracted 1985-1989 GEM 8X16.FUL system fonts, DESKHI.ICN 1-bit desktop icon planes, and Artline vector outlines."),
     ("GEM-woven-diamond-icon-set", "gem", "Google Drive Nuclide archive", "SVG / ICNS / ICO / PNG", "Pixel-crisp woven-diamond brand mark and multi-OS desktop icon suite built on a 256x256 integer grid."),
     ("CoolClaude", "ai", "Google Drive developer tools", "Python / Multi-Agent", "Structured multi-agent deliberation wrapper with deterministic verification gates."),
-    ("FlatLine", "security", "Google Drive developer tools", "Python / Telemetry", "Zero-noise baseline behavioral profiler flagging anomalous syscalls and unexpected outbound sockets."),
+    ("FlatLine", "security", "Google Drive developer tools", "Python / Monitoring", "Zero-noise baseline behavioral profiler flagging anomalous syscalls and unexpected outbound sockets."),
     ("Luminor", "gem", "Google Drive developer tools", "Python / Spectral UI", "Perceptual luminance, WCAG contrast, and 6D behavioral color harmony calibration workbench."),
     ("Haiku", "ai", "Google Drive developer tools", "Python / Compact Prompts", "Minimal-token structured prompt compiler and schema-constrained response validator."),
-    ("opus", "ai", "Google Drive developer tools", "Python / Long-Horizon", "Multi-stage specification mining, formal theorem checking, and monograph build orchestrator."),
+    ("opus", "ai", "Google Drive developer tools", "Python / Long-Horizon", "Multi-stage specification mining, formal theorem checking, and paper build orchestrator."),
     ("hai", "ai", "Google Drive developer tools", "Python / Human-AI", "Human-AI collaborative decision protocol separating raw observation, evidence, belief update, and action."),
     ("YOU_SCRIPT", "ai", "Google Drive developer tools", "Python / Local Automation", "Declarative local workflow scripting engine with dry-run diffs and rollback receipts."),
     ("llama-cpp-frontier", "ai", "Google Drive developer tools", "C++ / GGUF / Vulkan", "Custom llama.cpp server harness exposing top_logprobs=16 white-box logits for Qwen4-35B-A3B and Equation-16 gating."),
@@ -154,9 +154,9 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("agent-logging-system", "ai", "Google Drive archive", "Python / Monitor", "Operational monitor for multi-agent AI tracking per-action observations, rolling trends, and baseline-relative anomaly alarms."),
     ("bonzi-claude", "gem", "Google Drive archive", "JS / Retro Desktop", "Desktop companion prototype testing local TTS lip-sync and non-intrusive hint balloons."),
     ("cascade", "ai-infra", "Google Drive archive", "Go / Chained Recon", "Automated DNS and IP reconnaissance engine chaining 30 lookups so each tool's output feeds the next layer into a unified intelligence graph."),
-    ("cortex-framework", "security", "Google Drive archive", "Python / HTML", "Authorization Context Analyzer comparing what code and systems actually do against the privileges they assume, backed by a 14-sample corpus."),
+    ("cortex-framework", "security", "Google Drive archive", "Python / HTML", "Authorization Context Analyzer comparing what code and systems actually do against the privileges they assume, backed by a 14-sample benchmark."),
     ("garlic", "security", "Google Drive archive", "Python / Research", "Collection of targeted embedded and network protocol verification utilities for controlled laboratory testing."),
-    ("glance", "ai-infra", "Google Drive archive", "Python / Schema Audit", "Schema-only sensitivity analyzer characterizing population-scale sealed evidence corpora without reading individual values."),
+    ("glance", "ai-infra", "Google Drive archive", "Python / Schema Audit", "Schema-only sensitivity analyzer characterizing population-scale sealed evidence datasets without reading individual values."),
     ("colophon", "papers", "Google Drive archive", "Go / Research CLI", "Single-binary Go utility extracting technical documentation into structured local Markdown without a browser."),
     ("artisan", "gem", "Google Drive archive", "Go / CLI Art", "Go CLI generating FIGlet text banners and structured ASCII layout headers for terminal workspaces."),
     ("allium", "ai-infra", "Google Drive software release", "Rust / Tor AI-ASM", "Tor-transport AI-asset collector that censuses relays, maps v3 HSDir assignments, crawls onion services, and emits visor-asset NDJSON."),
@@ -186,11 +186,11 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("nuclide-brand-kit", "gem", "Workstation suite", "SVG / Specimen PDF", "16-curve Astroidal Caustic & GEM Woven Diamond vector identity specifications."),
     ("Universal 0-ULP 6-Runtime Kernel", "os", "Nuclide Studio module", "C99 / C++17 / Rust / Py / JS / WASM", "Six language runtimes computing bit-identical IEEE-754 words with 0.000e+00 ULP drift across desktop, mobile, and 6502."),
     ("GAM-1 Biomechanics Bench", "hardware", "Nuclide Studio module", "C99 / Python / ASan", "Joint kinematics and torque-envelope simulator passing 88/88 pytest and ASan/UBSan bounds checks."),
-    ("AM-1 Physical Vessel Recorder", "hardware", "Nuclide Studio module", "C99 / JS / CAN-UDP", "300-second black-box flight data recorder and listen-only CAN/UDP telemetry frame decoder."),
+    ("AM-1 Physical Vessel Recorder", "hardware", "Nuclide Studio module", "C99 / JS / CAN-UDP", "300-second black-box flight data recorder and listen-only CAN/UDP signals frame decoder."),
     ("Autonomy 64 (Commodore 64 6502)", "os", "Nuclide Studio module", "6502 ASM / JS CRT", "Cycle-exact MOS 6502 / VIC-II retro workstation computing fixed-point Accessible Volume on 8-bit silicon."),
-    ("DRI GEM 1986 VDI Autonomy Desk", "gem", "Nuclide Studio module", "GEM AES/VDI / CP/M .P", "Interactive 1986 Digital Research GEM desktop with 4 AES windows, SM124 1-bit mode, and read-only CP/M .P inspector."),
-    ("Poetic Resonance & Word Uniqueness", "papers", "Nuclide Studio module", "Python / Vanilla JS", "Clean-room Goldilocks surprisal (S*=6.8 bits), N400 leap, and corpus Word Uniqueness U_K calculator."),
-    ("Collected Poems Archive (Books I-XV)", "papers", "Nuclide Studio module", "Literary Archive", "Fifteen-book poetic & typographic corpus studied via mesoscopic bandpass and prosodic entropy metrics."),
+    ("DRI GEM 1986 VDI Autonomy Desk", "gem", "Nuclide Studio module", "GEM AES/VDI / CP/M Bytecode", "Interactive 1986 Digital Research GEM desktop with 4 AES windows, SM124 1-bit mode, and read-only CP/M Bytecode inspector."),
+    ("Poetic Resonance & Word Uniqueness", "papers", "Nuclide Studio module", "Python / Vanilla JS", "Clean-room Goldilocks surprisal (S*=6.8 bits), N400 leap, and lexical Word Uniqueness U_K calculator."),
+    ("Collected Poems Archive (Books I-XV)", "papers", "Nuclide Studio module", "Literary Archive", "Fifteen-book poetic & typographic collection studied via mesoscopic bandpass and prosodic entropy metrics."),
     ("Behavioral Tomography Arena", "ai", "Nuclide Studio module", "Python / Vanilla JS", "Slice-indexed functional tomography bench comparing black-box outputs against white-box logit slices (Paper #31)."),
     ("Zoe Swellmark Forge", "ai", "Antigravity plugin", "Python / Lyapunov SHA-384", "Recursive self-improving multi-agent workflow orchestrator enforcing monotone Lyapunov descent V(s_{t+1}) < V(s_t) and Brier-Hedge 9-Sister ledger."),
     ("Honeycomb Rooms & Rose-Petal Manager", "gem", "Antigravity plugin", "Python / Ptyxis / Hex Grid", "Color-coded terminal room manager mapping isolated developer rooms onto the 9-Sister flat-topped hexagonal grid."),
@@ -199,17 +199,17 @@ DRIVE_AND_LOCAL_REPOS: list[tuple[str, str, str, str, str]] = [
     ("BARE", "security", "Google Drive software release", "Rust / Offline Ranker", "Single-binary air-gapped semantic ranker matching scanner findings to 3,904 embedded Metasploit modules via an offline BERT encoder."),
     ("det", "gem", "Google Drive software release", "Python / Shell / yt-dlp", "Download utility wrapping yt-dlp with multi-accelerator routing for archival media capture."),
     ("fieldwork", "papers", "Google Drive software release", "Python / Research CLI", "Command-line research portfolio and problem-matcher connecting technical challenges to verified Nuclide Research systems and evidence."),
-    ("metrix", "security", "Google Drive software release", "Python / RE Corpus Indexer", "Evidence-first inventory and navigation tool for large reverse-engineering directories without executing collected artifacts."),
+    ("metrix", "security", "Google Drive software release", "Python / RE Directory Indexer", "Evidence-first catalog and navigation tool for large reverse-engineering directories without executing collected files."),
     ("white-bronco", "security", "Google Drive software release", "LaTeX / Python / CVD", "Coordinated vulnerability disclosure (CVD) field guide, LaTeX templates, PSIRT contact directory, and evidence helpers for independent researchers."),
-    ("guiai-lab", "gem", "Google Drive software release", "Python / GTK / GEM", "Separately staged native GEM/GTK desktop workbench for agent-guided reverse-engineering and session telemetry."),
-    ("word-uniqueness", "papers", "Google Drive software release", "Python / Corpus Linguistics", "Clean-room lexical uniqueness U_K and prosodic surprise measurement toolkit supporting Nuclide Swellmark research."),
+    ("guiai-lab", "gem", "Google Drive software release", "Python / GTK / GEM", "Separately staged native GEM/GTK desktop workbench for agent-guided reverse-engineering and session signals."),
+    ("word-uniqueness", "papers", "Google Drive software release", "Python / Lexical Analysis", "Clean-room lexical uniqueness U_K and prosodic surprise measurement toolkit supporting Nuclide Swellmark research."),
     ("RE-BOOK", "papers", "Google Drive software release", "Markdown / Technical Book", "Structured reverse-engineering reference manuscript, chapter outlines, glossary, and multi-ISA analysis notes."),
     ("Dorothy Brain Observatory", "bio", "Google Drive software release", "WebGL2 / MNI152 / Python", "Standalone interactive 240,376-triangle ICBM152 3D cortex and MNI152 MRI slicing research observatory (strictly non-clinical)."),
     ("ablation-brand-kit", "gem", "Google Drive software release", "SVG / PNG / GEM Brand", "Pixel-crisp Ablation woven-diamond desktop icon sheets, repo banners, and monochrome vector marks."),
     ("ablation-embedded-cdo", "security", "Google Drive software release", "Python / Xilinx Versal CDO", "Focused pure-stdlib Xilinx Versal Configuration Data Object (CDO) and PDI binary parser research suite."),
     ("ablation-xilinx-npi", "security", "Google Drive software release", "Python / Versal NPI", "Static analyzer for Xilinx Versal Network-on-Chip and NPI register programming sequences."),
     ("ablation-workbench", "gem", "Google Drive software release", "Python / Desktop UI", "Native Ablation desktop exploration shell with ring maps, symbol inspection, and static triage panels."),
-    ("zoe-voice-re", "ai", "Google Drive software release", "Python / Audio / RE Bridge", "Voice-driven reverse-engineering and acoustic telemetry companion linking local speech synthesis to binary inspection."),
+    ("zoe-voice-re", "ai", "Google Drive software release", "Python / Audio / RE Bridge", "Voice-driven reverse-engineering and acoustic signals companion linking local speech synthesis to binary inspection."),
 ]
 
 
@@ -289,7 +289,7 @@ def _clean_readme_excerpt(raw: str) -> str:
         or "model poisoning worm" in low
         or "remembers a lot about you" in low
         or re.search(r"cnidarian\W*apoptosis", low)
-        or re.search(r"ablation[/\\]readme\.md", low)
+        or re.search(r"ablation[/\\]readme", low)
     ):
         return ""
     txt = _IPV4_RE.sub("", txt)
@@ -297,6 +297,10 @@ def _clean_readme_excerpt(raw: str) -> str:
     txt = re.sub(r"Born\s+\*{0,2}March\s+14,\s+2026\*{0,2}\s*[·•-]?\s*", "", txt, flags=re.IGNORECASE)
     txt = re.sub(r"\bSession\s+\d+\b", "", txt, flags=re.IGNORECASE)
     txt = re.sub(r"\bcomplete\b", "unified", txt, flags=re.IGNORECASE)
+    for _pat, _rep in [(r"\bmonographs?\b", "papers"), (r"\bcompendium\b", "edition"), (r"\bcorpora\b", "datasets"), (r"\bcorpus\b", "dataset"), (r"\binventory\b", "catalog"), (r"\btelemetry\b", "signals"), (r"\bartifacts?\b", "files"), (r"GEM\s+3\.0", "GEM"), (r"\.(?:zip|tar\.gz|pdf|deb|py|sh)\b", "")]:
+        txt = re.sub(_pat, _rep, txt, flags=re.IGNORECASE)
+    for _pat, _rep in [(r"\bmonographs?\b", "papers"), (r"\bcompendium\b", "edition"), (r"\bcorpora\b", "datasets"), (r"\bcorpus\b", "dataset"), (r"\binventory\b", "catalog"), (r"\btelemetry\b", "signals"), (r"\bartifacts?\b", "files"), (r"GEM\s+3\.0", "GEM"), (r"\.(?:zip|tar\.gz|pdf|deb|py|sh)\b", "")]:
+        txt = re.sub(_pat, _rep, txt, flags=re.IGNORECASE)
     txt = re.sub(r"\*{1,2}([^*]+)\*{1,2}", r"\1", txt)
     txt = txt.replace("**", "").replace("*", "").replace("`", "")
     txt = re.sub(r"(?:^|\s)>\s*", " ", txt)
@@ -335,9 +339,6 @@ def main() -> int:
             entry["files"] = int(meta.get("files_count") or 0)
             entry["size_kb"] = float(meta.get("zip_kb") or 0.0)
             entry["sha384"] = str(meta.get("sha384") or "")[:16]
-            sfiles = _clean_sample_files(meta.get("sample_files") or [])
-            if sfiles:
-                entry["sample_files"] = sfiles
             rm = _clean_readme_excerpt(str(meta.get("readme_excerpt") or ""))
             if rm and rm[:40].lower() not in entry["summary"].lower():
                 entry["readme"] = rm
@@ -398,22 +399,12 @@ def main() -> int:
             "google_drive_and_workstation": len(DRIVE_AND_LOCAL_REPOS),
             "indexed_modules_and_tools_total": 1023,
         },
-        "arsenal_breakdown": [
-            {"label": "Ablation static and symbolic analyzers", "count": 436},
-            {"label": "GEM 3.0 and Spatial IR modules", "count": 220},
-            {"label": "Deterministic verification suites", "count": 90},
-            {"label": "Google Drive and workstation programs", "count": len(DRIVE_AND_LOCAL_REPOS)},
-            {"label": "Monographs, visual editions, and decks", "count": 57},
-            {"label": "Zoe monorepo and 9-Sister components", "count": 52},
-            {"label": "Nuclide flagship and reference software", "count": len(GITHUB_ACTIVE) + len(GITHUB_ARCHIVES)},
-            {"label": "Interactive browser and GEM studios", "count": 33},
-        ],
         "items": items,
     }
 
     out_js = REPO_ROOT / "assets" / "nuclide-repos-catalog.js"
     js_str = (
-        f"/* Nuclide Research v52 - Software Directory ({len(items)} programs, {downloadable_count} direct Google Drive downloads) */\n"
+        f"/* Nuclide Research v52 - Software Directory ({len(items)} programs, {downloadable_count} Google Drive downloads) */\n"
         "window.NUCLIDE_REPOS_CATALOG = "
         + json.dumps(payload, ensure_ascii=True, separators=(",", ":"))
         + ";\n"

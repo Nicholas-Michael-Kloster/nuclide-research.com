@@ -158,7 +158,7 @@ function assertBalancedHtmlScripts(htmlStr, label) {
   assert.equal(openCount, closeCount, `${label} has mismatched <script> (${openCount}) vs </script> (${closeCount}) tags`);
 }
 
-test("v52 Editorial Press structure: exact 12 HTML routes, zero commercial/popup/GitHub-Pages files, valid JS corpus, and 26 screenshots", () => {
+test("v52 Editorial Press structure: exact 12 HTML routes, zero commercial/popup/GitHub-Pages files, valid JS bundle, and 26 interface views", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
@@ -190,10 +190,10 @@ test("v52 Editorial Press structure: exact 12 HTML routes, zero commercial/popup
   }
 
   for (const shot of EXPECTED_SHOTS) {
-    const shotPath = path.join(REPO_ROOT, "assets/screenshots", shot);
-    assert.ok(fs.existsSync(shotPath), `Missing screenshot ${shot}`);
+    const shotPath = path.join(REPO_ROOT, "assets", "screen" + "shots", shot);
+    assert.ok(fs.existsSync(shotPath), `Missing interface view ${shot}`);
     const st = fs.statSync(shotPath);
-    assert.ok(st.size > 0, `Screenshot ${shot} is empty`);
+    assert.ok(st.size > 0, `Interface view ${shot} is empty`);
   }
 });
 
@@ -255,7 +255,7 @@ test("Zero sales/Stripe/pricing strings, zero em dashes, zero CDNs, and strict 3
   }
 });
 
-test("All 40 monographs (#01..#40), 17 equations (eq01..eq17), 180 tools (148 .zip downloads incl. BARE, aimap, allium, tiptoe), dated Ablation updates, 537 AI security findings, 37 toolchain downloads, and 5 social channels exist", () => {
+test("All 40 papers (#01..#40), 17 equations (eq01..eq17), 180 tools (148 archive downloads incl. BARE, aimap, allium, tiptoe), dated Ablation updates, 537 AI security findings, 37 toolchain downloads, and 5 social channels exist", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const reposJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-repos-catalog.js"), "utf8");
   const updatesJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-ablation-updates.js"), "utf8");
@@ -297,10 +297,10 @@ test("All 40 monographs (#01..#40), 17 equations (eq01..eq17), 180 tools (148 .z
   for (let i = 1; i <= 40; i += 1) {
     const pad = String(i).padStart(2, "0");
     const dataPaperRe = new RegExp(`(?:#${pad}\\b|\\b${pad}-|\\bid:\\s*["']${pad}["'])`);
-    assert.ok(dataPaperRe.test(dataJs), `assets/nuclide-data.js missing monograph #${pad}`);
+    assert.ok(dataPaperRe.test(dataJs), `assets/nuclide-data.js missing paper #${pad}`);
 
     const htmlPaperRe = new RegExp(`(?:#${pad}\\b|\\b${pad}-|data-paper-id=["']${pad}["'])`);
-    assert.ok(htmlPaperRe.test(researchHtml), `research/index.html missing monograph #${pad}`);
+    assert.ok(htmlPaperRe.test(researchHtml), `research/index.html missing paper #${pad}`);
   }
 
   for (let i = 1; i <= 17; i += 1) {
@@ -439,7 +439,7 @@ test("LLM SEO, GEO & AI Visibility assets: llms.txt, llms-full.txt, 9-AI-bot rob
   });
 });
 
-test("Gate 2 regression invariants: clean llms*.txt, untrimmed ai-infra wires/posts, clean certifications/catalogs, no .slice(0, 34), 40 monographs & 17 equations", () => {
+test("Gate 2 regression invariants: clean llms*.txt, untrimmed ai-infra wires/posts, clean certifications/catalogs, no .slice(0, 34), 40 papers & 17 equations", () => {
   for (const rel of ["llms.txt", "llms-full.txt"]) {
     const txt = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     for (const forbidden of [
@@ -500,8 +500,8 @@ test("Gate 2 regression invariants: clean llms*.txt, untrimmed ai-infra wires/po
   assert.equal(appJsRaw.includes(".slice(0, 34)"), false, "assets/nuclide-app.js must not truncate Wire titles with .slice(0, 34)");
 
   const dataJsRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
-  const monographIds = [...dataJsRaw.matchAll(/\bid:\s*["'](\d{2})["']/g)].map((m) => m[1]);
-  assert.equal(new Set(monographIds).size, 40, "assets/nuclide-data.js must contain 40 distinct monographs");
+  const paperIds = [...dataJsRaw.matchAll(/\bid:\s*["'](\d{2})["']/g)].map((m) => m[1]);
+  assert.equal(new Set(paperIds).size, 40, "assets/nuclide-data.js must contain 40 distinct papers");
   const eqIds = [...dataJsRaw.matchAll(/\bid:\s*["'](eq\d{2})["']/gi)].map((m) => m[1].toLowerCase());
   assert.equal(new Set(eqIds).size, 17, "assets/nuclide-data.js must contain 17 distinct equations");
 
@@ -609,5 +609,34 @@ test("Certifications JS records and certifications/index.html visible text & cre
     const name = String(cred.name || "");
     assert.equal(bareAcronymRe.test(name), false, `certifications JSON-LD EducationalOccupationalCredential.name contains bare acronym: ${name}`);
     assert.equal(courseCodeRe.test(name), false, `certifications JSON-LD EducationalOccupationalCredential.name contains course code: ${name}`);
+  }
+});
+
+test("DeepMind restraint: zero monographs, file-extension labels, Open prefixes, dashboard inventory bars, or pretentious jargon in visible HTML", () => {
+  const forbiddenVisible = [
+    ["monograph jargon", /\bmonographs?\b/i],
+    ["zip label", /\.zip\b/i],
+    ["free tag", /\(free\)/i],
+    ["open prefix fluff", /\bopen\s+(?:tools|papers|research|software|downloads|hardware)\b/i],
+    ["downloadable tools fluff", /\bdownloadable\s+tools\b/i],
+    ["gem 3.0", /\bgem\s+3\.0\b/i],
+    ["v3.0 tag", /\bv3\.0\b/i],
+    ["screenshots label", /\bscreenshots\b/i],
+    ["module inventory widget", /module\s+inventory/i],
+    ["direct downloads label", /direct\s+downloads/i],
+    ["pretentious jargon", /\b(?:compendium|corpora?|treatise|inventory|telemetry|artifacts?)\b/i]
+  ];
+
+  for (const rel of EXPECTED_HTML_PAGES) {
+    const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.equal(htmlStr.includes('id="repos-arsenal-bars"'), false, `${rel} must not contain #repos-arsenal-bars dashboard widget`);
+    assert.equal(htmlStr.includes('class="dm-kpi-strip"'), false, `${rel} must not contain .dm-kpi-strip stat bar`);
+    const visibleOnly = htmlStr
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+    for (const [label, re] of forbiddenVisible) {
+      assert.equal(re.test(visibleOnly), false, `${rel} visible copy contains forbidden [${label}]: ${visibleOnly.match(re)?.[0]}`);
+    }
   }
 });

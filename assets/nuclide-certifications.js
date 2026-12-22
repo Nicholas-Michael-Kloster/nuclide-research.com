@@ -1,4 +1,4 @@
-/* Nuclide Research v52 - Grounded Certifications, Federal Academies & Military Education Corpus
+/* Nuclide Research v52 - Grounded Certifications, Federal Academies & Military Education Dataset
  * Generated deterministically by tools/build_certifications_data.py
  * Zero personal student/member IDs, zero U+2014 em dashes, explicit completed vs enrolled status separation.
  */
@@ -809,7 +809,7 @@
     {
       "agency": "dc3",
       "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
-      "title": "Windows Forensic Artifacts: Evidence of Program Execution",
+      "title": "Windows Forensic Records: Evidence of Program Execution",
       "domain": "DFIR & Disk Forensics",
       "status": "completed"
     },

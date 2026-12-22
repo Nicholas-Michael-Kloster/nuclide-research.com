@@ -8,14 +8,14 @@ Zero-CDN static research site (`v52-editorial`, permanent obsidian dark `#0B0B0D
 | :--- | :--- | :--- |
 | `/` | Operational Metacognition | Edge-to-edge ambient video hero, swipeable `Latest systems` carousel (`ABLATION`, `Zoe`, `GEM OS`, `Kevlar & CEROTTO`), `1:1` `Latest research` editorial feed, and clean dark footer. |
 | `/portfolio/` | Security and AI Systems Portfolio | Six assigned CVEs (up to CVSS 9.0 Critical), CISA ICS advisory `ICSA-25-140-11`, four Cisco hardening credits, U.S. Army SSG record, public legal record, SafeConvert converter, and hiring dossier builder. |
-| `/projects/` | Tools and Open Downloads | Searchable directory of 180 open security and AI tools (34 public GitHub repositories and 148 SHA-384 verified downloadable `.zip` archives), Security OS CFG min-cut simulator, 12 loopback endpoints, and 26 interface screenshots. |
-| `/ai-infra/` | AI Security & Attack Surface Management | AI Attack Surface Management (AI-ASM) uniting 37 integrated downloadable discovery and defense tools with 12 Nuclide Wire threat briefings, 537 redacted field reports, 111 surveyed platforms, and 33 attack surface domains. |
-| `/ablation/` | Ablation Binary and Firmware Analyzer | Ablation `v3.11.0` 39-ISA static and symbolic analyzer, release log, and interactive 6-layer cyber-physical stack explorer. |
-| `/zoe/` | Zoe Local Research Workspace | Interactive 9-Sister Honeycomb router, Dorothy 3D Brain Observatory gallery, open hardware repositories, and client-side Lab Vault redaction. |
-| `/research/` | Open Research Monographs | Searchable archive of 40 monographs (`#01`-`#40` plus `CTM`) linking to HTML paper pages, `papers.nuclide-research.com`, direct PDFs under 5 MB, and BibTeX citations. |
-| `/equations/` | Unified Equations and Math Labs | Interactive equation lab covering 17 formulations (`eq01`-`eq17`) with six live solvers and SVG waterline plots. |
-| `/evidence/` | Cyber-Physical Case Studies and Benchmarks | Four cyber-physical reverse-engineering case studies (646 tests), AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification. |
-| `/capabilities/` | Binary Format Matrix and Open Hardware | 39-ISA binary container matrix, 0-ULP six-runtime reference kernels, SafeConvert offline safety tool, and `maison-zoe-hardware` assistive CAD kits. |
+| `/projects/` | Tools | Searchable directory of 180 security and AI tools, Security OS CFG min-cut simulator, local services, and interface views. |
+| `/ai-infra/` | AI Security | AI Attack Surface Management uniting 37 discovery and defense tools with 12 Nuclide Wire threat briefings, 537 redacted field reports, 111 surveyed platforms, and 33 attack surface domains. |
+| `/ablation/` | Ablation | Ablation 39-ISA static and symbolic analyzer, release log, and interactive cyber-physical stack explorer. |
+| `/zoe/` | Zoe | Interactive 9-Sister Honeycomb router, Dorothy 3D Brain Observatory gallery, assistive hardware repositories, and client-side Lab Vault redaction. |
+| `/research/` | Papers | Searchable archive of 40 research papers (`#01`-`#40` plus `CTM`) linking to `papers.nuclide-research.com` and BibTeX citations. |
+| `/equations/` | Equations | Interactive equation lab covering 17 formulations (`eq01`-`eq17`) with six live solvers and SVG waterline plots. |
+| `/evidence/` | Benchmarks | Four cyber-physical reverse-engineering case studies (646 tests), AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification. |
+| `/capabilities/` | Capabilities | 39-ISA binary format matrix, 0-ULP six-runtime reference kernels, SafeConvert safety tool, and `maison-zoe-hardware` assistive CAD kits. |
 | `/about/` | Channels, Governance, and Contact | Five verified public channels, direct email addresses, editorial architecture notes, and non-clinical scope boundaries. |
 | `/certifications/` | Certifications and Training Archive | 126 verified credentials across federal cyber academies, emergency management institutes, and the United States Army, with personal IDs excluded. |
 
@@ -71,7 +71,7 @@ node --test tests/*.test.mjs
 
 Use `update_single_embed_google_sites.py` rather than full-purge `publish_nuclide_google_sites.py` so native `/papers/*` and overview routes remain intact.
 
-## AI Discovery Artifacts
+## AI Discovery Files
 
 - **`llms.txt` & `llms-full.txt`:** Plain-text discovery summaries synced with `https://papers.nuclide-research.com/llms.txt` and `https://papers.nuclide-research.com/llms-full.txt`.
 - **`robots.txt` & `sitemap.xml`:** Explicit `Allow: /` rules for major AI and search crawlers alongside `<lastmod>` route entries.

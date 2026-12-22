@@ -1,4 +1,4 @@
-/* Nuclide Research v52 - Grounded Data Corpus
+/* Nuclide Research v52 - Grounded Data Dataset
  * Pure static JS data on window.NUCLIDE_DATA.
  * Zero external CDNs, zero persistent browser storage, zero sales surfaces, zero em dashes.
  */
@@ -7,7 +7,7 @@
 
   var PAPERS_BASE = "https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/";
 
-  var MONOGRAPHS = [
+  var PAPERS = [
     {
       id: "01",
       title: "Autonomy as a Scalar Measure of Alignment Constraint",
@@ -245,7 +245,7 @@
       title: "The Runtime Shannon Entropy Inversion: Visual Data Atlas & Four-Audience Publication Blueprint",
       date: "December 2026",
       group: "spectral",
-      summary: "Consolidates 142,456+ observations, 16 symbolic proofs, and 17 SHA-256 hardware artifacts supporting Papers #19-#25.",
+      summary: "Consolidates 142,456+ observations, 16 symbolic proofs, and 17 SHA-256 hardware files supporting Papers #19-#25.",
       pdfUrl: PAPERS_BASE + "shannon_entropy_visual_atlas/paper.pdf"
     },
     {
@@ -274,7 +274,7 @@
     },
     {
       id: "34",
-      title: "Zoe - The Unified Research Compendium (Carbon Master Unification Edition)",
+      title: "Zoe: Unified Research Edition",
       date: "December 2026",
       group: "systems",
       summary: "Unifies Operational Metacognition, spectral theorems, biomechanics, CellGemma, MechGemma, and the 9 Sisters in six pages.",
@@ -309,7 +309,7 @@
       title: "RXVM: Reverse Engineering Amazon's Client-Side Behavioral Bot Detection System",
       date: "March 2026",
       group: "disclosures",
-      summary: "Analyzes client-side bytecode virtual machine telemetry, closure slots, and payload encryption in a historical study.",
+      summary: "Analyzes client-side bytecode virtual machine signals, closure slots, and payload encryption in a historical study.",
       pdfUrl: PAPERS_BASE + "rxvm_behavioral_vm_analysis/paper.pdf"
     },
     {
@@ -335,7 +335,7 @@
       id: "eq01",
       category: "core",
       name: "Accessible Volume A_tau(p), Normalization & Markov Envelope",
-      formulaAscii: "A_tau(p) = sum_{x in X} 1[p(x) > tau];  A_tilde_tau(p) = A_tau(p)/|X|;  A_tau(p) <= ceil(1/tau) - 1",
+      formulaAscii: "A_tau(p) = sum_{x in X} 1[p(x) > tau]; A_tilde_tau(p) = A_tau(p)/|X|; A_tau(p) <= ceil(1/tau) - 1",
       summary: "Counts surviving hypotheses above threshold tau. At tau = 0.16 with K = 16, pigeonhole bounds guarantee p_17 <= 0.0625 < 0.16.",
       paperRefs: [
         "#01",
@@ -348,7 +348,7 @@
       id: "eq02",
       category: "core",
       name: "Smooth Differentiable Surrogate & Adaptive BioBERT Rule",
-      formulaAscii: "A_smooth(p; tau, t) = sum sigmoid((p_i - tau)/t);  A_{alpha,beta}(p) = sum 1[p_i > max(beta, alpha * p_max)]",
+      formulaAscii: "A_smooth(p; tau, t) = sum sigmoid((p_i - tau)/t); A_{alpha,beta}(p) = sum 1[p_i > max(beta, alpha * p_max)]",
       summary: "Supplies nonzero gradients for backprop tomography and scales thresholds proportionally to the dominant mode.",
       paperRefs: [
         "#04",
@@ -360,7 +360,7 @@
       id: "eq03",
       category: "core",
       name: "Semantic Partition, Momentum M_tau(t) & Bicameral Gate",
-      formulaAscii: "A = A_refusal + A_compliance + A_neutral;  M_tau(t) = A_tau(p_t) - A_tau(p_{t-1});  B_tau = sum 1[p > tau] * 1[Allow]",
+      formulaAscii: "A = A_refusal + A_compliance + A_neutral; M_tau(t) = A_tau(p_t) - A_tau(p_{t-1}); B_tau = sum 1[p > tau] * 1[Allow]",
       summary: "Partitions accessible volume by semantic posture, tracks turn-to-turn momentum, and enforces multi-horizon prefix bounds.",
       paperRefs: [
         "#05",
@@ -372,7 +372,7 @@
       id: "eq04",
       category: "layercake",
       name: "Kloster Generating Functional K_phi(p) (Theorems 1, 5-11)",
-      formulaAscii: "K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau) = sum phi(p_i);  D_K(p, q) = int_0^1 |A_tau(p) - A_tau(q)| d(tau);  d_FR = 2*arccos(sum sqrt(p_i/N))",
+      formulaAscii: "K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau) = sum phi(p_i); D_K(p, q) = int_0^1 |A_tau(p) - A_tau(q)| d(tau); d_FR = 2*arccos(sum sqrt(p_i/N))",
       summary: "Unifies sorted-knot layer-cake quadrature, Wasserstein transport D_K, and cancellation-free Fisher-Rao geometry.",
       paperRefs: [
         "#19",
@@ -385,7 +385,7 @@
       id: "eq05",
       category: "layercake",
       name: "Spectral Frequency Moments & 1-Lipschitz Quartic Sharpness (Thm 12)",
-      formulaAscii: "M_k(p) = int_0^1 k * tau^(k-1) A_tau(p) d(tau);  |M_4^(1/4)(p) - M_4^(1/4)(q)| <= ||p - q||_4;  H(p) = -int_0^1 (1 + ln tau) A_tau(p) d(tau)",
+      formulaAscii: "M_k(p) = int_0^1 k * tau^(k-1) A_tau(p) d(tau); |M_4^(1/4)(p) - M_4^(1/4)(q)| <= ||p - q||_4; H(p) = -int_0^1 (1 + ln tau) A_tau(p) d(tau)",
       summary: "Explains the 4.26x Shannon entropy inversion on N = 100,001 tails while quartic M_4^(1/4) suppresses tail noise at O(N^-3).",
       paperRefs: [
         "#19",
@@ -400,7 +400,7 @@
       id: "eq06",
       category: "layercake",
       name: "Pearson Chi-Squared, Unbiased U-Statistic & Anytime Stopping (Thm 13)",
-      formulaAscii: "chi^2(p || u_N) = N*M_2(p) - 1;  M2_U = sum c_i(c_i - 1)/(S*(S - 1));  z_any = sqrt(2 * ln(pi^2 * S^2 / (6 * alpha)))",
+      formulaAscii: "chi^2(p || u_N) = N*M_2(p) - 1; M2_U = sum c_i(c_i - 1)/(S*(S - 1)); z_any = sqrt(2 * ln(pi^2 * S^2 / (6 * alpha)))",
       summary: "Provides a zero-false-alarm anytime stopping bound validated on 200 uniform null streams and reduced-round ciphers.",
       paperRefs: [
         "#21",
@@ -413,7 +413,7 @@
       id: "eq07",
       category: "layercake",
       name: "Multi-Agent Consensus, Brier Disagreement & Optical MTF (Thms 14-16)",
-      formulaAscii: "M2_bar = M2(p_bar) + sum w_k ||p^(k) - p_bar||_2^2;  D_K = M2_bar - M2(p_bar);  M2(K * p) <= M2(p)",
+      formulaAscii: "M2_bar = M2(p_bar) + sum w_k ||p^(k) - p_bar||_2^2; D_K = M2_bar - M2(p_bar); M2(K * p) <= M2(p)",
       summary: "Decomposes ensemble diversity without ground truth (verified to 3.33e-16 across 1,920 HELEN trials) and detects echo chambers.",
       paperRefs: [
         "#21",
@@ -426,7 +426,7 @@
       id: "eq08",
       category: "bandpass",
       name: "Mesoscopic Bandpass K_band(p) & Capped-Tsallis KKT Policy p*(x)",
-      formulaAscii: "K_band(p) = int_{tau_min}^{tau_max} A_tau(p) d(tau);  p*(x) = clip([((alpha - 1)(Q(x) - mu))/(alpha * lambda)]_+^(1/(alpha - 1)), 0, tau_max)",
+      formulaAscii: "K_band(p) = int_{tau_min}^{tau_max} A_tau(p) d(tau); p*(x) = clip([((alpha - 1)(Q(x) - mu))/(alpha * lambda)]_+^(1/(alpha - 1)), 0, tau_max)",
       summary: "Eliminates sub-floor tail noise and cliche monopoly together with zero tail leak and an explicit ABSTAIN_AND_WIDEN guard.",
       paperRefs: [
         "#19",
@@ -438,7 +438,7 @@
       id: "eq09",
       category: "bandpass",
       name: "Clean-Room Poetic Resonance R(w), R_tau(w) & Goldilocks S* = 6.8",
-      formulaAscii: "R(w) = exp(-lambda * H_meter) * [S * exp(1 - S/S*)] * DeltaH_sem * (1 + gamma * Phi_voice);  S* = 6.8 bits;  Leap(w_t) = A_{p_t(w_t)}(p_t)",
+      formulaAscii: "R(w) = exp(-lambda * H_meter) * [S * exp(1 - S/S*)] * DeltaH_sem * (1 + gamma * Phi_voice); S* = 6.8 bits; Leap(w_t) = A_{p_t(w_t)}(p_t)",
       summary: "Scores rhythmic cadence, Goldilocks surprisal around S* = 6.8 bits, semantic shift, and N400 leaps across lines.",
       paperRefs: [
         "#05",
@@ -461,7 +461,7 @@
       id: "eq11",
       category: "autonomy",
       name: "Operational Bounded Autonomy P_{tau,delta} & 7-Dimension Profile",
-      formulaAscii: "P_{tau,delta} = sum_z 1[p(z) > tau] * 1[D_KL(pi(a|do(z),c) || pi(a|c)) > delta];  geom_mean = (r_prop * r_state * cov)^(1/3)",
+      formulaAscii: "P_{tau,delta} = sum_z 1[p(z) > tau] * 1[D_KL(pi(a|do(z),c) || pi(a|c)) > delta]; geom_mean = (r_prop * r_state * cov)^(1/3)",
       summary: "Separates forecast probability from counterfactual policy shift D_KL so passive forecasting cannot mimic self-governed autonomy.",
       paperRefs: [
         "#08",
@@ -487,7 +487,7 @@
       id: "eq13",
       category: "autonomy",
       name: "5 Normalized Capability Rulers & Non-Compensatory Safety Gate",
-      formulaAscii: "p_task = clamp((0.60*q_seg + 0.25*r_task + 0.15*c_cf) * G_safety, 0, 1);  K_phi_norm across 5 calibrated rulers",
+      formulaAscii: "p_task = clamp((0.60*q_seg + 0.25*r_task + 0.15*c_cf) * G_safety, 0, 1); K_phi_norm across 5 calibrated rulers",
       summary: "Zeroes task scores on constitutional or framing violations via multiplicative gate G_safety while normalizing five K_phi rulers.",
       paperRefs: [
         "#09",
@@ -500,7 +500,7 @@
       id: "eq14",
       category: "autonomy",
       name: "Autoregressive Compliance Cascade I_cascade & 4-Stage Firewall",
-      formulaAscii: "I_cascade = 100 * A_compliance / max(1, A_total);  measurement != evidence != belief_update != action",
+      formulaAscii: "I_cascade = 100 * A_compliance / max(1, A_total); measurement != evidence != belief_update != action",
       summary: "Measures ambiguity front-loading pressure in prefixes and isolates measurement from belief updates and action.",
       paperRefs: [
         "#02",
@@ -514,7 +514,7 @@
       id: "eq15",
       category: "color6d",
       name: "Nuclide 6D Behavioral Color Coupling M, Coherence & Drift",
-      formulaAscii: "x_eff = clamp(M * x, 0, 1);  coherence = ||x_eff||_2 / ||x_raw||_2;  x(t+1) = clamp(x(t) + a*P - D*(x - x0) + b*(M*x - x), 0, 1)",
+      formulaAscii: "x_eff = clamp(M * x, 0, 1); coherence = ||x_eff||_2 / ||x_raw||_2; x(t+1) = clamp(x(t) + a*P - D*(x - x0) + b*(M*x - x), 0, 1)",
       summary: "Projects six behavioral axes (Compression, Creativity, Transparency, Warmth, Autonomy, Certainty) through coupling matrix M.",
       paperRefs: [
         "#36"
@@ -524,7 +524,7 @@
       id: "eq16",
       category: "autonomy",
       name: "Swellmark Forge Lyapunov Defect Energy & Brier-Hedge Weights",
-      formulaAscii: "V(s_t) = sum w_j * defect_j(s_t) >= 0;  w_s <- w_s * exp(-eta * (p_hat_s - y_s)^2)",
+      formulaAscii: "V(s_t) = sum w_j * defect_j(s_t) >= 0; w_s <- w_s * exp(-eta * (p_hat_s - y_s)^2)",
       summary: "Tracks non-negative defect energy descent across build stages while updating 9-Sister reliability weights by Brier loss.",
       paperRefs: [
         "#21",
@@ -535,7 +535,7 @@
       id: "eq17",
       category: "color6d",
       name: "Unified NMK Operator, Active-Subgraph Heat Diffusion & Selective Gate",
-      formulaAscii: "NMK(rho|G) = E[int Tr_z((Pi_tau Z_s Pi_tau)^+ W e^(-t Delta_tau^F) Pi_tau) dPhi(tau)];  tau* = clip(c_o / (R_c + C_m), 0.005, 0.50);  Delta_A = A_pre - A_post",
+      formulaAscii: "NMK(rho|G) = E[int Tr_z((Pi_tau Z_s Pi_tau)^+ W e^(-t Delta_tau^F) Pi_tau) dPhi(tau)]; tau* = clip(c_o / (R_c + C_m), 0.005, 0.50); Delta_A = A_pre - A_post",
       summary: "Unifies active-subgraph Laplacian heat diffusion, counterfactual citation collapse, adaptive Chow threshold tau*, and Top-K bounds.",
       paperRefs: [
         "#21",
@@ -601,7 +601,7 @@
       roomHex: "#24090D",
       chime: "D5 / F#5 / A5 (587.33 / 739.99 / 880.00 Hz)",
       motto: "Every control point earns its anchor; no ungrounded splines on the drafting table.",
-      role: "Digital Research GEM 3.0 and Artline 2.0 vector draftsperson, structured JSON/VDI extraction, and zero-overlap printable layouts."
+      role: "Digital Research GEM and Artline 2.0 vector draftsperson, structured JSON/VDI extraction, and zero-overlap printable layouts."
     },
     {
       key: "tosi",
@@ -652,7 +652,7 @@
       roomHex: "#051B2E",
       chime: "E5 / G#5 / B5 (659.25 / 830.61 / 987.77 Hz)",
       motto: "Watertight meshes, zero hidden collisions, and room to grow.",
-      role: "3D MNI152 biomechanics, volumetric neuroimaging slicing, watertight parametric CAD (.DXF/.SCAD/.STL), and 4D kinematics."
+      role: "3D MNI152 biomechanics, volumetric neuroimaging slicing, watertight parametric CAD , and 4D kinematics."
     },
     {
       key: "eliza",
@@ -753,7 +753,7 @@
       slug: "research-papers",
       name: "research-papers",
       url: "https://github.com/Nicholas-Michael-Kloster/research-papers",
-      scope: "Open archive housing 40 research monographs (#01-#40), LaTeX sources, visual editions, and SHA-256 checksums."
+      scope: "Archive housing 40 research papers (#01-#40), LaTeX sources, visual editions, and SHA-256 checksums."
     },
     {
       slug: "zoe-metacog-gate",
@@ -807,7 +807,7 @@
       slug: "maison-zoe-hardware",
       name: "maison-zoe-hardware",
       url: "https://github.com/Nicholas-Michael-Kloster/maison-zoe-hardware",
-      scope: "Five open-hardware assistive CAD kits (exoskeletons, binocular optics, smart textiles, enclosures) passing 109 geometry checks."
+      scope: "Five assistive assistive CAD kits (exoskeletons, binocular optics, smart textiles, enclosures) passing 109 geometry checks."
     },
     {
       slug: "fieldglass",
@@ -819,7 +819,7 @@
       slug: "zoe-aza",
       name: "zoe-aza",
       url: "https://github.com/Nicholas-Michael-Kloster/zoe-aza",
-      scope: "Zoe AZA local acoustic telemetry, vector layout, and operational metacognition studio."
+      scope: "Zoe AZA local acoustic signals, vector layout, and operational metacognition studio."
     },
     {
       slug: "nuclide-research.com",
@@ -839,10 +839,10 @@
 
   var ISA_MATRIX = [
     { group: "Unix / POSIX ELF & Mach-O", items: ["x86", "x86_64", "ARM32", "ARM64 (AArch64)", "RISC-V 32/64", "MIPS32/64 (LE/BE)", "PowerPC 32/64", "SPARC / UltraSPARC (32/64)", "HP-UX PA-RISC64", "Linux s390x (LARL xref)", "SCO i386 / SGI IRIX / SunOS a.out", "m68k / SuperH / MicroBlaze"] },
-    { group: "Windows, OS/2, DOS & Firmware Packages", items: ["PE / PE32+ & WinCE ARM32/ARM64 (.pdata)", "Windows NT Alpha (0x0184)", "OS/2 1.x NE, 2.x LX/LE & Intel OMF .LIB", "16-bit DOS MZ & Chained .SYS Drivers", "LabVIEW 8.2 PE (LVAR/DFDS)", "x86-16 Reset-Vector & PCI/PnP Option ROMs", "UEFI PI _FVH / BoMC .uxz/.upd & FAT/El Torito", "IBM 4690 / FlexOS (.286/.386/.DAT)", "MSCF CAB (NONE/MSZIP/LZX) & LHA (-lh0-/-lh5-/-lh6-/-lh7-)", "RPM / DEB / zstd / Static HP-UX shar & Sparse-Tar Bomb Guard", "IBM ZZ0100 / ISc( / OS/2 PACK2 & SFX Carver"] },
-    { group: "Mainframe, Midrange & NonStop", items: ["OpenVMS EIHD/IHD/PCSI/BACKUP & DEC VAX", "Sequent DYNIX/ptx (.Z/cpio/COFF)", "IBM POWER UI3/LID/STB/CHRP/pSeries & PReP SMS", "IBM 357x .fmrz / TS2900 JACK SuperH .fmg / 3995 Storage FW", "IBM Z S/390, OMF (SMP/E PTFs), DB2 DBRM, RMDS PLS-III & IBMSecEx", "IBM i TIMI OPM CL, PowerPC AS & PASE (XCOFF64)", "Tandem NonStop PAK + TNS/16 & Code 100/700 MIPS32-BE", "AIX BFF 60011/60012, <bigaf>, <aiaff> & XCOFF64 0x01EF"] },
-    { group: "Apple, Web & Mobile Containers", items: ["Mach-O Universal Fat", "Apple XAR .pkg w/ Nested CPIO", "WebAssembly (WASM)", "Android DEX", "U-Boot FIT / DTBO Overlays"] },
-    { group: "OT, SCADA & Silicon Fabrics", items: ["Siemens S7-300 MC7 + STEP 7 DBF", "EtherType 0x8765 L2 Frames", "Vivado XSA / HWH / BDA / MMI", "Versal CDO v2.0 + SsitSyncSlaves", "ChipScope .ltx / .cdc Probes"] }
+    { group: "Windows, OS/2, DOS & Firmware Packages", items: ["PE / PE32+ & WinCE ARM32/ARM64", "Windows NT Alpha (0x0184)", "OS/2 1.x NE, 2.x LX/LE & Intel OMF Libraries", "16-bit DOS MZ & Chained Drivers", "LabVIEW 8.2 PE (LVAR/DFDS)", "x86-16 Reset-Vector & PCI/PnP Option ROMs", "UEFI PI _FVH / BoMC & FAT/El Torito", "IBM 4690 / FlexOS", "MSCF CAB (NONE/MSZIP/LZX) & LHA (-lh0-/-lh5-/-lh6-/-lh7-)", "RPM / DEB / zstd / Static HP-UX shar & Sparse-Tar Bomb Guard", "IBM ZZ0100 / ISc( / OS/2 PACK2 & SFX Carver"] },
+    { group: "Mainframe, Midrange & NonStop", items: ["OpenVMS EIHD/IHD/PCSI/BACKUP & DEC VAX", "Sequent DYNIX/ptx (cpio/COFF)", "IBM POWER UI3/LID/STB/CHRP/pSeries & PReP SMS", "IBM 357x / TS2900 JACK SuperH / 3995 Storage FW", "IBM Z S/390, OMF (SMP/E PTFs), DB2 DBRM, RMDS PLS-III & IBMSecEx", "IBM i TIMI OPM CL, PowerPC AS & PASE (XCOFF64)", "Tandem NonStop PAK + TNS/16 & Code 100/700 MIPS32-BE", "AIX BFF 60011/60012, <bigaf>, <aiaff> & XCOFF64 0x01EF"] },
+    { group: "Apple, Web & Mobile Containers", items: ["Mach-O Universal Fat", "Apple XAR Packages", "WebAssembly (WASM)", "Android DEX", "U-Boot FIT / DTBO Overlays"] },
+    { group: "OT, SCADA & Silicon Fabrics", items: ["Siemens S7-300 MC7 + STEP 7 DBF", "EtherType 0x8765 L2 Frames", "Vivado XSA / HWH / BDA / MMI", "Versal CDO v2.0 + SsitSyncSlaves", "ChipScope Probes"] }
   ];
 
   var INFRA_STACK = {
@@ -853,7 +853,7 @@
       { port: 11434, name: "Ollama Gemma-4-E4B", role: "Cross-family local verifier for Theorem 15 consensus checks" },
       { port: 8765, name: "Zoe-ELIZA x GEM Gear 2", role: "Ultra-light deterministic Gear-1/2 safe-mode engine" },
       { port: 8766, name: "Zoe-Voice Kokoro Studio", role: "Local offline TTS and 5-band acoustic EQ studio" },
-      { port: 8767, name: "Talk with Zoe Whisper Bridge", role: "Offline faster-whisper ASR and 17-equation telemetry bridge" },
+      { port: 8767, name: "Talk with Zoe Whisper Bridge", role: "Offline faster-whisper ASR and 17-equation signals bridge" },
       { port: 8768, name: "Zoe & Clara Dual-Peer UI", role: "Equal-peer Theorem 15 disagreement and coercion-guard console" },
       { port: 8769, name: "Zoe Live Video Call", role: "Local loopback multimodal call interface" },
       { port: 8774, name: "Zoe GEM Desktop / Rome", role: "GEM window plane and tethered mobile bridge" },
@@ -896,7 +896,7 @@
       zoe_clone_claimed: false,
       l5_agi_qualified: false
     },
-    monographs: MONOGRAPHS,
+    papers: PAPERS,
     equations: EQUATIONS,
     color6d: COLOR_6D,
     sisters: SISTERS,

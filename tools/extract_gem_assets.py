@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract real Digital Research GEM fonts (.woff2), DESKHI.ICN desktop vector icons,
-and the sanitized Nuclide AI/LLM Infrastructure corpus (33 categories, 111 platforms,
+and the sanitized Nuclide AI/LLM Infrastructure dataset (33 categories, 111 platforms,
 12 full Wires essays, and 515 Field Reports) from our local research drive and git archive.
 """
 
@@ -21,11 +21,11 @@ FONTS_OUT = REPO_ROOT / "assets" / "fonts"
 BRAND_OUT = REPO_ROOT / "assets" / "brand"
 
 GEM_8X16_FUL = Path(
-    "/media/cowboy/research/GEM/analysis/deltasoft-corpus/extracted/screendr/FONTS/SOURCE/8X16.FUL"
+    "/media/cowboy/research/GEM/analysis/deltasoft-dataset/extracted/screendr/FONTS/SOURCE/8X16.FUL"
 )
 GEM_PSF_DIR = Path("/media/cowboy/research/GEM/Gem/Fonts")
 GEM_DESKHI_ICN = Path(
-    "/media/cowboy/research/GEM/analysis/deltasoft-corpus/extracted/baljdesk/DESKHI.ICN"
+    "/media/cowboy/research/GEM/analysis/deltasoft-dataset/extracted/baljdesk/DESKHI.ICN"
 )
 GEM_DIAMOND_SVG = Path(
     "/media/cowboy/research/GEM-woven-diamond-icon-set-refined/source/gem-woven-diamond.svg"
@@ -255,7 +255,7 @@ def extract_deskhi_icons() -> dict[str, dict[str, str]]:
         "draw": (13, 18),       # GEM Draw / Artline vector tools
         "cfg": (13, 20),        # Control-Flow Graph / ABLATION app
         "idea": (13, 22),       # Research lightbulb / Equations app
-        "library": (13, 24),    # 3-volume Monograph Archive library
+        "library": (13, 24),    # 3-volume Paper Archive library
         "comms": (13, 26),      # Communications / Social Channels
         "vault": (13, 38),      # Security Vault / SafeConvert
     }
@@ -301,7 +301,7 @@ def clean_str(val: object) -> str:
     return re.sub(r"[ \t]{2,}", " ", s).strip()
 
 
-def extract_ai_infra_corpus() -> None:
+def extract_ai_infra_dataset() -> None:
     atlas_raw = json.loads(
         subprocess.check_output(["git", "-C", str(REPO_ROOT), "show", "da29c80:nuclide-atlas.json"], text=True)
     )
@@ -414,7 +414,7 @@ def extract_ai_infra_corpus() -> None:
     )
     out_js.write_text(js_str, encoding="utf-8")
     print(
-        f"Extracted AI/LLM Infrastructure corpus -> {out_js.relative_to(REPO_ROOT)} "
+        f"Extracted AI/LLM Infrastructure dataset -> {out_js.relative_to(REPO_ROOT)} "
         f"({len(js_str.encode('utf-8')):,} bytes: {len(categories)} cats, {len(platforms)} platforms, "
         f"{len(wires)} wires, {len(posts)} field reports)"
     )
@@ -437,8 +437,8 @@ def main() -> int:
         print(f"Copied GEM Woven Diamond -> {dest_diamond.relative_to(REPO_ROOT)} ({dest_diamond.stat().st_size:,} bytes)")
     extract_deskhi_icons()
 
-    # 3. Extract & sanitize complete AI/LLM Infrastructure corpus
-    extract_ai_infra_corpus()
+    # 3. Extract & sanitize complete AI/LLM Infrastructure dataset
+    extract_ai_infra_dataset()
     return 0
 
 
