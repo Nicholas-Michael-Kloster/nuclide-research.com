@@ -36,16 +36,22 @@ const DELETED_COMMERCIAL_PATHS = [
 ];
 
 const EXPECTED_NAV = [
-  "Home",
-  "Portfolio",
-  "Software",
-  "AI Infra",
-  "Ablation",
-  "Zoe",
+  "Research",
   "Papers",
   "Equations",
+  "Ablation",
+  "Zoe",
+  "AI Infra",
+  "Evidence",
   "About"
 ];
+
+const DARK_SURFACE_PAGES = new Set([
+  "ablation/index.html",
+  "equations/index.html",
+  "projects/index.html",
+  "zoe/index.html"
+]);
 
 const REQUIRED_CONSTITUTIONAL =
   "advisory_only=True; clinical_action_authorized=False; cure_claim=False; " +
@@ -304,22 +310,35 @@ test("All 40 monographs (#01..#40), 17 equations (eq01..eq17), 144 programs (inc
   }
 });
 
-test("All 12 HTML pages satisfy Editorial Academic Press v52 theme, zero popups/retro chrome, strict CSP, zero inline code, and 9-item primary nav", () => {
+test("All 12 HTML pages satisfy DeepMind Research + Gemma v52 design system, zero popups/retro chrome, strict CSP, zero inline code, and 8-item primary nav", () => {
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assertBalancedHtmlScripts(htmlStr, rel);
+
+    const isDarkSurface = DARK_SURFACE_PAGES.has(rel);
+    const expectedSurface = isDarkSurface ? "gemma-dark" : "light";
+    const expectedColorScheme = isDarkSurface ? "dark light" : "light";
+    const expectedThemeColor = isDarkSurface ? "#0D0E12" : "#FFFFFF";
 
     assert.ok(
       /<html\b[^>]*data-theme=["']editorial["']/i.test(htmlStr),
       `${rel} missing data-theme="editorial" attribute`
     );
     assert.ok(
-      /<meta\b[^>]*name=["']color-scheme["'][^>]*content=["']light["']/i.test(htmlStr),
-      `${rel} missing light color-scheme meta`
+      new RegExp(`<html\\b[^>]*data-surface=["']${expectedSurface}["']`, "i").test(htmlStr),
+      `${rel} <html> missing data-surface="${expectedSurface}" attribute`
     );
     assert.ok(
-      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#FFFFFF["']/i.test(htmlStr),
-      `${rel} missing #FFFFFF journal theme-color meta`
+      new RegExp(`<main\\b[^>]*data-surface=["']${expectedSurface}["']`, "i").test(htmlStr),
+      `${rel} <main> missing data-surface="${expectedSurface}" attribute`
+    );
+    assert.ok(
+      new RegExp(`<meta\\b[^>]*name=["']color-scheme["'][^>]*content=["']${expectedColorScheme}["']`, "i").test(htmlStr),
+      `${rel} missing ${expectedColorScheme} color-scheme meta`
+    );
+    assert.ok(
+      new RegExp(`<meta\\b[^>]*name=["']theme-color["'][^>]*content=["']${expectedThemeColor}["']`, "i").test(htmlStr),
+      `${rel} missing ${expectedThemeColor} theme-color meta`
     );
 
     const cspMatch = htmlStr.match(/<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*content=(?:"([^"]+)"|'([^']+)')/i);
@@ -488,5 +507,93 @@ test("Gate 2 regression invariants: clean llms*.txt, untrimmed ai-infra wires/po
   for (const rel of ["luxury.css", ...EXPECTED_HTML_PAGES]) {
     const content = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.equal(stalePaletteRe.test(content), false, `${rel} must not contain stale pre-Nature palette hex (#FAF9F5/#141413/#1D4E5F)`);
+  }
+});
+
+test("Homepage / delivers DeepMind Research + Gemma showcase, Paper #40 provenance, and Entity-Authority JSON-LD without personal portfolio hero", () => {
+  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+
+  for (const requiredToken of [
+    "data-dm-carousel",
+    "data-dm-lab-tabs",
+    "data-dm-theme-toggle",
+    "data-dm-prev",
+    "data-dm-next",
+    "dm-breakthroughs",
+    "dm-latest",
+    "dm-publications",
+    "NR-TR-2026-40",
+    "Resolving Multi-LLM Semantic Collapse",
+    "10.1038/s42256-026-01345-2",
+    "10.1038/s42256-026-01350-5",
+    "arXiv:2605.17193",
+    "CISA ICSA-25-140-11",
+    "CERT/CC VU#805088",
+    "/papers",
+    "https://papers.nuclide-research.com/llms.txt"
+  ]) {
+    assert.ok(homeHtml.includes(requiredToken), `index.html missing required DeepMind/provenance token: ${requiredToken}`);
+  }
+
+  assert.equal(/\bsocial-strip\b|\bsocial-chip\b/.test(homeHtml), false, "index.html must not contain a personal social chip wall");
+  assert.equal(/<h1>\s*Nicholas Michael Kloster\s*<\/h1>/i.test(homeHtml), false, "index.html must not use personal name as primary <h1> hero");
+
+  const ldMatch = homeHtml.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
+  assert.ok(ldMatch, "index.html missing JSON-LD script block");
+  const ldJson = JSON.parse(ldMatch[1]);
+  const graph = Array.isArray(ldJson["@graph"]) ? ldJson["@graph"] : [ldJson];
+  const types = new Set(graph.map((n) => n["@type"]).flat().filter(Boolean));
+  for (const reqType of ["Organization", "Person", "WebSite", "ItemList"]) {
+    assert.ok(types.has(reqType), `index.html JSON-LD @graph missing @type ${reqType}`);
+  }
+  const itemListNode = graph.find((n) => n["@type"] === "ItemList");
+  assert.ok(itemListNode && Array.isArray(itemListNode.itemListElement) && itemListNode.itemListElement.length >= 1, "index.html ItemList missing itemListElement");
+  const articleTypes = itemListNode.itemListElement.map((el) => el.item && el.item["@type"]).filter(Boolean);
+  assert.ok(articleTypes.includes("ScholarlyArticle"), "index.html ItemList missing ScholarlyArticle items");
+  const hasPaper40 = itemListNode.itemListElement.some((el) => el.item && el.item.identifier === "NR-TR-2026-40");
+  assert.ok(hasPaper40, "index.html ItemList missing Paper #40 (NR-TR-2026-40)");
+});
+
+test("Certifications JS records and certifications/index.html visible text & credentials JSON-LD contain zero bare authority acronyms and zero course codes", () => {
+  const bareAcronymRe = /\b(?:DC3|CISA|INL|FEMA|EMI|TEEX|NERRTC|DHS|DCSA|CDSE|DAU|NWTC|ITDRC|NFPA|FBI)\b/;
+  const courseCodeRe = /\b(?:ICS-100|ICS-200|ICSJWG)\b/i;
+
+  const certsJsRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-certifications.js"), "utf8");
+  const payloadMatch = certsJsRaw.match(/globalScope\.NUCLIDE_CERTIFICATIONS\s*=\s*(\{[\s\S]*?\n\s*\});/);
+  assert.ok(payloadMatch, "assets/nuclide-certifications.js missing parseable NUCLIDE_CERTIFICATIONS JSON object");
+  const certsPayload = JSON.parse(payloadMatch[1]);
+  assert.ok(Array.isArray(certsPayload.records) && certsPayload.records.length === 168, "Expected 168 records in NUCLIDE_CERTIFICATIONS.records");
+
+  for (let i = 0; i < certsPayload.records.length; i += 1) {
+    const rec = certsPayload.records[i];
+    for (const field of ["title", "agencyLabel"]) {
+      const val = String(rec[field] || "");
+      assert.equal(bareAcronymRe.test(val), false, `nuclide-certifications.js record[${i}].${field} contains bare acronym: ${val}`);
+      assert.equal(courseCodeRe.test(val), false, `nuclide-certifications.js record[${i}].${field} contains course code: ${val}`);
+    }
+  }
+
+  const certsHtml = fs.readFileSync(path.join(REPO_ROOT, "certifications/index.html"), "utf8");
+  const thMatches = [...certsHtml.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+  assert.deepEqual(thMatches, ["Certification", "Issuing Authority"], "certifications/index.html table must contain strictly 2 columns: Certification, Issuing Authority");
+
+  const htmlWithoutScripts = certsHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ");
+  const visibleText = htmlWithoutScripts
+    .replace(/<[^>]+>/g, " ")
+    .replace(/https?:\/\/\S+/gi, " ");
+  assert.equal(bareAcronymRe.test(visibleText), false, `certifications/index.html visible text contains bare acronym: ${visibleText.match(bareAcronymRe)?.[0]}`);
+  assert.equal(courseCodeRe.test(visibleText), false, `certifications/index.html visible text contains course code: ${visibleText.match(courseCodeRe)?.[0]}`);
+
+  const ldMatch = certsHtml.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
+  assert.ok(ldMatch, "certifications/index.html missing JSON-LD script block");
+  const ldJson = JSON.parse(ldMatch[1]);
+  const graph = Array.isArray(ldJson["@graph"]) ? ldJson["@graph"] : [ldJson];
+  const profileNode = graph.find((n) => n["@type"] === "ProfilePage");
+  assert.ok(profileNode && profileNode.mainEntity && Array.isArray(profileNode.mainEntity.hasCredential), "certifications/index.html JSON-LD missing hasCredential list");
+  for (const cred of profileNode.mainEntity.hasCredential) {
+    assert.equal(cred["@type"], "EducationalOccupationalCredential");
+    const name = String(cred.name || "");
+    assert.equal(bareAcronymRe.test(name), false, `certifications JSON-LD EducationalOccupationalCredential.name contains bare acronym: ${name}`);
+    assert.equal(courseCodeRe.test(name), false, `certifications JSON-LD EducationalOccupationalCredential.name contains course code: ${name}`);
   }
 });

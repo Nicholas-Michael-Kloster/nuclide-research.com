@@ -158,6 +158,249 @@
         });
       })(searchInputs[sq]);
     }
+
+    function initDeepMindCarousel() {
+      var carousels = document.querySelectorAll("[data-dm-carousel]");
+      for (var c = 0; c < carousels.length; c += 1) {
+        (function (carousel) {
+          var slides = carousel.querySelectorAll("[data-dm-slide]");
+          if (!slides.length) slides = carousel.querySelectorAll(".dm-slide");
+          if (!slides.length) return;
+
+          var prevBtns = carousel.querySelectorAll("[data-dm-prev]");
+          var nextBtns = carousel.querySelectorAll("[data-dm-next]");
+          var dots = carousel.querySelectorAll("[data-dm-dot]");
+          var counters = carousel.querySelectorAll("[data-dm-counter]");
+
+          var activeIdx = 0;
+          for (var s = 0; s < slides.length; s += 1) {
+            if (slides[s].classList.contains("is-active")) {
+              activeIdx = s;
+              break;
+            }
+          }
+
+          function setSlide(idx) {
+            activeIdx = ((idx % slides.length) + slides.length) % slides.length;
+            for (var i = 0; i < slides.length; i += 1) {
+              var isAct = i === activeIdx;
+              slides[i].classList.toggle("is-active", isAct);
+              slides[i].setAttribute("aria-hidden", isAct ? "false" : "true");
+            }
+            for (var d = 0; d < dots.length; d += 1) {
+              var rawDot = dots[d].getAttribute("data-dm-dot");
+              var dotIdx = rawDot !== null && rawDot !== "" && !isNaN(Number(rawDot)) ? Number(rawDot) : d;
+              var isDotAct = dotIdx === activeIdx;
+              dots[d].classList.toggle("is-active", isDotAct);
+              dots[d].setAttribute("aria-selected", isDotAct ? "true" : "false");
+            }
+            for (var k = 0; k < counters.length; k += 1) {
+              counters[k].textContent = (activeIdx + 1) + " / " + slides.length;
+            }
+          }
+
+          for (var p = 0; p < prevBtns.length; p += 1) {
+            prevBtns[p].addEventListener("click", function (ev) {
+              ev.preventDefault();
+              setSlide(activeIdx - 1);
+            });
+          }
+
+          for (var n = 0; n < nextBtns.length; n += 1) {
+            nextBtns[n].addEventListener("click", function (ev) {
+              ev.preventDefault();
+              setSlide(activeIdx + 1);
+            });
+          }
+
+          for (var d = 0; d < dots.length; d += 1) {
+            (function (dot, fallbackIdx) {
+              dot.addEventListener("click", function (ev) {
+                ev.preventDefault();
+                var rawDot = dot.getAttribute("data-dm-dot");
+                var targetIdx = rawDot !== null && rawDot !== "" && !isNaN(Number(rawDot)) ? Number(rawDot) : fallbackIdx;
+                setSlide(targetIdx);
+              });
+            })(dots[d], d);
+          }
+
+          carousel.addEventListener("keydown", function (ev) {
+            if (ev.ctrlKey || ev.metaKey || ev.altKey || isEditableTarget(ev.target)) return;
+            if (ev.key === "ArrowLeft") {
+              ev.preventDefault();
+              setSlide(activeIdx - 1);
+            } else if (ev.key === "ArrowRight") {
+              ev.preventDefault();
+              setSlide(activeIdx + 1);
+            }
+          });
+
+          setSlide(activeIdx);
+        })(carousels[c]);
+      }
+    }
+
+    function initDeepMindLabTabs() {
+      var tabGroups = document.querySelectorAll("[data-dm-lab-tabs]");
+      for (var g = 0; g < tabGroups.length; g += 1) {
+        (function (group) {
+          var tabs = group.querySelectorAll('[data-dm-lab-tab], [role="tab"]');
+          var panels = group.querySelectorAll('[data-dm-lab-panel], [role="tabpanel"]');
+          if (!panels.length && group.parentNode) {
+            panels = group.parentNode.querySelectorAll('[data-dm-lab-panel], [role="tabpanel"]');
+          }
+          if (!tabs.length) return;
+
+          var initialIdx = 0;
+          for (var t = 0; t < tabs.length; t += 1) {
+            if (tabs[t].classList.contains("is-active") || tabs[t].getAttribute("aria-selected") === "true") {
+              initialIdx = t;
+              break;
+            }
+          }
+
+          function activateTab(idx, focusTab) {
+            var selIdx = ((idx % tabs.length) + tabs.length) % tabs.length;
+            var activeTab = tabs[selIdx];
+            var tKey = activeTab.getAttribute("data-dm-lab-tab") || "";
+            var controlsId = activeTab.getAttribute("aria-controls") || "";
+
+            for (var i = 0; i < tabs.length; i += 1) {
+              var isSel = i === selIdx;
+              tabs[i].classList.toggle("is-active", isSel);
+              tabs[i].setAttribute("aria-selected", isSel ? "true" : "false");
+              tabs[i].setAttribute("tabindex", isSel ? "0" : "-1");
+              if (isSel && focusTab) tabs[i].focus();
+            }
+
+            for (var j = 0; j < panels.length; j += 1) {
+              var pKey = panels[j].getAttribute("data-dm-lab-panel") || "";
+              var pId = panels[j].getAttribute("id") || "";
+              var show = false;
+              if (controlsId && pId) show = pId === controlsId;
+              else if (tKey && pKey) show = pKey === tKey;
+              else show = j === selIdx;
+              panels[j].classList.toggle("is-active", show);
+              panels[j].setAttribute("aria-hidden", show ? "false" : "true");
+            }
+          }
+
+          for (var k = 0; k < tabs.length; k += 1) {
+            (function (tab, idx) {
+              tab.addEventListener("click", function (ev) {
+                ev.preventDefault();
+                activateTab(idx, false);
+              });
+              tab.addEventListener("keydown", function (ev) {
+                var nextIdx = -1;
+                if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+                else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+                else if (ev.key === "Home") nextIdx = 0;
+                else if (ev.key === "End") nextIdx = tabs.length - 1;
+                if (nextIdx !== -1) {
+                  ev.preventDefault();
+                  activateTab(nextIdx, true);
+                }
+              });
+            })(tabs[k], k);
+          }
+
+          activateTab(initialIdx, false);
+        })(tabGroups[g]);
+      }
+    }
+
+    function initDeepMindThemeToggle() {
+      var toggles = document.querySelectorAll("[data-dm-theme-toggle]");
+      var mainEl = document.querySelector("main");
+
+      function getCurrentSurface() {
+        var htmlSurf = document.documentElement.getAttribute("data-surface");
+        var mainSurf = mainEl ? mainEl.getAttribute("data-surface") : "";
+        return htmlSurf || mainSurf || "light";
+      }
+
+      function applySurface(surface) {
+        var next = surface === "gemma-dark" ? "gemma-dark" : "light";
+        document.documentElement.setAttribute("data-surface", next);
+        if (mainEl) mainEl.setAttribute("data-surface", next);
+        var isDark = next === "gemma-dark";
+        for (var i = 0; i < toggles.length; i += 1) {
+          toggles[i].setAttribute("aria-pressed", isDark ? "true" : "false");
+          toggles[i].setAttribute("data-theme-state", next);
+        }
+      }
+
+      if (!toggles.length) return;
+
+      applySurface(getCurrentSurface());
+
+      for (var t = 0; t < toggles.length; t += 1) {
+        toggles[t].addEventListener("click", function (ev) {
+          ev.preventDefault();
+          var cur = getCurrentSurface();
+          applySurface(cur === "gemma-dark" ? "light" : "gemma-dark");
+        });
+      }
+    }
+
+    function initDeepMindHeroSearch() {
+      function getPageSearchFallback() {
+        return (
+          document.getElementById("repos-search-input") ||
+          document.getElementById("ai-posts-search") ||
+          document.getElementById("monograph-search") ||
+          document.getElementById("certs-search") ||
+          document.getElementById("ablation-updates-search") ||
+          document.getElementById("sister-route-input") ||
+          document.getElementById("ai-plat-search") ||
+          document.querySelector('input[type="search"]')
+        );
+      }
+
+      document.addEventListener("keydown", function (ev) {
+        if (!ev.altKey && (ev.ctrlKey || ev.metaKey) && ev.key && ev.key.toLowerCase() === "k") {
+          var heroInput = document.querySelector("[data-dm-hero-search] input");
+          var targetInput = heroInput || getPageSearchFallback();
+          if (targetInput) {
+            ev.preventDefault();
+            targetInput.focus();
+            if (targetInput.select) targetInput.select();
+            if (targetInput.scrollIntoView) targetInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      });
+
+      var heroRoots = document.querySelectorAll("[data-dm-hero-search]");
+      for (var r = 0; r < heroRoots.length; r += 1) {
+        (function (rootNode) {
+          var formEl = rootNode.tagName && rootNode.tagName.toUpperCase() === "FORM" ? rootNode : rootNode.querySelector("form");
+          if (!formEl) return;
+          formEl.addEventListener("submit", function (ev) {
+            var inp = formEl.querySelector("input");
+            var q = inp ? String(inp.value || "").replace(/^\s+|\s+$/g, "") : "";
+            if (!q) {
+              ev.preventDefault();
+              if (inp) inp.focus();
+              return;
+            }
+            ev.preventDefault();
+            var targetBase =
+              formEl.getAttribute("data-target") ||
+              rootNode.getAttribute("data-target") ||
+              formEl.getAttribute("action") ||
+              "research/";
+            var sep = targetBase.indexOf("?") === -1 ? "?" : "&";
+            window.location.href = targetBase + sep + "q=" + encodeURIComponent(q);
+          });
+        })(heroRoots[r]);
+      }
+    }
+
+    initDeepMindCarousel();
+    initDeepMindLabTabs();
+    initDeepMindThemeToggle();
+    initDeepMindHeroSearch();
   }
 
   /* 1. Home Quick-Atlas Switcher */
@@ -2830,13 +3073,13 @@
     var summary = certData.summary || {};
 
     var AGENCY_LABELS = {
-      all: "All Authorities",
-      dc3: "DoD DC3 CTA",
-      cisa: "CISA / INL ICS",
-      fema: "FEMA EMI",
-      teex: "TEEX / DHS",
-      "dod-industry": "DoD / DCSA / DAU / Industry",
-      military: "U.S. Army & Affiliations"
+      all: "All Issuing Authorities",
+      dc3: "Department of Defense Cyber Crime Center",
+      cisa: "Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory",
+      fema: "Federal Emergency Management Agency",
+      teex: "Texas A&M Engineering Extension Service",
+      "dod-industry": "Department of Defense and Industry",
+      military: "United States Army and Public Safety"
     };
 
     function updatePillCounts(pool) {
@@ -2868,10 +3111,8 @@
         if (activeDomain && r.domain !== activeDomain) continue;
         if (q) {
           var hay = (
-            (r.code || "") + " " +
             (r.title || "") + " " +
-            (r.agencyLabel || "") + " " +
-            (r.domain || "")
+            (r.agencyLabel || "")
           ).toLowerCase();
           if (hay.indexOf(q) === -1) continue;
         }
@@ -2886,10 +3127,8 @@
         var cleanRows = [];
         for (var j = 0; j < matched.length; j += 1) {
           cleanRows.push({
-            code: matched[j].code || "",
-            title: matched[j].title || "",
-            authority: matched[j].agencyLabel || "",
-            domain: matched[j].domain || ""
+            certification: matched[j].title || "",
+            issuingAuthority: matched[j].agencyLabel || ""
           });
         }
         expOut.textContent = JSON.stringify({
@@ -2906,20 +3145,20 @@
         "Directory : https://www.nuclide-research.com/certifications",
         "Portfolio : https://www.nuclide-research.com/portfolio",
         "------------------------------------------------------------------------",
-        "  - Total Earned Credentials        : " + allRecords.length,
-        "  - DoD Cyber Crime Center (DC3)    : " + (summary.dc3CompletedUnique || 62) + " courses",
-        "  - DHS / CISA / INL ICS & CIP      : " + (summary.cisaInlCount || 17) + " courses",
-        "  - FEMA Emergency Management (EMI) : " + (summary.femaEmiCount || 22) + " courses",
-        "  - TEEX / DHS / FEMA               : " + (summary.teexCertifiedCount || 6) + " certifications",
-        "  - DoD / DCSA / DAU / Industry     : CompTIA Network+ (N10-007), CSSMP, DCSA/CDSE Industrial Security Basics, EC-Council EHE, DAU",
-        "  - U.S. Army & Public Safety       : SSG (11B3O), ALC, BLC, NWTC Mountaineer SQI E, MRT ASI 8R, GETS/WPS Admin, ITDRC, NFPA, former InfraGard",
+        "  - Total Earned Credentials : " + allRecords.length,
+        "  - Department of Defense Cyber Crime Center : " + (summary.dc3CompletedUnique || 62) + " certifications",
+        "  - Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory : " + (summary.cisaInlCount || 17) + " certifications",
+        "  - Federal Emergency Management Agency, Emergency Management Institute : " + (summary.femaEmiCount || 22) + " certifications",
+        "  - Texas A&M Engineering Extension Service : " + (summary.teexCertifiedCount || 6) + " certifications",
+        "  - Department of Defense and Industry : " + (summary.federalIndustryCount || 7) + " credentials",
+        "  - United States Army and Public Safety : " + (summary.militaryAffiliationsCount || 12) + " credentials",
         "",
         "Active view (" + matched.length + " matching credentials)"
       ];
       var previewCap = Math.min(matched.length, 30);
       for (var i = 0; i < previewCap; i += 1) {
         var rec = matched[i];
-        lines.push("  " + rec.code + " | " + rec.title + " (" + rec.agencyLabel + ")");
+        lines.push("  " + rec.title + " | " + rec.agencyLabel);
       }
       if (matched.length > previewCap) {
         lines.push("  ... and " + (matched.length - previewCap) + " more (select JSON format for full list).");
@@ -2938,7 +3177,7 @@
 
       if (domBanner && domLabel) {
         if (activeDomain) {
-          domLabel.textContent = "DC3 track: " + activeDomain;
+          domLabel.textContent = "Cyber Training Academy track: " + activeDomain;
           domBanner.classList.remove("is-hidden");
           domBanner.hidden = false;
         } else {
@@ -2952,7 +3191,7 @@
         if (!matched.length) {
           var trEmpty = makeEl("tr");
           var tdEmpty = makeEl("td", "", "No credentials match the current filter. Select Reset to view all credentials.");
-          tdEmpty.colSpan = 4;
+          tdEmpty.colSpan = 2;
           trEmpty.appendChild(tdEmpty);
           tbody.appendChild(trEmpty);
         } else {
@@ -2962,16 +3201,11 @@
             var tr = makeEl("tr");
             tr.setAttribute("data-cert-row-agency", r.agency || "");
 
-            var tdCode = makeEl("td", "mono-cell");
-            tdCode.appendChild(makeEl("strong", "", r.code || "-"));
-            tr.appendChild(tdCode);
-
             var tdTitle = makeEl("td");
             tdTitle.appendChild(makeEl("strong", "", r.title || ""));
             tr.appendChild(tdTitle);
 
             tr.appendChild(makeEl("td", "", r.agencyLabel || ""));
-            tr.appendChild(makeEl("td", "", r.domain || ""));
 
             frag.appendChild(tr);
           }
@@ -2987,7 +3221,7 @@
       for (var d = 0; d < certData.dc3Domains.length; d += 1) {
         (function (item) {
           var cardEl = makeEl("div", "atlas-card card-featured");
-          cardEl.appendChild(makeEl("span", "atlas-code", "DC3 track: " + item.completed + " courses"));
+          cardEl.appendChild(makeEl("span", "atlas-code", "Cyber Training Academy track: " + item.completed + " certifications"));
           cardEl.appendChild(makeEl("h3", "", item.domain));
           var btn = makeEl("button", "btn-inline-sm mt-10", "Filter track");
           btn.type = "button";

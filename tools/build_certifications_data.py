@@ -64,8 +64,24 @@ def clean_str(s: str) -> str:
     s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r"\s+code\s+status\s+date\s+completion\s*\(CEUs\)\s*time\s+date\b.*$", "", s, flags=re.IGNORECASE).strip()
     s = s.replace("BitLocker- encrypted", "BitLocker-encrypted")
+    s = s.replace("Anti- Forensic", "Anti-Forensic")
     s = s.replace("On- Demand", "On-Demand")
+    s = re.sub(r"\s+Course and session information\b.*$", "", s, flags=re.IGNORECASE).strip()
     return s
+
+
+def normalize_dc3_title(title: str) -> str:
+    t = title.strip()
+    t = re.sub(r"\s*-\s*On-Demand$", "", t)
+    t = re.sub(r"\s*\(On-Demand\)$", "", t)
+    t = re.sub(r"\s*\(LXE\)$", "", t)
+    if t == "DISA STIG Overview":
+        return "Defense Information Systems Agency Security Technical Implementation Guide Overview"
+    if t == "ICS/SCADA Basics":
+        return "Industrial Control Systems and Supervisory Control and Data Acquisition Basics"
+    if t == "IT Disaster Recovery Planning":
+        return "Information Technology Disaster Recovery Planning"
+    return t
 
 
 def fmt_mdy(d: str) -> str:
@@ -114,6 +130,7 @@ def parse_dc3_transcript() -> tuple[list[dict], list[dict], dict]:
                 k in ln
                 for k in (
                     "Course title",
+                    "Course and session information",
                     "User",
                     "Expiration",
                     "Total:",
@@ -158,31 +175,24 @@ def parse_dc3_transcript() -> tuple[list[dict], list[dict], dict]:
 
     completed_records = []
     for r in sorted(comp_map.values(), key=lambda x: (x["completed"] or "0000", x["title"]), reverse=True):
-        metric = f"Score {r['score']}/100" if r["score"] == "100" else "Completed (Ungraded/Pass)"
+        domain = classify_dc3_domain(r["title"])
         completed_records.append({
             "agency": "dc3",
-            "agencyLabel": "DoD DC3 CTA",
-            "code": r["code"] or "DC3-CTA",
-            "title": r["title"],
-            "domain": classify_dc3_domain(r["title"]),
-            "date": r["completed"] or r["enrolled"],
-            "hoursCeu": metric,
+            "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+            "title": normalize_dc3_title(r["title"]),
+            "domain": domain,
             "status": "completed",
-            "statusLabel": "Completed",
         })
 
     inprog_records = []
     for r in sorted(inprog_map.values(), key=lambda x: (x["enrolled"] or "0000", x["title"]), reverse=True):
+        domain = classify_dc3_domain(r["title"])
         inprog_records.append({
             "agency": "dc3",
-            "agencyLabel": "DoD DC3 CTA",
-            "code": r["code"] or "DC3-CTA",
-            "title": r["title"],
-            "domain": classify_dc3_domain(r["title"]),
-            "date": r["enrolled"],
-            "hoursCeu": "Enrolled (In Progress)",
+            "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+            "title": normalize_dc3_title(r["title"]),
+            "domain": domain,
             "status": "in-progress",
-            "statusLabel": "In Progress",
         })
 
     stats = {
@@ -198,108 +208,80 @@ def parse_dc3_transcript() -> tuple[list[dict], list[dict], dict]:
 FEDERAL_AND_INDUSTRY = [
     {
         "agency": "dod-industry",
-        "agencyLabel": "U.S. Army CECOM / USCYBERCOM",
-        "code": "N10-007",
-        "title": "CompTIA Network+ (DA Form 87 Certificate of Training, Augusta, GA)",
+        "agencyLabel": "United States Army Communications-Electronics Command and United States Cyber Command",
+        "title": "CompTIA Network+",
         "domain": "Networking & Cyber Operations",
-        "date": "2023-03-10",
-        "hoursCeu": "80 Hours",
         "status": "completed",
-        "statusLabel": "Certified",
     },
     {
         "agency": "dod-industry",
         "agencyLabel": "Industrial Cybersecurity",
-        "code": "CSSMP",
         "title": "Control Systems Security Master Professional",
         "domain": "ICS / OT Security",
-        "date": "Active",
-        "hoursCeu": "Verified Credential",
         "status": "completed",
-        "statusLabel": "Certified",
     },
     {
         "agency": "dod-industry",
-        "agencyLabel": "DCSA / CDSE",
-        "code": "IS011.16",
-        "title": "Industrial Security Basics (Defense Counterintelligence and Security Agency)",
+        "agencyLabel": "Defense Counterintelligence and Security Agency, Center for Development of Security Excellence",
+        "title": "Industrial Security Basics",
         "domain": "Federal Industrial Security",
-        "date": "2024-01-29",
-        "hoursCeu": "Verified Certificate",
         "status": "completed",
-        "statusLabel": "Certified",
     },
     {
         "agency": "dod-industry",
-        "agencyLabel": "EC-Council CodeRed",
-        "code": "EHE",
-        "title": "Ethical Hacking Essentials (EHE)",
+        "agencyLabel": "International Council of E-Commerce Consultants",
+        "title": "Ethical Hacking Essentials",
         "domain": "Offensive & Defensive Security",
-        "date": "2024-12",
-        "hoursCeu": "Verified Credential",
         "status": "completed",
-        "statusLabel": "Certified",
     },
     {
         "agency": "dod-industry",
-        "agencyLabel": "Defense Acquisition University (DAU)",
-        "code": "CENG 003",
-        "title": "AI Foundations for the DoD",
+        "agencyLabel": "Defense Acquisition University",
+        "title": "Artificial Intelligence Foundations for the Department of Defense",
         "domain": "DoD AI Engineering",
-        "date": "2024-09",
-        "hoursCeu": "Self-Paced",
         "status": "completed",
-        "statusLabel": "Completed",
     },
     {
         "agency": "dod-industry",
-        "agencyLabel": "Defense Acquisition University (DAU)",
-        "code": "CCYB 002A",
-        "title": "DoD Cybersecurity Workforce Overview",
+        "agencyLabel": "Defense Acquisition University",
+        "title": "Department of Defense Cybersecurity Workforce Overview",
         "domain": "DoD Cyber Workforce",
-        "date": "2024-09",
-        "hoursCeu": "Self-Paced",
         "status": "completed",
-        "statusLabel": "Completed",
     },
     {
         "agency": "dod-industry",
-        "agencyLabel": "Defense Acquisition University (DAU)",
-        "code": "DAU-SCE",
+        "agencyLabel": "Defense Acquisition University",
         "title": "Software Cost Estimation",
         "domain": "DoD Systems Engineering",
-        "date": "2024",
-        "hoursCeu": "Self-Paced",
         "status": "completed",
-        "statusLabel": "Completed",
     },
 ]
 
 CISA_INL = [
     ("CPG", "Cross-Sector Cybersecurity Performance Goals", "Critical Infrastructure", "2024-05", "3 hrs / 0.3 CEU"),
-    ("210W-07", "ICS Cybersecurity Vulnerabilities", "ICS Risk", "2023-02", "2 hrs / 0.2 CEU"),
-    ("ICSJWG-S2", "ICSJWG Session 2: ICS Communication Basics", "ICS Communications", "2023-02", "1 hr / 0.1 CEU"),
+    ("210W-07", "Industrial Control Systems Cybersecurity Vulnerabilities", "ICS Risk", "2023-02", "2 hrs / 0.2 CEU"),
+    ("ICSJWG-S2", "Industrial Control Systems Communication Basics", "ICS Communications", "2023-02", "1 hr / 0.1 CEU"),
     ("CIP-2H", "Critical Infrastructure Protection", "Critical Infrastructure", "2022-02-03", "2 Hours"),
-    ("100W", "ICS Cybersecurity Practices", "ICS General", "2022-2024", "DHS / CISA / INL"),
-    ("FRE2115", "ICS Cybersecurity Landscape for Managers", "ICS General", "2022-2024", "DHS / CISA / INL"),
-    ("210W-01", "Differences in Deployments of ICS", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
-    ("210W-02", "Influence of IT Components on ICS", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
-    ("210W-03", "Common ICS Components", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
-    ("210W-04", "Cybersecurity Within IT and ICS Domains", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
-    ("210W-05", "ICS Cybersecurity Risk", "ICS Risk", "2022-2024", "DHS / CISA / INL"),
-    ("210W-06", "ICS Cybersecurity Threats", "Attacker Perspective", "2022-2024", "DHS / CISA / INL"),
-    ("210W-08", "ICS Cybersecurity Consequences", "ICS Risk", "2022-2024", "DHS / CISA / INL"),
-    ("210W-09", "Attack Methodologies in IT & ICS", "Attacker Perspective", "2022-2024", "DHS / CISA / INL"),
-    ("210W-10", "Mapping IT Defense-In-Depth Security Solutions to ICS - Part I", "ICS Defense", "2022-2024", "DHS / CISA / INL"),
-    ("210W-11", "Mapping IT Defense-In-Depth Security Solutions to ICS - Part II", "ICS Defense", "2022-2024", "DHS / CISA / INL"),
-    ("401", "ICS Cybersecurity Evaluation (Virtual Evaluation)", "ICS Risk & Evaluation", "2022-2024", "DHS / CISA / INL"),
+    ("100W", "Industrial Control Systems Cybersecurity Practices", "ICS General", "2022-2024", "DHS / CISA / INL"),
+    ("FRE2115", "Industrial Control Systems Cybersecurity Landscape for Managers", "ICS General", "2022-2024", "DHS / CISA / INL"),
+    ("210W-01", "Differences in Deployments of Industrial Control Systems", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
+    ("210W-02", "Influence of Information Technology Components on Industrial Control Systems", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
+    ("210W-03", "Common Industrial Control Systems Components", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
+    ("210W-04", "Cybersecurity Within Information Technology and Industrial Control Systems Domains", "OT / ICS Fundamentals", "2022-2024", "DHS / CISA / INL"),
+    ("210W-05", "Industrial Control Systems Cybersecurity Risk", "ICS Risk", "2022-2024", "DHS / CISA / INL"),
+    ("210W-06", "Industrial Control Systems Cybersecurity Threats", "Attacker Perspective", "2022-2024", "DHS / CISA / INL"),
+    ("210W-08", "Industrial Control Systems Cybersecurity Consequences", "ICS Risk", "2022-2024", "DHS / CISA / INL"),
+    ("210W-09", "Attack Methodologies in Information Technology and Industrial Control Systems", "Attacker Perspective", "2022-2024", "DHS / CISA / INL"),
+    ("210W-10", "Mapping Information Technology Defense-In-Depth Security Solutions to Industrial Control Systems - Part I", "ICS Defense", "2022-2024", "DHS / CISA / INL"),
+    ("210W-11", "Mapping Information Technology Defense-In-Depth Security Solutions to Industrial Control Systems - Part II", "ICS Defense", "2022-2024", "DHS / CISA / INL"),
+    ("401", "Industrial Control Systems Cybersecurity Evaluation (Virtual Evaluation)", "ICS Risk & Evaluation", "2022-2024", "DHS / CISA / INL"),
 ]
 
 FEMA_EMI = [
     ("IS-00245.b", "Introduction to the Federal Priorities and Allocations System", "2024-10-04", "0.10 CEU"),
-    ("IS-00018.24", "FEMA EEO Employee Course 2024", "2024-02-15", "0.10 CEU"),
-    ("IS-00021.24", "Civil Rights and FEMA Disaster Assistance 2024", "2024-02-15", "0.10 CEU"),
-    ("IS-00037.24", "Managerial Safety and Health 2024", "2024-02-15", "0.20 CEU"),
+    ("IS-00018.24", "Equal Employment Opportunity Employee Course", "2024-02-15", "0.10 CEU"),
+    ("IS-00021.24", "Civil Rights and Disaster Assistance", "2024-02-15", "0.10 CEU"),
+    ("IS-00037.24", "Managerial Safety and Health", "2024-02-15", "0.20 CEU"),
     ("IS-00075", "Military Resources in Emergency Management", "2024-02-15", "0.20 CEU"),
     ("IS-00240.c", "Leadership and Influence", "2024-02-15", "0.30 CEU"),
     ("IS-00029.a", "Public Information Officer Awareness", "2024-02-14", "0.70 CEU"),
@@ -307,26 +289,26 @@ FEMA_EMI = [
     ("IS-00036.a", "Preparedness for Child Care Providers", "2024-02-13", "0.20 CEU"),
     ("IS-00005.a", "An Introduction to Hazardous Materials", "2024-02-06", "1.00 CEU"),
     ("IS-00242.c", "Effective Communication", "2024-02-06", "0.80 CEU"),
-    ("IS-00315.a", "CERT and the Incident Command System (ICS)", "2024-02-06", "0.20 CEU"),
-    ("IS-00144.a", "TERT Basic Course", "2024-02-04", "0.30 CEU"),
+    ("IS-00315.a", "Community Emergency Response Team and Incident Command System", "2024-02-06", "0.20 CEU"),
+    ("IS-00144.a", "Telecommunicator Emergency Response Taskforce Basic Course", "2024-02-04", "0.30 CEU"),
     ("IS-00042.a", "Social Media in Emergency Management", "2024-02-02", "0.30 CEU"),
     ("IS-00235.c", "Emergency Planning", "2024-02-02", "0.50 CEU"),
     ("IS-00238", "Critical Concepts of Supply Chain Flow and Resilience", "2024-02-02", "0.20 CEU"),
     ("IS-00230.c", "Fundamentals of Emergency Management", "2024-01-30", "0.60 CEU"),
     ("IS-00247.b", "Integrated Public Alert and Warning System for Alert Originators", "2024-01-30", "0.20 CEU"),
     ("IS-00251.a", "Integrated Public Alert and Warning System for Administrators", "2024-01-30", "0.20 CEU"),
-    ("IS-00103", "Geospatial Information Systems Specialist (GISS)", "2024-01-28", "0.20 CEU"),
-    ("IS-00100.c", "Introduction to Incident Command System, ICS-100", "2023-02-14", "0.20 CEU"),
-    ("IS-00200.c", "Basic Incident Command System for Initial Response, ICS-200", "2023-02-14", "0.40 CEU"),
+    ("IS-00103", "Geospatial Information Systems Specialist", "2024-01-28", "0.20 CEU"),
+    ("IS-00100.c", "Introduction to Incident Command System", "2023-02-14", "0.20 CEU"),
+    ("IS-00200.c", "Basic Incident Command System for Initial Response", "2023-02-14", "0.40 CEU"),
 ]
 
 TEEX_CERTIFIED = [
-    ("EU AWR419", "Disaster Awareness for Water and Wastewater Utilities, an Introduction", "Water / Wastewater OT", "2026-03-03", "2 hrs / 0.2 IACET CEU", "TEEX NERRTC / DHS / FEMA"),
-    ("EC CYB203", "Introduction to Cybersecurity for Water and Wastewater Systems", "Water / Wastewater OT", "2026-02-28", "4 Hours", "TEEX Business & Cyber Solutions"),
-    ("EC AWR398", "Introduction to Information Sharing and Analysis Organizations", "Threat Intel & ISAO", "2022-02-06", "2 hrs / 0.2 CEU", "NCPC / Norwich Univ. / TEEX / FEMA"),
-    ("EC AWR396", "Network Security for Homes and Small Businesses", "Network Security", "2022-02-06", "2 hrs / 0.2 CEU", "TEEX NERRTC / DHS / FEMA"),
-    ("EC AWR399", "Detecting and Responding to a Cyber Attack", "Incident Response", "2022-02-05", "4 hrs / 0.4 CEU", "TEEX NERRTC / DHS / FEMA"),
-    ("EC AWR178", "Secure Software", "Application Security", "2022-02-04", "9 hrs / 0.9 CEU", "TEEX NERRTC / DHS / FEMA"),
+    ("EU AWR419", "Disaster Awareness for Water and Wastewater Utilities, an Introduction", "Water / Wastewater OT", "2026-03-03", "2 hrs / 0.2 IACET CEU", "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)"),
+    ("EC CYB203", "Introduction to Cybersecurity for Water and Wastewater Systems", "Water / Wastewater OT", "2026-02-28", "4 Hours", "Texas A&M Engineering Extension Service, Business and Cyber Solutions"),
+    ("EC AWR398", "Introduction to Information Sharing and Analysis Organizations", "Threat Intel & ISAO", "2022-02-06", "2 hrs / 0.2 CEU", "National Cybersecurity Preparedness Consortium, Norwich University, Texas A&M Engineering Extension Service, and Federal Emergency Management Agency"),
+    ("EC AWR396", "Network Security for Homes and Small Businesses", "Network Security", "2022-02-06", "2 hrs / 0.2 CEU", "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)"),
+    ("EC AWR399", "Detecting and Responding to a Cyber Attack", "Incident Response", "2022-02-05", "4 hrs / 0.4 CEU", "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)"),
+    ("EC AWR178", "Secure Software", "Application Security", "2022-02-04", "9 hrs / 0.9 CEU", "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)"),
 ]
 
 TEEX_ENROLLED_PARTIAL = [
@@ -342,33 +324,33 @@ TEEX_ENROLLED_PARTIAL = [
     ("EC AWR138", "Network Assurance", "Network Assurance", "2022-02-06", "0.50 logged hrs (Enrolled)"),
     ("EC AWR381", "Establishing an Information Sharing and Analysis Organization", "Threat Intel & ISAO", "2022-01-30", "0.75 logged hrs (Enrolled)"),
     ("EC AWR385", "Mobile Device Security and Privacy", "Mobile Security", "2022-01-30", "0.75 logged hrs (Enrolled)"),
-    ("EC AWR353", "Using the Community Cyber Security Maturity Model to Develop a CS Program", "Cyber Maturity", "2022-01-30", "0.25 logged hrs (Enrolled)"),
+    ("EC AWR353", "Using the Community Cyber Security Maturity Model to Develop a Cybersecurity Program", "Cyber Maturity", "2022-01-30", "0.25 logged hrs (Enrolled)"),
     ("EC AWR366", "Developing a Cyber Security Annex for Incident Response", "Incident Response", "2022-01-30", "0.50 logged hrs (Enrolled)"),
     ("EC AWR367", "Understanding Social Engineering Attacks", "Social Engineering", "2022-01-30", "0.75 logged hrs (Enrolled)"),
 ]
 
 MILITARY_AND_AFFILIATIONS = [
-    ("U.S. Army", "11B3O", "Active Duty Light Infantry Staff Sergeant (E-6, Afghanistan combat veteran)", "Military Leadership", "2015-2023", "Honorable Discharge"),
-    ("U.S. Army", "ALC", "Advanced Leader Course (Tactical Leadership, Operations Orders & Training Management)", "Military Education", "2021", "5 Weeks"),
-    ("U.S. Army NWTC", "SQI E", "Basic Military Mountaineer Course (Northern Warfare Training Center, Black Rapids, AK - Top Graduate)", "Military Education", "2020", "2 Weeks / CO Coin"),
-    ("U.S. Army", "BLC", "Basic Leader Course (Foundation NCO Leadership)", "Military Education", "2018", "4 Weeks"),
-    ("U.S. Army", "ASI 8R", "Master Resilience Trainer (Squad & Platoon Resilience Instruction)", "Military Qualification", "2015-2023", "Certified Instructor"),
-    ("U.S. Army", "11B10", "Infantry One Station Unit Training (OSUT), Fort Benning, GA", "Military Education", "2015", "8 ACE Semester Hrs"),
-    ("U.S. Army", "CLS", "Combat Lifesavers Course (Tactical Trauma Stabilization)", "Military Medical", "2015-2023", "1 Week"),
-    ("DHS / CISA / LA", "GETS / WPS", "Louisiana Program Administrator - Government Emergency Telecommunications & Wireless Priority Service", "Emergency Telecom", "2021-2023", "Statewide Military Admin"),
-    ("ITDRC", "ITDRC-DR", "Information Technology Disaster Resource Center Volunteer", "Disaster Response", "2020-2024", "4 Years Volunteer"),
-    ("NFPA", "NFPA", "National Fire Protection Association - Recognized Member in Good Standing", "Professional Membership", "2024-11-30", "Member"),
-    ("FBI InfraGard", "InfraGard-KC", "Former Member, Missouri - Kansas City Chapter (Public-Private Critical Infrastructure Partnership)", "Professional Membership", "2024", "Former Member"),
-    ("FEMA", "FEMA-SID", "Registered FEMA Student Identification Holder (EMI & Center for Domestic Preparedness)", "Emergency Management", "Active", "Registered"),
+    ("United States Army", "11B3O", "Active Duty Light Infantry Staff Sergeant", "Military Leadership", "2015-2023", "Honorable Discharge"),
+    ("United States Army", "ALC", "Advanced Leader Course", "Military Education", "2021", "5 Weeks"),
+    ("United States Army Northern Warfare Training Center", "SQI E", "Basic Military Mountaineer Course (Top Graduate)", "Military Education", "2020", "2 Weeks / CO Coin"),
+    ("United States Army", "BLC", "Basic Leader Course", "Military Education", "2018", "4 Weeks"),
+    ("United States Army", "ASI 8R", "Master Resilience Trainer", "Military Qualification", "2015-2023", "Certified Instructor"),
+    ("United States Army", "11B10", "Infantry One Station Unit Training", "Military Education", "2015", "8 ACE Semester Hrs"),
+    ("United States Army", "CLS", "Combat Lifesavers Course", "Military Medical", "2015-2023", "1 Week"),
+    ("Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and State of Louisiana", "GETS / WPS", "Louisiana Program Administrator, Government Emergency Telecommunications Service and Wireless Priority Service", "Emergency Telecom", "2021-2023", "Statewide Military Admin"),
+    ("Information Technology Disaster Resource Center", "ITDRC-DR", "Disaster Recovery Volunteer", "Disaster Response", "2020-2024", "4 Years Volunteer"),
+    ("National Fire Protection Association", "NFPA", "Recognized Member in Good Standing", "Professional Membership", "2024-11-30", "Member"),
+    ("Federal Bureau of Investigation InfraGard", "InfraGard-KC", "Former Member, Missouri - Kansas City Chapter", "Professional Membership", "2024", "Former Member"),
+    ("Federal Emergency Management Agency", "FEMA-SID", "Registered Student Identification Holder (Emergency Management Institute and Center for Domestic Preparedness)", "Emergency Management", "Active", "Registered"),
 ]
 
 DECORATIONS = [
-    "Army Commendation Medal (ARCOM) with Combat 'C' Device",
-    "Second Army Commendation Medal (ARCOM)",
-    "Army Achievement Medal (AAM)",
+    "Army Commendation Medal with Combat 'C' Device",
+    "Second Army Commendation Medal",
+    "Army Achievement Medal",
     "Second Army Good Conduct Medal",
     "Afghanistan Campaign Medal with Campaign Star",
-    "NATO Medal (Resolute Support / Afghanistan)",
+    "North Atlantic Treaty Organization Medal (Resolute Support / Afghanistan)",
 ]
 
 
@@ -377,68 +359,47 @@ def main() -> int:
 
     records: list[dict] = []
     records.extend(FEDERAL_AND_INDUSTRY)
-    for code, title, domain, date, hc in CISA_INL:
+    for _code, title, domain, _date, _hc in CISA_INL:
         records.append({
             "agency": "cisa",
-            "agencyLabel": "DHS / CISA / INL",
-            "code": code,
+            "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
             "title": title,
             "domain": domain,
-            "date": date,
-            "hoursCeu": hc,
             "status": "completed",
-            "statusLabel": "Completed",
         })
-    for code, title, date, ceu in FEMA_EMI:
+    for _code, title, _date, _ceu in FEMA_EMI:
         records.append({
             "agency": "fema",
-            "agencyLabel": "FEMA EMI",
-            "code": code,
+            "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
             "title": title,
             "domain": "Emergency Management & ICS",
-            "date": date,
-            "hoursCeu": ceu,
             "status": "completed",
-            "statusLabel": "Completed",
         })
-    for code, title, domain, date, hc, issuer in TEEX_CERTIFIED:
+    for _code, title, domain, _date, _hc, issuer in TEEX_CERTIFIED:
         records.append({
             "agency": "teex",
             "agencyLabel": issuer,
-            "code": code,
             "title": title,
             "domain": domain,
-            "date": date,
-            "hoursCeu": hc,
             "status": "completed",
-            "statusLabel": "Certified",
         })
     records.extend(dc3_comp)
-    for issuer, code, title, domain, date, hc in MILITARY_AND_AFFILIATIONS:
+    for issuer, _code, title, domain, _date, _hc in MILITARY_AND_AFFILIATIONS:
         records.append({
             "agency": "military",
             "agencyLabel": issuer,
-            "code": code,
             "title": title,
             "domain": domain,
-            "date": date,
-            "hoursCeu": hc,
             "status": "completed",
-            "statusLabel": "Verified",
         })
-    # Clearly badged In-Progress / Enrolled transcript coursework (hidden behind status toggle by default)
     records.extend(dc3_inprog)
-    for code, title, domain, date, hc in TEEX_ENROLLED_PARTIAL:
+    for _code, title, domain, _date, _hc in TEEX_ENROLLED_PARTIAL:
         records.append({
             "agency": "teex",
-            "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-            "code": code,
+            "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
             "title": title,
             "domain": domain,
-            "date": date,
-            "hoursCeu": hc,
             "status": "in-progress",
-            "statusLabel": "Enrolled / Partial",
         })
 
     # Compute DC3 domain breakdown across completed courses

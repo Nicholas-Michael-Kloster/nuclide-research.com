@@ -31,16 +31,20 @@ ROUTES = [
     ("certifications", "/certifications/"),
 ]
 EXPECTED_NAV = [
-    "Home",
-    "Portfolio",
-    "Software",
-    "AI Infra",
-    "Ablation",
-    "Zoe",
+    "Research",
     "Papers",
     "Equations",
+    "Ablation",
+    "Zoe",
+    "AI Infra",
+    "Evidence",
     "About",
 ]
+DARK_SURFACES = {"zoe", "ablation", "equations", "projects"}
+CERT_BARE_ACRONYM_RE = re.compile(
+    r"\b(?:DC3|CISA|INL|FEMA|EMI|TEEX|NERRTC|DHS|DCSA|CDSE|DAU|NWTC|ITDRC|NFPA|FBI)\b"
+)
+CERT_COURSE_CODE_RE = re.compile(r"\b(?:ICS-100|ICS-200|ICSJWG)\b", re.IGNORECASE)
 VIEWPORTS = [
     ("desktop", 1440, 900),
     ("mobile", 390, 844),
@@ -63,28 +67,99 @@ def start_server(directory: Path):
 def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[str, dict[str, object]]:
     checks: dict[str, dict[str, object]] = {}
 
-    # 0. / (Editorial Home): Warm archival paper theme, clean typography, zero popups, and Atlas tab switcher
+    # 0. / (DeepMind Research + Gemma Home): Header, carousel, lab tabs, light/dark toggle, bands, zero personal hero/popups
     page.goto(f"{base_url}/", wait_until="networkidle")
     home_state = page.evaluate("""() => {
         const cs = getComputedStyle(document.body);
+        const h1 = document.querySelector('main h1');
         return {
             theme: document.documentElement.getAttribute('data-theme'),
+            htmlSurface: document.documentElement.getAttribute('data-surface'),
+            mainSurface: document.getElementById('main')?.getAttribute('data-surface'),
             bodyBg: cs.backgroundColor,
+            headerVisible: Boolean(document.querySelector('header.site-header')),
+            brandText: (document.querySelector('header .brand-mark')?.innerText || '').trim(),
+            h1Text: (h1?.innerText || '').trim(),
+            socialChips: document.querySelectorAll('.social-strip, .social-chip').length,
+            breakthroughCards: document.querySelectorAll('.dm-breakthroughs .dm-card').length,
+            latestRows: document.querySelectorAll('.dm-latest .dm-latest-row').length,
+            pubItems: document.querySelectorAll('.dm-publications .dm-pub-item').length,
             popups: document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock').length,
         };
     }""")
-    page.locator('[data-atlas-tab="zoe"]').click()
-    zoe_panel_vis = page.locator('[data-atlas-panel="zoe"]').is_visible()
-    page.locator('[data-atlas-tab="portfolio"]').click()
-    checks["editorial_home_and_zero_popups"] = {
+
+    # Carousel test: click [data-dm-next] and [data-dm-prev]
+    carousel_present = page.locator("[data-dm-carousel]").count() == 1
+    counter_init = page.locator("[data-dm-counter]").inner_text().strip()
+    page.locator("[data-dm-next]").click()
+    counter_after_next = page.locator("[data-dm-counter]").inner_text().strip()
+    slide1_active = page.evaluate("""() => {
+        const s0 = document.querySelector('[data-dm-slide="0"]');
+        const s1 = document.querySelector('[data-dm-slide="1"]');
+        return Boolean(s1 && s1.classList.contains('is-active') && s0 && !s0.classList.contains('is-active'));
+    }""")
+    page.locator("[data-dm-prev]").click()
+    counter_after_prev = page.locator("[data-dm-counter]").inner_text().strip()
+
+    # Segmented pill switcher [data-dm-lab-tabs]
+    lab_tabs_present = page.locator("[data-dm-lab-tabs]").count() == 1
+    page.locator('[data-dm-lab-tab="equations"]').click()
+    eq_tab_active = page.evaluate("""() => {
+        const pEq = document.getElementById('dm-lab-panel-equations');
+        const pPap = document.getElementById('dm-lab-panel-papers');
+        return Boolean(pEq && pEq.classList.contains('is-active') && pPap && !pPap.classList.contains('is-active'));
+    }""")
+    page.locator('[data-dm-lab-tab="papers"]').click()
+
+    # Light/Dark toggle [data-dm-theme-toggle]
+    page.locator("header [data-dm-theme-toggle]").click()
+    dark_toggled = page.evaluate("""() => ({
+        htmlSurface: document.documentElement.getAttribute('data-surface'),
+        mainSurface: document.getElementById('main')?.getAttribute('data-surface'),
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+        pressed: document.querySelector('header [data-dm-theme-toggle]')?.getAttribute('aria-pressed'),
+    })""")
+    page.locator("header [data-dm-theme-toggle]").click()
+    light_restored = page.evaluate("""() => ({
+        htmlSurface: document.documentElement.getAttribute('data-surface'),
+        mainSurface: document.getElementById('main')?.getAttribute('data-surface'),
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+        pressed: document.querySelector('header [data-dm-theme-toggle]')?.getAttribute('aria-pressed'),
+    })""")
+
+    checks["deepmind_home_carousel_tabs_and_theme"] = {
         "passed": (
             home_state["theme"] == "editorial"
+            and home_state["htmlSurface"] == "light"
+            and home_state["mainSurface"] == "light"
             and home_state["bodyBg"] == "rgb(255, 255, 255)"
+            and home_state["headerVisible"]
+            and "Nuclide Research" in home_state["brandText"]
+            and "Nicholas Michael Kloster" not in home_state["h1Text"]
+            and home_state["socialChips"] == 0
+            and home_state["breakthroughCards"] == 3
+            and home_state["latestRows"] >= 4
+            and home_state["pubItems"] >= 4
             and home_state["popups"] == 0
-            and zoe_panel_vis
+            and carousel_present
+            and counter_init == "1 / 4"
+            and counter_after_next == "2 / 4"
+            and slide1_active
+            and counter_after_prev == "1 / 4"
+            and lab_tabs_present
+            and eq_tab_active
+            and dark_toggled["htmlSurface"] == "gemma-dark"
+            and dark_toggled["mainSurface"] == "gemma-dark"
+            and dark_toggled["bodyBg"] == "rgb(13, 14, 18)"
+            and light_restored["htmlSurface"] == "light"
+            and light_restored["mainSurface"] == "light"
+            and light_restored["bodyBg"] == "rgb(255, 255, 255)"
         ),
         "state": home_state,
-        "zoe_panel_vis": zoe_panel_vis,
+        "carousel": [counter_init, counter_after_next, slide1_active, counter_after_prev],
+        "eq_tab_active": eq_tab_active,
+        "dark_toggled": dark_toggled,
+        "light_restored": light_restored,
     }
 
     # 1. /portfolio/: 10-CVE Filter + SafeConvert <1 ms Escape Zeroization + Recruiter Dossier JSON/Text Builder
@@ -217,8 +292,13 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "cat_cross_filter": cat_banner_vis and cat_banner_cleared,
     }
 
-    # 4. /equations/: preset -> tie3 + tau slider -> #eq-vol-out updates + dynamic SVG waterline rendered
+    # 4. /equations/: Gemma obsidian dark surface + preset -> tie3 + tau slider -> #eq-vol-out updates + dynamic SVG waterline rendered
     page.goto(f"{base_url}/equations/", wait_until="networkidle")
+    eq_surface = page.evaluate("""() => ({
+        htmlSurface: document.documentElement.getAttribute('data-surface'),
+        mainSurface: document.getElementById('main')?.getAttribute('data-surface'),
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+    })""")
     lab_volume_exists = page.locator("#lab-volume").count() == 1
     before_vol = page.locator("#eq-vol-out").inner_text().strip()
     page.select_option("#eq-vol-preset", "tie3")
@@ -246,7 +326,10 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     kong_paths = page.locator("#eq-kong-svg path").count()
     checks["equations_volume_lab_and_svg"] = {
         "passed": (
-            lab_volume_exists
+            eq_surface["htmlSurface"] == "gemma-dark"
+            and eq_surface["mainSurface"] == "gemma-dark"
+            and eq_surface["bodyBg"] == "rgb(13, 14, 18)"
+            and lab_volume_exists
             and bool(after_vol)
             and after_vol != before_vol
             and svg_bars >= 4
@@ -257,6 +340,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and kong_after != kong_before
             and kong_paths >= 3
         ),
+        "eq_surface": eq_surface,
         "lab_volume_exists": lab_volume_exists,
         "svg_rects": svg_bars,
         "res_curve_and_dot": [res_curve, res_dot],
@@ -285,11 +369,13 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "first_id_desc": first_id_desc,
     }
 
-    # 6. /ablation/: calm single-format Ablation Updates ledger + non-default [data-cp-tab] + zero floating popups
-    page.goto(f"{base_url}/", wait_until="networkidle")
-    home_bulletin_items = page.locator(".ablation-ticker-item").count()
-    marquee_anim = page.eval_on_selector(".ablation-ticker-track", "el => getComputedStyle(el).animationName")
+    # 6. /ablation/: Gemma obsidian dark surface + calm single-format Ablation Updates ledger + non-default [data-cp-tab] + zero floating popups
     page.goto(f"{base_url}/ablation/", wait_until="networkidle")
+    ablation_surface = page.evaluate("""() => ({
+        htmlSurface: document.documentElement.getAttribute('data-surface'),
+        mainSurface: document.getElementById('main')?.getAttribute('data-surface'),
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+    })""")
     upd_cards = page.locator("#ablation-updates-list .ablation-update-card").count()
     pager_count = page.locator(".ablation-updates-pager").count()
     zero_popups = page.locator("#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner").count() == 0
@@ -311,17 +397,29 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     else:
         cp_ok = False
     checks["ablation_updates_and_tabs"] = {
-        "passed": cp_ok and upd_cards >= 5 and home_bulletin_items == 3 and marquee_anim == "none" and pager_count >= 2 and zero_popups,
+        "passed": (
+            ablation_surface["htmlSurface"] == "gemma-dark"
+            and ablation_surface["mainSurface"] == "gemma-dark"
+            and ablation_surface["bodyBg"] == "rgb(13, 14, 18)"
+            and cp_ok
+            and upd_cards >= 5
+            and pager_count >= 2
+            and zero_popups
+        ),
+        "ablation_surface": ablation_surface,
         "selected_key": target_key,
         "upd_cards": upd_cards,
-        "home_bulletin_items": home_bulletin_items,
-        "marquee_anim": marquee_anim,
         "pager_count": pager_count,
         "zero_popups": zero_popups,
     }
 
-    # 7. /zoe/: click [data-sister-key="sage"] + 0-token router + Lab Redaction
+    # 7. /zoe/: Gemma obsidian dark surface + click [data-sister-key="sage"] + 0-token router + Lab Redaction
     page.goto(f"{base_url}/zoe/", wait_until="networkidle")
+    zoe_surface = page.evaluate("""() => ({
+        htmlSurface: document.documentElement.getAttribute('data-surface'),
+        mainSurface: document.getElementById('main')?.getAttribute('data-surface'),
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+    })""")
     sister_before = page.locator("#sister-detail-panel").inner_text().strip()
     page.locator('[data-sister-key="sage"]').click()
     sister_after = page.locator("#sister-detail-panel").inner_text().strip()
@@ -335,13 +433,20 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     ]
     lab_ok = ("[LAB_TERM_001]" in sanitized_out) and (len(raw_leaked) == 0)
     checks["zoe_sisters_and_lab_redaction"] = {
-        "passed": sister_ok and lab_ok,
+        "passed": (
+            zoe_surface["htmlSurface"] == "gemma-dark"
+            and zoe_surface["mainSurface"] == "gemma-dark"
+            and zoe_surface["bodyBg"] == "rgb(13, 14, 18)"
+            and sister_ok
+            and lab_ok
+        ),
+        "zoe_surface": zoe_surface,
         "sister_ok": sister_ok,
         "lab_ok": lab_ok,
         "raw_leaked": raw_leaked,
     }
 
-    # 8. /certifications/: 126 earned credentials in 4 clean columns (no Date/Hours/Status/In-Progress clutter) + zero PII IDs
+    # 8. /certifications/: 126 earned credentials in 2 clean columns (Certification + full-name Issuing Authority, zero bare acronyms/codes/dates/hours/status) + zero PII IDs
     page.goto(f"{base_url}/certifications/", wait_until="networkidle")
     certs_init = page.locator("#certs-count").inner_text().strip()
     certs_headers = [
@@ -349,12 +454,15 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         for i in range(page.locator("#certs-explorer-app thead th").count())
     ]
     certs_toggle_absent = page.locator("#certs-status-toggle").count() == 0
+    cert_cell_texts = page.evaluate("""() => [...document.querySelectorAll('#certs-tbody td')].map(td => td.innerText.trim())""")
+    cert_acronym_hits = [txt for txt in cert_cell_texts if CERT_BARE_ACRONYM_RE.search(txt)]
+    cert_code_hits = [txt for txt in cert_cell_texts if CERT_COURSE_CODE_RE.search(txt)]
     page.locator("#certs-explorer-app").scroll_into_view_if_needed()
     page.screenshot(path=str(out_dir / "certifications_table_1440x900.png"), full_page=False)
     page.locator('[data-cert-agency="dc3"]').click()
     certs_dc3 = page.locator("#certs-count").inner_text().strip()
     page.locator('[data-cert-agency="all"]').click()
-    page.fill("#certs-search", "CYB203")
+    page.fill("#certs-search", "Water and Wastewater Systems")
     certs_cyb = page.locator("#certs-count").inner_text().strip()
     page.locator("#certs-reset").click()
     certs_reset = page.locator("#certs-count").inner_text().strip()
@@ -363,8 +471,11 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     dc3_track_cards = page.locator("#certs-dc3-domains .atlas-card").count()
     checks["certifications_ledger_and_privacy"] = {
         "passed": (
-            certs_headers == ["Code", "Credential / Course", "Issuing Authority", "Domain"]
+            certs_headers == ["Certification", "Issuing Authority"]
             and certs_toggle_absent
+            and len(cert_cell_texts) == 252
+            and len(cert_acronym_hits) == 0
+            and len(cert_code_hits) == 0
             and "126 of 126" in certs_init
             and "62 of 126" in certs_dc3
             and "1 of 126" in certs_cyb
@@ -373,6 +484,9 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and len(certs_pii_leaks) == 0
         ),
         "headers": certs_headers,
+        "cell_count": len(cert_cell_texts),
+        "acronym_hits": cert_acronym_hits[:5],
+        "code_hits": cert_code_hits[:5],
         "init": certs_init,
         "dc3": certs_dc3,
         "cyb203": certs_cyb,
@@ -381,6 +495,34 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     }
 
     return checks
+
+
+def launch_chromium(p):
+    try:
+        return p.chromium.launch(headless=True)
+    except Exception:
+        candidates = [
+            "/snap/bin/brave",
+            "/usr/bin/brave-browser",
+            shutil.which("brave-browser"),
+            shutil.which("brave"),
+            shutil.which("google-chrome"),
+            shutil.which("google-chrome-stable"),
+            shutil.which("chromium"),
+        ]
+        seen = set()
+        last_exc = None
+        for cand in candidates:
+            if not cand or cand in seen or not Path(cand).exists():
+                continue
+            seen.add(cand)
+            try:
+                return p.chromium.launch(headless=True, executable_path=cand)
+            except Exception as exc:
+                last_exc = exc
+        if last_exc is not None:
+            raise last_exc
+        raise
 
 
 def main() -> int:
@@ -405,18 +547,7 @@ def main() -> int:
 
     try:
         with sync_playwright() as p:
-            chrome_bin = (
-                shutil.which("google-chrome")
-                or shutil.which("google-chrome-stable")
-                or shutil.which("chromium")
-                or shutil.which("brave-browser")
-                or shutil.which("brave")
-                or ("/snap/bin/brave" if Path("/snap/bin/brave").is_file() else None)
-            )
-            launch_kwargs = {"headless": True}
-            if chrome_bin:
-                launch_kwargs["executable_path"] = chrome_bin
-            browser = p.chromium.launch(**launch_kwargs)
+            browser = launch_chromium(p)
 
             for vp_name, vw, vh in VIEWPORTS:
                 ctx = browser.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=1)
@@ -473,6 +604,8 @@ def main() -> int:
 
                         return {
                             theme: document.documentElement.getAttribute('data-theme'),
+                            htmlSurface: document.documentElement.getAttribute('data-surface'),
+                            mainSurface: mainEl ? mainEl.getAttribute('data-surface') : null,
                             bodyBg: bodyStyle.backgroundColor,
                             buildAttr: mainEl ? mainEl.getAttribute('data-nuclide-build') : null,
                             overflowX,
@@ -489,16 +622,20 @@ def main() -> int:
                     shot_path = out_dir / f"{slug}_{vp_name}_{vw}x{vh}.png"
                     page.screenshot(path=str(shot_path), full_page=False)
 
+                    expected_surface = "gemma-dark" if slug in DARK_SURFACES else "light"
+                    expected_bg = "rgb(13, 14, 18)" if slug in DARK_SURFACES else "rgb(255, 255, 255)"
                     checks = {
-                        "editorial_paper_theme": (
+                        "deepmind_surface_theme": (
                             metrics["theme"] == "editorial"
-                            and metrics["bodyBg"] == "rgb(255, 255, 255)"
+                            and metrics["htmlSurface"] == expected_surface
+                            and metrics["mainSurface"] == expected_surface
+                            and metrics["bodyBg"] == expected_bg
                         ),
                         "v52_build": metrics["buildAttr"] == "v52-editorial",
                         "zero_popups_and_retro_chrome": metrics["unwantedChrome"] == 0,
                         "no_overflow_x": not metrics["overflowX"],
                         "no_nested_scroll": metrics["nestedScrollables"] == 0,
-                        "exact_9_nav": metrics["navLinks"] == EXPECTED_NAV,
+                        "exact_8_nav": metrics["navLinks"] == EXPECTED_NAV,
                         "no_target_top": metrics["targetTopLinks"] == 0,
                         "clean_text": not (metrics["hasEmDash"] or metrics["hasNuClide"]),
                         "zero_broken_images": metrics["brokenImages"] == 0,

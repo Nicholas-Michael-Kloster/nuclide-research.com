@@ -70,1861 +70,1189 @@
     }
   ],
   "decorations": [
-    "Army Commendation Medal (ARCOM) with Combat 'C' Device",
-    "Second Army Commendation Medal (ARCOM)",
-    "Army Achievement Medal (AAM)",
+    "Army Commendation Medal with Combat 'C' Device",
+    "Second Army Commendation Medal",
+    "Army Achievement Medal",
     "Second Army Good Conduct Medal",
     "Afghanistan Campaign Medal with Campaign Star",
-    "NATO Medal (Resolute Support / Afghanistan)"
+    "North Atlantic Treaty Organization Medal (Resolute Support / Afghanistan)"
   ],
   "records": [
     {
       "agency": "dod-industry",
-      "agencyLabel": "U.S. Army CECOM / USCYBERCOM",
-      "code": "N10-007",
-      "title": "CompTIA Network+ (DA Form 87 Certificate of Training, Augusta, GA)",
+      "agencyLabel": "United States Army Communications-Electronics Command and United States Cyber Command",
+      "title": "CompTIA Network+",
       "domain": "Networking & Cyber Operations",
-      "date": "2023-03-10",
-      "hoursCeu": "80 Hours",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "dod-industry",
       "agencyLabel": "Industrial Cybersecurity",
-      "code": "CSSMP",
       "title": "Control Systems Security Master Professional",
       "domain": "ICS / OT Security",
-      "date": "Active",
-      "hoursCeu": "Verified Credential",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "dod-industry",
-      "agencyLabel": "DCSA / CDSE",
-      "code": "IS011.16",
-      "title": "Industrial Security Basics (Defense Counterintelligence and Security Agency)",
+      "agencyLabel": "Defense Counterintelligence and Security Agency, Center for Development of Security Excellence",
+      "title": "Industrial Security Basics",
       "domain": "Federal Industrial Security",
-      "date": "2024-01-29",
-      "hoursCeu": "Verified Certificate",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "dod-industry",
-      "agencyLabel": "EC-Council CodeRed",
-      "code": "EHE",
-      "title": "Ethical Hacking Essentials (EHE)",
+      "agencyLabel": "International Council of E-Commerce Consultants",
+      "title": "Ethical Hacking Essentials",
       "domain": "Offensive & Defensive Security",
-      "date": "2024-12",
-      "hoursCeu": "Verified Credential",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "dod-industry",
-      "agencyLabel": "Defense Acquisition University (DAU)",
-      "code": "CENG 003",
-      "title": "AI Foundations for the DoD",
+      "agencyLabel": "Defense Acquisition University",
+      "title": "Artificial Intelligence Foundations for the Department of Defense",
       "domain": "DoD AI Engineering",
-      "date": "2024-09",
-      "hoursCeu": "Self-Paced",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dod-industry",
-      "agencyLabel": "Defense Acquisition University (DAU)",
-      "code": "CCYB 002A",
-      "title": "DoD Cybersecurity Workforce Overview",
+      "agencyLabel": "Defense Acquisition University",
+      "title": "Department of Defense Cybersecurity Workforce Overview",
       "domain": "DoD Cyber Workforce",
-      "date": "2024-09",
-      "hoursCeu": "Self-Paced",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dod-industry",
-      "agencyLabel": "Defense Acquisition University (DAU)",
-      "code": "DAU-SCE",
+      "agencyLabel": "Defense Acquisition University",
       "title": "Software Cost Estimation",
       "domain": "DoD Systems Engineering",
-      "date": "2024",
-      "hoursCeu": "Self-Paced",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "CPG",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
       "title": "Cross-Sector Cybersecurity Performance Goals",
       "domain": "Critical Infrastructure",
-      "date": "2024-05",
-      "hoursCeu": "3 hrs / 0.3 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-07",
-      "title": "ICS Cybersecurity Vulnerabilities",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Industrial Control Systems Cybersecurity Vulnerabilities",
       "domain": "ICS Risk",
-      "date": "2023-02",
-      "hoursCeu": "2 hrs / 0.2 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "ICSJWG-S2",
-      "title": "ICSJWG Session 2: ICS Communication Basics",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Industrial Control Systems Communication Basics",
       "domain": "ICS Communications",
-      "date": "2023-02",
-      "hoursCeu": "1 hr / 0.1 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "CIP-2H",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
       "title": "Critical Infrastructure Protection",
       "domain": "Critical Infrastructure",
-      "date": "2022-02-03",
-      "hoursCeu": "2 Hours",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "100W",
-      "title": "ICS Cybersecurity Practices",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Industrial Control Systems Cybersecurity Practices",
       "domain": "ICS General",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "FRE2115",
-      "title": "ICS Cybersecurity Landscape for Managers",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Industrial Control Systems Cybersecurity Landscape for Managers",
       "domain": "ICS General",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-01",
-      "title": "Differences in Deployments of ICS",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Differences in Deployments of Industrial Control Systems",
       "domain": "OT / ICS Fundamentals",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-02",
-      "title": "Influence of IT Components on ICS",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Influence of Information Technology Components on Industrial Control Systems",
       "domain": "OT / ICS Fundamentals",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-03",
-      "title": "Common ICS Components",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Common Industrial Control Systems Components",
       "domain": "OT / ICS Fundamentals",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-04",
-      "title": "Cybersecurity Within IT and ICS Domains",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Cybersecurity Within Information Technology and Industrial Control Systems Domains",
       "domain": "OT / ICS Fundamentals",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-05",
-      "title": "ICS Cybersecurity Risk",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Industrial Control Systems Cybersecurity Risk",
       "domain": "ICS Risk",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-06",
-      "title": "ICS Cybersecurity Threats",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Industrial Control Systems Cybersecurity Threats",
       "domain": "Attacker Perspective",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-08",
-      "title": "ICS Cybersecurity Consequences",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Industrial Control Systems Cybersecurity Consequences",
       "domain": "ICS Risk",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-09",
-      "title": "Attack Methodologies in IT & ICS",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Attack Methodologies in Information Technology and Industrial Control Systems",
       "domain": "Attacker Perspective",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-10",
-      "title": "Mapping IT Defense-In-Depth Security Solutions to ICS - Part I",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Mapping Information Technology Defense-In-Depth Security Solutions to Industrial Control Systems - Part I",
       "domain": "ICS Defense",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "210W-11",
-      "title": "Mapping IT Defense-In-Depth Security Solutions to ICS - Part II",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Mapping Information Technology Defense-In-Depth Security Solutions to Industrial Control Systems - Part II",
       "domain": "ICS Defense",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "cisa",
-      "agencyLabel": "DHS / CISA / INL",
-      "code": "401",
-      "title": "ICS Cybersecurity Evaluation (Virtual Evaluation)",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and Idaho National Laboratory",
+      "title": "Industrial Control Systems Cybersecurity Evaluation (Virtual Evaluation)",
       "domain": "ICS Risk & Evaluation",
-      "date": "2022-2024",
-      "hoursCeu": "DHS / CISA / INL",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00245.b",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Introduction to the Federal Priorities and Allocations System",
       "domain": "Emergency Management & ICS",
-      "date": "2024-10-04",
-      "hoursCeu": "0.10 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00018.24",
-      "title": "FEMA EEO Employee Course 2024",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Equal Employment Opportunity Employee Course",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-15",
-      "hoursCeu": "0.10 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00021.24",
-      "title": "Civil Rights and FEMA Disaster Assistance 2024",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Civil Rights and Disaster Assistance",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-15",
-      "hoursCeu": "0.10 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00037.24",
-      "title": "Managerial Safety and Health 2024",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Managerial Safety and Health",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-15",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00075",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Military Resources in Emergency Management",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-15",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00240.c",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Leadership and Influence",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-15",
-      "hoursCeu": "0.30 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00029.a",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Public Information Officer Awareness",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-14",
-      "hoursCeu": "0.70 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00241.c",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Decision Making and Problem Solving",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-14",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00036.a",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Preparedness for Child Care Providers",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-13",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00005.a",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "An Introduction to Hazardous Materials",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-06",
-      "hoursCeu": "1.00 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00242.c",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Effective Communication",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-06",
-      "hoursCeu": "0.80 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00315.a",
-      "title": "CERT and the Incident Command System (ICS)",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Community Emergency Response Team and Incident Command System",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-06",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00144.a",
-      "title": "TERT Basic Course",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Telecommunicator Emergency Response Taskforce Basic Course",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-04",
-      "hoursCeu": "0.30 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00042.a",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Social Media in Emergency Management",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-02",
-      "hoursCeu": "0.30 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00235.c",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Emergency Planning",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-02",
-      "hoursCeu": "0.50 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00238",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Critical Concepts of Supply Chain Flow and Resilience",
       "domain": "Emergency Management & ICS",
-      "date": "2024-02-02",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00230.c",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Fundamentals of Emergency Management",
       "domain": "Emergency Management & ICS",
-      "date": "2024-01-30",
-      "hoursCeu": "0.60 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00247.b",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Integrated Public Alert and Warning System for Alert Originators",
       "domain": "Emergency Management & ICS",
-      "date": "2024-01-30",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00251.a",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
       "title": "Integrated Public Alert and Warning System for Administrators",
       "domain": "Emergency Management & ICS",
-      "date": "2024-01-30",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00103",
-      "title": "Geospatial Information Systems Specialist (GISS)",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Geospatial Information Systems Specialist",
       "domain": "Emergency Management & ICS",
-      "date": "2024-01-28",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00100.c",
-      "title": "Introduction to Incident Command System, ICS-100",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Introduction to Incident Command System",
       "domain": "Emergency Management & ICS",
-      "date": "2023-02-14",
-      "hoursCeu": "0.20 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "fema",
-      "agencyLabel": "FEMA EMI",
-      "code": "IS-00200.c",
-      "title": "Basic Incident Command System for Initial Response, ICS-200",
+      "agencyLabel": "Federal Emergency Management Agency, Emergency Management Institute",
+      "title": "Basic Incident Command System for Initial Response",
       "domain": "Emergency Management & ICS",
-      "date": "2023-02-14",
-      "hoursCeu": "0.40 CEU",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EU AWR419",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Disaster Awareness for Water and Wastewater Utilities, an Introduction",
       "domain": "Water / Wastewater OT",
-      "date": "2026-03-03",
-      "hoursCeu": "2 hrs / 0.2 IACET CEU",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX Business & Cyber Solutions",
-      "code": "EC CYB203",
+      "agencyLabel": "Texas A&M Engineering Extension Service, Business and Cyber Solutions",
       "title": "Introduction to Cybersecurity for Water and Wastewater Systems",
       "domain": "Water / Wastewater OT",
-      "date": "2026-02-28",
-      "hoursCeu": "4 Hours",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "teex",
-      "agencyLabel": "NCPC / Norwich Univ. / TEEX / FEMA",
-      "code": "EC AWR398",
+      "agencyLabel": "National Cybersecurity Preparedness Consortium, Norwich University, Texas A&M Engineering Extension Service, and Federal Emergency Management Agency",
       "title": "Introduction to Information Sharing and Analysis Organizations",
       "domain": "Threat Intel & ISAO",
-      "date": "2022-02-06",
-      "hoursCeu": "2 hrs / 0.2 CEU",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR396",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Network Security for Homes and Small Businesses",
       "domain": "Network Security",
-      "date": "2022-02-06",
-      "hoursCeu": "2 hrs / 0.2 CEU",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR399",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Detecting and Responding to a Cyber Attack",
       "domain": "Incident Response",
-      "date": "2022-02-05",
-      "hoursCeu": "4 hrs / 0.4 CEU",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR178",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Secure Software",
       "domain": "Application Security",
-      "date": "2022-02-04",
-      "hoursCeu": "9 hrs / 0.9 CEU",
-      "status": "completed",
-      "statusLabel": "Certified"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Analyzing Commercial Spyware on Android Devices",
       "domain": "Mobile & Zero-Day",
-      "date": "2024-09-25",
-      "hoursCeu": "Completed (Ungraded/Pass)",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-TE-18b",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Network Defense With Honeypots",
       "domain": "Network Security & IDS",
-      "date": "2024-09-22",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-LX-TE-15",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Anatomy of a Buffer Overflow",
       "domain": "Exploit Dev & Malware",
-      "date": "2024-09-21",
-      "hoursCeu": "Completed (Ungraded/Pass)",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-W-MD-13",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Anatomy and Static Analysis of a Windows Portable Executable",
       "domain": "Exploit Dev & Malware",
-      "date": "2024-09-21",
-      "hoursCeu": "Completed (Ungraded/Pass)",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Analyzing Binary Logs",
       "domain": "Linux & Log Forensics",
-      "date": "2024-08-15",
-      "hoursCeu": "Completed (Ungraded/Pass)",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "A-SC-PA-14",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Advanced Regular Expressions",
       "domain": "Systems & Automation",
-      "date": "2024-08-15",
-      "hoursCeu": "Completed (Ungraded/Pass)",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
-      "title": "Detecting Anti- Forensic Techniques",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+      "title": "Detecting Anti-Forensic Techniques",
       "domain": "DFIR & Disk Forensics",
-      "date": "2023-05-10",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-CI-16",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Introduction to ArcSight ESM",
       "domain": "SIEM & Packet Analysis",
-      "date": "2023-05-04",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
-      "title": "IT Disaster Recovery Planning",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+      "title": "Information Technology Disaster Recovery Planning",
       "domain": "DFIR & Disk Forensics",
-      "date": "2023-05-04",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-PA-16a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Introduction to Arduino",
       "domain": "Systems & Automation",
-      "date": "2023-04-28",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Using FTK Imager",
       "domain": "DFIR & Disk Forensics",
-      "date": "2023-04-25",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Using EnCase Forensic Imager",
       "domain": "DFIR & Disk Forensics",
-      "date": "2023-04-25",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-MD-14a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Detecting Zero-day Attacks with Sysinternals",
       "domain": "Mobile & Zero-Day",
-      "date": "2023-04-24",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-MD-20",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Basic YARA",
       "domain": "Exploit Dev & Malware",
-      "date": "2023-04-22",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-LX-MD-20",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Analyzing Malware With Cuckoo",
       "domain": "Exploit Dev & Malware",
-      "date": "2023-04-22",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Scanning With Zenmap",
       "domain": "Red Teaming & Recon",
-      "date": "2023-04-13",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-NP-21",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Netcat & Tcpdump",
       "domain": "SIEM & Packet Analysis",
-      "date": "2023-04-13",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-NP-14",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Introduction to NetWitness Investigator",
       "domain": "SIEM & Packet Analysis",
-      "date": "2023-04-13",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-TE-17",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "HTTP in Burp Suite",
       "domain": "Red Teaming & Recon",
-      "date": "2023-04-13",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Windows Management Instrumentation Command-line",
       "domain": "Systems & Automation",
-      "date": "2023-03-10",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Vulnerability Management",
       "domain": "ICS/SCADA & Vuln Mgmt",
-      "date": "2023-03-10",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-SC-PA-13",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Collecting System Information and Searching Data with PowerShell",
       "domain": "Systems & Automation",
-      "date": "2023-02-15",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Security Content Automation Protocol",
       "domain": "ICS/SCADA & Vuln Mgmt",
-      "date": "2023-01-08",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
-      "title": "ICS/SCADA Basics",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+      "title": "Industrial Control Systems and Supervisory Control and Data Acquisition Basics",
       "domain": "ICS/SCADA & Vuln Mgmt",
-      "date": "2023-01-07",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-RC-20a",
-      "title": "DISA STIG Overview",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+      "title": "Defense Information Systems Agency Security Technical Implementation Guide Overview",
       "domain": "ICS/SCADA & Vuln Mgmt",
-      "date": "2023-01-05",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-LX-MD-15",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Cerberus Analysis in FTK",
       "domain": "DFIR & Disk Forensics",
-      "date": "2023-01-05",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-HW-CI-15",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Computer Anatomy 101 - Hardware Nuts and Bolts",
       "domain": "Systems & Automation",
-      "date": "2022-11-21",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Introduction to Windows 11",
       "domain": "Systems & Automation",
-      "date": "2022-10-28",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "iOS Security",
       "domain": "Mobile & Zero-Day",
-      "date": "2022-09-02",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Cellular Technology: GSM",
       "domain": "Mobile & Zero-Day",
-      "date": "2022-09-01",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Advanced Persistent Threats",
       "domain": "Red Teaming & Recon",
-      "date": "2022-09-01",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "StormSystem 101",
       "domain": "Exploit Dev & Malware",
-      "date": "2022-08-26",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Managing Digital Footprints",
       "domain": "Threat Intel & Risk",
-      "date": "2022-08-26",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Real-time Large Data Acquisitions in Linux",
       "domain": "Linux & Log Forensics",
-      "date": "2022-07-15",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-NP-15c",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Network Security Monitoring Using Security Onion",
       "domain": "Network Security & IDS",
-      "date": "2022-07-15",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-NP-16a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "NetFlow Overview",
       "domain": "Network Security & IDS",
-      "date": "2022-07-12",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-FT-18",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Sysinternals Tools",
       "domain": "Mobile & Zero-Day",
-      "date": "2022-07-11",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Introduction to Socat",
       "domain": "SIEM & Packet Analysis",
-      "date": "2022-07-11",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-CI-14",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Basic Configuration of Cisco Routers and Switches",
       "domain": "Systems & Automation",
-      "date": "2022-07-11",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Advanced NTFS Analysis",
       "domain": "DFIR & Disk Forensics",
-      "date": "2022-07-11",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-AZ-CI-20",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "AWS Infrastructure",
       "domain": "Systems & Automation",
-      "date": "2022-07-11",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-MD-14c",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Managing Network Traffic Using Snort",
       "domain": "Network Security & IDS",
-      "date": "2022-07-04",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-G-TE-15",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "GUI Tools for Linux Computer Incident Response",
       "domain": "Linux & Log Forensics",
-      "date": "2022-07-04",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-SC-WR-14",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Aircrack Suite",
       "domain": "Red Teaming & Recon",
-      "date": "2022-05-31",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-LX-MD-20a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Analyzing Memory With Volatility",
       "domain": "Exploit Dev & Malware",
-      "date": "2022-05-28",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Nmap Tool Suite",
       "domain": "Red Teaming & Recon",
-      "date": "2022-05-27",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Network Enumeration - Attacker Tactics",
       "domain": "Red Teaming & Recon",
-      "date": "2022-05-27",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "A-LX-PA-16",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Advanced BASH Scripting Techniques",
       "domain": "Linux & Log Forensics",
-      "date": "2022-05-27",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-FT-16",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Autopsy Basics",
       "domain": "DFIR & Disk Forensics",
-      "date": "2022-05-23",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "NIB - OD",
-      "title": "Network Intrusions Basics - On-Demand",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+      "title": "Network Intrusions Basics",
       "domain": "Network Security & IDS",
-      "date": "2022-05-20",
-      "hoursCeu": "Completed (Ungraded/Pass)",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-NP-21a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Zeek Integration into ELK",
       "domain": "SIEM & Packet Analysis",
-      "date": "2022-04-22",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Windows Log Analysis with Splunk",
       "domain": "SIEM & Packet Analysis",
-      "date": "2022-04-22",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Windows Forensic Artifacts: Evidence of Program Execution",
       "domain": "DFIR & Disk Forensics",
-      "date": "2022-04-21",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-RC-21a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Vulnerability Scanning with Tenable Nessus",
       "domain": "ICS/SCADA & Vuln Mgmt",
-      "date": "2022-04-21",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-CI-21",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "System Administration With Ansible",
       "domain": "Systems & Automation",
-      "date": "2022-04-21",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Intro to i2 Analyst's Notebook",
       "domain": "Threat Intel & Risk",
-      "date": "2022-04-21",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Internet of Things in Forensics",
       "domain": "DFIR & Disk Forensics",
-      "date": "2022-04-21",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "File Transfer for Threat Emulators",
       "domain": "Red Teaming & Recon",
-      "date": "2022-04-21",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-TE-21a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Exploiting Stack Buffer Overflow",
       "domain": "Exploit Dev & Malware",
-      "date": "2022-04-21",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Domain Fronting",
       "domain": "Red Teaming & Recon",
-      "date": "2022-04-21",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-W-PA-21",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Windows PowerShell Essentials",
       "domain": "Systems & Automation",
-      "date": "2022-04-20",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-CE-14",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "A Brief History of Cryptography",
       "domain": "Cryptography",
-      "date": "2022-04-20",
-      "hoursCeu": "Score 100/100",
-      "status": "completed",
-      "statusLabel": "Completed"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "U.S. Army",
-      "code": "11B3O",
-      "title": "Active Duty Light Infantry Staff Sergeant (E-6, Afghanistan combat veteran)",
+      "agencyLabel": "United States Army",
+      "title": "Active Duty Light Infantry Staff Sergeant",
       "domain": "Military Leadership",
-      "date": "2015-2023",
-      "hoursCeu": "Honorable Discharge",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "U.S. Army",
-      "code": "ALC",
-      "title": "Advanced Leader Course (Tactical Leadership, Operations Orders & Training Management)",
+      "agencyLabel": "United States Army",
+      "title": "Advanced Leader Course",
       "domain": "Military Education",
-      "date": "2021",
-      "hoursCeu": "5 Weeks",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "U.S. Army NWTC",
-      "code": "SQI E",
-      "title": "Basic Military Mountaineer Course (Northern Warfare Training Center, Black Rapids, AK - Top Graduate)",
+      "agencyLabel": "United States Army Northern Warfare Training Center",
+      "title": "Basic Military Mountaineer Course (Top Graduate)",
       "domain": "Military Education",
-      "date": "2020",
-      "hoursCeu": "2 Weeks / CO Coin",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "U.S. Army",
-      "code": "BLC",
-      "title": "Basic Leader Course (Foundation NCO Leadership)",
+      "agencyLabel": "United States Army",
+      "title": "Basic Leader Course",
       "domain": "Military Education",
-      "date": "2018",
-      "hoursCeu": "4 Weeks",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "U.S. Army",
-      "code": "ASI 8R",
-      "title": "Master Resilience Trainer (Squad & Platoon Resilience Instruction)",
+      "agencyLabel": "United States Army",
+      "title": "Master Resilience Trainer",
       "domain": "Military Qualification",
-      "date": "2015-2023",
-      "hoursCeu": "Certified Instructor",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "U.S. Army",
-      "code": "11B10",
-      "title": "Infantry One Station Unit Training (OSUT), Fort Benning, GA",
+      "agencyLabel": "United States Army",
+      "title": "Infantry One Station Unit Training",
       "domain": "Military Education",
-      "date": "2015",
-      "hoursCeu": "8 ACE Semester Hrs",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "U.S. Army",
-      "code": "CLS",
-      "title": "Combat Lifesavers Course (Tactical Trauma Stabilization)",
+      "agencyLabel": "United States Army",
+      "title": "Combat Lifesavers Course",
       "domain": "Military Medical",
-      "date": "2015-2023",
-      "hoursCeu": "1 Week",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "DHS / CISA / LA",
-      "code": "GETS / WPS",
-      "title": "Louisiana Program Administrator - Government Emergency Telecommunications & Wireless Priority Service",
+      "agencyLabel": "Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and State of Louisiana",
+      "title": "Louisiana Program Administrator, Government Emergency Telecommunications Service and Wireless Priority Service",
       "domain": "Emergency Telecom",
-      "date": "2021-2023",
-      "hoursCeu": "Statewide Military Admin",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "ITDRC",
-      "code": "ITDRC-DR",
-      "title": "Information Technology Disaster Resource Center Volunteer",
+      "agencyLabel": "Information Technology Disaster Resource Center",
+      "title": "Disaster Recovery Volunteer",
       "domain": "Disaster Response",
-      "date": "2020-2024",
-      "hoursCeu": "4 Years Volunteer",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "NFPA",
-      "code": "NFPA",
-      "title": "National Fire Protection Association - Recognized Member in Good Standing",
+      "agencyLabel": "National Fire Protection Association",
+      "title": "Recognized Member in Good Standing",
       "domain": "Professional Membership",
-      "date": "2024-11-30",
-      "hoursCeu": "Member",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "FBI InfraGard",
-      "code": "InfraGard-KC",
-      "title": "Former Member, Missouri - Kansas City Chapter (Public-Private Critical Infrastructure Partnership)",
+      "agencyLabel": "Federal Bureau of Investigation InfraGard",
+      "title": "Former Member, Missouri - Kansas City Chapter",
       "domain": "Professional Membership",
-      "date": "2024",
-      "hoursCeu": "Former Member",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "military",
-      "agencyLabel": "FEMA",
-      "code": "FEMA-SID",
-      "title": "Registered FEMA Student Identification Holder (EMI & Center for Domestic Preparedness)",
+      "agencyLabel": "Federal Emergency Management Agency",
+      "title": "Registered Student Identification Holder (Emergency Management Institute and Center for Domestic Preparedness)",
       "domain": "Emergency Management",
-      "date": "Active",
-      "hoursCeu": "Registered",
-      "status": "completed",
-      "statusLabel": "Verified"
+      "status": "completed"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-W-CI-22",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Microsoft Windows Computer Management",
       "domain": "Systems & Automation",
-      "date": "2024-03-17",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-RC-23",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Ransomware Lifecycles, Mitigations, and Future",
       "domain": "Threat Intel & Risk",
-      "date": "2024-01-23",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-TE-16",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Malicious Botnets",
       "domain": "Exploit Dev & Malware",
-      "date": "2024-01-23",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-CE-14a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Introduction to Digital Cryptography",
       "domain": "Cryptography",
-      "date": "2024-01-23",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Cyber Risk Management",
       "domain": "Threat Intel & Risk",
-      "date": "2024-01-23",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Command-line SSL Tricks",
       "domain": "Systems & Automation",
-      "date": "2024-01-23",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Collecting BitLocker-encrypted Data",
       "domain": "DFIR & Disk Forensics",
-      "date": "2024-01-23",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-G-TE-15",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Google for Investigators",
       "domain": "Red Teaming & Recon",
-      "date": "2023-10-10",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "File Sharing With FreeNAS",
       "domain": "Systems & Automation",
-      "date": "2023-10-10",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-W-CI-21",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Windows Log Analysis with Splunk Part 1",
       "domain": "SIEM & Packet Analysis",
-      "date": "2023-09-22",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-NP-17",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Application Layer Protocol Analysis",
       "domain": "Network Security & IDS",
-      "date": "2023-09-22",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-LX-MF-12",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Android Acquisition",
       "domain": "Mobile & Zero-Day",
-      "date": "2023-09-22",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-NP-17d",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Traffic Collection Basics",
       "domain": "Network Security & IDS",
-      "date": "2023-09-12",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-NP-17a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Protocol Analysis Basics",
       "domain": "Network Security & IDS",
-      "date": "2023-09-12",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-NP-16a",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Packet Analysis With Wireshark",
       "domain": "Network Security & IDS",
-      "date": "2023-09-12",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-FT-20",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Open Source Tools for Incident Response",
       "domain": "SIEM & Packet Analysis",
-      "date": "2023-09-12",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Network Monitoring - Traffic Analysis",
       "domain": "Network Security & IDS",
-      "date": "2023-09-12",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-FT-15",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Introduction to EnCase Case Analyzer",
       "domain": "DFIR & Disk Forensics",
-      "date": "2023-09-12",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-TE-24",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Indicators of Compromise",
       "domain": "Threat Intel & Risk",
-      "date": "2023-09-12",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-LX-FD-17",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "File Carving in EnCase",
       "domain": "DFIR & Disk Forensics",
-      "date": "2023-09-12",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Data Carving in Wireshark",
       "domain": "DFIR & Disk Forensics",
-      "date": "2023-09-12",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "B-CR-FT-23",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Introduction to Axiom",
       "domain": "DFIR & Disk Forensics",
-      "date": "2023-08-16",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "I-CR-MD-14",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
       "title": "Behavior Analysis of Malicious Portable Executables",
       "domain": "Exploit Dev & Malware",
-      "date": "2023-08-16",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "AO - OD",
-      "title": "Authorizing Official - On-Demand",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+      "title": "Authorizing Official",
       "domain": "Threat Intel & Risk",
-      "date": "2023-04-28",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "CF100 - OD",
-      "title": "Cyber Fundamentals 100 Course and session information Start date Attendance Status Score",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+      "title": "Cyber Fundamentals 100",
       "domain": "Threat Intel & Risk",
-      "date": "2022-11-13",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "LXE - OD",
-      "title": "Linux Essentials - On-Demand",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+      "title": "Linux Essentials",
       "domain": "Linux & Log Forensics",
-      "date": "2022-07-10",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "dc3",
-      "agencyLabel": "DoD DC3 CTA",
-      "code": "DC3-CTA",
-      "title": "Linux Essentials (LXE)",
+      "agencyLabel": "Department of Defense Cyber Crime Center, Cyber Training Academy",
+      "title": "Linux Essentials",
       "domain": "Linux & Log Forensics",
-      "date": "2022-07-10",
-      "hoursCeu": "Enrolled (In Progress)",
-      "status": "in-progress",
-      "statusLabel": "In Progress"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR176",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Disaster Recovery for Information Systems",
       "domain": "Disaster Recovery",
-      "date": "2024-01-29",
-      "hoursCeu": "7.75 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR139",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Digital Forensics Basics",
       "domain": "Digital Forensics",
-      "date": "2023-10-05",
-      "hoursCeu": "0.75 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR173",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Information Security Basics",
       "domain": "InfoSec Foundations",
-      "date": "2023-10-04",
-      "hoursCeu": "11.25 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR169",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Cyber Incident Analysis and Response",
       "domain": "Incident Response",
-      "date": "2022-11-23",
-      "hoursCeu": "1.75 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR368",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Introduction to Basic Vulnerability Assessment Skills",
       "domain": "Vulnerability Assessment",
-      "date": "2022-10-27",
-      "hoursCeu": "1.25 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR403",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Examining Advanced Persistent Threats",
       "domain": "Threat Analysis",
-      "date": "2022-10-25",
-      "hoursCeu": "1.00 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EU AWR408",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Disaster Recovery Awareness",
       "domain": "Disaster Recovery",
-      "date": "2022-07-22",
-      "hoursCeu": "0.25 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR384",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Cyber Identity and Authentication",
       "domain": "Identity & Auth",
-      "date": "2022-03-05",
-      "hoursCeu": "4.50 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR395",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Cybersecurity in the Workplace",
       "domain": "Cyber Awareness",
-      "date": "2022-02-06",
-      "hoursCeu": "0.25 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR138",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Network Assurance",
       "domain": "Network Assurance",
-      "date": "2022-02-06",
-      "hoursCeu": "0.50 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR381",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Establishing an Information Sharing and Analysis Organization",
       "domain": "Threat Intel & ISAO",
-      "date": "2022-01-30",
-      "hoursCeu": "0.75 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR385",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Mobile Device Security and Privacy",
       "domain": "Mobile Security",
-      "date": "2022-01-30",
-      "hoursCeu": "0.75 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR353",
-      "title": "Using the Community Cyber Security Maturity Model to Develop a CS Program",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
+      "title": "Using the Community Cyber Security Maturity Model to Develop a Cybersecurity Program",
       "domain": "Cyber Maturity",
-      "date": "2022-01-30",
-      "hoursCeu": "0.25 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR366",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Developing a Cyber Security Annex for Incident Response",
       "domain": "Incident Response",
-      "date": "2022-01-30",
-      "hoursCeu": "0.50 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     },
     {
       "agency": "teex",
-      "agencyLabel": "TEEX NERRTC / DHS / FEMA",
-      "code": "EC AWR367",
+      "agencyLabel": "Texas A&M Engineering Extension Service, National Emergency Response and Recovery Training Center (Department of Homeland Security and Federal Emergency Management Agency)",
       "title": "Understanding Social Engineering Attacks",
       "domain": "Social Engineering",
-      "date": "2022-01-30",
-      "hoursCeu": "0.75 logged hrs (Enrolled)",
-      "status": "in-progress",
-      "statusLabel": "Enrolled / Partial"
+      "status": "in-progress"
     }
   ]
 };

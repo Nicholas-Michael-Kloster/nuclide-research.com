@@ -64,12 +64,14 @@ export const CANONICAL_HTML_ROUTES = Object.freeze({
 
 export const ROOT_DISCOVERY_MAP = Object.freeze({
   "/llms.txt": {
-    upstream: `${PAPERS_ORIGIN}/llms.txt`,
+    upstream: `${DEFAULT_STATIC_MIRROR}/llms.txt`,
+    fallback: `${PAPERS_ORIGIN}/llms.txt`,
     contentType: "text/plain; charset=utf-8",
     cacheSeconds: 3600
   },
   "/llms-full.txt": {
-    upstream: `${PAPERS_ORIGIN}/llms-full.txt`,
+    upstream: `${DEFAULT_STATIC_MIRROR}/llms-full.txt`,
+    fallback: `${PAPERS_ORIGIN}/llms-full.txt`,
     contentType: "text/plain; charset=utf-8",
     cacheSeconds: 3600
   },
@@ -125,7 +127,7 @@ export function buildRobotsTxt() {
   return lines.join("\n");
 }
 
-export function buildRootSitemapXml(lastmod = "2026-12-21") {
+export function buildRootSitemapXml(lastmod = "2026-12-22") {
   const corePaths = [
     "/",
     "/portfolio",
@@ -212,7 +214,7 @@ export default {
         });
       }
       if (spec.synthetic === "sitemap") {
-        const body = buildRootSitemapXml(env.SITEMAP_LASTMOD || "2026-12-21");
+        const body = buildRootSitemapXml(env.SITEMAP_LASTMOD || "2026-12-22");
         return new Response(request.method === "HEAD" ? null : body, {
           status: 200,
           headers: withSecurityHeaders({ "Content-Type": spec.contentType }, "ai-discovery-sitemap", spec.cacheSeconds)
@@ -226,9 +228,14 @@ export default {
           headers: withSecurityHeaders({ "Content-Type": spec.contentType }, "ai-discovery-indexnow", spec.cacheSeconds)
         });
       }
-      const upstreamResp = await fetch(spec.upstream, {
+      let upstreamResp = await fetch(spec.upstream, {
         headers: { "User-Agent": "Nuclide-AI-Visibility-Edge/1.0" }
       });
+      if (!upstreamResp.ok && spec.fallback) {
+        upstreamResp = await fetch(spec.fallback, {
+          headers: { "User-Agent": "Nuclide-AI-Visibility-Edge/1.0" }
+        });
+      }
       if (upstreamResp.ok) {
         const text = await upstreamResp.text();
         return new Response(request.method === "HEAD" ? null : text, {
