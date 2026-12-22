@@ -584,8 +584,13 @@ def main() -> int:
                         const allVisibleText = document.body.innerText || '';
                         const targetTopLinks = document.querySelectorAll('a[target="_top"]').length;
                         const brokenImages = [...document.querySelectorAll('img')].filter(img => !img.complete || img.naturalWidth === 0).length;
-                        const unwantedChrome = document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock, footer, .site-footer, .legal-note, [jscontroller="j1RDQb"], [jsname="bN97Pc"]').length;
-                        const hasFooterOrBadgeText = /Report abuse|Page details|advisory_only=True|l5_agi_qualified=False/i.test(allVisibleText);
+                        const unwantedChrome = document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock, footer, .site-footer, .legal-note, .dm-provenance-quiet, [jscontroller="j1RDQb"], [jsname="bN97Pc"]').length;
+                        const hasFooterOrBadgeText = /Report abuse|Page details|advisory_only=True|l5_agi_qualified=False|Citations, advisories, and machine index|llms\\.txt \\/ DOIs/i.test(allVisibleText);
+                        const stockCubeImgs = [...document.querySelectorAll('img')].filter(img => /dm-(?:bt|news)-.+\\.webp/i.test(img.getAttribute('src') || '')).length;
+                        const latestMedia = [...document.querySelectorAll('.dm-news-lead-media, .dm-latest-thumb')].map(el => {
+                            const r = el.getBoundingClientRect();
+                            return {w: Math.round(r.width), h: Math.round(r.height), ratio: r.height ? +(r.width / r.height).toFixed(2) : 0};
+                        });
                         const headerEl = document.querySelector('header.site-header');
                         const headerRect = headerEl ? headerEl.getBoundingClientRect() : null;
                         const heroEl = document.querySelector('.dm-hero-fullbleed');
@@ -604,6 +609,8 @@ def main() -> int:
                             hasEmDash: /\\u2014/.test(allVisibleText),
                             hasNuClide: /NuClide/.test(allVisibleText),
                             hasFooterOrBadgeText,
+                            stockCubeImgs,
+                            latestMedia,
                             headerHeight: headerRect ? Math.round(headerRect.height) : 0,
                             headerBg: headerEl ? getComputedStyle(headerEl).backgroundColor : '',
                             heroTop: heroRect ? Math.round(heroRect.top) : null,
@@ -617,6 +624,13 @@ def main() -> int:
 
                     expected_surface = "gemma-dark" if slug in DARK_SURFACES else "light"
                     expected_bg = "rgb(13, 14, 18)" if slug in DARK_SURFACES else "rgb(255, 255, 255)"
+                    latest_cards_ok = True
+                    if slug == "home":
+                        latest_cards_ok = (
+                            len(metrics["latestMedia"]) == 6
+                            and all(1.70 <= m["ratio"] <= 1.86 for m in metrics["latestMedia"])
+                            and (vp_name != "mobile" or all(m["w"] >= 340 for m in metrics["latestMedia"]))
+                        )
                     checks = {
                         "deepmind_surface_theme": (
                             metrics["theme"] == "editorial"
@@ -625,7 +639,8 @@ def main() -> int:
                             and metrics["bodyBg"] == expected_bg
                         ),
                         "v52_build": metrics["buildAttr"] == "v52-editorial",
-                        "zero_popups_footer_and_google_chrome": metrics["unwantedChrome"] == 0 and not metrics["hasFooterOrBadgeText"],
+                        "zero_popups_footer_and_google_chrome": metrics["unwantedChrome"] == 0 and not metrics["hasFooterOrBadgeText"] and metrics["stockCubeImgs"] == 0,
+                        "latest_research_cards_16_9": latest_cards_ok,
                         "edge_to_edge_home_hero": (
                             True if slug != "home" else (
                                 metrics["heroTop"] == 0

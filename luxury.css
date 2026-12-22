@@ -1203,16 +1203,24 @@ main[data-surface="gemma-dark"] .dm-gemma-card {
 }
 
 .dm-gemma-card-photo {
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background: var(--surface);
+  aspect-ratio: 16 / 9;
+  background: #0B0B10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.dm-gemma-card-photo img {
+.dm-gemma-card-photo img,
+.dm-gemma-card-photo svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+.dm-math-art-svg {
+  width: 100%;
+  height: 100%;
   display: block;
 }
 
@@ -1846,6 +1854,8 @@ main[data-surface="gemma-dark"] .dm-proof-kpi {
   justify-content: space-between;
   scroll-snap-align: start;
   isolation: isolate;
+  background-color: #0B0B10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .dm-poster-img {
@@ -1858,7 +1868,26 @@ main[data-surface="gemma-dark"] .dm-proof-kpi {
   transition: transform 420ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.dm-poster-card:hover .dm-poster-img {
+.dm-poster-svg-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 0 64px;
+  z-index: -2;
+  background: radial-gradient(ellipse 84% 76% at 52% 52%, rgba(74, 10, 59, 0.42) 0%, #0B0B10 76%);
+  transition: transform 420ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dm-poster-svg-bg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dm-poster-card:hover .dm-poster-img,
+.dm-poster-card:hover .dm-poster-svg-bg {
   transform: scale(1.03);
 }
 
@@ -1931,7 +1960,8 @@ main[data-surface="gemma-dark"] .dm-proof-kpi {
 }
 
 .dm-poster-dark .dm-poster-btn-glass {
-  background: rgba(18, 19, 23, 0.34);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(12px);
   color: #F8F9FC;
 }
@@ -1996,14 +2026,17 @@ main[data-surface="gemma-dark"] .dm-proof-kpi {
 
 .dm-news-lead-media {
   display: block;
-  border-radius: 22px;
+  width: 100%;
+  border-radius: 16px;
   overflow: hidden;
-  aspect-ratio: 1 / 1.02;
-  margin-top: 10px;
-  background: #060912;
+  aspect-ratio: 16 / 9;
+  margin-top: 8px;
+  background: #0B0B10;
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-.dm-news-lead-media img {
+.dm-news-lead-media img,
+.dm-news-lead-media svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2011,7 +2044,8 @@ main[data-surface="gemma-dark"] .dm-proof-kpi {
   transition: transform 360ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.dm-news-lead-media:hover img {
+.dm-news-lead-media:hover img,
+.dm-news-lead-media:hover svg {
   transform: scale(1.025);
 }
 
@@ -2022,10 +2056,10 @@ main[data-surface="gemma-dark"] .dm-proof-kpi {
 
 .dm-latest-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 156px;
+  grid-template-columns: minmax(0, 1fr) 216px;
   gap: 28px;
   align-items: center;
-  padding: 28px 0;
+  padding: 26px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -2040,7 +2074,7 @@ main[data-surface="gemma-dark"] .dm-proof-kpi {
 }
 
 .dm-latest-title {
-  font-size: 1.38rem;
+  font-size: 1.32rem;
   font-weight: 450;
   line-height: 1.24;
   letter-spacing: -0.018em;
@@ -2056,20 +2090,27 @@ main[data-surface="gemma-dark"] .dm-proof-kpi {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 16px;
+  gap: 4px 10px;
   font-size: 0.875rem;
   color: var(--ink-muted);
 }
 
-.dm-latest-thumb {
-  display: block;
-  border-radius: 16px;
-  overflow: hidden;
-  aspect-ratio: 1 / 1;
-  background: var(--surface-alt);
+.dm-meta-sep {
+  color: rgba(255, 255, 255, 0.30);
 }
 
-.dm-latest-thumb img {
+.dm-latest-thumb {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #0B0B10;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.dm-latest-thumb img,
+.dm-latest-thumb svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2077,13 +2118,9 @@ main[data-surface="gemma-dark"] .dm-proof-kpi {
   transition: transform 300ms ease;
 }
 
-.dm-latest-thumb:hover img {
-  transform: scale(1.04);
-}
-
-.dm-provenance-quiet {
-  padding-top: 12px;
-  margin-bottom: 24px;
+.dm-latest-thumb:hover img,
+.dm-latest-thumb:hover svg {
+  transform: scale(1.03);
 }
 
 /* Publications 2-Column Clean Hairline Grid (deepmind.google/research/) */
@@ -4677,9 +4714,11 @@ details.dm-abstract-toggle > p {
   .dm-latest-row {
     grid-template-columns: 1fr;
     gap: 14px;
+    padding: 24px 0;
   }
   .dm-latest-thumb {
-    max-width: 220px;
+    width: 100%;
+    max-width: none;
   }
   .dm-cards-3 {
     grid-auto-columns: 82vw;

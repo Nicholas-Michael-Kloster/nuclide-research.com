@@ -896,7 +896,7 @@ def page_visual_hero(
     ctx: Ctx,
     title: str,
     subtitle: str,
-    img_rel: str,
+    img_rel: str = "",
     actions_html: str = "",
     note: str = "",
 ) -> str:
@@ -1548,17 +1548,252 @@ def _dm_breakthrough_svg(tag: str, metric: str, sub: str, accent: str = "#4285F4
     )
 
 
-def _dm_latest_thumb_svg(code: str, metric: str, tone: str = "#4285F4") -> str:
+def _dm_math_art_svg(kind: str, aria_label: str = "", uid: str = "0") -> str:
+    """Bespoke dark-magenta mathematical editorial vector diagrams (16:9, zero stock 3D)."""
     mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    sans = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    gid = f"ma-{kind}-{uid}"
+    role_attrs = f'role="img" aria-label="{esc(aria_label)}"' if aria_label else 'aria-hidden="true"'
+
+    v_grid = "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="360"/>' for x in range(80, 640, 80))
+    h_grid = "".join(f'<line x1="0" y1="{y}" x2="640" y2="{y}"/>' for y in range(60, 360, 60))
+    base_bg = (
+        f'<defs>'
+        f'<radialGradient id="{gid}-bg" cx="54%" cy="46%" r="68%">'
+        '<stop offset="0%" stop-color="#4A0A3B" stop-opacity="0.72"/>'
+        '<stop offset="56%" stop-color="#1A0618" stop-opacity="0.88"/>'
+        '<stop offset="100%" stop-color="#0B0B10" stop-opacity="1"/>'
+        '</radialGradient>'
+        f'<linearGradient id="{gid}-mag" x1="0%" y1="0%" x2="100%" y2="0%">'
+        '<stop offset="0%" stop-color="#961490"/>'
+        '<stop offset="55%" stop-color="#FF5DF9"/>'
+        '<stop offset="100%" stop-color="#FFFFFF"/>'
+        '</linearGradient>'
+        f'<linearGradient id="{gid}-area" x1="0%" y1="0%" x2="0%" y2="100%">'
+        '<stop offset="0%" stop-color="#FF5DF9" stop-opacity="0.34"/>'
+        '<stop offset="100%" stop-color="#961490" stop-opacity="0.02"/>'
+        '</linearGradient>'
+        '</defs>'
+        '<rect width="640" height="360" fill="#0B0B10"/>'
+        f'<rect width="640" height="360" fill="url(#{gid}-bg)"/>'
+        f'<g stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1">{v_grid}{h_grid}</g>'
+    )
+
+    if kind == "collapse":
+        body = (
+            '<rect x="64" y="64" width="496" height="232" rx="8" fill="#FF5DF9" fill-opacity="0.045" '
+            'stroke="#FF5DF9" stroke-opacity="0.28" stroke-dasharray="5 6" stroke-width="1.1"/>'
+            f'<text x="76" y="54" fill="#FF9DF8" font-family="{mono}" font-size="11" letter-spacing="0.06em">BANDPASS ENVELOPE [&#964;_min, &#964;_max]</text>'
+            f'<text x="556" y="54" text-anchor="end" fill="#F8F9FA" font-family="{mono}" font-size="11">D_K &gt; 0 &middot; V = 5.855</text>'
+            '<g fill="none" stroke="#94A3B8" stroke-opacity="0.46" stroke-width="1.4" stroke-dasharray="4 5">'
+            '<path d="M 72 140 C 190 144, 320 206, 536 226"/>'
+            '<path d="M 72 180 C 195 186, 330 218, 536 226"/>'
+            '<path d="M 72 222 C 195 224, 330 226, 536 226"/>'
+            '</g>'
+            '<circle cx="536" cy="226" r="14" fill="#94A3B8" fill-opacity="0.14" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.1"/>'
+            '<circle cx="536" cy="226" r="3.5" fill="#94A3B8"/>'
+            f'<text x="526" y="254" text-anchor="end" fill="#94A3B8" font-family="{mono}" font-size="10.5">Softmax collapse (0.192)</text>'
+            f'<g fill="none" stroke="url(#{gid}-mag)" stroke-linecap="round">'
+            '<path d="M 72 180 C 175 168, 290 92, 540 88" stroke-width="2.2"/>'
+            '<path d="M 72 180 C 185 172, 305 134, 540 132" stroke-width="1.9" opacity="0.92"/>'
+            '<path d="M 72 180 C 200 180, 340 178, 540 176" stroke-width="2.0" opacity="0.88"/>'
+            '<path d="M 72 180 C 185 190, 310 264, 540 272" stroke-width="2.1" opacity="0.94"/>'
+            '<path d="M 72 180 C 165 186, 285 112, 466 110 C 504 110, 522 108, 540 108" stroke-width="1.2" opacity="0.58"/>'
+            '</g>'
+            '<circle cx="72" cy="180" r="6" fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2"/>'
+            '<g stroke="#FF5DF9" stroke-opacity="0.55" fill="none" stroke-width="1">'
+            '<circle cx="540" cy="88" r="11"/><circle cx="540" cy="132" r="9"/><circle cx="540" cy="176" r="10"/><circle cx="540" cy="272" r="11"/>'
+            '</g>'
+            '<g fill="#FFFFFF">'
+            '<circle cx="540" cy="88" r="4"/><circle cx="540" cy="132" r="3.6"/><circle cx="540" cy="176" r="3.8"/><circle cx="540" cy="272" r="4"/>'
+            '</g>'
+            f'<text x="72" y="324" fill="#C4C7CE" font-family="{mono}" font-size="10.5">t = 1</text>'
+            f'<text x="320" y="324" text-anchor="middle" fill="#FF9DF8" font-family="{mono}" font-size="10.5">0.00% tail leak &middot; Cluster Bandpass KKT</text>'
+            f'<text x="548" y="324" text-anchor="end" fill="#C4C7CE" font-family="{mono}" font-size="10.5">t = 1000</text>'
+        )
+    elif kind == "simplex":
+        body = (
+            '<polygon points="320,44 134,312 506,312" fill="#FFFFFF" fill-opacity="0.02" stroke="#F8F9FA" stroke-opacity="0.72" stroke-width="1.35"/>'
+            '<g stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="0.9">'
+            '<line x1="273.5" y1="111" x2="366.5" y2="111"/>'
+            '<line x1="227" y1="178" x2="413" y2="178"/>'
+            '<line x1="180.5" y1="245" x2="459.5" y2="245"/>'
+            '<line x1="227" y1="312" x2="366.5" y2="111"/>'
+            '<line x1="320" y1="312" x2="413" y2="178"/>'
+            '<line x1="413" y1="312" x2="273.5" y2="111"/>'
+            '<line x1="320" y1="312" x2="227" y2="178"/>'
+            '</g>'
+            f'<polygon points="320,44 223,184 417,184" fill="url(#{gid}-area)" stroke="#FF5DF9" stroke-width="1.6"/>'
+            '<line x1="92" y1="184" x2="548" y2="184" stroke="#FF5DF9" stroke-width="1.8" stroke-dasharray="6 5"/>'
+            '<g fill="#94A3B8" fill-opacity="0.48">'
+            '<circle cx="198" cy="272" r="2.3"/><circle cx="244" cy="242" r="2.2"/><circle cx="276" cy="288" r="2.0"/>'
+            '<circle cx="332" cy="260" r="2.4"/><circle cx="378" cy="292" r="2.1"/><circle cx="436" cy="274" r="2.3"/>'
+            '<circle cx="404" cy="236" r="2.2"/><circle cx="298" cy="222" r="2.0"/>'
+            '</g>'
+            '<g stroke="#FF9DF8" stroke-opacity="0.6" stroke-width="1.1">'
+            '<line x1="320" y1="88" x2="320" y2="184"/>'
+            '<line x1="286" y1="126" x2="286" y2="184"/>'
+            '<line x1="354" y1="138" x2="354" y2="184"/>'
+            '<line x1="262" y1="158" x2="262" y2="184"/>'
+            '<line x1="382" y1="162" x2="382" y2="184"/>'
+            '</g>'
+            '<g fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2">'
+            '<circle cx="320" cy="88" r="5.5"/><circle cx="286" cy="126" r="4.5"/><circle cx="354" cy="138" r="4.5"/>'
+            '<circle cx="262" cy="158" r="3.8"/><circle cx="382" cy="162" r="3.8"/>'
+            '</g>'
+            f'<text x="320" y="30" text-anchor="middle" fill="#F8F9FA" font-family="{mono}" font-size="11">p&#8321; = 1</text>'
+            f'<text x="118" y="330" text-anchor="middle" fill="#C4C7CE" font-family="{mono}" font-size="11">p&#8322;</text>'
+            f'<text x="522" y="330" text-anchor="middle" fill="#C4C7CE" font-family="{mono}" font-size="11">p&#8323;</text>'
+            f'<text x="548" y="174" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11.5">p(x) &gt; &#964;</text>'
+            f'<text x="92" y="94" fill="#F8F9FA" font-family="{mono}" font-size="12">A_&#964;(p) = 5</text>'
+            f'<text x="92" y="114" fill="#FF9DF8" font-family="{mono}" font-size="10.5">M&#8324;&#185;&#8260;&#8308; sharp</text>'
+            f'<text x="92" y="210" fill="#94A3B8" font-family="{mono}" font-size="10.5">Tail excluded</text>'
+        )
+    elif kind == "spectral":
+        body = (
+            '<line x1="72" y1="48" x2="72" y2="304" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2"/>'
+            '<line x1="72" y1="304" x2="576" y2="304" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2"/>'
+            '<path d="M 72 224 C 210 218, 410 214, 572 212 L 572 304 L 72 304 Z" fill="#FF5DF9" fill-opacity="0.06"/>'
+            '<path d="M 72 246 C 210 242, 410 239, 572 238" fill="none" stroke="#FF5DF9" stroke-opacity="0.22" stroke-width="1"/>'
+            '<path d="M 72 268 C 210 266, 410 264, 572 264" fill="none" stroke="#FF5DF9" stroke-opacity="0.18" stroke-width="1"/>'
+            '<path d="M 88 262 C 180 238, 290 176, 418 118 C 480 90, 526 76, 566 66" fill="none" '
+            'stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5"/>'
+            '<g fill="#94A3B8"><circle cx="146" cy="244" r="3"/><circle cx="268" cy="192" r="3"/><circle cx="418" cy="118" r="3"/><circle cx="566" cy="66" r="3.5"/></g>'
+            f'<path d="M 88 206 C 212 203, 396 201, 566 200" fill="none" stroke="url(#{gid}-mag)" stroke-width="2.8" stroke-linecap="round"/>'
+            '<g fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2">'
+            '<circle cx="88" cy="206" r="4"/><circle cx="184" cy="204" r="4"/><circle cx="280" cy="202" r="4"/>'
+            '<circle cx="376" cy="201" r="4"/><circle cx="472" cy="200" r="4"/><circle cx="566" cy="200" r="4.5"/>'
+            '</g>'
+            '<line x1="548" y1="74" x2="548" y2="192" stroke="#FF5DF9" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="3 3"/>'
+            f'<text x="538" y="136" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11">4.39x panic gap</text>'
+            f'<text x="436" y="74" fill="#94A3B8" font-family="{mono}" font-size="11">Shannon H(p)</text>'
+            f'<text x="92" y="186" fill="#FFFFFF" font-family="{mono}" font-size="11.5">K_&#981;(p) = &#8747; &#981;\'(&#964;) A_&#964;(p) d&#964;</text>'
+            f'<text x="72" y="328" fill="#C4C7CE" font-family="{mono}" font-size="10.5">|V| = 30</text>'
+            f'<text x="320" y="328" text-anchor="middle" fill="#C4C7CE" font-family="{mono}" font-size="10.5">19 public language models</text>'
+            f'<text x="576" y="328" text-anchor="end" fill="#C4C7CE" font-family="{mono}" font-size="10.5">|V| = 250,002</text>'
+        )
+    elif kind == "cfg":
+        body = (
+            '<g fill="none" stroke="#94A3B8" stroke-opacity="0.34" stroke-width="1.3">'
+            '<path d="M 96 180 L 184 106 L 274 88"/><path d="M 96 180 L 184 180 L 274 166"/>'
+            '<path d="M 96 180 L 184 256 L 274 268"/><path d="M 184 106 L 274 166"/><path d="M 184 256 L 274 166"/>'
+            '</g>'
+            '<g fill="#161822" stroke="#94A3B8" stroke-opacity="0.52" stroke-width="1.3">'
+            '<rect x="74" y="164" width="44" height="32" rx="7"/>'
+            '<rect x="162" y="90" width="44" height="32" rx="7"/>'
+            '<rect x="162" y="164" width="44" height="32" rx="7"/>'
+            '<rect x="162" y="240" width="44" height="32" rx="7"/>'
+            '<rect x="252" y="72" width="44" height="32" rx="7"/>'
+            '<rect x="252" y="252" width="44" height="32" rx="7"/>'
+            '</g>'
+            f'<g fill="none" stroke="url(#{gid}-mag)" stroke-width="2.1">'
+            '<path d="M 296 166 L 392 126 L 516 180"/><path d="M 296 166 L 392 224 L 516 180"/>'
+            '<path d="M 392 126 L 392 224"/>'
+            '</g>'
+            '<path d="M 358 34 C 334 140, 326 226, 302 326" fill="none" stroke="#FF5DF9" stroke-width="2.2" stroke-dasharray="7 6"/>'
+            '<g fill="#220A24" stroke="#FF5DF9" stroke-width="1.8">'
+            '<rect x="252" y="150" width="48" height="32" rx="7"/>'
+            '<rect x="370" y="110" width="52" height="32" rx="7"/>'
+            '<rect x="370" y="208" width="52" height="32" rx="7"/>'
+            '<rect x="494" y="164" width="58" height="32" rx="8" stroke="#FFFFFF"/>'
+            '</g>'
+            f'<text x="82" y="54" fill="#94A3B8" font-family="{mono}" font-size="11">PRUNED COLD CFG (-91.26%)</text>'
+            f'<text x="558" y="54" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11">WHITE-BOX SLICE &middot; 39+ ISAs</text>'
+            f'<text x="366" y="318" fill="#FF9DF8" font-family="{mono}" font-size="11">Edmonds-Karp min-cut</text>'
+            f'<text x="523" y="184" text-anchor="middle" fill="#FFFFFF" font-family="{mono}" font-size="10.5">SINK</text>'
+        )
+    elif kind == "fuzzy":
+        clouds = [(134, 102), (258, 92), (382, 98), (506, 104)]
+        gist_y = 266
+        dots = []
+        flows = []
+        for idx, (cx, cy) in enumerate(clouds):
+            for dx, dy in [(-24, -12), (-10, 14), (4, -18), (18, 8), (26, -10), (-16, 4), (8, 16)]:
+                px, py = cx + dx, cy + dy
+                dots.append(f'<circle cx="{px}" cy="{py}" r="2.4" fill="#F8F9FA" fill-opacity="0.72"/>')
+                flows.append(f'<path d="M {px} {py + 4} C {px} {py + 68}, {cx} {gist_y - 74}, {cx} {gist_y - 16}" stroke="#FF5DF9" stroke-opacity="0.32" stroke-width="1.15" fill="none"/>')
+            flows.append(f'<circle cx="{cx}" cy="{gist_y}" r="16" fill="#2B092C" stroke="#FF5DF9" stroke-width="1.8"/>')
+            flows.append(f'<circle cx="{cx}" cy="{gist_y}" r="4.5" fill="#FFFFFF"/>')
+            flows.append(f'<text x="{cx}" y="{gist_y + 36}" text-anchor="middle" fill="#FF9DF8" font-family="{mono}" font-size="11">C&#832{idx+1}</text>')
+        body = (
+            '<line x1="72" y1="184" x2="568" y2="184" stroke="#FFFFFF" stroke-opacity="0.16" stroke-dasharray="4 6"/>'
+            + "".join(flows)
+            + "".join(dots)
+            + f'<text x="72" y="52" fill="#C4C7CE" font-family="{mono}" font-size="11">VERBATIM SUBWORD CLOUDS</text>'
+            + f'<text x="568" y="52" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11">e^(-t L_&#964;) QUOTIENT</text>'
+            + f'<text x="320" y="330" text-anchor="middle" fill="#F8F9FA" font-family="{mono}" font-size="11">C_&#964;(p) = dim ker(L_&#964;(p)) &middot; Situation-model gists</text>'
+        )
+    elif kind == "geometry":
+        curves = []
+        for i in range(9):
+            y0 = 104 + i * 20
+            c1y = y0 - 44 + (i - 4) * 5
+            c2y = y0 + 48 - (i - 4) * 4
+            stroke = "#FFFFFF" if i == 4 else ("#FF5DF9" if i in (2, 3, 5, 6) else "#961490")
+            op = "0.95" if i == 4 else ("0.68" if i in (2, 3, 5, 6) else "0.42")
+            w = "2.1" if i == 4 else "1.3"
+            curves.append(f'<path d="M 68 {y0} C 214 {c1y}, 426 {c2y}, 572 {y0 - 16}" fill="none" stroke="{stroke}" stroke-opacity="{op}" stroke-width="{w}"/>')
+        for x in range(132, 540, 68):
+            curves.append(f'<path d="M {x} 86 Q {x + 14} 180 {x - 10} 274" fill="none" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="1"/>')
+        body = (
+            "".join(curves)
+            + '<line x1="320" y1="54" x2="320" y2="302" stroke="#FF5DF9" stroke-width="1.6" stroke-dasharray="6 5"/>'
+            + '<circle cx="222" cy="166" r="5" fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2"/>'
+            + '<circle cx="436" cy="198" r="5" fill="#FF5DF9" stroke="#FFFFFF" stroke-width="2"/>'
+            + f'<text x="72" y="54" fill="#F8F9FA" font-family="{mono}" font-size="11">P(Y | X) OBSERVATIONAL</text>'
+            + f'<text x="568" y="54" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11">P(Y | do(X)) INTERVENTIONAL</text>'
+            + f'<text x="320" y="328" text-anchor="middle" fill="#C4C7CE" font-family="{mono}" font-size="11">Phase fold &#964;* &middot; THM-03 causal identifiability</text>'
+        )
+    elif kind == "bandpass":
+        body = (
+            '<line x1="72" y1="300" x2="572" y2="300" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2"/>'
+            '<line x1="72" y1="126" x2="572" y2="126" stroke="#FF5DF9" stroke-opacity="0.72" stroke-width="1.3" stroke-dasharray="6 5"/>'
+            '<line x1="72" y1="262" x2="572" y2="262" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="4 5"/>'
+            '<path d="M 88 298 C 118 290, 134 62, 166 64 C 204 66, 224 242, 316 266 C 410 288, 500 284, 564 282" '
+            'fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5 5"/>'
+            f'<path d="M 102 300 L 138 126 L 348 126 L 418 300 Z" fill="url(#{gid}-area)"/>'
+            f'<path d="M 102 300 L 138 126 L 348 126 L 418 300" fill="none" stroke="url(#{gid}-mag)" stroke-width="2.8" stroke-linejoin="round"/>'
+            '<circle cx="138" cy="126" r="4.2" fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2"/>'
+            '<circle cx="348" cy="126" r="4.2" fill="#FFFFFF" stroke="#FF5DF9" stroke-width="2"/>'
+            '<circle cx="418" cy="300" r="4.2" fill="#FF5DF9" stroke="#FFFFFF" stroke-width="1.8"/>'
+            f'<text x="568" y="118" text-anchor="end" fill="#FF9DF8" font-family="{mono}" font-size="11">&#964;_max cap</text>'
+            f'<text x="568" y="254" text-anchor="end" fill="#94A3B8" font-family="{mono}" font-size="10.5">&#964;_min floor (0.00% leak)</text>'
+            f'<text x="242" y="108" text-anchor="middle" fill="#FFFFFF" font-family="{mono}" font-size="11.5">p*(x) plateau</text>'
+            f'<text x="502" y="294" text-anchor="middle" fill="#94A3B8" font-family="{mono}" font-size="10">softmax tail dust</text>'
+        )
+    else:
+        import math
+        r = 38.0
+        coords = [(0, 0), (0, -1), (1, -1), (2, -1), (1, 0), (0, 1), (-1, 1), (-2, 1), (-1, 0)]
+        active_set = {(0, 0), (-1, 1), (2, -1)}
+        pts_map: dict[tuple[int, int], tuple[float, float]] = {}
+        hexes = []
+        for q, rr in coords:
+            cx = 320.0 + r * 1.54 * q
+            cy = 180.0 + r * math.sqrt(3) * (rr + q / 2.0) * 1.03
+            pts_map[(q, rr)] = (cx, cy)
+            verts = " ".join(
+                f"{cx + r * 0.90 * math.cos(math.radians(60 * k)):.1f},{cy + r * 0.90 * math.sin(math.radians(60 * k)):.1f}"
+                for k in range(6)
+            )
+            is_act = (q, rr) in active_set
+            fill = "#380A36" if (q, rr) == (0, 0) else ("#210924" if is_act else "#12131B")
+            stroke = "#FF5DF9" if is_act else "rgba(255,255,255,0.22)"
+            sw = "2.0" if is_act else "1.1"
+            hexes.append(f'<polygon points="{verts}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+            if is_act:
+                hexes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4" fill="#FFFFFF"/>')
+        p_z, p_s, p_m = pts_map[(0, 0)], pts_map[(-1, 1)], pts_map[(2, -1)]
+        body = (
+            f'<line x1="{p_s[0]:.1f}" y1="{p_s[1]:.1f}" x2="{p_z[0]:.1f}" y2="{p_z[1]:.1f}" stroke="#FF9DF8" stroke-width="1.6" stroke-dasharray="4 4"/>'
+            f'<line x1="{p_z[0]:.1f}" y1="{p_z[1]:.1f}" x2="{p_m[0]:.1f}" y2="{p_m[1]:.1f}" stroke="#FF9DF8" stroke-width="1.6" stroke-dasharray="4 4"/>'
+            + "".join(hexes)
+            + f'<text x="72" y="52" fill="#FF9DF8" font-family="{mono}" font-size="11">HEXAGONAL COUNCIL LATTICE</text>'
+            + f'<text x="568" y="324" text-anchor="end" fill="#C4C7CE" font-family="{mono}" font-size="10.5">0-token routing &middot; d_hex = 2</text>'
+        )
+
     return (
-        '<svg viewBox="0 0 180 132" width="180" height="132" aria-hidden="true" focusable="false" '
-        'xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="180" height="132" fill="#111318"/>'
-        f'<circle cx="136" cy="94" r="54" stroke="{tone}" stroke-width="1.4" stroke-dasharray="2 7" fill="none" opacity="0.6"/>'
-        f'<text x="16" y="30" fill="#8AB4F8" font-family="{mono}" font-size="11">{esc(code)}</text>'
-        f'<text x="16" y="84" fill="#FFFFFF" font-family="{sans}" font-size="22" font-weight="500">{esc(metric)}</text>'
-        '</svg>'
+        f'<svg class="dm-math-art-svg" viewBox="0 0 640 360" width="640" height="360" {role_attrs} '
+        f'focusable="false" xmlns="http://www.w3.org/2000/svg">{base_bg}{body}</svg>'
     )
 
 
@@ -1567,8 +1802,9 @@ def _dm_latest_row(
     date_str: str,
     cat_str: str,
     slug: str,
-    img_rel: str,
-    img_alt: str,
+    art_kind: str,
+    art_alt: str,
+    uid: str = "r",
     direct_url: str = "",
 ) -> str:
     href = direct_url if direct_url else f"{PAPERS_ORIGIN}/{slug}/"
@@ -1576,11 +1812,12 @@ def _dm_latest_row(
         '<article class="dm-latest-row">'
         '<div class="dm-latest-copy">'
         f'<h3 class="dm-latest-title"><a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h3>'
-        f'<div class="dm-latest-meta"><span>{esc(date_str)}</span><span>{esc(cat_str)}</span>'
+        f'<div class="dm-latest-meta"><span>{esc(date_str)}</span><span class="dm-meta-sep" aria-hidden="true">&middot;</span>'
+        f'<span>{esc(cat_str)}</span><span class="dm-meta-sep" aria-hidden="true">&middot;</span>'
         f'<a class="dm-learn-more" href="{esc(href)}" target="_blank" rel="noopener noreferrer">Learn more &rsaquo;</a></div>'
         '</div>'
         f'<a class="dm-latest-thumb" href="{esc(href)}" target="_blank" rel="noopener noreferrer">'
-        f'<img src="{esc(img_rel)}" alt="{esc(img_alt)}" width="300" height="300">'
+        f'{_dm_math_art_svg(art_kind, art_alt, uid=uid)}'
         '</a>'
         '</article>'
     )
@@ -1741,8 +1978,8 @@ def body_home(ctx: Ctx) -> str:
         f'<a class="dm-poster-btn-glass" href="{PREDICTABILITY_REPO}" target="_blank" rel="noopener noreferrer">19 models</a>'
         '</div>'
         '</article>'
-        '<article class="dm-card dm-poster-card dm-poster-light">'
-        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-bandpass.webp")}" alt="Luminous azure, emerald, and mint soft-focus light waves" width="640" height="853">'
+        '<article class="dm-card dm-poster-card dm-poster-dark">'
+        f'<div class="dm-poster-svg-bg" aria-hidden="true">{_dm_math_art_svg("bandpass", uid="fw1")}</div>'
         '<div class="dm-poster-scrim"></div>'
         '<div class="dm-poster-top">'
         '<h3 class="dm-card-title">Cluster Bandpass KKT</h3>'
@@ -1754,7 +1991,7 @@ def body_home(ctx: Ctx) -> str:
         '</div>'
         '</article>'
         '<article class="dm-card dm-poster-card dm-poster-dark">'
-        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="Translucent cobalt glass hexagonal prisms inside orbital rings" width="640" height="400">'
+        f'<div class="dm-poster-svg-bg" aria-hidden="true">{_dm_math_art_svg("honeycomb", uid="fw2")}</div>'
         '<div class="dm-poster-scrim"></div>'
         '<div class="dm-poster-top">'
         '<h3 class="dm-card-title">ABL&#8704;TION + Zoe</h3>'
@@ -1766,7 +2003,7 @@ def body_home(ctx: Ctx) -> str:
         '</div>'
         '</article>'
         '<article class="dm-poster-card dm-poster-dark dm-card-peek">'
-        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-gate.webp")}" alt="Sculptural translucent optical glass ribbons in violet and cobalt light" width="640" height="853">'
+        f'<div class="dm-poster-svg-bg" aria-hidden="true">{_dm_math_art_svg("geometry", uid="fw3")}</div>'
         '<div class="dm-poster-scrim"></div>'
         '<div class="dm-poster-top">'
         '<h3 class="dm-card-title">Bicameral Gate</h3>'
@@ -1853,7 +2090,7 @@ def body_home(ctx: Ctx) -> str:
         '</div></div></section>'
     )
 
-    # 4. Exact deepmind.google "Latest news": Sticky Left Feature + 5 Right Hairline Rows
+    # 4. Exact deepmind.google "Latest research": Sticky Left Feature + 5 Right Hairline Rows
     lead_scholar = f"{PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/"
     latest_rows = "".join([
         _dm_latest_row(
@@ -1861,8 +2098,9 @@ def body_home(ctx: Ctx) -> str:
             "December 2026",
             "Benchmark",
             "",
-            ctx.asset("assets/dm-news-equations.webp"),
-            "Five parallel frosted glass vertical panes with sapphire contour gradients",
+            "simplex",
+            "Probability simplex superlevel threshold slice A_tau(p) above tau before token selection",
+            uid="lr1",
             direct_url=PREDICTABILITY_REPO,
         ),
         _dm_latest_row(
@@ -1870,32 +2108,36 @@ def body_home(ctx: Ctx) -> str:
             "December 2026",
             "Research",
             "beyond-the-open-loop-scaling-frontier",
-            ctx.asset("assets/dm-bt-zoe.webp"),
-            "Translucent cobalt glass hexagonal prisms inside orbital rings",
+            "spectral",
+            "Spectral generating functional K_phi(p) contour compared against diverging Shannon entropy H(p)",
+            uid="lr2",
         ),
         _dm_latest_row(
             "Cutting Binary Analysis Token Burn with White-Box CFG Partitioning",
             "December 2026",
             "Systems",
             "qwen4-whitebox-equation-partitioning",
-            ctx.asset("assets/dm-news-infra.webp"),
-            "Minimalist isometric ceramic architectural server model with cobalt light channels",
+            "cfg",
+            "Directed control-flow graph partitioned by an Edmonds-Karp min-cut boundary",
+            uid="lr3",
         ),
         _dm_latest_row(
             "Mathematical Foundations of Fuzzy-Trace Interpretability and Grey-Box Control",
             "December 2026",
             "Research",
             "nistir-8367-fuzzy-trace-operational-metacognition",
-            ctx.asset("assets/dm-bt-bandpass.webp"),
-            "Luminous azure and emerald soft-focus light waves",
+            "fuzzy",
+            "Laplacian heat-flow quotient map projecting verbatim subword clouds onto gist equivalence classes",
+            uid="lr4",
         ),
         _dm_latest_row(
             "Kloster Information Geometry and Partial-Observability Causal Identifiability",
             "November 2026",
             "Research",
             "kloster-information-geometry-and-phase-transitions",
-            ctx.asset("assets/dm-bt-gate.webp"),
-            "Sculptural translucent optical glass ribbons in violet and cobalt light",
+            "geometry",
+            "Information-geometry manifold mesh showing phase fold tau* and causal separation",
+            uid="lr5",
         ),
     ])
 
@@ -1909,10 +2151,11 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-news-split">'
         '<article class="dm-news-lead">'
         f'<h3><a href="{esc(lead_scholar)}" target="_blank" rel="noopener noreferrer">Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents</a></h3>'
-        '<div class="dm-latest-meta"><span>December 2026</span><span>Research</span>'
+        '<div class="dm-latest-meta"><span>December 2026</span><span class="dm-meta-sep" aria-hidden="true">&middot;</span>'
+        '<span>Research</span><span class="dm-meta-sep" aria-hidden="true">&middot;</span>'
         f'<a class="dm-learn-more" href="{esc(lead_scholar)}" target="_blank" rel="noopener noreferrer">Learn more &rsaquo;</a></div>'
         f'<a class="dm-news-lead-media" href="{esc(lead_scholar)}" target="_blank" rel="noopener noreferrer">'
-        f'<img src="{ctx.asset("assets/dm-news-collapse-glow.webp")}" alt="Backlit dark sapphire and obsidian 3D geometric glass prism radiating luminous cyan caustic waves" width="720" height="720">'
+        f'{_dm_math_art_svg("collapse", "Multi-agent distribution trajectories sustaining divergence D_K inside the Cluster Bandpass KKT envelope against softmax collapse", uid="lead")}'
         '</a>'
         '</article>'
         f'<div class="dm-news-list">{latest_rows}</div>'
@@ -1962,69 +2205,44 @@ def body_home(ctx: Ctx) -> str:
         '<div id="dm-lab-panel-papers" class="dm-lab-panel is-active" role="tabpanel" data-dm-lab-panel="papers" aria-labelledby="dm-tab-papers" aria-hidden="false">'
         '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">40 Publications</span><h3>Open Monographs Archive</h3>'
         '<p>Highwire Scholar archive, per-project GitHub folders, and searchable PDFs.</p></div>'
-        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-collapse.webp")}" alt="Sculptural glass helix" width="300" height="300"></div>'
+        f'<div class="dm-gemma-card-photo">{_dm_math_art_svg("spectral", "Spectral generating functional contour archive", uid="lp1")}</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">Browse monographs</a></div>'
         '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">4 SymPy Proofs</span><h3>Multi-LLM Semantic Collapse</h3>'
         '<p>Zero-residual symbolic proofs, 300-round ablation, and CASCADE hardening.</p></div>'
-        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Frosted glass wave ribbon" width="640" height="400"></div>'
+        f'<div class="dm-gemma-card-photo">{_dm_math_art_svg("collapse", "Multi-agent divergence trajectory diagram", uid="lp2")}</div>'
         f'<a class="dm-outline-pill" href="{SEMANTIC_COLLAPSE_REPO}" target="_blank" rel="noopener noreferrer">Proof repository</a></div>'
         '</div>'
         '<div id="dm-lab-panel-equations" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="equations" aria-labelledby="dm-tab-equations" aria-hidden="true">'
         '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">EQ-01 .. EQ-17</span><h3>Interactive Math Labs</h3>'
         '<p>Six client-side operational metacognition solvers.</p></div>'
-        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-equations.webp")}" alt="Frosted glass contour panes" width="300" height="300"></div>'
+        f'<div class="dm-gemma-card-photo">{_dm_math_art_svg("simplex", "Probability simplex superlevel threshold slice", uid="le1")}</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("equations")}">Launch labs</a></div>'
         '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">19 Models &middot; 0-ULP</span><h3>Edge Kernels &amp; Benchmarks</h3>'
         '<p>Bit-exact C99, Rust, and Python with zero log() calls.</p></div>'
-        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Stacked architectural ceramic circuit plates" width="640" height="400"></div>'
+        f'<div class="dm-gemma-card-photo">{_dm_math_art_svg("bandpass", "Capped-Tsallis bandpass plateau density curve", uid="le2")}</div>'
         '<a class="dm-outline-pill" href="https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate" target="_blank" rel="noopener noreferrer">View kernels</a></div>'
         '</div>'
         '<div id="dm-lab-panel-ablation" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="ablation" aria-labelledby="dm-tab-ablation" aria-hidden="true">'
         '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">39+ ISAs</span><h3>Binary &amp; Firmware Analysis</h3>'
         '<p>Six-layer static analyzers with 91.26% token reduction.</p></div>'
-        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Layered ceramic circuit architecture" width="640" height="400"></div>'
+        f'<div class="dm-gemma-card-photo">{_dm_math_art_svg("cfg", "Control-flow graph min-cut partition diagram", uid="la1")}</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("ablation")}">Explore Ablation</a></div>'
         '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">111 Platforms</span><h3>AI Infrastructure Atlas</h3>'
         '<p>Empirical exposure across 33 categories and 515 reports.</p></div>'
-        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-infra.webp")}" alt="Isometric ceramic server architecture" width="300" height="300"></div>'
+        f'<div class="dm-gemma-card-photo">{_dm_math_art_svg("geometry", "Information-geometry manifold mesh", uid="la2")}</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("ai-infra")}">Open atlas</a></div>'
         '</div>'
         '<div id="dm-lab-panel-zoe" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="zoe" aria-labelledby="dm-tab-zoe" aria-hidden="true">'
         '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">9 Sisters</span><h3>Honeycomb Council Router</h3>'
         '<p>Zero-token hexagonal routing and SHA-384 receipts.</p></div>'
-        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="Cobalt glass hexagonal prisms" width="640" height="400"></div>'
+        f'<div class="dm-gemma-card-photo">{_dm_math_art_svg("honeycomb", "Flat-topped hexagonal council coordinate lattice", uid="lz1")}</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("zoe")}">Explore Zoe</a></div>'
         '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">646 Tests</span><h3>Evidence &amp; Governance</h3>'
         '<p>Cyber-physical case studies and preserved negative controls.</p></div>'
-        f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-equations.webp")}" alt="Layered translucent glass panes" width="300" height="300"></div>'
+        f'<div class="dm-gemma-card-photo">{_dm_math_art_svg("fuzzy", "Heat-flow quotient diagram onto gist classes", uid="lz2")}</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("evidence")}">View evidence</a></div>'
         '</div>'
         '</div></section>'
-    )
-
-    # 7. Single quiet collapsed provenance hairline
-    provenance_body = (
-        '<p><strong>NR-TR-2026-40:</strong> Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents '
-        '(<a class="editorial-link" href="https://doi.org/10.1038/s42256-026-01345-2" target="_blank" rel="noopener noreferrer">10.1038/s42256-026-01345-2</a>, '
-        '<a class="editorial-link" href="https://arxiv.org/abs/2605.17193" target="_blank" rel="noopener noreferrer">arXiv:2605.17193</a>, '
-        '<a class="editorial-link" href="https://doi.org/10.1038/s42256-026-01350-5" target="_blank" rel="noopener noreferrer">10.1038/s42256-026-01350-5</a>; '
-        f'<a class="editorial-link" href="{SEMANTIC_COLLAPSE_REPO}" target="_blank" rel="noopener noreferrer">multi-llm-semantic-collapse</a>).</p>'
-        '<p><strong>Empirical Benchmark:</strong> '
-        f'<a class="editorial-link" href="{PREDICTABILITY_REPO}" target="_blank" rel="noopener noreferrer">next-token-predictability</a> '
-        '(19 public models spanning 30 to 250,002 vocabulary tokens).</p>'
-        '<p><strong>Advisories:</strong> '
-        '<a class="editorial-link" href="https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11" target="_blank" rel="noopener noreferrer">CISA ICSA-25-140-11</a> &middot; '
-        '<a class="editorial-link" href="https://www.kb.cert.org/vuls/id/805088" target="_blank" rel="noopener noreferrer">CERT/CC VU#805088</a>.</p>'
-        '<p><strong>Machine Index:</strong> '
-        '<a class="editorial-link" href="https://www.nuclide-research.com/papers" target="_blank" rel="noopener noreferrer">/papers</a> &middot; '
-        '<a class="editorial-link" href="https://papers.nuclide-research.com/llms.txt" target="_blank" rel="noopener noreferrer">https://papers.nuclide-research.com/llms.txt</a> &middot; '
-        '<a class="editorial-link" href="https://papers.nuclide-research.com/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a></p>'
-    )
-    provenance_drawer = (
-        '<section class="dm-provenance-quiet" aria-label="Citations and machine discovery">'
-        '<div class="dm-container">'
-        + dm_drawer("Citations, advisories, and machine index", provenance_body, meta="llms.txt / DOIs")
-        + '</div></section>'
     )
 
     return "\n".join([
@@ -2034,7 +2252,6 @@ def body_home(ctx: Ctx) -> str:
         fixes_stage,
         publications_section,
         lab_tabs,
-        provenance_drawer,
     ])
 
 
@@ -2043,7 +2260,7 @@ def body_portfolio(ctx: Ctx) -> str:
         ctx,
         "Security and AI Systems Portfolio",
         "Coordinated disclosures, military service record, and engineering credentials of Nicholas Michael Kloster.",
-        "assets/dm-news-equations.webp",
+        "",
         f'<a class="dm-pill-white" href="mailto:{CONTACT}?subject=Engineering%20Inquiry%20-%20Nicholas%20Michael%20Kloster">Contact</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("certifications")}">Certifications (126)</a>'
         '<a class="dm-pill-ghost" href="#sec-pf-dossier">Hiring Dossier</a>',
@@ -2209,7 +2426,7 @@ def body_projects(ctx: Ctx) -> str:
         ctx,
         "Open Software Directory",
         "144 open research programs, Security OS simulator, and interface gallery.",
-        "assets/dm-news-infra.webp",
+        "",
         f'<a class="dm-pill-white" href="{DRIVE_PUBLIC_FOLDER_URL}" target="_blank" rel="noopener noreferrer">Google Drive Folder</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("ablation")}">Explore Ablation</a>',
     )
@@ -2305,7 +2522,7 @@ def body_ai_infra(ctx: Ctx) -> str:
         ctx,
         "AI Infrastructure Exposure Atlas",
         "Empirical exposure across 33 categories, 111 platforms, and 515 field reports.",
-        "assets/dm-news-infra.webp",
+        "",
         '<a class="dm-pill-white" href="#sec-ai-wires">12 Nuclide Wires</a>'
         '<a class="dm-pill-ghost" href="#sec-ai-posts">515 Field Reports</a>',
     )
@@ -2384,7 +2601,7 @@ def body_ablation(ctx: Ctx) -> str:
         ctx,
         "ABL\u2200TION + GEM",
         "Static and symbolic analysis across 39+ architectures with 91.26% token reduction.",
-        "assets/dm-bt-ablation.webp",
+        "",
         '<a class="dm-pill-white" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/tag/v3.11.0" target="_blank" rel="noopener noreferrer">Download v3.11.0</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("projects")}?program=ablation">Inspect Directory</a>',
     )
@@ -2512,7 +2729,7 @@ def body_capabilities(ctx: Ctx) -> str:
         ctx,
         "Binary Format Matrix and Open Hardware",
         "39-ISA container coverage, 0-ULP kernels, and parametric assistive CAD.",
-        "assets/dm-bt-ablation.webp",
+        "",
         f'<a class="dm-pill-white" href="{ctx.page("ablation")}">Explore Ablation</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("projects")}">Software Directory</a>',
     )
@@ -2566,7 +2783,7 @@ def body_equations(ctx: Ctx) -> str:
         ctx,
         "Unified Equations and Math Labs",
         "Seventeen operational metacognition formulations and six live client-side solvers.",
-        "assets/dm-bt-metacog.webp",
+        "",
         f'<a class="dm-pill-white" href="{ctx.page("research")}">Read Papers</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("evidence")}">View Benchmarks</a>',
     )
@@ -2772,7 +2989,7 @@ def body_research(ctx: Ctx) -> str:
         ctx,
         "Open Research Monographs",
         "Forty technical reports on Operational Metacognition, Accessible Volume, and binary verification with Highwire citation tags and searchable PDFs.",
-        "assets/dm-news-collapse.webp",
+        "",
         '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Read Semantic Collapse</a>'
         '<a class="dm-pill-ghost" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar Archive</a>',
     )
@@ -3056,7 +3273,7 @@ def body_zoe(ctx: Ctx) -> str:
         ctx,
         "Zoe",
         "Local operational metacognition, 9-Sister routing, and 3D neuroanatomy.",
-        "assets/dm-bt-zoe.webp",
+        "",
         '<a class="dm-pill-white" href="#lab-handoff-demo">Lab Vault Demo</a>'
         '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub</a>',
         note="Computational research instruments only; non-clinical advisory scope.",
@@ -3292,7 +3509,7 @@ def body_evidence(ctx: Ctx) -> str:
         ctx,
         "Cyber-Physical Case Studies and Benchmarks",
         "646 cyber-physical tests, preserved negative controls, and SHA-384 verification receipts.",
-        "assets/dm-news-equations.webp",
+        "",
         f'<a class="dm-pill-white" href="{ctx.page("ablation")}">Explore Ablation</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("research")}">Read Papers</a>',
         note=MONO_NON_AFFILIATION_NOTICE,
@@ -3446,7 +3663,7 @@ def body_about(ctx: Ctx) -> str:
         ctx,
         "Channels, Governance, and Contact",
         "Verified public accounts, direct email, and non-clinical computational research boundaries.",
-        "assets/dm-bt-metacog.webp",
+        "",
         f'<a class="dm-pill-white" href="mailto:{CONTACT}">Email {CONTACT}</a>'
         f'<a class="dm-pill-ghost" href="{ctx.page("projects")}">144 Open Programs</a>',
     )
@@ -3508,7 +3725,7 @@ def body_certifications(ctx: Ctx) -> str:
         ctx,
         "Certifications and Training Archive",
         "126 earned certifications across federal cyber academies, emergency management institutes, and the United States Army.",
-        "assets/dm-news-equations.webp",
+        "",
         '<a class="dm-pill-white" href="#sec-certs-explorer">Browse 126 Credentials</a>'
         '<a class="dm-pill-ghost" href="#sec-certs-export">Export Summary</a>',
     )
@@ -3699,6 +3916,8 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
         "sameAs": [
             f"{CANON_WWW}/",
             f"{PAPERS_ORIGIN}/",
+            f"{PAPERS_ORIGIN}/llms.txt",
+            f"{PAPERS_ORIGIN}/llms-full.txt",
             "https://github.com/Nicholas-Michael-Kloster",
             "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11",
             "https://www.kb.cert.org/vuls/id/805088",
@@ -4034,6 +4253,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         + head_common(title, desc, is_dark=is_dark)
         + f'  <link rel="canonical" href="{canon}">\n'
         + f'  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{up}llms.txt">\n'
+        + f'  <link rel="alternate" type="text/plain" title="LLMs-Full.txt" href="{up}llms-full.txt">\n'
         + '  <meta property="og:site_name" content="Nuclide Research">\n'
         + '  <meta property="og:type" content="website">\n'
         + f'  <meta property="og:title" content="{esc(title)}">\n'

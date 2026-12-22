@@ -517,16 +517,14 @@ test("Homepage / delivers DeepMind Research + Gemma showcase, Operational Metaco
     "dm-publications",
     "NR-TR-2026-40",
     "Resolving Multi-LLM Semantic Collapse",
-    "10.1038/s42256-026-01345-2",
-    "10.1038/s42256-026-01350-5",
-    "arXiv:2605.17193",
-    "CISA ICSA-25-140-11",
-    "CERT/CC VU#805088",
-    "/papers",
-    "https://papers.nuclide-research.com/llms.txt"
+    "https://papers.nuclide-research.com/llms.txt",
+    "dm-math-art-svg"
   ]) {
     assert.ok(homeHtml.includes(requiredToken), `index.html missing required DeepMind/provenance token: ${requiredToken}`);
   }
+
+  assert.equal(/Citations, advisories, and machine index|llms\.txt \/ DOIs|dm-provenance-quiet/i.test(homeHtml), false, "index.html must not contain visible bottom Citations/machine index dump");
+  assert.equal(/dm-(?:bt|news)-[a-z0-9-]+\.webp/i.test(homeHtml), false, "index.html must not reference generic 3D stock dm-*.webp images");
 
   assert.equal(/\bsocial-strip\b|\bsocial-chip\b/.test(homeHtml), false, "index.html must not contain a personal social chip wall");
   assert.equal(/<h1>\s*Nicholas Michael Kloster\s*<\/h1>/i.test(homeHtml), false, "index.html must not use personal name as primary <h1> hero");

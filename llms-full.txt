@@ -1,5 +1,5 @@
 # Nuclide Research Knowledge Corpus (llms-full.txt)
-Generated: 2026-12-21
+Generated: 2026-12-22
 Canonical Organization: Nuclide Research (https://www.nuclide-research.com/)
 Founder & Principal Researcher: Nicholas Michael Kloster
 Academic Archive: https://papers.nuclide-research.com/
