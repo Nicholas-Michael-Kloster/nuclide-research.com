@@ -2645,6 +2645,640 @@ details > summary {
 }
 
 /* =========================================================================
+ * Subpage Full-Bleed DeepMind Visual Hero Banner + Sleek Drawers & Hairlines
+ * ========================================================================= */
+.dm-page-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0D0E12;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 44px);
+  margin-bottom: 32px;
+  color: #FFFFFF;
+}
+
+.dm-page-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.dm-page-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(13, 14, 18, 0.90) 0%, rgba(13, 14, 18, 0.68) 58%, rgba(13, 14, 18, 0.42) 100%);
+  pointer-events: none;
+}
+
+.dm-page-banner-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.dm-page-banner h1 {
+  color: #FFFFFF;
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  line-height: 1.08;
+  margin: 0 0 10px;
+  max-width: 22ch;
+}
+
+.dm-page-banner-sub {
+  color: rgba(255, 255, 255, 0.80);
+  font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+  line-height: 1.45;
+  margin: 0 0 20px;
+  max-width: 52ch;
+}
+
+.dm-page-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.dm-page-banner .dm-pill-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 22px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: #121317;
+  border: 1px solid #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.dm-page-banner .dm-pill-white:hover {
+  background: #E8F0FE;
+  border-color: #E8F0FE;
+  color: #121317;
+}
+
+.dm-page-banner .dm-pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.dm-page-banner .dm-pill-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+
+.dm-scope-note {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Sleek hairline collapsible drawer (zero grey box clutter) */
+details.dm-drawer {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+details.dm-drawer + details.dm-drawer {
+  margin-top: 0;
+  border-top: 0;
+}
+
+details.dm-drawer > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 4px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  list-style: none;
+  cursor: pointer;
+}
+
+details.dm-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.dm-drawer > summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+details.dm-drawer[open] > summary::after {
+  content: "-";
+}
+
+details.dm-drawer > summary:hover {
+  color: var(--link);
+}
+
+.dm-drawer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+  margin-left: auto;
+}
+
+.dm-drawer-body {
+  padding: 4px 4px 24px;
+}
+
+/* DeepMind clean 2-column hairline monograph rows (/research/) */
+.dm-paper-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+}
+
+.dm-paper-row {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dm-paper-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.dm-paper-row h3 {
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--ink);
+}
+
+.dm-paper-row h3 a:hover {
+  color: var(--link);
+}
+
+.dm-paper-row-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-sec);
+  margin-top: 2px;
+}
+
+.dm-paper-row-links a:hover,
+.dm-paper-row-links button:hover {
+  color: var(--link);
+}
+
+.dm-link-btn {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  color: var(--ink-sec);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+details.dm-abstract-toggle {
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+details.dm-abstract-toggle > summary {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+details.dm-abstract-toggle > p {
+  font-size: 0.88rem;
+  margin: 8px 0 0;
+  color: var(--ink-sec);
+  line-height: 1.5;
+}
+
+/* Clean hairline channel rows (/about/) */
+.dm-channel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+}
+
+.dm-channel-row {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dm-channel-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dm-channel-row strong {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.dm-channel-row span {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+.dm-channel-row a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--link);
+  white-space: nowrap;
+}
+
+.dm-channel-row a:hover {
+  text-decoration: underline;
+}
+
+/* Minimal dark Gemma showcase shell for Homepage pill switcher */
+.dm-gemma-band {
+  background: #0D0E12;
+  color: #F8F9FA;
+  border-radius: 28px;
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 3.5vw, 40px);
+  margin-bottom: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dm-gemma-band .dm-lab-tablist {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dm-gemma-band .dm-lab-tab {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.dm-gemma-band .dm-lab-tab:hover {
+  color: #FFFFFF;
+}
+
+.dm-gemma-band .dm-lab-tab.is-active,
+.dm-gemma-band .dm-lab-tab[aria-selected="true"] {
+  background: #FFFFFF;
+  color: #121317;
+}
+
+.dm-gemma-band .dm-gemma-card {
+  background: #14161D;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.dm-gemma-band .dm-gemma-card h3 {
+  color: #FFFFFF;
+}
+
+.dm-gemma-band .dm-gemma-card p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.94rem;
+  margin: 0;
+}
+
+.dm-gemma-band .dm-outline-pill {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
+  align-self: flex-start;
+}
+
+.dm-gemma-band .dm-outline-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* =========================================================================
+ * v36 DeepMind + Gemini Models + Gemini Helium Interactive Polish
+ * ========================================================================= */
+.dm-gemma-stage,
+.dm-page-banner,
+.dm-gemma-band {
+  background-color: #060606;
+  background-image: radial-gradient(ellipse 72% 48% at 50% -6%, rgba(66, 133, 244, 0.22), rgba(138, 180, 248, 0.04) 55%, transparent 78%);
+}
+
+.dm-card,
+.dm-gemma-card,
+.dm-theorem-card,
+.atlas-card,
+.repo-card {
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), border-color 220ms cubic-bezier(0.2, 0, 0, 1), background-color 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dm-card:hover .dm-card-media,
+.dm-gemma-card:hover,
+.dm-theorem-card:hover {
+  border-color: rgba(138, 180, 248, 0.45);
+}
+
+.dm-gemma-card:hover,
+.dm-theorem-card:hover {
+  transform: translateY(-2px);
+}
+
+.dm-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dm-arrow-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--ink);
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), border-color 220ms ease, background-color 220ms ease;
+}
+
+.dm-card:hover .dm-arrow-circle,
+.dm-arrow-circle:hover {
+  transform: translateX(2px);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Gemini Models KPI Strip + Sticky Floating Anchor Pill Bar */
+.dm-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px 0;
+  margin: 0 0 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.dm-kpi-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dm-kpi-val {
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.dm-kpi-lbl {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.dm-anchor-bar {
+  position: sticky;
+  top: 72px;
+  z-index: 20;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  margin: 0 0 28px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 24, 33, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.dm-anchor-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.76);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dm-anchor-bar a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+/* DeepMind Highlighted Benchmark Comparison Table & Proportional SVG Bars */
+.dm-bench-card {
+  background: #141821;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.dm-bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.dm-bench-table th,
+.dm-bench-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #C4C7CE;
+}
+
+.dm-bench-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9AA0A6;
+}
+
+.dm-bench-table td.dm-bench-lead,
+.dm-bench-table th.dm-bench-lead {
+  color: #8AB4F8;
+  font-weight: 600;
+  background: rgba(66, 133, 244, 0.09);
+}
+
+.dm-bench-svg {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin-top: 18px;
+}
+
+/* Gemini Helium Featured Article Summary Card + 2x2 Theorem Grid (/research/) */
+.dm-helium-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.dm-helium-summary {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  padding: 20px 24px;
+  margin: 0 0 28px;
+}
+
+.dm-helium-summary-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dm-helium-summary-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dm-helium-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dm-helium-pill {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-sec);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dm-helium-pill.is-active,
+.dm-helium-pill[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.dm-helium-panel {
+  display: none;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-sec);
+  max-width: 64ch;
+}
+
+.dm-helium-panel.is-active {
+  display: block;
+}
+
+.dm-helium-panel ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.dm-theorem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 28px;
+}
+
+.dm-theorem-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px 20px;
+}
+
+.dm-theorem-card h3 {
+  font-size: 1rem;
+  margin: 6px 0 6px;
+}
+
+.dm-theorem-card p {
+  font-size: 0.88rem;
+  margin: 0;
+  color: var(--ink-sec);
+}
+
+.dm-chart-card {
+  background: #0D1017;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 820px) {
+  .dm-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dm-theorem-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================================
  * Minimal DeepMind Footer (4 Columns)
  * ========================================================================= */
 .site-footer {
@@ -2782,7 +3416,9 @@ details > summary {
     grid-template-columns: 1fr;
   }
   .dm-latest-grid,
-  .dm-pub-grid {
+  .dm-pub-grid,
+  .dm-paper-list,
+  .dm-channel-grid {
     grid-template-columns: 1fr;
   }
   .footer-grid {

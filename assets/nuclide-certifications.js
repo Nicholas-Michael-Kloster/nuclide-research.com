@@ -949,7 +949,7 @@
     {
       "agency": "military",
       "agencyLabel": "Federal Bureau of Investigation InfraGard",
-      "title": "Former Member, Missouri - Kansas City Chapter",
+      "title": "Former Member, Critical Infrastructure Security Partnership",
       "domain": "Professional Membership",
       "status": "completed"
     },

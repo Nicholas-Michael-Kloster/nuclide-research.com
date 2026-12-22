@@ -3278,8 +3278,52 @@
     renderTable();
   }
 
+  function initHeliumArticleControls() {
+    var tabGroups = document.querySelectorAll("[data-helium-summary]");
+    for (var g = 0; g < tabGroups.length; g += 1) {
+      (function (group) {
+        var btns = group.querySelectorAll("[data-helium-summary-tab]");
+        var panels = group.querySelectorAll("[data-helium-summary-panel]");
+        function activate(key) {
+          for (var i = 0; i < btns.length; i += 1) {
+            var on = btns[i].getAttribute("data-helium-summary-tab") === key;
+            btns[i].classList.toggle("is-active", on);
+            btns[i].setAttribute("aria-selected", on ? "true" : "false");
+          }
+          for (var j = 0; j < panels.length; j += 1) {
+            var show = panels[j].getAttribute("data-helium-summary-panel") === key;
+            panels[j].classList.toggle("is-active", show);
+            panels[j].setAttribute("aria-hidden", show ? "false" : "true");
+          }
+        }
+        for (var k = 0; k < btns.length; k += 1) {
+          (function (btn) {
+            btn.addEventListener("click", function () {
+              activate(btn.getAttribute("data-helium-summary-tab") || "general");
+            });
+          })(btns[k]);
+        }
+      })(tabGroups[g]);
+    }
+
+    var copyLinks = document.querySelectorAll("[data-copy-link]");
+    for (var c = 0; c < copyLinks.length; c += 1) {
+      (function (btn) {
+        var def = (btn.textContent || "Copy link").trim();
+        btn.addEventListener("click", function () {
+          var targetUrl = btn.getAttribute("data-copy-link") || window.location.href;
+          copyToClipboard(targetUrl, function (ok) {
+            btn.textContent = ok ? "Copied" : "Copy failed";
+            window.setTimeout(function () { btn.textContent = def; }, 1600);
+          });
+        });
+      })(copyLinks[c]);
+    }
+  }
+
   function bootAll() {
     initEditorialShortcuts();
+    initHeliumArticleControls();
     initAtlasSwitcher();
     initEquationLab();
     initMonographArchive();

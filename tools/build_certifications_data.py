@@ -340,7 +340,7 @@ MILITARY_AND_AFFILIATIONS = [
     ("Department of Homeland Security, Cybersecurity and Infrastructure Security Agency, and State of Louisiana", "GETS / WPS", "Louisiana Program Administrator, Government Emergency Telecommunications Service and Wireless Priority Service", "Emergency Telecom", "2021-2023", "Statewide Military Admin"),
     ("Information Technology Disaster Resource Center", "ITDRC-DR", "Disaster Recovery Volunteer", "Disaster Response", "2020-2024", "4 Years Volunteer"),
     ("National Fire Protection Association", "NFPA", "Recognized Member in Good Standing", "Professional Membership", "2024-11-30", "Member"),
-    ("Federal Bureau of Investigation InfraGard", "InfraGard-KC", "Former Member, Missouri - Kansas City Chapter", "Professional Membership", "2024", "Former Member"),
+    ("Federal Bureau of Investigation InfraGard", "InfraGard-MO", "Former Member, Critical Infrastructure Security Partnership", "Professional Membership", "2024", "Former Member"),
     ("Federal Emergency Management Agency", "FEMA-SID", "Registered Student Identification Holder (Emergency Management Institute and Center for Domestic Preparedness)", "Emergency Management", "Active", "Registered"),
 ]
 
