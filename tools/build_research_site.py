@@ -2529,7 +2529,7 @@ def body_ablation(ctx: Ctx) -> str:
         "ABL\u2200TION",
         "",
         "",
-        '<a class="dm-pill-white" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/tag/v3.11.0" target="_blank" rel="noopener noreferrer">Download</a>'
+        '<a class="dm-pill-white" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/tag/v3.12.0" target="_blank" rel="noopener noreferrer">Download v3.12.0</a>'
         '<a class="dm-pill-ghost" href="#sec-ablation-explorer">Explore</a>',
     )
 
@@ -3202,7 +3202,7 @@ def body_zoe(ctx: Ctx) -> str:
         "Zoe",
         "",
         "",
-        '<a class="dm-pill-white" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Download v1.0.0</a>'
+        '<a class="dm-pill-white" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Download v1.1.0</a>'
         '<a class="dm-pill-ghost" href="#zoe-ch-1">Explore</a>'
         '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub</a>',
     )
@@ -3710,9 +3710,9 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
             code="Reference",
         ),
         card(
-            "Zoe v1.0.0",
-            "Installable Python CLI (`zoe gate`, `zoe sisters`, `zoe start`) and portable Linux, Windows, and macOS desktop bundles.",
-            f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Download v1.0.0 {ARROW}</a>',
+            "Zoe v1.1.0",
+            "Installable Python CLI (`zoe gate`, `zoe bandpass`, `zoe verify-protocol`, `zoe spine`, `zoe start`) and portable Linux, Windows, and macOS desktop bundles.",
+            f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Download v1.1.0 {ARROW}</a>',
             code="Release",
         ),
         card(
