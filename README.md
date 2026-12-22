@@ -64,12 +64,34 @@ node --test tests/*.test.mjs
 /home/cowboy/security-tools/bin/python3 tests/playwright_audit.py
 /home/cowboy/security-tools/bin/python3 scripts/audit_llm_visibility.py --fail-on-error
 
-# 3. Compile < 485 KB Google Sites embeds and publish non-destructively via Brave CDP (:9222)
+# 3. Compile < 485 KB Google Sites embeds and publish non-destructively via Chrome/Brave CDP (:9222)
 /home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/build_v51_google_sites_embeds.py
-/home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/update_single_embed_google_sites.py --slugs home,portfolio,projects,ai-infra,ablation,zoe,research,equations,about,capabilities,evidence,certifications
+/home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/update_single_embed_google_sites.py \
+  --slugs home,portfolio,projects,ai-infra,ablation,zoe,research,equations,about,capabilities,evidence,certifications \
+  --launch-chrome-cdp
+# update_single_embed_google_sites.py flags:
+#   --slugs             Comma-separated route slugs (default: ablation,home)
+#   --strip-chrome / --no-strip-chrome  Strip native outer Google Sites chrome before publishing (default: True)
+#   --cdp-url           Chrome/Brave CDP endpoint (default: http://127.0.0.1:9222)
+#   --launch-chrome-cdp Launch Chrome on :9222 from a read-only /tmp/ profile snapshot if CDP is unreachable
+#   --nav-mode          Navigation mode: Top or Side (default: Top)
+#   --nav-color         Navigation color: Transparent or Black (default: Transparent)
+#   --skip-live-verify  Skip post-publish live .QTKDff absence verification
+
+# 4. Standalone Google Sites outer-chrome stripper and live verification
+/home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/strip_google_sites_chrome.py \
+  --publish --launch-chrome-cdp --verify-live
+# strip_google_sites_chrome.py flags:
+#   --publish           Publish via safe_publish_and_confirm after stripping chrome
+#   --cdp-url           Chrome/Brave CDP endpoint (default: http://127.0.0.1:9222)
+#   --launch-chrome-cdp Launch Chrome on :9222 from a read-only /tmp/ profile snapshot if CDP is unreachable
+#   --nav-mode          Navigation mode: Top or Side (default: Top)
+#   --nav-color         Navigation color: Transparent or Black (default: Transparent)
+#   --verify-live       Verify live https://www.nuclide-research.com/ DOM after stripping/publishing
+#   --log-dir           Diagnostics and publish screenshot directory (default: /tmp/nuclide-sites-publish-v51)
 ```
 
-Use `update_single_embed_google_sites.py` rather than full-purge `publish_nuclide_google_sites.py` so native `/papers/*` and overview routes remain intact.
+Use `update_single_embed_google_sites.py` rather than full-purge `publish_nuclide_google_sites.py` so native `/papers/*` and overview routes remain intact. Both `update_single_embed_google_sites.py` and `strip_google_sites_chrome.py` publish via `safe_publish_and_confirm`, which never re-injects native `Site name` or Logo chrome.
 
 ## AI Discovery Files
 
