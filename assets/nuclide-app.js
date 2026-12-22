@@ -427,10 +427,126 @@
       }
     }
 
+    function initHomeProofBench() {
+      var root = document.querySelector("[data-dm-proof-bench]");
+      if (!root) return;
+      var tabs = root.querySelectorAll("[data-dm-proof]");
+      var svgEl = document.getElementById("dm-proof-svg");
+      var kpisEl = document.getElementById("dm-proof-kpis");
+      var noteEl = document.getElementById("dm-proof-note");
+      if (!tabs.length || !svgEl || !kpisEl || !noteEl) return;
+
+      var MODES = {
+        entropy: {
+          mood: "slide-1",
+          row1Label: "Shannon H(p) on 65% winner (N=151,936)",
+          row1W: 380,
+          row1Color: "#F28B82",
+          row1Val: "6.96 bits (4.39x)",
+          row2Label: "Accessible Volume A_0.05 & Quartic Sharpness",
+          row2W: 118,
+          row2Color: "#4285F4",
+          row2Val: "A = 1 | Phi_4 = 0.6500 (LOCAL COMMIT)",
+          foot: "3-way tie H = 1.585 bits; Shannon panics 4.39x while quartic stays invariant.",
+          kpis: [
+            { v: "4.39x", l: "Shannon false panic" },
+            { v: "17% \u2192 79%", l: "Zero-cost local routing" },
+            { v: "19 models", l: "30 to 250,002 tokens" }
+          ],
+          note: "Across 19 public models in next-token-predictability, tail mass inflates Shannon entropy on confident winners. Quartic sharpness suppresses tail dust at O(N^-3) with zero log() calls."
+        },
+        collapse: {
+          mood: "slide-2",
+          row1Label: "Softmax Closed Loop (T=1.0, 300 rounds)",
+          row1W: 34,
+          row1Color: "#F28B82",
+          row1Val: "Vendi 0.370 | 45.85% tail leak",
+          row2Label: "Cluster Bandpass KKT + Bicameral Gate (EQ-09 o EQ-15)",
+          row2W: 316,
+          row2Color: "#34A853",
+          row2Val: "Vendi 5.855 | 0.00% tail leak",
+          foot: "Bicameral Gate halts dead closed loops (96.3% cut) to trigger retrieval.",
+          kpis: [
+            { v: "0.00%", l: "Sub-floor tail leak" },
+            { v: "5.855", l: "Coherent Vendi score" },
+            { v: "96.3%", l: "Dead rounds halted" }
+          ],
+          note: "Projecting Capped-Tsallis Bandpass KKT onto active-subgraph Laplacian heat-trace clusters stops synonym-splitting collapse and eliminates high-temperature tail gibberish."
+        },
+        clones: {
+          mood: "slide-3",
+          row1Label: "3 Same-Backbone Debug Clones (p=0.70, D_3=0)",
+          row1W: 310,
+          row1Color: "#F28B82",
+          row1Val: "78.4% error (+8.4 pts)",
+          row2Label: "Cross-Family THM-15 + Counterfactual Audit (EQ-16)",
+          row2W: 112,
+          row2Color: "#4285F4",
+          row2Val: "D_K > 0.21 | blind spots flagged",
+          foot: "Theorem 4: 3-voter clone majority amplifies error by p(1-p)(2p-1) > 0.",
+          kpis: [
+            { v: "70% \u2192 78.4%", l: "Clone error amplification" },
+            { v: "D_K > 0", l: "Cross-family tension" },
+            { v: "4 / 4", l: "SymPy zero-residual proofs" }
+          ],
+          note: "Running parallel debuggers on one backbone reinforces shared blind spots. Kloster-Jensen disagreement D_K, EQ-16 counterfactual checks, and Kevlar isolation close all three open-loop gaps."
+        }
+      };
+
+      function renderProofMode(key, shiftMood) {
+        var m = MODES[key] || MODES.entropy;
+        for (var i = 0; i < tabs.length; i += 1) {
+          var isAct = (tabs[i].getAttribute("data-dm-proof") || "") === key;
+          tabs[i].classList.toggle("is-active", isAct);
+          tabs[i].setAttribute("aria-selected", isAct ? "true" : "false");
+        }
+        clearNode(svgEl);
+        var t1 = makeSvgEl("text", { x: 0, y: 22, fill: "#9AA0A6", "font-family": "ui-monospace,monospace", "font-size": 11 });
+        t1.textContent = m.row1Label;
+        svgEl.appendChild(t1);
+        svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 32, width: m.row1W, height: 20, rx: 10, fill: m.row1Color }));
+        var v1 = makeSvgEl("text", { x: Math.min(416, m.row1W + 12), y: 46, fill: m.row1Color, "font-family": "ui-monospace,monospace", "font-size": 11.5, "font-weight": 600 });
+        v1.textContent = m.row1Val;
+        svgEl.appendChild(v1);
+
+        var t2 = makeSvgEl("text", { x: 0, y: 88, fill: "#E8EAED", "font-family": "ui-monospace,monospace", "font-size": 11 });
+        t2.textContent = m.row2Label;
+        svgEl.appendChild(t2);
+        svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 98, width: m.row2W, height: 20, rx: 10, fill: m.row2Color }));
+        var v2 = makeSvgEl("text", { x: Math.min(344, m.row2W + 12), y: 112, fill: "#E8EAED", "font-family": "ui-monospace,monospace", "font-size": 11.5, "font-weight": 600 });
+        v2.textContent = m.row2Val;
+        svgEl.appendChild(v2);
+
+        var ft = makeSvgEl("text", { x: 0, y: 144, fill: "#80868B", "font-family": "ui-monospace,monospace", "font-size": 10 });
+        ft.textContent = m.foot;
+        svgEl.appendChild(ft);
+
+        clearNode(kpisEl);
+        for (var k = 0; k < m.kpis.length; k += 1) {
+          var box = makeEl("div", "dm-proof-kpi");
+          box.appendChild(makeEl("span", "dm-proof-kpi-val", m.kpis[k].v));
+          box.appendChild(makeEl("span", "dm-proof-kpi-lbl", m.kpis[k].l));
+          kpisEl.appendChild(box);
+        }
+        noteEl.textContent = m.note;
+        if (shiftMood && m.mood) setCausticMood(m.mood);
+      }
+
+      for (var t = 0; t < tabs.length; t += 1) {
+        (function (tab) {
+          tab.addEventListener("click", function () {
+            renderProofMode(tab.getAttribute("data-dm-proof") || "entropy", true);
+          });
+        })(tabs[t]);
+      }
+      renderProofMode("entropy", false);
+    }
+
     initDeepMindCarousel();
     initDeepMindLabTabs();
     initDeepMindThemeToggle();
     initDeepMindHeroSearch();
+    initHomeProofBench();
   }
 
   /* 1. Home Quick-Atlas Switcher */
@@ -611,6 +727,12 @@
       } else if (presetKey === "tail100k") {
         pairs = [{ p: 0.65, count: 1 }, { p: 0.35 / 100000, count: 100000 }];
         plotBars = [{ label: "win", p: 0.65 }, { label: "t1", p: 0.004 }, { label: "t2", p: 0.004 }, { label: "..", p: 0.004 }, { label: "100k", p: 0.004 }];
+      } else if (presetKey === "qwen151k") {
+        pairs = [{ p: 0.65, count: 1 }, { p: 0.35 / 151935, count: 151935 }];
+        plotBars = [{ label: "win", p: 0.65 }, { label: "t1", p: 0.003 }, { label: "t2", p: 0.003 }, { label: "..", p: 0.003 }, { label: "152k", p: 0.003 }];
+      } else if (presetKey === "cysec") {
+        pairs = [{ p: 0.032, count: 1 }, { p: 0.024, count: 1 }, { p: 0.019, count: 1 }, { p: 0.015, count: 2 }, { p: 0.895 / 30517, count: 30517 }];
+        plotBars = [{ label: "x1", p: 0.032 }, { label: "x2", p: 0.024 }, { label: "x3", p: 0.019 }, { label: "x4", p: 0.015 }, { label: "30.5k", p: 0.004 }];
       } else {
         pairs = [{ p: 0.92, count: 1 }, { p: 0.04, count: 1 }, { p: 0.02, count: 1 }, { p: 0.01, count: 2 }];
         plotBars = [{ label: "x1", p: 0.92 }, { label: "x2", p: 0.04 }, { label: "x3", p: 0.02 }, { label: "x4", p: 0.01 }, { label: "x5", p: 0.01 }];
