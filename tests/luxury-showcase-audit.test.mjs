@@ -133,7 +133,9 @@ const ALLOWED_PUBLIC_REPOS = [
   "Ablation-Tool",
   "Chalkboard",
   "papers-nuclide-research",
-  "multi-llm-semantic-collapse"
+  "multi-llm-semantic-collapse",
+  "scyther-protocol-verification",
+  "Zoe-Master"
 ];
 
 const ALLOWED_GITHUB_URL_RE = new RegExp(
@@ -294,7 +296,7 @@ test("All 40 papers (#01..#40), 17 equations (eq01..eq17), 180 tools (148 archiv
     assert.ok(portfolioHtml.includes(socUrl), `portfolio/index.html missing social URL ${socUrl}`);
   }
 
-  for (let i = 1; i <= 40; i += 1) {
+  for (let i = 1; i <= 41; i += 1) {
     const pad = String(i).padStart(2, "0");
     const dataPaperRe = new RegExp(`(?:#${pad}\\b|\\b${pad}-|\\bid:\\s*["']${pad}["'])`);
     assert.ok(dataPaperRe.test(dataJs), `assets/nuclide-data.js missing paper #${pad}`);
@@ -501,7 +503,7 @@ test("Gate 2 regression invariants: clean llms*.txt, untrimmed ai-infra wires/po
 
   const dataJsRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const paperIds = [...dataJsRaw.matchAll(/\bid:\s*["'](\d{2})["']/g)].map((m) => m[1]);
-  assert.equal(new Set(paperIds).size, 40, "assets/nuclide-data.js must contain 40 distinct papers");
+  assert.equal(new Set(paperIds).size, 41, "assets/nuclide-data.js must contain 41 distinct papers");
   const eqIds = [...dataJsRaw.matchAll(/\bid:\s*["'](eq\d{2})["']/gi)].map((m) => m[1].toLowerCase());
   assert.equal(new Set(eqIds).size, 17, "assets/nuclide-data.js must contain 17 distinct equations");
 

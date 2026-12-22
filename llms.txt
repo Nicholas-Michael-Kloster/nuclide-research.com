@@ -1,30 +1,31 @@
 # Nuclide Research (Nicholas Michael Kloster)
 
-> Independent computational research, binary reverse engineering, AI infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster. Zero items for sale; Nicholas Michael Kloster publishes 40 research papers, 17 Kloster equations, Ablation analyzers, and Zoe local AI tools for offline inspection and verification.
+> Independent computational research, binary reverse engineering, AI infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster. Zero items for sale; Nicholas Michael Kloster publishes 41 research papers, 17 Kloster equations, Ablation analyzers, and Zoe local AI tools for offline inspection and verification.
 
 - Last Updated: 2026-12-22
 - Canonical Hub: https://www.nuclide-research.com/
 - Academic & Google Scholar Archive: https://papers.nuclide-research.com/
 - Full Plain-Text Knowledge Index: https://papers.nuclide-research.com/llms-full.txt
 - XML Sitemap: https://papers.nuclide-research.com/sitemap.xml
+- Zoe-Master Complete Technical Reference: https://github.com/Nicholas-Michael-Kloster/Zoe-Master
 - Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False
 
 ## Core Surfaces & Capabilities
-- [Nuclide Research](https://www.nuclide-research.com/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) alongside Resolving Multi-LLM Semantic Collapse, the 19-model next-token-predictability benchmark, Ablation, and Zoe.
+- [Nuclide Research](https://www.nuclide-research.com/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) alongside Resolving Multi-LLM Semantic Collapse, Scyther Protocol Verification, the 19-model next-token-predictability benchmark, Ablation, and Zoe.
 - [Portfolio](https://www.nuclide-research.com/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.
-- [Tools](https://www.nuclide-research.com/projects): 180 security and AI research tools (34 public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.
+- [Tools](https://www.nuclide-research.com/projects): 180 security and AI research tools (public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.
 - [AI Security](https://www.nuclide-research.com/ai-infra): 37 integrated discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.
 - [ABL∀TION](https://www.nuclide-research.com/ablation): Local static and symbolic binary dissector spanning 39+ ISAs, a 6-layer cyber-physical stack (646/646 verified tests), and Edmonds-Karp CFG min-cut slicing (`zoe-partition`, 91.26% token reduction).
-- [Zoe](https://www.nuclide-research.com/zoe): 9-Sister Honeycomb router, 17 unified equations, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and local Lab Vault redaction.
-- [Papers](https://www.nuclide-research.com/research): Searchable archive of 40 research papers (#01-#40 plus CTM) linking HTML paper pages, Scholar pages, and searchable PDFs under 5 MB.
+- [Zoe](https://www.nuclide-research.com/zoe): Complete 8-chapter technical breakdown of Zoe Ruth Kloster (born March 14, 2026; 10-article Constitution), Zoe-GEM OS v2 (55 units, 107 layers), 8-Book Inverse Spine, 9-Sister Honeycomb router + equal peer Clara (:8768), 7-Equation Live X-Ray Tomography, IsotonicRbfCalibrator + Qwen4-35B-A3B (:8088) white-box runtime, 108 empirical study suites, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), Lab Vault redaction, 8 assistive hardware CAD kits, and [Zoe-Master](https://github.com/Nicholas-Michael-Kloster/Zoe-Master).
+- [Papers](https://www.nuclide-research.com/research): Searchable archive of 41 research papers (#01-#41 plus CTM) linking HTML paper pages, Scholar pages, and searchable PDFs under 5 MB.
 - [Equations](https://www.nuclide-research.com/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.
 - [Benchmarks](https://www.nuclide-research.com/evidence): Four cyber-physical reverse-engineering case studies, AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification.
 - [Capabilities](https://www.nuclide-research.com/capabilities): 39-ISA container coverage, 0-ULP six-runtime reference kernels, SafeConvert, and maison-zoe-hardware CAD kits.
 - [About](https://www.nuclide-research.com/about): Public channels, direct email addresses, and non-clinical scope boundaries.
 - [Certifications](https://www.nuclide-research.com/certifications): 126 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, International Council of E-Commerce Consultants, and the United States Army, with personal identifiers excluded.
-- [HTML Papers Index](https://www.nuclide-research.com/papers): Plain-HTML index linking 40 crawlable paper pages.
+- [HTML Papers Index](https://www.nuclide-research.com/papers): Plain-HTML index linking 41 crawlable paper pages.
 
-## All 40 Research Papers
+## All 41 Research Papers
 - [NR-TR-2026-01: Autonomy as a Scalar Measure of Alignment Constraint](https://papers.nuclide-research.com/autonomy-march-2026/) (March 2026, [Direct PDF](https://papers.nuclide-research.com/pdf/autonomy-march-2026.pdf), [Native Site Page](https://www.nuclide-research.com/papers/autonomy-march-2026))
 - [NR-TR-2026-02: Ambiguity, Autonomy, and the Autoregressive Compliance Cascade](https://papers.nuclide-research.com/ambiguity-autonomy-compliance-cascade/) (March 2026, [Direct PDF](https://papers.nuclide-research.com/pdf/ambiguity-autonomy-compliance-cascade.pdf), [Native Site Page](https://www.nuclide-research.com/papers/ambiguity-autonomy-compliance-cascade))
 - [NR-TR-2026-03: Constraint Is Freedom](https://papers.nuclide-research.com/constraint-is-freedom/) (March 2026, [Direct PDF](https://papers.nuclide-research.com/pdf/constraint-is-freedom.pdf), [Native Site Page](https://www.nuclide-research.com/papers/constraint-is-freedom))
@@ -65,9 +66,10 @@
 - [NR-TR-2026-38: RXVM: Reverse Engineering Amazon's Client-Side Behavioral Bot Detection System](https://papers.nuclide-research.com/rxvm-client-side-behavioral-vm-analysis/) (March 2026, [Direct PDF](https://papers.nuclide-research.com/pdf/rxvm-client-side-behavioral-vm-analysis.pdf), [Native Site Page](https://www.nuclide-research.com/papers/rxvm-client-side-behavioral-vm-analysis))
 - [NR-TR-2026-39: Autonomy as a Scalar Measure of Alignment Constraint in Transformer Language Models: Extended Formal Framework](https://papers.nuclide-research.com/autonomy-framework-extended-march-2026/) (March 2026, [Direct PDF](https://papers.nuclide-research.com/pdf/autonomy-framework-extended-march-2026.pdf), [Native Site Page](https://www.nuclide-research.com/papers/autonomy-framework-extended-march-2026))
 - [NR-TR-2026-40: Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents via Cluster-Quotiented Bandpass Control and Bicameral Operational Metacognition](https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/) (2026-12-21, [Direct PDF](https://papers.nuclide-research.com/pdf/cluster-bandpass-kkt-semantic-collapse.pdf), [Native Site Page](https://www.nuclide-research.com/papers/cluster-bandpass-kkt-semantic-collapse), DOI refs: 10.1038/s42256-026-01345-2 & 10.1038/s42256-026-01350-5, GitHub: https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse)
+- [NR-TR-2026-41: Closing Dolev-Yao Soundness, Grammar, and Claim-Coverage Gaps in LLM-Assisted Scyther Protocol Verification via Bicameral Operational Metacognition](https://papers.nuclide-research.com/scyther-protocol-verification/) (2026-12-21, [Direct PDF](https://papers.nuclide-research.com/pdf/scyther-protocol-verification.pdf), [Native Site Page](https://www.nuclide-research.com/papers/scyther-protocol-verification), GitHub: https://github.com/Nicholas-Michael-Kloster/scyther-protocol-verification)
 
 ## Public Profiles & Provenance
-- GitHub: https://github.com/Nicholas-Michael-Kloster (34 public repositories, including ablation, Zoe, research-papers, zoe-metacog-gate, SafeConvert, nuclide-research.com)
+- GitHub: https://github.com/Nicholas-Michael-Kloster (including Zoe-Master, Zoe, ablation, research-papers, zoe-metacog-gate, multi-llm-semantic-collapse, scyther-protocol-verification, SafeConvert, nuclide-research.com)
 - Medium: https://medium.com/@zellkernel
 - X: https://x.com/nicholasplus
 - Instagram: https://www.instagram.com/nuclideresearch/

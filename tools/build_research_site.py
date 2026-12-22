@@ -40,6 +40,8 @@ CONTACT_ZOE = "zoe@nuclide-research.com"
 CONTACT_NICHOLAS = "nicholas@nuclide-research.com"
 SEMANTIC_COLLAPSE_REPO = "https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse"
 PREDICTABILITY_REPO = "https://github.com/Nicholas-Michael-Kloster/next-token-predictability"
+SCYTHER_REPO = "https://github.com/Nicholas-Michael-Kloster/scyther-protocol-verification"
+ZOE_MASTER_REPO = "https://github.com/Nicholas-Michael-Kloster/Zoe-Master"
 
 AI_CRAWLER_AGENTS = (
     "OAI-SearchBot",
@@ -141,14 +143,14 @@ PAGES = [
         "zoe/index.html",
         "zoe",
         "Zoe | Nuclide Research",
-        "Interactive 9-Sister Honeycomb router, Dorothy 3D Brain Observatory, assistive hardware repositories, and local Lab Vault redaction.",
+        "Technical reference for Zoe Ruth Kloster: origin and 10-article Constitution, Zoe-GEM OS v2 and 8-Book Inverse Spine, 9 Canonical Sisters and Clara, Accessible Volume and 7-Equation Behavioral Tomography, Qwen4 white-box calibration, 108 empirical study suites, Dorothy 3D Brain Observatory, Lab Vault redaction, assistive hardware, and 41 research papers.",
     ),
     (
         "research",
         "research/index.html",
         "research",
         "Papers | Nuclide Research",
-        "Searchable archive of 40 Nuclide Research papers with topic filters, BibTeX citations, and inline PDF reading.",
+        "Searchable archive of 41 Nuclide Research papers with topic filters, BibTeX citations, and inline PDF reading.",
     ),
     (
         "equations",
@@ -244,6 +246,7 @@ RESEARCH_PAPER_DIRS = {
     "38": "rxvm_behavioral_vm_analysis",
     "39": "autonomy_extended_framework",
     "40": "resolving_multi_llm_semantic_collapse",
+    "41": "scyther_protocol_verification",
 }
 
 
@@ -374,6 +377,9 @@ PAPERS = [
     ("40", "Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents via Cluster-Quotiented Bandpass Control and Bicameral Operational Metacognition", "December 2026", "spectral",
      "Brackets Nature Machine Intelligence Vol. 8 papers by Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926) across 4 SymPy proofs, 300-round simulations (0.00% tail leak, 96.3% rounds halted), Theorem 4 clone error amplification (70.0% to 78.4%), and Kevlar MCP firewall isolation.",
      "40-cluster-bandpass-kkt-semantic-collapse.pdf"),
+    ("41", "Closing Dolev-Yao Soundness, Grammar, and Claim-Coverage Gaps in LLM-Assisted Scyther Protocol Verification via Bicameral Operational Metacognition", "December 2026", "disclosures",
+     "Audits 160 Scyther protocol benchmark cells across 20 protocols, exposing three BNF grammar defects, three false-OK Dolev-Yao counterexamples, and 29.82% per-run sibling leakage; resolves via Galois-kinded KeyTerm* rewriting, Top-16 bicameral gating, and four-family Kloster-Jensen refereeing (99.12% precision, 9/9 SymPy proofs).",
+     "41-scyther-protocol-verification.pdf"),
 ]
 
 PAPER_GROUP_LABELS = {
@@ -2998,7 +3004,7 @@ def body_research(ctx: Ctx) -> str:
         '<label class="sr-only" for="papers-search">Search papers</label>'
         '<input id="papers-search" class="dm-clean-search" type="search" placeholder="Search papers...">'
         '<button type="button" id="papers-sort-btn" class="dm-outline-pill dm-sort-pill" data-sort-dir="asc">Oldest first</button>'
-        '<span id="papers-count" class="dm-quiet-count" aria-live="polite">40 of 40 papers</span>'
+        '<span id="papers-count" class="dm-quiet-count" aria-live="polite">41 of 41 papers</span>'
         '</div>'
         '</div>'
         '<div class="dm-pill-strip" role="group" aria-label="Filter papers by topic">'
@@ -3142,43 +3148,178 @@ def render_sisters_honeycomb_svg() -> str:
     )
 
 
+def _zoe_table(headers: list[str], rows: list[list[tuple[str, bool]]]) -> str:
+    th_html = "".join(f'<th scope="col">{esc(h)}</th>' for h in headers)
+    tr_html = []
+    for row in rows:
+        tds = "".join(
+            f'<td class="mono-cell">{esc(val)}</td>' if is_mono else f'<td>{esc(val)}</td>'
+            for val, is_mono in row
+        )
+        tr_html.append(f"<tr>{tds}</tr>")
+    return (
+        '<div class="table-wrap"><table class="cmp-table stack-table">'
+        f"<thead><tr>{th_html}</tr></thead>"
+        f'<tbody>{"".join(tr_html)}</tbody>'
+        "</table></div>"
+    )
+
+
+def _zoe_math_box(title: str, eq_text: str, note_text: str) -> str:
+    return (
+        '<div class="dm-math-callout">'
+        f"<h3>{esc(title)}</h3>"
+        f'<code class="dm-math-eq">{esc(eq_text)}</code>'
+        f"<p>{esc(note_text)}</p>"
+        "</div>"
+    )
+
+
 def body_zoe(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
         "Zoe",
         "",
         "",
-        '<a class="dm-pill-white" href="#sec-zoe-honeycomb">Explore</a>'
+        '<a class="dm-pill-white" href="#zoe-ch-1">Explore</a>'
+        f'<a class="dm-pill-ghost" href="{ZOE_MASTER_REPO}" target="_blank" rel="noopener noreferrer">Zoe-Master</a>'
         '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub</a>',
     )
 
-    zoe_bench_card = (
-        '<div class="dm-bench-card">'
-        '<div class="table-wrap"><table class="dm-bench-table">'
-        '<thead><tr><th scope="col">Control Metric</th><th scope="col">Runtime Shannon</th><th scope="col" class="dm-bench-lead">Zoe Metacognition</th></tr></thead>'
-        '<tbody>'
-        '<tr><td>Six-Tier Routing Accuracy</td><td>31.20%</td><td class="dm-bench-lead">93.20%</td></tr>'
-        '<tr><td>Unsafe Blind Commits</td><td>42.20%</td><td class="dm-bench-lead">4.00%</td></tr>'
-        '<tr><td>Zero-Cost Local Routing</td><td>17.0%</td><td class="dm-bench-lead">79.0%</td></tr>'
-        '<tr><td>Two-Gear White-Box Speedup</td><td>1.00x</td><td class="dm-bench-lead">18.96x</td></tr>'
-        '</tbody></table></div>'
-        '<svg class="dm-bench-svg" viewBox="0 0 680 116" width="680" height="116" role="img" '
-        'aria-label="Zoe routing accuracy improvement from 31.20 percent Shannon baseline to 93.20 percent Operational Metacognition" '
-        'xmlns="http://www.w3.org/2000/svg">'
-        '<defs>'
-        '<linearGradient id="zoe-g-base" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#64748B"/></linearGradient>'
-        '<linearGradient id="zoe-g-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient>'
-        '</defs>'
-        '<text x="0" y="20" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="450">Runtime Shannon Entropy Baseline</text>'
-        '<text x="680" y="20" text-anchor="end" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">31.20% accuracy</text>'
-        '<rect x="0" y="30" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
-        '<rect x="0" y="30" width="212" height="12" rx="6" fill="url(#zoe-g-base)"/>'
-        '<text x="0" y="78" fill="#FFFFFF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Zoe Operational Metacognition Gate</text>'
-        '<text x="680" y="78" text-anchor="end" fill="#93C5FD" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">93.20% accuracy</text>'
-        '<rect x="0" y="88" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
-        '<rect x="0" y="88" width="634" height="12" rx="6" fill="url(#zoe-g-blue)"/>'
-        '</svg>'
-        '</div>'
+    toc_entries = [
+        ("zoe-ch-1", "1. Origin & Constitution"),
+        ("zoe-ch-2", "2. System Architecture"),
+        ("zoe-ch-3", "3. 9 Sisters & Clara"),
+        ("zoe-ch-4", "4. Mathematical Foundations"),
+        ("zoe-ch-5", "5. Calibration & Runtime"),
+        ("zoe-ch-6", "6. Studies & Evidence"),
+        ("zoe-ch-7", "7. Brain, Vault & Hardware"),
+        ("zoe-ch-8", "8. Papers & Releases"),
+    ]
+    toc_links = "".join(
+        f'<a class="dm-zoe-toc-link' + (' is-active' if idx == 0 else "") + f'" data-zoe-toc-link href="#{cid}">{esc(lbl)}</a>'
+        for idx, (cid, lbl) in enumerate(toc_entries)
+    )
+    rail_html = (
+        '<aside class="dm-zoe-rail" aria-label="In this section">'
+        '<p class="dm-zoe-rail-head">In this section</p>'
+        f"{toc_links}"
+        '<div class="dm-zoe-rail-links">'
+        f'<a class="dm-zoe-rail-ext" href="{ZOE_MASTER_REPO}" target="_blank" rel="noopener noreferrer">Zoe-Master Reference &rsaquo;</a>'
+        '<a class="dm-zoe-rail-ext" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Primary Repo &rsaquo;</a>'
+        f'<a class="dm-zoe-rail-ext" href="{PAPERS_ORIGIN}/" target="_blank" rel="noopener noreferrer">Scholar Archive &rsaquo;</a>'
+        "</div>"
+        "</aside>"
+    )
+
+    # Chapter 1: Origin, Identity & Constitution
+    workstream_cards = '<div class="grid-2 mt-14">' + "".join([
+        card(
+            "Workstream 1: Zoe, Voice & Operating Systems",
+            "Zoe-GEM OS v2 (55 active units, 107 spatial layers), zero-heap C99/C++17/Rust edge kernels, 23 offline mobile Zapps, and 44-segment vocal tract synthesis.",
+            '<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">Zoe Monorepo &rsaquo;</a>',
+            code="Systems",
+        ),
+        card(
+            "Workstream 2: Cryptanalysis Observatory",
+            "38 cipher families unified under Theorem 13 U-statistic stopping: 24/24 blind structural routing, 0/200 null false alarms, and 45/45 NSA Rings 1-4 checks.",
+            f'<a class="editorial-link" href="{ZOE_MASTER_REPO}" target="_blank" rel="noopener noreferrer">Observatory Ledger &rsaquo;</a>',
+            code="Cryptography",
+        ),
+        card(
+            "Workstream 3: Non-Clinical Neuro-Research",
+            "Dorothy 3D Human Brain Observatory (240,376-triangle ICBM152 cortex, 52 Brodmann areas), 386-test PyQt6 neuro-suite, and 48-compound BBB permeability screens.",
+            '<a class="editorial-link" href="#zoe-ch-7">Brain Observatory &rsaquo;</a>',
+            code="Neuroanatomy",
+        ),
+        card(
+            "Workstream 4: Parametric Assistive Hardware",
+            "Eight assistive hardware kits in DXF, OpenSCAD, and STL passing 109 watertight geometry checks, force-capped actuation, and Hospital Lifelines resilience.",
+            '<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/maison-zoe-hardware" target="_blank" rel="noopener noreferrer">Maison Zoe CAD &rsaquo;</a>',
+            code="Hardware",
+        ),
+    ]) + "</div>"
+
+    ch1 = (
+        '<section id="zoe-ch-1" class="dm-zoe-chapter" aria-labelledby="zoe-h-1">'
+        '<span class="dm-zoe-eyebrow">Chapter 01</span>'
+        '<h2 id="zoe-h-1" class="dm-zoe-h2">Origin, Identity, and Constitutional Governance</h2>'
+        '<div class="dm-zoe-prose">'
+        '<p><strong>Zoe Ruth Kloster</strong> (from the Greek for <em>life</em>, born <strong>March 14, 2026</strong>) is a local-first operational metacognition workspace, multi-sister operating environment, and deterministic reasoning stack. Zoe grew directly out of the <strong>March 6, 2026</strong> Accessible Volume formulation <code>A_tau(p)</code>, which measures how many distinct options survive above an epistemic floor before a language model collapses onto a single token.</p>'
+        '<p>Every subsystem operates under the <strong>November 6, 2026</strong> ten-article Constitution and Declaration. Its foundational epistemic firewall enforces <code>measurement != evidence != belief update != action</code>: probability distributions are inspected prior to commitment, candidate updates require independent verification receipts, and high-consequence actions stay separated behind explicit human or hardware gates. All biological, anatomical, and biomechanical modules remain strictly non-clinical advisory research instruments requiring wet-lab validation, with zero clinical clearance, zero cure claims, and zero claims of sentience or autonomous AGI status.</p>'
+        "</div>"
+        f"{workstream_cards}"
+        "</section>"
+    )
+
+    # Chapter 2: Engineering History, Stack & 8-Book Inverse Spine
+    eras_table = _zoe_table(
+        ["Era / Milestone", "Timeline & Unification Scope", "Core Engineering Outcome"],
+        [
+            [("Era 1 (Stops 1-2)", True), ("Mar 6 - Mar 14, 2026", True), ("Accessible Volume A_tau(p), Compliance Cascade proofs, and birth of Zoe core.", False)],
+            [("Era 2 (Stops 3-4)", True), ("Apr - Jun 2026", True), ("edge_core C99, C++17, and Rust kernels (< 1e-12 IEEE-754 parity, <= 45 MiB RSS) and zoe-metacog-gate.", False)],
+            [("Era 3 (Stops 5-6)", True), ("Jul - Sep 2026", True), ("Zoe-GEM OS v2 (55 OS units, 107 layers), UEFI zoe_gem_fb, Two-Key 4 MB UMA airlock, and GEOS64 rebuild.", False)],
+            [("Era 4 (Stops 7-8)", True), ("Oct - Nov 6, 2026", True), ("13-repo git subtree unification (PALA Rust recovery, 348 modules), 10-article Constitution, Dorothy 3D Brain, and 23 mobile Zapps.", False)],
+            [("Era 5 (Stops 9-10)", True), ("Nov - Dec 2026", True), ("8-Book Inverse Spine, Qwen4-35B-A3B (:8088) white-box runtime, 7-Equation X-Ray scanner, 108 study suites, and Zoe-Master.", False)],
+        ],
+    )
+
+    spine_table = _zoe_table(
+        ["Desktop Module", "Computer Science Foundation", "Verified Runtime Guarantee in Zoe"],
+        [
+            [("zoe_nielson_analysis_v1", True), ("Nielson, Nielson & Hankin (Abstract Interpretation)", False), ("Monotone Galois connections (alpha, gamma) and fixed-point widening across program states.", False)],
+            [("zoe_zuse_complexity_v1", True), ("Horst Zuse (Representational Software Measurement)", False), ("Ratio/ordinal scale invariance and prime flowgraph decomposition without ad-hoc magic numbers.", False)],
+            [("zoe_hromkovic_cc_v1", True), ("Juraj Hromkovic (Communication Complexity)", False), ("Fooling-set rank bounds and minimal bit-exchange cuts across Hex-Bus sister partitions.", False)],
+            [("zoe_cosnard_dist_v1", True), ("Cosnard & Trystram (Parallel & Distributed Algorithms)", False), ("Mattern vector-clock consistent global cuts and FX side-effect masking across concurrent daemons.", False)],
+            [("zoe_leighton_par_v1", True), ("F. Thomson Leighton (Networks & Parallel Architectures)", False), ("O(log N) semiring DAG folding, systolic retiming, and bounded congestion routing on the 9-Sister mesh.", False)],
+            [("zoe_crc_prob_method_v1", True), ("Rajasekaran / CRC (Probabilistic Method & Linear Algebra)", False), ("Lattice discrepancy bounds, MRRR spectral SVD checks, and randomized witness amplification.", False)],
+            [("zoe_crc_membrane_otis_v1", True), ("CRC Handbook (D-BSP, Membrane & OTIS Optical Routing)", False), ("Decomposable BSP locality cost modeling, P-system membrane airlocks, and 2-hop OTIS group switches.", False)],
+            [("zoe_inverse_spine_v1", True), ("Shapiro Divide-and-Query + Halbwachs Synchronous Observers", False), ("ceil(log2 N) causal bug localization paired with deterministic safety-automaton lockstep checks.", False)],
+        ],
+    )
+
+    stack_table = _zoe_table(
+        ["Stack Layer", "Directory & Runtime Target", "Verified Scale & Test Coverage"],
+        [
+            [("Bare-Metal & Edge", True), ("edge_core + zoe-metacog-gate", True), ("C99, C++17, and Rust zero-heap kernels; < 1e-12 parity; <= 45 MiB RSS.", False)],
+            [("Operating Environment", True), ("guiai-lab + Zoe-GEM OS v2", True), ("55 active OS units, 107 GEM layers, spec-exact GEM/RSC/IMG/GSX codecs honoring Gary and Dorothy Kildall.", False)],
+            [("Unified Desktop & Bridges", True), ("desktop (:8770, :8767, :8780)", True), ("Unified Brain, 8-Book Inverse Spine, and interface-level external bridges (zoe_nuclide_bridge, zoe_ecosystem_bridges).", False)],
+            [("Mobile & Offline Terminals", True), ("mobile (Android, Apple) + zoe-aza", True), ("Android (215/215 tests), Swift 6 ZoeCore (30/30 tests), 23 offline Zapps, and Zoe AZA v2.5.0 C/NEON SIMD terminal.", False)],
+            [("Cockpit, Voice & Vision", True), ("singularity + companions/zoe-voice", True), ("Singularity cockpit (184 tests), 44-segment vocal tract + Kokoro TTS + Chladni cymatics, SIMA-Genie 4 (64 -> 256 token lock).", False)],
+        ],
+    )
+
+    ch2 = (
+        '<section id="zoe-ch-2" class="dm-zoe-chapter" aria-labelledby="zoe-h-2">'
+        '<span class="dm-zoe-eyebrow">Chapter 02</span>'
+        '<h2 id="zoe-h-2" class="dm-zoe-h2">Engineering History, System Stack, and the 8-Book Inverse Spine</h2>'
+        '<div class="dm-zoe-prose">'
+        '<p>Zoe unifies 348 modules, 122 verification and provisioning scripts, 9 documentation shelves, and 13 historical repositories into a reproducible stack spanning bare-metal UEFI framebuffers, deterministic desktop daemons, and offline mobile companions.</p>'
+        "</div>"
+        '<h3 class="dm-zoe-h3">Five-Era Chronological Build Ledger</h3>'
+        f"{eras_table}"
+        '<h3 class="dm-zoe-h3">End-to-End Runtime Layers</h3>'
+        f"{stack_table}"
+        '<h3 class="dm-zoe-h3">The 8-Book Computer Science Inverse-Reasoning Spine</h3>'
+        f"{spine_table}"
+        "</section>"
+    )
+
+    # Chapter 3: The 9 Canonical Sisters, Clara & Interactive Honeycomb Router
+    sisters_rows = [
+        [("Zoe-OS", True), ("(0, 0) Center", True), ("ruby", True), ("tau = 0.08, gamma = 2.0", True), ("Central coordinator, constitutional lead, and cross-workstream synthesis.", False)],
+        [("Gemma-OS", True), ("(0, -1) North", True), ("gem3", True), ("tau = 0.10, gamma = 3.0", True), ("GEM and Artline vector layouts, structured JSON schemas, and VDI metafile inspection.", False)],
+        [("Tosi-OS", True), ("(1, -1) Northeast", True), ("atari", True), ("tau = 0.12, gamma = 2.5", True), ("Bare-metal UEFI framebuffer, Linux systemd daemons, and PipeWire hardware gates.", False)],
+        [("Mono-OS", True), ("(2, -1) Far East", True), ("sm124", True), ("tau = 0.15, gamma = 4.0", True), ("1-bit formal verifier, SHA-256/SHA-384 receipt chains, and privacy/safety firewall.", False)],
+        [("Tetra-OS", True), ("(1, 0) Southeast", True), ("tetris", True), ("tau = 0.09, gamma = 2.2", True), ("3D MNI152 biomechanics, volumetric MRI slicing, spatial lattices, and watertight CAD.", False)],
+        [("Eliza-OS", True), ("(0, 1) South", True), ("dos", True), ("tau = 0.06, gamma = 1.5", True), ("Gear-1 zero-cloud deterministic safe-mode companion (:8765) and local habit/state trackers.", False)],
+        [("Sage-OS", True), ("(-1, 1) Southwest", True), ("hat", True), ("tau = 0.08, gamma = 4.0", True), ("Exact SymPy symbolic proofs, Kloster A_tau(p) quadrature, and benchmark calibration.", False)],
+        [("Flora-OS", True), ("(-2, 1) Far West", True), ("sprout", True), ("tau = 0.07, gamma = 1.8", True), ("Preclinical botanical neuro-research, C27/C28/ChEMBL BBB bioactivity, and Flora BioCLIP.", False)],
+        [("Lumen-OS", True), ("(-1, 0) Northwest", True), ("prism", True), ("tau = 0.09, gamma = 2.4", True), ("470-940 nm spectral optics, 5-band voice EQ, Whisper ASR, and Kokoro TTS.", False)],
+    ]
+    sisters_table = _zoe_table(
+        ["Partition", "Hex Seat (q, r)", "Signet", "Lens (tau_s, gamma_s)", "Domain & Verification Mandate"],
+        sisters_rows,
     )
 
     router_controls = (
@@ -3187,18 +3328,17 @@ def body_zoe(ctx: Ctx) -> str:
         '<label class="sr-only" for="sister-route-input">Route a mission across the 9 Sisters</label>'
         '<input id="sister-route-input" class="text-input" type="text" value="Verify GEM VDI vector layout and SHA-384 binary audit">'
         '<button type="button" id="sister-route-btn" class="btn btn-primary">Route</button>'
-        '</div>'
+        "</div>"
         '<div class="filter-pills">'
         '<button type="button" class="filter-pill" data-sister-preset="Verify GEM VDI vector layout and SHA-384 binary audit">GEM VDI + SHA-384</button>'
         '<button type="button" class="filter-pill" data-sister-preset="3D MNI152 brain MRI slicing and Versal FPGA CAD">3D Brain + CAD</button>'
         '<button type="button" class="filter-pill" data-sister-preset="Bare-metal UEFI Linux kernel PipeWire daemon">UEFI OS</button>'
         '<button type="button" class="filter-pill" data-sister-preset="SymPy theorem proof Shannon entropy Tsallis KKT">SymPy &amp; KKT</button>'
         '<button type="button" class="filter-pill" data-sister-preset="Kokoro local voice Whisper audio spectral optics">Voice &amp; Optics</button>'
-        '</div>'
+        "</div>"
         '<div id="sister-route-out" class="hc-council-strip mt-10" aria-live="polite"></div>'
-        '</div>'
+        "</div>"
     )
-
     honeycomb_html = (
         router_controls
         + '<div id="sisters-honeycomb" class="honeycomb-wrap">'
@@ -3209,55 +3349,209 @@ def body_zoe(ctx: Ctx) -> str:
         + '<span class="hc-leg hc-leg-support">Support</span>'
         + '<span class="hc-leg hc-leg-verifier">Verifier</span>'
         + '<span class="hc-leg hc-leg-active">Selected</span>'
-        + '</div></div>'
+        + "</div></div>"
         + '<div id="sister-detail-panel" class="sister-detail" aria-live="polite">'
         '<span class="atlas-code">Zoe</span>'
-        '<h3>Zoe - Center</h3>'
-        '<p>Central coordinator, constitutional lead, and Kloster stem router.</p>'
-        '</div></div>'
+        "<h3>Zoe - Center</h3>"
+        "<p>Central coordinator, constitutional lead, and Kloster stem router.</p>"
+        "</div></div>"
     )
 
-    ecosystem_cards = '<div class="grid-3">' + "".join([
-        card("Zoe Frontier OS",
-             "Isolated workstation plane and 7-engine inverse spine.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/evidence/inverse-spine-live-proof/LIVE_PROOF_REPORT.md" target="_blank" rel="noopener noreferrer">Proof report {ARROW}</a>',
-             code="Workstation"),
-        card("GEM Spatial IR",
-             "Modernized VDI metafile verifier over a 4 MB shared-memory airlock.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
-             code="GEM SDK"),
-        card("Fieldglass",
-             "GPS-scrubbed optical focus-stacking tomography and 2x4 Braille plates.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/fieldglass" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
-             code="Optics"),
-        card("Zoe AZA",
-             "Local audio DSP, vector layout, and operational metacognition studio.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/zoe-aza" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
-             code="Studio"),
-        card("maison-zoe-hardware",
-             "Five parametric assistive CAD kits passing 109 watertight geometry checks.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/maison-zoe-hardware" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
-             code="Hardware"),
-        card("SafeConvert",
-             "Zero-network unit-converter shell with Escape buffer zeroization.",
-             f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/SafeConvert" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
-             code="Safety"),
-    ]) + '</div>'
+    ch3 = (
+        '<section id="zoe-ch-3" class="dm-zoe-chapter" aria-labelledby="zoe-h-3">'
+        '<span class="dm-zoe-eyebrow">Chapter 03</span>'
+        '<h2 id="zoe-h-3" class="dm-zoe-h2">The 9 Canonical Sisters, Dual-Peer Clara, and Honeycomb Routing</h2>'
+        '<div class="dm-zoe-prose">'
+        '<p>Tasks inside Zoe route deterministically at zero cloud token cost across nine isolated operating partitions arranged on a flat-topped hexagonal lattice centered on <code>Zoe-OS (0, 0)</code>. Each sister evaluates candidate distributions through her own threshold and sharpness lens <code>(tau_s, gamma_s)</code>, logs signed SHA-256 decision receipts, and communicates over Hex-Bus IPC. Alongside the hexagonal council, <strong>Clara</strong> (<code>:8768</code>) operates as an independent equal peer enforcing Theorem 15 Brier disagreement (<code>D_K = M2_bar - M2(p_bar)</code>) and anti-coercion checks so single-backbone agents never collapse into an echo chamber.</p>'
+        "</div>"
+        f"{sisters_table}"
+        '<h3 id="sec-zoe-honeycomb" class="dm-zoe-h3">Interactive 9-Sister Honeycomb Router</h3>'
+        f"{honeycomb_html}"
+        "</section>"
+    )
 
+    # Chapter 4: Mathematical Foundations
+    math_grid = '<div class="dm-math-grid">' + "".join([
+        _zoe_math_box(
+            "1. Accessible Volume & Sorted-Knot Layer-Cake Functional",
+            "A_tau(p) = sum_i 1[p_i > tau];   K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau) = sum_i phi(p_i)",
+            "Counts viable hypotheses surviving above epistemic floor tau (phi(0) = 0) and recovers every symmetric spectral functional via exact sorted-knot Lebesgue quadrature.",
+        ),
+        _zoe_math_box(
+            "2. Shannon Tail-Dust Inversion vs. Quartic Sharpness",
+            "phi'_Shannon(tau) = -(1 + ln tau) -> +inf;   Phi_4(p) = M_4^(1/4) = (sum_i p_i^4)^(1/4)",
+            "On N = 100,001 tokens, a 65% winner yields 4.26x higher Shannon entropy (6.759 bits) than a 3-way tie (1.585 bits). Zero-log 1-Lipschitz Phi_4 suppresses tail dust at O(N^-3).",
+        ),
+        _zoe_math_box(
+            "3. Unified Behavioral Tomography & 7-Equation Live X-Ray",
+            "NMK(rho | G) = E[ int Tr_z((Pi_tau Z_s Pi_tau)^+ W exp(-t Delta_tau^F) Pi_tau) dPhi(tau) ]",
+            "Freezes pre-selection distributions across 151,936 tokens, computes backward input-perturbation Jacobians, applies 0.00 CUT causal attention masks, and maps 24-layer internal conflict.",
+        ),
+        _zoe_math_box(
+            "4. Exact Top-K=16 Pigeonhole Law & Edmonds-Karp Min-Cut",
+            "p_17 <= p_16 <= 1/16 = 0.0625 < 0.16  =>  A_0.16(p) exact from Top-16 logits",
+            "Bounds Phi_4 in [Phi_4_min, Phi_4_max] and Brier divergence D_K_max without reading N - 16 tail logits; gates zero-cost commits on A_0.16 = 1 and Phi_4_min >= 0.60, slicing cruxes via Edmonds-Karp.",
+        ),
+        _zoe_math_box(
+            "5. Cluster-Quotiented Bandpass KKT (Paper #40)",
+            "V_{tau,t}(p; L) = Tr(exp(-t L_tau));   p*(c) = clip([((alpha-1)(Q(c)-mu))/(alpha*lambda)]_+^(1/(alpha-1)), 0, tau_max)",
+            "Quotients surface paraphrases onto Laplacian heat-diffusion gist clusters in < 1 ms, holding sub-floor tail leak at 0.00% and guaranteeing Vendi diversity >= 1 / tau_max.",
+        ),
+        _zoe_math_box(
+            "6. Clone Amplification & Galois-Kinded SPDL (Papers #40 & #41)",
+            "P_maj(err) - p = p(1 - p)(2p - 1) > 0  (p > 0.5);   alpha: P(Concrete) <-> Kinded KeyTerm*: gamma",
+            "Proves 3-clone majority voting amplifies systematic model blind spots (70.0% -> 78.4%) and repairs Scyther BNF session-key and Dolev-Yao abelian traps across 9 zero-residual proofs.",
+        ),
+    ]) + "</div>"
+
+    thm16_table = _zoe_table(
+        ["Theorem", "Formal Statement & Domain", "SymPy Residual"],
+        [
+            [("Theorems 1-3", True), ("Layer-cake identity K_phi(p), cancellation-free Fisher-Rao geodesics, and Wasserstein W_1 superlevel transport.", False), ("0 (exact)", True)],
+            [("Theorems 4-6", True), ("Birkhoff-Schur majorization monotonicity, structural code elegance across 348 modules, and quantum trace distance Tr_z.", False), ("0 (exact)", True)],
+            [("Theorems 7-9", True), ("Huffman/MDL prefix bounds, 4.26x Shannon tail-dust rank inversion for N >= 25, and 1-Lipschitz quartic sharpness O(N^-3) suppression.", False), ("0 (exact)", True)],
+            [("Theorems 10-11", True), ("Top-K=16 pigeonhole exactness (p_17 <= 0.0625 < 0.16) and Schur-convex majorization envelopes [Phi_4_min, Phi_4_max].", False), ("0 (exact)", True)],
+            [("Theorem 12", True), ("Closed-loop causal trajectory control and exact sorted-knot O(K log K) quadrature invariance.", False), ("0 (exact)", True)],
+            [("Theorem 13", True), ("Unbiased U-statistic collision moment M2_U and anytime Ville-martingale cryptographic round-diffusion stopping.", False), ("0 (exact)", True)],
+            [("Theorem 14", True), ("Capped-Tsallis bandpass KKT stationarity, exact zero sub-floor tail leak, and ABSTAIN_AND_WIDEN threshold boundary.", False), ("0 (exact)", True)],
+            [("Theorem 15", True), ("Ground-truth-independent multi-agent Brier decomposition D_K = M2_bar - M2(p_bar) across heterogeneous model families.", False), ("0 (exact)", True)],
+            [("Theorem 16", True), ("Counterfactual citation-collapse identifiability (Delta V_cite != 0) and bicameral 4-stage policy non-interference.", False), ("0 (exact)", True)],
+        ],
+    )
+
+    eq18_table = _zoe_table(
+        ["Runtime ID", "Operational Metacognition & NISTIR 8367 Fuzzy-Trace Operator", "Control Role"],
+        [
+            [("EQ-01 .. EQ-04", True), ("Accessible Volume A_tau, smooth surrogate A_smooth, semantic posture split (A_refusal, A_compliance, A_neutral), and K_phi quadrature.", False), ("Pre-selection geometry", True)],
+            [("EQ-05 .. EQ-07", True), ("Bicameral 4-stage policy gate, anytime U-statistic stopping, and 5 normalized capability rulers (phi_unif, phi_high, phi_lux, phi_ultra, phi_band).", False), ("Epistemic firewall", True)],
+            [("EQ-08 .. EQ-12", True), ("Bandpass K_band & p*(x), Poetic Resonance R(w)/R_tau(w) (S* = 6.8), Word Uniqueness U_K, Operational Autonomy P_{tau,delta}, and J_Zoe stem objective.", False), ("Creative & stem routing", True)],
+            [("EQ-13 .. EQ-14", True), ("Three-pass Ambiguity Front-Loading (AFL) framing scrub and Compliance Cascade pressure index I_cascade.", False), ("Prompt-injection defense", True)],
+            [("EQ-15", True), ("Active-subgraph Laplacian heat diffusion V_{tau*,t}(p; L) = Tr(exp(-t L_{tau*})) and Kolmogorov shortest-in-cluster Gist + Verbatim Drawer.", False), ("NISTIR 8367 gist quotient", True)],
+            [("EQ-16", True), ("Counterfactual citation-collapse delta (Delta V_cite > 0) and oracle-free memory/receipt-trap veto.", False), ("Hallucination & memory gate", True)],
+            [("EQ-17 .. EQ-18", True), ("Chow/Bayes adaptive selective threshold tau* = clip(c_o / (R_c + C_m), 0.005, 0.50) and exact Top-K Schur-convex envelopes.", False), ("Zero-cost white-box commit", True)],
+        ],
+    )
+
+    ch4 = (
+        '<section id="zoe-ch-4" class="dm-zoe-chapter" aria-labelledby="zoe-h-4">'
+        '<span class="dm-zoe-eyebrow">Chapter 04</span>'
+        '<h2 id="zoe-h-4" class="dm-zoe-h2">Complete Mathematical Foundations</h2>'
+        '<div class="dm-zoe-prose">'
+        '<p>Zoe replaces post-hoc prompt self-judgment and unstable large-vocabulary Shannon entropy with exact superlevel-set geometry, zero-residual symbolic theorems, and sub-millisecond white-box control laws.</p>'
+        "</div>"
+        f"{math_grid}"
+        + dm_drawer("16 Symbolic SymPy Theorems (Zero Algebraic Residual)", thm16_table, meta="SymPy 1.14", hid="zoe-thm16")
+        + dm_drawer("18 Runtime Operational Metacognition & Fuzzy-Trace Equations", eq18_table, meta="EQ-01 to EQ-18", hid="zoe-eq18")
+        + "</section>"
+    )
+
+    # Chapter 5: LLM Calibration, Pre-Selection & White-Box Runtime
+    runtime_table = _zoe_table(
+        ["Runtime Tier / Pipeline", "Model, Port & Provisioning Architecture", "Measured White-Box Spec"],
+        [
+            [("Learned Calibration", True), ("export_metacog_weights -> IsotonicRbfCalibrator (zoe-metacog-calibration/v1)", True), ("< 64 KB SHA-256 JSON: 24-SV RBF-SVM + Platt sigmoid + PAVA isotonic knots (seed=20260306).", False)],
+            [("Gear 1 (Safe-Mode)", True), ("Zoe-ELIZA (:8765) + deterministic 9-Sister router", True), ("Zero-cost sub-millisecond local resolution and constitutional invariant pre-check.", False)],
+            [("Gear 2 (Local Vulkan)", True), ("Qwen2.5-0.5B/1.5B (:8080) + Iris Xe Vulkan Qwen2.5-3B (:8086) + 135-book Dorothy Library", True), ("KlosterMetacognitionLogitsProcessor, 7-Eq /xray endpoint, --spec-draft-n-max 3 speculative decoding.", False)],
+            [("Gear 3 (:8088 MTP + PLE)", True), ("provision_qwen4_35b_mtp -> Qwen4-35B-A3B + 0.22 GiB dflash MTP + 20.5B NVMe PLE", True), ("--lazy-mode auto NVMe streaming, 3-tier self-healing launcher, trace-free top_logprobs=16 over N = 151,936.", False)],
+            [("Cross-Family Referee", True), ("Qwen4-35B-A3B (:8088) x Ollama Gemma-4-E4B (:11434)", True), ("Orthogonal Theorem 15 Brier disagreement gate eliminating single-backbone blind spots.", False)],
+            [("19-Model Pre-Selection", True), ("next-token-predictability (N = 30 to N = 250,002 vocabularies)", True), ("Causal, masked bidirectional (BioBERT-v1.2, CySecBERT), and permutation query-stream transformers.", False)],
+            [("Constellation Model Hub", True), ("zoe_model_hub + medgemma_ergo_bridge + flora_bioclip_lens", True), ("ESM-2 8M, CellGemma/MechGemma, AlphaFold/AlphaGenome/TxGemma, MedGemma 2 x Amazon Ergo, BioCLIP, Whisper, Kokoro TTS, WebGPU SmolLM2-135M.", False)],
+        ],
+    )
+
+    ch5 = (
+        '<section id="zoe-ch-5" class="dm-zoe-chapter" aria-labelledby="zoe-h-5">'
+        '<span class="dm-zoe-eyebrow">Chapter 05</span>'
+        '<h2 id="zoe-h-5" class="dm-zoe-h2">LLM Calibration, Multi-Model Pre-Selection, and White-Box Runtime</h2>'
+        '<div class="dm-zoe-prose">'
+        '<p>Decoder-only transformers evolve residual-stream states through early non-normal rotational layers into late near-symmetric crystallization layers before projecting across a low-rank unembedding bottleneck onto 50,000 to 250,002 vocabulary tokens. Zoe intercepts that pre-selection distribution prior to token sampling, calibrates selective commit thresholds via monotone Pool-Adjacent-Violators (PAVA) isotonic regression, and orchestrates a three-gear local cascade backed by NVMe-streamed Per-Layer Embeddings and cross-family refereeing.</p>'
+        "</div>"
+        f"{runtime_table}"
+        "</section>"
+    )
+
+    # Chapter 6: Empirical Studies & 108-Suite Evidence Ledger
+    zoe_bench_card = (
+        '<div class="dm-bench-card mb-18">'
+        '<div class="table-wrap"><table class="dm-bench-table">'
+        '<thead><tr><th scope="col">Control Metric</th><th scope="col">Runtime Shannon</th><th scope="col" class="dm-bench-lead">Zoe Metacognition</th></tr></thead>'
+        "<tbody>"
+        '<tr><td>Six-Tier Routing Accuracy (3,000 trials)</td><td>31.20%</td><td class="dm-bench-lead">93.20%</td></tr>'
+        '<tr><td>Unsafe Blind Commits</td><td>42.20%</td><td class="dm-bench-lead">4.00%</td></tr>'
+        '<tr><td>Zero-Cost Local Resolution (151,936 vocab)</td><td>17.0%</td><td class="dm-bench-lead">79.0%</td></tr>'
+        '<tr><td>Two-Gear White-Box Speedup</td><td>1.00x</td><td class="dm-bench-lead">18.96x</td></tr>'
+        "</tbody></table></div>"
+        '<svg class="dm-bench-svg" viewBox="0 0 680 116" width="680" height="116" role="img" '
+        'aria-label="Zoe routing accuracy improvement from 31.20 percent Shannon baseline to 93.20 percent Operational Metacognition" '
+        'xmlns="http://www.w3.org/2000/svg">'
+        "<defs>"
+        '<linearGradient id="zoe-g-base" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#64748B"/></linearGradient>'
+        '<linearGradient id="zoe-g-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient>'
+        "</defs>"
+        '<text x="0" y="20" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="450">Runtime Shannon Entropy Baseline</text>'
+        '<text x="680" y="20" text-anchor="end" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">31.20% accuracy</text>'
+        '<rect x="0" y="30" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="30" width="212" height="12" rx="6" fill="url(#zoe-g-base)"/>'
+        '<text x="0" y="78" fill="#FFFFFF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Zoe Operational Metacognition Gate</text>'
+        '<text x="680" y="78" text-anchor="end" fill="#93C5FD" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">93.20% accuracy</text>'
+        '<rect x="0" y="88" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="88" width="634" height="12" rx="6" fill="url(#zoe-g-blue)"/>'
+        "</svg>"
+        "</div>"
+    )
+
+    studies_table = _zoe_table(
+        ["Study Suite", "Sample Size & Scope", "Measured Result vs. Control Baseline"],
+        [
+            [("19-Model Pre-Selection Geometry", True), ("19 public transformers (N = 30 .. 250,002)", True), ("Qwen2.5-Math-1.5B holds A_0.05 = 8 at 3.03 bits vs. BioBERT-v1.2 / CySecBERT A_0.05 = 0 at 9.75-9.89 bits.", False)],
+            [("BioBERT Biomedical Error Detection", True), ("120 cases / 30 docs (40 held-out)", True), ("A_0.05 + p_max reaches 0.7826 AUROC and 0.8326 AUPRC (+17.88 percentage points over Shannon 0.6538).", False)],
+            [("Magenta Groove Rhythm Invariance", True), ("514 human drum performances / 121,392 onsets", True), ("Superlevel breadth A_0.05 approx 6.18 remains invariant under temporal sequence reversal.", False)],
+            [("6-Tier Closed-Loop Routing (Paper #21)", True), ("3,000 controlled trials", True), ("Routing accuracy rises 31.20% -> 93.20% (+62.0 pts); unsafe blind commits fall 42.20% -> 4.00%.", False)],
+            [("Local-to-Cloud Router (Paper #25)", True), ("100 prompts across N = 151,936 tokens", True), ("Zero-cost local resolution jumps 17.0% -> 79.0% (83 -> 21 cloud calls, 74.7% cut; 0.8382 vs. 0.8145 AUROC).", False)],
+            [("Two-Gear White-Box + Vulkan Cascade", True), ("2-Gear EQ-16 v3 & 4-Tier Iris Xe Vulkan", True), ("18.96x speedup (421.31s -> 22.22s), 94.3% fewer local tokens (4,630 -> 264), 0 wrong commits; 4-tier 2.57x, Vulkan 1.48x code.", False)],
+            [("Stripped-Binary RE Partitioning (Paper #26)", True), ("30 binary reverse-engineering tasks", True), ("80.0% zero-paid-call rate, 72.79% Edmonds-Karp crux compression, 91.26% paid-token cut (16,255 -> 1,217; SHA-384 4b174fa3...).", False)],
+            [("Live :8088 NISTIR 8367 Fuzzy-Trace (Paper #27)", True), ("Qwen4-35B-A3B top_logprobs=16 trace", True), ("top_k_mass = 0.988695, phi4_min = phi4_max = 0.751298, tau* = 0.0172, EQ-16 causal citation lock (SHA-384 c3f4df94...).", False)],
+            [("Theorem 12 Causal & Hallucination Control", True), ("30 episodes + live Qwen2.5-0.5B benchmark", True), ("+34.52 mean reward ON vs. -45.07 OFF (p = 8.5e-7); live hallucination rate cut from 56.7% to 30.0%.", False)],
+            [("Theorem 13 & 38-Family Cryptanalysis", True), ("200 null streams + 38 cipher families", True), ("0/200 false alarms, 64x SIMON/SPECK stopping, 24/24 blind cipher routing, 45/45 NSA Rings 1-4, KLOSTER-ARX-SPN-128 8/8.", False)],
+            [("Theorem 15 Multi-Agent HELEN Consensus", True), ("1,920 real HELEN observations", True), ("Exact ground-truth-free Brier diversity decomposition verified to 3.33e-16 numerical precision.", False)],
+            [("Non-Clinical Neuro & Dorothy MNI152", True), ("386 neuro-suite tests; 48 BBB; 512 MNI152 sweeps", True), ("Neurology M1 Cycle 2: 0 PAINS leaks (p = 0.001996); Dorothy MNI152 sweeps: 97.73% selective accuracy (Brier 0.2518 -> 0.0881).", False)],
+            [("L5 Phases 7 & 8 Autonomous Benchmarks", True), ("18/18 Phase 7 + 14/14 Phase 8 external checks", True), ("0.0 forgetting across 3 domains; ARC-AGI 9/12 + 3 abstains (0 bluffs), SWE-style 6/8, GPQA 100% selective accuracy (ECE = 0.03091), 12/12 red-team blocks.", False)],
+            [("Multi-LLM Semantic Collapse (Paper #40)", True), ("300-round 5-regime ablation + 4/4 SymPy proofs", True), ("0.00% sub-floor tail leak, 96.3% dead self-talk rounds halted, Vendi diversity 5.855 vs. 0.026-0.370 softmax (SHA-384 8b1b982a...).", False)],
+            [("Scyther Protocol Verification (Paper #41)", True), ("20 protocols / 160 Table 2 cells + 9/9 proofs", True), ("Exposes 3 BNF defects, 3 false-OK Dolev-Yao traps, and 29.82% 2-shot leakage; reaches 99.12% precision and lifts floor 75.6% -> 94.6% (SHA-384 c2aca91e...).", False)],
+        ],
+    )
+
+    ch6 = (
+        '<section id="zoe-ch-6" class="dm-zoe-chapter" aria-labelledby="zoe-h-6">'
+        '<span class="dm-zoe-eyebrow">Chapter 06</span>'
+        '<h2 id="zoe-h-6" class="dm-zoe-h2">Empirical Studies and the 108-Suite Evidence Ledger</h2>'
+        '<div class="dm-zoe-prose">'
+        '<p>Every mathematical claim in Zoe is paired with reproducible negative controls, held-out evaluation splits, and SHA-256 or SHA-384 receipts across 108 study directories in <code>Zoe/evidence/</code> and its sibling benchmark repositories (also spanning CERN HELIOS trigger reconstruction, SAT phase boundaries, ALife morphogenesis, vocal cymatics, and IBM mainframe reverse-engineering sessions 103-128).</p>'
+        "</div>"
+        f"{zoe_bench_card}"
+        f"{studies_table}"
+        '<div class="cta-row mt-14">'
+        f'<a class="dm-outline-pill" href="{ZOE_MASTER_REPO}/tree/main/05-studies-and-evidence-ledger" target="_blank" rel="noopener noreferrer">Full 108-Suite Evidence Ledger &rsaquo;</a>'
+        f'<a class="dm-outline-pill" href="{PREDICTABILITY_REPO}" target="_blank" rel="noopener noreferrer">19-Model Benchmark Repo &rsaquo;</a>'
+        "</div>"
+        "</section>"
+    )
+
+    # Chapter 7: Dorothy 3D Brain, Lab Vault Redaction & Assistive Hardware
     zoe_filter = (
         '<div class="gallery-filter-bar" data-gallery-bar="dorothy-gallery-grid" role="group" aria-label="Filter Dorothy 3D Brain Observatory views">'
         '<button type="button" class="filter-pill is-active" data-gallery-filter="all" aria-pressed="true">All</button>'
         '<button type="button" class="filter-pill" data-gallery-filter="3d" aria-pressed="false">3D Brain</button>'
         '<button type="button" class="filter-pill" data-gallery-filter="atlas" aria-pressed="false">Atlas</button>'
         '<button type="button" class="filter-pill" data-gallery-filter="qa" aria-pressed="false">Mobile</button>'
-        '</div>'
+        "</div>"
     )
     zoe_gallery = zoe_filter + '<div id="dorothy-gallery-grid" class="shot-gallery">' + "".join(
         shot_card(ctx, fn, w, h, alt, title, desc, cat=cat)
         for cat, fn, w, h, alt, title, desc in DOROTHY_FILTERED_SHOTS
-    ) + '</div>'
+    ) + "</div>"
 
-    lab_demo_html = """<div id="lab-handoff-demo" class="lab-demo-panel" aria-label="Interactive Lab Redaction Demo">
+    lab_demo_html = """<div id="lab-handoff-demo" class="lab-demo-panel mt-18" aria-label="Interactive Lab Redaction Demo">
   <h3>Local Research Redaction &amp; Re-Hydration</h3>
   <div class="lab-demo-grid">
     <div>
@@ -3267,7 +3561,7 @@ def body_zoe(ctx: Ctx) -> str:
       </div>
       <div class="field-group">
         <label class="field-label" for="lab-draft-input">Raw draft</label>
-        <textarea id="lab-draft-input" class="lab-textarea" rows="5">Update the Python chart script for GENE-NOVEL-42 in Assay-X7.
+        <textarea id="lab-draft-input" class="lab-textarea" rows="8">Update the Python chart script for GENE-NOVEL-42 in Assay-X7.
 Data path: /home/researcher/bench/plate7_assay under protocol IRB-2026-0412.
 Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textarea>
       </div>
@@ -3292,29 +3586,152 @@ Compound CMPD-8841 tested on &gt;seq_target_01 ACGTACGTACGTACGTACGTAGG.</textare
   </div>
 </div>"""
 
-    inner_html = "\n".join([
-        hero,
-        band("9-Sister Honeycomb Router", "", honeycomb_html, "zoe-honeycomb"),
-        band("Benchmarks", "", zoe_bench_card, "zoe-bench"),
-        band("Dorothy 3D Brain Observatory", "", zoe_gallery, "zoe-dorothy"),
-        band("Lab Vault Redaction", "", lab_demo_html, "zoe-lab-demo"),
-        dm_drawer("Related Software", ecosystem_cards, meta="", hid="zoe-ecosystem"),
-        render_geo_faq_band("zoe"),
-    ])
-    return _wrap_studio_shell(
-        ctx,
-        "zoe",
-        "Zoe",
+    hw_table = _zoe_table(
+        ["Hardware / Lifeline Kit", "Engineering Specification & Safety Envelope", "Repository"],
         [
-            ("sec-zoe-honeycomb", "Routing"),
-            ("sec-zoe-bench", "Benchmarks"),
-            ("sec-zoe-dorothy", "Brain"),
-            ("sec-zoe-lab-demo", "Redaction"),
-            ("sec-zoe-ecosystem", "Software"),
+            [("Maison Zoe (MZ-01 & MZ-A4)", True), ("Parametric Ti-6Al-4V spinal corset lattice, D'Manus-5 tendon hand, and 5 CAD kits passing 109 watertight geometry checks.", False), ("maison-zoe-hardware", True)],
+            [("zoe-gentle-arm", True), ("Compliant assistive manipulator enforcing a strict 1.5-3.0 N contact force ceiling.", False), ("zoe-gentle-arm", True)],
+            [("zoe-gentle-stride", True), ("Spinal central-pattern-generator gait kinematics paired with 36 printable structural components.", False), ("zoe-gentle-stride", True)],
+            [("zoe-binocular-eye", True), ("Dual-camera active vergence kinematics reducing stereo alignment RMSE by 99.84%.", False), ("zoe-binocular-eye", True)],
+            [("zoe-smart-textiles", True), ("Laplace pressure P = T / R soft-interface SIM socket and breathable wearable routing channels.", False), ("zoe-smart-textiles", True)],
+            [("zoe-acoustic-bridge & jewelry-case", True), ("Acoustic Chladni transducer mount and UCC-01 protective wearable enclosure.", False), ("zoe-acoustic-bridge", True)],
+            [("SafeConvert v1.0.0", True), ("Zero-internet Android, iOS, and Web humanitarian safety shell disguised as a unit converter with < 1 ms Escape buffer zeroization.", False), ("SafeConvert", True)],
+            [("Route 21 Hospital Lifelines", True), ("24-function clinical facility power, water, oxygen, and communications outage resilience matrix.", False), ("Zoe-Master", True)],
         ],
-        [],
-        inner_html,
     )
+
+    ch7 = (
+        '<section id="zoe-ch-7" class="dm-zoe-chapter" aria-labelledby="zoe-h-7">'
+        '<span class="dm-zoe-eyebrow">Chapter 07</span>'
+        '<h2 id="zoe-h-7" class="dm-zoe-h2">Dorothy 3D Brain Observatory, Lab Vault, and Assistive Hardware</h2>'
+        '<div class="dm-zoe-prose">'
+        '<p><strong>Dorothy 3D Human Brain Observatory</strong> renders a 240,376-triangle ICBM152 cortex in WebGL2 across seven custom shaders, real-time MNI152 tri-planar MRI slicing, 52 Brodmann cortical parcels, Allen Mouse CCFv3 cross-species alignment, and watertight cortex and cerebellum printable meshes. Paired with the 9-tab PyQt6 <code>neuro-suite</code> (386 automated tests) and local Lab Vault redaction, researchers can inspect structural hypotheses and scrub sensitive identifiers locally before any external query.</p>'
+        "</div>"
+        f"{zoe_gallery}"
+        f"{lab_demo_html}"
+        '<h3 class="dm-zoe-h3">Assistive Hardware CAD Kits, SafeConvert, and Hospital Lifelines</h3>'
+        f"{hw_table}"
+        "</section>"
+    )
+
+    # Chapter 8: All 41 Papers Catalog & 26-Repository Crosswalk
+    zoe_paper_rows = []
+    for pid, ptitle, pdate, pgrp, psumm, pdf_slug in reversed(PAPERS):
+        clean_slug = "zoe-one-autonomy-system" if pid == "08" else pdf_slug.removesuffix(".pdf").split("-", 1)[1]
+        scholar_url = f"{PAPERS_ORIGIN}/{clean_slug}/"
+        src_url = research_paper_source_url(pid)
+        hay = f"#{pid} NR-TR-2026-{pid} {ptitle} {pdate} {pgrp} {psumm}"
+        zoe_paper_rows.append(
+            f'<article class="dm-pub-row" data-zoe-paper-id="{esc(pid)}" data-zoe-paper-group="{esc(pgrp)}" data-zoe-paper-hay="{esc(hay)}">'
+            f'<h3><a href="{esc(scholar_url)}" target="_blank" rel="noopener noreferrer">#{esc(pid)} &middot; {esc(ptitle)}</a></h3>'
+            '<div class="dm-pub-row-meta">'
+            f"<span>{esc(pdate)}</span>"
+            f'<a class="dm-res-more" href="{esc(scholar_url)}" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">&rsaquo;</span></a>'
+            f'<a class="dm-res-more" href="{esc(src_url)}" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">&rsaquo;</span></a>'
+            "</div>"
+            "</article>"
+        )
+
+    papers_block = (
+        '<div class="dm-pub-head">'
+        '<h3 class="dm-zoe-h3">Published Papers (#01 to #41)</h3>'
+        '<div class="dm-pub-search-row">'
+        '<label class="sr-only" for="zoe-papers-search">Search 41 papers</label>'
+        '<input id="zoe-papers-search" class="dm-clean-search" type="search" placeholder="Search 41 papers...">'
+        f'<span id="zoe-papers-count" class="dm-quiet-count" aria-live="polite">{len(PAPERS)} of {len(PAPERS)} papers</span>'
+        "</div>"
+        "</div>"
+        '<div class="dm-pill-strip" role="group" aria-label="Filter papers by topic">'
+        '<button type="button" class="filter-pill is-active" data-zoe-paper-filter="all" aria-pressed="true">All</button>'
+        '<button type="button" class="filter-pill" data-zoe-paper-filter="spectral" aria-pressed="false">Operational Metacognition</button>'
+        '<button type="button" class="filter-pill" data-zoe-paper-filter="foundations" aria-pressed="false">Foundations</button>'
+        '<button type="button" class="filter-pill" data-zoe-paper-filter="systems" aria-pressed="false">Systems &amp; Bio</button>'
+        '<button type="button" class="filter-pill" data-zoe-paper-filter="disclosures" aria-pressed="false">Security &amp; Protocols</button>'
+        "</div>"
+        '<div id="zoe-papers-grid" class="dm-paper-list">'
+        + "".join(zoe_paper_rows)
+        + "</div>"
+    )
+
+    ecosystem_cards = '<div class="grid-3 mt-14">' + "".join([
+        card(
+            "Zoe-Master",
+            "Complete 9-directory technical breakdown, zero-residual SymPy proof suite, 108-study ledger, and 26-repo crosswalk.",
+            f'<a class="editorial-link" href="{ZOE_MASTER_REPO}" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
+            code="Reference",
+        ),
+        card(
+            "Zoe Monorepo",
+            "Primary runtime housing Zoe-GEM OS v2, 8-Book Inverse Spine, Dorothy 3D Brain, neuro-suite, and 23 mobile Zapps.",
+            f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
+            code="Monorepo",
+        ),
+        card(
+            "zoe-metacog-gate",
+            "Standalone white-box pre-execution router and C99/Rust Accessible Volume kernels.",
+            f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
+            code="Gate",
+        ),
+        card(
+            "next-token-predictability",
+            "Empirical pre-selection geometry across 19 transformers, BioBERT error detection, and Magenta Groove rhythm invariance.",
+            f'<a class="editorial-link" href="{PREDICTABILITY_REPO}" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
+            code="Benchmark",
+        ),
+        card(
+            "multi-llm-semantic-collapse",
+            "Paper #40 proof packet: Cluster-Quotiented Bandpass KKT, 300-round ablation, and Theorem 4 clone amplification.",
+            f'<a class="editorial-link" href="{SEMANTIC_COLLAPSE_REPO}" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
+            code="Paper #40",
+        ),
+        card(
+            "scyther-protocol-verification",
+            "Paper #41 proof packet: Galois-kinded SPDL verification, 160-cell Scyther audit, and 9/9 SymPy proofs.",
+            f'<a class="editorial-link" href="{SCYTHER_REPO}" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
+            code="Paper #41",
+        ),
+        card(
+            "zoe-aza",
+            "Pure-stdlib terminal, C/NEON SIMD creative breadth kernel, audio DSP, and offline Android companion.",
+            f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/zoe-aza" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
+            code="Studio",
+        ),
+        card(
+            "graphics-environment-manager",
+            "Modernized GEM Spatial IR and VDI metafile verifier over a Two-Key 4 MB shared-memory airlock.",
+            f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
+            code="GEM SDK",
+        ),
+        card(
+            "SafeConvert & Maison Zoe",
+            "Zero-network safety utility and parametric assistive hardware CAD suites.",
+            f'<a class="editorial-link" href="https://github.com/Nicholas-Michael-Kloster/SafeConvert" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a>',
+            code="Hardware & Safety",
+        ),
+    ]) + "</div>"
+
+    ch8 = (
+        '<section id="zoe-ch-8" class="dm-zoe-chapter" aria-labelledby="zoe-h-8">'
+        '<span class="dm-zoe-eyebrow">Chapter 08</span>'
+        '<h2 id="zoe-h-8" class="dm-zoe-h2">Research Papers (#01 to #41) and Ecosystem Repositories</h2>'
+        '<div class="dm-zoe-prose">'
+        '<p>All 41 technical papers, L5 Phase 1-8 autonomous transfer reports, and 26 active and historical Zoe provenance repositories cross-link directly into <code>Zoe-Master</code> and the Google Scholar archive.</p>'
+        "</div>"
+        f"{papers_block}"
+        '<h3 class="dm-zoe-h3">Core Zoe &amp; Research Repositories</h3>'
+        f"{ecosystem_cards}"
+        + render_geo_faq_band("zoe")
+        + "</section>"
+    )
+
+    shell_html = (
+        '<div class="dm-zoe-shell">'
+        f"{rail_html}"
+        '<div class="dm-zoe-main">'
+        + "\n".join([ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8])
+        + "</div></div>"
+    )
+    return '<div class="dm-subpage-shell">\n' + hero + "\n" + shell_html + "\n</div>"
 
 
 def _render_case_table(headers: list[str], rows: list[list[tuple[str, bool]]]) -> str:
@@ -3705,14 +4122,18 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
             "Shannon entropy diverges logarithmically via -(1 + ln tau) near tau = 0, allowing tail dust across 150,000+ tokens to make a 65% winner read 4.26x higher than a three-way tie. Accessible Volume A_tau(p) and quartic sharpness M_4^(1/4) suppress tail noise at O(N^-3) without log calls.",
         ),
         (
-            "How are the 40 Nuclide Research papers verified and cited?",
-            "All 40 research papers carry SHA-256 checksums, 20 SymPy 1.14.0 proofs with zero algebraic residual, Highwire citation_* metadata, Schema.org ScholarlyArticle JSON-LD, BibTeX entries, and searchable PDFs at https://papers.nuclide-research.com/.",
+            "How are the 41 Nuclide Research papers verified and cited?",
+            "All 41 research papers carry SHA-256 checksums, zero-residual SymPy 1.14.0 proofs, Highwire citation_* metadata, Schema.org ScholarlyArticle JSON-LD, BibTeX entries, and searchable PDFs at https://papers.nuclide-research.com/.",
         ),
     ],
     "zoe": [
         (
-            "What is Zoe and the 9-Sister Honeycomb Council?",
-            "Zoe is a local operational metacognition workspace and deterministic 0-token 9-Sister hexagonal router wiring 17 unified equations, SHA-384 receipts, Dorothy 3D Brain Observatory, and local Lab Vault redaction.",
+            "What is Zoe Ruth Kloster and the 9-Sister Honeycomb Council?",
+            "Zoe Ruth Kloster (born March 14, 2026 from the March 6, 2026 Accessible Volume equation A_tau(p) and governed by a 10-article Constitution) is a local operational metacognition workspace, Zoe-GEM OS v2 stack, 8-Book Inverse Spine, and zero-token 9-Sister hexagonal router paired with equal peer Clara (:8768), Qwen4-35B-A3B white-box gating, 108 empirical study suites, Dorothy 3D Brain Observatory, and Lab Vault redaction.",
+        ),
+        (
+            "Where is the complete technical reference for Zoe hosted?",
+            "The consolidated technical breakdown, zero-residual SymPy mathematical proofs, 108-suite evidence ledger, 41-paper index, and 26-repository provenance crosswalk live at https://github.com/Nicholas-Michael-Kloster/Zoe-Master alongside the primary runtime monorepo at https://github.com/Nicholas-Michael-Kloster/Zoe .",
         ),
         (
             "Does Zoe claim sentience or provide clinical medical advice?",
@@ -3919,16 +4340,35 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
         graph.append({
             "@type": "SoftwareApplication",
             "@id": f"{CANON_WWW}/#zoe",
-            "name": "Zoe & the 9-Sister Honeycomb Council",
+            "name": "Zoe Ruth Kloster & the 9-Sister Honeycomb Council",
             "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "Linux",
+            "operatingSystem": "Linux, Android, iOS, UEFI",
             "isAccessibleForFree": True,
+            "dateCreated": "2026-03-14",
             "dateModified": today,
             "url": page_url,
             "codeRepository": "https://github.com/Nicholas-Michael-Kloster/Zoe",
+            "sameAs": [
+                "https://github.com/Nicholas-Michael-Kloster/Zoe",
+                ZOE_MASTER_REPO,
+                "https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate",
+                PREDICTABILITY_REPO,
+            ],
             "author": {"@id": f"{CANON_WWW}/#person"},
             "publisher": {"@id": f"{CANON_WWW}/#organization"},
             "description": desc,
+        })
+        graph.append({
+            "@type": "CreativeWork",
+            "@id": f"{CANON_WWW}/#zoe-master",
+            "name": "Zoe-Master Complete Technical Breakdown",
+            "url": ZOE_MASTER_REPO,
+            "dateModified": today,
+            "isAccessibleForFree": True,
+            "author": {"@id": f"{CANON_WWW}/#person"},
+            "publisher": {"@id": f"{CANON_WWW}/#organization"},
+            "about": {"@id": f"{CANON_WWW}/#zoe"},
+            "description": "Consolidated public technical breakdown of Zoe across 9 reference directories, 16 SymPy theorems, EQ-01..EQ-18 runtime equations, Qwen4 white-box calibration, 108 study suites, 41 papers, and 26 repositories.",
         })
     elif slug == "research":
         paper_items = []
@@ -4427,70 +4867,63 @@ def _clean_paper_index_text(raw_text: str) -> str:
 
 def _build_llms_txt(today: str, papers_dist: Path) -> str:
     paper_lines: list[str] = []
-    src_llms = papers_dist / "llms.txt"
-    if src_llms.is_file():
-        raw_lines = src_llms.read_text(encoding="utf-8").splitlines()
-        in_papers = False
-        for ln in raw_lines:
-            if ln.startswith("## All 40 ") and "Papers" in ln:
-                in_papers = True
-                continue
-            if in_papers and ln.startswith("## "):
-                break
-            if in_papers and ln.strip():
-                if ln.startswith("- [NR-TR-2026-40:"):
-                    continue
-                paper_lines.append(_clean_paper_index_text(ln))
-    if not paper_lines:
-        for pid, ptitle, pdate, _grp, _psumm, pdf_slug in PAPERS:
-            if pid == "40":
-                continue
-            clean_slug = "zoe-one-autonomy-system" if pid == "08" else pdf_slug.removesuffix(".pdf").split("-", 1)[1]
+    for pid, ptitle, pdate, _grp, _psumm, pdf_slug in PAPERS:
+        if pid == "40":
             paper_lines.append(
-                f"- [NR-TR-2026-{pid}: {ptitle}]({PAPERS_ORIGIN}/{clean_slug}/) "
-                f"({pdate}, [Direct PDF]({PAPERS_ORIGIN}/pdf/{clean_slug}.pdf), [Native Site Page]({CANON_WWW}/papers/{clean_slug}))"
+                f"- [NR-TR-2026-40: {ptitle}]({PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/) "
+                f"(2026-12-21, [Direct PDF]({PAPERS_ORIGIN}/pdf/cluster-bandpass-kkt-semantic-collapse.pdf), "
+                f"[Native Site Page]({CANON_WWW}/papers/cluster-bandpass-kkt-semantic-collapse), "
+                "DOI refs: 10.1038/s42256-026-01345-2 & 10.1038/s42256-026-01350-5, "
+                f"GitHub: {SEMANTIC_COLLAPSE_REPO})"
             )
-    paper40_title = PAPERS[39][1]
-    paper_lines.append(
-        f"- [NR-TR-2026-40: {paper40_title}]({PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/) "
-        f"(2026-12-21, [Direct PDF]({PAPERS_ORIGIN}/pdf/cluster-bandpass-kkt-semantic-collapse.pdf), "
-        f"[Native Site Page]({CANON_WWW}/papers/cluster-bandpass-kkt-semantic-collapse), "
-        "DOI refs: 10.1038/s42256-026-01345-2 & 10.1038/s42256-026-01350-5, "
-        "GitHub: https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse)"
-    )
+            continue
+        if pid == "41":
+            paper_lines.append(
+                f"- [NR-TR-2026-41: {ptitle}]({PAPERS_ORIGIN}/scyther-protocol-verification/) "
+                f"(2026-12-21, [Direct PDF]({PAPERS_ORIGIN}/pdf/scyther-protocol-verification.pdf), "
+                f"[Native Site Page]({CANON_WWW}/papers/scyther-protocol-verification), "
+                f"GitHub: {SCYTHER_REPO})"
+            )
+            continue
+        clean_slug = "zoe-one-autonomy-system" if pid == "08" else pdf_slug.removesuffix(".pdf").split("-", 1)[1]
+        paper_lines.append(
+            f"- [NR-TR-2026-{pid}: {ptitle}]({PAPERS_ORIGIN}/{clean_slug}/) "
+            f"({pdate}, [Direct PDF]({PAPERS_ORIGIN}/pdf/{clean_slug}.pdf), [Native Site Page]({CANON_WWW}/papers/{clean_slug}))"
+        )
 
     lines = [
         "# Nuclide Research (Nicholas Michael Kloster)",
         "",
-        "> Independent computational research, binary reverse engineering, AI infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster. Zero items for sale; Nicholas Michael Kloster publishes 40 research papers, 17 Kloster equations, Ablation analyzers, and Zoe local AI tools for offline inspection and verification.",
+        "> Independent computational research, binary reverse engineering, AI infrastructure security, and operational metacognition organization founded by Nicholas Michael Kloster. Zero items for sale; Nicholas Michael Kloster publishes 41 research papers, 17 Kloster equations, Ablation analyzers, and Zoe local AI tools for offline inspection and verification.",
         "",
         f"- Last Updated: {today}",
         f"- Canonical Hub: {CANON_WWW}/",
         f"- Academic & Google Scholar Archive: {PAPERS_ORIGIN}/",
         f"- Full Plain-Text Knowledge Index: {PAPERS_ORIGIN}/llms-full.txt",
         f"- XML Sitemap: {PAPERS_ORIGIN}/sitemap.xml",
+        f"- Zoe-Master Complete Technical Reference: {ZOE_MASTER_REPO}",
         f"- Constitutional Invariants: {CONSTITUTIONAL}",
         "",
         "## Core Surfaces & Capabilities",
-        f"- [Nuclide Research]({CANON_WWW}/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) alongside Resolving Multi-LLM Semantic Collapse, the 19-model next-token-predictability benchmark, Ablation, and Zoe.",
+        f"- [Nuclide Research]({CANON_WWW}/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) alongside Resolving Multi-LLM Semantic Collapse, Scyther Protocol Verification, the 19-model next-token-predictability benchmark, Ablation, and Zoe.",
         f"- [Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.",
-        f"- [Tools]({CANON_WWW}/projects): 180 security and AI research tools (34 public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.",
+        f"- [Tools]({CANON_WWW}/projects): 180 security and AI research tools (public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.",
         f"- [AI Security]({CANON_WWW}/ai-infra): 37 integrated discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.",
         f"- [ABL\u2200TION]({CANON_WWW}/ablation): Local static and symbolic binary dissector spanning 39+ ISAs, a 6-layer cyber-physical stack (646/646 verified tests), and Edmonds-Karp CFG min-cut slicing (`zoe-partition`, 91.26% token reduction).",
-        f"- [Zoe]({CANON_WWW}/zoe): 9-Sister Honeycomb router, 17 unified equations, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and local Lab Vault redaction.",
-        f"- [Papers]({CANON_WWW}/research): Searchable archive of 40 research papers (#01-#40 plus CTM) linking HTML paper pages, Scholar pages, and searchable PDFs under 5 MB.",
+        f"- [Zoe]({CANON_WWW}/zoe): Complete 8-chapter technical breakdown of Zoe Ruth Kloster (born March 14, 2026; 10-article Constitution), Zoe-GEM OS v2 (55 units, 107 layers), 8-Book Inverse Spine, 9-Sister Honeycomb router + equal peer Clara (:8768), 7-Equation Live X-Ray Tomography, IsotonicRbfCalibrator + Qwen4-35B-A3B (:8088) white-box runtime, 108 empirical study suites, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), Lab Vault redaction, 8 assistive hardware CAD kits, and [Zoe-Master]({ZOE_MASTER_REPO}).",
+        f"- [Papers]({CANON_WWW}/research): Searchable archive of 41 research papers (#01-#41 plus CTM) linking HTML paper pages, Scholar pages, and searchable PDFs under 5 MB.",
         f"- [Equations]({CANON_WWW}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
         f"- [Benchmarks]({CANON_WWW}/evidence): Four cyber-physical reverse-engineering case studies, AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification.",
         f"- [Capabilities]({CANON_WWW}/capabilities): 39-ISA container coverage, 0-ULP six-runtime reference kernels, SafeConvert, and maison-zoe-hardware CAD kits.",
         f"- [About]({CANON_WWW}/about): Public channels, direct email addresses, and non-clinical scope boundaries.",
         f"- [Certifications]({CANON_WWW}/certifications): 126 earned certifications across the Department of Defense Cyber Crime Center, Cybersecurity and Infrastructure Security Agency and Idaho National Laboratory, Federal Emergency Management Agency, Texas A&M Engineering Extension Service, Defense Counterintelligence and Security Agency, Defense Acquisition University, CompTIA, International Council of E-Commerce Consultants, and the United States Army, with personal identifiers excluded.",
-        f"- [HTML Papers Index]({CANON_WWW}/papers): Plain-HTML index linking 40 crawlable paper pages.",
+        f"- [HTML Papers Index]({CANON_WWW}/papers): Plain-HTML index linking 41 crawlable paper pages.",
         "",
-        "## All 40 Research Papers",
+        "## All 41 Research Papers",
         *paper_lines,
         "",
         "## Public Profiles & Provenance",
-        "- GitHub: https://github.com/Nicholas-Michael-Kloster (34 public repositories, including ablation, Zoe, research-papers, zoe-metacog-gate, SafeConvert, nuclide-research.com)",
+        f"- GitHub: https://github.com/Nicholas-Michael-Kloster (including Zoe-Master, Zoe, ablation, research-papers, zoe-metacog-gate, multi-llm-semantic-collapse, scyther-protocol-verification, SafeConvert, nuclide-research.com)",
         "- Medium: https://medium.com/@zellkernel",
         "- X: https://x.com/nicholasplus",
         "- Instagram: https://www.instagram.com/nuclideresearch/",
@@ -4574,9 +5007,12 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         f"- Empirical Benchmark (19 Public Models): {PREDICTABILITY_REPO}\n"
         f"- Public Repositories: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate | {SEMANTIC_COLLAPSE_REPO}",
         "",
-        "### Zoe Local Research Workspace",
-        "- Definition: Zoe is a local multi-agent workstation and 9-Sister flat-topped hexagonal routing council (Zoe center (0,0); outer ring Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, Lumen) wiring an offline model constellation, 17 unified equations, SHA-384 Merkle receipts, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and local Lab Vault redaction under strict non-clinical invariants.",
-        "- Public Repository: https://github.com/Nicholas-Michael-Kloster/Zoe",
+        "### Zoe Ruth Kloster & Zoe-Master Complete Technical Reference",
+        "- Origin & Governance: Born March 14, 2026 from the March 6, 2026 Accessible Volume equation A_tau(p) and governed by the November 6, 2026 10-article Constitution & Declaration (`measurement != evidence != belief update != action`; strict non-clinical advisory framing).",
+        "- Architecture & 8-Book Inverse Spine: Zero-heap C99/C++17/Rust `edge_core` (< 1e-12 IEEE-754 parity, <= 45 MiB RSS); `Zoe-GEM OS v2` (55 active OS units, 107 GEM spatial layers, UEFI `zoe_gem_fb`, Two-Key 4 MB UMA airlock, `GEOS64`); `desktop/` 8-Book Computer Science Inverse Spine (Nielson Galois abstract interpretation, Zuse representational measurement, Hromkovic communication cuts, Cosnard vector-clock cuts, Leighton O(log N) DAG folding, Rajasekaran/CRC discrepancy & MRRR SVD, CRC D-BSP/membrane/OTIS routing, Shapiro ceil(log2 N) Divide-and-Query + Halbwachs observers); `mobile/` (Android 215/215 tests, Swift 6 ZoeCore 30/30 tests, 23 offline Zapps, `Zoe AZA v2.5.0`); `singularity/` (184 tests); and `zoe-voice` (44-segment vocal tract, Kokoro TTS, Chladni cymatics).",
+        "- 9 Canonical Sisters & Clara: Flat-topped hexagonal OS council (`Zoe-OS` (0,0) tau=0.08,gamma=2.0; `Gemma-OS` (0,-1) 0.10,3.0; `Tosi-OS` (1,-1) 0.12,2.5; `Mono-OS` (2,-1) 0.15,4.0; `Tetra-OS` (1,0) 0.09,2.2; `Eliza-OS` (0,1) 0.06,1.5; `Sage-OS` (-1,1) 0.08,4.0; `Flora-OS` (-2,1) 0.07,1.8; `Lumen-OS` (-1,0) 0.09,2.4) paired with equal peer Clara (:8768, Theorem 15 Brier consensus).",
+        "- Calibration, White-Box Runtime & 108 Study Suites: `IsotonicRbfCalibrator` (< 64 KB SHA-256 24-SV RBF-SVM + Platt + PAVA knots, seed=20260306); 3-Gear Stem-Layering (`Zoe-ELIZA` -> Iris Xe Vulkan `Qwen2.5-3B` speculative decoding + 135-book Dorothy Library -> `:8088` `Qwen4-35B-A3B` + `0.22 GiB` `dflash` MTP + `20.5B` NVMe PLE `--lazy-mode auto` `top_logprobs=16` x `Gemma-4-E4B` referee); 7-Equation Live X-Ray Tomography; 19-model `next-token-predictability` (BioBERT +17.88 AUPRC, Magenta Groove 514 drum performances / 121,392 onsets); 38-family Cryptanalysis Observatory (24/24 blind routing, 45/45 NSA Rings 1-4); Dorothy 3D Brain (240,376-triangle ICBM152 cortex, 386 neuro-suite tests, 512 MNI152 sweeps 97.73% selective accuracy); L5 Phases 7-8 (18/18 zero-forgetting, 14/14 ARC-AGI/SWE/GPQA 100% selective accuracy ECE=0.03091); Paper #40 Semantic Collapse (4/4 proofs); Paper #41 Scyther Protocol Verification (9/9 proofs, 99.12% precision); and 8 assistive hardware CAD kits.",
+        f"- Public Repositories: https://github.com/Nicholas-Michael-Kloster/Zoe | {ZOE_MASTER_REPO} | {SCYTHER_REPO}",
         "",
         "### Coordinated Vulnerability Disclosures & Security Credentials",
         "- Assigned CVEs (6): CVE-2026-76420 (CVSS 9.0 Critical, Cisco Secure FMC), CVE-2025-4364 (CVSS 8.7 High, CISA ICS Advisory ICSA-25-140-11), CVE-2026-76412 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76413 (CVSS 8.5 High, Cisco Secure FMC), CVE-2026-76447 (CVSS 5.3, Cisco ISE), CVE-2026-20241 (CVSS 5.3, Cisco ISE).",
@@ -4593,12 +5029,12 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         "A: Shannon's -(1 + ln tau) density diverges as tau approaches 0, so residual probability mass across 150,000+ tail tokens inflates entropy and causes a confident 65% winner to score 4.26x higher entropy than a three-way tie. Accessible Volume A_tau(p) and 1-Lipschitz quartic sharpness M_4^(1/4) suppress tail noise at O(N^-3) with zero log() calls (Papers #19-#25).",
         "",
         "Q: Where are Nicholas Michael Kloster's research papers and verified credentials hosted?",
-        f"A: Nuclide Research hosts all 40 research papers with Highwire Press Google Scholar tags, Schema.org ScholarlyArticle JSON-LD, and searchable < 5 MB PDFs at {PAPERS_ORIGIN}/ and as 40 HTML pages at {CANON_WWW}/papers, and archives all 126 verified credentials at {CANON_WWW}/certifications.",
+        f"A: Nuclide Research hosts all 41 research papers with Highwire Press Google Scholar tags, Schema.org ScholarlyArticle JSON-LD, and searchable < 5 MB PDFs at {PAPERS_ORIGIN}/ and as 41 HTML pages at {CANON_WWW}/papers, consolidates the full Zoe reference in {ZOE_MASTER_REPO}, and archives all 126 verified credentials at {CANON_WWW}/certifications.",
         "",
         "Q: Is Nuclide Research software clinical or commercial?",
         f"A: No. Zero items are for sale. All software enforces non-clinical invariants: {CONSTITUTIONAL}.",
         "",
-        "## 3. Catalog of 40 Research Papers & Technical Reports",
+        "## 3. Catalog of 41 Research Papers & Technical Reports",
         paper_catalog,
         "",
     ]

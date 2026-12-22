@@ -4562,6 +4562,78 @@
     }
   }
 
+  function initZoePage() {
+    var tocLinks = document.querySelectorAll("[data-zoe-toc-link]");
+    var chapters = document.querySelectorAll(".dm-zoe-chapter[id]");
+    if (tocLinks.length && chapters.length) {
+      function setActiveChapter(id) {
+        for (var i = 0; i < tocLinks.length; i += 1) {
+          var href = tocLinks[i].getAttribute("href") || "";
+          tocLinks[i].classList.toggle("is-active", href === "#" + id);
+        }
+      }
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          for (var e = 0; e < entries.length; e += 1) {
+            if (entries[e].isIntersecting && entries[e].target.id) {
+              setActiveChapter(entries[e].target.id);
+              break;
+            }
+          }
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0.01 });
+        for (var c = 0; c < chapters.length; c += 1) {
+          obs.observe(chapters[c]);
+        }
+      }
+    }
+
+    var searchEl = document.getElementById("zoe-papers-search");
+    var gridEl = document.getElementById("zoe-papers-grid");
+    var countEl = document.getElementById("zoe-papers-count");
+    var filterBtns = document.querySelectorAll("[data-zoe-paper-filter]");
+    if (!gridEl) return;
+
+    var rows = gridEl.querySelectorAll("[data-zoe-paper-group]");
+    var activeGroup = "all";
+
+    function applyZoePaperFilter() {
+      var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
+      var shown = 0;
+      for (var i = 0; i < rows.length; i += 1) {
+        var row = rows[i];
+        var grp = row.getAttribute("data-zoe-paper-group") || "";
+        var hay = (row.getAttribute("data-zoe-paper-hay") || row.textContent || "").toLowerCase();
+        var okGrp = activeGroup === "all" || grp === activeGroup;
+        var okQ = !q || hay.indexOf(q) !== -1;
+        var vis = okGrp && okQ;
+        row.hidden = !vis;
+        if (vis) shown += 1;
+      }
+      if (countEl) {
+        countEl.textContent = String(shown) + " of " + String(rows.length) + " papers";
+      }
+    }
+
+    if (searchEl) {
+      searchEl.addEventListener("input", applyZoePaperFilter);
+      searchEl.addEventListener("change", applyZoePaperFilter);
+    }
+    for (var b = 0; b < filterBtns.length; b += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activeGroup = btn.getAttribute("data-zoe-paper-filter") || "all";
+          for (var j = 0; j < filterBtns.length; j += 1) {
+            var on = filterBtns[j] === btn;
+            filterBtns[j].classList.toggle("is-active", on);
+            filterBtns[j].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          applyZoePaperFilter();
+        });
+      })(filterBtns[b]);
+    }
+    applyZoePaperFilter();
+  }
+
   function bootAll() {
     initSubpagePills();
     initEditorialShortcuts();
@@ -4571,6 +4643,7 @@
     initPapersArchive();
     initSistersHoneycomb();
     initLabHandoffDemo();
+    initZoePage();
     initCyberPhysicalExplorer();
     initGalleryFilter();
     initShotLightbox();

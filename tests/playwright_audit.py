@@ -363,7 +363,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "after": after_vol[:120],
     }
 
-    # 5. /research/: search "Shannon" drops count < 40; reset returns to 40; sort flips #01 <-> #40
+    # 5. /research/: search "Shannon" drops count < 41; reset returns to 41; sort flips #01 <-> #41
     page.goto(f"{base_url}/research/", wait_until="networkidle")
     page.fill("#papers-search", "Shannon")
     filtered_text = page.locator("#papers-count").inner_text().strip()
@@ -377,7 +377,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     page.locator("#papers-sort-btn").click()
     first_id_desc = page.locator("#papers-grid [data-paper-id]").first.get_attribute("data-paper-id")
     checks["research_papers_filter"] = {
-        "passed": (0 < filtered_num < 40) and (reset_num == 40) and first_id_desc == "40",
+        "passed": (0 < filtered_num < 41) and (reset_num == 41) and first_id_desc == "41",
         "filtered_text": filtered_text,
         "reset_text": reset_text,
         "first_id_desc": first_id_desc,
@@ -446,6 +446,10 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         if tok in sanitized_out
     ]
     lab_ok = ("[LAB_TERM_001]" in sanitized_out) and (len(raw_leaked) == 0)
+    zoe_chapters = page.locator(".dm-zoe-chapter").count()
+    page.fill("#zoe-papers-search", "Scyther")
+    zoe_p_count = page.locator("#zoe-papers-count").inner_text().strip()
+    page.fill("#zoe-papers-search", "")
     checks["zoe_sisters_and_lab_redaction"] = {
         "passed": (
             zoe_surface["htmlSurface"] == "gemma-dark"
@@ -453,10 +457,14 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and zoe_surface["bodyBg"] == "rgb(11, 11, 13)"
             and sister_ok
             and lab_ok
+            and zoe_chapters == 8
+            and zoe_p_count.startswith("1 of 41")
         ),
         "zoe_surface": zoe_surface,
         "sister_ok": sister_ok,
         "lab_ok": lab_ok,
+        "zoe_chapters": zoe_chapters,
+        "zoe_p_count": zoe_p_count,
         "raw_leaked": raw_leaked,
     }
 
@@ -616,7 +624,7 @@ def main() -> int:
                         const brokenImages = [...document.querySelectorAll('img')].filter(img => !img.complete || img.naturalWidth === 0).length;
                         const unwantedChrome = document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock, .legal-note, .dm-provenance-quiet, [jscontroller="j1RDQb"], [jsname="bN97Pc"]').length;
                         const hasFooterOrBadgeText = /Report abuse|Page details|advisory_only=True|l5_agi_qualified=False|Citations, advisories, and machine index|llms\\.txt \\/ DOIs/i.test(allVisibleText);
-                        const hasForbiddenFluff = /\\bmonographs?\\b|\\.zip\\b|\\(free\\)|\\bopen\\s+(?:tools|papers|research|software)\\b|downloadable\\s+tools|gem\\s+3\\.0|\\bv3\\.0\\b|\\bscreenshots\\b|module\\s+inventory|direct\\s+downloads|\\bcompendium\\b|\\bcorpora?\\b|\\btreatise\\b|\\binventory\\b|\\btelemetry\\b|\\bartifacts?\\b/i.test(allVisibleText);
+                        const hasForbiddenFluff = /\\bmonographs?\\b|\\.zip\\b|\\(free\\)|\\bopen\\s+(?:tools|papers|research|software)\\b|downloadable\\s+tools|gem\\s+3\\.0|\\bv3\\.0\\b|\\bscreenshots\\b|module\\s+inventory|direct\\s+downloads|\\bcompendium\\b|(?<!visorplus-)\\bcorpora?\\b|\\btreatise\\b|\\binventory\\b|\\btelemetry\\b|\\bartifacts?\\b/i.test(allVisibleText);
                         const stockCubeImgs = [...document.querySelectorAll('img')].filter(img => /dm-(?:bt|news)-.+\\.webp/i.test(img.getAttribute('src') || '')).length;
                         const latestMedia = [...document.querySelectorAll('.dm-res-media')].map(el => {
                             const r = el.getBoundingClientRect();

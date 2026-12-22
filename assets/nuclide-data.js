@@ -327,6 +327,14 @@
       group: "spectral",
       summary: "Brackets Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926) in Nature Machine Intelligence Vol. 8 across 4 SymPy proofs, Cluster-Quotiented Bandpass KKT (0.00% tail leak, 96.3% rounds halted), Theorem 4 clone amplification (70.0% to 78.4%), and Kevlar MCP isolation.",
       pdfUrl: PAPERS_BASE + "resolving_multi_llm_semantic_collapse/paper.pdf"
+    },
+    {
+      id: "41",
+      title: "Closing Dolev-Yao Soundness, Grammar, and Claim-Coverage Gaps in LLM-Assisted Scyther Protocol Verification via Bicameral Operational Metacognition",
+      date: "December 2026",
+      group: "disclosures",
+      summary: "Audits 160 Scyther protocol benchmark cells across 20 protocols, exposing three BNF grammar defects, three false-OK Dolev-Yao counterexamples, and 29.82% per-run sibling leakage; resolves via Galois-kinded KeyTerm* rewriting, Top-16 bicameral gating, and four-family Kloster-Jensen refereeing (99.12% precision, 9/9 SymPy proofs).",
+      pdfUrl: PAPERS_BASE + "scyther_protocol_verification/paper.pdf"
     }
   ];
 
