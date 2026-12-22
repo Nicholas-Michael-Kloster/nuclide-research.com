@@ -325,7 +325,7 @@
       title: "Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control",
       date: "December 2026",
       group: "spectral",
-      summary: "Responds to Kong, Lai, Piao, and Evans (Nature Machine Intelligence, Dec 2026) with Cluster-Quotiented Bandpass KKT verified across 4 SymPy theorems, 300-round simulations, and local LLMs (1.732x Vendi, 61.1% rounds saved).",
+      summary: "Brackets Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926) in Nature Machine Intelligence Vol. 8 across 4 SymPy proofs, Cluster-Quotiented Bandpass KKT (0.00% tail leak, 96.3% rounds halted), Theorem 4 clone amplification (70.0% to 78.4%), and Kevlar MCP isolation.",
       pdfUrl: PAPERS_BASE + "40-cluster-bandpass-kkt-semantic-collapse.pdf"
     }
   ];

@@ -1347,7 +1347,7 @@ def body_home(ctx: Ctx) -> str:
         '<article class="nature-lead-feature">'
         '<span class="eyebrow">Featured technical report &middot; December 2026</span>'
         '<h2>Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control</h2>'
-        '<p>Responding to Kong, Lai, Piao, and Evans (Nature Machine Intelligence, Dec 2026), Nicholas Michael Kloster derives Cluster-Quotiented Bandpass KKT (EQ-09 compose EQ-15) across 4 SymPy theorems, 300-round simulations (0.00% tail leak, 85.0% baseline rounds halted), and multi-vendor local LLMs (1.732x Vendi score gain, 61.1% baseline rounds saved).</p>'
+        '<p>Bracketing Kong et al. (Nature Machine Intelligence, Vol. 8, pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926), Nicholas Michael Kloster derives Cluster-Quotiented Bandpass KKT (EQ-09 compose EQ-15) across 4 SymPy proofs, 300-round simulations (0.00% tail leak, 96.3% dead rounds halted), Theorem 4 clone majority amplification (70.0% to 78.4%), and Kevlar MCP isolation.</p>'
         '<div class="cta-row">'
         '<a class="btn btn-primary" href="https://papers.nuclide-research.com/pdf/cluster-bandpass-kkt-semantic-collapse.pdf" target="_blank" rel="noopener noreferrer">Paper #40 PDF (0.70 MB)</a>'
         '<a class="btn btn-secondary" href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse" target="_blank" rel="noopener noreferrer">Proof Repository on GitHub</a>'
