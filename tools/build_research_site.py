@@ -2010,7 +2010,7 @@ def body_home(ctx: Ctx) -> str:
         (
             "sys-kevlar",
             "Kevlar & CEROTTO",
-            "Security firewall and audit log for AI agents",
+            "Firewall and audit log for AI agents",
             "Diffused luminous emerald double-arc barrier",
             f'{ctx.page("projects")}?program=kevlar',
             "Learn more",
@@ -2530,18 +2530,402 @@ def body_ablation(ctx: Ctx) -> str:
         "",
         "",
         '<a class="dm-pill-white" href="https://github.com/Nicholas-Michael-Kloster/ablation/releases/tag/v3.12.0" target="_blank" rel="noopener noreferrer">Download v3.12.0</a>'
-        '<a class="dm-pill-ghost" href="#sec-ablation-explorer">Explore</a>',
+        '<a class="dm-pill-ghost" href="#sec-ablation-capabilities">Capabilities</a>'
+        '<a class="dm-pill-ghost" href="#sec-ablation-compare">Compare</a>',
+    )
+
+    ab_repo = "https://github.com/Nicholas-Michael-Kloster/ablation/blob/main/"
+
+    def _cap_row(title: str, doc_rel: str, desc: str) -> list[tuple[str, bool]]:
+        return [(f'<a class="editorial-link" href="{ab_repo}{doc_rel}" target="_blank" rel="noopener noreferrer">{esc(title)}</a>', False), (esc(desc), False)]
+
+    def _cap_table(headers: list[str], rows: list[list[tuple[str, bool]]]) -> str:
+        th = "".join(f'<th scope="col">{esc(h)}</th>' for h in headers)
+        tr_list: list[str] = []
+        for row in rows:
+            tds = "".join(
+                f'<td class="mono-cell">{cell}</td>' if mono else f"<td>{cell}</td>"
+                for cell, mono in row
+            )
+            tr_list.append(f"<tr>{tds}</tr>")
+        return f'<div class="table-wrap"><table class="dm-bench-table"><thead><tr>{th}</tr></thead><tbody>{"".join(tr_list)}</tbody></table></div>'
+
+    pillars = '<div class="grid-2">' + "".join([
+        card(
+            "Opens and disassembles almost any compiled target safely",
+            "Unpacks executables, mobile apps, disk images, router, IoT, and automotive firmware, FPGA and industrial controller bundles, and legacy enterprise formats (x86, ARM, MIPS, PowerPC, RISC-V, AIX, z/OS, HP-UX, Alpha, VAX, OS/2, Android, Java, Go, Python, and 39+ architectures total) without mounting disk images or running untrusted code.",
+            f'<a class="editorial-link" href="#sec-ablation-capabilities">All 39+ architectures {ARROW}</a>',
+            featured=True,
+            code="01 · Unpack & Disassemble",
+        ),
+        card(
+            "Finds real vulnerabilities automatically",
+            "Builds control-flow graphs and readable pseudocode, traces untrusted inputs toward dangerous calls (taint tracking), uses Z3 symbolic solving to test if a bug path is actually reachable, checks encryption and login protocols for flaws, and exports findings to JSON, YARA, or SARIF. Used on production firmware from Cisco, Fortinet, IBM, and Juniper, producing 6 disclosed CVEs and adoption by Cisco PSIRT for triage.",
+            f'<a class="editorial-link" href="#sec-ablation-results">Real-world CVEs {ARROW}</a>',
+            featured=True,
+            code="02 · Vulnerability Discovery",
+        ),
+        card(
+            "Runs your AI agent inside a native workbench (GEM)",
+            "Ships with GEM, a cross-platform desktop app that gives you an interactive visual map of the binary next to an embedded terminal running your AI agent (Claude, Codex, Kimi, or local models) with shared session tracking and audit logs.",
+            f'<a class="editorial-link" href="#sec-ablation-capabilities">GEM capabilities {ARROW}</a>',
+            featured=True,
+            code="03 · GEM Workbench",
+        ),
+        card(
+            "Cuts AI cost and stops models from guessing",
+            "Instead of pasting huge raw disassembly dumps into a cloud LLM, ablation zoe-re trims out boilerplate, slices each function down to the critical lines, and uses Zoe's built-in confidence check so a free local model handles routine functions and only genuinely ambiguous slices get sent to a bigger model, keeping private binaries on your machine.",
+            f'<a class="editorial-link" href="#sec-ablation-bench">91.26% token benchmark {ARROW}</a>',
+            featured=True,
+            code="04 · Local AI Gating",
+        ),
+    ]) + "</div>"
+
+    overview_card = (
+        '<div class="dm-zoe-prose">'
+        '<p><strong>ABL\u2200TION is an AI-assisted reverse engineering (AIARE) framework</strong> for taking apart compiled software, firmware, and legacy system packages without source code, finding security bugs, and working alongside an AI agent on your own computer.</p>'
+        '<p><strong>Standalone or with Zoe:</strong> You do not need to install <a href="'
+        + ctx.page("zoe")
+        + '">Zoe</a> separately. ABL\u2200TION installs and runs standalone on Linux, macOS, and Windows with Zoe\'s confidence check already built into <code>ablation zoe-re</code>. If both are installed on the same machine, they connect automatically.</p>'
+        "</div>"
+        + pillars
+        + '<div class="code-box mt-14"><pre><code>'
+        "ablation zoe-re /path/to/program    # Disassemble, trim boilerplate, and explain functions locally\n"
+        "ablation taint /path/to/program     # Trace untrusted input to find security bugs\n"
+        "ablation verify-protocol --demo     # Check login and encryption handshakes for flaws\n"
+        "ablation app                        # Launch the GEM native desktop workbench"
+        "</code></pre></div>"
+    )
+
+    compare_table = _zoe_table(
+        ["Capability", "ABL\u2200TION + GEM", "IDA Pro (Hex-Rays)", "Ghidra (NSA)", "Binary Ninja (Vector 35)", "Radare2 / Rizin"],
+        [
+            [
+                ("License & Cost", True),
+                ("Free, GPL-3.0-or-later ($0, zero per-architecture fees or add-on paywalls)", True),
+                ("Paid annual commercial subscriptions; decompilers and add-ons sold by tier", False),
+                ("Free, Apache 2.0", False),
+                ("Paid commercial licenses (personal and enterprise tiers)", False),
+                ("Free, LGPL", False),
+            ],
+            [
+                ("Offline Local Operation", True),
+                ("100% local on Linux, macOS, and Windows with zero cloud dependency", True),
+                ("Entry commercial tier uses cloud decompilers; local decompilers require upper tiers", False),
+                ("Local Java/Swing desktop", False),
+                ("Local Qt desktop", False),
+                ("Local CLI (optional Cutter GUI)", False),
+            ],
+            [
+                ("Architectures, Firmware & Legacy Containers", True),
+                ("39+ CPU, ECU, and VM architectures plus built-in zero-mount unpackers (WIC/ext4, AIX BFF/XCOFF, z/OS AMATERSE/SMP-E, HP-UX SOM, Alpha/VAX, OS/2 LX, Vivado XSA/LTX/PDI, LabVIEW, Siemens STEP 7, CERN ROOT/DAQ)", True),
+                ("70+ disassembler families; local decompilers licensed per architecture family; vendor container unpacking requires external scripts", False),
+                ("Broad SLEIGH processor library; firmware and legacy OS unpacking require external tools or scripts", False),
+                ("Core architectures on MLIL/HLIL; legacy containers and niche targets require custom plugins", False),
+                ("Broad ESIL coverage; complex vendor containers require external unpackers", False),
+            ],
+            [
+                ("Native AI Agent Workbench & Confidence Gate", True),
+                ("Built-in GEM workbench embedding Claude, Codex, Kimi, or local models + Zoe pre-reply probability gate, min-cut code slicing (91.26% to 96.28% fewer cloud tokens), and cross-family consensus", True),
+                ("IDA MCP and Assist panel or third-party plugins; no built-in pre-reply probability gate or min-cut token compression", False),
+                ("Community MCP and PyGhidra bridges; no native embedded AI terminal or probability gate", False),
+                ("Commercial Sidekick AI add-on plus MCP plugins; no local pre-reply probability gate or min-cut slicing", False),
+                ("External r2pipe scripts to LLM APIs; no native embedded agent workbench", False),
+            ],
+            [
+                ("Built-In Taint, Z3 Solving & Protocol Auditing", True),
+                ("Built-in per-ISA taint trackers (>= 85% coverage gate across 6 labeled engines), Z3 path reachability solver, cryptographic & SPDL protocol verification, sweeps, and YARA/SARIF/SBOM export", True),
+                ("Requires third-party plugins or paid malware-analysis add-ons for automated taint, symbolic solving, and protocol checks", False),
+                ("Requires custom P-Code scripts or third-party extensions", False),
+                ("Clean MLIL/SSA API for writing custom taint scripts; protocol verification and sweeps require external tooling", False),
+                ("ESIL scripting base; full taint, Z3, and SARIF pipelines require external tooling", False),
+            ],
+            [
+                ("Security Standards & Verification", True),
+                ("Mandatory 10-section pre-commit audit (FORGE), documented known-anomaly files per taint tracker, 3,532 collected tests, SHA-384 receipts, and 29/29 NIST SP 800-218, CISA Secure by Design, and MIL-HDBK-115C requirements met", True),
+                ("Closed-source commercial binary", False),
+                ("Open-source NSA and community maintenance", False),
+                ("Closed-source core with open Python/C++/Rust APIs", False),
+                ("Open-source community maintenance", False),
+            ],
+        ],
+    )
+
+    compare_block = (
+        '<div class="dm-zoe-prose">'
+        "<p>Traditional disassemblers focus on single-file interactive disassembly and expect analysts to pay per architecture, stitch together external unpackers, and paste raw functions into cloud AI chat windows. <strong>ABL\u2200TION + GEM</strong> combines multi-architecture disassembly, zero-mount container and firmware unpacking, automated taint and symbolic path verification, protocol auditing, and a confidence-gated native AI workbench in one GPL-3.0 package.</p>"
+        "</div>"
+        + compare_table
+    )
+
+    cap_gem = _cap_table(
+        ["Capability", "What It Does"],
+        [
+            _cap_row("a11y Optimization", "gem-lab/README.md", "Auto-detects OS accessibility preferences and persists WCAG AA/AAA palettes, text scaling, line spacing, focus ring, and reduced motion."),
+            _cap_row("Operational Metacognition", "docs/reference-modules/accessible-volume.md", "Measures and records next-token forecast breadth with a local model before committing answers."),
+            _cap_row("Agent Bridge", "gem-lab/README.md", "Embeds your AI agent (Claude, Codex, Kimi, or local models) directly inside the GEM desktop terminal with shared session state."),
+            _cap_row("Debug Diagnostics", "gem-lab/README.md", "Shows dependency and terminal diagnostics before requesting troubleshooting permission."),
+            _cap_row("Evidence Integrity", "gem-lab/README.md", "Tracks reviews and validates evidence targets with append-only session logs."),
+            _cap_row("GEM Verification", "gem-lab/GEM.md", "Verifies and replays spatial investigation diagrams, VDI metafiles, and SHA-256 run digests."),
+            _cap_row("Lab Navigation", "gem-lab/README.md", "Searches and visualizes discoveries using interactive trees, treemaps, and radial charts while restoring sessions."),
+            _cap_row("OS Optimization", "gem-lab/README.md", "Recognizes Linux, Windows, or macOS and adapts GEM natively to that desktop environment."),
+            _cap_row("OS Support", "gem-lab/README.md", "Supports Linux, Windows, and macOS with adaptive layout and SHA-256 verified forall.py installation."),
+        ],
+    )
+
+    cap_isas = (
+        '<h3 class="dm-zoe-h3">Native CPUs (16 Families)</h3>'
+        + _cap_table(
+            ["Architecture", "Supported Variants & Formats"],
+            [
+                _cap_row("AMD AMDGPU (HSACO)", "docs/reference-modules/session123-tool-gap-closures.md", "EM_AMDGPU=224 ELF64 GPU code objects (gfx600 to gfx1201 incl. gfx90a), MessagePack metadata, kernel descriptors."),
+                _cap_row("Alpha AXP", "docs/reference-modules/taint-tracker-alpha.md", "Alpha 21064/21164/21264, Tru64/OSF1 ECOFF (.got/.lita GP tables), Windows NT Alpha PE32, OpenVMS EIHD, ELF."),
+                _cap_row("ARC", "docs/reference-modules/binary-lifter.md", "ARC EM and ARC HS decoding, lifting, and labeled taint tracking."),
+                _cap_row("ARM", "docs/reference-modules/binary-lifter.md", "ARM-32 (OABI/EABI PLT stubs, Thumb-2, AAPCS profiling), ARM-64 (GOT/VLA/stack taint, raw boot blobs), Thumb."),
+                _cap_row("DEC VAX", "docs/reference-modules/openvms.md", "VAX CISC, OpenVMS VAX IHD shareable images, VAX CFG mnemonics, VMS BACKUP, and PCSI packages."),
+                _cap_row("Intel Itanium (IA-64)", "docs/reference-modules/session121-tool-gap-closures.md", "HP-UX 11i ELF32/64-BE and Linux ELF64, 128-bit bundle decoder, unwind tables, import veneers, br.call CFG."),
+                _cap_row("Intel MCS", "docs/reference-modules/isa-8051.md", "8051 / MCS-51 and CC254x microcontroller analysis."),
+                _cap_row("LoongArch", "docs/reference-modules/loongarch.md", "LoongArch64 decoding, KASAN/KCOV validation, heap and taint analysis."),
+                _cap_row("MIPS", "docs/reference-modules/mips.md", "MIPS-32 (ELF, WinCE PE, Tandem NonStop Code 700 SRL), SGI IRIX MIPS-IV N32, nanoMIPS, MIPS-64."),
+                _cap_row("PowerPC", "docs/reference-modules/ppc32-taint-tracker.md", "PPC-32 (Secure-PLT, BSS-PLT, VxWorks -mlongcall), PPC-64 (ELFv2 POWER10 -mpcrel, ELFv1 BE), VLE, PPC476 Book E, AIX XCOFF32/64."),
+                _cap_row("PA-RISC", "docs/reference-modules/hpux-som.md", "PA-RISC 1.0/1.1/2.0, HP-UX SOM dynamic and static executables, STUB/MILLICODE PLTs, $DEBUG$ tables, CFG traversal."),
+                _cap_row("RISC-V", "docs/reference-modules/risc-v.md", "RV32, RV64, and HiSilicon RV32 extensions with labeled taint tracking."),
+                _cap_row("S/390 & IBM z", "docs/reference-modules/s390.md", "31-bit S/390 and 64-bit s390x, z/Arch subset, Compiled REXX 4.0, AMATERSE .TRS, SMP/E GIMDTS, Pseudo-C decompiler."),
+                _cap_row("SPARC", "docs/reference-modules/session102-zoe-re-sunos4-wince-storage-prc-rexx.md", "SPARC v7/v8/v9 ELF (ET_REL and DT_TEXTREL call graphs) and SunOS 4 static/dynamic ZMAGIC a.out."),
+                _cap_row("x86 (16 / 32 / 64-bit)", "docs/reference-modules/x86.md", "x86-16 (FlexOS .286, Win16/OS/2 NE, DOS MZ/.SYS), x86-32 (ELF, PE32 FPO/IAT, OS/2 LX EXEPACK2, QNX4, SVR3 COFF), x86-64."),
+                _cap_row("Xilinx", "docs/reference-modules/session128-cern-wave1-upgrades.md", "MicroBlaze ELF and raw boot blobs, Versal PDI/CDO, ZynqMP BOOT.BIN (PMUFW + FSBL split), FPGA bitstreams, AXI/DTBO UIO."),
+            ],
+        )
+        + '<h3 class="dm-zoe-h3">Automotive ECUs (6 Families)</h3>'
+        + _cap_table(
+            ["ECU Architecture", "Supported Variants"],
+            [
+                _cap_row("Infineon TriCore", "docs/reference-modules/tricore-taint-tracker.md", "TriCore TC1.6x disassembly, shared-epilogue detection, and diagnostic taint tracking."),
+                _cap_row("Infineon C166", "docs/reference-modules/c166-c167-decoding.md", "C166 and C167 instruction decoding, CFG construction, and CAN update analysis."),
+                _cap_row("Motorola 68k / 88k", "docs/reference-modules/ecu-m68k-decoder.md", "M68K / CPU32 ECUs, PalmOS .prc, VxWorks/BSD 68040 a.out, and Motorola MC88100 ELF/COFF."),
+                _cap_row("Renesas SH", "docs/reference-modules/binary-lifter-sh2a.md", "SH-2A lifting, WinCE SH3/SH4 PE IAT aliasing, and COFF relocation call graphs."),
+                _cap_row("TI DSP", "docs/reference-modules/ecu-c28x-decoder.md", "TMS320C28x decoder and Texas Instruments COFF2 firmware analysis."),
+                _cap_row("Renesas V850 / RH850", "docs/reference-modules/v850-rh850.md", "V850-32 and RH850 decoders and taint trackers."),
+            ],
+        )
+        + '<h3 class="dm-zoe-h3">VMs & Runtimes (6 Families)</h3>'
+        + _cap_table(
+            ["Runtime", "Supported Formats"],
+            [
+                _cap_row("ARK", "docs/reference-modules/harmonyos.md", "HarmonyOS ArkTS bytecode parsing, disassembly, and pseudocode reconstruction."),
+                _cap_row("BEAM", "docs/reference-modules/beam.md", "Erlang BEAM bytecode lifting and dynamic operation scanning."),
+                _cap_row("DEX (Android)", "docs/reference-modules/android-cross-layer.md", "Dalvik and ART bytecode decompilation, Java-like pseudocode, and cross-layer JNI taint."),
+                _cap_row("Java", "docs/reference-modules/java-class-jar-parsing.md", ".class and JAR parsing, decompilation, and Spring deserialization gadget detection."),
+                _cap_row("MicroPython", "docs/reference-modules/micropython.md", "MicroPython .mpy v6 bytecode lifting."),
+                _cap_row("Python", "docs/reference-modules/python-pyc-scanning.md", "Python .pyc (3.8 to 3.12) bytecode security scanning."),
+            ],
+        )
+    )
+
+    cap_core = _cap_table(
+        ["Core Engine Capability", "What It Does"],
+        [
+            _cap_row("ABI Models", "docs/reference-modules/isa-models.md", "Normalizes CPU instructions and models register aliases and calling conventions."),
+            _cap_row("Analysis Caching", "docs/reference-modules/on-demand-analysis.md", "Reuses cached binary maps, cross-references, and session state across runs."),
+            _cap_row("Architecture DSL", "docs/reference-modules/encoding-dag.md", "Describes instruction encodings and semantics as reusable DAG graphs."),
+            _cap_row("Argument Tracking", "docs/reference-modules/call-argument-annotation.md", "Tracks registers and dangerous sink arguments across function calls."),
+            _cap_row("Targeted Disassembly", "docs/reference-modules/streaming-and-windowed-disassembly.md", "Provides fast windowed disassembly and dataflow analysis around target addresses."),
+            _cap_row("ARM64 Slicing", "docs/reference-modules/arm64-symbolic-slicing.md", "Traces ARM64 memory store addresses backward symbolically."),
+            _cap_row("Binary Parsing", "docs/reference-modules/binary-format-and-platform-identification.md", "Parses ELF, PE, and Mach-O metadata and inspects hardening flags (NX, RELRO, canary, PIE)."),
+            _cap_row("Cryptographic Analysis", "docs/reference-modules/cryptographic-analysis.md", "Detects cipher implementations, recovers XOR and affine keys, and audits protocols."),
+            _cap_row("Data-Flow Analysis", "docs/reference-modules/control-flow-graph-construction.md", "Builds control-flow graphs, dominator trees, and propagates dataflow facts."),
+            _cap_row("Entropy Mapping", "docs/reference-modules/entropy-mapper.md", "Locates compressed, packed, and encrypted regions using non-overlapping entropy scans."),
+            _cap_row("Expression Analysis", "docs/reference-modules/expr-lifter.md", "Converts raw instructions into typed expressions and simplifies computations."),
+            _cap_row("Function Discovery", "docs/reference-modules/stripped-function-discovery.md", "Recovers function entry points from stripped binaries and raw ROM images."),
+            _cap_row("Function Emulation", "docs/reference-modules/dynamic-sandbox.md", "Safely emulates ARM64 and x86-64 leaf functions via Unicorn when enabled."),
+            _cap_row("Function Prioritization", "docs/reference-modules/single-function-profiling.md", "Profiles call graphs and ranks high-value functions for analyst review."),
+            _cap_row("Intermediate Representation", "docs/reference-modules/binary-lifting.md", "Lifts machine code across 18+ ISA variants into a shared intermediate representation."),
+            _cap_row("Knowledge Graph", "docs/reference-modules/knowledge-graph.md", "Combines SQLite knowledge graphs with agent-driven retrieval."),
+            _cap_row("SSA Modeling", "docs/reference-modules/ssa.md", "Models register definitions using Static Single Assignment (SSA) form."),
+            _cap_row("Symbol Recovery", "docs/reference-modules/debug-metadata-recovery.md", "Recovers ELF function addresses and names from unwind metadata, PDB, and DWARF."),
+        ],
+    )
+
+    cap_react = _cap_table(
+        ["AI & ReAct Capability", "What It Does"],
+        [
+            _cap_row("AI-Guided Analysis", "docs/reference-modules/llm-analyst-loop.md", "Pre-fetches function context, cross-references, and strings for single-shot LLM analysis."),
+            _cap_row("Approximate Matching", "docs/reference-modules/sax-approximate-indexing.md", "Indexes opcode sequences for fast fuzzy matching across binaries."),
+            _cap_row("Cross-Target Learning", "docs/reference-modules/flywheel.md", "Reuses confirmed findings and vendor sink patterns across investigations."),
+            _cap_row("Evidence Validation", "docs/reference-modules/evidence-scoring-and-probe-ranking.md", "Ranks verification probes by expected information gain and runs approved adapters."),
+            _cap_row("Function Identification", "docs/reference-modules/function-identity-database.md", "Names known library functions and preserves analyst renames across versions."),
+            _cap_row("Hypothesis Tracking", "docs/reference-modules/hypothesis-engine-2.md", "Tracks, scores, and updates vulnerability hypotheses as evidence arrives."),
+            _cap_row("Pattern Mining", "docs/reference-modules/corpus-mining-cve-patterns.md", "Mines recurring CWE byte and structure patterns and scans new binaries."),
+            _cap_row("Semantic Search", "docs/reference-modules/semantic-code-search.md", "Ranks functions by natural-language meaning using local embeddings (ablation sweep)."),
+            _cap_row("Zoe + Ablation RE Pipeline", "docs/reference-modules/session125-tool-gap-closures.md", "Combines boilerplate stripping, static CFG slicing, Edmonds-Karp min-cut compression, local Qwen4/Gemma-4 confidence gating, and SHA-384 Merkle receipts (ablation zoe-re)."),
+        ],
+    )
+
+    cap_security = _cap_table(
+        ["Security Research Capability", "What It Does"],
+        [
+            _cap_row("Attack-Surface Detection", "docs/reference-modules/network-sink-finder.md", "Prioritizes network-reachable sinks that receive propagated external arguments."),
+            _cap_row("Bounds Checking", "docs/reference-modules/length-underflow.md", "Detects integer length underflows and validates buffer chunk bounds."),
+            _cap_row("Call Classification", "docs/reference-modules/sink-arg-classifier.md", "Classifies sink arguments across ISAs and filters safe constant-format calls."),
+            _cap_row("Call Wrappers", "docs/reference-modules/transitive-sink-wrapper-discovery.md", "Discovers custom wrapper functions around dangerous APIs and maps sanitization coverage."),
+            _cap_row("Compiler Hardening", "docs/reference-modules/compiler-defects.md", "Detects miscompilations and inconsistent binary security flags."),
+            _cap_row("Driver Vulnerabilities", "docs/reference-modules/kernel-drivers.md", "Scores Windows BYOVD kernel driver primitives and flags unsafe IOCTL handlers."),
+            _cap_row("Engine Analysis", "docs/reference-modules/engine-pattern-library.md", "Identifies embedded game engines and remote code execution surfaces."),
+            _cap_row("Exploit Scoring", "docs/reference-modules/shellcode-templates.md", "Inspects ROP gadgets, cyclic offsets, stack canaries, and NX protections."),
+            _cap_row("Extension Security", "docs/reference-modules/browser-extension-auditing.md", "Detects insecure externally connectable browser extensions."),
+            _cap_row("Format-String Vulnerabilities", "docs/reference-modules/format-string-scanner.md", "Finds non-constant format-string arguments with provenance tracking."),
+            _cap_row("Fortinet Surfaces", "docs/reference-modules/apache-module-analysis.md", "Reconstructs Apache handlers and Fortinet command execution sinks."),
+            _cap_row("Function Checks", "docs/reference-modules/scanf-family-overflow-candidates.md", "Flags unsafe scanf-family overflows and deprecated C functions."),
+            _cap_row("Heap Vulnerabilities", "docs/reference-modules/heap-vulnerability-scanner.md", "Detects heap allocation overflows, use-after-free, and double-free patterns."),
+            _cap_row("Injection Analysis", "docs/reference-modules/sql-injection-scanner.md", "Classifies SQL and Lua injection provenance across compiled code."),
+            _cap_row("KASAN Validation", "docs/workflows/kasan-oracle.md", "Verifies kernel address sanitizer candidates in stripped binaries."),
+            _cap_row("Path Validation", "docs/reference-modules/finding-validation.md", "Uses Z3 symbolic path solving to verify reachability and store reviewed findings."),
+            _cap_row("Source Analysis", "docs/reference-modules/source-code-auditing.md", "Profiles source code and traces untrusted data to dangerous sinks."),
+            _cap_row("Taint Analysis", "docs/reference-modules/taint-analysis.md", "Traces attacker-controlled data across CPU architectures (6 labeled engines gated at >= 85% coverage)."),
+            _cap_row("Unauthenticated Exposure", "docs/reference-modules/preauth-exposure.md", "Maps unauthenticated network routes and reachable execution sinks."),
+            _cap_row("Vulnerability Sweeps", "docs/reference-modules/multi-phase-vulnerability-sweeps.md", "Runs resumable multi-phase pre-filtering, sink classification, and taint sweeps."),
+        ],
+    )
+
+    cap_firmware = _cap_table(
+        ["Firmware & Cyber-Physical Capability", "What It Does"],
+        [
+            _cap_row("Architecture Detection", "docs/reference-modules/ecu-architecture-detector.md", "Identifies raw ROM architectures and classifies code, table, and calibration regions."),
+            _cap_row("bFLT Loader", "docs/reference-modules/bflt.md", "Loads uClinux bFLT binaries and resolves ARM32 relocations."),
+            _cap_row("C166 Toolkit", "docs/reference-modules/c166-cfg.md", "Analyzes Infineon C166 control flow and automotive CAN firmware updates."),
+            _cap_row("CAEN Containers", "docs/reference-modules/caen-ascii-hex.md", "Decodes CAEN instrumentation firmware and verifies additive checksums."),
+            _cap_row("Cyber-Physical Mini-Lab", "examples/cyber-physical-mini-lab/README.md", "Generates clean-room PLC, LabVIEW, Vivado LTX, ZynqMP, HSIO PCAP, and Versal XSA targets and verifies all 6 layers in under one second."),
+            _cap_row("ECU Calibration", "docs/reference-modules/calibration-parsers.md", "Parses automotive ECU XDF and A2L calibration and scaling metadata."),
+            _cap_row("ECU Security", "docs/reference-modules/ecu-security-access-scanner.md", "Detects predictable diagnostic security-access seeds and traces memory writes."),
+            _cap_row("Embedded Decoding", "docs/reference-modules/c166-c167-decoding.md", "Decodes Infineon C166/C167 and TI TMS320C28x embedded instructions."),
+            _cap_row("Embedded Rootfs", "docs/reference-modules/embedded-rootfs-scanner.md", "Streams directory, WIC, tar, and CPIO rootfs images with security audits and ELF/FPGA listings (ablation rootfs)."),
+            _cap_row("Firmware Steganography", "docs/reference-modules/proto-fsm.md", "Extracts hidden cryptographic material from firmware images."),
+            _cap_row("Firmware Triage", "docs/reference-modules/firmware-signature-and-secret-triage.md", "Scans firmware headers, verifies JFFS2 layouts, and extracts vendor partitions."),
+            _cap_row("Fortinet Firmware", "docs/reference-modules/firmware-extraction.md", "Recovers FortiOS keys and unpacks encrypted firmware containers."),
+            _cap_row("Hardware Bus Mapper", "docs/reference-modules/hw-bus-mapper.md", "Recovers /dev/i2c, spidev, uio, /dev/mem, ioctl, and mmap hardware ranges (ablation hwmap)."),
+            _cap_row("HSIO & Wupper DAQ", "docs/reference-modules/hsio-wupper-daq.md", "Dissects CERN HSIO 0x8765 Ethernet PCAP captures and audits FELIX/Wupper PCIe DMA drivers (ablation daq)."),
+            _cap_row("HP-UX SOM", "docs/reference-modules/hpux-som.md", "Recovers SOM dynamic linkage, unwind ranges, and PA-RISC call graphs."),
+            _cap_row("JFFS2 Recovery", "docs/reference-modules/jffs2.md", "Reconstructs little-endian JFFS2 flash filesystems with node-header and CRC validation."),
+            _cap_row("Juniper Junos", "docs/reference-modules/junos.md", "Verifies Junos packages, diffs MIPS functions, and tracks IPC message provenance."),
+            _cap_row("Legacy Formats", "docs/reference-modules/m88k-decoder.md", "Parses Motorola M88K COFF, DG/UX ELF, and Tandem Guardian PAK archives."),
+            _cap_row("NI LabVIEW", "docs/reference-modules/labview-vi.md", "Parses LabVIEW RSRC .vi/.ctl/.llb heaps, PE LVAR executables, and RFC 1006 frames (ablation labview)."),
+            _cap_row("Siemens STEP 7", "docs/reference-modules/siemens-step7.md", "Parses SIMATIC STEP 7 dBase projects, S7-300 MC7 bytecode call/IO graphs, and NetPro TSAPs (ablation step7)."),
+            _cap_row("Texas Instruments", "docs/reference-modules/texas-instruments-firmware.md", "Parses TI COFF2 symbols and embedded neural network containers."),
+            _cap_row("IBM i TIMI Saves", "docs/reference-modules/ibm-timi.md", "Verifies IBM i QSYS SAVF records, extracts objects, and decodes OPM/TIMI programs."),
+            _cap_row("U-Boot FIT / DTBO", "docs/reference-modules/uboot-fit.md", "Verifies U-Boot uImage/boot.scr CRC32, FIT hashes/signatures, and DTBO overlays (ablation fit)."),
+            _cap_row("Xilinx WDB Reader", "docs/reference-modules/xilinx-wdb.md", "Streams Vivado waveform database events with bounded memory."),
+            _cap_row("Xilinx AXI / UIO", "docs/reference-modules/xilinx-axi-bd.md", "Correlates Vivado AXI maps, VHDL/Verilog register banks, DTBO UIO overlays, and ELF consumers (ablation aximap)."),
+            _cap_row("Xilinx Bitfile", "docs/reference-modules/xilinx-bitfile.md", "Parses .bit and raw Bootgen bitstreams, ZynqMP IDCODEs, and payload diffs."),
+            _cap_row("Xilinx LTX / CDC", "docs/reference-modules/xilinx-ltx.md", "Parses Vivado .ltx and ChipScope .cdc debug probes, NoC apertures, and VIO nets (ablation ltx)."),
+            _cap_row("Xilinx XSA / PLM", "docs/reference-modules/xilinx-xsa.md", "Audits Xilinx .xsa handoffs, MicroBlaze PLM/PSM firmware CFGs, 4-SLR Versal PDIs, and PetaLinux configs (ablation xsa)."),
+        ],
+    )
+
+    cap_platforms = _cap_table(
+        ["Platform & Runtime Capability", "What It Does"],
+        [
+            _cap_row("Android Cross-Layer", "docs/reference-modules/android-cross-layer.md", "Analyzes Android APKs, DEX bytecode, JNI bindings, and native C/C++ sinks together."),
+            _cap_row("C++ Virtual Calls", "docs/reference-modules/cpp-vtable-reconstructor.md", "Reconstructs C++ class hierarchies and resolves virtual table dispatch graphs."),
+            _cap_row("Erlang & MicroPython", "docs/reference-modules/beam.md", "Lifts BEAM and MicroPython bytecode and flags dynamic execution sinks."),
+            _cap_row("Go Binaries", "docs/workflows/go-binaries.md", "Recovers Go function names from pclntab, HTTP handlers, and garbled packages."),
+            _cap_row("HarmonyOS Apps", "docs/reference-modules/harmonyos.md", "Reconstructs ArkTS pseudocode and embedded service endpoints."),
+            _cap_row("IBM 4690 / FlexOS", "docs/reference-modules/ibm-4690-flexos.md", "Parses FlexOS .286/.SRL binaries, .DAT containers, PE32 modules, and non-mounting ISO listings (ablation flexos)."),
+            _cap_row("IBM AIX", "docs/reference-modules/tandem-rom-aix-xar-linker.md", "Parses AIX BFF Huffman archives, bigaf/aiaff libraries, and XCOFF32/64 binaries (ablation aix)."),
+            _cap_row("IBM POWER & Storage Firmware", "docs/reference-modules/power-firmware-secex.md", "Parses POWER UI3/LID/STB containers, RS/6000 microcode, IBM tape/storage firmware, and IBM Z IBMSecEx headers."),
+            _cap_row("IBM z/OS & Linux on z", "docs/reference-modules/ibm-zos.md", "Decodes z/OS load modules, AMATERSE .TRS archives, SMP/E GIMDTS decks, DB2 DBRMs, Compiled REXX 4.0, and s390x ELF64."),
+            _cap_row("ROMs, DOS .SYS, macOS XAR/Mach-O & MSI", "docs/reference-modules/session110-paloalto-macho-msi-arm32-xar-cpp.md", "Parses PCI/PnP Option ROMs, DOS MZ/.SYS drivers, macOS XAR/BOM/pbzx and Universal Mach-O, Windows MSI OLE2, and Tandem NonStop."),
+            _cap_row("Packages, Legacy Archives & PalmOS", "docs/reference-modules/session123-tool-gap-closures.md", "Pure-stdlib RPM (streaming Zstd), ROCm KPAK, DEB, SVR4, PKZIP Shrink/Implode, CAB, LHA, OMF, PalmOS .prc, and zero-mount WIC/ext4."),
+            _cap_row("Java & Spring", "docs/reference-modules/java-class-jar-parsing.md", "Parses Java class/JAR files, decompiles methods, and detects deserialization gadgets."),
+            _cap_row("LoongArch & nanoMIPS", "docs/reference-modules/loongarch64-2.md", "Decodes LoongArch64 and nanoMIPS instructions and classifies dangerous call arguments."),
+            _cap_row("PowerPC Indirect Calls", "docs/reference-modules/ppc32-got2-resolver.md", "Resolves PowerPC GOT2 indirect calls, PLT trampolines, and VMX code density."),
+            _cap_row("Runtime Security", "docs/reference-modules/python-pyc-scanning.md", "Audits Python bytecode, Perl scripts, and Electron desktop apps."),
+            _cap_row("Sequent DYNIX/ptx", "docs/reference-modules/dynix-ptx.md", "Decodes Unix .Z LZW streams, CPIO archives, and SVR3 i386 COFF binaries (ablation dynix)."),
+            _cap_row("VPI Bridge", "docs/reference-modules/mixed-hdl-vpi-bridge.md", "Links VHDL and Verilog hardware simulation interfaces."),
+            _cap_row("Windows Binaries", "docs/reference-modules/windows-pe.md", "Detects Control Flow Guard bypasses, SEH chains, COM hijacks, ETW providers, and RPC servers."),
+        ],
+    )
+
+    cap_protocols = _cap_table(
+        ["Protocol & Live Ecosystem Capability", "What It Does"],
+        [
+            _cap_row("Agent Security", "docs/reference-modules/inference-endpoint-enumeration.md", "Audits AI inference endpoints, MCP tool taint paths, and trust boundaries."),
+            _cap_row("API Security", "docs/reference-modules/unknown-http-api-mapping.md", "Discovers undocumented HTTP APIs and tests transport weaknesses."),
+            _cap_row("CAN Bus Decoding", "docs/reference-modules/calibration-parsers.md", "Maps automotive CAN frames using DBC metadata."),
+            _cap_row("Nginx Security", "docs/reference-modules/nginx-fingerprinting-and-exposure.md", "Fingerprints Nginx deployments and audits exposed endpoints."),
+            _cap_row("SPECS Verifier", "docs/reference-modules/specs-protocol.md", "Verifies all 256 SPECS hardware serial read counts."),
+            _cap_row("Protocol State Machines", "docs/reference-modules/proto-fsm.md", "Reconstructs ARM64 binary protocol state machines and audits SPDL encryption handshakes (ablation verify-protocol)."),
+            _cap_row("TLS Analysis", "docs/reference-modules/tls-certificate-and-protocol-probing.md", "Audits TLS certificates, cipher suites, and downgrade paths."),
+            _cap_row("Cisco Assessment", "docs/reference-modules/ios-ios-xe-appliance-enumeration.md", "Audits Cisco IOS, IOS-XE, and NX-OS configurations and trust paths."),
+            _cap_row("Industrial Protocols", "docs/reference-modules/local-network-inventory.md", "Inspects industrial network traffic, credentials, and lateral movement surfaces."),
+            _cap_row("Kubernetes Security", "docs/reference-modules/docker-inventory-and-posture.md", "Assesses Docker and Kubernetes container privileges and RBAC posture."),
+            _cap_row("Malware Forensics", "docs/reference-modules/windows-artifact-discovery.md", "Collects forensic evidence and recovers binaries from physical memory dumps."),
+            _cap_row("Privilege Assessment", "docs/reference-modules/host-platform-inventory.md", "Maps host configurations and privilege-escalation misconfigurations."),
+            _cap_row("VoIP Security", "docs/reference-modules/sip-service-and-extension-discovery.md", "Enumerates SIP VoIP services and configuration weaknesses."),
+        ],
+    )
+
+    cap_docin = (
+        _cap_table(
+            ["DocIN & Governance Capability", "What It Does"],
+            [
+                _cap_row("Finding Export", "docs/reference-modules/yara-json-sarif-export.md", "Exports verified findings directly as YARA rules, JSON, and OASIS SARIF 2.1.0."),
+                _cap_row("FORGE Gate", "docs/reference-modules/forge.md", "Enforces a mandatory 10-section security audit gate on every module before commit."),
+                _cap_row("Patch Tracking", "docs/workflows/cross-version.md", "Matches functions across binary versions and highlights security patch deltas."),
+                _cap_row("Sequence Matching", "docs/reference-modules/dtw-matrix-profile-similarity.md", "Uses Dynamic Time Warping and matrix profiles to localize patched instruction windows."),
+                _cap_row("Structural Matching", "docs/reference-modules/structural.md", "Matches functions across architectures using control-flow graph topology."),
+                _cap_row("Supply Chain SBOM", "docs/reference-modules/dependency-and-supply-chain-tooling.md", "Extracts embedded third-party library provenance into CycloneDX and SPDX records."),
+                _cap_row("Threat Classification", "docs/reference-modules/attandck-labeling.md", "Labels findings with MITRE ATT&CK technique IDs."),
+                _cap_row("Rubric Library", "docs/prompts/analysis-rubric.md", "Applies versioned, structured LLM behavior rubrics across 15 reverse-engineering tasks."),
+            ],
+        )
+        + '<div class="dm-zoe-prose mt-14">'
+        "<p><strong>Engineering Standards (29/29 Requirements Met):</strong> Built to <strong>NIST SP 800-218</strong> (mandatory 10-section security audit on every module, pinned hashed dependencies, >= 85% coverage gate across 6 labeled taint engines), <strong>CISA Secure by Design</strong> (false negatives in taint trackers classified as critical defects, with documented known-anomaly files per tracker), and <strong>MIL-HDBK-115C</strong> (four-phase structured reverse-engineering methodology).</p>"
+        "</div>"
+    )
+
+    capabilities_block = (
+        '<div class="dm-zoe-prose">'
+        '<p>Every capability listed in the <a href="https://github.com/Nicholas-Michael-Kloster/ablation#capabilities" target="_blank" rel="noopener noreferrer">ABL\u2200TION repository README</a> is organized below across all 10 categories (85 CLI commands, 356 analyzer modules, 107 reusable modules, 15 ISA/OS platform subpackages, and 3,532 collected tests).</p>'
+        "</div>"
+        + dm_drawer("1. GEM Desktop Workbench", cap_gem, meta="9 capabilities", hid="ab-cap-gem")
+        + dm_drawer("2. Decompilers, Disassemblers & Analyzers (39+ Architectures)", cap_isas, meta="16 CPUs · 6 ECUs · 6 VMs", hid="ab-cap-isas")
+        + dm_drawer("3. Core Engine", cap_core, meta="18 capabilities", hid="ab-cap-core")
+        + dm_drawer("4. ReAct (Reasoning + Acting) & AI-Guided Analysis", cap_react, meta="9 capabilities", hid="ab-cap-react")
+        + dm_drawer("5. Security Research", cap_security, meta="20 capabilities", hid="ab-cap-sec")
+        + dm_drawer("6. Firmware & Cyber-Physical Analysis", cap_firmware, meta="28 capabilities", hid="ab-cap-fw")
+        + dm_drawer("7. Platform & Runtime Analysis", cap_platforms, meta="18 capabilities", hid="ab-cap-plat")
+        + dm_drawer("8. Protocol Analysis & Live Ecosystems", cap_protocols, meta="13 capabilities", hid="ab-cap-proto")
+        + dm_drawer("9. DocIN (Documentation + Integrity), Rubric Library & Code Standards", cap_docin, meta="8 capabilities · 29/29 standards", hid="ab-cap-docin")
+    )
+
+    results_table = _cap_table(
+        ["CVE", "Product", "Vulnerability", "CVSS"],
+        [
+            [('<a class="editorial-link" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-fmc2-multivulns-HXgcqRG" target="_blank" rel="noopener noreferrer">CVE-2026-76420</a>', True), ("Cisco Secure Firewall Management Center (FMC)", False), ("Peer Impersonation", False), ("9.0 Critical", True)],
+            [('<a class="editorial-link" href="https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11" target="_blank" rel="noopener noreferrer">CVE-2025-4364</a>', True), ("Industrial Control Systems (CISA ICSA-25-140-11)", False), ("CISA ICS Coordinated Disclosure", False), ("8.7 High", True)],
+            [('<a class="editorial-link" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-fmc2-multivulns-HXgcqRG" target="_blank" rel="noopener noreferrer">CVE-2026-76412</a>', True), ("Cisco Secure Firewall Management Center (FMC)", False), ("Privilege Escalation to root", False), ("8.5 High", True)],
+            [('<a class="editorial-link" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-fmc2-multivulns-HXgcqRG" target="_blank" rel="noopener noreferrer">CVE-2026-76413</a>', True), ("Cisco Secure Firewall Management Center (FMC)", False), ("Single Sign-On Token Forgery", False), ("8.5 High", True)],
+            [('<a class="editorial-link" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ise-multiauth-bypass-sgD2HbL4" target="_blank" rel="noopener noreferrer">CVE-2026-76447</a>', True), ("Cisco Identity Services Engine (ISE)", False), ("OCSP Responder Authentication Bypass", False), ("5.3 Medium", True)],
+            [('<a class="editorial-link" href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ise-cert-mE9BD5GO" target="_blank" rel="noopener noreferrer">CVE-2026-20241</a>', True), ("Cisco ISE and ISE Passive Identity Connector (ISE-PIC)", False), ("Authorization Bypass", False), ("5.3 Medium", True)],
+        ],
+    )
+
+    results_block = (
+        '<div class="dm-zoe-prose">'
+        "<p>Ablation has been used to analyze production firmware and kernel drivers from Cisco, Fortinet, IBM, Juniper, TencentOS, and Huawei. Following coordinated disclosure, the <strong>Cisco Product Security Incident Response Team (PSIRT)</strong> adopted Ablation for internal vulnerability triage and continues to evaluate ongoing disclosure reports with it (including Cisco ASA LINA, submitted through CERT/CC VINCE).</p>"
+        "</div>"
+        + results_table
     )
 
     bench_svg = (
         '<svg class="dm-bench-svg" viewBox="0 0 680 172" width="680" height="172" role="img" '
-        'aria-label="Paid token reduction benchmark comparing standard cloud analysis against Ablation zoe-partition and inverse-spine partitioning" '
+        'aria-label="Paid token reduction benchmark comparing standard cloud analysis against Ablation zoe-partition and static code slicing" '
         'xmlns="http://www.w3.org/2000/svg">'
-        '<defs>'
+        "<defs>"
         '<linearGradient id="ab-g-base" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#64748B"/></linearGradient>'
         '<linearGradient id="ab-g-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient>'
         '<linearGradient id="ab-g-em" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34D399"/></linearGradient>'
-        '</defs>'
+        "</defs>"
         '<text x="0" y="20" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="450">Standard Cloud LLM Baseline</text>'
         '<text x="680" y="20" text-anchor="end" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">16,255 tokens</text>'
         '<rect x="0" y="30" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
@@ -2554,37 +2938,22 @@ def body_ablation(ctx: Ctx) -> str:
         '<text x="680" y="132" text-anchor="end" fill="#6EE7B7" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">604 tokens</text>'
         '<rect x="0" y="142" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
         '<rect x="0" y="142" width="28" height="12" rx="6" fill="url(#ab-g-em)"/>'
-        '</svg>'
+        "</svg>"
     )
 
     bench_card = (
         '<div class="dm-bench-card">'
         '<div class="table-wrap"><table class="dm-bench-table">'
         '<thead><tr><th scope="col">Test</th><th scope="col">Standard Cloud AI</th><th scope="col" class="dm-bench-lead">ABL\u2200TION</th></tr></thead>'
-        '<tbody>'
+        "<tbody>"
         '<tr><td>Paid AI tokens across 30 reverse-engineering tasks</td><td>16,255 tokens</td><td class="dm-bench-lead">1,217 tokens (91.26% less)</td></tr>'
         '<tr><td>With built-in static code slicing enabled</td><td>16,255 tokens</td><td class="dm-bench-lead">604 tokens (96.28% less)</td></tr>'
         '<tr><td>Functions solved locally for free</td><td>0.0%</td><td class="dm-bench-lead">80.0% solved locally</td></tr>'
-        '<tr><td>Automated hardware and security analyzer tests</td><td>N/A</td><td class="dm-bench-lead">646 / 646 passing</td></tr>'
-        '</tbody></table></div>'
+        '<tr><td>Automated test suite & cyber-physical verification</td><td>N/A</td><td class="dm-bench-lead">3,532 collected tests (646 cyber-physical passing)</td></tr>'
+        "</tbody></table></div>"
         + bench_svg
-        + '</div>'
+        + "</div>"
     )
-
-    highlights = '<div class="grid-3">' + "".join([
-        card("Inspect Compiled Code",
-             "Disassembles executables, libraries, mobile apps, and device firmware across 39+ chip architectures (x86, ARM, MIPS, PowerPC, RISC-V, automotive, and industrial controllers) without running untrusted code.",
-             f'<a class="editorial-link" href="{ctx.page("capabilities")}">Supported architectures {ARROW}</a>',
-             featured=True, code="Disassembly"),
-        card("Find Security & Protocol Bugs",
-             "Traces untrusted input through a program to spot memory bugs and risky calls, maps function graphs, and checks login or encryption handshakes for design flaws.",
-             f'<a class="editorial-link" href="{ctx.page("evidence")}">Case studies {ARROW}</a>',
-             featured=True, code="Security"),
-        card("AI Help at 91%+ Lower Cost",
-             "Trims huge disassembled functions down to just the lines that matter, lets a free local model handle routine functions, and only sends the hard parts to a larger AI.",
-             f'<a class="editorial-link" href="https://papers.nuclide-research.com/qwen4-whitebox-equation-partitioning/" target="_blank" rel="noopener noreferrer">Read paper {ARROW}</a>',
-             featured=True, code="Local AI"),
-    ]) + '</div>'
 
     updates_section = (
         '<div id="ablation-updates-stream">'
@@ -2593,7 +2962,7 @@ def body_ablation(ctx: Ctx) -> str:
         '<label class="sr-only" for="ablation-updates-search">Search releases</label>'
         '<input id="ablation-updates-search" class="text-input" type="search" placeholder="Search releases...">'
         '<span id="ablation-updates-count" class="filter-count" aria-live="polite">Loading releases...</span>'
-        '</div>'
+        "</div>"
         '<div class="filter-pills" role="group" aria-label="Filter releases by category">'
         '<button type="button" class="filter-pill is-active" data-upd-cat="all" aria-pressed="true">All</button>'
         '<button type="button" class="filter-pill" data-upd-cat="cern-re" aria-pressed="false">CERN RE</button>'
@@ -2603,45 +2972,20 @@ def body_ablation(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" data-upd-cat="models-ai" aria-pressed="false">AI Gate</button>'
         '<button type="button" class="filter-pill" data-upd-cat="isa-formats" aria-pressed="false">Decoders</button>'
         '<button type="button" class="filter-pill" data-upd-cat="benchmarks" aria-pressed="false">Benchmarks</button>'
-        '</div></div>'
+        "</div></div>"
         '<div id="ablation-updates-list" class="ablation-updates-list"></div>'
-        '</div>'
+        "</div>"
     )
 
     sec_repos = render_active_public_repos_grid(ctx, limit=12)
 
-    overview_card = (
-        '<div class="dm-zoe-prose">'
-        '<p><strong>ABL\u2200TION</strong> is an AI-assisted reverse engineering (AIARE) framework for Linux, macOS, and Windows. Point it at any compiled program, library, mobile app, or device firmware without the source code, and it breaks the file apart on your own computer so you can see how the code works, find security bugs, and test encryption protocols without uploading private files to the cloud.</p>'
-        '<p><strong>Standalone or with Zoe:</strong> You do not need to install <a href="'
-        + ctx.page("zoe")
-        + '">Zoe</a> separately. ABL\u2200TION runs completely on its own (with Zoe\'s AI confidence checker already built into <code>ablation zoe-re</code>). Install ABL\u2200TION alone for reverse engineering, install Zoe alone for local AI chat and desktop workflows, or install both on the same machine so they connect automatically.</p>'
-        '</div>'
-        + highlights
-        + '<div class="code-box mt-14"><pre><code>'
-        'ablation zoe-re /path/to/program    # Disassemble, trim boilerplate, and explain functions locally\n'
-        'ablation taint /path/to/program     # Trace untrusted input to find security bugs\n'
-        'ablation verify-protocol --demo     # Check login and encryption handshakes for flaws\n'
-        'ablation app                        # Open the GEM desktop interface'
-        '</code></pre></div>'
-    )
-
-    why_ablation_table = _zoe_table(
-        ["Why It Works Better", "What You Actually Get"],
-        [
-            [("1. Fixes broken AI confidence scores", True), ("Standard AI routers get fooled by huge word vocabularies, making confident answers look uncertain. Our confidence score fixes that bug, lifting accurate routing from 31.20% to 93.20% and cutting bad guesses from 42.20% to 4.00% across 3,000 trials.", False)],
-            [("2. Catches mistakes before answering", True), ("Running three copies of the same AI and taking a vote makes shared blind spots worse (70.0% to 78.4% error). Instead, our gate checks the model's top probabilities before committing, catches fake citations, and cross-checks two different AI families.", False)],
-            [("3. Cuts paid cloud AI bills by 91%+", True), ("Trimming boilerplate shrinks disassembled functions by 72.79%, lets a free local model solve 80.0% of tasks on your computer, and drops paid cloud tokens from 16,255 down to 1,217 (or 604 with static code slicing).", False)],
-            [("4. Private on normal hardware", True), ("Runs locally on a standard laptop with core math using under 45 MiB of RAM, so proprietary software, malware samples, and firmware never have to leave your machine.", False)],
-            [("5. Open to verify offline", True), ("Every result is backed by public code you can run yourself: 3,374 passing Ablation tests, 646 hardware/industrial analyzer tests, 46 machine-checked math proofs, and 41 papers.", False)],
-        ],
-    )
-
     inner_html = "\n".join([
         hero,
-        band("What ABL\u2200TION Does", "", overview_card, "ablation-overview"),
+        band("What ABL\u2200TION Is", "", overview_card, "ablation-overview"),
+        band("How ABL\u2200TION Compares", "", compare_block, "ablation-compare"),
+        band("Capabilities", "", capabilities_block, "ablation-capabilities"),
+        band("Real-World Results", "", results_block, "ablation-results"),
         band("Benchmarks", "", bench_card, "ablation-bench"),
-        band("Why It Works Better", "", why_ablation_table, "ablation-highlights"),
         band("Hardware Case Studies", "", render_cyber_physical_explorer(ctx), "ablation-explorer"),
         band("Releases", "", updates_section, "ablation-updates"),
         dm_drawer("Related Software", sec_repos, meta="", hid="ablation-suite"),
@@ -2653,11 +2997,12 @@ def body_ablation(ctx: Ctx) -> str:
         "Ablation",
         [
             ("sec-ablation-overview", "Overview"),
+            ("sec-ablation-compare", "Compare"),
+            ("sec-ablation-capabilities", "Capabilities"),
+            ("sec-ablation-results", "Results"),
             ("sec-ablation-bench", "Benchmarks"),
-            ("sec-ablation-highlights", "Why It Works"),
             ("sec-ablation-explorer", "Case Studies"),
             ("sec-ablation-updates", "Releases"),
-            ("sec-ablation-suite", "Software"),
         ],
         [],
         inner_html,
