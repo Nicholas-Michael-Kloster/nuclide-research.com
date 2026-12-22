@@ -70,80 +70,94 @@ def start_server(directory: Path):
 def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[str, dict[str, object]]:
     checks: dict[str, dict[str, object]] = {}
 
-    # 0. / (DeepMind Research + Gemma Home): Header, carousel, lab tabs, light/dark toggle, bands, zero personal hero/popups
+    # 0. / (Exact deepmind.google Video Hero, Floating Switcher, 4-Row Drawer, Swipeable Systems, 1:1 Research, Clean Footer)
     page.goto(f"{base_url}/", wait_until="networkidle")
+    page.wait_for_timeout(400)
     home_state = page.evaluate("""() => {
         const cs = getComputedStyle(document.body);
         const h1 = document.querySelector('main h1');
+        const vid = document.querySelector('video.dm-hero-video');
+        const heroParas = [...document.querySelectorAll('.dm-hero-fullbleed p')].length;
+        const sysTaglines = [...document.querySelectorAll('.dm-sys-tagline')].map(p => (p.innerText || '').trim().split(/\\s+/).length);
+        const resTitles = [...document.querySelectorAll('.dm-res-title')].map(h => (h.innerText || '').trim().split(/\\s+/).length);
+        const headerBrandImgs = document.querySelectorAll('header .brand-mark img, header .brand-mark svg').length;
         return {
             theme: document.documentElement.getAttribute('data-theme'),
             htmlSurface: document.documentElement.getAttribute('data-surface'),
             mainSurface: document.getElementById('main')?.getAttribute('data-surface'),
             bodyBg: cs.backgroundColor,
             headerVisible: Boolean(document.querySelector('header.site-header')),
+            headerBrandImgs,
             brandText: (document.querySelector('header .brand-mark')?.innerText || '').trim(),
             h1Text: (h1?.innerText || '').trim(),
-            socialChips: document.querySelectorAll('.social-strip, .social-chip').length,
-            breakthroughCards: document.querySelectorAll('.dm-breakthroughs .dm-card').length,
-            latestRows: document.querySelectorAll('.dm-latest .dm-latest-row').length,
-            pubItems: document.querySelectorAll('.dm-publications .dm-pub-item').length,
+            heroParas,
+            videoFound: Boolean(vid),
+            videoAutoplay: vid ? Boolean(vid.autoplay && vid.loop && vid.muted && vid.playsInline && !vid.controls) : false,
+            videoReady: vid ? vid.readyState : 0,
+            videoPaused: vid ? vid.paused : true,
+            systemsCount: document.querySelectorAll('.dm-systems-track .dm-sys-card').length,
+            sysMaxWords: sysTaglines.length ? Math.max(...sysTaglines) : 99,
+            researchCount: document.querySelectorAll('.dm-research-feed .dm-res-card').length,
+            resMaxWords: resTitles.length ? Math.max(...resTitles) : 99,
+            footerVisible: Boolean(document.querySelector('footer.dm-footer')),
             popups: document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock').length,
         };
     }""")
 
-    # Carousel test: click [data-dm-next] and [data-dm-prev]
-    carousel_present = page.locator("[data-dm-carousel]").count() == 1
-    counter_init = page.locator("[data-dm-counter]").inner_text().strip()
-    page.locator("[data-dm-next]").click()
-    counter_after_next = page.locator("[data-dm-counter]").inner_text().strip()
-    slide1_active = page.evaluate("""() => {
-        const s0 = document.querySelector('[data-dm-slide="0"]');
-        const s1 = document.querySelector('[data-dm-slide="1"]');
-        return Boolean(s1 && s1.classList.contains('is-active') && s0 && !s0.classList.contains('is-active'));
-    }""")
-    page.locator("[data-dm-prev]").click()
-    counter_after_prev = page.locator("[data-dm-counter]").inner_text().strip()
+    # Test floating Ecosystem Switcher popover
+    page.locator("[data-eco-toggle]").click()
+    eco_open_items = page.locator("[data-eco-menu] .eco-item").count()
+    eco_visible = page.locator("[data-eco-menu]").is_visible()
+    page.keyboard.press("Escape")
+    eco_closed = not page.locator("[data-eco-menu]").is_visible()
 
-    # Segmented pill switcher [data-dm-lab-tabs]
-    lab_tabs_present = page.locator("[data-dm-lab-tabs]").count() == 1
-    page.locator('[data-dm-lab-tab="equations"]').click()
-    eq_tab_active = page.evaluate("""() => {
-        const pEq = document.getElementById('dm-lab-panel-equations');
-        const pPap = document.getElementById('dm-lab-panel-papers');
-        return Boolean(pEq && pEq.classList.contains('is-active') && pPap && !pPap.classList.contains('is-active'));
-    }""")
-    page.locator('[data-dm-lab-tab="papers"]').click()
+    # Test full-screen 4-row menu drawer
+    page.locator("[data-nav-toggle]").click()
+    drawer_visible = page.locator("[data-nav-drawer]").is_visible()
+    drawer_rows = page.locator("[data-nav-drawer] [data-drawer-acc]").count()
+    drawer_actions = page.locator("[data-nav-drawer] .nav-drawer-action").count()
+    page.locator('[data-drawer-acc="systems"]').click()
+    drawer_sub_open = page.locator("#drawer-sub-systems").is_visible()
+    page.locator("[data-nav-toggle]").click()
+    drawer_closed = not page.locator("[data-nav-drawer]").is_visible()
 
     # Unified Obsidian Dark enforcement (zero light-mode toggles anywhere)
     theme_toggle_count = page.locator("[data-dm-theme-toggle]").count()
 
-    checks["deepmind_home_carousel_tabs_and_theme"] = {
+    checks["deepmind_home_video_switcher_drawer_and_cards"] = {
         "passed": (
             home_state["theme"] == "editorial"
             and home_state["htmlSurface"] == "gemma-dark"
             and home_state["mainSurface"] == "gemma-dark"
-            and home_state["bodyBg"] == "rgb(13, 14, 18)"
+            and home_state["bodyBg"] == "rgb(11, 11, 13)"
             and theme_toggle_count == 0
             and home_state["headerVisible"]
-            and "Nuclide Research" in home_state["brandText"]
-            and "Nicholas Michael Kloster" not in home_state["h1Text"]
-            and home_state["socialChips"] == 0
-            and home_state["breakthroughCards"] == 3
-            and home_state["latestRows"] >= 4
-            and home_state["pubItems"] >= 4
+            and home_state["headerBrandImgs"] == 0
+            and home_state["brandText"] == "Nuclide Research"
+            and home_state["h1Text"] == "Operational Metacognition"
+            and home_state["heroParas"] == 0
+            and home_state["videoFound"]
+            and home_state["videoAutoplay"]
+            and home_state["videoReady"] >= 2
+            and not home_state["videoPaused"]
+            and home_state["systemsCount"] == 4
+            and home_state["sysMaxWords"] <= 7
+            and home_state["researchCount"] == 3
+            and home_state["resMaxWords"] <= 9
+            and home_state["footerVisible"]
             and home_state["popups"] == 0
-            and carousel_present
-            and counter_init == "1 / 4"
-            and counter_after_next == "2 / 4"
-            and slide1_active
-            and counter_after_prev == "1 / 4"
-            and lab_tabs_present
-            and eq_tab_active
+            and eco_visible
+            and eco_open_items == 5
+            and eco_closed
+            and drawer_visible
+            and drawer_rows == 4
+            and drawer_actions == 2
+            and drawer_sub_open
+            and drawer_closed
         ),
         "state": home_state,
-        "carousel": [counter_init, counter_after_next, slide1_active, counter_after_prev],
-        "eq_tab_active": eq_tab_active,
-        "theme_toggle_count": theme_toggle_count,
+        "eco": [eco_visible, eco_open_items, eco_closed],
+        "drawer": [drawer_visible, drawer_rows, drawer_actions, drawer_sub_open, drawer_closed],
     }
 
     # 1. /portfolio/: 10-CVE Filter + SafeConvert <1 ms Escape Zeroization + Recruiter Dossier JSON/Text Builder
@@ -312,7 +326,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "passed": (
             eq_surface["htmlSurface"] == "gemma-dark"
             and eq_surface["mainSurface"] == "gemma-dark"
-            and eq_surface["bodyBg"] == "rgb(13, 14, 18)"
+            and eq_surface["bodyBg"] == "rgb(11, 11, 13)"
             and lab_volume_exists
             and bool(after_vol)
             and after_vol != before_vol
@@ -384,7 +398,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "passed": (
             ablation_surface["htmlSurface"] == "gemma-dark"
             and ablation_surface["mainSurface"] == "gemma-dark"
-            and ablation_surface["bodyBg"] == "rgb(13, 14, 18)"
+            and ablation_surface["bodyBg"] == "rgb(11, 11, 13)"
             and cp_ok
             and upd_cards >= 5
             and pager_count >= 2
@@ -420,7 +434,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "passed": (
             zoe_surface["htmlSurface"] == "gemma-dark"
             and zoe_surface["mainSurface"] == "gemma-dark"
-            and zoe_surface["bodyBg"] == "rgb(13, 14, 18)"
+            and zoe_surface["bodyBg"] == "rgb(11, 11, 13)"
             and sister_ok
             and lab_ok
         ),
@@ -584,13 +598,15 @@ def main() -> int:
                         const allVisibleText = document.body.innerText || '';
                         const targetTopLinks = document.querySelectorAll('a[target="_top"]').length;
                         const brokenImages = [...document.querySelectorAll('img')].filter(img => !img.complete || img.naturalWidth === 0).length;
-                        const unwantedChrome = document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock, footer, .site-footer, .legal-note, .dm-provenance-quiet, [jscontroller="j1RDQb"], [jsname="bN97Pc"]').length;
+                        const unwantedChrome = document.querySelectorAll('#zoe-popup-fab, #y2k-popup-modal, #y2k-mobile-banner, #y2k-pop-fab, .gem-aes-bar, .gem-drive-dock, .legal-note, .dm-provenance-quiet, [jscontroller="j1RDQb"], [jsname="bN97Pc"]').length;
                         const hasFooterOrBadgeText = /Report abuse|Page details|advisory_only=True|l5_agi_qualified=False|Citations, advisories, and machine index|llms\\.txt \\/ DOIs/i.test(allVisibleText);
                         const stockCubeImgs = [...document.querySelectorAll('img')].filter(img => /dm-(?:bt|news)-.+\\.webp/i.test(img.getAttribute('src') || '')).length;
-                        const latestMedia = [...document.querySelectorAll('.dm-news-lead-media, .dm-latest-thumb')].map(el => {
+                        const latestMedia = [...document.querySelectorAll('.dm-res-media')].map(el => {
                             const r = el.getBoundingClientRect();
                             return {w: Math.round(r.width), h: Math.round(r.height), ratio: r.height ? +(r.width / r.height).toFixed(2) : 0};
                         });
+                        const heroVideo = document.querySelector('video.dm-hero-video');
+                        const heroVideoOk = !heroVideo || Boolean(heroVideo.autoplay && heroVideo.loop && heroVideo.muted && heroVideo.playsInline && !heroVideo.controls);
                         const headerEl = document.querySelector('header.site-header');
                         const headerRect = headerEl ? headerEl.getBoundingClientRect() : null;
                         const heroEl = document.querySelector('.dm-hero-fullbleed');
@@ -611,6 +627,7 @@ def main() -> int:
                             hasFooterOrBadgeText,
                             stockCubeImgs,
                             latestMedia,
+                            heroVideoOk,
                             headerHeight: headerRect ? Math.round(headerRect.height) : 0,
                             headerBg: headerEl ? getComputedStyle(headerEl).backgroundColor : '',
                             heroTop: heroRect ? Math.round(heroRect.top) : null,
@@ -623,12 +640,12 @@ def main() -> int:
                     page.screenshot(path=str(shot_path), full_page=False)
 
                     expected_surface = "gemma-dark" if slug in DARK_SURFACES else "light"
-                    expected_bg = "rgb(13, 14, 18)" if slug in DARK_SURFACES else "rgb(255, 255, 255)"
+                    expected_bg = "rgb(11, 11, 13)" if slug in DARK_SURFACES else "rgb(255, 255, 255)"
                     latest_cards_ok = True
                     if slug == "home":
                         latest_cards_ok = (
-                            len(metrics["latestMedia"]) == 6
-                            and all(1.70 <= m["ratio"] <= 1.86 for m in metrics["latestMedia"])
+                            len(metrics["latestMedia"]) == 3
+                            and all(0.96 <= m["ratio"] <= 1.04 for m in metrics["latestMedia"])
                             and (vp_name != "mobile" or all(m["w"] >= 340 for m in metrics["latestMedia"]))
                         )
                     checks = {
@@ -639,13 +656,14 @@ def main() -> int:
                             and metrics["bodyBg"] == expected_bg
                         ),
                         "v52_build": metrics["buildAttr"] == "v52-editorial",
-                        "zero_popups_footer_and_google_chrome": metrics["unwantedChrome"] == 0 and not metrics["hasFooterOrBadgeText"] and metrics["stockCubeImgs"] == 0,
-                        "latest_research_cards_16_9": latest_cards_ok,
+                        "zero_popups_disclaimers_and_google_chrome": metrics["unwantedChrome"] == 0 and not metrics["hasFooterOrBadgeText"] and metrics["stockCubeImgs"] == 0,
+                        "latest_research_cards_1_1": latest_cards_ok,
                         "edge_to_edge_home_hero": (
                             True if slug != "home" else (
                                 metrics["heroTop"] == 0
                                 and metrics["headerBg"] == "rgba(0, 0, 0, 0)"
-                                and metrics["headerHeight"] <= 68
+                                and metrics["headerHeight"] <= 72
+                                and metrics["heroVideoOk"]
                             )
                         ),
                         "no_overflow_x": not metrics["overflowX"],

@@ -1,12 +1,12 @@
 # nuclide-research.com
 
-Zero-CDN standalone static research site (`v52-editorial`, permanent obsidian dark `#0D0E12` with edge-to-edge `100dvh` luminous caustic hero, minimal floating transparent overlay header, zero footer boilerplate, and zero items for sale) for **Nuclide Research** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**. Ready for direct static hosting on **GitHub Pages** (`.github/workflows/deploy-pages.yml`), **Cloudflare Pages** (`_headers`), or **Vercel** (`vercel.json`), eliminating Google Sites parent chrome and iframe wrappers.
+Zero-CDN static research site (`v52-editorial`, permanent obsidian dark `#0B0B0D`, edge-to-edge `100dvh` ambient video hero, floating top-left header with ecosystem switcher and 4-row full-screen drawer, swipeable systems carousel, `1:1` diffused research feed, and zero items for sale) for **Nuclide Research**, hosted on **New Google Sites** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**.
 
 ## 12 Editorial Routes
 
 | Route | Title | Focus |
 | :--- | :--- | :--- |
-| `/` | Operational Metacognition | Edge-to-edge hero, Accessible Volume formulas, practical LLM fixes, breakthroughs, latest monographs, and interactive proof switcher. |
+| `/` | Operational Metacognition | Edge-to-edge ambient video hero, swipeable `Latest systems` carousel (`ABLATION`, `Zoe`, `GEM OS`, `Kevlar & CEROTTO`), `1:1` `Latest research` editorial feed, and clean dark footer. |
 | `/portfolio/` | Security and AI Systems Portfolio | Six assigned CVEs (up to CVSS 9.0 Critical), CISA ICS advisory `ICSA-25-140-11`, four Cisco hardening credits, U.S. Army SSG record, public legal record, SafeConvert converter, and hiring dossier builder. |
 | `/projects/` | Open Software Directory | Searchable directory of 144 open programs (34 public GitHub repositories and 110 Google Drive archives), Security OS CFG min-cut simulator, 12 loopback endpoints, and 26 interface screenshots. |
 | `/ai-infra/` | AI Infrastructure Exposure Atlas | Empirical posture atlas covering 33 categories, 111 surveyed platforms, 12 Nuclide Wires technical analyses, and 515 redacted field reports. |
@@ -19,7 +19,21 @@ Zero-CDN standalone static research site (`v52-editorial`, permanent obsidian da
 | `/about/` | Channels, Governance, and Contact | Five verified public channels, direct email addresses, editorial architecture notes, and non-clinical scope boundaries. |
 | `/certifications/` | Certifications and Training Archive | 126 verified credentials across federal cyber academies, emergency management institutes, and the United States Army, with personal IDs excluded. |
 
-## Standalone Static Deployment
+## Ultra Media Pipeline (`assets/raw/` -> `assets/ultra-media/`)
+
+Drop Nano Banana 3 `.png` cards or Google Flow (Veo 3.1 / Omni) 4K `.mp4` exports into `assets/raw/` (gitignored; see `assets/raw/README.md` for exact slot names and target dimensions) and run:
+
+```bash
+# One-shot convert + sync to papers.nuclide-research.com/media/ CDN
+/home/cowboy/security-tools/bin/python3 scripts/optimize_ultra_media.py --sync-papers-media
+
+# Watch assets/raw/ continuously for new exports
+/home/cowboy/security-tools/bin/python3 scripts/optimize_ultra_media.py --watch --sync-papers-media
+```
+
+Outputs stripped-audio ambient `.webm` (VP9) and `.mp4` (H.264, CRF 22, `< 2.5 MB`) loops with matching first-frame `.webp` posters, plus `1200x1200` (`1:1`) and `1200x1500` (`4:5`) `.webp` cards indexed in `assets/ultra-media/manifest.json`. Google Sites Full-Page Embeds stream Ultra Media over HTTPS from `https://papers.nuclide-research.com/media/` to stay well under Google Sites' `485 KB` inline HTML limit.
+
+## Google Sites Hosting & Deployment
 
 - **GitHub Pages (Actions):** `.github/workflows/deploy-pages.yml` stages the static web root and deploys via `actions/deploy-pages@v4`.
 - **Cloudflare Pages:** Connect the repository with build output directory `.` (uses `_headers` for strict CSP, cache control, and `text/plain` discovery MIME types).

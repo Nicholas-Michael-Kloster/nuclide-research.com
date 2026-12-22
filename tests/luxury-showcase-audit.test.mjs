@@ -144,7 +144,7 @@ const ALLOWED_GITHUB_URL_RE = new RegExp(
 
 function walkFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if ([".git", ".agents", "node_modules", "__pycache__"].includes(entry.name)) continue;
+    if ([".git", ".agents", "node_modules", "__pycache__", "raw"].includes(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walkFiles(full, out);
     else if (entry.isFile()) out.push(full);
@@ -312,7 +312,7 @@ test("All 12 HTML pages satisfy DeepMind Research + Gemma v52 design system, zer
 
     const expectedSurface = "gemma-dark";
     const expectedColorScheme = "dark";
-    const expectedThemeColor = "#0D0E12";
+    const expectedThemeColor = "#0B0B0D";
 
     assert.ok(
       /<html\b[^>]*data-theme=["']editorial["']/i.test(htmlStr),
@@ -504,27 +504,44 @@ test("Gate 2 regression invariants: clean llms*.txt, untrimmed ai-infra wires/po
   }
 });
 
-test("Homepage / delivers DeepMind Research + Gemma showcase, Operational Metacognition formulas, and Entity-Authority JSON-LD without personal portfolio hero", () => {
+test("Homepage / delivers exact deepmind.google video hero, floating switcher/drawer, swipeable systems, 1:1 research feed, clean footer, and JSON-LD", () => {
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
 
   for (const requiredToken of [
-    "data-dm-carousel",
-    "data-dm-lab-tabs",
-    "data-dm-prev",
-    "data-dm-next",
-    "dm-breakthroughs",
-    "dm-latest",
-    "dm-publications",
+    "data-nav-toggle",
+    "data-eco-toggle",
+    "data-eco-menu",
+    "data-nav-drawer",
+    "dm-hero-fullbleed",
+    "dm-hero-video",
+    "assets/ultra-media/hero-ring.webm",
+    "assets/ultra-media/hero-ring.mp4",
+    "assets/ultra-media/hero-ring.webp",
+    "Operational Metacognition",
+    "Read paper",
+    "Learn more",
+    "dm-systems-track",
+    "assets/ultra-media/sys-ablation.webp",
+    "assets/ultra-media/sys-zoe.webp",
+    "assets/ultra-media/sys-gemos.webp",
+    "assets/ultra-media/sys-kevlar.webp",
+    "dm-research-feed",
+    "assets/ultra-media/res-collapse.webp",
+    "assets/ultra-media/res-volume.webp",
+    "assets/ultra-media/res-entropy.webp",
+    "dm-footer",
     "NR-TR-2026-40",
-    "Resolving Multi-LLM Semantic Collapse",
-    "https://papers.nuclide-research.com/llms.txt",
-    "dm-math-art-svg"
+    "https://papers.nuclide-research.com/llms.txt"
   ]) {
-    assert.ok(homeHtml.includes(requiredToken), `index.html missing required DeepMind/provenance token: ${requiredToken}`);
+    assert.ok(homeHtml.includes(requiredToken), `index.html missing required DeepMind/Ultra Media token: ${requiredToken}`);
   }
 
-  assert.equal(/Citations, advisories, and machine index|llms\.txt \/ DOIs|dm-provenance-quiet/i.test(homeHtml), false, "index.html must not contain visible bottom Citations/machine index dump");
+  assert.equal(/Citations, advisories, and machine index|llms\.txt \/ DOIs|dm-provenance-quiet|dm-stage-sub/i.test(homeHtml), false, "index.html must not contain visible Citations/DOI dump or hero subtitle");
+  assert.equal(/10\.1038\/|arxiv\.org\/abs\//i.test(homeHtml), false, "index.html must not contain external 10.1038 or arXiv strings");
   assert.equal(/dm-(?:bt|news)-[a-z0-9-]+\.webp/i.test(homeHtml), false, "index.html must not reference generic 3D stock dm-*.webp images");
+
+  const bodyOnly = homeHtml.slice(homeHtml.indexOf("<body"));
+  assert.equal(/advisory_only=True|l5_agi_qualified=False/i.test(bodyOnly), false, "index.html visible body must not dump constitutional boolean flags");
 
   assert.equal(/\bsocial-strip\b|\bsocial-chip\b/.test(homeHtml), false, "index.html must not contain a personal social chip wall");
   assert.equal(/<h1>\s*Nicholas Michael Kloster\s*<\/h1>/i.test(homeHtml), false, "index.html must not use personal name as primary <h1> hero");

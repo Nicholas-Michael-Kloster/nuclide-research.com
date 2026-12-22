@@ -5,3 +5,10 @@ node_modules/
 
 AGENTS.md
 GEMINI.md
+assets/raw/*.png
+assets/raw/*.jpg
+assets/raw/*.jpeg
+assets/raw/*.mp4
+assets/raw/*.mov
+assets/raw/*.webm
+assets/raw/*.mkv
