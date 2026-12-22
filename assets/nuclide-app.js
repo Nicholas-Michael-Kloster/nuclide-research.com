@@ -588,23 +588,44 @@
         if (tagEl) tagEl.textContent = m.tag;
         if (eqEl) renderMathTokens(eqEl, m.eq);
         clearNode(svgEl);
-        var t1 = makeSvgEl("text", { x: 0, y: 22, fill: "#9AA0A6", "font-family": "ui-monospace,monospace", "font-size": 11 });
+        svgEl.setAttribute("viewBox", "0 0 580 170");
+        var pfSans = "Google Sans Flex, -apple-system, sans-serif";
+        var defs = makeSvgEl("defs", {});
+        var gWarn = makeSvgEl("linearGradient", { id: "pf-dyn-warn", x1: "0", y1: "0", x2: "1", y2: "0" });
+        gWarn.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#E11D48" }));
+        gWarn.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#FB7185" }));
+        defs.appendChild(gWarn);
+        var gOk = makeSvgEl("linearGradient", { id: "pf-dyn-ok", x1: "0", y1: "0", x2: "1", y2: "0" });
+        var okStart = m.row2Color === "#34A853" ? "#059669" : "#2563EB";
+        var okEnd = m.row2Color === "#34A853" ? "#34D399" : "#60A5FA";
+        gOk.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": okStart }));
+        gOk.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": okEnd }));
+        defs.appendChild(gOk);
+        svgEl.appendChild(defs);
+
+        var trackW = 580;
+        var w1Scaled = Math.max(24, Math.min(trackW, Math.round((m.row1W / 380) * 510)));
+        var w2Scaled = Math.max(24, Math.min(trackW, Math.round((m.row2W / 380) * 510)));
+
+        var t1 = makeSvgEl("text", { x: 0, y: 20, fill: "#A8B3C5", "font-family": pfSans, "font-size": 12.5, "font-weight": 450 });
         t1.textContent = m.row1Label;
         svgEl.appendChild(t1);
-        svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 32, width: m.row1W, height: 20, rx: 10, fill: m.row1Color }));
-        var v1 = makeSvgEl("text", { x: Math.min(392, m.row1W + 12), y: 46, fill: m.row1Color, "font-family": "ui-monospace,monospace", "font-size": 11.5, "font-weight": 600 });
+        var v1 = makeSvgEl("text", { x: trackW, y: 20, "text-anchor": "end", fill: "#FDA4AF", "font-family": pfSans, "font-size": 12.5, "font-weight": 500 });
         v1.textContent = m.row1Val;
         svgEl.appendChild(v1);
+        svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 30, width: trackW, height: 14, rx: 7, fill: "rgba(255,255,255,0.07)" }));
+        svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 30, width: w1Scaled, height: 14, rx: 7, fill: "url(#pf-dyn-warn)" }));
 
-        var t2 = makeSvgEl("text", { x: 0, y: 88, fill: "#E8EAED", "font-family": "ui-monospace,monospace", "font-size": 11 });
+        var t2 = makeSvgEl("text", { x: 0, y: 88, fill: "#F8F9FA", "font-family": pfSans, "font-size": 12.5, "font-weight": 500 });
         t2.textContent = m.row2Label;
         svgEl.appendChild(t2);
-        svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 98, width: m.row2W, height: 20, rx: 10, fill: m.row2Color }));
-        var v2 = makeSvgEl("text", { x: Math.min(340, m.row2W + 12), y: 112, fill: "#E8EAED", "font-family": "ui-monospace,monospace", "font-size": 11.5, "font-weight": 600 });
+        var v2 = makeSvgEl("text", { x: trackW, y: 88, "text-anchor": "end", fill: m.row2Color === "#34A853" ? "#6EE7B7" : "#93C5FD", "font-family": pfSans, "font-size": 12.5, "font-weight": 500 });
         v2.textContent = m.row2Val;
         svgEl.appendChild(v2);
+        svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 98, width: trackW, height: 14, rx: 7, fill: "rgba(255,255,255,0.07)" }));
+        svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 98, width: w2Scaled, height: 14, rx: 7, fill: "url(#pf-dyn-ok)" }));
 
-        var ft = makeSvgEl("text", { x: 0, y: 144, fill: "#80868B", "font-family": "ui-monospace,monospace", "font-size": 10 });
+        var ft = makeSvgEl("text", { x: 0, y: 150, fill: "#8E99AD", "font-family": pfSans, "font-size": 11.5 });
         ft.textContent = m.foot;
         svgEl.appendChild(ft);
 
@@ -751,83 +772,141 @@
     function drawBarWaterlineSvg(svgEl, bars, tauFloor, tauCeil) {
       if (!svgEl) return;
       clearNode(svgEl);
-      var W = 420;
-      var H = 132;
-      var padL = 38;
-      var padR = 14;
-      var padT = 14;
-      var padB = 24;
+      var W = 460;
+      var H = 176;
+      var padL = 36;
+      var padR = 76;
+      var padT = 22;
+      var padB = 30;
       var plotW = W - padL - padR;
       var plotH = H - padT - padB;
+      var sans = "Google Sans Flex, -apple-system, sans-serif";
+      var uid = svgEl.id || "wl";
 
-      svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#0C1118" }));
+      var defs = makeSvgEl("defs", {});
+      var bgGrad = makeSvgEl("radialGradient", { id: uid + "-bg", cx: "50%", cy: "0%", r: "95%" });
+      bgGrad.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#162038" }));
+      bgGrad.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#090C13" }));
+      defs.appendChild(bgGrad);
+      var barHi = makeSvgEl("linearGradient", { id: uid + "-hi", x1: "0", y1: "0", x2: "0", y2: "1" });
+      barHi.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#7DD3FC" }));
+      barHi.appendChild(makeSvgEl("stop", { offset: "55%", "stop-color": "#3B82F6" }));
+      barHi.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#1D4ED8" }));
+      defs.appendChild(barHi);
+      var barLo = makeSvgEl("linearGradient", { id: uid + "-lo", x1: "0", y1: "0", x2: "0", y2: "1" });
+      barLo.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#334155" }));
+      barLo.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#1B2230" }));
+      defs.appendChild(barLo);
+      var bandG = makeSvgEl("linearGradient", { id: uid + "-band", x1: "0", y1: "0", x2: "0", y2: "1" });
+      bandG.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#34D399", "stop-opacity": "0.18" }));
+      bandG.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#34D399", "stop-opacity": "0.04" }));
+      defs.appendChild(bandG);
+      svgEl.appendChild(defs);
+
+      svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: W, height: H, rx: 14, fill: "url(#" + uid + "-bg)" }));
+
+      // Subtle reference gridlines (0.0, 0.5, 1.0)
+      var ticks = [0, 0.5, 1.0];
+      for (var ti = 0; ti < ticks.length; ti += 1) {
+        var gy = padT + plotH * (1 - ticks[ti]);
+        svgEl.appendChild(makeSvgEl("line", {
+          x1: padL, y1: gy.toFixed(1), x2: padL + plotW, y2: gy.toFixed(1),
+          stroke: "rgba(255,255,255,0.08)", "stroke-width": 1
+        }));
+        var yLbl = makeSvgEl("text", {
+          x: padL - 7, y: (gy + 3.5).toFixed(1), "text-anchor": "end",
+          fill: "#64748B", "font-size": "9.5", "font-family": sans
+        });
+        yLbl.textContent = ticks[ti].toFixed(1);
+        svgEl.appendChild(yLbl);
+      }
 
       if (tauCeil !== null && tauCeil > tauFloor) {
         var yTopBand = padT + plotH * (1 - clamp(tauCeil, 0, 1));
         var yBotBand = padT + plotH * (1 - clamp(tauFloor, 0, 1));
         svgEl.appendChild(makeSvgEl("rect", {
-          x: padL,
-          y: yTopBand,
-          width: plotW,
-          height: Math.max(2, yBotBand - yTopBand),
-          fill: "rgba(140, 211, 181, 0.15)"
+          x: padL, y: yTopBand.toFixed(1), width: plotW, height: Math.max(2, yBotBand - yTopBand).toFixed(1),
+          rx: 4, fill: "url(#" + uid + "-band)"
         }));
       }
 
       var n = Math.max(1, bars.length);
       var slotW = plotW / n;
-      var barW = Math.max(8, Math.min(44, slotW * 0.66));
+      var barW = Math.max(14, Math.min(44, slotW * 0.58));
+
+      var yTau = padT + plotH * (1 - clamp(tauFloor, 0, 1));
+      var yCapLine = tauCeil !== null ? padT + plotH * (1 - clamp(tauCeil, 0, 1)) : null;
 
       for (var i = 0; i < bars.length; i += 1) {
         var p = clamp(bars[i].p, 0, 1);
-        var bh = Math.max(2, p * plotH);
+        var bh = Math.max(4, p * plotH);
         var bx = padL + i * slotW + (slotW - barW) / 2;
         var by = padT + plotH - bh;
         var above = p > tauFloor;
         svgEl.appendChild(makeSvgEl("rect", {
-          x: bx.toFixed(1),
-          y: by.toFixed(1),
-          width: barW.toFixed(1),
-          height: bh.toFixed(1),
-          fill: above ? "#53C1DF" : "#374354",
-          stroke: above ? "#8CD3B5" : "#64748B",
-          "stroke-width": 1.2
+          x: bx.toFixed(1), y: by.toFixed(1), width: barW.toFixed(1), height: bh.toFixed(1),
+          rx: Math.min(6, bh / 2).toFixed(1),
+          fill: above ? ("url(#" + uid + "-hi)") : ("url(#" + uid + "-lo)"),
+          stroke: above ? "rgba(186,230,253,0.45)" : "rgba(148,163,184,0.22)",
+          "stroke-width": 0.9
         }));
+        if (p >= 0.015) {
+          var vY = Math.max(12, by - 6);
+          if (yCapLine !== null && vY - 9 <= yCapLine + 2 && vY + 2 >= yCapLine - 2) {
+            vY = Math.max(12, yCapLine - 6);
+          }
+          if (vY - 9 <= yTau + 2 && vY + 2 >= yTau - 2) {
+            vY = Math.max(12, yTau - 6);
+          }
+          var vLbl = makeSvgEl("text", {
+            x: (bx + barW / 2).toFixed(1), y: vY.toFixed(1),
+            "text-anchor": "middle", fill: above ? "#E0F2FE" : "#94A3B8",
+            "font-size": "9.5", "font-weight": "500", "font-family": sans
+          });
+          vLbl.textContent = p.toFixed(2);
+          svgEl.appendChild(vLbl);
+        }
         var lbl = makeSvgEl("text", {
-          x: (bx + barW / 2).toFixed(1),
-          y: H - 7,
-          "text-anchor": "middle",
-          fill: "#B7C7D8",
-          "font-size": "10",
-          "font-family": "monospace"
+          x: (bx + barW / 2).toFixed(1), y: H - 10,
+          "text-anchor": "middle", fill: above ? "#E8EAED" : "#8E99AD",
+          "font-size": "11", "font-weight": above ? "500" : "400", "font-family": sans
         });
         lbl.textContent = bars[i].label;
         svgEl.appendChild(lbl);
       }
 
-      var yTau = padT + plotH * (1 - clamp(tauFloor, 0, 1));
       svgEl.appendChild(makeSvgEl("line", {
-        x1: padL, y1: yTau.toFixed(1), x2: W - padR, y2: yTau.toFixed(1),
-        stroke: "#FCD34D", "stroke-width": 1.6, "stroke-dasharray": "4,3"
+        x1: padL, y1: yTau.toFixed(1), x2: padL + plotW + 6, y2: yTau.toFixed(1),
+        stroke: "#FBBF24", "stroke-width": 1.4, "stroke-dasharray": "4,3"
+      }));
+      var tauTagY = clamp(yTau - 9, 8, H - 36);
+      svgEl.appendChild(makeSvgEl("rect", {
+        x: padL + plotW + 8, y: tauTagY.toFixed(1), width: 60, height: 18, rx: 9,
+        fill: "rgba(251,191,36,0.14)", stroke: "rgba(251,191,36,0.55)", "stroke-width": 0.8
       }));
       var tLbl = makeSvgEl("text", {
-        x: 4, y: clamp(yTau + 3, 12, H - 10).toFixed(1),
-        fill: "#FCD34D", "font-size": "9.5", "font-family": "monospace"
+        x: padL + plotW + 38, y: (tauTagY + 12.2).toFixed(1), "text-anchor": "middle",
+        fill: "#FDE68A", "font-size": "9.5", "font-weight": "500", "font-family": sans
       });
-      tLbl.textContent = "t=" + tauFloor.toFixed(2);
+      tLbl.textContent = "\u03c4 = " + tauFloor.toFixed(2);
       svgEl.appendChild(tLbl);
 
       if (tauCeil !== null) {
         var yCap = padT + plotH * (1 - clamp(tauCeil, 0, 1));
         svgEl.appendChild(makeSvgEl("line", {
-          x1: padL, y1: yCap.toFixed(1), x2: W - padR, y2: yCap.toFixed(1),
-          stroke: "#8CD3B5", "stroke-width": 1.5, "stroke-dasharray": "3,3"
+          x1: padL, y1: yCap.toFixed(1), x2: padL + plotW + 6, y2: yCap.toFixed(1),
+          stroke: "#34D399", "stroke-width": 1.4, "stroke-dasharray": "4,3"
+        }));
+        var capTagY = clamp(yCap - 9, 8, Math.max(8, tauTagY - 22));
+        svgEl.appendChild(makeSvgEl("rect", {
+          x: padL + plotW + 8, y: capTagY.toFixed(1), width: 60, height: 18, rx: 9,
+          fill: "rgba(52,211,153,0.14)", stroke: "rgba(52,211,153,0.55)", "stroke-width": 0.8
         }));
         var cLbl = makeSvgEl("text", {
-          x: 4, y: clamp(yCap + 3, 12, H - 22).toFixed(1),
-          fill: "#8CD3B5", "font-size": "9.5", "font-family": "monospace"
+          x: padL + plotW + 38, y: (capTagY + 12.2).toFixed(1), "text-anchor": "middle",
+          fill: "#6EE7B7", "font-size": "9.5", "font-weight": "500", "font-family": sans
         });
-        cLbl.textContent = "c=" + tauCeil.toFixed(2);
+        cLbl.textContent = "cap " + tauCeil.toFixed(2);
         svgEl.appendChild(cLbl);
       }
     }
@@ -1109,50 +1188,101 @@
     function drawGoldilocksSvg(svgEl, sCur, sStar) {
       if (!svgEl) return;
       clearNode(svgEl);
-      var W = 420, H = 132, padL = 34, padR = 14, padT = 14, padB = 22;
+      var W = 460, H = 176, padL = 24, padR = 20, padT = 36, padB = 30;
       var plotW = W - padL - padR, plotH = H - padT - padB;
-      svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#0C1118" }));
+      var sans = "Google Sans Flex, -apple-system, sans-serif";
+
+      var defs = makeSvgEl("defs", {});
+      var bgG = makeSvgEl("radialGradient", { id: "res-bg-g", cx: "48%", cy: "0%", r: "95%" });
+      bgG.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#162038" }));
+      bgG.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#090C13" }));
+      defs.appendChild(bgG);
+      var areaG = makeSvgEl("linearGradient", { id: "res-area-g", x1: "0", y1: "0", x2: "0", y2: "1" });
+      areaG.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#60A5FA", "stop-opacity": "0.34" }));
+      areaG.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#60A5FA", "stop-opacity": "0.00" }));
+      defs.appendChild(areaG);
+      var bandG = makeSvgEl("linearGradient", { id: "res-band-g", x1: "0", y1: "0", x2: "0", y2: "1" });
+      bandG.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#34D399", "stop-opacity": "0.18" }));
+      bandG.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#34D399", "stop-opacity": "0.02" }));
+      defs.appendChild(bandG);
+      var lineG = makeSvgEl("linearGradient", { id: "res-line-g", x1: "0", y1: "0", x2: "1", y2: "0" });
+      lineG.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#60A5FA" }));
+      lineG.appendChild(makeSvgEl("stop", { offset: "45%", "stop-color": "#34D399" }));
+      lineG.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#A78BFA" }));
+      defs.appendChild(lineG);
+      svgEl.appendChild(defs);
+
+      svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: W, height: H, rx: 14, fill: "url(#res-bg-g)" }));
 
       function sx(s) { return padL + ((s - 0.5) / 14.5) * plotW; }
       function sy(g) { return padT + plotH * (1 - clamp(g, 0, 1)); }
 
-      // Shaded Chill Peak band [4.2, 9.2]
+      // Subtle reference horizontal lines
+      svgEl.appendChild(makeSvgEl("line", { x1: padL, y1: padT + plotH, x2: W - padR, y2: padT + plotH, stroke: "rgba(255,255,255,0.10)", "stroke-width": 1 }));
+      svgEl.appendChild(makeSvgEl("line", { x1: padL, y1: padT + plotH * 0.5, x2: W - padR, y2: padT + plotH * 0.5, stroke: "rgba(255,255,255,0.06)", "stroke-width": 1 }));
+
+      // Soft luminous Chill Peak band [4.2, 9.2]
       svgEl.appendChild(makeSvgEl("rect", {
-        x: sx(4.2).toFixed(1), y: padT,
-        width: (sx(9.2) - sx(4.2)).toFixed(1), height: plotH,
-        fill: "rgba(140, 211, 181, 0.16)"
+        x: sx(4.2).toFixed(1), y: padT, width: (sx(9.2) - sx(4.2)).toFixed(1), height: plotH,
+        rx: 6, fill: "url(#res-band-g)"
       }));
 
-      // Goldilocks curve polyline
+      // Area under Goldilocks curve + smooth polyline
       var pts = [];
-      for (var i = 0; i <= 58; i += 1) {
-        var sv = 0.5 + (14.5 * i) / 58;
+      var areaD = "M " + sx(0.5).toFixed(1) + " " + (padT + plotH).toFixed(1);
+      for (var i = 0; i <= 64; i += 1) {
+        var sv = 0.5 + (14.5 * i) / 64;
         var gv = (sv / sStar) * Math.exp(1 - sv / sStar);
-        pts.push(sx(sv).toFixed(1) + "," + sy(gv).toFixed(1));
+        var px = sx(sv).toFixed(1), py = sy(gv).toFixed(1);
+        pts.push(px + "," + py);
+        areaD += " L " + px + " " + py;
       }
+      areaD += " L " + sx(15.0).toFixed(1) + " " + (padT + plotH).toFixed(1) + " Z";
+      svgEl.appendChild(makeSvgEl("path", { d: areaD, fill: "url(#res-area-g)" }));
       svgEl.appendChild(makeSvgEl("polyline", {
-        points: pts.join(" "), fill: "none", stroke: "#53C1DF", "stroke-width": 2.2
+        points: pts.join(" "), fill: "none", stroke: "url(#res-line-g)", "stroke-width": 2.6, "stroke-linecap": "round"
       }));
 
-      // Peak S* = 6.8 vertical dashed line
+      // Peak S* = 6.8 vertical dashed hairline
       svgEl.appendChild(makeSvgEl("line", {
         x1: sx(sStar).toFixed(1), y1: padT, x2: sx(sStar).toFixed(1), y2: padT + plotH,
-        stroke: "#8CD3B5", "stroke-width": 1.3, "stroke-dasharray": "3,3"
+        stroke: "rgba(110,231,183,0.55)", "stroke-width": 1.2, "stroke-dasharray": "3,3"
       }));
 
-      // Current marker dot
+      // Current marker dot (single <circle> element preserved for QA contract)
       var gCur = (sCur / sStar) * Math.exp(1 - sCur / sStar);
       var cx = sx(sCur), cy = sy(gCur);
       svgEl.appendChild(makeSvgEl("circle", {
-        cx: cx.toFixed(1), cy: cy.toFixed(1), r: 5, fill: "#FCD34D", stroke: "#0C1118", "stroke-width": 1.5
+        cx: cx.toFixed(1), cy: cy.toFixed(1), r: 6, fill: "#FDE68A", stroke: "#090C13", "stroke-width": 2
       }));
 
-      var pLbl = makeSvgEl("text", { x: sx(sStar).toFixed(1), y: H - 6, "text-anchor": "middle", fill: "#8CD3B5", "font-size": "9.5", "font-family": "monospace" });
-      pLbl.textContent = "S*=6.8";
-      svgEl.appendChild(pLbl);
-      var cLbl = makeSvgEl("text", { x: 6, y: 14, fill: "#FCD34D", "font-size": "9.5", "font-family": "monospace" });
-      cLbl.textContent = "S=" + sCur.toFixed(1) + " (" + (gCur * 100).toFixed(0) + "%)";
+      // Top status capsule + axis ticks
+      svgEl.appendChild(makeSvgEl("rect", {
+        x: 16, y: 10, width: 158, height: 20, rx: 10,
+        fill: "rgba(251,191,36,0.12)", stroke: "rgba(251,191,36,0.42)", "stroke-width": 0.8
+      }));
+      var cLbl = makeSvgEl("text", { x: 95, y: 23.5, "text-anchor": "middle", fill: "#FDE68A", "font-size": "10.5", "font-weight": "500", "font-family": sans });
+      cLbl.textContent = "S = " + sCur.toFixed(1) + " bits (" + (gCur * 100).toFixed(0) + "% peak)";
       svgEl.appendChild(cLbl);
+
+      var bLbl = makeSvgEl("text", { x: W - 18, y: 23.5, "text-anchor": "end", fill: "#6EE7B7", "font-size": "10", "font-weight": "450", "font-family": sans });
+      bLbl.textContent = "Chill Peak Band [4.2, 9.2]";
+      svgEl.appendChild(bLbl);
+
+      var xTicks = [
+        { v: 1.0, lbl: "1.0" },
+        { v: 6.8, lbl: "S* = 6.8 bits", hi: true },
+        { v: 14.0, lbl: "14.0" }
+      ];
+      for (var xi = 0; xi < xTicks.length; xi += 1) {
+        var xt = xTicks[xi];
+        var xl = makeSvgEl("text", {
+          x: sx(xt.v).toFixed(1), y: H - 10, "text-anchor": "middle",
+          fill: xt.hi ? "#6EE7B7" : "#64748B", "font-size": "10", "font-weight": xt.hi ? "500" : "400", "font-family": sans
+        });
+        xl.textContent = xt.lbl;
+        svgEl.appendChild(xl);
+      }
     }
 
     function updateResonanceLab() {
@@ -1211,27 +1341,64 @@
     function drawConsensusSvg(svgEl, m2Mean, m2Bar, dk) {
       if (!svgEl) return;
       clearNode(svgEl);
-      var W = 420, H = 116, padL = 92, barMaxW = 304;
-      svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#0C1118" }));
+      var W = 460, H = 148, padL = 18, barMaxW = 424;
+      var sans = "Google Sans Flex, -apple-system, sans-serif";
 
-      var rows = [
-        { lbl: "M2_bar (Mean)", y: 20, w1: clamp(m2Mean, 0, 1) * barMaxW, c1: "#53C1DF", w2: 0, c2: "" },
-        { lbl: "M2(p) + D_K", y: 60, w1: clamp(m2Bar, 0, 1) * barMaxW, c1: "#8CD3B5", w2: clamp(dk, 0, 1) * barMaxW, c2: "#FCD34D" }
-      ];
-      for (var i = 0; i < rows.length; i += 1) {
-        var r = rows[i];
-        var t = makeSvgEl("text", { x: 8, y: r.y + 15, fill: "#CBD6E3", "font-size": "10", "font-family": "monospace" });
-        t.textContent = r.lbl;
-        svgEl.appendChild(t);
-        svgEl.appendChild(makeSvgEl("rect", { x: padL, y: r.y, width: barMaxW, height: 22, fill: "#182230", stroke: "#334155", "stroke-width": 1 }));
-        svgEl.appendChild(makeSvgEl("rect", { x: padL, y: r.y, width: Math.max(2, r.w1).toFixed(1), height: 22, fill: r.c1 }));
-        if (r.w2 > 0.5) {
-          svgEl.appendChild(makeSvgEl("rect", { x: (padL + r.w1).toFixed(1), y: r.y, width: Math.max(2, r.w2).toFixed(1), height: 22, fill: r.c2 }));
-        }
+      var defs = makeSvgEl("defs", {});
+      var bgG = makeSvgEl("radialGradient", { id: "cons-bg-g", cx: "50%", cy: "0%", r: "95%" });
+      bgG.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#162038" }));
+      bgG.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#090C13" }));
+      defs.appendChild(bgG);
+      var gBlue = makeSvgEl("linearGradient", { id: "cons-blue-g", x1: "0", y1: "0", x2: "1", y2: "0" });
+      gBlue.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#2563EB" }));
+      gBlue.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#7DD3FC" }));
+      defs.appendChild(gBlue);
+      var gEm = makeSvgEl("linearGradient", { id: "cons-em-g", x1: "0", y1: "0", x2: "1", y2: "0" });
+      gEm.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#059669" }));
+      gEm.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#6EE7B7" }));
+      defs.appendChild(gEm);
+      var gGold = makeSvgEl("linearGradient", { id: "cons-gold-g", x1: "0", y1: "0", x2: "1", y2: "0" });
+      gGold.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#F59E0B" }));
+      gGold.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#FDE68A" }));
+      defs.appendChild(gGold);
+      svgEl.appendChild(defs);
+
+      svgEl.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: W, height: H, rx: 14, fill: "url(#cons-bg-g)" }));
+
+      // Row 1: Mean Purity M2_bar
+      var t1 = makeSvgEl("text", { x: padL, y: 24, fill: "#E8EAED", "font-size": "11.5", "font-weight": "500", "font-family": sans });
+      t1.textContent = "Mean Purity M\u0304\u2082";
+      svgEl.appendChild(t1);
+      var v1 = makeSvgEl("text", { x: W - padL, y: 24, "text-anchor": "end", fill: "#93C5FD", "font-size": "11.5", "font-weight": "500", "font-family": sans });
+      v1.textContent = m2Mean.toFixed(4);
+      svgEl.appendChild(v1);
+      svgEl.appendChild(makeSvgEl("rect", { x: padL, y: 32, width: barMaxW, height: 14, rx: 7, fill: "rgba(255,255,255,0.07)" }));
+      svgEl.appendChild(makeSvgEl("rect", { x: padL, y: 32, width: Math.max(6, clamp(m2Mean, 0, 1) * barMaxW).toFixed(1), height: 14, rx: 7, fill: "url(#cons-blue-g)" }));
+
+      // Row 2: Consensus M2(p_bar) + Disagreement D_K
+      var wCons = clamp(m2Bar, 0, 1) * barMaxW;
+      var wDk = clamp(dk, 0, 1) * barMaxW;
+      var t2 = makeSvgEl("text", { x: padL, y: 74, fill: "#E8EAED", "font-size": "11.5", "font-weight": "500", "font-family": sans });
+      t2.textContent = "Consensus M\u2082(p\u0304) + Disagreement D_K";
+      svgEl.appendChild(t2);
+      var v2 = makeSvgEl("text", { x: W - padL, y: 74, "text-anchor": "end", fill: "#6EE7B7", "font-size": "11.5", "font-weight": "500", "font-family": sans });
+      v2.textContent = m2Bar.toFixed(4) + " + " + dk.toFixed(4);
+      svgEl.appendChild(v2);
+      svgEl.appendChild(makeSvgEl("rect", { x: padL, y: 82, width: barMaxW, height: 14, rx: 7, fill: "rgba(255,255,255,0.07)" }));
+      svgEl.appendChild(makeSvgEl("rect", { x: padL, y: 82, width: Math.max(6, wCons).toFixed(1), height: 14, rx: 7, fill: "url(#cons-em-g)" }));
+      if (wDk > 0.5) {
+        svgEl.appendChild(makeSvgEl("rect", { x: (padL + wCons).toFixed(1), y: 82, width: Math.max(5, wDk).toFixed(1), height: 14, rx: 5, fill: "url(#cons-gold-g)" }));
       }
-      var leg = makeSvgEl("text", { x: 8, y: H - 10, fill: "#98A7B9", "font-size": "9.5", "font-family": "monospace" });
-      leg.textContent = "Green=Consensus M2(p_bar) " + m2Bar.toFixed(3) + " | Gold=Disagreement D_K " + dk.toFixed(3);
-      svgEl.appendChild(leg);
+
+      // Clean dot legend at bottom
+      svgEl.appendChild(makeSvgEl("rect", { x: padL, y: 120, width: 9, height: 9, rx: 4.5, fill: "#34D399" }));
+      var l1 = makeSvgEl("text", { x: padL + 15, y: 128, fill: "#A8B3C5", "font-size": "10.5", "font-family": sans });
+      l1.textContent = "Consensus M\u2082(p\u0304) " + m2Bar.toFixed(3);
+      svgEl.appendChild(l1);
+      svgEl.appendChild(makeSvgEl("rect", { x: 215, y: 120, width: 9, height: 9, rx: 4.5, fill: "#FBBF24" }));
+      var l2 = makeSvgEl("text", { x: 230, y: 128, fill: "#A8B3C5", "font-size": "10.5", "font-family": sans });
+      l2.textContent = "Disagreement D_K " + dk.toFixed(3);
+      svgEl.appendChild(l2);
     }
 
     function updateConsensusLab() {
@@ -1384,10 +1551,40 @@
       var swatchHex = "#" + toHex2(rByte) + toHex2(gByte) + toHex2(bByte);
 
       if (colorSwatch) {
-        var rect = colorSwatch.tagName && colorSwatch.tagName.toLowerCase() === "rect"
-          ? colorSwatch
-          : colorSwatch.querySelector("rect");
-        if (rect) rect.setAttribute("fill", swatchHex);
+        clearNode(colorSwatch);
+        var cSans = "Google Sans Flex, -apple-system, sans-serif";
+        var cDefs = makeSvgEl("defs", {});
+        var cGlow = makeSvgEl("radialGradient", { id: "c6-glow", cx: "16%", cy: "50%", r: "55%" });
+        cGlow.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": swatchHex, "stop-opacity": "0.42" }));
+        cGlow.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#0A0D15", "stop-opacity": "0.96" }));
+        cDefs.appendChild(cGlow);
+        var orbG = makeSvgEl("radialGradient", { id: "c6-orb", cx: "36%", cy: "30%", r: "70%" });
+        orbG.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#FFFFFF", "stop-opacity": "0.75" }));
+        orbG.appendChild(makeSvgEl("stop", { offset: "38%", "stop-color": swatchHex, "stop-opacity": "1" }));
+        orbG.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#111622", "stop-opacity": "0.95" }));
+        cDefs.appendChild(orbG);
+        colorSwatch.appendChild(cDefs);
+
+        colorSwatch.appendChild(makeSvgEl("rect", { x: 0.5, y: 0.5, width: 459, height: 107, rx: 16, fill: "url(#c6-glow)", stroke: "rgba(255,255,255,0.12)", "stroke-width": 1 }));
+        colorSwatch.appendChild(makeSvgEl("circle", { cx: 56, cy: 54, r: 30, fill: "url(#c6-orb)", stroke: "rgba(255,255,255,0.28)", "stroke-width": 1 }));
+
+        var cHead = makeSvgEl("text", { x: 106, y: 34, fill: "#F8F9FA", "font-size": "14", "font-weight": "500", "font-family": cSans });
+        cHead.textContent = "Blended State  " + swatchHex;
+        colorSwatch.appendChild(cHead);
+        var cSub = makeSvgEl("text", { x: 106, y: 52, fill: "#9AA0A6", "font-size": "11", "font-family": cSans });
+        cSub.textContent = "Coherence " + coherence.toFixed(4) + "  \u00b7  6D Coupled Spectrum";
+        colorSwatch.appendChild(cSub);
+
+        var axisHex = ["#F43F5E", "#38BDF8", "#FACC15", "#FB923C", "#A3E635", "#A78BFA"];
+        var axisShort = ["c", "v", "t", "w", "a", "k"];
+        for (var ai = 0; ai < 6; ai += 1) {
+          var axX = 106 + ai * 56;
+          colorSwatch.appendChild(makeSvgEl("rect", { x: axX, y: 66, width: 46, height: 8, rx: 4, fill: "rgba(255,255,255,0.08)" }));
+          colorSwatch.appendChild(makeSvgEl("rect", { x: axX, y: 66, width: Math.max(4, eff[ai] * 46).toFixed(1), height: 8, rx: 4, fill: axisHex[ai] }));
+          var axLbl = makeSvgEl("text", { x: axX, y: 90, fill: "#A8B3C5", "font-size": "9.5", "font-family": cSans });
+          axLbl.textContent = axisShort[ai] + " " + eff[ai].toFixed(2);
+          colorSwatch.appendChild(axLbl);
+        }
       }
 
       if (colorOut) {
@@ -1584,34 +1781,60 @@
       var savedPct = simSoft.haltRound ? (100 * (nRounds - simSoft.haltRound) / nRounds) : 0;
 
       if (kongSvg) {
+        var Wk = 460, Hk = 184, padLk = 34, padRk = 16, padTk = 36, padBk = 32;
+        var plotWk = Wk - padLk - padRk, plotHk = Hk - padTk - padBk;
+        var kSans = "Google Sans Flex, -apple-system, sans-serif";
         var maxV = Math.max(6.5, Math.ceil(1 / tmax) + 1.2);
+        function kx(i) { return padLk + (i / (nRounds - 1)) * plotWk; }
+        function ky(val) { return padTk + plotHk - clamp(val / maxV, 0, 1) * plotHk; }
         function pathFor(arr) {
           var pts = [];
           for (var i = 0; i < arr.length; i += 3) {
-            var x = 16 + (i / (nRounds - 1)) * 392;
-            var y = 128 - clamp(arr[i] / maxV, 0, 1) * 108;
-            pts.push((i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1));
+            pts.push((i === 0 ? "M" : "L") + kx(i).toFixed(1) + "," + ky(arr[i]).toFixed(1));
           }
           return pts.join(" ");
         }
-        var floorY = 128 - clamp(vFloor / maxV, 0, 1) * 108;
+        var clustD = pathFor(simClust.series);
+        var clustArea = clustD + " L" + kx(nRounds - 1).toFixed(1) + "," + (padTk + plotHk).toFixed(1) + " L" + padLk + "," + (padTk + plotHk).toFixed(1) + " Z";
+        var floorY = ky(vFloor);
         var haltMark = "";
         if (simSoft.haltRound) {
-          var hx = 16 + ((simSoft.haltRound - 1) / (nRounds - 1)) * 392;
+          var hx = kx(simSoft.haltRound - 1);
+          var pillX = Math.min(Wk - 96, hx + 6);
           haltMark =
-            '<line x1="' + hx.toFixed(1) + '" y1="18" x2="' + hx.toFixed(1) + '" y2="128" stroke="#53A4C2" stroke-width="1.3" stroke-dasharray="3 3"/>' +
-            '<text x="' + Math.min(315, hx + 4).toFixed(1) + '" y="30" fill="#53A4C2" font-size="9" font-family="ui-monospace,monospace">Halt R' + simSoft.haltRound + '</text>';
+            '<line x1="' + hx.toFixed(1) + '" y1="' + padTk + '" x2="' + hx.toFixed(1) + '" y2="' + (padTk + plotHk) + '" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+            '<rect x="' + pillX.toFixed(1) + '" y="' + (padTk + 4) + '" width="76" height="18" rx="9" fill="rgba(59,130,246,0.18)" stroke="rgba(147,197,253,0.45)" stroke-width="0.8"/>' +
+            '<text x="' + (pillX + 38).toFixed(1) + '" y="' + (padTk + 16.2) + '" text-anchor="middle" fill="#BFDBFE" font-size="9.5" font-weight="500" font-family="' + kSans + '">Halt R' + simSoft.haltRound + '</text>';
+        }
+        var yGrid = "";
+        var ySteps = [0, Math.round(maxV * 0.5), Math.round(maxV)];
+        for (var yi = 0; yi < ySteps.length; yi += 1) {
+          var yv = ySteps[yi];
+          var yy = ky(yv);
+          yGrid += '<line x1="' + padLk + '" y1="' + yy.toFixed(1) + '" x2="' + (Wk - padRk) + '" y2="' + yy.toFixed(1) + '" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>' +
+            '<text x="' + (padLk - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" fill="#64748B" font-size="9.5" font-family="' + kSans + '">' + yv + '</text>';
         }
         kongSvg.innerHTML =
-          '<rect x="0" y="0" width="420" height="146" fill="#0F131B"/>' +
-          '<line x1="16" y1="128" x2="408" y2="128" stroke="#334155" stroke-width="1"/>' +
-          '<line x1="16" y1="' + floorY.toFixed(1) + '" x2="408" y2="' + floorY.toFixed(1) + '" stroke="#B8295E" stroke-width="1" stroke-dasharray="4 3"/>' +
+          '<defs>' +
+          '<radialGradient id="kg-bg" cx="50%" cy="0%" r="95%"><stop offset="0%" stop-color="#162038"/><stop offset="100%" stop-color="#090C13"/></radialGradient>' +
+          '<linearGradient id="kg-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.00"/></linearGradient>' +
+          '</defs>' +
+          '<rect x="0" y="0" width="' + Wk + '" height="' + Hk + '" rx="14" fill="url(#kg-bg)"/>' +
+          yGrid +
+          '<rect x="' + padLk + '" y="' + floorY.toFixed(1) + '" width="' + plotWk + '" height="' + Math.max(2, (padTk + plotHk) - floorY).toFixed(1) + '" fill="rgba(244,63,94,0.08)"/>' +
+          '<line x1="' + padLk + '" y1="' + floorY.toFixed(1) + '" x2="' + (Wk - padRk) + '" y2="' + floorY.toFixed(1) + '" stroke="rgba(251,113,133,0.55)" stroke-width="1" stroke-dasharray="4 3"/>' +
+          '<path d="' + clustArea + '" fill="url(#kg-area)"/>' +
           haltMark +
-          '<path d="' + pathFor(simSoft.series) + '" fill="none" stroke="#EF4444" stroke-width="1.6"/>' +
-          '<path d="' + pathFor(simTok.series) + '" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 2"/>' +
-          '<path d="' + pathFor(simClust.series) + '" fill="none" stroke="#4FD1C5" stroke-width="2.2"/>' +
-          '<text x="18" y="14" fill="#4FD1C5" font-size="9" font-family="ui-monospace,monospace">Teal: Cluster KKT | Amber: Token KKT | Red: Softmax</text>' +
-          '<text x="18" y="141" fill="#94A3B8" font-size="8.5" font-family="ui-monospace,monospace">Round 1 -> 300 (24 clusters x ' + syns + ' synonyms) | V_floor=' + vFloor.toFixed(2) + '</text>';
+          '<path d="' + pathFor(simSoft.series) + '" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<path d="' + pathFor(simTok.series) + '" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 3" stroke-linecap="round"/>' +
+          '<path d="' + clustD + '" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<circle cx="24" cy="18" r="4" fill="#34D399"/><text x="33" y="21.5" fill="#E8EAED" font-size="10.5" font-weight="500" font-family="' + kSans + '">Cluster KKT</text>' +
+          '<circle cx="118" cy="18" r="4" fill="#FBBF24"/><text x="127" y="21.5" fill="#A8B3C5" font-size="10.5" font-family="' + kSans + '">Token KKT</text>' +
+          '<circle cx="204" cy="18" r="4" fill="#FB7185"/><text x="213" y="21.5" fill="#A8B3C5" font-size="10.5" font-family="' + kSans + '">Softmax</text>' +
+          '<text x="' + (Wk - 16) + '" y="21.5" text-anchor="end" fill="#8E99AD" font-size="9.8" font-family="' + kSans + '">V_floor = ' + vFloor.toFixed(2) + '</text>' +
+          '<text x="' + padLk + '" y="' + (Hk - 10) + '" fill="#64748B" font-size="9.5" font-family="' + kSans + '">Round 1</text>' +
+          '<text x="' + (padLk + plotWk / 2).toFixed(1) + '" y="' + (Hk - 10) + '" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="' + kSans + '">24 clusters &times; ' + syns + ' synonyms</text>' +
+          '<text x="' + (Wk - padRk) + '" y="' + (Hk - 10) + '" text-anchor="end" fill="#64748B" font-size="9.5" font-family="' + kSans + '">Round 300</text>';
       }
 
       if (kongOut) {
@@ -1841,9 +2064,14 @@
       }
       detailPanel.appendChild(metaGrid);
 
-      var swatchSvg = makeSvgEl("svg", { viewBox: "0 0 120 18", width: "120", height: "18", "aria-hidden": "true", "class": "sister-swatch-svg" });
-      swatchSvg.appendChild(makeSvgEl("rect", { x: 0, y: 1, width: 56, height: 16, fill: sister.roomHex }));
-      swatchSvg.appendChild(makeSvgEl("rect", { x: 64, y: 1, width: 56, height: 16, fill: sister.colorHex }));
+      var swatchSvg = makeSvgEl("svg", { viewBox: "0 0 180 12", width: "180", height: "12", "aria-hidden": "true", "class": "sister-swatch-svg" });
+      var swDefs = makeSvgEl("defs", {});
+      var swGrad = makeSvgEl("linearGradient", { id: "sis-sw-g", x1: "0", y1: "0", x2: "1", y2: "0" });
+      swGrad.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": sister.roomHex }));
+      swGrad.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": sister.colorHex }));
+      swDefs.appendChild(swGrad);
+      swatchSvg.appendChild(swDefs);
+      swatchSvg.appendChild(makeSvgEl("rect", { x: 0, y: 1, width: 180, height: 10, rx: 5, fill: "url(#sis-sw-g)" }));
       detailPanel.appendChild(swatchSvg);
     }
 
@@ -1903,11 +2131,32 @@
       var verifier = (lead !== "mono" && support !== "mono") ? "mono" : scores[2].key;
 
       clearCouncilClasses();
+      var posByKey = {};
       for (var n = 0; n < nodes.length; n += 1) {
         var nk = nodes[n].getAttribute("data-sister-key");
+        posByKey[nk] = [
+          parseFloat(nodes[n].getAttribute("data-cx") || "300"),
+          parseFloat(nodes[n].getAttribute("data-cy") || "200")
+        ];
         if (nk === lead) nodes[n].classList.add("is-council-lead");
         else if (nk === support) nodes[n].classList.add("is-council-support");
         else if (nk === verifier) nodes[n].classList.add("is-council-verifier");
+      }
+      var linksLayer = document.getElementById("hc-routing-links");
+      if (linksLayer) {
+        clearNode(linksLayer);
+        function drawArc(kA, kB, col) {
+          var pA = posByKey[kA], pB = posByKey[kB];
+          if (!pA || !pB) return;
+          var mx = (pA[0] + pB[0]) / 2;
+          var my = (pA[1] + pB[1]) / 2 - 22;
+          linksLayer.appendChild(makeSvgEl("path", {
+            d: "M " + pA[0].toFixed(1) + " " + pA[1].toFixed(1) + " Q " + mx.toFixed(1) + " " + my.toFixed(1) + " " + pB[0].toFixed(1) + " " + pB[1].toFixed(1),
+            fill: "none", stroke: col, "stroke-width": 2.2, "stroke-opacity": "0.68", "stroke-linecap": "round"
+          }));
+        }
+        drawArc(lead, support, "#60A5FA");
+        drawArc(lead, verifier, "#FBBF24");
       }
       renderSister(lead, silentMood !== true);
 

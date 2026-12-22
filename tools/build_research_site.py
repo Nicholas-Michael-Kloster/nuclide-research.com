@@ -923,44 +923,81 @@ def dm_drawer(summary: str, body_html: str, meta: str = "", hid: str = "", is_op
     )
 
 
-def _cp_svg_box(x: int, y: int, w: int, h: int, title: str, l1: str, l2: str, accent: str = "#2E6E86") -> str:
+def _cp_svg_box(x: int, y: int, w: int, h: int, title: str, l1: str, l2: str, accent: str = "#60A5FA") -> str:
+    # Map legacy 3-column x coords (22, 316, 608) onto airy studio slots with 68px connector gaps
+    slot_map = {22: (22, 234), 316: (323, 234), 608: (624, 234)}
+    if x in slot_map:
+        x, w = slot_map[x]
+    sans = "Google Sans Flex, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
     mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    sans = "-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif"
+    step_num = title.split(".", 1)[0].strip().zfill(2) if "." in title else "01"
+    step_title = title.split(".", 1)[1].strip() if "." in title else title
     return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#191F2B" stroke="{accent}" stroke-width="1.8"/>'
-        f'<text x="{x + 16}" y="{y + 28}" fill="#53A4C2" font-family="{mono}" font-size="11" font-weight="600">{esc(title)}</text>'
-        f'<text x="{x + 16}" y="{y + 54}" fill="#F2F5F8" font-family="{sans}" font-size="13.5" font-weight="600">{esc(l1)}</text>'
-        f'<text x="{x + 16}" y="{y + 78}" fill="#9BA6B8" font-family="{mono}" font-size="11.5">{esc(l2)}</text>'
+        f'<g>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="url(#cp-card-grad)" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>'
+        f'<rect x="{x + 1}" y="{y + 18}" width="3.5" height="{h - 36}" rx="1.75" fill="{accent}"/>'
+        f'<rect x="{x + 16}" y="{y + 16}" width="26" height="19" rx="9.5" fill="rgba(255,255,255,0.07)" stroke="{accent}" stroke-opacity="0.45" stroke-width="0.9"/>'
+        f'<text x="{x + 29}" y="{y + 29}" text-anchor="middle" fill="{accent}" font-family="{sans}" font-size="10.5" font-weight="500">{esc(step_num)}</text>'
+        f'<text x="{x + 49}" y="{y + 29.5}" fill="#A8B3C5" font-family="{sans}" font-size="11.2" font-weight="500">{esc(step_title)}</text>'
+        f'<text x="{x + 16}" y="{y + 66}" fill="#F8F9FA" font-family="{sans}" font-size="14.2" font-weight="500" letter-spacing="-0.2">{esc(l1)}</text>'
+        f'<text x="{x + 16}" y="{y + 92}" fill="#8E99AD" font-family="{mono}" font-size="10.2">{esc(l2)}</text>'
+        '</g>'
     )
 
 
 def _cp_svg_arrow(x1: int, y1: int, x2: int, y2: int, label: str = "") -> str:
-    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    gap_map = {272: (256, 323), 564: (557, 624)}
+    if x1 in gap_map:
+        x1, x2 = gap_map[x1]
+    sans = "Google Sans Flex, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
     mx = (x1 + x2) // 2
+    pill_w = max(44, min(60, len(label) * 6 + 16))
     lbl = (
-        f'<text x="{mx}" y="{y1 - 10}" text-anchor="middle" fill="#8CD3B5" font-family="{mono}" font-size="10.5" font-weight="600">{esc(label)}</text>'
+        f'<rect x="{mx - pill_w // 2}" y="{y1 - 28}" width="{pill_w}" height="18" rx="9" fill="#131928" stroke="rgba(138,180,248,0.34)" stroke-width="0.9"/>'
+        f'<text x="{mx}" y="{y1 - 15.8}" text-anchor="middle" fill="#A8C7FA" font-family="{sans}" font-size="9.5" font-weight="500">{esc(label)}</text>'
         if label else ""
     )
     return (
-        f'<line x1="{x1}" y1="{y1}" x2="{x2 - 7}" y2="{y2}" stroke="#53A4C2" stroke-width="1.8"/>'
-        f'<polygon points="{x2},{y2} {x2 - 9},{y2 - 5} {x2 - 9},{y2 + 5}" fill="#53A4C2"/>'
+        f'<line x1="{x1 + 5}" y1="{y1}" x2="{x2 - 9}" y2="{y2}" stroke="url(#cp-beam-grad)" stroke-width="1.8" stroke-linecap="round"/>'
+        f'<path d="M{x2 - 11} {y2 - 4.5} L{x2 - 4} {y2} L{x2 - 11} {y2 + 4.5}" fill="none" stroke="#8AB4F8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
         + lbl
     )
 
 
 def _cp_svg_wrap(title: str, header_left: str, header_right: str, inner: str, footer_text: str) -> str:
-    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    sans = "Google Sans Flex, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    badge_w = max(140, min(296, len(header_right) * 6 + 24))
     return (
-        '<svg class="cp-arch-svg" viewBox="0 0 880 226" width="880" height="226" role="img" '
+        '<svg class="cp-arch-svg" viewBox="0 0 880 242" width="880" height="242" role="img" '
         f'aria-label="{esc(title)}" xmlns="http://www.w3.org/2000/svg">'
         f'<title>{esc(title)}</title>'
-        '<rect x="1" y="1" width="878" height="224" rx="2" fill="#0F131B" stroke="#53A4C2" stroke-width="1.8"/>'
-        f'<text x="22" y="28" fill="#53A4C2" font-family="{mono}" font-size="11.5" font-weight="600">{esc(header_left)}</text>'
-        f'<text x="858" y="28" text-anchor="end" fill="#9BA6B8" font-family="{mono}" font-size="11">{esc(header_right)}</text>'
-        '<line x1="20" y1="40" x2="860" y2="40" stroke="#262932" stroke-width="1"/>'
+        '<defs>'
+        '<radialGradient id="cp-bg-glow" cx="50%" cy="0%" r="85%">'
+        '<stop offset="0%" stop-color="#17223B" stop-opacity="0.72"/>'
+        '<stop offset="65%" stop-color="#0D1019" stop-opacity="0.96"/>'
+        '<stop offset="100%" stop-color="#090B11"/>'
+        '</radialGradient>'
+        '<linearGradient id="cp-card-grad" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#1B2233" stop-opacity="0.92"/>'
+        '<stop offset="100%" stop-color="#101420" stop-opacity="0.98"/>'
+        '</linearGradient>'
+        '<linearGradient id="cp-beam-grad" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0%" stop-color="#4285F4" stop-opacity="0.45"/>'
+        '<stop offset="100%" stop-color="#8AB4F8" stop-opacity="0.95"/>'
+        '</linearGradient>'
+        '<pattern id="cp-dots" width="22" height="22" patternUnits="userSpaceOnUse">'
+        '<circle cx="2" cy="2" r="0.9" fill="#8AB4F8" fill-opacity="0.10"/>'
+        '</pattern>'
+        '</defs>'
+        '<rect x="1" y="1" width="878" height="240" rx="20" fill="url(#cp-bg-glow)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>'
+        '<rect x="1" y="1" width="878" height="240" rx="20" fill="url(#cp-dots)"/>'
+        f'<text x="24" y="31" fill="#F8F9FA" font-family="{sans}" font-size="13" font-weight="500">{esc(header_left)}</text>'
+        f'<rect x="{856 - badge_w}" y="15" width="{badge_w}" height="24" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.10)" stroke-width="0.9"/>'
+        f'<text x="{856 - badge_w // 2}" y="30.5" text-anchor="middle" fill="#A8B3C5" font-family="{sans}" font-size="10.5" font-weight="450">{esc(header_right)}</text>'
+        '<line x1="22" y1="48" x2="858" y2="48" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>'
         + inner
-        + '<line x1="20" y1="190" x2="860" y2="190" stroke="#262932" stroke-width="1"/>'
-        f'<text x="22" y="210" fill="#E9E3D3" font-family="{mono}" font-size="11">{esc(footer_text)}</text>'
+        + '<line x1="22" y1="198" x2="858" y2="198" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>'
+        f'<text x="24" y="222" fill="#8E99AD" font-family="{sans}" font-size="11.5" font-weight="400">{esc(footer_text)}</text>'
         '</svg>'
     )
 
@@ -1820,16 +1857,22 @@ def body_home(ctx: Ctx) -> str:
         f'<a class="dm-stage-panel-link" id="dm-proof-link" href="{ctx.page("equations")}">Try interactive solver &rsaquo;</a>'
         '</div>'
         '<p class="dm-stage-panel-eq" id="dm-proof-eq">A<sub>&tau;</sub>(p) = &sum; 1[p(x) &gt; &tau;] &nbsp;&middot;&nbsp; M<sub>4</sub><sup>1/4</sup>(p) = &#8214;p&#8214;<sub>4</sub></p>'
-        '<svg id="dm-proof-svg" class="dm-proof-svg" viewBox="0 0 560 154" width="560" height="154" role="img" '
+        '<svg id="dm-proof-svg" class="dm-proof-svg" viewBox="0 0 580 170" width="580" height="170" role="img" '
         'aria-label="Comparison chart showing baseline LLM failure versus Operational Metacognition formula fix" '
         'xmlns="http://www.w3.org/2000/svg">'
-        '<text x="0" y="22" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11">Shannon H(p) on 65% winner (N=151,936)</text>'
-        '<rect x="0" y="32" width="380" height="20" rx="10" fill="#F28B82"/>'
-        '<text x="392" y="46" fill="#F28B82" font-family="ui-monospace,monospace" font-size="11.5" font-weight="600">6.96 bits (4.39x)</text>'
-        '<text x="0" y="88" fill="#E8EAED" font-family="ui-monospace,monospace" font-size="11">Accessible Volume A_0.05 &amp; Quartic Sharpness</text>'
-        '<rect x="0" y="98" width="118" height="20" rx="10" fill="#4285F4"/>'
-        '<text x="130" y="112" fill="#E8EAED" font-family="ui-monospace,monospace" font-size="11.5" font-weight="600">A = 1 | Phi_4 = 0.6500 (LOCAL COMMIT)</text>'
-        '<text x="0" y="144" fill="#80868B" font-family="ui-monospace,monospace" font-size="10">3-way tie H = 1.585 bits; Shannon panics 4.39x while quartic stays invariant.</text>'
+        '<defs>'
+        '<linearGradient id="pf-grad-warn" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#FB7185"/></linearGradient>'
+        '<linearGradient id="pf-grad-ok" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient>'
+        '</defs>'
+        '<text x="0" y="20" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="450">Shannon H(p) on 65% winner (N = 151,936)</text>'
+        '<text x="580" y="20" text-anchor="end" fill="#FDA4AF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">6.96 bits (4.39x)</text>'
+        '<rect x="0" y="30" width="580" height="14" rx="7" fill="rgba(255,255,255,0.07)"/>'
+        '<rect x="0" y="30" width="510" height="14" rx="7" fill="url(#pf-grad-warn)"/>'
+        '<text x="0" y="88" fill="#F8F9FA" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Accessible Volume A_0.05 &amp; Quartic Sharpness</text>'
+        '<text x="580" y="88" text-anchor="end" fill="#93C5FD" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">A = 1 &middot; Phi_4 = 0.6500 (Local Commit)</text>'
+        '<rect x="0" y="98" width="580" height="14" rx="7" fill="rgba(255,255,255,0.07)"/>'
+        '<rect x="0" y="98" width="152" height="14" rx="7" fill="url(#pf-grad-ok)"/>'
+        '<text x="0" y="150" fill="#8E99AD" font-family="Google Sans Flex,sans-serif" font-size="11.5">3-way tie H = 1.585 bits; Shannon panics 4.39x while quartic sharpness stays invariant.</text>'
         '</svg>'
         '<div class="dm-stage-panel-kpis" id="dm-proof-kpis">'
         '<div><span class="dm-stage-kpi-val">4.39x</span><span class="dm-stage-kpi-lbl">Shannon false panic</span></div>'
@@ -2386,18 +2429,26 @@ def body_ablation(ctx: Ctx) -> str:
     )
 
     bench_svg = (
-        '<svg class="dm-bench-svg" viewBox="0 0 640 132" width="640" height="132" role="img" '
+        '<svg class="dm-bench-svg" viewBox="0 0 680 172" width="680" height="172" role="img" '
         'aria-label="Paid token reduction benchmark comparing standard cloud analysis against Ablation zoe-partition and inverse-spine partitioning" '
         'xmlns="http://www.w3.org/2000/svg">'
-        '<text x="0" y="20" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11">Standard Cloud LLM (16,255 tokens)</text>'
-        '<rect x="260" y="8" width="320" height="16" rx="8" fill="#2A3040"/>'
-        '<text x="588" y="20" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11">100%</text>'
-        '<text x="0" y="62" fill="#E8EAED" font-family="ui-monospace,monospace" font-size="11">ABLATION + zoe-partition (1,217)</text>'
-        '<rect x="260" y="50" width="28" height="16" rx="8" fill="#4285F4"/>'
-        '<text x="298" y="62" fill="#8AB4F8" font-family="ui-monospace,monospace" font-size="11">-91.26% tokens</text>'
-        '<text x="0" y="104" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="11">Inverse-Spine Partition (604)</text>'
-        '<rect x="260" y="92" width="14" height="16" rx="7" fill="#34A853"/>'
-        '<text x="284" y="104" fill="#81C995" font-family="ui-monospace,monospace" font-size="11">-96.28% tokens</text>'
+        '<defs>'
+        '<linearGradient id="ab-g-base" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#64748B"/></linearGradient>'
+        '<linearGradient id="ab-g-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient>'
+        '<linearGradient id="ab-g-em" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34D399"/></linearGradient>'
+        '</defs>'
+        '<text x="0" y="20" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="450">Standard Cloud LLM Baseline</text>'
+        '<text x="680" y="20" text-anchor="end" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">16,255 tokens (100%)</text>'
+        '<rect x="0" y="30" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="30" width="680" height="12" rx="6" fill="url(#ab-g-base)"/>'
+        '<text x="0" y="76" fill="#F8F9FA" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">ABL&#8704;TION + zoe-partition</text>'
+        '<text x="680" y="76" text-anchor="end" fill="#93C5FD" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">1,217 tokens (&minus;91.26%)</text>'
+        '<rect x="0" y="86" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="86" width="58" height="12" rx="6" fill="url(#ab-g-blue)"/>'
+        '<text x="0" y="132" fill="#FFFFFF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Inverse-Spine Partition</text>'
+        '<text x="680" y="132" text-anchor="end" fill="#6EE7B7" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">604 tokens (&minus;96.28%)</text>'
+        '<rect x="0" y="142" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="142" width="28" height="12" rx="6" fill="url(#ab-g-em)"/>'
         '</svg>'
     )
 
@@ -2601,7 +2652,7 @@ def body_equations(ctx: Ctx) -> str:
         '<input id="eq-vol-tau" class="eq-range" type="range" min="0.01" max="0.50" step="0.01" value="0.16">'
         '</div>'
         '<div class="cta-row mb-14"><button type="button" id="eq-vol-reset" class="btn-inline-sm">Reset Lab 01 Defaults</button></div>'
-        '<svg id="eq-vol-svg" class="eq-svg-plot" viewBox="0 0 420 132" width="420" height="132" role="img" aria-label="Live probability bars vs tau threshold waterline"></svg>'
+        '<svg id="eq-vol-svg" class="eq-svg-plot" viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="Live probability bars vs tau threshold waterline"></svg>'
         '</div>'
         '<div id="eq-vol-out" class="eq-output eq-output-tiles" aria-live="polite">Computing...</div>'
         '</div></div>'
@@ -2623,7 +2674,7 @@ def body_equations(ctx: Ctx) -> str:
         '<div class="eq-control"><label for="eq-band-lam"><span>Regularization &lambda;</span><strong id="eq-band-lam-val">0.35</strong></label>'
         '<input id="eq-band-lam" class="eq-range" type="range" min="0.05" max="2.0" step="0.05" value="0.35"></div>'
         '<div class="cta-row mb-14"><button type="button" id="eq-band-reset" class="btn-inline-sm">Reset Lab 02 Defaults</button></div>'
-        '<svg id="eq-band-svg" class="eq-svg-plot" viewBox="0 0 420 132" width="420" height="132" role="img" aria-label="Live Capped-Tsallis bandpass allocation plot"></svg>'
+        '<svg id="eq-band-svg" class="eq-svg-plot" viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="Live Capped-Tsallis bandpass allocation plot"></svg>'
         '</div>'
         '<div id="eq-band-out" class="eq-output eq-output-tiles" aria-live="polite">Computing...</div>'
         '</div></div>'
@@ -2642,7 +2693,7 @@ def body_equations(ctx: Ctx) -> str:
         '<input id="eq-res-hmeter" class="eq-range" type="range" min="0.0" max="4.0" step="0.05" value="0.85"></div>'
         '<div class="eq-control"><label for="eq-res-dh"><span>Semantic shift &Delta;H<sub>sem</sub></span><strong id="eq-res-dh-val">0.78</strong></label>'
         '<input id="eq-res-dh" class="eq-range" type="range" min="0.05" max="2.0" step="0.05" value="0.78"></div>'
-        '<svg id="eq-res-svg" class="eq-svg-plot" viewBox="0 0 420 132" width="420" height="132" role="img" aria-label="Goldilocks surprisal curve with live Chill Peak marker"></svg>'
+        '<svg id="eq-res-svg" class="eq-svg-plot" viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="Goldilocks surprisal curve with live Chill Peak marker"></svg>'
         '</div>'
         '<div id="eq-res-out" class="eq-output eq-output-tiles" aria-live="polite">Computing...</div>'
         '</div></div>'
@@ -2662,7 +2713,7 @@ def body_equations(ctx: Ctx) -> str:
         '<option value="echo">Echo Chamber Collapse (Identical Priors, D_K = 0)</option>'
         '<option value="divergent">High-Conflict Split Ensemble</option>'
         '</select></div>'
-        '<svg id="eq-cons-svg" class="eq-svg-plot" viewBox="0 0 420 116" width="420" height="116" role="img" aria-label="Theorem 15 Brier decomposition stacked bar chart"></svg>'
+        '<svg id="eq-cons-svg" class="eq-svg-plot" viewBox="0 0 460 148" width="460" height="148" role="img" aria-label="Theorem 15 Brier decomposition stacked bar chart"></svg>'
         '<p class="band-desc mb-0 dm-math">Verifies M&#772;<sub>2</sub> = M<sub>2</sub>(p&#772;) + D<sub>K</sub> without ground-truth labels.</p>'
         '</div>'
         '<div id="eq-cons-out" class="eq-output eq-output-tiles" aria-live="polite">Computing...</div>'
@@ -2689,8 +2740,8 @@ def body_equations(ctx: Ctx) -> str:
         '<div class="eq-calc-grid">'
         f'<div id="eq-color-sliders">{color_sliders}</div>'
         '<div>'
-        '<svg id="eq-color-swatch" class="eq-swatch-svg mb-14" viewBox="0 0 240 64" width="240" height="64" role="img" aria-label="6D blended behavioral color swatch">'
-        '<rect x="2" y="2" width="236" height="60" rx="2" fill="#53A4C2"/></svg>'
+        '<svg id="eq-color-swatch" class="eq-swatch-svg mb-14" viewBox="0 0 460 108" width="460" height="108" role="img" aria-label="6D blended behavioral color swatch">'
+        '<rect x="0" y="0" width="460" height="108" rx="16" fill="#0B0E17"/></svg>'
         '<div id="eq-color-out" class="eq-output eq-output-tiles" aria-live="polite">Computing...</div>'
         '</div></div></div>'
     )
@@ -2711,7 +2762,7 @@ def body_equations(ctx: Ctx) -> str:
         '<div class="eq-control"><label for="eq-kong-floor"><span>Bicameral gate floor V<sub>floor</sub></span><strong id="eq-kong-floor-val">1.30</strong></label>'
         '<input id="eq-kong-floor" class="eq-range" type="range" min="1.05" max="2.50" step="0.05" value="1.30"></div>'
         '<div class="cta-row mb-14"><button type="button" id="eq-kong-reset" class="btn-inline-sm">Reset Lab 06 Defaults</button></div>'
-        '<svg id="eq-kong-svg" class="eq-svg-plot" viewBox="0 0 420 146" width="420" height="146" role="img" aria-label="300-round semantic collapse trajectory comparing Softmax, Token KKT, and Cluster-Quotiented Bandpass KKT"></svg>'
+        '<svg id="eq-kong-svg" class="eq-svg-plot" viewBox="0 0 460 184" width="460" height="184" role="img" aria-label="300-round semantic collapse trajectory comparing Softmax, Token KKT, and Cluster-Quotiented Bandpass KKT"></svg>'
         '</div>'
         '<div id="eq-kong-out" class="eq-output eq-output-tiles" aria-live="polite">Simulating 300 rounds...</div>'
         '</div></div>'
@@ -2795,18 +2846,26 @@ def body_research(ctx: Ctx) -> str:
 
     helium_chart = (
         '<div class="dm-chart-card">'
-        '<svg class="dm-bench-svg" viewBox="0 0 640 132" width="640" height="132" role="img" '
+        '<svg class="dm-bench-svg" viewBox="0 0 680 172" width="680" height="172" role="img" '
         'aria-label="Multi-LLM semantic collapse 300-round Vendi diversity comparison: Softmax 0.370 vs Cluster KKT 5.855 vs Bicameral 6.818" '
         'xmlns="http://www.w3.org/2000/svg">'
-        '<text x="0" y="20" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11">Softmax Loop (T=1.0)</text>'
-        '<rect x="210" y="8" width="22" height="16" rx="8" fill="#F28B82"/>'
-        '<text x="242" y="20" fill="#F28B82" font-family="ui-monospace,monospace" font-size="11">Vendi 0.370 | 45.85% leak</text>'
-        '<text x="0" y="62" fill="#E8EAED" font-family="ui-monospace,monospace" font-size="11">Cluster Bandpass KKT</text>'
-        '<rect x="210" y="50" width="250" height="16" rx="8" fill="#4285F4"/>'
-        '<text x="470" y="62" fill="#8AB4F8" font-family="ui-monospace,monospace" font-size="11">Vendi 5.855 | 0.00% leak</text>'
-        '<text x="0" y="104" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="11">Bicameral Open-Loop</text>'
-        '<rect x="210" y="92" width="292" height="16" rx="8" fill="#34A853"/>'
-        '<text x="512" y="104" fill="#81C995" font-family="ui-monospace,monospace" font-size="11">Vendi 6.818 | 96.3% cut</text>'
+        '<defs>'
+        '<linearGradient id="res-g-warn" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#FB7185"/></linearGradient>'
+        '<linearGradient id="res-g-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient>'
+        '<linearGradient id="res-g-em" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34D399"/></linearGradient>'
+        '</defs>'
+        '<text x="0" y="20" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="450">Softmax Closed Loop (T = 1.0)</text>'
+        '<text x="680" y="20" text-anchor="end" fill="#FDA4AF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Vendi 0.370 &middot; 45.85% leak</text>'
+        '<rect x="0" y="30" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="30" width="38" height="12" rx="6" fill="url(#res-g-warn)"/>'
+        '<text x="0" y="76" fill="#F8F9FA" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Cluster-Quotiented Bandpass KKT</text>'
+        '<text x="680" y="76" text-anchor="end" fill="#93C5FD" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Vendi 5.855 &middot; 0.00% leak</text>'
+        '<rect x="0" y="86" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="86" width="568" height="12" rx="6" fill="url(#res-g-blue)"/>'
+        '<text x="0" y="132" fill="#FFFFFF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Bicameral Open-Loop Control</text>'
+        '<text x="680" y="132" text-anchor="end" fill="#6EE7B7" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Vendi 6.818 &middot; 96.3% rounds cut</text>'
+        '<rect x="0" y="142" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="142" width="664" height="12" rx="6" fill="url(#res-g-em)"/>'
         '</svg>'
         '</div>'
         '<div class="dm-theorem-grid" id="sec-research-theorems">'
@@ -2904,33 +2963,119 @@ def body_research(ctx: Ctx) -> str:
     )
 
 
+def _rounded_hex_path(cx: float, cy: float, radius: float, corner: float = 8.0) -> str:
+    verts = [
+        (cx + radius * math.cos(math.radians(60 * k)), cy + radius * math.sin(math.radians(60 * k)))
+        for k in range(6)
+    ]
+    segs: list[str] = []
+    for i in range(6):
+        prev_x, prev_y = verts[(i - 1) % 6]
+        vx, vy = verts[i]
+        next_x, next_y = verts[(i + 1) % 6]
+        dx1, dy1 = prev_x - vx, prev_y - vy
+        dx2, dy2 = next_x - vx, next_y - vy
+        len1 = math.hypot(dx1, dy1) or 1.0
+        len2 = math.hypot(dx2, dy2) or 1.0
+        p1x, p1y = vx + (dx1 / len1) * corner, vy + (dy1 / len1) * corner
+        p2x, p2y = vx + (dx2 / len2) * corner, vy + (dy2 / len2) * corner
+        segs.append(f"M {p1x:.1f} {p1y:.1f}" if i == 0 else f"L {p1x:.1f} {p1y:.1f}")
+        segs.append(f"Q {vx:.1f} {vy:.1f} {p2x:.1f} {p2y:.1f}")
+    segs.append("Z")
+    return " ".join(segs)
+
+
 def render_sisters_honeycomb_svg() -> str:
-    cx, cy, size, hex_r = 260.0, 180.0, 52.0, 46.0
+    cx, cy, size, hex_r = 300.0, 200.0, 58.0, 50.0
+    accent_by_key = {
+        "zoe": "#FF6EB8",
+        "gemma": "#60A5FA",
+        "tosi": "#FBBF24",
+        "mono": "#E2E8F0",
+        "tetra": "#22D3EE",
+        "eliza": "#34D399",
+        "sage": "#A78BFA",
+        "flora": "#4ADE80",
+        "lumen": "#F472B6",
+    }
+    coords_px: dict[str, tuple[float, float]] = {}
+    for key, _name, q, r, *_rest in SISTERS:
+        coords_px[key] = (cx + size * 1.5 * q, cy + size * math.sqrt(3.0) * (r + q / 2.0))
+
+    # Subtle architectural lattice spokes radiating from center Zoe (0,0) and adjacent pairs
+    spokes: list[str] = []
+    zx, zy = coords_px["zoe"]
+    for key, (nx, ny) in coords_px.items():
+        if key != "zoe":
+            spokes.append(
+                f'<line x1="{zx:.1f}" y1="{zy:.1f}" x2="{nx:.1f}" y2="{ny:.1f}" '
+                'stroke="rgba(138,180,248,0.11)" stroke-width="1" stroke-dasharray="2 5"/>'
+            )
+
     nodes: list[str] = []
     for key, name, q, r, compass, _part, _sig, _tau, _gam, _role in SISTERS:
-        x = cx + size * 1.5 * q
-        y = cy + size * math.sqrt(3.0) * (r + q / 2.0)
-        pts = []
-        for k in range(6):
-            ang = math.radians(60 * k)
-            vx = x + hex_r * math.cos(ang)
-            vy = y + hex_r * math.sin(ang)
-            pts.append(f"{vx:.1f},{vy:.1f}")
+        x, y = coords_px[key]
+        outer_d = _rounded_hex_path(x, y, hex_r, corner=9.0)
+        inner_d = _rounded_hex_path(x, y, hex_r - 6.5, corner=6.5)
+        dot_col = accent_by_key.get(key, "#8AB4F8")
         is_zoe = key == "zoe"
         cls = "hex-node is-active" if is_zoe else "hex-node"
         pressed = "true" if is_zoe else "false"
         nodes.append(
             f'<g class="{cls}" role="button" tabindex="0" data-sister-key="{esc(key)}" '
+            f'data-cx="{x:.1f}" data-cy="{y:.1f}" '
             f'aria-pressed="{pressed}" aria-label="{esc(name)} ({q}, {r}) {esc(compass)}">'
-            f'<polygon points="{" ".join(pts)}"/>'
-            f'<text x="{x:.1f}" y="{y - 4:.1f}" text-anchor="middle" font-size="12.5">{esc(name)}</text>'
-            f'<text x="{x:.1f}" y="{y + 14:.1f}" text-anchor="middle" font-size="10">({q},{r})</text>'
+            f'<path class="hex-shell" d="{outer_d}"/>'
+            f'<path class="hex-bevel" d="{inner_d}"/>'
+            f'<circle class="hex-dot" cx="{x:.1f}" cy="{y - 23:.1f}" r="3.2" fill="{dot_col}"/>'
+            f'<text class="hex-name" x="{x:.1f}" y="{y + 2:.1f}" text-anchor="middle" font-size="14" font-weight="500">{esc(name)}</text>'
+            f'<text class="hex-coord" x="{x:.1f}" y="{y + 19:.1f}" text-anchor="middle" font-size="10.5">({q}, {r})</text>'
             '</g>'
         )
     return (
-        '<svg class="honeycomb-svg" viewBox="0 0 520 360" width="520" height="360" role="img" '
+        '<svg class="honeycomb-svg" viewBox="0 0 600 400" width="600" height="400" role="img" '
         'aria-label="Interactive 9-Sister flat-topped hexagonal Honeycomb map" xmlns="http://www.w3.org/2000/svg">'
         '<title>9-Sister Honeycomb Grid</title>'
+        '<defs>'
+        '<radialGradient id="hc-studio-bg" cx="50%" cy="50%" r="65%">'
+        '<stop offset="0%" stop-color="#18233E" stop-opacity="0.88"/>'
+        '<stop offset="55%" stop-color="#0D101B" stop-opacity="0.96"/>'
+        '<stop offset="100%" stop-color="#080A10"/>'
+        '</radialGradient>'
+        '<linearGradient id="hc-glass-idle" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#1E2538" stop-opacity="0.94"/>'
+        '<stop offset="100%" stop-color="#101420" stop-opacity="0.98"/>'
+        '</linearGradient>'
+        '<linearGradient id="hc-glass-active" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#255CC4" stop-opacity="0.96"/>'
+        '<stop offset="100%" stop-color="#122B63" stop-opacity="0.98"/>'
+        '</linearGradient>'
+        '<linearGradient id="hc-glass-lead" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#0F6A56" stop-opacity="0.96"/>'
+        '<stop offset="100%" stop-color="#073129" stop-opacity="0.98"/>'
+        '</linearGradient>'
+        '<linearGradient id="hc-glass-support" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#1D448A" stop-opacity="0.95"/>'
+        '<stop offset="100%" stop-color="#0E2147" stop-opacity="0.98"/>'
+        '</linearGradient>'
+        '<linearGradient id="hc-glass-verifier" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#6B4A14" stop-opacity="0.95"/>'
+        '<stop offset="100%" stop-color="#2A1D09" stop-opacity="0.98"/>'
+        '</linearGradient>'
+        '<pattern id="hc-grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">'
+        '<circle cx="2" cy="2" r="0.9" fill="#8AB4F8" fill-opacity="0.11"/>'
+        '</pattern>'
+        '<filter id="hc-soft-glow" x="-30%" y="-30%" width="160%" height="160%">'
+        '<feGaussianBlur stdDeviation="5" result="blur"/>'
+        '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
+        '</filter>'
+        '</defs>'
+        '<rect x="0" y="0" width="600" height="400" rx="22" fill="url(#hc-studio-bg)"/>'
+        '<rect x="0" y="0" width="600" height="400" rx="22" fill="url(#hc-grid-dots)"/>'
+        '<circle cx="300" cy="200" r="108" fill="none" stroke="rgba(138,180,248,0.11)" stroke-dasharray="2 6"/>'
+        '<circle cx="300" cy="200" r="184" fill="none" stroke="rgba(138,180,248,0.08)" stroke-dasharray="2 8"/>'
+        + "".join(spokes)
+        + '<g id="hc-routing-links" aria-hidden="true"></g>'
         + "".join(nodes)
         + '</svg>'
     )
@@ -2966,13 +3111,21 @@ def body_zoe(ctx: Ctx) -> str:
         '<tr><td>Zero-Cost Local Routing (zero log())</td><td>17.0%</td><td class="dm-bench-lead">79.0%</td></tr>'
         '<tr><td>Two-Gear White-Box Speedup</td><td>1.00x</td><td class="dm-bench-lead">18.96x (-94.3% tokens)</td></tr>'
         '</tbody></table></div>'
-        '<svg class="dm-bench-svg" viewBox="0 0 640 94" width="640" height="94" role="img" '
+        '<svg class="dm-bench-svg" viewBox="0 0 680 116" width="680" height="116" role="img" '
         'aria-label="Zoe routing accuracy improvement from 31.20 percent Shannon baseline to 93.20 percent Operational Metacognition" '
         'xmlns="http://www.w3.org/2000/svg">'
-        '<text x="0" y="22" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11">Runtime Shannon (31.20%)</text>'
-        '<rect x="230" y="10" width="112" height="16" rx="8" fill="#2A3040"/>'
-        '<text x="0" y="66" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="11">Zoe Metacognition (93.20%)</text>'
-        '<rect x="230" y="54" width="335" height="16" rx="8" fill="#4285F4"/>'
+        '<defs>'
+        '<linearGradient id="zoe-g-base" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#64748B"/></linearGradient>'
+        '<linearGradient id="zoe-g-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient>'
+        '</defs>'
+        '<text x="0" y="20" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="450">Runtime Shannon Entropy Baseline</text>'
+        '<text x="680" y="20" text-anchor="end" fill="#A8B3C5" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">31.20% accuracy</text>'
+        '<rect x="0" y="30" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="30" width="212" height="12" rx="6" fill="url(#zoe-g-base)"/>'
+        '<text x="0" y="78" fill="#FFFFFF" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">Zoe Operational Metacognition Gate</text>'
+        '<text x="680" y="78" text-anchor="end" fill="#93C5FD" font-family="Google Sans Flex,sans-serif" font-size="12.5" font-weight="500">93.20% accuracy (+62.0 pts)</text>'
+        '<rect x="0" y="88" width="680" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>'
+        '<rect x="0" y="88" width="634" height="12" rx="6" fill="url(#zoe-g-blue)"/>'
         '</svg>'
         '</div>'
     )

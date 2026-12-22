@@ -3009,29 +3009,6 @@ main[data-surface="gemma-dark"] .btn-primary:hover {
   gap: 10px;
 }
 
-.honeycomb-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.hc-leg {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  color: #FFFFFF;
-}
-
-.hc-leg-lead { background: #0B5D46; }
-.hc-leg-support { background: #1B3B6F; }
-.hc-leg-verifier { background: #5C3A09; }
-.hc-leg-active { background: #1967D2; }
-
 .eq-copy-btn {
   margin-left: auto;
 }
@@ -3154,10 +3131,11 @@ main[data-surface="gemma-dark"] .btn-primary:hover {
 .eq-svg-plot {
   width: 100%;
   height: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: #0B0E14;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: #090C13;
   margin-bottom: 12px;
+  display: block;
 }
 
 .eq-output.eq-output-tiles {
@@ -3253,38 +3231,54 @@ main[data-surface="gemma-dark"] .btn-primary:hover {
 }
 
 .eq-swatch-svg {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-alt);
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  display: block;
 }
 
 /* =========================================================================
- * 9-Sister Honeycomb SVG & Interactive Router
+ * 9-Sister Honeycomb SVG & Interactive Router (DeepMind Glass Lattice)
  * ========================================================================= */
 .honeycomb-wrap {
   display: grid;
-  grid-template-columns: minmax(280px, 500px) 1fr;
-  gap: 22px;
+  grid-template-columns: minmax(320px, 580px) 1fr;
+  gap: 24px;
   align-items: start;
 }
 
 .honeycomb-svg {
   width: 100%;
   height: auto;
-  background: #0B0E14;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: #080A10;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 22px;
+  display: block;
 }
 
 .hex-node {
   cursor: pointer;
 }
 
-.hex-node polygon {
-  fill: #182230;
-  stroke: #4285F4;
-  stroke-width: 1.8;
-  transition: fill 120ms ease;
+.hex-node .hex-shell {
+  fill: url(#hc-glass-idle);
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.25;
+  transition: stroke 180ms ease, filter 200ms ease, opacity 180ms ease;
+}
+
+.hex-node .hex-bevel {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 0.9;
+  pointer-events: none;
+}
+
+.hex-node .hex-dot {
+  pointer-events: none;
+  transition: transform 180ms ease;
 }
 
 .hex-node text {
@@ -3293,32 +3287,103 @@ main[data-surface="gemma-dark"] .btn-primary:hover {
   pointer-events: none;
 }
 
-.hex-node:hover polygon {
-  fill: #243952;
+.hex-node .hex-name {
+  letter-spacing: -0.015em;
 }
 
-.hex-node.is-active polygon {
-  fill: #1967D2;
-  stroke: #8AB4F8;
-  stroke-width: 2.8;
+.hex-node .hex-coord {
+  fill: #8E99AD;
+  font-variant-numeric: tabular-nums;
 }
 
-.hex-node.is-council-lead polygon {
-  fill: #0B5D46;
-  stroke: #81C995;
-  stroke-width: 3;
+.hex-node:hover .hex-shell {
+  stroke: rgba(168, 199, 250, 0.65);
+  stroke-width: 1.6;
 }
 
-.hex-node.is-council-support polygon {
-  fill: #1B3B6F;
-  stroke: #8AB4F8;
-  stroke-width: 2.6;
+.hex-node.is-active .hex-shell {
+  fill: url(#hc-glass-active);
+  stroke: #A8C7FA;
+  stroke-width: 1.9;
+  filter: url(#hc-soft-glow);
 }
 
-.hex-node.is-council-verifier polygon {
-  fill: #5C3A09;
-  stroke: #FDD663;
-  stroke-width: 2.6;
+.hex-node.is-active .hex-coord {
+  fill: rgba(255, 255, 255, 0.80);
+}
+
+.hex-node.is-council-lead .hex-shell {
+  fill: url(#hc-glass-lead);
+  stroke: #6EE7B7;
+  stroke-width: 2;
+  filter: url(#hc-soft-glow);
+}
+
+.hex-node.is-council-lead .hex-coord {
+  fill: #A7F3D0;
+}
+
+.hex-node.is-council-support .hex-shell {
+  fill: url(#hc-glass-support);
+  stroke: #93C5FD;
+  stroke-width: 1.8;
+}
+
+.hex-node.is-council-support .hex-coord {
+  fill: #BFDBFE;
+}
+
+.hex-node.is-council-verifier .hex-shell {
+  fill: url(#hc-glass-verifier);
+  stroke: #FDE68A;
+  stroke-width: 1.8;
+}
+
+.hex-node.is-council-verifier .hex-coord {
+  fill: #FEF3C7;
+}
+
+.honeycomb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 14px;
+  padding: 2px 6px;
+}
+
+.hc-leg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 450;
+  color: var(--ink-sec);
+}
+
+.hc-leg::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.hc-leg-lead::before     { background: #34D399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.55); }
+.hc-leg-support::before  { background: #60A5FA; box-shadow: 0 0 8px rgba(96, 165, 250, 0.50); }
+.hc-leg-verifier::before { background: #FBBF24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.50); }
+.hc-leg-active::before   { background: #A8C7FA; box-shadow: 0 0 8px rgba(168, 199, 250, 0.55); }
+
+.sister-swatch-svg {
+  display: block;
+  margin-top: 14px;
+  border-radius: 9999px;
 }
 
 .sister-detail {
@@ -3382,11 +3447,11 @@ main[data-surface="gemma-dark"] .btn-primary:hover {
 }
 
 .cp-diagram-frame {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: #0F131B;
-  margin-bottom: 14px;
-  padding: 8px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  margin-bottom: 16px;
+  padding: 0;
 }
 
 .cp-arch-svg {
@@ -4135,9 +4200,14 @@ details.dm-abstract-toggle > p {
 
 .dm-bench-svg {
   width: 100%;
-  max-width: 680px;
+  max-width: 780px;
   height: auto;
   margin-top: 18px;
+}
+
+.dm-chart-card .dm-bench-svg {
+  max-width: 100%;
+  margin-top: 0;
 }
 
 /* Gemini Helium Featured Article Summary Card + 2x2 Theorem Grid (/research/) */
