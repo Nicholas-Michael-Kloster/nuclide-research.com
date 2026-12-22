@@ -131,7 +131,8 @@ const ALLOWED_PUBLIC_REPOS = [
   "zoe-smart-textiles",
   "Ablation-Tool",
   "Chalkboard",
-  "papers-nuclide-research"
+  "papers-nuclide-research",
+  "paper-40-semantic-collapse"
 ];
 
 const ALLOWED_GITHUB_URL_RE = new RegExp(
@@ -317,8 +318,8 @@ test("All 12 HTML pages satisfy Editorial Academic Press v52 theme, zero popups/
       `${rel} missing light color-scheme meta`
     );
     assert.ok(
-      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#FAF9F5["']/i.test(htmlStr),
-      `${rel} missing #FAF9F5 archival paper theme-color meta`
+      /<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#FFFFFF["']/i.test(htmlStr),
+      `${rel} missing #FFFFFF journal theme-color meta`
     );
 
     const cspMatch = htmlStr.match(/<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*content=(?:"([^"]+)"|'([^']+)')/i);
@@ -415,4 +416,77 @@ test("LLM SEO, GEO & AI Visibility assets: llms.txt, llms-full.txt, 9-AI-bot rob
   execFileSync("python3", ["-m", "py_compile", path.join(REPO_ROOT, "scripts/audit_llm_visibility.py"), path.join(REPO_ROOT, "scripts/ping_indexnow.py")], {
     stdio: "pipe"
   });
+});
+
+test("Gate 2 regression invariants: clean llms*.txt, untrimmed ai-infra wires/posts, clean certifications/catalogs, no .slice(0, 34), 40 monographs & 17 equations", () => {
+  for (const rel of ["llms.txt", "llms-full.txt"]) {
+    const txt = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    for (const forbidden of [
+      "GEM OS v51",
+      "GPL-3.0",
+      "6.90 CEUs",
+      "109 enrolled",
+      "2015-2023",
+      "commit 6b53b28",
+      "35 public repositories"
+    ]) {
+      assert.equal(txt.includes(forbidden), false, `${rel} must not contain stale/forbidden string "${forbidden}"`);
+    }
+  }
+
+  const aiInfraRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-ai-infra.js"), "utf8");
+  for (const forbidden of ["Nicholas-Kloster", "Session-28", "session-11"]) {
+    assert.equal(aiInfraRaw.includes(forbidden), false, `assets/nuclide-ai-infra.js must not contain "${forbidden}"`);
+  }
+  const aiPayloadMatch = aiInfraRaw.match(/window\.NUCLIDE_AI_INFRA\s*=\s*(\{[\s\S]*\});?\s*$/);
+  assert.ok(aiPayloadMatch, "assets/nuclide-ai-infra.js missing JSON payload");
+  const aiPayload = JSON.parse(aiPayloadMatch[1]);
+  for (const wire of aiPayload.wires || []) {
+    const body = String(wire.body || "").trimEnd();
+    assert.equal(
+      body.endsWith("...") || body.endsWith("\u2026"),
+      false,
+      `Wire "${wire.id || wire.title}" body must not end in ellipsis truncation`
+    );
+  }
+  for (const post of aiPayload.posts || []) {
+    const x = String(post.x || "").trimEnd();
+    assert.equal(
+      x.endsWith("...") || x.endsWith("\u2026"),
+      false,
+      `AI-infra post "${post.t || ""}" excerpt x must not end in ellipsis truncation`
+    );
+  }
+
+  const certsRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-certifications.js"), "utf8");
+  for (const forbidden of ["code status date completion", "2016 & 2018", "Concluded 2024"]) {
+    assert.equal(certsRaw.includes(forbidden), false, `assets/nuclide-certifications.js must not contain "${forbidden}"`);
+  }
+
+  const reposRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-repos-catalog.js"), "utf8");
+  for (const forbidden of [
+    "47.162.202.232",
+    "124.223.73.15",
+    "139.224.225.208",
+    "HackerOne",
+    "agresso_token_exploit",
+    "+--------"
+  ]) {
+    assert.equal(reposRaw.includes(forbidden), false, `assets/nuclide-repos-catalog.js must not contain "${forbidden}"`);
+  }
+
+  const appJsRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-app.js"), "utf8");
+  assert.equal(appJsRaw.includes(".slice(0, 34)"), false, "assets/nuclide-app.js must not truncate Wire titles with .slice(0, 34)");
+
+  const dataJsRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
+  const monographIds = [...dataJsRaw.matchAll(/\bid:\s*["'](\d{2})["']/g)].map((m) => m[1]);
+  assert.equal(new Set(monographIds).size, 40, "assets/nuclide-data.js must contain 40 distinct monographs");
+  const eqIds = [...dataJsRaw.matchAll(/\bid:\s*["'](eq\d{2})["']/gi)].map((m) => m[1].toLowerCase());
+  assert.equal(new Set(eqIds).size, 17, "assets/nuclide-data.js must contain 17 distinct equations");
+
+  const stalePaletteRe = /#(?:FAF9F5|141413|1D4E5F)\b/i;
+  for (const rel of ["luxury.css", ...EXPECTED_HTML_PAGES]) {
+    const content = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+    assert.equal(stalePaletteRe.test(content), false, `${rel} must not contain stale pre-Nature palette hex (#FAF9F5/#141413/#1D4E5F)`);
+  }
 });

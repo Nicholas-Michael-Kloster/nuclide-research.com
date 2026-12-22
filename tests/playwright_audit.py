@@ -79,7 +79,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     checks["editorial_home_and_zero_popups"] = {
         "passed": (
             home_state["theme"] == "editorial"
-            and home_state["bodyBg"] == "rgb(250, 249, 245)"
+            and home_state["bodyBg"] == "rgb(255, 255, 255)"
             and home_state["popups"] == 0
             and zoe_panel_vis
         ),
@@ -219,6 +219,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
 
     # 4. /equations/: preset -> tie3 + tau slider -> #eq-vol-out updates + dynamic SVG waterline rendered
     page.goto(f"{base_url}/equations/", wait_until="networkidle")
+    lab_volume_exists = page.locator("#lab-volume").count() == 1
     before_vol = page.locator("#eq-vol-out").inner_text().strip()
     page.select_option("#eq-vol-preset", "tie3")
     page.locator("#eq-vol-tau").evaluate(
@@ -245,7 +246,8 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     kong_paths = page.locator("#eq-kong-svg path").count()
     checks["equations_volume_lab_and_svg"] = {
         "passed": (
-            bool(after_vol)
+            lab_volume_exists
+            and bool(after_vol)
             and after_vol != before_vol
             and svg_bars >= 4
             and res_curve == 1
@@ -255,6 +257,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and kong_after != kong_before
             and kong_paths >= 3
         ),
+        "lab_volume_exists": lab_volume_exists,
         "svg_rects": svg_bars,
         "res_curve_and_dot": [res_curve, res_dot],
         "cons_bars": cons_bars,
@@ -338,15 +341,19 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
         "raw_leaked": raw_leaked,
     }
 
-    # 8. /certifications/: 126 verified completed -> DC3 filter (62) -> In-Progress toggle (168) -> Search CYB203 -> Reset + zero PII IDs
+    # 8. /certifications/: 126 earned credentials in 4 clean columns (no Date/Hours/Status/In-Progress clutter) + zero PII IDs
     page.goto(f"{base_url}/certifications/", wait_until="networkidle")
     certs_init = page.locator("#certs-count").inner_text().strip()
-    page.screenshot(path=str(out_dir / "certifications_desktop_1440x900.png"), full_page=False)
+    certs_headers = [
+        page.locator("#certs-explorer-app thead th").nth(i).inner_text().strip()
+        for i in range(page.locator("#certs-explorer-app thead th").count())
+    ]
+    certs_toggle_absent = page.locator("#certs-status-toggle").count() == 0
+    page.locator("#certs-explorer-app").scroll_into_view_if_needed()
+    page.screenshot(path=str(out_dir / "certifications_table_1440x900.png"), full_page=False)
     page.locator('[data-cert-agency="dc3"]').click()
     certs_dc3 = page.locator("#certs-count").inner_text().strip()
     page.locator('[data-cert-agency="all"]').click()
-    page.locator("#certs-status-toggle").click()
-    certs_all_168 = page.locator("#certs-count").inner_text().strip()
     page.fill("#certs-search", "CYB203")
     certs_cyb = page.locator("#certs-count").inner_text().strip()
     page.locator("#certs-reset").click()
@@ -356,17 +363,18 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     dc3_track_cards = page.locator("#certs-dc3-domains .atlas-card").count()
     checks["certifications_ledger_and_privacy"] = {
         "passed": (
-            "126 of 126" in certs_init
+            certs_headers == ["Code", "Credential / Course", "Issuing Authority", "Domain"]
+            and certs_toggle_absent
+            and "126 of 126" in certs_init
             and "62 of 126" in certs_dc3
-            and "168 of 168" in certs_all_168
-            and "1 of 168" in certs_cyb
+            and "1 of 126" in certs_cyb
             and "126 of 126" in certs_reset
             and dc3_track_cards == 11
             and len(certs_pii_leaks) == 0
         ),
+        "headers": certs_headers,
         "init": certs_init,
         "dc3": certs_dc3,
-        "all_168": certs_all_168,
         "cyb203": certs_cyb,
         "dc3_tracks": dc3_track_cards,
         "pii_leaks": certs_pii_leaks,
@@ -484,7 +492,7 @@ def main() -> int:
                     checks = {
                         "editorial_paper_theme": (
                             metrics["theme"] == "editorial"
-                            and metrics["bodyBg"] == "rgb(250, 249, 245)"
+                            and metrics["bodyBg"] == "rgb(255, 255, 255)"
                         ),
                         "v52_build": metrics["buildAttr"] == "v52-editorial",
                         "zero_popups_and_retro_chrome": metrics["unwantedChrome"] == 0,

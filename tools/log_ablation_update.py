@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Maintain and compile the dated & timed ABLATION Updates feed (`assets/nuclide-ablation-updates.js`).
+"""Maintain and compile the Ablation releases feed (`assets/nuclide-ablation-updates.js`).
 
-Usage (append a new dated & timed update automatically and rebuild JS):
+Usage (append a new release update and rebuild JS):
   python3 tools/log_ablation_update.py \
-    --version v2.99.0 --session "Session 107" --category modules \
-    --title "New module added" --summary "Exact verified description" \
-    --modules "ablation/foo.py,tests/test_foo.py" --metrics "120 passed"
+    --version v3.11.0 --session "Release Notes" --category modules \
+    --title "New analyzer module" --summary "Verified description of analyzer behavior" \
+    --modules "ablation/foo.py,tests/test_foo.py" --metrics "120 tests passing"
 
 Usage (compile existing tools/ablation_updates.json -> assets/nuclide-ablation-updates.js):
   python3 tools/log_ablation_update.py --build-only
@@ -32,7 +32,7 @@ def build_js() -> Path:
         "items": items,
     }
     js_str = (
-        "/* Nuclide Research v51 - Dated & Timed ABLATION Software Updates Feed */\n"
+        "/* Nuclide Research v52 - Ablation Releases Feed */\n"
         "window.NUCLIDE_ABLATION_UPDATES = "
         + json.dumps(payload, ensure_ascii=True, separators=(",", ":"))
         + ";\n"
@@ -64,7 +64,7 @@ def main() -> int:
             "time_cst": now_cst.strftime("%H:%M CST"),
             "timestamp_utc": now_utc.strftime("%Y-%m-%dT%H:%MZ"),
             "version": args.version.strip(),
-            "session": args.session.strip() or "Live Release",
+            "session": args.session.strip() or "Release Notes",
             "category": args.category,
             "title": args.title.replace("\u2014", " - ").strip(),
             "summary": args.summary.replace("\u2014", " - ").strip(),

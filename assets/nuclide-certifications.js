@@ -1,11 +1,11 @@
-/* Nuclide Research v51 - Grounded Certifications, Federal Academies & Military Education Corpus
+/* Nuclide Research v52 - Grounded Certifications, Federal Academies & Military Education Corpus
  * Generated deterministically by tools/build_certifications_data.py
- * Zero personal student/member IDs, zero U+2014 em dashes, strict No-Deception status separation.
+ * Zero personal student/member IDs, zero U+2014 em dashes, explicit completed vs enrolled status separation.
  */
 (function (globalScope) {
   "use strict";
   globalScope.NUCLIDE_CERTIFICATIONS = {
-  "version": "v51",
+  "version": "v52",
   "owner": "Nicholas Michael Kloster",
   "summary": {
     "completedTotal": 126,
@@ -676,7 +676,7 @@
       "agency": "dc3",
       "agencyLabel": "DoD DC3 CTA",
       "code": "I-LX-TE-15",
-      "title": "Anatomy of a Buffer Overflow code status date completion (CEUs) time date",
+      "title": "Anatomy of a Buffer Overflow",
       "domain": "Exploit Dev & Malware",
       "date": "2024-09-21",
       "hoursCeu": "Completed (Ungraded/Pass)",
@@ -940,7 +940,7 @@
       "agency": "dc3",
       "agencyLabel": "DoD DC3 CTA",
       "code": "B-HW-CI-15",
-      "title": "Computer Anatomy 101 - Hardware Nuts and Bolts code status date completion (CEUs) time date",
+      "title": "Computer Anatomy 101 - Hardware Nuts and Bolts",
       "domain": "Systems & Automation",
       "date": "2022-11-21",
       "hoursCeu": "Score 100/100",
@@ -1017,7 +1017,7 @@
       "agency": "dc3",
       "agencyLabel": "DoD DC3 CTA",
       "code": "DC3-CTA",
-      "title": "Real-time Large Data Acquisitions in Linux code status date completion (CEUs) time date",
+      "title": "Real-time Large Data Acquisitions in Linux",
       "domain": "Linux & Log Forensics",
       "date": "2022-07-15",
       "hoursCeu": "Score 100/100",
@@ -1061,7 +1061,7 @@
       "agency": "dc3",
       "agencyLabel": "DoD DC3 CTA",
       "code": "DC3-CTA",
-      "title": "Introduction to Socat code status date completion (CEUs) time date",
+      "title": "Introduction to Socat",
       "domain": "SIEM & Packet Analysis",
       "date": "2022-07-11",
       "hoursCeu": "Score 100/100",
@@ -1336,7 +1336,7 @@
       "agency": "military",
       "agencyLabel": "U.S. Army",
       "code": "11B3O",
-      "title": "Active Duty Light Infantry Staff Sergeant (E-6, 8 yrs 3 mos, 2x Afghanistan Deployments 2016 & 2018)",
+      "title": "Active Duty Light Infantry Staff Sergeant (E-6, Afghanistan combat veteran)",
       "domain": "Military Leadership",
       "date": "2015-2023",
       "hoursCeu": "Honorable Discharge",
@@ -1424,7 +1424,7 @@
       "agency": "military",
       "agencyLabel": "ITDRC",
       "code": "ITDRC-DR",
-      "title": "Information Technology Disaster Resource Center Volunteer (CISA Disaster-Response Authorization Concluded 2024)",
+      "title": "Information Technology Disaster Resource Center Volunteer",
       "domain": "Disaster Response",
       "date": "2020-2024",
       "hoursCeu": "4 Years Volunteer",

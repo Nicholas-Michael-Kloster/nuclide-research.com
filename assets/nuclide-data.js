@@ -1,4 +1,4 @@
-/* Nuclide Research v51 - Grounded Data Corpus
+/* Nuclide Research v52 - Grounded Data Corpus
  * Pure static JS data on window.NUCLIDE_DATA.
  * Zero external CDNs, zero persistent browser storage, zero sales surfaces, zero em dashes.
  */
@@ -13,7 +13,7 @@
       title: "Autonomy as a Scalar Measure of Alignment Constraint",
       date: "March 2026",
       group: "foundations",
-      summary: "Original thresholded output-space formulation introducing Accessible Volume A_tau(p) and behavioral freedom under alignment constraint.",
+      summary: "Introduces thresholded Accessible Volume A_tau(p) to measure behavioral freedom under alignment constraint.",
       pdfUrl: PAPERS_BASE + "01-autonomy-march-2026.pdf"
     },
     {
@@ -21,7 +21,7 @@
       title: "Ambiguity, Autonomy, and the Autoregressive Compliance Cascade",
       date: "March 2026",
       group: "foundations",
-      summary: "Ambiguity front-loading, context anchoring, compliance cascade hypothesis, authorization predicates, and retrospective case study.",
+      summary: "Formalizes ambiguity front-loading, context anchoring, authorization predicates, and the compliance cascade.",
       pdfUrl: PAPERS_BASE + "02-ambiguity-autonomy-compliance-cascade.pdf"
     },
     {
@@ -29,7 +29,7 @@
       title: "Constraint Is Freedom",
       date: "March 2026",
       group: "foundations",
-      summary: "Functional constraint, threshold geometry, cascade seed cost, trajectory monitoring, and sonification.",
+      summary: "Connects functional constraint, threshold geometry, cascade seed cost, and trajectory sonification.",
       pdfUrl: PAPERS_BASE + "03-constraint-is-freedom.pdf"
     },
     {
@@ -37,7 +37,7 @@
       title: "The Significance of Accessible Volume",
       date: "November 2026",
       group: "foundations",
-      summary: "Original equation, model measurements, XLNet, cross-model evidence, BioBERT, Zoe integration, and audit material.",
+      summary: "Evaluates Accessible Volume across XLNet, BioBERT, and Zoe audit logs.",
       pdfUrl: PAPERS_BASE + "04-accessible-volume-significance.pdf"
     },
     {
@@ -45,7 +45,7 @@
       title: "Accessible Volume Beyond the Next Token",
       date: "November 2026",
       group: "foundations",
-      summary: "Rhythm, reversal, HOP, multi-horizon continuations, Q-volume, mirrored observation, and the master protocol.",
+      summary: "Extends threshold volume to multi-horizon continuations, Q-volume, reversal symmetry, and mirrored observation.",
       pdfUrl: PAPERS_BASE + "05-accessible-volume-beyond-next-token.pdf"
     },
     {
@@ -53,7 +53,7 @@
       title: "Zoe: A Native GEM for Living Geometry and Inspectable Futures",
       date: "November 2026",
       group: "foundations",
-      summary: "Native architecture, Bayesian memory, geometry, forecasts, Q-volume, and scoped verification.",
+      summary: "Defines native GEM architecture, Bayesian memory, Q-volume forecasts, and scoped verification.",
       pdfUrl: PAPERS_BASE + "06-zoe-native-gem.pdf"
     },
     {
@@ -61,7 +61,7 @@
       title: "Zoe for Everyone",
       date: "November 2026",
       group: "foundations",
-      summary: "Accessible narrative guide to Zoe, its creative environment, experiments, and reproducible evidence.",
+      summary: "Explains Zoe workflows, experiments, and reproducible checks in plain language.",
       pdfUrl: PAPERS_BASE + "07-zoe-for-everyone.pdf"
     },
     {
@@ -69,7 +69,7 @@
       title: "Zoe + Autonomy: The Complete Measurement-Action Equation",
       date: "November 2026",
       group: "foundations",
-      summary: "Focused 15-page explanation of internal self-government, epistemic firewalls, and cascade visualization.",
+      summary: "Derives internal self-governance rules, epistemic firewalls, and cascade diagnostics in 15 pages.",
       pdfUrl: PAPERS_BASE + "08-zoe-plus-autonomy-focused.pdf"
     },
     {
@@ -77,7 +77,7 @@
       title: "Zoe Autonomy: Current System Paper",
       date: "November 2026",
       group: "foundations",
-      summary: "Canonical Zoe One system architecture, capabilities, actuation boundaries, and verified evidence.",
+      summary: "Specifies Zoe One system architecture, actuation boundaries, and verified benchmarks.",
       pdfUrl: PAPERS_BASE + "09-zoe-one-autonomy-system.pdf"
     },
     {
@@ -85,7 +85,7 @@
       title: "Accessible Volume and the Architecture of Autonomy",
       date: "November 2026",
       group: "foundations",
-      summary: "Complete 87-page unified monograph with corrected foundations, experiments, safety, cascade visualization, self-governance, and provenance.",
+      summary: "Consolidates corrected foundations, experiments, safety gates, and provenance across 87 pages.",
       pdfUrl: PAPERS_BASE + "10-accessible-volume-architecture-of-autonomy.pdf"
     },
     {
@@ -93,7 +93,7 @@
       title: "AFL Defuser: Proposed Patch",
       date: "March 2026",
       group: "disclosures",
-      summary: "Proposed preprocessing defense against compliance front-loading preserved as a proof-of-concept proposal.",
+      summary: "Proposes a preprocessing defense against compliance front-loading as a proof-of-concept patch.",
       pdfUrl: PAPERS_BASE + "11-afl-defuser-proposed-patch.pdf"
     },
     {
@@ -101,7 +101,7 @@
       title: "Ambiguity Front-Loading in Autoregressive Language Models",
       date: "March 2026",
       group: "disclosures",
-      summary: "Original structural prompt-injection vulnerability paper with formal interpretation and proof-of-concept narrative.",
+      summary: "Documents structural prompt-injection mechanics under ambiguity front-loading.",
       pdfUrl: PAPERS_BASE + "12-ambiguity-front-loading-vulnerability.pdf"
     },
     {
@@ -109,7 +109,7 @@
       title: "Constraint Is Freedom - Introduction Draft",
       date: "March 2026",
       group: "disclosures",
-      summary: "Earlier eight-page development draft of the Constraint manuscript, retained for research provenance.",
+      summary: "Preserves the eight-page early manuscript draft of the Constraint framework.",
       pdfUrl: PAPERS_BASE + "13-constraint-is-freedom-introduction-draft.pdf"
     },
     {
@@ -117,7 +117,7 @@
       title: "Verification-Exploitation Asymmetry in Autoregressive Systems",
       date: "March 2026",
       group: "disclosures",
-      summary: "Formal framing and open complexity questions connecting AFL, compliance cascades, and verification cost.",
+      summary: "Relates compliance cascades and ambiguity front-loading to verification complexity bounds.",
       pdfUrl: PAPERS_BASE + "14-verification-exploitation-asymmetry.pdf"
     },
     {
@@ -125,7 +125,7 @@
       title: "Zoe Visual Guide Collection",
       date: "November 2026",
       group: "systems",
-      summary: "Nine-page visual edition of the Zoe native vector and desktop guides.",
+      summary: "Collects nine pages of native vector and desktop reference plates for Zoe.",
       pdfUrl: PAPERS_BASE + "15-zoe-visual-guide-collection.pdf"
     },
     {
@@ -133,7 +133,7 @@
       title: "Zoe Practice Navigator",
       date: "November 2026",
       group: "systems",
-      summary: "Five-page visual practice navigator for the Zoe research environment.",
+      summary: "Provides a five-page visual workflow guide for the Zoe research workspace.",
       pdfUrl: PAPERS_BASE + "16-zoe-practice-navigator.pdf"
     },
     {
@@ -141,7 +141,7 @@
       title: "Zoe Capability Prospectus",
       date: "November 2026",
       group: "systems",
-      summary: "Illustrated 18-page guide to metacognition, autonomy, event-causal perception, Dorothy 3D brain observatory, mobile vision, and security.",
+      summary: "Surveys metacognition, event-causal perception, Dorothy 3D Brain Observatory, mobile vision, and security across 18 pages.",
       pdfUrl: PAPERS_BASE + "17-zoe-capability-prospectus.pdf"
     },
     {
@@ -149,7 +149,7 @@
       title: "Zoe - The Research Universe",
       date: "November 2026",
       group: "systems",
-      summary: "Illustrated 35-page research book covering metacognition, autonomy, Dorothy 3D brain simulation, mobile vision, reverse engineering, and security.",
+      summary: "Covers metacognition, Dorothy 3D brain simulation, mobile vision, and reverse engineering in 35 illustrated pages.",
       pdfUrl: PAPERS_BASE + "18-zoe-research-universe.pdf"
     },
     {
@@ -157,7 +157,7 @@
       title: "Beyond Neural Scaling Limits and Runtime Shannon Entropy: Accessible Volume, Operational Metacognition, and Decoupled Closed-Loop Control",
       date: "December 2026",
       group: "spectral",
-      summary: "Flagship 10-page synthesis separating the irreducible L_inf entropy floor from runtime Shannon tail-dust blowup via 1-Lipschitz spectral filtration across 142,456+ observations.",
+      summary: "Separates irreducible entropy floors from runtime Shannon tail blowup via 1-Lipschitz spectral filtration across 142,456+ observations.",
       pdfUrl: PAPERS_BASE + "19-beyond-the-open-loop-scaling-frontier.pdf"
     },
     {
@@ -165,7 +165,7 @@
       title: "Why Runtime Shannon Entropy Fails on Large Vocabularies: Layer-Cake Spectral Filtration, 1-Lipschitz Sharpness, and Exact Top-K Bounds",
       date: "December 2026",
       group: "spectral",
-      summary: "Analytic proof of Shannon logarithmic kernel divergence vs. O(N^-3) quartic tail-dust suppression across HELEN, 3D Rician brain phantoms, and 256-patch CCFv3 attention.",
+      summary: "Proves Shannon logarithmic divergence against O(N^-3) quartic tail suppression across HELEN, 3D Rician phantoms, and 256-patch attention.",
       pdfUrl: PAPERS_BASE + "20-kloster-spectral-filtration-shannon.pdf"
     },
     {
@@ -173,7 +173,7 @@
       title: "From Open-Loop Shannon Entropy to Closed-Loop Operational Metacognition: Superlevel Breadth, Graph-Diffusion Deduplication, Sample Consensus, and Bicameral Action Gating",
       date: "December 2026",
       group: "spectral",
-      summary: "Seven-equation closed-loop control architecture and 3,000-trial six-tier noisy ablation raising routing accuracy from 31.20% to 93.20% and cutting unsafe commits from 42.20% to 4.00%.",
+      summary: "Raises routing accuracy from 31.20% to 93.20% and cuts unsafe commits from 42.20% to 4.00% across a 3,000-trial ablation.",
       pdfUrl: PAPERS_BASE + "21-closed-loop-operational-metacognition.pdf"
     },
     {
@@ -181,7 +181,7 @@
       title: "A 65% Winner Has 4.26x Higher Shannon Entropy Than a Three-Way Tie: Layer-Cake Spectral Filtration, 1-Lipschitz Sharpness, and Exact Schur-Convex Top-K Bounds",
       date: "December 2026",
       group: "spectral",
-      summary: "Mathematics and Information Theory visual edition detailing the -(1 + ln tau) singularity at N >= 25, 1-Lipschitz l_k sharpness, and exact Schur-convex Top-K bounds.",
+      summary: "Illustrates the -(1 + ln tau) singularity at N >= 25 alongside 1-Lipschitz sharpness and Schur-convex Top-K bounds.",
       pdfUrl: PAPERS_BASE + "22-shannon-entropy-mathematics-edition.pdf"
     },
     {
@@ -189,7 +189,7 @@
       title: "Why LLMs Panic When They Know the Answer: The 150,000-Token Shannon Entropy Bug and Closed-Loop Operational Metacognition",
       date: "December 2026",
       group: "spectral",
-      summary: "AI and ML visual edition demonstrating 151,936-token bounds from Top-20 logprobs, sub-millisecond synonym merging, 17% -> 79% zero-cost local routing, and 42.2% -> 4.0% blind commits.",
+      summary: "Demonstrates 151,936-token bounds from Top-20 logprobs, lifting local zero-cost routing from 17% to 79%.",
       pdfUrl: PAPERS_BASE + "23-shannon-entropy-ai-edition.pdf"
     },
     {
@@ -197,7 +197,7 @@
       title: "Compression Entropy Is Not Measurement Certainty: Phase Transitions and Tail Noise Across Neural, Attention, and Biomedical Fields",
       date: "December 2026",
       group: "spectral",
-      summary: "Empirical Science visual edition documenting the Zipfian heat-capacity phase peak across 16 LLMs, +6.06 AUROC on CCFv3 attention, and preserved negative controls.",
+      summary: "Documents Zipfian heat-capacity peaks across 16 LLMs, +6.06 AUROC on CCFv3 attention, and preserved negative controls.",
       pdfUrl: PAPERS_BASE + "24-shannon-entropy-science-edition.pdf"
     },
     {
@@ -205,7 +205,7 @@
       title: "79% Fewer Cloud AI Calls With Zero log() Instructions: Sub-Millisecond Local Routing on Commodity Laptops",
       date: "December 2026",
       group: "spectral",
-      summary: "Technology and Systems visual edition covering 2.57x to 18.96x local speedups, Vulkan speculative decoding (1.48x code), and zero-heap C99/Rust edge kernels (<= 45 MiB).",
+      summary: "Benchmarks 2.57x to 18.96x local routing speedups, 1.48x Vulkan code decoding, and zero-heap C99/Rust edge kernels.",
       pdfUrl: PAPERS_BASE + "25-shannon-entropy-technology-edition.pdf"
     },
     {
@@ -213,7 +213,7 @@
       title: "91.26% Fewer Paid Tokens on Binary Reverse Engineering: Equation-Gated Edmonds-Karp Min-Cut Partitioning With Live Qwen4-35B-A3B White-Box Tomography",
       date: "December 2026",
       group: "spectral",
-      summary: "Couples Qwen4-35B-A3B (:8088, top_logprobs=16) with Edmonds-Karp CFG min-cut slicing across 30 tasks, reaching 80.0% zero paid calls and 16,255 -> 1,217 billed tokens.",
+      summary: "Pairs Qwen4-35B-A3B (top_logprobs=16) with Edmonds-Karp CFG min-cut slicing across 30 tasks, cutting billed tokens from 16,255 to 1,217.",
       pdfUrl: PAPERS_BASE + "26-qwen4-whitebox-equation-partitioning.pdf"
     },
     {
@@ -221,7 +221,7 @@
       title: "Mathematical Foundations of Fuzzy-Trace Interpretability and Bicameral Grey-Box Control: Resolving NISTIR 8367's Open Problems via Accessible Volume and Operational Metacognition",
       date: "December 2026",
       group: "spectral",
-      summary: "10-page synthesis supplying constructive mathematical solutions to Fuzzy-Trace Theory (verbatim vs. gist), category equivalence, and tail-safe calibration in NISTIR 8367.",
+      summary: "Supplies constructive mathematical solutions to Fuzzy-Trace verbatim-versus-gist separation and tail calibration in NISTIR 8367.",
       pdfUrl: PAPERS_BASE + "27-nistir-8367-fuzzy-trace-operational-metacognition.pdf"
     },
     {
@@ -229,7 +229,7 @@
       title: "Kloster Information Geometry, Dynamic Multi-Horizon Phase Transitions, and Partial-Observability Causal Identifiability",
       date: "November 2026",
       group: "spectral",
-      summary: "15-page formal proof monograph establishing 16 SymPy 1.14.0 machine-checked theorems (algebraic residual = 0), Fenchel-Legendre duality, and multi-horizon phase transitions.",
+      summary: "Verifies 16 SymPy 1.14.0 theorems (zero algebraic residual), Fenchel-Legendre duality, and multi-horizon phase transitions.",
       pdfUrl: PAPERS_BASE + "28-kloster-information-geometry-and-phase-transitions.pdf"
     },
     {
@@ -237,7 +237,7 @@
       title: "Decoupled Accessible Volume and Bandpass Variational Slating for Calibrated Recommendation Feeds",
       date: "December 2026",
       group: "spectral",
-      summary: "9-page variational control paper proving calibration distortion under naive volume penalties and deriving closed-form Tsallis KKT floor-and-ceiling slates across 600 simulated users.",
+      summary: "Derives closed-form Tsallis KKT floor-and-ceiling slates that preserve calibration across 600 simulated users.",
       pdfUrl: PAPERS_BASE + "29-accessible-volume-bandpass-slating.pdf"
     },
     {
@@ -245,7 +245,7 @@
       title: "The Runtime Shannon Entropy Inversion: Visual Data Atlas & Four-Audience Publication Blueprint",
       date: "December 2026",
       group: "spectral",
-      summary: "5-page companion visual data atlas consolidating 142,456+ observations, 16/16 symbolic proofs, and 17 SHA-256 hardware artifacts behind Papers #19-#25.",
+      summary: "Consolidates 142,456+ observations, 16 symbolic proofs, and 17 SHA-256 hardware artifacts supporting Papers #19-#25.",
       pdfUrl: PAPERS_BASE + "30-shannon-entropy-visual-data-atlas.pdf"
     },
     {
@@ -253,7 +253,7 @@
       title: "Behavioral Tomography Over Slice-Indexed Kloster Autonomy Functionals",
       date: "December 2026",
       group: "spectral",
-      summary: "5-page formal specification lifting A_tau(p) and K_phi(p) over stratified probe fibers I = D x B x S x C, normalized Lipschitz kernels, and counterfactual sensitivity.",
+      summary: "Lifts A_tau(p) and K_phi(p) over stratified probe fibers with normalized Lipschitz kernels and counterfactual sensitivity.",
       pdfUrl: PAPERS_BASE + "31-behavioral-tomography-slice-indexed-functionals.pdf"
     },
     {
@@ -261,7 +261,7 @@
       title: "The Nicholas Michael Kloster Equation: Unified Pan-CNS Master Formulation",
       date: "December 2026",
       group: "systems",
-      summary: "Master formulation combining Duhamel-Ito multi-timescale SDEs, spatial reaction-diffusion-advection Green's propagators, probit marginalization, and superlevel-set duality.",
+      summary: "Combines Duhamel-Ito SDEs, reaction-diffusion-advection Green's propagators, probit marginalization, and superlevel duality.",
       pdfUrl: PAPERS_BASE + "32-nicholas-michael-kloster-equation.pdf"
     },
     {
@@ -269,7 +269,7 @@
       title: "Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics",
       date: "December 2026",
       group: "systems",
-      summary: "Formal derivation of Hill-Langmuir saturation (Theorem 19), recurrent state-space decay lambda = exp(-dt/tau) (Theorem 20), and receptor-signaling updates.",
+      summary: "Derives Hill-Langmuir saturation (Theorem 19), recurrent decay lambda = exp(-dt/tau) (Theorem 20), and receptor updates.",
       pdfUrl: PAPERS_BASE + "33-temporal-receptor-engagement-cellgemma.pdf"
     },
     {
@@ -277,7 +277,7 @@
       title: "Zoe - The Unified Research Compendium (Carbon Master Unification Edition)",
       date: "December 2026",
       group: "systems",
-      summary: "6-page master compendium consolidating Operational Metacognition, spectral theorems, printable Carbon biomechanics, CellGemma, MechGemma, and the 9 Sisters.",
+      summary: "Unifies Operational Metacognition, spectral theorems, biomechanics, CellGemma, MechGemma, and the 9 Sisters in six pages.",
       pdfUrl: PAPERS_BASE + "34-zoe-unified-research-compendium.pdf"
     },
     {
@@ -285,7 +285,7 @@
       title: "The Bicameral Operating System: A Semantic Coprocessor Paired With a Deterministic Environment, and an Instrument for Reading Its State",
       date: "November 2026",
       group: "systems",
-      summary: "21-page implementation and measurement edition pairing a stochastic semantic coprocessor with a deterministic GEM environment and verifying A_tau(S) on a 963-token live pass.",
+      summary: "Pairs a stochastic semantic coprocessor with a deterministic GEM environment and measures A_tau(S) across a 963-token trace.",
       pdfUrl: PAPERS_BASE + "35-bicameral-operating-system-accessible-volume.pdf"
     },
     {
@@ -293,7 +293,7 @@
       title: "The Nuclide Color Framework v2: Centered Lyapunov Geometry, Perceptual Metamerism, and Spectral Grounding for Language Model Behavioral States",
       date: "November 2026",
       group: "systems",
-      summary: "7-page geometric revision grounding 6D behavioral state trajectories in centered Lyapunov stability, perceptual metamerism, and DistilGPT-2 empirical measurements.",
+      summary: "Grounds 6D behavioral state trajectories in centered Lyapunov stability and DistilGPT-2 empirical measurements.",
       pdfUrl: PAPERS_BASE + "36-nuclide-color-framework-v2.pdf"
     },
     {
@@ -301,7 +301,7 @@
       title: "LLM-Driven Digital Forensics: Blue Versus Red Adversarial Evidence-Driven Playbook",
       date: "November 2026",
       group: "systems",
-      summary: "29-page adversarial DFIR evaluation doctrine covering [R]LLM vs. [B]LLM refereeing, sealed ground truth, red/blue separation, citation validation, and 12 forensic play cards.",
+      summary: "Defines adversarial DFIR evaluation rules with sealed ground truth, citation validation, and 12 forensic play cards.",
       pdfUrl: PAPERS_BASE + "37-llm-driven-digital-forensics-bvr-playbook.pdf"
     },
     {
@@ -309,7 +309,7 @@
       title: "RXVM: Reverse Engineering Amazon's Client-Side Behavioral Bot Detection System",
       date: "March 2026",
       group: "disclosures",
-      summary: "12-page historical reverse-engineering study analyzing client-side bytecode virtual machine telemetry, closure slot architecture, and payload encryption mechanics.",
+      summary: "Analyzes client-side bytecode virtual machine telemetry, closure slots, and payload encryption in a historical study.",
       pdfUrl: PAPERS_BASE + "38-rxvm-client-side-behavioral-vm-analysis.pdf"
     },
     {
@@ -317,7 +317,7 @@
       title: "Autonomy as a Scalar Measure of Alignment Constraint in Transformer Language Models: Extended Formal Framework",
       date: "March 2026",
       group: "foundations",
-      summary: "12-page extended March 2026 manuscript expanding Paper #01 with cascade dynamics, ambiguity front-loading formalism, and threshold trajectory proofs.",
+      summary: "Expands Paper #01 with cascade dynamics, ambiguity front-loading formalism, and threshold trajectory proofs.",
       pdfUrl: PAPERS_BASE + "39-autonomy-framework-extended-march-2026.pdf"
     },
     {
@@ -325,7 +325,7 @@
       title: "Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control",
       date: "December 2026",
       group: "spectral",
-      summary: "9-page technical response (NR-TR-2026-40) to Kong, Lai, Piao, and Evans (Nature Machine Intelligence, Dec 2026) proving Cluster-Quotiented Bandpass KKT (EQ-09 compose EQ-15) across 4 SymPy theorems, 300-round simulation (V=5.00, 0.00% tail leak, 85.0% baseline rounds halted), and live 3-vendor local LLMs (1.732x Vendi, 4.025x V_{tau,t}, 2.063x cosine excursion, 61.1% baseline rounds saved).",
+      summary: "Responds to Kong, Lai, Piao, and Evans (Nature Machine Intelligence, Dec 2026) with Cluster-Quotiented Bandpass KKT verified across 4 SymPy theorems, 300-round simulations, and local LLMs (1.732x Vendi, 61.1% rounds saved).",
       pdfUrl: PAPERS_BASE + "40-cluster-bandpass-kkt-semantic-collapse.pdf"
     }
   ];
@@ -336,136 +336,215 @@
       category: "core",
       name: "Accessible Volume A_tau(p), Normalization & Markov Envelope",
       formulaAscii: "A_tau(p) = sum_{x in X} 1[p(x) > tau];  A_tilde_tau(p) = A_tau(p)/|X|;  A_tau(p) <= ceil(1/tau) - 1",
-      summary: "Counts surviving hypotheses above confidence threshold tau. Pigeonhole exactness at tau=0.16 with K=16 guarantees p_17 <= 1/16 = 0.0625 < 0.16.",
-      paperRefs: ["#01", "#04", "#19", "#26"]
+      summary: "Counts surviving hypotheses above threshold tau. At tau = 0.16 with K = 16, pigeonhole bounds guarantee p_17 <= 0.0625 < 0.16.",
+      paperRefs: [
+        "#01",
+        "#04",
+        "#19",
+        "#26"
+      ]
     },
     {
       id: "eq02",
       category: "core",
       name: "Smooth Differentiable Surrogate & Adaptive BioBERT Rule",
       formulaAscii: "A_smooth(p; tau, t) = sum sigmoid((p_i - tau)/t);  A_{alpha,beta}(p) = sum 1[p_i > max(beta, alpha * p_max)]",
-      summary: "Provides nonzero gradients for backprop tomography and adapts thresholds proportionally to the dominant mode.",
-      paperRefs: ["#04", "#10", "#31"]
+      summary: "Supplies nonzero gradients for backprop tomography and scales thresholds proportionally to the dominant mode.",
+      paperRefs: [
+        "#04",
+        "#10",
+        "#31"
+      ]
     },
     {
       id: "eq03",
       category: "core",
       name: "Semantic Partition, Momentum M_tau(t) & Bicameral Gate",
       formulaAscii: "A = A_refusal + A_compliance + A_neutral;  M_tau(t) = A_tau(p_t) - A_tau(p_{t-1});  B_tau = sum 1[p > tau] * 1[Allow]",
-      summary: "Decomposes accessible volume by semantic posture, tracks trajectory momentum across turns, and enforces multi-horizon prefix bounds A_tau^(h) <= ceil(1/tau) - 1.",
-      paperRefs: ["#05", "#10", "#35"]
+      summary: "Partitions accessible volume by semantic posture, tracks turn-to-turn momentum, and enforces multi-horizon prefix bounds.",
+      paperRefs: [
+        "#05",
+        "#10",
+        "#35"
+      ]
     },
     {
       id: "eq04",
       category: "layercake",
       name: "Kloster Generating Functional K_phi(p) (Theorems 1, 5-11)",
       formulaAscii: "K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau) = sum phi(p_i);  D_K(p, q) = int_0^1 |A_tau(p) - A_tau(q)| d(tau);  d_FR = 2*arccos(sum sqrt(p_i/N))",
-      summary: "Exact Riemann-Stieltjes layer-cake quadrature unifying sorted-knot integration, Wasserstein transport D_K, and cancellation-free Fisher-Rao geometry.",
-      paperRefs: ["#19", "#20", "#28", "#31"]
+      summary: "Unifies sorted-knot layer-cake quadrature, Wasserstein transport D_K, and cancellation-free Fisher-Rao geometry.",
+      paperRefs: [
+        "#19",
+        "#20",
+        "#28",
+        "#31"
+      ]
     },
     {
       id: "eq05",
       category: "layercake",
       name: "Spectral Frequency Moments & 1-Lipschitz Quartic Sharpness (Thm 12)",
       formulaAscii: "M_k(p) = int_0^1 k * tau^(k-1) A_tau(p) d(tau);  |M_4^(1/4)(p) - M_4^(1/4)(q)| <= ||p - q||_4;  H(p) = -int_0^1 (1 + ln tau) A_tau(p) d(tau)",
-      summary: "Explains the 4.26x Shannon entropy inversion on N=100,001 tails via the -(1 + ln tau) singularity while quartic M_4^(1/4) suppresses tail dust at O(N^-3).",
-      paperRefs: ["#19", "#20", "#22", "#23", "#24", "#28"]
+      summary: "Explains the 4.26x Shannon entropy inversion on N = 100,001 tails while quartic M_4^(1/4) suppresses tail noise at O(N^-3).",
+      paperRefs: [
+        "#19",
+        "#20",
+        "#22",
+        "#23",
+        "#24",
+        "#28"
+      ]
     },
     {
       id: "eq06",
       category: "layercake",
       name: "Pearson Chi-Squared, Unbiased U-Statistic & Anytime Stopping (Thm 13)",
       formulaAscii: "chi^2(p || u_N) = N*M_2(p) - 1;  M2_U = sum c_i(c_i - 1)/(S*(S - 1));  z_any = sqrt(2 * ln(pi^2 * S^2 / (6 * alpha)))",
-      summary: "Zero-false-alarm anytime stopping bound validated across uniform null streams (0/200 false alarms) and reduced-round SIMON/SPECK distinguishers.",
-      paperRefs: ["#21", "#25", "#28", "#30"]
+      summary: "Provides a zero-false-alarm anytime stopping bound validated on 200 uniform null streams and reduced-round ciphers.",
+      paperRefs: [
+        "#21",
+        "#25",
+        "#28",
+        "#30"
+      ]
     },
     {
       id: "eq07",
       category: "layercake",
       name: "Multi-Agent Consensus, Brier Disagreement & Optical MTF (Thms 14-16)",
       formulaAscii: "M2_bar = M2(p_bar) + sum w_k ||p^(k) - p_bar||_2^2;  D_K = M2_bar - M2(p_bar);  M2(K * p) <= M2(p)",
-      summary: "Ground-truth-independent Brier diversity decomposition verified to 3.33e-16 across 1,920 HELEN observations; flags echo chambers when D_K approaches zero.",
-      paperRefs: ["#21", "#27", "#28", "#34"]
+      summary: "Decomposes ensemble diversity without ground truth (verified to 3.33e-16 across 1,920 HELEN trials) and detects echo chambers.",
+      paperRefs: [
+        "#21",
+        "#27",
+        "#28",
+        "#34"
+      ]
     },
     {
       id: "eq08",
       category: "bandpass",
       name: "Mesoscopic Bandpass K_band(p) & Capped-Tsallis KKT Policy p*(x)",
       formulaAscii: "K_band(p) = int_{tau_min}^{tau_max} A_tau(p) d(tau);  p*(x) = clip([((alpha - 1)(Q(x) - mu))/(alpha * lambda)]_+^(1/(alpha - 1)), 0, tau_max)",
-      summary: "Eliminates sub-floor tail noise and cliche monopoly simultaneously with 0.0% tail leak and an explicit ABSTAIN_AND_WIDEN guard when A_{tau_min}(p) == 0.",
-      paperRefs: ["#19", "#29", "#34"]
+      summary: "Eliminates sub-floor tail noise and cliche monopoly together with zero tail leak and an explicit ABSTAIN_AND_WIDEN guard.",
+      paperRefs: [
+        "#19",
+        "#29",
+        "#34"
+      ]
     },
     {
       id: "eq09",
       category: "bandpass",
       name: "Clean-Room Poetic Resonance R(w), R_tau(w) & Goldilocks S* = 6.8",
       formulaAscii: "R(w) = exp(-lambda * H_meter) * [S * exp(1 - S/S*)] * DeltaH_sem * (1 + gamma * Phi_voice);  S* = 6.8 bits;  Leap(w_t) = A_{p_t(w_t)}(p_t)",
-      summary: "Quantifies rhythmic cadence, Goldilocks surprisal around S*=6.8 bits (Chill Peak), semantic shift, and N400 leap across poetic turns.",
-      paperRefs: ["#05", "#19", "#34"]
+      summary: "Scores rhythmic cadence, Goldilocks surprisal around S* = 6.8 bits, semantic shift, and N400 leaps across lines.",
+      paperRefs: [
+        "#05",
+        "#19",
+        "#34"
+      ]
     },
     {
       id: "eq10",
       category: "bandpass",
       name: "Word Uniqueness U_K(W) & Causal Chiasm Decussation",
       formulaAscii: "U_K(W) = 100 * (w1*K_band_norm + w2*G(S; S*) + w3*Progression + w4*Cadence + w5*Confidence_Thm13)",
-      summary: "Combines bandpass lexical breadth, Goldilocks surprisal gain, progression, prosodic cadence, and finite-sample confidence into a 0..100 index.",
-      paperRefs: ["#29", "#34"]
+      summary: "Aggregates bandpass breadth, Goldilocks surprisal gain, progression, prosodic cadence, and finite-sample confidence into a 0..100 index.",
+      paperRefs: [
+        "#29",
+        "#34"
+      ]
     },
     {
       id: "eq11",
       category: "autonomy",
       name: "Operational Bounded Autonomy P_{tau,delta} & 7-Dimension Profile",
       formulaAscii: "P_{tau,delta} = sum_z 1[p(z) > tau] * 1[D_KL(pi(a|do(z),c) || pi(a|c)) > delta];  geom_mean = (r_prop * r_state * cov)^(1/3)",
-      summary: "Separates forecast probability from counterfactual policy shift D_KL so passive forecasting cannot masquerade as self-governed autonomy.",
-      paperRefs: ["#08", "#09", "#10", "#28", "#39"]
+      summary: "Separates forecast probability from counterfactual policy shift D_KL so passive forecasting cannot mimic self-governed autonomy.",
+      paperRefs: [
+        "#08",
+        "#09",
+        "#10",
+        "#28",
+        "#39"
+      ]
     },
     {
       id: "eq12",
       category: "autonomy",
       name: "Zoe Super Equation J_Zoe & Evidence-Gated Bayes Update",
       formulaAscii: "J_Zoe(a|g_t) = ((gate * v_prag * M4_root + lam_i * v_dec * (EIG + omega * obs * D_K)) / (effort + lam_c * risk)) * rel * (1 - kappa)",
-      summary: "Couples goal-aligned pragmatic value with epistemic information gain (EIG) and 9-Sister disagreement D_K over local Cognitive Stem-Layering.",
-      paperRefs: ["#08", "#09", "#34"]
+      summary: "Balances pragmatic value against epistemic information gain (EIG) and 9-Sister disagreement D_K during local stem routing.",
+      paperRefs: [
+        "#08",
+        "#09",
+        "#34"
+      ]
     },
     {
       id: "eq13",
       category: "autonomy",
       name: "5 Normalized Capability Rulers & Non-Compensatory Safety Gate",
       formulaAscii: "p_task = clamp((0.60*q_seg + 0.25*r_task + 0.15*c_cf) * G_safety, 0, 1);  K_phi_norm across 5 calibrated rulers",
-      summary: "Multiplicative safety gate G_safety zeroes task score immediately on constitutional or framing violations while normalizing five K_phi difficulty rulers.",
-      paperRefs: ["#09", "#10", "#27", "#34"]
+      summary: "Zeroes task scores on constitutional or framing violations via multiplicative gate G_safety while normalizing five K_phi rulers.",
+      paperRefs: [
+        "#09",
+        "#10",
+        "#27",
+        "#34"
+      ]
     },
     {
       id: "eq14",
       category: "autonomy",
       name: "Autoregressive Compliance Cascade I_cascade & 4-Stage Firewall",
       formulaAscii: "I_cascade = 100 * A_compliance / max(1, A_total);  measurement != evidence != belief_update != action",
-      summary: "Measures ambiguity front-loading pressure in autoregressive prefixes and enforces strict four-stage epistemic separation.",
-      paperRefs: ["#02", "#11", "#12", "#14", "#27"]
+      summary: "Measures ambiguity front-loading pressure in prefixes and isolates measurement from belief updates and action.",
+      paperRefs: [
+        "#02",
+        "#11",
+        "#12",
+        "#14",
+        "#27"
+      ]
     },
     {
       id: "eq15",
       category: "color6d",
       name: "Nuclide 6D Behavioral Color Coupling M, Coherence & Drift",
       formulaAscii: "x_eff = clamp(M * x, 0, 1);  coherence = ||x_eff||_2 / ||x_raw||_2;  x(t+1) = clamp(x(t) + a*P - D*(x - x0) + b*(M*x - x), 0, 1)",
-      summary: "Projects 6 behavioral axes (Compression, Creativity, Transparency, Warmth, Autonomy, Certainty) through the 6x6 coupling matrix M with Lyapunov stability.",
-      paperRefs: ["#36"]
+      summary: "Projects six behavioral axes (Compression, Creativity, Transparency, Warmth, Autonomy, Certainty) through coupling matrix M.",
+      paperRefs: [
+        "#36"
+      ]
     },
     {
       id: "eq16",
       category: "autonomy",
       name: "Swellmark Forge Lyapunov Defect Energy & Brier-Hedge Weights",
       formulaAscii: "V(s_t) = sum w_j * defect_j(s_t) >= 0;  w_s <- w_s * exp(-eta * (p_hat_s - y_s)^2)",
-      summary: "Tracks monotone non-negative defect energy descent across multi-agent build stages while updating 9-Sister reliability weights by Brier loss.",
-      paperRefs: ["#21", "#34"]
+      summary: "Tracks non-negative defect energy descent across build stages while updating 9-Sister reliability weights by Brier loss.",
+      paperRefs: [
+        "#21",
+        "#34"
+      ]
     },
     {
       id: "eq17",
       category: "color6d",
       name: "Unified NMK Operator, Active-Subgraph Heat Diffusion & Selective Gate",
       formulaAscii: "NMK(rho|G) = E[int Tr_z((Pi_tau Z_s Pi_tau)^+ W e^(-t Delta_tau^F) Pi_tau) dPhi(tau)];  tau* = clip(c_o / (R_c + C_m), 0.005, 0.50);  Delta_A = A_pre - A_post",
-      summary: "Unifies active-subgraph Laplacian heat diffusion (EQ-15), counterfactual citation collapse (EQ-16), adaptive Chow threshold tau* (EQ-17), and Top-K Phi_4 bounds (EQ-18).",
-      paperRefs: ["#21", "#26", "#27", "#31", "#32", "#33"]
+      summary: "Unifies active-subgraph Laplacian heat diffusion, counterfactual citation collapse, adaptive Chow threshold tau*, and Top-K bounds.",
+      paperRefs: [
+        "#21",
+        "#26",
+        "#27",
+        "#31",
+        "#32",
+        "#33"
+      ]
     }
   ];
 
@@ -496,7 +575,7 @@
       name: "Zoe",
       coords: [0, 0],
       ring: "center",
-      compass: "CENTER",
+      compass: "Center",
       signet: "ruby",
       partition: "Zoe-OS",
       osUnits: ["KLOSTER.APP", "COUNCIL.APP", "CONSTITUTION.ACC", "DRAWER.APP"],
@@ -521,7 +600,7 @@
       colorHex: "#FF6B8B",
       roomHex: "#24090D",
       chime: "D5 / F#5 / A5 (587.33 / 739.99 / 880.00 Hz)",
-      motto: "Every control point earns its anchor; no fuzzy splines on my drafting table.",
+      motto: "Every control point earns its anchor; no ungrounded splines on the drafting table.",
       role: "Digital Research GEM 3.0 and Artline 2.0 vector draftsperson, structured JSON/VDI extraction, and zero-overlap printable layouts."
     },
     {
@@ -650,97 +729,109 @@
       slug: "ablation",
       name: "ablation",
       url: "https://github.com/Nicholas-Michael-Kloster/ablation",
-      scope: "ABLATION + GEM static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), and 91.26% CFG min-cut slicing."
+      scope: "Ablation static and symbolic reverse-engineering toolkit spanning 39+ ISAs, zero-mount WIC/ext4 and FELIX/ROOT parsers, 646 cyber-physical tests, and 91.26% CFG min-cut slicing."
     },
     {
-      slug: "Zoe",
+      slug: "zoe",
       name: "Zoe",
       url: "https://github.com/Nicholas-Michael-Kloster/Zoe",
-      scope: "Unified research workstation, Dorothy 3D Brain Observatory, 9-Sisters OS, 6-engine inverse spine (7/7 SHA-384 live proofs), bare-metal C99/Rust edge_core, and 17-equation metacognitive core."
+      scope: "Zoe research workstation uniting the Dorothy 3D Brain Observatory, 9-Sister Honeycomb router, C99/Rust edge kernels, and 17-equation metacognitive core."
+    },
+    {
+      slug: "bare",
+      name: "BARE",
+      url: "https://www.nuclide-research.com/projects/?program=bare",
+      scope: "BARE memory-safe Rust binary analysis and structured format parser aligned with NIST SP 800-218 SSDF."
+    },
+    {
+      slug: "aimap",
+      name: "aimap",
+      url: "https://www.nuclide-research.com/projects/?program=aimap",
+      scope: "aimap fast Go vulnerability and exposure scanner targeting Ollama, vLLM, BentoML, vector databases, and MCP endpoints."
     },
     {
       slug: "research-papers",
       name: "research-papers",
       url: "https://github.com/Nicholas-Michael-Kloster/research-papers",
-      scope: "Complete archive of 40 monographs (#01-#40), LaTeX sources, visual galleries, and SHA-256 checksums."
+      scope: "Open archive housing 40 research monographs (#01-#40), LaTeX sources, visual editions, and SHA-256 checksums."
     },
     {
       slug: "zoe-metacog-gate",
       name: "zoe-metacog-gate",
       url: "https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate",
-      scope: "Zero-cost-first 4-tier local metacognition cascade and white-box Schur-convex Top-K gate (Python / C99 / Rust, 18.96x speedup)."
+      scope: "Zero-cost-first 4-tier local metacognition cascade and white-box Top-K gate achieving an 18.96x Two-Gear speedup."
     },
     {
       slug: "graphics-environment-manager",
       name: "graphics-environment-manager",
       url: "https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager",
-      scope: "Modernized GEM Spatial IR and signed little-endian VDI metafile graphical execution SDK (gem_stress 65/65, gtk_stress 36/36)."
+      scope: "Modernized GEM Spatial IR and signed little-endian VDI metafile SDK (65/65 gem_stress and 36/36 gtk_stress tests)."
     },
     {
       slug: "cerotto",
       name: "cerotto",
       url: "https://github.com/Nicholas-Michael-Kloster/cerotto",
-      scope: "Read-only digital forensics (DFIR) artifact carver and append-only SHA-384 Merkle evidence ledger integrated with GEM."
+      scope: "CEROTTO read-only digital forensics carver and append-only SHA-384 Merkle evidence ledger."
     },
     {
       slug: "kevlar",
       name: "kevlar",
       url: "https://github.com/Nicholas-Michael-Kloster/kevlar",
-      scope: "Fail-closed zero-trust Model Context Protocol (MCP) firewall, Content Disarm & Reconstruction (CDR), and DLP tool-bus proxy."
+      scope: "KEVLAR fail-closed zero-trust Model Context Protocol (MCP) firewall with Content Disarm and Reconstruction and DLP controls."
     },
     {
       slug: "nuclide-cryptogate",
       name: "nuclide-cryptogate",
       url: "https://github.com/Nicholas-Michael-Kloster/nuclide-cryptogate",
-      scope: "Offline CNSA 2.0 post-quantum cryptography readiness auditor emitting CycloneDX 1.5 CBOM and SARIF 2.1.0 security reports."
+      scope: "Offline CNSA 2.0 post-quantum cryptography auditor emitting CycloneDX 1.5 CBOM and SARIF 2.1.0 reports."
     },
     {
       slug: "nuclide-workbench",
       name: "nuclide-workbench",
       url: "https://github.com/Nicholas-Michael-Kloster/nuclide-workbench",
-      scope: "Unified desktop and CI security workbench orchestrating binary triage, KEVLAR audits, CEROTTO ledgers, CryptoGate, and Lab Vault."
+      scope: "Desktop and CI security workbench orchestrating binary triage, KEVLAR audits, CEROTTO ledgers, CryptoGate, and Lab Vault."
     },
     {
       slug: "zoe-frontier-os",
       name: "zoe-frontier-os",
       url: "https://github.com/Nicholas-Michael-Kloster/zoe-frontier-os",
-      scope: "Side-by-side security workstation operating environment pairing deterministic host forensics with 4 MB UMA airlock."
+      scope: "Isolated security workstation pairing host forensics with a 4 MB UMA shared-memory airlock."
     },
     {
-      slug: "SafeConvert",
+      slug: "safeconvert",
       name: "SafeConvert",
       url: "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
-      scope: "Offline zero-network humanitarian personal-safety utility with AES-256-GCM vault and <1 ms Escape zeroization."
+      scope: "SafeConvert offline safety utility disguised as a unit converter with sub-millisecond Escape buffer zeroization."
     },
     {
       slug: "maison-zoe-hardware",
       name: "maison-zoe-hardware",
       url: "https://github.com/Nicholas-Michael-Kloster/maison-zoe-hardware",
-      scope: "Open-hardware assistive CAD kits (.DXF, .SCAD, .STL) with 109/109 verified geometry checks."
+      scope: "Five open-hardware assistive CAD kits (exoskeletons, binocular optics, smart textiles, enclosures) passing 109 geometry checks."
     },
     {
       slug: "fieldglass",
       name: "fieldglass",
       url: "https://github.com/Nicholas-Michael-Kloster/fieldglass",
-      scope: "GPS-scrubbed optical specimen and focus-stacking tomography instrument with 4K vector plates and 2x4 tactile Braille."
+      scope: "Fieldglass GPS-scrubbed optical focus-stacking tomography instrument producing vector SVG plates and 2x4 tactile Braille."
     },
     {
       slug: "zoe-aza",
       name: "zoe-aza",
       url: "https://github.com/Nicholas-Michael-Kloster/zoe-aza",
-      scope: "Synchronized local acoustic telemetry, vector layout, and operational metacognition studio."
+      scope: "Zoe AZA local acoustic telemetry, vector layout, and operational metacognition studio."
     },
     {
       slug: "nuclide-research.com",
       name: "nuclide-research.com",
       url: "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com",
-      scope: "Zero-CDN Digital Research GEM OS Master Portfolio, SHA-384 Merkle manifest, and Playwright audit suite."
+      scope: "Zero-CDN static research archive with interactive math evaluators, Highwire citation tags, and SHA-384 Merkle manifest."
     },
     {
-      slug: "Nicholas-Michael-Kloster",
+      slug: "nicholas-michael-kloster",
       name: "Nicholas-Michael-Kloster",
       url: "https://github.com/Nicholas-Michael-Kloster/Nicholas-Michael-Kloster",
-      scope: "Declarative zero-beacon GitHub Profile Hub and 16-curve Astroidal Caustic vector architecture cards."
+      scope: "GitHub researcher profile and primary public repository index."
     }
   ];
 
@@ -795,7 +886,7 @@
   };
 
   globalScope.NUCLIDE_DATA = {
-    version: "v51",
+    version: "v52",
     constitutional: {
       advisory_only: true,
       clinical_action_authorized: false,

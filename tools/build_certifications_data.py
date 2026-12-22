@@ -2,7 +2,7 @@
 """Generate assets/nuclide-certifications.js from grounded local transcripts and verified records.
 
 Strictly enforces:
-  - No-Deception status separation: Completed / Certified vs In Progress / Enrolled.
+  - Explicit status separation: Completed / Certified vs In Progress / Enrolled.
   - Zero personal student/member IDs, zero verification codes, zero phone numbers, zero U+2014 em dashes.
   - 100% grounded facts from /home/cowboy/Kloster unofficial transcript corrected.pdf, TEEX StudentHistory.pdf
     & individual certificate PDFs, verified CISA/INL ICS, FEMA EMI, DCSA/CDSE, DAU, CompTIA Network+,
@@ -62,6 +62,7 @@ def clean_str(s: str) -> str:
         .replace("\u00a0", " ")
     )
     s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+code\s+status\s+date\s+completion\s*\(CEUs\)\s*time\s+date\b.*$", "", s, flags=re.IGNORECASE).strip()
     s = s.replace("BitLocker- encrypted", "BitLocker-encrypted")
     s = s.replace("On- Demand", "On-Demand")
     return s
@@ -347,7 +348,7 @@ TEEX_ENROLLED_PARTIAL = [
 ]
 
 MILITARY_AND_AFFILIATIONS = [
-    ("U.S. Army", "11B3O", "Active Duty Light Infantry Staff Sergeant (E-6, 8 yrs 3 mos, 2x Afghanistan Deployments 2016 & 2018)", "Military Leadership", "2015-2023", "Honorable Discharge"),
+    ("U.S. Army", "11B3O", "Active Duty Light Infantry Staff Sergeant (E-6, Afghanistan combat veteran)", "Military Leadership", "2015-2023", "Honorable Discharge"),
     ("U.S. Army", "ALC", "Advanced Leader Course (Tactical Leadership, Operations Orders & Training Management)", "Military Education", "2021", "5 Weeks"),
     ("U.S. Army NWTC", "SQI E", "Basic Military Mountaineer Course (Northern Warfare Training Center, Black Rapids, AK - Top Graduate)", "Military Education", "2020", "2 Weeks / CO Coin"),
     ("U.S. Army", "BLC", "Basic Leader Course (Foundation NCO Leadership)", "Military Education", "2018", "4 Weeks"),
@@ -355,7 +356,7 @@ MILITARY_AND_AFFILIATIONS = [
     ("U.S. Army", "11B10", "Infantry One Station Unit Training (OSUT), Fort Benning, GA", "Military Education", "2015", "8 ACE Semester Hrs"),
     ("U.S. Army", "CLS", "Combat Lifesavers Course (Tactical Trauma Stabilization)", "Military Medical", "2015-2023", "1 Week"),
     ("DHS / CISA / LA", "GETS / WPS", "Louisiana Program Administrator - Government Emergency Telecommunications & Wireless Priority Service", "Emergency Telecom", "2021-2023", "Statewide Military Admin"),
-    ("ITDRC", "ITDRC-DR", "Information Technology Disaster Resource Center Volunteer (CISA Disaster-Response Authorization Concluded 2024)", "Disaster Response", "2020-2024", "4 Years Volunteer"),
+    ("ITDRC", "ITDRC-DR", "Information Technology Disaster Resource Center Volunteer", "Disaster Response", "2020-2024", "4 Years Volunteer"),
     ("NFPA", "NFPA", "National Fire Protection Association - Recognized Member in Good Standing", "Professional Membership", "2024-11-30", "Member"),
     ("FBI InfraGard", "InfraGard-KC", "Former Member, Missouri - Kansas City Chapter (Public-Private Critical Infrastructure Partnership)", "Professional Membership", "2024", "Former Member"),
     ("FEMA", "FEMA-SID", "Registered FEMA Student Identification Holder (EMI & Center for Domestic Preparedness)", "Emergency Management", "Active", "Registered"),
@@ -449,7 +450,7 @@ def main() -> int:
     inprog_total = sum(1 for r in records if r["status"] == "in-progress")
 
     payload = {
-        "version": "v51",
+        "version": "v52",
         "owner": "Nicholas Michael Kloster",
         "summary": {
             "completedTotal": completed_total,
@@ -473,9 +474,9 @@ def main() -> int:
     }
 
     js = (
-        "/* Nuclide Research v51 - Grounded Certifications, Federal Academies & Military Education Corpus\n"
+        "/* Nuclide Research v52 - Grounded Certifications, Federal Academies & Military Education Corpus\n"
         " * Generated deterministically by tools/build_certifications_data.py\n"
-        " * Zero personal student/member IDs, zero U+2014 em dashes, strict No-Deception status separation.\n"
+        " * Zero personal student/member IDs, zero U+2014 em dashes, explicit completed vs enrolled status separation.\n"
         " */\n"
         "(function (globalScope) {\n"
         '  "use strict";\n'

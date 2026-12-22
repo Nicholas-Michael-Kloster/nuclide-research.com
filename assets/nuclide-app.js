@@ -784,7 +784,7 @@
     if (consMode) consMode.addEventListener("change", updateConsensusLab);
     updateConsensusLab();
 
-    // 1-click Copy Equation Formula buttons across all 17 equation cards
+    // Copy Equation Formula buttons across all 17 equation cards
     var eqCopyBtns = root.querySelectorAll("[data-copy-eq]");
     for (var ec = 0; ec < eqCopyBtns.length; ec += 1) {
       (function (btn) {
@@ -1132,7 +1132,7 @@
     }
   }
 
-  /* 3. 39-Monograph Archive (/research/) */
+  /* 3. 40-Monograph Archive (/research/) */
   function initMonographArchive() {
     var root = document.getElementById("monograph-archive");
     if (!root) return;
@@ -1148,7 +1148,7 @@
       sortBtn.addEventListener("click", function () {
         var cur = sortBtn.getAttribute("data-sort-dir") === "desc" ? "asc" : "desc";
         sortBtn.setAttribute("data-sort-dir", cur);
-        sortBtn.textContent = cur === "desc" ? "Order: #40 -> #01" : "Order: #01 -> #40";
+        sortBtn.textContent = cur === "desc" ? "Order: #40 to #01" : "Order: #01 to #40";
         var list = Array.prototype.slice.call(grid.querySelectorAll("[data-paper-id]"));
         list.sort(function (a, b) {
           var ia = parseInt(a.getAttribute("data-paper-id") || "0", 10);
@@ -1382,10 +1382,10 @@
       var cVer = sisterMap[verifier] ? sisterMap[verifier].coords : [2, -1];
 
       routeOut.textContent = [
-        "0-TOKEN HONEYCOMB 3-CHAIR COUNCIL ASSIGNMENT:",
-        "  Lead Chair     : " + lead.toUpperCase() + " (" + cLead[0] + ", " + cLead[1] + ") [score=" + scores[0].score.toFixed(1) + "]",
-        "  Support Chair  : " + support.toUpperCase() + " (" + cSup[0] + ", " + cSup[1] + ") [d_hex=" + hexDist(cLead, cSup) + "]",
-        "  Verifier Chair : " + verifier.toUpperCase() + " (" + cVer[0] + ", " + cVer[1] + ") [d_hex=" + hexDist(cLead, cVer) + "]",
+        "Honeycomb 3-chair council assignment (0 tokens):",
+        "  Lead chair     : " + lead + " (" + cLead[0] + ", " + cLead[1] + ") [score=" + scores[0].score.toFixed(1) + "]",
+        "  Support chair  : " + support + " (" + cSup[0] + ", " + cSup[1] + ") [d_hex=" + hexDist(cLead, cSup) + "]",
+        "  Verifier chair : " + verifier + " (" + cVer[0] + ", " + cVer[1] + ") [d_hex=" + hexDist(cLead, cVer) + "]",
         "  Guardrails     : advisory_only=True | tokens_used=0 | external_calls=0"
       ].join("\n");
     }
@@ -1424,7 +1424,7 @@
 
     var SAMPLE_TERMS = "GENE-NOVEL-42, Assay-X7";
     var SAMPLE_DRAFT = [
-      "Fix our Python chart script for GENE-NOVEL-42 in Assay-X7.",
+      "Update the Python chart script for GENE-NOVEL-42 in Assay-X7.",
       "Data file: /home/researcher/bench/plate7_assay.csv (IRB-2026-0412).",
       "Compound CMPD-8841 tested on >seq_target_01 ACGTACGTACGTACGTACGTAGG."
     ].join("\n");
@@ -1678,7 +1678,7 @@
       closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.className = "btn btn-on-dark shot-lightbox-close";
-      closeBtn.textContent = "Close [ESC]";
+      closeBtn.textContent = "Close";
       topRow.appendChild(captionEl);
       topRow.appendChild(closeBtn);
 
@@ -1800,13 +1800,13 @@
           rows.push({ label: "MiB -> Decimal MB", value: fmtNum(v * 1.048576) + " MB" });
           rows.push({ label: "MiB -> KiB", value: fmtNum(v * 1024) + " KiB" });
         }
-        rows.push({ label: "Zero-Residue Status", value: wasReset ? "ZEROIZED (<1 ms ESCAPE)" : "COVER ACTIVE (0 BYTES DISK)" });
+        rows.push({ label: "Zero-Residue Status", value: wasReset ? "ZEROIZED (<1 ms Escape)" : "Cover active (0 bytes on disk)" });
         renderMetricsOutput(
           scOut,
           rows,
           wasReset
-            ? "Quick Reset complete (<1 ms): active input buffers overwritten to neutral 100 m cover state with zero storage residue."
-            : "Press Escape inside this widget or click Quick Reset to zeroize active buffers in under 1 millisecond."
+            ? "Quick Reset finished (<1 ms): active input buffers overwritten to neutral 100 m cover state with zero storage residue."
+            : "Press Escape inside this widget or select Quick Reset to zeroize active buffers in under 1 millisecond."
         );
       }
       function triggerZeroize() {
@@ -1826,7 +1826,7 @@
       updateSafeConvert(false);
     }
 
-    // 8c. Interactive 1-Click Recruiter & Hiring Committee Dossier Builder
+    // 8c. Interactive Recruiter and Hiring Committee Dossier Builder
     var trkSel = document.getElementById("pf-dossier-track");
     var fmtSel = document.getElementById("pf-dossier-format");
     var orgIn = document.getElementById("pf-dossier-org");
@@ -1835,21 +1835,21 @@
     if (trkSel && fmtSel && dosOut) {
       var tracks = {
         all: {
-          headline: "Principal / Staff Security, Binary Verification & AI Systems Architect",
-          focus: "Discovers enterprise authentication and privilege-escalation flaws (6 assigned CVEs up to CVSS 9.0 Critical + CISA ICS ICSA-25-140-11 + 4 Cisco hardening credits) and builds 39-ISA static/symbolic binary dissectors, offline white-box AI gates, 515-finding AI/LLM infrastructure surveys, and C99/C++17/Rust 0-ULP kernels.",
+          headline: "Principal Security, Binary Verification & AI Systems Architect",
+          focus: "Discovers enterprise authentication and privilege-escalation flaws (6 assigned CVEs up to CVSS 9.0 Critical, CISA ICS ICSA-25-140-11, and 4 Cisco hardening credits) and builds 39-ISA static/symbolic binary dissectors, offline white-box AI gates, 515-finding AI/LLM infrastructure surveys, and C99/C++17/Rust 0-ULP kernels.",
           bullets: [
-            "6 assigned CVEs (CVE-2026-76420 CVSS 9.0 Critical, CVE-2025-4364 CISA ICS CVSS 8.7, CVE-2026-76412 CVSS 8.5, CVE-2026-76413 CVSS 8.5, CVE-2026-76447, CVE-2026-20241) + 4 Cisco ISE hardening credits.",
-            "Architected ABLATION + GEM + Side-by-Side Security OS: 39+ ISAs & containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut + Qwen4 white-box gate (91.26% token reduction).",
-            "Architected Zoe & 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 5,774x-7,249x MRK folding, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 40 open monographs (#01-#40), and Dorothy 240,376-triangle 3D Brain Observatory.",
-            "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 deep-dive Nuclide Wires and 515 redacted field reports.",
-            "U.S. Army Staff Sergeant combat veteran (11B3O, 2015-2023, 2x Afghanistan deployments, ARCOM w/ Combat C Device), former Louisiana GETS/WPS Administrator, and 126 verified credentials across DoD DC3 (62 completed / 109 enrolled rows), CISA/INL ICS (17), FEMA EMI (22, 6.90 CEUs), TEEX (6 certified), DCSA/CDSE, DAU, and CompTIA Network+."
+            "6 assigned CVEs (CVE-2026-76420 CVSS 9.0 Critical, CVE-2025-4364 CISA ICS CVSS 8.7, CVE-2026-76412 CVSS 8.5, CVE-2026-76413 CVSS 8.5, CVE-2026-76447, CVE-2026-20241) and 4 Cisco ISE hardening credits.",
+            "Built Ablation + GEM + Side-by-Side Security OS: 39+ ISAs and containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut, and Qwen4 white-box gate (91.26% token reduction).",
+            "Built Zoe and 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 40 open monographs (#01-#40), and Dorothy 240,376-triangle 3D Brain Observatory.",
+            "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 Nuclide Wires and 515 redacted field reports.",
+            "U.S. Army Staff Sergeant combat veteran (11B3O, two Afghanistan deployments, ARCOM with Combat C Device), former Louisiana GETS/WPS Administrator, and 126 verified credentials across DoD DC3, CISA/INL ICS, FEMA EMI, TEEX, DCSA/CDSE, DAU, and CompTIA Network+."
           ]
         },
         vuln: {
           headline: "Principal Vulnerability Researcher & Binary Reverse Engineering Architect",
           focus: "Uncovers authentication, PKI/OCSP, and privilege-escalation flaws across firewall management planes, silicon bootloaders, and ICS/OT systems using custom 39-ISA static and symbolic lifters.",
           bullets: [
-            "CVE-2026-76420 (CVSS 9.0 Critical), CVE-2026-76412 (CVSS 8.5), CVE-2026-76413 (CVSS 8.5) in Cisco Secure FMC; CVE-2026-76447 & CVE-2026-20241 + 4 hardening credits in Cisco ISE.",
+            "CVE-2026-76420 (CVSS 9.0 Critical), CVE-2026-76412 (CVSS 8.5), CVE-2026-76413 (CVSS 8.5) in Cisco Secure FMC; CVE-2026-76447 and CVE-2026-20241 plus 4 hardening credits in Cisco ISE.",
             "CISA ICS Advisory ICSA-25-140-11 (CVE-2025-4364, CVSS 8.7 High) in commercial fleet telematics infrastructure.",
             "Built 6-layer cyber-physical static analyzers covering LabVIEW 8.2 PE heaps, Siemens S7-300 MC7, EtherType 0x8765 races, 4.32 GB ZynqMP rootfs tars, Wupper PCIe DMA, and 4-SLR Versal xcvp1802 MicroBlaze PLM/PSM CFGs (646/646 tests).",
             "Built CEROTTO SHA-384 forensic case ledger, KEVLAR zero-trust MCP firewall, and Nuclide CryptoGate CNSA 2.0 CycloneDX CBOM auditor."
@@ -1861,7 +1861,7 @@
           bullets: [
             "Authored 40 open monographs (#01-#40) and 20 SymPy machine-checked theorems resolving the 4.26x runtime Shannon entropy tail inversion and multi-LLM semantic collapse across 142,456+ observations.",
             "Built zoe-metacog-gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing), Qwen4-35B-A3B (:8088, top_logprobs=16) CFG min-cut gate (91.26% token reduction), and the 6-engine inverse spine (7/7 SHA-384 live proofs, 81.25% sparse-support compression at 0 error).",
-            "Mapped 33 AI/LLM infrastructure categories across 111 platforms (515 field reports + 12 Wires covering MLflow RCE, RAG multitenancy, slopsquatting, sleeper weights, and GPU Operator isolation)."
+            "Mapped 33 AI/LLM infrastructure categories across 111 platforms (515 field reports and 12 Wires covering MLflow RCE, RAG multitenancy, slopsquatting, sleeper weights, and GPU Operator isolation)."
           ]
         },
         systems: {
@@ -1869,7 +1869,7 @@
           focus: "Designs zero-heap sanitizer-clean native kernels, modernized Digital Research GEM VDI/Spatial IR graphical execution engines, and open-hardware assistive CAD systems.",
           bullets: [
             "Zero-heap C99, C++17, Rust, Python, JS, and WASM reference kernels verified to <1e-12 / 0-ULP IEEE-754 parity within <=45 MiB RAM.",
-            "Built modernized GEM Spatial IR & signed little-endian VDI metafile verifier (gem_stress 65/65, gtk_stress 36/36) plus 4 MB UMA shared-memory OS airlock.",
+            "Built modernized GEM Spatial IR and signed little-endian VDI metafile verifier (gem_stress 65/65, gtk_stress 36/36) plus 4 MB UMA shared-memory OS airlock.",
             "Built maison-zoe-hardware (5 open assistive CAD kits, 109/109 geometry tests), GAM-1 biomechanics (88/88 ASan/UBSan), and SafeConvert offline WebCrypto safety utility."
           ]
         }
@@ -1891,8 +1891,8 @@
             repositories: {
               github_public_total: 34,
               github_active: 16,
-              google_drive_and_workstation: 95,
-              indexed_creations_total: 1008,
+              google_drive_and_workstation: 110,
+              indexed_creations_total: 1023,
               github_profile: "https://github.com/Nicholas-Michael-Kloster"
             },
             social_accounts: {
@@ -1908,9 +1908,9 @@
               assigned_cves: ["CVE-2026-76420 (9.0)", "CVE-2025-4364 / ICSA-25-140-11 (8.7)", "CVE-2026-76412 (8.5)", "CVE-2026-76413 (8.5)", "CVE-2026-76447 (5.3)", "CVE-2026-20241 (5.3)"],
               cisco_hardening_credits: ["CSCww29079", "CSCwu43439", "CSCww36036", "CSCww36081"]
             },
-            military_service: "U.S. Army Staff Sergeant (11B3O, 2015-2023, 2x Afghanistan combat deployments, ARCOM w/ Combat C Device)",
-            no_deception_public_record: {
-              disclosure: "Upfront full-candor disclosure of Nov 2024 WDMO federal computer-access indictment and Jun 2025 guilty plea prior to founding Nuclide Research; all work enforces strict authorization, offline verification, and coordinated PSIRT/CISA disclosure.",
+            military_service: "U.S. Army Staff Sergeant (11B3O, two Afghanistan combat deployments, ARCOM with Combat C Device)",
+            public_record_disclosure: {
+              disclosure: "Upfront disclosure of Western District of Missouri federal computer-access indictment and guilty plea prior to founding Nuclide Research; all engineering enforces strict authorization, offline verification, and coordinated PSIRT/CISA disclosure.",
               doj_urls: [
                 "https://www.justice.gov/usao-wdmo/pr/kc-man-indicted-computer-hacking",
                 "https://www.justice.gov/usao-wdmo/pr/kc-man-pleads-guilty-computer-hacking"
@@ -1922,29 +1922,29 @@
         }
 
         var lines = [
-          "CANDIDATE DOSSIER: NICHOLAS MICHAEL KLOSTER",
+          "Candidate Dossier: Nicholas Michael Kloster",
           "Target Track : " + info.headline,
           "Prepared For : " + (org || "Engineering Leadership & Hiring Committee"),
           "Master Site  : https://www.nuclide-research.com/portfolio",
-          "Certs Archive: https://www.nuclide-research.com/certifications (126 Verified | 168 Transcript Rows)",
-          "GitHub (34)  : https://github.com/Nicholas-Michael-Kloster (+ 95 Google Drive Vault Repos)",
+          "Certs Archive: https://www.nuclide-research.com/certifications (126 Verified Credentials)",
+          "GitHub (34)  : https://github.com/Nicholas-Michael-Kloster (+ 110 Google Drive Vaults)",
           "Social Feeds : X @nicholasplus | Medium @zellkernel | IG @nuclideresearch | TikTok @creative.intel",
           "Direct Email : ablation@nuclide-research.com | zoe@nuclide-research.com",
-          "========================================================================",
-          "EXECUTIVE SUMMARY",
+          "------------------------------------------------------------------------",
+          "Executive Summary",
           info.focus,
           "",
-          "VERIFIED ENGINEERING & RESEARCH RECORD"
+          "Verified Engineering and Research Record"
         ];
         for (var i = 0; i < info.bullets.length; i += 1) {
           lines.push("  " + (i + 1) + ". " + info.bullets[i]);
         }
         lines.push("");
-        lines.push("NO-DECEPTION PUBLIC RECORD DISCLOSURE");
-        lines.push("  Proactively disclosed upfront: Nov 2024 WDMO indictment and Jun 2025 guilty plea");
+        lines.push("Public Record Disclosure");
+        lines.push("  Proactively disclosed upfront: Western District of Missouri indictment and guilty plea");
         lines.push("  (justice.gov/usao-wdmo/pr/kc-man-pleads-guilty-computer-hacking) prior to founding");
-        lines.push("  Nuclide Research. Every system built since operates offline on local artifacts or");
-        lines.push("  through official vendor PSIRT and CISA coordinated disclosure.");
+        lines.push("  Nuclide Research. Systems built since operate offline on local artifacts or report");
+        lines.push("  findings exclusively through official vendor PSIRT and CISA coordinated channels.");
         dosOut.textContent = lines.join("\n");
       }
 
@@ -1963,7 +1963,7 @@
     }
   }
 
-  /* 9. Complete Programs & Software Directory + On-Site GEM Program Viewer (/projects/) */
+  /* 9. Programs & Software Directory + On-Site Program Inspector (/projects/) */
   function initReposArsenal() {
     var root = document.getElementById("master-repos-explorer");
     var catData = window.NUCLIDE_REPOS_CATALOG;
@@ -1995,8 +1995,8 @@
       viewerRoot.hidden = false;
 
       var bar = makeEl("div", "software-viewer-bar");
-      bar.appendChild(makeEl("span", "", "GEM SOFTWARE INSPECTOR // " + prog.name.toUpperCase()));
-      var closeBtn = makeEl("button", "software-viewer-close", "[X] Close");
+      bar.appendChild(makeEl("span", "", "Software inspector: " + prog.name));
+      var closeBtn = makeEl("button", "software-viewer-close", "Close");
       closeBtn.type = "button";
       closeBtn.addEventListener("click", function () {
         viewerRoot.hidden = true;
@@ -2012,20 +2012,20 @@
         metaRow.appendChild(makeEl("span", "tag-badge tag-badge-amber", prog.files + " files | " + prog.size_kb + " KB (.zip)"));
       }
       if (prog.sha384) {
-        metaRow.appendChild(makeEl("span", "tag-badge", "SHA-384: " + prog.sha384 + "..."));
+        metaRow.appendChild(makeEl("span", "tag-badge", "SHA-384: " + prog.sha384));
       }
       body.appendChild(metaRow);
 
       body.appendChild(makeEl("h3", "", prog.name));
       body.appendChild(makeEl("p", "", prog.summary));
       if (prog.readme) {
-        var rBox = makeEl("div", "ablation-update-metrics", "README Preview: " + prog.readme);
+        var rBox = makeEl("div", "ablation-update-metrics", "Summary: " + prog.readme);
         body.appendChild(rBox);
       }
 
       if (prog.sample_files && prog.sample_files.length) {
         var fWrap = makeEl("div", "software-viewer-files");
-        fWrap.appendChild(makeEl("span", "tag-badge", "Verified Package Contents:"));
+        fWrap.appendChild(makeEl("span", "tag-badge", "Included files"));
         for (var fi = 0; fi < prog.sample_files.length; fi += 1) {
           fWrap.appendChild(makeEl("span", "tag-badge", prog.sample_files[fi]));
         }
@@ -2034,14 +2034,14 @@
 
       var actRow = makeEl("div", "software-card-actions");
       if (prog.drive_dl) {
-        var dlA = makeEl("a", "software-dl-btn", "Download Program (.zip via Google Drive)");
+        var dlA = makeEl("a", "software-dl-btn", "Download archive");
         dlA.href = prog.drive_dl;
         dlA.target = "_blank";
         dlA.rel = "noopener noreferrer";
         actRow.appendChild(dlA);
       }
       if (prog.drive_view) {
-        var vwA = makeEl("a", "software-inspect-btn", prog.drive_dl ? "Inspect Archive on Google Drive ->" : "Open Nuclide Google Drive Software Folder ->");
+        var vwA = makeEl("a", "software-inspect-btn", prog.drive_dl ? "Inspect on Google Drive" : "Open folder");
         vwA.href = prog.drive_view;
         vwA.target = "_blank";
         vwA.rel = "noopener noreferrer";
@@ -2063,12 +2063,12 @@
     if (barsRoot && catData.arsenal_breakdown && catData.arsenal_breakdown.length) {
       clearNode(barsRoot);
       var head = makeEl("div", "arsenal-bars-head");
-      head.appendChild(makeEl("span", "", "NUCLIDE SOFTWARE & MODULE ARSENAL BREAKDOWN"));
+      head.appendChild(makeEl("span", "", "Software and module inventory"));
       head.appendChild(
         makeEl(
           "span",
           "tag-badge tag-badge-emerald",
-          catData.items.length + " PROGRAMS & SUITES + " + (catData.counts.downloadable_on_drive || 0) + " DIRECT DRIVE DOWNLOADS"
+          catData.items.length + " programs and " + (catData.counts.downloadable_on_drive || 0) + " direct downloads"
         )
       );
       barsRoot.appendChild(head);
@@ -2136,14 +2136,14 @@
       }
 
       if (countEl) {
-        countEl.textContent = "Showing " + matched.length + " of " + catData.items.length + " programs & software";
+        countEl.textContent = "Showing " + matched.length + " of " + catData.items.length + " programs";
       }
 
       clearNode(gridEl);
       if (!matched.length) {
         var empty = makeEl("article", "atlas-card");
         empty.appendChild(makeEl("h3", "", "No programs matched your filter"));
-        empty.appendChild(makeEl("p", "", "Try clearing the search query or switching back to All Software."));
+        empty.appendChild(makeEl("p", "", "Clear the search query or switch back to All Software."));
         gridEl.appendChild(empty);
         return;
       }
@@ -2151,7 +2151,7 @@
         (function (r) {
           var card = makeEl("article", r.origin === "flagship" ? "repo-card card-featured" : "repo-card");
           var top = makeEl("div", "proof-kicker");
-          top.appendChild(makeEl("span", "", r.drive_dl ? "GOOGLE DRIVE DOWNLOAD" : r.vault));
+          top.appendChild(makeEl("span", "", r.drive_dl ? "Google Drive download" : r.vault));
           var badgeCls = r.drive_dl ? "tag-badge tag-badge-emerald" : "tag-badge tag-badge-amber";
           top.appendChild(makeEl("span", badgeCls, r.stack));
           card.appendChild(top);
@@ -2161,7 +2161,7 @@
             card.appendChild(makeEl("span", "tag-badge", r.files + " files | " + r.size_kb + " KB .zip"));
           }
           var actions = makeEl("div", "software-card-actions");
-          var inspectBtn = makeEl("button", "software-inspect-btn", "Inspect Program");
+          var inspectBtn = makeEl("button", "software-inspect-btn", "Inspect");
           inspectBtn.type = "button";
           inspectBtn.addEventListener("click", function () {
             openProgramViewer(r);
@@ -2169,13 +2169,13 @@
           actions.appendChild(inspectBtn);
 
           if (r.drive_dl) {
-            var dlLink = makeEl("a", "software-dl-btn", "Download (.zip)");
+            var dlLink = makeEl("a", "software-dl-btn", "Download archive");
             dlLink.href = r.drive_dl;
             dlLink.target = "_blank";
             dlLink.rel = "noopener noreferrer";
             actions.appendChild(dlLink);
           } else if (r.drive_view) {
-            var drvLink = makeEl("a", "software-inspect-btn", "Open Drive Vault ->");
+            var drvLink = makeEl("a", "software-inspect-btn", "Open folder");
             drvLink.href = r.drive_view;
             drvLink.target = "_blank";
             drvLink.rel = "noopener noreferrer";
@@ -2268,11 +2268,11 @@
           { label: "Edmonds-Karp Crux Slices", value: String(cruxSlices) + " min-cut subgraphs" },
           { label: "Naive Full-Binary Tokens", value: w.naiveTokens.toLocaleString("en-US") + " tokens" },
           { label: "Security OS Billed Tokens", value: billedTokens.toLocaleString("en-US") + " (" + savedPct.toFixed(2) + "% cut)" },
-          { label: "4 MB GEM OS UMA Airlock", value: kevlarMode === "airgap" ? "AIR-GAPPED (0 EGRESS)" : "KEVLAR + LAB REDACTED" },
+          { label: "4 MB GEM OS UMA Airlock", value: kevlarMode === "airgap" ? "Air-gapped (0 egress)" : "KEVLAR + Lab Redacted" },
           { label: "Quartic Sharpness Phi_4", value: w.basePhi4.toFixed(4) + " (>= 0.60 gate)" },
           { label: "CEROTTO Ledger Digest", value: "sha384:" + receipt }
         ],
-        "5-Plane Pipeline: Host Artifact -> GEM OS 4 MB UMA Airlock -> ABLATION Edmonds-Karp CFG Min-Cut -> Zoe Qwen4-35B-A3B White-Box Gate -> KEVLAR Firewall + CEROTTO Hash Chain."
+        "Pipeline: Host Artifact -> GEM OS 4 MB UMA Airlock -> Ablation Edmonds-Karp CFG Min-Cut -> Zoe Qwen4-35B-A3B White-Box Gate -> KEVLAR Firewall + CEROTTO Hash Chain."
       );
     }
 
@@ -2421,7 +2421,7 @@
         }
         clearNode(wireReader);
         var meta = makeEl("div", "proof-kicker");
-        meta.appendChild(makeEl("span", "atlas-code", "NUCLIDE WIRE // " + w.topic.toUpperCase()));
+        meta.appendChild(makeEl("span", "atlas-code", "Nuclide Wire: " + w.topic));
         meta.appendChild(makeEl("span", "tag-badge tag-badge-emerald", w.date));
         wireReader.appendChild(meta);
         wireReader.appendChild(makeEl("h3", "", w.title));
@@ -2433,7 +2433,7 @@
         var copyBtn = makeEl("button", "btn-inline-sm", "Copy Nuclide Wire Brief");
         copyBtn.type = "button";
         copyBtn.addEventListener("click", function () {
-          var brief = "NUCLIDE WIRE (" + w.date + ") - " + w.title + "\n" + w.dek + "\n\n" + w.body + "\n\nSource: https://www.nuclide-research.com/ai-infra";
+          var brief = "Nuclide Wire (" + w.date + ") - " + w.title + "\n" + w.dek + "\n\n" + w.body + "\n\nSource: https://www.nuclide-research.com/ai-infra";
           copyToClipboard(brief, function (ok) {
             copyBtn.textContent = ok ? "Copied Wire Brief" : "Copy Failed";
             window.setTimeout(function () { copyBtn.textContent = "Copy Nuclide Wire Brief"; }, 1800);
@@ -2446,7 +2446,7 @@
       clearNode(wiresTabs);
       for (var wIdx = 0; wIdx < infra.wires.length; wIdx += 1) {
         (function (index, wObj) {
-          var btn = makeEl("button", index === 0 ? "filter-pill is-active" : "filter-pill", (index + 1) + ". " + wObj.topic + ": " + wObj.title.slice(0, 34));
+          var btn = makeEl("button", index === 0 ? "filter-pill is-active" : "filter-pill", (index + 1) + ". " + wObj.topic + ": " + wObj.title);
           btn.type = "button";
           btn.setAttribute("role", "tab");
           btn.setAttribute("aria-selected", index === 0 ? "true" : "false");
@@ -2525,7 +2525,7 @@
           var card = makeEl("article", "paper-card");
           var meta = makeEl("div", "paper-meta");
           meta.appendChild(makeEl("span", "", rec.d + (rec.c ? (" · CAT-" + rec.c) : "")));
-          meta.appendChild(makeEl("span", "tag-badge", rec.k.toUpperCase()));
+          meta.appendChild(makeEl("span", "tag-badge", rec.k));
           card.appendChild(meta);
           card.appendChild(makeEl("h3", "", rec.t));
           card.appendChild(makeEl("p", "", rec.x || "Redacted AI/LLM infrastructure field report and methodology verification."));
@@ -2568,14 +2568,14 @@
     }
   }
 
-  /* 12. Calm Single-Format Dated & Timed ABLATION Updates Ledger (/ & /ablation/) */
+  /* 12. Ablation Releases Ledger (/ & /ablation/) */
   function initAblationUpdates() {
     var upd = window.NUCLIDE_ABLATION_UPDATES;
     if (!upd || !upd.items || !upd.items.length) return;
 
     var CAT_LABELS = {
-      "cern-re": "CERN RE",
-      "tool-gaps": "Tool Gaps",
+      "cern-re": "CERN Static Analysis",
+      "tool-gaps": "Tool-Gap Closures",
       "security-audit": "Security Audit",
       "modules": "Modules & Spine",
       "models-ai": "Models & AI",
@@ -2583,7 +2583,7 @@
       "benchmarks": "Benchmarks"
     };
 
-    // A. Calm Stationary Paginated Latest Updates Bulletin (3 per page, zero auto-scroll marquee)
+    // A. Stationary Paginated Latest Releases Bulletin (3 per page)
     var tickers = document.querySelectorAll("[data-ablation-ticker]");
     for (var t = 0; t < tickers.length; t += 1) {
       (function (mount) {
@@ -2599,7 +2599,7 @@
           makeEl(
             "span",
             "",
-            "ABLATION UPDATES BULLETIN // " + upd.latest_version + " (" + upd.count + " DATED RELEASES)"
+            "Ablation releases \u00b7 " + upd.latest_version + " (" + upd.count + " releases)"
           )
         );
         var ctrls = makeEl("div", "ablation-ticker-controls");
@@ -2632,10 +2632,9 @@
             var link = makeEl("a", "ablation-ticker-item", "");
             link.href = targetHref + (targetHref.indexOf("#") === -1 ? "#sec-ablation-updates" : "");
             var rowMeta = makeEl("div", "ablation-ticker-row-meta");
-            rowMeta.appendChild(makeEl("span", "tag-badge tag-badge-emerald", it.date + " | " + it.time_cst));
-            rowMeta.appendChild(makeEl("span", "tag-badge tag-badge-amber", it.version + " / " + it.session));
+            rowMeta.appendChild(makeEl("span", "tag-badge tag-badge-amber", it.version));
             if (it.category) {
-              rowMeta.appendChild(makeEl("span", "tag-badge", CAT_LABELS[it.category] || it.category));
+              rowMeta.appendChild(makeEl("span", "tag-badge tag-badge-emerald", CAT_LABELS[it.category] || it.category));
             }
             link.appendChild(rowMeta);
             link.appendChild(makeEl("div", "ablation-ticker-row-title", it.title));
@@ -2662,7 +2661,7 @@
       })(tickers[t]);
     }
 
-    // B. Full Single-Format Chronological Updates Ledger (/ablation/)
+    // B. Full Releases Ledger (/ablation/)
     var streamRoot = document.getElementById("ablation-updates-stream");
     if (!streamRoot) return;
     var listEl = document.getElementById("ablation-updates-list");
@@ -2684,9 +2683,9 @@
     function fillPager(pagerEl, totalMatched, startIdx, endIdx, totalPages) {
       clearNode(pagerEl);
       var statusTxt = totalMatched === 0
-        ? "No matching updates"
+        ? "No matching releases"
         : (showAll
-          ? "Showing all " + totalMatched + " matching updates (newest first)"
+          ? "Showing all " + totalMatched + " releases"
           : "Entries " + (startIdx + 1) + "-" + endIdx + " of " + totalMatched + " (Page " + (currentPage + 1) + " / " + totalPages + ")");
       pagerEl.appendChild(makeEl("span", "", statusTxt));
       var btns = makeEl("div", "ablation-updates-pager-btns");
@@ -2731,7 +2730,7 @@
         var it = upd.items[i];
         if (activeCat !== "all" && it.category !== activeCat) continue;
         if (q) {
-          var hay = (it.title + " " + it.summary + " " + it.version + " " + it.session + " " + it.metrics + " " + (it.category || "") + " " + (it.modules || []).join(" ")).toLowerCase();
+          var hay = (it.title + " " + it.summary + " " + it.version + " " + it.metrics + " " + (it.category || "") + " " + (it.modules || []).join(" ")).toLowerCase();
           if (hay.indexOf(q) === -1) continue;
         }
         matched.push(it);
@@ -2758,23 +2757,19 @@
         var u = matched[j];
         var card = makeEl("article", "ablation-update-card");
         var meta = makeEl("div", "ablation-update-meta");
-        meta.appendChild(makeEl("span", "tag-badge tag-badge-emerald", u.date + " | " + u.time_cst));
-        meta.appendChild(makeEl("span", "tag-badge tag-badge-amber", u.version + " (" + u.session + ")"));
+        meta.appendChild(makeEl("span", "tag-badge tag-badge-amber", u.version));
         if (u.category) {
-          meta.appendChild(makeEl("span", "tag-badge", CAT_LABELS[u.category] || u.category));
-        }
-        if (u.commit) {
-          meta.appendChild(makeEl("span", "tag-badge", "SHA " + u.commit));
+          meta.appendChild(makeEl("span", "tag-badge tag-badge-emerald", CAT_LABELS[u.category] || u.category));
         }
         card.appendChild(meta);
         card.appendChild(makeEl("h3", "", u.title));
         card.appendChild(makeEl("p", "", u.summary));
         if (u.metrics) {
-          card.appendChild(makeEl("div", "ablation-update-metrics", "Verified Proof: " + u.metrics));
+          card.appendChild(makeEl("div", "ablation-update-metrics", "Verified metrics: " + u.metrics));
         }
         if (u.modules && u.modules.length) {
           var det = makeEl("details", "ablation-update-details");
-          det.appendChild(makeEl("summary", "", "Modified Modules & Files (" + u.modules.length + ")"));
+          det.appendChild(makeEl("summary", "", "Modified modules and files (" + u.modules.length + ")"));
           var mRow = makeEl("div", "software-viewer-files");
           for (var mi = 0; mi < u.modules.length; mi += 1) {
             mRow.appendChild(makeEl("span", "tag-badge", u.modules[mi]));
@@ -2804,14 +2799,13 @@
     renderStream();
   }
 
-  /* 13. Dedicated Certifications & Transcripts Explorer (/certifications/) */
+  /* 13. Dedicated Certifications Directory (/certifications/) */
   function initCertificationsExplorer() {
     var root = document.getElementById("certs-explorer-app");
     var certData = window.NUCLIDE_CERTIFICATIONS;
     if (!root || !certData || !certData.records) return;
 
     var searchEl = document.getElementById("certs-search");
-    var toggleBtn = document.getElementById("certs-status-toggle");
     var resetBtn = document.getElementById("certs-reset");
     var countEl = document.getElementById("certs-count");
     var tbody = document.getElementById("certs-tbody");
@@ -2826,8 +2820,13 @@
 
     var activeAgency = "all";
     var activeDomain = "";
-    var includeInProgress = false;
-    var allRecords = certData.records || [];
+    var allRecords = [];
+    var rawRecords = certData.records || [];
+    for (var ri = 0; ri < rawRecords.length; ri += 1) {
+      if (rawRecords[ri].status === "completed") {
+        allRecords.push(rawRecords[ri]);
+      }
+    }
     var summary = certData.summary || {};
 
     var AGENCY_LABELS = {
@@ -2839,16 +2838,6 @@
       "dod-industry": "DoD / DCSA / DAU / Industry",
       military: "U.S. Army & Affiliations"
     };
-
-    function getBasePool() {
-      var pool = [];
-      for (var i = 0; i < allRecords.length; i += 1) {
-        if (includeInProgress || allRecords[i].status === "completed") {
-          pool.push(allRecords[i]);
-        }
-      }
-      return pool;
-    }
 
     function updatePillCounts(pool) {
       var counts = { all: pool.length };
@@ -2869,7 +2858,7 @@
     }
 
     function filterRecords() {
-      var pool = getBasePool();
+      var pool = allRecords;
       updatePillCounts(pool);
       var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
       var matched = [];
@@ -2882,10 +2871,7 @@
             (r.code || "") + " " +
             (r.title || "") + " " +
             (r.agencyLabel || "") + " " +
-            (r.domain || "") + " " +
-            (r.date || "") + " " +
-            (r.hoursCeu || "") + " " +
-            (r.statusLabel || "")
+            (r.domain || "")
           ).toLowerCase();
           if (hay.indexOf(q) === -1) continue;
         }
@@ -2897,42 +2883,46 @@
     function renderExport(matched) {
       if (!expOut || !expFmt) return;
       if (expFmt.value === "json") {
+        var cleanRows = [];
+        for (var j = 0; j < matched.length; j += 1) {
+          cleanRows.push({
+            code: matched[j].code || "",
+            title: matched[j].title || "",
+            authority: matched[j].agencyLabel || "",
+            domain: matched[j].domain || ""
+          });
+        }
         expOut.textContent = JSON.stringify({
           owner: certData.owner || "Nicholas Michael Kloster",
-          archive_url: "https://www.nuclide-research.com/certifications",
-          status_mode: includeInProgress ? "completed_and_in_progress" : "completed_certified_only",
-          summary: summary,
-          filtered_count: matched.length,
+          url: "https://www.nuclide-research.com/certifications",
+          total: matched.length,
           decorations: certData.decorations || [],
-          records: matched
+          credentials: cleanRows
         }, null, 2);
         return;
       }
       var lines = [
-        "VERIFIED CREDENTIALS & TRANSCRIPT BRIEF: NICHOLAS MICHAEL KLOSTER",
-        "Central Hub  : https://www.nuclide-research.com/certifications",
-        "Portfolio    : https://www.nuclide-research.com/portfolio",
-        "========================================================================",
-        "GROUNDED SUMMARY (NO-DECEPTION STATUS SEPARATION)",
-        "  - Verified Completed / Certified Credentials : " + (summary.completedTotal || 126),
-        "  - Enrolled / In-Progress Transcript Rows     : " + (summary.inProgressTotal || 42) + " (27 DC3 + 15 TEEX, transparently separated)",
-        "  - DoD Cyber Crime Center (DC3) CTA           : " + (summary.dc3CompletedUnique || 62) + " unique Completed (" + (summary.dc3Scored100Unique || 56) + " scored 100) across " + (summary.dc3TranscriptRows || 109) + " transcript rows",
-        "  - DHS / CISA / INL ICS & CIP                 : " + (summary.cisaInlCount || 17) + " completed courses (100W-401, CPGs, ICSJWG, CIP)",
-        "  - FEMA Emergency Management Institute (EMI)  : " + (summary.femaEmiCount || 22) + " completed Independent Study courses (" + (summary.femaTotalCeus || "6.90") + " CEUs)",
-        "  - TEEX / DHS / FEMA                          : " + (summary.teexCertifiedCount || 6) + " passed certificates (23 hrs / 1.9 CEUs) + " + (summary.teexEnrolledCount || 15) + " enrolled",
-        "  - DoD / DCSA / DAU / Industry Credentials    : CompTIA Network+ (N10-007, U.S. Army CECOM), CSSMP, DCSA/CDSE Industrial Security Basics, EC-Council EHE, DAU (CENG 003, CCYB 002A, Software Cost Estimation)",
-        "  - U.S. Army Service                          : Active Duty SSG (11B3O, 2015-2023), 2x Afghanistan, ALC, BLC, NWTC Mountaineer SQI E (Top Grad), MRT ASI 8R, ARCOM w/ Combat 'C' Device",
-        "  - Emergency Telecom & Affiliations           : Louisiana GETS/WPS Program Admin (2021-2023), ITDRC Volunteer (2020-2024), NFPA Member, Former FBI InfraGard KC Chapter Member",
+        "Credentials Summary: Nicholas Michael Kloster",
+        "Directory : https://www.nuclide-research.com/certifications",
+        "Portfolio : https://www.nuclide-research.com/portfolio",
+        "------------------------------------------------------------------------",
+        "  - Total Earned Credentials        : " + allRecords.length,
+        "  - DoD Cyber Crime Center (DC3)    : " + (summary.dc3CompletedUnique || 62) + " courses",
+        "  - DHS / CISA / INL ICS & CIP      : " + (summary.cisaInlCount || 17) + " courses",
+        "  - FEMA Emergency Management (EMI) : " + (summary.femaEmiCount || 22) + " courses",
+        "  - TEEX / DHS / FEMA               : " + (summary.teexCertifiedCount || 6) + " certifications",
+        "  - DoD / DCSA / DAU / Industry     : CompTIA Network+ (N10-007), CSSMP, DCSA/CDSE Industrial Security Basics, EC-Council EHE, DAU",
+        "  - U.S. Army & Public Safety       : SSG (11B3O), ALC, BLC, NWTC Mountaineer SQI E, MRT ASI 8R, GETS/WPS Admin, ITDRC, NFPA, former InfraGard",
         "",
-        "ACTIVE VIEW (" + matched.length + " matching rows)"
+        "Active view (" + matched.length + " matching credentials)"
       ];
       var previewCap = Math.min(matched.length, 30);
       for (var i = 0; i < previewCap; i += 1) {
         var rec = matched[i];
-        lines.push("  [" + rec.statusLabel + "] " + rec.code + " | " + rec.title + " (" + rec.agencyLabel + ", " + rec.date + ")");
+        lines.push("  " + rec.code + " | " + rec.title + " (" + rec.agencyLabel + ")");
       }
       if (matched.length > previewCap) {
-        lines.push("  ... and " + (matched.length - previewCap) + " more rows (select JSON format for full list).");
+        lines.push("  ... and " + (matched.length - previewCap) + " more (select JSON format for full list).");
       }
       expOut.textContent = lines.join("\n");
     }
@@ -2943,13 +2933,12 @@
       var matched = res.matched;
 
       if (countEl) {
-        var modeLbl = includeInProgress ? "all transcript rows (incl. enrolled)" : "verified completed credentials";
-        countEl.textContent = "Showing " + matched.length + " of " + pool.length + " " + modeLbl;
+        countEl.textContent = "Showing " + matched.length + " of " + pool.length + " credentials";
       }
 
       if (domBanner && domLabel) {
         if (activeDomain) {
-          domLabel.textContent = "Active DC3 Track Filter: " + activeDomain;
+          domLabel.textContent = "DC3 track: " + activeDomain;
           domBanner.classList.remove("is-hidden");
           domBanner.hidden = false;
         } else {
@@ -2962,8 +2951,8 @@
         clearNode(tbody);
         if (!matched.length) {
           var trEmpty = makeEl("tr");
-          var tdEmpty = makeEl("td", "", "No credentials match the current filter. Click Reset to view all verified credentials.");
-          tdEmpty.colSpan = 7;
+          var tdEmpty = makeEl("td", "", "No credentials match the current filter. Select Reset to view all credentials.");
+          tdEmpty.colSpan = 4;
           trEmpty.appendChild(tdEmpty);
           tbody.appendChild(trEmpty);
         } else {
@@ -2972,7 +2961,6 @@
             var r = matched[i];
             var tr = makeEl("tr");
             tr.setAttribute("data-cert-row-agency", r.agency || "");
-            tr.setAttribute("data-cert-row-status", r.status || "");
 
             var tdCode = makeEl("td", "mono-cell");
             tdCode.appendChild(makeEl("strong", "", r.code || "-"));
@@ -2984,13 +2972,6 @@
 
             tr.appendChild(makeEl("td", "", r.agencyLabel || ""));
             tr.appendChild(makeEl("td", "", r.domain || ""));
-            tr.appendChild(makeEl("td", "mono-cell", r.date || ""));
-            tr.appendChild(makeEl("td", "mono-cell", r.hoursCeu || ""));
-
-            var tdStat = makeEl("td");
-            var badgeCls = r.status === "completed" ? "tag-badge tag-badge-emerald" : "tag-badge tag-badge-amber";
-            tdStat.appendChild(makeEl("span", badgeCls, r.statusLabel || r.status || ""));
-            tr.appendChild(tdStat);
 
             frag.appendChild(tr);
           }
@@ -3006,9 +2987,9 @@
       for (var d = 0; d < certData.dc3Domains.length; d += 1) {
         (function (item) {
           var cardEl = makeEl("div", "atlas-card card-featured");
-          cardEl.appendChild(makeEl("span", "atlas-code", "DC3 TRACK // " + item.completed + " COMPLETED"));
+          cardEl.appendChild(makeEl("span", "atlas-code", "DC3 track: " + item.completed + " courses"));
           cardEl.appendChild(makeEl("h3", "", item.domain));
-          var btn = makeEl("button", "btn-inline-sm mt-10", "Filter Ledger to Track ->");
+          var btn = makeEl("button", "btn-inline-sm mt-10", "Filter track");
           btn.type = "button";
           btn.setAttribute("data-dc3-domain", item.domain);
           btn.addEventListener("click", function () {
@@ -3034,15 +3015,6 @@
     if (searchEl) {
       searchEl.addEventListener("input", renderTable);
     }
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", function () {
-        includeInProgress = !includeInProgress;
-        toggleBtn.setAttribute("aria-pressed", includeInProgress ? "true" : "false");
-        toggleBtn.classList.toggle("is-active", includeInProgress);
-        toggleBtn.textContent = includeInProgress ? "Showing All 168 Rows (Hide In-Progress)" : "Show In-Progress Rows (+42)";
-        renderTable();
-      });
-    }
     if (clearDomBtn) {
       clearDomBtn.addEventListener("click", function () {
         activeDomain = "";
@@ -3053,13 +3025,7 @@
       resetBtn.addEventListener("click", function () {
         activeAgency = "all";
         activeDomain = "";
-        includeInProgress = false;
         if (searchEl) searchEl.value = "";
-        if (toggleBtn) {
-          toggleBtn.setAttribute("aria-pressed", "false");
-          toggleBtn.classList.remove("is-active");
-          toggleBtn.textContent = "Show In-Progress Rows (+42)";
-        }
         renderTable();
       });
     }
