@@ -619,13 +619,48 @@
       }
 
       for (var t = 0; t < tabs.length; t += 1) {
-        (function (tab) {
+        (function (tab, idx) {
           tab.addEventListener("click", function () {
             renderProofMode(tab.getAttribute("data-dm-proof") || "entropy", true);
           });
-        })(tabs[t]);
+          tab.addEventListener("keydown", function (ev) {
+            if (ev.key === "ArrowDown" || ev.key === "ArrowRight") {
+              ev.preventDefault();
+              var next = tabs[(idx + 1) % tabs.length];
+              next.focus();
+              renderProofMode(next.getAttribute("data-dm-proof") || "entropy", true);
+            } else if (ev.key === "ArrowUp" || ev.key === "ArrowLeft") {
+              ev.preventDefault();
+              var prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+              prev.focus();
+              renderProofMode(prev.getAttribute("data-dm-proof") || "entropy", true);
+            }
+          });
+        })(tabs[t], t);
       }
       renderProofMode("entropy", false);
+    }
+
+    function initCardRailArrows() {
+      var rails = document.querySelectorAll("[data-dm-card-rail]");
+      for (var r = 0; r < rails.length; r += 1) {
+        (function (wrap) {
+          var track = wrap.querySelector(".dm-cards-3");
+          var prevBtn = wrap.querySelector("[data-dm-rail-prev]");
+          var nextBtn = wrap.querySelector("[data-dm-rail-next]");
+          if (!track) return;
+          if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+              track.scrollBy({ left: -436, behavior: "smooth" });
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+              track.scrollBy({ left: 436, behavior: "smooth" });
+            });
+          }
+        })(rails[r]);
+      }
     }
 
     initHomeScrollHeader();
@@ -634,6 +669,7 @@
     initDeepMindThemeToggle();
     initDeepMindHeroSearch();
     initHomeProofBench();
+    initCardRailArrows();
   }
 
   /* 1. Home Quick-Atlas Switcher */

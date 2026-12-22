@@ -1650,8 +1650,8 @@ def _wrap_studio_shell(
 
 def body_home(ctx: Ctx) -> str:
     # 1. Exact deepmind.google 100vh Full-Bleed Edge-to-Edge Luminous Caustic Hero Carousel
-    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 700)
-    card_caustic = _nuclide_caustic_svg("dm-poster-caustic-svg dm-caustic-luminous", 320)
+    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 860)
+    card_caustic = _nuclide_caustic_svg("dm-poster-caustic-svg dm-caustic-luminous", 460)
     hero_stage = (
         '<section class="dm-hero-fullbleed" data-dm-carousel aria-label="Operational Metacognition and Accessible Volume showcase">'
         f'<div class="dm-hero-caustic-ring" aria-hidden="true">{hero_caustic}</div>'
@@ -1659,8 +1659,7 @@ def body_home(ctx: Ctx) -> str:
         '<article class="dm-slide dm-slide-fullbleed is-active" data-dm-slide="0" aria-hidden="false">'
         '<div class="dm-slide-center">'
         '<h1 class="dm-stage-title">Operational Metacognition</h1>'
-        '<p class="dm-stage-sub">Accessible Volume formulas fixing modern LLM failure modes</p>'
-        '<code class="dm-stage-formula">A<sub>&tau;</sub>(p) = &sum; 1[p(x) &gt; &tau;] &nbsp;&middot;&nbsp; K<sub>&phi;</sub>(p) = &int;<sub>0</sub><sup>1</sup> &phi;&prime;(&tau;) A<sub>&tau;</sub>(p) d&tau;</code>'
+        '<p class="dm-stage-sub">Accessible Volume formulas for reliable language models</p>'
         '</div>'
         '<div class="dm-slide-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("equations")}">Explore formulas</a>'
@@ -1670,8 +1669,7 @@ def body_home(ctx: Ctx) -> str:
         '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="1" aria-hidden="true">'
         '<div class="dm-slide-center">'
         '<h2 class="dm-stage-title">Accessible Volume</h2>'
-        '<p class="dm-stage-sub">1-Lipschitz quartic sharpness replacing 150,000-token Shannon entropy</p>'
-        '<code class="dm-stage-formula">|M<sub>4</sub><sup>1/4</sup>(p) &minus; M<sub>4</sub><sup>1/4</sup>(q)| &le; &#8214;p &minus; q&#8214;<sub>4</sub> &nbsp;&middot;&nbsp; O(N<sup>&minus;3</sup>) tail suppression</code>'
+        '<p class="dm-stage-sub">Quartic sharpness replacing 150,000-token Shannon entropy</p>'
         '</div>'
         '<div class="dm-slide-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("equations")}">Launch math labs</a>'
@@ -1681,8 +1679,7 @@ def body_home(ctx: Ctx) -> str:
         '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="2" aria-hidden="true">'
         '<div class="dm-slide-center">'
         '<h2 class="dm-stage-title">Semantic Collapse</h2>'
-        '<p class="dm-stage-sub">Cluster-Quotiented Bandpass KKT holds tail leak at 0.00%</p>'
-        '<code class="dm-stage-formula">V<sub>&tau;,t</sub>(p; L) = Tr(e<sup>&minus;tL<sub>&tau;</sub></sup>) &nbsp;&middot;&nbsp; P*(C<sub>c</sub>) &le; &tau;<sub>max</sub></code>'
+        '<p class="dm-stage-sub">Cluster-Quotiented Bandpass KKT with zero tail leak</p>'
         '</div>'
         '<div class="dm-slide-actions">'
         '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Read monograph</a>'
@@ -1692,8 +1689,7 @@ def body_home(ctx: Ctx) -> str:
         '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="3" aria-hidden="true">'
         '<div class="dm-slide-center">'
         '<h2 class="dm-stage-title">Bicameral Control</h2>'
-        '<p class="dm-stage-sub">Cutting cloud token burn 91.26% and unsafe agent commits 10x</p>'
-        '<code class="dm-stage-formula">B<sub>&tau;*</sub>(S) = &sum; 1[p &gt; &tau;*]&middot;1[Allow] &nbsp;&middot;&nbsp; D<sub>K</sub> = M&#772;<sub>2</sub> &minus; M<sub>2</sub>(p&#772;)</code>'
+        '<p class="dm-stage-sub">Cutting cloud token burn 91.26% and unsafe commits 10x</p>'
         '</div>'
         '<div class="dm-slide-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("zoe")}">Explore Zoe</a>'
@@ -1715,16 +1711,17 @@ def body_home(ctx: Ctx) -> str:
         '</div></div></section>'
     )
 
-    # 2. Exact deepmind.google Band 2 ("Latest models"): 3 Tall Full-Bleed Portrait Cards immediately under Hero
+    # 2. Exact deepmind.google Band 2 ("Latest models"): 3 Tall Full-Bleed Portrait Cards + Peeking 4th Card
     breakthroughs = (
-        '<section class="dm-section dm-section-first dm-breakthroughs" aria-labelledby="dm-breakthroughs-h">'
+        '<section class="dm-section dm-section-first dm-breakthroughs" data-dm-card-rail aria-labelledby="dm-breakthroughs-h">'
         '<div class="dm-container">'
         '<div class="dm-section-head">'
         '<div class="dm-section-head-copy">'
-        '<h2 id="dm-breakthroughs-h">Core frameworks<span class="dm-h2-sub">Build with our open mathematical and verification systems</span></h2>'
+        '<h2 id="dm-breakthroughs-h">Core frameworks<span class="dm-h2-sub">Open mathematical and verification systems</span></h2>'
         '</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("equations")}">View formulas</a>'
-        '</div>'
+        '</div></div>'
+        '<div class="dm-cards-rail-wrap">'
         '<div class="dm-cards-3">'
         '<article class="dm-card dm-poster-card dm-poster-dark dm-poster-caustic">'
         f'<div class="dm-poster-caustic-art" aria-hidden="true">{card_caustic}</div>'
@@ -1738,7 +1735,7 @@ def body_home(ctx: Ctx) -> str:
         '</div>'
         '</article>'
         '<article class="dm-card dm-poster-card dm-poster-light">'
-        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Sculptural frosted glass caustic wave ribbons" width="640" height="400">'
+        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-bandpass.webp")}" alt="Luminous azure, emerald, and mint soft-focus light waves" width="640" height="853">'
         '<div class="dm-poster-scrim"></div>'
         '<div class="dm-poster-top">'
         '<h3 class="dm-card-title">Cluster Bandpass KKT</h3>'
@@ -1761,44 +1758,60 @@ def body_home(ctx: Ctx) -> str:
         f'<a class="dm-poster-btn-glass" href="{ctx.page("zoe")}">Zoe</a>'
         '</div>'
         '</article>'
+        '<article class="dm-poster-card dm-poster-dark dm-card-peek">'
+        f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-gate.webp")}" alt="Sculptural translucent optical glass ribbons in violet and cobalt light" width="640" height="853">'
+        '<div class="dm-poster-scrim"></div>'
+        '<div class="dm-poster-top">'
+        '<h3 class="dm-card-title">Bicameral Gate</h3>'
+        '<p class="dm-card-desc">Pre-commit gating cutting unsafe actions 10x</p>'
+        '</div>'
+        '<div class="dm-poster-actions">'
+        f'<a class="dm-poster-btn-solid" href="{ctx.page("equations")}#lab-collapse">Learn more</a>'
+        f'<a class="dm-poster-btn-glass" href="{ctx.page("evidence")}">Benchmarks</a>'
+        '</div>'
+        '</article>'
+        '</div></div>'
+        '<div class="dm-container"><div class="dm-rail-controls">'
+        '<button type="button" class="dm-rail-btn" data-dm-rail-prev aria-label="Scroll frameworks left">&lsaquo;</button>'
+        '<button type="button" class="dm-rail-btn" data-dm-rail-next aria-label="Scroll frameworks right">&rsaquo;</button>'
         '</div></div></section>'
     )
 
-    # 3. Exact deepmind.google Split Showcase (dm_live_4.png rhythm): Hairline Accordion + Interactive Dark Stage
+    # 3. Exact deepmind.google Split Showcase (dm_live_4.png "The Podcast" rhythm): Clean Hairline Accordion + Wide Obsidian Stage
     fixes_stage = (
         '<section class="dm-section dm-fixes" aria-labelledby="dm-fixes-h">'
         '<div class="dm-container">'
         '<div class="dm-section-head">'
         '<div class="dm-section-head-copy">'
-        '<h2 id="dm-fixes-h">Practical LLM fixes<span class="dm-h2-sub">Four closed-form operators resolving six active LLM failure modes</span></h2>'
+        '<h2 id="dm-fixes-h">Practical LLM fixes<span class="dm-h2-sub">Six active failure modes resolved in closed form</span></h2>'
         '</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("equations")}">Launch 6 live solvers</a>'
         '</div>'
         '<div class="dm-split-stage" data-dm-proof-bench aria-label="Interactive Operational Metacognition failure-mode fixes">'
         '<div class="dm-acc-list" role="tablist" aria-label="Six LLM failure modes resolved by Accessible Volume">'
         '<button type="button" class="dm-acc-btn is-active" role="tab" data-dm-proof="entropy" aria-selected="true">'
-        '<span class="dm-acc-top"><span class="dm-acc-title">150k-Token Entropy Inversion</span><span class="dm-acc-op dm-math">A<sub>&tau;</sub> &middot; M<sub>4</sub><sup>1/4</sup></span></span>'
+        '<span class="dm-acc-title">150k-token entropy inversion</span>'
         '<span class="dm-acc-desc">A 65% winner reads 4.39x more uncertain than a 3-way tie under Shannon entropy. Quartic sharpness lifts zero-cost local routing from 17% to 79% across 19 public models.</span>'
         '</button>'
         '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="collapse" aria-selected="false">'
-        '<span class="dm-acc-top"><span class="dm-acc-title">Multi-LLM Semantic Collapse</span><span class="dm-acc-op">EQ-09 &#8728; EQ-15</span></span>'
-        '<span class="dm-acc-desc">Sealed loops stall at 0.192 cosine distance while high temperature leaks 45.9% to 88.2% tail gibberish. Cluster Bandpass KKT holds 0.00% leak and 5.855 coherent Vendi diversity.</span>'
+        '<span class="dm-acc-title">Multi-LLM semantic collapse</span>'
+        '<span class="dm-acc-desc">Sealed loops stall at 0.192 cosine distance while high temperature leaks up to 88.2% tail gibberish. Cluster Bandpass KKT holds 0.00% leak and 5.855 coherent Vendi diversity.</span>'
         '</button>'
         '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="hallucination" aria-selected="false">'
-        '<span class="dm-acc-top"><span class="dm-acc-title">Blind Hallucination &amp; Unsafe Commits</span><span class="dm-acc-op">EQ-05 &middot; EQ-17</span></span>'
+        '<span class="dm-acc-title">Blind hallucination and unsafe commits</span>'
         '<span class="dm-acc-desc">Autoregressive models commit blindly on ambiguous prompts. Bicameral gating raises six-tier routing accuracy from 31.20% to 93.20% and cuts unsafe commits from 42.20% to 4.00%.</span>'
         '</button>'
         '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="clones" aria-selected="false">'
-        '<span class="dm-acc-top"><span class="dm-acc-title">Same-Backbone Clone Blind Spots</span><span class="dm-acc-op dm-math">THM-15 &middot; D<sub>K</sub></span></span>'
+        '<span class="dm-acc-title">Same-backbone clone blind spots</span>'
         '<span class="dm-acc-desc">Three parallel debuggers on one backbone amplify 70.0% shared misconceptions to 78.4% majority error. Cross-family disagreement and cluster slating break mode collapse before selection.</span>'
         '</button>'
         '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="tokens" aria-selected="false">'
-        '<span class="dm-acc-top"><span class="dm-acc-title">Runaway Cloud Token Burn</span><span class="dm-acc-op">EQ-01 &middot; Min-Cut</span></span>'
+        '<span class="dm-acc-title">Runaway cloud token burn</span>'
         '<span class="dm-acc-desc">Sending raw binaries and stalled chatter to frontier APIs wastes over 90% of billed tokens. zoe-partition cuts paid tokens 91.26% (80.0% solved locally) and halts 96.3% of dead rounds.</span>'
         '</button>'
         '<button type="button" class="dm-acc-btn" role="tab" data-dm-proof="poisoning" aria-selected="false">'
-        '<span class="dm-acc-top"><span class="dm-acc-title">Unfirewalled Tool &amp; Memory Poisoning</span><span class="dm-acc-op">EQ-16 &middot; Kevlar</span></span>'
-        '<span class="dm-acc-desc">Web-scrape-to-shell agents run injected commands and persist corrupted priors. Counterfactual citation gating (&Delta;V<sub>cite</sub> &ne; 0) and Kevlar CDR isolate measurements from shell execution.</span>'
+        '<span class="dm-acc-title">Unfirewalled tool and memory poisoning</span>'
+        '<span class="dm-acc-desc">Web-scrape-to-shell agents run injected commands and persist corrupted priors. Counterfactual citation gating and Kevlar CDR isolate measurements from shell execution.</span>'
         '</button>'
         '</div>'
         '<div class="dm-stage-panel" aria-live="polite">'
@@ -1860,16 +1873,16 @@ def body_home(ctx: Ctx) -> str:
             "December 2026",
             "Research",
             "nistir-8367-fuzzy-trace-operational-metacognition",
-            ctx.asset("assets/dm-bt-metacog.webp"),
-            "Frosted glass caustic wave sculpture on limestone plinth",
+            ctx.asset("assets/dm-bt-bandpass.webp"),
+            "Luminous azure and emerald soft-focus light waves",
         ),
         _dm_latest_row(
             "Kloster Information Geometry and Partial-Observability Causal Identifiability",
             "November 2026",
             "Research",
             "kloster-information-geometry-and-phase-transitions",
-            ctx.asset("assets/dm-bt-ablation.webp"),
-            "Stacked architectural ceramic circuit plates with optical conduits",
+            ctx.asset("assets/dm-bt-gate.webp"),
+            "Sculptural translucent optical glass ribbons in violet and cobalt light",
         ),
     ])
 
@@ -1886,7 +1899,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-latest-meta"><span>December 2026</span><span>Research</span>'
         f'<a class="dm-learn-more" href="{esc(lead_scholar)}" target="_blank" rel="noopener noreferrer">Learn more &rsaquo;</a></div>'
         f'<a class="dm-news-lead-media" href="{esc(lead_scholar)}" target="_blank" rel="noopener noreferrer">'
-        f'<img src="{ctx.asset("assets/dm-news-collapse.webp")}" alt="Translucent glass helical ribbon with geometric wireframe on stone plinth" width="640" height="640">'
+        f'<img src="{ctx.asset("assets/dm-news-collapse-glow.webp")}" alt="Backlit dark sapphire and obsidian 3D geometric glass prism radiating luminous cyan caustic waves" width="720" height="720">'
         '</a>'
         '</article>'
         f'<div class="dm-news-list">{latest_rows}</div>'
@@ -2004,8 +2017,8 @@ def body_home(ctx: Ctx) -> str:
     return "\n".join([
         hero_stage,
         breakthroughs,
-        fixes_stage,
         latest_section,
+        fixes_stage,
         publications_section,
         lab_tabs,
         provenance_drawer,
@@ -3901,7 +3914,7 @@ def footer(ctx: Ctx) -> str:
         '    <div class="footer-grid">\n'
         '      <div>\n'
         f'        <div class="footer-mission-head">{_nuclide_caustic_svg("footer-caustic-mark caustic-mark", 34)}<span class="footer-brand-name">Nuclide Research</span></div>\n'
-        '        <p class="footer-mission">Operational metacognition and open security systems</p>\n'
+        '        <p class="footer-mission">Build reliable AI through open mathematics</p>\n'
         '        <div class="footer-mail-row">\n'
         f'          <a class="footer-mail" href="mailto:{CONTACT_NICHOLAS}">{CONTACT_NICHOLAS}</a>\n'
         f'          <a class="footer-mail" href="mailto:{CONTACT}">{CONTACT}</a>\n'
