@@ -37,6 +37,9 @@ PAPERS_ORIGIN = "https://papers.nuclide-research.com"
 INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
 CONTACT = "ablation@nuclide-research.com"
 CONTACT_ZOE = "zoe@nuclide-research.com"
+CONTACT_NICHOLAS = "nicholas@nuclide-research.com"
+SEMANTIC_COLLAPSE_REPO = "https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse"
+PREDICTABILITY_REPO = "https://github.com/Nicholas-Michael-Kloster/next-token-predictability"
 
 AI_CRAWLER_AGENTS = (
     "OAI-SearchBot",
@@ -99,8 +102,8 @@ PAGES = [
         "home",
         "index.html",
         "home",
-        "Nuclide Research | Independent Computational Research & Monographs",
-        "Nuclide Research publishes peer-aligned computational research, 40 open monographs, 17 operational metacognition equations, binary reverse engineering, and AI infrastructure security.",
+        "Nuclide Research | Operational Metacognition & Accessible Volume",
+        "Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) that fix 150k-token entropy inversion, multi-LLM semantic collapse, blind hallucination, clone blind spots, and cloud token burn.",
     ),
     (
         "portfolio",
@@ -194,7 +197,58 @@ MONO_NON_AFFILIATION_NOTICE = (
     "and accelerator artifacts; not affiliated with, sponsored by, or endorsed by CERN."
 )
 
-PAPERS_BASE = "https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/papers/"
+PAPERS_REPO_TREE = "https://github.com/Nicholas-Michael-Kloster/research-papers/tree/main/"
+PAPERS_REPO_BLOB = "https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/"
+
+RESEARCH_PAPER_DIRS = {
+    "01": "autonomy_alignment_constraint",
+    "02": "ambiguity_compliance_cascade",
+    "03": "constraint_is_freedom",
+    "04": "accessible_volume_significance",
+    "05": "accessible_volume_beyond_next_token",
+    "06": "zoe_native_gem",
+    "07": "zoe_for_everyone",
+    "08": "zoe_measurement_action",
+    "09": "zoe_autonomy_system",
+    "10": "accessible_volume_architecture_of_autonomy",
+    "11": "afl_defuser",
+    "12": "ambiguity_front_loading",
+    "13": "constraint_is_freedom_intro",
+    "14": "verification_exploitation_asymmetry",
+    "15": "zoe_visual_guides",
+    "16": "zoe_practice_navigator",
+    "17": "zoe_capability_prospectus",
+    "18": "zoe_research_universe",
+    "19": "beyond_open_loop_scaling",
+    "20": "kloster_spectral_filtration",
+    "21": "closed_loop_operational_metacognition",
+    "22": "shannon_entropy_mathematics",
+    "23": "shannon_entropy_ai",
+    "24": "shannon_entropy_science",
+    "25": "shannon_entropy_systems",
+    "26": "qwen4_whitebox_equation_partitioning",
+    "27": "fuzzy_trace_operational_metacognition",
+    "28": "kloster_information_geometry",
+    "29": "accessible_volume_bandpass_slating",
+    "30": "shannon_entropy_visual_atlas",
+    "31": "behavioral_tomography",
+    "32": "kloster_equation_pan_cns",
+    "33": "temporal_receptor_cellgemma",
+    "34": "zoe_unified_compendium",
+    "35": "bicameral_operating_system",
+    "36": "nuclide_color_framework",
+    "37": "llm_digital_forensics_playbook",
+    "38": "rxvm_behavioral_vm_analysis",
+    "39": "autonomy_extended_framework",
+    "40": "resolving_multi_llm_semantic_collapse",
+}
+
+
+def research_paper_source_url(pid: str) -> str:
+    folder = RESEARCH_PAPER_DIRS.get(pid)
+    if folder:
+        return f"{PAPERS_REPO_TREE}{folder}"
+    return "https://github.com/Nicholas-Michael-Kloster/research-papers"
 
 MONOGRAPHS = [
     ("01", "Autonomy as a Scalar Measure of Alignment Constraint", "March 2026", "foundations",
@@ -1358,7 +1412,7 @@ def _dm_slide_svg_paper40() -> str:
     mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
     return (
         '<svg viewBox="0 0 480 280" width="480" height="280" role="img" '
-        'aria-label="Paper 40 verification comparing Closed-Loop Softmax, Cluster Bandpass KKT, and Bicameral Control" '
+        'aria-label="Multi-LLM semantic collapse verification comparing Closed-Loop Softmax, Cluster Bandpass KKT, and Bicameral Control" '
         'xmlns="http://www.w3.org/2000/svg">'
         '<rect x="1" y="1" width="478" height="278" rx="12" fill="#0D0E12" stroke="#262934"/>'
         f'<text x="20" y="30" fill="#8AB4F8" font-family="{mono}" font-size="11">NR-TR-2026-40 // 300-ROUND VERIFICATION</text>'
@@ -1504,16 +1558,17 @@ def _dm_latest_row(
     slug: str,
     img_rel: str,
     img_alt: str,
+    direct_url: str = "",
 ) -> str:
-    scholar = f"{PAPERS_ORIGIN}/{slug}/"
+    href = direct_url if direct_url else f"{PAPERS_ORIGIN}/{slug}/"
     return (
         '<article class="dm-latest-row">'
         '<div class="dm-latest-copy">'
-        f'<h3 class="dm-latest-title"><a href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h3>'
+        f'<h3 class="dm-latest-title"><a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h3>'
         f'<div class="dm-latest-meta"><span>{esc(date_str)}</span><span>{esc(cat_str)}</span>'
-        f'<a class="dm-learn-more" href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">Learn more &rsaquo;</a></div>'
+        f'<a class="dm-learn-more" href="{esc(href)}" target="_blank" rel="noopener noreferrer">Learn more &rsaquo;</a></div>'
         '</div>'
-        f'<a class="dm-latest-thumb" href="{esc(scholar)}" target="_blank" rel="noopener noreferrer">'
+        f'<a class="dm-latest-thumb" href="{esc(href)}" target="_blank" rel="noopener noreferrer">'
         f'<img src="{esc(img_rel)}" alt="{esc(img_alt)}" width="300" height="300">'
         '</a>'
         '</article>'
@@ -1597,57 +1652,61 @@ def body_home(ctx: Ctx) -> str:
     # 1. Exact deepmind.google Full-Bleed Edge-to-Edge Luminous Caustic Hero Carousel
     hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 620)
     hero_stage = (
-        '<section class="dm-hero-fullbleed" data-dm-carousel aria-label="Featured research showcase">'
+        '<section class="dm-hero-fullbleed" data-dm-carousel aria-label="Operational Metacognition and Accessible Volume showcase">'
         f'<div class="dm-hero-caustic-ring" aria-hidden="true">{hero_caustic}</div>'
         '<div class="dm-carousel dm-hero-slides">'
         '<article class="dm-slide dm-slide-fullbleed is-active" data-dm-slide="0" aria-hidden="false">'
         '<div class="dm-slide-center">'
-        '<h1 class="dm-stage-title">Paper #40</h1>'
-        '<p class="dm-stage-sub">Resolving multi-agent semantic collapse</p>'
+        '<h1 class="dm-stage-title">Operational Metacognition</h1>'
+        '<p class="dm-stage-sub">Accessible Volume formulas fixing modern LLM failure modes</p>'
+        '<code class="dm-stage-formula">A_tau(p) = sum 1[p(x) &gt; tau] &middot; K_phi(p) = int_0^1 phi\'(tau) A_tau(p) d(tau)</code>'
         '</div>'
         '<div class="dm-slide-actions">'
-        '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Read paper</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("equations")}#lab-volume">Learn more</a>'
+        f'<a class="dm-pill-white" href="{ctx.page("equations")}">Explore formulas</a>'
+        '<a class="dm-pill-ghost" href="#dm-fixes-h">See LLM fixes</a>'
         '</div>'
         '</article>'
         '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="1" aria-hidden="true">'
         '<div class="dm-slide-center">'
         '<h2 class="dm-stage-title">Accessible Volume</h2>'
-        '<p class="dm-stage-sub">Seventeen equations replacing runtime Shannon entropy</p>'
+        '<p class="dm-stage-sub">1-Lipschitz quartic sharpness replacing 150,000-token Shannon entropy</p>'
+        '<code class="dm-stage-formula">|M_4^(1/4)(p) - M_4^(1/4)(q)| &lt;= ||p - q||_4 &middot; O(N^-3) tail suppression</code>'
         '</div>'
         '<div class="dm-slide-actions">'
-        f'<a class="dm-pill-white" href="{ctx.page("equations")}">Explore equations</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("research")}">Read papers</a>'
+        f'<a class="dm-pill-white" href="{ctx.page("equations")}">Launch math labs</a>'
+        f'<a class="dm-pill-ghost" href="{PREDICTABILITY_REPO}" target="_blank" rel="noopener noreferrer">19-model benchmark</a>'
         '</div>'
         '</article>'
         '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="2" aria-hidden="true">'
         '<div class="dm-slide-center">'
-        '<h2 class="dm-stage-title">ABL&#8704;TION + GEM</h2>'
-        '<p class="dm-stage-sub">Deterministic binary analysis across 39+ architectures</p>'
+        '<h2 class="dm-stage-title">Semantic Collapse</h2>'
+        '<p class="dm-stage-sub">Cluster-Quotiented Bandpass KKT holds tail leak at 0.00%</p>'
+        '<code class="dm-stage-formula">V_{tau,t}(p; L) = Tr(exp(-t L_tau)) &middot; P*(C_c) &lt;= tau_max</code>'
         '</div>'
         '<div class="dm-slide-actions">'
-        f'<a class="dm-pill-white" href="{ctx.page("ablation")}">Explore Ablation</a>'
-        f'<a class="dm-pill-ghost" href="{ctx.page("evidence")}">Case studies</a>'
+        '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Read monograph</a>'
+        f'<a class="dm-pill-ghost" href="{SEMANTIC_COLLAPSE_REPO}" target="_blank" rel="noopener noreferrer">Proof repository</a>'
         '</div>'
         '</article>'
         '<article class="dm-slide dm-slide-fullbleed" data-dm-slide="3" aria-hidden="true">'
         '<div class="dm-slide-center">'
-        '<h2 class="dm-stage-title">Zoe</h2>'
-        '<p class="dm-stage-sub">Local operational metacognition and 9-Sister verification</p>'
+        '<h2 class="dm-stage-title">Bicameral Control</h2>'
+        '<p class="dm-stage-sub">Cutting cloud token burn 91.26% and unsafe agent commits 10x</p>'
+        '<code class="dm-stage-formula">B_{tau*}(S) = sum 1[p &gt; tau*] * 1[Allow] &middot; D_K = mean(M_2) - M_2(p_bar)</code>'
         '</div>'
         '<div class="dm-slide-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("zoe")}">Explore Zoe</a>'
-        '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub</a>'
+        f'<a class="dm-pill-ghost" href="{ctx.page("ablation")}">Explore Ablation</a>'
         '</div>'
         '</article>'
         '</div>'
         '<div class="dm-hero-controls">'
         '<span class="dm-counter" data-dm-counter>1 / 4</span>'
         '<div class="dm-dots" role="tablist" aria-label="Featured research slides">'
-        '<button type="button" class="dm-dot is-active" data-dm-dot="0" aria-label="Slide 1: Paper 40" aria-selected="true"></button>'
+        '<button type="button" class="dm-dot is-active" data-dm-dot="0" aria-label="Slide 1: Operational Metacognition" aria-selected="true"></button>'
         '<button type="button" class="dm-dot" data-dm-dot="1" aria-label="Slide 2: Accessible Volume" aria-selected="false"></button>'
-        '<button type="button" class="dm-dot" data-dm-dot="2" aria-label="Slide 3: Ablation" aria-selected="false"></button>'
-        '<button type="button" class="dm-dot" data-dm-dot="3" aria-label="Slide 4: Zoe" aria-selected="false"></button>'
+        '<button type="button" class="dm-dot" data-dm-dot="2" aria-label="Slide 3: Semantic Collapse" aria-selected="false"></button>'
+        '<button type="button" class="dm-dot" data-dm-dot="3" aria-label="Slide 4: Bicameral Control" aria-selected="false"></button>'
         '</div>'
         '<div class="dm-arrows">'
         '<button type="button" class="dm-arrow-btn" data-dm-prev aria-label="Previous slide">&lsaquo;</button>'
@@ -1655,13 +1714,101 @@ def body_home(ctx: Ctx) -> str:
         '</div></div></section>'
     )
 
-    # 2. Exact deepmind.google "Latest models / Breakthroughs": Tall Full-Bleed Portrait Cards
-    breakthroughs = (
-        '<section class="dm-section dm-section-first dm-breakthroughs" aria-labelledby="dm-breakthroughs-h">'
+    # 2. Core Formulas Strip (4 closed-form operators measured before token sampling)
+    formulas_section = (
+        '<section class="dm-section dm-section-first dm-formulas" aria-labelledby="dm-formulas-h">'
         '<div class="dm-container">'
         '<div class="dm-section-head">'
         '<div class="dm-section-head-copy">'
-        '<h2 id="dm-breakthroughs-h">Breakthroughs<span class="dm-h2-sub">Build with our open mathematical and security systems</span></h2>'
+        '<h2 id="dm-formulas-h">The formulas<span class="dm-h2-sub">Four closed-form operators measured before a token is sampled</span></h2>'
+        '</div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("equations")}">Launch 6 live solvers</a>'
+        '</div>'
+        '<div class="dm-formula-grid">'
+        '<article class="dm-formula-card">'
+        '<span class="dm-formula-tag">EQ-01 &middot; Pre-Selection Breadth</span>'
+        '<h3>Accessible Volume</h3>'
+        '<code class="dm-formula-eq">A_tau(p) = sum 1[p(x) &gt; tau] &lt;= ceil(1/tau) - 1</code>'
+        '<p>Counts viable hypotheses above floor tau with zero log() calls and exact Top-K pigeonhole bounds.</p>'
+        '</article>'
+        '<article class="dm-formula-card">'
+        '<span class="dm-formula-tag">EQ-06 &middot; Layer-Cake Filtration</span>'
+        '<h3>Quartic Sharpness</h3>'
+        '<code class="dm-formula-eq">K_phi(p) = int_0^1 phi\'(tau) A_tau(p) d(tau), M_4^(1/4) = ||p||_4</code>'
+        '<p>Suppresses 150,000-token tail dust at O(N^-3) with 1-Lipschitz stability across every vocabulary size.</p>'
+        '</article>'
+        '<article class="dm-formula-card">'
+        '<span class="dm-formula-tag">EQ-09 o EQ-15 &middot; Semantic Slating</span>'
+        '<h3>Cluster Bandpass KKT</h3>'
+        '<code class="dm-formula-eq">P*(C_c) = clip([(a-1)(Q_c - mu*)/(a*lam)]_+^(1/(a-1)), 0, tau_max)</code>'
+        '<p>Quotients paraphrases via Laplacian heat trace V_{tau,t} and caps dominant cliches at 0.00% tail leak.</p>'
+        '</article>'
+        '<article class="dm-formula-card">'
+        '<span class="dm-formula-tag">EQ-05 &amp; THM-15 &middot; Closed-Loop Gate</span>'
+        '<h3>Bicameral &amp; Consensus Gate</h3>'
+        '<code class="dm-formula-eq">B_{tau*}(S) = sum 1[p &gt; tau*] 1[Allow] &middot; D_K = mean(M_2) - M_2(p_bar)</code>'
+        '<p>Halts stalled loops at Bayes floor tau*, enforces counterfactual retrieval, and flags clone echo chambers.</p>'
+        '</article>'
+        '</div></div></section>'
+    )
+
+    # 3. Practical LLM Fixes (6 recurring LLM failures mapped directly to formulas and measured outcomes)
+    fixes_section = (
+        '<section class="dm-section dm-fixes" aria-labelledby="dm-fixes-h">'
+        '<div class="dm-container">'
+        '<div class="dm-section-head">'
+        '<div class="dm-section-head-copy">'
+        '<h2 id="dm-fixes-h">Practical LLM fixes<span class="dm-h2-sub">How these formulas resolve six active failure modes in production models</span></h2>'
+        '</div>'
+        f'<a class="dm-outline-pill" href="{ctx.page("evidence")}">View benchmarks</a>'
+        '</div>'
+        '<div class="dm-fixes-grid">'
+        '<article class="dm-fix-card">'
+        '<div class="dm-fix-head"><span class="dm-fix-num">01</span><span class="dm-fix-op">A_tau &middot; M_4^(1/4)</span></div>'
+        '<h3>150k-Token Entropy Inversion</h3>'
+        '<p class="dm-fix-problem">Shannon entropy makes a 65% winner read 4.26x to 4.39x more uncertain than a three-way tie.</p>'
+        '<p class="dm-fix-result"><strong>Measured fix:</strong> Lifts zero-cost local routing from 17% to 79% across 19 public models with zero log() instructions.</p>'
+        '</article>'
+        '<article class="dm-fix-card">'
+        '<div class="dm-fix-head"><span class="dm-fix-num">02</span><span class="dm-fix-op">EQ-09 o EQ-15</span></div>'
+        '<h3>Multi-LLM Semantic Collapse</h3>'
+        '<p class="dm-fix-problem">Closed multi-agent loops stall at 0.192 cosine distance while high temperature leaks 45.9% to 88.2% tail gibberish.</p>'
+        '<p class="dm-fix-result"><strong>Measured fix:</strong> Cluster Bandpass KKT holds tail leak at 0.00% and sustains 5.855 coherent Vendi diversity.</p>'
+        '</article>'
+        '<article class="dm-fix-card">'
+        '<div class="dm-fix-head"><span class="dm-fix-num">03</span><span class="dm-fix-op">EQ-05 &middot; EQ-17</span></div>'
+        '<h3>Blind Hallucination &amp; Unsafe Commits</h3>'
+        '<p class="dm-fix-problem">Autoregressive models commit confidently on ambiguous inputs instead of clarifying or abstaining before execution.</p>'
+        '<p class="dm-fix-result"><strong>Measured fix:</strong> Raises six-tier routing accuracy from 31.20% to 93.20% and cuts unsafe commits from 42.20% to 4.00%.</p>'
+        '</article>'
+        '<article class="dm-fix-card">'
+        '<div class="dm-fix-head"><span class="dm-fix-num">04</span><span class="dm-fix-op">THM-15 &middot; Thm. 4</span></div>'
+        '<h3>Same-Backbone Clone Blind Spots</h3>'
+        '<p class="dm-fix-problem">Three parallel debuggers on one backbone amplify 70.0% shared misconceptions into 78.4% majority consensus error.</p>'
+        '<p class="dm-fix-result"><strong>Measured fix:</strong> Cross-family disagreement D_K and cluster slating break correlated mode collapse before selection.</p>'
+        '</article>'
+        '<article class="dm-fix-card">'
+        '<div class="dm-fix-head"><span class="dm-fix-num">05</span><span class="dm-fix-op">EQ-01 &middot; Min-Cut</span></div>'
+        '<h3>Runaway Cloud Token Burn</h3>'
+        '<p class="dm-fix-problem">Sending raw binaries and stalled agent chatter to frontier APIs wastes over 90% of billed tokens.</p>'
+        '<p class="dm-fix-result"><strong>Measured fix:</strong> zoe-partition cuts billed tokens 91.26% (80.0% solved locally) and halts 96.3% of dead self-talk rounds.</p>'
+        '</article>'
+        '<article class="dm-fix-card">'
+        '<div class="dm-fix-head"><span class="dm-fix-num">06</span><span class="dm-fix-op">EQ-16 &middot; Kevlar</span></div>'
+        '<h3>Unfirewalled Tool &amp; Memory Poisoning</h3>'
+        '<p class="dm-fix-problem">Web-scrape-to-shell agents and oracle-free skill memories run injected commands and persist corrupted priors.</p>'
+        '<p class="dm-fix-result"><strong>Measured fix:</strong> Counterfactual citation gating (Delta V_cite != 0) and Kevlar CDR isolate measurements from shell execution.</p>'
+        '</article>'
+        '</div></div></section>'
+    )
+
+    # 4. Exact deepmind.google "Breakthroughs": Tall Full-Bleed Portrait Cards
+    breakthroughs = (
+        '<section class="dm-section dm-breakthroughs" aria-labelledby="dm-breakthroughs-h">'
+        '<div class="dm-container">'
+        '<div class="dm-section-head">'
+        '<div class="dm-section-head-copy">'
+        '<h2 id="dm-breakthroughs-h">Breakthroughs<span class="dm-h2-sub">Reproducible proofs, 19-model benchmarks, and local systems</span></h2>'
         '</div>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">View breakthroughs</a>'
         '</div>'
@@ -1670,51 +1817,60 @@ def body_home(ctx: Ctx) -> str:
         f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Sculptural frosted glass caustic wave ribbons" width="640" height="400">'
         '<div class="dm-poster-scrim"></div>'
         '<div class="dm-poster-top">'
-        '<h3 class="dm-card-title">Cluster Bandpass KKT</h3>'
-        '<p class="dm-card-desc">Zero tail leak in multi-agent loops</p>'
+        '<h3 class="dm-card-title">Semantic Collapse</h3>'
+        '<p class="dm-card-desc">Cluster Bandpass KKT with 0.00% tail leak</p>'
         '</div>'
         '<div class="dm-poster-actions">'
-        f'<a class="dm-poster-btn-solid" href="{ctx.page("equations")}#lab-volume">Learn more</a>'
-        f'<a class="dm-poster-btn-glass" href="{ctx.page("equations")}">Try</a>'
+        f'<a class="dm-poster-btn-solid" href="{SEMANTIC_COLLAPSE_REPO}" target="_blank" rel="noopener noreferrer">Proof repo</a>'
+        f'<a class="dm-poster-btn-glass" href="{ctx.page("equations")}#lab-volume">Simulate</a>'
         '</div>'
         '</article>'
         '<article class="dm-card dm-poster-card dm-poster-dark">'
         f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-zoe.webp")}" alt="Translucent cobalt glass hexagonal prisms inside orbital rings" width="640" height="400">'
         '<div class="dm-poster-scrim"></div>'
         '<div class="dm-poster-top">'
-        '<h3 class="dm-card-title">Zoe</h3>'
-        '<p class="dm-card-desc">Local metacognition and 9-Sister verification</p>'
+        '<h3 class="dm-card-title">Pre-Selection Geometry</h3>'
+        '<p class="dm-card-desc">19 public models spanning 5 orders of vocabulary scale</p>'
         '</div>'
         '<div class="dm-poster-actions">'
-        f'<a class="dm-poster-btn-solid" href="{ctx.page("zoe")}">Learn more</a>'
-        f'<a class="dm-poster-btn-glass" href="{ctx.page("zoe")}#sec-zoe-honeycomb">Route</a>'
+        f'<a class="dm-poster-btn-solid" href="{PREDICTABILITY_REPO}" target="_blank" rel="noopener noreferrer">Benchmark</a>'
+        f'<a class="dm-poster-btn-glass" href="{ctx.page("equations")}">Solvers</a>'
         '</div>'
         '</article>'
         '<article class="dm-card dm-poster-card dm-poster-light">'
         f'<img class="dm-poster-img" src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Stacked architectural ceramic circuit plates with optical conduits" width="640" height="400">'
         '<div class="dm-poster-scrim"></div>'
         '<div class="dm-poster-top">'
-        '<h3 class="dm-card-title">ABL&#8704;TION + GEM</h3>'
-        '<p class="dm-card-desc">Static firmware analysis across 39+ architectures</p>'
+        '<h3 class="dm-card-title">ABL&#8704;TION + Zoe</h3>'
+        '<p class="dm-card-desc">91.26% token reduction and 9-Sister verification</p>'
         '</div>'
         '<div class="dm-poster-actions">'
-        f'<a class="dm-poster-btn-solid" href="{ctx.page("ablation")}">Learn more</a>'
-        f'<a class="dm-poster-btn-glass" href="{ctx.page("evidence")}">Cases</a>'
+        f'<a class="dm-poster-btn-solid" href="{ctx.page("ablation")}">Ablation</a>'
+        f'<a class="dm-poster-btn-glass" href="{ctx.page("zoe")}">Zoe</a>'
         '</div>'
         '</article>'
         '</div></div></section>'
     )
 
-    # 3. Exact deepmind.google "Latest news": Sticky Left Feature + Right Hairline List
+    # 5. Exact deepmind.google "Latest research": Sticky Left Feature + Right Hairline List
     lead_scholar = f"{PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/"
     latest_rows = "".join([
         _dm_latest_row(
-            "Kloster Information Geometry and Partial-Observability Causal Identifiability",
-            "November 2026",
-            "Research",
-            "kloster-information-geometry-and-phase-transitions",
+            "Measuring the Pre-Selection Geometry of Language Model Decisions via Accessible Volume",
+            "December 2026",
+            "Benchmark",
+            "",
             ctx.asset("assets/dm-news-equations.webp"),
             "Five parallel frosted glass vertical panes with sapphire contour gradients",
+            direct_url=PREDICTABILITY_REPO,
+        ),
+        _dm_latest_row(
+            "Beyond Neural Scaling Limits and Runtime Shannon Entropy",
+            "December 2026",
+            "Research",
+            "beyond-the-open-loop-scaling-frontier",
+            ctx.asset("assets/dm-bt-zoe.webp"),
+            "Translucent cobalt glass hexagonal prisms inside orbital rings",
         ),
         _dm_latest_row(
             "Cutting Binary Analysis Token Burn with White-Box CFG Partitioning",
@@ -1731,14 +1887,6 @@ def body_home(ctx: Ctx) -> str:
             "nistir-8367-fuzzy-trace-operational-metacognition",
             ctx.asset("assets/dm-bt-metacog.webp"),
             "Frosted glass caustic wave sculpture on limestone plinth",
-        ),
-        _dm_latest_row(
-            "Beyond Neural Scaling Limits and Runtime Shannon Entropy",
-            "December 2026",
-            "Research",
-            "beyond-the-open-loop-scaling-frontier",
-            ctx.asset("assets/dm-bt-zoe.webp"),
-            "Translucent cobalt glass hexagonal prisms inside orbital rings",
         ),
     ])
 
@@ -1762,14 +1910,14 @@ def body_home(ctx: Ctx) -> str:
         '</div></div></section>'
     )
 
-    # 4. Exact deepmind.google/research/ "Publications": 2-Column Clean Hairline Grid
+    # 6. Exact deepmind.google/research/ "Publications": 2-Column Clean Hairline Grid
     pub_rows = "".join([
+        _dm_pub_row("Kloster Information Geometry and Partial-Observability Causal Identifiability", "kloster-information-geometry-and-phase-transitions"),
         _dm_pub_row("Decoupled Accessible Volume and Bandpass Variational Slating", "accessible-volume-bandpass-slating"),
         _dm_pub_row("From Open-Loop Shannon Entropy to Closed-Loop Operational Metacognition", "closed-loop-operational-metacognition"),
         _dm_pub_row("Why LLMs Panic When They Know the Answer: The 150,000-Token Entropy Bug", "shannon-entropy-ai-edition"),
-        _dm_pub_row("The Bicameral Operating System: Semantic Coprocessor Architecture", "bicameral-operating-system-accessible-volume"),
         _dm_pub_row("79% Fewer Cloud AI Calls With Zero log() Instructions on Commodity Laptops", "shannon-entropy-technology-edition"),
-        _dm_pub_row("The Nuclide Color Framework v2: Centered Lyapunov Geometry for Model States", "nuclide-color-framework-v2"),
+        _dm_pub_row("The Bicameral Operating System: Semantic Coprocessor Architecture", "bicameral-operating-system-accessible-volume"),
     ])
 
     publications_section = (
@@ -1785,7 +1933,7 @@ def body_home(ctx: Ctx) -> str:
         '</div></section>'
     )
 
-    # 5. Exact deepmind.google/models/gemma/ Floating Pill Switcher + 2-Column Clean Cards
+    # 7. Exact deepmind.google/models/gemma/ Floating Pill Switcher + 2-Column Clean Cards
     lab_tabs = (
         '<section class="dm-section dm-lab-tabs-wrap" aria-labelledby="dm-lab-h">'
         '<div class="dm-container">'
@@ -1803,21 +1951,21 @@ def body_home(ctx: Ctx) -> str:
         '<button type="button" class="dm-lab-tab" role="tab" id="dm-tab-zoe" data-dm-lab-tab="zoe" aria-controls="dm-lab-panel-zoe" aria-selected="false" tabindex="-1">Zoe</button>'
         '</div></div>'
         '<div id="dm-lab-panel-papers" class="dm-lab-panel is-active" role="tabpanel" data-dm-lab-panel="papers" aria-labelledby="dm-tab-papers" aria-hidden="false">'
-        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">#01 - #40</span><h3>40 Open Monographs</h3>'
-        '<p>Highwire Scholar archive and searchable PDFs.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">40 Publications</span><h3>Open Monographs Archive</h3>'
+        '<p>Highwire Scholar archive, per-project GitHub folders, and searchable PDFs.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-collapse.webp")}" alt="Sculptural glass helix" width="300" height="300"></div>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">Browse monographs</a></div>'
-        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">NR-TR-2026-40</span><h3>Paper #40 Proof Packet</h3>'
-        '<p>Four zero-residual SymPy proofs and 300-round ablation.</p></div>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">4 SymPy Proofs</span><h3>Multi-LLM Semantic Collapse</h3>'
+        '<p>Zero-residual symbolic proofs, 300-round ablation, and CASCADE hardening.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-metacog.webp")}" alt="Frosted glass wave ribbon" width="640" height="400"></div>'
-        '<a class="dm-outline-pill" href="https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse" target="_blank" rel="noopener noreferrer">Proof repository</a></div>'
+        f'<a class="dm-outline-pill" href="{SEMANTIC_COLLAPSE_REPO}" target="_blank" rel="noopener noreferrer">Proof repository</a></div>'
         '</div>'
         '<div id="dm-lab-panel-equations" class="dm-lab-panel" role="tabpanel" data-dm-lab-panel="equations" aria-labelledby="dm-tab-equations" aria-hidden="true">'
         '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">EQ-01 .. EQ-17</span><h3>Interactive Math Labs</h3>'
         '<p>Six client-side operational metacognition solvers.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-news-equations.webp")}" alt="Frosted glass contour panes" width="300" height="300"></div>'
         f'<a class="dm-outline-pill" href="{ctx.page("equations")}">Launch labs</a></div>'
-        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">0-ULP</span><h3>Reference Edge Kernels</h3>'
+        '<div class="dm-gemma-card"><div><span class="dm-gemma-chip">19 Models &middot; 0-ULP</span><h3>Edge Kernels &amp; Benchmarks</h3>'
         '<p>Bit-exact C99, Rust, and Python with zero log() calls.</p></div>'
         f'<div class="dm-gemma-card-photo"><img src="{ctx.asset("assets/dm-bt-ablation.webp")}" alt="Stacked architectural ceramic circuit plates" width="640" height="400"></div>'
         '<a class="dm-outline-pill" href="https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate" target="_blank" rel="noopener noreferrer">View kernels</a></div>'
@@ -1845,12 +1993,16 @@ def body_home(ctx: Ctx) -> str:
         '</div></section>'
     )
 
-    # 6. Single quiet collapsed provenance hairline
+    # 8. Single quiet collapsed provenance hairline
     provenance_body = (
-        '<p><strong>Paper #40 (NR-TR-2026-40):</strong> Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents '
+        '<p><strong>NR-TR-2026-40:</strong> Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents '
         '(<a class="editorial-link" href="https://doi.org/10.1038/s42256-026-01345-2" target="_blank" rel="noopener noreferrer">10.1038/s42256-026-01345-2</a>, '
         '<a class="editorial-link" href="https://arxiv.org/abs/2605.17193" target="_blank" rel="noopener noreferrer">arXiv:2605.17193</a>, '
-        '<a class="editorial-link" href="https://doi.org/10.1038/s42256-026-01350-5" target="_blank" rel="noopener noreferrer">10.1038/s42256-026-01350-5</a>).</p>'
+        '<a class="editorial-link" href="https://doi.org/10.1038/s42256-026-01350-5" target="_blank" rel="noopener noreferrer">10.1038/s42256-026-01350-5</a>; '
+        f'<a class="editorial-link" href="{SEMANTIC_COLLAPSE_REPO}" target="_blank" rel="noopener noreferrer">multi-llm-semantic-collapse</a>).</p>'
+        '<p><strong>Empirical Benchmark:</strong> '
+        f'<a class="editorial-link" href="{PREDICTABILITY_REPO}" target="_blank" rel="noopener noreferrer">next-token-predictability</a> '
+        '(19 public models spanning 30 to 250,002 vocabulary tokens).</p>'
         '<p><strong>Advisories:</strong> '
         '<a class="editorial-link" href="https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11" target="_blank" rel="noopener noreferrer">CISA ICSA-25-140-11</a> &middot; '
         '<a class="editorial-link" href="https://www.kb.cert.org/vuls/id/805088" target="_blank" rel="noopener noreferrer">CERT/CC VU#805088</a>.</p>'
@@ -1868,6 +2020,8 @@ def body_home(ctx: Ctx) -> str:
 
     return "\n".join([
         hero_stage,
+        formulas_section,
+        fixes_section,
         breakthroughs,
         latest_section,
         publications_section,
@@ -2546,7 +2700,7 @@ def body_equations(ctx: Ctx) -> str:
 
     kong_calc = (
         '<div id="lab-volume" class="eq-calc-panel">'
-        '<div class="eq-card-head"><span class="atlas-code">Lab 06: Paper #40 Collapse Simulator</span>'
+        '<div class="eq-card-head"><span class="atlas-code">Lab 06: Semantic Collapse Simulator</span>'
         '<span class="eq-verdict">Multi-agent collapse solver</span></div>'
         '<h3>Cluster-Quotiented Bandpass KKT vs. Multi-LLM Semantic Collapse (300 Rounds)</h3>'
         '<div class="eq-calc-grid">'
@@ -2581,7 +2735,7 @@ def body_equations(ctx: Ctx) -> str:
         "Equations",
         [
             ("sec-eq-evaluators", "6 Live Solvers"),
-            ("lab-volume", "Lab 06: Paper #40"),
+            ("lab-volume", "Lab 06: Semantic Collapse"),
             ("sec-eq-catalog", "17 Equations"),
         ],
         [
@@ -2599,30 +2753,30 @@ def body_research(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
         "Open Research Monographs",
-        "Paper #40 and forty technical reports with Highwire citation tags and searchable PDFs.",
+        "Forty technical reports on Operational Metacognition, Accessible Volume, and binary verification with Highwire citation tags and searchable PDFs.",
         "assets/dm-news-collapse.webp",
-        '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Read Paper #40</a>'
+        '<a class="dm-pill-white" href="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/" target="_blank" rel="noopener noreferrer">Read Semantic Collapse</a>'
         '<a class="dm-pill-ghost" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Scholar Archive</a>',
     )
 
     helium_meta = (
         '<div class="dm-helium-meta">'
         '<span>December 2026 &middot; Operational Metacognition &middot; 4 SymPy Proofs</span>'
-        '<button type="button" class="btn-inline-sm" data-copy-link="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/">Copy Paper #40 Link</button>'
+        '<button type="button" class="btn-inline-sm" data-copy-link="https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/">Copy Monograph Link</button>'
         '</div>'
     )
 
     helium_summary = (
         '<div class="dm-helium-summary" data-helium-summary aria-label="Interactive paper summary">'
         '<div class="dm-helium-summary-head">'
-        '<span class="dm-helium-summary-title">Read summary: Paper #40</span>'
+        '<span class="dm-helium-summary-title">Read summary: Resolving Multi-LLM Semantic Collapse</span>'
         '<div class="dm-helium-pills" role="tablist" aria-label="Summary format">'
         '<button type="button" class="dm-helium-pill is-active" role="tab" data-helium-summary-tab="general" aria-selected="true">General summary</button>'
         '<button type="button" class="dm-helium-pill" role="tab" data-helium-summary-tab="bullets" aria-selected="false">Bullet points</button>'
         '<button type="button" class="dm-helium-pill" role="tab" data-helium-summary-tab="basic" aria-selected="false">Basic explainer</button>'
         '</div></div>'
         '<div class="dm-helium-panel is-active" data-helium-summary-panel="general" aria-hidden="false">'
-        '<p>Paper #40 brackets Nature Machine Intelligence Vol. 8 papers by Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926). '
+        '<p>This monograph brackets Nature Machine Intelligence Vol. 8 papers by Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926). '
         'Projecting Capped-Tsallis Bandpass KKT (EQ-09) onto Fuzzy-Trace gist clusters (EQ-15) holds tail leak at 0.00%, guarantees Vendi diversity >= 1/tau_max, '
         'halts dead closed loops via EQ-05 (96.3% rounds saved), and closes open-loop clone blind spots proved in Theorem 4.</p>'
         '</div>'
@@ -2636,7 +2790,7 @@ def body_research(ctx: Ctx) -> str:
         '</div>'
         '<div class="dm-helium-panel" data-helium-summary-panel="basic" aria-hidden="true">'
         '<p>When AI agents talk only to themselves, they reuse old ideas with new words until diversity dies. '
-        'Cranking up temperature injects gibberish. Paper #40 groups synonyms into real ideas first, caps dominant cliches cleanly, '
+        'Cranking up temperature injects gibberish. Cluster-Quotiented Bandpass KKT groups synonyms into real ideas first, caps dominant cliches cleanly, '
         'stops wasted self-talk automatically, and verifies external tools with orthogonal models and Kevlar isolation.</p>'
         '</div>'
         '</div>'
@@ -2645,7 +2799,7 @@ def body_research(ctx: Ctx) -> str:
     helium_chart = (
         '<div class="dm-chart-card">'
         '<svg class="dm-bench-svg" viewBox="0 0 640 132" width="640" height="132" role="img" '
-        'aria-label="Paper 40 300-round Vendi semantic diversity comparison: Softmax 0.370 vs Cluster KKT 5.855 vs Bicameral 6.818" '
+        'aria-label="Multi-LLM semantic collapse 300-round Vendi diversity comparison: Softmax 0.370 vs Cluster KKT 5.855 vs Bicameral 6.818" '
         'xmlns="http://www.w3.org/2000/svg">'
         '<text x="0" y="20" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11">Softmax Loop (T=1.0)</text>'
         '<rect x="210" y="8" width="22" height="16" rx="8" fill="#F28B82"/>'
@@ -2689,7 +2843,7 @@ def body_research(ctx: Ctx) -> str:
         native_url = f"https://www.nuclide-research.com/papers/{clean_slug}"
         scholar_url = f"https://papers.nuclide-research.com/{clean_slug}/"
         direct_pdf_url = f"https://papers.nuclide-research.com/pdf/{clean_slug}.pdf"
-        gh_pdf_url = PAPERS_BASE + pdf_slug
+        gh_pdf_url = research_paper_source_url(pid)
         cards.append(
             f'<article class="dm-paper-row" data-paper-id="{esc(pid)}" data-paper-group="{esc(group)}">'
             f'<div class="dm-paper-row-top"><span>#{esc(pid)} &middot; {esc(date_str)}</span></div>'
@@ -2745,7 +2899,7 @@ def body_research(ctx: Ctx) -> str:
         "research",
         "Papers",
         [
-            ("sec-research-theorems", "Paper #40 Proofs"),
+            ("sec-research-theorems", "Semantic Collapse Proofs"),
             ("sec-research-archive", "40 Monographs"),
             ("sec-research-decks", "Briefing Decks"),
         ],
@@ -3185,7 +3339,11 @@ def body_about(ctx: Ctx) -> str:
         for plat, handle, url, _desc in SOCIAL_PROFILES
     ) + (
         '<div class="dm-channel-row">'
-        f'<div><strong>Research Email</strong> <span>{CONTACT}</span></div>'
+        f'<div><strong>Direct Researcher Email</strong> <span>{CONTACT_NICHOLAS}</span></div>'
+        f'<a href="mailto:{CONTACT_NICHOLAS}">Email &rsaquo;</a>'
+        '</div>'
+        '<div class="dm-channel-row">'
+        f'<div><strong>Ablation &amp; Security Email</strong> <span>{CONTACT}</span></div>'
         f'<a href="mailto:{CONTACT}">Email &rsaquo;</a>'
         '</div>'
         '<div class="dm-channel-row">'
@@ -3456,7 +3614,7 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
                 "Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents via Cluster-Quotiented Bandpass Control and Bicameral Operational Metacognition",
                 "cluster-bandpass-kkt-semantic-collapse",
                 "2026-12-21",
-                "https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse",
+                SEMANTIC_COLLAPSE_REPO,
                 [
                     "https://doi.org/10.1038/s42256-026-01345-2",
                     "https://doi.org/10.1038/s42256-026-01350-5",
@@ -3942,7 +4100,7 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         f"(2026-12-21, [Direct PDF]({PAPERS_ORIGIN}/pdf/cluster-bandpass-kkt-semantic-collapse.pdf), "
         f"[Native Site Page]({CANON_WWW}/papers/cluster-bandpass-kkt-semantic-collapse), "
         "DOI refs: 10.1038/s42256-026-01345-2 & 10.1038/s42256-026-01350-5, "
-        "GitHub: https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse)"
+        "GitHub: https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse)"
     )
 
     lines = [
@@ -3958,7 +4116,7 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         f"- Constitutional Invariants: {CONSTITUTIONAL}",
         "",
         "## Core Surfaces & Capabilities",
-        f"- [Nuclide Research Homepage]({CANON_WWW}/): Research-first editorial publication hub featuring Paper #40 (Cluster-Quotiented Bandpass KKT and Bicameral Operational Metacognition), Papers #28, #27, #29, #26, and #19, 17 unified equations, Ablation, and Zoe with zero sales surfaces.",
+        f"- [Nuclide Research Homepage]({CANON_WWW}/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) and six practical fixes for modern LLM failure modes, alongside Resolving Multi-LLM Semantic Collapse, the 19-model next-token-predictability benchmark, Ablation, and Zoe with zero sales surfaces.",
         f"- [Security and AI Systems Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.",
         f"- [Open Software Directory]({CANON_WWW}/projects): 144 open programs (34 public GitHub repositories and 110 Google Drive archives), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface screenshots.",
         f"- [AI Infrastructure Exposure Atlas]({CANON_WWW}/ai-infra): 33 categories, 111 surveyed platforms, 12 Nuclide Wires analyses, and 515 redacted field reports.",
@@ -3982,7 +4140,7 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         "- Instagram: https://www.instagram.com/nuclideresearch/",
         "- TikTok: https://www.tiktok.com/@creative.intel",
         "- CISA ICS Advisory ICSA-25-140-11: https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11",
-        f"- Contact: {CONTACT} | {CONTACT_ZOE}",
+        f"- Contact: {CONTACT_NICHOLAS} | {CONTACT} | {CONTACT_ZOE}",
         "",
     ]
     return "\n".join(lines)
@@ -3996,9 +4154,9 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         f"- Scholar Page: {PAPERS_ORIGIN}/cluster-bandpass-kkt-semantic-collapse/\n"
         f"- Direct PDF: {PAPERS_ORIGIN}/pdf/cluster-bandpass-kkt-semantic-collapse.pdf\n"
         f"- Native Site Page: {CANON_WWW}/papers/cluster-bandpass-kkt-semantic-collapse\n"
-        "- Proof Repository: https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse\n"
+        f"- Proof Repository: {SEMANTIC_COLLAPSE_REPO}\n"
         "- Bracketing Citations: Kong, Lai, Piao, and Evans (Nature Machine Intelligence, Vol. 8, Dec. 2026, pp. 1901-1911; DOI: 10.1038/s42256-026-01345-2; arXiv:2605.17193v3) and Huang, Chen, Fei, Li, Schwaller, and Ceder CASCADE (Nature Machine Intelligence, Vol. 8, Dec. 2026, pp. 1912-1926; DOI: 10.1038/s42256-026-01350-5).\n"
-        "- Abstract: Consecutive December 2026 Nature Machine Intelligence studies bracket the boundary formalized by Accessible Volume A_tau(p) and Bicameral Operational Metacognition (measurement != evidence != belief update != action). Kong et al. demonstrate robust semantic collapse across 10 models and 200 to 1,000 closed-loop turns (d_cos = 0.192 +/- 0.056) despite 13 diversity interventions, while Huang et al. CASCADE breaks closed loops with 16 external tools (94.54% on SciSkillBench) yet relies on crash-driven escalation, 3-clone same-backbone majority voting, and unfirewalled web-scrape-to-shell execution. Paper #40 introduces Cluster-Quotiented Bandpass KKT (EQ-09 compose EQ-15) via sub-millisecond active-subgraph Laplacian heat-trace equivalence classes V_{tau,t}(p; L), verified across 4 zero-residual SymPy theorems and 300-round simulations (0.00% tail-noise leak, 96.3% dead rounds halted, V_t = 5.504 to 6.037, Coherent Vendi = 5.855 to 6.818). Theorem 4 proves 3-clone majority voting strictly amplifies shared-prior misconceptions (70.0% -> 78.4% at D_3 = 0), resolved by cross-family Theorem 15 consensus, oracle-free EQ-16 counterfactual memory auditing, and Kevlar Model Context Protocol runtime isolation."
+        "- Abstract: Consecutive December 2026 Nature Machine Intelligence studies bracket the boundary formalized by Accessible Volume A_tau(p) and Bicameral Operational Metacognition (measurement != evidence != belief update != action). Kong et al. demonstrate robust semantic collapse across 10 models and 200 to 1,000 closed-loop turns (d_cos = 0.192 +/- 0.056) despite 13 diversity interventions, while Huang et al. CASCADE breaks closed loops with 16 external tools (94.54% on SciSkillBench) yet relies on crash-driven escalation, 3-clone same-backbone majority voting, and unfirewalled web-scrape-to-shell execution. This study introduces Cluster-Quotiented Bandpass KKT (EQ-09 compose EQ-15) via sub-millisecond active-subgraph Laplacian heat-trace equivalence classes V_{tau,t}(p; L), verified across 4 zero-residual SymPy theorems and 300-round simulations (0.00% tail-noise leak, 96.3% dead rounds halted, V_t = 5.504 to 6.037, Coherent Vendi = 5.855 to 6.818). Theorem 4 proves 3-clone majority voting strictly amplifies shared-prior misconceptions (70.0% -> 78.4% at D_3 = 0), resolved by cross-family Theorem 15 consensus, oracle-free EQ-16 counterfactual memory auditing, and Kevlar Model Context Protocol runtime isolation."
     )
     paper_catalog = ""
     src_full = papers_dist / "llms-full.txt"
@@ -4056,8 +4214,9 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         "### Operational Metacognition & Kloster Accessible Volume A_tau(p)",
         "- Core Equation: A_tau(p) = |{x in X : p(x) > tau}| = sum_{x in X} 1[p(x) > tau]; Layer-Cake Generating Functional K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau).",
         "- Why Runtime Shannon Entropy Fails on Large Vocabularies (Papers #19-#25): On vocabularies with N >= 25 (e.g., 151,936-token LLMs), Shannon entropy's -(1 + ln tau) kernel singularity causes tail dust to inflate entropy so a confident 65% winner exhibits 4.26x higher Shannon entropy than a three-way tie. Replacing runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4) and superlevel breadth A_tau(p) achieves O(N^-3) tail-dust suppression, raises six-tier routing accuracy from 31.20% to 93.20%, cuts unsafe commits from 42.20% to 4.00% across 3,000 trials, and delivers 17% -> 79% zero-cost local routing with 18.96x Two-Gear speedup (zero log() instructions, <= 45 MiB zero-heap C99/Rust edge kernels).",
-        "- Machine-Checked Proofs: 16 SymPy 1.14.0 theorems with zero algebraic residual (Paper #28) plus 4 Cluster-Quotiented Bandpass KKT theorems (Paper #40).",
-        "- Public Repository: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate",
+        "- Machine-Checked Proofs: 16 SymPy 1.14.0 theorems with zero algebraic residual (Kloster Information Geometry) plus 4 Cluster-Quotiented Bandpass KKT theorems (Resolving Multi-LLM Semantic Collapse).\n"
+        f"- Empirical Benchmark (19 Public Models): {PREDICTABILITY_REPO}\n"
+        f"- Public Repositories: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate | {SEMANTIC_COLLAPSE_REPO}",
         "",
         "### Zoe Local Research Workspace",
         "- Definition: Zoe is a local multi-agent workstation and 9-Sister flat-topped hexagonal routing council (Zoe center (0,0); outer ring Gemma, Tosi, Mono, Tetra, Eliza, Sage, Flora, Lumen) wiring an offline model constellation, 17 unified equations, SHA-384 Merkle receipts, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), and client-side Lab Vault redaction under strict non-clinical invariants.",

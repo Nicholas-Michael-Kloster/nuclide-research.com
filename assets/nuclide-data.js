@@ -5,7 +5,7 @@
 (function (globalScope) {
   "use strict";
 
-  var PAPERS_BASE = "https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/papers/";
+  var PAPERS_BASE = "https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/";
 
   var MONOGRAPHS = [
     {
@@ -14,7 +14,7 @@
       date: "March 2026",
       group: "foundations",
       summary: "Introduces thresholded Accessible Volume A_tau(p) to measure behavioral freedom under alignment constraint.",
-      pdfUrl: PAPERS_BASE + "01-autonomy-march-2026.pdf"
+      pdfUrl: PAPERS_BASE + "autonomy_alignment_constraint/paper.pdf"
     },
     {
       id: "02",
@@ -22,7 +22,7 @@
       date: "March 2026",
       group: "foundations",
       summary: "Formalizes ambiguity front-loading, context anchoring, authorization predicates, and the compliance cascade.",
-      pdfUrl: PAPERS_BASE + "02-ambiguity-autonomy-compliance-cascade.pdf"
+      pdfUrl: PAPERS_BASE + "ambiguity_compliance_cascade/paper.pdf"
     },
     {
       id: "03",
@@ -30,7 +30,7 @@
       date: "March 2026",
       group: "foundations",
       summary: "Connects functional constraint, threshold geometry, cascade seed cost, and trajectory sonification.",
-      pdfUrl: PAPERS_BASE + "03-constraint-is-freedom.pdf"
+      pdfUrl: PAPERS_BASE + "constraint_is_freedom/paper.pdf"
     },
     {
       id: "04",
@@ -38,7 +38,7 @@
       date: "November 2026",
       group: "foundations",
       summary: "Evaluates Accessible Volume across XLNet, BioBERT, and Zoe audit logs.",
-      pdfUrl: PAPERS_BASE + "04-accessible-volume-significance.pdf"
+      pdfUrl: PAPERS_BASE + "accessible_volume_significance/paper.pdf"
     },
     {
       id: "05",
@@ -46,7 +46,7 @@
       date: "November 2026",
       group: "foundations",
       summary: "Extends threshold volume to multi-horizon continuations, Q-volume, reversal symmetry, and mirrored observation.",
-      pdfUrl: PAPERS_BASE + "05-accessible-volume-beyond-next-token.pdf"
+      pdfUrl: PAPERS_BASE + "accessible_volume_beyond_next_token/paper.pdf"
     },
     {
       id: "06",
@@ -54,7 +54,7 @@
       date: "November 2026",
       group: "foundations",
       summary: "Defines native GEM architecture, Bayesian memory, Q-volume forecasts, and scoped verification.",
-      pdfUrl: PAPERS_BASE + "06-zoe-native-gem.pdf"
+      pdfUrl: PAPERS_BASE + "zoe_native_gem/paper.pdf"
     },
     {
       id: "07",
@@ -62,7 +62,7 @@
       date: "November 2026",
       group: "foundations",
       summary: "Explains Zoe workflows, experiments, and reproducible checks in plain language.",
-      pdfUrl: PAPERS_BASE + "07-zoe-for-everyone.pdf"
+      pdfUrl: PAPERS_BASE + "zoe_for_everyone/paper.pdf"
     },
     {
       id: "08",
@@ -70,7 +70,7 @@
       date: "November 2026",
       group: "foundations",
       summary: "Derives internal self-governance rules, epistemic firewalls, and cascade diagnostics in 15 pages.",
-      pdfUrl: PAPERS_BASE + "08-zoe-plus-autonomy-focused.pdf"
+      pdfUrl: PAPERS_BASE + "zoe_measurement_action/paper.pdf"
     },
     {
       id: "09",
@@ -78,7 +78,7 @@
       date: "November 2026",
       group: "foundations",
       summary: "Specifies Zoe One system architecture, actuation boundaries, and verified benchmarks.",
-      pdfUrl: PAPERS_BASE + "09-zoe-one-autonomy-system.pdf"
+      pdfUrl: PAPERS_BASE + "zoe_autonomy_system/paper.pdf"
     },
     {
       id: "10",
@@ -86,7 +86,7 @@
       date: "November 2026",
       group: "foundations",
       summary: "Consolidates corrected foundations, experiments, safety gates, and provenance across 87 pages.",
-      pdfUrl: PAPERS_BASE + "10-accessible-volume-architecture-of-autonomy.pdf"
+      pdfUrl: PAPERS_BASE + "accessible_volume_architecture_of_autonomy/paper.pdf"
     },
     {
       id: "11",
@@ -94,7 +94,7 @@
       date: "March 2026",
       group: "disclosures",
       summary: "Proposes a preprocessing defense against compliance front-loading as a proof-of-concept patch.",
-      pdfUrl: PAPERS_BASE + "11-afl-defuser-proposed-patch.pdf"
+      pdfUrl: PAPERS_BASE + "afl_defuser/paper.pdf"
     },
     {
       id: "12",
@@ -102,7 +102,7 @@
       date: "March 2026",
       group: "disclosures",
       summary: "Documents structural prompt-injection mechanics under ambiguity front-loading.",
-      pdfUrl: PAPERS_BASE + "12-ambiguity-front-loading-vulnerability.pdf"
+      pdfUrl: PAPERS_BASE + "ambiguity_front_loading/paper.pdf"
     },
     {
       id: "13",
@@ -110,7 +110,7 @@
       date: "March 2026",
       group: "disclosures",
       summary: "Preserves the eight-page early manuscript draft of the Constraint framework.",
-      pdfUrl: PAPERS_BASE + "13-constraint-is-freedom-introduction-draft.pdf"
+      pdfUrl: PAPERS_BASE + "constraint_is_freedom_intro/paper.pdf"
     },
     {
       id: "14",
@@ -118,7 +118,7 @@
       date: "March 2026",
       group: "disclosures",
       summary: "Relates compliance cascades and ambiguity front-loading to verification complexity bounds.",
-      pdfUrl: PAPERS_BASE + "14-verification-exploitation-asymmetry.pdf"
+      pdfUrl: PAPERS_BASE + "verification_exploitation_asymmetry/paper.pdf"
     },
     {
       id: "15",
@@ -126,7 +126,7 @@
       date: "November 2026",
       group: "systems",
       summary: "Collects nine pages of native vector and desktop reference plates for Zoe.",
-      pdfUrl: PAPERS_BASE + "15-zoe-visual-guide-collection.pdf"
+      pdfUrl: PAPERS_BASE + "zoe_visual_guides/paper.pdf"
     },
     {
       id: "16",
@@ -134,7 +134,7 @@
       date: "November 2026",
       group: "systems",
       summary: "Provides a five-page visual workflow guide for the Zoe research workspace.",
-      pdfUrl: PAPERS_BASE + "16-zoe-practice-navigator.pdf"
+      pdfUrl: PAPERS_BASE + "zoe_practice_navigator/paper.pdf"
     },
     {
       id: "17",
@@ -142,7 +142,7 @@
       date: "November 2026",
       group: "systems",
       summary: "Surveys metacognition, event-causal perception, Dorothy 3D Brain Observatory, mobile vision, and security across 18 pages.",
-      pdfUrl: PAPERS_BASE + "17-zoe-capability-prospectus.pdf"
+      pdfUrl: PAPERS_BASE + "zoe_capability_prospectus/paper.pdf"
     },
     {
       id: "18",
@@ -150,7 +150,7 @@
       date: "November 2026",
       group: "systems",
       summary: "Covers metacognition, Dorothy 3D brain simulation, mobile vision, and reverse engineering in 35 illustrated pages.",
-      pdfUrl: PAPERS_BASE + "18-zoe-research-universe.pdf"
+      pdfUrl: PAPERS_BASE + "zoe_research_universe/paper.pdf"
     },
     {
       id: "19",
@@ -158,7 +158,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Separates irreducible entropy floors from runtime Shannon tail blowup via 1-Lipschitz spectral filtration across 142,456+ observations.",
-      pdfUrl: PAPERS_BASE + "19-beyond-the-open-loop-scaling-frontier.pdf"
+      pdfUrl: PAPERS_BASE + "beyond_open_loop_scaling/paper.pdf"
     },
     {
       id: "20",
@@ -166,7 +166,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Proves Shannon logarithmic divergence against O(N^-3) quartic tail suppression across HELEN, 3D Rician phantoms, and 256-patch attention.",
-      pdfUrl: PAPERS_BASE + "20-kloster-spectral-filtration-shannon.pdf"
+      pdfUrl: PAPERS_BASE + "kloster_spectral_filtration/paper.pdf"
     },
     {
       id: "21",
@@ -174,7 +174,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Raises routing accuracy from 31.20% to 93.20% and cuts unsafe commits from 42.20% to 4.00% across a 3,000-trial ablation.",
-      pdfUrl: PAPERS_BASE + "21-closed-loop-operational-metacognition.pdf"
+      pdfUrl: PAPERS_BASE + "closed_loop_operational_metacognition/paper.pdf"
     },
     {
       id: "22",
@@ -182,7 +182,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Illustrates the -(1 + ln tau) singularity at N >= 25 alongside 1-Lipschitz sharpness and Schur-convex Top-K bounds.",
-      pdfUrl: PAPERS_BASE + "22-shannon-entropy-mathematics-edition.pdf"
+      pdfUrl: PAPERS_BASE + "shannon_entropy_mathematics/paper.pdf"
     },
     {
       id: "23",
@@ -190,7 +190,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Demonstrates 151,936-token bounds from Top-20 logprobs, lifting local zero-cost routing from 17% to 79%.",
-      pdfUrl: PAPERS_BASE + "23-shannon-entropy-ai-edition.pdf"
+      pdfUrl: PAPERS_BASE + "shannon_entropy_ai/paper.pdf"
     },
     {
       id: "24",
@@ -198,7 +198,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Documents Zipfian heat-capacity peaks across 16 LLMs, +6.06 AUROC on CCFv3 attention, and preserved negative controls.",
-      pdfUrl: PAPERS_BASE + "24-shannon-entropy-science-edition.pdf"
+      pdfUrl: PAPERS_BASE + "shannon_entropy_science/paper.pdf"
     },
     {
       id: "25",
@@ -206,7 +206,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Benchmarks 2.57x to 18.96x local routing speedups, 1.48x Vulkan code decoding, and zero-heap C99/Rust edge kernels.",
-      pdfUrl: PAPERS_BASE + "25-shannon-entropy-technology-edition.pdf"
+      pdfUrl: PAPERS_BASE + "shannon_entropy_systems/paper.pdf"
     },
     {
       id: "26",
@@ -214,7 +214,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Pairs Qwen4-35B-A3B (top_logprobs=16) with Edmonds-Karp CFG min-cut slicing across 30 tasks, cutting billed tokens from 16,255 to 1,217.",
-      pdfUrl: PAPERS_BASE + "26-qwen4-whitebox-equation-partitioning.pdf"
+      pdfUrl: PAPERS_BASE + "qwen4_whitebox_equation_partitioning/paper.pdf"
     },
     {
       id: "27",
@@ -222,7 +222,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Supplies constructive mathematical solutions to Fuzzy-Trace verbatim-versus-gist separation and tail calibration in NISTIR 8367.",
-      pdfUrl: PAPERS_BASE + "27-nistir-8367-fuzzy-trace-operational-metacognition.pdf"
+      pdfUrl: PAPERS_BASE + "fuzzy_trace_operational_metacognition/paper.pdf"
     },
     {
       id: "28",
@@ -230,7 +230,7 @@
       date: "November 2026",
       group: "spectral",
       summary: "Verifies 16 SymPy 1.14.0 theorems (zero algebraic residual), Fenchel-Legendre duality, and multi-horizon phase transitions.",
-      pdfUrl: PAPERS_BASE + "28-kloster-information-geometry-and-phase-transitions.pdf"
+      pdfUrl: PAPERS_BASE + "kloster_information_geometry/paper.pdf"
     },
     {
       id: "29",
@@ -238,7 +238,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Derives closed-form Tsallis KKT floor-and-ceiling slates that preserve calibration across 600 simulated users.",
-      pdfUrl: PAPERS_BASE + "29-accessible-volume-bandpass-slating.pdf"
+      pdfUrl: PAPERS_BASE + "accessible_volume_bandpass_slating/paper.pdf"
     },
     {
       id: "30",
@@ -246,7 +246,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Consolidates 142,456+ observations, 16 symbolic proofs, and 17 SHA-256 hardware artifacts supporting Papers #19-#25.",
-      pdfUrl: PAPERS_BASE + "30-shannon-entropy-visual-data-atlas.pdf"
+      pdfUrl: PAPERS_BASE + "shannon_entropy_visual_atlas/paper.pdf"
     },
     {
       id: "31",
@@ -254,7 +254,7 @@
       date: "December 2026",
       group: "spectral",
       summary: "Lifts A_tau(p) and K_phi(p) over stratified probe fibers with normalized Lipschitz kernels and counterfactual sensitivity.",
-      pdfUrl: PAPERS_BASE + "31-behavioral-tomography-slice-indexed-functionals.pdf"
+      pdfUrl: PAPERS_BASE + "behavioral_tomography/paper.pdf"
     },
     {
       id: "32",
@@ -262,7 +262,7 @@
       date: "December 2026",
       group: "systems",
       summary: "Combines Duhamel-Ito SDEs, reaction-diffusion-advection Green's propagators, probit marginalization, and superlevel duality.",
-      pdfUrl: PAPERS_BASE + "32-nicholas-michael-kloster-equation.pdf"
+      pdfUrl: PAPERS_BASE + "kloster_equation_pan_cns/paper.pdf"
     },
     {
       id: "33",
@@ -270,7 +270,7 @@
       date: "December 2026",
       group: "systems",
       summary: "Derives Hill-Langmuir saturation (Theorem 19), recurrent decay lambda = exp(-dt/tau) (Theorem 20), and receptor updates.",
-      pdfUrl: PAPERS_BASE + "33-temporal-receptor-engagement-cellgemma.pdf"
+      pdfUrl: PAPERS_BASE + "temporal_receptor_cellgemma/paper.pdf"
     },
     {
       id: "34",
@@ -278,7 +278,7 @@
       date: "December 2026",
       group: "systems",
       summary: "Unifies Operational Metacognition, spectral theorems, biomechanics, CellGemma, MechGemma, and the 9 Sisters in six pages.",
-      pdfUrl: PAPERS_BASE + "34-zoe-unified-research-compendium.pdf"
+      pdfUrl: PAPERS_BASE + "zoe_unified_compendium/paper.pdf"
     },
     {
       id: "35",
@@ -286,7 +286,7 @@
       date: "November 2026",
       group: "systems",
       summary: "Pairs a stochastic semantic coprocessor with a deterministic GEM environment and measures A_tau(S) across a 963-token trace.",
-      pdfUrl: PAPERS_BASE + "35-bicameral-operating-system-accessible-volume.pdf"
+      pdfUrl: PAPERS_BASE + "bicameral_operating_system/paper.pdf"
     },
     {
       id: "36",
@@ -294,7 +294,7 @@
       date: "November 2026",
       group: "systems",
       summary: "Grounds 6D behavioral state trajectories in centered Lyapunov stability and DistilGPT-2 empirical measurements.",
-      pdfUrl: PAPERS_BASE + "36-nuclide-color-framework-v2.pdf"
+      pdfUrl: PAPERS_BASE + "nuclide_color_framework/paper.pdf"
     },
     {
       id: "37",
@@ -302,7 +302,7 @@
       date: "November 2026",
       group: "systems",
       summary: "Defines adversarial DFIR evaluation rules with sealed ground truth, citation validation, and 12 forensic play cards.",
-      pdfUrl: PAPERS_BASE + "37-llm-driven-digital-forensics-bvr-playbook.pdf"
+      pdfUrl: PAPERS_BASE + "llm_digital_forensics_playbook/paper.pdf"
     },
     {
       id: "38",
@@ -310,7 +310,7 @@
       date: "March 2026",
       group: "disclosures",
       summary: "Analyzes client-side bytecode virtual machine telemetry, closure slots, and payload encryption in a historical study.",
-      pdfUrl: PAPERS_BASE + "38-rxvm-client-side-behavioral-vm-analysis.pdf"
+      pdfUrl: PAPERS_BASE + "rxvm_behavioral_vm_analysis/paper.pdf"
     },
     {
       id: "39",
@@ -318,15 +318,15 @@
       date: "March 2026",
       group: "foundations",
       summary: "Expands Paper #01 with cascade dynamics, ambiguity front-loading formalism, and threshold trajectory proofs.",
-      pdfUrl: PAPERS_BASE + "39-autonomy-framework-extended-march-2026.pdf"
+      pdfUrl: PAPERS_BASE + "autonomy_extended_framework/paper.pdf"
     },
     {
       id: "40",
-      title: "Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control",
+      title: "Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents via Cluster-Quotiented Bandpass Control and Bicameral Operational Metacognition",
       date: "December 2026",
       group: "spectral",
       summary: "Brackets Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926) in Nature Machine Intelligence Vol. 8 across 4 SymPy proofs, Cluster-Quotiented Bandpass KKT (0.00% tail leak, 96.3% rounds halted), Theorem 4 clone amplification (70.0% to 78.4%), and Kevlar MCP isolation.",
-      pdfUrl: PAPERS_BASE + "40-cluster-bandpass-kkt-semantic-collapse.pdf"
+      pdfUrl: PAPERS_BASE + "resolving_multi_llm_semantic_collapse/paper.pdf"
     }
   ];
 

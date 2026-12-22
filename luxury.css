@@ -815,6 +815,22 @@ p {
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 
+.dm-stage-formula {
+  display: inline-block;
+  margin: 18px auto 0;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 16, 26, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  color: rgba(240, 245, 255, 0.96);
+  font-family: var(--font-mono);
+  font-size: clamp(0.76rem, 1.1vw, 0.88rem);
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  max-width: 100%;
+}
+
 .dm-slide-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1136,6 +1152,166 @@ main[data-surface="gemma-dark"] .dm-gemma-card {
 }
 
 /* Breakthroughs: Exact deepmind.google Tall Full-Bleed Portrait Cards */
+.dm-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dm-formula-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color 180ms ease, transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dm-formula-card:hover {
+  border-color: var(--caustic-accent, var(--accent));
+  transform: translateY(-2px);
+}
+
+html[data-surface="gemma-dark"] .dm-formula-card,
+main[data-surface="gemma-dark"] .dm-formula-card {
+  background: #14161D;
+  border-color: #262934;
+}
+
+.dm-formula-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.dm-formula-card h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ink);
+}
+
+.dm-formula-eq {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  overflow-wrap: anywhere;
+}
+
+html[data-surface="gemma-dark"] .dm-formula-eq,
+main[data-surface="gemma-dark"] .dm-formula-eq {
+  background: #0D0E12;
+  border-color: #262934;
+  color: #E8EAED;
+}
+
+.dm-formula-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-sec);
+  margin: 0;
+}
+
+.dm-fixes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dm-fix-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color 180ms ease, transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dm-fix-card:hover {
+  border-color: var(--caustic-accent, var(--accent));
+  transform: translateY(-2px);
+}
+
+html[data-surface="gemma-dark"] .dm-fix-card,
+main[data-surface="gemma-dark"] .dm-fix-card {
+  background: #14161D;
+  border-color: #262934;
+}
+
+.dm-fix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dm-fix-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.dm-fix-op {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+}
+
+html[data-surface="gemma-dark"] .dm-fix-op,
+main[data-surface="gemma-dark"] .dm-fix-op {
+  background: #0D0E12;
+  border-color: #262934;
+}
+
+.dm-fix-card h3 {
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ink);
+}
+
+.dm-fix-problem {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-sec);
+  margin: 0;
+}
+
+.dm-fix-result {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.dm-fix-result strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .dm-cards-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3699,8 +3875,8 @@ details.dm-abstract-toggle > p {
     padding-top: 4px;
     border-top: 1px solid var(--border);
   }
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-3, .repo-grid, .shot-gallery, .dm-cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4, .dm-formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3, .repo-grid, .shot-gallery, .dm-cards-3, .dm-fixes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cp-tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .honeycomb-wrap,
   .eq-calc-grid,
@@ -3762,6 +3938,8 @@ details.dm-abstract-toggle > p {
   .eq-grid,
   .shot-gallery,
   .dm-cards-3,
+  .dm-formula-grid,
+  .dm-fixes-grid,
   .eq-metric-grid,
   .cp-metric-grid,
   .arsenal-bars-grid,

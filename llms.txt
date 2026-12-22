@@ -10,7 +10,7 @@
 - Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False
 
 ## Core Surfaces & Capabilities
-- [Nuclide Research Homepage](https://www.nuclide-research.com/): Research-first editorial publication hub featuring Paper #40 (Cluster-Quotiented Bandpass KKT and Bicameral Operational Metacognition), Papers #28, #27, #29, #26, and #19, 17 unified equations, Ablation, and Zoe with zero sales surfaces.
+- [Nuclide Research Homepage](https://www.nuclide-research.com/): Operational Metacognition and Accessible Volume formulas (A_tau, K_phi, M_4^(1/4), Cluster Bandpass KKT, and Bicameral Control) and six practical fixes for modern LLM failure modes, alongside Resolving Multi-LLM Semantic Collapse, the 19-model next-token-predictability benchmark, Ablation, and Zoe with zero sales surfaces.
 - [Security and AI Systems Portfolio](https://www.nuclide-research.com/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.
 - [Open Software Directory](https://www.nuclide-research.com/projects): 144 open programs (34 public GitHub repositories and 110 Google Drive archives), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface screenshots.
 - [AI Infrastructure Exposure Atlas](https://www.nuclide-research.com/ai-infra): 33 categories, 111 surveyed platforms, 12 Nuclide Wires analyses, and 515 redacted field reports.
@@ -64,7 +64,7 @@
 - [NR-TR-2026-38: RXVM: Reverse Engineering Amazon's Client-Side Behavioral Bot Detection System](https://papers.nuclide-research.com/rxvm-client-side-behavioral-vm-analysis/) (2026-03-15, [Direct PDF](https://papers.nuclide-research.com/pdf/rxvm-client-side-behavioral-vm-analysis.pdf), [Native Site Page](https://www.nuclide-research.com/papers/rxvm-client-side-behavioral-vm-analysis))
 - [NR-TR-2026-39: Autonomy as a Scalar Measure of Alignment Constraint in Transformer Language Models: Extended Formal Framework](https://papers.nuclide-research.com/autonomy-framework-extended-march-2026/) (2026-03-15, [Direct PDF](https://papers.nuclide-research.com/pdf/autonomy-framework-extended-march-2026.pdf), [Native Site Page](https://www.nuclide-research.com/papers/autonomy-framework-extended-march-2026))
 - [NR-TR-2026-CTM: Conversational Trajectory Manipulation (CTM): Error-Correction Hijacking and Context-Channel Confusion](https://papers.nuclide-research.com/ctm-conversational-trajectory-manipulation/) (2026-03-22, [Direct PDF](https://papers.nuclide-research.com/pdf/ctm-conversational-trajectory-manipulation.pdf), [Native Site Page](https://www.nuclide-research.com/papers/ctm-conversational-trajectory-manipulation))
-- [NR-TR-2026-40: Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents via Cluster-Quotiented Bandpass Control and Bicameral Operational Metacognition](https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/) (2026-12-21, [Direct PDF](https://papers.nuclide-research.com/pdf/cluster-bandpass-kkt-semantic-collapse.pdf), [Native Site Page](https://www.nuclide-research.com/papers/cluster-bandpass-kkt-semantic-collapse), DOI refs: 10.1038/s42256-026-01345-2 & 10.1038/s42256-026-01350-5, GitHub: https://github.com/Nicholas-Michael-Kloster/paper-40-semantic-collapse)
+- [NR-TR-2026-40: Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents via Cluster-Quotiented Bandpass Control and Bicameral Operational Metacognition](https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/) (2026-12-21, [Direct PDF](https://papers.nuclide-research.com/pdf/cluster-bandpass-kkt-semantic-collapse.pdf), [Native Site Page](https://www.nuclide-research.com/papers/cluster-bandpass-kkt-semantic-collapse), DOI refs: 10.1038/s42256-026-01345-2 & 10.1038/s42256-026-01350-5, GitHub: https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse)
 
 ## Public Profiles & Provenance
 - GitHub: https://github.com/Nicholas-Michael-Kloster (34 public repositories, including ablation, Zoe, research-papers, zoe-metacog-gate, SafeConvert, nuclide-research.com)
@@ -73,4 +73,4 @@
 - Instagram: https://www.instagram.com/nuclideresearch/
 - TikTok: https://www.tiktok.com/@creative.intel
 - CISA ICS Advisory ICSA-25-140-11: https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-11
-- Contact: ablation@nuclide-research.com | zoe@nuclide-research.com
+- Contact: nicholas@nuclide-research.com | ablation@nuclide-research.com | zoe@nuclide-research.com

@@ -138,7 +138,7 @@ const ALLOWED_PUBLIC_REPOS = [
   "Ablation-Tool",
   "Chalkboard",
   "papers-nuclide-research",
-  "paper-40-semantic-collapse"
+  "multi-llm-semantic-collapse"
 ];
 
 const ALLOWED_GITHUB_URL_RE = new RegExp(
@@ -293,7 +293,7 @@ test("All 40 monographs (#01..#40), 17 equations (eq01..eq17), 144 programs (inc
 
   for (let i = 1; i <= 40; i += 1) {
     const pad = String(i).padStart(2, "0");
-    const dataPaperRe = new RegExp(`(?:#${pad}\\b|\\b${pad}-)`);
+    const dataPaperRe = new RegExp(`(?:#${pad}\\b|\\b${pad}-|\\bid:\\s*["']${pad}["'])`);
     assert.ok(dataPaperRe.test(dataJs), `assets/nuclide-data.js missing monograph #${pad}`);
 
     const htmlPaperRe = new RegExp(`(?:#${pad}\\b|\\b${pad}-|data-paper-id=["']${pad}["'])`);
@@ -510,7 +510,7 @@ test("Gate 2 regression invariants: clean llms*.txt, untrimmed ai-infra wires/po
   }
 });
 
-test("Homepage / delivers DeepMind Research + Gemma showcase, Paper #40 provenance, and Entity-Authority JSON-LD without personal portfolio hero", () => {
+test("Homepage / delivers DeepMind Research + Gemma showcase, Operational Metacognition formulas, and Entity-Authority JSON-LD without personal portfolio hero", () => {
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
 
   for (const requiredToken of [

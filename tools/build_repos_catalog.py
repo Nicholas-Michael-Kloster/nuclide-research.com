@@ -22,7 +22,7 @@ def _prog_slug(name: str) -> str:
 GITHUB_ACTIVE: list[tuple[str, str, str, str]] = [
     ("ablation", "security", "Python / C / Z3 / GEM", "Static and symbolic reverse-engineering platform across 39+ ISAs, 343+ passes, 6-layer cyber-physical analyzers (646/646 tests), and 91.26% Edmonds-Karp CFG min-cut slicing."),
     ("Zoe", "ai", "Python / C99 / Rust / WebGL2", "Unified local-first white-box cognitive workstation, 9-Sister Honeycomb OS partitions, 17 Kloster equations, 6-engine inverse spine, Dorothy 3D Brain Observatory, and bare-metal edge_core."),
-    ("research-papers", "papers", "LaTeX / PDF / SHA-256", "Open archive of all 40 Nuclide Research monographs (#01-#40), visual Shannon entropy editions, SymPy proofs, and cryptographic checksums."),
+    ("research-papers", "papers", "LaTeX / PDF / SHA-256", "Open archive of all 40 Nuclide Research publications organized in per-project folders with LaTeX sources, SymPy proofs, and cryptographic checksums."),
     ("zoe-metacog-gate", "ai", "Python / C99 / Rust", "Zero-cost-first 4-tier operational metacognition cascade and Schur-convex white-box Top-K gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing)."),
     ("graphics-environment-manager", "gem", "Python / Cairo / GTK / VDI", "Modernized GEM Spatial IR and signed little-endian VDI metafile graphical execution SDK with deterministic geometric verification (gem_stress 65/65, gtk_stress 36/36)."),
     ("cerotto", "security", "C11 / Python / SHA-384", "Read-only digital forensics (DFIR) artifact carver, auditd monitor, and append-only SHA-384 Merkle evidence ledger integrated with GEM."),
@@ -41,7 +41,7 @@ GITHUB_ACTIVE: list[tuple[str, str, str, str]] = [
 # 2. All 18 Public Reference Archive GitHub Repositories (verified HTTP 200 & visibility=public)
 GITHUB_ARCHIVES: list[tuple[str, str, str, str]] = [
     ("Zoe-Autonomy", "ai", "Python / LaTeX", "Foundational Accessible Volume A_tau(p) and bounded operational autonomy reference implementation and proofs."),
-    ("next-token-predictability", "ai", "Python / PyTorch", "Empirical next-token predictability, threshold sweep, and autoregressive compliance cascade experiments across transformer families."),
+    ("next-token-predictability", "ai", "Python / PyTorch", "Measuring the Pre-Selection Geometry of Language Model Decisions via Accessible Volume across 19 saved public models spanning 5 orders of vocabulary scale (30 to 250,002 tokens)."),
     ("brain-gem", "gem", "Python / GEM VDI", "Standalone Bayesian field notebook with deterministic and stochastic chambers and hash-chained memory."),
     ("gem-helen", "gem", "Python / HELEN Calibration", "1,920-observation HELEN calibration and Theorem 15 cross-family Brier diversity workbench inside GEM."),
     ("Zoe-Swellmark-Suite", "gem", "Python / Bandpass KKT", "Deterministic 0-token Mesoscopic Bandpass Creativity Optimization, Capped-Tsallis p*(x) solver, Poetic Resonance R(w), and 10-Law Creative Director linter."),
