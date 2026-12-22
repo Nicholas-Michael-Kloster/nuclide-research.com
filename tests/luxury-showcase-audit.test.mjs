@@ -102,7 +102,7 @@ const ALLOWED_PUBLIC_REPOS = [
   "Zoe",
   "research-papers",
   "zoe-metacog-gate",
-  "Zoe-Mode",
+  "Operational-Metacognition-Research",
   "graphics-environment-manager",
   "cerotto",
   "kevlar",
