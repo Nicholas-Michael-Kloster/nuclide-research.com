@@ -2617,6 +2617,16 @@ def body_ablation(ctx: Ctx) -> str:
         + '">Zoe</a>\'s Operational Metacognition white-box gate directly inside <code>ablation zoe-re</code>.</p>'
         '<p><strong>Standalone or together:</strong> You do not need to install Zoe separately to use ABL\u2200TION. Install ABL\u2200TION alone for reverse engineering, install Zoe alone for local AI chat and desktop workflows, or install both on the same machine so they connect automatically.</p>'
         '</div>'
+        + _zoe_table(
+            ["Why This Is Different", "Proved & Measured Advantage"],
+            [
+                [("1. Fixes Shannon entropy failure", True), ("On 150,000+ token vocabularies, tail dust makes a confident 65% winner read 4.26x more uncertain than a 3-way tie. Accessible Volume A_tau(p) and zero-log M_4^(1/4) suppress tail dust at O(N^-3), lifting routing accuracy from 31.20% to 93.20% and cutting unsafe commits from 42.20% to 4.00% across 3,000 trials.", False)],
+                [("2. Pre-commit gating, no clone voting", True), ("3-clone majority voting amplifies shared blind spots (Theorem 4: 70.0% -> 78.4% error). Reading top_logprobs=16 before commit gives exact A_0.16 via pigeonhole bounds (p_17 <= 0.0625 < 0.16), groups synonyms in < 1 ms (EQ-15), catches fake citations in 0.06 ms (EQ-16), and cross-checks two model families (THM-15: Qwen4 vs. Gemma-4).", False)],
+                [("3. Real cloud cost & token savings", True), ("General prompt local resolution rises from 17.0% to 79.0% (74.7% fewer cloud calls). In binary RE, Edmonds-Karp min-cut shrinks functions by 72.79%, resolves 80.0% of tasks at $0, and cuts paid cloud tokens by 91.26% (16,255 -> 1,217; up to 96.28% with the 8-Book Inverse Spine).", False)],
+                [("4. Commodity hardware & local privacy", True), ("Compiles to zero-heap C99, C++17, and Rust kernels under 45 MiB RAM (< 1e-12 Python parity), runs local Qwen4-35B-A3B on a laptop, and pairs with Lab Vault redaction and 39+ ISA offline binary dissection so proprietary binaries never leave your machine.", False)],
+                [("5. Verifiable, not guesswork", True), ("Clone the repos and independently check 46/46 zero-residual SymPy proofs, 646/646 cyber-physical tests, 108 SHA-384-sealed evidence suites (with preserved negative controls), and 41 papers offline in seconds.", False)],
+            ],
+        )
     )
 
     inner_html = "\n".join([
@@ -3251,6 +3261,17 @@ def body_zoe(ctx: Ctx) -> str:
         ),
     ]) + "</div>"
 
+    why_diff_table = _zoe_table(
+        ["Why This Is Different", "Proved & Measured Advantage"],
+        [
+            [("1. Fixes Shannon entropy failure", True), ("Tail dust on 150,000+ token vocabularies makes a 65% winner read 4.26x more uncertain than a 3-way tie. A_tau(p) and zero-log M_4^(1/4) suppress tail dust at O(N^-3), lifting routing accuracy 31.20% -> 93.20% and cutting unsafe commits 42.20% -> 4.00% across 3,000 trials.", False)],
+            [("2. Pre-commit gating, no clone voting", True), ("3-clone voting amplifies shared blind spots (Theorem 4: 70.0% -> 78.4% error). Reading top_logprobs=16 before commit gives exact A_0.16 (p_17 <= 0.0625 < 0.16), groups synonyms in < 1 ms (EQ-15), catches fake citations in 0.06 ms (EQ-16), and cross-checks Qwen4 vs. Gemma-4 (THM-15).", False)],
+            [("3. Real cloud cost & token savings", True), ("$0 local resolution rises 17.0% -> 79.0% on general prompts (74.7% fewer cloud calls). In ABL\u2200TION RE, Edmonds-Karp slicing cuts functions 72.79%, resolves 80.0% locally, and cuts paid cloud tokens 91.26% (16,255 -> 1,217; 96.28% with the 8-Book Inverse Spine).", False)],
+            [("4. Commodity hardware & local privacy", True), ("Zero-heap C99/C++17/Rust kernels (< 45 MiB RAM, < 1e-12 Python parity), local laptop Qwen4-35B-A3B, Lab Vault redaction, and 39+ ISA offline binary dissection keep proprietary firmware and data local.", False)],
+            [("5. Verifiable, not guesswork", True), ("Clone and verify 46/46 zero-residual SymPy proofs, 646/646 ABL\u2200TION cyber-physical tests, 108 SHA-384-sealed evidence suites (including preserved negative controls), and 41 papers offline in seconds.", False)],
+        ],
+    )
+
     ch1 = (
         '<section id="zoe-ch-1" class="dm-zoe-chapter" aria-labelledby="zoe-h-1">'
         '<span class="dm-zoe-eyebrow">Chapter 01</span>'
@@ -3261,6 +3282,8 @@ def body_zoe(ctx: Ctx) -> str:
         + ctx.page("ablation")
         + '"><strong>ABL\u2200TION</strong></a> alone for offline reverse engineering across 39+ ISAs (Zoe\'s white-box gate is already built inside <code>ablation zoe-re</code>). When both are installed on the same machine, they connect automatically. Every subsystem enforces <code>measurement != evidence != belief update != action</code> as non-clinical research software with zero clinical clearance or sentience claims.</p>'
         "</div>"
+        '<h3 class="dm-zoe-h3">Why This Is Different</h3>'
+        f"{why_diff_table}"
         f"{workstream_cards}"
         "</section>"
     )
