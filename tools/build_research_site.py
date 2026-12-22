@@ -136,7 +136,7 @@ PAGES = [
         "ablation/index.html",
         "ablation",
         "ABL\u2200TION | Nuclide Research",
-        "ABL\u2200TION is a standalone reverse-engineering tool for compiled software and firmware across 39+ processor architectures, with built-in code slicing, security protocol checking, and Zoe confidence gating (ablation zoe-re).",
+        "ABL\u2200TION is an AI-assisted reverse engineering (AIARE) framework for compiled software and firmware across 39+ processor architectures, with built-in code slicing, protocol checking, and Zoe confidence gating (ablation zoe-re).",
     ),
     (
         "zoe",
@@ -1974,7 +1974,7 @@ def body_home(ctx: Ctx) -> str:
         (
             "sys-ablation",
             "ABL\u2200TION",
-            "Reverse-engineering tool for software and firmware",
+            "AI-assisted reverse engineering (AIARE) framework",
             "Diffused luminous cyan verification shield",
             ctx.page("ablation"),
             "Learn more",
@@ -2612,7 +2612,7 @@ def body_ablation(ctx: Ctx) -> str:
 
     overview_card = (
         '<div class="dm-zoe-prose">'
-        '<p><strong>ABL\u2200TION</strong> is a reverse-engineering tool for Linux, macOS, and Windows. Point it at any compiled program, library, mobile app, or device firmware without the source code, and it breaks the file apart on your own computer so you can see how the code works, find security bugs, and test encryption protocols without uploading private files to the cloud.</p>'
+        '<p><strong>ABL\u2200TION</strong> is an AI-assisted reverse engineering (AIARE) framework for Linux, macOS, and Windows. Point it at any compiled program, library, mobile app, or device firmware without the source code, and it breaks the file apart on your own computer so you can see how the code works, find security bugs, and test encryption protocols without uploading private files to the cloud.</p>'
         '<p><strong>Standalone or with Zoe:</strong> You do not need to install <a href="'
         + ctx.page("zoe")
         + '">Zoe</a> separately. ABL\u2200TION runs completely on its own (with Zoe\'s AI confidence checker already built into <code>ablation zoe-re</code>). Install ABL\u2200TION alone for reverse engineering, install Zoe alone for local AI chat and desktop workflows, or install both on the same machine so they connect automatically.</p>'
@@ -3288,7 +3288,7 @@ def body_zoe(ctx: Ctx) -> str:
         '<p><strong>Zoe</strong> is a free local AI desktop app and confidence checker for Linux, macOS, and Windows. Zoe is not a new language model: it works alongside local models (Qwen, Gemma, Llama, SmolLM2) or opt-in cloud models and checks whether the AI actually knows the answer before it replies. When your local model is sure, Zoe answers right away for free; when the model is guessing or split between answers, Zoe checks a second model family or asks for more evidence instead of bluffing.</p>'
         '<p><strong>Standalone or with ABL\u2200TION:</strong> You do not have to install both. Install <strong>Zoe</strong> alone for local AI chat, voice, confidence checking (<code>zoe gate</code>), 9-Sister task routing, and research tools. Install <a href="'
         + ctx.page("ablation")
-        + '"><strong>ABL\u2200TION</strong></a> alone as a reverse-engineering tool for compiled software and firmware (Zoe\'s confidence checker is already built into <code>ablation zoe-re</code>). When both are installed on the same machine, they connect automatically. Every tool follows strict non-clinical research boundaries with zero medical clearance or sentience claims.</p>'
+        + '"><strong>ABL\u2200TION</strong></a> alone as an AI-assisted reverse engineering (AIARE) framework for compiled software and firmware (Zoe\'s confidence checker is already built into <code>ablation zoe-re</code>). When both are installed on the same machine, they connect automatically. Every tool follows strict non-clinical research boundaries with zero medical clearance or sentience claims.</p>'
         "</div>"
         '<h3 class="dm-zoe-h3">Why This Is Different</h3>'
         f"{why_diff_table}"
@@ -4166,7 +4166,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "ablation": [
         (
             "What is Ablation and what does it do?",
-            "Ablation is a standalone reverse-engineering tool for Linux, macOS, and Windows. It opens compiled programs, mobile apps, and device firmware across 39+ processor architectures without source code, helps you trace security bugs and check encryption protocols, and runs completely on your own computer without uploading private files.",
+            "Ablation is an AI-assisted reverse engineering (AIARE) framework for Linux, macOS, and Windows. It opens compiled programs, mobile apps, and device firmware across 39+ processor architectures without source code, helps you trace security bugs and check encryption protocols, and runs completely on your own computer without uploading private files.",
         ),
         (
             "How does Ablation cut paid AI token costs by over 91%?",
@@ -4190,7 +4190,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
         ),
         (
             "Do I have to install both Zoe and Ablation?",
-            "No. Each installs and runs completely standalone. Install Zoe alone for local AI chat, voice, desktop workflows, and confidence checking (zoe gate). Install Ablation alone as a local reverse-engineering tool across 39+ processor architectures (Zoe's confidence checker is already built into ablation zoe-re). If both are installed on the same machine, they connect automatically.",
+            "No. Each installs and runs completely standalone. Install Zoe alone for local AI chat, voice, desktop workflows, and confidence checking (zoe gate). Install Ablation alone as an AI-assisted reverse engineering (AIARE) framework across 39+ processor architectures (Zoe's confidence checker is already built into ablation zoe-re). If both are installed on the same machine, they connect automatically.",
         ),
         (
             "Does Zoe claim sentience or provide clinical medical advice?",
@@ -4586,7 +4586,7 @@ def header(ctx: Ctx, active_nav: str, is_dark: bool = True) -> str:
     eco_items = [
         ("Nuclide Research", "AI and security research", ctx.page("home"), False),
         ("Tools", "Research software and security tools", ctx.page("projects"), False),
-        ("ABL\u2200TION", "Reverse-engineering tool for software and firmware", ctx.page("ablation"), False),
+        ("ABL\u2200TION", "AI-assisted reverse engineering (AIARE) framework", ctx.page("ablation"), False),
         ("Zoe", "Local AI desktop app and confidence checker", ctx.page("zoe"), False),
         ("AI Security", "Attack surface research", ctx.page("ai-infra"), False),
         ("Papers", "Published research papers", f"{PAPERS_ORIGIN}/", True),
@@ -4965,7 +4965,7 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         f"- [Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.",
         f"- [Tools]({CANON_WWW}/projects): 180 security and AI research tools (public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.",
         f"- [AI Security]({CANON_WWW}/ai-infra): 37 integrated discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.",
-        f"- [ABL\u2200TION]({CANON_WWW}/ablation): Standalone reverse-engineering tool for compiled software and firmware across 39+ processor architectures, 6-layer cyber-physical stack (646/646 verified tests), security protocol checker, and built-in Zoe confidence gating (`ablation zoe-re` / `zoe-partition`, 91.26% to 95.04% token reduction). No separate Zoe install required.",
+        f"- [ABL\u2200TION]({CANON_WWW}/ablation): AI-assisted reverse engineering (AIARE) framework for compiled software and firmware across 39+ processor architectures, 6-layer cyber-physical stack (646/646 verified tests), security protocol checker, and built-in Zoe confidence gating (`ablation zoe-re` / `zoe-partition`, 91.26% to 95.04% token reduction). No separate Zoe install required.",
         f"- [Zoe]({CANON_WWW}/zoe): Standalone local AI desktop app and confidence checker (`zoe-ai 1.1.0`, `zoe gate`, `zoe bandpass`, `zoe verify-protocol`, `zoe spine`, `zoe sisters`, `zoe start`), Zoe-GEM OS v2 (55 units, 107 layers), built-in static program-analysis algorithms, 9-Sister router + Clara (:8768), 7-Equation Tomography, Qwen4-35B-A3B (:8088) confidence runtime, 108 study suites, Dorothy 3D Brain Observatory, Lab Vault redaction, assistive hardware CAD kits, and [Zoe-Master]({ZOE_MASTER_REPO}). Installs standalone or connects automatically with ABL\u2200TION.",
         f"- [Papers]({CANON_WWW}/research): Searchable archive of 41 research papers (#01-#41 plus CTM) linking HTML paper pages, Scholar pages, and searchable PDFs under 5 MB.",
         f"- [Equations]({CANON_WWW}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
