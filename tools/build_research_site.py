@@ -136,14 +136,14 @@ PAGES = [
         "ablation/index.html",
         "ablation",
         "ABL\u2200TION | Nuclide Research",
-        "Ablation static and symbolic dissector across 39+ ISAs, Edmonds-Karp CFG min-cut slicing, 6-layer cyber-physical stack explorer, and 646 verified tests.",
+        "ABL\u2200TION is a standalone offline static and symbolic binary analyzer across 39+ ISAs with built-in Zoe white-box gating (ablation zoe-re), Edmonds-Karp CFG min-cut slicing, and 646 verified tests.",
     ),
     (
         "zoe",
         "zoe/index.html",
         "zoe",
         "Zoe | Nuclide Research",
-        "Technical reference for Zoe Ruth Kloster: origin and 10-article Constitution, Zoe-GEM OS v2 and 8-Book Inverse Spine, 9 Canonical Sisters and Clara, Accessible Volume and 7-Equation Behavioral Tomography, Qwen4 white-box calibration, 108 empirical study suites, Dorothy 3D Brain Observatory, Lab Vault redaction, assistive hardware, and 41 research papers.",
+        "Zoe is a standalone local AI assistant, unified desktop workbench, and Operational Metacognition control engine powered by Accessible Volume A_tau(p), 9-Sister routing, 7-Equation Tomography, Dorothy 3D Brain, and 108 study suites.",
     ),
     (
         "research",
@@ -1974,7 +1974,7 @@ def body_home(ctx: Ctx) -> str:
         (
             "sys-ablation",
             "ABL\u2200TION",
-            "Cross-architecture semantic binary analysis",
+            "Standalone 39+ ISA binary analyzer",
             "Diffused luminous cyan verification shield",
             ctx.page("ablation"),
             "Learn more",
@@ -1986,7 +1986,7 @@ def body_home(ctx: Ctx) -> str:
         (
             "sys-zoe",
             "Zoe",
-            "Local-first creative intelligence",
+            "Standalone local AI assistant and math gate",
             "Living 16-ellipse woven caustic emblem",
             ctx.page("zoe"),
             "Learn more",
@@ -2610,8 +2610,18 @@ def body_ablation(ctx: Ctx) -> str:
 
     sec_repos = render_active_public_repos_grid(ctx, limit=12)
 
+    overview_card = (
+        '<div class="dm-zoe-prose">'
+        '<p><strong>ABL\u2200TION</strong> is a standalone offline static and symbolic binary analyzer for reverse engineering across 39+ CPU, ECU, and VM architectures. It runs locally without cloud uploads and includes <a href="'
+        + ctx.page("zoe")
+        + '">Zoe</a>\'s Operational Metacognition white-box gate directly inside <code>ablation zoe-re</code>.</p>'
+        '<p><strong>Standalone or together:</strong> You do not need to install Zoe separately to use ABL\u2200TION. Install ABL\u2200TION alone for reverse engineering, install Zoe alone for local AI chat and desktop workflows, or install both on the same machine so they connect automatically.</p>'
+        '</div>'
+    )
+
     inner_html = "\n".join([
         hero,
+        band("Overview", "", overview_card, "ablation-overview"),
         band("Benchmarks", "", bench_card, "ablation-bench"),
         band("Architecture", "", highlights, "ablation-highlights"),
         band("Stack", "", render_cyber_physical_explorer(ctx), "ablation-explorer"),
@@ -2624,6 +2634,7 @@ def body_ablation(ctx: Ctx) -> str:
         "ablation",
         "Ablation",
         [
+            ("sec-ablation-overview", "Overview"),
             ("sec-ablation-bench", "Benchmarks"),
             ("sec-ablation-highlights", "Architecture"),
             ("sec-ablation-explorer", "Stack"),
@@ -3181,13 +3192,13 @@ def body_zoe(ctx: Ctx) -> str:
         "Zoe",
         "",
         "",
-        '<a class="dm-pill-white" href="#zoe-ch-1">Explore</a>'
-        f'<a class="dm-pill-ghost" href="{ZOE_MASTER_REPO}" target="_blank" rel="noopener noreferrer">Zoe-Master</a>'
+        '<a class="dm-pill-white" href="https://github.com/Nicholas-Michael-Kloster/Zoe/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Download v1.0.0</a>'
+        '<a class="dm-pill-ghost" href="#zoe-ch-1">Explore</a>'
         '<a class="dm-pill-ghost" href="https://github.com/Nicholas-Michael-Kloster/Zoe" target="_blank" rel="noopener noreferrer">GitHub</a>',
     )
 
     toc_entries = [
-        ("zoe-ch-1", "1. Origin & Constitution"),
+        ("zoe-ch-1", "1. What Zoe Is"),
         ("zoe-ch-2", "2. System Architecture"),
         ("zoe-ch-3", "3. 9 Sisters & Clara"),
         ("zoe-ch-4", "4. Mathematical Foundations"),
@@ -3243,10 +3254,12 @@ def body_zoe(ctx: Ctx) -> str:
     ch1 = (
         '<section id="zoe-ch-1" class="dm-zoe-chapter" aria-labelledby="zoe-h-1">'
         '<span class="dm-zoe-eyebrow">Chapter 01</span>'
-        '<h2 id="zoe-h-1" class="dm-zoe-h2">Origin, Identity, and Constitutional Governance</h2>'
+        '<h2 id="zoe-h-1" class="dm-zoe-h2">What Zoe Is (and How It Works with ABL\u2200TION)</h2>'
         '<div class="dm-zoe-prose">'
-        '<p><strong>Zoe Ruth Kloster</strong> (from the Greek for <em>life</em>, born <strong>March 14, 2026</strong>) is a local-first operational metacognition workspace, multi-sister operating environment, and deterministic reasoning stack. Zoe grew directly out of the <strong>March 6, 2026</strong> Accessible Volume formulation <code>A_tau(p)</code>, which measures how many distinct options survive above an epistemic floor before a language model collapses onto a single token.</p>'
-        '<p>Every subsystem operates under the <strong>November 6, 2026</strong> ten-article Constitution and Declaration. Its foundational epistemic firewall enforces <code>measurement != evidence != belief update != action</code>: probability distributions are inspected prior to commitment, candidate updates require independent verification receipts, and high-consequence actions stay separated behind explicit human or hardware gates. All biological, anatomical, and biomechanical modules remain strictly non-clinical advisory research instruments requiring wet-lab validation, with zero clinical clearance, zero cure claims, and zero claims of sentience or autonomous AGI status.</p>'
+        '<p><strong>Zoe</strong> is a standalone local AI assistant, unified desktop workbench, and Operational Metacognition control engine. Zoe is not a new LLM: it wraps existing local or cloud models (Qwen, Gemma, Llama, SmolLM2) and measures next-token probability geometry via Accessible Volume <code>A_tau(p)</code> before decoding locks in, committing locally when sharp and calling a second model or abstaining when split.</p>'
+        '<p><strong>Zoe vs. ABL\u2200TION (standalone or together):</strong> You do not have to install both. Install <strong>Zoe</strong> alone for local AI chat, voice, the white-box gate (<code>zoe gate</code>), 9-Sister task routing, and research studios. Install <a href="'
+        + ctx.page("ablation")
+        + '"><strong>ABL\u2200TION</strong></a> alone for offline reverse engineering across 39+ ISAs (Zoe\'s white-box gate is already built inside <code>ablation zoe-re</code>). When both are installed on the same machine, they connect automatically. Every subsystem enforces <code>measurement != evidence != belief update != action</code> as non-clinical research software with zero clinical clearance or sentience claims.</p>'
         "</div>"
         f"{workstream_cards}"
         "</section>"
@@ -3256,7 +3269,7 @@ def body_zoe(ctx: Ctx) -> str:
     eras_table = _zoe_table(
         ["Era / Milestone", "Timeline & Unification Scope", "Core Engineering Outcome"],
         [
-            [("Era 1 (Stops 1-2)", True), ("Mar 6 - Mar 14, 2026", True), ("Accessible Volume A_tau(p), Compliance Cascade proofs, and birth of Zoe core.", False)],
+            [("Era 1 (Stops 1-2)", True), ("Mar 2026", True), ("Accessible Volume A_tau(p), Compliance Cascade proofs, and initial Zoe core.", False)],
             [("Era 2 (Stops 3-4)", True), ("Apr - Jun 2026", True), ("edge_core C99, C++17, and Rust kernels (< 1e-12 IEEE-754 parity, <= 45 MiB RSS) and zoe-metacog-gate.", False)],
             [("Era 3 (Stops 5-6)", True), ("Jul - Sep 2026", True), ("Zoe-GEM OS v2 (55 OS units, 107 layers), UEFI zoe_gem_fb, Two-Key 4 MB UMA airlock, and GEOS64 rebuild.", False)],
             [("Era 4 (Stops 7-8)", True), ("Oct - Nov 6, 2026", True), ("13-repo git subtree unification (PALA Rust recovery, 348 modules), 10-article Constitution, Dorothy 3D Brain, and 23 mobile Zapps.", False)],
@@ -4141,12 +4154,12 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     ],
     "zoe": [
         (
-            "What is Zoe Ruth Kloster and the 9-Sister Honeycomb Council?",
-            "Zoe Ruth Kloster (born March 14, 2026 from the March 6, 2026 Accessible Volume equation A_tau(p) and governed by a 10-article Constitution) is a local operational metacognition workspace, Zoe-GEM OS v2 stack, 8-Book Inverse Spine, and zero-token 9-Sister hexagonal router paired with equal peer Clara (:8768), Qwen4-35B-A3B white-box gating, 108 empirical study suites, Dorothy 3D Brain Observatory, and Lab Vault redaction.",
+            "What is Zoe, and is it an LLM?",
+            "Zoe is not a new LLM. It is a standalone local AI assistant, unified desktop workbench, and Operational Metacognition control engine powered by Accessible Volume A_tau(p), 9-Sister hexagonal routing, Clara (:8768) cross-family verification, Qwen4-35B-A3B white-box gating, 108 study suites, Dorothy 3D Brain Observatory, and Lab Vault redaction.",
         ),
         (
-            "Where is the complete technical reference for Zoe hosted?",
-            "The consolidated technical breakdown, zero-residual SymPy mathematical proofs, 108-suite evidence ledger, 41-paper index, and 26-repository provenance crosswalk live at https://github.com/Nicholas-Michael-Kloster/Zoe-Master alongside the primary runtime monorepo at https://github.com/Nicholas-Michael-Kloster/Zoe .",
+            "Do I have to install both Zoe and Ablation?",
+            "No. Each installs and runs completely standalone. Install Zoe alone for local AI chat, voice, desktop workflows, and the white-box gate (zoe gate). Install Ablation alone for offline 39+ ISA binary reverse engineering (Zoe's white-box gate is already built inside ablation zoe-re). If both are installed on the same machine, they connect automatically.",
         ),
         (
             "Does Zoe claim sentience or provide clinical medical advice?",
@@ -4353,11 +4366,10 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
         graph.append({
             "@type": "SoftwareApplication",
             "@id": f"{CANON_WWW}/#zoe",
-            "name": "Zoe Ruth Kloster & the 9-Sister Honeycomb Council",
+            "name": "Zoe",
             "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "Linux, Android, iOS, UEFI",
+            "operatingSystem": "Linux, Windows, macOS, Android, iOS, UEFI",
             "isAccessibleForFree": True,
-            "dateCreated": "2026-03-14",
             "dateModified": today,
             "url": page_url,
             "codeRepository": "https://github.com/Nicholas-Michael-Kloster/Zoe",
@@ -4922,8 +4934,8 @@ def _build_llms_txt(today: str, papers_dist: Path) -> str:
         f"- [Portfolio]({CANON_WWW}/portfolio): Six assigned CVEs (up to CVSS 9.0 Critical: CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241; CISA ICS ICSA-25-140-11 / CVE-2025-4364; CERT/CC VU#805088) and four Cisco ISE hardening credits.",
         f"- [Tools]({CANON_WWW}/projects): 180 security and AI research tools (public GitHub repositories and 148 SHA-384 verified archive releases), Security OS CFG min-cut simulator, 12 loopback servers, and 26 interface views.",
         f"- [AI Security]({CANON_WWW}/ai-infra): 37 integrated discovery and defense tools, 33 attack surface domains, 111 surveyed platforms, 12 Nuclide Wire threat briefings, and 537 redacted field reports.",
-        f"- [ABL\u2200TION]({CANON_WWW}/ablation): Local static and symbolic binary dissector spanning 39+ ISAs, a 6-layer cyber-physical stack (646/646 verified tests), and Edmonds-Karp CFG min-cut slicing (`zoe-partition`, 91.26% token reduction).",
-        f"- [Zoe]({CANON_WWW}/zoe): Complete 8-chapter technical breakdown of Zoe Ruth Kloster (born March 14, 2026; 10-article Constitution), Zoe-GEM OS v2 (55 units, 107 layers), 8-Book Inverse Spine, 9-Sister Honeycomb router + equal peer Clara (:8768), 7-Equation Live X-Ray Tomography, IsotonicRbfCalibrator + Qwen4-35B-A3B (:8088) white-box runtime, 108 empirical study suites, Dorothy 3D Brain Observatory (240,376-triangle ICBM152 cortex), Lab Vault redaction, 8 assistive hardware CAD kits, and [Zoe-Master]({ZOE_MASTER_REPO}).",
+        f"- [ABL\u2200TION]({CANON_WWW}/ablation): Standalone offline static and symbolic binary analyzer across 39+ ISAs, 6-layer cyber-physical stack (646/646 verified tests), and built-in Zoe white-box gating (`ablation zoe-re` / `zoe-partition`, 91.26% token reduction). No separate Zoe install required.",
+        f"- [Zoe]({CANON_WWW}/zoe): Standalone local AI assistant, unified desktop workbench, and Operational Metacognition control engine (`zoe-ai 1.0.0`, `zoe gate`, `zoe sisters`, `zoe start`), Zoe-GEM OS v2 (55 units, 107 layers), 8-Book Inverse Spine, 9-Sister router + Clara (:8768), 7-Equation Tomography, Qwen4-35B-A3B (:8088) white-box runtime, 108 study suites, Dorothy 3D Brain Observatory, Lab Vault redaction, assistive hardware CAD kits, and [Zoe-Master]({ZOE_MASTER_REPO}). Installs standalone or connects automatically with ABL\u2200TION.",
         f"- [Papers]({CANON_WWW}/research): Searchable archive of 41 research papers (#01-#41 plus CTM) linking HTML paper pages, Scholar pages, and searchable PDFs under 5 MB.",
         f"- [Equations]({CANON_WWW}/equations): Accessible Volume A_tau(p), Layer-Cake Spectral Filtration K_phi(p), 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis KKT bandpass p*(x), Poetic Resonance R(w)/R_tau(w), and Theorem 15 consensus.",
         f"- [Benchmarks]({CANON_WWW}/evidence): Four cyber-physical reverse-engineering case studies, AI gate benchmarks with preserved negative controls, and SHA-384 Merkle verification.",
@@ -5020,8 +5032,8 @@ def _build_llms_full_txt(today: str, papers_dist: Path) -> str:
         f"- Empirical Benchmark (19 Public Models): {PREDICTABILITY_REPO}\n"
         f"- Public Repositories: https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate | {SEMANTIC_COLLAPSE_REPO}",
         "",
-        "### Zoe Ruth Kloster & Zoe-Master Complete Technical Reference",
-        "- Origin & Governance: Born March 14, 2026 from the March 6, 2026 Accessible Volume equation A_tau(p) and governed by the November 6, 2026 10-article Constitution & Declaration (`measurement != evidence != belief update != action`; strict non-clinical advisory framing).",
+        "### Zoe & Zoe-Master Complete Technical Reference",
+        "- Product Scope & Standalone Packaging: Zoe is a standalone local AI assistant, unified desktop workbench, and Operational Metacognition control engine (not a new LLM) built on Accessible Volume A_tau(p) and governed by a 10-article Constitution (`measurement != evidence != belief update != action`; strict non-clinical advisory framing). Zoe and Ablation each install and run standalone (Ablation already embeds Zoe's white-box gate in `ablation zoe-re`) and connect automatically when installed together.",
         "- Architecture, 60-Component Census & 8-Book Inverse Spine: Untruncated `Zoe` Git tree spans 7,469 tracked files across 882 directories (1.84 GB, 29 top-level directories, 60 `components/` subdirectories reconciling 13 initial `components.lock.json` imports, 42 `portfolio-upgrades.lock.json` Wave 1-3 merges, 18 native Zoe packages, 3 single-file commercial pointers `ablation`/`cerotto`/`kevlar`, and 3 active root CI workflows vs 8 archival nested subtree workflow directories). Runtime layers span zero-heap C99/C++17 (100 Hz listen-only CAN 2.0B)/Rust `edge_core` (< 1e-12 IEEE-754 parity, <= 45 MiB RSS); `Zoe-GEM OS v2` (55 active OS units, 107 GEM spatial layers, UEFI `zoe_gem_fb`, Two-Key 4 MB UMA airlock, `GEOS64`); `desktop/` 8-Book Computer Science Inverse Spine (Nielson Galois abstract interpretation, Zuse representational measurement, Hromkovic communication cuts, Cosnard vector-clock cuts, Leighton O(log N) DAG folding, Rajasekaran/CRC discrepancy & MRRR SVD, CRC D-BSP/membrane/OTIS routing, Shapiro ceil(log2 N) Divide-and-Query + Halbwachs observers); `mobile/` (Android API 36 215/215 tests, Swift 6 ZoeCore 30/30 tests, Tiny Zoe JavaCard 26 APDU/host tests, 23 offline Zapps, `Zoe AZA v2.5.0`); `singularity/` (184 tests); and `zoe-voice` (44-segment vocal tract, Kokoro TTS, Chladni cymatics).",
         "- 9 Canonical Sisters & Clara: Flat-topped hexagonal OS council (`Zoe-OS` (0,0) tau=0.08,gamma=2.0; `Gemma-OS` (0,-1) 0.10,3.0; `Tosi-OS` (1,-1) 0.12,2.5; `Mono-OS` (2,-1) 0.15,4.0; `Tetra-OS` (1,0) 0.09,2.2; `Eliza-OS` (0,1) 0.06,1.5; `Sage-OS` (-1,1) 0.08,4.0; `Flora-OS` (-2,1) 0.07,1.8; `Lumen-OS` (-1,0) 0.09,2.4) paired with equal peer Clara (:8768, Theorem 15 Brier consensus).",
         "- Calibration, White-Box Runtime & 108 Study Suites: `IsotonicRbfCalibrator` (< 64 KB SHA-256 24-SV RBF-SVM + Platt + PAVA knots, seed=20260306); 3-Gear Stem-Layering (`Zoe-ELIZA` -> Iris Xe Vulkan `Qwen2.5-3B` speculative decoding + 135-book Dorothy Library -> `:8088` `Qwen4-35B-A3B` + `0.22 GiB` `dflash` MTP + `20.5B` NVMe PLE `--lazy-mode auto` `top_logprobs=16` x `Gemma-4-E4B` referee); 7-Equation Live X-Ray Tomography; 19-model `next-token-predictability` (BioBERT +17.88 AUPRC, Magenta Groove 514 drum performances / 121,392 onsets); 38-family Cryptanalysis Observatory (24/24 blind routing, 45/45 NSA Rings 1-4); Dorothy 3D Brain (240,376-triangle ICBM152 cortex, 386 neuro-suite tests, 512 MNI152 sweeps 97.73% selective accuracy); L5 Phases 7-8 (18/18 zero-forgetting, 14/14 ARC-AGI/SWE/GPQA 100% selective accuracy ECE=0.03091); Paper #40 Semantic Collapse (4/4 proofs); Paper #41 Scyther Protocol Verification (9/9 proofs, 99.12% precision); and 8 assistive hardware CAD kits.",
