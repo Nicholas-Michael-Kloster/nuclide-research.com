@@ -93,7 +93,8 @@
     for (var j = 0; j < rows.length; j += 1) {
       var tile = makeEl("div", "eq-metric-tile");
       tile.appendChild(makeEl("span", "eq-metric-label", rows[j].label));
-      tile.appendChild(makeEl("strong", "eq-metric-value", rows[j].value));
+      var valCls = "eq-metric-value" + (rows[j].tone ? (" is-" + rows[j].tone) : "");
+      tile.appendChild(makeEl("strong", valCls, rows[j].value));
       grid.appendChild(tile);
     }
     container.appendChild(grid);
@@ -466,14 +467,14 @@
           mood: "slide-1",
           tag: "EQ-01 & EQ-06 \u00b7 Accessible Volume & Quartic Sharpness",
           eq: ["A", { sub: "\u03c4" }, "(p) = \u2211 1[p(x) > \u03c4]   \u00b7   M", { sub: "4" }, { sup: "1/4" }, "(p) = \u2016p\u2016", { sub: "4" }],
-          row1Label: "Shannon H(p) on 65% winner (N=151,936)",
+          row1Label: "Shannon H(p) on 65% winner (N = 151,936)",
           row1W: 380,
           row1Color: "#F28B82",
           row1Val: "6.96 bits (4.39x)",
-          row2Label: "Accessible Volume A_0.05 & Quartic Sharpness",
+          row2Label: "Accessible Volume A\u2080.\u2080\u2085 & Quartic Sharpness",
           row2W: 118,
           row2Color: "#4285F4",
-          row2Val: "A = 1 | Phi_4 = 0.6500 (LOCAL COMMIT)",
+          row2Val: "A = 1 \u00b7 \u03a6\u2084 = 0.6500 \u00b7 Local Commit",
           foot: "3-way tie H = 1.585 bits; Shannon panics 4.39x while quartic stays invariant.",
           kpis: [
             { v: "4.39x", l: "Shannon false panic" },
@@ -485,14 +486,14 @@
           mood: "slide-2",
           tag: "EQ-09 \u2218 EQ-15 \u00b7 Cluster-Quotiented Bandpass KKT",
           eq: ["P*(C", { sub: "c" }, ") = clip([(\u03b1\u22121)(Q", { sub: "c" }, "\u2212\u03bc*)/(\u03b1\u03bb)]", { sub: "+" }, { sup: "1/(\u03b1\u22121)" }, ", 0, \u03c4", { sub: "max" }, ")"],
-          row1Label: "Softmax Closed Loop (T=1.0, 300 rounds)",
+          row1Label: "Softmax Closed Loop (T = 1.0, 300 rounds)",
           row1W: 34,
           row1Color: "#F28B82",
-          row1Val: "Vendi 0.370 | 45.85% tail leak",
-          row2Label: "Cluster Bandpass KKT + Bicameral Gate (EQ-09 o EQ-15)",
+          row1Val: "Vendi 0.370 \u00b7 45.85% tail leak",
+          row2Label: "Cluster Bandpass KKT + Bicameral Gate (EQ-09 \u2218 EQ-15)",
           row2W: 316,
           row2Color: "#34A853",
-          row2Val: "Vendi 5.855 | 0.00% tail leak",
+          row2Val: "Vendi 5.855 \u00b7 0.00% tail leak",
           foot: "Bicameral Gate halts dead closed loops (96.3% cut) to trigger retrieval.",
           kpis: [
             { v: "0.00%", l: "Sub-floor tail leak" },
@@ -507,11 +508,11 @@
           row1Label: "Open-Loop Autoregressive Baseline (3,000 trials)",
           row1W: 310,
           row1Color: "#F28B82",
-          row1Val: "42.2% unsafe | 31.2% acc",
+          row1Val: "42.2% unsafe \u00b7 31.2% acc",
           row2Label: "Closed-Loop Operational Metacognition Gate",
           row2W: 38,
           row2Color: "#34A853",
-          row2Val: "4.0% unsafe | 93.2% acc",
+          row2Val: "4.0% unsafe \u00b7 93.2% acc",
           foot: "Separates measurement, evidence, belief update, and action before commit.",
           kpis: [
             { v: "93.20%", l: "Six-tier routing accuracy" },
@@ -523,15 +524,15 @@
           mood: "slide-3",
           tag: "THM-15 & Theorem 4 \u00b7 Kloster-Jensen Consensus",
           eq: ["D", { sub: "K" }, " = M\u0304", { sub: "2" }, " \u2212 M", { sub: "2" }, "(p\u0304),   P", { sub: "maj" }, "(err) \u2212 p = p(1\u2212p)(2p\u22121) > 0"],
-          row1Label: "3 Same-Backbone Debug Clones (p=0.70, D_3=0)",
+          row1Label: "3 Same-Backbone Debug Clones (p = 0.70, D\u2083 = 0)",
           row1W: 310,
           row1Color: "#F28B82",
           row1Val: "78.4% error (+8.4 pts)",
           row2Label: "Cross-Family THM-15 + Counterfactual Audit (EQ-16)",
           row2W: 112,
           row2Color: "#4285F4",
-          row2Val: "D_K > 0.21 | blind spots flagged",
-          foot: "Theorem 4: 3-voter clone majority amplifies error by p(1-p)(2p-1) > 0.",
+          row2Val: "D_K > 0.21 \u00b7 blind spots flagged",
+          foot: "Theorem 4: 3-voter clone majority amplifies error by p(1 \u2212 p)(2p \u2212 1) > 0.",
           kpis: [
             { v: "70% \u2192 78.4%", l: "Clone error amplification" },
             { v: "D_K > 0", l: "Cross-family tension" },
@@ -965,8 +966,9 @@
       var markovCap = Math.max(1, Math.ceil(1 / Math.max(tau, 1e-6)) - 1);
       var gatePass = aGate016 === 1 && phi4 >= 0.60;
       var gateVerdict = gatePass
-        ? "COMMIT_LOCAL_ZERO_COST"
-        : (aGate016 === 0 ? "ABSTAIN_DIFFUSE_FIELD" : "ESCALATE_EDMONDS_KARP_CRUX");
+        ? "Commit Local ($0)"
+        : (aGate016 === 0 ? "Abstain (Diffuse Field)" : "Escalate (Min-Cut Crux)");
+      var gateTone = gatePass ? "good" : (aGate016 === 0 ? "warn" : "accent");
 
       return {
         totalN: totalN,
@@ -978,6 +980,7 @@
         hBits: hBits,
         markovCap: markovCap,
         gateVerdict: gateVerdict,
+        gateTone: gateTone,
         plotBars: plotBars
       };
     }
@@ -992,16 +995,16 @@
       renderMetricsOutput(
         volOut,
         [
-          { label: "A_tau(p)", value: String(res.aTau) + " (N=" + res.totalN.toLocaleString("en-US") + ")" },
-          { label: "A_tilde_tau(p)", value: res.aTilde.toFixed(6) },
-          { label: "A_smooth(p; tau, 0.02)", value: res.aSmooth.toFixed(4) },
-          { label: "M_2(p) Purity", value: res.m2.toFixed(6) },
-          { label: "M_4^(1/4) Sharpness", value: res.phi4.toFixed(6) },
-          { label: "Shannon H(p)", value: res.hBits.toFixed(4) + " bits" },
-          { label: "Markov Ceiling", value: "<= " + String(res.markovCap) },
-          { label: "White-Box Gate (tau=0.16, Phi4>=0.60)", value: res.gateVerdict }
+          { label: "Accessible Volume A\u03c4(p)", value: String(res.aTau) + "  (N = " + res.totalN.toLocaleString("en-US") + ")", tone: "accent" },
+          { label: "Normalized Volume \u00c3\u03c4(p)", value: res.aTilde.toFixed(6) },
+          { label: "Smooth Surrogate A(\u03c4, 0.02)", value: res.aSmooth.toFixed(4) },
+          { label: "Quadratic Purity M\u2082(p)", value: res.m2.toFixed(6) },
+          { label: "Quartic Sharpness M\u2084\u00b9\u2044\u2074", value: res.phi4.toFixed(6), tone: res.phi4 >= 0.60 ? "good" : "" },
+          { label: "Shannon Entropy H(p)", value: res.hBits.toFixed(4) + " bits" },
+          { label: "Markov Ceiling", value: "\u2264 " + String(res.markovCap) },
+          { label: "White-Box Gate (\u03c4 = 0.16, \u03a6\u2084 \u2265 0.60)", value: res.gateVerdict, tone: res.gateTone }
         ],
-        "Compare tail100k (65% winner over 100,000 tail tokens: H=6.759 bits, Phi_4=0.6500) vs tie3 (H=1.585 bits, Phi_4=0.4387) to see the 4.26x Shannon inversion resolved by M_4^(1/4)."
+        "Compare tail100k (65% winner over 100,000 tail tokens: H = 6.759 bits, \u03a6\u2084 = 0.6500) vs tie3 (H = 1.585 bits, \u03a6\u2084 = 0.4387) to see the 4.26x Shannon inversion resolved by M\u2084\u00b9\u2044\u2074."
       );
     }
 
@@ -1148,12 +1151,12 @@
       renderMetricsOutput(
         bandOut,
         [
-          { label: "K_band(p*)", value: sol.kBand.toFixed(6) },
-          { label: "Active Support (A_{tau_min})", value: String(sol.aTauMin) + " / " + String(qualities.length) },
-          { label: "Tail Leak (< tau_min)", value: (sol.tailLeak * 100).toFixed(2) + "%" },
-          { label: "Lagrange Multiplier mu*", value: sol.muStar.toFixed(5) },
-          { label: "ABSTAIN_AND_WIDEN", value: sol.abstain ? "TRIGGERED (ABSTAIN)" : "PASS (IN BAND)" },
-          { label: "p*(x) Allocation", value: "[" + vecStr + "]" }
+          { label: "Bandpass Objective K_band(p*)", value: sol.kBand.toFixed(6), tone: "accent" },
+          { label: "Active Support A(\u03c4_min)", value: String(sol.aTauMin) + " / " + String(qualities.length) },
+          { label: "Tail Leak (< \u03c4_min)", value: (sol.tailLeak * 100).toFixed(2) + "%", tone: sol.tailLeak === 0 ? "good" : "warn" },
+          { label: "Lagrange Multiplier \u03bc*", value: sol.muStar.toFixed(5) },
+          { label: "Bandpass Gate", value: sol.abstain ? "Abstain & Widen" : "In Band \u00b7 0% Leak", tone: sol.abstain ? "warn" : "good" },
+          { label: "Optimal Policy p*(x)", value: "[" + vecStr + "]" }
         ],
         "Utility vector Q = [2.40, 1.85, 1.40, 0.95, 0.45, 0.10]. Exact KKT residual: " + sol.kktResidual.toExponential(2) + "."
       );
@@ -1307,20 +1310,21 @@
       var goldilocksNorm = (sVal / sStar) * Math.exp(1 - sVal / sStar);
       var rScore = Math.exp(-0.22 * hMeter) * chillPeak * dH * (1 + 0.45 * phiVoice);
       var regime = sVal < 4.2
-        ? "CLICHE_UNDER_SURPRISAL"
-        : (sVal <= 9.2 && goldilocksNorm >= 0.82 ? "CHILL_PEAK_BAND" : "HIGH_SURPRISAL_DRIFT");
+        ? "Cliche Under-Surprisal"
+        : (sVal <= 9.2 && goldilocksNorm >= 0.82 ? "Chill Peak Band" : "High-Surprisal Drift");
+      var regimeTone = regime === "Chill Peak Band" ? "good" : "warn";
 
       drawGoldilocksSvg(resSvg, sVal, sStar);
 
       renderMetricsOutput(
         resOut,
         [
-          { label: "Poetic Resonance R(w)", value: rScore.toFixed(4) },
-          { label: "Chill Peak S*exp(1 - S/6.8)", value: chillPeak.toFixed(4) },
+          { label: "Poetic Resonance R(w)", value: rScore.toFixed(4), tone: "accent" },
+          { label: "Chill Peak S\u00b7exp(1 \u2212 S/6.8)", value: chillPeak.toFixed(4) },
           { label: "Goldilocks Gain G(S; 6.8)", value: (goldilocksNorm * 100).toFixed(1) + "%" },
-          { label: "Regime Verdict", value: regime }
+          { label: "Regime Verdict", value: regime, tone: regimeTone }
         ],
-        "Goldilocks surprisal peak S* = 6.8 bits maximizes Chill Peak (6.8000 / 100.0%) with meter penalty lambda = 0.22 and voice gain gamma = 0.45."
+        "Goldilocks surprisal peak S* = 6.8 bits maximizes Chill Peak (6.8000 / 100.0%) with meter penalty \u03bb = 0.22 and voice gain \u03b3 = 0.45."
       );
     }
 
@@ -1448,21 +1452,21 @@
       var residual = Math.abs(m2Mean - (m2Bar + dk));
       var echoFlag = dk < 0.002;
       var verdict = echoFlag
-        ? "ECHO_CHAMBER_WARNING (D_K = 0)"
-        : (m2Bar >= 0.22 ? "COORDINATE_CONSENSUS" : "DIVERSE_EXPLORATION");
+        ? "Echo-Chamber Warning (D_K = 0)"
+        : (m2Bar >= 0.22 ? "Coordinated Consensus" : "Diverse Exploration");
 
       drawConsensusSvg(consSvg, m2Mean, m2Bar, dk);
 
       renderMetricsOutput(
         consOut,
         [
-          { label: "Mean Purity M2_bar", value: m2Mean.toFixed(6) },
-          { label: "Consensus Purity M2(p_bar)", value: m2Bar.toFixed(6) },
-          { label: "Brier Disagreement D_K", value: dk.toFixed(6) },
-          { label: "Echo-Chamber Flag", value: echoFlag ? "TRUE (COLLAPSED)" : "FALSE (HEALTHY)" },
-          { label: "Theorem 15 Verdict", value: verdict }
+          { label: "Mean Purity M\u0304\u2082", value: m2Mean.toFixed(6) },
+          { label: "Consensus Purity M\u2082(p\u0304)", value: m2Bar.toFixed(6), tone: "accent" },
+          { label: "Brier Disagreement D_K", value: dk.toFixed(6), tone: echoFlag ? "warn" : "good" },
+          { label: "Echo-Chamber Check", value: echoFlag ? "Collapsed (D_K = 0)" : "Healthy Divergence", tone: echoFlag ? "warn" : "good" },
+          { label: "Theorem 15 Verdict", value: verdict, tone: echoFlag ? "warn" : "good" }
         ],
-        "Exact identity |M2_bar - (M2(p_bar) + D_K)| = " + residual.toExponential(2) + " across k=" + String(k) + " models."
+        "Exact identity |M\u0304\u2082 \u2212 (M\u2082(p\u0304) + D_K)| = " + residual.toExponential(2) + " across k = " + String(k) + " models."
       );
     }
 
@@ -1841,14 +1845,14 @@
         renderMetricsOutput(
           kongOut,
           [
-            { label: "Cluster KKT Late V_{tau,t}", value: simClust.lateV.toFixed(2) + " clusters" },
-            { label: "Cluster KKT Tail Leak", value: simClust.lateTailPct.toFixed(2) + "%" },
-            { label: "Token KKT (Synonym Bypass)", value: simTok.lateV.toFixed(2) + " clusters" },
-            { label: "Softmax Late V_{tau,t}", value: simSoft.lateV.toFixed(2) + " clusters" },
-            { label: "Bicameral Gate Halt Round", value: simSoft.haltRound ? ("Round " + simSoft.haltRound + " / 300") : "No Halt" },
-            { label: "Wasted Loop Tokens Saved", value: savedPct.toFixed(1) + "%" }
+            { label: "Cluster KKT Late V(\u03c4, t)", value: simClust.lateV.toFixed(2) + " clusters", tone: "good" },
+            { label: "Cluster KKT Tail Leak", value: simClust.lateTailPct.toFixed(2) + "%", tone: "good" },
+            { label: "Token KKT (Synonym Bypass)", value: simTok.lateV.toFixed(2) + " clusters", tone: "warn" },
+            { label: "Softmax Late V(\u03c4, t)", value: simSoft.lateV.toFixed(2) + " clusters", tone: "warn" },
+            { label: "Bicameral Gate Halt", value: simSoft.haltRound ? ("Round " + simSoft.haltRound + " / 300") : "No Halt", tone: "accent" },
+            { label: "Wasted Loop Tokens Saved", value: savedPct.toFixed(1) + "%", tone: "good" }
           ],
-          "Guaranteed meaning clusters >= ceil(1/tau_max) = " + Math.ceil(1 / tmax - 1e-9) +
+          "Guaranteed meaning clusters \u2265 ceil(1 / \u03c4_max) = " + Math.ceil(1 / tmax - 1e-9) +
           ". Softmax lexical coverage reached " + simSoft.lexPct.toFixed(1) + "% despite semantic collapse."
         );
       }
@@ -2163,14 +2167,25 @@
       var cLead = sisterMap[lead] ? sisterMap[lead].coords : [0, 0];
       var cSup = sisterMap[support] ? sisterMap[support].coords : [0, 0];
       var cVer = sisterMap[verifier] ? sisterMap[verifier].coords : [2, -1];
+      var nLead = sisterMap[lead] ? sisterMap[lead].name : lead;
+      var nSup = sisterMap[support] ? sisterMap[support].name : support;
+      var nVer = sisterMap[verifier] ? sisterMap[verifier].name : verifier;
 
-      routeOut.textContent = [
-        "Honeycomb 3-chair council assignment (0 tokens):",
-        "  Lead chair     : " + lead + " (" + cLead[0] + ", " + cLead[1] + ") [score=" + scores[0].score.toFixed(1) + "]",
-        "  Support chair  : " + support + " (" + cSup[0] + ", " + cSup[1] + ") [d_hex=" + hexDist(cLead, cSup) + "]",
-        "  Verifier chair : " + verifier + " (" + cVer[0] + ", " + cVer[1] + ") [d_hex=" + hexDist(cLead, cVer) + "]",
-        "  Guardrails     : advisory_only=True | tokens_used=0 | external_calls=0"
-      ].join("\n");
+      clearNode(routeOut);
+      function addSeat(cls, roleLbl, title, metaTxt) {
+        var box = makeEl("div", "hc-seat-card " + cls);
+        box.appendChild(makeEl("span", "hc-seat-role", roleLbl));
+        box.appendChild(makeEl("strong", "hc-seat-name", title));
+        box.appendChild(makeEl("span", "hc-seat-meta", metaTxt));
+        routeOut.appendChild(box);
+      }
+      addSeat("is-lead", "Lead Chair", nLead, "(" + cLead[0] + ", " + cLead[1] + ") \u00b7 score " + scores[0].score.toFixed(1));
+      addSeat("is-support", "Support Chair", nSup, "(" + cSup[0] + ", " + cSup[1] + ") \u00b7 d_hex = " + hexDist(cLead, cSup));
+      addSeat("is-verifier", "Verifier Chair", nVer, "(" + cVer[0] + ", " + cVer[1] + ") \u00b7 d_hex = " + hexDist(cLead, cVer));
+      var guard = makeEl("div", "hc-seat-guard");
+      guard.appendChild(makeEl("strong", "", "0 cloud tokens"));
+      guard.appendChild(makeEl("span", "", "advisory_only=True"));
+      routeOut.appendChild(guard);
     }
 
     if (routeBtn) routeBtn.addEventListener("click", function () { routeMission(false); });
@@ -2870,9 +2885,16 @@
         topRow.appendChild(makeEl("strong", "", String(seg.count)));
         row.appendChild(topRow);
         var track = makeEl("div", "arsenal-track");
-        var fillW = Math.max(6, Math.round((seg.count / maxCnt) * 200));
+        var fillW = Math.max(8, Math.round((seg.count / maxCnt) * 200));
+        var gradId = "ars-g-" + String(bi);
         var svgBar = makeSvgEl("svg", { viewBox: "0 0 200 10", width: "200", height: "10", preserveAspectRatio: "none", "aria-hidden": "true" });
-        svgBar.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: fillW, height: 10, "class": "arsenal-fill" }));
+        var defsB = makeSvgEl("defs", {});
+        var lgB = makeSvgEl("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "1", y2: "0" });
+        lgB.appendChild(makeSvgEl("stop", { offset: "0%", "stop-color": "#2563EB" }));
+        lgB.appendChild(makeSvgEl("stop", { offset: "100%", "stop-color": "#60A5FA" }));
+        defsB.appendChild(lgB);
+        svgBar.appendChild(defsB);
+        svgBar.appendChild(makeSvgEl("rect", { x: 0, y: 0, width: fillW, height: 10, rx: 5, fill: "url(#" + gradId + ")", "class": "arsenal-fill" }));
         track.appendChild(svgBar);
         row.appendChild(track);
         bGrid.appendChild(row);
@@ -3231,11 +3253,16 @@
       clearNode(wiresTabs);
       for (var wIdx = 0; wIdx < infra.wires.length; wIdx += 1) {
         (function (index, wObj) {
-          var btn = makeEl("button", index === 0 ? "filter-pill is-active" : "filter-pill", (index + 1) + ". " + wObj.topic + ": " + wObj.title);
+          var btn = makeEl("button", index === 0 ? "wire-selector-btn is-active" : "wire-selector-btn");
           btn.type = "button";
           btn.setAttribute("role", "tab");
           btn.setAttribute("aria-selected", index === 0 ? "true" : "false");
           btn.setAttribute("tabindex", index === 0 ? "0" : "-1");
+          btn.appendChild(makeEl("span", "wire-selector-num", String(index + 1).padStart(2, "0")));
+          var meta = makeEl("span", "wire-selector-meta");
+          meta.appendChild(makeEl("span", "wire-selector-topic", wObj.topic));
+          meta.appendChild(makeEl("span", "wire-selector-title", wObj.title));
+          btn.appendChild(meta);
           btn.addEventListener("click", function () { selectWire(index, false); });
           btn.addEventListener("keydown", function (ev) {
             var nxt = -1;

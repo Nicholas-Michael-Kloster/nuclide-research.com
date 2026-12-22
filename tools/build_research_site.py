@@ -1632,7 +1632,6 @@ def _wrap_deepmind_subpage(
     toc_items: list[tuple[str, str]],
     inner_html: str,
 ) -> str:
-    md_href = f"{ctx.up}llms-full.txt"
     pills = "".join(
         f'<a class="dm-sub-pill' + (' is-active' if idx == 0 else "") + f'" href="#{esc(anchor)}">{esc(lbl)}</a>'
         for idx, (anchor, lbl) in enumerate(toc_items)
@@ -1643,6 +1642,12 @@ def _wrap_deepmind_subpage(
         '</div>'
     ) if toc_items else ""
 
+    # Inject clean DeepMind centered eyebrow inside .dm-gemma-hero-inner (replacing cluttered top breadcrumb/llms pill bar)
+    eyebrow = f'<span class="dm-gemma-eyebrow">{esc(page_label)}</span>'
+    inner_marker = '<div class="dm-gemma-hero-inner">'
+    if inner_marker in inner_html:
+        inner_html = inner_html.replace(inner_marker, inner_marker + eyebrow, 1)
+
     # Insert the floating Gemma section pill bar directly after the Hero section when present
     hero_marker = "</section>"
     pos = inner_html.find(hero_marker)
@@ -1652,16 +1657,7 @@ def _wrap_deepmind_subpage(
     else:
         assembled = pill_bar + "\n" + inner_html
 
-    return (
-        '<div class="dm-subpage-shell">'
-        '<div class="dm-breadcrumb-row">'
-        f'<nav class="dm-breadcrumb" aria-label="Breadcrumb"><a href="{ctx.page("home")}">Research</a><span>&rsaquo;</span><span>{esc(page_label)}</span></nav>'
-        '<div class="dm-breadcrumb-actions">'
-        f'<a class="dm-markdown-pill" href="{esc(md_href)}" target="_blank" rel="noopener noreferrer">llms-full.txt</a>'
-        '</div></div>'
-        + assembled
-        + '</div>'
-    )
+    return '<div class="dm-subpage-shell">\n' + assembled + '\n</div>'
 
 
 def _wrap_docs_shell(
@@ -2341,7 +2337,7 @@ def body_ai_infra(ctx: Ctx) -> str:
     )
 
     wires_section = (
-        '<div class="filter-bar"><div id="ai-wires-tabs" class="filter-pills" role="tablist" aria-label="Select Nuclide Wire"></div></div>'
+        '<div class="filter-bar wire-selector-bar"><div id="ai-wires-tabs" class="wire-selector-grid" role="tablist" aria-label="Select Nuclide Wire"></div></div>'
         '<article id="ai-wire-reader" class="atlas-card card-featured" aria-live="polite">Loading Nuclide Wires...</article>'
     )
 
@@ -2869,10 +2865,10 @@ def body_research(ctx: Ctx) -> str:
         '</svg>'
         '</div>'
         '<div class="dm-theorem-grid" id="sec-research-theorems">'
-        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 1 (SymPy = 0)</span><h3>Synonym-Splitting Bypass</h3><p>Token caps collapse to Vendi = 1.000 across paraphrases.</p></article>'
-        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 2 (SymPy = 0)</span><h3>Cluster Bandpass Floor</h3><p>0.00% tail leak and Vendi &gt;= 1/tau_max.</p></article>'
-        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 3 (SymPy = 0)</span><h3>Bicameral Loop-Breaking</h3><p>Halts saturated self-talk; triggers counterfactual retrieval.</p></article>'
-        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 4 (SymPy = 0)</span><h3>Clone Majority Amplification</h3><p>3-voter clones push 70.0% blind spots to 78.4%.</p></article>'
+        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 1 &middot; SymPy Verified</span><h3>Synonym-Splitting Bypass</h3><p>Token caps collapse to Vendi = 1.000 across paraphrases.</p></article>'
+        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 2 &middot; SymPy Verified</span><h3>Cluster Bandpass Floor</h3><p>0.00% tail leak and Vendi &ge; 1 / &tau;<sub>max</sub>.</p></article>'
+        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 3 &middot; SymPy Verified</span><h3>Bicameral Loop-Breaking</h3><p>Halts saturated self-talk; triggers counterfactual retrieval.</p></article>'
+        '<article class="dm-theorem-card"><span class="atlas-code">Theorem 4 &middot; SymPy Verified</span><h3>Clone Majority Amplification</h3><p>3-voter clones push 70.0% blind spots to 78.4%.</p></article>'
         '</div>'
     )
 
@@ -3144,7 +3140,7 @@ def body_zoe(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" data-sister-preset="SymPy theorem proof Shannon entropy Tsallis KKT">SymPy &amp; KKT</button>'
         '<button type="button" class="filter-pill" data-sister-preset="Kokoro local voice Whisper audio spectral optics">Voice &amp; Optics</button>'
         '</div>'
-        '<pre id="sister-route-out" class="eq-output mt-10" aria-live="polite"></pre>'
+        '<div id="sister-route-out" class="hc-council-strip mt-10" aria-live="polite"></div>'
         '</div>'
     )
 
