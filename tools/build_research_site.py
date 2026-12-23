@@ -386,7 +386,7 @@ PAPERS = [
      "Submitted to Nature Machine Intelligence as Matters Arising (NATMACHINTELL-MA26128042; arising from doi:10.1038/s42256-026-01340-7): 6 zero-residual SymPy proofs, exact Boltzmann log-ratio beta-invariance (1.11e-16 spread), KKT gauge quotienting (-42.5% RLHF value error; <1e-15 at d=7), Vector Simplex Parseval PCE eliminating 40.9% phantom tail Sobol' sensitivity, Bandpass KKT cutting best-of-16 overoptimization gap by 45.5%, and O(K) single-pass Buchwald-Hartwig recovery (r = +0.992).",
      "42-nmi-matters-arising-pce-decision-uncertainty.pdf"),
     ("43", "Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs", "December 2026", "spectral",
-     "NeurIPS/ICML-formatted cs.LG/cs.CL research article and 10-result zero-residual SymPy proof packet uniting 0.13 ms dual-pass Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, static program-analysis claim graphs (Edmonds-Karp flow min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, Hawkes/CUSUM stopping), and multi-family conformal risk control across 15 open-weight models from 8 vendor families (0.9917 zero-logprob 26B error AUROC, 186/200 blind 26B match beating solo 12B, 78.5% no-trade peer savings with +4 rescues / 0 losses on 26B, conformal Claim F1 0.602 to 0.881 at Holm p = 7.75e-6, and 83.3% to 100.0% multi-turn drift reduction).",
+     "NeurIPS/ICML-formatted cs.LG/cs.CL research article and 12-result zero-residual SymPy proof packet uniting 0.13 ms dual-pass Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, static program-analysis claim graphs (Edmonds-Karp flow min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, Hawkes/CUSUM stopping), and multi-family conformal risk control across 15 open-weight models from 8 vendor families (0.9917 zero-logprob 26B error AUROC, 186/200 blind 26B match beating solo 12B, 78.5% no-trade savings on N=130 conceptual queries, decisive +17.0 pp upward steering on 300 solver-verified hard math/code-CFG/logic queries lifting live 26B from 53.7% to 70.7% with +51 net rescues at McNemar p = 4.27e-11 and Brier -36.8% against a -1 same-family control, conformal Claim F1 0.602 to 0.881 at Holm p = 7.75e-6, and 83.3% to 100.0% multi-turn drift reduction).",
      "43-conformal-llm-routing.pdf"),
 ]
 
@@ -2589,7 +2589,7 @@ def body_portfolio(ctx: Ctx) -> str:
         '<div class="atlas-card card-featured">'
         '<span class="atlas-code">AI Reliability &amp; Multi-Model Routing Research Scientist</span>'
         '<h3>Black-Box LLM Uncertainty, Conformal Risk Control &amp; Static Program-Analysis Guardrails</h3>'
-        '<p>Designed and empirically validated a five-stage conformal routing, inference-time steering, and claim-verification framework across 15 open-weight models (8 vendor families), backed by 41 zero-residual SymPy proofs, 7 formal counterexamples (F1-F7), and a 0.1265 ms C99/Python router.</p>'
+        '<p>Designed and empirically validated a five-stage conformal routing, inference-time steering, and claim-verification framework across 15 open-weight models (8 vendor families), backed by 41 zero-residual SymPy proofs, 8 formal counterexamples (F1-F8), 140/140 unit tests, and a 0.1265 ms C99/Python router.</p>'
         '<div class="cta-row mt-10">'
         '<a class="btn-inline-sm" href="https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing" target="_blank" rel="noopener noreferrer">conformal-llm-routing</a>'
         '<a class="btn-inline-sm" href="https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research" target="_blank" rel="noopener noreferrer">Operational-Metacognition-Research</a>'
@@ -2603,8 +2603,8 @@ def body_portfolio(ctx: Ctx) -> str:
         '</div>'
         '<div class="atlas-card">'
         '<span class="atlas-code">Inference-Time Upward Steering</span>'
-        '<h3>0.1265 ms Meta-Labeled No-Trade Router</h3>'
-        '<p>Out-of-fold Lopez de Prado no-trade hurdle eliminates small-model distraction (0 losses vs. -2 under static hints), stays silent on 78.5% of settled queries, and routes contested prompts to cross-family peers (Qwen-30B + GPT-OSS-20B via Harmony stopping-time extraction), lifting gemma4:26b from 93.1% to 96.2% (+4 rescues, 0 losses, -26.8% Brier loss).</p>'
+        '<h3>53.7% to 70.7% Live 26B Lift (p = 4.27e-11)</h3>'
+        '<p>Frozen 0.1265 ms Lopez de Prado no-trade router steers live zero-logprob gemma4:26b upward across both regimes without weight edits: stays silent on 78.5% of settled conceptual queries (+4 rescues, 0 losses, 93.1% to 96.2%) and lifts live 26B on 300 solver-verified hard math, code-CFG, and logic queries from 53.7% to 70.7% (+51 net, 58 rescues vs. 7 losses, McNemar p = 4.27e-11, Brier -36.8%, 26.0% silent; Math +13, Code +11, Logic +27) against a -1 same-family 1B-12B control.</p>'
         '</div>'
         '<div class="atlas-card">'
         '<span class="atlas-code">Multi-Family Entity Collision</span>'
