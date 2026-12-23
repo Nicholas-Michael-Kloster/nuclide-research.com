@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-23T11:54:31Z",
+  "generated_at": "2026-12-23T11:59:11Z",
   "hash_algorithm": "SHA-384",
   "file_count": 128,
-  "merkle_root_sha384": "594008cb0650fb5551431c179fea34fa3b30a1f47eae4f17f8379e449c13b82afc845cf6334ba57dad3752c79004cfb6",
+  "merkle_root_sha384": "be4738aa38b63de851f1571af889557a61ece9981081d22456e8cb4e1abfa3bd4f50f537cf7415096db8d1d5f02431e4",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -361,10 +361,10 @@
     },
     {
       "path": "assets/nuclide-ablation-updates.js",
-      "size_bytes": 41638,
-      "sha256": "8373eee69c3a38639b5274a6e1503ddd712698a5ae58e8d33bdaa02596b1aafc",
-      "sha384": "1af1590e1a5440c5a84e3d4fbf6c15087cec7775f39481490d12c0e9274d923bd1194f53f4e0e11aea2cf3bd0492ce23",
-      "sri": "sha384-GvFZDhpUQMWoTj1Pv2wVCHzsd3XzlIFJDRLA6SdNkjvRGU9T9ODhGuos870Eks4j"
+      "size_bytes": 43224,
+      "sha256": "b64c4576e94da88d459f61d10e1eabbfd36e13bad4fe7a428698aafacf51a235",
+      "sha384": "8e920fba695d123219c9d0b1ca8301236ecb1e2475cab05e6ff52b067001728fc4889f0f663ccb379c7607894898ebfd",
+      "sri": "sha384-jpIPumldEjIZydCxyoMBI27LHiR1yrBeb/UrBnABco/EiJ8PZjzLN5x2B4lImOv9"
     },
     {
       "path": "assets/nuclide-ai-infra.js",
@@ -844,10 +844,10 @@
     },
     {
       "path": "tools/ablation_updates.json",
-      "size_bytes": 45963,
-      "sha256": "57b1c9c19a8cb831dfdcf0ccc8fca9c5e5af453bfc2b88ca89257b1decdb50a4",
-      "sha384": "b739ac822bd4303fcaf02641eabfd063a64f2a3d0d3eb090ab97947cea43edee1aa2b785032ed6231c58ba4a17f26daa",
-      "sri": "sha384-tzmsgivUMD/K8CZB6r/QY6ZPKj0NPrCQq5eUfOpD7e4aoreFAy7WIxxYukoX8m2q"
+      "size_bytes": 47688,
+      "sha256": "e1ef5b4c377f9a07267aee98bc782484fa8e3762449af488d27a703855019f98",
+      "sha384": "adabddea855928b5f073bfcc521843a2de68e56bb094bc5a82f3132fb8c3658edbdff26581ccefb38c06df112b25ab9e",
+      "sri": "sha384-ravd6oVZKLXwc7/MUhhDot5o5WuwlLxagvMTL7jDZY7b3/Jlgczvs4wG3xErJaue"
     },
     {
       "path": "tools/build_certifications_data.py",

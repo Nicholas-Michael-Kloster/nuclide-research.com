@@ -1,5 +1,28 @@
 [
   {
+    "id": "upd-2026-12-23-1159",
+    "date": "2026-12-23",
+    "time_cst": "05:59 CST",
+    "timestamp_utc": "2026-12-23T11:59Z",
+    "version": "v3.12.1",
+    "session": "Pixel 7 AVF & CLI Hardening",
+    "category": "tool-gaps",
+    "title": "Pixel 7 AVF & CLI Hardening Closures: --no-color/--accessible Propagation, Python 3.13/3.14 .pyc Magic, Sandbox Guard Gap & Debian 13 Rootfs Dedup",
+    "summary": "Ablation merges six upstream Pixel 7 Android 16 AVF field closures: (1) --no-color and --accessible flag propagation across all nested subparsers with live render.refresh_mode() and state restoration; (2) Python 3.13 (0x0df3) and 3.14 (0x0e2b) .pyc bytecode magic support in pyc_bytecode_scanner.py; (3) non-overlapping dynamic_sandbox.py stack and halt guard-gap mapping (0x7ffe0000..0x7fff0000 vs 0x7fffe000); (4) Debian 13 locked shadow marker recognition (!*, *!, NP, *LK*, locked crypt hashes) eliminating false positives; (5) merged-/usr systemd autostart symlink deduplication across /lib and /usr/lib; and (6) graceful structured non_binary handling in audit_hardening_target without BadZipFile errors, backed by 19/19 new unit tests and 114/114 targeted regression tests.",
+    "modules": [
+      "ablation/analyzers/android_audit.py",
+      "ablation/analyzers/dynamic_sandbox.py",
+      "ablation/analyzers/embedded_rootfs_scanner.py",
+      "ablation/analyzers/pyc_bytecode_scanner.py",
+      "ablation/cli.py",
+      "ablation/core/render.py",
+      "tests/test_gap1_gap5_cli_deps.py",
+      "tests/test_pixel7_rootfs_hardening_gaps.py"
+    ],
+    "metrics": "19/19 new Pixel 7 tests PASS | 114/114 targeted regression tests PASS | 0 ToS findings across 1,294 files",
+    "commit": "56178bb0"
+  },
+  {
     "id": "upd-2026-12-23-0950",
     "date": "2026-12-23",
     "time_cst": "03:50 CST",
