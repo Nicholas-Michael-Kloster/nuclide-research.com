@@ -1,5 +1,25 @@
 [
   {
+    "id": "upd-2026-12-23-0840",
+    "date": "2026-12-23",
+    "time_cst": "02:40 CST",
+    "timestamp_utc": "2026-12-23T08:40Z",
+    "version": "v3.12.0",
+    "session": "Android 17 Wave 6",
+    "category": "tool-gaps",
+    "title": "Android 17 Wave 6 Closures (#26-#29): resources.arsc R8 Configs, JNI Table Clustering, APK Signing Block & ART VDEX/OAT",
+    "summary": "Ablation closes four additional Android 17 static-analysis gaps (29 total): (1) pure-stdlib resources.arsc RES_TABLE_TYPE parser supporting AAPT2 FLAG_OFFSET16 and FLAG_COMPACT entries to resolve R8-shrunk network_security_config XML files; (2) deterministic contiguous JNINativeMethod[] table-cluster and .gnu_debugdata symbol disambiguation raising Bluetooth APEX JNI bindings from 314 to 389/399 (97.5% bound, ambiguous 79 to 4 in 6.95s); (3) v1/v2/v3/v3.1 APK Signing Block, X.509 SHA-256 signer digest, Source Stamp, and v3 key-rotation lineage auditing; and (4) standalone Android 17 ART .vdex (v027) and .odex (oat v281, 13 key-value metadata fields) container inspection with embedded DEX v035-v041 carving.",
+    "modules": [
+      "ablation/core/apk_parser.py",
+      "ablation/core/android_package.py",
+      "ablation/analyzers/android_audit.py",
+      "ablation/analyzers/apk_jni_mapper.py",
+      "tests/test_android_re_tools.py"
+    ],
+    "metrics": "29/29 gaps closed | 133/133 targeted tests PASS | 389/399 Bluetooth APEX JNI (97.5%) | vdex027 + oat281",
+    "commit": "451ef128"
+  },
+  {
     "id": "upd-2026-12-23-0822",
     "date": "2026-12-23",
     "time_cst": "02:22 CST",
