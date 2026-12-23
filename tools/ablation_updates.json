@@ -1,5 +1,24 @@
 [
   {
+    "id": "upd-2026-12-23-0924",
+    "date": "2026-12-23",
+    "time_cst": "03:24 CST",
+    "timestamp_utc": "2026-12-23T09:24Z",
+    "version": "v3.12.0",
+    "session": "Android 17 Wave 9",
+    "category": "tool-gaps",
+    "title": "Android 17 Wave 9 Closures (#35-#38): aconfig_flags.pb, GKI /proc/config.gz KSPP Audit, 5-Layer Zero-Mount APEX & EROFS",
+    "summary": "Ablation closes four additional Android 17 platform and kernel-hardening gaps (38 total): (1) pure-stdlib aconfig_flags.pb Protobuf parser decoding 2,496 live system/system_ext/vendor feature flags (152 security-related, 100% locked READ_ONLY); (2) Linux/Android GKI /proc/config.gz 25-check KSPP hardening auditor verifying 6,011 kernel options (20/25 passed, confirming CFI_CLANG, SHADOW_CALL_STACK, ARM64_PTR_AUTH, ARM64_MTE, KFENCE, DM_VERITY, FS_VERITY, and DEVMEM=unset); (3) 5-layer zero-mount ext4 APEX/CAPEX auditing adding /etc/aconfig_flags.pb, /etc/init*.rc, and nested /priv-app/*.apk inspection across UWB, NFC, NPUManager, and ADBD APEX modules (167 ARM64 ELFs audited, 0 disk mounts); and (4) pure-stdlib zero-mount EROFS (0xE0F5E1E2) superblock and flat-inode directory reader.",
+    "modules": [
+      "ablation/core/apk_parser.py",
+      "ablation/analyzers/android_audit.py",
+      "ablation/cli.py",
+      "tests/test_android_re_tools.py"
+    ],
+    "metrics": "38/38 gaps closed | 135/135 targeted tests PASS | 2,496 Aconfig flags | 20/25 GKI KSPP checks | 167 ARM64 ELFs",
+    "commit": "5746c123"
+  },
+  {
     "id": "upd-2026-12-23-0916",
     "date": "2026-12-23",
     "time_cst": "03:16 CST",

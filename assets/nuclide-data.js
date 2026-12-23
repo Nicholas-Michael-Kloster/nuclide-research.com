@@ -753,7 +753,7 @@
       slug: "ablation",
       name: "ablation",
       url: "https://github.com/Nicholas-Michael-Kloster/ablation",
-      scope: "Ablation static and symbolic reverse-engineering toolkit spanning 39+ ISAs, multi-DEX Android 17 APK/XAPK/APEX (zero-mount ext4 .apex/.capex/.jar), ART VDEX/OAT, and platform auditing (ARM64 APS2/SHT_RELR/.gnu_debugdata, LLVM CFI/Shadow Call Stack/MTE/16 KB PT_LOAD, JNINativeMethod[] table-cluster disambiguation, resources.arsc R8-shrunk network-security config, v1-v3.1 APK Signing Block, VINTF/init.rc/SELinux), zero-mount WIC/ext4 and FELIX/ROOT parsers, 646 cyber-physical tests, and 91.26% CFG min-cut slicing."
+      scope: "Ablation static and symbolic reverse-engineering toolkit spanning 39+ ISAs, multi-DEX Android 17 APK/XAPK/APEX (5-layer zero-mount ext4/erofs .apex/.capex/.jar), ART VDEX/OAT, and platform auditing (ARM64 APS2/SHT_RELR/.gnu_debugdata, LLVM CFI/Shadow Call Stack/MTE/16 KB PT_LOAD, JNINativeMethod[] table-cluster disambiguation, resources.arsc R8-shrunk network-security config, v1-v3.1 APK Signing Block, VINTF/init.rc/SELinux/aconfig_flags.pb/kernel config.gz), zero-mount WIC/ext4 and FELIX/ROOT parsers, 646 cyber-physical tests, and 91.26% CFG min-cut slicing."
     },
     {
       slug: "zoe",
