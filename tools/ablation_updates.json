@@ -1,5 +1,31 @@
 [
   {
+    "id": "upd-2026-12-23-0822",
+    "date": "2026-12-23",
+    "time_cst": "02:22 CST",
+    "timestamp_utc": "2026-12-23T08:22Z",
+    "version": "v3.12.0",
+    "session": "Android 17 Static Analysis",
+    "category": "tool-gaps",
+    "title": "Twenty-Five Android 17 and ARM64 Static-Analysis Upgrades: Multi-DEX JNI/Taint, APS2/SHT_RELR, MiniDebugInfo, 16 KB Alignment & APEX Support",
+    "summary": "Ablation closes 25 Android and ARM64 static-analysis gaps verified against 33 APKs and split XAPKs, 2 Android 17 APEX DEX JARs, and 89 ARM64 ELF libraries: primary-ABI priority selection, ARM64 .plt/.plt.sec and tail-call decoding, multi-DEX descriptor indexing and field-taint propagation, Android APS2 (SHT_ANDROID_RELA) and SHT_RELR/SHT_ANDROID_RELR relocation decoding, XZ .gnu_debugdata MiniDebugInfo symbol recovery (102,000+ symbols across 40 APEX/system libraries), Android 15/16/17 16 KB PT_LOAD alignment checks, compiled network_security_config.xml and deep-link auditing, standalone APEX javalib JAR support, --extra-lib external system/APEX .so JNI mapping, and new ablation android manifest, hardening, and device CLI commands.",
+    "modules": [
+      "ablation/analyzers/android_audit.py",
+      "ablation/analyzers/elf_disassembler.py",
+      "ablation/analyzers/apk_jni_mapper.py",
+      "ablation/analyzers/cross_layer_taint.py",
+      "ablation/analyzers/dex_lifter.py",
+      "ablation/analyzers/dex_disasm.py",
+      "ablation/core/apk_parser.py",
+      "ablation/core/android_package.py",
+      "ablation/cli.py",
+      "ablation/headless.py",
+      "tests/test_android_re_tools.py"
+    ],
+    "metrics": "25/25 gaps closed | 3,390/3,390 tests PASS | 33 APKs + 2 APEX JARs + 89 ARM64 ELFs | 102,000+ MiniDebugInfo symbols",
+    "commit": "fb489b31"
+  },
+  {
     "id": "upd-2026-12-21-2344",
     "date": "2026-12-21",
     "time_cst": "17:44 CST",

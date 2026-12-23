@@ -753,7 +753,7 @@
       slug: "ablation",
       name: "ablation",
       url: "https://github.com/Nicholas-Michael-Kloster/ablation",
-      scope: "Ablation static and symbolic reverse-engineering toolkit spanning 39+ ISAs, zero-mount WIC/ext4 and FELIX/ROOT parsers, 646 cyber-physical tests, and 91.26% CFG min-cut slicing."
+      scope: "Ablation static and symbolic reverse-engineering toolkit spanning 39+ ISAs, multi-DEX Android 17 APK/XAPK/APEX JAR auditing (ARM64 APS2/SHT_RELR/.gnu_debugdata, 16 KB PT_LOAD alignment, --extra-lib JNI mapping), zero-mount WIC/ext4 and FELIX/ROOT parsers, 646 cyber-physical tests, and 91.26% CFG min-cut slicing."
     },
     {
       slug: "zoe",
@@ -871,7 +871,7 @@
     { group: "Unix / POSIX ELF & Mach-O", items: ["x86", "x86_64", "ARM32", "ARM64 (AArch64)", "RISC-V 32/64", "MIPS32/64 (LE/BE)", "PowerPC 32/64", "SPARC / UltraSPARC (32/64)", "HP-UX PA-RISC64", "Linux s390x (LARL xref)", "SCO i386 / SGI IRIX / SunOS a.out", "m68k / SuperH / MicroBlaze"] },
     { group: "Windows, OS/2, DOS & Firmware Packages", items: ["PE / PE32+ & WinCE ARM32/ARM64", "Windows NT Alpha (0x0184)", "OS/2 1.x NE, 2.x LX/LE & Intel OMF Libraries", "16-bit DOS MZ & Chained Drivers", "LabVIEW 8.2 PE (LVAR/DFDS)", "x86-16 Reset-Vector & PCI/PnP Option ROMs", "UEFI PI _FVH / BoMC & FAT/El Torito", "IBM 4690 / FlexOS", "MSCF CAB (NONE/MSZIP/LZX) & LHA (-lh0-/-lh5-/-lh6-/-lh7-)", "RPM / DEB / zstd / Static HP-UX shar & Sparse-Tar Bomb Guard", "IBM ZZ0100 / ISc( / OS/2 PACK2 & SFX Carver"] },
     { group: "Mainframe, Midrange & NonStop", items: ["OpenVMS EIHD/IHD/PCSI/BACKUP & DEC VAX", "Sequent DYNIX/ptx (cpio/COFF)", "IBM POWER UI3/LID/STB/CHRP/pSeries & PReP SMS", "IBM 357x / TS2900 JACK SuperH / 3995 Storage FW", "IBM Z S/390, OMF (SMP/E PTFs), DB2 DBRM, RMDS PLS-III & IBMSecEx", "IBM i TIMI OPM CL, PowerPC AS & PASE (XCOFF64)", "Tandem NonStop PAK + TNS/16 & Code 100/700 MIPS32-BE", "AIX BFF 60011/60012, <bigaf>, <aiaff> & XCOFF64 0x01EF"] },
-    { group: "Apple, Web & Mobile Containers", items: ["Mach-O Universal Fat", "Apple XAR Packages", "WebAssembly (WASM)", "Android DEX", "U-Boot FIT / DTBO Overlays"] },
+    { group: "Apple, Web & Mobile Containers", items: ["Mach-O Universal Fat", "Apple XAR Packages", "WebAssembly (WASM)", "Android Multi-DEX, XAPK, APEX JAR & ARM64 APS2/RELR/MiniDebugInfo", "U-Boot FIT / DTBO Overlays"] },
     { group: "OT, SCADA & Silicon Fabrics", items: ["Siemens S7-300 MC7 + STEP 7 DBF", "EtherType 0x8765 L2 Frames", "Vivado XSA / HWH / BDA / MMI", "Versal CDO v2.0 + SsitSyncSlaves", "ChipScope Probes"] }
   ];
 
