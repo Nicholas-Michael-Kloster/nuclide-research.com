@@ -346,10 +346,10 @@
     },
     {
       id: "43",
-      title: "Epistemic Reverse Engineering: Zero-Logprob Shadow Tomography for Language Model Reliability",
+      title: "Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs",
       date: "December 2026",
       group: "spectral",
-      summary: "Small local open-weight models monitor zero-logprob black-box targets, steer larger models upward without regressions, and intercept fabricated claims via 0.13 ms dual-pass BandpassSlate filtering with a Lopez de Prado market no-trade hurdle, ABLATION static program-analysis primitives (Edmonds-Karp claim min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, 0.65 ms SQLite WAL caches), and simultaneous multi-family collision across 8 zero-residual SymPy proofs and 15 open-weight models (186/200 blind 26B match, 0.9917 hesitation AUROC, 93.08% to 96.15% live 26B steering, and Claim F1 0.602 to 0.881 at Holm p = 7.75e-6).",
+      summary: "NeurIPS/ICML-formatted cs.LG/cs.CL research article and 10-result zero-residual SymPy proof packet uniting 0.13 ms dual-pass Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, static program-analysis claim graphs (Edmonds-Karp flow min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, Hawkes/CUSUM stopping), and multi-family conformal risk control across 15 open-weight models from 8 vendor families (0.9917 zero-logprob 26B error AUROC, 186/200 blind 26B match beating solo 12B, 78.5% no-trade peer savings with +4 rescues / 0 losses on 26B, conformal Claim F1 0.602 to 0.881 at Holm p = 7.75e-6, and 83.3% to 100.0% multi-turn drift reduction).",
       pdfUrl: "https://github.com/Nicholas-Michael-Kloster/epistemic-reverse-engineering/blob/main/paper.pdf"
     }
   ];
