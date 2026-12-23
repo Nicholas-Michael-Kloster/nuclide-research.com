@@ -346,10 +346,10 @@
     },
     {
       id: "43",
-      title: "Epistemic Reverse Engineering and Zero-Logprob Shadow Tomography: Fusing Binary Program-Analysis Organs, Dual-Pass Bandpass Slating, and Multi-Family Stereo Collision for Language Model Reliability",
+      title: "Epistemic Reverse Engineering: Zero-Logprob Shadow Tomography for Language Model Reliability",
       date: "December 2026",
       group: "spectral",
-      summary: "Transplants ABLATION Edmonds-Karp claim min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, and SQLite WAL caches (0.65 ms) into Zoe Operational Metacognition alongside 0.13 ms Dual-Pass BandpassSlate x Market Microstructure across 8 zero-residual SymPy theorems and 15 open-weight models: blind sub-12B prediction of held-out gemma4:26b reaches 93.0% (186/200, beating solo 12B 185/200, -53.92% simplex error, 0.9917 hesitation & 0.9653 clamp AUROC), Lopez de Prado No-Trade gating rescues +4 net live 26B errors via cross-family residuals (93.08% to 96.15%, 0 losses), and simultaneous 3-family stereo collision lifts free-form Claim F1 from 0.602 to 0.881 (Holm p = 7.75e-6).",
+      summary: "Small local open-weight models monitor zero-logprob black-box targets, steer larger models upward without regressions, and intercept fabricated claims via 0.13 ms dual-pass BandpassSlate filtering with a Lopez de Prado market no-trade hurdle, ABLATION static program-analysis primitives (Edmonds-Karp claim min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, 0.65 ms SQLite WAL caches), and simultaneous multi-family collision across 8 zero-residual SymPy proofs and 15 open-weight models (186/200 blind 26B match, 0.9917 hesitation AUROC, 93.08% to 96.15% live 26B steering, and Claim F1 0.602 to 0.881 at Holm p = 7.75e-6).",
       pdfUrl: "https://github.com/Nicholas-Michael-Kloster/epistemic-reverse-engineering/blob/main/paper.pdf"
     }
   ];
