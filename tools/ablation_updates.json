@@ -1,5 +1,24 @@
 [
   {
+    "id": "upd-2026-12-23-0916",
+    "date": "2026-12-23",
+    "time_cst": "03:16 CST",
+    "timestamp_utc": "2026-12-23T09:16Z",
+    "version": "v3.12.0",
+    "session": "Android 17 Waves 7-8",
+    "category": "tool-gaps",
+    "title": "Android 17 Waves 7-8 Closures (#30-#34): LLVM CFI/SCS/MTE Hardening, Zero-Mount ext4 APEX/CAPEX AVB0, VINTF, init.rc & SELinux",
+    "summary": "Ablation closes five Android 17 platform and binary hardening gaps (34 total): (1) LLVM CFI (__cfi_check), AArch64 Shadow Call Stack (x18), and MTE (.note.android.memtag) detection across ELF binaries (20/42 APEX/media libs CFI-enabled, 38,435 SCS insns in libbluetooth_jni.so, MTE async+heap on app_process64); (2) pure-stdlib .apex and compressed .capex container auditing (apex_manifest.pb Protobuf, AVB RSA-4096 pubkey, AVB0 SHA256_RSA4096 avbtool 1.4.0); (3) zero-mount ext4 APEX payload traversal via Ext4Reader (disk_images_mounted=0) with automatic ELF hardening across 62 embedded binaries in npumanager.capex, appsearch.apex, and adbd.apex; (4) VINTF HAL manifest (50 files, 91 HALs) and init.rc service posture (178 files, 190 services) auditing; and (5) Android SELinux binary policy v30 (MLS=True, handle_unknown=deny), service_contexts (568 services), and seapp_contexts (54 rules) auditing via ablation android apex and ablation android platform.",
+    "modules": [
+      "ablation/core/apk_parser.py",
+      "ablation/analyzers/android_audit.py",
+      "ablation/cli.py",
+      "tests/test_android_re_tools.py"
+    ],
+    "metrics": "34/34 gaps closed | 134/134 targeted tests PASS | 152 ARM64 ELFs audited | 0 disk mounts | SELinux v30 + 50 VINTF + 178 init.rc",
+    "commit": "400aa1eb"
+  },
+  {
     "id": "upd-2026-12-23-0840",
     "date": "2026-12-23",
     "time_cst": "02:40 CST",
