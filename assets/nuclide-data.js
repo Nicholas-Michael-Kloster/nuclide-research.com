@@ -841,7 +841,7 @@
       slug: "lume",
       name: "Lume",
       url: "https://github.com/Nicholas-Michael-Kloster/Lume",
-      scope: "Lume 1.0 low-latency neural voice reader, multi-format book player, 24 calibrated voices, and docked 5-band equalizer studio across Linux, Ubuntu, Windows, macOS, Android, and iOS."
+      scope: "Lume 2.0 native C++20 and unified CUDA/AVX2 neural voice reader, OPF-ordered EPUB/PDF book player, 24+ calibrated voices, live 64-bin spectrum, and real-time PortAudio 5-band equalizer studio across Ubuntu, Linux, Windows, macOS, Android, and iOS."
     },
     {
       slug: "nuclide-research.com",

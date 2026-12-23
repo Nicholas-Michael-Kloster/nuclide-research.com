@@ -35,7 +35,7 @@ GITHUB_ACTIVE: list[tuple[str, str, str, str]] = [
     ("maison-zoe-hardware", "hardware", "OpenSCAD / STL / DXF", "Consolidated assistive assistive CAD monorepo uniting 5 upper/lower-limb exoskeleton, binocular optics, smart-textile, and precision enclosure kits (109/109 geometry tests)."),
     ("fieldglass", "hardware", "Python / Optics / SVG / Braille", "GPS-scrubbed optical specimen and focus-stacking tomography instrument driven by Kloster A_tau(p) focus curves, 4K vector plates, and 2x4 tactile Unicode Braille."),
     ("zoe-aza", "gem", "Python / Audio DSP / Vector UI", "Synchronized local acoustic signals, vector layout, and operational metacognition studio."),
-    ("Lume", "gem", "Python / Swift 6 / Android / PWA", "Low-latency neural voice reader, multi-format book player, 24 calibrated voice profiles, and docked 5-band parametric equalizer studio across Ubuntu, Linux, Windows, macOS, Android, and iOS."),
+    ("Lume", "gem", "C++20 / CUDA / Swift 6 / Android / PWA", "Lume 2.0 native C++20 and unified CUDA/AVX2 neural voice reader, OPF-ordered EPUB/PDF book player, 24+ calibrated voice profiles, live 64-bin spectrum, and real-time PortAudio 5-band parametric equalizer studio across Ubuntu, Linux, Windows, macOS, Android, and iOS."),
     ("nuclide-research.com", "gem", "HTML5 / CSS3 / Vanilla JS / Python", "Zero-CDN Digital Research GEM OS Master Portfolio & Research Observatory with real DRI GEM WOFF2 fonts, DESKHI.ICN icons, and SHA-384 Merkle sealing."),
     ("Nicholas-Michael-Kloster", "gem", "SVG / Markdown", "Declarative zero-beacon GitHub Profile Hub and 16-curve Astroidal Caustic vector architecture cards."),
 ]
