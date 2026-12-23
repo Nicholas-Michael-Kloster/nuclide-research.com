@@ -2903,13 +2903,17 @@
               dod_industry_and_public_safety: 11
             },
             repositories: {
-              github_public_total: 37,
-              github_active: 16,
-              google_drive_and_workstation: 110,
+              github_public_total: 41,
+              github_active: 23,
+              google_drive_and_workstation: 146,
               indexed_creations_total: 1023,
               github_profile: "https://github.com/Nicholas-Michael-Kloster",
               conformal_llm_routing: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing",
-              operational_metacognition_research: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research"
+              operational_metacognition_research: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
+              avf_doctor: "https://github.com/Nicholas-Michael-Kloster/avf-doctor",
+              ablation_edge: "https://github.com/Nicholas-Michael-Kloster/ablation-edge",
+              esim_sgp22_lint: "https://github.com/Nicholas-Michael-Kloster/esim-sgp22-lint",
+              atau_proxy: "https://github.com/Nicholas-Michael-Kloster/atau-proxy"
             },
             social_accounts: {
               github: "https://github.com/Nicholas-Michael-Kloster",
