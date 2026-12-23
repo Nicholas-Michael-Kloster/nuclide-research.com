@@ -252,7 +252,7 @@ RESEARCH_PAPER_DIRS = {
 
 def research_paper_source_url(pid: str) -> str:
     if pid == "43":
-        return "https://github.com/Nicholas-Michael-Kloster/epistemic-reverse-engineering"
+        return "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing"
     folder = RESEARCH_PAPER_DIRS.get(pid)
     if folder:
         return f"{PAPERS_REPO_TREE}{folder}"
@@ -387,7 +387,7 @@ PAPERS = [
      "42-nmi-matters-arising-pce-decision-uncertainty.pdf"),
     ("43", "Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs", "December 2026", "spectral",
      "NeurIPS/ICML-formatted cs.LG/cs.CL research article and 10-result zero-residual SymPy proof packet uniting 0.13 ms dual-pass Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, static program-analysis claim graphs (Edmonds-Karp flow min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, Hawkes/CUSUM stopping), and multi-family conformal risk control across 15 open-weight models from 8 vendor families (0.9917 zero-logprob 26B error AUROC, 186/200 blind 26B match beating solo 12B, 78.5% no-trade peer savings with +4 rescues / 0 losses on 26B, conformal Claim F1 0.602 to 0.881 at Holm p = 7.75e-6, and 83.3% to 100.0% multi-turn drift reduction).",
-     "43-epistemic-reverse-engineering.pdf"),
+     "43-conformal-llm-routing.pdf"),
 ]
 
 PAPER_GROUP_LABELS = {

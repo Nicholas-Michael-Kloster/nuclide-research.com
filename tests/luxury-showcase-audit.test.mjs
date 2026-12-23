@@ -137,7 +137,7 @@ const ALLOWED_PUBLIC_REPOS = [
   "papers-nuclide-research",
   "multi-llm-semantic-collapse",
   "scyther-protocol-verification",
-  "epistemic-reverse-engineering",
+  "conformal-llm-routing",
   "Zoe-Master"
 ];
 
