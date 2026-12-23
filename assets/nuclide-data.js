@@ -849,7 +849,7 @@
       slug: "lume",
       name: "Lume",
       url: "https://github.com/Nicholas-Michael-Kloster/Lume",
-      scope: "Lume 2.0 native C++20 and unified CUDA/AVX2 neural voice reader, OPF-ordered EPUB/PDF book player, 5 open-weight local TTS families (Kokoro-82M with live [510,1,256] voice blending, Kyutai Pocket TTS v4, Chatterbox Turbo ONNX, Qwen3-TTS 0.6B CustomVoice, Orpheus 3B GGUF + SNAC ONNX), Android 8.0+ named Female/Male offline voice picker with gender filter and built-in WebAudio fallback, live 64-bin spectrum, and real-time PortAudio 5-band equalizer studio across Ubuntu, Linux, Windows, macOS, Android, and iOS."
+      scope: "Lume 2.0 native C++20 and unified CUDA/AVX2 neural voice reader, OPF-ordered EPUB/PDF book player, 5 open-weight local TTS families (Kokoro-82M with live [510,1,256] voice blending, Kyutai Pocket TTS v4, Chatterbox Turbo ONNX, Qwen3-TTS 0.6B CustomVoice, Orpheus 3B GGUF + SNAC ONNX), warm loopback Kokoro/Pocket daemon (:8779) with RAM-guarded heavy workers and instant process-group cancellation, Android 8.0+ named Female/Male offline voice picker with gender filter and built-in WebAudio fallback, live 64-bin spectrum, and real-time PortAudio 5-band equalizer studio across Ubuntu, Linux, Windows, macOS, Android, and iOS."
     },
     {
       slug: "nuclide-research.com",
