@@ -386,7 +386,7 @@ PAPERS = [
      "Submitted to Nature Machine Intelligence as Matters Arising (NATMACHINTELL-MA26128042; arising from doi:10.1038/s42256-026-01340-7): 6 zero-residual SymPy proofs, exact Boltzmann log-ratio beta-invariance (1.11e-16 spread), KKT gauge quotienting (-42.5% RLHF value error; <1e-15 at d=7), Vector Simplex Parseval PCE eliminating 40.9% phantom tail Sobol' sensitivity, Bandpass KKT cutting best-of-16 overoptimization gap by 45.5%, and O(K) single-pass Buchwald-Hartwig recovery (r = +0.992).",
      "42-nmi-matters-arising-pce-decision-uncertainty.pdf"),
     ("43", "Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs", "December 2026", "spectral",
-     "NeurIPS/ICML-formatted cs.LG/cs.CL research article and 12-result zero-residual SymPy proof packet uniting 0.13 ms dual-pass Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, static program-analysis claim graphs (Edmonds-Karp flow min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, Hawkes/CUSUM stopping), and multi-family conformal risk control across 15 open-weight models from 8 vendor families (0.9917 zero-logprob 26B error AUROC, 186/200 blind 26B match beating solo 12B, 78.5% no-trade savings on N=130 conceptual queries, decisive +17.0 pp upward steering on 300 solver-verified hard math/code-CFG/logic queries lifting live 26B from 53.7% to 70.7% with +51 net rescues at McNemar p = 4.27e-11 and Brier -36.8% against a -1 same-family control, conformal Claim F1 0.602 to 0.881 at Holm p = 7.75e-6, and 83.3% to 100.0% multi-turn drift reduction).",
+     "NeurIPS/ICML-formatted cs.LG/cs.CL research article and 13-result zero-residual SymPy proof packet uniting 0.13 ms dual-pass Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, static program-analysis claim graphs (Edmonds-Karp flow min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, Hawkes/CUSUM stopping), and multi-family conformal risk control across 15 local open-weight models (8 vendor families) and 2 live proprietary closed-weight cloud endpoints (0.9917 zero-logprob 26B error AUROC, 186/200 blind 26B match beating solo 12B, +17.0 pp upward steering on 300 hard algorithmic queries lifting 26B from 53.7% to 70.7% at McNemar p = 4.27e-11 vs. -1 same-family control, competence-weighted cross-family steering lifting live closed-cloud gemini-3.5-flash-lite from 86.7% to 96.7% with 10:1 rescues at p = 0.0117 and 50.0% silent no-trade, conformal Claim F1 0.602 to 0.881 at Holm p = 7.75e-6, and 83.3% to 100.0% multi-turn drift reduction).",
      "43-conformal-llm-routing.pdf"),
 ]
 
@@ -2597,7 +2597,7 @@ def body_portfolio(ctx: Ctx) -> str:
         '<div class="atlas-card card-featured">'
         '<span class="atlas-code">AI Reliability &amp; Multi-Model Routing Research Scientist</span>'
         '<h3>Black-Box LLM Uncertainty, Conformal Risk Control &amp; Static Program-Analysis Guardrails</h3>'
-        '<p>Designed and empirically validated a five-stage conformal routing, inference-time steering, and claim-verification framework across 15 open-weight models (8 vendor families), backed by 41 zero-residual SymPy proofs, 8 formal counterexamples (F1-F8), 140/140 unit tests, and a 0.1265 ms C99/Python router.</p>'
+        '<p>Designed and empirically validated a five-stage conformal routing, inference-time steering, and claim-verification framework across 15 local open-weight models (8 vendor families) plus 2 live proprietary closed-weight cloud endpoints, backed by 44 zero-residual SymPy proofs, 9 formal counterexamples (F1-F9), 143/143 unit tests, and a 0.1265 ms C99/Python router.</p>'
         '<div class="cta-row mt-10">'
         '<a class="btn-inline-sm" href="https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing" target="_blank" rel="noopener noreferrer">conformal-llm-routing</a>'
         '<a class="btn-inline-sm" href="https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research" target="_blank" rel="noopener noreferrer">Operational-Metacognition-Research</a>'
@@ -2611,8 +2611,8 @@ def body_portfolio(ctx: Ctx) -> str:
         '</div>'
         '<div class="atlas-card">'
         '<span class="atlas-code">Inference-Time Upward Steering</span>'
-        '<h3>53.7% to 70.7% Live 26B Lift (p = 4.27e-11)</h3>'
-        '<p>Frozen 0.1265 ms Lopez de Prado no-trade router steers live zero-logprob gemma4:26b upward across both regimes without weight edits: stays silent on 78.5% of settled conceptual queries (+4 rescues, 0 losses, 93.1% to 96.2%) and lifts live 26B on 300 solver-verified hard math, code-CFG, and logic queries from 53.7% to 70.7% (+51 net, 58 rescues vs. 7 losses, McNemar p = 4.27e-11, Brier -36.8%, 26.0% silent; Math +13, Code +11, Logic +27) against a -1 same-family 1B-12B control.</p>'
+        '<h3>Live Open-Weight &amp; Closed-Cloud Lift</h3>'
+        '<p>0.1265 ms meta-labeled no-trade router steers both frozen local 26B and proprietary closed-cloud Google Gemini upward without weight edits or target logprobs: lifts live gemma4:26b from 53.7% to 70.7% (+51 net, 58:7, p = 4.27e-11, Brier -36.8% vs. -1 same-family control) on 300 hard algorithmic queries, and with competence-weighted cross-family pooling (6/6 F8 losses fixed, -66.2% slate Brier) lifts live closed-cloud gemini-3.5-flash-lite from 86.7% (78/90) to 96.7% (87/90, 10:1, p = 0.0117, 50.0% silent).</p>'
         '</div>'
         '<div class="atlas-card">'
         '<span class="atlas-code">Multi-Family Entity Collision</span>'
@@ -2630,7 +2630,7 @@ def body_portfolio(ctx: Ctx) -> str:
         '<tbody>'
         '<tr><td><strong>Statistical ML &amp; Uncertainty</strong></td><td>Split Conformal Prediction, Conformal Risk Control, Venn-Abers Calibration, Online Adaptive Conformal Inference (ACI), Murphy Brier Decomposition, Selective Classification (AURC / E-AURC, Geifman-El-Yaniv SGR), Exact McNemar, Paired Permutation, BCa Bootstrap, Holm-Bonferroni FWER, BH FDR</td></tr>'
         '<tr><td><strong>LLM Routing &amp; Optimization</strong></td><td>Ollama, llama.cpp, Hugging Face Transformers (top_logprobs, Harmony stopping-time extraction), Dual-Pass Capped-Tsallis Variational KKT Solvers, Ledoit-Wolf Covariance Shrinkage, Meta-Labeling, Vasicek Differential Entropy, Transfer Entropy (TDTE)</td></tr>'
-        '<tr><td><strong>Program Analysis &amp; Engineering</strong></td><td>Python, C99, SymPy Symbolic Verification (41 zero-residual proofs), SQLite WAL, LaTeX, Edmonds-Karp Max-Flow/Min-Cut, Cooper-Harvey-Kennedy Dominator Trees, Taint Lattices, Mattern Vector Clocks, Structural Jaccard Matching, SHA-384 Provenance</td></tr>'
+        '<tr><td><strong>Program Analysis &amp; Engineering</strong></td><td>Python, C99, SymPy Symbolic Verification (44 zero-residual proofs), SQLite WAL, LaTeX, Edmonds-Karp Max-Flow/Min-Cut, Cooper-Harvey-Kennedy Dominator Trees, Taint Lattices, Mattern Vector Clocks, Structural Jaccard Matching, SHA-384 Provenance</td></tr>'
         '</tbody></table></div>'
     )
 
