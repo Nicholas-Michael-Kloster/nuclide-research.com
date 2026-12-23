@@ -137,6 +137,7 @@ const ALLOWED_PUBLIC_REPOS = [
   "papers-nuclide-research",
   "multi-llm-semantic-collapse",
   "scyther-protocol-verification",
+  "epistemic-reverse-engineering",
   "Zoe-Master"
 ];
 
@@ -293,14 +294,14 @@ test("All 40 papers (#01..#40), 17 equations (eq01..eq17), 180 tools (148 archiv
   assert.ok(researchHtml.includes("https://papers.nuclide-research.com/"), "research/index.html missing papers.nuclide-research.com link");
   assert.ok(researchHtml.includes("https://www.nuclide-research.com/papers/"), "research/index.html missing native www.nuclide-research.com/papers/ links");
 
-  assert.ok(reposJs.includes('"total_repos_and_suites":182'), "nuclide-repos-catalog.js missing 182 total tools");
+  assert.ok(reposJs.includes('"total_repos_and_suites":183'), "nuclide-repos-catalog.js missing 183 total tools");
   assert.ok(reposJs.includes('"downloadable_on_drive":148'), "nuclide-repos-catalog.js missing 148 Drive downloads");
   assert.ok(reposJs.includes('"name":"BARE"'), "nuclide-repos-catalog.js missing BARE program");
   assert.ok(reposJs.includes('"name":"aimap"'), "nuclide-repos-catalog.js missing aimap program");
   assert.ok(reposJs.includes('"name":"allium"'), "nuclide-repos-catalog.js missing allium tool");
   assert.ok(reposJs.includes('"name":"tiptoe"'), "nuclide-repos-catalog.js missing tiptoe tool");
   assert.ok(updatesJs.includes("NUCLIDE_ABLATION_UPDATES"), "nuclide-ablation-updates.js missing global payload");
-  assert.ok(reposJs.includes('"github_public_total":36'), "nuclide-repos-catalog.js missing 36 GitHub public repos");
+  assert.ok(reposJs.includes('"github_public_total":37'), "nuclide-repos-catalog.js missing 37 GitHub public repos");
   assert.equal(/cnidarian-apoptosis/i.test(reposJs), false, "cnidarian-apoptosis-survey must remain removed from catalog");
   assert.ok(aiInfraJs.includes('"posts": 537') || aiInfraJs.includes('"posts":537'), "nuclide-ai-infra.js missing 537 field reports");
   assert.ok(aiInfraJs.includes('"tools": 37') || aiInfraJs.includes('"tools":37'), "nuclide-ai-infra.js missing 37 integrated AI-ASM tools");
@@ -314,7 +315,7 @@ test("All 40 papers (#01..#40), 17 equations (eq01..eq17), 180 tools (148 archiv
     assert.ok(portfolioHtml.includes(socUrl), `portfolio/index.html missing social URL ${socUrl}`);
   }
 
-  for (let i = 1; i <= 42; i += 1) {
+  for (let i = 1; i <= 43; i += 1) {
     const pad = String(i).padStart(2, "0");
     const dataPaperRe = new RegExp(`(?:#${pad}\\b|\\b${pad}-|\\bid:\\s*["']${pad}["'])`);
     assert.ok(dataPaperRe.test(dataJs), `assets/nuclide-data.js missing paper #${pad}`);
@@ -521,7 +522,7 @@ test("Gate 2 regression invariants: clean llms*.txt, untrimmed ai-infra wires/po
 
   const dataJsRaw = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const paperIds = [...dataJsRaw.matchAll(/\bid:\s*["'](\d{2})["']/g)].map((m) => m[1]);
-  assert.equal(new Set(paperIds).size, 42, "assets/nuclide-data.js must contain 42 distinct papers");
+  assert.equal(new Set(paperIds).size, 43, "assets/nuclide-data.js must contain 43 distinct papers");
   const eqIds = [...dataJsRaw.matchAll(/\bid:\s*["'](eq\d{2})["']/gi)].map((m) => m[1].toLowerCase());
   assert.equal(new Set(eqIds).size, 17, "assets/nuclide-data.js must contain 17 distinct equations");
 

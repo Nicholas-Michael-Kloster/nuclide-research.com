@@ -343,6 +343,14 @@
       group: "spectral",
       summary: "Submitted to Nature Machine Intelligence as Matters Arising (NATMACHINTELL-MA26128042; arising from doi:10.1038/s42256-026-01340-7): 6 zero-residual SymPy proofs, exact Boltzmann log-ratio beta-invariance (1.11e-16 spread), KKT gauge quotienting (-42.5% RLHF value error; <1e-15 at d=7), Vector Simplex Parseval PCE eliminating 40.9% phantom tail Sobol' sensitivity, Bandpass KKT cutting best-of-16 overoptimization gap by 45.5%, and O(K) single-pass Buchwald-Hartwig recovery (r = +0.992).",
       pdfUrl: "https://www.nuclide-research.com/research/"
+    },
+    {
+      id: "43",
+      title: "Epistemic Reverse Engineering and Zero-Logprob Shadow Tomography: Fusing Binary Program-Analysis Organs, Dual-Pass Bandpass Slating, and Multi-Family Stereo Collision for Language Model Reliability",
+      date: "December 2026",
+      group: "spectral",
+      summary: "Transplants ABLATION Edmonds-Karp claim min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, and SQLite WAL caches (0.65 ms) into Zoe Operational Metacognition alongside 0.13 ms Dual-Pass BandpassSlate x Market Microstructure across 8 zero-residual SymPy theorems and 15 open-weight models: blind sub-12B prediction of held-out gemma4:26b reaches 93.0% (186/200, beating solo 12B 185/200, -53.92% simplex error, 0.9917 hesitation & 0.9653 clamp AUROC), Lopez de Prado No-Trade gating rescues +4 net live 26B errors via cross-family residuals (93.08% to 96.15%, 0 losses), and simultaneous 3-family stereo collision lifts free-form Claim F1 from 0.602 to 0.881 (Holm p = 7.75e-6).",
+      pdfUrl: "https://github.com/Nicholas-Michael-Kloster/epistemic-reverse-engineering/blob/main/paper.pdf"
     }
   ];
 

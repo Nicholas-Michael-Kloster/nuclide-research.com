@@ -259,12 +259,12 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     checks["projects_180tools_secos_and_lightbox"] = {
         "passed": (
             arsenal_bars == 0
-            and "182 of 182" in repos_initial
-            and "148 of 182" in repos_dl
-            and "146 of 182" in repos_drive
-            and ("1 of 182" in repos_search or "2 of 182" in repos_search)
-            and "182 of 182" in repos_reset
-            and ("of 182" in repos_bare and not repos_bare.startswith("Showing 182") and not repos_bare.startswith("Showing 0"))
+            and "183 of 183" in repos_initial
+            and "148 of 183" in repos_dl
+            and "146 of 183" in repos_drive
+            and ("1 of 183" in repos_search or "2 of 183" in repos_search)
+            and "183 of 183" in repos_reset
+            and ("of 183" in repos_bare and not repos_bare.startswith("Showing 183") and not repos_bare.startswith("Showing 0"))
             and viewer_vis
             and secos_after != secos_before
             and filter_ok
@@ -407,7 +407,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     page.locator("#papers-sort-btn").click()
     first_id_desc = page.locator("#papers-grid [data-paper-id]").first.get_attribute("data-paper-id")
     checks["research_papers_filter"] = {
-        "passed": (0 < filtered_num < 42) and (reset_num == 42) and first_id_desc == "42",
+        "passed": (0 < filtered_num < 43) and (reset_num == 43) and first_id_desc == "43",
         "filtered_text": filtered_text,
         "reset_text": reset_text,
         "first_id_desc": first_id_desc,
@@ -488,7 +488,7 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and sister_ok
             and lab_ok
             and zoe_chapters == 8
-            and zoe_p_count.startswith("1 of 42")
+            and zoe_p_count.startswith("1 of 43")
         ),
         "zoe_surface": zoe_surface,
         "sister_ok": sister_ok,
