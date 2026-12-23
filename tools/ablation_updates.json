@@ -1,5 +1,23 @@
 [
   {
+    "id": "upd-2026-12-23-0950",
+    "date": "2026-12-23",
+    "time_cst": "03:50 CST",
+    "timestamp_utc": "2026-12-23T09:50Z",
+    "version": "v3.12.0",
+    "session": "Android 17 Wave 10",
+    "category": "tool-gaps",
+    "title": "Android 17 Wave 10 Closures (#39-#40, 40 Total): Zero-Mount LZ4-EROFS Reader, AVF virt.apex & AICore/AISEAL Audit",
+    "summary": "Ablation reaches 40 closed Android 17 static-analysis gaps with two major closures: (1) pure-stdlib recursive and LZ4 compact-2B/4B big-pcluster zero-mount ErofsReader (disk_images_mounted=0) auditing 66 MB com.google.android.virt.apex in 3.06s across 44 files, 12 ARM64 ELFs (early_virtmgr, vm, vfio_handler, vmnic, crosvm_vu_fs/snd, libavf.so), 3 init.rc services, 15 Aconfig flags, and 3 nested APKs including VmTerminalAppGoogle.apk, alongside 4 ext4 APEX modules (tethering, bt, runtime, devicelock; 224 total ARM64 ELFs audited); and (2) manifest protectionLevel, isolatedProcess, systemUserOnly, directBootAware, and uses-library/uses-native-library auditing applied to Google AICore (0.stub.aicore), Android 17 AISEAL, and on_device_intelligence.",
+    "modules": [
+      "ablation/core/apk_parser.py",
+      "ablation/analyzers/android_audit.py",
+      "tests/test_android_re_tools.py"
+    ],
+    "metrics": "40/40 gaps closed | 135/135 targeted tests PASS | 10 APEX/CAPEX (ext4 + 66 MB LZ4-EROFS) | 224 ARM64 ELFs | 0 disk mounts",
+    "commit": "645e9aea"
+  },
+  {
     "id": "upd-2026-12-23-0924",
     "date": "2026-12-23",
     "time_cst": "03:24 CST",
