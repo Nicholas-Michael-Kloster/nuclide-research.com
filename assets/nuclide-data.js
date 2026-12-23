@@ -349,7 +349,7 @@
       title: "Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs",
       date: "December 2026",
       group: "spectral",
-      summary: "NeurIPS/ICML-formatted cs.LG/cs.CL research article and 10-result zero-residual SymPy proof packet uniting 0.13 ms dual-pass Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, static program-analysis claim graphs (Edmonds-Karp flow min-cuts, Cooper-Harvey-Kennedy dominator CLR taint lattices, Hawkes/CUSUM stopping), and multi-family conformal risk control across 15 open-weight models from 8 vendor families (0.9917 zero-logprob 26B error AUROC, 186/200 blind 26B match beating solo 12B, 78.5% no-trade peer savings with +4 rescues / 0 losses on 26B, conformal Claim F1 0.602 to 0.881 at Holm p = 7.75e-6, and 83.3% to 100.0% multi-turn drift reduction).",
+      summary: "NeurIPS/ICML-formatted cs.LG/cs.CL research article (v1.4.0, 23 pages) and 19-result zero-residual SymPy proof packet uniting 0.13 ms dual-pass Capped-Tsallis bandpass routing, meta-labeled no-trade gating, static program-analysis claim graphs, Halbwachs synchronous observer verification (0 violations, 6->3 weak bisimulation), and multi-family conformal risk control across 16 local models (9 families) and 4 commercial cloud endpoints across 2 providers (0.9917 zero-logprob 26B AUROC, +51 net 26B lift on N=300 at p = 4.27e-11, 81:0 5-vendor local transfer, 32:2 dual-cloud steering at p = 6.94e-8, N=60 / 598-test open-ended code synthesis with 0.896/0.847 peer stereo AUROC, Claim F1 0.602 to 0.881, and 83.3% to 100.0% multi-turn drift reduction).",
       pdfUrl: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing/blob/main/paper.pdf"
     }
   ];
