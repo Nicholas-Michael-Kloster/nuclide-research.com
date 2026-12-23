@@ -2585,6 +2585,47 @@ def body_portfolio(ctx: Ctx) -> str:
         '</div></div>'
     )
 
+    ai_research_section = (
+        '<div class="atlas-card card-featured">'
+        '<span class="atlas-code">AI Reliability &amp; Multi-Model Routing Research Scientist</span>'
+        '<h3>Black-Box LLM Uncertainty, Conformal Risk Control &amp; Static Program-Analysis Guardrails</h3>'
+        '<p>Designed and empirically validated a five-stage conformal routing, inference-time steering, and claim-verification framework across 15 open-weight models (8 vendor families), backed by 41 zero-residual SymPy proofs, 7 formal counterexamples (F1-F7), and a 0.1265 ms C99/Python router.</p>'
+        '<div class="cta-row mt-10">'
+        '<a class="btn-inline-sm" href="https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing" target="_blank" rel="noopener noreferrer">conformal-llm-routing</a>'
+        '<a class="btn-inline-sm" href="https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research" target="_blank" rel="noopener noreferrer">Operational-Metacognition-Research</a>'
+        '<a class="btn-inline-sm" href="#sec-pf-dossier">Interactive Resume Brief</a>'
+        '</div></div>'
+        '<div class="grid-2 mt-10">'
+        '<div class="atlas-card">'
+        '<span class="atlas-code">Zero-Logprob Shadow Tomography</span>'
+        '<h3>0.9917 AUROC Without Target Logprobs</h3>'
+        '<p>Sub-12B open-weight ladder (1B to 12B) predicts hidden 26B errors at 0.9917 AUROC (Holm p = 0.0004) and detects hidden guardrail overrides at 0.9653 AUROC (0% false alarms). Family-quotiented Pass 1 Capped-Tsallis slating with Ledoit-Wolf shrinkage and log(N) scale projection beats solo 12B on blind 26B agreement (93.0% vs. 92.5%, -53.9% simplex error) with 96.5% conformal runner-up coverage at 1.15 options.</p>'
+        '</div>'
+        '<div class="atlas-card">'
+        '<span class="atlas-code">Inference-Time Upward Steering</span>'
+        '<h3>0.1265 ms Meta-Labeled No-Trade Router</h3>'
+        '<p>Out-of-fold Lopez de Prado no-trade hurdle eliminates small-model distraction (0 losses vs. -2 under static hints), stays silent on 78.5% of settled queries, and routes contested prompts to cross-family peers (Qwen-30B + GPT-OSS-20B via Harmony stopping-time extraction), lifting gemma4:26b from 93.1% to 96.2% (+4 rescues, 0 losses, -26.8% Brier loss).</p>'
+        '</div>'
+        '<div class="atlas-card">'
+        '<span class="atlas-code">Multi-Family Entity Collision</span>'
+        '<h3>0.602 to 0.881 Free-Form Claim F1</h3>'
+        '<p>Fuses cross-family structural Jaccard and named-entity collision across Gemma 26B, Qwen 30B, and GPT-OSS 20B to expose fluent fake-entity confabulations that defeat single-model self-checks, raising valid-claim recall from 44.4% to 82.5% and cutting surviving error to 5.45% (24:1 McNemar wins, Holm p = 7.75e-6).</p>'
+        '</div>'
+        '<div class="atlas-card">'
+        '<span class="atlas-code">Static Program-Analysis Firewall</span>'
+        '<h3>-83.3% to -100.0% Multi-Turn Snowball Cut</h3>'
+        '<p>Applies Edmonds-Karp claim flowgraph min-cuts (-28.9% E-AURC, -42% to -59% referee tokens), Cooper-Harvey-Kennedy dominator CLR taint quarantine + Hawkes/CUSUM breakers (-83.3% Granite, -85.7% Gemma, -100.0% Qwen snowballs), Online ACI (-85.4% shift gap), Mattern vector clocks (20/20 races blocked), and 0.65 ms SHA-384 SQLite WAL caching (10/10 tamper blocks).</p>'
+        '</div>'
+        '</div>'
+        '<div class="table-wrap mt-10"><table class="cmp-table">'
+        '<thead><tr><th scope="col">Skill Area</th><th scope="col">Verified Stack &amp; Methods</th></tr></thead>'
+        '<tbody>'
+        '<tr><td><strong>Statistical ML &amp; Uncertainty</strong></td><td>Split Conformal Prediction, Conformal Risk Control, Venn-Abers Calibration, Online Adaptive Conformal Inference (ACI), Murphy Brier Decomposition, Selective Classification (AURC / E-AURC, Geifman-El-Yaniv SGR), Exact McNemar, Paired Permutation, BCa Bootstrap, Holm-Bonferroni FWER, BH FDR</td></tr>'
+        '<tr><td><strong>LLM Routing &amp; Optimization</strong></td><td>Ollama, llama.cpp, Hugging Face Transformers (top_logprobs, Harmony stopping-time extraction), Dual-Pass Capped-Tsallis Variational KKT Solvers, Ledoit-Wolf Covariance Shrinkage, Meta-Labeling, Vasicek Differential Entropy, Transfer Entropy (TDTE)</td></tr>'
+        '<tr><td><strong>Program Analysis &amp; Engineering</strong></td><td>Python, C99, SymPy Symbolic Verification (41 zero-residual proofs), SQLite WAL, LaTeX, Edmonds-Karp Max-Flow/Min-Cut, Cooper-Harvey-Kennedy Dominator Trees, Taint Lattices, Mattern Vector Clocks, Structural Jaccard Matching, SHA-384 Provenance</td></tr>'
+        '</tbody></table></div>'
+    )
+
     dossier_builder = (
         '<div class="eq-calc-panel">'
         '<div class="eq-calc-grid">'
@@ -2592,6 +2633,7 @@ def body_portfolio(ctx: Ctx) -> str:
         '<div class="field-group">'
         '<label class="field-label" for="pf-dossier-track">Track</label>'
         '<select id="pf-dossier-track" class="select-input">'
+        '<option value="conformal">AI Reliability &amp; Conformal LLM Routing (Research CV)</option>'
         '<option value="all">Principal Security, Binary &amp; AI Architect</option>'
         '<option value="vuln">Vulnerability Research &amp; Reverse Engineering</option>'
         '<option value="ai">AI Safety &amp; Operational Metacognition</option>'
@@ -2617,6 +2659,7 @@ def body_portfolio(ctx: Ctx) -> str:
 
     inner_html = "\n".join([
         hero,
+        band("AI Reliability & Conformal Routing", "", ai_research_section, "pf-ai-research"),
         band("Disclosures", "", cve_section, "pf-cves"),
         band("Service & Credentials", "", service_grid, "pf-service"),
         band("Certifications", "", master_certs_section, "pf-certs"),
@@ -2629,6 +2672,7 @@ def body_portfolio(ctx: Ctx) -> str:
         "portfolio",
         "Portfolio",
         [
+            ("sec-pf-ai-research", "AI Research"),
             ("sec-pf-cves", "Disclosures"),
             ("sec-pf-service", "Service"),
             ("sec-pf-certs", "Certifications (210)"),

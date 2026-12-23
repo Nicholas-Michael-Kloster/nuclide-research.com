@@ -201,7 +201,9 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
             and dossier_parsed.get("credentials", {}).get("cisa") == 47
             and dossier_parsed.get("credentials", {}).get("dod_cyber_crime_center") == 89
             and dossier_parsed.get("credentials", {}).get("earned_total") == 210
-            and dossier_parsed.get("repositories", {}).get("github_public_total") == 34
+            and dossier_parsed.get("repositories", {}).get("github_public_total") == 37
+            and "conformal-llm-routing" in dossier_parsed.get("repositories", {}).get("conformal_llm_routing", "")
+            and "AI Reliability" in dossier_parsed.get("role_track", "")
         ),
         "cve_crit_high": cve_txt,
         "cve_all": cve_all_txt,

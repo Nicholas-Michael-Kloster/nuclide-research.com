@@ -2828,15 +2828,26 @@
     var dosCopy = document.getElementById("pf-dossier-copy");
     if (trkSel && fmtSel && dosOut) {
       var tracks = {
+        conformal: {
+          headline: "AI Reliability & Multi-Model Routing Research Scientist",
+          focus: "Designs finite-sample conformal risk-control routers, zero-logprob black-box uncertainty estimators, inference-time steering gates, and static program-analysis claim firewalls across open-weight and black-box LLMs.",
+          bullets: [
+            "Zero-Logprob Shadow Tomography (conformal-llm-routing): Sub-12B open-weight ladder predicts hidden 26B errors at 0.9917 AUROC (Holm p = 0.0004) and detects hidden guardrail overrides at 0.9653 AUROC (0% false alarms); family-quotiented Pass 1 BandpassSlate beats solo 12B on blind 26B match (93.0% vs. 92.5%, -53.9% simplex error) with 96.5% conformal runner-up coverage at 1.15 options.",
+            "Meta-Labeled No-Trade Upward Steering (0.1265 ms C99/Python router, <1e-12 parity): Stays silent on 78.5% of settled prompts (0 regressions vs. -2 under static hints) and routes contested queries to cross-family peers (Qwen-30B + GPT-OSS-20B Harmony stopping-time), lifting gemma4:26b from 93.1% to 96.2% (+4 rescues, 0 losses, -26.8% Brier loss).",
+            "Simultaneous 3-Family Stereo Entity Collision: Fuses structural Jaccard and named-entity collision across Gemma 26B, Qwen 30B, and GPT-OSS 20B to lift free-form conformal claim F1 from 0.602 (44.4% recall) to 0.881 (82.5% recall, 5.45% surviving error, 24:1 McNemar wins, Holm p = 7.75e-6).",
+            "Static Program-Analysis Claim Graphs & Multi-Turn Taint Firewall: Ports Edmonds-Karp claim min-cuts (-28.9% E-AURC, -42% to -59% peer tokens), Cooper-Harvey-Kennedy dominator CLR taint quarantine + Hawkes/CUSUM breakers (-83.3% to -100.0% multi-turn snowball reduction), Online ACI (-85.4% shift gap), Mattern vector clocks (20/20 races blocked), and 0.65 ms SHA-384 SQLite WAL caching (10/10 tamper blocks).",
+            "Formal Verification & Pre-Registered Rigor (Operational-Metacognition-Research): 41 zero-residual SymPy proofs, 7 formal counterexamples (F1-F7), 15 open-weight models across 8 vendor families, 137/137 unit tests, and 18-page LaTeX manuscript (Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs)."
+          ]
+        },
         all: {
           headline: "Principal Security, Binary Verification & AI Systems Architect",
-          focus: "Discovers enterprise authentication and privilege-escalation flaws (6 assigned CVEs up to CVSS 9.0 Critical, CISA ICS ICSA-25-140-11, and 4 Cisco hardening credits) and builds 39-ISA static/symbolic binary dissectors, offline white-box AI gates, 515-finding AI/LLM infrastructure surveys, and C99/C++17/Rust 0-ULP kernels.",
+          focus: "Discovers enterprise authentication and privilege-escalation flaws (6 assigned CVEs up to CVSS 9.0 Critical, CISA ICS ICSA-25-140-11, and 4 Cisco hardening credits) and builds 39-ISA static/symbolic binary dissectors, conformal black-box LLM routers, 537-finding AI/LLM infrastructure surveys, and C99/C++17/Rust 0-ULP kernels.",
           bullets: [
             "6 assigned CVEs (CVE-2026-76420 CVSS 9.0 Critical, CVE-2025-4364 CISA ICS CVSS 8.7, CVE-2026-76412 CVSS 8.5, CVE-2026-76413 CVSS 8.5, CVE-2026-76447, CVE-2026-20241) and 4 Cisco ISE hardening credits.",
+            "Built Conformal Risk Control & Black-Box LLM Routing (conformal-llm-routing + Operational-Metacognition-Research): 0.9917 zero-logprob AUROC, 0.1265 ms C99/Python dual-pass BandpassSlate router, 0.602 -> 0.881 stereo claim F1, -83.3% to -100.0% dominator CLR snowball reduction, and 41 zero-residual SymPy proofs across 15 open-weight models.",
             "Built Ablation + GEM + Side-by-Side Security OS: 39+ ISAs and containers, 646/646 5-track cyber-physical unit tests, Edmonds-Karp CFG min-cut, and Qwen4 white-box gate (91.26% token reduction).",
-            "Built Zoe and 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine (7/7 SHA-384 live proofs, 72.02% stripped firmware CFG cut in 59.4 ms), 17 unified equations, 40 research papers (#01-#40), and Dorothy 240,376-triangle 3D Brain Observatory.",
-            "Conducted 33-category, 111-platform AI/LLM Infrastructure Exposure Atlas producing 12 Threat Briefings and 537 redacted field reports.",
-            "U.S. Army Staff Sergeant combat veteran (11B3O, two Afghanistan deployments, ARCOM with Combat C Device), former Louisiana GETS/WPS Administrator, and 210 verified credentials across DoD DC3 (89), FEMA EMI (50), CISA/INL (46), TEEX (6), DCSA/CDSE, DAU, and CompTIA Network+."
+            "Built Zoe and 9-Sister Honeycomb workspace: 12-server offline loopback AI/voice stack, 6-engine deterministic inverse spine, 17 unified equations, 43 research papers (#01-#43), and Dorothy 240,376-triangle 3D Brain Observatory.",
+            "U.S. Army Staff Sergeant combat veteran (11B3O, two Afghanistan deployments, ARCOM with Combat C Device), former Louisiana GETS/WPS Administrator, and 210 verified credentials across DoD DC3 (89), FEMA (56), CISA (47), U.S. Army (7), and DoD/industry/public-safety authorities (11)."
           ]
         },
         vuln: {
@@ -2850,12 +2861,13 @@
           ]
         },
         ai: {
-          headline: "Principal AI Safety, Operational Metacognition & Infrastructure Security Architect",
-          focus: "Replaces tail-sensitive runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4), Capped-Tsallis bandpass slating, selective abstention gates, and zero-tracking local inference.",
+          headline: "Principal AI Safety, Conformal Routing & Operational Metacognition Scientist",
+          focus: "Replaces tail-sensitive runtime Shannon entropy with 1-Lipschitz quartic sharpness M_4^(1/4), dual-pass Capped-Tsallis bandpass slating, meta-labeled no-trade steering, static program-analysis claim graphs, and multi-family stereo collision.",
           bullets: [
-            "Authored 40 research papers (#01-#40) and 20 SymPy machine-checked theorems resolving the 4.26x runtime Shannon entropy tail inversion and multi-LLM semantic collapse across 142,456+ observations.",
-            "Built zoe-metacog-gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing), Qwen4-35B-A3B (:8088, top_logprobs=16) CFG min-cut gate (91.26% token reduction), and the 6-engine inverse spine (7/7 SHA-384 live proofs, 81.25% sparse-support compression at 0 error).",
-            "Mapped 33 AI/LLM infrastructure categories across 111 platforms (515 field reports and 12 Wires covering MLflow RCE, RAG multitenancy, slopsquatting, sleeper weights, and GPU Operator isolation)."
+            "Authored 43 research papers (#01-#43, including Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs) and 41 zero-residual SymPy proofs across 15 open-weight models (8 vendor families).",
+            "Built 0.1265 ms Dual-Pass BandpassSlate + Lopez de Prado no-trade router (0.9917 zero-logprob 26B AUROC, 93.0% blind 26B match beating solo 12B, 93.1% -> 96.2% zero-loss upward steering, 0.602 -> 0.881 stereo claim F1, -83.3% to -100.0% dominator CLR snowball reduction).",
+            "Built zoe-metacog-gate (18.96x Two-Gear speedup, 17% -> 79% zero-log() local routing) and Qwen4-35B-A3B (:8088, top_logprobs=16) CFG min-cut gate (91.26% token reduction).",
+            "Mapped 33 AI/LLM infrastructure categories across 111 platforms (537 field reports and 12 Threat Briefs covering MLflow RCE, RAG multitenancy, slopsquatting, sleeper weights, and GPU Operator isolation)."
           ]
         },
         systems: {
@@ -2870,8 +2882,8 @@
       };
 
       function renderDossier() {
-        var tKey = trkSel.value || "all";
-        var info = tracks[tKey] || tracks.all;
+        var tKey = trkSel.value || "conformal";
+        var info = tracks[tKey] || tracks.conformal;
         var org = orgIn ? (orgIn.value || "").trim() : "";
         var fmt = fmtSel.value || "text";
         if (fmt === "json") {
@@ -2891,11 +2903,13 @@
               dod_industry_and_public_safety: 11
             },
             repositories: {
-              github_public_total: 34,
+              github_public_total: 37,
               github_active: 16,
               google_drive_and_workstation: 110,
               indexed_creations_total: 1023,
-              github_profile: "https://github.com/Nicholas-Michael-Kloster"
+              github_profile: "https://github.com/Nicholas-Michael-Kloster",
+              conformal_llm_routing: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing",
+              operational_metacognition_research: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research"
             },
             social_accounts: {
               github: "https://github.com/Nicholas-Michael-Kloster",
@@ -2928,8 +2942,8 @@
           "Target Track : " + info.headline,
           "Prepared For : " + (org || "Engineering Leadership & Hiring Committee"),
           "Master Site  : https://www.nuclide-research.com/portfolio",
-          "Certs Archive: https://www.nuclide-research.com/portfolio#sec-pf-certs (210 Verified Credentials: 89 DC3, 50 FEMA, 46 CISA/INL)",
-          "GitHub (34)  : https://github.com/Nicholas-Michael-Kloster (+ 110 Google Drive Vaults)",
+          "Certs Archive: https://www.nuclide-research.com/portfolio#sec-pf-certs (210 Verified Credentials: 89 DC3, 56 FEMA, 47 CISA)",
+          "GitHub (37)  : https://github.com/Nicholas-Michael-Kloster (+ 110 Google Drive Vaults)",
           "Social Feeds : X @nicholasplus | Medium @zellkernel | IG @nuclideresearch | TikTok @creative.intel",
           "Direct Email : ablation@nuclide-research.com | zoe@nuclide-research.com",
           "------------------------------------------------------------------------",
