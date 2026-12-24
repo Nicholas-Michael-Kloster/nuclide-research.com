@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-24T13:54:05Z",
+  "generated_at": "2026-12-24T14:00:46Z",
   "hash_algorithm": "SHA-384",
   "file_count": 128,
-  "merkle_root_sha384": "4564aa55c3a72a589944d5863e22a227e450142252bd37dc4c95347c8ddc894a5c5ed19fbc305607565c59d3e93112e4",
+  "merkle_root_sha384": "fa555b5ef2b7f6946b676c92d05c78c13f2c1d748645cdd8d497216358ca7344b30f9c56545dc06a68f66d7705c6a0f5",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -375,10 +375,10 @@
     },
     {
       "path": "assets/nuclide-app.js",
-      "size_bytes": 215078,
-      "sha256": "58cf4c9fe40c2753fc7d3fe99514ed0cdc04a381abbe90c951a1fc2bb020da4a",
-      "sha384": "9a9aec35f60871c754c1b9d3de2bae635825ff1b53165f878ace11eff20d4d6319d9380c8f6672bb8dc5c3b9b71239d6",
-      "sri": "sha384-mprsNfYIccdUwbnT3iuuY1gl/xtTFl+His4R7/INTWMZ2TgMj2Zyu43Fw7m3EjnW"
+      "size_bytes": 215104,
+      "sha256": "f897622b163380e2c47bfc5a491d5e649d3b490c194bd6860bc161eaf2bb6bc0",
+      "sha384": "c5f83c70258ab74b710620f00c1a6b1cad14493e8504b0b46b46fed3dac6a3a85ded5ed904a77afd18b4715f18174ad9",
+      "sri": "sha384-xfg8cCWKt0txBiDwDBprHK0UST6FBLC0a0b+09rGo6hd7V7ZBKd6/Ri0cV8YF0rZ"
     },
     {
       "path": "assets/nuclide-certifications.js",
@@ -396,10 +396,10 @@
     },
     {
       "path": "assets/nuclide-repos-catalog.js",
-      "size_bytes": 84009,
-      "sha256": "b3bb4b8c115aaab2439a46771781e0a756656c56ac18e6ec5d70224c330ff564",
-      "sha384": "d921d4df62e368c897fd605ee99349b84dd2804d3075aa62b8ba4d29183f10f0ad8776c0ee9517f2767939186e6c3630",
-      "sri": "sha384-2SHU32LjaMiX/WBe6ZNJuE3SgE0wdapiuLpNKRg/EPCth3bA7pUX8nZ5ORhubDYw"
+      "size_bytes": 83857,
+      "sha256": "1248fda2fced5804f81f011c211ccada001a762fcea86cc3f231a02e9d1e0e2b",
+      "sha384": "22a3c07bce93406ed291e65bffacc3115c84b5bca8fe07eebb0d62fcbdd6c085826a6b7db2bad32b27fa9746cc5be7a9",
+      "sri": "sha384-IqPAe86TQG7SkeZb/6zDEVyEtbyo/gfuuw1i/L3WwIWCamt9srrTKyf6l0bMW+ep"
     },
     {
       "path": "assets/screenshots/cli-ci-gate.webp",
@@ -858,10 +858,10 @@
     },
     {
       "path": "tools/build_repos_catalog.py",
-      "size_bytes": 53894,
-      "sha256": "3248f93e02f5f507b2df2e40b6c21dfd4b14e00ec150aa772806a0fb9c38c300",
-      "sha384": "cd44bc3fecb7e56509baa204f957f1d19b128a0c2874d4c0fe86f064f1a00230213620145e10969878b10db2f8b5537c",
-      "sri": "sha384-zUS8P+y35WUJuqIE+Vfx0ZsSigwodNTA/obwZPGgAjAhNiAUXhCWmHixDbL4tVN8"
+      "size_bytes": 53742,
+      "sha256": "fd5dfcb552e4188e9dd0605ace7ca938058b9ed39368ebb7c5cf440004028d4f",
+      "sha384": "c41890f1d4700113e2ced28f0fb7978c8c46f303319fc7fcaf873900217f9a6d1665f29ad7988361d36c8e6d2a9d67c8",
+      "sri": "sha384-xBiQ8dRwARPiztKPD7eXjIxG8wMxn8f8r4c5ACF/mm0WZfKa15iDYdNsjm0qnWfI"
     },
     {
       "path": "tools/build_research_site.py",
