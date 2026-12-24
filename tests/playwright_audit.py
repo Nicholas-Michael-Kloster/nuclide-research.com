@@ -261,12 +261,12 @@ def run_interactive_desktop_checks(page, base_url: str, out_dir: Path) -> dict[s
     checks["projects_180tools_secos_and_lightbox"] = {
         "passed": (
             arsenal_bars == 0
-            and "187 of 187" in repos_initial
-            and "148 of 187" in repos_dl
-            and "146 of 187" in repos_drive
-            and ("1 of 187" in repos_search or "2 of 187" in repos_search)
-            and "187 of 187" in repos_reset
-            and ("of 187" in repos_bare and not repos_bare.startswith("Showing 187") and not repos_bare.startswith("Showing 0"))
+            and "188 of 188" in repos_initial
+            and "148 of 188" in repos_dl
+            and "146 of 188" in repos_drive
+            and ("1 of 188" in repos_search or "2 of 188" in repos_search)
+            and "188 of 188" in repos_reset
+            and ("of 188" in repos_bare and not repos_bare.startswith("Showing 188") and not repos_bare.startswith("Showing 0"))
             and viewer_vis
             and secos_after != secos_before
             and filter_ok
