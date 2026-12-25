@@ -467,7 +467,7 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "135/135 PASS",
     "gem-dashboard vet",
     "gem-dashboard preempt",
-    "Dual-Layer Plain-English Inspector",
+    "Dual-Layer Diagnostic Inspector",
     "63,766.4 ev/s",
     "assets/screenshots/gem-three-column.webp",
     "v2.5.0",

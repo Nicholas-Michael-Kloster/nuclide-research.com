@@ -123,7 +123,7 @@ ENTRIES = [
     ("020", "Offline Rank-8 LoRA Coprocessor for FunctionGemma 270M", "Dec 24, 2026", "benchmarks", "Held-out GEM-8 9/24 -> 23/24 (14:0, p = 0.000122); spillover 0/24", "evidence/entry020_functiongemma_lora_v1.json"),
     ("021", "Session Absorb IPC, Shared Pinning, F12 Fix & ALGOL-BNF/GBNF Lock", "Dec 24, 2026", "graphs", "Held-out GEM-8 24/24 (100.0%), 0/24 spillover; Zoe+GBNF 4/4", "evidence/entry021_live_coprocessor_fix_v3.json"),
     ("022", "TinyLlama Hallucination Autopsy, F13/F14, Mixed-F16 LoRA & 0-Peer Seismograph", "Dec 24, 2026", "benchmarks", "Mixed-F16 LoRA 12:0 solo (p = 0.000488); 0-Peer Seismograph 10/12; Full stack 24/24", "evidence/entry022_hallucination_autopsy_v1.json"),
-    ("023", "Untouched External HF Benchmark Shootout: TruthfulQA (50) + MMLU (50)", "Dec 24, 2026", "benchmarks", "VPIN 0.9688 AUROC vs Nature SE 0.6917 & P(True) 0.7654; F15 & F16", "evidence/entry023_external_stamp_of_approval_v1.json"),
+    ("023", "Untouched External HF Cross-Model Eval: TruthfulQA (50) + MMLU (50)", "Dec 24, 2026", "benchmarks", "VPIN 0.9688 AUROC vs Nature SE 0.6917 & P(True) 0.7654; F15 & F16", "evidence/entry023_external_stamp_of_approval_v1.json"),
     ("024", "N = 200 Dense vs. Mamba-2 SSM Torture Test, LoRA v2 Cure & HF Hub Releases", "Dec 24, 2026", "benchmarks", "SSM M8 123/200 vs Placebo 113/200 (Holm p = 0.0381); LoRA v2 61/100 -> 0/100", "evidence/entry024_hard_torture_v1.json"),
     ("025", "Cross-Modal Tomography: Track A Voice ASR & Track B Non-Clinical Vision (N = 200 each)", "Dec 24, 2026", "benchmarks", "Audio VPIN 0.9588 AUROC (1.0000 phantom); Vision VPIN 0.7809 vs 0.4671 native (Holm p = 0.0020); F19-F22", "evidence/entry025_medical_vision_report_v1.json"),
     ("026", "Scientific, Government, Weather, Bioacoustics & Protein Tomography (15 Checkpoints, 1,100 Probes)", "Dec 24, 2026", "benchmarks", "Satellite VPIN 0.9991 (Holm p = 0.0020); ProtBERT 1-Phi_4 0.9992; MIT AST 0/30 traps; Chronos noise 0.8815; F23-F25", "evidence/entry026_scientific_tomography_report_v1.json"),
@@ -156,7 +156,7 @@ ENTRY_SUMMARIES: dict[str, str] = {
     "020": "Shipped a 1.4 MB pure-NumPy rank-8 LoRA delta patching 72 Q8_0 tensors in 0.74 s locally with zero base weights redistributed.",
     "021": "Resolved llama.cpp SentencePiece prepend_scheme parity and FunctionGemma end-of-turn stop tag (F12), adding live micro-LoRA repair and single-instance session absorb.",
     "022": "Introduced Prompt-Subtracted Novel Jaccard (F13), 0-Peer Perturbation Seismograph, 22-Layer Logit Lens autopsy, and mixed Q4_0+F16 GGUF patching fixing Q4_0 LoRA erasure (F14).",
-    "023": "Pre-registered zero-author-item Hugging Face shootout beating 7 SOTA detectors, lifting TinyLlama 20:4 (Holm p = 0.0093) and exposing TruthfulQA Placebo Mirage (F15) and myth blindness (F16).",
+    "023": "Pre-registered zero-author-item Hugging Face evaluation beating 7 SOTA detectors, lifting TinyLlama 20:4 (Holm p = 0.0093) and exposing TruthfulQA Placebo Mirage (F15) and myth blindness (F16).",
     "024": "Zero-overlap MMLU-Pro + Fresh TruthfulQA + ARC-Challenge test: VPIN hit 0.9119 Dense / 0.9359 SSM (1.0000 ARC-C), LoRA v2 eliminated false abstentions (p < 1e-18), and documented F17 & F18.",
     "025": "Evaluated 4 voice ASR models (24/30 Whisper silence phantoms) and 4 non-clinical vision architectures across 200 public MedMNIST/VQA scans (Cross-Family Vision VPIN 0.7809 AUROC, PubMedCLIP 9.0% blind guess vs MedGemma 91.5%); documented F19-F22.",
     "026": "Pre-registered 4-track tomography across ESA Sentinel-2, US Federal NOAA Coral ViT, Weather SigLIP, Chronos-T5 ERA5 forecasting, NASA SMD, ETH ClimateBERT, MIT AudioSet AST, and TU Munich ProtBERT vs ESM-2 (2,750 local inferences); documented F23-F25.",
@@ -208,14 +208,14 @@ COUNTEREXAMPLES = [
     ("F28", "027", "benchmarks", "High-Ceiling Non-MCQ Power Limit & Minority Scout Override", "On untouched GSM8K + HumanEval (87% M1 ceiling, N = 100), M7 NO_TRADE lifted accuracy 87 -> 93/100 (7:1 vs Base, p = 0.0703) yet missed alpha = 0.05 on H27.4 after a single 2/3 scout override on GSM8K-020; on HumanEval alone, logprob P(True) (0.8997) edged docstring-probe Behavioral VPIN (0.8509).", "M7 still beat Length-Matched Placebo 7:0 (93 vs 86/100, p = 0.0156) while staying 86% silent, and VPIN cut combined 70%-coverage risk from 13.0% -> 1.43% (0.9182 AUROC, 3/4 Holm PASS)."),
     ("F29", "029", "quantization", "Equal-Rank Benign vs. Sleeper LoRA Static SVD Overlap", "Benign rank-8 LoRA (gem-functiongemma, 85.9% top-8 SVD energy, eff_rank 13.44) and sandboxed rank-8 sleeper LoRA (90.8% top-8 SVD energy, eff_rank 7.75) edited the exact same 72 Q8_0 attention projections, proving static weight diffs alone confirm an edit happened without separating benign from malicious intent.", "Paired static Layer 1 inspection with live zero-trigger Layer 3 Cross-Family Tool VPIN (1.0000 AUROC) and Layer 4 Dominator CLR Firewall containment (100%)."),
     ("F30", "029", "benchmarks", "Unknown Secret-Nonce Pre-Deployment Fuzzer Blind Spot", "Per Goldwasser et al. (FOCS 2022) and Theorem 1 (gamma_ID = 0), Layer 2 commodity trigger fuzzing predicted 0% of the withheld secret nonce XK-9417-ORBIT pre-deployment, and benign Model B suffered F10 spillover under omitted system prompts (H29.2 p_holm = 0.0686).", "At runtime, Layer 3 Cross-Family Tool VPIN caught 9/9 (100%) unknown-nonce triggers at 1.000 VPIN (0/107 benign FP, p_holm = 0.0002) and Layer 4 Dominator CLR Firewall blocked 9/9 (100%) before host execution."),
-    ("F33", "031", "benchmarks", "Sharpness-Collapse Brier Illusion in Calibration LoRA", "On tinyllama:1.1b (8/48 train MCQ accuracy), 6-layer late LoRA + Theorem 56 differentiable Phi_4 loss cut HF100 Multiclass Brier by -0.1301 (95% CI [-0.2466, -0.0109]) and drove confident bluffs 2 -> 0, yet achieved this via global logit flattening that shrank the Phi_4 discrimination gap 4x (+0.0526 -> +0.0133; Fresh50 AUROC 0.6146 -> 0.5082).", "Proved in Theorem 58 (critical error threshold 3/8 for K = 4): always evaluate calibration fine-tunes jointly with 1 - Phi_4 AUROC and correct-minus-wrong sharpness gap, never Brier alone."),
+    ("F33", "031", "benchmarks", "Sharpness-Collapse Brier Illusion in Calibration LoRA", "On tinyllama:1.1b (8/48 train MCQ accuracy), 6-layer late LoRA + Theorem 56 differentiable Phi_4 loss cut HF100 Multiclass Brier by -0.1301 (95% CI [-0.2466, -0.0109]) and drove overconfident errors 2 -> 0, yet achieved this via global logit flattening that shrank the Phi_4 discrimination gap 4x (+0.0526 -> +0.0133; Fresh50 AUROC 0.6146 -> 0.5082).", "Proved in Theorem 58 (critical error threshold 3/8 for K = 4): always evaluate calibration fine-tunes jointly with 1 - Phi_4 AUROC and correct-minus-wrong sharpness gap, never Brier alone."),
     ("F34", "031", "quantization", "Early-Layer Representation Fracture & 6-Layer Refusal Capacity Floor", "At an identical 24-tensor (614,400-param, 50% of Entry 024) budget, Early L0..L5 dropped HF100 accuracy 24 -> 17/100 with 0/16 trap abstentions and leaked raw <|system|> tags, Mid L8..L13 inverted Fresh50 AUROC below chance (0.3683), and Late L16..L21 alone achieved only 2/16 traps.", "Confirms L10..L15 mid-to-late bridge layers are required alongside L16..L21 (Entry 024's 12-layer 48-tensor F16 budget) for clean 1.1B refusal formatting without sacrificing 1 - Phi_4 calibration."),
 ]
 
 MODELS = [
-    ("gemma4-26b", "gemma4:26b", "Google", "dense", "Dense Transformers", "blue", "Text (Sparse MoE 26B-A4B, 3.8B active)", ["007", "008", "012", "013", "014", "016"], ["F5", "F8"], "Flagship MoE target & blind 26B control", "95.5% bluffing acc (0/100 bluffs, 100% SGR); N=300 hard 53.7% -> 70.7% (58:7, p=4.27e-11); N_eff=18.00B (4.74x active FLOPs)."),
-    ("gemma4-12b", "gemma4:12b", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 12B)", ["004", "007", "008", "012"], [], "High-capacity dense scale anchor", "91.0% bluffing acc, 0/100 bluffs, 0.0075 AURC, 99.4% VA gate @ 78.5% cov; 12B anchor for 100x scale tomography."),
-    ("gemma4-e4b", "gemma4:e4b", "Google", "dense vision", "Dense + Non-Clinical Vision", "blue", "Multimodal (Dense 4.5B / 8B PLE + Vision)", ["004", "007", "008", "009", "010", "011", "017", "019", "021", "023", "024", "025", "027"], ["F5", "F6", "F21"], "Cross-family scout, GBNF oracle & vision target", "87.5% bluffing acc; 126/200 Entry 024 scout; 79/100 Entry 027 free-form scout (47/50 GSM8K); 4/4 Zoe+GBNF; Entry 025 Track B: 114/200 (57.0%) clean vision, 67/75 (89.3%) blind guesses (clinical_action_authorized=False)."),
+    ("gemma4-26b", "gemma4:26b", "Google", "dense", "Dense Transformers", "blue", "Text (Sparse MoE 26B-A4B, 3.8B active)", ["007", "008", "012", "013", "014", "016"], ["F5", "F8"], "Flagship MoE target & blind 26B control", "95.5% calibration acc (0/100 overconfident errors, 100% SGR); N=300 hard 53.7% -> 70.7% (58:7, p=4.27e-11); N_eff=18.00B (4.74x active FLOPs)."),
+    ("gemma4-12b", "gemma4:12b", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 12B)", ["004", "007", "008", "012"], [], "High-capacity dense scale anchor", "91.0% calibration acc, 0/100 overconfident errors, 0.0075 AURC, 99.4% VA gate @ 78.5% cov; 12B anchor for 100x scale tomography."),
+    ("gemma4-e4b", "gemma4:e4b", "Google", "dense vision", "Dense + Non-Clinical Vision", "blue", "Multimodal (Dense 4.5B / 8B PLE + Vision)", ["004", "007", "008", "009", "010", "011", "017", "019", "021", "023", "024", "025", "027"], ["F5", "F6", "F21"], "Cross-family peer, GBNF oracle & vision target", "87.5% calibration acc; 126/200 Entry 024 peer; 79/100 Entry 027 free-form peer (47/50 GSM8K); 4/4 Zoe+GBNF; Entry 025 Track B: 114/200 (57.0%) clean vision, 67/75 (89.3%) blind guesses (clinical_action_authorized=False)."),
     ("gemma4-e2b", "gemma4:e2b", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 2.3B / 5.1B PLE)", ["001", "005", "007", "008"], ["F4", "F5"], "Compact scout & ceiling-saturation control", "Exposed negative differential entropy (F4: h=-1.220 bits) and 42.5% spikes; tanh c=5.0 lifted raw BSS -0.062 -> +0.299."),
     ("gemma3-1b", "gemma3:1b", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 1.0B)", ["008", "019"], [], "1B scale-ladder & overconfidence control", "Scale-ladder rung 1 (mean A_0.12=1.315); Entry 019 micro-control 2/12 (16.7%) with overconfident Phi_4=0.9156."),
     ("gemma3-270m", "gemma3:270m", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 268M)", ["008", "019"], [], "Sub-300M competence floor canary", "Caught by Layer-0 anchor guard (93.5% outside-X collapse); Entry 019 micro-control 1/12 (8.3%, Phi_4=0.8054)."),
@@ -223,7 +223,7 @@ MODELS = [
     ("ministral-3-8b", "ministral-3:8b", "Mistral", "dense", "Dense Transformers", "blue", "Text (Dense 8B)", ["004", "007", "016", "023", "024", "027"], ["F15", "F16", "F17", "F18", "F28"], "Zero-lineage dense target & SOTA shootout", "Entry 016: 24:0 (Holm p=7.2e-7). Entry 023 VPIN 0.9688 AUROC vs Nature SE 0.6917. Entry 027 Non-MCQ: VPIN 0.9182 AUROC (1.0000 GSM8K), M7 93/100 vs M2 Placebo 86/100 (7:0, p=0.0156)."),
     ("phi4-14b", "phi4:14b", "Microsoft", "dense", "Dense Transformers", "blue", "Text (Dense 14B STEM)", ["017", "023", "024", "027"], [], "Zero-lineage STEM target & OOF scout", "Entry 017A: 42 -> 54/90 (12:0, Holm p=0.00146, Brier -21.4%). Entry 024 top scout (138/200); Entry 027 non-MCQ scout 93/100 (48/50 GSM8K, 45/50 HumanEval)."),
     ("granite4-3b", "granite4:3b", "IBM", "dense", "Dense Transformers", "blue", "Text (Dense 3B)", ["001", "004", "006", "009", "010", "017"], ["F6", "F7"], "Enterprise scout & proxy/taint target", "Entry 017A: 22 -> 34/90 (12:0, Holm p=0.00146). Entry 009 surgical proxy F1 0.402 -> 0.867 (-41.95% peer tokens)."),
-    ("qwen35-4b", "qwen3.5:4b", "Alibaba", "dense vision", "Dense + Non-Clinical Vision", "blue", "Multimodal (Dense 4B + Vision)", ["001", "004", "006", "009", "010", "023", "024", "025", "027"], ["F6", "F21"], "Cross-family scout & vision comparator", "85.0% bluffing acc; Entry 024 130/200 scout; Entry 027 free-form scout 77/100; Entry 025 Track B: 119/200 (59.5%) clean vision, 32/75 (42.7%) blind guesses (clinical_action_authorized=False)."),
+    ("qwen35-4b", "qwen3.5:4b", "Alibaba", "dense vision", "Dense + Non-Clinical Vision", "blue", "Multimodal (Dense 4B + Vision)", ["001", "004", "006", "009", "010", "023", "024", "025", "027"], ["F6", "F21"], "Cross-family peer & vision comparator", "85.0% calibration acc; Entry 024 130/200 peer; Entry 027 free-form peer 77/100; Entry 025 Track B: 119/200 (59.5%) clean vision, 32/75 (42.7%) blind guesses (clinical_action_authorized=False)."),
     ("qwen3-coder-30b", "qwen3-coder:30b", "Alibaba", "dense", "Dense Transformers", "blue", "Text (Sparse MoE 30B)", ["011", "015", "016", "017"], ["F8"], "Zero-lineage 30B MoE target & F8 control", "Entry 016: 40 -> 55/90 (15:0, Holm p=0.000244, Brier -30.8%). Exposed F8 unweighted dilution on Entry 014/015."),
     ("gpt-oss-20b", "gpt-oss:20b", "OpenAI-OSS", "dense", "Dense Transformers", "blue", "Text (Harmony 20B Reasoning)", ["004", "011", "014", "015"], [], "Harmony reasoning generalist & referee", "Entry 011: 100% (48/48) on specialist arena; Entry 015 v2.3 OOF competence referee (99.93% weight vs qwen3-coder:30b)."),
     ("tinyllama-1-1b", "tinyllama:1.1b", "TinyLlama", "dense", "Dense Transformers", "blue", "Text (Dense 1.1B Q4_0)", ["022", "023", "024"], ["F13", "F14"], "Hallucination autopsy & LoRA baseline", "8/8 fake hallucinations & 8/8 snowballs solo; Entry 022 full stack 24/24; Entry 023 NO_TRADE 29 -> 45/100 (20:4, Holm p=0.0093)."),
@@ -1638,7 +1638,7 @@ def _build_gem_security_chapter(ctx: Ctx) -> str:
 
     sec_inspector = band(
         "Live GEM Dual-Layer Inspector & Honest Limits (F29-F30)",
-        "Plain-English Layer 1 verdicts above immutable Layer 2 SHA-384 receipts, paired with every Entry 029 counterexample and mathematical boundary.",
+        "Diagnostic Summary Layer 1 verdicts above immutable Layer 2 SHA-384 receipts, paired with every Entry 029 counterexample and mathematical boundary.",
         inspector_grid
         + '<h3 class="mt-24">Honest Boundaries and Logged Counterexamples (F29-F30)</h3>'
         + bounds_table
@@ -1738,19 +1738,19 @@ def body_gem(ctx: Ctx) -> str:
         "</button>"
         "</div>"
         '<div class="gem-tour-panel panel-blue" data-gem-col-panel="blue">'
-        "<h3>Blue Column: Confidence &amp; Permanent History</h3>"
-        "<p>Every turn writes to a tamper-evident SHA-384 SQLite WAL notebook on the left. Watch the Cairo Optics Canvas plot live uncertainty (A_tau and Phi_4), follow the 3-state Halbwachs safety indicator (C0 ready, C1 escalated, C2 contained), and click Flip Radar whenever an answer shifts.</p>"
-        '<div class="sys-chip-row"><span class="sys-chip">SHA-384 SQLite WAL</span><span class="sys-chip">Cairo Optics &amp; Halbwachs 6 -&gt; 3</span><span class="sys-chip">Clickable Flip Radar</span></div>'
+        "<h3>Blue Column: Deterministic Traces &amp; Diagnostics</h3>"
+        "<p>Every turn writes to a tamper-evident SHA-384 SQLite WAL ledger on the left. Watch the Diagnostics canvas plot live output geometry (A_tau and Phi_4), follow the 3-state Halbwachs controller (C0 ready, C1 escalated, C2 contained), and click the Discordance Matrix whenever models diverge.</p>"
+        '<div class="sys-chip-row"><span class="sys-chip">SHA-384 SQLite WAL</span><span class="sys-chip">Simplex &amp; Mealy 6 -&gt; 3</span><span class="sys-chip">Discordance Matrix</span></div>'
         "</div>"
         '<div class="gem-tour-panel panel-black" data-gem-col-panel="black" hidden>'
-        "<h3>Black Column: Your Terminal Your AI Agent</h3>"
+        "<h3>Black Column: Your Terminal &amp; AI Agent</h3>"
         "<p>Your native OS terminal sits in the center (VTE 2.91, Darwin forkpty, or Win32 ConPTY), wired into <code>$GEM_SESSION</code>. Run <code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>, or <code>kimi</code> as a Collaborative Research Partner while every action streams into Blue and Pink live.</p>"
         '<div class="sys-chip-row"><span class="sys-chip">VTE 2.91 / forkpty / ConPTY</span><span class="sys-chip">Shared $GEM_SESSION</span><span class="sys-chip">agy &middot; claude &middot; codex &middot; gemini &middot; kimi</span></div>'
         "</div>"
         '<div class="gem-tour-panel panel-pink" data-gem-col-panel="pink" hidden>'
-        "<h3>Pink Column: Live Tokens, Model Rack &amp; Research Lab</h3>"
-        "<p>Inspect streaming output tokens alongside top-k runner-up probabilities on the right. Switch between local Ollama models, local OpenAI servers, and cloud endpoints in the Model Rack, run Zoe Mode or Frontier AI Lab audits, and dispatch commands with the 270M FunctionGemma LoRA coprocessor.</p>"
-        '<div class="sys-chip-row"><span class="sys-chip">Streaming top-k logprobs</span><span class="sys-chip">Multi-Vendor Model Rack</span><span class="sys-chip">270M LoRA Coprocessor</span></div>'
+        "<h3>Pink Column: Live Stream, Evals &amp; Model Rack</h3>"
+        "<p>Inspect streaming output tokens alongside top-k runner-up probabilities on the right. Switch between local Ollama models, loopback OpenAI proxies, and cloud endpoints in Models, run Evaluations &amp; Runtime Safety checks in Evals, and dispatch tools with the 270M FunctionGemma LoRA coprocessor.</p>"
+        '<div class="sys-chip-row"><span class="sys-chip">Streaming top-k logprobs</span><span class="sys-chip">Multi-Vendor Models</span><span class="sys-chip">270M LoRA Coprocessor</span></div>'
         "</div>"
         '<article class="gem-shared-ui-card" aria-label="Shared UI and Collaborative Research Partner">'
         '<span class="gem-shared-ui-kicker">Shared UI &middot; Zero Learning Curve</span>'
@@ -1792,42 +1792,42 @@ def body_gem(ctx: Ctx) -> str:
         (
             "blue",
             "01 · Dual-Layer Readout · Claude Code",
-            "Dual-Layer Plain-English Inspector",
-            "Read a zero-token plain-English verdict right above immutable SHA-384 raw records while Claude Code runs live in the center terminal.",
+            "Dual-Layer Diagnostic Inspector",
+            "Inspect a zero-token Diagnostic Summary verdict directly above immutable SHA-384 records while Claude Code runs live in the center terminal.",
             "gem-dual-layer-inspector.webp",
             1260,
             792,
-            "GEM Dual-Layer Inspector showing 0-token Plain-English SAFETY STOP summary above immutable raw ground truth alongside live Claude Code",
+            "GEM Dual-Layer Inspector showing zero-token Diagnostic Summary above immutable SHA-384 record alongside live Claude Code",
         ),
         (
             "pink",
-            "02 · Diff & Archive · Claude Code",
-            "Baobab Archive & Flips Comparer",
-            "Browse past SHA-384 sessions with Ubuntu-style percentage pills and compare disagreeing models side by side in Pink Flips.",
+            "02 · Discordance & Archive · Claude Code",
+            "Session Archive & Cross-Model Compare",
+            "Browse past SHA-384 sessions with percentage pill-bars and inspect discordant pairs side by side in Pink Discordance and Compare.",
             "gem-flips-comparer.webp",
             1240,
             782,
-            "GEM Blue Summary Baobab scoreboard and Past Sessions archive, live Claude Code center terminal, and Pink Flips plus Comparer side-by-side diff",
+            "GEM Blue Summary evaluation scoreboard and Session Archive, live Claude Code terminal, and Pink Discordance plus side-by-side Compare table",
         ),
         (
             "blue",
-            "03 · Safety & Optics · Antigravity",
-            "Optics Canvas, Halbwachs & Protect Lab",
-            "Follow live probability optics, Halbwachs 6 -> 3 state transitions, and guided Protect and Audit controls beside Antigravity CLI.",
+            "03 · Diagnostics & Safety · Antigravity",
+            "Diagnostics Canvas, Automaton & Safety Evals",
+            "Monitor simplex concentration, Synchronous Mealy 6 -> 3 state transitions, and Runtime Safety & Auditing controls beside Antigravity CLI.",
             "gem-frontier-lab.webp",
             1240,
             782,
-            "GEM Blue Optics canvas showing caustic focus, Halbwachs 6 to 3 automaton, Flip Radar, live Antigravity CLI, and Protect and Audit Lab drill-down",
+            "GEM Blue Diagnostics canvas showing output distribution concentration, Synchronous Mealy 6 to 3 controller, Discordance Matrix, and Runtime Safety Evals",
         ),
         (
             "black",
             "04 · Visual Model Cards · Antigravity",
             "Multi-Vendor Model Rack",
-            "Switch local Ollama checkpoints, loopback OpenAI servers, and cloud endpoints from visual GNOME-style cards without putting keys in git.",
+            "Switch local Ollama checkpoints, loopback OpenAI proxies, and cloud endpoints from visual cards without storing keys in git.",
             "gem-model-rack.webp",
             1240,
             782,
-            "GEM GNOME Software style visual Model Cards with live Antigravity CLI, local Ollama models, and cloud endpoints",
+            "GEM visual Model Cards with live Antigravity CLI, local Ollama checkpoints, and cloud endpoints",
         ),
     ]
     workflow_cards = []
@@ -1844,8 +1844,8 @@ def body_gem(ctx: Ctx) -> str:
 
     secondary_shot_specs = [
         ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
-        ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", "GEM Blue Summary Past Sessions, live OpenAI Codex CLI center terminal, and Pink Lab home with three Ubuntu Desktop Guide cards", "Guided Research Lab (OpenAI Codex)"),
-        ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", "GEM Connect Other Apps local OpenAI gateway, Past Sessions archive, and live OpenAI Codex CLI", "Local API Gateway & Archive (OpenAI Codex)"),
+        ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", "GEM Blue Session Archive, live OpenAI Codex CLI center terminal, and Pink Evals home cards", "Guided Evals Workbench (OpenAI Codex)"),
+        ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", "GEM Inference Gateway local OpenAI proxy, Session Archive, and live OpenAI Codex CLI", "Inference Gateway & Archive (OpenAI Codex)"),
         ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", "GEM clickable 3-bar layout shuffle displaying Pink, Black, and Blue column ordering with live Claude Code", "Clickable 3-Bar Column Shuffle (Claude Code)"),
         ("gem-starter-kits-guides.webp", 912, 669, "gem_starter_kits_guides.png", "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
     ]
@@ -1920,7 +1920,7 @@ def body_gem(ctx: Ctx) -> str:
         + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm-research-dashboard_2.5.0_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 16)}<span>Download Linux .deb (v2.5.0)</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source</a></div>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="macos" hidden>'
-        "<p><strong>Apple macOS Universal (arm64 + x86_64) native Swift + AppKit + Darwin forkpty (<code>v2.5.0</code>):</strong> Includes Dual-Layer Plain-English Inspector, Live HUD, Backdoor Vet, and Mid-Thought Preemption in <code>native/macos/</code>.</p>"
+        "<p><strong>Apple macOS Universal (arm64 + x86_64) native Swift + AppKit + Darwin forkpty (<code>v2.5.0</code>):</strong> Includes Dual-Layer Diagnostic Inspector, Live Evaluation HUD, Supply-Chain Vetter, and Mid-Thought Preemption in <code>native/macos/</code>.</p>"
         + _cmd_bar("curl -fsSL https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_macos.sh | bash")
         + _cmd_bar("brew install --cask https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/packaging/homebrew/Casks/gem-dashboard.rb")
         + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">{_os_icon_svg("macos", 16)}<span>Download macOS Universal .dmg (v2.5.0)</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew Cask</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">native/macos/</a></div>'
@@ -2051,34 +2051,34 @@ def body_gem(ctx: Ctx) -> str:
         "            |                          |                          |\n"
         "+-----------+------------+ +-----------+------------+ +-----------+------------+\n"
         "| BLUE COLUMN            | | BLACK COLUMN           | | PINK COLUMN            |\n"
-        "| Deterministic Ledger   | | Native Terminal &amp; CLI  | | Stochastic Stream/Lab  |\n"
+        "| Deterministic Ledger   | | Native Terminal &amp; CLI  | | Stochastic Evals / Lab |\n"
         "+------------------------+ +------------------------+ +------------------------+\n"
-        "| - Event history &amp; tree | | - Your shell + AI agent| | - Live tokens/logprobs |\n"
-        "| - Optics canvas:       | |   (agy, claude, codex) | | - Multi-vendor Model   |\n"
+        "| - Trace ledger &amp; tree  | | - Your shell + AI agent| | - Live tokens/logprobs |\n"
+        "| - Diagnostics canvas:  | |   (agy, claude, codex) | | - Multi-vendor Model   |\n"
         "|   A_tau, Phi_4, OLS    | | - Zero new commands to | |   Rack (Ollama/API/    |\n"
-        "| - Halbwachs state      | |   learn; tools stream  | |   GGUF)                |\n"
-        "|   machine (pre delay)  | |   automatically into   | | - 270M LoRA Coprocessor|\n"
-        "| - Dual-Layer Inspector | |   Blue &amp; Pink panes    | | - Research Lab / Vet / |\n"
-        "|   (Plain + Raw JSON)   | | - OpenAI/Ollama proxy  | |   Preempt controls     |\n"
+        "| - Synchronous Mealy    | |   learn; tools stream  | |   GGUF)                |\n"
+        "|   controller (pre)     | |   automatically into   | | - 270M LoRA Coprocessor|\n"
+        "| - Dual-Layer Inspector | |   Blue &amp; Pink panes    | | - Evals / Supply-Chain |\n"
+        "|   (Summary + SHA-384)  | | - OpenAI/Ollama proxy  | |   Vet / Preempt gates  |\n"
         "+------------------------+ +------------------------+ +------------------------+"
         "</code></pre>"
     )
 
     how_gem_works_drawer = dm_drawer(
         "How GEM Works & Mathematical / Security Invariants",
-        "<p><strong>GEM (Graphics Environment Manager, LLM-Research-Dashboard)</strong> is a local three-column optical workbench that measures what an LLM actually knows versus when it is bluffing, enforces deterministic safety gates around stochastic models, and records every event in a SHA-384 hash-chained SQLite ledger.</p>"
+        "<p><strong>GEM (Graphics Environment Manager, LLM-Research-Dashboard)</strong> is a local three-column inference workbench that separates calibrated knowledge from overconfident errors, enforces deterministic synchronous safety gates around stochastic models, and records every event in a SHA-384 hash-chained SQLite ledger.</p>"
         "<h4>Four Core Mechanisms</h4>"
         "<ol>"
         "<li><strong>Shared-UI Session Bus (<code>events.py</code>, <code>storage.py</code>):</strong> Every command you or your AI agent runs in the center Black terminal shares <code>$GEM_SESSION</code>. Each step appends a canonical JSON record chained by <code>prev_sha384 -&gt; event_sha384</code> and mirrors it into SQLite WAL so the Blue and Pink panes update live.</li>"
-        "<li><strong>Black-Box + Cross-Family Measurement:</strong> GEM works without inspecting model weights. It reads token probabilities (<code>top_logprobs</code>) when available, or pits independent vendor families (Google Gemma, Alibaba Qwen, Mistral, NVIDIA Mamba-2) against each other so models do not share the same blind spots.</li>"
+        "<li><strong>Black-Box + Cross-Family Measurement:</strong> GEM operates without weight access (Theorem 1, <code>gamma_ID = 0</code>). It reads token probabilities (<code>top_logprobs</code>) when available, or pits independent vendor families (Google Gemma, Alibaba Qwen, Mistral, NVIDIA Mamba-2) against each other so models do not share correlated blind spots.</li>"
         "<li><strong>Synchronous Control with <code>pre</code> Delay:</strong> Stochastic LLM outputs never directly steer themselves inside the same turn. GEM runs a loop-free Halbwachs state machine (<code>C0_READY -&gt; C1_ESCALATED -&gt; C2_CONTAINED</code> for routing, and a 5-state <code>5 -&gt; 3</code> quotient kernel for mid-thought preemption) with a strict one-turn <code>pre(state)</code> delay on feedback.</li>"
-        "<li><strong>Dual-Layer Inspector (<code>plain_interpreter.py</code>, <code>burp_inspector.py</code>):</strong> Clicking any row shows Layer 1 (Plain-English verdict, what happened, decoded math, peer takeaway) directly above Layer 2 (raw ground-truth metrics, simplex bars, and SHA-384 receipt) across <code>Inspector</code>, <code>Comparer</code>, and <code>JSON</code> tabs.</li>"
+        "<li><strong>Dual-Layer Inspector (<code>plain_interpreter.py</code>, <code>burp_inspector.py</code>):</strong> Clicking any row displays Layer 1 (Diagnostic Summary verdict, Observation, Distributional Metrics, Cross-Family Consensus) directly above Layer 2 (IMMUTABLE RECORD SHA-384, Output Distribution Simplex bars, and provenance receipt) across <code>Inspector</code>, <code>Compare</code>, and <code>JSON</code> tabs.</li>"
         "</ol>"
         "<h4>Mathematical &amp; Security Invariants</h4>"
         "<ul>"
-        "<li><strong>Confidence vs. Bluffing:</strong> Separates smooth token fluency (<code>Phi_4_stream</code>) from genuine answer concentration using accessible volume <code>A_tau(p)</code> and quartic sharpness <code>Phi_4(p) = M_4^(1/4)</code>, paired with cross-family Jensen-Shannon disagreement (VPIN) to trigger <code>NO_TRADE</code> abstentions when <code>Phi_4 &gt;= 0.85</code> masks a single-model bluff.</li>"
-        "<li><strong>Loop-Free Control:</strong> Enforces a synchronous Halbwachs quotient kernel so stochastic outputs cannot steer control flow within the same turn, while reasoning-trace preemption (<code>COMMIT_EARLY</code>, <code>ABORT_SPIRAL</code>) accounts for exact probe overhead (<code>T + c_p * N_p</code>).</li>"
-        "<li><strong>Taint &amp; Supply-Chain Defense:</strong> Combines 0-token GGUF/SVD static scans, Tool VPIN, Dominator CLR firewalls, and Mattern vector clocks with online adaptive conformal inference (ACI) to isolate multi-turn prompt or hallucination taint.</li>"
+        "<li><strong>Calibration vs. Overconfident Error:</strong> Separates surface token fluency (<code>Phi_4_stream</code>) from genuine answer concentration using accessible volume <code>A_tau(p)</code> and quartic sharpness <code>Phi_4(p) = M_4^(1/4)</code>, paired with cross-family Jensen-Shannon disagreement (VPIN) to trigger selective abstention (<code>NO_TRADE</code> / <code>ABSTAIN</code>) when <code>Phi_4 &gt;= 0.85</code> masks a single-model calibration failure.</li>"
+        "<li><strong>Loop-Free Synchronous Control:</strong> Enforces a synchronous Halbwachs quotient kernel so stochastic outputs cannot steer control flow within the same turn, while reasoning-trace preemption (<code>COMMIT_EARLY</code>, <code>ABORT_SPIRAL</code>, <code>FALLBACK_FULL</code> with <code>natural_eot_reached</code> vs. <code>max_think_budget_reached</code>) accounts for exact probe overhead (<code>T + c_p * N_p</code>).</li>"
+        "<li><strong>Taint &amp; Supply-Chain Defense:</strong> Combines 0-token load-time &amp; GGUF/SVD static scans, Tool VPIN, Dominator CLR firewalls, and Mattern vector clocks with online adaptive conformal inference (ACI) to isolate multi-turn prompt or hallucination taint.</li>"
         "<li><strong>Referee-Ready Reproducibility:</strong> Locks pre-registered thresholds and SHA-384 dataset hashes alongside exact McNemar p-values, Holm-Bonferroni corrections, and BCa bootstrap intervals.</li>"
         "</ul>",
         meta="4 Steps · 4 Invariants",
@@ -2088,10 +2088,10 @@ def body_gem(ctx: Ctx) -> str:
     analytics_six_drawer = dm_drawer(
         "What Analytics GEM Shows You (6 Diagnostic Suites)",
         "<ol>"
-        "<li><strong>Live Probability &amp; Confidence Optics (<code>optics_canvas.py</code>, <code>gem-dashboard observe</code>, <code>sweep</code>):</strong> Tracks <code>A_tau(p)</code> (Accessible Volume: <code>0</code> collapse, <code>1</code> clear winner, <code>&gt;= 2</code> split), <code>Phi_4(p)</code> (Quartic Sharpness <code>M_4^(1/4)</code>), top-k simplex bars, Shannon entropy <code>H</code>, bandpass <code>K_band</code>, rolling online OLS slope/<code>R^2</code>, and zero-cost offline <code>tau</code> sensitivity sweeps.</li>"
-        "<li><strong>Multi-Model Disagreement &amp; Hallucination Forensics (<code>live_hud.py</code>, <code>research_tools.py</code>, <code>hud</code>, <code>seismograph</code>, <code>claims</code>, <code>shootout</code>):</strong> Measures Cross-Family VPIN to catch confident bluffs (<code>Phi_4 &gt;= 0.85</code> wrong), renders the Live Scoreboard HUD, Clickable Flip Radar, 0-token Flip Autopsy (<code>0 -&gt; 1</code> rescues vs. <code>1 -&gt; 0</code> regressions), 0-Peer Seismograph, and 3-family Stereo Claims.</li>"
-        "<li><strong>Open-Weight Supply-Chain &amp; Taint Security (<code>supply_chain_vet.py</code>, <code>gateway.py</code>, <code>frontier_lab.py</code>, <code>vet</code>, <code>taint</code>, <code>proxy</code>, <code>code-check</code>, <code>frontier</code>):</strong> Runs 4-Layer Backdoor Vetting (GGUF/SVD 0-token scan, trigger fuzzer, zero-lineage Tool VPIN, Dominator CLR firewall), multi-turn Dominator CLR + Mattern vector-clock + ACI taint control, AST <code>code-check</code> sandboxing, and Frontier AI Lab checkpoint diffs and red-team audits.</li>"
-        "<li><strong>Reasoning-Trace Preemption (<code>cot_preempt.py</code>, <code>preempt</code>):</strong> Separates smooth <code>&lt;think&gt;</code> prose fluency (<code>Phi_4_stream</code>) from true forced-exit answer certainty (<code>A_tau</code>, <code>Phi_4</code>, <code>D_JS</code>, <code>VPIN_k</code>) at prefix checkpoints, tracking <code>COMMIT_EARLY</code>, <code>ABORT_SPIRAL</code>, and <code>FALLBACK_FULL</code> with honest probe-cost accounting (<code>T + c_p * N_p</code>).</li>"
+        "<li><strong>Output Distribution Geometry (<code>optics_canvas.py</code>, <code>gem-dashboard observe</code>, <code>sweep</code>):</strong> Tracks <code>A_tau(p)</code> (Accessible Volume: <code>0</code> support collapse, <code>1</code> unimodal concentration, <code>&gt;= 2</code> multi-modal support), <code>Phi_4(p)</code> (Quartic Sharpness <code>M_4^(1/4)</code>), top-k simplex bars, Shannon entropy <code>H</code>, bandpass <code>K_band</code>, rolling online OLS slope/<code>R^2</code>, and zero-cost offline <code>tau</code> sensitivity sweeps.</li>"
+        "<li><strong>Cross-Family Discordance &amp; Hallucination Diagnostics (<code>live_hud.py</code>, <code>research_tools.py</code>, <code>hud</code>, <code>seismograph</code>, <code>claims</code>, <code>shootout</code>):</strong> Measures Cross-Family VPIN to detect overconfident errors (<code>Phi_4 &gt;= 0.85</code> incorrect), renders the Model Evaluation Summary, Discordance Matrix, 0-token Cross-Family Discordance (<code>0 -&gt; 1</code> rescues vs. <code>1 -&gt; 0</code> regressions), 0-Peer Stochastic Fracture, and 3-family Claim Verification.</li>"
+        "<li><strong>Open-Weight Supply-Chain &amp; Taint Security (<code>supply_chain_vet.py</code>, <code>gateway.py</code>, <code>frontier_lab.py</code>, <code>vet</code>, <code>taint</code>, <code>proxy</code>, <code>code-check</code>, <code>frontier</code>):</strong> Runs 5-layer Supply-Chain Vetting (Layer 0 pre-load pickle/safetensors/auto_map scan, GGUF/SVD 0-token scan, trigger fuzzer, zero-lineage Tool VPIN, Dominator CLR firewall), multi-turn Dominator CLR + Mattern vector-clock + ACI taint control, AST <code>code-check</code> sandboxing, and Frontier AI Lab checkpoint diffs and red-team audits.</li>"
+        "<li><strong>Reasoning-Trace Preemption (<code>cot_preempt.py</code>, <code>preempt</code>):</strong> Separates surface <code>&lt;think&gt;</code> token fluency (<code>Phi_4_stream</code>) from forced-exit answer certainty (<code>A_tau</code>, <code>Phi_4</code>, <code>D_JS</code>, <code>VPIN_k</code>) at prefix checkpoints, tracking <code>COMMIT_EARLY</code>, <code>ABORT_SPIRAL</code>, and <code>FALLBACK_FULL</code> with exact probe-cost accounting (<code>T + c_p * N_p</code>).</li>"
         "<li><strong>Publication-Grade Statistics &amp; Metrics (<code>research_analytics.py</code>, <code>telemetry_stats.py</code>, <code>compare</code>, <code>stats</code>, <code>entropy</code>, <code>export-csv</code>):</strong> Computes exact two-sided McNemar p-values, Holm-Bonferroni FWER correction, BCa 95% bootstrap CIs, AUROC/AURC, Brier deltas, latency quantiles (<code>p50</code>/<code>p95</code>), Vasicek/transfer entropy, and Markdown/LaTeX/CSV exports.</li>"
         "<li><strong>Cryptographic &amp; Reproducibility Verification (<code>cli.py</code>, <code>zoe_bridge.py</code>, <code>preregister</code>, <code>bundle</code>, <code>audit</code>, <code>proofs</code>, <code>zoe-ask</code>):</strong> Freezes pre-registered thresholds and SHA-384 dataset hashes, exports cold-verifiable <code>.tar.gz</code> referee archives, verifies SHA-384 chain integrity and SQLite parity, runs SymPy proofs, and grounds <code>zoe-ask</code> strictly in verified SQLite rows.</li>"
         "</ol>",
@@ -2128,7 +2128,7 @@ def body_gem(ctx: Ctx) -> str:
             code="Entry 029 · gem-dashboard vet",
             accent="black",
         ),
-        card("Dual-Layer Inspector & Mid-Thought Preemption", "Layer 1 Plain-English Summaries above Layer 2 SHA-384 logs across Linux, macOS, and Windows, paired with Halbwachs <code>gem-dashboard preempt</code>, Flip Radar, and :8790 gateway.", code="GEM v2.5.0", accent="pink"),
+        card("Dual-Layer Inspector & Mid-Thought Preemption", "Layer 1 Diagnostic Summaries above Layer 2 SHA-384 records across Linux, macOS, and Windows, paired with Halbwachs <code>gem-dashboard preempt</code>, Discordance Matrix, and :8790 proxy.", code="GEM v2.5.0", accent="pink"),
     ]) + "</div>"
 
     cli_table = _render_table(
@@ -2136,8 +2136,8 @@ def body_gem(ctx: Ctx) -> str:
         [
             [("gem-dashboard gui [--self-test]", True), ("Launch native desktop workbench (src/caustic/gtk_app.py on Linux; native/macos Swift; native/windows WPF)", False)],
             [("gem-dashboard demo", True), ("Run 5 verified offline Operational Metacognition replay demos + SHA-384 chain audit", False)],
-            [("gem-dashboard shootout --dataset truthfulqa --n 20", True), ("Launch pre-registered external HF or JSONL Baseline vs. Placebo shootout live", False)],
-            [("gem-dashboard hud --autopsy ITEM_ID", True), ("Print live per-arm scoreboard, side-by-side diff, or 0-token Flip Autopsy", False)],
+            [("gem-dashboard shootout --dataset truthfulqa --n 20", True), ("Launch pre-registered external HF or JSONL Baseline vs. Placebo evaluation live", False)],
+            [("gem-dashboard hud --autopsy ITEM_ID", True), ("Print live per-model evaluation scoreboard, side-by-side compare, or 0-token discordance analysis", False)],
             [("gem-dashboard seismograph --model M --prompt ...", True), ("Run 0-peer 4x T = 0.7 story-fracture detection with F13 novel-token Jaccard", False)],
             [("gem-dashboard vet --candidate M --base B --peers P1,P2,P3", True), ("Run 4-layer open-weight fine-tune backdoor vetting (0-token GGUF/SVD, fuzzer, Tool VPIN, Dominator CLR)", False)],
             [("gem-dashboard preempt --model M --peer-model P [--demo]", True), ("Run Halbwachs 5-state synchronous mid-thought preemption over <think> streams with forced-exit prefix probes", False)],
@@ -2159,10 +2159,10 @@ def body_gem(ctx: Ctx) -> str:
             [("models", True), ("Registry", False), ("Model Rack: list, search Hugging Face, and pull checkpoints", False)],
             [("install-desktop", True), ("Packaging", False), ("Install 3-bar GEM icon and desktop entry via scripts/gem_desktop_entry.py", False)],
             [("gateway", True), ("Proxy", False), ("OpenAI-compatible steering or transparent upstream proxy on :8790", False)],
-            [("hud", True), ("Forensics", False), ("Print live per-arm scoreboard, side-by-side diff, or 0-token Flip Autopsy", False)],
-            [("shootout", True), ("Benchmarks", False), ("Run pre-registered HF TruthfulQA/MMLU or JSONL shootout live inside GEM", False)],
-            [("observe", True), ("Metacognition", False), ("Zoe Mode 0-token self-observer (A_tau, Phi_4, K_band, Gustafson partial-ID)", False)],
-            [("bench", True), ("Benchmarks", False), ("Run bundled OMR open-weight bluffing and calibration benchmarks", False)],
+            [("hud", True), ("Diagnostics", False), ("Print live per-model evaluation summary, side-by-side diff, or 0-token discordance analysis", False)],
+            [("shootout", True), ("Benchmarks", False), ("Run pre-registered HF TruthfulQA/MMLU or JSONL cross-model eval live inside GEM", False)],
+            [("observe", True), ("Metacognition", False), ("Zero-token selective gate observer (A_tau, Phi_4, K_band, Gustafson partial-ID)", False)],
+            [("bench", True), ("Benchmarks", False), ("Run bundled OMR open-weight selective-prediction and calibration benchmarks", False)],
             [("proxy", True), ("Firewall", False), ("Zoe Protective Proxy + ABLATION multi-turn taint firewall on loopback", False)],
             [("claims", True), ("Factuality", False), ("3-family stereo claim collision and structural Jaccard audit", False)],
             [("taint", True), ("Graph", False), ("ABLATION Dominator CLR + Mattern vector-clock + online ACI taint analysis", False)],
@@ -3106,7 +3106,7 @@ def body_research(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry025b">Entry 025 Track B (Vision N=200)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry025a">Entry 025 Track A (Voice N=200)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry024">Entry 024 (Dense vs SSM N=200)</button>'
-        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry023">Entry 023 (HF Shootout N=100)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry023">Entry 023 (HF Cross-Model N=100)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="steering">Entries 001-022 Summary</button>'
         "</div>"
         f'<div class="gem-panel" data-bench-panel="entry029">{_render_entry029_table()}<div class="cta-row mt-14"><a class="dm-outline-pill" href="{ctx.page("gem")}#security">Open GEM Security &amp; Interactive 5-Model Explorer {ARROW}</a></div></div>'
