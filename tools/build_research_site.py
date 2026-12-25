@@ -1278,7 +1278,7 @@ def body_gem(ctx: Ctx) -> str:
         "</button>"
         '<button type="button" class="gem-tour-tab tab-black" role="tab" aria-selected="false" data-gem-col="black">'
         '<span class="gem-tour-kicker">02 &middot; Black Column</span>'
-        "<strong>Your Live Terminal</strong>"
+        "<strong>Your Terminal Your AI Agent</strong>"
         "</button>"
         '<button type="button" class="gem-tour-tab tab-pink" role="tab" aria-selected="false" data-gem-col="pink">'
         '<span class="gem-tour-kicker">03 &middot; Pink Column</span>'
@@ -1291,7 +1291,7 @@ def body_gem(ctx: Ctx) -> str:
         '<div class="sys-chip-row"><span class="sys-chip">SHA-384 SQLite WAL</span><span class="sys-chip">Cairo Optics &amp; Halbwachs 6 -&gt; 3</span><span class="sys-chip">Clickable Flip Radar</span></div>'
         "</div>"
         '<div class="gem-tour-panel panel-black" data-gem-col-panel="black" hidden>'
-        "<h3>Black Column: Your Live Native Terminal</h3>"
+        "<h3>Black Column: Your Terminal Your AI Agent</h3>"
         "<p>Run scripts, shell tests, or coding agents right in the center column using a real OS terminal (VTE 2.91 on Linux, Darwin forkpty on macOS, Win32 ConPTY on Windows). Every tab shares $GEM_SESSION so external CLI sessions absorb directly into the live ledger.</p>"
         '<div class="sys-chip-row"><span class="sys-chip">VTE 2.91 / forkpty / ConPTY</span><span class="sys-chip">Shared $GEM_SESSION</span><span class="sys-chip">Single-instance CLI absorb IPC</span></div>'
         "</div>"
