@@ -48,7 +48,9 @@ class HtmlPolicyInspector(html.parser.HTMLParser):
                 self.inline_handlers.append(f"{tag_l}[{lname}]")
             if tag_l in ("script", "link", "img", "iframe", "source") and lname in ("src", "href"):
                 url = sval.strip()
-                if re.match(r"^https?://", url, re.IGNORECASE) and not url.lower().startswith("https://nuclide-research.com"):
+                if re.match(r"^https?://", url, re.IGNORECASE) and not url.lower().startswith(
+                    ("https://nuclide-research.com", "https://www.nuclide-research.com")
+                ):
                     self.external_refs.append(f"{tag_l}[{lname}={url}]")
         if tag_l == "meta":
             equiv = attr_map.get("http-equiv", "").strip().lower()

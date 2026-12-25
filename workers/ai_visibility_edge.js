@@ -1,13 +1,16 @@
 /**
- * Nuclide Research - AI Visibility & Edge Discovery Cloudflare Worker
+ * Nuclide Research - AI Visibility, Social Share Card & Edge Discovery Cloudflare Worker
  *
- * Serves root AI & search discovery files directly on https://www.nuclide-research.com/
- * for the focused 3-route Researching LLMs with GEM portal:
- *   - /llms.txt
- *   - /llms-full.txt
- *   - /robots.txt
- *   - /sitemap.xml
- *   - /nuclide-indexnow-2026-4a9c7e1b8f0d.txt
+ * Proxies https://www.nuclide-research.com/* in front of New Google Sites (ghs.googlehosted.com):
+ *   1. Serves root AI & search discovery files directly:
+ *      - /llms.txt, /llms-full.txt, /robots.txt, /sitemap.xml, /<indexnow>.txt
+ *   2. Serves crisp 1200x630 Open Graph / Twitter social card PNGs directly at root:
+ *      - /og-image-1200x630.png     (/)
+ *      - /og-research-1200x630.png  (/research)
+ *      - /og-gem-1200x630.png       (/gem)
+ *   3. Rewrites New Google Sites' bare outer <head> (og:title="Home", 512x512 favicon, missing twitter:card)
+ *      via streaming HTMLRewriter so X, Discord, Slack, LinkedIn, Telegram, and iMessage display full
+ *      1200x630 summary_large_image cards while humans receive the exact zero-white-bar Google Sites page.
  */
 
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
@@ -42,6 +45,42 @@ export const CANONICAL_HTML_ROUTES = Object.freeze({
   "/": "index.html",
   "/research": "research/index.html",
   "/gem": "gem/index.html"
+});
+
+export const SOCIAL_CARD_ASSETS = Object.freeze({
+  "/og-image-1200x630.png": "og-image-1200x630.png",
+  "/og-research-1200x630.png": "og-research-1200x630.png",
+  "/og-gem-1200x630.png": "og-gem-1200x630.png"
+});
+
+export const ROUTE_SOCIAL_META = Object.freeze({
+  "/": Object.freeze({
+    title: "Nuclide Research | Researching LLMs with GEM",
+    description:
+      "Open Weights & Open Security. Measure when AI models are guessing, catch silent errors across independent families, and vet open-weight fine-tunes locally with GEM.",
+    url: `${WWW_ORIGIN}/`,
+    image: `${WWW_ORIGIN}/og-image-1200x630.png`,
+    imageAlt:
+      "Nuclide Research social card featuring Researching LLMs with GEM, Open Weights & Open Security, and the three-column GEM optical workbench"
+  }),
+  "/research": Object.freeze({
+    title: "Research | Nuclide Research",
+    description:
+      "Pre-registered probability optics, 52 SymPy proofs, 29 sealed entries, 30 counterexamples (F1-F30), and 60 tested checkpoints across text, code, speech, vision, and edge ONNX.",
+    url: `${WWW_ORIGIN}/research/`,
+    image: `${WWW_ORIGIN}/og-research-1200x630.png`,
+    imageAlt:
+      "Nuclide Research Operational Metacognition social card highlighting 52 SymPy proofs, 60 tested models, and Entries 027 to 029 benchmark AUROC"
+  }),
+  "/gem": Object.freeze({
+    title: "GEM | Nuclide Research",
+    description:
+      "LLM Research Dashboard giving you frontier insight. Native Linux, macOS, and Windows desktop workbench with live probability optics, shared terminal, and 4-layer gem-dashboard vet security.",
+    url: `${WWW_ORIGIN}/gem/`,
+    image: `${WWW_ORIGIN}/og-gem-1200x630.png`,
+    imageAlt:
+      "GEM v2.4.0 LLM Research Dashboard social card showing the three-column optical workspace and 4-layer gem-dashboard vet supply-chain security"
+  })
 });
 
 export const ROOT_DISCOVERY_MAP = Object.freeze({
@@ -80,6 +119,63 @@ export function normalizePathname(pathname) {
   return trimmed || "/";
 }
 
+function escapeAttr(val) {
+  return String(val)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+export function buildSocialMetaBlock(routePath) {
+  const norm = normalizePathname(routePath);
+  const meta = ROUTE_SOCIAL_META[norm] || ROUTE_SOCIAL_META["/"];
+  const t = escapeAttr(meta.title);
+  const d = escapeAttr(meta.description);
+  const u = escapeAttr(meta.url);
+  const img = escapeAttr(meta.image);
+  const alt = escapeAttr(meta.imageAlt);
+  return [
+    `<title>${t}</title>`,
+    `<meta name="description" content="${d}">`,
+    `<link rel="canonical" href="${u}">`,
+    `<meta property="og:site_name" content="Nuclide Research">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:title" content="${t}">`,
+    `<meta property="og:description" content="${d}">`,
+    `<meta property="og:url" content="${u}">`,
+    `<meta property="og:image" content="${img}">`,
+    `<meta property="og:image:type" content="image/png">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="${alt}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:site" content="@nicholasplus">`,
+    `<meta name="twitter:title" content="${t}">`,
+    `<meta name="twitter:description" content="${d}">`,
+    `<meta name="twitter:image" content="${img}">`,
+    `<meta name="twitter:image:alt" content="${alt}">`
+  ].join("\n");
+}
+
+export function rewriteSocialHeadHtml(html, routePath) {
+  const norm = normalizePathname(routePath);
+  if (!Object.prototype.hasOwnProperty.call(ROUTE_SOCIAL_META, norm)) {
+    return html;
+  }
+  let cleaned = String(html);
+  cleaned = cleaned.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "");
+  cleaned = cleaned.replace(/<meta\b[^>]*\bproperty=["']og:[^"']*["'][^>]*>/gi, "");
+  cleaned = cleaned.replace(/<meta\b[^>]*\bname=["'](?:twitter:[^"']*|description)["'][^>]*>/gi, "");
+  cleaned = cleaned.replace(/<meta\b[^>]*\bitemprop=["'](?:name|url|image|imageUrl|thumbnailUrl)["'][^>]*>/gi, "");
+  cleaned = cleaned.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, "");
+  const block = buildSocialMetaBlock(norm);
+  if (/<\/head>/i.test(cleaned)) {
+    return cleaned.replace(/<\/head>/i, `${block}\n</head>`);
+  }
+  return `${block}\n${cleaned}`;
+}
+
 export function isVerifiedAiCrawler(userAgent) {
   if (!userAgent) return false;
   const uaLower = String(userAgent).toLowerCase();
@@ -107,7 +203,7 @@ export function buildRobotsTxt() {
   return lines.join("\n");
 }
 
-export function buildRootSitemapXml(lastmod = "2026-12-24") {
+export function buildRootSitemapXml(lastmod = "2026-12-25") {
   const corePaths = [
     "/",
     "/research",
@@ -130,6 +226,14 @@ export function buildRootSitemapXml(lastmod = "2026-12-24") {
 
 export function resolveEdgeRoute(pathname, userAgent, env = {}) {
   const norm = normalizePathname(pathname);
+  if (Object.prototype.hasOwnProperty.call(SOCIAL_CARD_ASSETS, norm)) {
+    const mirrorBase = (env.STATIC_MIRROR_ORIGIN || DEFAULT_STATIC_MIRROR).replace(/\/+$/, "");
+    return {
+      kind: "social-card",
+      path: norm,
+      upstream: `${mirrorBase}/${SOCIAL_CARD_ASSETS[norm]}`
+    };
+  }
   if (Object.prototype.hasOwnProperty.call(ROOT_DISCOVERY_MAP, norm)) {
     return { kind: "discovery", path: norm, spec: ROOT_DISCOVERY_MAP[norm] };
   }
@@ -161,6 +265,42 @@ function withSecurityHeaders(headers, edgeTag, cacheSeconds = 3600) {
   return out;
 }
 
+function applySocialCardRewriter(response, routePath) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Nuclide-Social-Card", routePath);
+  const block = buildSocialMetaBlock(routePath);
+  if (typeof HTMLRewriter !== "undefined") {
+    const cleanResp = new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers
+    });
+    return new HTMLRewriter()
+      .on("head title", { element(el) { el.remove(); } })
+      .on('head meta[property^="og:"]', { element(el) { el.remove(); } })
+      .on('head meta[name^="twitter:"]', { element(el) { el.remove(); } })
+      .on('head meta[name="description"]', { element(el) { el.remove(); } })
+      .on('head meta[itemprop="name"], head meta[itemprop="url"], head meta[itemprop="image"], head meta[itemprop="imageUrl"], head meta[itemprop="thumbnailUrl"]', {
+        element(el) { el.remove(); }
+      })
+      .on('head link[rel="canonical"]', { element(el) { el.remove(); } })
+      .on("head", {
+        element(el) {
+          el.append(block, { html: true });
+        }
+      })
+      .transform(cleanResp);
+  }
+  return response.text().then(
+    (html) =>
+      new Response(rewriteSocialHeadHtml(html, routePath), {
+        status: response.status,
+        statusText: response.statusText,
+        headers
+      })
+  );
+}
+
 export default {
   async fetch(request, env = {}, _ctx) {
     if (request.method !== "GET" && request.method !== "HEAD") {
@@ -169,6 +309,20 @@ export default {
     const url = new URL(request.url);
     const ua = request.headers.get("User-Agent") || "";
     const route = resolveEdgeRoute(url.pathname, ua, env);
+
+    if (route.kind === "social-card") {
+      const cardResp = await fetch(route.upstream, { cf: { cacheTtl: 86400 } });
+      if (cardResp.ok) {
+        return new Response(request.method === "HEAD" ? null : cardResp.body, {
+          status: 200,
+          headers: withSecurityHeaders(
+            { "Content-Type": "image/png" },
+            "social-card-asset",
+            86400
+          )
+        });
+      }
+    }
 
     if (route.kind === "discovery") {
       const { spec } = route;
@@ -180,7 +334,7 @@ export default {
         });
       }
       if (spec.synthetic === "sitemap") {
-        const body = buildRootSitemapXml(env.SITEMAP_LASTMOD || "2026-12-24");
+        const body = buildRootSitemapXml(env.SITEMAP_LASTMOD || "2026-12-25");
         return new Response(request.method === "HEAD" ? null : body, {
           status: 200,
           headers: withSecurityHeaders({ "Content-Type": spec.contentType }, "ai-discovery-sitemap", spec.cacheSeconds)
@@ -218,6 +372,16 @@ export default {
       }
     }
 
-    return fetch(request);
+    const originResp = await fetch(request);
+    const contentType = originResp.headers.get("content-type") || "";
+    if (
+      request.method === "GET" &&
+      originResp.ok &&
+      contentType.toLowerCase().includes("text/html") &&
+      Object.prototype.hasOwnProperty.call(ROUTE_SOCIAL_META, route.path)
+    ) {
+      return applySocialCardRewriter(originResp, route.path);
+    }
+    return originResp;
   }
 };

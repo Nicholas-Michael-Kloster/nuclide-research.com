@@ -15,6 +15,9 @@ Charts and numerical plots live strictly inside the dedicated **Benchmarks** sec
 ## Build, Seal, Audit, and Publish Commands
 
 ```bash
+# 0. Regenerate all 3 Editorial Split 1200x630 Open Graph / Twitter social cards
+/home/cowboy/security-tools/bin/python3 tools/render_social_cards.py
+
 # 1. Regenerate all 3 static HTML routes, sitemap.xml, robots.txt, llms.txt, and llms-full.txt
 python3 tools/build_research_site.py
 
@@ -33,6 +36,9 @@ cd /home/cowboy/teamwork_projects/google_sites_workspace/nuclide_google_sites_po
 
 # 4. Publish updated single-embed pages to New Google Sites (Site ID 1ugiLYf_CPclccSTCIcjBy00cU6Ouwc_1)
 /home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/update_single_embed_google_sites.py --slugs home,research,gem --cdp-url http://127.0.0.1:9222
+
+# 5. Deploy Cloudflare Free edge worker (serves /og-*.png + HTMLRewriter social cards over Google Sites)
+npx wrangler deploy --config workers/wrangler.toml
 ```
 
 ## Constitutional Boundaries

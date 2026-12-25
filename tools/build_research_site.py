@@ -3494,11 +3494,29 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
     return {"@context": "https://schema.org", "@graph": graph}
 
 
+SOCIAL_CARDS = {
+    "home": (
+        "og-image-1200x630.png",
+        "Nuclide Research social card featuring Researching LLMs with GEM, Open Weights & Open Security, and the three-column GEM optical workbench",
+    ),
+    "research": (
+        "og-research-1200x630.png",
+        "Nuclide Research Operational Metacognition social card highlighting 52 SymPy proofs, 60 tested models, and Entries 027 to 029 benchmark AUROC",
+    ),
+    "gem": (
+        "og-gem-1200x630.png",
+        "GEM v2.4.0 LLM Research Dashboard social card showing the three-column optical workspace and 4-layer gem-dashboard vet supply-chain security",
+    ),
+}
+
+
 def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: str, today: str) -> str:
     depth = path.count("/")
     ctx = Ctx(depth)
     up = ctx.up
-    canon = f"{LIVE_BASE}/{'' if slug == 'home' else slug + '/'}"
+    canon = f"{CANON_WWW}/{'' if slug == 'home' else slug + '/'}"
+    og_file, og_alt = SOCIAL_CARDS.get(slug, SOCIAL_CARDS["home"])
+    og_img_url = f"{CANON_WWW}/{og_file}"
     jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
 
     head = (
@@ -3520,7 +3538,17 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         f'  <meta property="og:title" content="{esc(title)}">\n'
         f'  <meta property="og:description" content="{esc(desc)}">\n'
         f'  <meta property="og:url" content="{canon}">\n'
-        f'  <meta property="og:image" content="{LIVE_BASE}/og-image-1200x630.png">\n'
+        f'  <meta property="og:image" content="{og_img_url}">\n'
+        '  <meta property="og:image:type" content="image/png">\n'
+        '  <meta property="og:image:width" content="1200">\n'
+        '  <meta property="og:image:height" content="630">\n'
+        f'  <meta property="og:image:alt" content="{esc(og_alt)}">\n'
+        '  <meta name="twitter:card" content="summary_large_image">\n'
+        '  <meta name="twitter:site" content="@nicholasplus">\n'
+        f'  <meta name="twitter:title" content="{esc(title)}">\n'
+        f'  <meta name="twitter:description" content="{esc(desc)}">\n'
+        f'  <meta name="twitter:image" content="{og_img_url}">\n'
+        f'  <meta name="twitter:image:alt" content="{esc(og_alt)}">\n'
         f'  <link rel="icon" href="{up}favicon.ico" sizes="48x48">\n'
         f'  <link rel="icon" type="image/png" sizes="32x32" href="{up}favicon-32x32.png">\n'
         f'  <link rel="icon" type="image/png" sizes="16x16" href="{up}favicon-16x16.png">\n'

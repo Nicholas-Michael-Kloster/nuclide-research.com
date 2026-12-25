@@ -172,6 +172,18 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
     const sz = fs.statSync(artPath).size;
     assert.ok(sz > 0 && sz <= 24576, `assets/art/${artFile} size ${sz}B must be > 0 and <= 24,576 bytes`);
   }
+
+  for (const cardFile of ["og-image-1200x630.png", "og-research-1200x630.png", "og-gem-1200x630.png"]) {
+    const cardPath = path.join(REPO_ROOT, cardFile);
+    assert.ok(fs.existsSync(cardPath), `Missing 1200x630 social card: ${cardFile}`);
+    const buf = fs.readFileSync(cardPath);
+    assert.ok(buf.length > 10000 && buf.length <= 512000, `${cardFile} size ${buf.length}B out of expected range`);
+    assert.equal(buf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${cardFile} invalid PNG signature`);
+    const width = buf.readUInt32BE(16);
+    const height = buf.readUInt32BE(20);
+    assert.equal(width, 1200, `${cardFile} width must be 1200, got ${width}`);
+    assert.equal(height, 630, `${cardFile} height must be 630, got ${height}`);
+  }
 });
 
 test("Zero legacy content bleed, zero GEM Dashboard misnaming, zero sales strings, zero em dashes, zero CDNs, and strict OMR + GEM GitHub allowlist", () => {
@@ -539,6 +551,20 @@ test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, stric
     assert.equal(/<style\b/i.test(htmlStr), false, `${rel} must not contain inline <style>`);
     assert.equal(/<[^>]*\sstyle\s*=/i.test(htmlStr), false, `${rel} must not contain inline style=`);
     assert.equal(/<[^>]*\son[a-z]+\s*=/i.test(htmlStr), false, `${rel} must not contain inline on*= handlers`);
+
+    // Complete 1200x630 Open Graph + Twitter/X summary_large_image social card metadata
+    assert.ok(htmlStr.includes('<meta name="twitter:card" content="summary_large_image">'), `${rel} missing twitter:card summary_large_image`);
+    assert.ok(htmlStr.includes('<meta name="twitter:site" content="@nicholasplus">'), `${rel} missing twitter:site @nicholasplus`);
+    assert.ok(htmlStr.includes('<meta property="og:image:width" content="1200">'), `${rel} missing og:image:width 1200`);
+    assert.ok(htmlStr.includes('<meta property="og:image:height" content="630">'), `${rel} missing og:image:height 630`);
+    const expectedOg =
+      rel === "research/index.html"
+        ? "https://www.nuclide-research.com/og-research-1200x630.png"
+        : rel === "gem/index.html"
+          ? "https://www.nuclide-research.com/og-gem-1200x630.png"
+          : "https://www.nuclide-research.com/og-image-1200x630.png";
+    assert.ok(htmlStr.includes(`<meta property="og:image" content="${expectedOg}">`), `${rel} missing canonical og:image ${expectedOg}`);
+    assert.ok(htmlStr.includes(`<meta name="twitter:image" content="${expectedOg}">`), `${rel} missing canonical twitter:image ${expectedOg}`);
 
     const navMatch = htmlStr.match(/<nav\b[^>]*class=["'][^"']*\bsite-nav\b[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i);
     assert.ok(navMatch, `${rel} missing primary <nav>`);

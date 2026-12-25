@@ -4,10 +4,14 @@ import worker, {
   AI_CRAWLERS,
   ALL_ROBOTS_BOTS,
   INDEXNOW_KEY,
+  ROUTE_SOCIAL_META,
+  SOCIAL_CARD_ASSETS,
   buildRobotsTxt,
   buildRootSitemapXml,
+  buildSocialMetaBlock,
   isVerifiedAiCrawler,
-  resolveEdgeRoute
+  resolveEdgeRoute,
+  rewriteSocialHeadHtml
 } from "../workers/ai_visibility_edge.js";
 
 test("AI crawler detection matches all 7 non-JS AI bots and never intercepts Googlebot or standard browsers", () => {
@@ -84,4 +88,34 @@ test("Synthetic robots.txt, sitemap.xml, and IndexNow responses return valid 200
   const kResp = await worker.fetch(new Request(`https://www.nuclide-research.com/${INDEXNOW_KEY}.txt`), {});
   assert.equal(kResp.status, 200);
   assert.equal((await kResp.text()).trim(), INDEXNOW_KEY);
+});
+
+test("Edge router serves all three 1200x630 PNG social cards and rewrites Google Sites outer <head> with Open Graph + Twitter summary_large_image tags", () => {
+  for (const assetPath of Object.keys(SOCIAL_CARD_ASSETS)) {
+    const r = resolveEdgeRoute(assetPath, "Twitterbot/1.0");
+    assert.equal(r.kind, "social-card", `Expected social-card route for ${assetPath}`);
+    assert.ok(r.upstream.endsWith(assetPath), `Upstream mismatch for ${assetPath}`);
+  }
+
+  const fakeGoogleSitesHtml =
+    '<!DOCTYPE html><html><head>' +
+    '<meta charset="utf-8">' +
+    '<meta property="og:title" content="Home">' +
+    '<meta property="og:image" content="https://lh7-us.googleusercontent.com/sitesv-images-rt/FAVICON">' +
+    '<meta itemprop="name" content="Home">' +
+    '<meta itemprop="image" content="https://lh7-us.googleusercontent.com/sitesv-images-rt/FAVICON">' +
+    '<title>Home</title>' +
+    '</head><body><iframe src="https://www.gstatic.com/atari/embeds/demo"></iframe></body></html>';
+
+  for (const [routePath, meta] of Object.entries(ROUTE_SOCIAL_META)) {
+    const out = rewriteSocialHeadHtml(fakeGoogleSitesHtml, routePath);
+    assert.equal(out.includes("sitesv-images-rt"), false, `${routePath} must strip bare Google Sites favicon og:image`);
+    assert.equal(out.includes('<meta property="og:title" content="Home">'), false, `${routePath} must strip bare Home og:title`);
+    assert.ok(out.includes(`<title>${meta.title}</title>`), `${routePath} missing rewritten title`);
+    assert.ok(out.includes(`<meta property="og:image" content="${meta.image}">`), `${routePath} missing rewritten og:image`);
+    assert.ok(out.includes('<meta name="twitter:card" content="summary_large_image">'), `${routePath} missing twitter:card`);
+    assert.ok(out.includes(`<meta name="twitter:image" content="${meta.image}">`), `${routePath} missing twitter:image`);
+    assert.ok(out.includes('https://www.gstatic.com/atari/embeds/demo'), `${routePath} must preserve Google Sites iframe untouched`);
+    assert.ok(buildSocialMetaBlock(routePath).includes('og:image:width" content="1200"'));
+  }
 });
