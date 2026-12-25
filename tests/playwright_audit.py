@@ -139,12 +139,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
 
     checks["research_entries_and_counterexamples"] = {
         "passed": (
-            "27 of 27" in init_count
-            and "1 of 27" in mamba_count
+            "28 of 28" in init_count
+            and "1 of 28" in mamba_count
             and bench_count != init_count
-            and "27 of 27" in ce_init
-            and "1 of 27" in ce_cloud
-            and "1 of 27" in ce_search
+            and "28 of 28" in ce_init
+            and "1 of 28" in ce_cloud
+            and "1 of 28" in ce_search
         ),
         "counts": [init_count, bench_count, mamba_count, ce_init, ce_cloud, ce_search],
     }
@@ -201,9 +201,9 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and "Pending N=200 Seal" not in vision_notice_text
             and "1 of 60" in models_search
             and jump_entry_val == "Entry 026"
-            and "1 of 27" in jump_entry_count
+            and "1 of 28" in jump_entry_count
             and jump_ce_val == "F25"
-            and "1 of 27" in jump_ce_count
+            and "1 of 28" in jump_ce_count
         ),
         "counts": [
             models_init, models_ssm, models_vision, models_dense, models_earth, models_science,
@@ -218,9 +218,13 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     svg_tqa_text = page.locator(".bench-chart-svg").first.text_content() or ""
     page.locator('.bench-chart-card [data-chart-metric="trackb"]').click()
     svg_trackb_text = page.locator(".bench-chart-svg").nth(2).text_content() or ""
+    page.locator('.bench-chart-card [data-chart-metric="entry027"]').click()
+    svg_27_text = page.locator(".bench-chart-svg").nth(1).text_content() or ""
     page.locator('.bench-chart-card [data-chart-metric="entry028"]').click()
     svg_28_text = page.locator(".bench-chart-svg").nth(2).text_content() or ""
     tab28_vis = page.locator('[data-bench-panel="entry028"]').is_visible()
+    page.locator('[data-bench-tab="entry027"]').click()
+    tab27_vis = page.locator('[data-bench-panel="entry027"]').is_visible()
     page.locator('[data-bench-tab="entry026"]').click()
     tab26_vis = page.locator('[data-bench-panel="entry026"]').is_visible()
     page.locator('[data-bench-tab="entry025b"]').click()
@@ -235,9 +239,11 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and "0.9992" in svg_26_text
             and "0.9991" in svg_26_text
             and "0.9475" in svg_28_text
+            and "0.9182" in svg_27_text
             and "0.9618" in svg_tqa_text
             and "0.7809" in svg_trackb_text
             and tab28_vis
+            and tab27_vis
             and tab26_vis
             and tab25b_vis
             and tab24_vis
