@@ -1,45 +1,41 @@
-name: Deploy nuclide-research.com Standalone Static Site to GitHub Pages
+name: Verify nuclide-research.com Static Integrity & Strict CSP
 
 on:
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: "verify-site-${{ github.ref }}"
+  cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Stage clean static web root
-        run: |
-          mkdir -p _site
-          cp -r index.html luxury.css robots.txt sitemap.xml llms.txt llms-full.txt \
-            nuclide-indexnow-2026-4a9c7e1b8f0d.txt site.webmanifest integrity.json \
-            favicon.ico favicon.svg favicon-16x16.png favicon-32x32.png \
-            apple-touch-icon.png android-chrome-192x192.png android-chrome-512x512.png \
-            maskable-icon-512x512.png og-image-1200x630.png _headers assets \
-            ablation about ai-infra capabilities certifications equations evidence \
-            portfolio projects research zoe _site/
-          touch _site/.nojekyll
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
         with:
-          path: "_site"
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          node-version: "22"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify SHA-256 site manifest
+        run: sha256sum -c SHA256SUMS.site
+
+      - name: Run 3-route structure, strict CSP, and hygiene tests
+        run: node --test tests/*.test.mjs
+
+      - name: Run LLM visibility and JSON-LD audit
+        run: python3 scripts/audit_llm_visibility.py --fail-on-error
