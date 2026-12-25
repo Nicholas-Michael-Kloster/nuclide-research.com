@@ -182,6 +182,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             brandText: (document.querySelector('header .brand-mark')?.innerText || '').trim(),
             h1Text: (h1?.innerText || '').trim(),
             heroParas: document.querySelectorAll('.dm-hero-fullbleed p').length,
+            heroBadges: document.querySelectorAll('.hero-emblem-badge').length,
             ellipseCount: document.querySelectorAll('ellipse').length,
             mainSvgCount: document.querySelectorAll('main svg').length,
             legacyMediaCount: document.querySelectorAll('[src*="ultra-media"], [src*="hero-ring"]').length,
@@ -206,12 +207,14 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.locator("[data-eco-toggle]").click()
     eco_open = page.locator("[data-eco-menu]").is_visible()
     eco_items = page.locator("[data-eco-menu] .eco-item").count()
+    eco_ext = page.locator('[data-eco-menu] a[target="_blank"]').count()
     page.keyboard.press("Escape")
     eco_closed = not page.locator("[data-eco-menu]").is_visible()
 
     page.locator("[data-nav-toggle]").click()
     drawer_open = page.locator("[data-nav-drawer]").is_visible()
     drawer_rows = page.locator("[data-nav-drawer] [data-drawer-acc]").count()
+    drawer_ext = page.locator('[data-nav-drawer] a[target="_blank"]').count()
     page.locator('[data-drawer-acc="gem"]').click()
     drawer_sub = page.locator("#drawer-sub-gem").is_visible()
     page.locator("[data-nav-toggle]").click()
@@ -226,6 +229,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["brandText"] == "Nuclide Research"
             and home_state["h1Text"] == "Researching LLMs with GEM"
             and home_state["heroParas"] == 0
+            and home_state["heroBadges"] == 0
             and home_state["ellipseCount"] == 0
             and home_state["mainSvgCount"] >= 1
             and home_state["legacyMediaCount"] == 0
@@ -244,8 +248,8 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["resMaxWords"] <= 9
             and home_state["spotlightWidth"] >= 1200
             and home_state["footerVisible"]
-            and eco_open and eco_items == 6 and eco_closed
-            and drawer_open and drawer_rows == 2 and drawer_sub and drawer_closed
+            and eco_open and eco_items == 3 and eco_ext == 0 and eco_closed
+            and drawer_open and drawer_rows == 2 and drawer_ext == 0 and drawer_sub and drawer_closed
             and home_s3["deltaD1"] <= 2.0
             and home_s3["maxRowDelta"] <= 4.0
             and home_s3["triadsChecked"] >= 2

@@ -1089,7 +1089,6 @@ def body_home(ctx: Ctx) -> str:
         '<section class="dm-hero-fullbleed" aria-label="Researching LLMs with GEM">'
         '<div class="dm-hero-inner">'
         '<div class="dm-hero-copy">'
-        f'<span class="hero-emblem-badge">{_gem_logo_svg(16)}<span>Nuclide Research · GEM v2.5.0</span></span>'
         '<h1 class="dm-hero-title">Researching LLMs with GEM</h1>'
         '<div class="hero-motto"><span class="motto-blue">Open Weights</span> <span class="motto-amp">&amp;</span> <span class="motto-pink">Open Security</span></div>'
         '<div class="dm-hero-sub">We measure when AI models are guessing, catch silent errors by comparing independent model families, and ship native desktop tools to verify every result offline across 60 tested checkpoints.</div>'
@@ -2642,7 +2641,6 @@ def body_research(ctx: Ctx) -> str:
         '<section class="dm-ed-hero" aria-label="Operational Metacognition Research">'
         '<div class="dm-ed-hero-inner">'
         '<div class="dm-ed-hero-stage">'
-        f'<span class="hero-emblem-badge">{_gem_logo_svg(14)}<span>Operational Metacognition Research v2.12.0</span></span>'
         '<h1 class="dm-ed-title">Research</h1>'
         '<p class="dm-subpage-sub">Pre-registered probability optics, cross-family conformal routing, and falsifiable benchmarks across 60 open, scientific, TI EdgeAI ONNX, and closed-cloud models. Read every proof, table, and entry right here on site.</p>'
         "</div>"
@@ -3347,76 +3345,37 @@ def header(ctx: Ctx, active_nav: str) -> str:
         "</svg>"
     )
 
-    if active_nav == "research":
-        eco_items = [
-            ("Nuclide Research", "Researching LLMs with GEM", ctx.page("home"), False),
-            ("Paper & 52 Proofs", "On-site manuscript reader & theorem summary", "#sec-paper-reader", False),
-            ("Benchmarks (023-029)", "Interactive charts & sealed benchmark tables", "#sec-benchmarks", False),
-            ("Model Registry (60)", "Search 60 tested checkpoints & APIs", "#model-registry", False),
-            ("GEM", "Native optical LLM research workbench", ctx.page("gem"), False),
-            ("Contact Research", CONTACT_NICHOLAS, f"mailto:{CONTACT_NICHOLAS}", False),
-        ]
-        drawer_groups = [
-            (
-                "research",
-                "Research",
-                [
-                    ("Overview: Paper, Proofs & How It Works", "#overview", False),
-                    ("Benchmarks: Charts, Field Guide (25) & Models (60)", "#benchmarks", False),
-                    ("Ledger: 29 Entry Dossiers, F1-F30 & Reproduce", "#ledger", False),
-                    ("Hugging Face Hub", HF_ORG, True),
-                ],
-            ),
-            (
-                "gem",
-                "GEM",
-                [
-                    ("Workspace: 3-Column Tour, Views & 6 Layers", f'{ctx.page("gem")}#workspace', False),
-                    ("Security: 4-Layer Backdoor Vetting (Entry 029)", f'{ctx.page("gem")}#security', False),
-                    ("Install: OS Kits, 41 CLI Commands & FAQ", f'{ctx.page("gem")}#install', False),
-                ],
-            ),
-        ]
-        drawer_tail_action = (
-            f'        <a class="nav-drawer-action" href="mailto:{CONTACT_NICHOLAS}"><span>Contact Research</span>'
-            f'<span class="nav-drawer-badge" aria-hidden="true">{_dm_footer_icon("doc")}</span></a>\n'
-        )
-    else:
-        eco_items = [
-            ("Nuclide Research", "Researching LLMs with GEM", ctx.page("home"), False),
-            ("Research", "Model registry, benchmarks, Entries 001-029 & F1-F30", ctx.page("research"), False),
-            ("GEM", "Native optical LLM research workbench", ctx.page("gem"), False),
-            ("OMR GitHub", "Entries 001-029, 52 proofs & zoe-mode", OMR_REPO, True),
-            ("GEM GitHub", "Linux, macOS & Windows releases", GEM_REPO, True),
-            ("OMR Static Mirror", "omr.nuclide-research.com", f"{OMR_MIRROR}/", True),
-        ]
-        drawer_groups = [
-            (
-                "research",
-                "Research",
-                [
-                    ("Overview: Paper, Proofs & How It Works", f'{ctx.page("research")}#overview', False),
-                    ("Benchmarks: Charts, Field Guide (25) & Models (60)", f'{ctx.page("research")}#benchmarks', False),
-                    ("Ledger: 29 Entry Dossiers, F1-F30 & Reproduce", f'{ctx.page("research")}#ledger', False),
-                    ("OMR GitHub", OMR_REPO, True),
-                    ("Hugging Face Hub", HF_ORG, True),
-                ],
-            ),
-            (
-                "gem",
-                "GEM",
-                [
-                    ("Workspace: 3-Column Tour, Views & 6 Layers", f'{ctx.page("gem")}#workspace', False),
-                    ("Security: 4-Layer Backdoor Vetting (Entry 029)", f'{ctx.page("gem")}#security', False),
-                    ("Install: OS Kits, 41 CLI Commands & FAQ", f'{ctx.page("gem")}#install', False),
-                    ("GEM GitHub", GEM_REPO, True),
-                ],
-            ),
-        ]
-        drawer_tail_action = (
-            f'        <a class="nav-drawer-action" href="{esc(OMR_REPO)}" target="_blank" rel="noopener noreferrer"><span>GitHub</span>'
-            f'<span class="nav-drawer-badge" aria-hidden="true">{_dm_footer_icon("github")}</span></a>\n'
-        )
+    eco_items = [
+        ("Nuclide Research", "Researching LLMs with GEM", ctx.page("home"), False),
+        ("Research", "Model registry, benchmarks, Entries 001-029 & F1-F30", ctx.page("research"), False),
+        ("GEM", "Native optical LLM research workbench", ctx.page("gem"), False),
+    ]
+    res_prefix = "" if active_nav == "research" else ctx.page("research")
+    gem_prefix = "" if active_nav == "gem" else ctx.page("gem")
+    drawer_groups = [
+        (
+            "research",
+            "Research",
+            [
+                ("Overview: Paper, Proofs & How It Works", f"{res_prefix}#overview", False),
+                ("Benchmarks: Charts, Field Guide (25) & Models (60)", f"{res_prefix}#benchmarks", False),
+                ("Ledger: 29 Entry Dossiers, F1-F30 & Reproduce", f"{res_prefix}#ledger", False),
+            ],
+        ),
+        (
+            "gem",
+            "GEM",
+            [
+                ("Workspace: 3-Column Tour, Views & 6 Layers", f"{gem_prefix}#workspace", False),
+                ("Security: Risk A Files & Risk B Backdoors", f"{gem_prefix}#security", False),
+                ("Install: OS Kits, 41 CLI Commands & FAQ", f"{gem_prefix}#install", False),
+            ],
+        ),
+    ]
+    drawer_tail_action = (
+        f'        <a class="nav-drawer-action" href="mailto:{CONTACT_NICHOLAS}"><span>Contact Research</span>'
+        f'<span class="nav-drawer-badge" aria-hidden="true">{_dm_footer_icon("doc")}</span></a>\n'
+    )
     eco_html = "".join(
         f'<a class="eco-item" href="{esc(href)}"'
         + (' target="_blank" rel="noopener noreferrer"' if is_ext else "")
