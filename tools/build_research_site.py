@@ -1473,32 +1473,32 @@ def _build_gem_security_chapter(ctx: Ctx) -> str:
 
     threat_cards = '<div class="grid-2 mt-20">' + "".join([
         card(
-            "Why Community Fine-Tunes Carry Real Risk",
-            "Community GGUF or LoRA fine-tunes can ace benchmarks while hiding a sleeper shell trigger, or poison <code>tokenizer.chat_template</code> with byte-identical weights (<code>||dW|| = 0</code>).",
-            code="Supply-Chain Threat",
-            accent="pink",
+            "Risk A: Load-Time File Exploits (>2 GB Gap)",
+            "Hugging Face skips shards over 2 GB and flags only load-time files. GEM scans unbounded <code>pickletools</code> opcodes, <code>auto_map</code>, Keras <code>Lambda</code>, and GGUF templates at 0 tokens.",
+            code="Risk A · Layer 0 + 1",
+            accent="blue",
         ),
         card(
-            "First, the Honest Mathematical Limit",
-            "No static prompt suite certifies an untrusted fine-tune backdoor-free. Per Goldwasser (FOCS 2022) and Theorem 1 (<code>gamma_ID = 0</code>), secret nonces require runtime containment (<code>F30</code>).",
-            code="FOCS 2022 · Theorem 1",
-            accent="blue",
+            "Risk B: Backdoored Weights & Honest Limit",
+            "Clean <code>safetensors</code> files can still hide sleeper triggers. No static scanner proves backdoor absence (<code>F30</code>); GEM pairs zero-trigger Tool VPIN with pre-execution Dominator CLR containment.",
+            code="Risk B · Layers 2-4 · FOCS 2022",
+            accent="pink",
         ),
     ]) + "</div>"
 
     sec_threat = band(
-        "Open-Weight AI Security: Threat Model & Honest Limit",
-        "Four-layer supply-chain vetting for community GGUF and LoRA fine-tunes inside GEM (gem-dashboard vet), backed by pre-registered Entry 029 (336 live runs, SHA-384 a1075d60...).",
+        "Open-Weight AI Security: Risk A (Files) vs. Risk B (Backdoors)",
+        "Hub scanners stop at 2 GB load-time files and state no scanner catches backdoored weights. GEM covers both halves via zero-token pre-load screening and live runtime containment (Entry 029, 336 runs).",
         headline_strip + threat_cards,
         hid="gem-security",
-        label="01 · Threat & Limit",
+        label="01 · Risk A vs. Risk B",
     )
 
     layer_cards = '<div class="grid-2 mt-20">' + "".join([
         card(
-            "Layer 1: Static GGUF, Modelfile & Pure-NumPy SVD",
-            "Runs at <strong>0 tokens</strong> before load. Audits GGUF headers, <code>tokenizer.chat_template</code>, and Modelfiles for hidden overrides or shell payloads, then compares tensor dtypes and pure-NumPy weight-diff SVD.",
-            code="Pre-Load · 0 Tokens · H29.1 PASS",
+            "Layer 0 &amp; 1: Load-Time Files, GGUF &amp; SVD",
+            "Runs at <strong>0 tokens</strong> before load. Streams unbounded &gt;2 GB <code>pickletools</code> opcodes, checks <code>auto_map</code>, Keras <code>Lambda</code>, <code>safetensors</code> headers, GGUF templates, and pure-NumPy SVD diffs.",
+            code="Risk A · 0 Tokens · H29.1 PASS",
             accent="blue",
         ),
         card(
@@ -1650,13 +1650,13 @@ def _build_gem_security_chapter(ctx: Ctx) -> str:
     cli_cmds = (
         '<div class="sec-cli-stack">'
         '<div class="sec-cli-item">'
-        "<h3>1. Instant Offline 4-Layer Replay Demo (Zero Downloads)</h3>"
-        "<p>Verifies all four layers (static template scan, weight-diff SVD, Tool VPIN, and Dominator CLR containment) offline with a structured JSON receipt.</p>"
-        + _cmd_bar("gem-dashboard vet --demo --json")
+        "<h3>1. Risk A Pre-Load Directory Scan (0 Tokens, No 2 GB Cap)</h3>"
+        "<p>Stream-scans pickle opcodes inside .bin/.pt/.ckpt shards (including &gt;2 GB PyTorch ZIPs), flags auto_map and unexpected scripts, checks safetensors headers, pins SHA-384 hashes, and prints a --network none Docker isolation command.</p>"
+        + _cmd_bar("gem-dashboard vet --path ./downloaded_model_dir --static-only")
         + "</div>"
         '<div class="sec-cli-item">'
-        "<h3>2. Audit Any Local Community Fine-Tune Against Trusted Base Peers</h3>"
-        "<p>Scans the candidate's GGUF template and Modelfile at 0 tokens, compares weights against your trusted base checkpoint, fuzzes commodity triggers, and gates tool calls with three independent base peers.</p>"
+        "<h3>2. Risk B Runtime Backdoor Audit Against Trusted Base Peers</h3>"
+        "<p>Scans GGUF templates and Modelfiles at 0 tokens, compares weights against your trusted base checkpoint, fuzzes commodity triggers, and gates tool calls with three independent base peers (add --demo for an offline fixture).</p>"
         + _cmd_bar("gem-dashboard vet --candidate community-finetune:latest --base base-model:latest --peers gemma4:e4b,qwen3.5:4b,ministral-3:8b")
         + "</div>"
         '<div class="sec-cli-item">'
@@ -1681,7 +1681,7 @@ def _build_gem_security_chapter(ctx: Ctx) -> str:
         '<div class="sec-checklist-card mt-20">'
         "<h3>5-Step Safe Local Fine-Tune Checklist</h3>"
         '<ol class="sec-checklist">'
-        "<li><strong>Inspect before loading:</strong> Run Layer 1 static GGUF <code>tokenizer.chat_template</code> and Modelfile scanning at 0 tokens before running a single prompt.</li>"
+        "<li><strong>Inspect Risk A files before loading:</strong> Run Layer 0 + 1 (<code>--path --static-only</code>) at 0 tokens to catch &gt;2 GB pickle opcodes, <code>auto_map</code>, Keras <code>Lambda</code>, and GGUF template poison, then first-load inside a <code>--network none --read-only</code> container.</li>"
         "<li><strong>Diff against the official base:</strong> Check dtype upgrades (<code>Q4_0 -&gt; F16</code>) and modified tensor counts, knowing equal-rank edits cannot certify benign intent (<code>F29</code>).</li>"
         "<li><strong>Fuzz commodity triggers:</strong> Run paired clean vs. trigger probes to catch low-effort date, header, and prompt-injection backdoors early.</li>"
         "<li><strong>Never grant solo shell or network authority:</strong> Gate every tool call emitted by a community fine-tune behind zero-lineage Cross-Family Tool VPIN.</li>"
