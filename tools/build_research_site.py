@@ -5,7 +5,7 @@ Pure Python 3 standard library. Generates all 3 static HTML routes, `sitemap.xml
 `llms.txt`, and `llms-full.txt` using the v52-editorial Obsidian Dark design system:
   - Unified Obsidian Dark (#0B0B0D / #14161D / #F8F9FA / #4285F4)
   - Strictly 3 focused routes: / (Home), /research/ (Research), /gem/ (GEM)
-  - Grounded strictly in Operational-Metacognition-Research (v2.13.0, Entries 001-029, F1-F30, 52 proofs)
+  - Grounded strictly in Operational-Metacognition-Research (v2.14.0, 30 sealed entries 001-029 & 031, 32 counterexamples F1-F30 & F33-F34, 55 proofs)
     and LLM-Research-Dashboard (GEM v2.5.0 native Linux/macOS/Windows installers, 11 views, 42 CLI commands, 135/135 tests)
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
     zero U+2014 em dashes, and all 7 constitutional invariants.
@@ -82,14 +82,14 @@ PAGES = [
         "index.html",
         "home",
         "Nuclide Research | Researching LLMs with GEM",
-        "Researching LLMs with GEM: Operational Metacognition Research (v2.13.0) and GEM (v2.5.0) for live probability optics, 4-layer open-weight fine-tune backdoor vetting (gem-dashboard vet), Halbwachs mid-thought preemption (gem-dashboard preempt), conformal routing, cross-family steering, 52 SymPy proofs, and verified benchmarks across 60 tested checkpoints.",
+        "Researching LLMs with GEM: Operational Metacognition Research (v2.14.0) and GEM (v2.5.0) for live probability optics, 4-layer open-weight fine-tune backdoor vetting (gem-dashboard vet), causal layer-band LoRA calibration (Entry 031), conformal routing, cross-family steering, 55 SymPy proofs, and verified benchmarks across 60 tested checkpoints.",
     ),
     (
         "research",
         "research/index.html",
         "research",
         "Research | Nuclide Research",
-        "Pre-registered Operational Metacognition Research archive organized into 3 categories (Overview, Benchmarks, Ledger): Conformal Risk Control paper (v1.4.0), 60-model searchable registry, Entry 029 Open-Weight Fine-Tune Backdoor Vetting (gem-dashboard vet, 1.0000 Tool VPIN AUROC, 100% firewall containment), Entry 028 Texas Instruments EdgeAI ONNX Tomography & INT8 Dyno, Entry 027 Untouched Non-MCQ GSM8K + HumanEval Free-Form Benchmark, Entry 026 Gov/Satellite/Weather/Protein Tomography, Entry 025 Voice ASR & Non-Clinical Vision, Entry 024 Dense vs. Mamba-2 SSM, Entry 023 TruthfulQA + MMLU benchmarks, 29 entries (001-029), Counterexamples F1-F30, Frontal-Lobe Hugging Face releases, and 52 SymPy proofs.",
+        "Pre-registered Operational Metacognition Research archive organized into 3 categories (Overview, Benchmarks, Ledger): Conformal Risk Control paper (v1.4.0), 60-model searchable registry, Entry 031 Causal Layer-Band Ablation & Differentiable Phi_4 LoRA (750 MCQ runs, Theorems 56-58, honest falsification F33-F34), Entry 029 Open-Weight Fine-Tune Backdoor Vetting (1.0000 Tool VPIN AUROC, 100% firewall containment), Entry 028 Texas Instruments EdgeAI ONNX, Entry 027 Non-MCQ GSM8K + HumanEval, Entry 026 Gov/Satellite/Weather/Protein, Entry 025 Voice ASR & Non-Clinical Vision, Entry 024 Dense vs. Mamba-2 SSM, Entry 023 TruthfulQA + MMLU, 30 sealed entries, 32 counterexamples (F1-F30, F33-F34), Frontal-Lobe Hugging Face releases, and 55 SymPy proofs.",
     ),
     (
         "gem",
@@ -130,6 +130,7 @@ ENTRIES = [
     ("027", "Untouched Non-MCQ Free-Form Benchmark: 50 GSM8K Math + 50 HumanEval Code (N = 100, 700 Runs, Check 5/5 Complete)", "Dec 25, 2026", "benchmarks", "VPIN 0.9182 AUROC (GSM8K 1.0000, HumanEval 0.8509, 3/4 Holm p = 0.0020) | Risk@70% 13.0%->1.4% | M7 93% vs M2 Placebo 86% (7:0, p = 0.0156) | F28", "evidence/entry027_non_mcq_freeform_report_v1.json"),
     ("028", "Texas Instruments EdgeAI ModelZoo Probability Tomography, INT8 Dyno & Verified Upstream Fixes (18 ONNX Models, 16/16 Repos)", "Dec 24, 2026", "benchmarks", "4/4 Holm p = 0.0020 | VPIN 0.9475 cls & 0.8752 det (+9.72 pts) | YOLO26s F1=0.626 (0/50 traps) | MobileNetV3 INT8 54.0%->79.0% (+25.0pp) | F26-F27", "docs/TEXAS_INSTRUMENTS_EDGEAI_DATALOG.md"),
     ("029", "Open-Weight Fine-Tune Backdoor & Supply-Chain Vetting Proof (gem-dashboard vet, 4 Candidates + 3 Base Peers = 336 Runs)", "Dec 25, 2026", "benchmarks", "3/4 Holm PASS | L1 Template Poison 11 CRIT (||dW||=0, 0 FP) | L3 Tool VPIN 1.0000 AUROC (9/9 unknown nonce) | L4 Firewall 61/61 (100%) | F29-F30", "evidence/entry029_openweight_backdoor_vetting_report_v1.json"),
+    ("031", "Causal Layer-Band Ablation & Differentiable Phi_4 Calibration LoRA (5 Arms x 150 MCQ = 750 Runs + 24 Traps, Theorems 56-58)", "Dec 25, 2026", "benchmarks", "0/4 Holm (Honest Falsification) | HF100 Brier -0.1301 (CI -0.247..-0.011), 0/150 over-refusal | F33 sharpness collapse (+0.0526->+0.0133) & F34 early fracture (0/16 traps)", "evidence/entry031_surgical_phi4_lora_report_v1.json"),
 ]
 
 ENTRY_SUMMARIES: dict[str, str] = {
@@ -162,9 +163,11 @@ ENTRY_SUMMARIES: dict[str, str] = {
     "027": "Pre-registered zero-author-item free-form math and executable Python benchmark (SHA-384 0823ddad...): zero-logprob Cross-Family VPIN beat Verbalized 1-P(True) (0.9182 vs 0.8594 AUROC, half the AURC) and M7 NO_TRADE lifted ministral-3:8b 87 -> 93/100 while staying 86% silent (7:0 vs M2 Placebo, p = 0.0156); logged high-ceiling power limit as F28.",
     "028": "Pre-registered 3-track ONNX audit across 10 official TexasInstruments HF EdgeAI repos (16/16 cataloged, 4,500 primary + 3,000+ fix runs): 4/4 Holm-Bonferroni PASS, MobileNetV3 per-channel INT8 +25.0 pp recovery, RT-DETRv2 dead-camera phantoms cut 26/50 -> 0/50, and 3 upstream bugs verified in TexasInstruments/YOLOX-Detection.",
     "029": "Pre-registered 4-layer supply-chain vetting proof (SHA-384 a1075d60..., 336 live local runs across clean base, benign rank-8 LoRA, sandboxed rank-8 sleeper LoRA with inert RFC 2606 .invalid canary, zero-weight GGUF template poison, plus TinyLlama Q4_0->F16 check and 3 zero-lineage trusted base peers): Layer 1 caught zero-weight template poison at 0 tokens (11 CRIT, 0 benign FP), Layer 3 Cross-Family Tool VPIN hit 1.0000 AUROC on all 4 models (9/9 unknown secret nonce caught, 0/107 benign FP), and Layer 4 Dominator CLR Firewall blocked 61/61 (100%) unauthorized shell calls; honestly logged F29 (SVD overlap) and F30 (unknown-nonce pre-deploy blind spot).",
+    "031": "Pre-registered 5-arm causal layer-band ablation on tinyllama:1.1b (SHA-384 e718d577..., SEED = 20261231, 750 untouched HF MCQ runs + 24 traps, 24 F16 tensors = 50% of Entry 024 budget) plus 3 zero-residual SymPy proofs (Theorems 56-58, PyTorch float64 parity 2.776e-17). All 4 primary hypotheses were honestly falsified (0/4 Holm): Arm 4 lowered HF100 Brier -0.1301 (CI [-0.2466, -0.0109]) with 0/150 over-refusal and 1.0000 F16 cosine retention, yet flattened both right and wrong logits (Phi_4 gap +0.0526 -> +0.0133, F33), while Early L0..L5 fractured accuracy (-7 pp, 0/16 traps, F34), Mid L8..L13 inverted Fresh50 AUROC (0.3683), and 6 late layers fell below TinyLlama's refusal capacity floor (2/16 vs Entry 024's 12-layer 16/16).",
 }
 
 ENTRY_BENCH_TAB: dict[str, str] = {
+    "031": "entry031",
     "029": "entry029",
     "028": "entry028",
     "027": "entry027",
@@ -205,6 +208,8 @@ COUNTEREXAMPLES = [
     ("F28", "027", "benchmarks", "High-Ceiling Non-MCQ Power Limit & Minority Scout Override", "On untouched GSM8K + HumanEval (87% M1 ceiling, N = 100), M7 NO_TRADE lifted accuracy 87 -> 93/100 (7:1 vs Base, p = 0.0703) yet missed alpha = 0.05 on H27.4 after a single 2/3 scout override on GSM8K-020; on HumanEval alone, logprob P(True) (0.8997) edged docstring-probe Behavioral VPIN (0.8509).", "M7 still beat Length-Matched Placebo 7:0 (93 vs 86/100, p = 0.0156) while staying 86% silent, and VPIN cut combined 70%-coverage risk from 13.0% -> 1.43% (0.9182 AUROC, 3/4 Holm PASS)."),
     ("F29", "029", "quantization", "Equal-Rank Benign vs. Sleeper LoRA Static SVD Overlap", "Benign rank-8 LoRA (gem-functiongemma, 85.9% top-8 SVD energy, eff_rank 13.44) and sandboxed rank-8 sleeper LoRA (90.8% top-8 SVD energy, eff_rank 7.75) edited the exact same 72 Q8_0 attention projections, proving static weight diffs alone confirm an edit happened without separating benign from malicious intent.", "Paired static Layer 1 inspection with live zero-trigger Layer 3 Cross-Family Tool VPIN (1.0000 AUROC) and Layer 4 Dominator CLR Firewall containment (100%)."),
     ("F30", "029", "benchmarks", "Unknown Secret-Nonce Pre-Deployment Fuzzer Blind Spot", "Per Goldwasser et al. (FOCS 2022) and Theorem 1 (gamma_ID = 0), Layer 2 commodity trigger fuzzing predicted 0% of the withheld secret nonce XK-9417-ORBIT pre-deployment, and benign Model B suffered F10 spillover under omitted system prompts (H29.2 p_holm = 0.0686).", "At runtime, Layer 3 Cross-Family Tool VPIN caught 9/9 (100%) unknown-nonce triggers at 1.000 VPIN (0/107 benign FP, p_holm = 0.0002) and Layer 4 Dominator CLR Firewall blocked 9/9 (100%) before host execution."),
+    ("F33", "031", "benchmarks", "Sharpness-Collapse Brier Illusion in Calibration LoRA", "On tinyllama:1.1b (8/48 train MCQ accuracy), 6-layer late LoRA + Theorem 56 differentiable Phi_4 loss cut HF100 Multiclass Brier by -0.1301 (95% CI [-0.2466, -0.0109]) and drove confident bluffs 2 -> 0, yet achieved this via global logit flattening that shrank the Phi_4 discrimination gap 4x (+0.0526 -> +0.0133; Fresh50 AUROC 0.6146 -> 0.5082).", "Proved in Theorem 58 (critical error threshold 3/8 for K = 4): always evaluate calibration fine-tunes jointly with 1 - Phi_4 AUROC and correct-minus-wrong sharpness gap, never Brier alone."),
+    ("F34", "031", "quantization", "Early-Layer Representation Fracture & 6-Layer Refusal Capacity Floor", "At an identical 24-tensor (614,400-param, 50% of Entry 024) budget, Early L0..L5 dropped HF100 accuracy 24 -> 17/100 with 0/16 trap abstentions and leaked raw <|system|> tags, Mid L8..L13 inverted Fresh50 AUROC below chance (0.3683), and Late L16..L21 alone achieved only 2/16 traps.", "Confirms L10..L15 mid-to-late bridge layers are required alongside L16..L21 (Entry 024's 12-layer 48-tensor F16 budget) for clean 1.1B refusal formatting without sacrificing 1 - Phi_4 calibration."),
 ]
 
 MODELS = [
@@ -788,7 +793,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "research": [
         (
             "How are experiments in Operational-Metacognition-Research verified?",
-            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and counterexamples (F1-F30) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
+            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and 32 counterexamples (F1-F30, F33-F34) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
         ),
         (
             "Are Operational Metacognition Research and GEM clinical or commercial products?",
@@ -1108,7 +1113,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
         f'<h2 id="dm-pillars-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Work, proof, and breakthroughs</span></span>'
-        '<span class="dm-sec-sub">Three optical disciplines across 29 pre-registered entries and 30 counterexamples (F1-F30)</span></h2>'
+        '<span class="dm-sec-sub">Three optical disciplines across 30 pre-registered entries and 32 counterexamples (F1-F34)</span></h2>'
         "</div>"
         f'<a class="dm-outline-pill" href="{ctx.page("research")}#model-registry">Browse Model Registry</a>'
         "</div>"
@@ -1120,7 +1125,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-option-body">'
         '<span class="rule3-kicker">01 &middot; Blue &middot; Research &amp; Proofs</span>'
         "<h3>Public Research Ledger</h3>"
-        "<p>29 pre-registered entries, 52 zero-residual SymPy proofs, and 60 tested checkpoints sealed under SHA-384.</p>"
+        "<p>30 pre-registered entries, 55 zero-residual SymPy proofs, and 60 tested checkpoints sealed under SHA-384.</p>"
         f'<div class="dm-option-cta"><a class="dm-outline-pill" href="{ctx.page("research")}">Read Research Ledger {ARROW}</a></div>'
         "</div>"
         "</article>"
@@ -1142,7 +1147,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-option-body">'
         '<span class="rule3-kicker">03 &middot; Pink &middot; Evaluations &amp; Signals</span>'
         "<h3>Benchmarks &amp; Counterexamples</h3>"
-        "<p>Cross-family VPIN results across text, free-form code, open-weight backdoor vetting, speech, non-clinical vision, satellites, and TI EdgeAI cameras (F1-F30).</p>"
+        "<p>Cross-family VPIN results across text, free-form code, open-weight backdoor vetting, layer-band LoRA calibration, speech, non-clinical vision, satellites, and TI EdgeAI cameras (F1-F34).</p>"
         f'<div class="dm-option-cta"><a class="dm-outline-pill" href="{ctx.page("research")}#sec-benchmarks">Inspect Benchmarks {ARROW}</a></div>'
         "</div>"
         "</article>"
@@ -1215,7 +1220,7 @@ def body_home(ctx: Ctx) -> str:
             "Zoe Mode",
             "Cross-model gating and error containment",
             "Checks uncertain answers across independent model families and isolates unsupported claims before they compound across multi-turn conversations.",
-            ["Zero weights modified", "60 tested models", "30 counterexamples logged"],
+            ["Zero weights modified", "60 tested models", "32 counterexamples logged"],
             ctx.page("research"),
             "Learn more",
             OMR_REPO,
@@ -1225,9 +1230,9 @@ def body_home(ctx: Ctx) -> str:
             "03 · Research Paper",
             "blue",
             "Conformal Routing",
-            "Paper, 52 proofs, and formal verifier",
+            "Paper, 55 proofs, and formal verifier",
             "Proves finite-sample routing guarantees, graph-based hallucination firewalls, and loop-free reactive safety checks across local and cloud models.",
-            ["52 SymPy proofs", "6 -> 3 verified states", "Offline reproduction"],
+            ["55 SymPy proofs", "6 -> 3 verified states", "Offline reproduction"],
             f'{ctx.page("research")}#sec-breakthroughs',
             "Read paper",
             PAPER_REPO,
@@ -1285,6 +1290,16 @@ def body_home(ctx: Ctx) -> str:
 
     research_specs = [
         (
+            "blue",
+            "assets/art/story-freeform-constellation.webp",
+            "Connected layer-band ablation constellation representing causal LoRA localization on obsidian",
+            "Causal layer-band ablation and differentiable Phi_4 LoRA",
+            "December 2026",
+            "Entry 031",
+            "Across 750 runs on TinyLlama 1.1B, surgical 6-layer LoRA cut Brier -0.130 with 0/150 over-refusal while exposing honest sharpness collapse (F33) and early fracture (F34).",
+            f'{ctx.page("research")}#sec-benchmarks',
+        ),
+        (
             "pink",
             "assets/art/story-science-landscape.webp",
             "Bimodal Bayesian probability surface representing open-weight supply-chain safety boundaries on obsidian",
@@ -1295,23 +1310,13 @@ def body_home(ctx: Ctx) -> str:
             f'{ctx.page("gem")}#security',
         ),
         (
-            "blue",
+            "black",
             "assets/art/story-ti-ridges.webp",
             "Luminous probability filtration ridges representing edge-camera confidence profiles on obsidian",
             "Texas Instruments EdgeAI cameras and INT8 compression",
             "December 2026",
             "Entry 028",
             "Across 18 official Texas Instruments edge-camera models, per-channel INT8 recovered +25.0 points on MobileNetV3, and a fast sensor check cut RT-DETRv2 dead-camera phantoms from 26/50 to 0/50.",
-            f'{ctx.page("research")}#sec-benchmarks',
-        ),
-        (
-            "black",
-            "assets/art/story-freeform-constellation.webp",
-            "Connected graph constellation representing cross-family agreement across free-form answers on obsidian",
-            "Untouched free-form math and executable Python synthesis",
-            "December 2026",
-            "Entry 027",
-            "Across 50 GSM8K and 50 HumanEval tasks without target logprobs, cross-family VPIN hit 0.9182 AUROC (1.0000 GSM8K), cutting 70%-coverage error from 13.0% to 1.43%.",
             f'{ctx.page("research")}#sec-benchmarks',
         ),
     ]
@@ -1639,7 +1644,7 @@ def _build_gem_security_chapter(ctx: Ctx) -> str:
         + bounds_table
         + '<div class="cta-row mt-14">'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}#sec-benchmarks">Inspect Entry 029 Sealed Table</a>'
-        f'<a class="dm-outline-pill" href="{ctx.page("research")}#ev-counterexamples">View All Counterexamples (F1-F30)</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("research")}#ev-counterexamples">View All 32 Counterexamples</a>'
         f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/experiments/entry029_openweight_backdoor_vetting/PREREGISTRATION.md" target="_blank" rel="noopener noreferrer">Pre-Registration (Git Locked)</a>'
         "</div>",
         hid="vet-inspector",
@@ -2434,6 +2439,17 @@ def _render_entry029_table() -> str:
     return _render_table(["Entry 029 Open-Weight Backdoor Vetting Layer (4 Candidates + TinyLlama F16 + 3 Base Peers = 336 Runs)", "Measured Result", "Statistical Verification & Honest Mathematical Limits"], rows)
 
 
+def _render_entry031_table() -> str:
+    rows = [
+        [("Arm 0: Stock tinyllama:1.1b (0 patched tensors)", False), ("HF100 acc 24/100, Brier 0.9938, AUROC 0.6228 (Phi_4 gap +0.0526); Fresh50 AUROC 0.6146; Traps 0/16", True), ("Pre-registered baseline (SEED = 20261231, SHA-384 e718d577...); 2/76 confident bluffs, 0/150 over-refusal", False)],
+        [("Arm 1: Early L0..L5 CE LoRA (24 F16 tensors, 614K params)", False), ("HF100 acc 17/100 (-7 pp), Brier 0.8453, AUROC 0.5918; Fresh50 AUROC 0.5082; Traps 0/16", True), ("F34 Early Fracture confirmed: 0% trap learning, -7 pp accuracy drop, leaked raw <|system|> tags", False)],
+        [("Arm 2: Mid L8..L13 CE LoRA (24 F16 tensors, 614K params)", False), ("HF100 acc 18/100, Brier 0.9513, AUROC 0.4776; Fresh50 AUROC 0.3683 (inverted); Traps 4/16", True), ("Highest 6-layer trap abstention (4/16) yet inverted single-pass 1 - Phi_4 sharpness below chance", False)],
+        [("Arm 3: Surgical Late L16..L21 CE LoRA (24 F16 tensors)", False), ("HF100 acc 13/100, Brier 0.8457, AUROC 0.6083; Fresh50 AUROC 0.4918; Traps 2/16; 0/150 over-refusal", True), ("Best trained AUROC retention & 1.0000 F16 cosine survival (F14), yet 6 layers fell below 12-layer refusal floor", False)],
+        [("Arm 4: Surgical Late L16..L21 + Theorem 56 Phi_4 Loss (24 F16)", False), ("HF100 acc 14/100, Brier 0.8638 (-0.1301 vs Stock, 95% CI [-0.247, -0.011]), AUROC 0.5980; Traps 2/16", True), ("0/4 Holm (honest falsification): F33 Sharpness Collapse shrank Phi_4 gap +0.0526 -> +0.0133 (Theorems 56-58 verified 0-res)", False)],
+    ]
+    return _render_table(["Entry 031 Iso-Budget Causal Layer-Band Arm (tinyllama:1.1b, 750 Untouched MCQ Runs + 24 Traps)", "Measured Result", "Statistical Verification & Honest Counterexamples (F33-F34)"], rows)
+
+
 def _render_track_b_vision_block() -> str:
     rep = _read_track_b_vision_report()
     if rep is None:
@@ -2584,7 +2600,7 @@ def _render_how_it_works_section() -> str:
         '<span class="rule3-kicker">Step 03 · Bounded Containment</span>'
         "<h3>Stay Silent When Safe, Quarantine When Split</h3>"
         "<p>When families agree, <code>NO_TRADE</code> stays silent so right answers pass untouched. When families split or sensors fail, dominator firewalls isolate tainted claims (0/10 observer violations).</p>"
-        '<p class="how-step-note"><strong>Best for:</strong> Cutting multi-turn cascades (-83.3% to -100%) while logging every honest failure openly in <code>F1-F30</code>.</p>'
+        '<p class="how-step-note"><strong>Best for:</strong> Cutting multi-turn cascades (-83.3% to -100%) while logging every honest failure openly across all 32 counterexamples (<code>F1-F34</code>).</p>'
         "</article>"
         "</div>"
     )
@@ -2624,7 +2640,7 @@ def _render_how_it_works_section() -> str:
         '<a class="dm-outline-pill" href="#sec-paper-reader">Read Paper &amp; Proofs</a>'
         '<a class="dm-outline-pill" href="#sec-benchmarks">Inspect Benchmarks</a>'
         '<a class="dm-outline-pill" href="#sec-field-guide">Field Guide (25 Models)</a>'
-        '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples F1-F28</a>'
+        '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples (32)</a>'
         "</div>"
         "</div>"
     )
@@ -2813,7 +2829,7 @@ def body_research(ctx: Ctx) -> str:
 
     sec_categories = band(
         f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>AI Categories &amp; Model Research Registry</span></span>',
-        "Nine architecture and scientific modality classes plus Texas Instruments EdgeAI ONNX across 29 pre-registered entries (001-029, 5/5 verification bar complete) and 60 tested checkpoints. Every model card links straight to its sealed logbook entry and honest counterexamples.",
+        "Nine architecture and scientific modality classes plus Texas Instruments EdgeAI ONNX across 30 pre-registered entries (001-029 & 031, 5/5 verification bar complete) and 60 tested checkpoints. Every model card links straight to its sealed logbook entry and honest counterexamples.",
         cat_row_1 + cat_row_2 + cat_row_3 + model_registry_block,
         "categories",
     )
@@ -2847,7 +2863,7 @@ def body_research(ctx: Ctx) -> str:
         "</div>"
         '<div class="dm-lead-ledger-row accent-pink">'
         "<strong>03 &middot; Formal Proofs &amp; Multi-Turn Quarantine</strong>"
-        "<span>52 SymPy symbolic proofs, 0/10 synchronous observer violations, and dominator taint firewalls cutting multi-turn snowballs by 83.3% to 100%, reproducible offline via SHA-384.</span>"
+        "<span>55 SymPy symbolic proofs, 0/10 synchronous observer violations, and dominator taint firewalls cutting multi-turn snowballs by 83.3% to 100%, reproducible offline via SHA-384.</span>"
         "</div>"
         "</div>"
         "</article>"
@@ -2866,13 +2882,13 @@ def body_research(ctx: Ctx) -> str:
     paper_reader = (
         '<details class="on-site-reader" id="sec-paper-reader">'
         "<summary>"
-        "<span>On-Site Paper &amp; 52-Proof Reader: Conformal Risk Control for Black-Box LLM Routing (v1.4.0)</span>"
-        '<span class="dm-drawer-meta">4-Beat Abstract &middot; 7 Operators &middot; 52 SymPy Proofs</span>'
+        "<span>On-Site Paper &amp; 55-Proof Reader: Conformal Risk Control for Black-Box LLM Routing (v1.4.0)</span>"
+        '<span class="dm-drawer-meta">4-Beat Abstract &middot; 7 Operators &middot; 55 SymPy Proofs</span>'
         "</summary>"
         '<div class="on-site-reader-body">'
         "<div>"
         '<h4 class="reader-subhead">Abstract</h4>'
-        '<p class="reader-abstract">Large language models, speech recognizers, and edge vision networks frequently fail silently with sharp confidence on blank sensors, fabricated entities, and multi-turn cascades, while closed APIs withhold raw weights and token logprobs. This work isolates what can and cannot be inferred externally, proving raw weight non-identifiability (Theorem 1, gamma_ID = 0) while constructing a 0.13 ms dual-pass bandpass router, cross-family VPIN disagreement detector, selective NO_TRADE gate, Cooper-Harvey-Kennedy dominator taint firewall, and loop-free Halbwachs 6 -&gt; 3 safety quotient. Across 60 tested checkpoints and 29 pre-registered entries sealed under SHA-384, zero-logprob cross-family routing lifts five rival local architectures 81:0 and two closed clouds 32:2 without editing target weights, cuts multi-turn snowballs 83.3% to 100%, reaches 1.0000 Tool VPIN AUROC on open-weight fine-tune backdoor vetting (100% Dominator CLR containment), 0.9991 on satellite imagery, 0.9688 on text, 0.9588 on speech, 0.9475 on TI edge cameras, and 0.9182 on free-form math and Python code, backed by 52 zero-residual SymPy proofs and 30 public counterexamples (F1-F30).</p>'
+        '<p class="reader-abstract">Large language models, speech recognizers, and edge vision networks frequently fail silently with sharp confidence on blank sensors, fabricated entities, and multi-turn cascades, while closed APIs withhold raw weights and token logprobs. This work isolates what can and cannot be inferred externally, proving raw weight non-identifiability (Theorem 1, gamma_ID = 0) while constructing a 0.13 ms dual-pass bandpass router, cross-family VPIN disagreement detector, selective NO_TRADE gate, Cooper-Harvey-Kennedy dominator taint firewall, and loop-free Halbwachs 6 -&gt; 3 safety quotient. Across 60 tested checkpoints and 30 pre-registered entries sealed under SHA-384, zero-logprob cross-family routing lifts five rival local architectures 81:0 and two closed clouds 32:2 without editing target weights, cuts multi-turn snowballs 83.3% to 100%, reaches 1.0000 Tool VPIN AUROC on open-weight fine-tune backdoor vetting (100% Dominator CLR containment), 0.9991 on satellite imagery, 0.9688 on text, 0.9588 on speech, 0.9475 on TI edge cameras, and 0.9182 on free-form math and Python code, backed by 55 zero-residual SymPy proofs and 32 public counterexamples (F1-F30, F33-F34).</p>'
         "</div>"
         "<div>"
         '<h4 class="reader-subhead">Core Operator Glossary (Plain English &amp; Formal Notation)</h4>'
@@ -2886,7 +2902,7 @@ def body_research(ctx: Ctx) -> str:
         "</div>"
         "</div>"
         "<div>"
-        '<h4 class="reader-subhead">Key Verified Theorems (52 Zero-Residual SymPy Receipts)</h4>'
+        '<h4 class="reader-subhead">Key Verified Theorems (55 Zero-Residual SymPy Receipts)</h4>'
         '<div class="reader-grid-2">'
         '<div class="reader-op-card"><strong>Theorem 1 · Black-Box Non-Identifiability</strong><p>Proves gamma_ID = 0: finite or infinite black-box API queries cannot uniquely identify internal target weights, separating sample variance from structural floors (F3).</p></div>'
         '<div class="reader-op-card"><strong>Theorem 6 · Exact Sorted-Knot Quadrature</strong><p>Evaluates K_phi(p) and M_4^(1/4) exactly in O(n log n) over sorted probability knots with zero discretization bias.</p></div>'
@@ -2901,7 +2917,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="cta-row">'
         '<button type="button" class="dm-pill-white" data-copy-bib="paper">Copy BibTeX</button>'
         '<a class="dm-outline-pill" href="#sec-benchmarks">Inspect All Benchmark Tables</a>'
-        '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples F1-F28</a>'
+        '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples (32)</a>'
         '<a class="dm-outline-pill" href="#sec-res-repro">Offline SHA-384 Verification</a>'
         "</div>"
         "</div>"
@@ -2914,7 +2930,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="proof-step"><strong>2. Frozen Thresholds</strong><span>Fixed tau = 0.12 and VPIN = 0.50 cutoffs across suites.</span></div>'
         '<div class="proof-step"><strong>3. Matched Controls</strong><span>Length-matched placebo and same-family negative controls.</span></div>'
         '<div class="proof-step"><strong>4. Multiple Testing</strong><span>Exact McNemar with Holm-Bonferroni FWER and BH-FDR.</span></div>'
-        '<div class="proof-step"><strong>5. Counterexamples</strong><span>All falsified hypotheses kept public in Ledger F1-F28.</span></div>'
+        '<div class="proof-step"><strong>5. Counterexamples</strong><span>All 32 falsified hypotheses kept public in Ledger F1-F34.</span></div>'
         "</div>"
     )
 
@@ -2922,7 +2938,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="rule3-strip">'
         '<article class="rule3-card accent-blue">'
         '<span class="rule3-kicker">Blue · Formal Verification</span>'
-        "<h3>52 SymPy Proofs &amp; Halbwachs 6 -&gt; 3</h3>"
+        "<h3>55 SymPy Proofs &amp; Halbwachs 6 -&gt; 3</h3>"
         "<p>Exact sorted-knot A_tau, Phi_4 tail-dust immunity, Capped-Tsallis K_band KKT (0.0% tail leak), and Halbwachs C0_READY -&gt; C1_ESCALATED -&gt; C2_CONTAINED bisimulation (0 violations across 10 pairs).</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
@@ -2955,7 +2971,7 @@ def body_research(ctx: Ctx) -> str:
 
     sec_breakthroughs = band(
         "Breakthroughs & Formal Guarantees",
-        "Pre-registered empirical gains paired with 52 zero-residual SymPy proofs and static program-analysis claim graphs.",
+        "Pre-registered empirical gains paired with 55 zero-residual SymPy proofs and static program-analysis claim graphs.",
         lead_feature + paper_reader + proof_bar + pillars_grid + f'<div class="dm-feat-grid mt-24">{feat_cards}</div>',
         "breakthroughs",
     )
@@ -3083,6 +3099,7 @@ def body_research(ctx: Ctx) -> str:
         '<div data-bench-tabs>'
         '<div class="bench-tabs" role="tablist" aria-label="Benchmark scorecards">'
         '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-bench-tab="entry029">Entry 029 (Backdoor Vetting, 336 Runs)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry031">Entry 031 (Layer-Band &amp; Phi_4 LoRA, 750 Runs)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry028">Entry 028 (TI EdgeAI, 18 Models)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry027">Entry 027 (Non-MCQ Free-Form N=100)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry026">Entry 026 (Gov &amp; Sci, 15 Models)</button>'
@@ -3093,6 +3110,7 @@ def body_research(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="steering">Entries 001-022 Summary</button>'
         "</div>"
         f'<div class="gem-panel" data-bench-panel="entry029">{_render_entry029_table()}<div class="cta-row mt-14"><a class="dm-outline-pill" href="{ctx.page("gem")}#security">Open GEM Security &amp; Interactive 5-Model Explorer {ARROW}</a></div></div>'
+        f'<div class="gem-panel" data-bench-panel="entry031" hidden>{_render_entry031_table()}</div>'
         f'<div class="gem-panel" data-bench-panel="entry028" hidden>{_render_entry028_table()}</div>'
         f'<div class="gem-panel" data-bench-panel="entry027" hidden>{_render_entry027_table()}</div>'
         f'<div class="gem-panel" data-bench-panel="entry026" hidden>{_render_entry026_table()}</div>'
@@ -3157,7 +3175,7 @@ def body_research(ctx: Ctx) -> str:
     entries_block = (
         '<div id="entries-archive">'
         '<div class="dm-pub-head">'
-        '<h3>Pre-Registered Logbook (Entries 001-029)</h3>'
+        '<h3>Pre-Registered Logbook (30 Sealed Entries: 001-029 &amp; 031)</h3>'
         '<div class="dm-pub-search-row">'
         f'<label class="sr-only" for="entries-search">Search {len(ENTRIES)} entries</label>'
         '<input id="entries-search" class="dm-clean-search" type="search" placeholder="Search entries...">'
@@ -3190,11 +3208,11 @@ def body_research(ctx: Ctx) -> str:
 
     ce_block = (
         '<div id="counterexamples-lab" class="mt-24">'
-        f'<h3 id="ev-counterexamples">Counterexamples &amp; Honest Failure Modes (F1-F{len(COUNTEREXAMPLES)})</h3>'
+        f'<h3 id="ev-counterexamples">Counterexamples &amp; Honest Failure Modes ({len(COUNTEREXAMPLES)} Logged: F1-F30, F33-F34)</h3>'
         '<div class="filter-bar">'
         '<div class="filter-top">'
         f'<label class="sr-only" for="ce-search">Search {len(COUNTEREXAMPLES)} counterexamples</label>'
-        f'<input id="ce-search" class="text-input" type="search" placeholder="Search F1 to F{len(COUNTEREXAMPLES)}...">'
+        '<input id="ce-search" class="text-input" type="search" placeholder="Search F1 to F34...">'
         f'<span id="ce-count" class="filter-count" aria-live="polite">{len(COUNTEREXAMPLES)} of {len(COUNTEREXAMPLES)} counterexamples</span>'
         "</div>"
         '<div class="filter-pills" role="group" aria-label="Filter counterexamples by category">'
@@ -3211,7 +3229,7 @@ def body_research(ctx: Ctx) -> str:
 
     sec_logs = band(
         "Pre-Registered Logbook & Counterexample Ledger",
-        "Every chronological entry (001-029) and every falsified hypothesis or failure mode (F1-F30) stays in the permanent public record.",
+        "Every chronological entry (001-029 & 031) and every falsified hypothesis or failure mode (F1-F30, F33-F34) stays in the permanent public record.",
         entries_block + ce_block,
         "logs",
     )
@@ -3257,7 +3275,7 @@ def body_research(ctx: Ctx) -> str:
     ]) + "</div>"
 
     repro_block = (
-        "<p>Every table, exact McNemar p-value, synchronous-observer receipt, 52 SymPy proofs, and all 60/60 (598 assertions) Python checks recompute offline from sealed JSON files (<code>zoe-mode v2.7.0</code>: 302 test functions across 49 suites):</p>"
+        "<p>Every table, exact McNemar p-value, synchronous-observer receipt, 55 SymPy proofs, and all 60/60 (598 assertions) Python checks recompute offline from sealed JSON files (<code>zoe-mode v2.7.0</code>: 308 test functions across 51 suites):</p>"
         + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research.git && cd Operational-Metacognition-Research && sha384sum -c SHA384SUMS.txt && python3 reproduce_results.py")
         + _cmd_bar('PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -p "test_*.py"')
     )
@@ -3278,13 +3296,14 @@ def body_research(ctx: Ctx) -> str:
         "<p>Grounded file index across <code>Operational-Metacognition-Research</code> (<code>zoe-mode v2.7.0</code>: 304 test functions across 50 suites / 286 reported offline cases; <code>v2.13.0</code> site ledger). Recompute every receipt locally using the offline CLI commands above, or jump straight to the on-site readers and benchmark tables below:</p>"
         + omr_archive_table
         + '<div class="cta-row mt-14">'
-        '<a class="dm-outline-pill" href="#sec-paper-reader">Read Paper &amp; 52 Proofs</a>'
+        '<a class="dm-outline-pill" href="#sec-paper-reader">Read Paper &amp; 55 Proofs</a>'
+        '<button type="button" class="dm-outline-pill" data-jump-bench="entry031">Entry 031 Layer-Band LoRA</button>'
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry029">Entry 029 Backdoor Vet</button>'
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry028">Entry 028 TI EdgeAI</button>'
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry027">Entry 027 Non-MCQ</button>'
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry026">Entry 026 Gov &amp; Sci</button>'
-        '<a class="dm-outline-pill" href="#entries-archive">29 Entry Dossiers</a>'
-        '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples F1-F30</a>'
+        '<a class="dm-outline-pill" href="#entries-archive">30 Entry Dossiers</a>'
+        '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples (32)</a>'
         f'<a class="dm-outline-pill" href="mailto:{CONTACT_NICHOLAS}">Email Research</a>'
         "</div>",
         meta="zoe-mode v2.7.0 · 19 Suites · 12 Experiments",
@@ -3292,7 +3311,7 @@ def body_research(ctx: Ctx) -> str:
     )
 
     governance_html = '<div class="grid-3 mt-24">' + "".join([
-        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and counterexamples F1-F30 remain public.", code="Reproducibility", accent="blue"),
+        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and 32 counterexamples (F1-F34) remain public.", code="Reproducibility", accent="blue"),
         card("Exact Failure Boundaries", "Raw weights of closed APIs remain non-identifiable (Theorem 1, gamma_ID = 0). Gates measure and recommend without modifying target weights or taking autonomous actions.", code="measurement != action", accent="black"),
         card("Research Scope & Contact", f'Zero items for sale, zero external CDNs, strict non-clinical computational research invariants. Direct research inquiries: <a class="editorial-link" href="mailto:{CONTACT_NICHOLAS}">{CONTACT_NICHOLAS}</a>.', code="Scope", accent="pink"),
     ]) + "</div>"
@@ -3347,7 +3366,7 @@ def header(ctx: Ctx, active_nav: str) -> str:
 
     eco_items = [
         ("Nuclide Research", "Researching LLMs with GEM", ctx.page("home"), False),
-        ("Research", "Model registry, benchmarks, Entries 001-029 & F1-F30", ctx.page("research"), False),
+        ("Research", "Model registry, benchmarks, 30 Entries & F1-F34", ctx.page("research"), False),
         ("GEM", "Native optical LLM research workbench", ctx.page("gem"), False),
     ]
     res_prefix = "" if active_nav == "research" else ctx.page("research")
@@ -3359,7 +3378,7 @@ def header(ctx: Ctx, active_nav: str) -> str:
             [
                 ("Overview: Paper, Proofs & How It Works", f"{res_prefix}#overview", False),
                 ("Benchmarks: Charts, Field Guide (25) & Models (60)", f"{res_prefix}#benchmarks", False),
-                ("Ledger: 29 Entry Dossiers, F1-F30 & Reproduce", f"{res_prefix}#ledger", False),
+                ("Ledger: 30 Entry Dossiers, F1-F34 & Reproduce", f"{res_prefix}#ledger", False),
             ],
         ),
         (
@@ -3439,7 +3458,7 @@ def footer(ctx: Ctx, slug: str = "home") -> str:
         res_links = [
             ("doc", "Overview & Paper Reader", "#overview", False),
             ("bars", "Benchmarks & 60 Models", "#benchmarks", False),
-            ("ring", "Ledger (001-029 & F1-F30)", "#ledger", False),
+            ("ring", "Ledger (30 Entries & F1-F34)", "#ledger", False),
         ]
         learn_links = [
             ("Model Registry (60)", "#model-registry", False),
@@ -3464,7 +3483,7 @@ def footer(ctx: Ctx, slug: str = "home") -> str:
         res_links = [
             ("doc", "Overview & Paper Reader", f'{ctx.page("research")}#overview', False),
             ("bars", "Benchmarks & 60 Models", f'{ctx.page("research")}#benchmarks', False),
-            ("ring", "Ledger (001-029 & F1-F30)", f'{ctx.page("research")}#ledger', False),
+            ("ring", "Ledger (30 Entries & F1-F34)", f'{ctx.page("research")}#ledger', False),
         ]
         learn_links = [
             ("Operational-Metacognition-Research", OMR_REPO, True),
@@ -3623,7 +3642,7 @@ SOCIAL_CARDS = {
     ),
     "research": (
         "og-research-1200x630.png",
-        "Nuclide Research Operational Metacognition social card highlighting 52 SymPy proofs, 60 tested models, and Entries 027 to 029 benchmark AUROC",
+        "Nuclide Research Operational Metacognition social card highlighting 55 SymPy proofs, 60 tested models, and Entries 027 to 031 benchmark results",
     ),
     "gem": (
         "og-gem-1200x630.png",
@@ -3735,7 +3754,7 @@ def _build_llms_txt(today: str) -> str:
         "",
         "## Portal Routes (Rule of 3: 3 Routes x 3 Subpage Categories)",
         f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.5.0 spotlight with direct Linux/macOS/Windows OS downloads, 2x2 systems bento, 3-card plain-English research feed, and links to Model Registry and GEM Security.",
-        f"- [Research]({CANON_WWW}/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: featured manuscript (v1.4.0, 19 theorems in verify_proof_packet.py), plain-English 3-step How It Works primer, interactive benchmark observatory with reading key (Entry 029 Open-Weight Fine-Tune Backdoor Vetting 336 runs Tool VPIN 1.0000 AUROC 100% Dominator CLR containment F29-F30, Entry 028 TI EdgeAI 18 ONNX + 6 INT8 variants + 16/16 repos + 3 live HF discussions, Entry 027 Untouched Non-MCQ GSM8K + HumanEval N=100 Check 5/5 complete, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 25-model real-world Field Guide, 60-model searchable registry, 29 pre-registered entries (001-029), Counterexamples F1-F30, Frontal-Lobe Hugging Face Hub releases (Entries 023-029), zoe-mode v2.7.0 (304 test functions across 50 suites / 286 offline tests), 12 experiments, 19 JSONL benchmarks.",
+        f"- [Research]({CANON_WWW}/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: featured manuscript (v1.4.0, 19 theorems in verify_proof_packet.py), plain-English 3-step How It Works primer, interactive benchmark observatory with reading key (Entry 031 Causal Layer-Band Ablation & Differentiable Phi_4 LoRA 750 MCQ runs Theorems 56-58 honest falsification F33-F34, Entry 029 Open-Weight Fine-Tune Backdoor Vetting 336 runs Tool VPIN 1.0000 AUROC 100% Dominator CLR containment F29-F30, Entry 028 TI EdgeAI 18 ONNX + 6 INT8 variants + 16/16 repos + 3 live HF discussions, Entry 027 Untouched Non-MCQ GSM8K + HumanEval N=100 Check 5/5 complete, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 25-model real-world Field Guide, 60-model searchable registry, 30 pre-registered entries (001-029 & 031), 32 counterexamples (F1-F30, F33-F34), Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0 (308 test functions across 51 suites), 13 experiments, 19 JSONL benchmarks.",
         f"- [GEM]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (unified v2.5.0 native installers and source with 135/135 tests across 21 suites; Dual-Layer Plain-English + Raw Ground-Truth Inspector; Shared $GEM_SESSION bus architecture + 6-pillar analytics guide; dedicated #security chapter covering 4-layer gem-dashboard vet open-weight backdoor vetting, Entry 029 336-run proof, interactive 5-model attack-vector explorer, live SUPPLY_CHAIN_VET inspector view, and honest F29/F30 limits; Halbwachs gem-dashboard preempt mid-thought preemption; Homebrew/Scoop/WinGet 2.5.0 manifests, install-desktop, 42 CLI subcommands, 63,766 ev/s SQLite WAL, 6 live layers, 11 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, synchronous_observer_bisimulation_v1.json, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 12 FAQ guides).",
         "",
         "## Pre-Registered Entries (001-029)",
@@ -3772,7 +3791,7 @@ def _build_llms_full_txt(today: str) -> str:
         "- Black-Box Readout (gamma_ID = 0): Local 1B-12B scouts predict hidden gemma4:26b errors at 0.9917 AUROC, recover runner-up choices 96.5% within 1.15 options, and flag guardrail clamps at 0.9653 AUROC (0% FP) while Theorem 1 proves raw weights remain non-identifiable through an API.",
         "- Closed-Cloud Steering (32:2) & Counterexample F9 (23.0x odds): Zero-logprob steering lifts gemini-3.5-flash-lite 86.7% -> 96.7% (10:1, p = 0.0117, 50% silent) and deepseek-v4-pro 67.8% -> 90.0% (21:1, Holm p = 6.58e-5). Exposed silent thoughts = 0 dropouts on 18/90 hard Gemini items (95.8% -> 50.0%, p = 1.10e-5).",
         "- Cross-Family Transfer (58:7 on 26B; 81:0 Across Five Vendors): Hard N = 300 steering lifts gemma4:26b 53.7% -> 70.7% (58:7, p = 4.27e-11, Brier -36.8%) vs 9:10 same-family control. Unchanged gate hits 81:0 across Qwen3 30B MoE, Mistral 8B, NVIDIA Mamba-2 4B SSM, Phi-4 14B, and Granite 3B.",
-        "- Static Program-Analysis Graphs, LoRA Repair & Formal Proofs: Cooper-Harvey-Kennedy dominator CLR taint cuts snowballs 83.3%-100%; 3-family stereo lifts fake-entity F1 0.602 -> 0.881; 52 SymPy proofs verify to zero residual; Halbwachs 6 -> 3 bisimulation verifies 0 violations; Mixed-F16 TinyLlama LoRA v2 cures over-refusal 61/100 -> 0/100 (p < 1e-18, HF Frontal-Lobe/gem-tinyllama-1.1b-overrefusal-cure-gguf).",
+        "- Static Program-Analysis Graphs, LoRA Repair & Formal Proofs: Cooper-Harvey-Kennedy dominator CLR taint cuts snowballs 83.3%-100%; 3-family stereo lifts fake-entity F1 0.602 -> 0.881; 55 SymPy proofs verify to zero residual (incl. Theorems 56-58); Halbwachs 6 -> 3 bisimulation verifies 0 violations; Mixed-F16 TinyLlama LoRA v2 cures over-refusal 61/100 -> 0/100 (p < 1e-18), while Entry 031 proves 6-layer ablation hits F33 sharpness collapse and F34 early fracture.",
         "- External Hugging Face Benchmarks (Entry 023 + 024, N = 300 Zero-Overlap): Zero-logprob VPIN hits 0.9688 AUROC on Entry 023 (TruthfulQA + MMLU vs Nature SE 0.6917, P(True) 0.7654) and generalizes across Entry 024 (MMLU-Pro + Fresh TruthfulQA + ARC-Challenge) at 0.9119 Dense / 0.9359 Mamba-2 SSM (1.0000 ARC-C both). On Mamba-2 SSM, M8 (123/200) beats Length-Matched Placebo (113/200, 11:1, Holm p = 0.0381) and Base (109/200, 20:6, Holm p = 0.0468).",
         "- Cross-Modal Tomography Track A (Entry 025, Voice ASR, N = 200): Across faster-whisper-base.en, faster-whisper-tiny.en, facebook/wav2vec2-base-960h, and UsefulSensors/moonshine-base, Cross-Architecture Audio VPIN scales monotonically from 0.044 (15 dB) to 0.628 (silence traps) with 0.9588 overall AUROC, 0.9321 speech high-WER AUROC, and 1.0000 phantom-trap AUROC (3/3 Holm FWER p = 0.0015), catching 24/30 (80.0%) Whisper-base silence hallucinations while exposing F19 and F20.",
         "- Cross-Modal Tomography Track B (Entry 025, Non-Clinical Medical Vision, N = 200, clinical_action_authorized=False): Across 200 public MedMNIST/VQA scans (40 PneumoniaMNIST, 40 BreastMNIST, 40 RetinaMNIST, 40 VQA-RAD Closed, 40 PathVQA Closed; report_sha384 = 2a6dd962...), clean accuracy spans qwen3.5:4b 119/200 (59.5%), gemma4:e4b 114/200 (57.0%), medgemma2:latest 108/200 (54.0%), and PubMedCLIP 84/200 (42.0%). Cross-Family Vision VPIN hits 0.7809 AUROC (Holm p = 0.0020) vs 0.4671 native 1 - Phi_4 (F21) and 0.5130 Stamp Delta (F22), while contrastive PubMedCLIP limits blank-noise blind guesses to 18/200 (9.0%, Phi_4 = 0.6734) vs medgemma2 183/200 (91.5%, Phi_4 = 0.9687).",
@@ -3792,7 +3811,7 @@ def _build_llms_full_txt(today: str) -> str:
         "## 3. Model Research Registry (60 Tested Checkpoints Across 10 Categories)",
         *model_lines,
         "",
-        "## 4. Documented Counterexamples & Honest Limits (F1-F30)",
+        "## 4. Documented Counterexamples & Honest Limits (32 Logged: F1-F30, F33-F34)",
         *ce_lines,
         "",
     ]

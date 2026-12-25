@@ -260,13 +260,11 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   const researchHtml = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
   const gemHtml = fs.readFileSync(path.join(REPO_ROOT, "gem/index.html"), "utf8");
 
-  for (let i = 1; i <= 29; i += 1) {
-    const pad = String(i).padStart(3, "0");
+  for (const pad of [...Array.from({ length: 29 }, (_, idx) => String(idx + 1).padStart(3, "0")), "031"]) {
     assert.ok(dataJs.includes(`id: "${pad}"`), `nuclide-data.js missing Entry ${pad}`);
     assert.ok(researchHtml.includes(`data-entry-id="${pad}"`), `research/index.html missing Entry ${pad}`);
   }
-  for (let i = 1; i <= 30; i += 1) {
-    const fid = `F${i}`;
+  for (const fid of [...Array.from({ length: 30 }, (_, idx) => `F${idx + 1}`), "F33", "F34"]) {
     assert.ok(dataJs.includes(`id: "${fid}"`), `nuclide-data.js missing Counterexample ${fid}`);
     assert.ok(researchHtml.includes(`data-ce-id="${fid}"`), `research/index.html missing Counterexample ${fid}`);
   }
@@ -299,9 +297,11 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "0.8752",
     "TexasInstruments/YOLO26-Detection",
     "TexasInstruments/MobileNetV3-Classification",
-    "F1-F30",
+    "F1-F34",
     "a1075d60",
+    "e718d577",
     'data-bench-tab="entry029"',
+    'data-bench-tab="entry031"',
     "medgemma2:latest",
     "flaviagiammarino/pubmed-clip-vit-base-patch32",
     "Studentrnt/convnext-tiny-224-finetuned-eurosat-albumentations",
@@ -443,15 +443,15 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   const pyEntries = [...buildPy.slice(buildPy.indexOf("ENTRIES = ["), buildPy.indexOf("COUNTEREXAMPLES = [")).matchAll(/^\s*\("(\d{3})",/gm)].map((m) => m[1]);
   const pyCes = [...buildPy.slice(buildPy.indexOf("COUNTEREXAMPLES = ["), buildPy.indexOf("MODELS = [")).matchAll(/^\s*\("(F\d+)",/gm)].map((m) => m[1]);
   const pyModels = [...buildPy.slice(buildPy.indexOf("MODELS = ["), buildPy.indexOf("FIELD_GUIDE_DOMAINS")).matchAll(/^\s*\("([^"]+)",\s*"/gm)].map((m) => m[1]);
-  assert.equal(jsEntries.length, 29, "nuclide-data.js expected 29 entries");
-  assert.equal(jsCes.length, 30, "nuclide-data.js expected 30 counterexamples");
+  assert.equal(jsEntries.length, 30, "nuclide-data.js expected 30 entries");
+  assert.equal(jsCes.length, 32, "nuclide-data.js expected 32 counterexamples");
   assert.equal(jsModels.length, 60, "nuclide-data.js expected 60 models");
   assert.deepEqual(jsEntries, pyEntries, "OMR_ENTRIES / ENTRIES lockstep parity mismatch");
   assert.deepEqual(jsCes, pyCes, "OMR_COUNTEREXAMPLES / COUNTEREXAMPLES lockstep parity mismatch");
   assert.deepEqual(jsModels, pyModels, "OMR_MODELS / MODELS lockstep parity mismatch");
 
   const featuredCeMatch = appJs.match(/var FEATURED_CE\s*=\s*\{([\s\S]*?)\};/);
-  assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29 & F30");
+  assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF33\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF34\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29, F30, F33 & F34");
 
   assert.ok(homeHtml.includes("assets/screenshots/gem-three-column.webp"), "index.html missing Meet GEM spotlight view");
   assert.ok(homeHtml.includes("Browse Model Registry"), "index.html missing Browse Model Registry link");
@@ -610,8 +610,8 @@ test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card 
     "motto-pink",
     "Open Weights",
     "Open Security",
-    "29 pre-registered entries",
-    "30 counterexamples logged",
+    "30 pre-registered entries",
+    "32 counterexamples logged",
     "dm-systems-track",
     "dm-research-feed",
     "dm-footer"
@@ -621,7 +621,7 @@ test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card 
 
   const feedMatch = homeHtml.match(/<div class="dm-research-feed">([\s\S]*?)<\/div><\/div><\/section>/);
   assert.ok(feedMatch, "index.html missing .dm-research-feed");
-  for (const entryLabel of ["Entry 029", "Entry 028", "Entry 027"]) {
+  for (const entryLabel of ["Entry 031", "Entry 029", "Entry 028"]) {
     assert.ok(feedMatch[1].includes(entryLabel), `dm-research-feed missing ${entryLabel}`);
   }
 

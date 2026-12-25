@@ -299,12 +299,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and res_ledger_s3["s3Score"] >= 0.95
             and res_ledger_s3["activeBands"] <= 5
             and res_ledger_s3["maxCardWords"] <= 30
-            and "29 of 29" in init_count
-            and "1 of 29" in mamba_count
+            and "30 of 30" in init_count
+            and "1 of 30" in mamba_count
             and bench_count != init_count
-            and "30 of 30" in ce_init
-            and "1 of 30" in ce_cloud
-            and "1 of 30" in ce_search
+            and "32 of 32" in ce_init
+            and "1 of 32" in ce_cloud
+            and "1 of 32" in ce_search
         ),
         "tabs": res_cat_labels,
         "overview_s3": res_overview_s3,
@@ -375,10 +375,10 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and "Pending N=200 Seal" not in vision_notice_text
             and "1 of 60" in models_search
             and jump_entry_val == "Entry 026"
-            and "1 of 29" in jump_entry_count
+            and "1 of 30" in jump_entry_count
             and ledger_active_after_entry
             and jump_ce_val == "F25"
-            and "1 of 30" in jump_ce_count
+            and "1 of 32" in jump_ce_count
             and ledger_active_after_ce
         ),
         "bench_s3": res_bench_s3,
