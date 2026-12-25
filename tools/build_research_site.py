@@ -716,16 +716,16 @@ def _read_track_b_vision_report() -> dict | None:
     return None
 
 GEM_SHOTS = [
-    ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM v2.5.0 three-column workspace with Blue History, center Black terminal running live Antigravity (agy), and Pink Live stream", "Three-Column Live Workspace"),
-    ("gem-frontier-lab.webp", 1240, 782, "gem_frontier_lab.png", False, "GEM Blue Charts showing Optics Canvas, Halbwachs 6 to 3 automaton, Flip Radar, and Frontier AI Lab 5-engine suite", "Optics Canvas, Halbwachs & Frontier Lab"),
+    ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM three-column workspace with Ubuntu Baobab Blue History pill-bars, live Antigravity CLI 1.6.4 center terminal with Terminal Settings, Pink Live grouped model tree, and Dual-Layer Inspectors", "Three-Column Live Workspace (Antigravity)"),
+    ("gem-frontier-lab.webp", 1240, 782, "gem_frontier_lab.png", False, "GEM Blue Optics canvas showing caustic focus, Halbwachs 6 to 3 automaton, Flip Radar, live Antigravity CLI, and Protect and Audit Lab drill-down", "Optics Canvas, Halbwachs & Protect Lab"),
     ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", True, "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
-    ("gem-flips-comparer.webp", 1240, 782, "gem_flips_comparer.png", True, "GEM Summary cards sorted by Phi_4 and Pink Flips plus Comparer side-by-side diff", "Summary Cards & Flips Comparer"),
-    ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", True, "GEM collapsible filter banner and Operational Metacognition Research Lab panel", "Operational Metacognition Research Lab"),
-    ("gem-model-rack.webp", 1240, 782, "gem_model_rack.png", True, "GEM Multi-Vendor Model Rack displaying local Ollama models, local OpenAI servers, and cloud endpoints", "Multi-Vendor Model Rack"),
-    ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", True, "GEM Loopback OpenAI Gateway and SHA-384 Session Archive Replay", "Loopback Gateway & Session Replay"),
-    ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", True, "GEM clickable 3-bar layout shuffle displaying Pink, Black, and Blue column ordering", "Clickable 3-Bar Column Shuffle"),
+    ("gem-flips-comparer.webp", 1240, 782, "gem_flips_comparer.png", True, "GEM Blue Summary Baobab scoreboard and Past Sessions archive, live Claude Code center terminal, and Pink Flips plus Comparer side-by-side diff", "Summary Archive & Flips Comparer (Claude Code)"),
+    ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", True, "GEM Blue Summary Past Sessions, live OpenAI Codex CLI center terminal, and Pink Lab home with three Ubuntu Desktop Guide cards", "Guided Research Lab (OpenAI Codex)"),
+    ("gem-model-rack.webp", 1240, 782, "gem_model_rack.png", True, "GEM GNOME Software style visual Model Cards with live Antigravity CLI, local Ollama models, and cloud endpoints", "Visual Model Rack Cards (Antigravity)"),
+    ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", True, "GEM Connect Other Apps local OpenAI gateway, Past Sessions archive, and live OpenAI Codex CLI", "Local API Gateway & Archive (OpenAI Codex)"),
+    ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", True, "GEM clickable 3-bar layout shuffle displaying Pink, Black, and Blue column ordering with live Claude Code", "Clickable 3-Bar Column Shuffle (Claude Code)"),
     ("gem-starter-kits-guides.webp", 912, 669, "gem_starter-kits-guides.png".replace("-", "_"), True, "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
-    ("gem-dual-layer-inspector.webp", 1260, 792, "gem_dual_layer_inspector.png", True, "GEM Dual-Layer Inspector showing 0-token Plain-English Summary above immutable Ground-Truth raw data for TS-FAULT-050 and an MMLU-Pro bluff", "Dual-Layer Plain-English Inspector"),
+    ("gem-dual-layer-inspector.webp", 1260, 792, "gem_dual_layer_inspector.png", True, "GEM Dual-Layer Inspector showing 0-token Plain-English SAFETY STOP summary above immutable raw ground truth alongside live Claude Code", "Dual-Layer Inspector (Claude Code)"),
 ]
 
 GEM_FAQ_TITLES = [
@@ -1788,43 +1788,43 @@ def body_gem(ctx: Ctx) -> str:
     workflow_specs = [
         (
             "blue",
-            "01 · Dual-Layer Readout",
+            "01 · Dual-Layer Readout · Claude Code",
             "Dual-Layer Plain-English Inspector",
-            "Read a zero-token plain-English summary right above immutable SHA-384 raw records, and request a local explanation whenever a run looks suspicious.",
+            "Read a zero-token plain-English verdict right above immutable SHA-384 raw records while Claude Code runs live in the center terminal.",
             "gem-dual-layer-inspector.webp",
             1260,
             792,
-            "GEM Dual-Layer Inspector showing 0-token Plain-English Summary above immutable Ground-Truth raw data for TS-FAULT-050 and an MMLU-Pro bluff",
+            "GEM Dual-Layer Inspector showing 0-token Plain-English SAFETY STOP summary above immutable raw ground truth alongside live Claude Code",
         ),
         (
             "pink",
-            "02 · Diff & Flip Forensics",
-            "Summary Cards & Flips Comparer",
-            "Sort benchmark sessions by sharpness Phi_4 and Pink Flips, then compare Baseline, Placebo, and verified outputs side by side.",
+            "02 · Diff & Archive · Claude Code",
+            "Baobab Archive & Flips Comparer",
+            "Browse past SHA-384 sessions with Ubuntu-style percentage pills and compare disagreeing models side by side in Pink Flips.",
             "gem-flips-comparer.webp",
             1240,
             782,
-            "GEM Summary cards sorted by Phi_4 and Pink Flips plus Comparer side-by-side diff",
+            "GEM Blue Summary Baobab scoreboard and Past Sessions archive, live Claude Code center terminal, and Pink Flips plus Comparer side-by-side diff",
         ),
         (
             "blue",
-            "03 · Safety & Optics",
-            "Optics Canvas, Halbwachs & Frontier Lab",
-            "Follow the live probability simplex, Halbwachs 6 -> 3 state transitions, and the 5-engine Frontier AI Lab for regression diffs and taint checks.",
+            "03 · Safety & Optics · Antigravity",
+            "Optics Canvas, Halbwachs & Protect Lab",
+            "Follow live probability optics, Halbwachs 6 -> 3 state transitions, and guided Protect and Audit controls beside Antigravity CLI.",
             "gem-frontier-lab.webp",
             1240,
             782,
-            "GEM Blue Charts showing Optics Canvas, Halbwachs 6 to 3 automaton, Flip Radar, and Frontier AI Lab 5-engine suite",
+            "GEM Blue Optics canvas showing caustic focus, Halbwachs 6 to 3 automaton, Flip Radar, live Antigravity CLI, and Protect and Audit Lab drill-down",
         ),
         (
             "black",
-            "04 · Unified Model Switching",
+            "04 · Visual Model Cards · Antigravity",
             "Multi-Vendor Model Rack",
-            "Compare local Ollama checkpoints, loopback OpenAI endpoints, and cloud APIs side by side from one rack without copying API keys into git.",
+            "Switch local Ollama checkpoints, loopback OpenAI servers, and cloud endpoints from visual GNOME-style cards without putting keys in git.",
             "gem-model-rack.webp",
             1240,
             782,
-            "GEM Multi-Vendor Model Rack displaying local Ollama models, local OpenAI servers, and cloud endpoints",
+            "GEM GNOME Software style visual Model Cards with live Antigravity CLI, local Ollama models, and cloud endpoints",
         ),
     ]
     workflow_cards = []
@@ -1841,9 +1841,9 @@ def body_gem(ctx: Ctx) -> str:
 
     secondary_shot_specs = [
         ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
-        ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", "GEM collapsible filter banner and Operational Metacognition Research Lab panel", "Operational Metacognition Research Lab"),
-        ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", "GEM Loopback OpenAI Gateway and SHA-384 Session Archive Replay", "Loopback Gateway & Session Replay"),
-        ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", "GEM clickable 3-bar layout shuffle displaying Pink, Black, and Blue column ordering", "Clickable 3-Bar Column Shuffle"),
+        ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", "GEM Blue Summary Past Sessions, live OpenAI Codex CLI center terminal, and Pink Lab home with three Ubuntu Desktop Guide cards", "Guided Research Lab (OpenAI Codex)"),
+        ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", "GEM Connect Other Apps local OpenAI gateway, Past Sessions archive, and live OpenAI Codex CLI", "Local API Gateway & Archive (OpenAI Codex)"),
+        ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", "GEM clickable 3-bar layout shuffle displaying Pink, Black, and Blue column ordering with live Claude Code", "Clickable 3-Bar Column Shuffle (Claude Code)"),
         ("gem-starter-kits-guides.webp", 912, 669, "gem_starter_kits_guides.png", "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
     ]
     shot_cards = []
