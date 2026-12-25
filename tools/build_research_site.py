@@ -881,7 +881,7 @@ def dm_drawer(summary: str, body_html: str, meta: str = "", hid: str = "", is_op
 
 def page_visual_hero(ctx: Ctx, title: str, actions_html: str = "", subtitle: str = "", tagline_html: str = "") -> str:
     del ctx
-    tag_block = f'<div class="hero-motto">{tagline_html}</div>' if tagline_html else ""
+    tag_block = f'<div class="hero-motto hero-motto-stack">{tagline_html}</div>' if tagline_html else ""
     sub_block = f'<p class="dm-subpage-sub">{esc(subtitle)}</p>' if subtitle else ""
     act_block = f'<div class="dm-gemma-hero-actions">{actions_html}</div>' if actions_html else ""
     return (
@@ -1062,7 +1062,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
         f'<h2 id="dm-spotlight-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Meet GEM (v2.4.0)</span></span>'
-        '<span class="dm-sec-sub">LLM Research Dashboard - Giving You Frontier Insight &middot; Everyone uses AI. Now everyone can shape AI.</span></h2>'
+        '<span class="dm-sec-sub"><span class="motto-blue">LLM Research Dashboard</span> &middot; <span class="motto-pink">Giving You Frontier Insight</span></span></h2>'
         "</div>"
         f'<a class="dm-outline-pill" href="{ctx.page("gem")}#sec-gem-install">Install GEM</a>'
         "</div>"
@@ -1261,7 +1261,7 @@ def body_gem(ctx: Ctx) -> str:
         '<a class="dm-pill-white" href="#sec-gem-overview">See how GEM works</a>'
         '<a class="dm-pill-ghost" href="#sec-gem-install">Install GEM</a>',
         subtitle="The desktop workspace for inspecting, comparing, and verifying AI models live. Watch confidence shifts, cross-check independent model families, and keep a sealed record of every run.",
-        tagline_html='<span class="motto-blue">GEM</span> <span class="motto-attr">-</span> <span class="motto-amp">LLM Research Dashboard</span> <span class="motto-attr">-</span> <span class="motto-pink">Giving You Frontier Insight</span>',
+        tagline_html='<span class="motto-blue">LLM Research Dashboard</span><span class="motto-pink">Giving You Frontier Insight</span>',
     )
 
     stage_block = (

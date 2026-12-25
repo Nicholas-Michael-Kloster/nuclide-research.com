@@ -1,7 +1,7 @@
 {
   "name": "Nuclide Research",
   "short_name": "Nuclide",
-  "description": "Nuclide Research: Accessible Volume equations, 40 research papers, Zoe metacognition, and Ablation security research.",
+  "description": "Open Weights & Open Security - Nuclide Research: Operational Metacognition Research and GEM (LLM Research Dashboard).",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -20,7 +20,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#0E1012",
-  "background_color": "#0E1012",
+  "theme_color": "#0B0B0D",
+  "background_color": "#0B0B0D",
   "display": "standalone"
 }
