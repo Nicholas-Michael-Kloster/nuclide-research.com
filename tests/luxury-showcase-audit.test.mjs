@@ -241,18 +241,18 @@ test("Zero legacy content bleed, zero GEM Dashboard misnaming, zero sales string
   }
 });
 
-test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/025/026/027/028 benchmarks, HF Model Registry (60 checkpoints), Blue/Black/Pink GEM emblem, and GEM v2.4.0 portal content exist", () => {
+test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/025/026/027/028/029 benchmarks, HF Model Registry (60 checkpoints), Blue/Black/Pink GEM emblem, and GEM v2.4.0 portal content exist", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const researchHtml = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
   const gemHtml = fs.readFileSync(path.join(REPO_ROOT, "gem/index.html"), "utf8");
 
-  for (let i = 1; i <= 28; i += 1) {
+  for (let i = 1; i <= 29; i += 1) {
     const pad = String(i).padStart(3, "0");
     assert.ok(dataJs.includes(`id: "${pad}"`), `nuclide-data.js missing Entry ${pad}`);
     assert.ok(researchHtml.includes(`data-entry-id="${pad}"`), `research/index.html missing Entry ${pad}`);
   }
-  for (let i = 1; i <= 28; i += 1) {
+  for (let i = 1; i <= 30; i += 1) {
     const fid = `F${i}`;
     assert.ok(dataJs.includes(`id: "${fid}"`), `nuclide-data.js missing Counterexample ${fid}`);
     assert.ok(researchHtml.includes(`data-ce-id="${fid}"`), `research/index.html missing Counterexample ${fid}`);
@@ -286,7 +286,9 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
     "0.8752",
     "TexasInstruments/YOLO26-Detection",
     "TexasInstruments/MobileNetV3-Classification",
-    "F1-F28",
+    "F1-F30",
+    "a1075d60",
+    'data-bench-tab="entry029"',
     "medgemma2:latest",
     "flaviagiammarino/pubmed-clip-vit-base-patch32",
     "Studentrnt/convnext-tiny-224-finetuned-eurosat-albumentations",
@@ -391,9 +393,9 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
     "CITATION.cff",
     "media/captures/README.md",
     "zoe-mode v2.7.0",
-    "Entries 023-028",
+    "Entries 023-029",
     "Verified Complete · Entry 027",
-    "Next Frontier · Entry 029+"
+    "Verified Complete · Entry 029"
   ]) {
     assert.ok(researchHtml.includes(tok), `research/index.html missing Milestone 2 token: ${tok}`);
   }
@@ -407,15 +409,15 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
   const pyEntries = [...buildPy.slice(buildPy.indexOf("ENTRIES = ["), buildPy.indexOf("COUNTEREXAMPLES = [")).matchAll(/^\s*\("(\d{3})",/gm)].map((m) => m[1]);
   const pyCes = [...buildPy.slice(buildPy.indexOf("COUNTEREXAMPLES = ["), buildPy.indexOf("MODELS = [")).matchAll(/^\s*\("(F\d+)",/gm)].map((m) => m[1]);
   const pyModels = [...buildPy.slice(buildPy.indexOf("MODELS = ["), buildPy.indexOf("FIELD_GUIDE_DOMAINS")).matchAll(/^\s*\("([^"]+)",\s*"/gm)].map((m) => m[1]);
-  assert.equal(jsEntries.length, 28, "nuclide-data.js expected 28 entries");
-  assert.equal(jsCes.length, 28, "nuclide-data.js expected 28 counterexamples");
+  assert.equal(jsEntries.length, 29, "nuclide-data.js expected 29 entries");
+  assert.equal(jsCes.length, 30, "nuclide-data.js expected 30 counterexamples");
   assert.equal(jsModels.length, 60, "nuclide-data.js expected 60 models");
   assert.deepEqual(jsEntries, pyEntries, "OMR_ENTRIES / ENTRIES lockstep parity mismatch");
   assert.deepEqual(jsCes, pyCes, "OMR_COUNTEREXAMPLES / COUNTEREXAMPLES lockstep parity mismatch");
   assert.deepEqual(jsModels, pyModels, "OMR_MODELS / MODELS lockstep parity mismatch");
 
   const featuredCeMatch = appJs.match(/var FEATURED_CE\s*=\s*\{([\s\S]*?)\};/);
-  assert.ok(featuredCeMatch && /\bF28\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F28: true");
+  assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29 & F30");
 
   assert.ok(homeHtml.includes("assets/screenshots/gem-three-column.webp"), "index.html missing Meet GEM spotlight view");
   assert.ok(homeHtml.includes("Browse Model Registry"), "index.html missing Browse Model Registry link");
@@ -428,7 +430,8 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
     "data-gem-os=\"macos\"",
     "data-gem-os=\"windows\"",
     "data-copy-prompt=\"install\"",
-    "122/122 PASS",
+    "126/126 PASS",
+    "gem-dashboard vet",
     "Dual-Layer Plain-English Inspector",
     "63,766.4 ev/s",
     "assets/screenshots/gem-three-column.webp",
@@ -478,9 +481,9 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
     "entropy", "code-check", "proofs", "stress", "export-csv", "compare", "preregister",
     "sweep", "stats", "bundle", "audit", "eval", "zoe-status", "zoe-ask",
     "sisters", "setup", "guides", "optimize", "frontier", "coprocessor", "absorb",
-    "pin", "seismograph", "doctor"
+    "pin", "seismograph", "vet", "doctor"
   ];
-  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 40 grounded CLI subcommands");
+  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 41 grounded CLI subcommands");
 });
 
 test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {
@@ -541,8 +544,8 @@ test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card 
     "motto-pink",
     "Open Weights",
     "Open Security",
-    "28 pre-registered entries",
-    "28 counterexamples logged",
+    "29 pre-registered entries",
+    "30 counterexamples logged",
     "dm-systems-track",
     "dm-research-feed",
     "dm-footer"
@@ -552,7 +555,7 @@ test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card 
 
   const feedMatch = homeHtml.match(/<div class="dm-research-feed">([\s\S]*?)<\/div><\/div><\/section>/);
   assert.ok(feedMatch, "index.html missing .dm-research-feed");
-  for (const entryLabel of ["Entry 028", "Entry 027", "Entry 026"]) {
+  for (const entryLabel of ["Entry 029", "Entry 028", "Entry 027"]) {
     assert.ok(feedMatch[1].includes(entryLabel), `dm-research-feed missing ${entryLabel}`);
   }
 

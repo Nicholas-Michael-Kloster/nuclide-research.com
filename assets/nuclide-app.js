@@ -651,7 +651,7 @@
     var isExpanded = false;
     var FEATURED_CE = {
       F1: true, F8: true, F9: true, F14: true,
-      F16: true, F19: true, F25: true, F26: true, F28: true
+      F16: true, F19: true, F25: true, F26: true, F28: true, F29: true, F30: true
     };
     var totalCe = cards.length;
     var discRow = createDisclosureRow(
