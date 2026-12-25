@@ -336,7 +336,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.locator('[data-model-filter="all"]').click()
 
     drawer_checks = {}
-    for did in ("sec-ti-catalog", "sec-omr-archive"):
+    for did in ("sec-paper-reader", "sec-ti-catalog", "sec-omr-archive"):
         det = page.locator(f"details#{did}")
         summ = page.locator(f"details#{did} > summary")
         summ.scroll_into_view_if_needed()
@@ -346,6 +346,23 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         summ.click()
         is_closed = not det.evaluate("el => el.open")
         drawer_checks[did] = {"open": is_open, "closed": is_closed, "overflow": overflow_open}
+
+    # Test Entry 028 expandable on-site dossier + View Benchmark Table jump + zero GitHub <a> links on /research/
+    research_gh_links = page.locator('a[href*="github.com"]').count()
+    page.fill("#entries-search", "")
+    page.wait_for_timeout(500)
+    e28 = page.locator('details.dm-entry-dossier[data-entry-id="028"]')
+    e28.evaluate("el => el.scrollIntoView({behavior: 'instant', block: 'center'})")
+    page.wait_for_timeout(120)
+    e28.locator("summary").click()
+    e28_open = e28.evaluate("el => el.open")
+    page.locator('[data-bench-tab="entry024"]').click()
+    e28.evaluate("el => el.scrollIntoView({behavior: 'instant', block: 'center'})")
+    e28.locator('[data-jump-bench="entry028"]').click()
+    page.wait_for_timeout(200)
+    e28_jump_ok = page.locator('[data-bench-panel="entry028"]').is_visible()
+    e28.evaluate("el => el.scrollIntoView({behavior: 'instant', block: 'center'})")
+    e28.locator("summary").click()
 
     checks["research_field_guide_and_context_primer"] = {
         "passed": (
@@ -370,16 +387,32 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and primer_state["initialVisibleFg"] == 6
             and fg_expanded_vis == 25
             and "4 of 60" in cat_cloud_count
+            and research_gh_links == 0
+            and e28_open
+            and e28_jump_ok
             and all(v["open"] and v["closed"] and v["overflow"] <= 2 for v in drawer_checks.values())
         ),
         "counts": [fg_init, fg_ti, fg_gov, fg_uni, fg_sat, fg_wx, fg_aud, fg_pro, fg_all, cat_cloud_count],
         "primer": primer_state,
         "drawers": drawer_checks,
+        "research_gh_links": research_gh_links,
+        "e28_open": e28_open,
+        "e28_jump_ok": e28_jump_ok,
     }
 
     # 3. GEM (/gem/)
     page.goto(f"{base_url}/gem/", wait_until="networkidle")
     page.wait_for_timeout(300)
+    # Interactive 3-Column Visual Stage tour + Standard AI Chat vs. GEM + 4 Core Workflows
+    page.locator('[data-gem-col="black"]').click()
+    col_black_vis = page.locator('[data-gem-col-panel="black"]').is_visible()
+    col_blue_hid = not page.locator('[data-gem-col-panel="blue"]').is_visible()
+    page.locator('[data-gem-col="pink"]').click()
+    col_pink_vis = page.locator('[data-gem-col-panel="pink"]').is_visible()
+    page.locator('[data-gem-col="blue"]').click()
+    why_count = page.locator("#sec-gem-why .gem-why-card").count()
+    workflow_count = page.locator("#sec-gem-workflows .gem-workflow-card").count()
+
     page.locator('[data-gem-os="macos"]').click()
     macos_visible = page.locator('[data-gem-os-panel="macos"]').is_visible()
     linux_hidden = not page.locator('[data-gem-os-panel="linux"]').is_visible()
@@ -415,7 +448,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
 
     checks["gem_workbench_interactive"] = {
         "passed": (
-            macos_visible
+            col_black_vis
+            and col_blue_hid
+            and col_pink_vis
+            and why_count == 3
+            and workflow_count == 4
+            and macos_visible
             and linux_hidden
             and full_kit_vis
             and shot_count == 10
@@ -427,6 +465,9 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and cli_rows == 40
             and cli_ovf <= 2
         ),
+        "col_tour": [col_black_vis, col_blue_hid, col_pink_vis],
+        "why_count": why_count,
+        "workflow_count": workflow_count,
         "shot_count": shot_count,
         "cli_rows": cli_rows,
         "cli_overflow": cli_ovf,

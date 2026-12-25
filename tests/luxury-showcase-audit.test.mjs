@@ -158,6 +158,19 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
     const sz = fs.statSync(artPath).size;
     assert.ok(sz > 0 && sz <= 30720, `assets/art/${artFile} size ${sz}B must be non-empty and <= 30,720 bytes`);
   }
+
+  const storyArt = [
+    "story-ti-ridges.webp",
+    "story-freeform-constellation.webp",
+    "story-science-landscape.webp",
+    "story-multimodal-ribbons.webp"
+  ];
+  for (const artFile of storyArt) {
+    const artPath = path.join(artDir, artFile);
+    assert.ok(fs.existsSync(artPath), `Missing DeepMind story plate: assets/art/${artFile}`);
+    const sz = fs.statSync(artPath).size;
+    assert.ok(sz > 0 && sz <= 24576, `assets/art/${artFile} size ${sz}B must be > 0 and <= 24,576 bytes`);
+  }
 });
 
 test("Zero legacy content bleed, zero GEM Dashboard misnaming, zero sales strings, zero em dashes, zero CDNs, and strict OMR + GEM GitHub allowlist", () => {
@@ -298,10 +311,20 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
     'data-fg-filter="weather"',
     'data-fg-filter="audio"',
     'data-fg-filter="protein"',
-    "25 of 25 models"
+    "25 of 25 models",
+    'id="sec-paper-reader"',
+    "dm-entry-dossier",
+    "story-science-landscape.webp",
+    'data-jump-bench="entry028"'
   ]) {
     assert.ok(researchHtml.includes(tok), `research/index.html missing required token: ${tok}`);
   }
+  const researchGithubAnchors = researchHtml.match(/<a\b[^>]*href=["'][^"']*github\.com[^"']*["'][^>]*>/gi) || [];
+  assert.equal(
+    researchGithubAnchors.length,
+    0,
+    `research/index.html must contain ZERO clickable GitHub links, found ${researchGithubAnchors.length}: ${researchGithubAnchors[0] || ""}`
+  );
   assert.equal(
     fs.existsSync(path.join(REPO_ROOT, "assets/studio")),
     false,
@@ -399,6 +422,8 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
 
   for (const tok of [
     "Everyone uses AI. Now everyone can shape AI.",
+    "LLM Research Dashboard",
+    "Giving You Frontier Insight",
     "data-gem-os=\"linux\"",
     "data-gem-os=\"macos\"",
     "data-gem-os=\"windows\"",
@@ -423,10 +448,16 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
     "gem_entry019_small_models_live.mp4",
     "gem_entry020_functiongemma_lora_live.mp4",
     "gem_entry021_absorb_and_live_fix.mp4",
-    'id="sec-gem-cli-all"'
+    'id="sec-gem-cli-all"',
+    'id="sec-gem-why"',
+    'id="sec-gem-workflows"',
+    'data-gem-col="blue"',
+    'data-gem-col="black"',
+    'data-gem-col="pink"'
   ]) {
     assert.ok(gemHtml.includes(tok), `gem/index.html missing required GEM token: ${tok}`);
   }
+  assert.equal(gemHtml.includes("Full-Res GitHub"), false, "gem/index.html view cards must not contain Full-Res GitHub clutter links");
 
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(gemHtml.includes(`assets/screenshots/${shot}`), `gem/index.html missing static screenshot view: ${shot}`);
@@ -503,6 +534,13 @@ test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card 
     "assets/art/opt-blue-hypercube.webp",
     "assets/art/opt-black-phase-field.webp",
     "assets/art/opt-pink-spiral.webp",
+    "assets/art/story-ti-ridges.webp",
+    "assets/art/story-freeform-constellation.webp",
+    "assets/art/story-science-landscape.webp",
+    "motto-blue",
+    "motto-pink",
+    "Open Weights",
+    "Open Security",
     "28 pre-registered entries",
     "28 counterexamples logged",
     "dm-systems-track",
